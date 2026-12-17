@@ -485,6 +485,20 @@ export interface Verdict {
   buildable: boolean;
   /** 0..100 completeness score for the progress ring */
   score: number;
+  /** the guided "what a complete build needs" list for this base, in build order */
+  checklist: ChecklistItem[];
+}
+
+export interface ChecklistItem {
+  id: string;
+  /** e.g. "Play and cue on every deck" */
+  label: string;
+  done: boolean;
+  /** what to do when not done, one short sentence */
+  hint: string;
+  /** required = missing it is an error; recommended = warning */
+  level: 'required' | 'recommended';
+  fix?: Fix & { label: string };
 }
 
 /* ------------------------------------------------------------------ */
