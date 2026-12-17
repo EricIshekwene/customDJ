@@ -261,9 +261,9 @@ describe('system rules', () => {
         expect(found[0].severity).toBe('error');
         expect(found[0].fix).toMatchObject({ kind: 'setSystem', patch: { power: 'dc-adapter' } });
       } else if (watts > COST.power.usb2BusLimit) {
-        seen.add('warning');
+        seen.add('info');
         expect(found).toHaveLength(1);
-        expect(found[0].severity).toBe('warning');
+        expect(found[0].severity).toBe('info');
       } else {
         seen.add('ok');
         expect(found).toHaveLength(0);

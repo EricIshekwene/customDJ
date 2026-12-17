@@ -76,7 +76,7 @@ Deck rules (`deck.*`) do not apply to a mixer base: deck sections there are a bo
 | `system.headphones-no-audio` | error | Headphone sockets listed but audio `none` | A socket with no sound card behind it | `setSystem { audio: '2-out' }` (+ RCA master if none) |
 | `system.master-out` | error | Audio ≠ `none` and `masterOut` empty | Sound card with nowhere to connect speakers | `setSystem { masterOut: ['rca'] }` |
 | `system.motor-power` | error | Any motorized jog and power `usb-bus` | Platter motors need far more than USB can supply (real motorized units all use a power adapter) | `setSystem { power: 'dc-adapter' }` |
-| `system.power-budget` | warning / error | Power `usb-bus` and no motorized jog: `estimatePowerW` > `COST.power.usb2BusLimit` → warning ("needs a USB-C port that can supply it"); > `COST.power.usbCLimit` → error | USB 2.0 gives 2.5 W, USB-C up to 15 W | `setSystem { power: 'dc-adapter' }` |
+| `system.power-budget` | info / error | Power `usb-bus` and no motorized jog: `estimatePowerW` > `COST.power.usb2BusLimit` → info ("plug it into a USB-C port"); > `COST.power.usbCLimit` → error | USB 2.0 gives 2.5 W, USB-C up to 15 W | `setSystem { power: 'dc-adapter' }` |
 | `system.headphone-socket` | warning | Audio ≠ `none`, headphone controls (`mix.headphoneLevel` or any `mix.cue`) but no headphone socket | Controls with nowhere to plug in | `setSystem { headphones: ['6.35','3.5'] }` |
 | `system.mic-input` | warning | Audio ≠ `none`, `mix.micLevel` but `micInputs` 0 | Mic knob with no mic socket | `setSystem { micInputs: 1 }` |
 | `system.booth-out` | warning | Audio ≠ `none`, `mix.boothLevel` but `boothOut` false | Booth knob with no booth output | `setSystem { boothOut: true }` |
