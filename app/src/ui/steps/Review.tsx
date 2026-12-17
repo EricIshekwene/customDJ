@@ -1,9 +1,13 @@
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useBuilder, usePrice, useResolved, useVerdict } from '../../core/store';
 import type { PrimitiveKind } from '../../core/types';
 import { IssueList } from '../BuildCheck';
 import { Section } from '../controls/Section';
+import { IconCopy } from '../icons';
 import { ESTIMATE_NOTE, PriceBreakdownView } from '../PriceTicker';
-import { usd } from '../uiState';
+import { parseBuildCode } from '../buildCode';
+import { copyBuildCode, usd, useUi } from '../uiState';
 
 const KIND_LABELS: Array<{ kind: PrimitiveKind; one: string; many: string }> = [
   { kind: 'jog', one: 'jog wheel', many: 'jog wheels' },
@@ -17,6 +21,50 @@ const KIND_LABELS: Array<{ kind: PrimitiveKind; one: string; many: string }> = [
   { kind: 'meter', one: 'meter', many: 'meters' },
   { kind: 'touchstrip', one: 'touch strip', many: 'touch strips' },
 ];
+
+/** Copy the build as text, or paste one back in. The textarea opens inline, nothing leaves the page. */
+function BuildCode() {
+  const showToast = useUi((s) => s.showToast);
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState('');
+  const [error, setError] = useState('');
+  const close = () => { setOpen(false); setText(''); setError(''); };
+  const load = () => {
+    const result = parseBuildCode(text);
+    if (!result.ok) { setError(result.message); return; }
+    useBuilder.getState().loadBuild(result.build);
+    close();
+    showToast('Build loaded. Undo brings back the one you had.');
+  };
+  return (
+    <Section title="Build code" hint="Your whole design as a piece of text. Keep it, share it, or open one here.">
+      <div className="button-row">
+        <button type="button" className="btn btn-fill" onClick={copyBuildCode}><IconCopy size={16} />Copy build code</button>
+        <button type="button" className="btn btn-fill" aria-expanded={open} onClick={() => (open ? close() : setOpen(true))}>Load a build code</button>
+      </div>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div className="load-sheet" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
+            <div className="load-inner">
+              <label className="load-label" htmlFor="build-code">Paste a build code</label>
+              <textarea
+                id="build-code" className="load-text" rows={5} spellCheck={false} autoFocus value={text} placeholder="Paste the code here"
+                aria-invalid={error ? true : undefined} aria-describedby={error ? 'build-code-error' : undefined}
+                onChange={(e) => { setText(e.target.value); if (error) setError(''); }}
+              />
+              {error && <p id="build-code-error" className="load-error" role="alert">{error}</p>}
+              <p className="load-note">Loading replaces the build you have now. You can undo it afterwards.</p>
+              <div className="button-row">
+                <button type="button" className="btn btn-small btn-primary" onClick={load}>Load build</button>
+                <button type="button" className="btn btn-small btn-fill" onClick={close}>Cancel</button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </Section>
+  );
+}
 
 const BASE_NAMES = { controller: 'Controller', player: 'Player', mixer: 'Mixer' } as const;
 
@@ -68,6 +116,8 @@ export default function ReviewStep() {
         </ul>
         {resolved.modules.length === 0 && <p className="quiet-note">No components yet.</p>}
       </Section>
+
+      <BuildCode />
 
       <p className="disclaimer">{ESTIMATE_NOTE} Prices, weight and power are rough figures for a one-off, made-to-order build.</p>
     </>

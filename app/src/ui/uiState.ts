@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { useBuilder } from '../core/store';
 
 /** Transient UI niceties only (sheets, toast). The build itself lives in core/store. */
 interface UiState {
@@ -29,3 +30,21 @@ export const BASE = { duration: 0.22, ease: EASE };
 export const SLOW = { duration: 0.26, ease: EASE };
 
 export const usd = (n: number): string => `$${Math.round(n).toLocaleString('en-US')}`;
+
+/** Puts the build on the clipboard as text and says how it went. */
+export async function copyBuildCode(): Promise<void> {
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(JSON.stringify(useBuilder.getState().build));
+    ok = true;
+  } catch { /* blocked by the browser */ }
+  useUi.getState().showToast(ok ? 'Build code copied to the clipboard' : 'Could not reach the clipboard. The browser blocked the copy.');
+}
+
+/** Removes a component. If the camera was zoomed in on it, pull back so the model is not left out of frame. */
+export function removeComponent(id: string): void {
+  const s = useBuilder.getState();
+  const wasSelected = s.selectedModuleId === id;
+  s.removeModule(id);
+  if (wasSelected) s.frame();
+}

@@ -28,10 +28,14 @@ export function BuildCheckPill() {
   const openIssues = useUi((s) => s.openIssues);
   const tone = toneOf(verdict);
   const count = verdict.errors + verdict.warnings;
+  const notes = verdict.issues.length - count;
+  const status = count === 0 ? 'Complete' : `${count} issue${count === 1 ? '' : 's'}`;
+  const noteText = count === 0 && notes > 0 ? `${notes} note${notes === 1 ? '' : 's'}` : '';
   return (
-    <button type="button" className="check-pill" data-tone={tone} onClick={openIssues} aria-label={`Build check: ${count === 0 ? 'complete' : `${count} issues`}. Open details`}>
+    <button type="button" className="check-pill" data-tone={tone} onClick={openIssues} aria-label={`Build check: ${status}${noteText ? `, ${noteText}` : ''}. Open details`}>
       <Ring score={verdict.score} tone={tone} />
-      <span>{count === 0 ? 'Complete' : `${count} issue${count === 1 ? '' : 's'}`}</span>
+      <span>{status}</span>
+      {noteText && <span className="check-notes num">{noteText}</span>}
     </button>
   );
 }

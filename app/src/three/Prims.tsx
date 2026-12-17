@@ -1,15 +1,17 @@
 /** One small component per primitive kind. All sit on the faceplate (y = 0 is the plate surface), local to their module group. */
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
+import type { ThreeEvent } from '@react-three/fiber';
 import { easing } from 'maath';
 import { memo, useLayoutEffect, useMemo, useRef } from 'react';
 import type { ReactNode } from 'react';
 import * as THREE from 'three';
 import { primExtent } from '../core/primitives';
+import { jogAngle, usePlay, valueOverride } from '../play/store';
 import type {
   ButtonPrim, EncoderPrim, FaderPrim, JogPrim, KnobPrim, Look, MeterPrim, PadPrim, ResolvedPrimitive, ScreenPrim, SwitchPrim, TouchStripPrim,
 } from '../core/types';
 import {
-  BOX, CYL, D2R, FLAT, SPHERE, basic, cached, disc, haloMat, lathe, lookMat, mix, phys, ringFlat, rrBox, std, touchShadows, useLed,
+  BOX, CYL, D2R, FLAT, SPHERE, basic, cached, cachedBig, dimEnv, disc, haloMat, lathe, live, lookMat, luminance, mix, pressed, ringFlat, rrBox, stageHandles, std, touchShadows, useLed,
 } from './shared';
 import { glyphTex, jogCenterTex, jogTopTex, knurlTex, screenTex } from './textures';
 
@@ -51,7 +53,7 @@ function Halo({ w, d, color, k = 1, y = 0.3 }: { w: number; d: number; color: st
 }
 
 const white = (): THREE.Material => std('white', { color: '#f4f4f6', roughness: 0.5 });
-const darkPlastic = (): THREE.Material => std('darkplastic', { color: '#0b0b0d', roughness: 0.55 });
+const darkPlastic = (): THREE.Material => cached('mat:darkplastic', () => dimEnv(new THREE.MeshStandardMaterial({ color: '#0b0b0d', roughness: 0.55 }), 0.4));
 const chrome = (): THREE.Material => std('chrome', { color: '#d9dce2', metalness: 1, roughness: 0.22 });
 const alu = (): THREE.Material => std('alu', { color: '#c4c7cd', metalness: 1, roughness: 0.34 });
 const glyphMat = (icon: string | undefined, text: string | undefined, w: number, h: number, color: string, glow: number): THREE.Material =>
@@ -62,12 +64,14 @@ const glyphMat = (icon: string | undefined, text: string | undefined, w: number,
 
 /* ------------------------------ button ------------------------------ */
 
-function Button({ p, look }: { p: ButtonPrim; look: Look }) {
+function Button({ p, look, k }: { p: ButtonPrim; look: Look; k: string }) {
   const color = p.color ?? look.accent;
   const hasLed = p.led !== 'none';
   const lit = hasLed && !!p.lit;
-  const capLed = useLed(color, lit, { base: look.buttonColor, gain: p.style === 'hard' || p.style === 'arcade' ? 0.75 : 0.55, dim: p.style === 'arcade' ? 0.12 : 0.03, roughness: p.style === 'rubber' ? 0.8 : 0.18 });
-  const rimLed = useLed(color, lit, { gain: 1.5, dim: 0.1 });
+  const capLed = useLed(color, lit, { key: k, base: look.buttonColor, gain: p.style === 'hard' || p.style === 'arcade' ? 0.75 : 0.55, dim: p.style === 'arcade' ? 0.12 : 0.03, roughness: p.style === 'rubber' ? 0.8 : 0.18 });
+  const rimLed = useLed(color, lit, { key: k, gain: 1.5, dim: 0.1 });
+  const sink = usePressSink(k);
+  const lightCap = luminance(look.buttonColor) > 0.5;
   const H = p.style === 'rubber' ? 2.6 : p.style === 'hard' ? 3.4 : p.style === 'tact' ? 1.6 : 6;
   const R = Math.min(p.w, p.h) / 2;
   const plain = p.style === 'rubber' || p.style === 'tact'
@@ -85,8 +89,10 @@ function Button({ p, look }: { p: ButtonPrim; look: Look }) {
     return (
       <>
         <mesh geometry={lathe(`arcring:${R}`, [[R, 0], [R, 2.6], [R - 1.2, 3.6], [R * 0.8, 3.2], [R * 0.8, 0]], 40)} material={darkPlastic()} />
-        <mesh geometry={lathe(`arcplg:${R}`, [[R * 0.76, 0], [R * 0.76, 5], [R * 0.66, 5.8], [R * 0.4, 5.1], [0, 4.7]], 40)} material={capLed} />
-        {showGlyph && <mesh geometry={FLAT} material={glyphMat(p.icon, p.legend, p.w, p.h, '#ffffff', 0.5)} position-y={5.9} scale={[p.w * 0.6, 1, p.h * 0.6]} userData={NS} />}
+        <group ref={sink}>
+          <mesh geometry={lathe(`arcplg:${R}`, [[R * 0.76, 0], [R * 0.76, 5], [R * 0.66, 5.8], [R * 0.4, 5.1], [0, 4.7]], 40)} material={capLed} />
+          {showGlyph && <mesh geometry={FLAT} material={glyphMat(p.icon, p.legend, p.w, p.h, '#ffffff', 0.5)} position-y={5.9} scale={[p.w * 0.6, 1, p.h * 0.6]} userData={NS} />}
+        </group>
         {hasLed && <Halo w={p.w * 2.4} d={p.h * 2.4} color={color} k={lit ? 0.9 : 0.12} />}
       </>
     );
@@ -94,10 +100,12 @@ function Button({ p, look }: { p: ButtonPrim; look: Look }) {
   return (
     <group scale={[sx, 1, oval[2]]}>
       {p.style === 'hard' && hasLed && <mesh geometry={shapeGeo(0.9, 0.7, 0.2)} material={rimLed} />}
-      <mesh geometry={shapeGeo(0, H, p.style === 'rubber' ? 0.7 : 0.45)} material={capMat} />
-      {showGlyph && (
-        <mesh geometry={FLAT} material={glyphMat(p.icon, p.legend, p.w, p.h, '#f4f4f6', lit ? 0.9 : 0.35)} position-y={H + 0.04} scale={[p.w, 1, p.h]} userData={NS} />
-      )}
+      <group ref={sink}>
+        <mesh geometry={shapeGeo(0, H, p.style === 'rubber' ? 0.7 : 0.45)} material={capMat} />
+        {showGlyph && (
+          <mesh geometry={FLAT} material={lightCap ? glyphMat(p.icon, p.legend, p.w, p.h, '#26262a', 0) : glyphMat(p.icon, p.legend, p.w, p.h, '#f4f4f6', lit ? 0.9 : 0.35)} position-y={H + 0.04} scale={[p.w, 1, p.h]} userData={NS} />
+        )}
+      </group>
       {hasLed && <Halo w={p.w * 2.1} d={p.h * 2.1} color={color} k={lit ? 0.8 : 0.08} />}
     </group>
   );
@@ -105,11 +113,12 @@ function Button({ p, look }: { p: ButtonPrim; look: Look }) {
 
 /* ------------------------------ pad ------------------------------ */
 
-function Pad({ p, look }: { p: PadPrim; look: Look }) {
+function Pad({ p, look, k }: { p: PadPrim; look: Look; k: string }) {
   const color = p.color ?? look.accent;
   const on = p.led !== 'none';
-  const rim = useLed(color, on, { gain: 1.4, dim: 0 });
-  const body = useLed(color, on && p.material === 'translucent', { base: p.material === 'translucent' ? mix(look.padColor, color, 0.35) : look.padColor, gain: 0.7, dim: 0, roughness: 0.6 });
+  const rim = useLed(color, on, { key: k, gain: 1.4, dim: 0 });
+  const sink = usePressSink(k);
+  const body = useLed(color, on && p.material === 'translucent', { key: p.material === 'translucent' ? k : undefined, base: p.material === 'translucent' ? mix(look.padColor, color, 0.35) : look.padColor, gain: 0.7, dim: 0, roughness: 0.6 });
   const s = p.size;
   const mat = p.material === 'translucent' ? body
     : p.material === 'hard' ? lookMat('pad', 'hard', { roughness: 0.14, clearcoat: 1 })
@@ -117,7 +126,9 @@ function Pad({ p, look }: { p: PadPrim; look: Look }) {
   return (
     <>
       {on && <mesh geometry={rrBox(s + 1.1, s + 1.1, 1.1, 2.9, 0.3, 2)} material={rim} />}
-      <mesh geometry={rrBox(s - 0.6, s - 0.6, p.material === 'hard' ? 3.2 : 4.2, 2.4, p.material === 'hard' ? 0.5 : 1.3, 4)} material={mat} />
+      <group ref={sink}>
+        <mesh geometry={rrBox(s - 0.6, s - 0.6, p.material === 'hard' ? 3.2 : 4.2, 2.4, p.material === 'hard' ? 0.5 : 1.3, 4)} material={mat} />
+      </group>
       {on && <Halo w={s * 1.9} d={s * 1.9} color={color} k={p.material === 'translucent' ? 0.9 : 0.5} />}
     </>
   );
@@ -135,18 +146,20 @@ function LedRing({ r, color, lit = true }: { r: number; color: string; lit?: boo
   );
 }
 
-function Knob({ p, look }: { p: KnobPrim; look: Look }) {
+function Knob({ p, look, k: pk }: { p: KnobPrim; look: Look; k: string }) {
   const R = p.diameter / 2, H = p.height;
   const spin = useRef<THREE.Group>(null!);
-  const angle = -((p.value ?? 0.5) - 0.5) * 270 * D2R;
-  useFrame((_, d) => { easing.dampAngle(spin.current.rotation, 'y', angle, 0.18, Math.min(d, 0.05)); });
+  useFrame((_, d) => {
+    const v = (live.play ? valueOverride(pk) : undefined) ?? p.value ?? 0.5;
+    easing.dampAngle(spin.current.rotation, 'y', -(v - 0.5) * 270 * D2R, live.play ? 0.05 : 0.18, Math.min(d, 0.05));
+  });
   const k = `${p.cap}:${R}:${H}`;
   let geo: THREE.BufferGeometry;
   let mat: THREE.Material = lookMat('cap', 'soft', { roughness: 0.72 });
   let lineLen = R * 0.72, lineW = 0.95, sideLine = true;
   switch (p.cap) {
     case 'chroma': geo = lathe(k, [[R, 0], [R * 0.97, H - 1], [R * 0.9, H], [0, H]], 40); mat = lookMat('cap', 'gloss', { roughness: 0.3, clearcoat: 0.6 }); sideLine = false; lineLen = R * 0.36; break;
-    case 'aluminum': geo = lathe(k, [[R, 0], [R, H - 0.9], [R - 0.9, H], [0, H]], Math.round(R * 5) * 4, { n: Math.round(R * 5), depth: 0.28, y0: 0.1, y1: H - 0.9 }); mat = alu(); sideLine = false; break;
+    case 'aluminum': { const n = Math.max(12, Math.round(R * 2.4)); geo = lathe(`${k}:v2`, [[R, 0], [R, H - 0.9], [R - 0.9, H], [0, H]], n * 6, { n, depth: Math.min(0.22, R * 0.022), y0: 0.1, y1: H - 0.9 }); mat = alu(); sideLine = false; break; }
     case 'fat': { const n = Math.max(8, Math.round(R * 1.1)); geo = lathe(k, [[R, 0], [R, H * 0.62], [R * 0.82, H * 0.78], [R * 0.74, H], [0, H]], n * 8, { n, depth: 0.7, y0: 0.01, y1: H * 0.62 }); lineLen = R * 0.6; lineW = 1.2; sideLine = false; break; }
     case 'slim': geo = lathe(k, [[R * 0.74, 0], [R * 0.66, H - 0.5], [R * 0.6, H], [0, H]], 32); lineLen = R * 0.6; break;
     case 'pointer': geo = lathe(k, [[R * 0.72, 0], [R * 0.66, H * 0.55], [R * 0.58, H * 0.62], [0, H * 0.62]], 32); sideLine = false; break;
@@ -201,16 +214,16 @@ function faderCapGeo(w: number, l: number, h: number): THREE.BufferGeometry {
   });
 }
 
-function Fader({ p, look }: { p: FaderPrim; look: Look }) {
+function Fader({ p, look, k }: { p: FaderPrim; look: Look; k: string }) {
   const cap = useRef<THREE.Group>(null!);
   const [w, l, h] = CAP_DIM[p.cap];
   const vert = p.orientation === 'vertical';
-  const v = p.value ?? 0.5;
-  const off = vert ? (0.5 - v) * p.travel : (v - 0.5) * p.travel;
   const first = useRef(true);
   useFrame((_, d) => {
+    const v = THREE.MathUtils.clamp((live.play ? valueOverride(k) : undefined) ?? p.value ?? 0.5, 0, 1);
+    const off = vert ? (0.5 - v) * p.travel : (v - 0.5) * p.travel;
     if (first.current) { cap.current.position.z = off; first.current = false; }
-    easing.damp(cap.current.position, 'z', off, 0.14, Math.min(d, 0.05));
+    easing.damp(cap.current.position, 'z', off, live.play ? 0.04 : 0.14, Math.min(d, 0.05));
   });
   const mat = p.capColor ? std(`fcap:${p.capColor}`, { color: p.capColor, roughness: 0.5 }) : lookMat('cap', p.cap === 'cross' ? 'gloss' : 'soft', p.cap === 'cross' ? { roughness: 0.3, clearcoat: 0.6 } : { roughness: 0.72 });
   void look;
@@ -250,7 +263,9 @@ function Instances({ k, make }: { k: string; make: () => THREE.InstancedMesh }) 
   return <primitive object={obj} />;
 }
 
-function Jog({ p, look }: { p: JogPrim; look: Look }) {
+function Jog({ p, look, deck }: { p: JogPrim; look: Look; deck: number }) {
+  const spin = useRef<THREE.Group>(null!);
+  useFrame(() => { spin.current.rotation.y = live.play ? -jogAngle(deck) : 0; });
   const R = p.diameter / 2;
   const H = p.motorized ? Math.max(p.height, 22) : p.height;
   const taper = p.motorized ? R * 0.02 : Math.min(7, R * 0.075);
@@ -271,10 +286,10 @@ function Jog({ p, look }: { p: JogPrim; look: Look }) {
     : std(`jogwall:${wallColor}:${p.side}`, { color: wallColor, roughness: p.side === 'smooth' ? 0.32 : 0.62, metalness: p.side === 'smooth' ? 0.3 : 0 });
   const hasCenter = p.center !== 'none';
   const tt = jogTopTex(p.top, p.top === 'touch-metal' || p.top === 'acrylic' ? undefined : p.color, p.engraving, p.diameter, hasCenter);
-  const topMat = cached(`jogtopmat:${tt.map.uuid}:${p.top}`, () => {
-    if (p.top === 'touch-metal') return new THREE.MeshPhysicalMaterial({ map: tt.map, bumpMap: tt.bump, bumpScale: 0.35, metalness: 1, roughness: 0.36, anisotropy: 0.4, envMapIntensity: 0.8 });
+  const topMat = cachedBig(`jogtopmat:${tt.map.uuid}:${p.top}`, () => {
+    if (p.top === 'touch-metal') return dimEnv(new THREE.MeshPhysicalMaterial({ map: tt.map, bumpMap: tt.bump, bumpScale: 0.35, metalness: 1, roughness: 0.36, anisotropy: 0.4 }), 0.6);
     if (p.top === 'vinyl') return new THREE.MeshPhysicalMaterial({ map: tt.map, bumpMap: tt.bump, bumpScale: 0.6, metalness: 0.2, roughness: 0.36, clearcoat: 0.35, clearcoatRoughness: 0.3, sheen: 0.4 });
-    if (p.top === 'acrylic') return new THREE.MeshPhysicalMaterial({ map: tt.map, transparent: true, opacity: 0.62, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03 });
+    if (p.top === 'acrylic') return new THREE.MeshPhysicalMaterial({ map: tt.map, transparent: true, opacity: 0.46, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03 });
     return new THREE.MeshStandardMaterial({ map: tt.map, bumpMap: tt.bump, bumpScale: 1.2, roughness: 0.85 });
   });
   const dimpleKey = `dimple:${R}:${H}:${taper}:${p.motorized}`;
@@ -307,14 +322,16 @@ function Jog({ p, look }: { p: JogPrim; look: Look }) {
       {p.ring === 'halo' && <mesh geometry={ringFlat(R - 2, R + 7, 96)} material={ringLed} position-y={0.45} userData={NS} />}
       <mesh geometry={lathe(`jogbase:${R}`, [[R + 0.9, 0], [R + 0.9, 1.2], [R - 2, 1.6], [0, 1.6]], 96)} material={darkPlastic()} />
       <group position-y={1.2}>
-        <mesh geometry={wall} material={wallMat} />
-        {dots && <Instances k={dimpleKey} make={makeDots} />}
-        {p.top === 'acrylic' && <mesh geometry={disc(Rt - 3, 64)} material={ringLed} position-y={H - 2.2} userData={NS} />}
-        <mesh geometry={disc(Rt - 1.7, 96)} material={topMat} position-y={H + 0.03} userData={NS} />
+        <group ref={spin}>
+          <mesh geometry={wall} material={wallMat} />
+          {dots && <Instances k={dimpleKey} make={makeDots} />}
+          {p.top === 'acrylic' && <mesh geometry={disc(Rt - 3, 64)} material={ringLed} position-y={H - 2.2} userData={NS} />}
+          <mesh geometry={disc(Rt - 1.7, 96)} material={topMat} position-y={H + 0.03} userData={NS} />
+        </group>
         {hasCenter && (
           <>
             <mesh geometry={disc(Rt * 0.39, 64)} position-y={H + 0.08} userData={NS}
-              material={cached(`jogcm:${p.center}:${ringColor}`, () => new THREE.MeshPhysicalMaterial({ color: '#000', emissive: '#fff', emissiveMap: jogCenterTex(p.center, ringColor), emissiveIntensity: 1.3, roughness: 0.2, clearcoat: 0.5, envMapIntensity: 0.4 }))} />
+              material={cachedBig(`jogcm:${p.center}:${ringColor}`, () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#000', emissive: '#fff', emissiveMap: jogCenterTex(p.center, ringColor), emissiveIntensity: 1.3, roughness: 0.2, clearcoat: 0.5 }), 0.14))} />
             <mesh geometry={ringFlat(Rt * 0.39, Rt * 0.39 + 1.1, 64)} material={chrome()} position-y={H + 0.1} userData={NS} />
           </>
         )}
@@ -330,12 +347,12 @@ function Screen({ p, look }: { p: ScreenPrim; look: Look }) {
   const W = p.w + p.bezel * 2, D = p.h + p.bezel * 2;
   const tilt = p.tilt * D2R;
   const T = D * Math.tan(tilt) + 1.4;
-  const mat = cached(`screenmat:${p.content}:${Math.round(p.w)}:${Math.round(p.h)}:${look.accent}`, () =>
-    new THREE.MeshPhysicalMaterial({ color: '#000', emissive: '#fff', emissiveMap: screenTex(p.content, p.w, p.h, look.accent), emissiveIntensity: 1.25, roughness: 0.2, clearcoat: 0.5, clearcoatRoughness: 0.06, envMapIntensity: 0.4 }));
+  const mat = cachedBig(`screenmat:${p.content}:${Math.round(p.w)}:${Math.round(p.h)}:${look.accent}`, () =>
+    dimEnv(new THREE.MeshPhysicalMaterial({ color: '#000', emissive: '#fff', emissiveMap: screenTex(p.content, p.w, p.h, look.accent), emissiveIntensity: 1.25, roughness: 0.2, clearcoat: 0.5, clearcoatRoughness: 0.06 }), 0.14));
   return (
     <group position={[0, 1.4, D / 2]} rotation-x={tilt}>
       <group position={[0, -T, -D / 2]}>
-        <mesh geometry={rrBox(W, D, T, 2.2, 0.5, 3)} material={phys('bezel', { color: '#08080a', roughness: 0.22, clearcoat: 0.8 })} />
+        <mesh geometry={rrBox(W, D, T, 2.2, 0.5, 3)} material={cached('mat:bezel', () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#08080a', roughness: 0.22, clearcoat: 0.8 }), 0.3))} />
         <mesh geometry={FLAT} material={mat} position-y={T + 0.04} scale={[p.w, 1, p.h]} userData={NS} />
       </group>
       <Halo w={W * 1.25} d={D * 1.5} color="#7fa8ff" k={0.22} y={-1.1} />
@@ -394,7 +411,7 @@ function TouchStrip({ p, look }: { p: TouchStripPrim; look: Look }) {
   }, [n, p.length, look.accent]);
   return (
     <group rotation-y={vert ? Math.PI / 2 : 0}>
-      <mesh geometry={rrBox(p.length, p.w, 1.2, Math.min(2, p.w / 2 - 0.1), 0.3, 2)} material={phys('strip', { color: '#060607', roughness: 0.1, clearcoat: 1 })} />
+      <mesh geometry={rrBox(p.length, p.w, 1.2, Math.min(2, p.w / 2 - 0.1), 0.3, 2)} material={cached('mat:strip', () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#060607', roughness: 0.1, clearcoat: 1 }), 0.25))} />
       {p.leds && <primitive object={obj} />}
       {p.leds && <Halo w={p.length * 0.6} d={p.w * 3} color={look.accent} k={0.3} />}
     </group>
@@ -439,25 +456,122 @@ function Switch({ p }: { p: SwitchPrim }) {
   );
 }
 
+/* ------------------------------ play mode ------------------------------ */
+
+const PLAYABLE = new Set(['button', 'pad', 'knob', 'encoder', 'fader', 'jog', 'touchstrip', 'switch']);
+
+/** eases a cap ~1 mm into the plate while its control is held in play mode */
+function usePressSink(key: string): React.RefObject<THREE.Group | null> {
+  const ref = useRef<THREE.Group>(null);
+  useFrame((_, d) => {
+    const g = ref.current;
+    if (!g) return;
+    const goal = live.play && pressed.has(key) ? -1 : 0;
+    if (g.position.y !== goal) {
+      g.position.y += (goal - g.position.y) * (1 - Math.exp(-Math.min(d, 0.05) * 40));
+      if (Math.abs(g.position.y - goal) < 0.005) g.position.y = goal;
+    }
+  });
+  return ref;
+}
+
+const pv = new THREE.Vector3();
+/** invisible hit volume over one control: in play mode the pointer operates the control instead of selecting the module */
+function PlayHit({ rp, w, d }: { rp: ResolvedPrimitive; w: number; d: number }) {
+  const camera = useThree((s) => s.camera);
+  const gl = useThree((s) => s.gl);
+  const p = rp.prim;
+  const round = p.kind === 'jog' || p.kind === 'knob' || p.kind === 'encoder';
+  const h = p.kind === 'jog' ? Math.max(p.height, p.motorized ? 22 : 0) + 3 : p.kind === 'knob' || p.kind === 'encoder' ? p.height + 1 : p.kind === 'fader' ? 14 : p.kind === 'switch' ? 10 : 6;
+  const onDown = (e: ThreeEvent<PointerEvent>): void => {
+    if (e.button !== 0) return;
+    e.stopPropagation();
+    const key = rp.key, id = e.pointerId, el = gl.domElement;
+    const api = usePlay.getState();
+    if (stageHandles.controls) stageHandles.controls.enabled = false;
+    try { el.setPointerCapture(id); } catch { /* pointer already gone */ }
+    const rect = el.getBoundingClientRect();
+    const mount = e.eventObject.parent!;
+    mount.updateWorldMatrix(true, false);
+    const toScreen = (x: number, y: number, z: number): [number, number] => {
+      pv.set(x, y, z).applyMatrix4(mount.matrixWorld).project(camera);
+      return [rect.left + ((pv.x + 1) / 2) * rect.width, rect.top + ((1 - pv.y) / 2) * rect.height];
+    };
+    // screen-space travel axis (value 0 -> value 1) for linear controls
+    let ax = 0, ay = 0, len2 = 1;
+    if (p.kind === 'fader' || p.kind === 'touchstrip') {
+      const t = (p.kind === 'fader' ? p.travel : p.length) / 2;
+      const along = p.orientation === 'vertical';
+      const a = along ? toScreen(0, 0, t) : toScreen(-t, 0, 0), b = along ? toScreen(0, 0, -t) : toScreen(t, 0, 0);
+      ax = b[0] - a[0]; ay = b[1] - a[1]; len2 = Math.max(1, ax * ax + ay * ay);
+    }
+    const centre = p.kind === 'jog' ? toScreen(0, h, 0) : [0, 0];
+    let lx = e.clientX, ly = e.clientY;
+    let la = Math.atan2(ly - centre[1], lx - centre[0]);
+    pressed.add(key);
+    api.press(key);
+    el.style.cursor = p.kind === 'button' || p.kind === 'pad' || p.kind === 'switch' ? 'pointer' : 'grabbing';
+    const move = (ev: PointerEvent): void => {
+      if (ev.pointerId !== id) return;
+      const dx = ev.clientX - lx, dy = ev.clientY - ly;
+      lx = ev.clientX; ly = ev.clientY;
+      if (p.kind === 'fader' || p.kind === 'touchstrip') { const dv = (dx * ax + dy * ay) / len2; if (dv) usePlay.getState().turn(key, dv); }
+      else if (p.kind === 'knob' || p.kind === 'encoder') { if (dy) usePlay.getState().turn(key, -dy / 150); }
+      else if (p.kind === 'jog') {
+        if (Math.hypot(lx - centre[0], ly - centre[1]) < 6) return; // too close to the spindle for a stable angle
+        const a = Math.atan2(ly - centre[1], lx - centre[0]);
+        let da = a - la;
+        if (da > Math.PI) da -= Math.PI * 2; else if (da < -Math.PI) da += Math.PI * 2;
+        la = a;
+        if (da) usePlay.getState().turn(key, da);
+      }
+    };
+    const up = (ev: Event): void => {
+      if (ev.type !== 'blur' && (ev as PointerEvent).pointerId !== id) return;
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+      window.removeEventListener('blur', up);
+      try { if (el.hasPointerCapture(id)) el.releasePointerCapture(id); } catch { /* already released */ }
+      if (stageHandles.controls) stageHandles.controls.enabled = true;
+      el.style.cursor = '';
+      pressed.delete(key);
+      usePlay.getState().release(key);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    window.addEventListener('blur', up);
+  };
+  return (
+    <mesh visible={false} geometry={round ? CYL : BOX} position-y={h / 2} scale={round ? [w / 2, h, d / 2] : [w, h, d]} userData={NS}
+      onPointerDown={onDown}
+      onPointerOver={(e) => { e.stopPropagation(); if (!pressed.size) gl.domElement.style.cursor = 'pointer'; }}
+      onPointerOut={() => { if (!pressed.size) gl.domElement.style.cursor = ''; }}
+      onClick={(e) => e.stopPropagation()} />
+  );
+}
+
 /* ------------------------------ dispatcher ------------------------------ */
 
-export const PrimView = memo(function PrimView({ rp, ox, oy, look }: { rp: ResolvedPrimitive; ox: number; oy: number; look: Look }) {
+export const PrimView = memo(function PrimView({ rp, ox, oy, look, deck }: { rp: ResolvedPrimitive; ox: number; oy: number; look: Look; deck: number }) {
+  const play = usePlay((s) => s.enabled);
   const p = rp.prim;
   if (p.kind === 'label') return null;
   const e = primExtent(p);
   const sy = p.kind === 'jog' || p.kind === 'knob' || p.kind === 'encoder' ? p.height : 1;
   let node: ReactNode;
   switch (p.kind) {
-    case 'button': node = <Button p={p} look={look} />; break;
-    case 'pad': node = <Pad p={p} look={look} />; break;
-    case 'knob': node = <Knob p={p} look={look} />; break;
+    case 'button': node = <Button p={p} look={look} k={rp.key} />; break;
+    case 'pad': node = <Pad p={p} look={look} k={rp.key} />; break;
+    case 'knob': node = <Knob p={p} look={look} k={rp.key} />; break;
     case 'encoder': node = <Encoder p={p} look={look} />; break;
-    case 'fader': node = <Fader p={p} look={look} />; break;
-    case 'jog': node = <Jog p={p} look={look} />; break;
+    case 'fader': node = <Fader p={p} look={look} k={rp.key} />; break;
+    case 'jog': node = <Jog p={p} look={look} deck={deck} />; break;
     case 'screen': node = <Screen p={p} look={look} />; break;
     case 'meter': node = <Meter p={p} />; break;
     case 'touchstrip': node = <TouchStrip p={p} look={look} />; break;
     case 'switch': node = <Switch p={p} />; break;
   }
-  return <Mount x={rp.fx - ox} z={rp.fy - oy} rot={rp.frot} sx={e.w || 1} sy={sy} sz={e.h || 1}>{node}</Mount>;
+  return <Mount x={rp.fx - ox} z={rp.fy - oy} rot={rp.frot} sx={e.w || 1} sy={sy} sz={e.h || 1}>{node}{play && PLAYABLE.has(p.kind) && <PlayHit rp={rp} w={e.w || 1} d={e.h || 1} />}</Mount>;
 });

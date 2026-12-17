@@ -8,16 +8,16 @@ import * as THREE from 'three';
 import { rectsOverlap } from '../core/resolve';
 import { useBuilder, useResolved } from '../core/store';
 import { deriveConnectors } from '../core/system';
+import { litOverride, usePlay } from '../play/store';
 import type { Chassis, Engraving, Look, ResolvedBuild, ResolvedModule } from '../core/types';
 import { PrimView } from './Prims';
 import {
-  CYL, D2R, FLAT, SANS, basic, haloMats, leds, live, lookMats, luminance, rrBand, rrBox, rrFlat, rrShape, std, surfaceParams, touchShadows,
+  CYL, D2R, FLAT, SANS, basic, cachedBig, envMats, haloMats, leds, live, lookMats, luminance, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows,
 } from './shared';
-import { PRINT_MARGIN, createFaceTextures, drawModulePrint, groundShadowTex, socketsTex, woodTex } from './textures';
+import { PRINT_MARGIN, createFaceTextures, drawModulePrint, groundShadowTex, socketsNaturalWidth, socketsTex, woodTex } from './textures';
 
 const FEET = 3;
-/** shared camera / plate handles (also used by the dev harness) */
-export const stageHandles = { controls: null as CameraControls | null, plate: new THREE.Plane(), body: null as THREE.Group | null };
+export { stageHandles };
 if (import.meta.env.DEV) (window as unknown as { __stage: typeof stageHandles }).__stage = stageHandles;
 
 /* ------------------------------------------------------------------ */
@@ -36,7 +36,7 @@ function Ticker({ look }: { look: Look }) {
   live.glow = look.glow;
   const targets = useMemo(() => ({ cap: new THREE.Color(), button: new THREE.Color(), pad: new THREE.Color() }), []);
   targets.cap.set(look.capColor); targets.button.set(look.buttonColor); targets.pad.set(look.padColor);
-  useLayoutEffect(() => { gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true; }, [gl]);
+  useLayoutEffect(() => { gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true; gl.domElement.style.touchAction = 'none'; }, [gl]);
   useEffect(() => { touchShadows(2); }, [stage, ch]);
   useLayoutEffect(() => {
     const c = key.current.shadow.camera;
@@ -44,19 +44,34 @@ function Ticker({ look }: { look: Look }) {
     c.left = -r; c.right = r; c.top = r; c.bottom = -r; c.near = 100; c.far = 3000;
     c.updateProjectionMatrix();
   }, [ch.width, ch.depth]);
-  useFrame((s, d) => {
+  useFrame((_, d) => {
     const dt = Math.min(d, 0.05), k = 1 - Math.exp(-dt * 7);
-    live.now = s.clock.elapsedTime;
+    live.now += dt; // animation time: dt is clamped, so on a slow device the shadow window still outlasts the eased motion
     live.club += (live.clubTarget - live.club) * (1 - Math.exp(-dt * 4));
     const club = live.club;
     for (const m of lookMats) m.mat.color.lerp(targets[m.src], k);
+    const play = usePlay.getState().enabled;
+    if (live.play && !play) pressed.clear();
+    live.play = play;
+    const kLed = play ? 1 - Math.exp(-dt * 22) : k;
     for (const l of leds) {
       l.mat.emissive.lerp(l.target, k);
-      const goal = l.level * l.gain * live.glow * (1.1 + club * 1.5);
-      l.mat.emissiveIntensity += (goal - l.mat.emissiveIntensity) * k;
+      let level = l.level;
+      if (play && l.key) {
+        const ov = litOverride(l.key);
+        if (ov !== undefined) level = ov ? 1 : l.dim;
+        if (pressed.has(l.key)) level = Math.max(level, 0.75) * 1.6;
+      }
+      const goal = level * l.gain * (play ? Math.max(live.glow, 0.6) : live.glow) * (1.1 + club * 1.5);
+      l.mat.emissiveIntensity += (goal - l.mat.emissiveIntensity) * kLed;
     }
     for (const h of haloMats) h.opacity = (h.userData.k as number) * (0.1 + 1.7 * club) * live.glow;
     scene.environmentIntensity = 1 - club * 0.66;
+    const env = scene.environment;
+    if (env) for (const m of envMats) {
+      if (m.envMap !== env) { m.envMap = env; m.needsUpdate = true; }
+      m.envMapIntensity = (m.userData.envK as number) * scene.environmentIntensity;
+    }
     key.current.intensity = 2.1 - club * 1.5;
     fill.current.intensity = 0.55 - club * 0.47;
     rim.current.intensity = 0.7 - club * 0.2;
@@ -96,8 +111,8 @@ function Sockets({ r, light }: { r: ResolvedBuild; light: boolean }) {
       {(['rear', 'front'] as const).map((face) => {
         const list = all.filter((c) => c.face === face);
         if (!list.length) return null;
-        const w = Math.min(ch.width - ch.corner * 2 - 10, Math.max(80, list.length * 62));
         const h = Math.max(10, H - 5);
+        const w = socketsNaturalWidth(list, Math.max(60, ch.width - ch.corner * 2 - 10));
         const tex = socketsTex(list, Math.round(w), Math.round(h), light);
         const x = face === 'front' ? ch.width / 2 - ch.corner - 14 - w / 2 : 0;
         return (
@@ -111,7 +126,7 @@ function Sockets({ r, light }: { r: ResolvedBuild; light: boolean }) {
   );
 }
 function basicLit(tex: THREE.Texture): THREE.Material {
-  return std(`sock:${tex.uuid}`, { map: tex, transparent: true, roughness: 0.45, metalness: 0.2, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false });
+  return cachedBig(`sock:${tex.uuid}`, () => new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.45, metalness: 0.2, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false }));
 }
 
 function ChassisBody({ r }: { r: ResolvedBuild }) {
@@ -159,7 +174,7 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
     <group ref={group}>
       <mesh geometry={bodyGeo} material={bodyMat} castShadow receiveShadow />
       <mesh geometry={faceGeo} material={faceMat} position-y={bodyH} receiveShadow
-        onClick={(e) => { if (e.delta < 4) { e.stopPropagation(); useBuilder.getState().select(null); } }}
+        onClick={(e) => { if (e.delta < 4) { e.stopPropagation(); if (!usePlay.getState().enabled) useBuilder.getState().select(null); } }}
         onPointerOver={() => useBuilder.getState().hover(null)} />
       {ch.sideCheeks !== 'none' && [-1, 1].map((s) => (
         <mesh key={s} geometry={cheekGeo} material={cheekMat} position={[s * (ch.width / 2 + 4), -1, 0]} castShadow receiveShadow />
@@ -176,19 +191,20 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
 /* Modules                                                              */
 /* ------------------------------------------------------------------ */
 
-const ModulePrims = memo(function ModulePrims({ rm, look }: { rm: ResolvedModule; sig: string; look: Look }) {
-  const print = useMemo(() => drawModulePrint(rm, look), [rm, look]);
+const ModulePrims = memo(function ModulePrims({ rm, look, face }: { rm: ResolvedModule; sig: string; look: Look; face: string }) {
+  const print = useMemo(() => drawModulePrint(rm, look, face), [rm, look, face]);
   useEffect(() => () => print.tex.dispose(), [print]);
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: print.tex, transparent: true, roughness: 0.7, depthWrite: false }), [print]);
+  // matte ink: diffuse only, so a printed shadow can never catch the softbox and read lighter than the plate under it
+  const mat = useMemo(() => new THREE.MeshLambertMaterial({ map: print.tex, transparent: true, depthWrite: false, emissive: '#ffffff', emissiveMap: print.tex, emissiveIntensity: 0.1 }), [print]);
   useEffect(() => () => mat.dispose(), [mat]);
   const b = rm.bounds;
   return (
     <>
       <mesh geometry={FLAT} material={mat} position={[b.w / 2, 0.06, b.h / 2]} scale={[print.w, 1, print.h]} receiveShadow renderOrder={1} />
-      {rm.primitives.map((rp) => <PrimView key={rp.key} rp={rp} ox={b.x} oy={b.y} look={look} />)}
+      {rm.primitives.map((rp) => <PrimView key={rp.key} rp={rp} ox={b.x} oy={b.y} look={look} deck={rm.placed.deck ?? 1} />)}
     </>
   );
-}, (a, b) => a.sig === b.sig && a.look === b.look);
+}, (a, b) => a.sig === b.sig && a.look === b.look && a.face === b.face);
 
 const COL = { hover: new THREE.Color('#ffffff'), ok: new THREE.Color('#30d158'), bad: new THREE.Color('#ff453a'), warn: new THREE.Color('#ffb020') };
 
@@ -200,17 +216,13 @@ const hit = new THREE.Vector3();
 const inv = new THREE.Matrix4();
 const localRay = new THREE.Ray();
 
-function ModuleGroup({ rm, look, W, D }: { rm: ResolvedModule; look: Look; W: number; D: number }) {
+function ModuleGroup({ rm, look, W, D, face }: { rm: ResolvedModule; look: Look; W: number; D: number; face: string }) {
   const id = rm.placed.id;
   const selected = useBuilder((s) => s.selectedModuleId === id);
   const hovered = useBuilder((s) => s.hoveredModuleId === id);
   const dragging = useBuilder((s) => s.dragging && s.selectedModuleId === id);
   const highlighted = useBuilder((s) => s.highlightModuleIds.includes(id));
-  const overlapping = useBuilder((s) => {
-    if (!(s.dragging && s.selectedModuleId === id)) return false;
-    return false;
-  });
-  void overlapping;
+  const play = usePlay((s) => s.enabled);
   const camera = useThree((s) => s.camera);
   const gl = useThree((s) => s.gl);
   const group = useRef<THREE.Group>(null!);
@@ -235,6 +247,7 @@ function ModuleGroup({ rm, look, W, D }: { rm: ResolvedModule; look: Look; W: nu
     else if (highlighted) { col = COL.warn; op = 0.55 + 0.45 * Math.sin(s.clock.elapsedTime * 6); fillOp = 0.1; }
     else if (selected) { col = st.accent; op = 1; fillOp = 0.05; }
     else if (hovered) { op = 0.4; grow = 1; }
+    if (play) { op = 0; fillOp = 0; }
     const k = 1 - Math.exp(-dt * 14);
     lineMat.opacity += (op - lineMat.opacity) * k;
     fillMat.opacity += (fillOp - fillMat.opacity) * k;
@@ -265,6 +278,8 @@ function ModuleGroup({ rm, look, W, D }: { rm: ResolvedModule; look: Look; W: nu
     };
     const ds: DragState = { id, startX: e.clientX, startY: e.clientY, active: false, offX: 0, offY: 0, pointerId: e.pointerId };
     drag.current = ds;
+    // keep receiving this pointer (mouse, pen or touch) even when it leaves the canvas
+    try { el.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
     const move = (ev: PointerEvent): void => {
       if (ev.pointerId !== ds.pointerId) return;
       const st0 = useBuilder.getState();
@@ -287,20 +302,28 @@ function ModuleGroup({ rm, look, W, D }: { rm: ResolvedModule; look: Look; W: nu
       const y = THREE.MathUtils.clamp(hit.z + rb.chassis.depth / 2 + ds.offY, 0, Math.max(0, rb.chassis.depth - bh));
       st0.moveModule(id, x, y, true);
     };
-    const up = (ev: PointerEvent): void => {
-      if (ev.pointerId !== ds.pointerId) return;
+    const up = (ev: Event): void => {
+      const pe = ev as PointerEvent;
+      if (ev.type !== 'blur' && pe.pointerId !== ds.pointerId) return;
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
       window.removeEventListener('pointercancel', up);
+      window.removeEventListener('blur', up);
+      el.removeEventListener('lostpointercapture', lost);
+      try { if (el.hasPointerCapture(ds.pointerId)) el.releasePointerCapture(ds.pointerId); } catch { /* already released */ }
       if (stageHandles.controls) stageHandles.controls.enabled = true;
       const st0 = useBuilder.getState();
       if (ds.active) { st0.setDragging(false); drag.justDragged = performance.now(); el.style.cursor = ''; }
       else if (ev.type === 'pointerup') st0.select(id);
       drag.current = null;
     };
+    // capture lost without a pointerup (pointer removed, OS gesture): end the drag cleanly
+    const lost = (ev: PointerEvent): void => { if (drag.current === ds && ev.pointerId === ds.pointerId) setTimeout(() => { if (drag.current === ds) up(new Event('blur')); }, 0); };
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', up);
+    window.addEventListener('blur', up);
+    el.addEventListener('lostpointercapture', lost);
   };
   const boundsRef = useRef(b);
   boundsRef.current = b;
@@ -309,18 +332,24 @@ function ModuleGroup({ rm, look, W, D }: { rm: ResolvedModule; look: Look; W: nu
   const hitH = 14;
   return (
     <group ref={group}>
-      <ModulePrims rm={rm} sig={sig} look={look} />
+      <ModulePrims rm={rm} sig={sig} look={look} face={face} />
       <mesh ref={outline} geometry={rrBand(b.w + 2, b.h + 2, 5, selected || dragging ? 0.9 : 0.6)} material={lineMat} position={[b.w / 2, 0.2, b.h / 2]} renderOrder={4} userData={{ ns: 1 }} />
       <mesh ref={fillRef} geometry={rrFlat(b.w + 2, b.h + 2, 5)} material={fillMat} position={[b.w / 2, 0.16, b.h / 2]} renderOrder={2} userData={{ ns: 1 }} />
-      <mesh visible={false} position={[b.w / 2, hitH / 2, b.h / 2]} scale={[b.w, hitH, b.h]}
-        onPointerDown={onDown}
-        onPointerOver={(e) => { e.stopPropagation(); if (!drag.current) useBuilder.getState().hover(id); }}
-        onPointerOut={() => { const s = useBuilder.getState(); if (s.hoveredModuleId === id && !drag.current) s.hover(null); }}
-        onClick={(e) => e.stopPropagation()}
-        onDoubleClick={(e) => { e.stopPropagation(); useBuilder.getState().focusModule(id); }}>
-        <boxGeometry args={[1, 1, 1]} />
-      </mesh>
-      {selected && !dragging && (
+      {!play && (
+        <mesh visible={false} position={[b.w / 2, hitH / 2, b.h / 2]} scale={[b.w, hitH, b.h]}
+          onPointerDown={onDown}
+          onPointerOver={(e) => { e.stopPropagation(); if (!drag.current) useBuilder.getState().hover(id); }}
+          onPointerOut={() => { const s = useBuilder.getState(); if (s.hoveredModuleId === id && !drag.current) s.hover(null); }}
+          onClick={(e) => {
+            e.stopPropagation();
+            // a touch tap selects (touch only drags a part that is already selected, so one finger can still orbit)
+            if (e.delta < 6 && performance.now() - drag.justDragged > 250) useBuilder.getState().select(id);
+          }}
+          onDoubleClick={(e) => { e.stopPropagation(); useBuilder.getState().focusModule(id); }}>
+          <boxGeometry args={[1, 1, 1]} />
+        </mesh>
+      )}
+      {selected && !dragging && !play && (
         <Html position={[b.w / 2, 26, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: 'none' }}>
           <div style={{ font: `600 12px ${SANS}`, color: '#fff', background: 'rgba(20,20,24,0.82)', padding: '5px 10px', borderRadius: 999, whiteSpace: 'nowrap', boxShadow: '0 4px 14px rgba(0,0,0,0.25)', backdropFilter: 'blur(8px)', letterSpacing: '0.01em', transform: 'translateY(-6px)' }}>
             <span style={{ display: 'inline-block', width: 7, height: 7, borderRadius: 4, background: look.accent, marginRight: 7 }} />
@@ -345,12 +374,14 @@ function Modules({ r }: { r: ResolvedBuild }) {
   stageHandles.plate.set(THREE.Object3D.DEFAULT_UP, -ch.height);
   const hover = useBuilder((s) => s.hoveredModuleId);
   const gl = useThree((s) => s.gl);
-  useEffect(() => { if (!dragging) gl.domElement.style.cursor = hover ? 'grab' : ''; }, [hover, dragging, gl]);
+  const play = usePlay((s) => s.enabled);
+  useEffect(() => { if (!dragging) gl.domElement.style.cursor = hover && !play ? 'grab' : ''; }, [hover, dragging, gl, play]);
+  useEffect(() => { if (play) useBuilder.getState().hover(null); }, [play]);
   return (
     <group ref={deck}>
       {r.modules.map((rm) => {
         (rm as ResolvedModule & { __bad?: boolean }).__bad = dragging && sel === rm.placed.id && r.modules.some((o) => o !== rm && rectsOverlap(rm.bounds, o.bounds));
-        return <ModuleGroup key={rm.placed.id} rm={rm} look={r.build.look} W={ch.width} D={ch.depth} />;
+        return <ModuleGroup key={rm.placed.id} rm={rm} look={r.build.look} W={ch.width} D={ch.depth} face={ch.skin.pattern === 'none' ? ch.faceColor : ch.skin.colorA} />;
       })}
     </group>
   );
@@ -518,12 +549,12 @@ export default function Stage() {
       <div style={{ position: 'absolute', inset: 0, background: BACKDROP.studio }} />
       <div style={{ position: 'absolute', inset: 0, background: BACKDROP.club, opacity: stage === 'club' ? 1 : 0, transition: 'opacity 0.9s ease' }} />
       <Canvas
-        style={{ position: 'absolute', inset: 0 }}
+        style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
         dpr={[1, 2]}
         shadows="percentage"
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         camera={{ fov: 30, near: 20, far: 12000, position: [-900, 900, 1400] }}
-        onPointerMissed={(e) => { if (e.type === 'click' && performance.now() - drag.justDragged > 250) useBuilder.getState().select(null); }}
+        onPointerMissed={(e) => { if (e.type === 'click' && performance.now() - drag.justDragged > 250 && !usePlay.getState().enabled) useBuilder.getState().select(null); }}
       >
         <Scene />
       </Canvas>

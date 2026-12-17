@@ -13,7 +13,7 @@ import EngraveStep from './steps/Engrave';
 import LayoutStep from './steps/Layout';
 import LookStep from './steps/Look';
 import ReviewStep from './steps/Review';
-import { SLOW, useUi } from './uiState';
+import { SLOW, copyBuildCode, useUi } from './uiState';
 
 const STEPS: Array<{ id: StepId; label: string; view: () => React.JSX.Element }> = [
   { id: 'base', label: 'Base', view: BaseStep },
@@ -24,15 +24,6 @@ const STEPS: Array<{ id: StepId; label: string; view: () => React.JSX.Element }>
   { id: 'review', label: 'Review', view: ReviewStep },
 ];
 
-async function copyText(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 export default function Panel() {
   const step = useBuilder((s) => s.step);
   const mode = useBuilder((s) => s.mode);
@@ -40,7 +31,6 @@ export default function Panel() {
   const setMode = useBuilder((s) => s.setMode);
   const catalogOpen = useUi((s) => s.catalogOpen);
   const issuesOpen = useUi((s) => s.issuesOpen);
-  const showToast = useUi((s) => s.showToast);
 
   const index = Math.max(0, STEPS.findIndex((s) => s.id === step));
   const [nav, setNav] = useState({ index, dir: 1 });
@@ -55,11 +45,6 @@ export default function Panel() {
 
   const StepView = STEPS[index].view;
   const isLast = index === STEPS.length - 1;
-
-  const copyBuild = async () => {
-    const ok = await copyText(JSON.stringify(useBuilder.getState().build));
-    showToast(ok ? 'Build code copied to the clipboard' : 'Could not reach the clipboard. Copy was blocked by the browser.');
-  };
 
   return (
     <aside className="panel" aria-label="Options">
@@ -105,7 +90,7 @@ export default function Panel() {
           <IconChevronLeft size={16} />Back
         </button>
         {isLast ? (
-          <button type="button" className="btn btn-primary" onClick={copyBuild}><IconCopy size={16} />Copy build code</button>
+          <button type="button" className="btn btn-primary" onClick={copyBuildCode}><IconCopy size={16} />Copy build code</button>
         ) : (
           <button type="button" className="btn btn-primary" onClick={() => setStep(STEPS[index + 1].id)}>
             Next: {STEPS[index + 1].label}<IconChevronRight size={16} />
