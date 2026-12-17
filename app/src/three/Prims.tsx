@@ -13,7 +13,7 @@ import type {
 import {
   BOX, CYL, D2R, FLAT, SPHERE, basic, cached, cachedBig, dimEnv, disc, envMats, lathe, live, lookMat, luminance, mix, pressed, ringFlat, rrBox, stageHandles, std, touchShadows, useHalo, useLed,
 } from './shared';
-import { glyphTex, jogCenterTex, jogEngraveTex, jogTopTex, knurlTex, screenTex, vinylLabelTex } from './textures';
+import { brushedTex, glyphTex, grainTex, jogCenterTex, jogEngraveTex, jogTopTex, knurlTex, screenTex, vinylLabelTex } from './textures';
 
 const ONE = new THREE.Vector3(1, 1, 1);
 const WHITE = new THREE.Color('#ffffff');
@@ -56,8 +56,15 @@ function Halo({ w, d, color, k = 1, y = 0.3, pk, on, off }: { w: number; d: numb
 
 const white = (): THREE.Material => std('white', { color: '#f4f4f6', roughness: 0.5 });
 const darkPlastic = (): THREE.Material => cached('mat:darkplastic', () => dimEnv(new THREE.MeshStandardMaterial({ color: '#0b0b0d', roughness: 0.55 }), 0.4));
-const chrome = (): THREE.Material => std('chrome', { color: '#d9dce2', metalness: 1, roughness: 0.22 });
-const alu = (): THREE.Material => std('alu', { color: '#c4c7cd', metalness: 1, roughness: 0.34 });
+const chrome = (): THREE.Material => std('chrome', { color: '#dfe2e8', metalness: 1, roughness: 0.16 });
+/** lathe-turned aluminium: fine concentric tool lines in roughness + bump (for lathe geometry) */
+const alu = (): THREE.Material => std('alu', { color: '#c9ccd2', metalness: 1, roughness: 0.52, roughnessMap: brushedTex(), bumpMap: brushedTex(), bumpScale: 0.25 });
+const SHEEN = new THREE.Color('#8c8c9a');
+/** soft-touch rubberised plastic: very diffuse, a faint velvety sheen at grazing angles, fine moulded grain. `x` = extruded geometry (mm UVs) */
+const soft = (src: 'cap' | 'button' | 'pad', x = false): THREE.MeshPhysicalMaterial =>
+  lookMat(src, x ? 'softx' : 'soft', { roughness: 0.78, sheen: 0.1, sheenRoughness: 0.38, sheenColor: SHEEN, bumpMap: x ? grainTex(0.16) : grainTex(10, 4), bumpScale: 0.22 });
+/** injection-moulded gloss / satin plastic under a clear coat */
+const gloss = (src: 'cap' | 'button' | 'pad'): THREE.MeshPhysicalMaterial => lookMat(src, 'gloss', { roughness: 0.24, clearcoat: 1, clearcoatRoughness: 0.06 });
 const glyphMat = (icon: string | undefined, text: string | undefined, w: number, h: number, color: string, glow: number): THREE.Material =>
   cached(`glyphmat:${icon}:${text}:${w}:${h}:${color}:${glow}`, () => {
     const map = glyphTex(icon, text, w, h, color);
@@ -70,14 +77,14 @@ function Button({ p, look, k }: { p: ButtonPrim; look: Look; k: string }) {
   const color = p.color ?? look.accent;
   const hasLed = p.led !== 'none';
   const lit = hasLed && !!p.lit;
-  const capLed = useLed(color, lit, { key: k, base: look.buttonColor, gain: p.style === 'hard' || p.style === 'arcade' ? 0.75 : 0.55, dim: p.style === 'arcade' ? 0.12 : 0.03, roughness: p.style === 'rubber' ? 0.8 : 0.18 });
+  const capLed = useLed(color, lit, { key: k, base: look.buttonColor, gain: p.style === 'hard' || p.style === 'arcade' ? 0.75 : 0.55, dim: p.style === 'arcade' ? 0.12 : 0.03, roughness: p.style === 'rubber' ? 0.82 : 0.22, coat: p.style === 'rubber' || p.style === 'tact' ? 0 : 1, bump: p.shape === 'round' ? undefined : grainTex(0.16), bumpScale: 0.2 });
   const rimLed = useLed(color, lit, { key: k, gain: 1.5, dim: 0.1 });
   const sink = usePressSink(k);
   const lightCap = luminance(look.buttonColor) > 0.5;
   const H = p.style === 'rubber' ? 2.6 : p.style === 'hard' ? 3.4 : p.style === 'tact' ? 1.6 : 6;
   const R = Math.min(p.w, p.h) / 2;
   const plain = p.style === 'rubber' || p.style === 'tact'
-    ? lookMat('button', 'rubber', { roughness: 0.82 })
+    ? soft('button', p.shape !== 'round')
     : lookMat('button', 'hard', { roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.08 });
   const capMat = hasLed ? capLed : plain;
   const shapeGeo = (grow: number, h: number, bevel: number): THREE.BufferGeometry =>
@@ -101,7 +108,9 @@ function Button({ p, look, k }: { p: ButtonPrim; look: Look; k: string }) {
   }
   return (
     <group scale={[sx, 1, oval[2]]}>
-      {p.style === 'hard' && hasLed && <mesh geometry={shapeGeo(0.9, 0.7, 0.2)} material={rimLed} />}
+      {p.style === 'hard' && hasLed
+        ? <mesh geometry={shapeGeo(0.9, 0.7, 0.2)} material={rimLed} />
+        : <mesh geometry={shapeGeo(0.75, 0.35, 0.12)} material={darkPlastic()} userData={NS} />}
       <group ref={sink}>
         <mesh geometry={shapeGeo(0, H, p.style === 'rubber' ? 0.7 : 0.45)} material={capMat} />
         {showGlyph && (
@@ -124,10 +133,11 @@ function Pad({ p, look, k }: { p: PadPrim; look: Look; k: string }) {
   const s = p.size;
   const mat = p.material === 'translucent' ? body
     : p.material === 'hard' ? lookMat('pad', 'hard', { roughness: 0.14, clearcoat: 1 })
-    : lookMat('pad', 'rubber', { roughness: 0.78 });
+    : soft('pad', true);
   return (
     <>
-      {on && <mesh geometry={rrBox(s + 1.1, s + 1.1, 1.1, 2.9, 0.3, 2)} material={rim} />}
+      {on ? <mesh geometry={rrBox(s + 1.1, s + 1.1, 1.1, 2.9, 0.3, 2)} material={rim} />
+        : <mesh geometry={rrBox(s + 1, s + 1, 0.4, 2.9, 0.12, 1)} material={darkPlastic()} userData={NS} />}
       <group ref={sink}>
         <mesh geometry={rrBox(s - 0.6, s - 0.6, p.material === 'hard' ? 3.2 : 4.2, 2.4, p.material === 'hard' ? 0.5 : 1.3, 4)} material={mat} />
       </group>
@@ -157,15 +167,19 @@ function Knob({ p, look, k: pk }: { p: KnobPrim; look: Look; k: string }) {
   });
   const k = `${p.cap}:${R}:${H}`;
   let geo: THREE.BufferGeometry;
-  let mat: THREE.Material = lookMat('cap', 'soft', { roughness: 0.72 });
+  let mat: THREE.Material = soft('cap');
   let lineLen = R * 0.72, lineW = 0.95, sideLine = true;
   switch (p.cap) {
-    case 'chroma': geo = lathe(k, [[R, 0], [R * 0.97, H - 1], [R * 0.9, H], [0, H]], 40); mat = lookMat('cap', 'gloss', { roughness: 0.3, clearcoat: 0.6 }); sideLine = false; lineLen = R * 0.36; break;
+    case 'chroma': geo = lathe(k, [[R, 0], [R * 0.97, H - 1], [R * 0.9, H], [0, H]], 40); mat = gloss('cap'); sideLine = false; lineLen = R * 0.36; break;
     case 'aluminum': { const n = Math.max(12, Math.round(R * 2.4)); geo = lathe(`${k}:v2`, [[R, 0], [R, H - 0.9], [R - 0.9, H], [0, H]], n * 6, { n, depth: Math.min(0.22, R * 0.022), y0: 0.1, y1: H - 0.9 }); mat = alu(); sideLine = false; break; }
     case 'fat': { const n = Math.max(8, Math.round(R * 1.1)); geo = lathe(k, [[R, 0], [R, H * 0.62], [R * 0.82, H * 0.78], [R * 0.74, H], [0, H]], n * 8, { n, depth: 0.7, y0: 0.01, y1: H * 0.62 }); lineLen = R * 0.6; lineW = 1.2; sideLine = false; break; }
     case 'slim': geo = lathe(k, [[R * 0.74, 0], [R * 0.66, H - 0.5], [R * 0.6, H], [0, H]], 32); lineLen = R * 0.6; break;
     case 'pointer': geo = lathe(k, [[R * 0.72, 0], [R * 0.66, H * 0.55], [R * 0.58, H * 0.62], [0, H * 0.62]], 32); sideLine = false; break;
-    default: geo = lathe(k, [[R, 0], [R, H * 0.16], [R * 0.84, H - 0.9], [R * 0.78, H], [0, H]], 40);
+    default: {
+      // skirt, tapered body with fine grip flutes, soft shoulder
+      const n = Math.max(14, Math.round(R * 2.6));
+      geo = lathe(`${k}:v3`, [[R + 0.7, 0], [R + 0.7, 0.6], [R, 1.3], [R, H * 0.16], [R * 0.84, H - 0.9], [R * 0.815, H - 0.3], [R * 0.76, H], [0, H]], n * 6, { n, depth: Math.min(0.28, R * 0.03), y0: H * 0.16 + 0.05, y1: H - 0.9 });
+    }
   }
   const accent = p.color ?? look.accent;
   return (
@@ -188,7 +202,7 @@ function Encoder({ p, look }: { p: EncoderPrim; look: Look }) {
   const geo = p.cap === 'soft-touch'
     ? lathe(`enc:s:${R}:${H}`, [[R, 0], [R, H - 1.2], [R - 1.2, H], [0, H]], 40)
     : lathe(`enc:k:${R}:${H}:${p.stepped}`, [[R, 0], [R, H - 1], [R - 1, H], [0, H]], n * 4, { n, depth: p.stepped ? 0.42 : 0.24, y0: 0.6, y1: H - 1 });
-  const mat = p.cap === 'soft-touch' ? lookMat('cap', 'soft', { roughness: 0.72 }) : p.cap === 'aluminum' ? alu() : std('knurl', { color: '#2b2c30', metalness: 0.9, roughness: 0.42 });
+  const mat = p.cap === 'soft-touch' ? soft('cap') : p.cap === 'aluminum' ? alu() : std('knurl', { color: '#2b2c30', metalness: 0.9, roughness: 0.5, roughnessMap: brushedTex(), bumpMap: brushedTex(), bumpScale: 0.2 });
   return (
     <>
       {p.ledRing && <LedRing r={R + (p.push ? 3 : 1.6)} color={look.accent} />}
@@ -227,7 +241,7 @@ function Fader({ p, look, k }: { p: FaderPrim; look: Look; k: string }) {
     if (first.current) { cap.current.position.z = off; first.current = false; }
     easing.damp(cap.current.position, 'z', off, live.play ? 0.04 : 0.14, Math.min(d, 0.05));
   });
-  const mat = p.capColor ? std(`fcap:${p.capColor}`, { color: p.capColor, roughness: 0.5 }) : lookMat('cap', p.cap === 'cross' ? 'gloss' : 'soft', p.cap === 'cross' ? { roughness: 0.3, clearcoat: 0.6 } : { roughness: 0.72 });
+  const mat = p.capColor ? std(`fcap:${p.capColor}`, { color: p.capColor, roughness: 0.5 }) : p.cap === 'cross' ? gloss('cap') : soft('cap', true);
   void look;
   return (
     <group rotation-y={vert ? 0 : Math.PI / 2}>
@@ -355,6 +369,7 @@ function Jog({ p, look, deck }: { p: JogPrim; look: Look; deck: number }) {
           {dots && <Instances k={dimpleKey} make={makeDots} />}
           {p.top === 'acrylic' && <mesh geometry={disc(Rt - 3, 64)} material={ringLed} position-y={H - 2.2} userData={NS} />}
           <mesh geometry={disc(Rt - 1.7, 96)} material={topMat} position-y={H + 0.03} userData={NS} />
+          <mesh geometry={ringFlat(Rt - 2.5, Rt - 1.55, 96)} material={chrome()} position-y={H + 0.045} userData={NS} />
           {engMat && <mesh geometry={disc(Rt - 1.7, 48)} material={engMat} position-y={H + 0.05} userData={NS} />}
           {p.top === 'vinyl' && !hasCenter && <mesh geometry={disc((Rt - 1.7) * 0.34, 48)} material={cached('mat:vinyllabel', () => new THREE.MeshStandardMaterial({ map: vinylLabelTex(), roughness: 0.7 }))} position-y={H + 0.06} userData={NS} />}
         </group>
@@ -471,7 +486,7 @@ function Switch({ p }: { p: SwitchPrim }) {
     const R = Math.min(p.w, p.h) / 2;
     return (
       <group rotation-y={0.6}>
-        <mesh geometry={lathe(`rot:${R}`, [[R, 0], [R, 5], [R * 0.9, 9], [R * 0.84, 10], [0, 10]], 10 * 8, { n: 10, depth: 0.6, y0: 0.01, y1: 9 })} material={lookMat('cap', 'soft', { roughness: 0.72 })} />
+        <mesh geometry={lathe(`rot:${R}`, [[R, 0], [R, 5], [R * 0.9, 9], [R * 0.84, 10], [0, 10]], 10 * 8, { n: 10, depth: 0.6, y0: 0.01, y1: 9 })} material={soft('cap')} />
         <mesh geometry={BOX} material={white()} position={[0, 10.03, -R * 0.45]} scale={[1.3, 0.24, R * 0.8]} />
       </group>
     );

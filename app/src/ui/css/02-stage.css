@@ -84,3 +84,16 @@
 @container (max-width: 640px) {
   .stage[data-club="true"] .tool-selection { box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1); }
 }
+
+/* narrow desktop split (stage under 480px wide, window 720 to about 880): the Design and Play switch lifts into
+   its own pill above the toolbar so undo and redo stay on screen instead of sliding under the options panel */
+@container (max-width: 480px) {
+  .tool-play {
+    position: absolute; left: 0; bottom: calc(100% + 8px); padding: 4px; border-radius: var(--pill);
+    background: #fff; box-shadow: var(--shadow-float), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  }
+  .tool-play .segmented { background: transparent; }
+  .tool-play-sep { display: none; }
+  .stage[data-club="true"] .tool-play { background: #1c1c1e; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1); }
+  .stage[data-club="true"] .tool-play .segmented { background: transparent; }
+}

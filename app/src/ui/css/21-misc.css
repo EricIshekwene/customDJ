@@ -100,3 +100,11 @@
 .panel-body, .sheet-body { position: relative; }
 @media (min-width: 720px) { .app { overflow: clip; } }
 @media (max-width: 719.98px) { .play-pill { top: 76px; } }
+
+/* narrow or mid desktop stage: the centred play-mode pill covered the build name (760 and 1000 wide windows).
+   Below 700px of stage it drops under the title block, left aligned, as it already does on phones. */
+@media (min-width: 720px) {
+  @container (max-width: 700px) {
+    .play-pill { top: 92px; left: 32px; translate: none; align-items: flex-start; text-align: left; padding: 8px 14px; border-radius: 14px; max-width: calc(100% - 64px); }
+  }
+}

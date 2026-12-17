@@ -5,6 +5,7 @@ import { useBuilder } from '../core/store';
 import type { Build, ModuleCategory, ModuleDef } from '../core/types';
 import type { ReactNode } from 'react';
 import { IconClose, IconFaders, IconJog, IconKnob, IconList, IconPad, IconPlus, IconScreen, IconSearch } from './icons';
+import { beginPartDrag } from './dragPart';
 import { useUi } from './uiState';
 
 const CATEGORIES: Array<{ id: ModuleCategory; label: string }> = [
@@ -47,7 +48,14 @@ function CatalogCard({ def, showOrigin, onAdd }: { def: ModuleDef; showOrigin?: 
   const taken = def.unique && (count ? used.has(slot) : build.modules.some((m) => m.type === def.type));
   const noun = def.scope === 'deck' ? 'Deck' : 'Channel';
   return (
-    <motion.li layout className="catalog-card">
+    <motion.li
+      layout className="catalog-card" data-draggable={!taken}
+      onPointerDown={(e) => {
+        // the slot buttons keep their own press; everything else on the row can start a drag onto the model
+        if (taken || (e.target as HTMLElement).closest('.slot-picker')) return;
+        beginPartDrag(e, { kind: 'add', def, picked: count ? picked : null }, def.name);
+      }}
+    >
       <span className="catalog-icon" aria-hidden="true">{CATEGORY_ICON[def.category] ?? <IconPad size={20} />}</span>
       <div className="catalog-text" title={`${def.blurb} From: ${def.origin}`}>
         <h4 className="catalog-name">{def.name}</h4>
@@ -120,6 +128,7 @@ export default function CatalogSheet() {
         <div>
           <h2 className="sheet-title">Add a component</h2>
           <p className="sheet-sub">Any section from any kind of gear fits on your build.</p>
+          <p className="sheet-sub drag-tip">Drag a part onto the model, or tap to add it.</p>
         </div>
         <button type="button" className="icon-btn" aria-label="Close catalog" onClick={close}><IconClose size={18} /></button>
       </header>

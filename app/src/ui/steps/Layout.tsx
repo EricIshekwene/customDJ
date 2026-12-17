@@ -6,6 +6,7 @@ import type { ChecklistItem, ModuleCategory, ResolvedModule } from '../../core/t
 import { Section, StepTitle } from '../controls/Section';
 import { IconCheck, IconChevronDown, IconChevronRight, IconDuplicate, IconFit, IconPlus, IconSparkle, IconTarget, IconTrash } from '../icons';
 import Inspector from '../Inspector';
+import { beginPartDrag } from '../dragPart';
 import { removeComponent, useUi } from '../uiState';
 
 function Checklist({ items }: { items: ChecklistItem[] }) {
@@ -132,7 +133,11 @@ function ModuleRow({ module, selected }: { module: ResolvedModule; selected: boo
       onPointerEnter={() => a.hover(placed.id)} onPointerLeave={() => a.hover(null)}
     >
       <div className="module-row">
-        <button type="button" className="module-main" aria-expanded={selected} onClick={() => (selected ? a.select(null) : a.focusModule(placed.id))}>
+        <button
+          type="button" className="module-main" aria-expanded={selected}
+          onPointerDown={(e) => beginPartDrag(e, { kind: 'move', id: placed.id }, def.name)}
+          onClick={() => (selected ? a.select(null) : a.focusModule(placed.id))}
+        >
           <PartIcon type={def.type} category={def.category} />
           <span className="module-text">
             <span className="module-name">
@@ -187,6 +192,7 @@ export default function LayoutStep() {
           </span>
           <IconChevronRight size={16} className="add-row-chev" />
         </button>
+        <p className="tip drag-tip">Drag a part onto the model, or tap to add it.</p>
         <div className="pill-row">
           <button type="button" className="btn btn-small btn-fill" onClick={a.autoArrange}><IconSparkle size={15} />Auto-arrange</button>
           <button type="button" className="btn btn-small btn-fill" onClick={a.fitChassis}><IconFit size={15} />Fit body to layout</button>
