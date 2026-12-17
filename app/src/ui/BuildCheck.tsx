@@ -1,0 +1,127 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { useBuilder, useVerdict } from '../core/store';
+import type { Issue, Severity, Verdict } from '../core/types';
+import { IconAlert, IconCheck, IconClose, IconError, IconInfo } from './icons';
+import { useUi } from './uiState';
+
+type Tone = 'ok' | 'warn' | 'bad';
+
+const toneOf = (v: Verdict): Tone => (v.errors > 0 ? 'bad' : v.warnings > 0 ? 'warn' : 'ok');
+
+function Ring({ score, tone }: { score: number; tone: Tone }) {
+  const r = 7;
+  const c = 2 * Math.PI * r;
+  return (
+    <svg className="ring" data-tone={tone} width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r={r} className="ring-track" />
+      <motion.circle
+        cx="10" cy="10" r={r} className="ring-value" strokeDasharray={c} transform="rotate(-90 10 10)"
+        initial={false} animate={{ strokeDashoffset: c * (1 - Math.min(100, Math.max(0, score)) / 100) }}
+        transition={{ duration: 0.26, ease: [0.25, 0.1, 0.25, 1] }}
+      />
+    </svg>
+  );
+}
+
+export function BuildCheckPill() {
+  const verdict = useVerdict();
+  const openIssues = useUi((s) => s.openIssues);
+  const tone = toneOf(verdict);
+  const count = verdict.errors + verdict.warnings;
+  return (
+    <button type="button" className="check-pill" data-tone={tone} onClick={openIssues} aria-label={`Build check: ${count === 0 ? 'complete' : `${count} issues`}. Open details`}>
+      <Ring score={verdict.score} tone={tone} />
+      <span>{count === 0 ? 'Complete' : `${count} issue${count === 1 ? '' : 's'}`}</span>
+    </button>
+  );
+}
+
+const SEVERITIES: Array<{ id: Severity; label: string }> = [
+  { id: 'error', label: 'Needs fixing' },
+  { id: 'warning', label: 'Worth a look' },
+  { id: 'info', label: 'Good to know' },
+];
+
+const SeverityIcon = ({ severity }: { severity: Severity }) =>
+  severity === 'error' ? <IconError size={18} /> : severity === 'warning' ? <IconAlert size={18} /> : <IconInfo size={18} />;
+
+function IssueRow({ issue, onOpen }: { issue: Issue; onOpen?(): void }) {
+  const a = useBuilder.getState();
+  const target = issue.moduleIds?.[0];
+  const open = () => {
+    if (target) a.focusModule(target);
+    a.setStep('layout');
+    onOpen?.();
+  };
+  return (
+    <motion.li
+      layout className="issue" data-severity={issue.severity}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+      onPointerEnter={() => a.setHighlight(issue.moduleIds ?? [])}
+      onPointerLeave={() => a.setHighlight([])}
+    >
+      <button type="button" className="issue-main" onClick={open}>
+        <span className="issue-icon"><SeverityIcon severity={issue.severity} /></span>
+        <span className="issue-text">
+          <span className="issue-title">{issue.title}</span>
+          <span className="issue-detail">{issue.detail}</span>
+        </span>
+      </button>
+      {issue.fix && (
+        <button type="button" className="btn btn-small btn-tint issue-fix" onClick={() => { a.setHighlight([]); a.applyFix(issue.fix!); }}>
+          {issue.fix.label || 'Fix'}
+        </button>
+      )}
+    </motion.li>
+  );
+}
+
+/** Issues grouped by severity. Shared by the drawer and the Review step. */
+export function IssueList({ verdict, onOpen }: { verdict: Verdict; onOpen?(): void }) {
+  if (verdict.issues.length === 0) {
+    return (
+      <div className="empty">
+        <span className="empty-badge"><IconCheck size={22} /></span>
+        <p className="empty-title">This build works. Nice.</p>
+        <p className="empty-text">Every deck, channel and connection it needs is in place.</p>
+      </div>
+    );
+  }
+  return (
+    <div className="issues">
+      {SEVERITIES.map((sev) => {
+        const list = verdict.issues.filter((i) => i.severity === sev.id);
+        if (!list.length) return null;
+        return (
+          <section key={sev.id}>
+            <h4 className="issues-head" data-severity={sev.id}>{sev.label}<span className="num">{list.length}</span></h4>
+            <ul className="issue-list">
+              <AnimatePresence initial={false}>
+                {list.map((issue) => <IssueRow key={issue.id} issue={issue} onOpen={onOpen} />)}
+              </AnimatePresence>
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+export function IssuesDrawer() {
+  const verdict = useVerdict();
+  const close = useUi((s) => s.closeSheets);
+  return (
+    <div className="sheet-inner" role="dialog" aria-label="Build check">
+      <header className="sheet-head">
+        <div>
+          <h2 className="sheet-title">Build check</h2>
+          <p className="sheet-sub num">{verdict.score}% complete{verdict.buildable ? ' · playable as is' : ''}</p>
+        </div>
+        <button type="button" className="icon-btn" aria-label="Close build check" onClick={close}><IconClose size={18} /></button>
+      </header>
+      <div className="sheet-body">
+        <IssueList verdict={verdict} onOpen={close} />
+      </div>
+    </div>
+  );
+}

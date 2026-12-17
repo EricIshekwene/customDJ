@@ -1,122 +1,151 @@
 /**
  * COST TABLE — estimated per-part costs in USD at small-batch (~100 unit) volumes.
  * Shape is a CONTRACT consumed by core/pricing/engine.ts: do not rename or remove keys.
- * Numbers are first-pass engineering estimates; the pricing research task replaces them with sourced values
- * (see knowledge/07-pricing-and-costs.md for where each number comes from).
+ * v0.2.0: numbers researched 2026-12-17. Every value, its source and the calibration arithmetic are in
+ * knowledge/07-pricing-and-costs.md. "est." in a source comment = reasoned estimate, no price found.
+ * Excluded by design: certification, tooling/moulds, shipping, tax/duty, software licences.
  */
 export const COST = {
-  version: '0.1.0',
+  version: '0.2.0',
   asOf: '2026-12-17',
   currency: 'USD',
 
+  // source: silicone keymats at qty 100 = $0.25–0.30 per key (Adafruit #1611 $3.96, SparkFun 4x4 pad $4.73, 16 keys each)
+  // plus contact PCB share; hard cap / tact / arcade and LED adders are est. (commodity parts).
   button: {
     /** cap + switch, by style */
-    style: { rubber: 0.6, hard: 1.2, tact: 0.35, arcade: 2.6 },
-    led: { none: 0, single: 0.15, rgb: 0.45 },
+    style: { rubber: 0.55, hard: 1.0, tact: 0.3, arcade: 2.6 },
+    led: { none: 0, single: 0.12, rgb: 0.4 },
   },
+  // source: same keymat data scaled to 28–30 mm performance pads; cross-check: 8-pad spare board for a flagship
+  // controller retails $109–146 (AVLGear) = $14–18/pad at spare-part markup. Velocity (force sensor) is est.
   pad: {
-    base: 1.1,
-    led: { none: 0, single: 0.15, rgb: 0.5 },
+    base: 1.2,
+    led: { none: 0, single: 0.12, rgb: 0.5 },
     /** force / velocity sensing per pad */
     velocity: 1.4,
     material: { rubber: 0, translucent: 0.2, hard: 0.5 },
   },
+  // source: 9 mm rotary pot class, est. $1.0–1.4 at qty 100 (no page fetched); caps est. (moulded vs turned aluminium).
   knob: {
-    pot: 1.1,
+    pot: 1.2,
     detent: 0.2,
     ledRing: 2.2,
-    cap: { 'soft-touch': 0.5, chroma: 0.8, aluminum: 2.6, fat: 0.9, slim: 0.4, pointer: 0.6 },
+    cap: { 'soft-touch': 0.5, chroma: 0.8, aluminum: 2.4, fat: 0.9, slim: 0.4, pointer: 0.6 },
   },
+  // source: Mouser (CA) Alps EC12 detented encoder CAD 2.42–2.71 at qty 100 = about USD 1.75–1.95.
   encoder: {
-    base: 1.6,
+    base: 1.75,
     push: 0.3,
     ledRing: 2.2,
-    cap: { 'soft-touch': 0.5, aluminum: 2.6, knurled: 3.0 },
+    cap: { 'soft-touch': 0.5, aluminum: 2.4, knurled: 2.8 },
   },
+  // source: Mouser (CA) qty 100, converted at ~0.72 USD/CAD: carbon 45 mm $2.03, 60 mm $2.2–2.7 (TT PS60, Bourns PTL60,
+  // Alps RS6011); long-life 100 mm Alps RSA0N $9.94. Magnetic: contactless crossfaders retail $89.99–169.99
+  // (Mini Innofader / Innofader Pro2), OEM spare $197–236; table uses ~55–60 % of the cheapest retail unit.
   fader: {
     /** cost = base + perMm * travel */
     tech: {
-      carbon: { base: 1.4, perMm: 0.02 },
-      'conductive-plastic': { base: 8, perMm: 0.08 },
-      magnetic: { base: 55, perMm: 0.15 },
+      carbon: { base: 1.2, perMm: 0.022 },
+      'conductive-plastic': { base: 5, perMm: 0.05 },
+      magnetic: { base: 50, perMm: 0.18 },
     },
     cap: { line: 0.6, tempo: 0.7, cross: 0.9, fat: 1.0, slim: 0.5 },
   },
+  // source: est. bottom-up (platter, bearing, encoder, touch electrode, sub-PCB) bounded by spare-part retail:
+  // complete jog assemblies $207.70 (mid controller) and $534.60 (large controller) at AVLGear, i.e. 3–6x factory cost.
+  // Motorized adder from the $798 retail of a single motorized 12" platter controller (see doc §3.5).
   jog: {
     /** mechanical assembly (platter, bearing, encoder, touch sense) by outer diameter; first entry whose maxDiameter >= diameter wins */
     assembly: [
       { maxDiameter: 110, cost: 14 },
-      { maxDiameter: 135, cost: 22 },
+      { maxDiameter: 135, cost: 20 },
       { maxDiameter: 160, cost: 38 },
-      { maxDiameter: 185, cost: 60 },
+      { maxDiameter: 185, cost: 62 },
       { maxDiameter: 215, cost: 95 },
-      { maxDiameter: 400, cost: 160 },
+      { maxDiameter: 400, cost: 165 },
     ],
-    top: { 'touch-metal': 8, vinyl: 12, textured: 0, acrylic: 6 },
+    top: { 'touch-metal': 5, vinyl: 10, textured: 0, acrylic: 5 },
     side: { dimpled: 1.5, ribbed: 1, smooth: 0, knurled: 4, 'finger-grooves': 2 },
     ring: { none: 0, 'led-ring': 6, halo: 9 },
-    center: { none: 0, lcd: 18, 'led-marker': 2, logo: 1 },
-    motorized: 140,
-    tensionAdjust: 9,
+    center: { none: 0, lcd: 16, 'led-marker': 2, logo: 1 },
+    motorized: 150,
+    tensionAdjust: 8,
   },
+  // source: buydisplay.com qty 100: 4.3" IPS 800x480 $11.95, 7" 1024x600 $14.77 (bare panels), 10.1" capacitive
+  // touch panel $16.16 (= $0.35/in²). Table adds driver/bridge, backlight drive, cover lens and bonding (est.).
   screen: {
     /** cost = base + perSqIn * area(in²); touch adds touchPerSqIn * area */
-    base: 9,
-    perSqIn: 1.9,
-    touchPerSqIn: 0.9,
+    base: 10,
+    perSqIn: 1.0,
+    touchPerSqIn: 0.4,
   },
+  // source: est. (LED + driver share + light pipe per segment).
   meter: { perSegment: 0.12, stereoMultiplier: 2 },
-  touchstrip: { base: 2.5, perMm: 0.05, leds: 2 },
+  // source: est. (capacitive strip is PCB copper + one touch IC; LEDs optional).
+  touchstrip: { base: 2.5, perMm: 0.03, leds: 2 },
+  // source: est. (commodity toggle/slide/rotary switches; paddle = spring-return FX lever, a DJ-specific part).
   switch: { toggle: 2.2, slide: 0.5, rotary: 3, paddle: 6.5 },
+  // source: SendCutSend published examples at qty 100: anodized 5052 aluminium, 6.5x7.5 in $18.97, 4x3.25 in $11.36
+  // (fit: ~$8.6 + $0.033/cm² incl. anodize); powder coat +$16 on a $27 part. Plastic bodies are est. for fabricated /
+  // thermoformed sheet at 100 units (no injection mould; moulds only pay above ~1,000 units — Eric's Dec 2026 research).
   chassis: {
     /** body shell: cost = base + perCm2 * (width*depth in cm²) */
     body: {
-      abs: { base: 18, perCm2: 0.012 },
-      polycarbonate: { base: 22, perCm2: 0.016 },
-      aluminum: { base: 45, perCm2: 0.045 },
-      steel: { base: 30, perCm2: 0.028 },
+      abs: { base: 16, perCm2: 0.022 },
+      polycarbonate: { base: 20, perCm2: 0.028 },
+      aluminum: { base: 35, perCm2: 0.04 },
+      steel: { base: 24, perCm2: 0.026 },
     },
     faceplate: {
-      abs: { base: 6, perCm2: 0.006 },
-      polycarbonate: { base: 8, perCm2: 0.008 },
-      aluminum: { base: 18, perCm2: 0.022 },
-      steel: { base: 14, perCm2: 0.016 },
+      abs: { base: 5, perCm2: 0.006 },
+      polycarbonate: { base: 7, perCm2: 0.009 },
+      aluminum: { base: 10, perCm2: 0.028 },
+      steel: { base: 9, perCm2: 0.018 },
     },
-    finish: { matte: 0, satin: 3, gloss: 5, brushed: 8, anodized: 14 },
-    cheeks: { none: 0, wood: 28, aluminum: 34, color: 9 },
+    finish: { matte: 0, satin: 3, gloss: 5, brushed: 8, anodized: 18 },
+    cheeks: { none: 0, wood: 28, aluminum: 36, color: 9 },
     /** full-colour UV-printed skin on the faceplate */
     skin: 16,
     engraving: { setup: 6, perChar: 0.35 },
-    feetAndHardware: 5,
+    feetAndHardware: 4,
   },
+  // source: JLCPCB PCBA price list (standard: setup $25.56, stencil $8.21, SMT $0.0016/joint — negligible per unit at 100)
+  // + est. board/MCU/passives. Compute: Raspberry Pi CM5 "from $67.50" (official page) and 16 GB variants $375–415
+  // after the Nov 2026 memory-driven rise; 120 = est. 4 GB/32 GB-class module + carrier parts. Audio blocks are est.
   electronics: {
-    mainBoard: 28,
+    mainBoard: 24,
     /** scan matrix / ADC channel / LED driver cost per control */
-    perControl: 0.18,
-    audio: { none: 0, '2-out': 14, '4-out': 26, '4-in-4-out': 46 },
+    perControl: 0.15,
+    audio: { none: 0, '2-out': 12, '4-out': 20, '4-in-4-out': 38 },
     /** compute module + storage + OS licence-free stack for standalone playback */
-    standaloneCompute: 85,
-    power: { 'usb-bus': 0, 'dc-adapter': 9, 'internal-psu': 22 },
+    standaloneCompute: 120,
+    power: { 'usb-bus': 0, 'dc-adapter': 8, 'internal-psu': 20 },
     link: 6,
   },
+  // source: Redco chassis RCA $1.99 each at 100+ (panel-mount, gold; PCB dual RCA is cheaper), Full Compass
+  // XLR/TRS combo jack $2.40; other connectors est. from the same class of parts.
   io: {
-    'xlr-pair': 5.5, 'rca-pair': 1.2, 'trs-pair': 2.4, 'phones-6.35': 1.4, 'phones-3.5': 0.6,
-    'mic-combo': 3.2, 'rca-in-pair': 1.2, 'usb-c': 0.9, 'usb-b': 0.7, 'usb-a': 0.8, sd: 1.1,
-    ethernet: 1.8, 'dc-in': 0.6, iec: 1.6, 'ground-post': 0.7,
+    'xlr-pair': 5, 'rca-pair': 1.6, 'trs-pair': 2.2, 'phones-6.35': 1.2, 'phones-3.5': 0.5,
+    'mic-combo': 2.4, 'rca-in-pair': 1.6, 'usb-c': 0.8, 'usb-b': 0.7, 'usb-a': 0.7, sd: 1.0,
+    ethernet: 1.6, 'dc-in': 0.5, iec: 1.4, 'ground-post': 0.6,
     /** phono preamp stage per stereo input */
-    phonoPreamp: 4.5,
+    phonoPreamp: 4,
     micPreamp: 3.5,
   },
+  // source: est. bench labour at ~$27/h loaded: base 45 min, ~40 s per control, 11 min per jog, 30 min test.
   assembly: {
-    base: 35,
-    perControl: 0.45,
-    perJog: 6,
-    testAndQa: 20,
-    packaging: 12,
+    base: 20,
+    perControl: 0.3,
+    perJog: 5,
+    testAndQa: 14,
+    packaging: 10,
   },
+  // source: Eric's Dec 2026 research (unit cost $300–450 -> retail $599–799 = 1.78–2.0x) and the 2–4x COGS rule for
+  // channel retail (Predictable Designs); sold direct, so the low end applies. Calibrated in doc §5.
   margin: {
     /** made-to-order small batch: retail = (parts + assembly) * multiplier */
-    multiplier: 2.4,
+    multiplier: 1.85,
     lowBand: 0.88,
     highBand: 1.18,
   },

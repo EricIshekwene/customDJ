@@ -1,0 +1,129 @@
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { usePrice } from '../core/store';
+import type { PriceBreakdown, PriceLine } from '../core/types';
+import { IconChevronDown } from './icons';
+import { FAST, usd } from './uiState';
+
+const GROUPS: Array<{ id: PriceLine['group']; label: string }> = [
+  { id: 'controls', label: 'Controls' },
+  { id: 'jogs', label: 'Jog wheels' },
+  { id: 'screens', label: 'Screens' },
+  { id: 'chassis', label: 'Body' },
+  { id: 'electronics', label: 'Electronics' },
+  { id: 'io', label: 'Connections' },
+  { id: 'finish', label: 'Finish' },
+  { id: 'assembly', label: 'Assembly' },
+];
+
+export const ESTIMATE_NOTE = 'Estimate only. Nothing here is for sale yet.';
+
+function RollingPrice({ value }: { value: number }) {
+  const reduce = useReducedMotion();
+  const spring = useSpring(value, { stiffness: 170, damping: 26, mass: 0.7 });
+  const text = useTransform(spring, (v) => usd(v));
+  useEffect(() => {
+    if (reduce) spring.jump(value); else spring.set(value);
+  }, [value, reduce, spring]);
+  return <motion.span className="num">{text}</motion.span>;
+}
+
+function GroupRow({ label, lines }: { label: string; lines: PriceLine[] }) {
+  const [open, setOpen] = useState(false);
+  const subtotal = lines.reduce((sum, l) => sum + l.cost, 0);
+  return (
+    <li className="price-group">
+      <button type="button" className="price-row price-row-button" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="price-row-label"><IconChevronDown size={14} className="chev" data-open={open} />{label}</span>
+        <span className="num">{usd(subtotal)}</span>
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.ul className="price-lines" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={FAST}>
+            {lines.map((l) => (
+              <li key={l.id} className="price-row price-line">
+                <span>{l.label}{l.qty > 1 && <span className="price-qty num"> × {l.qty}</span>}</span>
+                <span className="num">{usd(l.cost)}</span>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </li>
+  );
+}
+
+/** The full grouped breakdown. Used in the ticker popover and inline on the Review step. */
+export function PriceBreakdownView({ price }: { price: PriceBreakdown }) {
+  const lb = price.weightKg * 2.20462;
+  return (
+    <div className="price-breakdown">
+      <ul className="price-list">
+        {GROUPS.map((g) => {
+          const lines = price.lines.filter((l) => l.group === g.id);
+          return lines.length ? <GroupRow key={g.id} label={g.label} lines={lines} /> : null;
+        })}
+      </ul>
+      <ul className="price-list price-totals">
+        <li className="price-row"><span>Parts</span><span className="num">{usd(price.parts)}</span></li>
+        <li className="price-row"><span>Assembly and test</span><span className="num">{usd(price.assembly)}</span></li>
+        <li className="price-row"><span>Made-to-order margin</span><span className="num">{usd(price.margin)}</span></li>
+        <li className="price-row price-total"><span>Estimate</span><span className="num">{usd(price.total)}</span></li>
+      </ul>
+      <dl className="price-facts">
+        <div><dt>Weight</dt><dd className="num">{price.weightKg.toFixed(1)} kg · {lb.toFixed(1)} lb</dd></div>
+        <div><dt>Power</dt><dd className="num">{Math.round(price.powerW)} W</dd></div>
+      </dl>
+      {price.anchors.length > 0 && (
+        <>
+          <h4 className="price-subhead">Compare</h4>
+          <ul className="price-list">
+            {price.anchors.map((a) => (
+              <li key={a.label} className="price-row price-anchor"><span>{a.label}</span><span className="num">{usd(a.price)}</span></li>
+            ))}
+          </ul>
+        </>
+      )}
+      <p className="price-note">{ESTIMATE_NOTE}</p>
+    </div>
+  );
+}
+
+export default function PriceTicker() {
+  const price = usePrice();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('pointerdown', onDown);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <div className="ticker-wrap" ref={ref}>
+      <button type="button" className="ticker" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="ticker-label">Estimate<IconChevronDown size={12} className="chev" data-open={open} /></span>
+        <span className="ticker-total"><RollingPrice value={price.total} /></span>
+        <span className="ticker-range num">{usd(price.low)} – {usd(price.high)}</span>
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="popover" role="dialog" aria-label="Price estimate breakdown"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={FAST}
+          >
+            <PriceBreakdownView price={price} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
