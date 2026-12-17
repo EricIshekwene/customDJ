@@ -8,7 +8,7 @@ import { Field, Section, StepTitle } from '../controls/Section';
 import { Slider } from '../controls/Slider';
 import { Tiles } from '../controls/Tiles';
 import type { TileOption } from '../controls/Tiles';
-import { deltaText, estimateOf } from '../Toast';
+import { autoArrangeWithToast, deltaText, estimateOf, fitBodyWithToast } from '../Toast';
 
 const MATERIALS: Array<{ value: ChassisMaterial; label: string; hint: string }> = [
   { value: 'abs', label: 'ABS', hint: 'Light, tough moulded plastic' },
@@ -153,8 +153,8 @@ export default function LookStep() {
           </>
         )}
         <div className="pill-row">
-          <button type="button" className="btn btn-small btn-fill" onClick={a.fitChassis}>Fit body to layout</button>
-          <button type="button" className="btn btn-small btn-fill" onClick={a.autoArrange}>Auto-arrange</button>
+          <button type="button" className="btn btn-small btn-fill" onClick={fitBodyWithToast}>Fit body to layout</button>
+          <button type="button" className="btn btn-small btn-fill" onClick={autoArrangeWithToast}>Auto-arrange</button>
         </div>
       </Section>
     </>

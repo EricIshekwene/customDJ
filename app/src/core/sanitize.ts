@@ -1,10 +1,25 @@
+import { EDGE_MARGIN, GRID, findFreeSpot, fitChassisRaw, overLimits, snap, tryArrange } from './arrange';
 import { DEFAULT_LOOK, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, SIZE_LIMITS, defaultChassis, defaultSystem, uid } from './defaults';
 import { getModuleDef } from './registry';
-import type { BaseKind, Build, Engraving, Params, PlacedModule } from './types';
+import { resolveBuild } from './resolve';
+import type { BaseKind, Build, Chassis, Engraving, Params, PlacedModule, SystemSpec } from './types';
 
 const BASES: BaseKind[] = ['controller', 'player', 'mixer'];
 const FONTS: Engraving['font'][] = ['sans', 'mono', 'serif', 'script', 'stencil'];
 const STYLES: Engraving['style'][] = ['engraved', 'printed', 'inlay'];
+
+/** Every choice field and the values it may have. Anything else falls back to the default for the base, with a note. */
+const MATERIALS: Chassis['material'][] = ['abs', 'polycarbonate', 'aluminum', 'steel'];
+const FINISHES: Chassis['finish'][] = ['matte', 'satin', 'gloss', 'brushed', 'anodized'];
+const PATTERNS: Chassis['skin']['pattern'][] = ['none', 'two-tone', 'stripe', 'carbon', 'camo', 'gradient', 'speckle', 'grid', 'wood'];
+const CHEEKS: Chassis['sideCheeks'][] = ['none', 'wood', 'aluminum', 'color'];
+const MODES: SystemSpec['mode'][] = ['controller', 'standalone', 'hybrid'];
+const AUDIO: SystemSpec['audio'][] = ['none', '2-out', '4-out', '4-in-4-out'];
+const POWER: SystemSpec['power'][] = ['usb-bus', 'dc-adapter', 'internal-psu'];
+const MASTER_OUT: SystemSpec['masterOut'] = ['xlr', 'rca', 'trs'];
+const HEADPHONES: SystemSpec['headphones'] = ['6.35', '3.5'];
+/** the range of the "Pattern scale" slider */
+export const SKIN_SCALE_LIMITS = [0.25, 4] as const;
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const num = (v: unknown, fallback: number): number => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
@@ -34,19 +49,31 @@ function sanitizeParams(input: unknown): Params {
   return out;
 }
 
-function sanitizeModule(input: unknown): PlacedModule | null {
+interface ModuleFlags { rotReset: boolean; assignDropped: boolean; noPosition: boolean; snapped: boolean }
+
+function sanitizeModule(input: unknown, flags: ModuleFlags): PlacedModule | null {
   if (!isObj(input) || typeof input.type !== 'string' || input.type === '') return null;
   const rot = input.rot === 90 || input.rot === 180 || input.rot === 270 ? input.rot : 0;
+  if (input.rot !== undefined && input.rot !== null && input.rot !== rot) flags.rotReset = true;
+  const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+  // a position that is not a number cannot be kept: the part is put back in free space afterwards
+  if (!finite(input.x) || !finite(input.y)) flags.noPosition = true;
   const m: PlacedModule = {
     id: typeof input.id === 'string' && input.id ? input.id : uid('m'),
     type: input.type,
-    x: num(input.x, 0),
-    y: num(input.y, 0),
+    x: finite(input.x) ? input.x : 0,
+    y: finite(input.y) ? input.y : 0,
     rot,
     params: sanitizeParams(input.params),
   };
-  if (typeof input.deck === 'number' && Number.isFinite(input.deck)) m.deck = input.deck;
-  if (typeof input.channel === 'number' && Number.isFinite(input.channel)) m.channel = input.channel;
+  // a deck or channel given as a numeric string ("2") is read as that number; anything else is dropped (with a note)
+  for (const key of ['deck', 'channel'] as const) {
+    const v = input[key];
+    if (v === undefined || v === null) continue;
+    if (finite(v)) m[key] = v;
+    else if (typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v))) { m[key] = Number(v); flags.assignDropped = true; }
+    else flags.assignDropped = true;
+  }
   if (typeof input.mirrored === 'boolean') m.mirrored = input.mirrored;
   return m;
 }
@@ -94,13 +121,30 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
   const dc = defaultChassis(base);
   const chassis = mergeOver(dc, input.chassis);
   chassis.skin = mergeOver(dc.skin, isObj(input.chassis) ? input.chassis.skin : undefined);
+  // choice fields: only values the controls offer
+  let choicesFixed = 0;
+  const choice = <T extends object, K extends keyof T>(obj: T, key: K, allowed: readonly T[K][], fallback: T[K]): void => {
+    if (!allowed.includes(obj[key])) { obj[key] = fallback; choicesFixed += 1; }
+  };
+  choice(chassis, 'material', MATERIALS, dc.material);
+  choice(chassis, 'finish', FINISHES, dc.finish);
+  choice(chassis, 'faceMaterial', MATERIALS, dc.faceMaterial);
+  choice(chassis, 'faceFinish', FINISHES, dc.faceFinish);
+  choice(chassis, 'sideCheeks', CHEEKS, dc.sideCheeks);
+  choice(chassis.skin, 'pattern', PATTERNS, dc.skin.pattern);
+  const scale = clampTo(chassis.skin.scale, SKIN_SCALE_LIMITS);
+  if (scale !== chassis.skin.scale) { changes.push(`Pattern scale limited to ${scale}×`); chassis.skin.scale = scale; }
   if (!(chassis.width > 0)) chassis.width = dc.width;
   if (!(chassis.depth > 0)) chassis.depth = dc.depth;
   if (!(chassis.height > 0)) chassis.height = dc.height;
+  let limitedSize = false;
   for (const [key, label] of [['width', 'Width'], ['depth', 'Depth'], ['height', 'Height']] as const) {
     const lim = SIZE_LIMITS[key];
     const v = clampTo(chassis[key], lim);
-    if (v !== chassis[key]) { changes.push(`${label} ${chassis[key] > lim[1] ? 'limited' : 'raised'} to ${v} mm (was ${Math.round(chassis[key])} mm)`); chassis[key] = v; }
+    if (v !== chassis[key]) {
+      if (chassis[key] > lim[1] && key !== 'height') limitedSize = true;
+      changes.push(`${label} ${chassis[key] > lim[1] ? 'limited' : 'raised'} to ${v} mm (was ${Math.round(chassis[key])} mm)`); chassis[key] = v;
+    }
   }
   const corner = clampTo(chassis.corner, [0, 60]); if (corner !== chassis.corner) { changes.push(`Corner radius limited to ${corner} mm`); chassis.corner = corner; }
   const tilt = clampTo(chassis.tilt, [0, 30]); if (tilt !== chassis.tilt) { changes.push(`Tilt limited to ${tilt}°`); chassis.tilt = tilt; }
@@ -108,12 +152,18 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
   const seen = new Set<string>();
   const modules: PlacedModule[] = [];
   let dropped = 0; let overflow = 0; let decksFixed = 0; let channelsFixed = 0; let paramsFixed = 0; let movedBack = 0;
+  let rotReset = 0; let assignRead = 0; let snapped = 0;
+  const unplaced = new Set<string>();
   for (const raw of input.modules) {
     if (modules.length >= MAX_MODULES) { overflow += 1; continue; }
-    const m = sanitizeModule(raw);
+    const flags: ModuleFlags = { rotReset: false, assignDropped: false, noPosition: false, snapped: false };
+    const m = sanitizeModule(raw, flags);
     if (!m) { dropped += 1; continue; }
     if (seen.has(m.id)) m.id = uid('m');
     seen.add(m.id);
+    if (flags.rotReset) rotReset += 1;
+    if (flags.assignDropped) assignRead += 1;
+    if (flags.noPosition) unplaced.add(m.id);
     if (m.deck !== undefined) {
       const d = clampTo(Math.round(m.deck), [1, MAX_DECKS]);
       if (d !== m.deck) { m.deck = d; decksFixed += 1; }
@@ -135,6 +185,9 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
           if (c !== v) { m.params[p.key] = c; paramsFixed += 1; }
         } else if (p.type === 'select' && p.options && !p.options.some((o) => o.value === String(v))) {
           delete m.params[p.key]; paramsFixed += 1;
+        } else if (p.type === 'toggle' && typeof v !== 'boolean') {
+          // an on/off setting stored as text or a number: read it as on/off
+          m.params[p.key] = v === 'true' || v === 'on' || v === '1' || v === 1; paramsFixed += 1;
         } else if (p.type === 'text' && typeof v === 'string' && v.length > 80) {
           m.params[p.key] = v.slice(0, 80); paramsFixed += 1;
         }
@@ -142,6 +195,9 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
     }
     const x = clampTo(m.x, [-FAR, chassis.width + FAR]); const y = clampTo(m.y, [-FAR, chassis.depth + FAR]);
     if (x !== m.x || y !== m.y) { m.x = x; m.y = y; movedBack += 1; }
+    // every part sits on the 2 mm grid, as it does when it is placed in the app
+    const gx = snap(m.x); const gy = snap(m.y);
+    if (gx !== m.x || gy !== m.y) { m.x = gx; m.y = gy; snapped += 1; }
     modules.push(m);
   }
   const s = (n: number, one: string, many: string): string => (n === 1 ? one : many.replace('#', String(n)));
@@ -150,6 +206,9 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
   if (decksFixed) changes.push(s(decksFixed, `1 part was moved onto deck 1 to ${MAX_DECKS} (the most this builder supports)`, `# parts were moved onto decks 1 to ${MAX_DECKS} (the most this builder supports)`));
   if (channelsFixed) changes.push(s(channelsFixed, `1 part was moved onto channel 1 to ${MAX_CHANNELS}`, `# parts were moved onto channels 1 to ${MAX_CHANNELS}`));
   if (paramsFixed) changes.push(s(paramsFixed, '1 setting was outside its allowed range and was corrected', '# settings were outside their allowed range and were corrected'));
+  if (rotReset) changes.push(s(rotReset, '1 part had a rotation that is not a quarter turn and was set straight', '# parts had a rotation that is not a quarter turn and were set straight'));
+  if (assignRead) changes.push(s(assignRead, '1 part had a deck or channel that was not a number and it was corrected', '# parts had a deck or channel that was not a number and they were corrected'));
+  if (snapped) changes.push(s(snapped, '1 part was moved onto the 2 mm grid', '# parts were moved onto the 2 mm grid'));
   if (movedBack) changes.push(s(movedBack, '1 part was far outside the faceplate and was moved back', '# parts were far outside the faceplate and were moved back'));
 
   const MAX_ENGRAVINGS = 24;
@@ -174,12 +233,26 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
 
   const look = mergeOver(DEFAULT_LOOK, input.look);
   look.glow = clampTo(look.glow, [0, 1]);
-  const system = mergeOver(defaultSystem(base), input.system);
+  const ds = defaultSystem(base);
+  const system = mergeOver(ds, input.system);
+  choice(system, 'mode', MODES, ds.mode);
+  choice(system, 'audio', AUDIO, ds.audio);
+  choice(system, 'power', POWER, ds.power);
+  for (const [key, allowed] of [['masterOut', MASTER_OUT], ['headphones', HEADPHONES]] as const) {
+    const list = system[key] as string[];
+    const kept = [...new Set(list.filter((v) => (allowed as readonly string[]).includes(v)))];
+    if (kept.length !== list.length) {
+      // unknown sockets are left out; when nothing readable is left, the default sockets for this base come back
+      (system as unknown as Record<string, string[]>)[key] = kept.length || list.every((v) => (allowed as readonly string[]).includes(v)) ? kept : [...ds[key]];
+      choicesFixed += 1;
+    }
+  }
+  if (choicesFixed) changes.push(s(choicesFixed, '1 choice was not one this builder offers and was set back to the default', '# choices were not ones this builder offers and were set back to the default'));
   for (const key of ['micInputs', 'lineInputs', 'phonoInputs', 'mediaSlots', 'usbPorts'] as const) {
     const v = clampTo(Math.round(system[key]), [0, 8]);
     if (v !== system[key]) { changes.push('A connector count was outside 0 to 8 and was corrected'); system[key] = v; }
   }
-  const build: Build = {
+  let build: Build = {
     schema: 1,
     id: typeof input.id === 'string' && input.id ? input.id : uid('build'),
     name: str(input.name, base === 'controller' ? 'My controller' : base === 'player' ? 'My player' : 'My mixer').slice(0, 80),
@@ -191,7 +264,66 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
     engravings,
   };
   if (typeof input.templateId === 'string') build.templateId = input.templateId;
+  build = replaceUnplaced(build, unplaced, changes);
+  build = keepOnBody(build, limitedSize, changes);
   return { build, changes };
+}
+
+/** Parts that came without a readable position are put in free space one by one (never stacked on one spot). */
+function replaceUnplaced(build: Build, unplaced: Set<string>, changes: string[]): Build {
+  if (unplaced.size === 0) return build;
+  let out: Build = { ...build, modules: build.modules.filter((m) => !unplaced.has(m.id)) };
+  for (const m of build.modules) {
+    if (!unplaced.has(m.id)) continue;
+    const probe = resolveBuild({ ...out, modules: [...out.modules, m] }).modules.find((x) => x.placed.id === m.id);
+    if (!probe) { out = { ...out, modules: [...out.modules, m] }; continue; } // unknown type: nothing to place
+    const spot = findFreeSpot(resolveBuild(out), probe.bounds.w, probe.bounds.h);
+    out = { ...out, modules: [...out.modules, { ...m, x: spot.x, y: spot.y }] };
+  }
+  // keep the saved order of the parts
+  const byId = new Map(out.modules.map((m) => [m.id, m]));
+  out = { ...out, modules: build.modules.map((m) => byId.get(m.id) ?? m) };
+  const n = unplaced.size;
+  let note = n === 1 ? '1 part had no readable position and was placed in free space' : `${n} parts had no readable position and were placed in free space`;
+  // no room on the body for all of them: lay everything out again, or grow the body up to the limit
+  const hangs = partsOffBody(out) > 0;
+  if (hangs) {
+    const arranged = tryArrange(out);
+    const grown = fitChassisRaw(out, false);
+    if (arranged) { out = arranged; note = n === 1 ? '1 part had no readable position, so the layout was arranged again' : `${n} parts had no readable position, so the layout was arranged again`; }
+    else if (!overLimits(grown.chassis)) out = grown;
+  }
+  changes.push(note);
+  return out;
+}
+
+function partsOffBody(build: Build): number {
+  const { width, depth } = build.chassis;
+  return resolveBuild(build).modules.filter((m) => m.bounds.x < -0.01 || m.bounds.y < -0.01 || m.bounds.x + m.bounds.w > width + 0.01 || m.bounds.y + m.bounds.h > depth + 0.01).length;
+}
+
+/**
+ * After the body was limited to the largest size, parts may hang off it. A saved build must not come back broken:
+ * the layout is shifted back onto the body when it fits as it is, otherwise it is arranged again (wrapped rows).
+ * A build whose body was not limited is left exactly as it was saved.
+ */
+function keepOnBody(build: Build, limited: boolean, changes: string[]): Build {
+  if (!limited || partsOffBody(build) === 0) return build;
+  const size = `${build.chassis.width} × ${build.chassis.depth} mm`;
+  const r = resolveBuild(build);
+  const minX = Math.min(...r.modules.map((m) => m.bounds.x)); const maxX = Math.max(...r.modules.map((m) => m.bounds.x + m.bounds.w));
+  const minY = Math.min(...r.modules.map((m) => m.bounds.y)); const maxY = Math.max(...r.modules.map((m) => m.bounds.y + m.bounds.h));
+  if (maxX - minX <= build.chassis.width - 2 * EDGE_MARGIN + 0.01 && maxY - minY <= build.chassis.depth - 2 * EDGE_MARGIN + 0.01) {
+    // it fits: slide the whole layout back, keeping its shape
+    const dx = Math.round((Math.min(Math.max(minX, EDGE_MARGIN), build.chassis.width - EDGE_MARGIN - (maxX - minX)) - minX) / GRID) * GRID;
+    const dy = Math.round((Math.min(Math.max(minY, EDGE_MARGIN), build.chassis.depth - EDGE_MARGIN - (maxY - minY)) - minY) / GRID) * GRID;
+    const moved = { ...build, modules: build.modules.map((m) => ({ ...m, x: m.x + dx, y: m.y + dy })), engravings: build.engravings.map((e) => ({ ...e, x: e.x + dx, y: e.y + dy })) };
+    if (partsOffBody(moved) === 0) { changes.push(`The parts were moved back onto the ${size} body`); return moved; }
+  }
+  const arranged = tryArrange(build);
+  if (arranged) { changes.push(`The parts did not fit on the largest body as they were, so the layout was arranged again (${arranged.chassis.width} × ${arranged.chassis.depth} mm)`); return arranged; }
+  changes.push(`Some parts do not fit on the largest body (${size}). Remove parts or make them smaller.`);
+  return build;
 }
 
 /** sanitizeBuildReport without the list of changes */

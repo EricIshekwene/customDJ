@@ -93,7 +93,7 @@ export default function StageArea() {
     <div className="stage" data-club={club} data-collapsed={collapsed} onPointerDownCapture={touch} onWheelCapture={touch}>
       <div
         className="stage-canvas" role="application" tabIndex={0}
-        aria-label="3D model of your build. Drag to turn it, scroll or pinch to zoom, click a part to select it. With a part selected: arrow keys move it, R rotates it, Delete removes it, Escape lets go."
+        aria-label="3D model of your build. Drag to turn it, scroll or pinch to zoom, click a part to select it. With a part selected: arrow keys move it 2 mm at a time (10 mm with Shift), R rotates it, Delete removes it, Escape lets go."
       >
         <StageBoundary onReload={reload}>
           <Suspense fallback={<Placeholder />}>

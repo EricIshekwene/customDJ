@@ -1,27 +1,35 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useBuilder, useResolved, useVerdict } from '../../core/store';
-import type { ChecklistItem, ResolvedModule } from '../../core/types';
+import { useBuilder, useResolved } from '../../core/store';
+import type { ResolvedModule } from '../../core/types';
+import { fixesOf, useCheck } from '../check';
+import type { LabelledFix, RichChecklistItem, RichIssue } from '../check';
 import { Section, StepTitle } from '../controls/Section';
 import { IconCheck, IconChevronDown, IconChevronRight, IconDuplicate, IconFit, IconPlus, IconSparkle, IconTarget, IconTrash, PartGlyph } from '../icons';
 import Inspector from '../Inspector';
 import { beginPartDrag } from '../dragPart';
-import { estimateMove, plainName, removeWithToast, showUndoToast } from '../Toast';
+import { applyFixWithToast, autoArrangeWithToast, estimateMove, fitBodyWithToast, plainName, removeWithToast, showUndoToast } from '../Toast';
 import { useUi } from '../uiState';
 
-function Checklist({ items }: { items: ChecklistItem[] }) {
-  const applyFix = useBuilder((s) => s.applyFix);
+/** The essentials for this base. `done` and `total` come from the build check, the same numbers the pill shows. */
+function Checklist({ items, issues, done, total }: { items: RichChecklistItem[]; issues: RichIssue[]; done: number; total: number }) {
   const firstUndone = items.find((i) => !i.done)?.id;
-  const done = items.filter((i) => i.done).length;
+  // a row carries the first fix of the issue that keeps it open; that issue may offer one per deck, so show them all
+  const fixesFor = (item: RichChecklistItem): LabelledFix[] => {
+    const own = fixesOf(item);
+    if (own.length !== 1) return own;
+    const source = issues.find((i) => fixesOf(i).some((f) => f.kind === own[0].kind && f.label === own[0].label));
+    return source ? fixesOf(source) : own;
+  };
   const [open, setOpen] = useState(false);
   if (items.length === 0) return null;
   // everything in place: one line, so "Add a component" and the parts list start at the top of the step
-  if (done === items.length && !open) {
+  if (done === total && !open) {
     return (
       <button type="button" className="check-done" aria-expanded={false} onClick={() => setOpen(true)}>
         <span className="check-mark" data-done="true"><span><IconCheck size={14} /></span></span>
         <span className="check-done-text">Everything a complete build needs is here</span>
-        <span className="count num">{done} of {items.length}</span>
+        <span className="count num">{done} of {total}</span>
         <IconChevronDown size={16} className="chev" />
       </button>
     );
@@ -29,9 +37,9 @@ function Checklist({ items }: { items: ChecklistItem[] }) {
   return (
     <Section
       title="What a complete build needs"
-      action={done === items.length
+      action={done === total
         ? <button type="button" className="link" onClick={() => setOpen(false)}>Hide</button>
-        : <span className="count num">{done} of {items.length}</span>}
+        : <span className="count num">{done} of {total}</span>}
     >
       <ul className="checklist">
         {items.map((item) => (
@@ -54,9 +62,9 @@ function Checklist({ items }: { items: ChecklistItem[] }) {
                 {item.id === firstUndone && (
                   <motion.div className="check-more" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
                     <p className="check-hint">{item.hint}</p>
-                    {item.fix && (
-                      <button type="button" className="btn btn-small btn-tint" onClick={() => applyFix(item.fix!)}>{item.fix.label || 'Fix'}</button>
-                    )}
+                    {fixesFor(item).map((fix, i) => (
+                      <button key={`${i}:${fix.label}`} type="button" className="btn btn-small btn-tint" onClick={() => applyFixWithToast(fix)}>{fix.label || 'Fix'}</button>
+                    ))}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -157,7 +165,7 @@ function ModuleRow({ module, selected }: { module: ResolvedModule; selected: boo
         <div className="module-actions">
           <button type="button" className="icon-btn" aria-label={`Focus ${def.name}`} title="Focus" onClick={() => a.focusModule(placed.id)}><IconTarget size={16} /></button>
           <button type="button" className="icon-btn" aria-label={`Duplicate ${def.name}`} title="Duplicate" onClick={() => duplicatePart(module)}><IconDuplicate size={16} /></button>
-          <button type="button" className="icon-btn" data-danger aria-label={`Remove ${def.name}`} title="Remove" onClick={() => removeWithToast(placed.id, def.name)}><IconTrash size={16} /></button>
+          <button type="button" className="icon-btn" data-danger aria-label={`Remove ${def.name}`} title="Remove" onClick={() => removeWithToast(placed.id)}><IconTrash size={16} /></button>
         </div>
         <IconChevronDown size={16} className="chev module-chev" data-open={selected} />
       </div>
@@ -174,7 +182,7 @@ function ModuleRow({ module, selected }: { module: ResolvedModule; selected: boo
 
 export default function LayoutStep() {
   const resolved = useResolved();
-  const verdict = useVerdict();
+  const verdict = useCheck();
   const selectedId = useBuilder((s) => s.selectedModuleId);
   const openCatalog = useUi((s) => s.openCatalog);
   const groups = groupModules(resolved.modules);
@@ -184,7 +192,7 @@ export default function LayoutStep() {
     <>
       <StepTitle lead="Layout." tail="Put every control where your hands want it." sub="Add parts from any kind of gear, then drag them on the model." />
 
-      <Checklist items={verdict.checklist} />
+      <Checklist items={verdict.checklist} issues={verdict.issues} done={verdict.done} total={verdict.total} />
 
       <Section
         title="Your components"
@@ -200,8 +208,8 @@ export default function LayoutStep() {
         </button>
         <p className="tip drag-tip">Drag a part onto the model, or tap to add it.</p>
         <div className="pill-row">
-          <button type="button" className="btn btn-small btn-fill" onClick={a.autoArrange}><IconSparkle size={15} />Auto-arrange</button>
-          <button type="button" className="btn btn-small btn-fill" onClick={a.fitChassis}><IconFit size={15} />Fit body to layout</button>
+          <button type="button" className="btn btn-small btn-fill" onClick={autoArrangeWithToast}><IconSparkle size={15} />Auto-arrange</button>
+          <button type="button" className="btn btn-small btn-fill" onClick={fitBodyWithToast}><IconFit size={15} />Fit body to layout</button>
         </div>
         {groups.length > 0 && !selectedId && <p className="tip">Tip: click a part on the model to edit it, or drag it to move it.</p>}
         {groups.length === 0 && <p className="quiet-note">Nothing on the surface yet. Add your first component to get started.</p>}

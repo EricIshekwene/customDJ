@@ -249,7 +249,7 @@ export interface ModuleLayout {
 
 export interface LayoutContext {
   base: BaseKind;
-  /** deck number 1..4 this module is assigned to (deck scope) */
+  /** deck number 1..MAX_DECKS (6) this module is assigned to (deck scope) */
   deck?: number;
   /** mixer channel 1..6 this module is assigned to (channel scope) */
   channel?: number;
@@ -471,7 +471,29 @@ export interface Issue {
   moduleIds?: string[];
   deck?: number;
   channel?: number;
-  fix?: Fix & { label: string };
+  /** the first (recommended) one-tap fix; `fixes` lists every one */
+  fix?: LabelledFix;
+  /** every one-tap fix for this issue (a merged per-deck issue has one per deck). Render one button per entry of `fixes ?? [fix]`. */
+  fixes?: LabelledFix[];
+  /** every deck a merged per-deck issue is about */
+  decks?: number[];
+  /** the engraving an engraving issue is about */
+  engravingId?: string;
+  /** for wording: errors and warnings are an 'issue', info is a 'suggestion' (always set on verdict issues) */
+  level?: IssueLevel;
+  /** the step of the app where it is fixed (always set on verdict issues) */
+  step?: FixStep;
+}
+
+export type LabelledFix = Fix & { label: string };
+/** For the UI there are two words: errors and warnings are issues, info is a suggestion. */
+export type IssueLevel = 'issue' | 'suggestion';
+/** The step of the app where an issue or checklist row is fixed. */
+export type FixStep = 'layout' | 'look' | 'engrave' | 'system';
+/** An issue as the verdict carries it: `level` and `step` are always there. */
+export interface VerdictIssue extends Issue {
+  level: IssueLevel;
+  step: FixStep;
 }
 
 export interface Rule {
@@ -482,7 +504,7 @@ export interface Rule {
 }
 
 export interface Verdict {
-  issues: Issue[];
+  issues: VerdictIssue[];
   errors: number;
   warnings: number;
   /** true when there are no errors: the build would work as an instrument */
@@ -491,6 +513,15 @@ export interface Verdict {
   score: number;
   /** the guided "what a complete build needs" list for this base, in build order */
   checklist: ChecklistItem[];
+  /** errors + warnings: things that need attention. Word these as "issues". */
+  issueCount: number;
+  /** info items: the build is fine without them. Word these as "suggestions". */
+  suggestions: number;
+  /** checklist rows done and in total. `score` is exactly done / total, so show "8 of 9" wherever a number is needed. */
+  done: number;
+  total: number;
+  /** ready-made one-liner for the pill, to show verbatim: "Nothing here yet, 1 issue", "2 issues", "Complete, 1 suggestion", "Complete". Has the word "issue" whenever issueCount > 0, and "Complete" (never "issue") when it is 0. */
+  status: string;
 }
 
 export interface ChecklistItem {
@@ -502,7 +533,9 @@ export interface ChecklistItem {
   hint: string;
   /** required = missing it is an error; recommended = warning */
   level: 'required' | 'recommended';
-  fix?: Fix & { label: string };
+  fix?: LabelledFix;
+  /** the step of the app where this row is completed */
+  step: FixStep;
 }
 
 /* ------------------------------------------------------------------ */

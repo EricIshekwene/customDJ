@@ -196,7 +196,10 @@ describe('sanitizeBuild', () => {
     expect(b).not.toBeNull();
     const d = emptyBuild('mixer');
     expect(b.modules.map((m) => m.type)).toEqual(['crossfader', 'jog']);
-    expect(b.modules[1]).toMatchObject({ id: 'j', x: 0, y: 0, rot: 0, params: { size: '7in' } });
+    // R3-18: parts without a readable position are placed in free space one by one, not stacked at 0,0
+    expect(b.modules[1]).toMatchObject({ id: 'j', rot: 0, params: { size: '7in' } });
+    expect([b.modules[0].x, b.modules[0].y]).not.toEqual([b.modules[1].x, b.modules[1].y]);
+    expect(Number.isFinite(b.modules[1].x) && Number.isFinite(b.modules[1].y)).toBe(true);
     expect(typeof b.modules[0].id).toBe('string');
     expect(b.chassis.width).toBe(500);
     expect(b.chassis.material).toBe(d.chassis.material);

@@ -11,7 +11,7 @@
  * Every rule is a small pure function with a stable id. Issue ids are `ruleId` or `ruleId:subject`.
  * The rulebook in knowledge/05-validity-rules.md documents each one — keep the two in step.
  */
-import type { Issue, ResolvedBuild, Rule, Severity, Verdict } from '../types';
+import type { Build, ChecklistItem, Issue, ResolvedBuild, Rule, Severity, Verdict, VerdictIssue } from '../types';
 import { buildChecklist, checklistProgress, checklistScore } from './checklist';
 import type { RichChecklistItem } from './checklist';
 import { completenessRules } from './completeness';
@@ -25,22 +25,19 @@ export const RULES: Rule[] = [...completenessRules, ...systemRules, ...fitRules,
 
 const ORDER: Record<Severity, number> = { error: 0, warning: 1, info: 2 };
 
-/** The verdict with everything the UI needs to word it. A superset of Verdict: every old field is still there. */
-export interface RichVerdict extends Verdict {
-  issues: RichIssue[];
-  checklist: RichChecklistItem[];
-  /** errors + warnings: things that need attention. Word these as "issues". */
-  issueCount: number;
-  /** info items: the build is fine without them. Word these as "suggestions". */
-  suggestions: number;
-  /** checklist rows done and in total. `score` is exactly done / total, so show "8 of 9" wherever a number is needed. */
-  done: number;
-  total: number;
-  /** ready-made one-liner for the pill: "2 issues", "Complete, 1 suggestion", "Complete" */
-  status: string;
-}
+/** The verdict with everything the UI needs to word it. Now simply the Verdict of core/types (kept as an alias for old imports). */
+export type RichVerdict = Verdict;
 
-type WithFixes = Issue & { fixes?: LabelledFix[] };
+/**
+ * Decides whether an offered fix would really be applied. The store registers one (its applyFixChecked), so the
+ * rules never offer a one-tap fix that would be refused because it leaves the build worse.
+ */
+export type FixVetter = (build: Build, fix: LabelledFix) => boolean;
+let vetter: FixVetter | null = null;
+let vetting = false;
+export function setFixVetter(fn: FixVetter | null): void { vetter = fn; }
+
+type WithFixes = Issue;
 
 const lowerFirst = (s: string): string => (/^[A-Z][a-z ]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 
@@ -101,7 +98,44 @@ export function runRules(r: ResolvedBuild, rules: Rule[] = RULES): Issue[] {
 const enrich = (i: Issue): RichIssue => ({ ...i, level: levelOf(i.severity), step: stepOf(i) });
 const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-export function validate(r: ResolvedBuild): RichVerdict {
+/** Take every fix the vetter refuses off the issues and checklist rows (the next fix in line becomes `fix`). */
+function vetFixes(build: Build, issues: VerdictIssue[], checklist: ChecklistItem[]): void {
+  if (!vetter || vetting) return;
+  vetting = true;
+  try {
+    const memo = new Map<string, boolean>();
+    const ok = (f: LabelledFix): boolean => {
+      const { label: _label, ...plain } = f;
+      const key = JSON.stringify(plain);
+      let v = memo.get(key);
+      if (v === undefined) { try { v = vetter!(build, f); } catch { v = true; } memo.set(key, v); }
+      return v;
+    };
+    issues.forEach((i, idx) => {
+      const offered = i.fixes ?? (i.fix ? [i.fix] : []);
+      if (offered.length === 0) return;
+      const kept = offered.filter(ok);
+      if (kept.length === offered.length) return;
+      const next = { ...i };
+      if (kept.length) { next.fix = kept[0]; if (i.fixes) next.fixes = kept; } else { delete next.fix; delete next.fixes; }
+      issues[idx] = next;
+    });
+    checklist.forEach((c, idx) => {
+      if (!c.fix || ok(c.fix)) return;
+      const next = { ...c };
+      delete next.fix;
+      checklist[idx] = next;
+    });
+  } finally { vetting = false; }
+}
+
+/**
+ * `status` is the wording the UI shows verbatim: "Nothing here yet, 1 issue" for an empty build, "N issue(s)" when
+ * there are errors or warnings, otherwise "Complete" (with ", N suggestion(s)" when only info notes are left).
+ * It always has the word "issue" when errors + warnings > 0, and "Complete" (never "issue") when there are none.
+ * `opts.vet = false` skips the check of the offered fixes (used while a fix is being tried out).
+ */
+export function validate(r: ResolvedBuild, opts: { vet?: boolean } = {}): RichVerdict {
   const all = runRules(r);
   // an empty build gets one friendly nudge and no other noise
   const issues = (isEmpty(r) ? all.filter((i) => i.ruleId === 'build.empty') : all).map(enrich);
@@ -113,9 +147,10 @@ export function validate(r: ResolvedBuild): RichVerdict {
   const checklist = clean
     ? buildChecklist(r, all).map((c): RichChecklistItem => ({ id: c.id, label: c.label, done: true, hint: c.hint, level: c.level, step: c.step }))
     : buildChecklist(r, all);
+  if (opts.vet !== false) vetFixes(r.build, issues, checklist);
   const { done, total } = checklistProgress(checklist);
   const issueCount = errors + warnings;
-  const status = isEmpty(r) ? 'Nothing here yet'
+  const status = isEmpty(r) ? (issueCount > 0 ? `Nothing here yet, ${plural(issueCount, 'issue')}` : 'Nothing here yet')
     : issueCount > 0 ? plural(issueCount, 'issue')
       : suggestions > 0 ? `Complete, ${plural(suggestions, 'suggestion')}` : 'Complete';
   return { issues, errors, warnings, buildable: errors === 0, score: checklistScore(checklist), checklist, issueCount, suggestions, done, total, status };
@@ -124,4 +159,4 @@ export function validate(r: ResolvedBuild): RichVerdict {
 export { buildChecklist, checklistProgress, checklistScore } from './checklist';
 export type { RichChecklistItem } from './checklist';
 export { engravingRect, engravingSize, levelOf } from './util';
-export type { FixStep, IssueLevel, RichIssue } from './util';
+export type { FixStep, IssueLevel, LabelledFix, RichIssue } from './util';

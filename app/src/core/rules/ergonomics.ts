@@ -2,7 +2,7 @@
 import type { Issue, ResolvedBuild, ResolvedModule, Rule } from '../types';
 import { MAX_CHANNELS, MAX_DECKS } from '../defaults';
 import {
-  ALL_BASES, MIN_MOTOR_PLATTER, MIN_PAD, MIN_SCRATCH_JOG, MIN_TEMPO_TRAVEL, firstFreeUpTo, hasScratchJog, isStandalone, issue, rule, subjectHave, withFixes,
+  ALL_BASES, MIN_MOTOR_PLATTER, MIN_PAD, MIN_SCRATCH_JOG, MIN_TEMPO_TRAVEL, hasScratchJog, isStandalone, issue, rule, subjectHave, withFixes,
 } from './util';
 import type { LabelledFix } from './util';
 
@@ -184,9 +184,11 @@ const duplicateUnique: Rule = rule('workflow.duplicate', ALL_BASES, (r) => {
     const noun = deck !== undefined ? 'deck' : 'channel';
     let move: LabelledFix | undefined;
     if (def.scope !== 'global') {
+      // only onto a deck (or channel) the build already has and that lacks this part: a move to an empty deck would
+      // start a deck with no play button, no tempo, no channel, and leave the build worse than the duplicate did
       const same = r.modules.filter((m) => m.placed.type === def.type);
-      const used = [...same.map((m) => (deck !== undefined ? m.placed.deck ?? 1 : m.placed.channel ?? 1)), ...(taken.get(`${def.type}|${noun}`) ?? [])];
-      const free = firstFreeUpTo(used, deck !== undefined ? MAX_DECKS : MAX_CHANNELS);
+      const used = new Set([...same.map((m) => (deck !== undefined ? m.placed.deck ?? 1 : m.placed.channel ?? 1)), ...(taken.get(`${def.type}|${noun}`) ?? [])]);
+      const free = (deck !== undefined ? r.decks : r.channels).find((n) => !used.has(n) && n <= (deck !== undefined ? MAX_DECKS : MAX_CHANNELS));
       if (free !== undefined) {
         taken.set(`${def.type}|${noun}`, [...(taken.get(`${def.type}|${noun}`) ?? []), free]);
         move = { kind: 'assign', moduleId: last.placed.id, [noun]: free, label: `Move one to ${noun} ${free}` } as LabelledFix;

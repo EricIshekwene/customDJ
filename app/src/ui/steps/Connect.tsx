@@ -1,6 +1,10 @@
 import type { ReactNode } from 'react';
-import { useBuilder, useVerdict } from '../../core/store';
+import { MAX_CHANNELS } from '../../core/defaults';
+import { useBuilder } from '../../core/store';
 import type { Issue, SystemSpec } from '../../core/types';
+import { fixesOf, useCheck } from '../check';
+import type { RichIssue } from '../check';
+import { applyFixWithToast } from '../Toast';
 import { IconAlert, IconError, IconInfo } from '../icons';
 import { Stepper, Switch } from '../controls/Inputs';
 import { Field, Section, StepTitle } from '../controls/Section';
@@ -60,8 +64,7 @@ function spotOf(issue: Issue): Spot | null {
 }
 
 /** A problem shown right under the choice that causes it, with its one-tap fix. */
-function InlineIssues({ issues }: { issues: Issue[] }) {
-  const applyFix = useBuilder((s) => s.applyFix);
+function InlineIssues({ issues }: { issues: RichIssue[] }) {
   if (issues.length === 0) return null;
   return (
     <ul className="inline-issues">
@@ -73,8 +76,12 @@ function InlineIssues({ issues }: { issues: Issue[] }) {
           <div className="inline-issue-text">
             <p className="inline-issue-title">{i.title}</p>
             <p className="inline-issue-detail">{i.detail}</p>
-            {i.fix && i.fix.kind === 'setSystem' && (
-              <button type="button" className="btn btn-small btn-fill" onClick={() => applyFix(i.fix!)}>{i.fix.label || 'Fix'}</button>
+            {fixesOf(i).length > 0 && (
+              <div className="inline-issue-fixes">
+                {fixesOf(i).map((fix, n) => (
+                  <button key={`${n}:${fix.label}`} type="button" className="btn btn-small btn-fill" onClick={() => applyFixWithToast(fix)}>{fix.label || 'Fix'}</button>
+                ))}
+              </div>
             )}
           </div>
         </li>
@@ -138,7 +145,7 @@ export default function ConnectStep() {
       <Stepper label={label} value={system[key]} min={min} max={max} onChange={(v) => setSystem({ [key]: v })} />
     </Field>
   );
-  const verdict = useVerdict();
+  const verdict = useCheck();
   const at = (spot: Spot) => verdict.issues.filter((i) => spotOf(i) === spot);
   const flag = (spot: Spot) => (at(spot).some((i) => i.severity === 'error') ? 'error' : at(spot).some((i) => i.severity === 'warning') ? 'warning' : undefined);
   const software = system.software.filter((x) => x !== RETIRED_SOFTWARE);
@@ -174,8 +181,8 @@ export default function ConnectStep() {
 
       <Section title="Inputs and ports">
         {count('Mic inputs', 'micInputs', 0, 2)}
-        {count('Line inputs', 'lineInputs', 0, 4, 'For media players and other line-level gear.')}
-        {count('Phono inputs', 'phonoInputs', 0, 4, 'For turntables.')}
+        {count('Line inputs', 'lineInputs', 0, MAX_CHANNELS, 'For media players and other line-level gear.')}
+        {count('Phono inputs', 'phonoInputs', 0, MAX_CHANNELS, 'For turntables.')}
         {count('Media slots', 'mediaSlots', 0, 3, 'USB drive and card slots for standalone playback.')}
         {count('Laptop USB ports', 'usbPorts', 1, 2, 'Two ports make DJ changeovers seamless.')}
         <Field label="Link" help="Network port to sync several players." inline>

@@ -1,17 +1,17 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useBuilder, useVerdict } from '../core/store';
-import type { Issue, Severity, Verdict } from '../core/types';
+import { useBuilder } from '../core/store';
+import type { Severity } from '../core/types';
+import { fixesOf, openIssue, useCheck } from './check';
+import type { RichIssue, RichVerdict } from './check';
 import { IconAlert, IconCheck, IconClose, IconError, IconInfo } from './icons';
+import { applyFixWithToast } from './Toast';
 import { useUi } from './uiState';
 
 type Tone = 'ok' | 'warn' | 'bad';
 
-/** The one completeness measure, used everywhere a number is shown: essentials in place out of essentials needed. */
-export function essentials(v: Verdict): { done: number; total: number } {
-  return { done: v.checklist.filter((i) => i.done).length, total: v.checklist.length };
-}
+const toneOf = (v: RichVerdict): Tone => (v.errors > 0 ? 'bad' : v.warnings > 0 ? 'warn' : 'ok');
 
-const toneOf = (v: Verdict): Tone => (v.errors > 0 ? 'bad' : v.warnings > 0 ? 'warn' : 'ok');
+const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 function Ring({ score, tone }: { score: number; tone: Tone }) {
   const r = 7;
@@ -29,20 +29,19 @@ function Ring({ score, tone }: { score: number; tone: Tone }) {
 }
 
 export function BuildCheckPill() {
-  const verdict = useVerdict();
+  const verdict = useCheck();
   const openIssues = useUi((s) => s.openIssues);
   const tone = toneOf(verdict);
-  const count = verdict.errors + verdict.warnings;
-  const notes = verdict.issues.length - count;
-  // "issue" is kept for things that need fixing; a note that blocks nothing is a suggestion
-  const status = count === 0 ? 'Complete' : `${count} issue${count === 1 ? '' : 's'}`;
-  const noteText = count === 0 && notes > 0 ? `${notes} suggestion${notes === 1 ? '' : 's'}` : '';
-  const { done, total } = essentials(verdict);
+  const { done, total, issueCount } = verdict;
+  // the core words the status ("2 issues", "Complete, 1 suggestion"); the part after the comma is set quieter
+  const [status, ...rest] = verdict.status.split(', ');
+  // a status that does not name the open issues ("Nothing here yet") still shows how many there are
+  const extra = rest.join(', ') || (issueCount > 0 && !/issue/.test(status) ? plural(issueCount, 'issue') : '');
   return (
-    <button type="button" className="check-pill" data-tone={tone} onClick={openIssues} aria-label={`Build check: ${status}${noteText ? `, ${noteText}` : ''}${total ? `, ${done} of ${total} essentials in place` : ''}. Open details`}>
+    <button type="button" className="check-pill" data-tone={tone} onClick={openIssues} aria-label={`Build check: ${status}${extra ? `, ${extra}` : ''}${total ? `, ${done} of ${total} essentials in place` : ''}. Open details`}>
       <Ring score={total ? (done / total) * 100 : 100} tone={tone} />
       <span>{status}</span>
-      {noteText && <span className="check-notes num">{noteText}</span>}
+      {extra && <span className="check-notes num">{extra}</span>}
     </button>
   );
 }
@@ -56,14 +55,9 @@ const SEVERITIES: Array<{ id: Severity; label: string }> = [
 const SeverityIcon = ({ severity }: { severity: Severity }) =>
   severity === 'error' ? <IconError size={18} /> : severity === 'warning' ? <IconAlert size={18} /> : <IconInfo size={18} />;
 
-function IssueRow({ issue, onOpen }: { issue: Issue; onOpen?(): void }) {
+function IssueRow({ issue, onOpen }: { issue: RichIssue; onOpen?(): void }) {
   const a = useBuilder.getState();
-  const target = issue.moduleIds?.[0];
-  const open = () => {
-    if (target) a.focusModule(target);
-    a.setStep('layout');
-    onOpen?.();
-  };
+  const fixes = fixesOf(issue);
   return (
     <motion.li
       layout className="issue" data-severity={issue.severity}
@@ -71,17 +65,21 @@ function IssueRow({ issue, onOpen }: { issue: Issue; onOpen?(): void }) {
       onPointerEnter={() => a.setHighlight(issue.moduleIds ?? [])}
       onPointerLeave={() => a.setHighlight([])}
     >
-      <button type="button" className="issue-main" onClick={open}>
+      <button type="button" className="issue-main" onClick={() => { openIssue(issue); onOpen?.(); }}>
         <span className="issue-icon"><SeverityIcon severity={issue.severity} /></span>
         <span className="issue-text">
           <span className="issue-title">{issue.title}</span>
           <span className="issue-detail">{issue.detail}</span>
         </span>
       </button>
-      {issue.fix && (
-        <button type="button" className="btn btn-small btn-fill issue-fix" onClick={() => { a.setHighlight([]); a.applyFix(issue.fix!); }}>
-          {issue.fix.label || 'Fix'}
-        </button>
+      {fixes.length > 0 && (
+        <div className="issue-fixes">
+          {fixes.map((fix, i) => (
+            <button key={`${i}:${fix.label}`} type="button" className="btn btn-small btn-fill issue-fix" onClick={() => { a.setHighlight([]); applyFixWithToast(fix); }}>
+              {fix.label || 'Fix'}
+            </button>
+          ))}
+        </div>
       )}
     </motion.li>
   );
@@ -101,11 +99,11 @@ function CompleteBanner() {
 }
 
 /** Issues grouped by severity. Shared by the drawer and the Review step. */
-export function IssueList({ verdict, onOpen }: { verdict: Verdict; onOpen?(): void }) {
+export function IssueList({ verdict, onOpen }: { verdict: RichVerdict; onOpen?(): void }) {
   if (verdict.issues.length === 0) return <CompleteBanner />;
   return (
     <div className="issues">
-      {verdict.errors + verdict.warnings === 0 && <CompleteBanner />}
+      {verdict.issueCount === 0 && <CompleteBanner />}
       {SEVERITIES.map((sev) => {
         const list = verdict.issues.filter((i) => i.severity === sev.id);
         if (!list.length) return null;
@@ -125,7 +123,7 @@ export function IssueList({ verdict, onOpen }: { verdict: Verdict; onOpen?(): vo
 }
 
 /** The essentials for this base as a read-only list with check circles. Fixes live on the issue cards above. */
-function Essentials({ verdict }: { verdict: Verdict }) {
+function Essentials({ verdict }: { verdict: RichVerdict }) {
   if (verdict.checklist.length === 0) return null;
   return (
     <section className="essentials">
@@ -149,16 +147,14 @@ function Essentials({ verdict }: { verdict: Verdict }) {
 }
 
 export function IssuesDrawer() {
-  const verdict = useVerdict();
+  const verdict = useCheck();
   const close = useUi((s) => s.closeSheets);
-  const { done, total } = essentials(verdict);
+  const { done, total, issueCount, suggestions } = verdict;
   const tone = toneOf(verdict);
-  const toFix = verdict.errors + verdict.warnings;
-  const notes = verdict.issues.length - toFix;
   const summary = [
     verdict.buildable ? 'Playable as is' : 'Not playable yet',
-    toFix > 0 ? `${toFix} issue${toFix === 1 ? '' : 's'} to fix` : '',
-    notes > 0 ? `${notes} suggestion${notes === 1 ? '' : 's'}` : '',
+    issueCount > 0 ? `${plural(issueCount, 'issue')} to fix` : '',
+    suggestions > 0 ? plural(suggestions, 'suggestion') : '',
   ].filter(Boolean).join(' · ');
   return (
     <div className="sheet-inner check-drawer" role="dialog" aria-label="Build check">

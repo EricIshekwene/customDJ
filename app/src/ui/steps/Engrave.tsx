@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useBuilder } from '../../core/store';
 import type { Engraving } from '../../core/types';
@@ -9,7 +9,7 @@ import { Tiles } from '../controls/Tiles';
 import type { TileOption } from '../controls/Tiles';
 import { IconChevronDown, IconPlus, IconTrash } from '../icons';
 import { useEngraveFocus } from '../engraveFocus';
-import { deltaText, estimateOf } from '../Toast';
+import { deltaText, estimateOf, removeEngravingWithToast } from '../Toast';
 
 const FONT_FACES: Record<Engraving['font'], string> = {
   sans: 'var(--font)',
@@ -41,8 +41,21 @@ function EngravingCard({ engraving, selected }: { engraving: Engraving; selected
   const a = useBuilder.getState();
   const id = engraving.id;
   const set = (patch: Partial<Engraving>, transient = false) => a.updateEngraving(id, patch, transient);
+  // when the card opens (a new engraving, a press on the model, an issue): bring it into view, and put the cursor
+  // in the text field while there is no text yet, because an empty engraving shows nothing on the model
+  const cardRef = useRef<HTMLLIElement>(null);
+  const isEmpty = engraving.text === '';
+  useEffect(() => {
+    if (!selected) return;
+    const card = cardRef.current;
+    if (isEmpty) card?.querySelector<HTMLInputElement>('.engrave-form input')?.focus({ preventScroll: true });
+    const t = window.setTimeout(() => card?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 260);
+    return () => window.clearTimeout(t);
+    // only when the card opens: typing the first letter must not run this again
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected]);
   return (
-    <motion.li layout="position" className="module" data-selected={selected} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }}>
+    <motion.li ref={cardRef} layout="position" className="module" data-selected={selected} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }}>
       <div className="module-row">
         <button type="button" className="module-main" aria-expanded={selected} onClick={() => a.selectEngraving(selected ? null : id)}>
           <span className="module-icon engrave-glyph" aria-hidden="true" style={{ fontFamily: FONT_FACES[engraving.font] }}>Aa</span>
@@ -52,8 +65,8 @@ function EngravingCard({ engraving, selected }: { engraving: Engraving; selected
           </span>
           <span className="module-meta num">{engraving.text.length}/40</span>
         </button>
-        <div className="module-actions">
-          <button type="button" className="icon-btn" data-danger aria-label="Delete engraving" title="Delete" onClick={() => a.removeEngraving(id)}><IconTrash size={16} /></button>
+        <div className="module-actions engrave-actions">
+          <button type="button" className="icon-btn" data-danger aria-label="Delete engraving" title="Delete" onClick={() => removeEngravingWithToast(id)}><IconTrash size={16} /></button>
         </div>
         <IconChevronDown size={16} className="chev module-chev" data-open={selected} />
       </div>
@@ -131,10 +144,17 @@ export default function EngraveStep() {
   const selectedId = useBuilder((s) => s.selectedEngravingId);
   const build = useBuilder((s) => s.build);
   const a = useBuilder.getState();
-  // tell the 3D stage which engraving is being worked on (its card is open), and nothing once the step is left
+  // One owner: the selected engraving in the build store decides which card is open. The focus store mirrors it
+  // for the 3D stage (outline, camera, drag target), and is cleared once the step is left.
   const focusId = selectedId && engravings.some((e) => e.id === selectedId) ? selectedId : null;
-  useEffect(() => { useEngraveFocus.getState().set(focusId); }, [focusId]);
+  useEffect(() => { if (useEngraveFocus.getState().id !== focusId) useEngraveFocus.getState().set(focusId); }, [focusId]);
   useEffect(() => () => useEngraveFocus.getState().set(null), []);
+  // The stage writes the engraving that was pressed on the model into the focus store. That is a request:
+  // select it, and the mirror above then has nothing left to do, so the two never chase each other.
+  useEffect(() => useEngraveFocus.subscribe((f) => {
+    const s = useBuilder.getState();
+    if (f.id && f.id !== s.selectedEngravingId && s.build.engravings.some((e) => e.id === f.id)) s.selectEngraving(f.id);
+  }), []);
   // what one more engraving would add to the estimate, from the real engine
   const addPrice = useMemo(() => {
     try {

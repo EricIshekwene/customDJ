@@ -6,6 +6,7 @@ import { BuildCheckPill, IssuesDrawer } from './BuildCheck';
 import CatalogSheet from './CatalogSheet';
 import { Segmented } from './controls/Tiles';
 import { IconChevronLeft, IconChevronRight, IconCopy } from './icons';
+import { savePicture, useCanSavePicture } from './savePicture';
 import PriceTicker from './PriceTicker';
 import BaseStep from './steps/Base';
 import ConnectStep from './steps/Connect';
@@ -32,6 +33,12 @@ const TabCheck = () => (
   </svg>
 );
 
+const IconPicture = () => (
+  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="4.500" width="14" height="11" rx="2" /><circle cx="7.500" cy="8.500" r="1.250" /><path d="m4 14 3.500-3 2.500 2 3-3.500 3.500 4" />
+  </svg>
+);
+
 /** How far the options must be scrolled before the phone model strip goes slim, and how much room that frees. */
 const COLLAPSE_AT = 32;
 
@@ -44,6 +51,7 @@ export default function Panel() {
   const issuesOpen = useUi((s) => s.issuesOpen);
   const phone = useMedia(PHONE_QUERY);
   const compact = useMedia(COMPACT_QUERY);
+  const canSave = useCanSavePicture();
 
   const index = Math.max(0, STEPS.findIndex((s) => s.id === step));
   const [nav, setNav] = useState({ index, dir: 1 });
@@ -156,7 +164,10 @@ export default function Panel() {
         </button>
         {phone && <div className="foot-price"><PriceTicker /></div>}
         {isLast ? (
-          <button type="button" className="btn btn-primary" onClick={copyBuildCode}><IconCopy size={16} />Copy build code</button>
+          // "Copy build code" already sits in the Review page, so the main button here saves the picture
+          canSave
+            ? <button type="button" className="btn btn-primary" onClick={savePicture}><IconPicture />Save picture</button>
+            : <button type="button" className="btn btn-primary" onClick={copyBuildCode}><IconCopy size={16} />Copy build code</button>
         ) : (
           <button type="button" className="btn btn-primary" onClick={() => setStep(STEPS[index + 1].id)}>
             Next: {STEPS[index + 1].label}<IconChevronRight size={16} />

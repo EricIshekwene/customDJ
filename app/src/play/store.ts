@@ -80,7 +80,7 @@ export function buildIndex(build: Build): Index {
     }
   }
   // a build with no deck controls at all (a mixer): "external players" feed its channels
-  if (idx.startable.size === 0) for (const ch of resolved.channels) if (ch >= 1 && ch <= 4) idx.autoDecks.add(ch);
+  if (idx.startable.size === 0) for (const ch of resolved.channels) if (ch >= 1 && ch <= engine.decks.length) idx.autoDecks.add(ch);
   return idx;
 }
 

@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useBuilder, usePrice, useResolved, useVerdict } from '../../core/store';
+import { useBuilder, usePrice, useResolved } from '../../core/store';
 import type { PriceBreakdown, PriceLine, PrimitiveKind } from '../../core/types';
-import { MAX_CHANNELS, MAX_DECKS } from '../../core/defaults';
 import { describeBuild } from '../../core/describe';
-import type { Build } from '../../core/types';
-import { stageHandles } from '../../three/shared';
+import { useCheck } from '../check';
+import { useCanSavePicture } from '../savePicture';
 import { IssueList } from '../BuildCheck';
 import { Section, StepTitle } from '../controls/Section';
 import { IconChevronDown, IconCopy } from '../icons';
@@ -94,73 +93,25 @@ function BagLines({ price }: { price: PriceBreakdown }) {
   );
 }
 
-/** What changed between the code that was pasted and the build that was loaded, in plain words. Empty when nothing did. */
-function loadChanges(asked: Build, got: Build, reported: unknown): string[] {
-  const notes: string[] = Array.isArray(reported) ? reported.filter((n): n is string => typeof n === 'string' && n.trim().length > 0) : [];
-  if (notes.length > 0) return notes;
-  const out: string[] = [];
-  const size = (label: string, a: number, b: number) => { if (Math.round(a) !== Math.round(b)) out.push(`${label} ${Math.round(a).toLocaleString('en-US')} mm became ${Math.round(b)} mm`); };
-  size('Width', asked.chassis.width, got.chassis.width);
-  size('Depth', asked.chassis.depth, got.chassis.depth);
-  size('Height', asked.chassis.height, got.chassis.height);
-  if (got.modules.length < asked.modules.length) out.push(`${asked.modules.length - got.modules.length} of ${asked.modules.length} parts were left out`);
-  const high = (list: Build['modules'], key: 'deck' | 'channel', max: number) => list.filter((m) => (m[key] ?? 1) > max).length;
-  const decks = high(asked.modules, 'deck', MAX_DECKS) - high(got.modules, 'deck', MAX_DECKS);
-  if (decks > 0) out.push(`${decks} ${decks === 1 ? 'part was' : 'parts were'} moved to deck ${MAX_DECKS} or lower`);
-  const channels = high(asked.modules, 'channel', MAX_CHANNELS) - high(got.modules, 'channel', MAX_CHANNELS);
-  if (channels > 0) out.push(`${channels} ${channels === 1 ? 'part was' : 'parts were'} moved to channel ${MAX_CHANNELS} or lower`);
-  if (got.engravings.length < asked.engravings.length) out.push(`${asked.engravings.length - got.engravings.length} engravings were left out`);
-  return out;
-}
-
-/** Downloads a PNG of the model as it looks right now. Returns false when the stage could not make one. */
-function savePicture(name: string): boolean {
-  try {
-    const url = stageHandles.snapshot?.();
-    if (!url || !url.startsWith('data:image')) return false;
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${name.trim().replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'my-build'}.png`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/** The end of the flow: something to keep, and a plain line about what happens next (nothing, yet). */
-function Finish({ name }: { name: string }) {
-  const showToast = useUi((s) => s.showToast);
-  // the stage sets its snapshot handle once the 3D view is up: look again for a moment if it is not there yet
-  const [canSave, setCanSave] = useState(() => typeof stageHandles.snapshot === 'function');
-  useEffect(() => {
-    if (canSave) return;
-    const t = window.setInterval(() => { if (typeof stageHandles.snapshot === 'function') setCanSave(true); }, 500);
-    return () => window.clearInterval(t);
-  }, [canSave]);
+/**
+ * The end of the flow: something to keep, and a plain line about what happens next (nothing, yet).
+ * "Save picture" is the main button at the foot of the panel; when the 3D view cannot make one it is left out.
+ */
+function Finish() {
+  const canSave = useCanSavePicture();
   return (
     <section className="finish" aria-label="Keep your design">
       <h3 className="finish-title">Keep your design</h3>
-      <p className="finish-text">Save a picture to show around, or copy the build code to open this design again later.</p>
+      <p className="finish-text">{canSave
+        ? 'Save a picture to show around with the button below, or copy the build code to open this design again later.'
+        : 'Copy the build code to open this design again later.'}</p>
       <div className="pill-row">
-        {canSave && (
-          <button type="button" className="btn btn-small btn-fill" onClick={() => showToast(savePicture(name) ? 'Picture saved to your downloads' : 'Could not make the picture. Try again in a moment.')}>
-            <IconPicture />Save picture
-          </button>
-        )}
         <button type="button" className="btn btn-small btn-fill" onClick={copyBuildCode}><IconCopy size={15} />Copy build code</button>
       </div>
       <p className="finish-note">This is a design preview. Nothing is ordered and nothing is charged. Every price here is an estimate.</p>
     </section>
   );
 }
-const IconPicture = () => (
-  <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <rect x="3" y="4.500" width="14" height="11" rx="2" /><circle cx="7.500" cy="8.500" r="1.250" /><path d="m4 14 3.500-3 2.500 2 3-3.500 3.500 4" />
-  </svg>
-);
 
 /** "Need a moment?" Copy the build as text, or paste one back in. The textarea opens inline, nothing leaves the page. */
 function BuildCode() {
@@ -176,14 +127,16 @@ function BuildCode() {
     const result = parseBuildCode(text);
     if (!result.ok) { setError(result.message); return; }
     const before = useBuilder.getState().build;
-    const reported: unknown = useBuilder.getState().loadBuild(result.build);
-    const got = useBuilder.getState().build;
-    if (got === before) { setError('This code could not be opened. Copy the whole code and paste it again.'); return; }
-    const notes = loadChanges(result.build, got, reported);
+    // the store says what it had to change to make the build safe: as the returned list, or in `loadNotes`
+    const returned: unknown = useBuilder.getState().loadBuild(result.build);
+    const state = useBuilder.getState();
+    const reported: unknown = Array.isArray(returned) ? returned : state.loadNotes;
+    const notes = [...new Set(Array.isArray(reported) ? reported.filter((n): n is string => typeof n === 'string' && n.trim().length > 0) : [])];
+    if (state.build === before) { setError(notes[0] ?? 'This code could not be opened. Copy the whole code and paste it again.'); return; }
     setChanges(notes);
     close();
     showToast(notes.length
-      ? `Build loaded. ${notes.length} ${notes.length === 1 ? 'value was' : 'values were'} out of range and changed to fit. Undo brings back the one you had.`
+      ? `Build loaded with ${notes.length} ${notes.length === 1 ? 'change' : 'changes'} to make it fit. See the notes on this page. Undo brings back the one you had.`
       : 'Build loaded. Undo brings back the one you had.');
   };
   const startOver = () => {
@@ -223,7 +176,7 @@ function BuildCode() {
       </AnimatePresence>
       {changes.length > 0 && (
         <div className="load-changes" role="status">
-          <p className="load-changes-title">The code had values outside what the builder allows. They were changed to fit:</p>
+          <p className="load-changes-title">The code had values the builder does not allow. This is what was changed to fit:</p>
           <ul>{changes.map((c) => <li key={c}>{c}</li>)}</ul>
           <button type="button" className="link" onClick={() => setChanges([])}>Got it</button>
         </div>
@@ -250,7 +203,7 @@ const POWER_NAMES = { 'usb-bus': 'USB bus power', 'dc-adapter': 'DC adapter', 'i
 
 export default function ReviewStep() {
   const resolved = useResolved();
-  const verdict = useVerdict();
+  const verdict = useCheck();
   const price = usePrice();
   const focusModule = useBuilder((s) => s.focusModule);
   const { build } = resolved;
@@ -261,9 +214,6 @@ export default function ReviewStep() {
 
   const partCount = resolved.modules.length;
   const controlCount = resolved.primitives.length;
-  const toFix = verdict.errors + verdict.warnings;
-  const suggestions = verdict.issues.length - toFix;
-  const checkBadge = toFix > 0 ? `${toFix} to fix` : suggestions > 0 ? `${suggestions} suggestion${suggestions === 1 ? '' : 's'}` : 'All clear';
   // the title says what the build has become; a starting point that was changed is marked as edited
   const what = describeBuild(resolved);
   const edited = useMemo(() => Boolean(build.templateId) && !isUntouched(build), [build]);
@@ -310,7 +260,7 @@ export default function ReviewStep() {
 
       <Section
         title="Build check"
-        badge={<span className="count num">{checkBadge}</span>}
+        badge={<span className="count num">{verdict.status}</span>}
       >
         <IssueList verdict={verdict} />
       </Section>
@@ -335,7 +285,7 @@ export default function ReviewStep() {
         {resolved.modules.length === 0 && <p className="quiet-note">No components yet.</p>}
       </Section>
 
-      <Finish name={build.name} />
+      <Finish />
 
       <BuildCode />
 

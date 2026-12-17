@@ -561,14 +561,19 @@ describe('ergonomics and workflow', () => {
     expect(one(check(make('controller', mods, { system: { mode: 'standalone', power: 'dc-adapter', mediaSlots: 1 } })), 'workflow.stems').severity).toBe('warning');
   });
 
-  it('C2: a second copy on one deck offers "move it to the next free deck" first, then "remove"', () => {
-    const mods = [...completeController(), mod('transport', { id: 'extra', deck: 2 })];
+  it('C2 / R3-2: a second copy on one deck offers "move it" only to a deck the build has and that lacks the part, else "remove"', () => {
+    // deck 3 exists (it has a jog) and has no transport: the move is offered first, then "remove"
+    const mods = [...completeController(), mod('jog', { deck: 3 }), mod('transport', { id: 'extra', deck: 2 })];
     const i = one(check(make('controller', mods)), 'workflow.duplicate');
     expect(i.id).toBe('workflow.duplicate:extra');
     expect(i.severity).toBe('warning');
     expect(i.title).toBe('Deck 2 has 2 transports');
     expect(i.fix).toMatchObject({ kind: 'assign', moduleId: 'extra', deck: 3, label: 'Move one to deck 3' });
     expect(i.fixes?.[1]).toMatchObject({ kind: 'removeModule', moduleId: 'extra', label: 'Remove the extra one' });
+    // R3-2: no deck 3 in the build: a move there would start an empty deck, so only "remove" is on offer
+    const alone = one(check(make('controller', [...completeController(), mod('transport', { id: 'extra', deck: 2 })])), 'workflow.duplicate');
+    expect(alone.fix).toMatchObject({ kind: 'removeModule', moduleId: 'extra', label: 'Remove the extra one' });
+    expect(alone.fixes).toHaveLength(1);
     // no deck left: only "remove" is on offer
     const full = Array.from({ length: MAX_DECKS }, (_, d) => mod('transport', { deck: d + 1 }));
     const none = one(check(make('controller', [...full, mod('transport', { id: 'x', deck: 1 })])), 'workflow.duplicate');
@@ -579,7 +584,7 @@ describe('ergonomics and workflow', () => {
 
   it('C3: five jog wheels on deck 1 are ONE warning with the right count', () => {
     const extras = [1, 2, 3, 4].map((n) => mod('jog', { id: `j${n}`, deck: 1 }));
-    const v = check(make('controller', [...completeController(), ...extras]));
+    const v = check(make('controller', [...completeController(), mod('transport', { deck: 3 }), ...extras]));
     const i = one(v, 'workflow.duplicate');
     expect(i.title).toBe('Deck 1 has 5 jog wheels');
     expect(i.moduleIds).toHaveLength(5);
@@ -771,7 +776,7 @@ describe('user testing round 1', () => {
     const broken = check(make('controller', mods.filter((m) => m.type !== 'transport')));
     expect(broken.issueCount).toBeGreaterThan(0);
     expect(broken.status).toBe(`${broken.issueCount} issue${broken.issueCount === 1 ? '' : 's'}`);
-    expect(validate(make('controller', [])).status).toBe('Nothing here yet');
+    expect(validate(make('controller', [])).status).toBe('Nothing here yet, 1 issue');
   });
 
   it('C1: six decks and six channels pass every rule that is not about size', () => {
