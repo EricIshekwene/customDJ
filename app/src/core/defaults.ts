@@ -72,3 +72,11 @@ export function emptyBuild(base: BaseKind): Build {
     engravings: [],
   };
 }
+
+/** Most decks and mixer channels one build can carry. One limit, used by the catalog, the inspector, the rules and sanitize. */
+export const MAX_DECKS = 6;
+export const MAX_CHANNELS = 6;
+/** Faceplate size limits in millimetres. One limit used everywhere (size controls, auto-arrange, build codes). */
+export const SIZE_LIMITS = { width: [200, 1600], depth: [120, 700], height: [20, 140] } as const;
+/** Upper bound on parts in one build (build codes are clamped to this). */
+export const MAX_MODULES = 80;
