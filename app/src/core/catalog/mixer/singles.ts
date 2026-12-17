@@ -48,17 +48,19 @@ const BUTTON_FNS: Fn[] = [
   { value: 'mic-on', label: 'Mic on / off', role: 'mic-on', legend: 'MIC', icon: 'mic' },
   { value: 'headphone-cue', label: 'Headphone cue', role: 'cue-select', legend: 'CUE', icon: 'headphones', provides: ['mix.cue'] },
 ];
-const BUTTON_SIZES: Record<string, [number, number]> = { small: [12, 8], standard: [22, 13], large: [30, 30] };
+const BUTTON_SIZES: Record<string, [number, number]> = { mini: [10, 10], small: [12, 8], standard: [22, 13], large: [30, 30], 'big-square': [36, 36] };
+/** walls a small single control may sit on: the top plate or the front lip (mic and headphone knobs live there on big controllers) */
+const TOP_FRONT: Array<'top' | 'front' | 'rear'> = ['top', 'front'];
 
 const singleButton: ModuleDef = {
-  ...base, type: 'single-button', name: 'Single button', suggestedFor: [...base.suggestedFor],
+  ...base, type: 'single-button', name: 'Single button', suggestedFor: [...base.suggestedFor], faces: TOP_FRONT,
   blurb: 'One button you can put anywhere and give any job, from play to a sampler shot.',
   origin: 'Performance controllers',
   params: [
     ...fnParams(BUTTON_FNS),
     select('size', 'Size', 'Size', 'standard', [
-      opt('small', 'Small (12 × 8 mm)', 'Low-profile helper button'), opt('standard', 'Standard (22 × 13 mm)'),
-      opt('large', 'Large (30 × 30 mm)', 'Transport size, hard to miss'), opt('custom', 'Custom'),
+      opt('mini', 'Mini (10 × 10 mm)', 'Pocket gear: a fingertip key'), opt('small', 'Small (12 × 8 mm)', 'Low-profile helper button'), opt('standard', 'Standard (22 × 13 mm)'),
+      opt('large', 'Large (30 × 30 mm)', 'Transport size, hard to miss'), opt('big-square', 'Big square (36 × 36 mm)', 'The START/STOP key of a motorized deck, with a lit frame'), opt('custom', 'Custom'),
     ]),
     range('w', 'Exact width', 'Size', 22, 6, 60, 0.5, 'mm', { visibleIf: { key: 'size', in: ['custom'] } }),
     range('h', 'Exact height', 'Size', 13, 6, 60, 0.5, 'mm', { visibleIf: { key: 'size', in: ['custom'] } }),
@@ -66,9 +68,11 @@ const singleButton: ModuleDef = {
     select('style', 'Feel', 'Feel', 'rubber', [
       opt('rubber', 'Soft rubber', 'Quiet and cushioned'), opt('hard', 'Hard click', 'Firm click you can feel, club player style'),
       opt('tact', 'Low-profile', 'Small and flat'), opt('arcade', 'Arcade', 'Big concave button built for hammering'),
+      opt('backlit', 'Backlit key', 'A hard key that glows evenly from behind, white or blue like club gear'),
     ]),
     select('led', 'Light', 'Look', 'single', [opt('none', 'None'), opt('single', 'One colour'), opt('rgb', 'Full colour (RGB)')]),
     color('ledColor', 'Light colour'),
+    color('glow', 'Backlight colour', 'Look', { visibleIf: { key: 'style', in: ['backlit'] }, help: 'The glow of a backlit key. Leave empty for white.' }),
   ],
   layout(p, ctx) {
     const f = fnOf(p, BUTTON_FNS);
@@ -79,9 +83,12 @@ const singleButton: ModuleDef = {
     const w = shape === 'round' ? side : pw;
     const h = shape === 'round' ? side : ph;
     const legend = legendOf(p, f);
+    const style = pick(p, 'style', ['rubber', 'hard', 'tact', 'arcade', 'backlit'] as const, 'rubber');
     return single({
-      id: 'button', kind: 'button', w, h, shape, style: pick(p, 'style', ['rubber', 'hard', 'tact', 'arcade'] as const, 'rubber'),
-      led: pick(p, 'led', ['none', 'single', 'rgb'] as const, 'single'), color: colorOr(p, 'ledColor'), lit: f.value === 'play',
+      id: 'button', kind: 'button', w, h, shape, style,
+      ...(style === 'backlit' ? { glow: colorOr(p, 'glow') ?? colorOr(p, 'ledColor') ?? '#f2f4f8' } : {}), ...(size === 'big-square' ? { size: 'large' as const } : {}),
+      // a backlit key always glows: that is what it is
+      led: pick(p, 'led', ['none', 'single', 'rgb'] as const, 'single'), color: colorOr(p, 'ledColor'), lit: f.value === 'play' || style === 'backlit',
       icon: f.icon, role: f.role, legend, legendPos: w >= 16 && h >= 9 ? 'on' : 'above',
     }, f, ctx);
   },
@@ -138,19 +145,21 @@ const KNOB_FNS: Array<Fn & { centre?: boolean }> = [
   { value: 'xfader-curve', label: 'Crossfader curve', role: 'xfader-curve', legend: 'CURVE' },
 ];
 const singleKnob: ModuleDef = {
-  ...base, type: 'single-knob', name: 'Single knob', suggestedFor: [...base.suggestedFor],
+  ...base, type: 'single-knob', name: 'Single knob', suggestedFor: [...base.suggestedFor], faces: TOP_FRONT,
   blurb: 'One knob for whatever you reach for most: a filter, a level or an effect.',
   origin: '4-channel club mixers',
   params: [
     ...fnParams(KNOB_FNS),
     select('size', 'Size', 'Size', '15', [
-      opt('11', 'Small (11 mm)'), opt('15', 'Standard (15 mm)', 'EQ knob size'), opt('22', 'Large (22 mm)', 'Filter knob size'),
+      opt('11', 'Small (11 mm)', 'Pocket gear and trim knobs'), opt('15', 'Standard (15 mm)', 'EQ knob size'), opt('22', 'Large (22 mm)', 'Filter knob size'),
       opt('30', 'Extra large (30 mm)', 'Rotary mixer volume size'), opt('custom', 'Custom'),
     ]),
     range('diameter', 'Exact diameter', 'Size', 15, 6, 55, 0.5, 'mm', { visibleIf: { key: 'size', in: ['custom'] } }),
     knobCapParam(),
     toggle('detent', 'Centre click', 'Feel', false, { help: 'A notch you can feel at 12 o\'clock. EQ, filter and mix knobs always have one.' }),
     toggle('ledRing', 'Light ring', 'Extras', false),
+    toggle('tickRing', 'Printed tick marks', 'Look', false, { help: 'A ring of small printed marks around the knob, so you can read its position.' }),
+    color('pointer', 'Pointer line colour', 'Look', { help: 'The line on the cap that shows where the knob points. Leave empty for white.' }),
     color('knobColor', 'Knob colour'),
   ],
   layout(p, ctx) {
@@ -159,6 +168,7 @@ const singleKnob: ModuleDef = {
     return single({
       id: 'knob', kind: 'knob', diameter: d, height: Math.round(clamp(8 + d * 0.4, 11, 22)), cap: pick(p, 'knobCap', KNOB_CAPS, 'soft-touch'),
       detent: bool(p, 'detent') || Boolean(f.centre), value: f.centre ? 0.5 : 0.65, color: colorOr(p, 'knobColor'), ledRing: bool(p, 'ledRing'),
+      ...(bool(p, 'tickRing') ? { tickRing: true } : {}), ...(colorOr(p, 'pointer') ? { pointer: colorOr(p, 'pointer') } : {}),
       role: f.role, legend: legendOf(p, f),
     }, f, ctx);
   },
@@ -185,13 +195,19 @@ const singleEncoder: ModuleDef = {
     toggle('stepped', 'Clicky steps', 'Feel', true, { help: 'You feel each step. Turn it off for a smooth, free spin.' }),
     select('cap', 'Cap', 'Look', 'soft-touch', [opt('soft-touch', 'Soft touch'), opt('aluminum', 'Aluminium'), opt('knurled', 'Knurled metal', 'Grippy diamond pattern')]),
     toggle('ledRing', 'Light ring', 'Extras', false),
+    select('ring', 'Lit base ring', 'Look', 'none', [
+      opt('none', 'None'), opt('white', 'White'), opt('blue', 'Blue', 'The blue glow of club effect knobs'), opt('rgb', 'Any colour', 'Pick the colour below, or leave it to follow the build accent'),
+    ], { help: 'A ring of light around the foot of the knob.' }),
+    color('ringColor', 'Ring colour', 'Look', { visibleIf: { key: 'ring', in: ['rgb'] } }),
   ],
   layout(p, ctx) {
     const f = fnOf(p, ENCODER_FNS);
+    const ring = pick(p, 'ring', ['none', 'white', 'blue', 'rgb'] as const, 'none');
     const d = presetOr(p, 'size', 'diameter', 20, 10, 60);
     return single({
       id: 'encoder', kind: 'encoder', diameter: d, height: Math.round(clamp(8 + d * 0.4, 12, 20)), push: bool(p, 'push', true), stepped: bool(p, 'stepped', true),
       ledRing: bool(p, 'ledRing'), cap: pick(p, 'cap', ['soft-touch', 'aluminum', 'knurled'] as const, 'soft-touch'), role: f.role, legend: legendOf(p, f),
+      ...(ring !== 'none' ? { ring } : {}), ...(ring === 'rgb' && colorOr(p, 'ringColor') ? { ringColor: colorOr(p, 'ringColor') } : {}),
     }, f, ctx);
   },
 };
@@ -249,9 +265,9 @@ const SWITCH_FNS: Fn[] = [
   { value: 'tempo-range', label: 'Tempo range', role: 'tempo-range', legend: 'RANGE' },
   { value: 'vinyl', label: 'Vinyl mode', role: 'vinyl', legend: 'VINYL' },
 ];
-const SWITCH_SIZES: Record<SwitchPrim['style'], [number, number]> = { toggle: [8, 14], slide: [12, 6], rotary: [18, 18], paddle: [12, 26] };
+const SWITCH_SIZES: Record<SwitchPrim['style'], [number, number]> = { toggle: [8, 14], slide: [12, 6], rotary: [18, 18], paddle: [12, 26], joystick: [16, 16], lever: [10, 40], slot: [26, 4] };
 const singleSwitch: ModuleDef = {
-  ...base, type: 'single-switch', name: 'Single switch', suggestedFor: [...base.suggestedFor],
+  ...base, type: 'single-switch', name: 'Single switch', suggestedFor: [...base.suggestedFor], faces: TOP_FRONT,
   blurb: 'One switch that stays where you put it: a metal lever, a slider, a chunky selector or an FX paddle.',
   origin: 'Battle mixers',
   params: [
@@ -259,15 +275,17 @@ const singleSwitch: ModuleDef = {
     select('style', 'Type', 'Feel', 'toggle', [
       opt('toggle', 'Metal lever', 'Classic bat toggle'), opt('slide', 'Slide switch', 'Small and flat'),
       opt('rotary', 'Rotary selector', 'Chunky knob that clicks between positions'), opt('paddle', 'FX paddle', 'Spring-loaded lever: hold it or lock it'),
+      opt('joystick', 'Thumb stick', 'A small joystick: push it any way to bend an effect or move through a list'),
+      opt('lever', 'Long lever', 'A lever in a slot with a long throw, like a pitch or brake lever'),
     ]),
     select('positions', 'Positions', 'Feel', '3', [opt('2', '2'), opt('3', '3'), opt('4', '4'), opt('6', '6'), opt('12', '12')],
       { help: 'How many places the switch can rest in.' }),
-    range('scale', 'Size', 'Size', 100, 80, 150, 5, '%', { help: 'Scales the switch up or down from its standard size.' }),
+    range('scale', 'Size', 'Size', 100, 60, 150, 5, '%', { help: 'Scales the switch up or down from its standard size.' }),
   ],
   layout(p, ctx) {
     const f = fnOf(p, SWITCH_FNS);
-    const style = pick(p, 'style', ['toggle', 'slide', 'rotary', 'paddle'] as const, 'toggle');
-    const k = clamp(num(p, 'scale', 100), 80, 150) / 100;
+    const style = pick(p, 'style', ['toggle', 'slide', 'rotary', 'paddle', 'joystick', 'lever'] as const, 'toggle');
+    const k = clamp(num(p, 'scale', 100), 60, 150) / 100;
     const [w, h] = SWITCH_SIZES[style];
     const max = style === 'rotary' ? 12 : 3;
     return single({
@@ -327,15 +345,24 @@ const singleScreen: ModuleDef = {
     range('diagonal', 'Exact diagonal', 'Size', 4.3, 1.5, 13, 0.1, 'in', { visibleIf: { key: 'size', in: ['custom'] } }),
     toggle('touch', 'Touch screen', 'Feel', false),
     range('tilt', 'Tilt toward you', 'Layout', 0, 0, 30, 1, '°'),
-    range('bezel', 'Frame width', 'Look', 4, 2, 12, 0.5, 'mm'),
+    range('bezel', 'Frame width', 'Look', 4, 1, 12, 0.5, 'mm', { help: 'How wide the frame around the glass is. 1 to 2 mm is a thin, modern edge.' }),
+    select('frame', 'Frame', 'Look', 'standard', [
+      opt('standard', 'Standard', 'The frame width set above'),
+      opt('thin', 'Thin bezel', 'A 1.5 mm edge: the picture runs almost to the rim'),
+    ]),
+    select('shape', 'Shape', 'Look', 'rect', [opt('rect', 'Rectangle'), opt('round', 'Round', 'A round screen, as in the middle of a platter')]),
   ],
   layout(p, ctx) {
     const f = fnOf(p, SCREEN_FNS) as Fn & { content: ScreenPrim['content'] };
-    const { w, h } = panelSize(presetOr(p, 'size', 'diagonal', 4.3, 1.5, 13));
+    const rect = panelSize(presetOr(p, 'size', 'diagonal', 4.3, 1.5, 13));
+    const round = str(p, 'shape', 'rect') === 'round';
+    // a round screen is as wide as the rectangle is tall
+    const w = round ? rect.h : rect.w; const h = rect.h;
     const touch = bool(p, 'touch');
     const provides: Capability[] = [...(f.provides ?? []), ...(touch ? ['display.touch' as const] : [])];
     return single({
-      id: 'screen', kind: 'screen', w, h, touch, content: f.content, tilt: clamp(num(p, 'tilt', 0), 0, 30), bezel: clamp(num(p, 'bezel', 4), 2, 12),
+      id: 'screen', kind: 'screen', w, h, touch, content: f.content, tilt: clamp(num(p, 'tilt', 0), 0, 30),
+      bezel: str(p, 'frame', 'standard') === 'thin' ? 1.5 : clamp(num(p, 'bezel', 4), 1, 12), ...(round ? { shape: 'round' as const } : {}),
       role: f.role, legend: legendOf(p, f),
     }, { ...f, provides }, ctx);
   },
@@ -357,9 +384,21 @@ const singleMeter: ModuleDef = {
     select('orientation', 'Direction', 'Layout', 'vertical', [opt('vertical', 'Vertical'), opt('horizontal', 'Horizontal')]),
     toggle('stereo', 'Stereo (two rows)', 'Layout', false, { help: 'Separate left and right rows.' }),
     range('pitch', 'LED spacing', 'Size', 5, 3, 7, 0.5, 'mm', { help: 'Distance from one LED to the next.' }),
+    select('style', 'Kind', 'Look', 'led', [
+      opt('led', 'LED row', 'A row of lights'),
+      opt('needle', 'Needle (VU)', 'A moving needle behind a small window, the classic hi-fi and rotary mixer look'),
+    ]),
   ],
   layout(p, ctx) {
     const f = fnOf(p, METER_FNS);
+    if (str(p, 'style', 'led') === 'needle') {
+      // one window per channel: 34 x 22 mm, two side by side for stereo
+      const stereoVu = bool(p, 'stereo');
+      return single({
+        id: 'meter', kind: 'meter', segments: 1, w: stereoVu ? 72 : 34, h: 22, orientation: 'horizontal', stereo: stereoVu, style: 'needle',
+        role: f.role, legend: legendOf(p, f),
+      }, f, ctx);
+    }
     const segs = clamp(Math.round(num(p, 'segments', 10)), 3, 40);
     const len = segs * clamp(num(p, 'pitch', 5), 3, 7);
     const stereo = bool(p, 'stereo');

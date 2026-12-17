@@ -11,18 +11,19 @@ import { bodyShape } from '../core/defaults';
 import { useBuilder, useResolved } from '../core/store';
 import { deriveConnectors } from '../core/system';
 import { litOverride, usePlay } from '../play/store';
-import type { Chassis, Engraving, Look, ResolvedBuild, ResolvedModule } from '../core/types';
+import type { Chassis, ChassisSection, Engraving, Look, ResolvedBuild, ResolvedModule } from '../core/types';
 import { useEngraveFocus } from '../ui/engraveFocus';
 import { clientToPlate } from './drop';
+import { reducedMotion, useStageFocus } from './focus';
+import type { FocusTarget } from './focus';
 import { riseOf, shellDims, shellGeo, socketGeos, trayGeo } from './Body';
 import type { ShellDims } from './Body';
 import { PrimView } from './Prims';
 import {
   BOX as BOXGEO, D2R, FLAT, SANS, basic, cachedBig, colorFar, demand, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, mix, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows, wake,
 } from './shared';
-import { createFaceTextures, drawModulePrint, floorGlowTex, grainTex, groundShadowTex, skinBase, socketsNaturalWidth, socketsTex, woodTex } from './textures';
+import { createFaceTextures, drawModulePrint, neverBlack, floorGlowTex, floorReflectionTex, grainTex, groundShadowTex, skinBase, socketsNaturalWidth, socketsTex, woodTex } from './textures';
 
-const FEET = 3;
 /** meshes added in round 6 (dev stats count them to compare with the earlier body) */
 const R6 = { r6: 1 };
 export { stageHandles };
@@ -215,6 +216,43 @@ function basicLit(tex: THREE.Texture): THREE.Material {
   return cachedBig(`sock:${tex.uuid}`, () => new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.6, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false }));
 }
 
+const railMat = (): THREE.Material => std('rail', { color: '#0e0e10', roughness: 0.4, metalness: 0.6, bumpMap: grainTex(0.14), bumpScale: 0.08 });
+/** a section's drop in mm, limited to what the contract allows (+ = recessed) */
+function sectionDrop(s: ChassisSection): number {
+  const d = s.drop;
+  return typeof d === 'number' && Number.isFinite(d) ? THREE.MathUtils.clamp(d, -20, 20) : 0;
+}
+/** a section in device space (x, z), kept `edge` mm inside the plate; null when nothing is left */
+function sectionRect(s: ChassisSection, W: number, D: number, edge: number): { x0: number; x1: number; z0: number; z1: number } | null {
+  const x0 = Math.max(s.x, edge) - W / 2 + 0.05, x1 = Math.min(s.x + s.w, W - edge) - W / 2 - 0.05;
+  const z0 = Math.max(s.y, edge) - D / 2 + 0.05, z1 = Math.min(s.y + s.h, D - edge) - D / 2 - 0.05;
+  return x1 - x0 > 3 && z1 - z0 > 3 ? { x0, x1, z0, z1 } : null;
+}
+/** the four sloped walls between the plate (y = 0) and a section panel at y = dy, the panel edge set in by b */
+function sectionWallGeo(r: { x0: number; x1: number; z0: number; z1: number }, b: number, dy: number): THREE.BufferGeometry {
+  const a = [[r.x0, r.z0], [r.x1, r.z0], [r.x1, r.z1], [r.x0, r.z1]];
+  const c = [[r.x0 + b, r.z0 + b], [r.x1 - b, r.z0 + b], [r.x1 - b, r.z1 - b], [r.x0 + b, r.z1 - b]];
+  const v: number[] = [];
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4;
+    v.push(a[i][0], 0, a[i][1], a[j][0], 0, a[j][1], c[j][0], dy, c[j][1], a[i][0], 0, a[i][1], c[j][0], dy, c[j][1], c[i][0], dy, c[i][1]);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+  g.computeVertexNormals();
+  return g;
+}
+/** wedge foot: a block whose underside slopes up toward the outside end (+z) */
+function wedgeFootGeo(h: number): THREE.BufferGeometry {
+  return cachedBig(`foot:wedge:${h}`, () => {
+    const g = new THREE.BoxGeometry(17, h, 44).translate(0, -h / 2, 0);
+    const pos = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) if (pos.getY(i) < -h / 2 && pos.getZ(i) > 0) pos.setY(i, -h * 0.18);
+    g.computeVertexNormals();
+    return g;
+  });
+}
+
 function ChassisBody({ r }: { r: ResolvedBuild }) {
   const ch = r.build.chassis;
   const group = useRef<THREE.Group>(null!);
@@ -223,6 +261,9 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
   const hasRear = useMemo(() => deriveConnectors(r.build.system, r.build.base).some((c) => c.face === 'rear'), [r.build.system, r.build.base]);
   // shell: a side profile swept around the outline (underside lip, tapered lower sides, rear socket channel, chamfer, lip around the faceplate)
   const shape = bodyShape(ch);
+  const feetH = shape.feetHeight;
+  const secKey = JSON.stringify(shape.sections);
+  const sunk = shape.sections.filter((s) => sectionDrop(s) > 0);
   const dims = useMemo(() => shellDims(ch.height, ch.corner, hasRear, shape), [ch.height, ch.corner, hasRear, shape.twoTone, shape.trayInset, shape.trayHeight]); // eslint-disable-line react-hooks/exhaustive-deps
   const rise = useMemo(() => riseOf(ch.depth, shape.rearRise, shape.rearRiseDepth, shape.rearRiseShape), [ch.depth, shape.rearRise, shape.rearRiseDepth, shape.rearRiseShape]);
   const bodyGeo = useMemo(() => shellGeo(ch.width, ch.depth, ch.corner, dims, rise), [ch.width, ch.depth, ch.corner, dims, rise]);
@@ -238,7 +279,18 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
       for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + ch.width / 2) / ch.width, 1 - (pos.getZ(i) + ch.depth / 2) / ch.depth);
       return g;
     };
-    if (!rise) return finish(new THREE.ExtrudeGeometry(rrShape(w, d, cr), opts));
+    if (!rise) {
+      // round 7: a recessed section is a real opening in the plate (its floor panel and bevelled walls are drawn below)
+      const sh = rrShape(w, d, cr);
+      for (const s of sunk) {
+        const r = sectionRect(s, ch.width, ch.depth, dims.lip + 1.4);
+        if (!r) continue;
+        const hole = new THREE.Path();
+        hole.moveTo(r.x0, -r.z0); hole.lineTo(r.x0, -r.z1); hole.lineTo(r.x1, -r.z1); hole.lineTo(r.x1, -r.z0); hole.closePath();
+        sh.holes.push(hole);
+      }
+      return finish(new THREE.ExtrudeGeometry(sh, opts));
+    }
     // raised rear section: the plate is cut along the hinge line; the back piece is lifted (step) or tipped up (wedge)
     const zh = rise.breaks[0], x = w / 2, zf = d / 2, zb = -d / 2;
     const front = new THREE.Shape(), back = new THREE.Shape();
@@ -258,10 +310,31 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
     }
     gf.dispose(); gb.dispose();
     return out;
-  }, [ch.width, ch.depth, ch.corner, dims.lip, rise]);
+  }, [ch.width, ch.depth, ch.corner, dims.lip, rise, secKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => faceGeo.dispose(), [faceGeo]);
+  // section panels that are their own piece of metal: recessed or raised ones, and flush ones with their own finish
+  const panels = useMemo(() => {
+    const out: Array<{ s: ChassisSection; drop: number; panel: THREE.BufferGeometry; wall: THREE.BufferGeometry | null }> = [];
+    for (const s of shape.sections) {
+      const drop = rise ? 0 : sectionDrop(s);
+      const ownFinish = !!s.finish && s.finish !== ch.faceFinish;
+      if (!drop && !ownFinish) continue;
+      const r = sectionRect(s, ch.width, ch.depth, dims.lip + 1.4);
+      if (!r) continue;
+      const b = drop ? Math.min(1.4, Math.abs(drop) * 0.4) : 0.2;
+      const pw = r.x1 - r.x0 - b * 2, pd = r.z1 - r.z0 - b * 2;
+      if (pw < 2 || pd < 2) continue;
+      const g = new THREE.ExtrudeGeometry(rrShape(pw, pd, 0.6), { depth: 0.12, bevelEnabled: true, bevelSize: 0.2, bevelThickness: 0.2, bevelOffset: -0.2, bevelSegments: 2, curveSegments: 3 });
+      g.rotateX(-Math.PI / 2); g.translate((r.x0 + r.x1) / 2, 0.2, (r.z0 + r.z1) / 2);
+      const pos = g.attributes.position, uv = g.attributes.uv as THREE.BufferAttribute;
+      for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + ch.width / 2) / ch.width, 1 - (pos.getZ(i) + ch.depth / 2) / ch.depth);
+      out.push({ s, drop, panel: g, wall: drop ? sectionWallGeo(r, b, -drop) : null });
+    }
+    return out;
+  }, [secKey, ch.width, ch.depth, dims.lip, !!rise, ch.faceFinish]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => { for (const q of panels) { q.panel.dispose(); q.wall?.dispose(); } }, [panels]);
 
-  const bodyMat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: ch.color }), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const bodyMat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: neverBlack(ch.color) }), []); // eslint-disable-line react-hooks/exhaustive-deps
   const faceMat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#ffffff' }), []);
   const face = useMemo(() => createFaceTextures(), []);
   useEffect(() => () => { face.dispose(); bodyMat.dispose(); faceMat.dispose(); }, [face, bodyMat, faceMat]);
@@ -270,24 +343,40 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
     // moulded / powder-coated shells carry a fine grain; lacquered and bare-metal ones stay smooth
     const grain = ch.finish === 'gloss' ? 0 : metal ? (ch.finish === 'matte' ? 0.12 : 0.04) : ch.finish === 'matte' ? 0.3 : 0.14;
     bodyMat.setValues({ ...surfaceParams(ch.material, ch.finish), bumpMap: grain ? grainTex(0.14) : null, bumpScale: grain });
+    // near-black gear is painted or powder-coated metal: as a pure metal a dark shell has no diffuse light at all and its walls go black
+    if (luminance(ch.color) < 0.08 && ch.finish !== 'brushed' && ch.finish !== 'anodized') { bodyMat.metalness = Math.min(bodyMat.metalness, 0.25); bodyMat.roughness = Math.min(bodyMat.roughness, 0.7); }
     // gloss shells: a lacquer coat and a stronger studio reflection
     bodyMat.envMapIntensity = ch.finish === 'gloss' ? 1.75 : 1.1;
     if (ch.finish === 'gloss') { bodyMat.clearcoat = Math.max(bodyMat.clearcoat, 0.9); bodyMat.clearcoatRoughness = Math.min(bodyMat.clearcoatRoughness, 0.06); }
     bodyMat.needsUpdate = true;
-  }, [bodyMat, ch.material, ch.finish]);
+  }, [bodyMat, ch.material, ch.finish, luminance(ch.color) < 0.08]); // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => {
     faceMat.setValues({ ...surfaceParams(ch.faceMaterial, ch.faceFinish), map: face.map, bumpMap: face.bump, bumpScale: 0.7 });
     faceMat.envMapIntensity = ch.faceFinish === 'gloss' ? 1.7 : 1.1;
     if (ch.faceFinish === 'gloss') { faceMat.clearcoat = Math.max(faceMat.clearcoat, 0.9); faceMat.clearcoatRoughness = Math.min(faceMat.clearcoatRoughness, 0.07); }
     faceMat.needsUpdate = true;
   }, [faceMat, face, ch.faceMaterial, ch.faceFinish]);
+  // panels with their own finish share the plate's canvas (so skins and engravings run across them) under a different surface
+  const finishKey = [...new Set(panels.map((q) => q.s.finish).filter((f) => f && f !== ch.faceFinish))].join(',');
+  const finishMats = useMemo(() => {
+    const m = new Map<string, THREE.MeshPhysicalMaterial>();
+    for (const f of finishKey ? finishKey.split(',') : []) {
+      const mat = new THREE.MeshPhysicalMaterial({ color: '#ffffff', ...surfaceParams(ch.faceMaterial, f as Chassis['faceFinish']), map: face.map, bumpMap: face.bump, bumpScale: 0.7 });
+      mat.envMapIntensity = f === 'gloss' ? 1.7 : 1.1;
+      if (f === 'gloss') { mat.clearcoat = 0.9; mat.clearcoatRoughness = 0.07; }
+      m.set(f, mat);
+    }
+    return m;
+  }, [finishKey, face, ch.faceMaterial]);
+  useEffect(() => () => { for (const m of finishMats.values()) m.dispose(); }, [finishMats]);
   // redraw the faceplate canvas on the next animation frame after the relevant state changed
   const pending = useRef<{ ch: Chassis; e: Engraving[] } | null>(null);
   const engr = r.build.engravings;
-  useLayoutEffect(() => { pending.current = { ch, e: engr }; wake(3); }, [ch.width, ch.depth, ch.faceColor, ch.faceFinish, ch.skin, engr]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => { pending.current = { ch, e: engr }; wake(3); }, [ch.width, ch.depth, ch.faceColor, ch.faceFinish, ch.skin, engr, secKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const bodyColor = neverBlack(ch.color);
   useFrame((_, dt) => {
     if (pending.current) { face.draw(pending.current.ch, pending.current.e); pending.current = null; }
-    if (easing.dampC(bodyMat.color, ch.color, 0.2, Math.min(dt, 0.05))) wake();
+    if (easing.dampC(bodyMat.color, bodyColor, 0.2, Math.min(dt, 0.05))) wake();
   });
   useEffect(() => { wake(3); });
 
@@ -329,8 +418,35 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
       {ch.sideCheeks !== 'none' && [-1, 1].map((s) => (
         <mesh key={s} geometry={cheekGeo} material={cheekMat} position={[s * (ch.width / 2 + 4), -1, 0]} castShadow receiveShadow />
       ))}
-      {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => (
-        <mesh key={`${sx}${sz}`} geometry={lathe('foot', [[0, 0], [7.6, 0], [9, 1], [9.4, FEET], [0, FEET]], 28)} material={std('foot2', { color: '#121214', roughness: 0.88 })} position={[sx * fx, -FEET, sz * fz]} />
+      {feetH > 0.2 && [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => (
+        shape.feet === 'wedge'
+          ? <mesh key={`${sx}${sz}`} geometry={wedgeFootGeo(feetH)} material={std('foot2', { color: '#121214', roughness: 0.88 })} position={[sx * (ch.width / 2 - 11), 0, sz * (ch.depth / 2 - 24)]} scale={[1, 1, sz]} />
+          : shape.feet === 'tall'
+            ? <mesh key={`${sx}${sz}`} geometry={lathe(`foot:tall:${feetH}`, [[0, 0], [15.5, 0], [17, 1.2], [17, feetH * 0.72], [15, feetH], [0, feetH]], 32)} material={std('foot2', { color: '#121214', roughness: 0.88 })} position={[sx * Math.min(fx, ch.width / 2 - 30), -feetH, sz * Math.min(fz, ch.depth / 2 - 30)]} />
+            : <mesh key={`${sx}${sz}`} geometry={lathe(`foot:${feetH}`, [[0, 0], [7.6, 0], [9, Math.min(1, feetH * 0.3)], [9.4, feetH], [0, feetH]], 28)} material={std('foot2', { color: '#121214', roughness: 0.88 })} position={[sx * fx, -feetH, sz * fz]} />
+      ))}
+      {/* round 7 end caps: black rails that stand proud of the body and wrap the front corners, or grab handles */}
+      {shape.endCaps === 'rails' && [-1, 1].map((sx) => (
+        <group key={`rail${sx}`} position-x={sx * (ch.width / 2 - 2.6)}>
+          <mesh geometry={rrBox(9, ch.depth + 7, ch.height + 3.4, 1.4, 0.7, 2)} material={railMat()} position-y={-0.8} castShadow receiveShadow />
+          <mesh geometry={rrBox(20, 3.6, ch.height + 3.4, 1.2, 0.6, 2)} material={railMat()} position={[-sx * 6.5, -0.8, ch.depth / 2 + 1.75]} castShadow receiveShadow />
+          <mesh geometry={BOXGEO} material={std('rail:groove', { color: '#030304', roughness: 0.7 })} position={[sx * 4.56, ch.height * 0.5, 0]} scale={[0.12, 0.9, ch.depth - 30]} />
+        </group>
+      ))}
+      {shape.endCaps === 'handles' && [-1, 1].map((sx) => (
+        <group key={`handle${sx}`} position={[sx * (ch.width / 2), Math.max(6, ch.height * 0.5 - 5), 0]}>
+          {[-1, 1].map((sz) => <mesh key={sz} geometry={rrBox(20, 9, 10, 2.5, 1, 2)} material={railMat()} position={[sx * 9, 0, sz * ch.depth * 0.2]} castShadow />)}
+          <mesh geometry={rrBox(10, ch.depth * 0.4 + 14, 10, 4, 2.2, 3)} material={railMat()} position-x={sx * 17} castShadow receiveShadow />
+        </group>
+      ))}
+      {/* round 7 section panels: the floor of a recess (or the top of a raised block) and its small bevelled walls */}
+      {panels.map((q) => (
+        <group key={q.s.id}>
+          <mesh geometry={q.panel} material={(q.s.finish && finishMats.get(q.s.finish)) || faceMat} position-y={bodyH + 0.33 - q.drop} receiveShadow castShadow={q.drop < 0}
+            onClick={(e) => { if (e.delta < 4) { e.stopPropagation(); if (!usePlay.getState().enabled) useBuilder.getState().select(null); } }}
+            onPointerOver={() => useBuilder.getState().hover(null)} />
+          {q.wall && <mesh geometry={q.wall} material={std(`secwall:${lightFace}`, { color: lightFace ? '#8d9098' : '#060607', roughness: 0.5, metalness: 0.4, side: THREE.DoubleSide })} position-y={bodyH + 0.75} receiveShadow />}
+        </group>
       ))}
       {/* faceplate fixing screws (hex socket heads) */}
       {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => (
@@ -349,7 +465,7 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
         </group>
       )}
       {/* under-body darkness: the gap the feet leave above the table */}
-      <mesh geometry={rrFlat(Math.max(10, ch.width - 8), Math.max(10, ch.depth - 8), ch.corner)} material={basic('underbody', { color: '#000000', transparent: true, opacity: 0.62, depthWrite: false, toneMapped: false })} position-y={-FEET + 0.08} />
+      <mesh geometry={rrFlat(Math.max(10, ch.width - 8), Math.max(10, ch.depth - 8), ch.corner)} material={basic('underbody', { color: '#000000', transparent: true, opacity: 0.62, depthWrite: false, toneMapped: false })} position-y={-feetH + 0.08} />
       <Sockets r={r} light={lightBody} dims={dims} />
     </group>
   );
@@ -460,6 +576,15 @@ function SnapGuides({ W, D, accent }: { W: number; D: number; accent: string }) 
   );
 }
 
+/** how a part on the front or rear wall is turned: its own "up" points out of the wall, its "down the plate" runs down the wall */
+const WALL_Q = {
+  front: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, -1, 0))),
+  rear: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, -1, 0))),
+};
+const wallOf = (rm: ResolvedModule): 'front' | 'rear' | null => { const f = (rm as { face?: string }).face; return f === 'front' || f === 'rear' ? f : null; };
+const dragPlane = new THREE.Plane();
+const FRONT_N = new THREE.Vector3(0, 0, 1);
+
 function ModuleGroup({ rm, look, W, D, face, lift, pitch }: { rm: ResolvedModule; look: Look; W: number; D: number; face: string; lift: number; pitch: number }) {
   const id = rm.placed.id;
   const selected = useBuilder((s) => s.selectedModuleId === id);
@@ -477,8 +602,13 @@ function ModuleGroup({ rm, look, W, D, face, lift, pitch }: { rm: ResolvedModule
   const b = rm.bounds;
   const st = useRef({ pos: new THREE.Vector3(), init: false, bad: false, accent: new THREE.Color() }).current;
   // a part on the raised rear section sits on that surface: lifted (step) or lifted and tipped along the ramp (wedge)
-  st.pos.set(b.x - W / 2, (dragging ? 2 : 0) + lift, b.y - D / 2);
+  const wall = wallOf(rm);
+  if (wall === 'front') st.pos.set(b.x - W / 2, lift - b.y, D / 2 + (dragging ? 2 : 0));
+  else if (wall === 'rear') st.pos.set(b.x + b.w - W / 2, lift - b.y, -D / 2 - (dragging ? 2 : 0));
+  else st.pos.set(b.x - W / 2, (dragging ? 2 : 0) + lift, b.y - D / 2);
   st.accent.set(look.accent);
+  const rmRef = useRef(rm);
+  rmRef.current = rm;
   const lineMat = useMemo(() => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false }), []);
   const fillMat = useMemo(() => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false }), []);
   useEffect(() => () => { lineMat.dispose(); fillMat.dispose(); }, [lineMat, fillMat]);
@@ -488,7 +618,8 @@ function ModuleGroup({ rm, look, W, D, face, lift, pitch }: { rm: ResolvedModule
     const dt = Math.min(d, 0.05), g = group.current;
     if (!st.init) { g.position.copy(st.pos); st.init = true; }
     let moving = easing.damp3(g.position, st.pos, dragging ? 0.05 : 0.16, dt);
-    if (easing.damp(g.rotation, 'x', pitch, 0.16, dt)) moving = true;
+    if (wall) g.quaternion.copy(WALL_Q[wall]);
+    else if (easing.damp(g.rotation, 'x', pitch, 0.16, dt)) moving = true;
     if (dragging) touchShadows(0.5);
     let op = 0, fillOp = 0, col = COL.hover, grow = 1;
     if (dragging) { col = st.bad ? COL.bad : COL.ok; op = 1; fillOp = 0.16; }
@@ -530,7 +661,14 @@ function ModuleGroup({ rm, look, W, D, face, lift, pitch }: { rm: ResolvedModule
       if (!stageHandles.body) return false;
       inv.copy(stageHandles.body.matrixWorld).invert();
       localRay.copy(ray.ray).applyMatrix4(inv);
-      return !!localRay.intersectPlane(stageHandles.plate, hit);
+      // the plane the part slides on: its section's own height (recessed or raised), or the wall it sits on
+      const cur = rmRef.current, cc = useBuilder.getState().build.chassis;
+      const w = wallOf(cur);
+      if (w) dragPlane.set(FRONT_N, w === 'front' ? 0 : cc.depth);
+      else dragPlane.set(THREE.Object3D.DEFAULT_UP, -(cc.height - ((cur as { drop?: number }).drop ?? 0)));
+      if (!localRay.intersectPlane(dragPlane, hit)) return false;
+      if (w) hit.z = cc.height - hit.y - cc.depth / 2; // wall y (mm down from the top edge) rides in the slot the plate uses for depth
+      return true;
     };
     const ds: DragState = { id, startX: e.clientX, startY: e.clientY, active: false, offX: 0, offY: 0, pointerId: e.pointerId };
     drag.current = ds;
@@ -555,13 +693,15 @@ function ModuleGroup({ rm, look, W, D, face, lift, pitch }: { rm: ResolvedModule
       if (!toPlate(ev.clientX, ev.clientY)) return;
       const bw = boundsRef.current.w, bh = boundsRef.current.h;
       const fx = THREE.MathUtils.clamp(hit.x + rb.chassis.width / 2 + ds.offX, 0, Math.max(0, rb.chassis.width - bw));
-      const fy = THREE.MathUtils.clamp(hit.z + rb.chassis.depth / 2 + ds.offY, 0, Math.max(0, rb.chassis.depth - bh));
-      // hold Alt to place freely
-      const sn = ev.altKey ? (snapCtx.gx = snapCtx.gz = null, { x: fx, y: fy }) : snapMove(id, fx, fy, bw, bh);
+      const onWall = !!wallOf(rmRef.current);
+      const span = onWall ? rb.chassis.height : rb.chassis.depth;
+      const fy = THREE.MathUtils.clamp(hit.z + rb.chassis.depth / 2 + ds.offY, 0, Math.max(0, span - bh));
+      // hold Alt to place freely (a wall has no neighbours on the plate to snap to)
+      const sn = ev.altKey || onWall ? (snapCtx.gx = snapCtx.gz = null, { x: fx, y: fy }) : snapMove(id, fx, fy, bw, bh);
       const x = THREE.MathUtils.clamp(sn.x, 0, Math.max(0, rb.chassis.width - bw));
-      const y = THREE.MathUtils.clamp(sn.y, 0, Math.max(0, rb.chassis.depth - bh));
+      const y = THREE.MathUtils.clamp(sn.y, 0, Math.max(0, span - bh));
       st0.moveModule(id, x, y, true);
-      findGuides(id, x, y, bw, bh);
+      if (!onWall) findGuides(id, x, y, bw, bh);
     };
     const up = (ev: Event): void => {
       const pe = ev as PointerEvent;
@@ -760,11 +900,15 @@ function Modules({ r }: { r: ResolvedBuild }) {
   return (
     <group ref={deck}>
       {r.modules.map((rm) => {
-        (rm as ResolvedModule & { __bad?: boolean }).__bad = dragging && sel === rm.placed.id && r.modules.some((o) => o !== rm && rectsOverlap(rm.bounds, o.bounds));
-        const raised = rise && rm.bounds.y + rm.bounds.h / 2 < ch.depth * shape.rearRiseDepth;
+        const wall = wallOf(rm);
+        (rm as ResolvedModule & { __bad?: boolean }).__bad = dragging && sel === rm.placed.id && r.modules.some((o) => o !== rm && wallOf(o) === wall && rectsOverlap(rm.bounds, o.bounds));
+        const raised = !wall && rise && rm.bounds.y + rm.bounds.h / 2 < ch.depth * shape.rearRiseDepth;
         const wedge = raised && shape.rearRiseShape === 'wedge';
-        return <ModuleGroup key={rm.placed.id} rm={rm} look={r.build.look} W={ch.width} D={ch.depth} face={skinBase(ch)}
-          lift={raised ? rise.at(rm.bounds.y - ch.depth / 2) : 0} pitch={wedge ? Math.atan2(shape.rearRise, ch.depth * shape.rearRiseDepth) : 0} />;
+        // a part sits at its section's height (recessed = lower); a rear-wall part hangs from the top of a raised rear section
+        const drop = wall || rise ? 0 : Number((rm as { drop?: number }).drop) || 0;
+        const lift = wall ? (wall === 'rear' && rise ? shape.rearRise : 0) : raised ? rise!.at(rm.bounds.y - ch.depth / 2) : -drop;
+        return <ModuleGroup key={rm.placed.id} rm={rm} look={r.build.look} W={ch.width} D={ch.depth} face={wall ? neverBlack(ch.color) : skinBase(ch)}
+          lift={lift} pitch={wedge ? Math.atan2(shape.rearRise, ch.depth * shape.rearRiseDepth) : 0} />;
       })}
       <Engravings r={r} />
       <SnapGuides W={ch.width} D={ch.depth} accent="#ff2d95" />
@@ -786,16 +930,20 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
   const focusNonce = useBuilder((s) => s.focusNonce);
   const size = useThree((s) => s.size);
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
+  const gl = useThree((s) => s.gl);
   const ch = r.build.chassis;
   const latest = useRef(r);
   latest.current = r;
   const booted = useRef(false);
   const lim = useRef({ min: 170, max: 6000 });
+  /** focus flight (round 7): a timed, eased move in orbit coordinates, then an optional slow drift around the target */
+  const fly = useRef<FocusFlight | null>(null);
 
   const place = (az: number, polar: number, dist: number, ty: number, animate: boolean, tx = 0, tz = 0): void => {
     const c = ref.current;
     if (!c) return;
     const sp = Math.sin(polar);
+    fly.current = null; // any other camera request (view buttons, double-click focus, engraving) ends a focus flight or drift
     wake(3);
     void c.setLookAt(tx + dist * sp * Math.sin(az), ty + dist * Math.cos(polar), tz + dist * sp * Math.cos(az), tx, ty, tz, animate);
   };
@@ -927,8 +1075,131 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     const near = fitDist(Math.max(w + 240, 400), 12, h + 200, 0, polar, 0.74);
     place(0, polar, Math.min(whole, Math.max(near, lim.current.min)), cc.height, true, e.x - cc.width / 2, e.y - cc.depth / 2);
   }, [engraveId, engraveThere]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* ---- round 7: guided focus (useStageFocus) ---- */
+  const focusNonce7 = useStageFocus((s) => s.nonce);
+  /** nearest distance the camera may sit at from this target and angle (same rule as the limiter above) */
+  const nearest = (tx: number, ty: number, tz: number, az: number, polar: number): number => {
+    const cc = latest.current.build.chassis;
+    const sp = Math.sin(polar), dx = sp * Math.sin(az), dy = Math.cos(polar), dz = sp * Math.cos(az);
+    let exit = Infinity;
+    if (dy > 1e-4) exit = Math.min(exit, (cc.height + 50 - ty) / dy);
+    if (Math.abs(dx) > 1e-4) exit = Math.min(exit, (Math.sign(dx) * (cc.width / 2 + 16) - tx) / dx);
+    if (Math.abs(dz) > 1e-4) exit = Math.min(exit, (Math.sign(dz) * (cc.depth / 2 + 16) - tz) / dz);
+    return Math.min(Math.max(lim.current.min, exit + 70), lim.current.max);
+  };
+  const flyTo = (goal: FocusGoal, orbit: boolean): void => {
+    const c = ref.current;
+    if (!c) return;
+    const still = reducedMotion();
+    c.getTarget(camT, false); c.getPosition(camP, false);
+    camP.sub(camT);
+    const d0 = Math.max(1, camP.length());
+    const az0 = Math.atan2(camP.x, camP.z), po0 = Math.acos(THREE.MathUtils.clamp(camP.y / d0, -1, 1));
+    // shortest way round
+    let daz = (goal.az - az0) % (Math.PI * 2);
+    if (daz > Math.PI) daz -= Math.PI * 2; else if (daz < -Math.PI) daz += Math.PI * 2;
+    fly.current = {
+      t: 0, dur: still ? 0 : 0.7, drift: orbit && !still, driftT: 0, swing: goal.swing,
+      from: { az: az0, polar: po0, dist: d0, x: camT.x, y: camT.y, z: camT.z },
+      to: { ...goal, az: az0 + daz },
+    };
+    void c.stop?.();
+    wake(3);
+  };
+  /** where the camera should sit for a focus target, or for the whole unit when there is none */
+  const goalFor = (t: FocusTarget | null): FocusGoal => {
+    const res = latest.current, cc = res.build.chassis;
+    const c = ref.current;
+    if (!t) {
+      const [az, polar] = VIEWS[view] ?? VIEWS.orbit;
+      return { az, polar, dist: fitDist(cc.width, cc.height + 24, cc.depth, az, polar), x: 0, y: cc.height * 0.5, z: 0, swing: 30 * D2R };
+    }
+    const mods = t.moduleIds?.length ? res.modules.filter((m) => t.moduleIds!.includes(m.placed.id)) : [];
+    const face = t.face ?? (mods.length && mods.every((m) => ((m as { face?: string }).face ?? 'top') === ((mods[0] as { face?: string }).face ?? 'top')) ? (((mods[0] as { face?: string }).face ?? 'top') as 'top' | 'front' | 'rear') : 'top');
+    // the framed rectangle in that face's own millimetres
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const grow = (x: number, y: number, w: number, h: number): void => {
+      if (![x, y, w, h].every(Number.isFinite)) return;
+      x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + h);
+    };
+    for (const m of mods) if (((m as { face?: string }).face ?? 'top') === face) grow(m.bounds.x, m.bounds.y, m.bounds.w, m.bounds.h);
+    if (t.rect) grow(t.rect.x, t.rect.y, t.rect.w, t.rect.h);
+    const wallH = cc.height;
+    if (x0 > x1) { x0 = 0; y0 = 0; x1 = cc.width; y1 = face === 'top' ? cc.depth : wallH; } // nothing to frame on this face: the whole face
+    const pad = Math.max(0, Number.isFinite(t.pad) ? (t.pad as number) : 45);
+    const w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2 - cc.width / 2;
+    const whole = (az: number, polar: number): number => fitDist(cc.width, cc.height + 24, cc.depth, az, polar);
+    const cur = c ? c.azimuthAngle : 0;
+    if (face === 'top') {
+      const cz = (y0 + y1) / 2 - cc.depth / 2;
+      // look from the side the target is on (so taller parts nearer the middle never hide it), a little from the front
+      const side = Math.abs(cx) < cc.width * 0.08 ? (Math.sin(cur) > 0.05 ? 1 : -1) : Math.sign(cx);
+      const az = side * 24 * D2R, polar = 37 * D2R;
+      const dist = Math.min(whole(az, polar), Math.max(fitDist(w + pad * 2, 30, h + pad * 2, az, polar, 0.74), nearest(cx, cc.height, cz, az, polar)));
+      return { az, polar, dist, x: cx, y: cc.height, z: cz, swing: 32 * D2R };
+    }
+    const rear = face === 'rear';
+    const side = Math.abs(cx) < cc.width * 0.08 ? -1 : Math.sign(cx);
+    const az = (rear ? Math.PI : 0) + (rear ? -1 : 1) * side * 16 * D2R, polar = 76 * D2R;
+    const ty = THREE.MathUtils.clamp(cc.height - (y0 + y1) / 2, 0, cc.height), tz = (rear ? -1 : 1) * cc.depth / 2;
+    const dist = Math.min(whole(az, polar), Math.max(fitDist(w + pad * 2, h + pad * 2, 20, az, polar, 0.7), nearest(cx, ty, tz, az, polar)));
+    return { az, polar, dist, x: cx, y: ty, z: tz, swing: 20 * D2R };
+  };
+  const firstFocus = useRef(true);
+  useEffect(() => {
+    const t = useStageFocus.getState().target;
+    if (firstFocus.current) { firstFocus.current = false; if (!t) return; }
+    flyTo(goalFor(t), !!t?.orbit);
+  }, [focusNonce7]); // eslint-disable-line react-hooks/exhaustive-deps
+  // the person takes the camera (drag, pinch, wheel) or presses on the model: the flight or drift ends there
+  useEffect(() => {
+    const c = ref.current;
+    if (!c) return;
+    const el = gl.domElement;
+    const stop = (): void => {
+      if (fly.current) { fly.current = null; wake(2); }
+      if (useStageFocus.getState().target) useStageFocus.getState().markUserMoved();
+    };
+    c.addEventListener('controlstart', stop);
+    el.addEventListener('pointerdown', stop, { passive: true });
+    el.addEventListener('wheel', stop, { passive: true });
+    return () => { c.removeEventListener('controlstart', stop); el.removeEventListener('pointerdown', stop); el.removeEventListener('wheel', stop); };
+  }, [gl]);
+  useFrame(() => {
+    const f = fly.current, c = ref.current;
+    if (!f || !c) return;
+    // wall-clock time (a slow device still arrives in 700 ms); a long pause between frames counts as a quarter second at most
+    const now = performance.now();
+    const dt = f.last ? Math.min((now - f.last) / 1000, 1) : 0;
+    f.last = now;
+    let az: number, polar: number, dist: number, x: number, y: number, z: number;
+    if (f.t < f.dur) {
+      f.t = Math.min(f.dur, f.t + dt);
+      const u = f.t / f.dur, k = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; // ease in-out cubic: no overshoot
+      const a = f.from, b = f.to;
+      az = a.az + (b.az - a.az) * k; polar = a.polar + (b.polar - a.polar) * k; dist = a.dist + (b.dist - a.dist) * k;
+      x = a.x + (b.x - a.x) * k; y = a.y + (b.y - a.y) * k; z = a.z + (b.z - a.z) * k;
+    } else {
+      const b = f.to;
+      az = b.az; polar = b.polar; dist = b.dist; x = b.x; y = b.y; z = b.z;
+      if (f.drift) {
+        // a slow sweep around the target: 4 degrees a second through the middle, easing round at the ends, with a small bob
+        f.driftT += dt;
+        const w = (4 * D2R) / f.swing;
+        az += f.swing * Math.sin(f.driftT * w);
+        polar = Math.min(polar + 2.2 * D2R * Math.sin(f.driftT * w * 2.3), c.maxPolarAngle);
+        dist = Math.max(dist, Math.min(nearest(x, y, z, az, polar), f.to.dist * 1.6));
+      } else if (f.dur === 0 || f.t >= f.dur) fly.current = null;
+    }
+    polar = THREE.MathUtils.clamp(polar, Math.max(c.minPolarAngle, 0.0001), c.maxPolarAngle);
+    const sp = Math.sin(polar);
+    void c.setLookAt(x + dist * sp * Math.sin(az), y + dist * Math.cos(polar), z + dist * sp * Math.cos(az), x, y, z, false);
+    wake(fly.current ? 2 : 3);
+  });
   return <CameraControls ref={ref} makeDefault />;
 }
+interface FocusGoal { az: number; polar: number; dist: number; x: number; y: number; z: number; swing: number }
+interface FocusFlight { last?: number; t: number; dur: number; drift: boolean; driftT: number; swing: number; from: Omit<FocusGoal, 'swing'>; to: FocusGoal }
 
 /* ------------------------------------------------------------------ */
 /* Scene + Stage                                                        */
@@ -940,10 +1211,17 @@ function Ground({ ch }: { ch: Chassis }) {
   const glowRef = useRef<THREE.Mesh>(null!);
   const glow = basic('floorglow', { map: floorGlowTex(), color: '#6a70a8', transparent: true, opacity: 0, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending });
   const target = useRef(new THREE.Vector3()).current;
+  const FEET = bodyShape(ch).feetHeight;
+  const reflRef = useRef<THREE.Mesh>(null!);
+  const reflLen = Math.max(20, ch.height * 0.85);
+  const refl = basic(`floorrefl:${neverBlack(ch.color)}`, { map: floorReflectionTex(), color: neverBlack(ch.color), transparent: true, opacity: 0.2, depthWrite: false, toneMapped: false });
   target.set((ch.width + (ch.sideCheeks !== 'none' ? 16 : 0)) * 1.76, 1, ch.depth * 1.76);
   useFrame((_, dt) => {
     if (easing.damp3(ref.current.scale, target, 0.18, Math.min(dt, 0.05))) wake();
     mat.opacity = 0.85 - live.club * 0.45;
+    // studio: a faint reflection of the front wall on the floor (it fades out in club light, where the floor is dark)
+    refl.opacity = 0.2 * (1 - live.club);
+    reflRef.current.visible = refl.opacity > 0.01;
     const g = glowRef.current;
     g.visible = live.club > 0.01;
     glow.opacity = live.club * 0.5;
@@ -953,6 +1231,7 @@ function Ground({ ch }: { ch: Chassis }) {
     <>
       {/* club: a pool of light on the floor around the device, so its outline reads against the dark */}
       <mesh ref={glowRef} geometry={FLAT} material={glow} position={[0, -FEET + 0.02, 0]} renderOrder={-2} visible={false} />
+      <mesh ref={reflRef} geometry={FLAT} material={refl} position={[0, -FEET + 0.07, ch.depth / 2 + reflLen / 2 + FEET * 0.5]} scale={[ch.width - 4, 1, reflLen]} renderOrder={0} userData={{ ns: 1 }} />
       <mesh ref={ref} geometry={FLAT} material={mat} position={[0, -FEET + 0.05, 6]} scale={[ch.width * 1.76, 1, ch.depth * 1.76]} renderOrder={-1} />
     </>
   );

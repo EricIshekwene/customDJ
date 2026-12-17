@@ -92,7 +92,7 @@ export const mainDisplay: ModuleDef = {
       opt('12', '12 inch', 'Flagship size'),
       opt('custom', 'Custom'),
     ], { help: 'Measured corner to corner, like a phone or TV.' }),
-    range('diagonal', 'Exact diagonal', 'Size', 7, 4, 13, 0.1, 'in', { visibleIf: { key: 'size', in: ['custom'] } }),
+    range('diagonal', 'Exact diagonal', 'Size', 7, 1.5, 13, 0.1, 'in', { visibleIf: { key: 'size', in: ['custom'] }, help: 'Corner to corner. Pocket units go down to 1.5 inches.' }),
     toggle('touch', 'Touch screen', 'Feel', true, { help: 'Tap and swipe on the screen to search, load and scrub.' }),
     range('tilt', 'Tilt toward you', 'Layout', 0, 0, 30, 1, '°', { level: 'basic', help: 'Angles the screen up so it is easier to read standing behind the decks.' }),
     select('content', 'Shows', 'Look', 'library', [
@@ -100,13 +100,13 @@ export const mainDisplay: ModuleDef = {
       opt('waveform', 'Waveforms', 'Scrolling waveforms for every deck'),
       opt('mixer', 'Mixer view', 'Levels, EQ and FX at a glance'),
     ]),
-    range('bezel', 'Frame width', 'Look', 6, 3, 12, 0.5, 'mm', { help: 'The border around the picture.' }),
+    range('bezel', 'Frame width', 'Look', 6, 1.5, 12, 0.5, 'mm', { help: 'The border around the picture. 1.5 to 2 mm is a thin, modern edge.' }),
   ],
   layout(p, ctx) {
-    const { w, h } = panelSize(presetOr(p, 'size', 'diagonal', 7, 4, 13));
+    const { w, h } = panelSize(presetOr(p, 'size', 'diagonal', 7, 1.5, 13));
     const touch = bool(p, 'touch', true);
     const screen = item({
-      id: 'screen', kind: 'screen', w, h, touch, tilt: clamp(num(p, 'tilt', 0), 0, 30), bezel: clamp(num(p, 'bezel', 6), 3, 12),
+      id: 'screen', kind: 'screen', w, h, touch, tilt: clamp(num(p, 'tilt', 0), 0, 30), bezel: clamp(num(p, 'bezel', 6), 1.5, 12),
       content: pick(p, 'content', ['library', 'waveform', 'mixer'] as const, 'library') as ScreenPrim['content'],
       role: 'display', legendPos: 'none',
     });

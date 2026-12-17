@@ -38,6 +38,30 @@ export interface LibraryEntry {
   search: string;
   /** true when the unit was laid out by hand from reference top views (tools/library/flagships) */
   handLaid?: boolean;
+  /**
+   * `width`, `depth` and `height` above are what the builder makes (height = the body shell only). These are the real
+   * unit's overall size in mm, when the research has one, and where it comes from. Show these as "the real one".
+   */
+  realWidth?: number;
+  realDepth?: number;
+  realHeight?: number;
+  /**
+   * published = the maker's own figure, third-party = a shop or review, estimate = the researcher's. Units whose size
+   * the research does not have carry no real size at all (their layout is fitted to the closest sibling's body).
+   */
+  realSizeSource?: 'published' | 'third-party' | 'estimate';
+  /** what actually loads: decks that have parts on the board, and channel strips. `decks` and `channels` agree with these */
+  builtDecks: number;
+  builtChannels: number;
+  /** the software decks the real unit can switch its physical decks to, when that is more than `builtDecks` */
+  switchableDecks?: number;
+  /** not a unit you can build on (a cartridge, a spare fader, a recorder): never listed by loadLibrary or searchLibrary unless asked */
+  hidden?: boolean;
+  hiddenReason?: string;
+  /** short lower-case names of software the research lists the unit as made for. For "works with" search only, never a brand claim */
+  software?: string[];
+  /** set by searchLibrary on a result: why it matched when it was not the name. compatibility = the query named software the unit is made for; typo = one letter off */
+  match?: 'compatibility' | 'typo';
 }
 
 export const LIBRARY_DISCLAIMER =
@@ -86,7 +110,15 @@ export interface LibraryRecord {
     ps?: number[];
     /** how far the body had to grow past the real size to fit, as [width mm, depth mm] (absent = it did not) */
     gr?: [number, number];
+    /** 1 = the decks did not fit beside the mixer, so their parts are stacked where there is room (pocket and portrait units) */
+    stk?: number;
   };
+  /** hidden: why this is not a unit to build on (absent = listed) */
+  hd?: string;
+  /** software names for compatibility search */
+  sw?: string[];
+  /** the real overall height in mm; built decks and channel strips (written by finalize); software decks when switchable */
+  rh?: number; bd?: number; bn?: number; ld?: number;
 }
 
 const CATEGORY_WORDS: Record<LibCategory, string> = {
@@ -101,9 +133,20 @@ const CATEGORY_WORDS: Record<LibCategory, string> = {
   other: 'other add-on addon accessory',
 };
 
-/** lower case, accents removed, punctuation to spaces */
+/** lower case, accents removed, full-width and other compatibility forms folded, punctuation to spaces */
 export function normalize(s: string): string {
-  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+const SIZE_SOURCE = { pub: 'published', '3p': 'third-party', est: 'estimate', sib: 'sibling' } as const;
+
+/** `{model} style`, under 60 characters: the model up to its first bracket or slash, else cut at a word boundary */
+export function styleName(model: string): string {
+  const MAX = 59 - ' style'.length;
+  let m = model.trim();
+  if (m.length > MAX) m = m.split(/ \(| \/ /)[0].trim();
+  if (m.length > MAX) { const cut = m.slice(0, MAX + 1); m = cut.slice(0, Math.max(cut.lastIndexOf(' '), 12)).replace(/[\s,;:(\/-]+$/, ''); }
+  return `${m} style`;
 }
 
 function toEntry(r: LibraryRecord): LibraryEntry {
@@ -111,80 +154,204 @@ function toEntry(r: LibraryRecord): LibraryEntry {
   const brand = normalize(r.b);
   const search = [
     brand, model, model.replace(/ /g, ''), brand.replace(/ /g, ''), r.y ?? '', CATEGORY_WORDS[r.c] ?? '', normalize(r.kw ?? ''),
-    r.d > 0 ? `${r.d}deck ${r.d} deck` : '', r.n > 0 ? `${r.n}ch ${r.n} channel` : '',
+    r.d > 0 ? `${r.d}deck ${r.d} deck` : '', r.ld ? `${r.ld}deck ${r.ld} deck` : '', r.n > 0 ? `${r.n}ch ${r.n} channel` : '',
   ].filter((x) => x !== '').join(' ');
+  const src = r.x.sz ? SIZE_SOURCE[r.x.sz] : undefined;
+  const known = Boolean(src) && src !== 'sibling' && r.x.tw > 0 && r.x.td > 0;
+  const builtDecks = r.bd ?? r.d; const builtChannels = r.bn ?? r.n;
   return {
-    id: r.i, brand: r.b, model: r.m, ...(r.y ? { year: r.y } : {}), category: r.c, base: r.s, decks: r.d, channels: r.n,
+    id: r.i, brand: r.b, model: r.m, ...(r.y ? { year: r.y } : {}), category: r.c, base: r.s, decks: builtDecks, channels: builtChannels,
     width: r.w, depth: r.dp, height: r.h, sizeKnown: r.k === 1, fidelity: r.f === 1 ? 'detailed' : 'approximate',
     parts: r.p, blurb: r.t, search, ...(r.x.hl ? { handLaid: true } : {}),
+    // a size borrowed from a sibling model is what the layout was fitted to, not this unit's real size: it is not passed off as one
+    ...(known ? { realWidth: r.x.tw, realDepth: r.x.td, realSizeSource: src } : {}), ...(r.rh ? { realHeight: r.rh } : {}),
+    builtDecks, builtChannels, ...(r.ld && r.ld > builtDecks ? { switchableDecks: r.ld } : {}),
+    ...(r.hd ? { hidden: true, hiddenReason: r.hd } : {}), ...(r.sw?.length ? { software: r.sw } : {}),
   };
 }
 
 let recordsP: Promise<LibraryRecord[]> | null = null;
 let entriesP: Promise<LibraryEntry[]> | null = null;
 
-/** the raw records (lazy chunk, cached) */
-export function loadLibraryRecords(): Promise<LibraryRecord[]> {
-  recordsP ??= import('./data.json')
-    .then((mod) => (mod.default ?? mod) as unknown as LibraryRecord[])
-    // a failed download (offline, a new deploy) must not stick: the next call tries again
-    .catch((e: unknown) => { recordsP = null; entriesP = null; throw e; });
-  return recordsP;
+/** where the records come from; tests swap it with `__setLibrarySource` */
+let source: () => Promise<unknown> = () => import('./data.json');
+/** test hook: replace the data source (pass nothing to restore the real one) and forget what was loaded */
+export function __setLibrarySource(fn?: () => Promise<unknown>): void {
+  source = fn ?? (() => import('./data.json'));
+  recordsP = null; entriesP = null;
 }
 
-export function loadLibrary(): Promise<LibraryEntry[]> {
-  entriesP ??= loadLibraryRecords().then((list) => list.map(toEntry)).catch((e: unknown) => { entriesP = null; throw e; });
-  return entriesP;
+/**
+ * The raw records (lazy chunk). Only a list with records in it is cached: a failed download (offline, a new deploy)
+ * rejects, an empty list resolves to [], and in both cases the next call asks again.
+ */
+export function loadLibraryRecords(): Promise<LibraryRecord[]> {
+  if (recordsP) return recordsP;
+  const p: Promise<LibraryRecord[]> = source()
+    .then((mod) => {
+      const raw = (mod as { default?: unknown })?.default ?? mod;
+      const list = Array.isArray(raw) ? (raw as LibraryRecord[]) : [];
+      if (list.length === 0 && recordsP === p) { recordsP = null; entriesP = null; }
+      return list;
+    })
+    .catch((e: unknown) => { if (recordsP === p) { recordsP = null; entriesP = null; } throw e; });
+  recordsP = p;
+  return p;
 }
+
+/**
+ * The units a build can start from. Entries that are not units (see `hidden`) are left out unless
+ * `includeHidden` is set. Can be called again after a failed or empty load.
+ */
+export function loadLibrary(opts?: { includeHidden?: boolean }): Promise<LibraryEntry[]> {
+  if (!entriesP) {
+    const p: Promise<LibraryEntry[]> = loadLibraryRecords().then((list) => {
+      if (list.length === 0 && entriesP === p) entriesP = null;
+      return list.map(toEntry);
+    }).catch((e: unknown) => { if (entriesP === p) entriesP = null; throw e; });
+    entriesP = p;
+  }
+  const all = entriesP;
+  return opts?.includeHidden ? all : all.then((list) => { visibleCache ??= new WeakMap(); let v = visibleCache.get(list); if (!v) { v = list.filter((e) => !e.hidden); visibleCache.set(list, v); } return v; });
+}
+let visibleCache: WeakMap<LibraryEntry[], LibraryEntry[]> | null = null;
 
 /* ------------------------------------------------------------------ */
 /* search                                                               */
 /* ------------------------------------------------------------------ */
 
-/**
- * Case and accent insensitive. Every word of the query must match (brand, model, year, kind of gear, "4 channel",
- * "2 deck", words such as rotary, standalone, battle). Ranked: exact model first, then models that contain the
- * whole query, then newer first, then by brand and model.
- */
-export function searchLibrary(
-  list: LibraryEntry[], query: string, filter?: { category?: LibCategory; brand?: string },
-): LibraryEntry[] {
-  const brand = filter?.brand ? normalize(filter.brand) : '';
-  let pool = list;
-  if (filter?.category) pool = pool.filter((e) => e.category === filter.category);
-  if (brand) pool = pool.filter((e) => normalize(e.brand) === brand);
-  let q = normalize(query ?? '');
-  // "4 channel", "4ch", "2 decks" are one token, so the 4 does not match a year or a model number
-  const tokens: string[] = [];
-  q = q.replace(/(\d+)\s*(channels?|ch|decks?)\b/g, (_m, n: string, unit: string) => {
-    tokens.push(`${n}${unit.startsWith('d') ? 'deck' : 'ch'}`);
-    return ' ';
-  });
-  // plural kinds of gear match the singular ("mixers" finds mixers)
-  const words = q.split(' ').filter(Boolean).map((w) => (PLURALS.has(w) ? w.slice(0, -1) : w));
-  const qFull = normalize(query ?? '');
-  const qTight = qFull.replace(/ /g, '');
-  const hits = pool.filter((e) => {
-    const padded = ` ${e.search} `;
-    return tokens.every((t) => padded.includes(` ${t} `)) && words.every((w) => e.search.includes(w));
-  });
-  if (!qFull) return [...hits].sort(byNewest);
-  const rank = (e: LibraryEntry): number => {
-    const model = normalize(e.model);
-    const tight = model.replace(/ /g, '');
-    const full = `${normalize(e.brand)} ${model}`;
-    if (model === qFull || tight === qTight || full === qFull) return 0;
-    if (model.startsWith(qFull) || tight.startsWith(qTight)) return 1;
-    if (model.includes(qFull) || tight.includes(qTight) || full.includes(qFull)) return 2;
-    return 3;
-  };
-  return hits.map((e) => ({ e, r: rank(e) })).sort((a, b) => a.r - b.r || byNewest(a.e, b.e)).map((x) => x.e);
-}
+const PLURALS = new Set(['mixers', 'controllers', 'turntables', 'players', 'pads', 'units', 'effects', 'jogs', 'faders', 'platters', 'decks', 'channels']);
 
-const PLURALS = new Set(['mixers', 'controllers', 'turntables', 'players', 'pads', 'units', 'effects', 'jogs', 'faders', 'platters']);
+/** what a person may type for software a unit is made for -> the short name in `LibraryEntry.software` */
+const SOFTWARE_WORDS: Record<string, string> = {
+  serato: 'serato', rekordbox: 'rekordbox', recordbox: 'rekordbox', traktor: 'traktor', virtualdj: 'virtualdj', vdj: 'virtualdj',
+  djay: 'djay', algoriddim: 'djay', engine: 'engine', enginedj: 'engine', ableton: 'ableton', mixxx: 'mixxx', djuced: 'djuced',
+  crossdj: 'crossdj', mixvibes: 'crossdj', maschine: 'maschine', mpc: 'mpc', edjing: 'edjing', bitwig: 'bitwig', flstudio: 'flstudio',
+};
 
 function byNewest(a: LibraryEntry, b: LibraryEntry): number {
   return (b.year ?? 0) - (a.year ?? 0) || a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model);
+}
+
+/** one edit apart (a letter changed, added, dropped, or two neighbours swapped) */
+function oneTypo(a: string, b: string): boolean {
+  const la = a.length; const lb = b.length;
+  if (Math.abs(la - lb) > 1) return false;
+  let i = 0;
+  while (i < la && i < lb && a[i] === b[i]) i++;
+  if (i === la && i === lb) return true;
+  if (la === lb) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+
+interface Indexed { e: LibraryEntry; name: string[]; nameTight: string; model: string; modelTight: string; full: string; padded: string }
+const indexCache = new WeakMap<LibraryEntry, Indexed>();
+function indexOf(e: LibraryEntry): Indexed {
+  let x = indexCache.get(e);
+  if (!x) {
+    const model = normalize(e.model); const brand = normalize(e.brand);
+    x = { e, name: `${brand} ${model}`.split(' ').filter(Boolean), nameTight: `${brand.replace(/ /g, '')} ${model.replace(/ /g, '')}`, model, modelTight: model.replace(/ /g, ''), full: `${brand} ${model}`, padded: ` ${e.search} ` };
+    indexCache.set(e, x);
+  }
+  return x;
+}
+
+export interface LibrarySearch {
+  /** matches, best first. A result that matched through software or a corrected typo carries `match` */
+  entries: LibraryEntry[];
+  /**
+   * why `entries` is empty, for the empty state: 'unsearchable' = the typed text has no letters or digits we can
+   * search for (symbols, another script): say so and offer to clear; 'none' = nothing matched. null when there are results.
+   */
+  empty: 'unsearchable' | 'none' | null;
+  /** how many results matched only because the query names software they are made for */
+  compatibility: number;
+  /** true when the results come from correcting one typo in a word of five letters or more */
+  corrected: boolean;
+}
+
+/**
+ * Case and accent insensitive (full-width letters too). Every word of the query must match a unit: its brand, model,
+ * year, kind of gear, "4 channel", "2 deck", words such as rotary, standalone, battle; or software the research
+ * lists it as made for ("serato"), which is marked as a compatibility match and ranked after name matches.
+ * Whole words and word starts rank above matches inside a word; one and two letter words must start a word of the
+ * name. When nothing matches, words of five letters or more may be one typo off ("pionner"). A query with no
+ * letters or digits returns nothing (`empty: 'unsearchable'`), never the whole list. Hidden entries are left out
+ * unless `filter.includeHidden`.
+ */
+export function searchLibraryDetailed(
+  list: LibraryEntry[], query: string, filter?: { category?: LibCategory; brand?: string; includeHidden?: boolean },
+): LibrarySearch {
+  const brand = filter?.brand ? normalize(filter.brand) : '';
+  let pool = filter?.includeHidden ? list : list.filter((e) => !e.hidden);
+  if (filter?.category) pool = pool.filter((e) => e.category === filter.category);
+  if (brand) pool = pool.filter((e) => normalize(e.brand) === brand);
+  const raw = String(query ?? '');
+  const qFull = normalize(raw);
+  if (!qFull) {
+    // nothing typed lists everything; symbols or a script we cannot search list nothing
+    if (raw.trim() !== '') return { entries: [], empty: 'unsearchable', compatibility: 0, corrected: false };
+    const all = [...pool].sort(byNewest);
+    return { entries: all, empty: all.length ? null : 'none', compatibility: 0, corrected: false };
+  }
+  const qTight = qFull.replace(/ /g, '');
+  const parse = (counts: boolean): { tokens: string[]; words: string[] } => {
+    const tokens: string[] = [];
+    let q = qFull;
+    // "4 channel", "4ch", "2 decks" are one token, so the 4 does not match a year or a model number
+    if (counts) q = q.replace(/(\d+)\s*(channels?|ch|decks?)\b/g, (_m, n: string, unit: string) => { tokens.push(`${n}${unit.startsWith('d') ? 'deck' : 'ch'}`); return ' '; });
+    // plural kinds of gear match the singular ("mixers" finds mixers)
+    return { tokens, words: q.split(' ').filter(Boolean).map((w) => (PLURALS.has(w) ? w.slice(0, -1) : w)) };
+  };
+  /** 3 = a whole word of the name, 2 = starts a word of the name, 1.5 = whole word elsewhere, 1 = inside a word, 0.6 = software, 0.4 = one typo, 0 = no */
+  const wordScore = (x: Indexed, w: string, fuzzy: boolean): number => {
+    if (x.name.includes(w)) return 3;
+    if (x.name.some((n) => n.startsWith(w))) return 2;
+    if (w.length <= 2 && !/\d/.test(w)) return 0;
+    if (x.padded.includes(` ${w} `)) return 1.5;
+    if (x.e.search.includes(w)) return 1;
+    const sw = SOFTWARE_WORDS[w];
+    if (sw && x.e.software?.includes(sw)) return 0.6;
+    if (fuzzy && w.length >= 5 && !/\d/.test(w) && x.name.some((n) => n.length >= 4 && oneTypo(w, n))) return 0.4;
+    return 0;
+  };
+  const run = (counts: boolean, fuzzy: boolean): Array<{ e: LibraryEntry; score: number; tier: number; how: LibraryEntry['match'] }> => {
+    const { tokens, words } = parse(counts);
+    const out: Array<{ e: LibraryEntry; score: number; tier: number; how: LibraryEntry['match'] }> = [];
+    for (const e of pool) {
+      const x = indexOf(e);
+      if (!tokens.every((t) => x.padded.includes(` ${t} `))) continue;
+      let score = 0; let ok = true; let how: LibraryEntry['match'];
+      for (const w of words) {
+        const s = wordScore(x, w, fuzzy);
+        if (s === 0) { ok = false; break; }
+        if (s === 0.6) how = 'compatibility'; else if (s === 0.4 && !how) how = 'typo';
+        score += s;
+      }
+      if (!ok) continue;
+      // the old tiers: the model is the query, starts with it, contains it
+      const tier = x.model === qFull || x.modelTight === qTight || x.full === qFull ? 0
+        : x.model.startsWith(qFull) || x.modelTight.startsWith(qTight) ? 1
+          : x.model.includes(` ${qFull} `) || x.model.endsWith(` ${qFull}`) || x.full.includes(qFull) ? 2 : 3;
+      out.push({ e, score: words.length ? score / words.length : 1, tier: how === 'compatibility' ? 9 : tier, how });
+    }
+    return out;
+  };
+  let hits = run(true, false);
+  // "Slate (and 4-channel Slate 4)" is a name, not a wish for four channels: plain words when the count finds nothing
+  if (hits.length === 0) hits = run(false, false);
+  let corrected = false;
+  if (hits.length === 0) { hits = run(true, true); if (hits.length === 0) hits = run(false, true); corrected = hits.length > 0; }
+  hits.sort((a, b) => a.tier - b.tier || b.score - a.score || byNewest(a.e, b.e));
+  const entries = hits.map((h) => (h.how ? { ...h.e, match: h.how } : h.e));
+  return { entries, empty: entries.length ? null : 'none', compatibility: hits.filter((h) => h.how === 'compatibility').length, corrected };
+}
+
+/** The matches of `searchLibraryDetailed`, best first (see there for the rules and for the empty state flag). */
+export function searchLibrary(
+  list: LibraryEntry[], query: string, filter?: { category?: LibCategory; brand?: string; includeHidden?: boolean },
+): LibraryEntry[] {
+  return searchLibraryDetailed(list, query, filter).entries;
 }
 
 /* ------------------------------------------------------------------ */
@@ -218,7 +385,7 @@ export function assembleRecord(rec: LibraryRecord, spacing: 'standard' | 'compac
   loadCatalog();
   const b = emptyBuild(rec.s);
   const x = rec.x;
-  b.name = `${rec.m} style`;
+  b.name = styleName(rec.m);
   b.chassis = { ...b.chassis, ...x.ch };
   b.chassis.skin = { ...b.chassis.skin, colorA: b.chassis.faceColor };
   b.look = { ...b.look, ...(x.lk ?? {}) };

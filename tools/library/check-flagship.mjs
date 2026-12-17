@@ -23,7 +23,7 @@ export async function run(mode, argv) {
   const outDir = resolve(HERE, mode === 'check' ? 'flagships/out' : 'topviews');
   const txt = resolve(outDir, `${id}.txt`);
   try { writeFileSync(txt, ''); } catch { /* the folder is made by the script */ }
-  const res = spawnSync('npx', ['vitest', 'run', 'src/core/library/flagship.gen.test.ts'], {
+  const res = spawnSync('npx', ['vitest', 'run', '--config', '../tools/library/vitest.gen.config.mjs', 'flagship'], {
     cwd: resolve(ROOT, 'app'), encoding: 'utf8',
     env: { ...process.env, LIB_FLAGSHIP_ID: id, LIB_FLAGSHIP_MODE: mode, LIB_FLAGSHIP_STARTER: argv.includes('--starter') ? '1' : '0' },
   });

@@ -1,164 +1,197 @@
-# 05 — Validity rules (the rulebook)
+# 05. Validity rules (the rulebook)
 
-This is the documented "truth" of what the builder accepts, warns about and merely notes.
-It mirrors the code in `app/src/core/rules/` (one section per file). If you change a rule, change this page.
-Written 2026-12-17, revised after review 1. 51 rules.
+This is the documented truth of what the builder accepts, flags and merely notes. It mirrors the code in
+`app/src/core/rules/` exactly: every rule id, when it runs, its severity and its fix. If you change a rule, change
+this page (the test "has unique rule ids" pins the count).
+Rewritten 2026-12-17 for round 7. 65 rules.
 
 ## The bar
 
-> "You can't really have a controller without a play button — but someone might want their play button
-> top-left; that's allowed."
+> "You can't really have a controller without a play button, but someone might want their play button top-left;
+> that's allowed." The engine must tell whether a build makes sense, guide a beginner to a complete device, warn
+> with fixes, and let real gear from the library pass. Both hold at once through **strictness** (below).
 
-| Severity | Meaning | Effect |
+| Severity | UI group | Meaning | Counts as |
+|---|---|---|---|
+| **error** | Needs fixing | The build cannot work as an instrument, or cannot physically be made. | an issue, `buildable = false` |
+| **warning** | Worth a look | It works, but it is not a complete instrument for the person building it. | an issue |
+| **info** | Suggestions | Valid as it is. The DJ's call. | a suggestion, never an issue |
+
+### Strictness (`rules/policy.ts`, `strictness(build)`)
+
+| Strictness | When | Standard |
 |---|---|---|
-| **error** | The build cannot work as an instrument (or cannot physically be made). | `buildable = false` |
-| **warning** | It works, but a working DJ will regret it. | Counted, never blocks |
-| **info** | Unconventional but valid. The DJ's call. | Shown as a note |
+| `beginner` | `build.inspiredBy` is not set: started from one of our bases or templates | Every deck can be started, cued, beat-matched by hand (jog and tempo fader) and pre-listened; two decks can be blended; a build with a sound card has a master level. A missing one is a **warning with a fix**. |
+| `reference` | `build.inspiredBy` is set: started from a real unit | Judged against what that unit is. What shipping gear does without (jog, tempo fader, crossfader, cue section, master knob, decks at all) is a **suggestion**. |
+
+In the tables below a severity written `warning / info` means beginner / reference. One word means both.
+What cannot work on any unit (no play button on a real deck, no output, no power for a motor, colliding controls) is
+an error at both levels.
 
 Principles
-- Rules reason on **capabilities** (`deck.play`, `mix.eq`, ...) that modules declare, not on module names.
-  Any module from any device can satisfy a rule, which is the point of the product.
-- **Where** a control sits is never an error. Only missing function, physical collisions and electrical
-  impossibilities are.
+- **Severity depends only on the problem and the strictness.** `validate()` never promotes or demotes an item. It does
+  not depend on whether a one-tap fix exists or was refused, or on how much else is missing (review R4-2, test N19b).
+- Fixes are vetted: a fix the store would refuse is not offered. When every fix of an error or warning is refused,
+  the item keeps its severity and its text gains the manual step ("... do it by hand in the Layout step: add a master
+  level knob.").
+- Rules reason on **capabilities** that parts declare, never on part names, and **follow the parts, not the base**
+  (review R4-5): which decks are checked is decided in one place, `deckDuties(r)` in `policy.ts`.
+- Where a control sits is never an error. Only missing function, physical collisions and electrical impossibilities are.
 - Every issue has a stable id (`ruleId` or `ruleId:subject`), a headline of at most 60 characters, one or two
-  sentences in second person, no brand names, and where possible a one-click **fix** (data, applied by the store).
-- An "add this section" fix is only offered when that section is not already on the same deck / channel
-  (if it is there but configured without the control, adding a second copy would not help).
+  sentences in the second person, no brand names.
+- An "add this part" fix is only offered when that part is not already on the same deck or channel.
 - An **empty build** shows exactly one friendly error (`build.empty`) and nothing else.
-- **MIDI-only is a valid choice.** Sound card "None" on a controller-mode build never raises anything above
-  info: sockets that have no sound card behind them are inactive (not wired, not priced) and only get a note.
-  The one exception is standalone/hybrid mode, where a unit with no sound card cannot play (`standalone.audio`).
-- A fix button is only offered when pressing it changes something (see the `fitChassis` fixes in section 3).
-- Issues are sorted errors → warnings → info, rule order inside each class.
-- A rule that throws is skipped (the UI must never break because of a rule).
+- MIDI-only is a valid choice: sound card "None" in controller mode never raises anything above a suggestion.
+- Issues are sorted errors, warnings, suggestions; rule order inside each class. A rule that throws is skipped.
 
-Engine API (`rules/index.ts`): `validate(r): Verdict`, `RULES: Rule[]`, `runRules(r)`.
-Thresholds live in `rules/util.ts`; power limits and weights come from `pricing/costTable.ts`.
+Engine API (`rules/index.ts`): `validate(r): RichVerdict`, `RULES`, `runRules(r)`, `strictness(build)`,
+`deckDuties(r)`, `checklistRules(r)`, `controlsCollide(a, b)`, `HEADLINES`.
 
-Notation: C = controller, P = player, M = mixer. "Decks" = deck numbers that have at least one deck section.
-On a player with sections but no deck section yet, the deck rules check "deck 1".
+### Which decks are checked (`deckDuties`)
 
----
+| Base | `start` (must have a play control) | `soft` | `steer` (checked for jog and tempo) |
+|---|---|---|---|
+| controller, player | every deck (a player is deck 1 even before a deck part is placed) | none | every deck |
+| mixer | decks with a jog, a tempo fader or a cue button (an all-in-one) | none: pads or loop controls alone steer other gear (battle mixer) | decks that can play |
+| turntable, add-on | decks that are not record decks and have a jog, a cue or a play button | other decks with only pads, hot cues, loops, sampler, beat jump or stems | of those, decks that can play |
+
+A record deck is a deck with a platter or a tonearm (read from the parts of that deck). It belongs to the `tt.*`
+rules. A tempo fader alone asks for nothing. The add-on base has no deck requirement until deck parts are added.
 
 ## 1. Completeness (`completeness.ts`)
 
-| Rule id | Bases | Severity | Fires when | Why (real-gear convention) | Fix offered |
-|---|---|---|---|---|---|
-| `build.empty` | C P M | error | No modules placed | Nothing to build yet; a friendly starting nudge | — |
-| `controller.needs-deck` | C | error | Modules exist but none is a deck section | A controller exists to steer at least one track | add `transport` to deck 1 |
-| `deck.play:<deck>` | C P | error | Deck lacks `deck.play` | Every controller and player ever sold has play/pause; without it the deck cannot start a track | add `transport` to that deck |
-| `deck.cue:<deck>` | C P | C warning / P error | Deck lacks `deck.cue` | Cue sets and returns to the start point; club players are built around it, on a controller you can limp along with the laptop | add `transport` to that deck |
-| `deck.tempo:<deck>` | C P | warning | Deck lacks `deck.tempo` | No tempo fader = no manual beatmatching, sync only | add `tempo` to that deck |
-| `deck.nudge:<deck>` | C P | warning | C: neither `deck.jog` nor `deck.pitchBend`. P: no `deck.jog` | No way to nudge a drifting track back in time, or to scratch | add `jog` to that deck |
-| `deck.hotcues:<deck>` | C | info | Neither `deck.hotcues` nor `deck.pads` | Minimal layouts are valid; pads are a performance extra | add `pads` to that deck |
-| `mix.blend` | C | error | ≥ 2 decks, no `mix.crossfader`, and fewer than 2 channels with `mix.channelFader` | Two decks you cannot blend between are not a DJ instrument | add `crossfader` (or a `channel-strip` if a crossfader module exists without the capability) |
-| `mix.channels-per-deck` | C | warning | ≥ 2 decks and fewer channel strips than decks. Special wording for 4 decks on ≤ 2 strips | One strip per deck is the norm; 4 decks on 2 channels means layer switching mid-mix | add `channel-strip` on the lowest free channel |
-| `mix.master-level` | C M | C warning / M error | No `mix.masterLevel`. C: only with ≥ 2 decks and built-in audio. M: always | A unit with its own sound card needs a master volume; on a mixer it is essential | add `master` |
-| `mix.headphone-cue` | C | warning | ≥ 2 decks, built-in audio, and (no channel has `mix.cue` or no `mix.headphoneLevel`) | "You can't pre-listen": cueing the next track in headphones is the core of DJing | add `master` (no level knob) or `channel-strip` (no cue buttons) |
-| `browse.laptop` | C | info | Controller mode, no `browse.encoder` | You will pick tracks on the laptop; fine. (In standalone/hybrid this is `standalone.browse`, an error unless there is a touch screen) | add `browse` |
-| `player.multi-deck` | P | info | More than one deck on a player | "This is becoming an all-in-one" | — |
-| `mixer.channels` | M | error | Fewer than 2 channels | Mixing needs at least two sources | add `channel-strip` on the lowest free channel |
-| `mixer.trim` | M | warning | Any channel lacks `mix.trim` (aggregated) | Gain matching between tracks | — |
-| `mixer.cue` | M | warning | Any channel lacks `mix.cue` (aggregated) | No pre-listen for that channel | — |
-| `mix.headphone-level` | M | warning | No `mix.headphoneLevel` | Headphone volume is needed to cue over a loud room | add `master` |
-| `mixer.no-crossfader` | M | info | No `mix.crossfader` | Rotary and many club mixers have none; valid style | add `crossfader` |
-| `mixer.midi-only` | M | info | `system.audio` is `none` | A mixer with no sound card is a control surface for software; valid, sound comes from the computer | set audio `4-in-4-out` (+ XLR master if none) |
-| `mixer.has-decks` | M | info | Deck sections on a mixer | Allowed (cross-device building is the product); they steer software or linked players | — |
-
-Deck rules (`deck.*`) do not apply to a mixer base: deck sections there are a bonus, not a requirement.
-
-There is no "fader on every channel" or "EQ on every channel" rule: every channel strip in the catalog always
-has a volume fader and an EQ, so those rules could never fire (removed after review 1). `mix.blend` still counts
-channels with `mix.channelFader`.
-
-## 2. System (`system.ts`) — all bases
-
-| Rule id | Severity | Fires when | Why | Fix offered |
+| Rule id | Runs on | Fires when | Severity | Fix |
 |---|---|---|---|---|
-| `standalone.display` | error | Mode standalone/hybrid and no `deck.display` or `display.main` | No laptop screen, so the unit must show the track itself | P: add `deck-display` (else `main-display`); C/M: add `main-display` |
-| `standalone.browse` | error | Mode standalone/hybrid and neither `browse.encoder` nor `display.touch` (any scope: main display, deck display, touch FX unit) | You choose music on the unit: with a browse knob, or by tapping and swiping a touch screen | add `browse` |
-| `standalone.media` | error | Mode standalone/hybrid and `mediaSlots < 1` | Music comes from a USB stick / SD card | `setSystem { mediaSlots: 1 }` |
-| `standalone.audio` | error | Mode standalone/hybrid and audio `none` | No computer to make the sound | `setSystem { audio: '2-out' }` (+ RCA master if none) |
-| `system.master-out` | error | Audio ≠ `none` and `masterOut` empty | Sound card with nowhere to connect speakers | `setSystem { masterOut: ['rca'] }` |
-| `system.motor-power` | error | Any motorized jog and power `usb-bus` | Platter motors need far more than USB can supply (real motorized units all use a power adapter) | `setSystem { power: 'dc-adapter' }` |
-| `system.power-budget` | info / error | Power `usb-bus` and no motorized jog: `estimatePowerW` > `COST.power.usb2BusLimit` → info; > `COST.power.usbCLimit` → error. Info wording: controller mode "Plug it into a USB-C port"; standalone/hybrid "Needs a USB-C power source" (there is no laptop) | USB 2.0 gives 2.5 W, USB-C up to 15 W | `setSystem { power: 'dc-adapter' }` |
-| `system.headphone-socket` | warning | Audio ≠ `none`, headphone controls (`mix.headphoneLevel` or any `mix.cue`) but no headphone socket | Controls with nowhere to plug in | `setSystem { headphones: ['6.35','3.5'] }` |
-| `system.mic-input` | warning | Audio ≠ `none`, `mix.micLevel` but `micInputs` 0 | Mic knob with no mic socket | `setSystem { micInputs: 1 }` |
-| `system.booth-out` | warning | Audio ≠ `none`, `mix.boothLevel` but `boothOut` false | Booth knob with no booth output | `setSystem { boothOut: true }` |
-| `system.inputs-no-audio-in` | warning / info | Line + phono inputs > 0 and audio is `2-out` or `4-out` → warning. Audio `none` → info | Input sockets and phono preamps on a sound card that has no inputs; with no sound card they are simply inactive | warning: `setSystem { audio: '4-in-4-out' }`; info: `setSystem { lineInputs: 0, phonoInputs: 0 }` |
-| `system.inputs-no-channels` | warning | Audio ≠ `none`, line/phono inputs > 0, no channel strips | External sources with no channel to control them | add `channel-strip` on channel 1 |
-| `system.headphones-no-audio` | info | Headphone sockets listed but audio `none` ("Headphone sockets do nothing without a sound card") | MIDI only: sound comes from the computer, so the sockets are inactive and not priced | `setSystem { headphones: [] }` ("Remove the headphone sockets") |
-| `system.mic-control` | info | Audio ≠ `none`, `micInputs` > 0, no `mix.micLevel` | Works at fixed level | add `mic` |
-| `system.booth-control` | info | Audio ≠ `none`, `boothOut`, no `mix.boothLevel` | Works at fixed level | — |
-| `system.link-controller` | info | `link` on and mode `controller` | Link syncs standalone players; software does it in controller mode | `setSystem { link: false }` |
+| `build.empty` | all | no parts | error | none (the panel offers templates) |
+| `build.sparse` | controller, player, mixer, add-on; beginner only | fewer controls than 6 / 4 / 4 / 2 | warning | add the next missing part (transport, jog, channel strip, crossfader ...) |
+| `controller.needs-deck` | controller | parts but no deck | warning / info | add play and cue buttons to deck 1 |
+| `deck.play` | all (decks in `start`) | no play control | error | add play and cue buttons to that deck |
+| `deck.play` | turntable, add-on (decks in `soft`) | pads or loop controls with nothing to start their deck | warning / info | add play and cue buttons to that deck |
+| `deck.cue` | all | deck can play, has no cue button (not a turntable's platter deck) | player: error. Others: warning | add play and cue buttons (when the part is not there yet) |
+| `deck.nudge` | all (decks in `steer`) | a deck has no jog and no pitch bend (player: no jog). One item names every deck that misses a jog, a tempo fader or both, so a fix never splits one row into two. Holds the jog row, and the tempo row when a tempo fader is missing too | player: warning. A deck with no jog, tempo, pitch bend and no sync: warning. Otherwise warning / info | one per missing part per deck: add a jog wheel, add a tempo fader |
+| `deck.tempo` | all (decks in `steer`) | a deck has no tempo fader and no deck lacks a jog (else `deck.nudge` names it) | player: warning. Others: warning / info | add a tempo fader to that deck |
+| `deck.hotcues` | controller | a deck has no pads and no hot cues | info | add performance pads |
+| `mix.blend` | controller | 2+ decks, no crossfader, fewer than 2 channel faders | warning / info | add a crossfader, else a channel strip |
+| `mix.channels-per-deck` | controller | 2+ decks, fewer channel strips than decks | info | add a channel strip for the deck without one |
+| `mix.master-level` | controller with a sound card and 1+ decks; mixer | no master level knob | controller: warning / info. Mixer: warning | add a master section (without a booth knob when there is no booth output) |
+| `mix.headphone-cue` | controller with a sound card and 2+ decks | no channel cue button, or no headphone level knob | warning / info | one per missing half: master section with headphone knob; channel strip with a cue button |
+| `browse.laptop` | controller, not standalone | no browse knob | info | add a browse section |
+| `player.multi-deck` | player | 2+ decks | info | none |
+| `mixer.channels` | mixer | no channel: error. One channel: info | error / info as stated | add a channel strip |
+| `mixer.trim` | mixer | a channel has no trim | info | none |
+| `mixer.cue` | mixer | a channel has no cue button | info | none |
+| `mix.headphone-level` | mixer | no headphone level knob | warning | add a master section |
+| `mixer.no-crossfader` | mixer | no crossfader | info | add a crossfader |
+| `mixer.midi-only` | mixer, not standalone | no sound card | info | add a sound card |
+| `mixer.has-decks` | mixer | a deck has no channel strip of the same number | info | add that channel strip |
+| `tt.platter` | turntable | no record deck at all, or a deck has a tonearm but no platter | error | add a record platter to that deck |
+| `tt.tonearm` | turntable | no record deck at all, or a deck has a platter but no tonearm (each platter needs its own arm) | error | add a tonearm to that deck |
+| `tt.start` | turntable | a platter deck has no start control (platter buttons or a play button on that deck) | error | turn on the platter's buttons, else add a start button |
+| `tt.speed` | turntable | a platter deck has no 33/45 buttons and no pitch fader | warning | add 33 and 45 buttons; add a pitch fader |
+| `tt.output` | turntable | no sound card | error | add a phono and line output |
+| `addon.control` | add-on | nothing to press, turn or slide | error | add a button grid |
+| `addon.connection` | add-on | no USB, no MIDI, no sound card | error | add a USB port |
 
-When a motorized jog is on bus power only `system.motor-power` is shown (same fix as the budget rule).
+A real unit in turntable shape that plays files (strictness `reference`, a jog and no record parts) is not asked for
+a platter, tonearm, start button or speed control.
 
-## 3. Fit (`fit.ts`) — all bases
+## 2. System (`system.ts`)
 
-| Rule id | Severity | Fires when | Why | Fix offered |
+| Rule id | Runs on | Fires when | Severity | Fix |
 |---|---|---|---|---|
-| `fit.out-of-bounds:<moduleId>` | error | Module footprint crosses the chassis edge | Cannot be manufactured | `fitChassis` |
-| `fit.overlap:<idA>+<idB>` | error | Two module footprints overlap (each pair once, ids sorted) | Controls would collide | `autoArrange` |
-| `fit.too-big` | warning | Chassis wider than 900 mm or deeper than 500 mm | Beyond flight cases and booth shelves | `fitChassis`, only when it would make the chassis smaller; a tight layout gets no fix |
-| `fit.engraving-off-plate:<engravingId>` | warning | An engraving's centre lies outside the faceplate | The text would not be made | — (move or delete it in the Engrave step; `fitChassis` would not help) |
-| `fit.unused-space` | info | Chassis area more than 15 % above the fitted area (the size `fitChassis(build, true)` would give) | Smaller is lighter and cheaper; open space is still a valid look. Sparse but tight layouts are not flagged | `fitChassis`, only when it would make the chassis smaller |
-| `fit.heavy` | info | `estimateWeightKg` > 12 kg | Two-hand carry, sturdier case | — |
+| `standalone.display` | controller, player, mixer; standalone or hybrid | no screen | error | add a deck or main display |
+| `standalone.browse` | same | no browse knob and no touch screen | error | add a browse knob; make a screen a touch screen |
+| `standalone.media` | same | no media slot | error | add a USB media slot |
+| `standalone.audio` | same | no sound card | error | add a stereo audio output |
+| `system.master-out` | all | sound card but no master output socket | error | add an RCA master output |
+| `system.motor-power` | all | motorized platter on USB power (not a belt-drive record platter) | error | switch to a power adapter |
+| `system.power-budget` | all, USB power | over the USB-C limit: error. Over the USB 2 limit: info | error / info as stated | switch to a power adapter |
+| `system.headphone-socket` | all, with a sound card | headphone controls, no headphone socket | warning | add headphone sockets |
+| `system.mic-input` | all, with a sound card | mic level control, no mic input | warning | add a microphone input |
+| `system.booth-out` | all, with a sound card | booth knob, no booth output | warning | add a booth output |
+| `system.inputs-no-audio-in` | all | line or phono inputs, sound card has no inputs: warning. No sound card: info | warning / info as stated | switch to the 4-in / 4-out sound card; remove the inputs |
+| `system.inputs-no-channels` | controller, player, mixer | inputs, sound card, no channel strip | warning | add a channel strip |
+| `system.headphones-no-audio` | all | headphone sockets, no sound card | info | remove the sockets |
+| `system.mic-control` | all | mic input, no mic level control | info | add a mic section |
+| `system.booth-control` | all | booth output, no booth knob | info | none |
+| `system.link-controller` | controller, player, mixer | link port in controller mode | info | remove the link port |
 
-Touching edges (0 mm gap) are not an overlap and raise nothing: every module footprint already includes
-padding around its controls, so there is no "too close" rule (`fit.tight` was removed after review 1).
-The fitted size is computed once per build and shared by `fit.too-big` and `fit.unused-space`.
+## 3. Fit (`fit.ts`), all bases
 
-## 4. Ergonomics and workflow (`ergonomics.ts`)
+Parts sit on a face: `top` (the faceplate, the default), `front` or `rear` (a wall: x from the body's left edge as
+the DJ sees it, y down from the wall's top edge). A wall part is only ever checked against its own wall.
 
-| Rule id | Bases | Severity | Fires when | Why | Fix offered |
-|---|---|---|---|---|---|
-| `ergo.small-pads:<moduleId>` | all | warning | A module has pads smaller than 22 mm | Under a fingertip; finger drumming misses (shipping pads are 22–30 mm) | — |
-| `ergo.small-scratch-jog:<primKey>` | all | warning | Jog under 110 mm with a vinyl top, not motorized | A scratch surface must be about hand sized | — |
-| `ergo.small-motor-platter:<primKey>` | all | warning | Motorized jog (`JogPrim.motorized`) with `diameter` under 178 mm, any size below that | Motorized platters ship at 7 in (178 mm) and up; smaller has little torque and no room to scratch. The catalog never resizes the platter, so this rule is how the DJ finds out | `setParam { key: 'size', value: '7in' }` ("Make it a 7 inch platter"); on a numeric `size` param: 178 |
-| `ergo.carbon-crossfader:<moduleId>` | all | warning | Crossfader (`role: 'xfader'`) with `tech: 'carbon'` on a build with a scratch-capable jog (`deck.scratch`, vinyl top or motorized) | Carbon tracks crackle after heavy cutting; battle mixers use contactless faders | `setParam` the module's fader-technology select to `magnetic` (param found by its options) |
-| `workflow.duplicate:<moduleId>` | all | warning | More than one module of a `unique` type on the same deck / channel / build | Second copy adds cost, not function | `removeModule` (the later one) |
-| `build.unknown-module:<moduleId>` | all | warning | Module type not in the registry | Not drawn or priced; never silently dropped | `removeModule` |
-| `workflow.stems` | all | info / warning | Any deck has `deck.stems`. Controller mode: info. Standalone/hybrid: warning | Needs stems-capable DJ software; standalone separation needs heavy compute (priced as the standalone computer) | — |
-| `ergo.short-tempo:<primKey>` | all | info | Tempo fader (`role: 'tempo'`) travel under 60 mm | Coarse pitch resolution; long-throw (100 mm) is finer | — |
-| `ergo.play-top:<deck>` | C | info | A `role: 'play'` control sits in the top third of the faceplate depth | Unconventional, entirely your call | — |
+| Rule id | Fires when | Severity | Fix |
+|---|---|---|---|
+| `fit.out-of-bounds` | a top part hangs off the faceplate (several parts: one merged row) | error | resize the chassis to fit |
+| `fit.overlap` | top: two part rectangles overlap AND their controls collide (real footprints, round controls as circles, 1 mm clearance, labels ignored; a part with no control collides by its rectangle). Wall: two parts on the same wall overlap by their rectangles | error | top: tidy the layout. Wall: none (slide one away) |
+| `fit.shared-space` | top: part rectangles overlap but no control collides (keys tucked beside a round platter). One row for the whole build | info | none ("These parts share space. Fine if it is what you want.") |
+| `fit.wall-bounds` | a front or rear part is outside the usable band of its wall (`wallSize`) | error | move it back onto the wall; when it is taller than the wall: make the body N mm tall; wider than the wall: none |
+| `fit.sockets` | the sockets do not fit the rear wall: `socketsFit(build)` from `defaults` or `system` when it exists, else tallest socket (table in section 6) plus 4 mm against the body height | error / info | make the body N mm tall |
+| `fit.too-big` | wider than 900 mm or deeper than 500 mm | info | shrink the chassis to fit (when that changes it) |
+| `fit.unused-space` | chassis area more than 15% over the fitted size | info | shrink the chassis to fit |
+| `fit.heavy` | estimated weight over 12 kg | info | none |
+| `fit.engraving-off-plate` | an engraving's text runs off the faceplate | warning | shrink it to fit, or move it back |
+| `fit.engraving-hidden` | a control of a top part sits on an engraving | warning | move it (and shrink it) to free space, when there is room |
+| `look.engraving-contrast` | inked text close to the surface colour: warning. Plain engraving on a dark surface: info | warning / info as stated | use a light or dark colour; fill it with a light colour |
 
-Out of scope on purpose: EQ knob pitch, legend collisions inside a module (the catalog's own tests cover module-internal spacing).
+## 4. Ergonomics and workflow (`ergonomics.ts`), all bases unless noted
 
-## 5. Checklist and score (`checklist.ts`)
+| Rule id | Fires when | Severity | Fix |
+|---|---|---|---|
+| `ergo.tight-spacing` | a part with more than one control is set to tight spacing. One row for the whole build | info | none |
+| `ergo.small-pads` | pads under 22 mm | info | none |
+| `ergo.small-scratch-jog` | vinyl-top jog under 110 mm (not motorized) | info | none |
+| `ergo.small-motor-platter` | motorized platter under 178 mm (not a record platter) | info | make it a 7 inch platter |
+| `ergo.carbon-crossfader` | carbon crossfader on a build with a scratch jog | info | switch to a magnetic crossfader |
+| `ergo.short-tempo` | tempo fader travel under 60 mm. One row | info | use a 100 mm fader |
+| `ergo.play-top` | controller: a play button in the back third | info | none |
+| `workflow.duplicate` | a unique part placed more than once on the same deck, channel or build | warning | move one to a deck or channel without it; remove the extra |
+| `workflow.stems` | a deck has stem controls | info (a note about what the unit needs, nothing to fix) | none |
+| `build.unknown-module` | a part type this version does not know | warning | remove it |
 
-The checklist is the guided path ("like a shoe customizer"). An item is **done** when its precondition holds
-and none of its rules reports an error or warning; its fix is the first fix among the blocking issues.
-`score = round(100 × done weight / total weight)`, required items weigh 2, recommended 1. Nothing else
-affects the score. `buildable = no errors`. An empty build scores 0.
-Info notes never count: a non-empty build with zero errors and zero warnings has every item done and scores 100.
+## 5. Verdict, checklist and wording (`index.ts`, `checklist.ts`)
 
-**Controller** (9)
+Counts have ONE source: the severities of the listed items. `errors`, `warnings`, `issueCount = errors + warnings`,
+`suggestions`. Nothing else decides the pill's words or colour (finding B10).
 
-| # | id | Label | Level | Rules | Precondition |
-|---|---|---|---|---|---|
-| 1 | `decks` | At least one deck | required | `controller.needs-deck` | a deck exists |
-| 2 | `play-cue` | Play and cue on every deck | required | `deck.play`, `deck.cue` | a deck exists |
-| 3 | `jog` | Jog or pitch control on every deck | recommended | `deck.nudge` | a deck exists |
-| 4 | `tempo` | Tempo control on every deck | recommended | `deck.tempo` | a deck exists |
-| 5 | `blend` | A way to blend decks | required | `mix.blend`, `mix.channels-per-deck` | a deck exists |
-| 6 | `headphones` | Headphone cue | recommended | `mix.headphone-cue`, `system.headphone-socket` | a deck exists |
-| 7 | `master` | Master output | required | `system.master-out`, `mix.master-level` | not empty |
-| 8 | `fit` | Everything fits on the faceplate | required | every **error** in category `fit` | a module exists |
-| 9 | `system` | Power and connections add up | required | every **error** in category `system` not owned by another item | not empty |
+`status` (the pill, verbatim): `Nothing here yet, 1 issue` · `N issue(s)` · `Complete, N suggestion(s)` · `Complete`.
+It has the word "issue" exactly when `issueCount > 0`, and "Complete" exactly when there are none and no row is
+missing. (`N essential(s) to add` exists as a guard for a missing row with no issue behind it; a property test shows
+it cannot happen.)
 
-**Player** (9): `play-cue` Play and cue buttons (req: `deck.play`, `deck.cue`) · `jog` A jog wheel (rec: `deck.nudge`) ·
-`tempo` Tempo control (rec: `deck.tempo`) · `display` A screen to see your track (req: `standalone.display`) ·
-`browse` A way to choose tracks (req: `standalone.browse`) · `media` Somewhere to plug in your music (req: `standalone.media`) ·
-`audio` Audio output (req: `standalone.audio`, `system.master-out`) · `fit` · `system`. All need a non-empty build.
+`tone`: `bad` (empty or an error) · `warn` (no error, a warning) · `limits` (no issue, but a deck cannot be
+beat-matched by hand or cued, or an essential is optional and not fitted) · `ok` (nothing open at all).
 
-**Mixer** (7): `channels` At least two channels (req: `mixer.channels`, needs ≥ 2 channels) ·
-`trim` Gain trim on every channel (rec: `mixer.trim`, needs ≥ 1 channel) ·
-`master` Master level (req: `mix.master-level`) · `headphones` Headphone cue (rec: `mixer.cue`, `mix.headphone-level`, `system.headphone-socket`) ·
-`io` Inputs and outputs (req: `system.master-out`, `system.inputs-no-audio-in`, `system.inputs-no-channels`) · `fit` · `system`.
+`headline` (the build check, verbatim): `Nothing here yet` · `Not playable yet` (an error) · `Not ready to mix yet`
+(a warning from `mix.blend`, `mix.headphone-cue`, `mix.master-level`, `mix.headphone-level`,
+`controller.needs-deck` or `build.sparse`, on a controller or a mixer only) · `Playable, with limits` (other warnings or suggestions that limit a
+deck) · `Playable, with things to check` (other warnings) · `Playable as is` (only with tone `ok`).
+`summary` adds the counts: `Not ready to mix yet · 2 worth a look · 1 suggestion`. `limits` lists the reasons in
+plain words. "This build works" may only be shown with tone `ok`.
 
-Note: with one deck on a controller, "A way to blend decks" is done (nothing to blend yet); adding a second
-deck re-opens it until there is a crossfader or two channel faders.
+### Checklist rows: three honest states (N19)
+
+| `state` | Meaning | `done` | Shown |
+|---|---|---|---|
+| `done` | what the label says is true of this build | true, counted | green tick |
+| `missing` | an error or a warning of the row's rules is listed (or the row's precondition fails) | false | open; the build never reads "Complete" |
+| `optional` | only a suggestion of the row's rules is listed: not fitted, allowed on this build | false, not counted ("7 of 9") | grey, with `note` = "Optional, not fitted" |
+
+A row and the issue list always agree (R4-3): an error or warning from a row's rules always opens it, whatever the
+row's level. Rows that do not apply to the parts on the build are left out instead of ticked. `score` = done / total.
+
+| Base | Rows (id: rules) |
+|---|---|
+| controller | `decks`: controller.needs-deck · deck rows · `blend`: mix.blend (2+ decks) · `headphones`: mix.headphone-cue, system.headphone-socket (2+ decks and a sound card) · `master`: system.master-out, mix.master-level (1+ decks and a sound card) · `fit` · `system`. With no deck on a beginner build, every row is shown open as the guide |
+| player | deck rows · standalone only: `display`, `browse`, `media`, `audio` (standalone.*, system.master-out) · `fit` · `system` |
+| mixer | `channels`: mixer.channels · `trim`: mixer.trim · deck rows · `master`: mix.master-level · `headphones`: mixer.cue, mix.headphone-level, system.headphone-socket · `io`: system.master-out, system.inputs-no-audio-in, system.inputs-no-channels · `fit` · `system` |
+| turntable | `platter` · `tonearm` · `start` · `speed` (tt.*) · deck rows · `audio`: tt.output, system.master-out · `fit` · `system` |
+| add-on | `controls`: addon.control · deck rows · `connection`: addon.connection · `fit` · `system` |
+
+Deck rows (only when `deckDuties` names a deck): `play-cue`: deck.play, deck.cue · `jog`: deck.nudge · `tempo`:
+deck.tempo, and deck.nudge when it names a missing tempo fader.
+`fit` and `system` are catch-alls: any error or warning of that category not owned by another row opens them.
 
 ## 6. Thresholds (single place to tune)
 
@@ -172,6 +205,9 @@ deck re-opens it until there is a crossfader or two channel faders.
 | `MIN_MOTOR_PLATTER` | 178 mm | `rules/util.ts` |
 | `MIN_TEMPO_TRAVEL` | 60 mm | `rules/util.ts` |
 | `MAX_TITLE` | 60 characters (longer headlines are cut with …) | `rules/util.ts` |
+| `CONTROL_CLEARANCE` | 1 mm between the controls of two parts | `rules/fit.ts` |
+| `SOCKET_HEIGHT` | mains inlet 20, XLR pair 24, mic combo 26, TRS pair 12, RCA pair 10, link 14, DC inlet 10, USB-C 4, USB-A 6, ground post 8 mm; plus 4 mm | `rules/fit.ts` |
+| `SPARSE_BELOW` | controller 6, player 4, mixer 4, add-on 2 controls | `rules/completeness.ts` |
 | USB bus / USB-C power limits | `COST.power.usb2BusLimit` / `COST.power.usbCLimit` | `pricing/costTable.ts` |
 
 ## 7. How power and weight are estimated (used by the rules)

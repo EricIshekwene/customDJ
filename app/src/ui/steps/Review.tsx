@@ -5,7 +5,9 @@ import type { PriceBreakdown, PriceLine, PrimitiveKind } from '../../core/types'
 import { describeBuild } from '../../core/describe';
 import { useCheck } from '../check';
 import { useCanSavePicture } from '../savePicture';
-import { IssueList } from '../BuildCheck';
+import { Essentials, IssueList } from '../BuildCheck';
+import { ESTIMATE_ORIGIN_NOTE } from '../library/format';
+import { socketSummary } from '../ports';
 import { Section, StepTitle } from '../controls/Section';
 import { IconChevronDown, IconCopy } from '../icons';
 import { CompareList, ESTIMATE_NOTE } from '../PriceTicker';
@@ -70,6 +72,7 @@ function LineItem({ label, lines }: { label: string; lines: PriceLine[] }) {
 
 /** Apple bag totals: line items with hairlines, quiet subtotals, then one bold total. */
 function BagLines({ price }: { price: PriceBreakdown }) {
+  const inspired = useBuilder((s) => Boolean(s.build.inspiredBy));
   return (
     <div className="bag">
       <ul className="bag-list">
@@ -88,6 +91,7 @@ function BagLines({ price }: { price: PriceBreakdown }) {
         <span className="bag-total-amount num">{usd(price.total)}</span>
       </div>
       <p className="bag-note">{ESTIMATE_NOTE}</p>
+      {inspired && <p className="bag-note origin-price-note">{ESTIMATE_ORIGIN_NOTE}</p>}
       <CompareList price={price} />
     </div>
   );
@@ -199,7 +203,7 @@ function BuildCode() {
 }
 
 const BASE_NAMES: Record<string, string> = { controller: 'Controller', player: 'Player', mixer: 'Mixer', turntable: 'Turntable', addon: 'Add-on' };
-const POWER_NAMES = { 'usb-bus': 'USB bus power', 'dc-adapter': 'DC adapter', 'internal-psu': 'Internal supply' } as const;
+const POWER_NAMES: Record<string, string> = { 'usb-bus': 'USB bus power', 'dc-adapter': 'DC adapter', 'internal-psu': 'Internal supply', battery: 'Built-in battery' };
 
 export default function ReviewStep() {
   const resolved = useResolved();
@@ -227,6 +231,7 @@ export default function ReviewStep() {
           lead={`Your build comes to ${usd(price.total)}.`}
           sub={`This is an estimate, not a quote. Expect between ${usd(price.low)} and ${usd(price.high)}.`}
         />
+        {build.inspiredBy && <p className="origin-price-note">{ESTIMATE_ORIGIN_NOTE}</p>}
       </div>
 
       <dl className="stat-grid">
@@ -243,7 +248,7 @@ export default function ReviewStep() {
         <div className="stat-card">
           <dt className="eyebrow">Power draw</dt>
           <dd className="stat-value num">{Math.round(price.powerW)}<span className="stat-unit">W</span></dd>
-          <dd className="stat-sub">{POWER_NAMES[build.system.power]}</dd>
+          <dd className="stat-sub">{POWER_NAMES[build.system.power] ?? 'Power'}</dd>
         </div>
         <div className="stat-card">
           <dt className="eyebrow">Parts</dt>
@@ -263,6 +268,13 @@ export default function ReviewStep() {
         badge={<span className="count num">{verdict.status}</span>}
       >
         <IssueList verdict={verdict} />
+        <Essentials verdict={verdict} />
+      </Section>
+
+      <Section title="On the back panel" hint="The sockets this build has. Change them in the Connect step.">
+        <ul className="socket-chips" aria-label="Sockets">
+          {socketSummary(build.system).map((t) => <li key={t} className="socket-chip num">{t}</li>)}
+        </ul>
       </Section>
 
       <Section title="Price estimate" hint="Open a line to see what is in it.">

@@ -9,7 +9,7 @@ import type { Build, ModuleCategory, ModuleDef, Params } from '../core/types';
 import { IconClose, IconPlus, IconSearch, PartGlyph } from './icons';
 import { beginPartDrag } from './dragPart';
 import { PartPicture } from './partPicture';
-import { useTapWord } from './pointerWords';
+import { TOUCH_QUERY, useTapWord } from './pointerWords';
 import { plainName, showUndoToast } from './Toast';
 import { usd, useUi } from './uiState';
 
@@ -101,12 +101,21 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
   const deck = picked ?? firstFree;
   const price = useMemo(() => bundlePrice(bundle), [bundle]);
   const main = getModuleDef(bundle.parts[0].type);
+  // short windows show one line of the description: a tap on the text shows all of it
+  const [open, setOpen] = useState(false);
   return (
-    <li className="catalog-card bundle-card">
+    <li
+      className="catalog-card bundle-card" data-draggable="true" data-bundle={bundle.id}
+      onPointerDown={(e) => {
+        // a whole deck can be dragged onto the model too: it lands as one tidy block on the deck its card shows
+        if ((e.target as HTMLElement).closest('.slot-picker, button')) return;
+        beginPartDrag(e, { kind: 'bundle', name: bundle.name, deck, add: () => { addBundle(bundle, deck); setPicked(null); } }, `${bundle.name} · deck ${deck}`);
+      }}
+    >
       <span className="catalog-icon catalog-picture" aria-hidden="true">
         {main ? <PartPicture def={main} params={bundle.parts[0].params} /> : null}
       </span>
-      <div className="catalog-text">
+      <div className="catalog-text" data-open={open} title={bundle.blurb} onClick={() => setOpen((v) => !v)}>
         <h4 className="catalog-name">{bundle.name}</h4>
         <p className="catalog-blurb">{bundle.blurb}</p>
         <p className="catalog-price num" title="Estimated price of all its parts">{bundle.parts.length} parts · from +{usd(price)} est.</p>
@@ -214,6 +223,8 @@ export default function CatalogSheet() {
   const [category, setCategory] = useState<ModuleCategory>(available[0]?.id ?? 'deck');
   const [query, setQuery] = useState('');
   const tap = useTapWord();
+  // a mouse or a keyboard gets the cursor in the search field; on a touch device that would raise the keyboard over the list
+  const [focusSearch] = useState(() => { try { return !window.matchMedia(TOUCH_QUERY).matches; } catch { return true; } });
 
   const q = query.trim().toLowerCase();
   const shown = useMemo(() => {
@@ -260,7 +271,7 @@ export default function CatalogSheet() {
     : category === 'deck' ? BUNDLES : [];
 
   return (
-    <div className="sheet-inner" role="dialog" aria-label="Add a component">
+    <div className="sheet-inner catalog-sheet" role="dialog" aria-label="Add a component">
       <header className="sheet-head">
         <div>
           <h2 className="sheet-title">Add a component</h2>
@@ -273,7 +284,7 @@ export default function CatalogSheet() {
         <label className="search">
           <IconSearch size={16} />
           <span className="sr-only">Search components</span>
-          <input type="search" placeholder="Search components" value={query} autoFocus onChange={(e) => setQuery(e.target.value)} />
+          <input type="search" placeholder="Search components" value={query} autoFocus={focusSearch} onChange={(e) => setQuery(e.target.value)} />
           {query && (
             <button type="button" className="search-clear" aria-label="Clear search" onClick={() => setQuery('')}><IconClose size={14} /></button>
           )}

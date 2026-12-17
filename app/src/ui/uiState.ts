@@ -64,8 +64,8 @@ export function removeComponent(id: string): void {
 export const PHONE_QUERY = '(max-width: 719.98px)';
 /** The toolbar leaves the model and becomes one compact row under it: phones, and short landscape windows. */
 export const BAR_QUERY = '(max-width: 719.98px), (max-height: 520px)';
-/** Slim or short options panel: one-row header, Simple/Advanced moves into the step body. */
-export const COMPACT_QUERY = '(max-width: 1100px), (max-height: 600px)';
+/** Slim or short options panel: one-row header, Simple/Advanced moves into the step body. Up to 1240px wide: above 1100 the full header still had no room for a long status beside a five-digit estimate. */
+export const COMPACT_QUERY = '(max-width: 1240px), (max-height: 600px)';
 
 /** Live media query match. */
 export function useMedia(query: string): boolean {

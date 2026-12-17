@@ -3,9 +3,8 @@
  * finish(), which measures the real extent of the controls (plus room for printed legends), adds the
  * 6 mm module padding and returns a tight footprint. No dead space, nothing can stick out.
  */
-import { primExtent } from '../../primitives';
 import type { ButtonPrim, Capability, LayoutContext, ModuleLayout, Primitive } from '../../types';
-import { mirrorLayout } from '../helpers';
+import { extentOf, mirrorLayout } from '../helpers';
 
 /** module padding on every side, mm */
 export const PAD = 6;
@@ -37,7 +36,7 @@ function reach(p: Primitive): Box {
     const x0 = p.align === 'left' ? p.x : p.align === 'right' ? p.x - w : p.x - w / 2;
     return { x0, y0: p.y - h / 2, x1: x0 + w, y1: p.y + h / 2 };
   }
-  const e = primExtent(p);
+  const e = extentOf(p);
   const swap = (p.rot ?? 0) % 180 !== 0;
   let w = swap ? e.h : e.w;
   let h = swap ? e.w : e.h;

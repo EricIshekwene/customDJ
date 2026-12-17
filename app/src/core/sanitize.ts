@@ -1,8 +1,8 @@
 import { EDGE_MARGIN, GRID, findFreeSpot, fitChassisRaw, overLimits, snap, tryArrange } from './arrange';
-import { BASE_NAME, DEFAULT_LOOK, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, SIZE_LIMITS, defaultChassis, defaultSystem, uid } from './defaults';
+import { BASE_NAME, DEFAULT_LOOK, DROP_LIMITS, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, MAX_SECTIONS, MIN_SECTION, SIZE_LIMITS, defaultChassis, defaultSystem, faceAllowed, isHexColor, shortName, uid, wallSize } from './defaults';
 import { getModuleDef } from './registry';
-import { rectsOverlap, resolveBuild } from './resolve';
-import type { BaseKind, Build, Chassis, Engraving, Params, PlacedModule, SystemSpec } from './types';
+import { rectsOverlap, resolveBuild, resolveModule } from './resolve';
+import type { BaseKind, Build, Chassis, ChassisSection, Engraving, Params, PlacedModule, ResolvedModule, SystemSpec } from './types';
 
 const BASES: BaseKind[] = ['controller', 'player', 'mixer', 'turntable', 'addon'];
 const FONTS: Engraving['font'][] = ['sans', 'mono', 'serif', 'script', 'stencil'];
@@ -15,7 +15,9 @@ const PATTERNS: Chassis['skin']['pattern'][] = ['none', 'two-tone', 'stripe', 'c
 const CHEEKS: Chassis['sideCheeks'][] = ['none', 'wood', 'aluminum', 'color'];
 const MODES: SystemSpec['mode'][] = ['controller', 'standalone', 'hybrid'];
 const AUDIO: SystemSpec['audio'][] = ['none', '2-out', '4-out', '4-in-4-out'];
-const POWER: SystemSpec['power'][] = ['usb-bus', 'dc-adapter', 'internal-psu'];
+const POWER: SystemSpec['power'][] = ['usb-bus', 'dc-adapter', 'internal-psu', 'battery'];
+const END_CAP_CHOICES: NonNullable<Chassis['endCaps']>[] = ['none', 'rails', 'handles'];
+const FEET_CHOICES: NonNullable<Chassis['feet']>[] = ['round', 'wedge', 'tall'];
 const MASTER_OUT: SystemSpec['masterOut'] = ['xlr', 'rca', 'trs'];
 const HEADPHONES: SystemSpec['headphones'] = ['6.35', '3.5'];
 /** the range of the "Pattern scale" slider */
@@ -49,7 +51,7 @@ function sanitizeParams(input: unknown): Params {
   return out;
 }
 
-interface ModuleFlags { rotReset: boolean; assignDropped: boolean; noPosition: boolean; snapped: boolean }
+interface ModuleFlags { rotReset: boolean; assignDropped: boolean; noPosition: boolean; snapped: boolean; faceDropped: boolean }
 
 function sanitizeModule(input: unknown, flags: ModuleFlags): PlacedModule | null {
   if (!isObj(input) || typeof input.type !== 'string' || input.type === '') return null;
@@ -75,6 +77,9 @@ function sanitizeModule(input: unknown, flags: ModuleFlags): PlacedModule | null
     else flags.assignDropped = true;
   }
   if (typeof input.mirrored === 'boolean') m.mirrored = input.mirrored;
+  // the surface the part sits on: only the three faces; anything else is the faceplate
+  if (input.face === 'top' || input.face === 'front' || input.face === 'rear') m.face = input.face;
+  else if (input.face !== undefined && input.face !== null) flags.faceDropped = true;
   return m;
 }
 
@@ -148,15 +153,30 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
   }
   const corner = clampTo(chassis.corner, [0, 60]); if (corner !== chassis.corner) { changes.push(`Corner radius limited to ${corner} mm`); chassis.corner = corner; }
   const tilt = clampTo(chassis.tilt, [0, 30]); if (tilt !== chassis.tilt) { changes.push(`Tilt limited to ${tilt}°`); chassis.tilt = tilt; }
+  // round 7 body fields (core/BODY.md): kept only when present, so a build without them comes back without them
+  const rawChassis = isObj(input.chassis) ? input.chassis : {};
+  if (rawChassis.endCaps !== undefined && rawChassis.endCaps !== null) {
+    if (END_CAP_CHOICES.includes(rawChassis.endCaps as NonNullable<Chassis['endCaps']>)) chassis.endCaps = rawChassis.endCaps as Chassis['endCaps'];
+    else choicesFixed += 1;
+  }
+  if (rawChassis.feet !== undefined && rawChassis.feet !== null) {
+    if (FEET_CHOICES.includes(rawChassis.feet as NonNullable<Chassis['feet']>)) chassis.feet = rawChassis.feet as Chassis['feet'];
+    else choicesFixed += 1;
+  }
+  if (rawChassis.sections !== undefined && rawChassis.sections !== null) {
+    const cleaned = cleanSections(rawChassis.sections, chassis);
+    chassis.sections = cleaned.sections;
+    changes.push(...cleaned.notes);
+  }
 
   const seen = new Set<string>();
   const modules: PlacedModule[] = [];
   let dropped = 0; let overflow = 0; let decksFixed = 0; let channelsFixed = 0; let paramsFixed = 0; let movedBack = 0;
-  let rotReset = 0; let assignRead = 0; let snapped = 0;
+  let rotReset = 0; let assignRead = 0; let snapped = 0; let faceFixed = 0; let wallFixed = 0;
   const unplaced = new Set<string>();
   for (const raw of input.modules) {
     if (modules.length >= MAX_MODULES) { overflow += 1; continue; }
-    const flags: ModuleFlags = { rotReset: false, assignDropped: false, noPosition: false, snapped: false };
+    const flags: ModuleFlags = { rotReset: false, assignDropped: false, noPosition: false, snapped: false, faceDropped: false };
     const m = sanitizeModule(raw, flags);
     if (!m) { dropped += 1; continue; }
     if (seen.has(m.id)) m.id = uid('m');
@@ -193,12 +213,26 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
         }
       }
     }
+    // a face the part type does not allow: back onto the faceplate, in free space
+    if (flags.faceDropped) faceFixed += 1;
+    if (m.face !== undefined && m.face !== 'top' && def && !faceAllowed(def, m.face)) { delete m.face; faceFixed += 1; unplaced.add(m.id); }
+    const onWall = m.face === 'front' || m.face === 'rear';
+    if (onWall && m.rot !== 0) { m.rot = 0; if (!flags.rotReset) rotReset += 1; }
     const x = clampTo(m.x, [-FAR, chassis.width + FAR]); const y = clampTo(m.y, [-FAR, chassis.depth + FAR]);
-    if (x !== m.x || y !== m.y) { m.x = x; m.y = y; movedBack += 1; }
+    if (!onWall && (x !== m.x || y !== m.y)) { m.x = x; m.y = y; movedBack += 1; }
     // positions keep half-millimetre precision: hand-laid real-gear layouts sit finer than the 2 mm drag grid,
     // and snapping them made neighbours overlap. Dragging in the app still snaps to the grid.
     const gx = Math.round(m.x * 2) / 2; const gy = Math.round(m.y * 2) / 2;
     if (gx !== m.x || gy !== m.y) { m.x = gx; m.y = gy; snapped += 1; }
+    if (onWall && def && !unplaced.has(m.id)) {
+      // a front or rear part stays inside its wall (x from the body's left edge, y down from the wall's top edge)
+      const wall = wallSize(chassis, m.face!);
+      const size = resolveModule(m, def, { base, chassis } as Build).bounds;
+      const half = (v: number): number => Math.round(v * 2) / 2;
+      const wx = half(Math.max(wall.x0, Math.min(m.x, wall.x0 + wall.width - size.w)));
+      const wy = half(Math.max(wall.y0, Math.min(m.y, wall.y0 + wall.height - size.h)));
+      if (wx !== m.x || wy !== m.y) { m.x = wx; m.y = wy; wallFixed += 1; }
+    }
     modules.push(m);
   }
   const s = (n: number, one: string, many: string): string => (n === 1 ? one : many.replace('#', String(n)));
@@ -210,6 +244,8 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
   if (rotReset) changes.push(s(rotReset, '1 part had a rotation that is not a quarter turn and was set straight', '# parts had a rotation that is not a quarter turn and were set straight'));
   if (assignRead) changes.push(s(assignRead, '1 part had a deck or channel that was not a number and it was corrected', '# parts had a deck or channel that was not a number and they were corrected'));
   if (snapped) changes.push(s(snapped, '1 part position was rounded to half a millimetre', '# part positions were rounded to half a millimetre'));
+  if (faceFixed) changes.push(s(faceFixed, '1 part was on a side of the body it cannot sit on and was put on the faceplate', '# parts were on a side of the body they cannot sit on and were put on the faceplate'));
+  if (wallFixed) changes.push(s(wallFixed, '1 part on the front or rear wall was moved back inside the wall', '# parts on the front or rear wall were moved back inside the wall'));
   if (movedBack) changes.push(s(movedBack, '1 part was far outside the faceplate and was moved back', '# parts were far outside the faceplate and were moved back'));
 
   const MAX_ENGRAVINGS = 24;
@@ -259,7 +295,7 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
   let build: Build = {
     schema: 1,
     id: typeof input.id === 'string' && input.id ? input.id : uid('build'),
-    name: str(input.name, BASE_NAME[base] ?? 'My build').slice(0, 80),
+    name: shortName(str(input.name, BASE_NAME[base] ?? 'My build')),
     base,
     chassis,
     look,
@@ -267,6 +303,7 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
     modules,
     engravings,
   };
+  if (build.name !== input.name && typeof input.name === 'string' && input.name.length > NAME_LIMIT) changes.push(`The name was shortened to fit ${NAME_LIMIT} characters`);
   if (typeof input.templateId === 'string') build.templateId = input.templateId;
   const inspiredBy = sanitizeInspiredBy(input.inspiredBy);
   if (inspiredBy) build.inspiredBy = inspiredBy;
@@ -284,18 +321,62 @@ function sanitizeInspiredBy(v: unknown): Build['inspiredBy'] | undefined {
   return { id: v.id, brand: v.brand, model: v.model, approximate: v.approximate };
 }
 
+/** the resolved faceplate parts (front and rear parts live on their own wall and are kept there by the clamp above) */
+const tops = (build: Build): ResolvedModule[] => resolveBuild(build).modules.filter((m) => m.face === 'top');
+
+/**
+ * Faceplate panels as the app keeps them: at most MAX_SECTIONS, each a finite rectangle clipped to the faceplate
+ * (a panel that ends under MIN_SECTION mm is left out), `drop` inside DROP_LIMITS, colour a css hex, finish one of
+ * the finishes, ids unique. 0.01 mm precision. `notes` says what was corrected (empty = kept as given).
+ */
+export function cleanSections(input: unknown, chassis: { width: number; depth: number }): { sections: ChassisSection[]; notes: string[] } {
+  const notes: string[] = [];
+  if (!Array.isArray(input)) return { sections: [], notes: ['The faceplate panels could not be read and were left out'] };
+  const out: ChassisSection[] = [];
+  let dropped = 0; let fixed = 0;
+  const seen = new Set<string>();
+  const fin = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+  const c2 = (v: number): number => Math.round(v * 100) / 100;
+  for (const raw of input) {
+    if (out.length >= MAX_SECTIONS) break;
+    if (!isObj(raw) || !fin(raw.x) || !fin(raw.y) || !fin(raw.w) || !fin(raw.h)) { dropped += 1; continue; }
+    const x0 = c2(clampTo(raw.x, [0, chassis.width])); const y0 = c2(clampTo(raw.y, [0, chassis.depth]));
+    const x1 = c2(clampTo(raw.x + raw.w, [0, chassis.width])); const y1 = c2(clampTo(raw.y + raw.h, [0, chassis.depth]));
+    const w = c2(x1 - x0); const h = c2(y1 - y0);
+    if (w < MIN_SECTION || h < MIN_SECTION) { dropped += 1; continue; }
+    let changed = x0 !== raw.x || y0 !== raw.y || w !== raw.w || h !== raw.h;
+    let id = typeof raw.id === 'string' && raw.id !== '' && raw.id.length <= 40 ? raw.id : '';
+    if (id === '' || seen.has(id)) { id = uid('s'); changed = true; }
+    seen.add(id);
+    const sec: ChassisSection = { id, x: x0, y: y0, w, h };
+    if (raw.drop !== undefined && raw.drop !== null) {
+      if (fin(raw.drop)) { sec.drop = c2(clampTo(raw.drop, DROP_LIMITS)); if (sec.drop !== raw.drop) changed = true; } else changed = true;
+    }
+    if (raw.color !== undefined && raw.color !== null) { if (isHexColor(raw.color)) sec.color = raw.color; else changed = true; }
+    if (raw.finish !== undefined && raw.finish !== null) { if (FINISHES.includes(raw.finish as Chassis['finish'])) sec.finish = raw.finish as Chassis['finish']; else changed = true; }
+    if (changed) fixed += 1;
+    out.push(sec);
+  }
+  if (input.length - dropped > MAX_SECTIONS) notes.push(`Only the first ${MAX_SECTIONS} faceplate panels were kept`);
+  if (dropped) notes.push(dropped === 1 ? '1 faceplate panel was unreadable or off the faceplate and was left out' : `${dropped} faceplate panels were unreadable or off the faceplate and were left out`);
+  if (fixed) notes.push(fixed === 1 ? '1 faceplate panel was corrected (kept on the faceplate, depth within 20 mm, a readable colour)' : `${fixed} faceplate panels were corrected (kept on the faceplate, depth within 20 mm, a readable colour)`);
+  return { sections: out, notes };
+}
+
+/** the longest build name that is kept */
+export const NAME_LIMIT = 80;
+
 /** true when two parts overlap or a part hangs off the body */
 function untidy(build: Build): boolean {
   if (partsOffBody(build) > 0) return true;
-  const rects = resolveBuild(build).modules.map((m) => m.bounds);
+  const rects = tops(build).map((m) => m.bounds);
   for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) if (rectsOverlap(rects[i], rects[j])) return true;
   return false;
 }
 
 /** every part in rows across the largest body, in the saved order; null when they do not all fit */
 function packRows(build: Build): Build | null {
-  const r = resolveBuild(build);
-  const size = new Map(r.modules.map((m) => [m.placed.id, m.bounds]));
+  const size = new Map(tops(build).map((m) => [m.placed.id, m.bounds]));
   const maxW = SIZE_LIMITS.width[1] - EDGE_MARGIN; const maxD = SIZE_LIMITS.depth[1] - EDGE_MARGIN;
   let x = EDGE_MARGIN; let y = EDGE_MARGIN; let rowH = 0;
   const modules: PlacedModule[] = [];
@@ -362,7 +443,7 @@ function replaceUnplaced(build: Build, unplaced: Set<string>, changes: string[])
 
 function partsOffBody(build: Build): number {
   const { width, depth } = build.chassis;
-  return resolveBuild(build).modules.filter((m) => m.bounds.x < -0.01 || m.bounds.y < -0.01 || m.bounds.x + m.bounds.w > width + 0.01 || m.bounds.y + m.bounds.h > depth + 0.01).length;
+  return tops(build).filter((m) => m.bounds.x < -0.01 || m.bounds.y < -0.01 || m.bounds.x + m.bounds.w > width + 0.01 || m.bounds.y + m.bounds.h > depth + 0.01).length;
 }
 
 /**
@@ -373,14 +454,14 @@ function partsOffBody(build: Build): number {
 function keepOnBody(build: Build, limited: boolean, changes: string[]): Build {
   if (!limited || partsOffBody(build) === 0) return build;
   const size = `${build.chassis.width} × ${build.chassis.depth} mm`;
-  const r = resolveBuild(build);
+  const r = { modules: tops(build) };
   const minX = Math.min(...r.modules.map((m) => m.bounds.x)); const maxX = Math.max(...r.modules.map((m) => m.bounds.x + m.bounds.w));
   const minY = Math.min(...r.modules.map((m) => m.bounds.y)); const maxY = Math.max(...r.modules.map((m) => m.bounds.y + m.bounds.h));
   if (maxX - minX <= build.chassis.width - 2 * EDGE_MARGIN + 0.01 && maxY - minY <= build.chassis.depth - 2 * EDGE_MARGIN + 0.01) {
     // it fits: slide the whole layout back, keeping its shape
     const dx = Math.round((Math.min(Math.max(minX, EDGE_MARGIN), build.chassis.width - EDGE_MARGIN - (maxX - minX)) - minX) / GRID) * GRID;
     const dy = Math.round((Math.min(Math.max(minY, EDGE_MARGIN), build.chassis.depth - EDGE_MARGIN - (maxY - minY)) - minY) / GRID) * GRID;
-    const moved = { ...build, modules: build.modules.map((m) => ({ ...m, x: m.x + dx, y: m.y + dy })), engravings: build.engravings.map((e) => ({ ...e, x: e.x + dx, y: e.y + dy })) };
+    const moved = { ...build, modules: build.modules.map((m) => (m.face === 'front' || m.face === 'rear' ? m : { ...m, x: m.x + dx, y: m.y + dy })), engravings: build.engravings.map((e) => ({ ...e, x: e.x + dx, y: e.y + dy })) };
     if (partsOffBody(moved) === 0) { changes.push(`The parts were moved back onto the ${size} body`); return moved; }
   }
   const arranged = tryArrange(build);

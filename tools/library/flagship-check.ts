@@ -1,5 +1,5 @@
 /**
- * Runs inside vitest (see app/src/core/library/flagship.gen.test.ts), started by check-flagship.mjs or topview.mjs.
+ * Runs inside vitest (tools/library/flagship.gen.test.ts through tools/library/vitest.gen.config.mjs), started by check-flagship.mjs or topview.mjs.
  * LIB_FLAGSHIP_ID = library id; LIB_FLAGSHIP_MODE = 'check' (a hand-laid flagship file) or 'topview' (the converted unit).
  * Writes <out>/<id>.svg and <out>/<id>.txt (the report the .mjs prints).
  */

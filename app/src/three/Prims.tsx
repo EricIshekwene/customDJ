@@ -13,8 +13,8 @@ import type {
 import {
   BOX, CYL, D2R, FLAT, SPHERE, basic, cached, cachedBig, colorFar, dimEnv, disc, envMats, lathe, live, lookMat, luminance, pressed, ringFlat, rrBox, rrFlat as rrFlatGeo, stageHandles, std, touchShadows, useHalo, useLed, wake,
 } from './shared';
-import { CrossRidges, FaderSlot, RecordPlatter, Tonearm, XYPad, faderCap, inkWhite } from './Parts';
-import { brushedTex, glyphTex, grainTex, jogCenterTex, jogEngraveTex, jogTopTex, knurlTex, screenTex, vinylLabelTex } from './textures';
+import { CrossRidges, FaderSlot, RecordPlatter, Tonearm, XYPad, faderCap, inkWhite, polarRing } from './Parts';
+import { brushedTex, glyphTex, grainTex, jogCenterTex, jogEngraveTex, jogTopTex, knurlTex, needleMeterTex, recordGrooveTex, rimTex, screenTex, textScreenTex, vinylLabelTex } from './textures';
 
 const ONE = new THREE.Vector3(1, 1, 1);
 const WHITE = new THREE.Color('#ffffff');
@@ -76,6 +76,8 @@ const glyphMat = (icon: string | undefined, text: string | undefined, w: number,
   });
 
 const TINT = new THREE.Color();
+/** a css hex colour or undefined (data from newer or hand-written builds may carry anything) */
+const hex = (v: unknown): string | undefined => (typeof v === 'string' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v) ? v : undefined);
 /** a translucent cap takes the colour of its LED while lit: body colour follows the (ticker-driven) emissive level, so lit and unlit differ clearly on dark and on white caps */
 function useLitTint(mat: THREE.MeshStandardMaterial, base: string, color: string, gain: number, on = true, amount = 0.88): void {
   const st = useRef({ lit: new THREE.Color(), goal: new THREE.Color(), base: new THREE.Color(base) }).current;
@@ -94,22 +96,26 @@ const darkGloss = (): THREE.Material => cached('mat:darkgloss', () => dimEnv(new
 /* ------------------------------ button ------------------------------ */
 
 function Button({ p, look, k }: { p: ButtonPrim; look: Look; k: string }) {
-  const color = p.color ?? look.accent;
-  const hasLed = p.led !== 'none';
-  const lit = hasLed && !!p.lit;
+  // round 7: a backlit key glows evenly in its light colour; a large one (START/STOP) keeps a dark cap inside a lit frame
+  const backlit = p.style === 'backlit';
+  const large = p.size === 'large';
+  const color = hex(backlit || large ? p.glow : undefined) ?? hex(p.color) ?? look.accent;
+  const hasLed = p.led !== 'none' || backlit;
+  const lit = hasLed && (backlit ? p.lit !== false : !!p.lit);
+  const face = backlit && !large; // the whole cap face is the light
   const rubbery = p.style === 'rubber' || p.style === 'tact';
   // lit caps read as coloured plastic lit from inside, not as a light source: modest emissive, the legend and the light pipe around the cap carry the glow
   // real caps stay dark: the lit legend, the light pipe around the cap (and the ring of a big transport button) carry the colour
-  const gain = p.style === 'arcade' ? 1.1 : p.style === 'hard' ? 0.1 : 0.085;
-  const capLed = useLed(color, lit, { key: k, base: look.buttonColor, gain, dim: p.style === 'arcade' ? 0.12 : 0.03, roughness: rubbery ? 0.74 : 0.2, coat: rubbery ? 0 : 1, bump: p.shape === 'round' ? undefined : grainTex(0.16), bumpScale: 0.2 });
+  const gain = p.style === 'arcade' ? 1.1 : face ? 0.62 : large ? 0.005 : p.style === 'hard' ? 0.1 : 0.085;
+  const capLed = useLed(color, lit, { key: k, base: look.buttonColor, gain, dim: p.style === 'arcade' ? 0.12 : 0.03, roughness: rubbery ? 0.74 : large ? 0.55 : 0.2, coat: rubbery || large ? 0 : 1, bump: p.shape === 'round' ? undefined : grainTex(0.16), bumpScale: 0.2 });
   // the well around the cap is a light pipe: light bleeds out around the edge onto the plate when lit
-  const wellLed = useLed(color, lit, { key: k, gain: 1.7, dim: 0.02 });
-  useLitTint(capLed, look.buttonColor, color, gain, hasLed && p.style !== 'arcade', 0.07);
+  const wellLed = useLed(color, lit, { key: k, gain: large ? 2.3 : 1.7, dim: large ? 0.12 : 0.02 });
+  useLitTint(capLed, face ? '#1a1a1d' : look.buttonColor, color, gain, hasLed && p.style !== 'arcade', face ? 0.9 : large ? 0 : 0.07);
   const sink = usePressSink(k);
   const lightCap = luminance(look.buttonColor) > 0.5;
   // a lit legend takes the LED colour, lifted towards white so it reads on a dark cap
   const litInk = `#${TINT.set(color).lerp(WHITE, 0.45).getHexString()}`;
-  const H = p.style === 'rubber' ? 2.8 : p.style === 'hard' ? 3.4 : p.style === 'tact' ? 1.7 : 6;
+  const H = p.style === 'rubber' ? 2.8 : p.style === 'hard' ? 3.4 : p.style === 'tact' ? 1.7 : backlit ? (large ? 3.6 : 2.9) : 6;
   const R = Math.min(p.w, p.h) / 2;
   const plain = rubbery
     ? soft('button', p.shape !== 'round')
@@ -137,7 +143,10 @@ function Button({ p, look, k }: { p: ButtonPrim; look: Look; k: string }) {
   const capGeo = p.shape === 'round'
     ? lathe(`btn3:${Rc}:${H}:${e}:${dish}`, [[Rc + 0.3, 0], [Rc + 0.3, 0.38], [Rc, 0.5], [Rc, H - e], [Rc - e * 0.13, H - e * 0.5], [Rc - e * 0.5, H - e * 0.13], [Rc - e, H], [Rc * 0.5, H - dish * 0.7], [0, H - dish]], 48)
     : rrBox(p.w - inset * 2, p.h - inset * 2, H, Math.max(0.3, cr - inset), e, 4, 8);
-  const wellGeo = p.shape === 'round' ? disc(R + (R > 12 ? Math.max(1.9, R * 0.15) : 0.95), 48) : rrFlatGeo(p.w + 1.7, p.h + 1.7, cr + 0.85);
+  const frame = large ? 2.3 : 0.85;
+  const wellGeo = p.shape === 'round' ? disc(R + (large ? frame : R > 12 ? Math.max(1.9, R * 0.15) : 0.95), 48) : rrFlatGeo(p.w + frame * 2, p.h + frame * 2, cr + frame);
+  // a lit face prints its legend dark; a dark cap prints it in the light colour
+  const faceInk = luminance(color) > 0.18 ? '#101014' : '#f2f2f6';
   return (
     <group scale={[sx, 1, oval[2]]}>
       <mesh geometry={wellGeo} material={hasLed ? wellLed : darkPlastic()} position-y={0.09} userData={NS} />
@@ -145,10 +154,10 @@ function Button({ p, look, k }: { p: ButtonPrim; look: Look; k: string }) {
         {p.shape !== 'round' && <mesh geometry={rrBox(p.w - inset * 2 + 0.6, p.h - inset * 2 + 0.6, 0.42, Math.max(0.3, cr - inset) + 0.3, 0.1, 1, 8)} material={capMat} />}
         <mesh geometry={capGeo} material={capMat} />
         {showGlyph && (
-          <mesh geometry={FLAT} material={lightCap && !hasLed ? glyphMat(p.icon, p.legend, p.w, p.h, '#26262a', 0) : lightCap ? glyphMat(p.icon, p.legend, p.w, p.h, '#1d1d21', 0) : glyphMat(p.icon, p.legend, p.w, p.h, lit ? litInk : '#e6e6ea', lit ? 1 : 0.3)} position-y={H + 0.05} scale={[p.w, 1, p.h]} userData={NS} />
+          <mesh geometry={FLAT} material={face && lit ? glyphMat(p.icon, p.legend, p.w, p.h, faceInk, 0) : lightCap && !hasLed ? glyphMat(p.icon, p.legend, p.w, p.h, '#26262a', 0) : lightCap && !backlit ? glyphMat(p.icon, p.legend, p.w, p.h, '#1d1d21', 0) : glyphMat(p.icon, p.legend, p.w, p.h, lit ? litInk : '#e6e6ea', lit ? 1 : 0.3)} position-y={H + 0.05} scale={[p.w, 1, p.h]} userData={NS} />
         )}
       </group>
-      {hasLed && <Halo w={p.w * 2.3} d={p.h * 2.3} color={color} k={lit ? 1.1 : 0.06} pk={k} on={1.1} off={0.06} />}
+      {hasLed && <Halo w={p.w * (face ? 1.9 : 2.3)} d={p.h * (face ? 1.9 : 2.3)} color={color} k={lit ? (face ? 0.8 : 1.1) : 0.06} pk={k} on={face ? 0.8 : 1.1} off={0.06} />}
     </group>
   );
 }
@@ -156,29 +165,55 @@ function Button({ p, look, k }: { p: ButtonPrim; look: Look; k: string }) {
 /* ------------------------------ pad ------------------------------ */
 
 function Pad({ p, look, k }: { p: PadPrim; look: Look; k: string }) {
-  const color = p.color ?? look.accent;
+  const raw = hex(p.color) ?? look.accent;
+  // light through milky rubber keeps its hue: a pastel data colour is pushed back toward the saturated LED behind it
+  const color = p.material === 'translucent' ? vivid(raw) : raw;
   const on = p.led !== 'none';
-  const rim = useLed(color, on, { key: k, gain: 1.4, dim: 0 });
+  // round 7: a translucent pad is lit through its whole face (saturated colour through milky rubber) and sits in a dark gap; an opaque pad keeps its lit edge
+  const through = p.material === 'translucent';
+  const rim = useLed(color, on && !through, { key: k, gain: 1.4, dim: 0 });
   const sink = usePressSink(k);
-  const body = useLed(color, on && p.material === 'translucent', { key: p.material === 'translucent' ? k : undefined, base: look.padColor, gain: 0.5, dim: 0, roughness: 0.6, bump: grainTex(0.16), bumpScale: 0.2 });
-  useLitTint(body, look.padColor, color, 0.5, p.material === 'translucent');
+  const body = useLed(color, on && through, { key: through ? k : undefined, base: look.padColor, gain: 0.34, dim: 0, roughness: 0.52, bump: grainTex(0.16), bumpScale: 0.2 });
+  useLitTint(body, look.padColor, color, 0.34, through, 0.96);
   const s = p.size;
+  const pw = typeof p.w === 'number' && p.w > 2 ? p.w : s, ph = typeof p.h === 'number' && p.h > 2 ? p.h : s;
   const mat = p.material === 'translucent' ? body
     : p.material === 'hard' ? lookMat('pad', 'hard', { roughness: 0.14, clearcoat: 1 })
     : soft('pad', true);
   return (
     <>
-      {on ? <mesh geometry={rrBox(s + 1.1, s + 1.1, 1.1, 2.9, 0.3, 2)} material={rim} />
-        : <mesh geometry={rrBox(s + 1, s + 1, 0.4, 2.9, 0.12, 1)} material={darkPlastic()} userData={NS} />}
+      {on && !through ? <mesh geometry={rrBox(pw + 1.1, ph + 1.1, 1.1, 2.9, 0.3, 2)} material={rim} />
+        : <mesh geometry={rrBox(pw + 1.4, ph + 1.4, 0.4, 2.9, 0.12, 1)} material={padGap()} userData={NS} />}
       <group ref={sink}>
-        <mesh geometry={rrBox(s - 0.6, s - 0.6, p.material === 'hard' ? 3.2 : 4.2, 2.4, p.material === 'hard' ? 0.5 : 1.3, 4)} material={mat} />
+        <mesh geometry={rrBox(pw - 0.6, ph - 0.6, p.material === 'hard' ? 3.2 : through ? 3.6 : 4.2, 2.4, p.material === 'hard' ? 0.5 : through ? 0.9 : 1.3, 4)} material={mat} />
       </group>
-      {on && <Halo w={s * 1.9} d={s * 1.9} color={color} k={p.material === 'translucent' ? 0.9 : 0.5} pk={k} on={p.material === 'translucent' ? 0.9 : 0.5} off={0.03} />}
+      {on && <Halo w={pw * (through ? 1.6 : 1.9)} d={ph * (through ? 1.6 : 1.9)} color={color} k={through ? 0.7 : 0.5} pk={k} on={through ? 0.7 : 0.5} off={0.03} />}
     </>
   );
 }
 
+const HSL = { h: 0, s: 0, l: 0 };
+function vivid(c: string): string {
+  TINT.set(c).getHSL(HSL);
+  if (HSL.s < 0.08) return c; // white or grey light stays as it is
+  return `#${TINT.setHSL(HSL.h, Math.min(1, HSL.s * 1.5 + 0.1), Math.min(HSL.l, 0.5)).getHexString()}`;
+}
+const padGap = (): THREE.Material => std('padgap', { color: '#030304', roughness: 0.9 });
+
 /* ------------------------------ knob / encoder ------------------------------ */
+
+/** round 7: a lit collar around the base of an encoder cap (a translucent ring standing 2 mm proud), with a soft bloom on the plate */
+function LitCollar({ r, color }: { r: number; color: string }) {
+  const mat = useLed(color, true, { gain: 1.05, dim: 0.1, base: '#16161a', roughness: 0.62 });
+  mat.userData.envK = 0.2;
+  useLitTint(mat, '#16161a', color, 1.05, true, 0.95);
+  return (
+    <>
+      <mesh geometry={lathe(`collar:${Math.round(r * 10)}`, [[r - 0.2, 0], [r + 3.7, 0], [r + 3.7, 1.3], [r + 3.1, 2], [r - 0.2, 2]], 48)} material={mat} userData={NS} />
+      <Halo w={(r + 3.6) * 3.2} d={(r + 3.6) * 3.2} color={color} k={0.4} />
+    </>
+  );
+}
 
 function LedRing({ r, color, lit = true }: { r: number; color: string; lit?: boolean }) {
   const mat = useLed(color, lit, { gain: 1.6, dim: 0.08 });
@@ -222,7 +257,8 @@ function Knob({ p, look, k: pk }: { p: KnobPrim; look: Look; k: string }) {
     }
   }
   const accent = p.color ?? look.accent;
-  const lineMat = darkLine ? darkPlastic() : white();
+  const ptr = hex(p.pointer);
+  const lineMat = ptr ? std(`kptr:${ptr}`, { color: ptr, roughness: 0.5, emissive: ptr, emissiveIntensity: 0.18 }) : darkLine ? darkPlastic() : white();
   // a role colour (filter, FX, trim ...) shows as a coloured cap insert
   const insert = p.color && p.cap !== 'chroma' && p.cap !== 'pointer';
   const topR = p.cap === 'slim' ? R * 0.6 : p.cap === 'fat' ? R * 0.74 : p.cap === 'aluminum' ? R - 1 : R * 0.76;
@@ -235,7 +271,7 @@ function Knob({ p, look, k: pk }: { p: KnobPrim; look: Look; k: string }) {
         {p.cap === 'chroma' && <mesh geometry={ringFlat(R * 0.42, R * 0.66, 40)} material={std(`chroma:${accent}`, { color: accent, roughness: 0.3, emissive: accent, emissiveIntensity: 0.25 })} position-y={H - 0.2} userData={NS} />}
         {insert && <mesh geometry={disc(topR * 0.86, 40)} material={std(`knobcap:${p.color}`, { color: p.color, roughness: 0.42 })} position-y={H + 0.015} userData={NS} />}
         <mesh geometry={BOX} material={lineMat} position={[0, H + 0.03, p.cap === 'chroma' ? -R * 0.72 : -R * 0.78 + lineLen / 2]} scale={[lineW, 0.24, lineLen]} />
-        {sideLine && <mesh geometry={BOX} material={white()} position={[0, H * 0.58, -R * (p.cap === 'slim' ? 0.7 : 0.9)]} rotation-x={p.cap === 'slim' ? -0.08 : -0.19} scale={[lineW, H * 0.7, 0.3]} />}
+        {sideLine && <mesh geometry={BOX} material={ptr ? lineMat : white()} position={[0, H * 0.58, -R * (p.cap === 'slim' ? 0.7 : 0.9)]} rotation-x={p.cap === 'slim' ? -0.08 : -0.19} scale={[lineW, H * 0.7, 0.3]} />}
       </group>
     </>
   );
@@ -247,11 +283,12 @@ function Encoder({ p, look }: { p: EncoderPrim; look: Look }) {
   const geo = p.cap === 'soft-touch'
     ? lathe(`enc:s2:${R}:${H}`, [[R, 0], [R, H - 1.2], [R - 0.4, H - 0.4], [R - 1.2, H], [R * 0.5, H - 0.45], [0, H - 0.6]], 40)
     : lathe(`enc:k2:${R}:${H}:${p.stepped}`, [[R, 0], [R, H - 1], [R - 1, H], [R * 0.5, H - 0.4], [0, H - 0.55]], n * 4, { n, depth: p.stepped ? 0.5 : 0.26, y0: 0.6, y1: H - 1 });
+  const ringCol = p.ring === 'white' ? '#eef2ff' : p.ring === 'blue' ? '#1c6bff' : p.ring === 'rgb' ? hex(p.ringColor) ?? look.accent : null;
   const mat = p.cap === 'soft-touch' ? soft('cap') : p.cap === 'aluminum' ? alu() : std('knurl', { color: '#2b2c30', metalness: 0.9, roughness: 0.5, roughnessMap: brushedTex(), bumpMap: brushedTex(), bumpScale: 0.2 });
   return (
     <>
-      {p.ledRing && <LedRing r={R + (p.push ? 3 : 1.6)} color={look.accent} />}
-      {p.push && <mesh geometry={lathe(`encpush2:${R}`, [[R + 2.4, 0], [R + 2.4, 0.9], [R + 1.9, 1.5], [R + 0.5, 1.5], [R + 0.3, 1.1], [0, 1.1]], 40)} material={chrome()} />}
+      {ringCol ? <LitCollar r={R + (p.push ? 1 : 0)} color={ringCol} /> : p.ledRing && <LedRing r={R + (p.push ? 3 : 1.6)} color={look.accent} />}
+      {p.push && !ringCol && <mesh geometry={lathe(`encpush2:${R}`, [[R + 2.4, 0], [R + 2.4, 0.9], [R + 1.9, 1.5], [R + 0.5, 1.5], [R + 0.3, 1.1], [0, 1.1]], 40)} material={chrome()} />}
       <mesh geometry={geo} material={mat} position-y={p.push ? 1.2 : 0} />
       <mesh geometry={disc(Math.max(0.7, R * 0.14), 16)} material={p.cap === 'soft-touch' ? white() : darkPlastic()} position={[0, H + (p.push ? 1.2 : 0) - 0.12, -R * 0.62]} userData={NS} />
     </>
@@ -315,6 +352,31 @@ function Instances({ k, make }: { k: string; make: () => THREE.InstancedMesh }) 
   return <primitive object={obj} />;
 }
 
+/** a cone / cylinder band between two heights whose texture repeats n times round (strobe dots, ribs) */
+function rimBandGeo(r0: number, r1: number, y0: number, y1: number, n: number, v: number): THREE.BufferGeometry {
+  return cached(`rimband:${Math.round(r0 * 10)}:${Math.round(r1 * 10)}:${Math.round(y0 * 10)}:${Math.round(y1 * 10)}:${n}:${v}`, () => {
+    const g = new THREE.LatheGeometry([new THREE.Vector2(r0, y0), new THREE.Vector2(r1, y1)], 96);
+    const uv = g.attributes.uv as THREE.BufferAttribute;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * n, uv.getY(i) * v);
+    return g;
+  });
+}
+const rimMat = (kind: 'strobe' | 'ribbed'): THREE.Material => cached(`mat:rim:${kind}`, () => { const t = rimTex(kind); return new THREE.MeshStandardMaterial({ map: t.map, bumpMap: t.bump, bumpScale: 0.7, metalness: 1, roughness: 0.3 }); });
+const feltMat = (color: string): THREE.Material => cached(`mat:felt:${color}`, () => new THREE.MeshPhysicalMaterial({ color, roughness: 1, sheen: 0.22, sheenRoughness: 0.8, sheenColor: new THREE.Color('#6a6a74'), bumpMap: grainTex(40, 14), bumpScale: 0.5 }));
+/** record surface: fine grooves on polar UVs, an anisotropic sheen that fans across them, never pure black */
+const grooveMat = (color: string): THREE.Material => cached(`mat:groove3:${color}`, () => {
+  const g = recordGrooveTex();
+  const base = TINT.set(color);
+  const l = 0.2126 * base.r + 0.7152 * base.g + 0.0722 * base.b;
+  const grey = Math.max(base.r, base.g, base.b) - Math.min(base.r, base.g, base.b) < 0.012;
+  // the groove canvas is dark grey: a near-black record gets a fixed tone that still shows the sheen, a coloured one is lifted so its hue survives
+  const c = grey && l < 0.03 ? new THREE.Color('#101012') : grey ? base.clone().lerp(WHITE, 0.3) : base.clone().multiplyScalar(Math.min(6, 0.2 / Math.max(l, 0.01))).lerp(WHITE, 0.05);
+  // the overhead softbox would turn a flat record grey in the top view: it reflects half of the studio
+  return dimEnv(new THREE.MeshPhysicalMaterial({ color: c, map: g.map, bumpMap: g.bump, bumpScale: 0.2, roughness: 0.3, metalness: 0, anisotropy: 0.7, specularIntensity: 0.6 }), 0.5);
+});
+const roundBezel = (): THREE.Material => cached('mat:roundbezel', () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#09090b', roughness: 0.2, clearcoat: 0.8, clearcoatRoughness: 0.1 }), 0.4));
+const roundScreenMat = (accent: string): THREE.Material => cachedBig(`jogcm:screen-round:${accent}`, () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#000', emissive: '#fff', emissiveMap: jogCenterTex('screen-round', accent), emissiveIntensity: 1.3, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05 }), 0.22));
+
 function Jog({ p, look, deck }: { p: JogPrim; look: Look; deck: number }) {
   const spin = useRef<THREE.Group>(null!);
   useFrame((_, d) => {
@@ -325,26 +387,38 @@ function Jog({ p, look, deck }: { p: JogPrim; look: Look; deck: number }) {
   });
   const R = p.diameter / 2;
   const H = p.motorized ? Math.max(p.height, 22) : p.height;
-  const taper = p.motorized ? R * 0.02 : Math.min(7, R * 0.075);
+  // round 7: the silver band round the edge. A motorized platter has always carried strobe dots; they are now a texture on the wall and on a real chamfer (visible from above), not hundreds of little spheres
+  const rimKind = p.rim ?? (p.motorized ? 'strobe' : undefined);
+  const band = rimKind === 'strobe' || rimKind === 'ribbed' ? rimKind : null;
+  const chW = band ? Math.min(6, Math.max(3, R * 0.065)) : 0, chH = band ? Math.min(5, H * 0.26) : 0;
+  const taper = band ? chW + 0.8 : p.motorized ? R * 0.02 : Math.min(7, R * 0.075);
   const Rt = R - taper;
+  const vinyl = p.top === 'vinyl';
+  const pc = hex(p.platterColor);
+  const screenRound = p.center === 'screen-round';
   const ringColor = p.ringColor ?? look.accent;
   const ringLed = useLed(ringColor, p.ring !== 'none', { gain: 1.8, dim: 0 });
   const wallColor = p.color ?? '#17171a';
-  const metalWall = p.side === 'knurled' || p.motorized;
+  const metalWall = p.side === 'knurled' || p.motorized || !!band;
   const circ = 2 * Math.PI * R;
-  const prof: Array<[number, number]> = [[R, 0], [R, H * 0.1], [Rt, H - 1.6], [Rt - 0.6, H - 0.6], [Rt - 1.8, H], [0, H]];
+  const prof: Array<[number, number]> = band
+    ? [[R, 0], [R, H - chH], [R - chW, H - 0.5], [R - chW - 0.5, H - 0.1], [Rt - 1, H], [0, H]]
+    : [[R, 0], [R, H * 0.1], [Rt, H - 1.6], [Rt - 0.6, H - 0.6], [Rt - 1.8, H], [0, H]];
   let wall: THREE.BufferGeometry;
-  if (p.side === 'ribbed') { const n = Math.round(circ / 3.6); wall = lathe(`jog:r:${R}:${H}:${taper}`, prof, n * 4, { n, depth: 0.9, y0: H * 0.1, y1: H - 1.6 }); }
+  if (band) wall = lathe(`jog:b:${R}:${H}:${chW}:${chH}`, prof, 96);
+  else if (p.side === 'ribbed') { const n = Math.round(circ / 3.6); wall = lathe(`jog:r:${R}:${H}:${taper}`, prof, n * 4, { n, depth: 0.9, y0: H * 0.1, y1: H - 1.6 }); }
   else if (p.side === 'finger-grooves') { const n = Math.max(8, Math.round(circ / 24)); wall = lathe(`jog:f:${R}:${H}:${taper}`, prof, n * 12, { n, depth: Math.min(3.4, R * 0.045), y0: 0.01, y1: H - 0.6, pow: 1.4 }); }
   else wall = lathe(`jog:s:${R}:${H}:${taper}`, prof, 96);
   // colours tint through material.color (eased), so scrubbing a colour never draws or uploads a texture
   const knurlU = Math.round(circ / 2.4), knurlV = Math.round(H / 0.8);
   const tintTop = p.top !== 'touch-metal' && p.top !== 'acrylic';
-  const topBase = tintTop ? p.color ?? (p.top === 'vinyl' ? '#0c0c0e' : '#1c1c1f') : '#ffffff';
+  // round 7: `platterColor` is honoured on every top (a touch-metal or acrylic top used to stay silver whatever the colour said)
+  const topBase = pc ?? (tintTop ? p.color ?? (vinyl ? '#0c0c0e' : '#1c1c1f') : '#ffffff');
   const tint = useRef({ wall: new THREE.Color(), top: new THREE.Color() }).current;
-  tint.wall.set(p.side === 'knurled' || metalWall ? p.color ?? '#b9bcc3' : wallColor);
+  tint.wall.set(band ? (hex(p.color) && luminance(p.color!) > 0.25 ? p.color! : '#c3c6cc') : p.side === 'knurled' || metalWall ? p.color ?? '#b9bcc3' : wallColor);
   tint.top.set(topBase);
-  if (tintTop) tint.top.lerp(WHITE, p.top === 'vinyl' ? 0.16 : p.top === 'textured' ? 0.07 : 0.3);
+  if (tintTop) tint.top.lerp(WHITE, vinyl ? 0.16 : p.top === 'textured' ? 0.07 : 0.3);
+  else if (pc) tint.top.lerp(WHITE, 0.2); // the metal / acrylic canvases are light grey: lift a dark colour a little so the machining still shows
   const wallMat = useMemo(() => {
     const m = p.side === 'knurled'
       ? new THREE.MeshStandardMaterial({ metalness: 1, roughness: 0.42, bumpMap: knurlTex(circ / 2.4, 5 * (H / 16) * 1.6), bumpScale: 1.6 })
@@ -355,10 +429,12 @@ function Jog({ p, look, deck }: { p: JogPrim; look: Look; deck: number }) {
   }, [p.side, metalWall, knurlU, knurlV]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => wallMat.dispose(), [wallMat]);
   const hasCenter = p.center !== 'none';
-  const tt = jogTopTex(p.top, p.diameter, hasCenter);
+  // a vinyl top is a record now (grooves on polar UVs, below): it needs no platter canvas
+  const tt = vinyl ? null : jogTopTex(p.top, p.diameter, hasCenter);
   const topMat = useMemo(() => {
     let m: THREE.MeshStandardMaterial;
-    if (p.top === 'touch-metal') { m = new THREE.MeshStandardMaterial({ map: tt.map, bumpMap: tt.bump, bumpScale: 0.12, metalness: 1, roughness: 0.42 }); m.userData.envK = 0.46; }
+    if (!tt) m = new THREE.MeshStandardMaterial({ roughness: 0.5 });
+    else if (p.top === 'touch-metal') { m = new THREE.MeshStandardMaterial({ map: tt.map, bumpMap: tt.bump, bumpScale: 0.12, metalness: 1, roughness: 0.42 }); m.userData.envK = 0.46; }
     else if (p.top === 'vinyl') m = new THREE.MeshPhysicalMaterial({ map: tt.map, bumpMap: tt.bump, bumpScale: 0.6, metalness: 0.2, roughness: 0.36, clearcoat: 0.35, clearcoatRoughness: 0.3, sheen: 0.4 });
     else if (p.top === 'acrylic') m = new THREE.MeshPhysicalMaterial({ map: tt.map, transparent: true, opacity: 0.46, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03 });
     else m = new THREE.MeshStandardMaterial({ map: tt.map, bumpMap: tt.bump, bumpScale: 1.6, roughness: 0.7 });
@@ -369,14 +445,23 @@ function Jog({ p, look, deck }: { p: JogPrim; look: Look; deck: number }) {
     if (topMat.userData.envK !== undefined) envMats.add(topMat);
     return () => { envMats.delete(topMat); topMat.dispose(); };
   }, [topMat]);
-  const darkTop = p.top === 'acrylic' ? false : p.top === 'touch-metal' ? false : luminance(topBase) < 0.4;
+  const darkTop = pc ? luminance(pc) < 0.4 : p.top === 'acrylic' ? false : p.top === 'touch-metal' ? false : luminance(topBase) < 0.4;
   const engTex = p.engraving ? jogEngraveTex(p.engraving, darkTop) : null;
   const engMat = useMemo(() => engTex && new THREE.MeshStandardMaterial({ map: engTex, transparent: true, roughness: 0.7, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), [engTex]);
   useEffect(() => () => engMat?.dispose(), [engMat]);
   const markW = Math.max(2, R * 0.045);
   const markMat = darkTop ? markMatLight() : std('jogmark:d', { color: '#141417', roughness: 0.45 });
   const dimpleKey = `dimple:${R}:${H}:${taper}:${p.motorized}`;
-  const dots = p.side === 'dimpled' || p.motorized;
+  const dots = rimKind === 'dimpled' || (!band && rimKind !== 'plain' && (p.side === 'dimpled' || p.motorized));
+  // record on the platter: optional felt slipmat showing round the edge, the grooved record, a plain centre (or the round screen)
+  const Rtop = Rt - 1.7;
+  const slip = vinyl ? hex(p.slipmat) : undefined;
+  const Rrec = slip ? Rtop - Math.max(2.6, R * 0.035) : Rtop;
+  const recY = H + 0.14 + (slip ? 1.0 : 0);
+  const Rs = Rt * 0.38;
+  const Rlab = screenRound ? Rs + Math.max(4, R * 0.07) : hasCenter ? Rt * 0.39 : Rtop * 0.34;
+  const recCol = pc ?? p.color ?? '#0b0b0d';
+  const topY = vinyl ? recY + (slip ? 1.25 : 0.02) : H + 0.14;
   const makeDots = (): THREE.InstancedMesh => {
     const mats: THREE.Matrix4[] = [];
     const rows = p.motorized ? 4 : Math.max(2, Math.round(H / 6.5));
@@ -409,11 +494,25 @@ function Jog({ p, look, deck }: { p: JogPrim; look: Look; deck: number }) {
           <mesh geometry={wall} material={wallMat} />
           {dots && <Instances k={dimpleKey} make={makeDots} />}
           {p.top === 'acrylic' && <mesh geometry={disc(Rt - 3, 64)} material={ringLed} position-y={H - 2.2} userData={NS} />}
-          <mesh geometry={disc(Rt - 1.7, 96)} material={topMat} position-y={H + 0.14} userData={NS} />
+          {band && (
+            <>
+              <mesh geometry={rimBandGeo(R + 0.04, R + 0.04, Math.min(H * 0.14, 2.4), H - chH - 0.35, Math.round(circ / (band === 'strobe' ? 5 : 2.4)), 1)} material={rimMat(band)} userData={NS} />
+              <mesh geometry={rimBandGeo(R + 0.03, R - chW + 0.03, H - chH, H - 0.47, Math.round(circ / (band === 'strobe' ? 5 : 2.4)), 0.5)} material={rimMat(band)} userData={NS} />
+            </>
+          )}
+          {!vinyl && <mesh geometry={disc(Rtop, 96)} material={topMat} position-y={H + 0.14} userData={NS} />}
+          {vinyl && (
+            <>
+              {slip && <mesh geometry={lathe(`slip:${Rtop}`, [[Rtop, 0], [Rtop, 0.55], [Rtop - 0.6, 1], [0, 1]], 96)} material={feltMat(slip)} position-y={H + 0.1} userData={NS} />}
+              {slip && <mesh geometry={lathe(`recedge2:${Rrec}`, [[Rrec - 0.5, 0], [Rrec, 0.4], [Rrec, 0.9], [Rrec - 0.5, 1.27]], 96)} material={std('vinyledge', { color: '#060607', roughness: 0.25 })} position-y={recY} userData={NS} />}
+              <mesh geometry={polarRing(Rlab - 0.6, Rrec - 0.35)} material={grooveMat(recCol)} position-y={topY} userData={NS} />
+              {hasCenter && <mesh geometry={disc(Rlab, 64)} material={std('vinyl:deadwax', { color: '#0c0c0e', roughness: 0.34, metalness: 0.1 })} position-y={topY + 0.01} userData={NS} />}
+            </>
+          )}
           <mesh geometry={ringFlat(Rt - 2.5, Rt - 1.55, 96)} material={chrome()} position-y={H + 0.16} userData={NS} />
-          {engMat && <mesh geometry={disc(Rt - 1.7, 48)} material={engMat} position-y={H + 0.17} userData={NS} />}
+          {engMat && <mesh geometry={disc(vinyl ? Rrec - 0.4 : Rt - 1.7, 48)} material={engMat} position-y={topY + 0.03} userData={NS} />}
           {/* position marker: turns with the platter, so a playing deck is obvious on any colour */}
-          <mesh geometry={rrBox(markW, Rt * 0.26, 0.3, markW * 0.45, 0.08, 1)} material={markMat} position={[0, H + 0.15, (p.engraving ? 1 : -1) * Rt * 0.74]} userData={NS} />
+          {!(vinyl && (slip || screenRound)) && <mesh geometry={rrBox(markW, Rt * 0.26, 0.3, markW * 0.45, 0.08, 1)} material={markMat} position={[0, topY + 0.01, (p.engraving ? 1 : -1) * Rt * 0.74]} userData={NS} />}
           {!hasCenter && p.top !== 'vinyl' && !p.motorized && (
             <>
               <mesh geometry={lathe(`jogcap:${Math.round(Rt)}`, [[Rt * 0.2, 0], [Rt * 0.2, 0.7], [Rt * 0.2 - 0.7, 1.3], [Rt * 0.1, 1.05], [0, 1]], 48)} material={darkGloss()} position-y={H} />
@@ -421,16 +520,23 @@ function Jog({ p, look, deck }: { p: JogPrim; look: Look; deck: number }) {
               <mesh geometry={disc(Math.max(1, Rt * 0.022), 16)} material={markMatLight()} position={[0, H + 1.12, -Rt * 0.12]} userData={NS} />
             </>
           )}
-          {p.top === 'vinyl' && !hasCenter && <mesh geometry={disc((Rt - 1.7) * 0.34, 48)} material={cached('mat:vinyllabel', () => new THREE.MeshStandardMaterial({ map: vinylLabelTex(), roughness: 0.7 }))} position-y={H + 0.18} userData={NS} />}
+          {vinyl && !hasCenter && <mesh geometry={disc(Rlab, 48)} material={cached('mat:vinyllabel', () => new THREE.MeshStandardMaterial({ map: vinylLabelTex(), roughness: 0.7 }))} position-y={topY + 0.02} userData={NS} />}
         </group>
-        {hasCenter && (
+        {screenRound && (
+          <group position-y={topY}>
+            {/* round colour screen: a low gloss bezel puck with the display under glass (it does not turn with the platter) */}
+            <mesh geometry={lathe(`rscr:${Math.round(Rs)}`, [[Rs + 1.7, 0], [Rs + 1.7, 0.8], [Rs + 1.1, 1.3], [Rs, 1.3], [Rs - 0.3, 1.05], [0, 1.05]], 64)} material={roundBezel()} userData={NS} />
+            <mesh geometry={disc(Rs - 0.25, 64)} position-y={1.08} userData={NS} material={roundScreenMat(ringColor)} />
+          </group>
+        )}
+        {hasCenter && !screenRound && (
           <>
             <mesh geometry={disc(Rt * 0.39, 64)} position-y={H + 0.2} userData={NS}
               material={cachedBig(`jogcm:${p.center}:${ringColor}`, () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#000', emissive: '#fff', emissiveMap: jogCenterTex(p.center, ringColor), emissiveIntensity: 1.3, roughness: 0.2, clearcoat: 0.5 }), 0.14))} />
             <mesh geometry={ringFlat(Rt * 0.39, Rt * 0.39 + 1.1, 64)} material={chrome()} position-y={H + 0.22} userData={NS} />
           </>
         )}
-        {(p.top === 'vinyl' || p.motorized) && <mesh geometry={lathe('spindle', [[3.4, 0], [3.4, 5], [2.4, 6.4], [0, 6.6]], 20)} material={chrome()} position-y={H} />}
+        {(vinyl || p.motorized) && !screenRound && <mesh geometry={lathe('spindle', [[3.4, 0], [3.4, 5], [2.4, 6.4], [0, 6.6]], 20)} material={chrome()} position-y={vinyl ? topY - 0.1 : H} />}
       </group>
     </>
   );
@@ -442,7 +548,21 @@ function Screen({ p, look }: { p: ScreenPrim; look: Look }) {
   const W = p.w + p.bezel * 2, D = p.h + p.bezel * 2;
   const tilt = p.tilt * D2R;
   const T = D * Math.tan(tilt) + 1.4;
-  const mat = cachedBig(`screenmat:${p.content}:${Math.round(p.w)}:${Math.round(p.h)}:${look.accent}`, () =>
+  if (p.shape === 'round') {
+    const Rr = Math.max(4, Math.min(Number(p.w) || 8, Number(p.h) || Number(p.w) || 8) / 2), bz = Math.max(0.8, Number(p.bezel) || 0);
+    return (
+      <>
+        <mesh geometry={lathe(`rscr2:${Math.round(Rr * 10)}:${bz}`, [[Rr + bz, 0], [Rr + bz, 1.1], [Rr + bz * 0.6, 1.6], [Rr, 1.6], [Rr - 0.3, 1.35], [0, 1.35]], 64)} material={roundBezel()} />
+        <mesh geometry={disc(Rr - 0.25, 64)} position-y={1.38} userData={NS} material={roundScreenMat(look.accent)} />
+        <Halo w={Rr * 3} d={Rr * 3} color="#7fa8ff" k={0.2} />
+      </>
+    );
+  }
+  const textual = p.content === 'text';
+  const inkCol = hex(p.color) ?? '#f2f4f8';
+  const mat = textual
+    ? cachedBig(`screenmat:text:${p.text}:${p.lines}:${inkCol}:${Math.round(p.w)}:${Math.round(p.h)}`, () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#000', emissive: '#fff', emissiveMap: textScreenTex(String(p.text ?? ''), p.lines ?? 1, inkCol, p.w, p.h), emissiveIntensity: 1.15, roughness: 0.2, clearcoat: 0.5, clearcoatRoughness: 0.06 }), 0.14))
+    : cachedBig(`screenmat:${p.content}:${Math.round(p.w)}:${Math.round(p.h)}:${look.accent}`, () =>
     dimEnv(new THREE.MeshPhysicalMaterial({ color: '#000', emissive: '#fff', emissiveMap: screenTex(p.content, p.w, p.h, look.accent), emissiveIntensity: 1.25, roughness: 0.2, clearcoat: 0.5, clearcoatRoughness: 0.06 }), 0.14));
   return (
     <group position={[0, 1.4, D / 2]} rotation-x={tilt}>
@@ -451,7 +571,7 @@ function Screen({ p, look }: { p: ScreenPrim; look: Look }) {
         <mesh geometry={FLAT} material={mat} position-y={T + 0.04} scale={[p.w, 1, p.h]} userData={NS} />
         {p.bezel >= 1.2 && <mesh geometry={bandGeo(W - 0.3, D - 0.3, 2.1, Math.min(p.bezel * 0.55, 1.6))} material={bezelLip()} position-y={T + 0.3} userData={NS} />}
       </group>
-      <Halo w={W * 1.25} d={D * 1.5} color="#7fa8ff" k={0.22} y={-1.1} />
+      <Halo w={W * 1.25} d={D * 1.5} color={textual ? inkCol : '#7fa8ff'} k={textual ? 0.12 : 0.22} y={-1.1} />
     </group>
   );
 }
@@ -480,6 +600,17 @@ function bandGeo(w: number, d: number, r: number, t: number): THREE.BufferGeomet
 
 const METER_COLORS = ['#25e860', '#f5a81c', '#f2362c'].map((c) => new THREE.Color(c));
 const meterLens = (): THREE.Material => cached('mat:meterlens', () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#08090b', transparent: true, opacity: 0.34, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05, depthWrite: false }), 0.55));
+
+function NeedleMeter({ p }: { p: MeterPrim }) {
+  const mat = cachedBig(`needlemat:${Math.round(p.w)}:${Math.round(p.h)}`, () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#000', emissive: '#fff', emissiveMap: needleMeterTex(p.w, p.h), emissiveIntensity: 0.85, roughness: 0.15, clearcoat: 1, clearcoatRoughness: 0.05 }), 0.2));
+  return (
+    <>
+      <mesh geometry={rrBox(p.w + 3, p.h + 3, 1.6, 1.4, 0.4, 2)} material={darkPlastic()} />
+      <mesh geometry={FLAT} material={mat} position-y={1.64} scale={[p.w, 1, p.h]} userData={NS} />
+      <Halo w={p.w * 1.6} d={p.h * 1.8} color="#ffd98a" k={0.25} />
+    </>
+  );
+}
 
 function Meter({ p }: { p: MeterPrim }) {
   const vert = p.orientation === 'vertical';
@@ -556,6 +687,37 @@ function Switch({ p }: { p: SwitchPrim }) {
         <mesh geometry={rrBox(p.w, p.h, 0.6, 1, 0.15, 1)} material={darkPlastic()} />
         <mesh geometry={rrBox(p.w * 0.42, p.h * 0.72, 2.6, 0.6, 0.3, 2)} material={chrome()} position-x={-p.w * 0.2} />
       </>
+    );
+  }
+  if (p.style === 'slot') {
+    // media slot: a dark opening with a bright chamfer and the contact tongue (USB) or the card edge (SD) inside
+    return (
+      <>
+        <mesh geometry={rrBox(p.w + 2, p.h + 2, 0.5, 1.2, 0.2, 1)} material={chrome()} />
+        <mesh geometry={rrFlatGeo(p.w, p.h, 0.7)} material={std('slot:dark', { color: '#020203', roughness: 0.9 })} position-y={0.52} userData={NS} />
+        <mesh geometry={BOX} material={p.media === 'usb' ? std('slot:tongue', { color: '#e8e8ec', roughness: 0.5 }) : std('slot:card', { color: '#2a3550', roughness: 0.5 })} position={[0, 0.3, p.media === 'usb' ? p.h * 0.12 : 0]} scale={[p.w * 0.78, 0.5, p.h * (p.media === 'usb' ? 0.3 : 0.5)]} userData={NS} />
+      </>
+    );
+  }
+  if (p.style === 'joystick') {
+    const R = Math.max(3, Math.min(p.w, p.h) / 2);
+    return (
+      <>
+        <mesh geometry={lathe(`joyboot:${R}`, [[R * 1.25, 0], [R * 1.25, 0.8], [R * 0.9, 2.2], [R * 0.45, 3], [0, 3]], 32)} material={darkPlastic()} />
+        <mesh geometry={lathe(`joystick:${R}`, [[R * 0.3, 0], [R * 0.3, 7], [R * 0.85, 7.6], [R, 9], [R * 0.9, 10.4], [R * 0.5, 10], [0, 9.8]], 32)} material={soft('cap')} position-y={2.6} />
+      </>
+    );
+  }
+  if (p.style === 'lever') {
+    const long = Math.max(p.w, p.h), across = Math.min(p.w, p.h), vert = p.h >= p.w;
+    return (
+      <group rotation-y={vert ? 0 : Math.PI / 2}>
+        <mesh geometry={rrBox(across, long, 0.8, across * 0.4, 0.2, 2)} material={darkPlastic()} />
+        <mesh geometry={rrFlatGeo(Math.max(1.6, across * 0.28), long - 5, 0.8)} material={std('slot:dark', { color: '#020203', roughness: 0.9 })} position-y={0.82} userData={NS} />
+        <group position={[0, 0.6, long * 0.18]} rotation-x={-0.3}>
+          <mesh geometry={lathe('leverbat', [[1.6, 0], [1.9, 11], [2.9, 12.5], [2.9, 15], [2, 16.2], [0, 16.4]], 20)} material={chrome()} />
+        </group>
+      </group>
     );
   }
   if (p.style === 'rotary') {
@@ -694,7 +856,7 @@ export const PrimView = memo(function PrimView({ rp, ox, oy, look, deck }: { rp:
     case 'fader': node = <Fader p={p} look={look} k={rp.key} />; break;
     case 'jog': node = p.record ? <RecordPlatter p={p} look={look} deck={deck} /> : <Jog p={p} look={look} deck={deck} />; break;
     case 'screen': node = <Screen p={p} look={look} />; break;
-    case 'meter': node = <Meter p={p} />; break;
+    case 'meter': node = p.style === 'needle' ? <NeedleMeter p={p} /> : <Meter p={p} />; break;
     case 'touchstrip': node = <TouchStrip p={p} look={look} />; break;
     case 'switch': node = <Switch p={p} />; break;
     case 'tonearm': node = <Tonearm p={p} rp={rp} />; break;

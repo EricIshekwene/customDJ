@@ -5,11 +5,14 @@
  *   warning = it works, but a DJ will regret it (no tempo fader, no headphone cue)
  *   info    = unconventional but valid (play button at the back, no crossfader on a mixer)
  *
- * Round 5: real gear must pass. A faithful copy of a shipping unit gets zero errors, so anything a shipping product
- * does (no tempo fader, no jog, no crossfader, rotary volume, one channel, a very wide body) is at most a suggestion.
- * A warning is an issue TO FIX: validate() turns any warning that has no one-tap fix into a suggestion (finding B10).
- * Bases: controller, player and mixer run the deck / mixer / standalone rules (GEAR_BASES); turntable and addon have
- * their own short lists (tt.*, addon.*) plus the fit, power and engraving rules that apply to every base.
+ * Two things hold at once (policy.ts):
+ *   - a build started from our own bases and templates is held to the BEGINNER standard: every deck can be started,
+ *     cued, beat-matched by hand and pre-listened, or it reads "Worth a look" with a fix;
+ *   - a build started from a real unit (`build.inspiredBy`) is judged against what that unit is: anything a shipping
+ *     product does (no tempo fader, no jog, no crossfader, one channel, a very wide body) is at most a suggestion.
+ * Severity depends only on the problem and that standard. validate() never promotes or demotes an item (R4-2, N19b).
+ * The deck rules follow the PARTS on every base (`deckDuties`): turntable and add-on have their own short lists
+ * (tt.*, addon.*) and get the deck rules as soon as deck parts are added.
  *
  * For the UI there are only two words: errors and warnings are ISSUES, info is a SUGGESTION (`issue.level`).
  * A build whose only items are info has zero issues. Use `verdict.issueCount`, `verdict.suggestions` and `verdict.status`.
@@ -18,21 +21,21 @@
  * The rulebook in knowledge/05-validity-rules.md documents each one — keep the two in step.
  */
 import type { Build, ChecklistItem, Issue, ResolvedBuild, Rule, Severity, Verdict, VerdictIssue } from '../types';
-import { buildChecklist, checklistProgress, checklistScore } from './checklist';
+import { buildChecklist, checklistProgress, checklistScore, rowsOf } from './checklist';
 import type { RichChecklistItem } from './checklist';
 import { completenessRules } from './completeness';
 import { ergonomicsRules } from './ergonomics';
 import { fitRules } from './fit';
 import { systemRules } from './system';
-import { clampTitle, decksOfIssue, isEmpty, levelOf, listNums, stepOf } from './util';
+import { strictness } from './policy';
+import type { Strictness } from './policy';
+import { STEP_NAME, clampTitle, decksOfIssue, isEmpty, levelOf, listNums, stepOf } from './util';
 import type { LabelledFix, RichIssue } from './util';
 
 export const RULES: Rule[] = [...completenessRules, ...systemRules, ...fitRules, ...ergonomicsRules];
 
 const ORDER: Record<Severity, number> = { error: 0, warning: 1, info: 2 };
 
-/** The verdict with everything the UI needs to word it. Now simply the Verdict of core/types (kept as an alias for old imports). */
-export type RichVerdict = Verdict;
 
 /**
  * Decides whether an offered fix would really be applied. The store registers one (its applyFixChecked), so the
@@ -139,45 +142,136 @@ function vetFixes(build: Build, issues: VerdictIssue[], checklist: ChecklistItem
   } finally { vetting = false; }
 }
 
+/** How the whole verdict should feel. One source for the colour of the pill, the ring and the banner. */
+export type VerdictTone =
+  /** nothing on the faceplate, or an error: it cannot work yet (red) */
+  | 'bad'
+  /** no error, at least one "Worth a look" item (orange) */
+  | 'warn'
+  /** no issue, but a deck cannot be beat-matched by hand or cued, or an essential is optional and not fitted (neutral, no praise) */
+  | 'limits'
+  /** no issue and nothing left out: the only tone that may say "This build works" (green) */
+  | 'ok';
+
+/** The verdict with everything the UI needs to word it: the Verdict of core/types plus the honest wording of round 7. */
+export interface RichVerdict extends Verdict {
+  checklist: RichChecklistItem[];
+  /** colour and mood of the pill, the ring and the banner. Use this instead of deriving a tone from the counts. */
+  tone: VerdictTone;
+  /** the headline of the build check, to show verbatim (one of HEADLINES) */
+  headline: string;
+  /** the line under the headline, verbatim: "Not playable yet · 1 to fix · 2 worth a look · 1 suggestion" */
+  summary: string;
+  /** what this build cannot do, in plain words ("Deck 2 cannot be beat-matched by hand"). Empty when tone is 'ok'. */
+  limits: string[];
+  /** checklist rows that are optional and not fitted (shown grey, not counted in `done`) */
+  optional: number;
+  /** the standard the build was held to (policy.ts) */
+  strictness: Strictness;
+}
+
+/** Every headline the UI can see. */
+export const HEADLINES = {
+  empty: 'Nothing here yet',
+  blocked: 'Not playable yet',
+  notMixing: 'Not ready to mix yet',
+  check: 'Playable, with things to check',
+  limits: 'Playable, with limits',
+  ok: 'Playable as is',
+} as const;
+
+/** rules that mean a deck cannot be beat-matched by hand or cued, whatever their severity on this build */
+const LIMIT_RULES: Record<string, (who: string, i: Issue) => string> = {
+  'deck.tempo': (who) => `${who} cannot be beat-matched by hand (no tempo fader)`,
+  'deck.nudge': (who, i) => (rowsOf(i).includes('tempo') ? `${who} cannot be beat-matched by hand (a jog wheel or a tempo fader is missing)` : `${who} cannot be nudged into time (no jog or pitch bend)`),
+  'deck.cue': (who) => `${who} cannot be cued (no cue button)`,
+  'deck.play': (who) => `${who} cannot be started from this unit`,
+  'mix.headphone-cue': () => 'You cannot pre-listen to the next track in headphones',
+  'mix.blend': () => 'There is no way to blend between the decks on this unit',
+  'mix.master-level': () => 'There is no master volume control',
+  'mix.headphone-level': () => 'There is no headphone volume control',
+};
+/** "Worth a look" items from these rules mean the unit cannot be used for mixing yet */
+const MIXING_RULES = new Set(['mix.blend', 'mix.headphone-cue', 'mix.master-level', 'mix.headphone-level', 'controller.needs-deck', 'build.sparse']);
+
+function limitsOf(issues: Issue[]): string[] {
+  const out: string[] = [];
+  for (const i of issues) {
+    const say = LIMIT_RULES[i.ruleId];
+    if (!say) continue;
+    const decks = decksOfIssue(i);
+    const text = say(decks.length === 0 ? 'A deck' : decks.length === 1 ? `Deck ${decks[0]}` : `Decks ${listNums(decks)}`, i);
+    if (!out.includes(text)) out.push(text);
+  }
+  return out;
+}
+
 /**
- * `status` is the wording the UI shows verbatim: "Nothing here yet, 1 issue" for an empty build, "N issue(s)" when
- * there are errors or warnings, otherwise "Complete" (with ", N suggestion(s)" when only info notes are left).
- * It always has the word "issue" when errors + warnings > 0, and "Complete" (never "issue") when there are none.
- * `opts.vet = false` skips the check of the offered fixes (used while a fix is being tried out).
+ * `status` is the wording the pill shows verbatim: "Nothing here yet, 1 issue" for an empty build, "N issue(s)" when
+ * there are errors or warnings, otherwise "Complete" (with ", N suggestion(s)" when only suggestions are left).
+ * It has the word "issue" exactly when errors + warnings > 0, and "Complete" exactly when there are none and no
+ * required checklist row is missing.
+ *
+ * Severity is what the rule said (policy.ts): nothing here promotes or demotes an item. A warning whose one-tap fixes
+ * were all refused stays a warning, and its text gains the step to do by hand (review R4-2).
+ * `opts.vet = false` skips the check of the offered fixes (used while a fix is being tried out); the counts, the
+ * status and the checklist states are the same either way.
  */
 export function validate(r: ResolvedBuild, opts: { vet?: boolean } = {}): RichVerdict {
   const found = runRules(r);
   // an empty build gets one friendly nudge and no other noise
   const shown = (isEmpty(r) ? found.filter((i) => i.ruleId === 'build.empty') : found).map(enrich);
-  // fixes that would be refused are taken off first, so "has a fix" below means a fix that really works
+  // fixes that would be refused are taken off, so every button that is shown really works
   const vetted = new Map<string, boolean>(); // one fix is tried once, for the issue list and the checklist together
+  const offered = new Map<string, string>(shown.flatMap((i) => (i.fix ? [[i.id, i.fix.label] as [string, string]] : [])));
   if (opts.vet !== false) vetFixes(r.build, shown, [], vetted);
-  // A warning is an issue TO FIX, so it must come with a fix. A "worth a look" note with no one-tap fix is a
-  // suggestion: it never counts as an issue and never turns the status orange (user-test finding B10).
-  const demoted = new Set<string>();
   const issues = sortBySeverity(shown.map((i) => {
-    if (i.severity !== 'warning' || i.fix || (i.fixes?.length ?? 0) > 0) return i;
-    demoted.add(i.id);
-    return { ...i, severity: 'info' as const, level: 'suggestion' as const };
+    const label = offered.get(i.id);
+    if (i.severity === 'info' || i.fix || label === undefined) return i;
+    // the fix would not fit here: the problem is as serious as before, so say how to do it by hand
+    return { ...i, detail: `${i.detail} The one-tap fix does not fit this layout, so do it by hand in the ${STEP_NAME[i.step]} step: ${lowerFirst(label)}.` };
   }));
-  const all = demoted.size === 0 ? found : found.map((i) => (demoted.has(i.id) ? { ...i, severity: 'info' as const } : i));
+  // ONE source of truth for the counts: the severities of the listed items (finding B10)
   const errors = issues.filter((i) => i.severity === 'error').length;
   const warnings = issues.filter((i) => i.severity === 'warning').length;
   const suggestions = issues.length - errors - warnings;
-  // nothing above an info note means the build is complete: info never holds a checklist item open or lowers the score
-  const clean = !isEmpty(r) && errors === 0 && warnings === 0;
-  const checklist = clean
-    ? buildChecklist(r, all).map((c): RichChecklistItem => ({ id: c.id, label: c.label, done: true, hint: c.hint, level: c.level, step: c.step }))
-    : buildChecklist(r, all);
+  const issueCount = errors + warnings;
+  const checklist = buildChecklist(r, issues);
   if (opts.vet !== false) vetFixes(r.build, [], checklist, vetted);
   const { done, total } = checklistProgress(checklist);
-  const issueCount = errors + warnings;
-  const status = isEmpty(r) ? (issueCount > 0 ? `Nothing here yet, ${plural(issueCount, 'issue')}` : 'Nothing here yet')
+  const missing = checklist.filter((c) => c.state === 'missing').length;
+  const optional = checklist.filter((c) => c.state === 'optional').length;
+  const empty = isEmpty(r);
+  const limits = empty ? [] : limitsOf(issues);
+  const status = empty ? (issueCount > 0 ? `Nothing here yet, ${plural(issueCount, 'issue')}` : 'Nothing here yet')
     : issueCount > 0 ? plural(issueCount, 'issue')
-      : suggestions > 0 ? `Complete, ${plural(suggestions, 'suggestion')}` : 'Complete';
-  return { issues, errors, warnings, buildable: errors === 0, score: checklistScore(checklist), checklist, issueCount, suggestions, done, total, status };
+      // cannot happen (every missing row has an error or a warning behind it, see the property test): never "Complete" then
+      : missing > 0 ? `${plural(missing, 'essential')} to add`
+        : suggestions > 0 ? `Complete, ${plural(suggestions, 'suggestion')}` : 'Complete';
+  const tone: VerdictTone = empty || errors > 0 || (issueCount === 0 && missing > 0) ? 'bad' : warnings > 0 ? 'warn' : limits.length > 0 || optional > 0 ? 'limits' : 'ok';
+  // "not ready to mix" is only said of gear that mixes: a controller or a mixer
+  const mixes = r.build.base === 'controller' || r.build.base === 'mixer';
+  const headline = empty ? HEADLINES.empty
+    : errors > 0 || missing > 0 && issueCount === 0 ? HEADLINES.blocked
+      : warnings > 0 ? (mixes && issues.some((i) => i.severity === 'warning' && MIXING_RULES.has(i.ruleId)) ? HEADLINES.notMixing : limits.length > 0 ? HEADLINES.limits : HEADLINES.check)
+        : tone === 'limits' ? HEADLINES.limits : HEADLINES.ok;
+  const summary = [
+    headline,
+    errors > 0 ? `${errors} to fix` : '',
+    warnings > 0 ? `${warnings} worth a look` : '',
+    suggestions > 0 ? plural(suggestions, 'suggestion') : '',
+  ].filter(Boolean).join(' · ');
+  return {
+    issues, errors, warnings, buildable: errors === 0, score: checklistScore(checklist), checklist, issueCount, suggestions, done, total, status,
+    tone, headline, summary, limits, optional, strictness: strictness(r.build),
+  };
 }
 
+export { strictness, deckDuties, severityFor } from './policy';
+export type { Strictness, DeckDuties } from './policy';
+export { OPTIONAL_NOTE, checklistRules } from './checklist';
+export type { ChecklistState } from './checklist';
+export { controlsCollide, CONTROL_CLEARANCE } from './fit';
 export { buildChecklist, checklistProgress, checklistScore } from './checklist';
 export type { RichChecklistItem } from './checklist';
 export { engravingRect, engravingSize, levelOf } from './util';

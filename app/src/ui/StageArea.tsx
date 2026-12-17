@@ -9,6 +9,8 @@ import { PartDragLayer, StageDropState } from './dragPart';
 import Toolbar from './Toolbar';
 import { capital, useTapWord } from './pointerWords';
 import { BAR_QUERY, useMedia, useUi } from './uiState';
+import { PlacementLayer } from './guide/Placement';
+import { useGuide } from './guide/state';
 
 const loadStage = () => import('../three/Stage');
 let Stage = lazy(loadStage);
@@ -163,13 +165,14 @@ export default function StageArea() {
   const bar = useMedia(BAR_QUERY);
   const collapsed = useUi((s) => s.stageCollapsed);
   const tap = useTapWord();
+  const placing = useGuide((s) => Boolean(s.placing));
   // any press on the model wakes it: the first one hides the hint, and on a phone a slim strip grows back
   const touch = touched && !collapsed ? undefined : () => { setTouched(true); if (collapsed) useUi.getState().expandStage(); };
   // a failed lazy import stays failed, so a reload needs a fresh one
   const reload = () => { Stage = lazy(loadStage); setAttempt((n) => n + 1); };
   return (
     <>
-    <div className="stage" data-club={club} data-collapsed={collapsed} onPointerDownCapture={touch} onWheelCapture={touch}>
+    <div className="stage" data-club={club} data-collapsed={collapsed} data-placing={placing || undefined} onPointerDownCapture={touch} onWheelCapture={touch}>
       <div
         className="stage-canvas" role="application" tabIndex={0}
         aria-label={`3D model of your build. Drag to turn it, scroll or pinch to zoom, ${tap} a part to select it. With a part selected: arrow keys move it 2 mm at a time (10 mm with Shift), R rotates it, Delete removes it, Escape lets go.`}
@@ -195,10 +198,12 @@ export default function StageArea() {
           )}
         </AnimatePresence>
       </div>
-      <p className="stage-hint" data-hidden={touched || playing}>Drag to orbit · {tap === 'tap' ? 'Pinch' : 'Scroll'} to zoom · {capital(tap)} a part, then drag to move it</p>
+      <p className="stage-hint" data-hidden={touched || playing || placing}>Drag to orbit · {tap === 'tap' ? 'Pinch' : 'Scroll'} to zoom · {capital(tap)} a part, then drag to move it</p>
       {!bar && <Toolbar />}
       <StageDropState />
       <PartDragLayer />
+      {/* Engrave step: one tap on the model places a new engraving */}
+      <PlacementLayer />
     </div>
     {bar && <Toolbar bar />}
     </>

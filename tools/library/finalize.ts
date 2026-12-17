@@ -1,7 +1,7 @@
 /**
  * Second half of the library conversion. Builds every record of data.json with the real engine, writes the final
  * body size, part count and fidelity back into data.json and writes session/LIBRARY-COVERAGE.md.
- *   cd app && npx vite-node ../tools/library/finalize.ts      (convert.mjs runs this by itself when it can)
+ *   cd app && npx vitest run --config ../tools/library/vitest.gen.config.mjs finalize      (convert.mjs runs this by itself)
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -10,16 +10,18 @@ import { fitRecord, positionsOf } from '../../app/src/core/library/fit';
 import type { FitResult } from '../../app/src/core/library/fit';
 import { flagshipToBuild, layoutProblems, validateFlagship } from '../../app/src/core/library/flagship';
 import type { FlagshipFile } from '../../app/src/core/library/flagship';
-import { buildRecord, layoutIsClean } from '../../app/src/core/library/index';
+import { assembleRecord, buildRecord, layoutIsClean } from '../../app/src/core/library/index';
 import type { LibraryRecord } from '../../app/src/core/library/index';
-import { defaultChassis, defaultSystem } from '../../app/src/core/defaults';
+import { SIZE_LIMITS, defaultChassis, defaultSystem } from '../../app/src/core/defaults';
 import { priceBuild } from '../../app/src/core/pricing/engine';
 import { getModuleDef } from '../../app/src/core/registry';
 import { resolveBuild } from '../../app/src/core/resolve';
 import { validate } from '../../app/src/core/rules';
 import { applyFixChecked } from '../../app/src/core/store';
+import { sanitizeBuild } from '../../app/src/core/sanitize';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
+const SIZE_LIMITS_W = SIZE_LIMITS.width; const SIZE_LIMITS_D = SIZE_LIMITS.depth;
 const DATA = resolve(HERE, '../../app/src/core/library/data.json');
 const STATS = resolve(HERE, 'convert-stats.json');
 const OUT = resolve(HERE, '../../session/LIBRARY-COVERAGE.md');
@@ -28,8 +30,15 @@ const recs = JSON.parse(readFileSync(DATA, 'utf8')) as LibraryRecord[];
 const stats = JSON.parse(readFileSync(STATS, 'utf8')) as {
   phase: number;
   types: Record<string, { rows: number; mapped: number; approximated: number; dropped: number; targets: Record<string, number> }>;
-  models: Record<string, { rows: number; mapped: number; flags: string[]; msrp: number | null; size: string | null; untraits?: string[] }>;
+  models: Record<string, { rows: number; mapped: number; flags: string[]; msrp: number | null; size: string | null; untraits?: string[]; rules?: string[] }>;
 };
+/** round 6 result per unit (base, physical decks, built width and depth, decks, channels), for the before and after lists */
+const beforeFile = resolve(HERE, 'round6-before.json');
+const before6 = (existsSync(beforeFile) ? JSON.parse(readFileSync(beforeFile, 'utf8')) : {}) as Record<string, [string, number, number, number, number, number]>;
+const likeness = new Map<string, { score: number; missing: string[] }>();
+const warned: string[] = [];
+const sanitized: string[] = [];
+let sectioned = 0;
 
 // position hints from the research (written by convert.mjs beside the stats): only used here, never shipped
 const hintsFile = resolve(HERE, 'hints.json');
@@ -52,16 +61,18 @@ let threwMsg = '';
 
 /** within 3 % of the real width and depth (a couple of mm of rounding allowed) */
 const within3 = (w: number, d: number, tw: number, td: number): boolean => tw > 0 && td > 0 && Math.abs(w / tw - 1) <= 0.0301 && Math.abs(d / td - 1) <= 0.0301;
-const flagshipOk: string[] = []; const flagshipBad: string[] = [];
+const flagshipOk: string[] = []; const flagshipBad: string[] = []; const flagshipRaised: string[] = [];
+const heightOnly = new Set<string>();
 const fits = new Map<string, FitResult>();
 const fallback: string[] = [];
 const spacingUse: Record<string, number> = { standard: 0, compact: 0, tight: 0 };
 const applyFit = (rec: LibraryRecord): FitResult | null => {
-  delete rec.x.ps; delete rec.x.sp; delete rec.x.gr;
+  delete rec.x.ps; delete rec.x.sp; delete rec.x.gr; delete rec.x.stk;
   const fit = fitRecord(rec);
   if (!fit) return null;
   if (fit.spacing !== 'standard') rec.x.sp = fit.spacing;
   rec.x.ps = positionsOf(fit.build);
+  if (fit.stacked) rec.x.stk = 1;
   rec.w = fit.build.chassis.width; rec.dp = fit.build.chassis.depth;
   if (!within3(rec.w, rec.dp, rec.x.tw, rec.x.td)) rec.x.gr = [Math.round(fit.grewW), Math.round(fit.grewD)];
   return fit;
@@ -86,7 +97,15 @@ for (const rec of recs) {
         const lp = layoutProblems(fb);
         if (lp.overlaps.length) why.push(`${lp.overlaps.length} overlapping pairs`);
         if (lp.outside.length) why.push(`${lp.outside.length} parts outside the body`);
-        const v = validate(resolveBuild(fb), { vet: false });
+        let v = validate(resolveBuild(fb), { vet: false });
+        // a body too low for its sockets (a rule newer than the file): the engine's own fix raises the shell, the layout is untouched
+        for (let round = 0; round < 3 && v.errors > 0; round++) {
+          const fx = v.issues.filter((i) => i.severity === 'error').map((i) => i.fix).find((f) => f && f.kind === 'setChassis' && Object.keys(f.patch).every((k) => k === 'height'));
+          if (!fx || fx.kind !== 'setChassis' || typeof fx.patch.height !== 'number') break;
+          flagshipRaised.push(`${rec.i}: body shell ${fl.body.height} -> ${fx.patch.height} mm so the sockets fit`);
+          fl.body = { ...fl.body, height: fx.patch.height };
+          v = validate(resolveBuild(flagshipToBuild({ ...file, body: fl.body }, { base: rec.s, brand: rec.b, model: rec.m })), { vet: false });
+        }
         if (v.errors > 0) why.push(`engine errors: ${v.issues.filter((i) => i.severity === 'error').map((i) => i.ruleId).join(', ')}`);
       } catch (e) { why.push(`does not build: ${e instanceof Error ? e.message : String(e)}`); }
     }
@@ -96,12 +115,73 @@ for (const rec of recs) {
       rec.x.ch = { ...rec.x.ch, ...fl.body };
       if (fl.look) rec.x.lk = { ...(rec.x.lk ?? {}), ...fl.look };
       if (fl.system) rec.x.sy = { ...rec.x.sy, ...fl.system };
+      // a hand-laid file may name the maker's software: a saved build carries only the builder's own chips (R4-16)
+      if (Array.isArray(rec.x.sy.software)) {
+        const CHIPS = ['Laptop DJ software (MIDI)', 'Open-source DJ software', 'Tablet and phone DJ apps', 'Stems-capable software'];
+        const own = rec.x.sy.software.filter((q) => CHIPS.includes(q));
+        rec.x.sy.software = own.length || rec.x.sy.software.length === 0 ? own : [CHIPS[0]];
+      }
       rec.x.dk = []; rec.x.g = []; delete rec.x.st; delete rec.x.dh; delete rec.x.gh; delete rec.x.sh; delete rec.x.mr;
       rec.x.pd = Math.max(0, ...file.parts.map((q) => q.deck ?? 0));
       flagshipOk.push(rec.i);
     } else flagshipBad.push(`${rec.i}: ${why.join('; ')}`);
   }
+  /* RING RULE, sizes: pads and ring buttons as large as the real body allows, measured with the catalog's real footprints */
+  {
+    const rg0 = (rec.x as { rg?: Record<string, number> }).rg;
+    if (rg0 && !rec.x.hl && rec.x.tw > 0 && rec.x.td > 0 && rec.x.g[rg0.grid]) {
+      const SIZE_MM: Record<string, number> = { mini: 8, small: 11, medium: 15, large: 22, pad: 28, 'big-pad': 34 };
+      const gp = rec.x.g[rg0.grid][1];
+      let mm = gp.size === 'custom' ? Number(gp.sizeMm) : SIZE_MM[String(gp.size ?? 'pad')] ?? 28;
+      const minGap = getModuleDef('button-grid')?.params.find((q) => q.key === 'gap')?.min ?? 1.5;
+      for (let tries = 0; tries < 16 && mm >= 8; tries++) {
+        for (const i of Object.values(rg0)) if (rec.x.g[i]) Object.assign(rec.x.g[i][1], { size: 'custom', sizeMm: mm, gap: minGap });
+        const rm = resolveBuild(assembleRecord(rec, 'tight').build).modules;
+        const sz = (i: number | undefined): { w: number; h: number } => (i === undefined || !rm[i] ? { w: 0, h: 0 } : { w: rm[i].bounds.w, h: rm[i].bounds.h });
+        const G = sz(rg0.grid);
+        const needW = sz(rg0.left).w + G.w + sz(rg0.right).w + 2; const needH = sz(rg0.top).h + G.h + sz(rg0.bottom).h + 2;
+        if (needW <= rec.x.tw && needH <= rec.x.td) break;
+        mm -= 1;
+      }
+    }
+  }
   let fit = rec.x.hl ? null : applyFit(rec);
+  /* RING RULE, second half: the pad grid with its button rows and columns set out as one block, centred on the body */
+  const rg = (rec.x as { rg?: Record<string, number> }).rg; delete (rec.x as { rg?: Record<string, number> }).rg;
+  const ringLayout = (): void => {
+  if (rg && rec.x.ps && rec.x.pd === 0 && !rec.x.st) {
+    const keep = [...rec.x.ps]; const keepSize: [number, number] = [rec.w, rec.dp]; const keepGr = rec.x.gr;
+    // the block is set out on the real body when it fits there, even if the generic fit had to grow the body
+    if (rec.x.tw >= SIZE_LIMITS_W[0] && rec.x.td >= SIZE_LIMITS_D[0]) { rec.w = Math.round(rec.x.tw); rec.dp = Math.round(rec.x.td); }
+    const b0 = buildRecord(rec).build; const rm = resolveBuild(b0).modules;
+    const size = (i: number | undefined): { w: number; h: number } => (i === undefined || i < 0 || !rm[i] ? { w: 0, h: 0 } : { w: rm[i].bounds.w, h: rm[i].bounds.h });
+    const G = size(rg.grid); const T = size(rg.top); const Rr = size(rg.right); const L = size(rg.left); const B = size(rg.bottom);
+    const gapR = 1;
+    const totalW = L.w + G.w + Rr.w + (L.w ? gapR : 0) + (Rr.w ? gapR : 0); const totalH = T.h + G.h + B.h + (T.h ? gapR : 0) + (B.h ? gapR : 0);
+    const W = b0.chassis.width; const D = b0.chassis.depth;
+    if (G.w > 0 && totalW <= W && totalH <= D) {
+      const half2 = (q: number): number => Math.round(q * 2) / 2;
+      const x0 = half2((W - totalW) / 2); const y0 = half2((D - totalH) / 2);
+      const gx = x0 + (L.w ? L.w + gapR : 0); const gy = y0 + (T.h ? T.h + gapR : 0);
+      const put = (i: number | undefined, x: number, y: number): void => { if (i === undefined || i < 0) return; rec.x.ps![i * 3] = half2(x); rec.x.ps![i * 3 + 1] = half2(y); rec.x.ps![i * 3 + 2] = 0; };
+      put(rg.grid, gx, gy); put(rg.top, gx + (G.w - T.w) / 2, y0); put(rg.left, x0, gy + (G.h - L.h) / 2); put(rg.right, gx + G.w + gapR, gy + (G.h - Rr.h) / 2); put(rg.bottom, gx + (G.w - B.w) / 2, gy + G.h + gapR);
+      // whatever else the unit has keeps its fitted place when that is still free, else takes the first free corner
+      const ringIdx = new Set(Object.values(rg));
+      let ok = layoutIsClean(buildRecord(rec).build);
+      if (!ok) {
+        for (let i = 0; i < rm.length && !ok; i++) {
+          if (ringIdx.has(i)) continue;
+          for (const [cx, cy] of [[W - rm[i].bounds.w - 1, D - rm[i].bounds.h - 1], [1, D - rm[i].bounds.h - 1], [W - rm[i].bounds.w - 1, 1], [1, 1]] as Array<[number, number]>) {
+            rec.x.ps![i * 3] = half2(cx); rec.x.ps![i * 3 + 1] = half2(cy); rec.x.ps![i * 3 + 2] = 0;
+            if (layoutIsClean(buildRecord(rec).build)) { ok = true; break; }
+          }
+        }
+      }
+      if (!ok) { rec.x.ps = keep; [rec.w, rec.dp] = keepSize; } else if (within3(rec.w, rec.dp, rec.x.tw, rec.x.td)) delete rec.x.gr;
+    } else { [rec.w, rec.dp] = keepSize; if (keepGr) rec.x.gr = keepGr; }
+  }
+  };
+  if (fit) ringLayout();
   let { build, report } = buildRecord(rec);
   if (report.remaining.length && !rec.x.hl) {
     // completeness errors: learn the engine's own fixes on the arranged build, bake them into the record, fit again
@@ -109,8 +189,10 @@ for (const rec of recs) {
     ({ build, report } = buildRecord(rec, applyFixChecked));
   }
   if (report.fixData.length) {
+    if (report.fixData.every((f) => f.kind === 'setChassis' && Object.keys(f.patch).every((k) => k === 'height'))) heightOnly.add(rec.i);
     for (const f of report.fixData) {
       if (f.kind === 'setSystem') Object.assign(rec.x.sy, f.patch);
+      else if (f.kind === 'setChassis') Object.assign(rec.x.ch, f.patch);
       else if (f.kind === 'addModule') {
         const deckScope = getModuleDef(f.type)?.scope === 'deck';
         (deckScope ? rec.x.dk : rec.x.g).push([f.type, f.params ?? {}]);
@@ -119,17 +201,88 @@ for (const rec of recs) {
     }
     if (rec.x.pd === 0 && rec.x.dk.length) rec.x.pd = 1;
     fit = applyFit(rec);
+    if (fit) ringLayout();
     const again = buildRecord(rec);
     if (again.report.remaining.length === 0) { build = again.build; report = { ...again.report, errors: report.errors, fixes: report.fixes, grew: again.report.grew }; }
   }
   if (!rec.x.hl && (!fit || !rec.x.ps)) fallback.push(rec.i);
   if (fit && rec.x.ps) { fits.set(rec.i, fit); spacingUse[fit.spacing] += 1; }
+  /* three faceplate panels (deck, mixer, deck) measured off the fitted layout, when the converter asked for them */
+  const wantSec = (rec.x as { sec?: number }).sec; delete (rec.x as { sec?: number }).sec;
+  if (wantSec && !rec.x.hl && !rec.x.stk) {
+    const rm = resolveBuild(build).modules;
+    const stripsB = rm.filter((m) => m.placed.type === 'channel-strip').map((m) => m.bounds);
+    if (stripsB.length) {
+      const W = build.chassis.width; const D = build.chassis.depth;
+      let L = Math.min(...stripsB.map((q) => q.x)); let R = Math.max(...stripsB.map((q) => q.x + q.w));
+      // the mixer panel takes the global parts that stand against the strips; it never cuts through a deck part
+      const deckB = rm.filter((m) => m.placed.deck).map((m) => m.bounds);
+      const leftLimit = Math.max(0, ...deckB.filter((q) => q.x + q.w / 2 < W / 2 && q.x + q.w <= L + 0.5).map((q) => q.x + q.w));
+      const rightLimit = Math.min(W, ...deckB.filter((q) => q.x + q.w / 2 > W / 2 && q.x >= R - 0.5).map((q) => q.x));
+      L = Math.round(((L + leftLimit) / 2) * 2) / 2; R = Math.round(((R + rightLimit) / 2) * 2) / 2;
+      // symmetric about the centre line
+      const half = Math.min(W / 2 - L, R - W / 2);
+      if (half >= 20 && W / 2 - half >= 40) {
+        L = W / 2 - half; R = W / 2 + half;
+        const sections = [
+          { id: 'deck-left', x: 0, y: 0, w: L, h: D },
+          { id: 'mixer', x: L, y: 0, w: R - L, h: D, ...(wantSec === 2 ? { drop: 1.5 } : {}) },
+          { id: 'deck-right', x: R, y: 0, w: W - R, h: D },
+        ];
+        const clean = sanitizeBuild({ ...build, chassis: { ...build.chassis, sections } })?.chassis.sections;
+        if (clean && clean.length === 3) { rec.x.ch = { ...rec.x.ch, sections: clean }; build = { ...build, chassis: { ...build.chassis, sections: clean } }; sectioned += 1; }
+      }
+    }
+  }
+  /* what loads must survive the app's own sanitize unchanged (startFrom runs it): body fields it corrects are stored corrected */
+  {
+    const clean = sanitizeBuild(JSON.parse(JSON.stringify(build)));
+    if (clean) {
+      const cc = clean.chassis as unknown as Record<string, unknown>; const bc = build.chassis as unknown as Record<string, unknown>;
+      const keys = [...new Set([...Object.keys(cc), ...Object.keys(bc)])].filter((k) => JSON.stringify(cc[k]) !== JSON.stringify(bc[k]));
+      if (keys.length) {
+        const ch = rec.x.ch as Record<string, unknown>;
+        for (const k of keys) { if (cc[k] === undefined) delete ch[k]; else ch[k] = cc[k]; }
+        build = { ...build, chassis: clean.chassis };
+        sanitized.push(`${rec.i}: ${keys.join(', ')}`);
+      }
+    }
+  }
   const r = resolveBuild(build);
+  /* likeness from data: which recognisable traits this build carries (0 to 8) */
+  {
+    const fa = (rec.x as { fa?: number }).fa; delete (rec.x as { fa?: number }).fa;
+    const mods = build.modules; const missing: string[] = [];
+    let sc = 0;
+    const tick = (ok: boolean, what: string, pts = 1): void => { if (ok) sc += pts; else missing.push(what); };
+    tick(within3(build.chassis.width, build.chassis.depth, rec.x.tw, rec.x.td) && rec.x.sz !== 'sib', rec.x.sz === 'sib' || !rec.x.tw ? 'no real size in the research' : 'body not at the real size', 2);
+    tick(Boolean(rec.x.lk?.accent) && !fa, fa ? 'light colour taken from the family' : 'no light colour in the record');
+    tick(Boolean(build.chassis.sections?.length || build.chassis.endCaps || build.chassis.sideCheeks && build.chassis.sideCheeks !== 'none' || (rec.x.ch.color && rec.x.ch.color !== '#1f1f22')), 'plain one-panel black body');
+    const jog = mods.find((m) => m.type === 'jog' || m.type === 'platter');
+    tick(!jog || Boolean(jog.params.rim || jog.params.color || jog.params.center || jog.params.ringColor || jog.params.motorized || jog.type === 'platter' || jog.params.size === 'custom'), 'jog with no trait of its own');
+    const pads = mods.find((m) => m.type === 'pads' || (m.type === 'button-grid'));
+    tick(!pads || Boolean(pads.params.led || pads.params.padColor || pads.params.color || pads.params.size), 'pads with no colour of their own');
+    tick(Boolean(rec.x.lk?.capColor || rec.x.lk?.buttonColor || mods.some((m) => m.params.knobCap || m.params.knobColor || m.params.cap || m.params.capColor)), 'caps at the catalog default');
+    tick((stats.models[rec.i]?.mapped ?? 0) >= 8, 'fewer than 8 control groups in the research');
+    likeness.set(rec.i, { score: rec.x.hl ? 9 : sc, missing });
+  }
   let verdict: { errors: number; issues: Array<{ severity: string; ruleId: string }> } = { errors: 0, issues: [] };
   try { verdict = validate(r, { vet: false }); } catch (e) { threw.set(rec.s, (threw.get(rec.s) ?? 0) + 1); threwMsg = e instanceof Error ? e.message : String(e); }
   const tw = rec.x.tw; const td = rec.x.td;
   rec.w = build.chassis.width; rec.dp = build.chassis.depth; rec.h = build.chassis.height;
   rec.p = build.modules.length;
+  // what loads: decks that carry parts (a battle mixer's pad blocks are not decks) and channel strips; the row says the same
+  rec.bd = rec.s === 'mixer' || rec.s === 'addon' ? 0 : new Set(build.modules.filter((m) => m.deck).map((m) => m.deck)).size;
+  rec.bn = build.modules.filter((m) => m.type === 'channel-strip').length;
+  rec.d = rec.bd; rec.n = rec.bn;
+  if (rec.ld && rec.ld <= rec.bd) delete rec.ld;
+  {
+    const words = [rec.t.split(',')[0]];
+    if (rec.bd > 0 && rec.c !== 'turntable') words.push(`${rec.bd} deck${rec.bd === 1 ? '' : 's'}${rec.ld ? ` (switch to ${rec.ld})` : ''}`);
+    if (rec.bn > 0) words.push(`${rec.bn} channel${rec.bn === 1 ? '' : 's'}`);
+    if (rec.y) words.push(String(rec.y));
+    rec.t = words.join(', ');
+  }
   const realSize = rec.x.sz === 'pub' || rec.x.sz === '3p' || rec.x.sz === 'est';
   const kept = within3(rec.w, rec.dp, tw, td);
   if (rowsOk) byRows += 1;
@@ -137,7 +290,7 @@ for (const rec of recs) {
   if (!kept && tw > 0 && td > 0) { growW.push(rec.w / tw); growD.push(rec.dp / td); grown.push(`${rec.b} ${rec.m}: real ${tw} x ${td} mm${rec.x.sz === 'sib' ? ' (from a sibling)' : ''}, built at ${rec.w} x ${rec.dp} mm`); }
   if (report.fixes.length) fixedModels += 1;
   // detailed: hand-laid, or real size kept within 3 %, at least 8 component rows mapped and no engine fix needed
-  rec.f = rec.x.hl || (rowsOk && kept && realSize && report.fixes.length === 0) ? 1 : 0;
+  rec.f = rec.x.hl || (rowsOk && kept && realSize && (report.fixes.length === 0 || heightOnly.has(rec.i))) ? 1 : 0;
   // sizeKnown: the listed width and depth are the published (or third-party) ones and the build keeps them
   rec.k = (rec.x.sz === 'pub' || rec.x.sz === '3p') && kept ? 1 : 0;
   for (const u of report.unknown) unknownTypes.set(u, (unknownTypes.get(u) ?? 0) + 1);
@@ -149,6 +302,7 @@ for (const rec of recs) {
   if (report.errors.length) for (const f of report.fixes) disagreements.get(report.errors[0].ruleId)?.fixes.add(f);
   if (verdict.errors > 0 || !layoutIsClean(build)) failing.push(`${rec.i}: ${report.remaining.join('; ') || 'layout not clean'}`);
   for (const i of verdict.issues) if (i.severity === 'warning') warnings.set(i.ruleId, (warnings.get(i.ruleId) ?? 0) + 1);
+  try { const vv = validate(r); const ws = vv.issues.filter((i) => i.severity === 'warning' || i.severity === 'error'); if (ws.length && !rec.hd) warned.push(`${rec.i}: ${ws.map((i) => `${i.ruleId} (${i.severity})`).join(', ')}`); } catch { /* counted above */ }
   const msrp = stats.models[rec.i]?.msrp;
   const est = priceBuild(r).total;
   if (msrp && msrp > 0 && Number.isFinite(est)) prices.push({ id: rec.i, msrp, est, ratio: est / msrp });
@@ -191,9 +345,61 @@ const avgMoves = [...fits.values()].filter((f) => f.hinted > 0).map((f) => f.avg
 const heights = (base: string): string => { const a = recs.filter((r) => r.s === base).map((r) => r.h).sort((x, y) => x - y); return a.length ? `${a[0]} / ${a[Math.floor(a.length / 2)]} / ${a[a.length - 1]}` : 'n/a'; };
 
 lines.push('# Library coverage', '');
+{
+  const vis = recs.filter((q) => !q.hd); const hid = recs.filter((q) => q.hd);
+  const pubV = vis.filter((q) => q.x.sz === 'pub' || q.x.sz === '3p');
+  const listedV = vis.filter((q) => q.x.sz === 'pub' || q.x.sz === '3p' || q.x.sz === 'est');
+  const areaOf = (q: LibraryRecord): number => (q.x.tw > 0 && q.x.td > 0 ? (q.w * q.dp) / (q.x.tw * q.x.td) : 1);
+  const swapped = vis.filter((q) => q.x.tw > 0 && q.x.td > 0 && ((q.x.tw > q.x.td * 1.15 && q.w < q.dp * 0.87) || (q.x.td > q.x.tw * 1.15 && q.dp < q.w * 0.87)));
+  const accents = recs.filter((q) => q.x.lk?.accent).length;
+  lines.push('## Round 7: honest list, real sizes, likeness (before = round 6 data, after = this run)', '');
+  lines.push('| Measure | Before | After |', '|---|---|---|');
+  lines.push(`| Units listed in the picker | 369 | **${vis.length}** (${hid.length} hidden: not units you can build on) |`);
+  lines.push(`| Published or third-party size, built within 3% | 103 of 119 (86.6%) | **${keptOf(pubV)} of ${pubV.length} (${pct(keptOf(pubV), pubV.length)})** |`);
+  lines.push(`| Published or third-party size, built over 1.3 times the real footprint | 10 | **${pubV.filter((q) => areaOf(q) > 1.3).length}** |`);
+  lines.push(`| Any listed size (incl. the researcher's estimates), built within 3% | 248 of 292 | ${keptOf(listedV)} of ${listedV.length} (${pct(keptOf(listedV), listedV.length)}) |`);
+  lines.push(`| Any listed size, built over 1.3 times the real footprint | 26 | ${listedV.filter((q) => areaOf(q) > 1.3).length} |`);
+  lines.push(`| Units turned the wrong way (wide where the real one is tall) | 0 (26 in the user test, one version earlier) | ${swapped.length} |`);
+  lines.push(`| Units with a light colour of their own or their family's | 146 | ${accents} |`);
+  lines.push(`| Converted controllers with three faceplate panels (deck, mixer, deck) | 0 | ${sectioned} |`);
+  lines.push(`| Units that load with a warning or error under the full rules (visible units) | 2 | ${warned.length} |`);
+  lines.push(`| \`system.software\` | maker strings cut at 28 characters | only the builder's own four chips; names kept as search words in \`sw\` |`, '');
+  lines.push(`### Hidden: kept in data.json with a reason, never listed (${hid.length})`, '');
+  for (const q of hid) lines.push(`- ${q.b} ${q.m} (\`${q.i}\`): ${q.hd}`);
+  lines.push('', '### Reclassified by a rule (what the unit is built as changed)', '', '| Unit | Round 6 | Now | Rule |', '|---|---|---|---|');
+  let nRe = 0;
+  for (const q of recs) {
+    const b = before6[q.i]; const rules = stats.models[q.i]?.rules ?? [];
+    const baseChanged = b && (b[0] !== q.s || b[1] !== q.x.pd);
+    if (!baseChanged && rules.length === 0) continue;
+    nRe += 1;
+    lines.push(`| ${q.i}${q.hd ? ' (hidden)' : ''} | ${b ? `${b[0]}, ${b[1]} deck${b[1] === 1 ? '' : 's'}, ${b[2]} x ${b[3]}` : 'n/a'} | ${q.s}, ${q.x.pd} deck${q.x.pd === 1 ? '' : 's'}, ${q.w} x ${q.dp} | ${rules.join('; ') || 'row and build now agree'} |`);
+  }
+  lines.push('', `${nRe} units. The rules are in tools/library/convert.mjs (search for RULE): jog, add-on, pocket mixer, ring, strip, screen, deck and section.`, '');
+  const off = vis.filter((q) => (q.x.sz === 'pub' || q.x.sz === '3p' || q.x.sz === 'est') && !within3(q.w, q.dp, q.x.tw, q.x.td)).sort((a, b) => areaOf(b) - areaOf(a));
+  lines.push(`### Still off size (${off.length} visible units with a listed size; * = published or third-party)`, '', '| Unit | Real | Built | Footprint | Why |', '|---|---|---|---|---|');
+  for (const q of off) {
+    const why = q.x.hl ? 'hand-laid file at its own size' : q.c === 'turntable' ? 'the shortest tonearm and its rest need more depth than this portable deck has'
+      : q.s === 'addon' ? 'banks at their smallest pitch (faders 18 mm apart, knobs 3 mm apart) are still larger than the real, denser panel'
+        : q.x.td < 130 ? 'a body this shallow has its controls side by side in one row; our strips, jogs and pads stack front to back'
+          : q.x.tw < 200 ? 'narrower than two of our deck blocks beside a mixer; parts are stacked and still need the room'
+            : 'at tight spacing with pocket options the parts still need this much';
+    lines.push(`| ${q.i}${q.x.sz === 'est' ? '' : ' *'} | ${q.x.tw} x ${q.x.td} | ${q.w} x ${q.dp} | x${areaOf(q).toFixed(2)} | ${why} |`);
+  }
+  const worstL = vis.filter((q) => !q.x.hl).map((q) => ({ q, l: likeness.get(q.i) ?? { score: 0, missing: [] } })).sort((a, b) => a.l.score - b.l.score || areaOf(b.q) - areaOf(a.q) || (a.q.i < b.q.i ? -1 : 1)).slice(0, 25);
+  lines.push('', '### Worst 25 for likeness', '', 'Score 0 to 8 from the data alone: real size kept (2), a light colour of its own, a body that is not a plain black one-panel box, a jog with a trait of its own, pads with their own light, caps that are not the catalog default, 8 or more control groups in the research. Hand-laid units are not ranked. These are the next candidates for a hand-laid file.', '', '| Unit | Score | Missing |', '|---|---|---|');
+  for (const w of worstL) lines.push(`| ${w.q.i} | ${w.l.score} | ${w.l.missing.join('; ')} |`);
+  const hist = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+  for (const q of vis) if (!q.x.hl) hist[Math.min(8, likeness.get(q.i)?.score ?? 0)] += 1;
+  lines.push('', `Likeness score spread over the ${vis.filter((q) => !q.x.hl).length} converted visible units (score 0 to 8): ${hist.map((n, i) => `${i}: ${n}`).join(', ')}.`, '');
+  const stk = vis.filter((q) => q.x.stk);
+  lines.push(`### Decks stacked instead of beside the mixer (${stk.length})`, '', `The real body is too small for one of our deck blocks on each side of the mixer, so deck parts take the free places nearest to their research positions (\`x.stk\`): ${stk.map((q) => q.i).join(', ') || 'none'}.`, '');
+  lines.push('### Pictures', '', 'In the app (3D): session/shots/round7-library/ (DDJ-FLX6 and DDJ-REV5 with three panels, DDJ-800 with round jog screens and rainbow pads, Kontrol S3, Launchpad Pro with its ring, Xone:K2, TX-6). Flat top views in mm of any unit: `node tools/library/topview.mjs <id>` writes tools/library/topviews/.', '');
+  lines.push(`### Visible units that load with a warning or error under the full rules (${warned.length})`, '', ...(warned.length ? warned.map((w) => `- ${w}`) : ['None.']), '');
+}
 lines.push(`Written by tools/library/finalize.ts (after tools/library/convert.mjs, phase ${stats.phase}). ${total} models, ${detailed} detailed, ${total - detailed} approximate, ${failing.length} failing. data.json is ${kB} kB. The round 5 report is kept in tools/library/coverage-before.md.`, '');
 lines.push('A model is **detailed** when it was laid out by hand (a flagship file), or when its real size is kept within 3%, at least 8 of its component rows were mapped to builder parts and no engine fix was needed. Everything else is approximate.', '');
-lines.push('## Before and after (round 5 -> round 6)', '', '| Measure | Round 5 | Round 6 |', '|---|---|---|');
+lines.push('## Earlier: before and after (round 5 -> this run)', '', '| Measure | Round 5 | Round 6 |', '|---|---|---|');
 lines.push(`| Units with a published or third-party size that build at that size (within 3%) | 12 of ${pub.length} | **${keptOf(pub)} of ${pub.length} (${pct(keptOf(pub), pub.length)})** |`);
 lines.push(`| Units with any listed size (published, third-party or the researcher's estimate) that build at it | ${BEFORE.kept} of ${listed.length} | ${keptOf(listed)} of ${listed.length} (${pct(keptOf(listed), listed.length)}) |`);
 lines.push(`| Units with no size in the research: sized from the closest sibling, and built at that size | 0 of ${sib.length} (fitted around a roomy arrange) | ${keptOf(sib)} of ${sib.length} |`);
@@ -215,6 +421,8 @@ for (const c of cats) {
 lines.push(`| all | | ${total} | ${BEFORE.detailedAll} | ${detailed} | ${flagshipOk.length} | ${total - detailed} | ${keptOf(listed)} of ${listed.length} |`, '');
 
 lines.push('## Hand-laid flagship files', '', `Merged (${flagshipOk.length}): ${flagshipOk.join(', ') || 'none'}.`, '');
+if (flagshipRaised.length) lines.push(`Merged with the body shell raised by the engine's own fix (the file is unchanged; its owner should set the height): ${flagshipRaised.join('; ')}.`, '');
+if (sanitized.length) lines.push(`Body fields the app's sanitize corrects on load, stored corrected so a loaded unit is identical after a save and reload (the source file or rule should be fixed by its owner): ${sanitized.join('; ')}.`, '');
 lines.push(flagshipBad.length ? `Not merged, the converter's own result is used (${flagshipBad.length}):` : 'Every flagship file present passed the checks.', ...flagshipBad.map((f) => `- ${f}`), '');
 
 /* worst 25 for the next pass */

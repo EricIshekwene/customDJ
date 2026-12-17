@@ -1,0 +1,465 @@
+import { useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
+import { getModuleDef } from '../../core/registry';
+import { useBuilder, useResolved } from '../../core/store';
+import { deriveConnectors } from '../../core/system';
+import type { Build, ResolvedBuild, ResolvedModule, SystemSpec } from '../../core/types';
+import { IconCheck, IconList, IconPlus, IconSparkle, IconTarget } from '../icons';
+import Inspector from '../Inspector';
+import { PartPicture } from '../partPicture';
+import { autoArrangeWithToast, plainName, removeWithToast, showUndoToast } from '../Toast';
+import { PartChoices } from './Choices';
+import { ALL_PARTS, partName, singleDeck } from './flows';
+import type { ChapterAdd, ChapterDef } from './flows';
+import { focusStage, glowParts } from './focus';
+import type { Chapters, LiveChapter } from './useChapters';
+
+/* ------------------------------------------------------------------ */
+/* chapter navigation                                                   */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The stepper inside the step: numbered chapters with a check once done, "All parts" at the end, a thin progress
+ * line under it. Arrow keys move between chapters (a tab list), Home and End jump to the ends.
+ */
+export function ChapterNav({ chapters }: { chapters: Chapters }) {
+  const { list, current, index, go } = chapters;
+  const rowRef = useRef<HTMLDivElement>(null);
+  const ids = [...list.map((c) => c.def.id), ALL_PARTS];
+  useEffect(() => {
+    // keep the current chapter in view in the row without moving the page
+    const row = rowRef.current;
+    const tab = row?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!row || !tab) return;
+    const left = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+    row.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  }, [current]);
+  const onKey = (e: React.KeyboardEvent): void => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    const to = e.key === 'Home' ? 0 : e.key === 'End' ? ids.length - 1 : step ? Math.min(ids.length - 1, Math.max(0, index + step)) : -1;
+    if (to < 0 || to === index) return;
+    e.preventDefault();
+    go(ids[to]);
+    window.requestAnimationFrame(() => rowRef.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.focus({ preventScroll: true }));
+  };
+  const total = list.length;
+  const reached = Math.min(index + 1, total);
+  return (
+    <nav className="chapters" aria-label="Chapters of this step">
+      <div className="chapters-row" role="tablist" aria-label="Chapters" ref={rowRef} onKeyDown={onKey}>
+        {list.map((c, i) => {
+          const on = c.def.id === current;
+          return (
+            <button
+              key={c.def.id} type="button" role="tab" id={`chapter-tab-${c.def.id}`} className="chapter-tab" aria-selected={on} tabIndex={on ? 0 : -1}
+              data-state={on ? 'current' : c.done ? 'done' : 'todo'} onClick={() => go(c.def.id)}
+            >
+              <span className="chapter-dot num" aria-hidden="true">{c.done && !on ? <IconCheck size={11} /> : i + 1}</span>
+              <span className="chapter-name">{c.def.title}</span>
+              {c.done && !on && <span className="sr-only">, done</span>}
+            </button>
+          );
+        })}
+        <button
+          type="button" role="tab" id="chapter-tab-all" className="chapter-tab chapter-tab-all" aria-selected={current === ALL_PARTS} tabIndex={current === ALL_PARTS ? 0 : -1}
+          data-state={current === ALL_PARTS ? 'current' : 'todo'} onClick={() => go(ALL_PARTS)}
+        >
+          <span className="chapter-dot" aria-hidden="true"><IconList size={12} /></span>
+          <span className="chapter-name">All parts</span>
+        </button>
+      </div>
+      <div className="chapters-progress" role="progressbar" aria-label="Chapters done" aria-valuemin={0} aria-valuemax={total} aria-valuenow={current === ALL_PARTS ? total : reached}>
+        <span style={{ width: `${total ? ((current === ALL_PARTS ? total : reached) / total) * 100 : 0}%` }} />
+      </div>
+    </nav>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* tailored blocks                                                      */
+/* ------------------------------------------------------------------ */
+
+const isDeckPart = (type: string): boolean => getModuleDef(type)?.scope === 'deck';
+const isChannelPart = (type: string): boolean => getModuleDef(type)?.scope === 'channel';
+/** parts whose layout is never flipped (the same list the part options use) */
+const NEVER_MIRRORED: ReadonlySet<string> = new Set(['tempo', 'pads', 'deck-display', 'browse', 'main-display']);
+const DEFAULT_DECK: Array<{ type: string }> = [{ type: 'jog' }, { type: 'transport' }, { type: 'tempo' }, { type: 'pads' }];
+
+/** Little top view of a board with n decks: circles for jogs, a strip in the middle from two decks up. */
+function DeckArt({ n, mirrored }: { n: number; mirrored?: boolean }) {
+  const cols = Math.min(n, 4);
+  const w = 84, h = 44;
+  const slot = (w - 8) / (cols + (cols > 1 ? 0.5 : 0));
+  const xs: number[] = [];
+  for (let i = 0; i < cols; i++) xs.push(4 + slot * (i + 0.5) + (cols > 1 && i >= cols / 2 ? slot * 0.5 : 0));
+  return (
+    <svg className="deck-art" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+      <rect x="0.5" y="0.5" width={w - 1} height={h - 1} rx="6" fill="var(--fill)" stroke="var(--border)" />
+      {cols > 1 && <rect x={w / 2 - slot * 0.18} y="7" width={slot * 0.36} height={h - 14} rx="2" fill="var(--border)" />}
+      {xs.map((x, i) => {
+        const right = cols > 1 && i >= cols / 2;
+        const flip = mirrored && right ? -1 : 1;
+        return (
+          <g key={i}>
+            <circle cx={x} cy={h / 2 - 3} r={Math.min(slot * 0.32, 11)} fill="var(--bg)" stroke="var(--text-2)" strokeWidth="1.2" />
+            <rect x={x + flip * Math.min(slot * 0.34, 12) - 1.5} y={h / 2 - 9} width="3" height="12" rx="1.5" fill={mirrored === undefined ? 'var(--border-strong)' : 'var(--accent)'} />
+            <rect x={x - 6} y={h - 10} width="12" height="4" rx="1" fill="var(--border-strong)" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function BigTiles<T extends string | number>({ label, value, options, onPick }: {
+  label: string; value: T; options: Array<{ value: T; label: string; hint?: string; art?: ReactNode }>; onPick(v: T): void;
+}) {
+  return (
+    <div className="choice">
+      <div className="choice-head"><span className="choice-label">{label}</span></div>
+      <div className="choice-tiles" role="group" aria-label={label} data-art="true">
+        {options.map((o) => (
+          <button key={String(o.value)} type="button" className="choice-tile" aria-pressed={o.value === value} onClick={() => { if (o.value !== value) onPick(o.value); }}>
+            {o.art && <span className="choice-art" aria-hidden="true">{o.art}</span>}
+            <span className="choice-name">{o.label}</span>
+            {o.hint && <span className="choice-hint">{o.hint}</span>}
+            <span className="choice-tick" aria-hidden="true"><IconCheck size={12} /></span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Controller: how many decks, and whether the right-hand side mirrors the left. */
+function DecksWidget({ resolved }: { resolved: ResolvedBuild }) {
+  const build = resolved.build;
+  const decks = [...new Set(build.modules.filter((m) => isDeckPart(m.type)).map((m) => m.deck ?? 1))].sort((a, b) => a - b);
+  const count = decks.length;
+  const mirrorable = build.modules.filter((m) => isDeckPart(m.type) && !NEVER_MIRRORED.has(m.type) && (m.deck ?? 1) % 2 === 0);
+  const mirrored = mirrorable.length > 0 && mirrorable.every((m) => m.mirrored);
+  const setCount = (n: number): void => {
+    const s = useBuilder.getState();
+    if (n < count) {
+      const keep = new Set(decks.slice(0, n));
+      s.startFrom({ ...build, modules: build.modules.filter((m) => !isDeckPart(m.type) || keep.has(m.deck ?? 1)) });
+      showUndoToast(`Now ${n} ${n === 1 ? 'deck' : 'decks'}. The other deck parts were removed`);
+      return;
+    }
+    // new decks copy the first one, options and all
+    const src = decks[0];
+    const copy = src === undefined ? [] : build.modules.filter((m) => isDeckPart(m.type) && (m.deck ?? 1) === src).map((m) => ({ type: m.type, params: m.params }));
+    const parts = copy.length ? copy : DEFAULT_DECK;
+    let next = 1, added = 0;
+    for (let i = count; i < n; i++) {
+      while (decks.includes(next)) next++;
+      if (s.addBundle(parts, next).length) added++;
+      decks.push(next);
+    }
+    if (added) showUndoToast(`Added ${added === 1 ? 'a deck' : `${added} decks`} like deck ${src ?? 1}`);
+  };
+  const setMirrored = (on: boolean): void => {
+    const ids = new Set(mirrorable.map((m) => m.id));
+    useBuilder.getState().startFrom({ ...build, modules: build.modules.map((m) => (ids.has(m.id) ? { ...m, mirrored: on } : m)) });
+    showUndoToast(on ? 'The right-hand decks now mirror the left' : 'Every deck now has the same layout');
+  };
+  const counts = [...new Set([1, 2, 4, count].filter((n) => n > 0))].sort((a, b) => a - b);
+  const HINT: Record<number, string> = { 1: 'One track at a time', 2: 'The classic pair', 4: 'Layer four tracks' };
+  return (
+    <div className="chapter-block">
+      <BigTiles
+        label="How many decks" value={count}
+        options={counts.map((n) => ({ value: n, label: `${n} ${n === 1 ? 'deck' : 'decks'}`, hint: HINT[n], art: <DeckArt n={n} /> }))}
+        onPick={setCount}
+      />
+      {count >= 2 && mirrorable.length > 0 && (
+        <BigTiles
+          label="Left and right" value={mirrored ? 'mirror' : 'same'}
+          options={[
+            { value: 'mirror', label: 'Mirrored', hint: 'Both hands get the same reach', art: <DeckArt n={2} mirrored /> },
+            { value: 'same', label: 'Same both sides', hint: 'Every deck reads the same way', art: <DeckArt n={2} mirrored={false} /> },
+          ]}
+          onPick={(v) => setMirrored(v === 'mirror')}
+        />
+      )}
+      <div className="pill-row">
+        <button type="button" className="btn btn-small btn-fill" onClick={autoArrangeWithToast}><IconSparkle size={15} />Tidy the layout</button>
+      </div>
+    </div>
+  );
+}
+
+function ChannelArt({ n }: { n: number }) {
+  const w = 84, h = 44, slot = (w - 12) / n;
+  return (
+    <svg className="deck-art" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+      <rect x="0.5" y="0.5" width={w - 1} height={h - 1} rx="6" fill="var(--fill)" stroke="var(--border)" />
+      {Array.from({ length: n }, (_, i) => {
+        const x = 6 + slot * (i + 0.5);
+        return (
+          <g key={i}>
+            <circle cx={x} cy="10" r="2.6" fill="var(--bg)" stroke="var(--text-2)" />
+            <path d={`M${x} 18V38`} stroke="var(--border-strong)" strokeWidth="1.4" strokeLinecap="round" />
+            <rect x={x - 3.5} y={24 + (i % 2) * 5} width="7" height="4" rx="1.2" fill="var(--text)" />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** Mixer (and the mixer part of a controller): how many channels. */
+function ChannelsWidget({ resolved }: { resolved: ResolvedBuild }) {
+  const build = resolved.build;
+  const strips = build.modules.filter((m) => m.type === 'channel-strip').sort((a, b) => (a.channel ?? 1) - (b.channel ?? 1));
+  const count = strips.length;
+  // a layout made of knob and fader banks has no strips to count: leave it to its own options
+  if (count === 0 && build.inspiredBy) return null;
+  const setCount = (n: number): void => {
+    const s = useBuilder.getState();
+    if (n < count) {
+      const keep = new Set(strips.slice(0, n).map((m) => m.channel ?? 1));
+      s.startFrom({ ...build, modules: build.modules.filter((m) => !isChannelPart(m.type) || keep.has(m.channel ?? 1)) });
+      showUndoToast(`Now ${n} ${n === 1 ? 'channel' : 'channels'}`);
+      return;
+    }
+    const used = new Set(strips.map((m) => m.channel ?? 1));
+    let next = 1, added = 0;
+    for (let i = count; i < n; i++) {
+      while (used.has(next)) next++;
+      if (s.addModule('channel-strip', { channel: next, params: strips[0]?.params, select: false })) added++;
+      used.add(next);
+    }
+    if (added) showUndoToast(`Added ${added === 1 ? 'a channel' : `${added} channels`}${strips[0] ? ' like channel 1' : ''}`);
+  };
+  const counts = [...new Set([2, 3, 4, 6, count].filter((n) => n > 0))].sort((a, b) => a - b);
+  const HINT: Record<number, string> = { 2: 'Two players or turntables', 3: 'A third for a sampler', 4: 'The club standard', 6: 'Room for everything' };
+  return (
+    <div className="chapter-block">
+      <BigTiles
+        label="How many channels" value={count}
+        options={counts.map((n) => ({ value: n, label: `${n} ${n === 1 ? 'channel' : 'channels'}`, hint: HINT[n], art: <ChannelArt n={n} /> }))}
+        onPick={setCount}
+      />
+    </div>
+  );
+}
+
+const OUT_NAME: Record<SystemSpec['masterOut'][number], string> = { rca: 'RCA', xlr: 'XLR', trs: 'Jack' };
+const OUT_HINT: Record<SystemSpec['masterOut'][number], string> = { rca: 'The usual red and white leads', xlr: 'Balanced, for long cable runs', trs: 'Balanced quarter-inch jacks' };
+
+/** What is on the back, in the words of this kind of gear. The Connect step has every detail. */
+function SocketsWidget({ build }: { build: Build }) {
+  const sys = build.system;
+  const s = useBuilder.getState();
+  const turntable = build.base === 'turntable';
+  const toggleOut = (o: SystemSpec['masterOut'][number]): void => {
+    const has = sys.masterOut.includes(o);
+    if (has && sys.masterOut.length === 1) return; // the sound has to leave somewhere
+    s.setSystem({ masterOut: has ? sys.masterOut.filter((x) => x !== o) : [...sys.masterOut, o] });
+  };
+  const sockets = deriveConnectors(sys, build.base);
+  return (
+    <div className="chapter-block">
+      <div className="choice">
+        <div className="choice-head"><span className="choice-label">Sound out</span><span className="choice-help">{turntable ? 'How the turntable plugs into your sound system.' : 'How the sound reaches the speakers.'}</span></div>
+        <div className="choice-toggles" role="group" aria-label="Sound out">
+          {(['rca', 'xlr', 'trs'] as const).map((o) => {
+            const on = sys.masterOut.includes(o);
+            return (
+              <button key={o} type="button" className="choice-toggle" role="switch" aria-checked={on} onClick={() => toggleOut(o)}>
+                <span className="choice-toggle-mark" aria-hidden="true">{on && <IconCheck size={13} />}</span>
+                <span className="choice-toggle-text"><span className="choice-name">{OUT_NAME[o]}</span><span className="choice-hint">{OUT_HINT[o]}</span></span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <BigTiles
+        label="Power" value={sys.power === 'dc-adapter' ? 'dc-adapter' : sys.power === 'internal-psu' ? 'internal-psu' : sys.power}
+        options={[
+          { value: 'internal-psu', label: 'Mains lead', hint: 'Power supply built in' },
+          { value: 'dc-adapter', label: 'Power brick', hint: 'A lighter, slimmer body' },
+        ]}
+        onPick={(v) => s.setSystem({ power: v as SystemSpec['power'] })}
+      />
+      <div className="choice">
+        <div className="choice-toggles" role="group" aria-label="Extras on the back">
+          <button type="button" className="choice-toggle" role="switch" aria-checked={sys.usbPorts > 0} onClick={() => s.setSystem({ usbPorts: sys.usbPorts > 0 ? 0 : 1 })}>
+            <span className="choice-toggle-mark" aria-hidden="true">{sys.usbPorts > 0 && <IconCheck size={13} />}</span>
+            <span className="choice-toggle-text"><span className="choice-name">USB socket</span><span className="choice-hint">{turntable ? 'Record your vinyl to a computer' : 'Plug into a computer'}</span></span>
+          </button>
+        </div>
+      </div>
+      <div className="socket-list" aria-label="Sockets on the body">
+        <span className="eyebrow">On the body now</span>
+        <div className="socket-chips">
+          {sockets.length === 0 && <span className="quiet-note">No sockets yet.</span>}
+          {sockets.map((c, i) => <span key={`${c.label}-${i}`} className="socket-chip">{c.label.charAt(0) + c.label.slice(1).toLowerCase()}</span>)}
+        </div>
+      </div>
+      <div className="pill-row">
+        <button type="button" className="btn btn-small btn-fill" onClick={() => useBuilder.getState().setStep('system')}>Every socket, in Connect</button>
+      </div>
+    </div>
+  );
+}
+
+const ADDON_KINDS: Array<{ type: string; label: string; hint: string }> = [
+  { type: 'button-grid', label: 'Pads', hint: 'Fire samples, cues and drums' },
+  { type: 'fader-bank', label: 'Faders', hint: 'Ride levels by hand' },
+  { type: 'knob-bank', label: 'Knobs', hint: 'Sweep filters and sends' },
+  { type: 'xy-pad', label: 'Effects', hint: 'A touch pad to bend the sound' },
+];
+
+/** Add-on: what the box carries. Each tile puts that kind of control on the board or takes it off. */
+function AddonKindWidget({ resolved }: { resolved: ResolvedBuild }) {
+  const toggle = (type: string, label: string): void => {
+    const s = useBuilder.getState();
+    const have = s.build.modules.filter((m) => m.type === type);
+    if (have.length) { for (const m of have) removeWithToast(m.id); return; }
+    if (s.addModule(type, { select: false })) showUndoToast(`Added ${label.toLowerCase()}`);
+    else showUndoToast('No room left for that. Make the body bigger in Look');
+  };
+  return (
+    <div className="chapter-block">
+      <div className="choice">
+        <div className="choice-head"><span className="choice-label">It carries</span><span className="choice-help">Pick one or several.</span></div>
+        <div className="choice-tiles" role="group" aria-label="What it carries" data-art="true">
+          {ADDON_KINDS.map((k) => {
+            const def = getModuleDef(k.type);
+            const on = resolved.build.modules.some((m) => m.type === k.type);
+            return (
+              <button key={k.type} type="button" className="choice-tile" role="switch" aria-checked={on} aria-pressed={on} onClick={() => toggle(k.type, k.label)}>
+                {def && <span className="choice-art" aria-hidden="true"><PartPicture def={def} size={64} /></span>}
+                <span className="choice-name">{k.label}</span>
+                <span className="choice-hint">{k.hint}</span>
+                <span className="choice-tick" aria-hidden="true"><IconCheck size={12} /></span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* one chapter                                                          */
+/* ------------------------------------------------------------------ */
+
+/** Catalog notes written for other gear ("the usual controller length") are left out on a turntable. */
+const OFF_TOPIC = /\bdecks?\b|controllers?\b|mixers?\b/i;
+
+/** "on both decks", "on all 4 channels": where one choice lands. Never said on gear with one implicit deck. */
+function spread(mods: ResolvedModule[], single: boolean): string {
+  if (mods.length < 2) return '';
+  const scope = mods[0].def.scope;
+  if (scope === 'deck') return single ? '' : mods.length === 2 ? 'Choices apply to both decks' : `Choices apply to all ${mods.length} decks`;
+  if (scope === 'channel') return mods.length === 2 ? 'Choices apply to both channels' : `Choices apply to all ${mods.length} channels`;
+  return `Choices apply to all ${mods.length}`;
+}
+
+function AddOffer({ offer, decks }: { offer: ChapterAdd; decks: number[] }) {
+  const def = getModuleDef(offer.type);
+  if (!def) return null;
+  const add = (): void => {
+    const s = useBuilder.getState();
+    const targets = offer.perDeck && decks.length ? decks : [undefined];
+    let n = 0;
+    for (const deck of targets) if (s.addModule(offer.type, { deck, params: offer.params, select: false })) n++;
+    showUndoToast(n ? `Added ${plainName(def.name)}${n > 1 ? ` on ${n} decks` : ''}` : 'No room left for that. Make the body bigger in Look');
+  };
+  return (
+    <button type="button" className="add-offer" onClick={add}>
+      <span className="add-offer-art" aria-hidden="true"><PartPicture def={def} params={offer.params} size={48} /></span>
+      <span className="add-offer-text"><span className="choice-name">{offer.label}</span><span className="choice-hint">{offer.hint}</span></span>
+      <span className="add-offer-plus" aria-hidden="true"><IconPlus size={16} /></span>
+    </button>
+  );
+}
+
+/** Parts of one kind in a chapter: a small header (picture, name, where the choices land), then the choices. */
+function PartBlock({ modules, keys, single, selectedId, mute }: { modules: ResolvedModule[]; keys: string[]; single: boolean; selectedId: string | null; mute?: RegExp }) {
+  const a = useBuilder.getState();
+  const first = modules[0];
+  const base = useBuilder((s) => s.build.base);
+  const name = partName(base, first.def.type, first.def.name);
+  const open = modules.find((m) => m.placed.id === selectedId) ?? null;
+  const where = (m: ResolvedModule): string => (m.def.scope === 'deck' && !single ? `Deck ${m.placed.deck ?? 1}` : m.def.scope === 'channel' ? `Channel ${m.placed.channel ?? 1}` : '');
+  const note = spread(modules, single);
+  // the full options open under the choices: bring them into view (a part picked on the model opens them too)
+  const inspectorRef = useRef<HTMLDivElement>(null);
+  const openId = open?.placed.id;
+  useEffect(() => {
+    if (!openId) return;
+    const t = window.setTimeout(() => inspectorRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 260);
+    return () => window.clearTimeout(t);
+  }, [openId]);
+  return (
+    <section className="part-block" data-open={Boolean(open)} aria-label={name}>
+      <header className="part-block-head">
+        <span className="part-block-art" aria-hidden="true"><PartPicture def={first.def} params={first.params} size={44} /></span>
+        <div className="part-block-text">
+          <h4 className="part-block-name">{name}</h4>
+          {note && <p className="part-block-note">{note}</p>}
+        </div>
+        <button type="button" className="icon-btn" aria-label={`Show ${name} on the model`} title="Show on the model" onClick={() => { focusStage({ moduleIds: modules.map((m) => m.placed.id), pad: 30 }); glowParts(modules.map((m) => m.placed.id)); }}>
+          <IconTarget size={16} />
+        </button>
+      </header>
+      <PartChoices modules={modules} keys={keys} mute={mute} />
+      <div className="part-block-more">
+        <span className="part-block-more-label">Every option{modules.length > 1 ? ' for' : ''}</span>
+        {modules.map((m) => {
+          const on = open?.placed.id === m.placed.id;
+          return (
+            <button key={m.placed.id} type="button" className="chip chip-small" aria-pressed={on} aria-expanded={on} onClick={() => (on ? a.select(null) : a.focusModule(m.placed.id))}>
+              {modules.length > 1 ? where(m) || m.def.name : on ? 'Hide' : 'Open'}
+            </button>
+          );
+        })}
+      </div>
+      {open && <div className="part-block-inspector" ref={inspectorRef}><Inspector module={open} /></div>}
+    </section>
+  );
+}
+
+export function ChapterView({ chapter, number, total }: { chapter: LiveChapter; number: number; total: number }) {
+  const resolved = useResolved();
+  const selectedId = useBuilder((s) => s.selectedModuleId);
+  const def: ChapterDef = chapter.def;
+  const build = resolved.build;
+  const single = singleDeck(build.base, resolved.decks.length);
+  // parts grouped by kind, in the order the flow lists its choices
+  const types = [...new Set([...Object.keys(def.choices), ...def.types])];
+  const blocks = types
+    .map((type) => ({ type, modules: resolved.modules.filter((m) => m.def.type === type).sort((x, y) => (x.placed.deck ?? 0) * 100 + (x.placed.channel ?? 0) - ((y.placed.deck ?? 0) * 100 + (y.placed.channel ?? 0))), keys: def.choices[type] ?? (getModuleDef(type)?.params.filter((p) => p.level === 'basic' && p.type !== 'text' && p.type !== 'color').slice(0, 4).map((p) => p.key) ?? []) }))
+    .filter((b) => b.modules.length > 0 && b.keys.length > 0);
+  const offers = (def.add ?? []).filter((o) => !resolved.modules.some((m) => m.def.type === o.type));
+  const decks = resolved.decks.length ? resolved.decks : [1];
+  return (
+    <div className="chapter" role="tabpanel" aria-labelledby={`chapter-tab-${def.id}`}>
+      <header className="chapter-head">
+        <p className="chapter-count eyebrow num">Part {number} of {total}</p>
+        <h3 className="chapter-title">{def.title}</h3>
+        <p className="chapter-coach">{def.coach}</p>
+      </header>
+      {def.widget === 'decks' && <DecksWidget resolved={resolved} />}
+      {def.widget === 'channels' && <ChannelsWidget resolved={resolved} />}
+      {def.widget === 'sockets' && <SocketsWidget build={build} />}
+      {def.widget === 'addon-kind' && <AddonKindWidget resolved={resolved} />}
+      {blocks.map((b) => <PartBlock key={b.type} modules={b.modules} keys={b.keys} single={single} selectedId={selectedId} mute={build.base === 'turntable' ? OFF_TOPIC : undefined} />)}
+      {blocks.length === 0 && !def.widget && offers.length === 0 && (
+        <p className="quiet-note">Nothing on the board for this part yet. Add it from All parts.</p>
+      )}
+      {offers.length > 0 && (
+        <div className="add-offers">
+          {blocks.length === 0 && !def.widget && <p className="chapter-empty">Not on the board yet.</p>}
+          {offers.map((o) => <AddOffer key={o.type} offer={o} decks={single ? [1] : decks} />)}
+        </div>
+      )}
+      <p className="chapter-done"><span className="chapter-done-mark" data-done={chapter.done} aria-hidden="true"><IconCheck size={11} /></span>{def.doneText}</p>
+    </div>
+  );
+}

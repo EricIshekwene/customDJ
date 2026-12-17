@@ -82,7 +82,7 @@ describe('rule registry', () => {
     const ids = RULES.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const r of RULES) expect(r.bases.length).toBeGreaterThan(0);
-    expect(RULES).toHaveLength(62); // keep in step with the count in knowledge/05-validity-rules.md
+    expect(RULES).toHaveLength(65); // keep in step with the count in knowledge/05-validity-rules.md
   });
 });
 
@@ -121,8 +121,11 @@ describe('controller completeness', () => {
     expect(byRule(v, 'deck.cue')).toHaveLength(0);
     // a deck that can play but has no cue still gets the cue warning; one that has cue but no play, the play error
     const noCue = check(make('controller', completeController().map((m) => (m.type === 'transport' && m.deck === 2 ? { ...m, params: { cue: false } } : m))));
-    // (the play and cue part is already there, so there is no one-tap fix: a note with no fix is a suggestion, finding B10)
-    expect(one(noCue, 'deck.cue')).toMatchObject({ severity: 'info', title: 'Deck 2 has no cue button' });
+    // (the play and cue part is already there, so there is no one-tap fix: it stays "Worth a look" all the same, review R4-2)
+    expect(one(noCue, 'deck.cue')).toMatchObject({ severity: 'warning', title: 'Deck 2 has no cue button' });
+    expect(one(noCue, 'deck.cue').fix).toBeUndefined();
+    expect(noCue.status).toBe('1 issue');
+    expect(noCue.checklist.find((c) => c.id === 'play-cue')).toMatchObject({ done: false, state: 'missing' });
     expect(byRule(noCue, 'deck.play')).toHaveLength(0);
     const noPlay = check(make('controller', completeController().map((m) => (m.type === 'transport' && m.deck === 2 ? { ...m, params: { play: false } } : m))));
     expect(one(noPlay, 'deck.play').title).toBe('Deck 2 has no play button');
@@ -150,16 +153,25 @@ describe('controller completeness', () => {
     expect(nudge.severity).toBe('warning');
     expect(nudge.title).toBe('Deck 1 has no jog and no pitch control');
     expect(nudge.fix).toMatchObject({ kind: 'addModule', type: 'jog', deck: 1 });
+    // named once, and that one item holds both rows open: "Tempo control" is never ticked on a deck without one (N19)
     expect(v.issues.filter((i) => i.ruleId === 'deck.tempo')).toEqual([]);
+    expect(v.checklist.filter((c) => c.id === 'jog' || c.id === 'tempo').map((c) => c.state)).toEqual(['missing', 'missing']);
     expect(errorsOf(v)).toEqual([]);
     expect(v.status.startsWith('Complete')).toBe(false);
   });
 
-  it('missing tempo, jog and pads are suggestions on a button-only controller that has sync (real gear), never errors', () => {
-    const v = check(make('controller', [mod('transport', { deck: 1, params: { sync: true } })]));
-    expect(one(v, 'deck.tempo').severity).toBe('info');
-    expect(one(v, 'deck.nudge').severity).toBe('info');
-    expect(v.issues.filter((i) => i.severity === 'warning').map((i) => i.ruleId)).toEqual(['build.sparse']);
+  it('missing tempo and jog on a button-only controller with sync: suggestions on a real unit, "Worth a look" with a fix on our own base', () => {
+    const real = { id: 'x', brand: 'B', model: 'M', approximate: true };
+    const v = check(make('controller', [mod('transport', { deck: 1, params: { sync: true } })], { inspiredBy: real }));
+    // one item speaks for the jog and the tempo fader, and holds both checklist rows
+    expect(one(v, 'deck.nudge')).toMatchObject({ severity: 'info', title: 'Deck 1 has no jog and no tempo fader' });
+    expect(byRule(v, 'deck.tempo')).toHaveLength(0);
+    expect(v.checklist.filter((c) => c.id === 'jog' || c.id === 'tempo').map((c) => c.state)).toEqual(['optional', 'optional']);
+    expect(v.issues.filter((i) => i.severity === 'warning').map((i) => i.ruleId)).toEqual([]);
+    const own = check(make('controller', [mod('transport', { deck: 1, params: { sync: true } })]));
+    expect(one(own, 'deck.nudge')).toMatchObject({ severity: 'warning', fix: { kind: 'addModule', type: 'jog', deck: 1 } });
+    expect(one(own, 'deck.nudge').fixes?.map((f) => f.label)).toEqual(['Add a jog wheel to deck 1', 'Add a tempo fader to deck 1']);
+    expect(own.checklist.filter((c) => c.id === 'jog' || c.id === 'tempo').map((c) => c.state)).toEqual(['missing', 'missing']);
     expect(one(v, 'deck.hotcues').severity).toBe('info');
     expect(one(v, 'browse.laptop').severity).toBe('info');
     expect(errorsOf(v)).toEqual([]);
@@ -189,9 +201,10 @@ describe('controller completeness', () => {
     expect(i.fix).toMatchObject({ kind: 'addModule', type: 'channel-strip', channel: 3 });
   });
 
-  it('no master level with a sound card is a suggestion; nothing on a MIDI-only controller', () => {
+  it('no master level with a sound card is "Worth a look" (a suggestion on a real unit); nothing on a MIDI-only controller', () => {
     const mods = completeController().filter((m) => m.type !== 'master');
-    expect(one(check(make('controller', mods)), 'mix.master-level').severity).toBe('info');
+    expect(one(check(make('controller', mods)), 'mix.master-level').severity).toBe('warning');
+    expect(one(check(make('controller', mods, { inspiredBy: { id: 'x', brand: 'B', model: 'M', approximate: true } })), 'mix.master-level').severity).toBe('info');
     const midi = check(make('controller', mods, { system: { audio: 'none', headphones: [] } }));
     expect(byRule(midi, 'mix.master-level')).toHaveLength(0);
     expect(byRule(midi, 'mix.headphone-cue')).toHaveLength(0);
@@ -298,7 +311,8 @@ describe('mixer', () => {
     expect(byRule(v, 'mixer.has-decks')).toHaveLength(0);
     expect(v.checklist.map((c) => c.id)).toContain('play-cue');
     // once a mixer carries a deck, that deck is checked like any other (user testing B1)
-    expect(byRule(v, 'deck.tempo')).toHaveLength(1);
+    expect(byRule(v, 'deck.nudge')).toHaveLength(1);
+    expect(v.checklist.filter((c) => c.id === 'jog' || c.id === 'tempo').map((c) => c.state)).toEqual(['missing', 'missing']);
   });
 
   it('a deck on a mixer base still needs play and cue', () => {
@@ -664,14 +678,15 @@ describe('checklist and score', () => {
     expect(v.checklist.every((c) => c.done && c.fix === undefined)).toBe(true);
   });
 
-  it('A5: the score is the checklist: 8 of 9 done is 89, whatever the level of the open row', () => {
-    // (no master section: no headphone level knob, a warning with a fix, which keeps the recommended row open)
+  it('A5: the score is the checklist: 7 of 9 done is 78, whatever the level of the open rows', () => {
+    // (no master section: no headphone level knob and no master level knob, two warnings with a fix, two rows open)
     const v = check(make('controller', completeController().filter((m) => m.type !== 'master')));
     const open = v.checklist.filter((c) => !c.done);
-    expect(open.map((c) => c.id)).toEqual(['headphones']);
+    expect(open.map((c) => c.id)).toEqual(['headphones', 'master']);
+    expect(open.map((c) => c.state)).toEqual(['missing', 'missing']);
     expect(open[0].level).toBe('recommended');
-    expect([v.done, v.total]).toEqual([8, 9]);
-    expect(v.score).toBe(89);
+    expect([v.done, v.total]).toEqual([7, 9]);
+    expect(v.score).toBe(78);
     const required = check(make('controller', completeController(), { system: { masterOut: [] } }));
     expect(required.checklist.filter((c) => !c.done).map((c) => c.id)).toEqual(['master']);
     expect(required.score).toBe(89);
@@ -839,7 +854,8 @@ describe('user testing round 1', () => {
     const off = one(v, 'fit.engraving-off-plate');
     expect(off).toMatchObject({ severity: 'warning', level: 'issue', fix: { kind: 'updateEngraving', engravingId: 'big', label: 'Shrink it to fit' } });
     expect(off.detail).toMatch(/about \d+ mm long/);
-    expect(v.score).toBe(100); // a warning about text does not reopen a checklist row, but the build no longer reads "complete"
+    // text that runs off the faceplate does not fit: the "Everything fits" row is open for as long as the issue is listed (R4-3)
+    expect(v.checklist.filter((c) => !c.done).map((c) => [c.id, c.state])).toEqual([['fit', 'missing']]);
     expect(v.status).toMatch(/issue/);
     const after = check(resolveBuild(applyEngravingFix(b, off)));
     expect(byRule(after, 'fit.engraving-off-plate')).toHaveLength(0);

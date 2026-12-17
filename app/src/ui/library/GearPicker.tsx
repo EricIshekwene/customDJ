@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { KeyboardEvent } from 'react';
 import { LIBRARY_DISCLAIMER, buildFromLibrary, loadLibrary, searchLibrary } from '../../core/library';
 import type { LibCategory, LibraryEntry } from '../../core/library';
@@ -8,7 +9,8 @@ import { Dropdown } from '../controls/Inputs';
 import { IconAlert, IconClose, IconSearch } from '../icons';
 import { showUndoToast } from '../Toast';
 import { PHONE_QUERY, useUi } from '../uiState';
-import { gearMeta, gearTitle, plural } from './format';
+import { isUntouched } from '../steps/Base';
+import { ESTIMATE_ORIGIN_NOTE, gearMeta, gearTitle, plural } from './format';
 
 /** How many rows show at first, and how many each "Show more" adds. */
 const FIRST = 8;
@@ -42,8 +44,13 @@ const POPULAR = [
 const isHandLaid = (e: LibraryEntry): boolean => (e as { handLaid?: unknown }).handLaid === true;
 
 /* The list is fetched once per session and shared by every mount of the Base step. */
-type Loaded = { state: 'loading' } | { state: 'ready'; list: LibraryEntry[] } | { state: 'error' };
+type Loaded = { state: 'loading' } | { state: 'ready'; list: LibraryEntry[] } | { state: 'error' } | { state: 'empty' };
 let cached: LibraryEntry[] | null = null;
+/** An empty answer is asked for again this many times, this far apart, before the panel says so and offers "Try again". */
+const EMPTY_TRIES = 3;
+const EMPTY_WAIT_MS = 1500;
+/** A list that has not arrived after this long is treated as failed: never an endless "loading". */
+const LOAD_TIMEOUT_MS = 15000;
 
 function useLibrary(): Loaded & { retry(): void } {
   const [loaded, setLoaded] = useState<Loaded>(() => (cached ? { state: 'ready', list: cached } : { state: 'loading' }));
@@ -53,18 +60,21 @@ function useLibrary(): Loaded & { retry(): void } {
     let alive = true;
     let timer = 0;
     let tries = 0;
+    const giveUp = window.setTimeout(() => { if (alive && !cached) { alive = false; setLoaded({ state: 'error' }); } }, LOAD_TIMEOUT_MS);
     const run = () => {
-      loadLibrary().then((list) => {
+      let asked: Promise<LibraryEntry[]>;
+      try { asked = loadLibrary(); } catch (e) { asked = Promise.reject(e); }
+      asked.then((list) => {
         if (!alive) return;
-        if (list.length > 0) { cached = list; setLoaded({ state: 'ready', list }); return; }
-        // an empty list means the data is not there yet: say it is loading and look again a few times
-        setLoaded({ state: 'ready', list: [] });
+        if (Array.isArray(list) && list.length > 0) { cached = list; window.clearTimeout(giveUp); setLoaded({ state: 'ready', list }); return; }
+        // an empty list: the data may not be there yet. Ask again a few times, then say so with a way to try again.
         tries += 1;
-        if (tries < 6) timer = window.setTimeout(run, 2500);
-      }).catch(() => { if (alive) setLoaded({ state: 'error' }); });
+        if (tries < EMPTY_TRIES) timer = window.setTimeout(run, EMPTY_WAIT_MS);
+        else { window.clearTimeout(giveUp); setLoaded({ state: 'empty' }); }
+      }).catch(() => { if (alive) { window.clearTimeout(giveUp); setLoaded({ state: 'error' }); } });
     };
     run();
-    return () => { alive = false; window.clearTimeout(timer); };
+    return () => { alive = false; window.clearTimeout(timer); window.clearTimeout(giveUp); };
   }, [attempt]);
   return { ...loaded, retry: () => { setLoaded({ state: 'loading' }); setAttempt((n) => n + 1); } };
 }
@@ -78,6 +88,12 @@ function startFromBuild(build: Build): void {
   const startFrom = (store as { startFrom?: (b: Build) => void }).startFrom;
   if (typeof startFrom === 'function') startFrom(build);
   else store.loadBuild(build);
+}
+
+/** The name of the build that a load would replace, as the stage title shows it. */
+function lostName(): string {
+  const b = useBuilder.getState().build;
+  return (b.name || '').trim() || 'your build';
 }
 
 /** The element that scrolls the step: the panel body on a desktop, the page on a phone. */
@@ -150,6 +166,35 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
   const clear = () => { setText(''); setQuery(''); setShown(FIRST); inputRef.current?.focus(); };
   const showAll = () => { setChip('all'); setBrand(''); setShown(FIRST); };
 
+  /** A row or a quick pick was tapped: ask first when the build on screen has changes that would be lost. */
+  const [pending, setPending] = useState<LibraryEntry | null>(null);
+  const keepRef = useRef<HTMLButtonElement>(null);
+  const askedFrom = useRef<HTMLElement | null>(null);
+  const pick = (e: LibraryEntry) => {
+    if (busy) return;
+    if (isUntouched(useBuilder.getState().build)) { void load(e); return; }
+    askedFrom.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setPending(e);
+  };
+  const keep = () => { setPending(null); askedFrom.current?.focus(); };
+  useEffect(() => {
+    if (!pending) return;
+    keepRef.current?.focus();
+    const onKey = (ev: globalThis.KeyboardEvent) => {
+      if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); keep(); }
+      // two buttons: Tab goes back and forth between them and never leaves the question
+      else if (ev.key === 'Tab') {
+        const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.gear-confirm button'));
+        if (buttons.length === 0) return;
+        ev.preventDefault();
+        const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
+        buttons[(at + (ev.shiftKey ? buttons.length - 1 : 1)) % buttons.length]?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [pending]);
+
   const load = async (e: LibraryEntry) => {
     if (busy) return;
     setBusy(e.id);
@@ -172,7 +217,7 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
       // say so once the new model has drawn: on a slow device the 3D view takes a moment, and the toast's
       // few seconds with Undo should not be spent behind that
       const loaded = useBuilder.getState().build;
-      const say = () => { if (useBuilder.getState().build === loaded) showUndoToast(`Started from a layout based on the ${gearTitle(e)}`); };
+      const say = () => { if (useBuilder.getState().build === loaded) showUndoToast(`Started from a layout in the style of ${gearTitle(e)}`, true); };
       requestAnimationFrame(() => requestAnimationFrame(say));
       if (before !== undefined) {
         const hold = () => {
@@ -219,13 +264,13 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
     <div className="gear" data-ready={ready}>
       {popular.length > 0 && (
         <div className="gear-popular" role="group" aria-label="Popular starting points">
-          <span className="gear-popular-label">Popular</span>
+          <span className="gear-popular-label">Popular layouts, in the style of</span>
           <div className="gear-popular-row">
             {popular.map((e) => (
               <button
                 key={e.id} type="button" className="chip gear-pop" aria-pressed={e.id === currentId} data-busy={busy === e.id || undefined}
-                aria-label={`Start from a layout based on the ${gearTitle(e)}`} title={`${gearTitle(e)}${gearMeta(e) ? ` · ${gearMeta(e)}` : ''}`}
-                onClick={() => { void load(e); }}
+                aria-label={`Start from a layout in the style of ${gearTitle(e)}`} title={`${gearTitle(e)}${gearMeta(e) ? ` · ${gearMeta(e)}` : ''}`}
+                onClick={() => pick(e)}
               >
                 {e.model}
               </button>
@@ -237,13 +282,15 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
         <IconSearch size={18} />
         <span className="sr-only">Search real gear</span>
         <input
-          ref={inputRef} type="search" placeholder="Search by brand or model" value={text} autoComplete="off" spellCheck={false} enterKeyHint="search"
+          ref={inputRef} type="search" placeholder="Search by maker or model" value={text} autoComplete="off" spellCheck={false} enterKeyHint="search"
           onChange={(ev) => setText(ev.target.value)} onKeyDown={onSearchKey}
         />
         {text && (
           <button type="button" className="search-clear" aria-label="Clear search" onClick={clear}><IconClose size={14} /></button>
         )}
       </label>
+      {/* seen before the first row: what these layouts are, and that no brand is involved */}
+      <p className="gear-disclaimer gear-disclaimer-top">{LIBRARY_DISCLAIMER}</p>
 
       <div className="gear-chips" role="group" aria-label="Kind of gear">
         {CHIPS.map((c) => (
@@ -260,8 +307,8 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
       <div className="gear-bar">
         <p className="gear-count num" role="status" aria-live="polite">{countLine}</p>
         <Dropdown
-          label="Brand" value={brand}
-          options={[{ value: '', label: 'All brands' }, ...brands.map(([b, n]) => ({ value: b, label: `${b} (${n})` }))]}
+          label="Maker" value={brand}
+          options={[{ value: '', label: 'All makers' }, ...brands.map(([b, n]) => ({ value: b, label: `${b} (${n})` }))]}
           onChange={(v) => { setBrand(v); setShown(FIRST); }}
         />
       </div>
@@ -275,25 +322,34 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
             <button type="button" className="btn btn-small btn-fill" onClick={lib.retry}>Try again</button>
           </div>
         )}
-        {lib.state !== 'error' && !ready && (
+        {lib.state === 'empty' && (
+          <div className="gear-empty" role="alert">
+            <span className="gear-empty-icon"><IconAlert size={20} /></span>
+            <p className="gear-empty-title">The gear list came back empty</p>
+            <p className="gear-empty-sub">Nothing is wrong with your build. Try again, or use our own starting points above.</p>
+            <button type="button" className="btn btn-small btn-fill" onClick={lib.retry}>Try again</button>
+          </div>
+        )}
+        {lib.state === 'loading' && (
           <div className="gear-empty" role="status">
             <span className="gear-spinner gear-spinner-l" aria-hidden="true" />
             <p className="gear-empty-title">The gear list is loading</p>
             <p className="gear-empty-sub">It shows up here in a moment.</p>
           </div>
         )}
+        {ready && results.length > 0 && <p className="gear-list-head" id="gear-list-head">Layouts in the style of:</p>}
         {ready && results.length === 0 && (
           <div className="gear-empty" role="status">
             <span className="gear-empty-icon"><IconSearch size={20} /></span>
             <p className="gear-empty-title">{query ? `No matches for “${query}”` : 'Nothing matches these filters'}</p>
             {filtered && anywhere > 0 ? (
               <>
-                <p className="gear-empty-sub">{query ? plural(anywhere, 'match', 'matches') : plural(anywhere, 'unit', 'units')} in other kinds or brands of gear.</p>
+                <p className="gear-empty-sub">{query ? plural(anywhere, 'match', 'matches') : plural(anywhere, 'unit', 'units')} in other kinds or makers of gear.</p>
                 <button type="button" className="btn btn-small btn-fill" onClick={showAll}>Search all gear</button>
               </>
             ) : (
               <>
-                <p className="gear-empty-sub">Check the spelling, or try a brand or a model name.</p>
+                <p className="gear-empty-sub">Check the spelling, or try a maker or a model name.</p>
                 {text && <button type="button" className="btn btn-small btn-fill" onClick={clear}>Clear search</button>}
               </>
             )}
@@ -305,8 +361,9 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
           return (
             <button
               key={e.id} type="button" className="gear-row" aria-pressed={e.id === currentId} aria-busy={isBusy || undefined}
-              data-busy={isBusy || undefined} data-id={e.id} title={e.blurb || undefined}
-              onClick={() => { void load(e); }}
+              data-busy={isBusy || undefined} data-id={e.id} title={gearTitle(e)}
+              aria-label={`In the style of ${gearTitle(e)}${meta ? `. ${meta}` : ''}`}
+              onClick={() => pick(e)}
             >
               <span className="gear-row-title">{gearTitle(e)}</span>
               <span className="gear-row-meta num">
@@ -335,10 +392,31 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
 
       <div className="gear-foot">
         {credit && (
-          <p className="gear-credit">Your build started from a layout based on the {gearTitle(credit)}.</p>
+          <>
+            <p className="gear-credit">Your build started from a layout in the style of {gearTitle(credit)}.</p>
+            <p className="gear-credit gear-price-note">{ESTIMATE_ORIGIN_NOTE}</p>
+          </>
         )}
-        <p className="gear-disclaimer">{LIBRARY_DISCLAIMER}</p>
       </div>
+      {pending && createPortal(
+        <div className="confirm-layer gear-confirm-layer" onClick={(ev) => { if (ev.target === ev.currentTarget) keep(); }}>
+          <div className="confirm confirm-sheet gear-confirm" role="alertdialog" aria-modal="true" aria-labelledby="gear-confirm-title" aria-describedby="gear-confirm-text">
+            <div className="confirm-inner">
+              <div>
+                <p className="confirm-title" id="gear-confirm-title">Replace your current build?</p>
+                <p className="confirm-text" id="gear-confirm-text">
+                  Starting from a layout in the style of {gearTitle(pending)} clears “{lostName()}”, the build you have now. You can undo it afterwards.
+                </p>
+              </div>
+              <div className="button-row">
+                <button ref={keepRef} type="button" className="btn btn-small btn-fill" onClick={keep}>Keep my build</button>
+                <button type="button" className="btn btn-small btn-primary" onClick={() => { const e = pending; setPending(null); askedFrom.current?.focus(); void load(e); }}>Replace</button>
+              </div>
+            </div>
+          </div>
+        </div>,
+        document.body,
+      )}
     </div>
   );
 }

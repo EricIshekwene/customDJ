@@ -1,8 +1,8 @@
-import { SIZE_LIMITS } from './defaults';
+import { SIZE_LIMITS, WALL_MARGIN, faceOf, sectionsOf, wallSize } from './defaults';
 import { getModuleDef } from './registry';
 import { resolveBuild } from './resolve';
 import { asSpacing, denser, type Spacing } from './catalog/spacing';
-import type { Build, PlacedModule, ResolvedBuild } from './types';
+import type { Build, Chassis, ChassisSection, ModuleFace, PlacedModule, ResolvedBuild } from './types';
 
 /** Gap kept between modules and to the chassis edge, mm. */
 export const MODULE_GAP = 6;
@@ -46,7 +46,8 @@ export function findFreeSpot(
   r: ResolvedBuild, w: number, h: number, ignoreId?: string, near?: { x: number; y: number },
 ): { x: number; y: number } {
   const { width, depth } = r.build.chassis;
-  const others = r.modules.filter((m) => m.placed.id !== ignoreId).map((m) => m.bounds);
+  // the faceplate only: parts on the front or rear wall are on another surface
+  const others = r.modules.filter((m) => m.placed.id !== ignoreId && faceOf(m.placed) === 'top').map((m) => m.bounds);
   const x0 = Math.ceil(EDGE_MARGIN / GRID) * GRID;
   for (const gap of [MODULE_GAP, MODULE_GAP / 2, 0]) {
     let best: { x: number; y: number } | null = null;
@@ -96,6 +97,8 @@ export interface LayoutReport {
   message: string;
   /** true when the action was refused (a fix that would not help, no room in the largest body): `message` says why */
   refused?: boolean;
+  /** the body changed size and the faceplate panels (chassis.sections) were scaled with it; `message` says so */
+  sectionsScaled?: boolean;
 }
 
 export function layoutReport(before: Build, after: Build): LayoutReport {
@@ -114,7 +117,10 @@ export function layoutReport(before: Build, after: Build): LayoutReport {
     else if (shrank) message = `Body trimmed to ${w} × ${d} mm`;
     else message = 'Layout tidied, body size unchanged';
   }
-  return { changed, width: after.chassis.width, depth: after.chassis.depth, grew, shrank, widthDelta, depthDelta, message };
+  const sectionsScaled = (widthDelta !== 0 || depthDelta !== 0) && sectionsOf(after.chassis).length > 0
+    && JSON.stringify(before.chassis.sections ?? []) !== JSON.stringify(after.chassis.sections ?? []);
+  if (sectionsScaled) message = `${message ? `${message}. ` : ''}${SECTIONS_SCALED}`;
+  return { changed, width: after.chassis.width, depth: after.chassis.depth, grew, shrank, widthDelta, depthDelta, message, ...(sectionsScaled ? { sectionsScaled } : {}) };
 }
 
 /** Shift function that closes every completely empty band wider than BAND_KEEP along one axis. */
@@ -149,6 +155,9 @@ export const overLimits = (c: { width: number; depth: number }): boolean =>
 
 /** fitChassis without the upper size limit: callers must check `overLimits` and refuse the result when it is true */
 export function fitChassisRaw(build: Build, shrink = true, edge = EDGE_MARGIN, bandKeep = BAND_KEEP): Build {
+  return faced(build, (top) => fitTopRaw(top, shrink, edge, bandKeep)) ?? build;
+}
+function fitTopRaw(build: Build, shrink: boolean, edge: number, bandKeep: number): Build {
   const r = resolveBuild(build);
   if (r.modules.length === 0) return build;
   const sx = shrink ? closeBands(r.modules.map((m) => [m.bounds.x, m.bounds.x + m.bounds.w]), bandKeep) : (v: number) => v;
@@ -468,6 +477,10 @@ export function autoArrange(build: Build, opts: ArrangeOpts = {}): Build {
  * returns is used whether or not the target was hit).
  */
 export function tryArrange(build: Build, opts: ArrangeOpts = {}): Build | null {
+  // the faceplate is arranged on its own; front and rear parts are then laid along their wall (see joinFaces)
+  return faced(build, (top) => arrangeTop(top, opts), true);
+}
+function arrangeTop(build: Build, opts: ArrangeOpts): Build | null {
   if (opts.target) return arrangeToTarget(build, opts.target, opts).build;
   const b = opts.spacing ? withSpacingAll(build, opts.spacing) : build;
   const first = arrangeWith(b, opts.gap ?? MODULE_GAP, opts.edge ?? EDGE_MARGIN);
@@ -525,6 +538,11 @@ const TARGET_STEPS: Array<[Spacing | 'asis', number, number]> = [
  * that is the target grown just enough. opts.spacing = start at that spacing; opts.gap / opts.edge = try only those.
  */
 export function arrangeToTarget(build: Build, target: { width: number; depth: number }, opts: ArrangeOpts = {}): TargetResult {
+  const res = arrangeToTargetTop(topOnly(build), target, opts);
+  const joined = faced(build, () => res.build, true) ?? build;
+  return joined === res.build ? res : { ...res, build: joined, width: joined.chassis.width, depth: joined.chassis.depth };
+}
+function arrangeToTargetTop(build: Build, target: { width: number; depth: number }, opts: ArrangeOpts = {}): TargetResult {
   const want: Size = { width: clamp(target.width, SIZE_LIMITS.width[0], SIZE_LIMITS.width[1]), depth: clamp(target.depth, SIZE_LIMITS.depth[0], SIZE_LIMITS.depth[1]) };
   // fitted bodies end on even millimetres: a 361.4 mm target is met by a 362 mm fit (the edge margin gives the 0.6 mm)
   const size: Size = { width: Math.ceil(want.width / GRID - 0.001) * GRID, depth: Math.ceil(want.depth / GRID - 0.001) * GRID };
@@ -946,3 +964,221 @@ export function layoutFromHints(
   if (sound) return finish(start, true, 'kept');
   return finish(place(cur, res.pos), false, 'failed');
 }
+
+
+/* ------------------------------------------------------------------ */
+/* Faces and sections (round 7, core/BODY.md)                           */
+/* ------------------------------------------------------------------ */
+
+/** the end of a layout report's message when the faceplate panels were scaled with the body */
+export const SECTIONS_SCALED = 'Panels resized to match.';
+
+const isTop = (m: PlacedModule): boolean => faceOf(m) === 'top';
+const half = (v: number): number => Math.round(v * 2) / 2;
+const cents = (v: number): number => Math.round(v * 100) / 100;
+
+/** The build with its faceplate (top) parts only. The same object when it has no front or rear parts. */
+export function topOnly(b: Build): Build {
+  return b.modules.every(isTop) ? b : { ...b, modules: b.modules.filter(isTop) };
+}
+
+/**
+ * Section rectangles scaled from one body size to another (each axis by its own factor), 0.01 mm precision.
+ * The same array when there is nothing to scale.
+ */
+export function scaleSections(sections: ChassisSection[] | undefined, from: { width: number; depth: number }, to: { width: number; depth: number }): ChassisSection[] | undefined {
+  if (!Array.isArray(sections) || sections.length === 0) return sections;
+  if (!(from.width > 0) || !(from.depth > 0) || (from.width === to.width && from.depth === to.depth)) return sections;
+  const kx = to.width / from.width; const ky = to.depth / from.depth;
+  return sections.map((sec) => ({ ...sec, x: cents(sec.x * kx), y: cents(sec.y * ky), w: cents(sec.w * kx), h: cents(sec.h * ky) }));
+}
+
+/**
+ * `after` with its faceplate panels scaled to its body size when that differs from `before`'s and the panels were
+ * not changed in between. `origin` (optional) is the chassis to scale FROM instead of `before`: a slider scrub
+ * passes the body as it was when the scrub began, so scrubbing up and back ends exactly where it started.
+ */
+export function withScaledSections(before: Build, after: Build, origin?: Chassis): Build {
+  if (after === before || after.chassis.sections !== before.chassis.sections) return after;
+  const from = origin ?? before.chassis;
+  if (!Array.isArray(from.sections) || from.sections.length === 0) return after;
+  const scaled = scaleSections(from.sections, from, after.chassis);
+  return scaled === after.chassis.sections ? after : { ...after, chassis: { ...after.chassis, sections: scaled } };
+}
+
+interface WallPart { m: PlacedModule; w: number; h: number }
+function wallParts(b: Build, face: ModuleFace): WallPart[] {
+  const mine = b.modules.filter((m) => faceOf(m) === face);
+  if (mine.length === 0) return [];
+  const size = new Map(resolveBuild({ ...b, modules: mine }).modules.map((m) => [m.placed.id, m.bounds]));
+  return mine.filter((m) => size.has(m.id)).map((m) => ({ m, w: size.get(m.id)!.w, h: size.get(m.id)!.h }));
+}
+
+/**
+ * What the front and rear wall parts need of the body as they stand: `width` = the narrowest body that still holds
+ * them side by side where they are (their span plus the wall's end margins), `height` = the lowest shell their
+ * tallest part fits on. 0 when there are no wall parts. Fit and auto-arrange never go below `width`.
+ */
+export function wallNeeds(b: Build): { width: number; height: number } {
+  let width = 0; let height = 0;
+  for (const face of ['front', 'rear'] as const) {
+    const parts = wallParts(b, face);
+    if (parts.length === 0) continue;
+    const wall = wallSize(b.chassis, face);
+    const span = Math.max(...parts.map((p) => p.m.x + p.w)) - Math.min(...parts.map((p) => p.m.x));
+    width = Math.max(width, Math.max(span, ...parts.map((p) => p.w)) + 2 * wall.x0);
+    // what the wall loses to its margins, tray and raised rear section stays the same when the shell grows
+    const lost = wall.fullHeight - wall.height - (wall.fullHeight - (b.chassis.height ?? 0));
+    height = Math.max(height, Math.max(...parts.map((p) => p.h)) + lost);
+  }
+  return { width: Math.ceil(width - 0.001), height: Math.ceil(height - 0.001) };
+}
+
+const wallTidy = (parts: WallPart[], wall: { x0: number; y0: number; width: number; height: number }): boolean => {
+  for (const p of parts) {
+    if (p.m.x < wall.x0 - 0.01 || p.m.x + p.w > wall.x0 + wall.width + 0.01) return false;
+    if (p.m.y < wall.y0 - 0.01 || (p.m.y + p.h > wall.y0 + wall.height + 0.01 && p.m.y > wall.y0 + 0.01)) return false;
+  }
+  for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) {
+    const a = parts[i]; const c = parts[j];
+    if (a.m.x < c.m.x + c.w - 0.01 && a.m.x + a.w > c.m.x + 0.01 && a.m.y < c.m.y + c.h - 0.01 && a.m.y + a.h > c.m.y + 0.01) return false;
+  }
+  return true;
+};
+
+/**
+ * Keep every front and rear part on its wall. Parts that already sit inside their wall without overlapping stay
+ * exactly where they are. Otherwise: `relay` false = each part is pushed back inside the wall (the group keeps its
+ * shape when it fits); `relay` true (auto-arrange) = the parts of that wall are laid in a row, in their left to
+ * right order, as close to where they were as the row allows. The body is widened (never past SIZE_LIMITS) when a
+ * wall is too short for its parts. Returns the same object when nothing had to move.
+ */
+export function settleWalls(b: Build, relay = false): Build {
+  if (b.modules.every(isTop)) return b;
+  let out = b;
+  // a body too narrow for its wall parts grows first; the faceplate layout keeps its place in the middle
+  const need = Math.min(wallNeedWidth(b, relay), SIZE_LIMITS.width[1]);
+  if (need > out.chassis.width + 0.01) {
+    const width = Math.ceil(need / GRID) * GRID;
+    const dx = snap((width - out.chassis.width) / 2);
+    out = withScaledSections(out, {
+      ...out, chassis: { ...out.chassis, width },
+      modules: out.modules.map((m) => (dx ? { ...m, x: m.x + dx } : m)),
+      engravings: (out.engravings ?? []).map((e) => (dx ? { ...e, x: e.x + dx } : e)),
+    });
+  }
+  const moved = new Map<string, { x: number; y: number }>();
+  for (const face of ['front', 'rear'] as const) {
+    const parts = wallParts(out, face).sort((a, c) => a.m.x - c.m.x);
+    if (parts.length === 0) continue;
+    const wall = wallSize(out.chassis, face);
+    if (wallTidy(parts, wall)) continue;
+    const lo = wall.x0; const hi = wall.x0 + wall.width;
+    const xs = parts.map((p) => p.m.x);
+    if (relay) {
+      const total = parts.reduce((sum, p) => sum + p.w, 0);
+      const gap = parts.length > 1 ? Math.max(0, Math.min(MODULE_GAP, Math.floor(((wall.width - total) / (parts.length - 1)) * 2) / 2)) : 0;
+      // push right past the neighbour on the left, then back left from the far end
+      for (let i = 0; i < parts.length; i++) xs[i] = Math.max(xs[i], i === 0 ? lo : xs[i - 1] + parts[i - 1].w + gap);
+      for (let i = parts.length - 1; i >= 0; i--) xs[i] = Math.max(lo, Math.min(xs[i], i === parts.length - 1 ? hi - parts[i].w : xs[i + 1] - gap - parts[i].w));
+    } else {
+      // slide the whole group back when it fits, then each part on its own
+      const min = Math.min(...xs); const max = Math.max(...parts.map((p, i) => xs[i] + p.w));
+      const shift = max - min <= wall.width + 0.01 ? Math.max(lo - min, 0) + Math.min(hi - max, 0) : 0;
+      for (let i = 0; i < parts.length; i++) xs[i] = Math.max(lo, Math.min(xs[i] + shift, hi - parts[i].w));
+    }
+    parts.forEach((p, i) => {
+      const x = half(xs[i]);
+      const y = half(Math.max(wall.y0, Math.min(p.m.y, wall.y0 + wall.height - p.h)));
+      if (x !== p.m.x || y !== p.m.y) moved.set(p.m.id, { x, y });
+    });
+  }
+  if (moved.size === 0) return out;
+  return { ...out, modules: out.modules.map((m) => (moved.has(m.id) ? { ...m, ...moved.get(m.id)! } : m)) };
+}
+
+/** the body width the wall parts need: as they stand, or (relay) side by side in a row when they are not tidy */
+function wallNeedWidth(b: Build, relay: boolean): number {
+  let width = 0;
+  for (const face of ['front', 'rear'] as const) {
+    const parts = wallParts(b, face);
+    if (parts.length === 0) continue;
+    const wall = wallSize(b.chassis, face);
+    if (wallTidy(parts, wall)) continue;
+    const row = parts.reduce((sum, p) => sum + p.w, 0) + 2 * (parts.length - 1);
+    const span = Math.max(...parts.map((p) => p.m.x + p.w)) - Math.min(...parts.map((p) => p.m.x));
+    width = Math.max(width, (relay ? row : Math.max(Math.min(span, row), ...parts.map((p) => p.w))) + 2 * wall.x0);
+  }
+  return width;
+}
+
+/**
+ * A free place for a w x h part on a wall: the free stretch nearest to `nearX` (wall mm; default the middle of the
+ * wall), vertically centred in the usable band. null when the part is taller than the band or the wall is full.
+ */
+export function wallSpot(b: Build, face: Exclude<ModuleFace, 'top'>, w: number, h: number, nearX?: number, ignoreId?: string): { x: number; y: number } | null {
+  const wall = wallSize(b.chassis, face);
+  if (h > wall.height + 0.01 || w > wall.width + 0.01) return null;
+  const others = wallParts(b, face).filter((p) => p.m.id !== ignoreId);
+  const want = nearX ?? wall.x0 + wall.width / 2;
+  for (const gap of [MODULE_GAP, 2, 0]) {
+    let best: number | null = null;
+    for (let x = wall.x0; x + w <= wall.x0 + wall.width + 0.01; x += 0.5) {
+      if (others.some((o) => x < o.m.x + o.w + gap - 0.01 && x + w + gap > o.m.x + 0.01)) continue;
+      if (best === null || Math.abs(x + w / 2 - want) < Math.abs(best + w / 2 - want)) best = x;
+    }
+    if (best !== null) return { x: half(best), y: half(wall.y0 + Math.max(0, (wall.height - h) / 2)) };
+  }
+  return null;
+}
+
+/**
+ * Put the wall parts of `before` back after a faceplate operation that ran on `topOnly(before)`: the saved order of
+ * the parts is kept, new parts go to the end, and the walls are settled for the new body. The body is never left
+ * narrower than the wall parts need. When the operation shifted every faceplate part sideways by the same amount
+ * and the body changed width (it grew or was trimmed on the left), the wall parts shift with them.
+ */
+export function joinFaces(before: Build, afterTop: Build, relay = false): Build {
+  const had = new Set(before.modules.map((m) => m.id));
+  const top = new Map(afterTop.modules.map((m) => [m.id, m]));
+  let dx = 0;
+  if (!relay && afterTop.chassis.width !== before.chassis.width) {
+    const shifts = before.modules.filter((m) => isTop(m) && top.has(m.id)).map((m) => top.get(m.id)!.x - m.x);
+    if (shifts.length > 0 && shifts.every((v) => Math.abs(v - shifts[0]) < 0.01)) dx = shifts[0];
+  }
+  const modules: PlacedModule[] = [];
+  for (const m of before.modules) {
+    if (!isTop(m)) modules.push(dx ? { ...m, x: m.x + dx } : m);
+    else if (top.has(m.id)) modules.push(top.get(m.id)!);
+  }
+  for (const m of afterTop.modules) if (!had.has(m.id)) modules.push(m);
+  let out: Build = { ...afterTop, modules };
+  // never narrower than the parts on the walls need
+  const need = Math.min(wallNeeds(out).width, SIZE_LIMITS.width[1]);
+  if (need > out.chassis.width + 0.01) {
+    const width = Math.ceil(need / GRID) * GRID;
+    const pad = snap((width - out.chassis.width) / 2);
+    out = {
+      ...out, chassis: { ...out.chassis, width },
+      modules: out.modules.map((m) => (pad && isTop(m) ? { ...m, x: m.x + pad } : m)),
+      engravings: (out.engravings ?? []).map((e) => (pad ? { ...e, x: e.x + pad } : e)),
+    };
+  }
+  return settleWalls(out, relay);
+}
+
+/**
+ * Run a faceplate operation on the top parts only, put the wall parts back, and scale the faceplate panels when the
+ * body changed size. A build with no wall parts and no sections goes straight through (`fn`'s own result).
+ */
+export function faced(build: Build, fn: (top: Build) => Build | null, relay = false): Build | null {
+  const top = topOnly(build);
+  const out = fn(top);
+  if (!out) return null;
+  if (top === build) return withScaledSections(build, out);
+  const joined = out === top ? settleWalls(build, relay) : joinFaces(build, out, relay);
+  return withScaledSections(build, joined);
+}
+
+/** `WALL_MARGIN`, re-exported for callers that only import the arranger */
+export { WALL_MARGIN };

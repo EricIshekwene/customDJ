@@ -1,4 +1,5 @@
-import type { BaseKind, Connector, SystemSpec } from './types';
+import { wallSize } from './defaults';
+import type { BaseKind, Build, Connector, SystemSpec } from './types';
 
 export interface PanelConnector {
   connector: Connector;
@@ -16,8 +17,13 @@ export function deriveConnectors(s: SystemSpec, base?: BaseKind): PanelConnector
   const out: PanelConnector[] = [];
   if (s.power === 'internal-psu') out.push({ connector: 'iec', face: 'rear', label: 'AC IN' });
   if (s.power === 'dc-adapter') out.push({ connector: 'dc-in', face: 'rear', label: 'DC IN' });
+  // a battery is charged over USB: a unit with no USB socket at all gets one for the charger (no mains or DC inlet)
+  if (s.power === 'battery' && !(s.usbPorts > 0)) out.push({ connector: 'usb-c', face: 'rear', label: 'CHARGE' });
   for (let i = 0; i < s.usbPorts; i++) out.push({ connector: 'usb-c', face: 'rear', label: s.usbPorts > 1 ? `USB ${String.fromCharCode(65 + i)}` : 'USB' });
   if (s.link) out.push({ connector: 'ethernet', face: 'rear', label: 'LINK' });
+  // 5-pin MIDI sockets: in, out, thru, then numbered
+  const midi = Math.min(8, Math.max(0, Math.round(typeof s.midiPorts === 'number' && Number.isFinite(s.midiPorts) ? s.midiPorts : 0)));
+  for (let i = 0; i < midi; i++) out.push({ connector: 'midi-din', face: 'rear', label: MIDI_LABELS[i] ?? `MIDI ${i + 1}` });
   if (s.audio !== 'none') {
     for (const m of s.masterOut) {
       out.push({ connector: m === 'xlr' ? 'xlr-pair' : m === 'rca' ? 'rca-pair' : 'trs-pair', face: 'rear', label: turntable ? 'PHONO / LINE' : 'MASTER' });
@@ -32,4 +38,92 @@ export function deriveConnectors(s: SystemSpec, base?: BaseKind): PanelConnector
   }
   for (let i = 0; i < s.mediaSlots; i++) out.push({ connector: i === 0 ? 'usb-a' : i === 1 ? 'sd' : 'usb-a', face: 'front', label: i === 1 ? 'SD' : 'USB MEDIA' });
   return out;
+}
+
+const MIDI_LABELS = ['MIDI IN', 'MIDI OUT', 'MIDI THRU'];
+
+/** plain name of each power choice, for lists and the Review step */
+export const POWER_LABEL: Record<SystemSpec['power'], string> = {
+  'usb-bus': 'USB bus power', 'dc-adapter': 'DC adapter', 'internal-psu': 'Internal supply', battery: 'Rechargeable battery',
+};
+
+/**
+ * The panel cut-out each socket needs, mm (w along the wall, h up the wall, with its flange or bezel). Used by
+ * socketsFit; the 3D scene may use it for spacing.
+ */
+export const SOCKET_SIZE: Record<Connector, { w: number; h: number }> = {
+  'usb-c': { w: 12, h: 6 }, 'usb-b': { w: 14, h: 13 }, 'usb-a': { w: 16, h: 8 }, sd: { w: 28, h: 5 },
+  'xlr-pair': { w: 56, h: 31 }, 'rca-pair': { w: 28, h: 12 }, 'trs-pair': { w: 36, h: 14 }, 'rca-in-pair': { w: 28, h: 12 },
+  'phones-6.35': { w: 16, h: 14 }, 'phones-3.5': { w: 10, h: 8 }, 'mic-combo': { w: 28, h: 31 },
+  ethernet: { w: 18, h: 15 }, 'dc-in': { w: 12, h: 12 }, iec: { w: 32, h: 24 }, 'ground-post': { w: 10, h: 10 },
+  'midi-din': { w: 20, h: 18 },
+};
+
+export interface WallFit {
+  /** height the tallest socket on this wall needs, mm (0 = no sockets here) */
+  needed: number;
+  /** usable height of the wall, mm (wallSize in core/defaults) */
+  available: number;
+  /** the socket that needs the most height */
+  tallest: Connector | null;
+  fits: boolean;
+}
+export interface SocketsFit {
+  /** every socket fits the wall it is on */
+  fits: boolean;
+  front: WallFit;
+  rear: WallFit;
+  /** the smallest `chassis.height` (mm, whole) at which everything fits; equals the current height or less when it already does */
+  minHeight: number;
+}
+
+/**
+ * R4-15: is each wall tall enough for the sockets the system puts on it? A 10 mm body with a mains inlet and XLR
+ * outputs is not. The rule that reports it belongs to the rules engine; `minHeight` is the height its fix should set.
+ */
+export function socketsFit(build: Pick<Build, 'chassis' | 'system' | 'base'>): SocketsFit {
+  const sockets = deriveConnectors(build.system, build.base);
+  const side = (face: 'front' | 'rear'): WallFit & { lost: number } => {
+    const wall = wallSize(build.chassis, face);
+    let needed = 0; let tallest: Connector | null = null;
+    for (const c of sockets) {
+      if (c.face !== face) continue;
+      const h = SOCKET_SIZE[c.connector]?.h ?? 0;
+      if (h > needed) { needed = h; tallest = c.connector; }
+    }
+    // what margins, an inset tray and a raised rear section take from (or add to) the shell height stays as it is when the shell grows
+    return { needed, available: wall.height, tallest, fits: needed <= wall.height + 0.01, lost: build.chassis.height - wall.height };
+  };
+  const front = side('front'); const rear = side('rear');
+  const minHeight = Math.max(0, Math.ceil(Math.max(front.needed ? front.needed + front.lost : 0, rear.needed ? rear.needed + rear.lost : 0) - 0.001));
+  const strip = ({ needed, available, tallest, fits }: WallFit): WallFit => ({ needed, available, tallest, fits });
+  return { fits: front.fits && rear.fits, front: strip(front), rear: strip(rear), minHeight };
+}
+
+/** hours of play a battery is sized for */
+export const BATTERY_HOURS = 4;
+/** one lithium cell (18650 class): watt-hours and kilograms */
+export const BATTERY_CELL = { wh: 12, kg: 0.048 } as const;
+
+export interface BatteryPack {
+  /** number of cells (at least 2) */
+  cells: number;
+  /** capacity, watt-hours */
+  wh: number;
+  /** weight of the cells, kg */
+  weightKg: number;
+  /** hours of play at this draw */
+  hours: number;
+}
+
+/**
+ * The battery a build needs for BATTERY_HOURS of play at `powerW` watts (PriceBreakdown.powerW): cells, capacity and
+ * weight. Pricing multiplies `cells` by its per-cell cost and adds `weightKg` (keys in core/BODY.md, section 5).
+ */
+export function batteryPack(powerW: number): BatteryPack {
+  const draw = Number.isFinite(powerW) && powerW > 0 ? powerW : 0;
+  // 85 % of the cell energy is usable (converter losses, cut-off)
+  const cells = Math.max(2, Math.ceil((draw * BATTERY_HOURS) / (BATTERY_CELL.wh * 0.85)));
+  const wh = cells * BATTERY_CELL.wh;
+  return { cells, wh, weightKg: Math.round(cells * BATTERY_CELL.kg * 1000) / 1000, hours: draw > 0 ? Math.round(((wh * 0.85) / draw) * 10) / 10 : 0 };
 }

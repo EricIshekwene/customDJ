@@ -13,6 +13,7 @@
 import { create } from 'zustand';
 import { resolveBuild } from '../core/resolve';
 import { useBuilder } from '../core/store';
+import { bankChannel } from '../core/catalog/extra/banks';
 import type { Build } from '../core/types';
 import { Engine, PAD_HITS } from './engine';
 import * as T from './transport';
@@ -60,6 +61,11 @@ interface Index {
 
 const VALUE_KINDS = new Set(['knob', 'fader', 'encoder', 'touchstrip']);
 const STARTERS = /^(play|cue|hotcue-\d+|pad-\d+)$/;
+/** generic bank cells and unassigned single controls: a pad or button with one of these roles fires a one-shot sound */
+const ONE_SHOT = /^(bank-\d+|bank-btn-\d+|custom)$/;
+const SPEED = /^tt-(33|45|78)$/;
+/** turntable lamps that simply latch on and off */
+const LAMPS = new Set(['tt-strobe', 'tt-target-light']);
 
 export function buildIndex(build: Build): Index {
   const idx: Index = { build, byKey: new Map(), list: [], startable: new Set(), hotcueDecks: new Set(), autoDecks: new Set(), hasXfader: false };
@@ -69,7 +75,8 @@ export function buildIndex(build: Build): Index {
       const role = rp.prim.role;
       if (!role || rp.prim.kind === 'label') continue;
       const c: Control = {
-        key: rp.key, role, kind: rp.prim.kind, scope: m.def.scope, deck: m.placed.deck ?? 1, channel: m.placed.channel ?? 1,
+        // a role bank (EQ knobs, channel faders) serves one channel per column
+        key: rp.key, role, kind: rp.prim.kind, scope: m.def.scope, deck: m.placed.deck ?? 1, channel: bankChannel(m.layout, rp.prim) ?? m.placed.channel ?? 1,
         init: 'value' in rp.prim ? rp.prim.value : undefined, n: Number(/-(\d+)$/.exec(role)?.[1] ?? 0),
       };
       idx.byKey.set(c.key, c);
@@ -190,7 +197,16 @@ function onPress(c: Control, idx: Index): void {
   if (role === 'xfader-reverse') { engine.xfReverse = !engine.xfReverse; engine.refresh(stemLevel); return; }
   if (role === 'fx-on') { engine.echoOn = !engine.echoOn; engine.refresh(stemLevel); return; }
   if (role === 'fx-paddle') { engine.echoHold = true; engine.refresh(stemLevel); return; }
+  if (LAMPS.has(role)) { flip(`${role}:${c.deck}`); return; }
+  // add-on units and loose pads: every pad or button of a bank has its own one-shot sound, so Play is never dead
+  if (ONE_SHOT.test(role) && (c.kind === 'pad' || c.kind === 'button')) {
+    engine.hit(0, PAD_HITS[(Math.max(1, c.n) - 1 + (role.startsWith('bank-btn-') ? 4 : 0)) % PAD_HITS.length]);
+    return;
+  }
   if (!d) return;
+  // turntable: 33 / 45 / 78 change the speed of the record, so the pitch follows
+  const speed = SPEED.exec(role)?.[1];
+  if (speed) { T.setSpeed(d, now, T.RECORD_SPEEDS[speed] ?? 1); engine.tick(); return; }
   if (role === 'play') T.playPress(d, now);
   else if (role === 'cue') T.cuePress(d, now);
   else if (role === 'sync') {
@@ -331,6 +347,9 @@ export function litOverride(key: string): boolean | undefined {
       case 'fx-paddle': return engine.echoHold;
       default: break;
     }
+    if (LAMPS.has(role)) return toggles.has(`${role}:${c.deck}`) ? true : undefined;
+    const speed = SPEED.exec(role)?.[1];
+    if (speed && d) return Math.abs(d.speed - (T.RECORD_SPEEDS[speed] ?? 1)) < 1e-6;
     if (d) {
       const now = engine.now();
       switch (role) {
@@ -363,6 +382,61 @@ export function valueOverride(key: string): number | undefined {
   } catch {
     return undefined;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* What can be played on this build (for the Play banner)               */
+/* ------------------------------------------------------------------ */
+
+export interface PlayHints {
+  /** short names of the controls this build has that do something in Play mode, in the order a DJ reaches for them */
+  controls: string[];
+  /** the same as one line: "Start/stop, 33 and 45, platter" */
+  text: string;
+  /** false when nothing on the build makes or shapes sound: the banner should say so instead of listing controls */
+  playable: boolean;
+  /** one plain sentence for the banner */
+  message: string;
+}
+
+/**
+ * The Play hint for a build: only controls it really has. A turntable gets "Start/stop, 33 and 45, platter", an add-on
+ * pad unit "Pads", a mixer its faders. The tonearm is never listed (it does nothing in Play mode).
+ */
+export function playHints(build: Build): PlayHints {
+  let idx: Index;
+  try { idx = buildIndex(build); } catch { return { controls: [], text: '', playable: false, message: 'Nothing to play on this build yet.' }; }
+  const has = (test: (c: Control) => boolean): boolean => idx.list.some(test);
+  const role = (r: string | RegExp): boolean => has((c) => (typeof r === 'string' ? c.role === r : r.test(c.role)));
+  const turntable = role('tt-platter');
+  const out: string[] = [];
+  if (role('play')) out.push(turntable ? 'Start/stop' : 'Play');
+  if (role('cue')) out.push('Cue');
+  if (role('sync')) out.push('Sync');
+  if (role(SPEED)) out.push(role('tt-78') ? '33, 45 and 78' : '33 and 45');
+  if (has((c) => /^pad-\d+$/.test(c.role) || (ONE_SHOT.test(c.role) && c.kind === 'pad'))) out.push('Pads');
+  if (role(/^hotcue-\d+$/)) out.push('Hot cues');
+  if (has((c) => ONE_SHOT.test(c.role) && c.kind === 'button')) out.push('Buttons');
+  if (role(/^(loop-|reloop)/)) out.push('Loops');
+  if (role(/^beatjump-/)) out.push('Beat jump');
+  if (role(/^stem-\d+$/)) out.push('Stems');
+  if (has((c) => c.role === 'tempo' && VALUE_KINDS.has(c.kind))) out.push(turntable ? 'Pitch fader' : 'Tempo');
+  if (role(/^pitch-bend-/)) out.push('Pitch bend');
+  if (has((c) => c.role === 'channel-fader')) out.push(has((c) => c.role === 'channel-fader' && c.kind === 'fader') ? 'Faders' : 'Volume knobs');
+  if (role(/^(eq-|trim$)/)) out.push('EQ');
+  if (role('filter')) out.push('Filter');
+  if (role('xfader')) out.push('Crossfader');
+  if (role('master-level')) out.push('Master');
+  if (role(/^fx-(on|paddle|depth|param-\d+)$/)) out.push('Effects');
+  if (turntable) out.push('Platter'); else if (has((c) => c.kind === 'jog')) out.push('Jog');
+  const moving = has((c) => VALUE_KINDS.has(c.kind));
+  const playable = out.length > 0;
+  const text = out.join(', ');
+  const message = playable
+    ? (idx.autoDecks.size > 0 ? 'Music is playing into the channels. Try: ' : 'Try: ') + text
+    : moving ? 'The knobs and faders move, but nothing on this build makes sound yet. Add a play button or pads.'
+      : 'Nothing to play on this build yet. Add a play button, pads or a fader.';
+  return { controls: out, text: text.charAt(0) + text.slice(1).toLowerCase(), playable, message };
 }
 
 /* ------------------------------------------------------------------ */

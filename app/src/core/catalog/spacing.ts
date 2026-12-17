@@ -14,10 +14,13 @@
  *   edge minimum. Controls inside one run keep their exact relative positions, so nothing that did not overlap
  *   before can overlap after.
  */
-import { primExtent } from '../primitives';
+import { extentOf } from './helpers';
 import type { ModuleDef, ModuleLayout, ParamDef, Primitive, PrimitiveKind } from '../types';
 
 export type Spacing = 'roomy' | 'standard' | 'compact' | 'tight';
+/** R4-11: no single part may be larger than the largest body (SIZE_LIMITS in core/defaults.ts: 1600 x 700 mm) */
+export const PART_MAX_W = 1600;
+export const PART_MAX_D = 700;
 export const SPACINGS: Spacing[] = ['roomy', 'standard', 'compact', 'tight'];
 /** the next denser spacing, or null at 'tight' */
 export const denser = (s: Spacing): Spacing | null => (s === 'roomy' ? 'standard' : s === 'standard' ? 'compact' : s === 'compact' ? 'tight' : null);
@@ -51,7 +54,7 @@ function reserved(p: Primitive, layout: ModuleLayout, withLabels: boolean): [num
     const rim = 2;
     return [Math.min(rim, p.x), Math.max(layout.w - rim, p.x), Math.min(rim, p.y), Math.max(layout.d - rim, p.y)];
   }
-  const e = primExtent(p);
+  const e = extentOf(p);
   const swap = (p.rot ?? 0) % 180 !== 0;
   const w = swap ? e.h : e.w; const h = swap ? e.w : e.h;
   return [p.x - w / 2, p.x + w / 2, p.y - h / 2, p.y + h / 2];
@@ -144,7 +147,7 @@ export function applySpacing(layout: ModuleLayout, spacing: Spacing): ModuleLayo
 
 export const SPACING_PARAM: ParamDef = {
   key: 'spacing', label: 'Spacing', type: 'select', level: 'advanced', group: 'Layout', default: 'standard',
-  help: 'How much air the controls keep between them. The controls themselves stay the same size.',
+  help: 'How much air the controls keep between them. The controls themselves stay the same size. A very large part is drawn at a denser spacing when it would otherwise be bigger than the largest body (1600 by 700 mm).',
   options: [
     { value: 'roomy', label: 'Roomy', hint: 'Extra air between the controls. Easy on big hands.' },
     { value: 'standard', label: 'Standard', hint: 'Comfortable spacing with room for every label.' },
@@ -160,6 +163,13 @@ export function withSpacing(def: ModuleDef): ModuleDef {
   return {
     ...def,
     params: [...def.params, SPACING_PARAM],
-    layout: (params, ctx) => applySpacing(inner(params, ctx), asSpacing(params.spacing)),
+    layout: (params, ctx) => {
+      const base = inner(params, ctx);
+      let s: Spacing | null = asSpacing(params.spacing);
+      let out = applySpacing(base, s);
+      // R4-11: a part that would outgrow the largest body at this spacing is drawn at the next denser one
+      while ((out.w > PART_MAX_W || out.d > PART_MAX_D) && (s = denser(s)) !== null) out = applySpacing(base, s);
+      return out;
+    },
   };
 }

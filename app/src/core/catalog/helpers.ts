@@ -12,7 +12,14 @@
  *           mic-level, mic-eq-hi, mic-eq-low, mic-on, fx-select, fx-param-<n>, fx-on, fx-beats, fx-paddle,
  *           fx-depth, browse, back, view, load-<deck>, meter-master, display, custom
  */
+import { primExtent } from '../primitives';
 import type { ModuleLayout, ParamDef, ParamOption, Params, Primitive } from '../types';
+
+/** Physical extent of a control as the catalog lays it out: primExtent, plus non-square pads (`w` x `h`, round 7). */
+export function extentOf(p: Primitive): { w: number; h: number } {
+  if (p.kind === 'pad' && typeof p.w === 'number' && typeof p.h === 'number') return { w: p.w, h: p.h };
+  return primExtent(p);
+}
 
 export const num = (p: Params, key: string, fallback = 0): number => {
   const v = p[key];

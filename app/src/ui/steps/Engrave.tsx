@@ -11,6 +11,12 @@ import { IconChevronDown, IconPlus, IconTrash } from '../icons';
 import { useEngraveFocus } from '../engraveFocus';
 import { deltaText, estimateOf, removeEngravingWithToast } from '../Toast';
 import { PlayLock } from '../PlayLock';
+import { engravingSpots } from '../guide/Placement';
+import { focusStage } from '../guide/focus';
+import { useGuide } from '../guide/state';
+import { useResolved, engravingFootprint } from '../../core/store';
+import { useTapWord, capital } from '../pointerWords';
+import { IconTarget } from '../icons';
 
 const FONT_FACES: Record<Engraving['font'], string> = {
   sans: 'var(--font)',
@@ -46,6 +52,20 @@ function EngravingCard({ engraving, selected }: { engraving: Engraving; selected
   // in the text field while there is no text yet, because an empty engraving shows nothing on the model
   const cardRef = useRef<HTMLLIElement>(null);
   const isEmpty = engraving.text === '';
+  const tap = useTapWord();
+  const resolved = useResolved();
+  // quick places, worked out from this layout (faceplate edges, and beside the platter or jog wheel)
+  const spots = useMemo(() => {
+    if (!selected) return [];
+    const wheel = resolved.modules.find((m) => m.face === 'top' && (m.def.type === 'platter' || m.def.type === 'jog'));
+    return engravingSpots(resolved.build, engraving, wheel ? { ...wheel.bounds, name: wheel.def.type === 'platter' ? 'platter' : 'jog wheel' } : null);
+  }, [selected, resolved, engraving]);
+  const moveTo = (x: number, y: number): void => {
+    a.updateEngraving(id, { x, y });
+    // a still close-up of where it went
+    const box = engravingFootprint({ ...engraving, x, y });
+    focusStage({ rect: box, face: 'top', pad: 55 });
+  };
   useEffect(() => {
     if (!selected) return;
     const card = cardRef.current;
@@ -78,6 +98,16 @@ function EngravingCard({ engraving, selected }: { engraving: Engraving; selected
               <Field label="Text" help="Up to 40 letters, numbers and signs. Emoji cannot be engraved."><TextField label="Engraving text" value={engraving.text} max={40} placeholder="Your name" engravable onChange={(v, t) => set({ text: v }, t)} /></Field>
               <Field label="Font"><div className="font-tiles"><Tiles label="Font" options={FONTS} value={engraving.font} onChange={(v) => set({ font: v })} columns={5} /></div></Field>
               <Field label="Style"><div className="style-tiles"><Tiles label="Style" options={STYLES} value={engraving.style} onChange={(v) => set({ style: v })} columns={3} /></div></Field>
+              <Field label="Place" help={`Drag it on the model, pick a spot, or ${tap} a new place.`}>
+                <div className="spot-row">
+                  <div className="spot-chips" role="group" aria-label="Quick places">
+                    {spots.map((sp) => (
+                      <button key={sp.id} type="button" className="chip" aria-pressed={Math.abs(engraving.x - sp.x) < 1 && Math.abs(engraving.y - sp.y) < 1} onClick={() => moveTo(sp.x, sp.y)}>{sp.label}</button>
+                    ))}
+                  </div>
+                  <button type="button" className="btn btn-small btn-fill" onClick={() => useGuide.getState().setPlacing({ text: engraving.text, moveId: id })}><IconTarget size={15} />{capital(tap)} a new place</button>
+                </div>
+              </Field>
               <Slider label="Size" value={engraving.size} min={3} max={30} step={0.5} unit="mm" onChange={(v, t) => set({ size: v }, t)} />
               <Slider label="Rotation" value={engraving.rot} min={-180} max={180} step={1} unit="°" onChange={(v, t) => set({ rot: v }, t)} />
               <Slider label="Letter spacing" value={engraving.letterSpacing} min={0} max={0.6} step={0.01} unit="em" onChange={(v, t) => set({ letterSpacing: v }, t)} />
@@ -163,21 +193,45 @@ export default function EngraveStep() {
       return deltaText(d);
     } catch { return ''; }
   }, [build]);
+  const placing = useGuide((s) => s.placing);
+  const tap = useTapWord();
+  // "Add an engraving" asks where: the stage waits for a tap. Leaving the step ends the wait.
+  const startPlacing = (): void => { a.selectEngraving(null); useGuide.getState().setPlacing({ text: '' }); };
+  useEffect(() => () => useGuide.getState().setPlacing(null), []);
   const priceNote = addPrice ? `Each engraving adds about ${addPrice} to the estimate, a little more for longer text.` : '';
   return (
     <PlayLock>
-      <StepTitle lead="Engrave." tail="Sign your work." sub="Add a name or a short message anywhere on the faceplate." />
+      <StepTitle lead="Engrave." tail="Sign your work." sub={`Add a name or a short message, then ${tap} the model where it should go.`} />
 
       <Section
         title="Engravings"
         badge={engravings.length > 0 ? <span className="count num">{engravings.length} added</span> : undefined}
       >
-        {engravings.length === 0 && (
+        <AnimatePresence initial={false}>
+          {placing && (
+            <motion.div key="placing" className="place-card" role="group" aria-label="Place the engraving" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0, marginBottom: 0, padding: 0 }}>
+              <div>
+                <p className="place-card-title">{placing.moveId ? 'Where should it move to?' : 'Where should it go?'}</p>
+                <p className="place-card-text">{capital(tap)} the top of the model to put it there. You can drag it afterwards. Engravings go on the faceplate, not on the side walls.</p>
+              </div>
+              {!placing.moveId && (
+                <Field label="Text" help="You can also type it after placing.">
+                  <TextField label="Engraving text" value={placing.text} max={40} placeholder="Your name" engravable onChange={(v) => useGuide.getState().setPlacing({ ...placing, text: v })} />
+                </Field>
+              )}
+              <div className="button-row">
+                {!placing.moveId && <button type="button" className="btn btn-small btn-fill" onClick={() => { const text = placing.text; useGuide.getState().setPlacing(null); a.addEngraving({ text }); }}>Put it in a free spot</button>}
+                <button type="button" className="btn btn-small btn-quiet" onClick={() => useGuide.getState().setPlacing(null)}>Cancel</button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+        {engravings.length === 0 && !placing && (
           <div className="engrave-empty">
             <span className="engrave-empty-mark" aria-hidden="true">Aa</span>
             <p className="engrave-empty-title">No engravings yet.</p>
-            <p className="engrave-empty-text">Put your name, a crew tag or a date on the faceplate. You choose the font, size and place.</p>
-            <button type="button" className="btn btn-primary" onClick={() => a.addEngraving()}><IconPlus size={16} />Add an engraving{addPrice && <span className="btn-price num">{addPrice} est.</span>}</button>
+            <p className="engrave-empty-text">Put your name, a crew tag or a date on the faceplate. You choose the font, the size and exactly where it goes.</p>
+            <button type="button" className="btn btn-primary" onClick={startPlacing}><IconPlus size={16} />Add an engraving{addPrice && <span className="btn-price num">{addPrice} est.</span>}</button>
           </div>
         )}
         <ul className="module-list">
@@ -186,7 +240,7 @@ export default function EngraveStep() {
           </AnimatePresence>
         </ul>
         {engravings.length > 0 && (
-          <button type="button" className="btn btn-fill btn-block" onClick={() => a.addEngraving()}><IconPlus size={16} />Add an engraving{addPrice && <span className="btn-price num">{addPrice} est.</span>}</button>
+          <button type="button" className="btn btn-fill btn-block" onClick={startPlacing}><IconPlus size={16} />Add an engraving{addPrice && <span className="btn-price num">{addPrice} est.</span>}</button>
         )}
         {priceNote && <p className="option-price num">{priceNote}</p>}
       </Section>

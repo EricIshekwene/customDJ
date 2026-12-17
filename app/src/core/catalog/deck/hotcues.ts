@@ -2,7 +2,7 @@ import type { Capability, ModuleDef, Primitive } from '../../types';
 import { bool, color, colorOr, opt, select, str, toggle } from '../helpers';
 import { GAP, btn, finish } from './shared';
 
-const SIZES: Record<string, [number, number]> = { small: [18, 9], standard: [22, 11], large: [26, 12] };
+const SIZES: Record<string, [number, number]> = { mini: [12, 8], small: [18, 9], standard: [22, 11], large: [26, 12] };
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 const PALETTE = ['#2bff6a', '#19d3ff', '#3b6bff', '#a855ff', '#ff3ea5', '#ff375f', '#ff9a1f', '#ffd60a'];
 
@@ -25,6 +25,7 @@ export const hotcues: ModuleDef = {
       opt('two-rows', 'Two rows', 'Half the width: A–D over E–H.'),
     ]),
     select('size', 'Button size', 'Size', 'standard', [
+      opt('mini', 'Mini 12 × 8 mm', 'Pocket gear.'),
       opt('small', 'Small 18 × 9 mm'),
       opt('standard', 'Standard 22 × 11 mm'),
       opt('large', 'Large 26 × 12 mm'),

@@ -14,8 +14,11 @@ export const COST = {
   // plus contact PCB share; hard cap / tact / arcade and LED adders are est. (commodity parts).
   button: {
     /** cap + switch, by style */
-    style: { rubber: 0.55, hard: 1.0, tact: 0.3, arcade: 2.6 },
+    /** backlit (round 7) = translucent hard cap + light guide + its own white or blue LED, est. */
+    style: { rubber: 0.55, hard: 1.0, tact: 0.3, arcade: 2.6, backlit: 1.45 },
     led: { none: 0, single: 0.12, rgb: 0.4 },
+    /** a big square key (30 mm and up): larger cap, second LED and a lit frame, est. */
+    large: 1.1,
   },
   // source: same keymat data scaled to 28–30 mm performance pads; cross-check: 8-pad spare board for a flagship
   // controller retails $109–146 (AVLGear) = $14–18/pad at spare-part markup. Velocity (force sensor) is est.
@@ -31,6 +34,8 @@ export const COST = {
     pot: 1.2,
     detent: 0.2,
     ledRing: 2.2,
+    /** printed tick ring and a coloured pointer line are print only (round 7): no part cost */
+    tickRing: 0,
     cap: { 'soft-touch': 0.5, chroma: 0.8, aluminum: 2.4, fat: 0.9, slim: 0.4, pointer: 0.6 },
   },
   // source: Mouser (CA) Alps EC12 detented encoder CAD 2.42–2.71 at qty 100 = about USD 1.75–1.95.
@@ -38,6 +43,8 @@ export const COST = {
     base: 1.75,
     push: 0.3,
     ledRing: 2.2,
+    /** lit base ring (round 7): light pipe + LEDs; rgb needs three-colour LEDs and a driver channel each, est. */
+    ring: { none: 0, white: 1.1, blue: 1.1, rgb: 1.9 },
     cap: { 'soft-touch': 0.5, aluminum: 2.4, knurled: 2.8 },
   },
   // source: Mouser (CA) qty 100, converted at ~0.72 USD/CAD: carbon 45 mm $2.03, 60 mm $2.2–2.7 (TT PS60, Bourns PTL60,
@@ -68,7 +75,12 @@ export const COST = {
     top: { 'touch-metal': 5, vinyl: 10, textured: 0, acrylic: 5 },
     side: { dimpled: 1.5, ribbed: 1, smooth: 0, knurled: 4, 'finger-grooves': 2 },
     ring: { none: 0, 'led-ring': 6, halo: 9 },
-    center: { none: 0, lcd: 16, 'led-marker': 2, logo: 1 },
+    /** screen-round (round 7): 2.1 inch round IPS module, retail $18 to $25 in single units, est. $13 at 100 + bridge, slip ring and lens */
+    center: { none: 0, lcd: 16, 'led-marker': 2, logo: 1, 'screen-round': 27 },
+    /** round 7: the band around the top edge. Machined ribs and cast strobe dots cost more than a plain turned edge, est. */
+    rim: { plain: 0.5, dimpled: 1.5, ribbed: 2.5, strobe: 3.5 },
+    /** felt slipmat ring */
+    slipmat: 2,
     motorized: 150,
     tensionAdjust: 8,
   },
@@ -93,13 +105,20 @@ export const COST = {
     base: 10,
     perSqIn: 1.0,
     touchPerSqIn: 0.4,
+    /** round 7: small monochrome OLED text display (0.9 to 2.2 inch modules are $2.5 to $6 at 100), cost = textBase + textPerSqIn * area */
+    textBase: 2.2,
+    textPerSqIn: 2.0,
+    /** round glass costs more than a rectangle of the same area (custom cut panel), est. */
+    roundAdder: 6,
   },
   // source: est. (LED + driver share + light pipe per segment).
-  meter: { perSegment: 0.12, stereoMultiplier: 2 },
+  /** needle (round 7): one moving-coil VU movement with lamp per channel, $6 to $12 in small lots, est. */
+  meter: { perSegment: 0.12, stereoMultiplier: 2, needle: 8.5 },
   // source: est. (capacitive strip is PCB copper + one touch IC; LEDs optional).
   touchstrip: { base: 2.5, perMm: 0.03, leds: 2 },
   // source: est. (commodity toggle/slide/rotary switches; paddle = spring-return FX lever, a DJ-specific part).
-  switch: { toggle: 2.2, slide: 0.5, rotary: 3, paddle: 6.5 },
+  /** round 7: joystick = 2-axis thumb stick module, lever = long-throw lever on a slide pot, slot = panel cut-out, guide and reader socket (est.) */
+  switch: { toggle: 2.2, slide: 0.5, rotary: 3, paddle: 6.5, joystick: 3.8, lever: 5.5, slot: 1.6 },
   // source: SendCutSend published examples at qty 100: anodized 5052 aluminium, 6.5x7.5 in $18.97, 4x3.25 in $11.36
   // (fit: ~$8.6 + $0.033/cm² incl. anodize); powder coat +$16 on a $27 part. Plastic bodies are est. for fabricated /
   // thermoformed sheet at 100 units (no injection mould; moulds only pay above ~1,000 units — Eric's Dec 2026 research).
@@ -134,7 +153,10 @@ export const COST = {
     audio: { none: 0, '2-out': 12, '4-out': 20, '4-in-4-out': 38 },
     /** compute module + storage + OS licence-free stack for standalone playback */
     standaloneCompute: 120,
-    power: { 'usb-bus': 0, 'dc-adapter': 8, 'internal-psu': 20 },
+    /** battery (round 7) = charger, protection and boost board (est.); the cells are priced per cell below */
+    power: { 'usb-bus': 0, 'dc-adapter': 8, 'internal-psu': 20, battery: 14 },
+    /** one 18650-class lithium cell, about $4 to $5 at 100 units; the count comes from batteryPack(powerW) in core/system */
+    batteryCell: 4.5,
     link: 6,
   },
   // source: Redco chassis RCA $1.99 each at 100+ (panel-mount, gold; PCB dual RCA is cheaper), Full Compass
@@ -142,7 +164,7 @@ export const COST = {
   io: {
     'xlr-pair': 5, 'rca-pair': 1.6, 'trs-pair': 2.2, 'phones-6.35': 1.2, 'phones-3.5': 0.5,
     'mic-combo': 2.4, 'rca-in-pair': 1.6, 'usb-c': 0.8, 'usb-b': 0.7, 'usb-a': 0.7, sd: 1.0,
-    ethernet: 1.6, 'dc-in': 0.5, iec: 1.4, 'ground-post': 0.6,
+    ethernet: 1.6, 'dc-in': 0.5, iec: 1.4, 'ground-post': 0.6, 'midi-din': 1.2,
     /** phono preamp stage per stereo input */
     phonoPreamp: 4,
     micPreamp: 3.5,
@@ -175,6 +197,9 @@ export const COST = {
     /** a belt-drive record platter uses a small DC motor */
     beltPlatter: 2,
     jogRing: 0.25,
+    /** round 7: a lit encoder base ring (4 LEDs) and a needle meter lamp */
+    encoderRing: 0.04,
+    needleMeter: 0.06,
     usb2BusLimit: 2.5,
     usbCLimit: 15,
   },
@@ -191,7 +216,7 @@ export const COST = {
     /** kg per cm² of side wall (perimeter × body height), by body material */
     wallPerCm2: { abs: 0.0004, polycarbonate: 0.0004, aluminum: 0.0012, steel: 0.0023 },
     /** kg for a power supply inside the body (an external adapter is not part of the unit) */
-    powerSupply: { 'usb-bus': 0, 'dc-adapter': 0, 'internal-psu': 0.45 },
+    powerSupply: { 'usb-bus': 0, 'dc-adapter': 0, 'internal-psu': 0.45, battery: 0.05 },
   },
 } as const;
 

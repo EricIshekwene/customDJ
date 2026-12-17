@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { ANCHOR_CLASS_LABEL } from '../core/pricing/anchors';
 import { anchorClass } from '../core/pricing/engine';
-import { usePrice, useResolved } from '../core/store';
+import { useBuilder, usePrice, useResolved } from '../core/store';
 import type { PriceBreakdown, PriceLine } from '../core/types';
 import { IconChevronDown } from './icons';
+import { ESTIMATE_ORIGIN_NOTE } from './library/format';
 import { FAST, usd } from './uiState';
 
 const GROUPS: Array<{ id: PriceLine['group']; label: string }> = [
@@ -84,6 +85,7 @@ export function CompareList({ price }: { price: PriceBreakdown }) {
 /** The full grouped breakdown. Used in the ticker popover (with its title) and inline on the Review step. */
 export function PriceBreakdownView({ price, titled }: { price: PriceBreakdown; titled?: boolean }) {
   const lb = price.weightKg * 2.20462;
+  const inspired = useBuilder((s) => Boolean(s.build.inspiredBy));
   return (
     <div className="price-breakdown">
       {titled && (
@@ -110,6 +112,7 @@ export function PriceBreakdownView({ price, titled }: { price: PriceBreakdown; t
       </dl>
       <CompareList price={price} />
       <p className="price-note">{ESTIMATE_NOTE}</p>
+      {inspired && <p className="price-note origin-price-note">{ESTIMATE_ORIGIN_NOTE}</p>}
     </div>
   );
 }
