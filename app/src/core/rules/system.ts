@@ -154,9 +154,9 @@ const powerBudget: Rule = rule('system.power-budget', ALL_BASES, (r) => {
   }
   if (watts > COST.power.usb2BusLimit) {
     return [issue('system.power-budget', {
-      severity: 'warning', category: 'system',
-      title: 'Needs a USB-C port that can supply enough power',
-      detail: `This build draws about ${shown} W. Older USB ports give only ${COST.power.usb2BusLimit} W, so plug it into a USB-C port or use a power adapter.`,
+      severity: 'info', category: 'system',
+      title: 'Plug it into a USB-C port',
+      detail: `This build draws about ${shown} W. Older USB-A ports give only ${COST.power.usb2BusLimit} W, so use a USB-C port or switch to a power adapter.`,
       fix: { kind: 'setSystem', patch: { power: 'dc-adapter' }, label: 'Switch to a power adapter' },
     })];
   }

@@ -151,11 +151,11 @@ export const COST = {
   },
   /** watts, for the power-budget rule (USB 2.0 bus = 2.5 W, USB-C 3 A = 15 W) */
   power: {
-    base: 0.6,
-    perLedSingle: 0.02,
-    perLedRgb: 0.05,
+    base: 0.5,
+    perLedSingle: 0.008,
+    perLedRgb: 0.018,
     perScreenSqIn: 0.14,
-    audio: { none: 0, '2-out': 0.6, '4-out': 0.9, '4-in-4-out': 1.3 },
+    audio: { none: 0, '2-out': 0.5, '4-out': 0.7, '4-in-4-out': 1.3 },
     standaloneCompute: 7,
     motorizedJog: 12,
     jogRing: 0.25,

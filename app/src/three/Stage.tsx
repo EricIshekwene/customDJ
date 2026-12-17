@@ -18,6 +18,7 @@ import { PRINT_MARGIN, createFaceTextures, drawModulePrint, groundShadowTex, soc
 const FEET = 3;
 /** shared camera / plate handles (also used by the dev harness) */
 export const stageHandles = { controls: null as CameraControls | null, plate: new THREE.Plane(), body: null as THREE.Group | null };
+if (import.meta.env.DEV) (window as unknown as { __stage: typeof stageHandles }).__stage = stageHandles;
 
 /* ------------------------------------------------------------------ */
 /* Ticker: eases every shared value once per frame                      */
@@ -55,8 +56,8 @@ function Ticker({ look }: { look: Look }) {
       l.mat.emissiveIntensity += (goal - l.mat.emissiveIntensity) * k;
     }
     for (const h of haloMats) h.opacity = (h.userData.k as number) * (0.1 + 1.7 * club) * live.glow;
-    scene.environmentIntensity = 1 - club * 0.86;
-    key.current.intensity = 2.1 - club * 1.85;
+    scene.environmentIntensity = 1 - club * 0.66;
+    key.current.intensity = 2.1 - club * 1.5;
     fill.current.intensity = 0.55 - club * 0.47;
     rim.current.intensity = 0.7 - club * 0.2;
     if (live.now < live.shadowUntil) gl.shadowMap.needsUpdate = true;
@@ -377,20 +378,29 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     const sp = Math.sin(polar);
     void c.setLookAt(tx + dist * sp * Math.sin(az), ty + dist * Math.cos(polar), tz + dist * sp * Math.cos(az), tx, ty, tz, animate);
   };
-  const fitDist = (w: number, h: number, d: number, pad = 1.12): number => {
-    const vf = (camera.fov * D2R) / 2;
-    const hf = Math.atan(Math.tan(vf) * (size.width / Math.max(1, size.height)));
-    const rad = Math.hypot(w, d, h) / 2;
-    return (rad / Math.sin(Math.min(vf, hf))) * pad * 0.74;
+  /** Smallest camera distance at which a w×h×d box (centred on the target) fits the stage from this angle, with margin for the overlays. */
+  const fitDist = (w: number, h: number, d: number, az = -26 * D2R, polar = 50 * D2R, margin = 0.8): number => {
+    const tv = Math.tan((camera.fov * D2R) / 2) * margin;
+    const th = tv * (size.width / Math.max(1, size.height));
+    const sp = Math.sin(polar);
+    // camera basis: forward points from the camera to the target
+    const f = new THREE.Vector3(-sp * Math.sin(az), -Math.cos(polar), -sp * Math.cos(az)).normalize();
+    const right = new THREE.Vector3().crossVectors(f, polar < 0.01 ? new THREE.Vector3(0, 0, -1) : THREE.Object3D.DEFAULT_UP).normalize();
+    const up = new THREE.Vector3().crossVectors(right, f).normalize();
+    let need = 0;
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+      const p = new THREE.Vector3((sx * w) / 2, (sy * h) / 2, (sz * d) / 2);
+      const depth = p.dot(f); // how far the corner sits beyond the target along the view direction
+      need = Math.max(need, Math.abs(p.dot(right)) / th - depth, Math.abs(p.dot(up)) / tv - depth);
+    }
+    return Math.max(need, 80);
   };
+  const VIEWS: Record<string, [number, number]> = { top: [0, 0.0001], front: [0, 78 * D2R], back: [Math.PI, 66 * D2R], orbit: [-26 * D2R, 50 * D2R] };
   const goView = (animate: boolean): void => {
     const c = latest.current.build.chassis;
-    const dist = fitDist(c.width, c.height + 20, c.depth);
     const ty = c.height * 0.5;
-    if (view === 'top') place(0, 0.0001, dist * 0.98, ty, animate);
-    else if (view === 'front') place(0, 78 * D2R, dist * 0.92, ty, animate);
-    else if (view === 'back') place(Math.PI, 66 * D2R, dist * 0.95, ty, animate);
-    else place(-26 * D2R, 50 * D2R, dist, ty, animate);
+    const [az, polar] = VIEWS[view] ?? VIEWS.orbit;
+    place(az, polar, fitDist(c.width, c.height + 24, c.depth, az, polar), ty, animate);
   };
   useEffect(() => {
     const c = ref.current;
@@ -402,8 +412,8 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     if (!booted.current) {
       booted.current = true;
       const cc = latest.current.build.chassis;
-      const dist = fitDist(cc.width, cc.height + 20, cc.depth);
-      place(-52 * D2R, 34 * D2R, dist * 1.55, cc.height * 0.5, false);
+      const dist = fitDist(cc.width, cc.height + 24, cc.depth, -52 * D2R, 34 * D2R);
+      place(-52 * D2R, 34 * D2R, dist * 1.35, cc.height * 0.5, false);
       c.smoothTime = 0.85;
       goView(true);
       const t = setTimeout(() => { c.smoothTime = 0.32; }, 1800);
@@ -422,8 +432,17 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
   }, [sizeKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const c = ref.current;
-    if (c) { const d = fitDist(ch.width, ch.height, ch.depth); c.minDistance = 60; c.maxDistance = d * 3; }
+    if (c) { const d = fitDist(ch.width, ch.height, ch.depth); c.minDistance = 60; c.maxDistance = d * 2.6; }
   }, [sizeKey, size.width, size.height]); // eslint-disable-line react-hooks/exhaustive-deps
+  // keep the build framed when the stage itself is resized (window resize, phone rotation)
+  const stageKey = `${Math.round(size.width / 40)}:${Math.round(size.height / 40)}`;
+  const lastStage = useRef(stageKey);
+  useEffect(() => {
+    if (lastStage.current === stageKey) return;
+    lastStage.current = stageKey;
+    const t = setTimeout(() => goView(true), 200);
+    return () => clearTimeout(t);
+  }, [stageKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!focusNonce) return;
     const s = useBuilder.getState();
@@ -432,7 +451,7 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     if (!rm || !c) return;
     const cc = latest.current.build.chassis;
     const b = rm.bounds;
-    place(c.azimuthAngle, 40 * D2R, fitDist(b.w, 30, b.h, 1.35), cc.height, true, b.x + b.w / 2 - cc.width / 2, b.y + b.h / 2 - cc.depth / 2);
+    place(c.azimuthAngle, 40 * D2R, fitDist(b.w, 30, b.h, c.azimuthAngle, 40 * D2R, 0.62), cc.height, true, b.x + b.w / 2 - cc.width / 2, b.y + b.h / 2 - cc.depth / 2);
   }, [focusNonce]); // eslint-disable-line react-hooks/exhaustive-deps
   return <CameraControls ref={ref} makeDefault />;
 }
