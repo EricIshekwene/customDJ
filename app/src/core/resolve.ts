@@ -42,6 +42,11 @@ export function resolveModule(placed: PlacedModule, def: ModuleDef, build: Build
   return { placed, def, params, layout, bounds, primitives };
 }
 
+/** capabilities that belong to one mixer channel */
+const CHANNEL_CAPS: ReadonlySet<Capability> = new Set<Capability>([
+  'mix.channelFader', 'mix.trim', 'mix.eq', 'mix.filter', 'mix.cue', 'mix.meter', 'mix.fxAssign', 'mix.crossfaderAssign',
+]);
+
 export function resolveBuild(build: Build): ResolvedBuild {
   const modules: ResolvedModule[] = [];
   const unknown: PlacedModule[] = [];
@@ -54,9 +59,11 @@ export function resolveBuild(build: Build): ResolvedBuild {
     if (!def) { unknown.push(placed); continue; }
     const rm = resolveModule(placed, def, build);
     modules.push(rm);
+    // each capability is routed by its own level, not by the module's scope: a global single
+    // "Play" button assigned to deck 2 gives deck 2 a play button
     for (const cap of rm.layout.provides) {
-      if (def.scope === 'deck') (deckCaps[placed.deck ?? 1] ??= new Set()).add(cap);
-      else if (def.scope === 'channel') (channelCaps[placed.channel ?? 1] ??= new Set()).add(cap);
+      if (cap.startsWith('deck.')) (deckCaps[placed.deck ?? 1] ??= new Set()).add(cap);
+      else if (CHANNEL_CAPS.has(cap)) (channelCaps[placed.channel ?? 1] ??= new Set()).add(cap);
       else globalCaps.add(cap);
     }
   }

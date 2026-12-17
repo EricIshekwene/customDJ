@@ -32,7 +32,12 @@ export const live = {
 /** keys of the controls currently held down in play mode */
 export const pressed = new Set<string>();
 /** shared camera / plate handles (also used by the dev harness) */
-export const stageHandles = { controls: null as CameraControls | null, plate: new THREE.Plane(), body: null as THREE.Group | null };
+export const stageHandles = {
+  controls: null as CameraControls | null, plate: new THREE.Plane(), body: null as THREE.Group | null,
+  scene: null as THREE.Scene | null,
+  /** renderer.info.memory + cache sizes (dev / tests) */
+  memory: null as (() => Record<string, number>) | null,
+};
 export function touchShadows(seconds = 1.4): void {
   live.shadowUntil = Math.max(live.shadowUntil, live.now + seconds);
 }
@@ -41,8 +46,41 @@ export function touchShadows(seconds = 1.4): void {
 
 type Pool = Map<string, unknown>;
 const cache: Pool = new Map();
-/** large canvases (1024 px platter tops, screens, socket strips) and the materials that hold them: kept few */
+/** large canvases (screens, socket strips, platter tops) and the materials that hold them: kept few */
 const bigCache: Pool = new Map();
+/** small per-family pools for content-keyed canvases (platter engravings ...) */
+const families = new Map<string, Pool>();
+
+const TEX_SLOTS = ['map', 'bumpMap', 'emissiveMap', 'normalMap', 'roughnessMap', 'metalnessMap', 'alphaMap'] as const;
+/** every geometry, material, texture and instance buffer that a mesh in the scene references right now */
+function mountedResources(): Set<unknown> | null {
+  const scene = stageHandles.scene;
+  if (!scene) return null;
+  const used = new Set<unknown>();
+  scene.traverse((o) => {
+    const m = o as THREE.InstancedMesh;
+    if (!m.geometry && !m.material) return;
+    used.add(m.geometry);
+    if (m.instanceMatrix) used.add(m.instanceMatrix);
+    for (const mat of Array.isArray(m.material) ? m.material : [m.material]) {
+      if (!mat) continue;
+      used.add(mat);
+      for (const slot of TEX_SLOTS) { const t = (mat as unknown as Record<string, unknown>)[slot]; if (t) used.add(t); }
+    }
+  });
+  return used;
+}
+function isMounted(v: unknown, used: Set<unknown>): boolean {
+  if (used.has(v)) return true;
+  const o = v as { map?: unknown; bump?: unknown; instanceMatrix?: unknown; geometry?: unknown };
+  return (!!o.map && used.has(o.map)) || (!!o.bump && used.has(o.bump)) || (!!o.instanceMatrix && used.has(o.instanceMatrix));
+}
+function release(v: unknown): void {
+  const o = v as { dispose?: () => void; map?: THREE.Texture; bump?: THREE.Texture; isTexture?: boolean };
+  if (typeof o.dispose === 'function') o.dispose();
+  else { o.map?.dispose?.(); o.bump?.dispose?.(); }
+  envMats.delete(v as THREE.MeshStandardMaterial);
+}
 function lookup<T>(pool: Pool, max: number, drop: number, key: string, make: () => T): T {
   let v = pool.get(key) as T | undefined;
   if (v !== undefined) {
@@ -54,15 +92,17 @@ function lookup<T>(pool: Pool, max: number, drop: number, key: string, make: () 
   v = make();
   pool.set(key, v);
   if (pool.size > max) {
-    let n = drop;
-    for (const [k, old] of pool) {
-      if (n-- <= 0) break;
-      if (k.startsWith('look:')) continue; // colour-eased by the ticker for the whole session
-      // an evicted entry that is still mounted keeps working: three re-uploads it on its next draw
-      (old as { dispose?: () => void }).dispose?.();
-      haloMats.delete(old as THREE.MeshBasicMaterial);
-      envMats.delete(old as THREE.MeshStandardMaterial);
-      pool.delete(k);
+    // oldest first, and never anything a mounted mesh still draws with
+    const used = mountedResources();
+    if (used) {
+      let n = Math.max(drop, pool.size - max);
+      for (const [k, old] of pool) {
+        if (n <= 0) break;
+        if (k === key || k.startsWith('look:') || isMounted(old, used)) continue;
+        release(old);
+        pool.delete(k);
+        n--;
+      }
     }
   }
   return v;
@@ -72,6 +112,18 @@ export function cached<T>(key: string, make: () => T): T {
 }
 export function cachedBig<T>(key: string, make: () => T): T {
   return lookup(bigCache, 40, 8, key, make);
+}
+/** content-keyed entry in a small LRU of its own (for example 24 platter engravings) */
+export function cachedIn<T>(family: string, max: number, key: string, make: () => T): T {
+  let pool = families.get(family);
+  if (!pool) families.set(family, (pool = new Map()));
+  return lookup(pool, max, 1, key, make);
+}
+/** live sizes of the caches and registries (dev / tests) */
+export function cacheStats(): Record<string, number> {
+  const out: Record<string, number> = { cache: cache.size, big: bigCache.size, lookMats: lookMats.length, halos: halos.size, leds: leds.size, envMats: envMats.size };
+  for (const [k, p] of families) out[k] = p.size;
+  return out;
 }
 
 /* ---------------- canvas helpers ---------------- */
@@ -267,9 +319,10 @@ export function useLed(color: string, lit: boolean, opts: { base?: string; gain?
   return led.mat;
 }
 
-/* ----- additive halos (fake bloom) ----- */
+/* ----- additive halos (fake bloom): one small material per mounted halo, opacity driven by the ticker ----- */
 
-export const haloMats = new Set<THREE.MeshBasicMaterial>();
+export interface HaloRec { mat: THREE.MeshBasicMaterial; k: number; key?: string; kOn: number; kOff: number }
+export const halos = new Set<HaloRec>();
 let haloTexture: THREE.CanvasTexture | null = null;
 function haloTex(): THREE.CanvasTexture {
   if (haloTexture) return haloTexture;
@@ -284,13 +337,20 @@ function haloTex(): THREE.CanvasTexture {
   haloTexture = canvasTex(c);
   return haloTexture;
 }
-export function haloMat(color: string, strength = 1): THREE.MeshBasicMaterial {
-  return cached(`halo:${color}:${strength}`, () => {
-    const m = new THREE.MeshBasicMaterial({
-      map: haloTex(), color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
-    });
-    m.userData.k = strength;
-    haloMats.add(m);
-    return m;
-  });
+/** k = design-time strength; with a control key the play ticker switches between kOn / kOff from litOverride */
+export function useHalo(color: string, k: number, play?: { key?: string; on: number; off: number }): THREE.MeshBasicMaterial {
+  const rec = useMemo<HaloRec>(() => ({
+    mat: new THREE.MeshBasicMaterial({ map: haloTex(), color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }),
+    k, kOn: k, kOff: k,
+  }), []); // eslint-disable-line react-hooks/exhaustive-deps
+  rec.mat.color.set(color);
+  rec.k = k;
+  rec.key = play?.key;
+  rec.kOn = play?.on ?? k;
+  rec.kOff = play?.off ?? k;
+  useEffect(() => {
+    halos.add(rec);
+    return () => { halos.delete(rec); rec.mat.dispose(); };
+  }, [rec]);
+  return rec.mat;
 }

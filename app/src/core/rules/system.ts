@@ -24,11 +24,13 @@ const standaloneDisplay: Rule = rule('standalone.display', ALL_BASES, (r) => {
 });
 
 const standaloneBrowse: Rule = rule('standalone.browse', ALL_BASES, (r) => {
-  if (isEmpty(r) || !isStandalone(r) || r.globalCaps.has('browse.encoder') || hasCap(r, 'browse.encoder')) return [];
+  if (isEmpty(r) || !isStandalone(r)) return [];
+  // a browse knob or a touch screen (tap and swipe the library) both count
+  if (hasCap(r, 'browse.encoder') || hasCap(r, 'display.touch')) return [];
   return [issue('standalone.browse', {
     severity: 'error', category: 'system',
     title: 'No way to choose a track',
-    detail: `In ${modeWord(r)} mode you pick music on the unit itself, so it needs a browse knob to scroll your library and load a track.`,
+    detail: `In ${modeWord(r)} mode you pick music on the unit itself, so it needs a browse knob or a touch screen to scroll your library and load a track.`,
     fix: addFix(r, 'browse', 'Add a browse section'),
   })];
 });
@@ -67,14 +69,12 @@ const headphoneSocket: Rule = rule('system.headphone-socket', ALL_BASES, (r) => 
 });
 
 const headphonesNoAudio: Rule = rule('system.headphones-no-audio', ALL_BASES, (r) => {
-  if (hasAudio(r) || r.build.system.headphones.length === 0) return [];
-  const patch: Partial<SystemSpec> = { audio: '2-out' };
-  if (r.build.system.masterOut.length === 0) patch.masterOut = ['rca'];
+  if (isEmpty(r) || hasAudio(r) || r.build.system.headphones.length === 0) return [];
   return [issue('system.headphones-no-audio', {
-    severity: 'error', category: 'system',
-    title: 'Headphone socket with no sound card',
-    detail: 'A headphone socket needs a built-in sound card behind it, and this build has none. Add audio, or remove the socket in the system settings.',
-    fix: { kind: 'setSystem', patch, label: 'Add a stereo sound card' },
+    severity: 'info', category: 'system',
+    title: 'Headphone sockets do nothing without a sound card',
+    detail: 'With no built-in sound card, sound comes from your computer, so the headphone sockets on this unit are not wired up or priced. You can remove them.',
+    fix: { kind: 'setSystem', patch: { headphones: [] }, label: 'Remove the headphone sockets' },
   })];
 });
 
@@ -148,15 +148,18 @@ const powerBudget: Rule = rule('system.power-budget', ALL_BASES, (r) => {
     return [issue('system.power-budget', {
       severity: 'error', category: 'system',
       title: 'Too power-hungry for USB power',
-      detail: `This build draws about ${shown} W, more than the ${COST.power.usbCLimit} W a USB-C port can deliver. It needs its own power adapter.`,
+      detail: `This build draws about ${shown} W, more than the ${COST.power.usbCLimit} W a USB-C ${isStandalone(r) ? 'power source' : 'port'} can deliver. It needs its own power adapter.`,
       fix: { kind: 'setSystem', patch: { power: 'dc-adapter' }, label: 'Switch to a power adapter' },
     })];
   }
   if (watts > COST.power.usb2BusLimit) {
+    const standalone = isStandalone(r);
     return [issue('system.power-budget', {
       severity: 'info', category: 'system',
-      title: 'Plug it into a USB-C port',
-      detail: `This build draws about ${shown} W. Older USB-A ports give only ${COST.power.usb2BusLimit} W, so use a USB-C port or switch to a power adapter.`,
+      title: standalone ? 'Needs a USB-C power source' : 'Plug it into a USB-C port',
+      detail: standalone
+        ? `This build draws about ${shown} W, so it needs a USB-C power source such as a USB-C charger or power bank. Older USB-A supplies give only ${COST.power.usb2BusLimit} W. Or switch to a power adapter.`
+        : `This build draws about ${shown} W. Older USB-A ports give only ${COST.power.usb2BusLimit} W, so use a USB-C port or switch to a power adapter.`,
       fix: { kind: 'setSystem', patch: { power: 'dc-adapter' }, label: 'Switch to a power adapter' },
     })];
   }
@@ -185,9 +188,28 @@ const inputsNoChannels: Rule = rule('system.inputs-no-channels', ALL_BASES, (r) 
   })];
 });
 
+const inputsNoAudioIn: Rule = rule('system.inputs-no-audio-in', ALL_BASES, (r) => {
+  const { lineInputs, phonoInputs, audio } = r.build.system;
+  if (isEmpty(r) || lineInputs + phonoInputs <= 0 || audio === '4-in-4-out') return [];
+  if (audio === 'none') {
+    return [issue('system.inputs-no-audio-in', {
+      severity: 'info', category: 'system',
+      title: 'Input sockets do nothing without a sound card',
+      detail: 'With no built-in sound card there is nothing for turntables or players to plug into, so the line and phono inputs are not wired up. You can remove them.',
+      fix: { kind: 'setSystem', patch: { lineInputs: 0, phonoInputs: 0 }, label: 'Remove the inputs' },
+    })];
+  }
+  return [issue('system.inputs-no-audio-in', {
+    severity: 'warning', category: 'system',
+    title: 'Input sockets but the sound card has no inputs',
+    detail: 'You have line or phono inputs on the back, but the sound card you picked only plays out. Choose the 4-in / 4-out sound card so external players and turntables can be heard.',
+    fix: { kind: 'setSystem', patch: { audio: '4-in-4-out' }, label: 'Switch to the 4-in / 4-out sound card' },
+  })];
+});
+
 export const systemRules: Rule[] = [
   standaloneDisplay, standaloneBrowse, standaloneMedia, standaloneAudio,
-  headphonesNoAudio, masterOut, motorPower, powerBudget,
-  headphoneSocket, micInput, boothOut, inputsNoChannels,
-  micControl, boothControl, linkController,
+  masterOut, motorPower, powerBudget,
+  headphoneSocket, micInput, boothOut, inputsNoAudioIn, inputsNoChannels,
+  headphonesNoAudio, micControl, boothControl, linkController,
 ];

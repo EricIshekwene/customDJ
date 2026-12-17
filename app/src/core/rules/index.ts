@@ -8,7 +8,7 @@
  * Every rule is a small pure function with a stable id. Issue ids are `ruleId` or `ruleId:subject`.
  * The rulebook in knowledge/05-validity-rules.md documents each one — keep the two in step.
  */
-import type { Issue, ResolvedBuild, Rule, Severity, Verdict } from '../types';
+import type { ChecklistItem, Issue, ResolvedBuild, Rule, Severity, Verdict } from '../types';
 import { buildChecklist, checklistScore } from './checklist';
 import { completenessRules } from './completeness';
 import { ergonomicsRules } from './ergonomics';
@@ -42,9 +42,13 @@ export function validate(r: ResolvedBuild): Verdict {
   const all = runRules(r);
   // an empty build gets one friendly nudge and no other noise
   const issues = isEmpty(r) ? all.filter((i) => i.ruleId === 'build.empty') : all;
-  const checklist = buildChecklist(r, all);
   const errors = issues.filter((i) => i.severity === 'error').length;
   const warnings = issues.filter((i) => i.severity === 'warning').length;
+  // nothing above an info note means the build is complete: info never holds a checklist item open or lowers the score
+  const clean = !isEmpty(r) && errors === 0 && warnings === 0;
+  const checklist = clean
+    ? buildChecklist(r, all).map((c): ChecklistItem => ({ id: c.id, label: c.label, done: true, hint: c.hint, level: c.level }))
+    : buildChecklist(r, all);
   return { issues, errors, warnings, buildable: errors === 0, score: checklistScore(checklist), checklist };
 }
 

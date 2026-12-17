@@ -165,13 +165,17 @@ export const COST = {
   /** kg, for the weight estimate */
   weight: {
     /** kg per cm² of footprint for the shell+faceplate */
-    bodyPerCm2: { abs: 0.0011, polycarbonate: 0.0012, aluminum: 0.0019, steel: 0.0027 },
+    bodyPerCm2: { abs: 0.00088, polycarbonate: 0.0007, aluminum: 0.00135, steel: 0.0013 },
     electronicsBase: 0.25,
-    perControl: 0.006,
+    perControl: 0.007,
     perJogByDiameterMm: 0.0028,
     motorizedJog: 0.9,
-    perScreenSqIn: 0.012,
-    standaloneCompute: 0.15,
+    perScreenSqIn: 0.02,
+    standaloneCompute: 0.6,
+    /** kg per cm² of side wall (perimeter × body height), by body material */
+    wallPerCm2: { abs: 0.0004, polycarbonate: 0.0004, aluminum: 0.0012, steel: 0.0023 },
+    /** kg for a power supply inside the body (an external adapter is not part of the unit) */
+    powerSupply: { 'usb-bus': 0, 'dc-adapter': 0, 'internal-psu': 0.45 },
   },
 } as const;
 

@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { checkModuleDef } from '../testkit';
-import type { LayoutContext, ModuleDef, ModuleLayout, Params } from '../../types';
+import { emptyBuild } from '../../defaults';
+import { resolveBuild } from '../../resolve';
+import type { Capability, LayoutContext, ModuleDef, ModuleLayout, Params, PlacedModule } from '../../types';
+import { loadCatalog } from '../index';
 import { mixerModules } from './index';
 
 const ctx: LayoutContext = { base: 'mixer', channel: 2 };
@@ -123,10 +126,54 @@ describe('mixer catalog', () => {
     expect(run('main-display', { touch: false }).provides).toEqual(['display.main']);
   });
 
-  it('singles: global functions provide capabilities, deck functions only set the role', () => {
-    const play = run('single-button', { function: 'play' });
-    expect(play.provides).toEqual([]);
-    expect(play.primitives[0]).toMatchObject({ role: 'play', icon: 'play-pause' });
+  it('singles: deck jobs provide the matching deck capability', () => {
+    const cases: Array<[string, string, Capability[]]> = [
+      ['single-button', 'play', ['deck.play']], ['single-button', 'cue', ['deck.cue']], ['single-button', 'sync', ['deck.sync']],
+      ['single-button', 'shift', ['deck.shift']], ['single-button', 'loop', ['deck.loop']], ['single-button', 'slip', ['deck.slip']],
+      ['single-button', 'censor', ['deck.censor']], ['single-button', 'load', ['deck.load', 'browse.load']],
+      ['single-pad', 'hotcue', ['deck.hotcues', 'deck.pads']], ['single-pad', 'sampler', ['deck.sampler']], ['single-pad', 'stem', ['deck.stems']],
+      ['single-encoder', 'loop', ['deck.loop']], ['single-encoder', 'beatjump', ['deck.beatjump']],
+      ['single-fader', 'tempo', ['deck.tempo']],
+      ['single-strip', 'needle', ['deck.needleSearch']], ['single-strip', 'pitch-bend', ['deck.pitchBend']],
+    ];
+    for (const [type, fn, caps] of cases) expect(run(type, { function: fn }).provides, `${type} ${fn}`).toEqual(caps);
+    expect(run('single-button', { function: 'play' }).primitives[0]).toMatchObject({ role: 'play', icon: 'play-pause' });
+  });
+
+  it('singles: channel jobs provide the per-channel capability', () => {
+    const cases: Array<[string, string, Capability[]]> = [
+      ['single-fader', 'channel', ['mix.channelFader']], ['single-knob', 'trim', ['mix.trim']],
+      ['single-knob', 'eq-hi', ['mix.eq']], ['single-knob', 'eq-mid', ['mix.eq']], ['single-knob', 'eq-low', ['mix.eq']],
+      ['single-knob', 'filter', ['mix.filter', 'fx.colorFx']], ['single-button', 'headphone-cue', ['mix.cue']],
+      ['single-meter', 'channel', ['mix.meter']], ['single-switch', 'xfader-assign', ['mix.crossfaderAssign']],
+    ];
+    for (const [type, fn, caps] of cases) expect(run(type, { function: fn }).provides, `${type} ${fn}`).toEqual(caps);
+    for (const def of mixerModules.filter((m) => m.category === 'single')) expect(run(def.type, { function: 'custom' }).provides).toEqual([]);
+  });
+
+  it('resolveBuild: a lone play button assigned to deck 2 gives deck 2 its play capability', () => {
+    loadCatalog();
+    const place = (id: string, type: string, params: Params, where: { deck?: number; channel?: number } = {}): PlacedModule =>
+      ({ id, type, x: 0, y: 0, rot: 0, params, ...where });
+    const b = emptyBuild('controller');
+    b.modules = [
+      place('play-2', 'single-button', { function: 'play' }, { deck: 2 }),
+      place('cue-1', 'single-button', { function: 'cue' }),
+      place('fader-3', 'single-fader', { function: 'channel' }, { channel: 3 }),
+      place('master', 'single-knob', { function: 'master' }, { deck: 2, channel: 3 }),
+    ];
+    const r = resolveBuild(b);
+    expect(r.deckCaps[2]?.has('deck.play')).toBe(true);
+    expect(r.deckCaps[1]?.has('deck.play') ?? false).toBe(false);
+    expect(r.deckCaps[1]?.has('deck.cue')).toBe(true);
+    expect(r.channelCaps[3]?.has('mix.channelFader')).toBe(true);
+    expect(r.globalCaps.has('mix.masterLevel')).toBe(true);
+    expect(r.globalCaps.has('deck.play')).toBe(false);
+    expect(r.decks).toEqual([1, 2]);
+    expect(r.channels).toEqual([3]);
+  });
+
+  it('singles: global jobs keep their global capabilities', () => {
     expect(run('single-fader', { function: 'xfader' }).provides).toEqual(['mix.crossfader']);
     expect(run('single-encoder', { function: 'browse' }).provides).toEqual(['browse.encoder']);
     expect(run('single-knob', { function: 'master' }).provides).toEqual(['mix.masterLevel']);

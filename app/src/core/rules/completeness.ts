@@ -193,12 +193,8 @@ function perChannel(
   });
 }
 
-const mixerFader = perChannel('mixer.channel-fader', 'mix.channelFader', 'error', (who) => `${who} no volume fader`,
-  'Every channel needs a fader (or level knob) to bring its sound in and out. Turn the fader on in that channel strip.');
 const mixerTrim = perChannel('mixer.trim', 'mix.trim', 'warning', (who) => `${who} no trim`,
   'Trim (gain) matches a quiet track to a loud one before the fader. Without it, levels jump between tracks.');
-const mixerEq = perChannel('mixer.eq', 'mix.eq', 'warning', (who) => `${who} no EQ`,
-  'EQ knobs let you cut the bass of one track while bringing in another. Mixing without them sounds muddy.');
 const mixerCue = perChannel('mixer.cue', 'mix.cue', 'warning', (who) => `${who} no headphone cue button`,
   'Without a cue button you cannot pre-listen to that channel in your headphones before the crowd hears it.');
 
@@ -225,9 +221,9 @@ const mixerNoCrossfader: Rule = rule('mixer.no-crossfader', ['mixer'], (r) => {
 const mixerMidiOnly: Rule = rule('mixer.midi-only', ['mixer'], (r) => {
   if (isEmpty(r) || hasAudio(r)) return [];
   return [issue('mixer.midi-only', {
-    severity: 'warning', category: 'system',
-    title: 'This mixer passes no audio',
-    detail: 'With no built-in sound card it only sends control messages to DJ software. To plug in players, turntables and speakers, add audio.',
+    severity: 'info', category: 'system',
+    title: 'This mixer sends control messages only',
+    detail: 'With no built-in sound card it steers DJ software and the sound comes from your computer. That is a valid choice. To plug in players, turntables and speakers, add a sound card.',
     fix: { kind: 'setSystem', patch: { audio: '4-in-4-out', ...(r.build.system.masterOut.length === 0 ? { masterOut: ['xlr'] as Array<'xlr'> } : {}) }, label: 'Add a built-in sound card' },
   })];
 });
@@ -244,5 +240,5 @@ const mixerHasDecks: Rule = rule('mixer.has-decks', ['mixer'], (r) => {
 export const completenessRules: Rule[] = [
   empty, needsDeck, deckPlay, deckCue, deckTempo, deckNudge, deckHotcues,
   blend, channelsPerDeck, masterLevel, headphoneCue, browseLaptop, playerMultiDeck,
-  mixerChannels, mixerFader, mixerTrim, mixerEq, mixerCue, mixerHeadphoneLevel, mixerNoCrossfader, mixerMidiOnly, mixerHasDecks,
+  mixerChannels, mixerTrim, mixerCue, mixerHeadphoneLevel, mixerNoCrossfader, mixerMidiOnly, mixerHasDecks,
 ];

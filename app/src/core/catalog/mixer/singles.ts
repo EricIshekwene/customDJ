@@ -1,6 +1,11 @@
 /**
  * Single controls: the low-level layer. One primitive per module, so a DJ can drop a lone button,
  * knob or fader anywhere on the faceplate and give it a job.
+ *
+ * The defs are global scope, but a job that belongs to a deck provides the matching `deck.*`
+ * capability and a job that belongs to a mixer channel provides the per-channel `mix.*` one.
+ * resolveBuild routes each capability by its own level, so the control counts for the deck /
+ * channel it is assigned to (placed.deck / placed.channel, default 1).
  */
 import type {
   ButtonPrim, Capability, FaderPrim, LayoutContext, ModuleDef, ModuleLayout, ParamDef, ParamOption, Params, ScreenPrim, SwitchPrim,
@@ -14,7 +19,7 @@ interface Fn { value: string; label: string; role: string; legend: string; provi
 
 const fnParams = (fns: Fn[]): ParamDef[] => [
   select('function', 'Job', 'Layout', fns[0].value, fns.map((f): ParamOption => opt(f.value, f.label, f.hint)),
-    { help: 'What this control does. Pick Custom to map it yourself in your DJ software.' }),
+    { help: 'What this control does. Deck and channel jobs count for the deck or channel you assign it to. Pick Custom to map it yourself in your DJ software.' }),
   text('legend', 'Printed label', 'Look', '', { help: 'Leave empty to print the standard label for the chosen job.', level: 'basic' }),
 ];
 const fnOf = (p: Params, fns: Fn[]): Fn => fns.find((f) => f.value === str(p, 'function', fns[0].value)) ?? fns[0];
@@ -27,21 +32,21 @@ const base = { category: 'single', scope: 'global', unique: false, suggestedFor:
 /* ---------- button ---------- */
 const BUTTON_FNS: Fn[] = [
   { value: 'custom', label: 'Custom', role: 'custom', legend: '' },
-  { value: 'play', label: 'Play / Pause', role: 'play', legend: '', icon: 'play-pause' },
-  { value: 'cue', label: 'Cue', role: 'cue', legend: 'CUE', icon: 'cue' },
-  { value: 'sync', label: 'Sync', role: 'sync', legend: 'SYNC', icon: 'sync' },
-  { value: 'shift', label: 'Shift', role: 'shift', legend: 'SHIFT', icon: 'shift' },
-  { value: 'loop', label: 'Loop', role: 'loop-auto', legend: 'LOOP', icon: 'loop' },
-  { value: 'censor', label: 'Censor', role: 'censor', legend: 'CENSOR', hint: 'Plays backwards while held to hide a word' },
-  { value: 'slip', label: 'Slip', role: 'slip', legend: 'SLIP', hint: 'The track keeps running underneath while you scratch or loop' },
+  { value: 'play', label: 'Play / Pause', role: 'play', legend: '', icon: 'play-pause', provides: ['deck.play'] },
+  { value: 'cue', label: 'Cue', role: 'cue', legend: 'CUE', icon: 'cue', provides: ['deck.cue'] },
+  { value: 'sync', label: 'Sync', role: 'sync', legend: 'SYNC', icon: 'sync', provides: ['deck.sync'] },
+  { value: 'shift', label: 'Shift', role: 'shift', legend: 'SHIFT', icon: 'shift', provides: ['deck.shift'] },
+  { value: 'loop', label: 'Loop', role: 'loop-auto', legend: 'LOOP', icon: 'loop', provides: ['deck.loop'] },
+  { value: 'censor', label: 'Censor', role: 'censor', legend: 'CENSOR', provides: ['deck.censor'], hint: 'Plays backwards while held to hide a word' },
+  { value: 'slip', label: 'Slip', role: 'slip', legend: 'SLIP', provides: ['deck.slip'], hint: 'The track keeps running underneath while you scratch or loop' },
   { value: 'sampler', label: 'Sampler trigger', role: 'custom', legend: 'SAMPLE', hint: 'Fires a one-shot: horn, drop, jingle' },
-  { value: 'load', label: 'Load', role: 'load', legend: 'LOAD', icon: 'load', provides: ['browse.load'] },
+  { value: 'load', label: 'Load', role: 'load', legend: 'LOAD', icon: 'load', provides: ['deck.load', 'browse.load'] },
   { value: 'back', label: 'Back', role: 'back', legend: 'BACK', icon: 'back' },
   { value: 'view', label: 'View', role: 'view', legend: 'VIEW', provides: ['browse.view'] },
   { value: 'tap', label: 'Tap tempo', role: 'custom', legend: 'TAP', hint: 'Tap along to set the beat for effects' },
   { value: 'fx-on', label: 'FX on / off', role: 'fx-on', legend: 'FX', provides: ['fx.unit'] },
   { value: 'mic-on', label: 'Mic on / off', role: 'mic-on', legend: 'MIC', icon: 'mic' },
-  { value: 'headphone-cue', label: 'Headphone cue', role: 'cue-select', legend: 'CUE', icon: 'headphones' },
+  { value: 'headphone-cue', label: 'Headphone cue', role: 'cue-select', legend: 'CUE', icon: 'headphones', provides: ['mix.cue'] },
 ];
 const BUTTON_SIZES: Record<string, [number, number]> = { small: [12, 8], standard: [22, 13], large: [30, 30] };
 
@@ -85,10 +90,10 @@ const singleButton: ModuleDef = {
 /* ---------- pad ---------- */
 const PAD_FNS: Fn[] = [
   { value: 'custom', label: 'Custom', role: 'custom', legend: '' },
-  { value: 'hotcue', label: 'Hot cue', role: 'hotcue-1', legend: 'HOT CUE', hint: 'Jumps to a saved spot in the track' },
-  { value: 'sampler', label: 'Sampler', role: 'pad-1', legend: 'SAMPLE' },
-  { value: 'stem', label: 'Stem mute', role: 'stem-1', legend: 'STEM', hint: 'Drops the vocals, drums or bass in and out' },
-  { value: 'roll', label: 'Loop roll', role: 'loop-auto', legend: 'ROLL' },
+  { value: 'hotcue', label: 'Hot cue', role: 'hotcue-1', legend: 'HOT CUE', provides: ['deck.hotcues', 'deck.pads'], hint: 'Jumps to a saved spot in the track' },
+  { value: 'sampler', label: 'Sampler', role: 'pad-1', legend: 'SAMPLE', provides: ['deck.sampler'] },
+  { value: 'stem', label: 'Stem mute', role: 'stem-1', legend: 'STEM', provides: ['deck.stems'], hint: 'Drops the vocals, drums or bass in and out' },
+  { value: 'roll', label: 'Loop roll', role: 'loop-auto', legend: 'ROLL', provides: ['deck.loop'] },
 ];
 const singlePad: ModuleDef = {
   ...base, type: 'single-pad', name: 'Single pad', suggestedFor: [...base.suggestedFor],
@@ -118,11 +123,11 @@ const singlePad: ModuleDef = {
 /* ---------- knob ---------- */
 const KNOB_FNS: Array<Fn & { centre?: boolean }> = [
   { value: 'custom', label: 'Custom', role: 'custom', legend: '' },
-  { value: 'filter', label: 'Filter', role: 'filter', legend: 'FILTER', centre: true, provides: ['fx.colorFx'] },
-  { value: 'trim', label: 'Trim', role: 'trim', legend: 'TRIM' },
-  { value: 'eq-hi', label: 'EQ high', role: 'eq-hi', legend: 'HI', centre: true },
-  { value: 'eq-mid', label: 'EQ mid', role: 'eq-mid', legend: 'MID', centre: true },
-  { value: 'eq-low', label: 'EQ low', role: 'eq-low', legend: 'LOW', centre: true },
+  { value: 'filter', label: 'Filter', role: 'filter', legend: 'FILTER', centre: true, provides: ['mix.filter', 'fx.colorFx'] },
+  { value: 'trim', label: 'Trim', role: 'trim', legend: 'TRIM', provides: ['mix.trim'] },
+  { value: 'eq-hi', label: 'EQ high', role: 'eq-hi', legend: 'HI', centre: true, provides: ['mix.eq'] },
+  { value: 'eq-mid', label: 'EQ mid', role: 'eq-mid', legend: 'MID', centre: true, provides: ['mix.eq'] },
+  { value: 'eq-low', label: 'EQ low', role: 'eq-low', legend: 'LOW', centre: true, provides: ['mix.eq'] },
   { value: 'master', label: 'Master level', role: 'master-level', legend: 'MASTER', provides: ['mix.masterLevel'] },
   { value: 'booth', label: 'Booth level', role: 'booth-level', legend: 'BOOTH', provides: ['mix.boothLevel'] },
   { value: 'phones', label: 'Headphone level', role: 'phones-level', legend: 'PHONES', provides: ['mix.headphoneLevel'] },
@@ -163,8 +168,8 @@ const singleKnob: ModuleDef = {
 const ENCODER_FNS: Fn[] = [
   { value: 'custom', label: 'Custom', role: 'custom', legend: '' },
   { value: 'browse', label: 'Browse', role: 'browse', legend: 'BROWSE', provides: ['browse.encoder'] },
-  { value: 'loop', label: 'Loop size', role: 'loop-auto', legend: 'LOOP', hint: 'Turn to resize, push to loop' },
-  { value: 'beatjump', label: 'Beat jump', role: 'beatjump-fwd', legend: 'JUMP' },
+  { value: 'loop', label: 'Loop size', role: 'loop-auto', legend: 'LOOP', provides: ['deck.loop'], hint: 'Turn to resize, push to loop' },
+  { value: 'beatjump', label: 'Beat jump', role: 'beatjump-fwd', legend: 'JUMP', provides: ['deck.beatjump'] },
   { value: 'fx-beats', label: 'FX beats', role: 'fx-beats', legend: 'BEATS', provides: ['fx.beatFx'] },
   { value: 'fx-select', label: 'FX select', role: 'fx-select', legend: 'FX SELECT', provides: ['fx.unit'] },
 ];
@@ -194,9 +199,9 @@ const singleEncoder: ModuleDef = {
 /* ---------- fader ---------- */
 const FADER_FNS: Array<Fn & { centre?: boolean }> = [
   { value: 'custom', label: 'Custom', role: 'custom', legend: '' },
-  { value: 'channel', label: 'Channel volume', role: 'channel-fader', legend: '' },
+  { value: 'channel', label: 'Channel volume', role: 'channel-fader', legend: '', provides: ['mix.channelFader'] },
   { value: 'xfader', label: 'Crossfader', role: 'xfader', legend: '', centre: true, provides: ['mix.crossfader'] },
-  { value: 'tempo', label: 'Tempo (pitch)', role: 'tempo', legend: 'TEMPO', centre: true },
+  { value: 'tempo', label: 'Tempo (pitch)', role: 'tempo', legend: 'TEMPO', centre: true, provides: ['deck.tempo'] },
   { value: 'master', label: 'Master level', role: 'master-level', legend: 'MASTER', provides: ['mix.masterLevel'] },
   { value: 'fx-depth', label: 'FX depth', role: 'fx-depth', legend: 'FX', provides: ['fx.unit'] },
 ];
@@ -237,7 +242,7 @@ const singleFader: ModuleDef = {
 const SWITCH_FNS: Fn[] = [
   { value: 'custom', label: 'Custom', role: 'custom', legend: '' },
   { value: 'input', label: 'Input select', role: 'input-select', legend: 'INPUT' },
-  { value: 'xfader-assign', label: 'Crossfader assign', role: 'xfader-assign', legend: 'A THRU B' },
+  { value: 'xfader-assign', label: 'Crossfader assign', role: 'xfader-assign', legend: 'A THRU B', provides: ['mix.crossfaderAssign'] },
   { value: 'xfader-reverse', label: 'Crossfader reverse', role: 'xfader-reverse', legend: 'REVERSE' },
   { value: 'fx-paddle', label: 'FX paddle', role: 'fx-paddle', legend: 'FX', provides: ['fx.unit', 'fx.paddle'] },
   { value: 'fx-select', label: 'FX select', role: 'fx-select', legend: 'EFFECT', provides: ['fx.unit'] },
@@ -275,9 +280,9 @@ const singleSwitch: ModuleDef = {
 /* ---------- touch strip ---------- */
 const STRIP_FNS: Fn[] = [
   { value: 'custom', label: 'Custom', role: 'custom', legend: '' },
-  { value: 'needle', label: 'Needle search', role: 'needle', legend: 'SEARCH', hint: 'Touch anywhere to jump to that point in the track' },
+  { value: 'needle', label: 'Needle search', role: 'needle', legend: 'SEARCH', provides: ['deck.needleSearch'], hint: 'Touch anywhere to jump to that point in the track' },
   { value: 'fx', label: 'FX control', role: 'fx-param-1', legend: 'FX', provides: ['fx.unit'] },
-  { value: 'pitch-bend', label: 'Pitch bend', role: 'pitch-bend-plus', legend: 'BEND' },
+  { value: 'pitch-bend', label: 'Pitch bend', role: 'pitch-bend-plus', legend: 'BEND', provides: ['deck.pitchBend'] },
 ];
 const singleStrip: ModuleDef = {
   ...base, type: 'single-strip', name: 'Touch strip', suggestedFor: [...base.suggestedFor],
@@ -339,7 +344,7 @@ const singleScreen: ModuleDef = {
 /* ---------- meter ---------- */
 const METER_FNS: Fn[] = [
   { value: 'master', label: 'Master level', role: 'meter-master', legend: 'MASTER', provides: ['mix.masterMeter'] },
-  { value: 'channel', label: 'Channel level', role: 'meter-channel', legend: '' },
+  { value: 'channel', label: 'Channel level', role: 'meter-channel', legend: '', provides: ['mix.meter'] },
   { value: 'custom', label: 'Custom', role: 'custom', legend: '' },
 ];
 const singleMeter: ModuleDef = {

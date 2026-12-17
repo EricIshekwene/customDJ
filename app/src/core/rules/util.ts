@@ -5,13 +5,11 @@ export type LabelledFix = Fix & { label: string };
 
 export const ALL_BASES: BaseKind[] = ['controller', 'player', 'mixer'];
 
-/** Minimum clear gap between two sections before we call it "almost touching", mm */
-export const MIN_MODULE_GAP = 3;
 /** Transport-case limits, mm */
 export const MAX_WIDTH = 900;
 export const MAX_DEPTH = 500;
-/** Share of the faceplate that may stay empty before we suggest trimming it */
-export const MAX_UNUSED_SHARE = 0.45;
+/** How much larger than the fitted size (by area) the chassis may be before we suggest trimming it */
+export const MAX_CHASSIS_SLACK = 0.15;
 export const HEAVY_KG = 12;
 /** Ergonomic limits, mm */
 export const MIN_PAD = 22;

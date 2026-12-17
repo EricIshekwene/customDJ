@@ -36,7 +36,7 @@ export const jog: ModuleDef = {
       opt('vinyl', 'Vinyl', 'Grooved record-style top with real slip feel.'),
       opt('textured', 'Textured plastic', 'Grippy moulded top, nudge and search only.'),
       opt('acrylic', 'Acrylic', 'Clear smooth disc that lets the lights shine through.'),
-    ], { help: 'What your hand rests on. Motorized platters always use a vinyl top.' }),
+    ], { help: 'What your hand rests on.', visibleIf: { key: 'motorized', in: [false] } }),
     select('side', 'Side grip', 'Feel', 'dimpled', [
       opt('dimpled', 'Dimpled', 'Rows of finger dots around the edge.'),
       opt('ribbed', 'Ribbed', 'Vertical ribs all the way round.'),
@@ -44,7 +44,7 @@ export const jog: ModuleDef = {
       opt('knurled', 'Knurled', 'Fine diamond-cut metal grip.'),
       opt('finger-grooves', 'Finger grooves', 'Wide scoops for your fingertips.'),
     ], { help: 'The pattern on the side wall of the wheel, where you push and pull to bend the pitch.' }),
-    toggle('motorized', 'Motorized platter', 'Feel', false, { help: 'A motor spins the platter like a turntable. Needs a vinyl top and at least 7 inches.' }),
+    toggle('motorized', 'Motorized platter', 'Feel', false, { help: 'A motor spins the platter like a turntable, so you can scratch it like a record. It always has a vinyl top, and it needs a platter of 7 inches or more to feel right.' }),
     toggle('tensionAdjust', 'Tension adjust knob', 'Feel', false, { help: 'A small knob beside the wheel that makes it spin lighter or heavier.' }),
     select('ring', 'Light ring', 'Look', 'led-ring', [
       opt('none', 'None'),
@@ -66,8 +66,8 @@ export const jog: ModuleDef = {
   layout(p, ctx) {
     const preset = str(p, 'size', '6in');
     const motorized = bool(p, 'motorized');
-    let dia = clamp(preset === 'custom' ? num(p, 'diameter', 152) : SIZES[preset] ?? 152, 90, 320);
-    if (motorized) dia = Math.max(dia, 178);
+    // the diameter always follows the size choice: a motorized platter under 7 inch is flagged by the rules, never resized here
+    const dia = clamp(preset === 'custom' ? num(p, 'diameter', 152) : SIZES[preset] ?? 152, 90, 320);
     const R = dia / 2;
     const top = motorized ? 'vinyl' : oneOf(str(p, 'top', 'touch-metal'), TOPS, 'touch-metal');
     let center = oneOf(str(p, 'center', 'none'), CENTRES, 'none');

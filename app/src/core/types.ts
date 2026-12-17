@@ -366,7 +366,7 @@ export interface SystemSpec {
   boothOut: boolean;
   headphones: Array<'6.35' | '3.5'>;
   micInputs: number;
-  /** external line/phono inputs (turntables, CDJs) */
+  /** external line/phono inputs (turntables, media players) */
   lineInputs: number;
   phonoInputs: number;
   /** USB-A/SD media slots for standalone playback */

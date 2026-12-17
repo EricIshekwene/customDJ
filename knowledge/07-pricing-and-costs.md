@@ -538,3 +538,53 @@ Manufacturing and pricing
 Looked for and not found: Digi-Key and LCSC prices (pages blocked), Sweetwater mixer listing (failed to load),
 Protolabs / Xometry / Front Panel Express / PCBWay quotes (quote-on-upload only), AliExpress commodity prices,
 a current Rane Four price page, per-variant Compute Module 5 prices below 16 GB.
+
+## Anchor references
+
+The real product and the retailer page behind each entry of `ANCHORS` in `app/src/core/pricing/anchors.ts`, keyed by anchor `id`. These are kept here, not in the code, so that no product name or retailer address ships in the app bundle.
+
+| Anchor id | Real product | Source |
+|---|---|---|
+| `ctl-entry-2` | DDJ-FLX4 | https://pioneerdjstore.com/collections/dj-controllers |
+| `ctl-entry-battle` | DDJ-REV1 | https://pioneerdjstore.com/collections/dj-controllers |
+| `ctl-mid-4` | DDJ-FLX6-GT | https://www.musiciansfriend.com/pro-audio/pioneer-dj-ddj-flx6-gt-4-channel-dj-controller |
+| `ctl-upper-4` | DDJ-GRV6 | https://pioneerdjstore.com/collections/dj-controllers |
+| `ctl-flag-stems-4` | Rane Four | Dec 2026 research, no retailer page re-read |
+| `ctl-flag-4` | DDJ-FLX10 | https://pioneerdjstore.com/collections/dj-controllers |
+| `ctl-flag-motor` | Rane One MKII | https://www.musiciansfriend.com/dj-controllers-interfaces/rane--new |
+| `ctl-flag-battle-motor` | DDJ-REV7 | https://pioneerdjstore.com/collections/dj-controllers |
+| `ctl-platter-motor` | Rane Twelve MKII | https://www.musiciansfriend.com/dj-controllers-interfaces/rane--new |
+| `aio-compact` | Denon DJ Prime Go+ | https://www.zzounds.com/cat--Denon-DJ--3017 |
+| `aio-entry-2` | XDJ-RR | https://pioneerdjstore.com/collections/all |
+| `aio-mid-4` | Denon DJ SC Live 4 | https://www.guitarcenter.com/DJ-Controllers-Interfaces.gc |
+| `aio-pro-2` | XDJ-RX3 | https://pioneerdjstore.com/collections/all |
+| `aio-flag-4` | XDJ-AZ | https://www.guitarcenter.com/AlphaTheta/XDJ-AZ-4-Channel-Professional-All-in-One-DJ-System-Black-1500000443786.gc |
+| `ply-used` | Denon DJ SC6000 (used, $810–1,210) | Dec 2026 research, no retailer page re-read |
+| `ply-standalone` | Denon DJ SC6000 Prime | https://www.guitarcenter.com/Denon-DJ/SC6000-PRIME-Professional-DJ-Media-Player.gc |
+| `ply-entry` | CDJ-1500X | https://pioneerdjstore.com/products/cdj-1500x |
+| `ply-flag` | CDJ-3000X | https://pioneerdjstore.com/collections/all |
+| `mix-entry-2` | DJM-250MK2 | https://pioneerdjstore.com/collections/all |
+| `mix-battle-2` | DJM-S5 | https://pioneerdjstore.com/collections/all |
+| `mix-battle-flag` | DJM-S11 | https://pioneerdjstore.com/collections/all |
+| `mix-rotary-entry` | Headliner R4 | https://www.musiciansfriend.com/multi-channel-dj-mixers/new |
+| `mix-rotary` | Ecler WARM4 | https://www.musiciansfriend.com/multi-channel-dj-mixers/new |
+| `mix-club-4` | DJM-A9 | https://www.musiciansfriend.com/multi-channel-dj-mixers/new |
+
+## Weight estimate: walls and power supply
+
+Added after review 1 (`COST.weight` in `app/src/core/pricing/costTable.ts`, formula in `estimateWeightKg`):
+
+- Side walls: perimeter × body height × `wallPerCm2[body material]`, so a tall mixer body weighs more than a slim controller.
+- Power supply: `powerSupply['internal-psu']` is 0.45 kg; a USB-powered unit or one with an external adapter adds nothing.
+- The per-footprint, per-control, screen and standalone-computer figures were retuned so the starting templates land near comparable real gear. The ranges are asserted in `app/src/core/templates.test.ts`.
+
+| Template | Size (mm) | Estimated weight | Target range |
+|---|---|---|---|
+| Two-deck essentials | 592 × 396 | 4.4 kg | 3 to 4.5 kg |
+| Four-channel performance | 802 × 436 | 6.4 kg | 6 to 9 kg |
+| Battle and scratch | 740 × 466 | 12.4 kg | 9 to 13 kg |
+| Pocket | 452 × 288 | 2.2 kg | under 2.5 kg |
+| Club-style player | 336 × 460 | 4.9 kg | 4.5 to 6.5 kg |
+| Four-channel club mixer | 370 × 392 | 6.7 kg | 6 to 9 kg |
+| Two-channel battle mixer | 186 × 428 | 5.0 kg | 4 to 6 kg |
+| Rotary mixer | 298 × 242 | 4.2 kg | 4 to 7 kg |
