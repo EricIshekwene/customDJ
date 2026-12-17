@@ -17,8 +17,10 @@ import {
   xfaderSide,
 } from './transport';
 import type { Deck } from './transport';
+import { MAX_DECKS } from '../core/defaults';
 
-const DECKS = 4;
+/** play mode has as many decks as a build can carry (decks 5 and 6 reuse the grooves of decks 1 and 2) */
+export const DECKS = MAX_DECKS;
 const LOOKAHEAD_MS = 25;
 /** how far ahead notes are queued: 100 ms, stretched (up to 0.6 s) only while the main thread is too busy to tick on time */
 const HORIZON = 0.1;
@@ -259,9 +261,9 @@ function playStep(g: Graph, bus: DeckBus, deck: number, index: number, t: number
 /* ------------------------------------------------------------------ */
 
 export class Engine {
-  decks: Deck[] = [1, 2, 3, 4].map(createDeck);
+  decks: Deck[] = Array.from({ length: DECKS }, (_, i) => createDeck(i + 1));
   /** stems[deck][stem]: true = muted */
-  muted: boolean[][] = [0, 1, 2, 3].map(() => [false, false, false, false]);
+  muted: boolean[][] = Array.from({ length: DECKS }, () => [false, false, false, false]);
   echoOn = false;
   echoHold = false;
   xfReverse = false;

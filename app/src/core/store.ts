@@ -1,17 +1,17 @@
 import { useMemo } from 'react';
 import { create } from 'zustand';
-import { EDGE_MARGIN, ENGRAVING_MARGIN, GRID, MODULE_GAP, autoArrange, findFreeSpot, fitChassis, layoutReport, sameLayout, snap } from './arrange';
+import { EDGE_MARGIN, ENGRAVING_MARGIN, GRID, MODULE_GAP, autoArrange, findFreeSpot, fitChassis, fitChassisRaw, layoutReport, overLimits, sameLayout, snap, tryArrange } from './arrange';
 import type { LayoutReport } from './arrange';
-import { MAX_CHANNELS, MAX_DECKS, defaultChassis, emptyBuild, uid } from './defaults';
+import { MAX_CHANNELS, MAX_DECKS, SIZE_LIMITS, defaultChassis, emptyBuild, uid } from './defaults';
 import { priceBuild } from './pricing/engine';
 import { getModuleDef } from './registry';
 import { rectsOverlap, resolveBuild, resolveModule } from './resolve';
 import { sanitizeBuild, sanitizeBuildReport } from './sanitize';
-import { validate } from './rules';
+import { engravingRect, setFixVetter, validate } from './rules';
 import { buildFromTemplate } from './templates';
 import type {
   BaseKind, Build, Chassis, Engraving, Fix, Look, Params, ParamValue, PlacedModule, PriceBreakdown,
-  Rect, ResolvedBuild, ResolvedModule, SystemSpec, Verdict,
+  ModuleDef, Rect, ResolvedBuild, ResolvedModule, SystemSpec, Verdict,
 } from './types';
 
 export type StepId = 'base' | 'layout' | 'look' | 'engrave' | 'system' | 'review';
@@ -43,6 +43,8 @@ export interface BuilderState {
   /** id of an issue being hovered in the build-check list: the scene highlights its modules */
   highlightModuleIds: string[];
   dragging: boolean;
+  /** true between beginGesture() and the end of that gesture (a drag, a slider scrub) */
+  gestureOpen: boolean;
   /** bumps whenever the camera should re-frame the whole build */
   frameNonce: number;
   /** bumps whenever the camera should ease in on the selected module */
@@ -53,7 +55,7 @@ export interface BuilderState {
   // build lifecycle
   newBuild(base: BaseKind, templateId?: string): void;
   /** after loading, `loadNotes` lists what had to be changed to make the build safe (empty = loaded as is) */
-  loadBuild(build: Build): void;
+  loadBuild(build: Build): string[];
   /** notes from the last loadBuild: what was clamped or dropped, plain language */
   loadNotes: string[];
   setName(name: string): void;
@@ -272,17 +274,31 @@ function nextFree(r: ResolvedBuild, type: string, scope: 'deck' | 'channel', fro
   return undefined;
 }
 
+/** What `addModule` will add for this type and these options: the deck or channel it picks, the settings and mirroring it copies, and the footprint. */
+export interface AddPlan {
+  def: ModuleDef;
+  deck?: number;
+  channel?: number;
+  params: Params;
+  mirrored?: boolean;
+  /** footprint on the faceplate, mm (not rotated) */
+  w: number;
+  h: number;
+}
+
+/** shown when a part cannot be added because the body is already as large as it gets */
+export const NO_ROOM_MESSAGE = 'No room left. The body is at its largest size.';
+export const NO_ROOM_HERE_MESSAGE = 'No room here. Drop on a free area.';
+export const FIX_REFUSED_MESSAGE = 'That fix would not help here';
+
 /**
- * Add a part. Without x and y it lands where a builder would put it: a deck part in its own deck's area, a channel
- * strip in order beside the other strips, shared parts near the other shared parts. The body grows (sideways first)
- * when there is no room. A part copies the settings of the same part on a sibling deck / channel, so it matches.
- * `near` is a faceplate point to land next to (used for duplicates).
+ * The one place that decides what a new part looks like. `addModule` uses it, and so must anything that previews
+ * an add (the drag outline), so the outline and the part that lands have the same footprint.
  */
-export function addModuleToBuild(b: Build, type: string, opts: AddModuleOptions & { near?: { x: number; y: number } } = {}): { build: Build; id: string } | null {
+export function planAdd(b: Build, type: string, opts: Pick<AddModuleOptions, 'deck' | 'channel' | 'params' | 'mirrored'> = {}, resolved?: ResolvedBuild): AddPlan | null {
   const def = getModuleDef(type);
   if (!def) return null;
-  const r = resolveBuild(b);
-  const id = uid('m');
+  const r = resolved ?? resolveBuild(b);
   let deck = opts.deck !== undefined ? clampNum(Math.round(opts.deck), 1, MAX_DECKS) : undefined;
   let channel = opts.channel !== undefined ? clampNum(Math.round(opts.channel), 1, MAX_CHANNELS) : undefined;
   if (def.scope === 'deck' && deck === undefined) {
@@ -308,13 +324,34 @@ export function addModuleToBuild(b: Build, type: string, opts: AddModuleOptions 
       .sort((a, c) => Math.abs((a.placed.channel ?? 1) - channel!) - Math.abs((c.placed.channel ?? 1) - channel!));
     if (others[0]) params = { ...others[0].placed.params, ...params };
   }
+  const probe: PlacedModule = { id: '__plan', type, x: 0, y: 0, rot: 0, params, deck, channel, mirrored };
+  const { w, h } = resolveModule(probe, def, b).bounds;
+  return { def, deck, channel, params, mirrored, w, h };
+}
+
+/**
+ * Add a part. Without x and y it lands where a builder would put it: a deck part in its own deck's area, a channel
+ * strip in order beside the other strips, shared parts near the other shared parts. The body grows (sideways first)
+ * when there is no room, but never past SIZE_LIMITS: then everything is re-arranged in wrapped rows, and when even
+ * that does not fit the add is refused (null). A part copies the settings of the same part on a sibling deck /
+ * channel, so it matches (see planAdd). With x and y (a drop) the body never grows: a taken or off-plate spot snaps
+ * to the nearest free one, or the add is refused. `near` is a faceplate point to land next to (used for duplicates).
+ */
+export function addModuleToBuild(b: Build, type: string, opts: AddModuleOptions & { near?: { x: number; y: number } } = {}): { build: Build; id: string } | null {
+  const r = resolveBuild(b);
+  const plan = planAdd(b, type, opts, r);
+  if (!plan) return null;
+  const { def, deck, channel, params, mirrored, w, h } = plan;
+  const id = uid('m');
+  if (opts.x !== undefined && opts.y !== undefined && Number.isFinite(opts.x) && Number.isFinite(opts.y)) {
+    const at = dropSpot(r, w, h, opts.x, opts.y);
+    if (!at) return null;
+    return { build: { ...b, modules: [...b.modules, { id, type, x: at.x, y: at.y, rot: 0, params, deck, channel, mirrored }] }, id };
+  }
   const draft: PlacedModule = { id, type, x: 0, y: 0, rot: 0, params, deck, channel, mirrored };
-  const rm = resolveModule(draft, def, b);
-  const { w, h } = rm.bounds;
   let base = b;
   let spot: { x: number; y: number } | null = null;
-  if (opts.x !== undefined && opts.y !== undefined) spot = { x: opts.x, y: opts.y };
-  else if (def.scope === 'deck') spot = deckSpot(r, type, deck ?? 1, w, h, opts.near);
+  if (def.scope === 'deck') spot = deckSpot(r, type, deck ?? 1, w, h, opts.near);
   else if (def.scope === 'channel' && !opts.near) {
     const strips = r.modules.filter((m) => m.def.scope === 'channel').sort((a, c) => (a.placed.channel ?? 1) - (c.placed.channel ?? 1));
     if (strips.length > 0) {
@@ -342,9 +379,34 @@ export function addModuleToBuild(b: Build, type: string, opts: AddModuleOptions 
   }
   draft.x = snap(spot.x); draft.y = snap(spot.y);
   // grow the body if the new part landed outside it (parts at negative coordinates pull everything back in)
-  const next = fitChassis({ ...base, modules: [...base.modules, draft] }, false);
-  return { build: next, id };
+  const next = fitChassisRaw({ ...base, modules: [...base.modules, draft] }, false);
+  if (!overLimits(next.chassis)) return { build: next, id };
+  // it would pass the largest body: re-arrange everything in wrapped rows, and refuse when even that does not fit
+  const wrapped = tryArrange({ ...b, modules: [...b.modules, draft] });
+  return wrapped ? { build: wrapped, id } : null;
 }
+
+/**
+ * Where a w x h part dropped with its top-left at (x, y) lands: on the grid, on the faceplate, clear of every
+ * other part. A taken spot snaps to the nearest free one when that is close by. null = no room here (a drop never
+ * grows the body). The drag preview (ui/dragPart) and addModule both use this, so the outline is where it lands.
+ */
+export function dropSpot(r: ResolvedBuild, w: number, h: number, x: number, y: number, ignoreId?: string, lo = 0): { x: number; y: number; snapped: boolean } | null {
+  const { width: W, depth: D } = r.build.chassis;
+  if (w > W - 2 * lo + 0.01 || h > D - 2 * lo + 0.01) return null;
+  const px = clampNum(snap(x), lo, Math.floor((W - w - lo) / GRID) * GRID);
+  const py = clampNum(snap(y), lo, Math.floor((D - h - lo) / GRID) * GRID);
+  const others = r.modules.filter((m) => m.placed.id !== ignoreId).map((m) => m.bounds);
+  if (!others.some((o) => rectsOverlap({ x: px, y: py, w, h }, o))) return { x: px, y: py, snapped: false };
+  const centre = { x: clampNum(x + w / 2, 0, W), y: clampNum(y + h / 2, 0, D) };
+  const spot = findFreeSpot(r, w, h, ignoreId, centre);
+  const inside = spot.x >= 0 && spot.y >= 0 && spot.x + w <= W && spot.y + h <= D
+    && !others.some((o) => rectsOverlap({ x: spot.x, y: spot.y, w, h }, o));
+  const far = Math.hypot(spot.x + w / 2 - centre.x, spot.y + h / 2 - centre.y);
+  return inside && far <= Math.max(w, h) / 2 + DROP_SNAP_REACH ? { x: spot.x, y: spot.y, snapped: true } : null;
+}
+/** how far (mm, beyond half the part) the landing spot may sit from the pointer before the drop is refused instead */
+export const DROP_SNAP_REACH = 90;
 
 /**
  * Duplicate a part. A deck part goes to the next deck that has none of its kind (mirrored when that deck is on the
@@ -387,6 +449,13 @@ export function duplicateInBuild(b: Build, id: string): { build: Build; id: stri
  * one side. A pure shift cannot make parts overlap. Scrubbing a size slider up and back down ends where it started.
  */
 export function withChassis(b: Build, patch: Partial<Chassis>): Build {
+  // the size controls and SIZE_LIMITS are one limit: no patch takes the body past it
+  const limited = { ...patch };
+  for (const key of ['width', 'depth', 'height'] as const) {
+    const v = limited[key];
+    if (typeof v === 'number') limited[key] = Number.isFinite(v) ? clampNum(v, SIZE_LIMITS[key][0], SIZE_LIMITS[key][1]) : b.chassis[key];
+  }
+  patch = limited;
   if (patchIsNoop(b.chassis, patch)) return b;
   const chassis = { ...b.chassis, ...patch };
   const dw = chassis.width - b.chassis.width; const dd = chassis.depth - b.chassis.depth;
@@ -435,7 +504,18 @@ export function applyFixToBuild(b: Build, fix: Fix): Build {
     case 'fitChassis': { const n = fitChassis(b, true); return sameLayout(b, n) ? b : n; }
     case 'assign': {
       const patch = { ...(fix.deck !== undefined ? { deck: fix.deck } : {}), ...(fix.channel !== undefined ? { channel: fix.channel } : {}) };
-      return patchModuleIn(b, fix.moduleId, (m) => (patchIsNoop(m, patch) ? m : { ...m, ...patch }));
+      const cur = b.modules.find((m) => m.id === fix.moduleId);
+      if (!cur || patchIsNoop(cur, patch)) return b;
+      const plain = patchModuleIn(b, fix.moduleId, (m) => ({ ...m, ...patch }));
+      const def = getModuleDef(cur.type);
+      if (!def || def.scope !== 'deck' || fix.deck === undefined) return plain;
+      // a part that changes deck also moves into that deck's area, where addModule would have put it
+      const rest = { ...b, modules: b.modules.filter((m) => m.id !== cur.id) };
+      const moved: PlacedModule = { ...cur, ...patch };
+      const { w, h } = resolveModule(moved, def, rest).bounds;
+      const spot = deckSpot(resolveBuild(rest), cur.type, fix.deck, w, h);
+      const placed = fitChassisRaw({ ...b, modules: b.modules.map((m) => (m.id === cur.id ? { ...moved, x: snap(spot.x), y: snap(spot.y) } : m)) }, false);
+      return overLimits(placed.chassis) ? plain : placed;
     }
     case 'updateEngraving': {
       const cur = b.engravings.find((e) => e.id === fix.engravingId);
@@ -447,34 +527,42 @@ export function applyFixToBuild(b: Build, fix: Fix): Build {
 }
 
 const tally = (b: Build): { errors: number; total: number } => {
-  const v = validate(resolveBuild(b));
+  // a body past the size limits is never an acceptable result
+  if (overLimits(b.chassis)) return { errors: Infinity, total: Infinity };
+  const v = validate(resolveBuild(b), { vet: false });
   return { errors: v.errors, total: v.errors + v.warnings };
 };
 
 /**
  * A one-tap fix that never leaves the build worse. The plain fix is tried on a copy; when it adds errors, or errors
  * plus warnings (a bigger platter now overlapping its neighbours, a new part hanging off the edge), the layout is
- * repaired in the same step: grow the body, trim it, or re-flow everything with the arranger, whichever ends best.
- * When nothing ends "no worse", the best candidate is still returned.
+ * repaired in the same step: grow the body, trim it, or re-flow everything with the arranger (wrapped rows
+ * included), whichever ends best. When nothing ends "no worse", the fix is refused: the build comes back unchanged
+ * and `refused` is true, so the UI can say "That fix would not help here".
  */
-export function applyFixSafely(b: Build, fix: Fix): Build {
+export function applyFixChecked(b: Build, fix: Fix): { build: Build; refused: boolean } {
   const raw = applyFixToBuild(b, fix);
-  if (raw === b) return b;
-  const before = tally(b);
-  const first = tally(raw);
-  if (first.errors <= before.errors && first.total <= before.total) return raw;
-  let best = raw; let bestScore = first;
-  const repairs: Array<() => Build> = [() => fitChassis(raw, false), () => fitChassis(raw, true), () => autoArrange(raw), () => autoArrange(fitChassis(raw, false))];
+  if (raw === b) return { build: b, refused: false };
+  const before = overLimits(b.chassis) ? { errors: Infinity, total: Infinity } : tally(b);
+  const ok = (t: { errors: number; total: number }): boolean => t.errors <= before.errors && t.total <= before.total;
+  if (ok(tally(raw))) return { build: raw, refused: false };
+  const repairs: Array<() => Build | null> = [() => fitChassisRaw(raw, false), () => fitChassisRaw(raw, true), () => tryArrange(raw), () => tryArrange(fitChassisRaw(raw, false))];
   for (const repair of repairs) {
-    let cand: Build;
+    let cand: Build | null;
     try { cand = repair(); } catch { continue; }
-    if (sameLayout(cand, best) && cand.modules.length === best.modules.length) continue;
-    const score = tally(cand);
-    if (score.errors < bestScore.errors || (score.errors === bestScore.errors && score.total < bestScore.total)) { best = cand; bestScore = score; }
-    if (bestScore.errors <= before.errors && bestScore.total <= before.total) break;
+    if (!cand || sameLayout(cand, raw)) continue;
+    if (ok(tally(cand))) return { build: cand, refused: false };
   }
-  return best;
+  return { build: b, refused: true };
 }
+
+/** applyFixChecked without the flag: the fixed build, or the same build object when the fix does nothing or would not help */
+export function applyFixSafely(b: Build, fix: Fix): Build {
+  return applyFixChecked(b, fix).build;
+}
+
+// the rules only offer fixes that would be applied: a fix this function refuses is taken off its issue
+setFixVetter((build, fix) => !applyFixChecked(build, fix).refused);
 
 /** relative luminance 0..1 of a css hex colour (0.5 when it cannot be read) */
 function luminance(hex: string): number {
@@ -485,14 +573,27 @@ function luminance(hex: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
 }
 
-/** rough footprint of an engraving on the faceplate (centre x, y), mm; an empty or short one keeps room for a name */
-function engravingBox(e: Pick<Engraving, 'x' | 'y' | 'size' | 'text' | 'letterSpacing'>): Rect {
-  const w = Math.max(12, e.text.length) * e.size * (0.62 + (e.letterSpacing ?? 0));
-  const h = e.size * 1.3;
-  return { x: e.x - w / 2, y: e.y - h / 2, w, h };
+/** the text a new, still empty engraving keeps room for: a 12-letter name in capitals */
+const NAME_ROOM = 'MMMMMMMMMMMM';
+
+/**
+ * Footprint of an engraving on the faceplate, mm: the same formula the rules use (`engravingRect`), so "free space"
+ * here means "no hidden-under warning" there. An empty or short text keeps room for a 12-letter name.
+ */
+export function engravingFootprint(e: Pick<Engraving, 'x' | 'y' | 'size' | 'text' | 'letterSpacing'> & Partial<Pick<Engraving, 'font' | 'rot'>>): Rect {
+  const real = engravingRect(e);
+  const room = engravingRect({ ...e, text: NAME_ROOM });
+  return real.w >= room.w ? real : room;
 }
 
-/** A new engraving: empty text, readable size, a colour that stands out on this faceplate, placed in free space. */
+const overlapArea = (a: Rect, b: Rect): number =>
+  Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+
+/**
+ * A new engraving: empty text, readable size, a colour that stands out on this faceplate, placed in free space.
+ * When nothing is free at the default size, smaller sizes are tried; when nothing is free at all, it goes where it
+ * covers the least of the parts and the other engravings.
+ */
 export function newEngraving(b: Build, partial: Partial<Engraving> = {}): Engraving {
   const dark = luminance(b.chassis.faceColor) < 0.45;
   const e: Engraving = {
@@ -501,27 +602,37 @@ export function newEngraving(b: Build, partial: Partial<Engraving> = {}): Engrav
   };
   if (partial.x !== undefined && partial.y !== undefined) return e;
   const { width, depth } = b.chassis;
-  const taken = [...resolveBuild(b).modules.map((m) => m.bounds), ...b.engravings.map(engravingBox)];
-  const box = engravingBox(e);
+  const taken = [...resolveBuild(b).modules.map((m) => m.bounds), ...b.engravings.map((x) => engravingFootprint(x))];
   const cx = width / 2;
-  const free = (x: number, y: number, pad: number): boolean =>
-    !taken.some((t) => rectsOverlap({ x: x - box.w / 2, y: y - box.h / 2, w: box.w, h: box.h }, t, pad));
-  const x0 = ENGRAVING_MARGIN + box.w / 2; const x1 = width - ENGRAVING_MARGIN - box.w / 2;
-  const y0 = ENGRAVING_MARGIN + box.h / 2; const y1 = depth - ENGRAVING_MARGIN - box.h / 2;
-  for (const pad of [2, 0]) {
-    // back edge first (where a name plate usually goes), then toward the front; the middle of each row first
-    for (let y = y0; y <= y1 + 0.01; y += 2) {
-      for (let off = 0; cx - off >= x0 - 0.01 || cx + off <= x1 + 0.01; off += 4) {
-        for (const x of off === 0 ? [cx] : [cx - off, cx + off]) {
-          if (x < x0 - 0.01 || x > x1 + 0.01) continue;
-          if (free(x, y, pad)) return { ...e, x: Math.round(x), y: Math.round(y) };
+  const sizes = partial.size !== undefined ? [e.size] : [10, 9, 8, 7, 6, 5];
+  let least: { x: number; y: number; size: number; area: number } | null = null;
+  for (const size of sizes) {
+    const box = engravingFootprint({ ...e, size });
+    // the whole text stays on the faceplate, a margin away from the edge
+    const x0 = ENGRAVING_MARGIN + box.w / 2; const x1 = width - ENGRAVING_MARGIN - box.w / 2;
+    const y0 = ENGRAVING_MARGIN + box.h / 2; const y1 = depth - ENGRAVING_MARGIN - box.h / 2;
+    if (x1 < x0 - 0.01 || y1 < y0 - 0.01) continue;
+    for (const pad of [2, 0.5]) {
+      // back edge first (where a name plate usually goes), then toward the front; the middle of each row first
+      for (let y = Math.ceil(y0); y <= y1 + 0.01; y += 2) {
+        for (let off = 0; cx - off >= x0 - 0.01 || cx + off <= x1 + 0.01; off += 4) {
+          for (const x of off === 0 ? [cx] : [cx - off, cx + off]) {
+            if (x < x0 - 0.01 || x > x1 + 0.01) continue;
+            const rect = { x: Math.round(x) - box.w / 2, y: Math.round(y) - box.h / 2, w: box.w, h: box.h };
+            if (rect.x < ENGRAVING_MARGIN - 1 || rect.x + rect.w > width - ENGRAVING_MARGIN + 1) continue;
+            if (!taken.some((t) => rectsOverlap(rect, t, pad))) return { ...e, size, x: Math.round(x), y: Math.round(y) };
+            if (pad === 2 && size === sizes[sizes.length - 1]) {
+              const area = taken.reduce((sum, t) => sum + overlapArea(rect, t), 0);
+              if (!least || area < least.area - 0.01) least = { x: Math.round(x), y: Math.round(y), size, area };
+            }
+          }
         }
       }
     }
   }
-  // no free space at all: at least not on top of the previous engraving
-  const n = b.engravings.length;
-  return { ...e, x: cx, y: clampNum(14 + n * (box.h + 2), ENGRAVING_MARGIN, Math.max(ENGRAVING_MARGIN, depth - ENGRAVING_MARGIN)) };
+  // no free space at all: where it covers the least
+  if (least) return { ...e, size: least.size, x: least.x, y: least.y };
+  return { ...e, x: cx, y: clampNum(14, ENGRAVING_MARGIN, Math.max(ENGRAVING_MARGIN, depth - ENGRAVING_MARGIN)) };
 }
 
 /** Choosing a skin starts from the colours already on the unit: A = faceplate, B = accent (unless the user set them). */
@@ -547,7 +658,7 @@ export const useBuilder = create<BuilderState>((set, get) => {
     // an open gesture that has not changed anything yet already put this build on the stack: reuse that entry
     const reuse = gesture !== null && gesture.base === build && past[past.length - 1] === build;
     gesture = null;
-    set({ build: next, past: reuse ? past : [...past.slice(-HISTORY_LIMIT + 1), build], future: [] });
+    set({ build: next, past: reuse ? past : [...past.slice(-HISTORY_LIMIT + 1), build], future: [], gestureOpen: false });
   };
   /** the build as it was when beginGesture() ran, and the redo stack it cleared */
   let gesture: { base: Build; future: Build[] } | null = null;
@@ -595,6 +706,7 @@ export const useBuilder = create<BuilderState>((set, get) => {
     hoveredModuleId: null,
     highlightModuleIds: [],
     dragging: false,
+    gestureOpen: false,
     frameNonce: 0,
     focusNonce: 0,
     stage: 'studio',
@@ -605,9 +717,10 @@ export const useBuilder = create<BuilderState>((set, get) => {
     },
     loadBuild: (build) => {
       const { build: safe, changes } = sanitizeBuildReport(build);
-      if (!safe) { set({ loadNotes: ['This is not a build code this app can read.'] }); return; }
+      if (!safe) { const notes = ['This is not a build code this app can read.']; set({ loadNotes: notes }); return notes; }
       commit(() => safe);
       set((s) => ({ selectedModuleId: null, selectedEngravingId: null, frameNonce: s.frameNonce + 1, loadNotes: changes }));
+      return changes;
     },
     setName: (name) => commit((b) => ({ ...b, name })),
 
@@ -622,6 +735,8 @@ export const useBuilder = create<BuilderState>((set, get) => {
       });
       if (newId && opts?.select !== false) set({ selectedModuleId: newId, selectedEngravingId: null });
       if (newId) set({ lastLayout: layoutReport(before, get().build) });
+      // refused: say why (a drop that found no room, or a body that is already as large as it gets)
+      else if (getModuleDef(type)) set({ lastLayout: { ...layoutReport(before, before), refused: true, message: opts?.x !== undefined && opts?.y !== undefined ? NO_ROOM_HERE_MESSAGE : NO_ROOM_MESSAGE } });
       return newId;
     },
     removeModule: (id) => {
@@ -638,6 +753,7 @@ export const useBuilder = create<BuilderState>((set, get) => {
         return res.build;
       });
       if (newId) set({ selectedModuleId: newId, selectedEngravingId: null, lastLayout: layoutReport(before, get().build) });
+      else if (before.modules.some((m) => m.id === id && getModuleDef(m.type))) set({ lastLayout: { ...layoutReport(before, before), refused: true, message: NO_ROOM_MESSAGE } });
       return newId;
     },
     moveModule: (id, x, y, transient) =>
@@ -677,7 +793,14 @@ export const useBuilder = create<BuilderState>((set, get) => {
 
     applyFix: (fix) => {
       const before = get().build;
-      const report = layoutAction((b) => applyFixSafely(b, fix));
+      let refused = false;
+      const report = layoutAction((b) => { const res = applyFixChecked(b, fix); refused = res.refused; return res.build; });
+      if (refused) {
+        // every way of applying it would leave the build worse: nothing changes and the report says so
+        const no: LayoutReport = { ...report, changed: false, refused: true, message: FIX_REFUSED_MESSAGE };
+        set({ lastLayout: no });
+        return no;
+      }
       const after = get().build;
       if (fix.kind === 'addModule' && after !== before) {
         const had = new Set(before.modules.map((m) => m.id));
@@ -687,19 +810,38 @@ export const useBuilder = create<BuilderState>((set, get) => {
       set(liveSelection(after));
       return report;
     },
-    autoArrange: () => layoutAction((b) => { const next = autoArrange(b); return sameLayout(b, next) ? b : next; }),
-    fitChassis: () => layoutAction((b) => { const next = fitChassis(b, true); return sameLayout(b, next) ? b : next; }),
+    autoArrange: () => {
+      let tooBig = false;
+      const report = layoutAction((b) => { const next = tryArrange(b); if (!next) { tooBig = true; return b; } return sameLayout(b, next) ? b : next; });
+      if (!tooBig) return report;
+      const no: LayoutReport = { ...report, changed: false, refused: true, message: 'These parts do not fit in the largest body. The layout was left as it is.' };
+      set({ lastLayout: no });
+      return no;
+    },
+    fitChassis: () => {
+      let tooBig = false;
+      const report = layoutAction((b) => {
+        const next = fitChassisRaw(b, true);
+        if (overLimits(next.chassis)) { tooBig = true; return b; }
+        return sameLayout(b, next) ? b : next;
+      });
+      if (!tooBig) return report;
+      const no: LayoutReport = { ...report, changed: false, refused: true, message: 'These parts do not fit in the largest body. Move or remove parts first.' };
+      set({ lastLayout: no });
+      return no;
+    },
 
     beginGesture: () => {
       const { build, past, future } = get();
       // idempotent while a gesture is open and nothing has changed yet
       if (gesture !== null && gesture.base === build && past[past.length - 1] === build) return;
       gesture = { base: build, future };
-      set({ past: [...past.slice(-HISTORY_LIMIT + 1), build], future: [] });
+      set({ past: [...past.slice(-HISTORY_LIMIT + 1), build], future: [], gestureOpen: true });
     },
     endGesture: () => {
       const g = gesture;
       gesture = null;
+      if (get().gestureOpen) set({ gestureOpen: false });
       if (!g) return;
       const { build, past } = get();
       if (past[past.length - 1] !== g.base) return;
@@ -717,7 +859,7 @@ export const useBuilder = create<BuilderState>((set, get) => {
       if (!past.length) { if (past !== get().past) set({ past }); return; }
       const prev = past[past.length - 1];
       save(prev);
-      set({ build: prev, past: past.slice(0, -1), future: [build, ...future], ...liveSelection(prev) });
+      set({ build: prev, past: past.slice(0, -1), future: [build, ...future], gestureOpen: false, ...liveSelection(prev) });
     },
     redo: () => {
       gesture = null;
@@ -725,7 +867,7 @@ export const useBuilder = create<BuilderState>((set, get) => {
       if (!future.length) return;
       const next = future[0];
       save(next);
-      set({ build: next, past: [...past, build], future: future.slice(1), ...liveSelection(next) });
+      set({ build: next, past: [...past, build], future: future.slice(1), gestureOpen: false, ...liveSelection(next) });
     },
 
     setStep: (step) => set({ step }),
@@ -749,9 +891,15 @@ export function useResolved(): ResolvedBuild {
   return useMemo(() => resolveBuild(build), [build]);
 }
 
+/**
+ * The verdict of the current build, with every field the UI needs (status, issueCount, suggestions, done, total,
+ * issue.level / step / fixes). While a drag or a slider scrub is running the offered fixes are not re-checked on
+ * every frame; they are checked once when the gesture ends.
+ */
 export function useVerdict(): Verdict {
   const r = useResolved();
-  return useMemo(() => validate(r), [r]);
+  const busy = useBuilder((s) => s.dragging || s.gestureOpen);
+  return useMemo(() => validate(r, { vet: !busy }), [r, busy]);
 }
 
 export function usePrice(): PriceBreakdown {

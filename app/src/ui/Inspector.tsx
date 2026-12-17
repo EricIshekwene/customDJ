@@ -188,7 +188,7 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
 
       <div className="inspector-actions">
         {advanced && <button type="button" className="btn btn-small btn-fill btn-block" onClick={() => a.resetModuleParams(id)}>Reset options</button>}
-        <button type="button" className="btn btn-small btn-danger btn-block" onClick={() => removeWithToast(id, def.name)}>
+        <button type="button" className="btn btn-small btn-danger btn-block" onClick={() => removeWithToast(id)}>
           <IconTrash size={14} />Remove component
         </button>
       </div>

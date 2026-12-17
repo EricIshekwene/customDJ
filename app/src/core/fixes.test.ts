@@ -6,18 +6,20 @@ import { priceBuild } from './pricing/engine';
 import { rectsOverlap, resolveBuild } from './resolve';
 import { validate } from './rules';
 import { sanitizeBuild, sanitizeBuildReport } from './sanitize';
-import { addModuleToBuild, applyFixSafely, duplicateInBuild, useBuilder, withChassis } from './store';
+import { allModuleDefs } from './registry';
+import { FIX_REFUSED_MESSAGE, addModuleToBuild, applyFixChecked, applyFixSafely, applyFixToBuild, duplicateInBuild, useBuilder, withChassis } from './store';
 import { TEMPLATES, buildFromTemplate } from './templates';
 import type { Build, Fix, Rect } from './types';
 
 const st = () => useBuilder.getState();
 const tally = (b: Build): { errors: number; total: number } => {
-  const v = validate(resolveBuild(b));
+  const v = validate(resolveBuild(b), { vet: false });
   return { errors: v.errors, total: v.errors + v.warnings };
 };
 const offeredFixes = (b: Build): Array<Fix & { label: string }> => {
   const v = validate(resolveBuild(b));
-  const all = [...v.issues.map((i) => i.fix), ...v.checklist.map((c) => c.fix)].filter((f): f is Fix & { label: string } => !!f);
+  // every fix on offer: the first one of each issue, every entry of `fixes[]`, and the checklist fixes
+  const all = [...v.issues.flatMap((i) => [i.fix, ...(i.fixes ?? [])]), ...v.checklist.map((c) => c.fix)].filter((f): f is Fix & { label: string } => !!f);
   const seen = new Set<string>();
   return all.filter((f) => { const k = JSON.stringify(f); if (seen.has(k)) return false; seen.add(k); return true; });
 };
@@ -57,6 +59,74 @@ describe('A1: a one-tap fix never leaves the build worse', () => {
     out.push({ name: 'pocket with a motorized jog', build: motorizedPocket() });
     return out;
   };
+  /** R3-5: every template with one part added from the catalog (every type) and with every part duplicated once */
+  const grown = (): Array<{ name: string; build: Build }> => {
+    const out: Array<{ name: string; build: Build }> = [];
+    for (const t of TEMPLATES) {
+      const b = buildFromTemplate(t.base, t.id);
+      for (const def of allModuleDefs()) {
+        const res = addModuleToBuild(b, def.type);
+        if (res) out.push({ name: `${t.id} plus ${def.type}`, build: res.build });
+      }
+      b.modules.forEach((m, i) => {
+        const res = duplicateInBuild(b, m.id);
+        if (res) out.push({ name: `${t.id} duplicate ${m.type} #${i}`, build: res.build });
+      });
+    }
+    return out;
+  };
+
+  it('R3-2 / R3-3 / R3-5: add-one, duplicate-one and remove-one variants of every template: every offered fix (fixes[] included) is applied, never refused, and never raises errors or errors plus warnings', () => {
+    const worse: string[] = []; const refused: string[] = [];
+    let applied = 0;
+    const all = [...variants(), ...grown()];
+    for (const { name, build } of all) {
+      const before = tally(build);
+      for (const fix of offeredFixes(build)) {
+        const res = applyFixChecked(build, fix);
+        applied += 1;
+        if (res.refused) { refused.push(`${name}: "${fix.label}"`); continue; }
+        const after = tally(res.build);
+        if (after.errors > before.errors || after.total > before.total) worse.push(`${name}: "${fix.label}" ${JSON.stringify(before)} -> ${JSON.stringify(after)}`);
+        if (res.build.chassis.width > SIZE_LIMITS.width[1] || res.build.chassis.depth > SIZE_LIMITS.depth[1]) worse.push(`${name}: "${fix.label}" passes the size limits`);
+      }
+    }
+    expect(all.length).toBeGreaterThan(300);
+    expect(applied).toBeGreaterThan(300);
+    expect(worse).toEqual([]);
+    expect(refused).toEqual([]);
+  }, 20000);
+
+  it("R3-2: the reviewer's repro: essentials plus a jog from the catalog never offers a move to an empty deck, and no fix makes it worse", () => {
+    const res = addModuleToBuild(buildFromTemplate('controller', 'ctl-essentials'), 'jog')!;
+    const v = validate(resolveBuild(res.build));
+    const dup = v.issues.find((i) => i.ruleId === 'workflow.duplicate');
+    expect(dup).toBeDefined();
+    expect((dup!.fixes ?? [dup!.fix]).map((f) => f?.kind)).toEqual(['removeModule']);
+    const before = tally(res.build);
+    const after = tally(applyFixSafely(res.build, dup!.fix!));
+    expect(after.total).toBeLessThan(before.total);
+  });
+
+  it('R3-2: a fix that would only make things worse is refused: build unchanged, report says so, no undo step', () => {
+    const res = addModuleToBuild(buildFromTemplate('controller', 'ctl-essentials'), 'jog')!;
+    const bad: Fix = { kind: 'assign', moduleId: res.id, deck: 3 };
+    // the plain effect really is worse (deck 3 would have no play button)...
+    expect(tally(applyFixToBuild(res.build, bad)).errors).toBeGreaterThan(tally(res.build).errors);
+    // ...so the safe path refuses it
+    const checked = applyFixChecked(res.build, bad);
+    expect(checked.refused).toBe(true);
+    expect(checked.build).toBe(res.build);
+    expect(applyFixSafely(res.build, bad)).toBe(res.build);
+    st().loadBuild(res.build);
+    useBuilder.setState({ past: [] });
+    const start = st().build;
+    const report = st().applyFix(bad);
+    expect(report).toMatchObject({ changed: false, refused: true, message: FIX_REFUSED_MESSAGE });
+    expect(st().lastLayout).toMatchObject({ changed: false, message: 'That fix would not help here' });
+    expect(st().build).toBe(start);
+    expect(st().past).toHaveLength(0);
+  });
 
   it('every starting template verifies clean', () => {
     for (const t of TEMPLATES) {

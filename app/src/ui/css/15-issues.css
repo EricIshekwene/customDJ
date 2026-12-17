@@ -29,8 +29,10 @@
 .issue-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 3px; }
 .issue-title { font-size: 15px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; }
 .issue-detail { font-size: 13px; color: var(--text-2); }
+/* one button per action on offer: a merged issue ("Decks 3, 4 and 5 ...") has one for every deck */
+.issue-fixes { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 16px 16px 56px; max-width: calc(100% - 72px); }
 .issue-fix {
-  margin: -4px 16px 16px 56px; max-width: calc(100% - 72px); display: inline-block; overflow: hidden; text-overflow: ellipsis;
+  max-width: 100%; display: inline-block; overflow: hidden; text-overflow: ellipsis;
   font-weight: 600; line-height: 32px;
 }
 

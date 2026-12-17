@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { buildFromTemplate, TEMPLATES } from '../core/templates';
 import type { Build } from '../core/types';
-import { useBuilder } from '../core/store';
+import { loadCatalog } from '../core/catalog';
+import { MAX_DECKS } from '../core/defaults';
+import { addModuleToBuild, useBuilder } from '../core/store';
 import { Engine } from './engine';
 import { buildIndex, debug, initialValue, jogAngle, litOverride, paramId, usePlay, valueOverride } from './store';
 import * as T from './transport';
@@ -322,7 +324,7 @@ describe('engine without Web Audio (node)', () => {
 
 describe('role mapping through the store', () => {
   afterEach(() => usePlay.getState().setEnabled(false));
-  const load = (): void => useBuilder.getState().loadBuild(templateWithDecks());
+  const load = (): void => { useBuilder.getState().loadBuild(templateWithDecks()); };
   const key = (role: string, n?: number): string => {
     const k = debug.keyFor(role, n);
     if (!k) throw new Error(`no control with role ${role}`);
@@ -423,6 +425,43 @@ describe('role mapping through the store', () => {
     expect(initialValue('tempo:1', tempo, idx)).toBe(0.5);
     expect(initialValue('master', null, null)).toBe(0.75);
     expect(initialValue('xfader', null, null)).toBe(0.5);
+  });
+});
+
+describe('R3-14: play mode covers every deck a build can have', () => {
+  afterEach(() => usePlay.getState().setEnabled(false));
+
+  it('the engine has one deck state and one stem-mute row per possible deck', () => {
+    expect(MAX_DECKS).toBe(6);
+    expect(new Engine().decks).toHaveLength(MAX_DECKS);
+    expect(new Engine().muted).toHaveLength(MAX_DECKS);
+    expect(debug.engine.decks.map((d) => d.n)).toEqual([1, 2, 3, 4, 5, 6]);
+  });
+
+  it('play, cue and a pad on decks 5 and 6 work and light', () => {
+    loadCatalog();
+    let b = buildFromTemplate('controller', 'ctl-essentials');
+    for (const d of [5, 6]) for (const type of ['transport', 'pads']) b = addModuleToBuild(b, type, { deck: d })!.build;
+    useBuilder.getState().loadBuild(b);
+    const p = usePlay.getState();
+    p.setEnabled(true);
+    for (const d of [5, 6]) {
+      const play = debug.keyFor('play', d)!; const cue = debug.keyFor('cue', d)!; const pad = debug.keyFor('pad-1', d)!;
+      expect([d, !!play, !!cue, !!pad]).toEqual([d, true, true, true]);
+      p.press(play); p.release(play);
+      expect(debug.engine.decks[d - 1].playing).toBe(true);
+      expect(litOverride(play)).toBe(true);
+      p.press(play); p.release(play);
+      expect(debug.engine.decks[d - 1].playing).toBe(false);
+      p.press(cue);
+      expect(litOverride(cue)).toBe(true);
+      p.release(cue);
+      p.press(pad);
+      expect(litOverride(pad)).toBe(true);
+      p.release(pad);
+    }
+    // decks 1 to 4 were not touched
+    expect(debug.engine.decks.slice(0, 4).every((d) => !d.playing)).toBe(true);
   });
 });
 

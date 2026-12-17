@@ -4,7 +4,7 @@ import { useBuilder } from '../core/store';
 import type { ViewMode } from '../core/store';
 import { usePlay } from '../play/store';
 import { Segmented } from './controls/Tiles';
-import { removeWithUndo } from './useShortcuts';
+import { removeWithToast } from './Toast';
 import {
   IconBack, IconChevronDown, IconDuplicate, IconFit, IconFront, IconMoon, IconOrbit, IconRedo, IconRotate, IconSun, IconTop,
   IconTrash, IconUndo,
@@ -136,7 +136,7 @@ function ViewBar() {
           <>
             <Item label="Rotate" text="Rotate" icon={<IconRotate size={18} />} onClick={() => a.rotateModule(selected)} />
             <Item label="Duplicate" text="Duplicate" icon={<IconDuplicate size={18} />} onClick={() => { a.duplicateModule(selected); close(); }} />
-            <Item label="Delete" text="Delete" danger icon={<IconTrash size={18} />} onClick={() => { removeWithUndo(selected); close(); }} />
+            <Item label="Delete" text="Delete" danger icon={<IconTrash size={18} />} onClick={() => { removeWithToast(selected); close(); }} />
           </>
         )}
       </BarMenu>
@@ -183,7 +183,7 @@ export default function Toolbar({ bar }: { bar?: boolean }) {
         <span className="tool-sep" aria-hidden="true" />
         <Tool label="Rotate" disabled={!active} onClick={() => a.rotateModule(id)}><IconRotate size={18} /></Tool>
         <Tool label="Duplicate" disabled={!active} onClick={() => a.duplicateModule(id)}><IconDuplicate size={18} /></Tool>
-        <Tool label="Delete" danger disabled={!active} onClick={() => removeWithUndo(id)}><IconTrash size={18} /></Tool>
+        <Tool label="Delete" danger disabled={!active} onClick={() => removeWithToast(id)}><IconTrash size={18} /></Tool>
       </div>
     </div>
   );

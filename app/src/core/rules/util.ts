@@ -1,7 +1,7 @@
 /** Shared helpers for the rules. Everything here is pure. */
-import type { BaseKind, Capability, Fix, Issue, ResolvedBuild, ResolvedModule, Rule, Severity } from '../types';
+import type { BaseKind, Capability, FixStep, Issue, IssueLevel, LabelledFix, ResolvedBuild, ResolvedModule, Rule, Severity, VerdictIssue } from '../types';
 
-export type LabelledFix = Fix & { label: string };
+export type { FixStep, IssueLevel, LabelledFix } from '../types';
 
 export const ALL_BASES: BaseKind[] = ['controller', 'player', 'mixer'];
 
@@ -115,23 +115,12 @@ export function hasScratchJog(r: ResolvedBuild): boolean {
 /* ------------------------------------------------------------------ */
 
 /** error and warning are "issues" (need attention); info is a "suggestion" (the build is fine as it is). */
-export type IssueLevel = 'issue' | 'suggestion';
 export const levelOf = (severity: Severity): IssueLevel => (severity === 'info' ? 'suggestion' : 'issue');
 
 /** The step of the app where an item is fixed. Ids match the store's StepId ('system' is the Connect step). */
-export type FixStep = 'layout' | 'look' | 'engrave' | 'system';
 
 /** An issue with everything the UI needs to word and act on it. A superset of Issue, so old readers still work. */
-export interface RichIssue extends Issue {
-  level: IssueLevel;
-  step: FixStep;
-  /** every action on offer, best first. `fix` is always `fixes[0]`. */
-  fixes?: LabelledFix[];
-  /** every deck the issue is about, when it covers more than `deck` */
-  decks?: number[];
-  /** the engraving to select when the issue is about one */
-  engravingId?: string;
-}
+export type RichIssue = VerdictIssue;
 
 /** Attach more than one action to an issue: the first becomes `fix`, all are kept in `fixes`. */
 export function withFixes<T extends Issue>(i: T, fixes: Array<LabelledFix | undefined>): T {
@@ -241,6 +230,6 @@ export const STEP_NAME: Record<FixStep, string> = { layout: 'Layout', look: 'Loo
 
 /** every deck an issue is about (merged per-deck issues carry `decks`) */
 export function decksOfIssue(i: Issue): number[] {
-  const many = (i as Issue & { decks?: number[] }).decks;
+  const many = i.decks;
   return many ?? (i.deck === undefined ? [] : [i.deck]);
 }

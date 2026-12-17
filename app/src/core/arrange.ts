@@ -72,6 +72,8 @@ export interface LayoutReport {
   depthDelta: number;
   /** ready-to-show sentence, '' when nothing changed */
   message: string;
+  /** true when the action was refused (a fix that would not help, no room in the largest body): `message` says why */
+  refused?: boolean;
 }
 
 export function layoutReport(before: Build, after: Build): LayoutReport {
@@ -114,6 +116,17 @@ function closeBands(spans: Array<[number, number]>): (v: number) => number {
  * the body is cut to the content. Engravings move with the parts and are kept on the faceplate.
  */
 export function fitChassis(build: Build, shrink = true): Build {
+  const next = fitChassisRaw(build, shrink);
+  // the body never passes SIZE_LIMITS: when the parts do not fit in the largest body, nothing changes
+  return overLimits(next.chassis) ? build : next;
+}
+
+/** true when a body is wider or deeper than the largest size the builder allows */
+export const overLimits = (c: { width: number; depth: number }): boolean =>
+  c.width > SIZE_LIMITS.width[1] + 0.01 || c.depth > SIZE_LIMITS.depth[1] + 0.01;
+
+/** fitChassis without the upper size limit: callers must check `overLimits` and refuse the result when it is true */
+export function fitChassisRaw(build: Build, shrink = true): Build {
   const r = resolveBuild(build);
   if (r.modules.length === 0) return build;
   const sx = shrink ? closeBands(r.modules.map((m) => [m.bounds.x, m.bounds.x + m.bounds.w])) : (v: number) => v;
@@ -255,6 +268,11 @@ const row = (wrap: boolean, valign: RowSpec['valign'] = 'center'): RowSpec => ({
  *  - the body is then fitted around everything with an even margin.
  */
 export function autoArrange(build: Build): Build {
+  return tryArrange(build) ?? build;
+}
+
+/** autoArrange, or null when no arrangement (wrapped rows and compact decks included) fits inside SIZE_LIMITS */
+export function tryArrange(build: Build): Build | null {
   const deckItems = new Map<number, Item[]>();
   let center: Item[] = [];
   for (const m of build.modules) {
@@ -384,21 +402,26 @@ export function autoArrange(build: Build): Build {
   // one row of decks unless that passes the transport width: then the outer decks go to a second (third) row behind
   const N = Math.max(1, leftAll.length, rightAll.length);
   const options: number[][] = N <= 1 ? [[1]] : N === 2 ? [[2], [1, 1]] : [[N], [N - 1, 1], [1, N - 1], [1, 1, N - 2]];
-  let best = compose(options[0], wideDecks);
-  let bestCost = Infinity;
+  const cands: Array<{ c: ReturnType<typeof compose>; cost: number }> = [];
   let n = 0;
   for (const laid of [wideDecks, compactDecks]) {
     for (const counts of options) {
-      const c = n === 0 ? best : compose(counts, laid);
+      const c = compose(counts, laid);
       const cost = Math.max(0, c.w - TRANSPORT_WIDTH) / TRANSPORT_WIDTH + Math.max(0, c.h - TRANSPORT_DEPTH) / TRANSPORT_DEPTH
         + (c.w > SIZE_LIMITS.width[1] ? 10 : 0) + (c.h > SIZE_LIMITS.depth[1] ? 10 : 0) + n * 0.001;
-      if (cost < bestCost) { best = c; bestCost = cost; }
+      cands.push({ c, cost });
       n += 1;
     }
   }
-  const modules = build.modules.map((m) => {
-    const p = best.pos.get(m.id);
-    return p ? { ...m, x: snap(p.x), y: snap(p.y) } : m;
-  });
-  return fitChassis({ ...build, modules }, true);
+  cands.sort((a, b) => a.cost - b.cost);
+  // the cheapest arrangement that fits in the largest body; none fits = null (the caller keeps the layout it had)
+  for (const { c } of cands) {
+    const modules = build.modules.map((m) => {
+      const p = c.pos.get(m.id);
+      return p ? { ...m, x: snap(p.x), y: snap(p.y) } : m;
+    });
+    const fitted = fitChassisRaw({ ...build, modules }, true);
+    if (!overLimits(fitted.chassis)) return fitted;
+  }
+  return null;
 }

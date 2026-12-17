@@ -13,9 +13,7 @@ import { STEP_NAME, decksOf, decksOfIssue, isEmpty, listNums, stepOf } from './u
 import type { FixStep } from './util';
 
 /** A checklist row plus the step of the app where it is fixed ('system' is the Connect step). */
-export interface RichChecklistItem extends ChecklistItem {
-  step: FixStep;
-}
+export type RichChecklistItem = ChecklistItem;
 
 interface HintContext { r: ResolvedBuild; /** decks named by the issues that keep the item open */ decks: number[] }
 
