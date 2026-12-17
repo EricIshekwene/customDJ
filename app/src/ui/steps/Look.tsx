@@ -2,25 +2,44 @@ import type { CSSProperties } from 'react';
 import { useBuilder } from '../../core/store';
 import type { Chassis, ChassisFinish, ChassisMaterial, SkinPattern } from '../../core/types';
 import { Swatches, Switch } from '../controls/Inputs';
-import { Field, Section } from '../controls/Section';
+import { Field, Section, StepTitle } from '../controls/Section';
 import { Slider } from '../controls/Slider';
 import { Tiles } from '../controls/Tiles';
 import type { TileOption } from '../controls/Tiles';
 
-const MATERIALS: TileOption<ChassisMaterial>[] = [
+const MATERIALS: Array<{ value: ChassisMaterial; label: string; hint: string }> = [
   { value: 'abs', label: 'ABS', hint: 'Light, tough moulded plastic' },
   { value: 'polycarbonate', label: 'Polycarbonate', hint: 'Stronger plastic, takes gloss well' },
   { value: 'aluminum', label: 'Aluminum', hint: 'Cool, rigid, club-grade feel' },
   { value: 'steel', label: 'Steel', hint: 'Heavy and road-proof' },
 ];
 
-const FINISHES: TileOption<ChassisFinish>[] = [
+const FINISHES: Array<{ value: ChassisFinish; label: string }> = [
   { value: 'matte', label: 'Matte' },
   { value: 'satin', label: 'Satin' },
   { value: 'gloss', label: 'Gloss' },
   { value: 'brushed', label: 'Brushed' },
   { value: 'anodized', label: 'Anodized' },
 ];
+
+/** Apple colour cards: a swatch dot above a 12px label. The dot is drawn in the colour picked for that surface. */
+function materialCards(color: string): TileOption<ChassisMaterial>[] {
+  const vars = { '--dot': color || '#8e8e93' } as CSSProperties;
+  return MATERIALS.map((m) => ({
+    value: m.value, label: m.label,
+    preview: <span className="finish-dot" data-material={m.value} style={vars} title={m.hint} />,
+  }));
+}
+
+function finishCards(color: string): TileOption<ChassisFinish>[] {
+  const vars = { '--dot': color || '#8e8e93' } as CSSProperties;
+  return FINISHES.map((f) => ({
+    value: f.value, label: f.label,
+    preview: <span className="finish-dot" data-finish={f.value} style={vars} />,
+  }));
+}
+
+const CHEEK_DOTS: Record<Chassis['sideCheeks'], string> = { none: 'none', wood: 'wood', aluminum: 'aluminum', color: 'color' };
 
 const PATTERNS: Array<{ value: SkinPattern; label: string }> = [
   { value: 'none', label: 'None' }, { value: 'two-tone', label: 'Two-tone' }, { value: 'stripe', label: 'Stripe' },
@@ -43,27 +62,41 @@ export default function LookStep() {
     ...p, preview: <span className="skin-preview" data-pattern={p.value} style={skinVars} />,
   }));
 
+  const bodyMaterials = materialCards(chassis.color);
+  const bodyFinishes = finishCards(chassis.color);
+  const faceMaterials = materialCards(chassis.faceColor);
+  const faceFinishes = finishCards(chassis.faceColor);
+  const cheekCards: TileOption<Chassis['sideCheeks']>[] = CHEEKS.map((c) => ({
+    ...c, preview: <span className="finish-dot" data-cheek={CHEEK_DOTS[c.value]} style={{ '--dot': chassis.cheekColor || '#8e8e93' } as CSSProperties} />,
+  }));
+  const hintOf = (m: ChassisMaterial) => MATERIALS.find((x) => x.value === m)?.hint;
+
   return (
     <>
-      <div className="step-intro">
-        <h2 className="step-title">Make it yours</h2>
-        <p className="step-sub">Materials, colours and finishes update on the model as you choose.</p>
-      </div>
+      <StepTitle lead="Look." tail="Make it yours." sub="Materials, colours and finishes update on the model as you choose." />
 
       <Section title="Body">
-        <Field label="Material"><Tiles label="Body material" options={MATERIALS} value={chassis.material} onChange={(v) => a.setChassis({ material: v })} /></Field>
-        <Field label="Finish"><Tiles label="Body finish" options={FINISHES} value={chassis.finish} onChange={(v) => a.setChassis({ finish: v })} columns={5} /></Field>
+        <Field label="Material" help={hintOf(chassis.material)}>
+          <div className="finish-cards"><Tiles label="Body material" options={bodyMaterials} value={chassis.material} onChange={(v) => a.setChassis({ material: v })} columns={3} /></div>
+        </Field>
+        <Field label="Finish">
+          <div className="finish-cards"><Tiles label="Body finish" options={bodyFinishes} value={chassis.finish} onChange={(v) => a.setChassis({ finish: v })} columns={3} /></div>
+        </Field>
         <Field label="Colour"><Swatches label="Body colour" value={chassis.color} onChange={(v, t) => a.setChassis({ color: v }, t)} /></Field>
       </Section>
 
       <Section title="Faceplate" hint="The top panel your controls sit in.">
-        <Field label="Material"><Tiles label="Faceplate material" options={MATERIALS} value={chassis.faceMaterial} onChange={(v) => a.setChassis({ faceMaterial: v })} /></Field>
-        <Field label="Finish"><Tiles label="Faceplate finish" options={FINISHES} value={chassis.faceFinish} onChange={(v) => a.setChassis({ faceFinish: v })} columns={5} /></Field>
+        <Field label="Material" help={hintOf(chassis.faceMaterial)}>
+          <div className="finish-cards"><Tiles label="Faceplate material" options={faceMaterials} value={chassis.faceMaterial} onChange={(v) => a.setChassis({ faceMaterial: v })} columns={3} /></div>
+        </Field>
+        <Field label="Finish">
+          <div className="finish-cards"><Tiles label="Faceplate finish" options={faceFinishes} value={chassis.faceFinish} onChange={(v) => a.setChassis({ faceFinish: v })} columns={3} /></div>
+        </Field>
         <Field label="Colour"><Swatches label="Faceplate colour" value={chassis.faceColor} onChange={(v, t) => a.setChassis({ faceColor: v }, t)} /></Field>
       </Section>
 
       <Section title="Skin" hint="A printed pattern over the faceplate.">
-        <Tiles label="Skin pattern" options={patternTiles} value={skin.pattern} onChange={(v) => a.setSkin({ pattern: v })} columns={3} />
+        <div className="finish-cards skin-cards"><Tiles label="Skin pattern" options={patternTiles} value={skin.pattern} onChange={(v) => a.setSkin({ pattern: v })} columns={3} /></div>
         {skin.pattern !== 'none' && (
           <>
             <Field label="Colour A"><Swatches label="Skin colour A" value={skin.colorA} onChange={(v, t) => a.setSkin({ colorA: v }, t)} /></Field>
@@ -74,7 +107,7 @@ export default function LookStep() {
       </Section>
 
       <Section title="Side cheeks">
-        <Tiles label="Side cheeks" options={CHEEKS} value={chassis.sideCheeks} onChange={(v) => a.setChassis({ sideCheeks: v })} columns={4} />
+        <div className="finish-cards"><Tiles label="Side cheeks" options={cheekCards} value={chassis.sideCheeks} onChange={(v) => a.setChassis({ sideCheeks: v })} columns={4} /></div>
         {chassis.sideCheeks === 'color' && (
           <Field label="Cheek colour"><Swatches label="Cheek colour" value={chassis.cheekColor} onChange={(v, t) => a.setChassis({ cheekColor: v }, t)} /></Field>
         )}
@@ -90,6 +123,9 @@ export default function LookStep() {
         {look.legends && (
           <Field label="Legend colour"><Swatches label="Legend colour" value={look.legendColor} onChange={(v, t) => a.setLook({ legendColor: v }, t)} /></Field>
         )}
+      </Section>
+
+      <Section title="Lighting" hint="The colour and strength of the LEDs.">
         <Field label="LED accent"><Swatches label="LED accent colour" value={look.accent} onChange={(v, t) => a.setLook({ accent: v }, t)} /></Field>
         <Slider label="LED glow" value={Math.round(look.glow * 100)} min={0} max={100} step={1} unit="%" onChange={(v, t) => a.setLook({ glow: v / 100 }, t)} />
       </Section>
@@ -104,9 +140,9 @@ export default function LookStep() {
             <Slider label="Tilt" help="Slopes the top up toward the back." value={chassis.tilt} min={0} max={15} step={0.5} unit="°" onChange={(v, t) => a.setChassis({ tilt: v }, t)} />
           </>
         )}
-        <div className="button-row">
-          <button type="button" className="btn btn-fill" onClick={a.fitChassis}>Fit body to layout</button>
-          <button type="button" className="btn btn-fill" onClick={a.autoArrange}>Auto-arrange</button>
+        <div className="pill-row">
+          <button type="button" className="btn btn-small btn-fill" onClick={a.fitChassis}>Fit body to layout</button>
+          <button type="button" className="btn btn-small btn-fill" onClick={a.autoArrange}>Auto-arrange</button>
         </div>
       </Section>
     </>

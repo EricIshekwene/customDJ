@@ -5,7 +5,7 @@ import { Dropdown, Stepper, Swatches, Switch, TextField } from './controls/Input
 import { Field } from './controls/Section';
 import { Slider } from './controls/Slider';
 import { Tiles } from './controls/Tiles';
-import { IconRotate, IconTrash } from './icons';
+import { IconClose, IconRotate, IconTrash } from './icons';
 import { removeComponent } from './uiState';
 
 function ParamControl({ def, value, onChange }: {
@@ -90,7 +90,13 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
 
   return (
     <div className="inspector">
-      <p className="inspector-origin">From: {def.origin}</p>
+      <header className="inspector-head">
+        <div>
+          <h3 className="inspector-title">{def.name}</h3>
+          <p className="inspector-origin">From: {def.origin}</p>
+        </div>
+        <button type="button" className="icon-btn" aria-label={`Close ${def.name} options`} title="Close" onClick={() => a.select(null)}><IconClose size={16} /></button>
+      </header>
       {groupParams(shown).map((g) => (
         <div key={g.group} className="inspector-group">
           <h4 className="group-title">{g.group}</h4>
@@ -145,8 +151,8 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
       )}
 
       <div className="inspector-actions">
-        {advanced && <button type="button" className="btn btn-small btn-fill" onClick={() => a.resetModuleParams(id)}>Reset options</button>}
-        <button type="button" className="btn btn-small btn-danger" onClick={() => removeComponent(id)}>
+        {advanced && <button type="button" className="btn btn-small btn-fill btn-block" onClick={() => a.resetModuleParams(id)}>Reset options</button>}
+        <button type="button" className="btn btn-small btn-danger btn-block" onClick={() => removeComponent(id)}>
           <IconTrash size={14} />Remove component
         </button>
       </div>

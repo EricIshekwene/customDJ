@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useBuilder, useResolved, useVerdict } from '../../core/store';
-import type { ChecklistItem, ResolvedModule } from '../../core/types';
-import { Section } from '../controls/Section';
-import { IconCheck, IconChevronDown, IconDuplicate, IconPlus, IconTarget, IconTrash } from '../icons';
+import type { ChecklistItem, ModuleCategory, ResolvedModule } from '../../core/types';
+import { Section, StepTitle } from '../controls/Section';
+import { IconCheck, IconChevronDown, IconChevronRight, IconDuplicate, IconFit, IconPlus, IconSparkle, IconTarget, IconTrash } from '../icons';
 import Inspector from '../Inspector';
 import { removeComponent, useUi } from '../uiState';
 
@@ -62,6 +63,43 @@ function summarise(m: ResolvedModule): string {
   return parts.join(' · ') || m.def.blurb;
 }
 
+/** Small line glyph per part category, drawn on the same 20px grid as the shared icons. */
+const PART_GLYPHS: Record<ModuleCategory, ReactNode> = {
+  deck: <><circle cx="10" cy="10" r="6.5" /><circle cx="10" cy="10" r="1.75" /></>,
+  mixer: <><path d="M5.5 3.5v13M10 3.5v13M14.500 3.500v13" /><rect x="4" y="6" width="3" height="2.5" rx="0.75" fill="currentColor" stroke="none" /><rect x="8.500" y="11" width="3" height="2.5" rx="0.75" fill="currentColor" stroke="none" /><rect x="13" y="8" width="3" height="2.5" rx="0.75" fill="currentColor" stroke="none" /></>,
+  fx: <><circle cx="10" cy="10" r="5.5" /><path d="M10 10 12.500 6" /></>,
+  browse: <><path d="M4 5.500h12M4 10h12M4 14.500h7" /></>,
+  display: <><rect x="3.500" y="4.500" width="13" height="9" rx="1.500" /><path d="M7.500 16.500h5" /></>,
+  single: <><rect x="4" y="4" width="5" height="5" rx="1.250" /><rect x="11" y="4" width="5" height="5" rx="1.250" /><rect x="4" y="11" width="5" height="5" rx="1.250" /><rect x="11" y="11" width="5" height="5" rx="1.250" /></>,
+};
+
+/** A few parts get their own glyph so a deck's rows are easy to tell apart. The rest fall back to the category. */
+const TYPE_GLYPHS: Record<string, ReactNode> = {
+  transport: <path d="M7 4.500v11l8.500-5.500L7 4.500Z" />,
+  tempo: <><path d="M10 3.500v13" /><rect x="6.500" y="7" width="7" height="3.500" rx="1" fill="currentColor" stroke="none" /></>,
+  pads: <><rect x="4" y="4" width="5" height="5" rx="1.250" /><rect x="11" y="4" width="5" height="5" rx="1.250" /><rect x="4" y="11" width="5" height="5" rx="1.250" /><rect x="11" y="11" width="5" height="5" rx="1.250" /></>,
+  hotcues: <><rect x="3.500" y="7" width="3.500" height="6" rx="1" /><rect x="8.250" y="7" width="3.500" height="6" rx="1" /><rect x="13" y="7" width="3.500" height="6" rx="1" /></>,
+  loop: <><path d="M5 9a4 4 0 0 1 4-4h5.500M12.500 3l2 2-2 2" /><path d="M15 11a4 4 0 0 1-4 4H5.500M7.500 17l-2-2 2-2" /></>,
+  stems: <path d="M4 12.500v-5M7 15V5M10 13V7M13 16V4M16 12V8" />,
+  search: <><circle cx="9" cy="9" r="5.250" /><path d="m13 13 3.500 3.500" /></>,
+  'deck-select': <><rect x="3.500" y="6" width="5.500" height="8" rx="1.500" /><rect x="11" y="6" width="5.500" height="8" rx="1.500" fill="currentColor" stroke="none" /></>,
+  'deck-display': <><rect x="3.500" y="4.500" width="13" height="9" rx="1.500" /><path d="M7.500 16.500h5" /></>,
+  mic: <><rect x="7.750" y="3" width="4.500" height="8.500" rx="2.250" /><path d="M5 10a5 5 0 0 0 10 0M10 15v2" /></>,
+  crossfader: <><path d="M3.500 10h13" /><rect x="8" y="6.500" width="4" height="7" rx="1" fill="currentColor" stroke="none" /></>,
+  master: <><path d="M4 12.500V10a6 6 0 0 1 12 0v2.500" /><rect x="3.500" y="11.500" width="3" height="5" rx="1.250" /><rect x="13.500" y="11.500" width="3" height="5" rx="1.250" /></>,
+  'master-meter': <path d="M6 16V9M10 16V4M14 16v-9" />,
+};
+
+function PartIcon({ type, category }: { type: string; category: ModuleCategory }) {
+  return (
+    <span className="module-icon" aria-hidden="true">
+      <svg width={16} height={16} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+        {TYPE_GLYPHS[type] ?? PART_GLYPHS[category] ?? PART_GLYPHS.single}
+      </svg>
+    </span>
+  );
+}
+
 interface Group { key: string; label: string; modules: ResolvedModule[] }
 
 function groupModules(modules: ResolvedModule[]): Group[] {
@@ -81,6 +119,7 @@ function ModuleRow({ module, selected }: { module: ResolvedModule; selected: boo
   const ref = useRef<HTMLLIElement>(null);
   const a = useBuilder.getState();
   const { placed, def } = module;
+  const controls = module.primitives.length;
   useEffect(() => {
     if (!selected) return;
     const t = window.setTimeout(() => ref.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 260);
@@ -94,6 +133,7 @@ function ModuleRow({ module, selected }: { module: ResolvedModule; selected: boo
     >
       <div className="module-row">
         <button type="button" className="module-main" aria-expanded={selected} onClick={() => (selected ? a.select(null) : a.focusModule(placed.id))}>
+          <PartIcon type={def.type} category={def.category} />
           <span className="module-text">
             <span className="module-name">
               {def.name}
@@ -101,6 +141,7 @@ function ModuleRow({ module, selected }: { module: ResolvedModule; selected: boo
             </span>
             <span className="module-summary">{summarise(module)}</span>
           </span>
+          <span className="module-meta num">{controls} {controls === 1 ? 'control' : 'controls'}</span>
         </button>
         <div className="module-actions">
           <button type="button" className="icon-btn" aria-label={`Focus ${def.name}`} title="Focus" onClick={() => a.focusModule(placed.id)}><IconTarget size={16} /></button>
@@ -126,26 +167,35 @@ export default function LayoutStep() {
   const selectedId = useBuilder((s) => s.selectedModuleId);
   const openCatalog = useUi((s) => s.openCatalog);
   const groups = groupModules(resolved.modules);
+  const partCount = resolved.modules.length;
   const a = useBuilder.getState();
   return (
     <>
-      <div className="step-intro">
-        <h2 className="step-title">Lay it out your way</h2>
-        <p className="step-sub">Add sections from any kind of gear, then drag them where your hands want them.</p>
-      </div>
+      <StepTitle lead="Layout." tail="Put every control where your hands want it." sub="Add parts from any kind of gear, then drag them on the model." />
 
       <Checklist items={verdict.checklist} />
 
       <Section
         title="Your components"
-        action={<button type="button" className="link" onClick={a.autoArrange}>Auto-arrange</button>}
+        badge={<span className="count num">{partCount} {partCount === 1 ? 'part' : 'parts'}</span>}
       >
-        <button type="button" className="btn btn-primary btn-block" onClick={openCatalog}><IconPlus size={16} />Add a component</button>
+        <button type="button" className="add-row" onClick={openCatalog}>
+          <span className="add-row-icon" aria-hidden="true"><IconPlus size={18} /></span>
+          <span className="add-row-text">
+            <span className="add-row-title">Add a component</span>
+            <span className="add-row-sub">Decks, mixer strips, pads, screens and more</span>
+          </span>
+          <IconChevronRight size={16} className="add-row-chev" />
+        </button>
+        <div className="pill-row">
+          <button type="button" className="btn btn-small btn-fill" onClick={a.autoArrange}><IconSparkle size={15} />Auto-arrange</button>
+          <button type="button" className="btn btn-small btn-fill" onClick={a.fitChassis}><IconFit size={15} />Fit body to layout</button>
+        </div>
         {groups.length > 0 && !selectedId && <p className="tip">Tip: click a part on the model to edit it, or drag it to move it.</p>}
         {groups.length === 0 && <p className="quiet-note">Nothing on the surface yet. Add your first component to get started.</p>}
         {groups.map((g) => (
           <div key={g.key} className="module-group">
-            <h4 className="group-title">{g.label}</h4>
+            <h4 className="group-title eyebrow">{g.label}</h4>
             <ul className="module-list">
               <AnimatePresence initial={false}>
                 {g.modules.map((m) => <ModuleRow key={m.placed.id} module={m} selected={m.placed.id === selectedId} />)}

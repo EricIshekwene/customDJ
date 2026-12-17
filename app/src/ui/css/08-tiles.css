@@ -1,29 +1,44 @@
 /* ---------- tiles, chips, segmented ---------- */
-.tiles { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 8px; }
+/* Apple Store model rows: white card, 1px ring, 2px accent ring when selected, no tint. */
+.tiles { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; }
 .tile {
-  display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 48px; padding: 10px 12px; text-align: left;
-  border-radius: var(--radius); background: var(--bg); box-shadow: inset 0 0 0 1px var(--hairline);
-  transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: baseline; row-gap: 2px;
+  min-height: 52px; padding: 14px 16px; text-align: left;
+  border-radius: var(--radius); background: var(--bg); box-shadow: var(--ring-idle);
+  transition: box-shadow var(--dur) var(--ease);
 }
-.tile:hover { box-shadow: inset 0 0 0 1px #c7c7cc; }
-.tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-soft); }
-.tile-label { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
-.tile-hint { font-size: 12px; line-height: 1.35; color: var(--text-2); }
-.tiles[data-cols="5"] .tile { padding: 10px 4px; align-items: center; text-align: center; }
+.tile > * { grid-column: 1 / -1; min-width: 0; }
+.tile:hover { box-shadow: inset 0 0 0 1px var(--border-strong); }
+.tile[aria-pressed="true"], .tile[aria-pressed="true"]:hover { box-shadow: var(--ring); background: var(--bg); }
+.tile:disabled { opacity: 0.4; }
+/* label and meta share the first text line, the hint sits under; a preview stays on top */
+.tile > .tile-label { order: 1; grid-column: 1; font-size: 15px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.tile > .tile-label:last-child, .tile > .tile-label:has(+ .tile-hint:last-child) { grid-column: 1 / -1; }
+.tile > .tile-meta { order: 2; grid-column: 2; padding-left: 12px; font-size: 13px; color: var(--text-2); white-space: nowrap; text-align: right; }
+.tile > .tile-hint { order: 3; font-size: 13px; line-height: 1.35; color: var(--text-2); }
+.tile > :not(.tile-label):not(.tile-hint):not(.tile-meta) { margin-bottom: 8px; }
+.tiles[data-cols="3"] .tile, .tiles[data-cols="4"] .tile { padding: 12px; }
+.tiles[data-cols="5"] .tile { padding: 12px 4px; justify-items: center; text-align: center; }
 .tiles[data-cols="5"] .tile-label { font-size: 13px; }
 
+/* Apple "Gallery", "AR": grey-fill pills, dark when on. */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   height: 36px; padding: 0 16px; border-radius: var(--pill); font-size: 14px; font-weight: 500; white-space: nowrap;
-  box-shadow: inset 0 0 0 1px var(--hairline); background: var(--bg);
-  transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease), opacity var(--dur) var(--ease);
+  background: var(--fill); color: var(--text);
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease), opacity var(--dur) var(--ease);
 }
-.chip:hover:not(:disabled) { box-shadow: inset 0 0 0 1px #c7c7cc; }
-.chip[aria-pressed="true"], .chip[aria-pressed="true"]:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-soft); color: var(--accent); }
+.chip:hover:not(:disabled) { background: var(--fill-2); }
+.chip[aria-pressed="true"], .chip[aria-pressed="true"]:hover:not(:disabled) { background: var(--ink); color: #fff; }
 .chip:disabled { opacity: 0.35; }
 
-.segmented { display: inline-flex; padding: 2px; border-radius: var(--pill); background: var(--fill); }
-.segment { position: relative; height: 32px; padding: 0 14px; border-radius: var(--pill); font-size: 13px; font-weight: 500; color: var(--text-2); transition: color var(--dur) var(--ease); }
-.segment[aria-pressed="true"] { color: var(--text); }
-.segment-thumb { position: absolute; inset: 0; border-radius: var(--pill); background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04); }
+/* Grey pill track, dark sliding thumb, white active text. */
+.segmented { display: inline-flex; padding: 3px; border-radius: var(--pill); background: var(--fill-2); flex: none; }
+.segment {
+  position: relative; height: 30px; padding: 0 14px; border-radius: var(--pill); font-size: 13px; font-weight: 500; color: var(--text-2);
+  white-space: nowrap; transition: color var(--dur) var(--ease);
+}
+.segment:hover { color: var(--text); }
+.segment[aria-pressed="true"], .segment[aria-pressed="true"]:hover { color: #fff; }
+.segment-thumb { position: absolute; inset: 0; border-radius: var(--pill); background: var(--ink); }
 .segment-label { position: relative; }

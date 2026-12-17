@@ -39,6 +39,13 @@ export const IconError = (p: IconProps) => <Svg {...p}><circle cx="10" cy="10" r
 export const IconInfo = (p: IconProps) => <Svg {...p}><circle cx="10" cy="10" r="6.750" /><path d="M10 9.500v4M10 6.750v.010" /></Svg>;
 export const IconCopy = (p: IconProps) => <Svg {...p}><rect x="6.500" y="6.500" width="10" height="10" rx="2" /><path d="M13.500 6.500v-1a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1" /></Svg>;
 export const IconPencil = (p: IconProps) => <Svg {...p}><path d="m12.500 4.500 3 3L7 16H4v-3l8.500-8.500Z" /></Svg>;
+/* Part categories (add-a-part rows) */
+export const IconJog = (p: IconProps) => <Svg {...p}><circle cx="10" cy="10" r="6.75" /><circle cx="10" cy="10" r="2" /><path d="M10 3.25v2" /></Svg>;
+export const IconFaders = (p: IconProps) => <Svg {...p}><path d="M5 3.5v13M10 3.5v13M15 3.5v13" /><rect x="3.5" y="11" width="3" height="3" rx="1" fill="currentColor" stroke="none" /><rect x="8.5" y="5.5" width="3" height="3" rx="1" fill="currentColor" stroke="none" /><rect x="13.5" y="9" width="3" height="3" rx="1" fill="currentColor" stroke="none" /></Svg>;
+export const IconKnob = (p: IconProps) => <Svg {...p}><circle cx="10" cy="10.5" r="5.5" /><path d="M10 10.5 12.5 7.5M3.5 4.5l1 1M16.5 4.5l-1 1M10 2.5v1" /></Svg>;
+export const IconList = (p: IconProps) => <Svg {...p}><path d="M7.5 5.5h9M7.5 10h9M7.5 14.5h9M3.75 5.5v.01M3.75 10v.01M3.75 14.5v.01" /></Svg>;
+export const IconScreen = (p: IconProps) => <Svg {...p}><rect x="3" y="4.5" width="14" height="11" rx="2" /><path d="M5.5 11.5 7 9l1.5 3 1.5-5 1.5 4 1-1.5h2" /></Svg>;
+export const IconPad = (p: IconProps) => <Svg {...p}><rect x="3.5" y="3.5" width="13" height="13" rx="3" /><circle cx="10" cy="10" r="2.5" /></Svg>;
 export const IconSparkle = (p: IconProps) => <Svg {...p}><path d="M10 3.500c.400 3.600 2.400 5.600 6 6-3.600.400-5.600 2.400-6 6-.400-3.600-2.400-5.600-6-6 3.600-.400 5.600-2.400 6-6Z" /></Svg>;
 
 /* Base illustrations: simple line drawings on a 120 × 64 canvas */

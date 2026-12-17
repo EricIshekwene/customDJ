@@ -93,7 +93,7 @@ export default function StageArea() {
         </StageBoundary>
       </div>
       <div className="stage-brand">
-        <span className="wordmark">Custom DJ Gear</span>
+        <span className="wordmark eyebrow">Custom DJ Gear</span>
         <BuildName />
       </div>
       <AnimatePresence>

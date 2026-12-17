@@ -1,17 +1,40 @@
 /* ---------- base step ---------- */
+/* Apple "All models" cards: art, name, one line. Selected is a 2px accent ring on white. */
 .base-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .base-card {
-  display: flex; flex-direction: column; gap: 4px; padding: 16px 14px 18px; text-align: left; border-radius: 16px;
-  box-shadow: inset 0 0 0 1px var(--hairline); transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+  display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 16px; text-align: left; border-radius: var(--radius-l);
+  background: var(--bg); box-shadow: var(--ring-idle); transition: box-shadow var(--dur) var(--ease);
 }
-.base-card:hover { box-shadow: inset 0 0 0 1px #c7c7cc; }
-.base-card[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-soft); }
-.base-art { width: 100%; height: auto; margin-bottom: 12px; color: var(--text); }
-.base-card[aria-pressed="true"] .base-art { color: var(--accent); }
+.base-card:hover { box-shadow: inset 0 0 0 1px var(--border-strong); }
+.base-card[aria-pressed="true"] { box-shadow: var(--ring); background: var(--bg); }
+.base-art-wrap { display: grid; place-items: center; margin-bottom: 10px; padding: 10px 8px; border-radius: var(--radius-s); background: var(--fill); }
+.base-art { display: block; width: 100%; height: auto; margin: 0; color: var(--text); }
+.base-card[aria-pressed="true"] .base-art { color: var(--text); }
 .base-name { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
 .base-blurb { font-size: 13px; line-height: 1.35; color: var(--text-2); }
+
+/* Apple Store model rows: name left, "From $X" right, one grey line under. */
+.tiles.model-rows { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.tile.model-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 3px; align-items: center;
+  min-height: 68px; padding: 14px 16px; text-align: left; background: var(--bg);
+}
+.tile.model-row[aria-pressed="true"] { background: var(--bg); }
+.model-row .tile-label { grid-column: 1; grid-row: 1; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.model-row .tile-hint { grid-column: 1; grid-row: 2; font-size: 13px; line-height: 1.35; color: var(--text-2); }
+.model-row .tile-meta { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; position: static; font-size: 13px; color: var(--text-2); white-space: nowrap; }
+
 .confirm { overflow: hidden; margin: -16px 0; }
 .confirm-inner { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; padding: 16px; border-radius: var(--radius); background: var(--warning-bg); }
 .confirm-title { font-size: 15px; font-weight: 600; }
 .confirm-text { font-size: 13px; color: var(--text-2); margin-top: 2px; }
 .confirm .btn-fill { background: #fff; }
+
+/* Below the desktop split the cards stack, so each becomes a row: art left, name and line right. */
+@media (max-width: 719.98px) {
+  .base-cards { gap: 10px; }
+  .base-card { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center; padding: 12px 16px 12px 12px; }
+  .base-art-wrap { grid-row: 1 / span 2; margin-bottom: 0; padding: 8px; }
+  .base-name { align-self: end; }
+  .base-blurb { align-self: start; }
+}

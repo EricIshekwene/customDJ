@@ -31,11 +31,16 @@ function RollingPrice({ value }: { value: number }) {
 function GroupRow({ label, lines }: { label: string; lines: PriceLine[] }) {
   const [open, setOpen] = useState(false);
   const subtotal = lines.reduce((sum, l) => sum + l.cost, 0);
+  const more = lines.length - 1;
+  const summary = lines.length ? `${lines[0].label}${more > 0 ? ` and ${more} more` : ''}` : '';
   return (
     <li className="price-group">
       <button type="button" className="price-row price-row-button" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="price-row-label"><IconChevronDown size={14} className="chev" data-open={open} />{label}</span>
-        <span className="num">{usd(subtotal)}</span>
+        <span className="price-row-text">
+          <span className="price-row-label">{label}<IconChevronDown size={14} className="chev" data-open={open} /></span>
+          <span className="price-row-sub">{summary}</span>
+        </span>
+        <span className="price-amount num">{usd(subtotal)}</span>
       </button>
       <AnimatePresence initial={false}>
         {open && (
@@ -53,12 +58,18 @@ function GroupRow({ label, lines }: { label: string; lines: PriceLine[] }) {
   );
 }
 
-/** The full grouped breakdown. Used in the ticker popover and inline on the Review step. */
-export function PriceBreakdownView({ price }: { price: PriceBreakdown }) {
+/** The full grouped breakdown. Used in the ticker popover (with its title) and inline on the Review step. */
+export function PriceBreakdownView({ price, titled }: { price: PriceBreakdown; titled?: boolean }) {
   const lb = price.weightKg * 2.20462;
   return (
     <div className="price-breakdown">
-      <ul className="price-list">
+      {titled && (
+        <header className="price-head">
+          <h3 className="price-title">Price breakdown</h3>
+          <p className="price-lead">Change any part and the estimate follows.</p>
+        </header>
+      )}
+      <ul className="price-list price-groups">
         {GROUPS.map((g) => {
           const lines = price.lines.filter((l) => l.group === g.id);
           return lines.length ? <GroupRow key={g.id} label={g.label} lines={lines} /> : null;
@@ -75,7 +86,7 @@ export function PriceBreakdownView({ price }: { price: PriceBreakdown }) {
         <div><dt>Power</dt><dd className="num">{Math.round(price.powerW)} W</dd></div>
       </dl>
       {price.anchors.length > 0 && (
-        <>
+        <div className="price-compare">
           <div>
             <h4 className="price-subhead">Compare</h4>
             <p className="price-caption">Typical street prices for comparable gear</p>
@@ -85,7 +96,7 @@ export function PriceBreakdownView({ price }: { price: PriceBreakdown }) {
               <li key={a.label} className="price-row price-anchor"><span>{a.label}</span><span className="num">{usd(a.price)}</span></li>
             ))}
           </ul>
-        </>
+        </div>
       )}
       <p className="price-note">{ESTIMATE_NOTE}</p>
     </div>
@@ -112,7 +123,7 @@ export default function PriceTicker() {
   return (
     <div className="ticker-wrap" ref={ref}>
       <button type="button" className="ticker" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="ticker-label">Estimate<IconChevronDown size={12} className="chev" data-open={open} /></span>
+        <span className="ticker-label eyebrow">Estimate<IconChevronDown size={12} className="chev" data-open={open} /></span>
         <span className="ticker-total"><RollingPrice value={price.total} /></span>
         <span className="ticker-range num">{usd(price.low)} – {usd(price.high)}</span>
       </button>
@@ -123,7 +134,7 @@ export default function PriceTicker() {
             initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={FAST}
           >
-            <PriceBreakdownView price={price} />
+            <PriceBreakdownView price={price} titled />
           </motion.div>
         )}
       </AnimatePresence>
