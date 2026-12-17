@@ -1,0 +1,522 @@
+/**
+ * CORE CONTRACT — the single source of truth for the data model.
+ *
+ * Everything is in MILLIMETRES. Faceplate coordinates: origin = top-left corner of the
+ * top faceplate as the DJ sees it, +x to the right, +y toward the DJ (front edge).
+ * 3D mapping (three.js, 1 unit = 1 mm): X = x - width/2, Z = y - depth/2, Y = up.
+ *
+ * Layering:
+ *   Build (what the user designed, plain JSON, serialisable)
+ *     -> resolveBuild()  (core/resolve.ts) turns each PlacedModule into a ModuleLayout
+ *        = a flat list of PRIMITIVES (button, pad, knob, fader, jog, screen ...)
+ *     -> validate()      (core/rules)   -> Issue[]
+ *     -> priceBuild()    (core/pricing) -> PriceBreakdown
+ *     -> 3D scene renders chassis + primitives only. It knows nothing about modules.
+ *
+ * A "module" is a section taken from real gear (jog section, transport, tempo, pad grid,
+ * channel strip, crossfader ...). Modules are device-agnostic: any module can be placed on
+ * any base (controller, player, mixer). That is the whole point of the product.
+ */
+
+export type BaseKind = 'controller' | 'player' | 'mixer';
+
+/* ------------------------------------------------------------------ */
+/* Capabilities: what a build can DO. The rules engine reasons on these */
+/* ------------------------------------------------------------------ */
+
+export type Capability =
+  // per deck
+  | 'deck.play' | 'deck.cue' | 'deck.sync' | 'deck.jog' | 'deck.scratch' | 'deck.tempo'
+  | 'deck.pitchBend' | 'deck.keylock' | 'deck.loop' | 'deck.beatjump' | 'deck.hotcues'
+  | 'deck.pads' | 'deck.stems' | 'deck.sampler' | 'deck.load' | 'deck.display' | 'deck.search'
+  | 'deck.slip' | 'deck.censor' | 'deck.shift' | 'deck.deckSelect' | 'deck.needleSearch'
+  // per mixer channel
+  | 'mix.channelFader' | 'mix.trim' | 'mix.eq' | 'mix.filter' | 'mix.cue' | 'mix.meter'
+  | 'mix.fxAssign' | 'mix.crossfaderAssign'
+  // global
+  | 'mix.crossfader' | 'mix.masterLevel' | 'mix.boothLevel' | 'mix.headphoneLevel'
+  | 'mix.headphoneMix' | 'mix.masterMeter' | 'mix.micLevel' | 'mix.micEq'
+  | 'fx.unit' | 'fx.beatFx' | 'fx.colorFx' | 'fx.paddle'
+  | 'browse.encoder' | 'browse.load' | 'browse.view' | 'display.main' | 'display.touch';
+
+export type Scope = 'deck' | 'channel' | 'global';
+
+/* ------------------------------------------------------------------ */
+/* Primitives: the atoms the 3D scene renders and the cost table prices */
+/* ------------------------------------------------------------------ */
+
+export type LedMode = 'none' | 'single' | 'rgb';
+
+interface PrimitiveBase {
+  /** unique within the module layout, stable across param changes where possible (used as React key / animation identity) */
+  id: string;
+  /** centre of the control, mm, local to the module's top-left corner (before module rotation) */
+  x: number;
+  y: number;
+  /** degrees, clockwise seen from above */
+  rot?: number;
+  /** functional role, e.g. 'play', 'cue', 'sync', 'hotcue-1', 'eq-hi', 'tempo', 'xfader'. Used for labels, colour defaults and rules. */
+  role?: string;
+  /** short legend printed next to / on the control (e.g. 'CUE', 'HI', 'SYNC') */
+  legend?: string;
+  /** legend placement relative to the control. default 'above' */
+  legendPos?: 'above' | 'below' | 'on' | 'left' | 'right' | 'none';
+}
+
+export interface ButtonPrim extends PrimitiveBase {
+  kind: 'button';
+  w: number;
+  h: number;
+  shape: 'rect' | 'round' | 'pill';
+  /** rubber = soft silicone (controller style), hard = hard plastic click cap (club player style), tact = small low-profile, arcade = big concave arcade button */
+  style: 'rubber' | 'hard' | 'tact' | 'arcade';
+  led: LedMode;
+  /** LED colour when lit (css hex). If omitted the scene uses build.look.accent */
+  color?: string;
+  /** render lit (true) or idle/dim */
+  lit?: boolean;
+  icon?: 'play-pause' | 'cue' | 'sync' | 'shift' | 'loop' | 'load' | 'back' | 'headphones' | 'mic' | 'star' | 'left' | 'right' | 'up' | 'down' | 'plus' | 'minus';
+}
+
+export interface PadPrim extends PrimitiveBase {
+  kind: 'pad';
+  /** square size in mm (typ. 22–30) */
+  size: number;
+  led: LedMode;
+  color?: string;
+  velocity: boolean;
+  /** rubber = opaque rubber with lit edge, translucent = fully lit silicone, hard = clicky hard cap */
+  material: 'rubber' | 'translucent' | 'hard';
+}
+
+export interface KnobPrim extends PrimitiveBase {
+  kind: 'knob';
+  /** cap diameter mm (typ. 11 small, 15 standard EQ, 20 filter, 28 large) */
+  diameter: number;
+  height: number;
+  cap: 'soft-touch' | 'chroma' | 'aluminum' | 'fat' | 'slim' | 'pointer';
+  /** centre detent (EQ, filter, pan) */
+  detent: boolean;
+  /** 0..1 pointer position for rendering */
+  value?: number;
+  color?: string;
+  ledRing?: boolean;
+}
+
+export interface EncoderPrim extends PrimitiveBase {
+  kind: 'encoder';
+  diameter: number;
+  height: number;
+  push: boolean;
+  /** stepped (clicky browse) or smooth */
+  stepped: boolean;
+  ledRing?: boolean;
+  cap: 'soft-touch' | 'aluminum' | 'knurled';
+}
+
+export interface FaderPrim extends PrimitiveBase {
+  kind: 'fader';
+  /** usable travel in mm (45 short, 60 standard line fader, 100 long tempo) */
+  travel: number;
+  orientation: 'vertical' | 'horizontal';
+  cap: 'line' | 'tempo' | 'cross' | 'fat' | 'slim';
+  /** carbon = budget, conductive-plastic = pro line fader, magnetic = contactless scratch-grade */
+  tech: 'carbon' | 'conductive-plastic' | 'magnetic';
+  centerDetent?: boolean;
+  /** 0..1 cap position for rendering */
+  value?: number;
+  /** tick marks printed beside the slot */
+  scale?: boolean;
+  capColor?: string;
+}
+
+export interface JogPrim extends PrimitiveBase {
+  kind: 'jog';
+  /** outer diameter mm (typ. 100 compact, 127 = 5in, 152 = 6in, 178 = 7in, 206 = club full size, 305 = 12in turntable-style) */
+  diameter: number;
+  /** height above faceplate mm */
+  height: number;
+  top: 'touch-metal' | 'vinyl' | 'textured' | 'acrylic';
+  /** the grip pattern on the outer side wall */
+  side: 'dimpled' | 'ribbed' | 'smooth' | 'knurled' | 'finger-grooves';
+  ring: 'none' | 'led-ring' | 'halo';
+  center: 'none' | 'lcd' | 'led-marker' | 'logo';
+  motorized: boolean;
+  /** has a mechanical tension / feel adjust */
+  tensionAdjust: boolean;
+  color?: string;
+  ringColor?: string;
+  /** text engraved around / on the platter (custom engraving hook) */
+  engraving?: string;
+}
+
+export interface ScreenPrim extends PrimitiveBase {
+  kind: 'screen';
+  w: number;
+  h: number;
+  touch: boolean;
+  /** what the fake UI on the screen shows */
+  content: 'waveform' | 'deck-info' | 'library' | 'mixer' | 'fx' | 'stems';
+  /** degrees tilted up toward the DJ (0 = flat in faceplate) */
+  tilt: number;
+  bezel: number;
+}
+
+export interface MeterPrim extends PrimitiveBase {
+  kind: 'meter';
+  segments: number;
+  w: number;
+  h: number;
+  orientation: 'vertical' | 'horizontal';
+  stereo: boolean;
+}
+
+export interface TouchStripPrim extends PrimitiveBase {
+  kind: 'touchstrip';
+  length: number;
+  w: number;
+  orientation: 'vertical' | 'horizontal';
+  leds: boolean;
+}
+
+export interface SwitchPrim extends PrimitiveBase {
+  kind: 'switch';
+  /** toggle = metal bat lever, slide = small slide switch, rotary = chunky rotary selector, paddle = spring-loaded FX paddle */
+  style: 'toggle' | 'slide' | 'rotary' | 'paddle';
+  positions: number;
+  w: number;
+  h: number;
+}
+
+/** Text printed on the faceplate by a module (section titles etc.). Custom user engravings are Build.engravings. */
+export interface LabelPrim extends PrimitiveBase {
+  kind: 'label';
+  text: string;
+  size: number;
+  align: 'left' | 'center' | 'right';
+  weight?: 'regular' | 'bold';
+}
+
+export type Primitive =
+  | ButtonPrim | PadPrim | KnobPrim | EncoderPrim | FaderPrim | JogPrim
+  | ScreenPrim | MeterPrim | TouchStripPrim | SwitchPrim | LabelPrim;
+
+export type PrimitiveKind = Primitive['kind'];
+
+/* ------------------------------------------------------------------ */
+/* Module definitions (the catalog)                                     */
+/* ------------------------------------------------------------------ */
+
+export type ParamValue = string | number | boolean;
+export type Params = Record<string, ParamValue>;
+
+export interface ParamOption {
+  value: string;
+  label: string;
+  /** one-line explanation shown under the option */
+  hint?: string;
+}
+
+export interface ParamDef {
+  key: string;
+  label: string;
+  type: 'select' | 'range' | 'toggle' | 'color' | 'text';
+  /** basic = shown in Simple mode. advanced = only in Advanced mode. */
+  level: 'basic' | 'advanced';
+  /** UI grouping inside the module inspector, e.g. 'Size', 'Feel', 'Look', 'Layout' */
+  group: string;
+  default: ParamValue;
+  options?: ParamOption[];
+  min?: number;
+  max?: number;
+  step?: number;
+  unit?: string;
+  /** plain-language help: what this changes for the DJ */
+  help?: string;
+  /** hide this param unless another param has one of these values */
+  visibleIf?: { key: string; in: ParamValue[] };
+}
+
+export type ModuleCategory = 'deck' | 'mixer' | 'fx' | 'browse' | 'display' | 'single';
+
+export interface ModuleLayout {
+  /** footprint on the faceplate, mm, before rotation. Includes the module's own padding. */
+  w: number;
+  d: number;
+  primitives: Primitive[];
+  provides: Capability[];
+}
+
+export interface LayoutContext {
+  base: BaseKind;
+  /** deck number 1..4 this module is assigned to (deck scope) */
+  deck?: number;
+  /** mixer channel 1..6 this module is assigned to (channel scope) */
+  channel?: number;
+  /** mirror the layout left<->right (right-hand decks on some controllers are mirrored) */
+  mirrored?: boolean;
+}
+
+export interface ModuleDef {
+  /** stable id, kebab-case, e.g. 'jog', 'transport', 'tempo', 'pads' */
+  type: string;
+  name: string;
+  category: ModuleCategory;
+  scope: Scope;
+  /** one sentence: what it is, in DJ language */
+  blurb: string;
+  /** which kind of real gear this section comes from, generic wording, NO brand names (e.g. 'Club media players', 'Battle mixers') */
+  origin: string;
+  /** bases where this is suggested first. It can still be added to any base. */
+  suggestedFor: BaseKind[];
+  /** at most one per deck/channel/build (depending on scope) */
+  unique: boolean;
+  params: ParamDef[];
+  /** PURE function. Must be fast and deterministic: called on every param change. */
+  layout(params: Params, ctx: LayoutContext): ModuleLayout;
+}
+
+/* ------------------------------------------------------------------ */
+/* The Build: what the user designed                                    */
+/* ------------------------------------------------------------------ */
+
+export interface PlacedModule {
+  id: string;
+  type: string;
+  /** top-left of the module footprint on the faceplate, mm */
+  x: number;
+  y: number;
+  rot: 0 | 90 | 180 | 270;
+  deck?: number;
+  channel?: number;
+  mirrored?: boolean;
+  /** only overrides; missing keys fall back to ParamDef.default */
+  params: Params;
+}
+
+export type ChassisMaterial = 'abs' | 'polycarbonate' | 'aluminum' | 'steel';
+export type ChassisFinish = 'matte' | 'satin' | 'gloss' | 'brushed' | 'anodized';
+export type SkinPattern = 'none' | 'two-tone' | 'stripe' | 'carbon' | 'camo' | 'gradient' | 'speckle' | 'grid' | 'wood';
+
+export interface Chassis {
+  width: number;
+  depth: number;
+  /** body height at the front edge, mm (without feet / controls) */
+  height: number;
+  /** corner radius seen from above, mm */
+  corner: number;
+  material: ChassisMaterial;
+  finish: ChassisFinish;
+  /** body colour (css hex) */
+  color: string;
+  /** faceplate colour (css hex). The faceplate is a separate panel on top of the body. */
+  faceColor: string;
+  faceMaterial: ChassisMaterial;
+  faceFinish: ChassisFinish;
+  skin: { pattern: SkinPattern; colorA: string; colorB: string; scale: number };
+  sideCheeks: 'none' | 'wood' | 'aluminum' | 'color';
+  cheekColor: string;
+  /** degrees the top slopes up toward the back (0 flat) */
+  tilt: number;
+}
+
+export interface Look {
+  /** default LED / accent colour */
+  accent: string;
+  /** knob & fader cap colour */
+  capColor: string;
+  /** button cap colour */
+  buttonColor: string;
+  padColor: string;
+  /** printed legend colour */
+  legendColor: string;
+  /** print the control legends on the faceplate */
+  legends: boolean;
+  /** 0 = LEDs off (studio shot), 1 = full club glow */
+  glow: number;
+}
+
+export interface Engraving {
+  id: string;
+  text: string;
+  /** centre, faceplate mm */
+  x: number;
+  y: number;
+  /** cap height mm */
+  size: number;
+  rot: number;
+  font: 'sans' | 'mono' | 'serif' | 'script' | 'stencil';
+  /** engraved = cut into the surface, printed = silk-screen ink, inlay = colour-filled engraving */
+  style: 'engraved' | 'printed' | 'inlay';
+  color: string;
+  letterSpacing: number;
+}
+
+export type Connector =
+  | 'usb-c' | 'usb-b' | 'usb-a' | 'sd' | 'xlr-pair' | 'rca-pair' | 'trs-pair' | 'phones-6.35'
+  | 'phones-3.5' | 'mic-combo' | 'rca-in-pair' | 'ethernet' | 'dc-in' | 'iec' | 'ground-post';
+
+export interface SystemSpec {
+  /** controller = needs a laptop/phone (USB-MIDI). standalone = plays from USB/SD on its own. hybrid = both. */
+  mode: 'controller' | 'standalone' | 'hybrid';
+  /** built-in sound card. none = pure MIDI surface (audio comes from the computer / external interface) */
+  audio: 'none' | '2-out' | '4-out' | '4-in-4-out';
+  power: 'usb-bus' | 'dc-adapter' | 'internal-psu';
+  masterOut: Array<'xlr' | 'rca' | 'trs'>;
+  boothOut: boolean;
+  headphones: Array<'6.35' | '3.5'>;
+  micInputs: number;
+  /** external line/phono inputs (turntables, CDJs) */
+  lineInputs: number;
+  phonoInputs: number;
+  /** USB-A/SD media slots for standalone playback */
+  mediaSlots: number;
+  /** network link for multi-player sync */
+  link: boolean;
+  /** USB host ports for a second laptop (DJ changeover) */
+  usbPorts: number;
+  /** software the DJ wants to use it with. Purely informational + drives compatibility notes. */
+  software: string[];
+}
+
+export interface Build {
+  schema: 1;
+  id: string;
+  name: string;
+  base: BaseKind;
+  templateId?: string;
+  chassis: Chassis;
+  look: Look;
+  system: SystemSpec;
+  modules: PlacedModule[];
+  engravings: Engraving[];
+}
+
+/* ------------------------------------------------------------------ */
+/* Resolved build (derived, never stored)                               */
+/* ------------------------------------------------------------------ */
+
+export interface Rect { x: number; y: number; w: number; h: number }
+
+export interface ResolvedPrimitive {
+  /** globally unique: `${moduleId}:${primitive.id}` */
+  key: string;
+  moduleId: string;
+  prim: Primitive;
+  /** centre on the faceplate, mm, after module placement + rotation */
+  fx: number;
+  fy: number;
+  /** total rotation in degrees (module rot + primitive rot) */
+  frot: number;
+}
+
+export interface ResolvedModule {
+  placed: PlacedModule;
+  def: ModuleDef;
+  /** params with defaults filled in */
+  params: Params;
+  layout: ModuleLayout;
+  /** axis-aligned footprint on the faceplate after rotation */
+  bounds: Rect;
+  primitives: ResolvedPrimitive[];
+}
+
+export interface ResolvedBuild {
+  build: Build;
+  modules: ResolvedModule[];
+  /** modules whose type is not in the registry (kept so nothing is silently lost) */
+  unknown: PlacedModule[];
+  primitives: ResolvedPrimitive[];
+  /** distinct deck numbers that have at least one deck-scoped module, sorted */
+  decks: number[];
+  /** distinct channel numbers that have at least one channel-scoped module, sorted */
+  channels: number[];
+  /** capability lookups */
+  deckCaps: Record<number, Set<Capability>>;
+  channelCaps: Record<number, Set<Capability>>;
+  globalCaps: Set<Capability>;
+}
+
+/* ------------------------------------------------------------------ */
+/* Rules engine                                                         */
+/* ------------------------------------------------------------------ */
+
+export type Severity = 'error' | 'warning' | 'info';
+
+/** A fix is DATA (not a function) so issues stay serialisable; the store applies it. */
+export type Fix =
+  | { kind: 'addModule'; type: string; deck?: number; channel?: number; params?: Params }
+  | { kind: 'removeModule'; moduleId: string }
+  | { kind: 'moveModule'; moduleId: string; x: number; y: number }
+  | { kind: 'setParam'; moduleId: string; key: string; value: ParamValue }
+  | { kind: 'setSystem'; patch: Partial<SystemSpec> }
+  | { kind: 'setChassis'; patch: Partial<Chassis> }
+  | { kind: 'autoArrange' }
+  | { kind: 'fitChassis' };
+
+export interface Issue {
+  /** stable id: `${ruleId}` or `${ruleId}:${subject}` */
+  id: string;
+  ruleId: string;
+  severity: Severity;
+  /** short headline in plain DJ language, e.g. "Deck 2 has no play button" */
+  title: string;
+  /** one or two sentences: why it matters and what to do */
+  detail: string;
+  category: 'completeness' | 'fit' | 'ergonomics' | 'system' | 'workflow';
+  moduleIds?: string[];
+  deck?: number;
+  channel?: number;
+  fix?: Fix & { label: string };
+}
+
+export interface Rule {
+  id: string;
+  /** which bases the rule applies to */
+  bases: BaseKind[];
+  check(r: ResolvedBuild): Issue[];
+}
+
+export interface Verdict {
+  issues: Issue[];
+  errors: number;
+  warnings: number;
+  /** true when there are no errors: the build would work as an instrument */
+  buildable: boolean;
+  /** 0..100 completeness score for the progress ring */
+  score: number;
+}
+
+/* ------------------------------------------------------------------ */
+/* Pricing                                                              */
+/* ------------------------------------------------------------------ */
+
+export interface PriceLine {
+  id: string;
+  label: string;
+  group: 'controls' | 'jogs' | 'screens' | 'chassis' | 'electronics' | 'io' | 'finish' | 'assembly';
+  qty: number;
+  /** estimated parts cost for this line, USD */
+  cost: number;
+  moduleId?: string;
+}
+
+export interface PriceBreakdown {
+  lines: PriceLine[];
+  /** parts (bill of materials) subtotal */
+  parts: number;
+  /** assembly + test labour */
+  assembly: number;
+  /** made-to-order overhead + margin */
+  margin: number;
+  /** the headline estimate, rounded to a friendly number */
+  total: number;
+  low: number;
+  high: number;
+  /** estimated weight in kg */
+  weightKg: number;
+  /** estimated power draw in watts (drives USB-bus-power rules) */
+  powerW: number;
+  /** nearest real-market reference points, generic wording */
+  anchors: Array<{ label: string; price: number }>;
+}
