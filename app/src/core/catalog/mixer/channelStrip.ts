@@ -29,7 +29,7 @@ export const channelStrip: ModuleDef = {
       opt('50', 'Wide (50 mm)', 'Extra finger room between channels'),
       opt('custom', 'Custom'),
     ], { help: 'How far apart neighbouring channels sit.' }),
-    select('spacing', 'Knob spacing', 'Size', 'normal', [
+    select('knobGap', 'Knob spacing', 'Size', 'normal', [
       opt('normal', 'Normal', 'Club mixer spacing: room for fingers between the knobs'),
       opt('compact', 'Compact', 'Knobs closer together, for small controllers. The strip gets about 30 mm shorter'),
     ], { level: 'advanced', help: 'How much room is left between the controls of the strip, front to back.' }),
@@ -145,6 +145,6 @@ export const channelStrip: ModuleDef = {
       });
       rows.push(hgroup([fader, meter], 4));
     }
-    return finish(vgroup(rows, str(p, 'spacing', 'normal') === 'compact' ? 4 : 8), provides, ctx, { minW: width });
+    return finish(vgroup(rows, str(p, 'knobGap', 'normal') === 'compact' ? 4 : 8), provides, ctx, { minW: width });
   },
 };

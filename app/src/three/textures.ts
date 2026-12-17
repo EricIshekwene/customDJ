@@ -73,7 +73,8 @@ export function createFaceTextures(): FaceTextures {
         for (let i = 0; i < 9000; i++) {
           const y = Math.floor(r() * H), x = r() * W * 1.2 - W * 0.2, len = (120 + r() * 900) * (px / 4);
           const v = r(), th = r() > 0.85 ? 2 : 1;
-          bctx.fillStyle = v > 0.5 ? `rgba(255,255,255,${0.08 + r() * 0.16})` : `rgba(0,0,0,${0.08 + r() * 0.16})`;
+          // fine, low relief: real brushed plates show a soft directional sheen, not scratches
+          bctx.fillStyle = v > 0.5 ? `rgba(255,255,255,${0.04 + r() * 0.07})` : `rgba(0,0,0,${0.04 + r() * 0.07})`;
           bctx.fillRect(x, y, len, th);
           ctx.fillStyle = v > 0.5 ? `rgba(255,255,255,${(lightBase ? 0.1 : 0.025) + r() * (lightBase ? 0.08 : 0.045)})` : `rgba(0,0,0,${(lightBase ? 0.05 : 0.12) + r() * 0.08})`;
           ctx.fillRect(x, y, len, th);
@@ -609,7 +610,7 @@ export function screenTex(content: string, w: number, h: number, accent: string)
 
 /** colour-neutral platter top: the platter colour is applied through material.color, so one canvas serves every colour */
 export function jogTopTex(top: string, diameter: number, hasCenter: boolean): { map: THREE.CanvasTexture; bump: THREE.CanvasTexture } {
-  return cachedBig(`jogtop3:${top}:${Math.round(diameter / 10)}:${hasCenter}`, () => {
+  return cachedBig(`jogtop5:${top}:${Math.round(diameter / 10)}:${hasCenter}`, () => {
     const S = 1024, C = S / 2;
     const [c, ctx] = makeCanvas(S, S);
     const [bc, bctx] = makeCanvas(S, S);
@@ -627,9 +628,11 @@ export function jogTopTex(top: string, diameter: number, hasCenter: boolean): { 
         const img = ctx.getImageData(0, 0, S, S), d = img.data;
         for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
           const a = Math.atan2(y - C, x - C);
-          const f = 1 + 0.17 * Math.cos(2 * (a - 0.6)) + 0.05 * Math.cos(4 * a + 1);
+          // spun finish: two bright bow-tie wedges with darker quarters between them, as on a real turned platter
+          const cc = Math.cos(2 * (a - 0.6));
+          const f = 0.97 + 0.27 * Math.pow(Math.max(0, cc), 2.4) - 0.2 * Math.pow(Math.max(0, -cc), 1.6) + 0.04 * Math.cos(4 * a + 1);
           const i = (y * S + x) * 4;
-          d[i] = 201 * f; d[i + 1] = 204 * f; d[i + 2] = 210 * f; d[i + 3] = 255;
+          d[i] = 182 * f; d[i + 1] = 185 * f; d[i + 2] = 191 * f; d[i + 3] = 255;
         }
         ctx.putImageData(img, 0, 0);
       }
@@ -872,11 +875,11 @@ const SOCKET_W: Record<string, number> = {
   'usb-a': 19, sd: 30, ethernet: 21, iec: 34, 'dc-in': 14, 'ground-post': 13,
 };
 /** width one socket needs on the panel, mm: the connector itself or its label, whichever is wider */
-function socketWidth(s: PanelConnector): number {
+export function socketWidth(s: PanelConnector): number {
   return Math.max(SOCKET_W[s.connector] ?? 20, s.label.length * 2.75 + 5);
 }
 /** rows of sockets that fit a panel of this size: one row when they fit, two when the panel is tall enough, else squeezed */
-function socketRows(list: PanelConnector[], widthMm: number, heightMm: number): { rows: PanelConnector[][]; squeeze: number } {
+export function socketRows(list: PanelConnector[], widthMm: number, heightMm: number): { rows: PanelConnector[][]; squeeze: number } {
   const total = list.reduce((a, s) => a + socketWidth(s), 0);
   if (total <= widthMm || heightMm < 44 || list.length < 4) return { rows: [list], squeeze: Math.min(1, widthMm / total) };
   const first: PanelConnector[] = [];
@@ -893,8 +896,8 @@ export function socketsNaturalWidth(list: PanelConnector[], maxWidth: number): n
 }
 
 /** all sockets of one panel face drawn into one strip. heightMm is the panel height. */
-export function socketsTex(list: PanelConnector[], widthMm: number, heightMm: number, light: boolean): THREE.CanvasTexture {
-  return cachedBig(`sockets:${JSON.stringify(list)}:${widthMm}:${heightMm}:${light}`, () => {
+export function socketsTex(list: PanelConnector[], widthMm: number, heightMm: number, light: boolean, labelsOnly = false): THREE.CanvasTexture {
+  return cachedBig(`sockets:${JSON.stringify(list)}:${widthMm}:${heightMm}:${light}:${labelsOnly}`, () => {
     const px = Math.min(8, 4096 / widthMm);
     const [c, ctx] = makeCanvas(widthMm * px, heightMm * px);
     ctx.scale(px, px);
@@ -925,7 +928,7 @@ export function socketsTex(list: PanelConnector[], widthMm: number, heightMm: nu
         ctx.translate(cx, cyRow);
         ctx.scale(k, k);
         const x = 0, cy = 0;
-        switch (s.connector) {
+        if (!labelsOnly) switch (s.connector) {
           case 'xlr-pair': case 'mic-combo': {
             const xs = s.connector === 'xlr-pair' ? [-13, 13] : [0];
             for (const dx of xs) {
@@ -956,6 +959,7 @@ export function socketsTex(list: PanelConnector[], widthMm: number, heightMm: nu
         ctx.font = `600 ${fs}px ${SANS}`;
         const tw = ctx.measureText(s.label).width + s.label.length * 0.3;
         if (tw > wS - 2) { fs *= Math.max(0.6, (wS - 2) / tw); ctx.font = `600 ${fs}px ${SANS}`; }
+        if (labelsOnly) { ctx.fillStyle = light ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.6)'; spaced(ctx, s.label, cx, labelY + 0.16, 0.3); ctx.fillStyle = ink; }
         spaced(ctx, s.label, cx, labelY, 0.3);
       }
     });

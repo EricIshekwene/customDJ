@@ -1,4 +1,5 @@
 import type { ModuleDef } from '../../types';
+import { withSpacing } from '../spacing';
 import { deckDisplay } from './deck-display';
 import { deckSelect } from './deck-select';
 import { hotcues } from './hotcues';
@@ -11,4 +12,4 @@ import { tempo } from './tempo';
 import { transport } from './transport';
 
 /** The deck half of the catalog, in the order a DJ builds a deck. */
-export const deckModules: ModuleDef[] = [jog, transport, tempo, pads, hotcues, loop, stems, deckDisplay, search, deckSelect];
+export const deckModules: ModuleDef[] = [jog, transport, tempo, pads, hotcues, loop, stems, deckDisplay, search, deckSelect].map(withSpacing);

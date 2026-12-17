@@ -14,6 +14,8 @@ import { getModuleDef } from '../registry';
 import { resolveBuild } from '../resolve';
 import { validate } from '../rules';
 import type { BaseKind, Build, Chassis, Fix, Look, Params, PlacedModule, SystemSpec, Verdict } from '../types';
+import { handLaidModules } from './flagship';
+import type { HandLaidSpec } from './flagship';
 
 export type LibCategory = 'controller' | 'all-in-one' | 'mixer' | 'player' | 'turntable' | 'pads' | 'effects' | 'modular' | 'other';
 
@@ -34,6 +36,8 @@ export interface LibraryEntry {
   parts: number;
   blurb: string;
   search: string;
+  /** true when the unit was laid out by hand from reference top views (tools/library/flagships) */
+  handLaid?: boolean;
 }
 
 export const LIBRARY_DISCLAIMER =
@@ -66,6 +70,22 @@ export interface LibraryRecord {
     ch: Partial<Chassis>; lk?: Partial<Look>; sy: Partial<SystemSpec>;
     /** the real body width and depth in mm (0 = not known: the body is fitted around the parts) */
     tw: number; td: number;
+    /** hand-laid unit (a flagship file): every part with its position. When set, dk / g / st are not used and nothing is arranged */
+    hl?: HandLaidSpec[];
+    /** a flagship file as the converter read it; finalize turns it into `hl` when it builds cleanly, and removes it either way */
+    fl?: { base?: BaseKind; body: Partial<Chassis> & { width: number; depth: number; height: number }; look?: Partial<Look>; system?: Partial<SystemSpec>; parts: HandLaidSpec[] };
+    /** position hints from the research, as normalised centres on the faceplate (0 = none): per entry of dk (left deck), per entry of g, and the channel faders */
+    dh?: Array<[number, number] | 0>; gh?: Array<[number, number] | 0>; sh?: [number, number];
+    /** decks mirrored (1) or the same way round (0) */
+    mr?: number;
+    /** where tw / td come from: pub, 3p, est (the researcher's estimate) or sib (closest sibling, id in sb) */
+    sz?: 'pub' | '3p' | 'est' | 'sib'; sb?: string;
+    /** the spacing every part was fitted with (absent = standard) */
+    sp?: 'compact' | 'tight';
+    /** fitted layout, written by finalize: x, y, flags (bit 0 = mirrored, bit 1 = turned 90 degrees) for every part in assemble order */
+    ps?: number[];
+    /** how far the body had to grow past the real size to fit, as [width mm, depth mm] (absent = it did not) */
+    gr?: [number, number];
   };
 }
 
@@ -96,7 +116,7 @@ function toEntry(r: LibraryRecord): LibraryEntry {
   return {
     id: r.i, brand: r.b, model: r.m, ...(r.y ? { year: r.y } : {}), category: r.c, base: r.s, decks: r.d, channels: r.n,
     width: r.w, depth: r.dp, height: r.h, sizeKnown: r.k === 1, fidelity: r.f === 1 ? 'detailed' : 'approximate',
-    parts: r.p, blurb: r.t, search,
+    parts: r.p, blurb: r.t, search, ...(r.x.hl ? { handLaid: true } : {}),
   };
 }
 
@@ -194,11 +214,11 @@ export interface LibraryBuildReport {
 
 const clampTo = (v: number, [lo, hi]: readonly [number, number]): number => Math.min(Math.max(v, lo), hi);
 
-function assemble(rec: LibraryRecord): { build: Build; unknown: string[]; extras: Set<string> } {
+export function assembleRecord(rec: LibraryRecord, spacing: 'standard' | 'compact' | 'tight' | undefined = rec.x.sp): { build: Build; unknown: string[]; extras: Set<string> } {
   loadCatalog();
   const b = emptyBuild(rec.s);
   const x = rec.x;
-  b.name = `In the style of ${rec.m}`;
+  b.name = `${rec.m} style`;
   b.chassis = { ...b.chassis, ...x.ch };
   b.chassis.skin = { ...b.chassis.skin, colorA: b.chassis.faceColor };
   b.look = { ...b.look, ...(x.lk ?? {}) };
@@ -215,7 +235,7 @@ function assemble(rec: LibraryRecord): { build: Build; unknown: string[]; extras
       id, type, x: 0, y: 0, rot: 0,
       ...(def.scope === 'deck' ? { deck: deck ?? 1 } : {}),
       ...(def.scope === 'channel' ? { channel: channel ?? 1 } : {}),
-      params: { ...params },
+      params: spacing && spacing !== 'standard' ? { ...params, spacing } : { ...params },
     });
   };
   for (let d = 1; d <= x.pd; d++) for (const [type, params] of x.dk) add(type, params, d);
@@ -356,14 +376,35 @@ export function buildRecord(
   rec: LibraryRecord,
   applyFix?: (b: Build, fix: Fix) => { build: Build; refused: boolean },
 ): { build: Build; report: LibraryBuildReport } {
-  const { build: raw, unknown, extras } = assemble(rec);
+  const { build: raw, unknown, extras } = assembleRecord(rec);
   const targetW = rec.x.tw || 0; const targetD = rec.x.td || 0;
-  let build = place(raw, extras, targetW, targetD);
+  let build: Build | null = null;
+  let fitted = false;
+  if (rec.x.hl) {
+    // hand-laid: the positions and the body are the file's own
+    const hand = handLaidModules(rec.x.hl);
+    unknown.push(...hand.unknown);
+    build = { ...raw, modules: hand.modules };
+    fitted = true;
+  } else if (rec.x.ps && rec.x.ps.length === raw.modules.length * 3 && rec.w > 0 && rec.dp > 0) {
+    // fitted by finalize to the real body: positions are data. If the catalog changed since, fall back to arranging
+    const ps = rec.x.ps;
+    const laid: Build = {
+      ...raw, chassis: { ...raw.chassis, width: rec.w, depth: rec.dp },
+      modules: raw.modules.map((m, i) => ({ ...m, x: ps[i * 3], y: ps[i * 3 + 1], ...(ps[i * 3 + 2] & 2 ? { rot: 90 as const } : {}), ...(ps[i * 3 + 2] & 1 ? { mirrored: true } : {}) })),
+    };
+    if (layoutIsClean(laid)) { build = laid; fitted = true; }
+  }
+  if (!build) {
+    const loose = rec.x.sp ? assembleRecord(rec, 'standard').build : raw;
+    build = place(rec.x.sp ? { ...loose, modules: loose.modules.map((m, i) => ({ ...m, id: raw.modules[i].id })) } : raw, extras, targetW, targetD);
+  }
   const needWidth = build.chassis.width; const needDepth = build.chassis.depth;
-  build = fitToBody(build, targetW, targetD);
-  const grew = (targetW > 0 && build.chassis.width > targetW + 2) || (targetD > 0 && build.chassis.depth > targetD + 2);
+  if (!fitted) build = fitToBody(build, targetW, targetD);
+  // more than 3 % past the real size counts as grown
+  const grew = (targetW > 0 && build.chassis.width > targetW * 1.0301 + 0.5) || (targetD > 0 && build.chassis.depth > targetD * 1.0301 + 0.5);
   build.chassis.height = clampTo(build.chassis.height, SIZE_LIMITS.height);
-  build.inspiredBy = { id: rec.i, brand: rec.b, model: rec.m, approximate: rec.f !== 1 || grew };
+  build.inspiredBy = { id: rec.i, brand: rec.b, model: rec.m, approximate: rec.x.hl ? false : rec.f !== 1 || grew };
 
   const errors: LibraryBuildReport['errors'] = [];
   const fixes: string[] = [];
@@ -392,7 +433,7 @@ export function buildRecord(
     if (!applied) break;
     verdict = check(build);
   }
-  if (fixes.length > 0) {
+  if (fixes.length > 0 && !fitted) {
     // a fix adds its part in the first free spot: arrange once more so the result reads like real gear
     const again = fitToBody(place(build, extras, targetW, targetD), targetW, targetD);
     if (layoutIsClean(again) && check(again).errors === 0) build = again;

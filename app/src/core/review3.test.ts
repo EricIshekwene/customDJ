@@ -329,8 +329,8 @@ describe('R3-13 / R3-18: sanitize validates choices and says what it corrected',
     expect(notes).toMatch(/rotation that is not a quarter turn/);
     expect(rep.build!.modules[1].deck).toBe(2);
     expect(notes).toMatch(/deck or channel that was not a number/);
-    expect(rep.build!.modules[2].x % 2).toBe(0);
-    expect(notes).toMatch(/2 mm grid/);
+    expect((rep.build!.modules[2].x * 2) % 1).toBe(0);
+    expect(notes).toMatch(/half a millimetre/);
     expect(rep.build!.modules.find((m) => m.type === 'jog')!.params.motorized).toBe(false);
     expect(notes).toMatch(/setting/);
   });

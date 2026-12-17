@@ -367,7 +367,11 @@ export type SkinPattern = 'none' | 'two-tone' | 'stripe' | 'carbon' | 'camo' | '
 export interface Chassis {
   width: number;
   depth: number;
-  /** body height at the front edge, mm (without feet / controls) */
+  /**
+   * body SHELL height at the front edge, mm: tray plus faceplate only. Feet, knobs, jog wheels, a raised rear
+   * section (`rearRise`) and tilted screens are NOT part of it. A published "height" of real gear includes all of
+   * those: use shellHeightFrom() in core/defaults to convert.
+   */
   height: number;
   /** corner radius seen from above, mm */
   corner: number;
@@ -384,6 +388,25 @@ export interface Chassis {
   cheekColor: string;
   /** degrees the top slopes up toward the back (0 flat) */
   tilt: number;
+  /* ---- one-to-one body fields (round 6). All optional, all default to "off"; read them with bodyShape() from core/defaults. ---- */
+  /**
+   * Raised rear section, mm above the main faceplate (0 or missing = none). Players and all-in-ones carry their screen
+   * on a hump at the back: the rear `rearRiseDepth` share of the body is this much taller than the front.
+   * Parts placed on that band sit on the raised surface. Not part of `height`.
+   */
+  rearRise?: number;
+  /** share of the body depth, measured from the back edge, that is raised (0..0.6; 0 or missing = no raised section) */
+  rearRiseDepth?: number;
+  /** how the raised section meets the main plate: step = vertical wall, wedge = a ramp over `rearRiseDepth` (default 'wedge') */
+  rearRiseShape?: 'wedge' | 'step';
+  /** colour of the bottom tray (the lower shell). '' or missing = same as `color` (a one-colour body) */
+  trayColor?: string;
+  /** mm the bottom tray is set in from the top shell all round (0 or missing = flush) */
+  trayInset?: number;
+  /** share of `height` taken by the bottom tray when it has its own colour or inset (0..1; missing = 0.4) */
+  trayHeight?: number;
+  /** feet height under the body, mm (missing = the stage default, 4). Not part of `height`. */
+  feetHeight?: number;
 }
 
 export interface Look {

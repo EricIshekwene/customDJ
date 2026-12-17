@@ -58,14 +58,24 @@ export default function Panel() {
   if (nav.index !== index) setNav({ index, dir: index > nav.index ? 1 : -1 });
   const dir = nav.dir;
   const bodyRef = useRef<HTMLDivElement>(null);
+  const lastTop = useRef(0);
   useEffect(() => {
-    bodyRef.current?.scrollTo({ top: 0 });
-    useUi.getState().setStageCollapsed(false);
+    // a new step starts at the top with the model at full size. The hold keeps a scroll that is still gliding
+    // (a flick just before the tap) or the layout shift of the incoming step from shrinking the model again.
+    const top = () => {
+      const el = bodyRef.current;
+      if (el && el.scrollTop > 0) el.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      lastTop.current = 0;
+      useUi.getState().expandStage();
+    };
+    top();
+    // once more when the old step has left and the new one is in: the list is at the top, so the model is full size
+    const timers = [200, 450].map((ms) => window.setTimeout(top, ms));
+    return () => timers.forEach((t) => window.clearTimeout(t));
   }, [index]);
   useEffect(() => { if (!phone) useUi.getState().setStageCollapsed(false); }, [phone]);
 
   // phone: the model shrinks to a slim strip while the options are scrolled and grows back at the top
-  const lastTop = useRef(0);
   const onBodyScroll = phone ? (e: React.UIEvent<HTMLDivElement>) => {
     const el = e.currentTarget;
     const ui = useUi.getState();
@@ -153,6 +163,9 @@ export default function Panel() {
           {compact && !phone && (
             <div className="mode-row"><span className="mode-row-label">Detail level</span>{modeSwitch}</div>
           )}
+          {/* the incoming step slides in from 12px to the side: clipped here, so the list is never wider than its
+              scroller, not even while it moves (it used to measure 4 to 12px too wide during the slide) */}
+          <div className="step-clip">
           <AnimatePresence mode="wait" initial={false} custom={dir}>
             <motion.div
               key={step} className="step" custom={dir}
@@ -166,6 +179,7 @@ export default function Panel() {
               <StepView />
             </motion.div>
           </AnimatePresence>
+          </div>
         </div>
 
         {/* the add-a-part sheet and the build check drawer open inside the main card */}

@@ -74,3 +74,72 @@
   .module-actions { position: static; transform: none; flex: none; pointer-events: auto; }
   .module-meta { display: none; }
 }
+
+/* ---------- round 6 loose ends ---------- */
+/* Add on a part the build already has: greyed, still focusable and tappable (a tap says why in a toast) */
+.catalog-actions .btn[aria-disabled="true"] { color: var(--text-3); background: var(--fill); cursor: default; }
+.catalog-actions .btn[aria-disabled="true"]:hover { background: var(--fill); }
+.catalog-actions .btn[aria-disabled="true"]:active { transform: none; }
+
+/* Stage top row: title block, then the play-mode note. One wrapping row: when the name is long the note drops under
+   the whole title block (name and "Based on" lines), so it never covers the end of the name at any size. */
+.stage-top {
+  position: absolute; top: 24px; left: 24px; right: 24px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 24px;
+  pointer-events: none;
+}
+.stage-top > .stage-brand { position: static; flex: 0 1 auto; min-width: 0; max-width: 100%; pointer-events: auto; }
+.stage-top > .play-pill { position: static; translate: none; flex: none; max-width: 100%; margin: 0 auto; }
+@media (min-width: 720px) {
+  @container (max-width: 700px) { .stage-top > .play-pill { margin: 0 auto 0 8px; max-width: 100%; } }
+}
+@media (min-width: 720px) and (max-height: 520px) { .stage-top { top: 10px; left: 10px; right: 10px; } }
+@media (max-width: 719.98px) {
+  .stage-top { top: 8px; left: 8px; right: 8px; gap: 4px 12px; }
+  .stage-top > .play-pill { margin: 0 auto 0 0; }
+  .stage[data-collapsed="true"] .stage-top > .stage-brand, .app:has(.sheet) .stage-top > .stage-brand { display: none; }
+}
+
+/* "Based on the {brand} {model}": never a badly cut model name. Two lines, then an ellipsis (the full line is its title). */
+.stage-origin {
+  white-space: normal; overflow: hidden; overflow-wrap: break-word; text-wrap: balance;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: min(100%, 46ch);
+}
+
+/* Header card: the build check and the estimate never run into each other, at any width from 720px up.
+   The row measures itself. When it gets tight: first the low-to-high range leaves the compact estimate (it is in the
+   breakdown one tap away), then the "3 suggestions" words shrink to a dot (the button's label still says them). */
+.panel-top { container: ptop / inline-size; }
+.panel-status { flex: 1 1 auto; justify-content: flex-end; }
+.panel-status .check-pill { flex: 0 1 auto; min-width: 0; }
+.panel-status .check-pill > span:not(.check-notes) { overflow: hidden; text-overflow: ellipsis; }
+.panel-status .ticker-wrap { flex: none; }
+.panel-head .ticker-total { white-space: nowrap; }
+@container ptop (max-width: 520px) {
+  .panel:not([data-compact="true"]) .check-notes { width: 7px; height: 7px; padding: 0; margin-left: 1px; border: 0; border-radius: 50%; background: var(--accent); font-size: 0; color: transparent; overflow: hidden; flex: none; }
+}
+@container ptop (max-width: 440px) {
+  .panel[data-compact="true"] .panel-head .ticker { grid-template-columns: auto; grid-template-areas: "label" "total"; justify-items: end; row-gap: 0; }
+  .panel[data-compact="true"] .panel-head .ticker-range { display: none; }
+  .panel[data-compact="true"] .panel-head .ticker-total { font-size: 21px; line-height: 1.15; }
+}
+@container ptop (max-width: 350px) {
+  .panel[data-compact="true"] .check-notes { width: 7px; height: 7px; padding: 0; margin-left: 1px; border: 0; border-radius: 50%; background: var(--accent); font-size: 0; color: transparent; overflow: hidden; flex: none; }
+}
+
+/* Toasts have one home: centred on the stage area, directly above the bottom toolbar. They grow upwards, never over
+   the toolbar, and stop at the options (desktop) or sit above the footer bar (phone).
+   The "Drag to orbit" hint has its own line between the toolbar and the toasts, centred too, so a long toast cannot
+   reach it. The hint only shows on stages wider than 860px, which is a window wider than 1500px: one media query
+   moves both, so they cannot disagree. */
+.stage-hint { display: none; left: 24px; right: 24px; bottom: 76px; text-align: center; }
+@media (min-width: 1500.02px) and (min-height: 520.02px) {
+  .stage .stage-hint { display: block; }
+  .toast-layer { bottom: 104px; }
+}
+.toast { text-wrap: balance; }
+.toast-text { min-width: 0; overflow-wrap: anywhere; }
+
+/* The step slides 12px sideways as it comes in. Clipped by its own wrapper, so the scroller never grows sideways. */
+.step-clip { overflow-x: clip; min-width: 0; }
+.mode-row + .step-clip > .step { padding-top: 20px; }
+@media (min-width: 720px) and (max-height: 520px) { .mode-row + .step-clip > .step { padding-top: 14px; } }

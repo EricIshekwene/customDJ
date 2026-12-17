@@ -79,6 +79,13 @@ strips than decks, no trim, no per-channel cue, one-channel mixer are all sugges
 one-tap fix is shown as a suggestion (finding B10), so `verdict.warnings` only counts things with a fix.
 Several parts hanging off the faceplate are ONE `fit.out-of-bounds` error naming how many (finding N14).
 
+**Round 6 (FIT), read app/src/core/catalog/SPACING.md:** every part now has `spacing: 'roomy' | 'standard' | 'compact' |
+'tight'` (default `standard` = unchanged). Two settings were renamed to make room for it: `channel-strip` `spacing`
+(`normal` / `compact`, the knob gap) is now `knobGap`; `fader-bank` `spacing` (the number, centre to centre) is now
+`pitch`. The tables below use the new names. New chassis fields (`rearRise`, `rearRiseDepth`, `rearRiseShape`,
+`trayColor`, `trayInset`, `trayHeight`, `feetHeight`), `arrangeToTarget`, `layoutFromHints` and the dense arrange
+options are described in SPACING.md.
+
 **Added at 21:02 UTC (after the first version of this file):** `channel-strip` has `spacing: 'compact'` (knobs 4 mm
 apart instead of 8, the strip gets about 30 mm shorter: use it for small controllers so bodies grow less);
 `autoArrange` now puts `platter` and `tonearm` in the jog row of a deck on controller, player and mixer bases, and
@@ -257,7 +264,7 @@ One mixer channel from top to bottom: trim, EQ, filter, headphone cue and the vo
 | param | type | default | allowed values and what they stand for |
 |---|---|---|---|
 | `width` | select | `44` | `38` Narrow (38 mm) (Fits four channels in a compact controller); `44` Standard (44 mm) (Club mixer spacing); `50` Wide (50 mm) (Extra finger room between channels); `custom` Custom. How far apart neighbouring channels sit. |
-| `spacing` | select | `normal` | `normal` Normal (Club mixer spacing: room for fingers between the knobs); `compact` Compact (Knobs closer together, for small controllers. The strip gets about 30 mm shorter). How much room is left between the controls of the strip, front to back. |
+| `knobGap` | select | `normal` | `normal` Normal (Club mixer spacing: room for fingers between the knobs); `compact` Compact (Knobs closer together, for small controllers. The strip gets about 30 mm shorter). How much room is left between the controls of the strip, front to back. |
 | `widthMm` | range | `44` | 24 to 70 mm, step 1. Only used when `width` is `custom`. |
 | `eq` | select | `3` | `none` No EQ (Level only: tone is shaped somewhere else, as on some rotary and scratch mixers); `2` 2-band (High and low only); `3` 3-band (High, mid, low: the standard); `4` 4-band (Two mids for surgical mixing); `isolator` 3-band isolator (Bigger knobs that cut each band to silence). How many tone knobs each channel gets. |
 | `trim` | toggle | `true` | true / false. Matches the loudness of quiet and loud tracks before the fader. |
@@ -627,7 +634,7 @@ A row of sliding faders, for track volumes, stems or anything you map them to.
 | `count` | range | `8` | 1 to 16, step 1. How many faders side by side. |
 | `travel` | select | `60` | `30` 30 mm (Very short: pocket units.); `45` 45 mm (Short and quick.); `60` 60 mm (The usual length.); `100` 100 mm (Long throw for fine moves.); `custom` Custom. How far each fader slides. |
 | `travelMm` | range | `60` | 20 to 125 mm, step 1. Only used when `travel` is `custom`. |
-| `spacing` | range | `26` | 18 to 60 mm, step 1. Centre to centre. 26 mm leaves a finger of room each side. |
+| `pitch` | range | `26` | 18 to 60 mm, step 1. Centre to centre. 26 mm leaves a finger of room each side. |
 | `orientation` | select | `vertical` | `vertical` Up and down; `horizontal` Side to side (Faders stacked front to back.) |
 | `cap` | select | `line` | `line` Standard; `fat` Fat (Wide and easy to grab.); `slim` Slim (Narrow, for fingertip moves.) |
 | `tech` | select | `carbon` | `carbon` Carbon track (Budget fader.); `conductive-plastic` Conductive plastic (Smooth and long lasting.); `magnetic` Magnetic (contactless) (Nothing touches, so nothing wears out.) |

@@ -10,7 +10,7 @@
  * Phase 2 (bank parts, record platter, tonearm, bases 'turntable' and 'addon') switches on by itself when
  * app/src/core/catalog/extra/READY.md exists, or with LIB_PHASE=2 / LIB_PHASE=1.
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -68,9 +68,9 @@ const COLOURS = [
   [/purple|violet/, '#4a2d7a', '#5a3795', false],
   [/\bpink\b|\brose\b/, '#c0668c', '#d67aa0', true],
   [/yellow/, '#c9a51c', '#e0ba22', true],
-  [/gr[ae]y|graphite|anthracite|gunmetal|titanium|charcoal/, '#2f3035', '#3d3f45', false],
-  [/wood|walnut|oak/, '#3a2a1d', '#1c1c1f', false],
-  [/black|dark/, '#151517', '#1c1c1f', false],
+  [/gr[ae]y|graphite|anthracite|gunmetal|titanium|charcoal/, '#34353a', '#42444a', false],
+  [/wood|walnut|oak/, '#3a2a1d', '#28282c', false],
+  [/black|dark/, '#1f1f22', '#28282c', false],
 ];
 
 function chassisOf(c, text) {
@@ -82,6 +82,10 @@ function chassisOf(c, text) {
   const hit = COLOURS.map((x) => ({ x, at: fin.search(x[0]) })).filter((h) => h.at >= 0).sort((a, b) => a.at - b.at)[0]?.x;
   let light = false;
   if (hit) { out.color = hit[1]; out.faceColor = hit[2]; light = hit[3]; }
+  else { out.color = '#1f1f22'; out.faceColor = '#28282c'; }
+  // gloss or "deep" black is a shade darker, still not pure black
+  if (hit && /black/.test(String(hit[0])) && /gloss|piano|deep black|pure black/.test(fin)) { out.color = '#19191b'; out.faceColor = '#212124'; }
+  const silver = Boolean(hit) && /silver/.test(String(hit[0]));
   if (/steel/.test(mat)) { out.material = 'steel'; out.faceMaterial = 'steel'; }
   else if (/all[- ]metal|metal chassis|metal body|alumin\w* (chassis|body|case|enclosure)/.test(mat)) { out.material = 'aluminum'; out.faceMaterial = 'aluminum'; }
   else if (/polycarbonate/.test(mat)) { out.material = 'polycarbonate'; }
@@ -89,10 +93,13 @@ function chassisOf(c, text) {
   if (/alumin\w* (face|top|panel|plate)|brushed alumin|metal (face|top|panel)/.test(mat)) out.faceMaterial = 'aluminum';
   else if (/plastic (face|top)|all[- ]plastic/.test(mat)) out.faceMaterial = 'abs';
   out.faceFinish = /brushed/.test(mat + fin) ? 'brushed' : /anodi/.test(mat + fin) ? 'anodized' : /gloss/.test(mat + fin) ? 'gloss' : /satin/.test(mat + fin) ? 'satin' : 'matte';
+  // silver units are aluminium (or look it): body and face
+  if (silver) { out.material = out.material === 'steel' ? 'steel' : 'aluminum'; out.faceMaterial = 'aluminum'; if (out.faceFinish === 'matte') out.faceFinish = /anodi/.test(mat + fin) ? 'anodized' : 'brushed'; }
+  out.finish = /gloss|piano/.test(fin) ? 'gloss' : /satin|semi-gloss/.test(fin) ? 'satin' : silver ? (out.faceFinish === 'anodized' ? 'anodized' : 'satin') : 'matte';
+  if (/silver (side|trim|edge|rail|end)|alumin\w* (side|trim|rail|end)|metal (side|end) (panel|cheek|rail)/.test(mat + ' ' + fin + ' ' + text) && !silver) { out.sideCheeks = 'aluminum'; out.cheekColor = '#b4b5ba'; }
   if (/wood|walnut|oak|bamboo/.test(mat) || /wood(en)? (side|cheek|panel|end)/.test(text)) { out.sideCheeks = 'wood'; }
   out.corner = /rounded|soft|large[- ]radius/.test(lc(body.corner_style)) ? 14 : /sharp|square/.test(lc(body.corner_style)) ? 4 : 8;
-  const h = v(body.height_mm);
-  if (h) out.height = Math.round(clamp(h, SIZE_LIMITS.height[0], SIZE_LIMITS.height[1]));
+  out.overall = v(body.height_mm);
   const look = light ? { legendColor: '#2b2b30' } : {};
   return { chassis: out, look };
 }
@@ -156,6 +163,15 @@ const SCREEN_DECK = [[2, '2in'], [4.3, '4.3in'], [5, '5in'], [7, '7in'], [9, '9i
 const SCREEN_MAIN = [[5, '5'], [7, '7'], [10.1, '10.1'], [12, '12']];
 const SCREEN_SINGLE = [[2, '2'], [4.3, '4.3'], [5, '5'], [7, '7']];
 
+/** colour words in research text -> css hex. `led` true = a light colour, false = a cap or body colour */
+const LED_HEX = [[/\bred\b/, '#ff2a2a'], [/orange|amber/, '#ff8a1f'], [/yellow/, '#ffd21f'], [/green/, '#2bff6a'], [/cyan|turquoise|teal|aqua/, '#1fd8ff'], [/blue/, '#2f7dff'], [/purple|violet|magenta/, '#b44fff'], [/pink/, '#ff5fa8'], [/white/, '#f2f2f4']];
+const CAP_HEX = [[/silver|alumin|chrome|metal(lic)?\b|nickel/, '#b9bac0'], [/white|ivory|cream/, '#e8e8ea'], [/light gr[ae]y|pale gr[ae]y/, '#9a9ba1'], [/gr[ae]y|graphite|gunmetal/, '#5c5d63'], [/\bred\b/, '#b3202a'], [/orange/, '#d9641f'], [/yellow/, '#e0ba22'], [/green/, '#2c8a4f'], [/blue/, '#1f4fa3'], [/gold|brass/, '#b8963e']];
+const hexOf = (text, table) => { const t = lc(text); const hit = table.map((x) => ({ x, at: t.search(x[0]) })).filter((h) => h.at >= 0).sort((a, b) => a.at - b.at)[0]; return hit ? hit.x[1] : ''; };
+const appText = (k) => (k ? lc([...(k.appearance?.materials ?? []), ...(k.appearance?.colors ?? []), k.appearance?.surface, k.geometry?.profile, ...(k.template_tags ?? [])].join(' ')) : '');
+const capColour = (k) => { if (!k) return ''; const cols = lc((k.appearance?.colors ?? []).join(', ')); if (/^\s*(matte |gloss |satin )?black/.test(cols) || !cols) return /alumin|metal cap|chrome/.test(lc((k.appearance?.materials ?? []).join(' '))) && !/black/.test(cols) ? '#b9bac0' : ''; return hexOf(cols.split(',')[0], CAP_HEX); };
+const knobCapOf = (k) => { const t = appText(k); return /pointer|chicken/.test(t) ? 'pointer' : /alumin|metal|chrome|machined/.test(t) && !/metal-look|plastic/.test(t) ? 'aluminum' : /slim|narrow|thin/.test(t) ? 'slim' : /large-knob|\bfat\b|chunky|big /.test(t) ? 'fat' : /chroma|coloured cap|colored cap/.test(t) ? 'chroma' : ''; };
+const ledColour = (k) => { if (!k) return ''; const t = lc(k.appearance?.lighting); if (!t || /rgb|multi|full[- ]colou?r|none|unlit/.test(t)) return ''; return hexOf(t, LED_HEX); };
+
 function convert(c) {
   const comps = Array.isArray(c.components) ? c.components : [];
   const cat = CAT[c.category] ?? 'other';
@@ -172,11 +188,16 @@ function convert(c) {
   const mark = (k, how, target) => { stat(k.type, how, target); if (how !== 'dropped') mappedRows += 1; };
 
   /* base */
+  // a controller the research describes in full, with no jog and no pitch fader: nothing is assumed for it
+  const noJog = cat === 'controller' && comps.length >= 6 && rows('jog_wheel', 'motorized_platter', 'turntable_platter').length === 0 && rows('pitch_fader').length === 0;
+  // a motorized control platter with no tonearm (the research lists none) is a player in our engine: a turntable needs an arm
+  const armless = cat === 'turntable' && comps.length >= 6 && rows('tonearm').length === 0 && rows('motorized_platter').length > 0;
   let base;
-  if (cat === 'controller' || cat === 'all-in-one') base = 'controller';
+  if (noJog && rows('transport_button').length === 0) base = 'addon';
+  else if (cat === 'controller' || cat === 'all-in-one') base = 'controller';
   else if (cat === 'mixer') base = 'mixer';
   else if (cat === 'player') base = 'player';
-  else if (cat === 'turntable') base = PHASE >= 2 ? 'turntable' : 'player';
+  else if (cat === 'turntable') base = PHASE >= 2 && !armless ? 'turntable' : 'player';
   else base = decksDeclared >= 1 && chDeclared >= 2 ? 'controller' : 'addon';
 
   /* physical decks */
@@ -222,12 +243,14 @@ function convert(c) {
       if (/\b78\b/.test(all)) p.buttons = 'start-33-45-78';
       if (!/strobe/.test(all) && comps.length >= 6) p.strobe = false;
       if (!/target light|stylus (light|illum)|pop-?up/.test(all) && comps.length >= 6) p.targetLight = false;
+      if (armless) p.buttons = 'none';
       dk.push(['platter', p]);
     } else {
       const p = {};
       const d0 = dia ?? (isTurntable ? 305 : base === 'player' ? 206 : small ? 100 : tw !== null && tw < 520 ? 127 : tw !== null && tw > 680 ? 178 : 152);
       const [nd, name] = nearest(d0, JOG_SIZES);
-      if (Math.abs(nd - d0) <= 7) p.size = name; else { p.size = 'custom'; p.diameter = Math.round(clamp(d0, 30, 340)); }
+      // a published or measured diameter is kept to the mm; only a guess snaps to the nearest standard size
+      if (Math.abs(nd - d0) <= (dia ? 2 : 7)) p.size = name; else { p.size = 'custom'; p.diameter = Math.round(clamp(d0, 30, 340)); }
       if (motorized) { p.motorized = true; p.top = 'vinyl'; p.ring = 'none'; } else if (/vinyl/.test(tags)) p.top = 'vinyl';
       else if (/textured top|rubber\w* top|plastic top|textured plastic top/.test(tags)) p.top = 'textured';
       if (disp.length) p.center = 'lcd'; else if (!motorized && /led|light|illum/.test(lit) && /cent|marker|needle|position/.test(lit + tags)) p.center = 'led-marker';
@@ -236,15 +259,15 @@ function convert(c) {
       if (/knurl/.test(tags)) p.side = 'knurled'; else if (/groove|finger/.test(tags)) p.side = 'finger-grooves'; else if (/rib/.test(tags)) p.side = 'ribbed';
       if (/\bslip\b/.test(names)) p.slipButton = true;
       if (/vinyl (mode|button)|jog mode/.test(names)) p.vinylButton = true;
-      dk.push(['jog', p]);
+      if (!noJog) dk.push(['jog', p]);
     }
     jogRows.forEach((k, i) => mark(k, i === 0 && dia ? 'mapped' : 'approximated', isTurntable && PHASE >= 2 ? 'platter' : 'jog'));
     disp.forEach((k) => mark(k, 'mapped', 'jog (center screen)'));
-    if (!jr) flags.push('jog assumed');
+    if (!jr && !noJog) flags.push('jog assumed');
 
     /* tonearm */
     const arms = rows('tonearm');
-    if (isTurntable && PHASE >= 2) { const at = lc(arms[0]?.name) + lc(arms[0]?.geometry?.profile) + lc(arms[0]?.geometry?.shape) + text; dk.push(['tonearm', /straight/.test(at) && !/s-shape|s shape/.test(at) ? { shape: 'straight' } : /j-shape|j shape/.test(at) ? { shape: 'j' } : {}]); arms.forEach((k) => mark(k, 'mapped', 'tonearm')); if (!arms.length) flags.push('tonearm assumed'); }
+    if (isTurntable && PHASE >= 2 && !armless) { const at = lc(arms[0]?.name) + lc(arms[0]?.geometry?.profile) + lc(arms[0]?.geometry?.shape) + text; dk.push(['tonearm', { ...(/straight/.test(at) && !/s-shape|s shape/.test(at) ? { shape: 'straight' } : /j-shape|j shape/.test(at) ? { shape: 'j' } : {}), ...(td !== null && td < 330 ? { length: '200' } : {}) }]); arms.forEach((k) => mark(k, 'mapped', 'tonearm')); if (!arms.length) flags.push('tonearm assumed'); }
     else arms.forEach((k) => mark(k, 'dropped'));
 
     /* tempo */
@@ -262,9 +285,9 @@ function convert(c) {
       if (/pitch bend (button|\+|-)|bend buttons/.test(all)) p.pitchBend = true;
       if (/reset|quartz/.test(all)) p.reset = true;
       if (isTurntable) { p.detent = true; }
-      if (k || base !== 'addon') dk.push(['tempo', p]);
+      if (k || (base !== 'addon' && !noJog)) dk.push(['tempo', p]);
       pf.forEach((x, i) => mark(x, i === 0 && tr ? 'mapped' : 'approximated', 'tempo'));
-      if (!k) flags.push('tempo assumed');
+      if (!k && !noJog) flags.push('tempo assumed');
     }
 
     /* transport */
@@ -277,7 +300,7 @@ function convert(c) {
       if (isTurntable) { p.style = 'controller-rect'; p.sync = false; }
       else if (!/sync/.test(all)) p.sync = false;
       if (/shift/.test(all)) p.shift = true;
-      const onPlatter = isTurntable && PHASE >= 2;
+      const onPlatter = isTurntable && PHASE >= 2 && !armless;
       if (!onPlatter) dk.push(['transport', p]);
       tb.forEach((x) => mark(x, 'mapped', onPlatter ? 'platter (start/stop and speed buttons)' : 'transport'));
       if (!k && !onPlatter) flags.push('play and cue assumed');
@@ -306,6 +329,7 @@ function convert(c) {
       const lightTxt = lc(k.appearance?.lighting);
       if (/none|unlit/.test(lightTxt) && !/rgb|backlit|led/.test(lightTxt)) p.led = 'none'; else if (!/rgb|multi|colou?r/.test(lightTxt)) p.led = 'single';
       p.modes = /pad mode|mode (button|select)/.test(all) ? (per >= 8 && !small ? '4' : '4') : 'none';
+      if (tw !== null && tw < 420 && /^1x[5-8]$/.test(grid)) { p.padSize = 'custom'; p.padMm = Math.round(clamp(w ?? 14, 10, 15)); p.gap = 2; }
       dk.push(['pads', p]);
       pads.forEach((x, i) => mark(x, i === 0 && exact ? 'mapped' : 'approximated', 'pads'));
     }
@@ -609,11 +633,21 @@ function convert(c) {
   const gridOf = (l, n) => {
     const m = /(\d+)\s*x\s*(\d+)/.exec(l.grid ?? '');
     if (m && Number(m[1]) * Number(m[2]) >= n * 0.5) return [Number(m[1]), Number(m[2])];
-    const rws = n <= 4 ? 1 : n <= 10 ? 2 : n <= 24 ? Math.round(Math.sqrt(n / 2)) || 2 : Math.round(Math.sqrt(n));
-    return [rws, Math.ceil(n / rws)];
+    let rws = n <= 4 ? 1 : n <= 10 ? 2 : n <= 24 ? Math.round(Math.sqrt(n / 2)) || 2 : Math.round(Math.sqrt(n));
+    let cols = Math.ceil(n / rws);
+    // a bank cannot be wider than the body it sits on
+    const pitch = l.kind === 'pad' ? 32 : l.kind === 'knob' ? 22 : l.kind === 'fader' ? 20 : 25;
+    const maxCols = tw ? Math.max(1, Math.floor((tw - 8) / pitch)) : 16;
+    if (cols > maxCols) { cols = maxCols; rws = Math.min(8, Math.ceil(n / cols)); }
+    return [rws, cols];
   };
+  const rowOf = new Map();
+  let curRow = null;
+  const pushG = g.push.bind(g);
+  g.push = (...specs) => { for (const sp of specs) if (curRow) rowOf.set(sp, curRow); return pushG(...specs); };
   for (const l of leftovers) {
     const k = l.k; const n = l.n;
+    curRow = k;
     if (PHASE >= 2) {
       const [r, cc] = gridOf(l, n);
       const rr = clamp(r, 1, 8); const cl = clamp(cc, 1, 16);
@@ -649,6 +683,8 @@ function convert(c) {
     mark(k, placed === 0 ? 'dropped' : placed === n ? 'mapped' : 'approximated', placed === 0 ? undefined : `single-${l.kind === 'xy' ? 'screen' : l.kind}`);
   }
 
+  delete g.push; curRow = null;
+
   /* an add-on with nothing mapped still needs a body with something on it */
   if (base === 'addon' && g.length === 0 && dk.length === 0) {
     flags.push('controls assumed from the kind of unit');
@@ -660,12 +696,184 @@ function convert(c) {
 
   /* ---------------- patches ---------------- */
   const { chassis, look } = chassisOf(c, text);
-  // a turntable's published height includes the dust cover and the tonearm: the plinth itself is about 100 mm at most
-  if (isTurntable && chassis.height > 100) chassis.height = 100;
+  {
+    // the published height is the whole unit: the body shell is what is left under the tallest control and above the feet
+    const overall = chassis.overall; delete chassis.overall;
+    const tall = Math.max(0, ...comps.map((k) => v(k.geometry?.height_above_panel_mm) ?? 0));
+    const stick = isTurntable ? 45 : clamp(tall || (dk.some((x) => x[0] === 'jog') ? 18 : 16), 12, 25);
+    const feet = isTurntable ? 12 : base === 'mixer' || base === 'player' ? 5 : overall !== null && overall < 40 ? 3 : 4;
+    const big = overall !== null && overall >= 85;
+    const range = isTurntable ? [90, 150] : base === 'mixer' ? (big || overall === null ? [80, 110] : [22, 80]) : base === 'player' ? (big || overall === null ? [70, 110] : [30, 70]) : base === 'controller' ? [30, 60] : [10, 60];
+    const fallback = isTurntable ? 100 : base === 'mixer' ? 90 : base === 'player' ? 88 : base === 'controller' ? (small ? 36 : 44) : 28;
+    let shell = overall !== null ? overall - stick - feet : fallback;
+    // a thin unit keeps at least 60% of its published height as body
+    if (overall !== null) shell = Math.max(shell, overall * 0.6);
+    chassis.height = Math.round(clamp(shell, Math.max(range[0], SIZE_LIMITS.height[0]), Math.min(range[1], SIZE_LIMITS.height[1])));
+    if (overall !== null && base !== 'controller' && !isTurntable && overall < range[0]) chassis.height = Math.round(clamp(overall * 0.8, SIZE_LIMITS.height[0], range[1]));
+  }
+  /* ---------------- the real look: caps, lights, plates ---------------- */
+  const untraits = [];
+  {
+    const row = (...types) => comps.find((k) => types.includes(k.type));
+    const named = (types, re) => comps.find((k) => types.includes(k.type) && re.test(nm(k)));
+    const set = (spec, key, val) => { if (spec && val !== '' && val !== undefined && spec[1][key] === undefined) spec[1][key] = val; };
+    const jr = row('jog_wheel', 'motorized_platter');
+    const jog = dk.find((x) => x[0] === 'jog');
+    if (jog && jr) {
+      const cols = lc((jr.appearance?.colors ?? []).join(' ')); const mats = lc((jr.appearance?.materials ?? []).join(' '));
+      if (/silver|alumin|chrome/.test(cols) || (/alumin|metal/.test(mats) && !/black/.test(cols))) set(jog, 'color', '#b9bac0'); else if (/white/.test(cols)) set(jog, 'color', '#e8e8ea');
+      if (!jog[1].motorized && jog[1].top === undefined) { if (/acrylic|clear top|translucent top/.test(mats)) jog[1].top = 'acrylic'; else if (/textured|rubber/.test(lc(jr.appearance?.surface)) && !/metal|alumin/.test(mats)) jog[1].top = 'textured'; }
+      const lit = lc(jr.appearance?.lighting);
+      if (jog[1].ring === 'led-ring' && /halo|under|glow/.test(lit) && !/ring/.test(lit)) jog[1].ring = 'halo';
+      if (jog[1].ring && jog[1].ring !== 'none') set(jog, 'ringColor', ledColour(jr));
+      if (jog[1].center === undefined && /logo|badge/.test(lc(jr.geometry?.profile))) jog[1].center = 'logo';
+      const h = v(jr.geometry?.height_above_panel_mm); if (h !== null && Math.abs(h - 18) >= 3) jog[1].height = Math.round(clamp(h, 2, 32));
+      if (/smooth (rim|edge|side)/.test(appText(jr)) && jog[1].side === undefined) jog[1].side = 'smooth';
+      if (/concentric|dual ring|two rings/.test(lit)) untraits.push('jog with two light rings');
+    }
+    const plat = dk.find((x) => x[0] === 'platter'); const pr = row('turntable_platter');
+    if (plat && pr) {
+      const t = appText(pr);
+      if (/silver|alumin|chrome|polished/.test(lc((pr.appearance?.colors ?? []).join(' ')))) set(plat, 'color', '#b9bac0');
+      if (/rubber mat/.test(t)) set(plat, 'mat', 'rubber'); else if (/cork/.test(t)) set(plat, 'mat', 'cork');
+      const sl = hexOf(lc(pr.appearance?.lighting), LED_HEX); if (sl && sl !== '#ff2a2a') untraits.push('strobe light colour (blue or white strobe)');
+    }
+    const arm = dk.find((x) => x[0] === 'tonearm'); const ar = row('tonearm');
+    if (arm && ar) { const cc = capColour(ar); if (cc && cc !== '#b9bac0') set(arm, 'color', cc); if (/black/.test(lc((ar.appearance?.colors ?? [])[0]))) set(arm, 'color', '#232326'); }
+    const pads = dk.find((x) => x[0] === 'pads'); const pdr = row('performance_pad');
+    if (pads && pdr) {
+      const mats = lc((pdr.appearance?.materials ?? []).join(' '));
+      if (/translucent|clear|silicone/.test(mats)) set(pads, 'material', 'translucent'); else if (/hard|abs|plastic/.test(mats) && !/rubber/.test(mats)) set(pads, 'material', 'hard');
+      if (pads[1].led === 'single') set(pads, 'padColor', ledColour(pdr));
+    }
+    const tr = dk.find((x) => x[0] === 'transport'); const trr = row('transport_button');
+    if (tr && trr) {
+      const lit = lc(trr.appearance?.lighting);
+      const play = /play[^,;.]{0,24}(green|white|blue|red|orange|amber)/.exec(lit) ?? /(green|white|blue|red|orange|amber)[^,;.]{0,16}play/.exec(lit);
+      const cue = /cue[^,;.]{0,24}(green|white|blue|red|orange|amber)/.exec(lit) ?? /(green|white|blue|red|orange|amber)[^,;.]{0,16}cue/.exec(lit);
+      if (play) { const h = hexOf(play[1], LED_HEX); if (h && h !== '#2bff6a') tr[1].playColor = h; }
+      if (cue) { const h = hexOf(cue[1], LED_HEX); if (h && h !== '#ff8a1f') tr[1].cueColor = h; }
+      if (/arcade/.test(appText(trr))) tr[1].style = 'arcade';
+    }
+    const tp = dk.find((x) => x[0] === 'tempo'); if (tp) set(tp, 'capColor', capColour(row('pitch_fader')));
+    const eqr = named(['knob'], /\beq\b|hi\b|low|trim|gain|filter|level/) ?? row('knob');
+    const cap = knobCapOf(eqr); const kcol = capColour(eqr);
+    const fr = row('channel_fader');
+    if (strips) {
+      if (cap && strips[1].knobCap === undefined) strips[1].knobCap = cap;
+      if (kcol) strips[1].knobColor = kcol;
+      const ft = appText(fr);
+      if (/\bfat\b|wide cap|chunky/.test(ft)) strips[1].faderCap = 'fat'; else if (/slim|narrow|thin cap/.test(ft)) strips[1].faderCap = 'slim';
+      const fc = capColour(fr); if (fc) strips[1].faderCapColor = fc;
+    }
+    for (const spec of g) {
+      if (['master', 'mic', 'fx-unit'].includes(spec[0])) { if (cap && spec[1].knobCap === undefined) spec[1].knobCap = cap; if (kcol && spec[0] !== 'fx-unit') spec[1].knobColor = kcol; }
+      if (spec[0] === 'fx-unit') { const fxr = row('fx_unit'); const lc2 = ledColour(fxr); if (lc2) spec[1].ledColor = lc2; }
+      if (spec[0] === 'crossfader') { const xr = row('crossfader'); const xt = appText(xr); if (/\bfat\b|wide cap|chunky/.test(xt)) spec[1].cap = 'fat'; else if (/slim|narrow/.test(xt)) spec[1].cap = 'slim'; const xc = capColour(xr); if (xc) spec[1].capColor = xc; }
+      if (spec[0] === 'browse') { const br = row('browse_encoder'); const bt = appText(br); if (/alumin|metal|chrome/.test(bt) && !/metal-look/.test(bt)) spec[1].cap = 'aluminum'; else if (/rubber|soft/.test(bt)) spec[1].cap = 'soft-touch'; }
+      if (spec[0] === 'knob-bank' && spec[1].cap === undefined && cap) spec[1].cap = cap;
+    }
+    // the unit's accent: the light colour its controls name most often (multi-colour lights do not count)
+    const votes = new Map();
+    for (const k of comps) { const h = ledColour(k); if (h && h !== '#f2f2f4') votes.set(h, (votes.get(h) ?? 0) + (k.type === 'jog_wheel' || k.type === 'performance_pad' ? 2 : 1)); }
+    const top = [...votes].sort((a, b) => b[1] - a[1])[0];
+    if (!top) {
+      // no single control names one colour: look for "red LEDs", "blue backlight", "amber illumination" anywhere in the research text
+      const pool = lc([c.layout_summary, ...(c.signature_features ?? []), c.body?.notable_shape, ...comps.flatMap((k) => [k.appearance?.lighting, ...(k.appearance?.colors ?? [])])].join(' | '));
+      const COL = '(red|orange|amber|yellow|green|cyan|blue|purple|violet|pink)';
+      const LIT = '(leds?|backlight\\w*|backlit|illuminat\\w*|light\\w*|glow\\w*|ring|halo|accent\\w*|lit)';
+      for (const re of [new RegExp(`${COL}[ -]${LIT}`, 'g'), new RegExp(`${LIT}[^,.;|]{0,14}\\b${COL}\\b`, 'g')]) {
+        for (const m of pool.matchAll(re)) { const word = /^(red|orange|amber|yellow|green|cyan|blue|purple|violet|pink)$/.test(m[1]) ? m[1] : m[2]; const h = hexOf(word, LED_HEX); if (h) votes.set(h, (votes.get(h) ?? 0) + 1); }
+      }
+    }
+    const top2 = top ?? [...votes].sort((a, b) => b[1] - a[1])[0];
+    if (top2) look.accent = top2[0];
+    else if (comps.some((k) => /white/.test(lc(k.appearance?.lighting)) && !/rgb|multi/.test(lc(k.appearance?.lighting)))) look.accent = '#f2f2f4';
+    // caps and buttons that are not black on most rows
+    const capVotes = new Map(); let capRows = 0;
+    for (const k of comps) if (k.type === 'knob') { capRows += 1; const h = capColour(k); if (h) capVotes.set(h, (capVotes.get(h) ?? 0) + 1); }
+    const capTop = [...capVotes].sort((a, b) => b[1] - a[1])[0];
+    if (capTop && capTop[1] * 2 > capRows) look.capColor = capTop[0];
+    else if (look.legendColor) look.capColor = '#2a2a2e';
+    const btnVotes = new Map(); let btnRows = 0;
+    for (const k of comps) if (k.type === 'button' || k.type === 'transport_button') { btnRows += 1; const h = capColour(k); if (h) btnVotes.set(h, (btnVotes.get(h) ?? 0) + 1); }
+    const btnTop = [...btnVotes].sort((a, b) => b[1] - a[1])[0];
+    if (btnTop && btnTop[1] * 2 > btnRows) look.buttonColor = btnTop[0];
+    if (pdr && /white|light gr[ae]y|translucent white|milky/.test(lc((pdr.appearance?.colors ?? [])[0]))) look.padColor = '#d9d9dd';
+    // traits the catalog has no param for (collected for the coverage report)
+    const allApp = comps.map((k) => `${k.type}: ${appText(k)} ${lc(k.appearance?.lighting)} ${lc(k.appearance?.legend)}`).join(' | ');
+    const bodyText = lc(`${c.body?.materials} ${(c.body?.finish_colors ?? []).join(' ')} ${c.body?.notable_shape} ${c.body?.feet}`);
+    const T = (re, src, label) => { if (re.test(src)) untraits.push(label); };
+    T(/concentric|dual[- ]concentric|stacked knob/, allApp, 'concentric (dual) knobs');
+    T(/motori[sz]ed fader/, allApp, 'motorized faders');
+    T(/oled (strip|scribble)|scribble strip|per-channel (oled|display)/, allApp, 'small per-channel text displays');
+    T(/led ring around (each|every|the) (knob|encoder)|ring of leds|led collar/, allApp, 'LED collars around knobs with their own colour');
+    T(/two-tone|two tone|contrasting (ring|band|stripe)|colou?red (ring|band|stripe|collar)|colour-coded caps|color-coded caps/, allApp, 'two-tone or colour-coded cap sets (a different colour per knob row)');
+    T(/chrome (ring|bezel|trim)|metal (ring|bezel) around/, allApp, 'chrome trim rings around buttons and jogs');
+    T(/backlit legend|illuminated legend|lit legend/, allApp, 'backlit legends');
+    T(/silk[- ]?screen|printed (graphic|zone|panel)|colou?red (zone|section|panel)|two-tone (panel|top|face)/, allApp + bodyText, 'printed zones or two-tone faceplate sections');
+    T(/dust cover|hinged lid|lid\b/, bodyText, 'dust covers and lids');
+    T(/handle|grip rail|carry/, bodyText, 'carry handles and grip rails');
+    T(/rack ear|rack-mount|19[- ]inch rack|rackmount/, bodyText, 'rack ears');
+    T(/wedge|sloped|angled (top|panel|face)|raked/, bodyText, 'wedge or stepped body profile beyond one tilt angle');
+    T(/speaker/, bodyText + allApp, 'built-in speakers');
+    T(/isolation feet|insulator|sprung feet|large feet|height-adjustable feet/, bodyText + allApp, 'large isolation feet');
+    T(/gloss (strip|band|panel)|piano black (strip|band|panel)|glossy (strip|section|top)/, bodyText + allApp, 'gloss strips on a matte top');
+    T(/leather|fabric|rubberi[sz]ed (coating|body)|soft-touch (coating|body)/, bodyText, 'leather, fabric or rubberized body coatings');
+    T(/transparent|see-through|clear (case|body|shell)/, bodyText, 'transparent bodies');
+    T(/front panel|front edge|front-mounted|side-mounted|on the front/, lc(comps.map((k) => k.location).join(' | ')), 'controls on the front or side walls');
+    T(/curved|arc|horseshoe/, lc(comps.filter((k) => k.type === 'touch_strip' || k.type === 'vu_meter').map((k) => `${k.geometry?.shape} ${k.geometry?.profile}`).join(' ')), 'curved touch strips and arc meters');
+    T(/hex|triang|octagon|irregular/, lc(comps.filter((k) => /button|pad/.test(k.type)).map((k) => k.geometry?.shape).join(' ')), 'pads and buttons that are not square, round or pill shaped');
+    T(/screen|display|lcd|oled/, lc(comps.filter((k) => k.type === 'knob' || k.type === 'rotary_encoder').map((k) => `${k.geometry?.profile} ${(k.appearance?.materials ?? []).join(' ')}`).join(' ')), 'knobs with a display in the cap');
+  }
   const phones = Boolean(used.master.any || used.master.phones || wantMaster);
   const sy = systemOf(c, base, { turntable: isTurntable, text: all, motorized, strips: nch, booth: wantMaster && !g.find((x) => x[0] === 'master')?.[1].booth === false ? false : wantMaster, phones, mic: g.some((x) => x[0] === 'mic') });
   { const master = g.find((x) => x[0] === 'master'); sy.boothOut = Boolean(master && master[1].booth !== false && sy.audio !== 'none'); }
   if (base === 'controller' && c.category === 'all-in-one' && sy.mode === 'controller') { sy.mode = 'standalone'; sy.mediaSlots = Math.max(1, sy.mediaSlots); if (sy.audio === 'none') sy.audio = '4-out'; if (sy.power === 'usb-bus') sy.power = 'dc-adapter'; }
+
+  /* ---------------- where things sit: position hints from the research (rough, normalised 0..1) ---------------- */
+  const P = (k) => { const q = k?.position_norm; return q && typeof q.x === 'number' && typeof q.y === 'number' ? [Math.round(clamp(q.x, 0, 1) * 1000) / 1000, Math.round(clamp(q.y, 0, 1) * 1000) / 1000] : null; };
+  const hRow = (...types) => comps.find((k) => types.includes(k.type) && P(k));
+  const hName = (types, re) => comps.find((k) => types.includes(k.type) && re.test(nm(k)) && P(k));
+  const multi = pd >= 2;
+  // a per-deck row gives one position: keep the left deck's
+  const leftDeck = (h) => (h && multi && h[0] > 0.5 ? [Math.round((1 - h[0]) * 1000) / 1000, h[1]] : h);
+  const deckRows = {
+    jog: hRow('jog_wheel', 'motorized_platter', 'turntable_platter'), platter: hRow('turntable_platter', 'motorized_platter'), tonearm: hRow('tonearm'),
+    tempo: hRow('pitch_fader'), transport: hRow('transport_button'), pads: hRow('performance_pad'),
+    loop: hName(['button', 'rotary_encoder'], /loop/), stems: hName(['button', 'knob'], /stem|track separation|part (iso|select)/),
+    hotcues: hName(['button'], /hot ?cue/), search: hRow('touch_strip') ?? hName(['button'], /search|skip/),
+    'deck-display': comps.find((k) => k.type === 'screen' && P(k) && (k.per_deck || base === 'player' || cnt(k) >= 2)) ?? (base === 'player' ? hRow('screen') : undefined),
+    'deck-select': hName(['button', 'switch'], /deck (select|switch|[1-4a-d]\b)|layer/),
+  };
+  const globalRows = {
+    crossfader: hRow('crossfader'), master: hName(['knob'], /master/) ?? hRow('headphone_section'), mic: hRow('mic_section') ?? hName(['knob'], /\bmic\b/),
+    'fx-unit': hRow('fx_unit') ?? hName(['knob', 'button', 'rotary_encoder'], /fx|effect/), browse: hRow('browse_encoder'),
+    'main-display': comps.find((k) => k.type === 'screen' && P(k) && !k.per_deck) ?? hRow('screen'), 'master-meter': hRow('vu_meter'),
+  };
+  const dh = dk.map((sp) => leftDeck(P(deckRows[sp[0]])) ?? 0);
+  let fxSeen = 0;
+  const gh = g.map((sp) => {
+    const own = rowOf.get(sp);
+    if (own) return P(own) ?? 0;
+    if (sp[0] === 'fx-unit') {
+      const h = sp[1].variant === 'paddles' ? P(hRow('paddle_lever')) ?? P(globalRows['fx-unit']) : P(globalRows['fx-unit']);
+      fxSeen += 1;
+      // two units sit on either side
+      return h ? (fxSeen === 2 ? [Math.round((1 - h[0]) * 1000) / 1000, h[1]] : h) : 0;
+    }
+    return P(globalRows[sp[0]]) ?? 0;
+  });
+  const sh = strips ? P(hRow('channel_fader')) : null;
+  // decks: mirrored (pitch fader on the outside of both) or the same way round (pitch fader on the right of both)
+  let mr = 1;
+  {
+    const jh = leftDeck(P(deckRows.jog)); const th = leftDeck(P(deckRows.tempo));
+    const sum = lc(c.layout_summary);
+    if (/(tempo|pitch) (slider|fader)[^.]{0,50}(on (its|the|their) right|right (edge|side|of))|same (orientation|way round)|not mirrored|non-mirrored|identical decks/.test(sum)) mr = 0;
+    else if (/mirror(ed)?[- ](image|layout|decks?|style)|decks? (are )?mirrored|symmetric/.test(sum)) mr = 1;
+    else if (jh && th) mr = th[0] > jh[0] + 0.02 ? 0 : 1;
+  }
 
   const sizeConf = c.body?.width_mm?.c;
   const sizeKnown = tw !== null && td !== null && (sizeConf === 'pub' || sizeConf === '3p');
@@ -682,7 +890,7 @@ function convert(c) {
   const blurb = `${kind}${partsWord.length ? `, ${partsWord.join(', ')}` : ''}${c.year_released ? `, ${c.year_released}` : ''}`;
 
   const fidelity = mappedRows >= 8 && flags.filter((f) => /shown as/.test(f)).length === 0 ? 1 : 0;
-  stats.models[c.id] = { rows: comps.length, mapped: mappedRows, flags, msrp: v(c.msrp_usd), size: sizeConf ?? null };
+  stats.models[c.id] = { rows: comps.length, mapped: mappedRows, flags, msrp: v(c.msrp_usd), size: tw !== null && td !== null ? sizeConf ?? 'est' : null, untraits: [...new Set(untraits)] };
 
   const rec = {
     i: c.id, b: c.brand, m: c.model,
@@ -691,7 +899,12 @@ function convert(c) {
     d: base === 'mixer' || base === 'addon' ? 0 : isTurntable || base === 'player' ? Math.max(pd, 1) : Math.max(decksDeclared, pd), n: realCh,
     w: tw ? Math.round(tw) : 0, dp: td ? Math.round(td) : 0, h: chassis.height ?? 0,
     k: sizeKnown ? 1 : 0, f: fidelity, p: 0, t: blurb, kw,
-    x: { pd, dk, g, ...(strips ? { st: strips } : {}), ch: chassis, ...(Object.keys(look).length ? { lk: look } : {}), sy, tw: tw ? Math.round(tw) : 0, td: td ? Math.round(td) : 0 },
+    x: {
+      pd, dk, g, ...(strips ? { st: strips } : {}), ch: chassis, ...(Object.keys(look).length ? { lk: look } : {}), sy, tw: tw && td ? Math.round(tw) : 0, td: tw && td ? Math.round(td) : 0,
+      ...(dh.some(Boolean) ? { dh } : {}), ...(gh.some(Boolean) ? { gh } : {}), ...(sh ? { sh } : {}), ...(pd >= 2 ? { mr } : {}),
+      // where the size comes from: pub (maker), 3p (a shop or review), mem or est (the researcher's estimate), sib (closest sibling in the library)
+      ...(tw && td ? { sz: sizeConf === 'pub' || sizeConf === '3p' ? sizeConf : 'est' } : {}),
+    },
   };
   return rec;
 }
@@ -699,6 +912,47 @@ function convert(c) {
 const out = models.map(convert);
 const ids = new Set(out.map((r) => r.i));
 if (ids.size !== out.length) throw new Error('duplicate ids in the library');
+
+/* ---------- units with no size at all: the closest sibling's (same brand and family, else same kind, decks and channels) ---------- */
+{
+  const family = (m) => lc(m).replace(/[^a-z]+/g, ' ').trim().split(' ')[0] ?? '';
+  const sized = out.filter((r) => r.x.tw > 0 && r.x.td > 0 && r.x.sz !== 'sib');
+  for (const r of out) {
+    if (r.x.tw > 0 && r.x.td > 0) continue;
+    const score = (o) => (o.c === r.c ? 0 : 50) + (o.b === r.b ? 0 : 6) + (o.b === r.b && family(o.m) === family(r.m) ? 0 : 4) + Math.abs(o.d - r.d) * 5 + Math.abs(o.n - r.n) * 3 + Math.abs(o.x.pd - r.x.pd) * 8
+      + Math.abs((o.x.dk.length * o.x.pd + o.x.g.length + (o.x.st?.[0] ?? 0)) - (r.x.dk.length * r.x.pd + r.x.g.length + (r.x.st?.[0] ?? 0))) * 0.6 + Math.abs((o.y ?? 2015) - (r.y ?? 2015)) * 0.1;
+    const best = sized.filter((o) => o.s === r.s).sort((a, b) => score(a) - score(b) || (a.i < b.i ? -1 : 1))[0];
+    if (best) { r.x.tw = best.x.tw; r.x.td = best.x.td; r.x.sz = 'sib'; r.x.sb = best.i; r.w = best.x.tw; r.dp = best.x.td; }
+  }
+}
+
+/* ---------- hand-laid flagship files replace the converter's result (checked again by finalize with the real engine) ---------- */
+{
+  const dirs = ['controllers', 'other'].map((d) => resolve(HERE, 'flagships', d));
+  let merged = 0;
+  for (const dir of dirs) {
+    let files = [];
+    try { files = readdirSync(dir).filter((f) => f.endsWith('.json')).sort(); } catch { /* no folder yet */ }
+    for (const f of files) {
+      const id = f.replace(/\.json$/, '');
+      const r = out.find((o) => o.i === id);
+      if (!r) { console.error(`flagship ${f}: no library unit with this id, skipped`); continue; }
+      let file = null;
+      try { file = JSON.parse(readFileSync(resolve(dir, f), 'utf8')); } catch (e) { console.error(`flagship ${f}: does not parse (${e.message}), the converter's result stays`); continue; }
+      if (!file || !Array.isArray(file.parts) || !file.body || !(file.body.width > 0) || !(file.body.depth > 0)) { console.error(`flagship ${f}: no body or parts, the converter's result stays`); continue; }
+      // kept beside the converter's own result: finalize takes the file only when it builds cleanly
+      r.x.fl = { base: file.base, body: file.body, look: file.look, system: file.system, parts: file.parts.map((q) => [q.type, q.params ?? {}, Math.round(q.x * 10) / 10, Math.round(q.y * 10) / 10, q.rot ?? 0, q.deck ?? q.channel ?? 0, q.mirrored ? 1 : 0]) };
+      merged += 1;
+    }
+  }
+  if (merged) console.log(`flagship files read: ${merged}`);
+}
+// position hints are only needed while fitting: they travel in their own file, not in the app's chunk
+{
+  const hints = {};
+  for (const r of out) { if (r.x.dh || r.x.gh || r.x.sh) hints[r.i] = { ...(r.x.dh ? { dh: r.x.dh } : {}), ...(r.x.gh ? { gh: r.x.gh } : {}), ...(r.x.sh ? { sh: r.x.sh } : {}) }; delete r.x.dh; delete r.x.gh; delete r.x.sh; }
+  writeFileSync(resolve(HERE, 'hints.json'), JSON.stringify(hints));
+}
 writeFileSync(OUT, JSON.stringify(out));
 writeFileSync(STATS, JSON.stringify(stats, null, 1));
 const bytes = Buffer.byteLength(JSON.stringify(out));

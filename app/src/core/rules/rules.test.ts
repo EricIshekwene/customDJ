@@ -82,7 +82,7 @@ describe('rule registry', () => {
     const ids = RULES.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const r of RULES) expect(r.bases.length).toBeGreaterThan(0);
-    expect(RULES).toHaveLength(60); // keep in step with the count in knowledge/05-validity-rules.md
+    expect(RULES).toHaveLength(62); // keep in step with the count in knowledge/05-validity-rules.md
   });
 });
 
@@ -144,11 +144,22 @@ describe('controller completeness', () => {
     expect(v.errors).toBe(0);
   });
 
-  it('missing tempo, jog and pads are suggestions on a controller (button-only units are real gear), never errors', () => {
+  it('a deck with no jog and no pitch control at all is an issue with a fix, never an error', () => {
     const v = check(make('controller', [mod('transport', { deck: 1 })]));
+    const nudge = one(v, 'deck.nudge');
+    expect(nudge.severity).toBe('warning');
+    expect(nudge.title).toBe('Deck 1 has no jog and no pitch control');
+    expect(nudge.fix).toMatchObject({ kind: 'addModule', type: 'jog', deck: 1 });
+    expect(v.issues.filter((i) => i.ruleId === 'deck.tempo')).toEqual([]);
+    expect(errorsOf(v)).toEqual([]);
+    expect(v.status.startsWith('Complete')).toBe(false);
+  });
+
+  it('missing tempo, jog and pads are suggestions on a button-only controller that has sync (real gear), never errors', () => {
+    const v = check(make('controller', [mod('transport', { deck: 1, params: { sync: true } })]));
     expect(one(v, 'deck.tempo').severity).toBe('info');
     expect(one(v, 'deck.nudge').severity).toBe('info');
-    expect(v.warnings).toBe(0);
+    expect(v.issues.filter((i) => i.severity === 'warning').map((i) => i.ruleId)).toEqual(['build.sparse']);
     expect(one(v, 'deck.hotcues').severity).toBe('info');
     expect(one(v, 'browse.laptop').severity).toBe('info');
     expect(errorsOf(v)).toEqual([]);

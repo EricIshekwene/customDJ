@@ -213,6 +213,22 @@ const unknownModule: Rule = rule('build.unknown-module', ALL_BASES, (r) => r.unk
   fix: { kind: 'removeModule', moduleId: m.id, label: 'Remove it' },
 })));
 
+/**
+ * Spacing. 'compact' is the pitch real gear ships at and needs no note. 'tight' is real too (pocket units), but the
+ * controls sit a finger apart and their labels are on the caps or gone: one suggestion for the whole build, never an issue.
+ */
+const tightSpacing: Rule = rule('ergo.tight-spacing', ALL_BASES, (r) => {
+  const tight = r.modules.filter((m) => m.params.spacing === 'tight' && m.primitives.filter((p) => p.prim.kind !== 'label').length > 1);
+  if (tight.length === 0) return [];
+  const all = r.modules.every((m) => m.params.spacing === 'tight');
+  return [issue('ergo.tight-spacing', {
+    severity: 'info', category: 'ergonomics', moduleIds: tight.map((m) => m.placed.id),
+    title: all ? 'The controls are packed tight' : tight.length === 1 ? `${where(tight[0])} is packed tight` : `${tight.length} parts are packed tight`,
+    detail: 'Tight spacing is what pocket-size gear uses: the controls sit about a finger apart, and labels are printed on the caps or left off. It works, but big hands and dark booths will want compact or standard spacing.',
+  })];
+});
+
 export const ergonomicsRules: Rule[] = [
+  tightSpacing,
   smallPads, smallScratchJog, smallMotorPlatter, carbonCrossfader, duplicateUnique, unknownModule, stems, shortTempo, playTop,
 ];

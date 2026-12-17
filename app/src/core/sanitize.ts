@@ -195,8 +195,9 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
     }
     const x = clampTo(m.x, [-FAR, chassis.width + FAR]); const y = clampTo(m.y, [-FAR, chassis.depth + FAR]);
     if (x !== m.x || y !== m.y) { m.x = x; m.y = y; movedBack += 1; }
-    // every part sits on the 2 mm grid, as it does when it is placed in the app
-    const gx = snap(m.x); const gy = snap(m.y);
+    // positions keep half-millimetre precision: hand-laid real-gear layouts sit finer than the 2 mm drag grid,
+    // and snapping them made neighbours overlap. Dragging in the app still snaps to the grid.
+    const gx = Math.round(m.x * 2) / 2; const gy = Math.round(m.y * 2) / 2;
     if (gx !== m.x || gy !== m.y) { m.x = gx; m.y = gy; snapped += 1; }
     modules.push(m);
   }
@@ -208,7 +209,7 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
   if (paramsFixed) changes.push(s(paramsFixed, '1 setting was outside its allowed range and was corrected', '# settings were outside their allowed range and were corrected'));
   if (rotReset) changes.push(s(rotReset, '1 part had a rotation that is not a quarter turn and was set straight', '# parts had a rotation that is not a quarter turn and were set straight'));
   if (assignRead) changes.push(s(assignRead, '1 part had a deck or channel that was not a number and it was corrected', '# parts had a deck or channel that was not a number and they were corrected'));
-  if (snapped) changes.push(s(snapped, '1 part was moved onto the 2 mm grid', '# parts were moved onto the 2 mm grid'));
+  if (snapped) changes.push(s(snapped, '1 part position was rounded to half a millimetre', '# part positions were rounded to half a millimetre'));
   if (movedBack) changes.push(s(movedBack, '1 part was far outside the faceplate and was moved back', '# parts were far outside the faceplate and were moved back'));
 
   const MAX_ENGRAVINGS = 24;

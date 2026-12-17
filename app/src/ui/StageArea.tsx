@@ -7,6 +7,7 @@ import type { Build } from '../core/types';
 import { usePlay } from '../play/store';
 import { PartDragLayer, StageDropState } from './dragPart';
 import Toolbar from './Toolbar';
+import { capital, useTapWord } from './pointerWords';
 import { BAR_QUERY, useMedia, useUi } from './uiState';
 
 const loadStage = () => import('../three/Stage');
@@ -129,6 +130,14 @@ function useEdited(build: Build): boolean {
   return origin != null && origin !== print;
 }
 
+/** The real unit a build follows, in words only (no logos): never presented as the unit itself. */
+function basedOn(o: NonNullable<Build['inspiredBy']>): string {
+  const brand = (o.brand ?? '').trim(), model = (o.model ?? '').trim();
+  // some models already carry the brand ("Pioneer DJ DDJ-400"): say it once
+  const unit = model.toLowerCase().startsWith(brand.toLowerCase()) ? model : `${brand} ${model}`.trim();
+  return `Based on the ${unit}${o.approximate ? ' · our own approximation' : ''}`;
+}
+
 /** Title block: wordmark, the build name (with "(edited)" once it has changed), and the real unit it follows, if any. */
 function StageTitle() {
   const build = useBuilder((s) => s.build);
@@ -141,9 +150,7 @@ function StageTitle() {
         <BuildName />
         {edited && <span className="build-edited">(edited)</span>}
       </div>
-      {origin && (
-        <p className="stage-origin">In the style of {origin.brand} {origin.model}{origin.approximate ? ' · approximate' : ''}</p>
-      )}
+      {origin && <p className="stage-origin" title={basedOn(origin)}>{basedOn(origin)}</p>}
     </div>
   );
 }
@@ -155,6 +162,7 @@ export default function StageArea() {
   const [attempt, setAttempt] = useState(0);
   const bar = useMedia(BAR_QUERY);
   const collapsed = useUi((s) => s.stageCollapsed);
+  const tap = useTapWord();
   // any press on the model wakes it: the first one hides the hint, and on a phone a slim strip grows back
   const touch = touched && !collapsed ? undefined : () => { setTouched(true); if (collapsed) useUi.getState().expandStage(); };
   // a failed lazy import stays failed, so a reload needs a fresh one
@@ -164,7 +172,7 @@ export default function StageArea() {
     <div className="stage" data-club={club} data-collapsed={collapsed} onPointerDownCapture={touch} onWheelCapture={touch}>
       <div
         className="stage-canvas" role="application" tabIndex={0}
-        aria-label="3D model of your build. Drag to turn it, scroll or pinch to zoom, click a part to select it. With a part selected: arrow keys move it 2 mm at a time (10 mm with Shift), R rotates it, Delete removes it, Escape lets go."
+        aria-label={`3D model of your build. Drag to turn it, scroll or pinch to zoom, ${tap} a part to select it. With a part selected: arrow keys move it 2 mm at a time (10 mm with Shift), R rotates it, Delete removes it, Escape lets go.`}
       >
         <StageBoundary onReload={reload}>
           <Suspense fallback={<Placeholder />}>
@@ -172,19 +180,22 @@ export default function StageArea() {
           </Suspense>
         </StageBoundary>
       </div>
-      <StageTitle />
-      <AnimatePresence>
-        {playing && (
-          <motion.div
-            key="play" className="play-pill" role="status"
-            initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-          >
-            <span className="play-pill-title"><span className="play-dot" />Play mode: click the controls. Sound on.</span>
-            <span className="play-pill-hint">Play, cue, pads, faders, crossfader, jog</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <p className="stage-hint" data-hidden={touched || playing}>Drag to orbit · Scroll to zoom · Click a part, then drag to move it</p>
+      {/* the title block and the play-mode note share one wrapping row, so the note can never sit on the name */}
+      <div className="stage-top">
+        <StageTitle />
+        <AnimatePresence>
+          {playing && (
+            <motion.div
+              key="play" className="play-pill" role="status"
+              initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
+            >
+              <span className="play-pill-title"><span className="play-dot" />Play mode: {tap} the controls. Sound on.</span>
+              <span className="play-pill-hint">Play, cue, pads, faders, crossfader, jog</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+      <p className="stage-hint" data-hidden={touched || playing}>Drag to orbit · {tap === 'tap' ? 'Pinch' : 'Scroll'} to zoom · {capital(tap)} a part, then drag to move it</p>
       {!bar && <Toolbar />}
       <StageDropState />
       <PartDragLayer />

@@ -19,6 +19,8 @@ import { brushedTex, glyphTex, grainTex, jogCenterTex, jogEngraveTex, jogTopTex,
 const ONE = new THREE.Vector3(1, 1, 1);
 const WHITE = new THREE.Color('#ffffff');
 const NS = { ns: 1 };
+/** not a shadow caster, and counted as new in the round 6 render budget (dev stats) */
+const R6 = { ns: 1, r6: 1 };
 const backOut = (t: number): number => { const c = 2.2; const u = t - 1; return 1 + (c + 1) * u * u * u + c * u * u; };
 
 /** animated mount: eases local position / rotation, scales in on mount, and smooths size changes */
@@ -57,7 +59,7 @@ function Halo({ w, d, color, k = 1, y = 0.3, pk, on, off }: { w: number; d: numb
 }
 
 const white = (): THREE.Material => std('white', { color: '#f4f4f6', roughness: 0.5 });
-const darkPlastic = (): THREE.Material => cached('mat:darkplastic', () => dimEnv(new THREE.MeshStandardMaterial({ color: '#0b0b0d', roughness: 0.55 }), 0.4));
+const darkPlastic = (): THREE.Material => cached('mat:darkplastic', () => dimEnv(new THREE.MeshStandardMaterial({ color: '#151517', roughness: 0.58, bumpMap: grainTex(10, 4), bumpScale: 0.12 }), 0.45));
 const chrome = (): THREE.Material => std('chrome', { color: '#dfe2e8', metalness: 1, roughness: 0.16 });
 /** lathe-turned aluminium: fine concentric tool lines in roughness + bump (for lathe geometry) */
 const alu = (): THREE.Material => std('alu', { color: '#c9ccd2', metalness: 1, roughness: 0.52, roughnessMap: brushedTex(), bumpMap: brushedTex(), bumpScale: 0.25 });
@@ -75,16 +77,16 @@ const glyphMat = (icon: string | undefined, text: string | undefined, w: number,
 
 const TINT = new THREE.Color();
 /** a translucent cap takes the colour of its LED while lit: body colour follows the (ticker-driven) emissive level, so lit and unlit differ clearly on dark and on white caps */
-function useLitTint(mat: THREE.MeshStandardMaterial, base: string, color: string, gain: number, on = true): void {
+function useLitTint(mat: THREE.MeshStandardMaterial, base: string, color: string, gain: number, on = true, amount = 0.88): void {
   const st = useRef({ lit: new THREE.Color(), goal: new THREE.Color(), base: new THREE.Color(base) }).current;
-  st.lit.set(color).multiplyScalar(0.85);
+  st.lit.set(color).multiplyScalar(0.6);
   st.goal.set(base);
   useFrame((_, d) => {
     if (!on) return;
     if (colorFar(st.base, st.goal)) { st.base.lerp(st.goal, 1 - Math.exp(-Math.min(d, 0.05) * 9)); wake(); } else st.base.copy(st.goal);
     // 1 when the LED is fully on at the current glow setting (the ticker eases the emissive level), 0 when it is off
     const t = live.glow < 0.02 ? 0 : Math.min(1, mat.emissiveIntensity / (gain * Math.max(live.glow, 0.25) * 0.95));
-    mat.color.copy(st.base).lerp(TINT.copy(st.lit), t * 0.94);
+    mat.color.copy(st.base).lerp(TINT.copy(st.lit), t * amount);
   });
 }
 const darkGloss = (): THREE.Material => cached('mat:darkgloss', () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#0b0b0d', roughness: 0.2, clearcoat: 0.7, clearcoatRoughness: 0.1 }), 0.5));
@@ -96,13 +98,17 @@ function Button({ p, look, k }: { p: ButtonPrim; look: Look; k: string }) {
   const hasLed = p.led !== 'none';
   const lit = hasLed && !!p.lit;
   const rubbery = p.style === 'rubber' || p.style === 'tact';
-  const gain = p.style === 'arcade' ? 0.9 : p.style === 'hard' ? 0.6 : 0.5;
+  // lit caps read as coloured plastic lit from inside, not as a light source: modest emissive, the legend and the light pipe around the cap carry the glow
+  // real caps stay dark: the lit legend, the light pipe around the cap (and the ring of a big transport button) carry the colour
+  const gain = p.style === 'arcade' ? 1.1 : p.style === 'hard' ? 0.1 : 0.085;
   const capLed = useLed(color, lit, { key: k, base: look.buttonColor, gain, dim: p.style === 'arcade' ? 0.12 : 0.03, roughness: rubbery ? 0.74 : 0.2, coat: rubbery ? 0 : 1, bump: p.shape === 'round' ? undefined : grainTex(0.16), bumpScale: 0.2 });
   // the well around the cap is a light pipe: light bleeds out around the edge onto the plate when lit
   const wellLed = useLed(color, lit, { key: k, gain: 1.7, dim: 0.02 });
-  useLitTint(capLed, look.buttonColor, color, gain, hasLed && p.style !== 'arcade');
+  useLitTint(capLed, look.buttonColor, color, gain, hasLed && p.style !== 'arcade', 0.07);
   const sink = usePressSink(k);
   const lightCap = luminance(look.buttonColor) > 0.5;
+  // a lit legend takes the LED colour, lifted towards white so it reads on a dark cap
+  const litInk = `#${TINT.set(color).lerp(WHITE, 0.45).getHexString()}`;
   const H = p.style === 'rubber' ? 2.8 : p.style === 'hard' ? 3.4 : p.style === 'tact' ? 1.7 : 6;
   const R = Math.min(p.w, p.h) / 2;
   const plain = rubbery
@@ -115,10 +121,10 @@ function Button({ p, look, k }: { p: ButtonPrim; look: Look; k: string }) {
   if (p.style === 'arcade') {
     return (
       <>
-        <mesh geometry={lathe(`arcring:${R}`, [[R, 0], [R, 2.6], [R - 1.2, 3.6], [R * 0.8, 3.2], [R * 0.8, 0]], 40)} material={darkPlastic()} />
+        <mesh geometry={lathe(`arcring:${R}`, [[R, 0], [R, 2.6], [R - 1.2, 3.6], [R * 0.8, 3.2], [R * 0.8, 0]], 40)} material={hasLed ? capLed : darkPlastic()} />
         <group ref={sink}>
-          <mesh geometry={lathe(`arcplg:${R}`, [[R * 0.76, 0], [R * 0.76, 5], [R * 0.66, 5.8], [R * 0.4, 5.1], [0, 4.7]], 40)} material={capLed} />
-          {showGlyph && <mesh geometry={FLAT} material={glyphMat(p.icon, p.legend, p.w, p.h, '#ffffff', 0.5)} position-y={5.9} scale={[p.w * 0.6, 1, p.h * 0.6]} userData={NS} />}
+          <mesh geometry={lathe(`arcplg:${R}`, [[R * 0.76, 0], [R * 0.76, 5], [R * 0.66, 5.8], [R * 0.4, 5.1], [0, 4.7]], 40)} material={plain} />
+          {showGlyph && <mesh geometry={FLAT} material={lightCap ? glyphMat(p.icon, p.legend, p.w, p.h, '#1d1d21', 0) : glyphMat(p.icon, p.legend, p.w, p.h, lit ? litInk : '#d4d4da', lit ? 0.9 : 0.3)} position-y={5.9} scale={[p.w * 0.6, 1, p.h * 0.6]} userData={NS} />}
         </group>
         {hasLed && <Halo w={p.w * 2.4} d={p.h * 2.4} color={color} k={lit ? 0.9 : 0.12} pk={k} on={0.9} off={0.12} />}
       </>
@@ -131,7 +137,7 @@ function Button({ p, look, k }: { p: ButtonPrim; look: Look; k: string }) {
   const capGeo = p.shape === 'round'
     ? lathe(`btn3:${Rc}:${H}:${e}:${dish}`, [[Rc + 0.3, 0], [Rc + 0.3, 0.38], [Rc, 0.5], [Rc, H - e], [Rc - e * 0.13, H - e * 0.5], [Rc - e * 0.5, H - e * 0.13], [Rc - e, H], [Rc * 0.5, H - dish * 0.7], [0, H - dish]], 48)
     : rrBox(p.w - inset * 2, p.h - inset * 2, H, Math.max(0.3, cr - inset), e, 4, 8);
-  const wellGeo = p.shape === 'round' ? disc(R + 0.85, 48) : rrFlatGeo(p.w + 1.7, p.h + 1.7, cr + 0.85);
+  const wellGeo = p.shape === 'round' ? disc(R + (R > 12 ? Math.max(1.9, R * 0.15) : 0.95), 48) : rrFlatGeo(p.w + 1.7, p.h + 1.7, cr + 0.85);
   return (
     <group scale={[sx, 1, oval[2]]}>
       <mesh geometry={wellGeo} material={hasLed ? wellLed : darkPlastic()} position-y={0.09} userData={NS} />
@@ -139,7 +145,7 @@ function Button({ p, look, k }: { p: ButtonPrim; look: Look; k: string }) {
         {p.shape !== 'round' && <mesh geometry={rrBox(p.w - inset * 2 + 0.6, p.h - inset * 2 + 0.6, 0.42, Math.max(0.3, cr - inset) + 0.3, 0.1, 1, 8)} material={capMat} />}
         <mesh geometry={capGeo} material={capMat} />
         {showGlyph && (
-          <mesh geometry={FLAT} material={lightCap && !hasLed ? glyphMat(p.icon, p.legend, p.w, p.h, '#26262a', 0) : lightCap ? glyphMat(p.icon, p.legend, p.w, p.h, '#1d1d21', 0) : glyphMat(p.icon, p.legend, p.w, p.h, '#f4f4f6', lit ? 0.9 : 0.35)} position-y={H + 0.05} scale={[p.w, 1, p.h]} userData={NS} />
+          <mesh geometry={FLAT} material={lightCap && !hasLed ? glyphMat(p.icon, p.legend, p.w, p.h, '#26262a', 0) : lightCap ? glyphMat(p.icon, p.legend, p.w, p.h, '#1d1d21', 0) : glyphMat(p.icon, p.legend, p.w, p.h, lit ? litInk : '#e6e6ea', lit ? 1 : 0.3)} position-y={H + 0.05} scale={[p.w, 1, p.h]} userData={NS} />
         )}
       </group>
       {hasLed && <Halo w={p.w * 2.3} d={p.h * 2.3} color={color} k={lit ? 1.1 : 0.06} pk={k} on={1.1} off={0.06} />}
@@ -206,7 +212,7 @@ function Knob({ p, look, k: pk }: { p: KnobPrim; look: Look; k: string }) {
       mat = cached(`mat:aluknurl:${Math.round(R)}:${Math.round(H)}`, () => new THREE.MeshStandardMaterial({ color: '#c9ccd2', metalness: 1, roughness: 0.4, roughnessMap: brushedTex(), bumpMap: knurlTex(Math.round(R * 3.2), Math.max(2, Math.round(H / 2.2))), bumpScale: 0.5 }));
       sideLine = false; darkLine = true; break;
     }
-    case 'fat': { const n = Math.max(8, Math.round(R * 1.1)); geo = lathe(k, [[R, 0], [R, H * 0.62], [R * 0.82, H * 0.78], [R * 0.74, H], [0, H]], n * 8, { n, depth: 0.8, y0: 0.01, y1: H * 0.62 }); lineLen = R * 0.6; lineW = Math.max(1.2, R * 0.14); sideLine = false; break; }
+    case 'fat': { const n = 2 * Math.max(8, Math.round(R * 1.1)); geo = lathe(`${k}:v2`, [[R, 0], [R, H * 0.62], [R * 0.84, H * 0.8], [R * 0.74, H], [0, H]], n * 4, { n, depth: Math.min(0.5, R * 0.05), y0: 0.01, y1: H * 0.62, pow: 1.5 }); lineLen = R * 0.6; lineW = Math.max(1.2, R * 0.14); sideLine = false; break; }
     case 'slim': geo = lathe(k, [[R * 0.74, 0], [R * 0.66, H - 0.5], [R * 0.6, H], [0, H]], 32); lineLen = R * 0.6; lineW = Math.max(0.9, R * 0.12); break;
     case 'pointer': geo = lathe(k, [[R * 0.72, 0], [R * 0.66, H * 0.55], [R * 0.58, H * 0.62], [0, H * 0.62]], 32); sideLine = false; break;
     default: {
@@ -352,7 +358,7 @@ function Jog({ p, look, deck }: { p: JogPrim; look: Look; deck: number }) {
   const tt = jogTopTex(p.top, p.diameter, hasCenter);
   const topMat = useMemo(() => {
     let m: THREE.MeshStandardMaterial;
-    if (p.top === 'touch-metal') { m = new THREE.MeshStandardMaterial({ map: tt.map, bumpMap: tt.bump, bumpScale: 0.12, metalness: 1, roughness: 0.4 }); m.userData.envK = 0.6; }
+    if (p.top === 'touch-metal') { m = new THREE.MeshStandardMaterial({ map: tt.map, bumpMap: tt.bump, bumpScale: 0.12, metalness: 1, roughness: 0.42 }); m.userData.envK = 0.46; }
     else if (p.top === 'vinyl') m = new THREE.MeshPhysicalMaterial({ map: tt.map, bumpMap: tt.bump, bumpScale: 0.6, metalness: 0.2, roughness: 0.36, clearcoat: 0.35, clearcoatRoughness: 0.3, sheen: 0.4 });
     else if (p.top === 'acrylic') m = new THREE.MeshPhysicalMaterial({ map: tt.map, transparent: true, opacity: 0.46, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03 });
     else m = new THREE.MeshStandardMaterial({ map: tt.map, bumpMap: tt.bump, bumpScale: 1.6, roughness: 0.7 });
@@ -472,7 +478,8 @@ function bandGeo(w: number, d: number, r: number, t: number): THREE.BufferGeomet
   });
 }
 
-const METER_COLORS = ['#2bff6a', '#ffb020', '#ff3b30'].map((c) => new THREE.Color(c));
+const METER_COLORS = ['#25e860', '#f5a81c', '#f2362c'].map((c) => new THREE.Color(c));
+const meterLens = (): THREE.Material => cached('mat:meterlens', () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#08090b', transparent: true, opacity: 0.34, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05, depthWrite: false }), 0.55));
 
 function Meter({ p }: { p: MeterPrim }) {
   const vert = p.orientation === 'vertical';
@@ -485,12 +492,12 @@ function Meter({ p }: { p: MeterPrim }) {
     const pitch = (len - 2) / p.segments, cw = (wid - 1.6) / cols;
     for (let col = 0; col < cols; col++) for (let i = 0; i < p.segments; i++) {
       const along = -len / 2 + 1 + pitch * (i + 0.5), across = -wid / 2 + 0.8 + cw * (col + 0.5);
-      mat.makeScale(vert ? cw * 0.82 : pitch * 0.72, 0.5, vert ? pitch * 0.72 : cw * 0.82);
+      mat.makeScale(vert ? cw * 0.8 : pitch * 0.62, 0.5, vert ? pitch * 0.62 : cw * 0.8);
       mat.setPosition(vert ? across : along, 1.25, vert ? -along : across);
       m.setMatrixAt(col * p.segments + i, mat);
       const f = i / p.segments;
       c.copy(METER_COLORS[f > 0.86 ? 2 : f > 0.66 ? 1 : 0]);
-      if (f > 0.62 - col * 0.1) c.multiplyScalar(0.1);
+      if (f > 0.62 - col * 0.1) c.multiplyScalar(0.07);
       m.setColorAt(col * p.segments + i, c);
     }
     m.userData.ns = 1;
@@ -500,6 +507,8 @@ function Meter({ p }: { p: MeterPrim }) {
     <>
       <mesh geometry={rrBox(p.w, p.h, 1.2, 0.8, 0.25, 2)} material={darkPlastic()} />
       <primitive object={obj} />
+      {/* smoked lens over the segments: dark glass with a soft reflection */}
+      <mesh geometry={rrFlatGeo(p.w - 0.7, p.h - 0.7, 0.6)} material={meterLens()} position-y={1.56} userData={R6} renderOrder={2} />
       <Halo w={p.w * 3.4} d={p.h * 1.15} color="#2bff6a" k={0.3} />
     </>
   );
