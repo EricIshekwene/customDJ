@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useBuilder } from '../core/store';
-import { useUi } from './uiState';
+import { removeComponent, useUi } from './uiState';
 
 const TEXT_INPUTS = new Set(['text', 'search', 'number', 'email', 'url', 'tel', 'password', '']);
 
@@ -32,7 +32,7 @@ export function useShortcuts(): void {
       if (mod || e.altKey || !s.selectedModuleId) return;
       if (e.key === 'Delete' || e.key === 'Backspace') {
         e.preventDefault();
-        s.removeModule(s.selectedModuleId);
+        removeComponent(s.selectedModuleId);
       } else if (e.key.toLowerCase() === 'r') {
         s.rotateModule(s.selectedModuleId);
       }

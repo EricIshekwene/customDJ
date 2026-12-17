@@ -2,6 +2,7 @@
  * Shared 3D plumbing: caches, live (eased) scene values, geometry builders and surface materials.
  * 1 three unit = 1 mm.
  */
+import type { CameraControls } from '@react-three/drei';
 import { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import type { ChassisFinish, ChassisMaterial } from '../core/types';
@@ -25,29 +26,52 @@ export const live = {
   /** seconds (clock time) until which the shadow map keeps refreshing */
   shadowUntil: 0,
   now: 0,
+  /** play mode on (mirrors usePlay.enabled, refreshed every frame by the ticker) */
+  play: false,
 };
+/** keys of the controls currently held down in play mode */
+export const pressed = new Set<string>();
+/** shared camera / plate handles (also used by the dev harness) */
+export const stageHandles = { controls: null as CameraControls | null, plate: new THREE.Plane(), body: null as THREE.Group | null };
 export function touchShadows(seconds = 1.4): void {
   live.shadowUntil = Math.max(live.shadowUntil, live.now + seconds);
 }
 
-/* ---------------- generic cache with FIFO eviction ---------------- */
+/* ---------------- generic caches with LRU eviction ---------------- */
 
-const cache = new Map<string, unknown>();
-export function cached<T>(key: string, make: () => T): T {
-  let v = cache.get(key) as T | undefined;
-  if (v === undefined) {
-    v = make();
-    cache.set(key, v);
-    if (cache.size > 900) {
-      let n = 150;
-      for (const [k, old] of cache) {
-        if (n-- <= 0) break;
-        (old as { dispose?: () => void }).dispose?.();
-        cache.delete(k);
-      }
+type Pool = Map<string, unknown>;
+const cache: Pool = new Map();
+/** large canvases (1024 px platter tops, screens, socket strips) and the materials that hold them: kept few */
+const bigCache: Pool = new Map();
+function lookup<T>(pool: Pool, max: number, drop: number, key: string, make: () => T): T {
+  let v = pool.get(key) as T | undefined;
+  if (v !== undefined) {
+    // refresh recency so entries still on screen are the last to go
+    pool.delete(key);
+    pool.set(key, v);
+    return v;
+  }
+  v = make();
+  pool.set(key, v);
+  if (pool.size > max) {
+    let n = drop;
+    for (const [k, old] of pool) {
+      if (n-- <= 0) break;
+      if (k.startsWith('look:')) continue; // colour-eased by the ticker for the whole session
+      // an evicted entry that is still mounted keeps working: three re-uploads it on its next draw
+      (old as { dispose?: () => void }).dispose?.();
+      haloMats.delete(old as THREE.MeshBasicMaterial);
+      envMats.delete(old as THREE.MeshStandardMaterial);
+      pool.delete(k);
     }
   }
   return v;
+}
+export function cached<T>(key: string, make: () => T): T {
+  return lookup(cache, 900, 150, key, make);
+}
+export function cachedBig<T>(key: string, make: () => T): T {
+  return lookup(bigCache, 40, 8, key, make);
 }
 
 /* ---------------- canvas helpers ---------------- */
@@ -198,6 +222,17 @@ export function surfaceParams(material: ChassisMaterial, finish: ChassisFinish):
   return { roughness, metalness, clearcoat, clearcoatRoughness: 0.12, anisotropy };
 }
 
+/* ----- materials that reflect less of the studio than the scene default -----
+ * Material.envMapIntensity only applies to a material's own envMap, so the ticker hands these the scene
+ * environment explicitly and scales it (glass over displays, lit caps and platter tops would otherwise
+ * mirror the overhead softbox and wash out in the top view). */
+export const envMats = new Set<THREE.MeshStandardMaterial>();
+export function dimEnv<T extends THREE.MeshStandardMaterial>(mat: T, k: number): T {
+  mat.userData.envK = k;
+  envMats.add(mat);
+  return mat;
+}
+
 /* ----- look-bound shared materials: their colour follows look.capColor / buttonColor / padColor smoothly ----- */
 
 export const lookMats: Array<{ mat: THREE.MeshStandardMaterial; src: 'cap' | 'button' | 'pad' }> = [];
@@ -211,27 +246,30 @@ export function lookMat(src: 'cap' | 'button' | 'pad', variant: string, p: THREE
 
 /* ----- LED materials: one per lit thing, emissive colour + intensity eased by the ticker ----- */
 
-export interface Led { mat: THREE.MeshStandardMaterial; target: THREE.Color; level: number; gain: number }
+export interface Led { mat: THREE.MeshStandardMaterial; target: THREE.Color; level: number; gain: number; dim: number; key?: string }
 export const leds = new Set<Led>();
-export function useLed(color: string, lit: boolean, opts: { base?: string; gain?: number; dim?: number; roughness?: number } = {}): THREE.MeshStandardMaterial {
+export function useLed(color: string, lit: boolean, opts: { base?: string; gain?: number; dim?: number; roughness?: number; key?: string } = {}): THREE.MeshStandardMaterial {
   const led = useMemo<Led>(() => ({
-    mat: new THREE.MeshStandardMaterial({ color: opts.base ?? '#101012', roughness: opts.roughness ?? 0.4, emissive: new THREE.Color(color), emissiveIntensity: 0 }),
-    target: new THREE.Color(color), level: 0, gain: 1,
+    mat: dimEnv(new THREE.MeshStandardMaterial({ color: opts.base ?? '#101012', roughness: opts.roughness ?? 0.4, emissive: new THREE.Color(color), emissiveIntensity: 0 }), 0.5),
+    target: new THREE.Color(color), level: 0, gain: 1, dim: 0.05,
   }), []); // eslint-disable-line react-hooks/exhaustive-deps
   led.target.set(color);
-  led.level = lit ? 1 : opts.dim ?? 0.05;
+  led.dim = opts.dim ?? 0.05;
+  led.level = lit ? 1 : led.dim;
+  led.key = opts.key;
   led.gain = opts.gain ?? 1;
   if (opts.base) led.mat.color.set(opts.base);
   useEffect(() => {
     leds.add(led);
-    return () => { leds.delete(led); led.mat.dispose(); };
+    envMats.add(led.mat);
+    return () => { leds.delete(led); envMats.delete(led.mat); led.mat.dispose(); };
   }, [led]);
   return led.mat;
 }
 
 /* ----- additive halos (fake bloom) ----- */
 
-export const haloMats: THREE.MeshBasicMaterial[] = [];
+export const haloMats = new Set<THREE.MeshBasicMaterial>();
 let haloTexture: THREE.CanvasTexture | null = null;
 function haloTex(): THREE.CanvasTexture {
   if (haloTexture) return haloTexture;
@@ -252,7 +290,7 @@ export function haloMat(color: string, strength = 1): THREE.MeshBasicMaterial {
       map: haloTex(), color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
     });
     m.userData.k = strength;
-    haloMats.push(m);
+    haloMats.add(m);
     return m;
   });
 }

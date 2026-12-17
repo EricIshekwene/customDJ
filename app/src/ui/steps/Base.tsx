@@ -67,7 +67,7 @@ export default function BaseStep() {
 
       {templates.length > 0 && (
         <Section title="Starting points" hint="Pick a layout to begin with, then change anything.">
-          <div className="tiles" style={{ ['--cols' as string]: 2 }}>
+          <div className="tiles" id="starting-points" style={{ ['--cols' as string]: 2 }}>
             {templates.map((t) => (
               <button
                 key={t.id} type="button" className="tile" aria-pressed={t.id === templateId}

@@ -26,13 +26,25 @@ export function Stepper({ label, value, min, max, step = 1, unit, onChange }: {
   );
 }
 
+/** One undo step per editing session: the gesture opens on the first change after focus, later keystrokes are transient. */
 export function TextField({ label, value, max, placeholder, onChange }: {
-  label: string; value: string; max: number; placeholder?: string; onChange(v: string): void;
+  label: string; value: string; max: number; placeholder?: string; onChange(v: string, transient: boolean): void;
 }) {
+  const editing = useRef(false);
   return (
     <label className="textfield">
       <span className="sr-only">{label}</span>
-      <input value={value} maxLength={max} placeholder={placeholder} onChange={(e) => onChange(e.target.value.slice(0, max))} />
+      <input
+        value={value} maxLength={max} placeholder={placeholder}
+        onFocus={() => { editing.current = false; }}
+        onBlur={() => { editing.current = false; }}
+        onChange={(e) => {
+          const next = e.target.value.slice(0, max);
+          if (next === value) return;
+          if (!editing.current) { useBuilder.getState().beginGesture(); editing.current = true; }
+          onChange(next, true);
+        }}
+      />
       <span className="textfield-count num">{value.length}/{max}</span>
     </label>
   );

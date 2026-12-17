@@ -76,7 +76,10 @@ export function PriceBreakdownView({ price }: { price: PriceBreakdown }) {
       </dl>
       {price.anchors.length > 0 && (
         <>
-          <h4 className="price-subhead">Compare</h4>
+          <div>
+            <h4 className="price-subhead">Compare</h4>
+            <p className="price-caption">Typical street prices for comparable gear</p>
+          </div>
           <ul className="price-list">
             {price.anchors.map((a) => (
               <li key={a.label} className="price-row price-anchor"><span>{a.label}</span><span className="num">{usd(a.price)}</span></li>

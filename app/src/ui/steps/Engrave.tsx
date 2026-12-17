@@ -49,7 +49,7 @@ function EngravingCard({ engraving, selected }: { engraving: Engraving; selected
         {selected && (
           <motion.div className="module-inspector" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
             <div className="inspector">
-              <Field label="Text"><TextField label="Engraving text" value={engraving.text} max={40} placeholder="Your name" onChange={(v) => set({ text: v })} /></Field>
+              <Field label="Text"><TextField label="Engraving text" value={engraving.text} max={40} placeholder="Your name" onChange={(v, t) => set({ text: v }, t)} /></Field>
               <Field label="Font"><Tiles label="Font" options={FONTS} value={engraving.font} onChange={(v) => set({ font: v })} columns={5} /></Field>
               <Field label="Style"><Tiles label="Style" options={STYLES} value={engraving.style} onChange={(v) => set({ style: v })} columns={3} /></Field>
               <Slider label="Size" value={engraving.size} min={3} max={30} step={0.5} unit="mm" onChange={(v, t) => set({ size: v }, t)} />

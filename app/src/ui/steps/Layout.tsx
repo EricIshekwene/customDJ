@@ -5,7 +5,7 @@ import type { ChecklistItem, ResolvedModule } from '../../core/types';
 import { Section } from '../controls/Section';
 import { IconCheck, IconChevronDown, IconDuplicate, IconPlus, IconTarget, IconTrash } from '../icons';
 import Inspector from '../Inspector';
-import { useUi } from '../uiState';
+import { removeComponent, useUi } from '../uiState';
 
 function Checklist({ items }: { items: ChecklistItem[] }) {
   const applyFix = useBuilder((s) => s.applyFix);
@@ -105,7 +105,7 @@ function ModuleRow({ module, selected }: { module: ResolvedModule; selected: boo
         <div className="module-actions">
           <button type="button" className="icon-btn" aria-label={`Focus ${def.name}`} title="Focus" onClick={() => a.focusModule(placed.id)}><IconTarget size={16} /></button>
           <button type="button" className="icon-btn" aria-label={`Duplicate ${def.name}`} title="Duplicate" onClick={() => a.duplicateModule(placed.id)}><IconDuplicate size={16} /></button>
-          <button type="button" className="icon-btn" data-danger aria-label={`Remove ${def.name}`} title="Remove" onClick={() => a.removeModule(placed.id)}><IconTrash size={16} /></button>
+          <button type="button" className="icon-btn" data-danger aria-label={`Remove ${def.name}`} title="Remove" onClick={() => removeComponent(placed.id)}><IconTrash size={16} /></button>
         </div>
         <IconChevronDown size={16} className="chev module-chev" data-open={selected} />
       </div>
@@ -141,6 +141,7 @@ export default function LayoutStep() {
         action={<button type="button" className="link" onClick={a.autoArrange}>Auto-arrange</button>}
       >
         <button type="button" className="btn btn-primary btn-block" onClick={openCatalog}><IconPlus size={16} />Add a component</button>
+        {groups.length > 0 && !selectedId && <p className="tip">Tip: click a part on the model to edit it, or drag it to move it.</p>}
         {groups.length === 0 && <p className="quiet-note">Nothing on the surface yet. Add your first component to get started.</p>}
         {groups.map((g) => (
           <div key={g.key} className="module-group">

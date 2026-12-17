@@ -6,6 +6,7 @@ import { Field } from './controls/Section';
 import { Slider } from './controls/Slider';
 import { Tiles } from './controls/Tiles';
 import { IconRotate, IconTrash } from './icons';
+import { removeComponent } from './uiState';
 
 function ParamControl({ def, value, onChange }: {
   def: ParamDef; value: ParamValue; onChange(v: ParamValue, transient: boolean): void;
@@ -43,7 +44,7 @@ function ParamControl({ def, value, onChange }: {
     case 'text':
       return (
         <Field label={def.label} help={def.help}>
-          <TextField label={def.label} value={String(value)} max={32} placeholder="Type here" onChange={(v) => onChange(v, false)} />
+          <TextField label={def.label} value={String(value)} max={32} placeholder="Type here" onChange={onChange} />
         </Field>
       );
   }
@@ -124,7 +125,7 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
 
       <div className="inspector-actions">
         {advanced && <button type="button" className="btn btn-small btn-fill" onClick={() => a.resetModuleParams(id)}>Reset options</button>}
-        <button type="button" className="btn btn-small btn-danger" onClick={() => a.removeModule(id)}>
+        <button type="button" className="btn btn-small btn-danger" onClick={() => removeComponent(id)}>
           <IconTrash size={14} />Remove component
         </button>
       </div>

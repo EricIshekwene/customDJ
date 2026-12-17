@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { FADER_END, primExtent } from '../core/primitives';
 import type { PanelConnector } from '../core/system';
 import type { Chassis, Engraving, Look, ResolvedModule } from '../core/types';
-import { CONDENSED, D2R, MONO, SANS, SCRIPT, SERIF, cached, canvasTex, luminance, makeCanvas, mix, rng } from './shared';
+import { CONDENSED, D2R, MONO, SANS, SCRIPT, SERIF, cached, cachedBig, canvasTex, luminance, makeCanvas, mix, rng } from './shared';
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -216,14 +216,18 @@ function drawEngraving(ctx: Ctx, bctx: Ctx, e: Engraving, px: number, base: stri
 
 export const PRINT_MARGIN = 10;
 
-export function drawModulePrint(rm: ResolvedModule, look: Look): { tex: THREE.CanvasTexture; w: number; h: number } {
+export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'): { tex: THREE.CanvasTexture; w: number; h: number } {
   const b = rm.bounds;
   const w = b.w + PRINT_MARGIN * 2, h = b.h + PRINT_MARGIN * 2;
   const px = Math.min(4, 2048 / Math.max(w, h));
   const [c, ctx] = makeCanvas(w * px, h * px);
   ctx.scale(px, px);
   ctx.translate(PRINT_MARGIN - b.x, PRINT_MARGIN - b.y);
-  const ink = look.legendColor;
+  // legends must stay readable whatever the plate colour: flip an ink that would vanish, print heavier and darker on light plates
+  const lightFace = luminance(face) > 0.5;
+  const inkLum = luminance(look.legendColor);
+  const ink = lightFace ? (inkLum > 0.4 ? '#232327' : mix(look.legendColor, '#000000', 0.4)) : inkLum < 0.25 ? '#e9e9ee' : look.legendColor;
+  const legendWeight = lightFace ? 700 : 600;
   // 1. contact shadows
   for (const rp of rm.primitives) {
     const p = rp.prim;
@@ -244,6 +248,15 @@ export function drawModulePrint(rm: ResolvedModule, look: Look): { tex: THREE.Ca
       ctx.fill();
     }
     ctx.shadowColor = 'transparent';
+    if (lightFace && (p.kind === 'button' || p.kind === 'pad' || p.kind === 'knob' || p.kind === 'encoder')) {
+      // the dark gap of the cut-out each cap sits in: gives light caps a crisp edge on a light plate
+      const g = p.kind === 'pad' ? 1.1 : 0.7;
+      ctx.fillStyle = 'rgba(24,24,30,0.42)';
+      ctx.beginPath();
+      if (p.kind !== 'pad' && (p.kind !== 'button' || p.shape === 'round')) ctx.ellipse(0, 0, e.w / 2 + g, e.h / 2 + g, 0, 0, Math.PI * 2);
+      else ctx.roundRect(-e.w / 2 - g, -e.h / 2 - g, e.w + g * 2, e.h + g * 2, p.kind === 'button' && p.shape === 'pill' ? Math.min(e.w, e.h) / 2 + g : 2.6 + g);
+      ctx.fill();
+    }
     if (p.kind === 'fader') {
       const len = p.travel + FADER_END * 2 - 6;
       const vert = p.orientation === 'vertical';
@@ -296,7 +309,7 @@ export function drawModulePrint(rm: ResolvedModule, look: Look): { tex: THREE.Ca
       let e = primExtent(p);
       if (rp.frot % 180 !== 0) e = { w: e.h, h: e.w };
       const pad = p.kind === 'knob' ? 4.4 : p.kind === 'fader' ? 3 : 2.4;
-      ctx.font = `600 ${2.5 / 0.72}px ${SANS}`;
+      ctx.font = `${legendWeight} ${2.5 / 0.72}px ${SANS}`;
       ctx.textBaseline = 'middle';
       let x = rp.fx, y = rp.fy;
       ctx.textAlign = 'center';
@@ -380,7 +393,7 @@ function waveform(ctx: Ctx, x: number, y: number, w: number, h: number, seed: nu
 }
 
 export function screenTex(content: string, w: number, h: number, accent: string): THREE.CanvasTexture {
-  return cached(`screen:${content}:${Math.round(w)}:${Math.round(h)}:${accent}`, () => {
+  return cachedBig(`screen:${content}:${Math.round(w)}:${Math.round(h)}:${accent}`, () => {
     const W = 768, H = Math.max(96, Math.round((768 * h) / w));
     const [c, ctx] = makeCanvas(W, H);
     const u = H / 100;
@@ -464,7 +477,7 @@ export function screenTex(content: string, w: number, h: number, accent: string)
 /* ------------------------------------------------------------------ */
 
 export function jogTopTex(top: string, color: string | undefined, engraving: string | undefined, diameter: number, hasCenter: boolean): { map: THREE.CanvasTexture; bump: THREE.CanvasTexture } {
-  return cached(`jogtop:${top}:${color}:${engraving}:${Math.round(diameter / 10)}:${hasCenter}`, () => {
+  return cachedBig(`jogtop:${top}:${color}:${engraving}:${Math.round(diameter / 10)}:${hasCenter}`, () => {
     const S = 1024, C = S / 2;
     const [c, ctx] = makeCanvas(S, S);
     const [bc, bctx] = makeCanvas(S, S);
@@ -524,7 +537,7 @@ export function jogTopTex(top: string, color: string | undefined, engraving: str
 }
 
 export function jogCenterTex(kind: string, accent: string): THREE.CanvasTexture {
-  return cached(`jogc:${kind}:${accent}`, () => {
+  return cachedBig(`jogc:${kind}:${accent}`, () => {
     const S = 512, C = 256;
     const [c, ctx] = makeCanvas(S, S);
     ctx.fillStyle = '#04050a'; ctx.fillRect(0, 0, S, S);
@@ -585,14 +598,38 @@ export function groundShadowTex(): THREE.CanvasTexture {
   });
 }
 
+const SOCKET_W: Record<string, number> = {
+  'xlr-pair': 52, 'mic-combo': 27, 'rca-pair': 27, 'rca-in-pair': 27, 'trs-pair': 31, 'phones-6.35': 17, 'phones-3.5': 14, 'usb-c': 16, 'usb-b': 16,
+  'usb-a': 19, sd: 30, ethernet: 21, iec: 34, 'dc-in': 14, 'ground-post': 13,
+};
+/** width one socket needs on the panel, mm: the connector itself or its label, whichever is wider */
+function socketWidth(s: PanelConnector): number {
+  return Math.max(SOCKET_W[s.connector] ?? 20, s.label.length * 2.75 + 5);
+}
+/** rows of sockets that fit a panel of this size: one row when they fit, two when the panel is tall enough, else squeezed */
+function socketRows(list: PanelConnector[], widthMm: number, heightMm: number): { rows: PanelConnector[][]; squeeze: number } {
+  const total = list.reduce((a, s) => a + socketWidth(s), 0);
+  if (total <= widthMm || heightMm < 44 || list.length < 4) return { rows: [list], squeeze: Math.min(1, widthMm / total) };
+  const first: PanelConnector[] = [];
+  let acc = 0;
+  for (const s of list) { if (acc + socketWidth(s) / 2 > total / 2) break; first.push(s); acc += socketWidth(s); }
+  const rows = [first, list.slice(first.length)];
+  const widest = Math.max(...rows.map((r) => r.reduce((a, s) => a + socketWidth(s), 0)));
+  return { rows, squeeze: Math.min(1, widthMm / widest) };
+}
+/** panel strip width that shows these sockets without crowding (capped by the caller to the body width) */
+export function socketsNaturalWidth(list: PanelConnector[], maxWidth: number): number {
+  const total = list.reduce((a, s) => a + socketWidth(s), 0);
+  return Math.min(maxWidth, Math.max(80, total * 1.25));
+}
+
 /** all sockets of one panel face drawn into one strip. heightMm is the panel height. */
 export function socketsTex(list: PanelConnector[], widthMm: number, heightMm: number, light: boolean): THREE.CanvasTexture {
-  return cached(`sockets:${JSON.stringify(list)}:${widthMm}:${heightMm}:${light}`, () => {
+  return cachedBig(`sockets:${JSON.stringify(list)}:${widthMm}:${heightMm}:${light}`, () => {
     const px = Math.min(8, 4096 / widthMm);
     const [c, ctx] = makeCanvas(widthMm * px, heightMm * px);
     ctx.scale(px, px);
-    const ink = light ? 'rgba(0,0,0,0.75)' : 'rgba(255,255,255,0.8)';
-    const cy = heightMm * 0.56;
+    const ink = light ? 'rgba(0,0,0,0.78)' : 'rgba(255,255,255,0.82)';
     const hole = (x: number, y: number, r: number, ring = '#b8bcc4', core = '#050506'): void => {
       ctx.fillStyle = ring; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = core; ctx.beginPath(); ctx.arc(x, y, r * 0.62, 0, Math.PI * 2); ctx.fill();
@@ -601,36 +638,57 @@ export function socketsTex(list: PanelConnector[], widthMm: number, heightMm: nu
       ctx.fillStyle = '#9da1aa'; ctx.beginPath(); ctx.roundRect(x - w / 2 - 0.6, y - h / 2 - 0.6, w + 1.2, h + 1.2, r + 0.5); ctx.fill();
       ctx.fillStyle = inner; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, r); ctx.fill();
     };
-    const n = list.length;
-    list.forEach((s, i) => {
-      const x = (widthMm * (i + 0.5)) / n;
-      const k = Math.min(1, heightMm / 46);
-      switch (s.connector) {
-        case 'xlr-pair': case 'mic-combo': {
-          const xs = s.connector === 'xlr-pair' ? [-13, 13] : [0];
-          for (const dx of xs) {
-            hole(x + dx * k, cy, 10.5 * k, '#2a2b2f', '#0a0a0c');
-            ctx.strokeStyle = '#b8bcc4'; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.arc(x + dx * k, cy, 10 * k, 0, Math.PI * 2); ctx.stroke();
-            ctx.fillStyle = '#d7dae0';
-            for (const a of [210, 330, 90]) { ctx.beginPath(); ctx.arc(x + dx * k + Math.cos(a * D2R) * 4 * k, cy + Math.sin(a * D2R) * 4 * k, 1.2 * k, 0, Math.PI * 2); ctx.fill(); }
+    const { rows, squeeze } = socketRows(list, widthMm, heightMm);
+    const rowH = heightMm / rows.length;
+    rows.forEach((row, ri) => {
+      const used = row.reduce((a, s) => a + socketWidth(s), 0) * squeeze;
+      const gap = (widthMm - used) / row.length; // spare width shared out evenly, so a row always spans the strip tidily
+      let left = 0;
+      const labelY = ri * rowH + Math.max(3, rowH * 0.15);
+      const cyRow = ri * rowH + rowH * 0.6;
+      // connectors shrink with a squeezed row or a shallow panel; never below what stays recognisable
+      const k = Math.max(0.5, Math.min(1, squeeze, (rowH * 0.62) / 24));
+      for (const s of row) {
+        const wS = socketWidth(s) * squeeze + gap;
+        const cx = left + wS / 2;
+        left += wS;
+        ctx.save();
+        ctx.translate(cx, cyRow);
+        ctx.scale(k, k);
+        const x = 0, cy = 0;
+        switch (s.connector) {
+          case 'xlr-pair': case 'mic-combo': {
+            const xs = s.connector === 'xlr-pair' ? [-13, 13] : [0];
+            for (const dx of xs) {
+              hole(x + dx, cy, 10.5, '#2a2b2f', '#0a0a0c');
+              ctx.strokeStyle = '#b8bcc4'; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.arc(x + dx, cy, 10, 0, Math.PI * 2); ctx.stroke();
+              ctx.fillStyle = '#d7dae0';
+              for (const a of [210, 330, 90]) { ctx.beginPath(); ctx.arc(x + dx + Math.cos(a * D2R) * 4, cy + Math.sin(a * D2R) * 4, 1.2, 0, Math.PI * 2); ctx.fill(); }
+            }
+            break;
           }
-          break;
+          case 'rca-pair': case 'rca-in-pair': hole(x - 7, cy, 4.2, '#e9e9ee', '#c8c8cf'); hole(x - 7, cy, 2.6, '#f2f2f5', '#1a1a1c'); hole(x + 7, cy, 4.2, '#e23b33', '#c22a24'); hole(x + 7, cy, 2.6, '#f2f2f5', '#1a1a1c'); break;
+          case 'trs-pair': hole(x - 8, cy, 5.4); hole(x + 8, cy, 5.4); break;
+          case 'phones-6.35': hole(x, cy, 5.6); break;
+          case 'phones-3.5': hole(x, cy, 3.4); break;
+          case 'usb-c': slot(x, cy, 8.6, 2.8, 1.4); break;
+          case 'usb-b': slot(x, cy, 8.5, 7.8, 1.2); break;
+          case 'usb-a': slot(x, cy, 12.4, 4.8, 0.5); ctx.fillStyle = '#e8e8ee'; ctx.fillRect(x - 5, cy - 0.2, 10, 1.4); break;
+          case 'sd': slot(x, cy, 24, 2.2, 0.4); break;
+          case 'ethernet': slot(x, cy, 15, 12, 0.8); ctx.fillStyle = '#050506'; ctx.fillRect(x - 3, cy + 5, 6, 3); ctx.fillStyle = '#2bff6a'; ctx.fillRect(x - 6.5, cy - 5.4, 2, 1.2); break;
+          case 'iec': slot(x, cy, 27, 19, 3, '#0c0c0e'); ctx.fillStyle = '#c9ccd2'; for (const dx of [-7, 0, 7]) ctx.fillRect(x + dx - 1, cy - (dx === 0 ? 6 : 2), 2, 6); break;
+          case 'dc-in': hole(x, cy, 4.2, '#1c1c1f', '#050506'); ctx.fillStyle = '#d7dae0'; ctx.beginPath(); ctx.arc(x, cy, 0.9, 0, Math.PI * 2); ctx.fill(); break;
+          case 'ground-post': hole(x, cy, 3.6, '#c9ccd2', '#8d9099'); break;
         }
-        case 'rca-pair': case 'rca-in-pair': hole(x - 7, cy, 4.2, '#e9e9ee', '#c8c8cf'); hole(x - 7, cy, 2.6, '#f2f2f5', '#1a1a1c'); hole(x + 7, cy, 4.2, '#e23b33', '#c22a24'); hole(x + 7, cy, 2.6, '#f2f2f5', '#1a1a1c'); break;
-        case 'trs-pair': hole(x - 8, cy, 5.4); hole(x + 8, cy, 5.4); break;
-        case 'phones-6.35': hole(x, cy, 5.6); break;
-        case 'phones-3.5': hole(x, cy, 3.4); break;
-        case 'usb-c': slot(x, cy, 8.6, 2.8, 1.4); break;
-        case 'usb-b': slot(x, cy, 8.5, 7.8, 1.2); break;
-        case 'usb-a': slot(x, cy, 12.4, 4.8, 0.5); ctx.fillStyle = '#e8e8ee'; ctx.fillRect(x - 5, cy - 0.2, 10, 1.4); break;
-        case 'sd': slot(x, cy, 24, 2.2, 0.4); break;
-        case 'ethernet': slot(x, cy, 15, 12, 0.8); ctx.fillStyle = '#050506'; ctx.fillRect(x - 3, cy + 5, 6, 3); ctx.fillStyle = '#2bff6a'; ctx.fillRect(x - 6.5, cy - 5.4, 2, 1.2); break;
-        case 'iec': slot(x, cy, 27 * k, 19 * k, 3 * k, '#0c0c0e'); ctx.fillStyle = '#c9ccd2'; for (const dx of [-7, 0, 7]) ctx.fillRect(x + dx * k - 1 * k, cy - (dx === 0 ? 6 : 2) * k, 2 * k, 6 * k); break;
-        case 'dc-in': hole(x, cy, 4.2, '#1c1c1f', '#050506'); ctx.fillStyle = '#d7dae0'; ctx.beginPath(); ctx.arc(x, cy, 0.9, 0, Math.PI * 2); ctx.fill(); break;
-        case 'ground-post': hole(x, cy, 3.6, '#c9ccd2', '#8d9099'); break;
+        ctx.restore();
+        // label: shrink to its slot if needed so neighbours never touch
+        let fs = Math.min(3.2, rowH * 0.09) / 0.72;
+        ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = `600 ${fs}px ${SANS}`;
+        const tw = ctx.measureText(s.label).width + s.label.length * 0.3;
+        if (tw > wS - 2) { fs *= Math.max(0.6, (wS - 2) / tw); ctx.font = `600 ${fs}px ${SANS}`; }
+        spaced(ctx, s.label, cx, labelY, 0.3);
       }
-      ctx.fillStyle = ink; ctx.font = `600 ${Math.min(3.2, heightMm * 0.09) / 0.72}px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      spaced(ctx, s.label, x, Math.max(3, heightMm * 0.13), 0.3);
     });
     return canvasTex(c);
   });
