@@ -238,10 +238,17 @@ describe('mixer', () => {
   it('MIDI-only mixer is a note; deck sections on a mixer are a note', () => {
     const v = check(make('mixer', [...strips(2), mod('master'), mod('transport', { deck: 1 })], { system: { audio: 'none', headphones: [] } }));
     expect(one(v, 'mixer.midi-only')).toMatchObject({ severity: 'info', fix: { kind: 'setSystem', patch: { audio: '4-in-4-out' } } });
-    expect(v.errors + v.warnings).toBe(0);
-    expect(v.score).toBe(100);
+    expect(v.errors).toBe(0);
     expect(one(v, 'mixer.has-decks').severity).toBe('info');
-    expect(byRule(v, 'deck.tempo')).toHaveLength(0);
+    // once a mixer carries a deck, that deck is checked like any other (user testing B1)
+    expect(byRule(v, 'deck.tempo')).toHaveLength(1);
+  });
+
+  it('a deck on a mixer base still needs play and cue', () => {
+    const v = check(make('mixer', [...strips(2), mod('master'), mod('jog', { deck: 1 }), mod('jog', { deck: 2 })]));
+    expect(byRule(v, 'deck.play')).toHaveLength(2);
+    expect(byRule(v, 'deck.cue')).toHaveLength(2);
+    expect(v.errors).toBeGreaterThan(0);
   });
 });
 
