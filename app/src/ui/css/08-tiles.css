@@ -1,0 +1,29 @@
+/* ---------- tiles, chips, segmented ---------- */
+.tiles { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 8px; }
+.tile {
+  display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 48px; padding: 10px 12px; text-align: left;
+  border-radius: var(--radius); background: var(--bg); box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.tile:hover { box-shadow: inset 0 0 0 1px #c7c7cc; }
+.tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-soft); }
+.tile-label { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+.tile-hint { font-size: 12px; line-height: 1.35; color: var(--text-2); }
+.tiles[data-cols="5"] .tile { padding: 10px 4px; align-items: center; text-align: center; }
+.tiles[data-cols="5"] .tile-label { font-size: 13px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  height: 36px; padding: 0 16px; border-radius: var(--pill); font-size: 14px; font-weight: 500; white-space: nowrap;
+  box-shadow: inset 0 0 0 1px var(--hairline); background: var(--bg);
+  transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.chip:hover:not(:disabled) { box-shadow: inset 0 0 0 1px #c7c7cc; }
+.chip[aria-pressed="true"], .chip[aria-pressed="true"]:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-soft); color: var(--accent); }
+.chip:disabled { opacity: 0.35; }
+
+.segmented { display: inline-flex; padding: 2px; border-radius: var(--pill); background: var(--fill); }
+.segment { position: relative; height: 32px; padding: 0 14px; border-radius: var(--pill); font-size: 13px; font-weight: 500; color: var(--text-2); transition: color var(--dur) var(--ease); }
+.segment[aria-pressed="true"] { color: var(--text); }
+.segment-thumb { position: absolute; inset: 0; border-radius: var(--pill); background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04); }
+.segment-label { position: relative; }

@@ -1,0 +1,11 @@
+/* ---------- swatches ---------- */
+.swatches { display: flex; flex-wrap: wrap; gap: 4px; }
+.swatch { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; transition: box-shadow var(--dur) var(--ease); cursor: pointer; }
+.swatch > span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); color: #fff; transition: transform var(--dur) var(--ease); }
+.swatch > span svg { mix-blend-mode: difference; }
+.swatch:hover > span { transform: scale(1.08); }
+.swatch[aria-pressed="true"], .swatch[data-on="true"] { box-shadow: 0 0 0 2px var(--accent); }
+.swatch-default > span { background: linear-gradient(135deg, #fff 46%, #d70015 46%, #d70015 54%, #fff 54%); }
+.swatch-custom > span { background: conic-gradient(#ff2d55, #ffcc00, #34c759, #19d3ff, #5e5ce6, #ff2d55); }
+.swatch-custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.swatch-custom:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }

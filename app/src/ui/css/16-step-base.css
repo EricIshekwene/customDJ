@@ -1,0 +1,17 @@
+/* ---------- base step ---------- */
+.base-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.base-card {
+  display: flex; flex-direction: column; gap: 4px; padding: 16px 14px 18px; text-align: left; border-radius: 16px;
+  box-shadow: inset 0 0 0 1px var(--hairline); transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.base-card:hover { box-shadow: inset 0 0 0 1px #c7c7cc; }
+.base-card[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-soft); }
+.base-art { width: 100%; height: auto; margin-bottom: 12px; color: var(--text); }
+.base-card[aria-pressed="true"] .base-art { color: var(--accent); }
+.base-name { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.base-blurb { font-size: 13px; line-height: 1.35; color: var(--text-2); }
+.confirm { overflow: hidden; margin: -16px 0; }
+.confirm-inner { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; padding: 16px; border-radius: var(--radius); background: var(--warning-bg); }
+.confirm-title { font-size: 15px; font-weight: 600; }
+.confirm-text { font-size: 13px; color: var(--text-2); margin-top: 2px; }
+.confirm .btn-fill { background: #fff; }

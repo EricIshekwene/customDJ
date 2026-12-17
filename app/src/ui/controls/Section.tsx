@@ -1,7 +1,19 @@
 import type { ReactNode } from 'react';
 
-export function Section({ title, hint, action, children }: {
-  title: string; hint?: string; action?: ReactNode; children: ReactNode;
+/** Apple Store step headline: "Base. Which kind of gear?" Bold lead, grey tail. */
+export function StepTitle({ lead, tail, sub }: { lead: string; tail?: string; sub?: string }) {
+  return (
+    <div className="step-intro">
+      <h2 className="step-title lead-title">
+        {lead}{tail && <> <span className="lead-tail">{tail}</span></>}
+      </h2>
+      {sub && <p className="step-sub lead-sub">{sub}</p>}
+    </div>
+  );
+}
+
+export function Section({ title, hint, action, badge, children }: {
+  title: string; hint?: string; action?: ReactNode; badge?: ReactNode; children: ReactNode;
 }) {
   return (
     <section className="section">
@@ -10,6 +22,7 @@ export function Section({ title, hint, action, children }: {
           <h3 className="section-title">{title}</h3>
           {hint && <p className="section-hint">{hint}</p>}
         </div>
+        {badge}
         {action}
       </header>
       <div className="section-body">{children}</div>
