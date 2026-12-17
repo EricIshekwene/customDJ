@@ -1,0 +1,30 @@
+/* ---------- panel ---------- */
+.panel {
+  position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0;
+  background: var(--bg); border-left: 1px solid var(--hairline);
+}
+.panel-head { flex: none; padding: 16px 32px 0; border-bottom: 1px solid var(--hairline); background: var(--bg); z-index: 4; }
+.panel-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; }
+.panel-status { display: flex; align-items: center; gap: 12px; }
+.panel-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; }
+.step { padding: 32px 32px 48px; display: flex; flex-direction: column; gap: 40px; }
+.panel-foot {
+  flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 32px; border-top: 1px solid var(--hairline); background: var(--bg); z-index: 3;
+}
+
+.tabs { display: flex; justify-content: space-between; max-width: 520px; margin: 12px -8px 0; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 10px 8px 14px;
+  font-size: 14px; font-weight: 500; color: var(--text-2); white-space: nowrap; flex: none;
+  transition: color var(--dur) var(--ease);
+}
+.tab:hover { color: var(--text); }
+.tab[aria-current="step"] { color: var(--text); }
+.tab-index { font-size: 11px; color: var(--text-2); opacity: 0.7; }
+.tab-underline { position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--text); }
+
+.step-intro { display: flex; flex-direction: column; gap: 6px; }
+.step-title { font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.022em; }
+.step-sub { color: var(--text-2); font-size: 15px; max-width: 46ch; }

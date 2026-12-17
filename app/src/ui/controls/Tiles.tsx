@@ -6,6 +6,8 @@ export interface TileOption<T extends string> {
   value: T;
   label: string;
   hint?: string;
+  /** Right-aligned note such as a price: "From $960" or "+$40". */
+  meta?: string;
   preview?: ReactNode;
   labelStyle?: CSSProperties;
 }
@@ -24,6 +26,7 @@ export function Tiles<T extends string>({ label, options, value, onChange, colum
           {o.preview}
           <span className="tile-label" style={o.labelStyle}>{o.label}</span>
           {o.hint && <span className="tile-hint">{o.hint}</span>}
+          {o.meta && <span className="tile-meta num">{o.meta}</span>}
         </button>
       ))}
     </div>

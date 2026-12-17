@@ -1,0 +1,24 @@
+/* ---------- issues ---------- */
+.issues { display: flex; flex-direction: column; gap: 24px; }
+.issues-head { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.issues-head span { font-weight: 500; color: var(--text-2); }
+.issues-head[data-severity="error"] { color: var(--error); }
+.issues-head[data-severity="warning"] { color: var(--warning); }
+.issues-head[data-severity="info"] { color: var(--text-2); }
+.issue-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.issue { display: flex; align-items: center; gap: 8px; padding-right: 12px; border-radius: var(--radius); background: var(--fill); transition: background var(--dur) var(--ease); }
+.issue[data-severity="error"] { background: var(--error-bg); }
+.issue[data-severity="warning"] { background: var(--warning-bg); }
+.issue-main { flex: 1; min-width: 0; display: flex; gap: 12px; padding: 14px 4px 14px 14px; text-align: left; border-radius: var(--radius); }
+.issue-icon { flex: none; margin-top: 1px; color: var(--text-2); }
+.issue[data-severity="error"] .issue-icon { color: var(--error); }
+.issue[data-severity="warning"] .issue-icon { color: var(--warning); }
+.issue-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.issue-title { font-size: 14px; font-weight: 600; }
+.issue-detail { font-size: 13px; color: var(--text-2); }
+.issue-fix { flex: none; background: #fff; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
+.issue-fix:hover:not(:disabled) { background: #fff; filter: brightness(0.97); }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 40px 16px; text-align: center; }
+.empty-badge { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 8px; border-radius: 50%; background: var(--success-bg); color: var(--success); }
+.empty-title { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+.empty-text { font-size: 14px; color: var(--text-2); }
