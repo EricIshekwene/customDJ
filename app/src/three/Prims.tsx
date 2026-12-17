@@ -11,7 +11,7 @@ import type {
   ButtonPrim, EncoderPrim, FaderPrim, JogPrim, KnobPrim, Look, MeterPrim, PadPrim, ResolvedPrimitive, ScreenPrim, SwitchPrim, TouchStripPrim,
 } from '../core/types';
 import {
-  BOX, CYL, D2R, FLAT, SPHERE, basic, cached, cachedBig, dimEnv, disc, envMats, lathe, live, lookMat, luminance, pressed, ringFlat, rrBox, rrFlat as rrFlatGeo, stageHandles, std, touchShadows, useHalo, useLed,
+  BOX, CYL, D2R, FLAT, SPHERE, basic, cached, cachedBig, colorFar, dimEnv, disc, envMats, lathe, live, lookMat, luminance, pressed, ringFlat, rrBox, rrFlat as rrFlatGeo, stageHandles, std, touchShadows, useHalo, useLed, wake,
 } from './shared';
 import { brushedTex, glyphTex, grainTex, jogCenterTex, jogEngraveTex, jogTopTex, knurlTex, screenTex, vinylLabelTex } from './textures';
 
@@ -39,10 +39,11 @@ function Mount({ x, z, rot, sx, sy, sz, children }: { x: number; z: number; rot:
   });
   useFrame((_, d) => {
     const dt = Math.min(d, 0.05), g = ref.current;
-    easing.damp3(g.position, st.pos, 0.14, dt);
-    easing.dampAngle(g.rotation, 'y', -rot * D2R, 0.16, dt);
-    if (st.t < 1) st.t = Math.min(1, st.t + dt / 0.55);
-    easing.damp3(st.comp, ONE, 0.16, dt);
+    const a = easing.damp3(g.position, st.pos, 0.14, dt);
+    const b = easing.dampAngle(g.rotation, 'y', -rot * D2R, 0.16, dt);
+    const c = st.t < 1;
+    if (c) st.t = Math.min(1, st.t + dt / 0.55);
+    if (easing.damp3(st.comp, ONE, 0.16, dt) || a || b || c) wake();
     const s = 0.6 + 0.4 * backOut(st.t);
     g.scale.set(s * st.comp.x, s * st.comp.y, s * st.comp.z);
   });
@@ -79,7 +80,7 @@ function useLitTint(mat: THREE.MeshStandardMaterial, base: string, color: string
   st.goal.set(base);
   useFrame((_, d) => {
     if (!on) return;
-    st.base.lerp(st.goal, 1 - Math.exp(-Math.min(d, 0.05) * 9));
+    if (colorFar(st.base, st.goal)) { st.base.lerp(st.goal, 1 - Math.exp(-Math.min(d, 0.05) * 9)); wake(); } else st.base.copy(st.goal);
     // 1 when the LED is fully on at the current glow setting (the ticker eases the emissive level), 0 when it is off
     const t = live.glow < 0.02 ? 0 : Math.min(1, mat.emissiveIntensity / (gain * Math.max(live.glow, 0.25) * 0.95));
     mat.color.copy(st.base).lerp(TINT.copy(st.lit), t * 0.94);
@@ -187,7 +188,7 @@ function Knob({ p, look, k: pk }: { p: KnobPrim; look: Look; k: string }) {
   const spin = useRef<THREE.Group>(null!);
   useFrame((_, d) => {
     const v = (live.play ? valueOverride(pk) : undefined) ?? p.value ?? 0.5;
-    easing.dampAngle(spin.current.rotation, 'y', -(v - 0.5) * 270 * D2R, live.play ? 0.05 : 0.18, Math.min(d, 0.05));
+    if (easing.dampAngle(spin.current.rotation, 'y', -(v - 0.5) * 270 * D2R, live.play ? 0.05 : 0.18, Math.min(d, 0.05))) wake();
   });
   const k = `${p.cap}:${R}:${H}`;
   let geo: THREE.BufferGeometry;
@@ -276,7 +277,7 @@ function Fader({ p, look, k }: { p: FaderPrim; look: Look; k: string }) {
     const v = THREE.MathUtils.clamp((live.play ? valueOverride(k) : undefined) ?? p.value ?? 0.5, 0, 1);
     const off = vert ? (0.5 - v) * p.travel : (v - 0.5) * p.travel;
     if (first.current) { cap.current.position.z = off; first.current = false; }
-    easing.damp(cap.current.position, 'z', off, live.play ? 0.04 : 0.14, Math.min(d, 0.05));
+    if (easing.damp(cap.current.position, 'z', off, live.play ? 0.04 : 0.14, Math.min(d, 0.05))) wake();
   });
   const mat = p.capColor ? std(`fcap:${p.capColor}`, { color: p.capColor, roughness: 0.5 }) : p.cap === 'cross' ? gloss('cap') : soft('cap', true);
   void look;
@@ -322,8 +323,8 @@ function Jog({ p, look, deck }: { p: JogPrim; look: Look; deck: number }) {
   useFrame((_, d) => {
     spin.current.rotation.y = live.play ? -jogAngle(deck) : 0;
     const k = 1 - Math.exp(-Math.min(d, 0.05) * 7);
-    wallMat.color.lerp(tint.wall, k);
-    topMat.color.lerp(tint.top, k);
+    if (colorFar(wallMat.color, tint.wall)) { wallMat.color.lerp(tint.wall, k); wake(); } else wallMat.color.copy(tint.wall);
+    if (colorFar(topMat.color, tint.top)) { topMat.color.lerp(tint.top, k); wake(); } else topMat.color.copy(tint.top);
   });
   const R = p.diameter / 2;
   const H = p.motorized ? Math.max(p.height, 22) : p.height;
@@ -590,6 +591,7 @@ function usePressSink(key: string): React.RefObject<THREE.Group | null> {
     if (g.position.y !== goal) {
       g.position.y += (goal - g.position.y) * (1 - Math.exp(-Math.min(d, 0.05) * 40));
       if (Math.abs(g.position.y - goal) < 0.005) g.position.y = goal;
+      wake();
     }
   });
   return ref;

@@ -15,7 +15,7 @@ import { useEngraveFocus } from '../ui/engraveFocus';
 import { clientToPlate } from './drop';
 import { PrimView } from './Prims';
 import {
-  D2R, FLAT, SANS, basic, cachedBig, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows,
+  D2R, FLAT, SANS, basic, cachedBig, colorFar, demand, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows, wake,
 } from './shared';
 import { createFaceTextures, drawModulePrint, grainTex, groundShadowTex, socketsNaturalWidth, socketsTex, woodTex } from './textures';
 
@@ -38,12 +38,13 @@ function Ticker({ look }: { look: Look }) {
   const get = useThree((s) => s.get);
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
+  const invalidate = useThree((s) => s.invalidate);
   const ch = useBuilder((s) => s.build.chassis);
   live.clubTarget = stage === 'club' ? 1 : 0;
   live.glow = look.glow;
   const targets = useMemo(() => ({ cap: new THREE.Color(), button: new THREE.Color(), pad: new THREE.Color() }), []);
   targets.cap.set(look.capColor); targets.button.set(look.buttonColor); targets.pad.set(look.padColor);
-  useLayoutEffect(() => { stageHandles.memory = () => ({ ...gl.info.memory, ...cacheStats() }); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.04; gl.outputColorSpace = THREE.SRGBColorSpace; gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true; gl.domElement.style.touchAction = 'none'; }, [gl]);
+  useLayoutEffect(() => { stageHandles.memory = () => ({ ...gl.info.memory, ...cacheStats() }); stageHandles.stats = () => ({ frame: gl.info.render.frame, calls: gl.info.render.calls, triangles: gl.info.render.triangles, programs: gl.info.programs?.length ?? 0 }); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.04; gl.outputColorSpace = THREE.SRGBColorSpace; gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true; gl.domElement.style.touchAction = 'none'; }, [gl]);
   useEffect(() => { touchShadows(2); }, [stage, ch]);
   useLayoutEffect(() => {
     // one fresh frame, read back in the same task (the drawing buffer is only valid until the browser composites)
@@ -72,18 +73,31 @@ function Ticker({ look }: { look: Look }) {
     c.left = -r; c.right = r; c.top = r; c.bottom = -r; c.near = 100; c.far = 3000;
     c.updateProjectionMatrix();
   }, [ch.width, ch.depth]);
+  // the canvas draws on demand: any change in a store that feeds the scene asks for frames, and every animation keeps asking until it has arrived
+  useEffect(() => {
+    const kick = (): void => wake(3);
+    const off = [useBuilder.subscribe(kick), usePlay.subscribe(kick), useEngraveFocus.subscribe(kick)];
+    const el = gl.domElement;
+    for (const ev of ['wheel', 'pointerdown', 'pointerup'] as const) el.addEventListener(ev, kick, { passive: true });
+    wake(3);
+    return () => { off.forEach((f) => f()); for (const ev of ['wheel', 'pointerdown', 'pointerup'] as const) el.removeEventListener(ev, kick); };
+  }, [gl]);
+  useEffect(() => { wake(3); });
+  // first callback of every frame: bookkeeping for wake()
+  useFrame((s) => { demand.clock = s.clock; demand.last = performance.now(); demand.scheduled = false; }, -2);
   useFrame((_, d) => {
     const dt = Math.min(d, 0.05), k = 1 - Math.exp(-dt * 7);
+    let moving = false;
     live.now += dt; // animation time: dt is clamped, so on a slow device the shadow window still outlasts the eased motion
-    live.club += (live.clubTarget - live.club) * (1 - Math.exp(-dt * 4));
+    if (Math.abs(live.clubTarget - live.club) > 0.001) { live.club += (live.clubTarget - live.club) * (1 - Math.exp(-dt * 4)); moving = true; } else live.club = live.clubTarget;
     const club = live.club;
-    for (const m of lookMats) m.mat.color.lerp(targets[m.src], k);
+    for (const m of lookMats) { const t = targets[m.src]; if (colorFar(m.mat.color, t)) { m.mat.color.lerp(t, k); moving = true; } else m.mat.color.copy(t); }
     const play = usePlay.getState().enabled;
     if (live.play && !play) pressed.clear();
     live.play = play;
     const kLed = play ? 1 - Math.exp(-dt * 22) : k;
     for (const l of leds) {
-      l.mat.emissive.lerp(l.target, k);
+      if (colorFar(l.mat.emissive, l.target)) { l.mat.emissive.lerp(l.target, k); moving = true; } else l.mat.emissive.copy(l.target);
       let level = l.level;
       if (play && l.key) {
         const ov = litOverride(l.key);
@@ -91,7 +105,7 @@ function Ticker({ look }: { look: Look }) {
         if (pressed.has(l.key)) level = Math.max(level, 0.75) * 1.6;
       }
       const goal = level * l.gain * (play ? Math.max(live.glow, 0.6) : live.glow) * (1.1 + club * 1.5);
-      l.mat.emissiveIntensity += (goal - l.mat.emissiveIntensity) * kLed;
+      if (Math.abs(goal - l.mat.emissiveIntensity) > 0.002) { l.mat.emissiveIntensity += (goal - l.mat.emissiveIntensity) * kLed; moving = true; } else l.mat.emissiveIntensity = goal;
     }
     for (const h of halos) {
       let hk = h.k, floor = 0.1;
@@ -102,7 +116,7 @@ function Ticker({ look }: { look: Look }) {
         if (ov || pressed.has(h.key)) floor = 0.34; // a lit control keeps a visible bloom in studio light too
       }
       const goal = hk * (floor + 1.7 * club) * (play && h.key ? Math.max(live.glow, 0.6) : live.glow);
-      h.mat.opacity += (goal - h.mat.opacity) * kLed;
+      if (Math.abs(goal - h.mat.opacity) > 0.002) { h.mat.opacity += (goal - h.mat.opacity) * kLed; moving = true; } else h.mat.opacity = goal;
     }
     stageHandles.scene = scene;
     if (!stageHandles.memory) stageHandles.memory = () => ({ ...gl.info.memory, ...cacheStats() });
@@ -120,6 +134,10 @@ function Ticker({ look }: { look: Look }) {
     clubB.current.intensity = club * 3.0;
     clubC.current.intensity = club * 1.1;
     if (live.now < live.shadowUntil) gl.shadowMap.needsUpdate = true;
+    // play mode animates all the time (platters, blinking transport lights); otherwise draw only while something is still easing
+    if (moving || play) demand.frames = Math.max(demand.frames, 2);
+    if (demand.frames > 0) { demand.frames--; invalidate(); }
+    else live.shadowUntil = Math.min(live.shadowUntil, live.now); // settled: later camera moves need no shadow refresh
   });
   return (
     <>
@@ -144,7 +162,7 @@ function useSizeEase(ref: React.RefObject<THREE.Group | null>, w: number, h: num
     st.w = w; st.h = h; st.d = d;
   }
   useFrame((_, dt) => {
-    easing.damp3(st.comp, 1, 0.18, Math.min(dt, 0.05));
+    if (easing.damp3(st.comp, 1, 0.18, Math.min(dt, 0.05))) wake();
     ref.current?.scale.copy(st.comp);
   });
 }
@@ -215,11 +233,12 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
   // redraw the faceplate canvas on the next animation frame after the relevant state changed
   const pending = useRef<{ ch: Chassis; e: Engraving[] } | null>(null);
   const engr = r.build.engravings;
-  useLayoutEffect(() => { pending.current = { ch, e: engr }; }, [ch.width, ch.depth, ch.faceColor, ch.faceFinish, ch.skin, engr]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => { pending.current = { ch, e: engr }; wake(3); }, [ch.width, ch.depth, ch.faceColor, ch.faceFinish, ch.skin, engr]); // eslint-disable-line react-hooks/exhaustive-deps
   useFrame((_, dt) => {
     if (pending.current) { face.draw(pending.current.ch, pending.current.e); pending.current = null; }
-    easing.dampC(bodyMat.color, ch.color, 0.2, Math.min(dt, 0.05));
+    if (easing.dampC(bodyMat.color, ch.color, 0.2, Math.min(dt, 0.05))) wake();
   });
+  useEffect(() => { wake(3); });
 
   const cheekMat = ch.sideCheeks === 'wood'
     ? std(`cheek:wood2:${ch.cheekColor}`, { map: woodTex(ch.cheekColor, '#2a1608'), bumpMap: woodTex(ch.cheekColor, '#2a1608'), bumpScale: 0.5, roughness: 0.46, envMapIntensity: 1.2 })
@@ -379,7 +398,7 @@ function ModuleGroup({ rm, look, W, D, face }: { rm: ResolvedModule; look: Look;
   useFrame((s, d) => {
     const dt = Math.min(d, 0.05), g = group.current;
     if (!st.init) { g.position.copy(st.pos); st.init = true; }
-    easing.damp3(g.position, st.pos, dragging ? 0.05 : 0.16, dt);
+    let moving = easing.damp3(g.position, st.pos, dragging ? 0.05 : 0.16, dt);
     if (dragging) touchShadows(0.5);
     let op = 0, fillOp = 0, col = COL.hover, grow = 1;
     if (dragging) { col = st.bad ? COL.bad : COL.ok; op = 1; fillOp = 0.16; }
@@ -388,16 +407,22 @@ function ModuleGroup({ rm, look, W, D, face }: { rm: ResolvedModule; look: Look;
     else if (hovered) { op = 0.4; grow = 1; }
     if (play) { op = 0; fillOp = 0; }
     const k = 1 - Math.exp(-dt * 14);
-    lineMat.opacity += (op - lineMat.opacity) * k;
-    fillMat.opacity += (fillOp - fillMat.opacity) * k;
-    lineMat.color.lerp(col, 1 - Math.exp(-dt * 18));
+    if (Math.abs(op - lineMat.opacity) > 0.003) { lineMat.opacity += (op - lineMat.opacity) * k; moving = true; } else lineMat.opacity = op;
+    if (Math.abs(fillOp - fillMat.opacity) > 0.002) { fillMat.opacity += (fillOp - fillMat.opacity) * k; moving = true; } else fillMat.opacity = fillOp;
+    if (lineMat.opacity <= 0.01 && op === 0) lineMat.color.copy(col); // hidden: nothing to ease
+    else if (colorFar(lineMat.color, col)) { lineMat.color.lerp(col, 1 - Math.exp(-dt * 18)); moving = true; } else lineMat.color.copy(col);
+    // the warning highlight pulses for as long as it is shown
+    if (highlighted && !play) moving = true;
     fillMat.color.copy(lineMat.color);
     outline.current.visible = lineMat.opacity > 0.01;
     fillRef.current.visible = fillMat.opacity > 0.005;
     const target = selected || dragging ? 1 : 1.03;
-    const sc = outline.current.scale.x + (target * grow - outline.current.scale.x) * k;
+    let sc = outline.current.scale.x + (target * grow - outline.current.scale.x) * k;
+    if (Math.abs(target * grow - sc) < 0.0004) sc = target * grow; else if (outline.current.visible) moving = true;
     outline.current.scale.set(sc, 1, sc);
+    if (moving) wake();
   });
+  useEffect(() => { wake(3); });
 
   const onDown = (e: ThreeEvent<PointerEvent>): void => {
     if (e.button !== 0) return;
@@ -628,8 +653,9 @@ function Modules({ r }: { r: ResolvedBuild }) {
   const first = useRef(true);
   useFrame((_, dt) => {
     if (first.current) { deck.current.position.y = ch.height; first.current = false; }
-    easing.damp(deck.current.position, 'y', ch.height, 0.18, Math.min(dt, 0.05));
+    if (easing.damp(deck.current.position, 'y', ch.height, 0.18, Math.min(dt, 0.05))) wake();
   });
+  useEffect(() => { wake(3); });
   stageHandles.plate.set(THREE.Object3D.DEFAULT_UP, -ch.height);
   snapCtx.r = r;
   const hover = useBuilder((s) => s.hoveredModuleId);
@@ -673,6 +699,7 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     const c = ref.current;
     if (!c) return;
     const sp = Math.sin(polar);
+    wake(3);
     void c.setLookAt(tx + dist * sp * Math.sin(az), ty + dist * Math.cos(polar), tz + dist * sp * Math.cos(az), tx, ty, tz, animate);
   };
   /** Smallest camera distance at which a w×h×d box (centred on the target) fits the stage from this angle, with margin for the overlays. */
@@ -754,8 +781,17 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     if (Math.abs(camP.z) > 1e-4) exit = Math.min(exit, (Math.sign(camP.z) * (cc.depth / 2 + 16) - camT.z) / camP.z);
     const need = Math.min(Math.max(lim.current.min, exit + 70), lim.current.max);
     c.minDistance = need;
-    if (dist < need - 0.5) void c.dollyTo(need, true);
+    if (dist < need - 0.5) { void c.dollyTo(need, true); wake(); }
   });
+  // user input on the camera: draw (the controls keep asking for frames themselves while they glide to rest)
+  useEffect(() => {
+    const c = ref.current;
+    if (!c) return;
+    const kick = (): void => wake(2);
+    const evs = ['controlstart', 'control', 'controlend', 'transitionstart', 'wake'] as const;
+    for (const ev of evs) c.addEventListener(ev, kick);
+    return () => { for (const ev of evs) c.removeEventListener(ev, kick); };
+  }, []);
   // keep the build framed when the stage itself is resized (window resize, phone rotation)
   const stageKey = `${Math.round(size.width / 40)}:${Math.round(size.height / 40)}`;
   const lastStage = useRef(stageKey);
@@ -807,7 +843,7 @@ function Ground({ ch }: { ch: Chassis }) {
   const target = useRef(new THREE.Vector3()).current;
   target.set((ch.width + (ch.sideCheeks !== 'none' ? 16 : 0)) * 1.76, 1, ch.depth * 1.76);
   useFrame((_, dt) => {
-    easing.damp3(ref.current.scale, target, 0.18, Math.min(dt, 0.05));
+    if (easing.damp3(ref.current.scale, target, 0.18, Math.min(dt, 0.05))) wake();
     mat.opacity = 0.85 - live.club * 0.45;
   });
   return <mesh ref={ref} geometry={FLAT} material={mat} position={[0, -FEET + 0.05, 6]} scale={[ch.width * 1.76, 1, ch.depth * 1.76]} renderOrder={-1} />;
@@ -819,10 +855,12 @@ function Scene() {
   const tilt = useRef<THREE.Group>(null!);
   useLayoutEffect(() => { stageHandles.body = tilt.current; return () => { stageHandles.body = null; }; }, []);
   useFrame((_, dt) => {
-    easing.damp(tilt.current.rotation, 'x', ch.tilt * D2R, 0.2, Math.min(dt, 0.05));
-    easing.damp(tilt.current.position, 'z', ch.depth / 2, 0.18, Math.min(dt, 0.05));
-    easing.damp(tilt.current.children[0].position, 'z', -ch.depth / 2, 0.18, Math.min(dt, 0.05));
+    const a = easing.damp(tilt.current.rotation, 'x', ch.tilt * D2R, 0.2, Math.min(dt, 0.05));
+    const b = easing.damp(tilt.current.position, 'z', ch.depth / 2, 0.18, Math.min(dt, 0.05));
+    const c = easing.damp(tilt.current.children[0].position, 'z', -ch.depth / 2, 0.18, Math.min(dt, 0.05));
+    if (a || b || c) wake();
   });
+  useEffect(() => { wake(3); });
   return (
     <>
       <Ticker look={r.build.look} />
@@ -866,6 +904,7 @@ export default function Stage() {
       <Canvas
         style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
         dpr={[1, 2]}
+        frameloop="demand"
         shadows="percentage"
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         camera={{ fov: 30, near: 20, far: 12000, position: [-900, 900, 1400] }}
