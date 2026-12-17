@@ -389,3 +389,22 @@ describe('R3-15 / R3-8: the verdict carries the wording and the fields the UI sh
     }
   });
 });
+
+describe('REVIEW-4 R4-1: the part limit holds for every way of adding', () => {
+  it('add, duplicate and a bundle stop at MAX_MODULES, so a reload keeps every part', { timeout: 60_000 }, async () => {
+    const { MAX_MODULES, FULL_MESSAGE } = await import('./defaults');
+    const { addModuleToBuild: add, addBundleToBuild: bundle, duplicateInBuild: dup } = await import('./store');
+    const { sanitizeBuildReport: report } = await import('./sanitize');
+    const { buildFromTemplate: tpl } = await import('./templates');
+    let b = tpl('addon');
+    for (let i = 0; i < 200 && b.modules.length < MAX_MODULES; i++) b = (i % 3 === 0 ? dup(b, b.modules[b.modules.length - 1].id) : add(b, 'single-button'))?.build ?? b;
+    expect(b.modules).toHaveLength(MAX_MODULES);
+    expect(add(b, 'single-knob')).toBeNull();
+    expect(dup(b, b.modules[0].id)).toBeNull();
+    expect(bundle(b, [{ type: 'jog' }, { type: 'pads' }], 2)).toBeNull();
+    const back = report(JSON.parse(JSON.stringify(b)));
+    expect(back.changes).toEqual([]);
+    expect(back.build!.modules).toHaveLength(MAX_MODULES);
+    expect(FULL_MESSAGE).toBe('A build can hold 80 parts. Remove one to add another.');
+  });
+});

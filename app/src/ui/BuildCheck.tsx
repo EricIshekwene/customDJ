@@ -8,9 +8,35 @@ import { IconAlert, IconCheck, IconClose, IconError, IconInfo, IconPlus } from '
 import { applyFixWithToast } from './Toast';
 import { useUi } from './uiState';
 
-type Tone = 'ok' | 'warn' | 'bad';
+/** ok = green, limits = neutral (works, but something is left out: no praise), warn = orange, bad = red */
+type Tone = 'ok' | 'limits' | 'warn' | 'bad';
 
-const toneOf = (v: RichVerdict): Tone => (v.errors > 0 ? 'bad' : v.warnings > 0 ? 'warn' : 'ok');
+/** The verdict's newer, optional fields. Everything shown comes from the verdict: nothing is counted or judged here. */
+type Extra = { tone?: unknown; headline?: unknown; summary?: unknown; limits?: unknown };
+/** The colour of the check: the verdict's own `tone` when it has one, else its error and warning counts. */
+export const toneOf = (v: RichVerdict): Tone => {
+  const t = (v as Extra).tone;
+  if (typeof t === 'string') {
+    if (/^(bad|error|danger|red|incomplete|broken)/i.test(t)) return 'bad';
+    if (/^(limit|partial|neutral)/i.test(t)) return 'limits';
+    if (/^(warn|caution|amber)/i.test(t)) return 'warn';
+    if (/^(ok|good|success|green|complete|fine)/i.test(t)) return 'ok';
+  }
+  return v.errors > 0 ? 'bad' : v.warnings > 0 ? 'warn' : 'ok';
+};
+/** True only when the verdict's own status says the build is complete. */
+export const saysComplete = (v: RichVerdict): boolean => typeof v.status === 'string' && /^\s*complete\b/i.test(v.status);
+
+/** The three states of an essentials row. */
+export type RowState = 'done' | 'missing' | 'optional';
+/** Reads `row.state` when the rules send it ("done", "missing", "optional, not fitted"), else today's `done` flag. */
+export function rowStateOf(item: { done?: unknown; state?: unknown }): RowState {
+  const st = typeof item.state === 'string' ? item.state.toLowerCase() : '';
+  if (/optional|not[-_ ]?fitted|skipped|n\/a/.test(st)) return 'optional';
+  if (/^(done|ok|fitted|complete|present|yes)/.test(st)) return 'done';
+  if (st) return 'missing';
+  return item.done === true ? 'done' : 'missing';
+}
 
 const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -35,7 +61,8 @@ export function BuildCheckPill() {
   const tone = toneOf(verdict);
   const { done, total, issueCount } = verdict;
   // the core words the status ("2 issues", "Complete, 1 suggestion"); the part after the comma is set quieter
-  const [status, ...rest] = verdict.status.split(', ');
+  const words = String(verdict.status ?? '').trim();
+  const [status, ...rest] = (words.charAt(0).toUpperCase() + words.slice(1)).split(', ');
   // a status that does not name the open issues ("Nothing here yet") still shows how many there are
   const extra = rest.join(', ') || (issueCount > 0 && !/issue/.test(status) ? plural(issueCount, 'issue') : '');
   return (
@@ -107,14 +134,28 @@ function IssueRow({ issue, onOpen }: { issue: RichIssue; onOpen?(): void }) {
   );
 }
 
-/** Green banner for a build with nothing left to fix. */
-function CompleteBanner() {
+/**
+ * The banner over a build with no open issue. Green "This build works. Nice." only when the verdict's status says
+ * complete, its tone is ok and every essentials row is in place. A build that works with limits gets a neutral banner
+ * with the verdict's own headline and its list of what the build cannot do. Anything else: no banner.
+ */
+function CompleteBanner({ verdict }: { verdict: RichVerdict }) {
+  const tone = toneOf(verdict);
+  if (!saysComplete(verdict) || (tone !== 'ok' && tone !== 'limits')) return null;
+  const rows = verdict.checklist.map(rowStateOf);
+  const all = tone === 'ok' && rows.every((r) => r === 'done');
+  const left = rows.filter((r) => r === 'optional').length;
+  const x = verdict as Extra;
+  const limits = Array.isArray(x.limits) ? x.limits.filter((l): l is string => typeof l === 'string' && l.trim().length > 0) : [];
+  const headline = typeof x.headline === 'string' && x.headline.trim() ? x.headline.trim() : 'Playable, with limits';
   return (
-    <div className="empty">
-      <span className="empty-badge"><IconCheck size={18} /></span>
+    <div className="empty" data-banner={all ? 'complete' : 'limits'}>
+      <span className="empty-badge">{all ? <IconCheck size={18} /> : <IconInfo size={18} />}</span>
       <div className="empty-copy">
-        <p className="empty-title">This build works. Nice.</p>
-        <p className="empty-text">Every deck, channel and connection it needs is in place.</p>
+        <p className="empty-title">{all ? 'This build works. Nice.' : `${headline}.`}</p>
+        {all ? <p className="empty-text">Every deck, channel and connection it needs is in place.</p>
+          : limits.length > 0 ? <ul className="empty-limits">{limits.map((l) => <li key={l}>{l}</li>)}</ul>
+          : <p className="empty-text">{left > 0 ? 'Some optional parts are not fitted. The essentials list shows which.' : 'The essentials list shows what is left out.'}</p>}
       </div>
     </div>
   );
@@ -122,10 +163,10 @@ function CompleteBanner() {
 
 /** Issues grouped by severity. Shared by the drawer and the Review step. */
 export function IssueList({ verdict, onOpen }: { verdict: RichVerdict; onOpen?(): void }) {
-  if (verdict.issues.length === 0) return <CompleteBanner />;
+  if (verdict.issues.length === 0) return <CompleteBanner verdict={verdict} />;
   return (
     <div className="issues">
-      {verdict.issueCount === 0 && <CompleteBanner />}
+      {verdict.issueCount === 0 && <CompleteBanner verdict={verdict} />}
       {SEVERITIES.map((sev) => {
         const list = verdict.issues.filter((i) => i.severity === sev.id);
         if (!list.length) return null;
@@ -144,25 +185,51 @@ export function IssueList({ verdict, onOpen }: { verdict: RichVerdict; onOpen?()
   );
 }
 
-/** The essentials for this base as a read-only list with check circles. Fixes live on the issue cards above. */
-function Essentials({ verdict }: { verdict: RichVerdict }) {
+const IconDash = () => (
+  <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M5.5 10h9" /></svg>
+);
+const ROW_WORDS: Record<RowState, string> = { done: 'In place', missing: 'Missing', optional: 'Optional, not fitted' };
+/** The words beside an optional row: the verdict's own note when it sends one. */
+const noteOf = (item: object): string => { const n = (item as { note?: unknown }).note; return typeof n === 'string' && n.trim() ? n.trim() : ROW_WORDS.optional; };
+
+/**
+ * The essentials for this base. Three states, each read from the verdict: in place (green tick), missing (open
+ * circle, what to do and its one-tap fix), optional and not fitted (grey, a dash). Shared by the drawer and Review.
+ */
+export function Essentials({ verdict }: { verdict: RichVerdict }) {
   if (verdict.checklist.length === 0) return null;
   return (
     <section className="essentials">
-      <h4 className="issues-head">Essentials</h4>
+      <h4 className="issues-head">Essentials<span className="num">{verdict.done} of {verdict.total}</span></h4>
       <ul className="checklist essentials-list">
-        {verdict.checklist.map((item) => (
-          <li key={item.id} className="check-item" data-done={item.done}>
-            <span className="check-mark" data-level={item.level}>{item.done && <span><IconCheck size={14} /></span>}</span>
-            <div className="check-text">
-              <span className="check-label">
-                {item.label}
-                {!item.done && item.level === 'recommended' && <span className="tag">Recommended</span>}
+        {verdict.checklist.map((item) => {
+          const state = rowStateOf(item);
+          const fixes = state === 'missing' ? fixesOf(item) : [];
+          return (
+            <li key={item.id} className="check-item" data-done={state === 'done'} data-state={state}>
+              <span className="check-mark" data-level={item.level} data-state={state} role="img" aria-label={state === 'optional' ? noteOf(item) : ROW_WORDS[state]}>
+                {state === 'done' ? <span><IconCheck size={14} /></span> : state === 'optional' ? <span><IconDash /></span> : null}
               </span>
-              {!item.done && <p className="check-hint">{item.hint}</p>}
-            </div>
-          </li>
-        ))}
+              <div className="check-text">
+                <span className="check-label">
+                  {item.label}
+                  {state === 'missing' && item.level === 'recommended' && <span className="tag">Recommended</span>}
+                  {state === 'optional' && <span className="tag tag-quiet">{noteOf(item)}</span>}
+                </span>
+                {state === 'missing' && item.hint && <p className="check-hint">{item.hint}</p>}
+                {fixes.length > 0 && (
+                  <div className="check-fixes">
+                    {fixes.map((fix, i) => (
+                      <button key={`${i}:${fix.label}`} type="button" className="btn btn-small btn-fill" onClick={() => { useBuilder.getState().setHighlight([]); applyFixWithToast(fix); }}>
+                        {fix.label || 'Fix'}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -173,8 +240,10 @@ export function IssuesDrawer() {
   const close = useUi((s) => s.closeSheets);
   const { done, total, issueCount, suggestions } = verdict;
   const tone = toneOf(verdict);
-  const summary = [
-    verdict.buildable ? 'Playable as is' : 'Not playable yet',
+  // the verdict's own headline when it sends one ("Playable, with limits"); today's shape gives the pieces instead
+  const headline = (verdict as Extra).summary ?? (verdict as Extra).headline;
+  const summary = typeof headline === 'string' && headline.trim() ? headline.trim() : [
+    !verdict.buildable ? 'Not playable yet' : issueCount > 0 ? 'Playable, with limits' : 'Playable as is',
     issueCount > 0 ? `${plural(issueCount, 'issue')} to fix` : '',
     suggestions > 0 ? plural(suggestions, 'suggestion') : '',
   ].filter(Boolean).join(' · ');

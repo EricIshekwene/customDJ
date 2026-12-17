@@ -161,7 +161,7 @@ export { inkWhite };
 /* ------------------------------------------------------------------ */
 
 /** flat ring whose UVs are polar (u = radius, v = angle): the tangent runs outward, so anisotropic highlights fan out across the grooves */
-function polarRing(r0: number, r1: number): THREE.BufferGeometry {
+export function polarRing(r0: number, r1: number): THREE.BufferGeometry {
   return cached(`polar2:${Math.round(r0)}:${Math.round(r1)}`, () => {
     const g = new THREE.RingGeometry(r0, r1, 96, 1).rotateX(-HALF);
     const pos = g.attributes.position, uv = g.attributes.uv as THREE.BufferAttribute;

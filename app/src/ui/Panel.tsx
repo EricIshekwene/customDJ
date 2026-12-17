@@ -15,6 +15,9 @@ import LayoutStep from './steps/Layout';
 import LookStep from './steps/Look';
 import ReviewStep from './steps/Review';
 import { COMPACT_QUERY, PHONE_QUERY, SLOW, copyBuildCode, useMedia, useUi } from './uiState';
+import { singleDeck } from './guide/flows';
+import { focusStage } from './guide/focus';
+import { chapterLabel, useChapters } from './guide/useChapters';
 
 const STEPS: Array<{ id: StepId; label: string; view: () => React.JSX.Element }> = [
   { id: 'base', label: 'Base', view: BaseStep },
@@ -52,6 +55,11 @@ export default function Panel() {
   const phone = useMedia(PHONE_QUERY);
   const compact = useMedia(COMPACT_QUERY);
   const canSave = useCanSavePicture();
+  // the Layout step is a sequence of chapters: Back and Next walk through them before they leave the step
+  const chapters = useChapters();
+  const base = useBuilder((s) => s.build.base);
+  const deckCount = useBuilder((s) => new Set(s.build.modules.filter((m) => m.deck !== undefined).map((m) => m.deck)).size);
+  const chapterKey = step === 'layout' ? chapters.current : '';
 
   const index = Math.max(0, STEPS.findIndex((s) => s.id === step));
   const [nav, setNav] = useState({ index, dir: 1 });
@@ -72,7 +80,26 @@ export default function Panel() {
     // once more when the old step has left and the new one is in: the list is at the top, so the model is full size
     const timers = [200, 450].map((ms) => window.setTimeout(top, ms));
     return () => timers.forEach((t) => window.clearTimeout(t));
-  }, [index]);
+  }, [index, chapterKey]);
+
+  // Camera per step. Layout: its chapters drive it. Connect: the sockets are on the back. Everything else: the whole unit.
+  useEffect(() => {
+    if (step === 'layout') return;
+    if (step === 'system') focusStage({ face: 'rear' });
+    else focusStage(null, { again: false });
+  }, [step]);
+  // Look: the camera goes to the thing being styled, and drifts slowly round it while options are tried
+  const lookFocus = step !== 'look' ? undefined : (e: React.SyntheticEvent): void => {
+    const title = (e.target as HTMLElement).closest?.('.section')?.querySelector('.section-title')?.textContent ?? '';
+    const { width: W, depth: D } = useBuilder.getState().build.chassis;
+    const whole = { x: 0, y: 0, w: W, h: D };
+    if (title === 'Body') focusStage({ rect: whole, face: 'front', orbit: true, pad: 30 }, { again: false });
+    else if (title === 'Faceplate' || title === 'Skin') focusStage({ rect: whole, face: 'top', orbit: true, pad: 10 }, { again: false });
+    else if (title === 'Side cheeks') focusStage({ rect: { x: 0, y: 0, w: Math.min(60, W / 4), h: D }, face: 'top', orbit: true, pad: 50 }, { again: false });
+    else if (title === 'Controls') focusStage({ rect: { x: W * 0.2, y: D * 0.2, w: W * 0.6, h: D * 0.6 }, face: 'top', orbit: true, pad: 20 }, { again: false });
+    else if (title === 'Lighting') focusStage({ rect: whole, face: 'top', orbit: true, pad: 40 }, { again: false });
+    else if (title) focusStage(null, { again: false });
+  };
   useEffect(() => { if (!phone) useUi.getState().setStageCollapsed(false); }, [phone]);
 
   // phone: the model shrinks to a slim strip while the options are scrolled and grows back at the top
@@ -124,9 +151,13 @@ export default function Panel() {
 
   const StepView = STEPS[index].view;
   const isLast = index === STEPS.length - 1;
+  const inLayout = step === 'layout';
+  const prevChapter = inLayout ? chapters.prevId : null;
+  const nextChapter = inLayout ? chapters.nextId : null;
+  const goChapter = (id: string) => { useUi.getState().closeSheets(); useBuilder.getState().select(null); chapters.go(id); };
 
   return (
-    <aside className="panel" aria-label="Options" data-compact={compact && !phone} data-phone={phone}>
+    <aside className="panel" aria-label="Options" data-compact={compact && !phone} data-phone={phone} data-base={base} data-one-deck={singleDeck(base, deckCount)}>
       {/* three floating pieces on the shared studio background: status card, main card, footer bar.
           On a phone the first two join into one rounded sheet (.panel-sheet). */}
       <div className="panel-sheet">
@@ -165,7 +196,7 @@ export default function Panel() {
           )}
           {/* the incoming step slides in from 12px to the side: clipped here, so the list is never wider than its
               scroller, not even while it moves (it used to measure 4 to 12px too wide during the slide) */}
-          <div className="step-clip">
+          <div className="step-clip" onPointerDownCapture={lookFocus} onFocusCapture={lookFocus}>
           <AnimatePresence mode="wait" initial={false} custom={dir}>
             <motion.div
               key={step} className="step" custom={dir}
@@ -199,7 +230,11 @@ export default function Panel() {
       </div>
 
       <footer className="panel-foot">
-        <button type="button" className="btn btn-quiet" disabled={index === 0} onClick={() => go(STEPS[index - 1].id)}>
+        <button
+          type="button" className="btn btn-quiet" disabled={index === 0 && !prevChapter}
+          aria-label={prevChapter ? `Back: ${chapterLabel(chapters, prevChapter)}` : index > 0 ? `Back: ${STEPS[index - 1].label}` : 'Back'}
+          onClick={() => (prevChapter ? goChapter(prevChapter) : go(STEPS[index - 1].id))}
+        >
           <IconChevronLeft size={16} />Back
         </button>
         {phone && <div className="foot-price"><PriceTicker /></div>}
@@ -208,6 +243,11 @@ export default function Panel() {
           canSave
             ? <button type="button" className="btn btn-primary" onClick={savePicture}><IconPicture />Save picture</button>
             : <button type="button" className="btn btn-primary" onClick={copyBuildCode}><IconCopy size={16} />Copy build code</button>
+        ) : nextChapter ? (
+          <button type="button" className="btn btn-primary" data-next="chapter" aria-label={`Next: ${chapterLabel(chapters, nextChapter)}`} onClick={() => goChapter(nextChapter)}>
+            {/* a phone shares the bar with the estimate: the chapter name alone, cut with an ellipsis when long */}
+            <span className="next-label">{phone ? '' : 'Next: '}{chapterLabel(chapters, nextChapter)}</span><IconChevronRight size={16} />
+          </button>
         ) : (
           <button type="button" className="btn btn-primary" onClick={() => go(STEPS[index + 1].id)}>
             Next: {STEPS[index + 1].label}<IconChevronRight size={16} />

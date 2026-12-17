@@ -9,7 +9,7 @@
  * Pure and total: never throws, never returns NaN, works on an empty build.
  */
 import { isControl, screenAreaSqIn, screenDiagonalIn } from '../primitives';
-import { deriveConnectors } from '../system';
+import { batteryPack, deriveConnectors } from '../system';
 import type { Connector, PriceBreakdown, PriceLine, Primitive, ResolvedBuild } from '../types';
 import { ANCHORS } from './anchors';
 import type { AnchorClass } from './anchors';
@@ -43,13 +43,14 @@ function jogAssemblyCost(diameter: number): number {
 export function pricePrimitive(p: Primitive): number {
   switch (p.kind) {
     case 'button':
-      return cents(pick(COST.button.style, p.style) + pick(COST.button.led, p.led));
+      return cents(pick(COST.button.style, p.style) + pick(COST.button.led, p.led) + (p.size === 'large' ? fin(COST.button.large) : 0));
     case 'pad':
       return cents(fin(COST.pad.base) + pick(COST.pad.led, p.led) + (p.velocity ? fin(COST.pad.velocity) : 0) + pick(COST.pad.material, p.material));
     case 'knob':
-      return cents(fin(COST.knob.pot) + (p.detent ? fin(COST.knob.detent) : 0) + (p.ledRing ? fin(COST.knob.ledRing) : 0) + pick(COST.knob.cap, p.cap));
+      return cents(fin(COST.knob.pot) + (p.detent ? fin(COST.knob.detent) : 0) + (p.ledRing ? fin(COST.knob.ledRing) : 0) + (p.tickRing ? fin(COST.knob.tickRing) : 0) + pick(COST.knob.cap, p.cap));
     case 'encoder':
-      return cents(fin(COST.encoder.base) + (p.push ? fin(COST.encoder.push) : 0) + (p.ledRing ? fin(COST.encoder.ledRing) : 0) + pick(COST.encoder.cap, p.cap));
+      // a value ring (ledRing) already lights the base: the base ring is only charged without it
+      return cents(fin(COST.encoder.base) + (p.push ? fin(COST.encoder.push) : 0) + (p.ledRing ? fin(COST.encoder.ledRing) : pick(COST.encoder.ring, p.ring ?? 'none')) + pick(COST.encoder.cap, p.cap));
     case 'fader': {
       const tech = (COST.fader.tech as Record<string, { base: number; perMm: number }>)[p.tech];
       return cents(fin(tech?.base) + fin(tech?.perMm) * pos(p.travel) + pick(COST.fader.cap, p.cap));
@@ -58,6 +59,7 @@ export function pricePrimitive(p: Primitive): number {
       return cents(
         jogAssemblyCost(pos(p.diameter)) + pick(COST.jog.top, p.top) + pick(COST.jog.side, p.side) + pick(COST.jog.ring, p.ring)
         + pick(COST.jog.center, p.center) + (p.motorized ? fin(COST.jog.motorized) : 0) + (p.tensionAdjust ? fin(COST.jog.tensionAdjust) : 0)
+        + (p.rim ? pick(COST.jog.rim, p.rim) : 0) + (p.slipmat && p.slipmat !== 'none' ? fin(COST.jog.slipmat) : 0)
         + (p.record ? (p.strobeDots ? fin(COST.platter.strobe) : 0) + pick(COST.platter.mat, p.platterMat ?? 'none') - (p.drive === 'belt' && p.motorized ? fin(COST.platter.beltDriveSaving) : 0) : 0),
       );
     case 'tonearm':
@@ -69,10 +71,13 @@ export function pricePrimitive(p: Primitive): number {
       return cents(fin(COST.xypad.base) + fin(COST.xypad.perSqIn) * area + (p.surface === 'grid' ? fin(COST.xypad.perLed) * pos(p.ledCols ?? 0) * pos(p.ledRows ?? 0) : 0));
     }
     case 'screen': {
-      const area = screenAreaSqIn(pos(p.w), pos(p.h));
-      return cents(fin(COST.screen.base) + fin(COST.screen.perSqIn) * area + (p.touch ? fin(COST.screen.touchPerSqIn) * area : 0));
+      const area = screenAreaSqIn(pos(p.w), pos(p.h)) * (p.shape === 'round' ? Math.PI / 4 : 1);
+      const round = p.shape === 'round' ? fin(COST.screen.roundAdder) : 0;
+      if (p.content === 'text') return cents(fin(COST.screen.textBase) + fin(COST.screen.textPerSqIn) * area + round);
+      return cents(fin(COST.screen.base) + fin(COST.screen.perSqIn) * area + (p.touch ? fin(COST.screen.touchPerSqIn) * area : 0) + round);
     }
     case 'meter':
+      if (p.style === 'needle') return cents(fin(COST.meter.needle) * (p.stereo ? 2 : 1));
       return cents(fin(COST.meter.perSegment) * pos(p.segments) * (p.stereo ? fin(COST.meter.stereoMultiplier) : 1));
     case 'touchstrip':
       return cents(fin(COST.touchstrip.base) + fin(COST.touchstrip.perMm) * pos(p.length) + (p.leds ? fin(COST.touchstrip.leds) : 0));
@@ -98,8 +103,12 @@ const mm = (v: number): string => `${Math.round(pos(v))} mm`;
 function describe(p: Primitive): PartDesc | null {
   switch (p.kind) {
     case 'button': {
-      const style = { rubber: 'rubber button', hard: 'hard-cap button', tact: 'mini button', arcade: 'arcade button' }[p.style] ?? 'button';
-      const one = cap1(`${LED_WORD[p.led] ?? ''}${style}`);
+      if (p.style === 'backlit') {
+        const key = p.size === 'large' ? 'Large backlit key' : 'Backlit key';
+        return { group: 'controls', one: key, many: `${key}s` };
+      }
+      const style = ({ rubber: 'rubber button', hard: 'hard-cap button', tact: 'mini button', arcade: 'arcade button' } as Record<string, string>)[p.style] ?? 'button';
+      const one = cap1(`${p.size === 'large' ? 'large ' : ''}${LED_WORD[p.led] ?? ''}${style}`);
       return { group: 'controls', one, many: `${one}s` };
     }
     case 'pad': {
@@ -115,7 +124,7 @@ function describe(p: Primitive): PartDesc | null {
     case 'encoder': {
       const capName = { 'soft-touch': 'soft-touch', aluminum: 'aluminum', knurled: 'knurled metal' }[p.cap] ?? '';
       const kind = p.push ? 'push encoder' : 'encoder';
-      const tail = p.ledRing ? ' with light ring' : '';
+      const tail = p.ledRing ? ' with light ring' : p.ring && p.ring !== 'none' ? ` with ${p.ring === 'rgb' ? 'colour' : p.ring} base ring` : '';
       return { group: 'controls', one: cap1(`${capName} ${kind}${tail}`.trim()), many: cap1(`${capName} ${kind}s${tail}`.trim()) };
     }
     case 'fader': {
@@ -139,21 +148,35 @@ function describe(p: Primitive): PartDesc | null {
       }
       const what = p.motorized ? 'motorized platter' : 'jog wheel';
       const extras = [p.top === 'vinyl' ? 'vinyl top' : p.top === 'acrylic' ? 'acrylic top' : p.top === 'touch-metal' ? 'metal touch top' : '',
-        p.center === 'lcd' ? 'centre display' : '', p.ring !== 'none' ? 'light ring' : ''].filter(Boolean);
+        p.center === 'lcd' ? 'centre display' : p.center === 'screen-round' ? 'round centre screen' : '', p.ring !== 'none' ? 'light ring' : '',
+        p.rim === 'strobe' ? 'strobe rim' : p.rim === 'ribbed' ? 'ribbed rim' : '', p.slipmat && p.slipmat !== 'none' ? 'slipmat' : ''].filter(Boolean);
       const tail = extras.length ? ` (${extras.join(', ')})` : '';
       return { group: 'jogs', one: `${mm(p.diameter)} ${what}${tail}`, many: `${mm(p.diameter)} ${what}s${tail}` };
     }
     case 'screen': {
+      if (p.content === 'text') {
+        const what = `${p.lines === 2 ? 'Two-line' : 'One-line'} text display, ${mm(p.w)}`;
+        return { group: 'screens', one: what, many: `${p.lines === 2 ? 'Two-line' : 'One-line'} text displays, ${mm(p.w)}` };
+      }
+      if (p.shape === 'round') {
+        const what = `${mm(p.w)} round ${p.touch ? 'touchscreen' : 'display'}`;
+        return { group: 'screens', one: what, many: `${what}s` };
+      }
       const diag = screenDiagonalIn(pos(p.w), pos(p.h)).toFixed(1);
       const what = p.touch ? 'touchscreen' : 'display';
       return { group: 'screens', one: `${diag}-inch ${what}`, many: `${diag}-inch ${what}s` };
     }
     case 'meter':
+      if (p.style === 'needle') return { group: 'controls', one: p.stereo ? 'Stereo needle level meter' : 'Needle level meter', many: p.stereo ? 'Stereo needle level meters' : 'Needle level meters' };
       return { group: 'controls', one: `${pos(p.segments)}-segment ${p.stereo ? 'stereo ' : ''}level meter`, many: `${pos(p.segments)}-segment ${p.stereo ? 'stereo ' : ''}level meters` };
     case 'touchstrip':
       return { group: 'controls', one: p.leds ? 'Lit touch strip' : 'Touch strip', many: p.leds ? 'Lit touch strips' : 'Touch strips' };
     case 'switch': {
-      const names = { toggle: ['Toggle switch', 'Toggle switches'], slide: ['Slide switch', 'Slide switches'], rotary: ['Rotary selector', 'Rotary selectors'], paddle: ['Effect paddle', 'Effect paddles'] } as const;
+      if (p.style === 'slot') return p.media === 'sd' ? { group: 'controls', one: 'SD card slot on the panel', many: 'SD card slots on the panel' } : { group: 'controls', one: 'USB media slot on the panel', many: 'USB media slots on the panel' };
+      const names: Record<string, readonly [string, string]> = {
+        toggle: ['Toggle switch', 'Toggle switches'], slide: ['Slide switch', 'Slide switches'], rotary: ['Rotary selector', 'Rotary selectors'], paddle: ['Effect paddle', 'Effect paddles'],
+        joystick: ['Thumb stick', 'Thumb sticks'], lever: ['Long-throw lever', 'Long-throw levers'],
+      };
       const n = names[p.style] ?? ['Switch', 'Switches'];
       return { group: 'controls', one: n[0], many: n[1] };
     }
@@ -180,6 +203,7 @@ const CONNECTOR_LABEL: Record<Connector, [string, string]> = {
   'dc-in': ['DC power socket', 'DC power sockets'],
   iec: ['Mains power inlet', 'Mains power inlets'],
   'ground-post': ['Turntable ground post', 'Turntable ground posts'],
+  'midi-din': ['MIDI socket', 'MIDI sockets'],
 };
 
 const MATERIAL_NAME = { abs: 'ABS', polycarbonate: 'Polycarbonate', aluminum: 'Aluminum', steel: 'Steel' } as const;
@@ -204,8 +228,11 @@ export function estimatePowerW(r: ResolvedBuild): number {
       case 'button':
       case 'pad': w += led(p.led); break;
       case 'knob':
-      case 'encoder': if (p.ledRing) w += RING_LEDS * fin(P.perLedSingle); break;
-      case 'meter': w += pos(p.segments) * (p.stereo ? 2 : 1) * fin(P.perLedSingle); break;
+      case 'encoder':
+        if (p.ledRing) w += RING_LEDS * fin(P.perLedSingle);
+        else if (p.kind === 'encoder' && p.ring && p.ring !== 'none') w += fin(P.encoderRing);
+        break;
+      case 'meter': w += p.style === 'needle' ? fin(P.needleMeter) * (p.stereo ? 2 : 1) : pos(p.segments) * (p.stereo ? 2 : 1) * fin(P.perLedSingle); break;
       case 'touchstrip': if (p.leds) w += Math.round(pos(p.length) / STRIP_LED_PITCH) * fin(P.perLedSingle); break;
       case 'screen': w += screenAreaSqIn(pos(p.w), pos(p.h)) * fin(P.perScreenSqIn); break;
       case 'xypad':
@@ -215,6 +242,7 @@ export function estimatePowerW(r: ResolvedBuild): number {
       case 'jog':
         if (p.ring !== 'none') w += fin(P.jogRing);
         if (p.center === 'lcd') w += JOG_LCD_SQIN * fin(P.perScreenSqIn);
+        if (p.center === 'screen-round') w += screenAreaSqIn(pos(p.diameter) * 0.4, pos(p.diameter) * 0.4) * (Math.PI / 4) * fin(P.perScreenSqIn);
         if (p.motorized) w += p.record && p.drive === 'belt' ? fin(P.beltPlatter) : fin(P.motorizedJog);
         break;
       default: break;
@@ -243,6 +271,8 @@ export function estimateWeightKg(r: ResolvedBuild): number {
   const wallCm2 = (2 * (pos(c.width) + pos(c.depth)) * pos(c.height)) / 100;
   kg += wallCm2 * pick(W.wallPerCm2, c.material);
   kg += pick(W.powerSupply, r.build.system.power);
+  // a battery build carries its cells: the pack is sized for the build's own power draw
+  if (r.build.system.power === 'battery') kg += fin(batteryPack(estimatePowerW(r)).weightKg);
   return Math.round(fin(kg) * 100) / 100;
 }
 
@@ -341,8 +371,9 @@ export function priceBuild(r: ResolvedBuild): PriceBreakdown {
     add('electronics', 'audio', name, 1, pick(E.audio, system.audio));
   }
   if (standaloneLike(r)) add('electronics', 'compute', 'Standalone player computer', 1, fin(E.standaloneCompute));
-  const psu = pick(E.power, system.power);
-  if (psu > 0) add('electronics', 'power', system.power === 'internal-psu' ? 'Internal power supply' : 'External power adapter', 1, psu);
+  const cells = system.power === 'battery' ? pos(batteryPack(estimatePowerW(r)).cells) : 0;
+  const psu = pick(E.power, system.power) + cells * fin(E.batteryCell);
+  if (psu > 0) add('electronics', 'power', system.power === 'internal-psu' ? 'Internal power supply' : system.power === 'battery' ? 'Rechargeable battery' : 'External power adapter', 1, psu);
   if (system.link) add('electronics', 'link', 'Network link interface', 1, fin(E.link));
 
   /* I/O sockets and input stages */

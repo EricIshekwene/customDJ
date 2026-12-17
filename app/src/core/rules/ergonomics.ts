@@ -142,7 +142,8 @@ const stems: Rule = rule('workflow.stems', ALL_BASES, (r) => {
   if (!r.decks.some((d) => r.deckCaps[d].has('deck.stems'))) return [];
   const standalone = isStandalone(r);
   return [issue('workflow.stems', {
-    severity: standalone ? 'warning' : 'info', category: 'workflow',
+    // a note about what the unit needs inside (and pays for), with nothing to fix: a suggestion in both modes
+    severity: 'info', category: 'workflow',
     title: standalone ? 'Stems need serious built-in computing power' : 'Stems need DJ software that supports them',
     detail: standalone
       ? 'Splitting a track into vocals, drums and bass in real time is heavy work for a standalone unit. The built-in computer is part of your price estimate.'

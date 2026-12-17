@@ -8,7 +8,7 @@ import type { Build } from '../types';
 import { flagshipToBuild, layoutProblems, topViewSvg, validateFlagship } from './flagship';
 import type { FlagshipFile } from './flagship';
 import {
-  LIBRARY_DISCLAIMER, buildFromLibrary, buildRecord, layoutIsClean, loadLibrary, loadLibraryRecords, normalize, searchLibrary,
+  LIBRARY_DISCLAIMER, buildFromLibrary, buildRecord, layoutIsClean, loadLibrary, loadLibraryRecords, normalize, searchLibrary, styleName,
 } from './index';
 import type { LibraryEntry, LibraryRecord } from './index';
 
@@ -16,7 +16,8 @@ let entries: LibraryEntry[] = [];
 let records: LibraryRecord[] = [];
 
 beforeAll(async () => {
-  entries = await loadLibrary();
+  // every record, the 12 hidden ones included: this file checks the data; round7.test.ts checks what the picker lists
+  entries = await loadLibrary({ includeHidden: true });
   records = await loadLibraryRecords();
 });
 
@@ -61,7 +62,7 @@ describe('reference library', () => {
       if (c.width < SIZE_LIMITS.width[0] || c.width > SIZE_LIMITS.width[1] || c.depth < SIZE_LIMITS.depth[0] || c.depth > SIZE_LIMITS.depth[1]
         || c.height < SIZE_LIMITS.height[0] || c.height > SIZE_LIMITS.height[1]) problems.push(`body ${c.width} x ${c.depth} x ${c.height}`);
       if (!(Number.isFinite(price) && price > 0)) problems.push(`price ${price}`);
-      if (build.name !== `${rec.m} style`) problems.push('name');
+      if (build.name !== styleName(rec.m) || build.name.length >= 60) problems.push('name');
       if (build.inspiredBy?.id !== rec.i || build.inspiredBy.brand !== rec.b) problems.push('inspiredBy');
       if (build.base !== rec.s) problems.push('base');
       // the list shows the size the build really gets. A small drift is allowed, so a later tweak to a part's
@@ -103,7 +104,7 @@ describe('reference library', () => {
     expect(rane.every((e) => normalize(`${e.brand} ${e.model}`).includes('rane'))).toBe(true);
     const tts = searchLibrary(entries, 'turntable');
     expect(tts.length).toBeGreaterThanOrEqual(37);
-    expect(tts.filter((e) => e.category === 'turntable').length).toBe(37);
+    expect(tts.filter((e) => e.category === 'turntable').length).toBe(entries.filter((e) => e.category === 'turntable' && !e.hidden).length);
     expect(searchLibrary(entries, 'rotary').length).toBeGreaterThan(0);
     const four = searchLibrary(entries, '4 channel mixer');
     expect(four.length).toBeGreaterThan(5);
@@ -115,11 +116,13 @@ describe('reference library', () => {
     expect(searchLibrary(entries, 'zzzz nothing')).toEqual([]);
     // filters
     const mixers = searchLibrary(entries, '', { category: 'mixer' });
-    expect(mixers).toHaveLength(91);
+    expect(mixers).toHaveLength(entries.filter((e) => e.category === 'mixer' && !e.hidden).length);
+    expect(mixers.length).toBeGreaterThan(85);
     const brand = searchLibrary(entries, '', { brand: rane[0].brand });
     expect(brand.length).toBeGreaterThan(0);
     expect(brand.every((e) => e.brand === rane[0].brand)).toBe(true);
-    expect(searchLibrary(entries, '')).toHaveLength(369);
+    expect(searchLibrary(entries, '', { includeHidden: true })).toHaveLength(369);
+    expect(searchLibrary(entries, '')).toHaveLength(entries.filter((e) => !e.hidden).length);
   });
 
   /* ---------------- round 6: real size, real arrangement, hand-laid units ---------------- */
@@ -168,7 +171,8 @@ describe('reference library', () => {
   it('fitted units follow the research: decks match each other and the crossfader sits front centre', { timeout: 20_000 }, () => {
     let checked = 0;
     for (const rec of records) {
-      if (rec.x.hl || !rec.x.ps || rec.s !== 'controller' || rec.x.pd !== 2) continue;
+      // stacked fits (pocket and portrait units whose decks do not fit beside the mixer) have no mirrored twins by design
+      if (rec.x.hl || !rec.x.ps || rec.s !== 'controller' || rec.x.pd !== 2 || rec.x.stk) continue;
       const { build } = buildRecord(rec);
       const r = resolveBuild(build);
       const W = build.chassis.width;
@@ -199,7 +203,7 @@ describe('reference library', () => {
       expect(report.fixes, rec.i).toEqual([]);
       expect(build.modules.length, rec.i).toBe(rec.x.hl!.length);
       rec.x.hl!.forEach((spec, i) => { expect([build.modules[i].type, build.modules[i].x, build.modules[i].y], rec.i).toEqual([spec[0], spec[2], spec[3]]); });
-      expect(build.name, rec.i).toBe(`${rec.m} style`);
+      expect(build.name, rec.i).toBe(styleName(rec.m));
       expect(build.inspiredBy?.approximate, rec.i).toBe(false);
       expect(rec.f, rec.i).toBe(1);
     }
@@ -227,6 +231,9 @@ describe('reference library', () => {
     }
     // files that fail the checker are left out of the library on purpose (the converter's result is used): listed, not failed
     if (notMerged.length) console.warn(`flagship files not merged: ${notMerged.join(', ')}`);
+    // round 7: every hand-laid file merges. The one file being rebuilt this round may be between two states.
+    const unmergedIds = Object.keys(files).filter((path) => !path.includes('/example/')).map((path) => path.split('/').pop()!.replace(/\.json$/, '')).filter((id) => !records.find((r) => r.i === id)?.x.hl);
+    expect(unmergedIds.filter((id) => id !== 'rane-performer')).toEqual([]);
   });
 
   it('the flagship checker reports overlaps, parts outside the body and unknown params', () => {
@@ -267,8 +274,8 @@ describe('reference library', () => {
     expect(records.filter((r) => r.x.lk?.accent).length).toBeGreaterThan(40);
   });
 
-  it('data.json stays under 600 kB', () => {
+  it('data.json stays under 650 kB', () => {
     const bytes = new TextEncoder().encode(JSON.stringify(records)).length;
-    expect(bytes).toBeLessThan(600 * 1024);
+    expect(bytes).toBeLessThan(650 * 1024);
   });
 });

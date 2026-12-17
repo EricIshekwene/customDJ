@@ -10,11 +10,18 @@ import { removeComponent, useUi, usd } from './uiState';
 /** Id of the last toast raised through showUndoToast. The shared toast state only carries text. */
 let undoableId = 0;
 
-/** Shows a toast that offers "Undo" for the change that was just made. */
-export function showUndoToast(text: string): void {
+/** Id of a toast that stays longer: a whole build was replaced, and Undo is the only way back to the old one. */
+let longId = 0;
+/** How long a toast with Undo stays, and how long after a build was replaced (a real unit, a template, a build code). */
+const UNDO_MS = 5000;
+export const LOAD_UNDO_MS = 9000;
+
+/** Shows a toast that offers "Undo" for the change that was just made. `long` keeps it for 9 seconds (after a load: at least 8). */
+export function showUndoToast(text: string, long = false): void {
   const ui = useUi.getState();
   ui.showToast(text);
   undoableId = useUi.getState().toast?.id ?? 0;
+  if (long) longId = undoableId;
 }
 
 /** "Play & Cue" reads "Play and cue" in a sentence: plain words, sentence case. */
@@ -142,16 +149,66 @@ const IconUndoSmall = () => (
   </svg>
 );
 
+/** The part a finished drag on the model moved, or null: same parts, same body, and only positions differ. */
+function movedPart(before: Build, after: Build): string | null {
+  if (before === after || before.modules.length !== after.modules.length) return null;
+  if (before.chassis.width !== after.chassis.width || before.chassis.depth !== after.chassis.depth) return null;
+  let found: string | null = null;
+  let count = 0;
+  for (let i = 0; i < after.modules.length; i++) {
+    const a = before.modules[i], b = after.modules[i];
+    if (a === b) continue;
+    if (a.id !== b.id || a.type !== b.type || a.rot !== b.rot || a.params !== b.params) return null;
+    if (a.x === b.x && a.y === b.y) continue;
+    count += 1;
+    found = found ?? b.type;
+  }
+  if (!found) return null;
+  return count > 1 ? `${count} parts` : plainName(getModuleDef(found)?.name ?? 'part');
+}
+let watchingMoves = false;
+/** The build the last "Moved ..." toast was shown for: one toast per finished drag, whichever signal comes first. */
+let announcedMove: Build | null = null;
+/**
+ * A part dragged on the 3D model: say so, with Undo. Three signals, the first one wins: the store's own report
+ * (`lastLayout` with `drag` and the part's name in `moved`), the end of a gesture, and the end of a drag on the model
+ * (the 3D view lowers `dragging` when the pointer lets go). Only a change of positions counts.
+ */
+function watchMoves(): void {
+  if (watchingMoves) return;
+  watchingMoves = true;
+  const say = (build: Build, name: string): void => {
+    if (announcedMove === build) return;
+    announcedMove = build;
+    showUndoToast(`Moved ${name}`);
+  };
+  useBuilder.subscribe((s, prev) => {
+    const report = s.lastLayout as (null | { drag?: unknown; moved?: unknown });
+    if (report && report !== (prev.lastLayout as unknown) && report.drag === true) {
+      say(s.build, typeof report.moved === 'string' && report.moved.trim() ? plainName(report.moved) : 'part');
+      return;
+    }
+    const gestureEnded = prev.gestureOpen && !s.gestureOpen;
+    const dragEnded = prev.dragging && !s.dragging;
+    if (!gestureEnded && !dragEnded) return;
+    const base = s.past[s.past.length - 1];
+    if (!base) return;
+    const name = movedPart(base, s.build);
+    if (name) say(s.build, name);
+  });
+}
+
 export default function Toast() {
   const toast = useUi((s) => s.toast);
   const clearToast = useUi((s) => s.clearToast);
   const canUndo = useBuilder((s) => s.past.length > 0);
   useEffect(watchBigJumps, []);
+  useEffect(watchMoves, []);
   // a toast is undoable when it was raised for a change, or when its own text points at undo
   const undoable = !!toast && canUndo && (toast.id === undoableId || /\bundo\b/i.test(toast.text));
   useEffect(() => {
     if (!toast) return;
-    const t = window.setTimeout(() => clearToast(toast.id), undoable ? 5000 : 2600);
+    const t = window.setTimeout(() => clearToast(toast.id), undoable ? (toast.id === longId || /^(Started from|Started over|Build loaded|Loaded|Opened)\b/.test(toast.text) ? LOAD_UNDO_MS : UNDO_MS) : 2600);
     return () => window.clearTimeout(t);
   }, [toast, clearToast, undoable]);
   return (

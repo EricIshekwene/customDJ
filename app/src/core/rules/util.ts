@@ -94,12 +94,21 @@ export function modulesOfType(r: ResolvedBuild, type: string, where: { deck?: nu
  * "Add this section" fix. Returns undefined when that section is already there for the same deck / channel
  * (adding a second copy would not help — the section exists but is configured without the missing control).
  */
-export function addFix(r: ResolvedBuild, type: string, label: string, where: { deck?: number; channel?: number } = {}): LabelledFix | undefined {
+export function addFix(r: ResolvedBuild, type: string, label: string, where: { deck?: number; channel?: number } = {}, params?: Record<string, string | number | boolean>): LabelledFix | undefined {
   if (modulesOfType(r, type, where).length > 0) return undefined;
-  const fix: LabelledFix = { kind: 'addModule', type, label };
+  const fix: LabelledFix & { kind: 'addModule' } = { kind: 'addModule', type, label };
   if (where.deck !== undefined) fix.deck = where.deck;
   if (where.channel !== undefined) fix.channel = where.channel;
+  if (params && Object.keys(params).length > 0) fix.params = params;
   return fix;
+}
+
+/**
+ * "Add a master section" that fits this build: without a booth output the booth knob is left off, so the fix never
+ * trades one warning for another (review R4-2).
+ */
+export function masterFix(r: ResolvedBuild, label: string): LabelledFix | undefined {
+  return addFix(r, 'master', label, {}, hasAudio(r) && !r.build.system.boothOut ? { booth: false } : undefined);
 }
 
 /** deck number a module belongs to (deck scope only) */

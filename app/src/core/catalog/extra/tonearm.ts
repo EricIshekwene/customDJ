@@ -29,6 +29,7 @@ export const tonearm: ModuleDef = {
       opt('j', 'J-shaped', 'One bend near the needle. Common on hi-fi and older decks.'),
     ], { help: 'The shape of the arm tube.' }),
     select('length', 'Arm length', 'Size', '230', [
+      opt('150', 'Mini (150 mm)', 'Portable decks with a 7-inch platter.'),
       opt('200', 'Short (200 mm)', 'Straight scratch arms and compact decks.'),
       opt('230', 'Standard 9 inch (230 mm)', 'The size on nearly every DJ turntable.'),
       opt('250', 'Long (250 mm)', 'Tracks a touch better. Needs a deeper deck.'),
@@ -45,18 +46,19 @@ export const tonearm: ModuleDef = {
     color('color', 'Arm colour', 'Look'),
   ],
   layout(p, ctx) {
-    const length = clamp(num(p, 'length', 230), 180, 260);
+    const length = clamp(num(p, 'length', 230), 120, 260);
+    const mini = length < 180;
     const heightRing = bool(p, 'heightRing', true);
     const counterweight = bool(p, 'counterweight', true);
     const antiSkate = bool(p, 'antiSkate', true);
     const cueLever = bool(p, 'cueLever', true);
     const shape = oneOf(str(p, 'shape', 's'), SHAPES, 's');
-    const base = heightRing ? 60 : 44;
+    const base = mini ? (heightRing ? 44 : 32) : heightRing ? 60 : 44;
     // room around the pivot, mm: toward the platter (left), away from it (right), behind and in front
     // (the dial and the lever sit on the base plate, inside its circle, so a pitch fader can stand right beside it)
     const left = Math.max(base / 2, shape === 'straight' ? 14 : 26);
     const right = base / 2;
-    const back = Math.max(base / 2, counterweight ? 68 : 0);
+    const back = Math.max(base / 2, counterweight ? (mini ? 46 : 68) : 0);
     const front = length + 14;
     const arm: TonearmPrim = {
       id: 'tonearm', kind: 'tonearm', x: SIDE + left, y: PAD + back, rot: 180, role: 'tt-tonearm', legendPos: 'none',

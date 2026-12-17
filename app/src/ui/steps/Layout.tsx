@@ -1,17 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
+import type { BaseKind } from '../../core/types';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useBuilder, useResolved } from '../../core/store';
 import type { ResolvedModule } from '../../core/types';
 import { fixesOf, useCheck } from '../check';
 import type { LabelledFix, RichChecklistItem, RichIssue } from '../check';
 import { Section, StepTitle } from '../controls/Section';
-import { IconCheck, IconChevronDown, IconChevronRight, IconDuplicate, IconFit, IconPlus, IconSparkle, IconTarget, IconTrash, PartGlyph } from '../icons';
+import { IconCheck, IconChevronDown, IconChevronRight, IconDuplicate, IconFit, IconList, IconPlus, IconSparkle, IconTarget, IconTrash, PartGlyph } from '../icons';
 import Inspector from '../Inspector';
 import { beginPartDrag } from '../dragPart';
 import { applyFixWithToast, autoArrangeWithToast, estimateMove, fitBodyWithToast, plainName, removeWithToast, showUndoToast } from '../Toast';
 import { useUi } from '../uiState';
 import { PlayLock } from '../PlayLock';
 import { useTapWord } from '../pointerWords';
+import { ChapterNav, ChapterView } from '../guide/Chapters';
+import { ALL_PARTS, singleDeck } from '../guide/flows';
+import { cancelFocus, focusStage, glowParts } from '../guide/focus';
+import { useGuide } from '../guide/state';
+import { useChapters } from '../guide/useChapters';
 
 /** The essentials for this base. `done` and `total` come from the build check, the same numbers the pill shows. */
 function Checklist({ items, issues, done, total }: { items: RichChecklistItem[]; issues: RichIssue[]; done: number; total: number }) {
@@ -119,11 +125,15 @@ function duplicatePart(m: ResolvedModule): void {
 
 interface Group { key: string; label: string; modules: ResolvedModule[] }
 
-function groupModules(modules: ResolvedModule[]): Group[] {
+/** What the deck parts are called on gear with one implicit deck: nothing there is ever numbered as a deck. */
+const ONE_DECK_LABEL: Partial<Record<BaseKind, string>> = { turntable: 'Turntable parts', player: 'Player parts', addon: 'Parts' };
+
+function groupModules(modules: ResolvedModule[], base: BaseKind): Group[] {
   const groups: Group[] = [];
   const decks = [...new Set(modules.filter((m) => m.def.scope === 'deck').map((m) => m.placed.deck ?? 1))].sort((a, b) => a - b);
+  const single = singleDeck(base, decks.length);
   for (const d of decks) {
-    groups.push({ key: `deck-${d}`, label: `Deck ${d}`, modules: modules.filter((m) => m.def.scope === 'deck' && (m.placed.deck ?? 1) === d) });
+    groups.push({ key: `deck-${d}`, label: single ? ONE_DECK_LABEL[base] ?? 'Parts' : `Deck ${d}`, modules: modules.filter((m) => m.def.scope === 'deck' && (m.placed.deck ?? 1) === d) });
   }
   const channels = modules.filter((m) => m.def.scope === 'channel').sort((a, b) => (a.placed.channel ?? 1) - (b.placed.channel ?? 1));
   if (channels.length) groups.push({ key: 'channels', label: 'Mixer channels', modules: channels });
@@ -146,7 +156,8 @@ function ModuleRow({ module, selected }: { module: ResolvedModule; selected: boo
     <motion.li
       ref={ref} layout="position" className="module" data-selected={selected}
       initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }}
-      onPointerEnter={() => a.hover(placed.id)} onPointerLeave={() => a.hover(null)}
+      onPointerEnter={(e) => { a.hover(placed.id); if (e.pointerType === 'mouse' && !selected) focusStage({ moduleIds: [placed.id], pad: 40 }, { delay: 400, again: false }); }}
+      onPointerLeave={() => { a.hover(null); cancelFocus(); }}
     >
       <div className="module-row">
         <button
@@ -182,19 +193,34 @@ function ModuleRow({ module, selected }: { module: ResolvedModule; selected: boo
   );
 }
 
-export default function LayoutStep() {
+/** What the add row promises, in the words of each kind of gear. */
+const ADD_SUB: Record<string, string> = {
+  controller: 'Decks, mixer strips, pads, screens and more',
+  player: 'Screens, cue buttons, loop controls and more',
+  mixer: 'Channel strips, effects, meters and more',
+  turntable: 'Pitch fader, buttons, lights and more',
+  addon: 'Pads, knobs, faders, touch strips and more',
+};
+
+/** The free-form list: every part on the board, the add-a-part sheet, drag and drop. Nothing the guide hides is lost. */
+function AllParts() {
   const resolved = useResolved();
   const verdict = useCheck();
   const selectedId = useBuilder((s) => s.selectedModuleId);
   const openCatalog = useUi((s) => s.openCatalog);
-  const groups = groupModules(resolved.modules);
+  const base = resolved.build.base;
+  const groups = groupModules(resolved.modules, base);
   const partCount = resolved.modules.length;
   const a = useBuilder.getState();
   const tap = useTapWord();
   const setStep = useBuilder((s) => s.setStep);
   return (
-    <PlayLock>
-      <StepTitle lead="Layout." tail="Put every control where your hands want it." sub="Add parts from any kind of gear, then drag them on the model." />
+    <div className="all-parts" role="tabpanel" aria-labelledby="chapter-tab-all">
+      <header className="chapter-head">
+        <p className="chapter-count eyebrow">Free-form</p>
+        <h3 className="chapter-title">All parts</h3>
+        <p className="chapter-coach">Everything on the board in one list. Add parts from any kind of gear, then drag them on the model.</p>
+      </header>
 
       <Checklist items={verdict.checklist} issues={verdict.issues} done={verdict.done} total={verdict.total} />
 
@@ -206,7 +232,7 @@ export default function LayoutStep() {
           <span className="add-row-icon" aria-hidden="true"><IconPlus size={18} /></span>
           <span className="add-row-text">
             <span className="add-row-title">Add a component</span>
-            <span className="add-row-sub">Decks, mixer strips, pads, screens and more</span>
+            <span className="add-row-sub">{ADD_SUB[base] ?? ADD_SUB.controller}</span>
           </span>
           <IconChevronRight size={16} className="add-row-chev" />
         </button>
@@ -236,6 +262,107 @@ export default function LayoutStep() {
           </div>
         ))}
       </Section>
+    </div>
+  );
+}
+
+/** One line under "Layout." per kind of gear. */
+const TAIL: Record<string, string> = {
+  controller: 'Build your controller, one part at a time.',
+  player: 'Build your player, one part at a time.',
+  mixer: 'Build your mixer, one part at a time.',
+  turntable: 'Build your turntable, one part at a time.',
+  addon: 'Build your add-on, one part at a time.',
+};
+
+export default function LayoutStep() {
+  const chapters = useChapters();
+  const { base, key, list, current, index, dir, go } = chapters;
+  const selectedId = useBuilder((s) => s.selectedModuleId);
+  const live = list.find((c) => c.def.id === current) ?? null;
+  const ids = live ? live.modules.map((m) => m.placed.id) : [];
+  const idsKey = ids.join(',');
+  // the camera goes close to one deck's set (the other decks change with it), and to every channel or shared part
+  const firstDeck = live ? Math.min(...live.modules.filter((m) => m.def.scope === 'deck').map((m) => m.placed.deck ?? 1)) : 1;
+  const inView = live?.def.view && live.modules.some((m) => live.def.view!.includes(m.def.type)) ? live.def.view : null;
+  const viewIds = live ? live.modules.filter((m) => (!inView || inView.includes(m.def.type)) && (m.def.scope !== 'deck' || (m.placed.deck ?? 1) === firstDeck)).map((m) => m.placed.id) : [];
+  const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // the chapter that is open counts as visited (also the first one, which nobody clicked)
+  useEffect(() => { useGuide.getState().setChapter(key, current, useGuide.getState().dir); }, [key, current]);
+
+  // camera and highlight follow the chapter: its parts, a wall, or the whole unit
+  useEffect(() => {
+    if (!live) { focusStage(null, { again: false }); glowParts([]); return; }
+    const f = live.def.focus;
+    if (f.whole || (!f.face && ids.length === 0)) focusStage(null);
+    else focusStage({ moduleIds: viewIds.length ? viewIds : undefined, face: f.face, orbit: f.orbit, pad: f.pad });
+    glowParts(f.whole ? [] : ids);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current, key, idsKey]);
+  useEffect(() => () => { cancelFocus(); glowParts([]); }, []);
+
+  // a part picked on the model or in the list: open the chapter that covers it (or the full list), and look at it
+  const lastSelected = useRef<string | null>(null);
+  useEffect(() => {
+    const was = lastSelected.current;
+    lastSelected.current = selectedId;
+    if (!selectedId) {
+      // let go of a part: back to the chapter's own view
+      if (was && live) focusStage(live.def.focus.whole || (!live.def.focus.face && viewIds.length === 0) ? null : { moduleIds: viewIds.length ? viewIds : undefined, face: live.def.focus.face, pad: live.def.focus.pad }, { again: false });
+      return;
+    }
+    if (current !== ALL_PARTS && !ids.includes(selectedId)) {
+      const home = list.find((c) => c.modules.some((m) => m.placed.id === selectedId) && Object.keys(c.def.choices).length > 0);
+      go(home ? home.def.id : ALL_PARTS);
+      return;
+    }
+    // picked in the panel: a still close-up. Picked on the model: it is already in view, and may be about to be dragged.
+    if (!document.querySelector('.stage-canvas:hover')) focusStage({ moduleIds: [selectedId], pad: 40 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedId]);
+
+  // Escape lets go of the close-up: back to the whole unit
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent): void => {
+      if (e.key !== 'Escape' || (e.target as HTMLElement | null)?.closest?.('input, textarea, select')) return;
+      focusStage(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const inAll = current === ALL_PARTS;
+  return (
+    <PlayLock>
+      <div className="guide">
+      <div className="guide-top">
+        <StepTitle lead="Layout." tail={TAIL[base] ?? TAIL.controller} />
+        <button
+          type="button" className="btn btn-small btn-fill guide-all" aria-pressed={inAll}
+          title={inAll ? 'Back to the guided chapters' : 'The full parts list, add a part, drag and drop'}
+          onClick={() => go(inAll ? list[0]?.def.id ?? ALL_PARTS : ALL_PARTS)}
+        >
+          <IconList size={15} />{inAll ? 'Guide' : 'All parts'}
+        </button>
+      </div>
+      <ChapterNav chapters={chapters} />
+      <div className="chapter-clip">
+        <AnimatePresence mode="wait" initial={false} custom={dir}>
+          <motion.div
+            key={`${key}:${current}`} custom={dir}
+            variants={{
+              enter: (d: number) => (reduce ? { opacity: 0 } : { opacity: 0, x: 12 * d }),
+              center: { opacity: 1, x: 0 },
+              exit: (d: number) => (reduce ? { opacity: 0 } : { opacity: 0, x: -12 * d }),
+            }}
+            initial="enter" animate="center" exit="exit" transition={{ duration: reduce ? 0.01 : 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+          >
+            {live ? <ChapterView chapter={live} number={index + 1} total={list.length} /> : <AllParts />}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      </div>
     </PlayLock>
   );
 }

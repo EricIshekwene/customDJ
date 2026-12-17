@@ -6,7 +6,7 @@
  *  - no two controls overlap (labels excluded), with at least MIN_GAP mm between them
  *  - layout is deterministic, and the mirrored variant is also valid
  */
-import { primExtent } from '../primitives';
+import { extentOf } from './helpers';
 import type { LayoutContext, ModuleDef, ModuleLayout, Params, Primitive } from '../types';
 
 export const MIN_GAP = 1.5;
@@ -27,7 +27,7 @@ export function paramSweep(def: ModuleDef): Params[] {
 }
 
 function box(p: Primitive): { x0: number; y0: number; x1: number; y1: number } {
-  const e = primExtent(p);
+  const e = extentOf(p);
   const swap = (p.rot ?? 0) % 180 !== 0;
   const w = swap ? e.h : e.w; const h = swap ? e.w : e.h;
   return { x0: p.x - w / 2, y0: p.y - h / 2, x1: p.x + w / 2, y1: p.y + h / 2 };
@@ -55,9 +55,9 @@ export function layoutProblems(layout: ModuleLayout, name: string): string[] {
     const round = (p: Primitive): boolean => p.kind === 'jog' || p.kind === 'knob' || p.kind === 'encoder' || (p.kind === 'button' && p.shape === 'round');
     if (round(solid[i]) || round(solid[j])) {
       const [c, o, ob] = round(solid[i]) ? [solid[i], solid[j], b] : [solid[j], solid[i], a];
-      const r = primExtent(c).w / 2;
+      const r = extentOf(c).w / 2;
       const nx = Math.max(ob.x0, Math.min(c.x, ob.x1)); const ny = Math.max(ob.y0, Math.min(c.y, ob.y1));
-      const rr = round(o) ? primExtent(o).w / 2 : 0;
+      const rr = round(o) ? extentOf(o).w / 2 : 0;
       const dist = round(o) ? Math.hypot(c.x - o.x, c.y - o.y) - rr : Math.hypot(c.x - nx, c.y - ny);
       if (dist >= r + MIN_GAP) continue;
     }

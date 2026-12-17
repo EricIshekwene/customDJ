@@ -1,4 +1,4 @@
-import type { BaseKind, Build, Chassis, Look, SystemSpec } from './types';
+import type { BaseKind, Build, Chassis, ChassisSection, Look, ModuleFace, SystemSpec } from './types';
 
 let counter = 0;
 export function uid(prefix = 'm'): string {
@@ -56,6 +56,10 @@ export interface BodyShape {
   raised: boolean;
   /** true when the bottom tray differs from the top shell (own colour or set in) */
   twoTone: boolean;
+  /** faceplate panels, cleaned (see sectionsOf); [] = one plain plate */
+  sections: ChassisSection[];
+  endCaps: 'none' | 'rails' | 'handles';
+  feet: 'round' | 'wedge' | 'tall';
 }
 const lim = (v: unknown, lo: number, hi: number, d: number): number => (typeof v === 'number' && Number.isFinite(v) ? Math.min(Math.max(v, lo), hi) : d);
 export function bodyShape(c: Partial<Chassis>): BodyShape {
@@ -68,7 +72,95 @@ export function bodyShape(c: Partial<Chassis>): BodyShape {
     trayColor, trayInset, trayHeight: lim(c.trayHeight, 0.1, 0.9, 0.4), feetHeight: lim(c.feetHeight, 0, 30, 4),
     raised: rearRise > 0 && rearRiseDepth > 0,
     twoTone: trayInset > 0 || (trayColor !== '' && trayColor.toLowerCase() !== String(c.color ?? '').toLowerCase()),
+    sections: sectionsOf(c),
+    endCaps: c.endCaps === 'rails' || c.endCaps === 'handles' ? c.endCaps : 'none',
+    feet: c.feet === 'wedge' || c.feet === 'tall' ? c.feet : 'round',
   };
+}
+
+/* ------------------------------------------------------------------ */
+/* Round 7 body contract: sections and walls (core/BODY.md)            */
+/* ------------------------------------------------------------------ */
+
+/** most faceplate panels one body can carry */
+export const MAX_SECTIONS = 12;
+/** a section's `drop` stays inside this range, mm (+ = recessed, - = raised) */
+export const DROP_LIMITS = [-20, 20] as const;
+/** the smallest panel that is kept, mm (each side) */
+export const MIN_SECTION = 4;
+/** a part on the front or rear wall keeps this far (mm) from the wall's top and bottom edge and from its ends */
+export const WALL_MARGIN = 2;
+/** `chassis.endCaps` and `chassis.feet` choices, for pickers */
+export const END_CAPS = ['none', 'rails', 'handles'] as const;
+export const FEET = ['round', 'wedge', 'tall'] as const;
+
+/** a css hex colour: #rgb or #rrggbb */
+export const isHexColor = (v: unknown): v is string => typeof v === 'string' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v);
+
+/** The sections of a chassis that can be drawn: finite rectangles with a size, at most MAX_SECTIONS. Never throws on old or odd data. */
+export function sectionsOf(c: Partial<Chassis>): ChassisSection[] {
+  if (!Array.isArray(c.sections)) return [];
+  const ok = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+  return c.sections.filter((s) => s && typeof s === 'object' && ok(s.x) && ok(s.y) && ok(s.w) && ok(s.h) && s.w > 0 && s.h > 0).slice(0, MAX_SECTIONS);
+}
+
+/**
+ * The section a faceplate point (mm from the faceplate's top-left) lies in, or null. Where sections overlap the LATER
+ * one in the list wins (it is drawn on top). A point exactly on a shared border belongs to the section that starts there.
+ */
+export function sectionAt(chassis: Partial<Chassis>, x: number, y: number): ChassisSection | null {
+  const list = sectionsOf(chassis);
+  for (let i = list.length - 1; i >= 0; i--) {
+    const s = list[i];
+    if (x >= s.x && x < s.x + s.w && y >= s.y && y < s.y + s.h) return s;
+  }
+  return null;
+}
+
+/** mm the faceplate surface at a point lies below (+) or above (-) the main plate: the `drop` of the section there, 0 outside every section */
+export function dropAt(chassis: Partial<Chassis>, x: number, y: number): number {
+  return lim(sectionAt(chassis, x, y)?.drop, DROP_LIMITS[0], DROP_LIMITS[1], 0);
+}
+
+export interface WallSize {
+  /** usable width of the wall, mm: `x0` .. `x0 + width` in wall x (mm from the body's left edge as the DJ sees it) */
+  width: number;
+  /** usable height, mm: `y0` .. `y0 + height` in wall y (mm down from the wall's top edge) */
+  height: number;
+  x0: number;
+  y0: number;
+  /** the whole wall, mm (the rear wall includes a raised rear section) */
+  fullWidth: number;
+  fullHeight: number;
+}
+
+/**
+ * Width and usable height of the front or rear wall. The usable band leaves WALL_MARGIN at the top and the ends
+ * (the rounded corners when they are larger), stops above a bottom tray that is set in (parts cannot sit across the
+ * step), and keeps controls clear of the table when the feet are lower than 4 mm. Never negative.
+ */
+export function wallSize(chassis: Partial<Chassis>, face: ModuleFace): WallSize {
+  const shape = bodyShape(chassis);
+  const fullWidth = lim(chassis.width, 0, SIZE_LIMITS.width[1], 0);
+  const shell = lim(chassis.height, 0, SIZE_LIMITS.height[1], 0);
+  const fullHeight = shell + (face === 'rear' && shape.raised ? shape.rearRise : 0);
+  const x0 = Math.min(fullWidth / 2, Math.max(WALL_MARGIN, lim(chassis.corner, 0, 60, 0)));
+  // an inset tray takes the lower share of the shell; a low body on low feet keeps a finger's room over the table
+  const tray = shape.trayInset > 0 ? shell * shape.trayHeight : 0;
+  const bottom = Math.max(WALL_MARGIN, tray, 4 - shape.feetHeight);
+  return {
+    width: Math.max(0, fullWidth - 2 * x0), height: Math.max(0, fullHeight - WALL_MARGIN - bottom),
+    x0, y0: WALL_MARGIN, fullWidth, fullHeight,
+  };
+}
+
+/** the surface a placed part sits on ('top' when missing or unreadable) */
+export const faceOf = (m: { face?: unknown }): ModuleFace => (m.face === 'front' || m.face === 'rear' ? m.face : 'top');
+
+/** true when a part type may sit on this face. Read from ModuleDef.faces; a part without `faces` is top only. */
+export function faceAllowed(def: unknown, face: ModuleFace): boolean {
+  const faces = (def as { faces?: string[] } | null | undefined)?.faces;
+  return Array.isArray(faces) ? faces.includes(face) : face === 'top';
 }
 
 /**
@@ -152,3 +244,20 @@ export const MAX_CHANNELS = 8;
 export const SIZE_LIMITS = { width: [60, 1600], depth: [60, 700], height: [10, 220] } as const;
 /** Upper bound on parts in one build (build codes are clamped to this). */
 export const MAX_MODULES = 80;
+/** shown (as `lastLayout.message`) when an add, bundle, duplicate, drop or fix would pass MAX_MODULES */
+export const FULL_MESSAGE = `A build can hold ${MAX_MODULES} parts. Remove one to add another.`;
+
+/**
+ * A name of at most `max` characters (default 80). A longer one is cut at a word boundary and ends with an ellipsis;
+ * it is never cut in the middle of a word (only a single word longer than the limit is). Trailing punctuation left
+ * hanging by the cut is removed.
+ */
+export function shortName(name: string, max = 80): string {
+  if (name.length <= max) return name;
+  const head = name.slice(0, max - 1);
+  let cut = head;
+  // the cut fell inside a word: go back to the end of the word before it
+  if (!/\s/.test(name.charAt(max - 1))) { const at = head.search(/\s+\S*$/); if (at > 0) cut = head.slice(0, at); }
+  cut = cut.replace(/[\s,;:(\[\-\/·]+$/, '');
+  return `${cut}…`;
+}

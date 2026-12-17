@@ -3,9 +3,8 @@
  * Everything is an Item (a box with optional legend room on top); items are composed with
  * hgroup / vgroup and turned into a ModuleLayout with finish(). All sizes in millimetres.
  */
-import { primExtent } from '../../primitives';
 import type { Capability, KnobPrim, LayoutContext, ModuleLayout, ParamDef, Params, Primitive } from '../../types';
-import { color, mirrorLayout, num, opt, select, str } from '../helpers';
+import { color, extentOf, mirrorLayout, num, opt, select, str } from '../helpers';
 
 /** module padding on every side */
 export const PAD = 6;
@@ -46,7 +45,7 @@ type MaybeItem = Item | null | false | undefined;
 const real = (items: MaybeItem[]): Item[] => items.filter((i): i is Item => Boolean(i));
 
 export function item(d: Draft, top?: number): Item {
-  const e = primExtent({ ...d, x: 0, y: 0 } as Primitive);
+  const e = extentOf({ ...d, x: 0, y: 0 } as Primitive);
   const swap = (d.rot ?? 0) % 180 !== 0;
   const above = Boolean(d.legend) && (d.legendPos === undefined || d.legendPos === 'above');
   return {

@@ -11,6 +11,7 @@ import { Field, Section, StepTitle } from '../controls/Section';
 import { Chips, Tiles } from '../controls/Tiles';
 import type { TileOption } from '../controls/Tiles';
 import { PlayLock } from '../PlayLock';
+import { MIDI_MAX, midiCount, portsOf } from '../ports';
 
 const MODES: TileOption<SystemSpec['mode']>[] = [
   { value: 'controller', label: 'Controller', hint: 'Plugs into a laptop, tablet or phone that runs the music.' },
@@ -29,6 +30,7 @@ const POWER: TileOption<SystemSpec['power']>[] = [
   { value: 'usb-bus', label: 'USB bus', hint: 'One cable. Limited power.' },
   { value: 'dc-adapter', label: 'DC adapter', hint: 'External power brick.' },
   { value: 'internal-psu', label: 'Internal power supply', hint: 'Mains cable straight in.' },
+  { value: 'battery', label: 'Built-in battery', hint: 'Plays away from a wall socket. Charges over USB.' },
 ];
 
 const MASTER: Array<{ value: SystemSpec['masterOut'][number]; label: string }> = [
@@ -48,7 +50,7 @@ const RETIRED_SOFTWARE = 'Standalone, no computer';
 type Spot = 'mode' | 'audio' | 'power' | 'outputs' | 'inputs';
 const SPOT_OF_KEY: Record<string, Spot> = {
   mode: 'mode', audio: 'audio', power: 'power', masterOut: 'outputs', boothOut: 'outputs', headphones: 'outputs',
-  micInputs: 'inputs', lineInputs: 'inputs', phonoInputs: 'inputs', mediaSlots: 'inputs', usbPorts: 'inputs', link: 'inputs',
+  micInputs: 'inputs', midiPorts: 'inputs', lineInputs: 'inputs', phonoInputs: 'inputs', mediaSlots: 'inputs', usbPorts: 'inputs', link: 'inputs',
 };
 /** Where on this step a connection problem is best shown: beside the choice its fix would change. */
 function spotOf(issue: Issue): Spot | null {
@@ -60,7 +62,7 @@ function spotOf(issue: Issue): Spot | null {
   if (/power|motor/.test(id)) return 'power';
   if (/audio|sound/.test(id)) return 'audio';
   if (/headphone|master|booth|output/.test(id)) return 'outputs';
-  if (/mic|line|phono|media|link|usb|input/.test(id)) return 'inputs';
+  if (/mic|line|phono|media|link|usb|midi|input|connection/.test(id)) return 'inputs';
   return issue.fix ? null : 'mode';
 }
 
@@ -93,6 +95,7 @@ function InlineIssues({ issues }: { issues: RichIssue[] }) {
 
 /** Local line glyphs for the back panel list, on the same 20px grid as the shared icons. */
 const GLYPHS = {
+  midi: <><circle cx="10" cy="10" r="6.500" /><path d="M6.500 10v.010M7.600 12.600v.010M10 13.600v.010M12.400 12.600v.010M13.500 10v.010" /><path d="M9 4v1.500h2V4" /></>,
   usb: <><path d="M10 3.500v11" /><path d="M7.500 6 10 3.500 12.500 6" /><path d="M10 12 6.500 10V8" /><path d="M10 10.500l3.500-2V7" /><circle cx="10" cy="15.750" r="1.250" /></>,
   out: <><path d="M4 8v4h2.500L10 15V5L6.500 8H4Z" /><path d="M13 7.500a3.500 3.500 0 0 1 0 5M15 5.500a6.500 6.500 0 0 1 0 9" /></>,
   phones: <><path d="M4 12.500V10a6 6 0 0 1 12 0v2.500" /><rect x="3.500" y="11.500" width="3" height="5" rx="1.250" /><rect x="13.500" y="11.500" width="3" height="5" rx="1.250" /></>,
@@ -111,31 +114,6 @@ function Glyph({ name }: { name: keyof typeof GLYPHS }) {
       </svg>
     </span>
   );
-}
-
-interface Port { id: string; icon: keyof typeof GLYPHS; name: string; note: string; meta: string }
-
-const POWER_PORTS: Record<SystemSpec['power'], { name: string; note: string }> = {
-  'usb-bus': { name: 'Power over USB', note: 'Shares the laptop cable' },
-  'dc-adapter': { name: 'DC power inlet', note: 'For the external power brick' },
-  'internal-psu': { name: 'Mains inlet', note: 'Standard mains cable' },
-};
-
-/** The sockets the choices above put on the back panel. Display only, read straight from the spec. */
-function portsOf(sys: SystemSpec): Port[] {
-  const ports: Port[] = [];
-  const x = (n: number) => `×${n}`;
-  if (sys.mode !== 'standalone') ports.push({ id: 'usb', icon: 'usb', name: 'USB to laptop', note: sys.usbPorts > 1 ? 'Two laptops for changeovers' : 'Data and control', meta: x(sys.usbPorts) });
-  if (sys.masterOut.length) ports.push({ id: 'master', icon: 'out', name: 'Master out', note: sys.masterOut.map((m) => m.toUpperCase()).join(', '), meta: x(sys.masterOut.length) });
-  if (sys.boothOut) ports.push({ id: 'booth', icon: 'out', name: 'Booth out', note: 'For the monitors next to you', meta: x(1) });
-  if (sys.headphones.length) ports.push({ id: 'phones', icon: 'phones', name: 'Headphones', note: sys.headphones.map((h) => `${h} mm`).join(', '), meta: x(sys.headphones.length) });
-  if (sys.micInputs) ports.push({ id: 'mic', icon: 'mic', name: 'Mic in', note: 'Combo socket', meta: x(sys.micInputs) });
-  if (sys.lineInputs) ports.push({ id: 'line', icon: 'line', name: 'Line in', note: 'Stereo pair each', meta: x(sys.lineInputs) });
-  if (sys.phonoInputs) ports.push({ id: 'phono', icon: 'line', name: 'Phono in', note: 'With ground post', meta: x(sys.phonoInputs) });
-  if (sys.mediaSlots) ports.push({ id: 'media', icon: 'media', name: 'Media slots', note: 'USB drives and cards', meta: x(sys.mediaSlots) });
-  if (sys.link) ports.push({ id: 'link', icon: 'link', name: 'Link', note: 'Network sync between players', meta: x(1) });
-  ports.push({ id: 'power', icon: 'power', ...POWER_PORTS[sys.power], meta: sys.power === 'usb-bus' ? 'Shared' : x(1) });
-  return ports;
 }
 
 export default function ConnectStep() {
@@ -186,6 +164,9 @@ export default function ConnectStep() {
         {count('Phono inputs', 'phonoInputs', 0, MAX_CHANNELS, 'For turntables.')}
         {count('Media slots', 'mediaSlots', 0, 3, 'USB drive and card slots for standalone playback.')}
         {count('Laptop USB ports', 'usbPorts', 1, 2, 'Two ports make DJ changeovers seamless.')}
+        <Field label="MIDI sockets" help="Round five-pin sockets that send the beat and notes to drum machines, synths and older gear. Most laptop setups need none." inline>
+          <Stepper label="MIDI sockets" value={midiCount(system)} min={0} max={MIDI_MAX} onChange={(v) => setSystem({ midiPorts: v })} />
+        </Field>
         <Field label="Link" help="Network port to sync several players." inline>
           <Switch label="Link" checked={system.link} onChange={(v) => setSystem({ link: v })} />
         </Field>

@@ -1,7 +1,7 @@
 import { emptyBuild } from '../defaults';
 import { getModuleDef } from '../registry';
 import { resolveBuild } from '../resolve';
-import type { Params } from '../types';
+import type { Params, PriceBreakdown } from '../types';
 import { COST } from './costTable';
 import { priceBuild } from './engine';
 
@@ -42,4 +42,23 @@ export function partPrice(type: string, params: Params = {}): number {
   }
   cache.set(key, value);
   return value;
+}
+
+/** The estimate without the $10 rounding of `total`: (parts + assembly) x margin. Use it to compare two builds. */
+export function exactTotal(p: PriceBreakdown): number {
+  const multiplier = Number.isFinite(COST.margin.multiplier) && COST.margin.multiplier > 0 ? COST.margin.multiplier : 1;
+  const v = (p.parts + p.assembly) * multiplier;
+  return Number.isFinite(v) ? v : 0;
+}
+
+/**
+ * What a change adds to (or takes off) the estimate, in whole USD. Totals are rounded to $10, which hid small parts
+ * ("Single knob +$0 est."): this works from the unrounded numbers and never answers 0 for a change that costs
+ * something, so every part shows a real price. Negative when the change makes the build cheaper.
+ */
+export function addedPrice(before: PriceBreakdown, after: PriceBreakdown): number {
+  const raw = exactTotal(after) - exactTotal(before);
+  if (!Number.isFinite(raw) || Math.abs(raw) < 0.005) return 0;
+  const whole = Math.round(raw);
+  return whole === 0 ? Math.sign(raw) : whole;
 }

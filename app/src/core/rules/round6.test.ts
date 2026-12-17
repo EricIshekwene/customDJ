@@ -7,8 +7,9 @@ import { priceBuild } from '../pricing/engine';
 import { allModuleDefs } from '../registry';
 import { resolveBuild } from '../resolve';
 import { TEMPLATES, buildFromTemplate } from '../templates';
-import type { BaseKind, Build, Params, PlacedModule, Verdict } from '../types';
+import type { BaseKind, Build, Params, PlacedModule } from '../types';
 import { validate } from './index';
+import type { RichVerdict } from './index';
 
 loadCatalog();
 interface Spec { type: string; deck?: number; channel?: number; params?: Params }
@@ -17,8 +18,8 @@ const made = (base: BaseKind, specs: Spec[]): Build => {
   b.modules = specs.map((s): PlacedModule => ({ id: uid('m'), type: s.type, x: 0, y: 0, rot: 0, deck: s.deck, channel: s.channel, params: s.params ?? {} }));
   return autoArrange(b);
 };
-const check = (b: Build): Verdict => validate(resolveBuild(b));
-const ids = (v: Verdict, severity: 'error' | 'warning' | 'info'): string[] => v.issues.filter((i) => i.severity === severity).map((i) => i.ruleId);
+const check = (b: Build): RichVerdict => validate(resolveBuild(b));
+const ids = (v: RichVerdict, severity: 'error' | 'warning' | 'info'): string[] => v.issues.filter((i) => i.severity === severity).map((i) => i.ruleId);
 
 describe('spacing and the rules', () => {
   it('the templates at standard spacing: same price as before spacing existed, zero issues, Complete', () => {
@@ -98,7 +99,11 @@ describe('a beginner is told what is missing', () => {
     expect(sparse.severity).toBe('warning');
     expect(sparse.title).toBe('Only 3 controls so far');
     expect(sparse.fix).toMatchObject({ kind: 'addModule', type: 'jog', deck: 1 });
-    expect(v.status).toBe('1 issue');
+    // held to the beginner standard: the missing jog and tempo fader are named too, each with its own fix (N19)
+    expect(ids(v, 'warning').sort()).toEqual(['build.sparse', 'deck.nudge', 'mix.master-level']);
+    expect(v.checklist.filter((c) => c.id === 'jog' || c.id === 'tempo').map((c) => c.state)).toEqual(['missing', 'missing']);
+    expect(v.status).toBe('3 issues');
+    expect(v.headline).toBe('Not ready to mix yet');
   });
 
   it('controller: a deck with no way to start a track is an error with a fix', () => {
@@ -122,16 +127,22 @@ describe('a beginner is told what is missing', () => {
     expect(nudge[0].severity).toBe('warning');
     expect(nudge[0].level).toBe('issue');
     expect(nudge[0].title).toBe('Decks 1 and 2 have no jog and no pitch control');
-    expect(nudge[0].fixes).toHaveLength(2);
+    expect(nudge[0].fixes?.map((f) => f.label)).toEqual(['Add a jog wheel to deck 1', 'Add a tempo fader to deck 1', 'Add a jog wheel to deck 2', 'Add a tempo fader to deck 2']);
     expect(nudge[0].fix).toMatchObject({ kind: 'addModule', type: 'jog', deck: 1 });
     expect(ids(v, 'info')).not.toContain('deck.tempo');
+    expect(v.checklist.find((c) => c.id === 'tempo')?.done).toBe(false); // "Tempo control" is never ticked without one
     expect(v.errors).toBe(0);
     expect(v.status.startsWith('Complete')).toBe(false);
   });
 
-  it('controller: a button-only unit with sync passes, as a suggestion only', () => {
-    const v = check(buttonOnly(true));
-    for (const id of ['deck.tempo', 'deck.nudge']) {
+  it('controller: a button-only real unit with sync passes, as a suggestion only; on our own base it is worth a look', () => {
+    const v = check({ ...buttonOnly(true), inspiredBy: { id: 'x', brand: 'B', model: 'M', approximate: true } });
+    // one item speaks for the jog and the tempo fader ("cannot be beat-matched by hand"), and holds both rows open
+    const own = check(buttonOnly(true));
+    expect(ids(own, 'warning').filter((id) => id.startsWith('deck.'))).toEqual(['deck.nudge']);
+    expect(own.checklist.filter((c) => c.id === 'jog' || c.id === 'tempo').map((c) => c.state)).toEqual(['missing', 'missing']);
+    expect(v.checklist.filter((c) => c.id === 'jog' || c.id === 'tempo').map((c) => c.state)).toEqual(['optional', 'optional']);
+    for (const id of ['deck.nudge']) {
       const found = v.issues.filter((i) => i.ruleId === id);
       expect(found, id).toHaveLength(1);
       expect(found[0].level, id).toBe('suggestion');
@@ -142,6 +153,8 @@ describe('a beginner is told what is missing', () => {
 
   it('pitch bend buttons or a tempo fader alone are enough to stop the warning', () => {
     const v = check(made('controller', [{ type: 'transport', deck: 1, params: { sync: false } }, { type: 'tempo', deck: 1 }, { type: 'hotcues', deck: 1 }]));
-    expect(v.issues.filter((i) => i.ruleId === 'deck.nudge' && i.severity === 'warning')).toEqual([]);
+    // a tempo fader takes the deck out of "no pitch control at all"; the jog is still asked for on our own base
+    expect(v.issues.filter((i) => i.ruleId === 'deck.nudge').map((i) => i.title)).toEqual(['Deck 1 has no jog or pitch bend']);
+    expect(v.issues.filter((i) => i.ruleId === 'deck.tempo')).toEqual([]);
   });
 });

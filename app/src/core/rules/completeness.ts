@@ -5,8 +5,9 @@
 import { BASE_WORD, MAX_CHANNELS } from '../defaults';
 import { isControl } from '../primitives';
 import type { Issue, Rule } from '../types';
+import { deckDuties, deckProvides, recordDecks, severityFor, strictness } from './policy';
 import {
-  ALL_BASES, GEAR_BASES, addFix, anyChannelHas, channelHas, count, deckHas, decksOf, firstFree, firstFreeUpTo, hasAudio, isEmpty, isStandalone, issue, listNums, rule, subjectHave, withFixes,
+  ALL_BASES, addFix, anyChannelHas, channelHas, count, deckHas, firstFree, firstFreeUpTo, hasAudio, isEmpty, isStandalone, issue, listNums, masterFix, rule, subjectHave, withFixes,
 } from './util';
 
 const NOUN = BASE_WORD;
@@ -27,7 +28,7 @@ const needsDeck: Rule = rule('controller.needs-deck', ['controller'], (r) => {
   if (isEmpty(r) || r.decks.length > 0) return [];
   // mixer-style and button-only controllers ship without deck controls, so this is a nudge, not a blocker
   return [issue('controller.needs-deck', {
-    severity: 'warning', category: 'completeness',
+    severity: severityFor(r, 'warning', 'info'), category: 'completeness',
     title: 'Your controller has no deck',
     detail: 'Most controllers have at least one deck: the controls that start, stop and steer a track. Add play and cue buttons to create deck 1, or leave it if this unit only mixes or triggers.',
     fix: addFix(r, 'transport', 'Add play and cue buttons to deck 1', { deck: 1 }),
@@ -40,7 +41,7 @@ const needsDeck: Rule = rule('controller.needs-deck', ['controller'], (r) => {
  */
 function perDeck(
   ruleId: string, r: Parameters<Rule['check']>[0], decks: number[],
-  init: { severity: Issue['severity']; missing: string; detail: string; fix: (deck: number) => ReturnType<typeof addFix> },
+  init: { severity: Issue['severity']; missing: string; detail: string; fix: (deck: number) => ReturnType<typeof addFix> | Array<ReturnType<typeof addFix>>; /** extra checklist rows this item holds open */ rows?: string[] },
 ): Issue[] {
   if (decks.length === 0) return [];
   const one = decks.length === 1;
@@ -50,19 +51,17 @@ function perDeck(
     title: `${subjectHave('Deck', decks)} ${init.missing}`,
     detail: one ? init.detail : init.detail.replace(/\bthis deck\b/g, 'those decks'),
   });
-  return [{ ...withFixes(base, decks.map((d) => init.fix(d))), decks } as Issue];
+  return [{ ...withFixes(base, decks.flatMap((d) => [init.fix(d)].flat())), decks, ...(init.rows ? { rows: init.rows } : {}) } as Issue];
 }
 
 /**
  * A deck with neither play nor cue gets ONE row ("no play or cue buttons"): both come from the same part and
  * the same fix, so two rows with the same button would read like a repeat. deck.cue covers decks that can play.
+ * Which decks are looked at is decided in one place: `deckDuties` (policy.ts). It follows the parts, on every base.
  */
-const deckPlay: Rule = rule('deck.play', GEAR_BASES, (r) => {
-  // a mixer with pads or loop controls for each side (a battle mixer) steers decks that live in other gear:
-  // play buttons are on the turntables or players, so nothing is missing there
-  // (a deck with a jog, a tempo fader or a cue button is a real deck, also on a mixer: an all-in-one)
-  const real = (d: number): boolean => r.build.base !== 'mixer' || deckHas(r, d, 'deck.jog') || deckHas(r, d, 'deck.tempo') || deckHas(r, d, 'deck.cue');
-  const noPlay = decksOf(r).filter((d) => real(d) && !deckHas(r, d, 'deck.play'));
+const deckPlay: Rule = rule('deck.play', ALL_BASES, (r) => {
+  const duties = deckDuties(r);
+  const noPlay = duties.start.filter((d) => !deckHas(r, d, 'deck.play'));
   const neither = noPlay.filter((d) => !deckHas(r, d, 'deck.cue'));
   const playOnly = noPlay.filter((d) => deckHas(r, d, 'deck.cue'));
   const fix = (d: number): ReturnType<typeof addFix> => addFix(r, 'transport', `Add play and cue buttons to deck ${d}`, { deck: d });
@@ -77,52 +76,86 @@ const deckPlay: Rule = rule('deck.play', GEAR_BASES, (r) => {
       detail: 'Without a play button you cannot start or stop the track on this deck. Put it anywhere you like, but it has to be there.',
       fix,
     }),
+    // pads, loop or hot cue controls on a turntable or add-on with nothing to start the deck they belong to
+    ...perDeck('deck.play', r, duties.soft, {
+      severity: severityFor(r, 'warning', 'info'), missing: 'controls but no play button',
+      detail: 'The pads and loop controls of this deck steer a track, but nothing on this unit starts or stops it. That is fine when the deck lives in other gear or in software. Add play and cue buttons if this unit should run the deck itself.',
+      fix,
+    }),
   ];
 });
 
-const deckCue: Rule = rule('deck.cue', GEAR_BASES, (r) => perDeck('deck.cue', r, decksOf(r).filter((d) => deckHas(r, d, 'deck.play') && !deckHas(r, d, 'deck.cue')), {
-  severity: r.build.base === 'player' ? 'error' : 'warning', missing: 'no cue button',
-  detail: r.build.base === 'player'
-    ? 'A player needs a cue button to set and jump back to the start point of a track. It is how you line up the next mix.'
-    : 'The cue button sets and jumps back to the start point of a track. Without it, lining up the next mix is slow and fiddly.',
-  fix: (d) => addFix(r, 'transport', `Add play and cue buttons to deck ${d}`, { deck: d }),
-}));
+const deckCue: Rule = rule('deck.cue', ALL_BASES, (r) => {
+  // a record deck is cued by hand on the platter: a turntable's platter deck needs no cue button
+  const record = (d: number): boolean => r.build.base === 'turntable' && deckProvides(r, d, 'tt.platter');
+  const duties = deckDuties(r);
+  const decks = [...new Set([...duties.start, ...duties.steer])].sort((a, b) => a - b);
+  return perDeck('deck.cue', r, decks.filter((d) => deckHas(r, d, 'deck.play') && !deckHas(r, d, 'deck.cue') && !record(d)), {
+    severity: r.build.base === 'player' ? 'error' : 'warning', missing: 'no cue button',
+    detail: r.build.base === 'player'
+      ? 'A player needs a cue button to set and jump back to the start point of a track. It is how you line up the next mix.'
+      : 'The cue button sets and jumps back to the start point of a track. Without it, lining up the next mix is slow and fiddly.',
+    fix: (d) => addFix(r, 'transport', `Add play and cue buttons to deck ${d}`, { deck: d }),
+  });
+});
 
-/** decks a "what is missing" rule looks at: on a mixer only the decks that can play (pads alone steer other gear) */
-const ownDecks = (r: Parameters<Rule['check']>[0]): number[] => (r.build.base === 'mixer' ? decksOf(r).filter((d) => deckHas(r, d, 'deck.play')) : decksOf(r));
+/** decks a "what is missing" rule looks at (policy.ts): on a mixer, turntable or add-on only the decks that can play */
+const ownDecks = (r: Parameters<Rule['check']>[0]): number[] => deckDuties(r).steer;
 
 /**
- * On a controller, a deck with no jog, no tempo fader and no pitch bend has no pitch control at all. Real button-only
- * units get away with that because they have a sync button: with sync it is a suggestion, without it an issue.
+ * A deck with no jog, no tempo fader, no pitch bend and no sync button has no way at all to bring a track into time.
+ * That is "Worth a look" on every build, real unit or not.
  */
 const noPitchAtAll = (r: Parameters<Rule['check']>[0], d: number): boolean =>
-  r.build.base === 'controller' && !deckHas(r, d, 'deck.jog') && !deckHas(r, d, 'deck.tempo') && !deckHas(r, d, 'deck.pitchBend') && !deckHas(r, d, 'deck.sync');
+  r.build.base !== 'player' && !deckHas(r, d, 'deck.jog') && !deckHas(r, d, 'deck.tempo') && !deckHas(r, d, 'deck.pitchBend') && !deckHas(r, d, 'deck.sync');
+/** the two parts a deck needs to be beat-matched by hand (a player is asked for a real jog: pitch bend does not count) */
+const lacksJog = (r: Parameters<Rule['check']>[0], d: number): boolean => !deckHas(r, d, 'deck.jog') && (r.build.base === 'player' || !deckHas(r, d, 'deck.pitchBend'));
+const lacksTempo = (r: Parameters<Rule['check']>[0], d: number): boolean => !deckHas(r, d, 'deck.tempo');
+/** on a player the jog and the tempo fader are two separate items, as before; elsewhere deck.nudge speaks for both */
+const combined = (r: Parameters<Rule['check']>[0]): boolean => r.build.base !== 'player' && ownDecks(r).some((d) => lacksJog(r, d));
 
-// pocket and button-only controllers ship without a tempo fader or a jog and rely on sync: a suggestion there, an issue on a player
-const deckTempo: Rule = rule('deck.tempo', GEAR_BASES, (r) => perDeck('deck.tempo', r, ownDecks(r).filter((d) => !deckHas(r, d, 'deck.tempo') && !noPitchAtAll(r, d)), {
-  severity: r.build.base === 'player' ? 'warning' : 'info', missing: 'no tempo control',
+// Beginner standard: every deck has a tempo fader. Pocket and button-only real units ship without one and rely on
+// sync, so on a build that follows a real unit it is a suggestion. On a player it is "Worth a look" either way.
+// While any deck also lacks a jog, deck.nudge names the missing tempo faders too (ONE item for "beat-match by hand"),
+// so a one-tap fix that adds one of the parts never splits one row into two.
+const deckTempo: Rule = rule('deck.tempo', ALL_BASES, (r) => perDeck('deck.tempo', r, combined(r) ? [] : ownDecks(r).filter((d) => lacksTempo(r, d)), {
+  severity: r.build.base === 'player' ? 'warning' : severityFor(r, 'warning', 'info'), missing: 'no tempo control',
   detail: 'Without a tempo fader you cannot match speeds by hand. You would rely on the sync button for every mix.',
   fix: (d) => addFix(r, 'tempo', `Add a tempo fader to deck ${d}`, { deck: d }),
 }));
 
-const deckNudge: Rule = rule('deck.nudge', GEAR_BASES, (r) => {
-  const player = r.build.base === 'player';
-  const decks = ownDecks(r).filter((d) => (player ? !deckHas(r, d, 'deck.jog') : !deckHas(r, d, 'deck.jog') && !deckHas(r, d, 'deck.pitchBend')));
-  const stuck = decks.filter((d) => noPitchAtAll(r, d));
-  return [
-    ...perDeck('deck.nudge', r, stuck, {
-      severity: 'warning', missing: 'no jog and no pitch control',
-      detail: 'There is no jog wheel, no tempo fader and no pitch bend on this deck, and no sync button to do the work for you. You could start a track but never bring it into time with another one. Add a jog wheel, or a sync button if you want a button-only unit.',
-      fix: (d) => addFix(r, 'jog', `Add a jog wheel to deck ${d}`, { deck: d }) ?? addFix(r, 'tempo', `Add a tempo fader to deck ${d}`, { deck: d }),
-    }),
-    ...perDeck('deck.nudge', r, decks.filter((d) => !stuck.includes(d)), {
-      severity: player ? 'warning' : 'info', missing: player ? 'no jog wheel' : 'no jog or pitch bend',
-      detail: player
-        ? 'The jog wheel is how you nudge a track into time, scratch and find a spot quickly. A player without one is hard to mix on.'
-        : 'You have no way to nudge a track forward or back to keep two beats together, or to scratch. Add a jog wheel or pitch bend buttons.',
+const deckNudge: Rule = rule('deck.nudge', ALL_BASES, (r) => {
+  const noJog = ownDecks(r).filter((d) => lacksJog(r, d));
+  if (noJog.length === 0) return [];
+  if (r.build.base === 'player') {
+    return perDeck('deck.nudge', r, noJog, {
+      severity: 'warning', missing: 'no jog wheel',
+      detail: 'The jog wheel is how you nudge a track into time, scratch and find a spot quickly. A player without one is hard to mix on.',
       fix: (d) => addFix(r, 'jog', `Add a jog wheel to deck ${d}`, { deck: d }),
-    }),
-  ];
+    });
+  }
+  // every deck that misses a jog, a tempo fader or both, in ONE item that holds the jog row (and the tempo row) open
+  const noTempo = ownDecks(r).filter((d) => lacksTempo(r, d));
+  const decks = [...new Set([...noJog, ...noTempo])].sort((a, b) => a - b);
+  const stuck = decks.filter((d) => noPitchAtAll(r, d));
+  const allBoth = decks.every((d) => noJog.includes(d) && noTempo.includes(d));
+  const missing = stuck.length === decks.length ? 'no jog and no pitch control'
+    : allBoth ? 'no jog and no tempo fader'
+      : noTempo.length === 0 ? 'no jog or pitch bend' : 'no jog or no tempo fader';
+  return perDeck('deck.nudge', r, decks, {
+    rows: noTempo.length > 0 ? ['jog', 'tempo'] : ['jog'],
+    // no pitch control of any kind and no sync button is "Worth a look" on every build, real unit or not
+    severity: stuck.length > 0 ? 'warning' : severityFor(r, 'warning', 'info'), missing,
+    detail: stuck.length === decks.length
+      ? 'There is no jog wheel, no tempo fader and no pitch bend on this deck, and no sync button to do the work for you. You could start a track but never bring it into time with another one. Add a jog wheel, or a sync button if you want a button-only unit.'
+      : noTempo.length === 0
+        ? 'You have no way to nudge a track forward or back to keep two beats together, or to scratch. Add a jog wheel or pitch bend buttons.'
+        : 'There is no way to beat-match this deck by hand: a jog wheel nudges a track into time and a tempo fader matches the speeds. Without them you rely on the sync button for every mix. Add what is missing.',
+    fix: (d) => [
+      noJog.includes(d) ? addFix(r, 'jog', `Add a jog wheel to deck ${d}`, { deck: d }) : undefined,
+      noTempo.includes(d) ? addFix(r, 'tempo', `Add a tempo fader to deck ${d}`, { deck: d }) : undefined,
+    ],
+  });
 });
 
 /** fewest controls a build of each base has before it stops being "nearly empty" (a turntable has its own rules) */
@@ -142,8 +175,8 @@ const SPARSE_NEXT: Record<string, Array<[string, string]>> = {
 const sparse: Rule = rule('build.sparse', ['controller', 'player', 'mixer', 'addon'], (r) => {
   const min = SPARSE_BELOW[r.build.base];
   if (isEmpty(r) || min === undefined) return [];
-  // a real add-on can be one fader or one switch: a build that still follows a real unit is not told it has barely started
-  if (r.build.base === 'addon' && r.build.inspiredBy) return [];
+  // a real unit can be one fader or one switch: a build that still follows a real unit is not told it has barely started
+  if (strictness(r.build) === 'reference') return [];
   const controls = r.primitives.filter((p) => isControl(p.prim) && p.prim.kind !== 'tonearm').length;
   if (controls >= min) return [];
   const next = (SPARSE_NEXT[r.build.base] ?? []).map(([type, label]) => {
@@ -177,9 +210,10 @@ const fadedChannels = (r: Parameters<Rule['check']>[0]): number[] => r.channels.
 const blend: Rule = rule('mix.blend', ['controller'], (r) => {
   if (r.decks.length < 2) return [];
   if (r.globalCaps.has('mix.crossfader') || fadedChannels(r).length >= 2) return [];
-  // deck-only controllers that play through an outside mixer are real products, so this is an issue with a fix, not a blocker
+  // deck-only controllers that play through an outside mixer or blend in software are real products (finding B10):
+  // a suggestion on a build that follows a real unit, "Worth a look" with a fix on our own bases and templates
   return [issue('mix.blend', {
-    severity: 'warning', category: 'completeness',
+    severity: severityFor(r, 'warning', 'info'), category: 'completeness',
     title: 'No way to blend between your decks',
     detail: 'With two or more decks you need a crossfader or a volume fader per channel to move from one track to the next. Right now there is neither, so you would need a separate mixer.',
     fix: addFix(r, 'crossfader', 'Add a crossfader') ?? stripFix(r, 'Add a channel strip'),
@@ -216,14 +250,14 @@ const channelsPerDeck: Rule = rule('mix.channels-per-deck', ['controller'], (r) 
 const masterLevel: Rule = rule('mix.master-level', ['controller', 'mixer'], (r) => {
   if (isEmpty(r) || r.globalCaps.has('mix.masterLevel')) return [];
   const mixer = r.build.base === 'mixer';
-  if (!mixer && (r.decks.length < 2 || !hasAudio(r))) return [];
+  if (!mixer && (r.decks.length < 1 || !hasAudio(r))) return [];
   return [issue('mix.master-level', {
-    severity: mixer ? 'warning' : 'info', category: 'completeness',
+    severity: mixer ? 'warning' : severityFor(r, 'warning', 'info'), category: 'completeness',
     title: 'No master volume control',
     detail: mixer
       ? 'A mixer normally has a master level knob to set how loud the main output is. Without it you can only change the room volume on the amplifier.'
       : 'Your build has its own sound card but no master level knob, so you could only change the main volume in software or on the speakers.',
-    fix: addFix(r, 'master', 'Add a master level knob'),
+    fix: masterFix(r, 'Add a master level knob'),
   })];
 });
 
@@ -232,19 +266,21 @@ const headphoneCue: Rule = rule('mix.headphone-cue', ['controller'], (r) => {
   const cueButtons = anyChannelHas(r, 'mix.cue');
   const level = r.globalCaps.has('mix.headphoneLevel');
   if (cueButtons && level) return [];
-  const fix = !level
-    ? addFix(r, 'master', 'Add master and headphone level knobs')
-    : stripFix(r, 'Add a channel strip with a cue button');
-  return [issue('mix.headphone-cue', {
-    severity: 'warning', category: 'completeness',
+  // one button per missing half, each of which works on its own: the level knob (a master section without a booth
+  // knob when there is no booth output) and a channel strip with a cue button
+  const fixes = [
+    level ? undefined : masterFix(r, 'Add master and headphone level knobs'),
+    cueButtons ? undefined : stripFix(r, 'Add a channel strip with a cue button'),
+  ];
+  return [withFixes(issue('mix.headphone-cue', {
+    severity: severityFor(r, 'warning', 'info'), category: 'completeness',
     title: "You can't pre-listen in headphones",
     detail: !cueButtons && !level
       ? 'There are no headphone cue buttons and no headphone level knob, so you cannot hear the next track before the crowd does.'
       : !cueButtons
         ? 'No channel has a headphone cue button, so you cannot choose which track to hear in your headphones before you bring it in.'
         : 'There is no headphone level knob, so you cannot set how loud the next track is in your headphones.',
-    fix,
-  })];
+  }), fixes)];
 });
 
 const browseLaptop: Rule = rule('browse.laptop', ['controller'], (r) => {
@@ -308,7 +344,7 @@ const mixerHeadphoneLevel: Rule = rule('mix.headphone-level', ['mixer'], (r) => 
     severity: 'warning', category: 'completeness',
     title: 'No headphone volume control',
     detail: 'You need a headphone level knob to hear the next track clearly over the room. Add it to the master section.',
-    fix: addFix(r, 'master', 'Add master and headphone level knobs'),
+    fix: masterFix(r, 'Add master and headphone level knobs'),
   })];
 });
 
@@ -351,55 +387,105 @@ const mixerHasDecks: Rule = rule('mixer.has-decks', ['mixer'], (r) => {
 
 /* -------------------------------- turntable -------------------------------- */
 
-const anyCap = (r: Parameters<Rule['check']>[0], cap: Parameters<typeof deckHas>[2]): boolean =>
-  r.globalCaps.has(cap) || r.decks.some((d) => deckHas(r, d, cap));
-const firstOfType = (r: Parameters<Rule['check']>[0], type: string) => r.modules.find((m) => m.placed.type === type);
+type R = Parameters<Rule['check']>[0];
+const firstOfType = (r: R, type: string, deck?: number) => r.modules.find((m) => m.placed.type === type && (deck === undefined || (m.placed.deck ?? 1) === deck));
+/** decks that carry a record platter or a tonearm: each one is a record deck and is checked on its own (review R4-5) */
+/** a turntable-shaped unit that plays files: a real unit (strictness 'reference') with a motorized jog and no record parts */
+const recordFree = (r: R): boolean => strictness(r.build) === 'reference' && recordDecks(r).length === 0 && r.decks.some((d) => deckHas(r, d, 'deck.jog'));
 
+/** every record deck needs a platter; a turntable with no record deck at all needs its first one */
 const ttPlatter: Rule = rule('tt.platter', ['turntable'], (r) => {
-  if (isEmpty(r) || anyCap(r, 'tt.platter')) return [];
-  return [issue('tt.platter', {
-    severity: 'error', category: 'completeness',
-    title: 'Your turntable has no platter',
-    detail: 'The platter is the plate that spins the record. A turntable cannot play without one.',
-    fix: addFix(r, 'platter', 'Add a record platter', { deck: 1 }),
-  })];
+  if (isEmpty(r)) return [];
+  const rec = recordDecks(r);
+  if (rec.length === 0) {
+    if (recordFree(r) || r.globalCaps.has('tt.platter')) return [];
+    return [issue('tt.platter', {
+      severity: 'error', category: 'completeness',
+      title: 'Your turntable has no platter',
+      detail: 'The platter is the plate that spins the record. A turntable cannot play without one.',
+      fix: addFix(r, 'platter', 'Add a record platter', { deck: 1 }),
+    })];
+  }
+  return perDeck('tt.platter', r, rec.filter((d) => !deckProvides(r, d, 'tt.platter')), {
+    severity: 'error', missing: 'a tonearm but no platter',
+    detail: 'The platter is the plate that spins the record. A tonearm with no platter under it has nothing to read.',
+    fix: (d) => addFix(r, 'platter', `Add a record platter to deck ${d}`, { deck: d }),
+  });
 });
 
 const ttTonearm: Rule = rule('tt.tonearm', ['turntable'], (r) => {
-  if (isEmpty(r) || anyCap(r, 'tt.tonearm')) return [];
-  return [issue('tt.tonearm', {
-    severity: 'error', category: 'completeness',
-    title: 'Your turntable has no tonearm',
-    detail: 'The tonearm carries the needle across the record. Without it nothing reads the groove.',
-    fix: addFix(r, 'tonearm', 'Add a tonearm', { deck: 1 }),
-  })];
+  if (isEmpty(r)) return [];
+  const rec = recordDecks(r);
+  if (rec.length === 0) {
+    if (recordFree(r) || r.globalCaps.has('tt.tonearm')) return [];
+    return [issue('tt.tonearm', {
+      severity: 'error', category: 'completeness',
+      title: 'Your turntable has no tonearm',
+      detail: 'The tonearm carries the needle across the record. Without it nothing reads the groove.',
+      fix: addFix(r, 'tonearm', 'Add a tonearm', { deck: 1 }),
+    })];
+  }
+  const missing = rec.filter((d) => !deckProvides(r, d, 'tt.tonearm'));
+  if (missing.length === 0) return [];
+  // the only record deck: the plain headline. A second platter with no arm is named by its deck.
+  if (rec.length === 1) {
+    return [issue('tt.tonearm', {
+      severity: 'error', category: 'completeness', deck: missing[0],
+      title: 'Your turntable has no tonearm',
+      detail: 'The tonearm carries the needle across the record. Without it nothing reads the groove.',
+      fix: addFix(r, 'tonearm', 'Add a tonearm', { deck: missing[0] }),
+    })];
+  }
+  return perDeck('tt.tonearm', r, missing, {
+    severity: 'error', missing: 'a platter but no tonearm',
+    detail: 'The tonearm carries the needle across the record. A platter with no tonearm spins the record but nothing reads the groove.',
+    fix: (d) => addFix(r, 'tonearm', `Add a tonearm to deck ${d}`, { deck: d }),
+  });
 });
 
+const canStart = (r: R, d: number): boolean => deckProvides(r, d, 'tt.startStop') || deckHas(r, d, 'deck.play');
+
 const ttStart: Rule = rule('tt.start', ['turntable'], (r) => {
-  if (isEmpty(r) || anyCap(r, 'tt.startStop') || anyCap(r, 'deck.play')) return [];
-  const p = firstOfType(r, 'platter');
-  return [issue('tt.start', {
-    severity: 'error', category: 'completeness', moduleIds: p ? [p.placed.id] : undefined,
-    title: 'No start and stop button',
-    detail: 'There is no way to start or stop the platter. Add a start and stop button.',
-    fix: p ? { kind: 'setParam', moduleId: p.placed.id, key: 'buttons', value: 'start-33-45', label: 'Add start, 33 and 45 buttons' }
-      : addFix(r, 'transport', 'Add a start and stop button', { deck: 1 }),
-  })];
+  if (isEmpty(r)) return [];
+  const platters = r.decks.filter((d) => deckProvides(r, d, 'tt.platter'));
+  // no platter yet: one start control anywhere is enough for now (tt.platter is the blocker)
+  const missing = platters.length === 0
+    ? (r.decks.some((d) => canStart(r, d)) || r.globalCaps.has('tt.startStop') || r.globalCaps.has('deck.play') || recordFree(r) ? [] : [1])
+    : platters.filter((d) => !canStart(r, d));
+  return missing.map((d) => {
+    const p = firstOfType(r, 'platter', platters.length === 0 ? undefined : d);
+    const many = platters.length > 1;
+    return issue('tt.start', {
+      subject: many ? d : undefined, deck: many ? d : undefined,
+      severity: 'error', category: 'completeness', moduleIds: p ? [p.placed.id] : undefined,
+      title: many ? `Deck ${d} has no start and stop button` : 'No start and stop button',
+      detail: 'There is no way to start or stop the platter. Add a start and stop button.',
+      fix: p ? { kind: 'setParam', moduleId: p.placed.id, key: 'buttons', value: 'start-33-45', label: many ? `Add start, 33 and 45 buttons to deck ${d}` : 'Add start, 33 and 45 buttons' }
+        : addFix(r, 'transport', 'Add a start and stop button', { deck: d }),
+    });
+  });
 });
 
 const ttSpeed: Rule = rule('tt.speed', ['turntable'], (r) => {
-  if (isEmpty(r) || anyCap(r, 'tt.speed') || anyCap(r, 'deck.tempo')) return [];
-  const p = firstOfType(r, 'platter');
-  const base = issue('tt.speed', {
-    severity: 'warning', category: 'completeness', moduleIds: p ? [p.placed.id] : undefined,
-    title: 'No speed or pitch control',
-    detail: 'Records play at 33 or 45 turns a minute, and DJs fine-tune the speed with a pitch fader. This turntable has neither, so it is stuck at one speed.',
+  if (isEmpty(r) || recordFree(r)) return [];
+  const platters = r.decks.filter((d) => deckProvides(r, d, 'tt.platter'));
+  const ok = (d: number): boolean => deckProvides(r, d, 'tt.speed') || deckHas(r, d, 'deck.tempo');
+  const missing = platters.length === 0 ? (r.decks.some(ok) || r.globalCaps.has('tt.speed') ? [] : [1]) : platters.filter((d) => !ok(d));
+  return missing.map((d) => {
+    const p = firstOfType(r, 'platter', platters.length === 0 ? undefined : d);
+    const many = platters.length > 1;
+    const base = issue('tt.speed', {
+      subject: many ? d : undefined, deck: many ? d : undefined,
+      severity: 'warning', category: 'completeness', moduleIds: p ? [p.placed.id] : undefined,
+      title: many ? `Deck ${d} has no speed or pitch control` : 'No speed or pitch control',
+      detail: 'Records play at 33 or 45 turns a minute, and DJs fine-tune the speed with a pitch fader. This turntable has neither, so it is stuck at one speed.',
+    });
+    return withFixes(base, [
+      p && String(p.params.buttons) !== 'start-33-45' && String(p.params.buttons) !== 'start-33-45-78'
+        ? { kind: 'setParam', moduleId: p.placed.id, key: 'buttons', value: 'start-33-45', label: 'Add 33 and 45 buttons' } : undefined,
+      addFix(r, 'tempo', 'Add a pitch fader', { deck: d }),
+    ]);
   });
-  return [withFixes(base, [
-    p && String(p.params.buttons) !== 'start-33-45' && String(p.params.buttons) !== 'start-33-45-78'
-      ? { kind: 'setParam', moduleId: p.placed.id, key: 'buttons', value: 'start-33-45', label: 'Add 33 and 45 buttons' } : undefined,
-    addFix(r, 'tempo', 'Add a pitch fader', { deck: 1 }),
-  ])];
 });
 
 const ttOutput: Rule = rule('tt.output', ['turntable'], (r) => {

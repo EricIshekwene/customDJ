@@ -1,4 +1,4 @@
-# Spacing and body fields (round 6, FIT)
+# Spacing and body fields (round 6, FIT; updated round 7)
 
 For layout authors (FLAGSHIP-A, FLAGSHIP-B, LIBRARY2) and for THREE2. Everything is in millimetres.
 The footprint table at the end is generated: `SPACING_MD=1 npx vitest run src/core/catalog/spacing.gen.test.ts`.
@@ -133,6 +133,33 @@ Typical use for a library unit with a real size and `position_norm` rows:
     const r = layoutFromHints(sized, hintsById, { spacing: 'compact' });
     if (r.how !== 'hints') { /* fall back: arrangeToTarget(build, { width: real.w, depth: real.d }, { spacing: 'compact' }) */ }
 
+## Round 7 additions
+
+- **No part outgrows the largest body (R4-11).** `PART_MAX_W` 1600 and `PART_MAX_D` 700 (catalog/spacing.ts, equal to
+  `SIZE_LIMITS`). Two guards work together: (1) the banks trim themselves in `layout` with `fitCells` (catalog/extra/banks.ts):
+  the gap between cells gives way first, down to 2 mm (7 mm between rows with printed labels), then the row or column
+  count; (2) `withSpacing` falls back to the next denser spacing when a layout would be over the limit at the chosen one
+  (`roomy` -> `standard` -> `compact` -> `tight`). So `rows`, `cols`, `gap` and `spacing` are clamped together and a
+  part's footprint is always at most 1600 x 700 mm. The help text of `rows`, `cols`, `count` and `spacing` says so.
+  Largest footprints now: knob bank 8 x 16 with 55 mm caps and a 40 mm gap 1492 x 676 (was 1492 x 772), encoder
+  bank 8 x 16 with 60 mm caps 1572 x 674 (was 1572 x 812), 16 faders stacked front to back at 60 mm pitch 90 x 673
+  (was 936 deep).
+- **Separate row and column gaps.** `pads.rowGap` and `knob-bank.rowGap` (0 = same as `gap`). `pads.gap` is the gap
+  between columns.
+- **Non-square pads.** `pads.padShape: 'wide'` makes pads 1.5 times as wide as tall. The pad primitive then carries
+  `w` and `h` (and `size` = the longer side). The catalog measures them with `extentOf` (catalog/helpers.ts);
+  `primExtent` in core/primitives.ts still answers `size` x `size` until it reads `w` / `h` (reported to CORE-BODY).
+- **Pocket sizes** (every one is a setting, the defaults did not move): `transport.scale` goes down to 45 % (10 mm
+  keys with `style: 'compact'`), `single-button.size: 'mini'` 10 x 10, `pads.padSize: 'mini'` 15 mm (custom down to
+  10), `channel-strip.knobSize: 'pocket'` (12 mm EQ knobs, 10 mm trim, 14 x 9 cue key, 3 mm gaps, meter across the
+  strip) with `width: '28'` (custom down to 18), fader travel 20 mm everywhere, `jog.size: 'mini'` 60 mm (custom down
+  to 30), `mic.knobSize` and `headphones.knobSize` `'pocket'` (10 mm), `single-switch.scale` down to 60 %,
+  `tonearm.length: '150'`. A pocket strip at `spacing: 'tight'` is 20 x 144 mm; the default club strip is 44 x 268.
+- **Front and rear walls.** Parts with `faces` (see READY.md) are laid out exactly as on the top plate; on a wall,
+  `d` is the height the part needs on that wall. At `spacing: 'tight'` (width x height): `mic` with
+  `layout: 'row'` 80 x 18, `headphones` 40 x 20, `single-knob` 20 x 20, `single-button` 25 x 16, `single-switch`
+  12 x 18, `media-slot` 27 x 11, `text-display` 56 x 14. All fit a 40 mm front lip.
+
 ## Footprints (width x depth, mm) at each spacing
 
 "default" is the part with its default settings; the other rows change one setting.
@@ -170,11 +197,19 @@ Typical use for a library unit with a real size and `position_norm` rows:
 | `pads` | grid = 2x5 | 163 x 89 | 158 x 82 | 151 x 74 | 149 x 70 |
 | `pads` | grid = 3x3 | 102 x 134 | 98 x 125 | 91 x 116 | 89 x 110 |
 | `pads` | grid = 1x2 | 73 x 72 | 68 x 65 | 61 x 56 | 58 x 52 |
+| `pads` | padShape = wide | 187 x 89 | 180 x 82 | 173 x 74 | 168 x 70 |
+| `pads` | padShape = wide-4-3 | 171 x 89 | 164 x 82 | 157 x 74 | 152 x 70 |
+| `pads` | padSize = mini | 91 x 67 | 84 x 60 | 77 x 52 | 72 x 48 |
 | `pads` | padSize = small | 119 x 81 | 112 x 74 | 105 x 66 | 100 x 62 |
 | `pads` | padSize = large | 151 x 97 | 144 x 90 | 137 x 82 | 132 x 78 |
+| `pads` | rows = 1 | 135 x 89 | 128 x 82 | 121 x 74 | 116 x 70 |
+| `pads` | rows = 8 | 135 x 89 | 128 x 82 | 121 x 74 | 116 x 70 |
+| `pads` | cols = 1 | 135 x 89 | 128 x 82 | 121 x 74 | 116 x 70 |
+| `pads` | cols = 16 | 135 x 89 | 128 x 82 | 121 x 74 | 116 x 70 |
 | `hotcues` | default | 260 x 27 | 246 x 23 | 228 x 16 | 218 x 14 |
 | `hotcues` | count = 4 | 152 x 27 | 142 x 23 | 128 x 16 | 122 x 14 |
 | `hotcues` | rows = two-rows | 152 x 43 | 142 x 38 | 128 x 30 | 122 x 27 |
+| `hotcues` | size = mini | 170 x 24 | 156 x 20 | 138 x 13 | 128 x 11 |
 | `hotcues` | size = small | 224 x 25 | 210 x 21 | 192 x 14 | 182 x 12 |
 | `hotcues` | size = large | 296 x 28 | 282 x 24 | 264 x 17 | 254 x 15 |
 | `loop` | default | 90 x 43 | 86 x 38 | 79 x 30 | 77 x 27 |
@@ -201,21 +236,22 @@ Typical use for a library unit with a real size and `position_norm` rows:
 | `deck-select` | style = single | 40 x 27 | 36 x 23 | 29 x 16 | 27 x 14 |
 | `deck-select` | arrangement = column | 40 x 43 | 36 x 38 | 29 x 30 | 27 x 27 |
 | `channel-strip` | default | 50 x 297 | 44 x 268 | 31 x 226 | 29 x 204 |
+| `channel-strip` | width = 28 | 40 x 297 | 36 x 268 | 30 x 226 | 28 x 204 |
 | `channel-strip` | width = 38 | 42 x 297 | 38 x 268 | 30 x 226 | 28 x 204 |
 | `channel-strip` | width = 50 | 58 x 297 | 50 x 268 | 31 x 226 | 29 x 204 |
 | `channel-strip` | knobGap = compact | 50 x 259 | 44 x 240 | 31 x 222 | 29 x 203 |
-| `channel-strip` | eq = none | 50 x 201 | 44 x 184 | 31 x 160 | 29 x 144 |
-| `channel-strip` | eq = 2 | 50 x 265 | 44 x 240 | 31 x 204 | 29 x 184 |
-| `channel-strip` | eq = 4 | 50 x 329 | 44 x 296 | 31 x 248 | 29 x 224 |
-| `channel-strip` | eq = isolator | 50 x 312 | 44 x 283 | 31 x 241 | 29 x 219 |
+| `channel-strip` | knobSize = pocket | 50 x 228 | 44 x 209 | 31 x 196 | 29 x 178 |
+| `channel-strip` | knobSize = large | 49 x 312 | 44 x 283 | 33 x 241 | 31 x 219 |
 | `crossfader` | default | 125 x 60 | 111 x 52 | 69 x 45 | 67 x 37 |
 | `crossfader` | travel = 30 | 110 x 60 | 96 x 52 | 54 x 45 | 52 x 37 |
 | `crossfader` | travel = 60 | 140 x 60 | 126 x 52 | 84 x 45 | 82 x 37 |
 | `master` | default | 60 x 146 | 54 x 140 | 43 x 134 | 39 x 128 |
 | `master` | layout = row | 160 x 61 | 156 x 53 | 149 x 41 | 147 x 37 |
+| `master` | knobSize = pocket | 52 x 105 | 46 x 99 | 35 x 93 | 31 x 87 |
 | `mic` | default | 38 x 118 | 34 x 102 | 27 x 78 | 25 x 70 |
 | `mic` | mics = 2 | 38 x 148 | 34 x 128 | 27 x 98 | 25 x 88 |
 | `mic` | layout = row | 135 x 36 | 118 x 30 | 89 x 24 | 80 x 18 |
+| `mic` | knobSize = pocket | 32 x 94 | 28 x 81 | 19 x 66 | 17 x 58 |
 | `master-meter` | default | 35 x 83 | 30 x 78 | 17 x 69 | 15 x 63 |
 | `master-meter` | segments = 10 | 35 x 73 | 30 x 68 | 17 x 59 | 15 x 53 |
 | `master-meter` | segments = 15 | 35 x 98 | 30 x 93 | 17 x 84 | 15 x 78 |
@@ -240,8 +276,10 @@ Typical use for a library unit with a real size and `position_norm` rows:
 | `main-display` | size = 10.1 | 246 x 164 | 242 x 160 | 235 x 153 | 233 x 151 |
 | `main-display` | size = 12 | 287 x 190 | 283 x 186 | 276 x 179 | 274 x 177 |
 | `single-button` | default | 38 x 29 | 34 x 25 | 27 x 18 | 25 x 16 |
+| `single-button` | size = mini | 26 x 26 | 22 x 22 | 15 x 15 | 13 x 13 |
 | `single-button` | size = small | 28 x 24 | 24 x 20 | 17 x 13 | 15 x 11 |
 | `single-button` | size = large | 46 x 46 | 42 x 42 | 35 x 35 | 33 x 33 |
+| `single-button` | size = big-square | 52 x 52 | 48 x 48 | 41 x 41 | 39 x 39 |
 | `single-pad` | default | 42 x 42 | 38 x 38 | 31 x 31 | 29 x 29 |
 | `single-pad` | size = 22 | 38 x 38 | 34 x 34 | 27 x 27 | 25 x 25 |
 | `single-pad` | size = 30 | 46 x 46 | 42 x 42 | 35 x 35 | 33 x 33 |
@@ -287,9 +325,14 @@ Typical use for a library unit with a real size and `position_norm` rows:
 | `platter` | diameter = 170 | 348 x 348 | 344 x 344 | 341 x 341 | 338 x 338 |
 | `platter` | diameter = 340 | 348 x 348 | 344 x 344 | 341 x 341 | 338 x 338 |
 | `tonearm` | default | 67 x 325 | 66 x 324 | 66 x 324 | 66 x 324 |
+| `tonearm` | length = 150 | 55 x 223 | 54 x 222 | 54 x 222 | 54 x 222 |
 | `tonearm` | length = 200 | 67 x 295 | 66 x 294 | 66 x 294 | 66 x 294 |
 | `tonearm` | length = 250 | 67 x 345 | 66 x 344 | 66 x 344 | 66 x 344 |
 | `knob-bank` | default | 115 x 59 | 102 x 52 | 88 x 44 | 80 x 40 |
+| `knob-bank` | role = eq | 115 x 59 | 102 x 52 | 88 x 44 | 80 x 40 |
+| `knob-bank` | role = filter | 115 x 59 | 102 x 52 | 88 x 44 | 80 x 40 |
+| `knob-bank` | role = fx | 115 x 59 | 102 x 52 | 88 x 44 | 80 x 40 |
+| `knob-bank` | role = channel-faders | 115 x 59 | 102 x 52 | 88 x 44 | 80 x 40 |
 | `knob-bank` | size = mini | 91 x 47 | 78 x 40 | 64 x 32 | 56 x 28 |
 | `knob-bank` | size = small | 99 x 51 | 86 x 44 | 72 x 36 | 64 x 32 |
 | `knob-bank` | size = large | 135 x 69 | 122 x 62 | 108 x 54 | 100 x 50 |
@@ -299,6 +342,9 @@ Typical use for a library unit with a real size and `position_norm` rows:
 | `knob-bank` | cols = 1 | 31 x 59 | 27 x 52 | 22 x 44 | 20 x 40 |
 | `knob-bank` | cols = 16 | 451 x 59 | 402 x 52 | 352 x 44 | 320 x 40 |
 | `encoder-bank` | default | 127 x 32 | 112 x 28 | 92 x 23 | 84 x 21 |
+| `encoder-bank` | role = eq | 127 x 32 | 112 x 28 | 92 x 23 | 84 x 21 |
+| `encoder-bank` | role = filter | 127 x 32 | 112 x 28 | 92 x 23 | 84 x 21 |
+| `encoder-bank` | role = fx | 127 x 32 | 112 x 28 | 92 x 23 | 84 x 21 |
 | `encoder-bank` | size = small | 111 x 28 | 96 x 24 | 76 x 19 | 68 x 17 |
 | `encoder-bank` | size = large | 151 x 38 | 136 x 34 | 116 x 29 | 108 x 27 |
 | `encoder-bank` | size = xl | 199 x 50 | 184 x 46 | 164 x 41 | 156 x 39 |
@@ -306,6 +352,8 @@ Typical use for a library unit with a real size and `position_norm` rows:
 | `encoder-bank` | cols = 1 | 32 x 32 | 28 x 28 | 23 x 23 | 21 x 21 |
 | `encoder-bank` | cols = 16 | 505 x 32 | 448 x 28 | 368 x 23 | 336 x 21 |
 | `fader-bank` | default | 235 x 94 | 210 x 90 | 169 x 84 | 157 x 82 |
+| `fader-bank` | role = channel-faders | 235 x 94 | 210 x 90 | 169 x 84 | 157 x 82 |
+| `fader-bank` | role = fx | 235 x 94 | 210 x 90 | 169 x 84 | 157 x 82 |
 | `fader-bank` | travel = 30 | 235 x 64 | 210 x 60 | 169 x 54 | 157 x 52 |
 | `fader-bank` | travel = 45 | 235 x 79 | 210 x 75 | 169 x 69 | 157 x 67 |
 | `fader-bank` | travel = 100 | 235 x 134 | 210 x 130 | 169 x 124 | 157 x 122 |
@@ -328,3 +376,19 @@ Typical use for a library unit with a real size and `position_norm` rows:
 | `xy-pad` | size = small | 76 x 76 | 72 x 72 | 65 x 65 | 63 x 63 |
 | `xy-pad` | size = large | 126 x 106 | 122 x 102 | 115 x 95 | 113 x 93 |
 | `xy-pad` | size = wide | 146 x 86 | 142 x 82 | 135 x 75 | 133 x 73 |
+| `text-display` | default | 69 x 27 | 65 x 23 | 58 x 16 | 56 x 14 |
+| `text-display` | lines = 2 | 69 x 34 | 65 x 30 | 58 x 23 | 56 x 21 |
+| `text-display` | width = 30 | 49 x 27 | 45 x 23 | 38 x 16 | 36 x 14 |
+| `text-display` | width = 80 | 99 x 27 | 95 x 23 | 88 x 16 | 86 x 14 |
+| `text-display` | shows = fx | 69 x 27 | 65 x 23 | 58 x 16 | 56 x 14 |
+| `text-display` | shows = deck | 69 x 27 | 65 x 23 | 58 x 16 | 56 x 14 |
+| `fx-paddles` | default | 86 x 49 | 72 x 43 | 45 x 36 | 37 x 30 |
+| `fx-paddles` | count = 1 | 35 x 49 | 30 x 43 | 18 x 36 | 16 x 30 |
+| `fx-paddles` | size = small | 88 x 43 | 72 x 37 | 41 x 30 | 32 x 24 |
+| `fx-paddles` | size = large | 83 x 57 | 72 x 51 | 54 x 44 | 47 x 38 |
+| `media-slot` | default | 41 x 29 | 36 x 24 | 30 x 17 | 27 x 11 |
+| `media-slot` | media = sd | 53 x 27 | 48 x 22 | 42 x 11 | 39 x 9 |
+| `media-slot` | count = 2 | 79 x 29 | 70 x 24 | 59 x 17 | 53 x 11 |
+| `headphones` | default | 77 x 38 | 66 x 32 | 45 x 26 | 40 x 20 |
+| `headphones` | layout = column | 42 x 70 | 36 x 60 | 22 x 48 | 20 x 40 |
+| `headphones` | knobSize = pocket | 56 x 33 | 48 x 27 | 34 x 21 | 30 x 15 |

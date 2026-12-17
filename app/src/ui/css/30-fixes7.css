@@ -1,0 +1,137 @@
+/* ---------- round 7 fixes (UX-FIX) ---------- */
+
+/* N17. Add-a-part sheet on a short window (a phone on its side, a small laptop window): the header folds to one row
+   (title, search, close), the help lines go, the category chips are one row that scrolls sideways, and the list of
+   parts gets everything that is left and scrolls on its own. */
+@media (max-height: 640px) {
+  .catalog-sheet { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); column-gap: 10px; align-items: center; }
+  .catalog-sheet > .sheet-head, .catalog-sheet > .catalog-tools { display: contents; }
+  .catalog-sheet > .sheet-head > div { grid-column: 1; grid-row: 1; padding-left: 16px; }
+  .catalog-sheet .sheet-sub { display: none; }
+  .catalog-sheet .sheet-title { font-size: 16px; line-height: 1.2; white-space: nowrap; }
+  .catalog-sheet .search { grid-column: 2; grid-row: 1; min-width: 0; height: 36px; min-height: 36px; margin: 8px 0 6px; }
+  .catalog-sheet .search input { min-width: 0; font-size: 14px; }
+  .catalog-sheet > .sheet-head > .icon-btn { grid-column: 3; grid-row: 1; width: 36px; height: 36px; min-width: 36px; min-height: 36px; margin-right: 12px; }
+  .catalog-sheet .catalog-tabs {
+    grid-column: 1 / -1; grid-row: 2; flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; margin: 0; padding: 2px 16px 8px;
+    border-bottom: 1px solid var(--hairline); scroll-padding-inline: 16px;
+  }
+  .catalog-sheet .catalog-tabs .chip { height: 30px; min-height: 30px; }
+  .catalog-sheet > .sheet-body { grid-column: 1 / -1; grid-row: 3; align-self: stretch; padding: 0 16px 16px; overscroll-behavior: contain; }
+  .catalog-sheet .catalog-group { padding-top: 8px; }
+  .catalog-sheet .catalog-group > .group-title { padding-bottom: 0; }
+  .catalog-sheet .catalog-card { padding-top: 7px; padding-bottom: 7px; row-gap: 4px; }
+  .catalog-sheet .catalog-icon.catalog-picture { width: 48px; height: 48px; padding: 4px; }
+  .catalog-sheet .catalog-card { grid-template-columns: 48px minmax(0, 1fr) auto; }
+  .catalog-sheet .catalog-card + .catalog-card::before { left: 72px; }
+  .catalog-sheet .catalog-price-note { display: none; }
+}
+/* each card on a short window: the description is one line (a tap on the text opens all of it), the deck picker is slimmer */
+@media (max-height: 640px) {
+  .catalog-sheet .catalog-text:not([data-open="true"]) > .catalog-blurb,
+  .catalog-sheet .catalog-card.bundle-card .catalog-text:not([data-open="true"]) > .catalog-blurb {
+    display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-line-clamp: unset;
+  }
+  .catalog-sheet .catalog-price { margin-top: 1px; }
+}
+@media (max-height: 640px) and (min-width: 720px) {
+  .catalog-sheet .slot-picker .slot { width: 26px; height: 26px; min-width: 26px; min-height: 26px; }
+}
+/* a phone on its side (under 440px tall): name and price only, the deck picker as one slim row under them */
+@media (max-height: 440px) {
+  .catalog-sheet .search { height: 34px; min-height: 34px; margin: 6px 0 4px; }
+  .catalog-sheet .catalog-tabs { padding-bottom: 6px; }
+  .catalog-sheet .catalog-group { padding-top: 6px; }
+  .catalog-sheet .catalog-group > .group-title { font-size: 10.5px; line-height: 14px; }
+  .catalog-sheet .catalog-text:not([data-open="true"]) > .catalog-blurb,
+  .catalog-sheet .catalog-card.bundle-card .catalog-text:not([data-open="true"]) > .catalog-blurb,
+  .catalog-sheet .catalog-text:not([data-open="true"]) > .catalog-origin { display: none; }
+  .catalog-sheet .catalog-card { grid-template-columns: 36px minmax(0, 1fr) auto; padding-top: 4px; padding-bottom: 4px; row-gap: 2px; align-items: center; }
+  .catalog-sheet .catalog-icon.catalog-picture { width: 36px; height: 36px; padding: 3px; border-radius: 9px; align-self: center; }
+  .catalog-sheet .catalog-card + .catalog-card::before { left: 60px; }
+  .catalog-sheet .catalog-name { font-size: 14px; }
+  .catalog-sheet .catalog-price { margin-top: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .catalog-sheet .catalog-actions .btn { height: 32px; min-height: 32px; }
+  .catalog-sheet .slot-picker { grid-column: 1 / -1; flex-wrap: nowrap; gap: 4px; }
+  .catalog-sheet .slot-picker .slot { position: relative; width: 36px; height: 24px; min-width: 36px; min-height: 24px; border-radius: 12px; font-size: 12.5px; }
+  .catalog-sheet .slot-picker .slot::after { content: ""; position: absolute; inset: -5px -2px; }
+}
+/* very slim and short (a small phone upright with the keyboard up, 360 wide): the title gives its room to the search */
+@media (max-height: 640px) and (max-width: 420px) {
+  .catalog-sheet .sheet-title { font-size: 15px; }
+  .catalog-sheet { column-gap: 8px; }
+}
+/* touch: the chips keep a 44px target on a short window through an invisible taller hit area */
+@media (max-height: 640px) and (pointer: coarse) {
+  .catalog-sheet .catalog-tabs .chip { position: relative; }
+  .catalog-sheet .catalog-tabs .chip::after { content: ""; position: absolute; inset: -7px 0; }
+}
+.catalog-card.bundle-card[data-draggable="true"] { cursor: grab; }
+
+/* Header card: the estimate never prints over its own label or range, and never under the build check.
+   Each line of the estimate keeps its own row and its own width; the pill gives way first (its words end in an ellipsis,
+   its notes shrink to a dot), and the low-to-high range leaves before anything can touch. */
+.panel-head .panel-top { min-width: 0; }
+.panel-head .panel-status { min-width: 0; gap: 8px; }
+.panel-head .ticker-wrap { flex: none; max-width: 100%; }
+.panel-head .ticker { min-width: 0; }
+.panel-head .ticker-label, .panel-head .ticker-range, .panel-head .ticker-total { white-space: nowrap; min-width: 0; }
+.panel-head .ticker-total { min-width: 0; line-height: 1.15; }
+.panel[data-compact="true"] .panel-head .ticker { grid-template-columns: auto auto; }
+.panel[data-compact="true"] .panel-head .ticker-total { justify-self: end; }
+.panel-status .check-pill { flex: 0 1 auto; min-width: 44px; overflow: hidden; }
+.panel-status .check-pill .ring { flex: none; }
+.panel-status .check-pill > span:not(.check-notes) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* when the row is tight the quieter notes give way first, so the status word stays whole */
+.panel-status .check-pill .check-notes { flex: 0 1000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@container ptop (max-width: 470px) {
+  /* compact header: the range is one tap away in the breakdown; label over total, both right-aligned */
+  .panel[data-compact="true"] .panel-head .ticker { grid-template-columns: auto; grid-template-areas: "label" "total"; justify-items: end; row-gap: 0; }
+  .panel[data-compact="true"] .panel-head .ticker-range { display: none; }
+}
+@container ptop (max-width: 380px) {
+  .panel .check-pill .check-notes { width: 7px; height: 7px; min-width: 7px; padding: 0; margin-left: 1px; border: 0; border-radius: 50%; background: var(--accent); font-size: 0; color: transparent; flex: none; }
+}
+
+/* Real-gear picker: the fixed note sits right under the search, and one small line heads the rows. */
+.gear-disclaimer.gear-disclaimer-top { margin-top: -4px; max-width: none; }
+.gear-list-head { font-size: 12px; line-height: 1.3; font-weight: 600; letter-spacing: 0.02em; color: var(--text-2); margin-bottom: -2px; }
+.gear-foot:empty { display: none; }
+.origin-price-note { font-size: 12px; line-height: 1.45; color: var(--text-2); overflow-wrap: break-word; }
+.bag-hero .origin-price-note { margin-top: 6px; max-width: 46ch; }
+.price-breakdown .origin-price-note { margin-top: 4px; }
+/* "Replace your current build?" from the gear list: a small dialog in the middle on a desktop, a bottom sheet on a phone */
+@media (min-width: 720px) {
+  .gear-confirm-layer { align-items: center; justify-content: center; padding: 24px; }
+  .gear-confirm-layer .confirm.confirm-sheet { width: min(440px, 100%); padding: 12px; border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24); }
+}
+.gear-confirm .confirm-text { overflow-wrap: break-word; }
+.gear-confirm .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Essentials: three states. In place = green tick, missing = open circle with what to do, optional and not fitted = grey dash. */
+.check-item[data-state="missing"] .check-mark { box-shadow: inset 0 0 0 1.5px var(--text-2); background: transparent; }
+.check-item[data-state="optional"] .check-mark { background: var(--fill-2); box-shadow: none; color: var(--text-2); }
+.check-item[data-state="optional"] .check-label { color: var(--text-2); font-weight: 400; }
+.check-label .tag { margin-left: 8px; }
+.tag.tag-quiet { background: var(--fill); color: var(--text-2); }
+.check-fixes { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; }
+.essentials .issues-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.empty[data-banner="limits"] { background: var(--fill); }
+.empty[data-banner="limits"] .empty-badge { background: var(--text-2); }
+
+/* Review: the sockets on the back panel as small labels */
+.socket-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.socket-chip { padding: 5px 10px; border-radius: var(--pill); background: var(--fill); font-size: 13px; line-height: 18px; color: var(--text); white-space: nowrap; }
+
+/* a build that works with limits: neutral, never green */
+.ring[data-tone="limits"] { color: var(--text-2); }
+.check-progress[data-tone="limits"] .check-progress-fill { background: var(--text-2); }
+.empty-limits { list-style: disc; margin: 2px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.45; color: var(--text-2); }
+.empty[data-banner="limits"] { align-items: flex-start; }
+
+/* N23. A long "Based on ..." line under the build name wraps to a second line instead of losing its end
+   ("our own approximation") behind an ellipsis. Three lines at most; the full text stays in the title. */
+.stage-origin {
+  white-space: normal; overflow-wrap: break-word; text-overflow: clip;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+}

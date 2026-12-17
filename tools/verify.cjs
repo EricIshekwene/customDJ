@@ -7,6 +7,8 @@ const { chromium } = require('playwright');
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 300)); });
   page.on('pageerror', (e) => errors.push('PAGEERROR ' + e.message.slice(0, 300)));
+  // other engineers' hot reloads must not reset the page in the middle of a pass
+  await page.routeWebSocket(/.*/, () => {});
   await page.goto('http://localhost:5190/', { waitUntil: 'load' });
   await page.evaluate(() => { localStorage.clear(); localStorage.setItem('gear-builder.welcome.v1', '1'); });
   await page.reload({ waitUntil: 'load' });
@@ -15,10 +17,21 @@ const { chromium } = require('playwright');
   await page.waitForTimeout(5000);
   const S = (fn, arg) => page.evaluate(fn, arg);
   const res = {};
+  // the build check pill in the header, as a person reads it: "Complete", "Complete 2 suggestions", "3 issues"
   const verdict = () => S(() => {
-    const el = [...document.querySelectorAll('button')].find((b) => /Complete|issue|note/i.test(b.innerText) && b.innerText.length < 40);
-    return el ? el.innerText.replace(/\s+/g, ' ') : '?';
+    const el = document.querySelector('.check-pill');
+    return el ? el.innerText.replace(/\s+/g, ' ').trim() : '?';
   });
+  // what stands between a build and "Complete": the titles of its errors and warnings, straight from the rules
+  const issueTitles = () => S(async () => {
+    try {
+      const rules = await import('/src/core/rules/index.ts');
+      const { resolveBuild } = await import('/src/core/resolve.ts');
+      const v = rules.validate(resolveBuild(window.__builder.getState().build));
+      return v.issues.filter((i) => i.severity !== 'info').map((i) => `${i.severity}: ${i.title}`);
+    } catch (e) { return ['(issue titles not available: ' + String(e.message || e).slice(0, 80) + ')']; }
+  });
+  const failed = [];
   await page.screenshot({ path: `${out}/v-0-first.png` });
 
   // A. every template: pill must read Complete
@@ -27,6 +40,7 @@ const { chromium } = require('playwright');
     await S((t) => { const s = window.__builder.getState(); s.newBuild(t.startsWith('ctl') ? 'controller' : t.startsWith('ply') ? 'player' : 'mixer', t); }, t);
     await page.waitForTimeout(3500);
     res.templates[t] = { pill: await verdict(), price: await S(() => document.body.innerText.match(/\$[\d,]+/)?.[0]) };
+    if (!/Complete/.test(res.templates[t].pill) || /issue/i.test(res.templates[t].pill)) failed.push(`template ${t}: pill reads "${res.templates[t].pill}", expected Complete: ${(await issueTitles()).join(' / ')}`);
     await page.screenshot({ path: `${out}/v-t-${t}.png` });
   }
 
@@ -45,6 +59,7 @@ const { chromium } = require('playwright');
     return { issueAfterRemove: before };
   });
   res.singlePlay.pillAfter = await verdict();
+  if (!/Complete/.test(res.singlePlay.pillAfter)) failed.push(`single play and cue buttons: pill reads "${res.singlePlay.pillAfter}": ${(await issueTitles()).join(' / ')}`);
   // fix path: remove a jog, apply the fix from the drawer, expect Complete and same chassis depth
   res.fix = await S(async () => {
     const s = window.__builder.getState(); s.newBuild('controller', 'ctl-essentials');
@@ -54,12 +69,16 @@ const { chromium } = require('playwright');
     return { d0 };
   });
   await page.waitForTimeout(600);
-  await page.getByText(/issue/i).first().click(); await page.waitForTimeout(600);
+  // wording: with an error or a warning open the pill says "issue" and never "Complete"
+  res.fix.pillBroken = await verdict();
+  if (!/issue/i.test(res.fix.pillBroken) || /Complete/.test(res.fix.pillBroken)) failed.push(`deck 2 without play and cue: pill reads "${res.fix.pillBroken}", expected the word "issue"`);
+  await page.locator('.check-pill').click(); await page.waitForTimeout(600);
   const fixBtn = page.getByRole('button', { name: /play and cue/i }).last();
   res.fix.button = await fixBtn.innerText().catch(() => 'NONE');
   await fixBtn.click({ timeout: 20000 }).catch((e) => { res.fix.clickError = e.message.slice(0, 80); });
   await page.waitForTimeout(1200); await page.keyboard.press('Escape'); await page.waitForTimeout(400);
   res.fix.pillAfter = await verdict();
+  if (!/Complete/.test(res.fix.pillAfter)) failed.push(`after the one-tap fix: pill reads "${res.fix.pillAfter}": ${(await issueTitles()).join(' / ')}`);
   res.fix.d1 = await S(() => window.__builder.getState().build.chassis.depth);
   await page.screenshot({ path: `${out}/v-1-after-fix.png` });
 
@@ -67,6 +86,7 @@ const { chromium } = require('playwright');
   await S(() => { const s = window.__builder.getState(); s.newBuild('controller', 'ctl-essentials'); s.setSystem({ audio: 'none' }); });
   await page.waitForTimeout(800);
   res.midiOnly = await verdict();
+  if (!/Complete/.test(res.midiOnly)) failed.push(`MIDI only: pill reads "${res.midiOnly}": ${(await issueTitles()).join(' / ')}`);
 
   // D. play mode: sound + moving platter
   await S(() => { const s = window.__builder.getState(); s.newBuild('controller', 'ctl-essentials'); s.setView('orbit'); });
@@ -115,11 +135,13 @@ const { chromium } = require('playwright');
     return { before, after: JSON.stringify(mem()) };
   });
 
-  // G. library: 12 real units across all five bases, through the picker's path (buildFromLibrary + startFrom)
+  // G. library: 12 real units across all five bases, loaded the way a person does it: the Base step's gear list,
+  // the search field, a click on the row, and "Replace" on the question when the build on screen has been edited.
   {
     const lib = { units: {}, failed: [] };
     const mem = () => S(() => (window.__stage && window.__stage.memory ? window.__stage.memory() : null));
     const toTemplate = async () => { await S(() => window.__builder.getState().newBuild('controller', 'ctl-essentials')); await page.waitForTimeout(3000); };
+    // straight through the library module: only for the warm-up and the memory rounds, never for the checked pass
     const loadUnit = (id) => S(async (id) => {
       const m = await import('/src/core/library/index.ts');
       const b = await m.buildFromLibrary(id);
@@ -127,6 +149,34 @@ const { chromium } = require('playwright');
       const st = window.__builder.getState().build;
       return { base: st.base, parts: st.modules.length, inspiredBy: st.inspiredBy ? st.inspiredBy.id : null };
     }, id);
+    /** The picker's own path. `edit` changes the build first, so the question must come up; untouched builds must load at once. */
+    const pickUnit = async (p, edit) => {
+      await S(() => { const s = window.__builder.getState(); if (s.step !== 'base') s.setStep('base'); });
+      const input = page.locator('.gear-search input');
+      await input.waitFor({ state: 'visible', timeout: 20000 });
+      if (edit) await S(() => { const s = window.__builder.getState(); s.setName(`${s.build.name} (mine)`); });
+      await input.fill(p.model);
+      const row = page.locator(`.gear-row[data-id="${p.id}"]`);
+      for (let i = 0; i < 12 && !(await row.count()); i++) {
+        await page.waitForTimeout(350);
+        if (await row.count()) break;
+        const more = page.locator('.gear-more');
+        if (i > 0 && await more.count()) await more.click();
+      }
+      if (!(await row.count())) throw new Error(`no row for "${p.model}" in the gear list`);
+      await row.scrollIntoViewIfNeeded();
+      await row.click();
+      const question = page.locator('.gear-confirm');
+      const asked = await question.waitFor({ state: 'visible', timeout: edit ? 3000 : 700 }).then(() => true, () => false);
+      let askedText = '';
+      if (asked) {
+        askedText = (await question.innerText()).replace(/\s+/g, ' ');
+        await question.getByRole('button', { name: 'Replace', exact: true }).click();
+      }
+      await page.waitForFunction((id) => window.__builder.getState().build.inspiredBy?.id === id, p.id, { timeout: 20000 });
+      const st = await S(() => { const b = window.__builder.getState().build; return { base: b.base, parts: b.modules.length, inspiredBy: b.inspiredBy ? b.inspiredBy.id : null }; });
+      return { ...st, asked, askedText };
+    };
     const picks = await S(async () => {
       const m = await import('/src/core/library/index.ts');
       const list = await m.loadLibrary();
@@ -138,21 +188,31 @@ const { chromium } = require('playwright');
         for (const e of list) { if (out.filter((x) => x.base === base).length >= 2) break; if (e.base === base && !out.includes(e)) out.push(e); }
       }
       for (const e of list) { if (out.length >= 12) break; if (!out.includes(e)) out.push(e); }
-      return out.slice(0, 12).map((e) => ({ id: e.id, base: e.base }));
+      return out.slice(0, 12).map((e) => ({ id: e.id, base: e.base, model: e.model, handLaid: e.handLaid === true }));
     }).catch((e) => { lib.failed.push('library did not load: ' + e.message.slice(0, 120)); return []; });
     // warm up once (shaders, shared caches), then take the baseline on a template
     await toTemplate();
     if (picks[0]) { await loadUnit(picks[0].id).catch(() => null); await page.waitForTimeout(2500); await toTemplate(); }
     const before = await mem();
     const errorsBefore = errors.length;
+    let n = 0;
     for (const p of picks) {
-      const got = await loadUnit(p.id).catch((e) => ({ error: e.message.slice(0, 120) }));
+      // every second unit replaces an edited build: the question must be asked and answered
+      const edit = n++ % 2 === 1;
+      const got = await pickUnit(p, edit).catch((e) => ({ error: e.message.slice(0, 160) }));
       await page.waitForTimeout(2500);
       const pill = await verdict();
-      lib.units[p.id] = { base: got.base || p.base, parts: got.parts, pill };
+      lib.units[p.id] = { base: got.base || p.base, parts: got.parts, pill, asked: got.asked };
       if (got.error) lib.failed.push(`${p.id}: ${got.error}`);
       else if (got.inspiredBy !== p.id) lib.failed.push(`${p.id}: build does not say where it came from`);
-      else if (!/Complete/.test(pill)) lib.failed.push(`${p.id}: pill reads "${pill}", expected Complete`);
+      else if (edit && !got.asked) lib.failed.push(`${p.id}: replaced an edited build without asking`);
+      else if (edit && !/Replace your current build\?/.test(got.askedText)) lib.failed.push(`${p.id}: the question reads "${got.askedText.slice(0, 80)}"`);
+      else if (!edit && got.asked) lib.failed.push(`${p.id}: asked before replacing an untouched build`);
+      if (!got.error && !/Complete/.test(pill)) {
+        const titles = await issueTitles();
+        lib.units[p.id].issues = titles;
+        lib.failed.push(`${p.id}: pill reads "${pill}", expected Complete. Open: ${titles.join(' / ') || 'nothing listed'}`);
+      }
     }
     await page.screenshot({ path: `${out}/v-4-library-last.png` });
     lib.bases = [...new Set(Object.values(lib.units).map((u) => u.base))].sort();
@@ -160,6 +220,28 @@ const { chromium } = require('playwright');
     if (lib.bases.length < 5) lib.failed.push(`bases covered: ${lib.bases.join(', ')}`);
     lib.consoleErrors = errors.length - errorsBefore;
     if (lib.consoleErrors) lib.failed.push(`${lib.consoleErrors} console errors while loading units`);
+
+    // Round trip: three hand-laid units. Load through the picker, let the build save, reload the page: the same
+    // parts must come back in the same places.
+    lib.roundTrip = {};
+    const layoutNow = () => S(() => { const b = window.__builder.getState().build; return { inspiredBy: b.inspiredBy ? b.inspiredBy.id : null, parts: b.modules.map((m) => `${m.type}@${m.x},${m.y},${m.rot}${m.face && m.face !== 'top' ? ',' + m.face : ''}`) }; });
+    for (const p of picks.filter((x) => x.handLaid).slice(0, 3)) {
+      const got = await pickUnit(p, false).catch((e) => ({ error: e.message.slice(0, 160) }));
+      if (got.error) { lib.failed.push(`round trip ${p.id}: ${got.error}`); continue; }
+      await page.waitForTimeout(1500); // the save is debounced
+      const saved = await layoutNow();
+      await page.reload({ waitUntil: 'load' });
+      await page.waitForFunction(() => !!window.__builder, null, { timeout: 30000 }).catch(() => {});
+      await page.waitForTimeout(2500);
+      const back = await layoutNow();
+      const moved = saved.parts.filter((x, i) => back.parts[i] !== x).length;
+      lib.roundTrip[p.id] = { parts: saved.parts.length, partsAfterReload: back.parts.length, moved };
+      if (back.inspiredBy !== p.id) lib.failed.push(`round trip ${p.id}: after a reload the build is not this unit (${back.inspiredBy})`);
+      else if (back.parts.length !== saved.parts.length) lib.failed.push(`round trip ${p.id}: ${saved.parts.length} parts saved, ${back.parts.length} after a reload`);
+      else if (moved) lib.failed.push(`round trip ${p.id}: ${moved} of ${saved.parts.length} parts changed place or type after a reload`);
+    }
+    if (Object.keys(lib.roundTrip).length < 3) lib.failed.push(`round trip: only ${Object.keys(lib.roundTrip).length} hand-laid units checked`);
+
     await toTemplate(); await page.waitForTimeout(1500);
     const after = await mem();
     // The 3D stage keeps finished geometry and textures in size-capped caches (app/src/three/shared.ts), so the
@@ -178,7 +260,7 @@ const { chromium } = require('playwright');
       lib.memory.bounded = keys.every((k) => again[k] <= cap(k));
       for (const k of keys) if (again[k] > cap(k)) lib.failed.push(`memory: ${k} keeps growing, ${before[k]} -> ${after[k]} -> ${again[k]} when the same units are loaded again`);
     } else lib.failed.push('memory counts not available (window.__stage.memory)');
-    for (const f of lib.failed) errors.push('LIBRARY ' + f);
+    for (const f of lib.failed) { errors.push('LIBRARY ' + f); failed.push('library: ' + f); }
     res.library = lib;
   }
 
@@ -187,7 +269,11 @@ const { chromium } = require('playwright');
   await S(() => { const s = window.__builder.getState(); s.newBuild('player', 'ply-club'); s.setStep('layout'); });
   await page.waitForTimeout(3500);
   await page.screenshot({ path: `${out}/v-3-mobile.png` });
-  res.errors = errors.slice(0, 10);
+  res.errors = errors.slice(0, 20);
+  for (const e of errors) if (!/^LIBRARY /.test(e)) failed.push('console: ' + e);
+  res.failed = failed;
   console.log(JSON.stringify(res, null, 1));
+  console.log(failed.length ? `VERIFY: FAIL (${failed.length})\n- ${failed.join('\n- ')}` : 'VERIFY: PASS');
   await browser.close();
+  if (failed.length) process.exitCode = 1;
 })();

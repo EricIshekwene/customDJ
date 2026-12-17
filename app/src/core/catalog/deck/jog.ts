@@ -6,7 +6,10 @@ const SIZES: Record<string, number> = { mini: 60, compact: 100, '5in': 127, '6in
 const TOPS = ['touch-metal', 'vinyl', 'textured', 'acrylic'] as const;
 const SIDES = ['dimpled', 'ribbed', 'smooth', 'knurled', 'finger-grooves'] as const;
 const RINGS = ['none', 'led-ring', 'halo'] as const;
-const CENTRES = ['none', 'lcd', 'led-marker', 'logo'] as const;
+const CENTRES = ['none', 'lcd', 'led-marker', 'logo', 'screen-round'] as const;
+const RIMS = ['plain', 'dimpled', 'ribbed', 'strobe'] as const;
+/** slipmat colours by name; 'custom' takes `slipmatColor` */
+const SLIPMATS: Record<string, string> = { black: '#16161a', grey: '#8a8d93', white: '#ecebe6', red: '#c8312b', blue: '#2b62c8' };
 /** round away from the platter to the next 0.5 mm, so clearance never drops below GAP */
 const out05 = (v: number): number => Math.ceil(v * 2) / 2;
 
@@ -40,6 +43,13 @@ export const jog: ModuleDef = {
       opt('textured', 'Textured plastic', 'Grippy moulded top, nudge and search only.'),
       opt('acrylic', 'Acrylic', 'Clear smooth disc that lets the lights shine through.'),
     ], { help: 'What your hand rests on.', visibleIf: { key: 'motorized', in: [false] } }),
+    select('rim', 'Rim', 'Look', 'auto', [
+      opt('auto', 'Match the side grip', 'The edge of the top looks like the side wall.'),
+      opt('plain', 'Plain', 'A smooth silver band.'),
+      opt('dimpled', 'Dimpled', 'Finger dots around the top edge.'),
+      opt('ribbed', 'Ribbed', 'Fine ribs all the way round, like a record deck.'),
+      opt('strobe', 'Strobe dots', 'Rows of dots like the rim of a turntable platter.'),
+    ], { help: 'The band around the edge of the platter top. It is the part of the platter people recognise first.' }),
     select('side', 'Side grip', 'Feel', 'dimpled', [
       opt('dimpled', 'Dimpled', 'Rows of finger dots around the edge.'),
       opt('ribbed', 'Ribbed', 'Vertical ribs all the way round.'),
@@ -60,8 +70,14 @@ export const jog: ModuleDef = {
       opt('lcd', 'Display', 'A round screen in the middle: artwork, waveform, needle position. Needs 5 inches or more.'),
       opt('led-marker', 'LED marker', 'A rotating light that shows where the needle is.'),
       opt('logo', 'Logo plate', 'A badge in the middle.'),
+      opt('screen-round', 'Round colour screen', 'A bigger round screen that shows the spinning marker, time and tempo. Needs 100 mm or more. Works on a motorized platter too.'),
     ]),
     color('color', 'Platter colour', 'Look'),
+    color('platterColor', 'Top colour', 'Look', { help: 'The colour of the top you touch (the record on a motorized platter). Leave empty for the usual look.' }),
+    select('slipmat', 'Slipmat', 'Look', 'none', [
+      opt('none', 'None'), opt('black', 'Black'), opt('grey', 'Grey'), opt('white', 'White'), opt('red', 'Red'), opt('blue', 'Blue'), opt('custom', 'Your colour'),
+    ], { help: 'A felt mat that shows as a ring between the record and the rim. Seen on motorized platters.' }),
+    color('slipmatColor', 'Slipmat colour', 'Look', { visibleIf: { key: 'slipmat', in: ['custom'] } }),
     text('engraving', 'Platter engraving', 'Look', '', { help: 'Text engraved around the platter.' }),
     toggle('vinylButton', 'Vinyl mode button', 'Extras', false, { help: 'Switches the top between scratch and nudge-only.' }),
     toggle('slipButton', 'Slip button', 'Extras', false, { help: 'The track keeps running underneath while you scratch or loop.' }),
@@ -75,6 +91,10 @@ export const jog: ModuleDef = {
     const top = motorized ? 'vinyl' : oneOf(str(p, 'top', 'touch-metal'), TOPS, 'touch-metal');
     let center = oneOf(str(p, 'center', 'none'), CENTRES, 'none');
     if (center === 'lcd' && dia < 127) center = 'led-marker';
+    if (center === 'screen-round' && dia < 100) center = 'led-marker';
+    const rim = str(p, 'rim', 'auto');
+    const mat = str(p, 'slipmat', 'none');
+    const slipmat = mat === 'custom' ? colorOr(p, 'slipmatColor') ?? SLIPMATS.black : SLIPMATS[mat];
     const tension = bool(p, 'tensionAdjust');
     const slip = bool(p, 'slipButton');
     const engraving = str(p, 'engraving').trim().slice(0, 48);
@@ -88,6 +108,10 @@ export const jog: ModuleDef = {
       color: colorOr(p, 'color'), ringColor: colorOr(p, 'ringColor'),
       engraving: engraving || undefined,
     };
+    // round 7 looks: only set when chosen, so a jog with default options is the same object as before
+    if (rim !== 'auto') wheel.rim = oneOf(rim, RIMS, 'plain');
+    if (colorOr(p, 'platterColor')) wheel.platterColor = colorOr(p, 'platterColor');
+    if (slipmat) wheel.slipmat = slipmat;
     const prims: Primitive[] = [wheel];
 
     // Small controls tuck into the corners of the platter's bounding square, the way club players use
@@ -111,7 +135,7 @@ export const jog: ModuleDef = {
 
     const provides: Capability[] = ['deck.jog', 'deck.pitchBend'];
     if (motorized || ((top === 'vinyl' || top === 'touch-metal') && dia >= 127)) provides.push('deck.scratch');
-    if (center === 'lcd') provides.push('deck.display');
+    if (center === 'lcd' || center === 'screen-round') provides.push('deck.display');
     if (slip) provides.push('deck.slip');
     return finish(prims, provides, ctx);
   },

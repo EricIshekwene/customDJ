@@ -1,4 +1,5 @@
 import { isControl } from './primitives';
+import { POWER_LABEL } from './system';
 import type { Capability, ResolvedBuild } from './types';
 
 export type BuildKind = 'controller' | 'player' | 'mixer' | 'all-in-one' | 'multi-player' | 'turntable' | 'addon';
@@ -15,6 +16,10 @@ export interface BuildDescription {
   changed: boolean;
   /** one plain sentence saying why, for the Review step. Empty when nothing changed. */
   note: string;
+  /** true when the unit runs from its own battery (system.power 'battery'): it plays with no mains or adapter */
+  portable: boolean;
+  /** plain name of the power choice: "Rechargeable battery", "USB bus power" ... */
+  power: string;
 }
 
 const LABEL: Record<BuildKind, string> = {
@@ -41,6 +46,8 @@ export function describeBuild(r: ResolvedBuild): BuildDescription {
   const playable = r.decks.filter((d) => has(d, 'deck.play')).length;
   const mixerSection = channels > 0 || r.globalCaps.has('mix.crossfader');
   const standalone = r.build.system.mode !== 'controller';
+  const portable = r.build.system.power === 'battery';
+  const power = POWER_LABEL[r.build.system.power] ?? '';
 
   if (base === 'turntable' || base === 'addon') {
     // these two never turn into something else: the summary says what is on them
@@ -50,7 +57,7 @@ export function describeBuild(r: ResolvedBuild): BuildDescription {
       ? [jog && jog.prim.kind === 'jog' ? `${Math.round(jog.prim.diameter / 25.4)} inch platter` : '', jog && jog.prim.kind === 'jog' && jog.prim.record ? `${jog.prim.drive === 'belt' ? 'belt' : 'direct'} drive` : ''].filter(Boolean).join(', ')
       : controls ? count(controls, 'control') : '';
     const label = LABEL[base];
-    return { kind: base, label, summary, title: summary ? `${label}, ${summary}` : label, changed: false, note: '' };
+    return { kind: base, label, summary, title: summary ? `${label}, ${summary}` : label, changed: false, note: '', portable, power };
   }
   let kind: BuildKind = base;
   if (base === 'mixer' && playable > 0) kind = 'all-in-one';
@@ -71,5 +78,5 @@ export function describeBuild(r: ResolvedBuild): BuildDescription {
   const note = !changed ? ''
     : kind === 'multi-player' ? `This started as a player and now has ${count(decks, 'deck')}, so it is a multi-deck player.`
       : `This started as a ${base} and now has ${[decks ? count(decks, 'deck') : '', mixerSection ? 'a mixer section' : ''].filter(Boolean).join(' and ')}, so it is an all-in-one.`;
-  return { kind, label, summary, title: summary ? `${label}, ${summary}` : label, changed, note };
+  return { kind, label, summary, title: summary ? `${label}, ${summary}` : label, changed, note, portable, power };
 }

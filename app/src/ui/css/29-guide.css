@@ -1,0 +1,211 @@
+/* ---------- round 7: guided editing (chapters, big choices, placement) ---------- */
+/* References: session/DESIGN-REFS.md "Round 7: guided editing" (GB.G.chapters, GB.G.focus, GB.G.options, GB.G.place). */
+
+/* --- step title row: the headline, and the small persistent "All parts" button --- */
+.guide { display: flex; flex-direction: column; min-width: 0; }
+.all-parts { display: flex; flex-direction: column; gap: 28px; }
+.all-parts .chapter-head { margin-bottom: -8px; }
+.guide-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.guide-top .step-intro { min-width: 0; flex: 1; margin-bottom: 0; padding-bottom: 0; }
+.guide-top .step-title { font-size: 24px; line-height: 1.2; }
+.guide-all { flex: none; margin-top: 2px; gap: 6px; height: 32px; padding: 0 12px; font-size: 13px; }
+.guide-all[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+/* --- chapter nav: numbered chapters, check when done, thin progress line --- */
+.chapters { margin: 14px 0 0; position: relative; }
+.chapters-row {
+  display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 10px; margin: 0 -2px;
+  scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+}
+.chapters-row::-webkit-scrollbar { display: none; }
+.chapter-tab {
+  display: inline-flex; align-items: center; gap: 7px; flex: none; height: 34px; padding: 0 12px 0 6px; border-radius: var(--pill);
+  font-size: 13px; font-weight: 500; color: var(--text-2); white-space: nowrap; scroll-snap-align: center;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.chapter-tab:hover { background: var(--fill); color: var(--text); }
+.chapter-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.chapter-dot {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 600;
+  background: var(--fill-2); color: var(--text-2); transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.chapter-tab[data-state="done"] { color: var(--text); }
+.chapter-tab[data-state="done"] .chapter-dot { background: var(--accent); color: #fff; }
+.chapter-tab[data-state="current"] { background: var(--ink); color: #fff; font-weight: 600; }
+.chapter-tab[data-state="current"] .chapter-dot { background: rgba(255, 255, 255, 0.22); color: #fff; }
+.chapter-tab-all { margin-left: 6px; }
+.chapter-tab-all::before { content: ""; width: 1px; height: 16px; background: var(--hairline); margin: 0 6px 0 -8px; }
+.chapter-tab-all[data-state="current"]::before { background: transparent; }
+.chapters-progress { height: 2px; border-radius: 2px; background: var(--hairline); overflow: hidden; }
+.chapters-progress > span { display: block; height: 100%; background: var(--accent); border-radius: 2px; transition: width 260ms var(--ease); }
+
+/* --- one chapter --- */
+.chapter-clip { overflow-x: clip; min-width: 0; }
+.chapter, .all-parts { padding-top: 18px; }
+.chapter-head { margin-bottom: 16px; }
+.chapter-count { margin: 0 0 4px; }
+.chapter-title { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; }
+.chapter-coach { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--text-2); max-width: 46ch; }
+.chapter-block { display: grid; gap: 16px; margin-bottom: 18px; }
+.chapter-empty { margin: 0 0 2px; font-size: 13px; color: var(--text-2); }
+.chapter-done { display: flex; align-items: center; gap: 8px; margin: 18px 0 4px; font-size: 13px; line-height: 1.4; color: var(--text-2); }
+.chapter-done-mark { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--fill-2); color: transparent; transition: background var(--dur) var(--ease); }
+.chapter-done-mark[data-done="true"] { background: var(--success); color: #fff; }
+
+/* --- a kind of part inside a chapter: its own soft card --- */
+.part-block { padding: 14px; margin-bottom: 12px; border-radius: 16px; background: var(--fill); }
+.part-block-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.part-block-art { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 10px; background: var(--bg); box-shadow: var(--ring-idle); overflow: hidden; }
+.part-block-art svg { width: 36px; height: 36px; }
+.part-block-text { flex: 1; min-width: 0; }
+.part-block-name { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.part-block-note { margin: 1px 0 0; font-size: 12px; color: var(--text-2); }
+.part-block-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.part-block-more-label { font-size: 12px; color: var(--text-2); margin-right: 2px; }
+.chip.chip-small { height: 30px; padding: 0 12px; font-size: 13px; background: var(--bg); box-shadow: var(--ring-idle); }
+.chip.chip-small[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+.part-block-inspector { margin-top: 12px; padding: 4px 14px 10px; border-radius: 12px; background: var(--bg); box-shadow: var(--ring-idle); }
+
+/* --- choices: large picture tiles (IKEA option sheet), switch tiles for extras --- */
+.choices { display: grid; gap: 14px; }
+.choices .slider-row, .choices .field { margin: 0; }
+.choice { display: grid; gap: 8px; min-width: 0; }
+.choice-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.choice-label { font-size: 13px; font-weight: 600; }
+.choice-help { font-size: 12px; line-height: 1.35; color: var(--text-2); }
+.choice-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.choice-tiles[data-many="true"] { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+.choice-tiles[data-art="false"] { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+.choice-tiles[data-art="false"][data-many="true"] { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+.choice-tile {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 48px; padding: 10px 12px; text-align: left;
+  border-radius: 12px; background: var(--bg); box-shadow: var(--ring-idle);
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.choice-tile:hover { box-shadow: inset 0 0 0 1px var(--border-strong); }
+.choice-tile:active { transform: scale(0.985); }
+.choice-tile[aria-pressed="true"], .choice-tile[aria-pressed="true"]:hover { box-shadow: var(--ring); }
+.choice-tile:focus-visible, .choice-toggle:focus-visible, .add-offer:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.choice-art { display: grid; place-items: center; align-self: stretch; height: 68px; margin-bottom: 6px; border-radius: 8px; background: var(--fill); overflow: hidden; }
+.choice-art svg { max-width: 100%; max-height: 60px; width: auto; height: auto; }
+.choice-tiles[data-many="true"] .choice-art { height: 52px; }
+.choice-tiles[data-many="true"] .choice-art svg { max-height: 46px; }
+.choice-tiles[data-many="true"] .choice-tile { padding: 8px; }
+.choice-name { font-size: 14px; line-height: 1.3; font-weight: 600; letter-spacing: -0.005em; overflow-wrap: anywhere; }
+.choice-tiles[data-many="true"] .choice-name { font-size: 13px; }
+.choice-hint { font-size: 12px; line-height: 1.35; color: var(--text-2); }
+.choice-tick {
+  position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent); color: #fff; opacity: 0; transform: scale(0.6); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.choice-tile[aria-pressed="true"] .choice-tick { opacity: 1; transform: none; }
+.choice-tiles[data-art="false"] .choice-tile { padding-right: 32px; }
+
+.choice-toggles { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.choice-toggle {
+  display: flex; align-items: flex-start; gap: 10px; min-height: 48px; padding: 11px 12px; text-align: left; border-radius: 12px;
+  background: var(--bg); box-shadow: var(--ring-idle); transition: box-shadow var(--dur) var(--ease);
+}
+.choice-toggle:hover { box-shadow: inset 0 0 0 1px var(--border-strong); }
+.choice-toggle[aria-checked="true"] { box-shadow: var(--ring); }
+.choice-toggle-mark { display: grid; place-items: center; flex: none; width: 20px; height: 20px; margin-top: 1px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--border-strong); color: #fff; transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.choice-toggle[aria-checked="true"] .choice-toggle-mark { background: var(--accent); box-shadow: none; }
+.choice-toggle-text { display: grid; gap: 1px; min-width: 0; }
+.deck-art { display: block; }
+
+/* tiles that sit straight on the white card (deck count, sockets) rather than inside a grey part card */
+.chapter-block .choice-tile, .chapter-block .choice-toggle { background: var(--bg); }
+
+/* --- offers for a part the board does not have yet --- */
+.add-offers { display: grid; gap: 8px; margin-bottom: 12px; }
+.add-offer {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; text-align: left; border-radius: 14px;
+  background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); border: 0; transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.add-offer:hover { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.add-offer-art { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 10px; background: var(--fill); overflow: hidden; }
+.add-offer-art svg { max-width: 44px; max-height: 44px; }
+.add-offer-text { display: grid; gap: 1px; flex: 1; min-width: 0; }
+.add-offer-plus { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; }
+
+/* --- sockets chapter --- */
+.socket-list { display: grid; gap: 8px; }
+.socket-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.socket-chip { height: 28px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: var(--pill); background: var(--fill); font-size: 12px; font-weight: 500; color: var(--text); }
+
+/* --- gear with one implicit deck (turntable, add-on, a one-deck player): nothing is keyed to decks ---
+   The deck pickers live in files of the options panel the guide does not own; until they stop rendering them
+   for these bases, they are taken out of the page here (display: none also removes them for screen readers). */
+.panel[data-one-deck="true"] .inspector-assign .field:has(.slot-picker[aria-label="Deck"]),
+.panel[data-one-deck="true"] .inspector-assign:not(:has(.slot-picker:not([aria-label="Deck"]))),
+.panel[data-one-deck="true"] .catalog-card .slot-picker[aria-label^="Deck for"],
+.panel[data-base="turntable"] .catalog-group[aria-label="Add a full deck"],
+.panel[data-base="addon"] .catalog-group[aria-label="Add a full deck"],
+.panel[data-base="turntable"] .inspector-origin { display: none; }
+
+/* --- engraving: tap to place --- */
+.place-layer { position: absolute; inset: 0; z-index: 6; cursor: crosshair; touch-action: none; }
+.place-hint {
+  position: absolute; left: 50%; top: 84px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; max-width: calc(100% - 24px);
+  padding: 8px 8px 8px 16px; border-radius: var(--pill); background: rgba(29, 29, 31, 0.92); color: #fff; font-size: 13px; font-weight: 500;
+  box-shadow: var(--shadow-float); white-space: nowrap; pointer-events: auto;
+}
+.place-hint[data-miss="true"] { background: var(--warning); }
+.place-hint-cancel { height: 28px; padding: 0 12px; border-radius: var(--pill); background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+.place-hint-cancel:hover { background: rgba(255, 255, 255, 0.28); }
+.place-ghost {
+  position: fixed; left: 0; top: 0; z-index: 7; pointer-events: none; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  font-size: 15px; font-weight: 600; letter-spacing: 0.1em; color: var(--accent); background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 0 1.5px var(--accent); transform: translate(-50%, -50%); transition: opacity 120ms var(--ease);
+}
+.place-ghost[data-on="false"] { opacity: 0.45; box-shadow: 0 0 0 1.5px var(--border-strong); color: var(--text-2); }
+.stage[data-collapsed="true"] .place-hint { top: 8px; }
+
+.place-card { display: grid; gap: 12px; padding: 14px; margin-bottom: 12px; border-radius: 14px; background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.place-card-title { margin: 0; font-size: 15px; font-weight: 600; }
+.place-card-text { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--text-2); }
+.spot-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.spot-chips .chip { height: 32px; padding: 0 12px; font-size: 13px; }
+.spot-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* --- base step: what the guide will walk through --- */
+.base-promise { display: flex; gap: 10px; align-items: flex-start; margin: -24px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--fill); font-size: 13px; line-height: 1.45; color: var(--text-2); }
+.base-promise strong { color: var(--text); font-weight: 600; }
+.base-promise-steps { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; }
+.base-promise-step { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px 0 4px; border-radius: var(--pill); background: var(--bg); box-shadow: var(--ring-idle); font-size: 12px; font-weight: 500; color: var(--text); }
+.base-promise-step > span { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--fill-2); font-size: 10px; font-weight: 600; color: var(--text-2); }
+
+/* --- phones and slim panels --- */
+@media (max-width: 719.98px) {
+  .base-promise { margin-top: -14px; }
+  .guide-top .step-title { font-size: 21px; }
+  .chapter-tab { height: 36px; }
+  .choice-tiles { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .choice-toggles { grid-template-columns: 1fr; }
+  .choice-toggle, .choice-tile { min-height: 44px; }
+  .chip.chip-small { height: 36px; }
+  .place-hint { top: 8px; font-size: 12px; padding-left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapters-progress > span, .choice-tick, .choice-tile, .chapter-tab { transition: none; }
+}
+
+/* footer: a long chapter name never pushes the button out of the bar */
+.panel-foot .btn-primary[data-next="chapter"] { min-width: 0; max-width: 62%; }
+.panel-foot .btn-primary .next-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+@media (max-width: 719.98px) {
+  /* phones: the chapter is the headline; the step name stays on one line with the All parts button */
+  .guide-top .lead-tail { display: none; }
+  .guide-top { align-items: center; }
+  .chapters { margin-top: 10px; }
+  .chapter, .all-parts { padding-top: 14px; }
+}
+@media (max-width: 719.98px) {
+  /* the placement hint takes the place of the build title while the stage waits for a tap */
+  .stage[data-placing="true"] .stage-top { visibility: hidden; }
+}
+/* slim or short panel: the same compact headline as on a phone */
+.panel[data-compact="true"] .guide-top .lead-tail { display: none; }
+.panel[data-compact="true"] .guide-top { align-items: center; }
+.panel[data-compact="true"] .chapters { margin-top: 10px; }
+.panel[data-phone="true"] .panel-foot .btn-primary[data-next="chapter"] { max-width: 46%; padding-left: 16px; padding-right: 12px; }

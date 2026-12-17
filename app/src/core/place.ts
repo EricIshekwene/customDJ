@@ -210,12 +210,26 @@ export function placeTidy(b: Build, draft: PlacedModule, local: Build | null): P
   return land ? { build: { ...land.build, modules: [...land.build.modules, { ...draft, x: land.x, y: land.y }] }, tidied: false } : null;
 }
 
+/** words that stay in capitals in a sentence */
+const KEEP_UPPER = new Set(['XY', 'FX', 'EQ', 'USB', 'MIDI', 'LED', 'RGB', 'LCD', 'DJ', 'BPM', 'XLR', 'RCA', 'SD', 'DVS']);
+
+/**
+ * A part name as it reads inside a sentence: "Play & Cue" becomes "play and cue", "XY touch pad" stays
+ * "XY touch pad" (abbreviations keep their capitals). `capital` = start with a capital letter ("Play and cue").
+ */
+export function partName(name: string, capital = false): string {
+  const words = name.replace(/\s*&\s*/g, ' and ').trim().split(/\s+/)
+    .map((w) => (KEEP_UPPER.has(w.replace(/[^A-Za-z]/g, '').toUpperCase()) && w === w.toUpperCase() ? w : w.toLowerCase()));
+  const text = words.join(' ');
+  return capital && text && text.charAt(0) === text.charAt(0).toLowerCase() ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+}
+
 /** "Tidied the layout to fit deck 3" */
 export function tidiedMessage(m: PlacedModule): string {
   const def = getModuleDef(m.type);
   if (def?.scope === 'deck') return `Tidied the layout to fit deck ${m.deck ?? 1}`;
   if (def?.scope === 'channel') return `Tidied the layout to fit channel ${m.channel ?? 1}`;
-  return `Tidied the layout to fit the ${(def?.name ?? 'new part').toLowerCase()}`;
+  return `Tidied the layout to fit the ${partName(def?.name ?? 'new part')}`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -247,7 +261,9 @@ export interface DropLanding {
  */
 export function dropLanding(b: Build, r: ResolvedBuild, w: number, h: number, x: number, y: number, lo = EDGE_MARGIN): DropLanding | null {
   const { width: W, depth: D } = b.chassis;
-  const others = r.modules.map((m) => m.bounds);
+  // the faceplate only: parts on the front or rear wall are on another surface (they move sideways with the body, never in depth)
+  const onTop = (m: { face?: string }): boolean => m.face !== 'front' && m.face !== 'rear';
+  const others = r.modules.filter((m) => onTop(m.placed)).map((m) => m.bounds);
   const hits = (list: Rect[], px: number, py: number): boolean => list.some((o) => rectsOverlap({ x: px, y: py, w, h }, o));
   const c = { x: Math.min(Math.max(x + w / 2, 0), W), y: Math.min(Math.max(y + h / 2, 0), D) };
   const none = { x: 0, y: 0 };
@@ -271,12 +287,12 @@ export function dropLanding(b: Build, r: ResolvedBuild, w: number, h: number, x:
     const dx = edge === 'left' ? ext : 0; const dy = edge === 'back' ? ext : 0;
     const big: Build = {
       ...b, chassis: { ...b.chassis, width: W2, depth: D2 },
-      modules: b.modules.map((m) => (dx || dy ? { ...m, x: m.x + dx, y: m.y + dy } : m)),
+      modules: b.modules.map((m) => (dx || dy ? { ...m, x: m.x + dx, y: onTop(m) ? m.y + dy : m.y } : m)),
       engravings: b.engravings.map((e) => (dx || dy ? { ...e, x: e.x + dx, y: e.y + dy } : e)),
     };
     const rb = resolveBuild(big);
     const s = findFreeSpot(rb, w, h, undefined, { x: c.x + dx, y: c.y + dy });
-    const moved = rb.modules.map((m) => m.bounds);
+    const moved = rb.modules.filter((m) => onTop(m.placed)).map((m) => m.bounds);
     if (s.x < 0 || s.y < 0 || s.x + w > W2 || s.y + h > D2 || hits(moved, s.x, s.y)) continue;
     // give back what the part does not need
     let width = W2; let depth = D2; let bx = 0; let by = 0;
@@ -287,7 +303,7 @@ export function dropLanding(b: Build, r: ResolvedBuild, w: number, h: number, x:
     if (overLimits({ width, depth })) continue;
     const build: Build = {
       ...big, chassis: { ...b.chassis, width, depth },
-      modules: big.modules.map((m) => (bx || by ? { ...m, x: m.x - bx, y: m.y - by } : m)),
+      modules: big.modules.map((m) => (bx || by ? { ...m, x: m.x - bx, y: onTop(m) ? m.y - by : m.y } : m)),
       engravings: big.engravings.map((e) => (bx || by ? { ...e, x: e.x - bx, y: e.y - by } : e)),
     };
     const by2 = sideways ? width - W : depth - D;

@@ -1,3 +1,4 @@
+import { faceOf, sectionAt, DROP_LIMITS } from './defaults';
 import { getModuleDef } from './registry';
 import type {
   Build, Capability, ModuleDef, Params, PlacedModule, Rect, ResolvedBuild, ResolvedModule, ResolvedPrimitive,
@@ -39,7 +40,14 @@ export function resolveModule(placed: PlacedModule, def: ModuleDef, build: Build
       frot: (placed.rot + (prim.rot ?? 0)) % 360,
     };
   });
-  return { placed, def, params, layout, bounds, primitives };
+  // data only: which surface the part is on and how far its section sits below (+) or above (-) the main plate
+  const face = faceOf(placed);
+  const section = face === 'top' ? sectionAt(build.chassis, bounds.x + bounds.w / 2, bounds.y + bounds.h / 2) : null;
+  const d = section?.drop;
+  const drop = typeof d === 'number' && Number.isFinite(d) ? Math.min(Math.max(d, DROP_LIMITS[0]), DROP_LIMITS[1]) : 0;
+  const rm: ResolvedModule = { placed, def, params, layout, bounds, primitives, face, drop };
+  if (section) rm.sectionId = section.id;
+  return rm;
 }
 
 /** capabilities that belong to one mixer channel */
@@ -86,4 +94,9 @@ export function hasCap(r: ResolvedBuild, cap: Capability): boolean {
 
 export function rectsOverlap(a: Rect, b: Rect, gap = 0): boolean {
   return a.x < b.x + b.w + gap && a.x + a.w + gap > b.x && a.y < b.y + b.h + gap && a.y + a.h + gap > b.y;
+}
+
+/** the resolved parts of one face. `r.modules` holds the parts of every face; faceplate checks use `onFace(r, 'top')`. */
+export function onFace(r: ResolvedBuild, face: 'top' | 'front' | 'rear'): ResolvedModule[] {
+  return r.modules.filter((m) => (m.face ?? 'top') === face);
 }

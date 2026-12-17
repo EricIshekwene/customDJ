@@ -66,6 +66,8 @@ interface PrimitiveBase {
   legend?: string;
   /** legend placement relative to the control. default 'above' */
   legendPos?: 'above' | 'below' | 'on' | 'left' | 'right' | 'none';
+  /** R7: which wall of the body this control sits on. Copied from the placed module by resolveBuild; omitted = 'top'. On 'front' and 'rear' the control pokes out of that wall. */
+  face?: 'top' | 'front' | 'rear';
 }
 
 export interface ButtonPrim extends PrimitiveBase {
@@ -74,7 +76,12 @@ export interface ButtonPrim extends PrimitiveBase {
   h: number;
   shape: 'rect' | 'round' | 'pill';
   /** rubber = soft silicone (controller style), hard = hard plastic click cap (club player style), tact = small low-profile, arcade = big concave arcade button */
-  style: 'rubber' | 'hard' | 'tact' | 'arcade';
+  /** R7 'backlit' = a translucent hard key lit evenly from behind (white or blue club keys); its light colour is `glow` */
+  style: 'rubber' | 'hard' | 'tact' | 'arcade' | 'backlit';
+  /** R7: light colour of a 'backlit' key or of a lit frame (css hex). Omitted = `color`, then the build accent */
+  glow?: string;
+  /** R7: 'large' = a big square key (START/STOP on motorized decks, 30 mm and up) drawn with a lit frame. Omitted = 'normal' */
+  size?: 'normal' | 'large';
   led: LedMode;
   /** LED colour when lit (css hex). If omitted the scene uses build.look.accent */
   color?: string;
@@ -87,7 +94,11 @@ export interface PadPrim extends PrimitiveBase {
   kind: 'pad';
   /** square size in mm (typ. 22–30) */
   size: number;
+  /** R7: non-square pads (wide clip-launch keys). When set, the pad is w x h mm and `size` is the longer side. Omitted = size x size */
+  w?: number;
+  h?: number;
   led: LedMode;
+  /** LED colour of THIS pad (css hex). R7: a 'rainbow' pad grid gives every pad its own colour here; omitted = build accent */
   color?: string;
   velocity: boolean;
   /** rubber = opaque rubber with lit edge, translucent = fully lit silicone, hard = clicky hard cap */
@@ -106,6 +117,10 @@ export interface KnobPrim extends PrimitiveBase {
   value?: number;
   color?: string;
   ledRing?: boolean;
+  /** R7: printed ring of tick marks around the knob on the faceplate (11 ticks, 7 o'clock to 5 o'clock) */
+  tickRing?: boolean;
+  /** R7: colour of the pointer line on the cap (css hex). Omitted = white */
+  pointer?: string;
 }
 
 export interface EncoderPrim extends PrimitiveBase {
@@ -116,6 +131,10 @@ export interface EncoderPrim extends PrimitiveBase {
   /** stepped (clicky browse) or smooth */
   stepped: boolean;
   ledRing?: boolean;
+  /** R7: lit ring around the base of the cap. 'rgb' takes `ringColor` (or the build accent). Omitted = 'none' (then `ledRing` decides, as before) */
+  ring?: 'none' | 'white' | 'blue' | 'rgb';
+  /** R7: colour of an 'rgb' ring (css hex) */
+  ringColor?: string;
   cap: 'soft-touch' | 'aluminum' | 'knurled';
 }
 
@@ -145,7 +164,14 @@ export interface JogPrim extends PrimitiveBase {
   /** the grip pattern on the outer side wall */
   side: 'dimpled' | 'ribbed' | 'smooth' | 'knurled' | 'finger-grooves';
   ring: 'none' | 'led-ring' | 'halo';
-  center: 'none' | 'lcd' | 'led-marker' | 'logo';
+  /** R7 'screen-round' = a round colour screen in the middle of the platter (about 40% of the diameter) */
+  center: 'none' | 'lcd' | 'led-marker' | 'logo' | 'screen-round';
+  /** R7: the silver band around the edge of the top. 'strobe' = rows of strobe dots, 'ribbed' = fine radial ribs, 'dimpled' = finger dimples, 'plain' = smooth. Omitted = today's look (from `side`) */
+  rim?: 'plain' | 'dimpled' | 'ribbed' | 'strobe';
+  /** R7: colour of the platter top / record surface (css hex). Omitted = from `top` (vinyl = near black) */
+  platterColor?: string;
+  /** R7: a felt slipmat ring showing under the record on a motorized jog: its colour (css hex), or 'none'. Omitted = 'none' */
+  slipmat?: string;
   motorized: boolean;
   /** has a mechanical tension / feel adjust */
   tensionAdjust: boolean;
@@ -178,10 +204,19 @@ export interface ScreenPrim extends PrimitiveBase {
   h: number;
   touch: boolean;
   /** what the fake UI on the screen shows */
-  content: 'waveform' | 'deck-info' | 'library' | 'mixer' | 'fx' | 'stems';
+  /** R7 'text' = a small monochrome text display (one or two lines, see `lines`) */
+  content: 'waveform' | 'deck-info' | 'library' | 'mixer' | 'fx' | 'stems' | 'text';
   /** degrees tilted up toward the DJ (0 = flat in faceplate) */
   tilt: number;
+  /** frame around the glass, mm. R7: 1 to 2 = thin bezel */
   bezel: number;
+  /** R7: 'round' = a round screen (w = h = diameter). Omitted = 'rect' */
+  shape?: 'rect' | 'round';
+  /** R7: text lines on a 'text' display (1 or 2) and what they say (short, e.g. 'ECHO 1/2') */
+  lines?: 1 | 2;
+  text?: string;
+  /** R7: display colour of a 'text' display (css hex). Omitted = white on black */
+  color?: string;
 }
 
 export interface MeterPrim extends PrimitiveBase {
@@ -191,6 +226,8 @@ export interface MeterPrim extends PrimitiveBase {
   h: number;
   orientation: 'vertical' | 'horizontal';
   stereo: boolean;
+  /** R7: 'needle' = a moving-needle VU window (w x h is the window; `segments` is ignored). Omitted = 'led' */
+  style?: 'led' | 'needle';
 }
 
 export interface TouchStripPrim extends PrimitiveBase {
@@ -204,7 +241,10 @@ export interface TouchStripPrim extends PrimitiveBase {
 export interface SwitchPrim extends PrimitiveBase {
   kind: 'switch';
   /** toggle = metal bat lever, slide = small slide switch, rotary = chunky rotary selector, paddle = spring-loaded FX paddle */
-  style: 'toggle' | 'slide' | 'rotary' | 'paddle';
+  /** R7 'joystick' = a small thumb stick (w = h = cap diameter), 'lever' = a long throw lever in a slot (w x h is the slot), 'slot' = a media slot in the panel (SD card or USB, w x h is the opening; see `media`) */
+  style: 'toggle' | 'slide' | 'rotary' | 'paddle' | 'joystick' | 'lever' | 'slot';
+  /** R7: what a 'slot' takes */
+  media?: 'sd' | 'usb';
   positions: number;
   w: number;
   h: number;
@@ -261,6 +301,10 @@ export interface LabelPrim extends PrimitiveBase {
   size: number;
   align: 'left' | 'center' | 'right';
   weight?: 'regular' | 'bold';
+  /** R7 printed legends: ink colour (css hex; omitted = the build's legend colour), the widest the text may run in mm (the scene shrinks it to fit), and 'title' = a section title with a thin underline */
+  color?: string;
+  maxWidth?: number;
+  variant?: 'text' | 'title';
 }
 
 export type Primitive =
@@ -311,6 +355,12 @@ export interface ModuleLayout {
   d: number;
   primitives: Primitive[];
   provides: Capability[];
+  /**
+   * R7 (role banks): capabilities this part gives to decks or channels OTHER than the one it is assigned to. A 4-column
+   * knob bank with role 'eq' lists mix.eq and mix.trim for channels 1 to 4 here. resolveBuild adds each entry's caps to
+   * that channel's / deck's set, exactly as if a part assigned to that channel provided them.
+   */
+  providesFor?: Array<{ channel?: number; deck?: number; caps: Capability[] }>;
 }
 
 export interface LayoutContext {
@@ -338,6 +388,8 @@ export interface ModuleDef {
   /** at most one per deck/channel/build (depending on scope) */
   unique: boolean;
   params: ParamDef[];
+  /** R7: which walls of the body this part may be placed on. Omitted = ['top'] only. 'front' = the front lip (mic and headphone knobs), 'rear' = the back wall */
+  faces?: Array<'top' | 'front' | 'rear'>;
   /** PURE function. Must be fast and deterministic: called on every param change. */
   layout(params: Params, ctx: LayoutContext): ModuleLayout;
 }
@@ -346,13 +398,23 @@ export interface ModuleDef {
 /* The Build: what the user designed                                    */
 /* ------------------------------------------------------------------ */
 
+/** Which surface of the body a part sits on. See core/BODY.md. */
+export type ModuleFace = 'top' | 'front' | 'rear';
+
 export interface PlacedModule {
   id: string;
   type: string;
-  /** top-left of the module footprint on the faceplate, mm */
+  /** top-left of the module footprint on the faceplate, mm (on a wall: see `face`) */
   x: number;
   y: number;
   rot: 0 | 90 | 180 | 270;
+  /**
+   * The surface the part sits on (missing = 'top'). On 'front' and 'rear', x is mm from the body's LEFT edge as the DJ
+   * sees it (also on the rear wall: x never flips) and y is mm DOWN from the top edge of that wall; rot is 0. Only
+   * parts whose ModuleDef `faces` includes the face may go there. Walls are their own surfaces: a front part never
+   * collides with a top part. See core/BODY.md.
+   */
+  face?: ModuleFace;
   deck?: number;
   channel?: number;
   mirrored?: boolean;
@@ -363,6 +425,24 @@ export interface PlacedModule {
 export type ChassisMaterial = 'abs' | 'polycarbonate' | 'aluminum' | 'steel';
 export type ChassisFinish = 'matte' | 'satin' | 'gloss' | 'brushed' | 'anodized';
 export type SkinPattern = 'none' | 'two-tone' | 'stripe' | 'carbon' | 'camo' | 'gradient' | 'speckle' | 'grid' | 'wood';
+
+/**
+ * One faceplate panel (round 7, core/BODY.md). Rectangle in mm from the faceplate's top-left. A visible seam runs
+ * along its borders. Sections never affect rules or price.
+ */
+export interface ChassisSection {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** mm: positive = recessed below the main plate, negative = raised above it (-20..20; missing = 0, a flush panel with a seam) */
+  drop?: number;
+  /** panel colour (css hex). Missing = the faceplate colour */
+  color?: string;
+  /** panel finish. Missing = the faceplate finish */
+  finish?: ChassisFinish;
+}
 
 export interface Chassis {
   width: number;
@@ -407,6 +487,13 @@ export interface Chassis {
   trayHeight?: number;
   /** feet height under the body, mm (missing = the stage default, 4). Not part of `height`. */
   feetHeight?: number;
+  /* ---- likeness fields (round 7). All optional; read them with bodyShape(), sectionAt(), dropAt(), wallSize() from core/defaults. See core/BODY.md. ---- */
+  /** faceplate panels (at most 12). A part whose centre lies in a section sits at that section's height. Missing or empty = one plain plate. */
+  sections?: ChassisSection[];
+  /** black rails or grab handles on the left and right ends (missing = 'none'). Separate from `sideCheeks`. */
+  endCaps?: 'none' | 'rails' | 'handles';
+  /** the shape of the four feet (missing = 'round'); their height is `feetHeight` */
+  feet?: 'round' | 'wedge' | 'tall';
 }
 
 export interface Look {
@@ -443,14 +530,17 @@ export interface Engraving {
 
 export type Connector =
   | 'usb-c' | 'usb-b' | 'usb-a' | 'sd' | 'xlr-pair' | 'rca-pair' | 'trs-pair' | 'phones-6.35'
-  | 'phones-3.5' | 'mic-combo' | 'rca-in-pair' | 'ethernet' | 'dc-in' | 'iec' | 'ground-post';
+  | 'phones-3.5' | 'mic-combo' | 'rca-in-pair' | 'ethernet' | 'dc-in' | 'iec' | 'ground-post'
+  /** 5-pin DIN MIDI socket (one per `system.midiPorts`) */
+  | 'midi-din';
 
 export interface SystemSpec {
   /** controller = needs a laptop/phone (USB-MIDI). standalone = plays from USB/SD on its own. hybrid = both. */
   mode: 'controller' | 'standalone' | 'hybrid';
   /** built-in sound card. none = pure MIDI surface (audio comes from the computer / external interface) */
   audio: 'none' | '2-out' | '4-out' | '4-in-4-out';
-  power: 'usb-bus' | 'dc-adapter' | 'internal-psu';
+  /** battery = a built-in rechargeable battery, charged over USB (a USB socket is still needed to charge it) */
+  power: 'usb-bus' | 'dc-adapter' | 'internal-psu' | 'battery';
   masterOut: Array<'xlr' | 'rca' | 'trs'>;
   boothOut: boolean;
   headphones: Array<'6.35' | '3.5'>;
@@ -509,9 +599,15 @@ export interface ResolvedModule {
   /** params with defaults filled in */
   params: Params;
   layout: ModuleLayout;
-  /** axis-aligned footprint on the faceplate after rotation */
+  /** axis-aligned footprint on the faceplate after rotation (on a wall: in that wall's own x / y, see PlacedModule.face) */
   bounds: Rect;
   primitives: ResolvedPrimitive[];
+  /** the surface the part sits on (always set; 'top' when the placed part has no `face`) */
+  face: ModuleFace;
+  /** mm the part's surface lies below (+) or above (-) the main plate: the `drop` of the section under its centre. 0 on a wall or outside every section. */
+  drop: number;
+  /** id of the section under the part's centre (top face only), when there is one */
+  sectionId?: string;
 }
 
 export interface ResolvedBuild {

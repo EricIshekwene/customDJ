@@ -8,6 +8,9 @@ const STYLES: Record<string, Style> = {
   'controller-rect': { w: 34, h: 24, shape: 'rect', style: 'rubber', gap: 5 },
   arcade: { w: 30, h: 30, shape: 'round', style: 'arcade', gap: 8 },
   compact: { w: 22, h: 22, shape: 'rect', style: 'rubber', gap: 5 },
+  // round 7: SYNC and CUE as wide backlit keys over one big square START/STOP (motorized decks), and that big key on its own
+  'square-stack': { w: 34, h: 34, shape: 'rect', style: 'backlit', gap: 6 },
+  'single-start': { w: 34, h: 34, shape: 'rect', style: 'backlit', gap: 6 },
 };
 
 export const transport: ModuleDef = {
@@ -25,32 +28,48 @@ export const transport: ModuleDef = {
       opt('controller-rect', 'Controller rubber', 'Wide soft rubber rectangles with a lit edge.'),
       opt('arcade', 'Arcade', 'Big concave arcade buttons: fast and very durable.'),
       opt('compact', 'Compact', 'Small rubber squares for travel builds.'),
+      opt('square-stack', 'Square stack', 'SYNC and CUE keys above one big square START/STOP, the way motorized decks do it.'),
+      opt('single-start', 'One big START/STOP', 'A single big square key, like the start button of a turntable. No cue button.'),
     ]),
     select('arrangement', 'Arrangement', 'Layout', 'vertical', [
       opt('vertical', 'Stacked', 'Cue above play, the club player way.'),
       opt('horizontal', 'Side by side', 'Cue and play in a row along the front edge.'),
-    ]),
-    range('scale', 'Button size', 'Size', 100, 75, 130, 5, '%', { help: 'Scales the play and cue buttons. 100% is the real-gear size for the chosen style.' }),
-    toggle('sync', 'Sync button', 'Extras', true, { help: 'Matches tempo and beat to the other deck with one press.' }),
-    toggle('shift', 'Shift button', 'Extras', false, { help: 'Hold it to reach the second function of other controls.' }),
+    ], { visibleIf: { key: 'style', in: ['club-round', 'controller-rect', 'arcade', 'compact'] } }),
+    range('scale', 'Button size', 'Size', 100, 45, 130, 5, '%', { help: 'Scales the play and cue buttons. 100% is the real-gear size for the chosen style. Pocket units go down to about 10 mm keys.' }),
+    range('keyGap', 'Space between the small keys', 'Size', 6, 3, 30, 0.5, 'mm', { visibleIf: { key: 'style', in: ['square-stack'] } }),
+    range('bigKeyGap', 'Space above the big key', 'Size', 6, 3, 30, 0.5, 'mm', { visibleIf: { key: 'style', in: ['square-stack'] } }),
+    toggle('sync', 'Sync button', 'Extras', true, { help: 'Matches tempo and beat to the other deck with one press.', visibleIf: { key: 'style', in: ['club-round', 'controller-rect', 'arcade', 'compact', 'square-stack'] } }),
+    toggle('shift', 'Shift button', 'Extras', false, { help: 'Hold it to reach the second function of other controls.', visibleIf: { key: 'style', in: ['club-round', 'controller-rect', 'arcade', 'compact', 'square-stack'] } }),
     color('playColor', 'Play light', 'Look', { default: '#2bff6a' }),
     color('cueColor', 'Cue light', 'Look', { default: '#ff9a1f' }),
   ],
   layout(p, ctx) {
-    const s = STYLES[str(p, 'style', 'club-round')] ?? STYLES['club-round'];
-    const k = clamp(num(p, 'scale', 100), 60, 150) / 100;
+    const styleKey = str(p, 'style', 'club-round');
+    const s = STYLES[styleKey] ?? STYLES['club-round'];
+    const stack = styleKey === 'square-stack'; const lone = styleKey === 'single-start';
+    const k = clamp(num(p, 'scale', 100), 45, 150) / 100;
     const w = r05(s.w * k); const h = r05(s.h * k);
-    const horizontal = str(p, 'arrangement', 'vertical') === 'horizontal';
-    const sync = bool(p, 'sync', true); const shift = bool(p, 'shift');
-    const sw = Math.min(24, Math.max(18, w)); const sh = 11;
+    const horizontal = !stack && !lone && str(p, 'arrangement', 'vertical') === 'horizontal';
+    const sync = !lone && bool(p, 'sync', true); const shift = !lone && bool(p, 'shift');
+    // helper keys never wider than the main keys on a pocket build; in the square stack they are as wide as the big key
+    const pocket = k < 0.75;
+    const sw = stack ? w : pocket ? Math.max(8, Math.min(24, w)) : Math.min(24, Math.max(18, w));
+    const sh = stack ? r05(Math.max(8, 13 * k)) : pocket ? Math.max(6, r05(Math.min(11, w * 0.6))) : 11;
 
     // reading order: shift, sync, cue, play (top to bottom, or left to right). Play always ends up
     // nearest the DJ / on the outside, where the thumb lands.
     const items: Array<{ w: number; h: number; make: (x: number, y: number) => Primitive }> = [];
     if (shift) items.push({ w: sw, h: sh, make: (x, y) => btn('shift', x, y, sw, sh, { role: 'shift', legend: 'SHIFT', led: 'none', icon: 'shift' }) });
     if (sync) items.push({ w: sw, h: sh, make: (x, y) => btn('sync', x, y, sw, sh, { role: 'sync', legend: 'SYNC', color: '#3b9dff', icon: 'sync' }) });
-    items.push({ w, h, make: (x, y) => btn('cue', x, y, w, h, { shape: s.shape, style: s.style, role: 'cue', legend: 'CUE', icon: 'cue', color: colorOr(p, 'cueColor'), lit: true }) });
-    items.push({ w, h, make: (x, y) => btn('play', x, y, w, h, { shape: s.shape, style: s.style, role: 'play', legend: 'PLAY', icon: 'play-pause', color: colorOr(p, 'playColor'), lit: true }) });
+    if (stack || lone) {
+      const white = '#f2f4f8';
+      if (stack && sync) items[items.length - 1] = { w: sw, h: sh, make: (x, y) => btn('sync', x, y, sw, sh, { style: 'backlit', glow: '#3b9dff', role: 'sync', legend: 'SYNC', color: '#3b9dff' }) };
+      if (stack) items.push({ w: sw, h: sh, make: (x, y) => btn('cue', x, y, sw, sh, { style: 'backlit', glow: colorOr(p, 'cueColor') === '#ff9a1f' ? white : colorOr(p, 'cueColor') ?? white, role: 'cue', legend: 'CUE', color: colorOr(p, 'cueColor'), lit: true }) });
+      items.push({ w, h, make: (x, y) => btn('play', x, y, w, h, { style: 'backlit', size: 'large', glow: colorOr(p, 'playColor') ?? '#2bff6a', role: 'play', legend: 'START STOP', icon: 'play-pause', color: colorOr(p, 'playColor'), lit: true }) });
+    } else {
+      items.push({ w, h, make: (x, y) => btn('cue', x, y, w, h, { shape: s.shape, style: s.style, role: 'cue', legend: 'CUE', icon: 'cue', color: colorOr(p, 'cueColor'), lit: true }) });
+      items.push({ w, h, make: (x, y) => btn('play', x, y, w, h, { shape: s.shape, style: s.style, role: 'play', legend: 'PLAY', icon: 'play-pause', color: colorOr(p, 'playColor'), lit: true }) });
+    }
 
     const prims: Primitive[] = [];
     let cur = 0;
@@ -60,10 +79,10 @@ export const transport: ModuleDef = {
       prims.push(horizontal ? it.make(c, 0) : it.make(0, c));
       const next = items[i + 1];
       // big buttons get the wide gap between them, small helpers sit a little closer
-      cur += len + (next && next.h === h && it.h === h ? s.gap : 6);
+      cur += len + (stack ? (next && next.h === h && next.w === w && i === items.length - 2 ? clamp(num(p, 'bigKeyGap', 6), 3, 30) : clamp(num(p, 'keyGap', 6), 3, 30)) : next && next.h === h && it.h === h ? s.gap : 6);
     });
 
-    const provides: Capability[] = ['deck.play', 'deck.cue'];
+    const provides: Capability[] = lone ? ['deck.play'] : ['deck.play', 'deck.cue'];
     if (sync) provides.push('deck.sync');
     if (shift) provides.push('deck.shift');
     return finish(prims, provides, ctx);

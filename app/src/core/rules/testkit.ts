@@ -98,13 +98,14 @@ export function mod(type: string, opts: Partial<Omit<PlacedModule, 'type' | 'par
   return { id: opts.id ?? `${type}-${opts.deck ?? opts.channel ?? 'g'}-${seq}`, type, x: opts.x ?? 0, y: opts.y ?? 0, rot: opts.rot ?? 0, deck: opts.deck, channel: opts.channel, mirrored: opts.mirrored, params: opts.params ?? {} };
 }
 
-export interface MakeOpts { system?: Partial<SystemSpec>; chassis?: Partial<Chassis>; arrange?: boolean }
+export interface MakeOpts { system?: Partial<SystemSpec>; chassis?: Partial<Chassis>; arrange?: boolean; /** set to judge the build as one started from a real unit (policy.ts) */ inspiredBy?: Build['inspiredBy'] }
 
 export function makeBuild(base: BaseKind, modules: PlacedModule[], opts: MakeOpts = {}): Build {
   const b = emptyBuild(base);
   b.id = `test-${base}`;
   b.system = { ...b.system, ...opts.system };
   b.modules = modules;
+  if (opts.inspiredBy) b.inspiredBy = opts.inspiredBy;
   const arranged = opts.arrange === false || modules.length === 0 ? b : autoArrange(b);
   return { ...arranged, chassis: { ...arranged.chassis, ...opts.chassis } };
 }

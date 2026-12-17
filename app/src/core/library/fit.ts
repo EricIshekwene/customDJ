@@ -9,6 +9,7 @@
  * Sanity rules beat hints: screens at the back, crossfader front centre, pitch fader on the outside of a mirrored deck.
  */
 import { SIZE_LIMITS } from '../defaults';
+import { getModuleDef } from '../registry';
 import { resolveBuild } from '../resolve';
 import type { Build, PlacedModule } from '../types';
 import { assembleRecord, layoutIsClean } from './index';
@@ -29,6 +30,8 @@ export interface FitResult {
   /** parts that had a research hint, of all parts */
   hinted: number;
   ok: boolean;
+  /** the decks did not fit beside the mixer: their parts are stacked wherever there is room (pocket and portrait units) */
+  stacked?: boolean;
 }
 
 interface Rect { x: number; y: number; w: number; h: number }
@@ -107,11 +110,14 @@ export const fitDebug = { why: '' };
 const rank = (t: string): number => { const i = ORDER.indexOf(t); return i < 0 ? ORDER.length : i; };
 
 /** One attempt: every part of the record in a body of exactly width x depth. null when something has no place. */
-export function fitAttempt(rec: LibraryRecord, spacing: FitSpacing, width: number, depth: number, gap: number, edge: number, mode = 0): { build: Build; moved: number; avgMoved: number; hinted: number } | null {
+export function fitAttempt(rec: LibraryRecord, spacing: FitSpacing, width: number, depth: number, gap: number, edge: number, mode = 0): { build: Build; moved: number; avgMoved: number; hinted: number; stacked?: boolean } | null {
   // mode bits: 1 = snug (only places against an edge or another part), 2 = no mixer side columns, 4 = pads before play and cue
   const snug = (mode & 1) !== 0; const noCols = (mode & 2) !== 0; const padsFirst = (mode & 4) !== 0;
   // last resorts before a body grows: 8 = the decks the other way round (mirrored or not), 16 = channel strips at the back edge
   const flip = (mode & 8) !== 0; const stripsBack = (mode & 16) !== 0;
+  // 32 = stacked: the body is too narrow for a deck on each side of the mixer, so deck parts take any free place
+  // (deck 2 mirrors deck 1's wish). Pocket and portrait units.
+  const stacked = (mode & 32) !== 0;
   const { build: raw } = assembleRecord(rec, spacing);
   const res = resolveBuild(raw);
   if (res.modules.length !== raw.modules.length) return null;
@@ -222,7 +228,7 @@ export function fitAttempt(rec: LibraryRecord, spacing: FitSpacing, width: numbe
   }
 
   /* zones */
-  const twoSided = pd >= 2;
+  const twoSided = pd >= 2 && !stacked;
   const zoneL: Rect = twoSided ? { x: body.x, y: body.y, w: (strips.length && base === 'controller' ? mixL - gap : width / 2 - gap / 2) - body.x, h: body.h } : body;
   const zoneR: Rect = twoSided ? { x: width - zoneL.x - zoneL.w, y: body.y, w: zoneL.w, h: body.h } : body;
   const sameWay = (xx: number): number => xx + (zoneR.x - zoneL.x);
@@ -271,7 +277,8 @@ export function fitAttempt(rec: LibraryRecord, spacing: FitSpacing, width: numbe
       if (partner) put(partner, { x: half(map(p.x)), y: p.y }, mirrored);
       continue;
     }
-    const p = nearestFree(it.w, it.h, dx, dy, body, placed, gap, undefined, snug);
+    const wishX = stacked && deck && deck % 2 === 0 ? width - dx - it.w : dx;
+    const p = nearestFree(it.w, it.h, wishX, dy, body, placed, gap, undefined, snug);
     if (!p) { fitDebug.why = `${it.m.type} ${it.w}x${it.h}`; return null; }
     put(it, p);
     if (it.hinted) note(Math.hypot(p.x - dx, p.y - dy));
@@ -282,7 +289,7 @@ export function fitAttempt(rec: LibraryRecord, spacing: FitSpacing, width: numbe
     modules: raw.modules.map((m) => { const p = at.get(m.id); return p ? { ...m, x: p.x, y: p.y, ...(p.turn ? { rot: 90 as const } : {}), ...(p.mirrored ? { mirrored: true } : {}) } : m; }),
   };
   if (!layoutIsClean(build)) return null;
-  return { build, moved, avgMoved: movedN ? movedSum / movedN : 0, hinted: items.filter((it) => it.hinted).length };
+  return { build, moved, avgMoved: movedN ? movedSum / movedN : 0, hinted: items.filter((it) => it.hinted).length, ...(stacked && pd >= 2 ? { stacked: true } : {}) };
 }
 
 const twoSidedOf = (pd: number): boolean => pd >= 2;
@@ -290,6 +297,30 @@ const clampTo = (v: number, [lo, hi]: readonly [number, number]): number => Math
 
 /** the loose try first, then snug, then the other orders */
 const MODES = [0, 1, 4, 5, 2, 3, 6, 7, 16, 17, 20, 21, 8, 9, 12, 13, 24, 25, 28, 29];
+/** stacked tries, only for records with two decks (see fitAttempt) */
+const STACKED = [32, 33, 36, 37, 48, 49];
+
+/**
+ * The same record with every bank (knobs, encoders, buttons, faders) at a narrower pitch: `level` 1 = the catalog
+ * default, 0 = the smallest gap or pitch the part allows. The minimum is read from the part's own param schema, so
+ * when the catalog lowers a minimum the library follows without a change here. null when nothing can be narrowed.
+ */
+export function squeezed(rec: LibraryRecord, level: number): LibraryRecord | null {
+  const v = JSON.parse(JSON.stringify(rec)) as LibraryRecord;
+  let changed = false;
+  for (const m of [...v.x.g, ...v.x.dk]) {
+    const def = getModuleDef(m[0]);
+    if (!def || !/bank|grid/.test(m[0])) continue;
+    for (const key of ['gap', 'pitch']) {
+      const pd = def.params.find((q) => q.key === key && q.type === 'range');
+      if (!pd || typeof pd.min !== 'number') continue;
+      const cur = typeof m[1][key] === 'number' ? (m[1][key] as number) : Number(pd.default);
+      const val = Math.round((pd.min + (Number(pd.default) - pd.min) * level) * 2) / 2;
+      if (val < cur) { m[1][key] = val; changed = true; }
+    }
+  }
+  return changed ? v : null;
+}
 function tryModes(rec: LibraryRecord, sp: FitSpacing, w: number, d: number, gap: number, edge: number, modes = MODES): ReturnType<typeof fitAttempt> {
   for (const mode of modes) { const r = fitAttempt(rec, sp, w, d, gap, edge, mode); if (r) return r; }
   return null;
@@ -311,8 +342,8 @@ export function fitRecord(rec: LibraryRecord): FitResult | null {
   const tw = rec.x.tw; const td = rec.x.td;
   if (!(tw > 0 && td > 0) || rec.x.hl) return null;
   const W = clampTo(tw, SIZE_LIMITS.width); const D = clampTo(td, SIZE_LIMITS.depth);
-  const done = (r: { build: Build; moved: number; avgMoved: number; hinted: number }, spacing: FitSpacing): FitResult => ({
-    build: r.build, spacing, grewW: Math.max(0, r.build.chassis.width - tw), grewD: Math.max(0, r.build.chassis.depth - td), moved: Math.round(r.moved), avgMoved: Math.round(r.avgMoved), hinted: r.hinted, ok: true,
+  const done = (r: { build: Build; moved: number; avgMoved: number; hinted: number; stacked?: boolean }, spacing: FitSpacing): FitResult => ({
+    build: r.build, spacing, ...(r.stacked ? { stacked: true } : {}), grewW: Math.max(0, r.build.chassis.width - tw), grewD: Math.max(0, r.build.chassis.depth - td), moved: Math.round(r.moved), avgMoved: Math.round(r.avgMoved), hinted: r.hinted, ok: true,
   });
   // roomy bodies keep the standard footprints when the parts still land near their hints
   const std = fitAttempt(rec, 'standard', W, D, 2, 4);
@@ -343,17 +374,81 @@ export function fitRecord(rec: LibraryRecord): FitResult | null {
       }
     }
   }
+  // pocket and portrait units: banks at a narrower pitch, the catalog's pocket options (12 mm strip knobs, 28 mm
+  // strips, small pads and keys), then deck parts stacked instead of flanking the mixer
+  const variants: LibraryRecord[] = [];
+  for (const level of [0.5, 0]) { const q = squeezed(rec, level); if (q) variants.push(q); }
+  { const q = pocketed(rec); if (q) { variants.push(q); const q2 = squeezed(q, 0); if (q2) variants.push(q2); } }
+  const pocketModes = rec.x.pd >= 2 ? [...MODES, ...STACKED] : MODES;
+  for (const [w, d] of sizes) {
+    for (const cand of [rec, ...variants]) {
+      if (cand === rec && rec.x.pd < 2) continue;
+      for (const [gap, edge] of [[1, 2], [0, 0]] as Array<[number, number]>) {
+        const r = tryModes(cand, 'tight', w, d, gap, edge, cand === rec ? STACKED : pocketModes);
+        if (r) { rec.x.g = cand.x.g; rec.x.dk = cand.x.dk; if (cand.x.st) rec.x.st = cand.x.st; return done(r, 'tight'); }
+      }
+    }
+  }
+  const last = variants[variants.length - 1] ?? rec;
+  // the body has to grow: every growth of one side or both, smallest footprint first, so the result is the least
+  // oversized body that holds the parts (a shallow unit may grow wider instead of twice as deep)
+  const grown: Array<[number, number]> = [];
   for (const s of GROW) {
     const w2 = clampTo(Math.floor(W * s), SIZE_LIMITS.width); const d2 = clampTo(Math.floor(D * s), SIZE_LIMITS.depth);
-    for (const [w, d] of [[w2, D], [W, d2], [w2, d2]] as Array<[number, number]>) {
+    grown.push([w2, D], [W, d2], [w2, d2]);
+    // two unequal steps: a little of one side with more of the other
+    const sq = Math.sqrt(s);
+    grown.push([clampTo(Math.floor(W * sq), SIZE_LIMITS.width), clampTo(Math.floor(D * sq), SIZE_LIMITS.depth)]);
+  }
+  // ORIENTATION RULE: a unit that is wider than deep stays wider than deep when it grows, and the other way round
+  const keepsWay = ([w, d]: [number, number]): boolean => (W > D * 1.15 ? w >= d : D > W * 1.15 ? d >= w : true);
+  { const ok = grown.filter(keepsWay); if (ok.length) { grown.length = 0; grown.push(...ok); } }
+  grown.sort((p, q) => p[0] * p[1] - q[0] * q[1]);
+  const seen = new Set<string>();
+  for (const [w, d] of grown) {
+    if (seen.has(`${w}x${d}`)) continue;
+    seen.add(`${w}x${d}`);
+    for (const cand of last === rec ? [rec] : [last, rec]) {
       for (const [gap, edge] of [[1, 2], [0, 0]] as Array<[number, number]>) {
-        // a body that has to grow keeps the faithful arrangement (no last resorts)
-        const r = tryModes(rec, 'tight', w, d, gap, edge, [0, 1, 4, 5]);
-        if (r) return done(r, 'tight');
+        // a body that has to grow keeps the faithful arrangement (no last resorts); pocket units may stack their decks
+        const r = tryModes(cand, 'tight', w, d, gap, edge, rec.x.pd >= 2 ? [0, 1, 4, 5, 32, 33] : [0, 1, 4, 5]);
+        if (r) { rec.x.g = cand.x.g; rec.x.dk = cand.x.dk; if (cand.x.st) rec.x.st = cand.x.st; return done(r, 'tight'); }
       }
     }
   }
   return null;
+}
+
+/** pocket options, as [part type, param, value, values it may replace (undefined = only when unset)] */
+const POCKET: Array<[string, string, string, Array<string | undefined>]> = [
+  ['channel-strip', 'knobSize', 'pocket', [undefined, 'standard']], ['channel-strip', 'width', '28', [undefined, '38', '44']], ['channel-strip', 'knobGap', 'compact', [undefined, 'normal']],
+  ['master', 'knobSize', 'pocket', [undefined, 'standard']], ['mic', 'knobSize', 'pocket', [undefined, 'standard']], ['fx-unit', 'knobSize', 'pocket', [undefined, 'standard']],
+  ['pads', 'padSize', 'small', [undefined, 'medium']], ['transport', 'style', 'compact', [undefined, 'controller-rect']], ['hotcues', 'size', 'small', [undefined]],
+];
+
+/**
+ * The same record with the catalog's pocket options switched on, for a unit that does not fit its real body at tight
+ * spacing. Only options the part really offers are used (read from its param schema), so this follows the catalog.
+ * null when nothing changes.
+ */
+export function pocketed(rec: LibraryRecord): LibraryRecord | null {
+  const v = JSON.parse(JSON.stringify(rec)) as LibraryRecord;
+  let changed = false;
+  const specs: Array<[string, Record<string, unknown>]> = [...v.x.dk, ...v.x.g].map((m) => [m[0], m[1]]);
+  if (v.x.st) specs.push(['channel-strip', v.x.st[1]]);
+  for (const [type, params] of specs) {
+    const def = getModuleDef(type);
+    if (!def) continue;
+    for (const [t, key, val, from] of POCKET) {
+      if (t !== type) continue;
+      const pd = def.params.find((q) => q.key === key);
+      if (!pd?.options?.some((o) => o.value === val)) continue;
+      const cur = params[key] as string | undefined;
+      if (cur === val || !from.includes(cur)) continue;
+      params[key] = val; changed = true;
+    }
+  }
+  return changed ? v : null;
 }
 
 /** positions as stored in data.json: x, y, flags per part in assemble order */

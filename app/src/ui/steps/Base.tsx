@@ -13,12 +13,14 @@ import { ArtController, ArtMixer, ArtPlayer } from '../icons';
 import { GearPicker } from '../library/GearPicker';
 import { ArtAddon, ArtTurntable } from '../library/art';
 import { usd } from '../uiState';
+import { flowFor } from '../guide/flows';
+import { focusStage } from '../guide/focus';
 
 const BASES: Array<{ id: BaseKind; name: string; blurb: string; art: ReactNode }> = [
   { id: 'controller', name: 'Controller', blurb: 'All-in-one surface for a laptop or tablet', art: <ArtController className="base-art" /> },
   { id: 'player', name: 'Player', blurb: 'Club-style media player, one deck', art: <ArtPlayer className="base-art" /> },
   { id: 'mixer', name: 'Mixer', blurb: 'The centre of a modular setup', art: <ArtMixer className="base-art" /> },
-  { id: 'turntable', name: 'Turntable', blurb: 'Record deck with a platter and tonearm', art: <ArtTurntable className="base-art" /> },
+  { id: 'turntable', name: 'Turntable', blurb: 'Plays vinyl, with a platter and a tonearm', art: <ArtTurntable className="base-art" /> },
   { id: 'addon', name: 'Add-on', blurb: 'Pads or effects to sit beside your setup', art: <ArtAddon className="base-art" /> },
 ];
 
@@ -69,10 +71,26 @@ const noteGearLoaded = (): void => { gearLoaded = fingerprint(useBuilder.getStat
 
 const isPhone = (): boolean => typeof window !== 'undefined' && window.matchMedia('(max-width: 719.98px)').matches;
 
+/**
+ * A new base arrives with a gentle turn: the camera swings to the front of the unit and settles back on the
+ * whole-unit view, so the person sees what they just picked from two sides. No turn when less motion is asked for.
+ */
+function previewTurn(): void {
+  if (typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { focusStage(null); return; }
+  const { width, height } = useBuilder.getState().build.chassis;
+  focusStage({ rect: { x: 0, y: 0, w: width, h: height }, face: 'front', pad: 90 }, { delay: 80 });
+  window.setTimeout(() => { if (useBuilder.getState().step === 'base') focusStage(null); }, 950);
+}
+
 export default function BaseStep() {
   const base = useBuilder((s) => s.build.base);
   const templateId = useBuilder((s) => s.build.templateId);
-  const newBuild = useBuilder((s) => s.newBuild);
+  const startBuild = useBuilder((s) => s.newBuild);
+  const newBuild = (b: BaseKind, t?: string): void => { startBuild(b, t); previewTurn(); };
+  // the guide promise under the cards follows the card under the pointer or the keyboard, then falls back to the choice
+  const [peek, setPeek] = useState<BaseKind | null>(null);
+  const flow = flowFor(peek ?? base);
+  const flowName = BASES.find((b) => b.id === (peek ?? base))?.name.toLowerCase() ?? 'build';
   const [pending, setPending] = useState<Pending | null>(null);
   const [sheet, setSheet] = useState(false);
 
@@ -114,12 +132,24 @@ export default function BaseStep() {
           <button
             key={b.id} type="button" className="base-card" aria-pressed={b.id === base}
             onClick={() => { if (b.id !== base) start({ base: b.id, label: `a new ${b.name.toLowerCase()}` }); }}
+            onPointerEnter={(e) => { if (e.pointerType === 'mouse') setPeek(b.id); }} onPointerLeave={() => setPeek(null)}
+            onFocus={() => setPeek(b.id)} onBlur={() => setPeek(null)}
+            aria-describedby="base-promise"
           >
             <span className="base-art-wrap">{b.art}</span>
             <span className="base-name">{b.name}</span>
             <span className="base-blurb">{b.blurb}</span>
           </button>
         ))}
+      </div>
+
+      <div className="base-promise" id="base-promise">
+        <div>
+          <strong>Next, the guide for your {flowName}.</strong> {flow.promise}
+          <div className="base-promise-steps" aria-hidden="true">
+            {flow.chapters.map((c, i) => <span key={c.id} className="base-promise-step"><span className="num">{i + 1}</span>{c.title}</span>)}
+          </div>
+        </div>
       </div>
 
       <AnimatePresence initial={false}>
@@ -159,7 +189,7 @@ export default function BaseStep() {
       )}
 
       <Section title="Start from gear you know" hint="Pick a real unit and we lay out something similar for you to change. Sizes and positions are approximations.">
-        <GearPicker onLoaded={noteGearLoaded} />
+        <GearPicker onLoaded={() => { noteGearLoaded(); previewTurn(); }} />
       </Section>
     </>
   );

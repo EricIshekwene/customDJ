@@ -88,12 +88,19 @@ describe('replicas of real layouts validate', () => {
     }
   });
 
-  it('the button-only controller is told once that it cannot blend, with a fix, and nothing about tempo, jogs or pads is an issue', () => {
-    const b = REPLICAS['a button-only pocket controller']();
+  it('the button-only controller: as a real unit nothing is an issue (B10); built on our own base, blend, tempo and jog are worth a look, each with a fix', () => {
+    const own = REPLICAS['a button-only pocket controller']();
+    const b = { ...own, inspiredBy: { id: 'pocket', brand: 'Brand', model: 'Pocket', approximate: true } };
     const v = validate(resolveBuild(b));
-    expect(v.issues.filter((i) => i.severity === 'warning').map((i) => i.ruleId)).toEqual(['mix.blend']);
-    expect(v.issues.find((i) => i.ruleId === 'mix.blend')?.fix).toMatchObject({ kind: 'addModule', type: 'crossfader' });
-    for (const id of ['deck.tempo', 'deck.nudge']) expect(v.issues.find((i) => i.ruleId === id)?.level, id).toBe('suggestion');
+    expect(v.issues.filter((i) => i.severity !== 'info').map((i) => i.ruleId)).toEqual([]);
+    expect(v.issues.find((i) => i.ruleId === 'mix.blend')).toMatchObject({ level: 'suggestion', fix: { kind: 'addModule', type: 'crossfader' } });
+    for (const id of ['deck.nudge']) expect(v.issues.find((i) => i.ruleId === id)?.level, id).toBe('suggestion');
+    expect(v.status.startsWith('Complete')).toBe(true);
+    expect(v.headline).toBe('Playable, with limits');
+    const strict = validate(resolveBuild(own));
+    expect(strict.issues.filter((i) => i.severity === 'warning').map((i) => i.ruleId).sort()).toEqual(['deck.nudge', 'mix.blend']);
+    for (const i of strict.issues.filter((x) => x.severity === 'warning')) expect(i.fix, i.id).toBeDefined();
+    expect(strict.status).toBe('2 issues');
   });
 
   it('mixers: one to eight channels, rotary or fader, with or without a crossfader, are never an error', () => {
@@ -200,28 +207,12 @@ describe('user-test findings', () => {
     expect(v.checklist.filter((c) => c.level === 'required' && !c.done).map((c) => c.id)).toEqual([]);
   });
 
-  it('N15, in general: when there is no error, no required row is open; when nothing is an issue, every row is done', () => {
-    const variants: Build[] = [];
-    for (const t of TEMPLATES) {
-      const b = buildFromTemplate(t.base, t.id);
-      variants.push(b);
-      for (const m of b.modules) variants.push({ ...b, modules: b.modules.filter((x) => x.id !== m.id) });
-      variants.push({ ...b, system: { ...b.system, audio: 'none' } }, { ...b, system: { ...b.system, headphones: [] } }, { ...b, system: { ...b.system, masterOut: [] } });
-    }
-    expect(variants.length).toBeGreaterThan(100);
-    for (const b of variants) {
-      const v = validate(resolveBuild(b));
-      const tag = `${b.templateId} (${b.modules.length} parts)`;
-      if (v.errors === 0) expect(v.checklist.filter((c) => c.level === 'required' && !c.done).map((c) => c.id), tag).toEqual([]);
-      if (v.issueCount === 0 && b.modules.length > 0) expect(v.done, tag).toBe(v.total);
-      // B10: whatever counts as an issue to fix has a fix; a note with no fix is a suggestion
-      for (const i of v.issues.filter((x) => x.severity === 'warning')) expect(i.fix, `${tag}: ${i.id} is a warning with no fix`).toBeDefined();
-      expect(v.status.includes('issue'), tag).toBe(v.issueCount > 0);
-    }
-  });
+  // "N15, in general" asserted what validate() forces on itself (review R4-12): it is replaced by the fact-based
+  // property test in round7.test.ts ("a ticked row is true of the build").
 
-  it('B10: a "worth a look" note with no fix is a suggestion: it is not counted and the status stays "Complete"', () => {
-    // stem buttons on a standalone unit: the rule calls it a warning, but there is nothing to tap, so it must not be an issue
+  it('B10: a note with nothing to fix is a suggestion BY ITS RULE: it is not counted and the status stays "Complete"', () => {
+    // stem buttons on a standalone unit: a note about what the unit needs inside. The rule itself says suggestion;
+    // validate() never changes a severity (R4-2).
     const t = buildFromTemplate('controller', 'ctl-essentials');
     const b = autoArrange({
       ...t,
@@ -230,8 +221,9 @@ describe('user-test findings', () => {
     });
     const r = resolveBuild(b);
     const raw = runRules(r).find((i) => i.ruleId === 'workflow.stems');
-    expect(raw).toMatchObject({ severity: 'warning' });
+    expect(raw).toMatchObject({ severity: 'info' });
     expect(raw?.fix).toBeUndefined();
+    for (const i of runRules(r)) expect(validate(r).issues.find((x) => x.id === i.id)?.severity, i.id).toBe(i.severity);
     const v = validate(r);
     expect(v.issues.find((i) => i.ruleId === 'workflow.stems')).toMatchObject({ severity: 'info', level: 'suggestion' });
     expect(v.issueCount).toBe(0);

@@ -18,7 +18,9 @@ export type DragPayload =
   /** a new part from the catalog; `picked` is the deck or channel the user chose by hand, if any */
   | { kind: 'add'; def: ModuleDef; picked: number | null }
   /** a part that is already on the faceplate */
-  | { kind: 'move'; id: string };
+  | { kind: 'move'; id: string }
+  /** a whole deck from the catalog (several parts at once): the store lays it out as one block, so only the drop on the model counts, not the spot */
+  | { kind: 'bundle'; name: string; deck: number; add(): void };
 
 interface DragUi {
   active: boolean;
@@ -67,6 +69,8 @@ export interface DropPlan {
   drop?: { x: number; y: number };
   /** the body grows to take the part: "124 mm wider" */
   grows?: string;
+  /** a whole deck is being dragged: its name, for the hint */
+  bundle?: string;
 }
 
 /** Decks (or channels) ordered by how close the drop is to the middle of the parts that already belong to each. */
@@ -101,6 +105,11 @@ export function planDrop(p: DragPayload, cx: number, cy: number): DropPlan | nul
   if (!maths) return null;
   const under = document.elementFromPoint(cx, cy);
   if (!under || !under.closest('.stage-canvas')) return null;
+  if (p.kind === 'bundle') {
+    // no single footprint: anywhere on the 3D view counts, the outline is the whole faceplate, and the drop adds every part of the deck together
+    const c = useBuilder.getState().build.chassis;
+    return { x: 0, y: 0, w: c.width, h: c.depth, deck: p.deck, state: 'ok', bundle: p.name };
+  }
   const hit = maths.clientToPlate(cx, cy);
   if (!hit) return null;
   const b = useBuilder.getState().build;
@@ -178,6 +187,7 @@ export function planDrop(p: DragPayload, cx: number, cy: number): DropPlan | nul
 /** the line under the stage while a new part is dragged: where it goes, on which deck, and whether the body grows */
 function dropHint(plan: DropPlan): string {
   if (plan.state === 'blocked') return plan.reason ?? '';
+  if (plan.bundle) return `Drop to add the ${plan.bundle.toLowerCase()} to deck ${plan.deck}`;
   const where = plan.deck != null ? ` on deck ${plan.deck}` : plan.channel != null ? ` on channel ${plan.channel}` : '';
   if (plan.grows) return `Drop${where}: the body grows ${plan.grows}`;
   return plan.state === 'snapped' ? `Drop${where} to place in the nearest free spot` : where ? `Drop to place${where}` : '';
@@ -199,6 +209,11 @@ function commitDrop(p: DragPayload, plan: DropPlan): boolean {
   if (plan.state === 'blocked') {
     useUi.getState().showToast(plan.reason ?? 'No room here. Drop on a free area.');
     return false;
+  }
+  if (p.kind === 'bundle') {
+    // the catalog card's own add: one block, one undo step, its own toast (also when the deck has every part already)
+    p.add();
+    return useBuilder.getState().build !== s.build;
   }
   if (p.kind === 'move') {
     const name = resolvedNow(s.build).modules.find((m) => m.placed.id === p.id)?.def.name ?? 'Part';

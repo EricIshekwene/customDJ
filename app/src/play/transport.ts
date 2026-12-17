@@ -47,6 +47,8 @@ export interface Deck {
   synced: boolean;
   /** platter angle (radians) at anchorT */
   angle: number;
+  /** record speed as a multiple of 33 1/3 rpm (turntable 33 / 45 / 78 buttons): 1, 1.35 or 2.34 */
+  speed: number;
   /** bumped on every jump / stop / start: the audio engine drops already-scheduled notes when it changes */
   epoch: number;
 }
@@ -55,7 +57,7 @@ export function createDeck(n: number): Deck {
   return {
     n, baseBpm: BASE_BPM[(n - 1) % BASE_BPM.length], playing: false, anchorBeat: 0, anchorT: 0,
     tempo: 0, bend: 0, nudge: 0, cue: 0, cueHeld: false, hot: new Array<number | undefined>(HOT_CUES).fill(undefined),
-    loop: null, lastLoop: null, loopLen: 4, loopIn: null, synced: false, angle: 0, epoch: 0,
+    loop: null, lastLoop: null, loopLen: 4, loopIn: null, synced: false, angle: 0, speed: 1, epoch: 0,
   };
 }
 
@@ -68,7 +70,11 @@ const mod = (a: number, n: number): number => ((a % n) + n) % n;
 export const tempoFromFader = (v: number): number => clamp((v - 0.5) * 2, -1, 1);
 export const faderFromTempo = (tempo: number): number => clamp(tempo / 2 + 0.5, 0, 1);
 /** playback speed relative to the base tempo (1 = original) */
-export const rateRatio = (d: Deck): number => Math.max(0.05, 1 + TEMPO_RANGE * d.tempo + d.bend + d.nudge);
+export const rateRatio = (d: Deck): number => Math.max(0.05, (1 + TEMPO_RANGE * d.tempo + d.bend + d.nudge) * (d.speed > 0 ? d.speed : 1));
+/** record speeds of a turntable, as a multiple of 33 1/3 rpm */
+export const RECORD_SPEEDS: Record<string, number> = { '33': 1, '45': 45 / (100 / 3), '78': 78 / (100 / 3) };
+/** Switch the record speed (33 / 45 / 78): the platter turns faster and the music plays faster and higher, as on a real deck. */
+export function setSpeed(d: Deck, t: number, speed: number): void { reanchor(d, t); d.speed = speed > 0 && Number.isFinite(speed) ? speed : 1; d.synced = false; }
 /** the tempo the fader is set to (bend and nudge not included) */
 export const bpm = (d: Deck): number => d.baseBpm * (1 + TEMPO_RANGE * d.tempo);
 export const beatsPerSec = (d: Deck): number => (d.baseBpm * rateRatio(d)) / 60;
