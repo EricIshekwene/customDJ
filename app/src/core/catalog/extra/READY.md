@@ -1,0 +1,675 @@
+# Catalog reference for the library converter (round 5)
+
+Written by CORE-GEAR. The tables below are generated from the live registry (`allModuleDefs()`), so the keys, values
+and defaults are exact. Old parts first, the seven new ones at the end (`platter`, `tonearm`, `knob-bank`,
+`encoder-bank`, `fader-bank`, `button-grid`, `xy-pad`). Call `loadCatalog()` before anything else.
+
+## How to land a real unit with zero errors
+
+A build is `{ schema: 1, id, name, base, chassis, look, system, modules, engravings, inspiredBy? }`. Start from
+`emptyBuild(base)` (core/defaults.ts), set the chassis size, push `PlacedModule`s
+(`{ id: uid('m'), type, x, y, rot: 0 | 90 | 180 | 270, deck?, channel?, mirrored?, params }`, only the params you
+change), then check with `validate(resolveBuild(build))`.
+
+**Bases** (`BaseKind`): `controller`, `player`, `mixer`, `turntable`, `addon`.
+Suggested mapping from library categories: controller and all-in-one -> `controller` (all-in-one: `system.mode`
+`standalone` or `hybrid`, which then needs a screen, a browse knob or touch screen, a media slot and a sound card);
+media-player -> `player`; mixer -> `mixer`; turntable -> `turntable`; pad-controller, fx-unit, modular, other ->
+`addon` (use `controller` only when the unit has play buttons per deck).
+
+**What each base must have (these are the only errors left; everything else is a suggestion or a warning with a fix):**
+
+| base | errors if missing | notes |
+|---|---|---|
+| any | parts inside the faceplate (`fit.out-of-bounds`), no two part footprints overlapping (`fit.overlap`), no unknown type | footprints are the module's `w` x `d` box from `resolveModule`, not the controls. Use `autoArrange(build)` (it also fits the body) or place by hand and call `fitChassis(build, false)` to grow the body. `findFreeSpot` finds a hole near a point |
+| controller | every deck that has parts needs a play button (`transport`, or a `single-button` with `role: 'play'` and `deck`) | no deck at all, no cue, no blend (crossfader or 2 channel faders) are warnings with a fix; no tempo fader, no jog, no pads, fewer strips than decks, no master knob are suggestions |
+| player | play AND cue, plus the standalone needs below | no tempo and no jog are warnings |
+| mixer | at least 1 channel strip | 1 channel, no crossfader, rotary volume, no trim, no cue buttons, no EQ are suggestions; no master knob and no headphone knob are warnings with a fix. Deck parts on a mixer (pads on a battle mixer) need no play button |
+| turntable | a `platter`, a `tonearm`, start and stop (the platter's `buttons`, or `transport`), `system.audio` not `none` with a `masterOut` | no speed buttons and no pitch fader (`tempo`) is a warning. Deck, mixer and standalone rules do not run. Use `deck: 1` |
+| addon | at least one control, and `system.usbPorts >= 1` or `system.midiPorts >= 1` or `system.audio` not `none` | never asked for decks, channels, master or headphones |
+| standalone or hybrid (controller, player, mixer) | a screen (`deck-display` or `main-display`), a `browse` knob or a touch screen, `mediaSlots >= 1`, `audio` not `none` | |
+| any | `audio` not `none` needs `masterOut` with at least one entry; motorized jog or direct-drive platter cannot use `power: 'usb-bus'` (belt-drive platter can); more than 15 W on `usb-bus` | |
+
+**Limits:** decks 1 to 6 (`MAX_DECKS`), channels 1 to 8 (`MAX_CHANNELS`, raised from 6), at most 80 parts
+(`MAX_MODULES`; one bank counts as one part), body width 60 to 1600 mm, depth 60 to 700, height 10 to 220
+(`SIZE_LIMITS`, widened so pocket units and tall mixers fit; four library entries are smaller still: two replacement
+crossfader modules, a cartridge and a 14 mm deep tape unit. They are spare parts, not units with a faceplate). A body over 900 x 500 mm or over 12 kg is only
+a suggestion now.
+
+**System (`SystemSpec`)**: `mode` controller / standalone / hybrid; `audio` none / 2-out / 4-out / 4-in-4-out;
+`power` usb-bus / dc-adapter / internal-psu; `masterOut` array of xlr, rca, trs; `boothOut`; `headphones` array of
+'6.35', '3.5'; `micInputs`; `lineInputs`; `phonoInputs` (line or phono inputs need `audio: '4-in-4-out'`);
+`mediaSlots`; `link`; `usbPorts`; `midiPorts?` (new, optional, 5-pin MIDI); `software`.
+A turntable's `masterOut` is drawn as PHONO / LINE with a ground post (`deriveConnectors(system, base)`).
+
+**Mapping library component types to parts**
+
+| library type | part | how |
+|---|---|---|
+| jog_wheel, motorized_platter | `jog` | `size` preset, or `size: 'custom'` + `diameter` 30 to 340; `motorized: true`; `center: 'lcd'` for jog_display |
+| turntable_platter | `platter` | `size` 12in / 10in / 7in or custom 170 to 340, `drive` |
+| tonearm | `tonearm` | `shape`, `length` |
+| performance_pad | `pads` (per deck, has mode buttons) or `button-grid` (`style: 'pad'`, no deck) | `pads.grid` takes any `RxC` string up to 8x16, also ones not in the menu (for example `5x8`) |
+| channel_fader + EQ knobs | `channel-strip` per channel | `eq` none / 2 / 3 / 4 / isolator, `level` fader / rotary, `filter`, `trim`, `cue`, `travel` |
+| crossfader | `crossfader` | `travel` 30 / 45 / 60 or custom 20 to 75 |
+| pitch_fader | `tempo` | `travel` short (45) / standard (60) / long (100) or custom 20 to 130 |
+| transport_button | `transport` | or the platter's own buttons on a turntable |
+| knob (loose groups) | `knob-bank` rows x cols, or `single-knob` | |
+| rotary_encoder | `encoder-bank` or `single-encoder`; browse_encoder -> `browse` | |
+| button (groups) | `button-grid` (`style` rubber / hard / tact / arcade) or `single-button` | |
+| fader groups (MIDI mixers) | `fader-bank` | `count` 1 to 16, `travel` 30 / 45 / 60 / 100 |
+| touch_strip | `single-strip`; XY pads -> `xy-pad` | |
+| paddle_lever | `fx-unit` with `variant: 'paddles'` (`paddles` 1 or 2), or `single-switch` with `style: 'paddle'` | |
+| screen | `main-display` (any number) or `deck-display` (per deck, any number) or `single-screen` | |
+| vu_meter | `master-meter`, `single-meter`, or the strip's `meter` | |
+| mic_section, headphone_section | `mic`, `master` | |
+| switch, led_indicator, other | `single-switch`, `single-button` (`led`), or leave out | |
+
+Not expressible today (leave out or approximate): dust covers and hinges, tonearm on the left, carry handles and
+battery doors, built-in speakers, motorized faders, a touch strip that curves, jog wheels under 30 mm, knobs
+with concentric (dual) caps, more than 6 decks or 8 channels, rack ears, controls on the front or side walls.
+
+**Real-size turntables:** part footprints are rectangles and may touch but not overlap. A 12 inch platter (344 mm
+box), a tonearm (66 mm box) and a long pitch fader side by side need about 450 mm, so a 453 x 353 mm deck fits when
+the three boxes touch (tested). `autoArrange` leaves 6 mm gaps and a 10 mm edge, which gives about 482 x 364 mm.
+
+**Severity changes this round** (so real gear is not flagged): body over 900 x 500 mm, small pads, small scratch
+jogs, small motorized platters, carbon crossfader with scratch jogs, no tempo fader or jog on a controller, fewer
+strips than decks, no trim, no per-channel cue, one-channel mixer are all suggestions. Any warning that has no
+one-tap fix is shown as a suggestion (finding B10), so `verdict.warnings` only counts things with a fix.
+Several parts hanging off the faceplate are ONE `fit.out-of-bounds` error naming how many (finding N14).
+
+**Added at 21:02 UTC (after the first version of this file):** `channel-strip` has `spacing: 'compact'` (knobs 4 mm
+apart instead of 8, the strip gets about 30 mm shorter: use it for small controllers so bodies grow less);
+`autoArrange` now puts `platter` and `tonearm` in the jog row of a deck on controller, player and mixer bases, and
+lays out `turntable` (platter, tonearm, pitch fader in one row on the front line) and `addon` (rows by kind) itself,
+so "Tidy up" keeps those layouts; single knob 6 to 55 mm, single encoder 10 to 60, single pad 10 to 44, browse knob
+from 12 mm. Still not possible: pads inside the mixer column of a battle mixer, parts closer than their 6 mm
+padding, an arrange mode tighter than the 6 mm gap.
+
+## Every part in the catalog
+
+### `jog` (Jog wheel)
+
+scope: **deck** (set `deck`) · one per deck · default footprint 164 x 164 mm · gives: deck.jog, deck.pitchBend, deck.scratch
+
+The platter you nudge, scratch and spin back: from a compact touch wheel to a full 12-inch motorized deck.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `size` | select | `6in` | `mini` Mini 60 mm (Pocket controllers: a thumb wheel for nudging and seeking.); `compact` Compact 100 mm (Travel controllers. Fine for nudging, tight for scratching.); `5in` 5 inch (127 mm) (Entry controllers.); `6in` 6 inch (152 mm) (The all-round controller size.); `7in` 7 inch (178 mm) (Battle size, like a 7-inch record.); `club` Club full size (206 mm) (The size you find in a club booth.); `8.5in` 8.5 inch (216 mm) (The largest jog on a flagship controller.); `10in` 10 inch (254 mm) (A large motorized platter.); `12in` 12 inch (305 mm) (Turntable-style platter.); `custom` Custom (Set the exact diameter.). Bigger platters give finer control and feel closer to vinyl, but take a lot of room. |
+| `diameter` | range | `152` | 30 to 340 mm, step 1. Outer diameter of the platter. Only used when `size` is `custom`. |
+| `height` | range | `18` | 2 to 32 mm, step 1. How far the platter stands above the faceplate. Taller is easier to grab from the side. |
+| `top` | select | `touch-metal` | `touch-metal` Touch metal (Capacitive metal plate: touch the top to scratch, the edge to nudge.); `vinyl` Vinyl (Grooved record-style top with real slip feel.); `textured` Textured plastic (Grippy moulded top, nudge and search only.); `acrylic` Acrylic (Clear smooth disc that lets the lights shine through.). What your hand rests on. Only used when `motorized` is `false`. |
+| `side` | select | `dimpled` | `dimpled` Dimpled (Rows of finger dots around the edge.); `ribbed` Ribbed (Vertical ribs all the way round.); `smooth` Smooth (Plain polished edge.); `knurled` Knurled (Fine diamond-cut metal grip.); `finger-grooves` Finger grooves (Wide scoops for your fingertips.). The pattern on the side wall of the wheel, where you push and pull to bend the pitch. |
+| `motorized` | toggle | `false` | true / false. A motor spins the platter like a turntable, so you can scratch it like a record. It always has a vinyl top, and it needs a platter of 7 inches or more to feel right. |
+| `tensionAdjust` | toggle | `false` | true / false. A small knob beside the wheel that makes it spin lighter or heavier. |
+| `ring` | select | `led-ring` | `none` None; `led-ring` LED ring (A lit ring around the platter that shows playback position.); `halo` Halo (A soft glow under the edge of the platter.) |
+| `ringColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. Only used when `ring` is `led-ring` or `halo`. |
+| `center` | select | `none` | `none` Plain; `lcd` Display (A round screen in the middle: artwork, waveform, needle position. Needs 5 inches or more.); `led-marker` LED marker (A rotating light that shows where the needle is.); `logo` Logo plate (A badge in the middle.) |
+| `color` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+| `engraving` | text | `''` | free text. Text engraved around the platter. |
+| `vinylButton` | toggle | `false` | true / false. Switches the top between scratch and nudge-only. |
+| `slipButton` | toggle | `false` | true / false. The track keeps running underneath while you scratch or loop. |
+
+### `transport` (Play & Cue)
+
+scope: **deck** (set `deck`) · one per deck · default footprint 50 x 113 mm · gives: deck.play, deck.cue, deck.sync
+
+The two buttons every deck needs: play/pause and cue, with optional sync and shift.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `style` | select | `club-round` | `club-round` Club round (Two big hard-click round buttons, the booth standard.); `controller-rect` Controller rubber (Wide soft rubber rectangles with a lit edge.); `arcade` Arcade (Big concave arcade buttons: fast and very durable.); `compact` Compact (Small rubber squares for travel builds.) |
+| `arrangement` | select | `vertical` | `vertical` Stacked (Cue above play, the club player way.); `horizontal` Side by side (Cue and play in a row along the front edge.) |
+| `scale` | range | `100` | 75 to 130 %, step 5. Scales the play and cue buttons. 100% is the real-gear size for the chosen style. |
+| `sync` | toggle | `true` | true / false. Matches tempo and beat to the other deck with one press. |
+| `shift` | toggle | `false` | true / false. Hold it to reach the second function of other controls. |
+| `playColor` | color | `#2bff6a` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+| `cueColor` | color | `#ff9a1f` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `tempo` (Tempo fader)
+
+scope: **deck** (set `deck`) · one per deck · default footprint 36 x 123 mm · gives: deck.tempo, deck.keylock
+
+The pitch slider you ride to beatmatch by ear: longer travel means finer tempo steps.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `travel` | select | `standard` | `short` Short 45 mm (Saves space. Fine with sync, fiddly for manual beatmatching.); `standard` Standard 60 mm (The usual controller length.); `long` Long 100 mm (Club player length: 0.02% steps are easy to hit.); `custom` Custom (Set the exact travel.). How far the cap slides. Long faders make small tempo changes much easier. |
+| `travelMm` | range | `60` | 20 to 130 mm, step 1. Only used when `travel` is `custom`. |
+| `tech` | select | `conductive-plastic` | `carbon` Carbon (Budget track. Wears faster.); `conductive-plastic` Conductive plastic (Smooth pro fader with a long life.); `magnetic` Magnetic (Contactless: nothing to wear out, the most precise.) |
+| `detent` | toggle | `false` | true / false. A click at 0%. Easy to find zero, but many DJs prefer none so small nudges around zero stay smooth. |
+| `orientation` | select | `vertical` | `vertical` Vertical (Pull toward you to speed up, like every club deck.); `horizontal` Horizontal (Lies along the top edge. Saves depth on small builds.) |
+| `rangeButton` | toggle | `true` | true / false. Switches the fader between ±6, ±10, ±16% and wide. |
+| `keylock` | toggle | `true` | true / false. Master tempo: change speed without changing the musical key. |
+| `pitchBend` | toggle | `false` | true / false. Hold to briefly slow down or speed up, like touching the side of a record. |
+| `reset` | toggle | `false` | true / false. Snaps playback to the original tempo wherever the fader is. |
+| `capColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `pads` (Performance pads)
+
+scope: **deck** (set `deck`) · any number · default footprint 128 x 82 mm · gives: deck.pads, deck.hotcues, deck.sampler
+
+A grid of pads for hot cues, loop rolls, samples and stems, with mode buttons to switch what they do.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `grid` | select | `2x4` | `2x4` 2 × 4 (Eight pads in two rows: the controller standard.); `1x8` 1 × 8 (One long row of eight under the jog.); `4x4` 4 × 4 (Sixteen pads for finger drumming.); `2x2` 2 × 2 (Four pads, battle mixer style.); `1x4` 1 × 4 (A single row of four.); `2x8` 2 × 8 (Sixteen pads in two long rows.); `4x8` 4 × 8 (Thirty-two pads: a small clip grid.); `8x8` 8 × 8 (Sixty-four pads: a full clip launcher grid.); `1x5` 1 × 5 (Five pads in a row.); `1x6` 1 × 6 (Six pads in a row.); `2x3` 2 × 3 (Six pads in two rows.); `2x5` 2 × 5 (Ten pads in two rows.); `3x3` 3 × 3 (Nine pads.); `1x2` 1 × 2 (Two pads.) |
+| `padSize` | select | `medium` | `small` Small 22 mm (Compact builds.); `medium` Medium 26 mm (The usual controller pad.); `large` Large 30 mm (Finger-drumming size.); `custom` Custom (Set the exact pad size.) |
+| `padMm` | range | `26` | 10 to 40 mm, step 1. Only used when `padSize` is `custom`. |
+| `gap` | range | `4` | 2 to 10 mm, step 0.5. Tighter pads are faster to roll across, wider gaps mean fewer mis-hits. |
+| `material` | select | `rubber` | `rubber` Rubber (Opaque rubber with a lit edge. Soft and quiet.); `translucent` Translucent (The whole pad glows.); `hard` Hard click (Clicky hard caps: the fastest for cue juggling.) |
+| `velocity` | toggle | `false` | true / false. Pads play louder the harder you hit. Useful for samples and finger drumming. |
+| `led` | select | `rgb` | `rgb` Full colour (Each pad shows the colour of its cue or mode.); `single` Single colour; `none` No lights |
+| `padColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+| `modes` | select | `4` | `none` None (Pads keep one job, or you switch modes in software.); `4` 4 modes (Hot cue, roll, sampler and stems above the grid.); `8` 8 modes (Adds loop, slicer, beat jump and pad FX.). Small buttons above the grid that change what the pads do. |
+
+### `hotcues` (Hot cue buttons)
+
+scope: **deck** (set `deck`) · any number · default footprint 246 x 23 mm · gives: deck.hotcues
+
+A row of lettered buttons that jump straight to your saved cue points, the way club players do it.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `count` | select | `8` | `4` 4 (A–D) (Enough for intro, drop, break and outro.); `8` 8 (A–H) (The current club standard.) |
+| `rows` | select | `row` | `row` One row (A single line above the jog.); `two-rows` Two rows (Half the width: A–D over E–H.) |
+| `size` | select | `standard` | `small` Small 18 × 9 mm; `standard` Standard 22 × 11 mm; `large` Large 26 × 12 mm |
+| `feel` | select | `rubber` | `rubber` Rubber (Soft and quiet.); `hard` Hard click (A firm click you can feel in a loud booth.) |
+| `colours` | select | `multi` | `multi` Multi-colour (Every cue gets its own colour, matching your library.); `single` One colour |
+| `color` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. Only used when `colours` is `single`. |
+| `deleteButton` | toggle | `true` | true / false. Hold it and tap a cue to clear it. |
+| `callButton` | toggle | `false` | true / false. Steps through cue points saved in the track. |
+
+### `loop` (Loop controls)
+
+scope: **deck** (set `deck`) · one per deck · default footprint 86 x 38 mm · gives: deck.loop
+
+Set loops by hand with in/out buttons, dial them in with an auto-loop encoder, or have both.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `variant` | select | `buttons` | `buttons` In / Out buttons (Mark the start and end yourself, then exit or re-enter. Club player style.); `encoder` Auto-loop encoder (Push for an instant beat loop, turn to halve or double it.); `both` Both (Manual buttons plus the encoder.) |
+| `halfDouble` | toggle | `true` | true / false. Cut the loop in half or double it for build-ups. |
+| `beatJump` | toggle | `false` | true / false. Skip back or forward by a set number of beats without losing the grid. |
+| `color` | color | `#ff9a1f` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `stems` (Stem controls)
+
+scope: **deck** (set `deck`) · any number · default footprint 112 x 23 mm · gives: deck.stems
+
+Mute or blend the drums, bass, melody and vocal of a playing track for live mashups.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `variant` | select | `buttons` | `buttons` 4 mute buttons (One tap drops a part in or out.); `pads` 4 pads (Bigger targets for fast hits.); `knobs` 4 volume knobs (Blend each part instead of just muting it.); `buttons-fx` Buttons + stem FX (Mute buttons plus a button that adds an echo-out to the part you drop.) |
+| `arrangement` | select | `row` | `row` Row; `column` Column; `2x2` 2 × 2 |
+| `colours` | select | `multi` | `multi` One colour per stem (Drums blue, bass pink, melody orange, vocal green.); `accent` Build colour |
+
+### `deck-display` (Deck screen)
+
+scope: **deck** (set `deck`) · any number · default footprint 179 x 111.5 mm · gives: deck.display
+
+A screen for this deck: waveform, BPM, key and time, so you can keep your eyes off the laptop.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `size` | select | `7in` | `2in` 2 inch status (BPM, time and key at a glance.); `4.3in` 4.3 inch (A full waveform on a compact deck.); `5in` 5 inch; `7in` 7 inch (The standalone controller standard.); `9in` 9 inch (Club player size: browse and play on one screen.); `10.1in` 10.1 inch (Tablet-sized centrepiece.). Measured corner to corner, like a phone. |
+| `aspect` | select | `16:9` | `16:9` Wide 16:9; `16:10` Taller 16:10 (A little more height for track lists.) |
+| `touch` | toggle | `false` | true / false. Tap and swipe on the screen to browse, search and jump around the waveform. |
+| `tilt` | range | `0` | 0 to 25 °, step 1. Angles the screen up so it is easier to read when the gear sits low. |
+| `content` | select | `waveform` | `waveform` Waveform (Scrolling coloured waveform with beat grid.); `deck-info` Deck info (Big BPM, time, key and artwork.); `library` Library (Track list for browsing.) |
+
+### `search` (Track navigation)
+
+scope: **deck** (set `deck`) · one per deck · default footprint 132 x 44 mm · gives: deck.needleSearch, deck.search
+
+Get around inside a track: slide a finger along the needle-search strip or use the search and skip buttons.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `strip` | select | `medium` | `none` None; `short` Short 80 mm; `medium` Medium 120 mm (About as wide as a small jog.); `long` Long 160 mm (Finer jumps, like the strip under a club player screen.); `custom` Custom (Set the exact length.). A touch strip that maps the whole track: touch a spot and playback jumps there. |
+| `stripMm` | range | `120` | 60 to 220 mm, step 5. Only used when `strip` is `custom`. |
+| `trackButtons` | toggle | `true` | true / false. Previous / next track, and back to the start of the current one. |
+| `searchButtons` | toggle | `false` | true / false. Hold to fast-rewind or fast-forward through the track. |
+| `load` | toggle | `false` | true / false. Loads the highlighted track onto this deck. |
+
+### `deck-select` (Deck switch)
+
+scope: **deck** (set `deck`) · one per deck · default footprint 64 x 23 mm · gives: deck.deckSelect
+
+Flip this side between two software decks (1/3 or 2/4) so two platters can run a four-deck set.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `style` | select | `pair` | `pair` Two buttons (One button per deck: you always see which one is live.); `single` One toggle (A single button that flips between the two decks.) |
+| `arrangement` | select | `row` | `row` Side by side; `column` Stacked |
+| `layer` | toggle | `false` | true / false. Shows the other deck on the pads and screen without switching the platter. |
+| `color` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `channel-strip` (Channel strip)
+
+scope: **channel** (set `channel`) · one per channel · default footprint 44 x 268 mm · gives: mix.channelFader, mix.trim, mix.eq, mix.filter, mix.cue, mix.meter
+
+One mixer channel from top to bottom: trim, EQ, filter, headphone cue and the volume fader.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `width` | select | `44` | `38` Narrow (38 mm) (Fits four channels in a compact controller); `44` Standard (44 mm) (Club mixer spacing); `50` Wide (50 mm) (Extra finger room between channels); `custom` Custom. How far apart neighbouring channels sit. |
+| `spacing` | select | `normal` | `normal` Normal (Club mixer spacing: room for fingers between the knobs); `compact` Compact (Knobs closer together, for small controllers. The strip gets about 30 mm shorter). How much room is left between the controls of the strip, front to back. |
+| `widthMm` | range | `44` | 24 to 70 mm, step 1. Only used when `width` is `custom`. |
+| `eq` | select | `3` | `none` No EQ (Level only: tone is shaped somewhere else, as on some rotary and scratch mixers); `2` 2-band (High and low only); `3` 3-band (High, mid, low: the standard); `4` 4-band (Two mids for surgical mixing); `isolator` 3-band isolator (Bigger knobs that cut each band to silence). How many tone knobs each channel gets. |
+| `trim` | toggle | `true` | true / false. Matches the loudness of quiet and loud tracks before the fader. |
+| `filter` | toggle | `true` | true / false. One big knob: left cuts the highs, right cuts the lows. |
+| `filterRing` | toggle | `false` | true / false. A ring of light around the filter knob that shows when it is off centre. Only used when `filter` is `true`. |
+| `cue` | toggle | `true` | true / false. Sends this channel to your headphones. |
+| `level` | select | `fader` | `fader` Line fader (Slide up and down, the standard); `rotary` Rotary knob (A big volume knob for long, smooth blends) |
+| `travel` | select | `60` | `30` 30 mm (Very short, pocket units); `45` 45 mm (Short, quick cuts); `60` 60 mm (Club standard); `100` 100 mm (Long throw, studio style); `custom` Custom. How far the volume fader travels. Only used when `level` is `fader`. |
+| `travelMm` | range | `60` | 20 to 100 mm, step 1. Only used when `travel` is `custom`. |
+| `meter` | select | `10` | `none` None; `5` 5 LEDs; `10` 10 LEDs; `15` 15 LEDs (Fine resolution for precise gain staging). A column of LEDs that shows how loud this channel is. |
+| `inputSelect` | toggle | `false` | true / false. Switches the channel between sources, for example deck or turntable. |
+| `xfAssign` | toggle | `false` | true / false. Puts the channel on side A or B of the crossfader, or bypasses it. |
+| `fxAssign` | toggle | `false` | true / false. Sends this channel to the effects section. |
+| `faderCap` | select | `line` | `line` Standard; `fat` Fat (Wide cap, easy to grab); `slim` Slim (Narrow cap for fingertip moves) |
+| `faderTech` | select | `conductive-plastic` | `carbon` Carbon track (Budget fader, wears with heavy use); `conductive-plastic` Conductive plastic (Smooth pro-grade fader with a long life); `magnetic` Magnetic (contactless) (Scratch-grade: nothing touches, so nothing wears out). What is inside the fader. It changes the feel, the lifespan and the price. |
+| `knobCap` | select | `soft-touch` | `soft-touch` Soft touch (Rubberised grip, the club standard); `chroma` Chrome ring (Soft cap with a shiny metal collar); `aluminum` Solid aluminium (Cool, heavy, hi-fi feel); `fat` Fat (Chunky cap that is easy to grab); `slim` Slim (Narrow cap, more finger room); `pointer` Pointer (Classic chicken-head style, position readable at a glance). The shape and material of the knob caps. |
+| `knobColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+| `faderCapColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `crossfader` (Crossfader)
+
+scope: **global** · one per build · default footprint 111 x 52 mm · gives: mix.crossfader
+
+The horizontal fader that cuts and blends between the left and right decks.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `travel` | select | `45` | `30` 30 mm (Short: compact and pocket units); `45` 45 mm (The standard for cutting and blending); `60` 60 mm (Long, for slow blends); `custom` Custom. How far the crossfader travels from side to side. |
+| `travelMm` | range | `45` | 20 to 75 mm, step 1. Only used when `travel` is `custom`. |
+| `tech` | select | `conductive-plastic` | `carbon` Carbon track (Budget fader, wears with heavy use); `conductive-plastic` Conductive plastic (Smooth pro-grade fader with a long life); `magnetic` Magnetic (contactless) (Scratch-grade: nothing touches, so nothing wears out). What is inside the fader. It changes the feel, the lifespan and the price. |
+| `cap` | select | `cross` | `cross` Crossfader cap (Low and wide, made for fast cuts); `fat` Fat (Tall and chunky); `slim` Slim (Narrow, for fingertip crab scratches) |
+| `curve` | toggle | `true` | true / false. Sets how sharply the sound cuts in: smooth for blends, sharp for scratching. |
+| `reverse` | toggle | `false` | true / false. Flips left and right (hamster style). |
+| `tension` | toggle | `false` | true / false. Makes the fader looser or stiffer under your fingers. |
+| `cutIn` | toggle | `false` | true / false. Sets how far from the edge the sound opens. |
+| `capColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `master` (Master & headphones)
+
+scope: **global** · one per build · default footprint 54 x 140 mm · gives: mix.masterLevel, mix.headphoneLevel, mix.boothLevel, mix.headphoneMix, mix.masterMeter
+
+The output section: how loud the room, the booth monitors and your headphones are.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `layout` | select | `column` | `column` Column (Knobs stacked down the side, club mixer style); `row` Row (Knobs side by side along the top, controller style) |
+| `booth` | toggle | `true` | true / false. A separate volume for the monitor speakers next to you. |
+| `phonesMix` | toggle | `true` | true / false. Blends the cued track with the master in your headphones. |
+| `masterCue` | toggle | `true` | true / false. Lets you hear the main output in your headphones. |
+| `meter` | toggle | `true` | true / false. Stereo LED meter for the main output, so you can stay out of the red. |
+| `meterSegments` | select | `12` | `10` 10 per side; `12` 12 per side; `15` 15 per side. Only used when `meter` is `true`. |
+| `knobCap` | select | `soft-touch` | `soft-touch` Soft touch (Rubberised grip, the club standard); `chroma` Chrome ring (Soft cap with a shiny metal collar); `aluminum` Solid aluminium (Cool, heavy, hi-fi feel); `fat` Fat (Chunky cap that is easy to grab); `slim` Slim (Narrow cap, more finger room); `pointer` Pointer (Classic chicken-head style, position readable at a glance). The shape and material of the knob caps. |
+| `knobColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `mic` (Microphone)
+
+scope: **global** · any number · default footprint 34 x 102 mm · gives: mix.micLevel, mix.micEq
+
+Mic controls for MCs and announcements: level, tone and an on/off button.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `mics` | select | `1` | `1` One mic; `2` Two mics (A level knob for each, shared tone knobs) |
+| `eq` | toggle | `true` | true / false. High and low tone knobs to keep a voice clear and free of rumble. |
+| `onButton` | toggle | `true` | true / false. Turns the mic on; talkover dips the music while you speak. |
+| `layout` | select | `column` | `column` Column (Stacked down the side, club mixer style); `row` Row (Side by side, controller style) |
+| `knobCap` | select | `soft-touch` | `soft-touch` Soft touch (Rubberised grip, the club standard); `chroma` Chrome ring (Soft cap with a shiny metal collar); `aluminum` Solid aluminium (Cool, heavy, hi-fi feel); `fat` Fat (Chunky cap that is easy to grab); `slim` Slim (Narrow cap, more finger room); `pointer` Pointer (Classic chicken-head style, position readable at a glance). The shape and material of the knob caps. |
+| `knobColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `master-meter` (Master level meter)
+
+scope: **global** · any number · default footprint 30 x 77.5 mm · gives: mix.masterMeter
+
+A stereo LED meter that shows how hot the main output is.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `segments` | select | `12` | `10` 10; `12` 12; `15` 15; `24` 24 (Studio-grade resolution). More LEDs show the level in finer steps. |
+| `orientation` | select | `vertical` | `vertical` Vertical; `horizontal` Horizontal |
+| `title` | toggle | `true` | true / false. Prints MASTER next to the meter. |
+| `pitch` | range | `5` | 3 to 7 mm, step 0.5. Distance from one LED to the next. It sets the length of the meter. |
+
+### `fx-unit` (Effects unit)
+
+scope: **global** · any number · default footprint 50 x 213.5 mm · gives: fx.unit, fx.beatFx
+
+Echo, reverb, flanger and friends: pick an effect, lock it to the beat and throw it on a track.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `variant` | select | `beat-fx` | `beat-fx` Beat FX column (Club mixer style: effect selector, beat buttons and one big on/off button); `knobs` Three knobs (Controller style: three effect knobs with on buttons and a beats knob); `paddles` Paddles (Battle style: flick a spring-loaded lever for instant effects); `touch` Touch pad (An XY touch screen: slide a finger to bend the effect). How you like to play effects. |
+| `screen` | toggle | `true` | true / false. A small display that shows the effect name and beat length. Only used when `variant` is `beat-fx`. |
+| `paddles` | select | `1` | `1` One (Add a second unit for the other side of the mixer); `2` Two (A pair in one section with a shared depth knob). Only used when `variant` is `paddles`. |
+| `padSize` | select | `small` | `small` Small (3.5 inch); `large` Large (5 inch). Only used when `variant` is `touch`. |
+| `knobCap` | select | `soft-touch` | `soft-touch` Soft touch (Rubberised grip, the club standard); `chroma` Chrome ring (Soft cap with a shiny metal collar); `aluminum` Solid aluminium (Cool, heavy, hi-fi feel); `fat` Fat (Chunky cap that is easy to grab); `slim` Slim (Narrow cap, more finger room); `pointer` Pointer (Classic chicken-head style, position readable at a glance). The shape and material of the knob caps. |
+| `knobColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+| `ledColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `browse` (Browse & load)
+
+scope: **global** · one per build · default footprint 86 x 58 mm · gives: browse.encoder, browse.load, browse.view
+
+Scroll your library with one big clicky knob and load the track to a deck without touching the laptop.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `size` | select | `24` | `20` Compact (20 mm); `24` Standard (24 mm); `30` Large (30 mm) (Easy to find in the dark); `custom` Custom |
+| `sizeMm` | range | `24` | 12 to 36 mm, step 1. Only used when `size` is `custom`. |
+| `loads` | select | `2` | `0` None (Push the knob to load instead); `2` 2 decks; `4` 4 decks; `6` 6 decks. One button per deck that drops the highlighted track onto it. |
+| `back` | toggle | `true` | true / false. Steps back out of a folder or playlist. |
+| `view` | toggle | `true` | true / false. Switches the screen between the library and the decks. |
+| `cap` | select | `knurled` | `knurled` Knurled metal (Grippy diamond pattern); `aluminum` Smooth aluminium; `soft-touch` Soft touch |
+| `ledRing` | toggle | `false` | true / false. A ring of light around the browse knob. |
+
+### `main-display` (Main screen)
+
+scope: **global** · any number · default footprint 175 x 118 mm · gives: display.main, display.touch
+
+A central screen for your library, waveforms and mixer view, so the laptop can stay closed.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `size` | select | `7` | `5` 5 inch (Track info and a short waveform); `7` 7 inch (The all-in-one standard); `10.1` 10.1 inch (Tablet size: library and waveforms together); `12` 12 inch (Flagship size); `custom` Custom. Measured corner to corner, like a phone or TV. |
+| `diagonal` | range | `7` | 4 to 13 in, step 0.1. Only used when `size` is `custom`. |
+| `touch` | toggle | `true` | true / false. Tap and swipe on the screen to search, load and scrub. |
+| `tilt` | range | `0` | 0 to 30 °, step 1. Angles the screen up so it is easier to read standing behind the decks. |
+| `content` | select | `library` | `library` Library (Track list and search); `waveform` Waveforms (Scrolling waveforms for every deck); `mixer` Mixer view (Levels, EQ and FX at a glance) |
+| `bezel` | range | `6` | 3 to 12 mm, step 0.5. The border around the picture. |
+
+### `single-button` (Single button)
+
+scope: **global** · any number · default footprint 34 x 25 mm · gives: nothing (plain control)
+
+One button you can put anywhere and give any job, from play to a sampler shot.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `function` | select | `custom` | `custom` Custom; `play` Play / Pause; `cue` Cue; `sync` Sync; `shift` Shift; `loop` Loop; `censor` Censor (Plays backwards while held to hide a word); `slip` Slip (The track keeps running underneath while you scratch or loop); `sampler` Sampler trigger (Fires a one-shot: horn, drop, jingle); `load` Load; `back` Back; `view` View; `tap` Tap tempo (Tap along to set the beat for effects); `fx-on` FX on / off; `mic-on` Mic on / off; `headphone-cue` Headphone cue. What this control does. Deck and channel jobs count for the deck or channel you assign it to. Pick Custom to map it yourself in your DJ software. |
+| `legend` | text | `''` | free text. Leave empty to print the standard label for the chosen job. |
+| `size` | select | `standard` | `small` Small (12 × 8 mm) (Low-profile helper button); `standard` Standard (22 × 13 mm); `large` Large (30 × 30 mm) (Transport size, hard to miss); `custom` Custom |
+| `w` | range | `22` | 6 to 60 mm, step 0.5. Only used when `size` is `custom`. |
+| `h` | range | `13` | 6 to 60 mm, step 0.5. Only used when `size` is `custom`. |
+| `shape` | select | `rect` | `rect` Rectangle; `round` Round; `pill` Pill |
+| `style` | select | `rubber` | `rubber` Soft rubber (Quiet and cushioned); `hard` Hard click (Firm click you can feel, club player style); `tact` Low-profile (Small and flat); `arcade` Arcade (Big concave button built for hammering) |
+| `led` | select | `single` | `none` None; `single` One colour; `rgb` Full colour (RGB) |
+| `ledColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `single-pad` (Single pad)
+
+scope: **global** · any number · default footprint 38 x 38 mm · gives: nothing (plain control)
+
+One performance pad for a favourite hot cue, sample or stem.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `function` | select | `custom` | `custom` Custom; `hotcue` Hot cue (Jumps to a saved spot in the track); `sampler` Sampler; `stem` Stem mute (Drops the vocals, drums or bass in and out); `roll` Loop roll. What this control does. Deck and channel jobs count for the deck or channel you assign it to. Pick Custom to map it yourself in your DJ software. |
+| `legend` | text | `''` | free text. Leave empty to print the standard label for the chosen job. |
+| `size` | select | `26` | `22` Compact (22 mm); `26` Standard (26 mm); `30` Large (30 mm) (Drum-machine size); `custom` Custom |
+| `sizeMm` | range | `26` | 10 to 44 mm, step 0.5. Only used when `size` is `custom`. |
+| `material` | select | `rubber` | `rubber` Rubber (Dark pad with a lit edge); `translucent` Translucent (The whole pad glows); `hard` Hard click (Clicky cap for precise cue juggling) |
+| `velocity` | toggle | `false` | true / false. Hit harder, play louder: for finger drumming. |
+| `led` | select | `rgb` | `none` None; `single` One colour; `rgb` Full colour (RGB) |
+| `ledColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `single-knob` (Single knob)
+
+scope: **global** · any number · default footprint 27 x 27 mm · gives: nothing (plain control)
+
+One knob for whatever you reach for most: a filter, a level or an effect.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `function` | select | `custom` | `custom` Custom; `filter` Filter; `trim` Trim; `eq-hi` EQ high; `eq-mid` EQ mid; `eq-low` EQ low; `master` Master level; `booth` Booth level; `phones` Headphone level; `phones-mix` Headphone cue / master mix; `mic` Mic level; `fx-depth` FX depth; `fx-param` FX parameter; `xfader-curve` Crossfader curve. What this control does. Deck and channel jobs count for the deck or channel you assign it to. Pick Custom to map it yourself in your DJ software. |
+| `legend` | text | `''` | free text. Leave empty to print the standard label for the chosen job. |
+| `size` | select | `15` | `11` Small (11 mm); `15` Standard (15 mm) (EQ knob size); `22` Large (22 mm) (Filter knob size); `30` Extra large (30 mm) (Rotary mixer volume size); `custom` Custom |
+| `diameter` | range | `15` | 6 to 55 mm, step 0.5. Only used when `size` is `custom`. |
+| `knobCap` | select | `soft-touch` | `soft-touch` Soft touch (Rubberised grip, the club standard); `chroma` Chrome ring (Soft cap with a shiny metal collar); `aluminum` Solid aluminium (Cool, heavy, hi-fi feel); `fat` Fat (Chunky cap that is easy to grab); `slim` Slim (Narrow cap, more finger room); `pointer` Pointer (Classic chicken-head style, position readable at a glance). The shape and material of the knob caps. |
+| `detent` | toggle | `false` | true / false. A notch you can feel at 12 o'clock. EQ, filter and mix knobs always have one. |
+| `ledRing` | toggle | `false` | true / false |
+| `knobColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `single-encoder` (Single encoder)
+
+scope: **global** · any number · default footprint 32 x 32 mm · gives: nothing (plain control)
+
+An endless knob that turns forever and can be pushed: ideal for browsing, loops and menus.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `function` | select | `custom` | `custom` Custom; `browse` Browse; `loop` Loop size (Turn to resize, push to loop); `beatjump` Beat jump; `fx-beats` FX beats; `fx-select` FX select. What this control does. Deck and channel jobs count for the deck or channel you assign it to. Pick Custom to map it yourself in your DJ software. |
+| `legend` | text | `''` | free text. Leave empty to print the standard label for the chosen job. |
+| `size` | select | `20` | `14` Small (14 mm); `20` Standard (20 mm); `28` Large (28 mm); `custom` Custom |
+| `diameter` | range | `20` | 10 to 60 mm, step 0.5. Only used when `size` is `custom`. |
+| `push` | toggle | `true` | true / false. Press the knob down like a button. |
+| `stepped` | toggle | `true` | true / false. You feel each step. Turn it off for a smooth, free spin. |
+| `cap` | select | `soft-touch` | `soft-touch` Soft touch; `aluminum` Aluminium; `knurled` Knurled metal (Grippy diamond pattern) |
+| `ledRing` | toggle | `false` | true / false |
+
+### `single-fader` (Single fader)
+
+scope: **global** · any number · default footprint 28 x 90 mm · gives: nothing (plain control)
+
+One fader of any length, upright or sideways, for volume, tempo or effects.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `function` | select | `custom` | `custom` Custom; `channel` Channel volume; `xfader` Crossfader; `tempo` Tempo (pitch); `master` Master level; `fx-depth` FX depth. What this control does. Deck and channel jobs count for the deck or channel you assign it to. Pick Custom to map it yourself in your DJ software. |
+| `legend` | text | `''` | free text. Leave empty to print the standard label for the chosen job. |
+| `travel` | select | `60` | `30` 30 mm (Mini); `45` 45 mm (Crossfader length); `60` 60 mm (Line fader length); `100` 100 mm (Long tempo fader for fine beatmatching); `custom` Custom. How far the cap travels. |
+| `travelMm` | range | `60` | 20 to 125 mm, step 1. Only used when `travel` is `custom`. |
+| `orientation` | select | `vertical` | `vertical` Up and down; `horizontal` Side to side |
+| `cap` | select | `line` | `line` Line fader; `tempo` Tempo (Low cap with a centre line); `cross` Crossfader (Low and wide for fast cuts); `fat` Fat; `slim` Slim |
+| `tech` | select | `conductive-plastic` | `carbon` Carbon track (Budget fader, wears with heavy use); `conductive-plastic` Conductive plastic (Smooth pro-grade fader with a long life); `magnetic` Magnetic (contactless) (Scratch-grade: nothing touches, so nothing wears out). What is inside the fader. It changes the feel, the lifespan and the price. |
+| `scale` | toggle | `true` | true / false. Tick marks beside the slot. |
+| `centerDetent` | toggle | `false` | true / false. A notch you can feel in the middle, handy for tempo at 0%. |
+| `capColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `single-switch` (Single switch)
+
+scope: **global** · any number · default footprint 20 x 26 mm · gives: nothing (plain control)
+
+One switch that stays where you put it: a metal lever, a slider, a chunky selector or an FX paddle.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `function` | select | `custom` | `custom` Custom; `input` Input select; `xfader-assign` Crossfader assign; `xfader-reverse` Crossfader reverse; `fx-paddle` FX paddle; `fx-select` FX select; `tempo-range` Tempo range; `vinyl` Vinyl mode. What this control does. Deck and channel jobs count for the deck or channel you assign it to. Pick Custom to map it yourself in your DJ software. |
+| `legend` | text | `''` | free text. Leave empty to print the standard label for the chosen job. |
+| `style` | select | `toggle` | `toggle` Metal lever (Classic bat toggle); `slide` Slide switch (Small and flat); `rotary` Rotary selector (Chunky knob that clicks between positions); `paddle` FX paddle (Spring-loaded lever: hold it or lock it) |
+| `positions` | select | `3` | `2` 2; `3` 3; `4` 4; `6` 6; `12` 12. How many places the switch can rest in. |
+| `scale` | range | `100` | 80 to 150 %, step 5. Scales the switch up or down from its standard size. |
+
+### `single-strip` (Touch strip)
+
+scope: **global** · any number · default footprint 112 x 21 mm · gives: nothing (plain control)
+
+A touch-sensitive strip: slide a finger to skip through a track or sweep an effect.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `function` | select | `custom` | `custom` Custom; `needle` Needle search (Touch anywhere to jump to that point in the track); `fx` FX control; `pitch-bend` Pitch bend. What this control does. Deck and channel jobs count for the deck or channel you assign it to. Pick Custom to map it yourself in your DJ software. |
+| `legend` | text | `''` | free text. Leave empty to print the standard label for the chosen job. |
+| `length` | select | `100` | `60` 60 mm; `100` 100 mm; `140` 140 mm; `custom` Custom |
+| `lengthMm` | range | `100` | 40 to 220 mm, step 1. Only used when `length` is `custom`. |
+| `width` | range | `9` | 6 to 16 mm, step 0.5 |
+| `orientation` | select | `horizontal` | `horizontal` Side to side; `vertical` Up and down |
+| `leds` | toggle | `true` | true / false. A row of LEDs under the strip that follows your finger. |
+
+### `single-screen` (Single screen)
+
+scope: **global** · any number · default footprint 112.5 x 78 mm · gives: nothing (plain control)
+
+An extra screen of any size, for waveforms, track info or effect settings.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `function` | select | `custom` | `custom` Info display; `main` Main screen; `waveform` Waveform; `mixer` Mixer view; `fx` FX display; `stems` Stems display. What this control does. Deck and channel jobs count for the deck or channel you assign it to. Pick Custom to map it yourself in your DJ software. |
+| `legend` | text | `''` | free text. Leave empty to print the standard label for the chosen job. |
+| `size` | select | `4.3` | `2` 2 inch (BPM and time); `4.3` 4.3 inch; `5` 5 inch; `7` 7 inch; `custom` Custom. Measured corner to corner. |
+| `diagonal` | range | `4.3` | 1.5 to 13 in, step 0.1. Only used when `size` is `custom`. |
+| `touch` | toggle | `false` | true / false |
+| `tilt` | range | `0` | 0 to 30 °, step 1 |
+| `bezel` | range | `4` | 2 to 12 mm, step 0.5 |
+
+### `single-meter` (Single meter)
+
+scope: **global** · any number · default footprint 17 x 67 mm · gives: mix.masterMeter
+
+A row of LEDs that shows a level, wherever you want to see it.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `function` | select | `master` | `master` Master level; `channel` Channel level; `custom` Custom. What this control does. Deck and channel jobs count for the deck or channel you assign it to. Pick Custom to map it yourself in your DJ software. |
+| `legend` | text | `''` | free text. Leave empty to print the standard label for the chosen job. |
+| `segments` | select | `10` | `5` 5; `10` 10; `12` 12; `15` 15; `24` 24 |
+| `orientation` | select | `vertical` | `vertical` Vertical; `horizontal` Horizontal |
+| `stereo` | toggle | `false` | true / false. Separate left and right rows. |
+| `pitch` | range | `5` | 3 to 7 mm, step 0.5. Distance from one LED to the next. |
+
+### `platter` (Record platter)
+
+scope: **deck** (set `deck`) · one per deck · default footprint 344 x 344 mm · gives: tt.platter, deck.jog, deck.scratch, deck.pitchBend, tt.startStop, deck.play, tt.speed
+
+The spinning plate a record sits on, with start and stop, speed buttons and a strobe to check the speed.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `size` | select | `12in` | `12in` 12 inch (332 mm) (Full size: plays albums and 12 inch singles. The DJ standard.); `10in` 10 inch (280 mm) (A little smaller, for compact decks.); `7in` 7 inch (200 mm) (Portable scratch decks. Larger records hang over the edge.); `custom` Custom (Set the exact diameter.). How wide the platter is. A record can be bigger than the platter, but a full size platter is steadier. |
+| `diameter` | range | `332` | 170 to 340 mm, step 1. Only used when `size` is `custom`. |
+| `height` | range | `18` | 8 to 24 mm, step 1. How far the platter stands above the top plate. |
+| `drive` | select | `direct` | `direct` Direct drive (The motor turns the platter itself. Fast start and strong pull: what DJs use.); `belt` Belt drive (A rubber belt turns the platter. Quieter and cheaper, slower to start. For listening.). What turns the platter. |
+| `buttons` | select | `start-33-45` | `start-33-45` Start and stop, 33, 45 (The usual set.); `start-33-45-78` Start and stop, 33, 45, 78 (Adds a button for old 78 records.); `start` Start and stop only (Speed is set somewhere else.); `none` None (Add your own buttons as separate parts.). The buttons at the front left of the platter. |
+| `startShape` | select | `rect` | `rect` Large rectangle (The classic wide start and stop key.); `round` Round (A round key, as on club players.). Only used when `buttons` is `start-33-45` or `start-33-45-78` or `start`. |
+| `strobe` | toggle | `true` | true / false. Rows of dots on the rim and a small lamp. When the dots look still, the speed is exact. |
+| `targetLight` | toggle | `true` | true / false. A small pop-up light that shines on the needle so you can cue in the dark. |
+| `adaptor` | toggle | `true` | true / false. The puck that fits 7 inch singles with a big hole. It rests in a dimple at the back left. |
+| `mat` | select | `slipmat` | `slipmat` Felt slipmat (Lets the record slip while the platter keeps turning: needed for scratching and cueing.); `rubber` Rubber mat (Grips the record. For listening.); `cork` Cork mat (A softer grip with less static.); `none` Bare platter (No mat.) |
+| `matColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. Only used when `mat` is `slipmat` or `rubber` or `cork`. |
+| `record` | toggle | `false` | true / false. Puts a record on the platter in the picture. |
+| `labelColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. Only used when `record` is `true`. |
+| `color` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `tonearm` (Tonearm)
+
+scope: **deck** (set `deck`) · one per deck · default footprint 66 x 324 mm · gives: tt.tonearm
+
+The arm that carries the needle across the record, with its counterweight and fine adjustments.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `shape` | select | `s` | `s` S-shaped (The classic DJ arm. Tracks well and is gentle on records.); `straight` Straight (Short and stiff. Skips less when scratching, wears records a little faster.); `j` J-shaped (One bend near the needle. Common on hi-fi and older decks.). The shape of the arm tube. |
+| `length` | select | `230` | `200` Short (200 mm) (Straight scratch arms and compact decks.); `230` Standard 9 inch (230 mm) (The size on nearly every DJ turntable.); `250` Long (250 mm) (Tracks a touch better. Needs a deeper deck.). From the pivot to the needle. |
+| `counterweight` | toggle | `true` | true / false. The round weight at the back. Turn it to set how hard the needle presses on the record. |
+| `antiSkate` | toggle | `true` | true / false. A small dial that stops the arm pulling toward the middle of the record. |
+| `heightRing` | toggle | `true` | true / false. A large ring around the base that raises or lowers the arm to suit the cartridge. |
+| `cueLever` | toggle | `true` | true / false. A lever that lowers the needle slowly instead of dropping it by hand. |
+| `cartridge` | select | `headshell` | `headshell` Headshell with cartridge (A removable headshell: fit any standard cartridge.); `integrated` One-piece cartridge (Cartridge and headshell in one plug-in body. Quick to swap.); `none` Empty headshell (Bring your own cartridge.). The part that holds the needle. |
+| `color` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `knob-bank` (Knob bank)
+
+scope: **global** · any number · default footprint 102 x 52 mm · gives: ctl.knobs
+
+A block of knobs in rows and columns, for effects, EQ or anything you map them to.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `rows` | range | `2` | 1 to 8, step 1. How many rows, front to back. |
+| `cols` | range | `4` | 1 to 16, step 1. How many side by side. |
+| `size` | select | `standard` | `mini` Mini (9 mm) (Trim pots on very small units.); `small` Small (11 mm) (Tight banks with many knobs.); `standard` Standard (15 mm) (The usual EQ knob.); `large` Large (20 mm) (Filter size: easy to grab.); `xl` Extra large (28 mm) (A big knob for one main job.); `custom` Custom (Set the exact cap size.) |
+| `knobMm` | range | `15` | 6 to 55 mm, step 1. Only used when `size` is `custom`. |
+| `gap` | range | `10` | 3 to 40 mm, step 0.5. The clear space between neighbours. Wider is easier to hit, tighter saves room. |
+| `cap` | select | `soft-touch` | `soft-touch` Soft touch (Rubberised grip.); `chroma` Chrome ring (Soft cap with a metal collar.); `aluminum` Solid aluminium (Cool and heavy.); `fat` Fat (Chunky and easy to grab.); `slim` Slim (Narrow, more finger room.); `pointer` Pointer (Shows its position at a glance.) |
+| `detent` | toggle | `false` | true / false. A click in the middle, as on EQ and pan knobs. |
+| `ledRing` | toggle | `false` | true / false. A ring of light around each knob that shows its value. |
+| `legends` | select | `none` | `none` None; `numbers` Numbered (1, 2, 3 and so on, printed by each control.) |
+| `title` | text | `''` | free text. A short name printed above the bank. |
+| `color` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `encoder-bank` (Encoder bank)
+
+scope: **global** · any number · default footprint 112 x 28 mm · gives: ctl.encoders
+
+A block of endless knobs that turn forever and can be pushed, for browsing, loops and software controls.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `rows` | range | `1` | 1 to 8, step 1. How many rows, front to back. |
+| `cols` | range | `4` | 1 to 16, step 1. How many side by side. |
+| `size` | select | `standard` | `small` Small (12 mm); `standard` Standard (16 mm); `large` Large (22 mm) (Browse knob size.); `xl` Extra large (34 mm) (One big dial.); `custom` Custom (Set the exact cap size.) |
+| `knobMm` | range | `16` | 10 to 60 mm, step 1. Only used when `size` is `custom`. |
+| `gap` | range | `12` | 3 to 40 mm, step 0.5. The clear space between neighbours. Wider is easier to hit, tighter saves room. |
+| `push` | toggle | `true` | true / false. Each knob is also a button. |
+| `stepped` | toggle | `true` | true / false. Clicks as it turns, good for lists. Off is smooth, good for effects. |
+| `cap` | select | `soft-touch` | `soft-touch` Soft touch; `aluminum` Solid aluminium; `knurled` Knurled metal (Fine diamond grip.) |
+| `ledRing` | toggle | `false` | true / false. A ring of light around each knob that shows its value. |
+| `legends` | select | `none` | `none` None; `numbers` Numbered (1, 2, 3 and so on, printed by each control.) |
+| `title` | text | `''` | free text. A short name printed above the bank. |
+
+### `fader-bank` (Fader bank)
+
+scope: **global** · any number · default footprint 210 x 90 mm · gives: ctl.faders
+
+A row of sliding faders, for track volumes, stems or anything you map them to.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `count` | range | `8` | 1 to 16, step 1. How many faders side by side. |
+| `travel` | select | `60` | `30` 30 mm (Very short: pocket units.); `45` 45 mm (Short and quick.); `60` 60 mm (The usual length.); `100` 100 mm (Long throw for fine moves.); `custom` Custom. How far each fader slides. |
+| `travelMm` | range | `60` | 20 to 125 mm, step 1. Only used when `travel` is `custom`. |
+| `spacing` | range | `26` | 18 to 60 mm, step 1. Centre to centre. 26 mm leaves a finger of room each side. |
+| `orientation` | select | `vertical` | `vertical` Up and down; `horizontal` Side to side (Faders stacked front to back.) |
+| `cap` | select | `line` | `line` Standard; `fat` Fat (Wide and easy to grab.); `slim` Slim (Narrow, for fingertip moves.) |
+| `tech` | select | `carbon` | `carbon` Carbon track (Budget fader.); `conductive-plastic` Conductive plastic (Smooth and long lasting.); `magnetic` Magnetic (contactless) (Nothing touches, so nothing wears out.) |
+| `scale` | toggle | `false` | true / false. Tick marks beside each fader. |
+| `buttons` | select | `none` | `none` None; `below` One below (A lit button under each fader, for mute, solo or select.); `above` One above |
+| `legends` | select | `none` | `none` None; `numbers` Numbered (1, 2, 3 and so on, printed by each control.) |
+| `title` | text | `''` | free text. A short name printed above the bank. |
+| `capColor` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `button-grid` (Button grid)
+
+scope: **global** · any number · default footprint 133 x 133 mm · gives: ctl.buttons
+
+A grid of buttons or pads in rows and columns: a clip launcher, a step sequencer or a row of function keys.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `rows` | range | `4` | 1 to 8, step 1. How many rows, front to back. |
+| `cols` | range | `4` | 1 to 16, step 1. How many side by side. |
+| `style` | select | `pad` | `pad` Soft pad (A rubber pad you tap or drum on.); `rubber` Rubber button (Soft and quiet.); `hard` Hard click button (A firm click, as on club gear.); `tact` Mini button (Small low keys for many functions in little room.); `arcade` Arcade button (Big round buttons built to be hit hard.) |
+| `size` | select | `pad` | `mini` Mini (8 mm); `small` Small (11 mm); `medium` Medium (15 mm) (Function key size.); `large` Large (22 mm) (Small pads and clip buttons.); `pad` Pad (28 mm) (The usual drum pad.); `big-pad` Big pad (34 mm) (Finger drumming size.); `custom` Custom (Set the exact size.) |
+| `sizeMm` | range | `28` | 6 to 40 mm, step 1. Only used when `size` is `custom`. |
+| `shape` | select | `square` | `square` Square; `wide` Wide (One and a half times as wide as tall, like clip buttons.); `round` Round; `pill` Pill (Wide with round ends.). Only used when `style` is `rubber` or `hard` or `tact` or `arcade`. |
+| `gap` | range | `3` | 1.5 to 20 mm, step 0.5. The clear space between neighbours. Wider is easier to hit, tighter saves room. |
+| `led` | select | `rgb` | `rgb` Full colour; `single` Single colour; `none` No lights |
+| `velocity` | toggle | `false` | true / false. Plays louder the harder you hit. Pads only. Only used when `style` is `pad`. |
+| `legends` | select | `none` | `none` None; `numbers` Numbered (1, 2, 3 and so on, printed by each control.) |
+| `title` | text | `''` | free text. A short name printed above the bank. |
+| `color` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |
+
+### `xy-pad` (XY touch pad)
+
+scope: **global** · any number · default footprint 102 x 82 mm · gives: ctl.xy, fx.unit
+
+A touch pad for effects: slide a finger left and right for one thing, up and down for another.
+
+| param | type | default | allowed values and what they stand for |
+|---|---|---|---|
+| `size` | select | `medium` | `small` Small (60 × 60 mm) (A thumb pad.); `medium` Medium (90 × 70 mm) (Room for two fingers.); `large` Large (110 × 90 mm) (The size on dedicated effects units.); `wide` Wide (130 × 70 mm); `custom` Custom (Set the exact size.) |
+| `widthMm` | range | `90` | 40 to 200 mm, step 1. Only used when `size` is `custom`. |
+| `depthMm` | range | `70` | 40 to 200 mm, step 1. Only used when `size` is `custom`. |
+| `surface` | select | `grid` | `none` Plain (A matte touch surface with no lights.); `grid` LED grid (Dots of light under the surface follow your finger.); `screen` Touch screen (The pad is a colour screen that shows the effect.) |
+| `crosshair` | toggle | `false` | true / false. Thin lines that mark the middle. |
+| `hold` | toggle | `false` | true / false. Keeps the effect where your finger was when you let go. |
+| `color` | color | `''` | css hex, or empty to follow the build colours. Leave empty to follow the build colours. |

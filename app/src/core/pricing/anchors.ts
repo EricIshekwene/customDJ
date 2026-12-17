@@ -9,7 +9,7 @@
  * 2026-12-17. Details and extra reference points: knowledge/07-pricing-and-costs.md §4.
  */
 export type AnchorClass =
-  | 'ctl-2' | 'ctl-4' | 'ctl-motor' | 'aio-2' | 'aio-4' | 'player' | 'mixer-2' | 'mixer-4';
+  | 'ctl-2' | 'ctl-4' | 'ctl-motor' | 'aio-2' | 'aio-4' | 'player' | 'mixer-2' | 'mixer-4' | 'turntable' | 'addon';
 
 /** How the UI names each class ("Street prices of typical ..."). Plain words, no brand names. */
 export const ANCHOR_CLASS_LABEL: Record<AnchorClass, string> = {
@@ -21,11 +21,14 @@ export const ANCHOR_CLASS_LABEL: Record<AnchorClass, string> = {
   player: 'standalone media players',
   'mixer-2': 'two-channel mixers',
   'mixer-4': 'four-channel mixers',
+  // no street prices have been checked for these two classes yet, so builds of this kind show no comparison list
+  turntable: 'DJ turntables',
+  addon: 'add-on controllers',
 };
 
 export interface MarketAnchor {
   id: string;
-  base: 'controller' | 'player' | 'mixer';
+  base: 'controller' | 'player' | 'mixer' | 'turntable' | 'addon';
   /** the class of retail gear this is, so a build is only compared with its own kind */
   cls: AnchorClass;
   label: string;

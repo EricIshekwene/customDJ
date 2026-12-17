@@ -22,8 +22,8 @@ const smallPads: Rule = rule('ergo.small-pads', ALL_BASES, (r) => {
     const sizes = m.primitives.flatMap((p) => (p.prim.kind === 'pad' && p.prim.size < MIN_PAD ? [p.prim.size] : []));
     if (sizes.length === 0) continue;
     out.push(issue('ergo.small-pads', {
-      subject: m.placed.id, severity: 'warning', category: 'ergonomics', moduleIds: [m.placed.id], deck: m.def.scope === 'deck' ? m.placed.deck ?? 1 : undefined,
-      title: `${Math.min(...sizes)} mm pads are too small to play`,
+      subject: m.placed.id, severity: 'info', category: 'ergonomics', moduleIds: [m.placed.id], deck: m.def.scope === 'deck' ? m.placed.deck ?? 1 : undefined,
+      title: `${Math.min(...sizes)} mm pads are small for finger drumming`,
       detail: `${where(m)} has pads under ${MIN_PAD} mm. That is smaller than a fingertip, so fast finger drumming and cue juggling will miss. Go for ${MIN_PAD} mm or more.`,
     }));
   }
@@ -35,7 +35,7 @@ const smallScratchJog: Rule = rule('ergo.small-scratch-jog', ALL_BASES, (r) => r
   if (p.prim.kind !== 'jog' || p.prim.motorized || p.prim.diameter >= MIN_SCRATCH_JOG || p.prim.top !== 'vinyl') return [];
   const m = moduleById(r, p.moduleId);
   return [issue('ergo.small-scratch-jog', {
-    subject: p.key, severity: 'warning', category: 'ergonomics', moduleIds: [p.moduleId], deck: m?.placed.deck,
+    subject: p.key, severity: 'info', category: 'ergonomics', moduleIds: [p.moduleId], deck: m?.placed.deck,
     title: `A ${Math.round(p.prim.diameter)} mm jog is too small to scratch on`,
     detail: `A vinyl-style platter is made for scratching, but under ${MIN_SCRATCH_JOG} mm there is no room for your hand. Pick a larger jog or a simpler top.`,
   })];
@@ -57,10 +57,10 @@ function sevenInchFix(m: ResolvedModule | undefined): LabelledFix | undefined {
 }
 
 const smallMotorPlatter: Rule = rule('ergo.small-motor-platter', ALL_BASES, (r) => r.primitives.flatMap((p) => {
-  if (p.prim.kind !== 'jog' || !p.prim.motorized || p.prim.diameter >= MIN_MOTOR_PLATTER) return [];
+  if (p.prim.kind !== 'jog' || !p.prim.motorized || p.prim.record || p.prim.diameter >= MIN_MOTOR_PLATTER) return [];
   const m = moduleById(r, p.moduleId);
   return [issue('ergo.small-motor-platter', {
-    subject: p.key, severity: 'warning', category: 'ergonomics', moduleIds: [p.moduleId], deck: m?.placed.deck,
+    subject: p.key, severity: 'info', category: 'ergonomics', moduleIds: [p.moduleId], deck: m?.placed.deck,
     title: `A ${Math.round(p.prim.diameter)} mm motorized platter is too small`,
     detail: `Spinning platters feel like a turntable from about ${MIN_MOTOR_PLATTER} mm (7 inches) up. Smaller ones have little torque, feel twitchy under the hand and leave no room to scratch.`,
     fix: sevenInchFix(m),
@@ -112,7 +112,7 @@ const carbonCrossfader: Rule = rule('ergo.carbon-crossfader', ALL_BASES, (r) => 
   return r.primitives.flatMap((p) => {
     if (p.prim.kind !== 'fader' || p.prim.role !== 'xfader' || p.prim.tech !== 'carbon') return [];
     return [issue('ergo.carbon-crossfader', {
-      subject: p.moduleId, severity: 'warning', category: 'ergonomics', moduleIds: [p.moduleId],
+      subject: p.moduleId, severity: 'info', category: 'ergonomics', moduleIds: [p.moduleId],
       title: 'This crossfader will wear out from scratching',
       detail: 'Your jogs are set up for scratching, but a standard carbon crossfader gets crackly after heavy cutting. A magnetic (contactless) one lasts for years.',
       fix: magneticFix(moduleById(r, p.moduleId)),

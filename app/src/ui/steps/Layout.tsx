@@ -10,6 +10,8 @@ import Inspector from '../Inspector';
 import { beginPartDrag } from '../dragPart';
 import { applyFixWithToast, autoArrangeWithToast, estimateMove, fitBodyWithToast, plainName, removeWithToast, showUndoToast } from '../Toast';
 import { useUi } from '../uiState';
+import { PlayLock } from '../PlayLock';
+import { useTapWord } from '../pointerWords';
 
 /** The essentials for this base. `done` and `total` come from the build check, the same numbers the pill shows. */
 function Checklist({ items, issues, done, total }: { items: RichChecklistItem[]; issues: RichIssue[]; done: number; total: number }) {
@@ -188,8 +190,10 @@ export default function LayoutStep() {
   const groups = groupModules(resolved.modules);
   const partCount = resolved.modules.length;
   const a = useBuilder.getState();
+  const tap = useTapWord();
+  const setStep = useBuilder((s) => s.setStep);
   return (
-    <>
+    <PlayLock>
       <StepTitle lead="Layout." tail="Put every control where your hands want it." sub="Add parts from any kind of gear, then drag them on the model." />
 
       <Checklist items={verdict.checklist} issues={verdict.issues} done={verdict.done} total={verdict.total} />
@@ -206,13 +210,21 @@ export default function LayoutStep() {
           </span>
           <IconChevronRight size={16} className="add-row-chev" />
         </button>
-        <p className="tip drag-tip">Drag a part onto the model, or tap to add it.</p>
+        <p className="tip drag-tip">Drag a part onto the model, or {tap} to add it.</p>
         <div className="pill-row">
           <button type="button" className="btn btn-small btn-fill" onClick={autoArrangeWithToast}><IconSparkle size={15} />Auto-arrange</button>
           <button type="button" className="btn btn-small btn-fill" onClick={fitBodyWithToast}><IconFit size={15} />Fit body to layout</button>
         </div>
-        {groups.length > 0 && !selectedId && <p className="tip">Tip: click a part on the model to edit it, or drag it to move it.</p>}
-        {groups.length === 0 && <p className="quiet-note">Nothing on the surface yet. Add your first component to get started.</p>}
+        {groups.length > 0 && !selectedId && <p className="tip">Tip: {tap} a part on the model to edit it, or drag it to move it.</p>}
+        {groups.length === 0 && (
+          <div className="empty-start">
+            <p className="quiet-note">Nothing on the surface yet. Add your first part, or start from a ready-made layout.</p>
+            <div className="pill-row">
+              <button type="button" className="btn btn-small btn-primary" onClick={openCatalog}><IconPlus size={15} />Add your first part</button>
+              <button type="button" className="btn btn-small btn-fill" onClick={() => setStep('base')}>Start from a template</button>
+            </div>
+          </div>
+        )}
         {groups.map((g) => (
           <div key={g.key} className="module-group">
             <h4 className="group-title eyebrow">{g.label}</h4>
@@ -224,6 +236,6 @@ export default function LayoutStep() {
           </div>
         ))}
       </Section>
-    </>
+    </PlayLock>
   );
 }

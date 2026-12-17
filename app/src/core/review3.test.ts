@@ -8,7 +8,8 @@ import { allModuleDefs } from './registry';
 import { rectsOverlap, resolveBuild } from './resolve';
 import { engravingRect, validate } from './rules';
 import { sanitizeBuild, sanitizeBuildReport } from './sanitize';
-import { NO_ROOM_MESSAGE, addModuleToBuild, applyFixSafely, dropSpot, duplicateInBuild, engravingFootprint, newEngraving, planAdd, useBuilder, withChassis } from './store';
+import { dropLanding } from './place';
+import { NO_ROOM_MESSAGE, addModuleToBuild, applyFixSafely, duplicateInBuild, engravingFootprint, newEngraving, planAdd, useBuilder, withChassis } from './store';
 import { TEMPLATES, buildFromTemplate } from './templates';
 import type { Build, Verdict } from './types';
 
@@ -183,7 +184,8 @@ describe('R3-4: the drag preview and the part that lands are the same thing', ()
     expect(checked).toBeGreaterThan(300);
   }, 20000);
 
-  it('a drop (explicit x and y) never grows the body, never overlaps and never hangs off: it lands where dropSpot says or is refused', () => {
+  it('a drop (explicit x and y) never overlaps and never hangs off: it lands where dropLanding says, growing the body only when nothing fits (round 5, N10)', () => {
+    let grown = 0;
     for (const t of TEMPLATES) {
       const b = buildFromTemplate(t.base, t.id);
       const r = resolveBuild(b);
@@ -192,32 +194,43 @@ describe('R3-4: the drag preview and the part that lands are the same thing', ()
         for (let k = 0; k < 6; k++) {
           const x = Math.round(rand() * (b.chassis.width + 200) - 100) + 0.7; const y = Math.round(rand() * (b.chassis.depth + 200) - 100) + 0.3;
           const plan = planAdd(b, def.type, {})!;
-          const spot = dropSpot(r, plan.w, plan.h, x, y);
+          const spot = dropLanding(b, r, plan.w, plan.h, x, y);
           const res = addModuleToBuild(b, def.type, { x, y });
           expect([t.id, def.type, k, res === null]).toEqual([t.id, def.type, k, spot === null]);
           if (!res || !spot) continue;
-          expect([res.build.chassis.width, res.build.chassis.depth]).toEqual([b.chassis.width, b.chassis.depth]);
-          const landed = resolveBuild(res.build).modules.find((m) => m.placed.id === res.id)!;
+          expect(overLimits(res.build.chassis)).toBe(false);
+          // the body only grows when the plan says so, and then by exactly that much
+          expect([res.build.chassis.width, res.build.chassis.depth]).toEqual(spot.grow ? [spot.grow.width, spot.grow.depth] : [b.chassis.width, b.chassis.depth]);
+          if (spot.grow) grown += 1;
+          const rr = resolveBuild(res.build);
+          const landed = rr.modules.find((m) => m.placed.id === res.id)!;
           expect([landed.bounds.x, landed.bounds.y, landed.bounds.w, landed.bounds.h]).toEqual([spot.x, spot.y, plan.w, plan.h]);
           expect(offBody(res.build)).toBe(0);
-          expect(r.modules.some((m) => rectsOverlap(landed.bounds, m.bounds))).toBe(false);
+          expect(rr.modules.some((m) => m !== landed && rectsOverlap(landed.bounds, m.bounds))).toBe(false);
+          // the parts that were there keep their layout (they only shift together when the body grows left or back)
+          for (const m of b.modules) {
+            const n = res.build.modules.find((o) => o.id === m.id)!;
+            expect([n.x - m.x, n.y - m.y]).toEqual([spot.shift.x, spot.shift.y]);
+          }
         }
       }
     }
-  }, 20000);
+    expect(grown).toBeGreaterThan(0);
+  }, 30000);
 
-  it('a drop on a taken spot far from any free space is refused through the store, with a reason', () => {
+  it('a drop on a taken spot lands on the nearest spot where it fits, or grows the body and says by how much', () => {
     const b = buildFromTemplate('controller', 'ctl-performance');
     st().loadBuild(b);
     const big = resolveBuild(st().build).modules.slice().sort((a, c) => c.bounds.w * c.bounds.h - a.bounds.w * a.bounds.h)[0];
     const before = st().build;
     const id = st().addModule('master', { x: big.bounds.x, y: big.bounds.y });
-    if (id === null) {
-      expect(st().build).toBe(before);
-      expect(st().lastLayout).toMatchObject({ refused: true, message: 'No room here. Drop on a free area.' });
-    } else {
-      expect([st().build.chassis.width, st().build.chassis.depth]).toEqual([before.chassis.width, before.chassis.depth]);
-    }
+    expect(id).not.toBeNull();
+    const after = st().build;
+    expect(offBody(after)).toBe(0);
+    const grew = after.chassis.width > before.chassis.width || after.chassis.depth > before.chassis.depth;
+    if (grew) expect(st().lastLayout!.message).toMatch(/^Body grew \d+ mm (wider|deeper)/);
+    st().undo();
+    expect(st().build).toBe(before);
   });
 });
 
@@ -231,7 +244,7 @@ describe('R3-11: one engraving footprint, and a new engraving lands in readable 
   });
 
   it('a 12-letter name added on each of the nine templates gives no "hidden under" or "off the faceplate" warning', () => {
-    expect(TEMPLATES).toHaveLength(9);
+    expect(TEMPLATES.length).toBeGreaterThanOrEqual(9);
     for (const t of TEMPLATES) {
       const b = buildFromTemplate(t.base, t.id);
       const base = validate(resolveBuild(b));

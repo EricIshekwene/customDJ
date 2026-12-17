@@ -17,10 +17,12 @@ export const crossfader: ModuleDef = {
   suggestedFor: ['mixer', 'controller'],
   params: [
     select('travel', 'Length', 'Size', '45', [
+      opt('30', '30 mm', 'Short: compact and pocket units'),
       opt('45', '45 mm', 'The standard for cutting and blending'),
+      opt('60', '60 mm', 'Long, for slow blends'),
       opt('custom', 'Custom'),
     ], { help: 'How far the crossfader travels from side to side.' }),
-    range('travelMm', 'Exact travel', 'Size', 45, 30, 60, 1, 'mm', { visibleIf: { key: 'travel', in: ['custom'] } }),
+    range('travelMm', 'Exact travel', 'Size', 45, 20, 75, 1, 'mm', { visibleIf: { key: 'travel', in: ['custom'] } }),
     faderTechParam('tech', 'Fader type', 'conductive-plastic'),
     select('cap', 'Cap', 'Feel', 'cross', [
       opt('cross', 'Crossfader cap', 'Low and wide, made for fast cuts'),
@@ -34,7 +36,7 @@ export const crossfader: ModuleDef = {
     color('capColor', 'Cap colour'),
   ],
   layout(p, ctx) {
-    const travel = presetOr(p, 'travel', 'travelMm', 45, 30, 60);
+    const travel = presetOr(p, 'travel', 'travelMm', 45, 20, 75);
     const extras: Item[] = [];
     if (bool(p, 'curve', true)) {
       extras.push(item({ id: 'curve', kind: 'knob', diameter: 11, height: 11, cap: 'slim', detent: false, value: 0.85, role: 'xfader-curve', legend: 'CURVE' }));

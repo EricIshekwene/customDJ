@@ -102,7 +102,7 @@ const singlePad: ModuleDef = {
   params: [
     ...fnParams(PAD_FNS),
     select('size', 'Size', 'Size', '26', [opt('22', 'Compact (22 mm)'), opt('26', 'Standard (26 mm)'), opt('30', 'Large (30 mm)', 'Drum-machine size'), opt('custom', 'Custom')]),
-    range('sizeMm', 'Exact size', 'Size', 26, 16, 44, 0.5, 'mm', { visibleIf: { key: 'size', in: ['custom'] } }),
+    range('sizeMm', 'Exact size', 'Size', 26, 10, 44, 0.5, 'mm', { visibleIf: { key: 'size', in: ['custom'] } }),
     select('material', 'Material', 'Feel', 'rubber', [
       opt('rubber', 'Rubber', 'Dark pad with a lit edge'), opt('translucent', 'Translucent', 'The whole pad glows'), opt('hard', 'Hard click', 'Clicky cap for precise cue juggling'),
     ]),
@@ -113,7 +113,7 @@ const singlePad: ModuleDef = {
   layout(p, ctx) {
     const f = fnOf(p, PAD_FNS);
     return single({
-      id: 'pad', kind: 'pad', size: presetOr(p, 'size', 'sizeMm', 26, 16, 44), led: pick(p, 'led', ['none', 'single', 'rgb'] as const, 'rgb'),
+      id: 'pad', kind: 'pad', size: presetOr(p, 'size', 'sizeMm', 26, 10, 44), led: pick(p, 'led', ['none', 'single', 'rgb'] as const, 'rgb'),
       color: colorOr(p, 'ledColor'), velocity: bool(p, 'velocity'), material: pick(p, 'material', ['rubber', 'translucent', 'hard'] as const, 'rubber'),
       role: f.role, legend: legendOf(p, f),
     }, f, ctx);
@@ -147,7 +147,7 @@ const singleKnob: ModuleDef = {
       opt('11', 'Small (11 mm)'), opt('15', 'Standard (15 mm)', 'EQ knob size'), opt('22', 'Large (22 mm)', 'Filter knob size'),
       opt('30', 'Extra large (30 mm)', 'Rotary mixer volume size'), opt('custom', 'Custom'),
     ]),
-    range('diameter', 'Exact diameter', 'Size', 15, 9, 40, 0.5, 'mm', { visibleIf: { key: 'size', in: ['custom'] } }),
+    range('diameter', 'Exact diameter', 'Size', 15, 6, 55, 0.5, 'mm', { visibleIf: { key: 'size', in: ['custom'] } }),
     knobCapParam(),
     toggle('detent', 'Centre click', 'Feel', false, { help: 'A notch you can feel at 12 o\'clock. EQ, filter and mix knobs always have one.' }),
     toggle('ledRing', 'Light ring', 'Extras', false),
@@ -155,7 +155,7 @@ const singleKnob: ModuleDef = {
   ],
   layout(p, ctx) {
     const f = fnOf(p, KNOB_FNS) as Fn & { centre?: boolean };
-    const d = presetOr(p, 'size', 'diameter', 15, 9, 40);
+    const d = presetOr(p, 'size', 'diameter', 15, 6, 55);
     return single({
       id: 'knob', kind: 'knob', diameter: d, height: Math.round(clamp(8 + d * 0.4, 11, 22)), cap: pick(p, 'knobCap', KNOB_CAPS, 'soft-touch'),
       detent: bool(p, 'detent') || Boolean(f.centre), value: f.centre ? 0.5 : 0.65, color: colorOr(p, 'knobColor'), ledRing: bool(p, 'ledRing'),
@@ -180,7 +180,7 @@ const singleEncoder: ModuleDef = {
   params: [
     ...fnParams(ENCODER_FNS),
     select('size', 'Size', 'Size', '20', [opt('14', 'Small (14 mm)'), opt('20', 'Standard (20 mm)'), opt('28', 'Large (28 mm)'), opt('custom', 'Custom')]),
-    range('diameter', 'Exact diameter', 'Size', 20, 10, 36, 0.5, 'mm', { visibleIf: { key: 'size', in: ['custom'] } }),
+    range('diameter', 'Exact diameter', 'Size', 20, 10, 60, 0.5, 'mm', { visibleIf: { key: 'size', in: ['custom'] } }),
     toggle('push', 'Push to click', 'Feel', true, { help: 'Press the knob down like a button.' }),
     toggle('stepped', 'Clicky steps', 'Feel', true, { help: 'You feel each step. Turn it off for a smooth, free spin.' }),
     select('cap', 'Cap', 'Look', 'soft-touch', [opt('soft-touch', 'Soft touch'), opt('aluminum', 'Aluminium'), opt('knurled', 'Knurled metal', 'Grippy diamond pattern')]),
@@ -188,7 +188,7 @@ const singleEncoder: ModuleDef = {
   ],
   layout(p, ctx) {
     const f = fnOf(p, ENCODER_FNS);
-    const d = presetOr(p, 'size', 'diameter', 20, 10, 36);
+    const d = presetOr(p, 'size', 'diameter', 20, 10, 60);
     return single({
       id: 'encoder', kind: 'encoder', diameter: d, height: Math.round(clamp(8 + d * 0.4, 12, 20)), push: bool(p, 'push', true), stepped: bool(p, 'stepped', true),
       ledRing: bool(p, 'ledRing'), cap: pick(p, 'cap', ['soft-touch', 'aluminum', 'knurled'] as const, 'soft-touch'), role: f.role, legend: legendOf(p, f),
@@ -215,7 +215,7 @@ const singleFader: ModuleDef = {
       opt('30', '30 mm', 'Mini'), opt('45', '45 mm', 'Crossfader length'), opt('60', '60 mm', 'Line fader length'),
       opt('100', '100 mm', 'Long tempo fader for fine beatmatching'), opt('custom', 'Custom'),
     ], { help: 'How far the cap travels.' }),
-    range('travelMm', 'Exact travel', 'Size', 60, 20, 120, 1, 'mm', { visibleIf: { key: 'travel', in: ['custom'] } }),
+    range('travelMm', 'Exact travel', 'Size', 60, 20, 125, 1, 'mm', { visibleIf: { key: 'travel', in: ['custom'] } }),
     select('orientation', 'Direction', 'Layout', 'vertical', [opt('vertical', 'Up and down'), opt('horizontal', 'Side to side')]),
     select('cap', 'Cap', 'Look', 'line', [
       opt('line', 'Line fader'), opt('tempo', 'Tempo', 'Low cap with a centre line'), opt('cross', 'Crossfader', 'Low and wide for fast cuts'),
@@ -229,7 +229,7 @@ const singleFader: ModuleDef = {
   layout(p, ctx) {
     const f = fnOf(p, FADER_FNS) as Fn & { centre?: boolean };
     return single({
-      id: 'fader', kind: 'fader', travel: presetOr(p, 'travel', 'travelMm', 60, 20, 120),
+      id: 'fader', kind: 'fader', travel: presetOr(p, 'travel', 'travelMm', 60, 20, 125),
       orientation: pick(p, 'orientation', ['vertical', 'horizontal'] as const, 'vertical'),
       cap: pick(p, 'cap', ['line', 'tempo', 'cross', 'fat', 'slim'] as const, 'line') as FaderPrim['cap'],
       tech: pick(p, 'tech', FADER_TECHS, 'conductive-plastic'), centerDetent: bool(p, 'centerDetent'), value: f.centre ? 0.5 : 0.75,

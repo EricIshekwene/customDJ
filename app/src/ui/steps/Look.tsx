@@ -9,6 +9,7 @@ import { Slider } from '../controls/Slider';
 import { Tiles } from '../controls/Tiles';
 import type { TileOption } from '../controls/Tiles';
 import { autoArrangeWithToast, deltaText, estimateOf, fitBodyWithToast } from '../Toast';
+import { PlayLock } from '../PlayLock';
 
 const MATERIALS: Array<{ value: ChassisMaterial; label: string; hint: string }> = [
   { value: 'abs', label: 'ABS', hint: 'Light, tough moulded plastic' },
@@ -83,7 +84,7 @@ export default function LookStep() {
   const hintOf = (m: ChassisMaterial) => MATERIALS.find((x) => x.value === m)?.hint;
 
   return (
-    <>
+    <PlayLock>
       <StepTitle lead="Look." tail="Make it yours." sub="Materials, colours and finishes update on the model as you choose." />
 
       <Section title="Body">
@@ -103,7 +104,11 @@ export default function LookStep() {
         <Field label="Finish">
           <div className="finish-cards"><Tiles label="Faceplate finish" options={faceFinishes} value={chassis.faceFinish} onChange={(v) => a.setChassis({ faceFinish: v })} columns={3} /></div>
         </Field>
-        <Field label="Colour"><Swatches label="Faceplate colour" value={chassis.faceColor} onChange={(v, t) => a.setChassis({ faceColor: v }, t)} /></Field>
+        <Field label="Colour" help={skin.pattern !== 'none' ? 'Covered by the skin pattern. To see this colour, change Colour A under Skin or set the pattern to None.' : undefined}>
+          <div className={skin.pattern !== 'none' ? 'covered-control' : undefined}>
+            <Swatches label="Faceplate colour" value={chassis.faceColor} onChange={(v, t) => a.setChassis({ faceColor: v }, t)} />
+          </div>
+        </Field>
       </Section>
 
       <Section title="Skin" hint="A printed pattern over the faceplate.">
@@ -157,6 +162,6 @@ export default function LookStep() {
           <button type="button" className="btn btn-small btn-fill" onClick={autoArrangeWithToast}>Auto-arrange</button>
         </div>
       </Section>
-    </>
+    </PlayLock>
   );
 }

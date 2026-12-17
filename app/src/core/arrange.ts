@@ -256,6 +256,56 @@ function placeZone(z: Laid, slots: number[], mirror: boolean, spread = 0): Packe
 
 const row = (wrap: boolean, valign: RowSpec['valign'] = 'center'): RowSpec => ({ items: [], wrap, valign });
 
+/** where an add-on part goes, back to front: screens, endless knobs, knobs, effects, grids, then faders at the front */
+const ADDON_RANK: Record<string, number> = {
+  'main-display': 0, 'single-screen': 0, 'deck-display': 0, browse: 1, 'encoder-bank': 1, 'single-encoder': 1,
+  'knob-bank': 2, 'single-knob': 2, 'fx-unit': 3, 'xy-pad': 3, 'button-grid': 4, pads: 4, hotcues: 4, 'single-pad': 4, 'single-button': 4,
+  'fader-bank': 5, 'channel-strip': 5, 'single-fader': 5, crossfader: 6,
+};
+/** widest an add-on row gets before it wraps */
+const ADDON_ROW_MAX = 620;
+
+/**
+ * Layouts for the two simple bases.
+ *  - turntable: platter on the left (its buttons are at its front left), tonearm to its right, pitch fader on the far
+ *    right, all on one front line; screens behind, anything else in a row in front, from the left;
+ *  - add-on: plain rows and columns, back to front by kind (see ADDON_RANK), each row centred.
+ */
+function arrangeSimple(build: Build): Build | null {
+  if (build.modules.length === 0) return build;
+  const items = build.modules.map((m) => measure(build, m));
+  const rows: Array<{ items: Item[]; valign: 'top' | 'bottom' | 'center'; left: boolean }> = [];
+  if (build.base === 'turntable') {
+    const by = (t: string): Item[] => items.filter((i) => i.m.type === t);
+    const pitch = by('tempo').filter((i) => i.w <= i.h);
+    const main = [...by('platter'), ...by('jog'), ...by('tonearm'), ...pitch];
+    const back = items.filter((i) => i.m.type.includes('display') || i.m.type === 'single-screen');
+    const used = new Set([...main, ...back]);
+    rows.push({ items: back, valign: 'bottom', left: false }, { items: main, valign: 'bottom', left: true }, { items: items.filter((i) => !used.has(i)), valign: 'center', left: true });
+  } else {
+    const rank = (i: Item): number => ADDON_RANK[i.m.type] ?? 3;
+    const widest = Math.max(...items.map((i) => i.w));
+    for (const k of [...new Set(items.map(rank))].sort((a, b) => a - b)) {
+      for (const line of breakLines(items.filter((i) => rank(i) === k), Math.max(ADDON_ROW_MAX, widest))) rows.push({ items: line, valign: 'center', left: false });
+    }
+  }
+  const live = rows.filter((r) => r.items.length > 0);
+  const W = Math.max(...live.map((r) => rowWidth(r.items)));
+  const pos = new Map<string, { x: number; y: number }>();
+  let y = 0;
+  for (const r of live) {
+    const h = Math.max(...r.items.map((i) => i.h));
+    let x = r.left ? 0 : (W - rowWidth(r.items)) / 2;
+    for (const it of r.items) {
+      pos.set(it.m.id, { x: snap(x), y: snap(y + (r.valign === 'top' ? 0 : r.valign === 'bottom' ? h - it.h : (h - it.h) / 2)) });
+      x += it.w + MODULE_GAP;
+    }
+    y += h + MODULE_GAP;
+  }
+  const fitted = fitChassisRaw({ ...build, modules: build.modules.map((m) => ({ ...m, ...(pos.get(m.id) ?? {}) })) }, true);
+  return overLimits(fitted.chassis) ? null : fitted;
+}
+
 /**
  * Conventional auto-layout, the way real gear is laid out:
  *  - decks on the outside (odd decks left, even decks right), mixer in the middle; right-hand decks are the mirror
@@ -273,6 +323,7 @@ export function autoArrange(build: Build): Build {
 
 /** autoArrange, or null when no arrangement (wrapped rows and compact decks included) fits inside SIZE_LIMITS */
 export function tryArrange(build: Build): Build | null {
+  if (build.base === 'turntable' || build.base === 'addon') return arrangeSimple(build);
   const deckItems = new Map<number, Item[]>();
   let center: Item[] = [];
   for (const m of build.modules) {
@@ -304,11 +355,12 @@ export function tryArrange(build: Build): Build | null {
     rows[1].items.push(...by('hotcues'), ...by('search'), ...by('loop'), ...by('deck-select'), ...by('tempo').filter((i) => i.w > i.h));
     // a tall (stacked) play/cue column sits to the left of the jog when there are no pads to sit beside
     if (tallTransport && !hasPads) rows[2].items.push(...by('transport'));
-    rows[2].items.push(...by('jog'), ...by('tempo').filter((i) => i.w <= i.h));
+    // a record platter sits where the jog does, with its tonearm beside it (a deck with a real turntable on it)
+    rows[2].items.push(...by('jog'), ...by('platter'), ...by('tonearm'), ...by('tempo').filter((i) => i.w <= i.h));
     rows[3].items.push(...by('stems'));
     if (!(tallTransport && !hasPads)) rows[4].items.push(...by('transport'));
     rows[4].items.push(...by('pads'));
-    const known = new Set(['deck-display', 'hotcues', 'search', 'loop', 'deck-select', 'tempo', 'jog', 'stems', 'transport', 'pads']);
+    const known = new Set(['deck-display', 'hotcues', 'search', 'loop', 'deck-select', 'tempo', 'jog', 'platter', 'tonearm', 'stems', 'transport', 'pads']);
     rows[5].items.push(...items.filter((i) => !known.has(i.m.type)), ...extra.filter((i) => i.m.type.startsWith('single-')));
     return layZone(rows, DECK_ZONE_MAX);
   };

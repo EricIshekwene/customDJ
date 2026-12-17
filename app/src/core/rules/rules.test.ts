@@ -82,7 +82,7 @@ describe('rule registry', () => {
     const ids = RULES.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const r of RULES) expect(r.bases.length).toBeGreaterThan(0);
-    expect(RULES).toHaveLength(53); // keep in step with the count in knowledge/05-validity-rules.md
+    expect(RULES).toHaveLength(60); // keep in step with the count in knowledge/05-validity-rules.md
   });
 });
 
@@ -121,7 +121,8 @@ describe('controller completeness', () => {
     expect(byRule(v, 'deck.cue')).toHaveLength(0);
     // a deck that can play but has no cue still gets the cue warning; one that has cue but no play, the play error
     const noCue = check(make('controller', completeController().map((m) => (m.type === 'transport' && m.deck === 2 ? { ...m, params: { cue: false } } : m))));
-    expect(one(noCue, 'deck.cue')).toMatchObject({ severity: 'warning', title: 'Deck 2 has no cue button' });
+    // (the play and cue part is already there, so there is no one-tap fix: a note with no fix is a suggestion, finding B10)
+    expect(one(noCue, 'deck.cue')).toMatchObject({ severity: 'info', title: 'Deck 2 has no cue button' });
     expect(byRule(noCue, 'deck.play')).toHaveLength(0);
     const noPlay = check(make('controller', completeController().map((m) => (m.type === 'transport' && m.deck === 2 ? { ...m, params: { play: false } } : m))));
     expect(one(noPlay, 'deck.play').title).toBe('Deck 2 has no play button');
@@ -137,27 +138,29 @@ describe('controller completeness', () => {
     expect(i.fix).toBeUndefined();
   });
 
-  it('modules but no deck: error', () => {
+  it('modules but no deck: a warning with a fix (mixer-style controllers are real gear)', () => {
     const v = check(make('controller', [mod('crossfader'), mod('master')]));
-    expect(one(v, 'controller.needs-deck').severity).toBe('error');
+    expect(one(v, 'controller.needs-deck')).toMatchObject({ severity: 'warning', fix: { kind: 'addModule', type: 'transport', deck: 1 } });
+    expect(v.errors).toBe(0);
   });
 
-  it('missing tempo, jog and pads are warnings / info, never errors', () => {
+  it('missing tempo, jog and pads are suggestions on a controller (button-only units are real gear), never errors', () => {
     const v = check(make('controller', [mod('transport', { deck: 1 })]));
-    expect(one(v, 'deck.tempo').severity).toBe('warning');
-    expect(one(v, 'deck.nudge').severity).toBe('warning');
+    expect(one(v, 'deck.tempo').severity).toBe('info');
+    expect(one(v, 'deck.nudge').severity).toBe('info');
+    expect(v.warnings).toBe(0);
     expect(one(v, 'deck.hotcues').severity).toBe('info');
     expect(one(v, 'browse.laptop').severity).toBe('info');
     expect(errorsOf(v)).toEqual([]);
   });
 
-  it('two decks with nothing to blend them: error with a fix; fewer strips than decks: warning', () => {
+  it('two decks with nothing to blend them: warning with a fix; fewer strips than decks: suggestion', () => {
     const v = check(make('controller', [...deckModules(1), ...deckModules(2), mod('master')]));
     const blend = one(v, 'mix.blend');
-    expect(blend.severity).toBe('error');
+    expect(blend.severity).toBe('warning');
     expect(blend.fix).toMatchObject({ kind: 'addModule', type: 'crossfader' });
     const strips = one(v, 'mix.channels-per-deck');
-    expect(strips.severity).toBe('warning');
+    expect(strips.severity).toBe('info');
     expect(strips.fix).toMatchObject({ kind: 'addModule', type: 'channel-strip', channel: 1 });
     expect(one(v, 'mix.headphone-cue').title).toBe("You can't pre-listen in headphones");
   });
@@ -167,17 +170,17 @@ describe('controller completeness', () => {
     expect(byRule(check(make('controller', mods)), 'mix.blend')).toHaveLength(0);
   });
 
-  it('four decks on two channel strips is a warning', () => {
+  it('four decks on two channel strips is a suggestion (a common real layout)', () => {
     const mods = [...completeController(), ...deckModules(3), ...deckModules(4)];
     const i = one(check(make('controller', mods)), 'mix.channels-per-deck');
-    expect(i.severity).toBe('warning');
+    expect(i.severity).toBe('info');
     expect(i.title).toBe('4 decks share only 2 channel strips');
     expect(i.fix).toMatchObject({ kind: 'addModule', type: 'channel-strip', channel: 3 });
   });
 
-  it('no master level with a sound card is a warning; fine on a MIDI-only controller', () => {
+  it('no master level with a sound card is a suggestion; nothing on a MIDI-only controller', () => {
     const mods = completeController().filter((m) => m.type !== 'master');
-    expect(one(check(make('controller', mods)), 'mix.master-level').severity).toBe('warning');
+    expect(one(check(make('controller', mods)), 'mix.master-level').severity).toBe('info');
     const midi = check(make('controller', mods, { system: { audio: 'none', headphones: [] } }));
     expect(byRule(midi, 'mix.master-level')).toHaveLength(0);
     expect(byRule(midi, 'mix.headphone-cue')).toHaveLength(0);
@@ -237,12 +240,15 @@ describe('mixer', () => {
     expect(v.score).toBe(100);
   });
 
-  it('one channel is an error with an add-strip fix', () => {
+  it('one channel is a suggestion with an add-strip fix; no channel at all is the error', () => {
     const v = check(make('mixer', [...strips(1), mod('master')]));
     const i = one(v, 'mixer.channels');
-    expect(i.severity).toBe('error');
+    expect(i.severity).toBe('info');
     expect(i.fix).toMatchObject({ kind: 'addModule', type: 'channel-strip', channel: 2 });
-    expect(v.checklist[0].done).toBe(false);
+    expect(v.checklist[0]).toMatchObject({ id: 'channels', label: 'At least one channel', done: true });
+    const none = check(make('mixer', [mod('master')]));
+    expect(one(none, 'mixer.channels')).toMatchObject({ severity: 'error', title: 'Your mixer has no channels', fix: { kind: 'addModule', type: 'channel-strip', channel: 1 } });
+    expect(none.checklist[0].done).toBe(false);
   });
 
   it('aggregates channels that miss the same control', () => {
@@ -254,20 +260,21 @@ describe('mixer', () => {
     ];
     const v = check(make('mixer', mods));
     expect(one(v, 'mixer.trim').title).toBe('Channel 3 has no trim');
-    expect(one(v, 'mixer.trim').severity).toBe('warning');
-    expect(one(v, 'mixer.cue').severity).toBe('warning');
+    expect(one(v, 'mixer.trim').severity).toBe('info');
+    expect(one(v, 'mixer.cue').severity).toBe('info');
     // every real channel strip has a fader and EQ, so those two rules are gone
     expect(RULES.map((r) => r.id)).not.toContain('mixer.channel-fader');
     expect(RULES.map((r) => r.id)).not.toContain('mixer.eq');
     expect(byRule(v, 'mixer.channel-fader')).toHaveLength(0);
     expect(byRule(v, 'mixer.eq')).toHaveLength(0);
     expect(v.checklist.map((c) => c.id)).toEqual(['channels', 'trim', 'master', 'headphones', 'io', 'fit', 'system']);
-    expect(v.checklist.find((c) => c.id === 'trim')).toMatchObject({ done: false, level: 'recommended' });
+    expect(v.checklist.find((c) => c.id === 'trim')).toMatchObject({ level: 'recommended' });
   });
 
-  it('no master level is an error, no headphone level a warning, no crossfader only a note', () => {
+  it('no master level and no headphone level are warnings with a fix, no crossfader only a note', () => {
     const v = check(make('mixer', strips(2)));
-    expect(one(v, 'mix.master-level').severity).toBe('error');
+    expect(one(v, 'mix.master-level')).toMatchObject({ severity: 'warning', fix: { kind: 'addModule', type: 'master' } });
+    expect(v.errors).toBe(0);
     expect(one(v, 'mix.headphone-level').severity).toBe('warning');
     expect(one(v, 'mixer.no-crossfader').severity).toBe('info');
   });
@@ -457,9 +464,9 @@ describe('fit rules', () => {
     expect(RULES.map((r) => r.id)).not.toContain('fit.tight');
   });
 
-  it('oversized chassis: warning; chassis much bigger than the content: note; both offer the shrink fix', () => {
+  it('oversized chassis and a chassis much bigger than the content are notes; both offer the shrink fix', () => {
     const v = check(make('controller', [mod('transport', { deck: 1, x: 20, y: 20 }), mod('tempo', { deck: 1, x: 200, y: 20 }), mod('stems', { deck: 1, x: 300, y: 20 })], { arrange: false, chassis: { width: 1000, depth: 520 } }));
-    expect(one(v, 'fit.too-big')).toMatchObject({ severity: 'warning', fix: { kind: 'fitChassis' } });
+    expect(one(v, 'fit.too-big')).toMatchObject({ severity: 'info', fix: { kind: 'fitChassis' } });
     expect(one(v, 'fit.unused-space')).toMatchObject({ severity: 'info', fix: { kind: 'fitChassis' } });
   });
 
@@ -477,13 +484,13 @@ describe('fit rules', () => {
     expect(one(roomy, 'fit.unused-space')).toMatchObject({ severity: 'info', fix: { kind: 'fitChassis' } });
   });
 
-  it('too big but already tight: warning without a do-nothing fix', () => {
+  it('too big but already tight: a note without a do-nothing fix', () => {
     // one part that is wider than a flight case on its own, so no arrangement can make the unit smaller
     const mods = [mod('transport', { deck: 1 }), mod('pads', { deck: 1, params: { size: 240, count: 4 } })];
     const r = make('controller', mods);
     expect(r.build.chassis.width).toBeGreaterThan(900);
     const i = one(check(r), 'fit.too-big');
-    expect(i.severity).toBe('warning');
+    expect(i.severity).toBe('info');
     expect(i.fix).toBeUndefined();
     expect(byRule(validate(r), 'fit.unused-space')).toHaveLength(0);
   });
@@ -522,27 +529,28 @@ describe('ergonomics and workflow', () => {
       mod('transport', { deck: 2 }), mod('jog', { deck: 2, params: { size: 150, motorized: true } }),
     ];
     const v = check(make('controller', mods, { system: { power: 'dc-adapter' } }));
-    expect(one(v, 'ergo.small-pads').severity).toBe('warning');
-    expect(one(v, 'ergo.small-scratch-jog')).toMatchObject({ severity: 'warning', deck: 1 });
+    // real gear ships with all of these, so they are suggestions (round 5)
+    expect(one(v, 'ergo.small-pads').severity).toBe('info');
+    expect(one(v, 'ergo.small-scratch-jog')).toMatchObject({ severity: 'info', deck: 1 });
     const motor = one(v, 'ergo.small-motor-platter');
-    expect(motor).toMatchObject({ severity: 'warning', deck: 2, fix: { kind: 'setParam', key: 'size', label: 'Make it a 7 inch platter' } });
+    expect(motor).toMatchObject({ severity: 'info', deck: 2, fix: { kind: 'setParam', key: 'size', label: 'Make it a 7 inch platter' } });
     expect(one(v, 'ergo.short-tempo').severity).toBe('info');
   });
 
-  it('a motorized platter under 178 mm always warns, even a tiny one, and 178 mm is fine', () => {
+  it('a motorized platter under 178 mm always gets the note, even a tiny one, and 178 mm is fine', () => {
     for (const size of [90, 127, 152, 177]) {
       const v = check(make('controller', [mod('transport', { deck: 1 }), mod('jog', { id: 'j', deck: 1, params: { size, motorized: true } })], { system: { power: 'dc-adapter' } }));
-      expect(one(v, 'ergo.small-motor-platter')).toMatchObject({ id: 'ergo.small-motor-platter:j:jog', severity: 'warning', moduleIds: ['j'] });
+      expect(one(v, 'ergo.small-motor-platter')).toMatchObject({ id: 'ergo.small-motor-platter:j:jog', severity: 'info', moduleIds: ['j'] });
       expect(byRule(v, 'ergo.small-scratch-jog')).toHaveLength(0);
     }
     const ok = check(make('controller', [mod('transport', { deck: 1 }), mod('jog', { deck: 1, params: { size: 178, motorized: true } })], { system: { power: 'dc-adapter' } }));
     expect(byRule(ok, 'ergo.small-motor-platter')).toHaveLength(0);
   });
 
-  it('carbon crossfader on a scratch build: warning with a setParam fix', () => {
+  it('carbon crossfader on a scratch build: a note with a setParam fix', () => {
     const mods = completeController().map((m) => (m.type === 'crossfader' ? { ...m, id: 'xf', params: { tech: 'carbon' } } : m.type === 'jog' ? { ...m, params: { top: 'vinyl' } } : m));
     const i = one(check(make('controller', mods)), 'ergo.carbon-crossfader');
-    expect(i.severity).toBe('warning');
+    expect(i.severity).toBe('info');
     expect(i.fix).toMatchObject({ kind: 'setParam', moduleId: 'xf', key: 'tech', value: 'magnetic' });
     const noScratch = completeController().map((m) => (m.type === 'crossfader' ? { ...m, params: { tech: 'carbon' } } : m));
     expect(byRule(check(make('controller', noScratch)), 'ergo.carbon-crossfader')).toHaveLength(0);
@@ -555,10 +563,10 @@ describe('ergonomics and workflow', () => {
     expect(byRule(v, 'deck.play')).toHaveLength(0);
   });
 
-  it('stems: note in controller mode, warning in standalone', () => {
+  it('stems: a note in controller mode and in standalone (it has no one-tap fix, so it is never an issue: B10)', () => {
     const mods = [...completeController(), mod('stems', { deck: 1 })];
     expect(one(check(make('controller', mods)), 'workflow.stems').severity).toBe('info');
-    expect(one(check(make('controller', mods, { system: { mode: 'standalone', power: 'dc-adapter', mediaSlots: 1 } })), 'workflow.stems').severity).toBe('warning');
+    expect(one(check(make('controller', mods, { system: { mode: 'standalone', power: 'dc-adapter', mediaSlots: 1 } })), 'workflow.stems').severity).toBe('info');
   });
 
   it('C2 / R3-2: a second copy on one deck offers "move it" only to a deck the build has and that lacks the part, else "remove"', () => {
@@ -604,7 +612,7 @@ describe('ergonomics and workflow', () => {
     expect(tempo.fixes).toHaveLength(2);
     // any other rule that reports once per part is merged the same way
     const pads = one(v, 'ergo.small-pads');
-    expect(pads.title).toBe('Decks 1 and 2: 18 mm pads are too small to play');
+    expect(pads.title).toBe('Decks 1 and 2: 18 mm pads are small for finger drumming');
     expect(pads.moduleIds).toHaveLength(2);
     // one deck only: named, no "decks"
     const single = one(check(make('controller', completeController().map((m) => (m.type === 'tempo' && m.deck === 2 ? { ...m, params: { travel: 45 } } : m)))), 'ergo.short-tempo');
@@ -646,9 +654,10 @@ describe('checklist and score', () => {
   });
 
   it('A5: the score is the checklist: 8 of 9 done is 89, whatever the level of the open row', () => {
-    const v = check(make('controller', completeController().filter((m) => m.type !== 'tempo')));
+    // (no master section: no headphone level knob, a warning with a fix, which keeps the recommended row open)
+    const v = check(make('controller', completeController().filter((m) => m.type !== 'master')));
     const open = v.checklist.filter((c) => !c.done);
-    expect(open.map((c) => c.id)).toEqual(['tempo']);
+    expect(open.map((c) => c.id)).toEqual(['headphones']);
     expect(open[0].level).toBe('recommended');
     expect([v.done, v.total]).toEqual([8, 9]);
     expect(v.score).toBe(89);
@@ -709,9 +718,9 @@ describe('user testing round 1', () => {
     expect(v.issues.map((i) => `${i.title} ${i.detail}`).join(' ')).not.toMatch(/your call/i);
 
     // a deck that is not finished keeps its own row open, with the deck named
-    const partial = check(make('mixer', [...strips(4), mod('master'), ...fullDeck(1), mod('transport', { deck: 2 }), mod('jog', { deck: 2 })]));
-    const tempo = partial.checklist.find((c) => c.id === 'tempo')!;
-    expect(tempo).toMatchObject({ done: false, hint: 'Add a tempo fader to deck 2.', fix: { kind: 'addModule', type: 'tempo', deck: 2 } });
+    const partial = check(make('mixer', [...strips(4), mod('master'), ...fullDeck(1), mod('jog', { deck: 2 })]));
+    const tempo = partial.checklist.find((c) => c.id === 'play-cue')!;
+    expect(tempo).toMatchObject({ done: false, hint: 'Add play and cue buttons to deck 2.', fix: { kind: 'addModule', type: 'transport', deck: 2 } });
     expect(partial.score).toBeLessThan(100);
 
     // decks without a matching channel: the note offers the strip that deck needs
@@ -787,7 +796,7 @@ describe('user testing round 1', () => {
     const v = check(r);
     expect(v.issues.filter((i) => i.severity !== 'info' && i.category !== 'fit').map((i) => i.id)).toEqual([]);
     expect(v.checklist.filter((c) => !c.done && c.id !== 'fit').map((c) => c.id)).toEqual([]);
-    expect(describeBuild(r).summary).toBe('6 decks + 6 channels');
+    expect(describeBuild(r).summary).toBe(`6 decks + ${MAX_CHANNELS} channels`);
     // six decks on a mixer base work the same way
     const mixer = check(make('mixer', [...decks.flatMap((d) => deckModules(d)), ...strips(MAX_CHANNELS), mod('master')]));
     expect(mixer.issues.filter((i) => i.severity !== 'info' && i.category !== 'fit').map((i) => i.id)).toEqual([]);

@@ -1,3 +1,4 @@
+import { BASE_KINDS } from '../core/defaults';
 import type { Build } from '../core/types';
 
 export type ParsedCode = { ok: true; build: Build } | { ok: false; message: string };
@@ -26,7 +27,7 @@ export function parseBuildCode(text: string): ParsedCode {
   if (!isObject(data)) return { ok: false, message: 'That does not look like a build code. Copy the whole code and paste it again.' };
   if (data.schema !== 1) return { ok: false, message: 'This code comes from a different version of the builder and cannot be opened here.' };
   const { chassis, look, system } = data;
-  const complete = (data.base === 'controller' || data.base === 'player' || data.base === 'mixer')
+  const complete = (typeof data.base === 'string' && (BASE_KINDS as readonly string[]).includes(data.base))
     && isObject(chassis) && isNumber(chassis.width) && isNumber(chassis.depth) && isNumber(chassis.height) && isObject(chassis.skin)
     && isObject(look) && isObject(system)
     && Array.isArray(system.masterOut) && Array.isArray(system.headphones) && Array.isArray(system.software)

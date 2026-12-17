@@ -72,6 +72,20 @@ export const COST = {
     motorized: 150,
     tensionAdjust: 8,
   },
+  // source: est. (no price found). Tonearm assemblies are sold to makers as complete units; spare complete arms for
+  // DJ decks retail $90-180, so factory cost is taken as about a third. Cartridge: entry DJ cartridges retail $40-70.
+  tonearm: {
+    shape: { s: 38, straight: 30, j: 36 },
+    counterweight: 4,
+    antiSkate: 3,
+    heightRing: 9,
+    cueLever: 4,
+    cartridge: { headshell: 22, integrated: 28, none: 4 },
+  },
+  // source: est. (resistive / capacitive touch panel by area, LED matrix per dot, or a touch display priced like `screen`).
+  xypad: { base: 6, perSqIn: 0.5, perLed: 0.1 },
+  // source: est. Record platter extras on top of the jog assembly and motor: slipmat, strobe ring casting, belt drive saving.
+  platter: { strobe: 3, mat: { slipmat: 2, rubber: 4, cork: 5, none: 0 }, beltDriveSaving: 110 },
   // source: buydisplay.com qty 100: 4.3" IPS 800x480 $11.95, 7" 1024x600 $14.77 (bare panels), 10.1" capacitive
   // touch panel $16.16 (= $0.35/in²). Table adds driver/bridge, backlight drive, cover lens and bonding (est.).
   screen: {
@@ -158,6 +172,8 @@ export const COST = {
     audio: { none: 0, '2-out': 0.5, '4-out': 0.7, '4-in-4-out': 1.3 },
     standaloneCompute: 7,
     motorizedJog: 12,
+    /** a belt-drive record platter uses a small DC motor */
+    beltPlatter: 2,
     jogRing: 0.25,
     usb2BusLimit: 2.5,
     usbCLimit: 15,

@@ -68,10 +68,10 @@ function deckRows(pre: (r: ResolvedBuild) => boolean, single: boolean, jogOnly: 
 function controllerSpecs(r: ResolvedBuild): ItemSpec[] {
   const noMixer = r.channels.length === 0 && !r.globalCaps.has('mix.crossfader');
   return [
-    { id: 'decks', label: 'At least one deck', level: 'required', rules: ['controller.needs-deck'], pre: hasDeck, step: 'layout', hint: 'Add a deck part such as play and cue buttons or a jog wheel.' },
+    { id: 'decks', label: 'At least one deck', level: 'recommended', rules: ['controller.needs-deck'], pre: hasDeck, step: 'layout', hint: 'Add a deck part such as play and cue buttons or a jog wheel.' },
     ...deckRows(hasDeck, false, false),
     {
-      id: 'blend', label: 'A way to blend decks', level: 'required', rules: ['mix.blend', 'mix.channels-per-deck'], pre: hasDeck, step: 'layout',
+      id: 'blend', label: 'A way to blend decks', level: 'recommended', rules: ['mix.blend'], pre: hasDeck, step: 'layout',
       hint: noMixer ? 'This controller has no mixer section yet. Add a crossfader or a channel strip for each deck.' : 'Add a crossfader or a channel strip for each deck.',
     },
     { id: 'headphones', label: 'Headphone cue', level: 'recommended', rules: ['mix.headphone-cue', 'system.headphone-socket'], pre: hasDeck, step: 'layout', hint: 'Add cue buttons and a headphone level knob in the Layout step, and a headphone socket in the Connect step.' },
@@ -98,7 +98,7 @@ function mixerSpecs(r: ResolvedBuild): ItemSpec[] {
   // a mixer that carries decks is an all-in-one: it has to pass the same deck rows as a controller
   const decks = r.decks.length > 0 ? deckRows(hasDeck, false, false) : [];
   return [
-    { id: 'channels', label: 'At least two channels', level: 'required', rules: ['mixer.channels'], pre: (b) => b.channels.length >= 2, step: 'layout', hint: 'Add a channel strip for each sound source.' },
+    { id: 'channels', label: 'At least one channel', level: 'required', rules: ['mixer.channels'], pre: (b) => b.channels.length >= 1, step: 'layout', hint: 'Add a channel strip for each sound source.' },
     { id: 'trim', label: 'Gain trim on every channel', level: 'recommended', rules: ['mixer.trim'], pre: (b) => b.channels.length >= 1, step: 'layout', hint: 'Turn on the trim knob in each channel strip.' },
     ...decks,
     { id: 'master', label: 'Master level', level: 'required', rules: ['mix.master-level'], pre: notEmpty, step: 'layout', hint: 'Add a master level knob.' },
@@ -109,16 +109,41 @@ function mixerSpecs(r: ResolvedBuild): ItemSpec[] {
   ];
 }
 
-const SPECS: Record<BaseKind, (r: ResolvedBuild) => ItemSpec[]> = { controller: controllerSpecs, player: playerSpecs, mixer: mixerSpecs };
+function turntableSpecs(): ItemSpec[] {
+  return [
+    { id: 'platter', label: 'A platter to spin the record', level: 'required', rules: ['tt.platter'], pre: notEmpty, step: 'layout', hint: 'Add a record platter in the Layout step.' },
+    { id: 'tonearm', label: 'A tonearm to read the record', level: 'required', rules: ['tt.tonearm'], pre: notEmpty, step: 'layout', hint: 'Add a tonearm in the Layout step.' },
+    { id: 'start', label: 'A start and stop button', level: 'required', rules: ['tt.start'], pre: notEmpty, step: 'layout', hint: 'Turn on the buttons of the platter, or add a start and stop button.' },
+    { id: 'speed', label: 'Speed or pitch control', level: 'recommended', rules: ['tt.speed'], pre: notEmpty, step: 'layout', hint: 'Add 33 and 45 buttons to the platter, or a pitch fader.' },
+    { id: 'audio', label: 'Sound output', level: 'required', rules: ['tt.output', 'system.master-out'], pre: notEmpty, step: 'system', hint: 'Add a phono and line output in the Connect step.' },
+    FIT,
+    SYSTEM,
+  ];
+}
+
+function addonSpecs(): ItemSpec[] {
+  return [
+    { id: 'controls', label: 'At least one control', level: 'required', rules: ['addon.control'], pre: notEmpty, step: 'layout', hint: 'Add a button grid, a bank of knobs or a row of faders in the Layout step.' },
+    { id: 'connection', label: 'A way to connect', level: 'required', rules: ['addon.connection'], pre: notEmpty, step: 'system', hint: 'Add a USB port in the Connect step.' },
+    FIT,
+    SYSTEM,
+  ];
+}
+
+const SPECS: Record<BaseKind, (r: ResolvedBuild) => ItemSpec[]> = {
+  controller: controllerSpecs, player: playerSpecs, mixer: mixerSpecs, turntable: turntableSpecs, addon: addonSpecs,
+};
 
 export function buildChecklist(r: ResolvedBuild, issues: Issue[]): RichChecklistItem[] {
-  const specs = SPECS[r.build.base](r);
+  const specs = (SPECS[r.build.base] ?? controllerSpecs)(r);
   // rule ids owned by a specific item (so the catch-all "fit" and "system" items do not double count them)
   const owned = new Set(specs.flatMap((s) => s.rules ?? []));
   return specs.map((spec): RichChecklistItem => {
     const blocking = issues.filter((i) => {
       if (i.severity === 'info') return false;
-      if (spec.rules?.includes(i.ruleId)) return true;
+      // a required row is only held open by something that stops the build working (an error): a warning never marks
+      // an essential as missing while the headline says the build is playable
+      if (spec.rules?.includes(i.ruleId)) return spec.level === 'recommended' || i.severity === 'error';
       return spec.errorCategory !== undefined && i.category === spec.errorCategory && i.severity === 'error' && !owned.has(i.ruleId);
     });
     const done = (spec.pre ? spec.pre(r) : true) && blocking.length === 0;

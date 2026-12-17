@@ -5,7 +5,7 @@ import { easing } from 'maath';
 import { memo, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import type { ReactNode } from 'react';
 import * as THREE from 'three';
-import { primExtent } from '../core/primitives';
+import { FADER_END, primExtent } from '../core/primitives';
 import { jogAngle, usePlay, valueOverride } from '../play/store';
 import type {
   ButtonPrim, EncoderPrim, FaderPrim, JogPrim, KnobPrim, Look, MeterPrim, PadPrim, ResolvedPrimitive, ScreenPrim, SwitchPrim, TouchStripPrim,
@@ -13,6 +13,7 @@ import type {
 import {
   BOX, CYL, D2R, FLAT, SPHERE, basic, cached, cachedBig, colorFar, dimEnv, disc, envMats, lathe, live, lookMat, luminance, pressed, ringFlat, rrBox, rrFlat as rrFlatGeo, stageHandles, std, touchShadows, useHalo, useLed, wake,
 } from './shared';
+import { CrossRidges, FaderSlot, RecordPlatter, Tonearm, XYPad, faderCap, inkWhite } from './Parts';
 import { brushedTex, glyphTex, grainTex, jogCenterTex, jogEngraveTex, jogTopTex, knurlTex, screenTex, vinylLabelTex } from './textures';
 
 const ONE = new THREE.Vector3(1, 1, 1);
@@ -253,24 +254,9 @@ function Encoder({ p, look }: { p: EncoderPrim; look: Look }) {
 
 /* ------------------------------ fader ------------------------------ */
 
-const CAP_DIM: Record<FaderPrim['cap'], [number, number, number]> = { line: [11, 22, 11], tempo: [16, 26, 9], cross: [10, 24, 14], fat: [16, 24, 12], slim: [7, 18, 10] };
-
-function faderCapGeo(w: number, l: number, h: number): THREE.BufferGeometry {
-  return cached(`fcap:${w}:${l}:${h}`, () => {
-    const s = new THREE.Shape();
-    s.moveTo(-l / 2, 0); s.lineTo(-l / 2, h * 0.3); s.lineTo(-l * 0.4, h); s.lineTo(-l * 0.3, h);
-    s.quadraticCurveTo(0, h * 0.62, l * 0.3, h);
-    s.lineTo(l * 0.4, h); s.lineTo(l / 2, h * 0.3); s.lineTo(l / 2, 0); s.closePath();
-    const g = new THREE.ExtrudeGeometry(s, { depth: w - 1, bevelEnabled: true, bevelSize: 0.5, bevelThickness: 0.5, bevelOffset: -0.5, bevelSegments: 2, curveSegments: 10 });
-    g.translate(0, 0, -(w - 1) / 2);
-    g.rotateY(Math.PI / 2);
-    return g;
-  });
-}
-
 function Fader({ p, look, k }: { p: FaderPrim; look: Look; k: string }) {
   const cap = useRef<THREE.Group>(null!);
-  const [w, l, h] = CAP_DIM[p.cap];
+  const fc = faderCap(p.cap);
   const vert = p.orientation === 'vertical';
   const first = useRef(true);
   useFrame((_, d) => {
@@ -279,14 +265,19 @@ function Fader({ p, look, k }: { p: FaderPrim; look: Look; k: string }) {
     if (first.current) { cap.current.position.z = off; first.current = false; }
     if (easing.damp(cap.current.position, 'z', off, live.play ? 0.04 : 0.14, Math.min(d, 0.05))) wake();
   });
-  const mat = p.capColor ? std(`fcap:${p.capColor}`, { color: p.capColor, roughness: 0.5 }) : p.cap === 'cross' ? gloss('cap') : soft('cap', true);
-  void look;
+  const mat = p.capColor ? std(`fcap:${p.capColor}`, { color: p.capColor, roughness: 0.5, bumpMap: grainTex(0.16), bumpScale: 0.2 }) : p.cap === 'cross' ? gloss('cap') : soft('cap', true);
+  // the index line has to read on any cap colour
+  const lightCap = luminance(p.capColor ?? look.capColor) > 0.55;
   return (
     <group rotation-y={vert ? 0 : Math.PI / 2}>
+      <FaderSlot len={p.travel + FADER_END * 2 - 6} />
       <group ref={cap}>
-        <mesh geometry={BOX} material={darkPlastic()} position-y={1} scale={[2, 2, 5]} />
-        <mesh geometry={faderCapGeo(w, l, h)} material={mat} position-y={1.4} />
-        <mesh geometry={BOX} material={white()} position-y={1.4 + h * 0.812} scale={[w + 0.06, 0.3, p.cap === 'tempo' ? 1.1 : 0.8]} />
+        <mesh geometry={BOX} material={chrome()} position-y={1} scale={[1.2, 2, 4.2]} />
+        <group position-y={1.3}>
+          <mesh geometry={fc.body} material={mat} />
+          {fc.line && <mesh geometry={fc.line} material={lightCap ? std('fline:dark', { color: '#1b1b1f', roughness: 0.5, side: THREE.DoubleSide }) : inkWhite()} userData={NS} />}
+          {p.cap === 'cross' && <CrossRidges mat={mat} />}
+        </group>
       </group>
     </group>
   );
@@ -676,24 +667,30 @@ function PlayHit({ rp, w, d }: { rp: ResolvedPrimitive; w: number; d: number }) 
 
 /* ------------------------------ dispatcher ------------------------------ */
 
+const KNOWN = new Set(['button', 'pad', 'knob', 'encoder', 'fader', 'jog', 'screen', 'meter', 'touchstrip', 'switch', 'tonearm', 'xypad']);
+
 export const PrimView = memo(function PrimView({ rp, ox, oy, look, deck }: { rp: ResolvedPrimitive; ox: number; oy: number; look: Look; deck: number }) {
   const play = usePlay((s) => s.enabled);
   const p = rp.prim;
-  if (p.kind === 'label') return null;
-  const e = primExtent(p);
+  // labels are printed, and a kind this build of the scene does not know (newer data) is skipped quietly
+  if (!p || !KNOWN.has(p.kind)) return null;
+  const e = primExtent(p) ?? { w: 1, h: 1 };
   const sy = p.kind === 'jog' || p.kind === 'knob' || p.kind === 'encoder' ? p.height : 1;
-  let node: ReactNode;
+  let node: ReactNode = null;
   switch (p.kind) {
     case 'button': node = <Button p={p} look={look} k={rp.key} />; break;
     case 'pad': node = <Pad p={p} look={look} k={rp.key} />; break;
     case 'knob': node = <Knob p={p} look={look} k={rp.key} />; break;
     case 'encoder': node = <Encoder p={p} look={look} />; break;
     case 'fader': node = <Fader p={p} look={look} k={rp.key} />; break;
-    case 'jog': node = <Jog p={p} look={look} deck={deck} />; break;
+    case 'jog': node = p.record ? <RecordPlatter p={p} look={look} deck={deck} /> : <Jog p={p} look={look} deck={deck} />; break;
     case 'screen': node = <Screen p={p} look={look} />; break;
     case 'meter': node = <Meter p={p} />; break;
     case 'touchstrip': node = <TouchStrip p={p} look={look} />; break;
     case 'switch': node = <Switch p={p} />; break;
+    case 'tonearm': node = <Tonearm p={p} rp={rp} />; break;
+    case 'xypad': node = <XYPad p={p} look={look} k={rp.key} />; break;
+    default: return null;
   }
   return <Mount x={rp.fx - ox} z={rp.fy - oy} rot={rp.frot} sx={e.w || 1} sy={sy} sz={e.h || 1}>{node}{play && PLAYABLE.has(p.kind) && <PlayHit rp={rp} w={e.w || 1} d={e.h || 1} />}</Mount>;
 });

@@ -13,7 +13,8 @@
 
 /* Model on the left, all editing on the right. The split holds down to 720px wide so a
    half-screen window or an embedded pane still gets the desktop layout. */
-:root { --panel-w: clamp(340px, 44vw, 640px); --panel-pad: 32px; }
-@media (max-width: 1180px) { :root { --panel-pad: 20px; } }
+:root { --panel-w: clamp(340px, 44vw, 640px); --panel-pad: 28px; }
+/* the cards are inset from the window edge (27-float.css), so the inner padding gives a little back */
+@media (max-width: 1180px) { :root { --panel-pad: 16px; } }
 @media (min-width: 2000px) { :root { --panel-w: 720px; } }
 @media (min-width: 3000px) { :root { --panel-w: 800px; } }

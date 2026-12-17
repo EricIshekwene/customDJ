@@ -1,6 +1,7 @@
+import { isControl } from './primitives';
 import type { Capability, ResolvedBuild } from './types';
 
-export type BuildKind = 'controller' | 'player' | 'mixer' | 'all-in-one' | 'multi-player';
+export type BuildKind = 'controller' | 'player' | 'mixer' | 'all-in-one' | 'multi-player' | 'turntable' | 'addon';
 
 export interface BuildDescription {
   kind: BuildKind;
@@ -18,6 +19,7 @@ export interface BuildDescription {
 
 const LABEL: Record<BuildKind, string> = {
   controller: 'Controller', player: 'Player', mixer: 'Mixer', 'all-in-one': 'All-in-one', 'multi-player': 'Multi-deck player',
+  turntable: 'Turntable', addon: 'Add-on unit',
 };
 
 const count = (n: number, noun: string): string => `${n} ${noun}${n === 1 ? '' : 's'}`;
@@ -40,6 +42,16 @@ export function describeBuild(r: ResolvedBuild): BuildDescription {
   const mixerSection = channels > 0 || r.globalCaps.has('mix.crossfader');
   const standalone = r.build.system.mode !== 'controller';
 
+  if (base === 'turntable' || base === 'addon') {
+    // these two never turn into something else: the summary says what is on them
+    const controls = r.primitives.filter((p) => isControl(p.prim)).length;
+    const jog = r.primitives.find((p) => p.prim.kind === 'jog');
+    const summary = base === 'turntable'
+      ? [jog && jog.prim.kind === 'jog' ? `${Math.round(jog.prim.diameter / 25.4)} inch platter` : '', jog && jog.prim.kind === 'jog' && jog.prim.record ? `${jog.prim.drive === 'belt' ? 'belt' : 'direct'} drive` : ''].filter(Boolean).join(', ')
+      : controls ? count(controls, 'control') : '';
+    const label = LABEL[base];
+    return { kind: base, label, summary, title: summary ? `${label}, ${summary}` : label, changed: false, note: '' };
+  }
   let kind: BuildKind = base;
   if (base === 'mixer' && playable > 0) kind = 'all-in-one';
   else if (base === 'player' && decks > 0 && mixerSection) kind = 'all-in-one';

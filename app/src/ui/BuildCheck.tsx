@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useBuilder } from '../core/store';
+import { usePlay } from '../play/store';
 import type { Severity } from '../core/types';
 import { fixesOf, openIssue, useCheck } from './check';
 import type { RichIssue, RichVerdict } from './check';
-import { IconAlert, IconCheck, IconClose, IconError, IconInfo } from './icons';
+import { IconAlert, IconCheck, IconClose, IconError, IconInfo, IconPlus } from './icons';
 import { applyFixWithToast } from './Toast';
 import { useUi } from './uiState';
 
@@ -55,6 +56,21 @@ const SEVERITIES: Array<{ id: Severity; label: string }> = [
 const SeverityIcon = ({ severity }: { severity: Severity }) =>
   severity === 'error' ? <IconError size={18} /> : severity === 'warning' ? <IconAlert size={18} /> : <IconInfo size={18} />;
 
+/** The two ways forward from an empty board: the add-a-part sheet, or the Base step with its ready-made layouts. */
+function startEmpty(how: 'part' | 'template'): void {
+  const a = useBuilder.getState();
+  a.setHighlight([]);
+  // both are edits, and Play mode is read-only
+  if (usePlay.getState().enabled) usePlay.getState().setEnabled(false);
+  if (how === 'part') {
+    a.setStep('layout');
+    useUi.getState().openCatalog();
+  } else {
+    useUi.getState().closeSheets();
+    a.setStep('base');
+  }
+}
+
 function IssueRow({ issue, onOpen }: { issue: RichIssue; onOpen?(): void }) {
   const a = useBuilder.getState();
   const fixes = fixesOf(issue);
@@ -72,6 +88,12 @@ function IssueRow({ issue, onOpen }: { issue: RichIssue; onOpen?(): void }) {
           <span className="issue-detail">{issue.detail}</span>
         </span>
       </button>
+      {issue.id.startsWith('build.empty') && (
+        <div className="issue-fixes issue-start">
+          <button type="button" className="btn btn-small btn-primary" onClick={() => startEmpty('part')}><IconPlus size={15} />Add your first part</button>
+          <button type="button" className="btn btn-small btn-fill" onClick={() => startEmpty('template')}>Start from a template</button>
+        </div>
+      )}
       {fixes.length > 0 && (
         <div className="issue-fixes">
           {fixes.map((fix, i) => (

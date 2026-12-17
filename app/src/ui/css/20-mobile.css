@@ -1,7 +1,7 @@
 /* ---------- mobile ---------- */
 @media (max-width: 719.98px) {
   /* One screen, no page scroll: model on top, one view row, compact header, the options scroll, slim footer. */
-  :root { --stage-full: clamp(180px, 37dvh, 330px); --stage-slim: 120px; --stage-h: var(--stage-full); }
+  :root { --stage-full: clamp(170px, 34dvh, 330px); --stage-slim: 120px; --stage-h: var(--stage-full); }
   .app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
   .stage { flex: none; height: var(--stage-full); transition: height 280ms var(--ease); }
   /* the canvas keeps its size and the strip shows its middle, so shrinking is smooth and the model stays in view */
@@ -14,14 +14,11 @@
   .stage-hint { display: none; }
   .module { scroll-margin-top: 12px; }
   .panel { flex: 1; min-height: 0; display: flex; border-left: 0; }
-  .panel-head { padding: 4px 12px 0; }
   .panel-top { min-height: 42px; gap: 8px; }
   .panel-top > .segmented { order: 2; }
   .panel-status { gap: 8px; }
   .step { padding: 20px 16px 32px; gap: 28px; }
-  /* one slim bar: Back, the estimate, Next */
-  .panel-foot { padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); gap: 8px; }
-  .panel-foot .btn-quiet { padding: 0 10px 0 4px; }
+  /* one slim bar: Back, the estimate, Next (a floating pill, see 27-float.css) */
   .panel-foot .btn-primary { padding: 0 14px 0 18px; }
   .foot-price { margin-left: auto; min-width: 0; }
   .tabs { margin: 0; gap: 2px; }

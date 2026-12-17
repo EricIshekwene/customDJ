@@ -2,18 +2,20 @@
  * COMPLETENESS — does this build have what it needs to work as an instrument?
  * Errors only for builds that cannot work; warnings for things a DJ will regret; info for valid but unusual choices.
  */
-import { MAX_CHANNELS } from '../defaults';
+import { BASE_WORD, MAX_CHANNELS } from '../defaults';
+import { isControl } from '../primitives';
 import type { Issue, Rule } from '../types';
 import {
-  ALL_BASES, addFix, anyChannelHas, channelHas, count, deckHas, decksOf, firstFree, firstFreeUpTo, hasAudio, isEmpty, isStandalone, issue, listNums, rule, subjectHave, withFixes,
+  ALL_BASES, GEAR_BASES, addFix, anyChannelHas, channelHas, count, deckHas, decksOf, firstFree, firstFreeUpTo, hasAudio, isEmpty, isStandalone, issue, listNums, rule, subjectHave, withFixes,
 } from './util';
 
-const NOUN = { controller: 'controller', player: 'player', mixer: 'mixer' } as const;
+const NOUN = BASE_WORD;
 
 const empty: Rule = rule('build.empty', ALL_BASES, (r) => {
   if (!isEmpty(r)) return [];
   const base = r.build.base;
-  const first = base === 'mixer' ? 'a channel strip' : base === 'player' ? 'a jog wheel or play and cue buttons' : 'a deck section';
+  const first = base === 'mixer' ? 'a channel strip' : base === 'player' ? 'a jog wheel or play and cue buttons'
+    : base === 'turntable' ? 'a record platter' : base === 'addon' ? 'a button grid or a bank of knobs' : 'a deck section';
   return [issue('build.empty', {
     severity: 'error', category: 'completeness',
     title: `Your ${NOUN[base]} is a blank canvas`,
@@ -23,10 +25,11 @@ const empty: Rule = rule('build.empty', ALL_BASES, (r) => {
 
 const needsDeck: Rule = rule('controller.needs-deck', ['controller'], (r) => {
   if (isEmpty(r) || r.decks.length > 0) return [];
+  // mixer-style and button-only controllers ship without deck controls, so this is a nudge, not a blocker
   return [issue('controller.needs-deck', {
-    severity: 'error', category: 'completeness',
+    severity: 'warning', category: 'completeness',
     title: 'Your controller has no deck',
-    detail: 'A controller needs at least one deck: the controls that start, stop and steer a track. Add play and cue buttons to create deck 1.',
+    detail: 'Most controllers have at least one deck: the controls that start, stop and steer a track. Add play and cue buttons to create deck 1, or leave it if this unit only mixes or triggers.',
     fix: addFix(r, 'transport', 'Add play and cue buttons to deck 1', { deck: 1 }),
   })];
 });
@@ -54,8 +57,12 @@ function perDeck(
  * A deck with neither play nor cue gets ONE row ("no play or cue buttons"): both come from the same part and
  * the same fix, so two rows with the same button would read like a repeat. deck.cue covers decks that can play.
  */
-const deckPlay: Rule = rule('deck.play', ALL_BASES, (r) => {
-  const noPlay = decksOf(r).filter((d) => !deckHas(r, d, 'deck.play'));
+const deckPlay: Rule = rule('deck.play', GEAR_BASES, (r) => {
+  // a mixer with pads or loop controls for each side (a battle mixer) steers decks that live in other gear:
+  // play buttons are on the turntables or players, so nothing is missing there
+  // (a deck with a jog, a tempo fader or a cue button is a real deck, also on a mixer: an all-in-one)
+  const real = (d: number): boolean => r.build.base !== 'mixer' || deckHas(r, d, 'deck.jog') || deckHas(r, d, 'deck.tempo') || deckHas(r, d, 'deck.cue');
+  const noPlay = decksOf(r).filter((d) => real(d) && !deckHas(r, d, 'deck.play'));
   const neither = noPlay.filter((d) => !deckHas(r, d, 'deck.cue'));
   const playOnly = noPlay.filter((d) => deckHas(r, d, 'deck.cue'));
   const fix = (d: number): ReturnType<typeof addFix> => addFix(r, 'transport', `Add play and cue buttons to deck ${d}`, { deck: d });
@@ -73,7 +80,7 @@ const deckPlay: Rule = rule('deck.play', ALL_BASES, (r) => {
   ];
 });
 
-const deckCue: Rule = rule('deck.cue', ALL_BASES, (r) => perDeck('deck.cue', r, decksOf(r).filter((d) => deckHas(r, d, 'deck.play') && !deckHas(r, d, 'deck.cue')), {
+const deckCue: Rule = rule('deck.cue', GEAR_BASES, (r) => perDeck('deck.cue', r, decksOf(r).filter((d) => deckHas(r, d, 'deck.play') && !deckHas(r, d, 'deck.cue')), {
   severity: r.build.base === 'player' ? 'error' : 'warning', missing: 'no cue button',
   detail: r.build.base === 'player'
     ? 'A player needs a cue button to set and jump back to the start point of a track. It is how you line up the next mix.'
@@ -81,17 +88,21 @@ const deckCue: Rule = rule('deck.cue', ALL_BASES, (r) => perDeck('deck.cue', r, 
   fix: (d) => addFix(r, 'transport', `Add play and cue buttons to deck ${d}`, { deck: d }),
 }));
 
-const deckTempo: Rule = rule('deck.tempo', ALL_BASES, (r) => perDeck('deck.tempo', r, decksOf(r).filter((d) => !deckHas(r, d, 'deck.tempo')), {
-  severity: 'warning', missing: 'no tempo control',
+/** decks a "what is missing" rule looks at: on a mixer only the decks that can play (pads alone steer other gear) */
+const ownDecks = (r: Parameters<Rule['check']>[0]): number[] => (r.build.base === 'mixer' ? decksOf(r).filter((d) => deckHas(r, d, 'deck.play')) : decksOf(r));
+
+// pocket and button-only controllers ship without a tempo fader or a jog and rely on sync: a suggestion there, an issue on a player
+const deckTempo: Rule = rule('deck.tempo', GEAR_BASES, (r) => perDeck('deck.tempo', r, ownDecks(r).filter((d) => !deckHas(r, d, 'deck.tempo')), {
+  severity: r.build.base === 'player' ? 'warning' : 'info', missing: 'no tempo control',
   detail: 'Without a tempo fader you cannot match speeds by hand. You would rely on the sync button for every mix.',
   fix: (d) => addFix(r, 'tempo', `Add a tempo fader to deck ${d}`, { deck: d }),
 }));
 
-const deckNudge: Rule = rule('deck.nudge', ALL_BASES, (r) => {
+const deckNudge: Rule = rule('deck.nudge', GEAR_BASES, (r) => {
   const player = r.build.base === 'player';
-  const decks = decksOf(r).filter((d) => (player ? !deckHas(r, d, 'deck.jog') : !deckHas(r, d, 'deck.jog') && !deckHas(r, d, 'deck.pitchBend')));
+  const decks = ownDecks(r).filter((d) => (player ? !deckHas(r, d, 'deck.jog') : !deckHas(r, d, 'deck.jog') && !deckHas(r, d, 'deck.pitchBend')));
   return perDeck('deck.nudge', r, decks, {
-    severity: 'warning', missing: player ? 'no jog wheel' : 'no jog or pitch bend',
+    severity: player ? 'warning' : 'info', missing: player ? 'no jog wheel' : 'no jog or pitch bend',
     detail: player
       ? 'The jog wheel is how you nudge a track into time, scratch and find a spot quickly. A player without one is hard to mix on.'
       : 'You have no way to nudge a track forward or back to keep two beats together, or to scratch. Add a jog wheel or pitch bend buttons.',
@@ -117,10 +128,11 @@ const fadedChannels = (r: Parameters<Rule['check']>[0]): number[] => r.channels.
 const blend: Rule = rule('mix.blend', ['controller'], (r) => {
   if (r.decks.length < 2) return [];
   if (r.globalCaps.has('mix.crossfader') || fadedChannels(r).length >= 2) return [];
+  // deck-only controllers that play through an outside mixer are real products, so this is an issue with a fix, not a blocker
   return [issue('mix.blend', {
-    severity: 'error', category: 'completeness',
+    severity: 'warning', category: 'completeness',
     title: 'No way to blend between your decks',
-    detail: 'With two or more decks you need a crossfader or a volume fader per channel to move from one track to the next. Right now there is neither.',
+    detail: 'With two or more decks you need a crossfader or a volume fader per channel to move from one track to the next. Right now there is neither, so you would need a separate mixer.',
     fix: addFix(r, 'crossfader', 'Add a crossfader') ?? stripFix(r, 'Add a channel strip'),
   })];
 });
@@ -141,8 +153,9 @@ const channelsPerDeck: Rule = rule('mix.channels-per-deck', ['controller'], (r) 
     : strips === 0 ? 'Your decks have no channel strips'
       : missing.length > 0 && missing.length <= decks - strips ? `${subjectHave('Deck', missing)} no channel strip`
         : `${decks} decks but only ${count(strips, 'channel strip')}`;
+  // four decks on two strips with a deck switch is a common real layout: worth knowing, never an issue
   return [issue('mix.channels-per-deck', {
-    severity: 'warning', category: 'workflow', deck: forDeck ? ch : undefined,
+    severity: 'info', category: 'workflow', deck: forDeck ? ch : undefined,
     title,
     detail: sharing
       ? `${decks} decks on ${count(strips, 'channel strip')} means switching layers mid-mix, so you cannot set the level and EQ of every deck at once. Add a strip for each deck.`
@@ -156,10 +169,10 @@ const masterLevel: Rule = rule('mix.master-level', ['controller', 'mixer'], (r) 
   const mixer = r.build.base === 'mixer';
   if (!mixer && (r.decks.length < 2 || !hasAudio(r))) return [];
   return [issue('mix.master-level', {
-    severity: mixer ? 'error' : 'warning', category: 'completeness',
+    severity: mixer ? 'warning' : 'info', category: 'completeness',
     title: 'No master volume control',
     detail: mixer
-      ? 'A mixer needs a master level knob to set how loud the main output is. Without it you cannot control the room volume.'
+      ? 'A mixer normally has a master level knob to set how loud the main output is. Without it you can only change the room volume on the amplifier.'
       : 'Your build has its own sound card but no master level knob, so you could only change the main volume in software or on the speakers.',
     fix: addFix(r, 'master', 'Add a master level knob'),
   })];
@@ -209,10 +222,13 @@ const playerMultiDeck: Rule = rule('player.multi-deck', ['player'], (r) => {
 const mixerChannels: Rule = rule('mixer.channels', ['mixer'], (r) => {
   if (isEmpty(r) || r.channels.length >= 2) return [];
   const ch = firstFree(r.channels);
+  const none = r.channels.length === 0;
+  // one-channel units exist (preamps, single-channel add-on strips): no channel at all cannot mix, one is only a note
   return [issue('mixer.channels', {
-    severity: 'error', category: 'completeness',
-    title: r.channels.length === 0 ? 'Your mixer has no channels' : 'Your mixer has only one channel',
-    detail: 'Mixing means blending at least two sound sources, so a mixer needs two channel strips or more.',
+    severity: none ? 'error' : 'info', category: 'completeness',
+    title: none ? 'Your mixer has no channels' : 'Your mixer has only one channel',
+    detail: none ? 'A mixer needs at least one channel strip to take a sound source in. Add one for each source you want to blend.'
+      : 'That works for a single source. Mixing means blending two sound sources or more, so add a second channel strip if you want to blend.',
     fix: { kind: 'addModule', type: 'channel-strip', channel: ch, label: `Add a channel strip for channel ${ch}` },
   })];
 });
@@ -232,9 +248,9 @@ function perChannel(
   });
 }
 
-const mixerTrim = perChannel('mixer.trim', 'mix.trim', 'warning', (who) => `${who} no trim`,
+const mixerTrim = perChannel('mixer.trim', 'mix.trim', 'info', (who) => `${who} no trim`,
   'Trim (gain) matches a quiet track to a loud one before the fader. Without it, levels jump between tracks.');
-const mixerCue = perChannel('mixer.cue', 'mix.cue', 'warning', (who) => `${who} no headphone cue button`,
+const mixerCue = perChannel('mixer.cue', 'mix.cue', 'info', (who) => `${who} no headphone cue button`,
   'Without a cue button you cannot pre-listen to that channel in your headphones before the crowd hears it.');
 
 const mixerHeadphoneLevel: Rule = rule('mix.headphone-level', ['mixer'], (r) => {
@@ -284,7 +300,94 @@ const mixerHasDecks: Rule = rule('mixer.has-decks', ['mixer'], (r) => {
   return [withFixes(base, noStrip.map((d) => addFix(r, 'channel-strip', `Add a channel strip for deck ${d}`, { channel: d })))];
 });
 
+/* -------------------------------- turntable -------------------------------- */
+
+const anyCap = (r: Parameters<Rule['check']>[0], cap: Parameters<typeof deckHas>[2]): boolean =>
+  r.globalCaps.has(cap) || r.decks.some((d) => deckHas(r, d, cap));
+const firstOfType = (r: Parameters<Rule['check']>[0], type: string) => r.modules.find((m) => m.placed.type === type);
+
+const ttPlatter: Rule = rule('tt.platter', ['turntable'], (r) => {
+  if (isEmpty(r) || anyCap(r, 'tt.platter')) return [];
+  return [issue('tt.platter', {
+    severity: 'error', category: 'completeness',
+    title: 'Your turntable has no platter',
+    detail: 'The platter is the plate that spins the record. A turntable cannot play without one.',
+    fix: addFix(r, 'platter', 'Add a record platter', { deck: 1 }),
+  })];
+});
+
+const ttTonearm: Rule = rule('tt.tonearm', ['turntable'], (r) => {
+  if (isEmpty(r) || anyCap(r, 'tt.tonearm')) return [];
+  return [issue('tt.tonearm', {
+    severity: 'error', category: 'completeness',
+    title: 'Your turntable has no tonearm',
+    detail: 'The tonearm carries the needle across the record. Without it nothing reads the groove.',
+    fix: addFix(r, 'tonearm', 'Add a tonearm', { deck: 1 }),
+  })];
+});
+
+const ttStart: Rule = rule('tt.start', ['turntable'], (r) => {
+  if (isEmpty(r) || anyCap(r, 'tt.startStop') || anyCap(r, 'deck.play')) return [];
+  const p = firstOfType(r, 'platter');
+  return [issue('tt.start', {
+    severity: 'error', category: 'completeness', moduleIds: p ? [p.placed.id] : undefined,
+    title: 'No start and stop button',
+    detail: 'There is no way to start or stop the platter. Add a start and stop button.',
+    fix: p ? { kind: 'setParam', moduleId: p.placed.id, key: 'buttons', value: 'start-33-45', label: 'Add start, 33 and 45 buttons' }
+      : addFix(r, 'transport', 'Add a start and stop button', { deck: 1 }),
+  })];
+});
+
+const ttSpeed: Rule = rule('tt.speed', ['turntable'], (r) => {
+  if (isEmpty(r) || anyCap(r, 'tt.speed') || anyCap(r, 'deck.tempo')) return [];
+  const p = firstOfType(r, 'platter');
+  const base = issue('tt.speed', {
+    severity: 'warning', category: 'completeness', moduleIds: p ? [p.placed.id] : undefined,
+    title: 'No speed or pitch control',
+    detail: 'Records play at 33 or 45 turns a minute, and DJs fine-tune the speed with a pitch fader. This turntable has neither, so it is stuck at one speed.',
+  });
+  return [withFixes(base, [
+    p && String(p.params.buttons) !== 'start-33-45' && String(p.params.buttons) !== 'start-33-45-78'
+      ? { kind: 'setParam', moduleId: p.placed.id, key: 'buttons', value: 'start-33-45', label: 'Add 33 and 45 buttons' } : undefined,
+    addFix(r, 'tempo', 'Add a pitch fader', { deck: 1 }),
+  ])];
+});
+
+const ttOutput: Rule = rule('tt.output', ['turntable'], (r) => {
+  if (isEmpty(r) || hasAudio(r)) return [];
+  return [issue('tt.output', {
+    severity: 'error', category: 'system',
+    title: 'No sound output',
+    detail: 'A turntable sends its sound to a mixer or an amplifier through a phono or line output. This one has none.',
+    fix: { kind: 'setSystem', patch: { audio: '2-out', ...(r.build.system.masterOut.length === 0 ? { masterOut: ['rca'] as Array<'rca'> } : {}) }, label: 'Add a phono and line output' },
+  })];
+});
+
+/* --------------------------------- add-on ---------------------------------- */
+
+const addonControl: Rule = rule('addon.control', ['addon'], (r) => {
+  if (isEmpty(r) || r.primitives.some((p) => isControl(p.prim))) return [];
+  return [issue('addon.control', {
+    severity: 'error', category: 'completeness',
+    title: 'Nothing to press, turn or slide',
+    detail: 'An add-on unit needs at least one control. Add a button grid, a bank of knobs or a row of faders.',
+    fix: addFix(r, 'button-grid', 'Add a button grid'),
+  })];
+});
+
+const addonConnection: Rule = rule('addon.connection', ['addon'], (r) => {
+  const s = r.build.system;
+  if (isEmpty(r) || s.usbPorts > 0 || (s.midiPorts ?? 0) > 0 || hasAudio(r)) return [];
+  return [issue('addon.connection', {
+    severity: 'error', category: 'system',
+    title: 'No way to connect it',
+    detail: 'An add-on unit talks to a computer or other gear over USB or MIDI, or passes sound through audio sockets. This one has none of them.',
+    fix: { kind: 'setSystem', patch: { usbPorts: 1 }, label: 'Add a USB port' },
+  })];
+});
+
 export const completenessRules: Rule[] = [
+  ttPlatter, ttTonearm, ttStart, ttSpeed, ttOutput, addonControl, addonConnection,
   empty, needsDeck, deckPlay, deckCue, deckTempo, deckNudge, deckHotcues,
   blend, channelsPerDeck, masterLevel, headphoneCue, browseLaptop, playerMultiDeck,
   mixerChannels, mixerTrim, mixerCue, mixerHeadphoneLevel, mixerNoCrossfader, mixerMidiOnly, mixerHasDecks,

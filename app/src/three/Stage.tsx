@@ -17,7 +17,7 @@ import { PrimView } from './Prims';
 import {
   D2R, FLAT, SANS, basic, cachedBig, colorFar, demand, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows, wake,
 } from './shared';
-import { createFaceTextures, drawModulePrint, grainTex, groundShadowTex, socketsNaturalWidth, socketsTex, woodTex } from './textures';
+import { createFaceTextures, drawModulePrint, floorGlowTex, grainTex, groundShadowTex, skinBase, socketsNaturalWidth, socketsTex, woodTex } from './textures';
 
 const FEET = 3;
 export { stageHandles };
@@ -59,7 +59,7 @@ function Ticker({ look }: { look: Look }) {
         if (!ctx) return src.toDataURL('image/png');
         const club = live.clubTarget > 0.5;
         const g = ctx.createRadialGradient(out.width / 2, out.height * 0.44, 0, out.width / 2, out.height * 0.44, Math.max(out.width, out.height) * 0.75);
-        g.addColorStop(0, club ? '#1d1d26' : '#ffffff'); g.addColorStop(0.55, club ? '#0b0b0f' : '#f5f5f7'); g.addColorStop(1, club ? '#040405' : '#e3e3e9');
+        g.addColorStop(0, club ? '#2b2c3a' : '#ffffff'); g.addColorStop(0.55, club ? '#13131a' : '#f5f5f7'); g.addColorStop(1, club ? '#060608' : '#e3e3e9');
         ctx.fillStyle = g; ctx.fillRect(0, 0, out.width, out.height);
         ctx.drawImage(src, 0, 0);
         return out.toDataURL('image/png');
@@ -128,11 +128,12 @@ function Ticker({ look }: { look: Look }) {
     }
     key.current.intensity = 2.3 - club * 1.55;
     fill.current.intensity = 0.46 - club * 0.36;
-    rim.current.intensity = 0.8 - club * 0.3;
+    // club: the cool back light stays up (and the front wash below is stronger) so every edge of the body keeps a rim
+    rim.current.intensity = 0.8 + club * 0.7;
     // club: coloured rim lights from behind and the sides pick the gear out of the dark
     clubA.current.intensity = club * 3.4;
     clubB.current.intensity = club * 3.0;
-    clubC.current.intensity = club * 1.1;
+    clubC.current.intensity = club * 1.9;
     if (live.now < live.shadowUntil) gl.shadowMap.needsUpdate = true;
     // play mode animates all the time (platters, blinking transport lights); otherwise draw only while something is still easing
     if (moving || play) demand.frames = Math.max(demand.frames, 2);
@@ -169,7 +170,7 @@ function useSizeEase(ref: React.RefObject<THREE.Group | null>, w: number, h: num
 
 function Sockets({ r, light }: { r: ResolvedBuild; light: boolean }) {
   const ch = r.build.chassis;
-  const all = useMemo(() => deriveConnectors(r.build.system), [r.build.system]);
+  const all = useMemo(() => deriveConnectors(r.build.system, r.build.base), [r.build.system, r.build.base]);
   const H = ch.height - 1.2;
   return (
     <>
@@ -260,7 +261,7 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
   useEffect(() => () => cheekGeo.dispose(), [cheekGeo]);
   const fx = ch.width / 2 - Math.max(22, ch.corner + 12), fz = ch.depth / 2 - Math.max(22, ch.corner + 12);
   const lightBody = luminance(ch.color) > 0.45;
-  const lightFace = luminance(ch.skin.pattern === 'none' ? ch.faceColor : ch.skin.colorA) > 0.45;
+  const lightFace = luminance(skinBase(ch)) > 0.45;
   const scr = Math.max(6.2, ch.corner * 0.62);
   return (
     <group ref={group}>
@@ -351,24 +352,56 @@ function snapMove(id: string, x: number, y: number, w: number, h: number): { x: 
     tryX(b.x, b.x); tryX(b.x + b.w - w, b.x + b.w); tryX(b.x + (b.w - w) / 2, b.x + b.w / 2);
     tryY(b.y, b.y); tryY(b.y + b.h - h, b.y + b.h); tryY(b.y + (b.h - h) / 2, b.y + b.h / 2);
   }
+  // the body's own centre lines
+  tryX((W - w) / 2, W / 2); tryY((r.build.chassis.depth - h) / 2, r.build.chassis.depth / 2);
   return { x: nx, y: ny };
 }
+/* F8 alignment guides: while a part is dragged, a thin line wherever its centre or an edge lines up with another part's centre or edge, or with the body's centre lines */
+const ALIGN_MM = 1.5;
+interface Guide { at: number; a: number; b: number }
+const guides = { v: [] as Guide[], h: [] as Guide[] };
+const GUIDE_POOL = 4;
+function clearGuides(): void { guides.v.length = 0; guides.h.length = 0; wake(); }
+function findGuides(id: string, x: number, y: number, w: number, h: number): void {
+  guides.v.length = 0; guides.h.length = 0;
+  const r = snapCtx.r;
+  if (!r) return;
+  const W = r.build.chassis.width, D = r.build.chassis.depth;
+  const add = (list: Guide[], at: number, a: number, b: number): void => {
+    const g = list.find((q) => Math.abs(q.at - at) < 0.05);
+    if (g) { g.a = Math.min(g.a, a); g.b = Math.max(g.b, b); } else if (list.length < GUIDE_POOL) list.push({ at, a, b });
+  };
+  const xs = [x, x + w / 2, x + w], ys = [y, y + h / 2, y + h];
+  for (const c of xs) if (Math.abs(c - W / 2) <= ALIGN_MM) add(guides.v, W / 2, 0, D);
+  for (const c of ys) if (Math.abs(c - D / 2) <= ALIGN_MM) add(guides.h, D / 2, 0, W);
+  for (const o of r.modules) {
+    if (o.placed.id === id) continue;
+    const b = o.bounds;
+    for (const c of xs) for (const t of [b.x, b.x + b.w / 2, b.x + b.w]) if (Math.abs(c - t) <= ALIGN_MM) add(guides.v, t, Math.min(y, b.y) - 5, Math.max(y + h, b.y + b.h) + 5);
+    for (const c of ys) for (const t of [b.y, b.y + b.h / 2, b.y + b.h]) if (Math.abs(c - t) <= ALIGN_MM) add(guides.h, t, Math.min(x, b.x) - 5, Math.max(x + w, b.x + b.w) + 5);
+  }
+}
 function SnapGuides({ W, D, accent }: { W: number; D: number; accent: string }) {
-  const v = useRef<THREE.Mesh>(null!);
-  const hz = useRef<THREE.Mesh>(null!);
-  const mat = basic(`guide:${accent}`, { color: accent, transparent: true, opacity: 0.9, depthTest: false, depthWrite: false, toneMapped: false });
+  const group = useRef<THREE.Group>(null!);
+  const camera = useThree((s) => s.camera);
+  const mat = basic(`guide:${accent}`, { color: accent, transparent: true, opacity: 0.95, depthTest: false, depthWrite: false, toneMapped: false });
   useFrame(() => {
     const on = useBuilder.getState().dragging;
-    v.current.visible = on && snapCtx.gx !== null;
-    hz.current.visible = on && snapCtx.gz !== null;
-    if (v.current.visible) v.current.position.x = snapCtx.gx! - W / 2;
-    if (hz.current.visible) hz.current.position.z = snapCtx.gz! - D / 2;
+    const kids = group.current.children;
+    // about one screen pixel wide at any zoom
+    const t = THREE.MathUtils.clamp(camera.position.length() * 0.0011, 0.45, 2.2);
+    for (let i = 0; i < GUIDE_POOL; i++) {
+      const gv = on ? guides.v[i] : undefined, gh = on ? guides.h[i] : undefined;
+      const mv = kids[i], mh = kids[GUIDE_POOL + i];
+      mv.visible = !!gv; mh.visible = !!gh;
+      if (gv) { mv.position.set(gv.at - W / 2, 0.45, (gv.a + gv.b) / 2 - D / 2); mv.scale.set(t, 1, gv.b - gv.a); }
+      if (gh) { mh.position.set((gh.a + gh.b) / 2 - W / 2, 0.45, gh.at - D / 2); mh.scale.set(gh.b - gh.a, 1, t); }
+    }
   });
   return (
-    <>
-      <mesh ref={v} geometry={FLAT} material={mat} position-y={0.4} scale={[0.7, 1, D]} visible={false} renderOrder={6} userData={{ ns: 1 }} />
-      <mesh ref={hz} geometry={FLAT} material={mat} position-y={0.4} scale={[W, 1, 0.7]} visible={false} renderOrder={6} userData={{ ns: 1 }} />
-    </>
+    <group ref={group}>
+      {Array.from({ length: GUIDE_POOL * 2 }, (_, i) => <mesh key={i} geometry={FLAT} material={mat} visible={false} renderOrder={6} userData={{ ns: 1 }} />)}
+    </group>
   );
 }
 
@@ -471,6 +504,7 @@ function ModuleGroup({ rm, look, W, D, face }: { rm: ResolvedModule; look: Look;
       const x = THREE.MathUtils.clamp(sn.x, 0, Math.max(0, rb.chassis.width - bw));
       const y = THREE.MathUtils.clamp(sn.y, 0, Math.max(0, rb.chassis.depth - bh));
       st0.moveModule(id, x, y, true);
+      findGuides(id, x, y, bw, bh);
     };
     const up = (ev: Event): void => {
       const pe = ev as PointerEvent;
@@ -484,6 +518,7 @@ function ModuleGroup({ rm, look, W, D, face }: { rm: ResolvedModule; look: Look;
       if (stageHandles.controls) stageHandles.controls.enabled = true;
       const st0 = useBuilder.getState();
       snapCtx.gx = snapCtx.gz = null;
+      clearGuides();
       if (ds.active) { st0.setDragging(false); drag.justDragged = performance.now(); el.style.cursor = ''; }
       else if (ev.type === 'pointerup') st0.select(id);
       drag.current = null;
@@ -667,7 +702,7 @@ function Modules({ r }: { r: ResolvedBuild }) {
     <group ref={deck}>
       {r.modules.map((rm) => {
         (rm as ResolvedModule & { __bad?: boolean }).__bad = dragging && sel === rm.placed.id && r.modules.some((o) => o !== rm && rectsOverlap(rm.bounds, o.bounds));
-        return <ModuleGroup key={rm.placed.id} rm={rm} look={r.build.look} W={ch.width} D={ch.depth} face={ch.skin.pattern === 'none' ? ch.faceColor : ch.skin.colorA} />;
+        return <ModuleGroup key={rm.placed.id} rm={rm} look={r.build.look} W={ch.width} D={ch.depth} face={skinBase(ch)} />;
       })}
       <Engravings r={r} />
       <SnapGuides W={ch.width} D={ch.depth} accent="#ff2d95" />
@@ -840,13 +875,25 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
 function Ground({ ch }: { ch: Chassis }) {
   const ref = useRef<THREE.Mesh>(null!);
   const mat = basic('ground', { map: groundShadowTex(), transparent: true, opacity: 0.5, depthWrite: false, toneMapped: false });
+  const glowRef = useRef<THREE.Mesh>(null!);
+  const glow = basic('floorglow', { map: floorGlowTex(), color: '#6a70a8', transparent: true, opacity: 0, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending });
   const target = useRef(new THREE.Vector3()).current;
   target.set((ch.width + (ch.sideCheeks !== 'none' ? 16 : 0)) * 1.76, 1, ch.depth * 1.76);
   useFrame((_, dt) => {
     if (easing.damp3(ref.current.scale, target, 0.18, Math.min(dt, 0.05))) wake();
     mat.opacity = 0.85 - live.club * 0.45;
+    const g = glowRef.current;
+    g.visible = live.club > 0.01;
+    glow.opacity = live.club * 0.5;
+    g.scale.set(ref.current.scale.x * 1.75, 1, ref.current.scale.z * 2.1);
   });
-  return <mesh ref={ref} geometry={FLAT} material={mat} position={[0, -FEET + 0.05, 6]} scale={[ch.width * 1.76, 1, ch.depth * 1.76]} renderOrder={-1} />;
+  return (
+    <>
+      {/* club: a pool of light on the floor around the device, so its outline reads against the dark */}
+      <mesh ref={glowRef} geometry={FLAT} material={glow} position={[0, -FEET + 0.02, 0]} renderOrder={-2} visible={false} />
+      <mesh ref={ref} geometry={FLAT} material={mat} position={[0, -FEET + 0.05, 6]} scale={[ch.width * 1.76, 1, ch.depth * 1.76]} renderOrder={-1} />
+    </>
+  );
 }
 
 function Scene() {
@@ -892,7 +939,8 @@ function Scene() {
 
 const BACKDROP = {
   studio: 'radial-gradient(ellipse 90% 80% at 50% 42%, #ffffff 0%, #f5f5f7 46%, #e3e3e9 100%)',
-  club: 'radial-gradient(ellipse 90% 80% at 50% 46%, #1d1d26 0%, #0b0b0f 55%, #040405 100%)',
+  // R7: a touch of light behind the model, so a black body never melts into the backdrop
+  club: 'radial-gradient(ellipse 90% 80% at 50% 46%, #2b2c3a 0%, #13131a 52%, #060608 100%)',
 };
 
 export default function Stage() {

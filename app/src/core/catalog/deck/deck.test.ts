@@ -78,7 +78,7 @@ describe('deck catalog', () => {
     const full = lay('jog', { center: 'lcd', slipButton: true, tensionAdjust: true });
     expect(full.provides).toEqual(expect.arrayContaining(['deck.jog', 'deck.pitchBend', 'deck.display', 'deck.slip']));
     expect(full.primitives.find((p) => p.id === 'jog-adjust')?.legend).toBe('JOG ADJUST');
-    expect(lay('jog', { size: 'custom', diameter: 999 }).w).toBe(332);
+    expect(lay('jog', { size: 'custom', diameter: 999 }).w).toBe(352); // custom jogs go up to 340 mm (round 5)
   });
 
   it('pads: 2×4 emits 8 pads, 4×4 emits 16, mode buttons add sampler', () => {
@@ -93,7 +93,7 @@ describe('deck catalog', () => {
     const f = lay('tempo', { travel: 'long' }).primitives.find((p) => p.kind === 'fader');
     expect(f?.kind === 'fader' && f.travel).toBe(100);
     const c = lay('tempo', { travel: 'custom', travelMm: 500 }).primitives.find((p) => p.kind === 'fader');
-    expect(c?.kind === 'fader' && c.travel).toBe(120);
+    expect(c?.kind === 'fader' && c.travel).toBe(130);
     expect(lay('tempo').provides).toEqual(expect.arrayContaining(['deck.tempo', 'deck.keylock']));
   });
 

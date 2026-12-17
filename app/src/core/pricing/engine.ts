@@ -57,8 +57,17 @@ export function pricePrimitive(p: Primitive): number {
     case 'jog':
       return cents(
         jogAssemblyCost(pos(p.diameter)) + pick(COST.jog.top, p.top) + pick(COST.jog.side, p.side) + pick(COST.jog.ring, p.ring)
-        + pick(COST.jog.center, p.center) + (p.motorized ? fin(COST.jog.motorized) : 0) + (p.tensionAdjust ? fin(COST.jog.tensionAdjust) : 0),
+        + pick(COST.jog.center, p.center) + (p.motorized ? fin(COST.jog.motorized) : 0) + (p.tensionAdjust ? fin(COST.jog.tensionAdjust) : 0)
+        + (p.record ? (p.strobeDots ? fin(COST.platter.strobe) : 0) + pick(COST.platter.mat, p.platterMat ?? 'none') - (p.drive === 'belt' && p.motorized ? fin(COST.platter.beltDriveSaving) : 0) : 0),
       );
+    case 'tonearm':
+      return cents(pick(COST.tonearm.shape, p.shape) + (p.counterweight ? fin(COST.tonearm.counterweight) : 0) + (p.antiSkate ? fin(COST.tonearm.antiSkate) : 0)
+        + (p.heightRing ? fin(COST.tonearm.heightRing) : 0) + (p.cueLever ? fin(COST.tonearm.cueLever) : 0) + pick(COST.tonearm.cartridge, p.cartridge));
+    case 'xypad': {
+      const area = screenAreaSqIn(pos(p.w), pos(p.h));
+      if (p.surface === 'screen') return cents(fin(COST.screen.base) + (fin(COST.screen.perSqIn) + fin(COST.screen.touchPerSqIn)) * area);
+      return cents(fin(COST.xypad.base) + fin(COST.xypad.perSqIn) * area + (p.surface === 'grid' ? fin(COST.xypad.perLed) * pos(p.ledCols ?? 0) * pos(p.ledRows ?? 0) : 0));
+    }
     case 'screen': {
       const area = screenAreaSqIn(pos(p.w), pos(p.h));
       return cents(fin(COST.screen.base) + fin(COST.screen.perSqIn) * area + (p.touch ? fin(COST.screen.touchPerSqIn) * area : 0));
@@ -114,7 +123,20 @@ function describe(p: Primitive): PartDesc | null {
       const what = p.cap === 'cross' || p.role === 'xfader' ? 'crossfader' : p.cap === 'tempo' || p.role === 'tempo' ? 'tempo fader' : 'line fader';
       return { group: 'controls', one: cap1(`${tech} ${what}, ${mm(p.travel)}`.trim()), many: cap1(`${tech} ${what}s, ${mm(p.travel)}`.trim()) };
     }
+    case 'tonearm': {
+      const shape = { s: 'S-shaped', straight: 'Straight', j: 'J-shaped' }[p.shape] ?? '';
+      const tail = p.cartridge === 'none' ? '' : ' with cartridge';
+      return { group: 'jogs', one: `${shape} tonearm${tail}`.trim(), many: `${shape} tonearms${tail}`.trim() };
+    }
+    case 'xypad': {
+      const what = p.surface === 'screen' ? 'XY touch screen pad' : p.surface === 'grid' ? 'XY touch pad with lights' : 'XY touch pad';
+      return { group: 'controls', one: what, many: `${what}s` };
+    }
     case 'jog': {
+      if (p.record) {
+        const what = `${p.drive === 'belt' ? 'belt-drive' : 'direct-drive'} record platter`;
+        return { group: 'jogs', one: `${mm(p.diameter)} ${what}`, many: `${mm(p.diameter)} ${what}s` };
+      }
       const what = p.motorized ? 'motorized platter' : 'jog wheel';
       const extras = [p.top === 'vinyl' ? 'vinyl top' : p.top === 'acrylic' ? 'acrylic top' : p.top === 'touch-metal' ? 'metal touch top' : '',
         p.center === 'lcd' ? 'centre display' : '', p.ring !== 'none' ? 'light ring' : ''].filter(Boolean);
@@ -186,10 +208,14 @@ export function estimatePowerW(r: ResolvedBuild): number {
       case 'meter': w += pos(p.segments) * (p.stereo ? 2 : 1) * fin(P.perLedSingle); break;
       case 'touchstrip': if (p.leds) w += Math.round(pos(p.length) / STRIP_LED_PITCH) * fin(P.perLedSingle); break;
       case 'screen': w += screenAreaSqIn(pos(p.w), pos(p.h)) * fin(P.perScreenSqIn); break;
+      case 'xypad':
+        if (p.surface === 'screen') w += screenAreaSqIn(pos(p.w), pos(p.h)) * fin(P.perScreenSqIn);
+        else if (p.surface === 'grid') w += pos(p.ledCols ?? 0) * pos(p.ledRows ?? 0) * fin(P.perLedSingle);
+        break;
       case 'jog':
         if (p.ring !== 'none') w += fin(P.jogRing);
         if (p.center === 'lcd') w += JOG_LCD_SQIN * fin(P.perScreenSqIn);
-        if (p.motorized) w += fin(P.motorizedJog);
+        if (p.motorized) w += p.record && p.drive === 'belt' ? fin(P.beltPlatter) : fin(P.motorizedJog);
         break;
       default: break;
     }
@@ -233,6 +259,8 @@ export function anchorClass(r: ResolvedBuild): AnchorClass {
   const channels = r.channels.length;
   const mode = r.build.system?.mode;
   const playsAlone = mode === 'standalone' || mode === 'hybrid';
+  if (r.build.base === 'turntable') return 'turntable';
+  if (r.build.base === 'addon') return 'addon';
   const big = decks > 2 || channels > 2;
   if (decks === 0) {
     if (r.build.base === 'player') return 'player';
@@ -319,7 +347,7 @@ export function priceBuild(r: ResolvedBuild): PriceBreakdown {
 
   /* I/O sockets and input stages */
   const sockets = new Map<Connector, number>();
-  for (const c of deriveConnectors(system)) sockets.set(c.connector, (sockets.get(c.connector) ?? 0) + 1);
+  for (const c of deriveConnectors(system, base)) sockets.set(c.connector, (sockets.get(c.connector) ?? 0) + 1);
   for (const [connector, qty] of sockets) {
     const names = CONNECTOR_LABEL[connector] ?? ['Socket', 'Sockets'];
     add('io', connector, qty > 1 ? names[1] : names[0], qty, pick(COST.io, connector) * qty);

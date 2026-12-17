@@ -180,6 +180,31 @@ const TEMPLATE_DEFS: Template[] = [
     look: { accent: '#ff9a1f', capColor: '#b9babf', legendColor: '#2b2b30' },
     system: { mode: 'controller', audio: '4-in-4-out', power: 'internal-psu', masterOut: ['xlr', 'rca'], boothOut: true, headphones: ['6.35'], micInputs: 0, lineInputs: 4, phonoInputs: 2, usbPorts: 1 },
   },
+
+  /* ---------------- turntable ---------------- */
+  {
+    id: 'tt-direct', base: 'turntable', name: 'Direct-drive turntable',
+    blurb: 'A full size platter, an S-shaped tonearm and a long pitch fader: the classic DJ record deck.',
+    modules: [
+      { type: 'platter', deck: 1, params: { size: '12in', drive: 'direct' } },
+      { type: 'tonearm', deck: 1, params: { shape: 's' } },
+      { type: 'tempo', deck: 1, params: { travel: 'long', keylock: false, rangeButton: true, reset: true } },
+    ],
+    chassis: { height: 110, material: 'steel', faceMaterial: 'aluminum', faceFinish: 'brushed', faceColor: '#b9babf', color: '#1c1c1f' },
+    look: { legendColor: '#2b2b30' },
+  },
+
+  /* ---------------- add-on ---------------- */
+  {
+    id: 'add-pads', base: 'addon', name: 'Pad and knob add-on',
+    blurb: 'Sixteen pads, eight knobs and four faders on one USB cable, to sit beside the gear you already have.',
+    modules: [
+      { type: 'knob-bank', params: { rows: 2, cols: 4 } },
+      { type: 'button-grid', params: { rows: 4, cols: 4, style: 'pad', size: 'pad' } },
+      { type: 'fader-bank', params: { count: 4, travel: '45' } },
+    ],
+    chassis: { height: 36 },
+  },
 ];
 
 export const TEMPLATES: TemplateInfo[] = TEMPLATE_DEFS.map(({ id, base, name, blurb }) => ({ id, base, name, blurb }));
@@ -188,6 +213,8 @@ export const DEFAULT_TEMPLATE: Record<BaseKind, string> = {
   controller: 'ctl-essentials',
   player: 'ply-club',
   mixer: 'mix-club',
+  turntable: 'tt-direct',
+  addon: 'add-pads',
 };
 
 /** A complete starting build for a base. Layout comes from autoArrange, so templates always fit. */

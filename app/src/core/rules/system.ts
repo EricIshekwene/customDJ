@@ -7,11 +7,11 @@ import { COST } from '../pricing/costTable';
 import { hasCap } from '../resolve';
 import type { Rule, SystemSpec } from '../types';
 import { MAX_CHANNELS } from '../defaults';
-import { ALL_BASES, addFix, anyChannelHas, firstFreeUpTo, hasAudio, isEmpty, isStandalone, issue, rule, withFixes } from './util';
+import { ALL_BASES, GEAR_BASES, addFix, anyChannelHas, firstFreeUpTo, hasAudio, isEmpty, isStandalone, issue, rule, withFixes } from './util';
 
 const modeWord = (r: Parameters<Rule['check']>[0]): string => (r.build.system.mode === 'hybrid' ? 'hybrid' : 'standalone');
 
-const standaloneDisplay: Rule = rule('standalone.display', ALL_BASES, (r) => {
+const standaloneDisplay: Rule = rule('standalone.display', GEAR_BASES, (r) => {
   if (isEmpty(r) || !isStandalone(r) || hasCap(r, 'deck.display') || hasCap(r, 'display.main')) return [];
   const fix = r.build.base === 'player'
     ? addFix(r, 'deck-display', 'Add a deck display', { deck: r.decks[0] ?? 1 }) ?? addFix(r, 'main-display', 'Add a main display')
@@ -28,7 +28,7 @@ const standaloneDisplay: Rule = rule('standalone.display', ALL_BASES, (r) => {
  * Choosing a track without a laptop needs a browse knob or a touch screen. The text follows the parts:
  * when the build has screens that are not touch screens it says so, and offers to make one a touch screen.
  */
-const standaloneBrowse: Rule = rule('standalone.browse', ALL_BASES, (r) => {
+const standaloneBrowse: Rule = rule('standalone.browse', GEAR_BASES, (r) => {
   if (isEmpty(r) || !isStandalone(r)) return [];
   const screens = r.primitives.filter((p) => p.prim.kind === 'screen');
   const touch = hasCap(r, 'display.touch') || screens.some((p) => p.prim.kind === 'screen' && p.prim.touch);
@@ -50,7 +50,7 @@ const standaloneBrowse: Rule = rule('standalone.browse', ALL_BASES, (r) => {
   ])];
 });
 
-const standaloneMedia: Rule = rule('standalone.media', ALL_BASES, (r) => {
+const standaloneMedia: Rule = rule('standalone.media', GEAR_BASES, (r) => {
   if (isEmpty(r) || !isStandalone(r) || r.build.system.mediaSlots >= 1) return [];
   return [issue('standalone.media', {
     severity: 'error', category: 'system',
@@ -60,7 +60,7 @@ const standaloneMedia: Rule = rule('standalone.media', ALL_BASES, (r) => {
   })];
 });
 
-const standaloneAudio: Rule = rule('standalone.audio', ALL_BASES, (r) => {
+const standaloneAudio: Rule = rule('standalone.audio', GEAR_BASES, (r) => {
   if (isEmpty(r) || !isStandalone(r) || hasAudio(r)) return [];
   const patch: Partial<SystemSpec> = { audio: '2-out' };
   if (r.build.system.masterOut.length === 0) patch.masterOut = ['rca'];
@@ -142,11 +142,14 @@ const masterOut: Rule = rule('system.master-out', ALL_BASES, (r) => {
   })];
 });
 
-const hasMotor = (r: Parameters<Rule['check']>[0]): boolean => r.primitives.some((p) => p.prim.kind === 'jog' && p.prim.motorized);
+/** a platter that needs real motor power: a belt-drive record platter turns on a small motor that USB power can feed */
+const isMotor = (p: Parameters<Rule['check']>[0]['primitives'][number]): boolean =>
+  p.prim.kind === 'jog' && p.prim.motorized && !(p.prim.record && p.prim.drive === 'belt');
+const hasMotor = (r: Parameters<Rule['check']>[0]): boolean => r.primitives.some(isMotor);
 
 const motorPower: Rule = rule('system.motor-power', ALL_BASES, (r) => {
   if (r.build.system.power !== 'usb-bus' || !hasMotor(r)) return [];
-  const ids = [...new Set(r.primitives.filter((p) => p.prim.kind === 'jog' && p.prim.motorized).map((p) => p.moduleId))];
+  const ids = [...new Set(r.primitives.filter(isMotor).map((p) => p.moduleId))];
   return [issue('system.motor-power', {
     severity: 'error', category: 'system', moduleIds: ids,
     title: "Motorized platters can't run from USB power",
@@ -181,7 +184,7 @@ const powerBudget: Rule = rule('system.power-budget', ALL_BASES, (r) => {
   return [];
 });
 
-const linkController: Rule = rule('system.link-controller', ALL_BASES, (r) => {
+const linkController: Rule = rule('system.link-controller', GEAR_BASES, (r) => {
   if (!r.build.system.link || r.build.system.mode !== 'controller') return [];
   return [issue('system.link-controller', {
     severity: 'info', category: 'system',
@@ -191,7 +194,7 @@ const linkController: Rule = rule('system.link-controller', ALL_BASES, (r) => {
   })];
 });
 
-const inputsNoChannels: Rule = rule('system.inputs-no-channels', ALL_BASES, (r) => {
+const inputsNoChannels: Rule = rule('system.inputs-no-channels', GEAR_BASES, (r) => {
   const { lineInputs, phonoInputs } = r.build.system;
   if (isEmpty(r) || !hasAudio(r) || lineInputs + phonoInputs <= 0 || r.channels.length > 0) return [];
   const ch = firstFreeUpTo(r.channels, MAX_CHANNELS) ?? 1;

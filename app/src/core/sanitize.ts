@@ -1,10 +1,10 @@
 import { EDGE_MARGIN, GRID, findFreeSpot, fitChassisRaw, overLimits, snap, tryArrange } from './arrange';
-import { DEFAULT_LOOK, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, SIZE_LIMITS, defaultChassis, defaultSystem, uid } from './defaults';
+import { BASE_NAME, DEFAULT_LOOK, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, SIZE_LIMITS, defaultChassis, defaultSystem, uid } from './defaults';
 import { getModuleDef } from './registry';
-import { resolveBuild } from './resolve';
+import { rectsOverlap, resolveBuild } from './resolve';
 import type { BaseKind, Build, Chassis, Engraving, Params, PlacedModule, SystemSpec } from './types';
 
-const BASES: BaseKind[] = ['controller', 'player', 'mixer'];
+const BASES: BaseKind[] = ['controller', 'player', 'mixer', 'turntable', 'addon'];
 const FONTS: Engraving['font'][] = ['sans', 'mono', 'serif', 'script', 'stencil'];
 const STYLES: Engraving['style'][] = ['engraved', 'printed', 'inlay'];
 
@@ -201,7 +201,7 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
     modules.push(m);
   }
   const s = (n: number, one: string, many: string): string => (n === 1 ? one : many.replace('#', String(n)));
-  if (overflow) changes.push(`Only the first ${MAX_MODULES} parts were loaded (${overflow} more were left out)`);
+  if (overflow) changes.push(`This code had ${MAX_MODULES + overflow} parts. Kept the first ${MAX_MODULES}, the most a build can hold.`);
   if (dropped) changes.push(s(dropped, '1 unreadable part was left out', '# unreadable parts were left out'));
   if (decksFixed) changes.push(s(decksFixed, `1 part was moved onto deck 1 to ${MAX_DECKS} (the most this builder supports)`, `# parts were moved onto decks 1 to ${MAX_DECKS} (the most this builder supports)`));
   if (channelsFixed) changes.push(s(channelsFixed, `1 part was moved onto channel 1 to ${MAX_CHANNELS}`, `# parts were moved onto channels 1 to ${MAX_CHANNELS}`));
@@ -248,6 +248,9 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
     }
   }
   if (choicesFixed) changes.push(s(choicesFixed, '1 choice was not one this builder offers and was set back to the default', '# choices were not ones this builder offers and were set back to the default'));
+  // optional count: MIDI sockets on add-on units and older gear
+  const midiIn = isObj(input.system) ? (input.system as Record<string, unknown>).midiPorts : undefined;
+  if (typeof midiIn === 'number' && Number.isFinite(midiIn)) system.midiPorts = clampTo(Math.round(midiIn), [0, 8]);
   for (const key of ['micInputs', 'lineInputs', 'phonoInputs', 'mediaSlots', 'usbPorts'] as const) {
     const v = clampTo(Math.round(system[key]), [0, 8]);
     if (v !== system[key]) { changes.push('A connector count was outside 0 to 8 and was corrected'); system[key] = v; }
@@ -255,7 +258,7 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
   let build: Build = {
     schema: 1,
     id: typeof input.id === 'string' && input.id ? input.id : uid('build'),
-    name: str(input.name, base === 'controller' ? 'My controller' : base === 'player' ? 'My player' : 'My mixer').slice(0, 80),
+    name: str(input.name, BASE_NAME[base] ?? 'My build').slice(0, 80),
     base,
     chassis,
     look,
@@ -264,9 +267,68 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
     engravings,
   };
   if (typeof input.templateId === 'string') build.templateId = input.templateId;
+  const inspiredBy = sanitizeInspiredBy(input.inspiredBy);
+  if (inspiredBy) build.inspiredBy = inspiredBy;
   build = replaceUnplaced(build, unplaced, changes);
+  if (overflow) build = fitAfterCut(build, changes);
   build = keepOnBody(build, limitedSize, changes);
   return { build, changes };
+}
+
+/** `inspiredBy` is kept only when it is well formed: three strings under 80 characters and a boolean flag */
+function sanitizeInspiredBy(v: unknown): Build['inspiredBy'] | undefined {
+  if (!isObj(v)) return undefined;
+  const short = (x: unknown): x is string => typeof x === 'string' && x.length < 80;
+  if (!short(v.id) || !short(v.brand) || !short(v.model) || typeof v.approximate !== 'boolean') return undefined;
+  return { id: v.id, brand: v.brand, model: v.model, approximate: v.approximate };
+}
+
+/** true when two parts overlap or a part hangs off the body */
+function untidy(build: Build): boolean {
+  if (partsOffBody(build) > 0) return true;
+  const rects = resolveBuild(build).modules.map((m) => m.bounds);
+  for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) if (rectsOverlap(rects[i], rects[j])) return true;
+  return false;
+}
+
+/** every part in rows across the largest body, in the saved order; null when they do not all fit */
+function packRows(build: Build): Build | null {
+  const r = resolveBuild(build);
+  const size = new Map(r.modules.map((m) => [m.placed.id, m.bounds]));
+  const maxW = SIZE_LIMITS.width[1] - EDGE_MARGIN; const maxD = SIZE_LIMITS.depth[1] - EDGE_MARGIN;
+  let x = EDGE_MARGIN; let y = EDGE_MARGIN; let rowH = 0;
+  const modules: PlacedModule[] = [];
+  for (const m of build.modules) {
+    const s = size.get(m.id);
+    if (!s) { modules.push(m); continue; }
+    if (x > EDGE_MARGIN && x + s.w > maxW) { x = EDGE_MARGIN; y = snap(y + rowH + 6); rowH = 0; }
+    if (x + s.w > maxW || y + s.h > maxD) return null;
+    modules.push({ ...m, x, y });
+    x = Math.ceil((x + s.w + 6) / GRID) * GRID; rowH = Math.max(rowH, s.h);
+  }
+  const out = fitChassisRaw({ ...build, modules }, true);
+  return overLimits(out.chassis) ? null : out;
+}
+
+/**
+ * A code that was cut to the largest part count rarely still makes a layout: the kept parts are arranged again so
+ * they fit (auto-arrange, else plain rows). When not even that fits in the largest body, only as many parts as do
+ * fit are kept, and the note says how many.
+ */
+function fitAfterCut(build: Build, changes: string[]): Build {
+  if (!untidy(build)) return build;
+  const fit = (b: Build): Build | null => { const a = tryArrange(b); return a && !untidy(a) ? a : packRows(b); };
+  const all = fit(build);
+  if (all) { changes.push('The kept parts were arranged again so they fit.'); return all; }
+  // largest count from the front of the list that fits
+  let lo = 0; let hi = build.modules.length; let best: Build = { ...build, modules: [] };
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    const cand = fit({ ...build, modules: build.modules.slice(0, mid) });
+    if (cand) { lo = mid; best = cand; } else hi = mid - 1;
+  }
+  changes.push(`Only ${lo} of them fit on the largest body (${SIZE_LIMITS.width[1]} × ${SIZE_LIMITS.depth[1]} mm), so the rest were left out. The layout was arranged again.`);
+  return best;
 }
 
 /** Parts that came without a readable position are put in free space one by one (never stacked on one spot). */

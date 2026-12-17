@@ -21,7 +21,7 @@ export const browse: ModuleDef = {
     select('size', 'Knob size', 'Size', '24', [
       opt('20', 'Compact (20 mm)'), opt('24', 'Standard (24 mm)'), opt('30', 'Large (30 mm)', 'Easy to find in the dark'), opt('custom', 'Custom'),
     ]),
-    range('sizeMm', 'Exact knob size', 'Size', 24, 16, 36, 1, 'mm', { visibleIf: { key: 'size', in: ['custom'] } }),
+    range('sizeMm', 'Exact knob size', 'Size', 24, 12, 36, 1, 'mm', { visibleIf: { key: 'size', in: ['custom'] } }),
     select('loads', 'Load buttons', 'Layout', '2', [
       opt('0', 'None', 'Push the knob to load instead'),
       opt('2', '2 decks'),
@@ -36,7 +36,7 @@ export const browse: ModuleDef = {
     toggle('ledRing', 'Light ring', 'Extras', false, { help: 'A ring of light around the browse knob.' }),
   ],
   layout(p, ctx) {
-    const dia = presetOr(p, 'size', 'sizeMm', 24, 16, 36);
+    const dia = presetOr(p, 'size', 'sizeMm', 24, 12, 36);
     const loads = clamp(Math.round(num(p, 'loads', 2)), 0, MAX_DECKS);
     const provides: Capability[] = ['browse.encoder'];
     const load = (deck: number): Item => item({

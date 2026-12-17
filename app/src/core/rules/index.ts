@@ -5,6 +5,12 @@
  *   warning = it works, but a DJ will regret it (no tempo fader, no headphone cue)
  *   info    = unconventional but valid (play button at the back, no crossfader on a mixer)
  *
+ * Round 5: real gear must pass. A faithful copy of a shipping unit gets zero errors, so anything a shipping product
+ * does (no tempo fader, no jog, no crossfader, rotary volume, one channel, a very wide body) is at most a suggestion.
+ * A warning is an issue TO FIX: validate() turns any warning that has no one-tap fix into a suggestion (finding B10).
+ * Bases: controller, player and mixer run the deck / mixer / standalone rules (GEAR_BASES); turntable and addon have
+ * their own short lists (tt.*, addon.*) plus the fit, power and engraving rules that apply to every base.
+ *
  * For the UI there are only two words: errors and warnings are ISSUES, info is a SUGGESTION (`issue.level`).
  * A build whose only items are info has zero issues. Use `verdict.issueCount`, `verdict.suggestions` and `verdict.status`.
  *
@@ -95,15 +101,19 @@ export function runRules(r: ResolvedBuild, rules: Rule[] = RULES): Issue[] {
   return out.map((i, idx) => ({ i, idx })).sort((a, b) => ORDER[a.i.severity] - ORDER[b.i.severity] || a.idx - b.idx).map((x) => x.i);
 }
 
+/** stable: errors, then warnings, then suggestions, keeping the order inside each class */
+function sortBySeverity<T extends Issue>(list: T[]): T[] {
+  return list.map((i, idx) => ({ i, idx })).sort((a, b) => ORDER[a.i.severity] - ORDER[b.i.severity] || a.idx - b.idx).map((x) => x.i);
+}
+
 const enrich = (i: Issue): RichIssue => ({ ...i, level: levelOf(i.severity), step: stepOf(i) });
 const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /** Take every fix the vetter refuses off the issues and checklist rows (the next fix in line becomes `fix`). */
-function vetFixes(build: Build, issues: VerdictIssue[], checklist: ChecklistItem[]): void {
+function vetFixes(build: Build, issues: VerdictIssue[], checklist: ChecklistItem[], memo = new Map<string, boolean>()): void {
   if (!vetter || vetting) return;
   vetting = true;
   try {
-    const memo = new Map<string, boolean>();
     const ok = (f: LabelledFix): boolean => {
       const { label: _label, ...plain } = f;
       const key = JSON.stringify(plain);
@@ -136,9 +146,21 @@ function vetFixes(build: Build, issues: VerdictIssue[], checklist: ChecklistItem
  * `opts.vet = false` skips the check of the offered fixes (used while a fix is being tried out).
  */
 export function validate(r: ResolvedBuild, opts: { vet?: boolean } = {}): RichVerdict {
-  const all = runRules(r);
+  const found = runRules(r);
   // an empty build gets one friendly nudge and no other noise
-  const issues = (isEmpty(r) ? all.filter((i) => i.ruleId === 'build.empty') : all).map(enrich);
+  const shown = (isEmpty(r) ? found.filter((i) => i.ruleId === 'build.empty') : found).map(enrich);
+  // fixes that would be refused are taken off first, so "has a fix" below means a fix that really works
+  const vetted = new Map<string, boolean>(); // one fix is tried once, for the issue list and the checklist together
+  if (opts.vet !== false) vetFixes(r.build, shown, [], vetted);
+  // A warning is an issue TO FIX, so it must come with a fix. A "worth a look" note with no one-tap fix is a
+  // suggestion: it never counts as an issue and never turns the status orange (user-test finding B10).
+  const demoted = new Set<string>();
+  const issues = sortBySeverity(shown.map((i) => {
+    if (i.severity !== 'warning' || i.fix || (i.fixes?.length ?? 0) > 0) return i;
+    demoted.add(i.id);
+    return { ...i, severity: 'info' as const, level: 'suggestion' as const };
+  }));
+  const all = demoted.size === 0 ? found : found.map((i) => (demoted.has(i.id) ? { ...i, severity: 'info' as const } : i));
   const errors = issues.filter((i) => i.severity === 'error').length;
   const warnings = issues.filter((i) => i.severity === 'warning').length;
   const suggestions = issues.length - errors - warnings;
@@ -147,7 +169,7 @@ export function validate(r: ResolvedBuild, opts: { vet?: boolean } = {}): RichVe
   const checklist = clean
     ? buildChecklist(r, all).map((c): RichChecklistItem => ({ id: c.id, label: c.label, done: true, hint: c.hint, level: c.level, step: c.step }))
     : buildChecklist(r, all);
-  if (opts.vet !== false) vetFixes(r.build, issues, checklist);
+  if (opts.vet !== false) vetFixes(r.build, [], checklist, vetted);
   const { done, total } = checklistProgress(checklist);
   const issueCount = errors + warnings;
   const status = isEmpty(r) ? (issueCount > 0 ? `Nothing here yet, ${plural(issueCount, 'issue')}` : 'Nothing here yet')

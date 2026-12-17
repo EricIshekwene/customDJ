@@ -3,7 +3,17 @@ import { bool, color, colorOr, num, opt, range, select, str, toggle } from '../h
 import { GAP, btn, clamp, finish, oneOf } from './shared';
 
 /** rows, columns */
-const GRIDS: Record<string, [number, number]> = { '2x4': [2, 4], '1x8': [1, 8], '4x4': [4, 4], '2x2': [2, 2], '1x4': [1, 4] };
+const GRIDS: Record<string, [number, number]> = {
+  '2x4': [2, 4], '1x8': [1, 8], '4x4': [4, 4], '2x2': [2, 2], '1x4': [1, 4],
+  '2x8': [2, 8], '4x8': [4, 8], '8x8': [8, 8], '1x2': [1, 2], '1x5': [1, 5], '1x6': [1, 6], '2x3': [2, 3], '2x5': [2, 5], '3x3': [3, 3],
+};
+/** any "rows x columns" up to 8 x 16 is understood (library layouts), even when it is not in the menu */
+function gridOf(v: string): [number, number] {
+  if (GRIDS[v]) return GRIDS[v];
+  const m = /^(\d{1,2})x(\d{1,2})$/.exec(v);
+  if (!m) return GRIDS['2x4'];
+  return [Math.min(8, Math.max(1, Number(m[1]))), Math.min(16, Math.max(1, Number(m[2])))];
+}
 const SIZES: Record<string, number> = { small: 22, medium: 26, large: 30 };
 const MODES = ['HOT CUE', 'ROLL', 'SAMPLER', 'STEMS', 'LOOP', 'SLICER', 'BEAT JUMP', 'PAD FX'];
 const LEDS = ['rgb', 'single', 'none'] as const;
@@ -25,6 +35,15 @@ export const pads: ModuleDef = {
       opt('4x4', '4 × 4', 'Sixteen pads for finger drumming.'),
       opt('2x2', '2 × 2', 'Four pads, battle mixer style.'),
       opt('1x4', '1 × 4', 'A single row of four.'),
+      opt('2x8', '2 × 8', 'Sixteen pads in two long rows.'),
+      opt('4x8', '4 × 8', 'Thirty-two pads: a small clip grid.'),
+      opt('8x8', '8 × 8', 'Sixty-four pads: a full clip launcher grid.'),
+      opt('1x5', '1 × 5', 'Five pads in a row.'),
+      opt('1x6', '1 × 6', 'Six pads in a row.'),
+      opt('2x3', '2 × 3', 'Six pads in two rows.'),
+      opt('2x5', '2 × 5', 'Ten pads in two rows.'),
+      opt('3x3', '3 × 3', 'Nine pads.'),
+      opt('1x2', '1 × 2', 'Two pads.'),
     ]),
     select('padSize', 'Pad size', 'Size', 'medium', [
       opt('small', 'Small 22 mm', 'Compact builds.'),
@@ -32,8 +51,8 @@ export const pads: ModuleDef = {
       opt('large', 'Large 30 mm', 'Finger-drumming size.'),
       opt('custom', 'Custom', 'Set the exact pad size.'),
     ]),
-    range('padMm', 'Exact pad size', 'Size', 26, 18, 40, 1, 'mm', { visibleIf: { key: 'padSize', in: ['custom'] } }),
-    range('gap', 'Gap between pads', 'Size', 4, 3, 8, 0.5, 'mm', { help: 'Tighter pads are faster to roll across, wider gaps mean fewer mis-hits.' }),
+    range('padMm', 'Exact pad size', 'Size', 26, 10, 40, 1, 'mm', { visibleIf: { key: 'padSize', in: ['custom'] } }),
+    range('gap', 'Gap between pads', 'Size', 4, 2, 10, 0.5, 'mm', { help: 'Tighter pads are faster to roll across, wider gaps mean fewer mis-hits.' }),
     select('material', 'Pad material', 'Feel', 'rubber', [
       opt('rubber', 'Rubber', 'Opaque rubber with a lit edge. Soft and quiet.'),
       opt('translucent', 'Translucent', 'The whole pad glows.'),
@@ -53,9 +72,9 @@ export const pads: ModuleDef = {
     ], { help: 'Small buttons above the grid that change what the pads do.' }),
   ],
   layout(p, ctx) {
-    const [rows, cols] = GRIDS[str(p, 'grid', '2x4')] ?? GRIDS['2x4'];
+    const [rows, cols] = gridOf(str(p, 'grid', '2x4'));
     const preset = str(p, 'padSize', 'medium');
-    const size = clamp(preset === 'custom' ? num(p, 'padMm', 26) : SIZES[preset] ?? 26, 18, 40);
+    const size = clamp(preset === 'custom' ? num(p, 'padMm', 26) : SIZES[preset] ?? 26, 10, 40);
     const gap = clamp(num(p, 'gap', 4), 2, 10);
     const pitch = size + gap;
     const gridW = cols * size + (cols - 1) * gap;

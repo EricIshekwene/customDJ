@@ -5,12 +5,13 @@
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { create } from 'zustand';
-import { EDGE_MARGIN, GRID, findFreeSpot, snap } from '../core/arrange';
+import { GRID, findFreeSpot, snap } from '../core/arrange';
 import { MAX_CHANNELS, MAX_DECKS } from '../core/defaults';
 import { rectsOverlap, resolveBuild } from '../core/resolve';
-import { dropSpot, planAdd, useBuilder } from '../core/store';
+import { dropLanding, growText } from '../core/place';
+import { addCostNote, dropSpot, planAdd, useBuilder } from '../core/store';
 import type { Build, ModuleDef, ResolvedBuild } from '../core/types';
-import { estimateMove, plainName, showUndoToast } from './Toast';
+import { plainName, showUndoToast } from './Toast';
 import { useUi } from './uiState';
 
 export type DragPayload =
@@ -62,6 +63,10 @@ export interface DropPlan {
   state: 'ok' | 'snapped' | 'blocked';
   /** why a blocked plan is refused (shown as the hint and as the toast) */
   reason?: string;
+  /** the pointer target (top-left, mm) the landing was worked out from: the drop passes this on, so the core lands on the same spot */
+  drop?: { x: number; y: number };
+  /** the body grows to take the part: "124 mm wider" */
+  grows?: string;
 }
 
 /** Decks (or channels) ordered by how close the drop is to the middle of the parts that already belong to each. */
@@ -118,14 +123,24 @@ export function planDrop(p: DragPayload, cx: number, cy: number): DropPlan | nul
         const n = def.scope === 'deck' ? m.deck : m.channel;
         if (n) used.add(n);
       }
-      const order = slotsByDistance(r, def.scope, hit.x, hit.y, W);
-      // one-per-deck part and every deck near the drop has it: a deck chosen by hand on the card may start a new one, nothing else does
-      let slot = def.unique ? order.find((n) => !used.has(n)) : order[0];
-      if (slot == null && p.picked != null && !used.has(p.picked)) slot = p.picked;
-      if (slot == null && order.length === 0) slot = Array.from({ length: count }, (_, i) => i + 1).find((n) => !used.has(n));
+      const noun = def.scope === 'deck' ? 'deck' : 'channel';
+      const name = plainName(def.name).toLowerCase();
+      let slot: number | undefined;
+      if (p.picked != null) {
+        // a deck (or channel) chosen on the card always wins, wherever the part is dropped
+        if (def.unique && used.has(p.picked)) {
+          return { x: snap(hit.x - 20), y: snap(hit.y - 20), w: 40, h: 40, state: 'blocked', reason: `${noun === 'deck' ? 'Deck' : 'Channel'} ${p.picked} already has ${name}. Pick another ${noun} on its card.` };
+        }
+        slot = p.picked;
+      } else {
+        // nothing chosen: the deck follows the drop position (the nearest group of parts that belong to one)...
+        const order = slotsByDistance(r, def.scope, hit.x, hit.y, W);
+        slot = def.unique ? order.find((n) => !used.has(n)) : order[0];
+        // ...and when every deck near the drop has this part, the first free one: the deck its card shows
+        if (slot == null) slot = Array.from({ length: count }, (_, i) => i + 1).find((n) => !used.has(n));
+      }
       if (slot == null) {
-        const noun = def.scope === 'deck' ? 'deck' : 'channel';
-        return { x: snap(hit.x - 20), y: snap(hit.y - 20), w: 40, h: 40, state: 'blocked', reason: `Every ${noun} here already has ${plainName(def.name).toLowerCase()}. Pick a new ${noun} on its card first.` };
+        return { x: snap(hit.x - 20), y: snap(hit.y - 20), w: 40, h: 40, state: 'blocked', reason: `Every ${noun} already has ${name}.` };
       }
       if (def.scope === 'deck') deck = slot; else channel = slot;
     } else if (def.unique && b.modules.some((m) => m.type === def.type)) return null;
@@ -136,28 +151,37 @@ export function planDrop(p: DragPayload, cx: number, cy: number): DropPlan | nul
     w = plan.w; h = plan.h; deck = plan.deck; channel = plan.channel;
   }
 
-  // centre the footprint on the pointer, keep it on the faceplate, snap to the grid
-  const lo = p.kind === 'add' ? EDGE_MARGIN : 0;
-  const x = clamp(snap(hit.x - w / 2), lo, Math.floor((W - w - lo) / GRID) * GRID);
-  const y = clamp(snap(hit.y - h / 2), lo, Math.floor((D - h - lo) / GRID) * GRID);
-  // a drop never grows the body: a part that is larger than the faceplate is refused
+  if (p.kind === 'add') {
+    // a new part: the core decides (dropLanding, the same call addModule makes on a drop). Free space under the
+    // pointer, else the nearest spot where it fits, else the body grows on the nearest edge; refused only at the size limit
+    const drop = { x: hit.x - w / 2, y: hit.y - h / 2 };
+    const land = dropLanding(b, r, w, h, drop.x, drop.y);
+    if (!land) return { x: snap(drop.x), y: snap(drop.y), w, h, deck, channel, state: 'blocked', reason: 'No room left. The body is at its largest size.' };
+    // the outline is drawn on the body as it is now: a body that grows left or back shifts the old parts instead
+    const x = land.x - land.shift.x; const y = land.y - land.shift.y;
+    const grows = land.grow ? growText(b.chassis, land.grow) : undefined;
+    return { x, y, w, h, deck, channel, drop, grows, state: land.snapped ? 'snapped' : 'ok' };
+  }
+  // a part that is already on the faceplate: it only moves on the body as it is (dropSpot)
+  const x = clamp(snap(hit.x - w / 2), 0, Math.floor((W - w) / GRID) * GRID);
+  const y = clamp(snap(hit.y - h / 2), 0, Math.floor((D - h) / GRID) * GRID);
   if (x + w > W || y + h > D) return { x, y, w, h, deck, channel, state: 'blocked', reason: 'Too big for this body. Make the body larger first.' };
-  // the landing spot comes from the core (dropSpot), the same check addModule runs on a drop: free, on the plate,
-  // snapped to the nearest free spot when that is close by
-  const spot = dropSpot(r, w, h, hit.x - w / 2, hit.y - h / 2, ignore, lo);
+  const spot = dropSpot(r, w, h, hit.x - w / 2, hit.y - h / 2, ignore, 0);
   if (spot) return { x: spot.x, y: spot.y, w, h, deck, channel, state: spot.snapped ? 'snapped' : 'ok' };
   const others = r.modules.filter((m) => m.placed.id !== ignore).map((m) => m.bounds);
   const free = findFreeSpot(r, w, h, ignore, { x: clamp(hit.x, 0, W), y: clamp(hit.y, 0, D) });
   const inside = free.x >= 0 && free.y >= 0 && free.x + w <= W && free.y + h <= D
     && !others.some((o) => rectsOverlap({ x: free.x, y: free.y, w, h }, o));
-  return {
-    x, y, w, h, deck, channel, state: 'blocked',
-    reason: inside ? 'No room here. Drop on a free area.' : p.kind === 'add' ? 'The faceplate is full. Tap Add and the body grows to fit.' : 'No free space for it on the faceplate.',
-  };
+  return { x, y, w, h, deck, channel, state: 'blocked', reason: inside ? 'No room here. Drop on a free area.' : 'No free space for it on the faceplate.' };
 }
 
-
-
+/** the line under the stage while a new part is dragged: where it goes, on which deck, and whether the body grows */
+function dropHint(plan: DropPlan): string {
+  if (plan.state === 'blocked') return plan.reason ?? '';
+  const where = plan.deck != null ? ` on deck ${plan.deck}` : plan.channel != null ? ` on channel ${plan.channel}` : '';
+  if (plan.grows) return `Drop${where}: the body grows ${plan.grows}`;
+  return plan.state === 'snapped' ? `Drop${where} to place in the nearest free spot` : where ? `Drop to place${where}` : '';
+}
 
 function outline(plan: DropPlan): string | null {
   if (!maths) return null;
@@ -184,7 +208,9 @@ function commitDrop(p: DragPayload, plan: DropPlan): boolean {
     return true;
   }
   const before = s.build;
-  const id = s.addModule(p.def.type, { deck: plan.deck, channel: plan.channel, x: plan.x, y: plan.y });
+  // the pointer target goes to the core, which works out the same landing the outline showed
+  const at = plan.drop ?? { x: plan.x, y: plan.y };
+  const id = s.addModule(p.def.type, { deck: plan.deck, channel: plan.channel, x: at.x, y: at.y });
   if (!id) {
     // the core refused (no room at that spot): say why, nothing was added
     useUi.getState().showToast(useBuilder.getState().lastLayout?.message || 'No room here. Drop on a free area.');
@@ -192,8 +218,8 @@ function commitDrop(p: DragPayload, plan: DropPlan): boolean {
   }
   s.setStep('layout');
   const where = plan.deck != null ? ` to deck ${plan.deck}` : plan.channel != null ? ` to channel ${plan.channel}` : '';
-  // plain part name, a real minus sign, and no "+$0 est." when the estimate did not move
-  showUndoToast(`Added ${plainName(p.def.name)}${where}${estimateMove(before)}`);
+  // plain part name, the part's own estimate, and when the body grew: by how much and what that adds
+  showUndoToast(`Added ${plainName(p.def.name)}${where}${addCostNote(before, useBuilder.getState().build, { size: true })}`);
   return true;
 }
 
@@ -225,7 +251,7 @@ export function beginPartDrag(e: ReactPointerEvent, payload: DragPayload, label:
       active: true, label, x: lx, y: ly, over: !!plan && plan.state !== 'blocked', poly: plan ? outline(plan) : null,
       state: plan?.state ?? 'ok', mm: plan ? { x: plan.x, y: plan.y } : null,
       to: plan && plan.state === 'snapped' && maths ? maths.plateToClient(plan.x + plan.w / 2, plan.y + plan.h / 2) : null,
-      hint: plan?.reason ?? '',
+      hint: plan ? dropHint(plan) : '',
     });
   };
   const start = (): void => {
@@ -337,7 +363,7 @@ export function StageDropState() {
   const blocked = shown && state === 'blocked';
   return (
     <div className="stage-drop" data-over={over} data-state={blocked ? 'blocked' : undefined}>
-      <p className="stage-drop-hint" role="status">{blocked ? hint || 'No room here' : over ? (state === 'snapped' ? 'Drop to place in the nearest free spot' : 'Drop to place') : 'Drag onto the model'}</p>
+      <p className="stage-drop-hint" role="status">{blocked ? hint || 'No room here' : over ? hint || (state === 'snapped' ? 'Drop to place in the nearest free spot' : 'Drop to place') : 'Drag onto the model'}</p>
     </div>
   );
 }
