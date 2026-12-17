@@ -37,6 +37,8 @@ export const stageHandles = {
   scene: null as THREE.Scene | null,
   /** renderer.info.memory + cache sizes (dev / tests) */
   memory: null as (() => Record<string, number>) | null,
+  /** renders one frame and returns a PNG data URL of the stage (set by Stage; used by Review "Save picture") */
+  snapshot: null as (() => string) | null,
 };
 export function touchShadows(seconds = 1.4): void {
   live.shadowUntil = Math.max(live.shadowUntil, live.now + seconds);
