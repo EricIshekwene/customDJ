@@ -452,7 +452,11 @@ export type Fix =
   | { kind: 'setSystem'; patch: Partial<SystemSpec> }
   | { kind: 'setChassis'; patch: Partial<Chassis> }
   | { kind: 'autoArrange' }
-  | { kind: 'fitChassis' };
+  | { kind: 'fitChassis' }
+  /** move a part to another deck or channel */
+  | { kind: 'assign'; moduleId: string; deck?: number; channel?: number }
+  /** change an engraving (position, size, colour, style) */
+  | { kind: 'updateEngraving'; engravingId: string; patch: Partial<Engraving> };
 
 export interface Issue {
   /** stable id: `${ruleId}` or `${ruleId}:${subject}` */
