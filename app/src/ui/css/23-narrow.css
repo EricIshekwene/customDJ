@@ -4,16 +4,9 @@
 .panel-head { container: phead / inline-size; }
 .panel-body { container: pbody / inline-size; }
 
-/* Only in the desktop split. On a phone the header stays one row so options keep their room. */
-@media (min-width: 720px) {
+/* The header itself goes to one row through .panel[data-compact] (03-panel.css). */
 @container phead (max-width: 470px) {
-  .panel-top { flex-wrap: wrap; row-gap: 10px; padding-bottom: 4px; }
-  .panel-status { order: -1; width: 100%; justify-content: space-between; }
-  .panel-top > .segmented { width: 100%; }
-  .panel-top > .segmented .segment { flex: 1; }
-  .ticker-total { font-size: 22px; }
   .tab { font-size: 13px; }
-}
 }
 
 @container pbody (max-width: 470px) {

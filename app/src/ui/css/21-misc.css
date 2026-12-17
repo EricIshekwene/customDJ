@@ -21,31 +21,19 @@
 .price-caption { font-size: 12px; color: var(--text-2); margin: 2px 0 0; }
 .tip { font-size: 13px; color: var(--text-2); margin: -8px 0 0; }
 
-/* welcome: compact centred card with three start tiles */
+/* welcome: a small note with one primary button. It sits in a corner of the stage (placed by 23-narrow.css) and never covers the model. */
 .welcome-layer {
   position: fixed; top: 0; bottom: 0; left: 0; right: var(--panel-w); z-index: 8;
-  display: grid; place-items: center; padding: 24px; pointer-events: none;
+  display: grid; place-items: end start; padding: 0 0 84px 24px; pointer-events: none;
 }
 .welcome {
-  pointer-events: auto; width: min(560px, 100%); display: flex; flex-direction: column; gap: 16px; padding: 20px;
-  background: var(--bg); border-radius: var(--radius-l); box-shadow: var(--shadow-pop), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  position: relative; pointer-events: auto; width: min(340px, 100%); display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  padding: 16px 44px 16px 16px; background: var(--bg); border-radius: var(--radius-l); box-shadow: var(--shadow-pop), 0 0 0 1px rgba(0, 0, 0, 0.04);
 }
-.welcome-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 2px 0 0 4px; }
-.welcome-title { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; margin: 0; }
-.welcome-text { font-size: 13px; color: var(--text-2); margin: 2px 0 0; }
-.welcome-close { margin: -4px -4px 0 0; color: var(--text); }
-.welcome-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.welcome-tile {
-  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 20px 12px 18px; border-radius: var(--radius);
-  background: var(--fill); text-align: center; transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-}
-.welcome-tile:hover { background: var(--fill-2); }
-.welcome-tile:active { box-shadow: var(--ring); }
-.welcome-art { width: 104px; max-width: 100%; height: auto; margin-bottom: 12px; color: var(--text); }
-.welcome-tile-name { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
-.welcome-tile-line { font-size: 12px; line-height: 1.35; color: var(--text-2); text-wrap: balance; }
-.welcome-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding-left: 4px; }
-.welcome-actions .link { align-self: center; }
+.welcome-copy { min-width: 0; }
+.welcome-title { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; margin: 0; }
+.welcome-text { font-size: 13px; line-height: 1.4; color: var(--text-2); margin: 2px 0 0; }
+.welcome-close { position: absolute; top: 8px; right: 8px; color: var(--text-2); }
 
 .load-sheet { overflow: hidden; }
 .load-inner { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: var(--radius); background: var(--fill); }
@@ -78,12 +66,14 @@
   .segment { height: 40px; }
   .check-pill { height: 44px; }
   .link { min-height: 44px; }
-  .welcome-layer { position: static; display: block; padding: 12px 16px 4px; pointer-events: auto; }
-  .welcome { width: auto; padding: 16px; box-shadow: var(--ring-idle); }
-  .welcome-tile { padding: 14px 8px; min-height: 44px; }
-  .welcome-art { width: 72px; margin-bottom: 8px; }
-  .welcome-actions .btn { height: 44px; }
-  .welcome-close { width: 44px; height: 44px; margin: -8px -8px 0 0; }
+  /* phone: one slim strip over the top edge of the stage. Nothing below it moves. */
+  .welcome-layer { position: fixed; inset: 8px 8px auto 8px; right: 8px; display: block; padding: 0; z-index: 30; }
+  .welcome { width: auto; flex-direction: row; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 16px; }
+  .welcome-copy { flex: 1; }
+  .welcome-title { font-size: 13px; }
+  .welcome-text { display: none; }
+  .welcome-go { flex: none; height: 36px; }
+  .welcome-close { position: static; flex: none; width: 36px; height: 36px; }
   .load-text { font-size: 16px; }
 }
 

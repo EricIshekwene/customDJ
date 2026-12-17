@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useBuilder } from '../../core/store';
 import { IconCheck, IconChevronDown, IconMinus, IconPlus } from '../icons';
 
@@ -26,27 +26,70 @@ export function Stepper({ label, value, min, max, step = 1, unit, onChange }: {
   );
 }
 
-/** One undo step per editing session: the gesture opens on the first change after focus, later keystrokes are transient. */
-export function TextField({ label, value, max, placeholder, onChange }: {
-  label: string; value: string; max: number; placeholder?: string; onChange(v: string, transient: boolean): void;
+/** Characters a cutter or a print screen cannot make: emoji, pictographs and invisible control characters. */
+const NOT_ENGRAVABLE = /[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\p{Regional_Indicator}\p{Cc}\p{Cf}\u20e3\ufe0f]/gu;
+/** Takes out what cannot be engraved and says whether anything was removed. */
+export function cleanEngraving(raw: string): { text: string; removed: boolean } {
+  const text = raw.replace(NOT_ENGRAVABLE, '');
+  return { text, removed: text !== raw };
+}
+
+/**
+ * One undo step per editing session: the gesture opens on the first change after focus, later keystrokes are transient.
+ * Text that is too long is cut at the limit and the field says so; nothing is dropped silently.
+ * `engravable` also takes out emoji and control characters, with a short note.
+ */
+export function TextField({ label, value, max, placeholder, engravable, onChange }: {
+  label: string; value: string; max: number; placeholder?: string; engravable?: boolean; onChange(v: string, transient: boolean): void;
 }) {
   const editing = useRef(false);
+  const [note, setNote] = useState('');
   return (
-    <label className="textfield">
-      <span className="sr-only">{label}</span>
-      <input
-        value={value} maxLength={max} placeholder={placeholder}
-        onFocus={() => { editing.current = false; }}
-        onBlur={() => { editing.current = false; }}
-        onChange={(e) => {
-          const next = e.target.value.slice(0, max);
-          if (next === value) return;
-          if (!editing.current) { useBuilder.getState().beginGesture(); editing.current = true; }
-          onChange(next, true);
-        }}
-      />
-      <span className="textfield-count num">{value.length}/{max}</span>
-    </label>
+    <div className="textfield-wrap">
+      <label className="textfield" data-full={value.length >= max}>
+        <span className="sr-only">{label}</span>
+        <input
+          value={value} placeholder={placeholder} aria-label={label}
+          onFocus={() => { editing.current = false; }}
+          onBlur={() => { editing.current = false; }}
+          onChange={(e) => {
+            let next = e.target.value;
+            const notes: string[] = [];
+            if (engravable) {
+              const cleaned = cleanEngraving(next);
+              if (cleaned.removed) notes.push('Emoji and symbols cannot be engraved, so they were left out.');
+              next = cleaned.text;
+            }
+            if (next.length > max) {
+              const extra = next.length - max;
+              notes.push(`Only the first ${max} characters fit. The last ${extra} ${extra === 1 ? 'was' : 'were'} left out.`);
+              next = next.slice(0, max);
+            }
+            setNote(notes.join(' '));
+            if (next === value) return;
+            if (!editing.current) { useBuilder.getState().beginGesture(); editing.current = true; }
+            onChange(next, true);
+          }}
+        />
+        <span className="textfield-count num" aria-label={`${value.length} of ${max} characters`}>{value.length}/{max}</span>
+      </label>
+      {note && <p className="textfield-note" role="status">{note}</p>}
+    </div>
+  );
+}
+
+/** Numbered round buttons to pick a deck or a mixer channel (1 to max). */
+export function SlotPicker({ label, max, value, used, onChange }: {
+  label: string; max: number; value: number; used?: ReadonlySet<number>; onChange(v: number): void;
+}) {
+  return (
+    <div className="slot-picker slot-picker-inline" role="group" aria-label={label}>
+      {Array.from({ length: max }, (_, i) => i + 1).map((n) => (
+        <button key={n} type="button" className="slot num" aria-label={`${label} ${n}`} aria-pressed={n === value} data-used={used?.has(n) ?? false} onClick={() => onChange(n)}>
+          {n}
+        </button>
+      ))}
+    </div>
   );
 }
 

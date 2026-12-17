@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useBuilder, usePrice } from '../core/store';
+import { useBuilder } from '../core/store';
 import type { StepId } from '../core/store';
 import { BuildCheckPill, IssuesDrawer } from './BuildCheck';
 import CatalogSheet from './CatalogSheet';
@@ -13,7 +13,7 @@ import EngraveStep from './steps/Engrave';
 import LayoutStep from './steps/Layout';
 import LookStep from './steps/Look';
 import ReviewStep from './steps/Review';
-import { SLOW, copyBuildCode, usd, useUi } from './uiState';
+import { COMPACT_QUERY, PHONE_QUERY, SLOW, copyBuildCode, useMedia, useUi } from './uiState';
 
 const STEPS: Array<{ id: StepId; label: string; view: () => React.JSX.Element }> = [
   { id: 'base', label: 'Base', view: BaseStep },
@@ -32,16 +32,8 @@ const TabCheck = () => (
   </svg>
 );
 
-/** Footer price for small screens, where the header ticker scrolls out of thumb reach. */
-function FootPrice() {
-  const price = usePrice();
-  return (
-    <span className="foot-price" aria-hidden="true">
-      <span className="eyebrow">Estimate</span>
-      <span className="foot-price-total num">{usd(price.total)}</span>
-    </span>
-  );
-}
+/** How far the options must be scrolled before the phone model strip goes slim, and how much room that frees. */
+const COLLAPSE_AT = 32;
 
 export default function Panel() {
   const step = useBuilder((s) => s.step);
@@ -50,6 +42,8 @@ export default function Panel() {
   const setMode = useBuilder((s) => s.setMode);
   const catalogOpen = useUi((s) => s.catalogOpen);
   const issuesOpen = useUi((s) => s.issuesOpen);
+  const phone = useMedia(PHONE_QUERY);
+  const compact = useMedia(COMPACT_QUERY);
 
   const index = Math.max(0, STEPS.findIndex((s) => s.id === step));
   const [nav, setNav] = useState({ index, dir: 1 });
@@ -58,9 +52,25 @@ export default function Panel() {
   const bodyRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: 0 });
-    // below the desktop breakpoint the page itself scrolls, not the panel body
-    if (window.scrollY > 0) window.scrollTo({ top: 0 });
+    useUi.getState().setStageCollapsed(false);
   }, [index]);
+  useEffect(() => { if (!phone) useUi.getState().setStageCollapsed(false); }, [phone]);
+
+  // phone: the model shrinks to a slim strip while the options are scrolled and grows back at the top
+  const lastTop = useRef(0);
+  const onBodyScroll = phone ? (e: React.UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const ui = useUi.getState();
+    const down = el.scrollTop > lastTop.current;
+    lastTop.current = el.scrollTop;
+    if (!ui.stageCollapsed) {
+      // a tap on the model just opened it: the layout shift that follows is not the user scrolling
+      if (!down || performance.now() < ui.stageHold) return;
+      // only when the step is long enough to still scroll afterwards, or the two states would chase each other
+      const gain = (document.querySelector('.stage')?.clientHeight ?? 0) - 120;
+      if (el.scrollTop > COLLAPSE_AT && el.scrollHeight - el.clientHeight - gain > COLLAPSE_AT * 2) ui.setStageCollapsed(true);
+    } else if (el.scrollTop <= 2) ui.setStageCollapsed(false);
+  } : undefined;
 
   // progress line: fills from the panel edge to the right edge of the current tab
   const tabsRef = useRef<HTMLElement>(null);
@@ -83,20 +93,25 @@ export default function Panel() {
     return () => ro.disconnect();
   }, [index]);
 
+  // wide desktop: in the header. Slim or short panel: first thing in the step body. Phone: beside the build check.
+  const modeSwitch = (
+    <Segmented
+        id="mode" label="Detail level" value={mode} onChange={setMode}
+        options={[{ value: 'simple', label: 'Simple' }, { value: 'advanced', label: 'Advanced' }]}
+      />
+  );
+
   const StepView = STEPS[index].view;
   const isLast = index === STEPS.length - 1;
 
   return (
-    <aside className="panel" aria-label="Options">
+    <aside className="panel" aria-label="Options" data-compact={compact && !phone} data-phone={phone}>
       <header className="panel-head">
         <div className="panel-top">
-          <Segmented
-            id="mode" label="Detail level" value={mode} onChange={setMode}
-            options={[{ value: 'simple', label: 'Simple' }, { value: 'advanced', label: 'Advanced' }]}
-          />
+          {(!compact || phone) && modeSwitch}
           <div className="panel-status">
             <BuildCheckPill />
-            <PriceTicker />
+            {!phone && <PriceTicker />}
           </div>
         </div>
         <nav className="tabs" aria-label="Steps" ref={tabsRef}>
@@ -116,7 +131,10 @@ export default function Panel() {
         </div>
       </header>
 
-      <div className="panel-body" ref={bodyRef}>
+      <div className="panel-body" ref={bodyRef} onScroll={onBodyScroll}>
+        {compact && !phone && (
+          <div className="mode-row"><span className="mode-row-label">Detail level</span>{modeSwitch}</div>
+        )}
         <AnimatePresence mode="wait" initial={false} custom={dir}>
           <motion.div
             key={step} className="step" custom={dir}
@@ -136,7 +154,7 @@ export default function Panel() {
         <button type="button" className="btn btn-quiet" disabled={index === 0} onClick={() => setStep(STEPS[index - 1].id)}>
           <IconChevronLeft size={16} />Back
         </button>
-        <FootPrice />
+        {phone && <div className="foot-price"><PriceTicker /></div>}
         {isLast ? (
           <button type="button" className="btn btn-primary" onClick={copyBuildCode}><IconCopy size={16} />Copy build code</button>
         ) : (

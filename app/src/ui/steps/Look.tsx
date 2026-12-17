@@ -1,4 +1,6 @@
+import { useMemo } from 'react';
 import type { CSSProperties } from 'react';
+import { SIZE_LIMITS } from '../../core/defaults';
 import { useBuilder } from '../../core/store';
 import type { Chassis, ChassisFinish, ChassisMaterial, SkinPattern } from '../../core/types';
 import { Swatches, Switch } from '../controls/Inputs';
@@ -6,6 +8,7 @@ import { Field, Section, StepTitle } from '../controls/Section';
 import { Slider } from '../controls/Slider';
 import { Tiles } from '../controls/Tiles';
 import type { TileOption } from '../controls/Tiles';
+import { deltaText, estimateOf } from '../Toast';
 
 const MATERIALS: Array<{ value: ChassisMaterial; label: string; hint: string }> = [
   { value: 'abs', label: 'ABS', hint: 'Light, tough moulded plastic' },
@@ -57,6 +60,14 @@ export default function LookStep() {
   const mode = useBuilder((s) => s.mode);
   const a = useBuilder.getState();
   const skin = chassis.skin;
+  const build = useBuilder((s) => s.build);
+  // what a printed skin adds to the estimate, from the real engine
+  const skinPrice = useMemo(() => {
+    try {
+      const withSkin = (pattern: SkinPattern) => estimateOf({ ...build, chassis: { ...build.chassis, skin: { ...build.chassis.skin, pattern } } });
+      return deltaText(withSkin('stripe') - withSkin('none'));
+    } catch { return ''; }
+  }, [build]);
   const skinVars = { '--a': skin.colorA, '--b': skin.colorB } as CSSProperties;
   const patternTiles: TileOption<SkinPattern>[] = PATTERNS.map((p) => ({
     ...p, preview: <span className="skin-preview" data-pattern={p.value} style={skinVars} />,
@@ -97,6 +108,7 @@ export default function LookStep() {
 
       <Section title="Skin" hint="A printed pattern over the faceplate.">
         <div className="finish-cards skin-cards"><Tiles label="Skin pattern" options={patternTiles} value={skin.pattern} onChange={(v) => a.setSkin({ pattern: v })} columns={3} /></div>
+        {skinPrice && <p className="option-price num">Any pattern adds about {skinPrice} to the estimate. “None” adds nothing.</p>}
         {skin.pattern !== 'none' && (
           <>
             <Field label="Colour A"><Swatches label="Skin colour A" value={skin.colorA} onChange={(v, t) => a.setSkin({ colorA: v }, t)} /></Field>
@@ -133,9 +145,9 @@ export default function LookStep() {
       <Section title="Size" hint={mode === 'simple' ? 'Switch to Advanced to set exact dimensions.' : undefined}>
         {mode === 'advanced' && (
           <>
-            <Slider label="Width" value={Math.round(chassis.width)} min={200} max={1200} step={5} unit="mm" onChange={(v, t) => a.setChassis({ width: v }, t)} />
-            <Slider label="Depth" value={Math.round(chassis.depth)} min={150} max={600} step={5} unit="mm" onChange={(v, t) => a.setChassis({ depth: v }, t)} />
-            <Slider label="Height" value={Math.round(chassis.height)} min={25} max={140} step={1} unit="mm" onChange={(v, t) => a.setChassis({ height: v }, t)} />
+            <Slider label="Width" value={Math.round(chassis.width)} min={SIZE_LIMITS.width[0]} max={SIZE_LIMITS.width[1]} step={5} unit="mm" onChange={(v, t) => a.setChassis({ width: v }, t)} />
+            <Slider label="Depth" value={Math.round(chassis.depth)} min={SIZE_LIMITS.depth[0]} max={SIZE_LIMITS.depth[1]} step={5} unit="mm" onChange={(v, t) => a.setChassis({ depth: v }, t)} />
+            <Slider label="Height" value={Math.round(chassis.height)} min={SIZE_LIMITS.height[0]} max={SIZE_LIMITS.height[1]} step={1} unit="mm" onChange={(v, t) => a.setChassis({ height: v }, t)} />
             <Slider label="Corner radius" value={chassis.corner} min={0} max={40} step={1} unit="mm" onChange={(v, t) => a.setChassis({ corner: v }, t)} />
             <Slider label="Tilt" help="Slopes the top up toward the back." value={chassis.tilt} min={0} max={15} step={0.5} unit="°" onChange={(v, t) => a.setChassis({ tilt: v }, t)} />
           </>

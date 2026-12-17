@@ -1,40 +1,32 @@
 /* ---------- mobile ---------- */
 @media (max-width: 719.98px) {
-  .app { display: block; height: auto; min-height: 100dvh; overflow: visible; }
-  .stage { position: sticky; top: 0; height: var(--stage-h); z-index: 5; border-bottom: 1px solid var(--hairline); }
-  .stage-brand { top: 12px; left: 8px; max-width: calc(100% - 16px); gap: 0; }
-  .build-name { font-size: 19px; }
+  /* One screen, no page scroll: model on top, one view row, compact header, the options scroll, slim footer. */
+  :root { --stage-full: clamp(180px, 37dvh, 330px); --stage-slim: 120px; --stage-h: var(--stage-full); }
+  .app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  .stage { flex: none; height: var(--stage-full); transition: height 280ms var(--ease); }
+  /* the canvas keeps its size and the strip shows its middle, so shrinking is smooth and the model stays in view */
+  .stage-canvas { inset: auto 0; top: 50%; height: var(--stage-full); translate: 0 -50%; }
+  .stage[data-collapsed="true"] { height: var(--stage-slim); }
+  .stage-brand { top: 8px; left: 8px; max-width: calc(100% - 16px); gap: 0; transition: opacity var(--dur) var(--ease); }
+  .stage[data-collapsed="true"] .stage-brand { opacity: 0; pointer-events: none; }
+  .wordmark { font-size: 10px; }
+  .build-name { font-size: 17px; }
   .stage-hint { display: none; }
-  .toolbar { bottom: 8px; }
-  .tool, .tool-view { height: 44px; min-width: 40px; padding: 0 8px; }
-  .tool-sep { margin: 0 1px; }
-  .tool-selection {
-    position: absolute; right: 0; bottom: calc(100% + 8px); padding: 4px; border-radius: var(--pill);
-    background: #fff; box-shadow: var(--shadow-float), 0 0 0 1px rgba(0, 0, 0, 0.05);
-  }
-  .stage[data-club="true"] .tool-selection { background: #1c1c1e; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1); }
-  .tool-selection .tool-sep { display: none; }
-  .module { scroll-margin-top: calc(var(--stage-h) + 148px); }
-  .panel { display: block; border-left: 0; }
-  .panel-head { position: sticky; top: var(--stage-h); padding: 8px 16px 0; z-index: 6; }
-  .panel-top { min-height: 52px; gap: 8px; }
+  .module { scroll-margin-top: 12px; }
+  .panel { flex: 1; min-height: 0; display: flex; border-left: 0; }
+  .panel-head { padding: 4px 12px 0; }
+  .panel-top { min-height: 42px; gap: 8px; }
+  .panel-top > .segmented { order: 2; }
   .panel-status { gap: 8px; }
-  .panel-body { overflow: visible; }
-  .step { padding: 24px 16px 40px; gap: 32px; }
-  /* sticky footer with price and Next */
-  .panel-foot { position: sticky; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); gap: 8px; }
+  .step { padding: 20px 16px 32px; gap: 28px; }
+  /* one slim bar: Back, the estimate, Next */
+  .panel-foot { padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); gap: 8px; }
   .panel-foot .btn-quiet { padding: 0 10px 0 4px; }
-  .panel-foot .btn-primary { padding: 0 16px 0 20px; }
-  .foot-price { display: flex; flex-direction: column; align-items: flex-end; margin-left: auto; margin-right: 4px; line-height: 1.15; }
-  .foot-price .eyebrow { font-size: 10px; }
-  .foot-price-total { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
-  .tabs { margin: 2px 0 0; gap: 2px; }
-  .tab { min-height: 44px; padding: 8px 0 10px; }
-  .tabs-progress { margin: 0 -16px; }
-  .segment { padding: 0 10px; height: 36px; }
-  .ticker-total { font-size: 22px; }
-  .ticker-range { font-size: 11px; }
-  .check-pill { height: 36px; }
+  .panel-foot .btn-primary { padding: 0 14px 0 18px; }
+  .foot-price { margin-left: auto; min-width: 0; }
+  .tabs { margin: 0; gap: 2px; }
+  .tab { min-height: 38px; padding: 6px 0 9px; }
+  .tabs-progress { margin: 0 -12px; }
   .sheet { position: fixed; z-index: 30; }
   .sheet-head { padding: 20px 16px 12px; }
   .sheet-body { padding: 8px 16px calc(32px + env(safe-area-inset-bottom)); }
@@ -54,7 +46,6 @@
   .tiles[data-cols="5"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tiles[data-cols="3"], .tiles[data-cols="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-facts { grid-template-columns: 1fr 1fr; }
-  .popover { position: fixed; top: calc(var(--stage-h) + 72px); right: 8px; left: 8px; width: auto; padding: 20px; max-height: calc(100dvh - var(--stage-h) - 80px - env(safe-area-inset-bottom)); }
 }
 @media (max-width: 400px) {
   .tab { font-size: 12.5px; gap: 3px; }

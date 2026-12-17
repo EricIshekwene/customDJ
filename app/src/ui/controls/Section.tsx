@@ -30,13 +30,13 @@ export function Section({ title, hint, action, badge, children }: {
   );
 }
 
-export function Field({ label, help, inline, children }: {
-  label: string; help?: string; inline?: boolean; children: ReactNode;
+export function Field({ label, help, inline, tag, children }: {
+  label: string; help?: string; inline?: boolean; /** small note beside the label, e.g. "+$300 est." */ tag?: string; children: ReactNode;
 }) {
   return (
     <div className={inline ? 'field field-inline' : 'field'}>
       <div className="field-text">
-        <span className="field-label">{label}</span>
+        <span className="field-label">{label}{tag && <span className="price-tag num">{tag}</span>}</span>
         {help && <span className="field-help">{help}</span>}
       </div>
       <div className="field-control">{children}</div>

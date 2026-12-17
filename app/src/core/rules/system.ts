@@ -6,7 +6,8 @@ import { estimatePowerW } from '../pricing/engine';
 import { COST } from '../pricing/costTable';
 import { hasCap } from '../resolve';
 import type { Rule, SystemSpec } from '../types';
-import { ALL_BASES, addFix, anyChannelHas, firstFree, hasAudio, isEmpty, isStandalone, issue, rule } from './util';
+import { MAX_CHANNELS } from '../defaults';
+import { ALL_BASES, addFix, anyChannelHas, firstFreeUpTo, hasAudio, isEmpty, isStandalone, issue, rule, withFixes } from './util';
 
 const modeWord = (r: Parameters<Rule['check']>[0]): string => (r.build.system.mode === 'hybrid' ? 'hybrid' : 'standalone');
 
@@ -23,16 +24,30 @@ const standaloneDisplay: Rule = rule('standalone.display', ALL_BASES, (r) => {
   })];
 });
 
+/**
+ * Choosing a track without a laptop needs a browse knob or a touch screen. The text follows the parts:
+ * when the build has screens that are not touch screens it says so, and offers to make one a touch screen.
+ */
 const standaloneBrowse: Rule = rule('standalone.browse', ALL_BASES, (r) => {
   if (isEmpty(r) || !isStandalone(r)) return [];
-  // a browse knob or a touch screen (tap and swipe the library) both count
-  if (hasCap(r, 'browse.encoder') || hasCap(r, 'display.touch')) return [];
-  return [issue('standalone.browse', {
-    severity: 'error', category: 'system',
-    title: 'No way to choose a track',
-    detail: `In ${modeWord(r)} mode you pick music on the unit itself, so it needs a browse knob or a touch screen to scroll your library and load a track.`,
-    fix: addFix(r, 'browse', 'Add a browse section'),
-  })];
+  const screens = r.primitives.filter((p) => p.prim.kind === 'screen');
+  const touch = hasCap(r, 'display.touch') || screens.some((p) => p.prim.kind === 'screen' && p.prim.touch);
+  if (hasCap(r, 'browse.encoder') || touch) return [];
+  const screenMods = [...new Set(screens.map((p) => p.moduleId))].flatMap((id) => r.modules.filter((m) => m.placed.id === id));
+  // a screen part with a "touch" switch that is off can be turned into a touch screen with one tap
+  const canTouch = screenMods.find((m) => m.def.params.some((p) => p.key === 'touch' && p.type === 'toggle') && m.params.touch === false);
+  const n = screens.length;
+  const base = issue('standalone.browse', {
+    severity: 'error', category: 'system', moduleIds: screenMods.map((m) => m.placed.id),
+    title: n === 0 ? 'No way to choose a track' : n === 1 ? 'No way to choose a track: the screen is not touch' : 'No way to choose a track: the screens are not touch',
+    detail: n === 0
+      ? `In ${modeWord(r)} mode you pick music on the unit itself, so it needs a browse knob or a touch screen to scroll your library and load a track.`
+      : `In ${modeWord(r)} mode you pick music on the unit itself. Your ${n === 1 ? 'screen shows' : `${n} screens show`} the track but ${n === 1 ? 'is not a touch screen' : 'are not touch screens'}, so you cannot scroll or load from ${n === 1 ? 'it' : 'them'}. Add a browse knob${canTouch ? ', or make a screen a touch screen' : ''}.`,
+  });
+  return [withFixes(base, [
+    addFix(r, 'browse', 'Add a browse knob'),
+    canTouch ? { kind: 'setParam', moduleId: canTouch.placed.id, key: 'touch', value: true, label: 'Make the screen a touch screen' } : undefined,
+  ])];
 });
 
 const standaloneMedia: Rule = rule('standalone.media', ALL_BASES, (r) => {
@@ -94,7 +109,7 @@ const micControl: Rule = rule('system.mic-control', ALL_BASES, (r) => {
     severity: 'info', category: 'system',
     title: 'Mic input with no mic level control',
     detail: 'The microphone socket will work at a fixed level. Add a mic section if you want to set its volume from the faceplate.',
-    fix: addFix(r, 'mic', 'Add a mic section'),
+    fix: addFix(r, 'mic', 'Add a mic level knob'),
   })];
 });
 
@@ -179,7 +194,7 @@ const linkController: Rule = rule('system.link-controller', ALL_BASES, (r) => {
 const inputsNoChannels: Rule = rule('system.inputs-no-channels', ALL_BASES, (r) => {
   const { lineInputs, phonoInputs } = r.build.system;
   if (isEmpty(r) || !hasAudio(r) || lineInputs + phonoInputs <= 0 || r.channels.length > 0) return [];
-  const ch = firstFree(r.channels);
+  const ch = firstFreeUpTo(r.channels, MAX_CHANNELS) ?? 1;
   return [issue('system.inputs-no-channels', {
     severity: 'warning', category: 'system',
     title: 'External inputs but no channel strips',

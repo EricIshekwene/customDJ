@@ -1,12 +1,15 @@
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useBuilder } from '../../core/store';
 import type { Engraving } from '../../core/types';
-import { Swatches, TextField } from '../controls/Inputs';
+import { Swatches, Switch, TextField } from '../controls/Inputs';
 import { Field, Section, StepTitle } from '../controls/Section';
 import { Slider } from '../controls/Slider';
 import { Tiles } from '../controls/Tiles';
 import type { TileOption } from '../controls/Tiles';
 import { IconChevronDown, IconPlus, IconTrash } from '../icons';
+import { useEngraveFocus } from '../engraveFocus';
+import { deltaText, estimateOf } from '../Toast';
 
 const FONT_FACES: Record<Engraving['font'], string> = {
   sans: 'var(--font)',
@@ -58,7 +61,7 @@ function EngravingCard({ engraving, selected }: { engraving: Engraving; selected
         {selected && (
           <motion.div className="module-inspector" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
             <div className="inspector engrave-form">
-              <Field label="Text" help="Up to 40 characters."><TextField label="Engraving text" value={engraving.text} max={40} placeholder="Your name" onChange={(v, t) => set({ text: v }, t)} /></Field>
+              <Field label="Text" help="Up to 40 letters, numbers and signs. Emoji cannot be engraved."><TextField label="Engraving text" value={engraving.text} max={40} placeholder="Your name" engravable onChange={(v, t) => set({ text: v }, t)} /></Field>
               <Field label="Font"><div className="font-tiles"><Tiles label="Font" options={FONTS} value={engraving.font} onChange={(v) => set({ font: v })} columns={5} /></div></Field>
               <Field label="Style"><div className="style-tiles"><Tiles label="Style" options={STYLES} value={engraving.style} onChange={(v) => set({ style: v })} columns={3} /></div></Field>
               <Slider label="Size" value={engraving.size} min={3} max={30} step={0.5} unit="mm" onChange={(v, t) => set({ size: v }, t)} />
@@ -77,11 +80,69 @@ function EngravingCard({ engraving, selected }: { engraving: Engraving; selected
   );
 }
 
+const PLATTER_MAX = 32;
+
+/** Text around the platter of each jog wheel, edited here so nobody has to hunt for it in a part's advanced options. */
+function JogEngravings() {
+  const modules = useBuilder((s) => s.build.modules);
+  const jogs = useMemo(() => modules.filter((m) => m.type === 'jog').sort((a, b) => (a.deck ?? 1) - (b.deck ?? 1)), [modules]);
+  const texts = jogs.map((j) => (typeof j.params.engraving === 'string' ? j.params.engraving : ''));
+  const allSame = texts.every((t) => t === texts[0]);
+  // one text for every wheel is the usual wish, so it starts on unless the wheels already differ
+  const [together, setTogether] = useState(allSame);
+  const a = useBuilder.getState();
+  if (jogs.length === 0) return null;
+  const many = jogs.length > 1;
+  const all = many && together;
+  const write = (ids: string[], text: string, transient: boolean) => { for (const id of ids) a.setModuleParam(id, 'engraving', text, transient); };
+  const setAll = (on: boolean) => {
+    setTogether(on);
+    if (!on || allSame) return;
+    // switching on copies the first text that is filled in to every wheel, as one undo step
+    const text = texts.find((t) => t.trim()) ?? '';
+    a.beginGesture();
+    write(jogs.map((j) => j.id), text, true);
+    a.endGesture();
+  };
+  return (
+    <Section title="Jog wheels" hint="Text engraved around the platter. Up to 32 characters.">
+      <div className="jog-engrave">
+        {many && (
+          <Field label="Apply to all jog wheels" help="One text on every platter." inline>
+            <Switch label="Apply to all jog wheels" checked={together} onChange={setAll} />
+          </Field>
+        )}
+        {all ? (
+          <Field label={`All ${jogs.length} jog wheels`}>
+            <TextField label="Platter engraving for all jog wheels" value={texts[0]} max={PLATTER_MAX} placeholder="Your name" engravable onChange={(v, t) => write(jogs.map((j) => j.id), v, t)} />
+          </Field>
+        ) : jogs.map((j, i) => (
+          <Field key={j.id} label={`Deck ${j.deck ?? 1} jog wheel`}>
+            <TextField label={`Platter engraving, deck ${j.deck ?? 1}`} value={texts[i]} max={PLATTER_MAX} placeholder="Your name" engravable onChange={(v, t) => write([j.id], v, t)} />
+          </Field>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 export default function EngraveStep() {
   const engravings = useBuilder((s) => s.build.engravings);
   const selectedId = useBuilder((s) => s.selectedEngravingId);
-  const jogId = useBuilder((s) => s.build.modules.find((m) => m.type === 'jog')?.id);
+  const build = useBuilder((s) => s.build);
   const a = useBuilder.getState();
+  // tell the 3D stage which engraving is being worked on (its card is open), and nothing once the step is left
+  const focusId = selectedId && engravings.some((e) => e.id === selectedId) ? selectedId : null;
+  useEffect(() => { useEngraveFocus.getState().set(focusId); }, [focusId]);
+  useEffect(() => () => useEngraveFocus.getState().set(null), []);
+  // what one more engraving would add to the estimate, from the real engine
+  const addPrice = useMemo(() => {
+    try {
+      const d = estimateOf({ ...build, engravings: [...build.engravings, { id: 'price-probe', text: 'YOUR NAME', x: 0, y: 0, size: 7, rot: 0, font: 'sans', style: 'engraved', color: '#e9e9ee', letterSpacing: 0.12 }] }) - estimateOf(build);
+      return deltaText(d);
+    } catch { return ''; }
+  }, [build]);
+  const priceNote = addPrice ? `Each engraving adds about ${addPrice} to the estimate, a little more for longer text.` : '';
   return (
     <>
       <StepTitle lead="Engrave." tail="Sign your work." sub="Add a name or a short message anywhere on the faceplate." />
@@ -95,7 +156,7 @@ export default function EngraveStep() {
             <span className="engrave-empty-mark" aria-hidden="true">Aa</span>
             <p className="engrave-empty-title">No engravings yet.</p>
             <p className="engrave-empty-text">Put your name, a crew tag or a date on the faceplate. You choose the font, size and place.</p>
-            <button type="button" className="btn btn-primary" onClick={() => a.addEngraving()}><IconPlus size={16} />Add an engraving</button>
+            <button type="button" className="btn btn-primary" onClick={() => a.addEngraving()}><IconPlus size={16} />Add an engraving{addPrice && <span className="btn-price num">{addPrice} est.</span>}</button>
           </div>
         )}
         <ul className="module-list">
@@ -104,16 +165,12 @@ export default function EngraveStep() {
           </AnimatePresence>
         </ul>
         {engravings.length > 0 && (
-          <button type="button" className="btn btn-fill btn-block" onClick={() => a.addEngraving()}><IconPlus size={16} />Add an engraving</button>
+          <button type="button" className="btn btn-fill btn-block" onClick={() => a.addEngraving()}><IconPlus size={16} />Add an engraving{addPrice && <span className="btn-price num">{addPrice} est.</span>}</button>
         )}
+        {priceNote && <p className="option-price num">{priceNote}</p>}
       </Section>
 
-      <div className="note-card engrave-note">
-        <p>Want your name on the platter? Open a jog wheel and use Platter engraving.</p>
-        {jogId && (
-          <button type="button" className="btn btn-small btn-fill" onClick={() => { a.setStep('layout'); a.focusModule(jogId); }}>Open jog wheel</button>
-        )}
-      </div>
+      <JogEngravings />
     </>
   );
 }

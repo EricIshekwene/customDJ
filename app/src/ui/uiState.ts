@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { create } from 'zustand';
 import { useBuilder } from '../core/store';
 
@@ -6,6 +7,12 @@ interface UiState {
   catalogOpen: boolean;
   issuesOpen: boolean;
   toast: { id: number; text: string } | null;
+  /** phones: the model strip is slim while the options are scrolled */
+  stageCollapsed: boolean;
+  setStageCollapsed(v: boolean): void;
+  /** until this time (performance.now) scrolling does not shrink the model again: set when the user taps it open */
+  stageHold: number;
+  expandStage(): void;
   openCatalog(): void;
   openIssues(): void;
   closeSheets(): void;
@@ -17,6 +24,10 @@ export const useUi = create<UiState>((set, get) => ({
   catalogOpen: false,
   issuesOpen: false,
   toast: null,
+  stageCollapsed: false,
+  stageHold: 0,
+  expandStage: () => set({ stageCollapsed: false, stageHold: performance.now() + 600 }),
+  setStageCollapsed: (v) => { if (get().stageCollapsed !== v) set({ stageCollapsed: v }); },
   openCatalog: () => set({ catalogOpen: true, issuesOpen: false }),
   openIssues: () => set({ issuesOpen: true, catalogOpen: false }),
   closeSheets: () => set({ catalogOpen: false, issuesOpen: false }),
@@ -47,4 +58,24 @@ export function removeComponent(id: string): void {
   const wasSelected = s.selectedModuleId === id;
   s.removeModule(id);
   if (wasSelected) s.frame();
+}
+
+/** Phone portrait: the layout stacks (model on top, options below). */
+export const PHONE_QUERY = '(max-width: 719.98px)';
+/** The toolbar leaves the model and becomes one compact row under it: phones, and short landscape windows. */
+export const BAR_QUERY = '(max-width: 719.98px), (max-height: 520px)';
+/** Slim or short options panel: one-row header, Simple/Advanced moves into the step body. */
+export const COMPACT_QUERY = '(max-width: 1100px), (max-height: 600px)';
+
+/** Live media query match. */
+export function useMedia(query: string): boolean {
+  return useSyncExternalStore(
+    (notify) => {
+      const mq = window.matchMedia(query);
+      mq.addEventListener('change', notify);
+      return () => mq.removeEventListener('change', notify);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
 }

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useSpring, useTransform } from 'framer-motion';
-import { usePrice } from '../core/store';
+import { ANCHOR_CLASS_LABEL } from '../core/pricing/anchors';
+import { anchorClass } from '../core/pricing/engine';
+import { usePrice, useResolved } from '../core/store';
 import type { PriceBreakdown, PriceLine } from '../core/types';
 import { IconChevronDown } from './icons';
 import { FAST, usd } from './uiState';
@@ -58,6 +60,27 @@ function GroupRow({ label, lines }: { label: string; lines: PriceLine[] }) {
   );
 }
 
+/** Like for like: street prices of typical retail gear in the same class as the build, and why a one-off costs more. */
+export function CompareList({ price }: { price: PriceBreakdown }) {
+  const resolved = useResolved();
+  const klass = ANCHOR_CLASS_LABEL[anchorClass(resolved)];
+  if (price.anchors.length === 0) return null;
+  return (
+        <div className="price-compare">
+          <div>
+            <h4 className="price-subhead">Compare</h4>
+            <p className="price-caption">Street prices of typical retail {klass}, the same class as this build.</p>
+          </div>
+          <ul className="price-list">
+            {price.anchors.map((a) => (
+              <li key={a.label} className="price-row price-anchor"><span>{a.label}</span><span className="num">{usd(a.price)}</span></li>
+            ))}
+          </ul>
+          <p className="price-caption price-why">Why a custom build costs more: it is made one at a time in a small batch, with a faceplate cut just for your layout. Retail gear is made by the thousand.</p>
+        </div>
+  );
+}
+
 /** The full grouped breakdown. Used in the ticker popover (with its title) and inline on the Review step. */
 export function PriceBreakdownView({ price, titled }: { price: PriceBreakdown; titled?: boolean }) {
   const lb = price.weightKg * 2.20462;
@@ -85,19 +108,7 @@ export function PriceBreakdownView({ price, titled }: { price: PriceBreakdown; t
         <div><dt>Weight</dt><dd className="num">{price.weightKg.toFixed(1)} kg · {lb.toFixed(1)} lb</dd></div>
         <div><dt>Power</dt><dd className="num">{Math.round(price.powerW)} W</dd></div>
       </dl>
-      {price.anchors.length > 0 && (
-        <div className="price-compare">
-          <div>
-            <h4 className="price-subhead">Compare</h4>
-            <p className="price-caption">Typical street prices for comparable gear</p>
-          </div>
-          <ul className="price-list">
-            {price.anchors.map((a) => (
-              <li key={a.label} className="price-row price-anchor"><span>{a.label}</span><span className="num">{usd(a.price)}</span></li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <CompareList price={price} />
       <p className="price-note">{ESTIMATE_NOTE}</p>
     </div>
   );

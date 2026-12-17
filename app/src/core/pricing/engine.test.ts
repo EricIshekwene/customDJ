@@ -4,7 +4,8 @@ import { brandPattern, completeController, deckModules, make, makeBuild, mod, re
 import { resolveBuild } from '../resolve';
 import { ANCHORS } from './anchors';
 import { COST } from './costTable';
-import { estimatePowerW, estimateWeightKg, priceBuild, pricePrimitive } from './engine';
+import { anchorClass, estimatePowerW, estimateWeightKg, priceBuild, pricePrimitive } from './engine';
+import { partPrice } from './partPrice';
 
 beforeAll(() => registerTestModules());
 
@@ -121,9 +122,11 @@ describe('priceBuild', () => {
     expect(id('assembly:jogs')!.cost).toBeCloseTo(COST.assembly.perJog, 2);
   });
 
-  it('anchors: up to three reference points for the same base, nearest in price', () => {
-    const p = price(make('controller', completeController()));
-    const pool = ANCHORS.filter((a) => a.base === 'controller');
+  it('anchors: up to three reference points of the same class of gear, nearest in price', () => {
+    const r = make('controller', completeController());
+    const p = priceBuild(r);
+    const pool = ANCHORS.filter((a) => a.cls === anchorClass(r));
+    expect(pool.length).toBeGreaterThan(0);
     expect(p.anchors).toHaveLength(Math.min(3, pool.length));
     for (const a of p.anchors) {
       expect(pool.some((x) => x.label === a.label && x.price === a.price)).toBe(true);
@@ -132,6 +135,23 @@ describe('priceBuild', () => {
     const worstPicked = Math.max(...p.anchors.map((a) => Math.abs(a.price - p.total)));
     const rest = pool.filter((x) => !p.anchors.some((a) => a.label === x.label && a.price === x.price));
     for (const x of rest) expect(Math.abs(x.price - p.total)).toBeGreaterThanOrEqual(worstPicked);
+  });
+
+  it('anchors: a plain two-deck controller is only compared with two-deck controllers', () => {
+    const r = make('controller', completeController());
+    expect(anchorClass(r)).toBe('ctl-2');
+    const pool = ANCHORS.filter((a) => a.cls === 'ctl-2');
+    for (const a of priceBuild(r).anchors) expect(pool.some((x) => x.label === a.label)).toBe(true);
+  });
+
+  it('every class has at least two anchors, and a part price is stable and never negative', () => {
+    for (const cls of ['ctl-2', 'ctl-4', 'ctl-motor', 'aio-2', 'aio-4', 'player', 'mixer-2', 'mixer-4']) {
+      expect(ANCHORS.filter((a) => a.cls === cls).length).toBeGreaterThanOrEqual(2);
+    }
+    const type = completeController()[0].type;
+    expect(partPrice(type)).toBeGreaterThan(0);
+    expect(partPrice(type)).toBe(partPrice(type));
+    expect(partPrice('no-such-part')).toBe(0);
   });
 });
 

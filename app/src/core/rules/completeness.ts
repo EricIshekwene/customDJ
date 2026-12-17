@@ -2,9 +2,10 @@
  * COMPLETENESS — does this build have what it needs to work as an instrument?
  * Errors only for builds that cannot work; warnings for things a DJ will regret; info for valid but unusual choices.
  */
+import { MAX_CHANNELS } from '../defaults';
 import type { Issue, Rule } from '../types';
 import {
-  ALL_BASES, addFix, anyChannelHas, channelHas, deckHas, decksOf, firstFree, hasAudio, isEmpty, isStandalone, issue, listNums, rule, subjectHave,
+  ALL_BASES, addFix, anyChannelHas, channelHas, count, deckHas, decksOf, firstFree, firstFreeUpTo, hasAudio, isEmpty, isStandalone, issue, listNums, rule, subjectHave, withFixes,
 } from './util';
 
 const NOUN = { controller: 'controller', player: 'player', mixer: 'mixer' } as const;
@@ -12,7 +13,7 @@ const NOUN = { controller: 'controller', player: 'player', mixer: 'mixer' } as c
 const empty: Rule = rule('build.empty', ALL_BASES, (r) => {
   if (!isEmpty(r)) return [];
   const base = r.build.base;
-  const first = base === 'mixer' ? 'a channel strip' : base === 'player' ? 'a jog wheel or transport section' : 'a deck section';
+  const first = base === 'mixer' ? 'a channel strip' : base === 'player' ? 'a jog wheel or play and cue buttons' : 'a deck section';
   return [issue('build.empty', {
     severity: 'error', category: 'completeness',
     title: `Your ${NOUN[base]} is a blank canvas`,
@@ -25,62 +26,90 @@ const needsDeck: Rule = rule('controller.needs-deck', ['controller'], (r) => {
   return [issue('controller.needs-deck', {
     severity: 'error', category: 'completeness',
     title: 'Your controller has no deck',
-    detail: 'A controller needs at least one deck: the controls that start, stop and steer a track. Add a transport section to create deck 1.',
-    fix: addFix(r, 'transport', 'Add play and cue for deck 1', { deck: 1 }),
+    detail: 'A controller needs at least one deck: the controls that start, stop and steer a track. Add play and cue buttons to create deck 1.',
+    fix: addFix(r, 'transport', 'Add play and cue buttons to deck 1', { deck: 1 }),
   })];
 });
 
-const deckPlay: Rule = rule('deck.play', ALL_BASES, (r) => decksOf(r)
-  .filter((d) => !deckHas(r, d, 'deck.play'))
-  .map((d) => issue('deck.play', {
-    subject: d, deck: d, severity: 'error', category: 'completeness',
-    title: `Deck ${d} has no play button`,
-    detail: 'Without a play button you cannot start or stop the track on this deck. Put it anywhere you like, but it has to be there.',
-    fix: addFix(r, 'transport', `Add play and cue to deck ${d}`, { deck: d }),
-  })));
+/**
+ * One issue for every deck that misses the same thing, with the decks named ("Decks 3 and 4 have no play button")
+ * and one fix per deck, instead of one identical row per deck.
+ */
+function perDeck(
+  ruleId: string, r: Parameters<Rule['check']>[0], decks: number[],
+  init: { severity: Issue['severity']; missing: string; detail: string; fix: (deck: number) => ReturnType<typeof addFix> },
+): Issue[] {
+  if (decks.length === 0) return [];
+  const one = decks.length === 1;
+  const base = issue(ruleId, {
+    subject: decks.join('+'), deck: one ? decks[0] : undefined, severity: init.severity, category: 'completeness',
+    moduleIds: r.modules.filter((m) => m.def.scope === 'deck' && decks.includes(m.placed.deck ?? 1)).map((m) => m.placed.id),
+    title: `${subjectHave('Deck', decks)} ${init.missing}`,
+    detail: one ? init.detail : init.detail.replace(/\bthis deck\b/g, 'those decks'),
+  });
+  return [{ ...withFixes(base, decks.map((d) => init.fix(d))), decks } as Issue];
+}
 
-const deckCue: Rule = rule('deck.cue', ALL_BASES, (r) => decksOf(r)
-  .filter((d) => !deckHas(r, d, 'deck.cue'))
-  .map((d) => issue('deck.cue', {
-    subject: d, deck: d, severity: r.build.base === 'player' ? 'error' : 'warning', category: 'completeness',
-    title: `Deck ${d} has no cue button`,
-    detail: r.build.base === 'player'
-      ? 'A player needs a cue button to set and jump back to the start point of a track. It is how you line up the next mix.'
-      : 'The cue button sets and jumps back to the start point of a track. Without it, lining up the next mix is slow and fiddly.',
-    fix: addFix(r, 'transport', `Add play and cue to deck ${d}`, { deck: d }),
-  })));
+/**
+ * A deck with neither play nor cue gets ONE row ("no play or cue buttons"): both come from the same part and
+ * the same fix, so two rows with the same button would read like a repeat. deck.cue covers decks that can play.
+ */
+const deckPlay: Rule = rule('deck.play', ALL_BASES, (r) => {
+  const noPlay = decksOf(r).filter((d) => !deckHas(r, d, 'deck.play'));
+  const neither = noPlay.filter((d) => !deckHas(r, d, 'deck.cue'));
+  const playOnly = noPlay.filter((d) => deckHas(r, d, 'deck.cue'));
+  const fix = (d: number): ReturnType<typeof addFix> => addFix(r, 'transport', `Add play and cue buttons to deck ${d}`, { deck: d });
+  return [
+    ...perDeck('deck.play', r, neither, {
+      severity: 'error', missing: 'no play or cue buttons',
+      detail: 'Without a play button you cannot start or stop the track on this deck, and without cue you cannot line up the next mix. Put them anywhere you like, but they have to be there.',
+      fix,
+    }),
+    ...perDeck('deck.play', r, playOnly, {
+      severity: 'error', missing: 'no play button',
+      detail: 'Without a play button you cannot start or stop the track on this deck. Put it anywhere you like, but it has to be there.',
+      fix,
+    }),
+  ];
+});
 
-const deckTempo: Rule = rule('deck.tempo', ALL_BASES, (r) => decksOf(r)
-  .filter((d) => !deckHas(r, d, 'deck.tempo'))
-  .map((d) => issue('deck.tempo', {
-    subject: d, deck: d, severity: 'warning', category: 'completeness',
-    title: `Deck ${d} has no tempo control`,
-    detail: 'Without a tempo fader you cannot match speeds by hand. You would rely on the sync button for every mix.',
-    fix: addFix(r, 'tempo', `Add a tempo fader to deck ${d}`, { deck: d }),
-  })));
+const deckCue: Rule = rule('deck.cue', ALL_BASES, (r) => perDeck('deck.cue', r, decksOf(r).filter((d) => deckHas(r, d, 'deck.play') && !deckHas(r, d, 'deck.cue')), {
+  severity: r.build.base === 'player' ? 'error' : 'warning', missing: 'no cue button',
+  detail: r.build.base === 'player'
+    ? 'A player needs a cue button to set and jump back to the start point of a track. It is how you line up the next mix.'
+    : 'The cue button sets and jumps back to the start point of a track. Without it, lining up the next mix is slow and fiddly.',
+  fix: (d) => addFix(r, 'transport', `Add play and cue buttons to deck ${d}`, { deck: d }),
+}));
+
+const deckTempo: Rule = rule('deck.tempo', ALL_BASES, (r) => perDeck('deck.tempo', r, decksOf(r).filter((d) => !deckHas(r, d, 'deck.tempo')), {
+  severity: 'warning', missing: 'no tempo control',
+  detail: 'Without a tempo fader you cannot match speeds by hand. You would rely on the sync button for every mix.',
+  fix: (d) => addFix(r, 'tempo', `Add a tempo fader to deck ${d}`, { deck: d }),
+}));
 
 const deckNudge: Rule = rule('deck.nudge', ALL_BASES, (r) => {
   const player = r.build.base === 'player';
-  return decksOf(r)
-    .filter((d) => (player ? !deckHas(r, d, 'deck.jog') : !deckHas(r, d, 'deck.jog') && !deckHas(r, d, 'deck.pitchBend')))
-    .map((d) => issue('deck.nudge', {
-      subject: d, deck: d, severity: 'warning', category: 'completeness',
-      title: player ? `Deck ${d} has no jog wheel` : `Deck ${d} has no jog or pitch bend`,
-      detail: player
-        ? 'The jog wheel is how you nudge a track into time, scratch and find a spot quickly. A player without one is hard to mix on.'
-        : 'You have no way to nudge a track forward or back to keep two beats together, or to scratch. Add a jog wheel or pitch bend buttons.',
-      fix: addFix(r, 'jog', `Add a jog wheel to deck ${d}`, { deck: d }),
-    }));
+  const decks = decksOf(r).filter((d) => (player ? !deckHas(r, d, 'deck.jog') : !deckHas(r, d, 'deck.jog') && !deckHas(r, d, 'deck.pitchBend')));
+  return perDeck('deck.nudge', r, decks, {
+    severity: 'warning', missing: player ? 'no jog wheel' : 'no jog or pitch bend',
+    detail: player
+      ? 'The jog wheel is how you nudge a track into time, scratch and find a spot quickly. A player without one is hard to mix on.'
+      : 'You have no way to nudge a track forward or back to keep two beats together, or to scratch. Add a jog wheel or pitch bend buttons.',
+    fix: (d) => addFix(r, 'jog', `Add a jog wheel to deck ${d}`, { deck: d }),
+  });
 });
 
-const deckHotcues: Rule = rule('deck.hotcues', ['controller'], (r) => r.decks
-  .filter((d) => !deckHas(r, d, 'deck.hotcues') && !deckHas(r, d, 'deck.pads'))
-  .map((d) => issue('deck.hotcues', {
-    subject: d, deck: d, severity: 'info', category: 'completeness',
-    title: `Deck ${d} has no hot cues or pads`,
-    detail: 'That is a valid, minimal layout. Pads let you jump to saved points in a track and trigger loops or samples, if you want them later.',
-    fix: addFix(r, 'pads', `Add performance pads to deck ${d}`, { deck: d }),
-  })));
+const deckHotcues: Rule = rule('deck.hotcues', ['controller'], (r) => perDeck('deck.hotcues', r, r.decks.filter((d) => !deckHas(r, d, 'deck.hotcues') && !deckHas(r, d, 'deck.pads')), {
+  severity: 'info', missing: 'no hot cues or pads',
+  detail: 'That is a valid, minimal layout. Pads let you jump to saved points in a track and trigger loops or samples, if you want them later.',
+  fix: (d) => addFix(r, 'pads', `Add performance pads to deck ${d}`, { deck: d }),
+}));
+
+/** "Add a channel strip" on the next free channel, or nothing when every channel up to the limit is taken */
+function stripFix(r: Parameters<Rule['check']>[0], label: string): ReturnType<typeof addFix> {
+  const ch = firstFreeUpTo(r.channels, MAX_CHANNELS);
+  return ch === undefined ? undefined : addFix(r, 'channel-strip', label, { channel: ch });
+}
 
 /** number of mixer channels that actually have a volume fader */
 const fadedChannels = (r: Parameters<Rule['check']>[0]): number[] => r.channels.filter((c) => channelHas(r, c, 'mix.channelFader'));
@@ -92,23 +121,33 @@ const blend: Rule = rule('mix.blend', ['controller'], (r) => {
     severity: 'error', category: 'completeness',
     title: 'No way to blend between your decks',
     detail: 'With two or more decks you need a crossfader or a volume fader per channel to move from one track to the next. Right now there is neither.',
-    fix: addFix(r, 'crossfader', 'Add a crossfader') ?? addFix(r, 'channel-strip', 'Add a channel strip', { channel: firstFree(r.channels) }),
+    fix: addFix(r, 'crossfader', 'Add a crossfader') ?? stripFix(r, 'Add a channel strip'),
   })];
 });
 
+/**
+ * Fewer channel strips than decks. The strip we offer follows the deck that needs it:
+ * deck 4 without a strip gets channel 4, not "the next free number".
+ */
 const channelsPerDeck: Rule = rule('mix.channels-per-deck', ['controller'], (r) => {
   const decks = r.decks.length;
   const strips = r.channels.length;
   if (decks < 2 || strips >= decks) return [];
-  const ch = firstFree(r.channels);
-  const fourOnTwo = decks >= 4 && strips > 0 && strips <= 2;
+  const missing = r.decks.filter((d) => !r.channels.includes(d));
+  const ch = missing.find((d) => d <= MAX_CHANNELS) ?? firstFreeUpTo(r.channels, MAX_CHANNELS);
+  const forDeck = ch !== undefined && missing.includes(ch);
+  const sharing = decks >= 4 && strips > 0 && strips * 2 <= decks;
+  const title = sharing ? `${decks} decks share only ${count(strips, 'channel strip')}`
+    : strips === 0 ? 'Your decks have no channel strips'
+      : missing.length > 0 && missing.length <= decks - strips ? `${subjectHave('Deck', missing)} no channel strip`
+        : `${decks} decks but only ${count(strips, 'channel strip')}`;
   return [issue('mix.channels-per-deck', {
-    severity: 'warning', category: 'workflow',
-    title: fourOnTwo ? `${decks} decks share only ${strips} channel strip${strips === 1 ? '' : 's'}` : strips === 0 ? 'Your decks have no channel strips' : `${decks} decks but only ${strips} channel strip${strips === 1 ? '' : 's'}`,
-    detail: fourOnTwo
-      ? 'Four decks on two channels means switching layers mid-mix, so you cannot set the level and EQ of every deck at once. Add a strip for each deck.'
-      : 'Each deck normally gets its own channel strip (level, EQ, headphone cue) so you can shape every track separately. Add one per deck.',
-    fix: addFix(r, 'channel-strip', `Add a channel strip for channel ${ch}`, { channel: ch }),
+    severity: 'warning', category: 'workflow', deck: forDeck ? ch : undefined,
+    title,
+    detail: sharing
+      ? `${decks} decks on ${count(strips, 'channel strip')} means switching layers mid-mix, so you cannot set the level and EQ of every deck at once. Add a strip for each deck.`
+      : 'Each deck normally gets its own channel strip (level, EQ, headphone cue) with the same number, so you can shape every track separately. Add one per deck.',
+    fix: ch === undefined ? undefined : addFix(r, 'channel-strip', forDeck ? `Add a channel strip for deck ${ch}` : `Add a channel strip for channel ${ch}`, { channel: ch }),
   })];
 });
 
@@ -122,7 +161,7 @@ const masterLevel: Rule = rule('mix.master-level', ['controller', 'mixer'], (r) 
     detail: mixer
       ? 'A mixer needs a master level knob to set how loud the main output is. Without it you cannot control the room volume.'
       : 'Your build has its own sound card but no master level knob, so you could only change the main volume in software or on the speakers.',
-    fix: addFix(r, 'master', 'Add a master section'),
+    fix: addFix(r, 'master', 'Add a master level knob'),
   })];
 });
 
@@ -132,8 +171,8 @@ const headphoneCue: Rule = rule('mix.headphone-cue', ['controller'], (r) => {
   const level = r.globalCaps.has('mix.headphoneLevel');
   if (cueButtons && level) return [];
   const fix = !level
-    ? addFix(r, 'master', 'Add a master section with headphone level')
-    : addFix(r, 'channel-strip', 'Add a channel strip with a cue button', { channel: firstFree(r.channels) });
+    ? addFix(r, 'master', 'Add master and headphone level knobs')
+    : stripFix(r, 'Add a channel strip with a cue button');
   return [issue('mix.headphone-cue', {
     severity: 'warning', category: 'completeness',
     title: "You can't pre-listen in headphones",
@@ -161,7 +200,7 @@ const playerMultiDeck: Rule = rule('player.multi-deck', ['player'], (r) => {
   return [issue('player.multi-deck', {
     severity: 'info', category: 'workflow',
     title: 'This player is becoming an all-in-one',
-    detail: `You have controls for ${r.decks.length} decks on one player. That is allowed, but you will also want a mixer section to blend them.`,
+    detail: `You have controls for ${r.decks.length} decks on one player. That is allowed. To blend them on this unit, add a crossfader or a channel strip for each deck.`,
   })];
 });
 
@@ -204,7 +243,7 @@ const mixerHeadphoneLevel: Rule = rule('mix.headphone-level', ['mixer'], (r) => 
     severity: 'warning', category: 'completeness',
     title: 'No headphone volume control',
     detail: 'You need a headphone level knob to hear the next track clearly over the room. Add it to the master section.',
-    fix: addFix(r, 'master', 'Add a master section with headphone level'),
+    fix: addFix(r, 'master', 'Add master and headphone level knobs'),
   })];
 });
 
@@ -219,7 +258,8 @@ const mixerNoCrossfader: Rule = rule('mixer.no-crossfader', ['mixer'], (r) => {
 });
 
 const mixerMidiOnly: Rule = rule('mixer.midi-only', ['mixer'], (r) => {
-  if (isEmpty(r) || hasAudio(r)) return [];
+  // standalone and hybrid playback need a sound card: that is an error from standalone.audio, so no "valid choice" note here
+  if (isEmpty(r) || hasAudio(r) || isStandalone(r)) return [];
   return [issue('mixer.midi-only', {
     severity: 'info', category: 'system',
     title: 'This mixer sends control messages only',
@@ -228,13 +268,20 @@ const mixerMidiOnly: Rule = rule('mixer.midi-only', ['mixer'], (r) => {
   })];
 });
 
+/**
+ * A mixer that carries decks has become an all-in-one. The name (describeBuild) and the checklist (deck rows)
+ * already follow that, so there is no "you added decks" note. What is worth saying is the one thing that usually
+ * comes next: a deck with no channel strip of the same number.
+ */
 const mixerHasDecks: Rule = rule('mixer.has-decks', ['mixer'], (r) => {
-  if (r.decks.length === 0) return [];
-  return [issue('mixer.has-decks', {
-    severity: 'info', category: 'workflow',
-    title: 'Deck controls on a mixer',
-    detail: `You added deck controls for deck${r.decks.length === 1 ? '' : 's'} ${listNums(r.decks)}. That is your call: they will steer DJ software or linked players from the mixer.`,
-  })];
+  const noStrip = r.decks.filter((d) => d <= MAX_CHANNELS && !r.channels.includes(d));
+  if (noStrip.length === 0) return [];
+  const base = issue('mixer.has-decks', {
+    severity: 'info', category: 'workflow', deck: noStrip.length === 1 ? noStrip[0] : undefined,
+    title: `${subjectHave('Deck', noStrip)} no channel strip of ${noStrip.length === 1 ? 'its' : 'their'} own`,
+    detail: `With decks on board this mixer works as an all-in-one, and each deck normally plays through the channel strip with the same number. There is no channel ${listNums(noStrip)} yet. Skip this if ${noStrip.length === 1 ? 'that deck' : 'those decks'} only steer software.`,
+  });
+  return [withFixes(base, noStrip.map((d) => addFix(r, 'channel-strip', `Add a channel strip for deck ${d}`, { channel: d })))];
 });
 
 export const completenessRules: Rule[] = [

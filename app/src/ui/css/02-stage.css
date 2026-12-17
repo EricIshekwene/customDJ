@@ -30,6 +30,8 @@
 }
 .tool-group { display: flex; align-items: center; gap: 2px; flex: none; }
 .tool-selection { overflow: hidden; }
+/* the three selection tools keep their place in the row: dimmed until a part is selected, so no button ever shifts */
+.tool-selection[data-active="false"] .tool { opacity: 0.3; }
 .tool {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   height: 36px; min-width: 36px; padding: 0 9px; border-radius: var(--pill);
@@ -62,6 +64,9 @@
     background: #fff; box-shadow: var(--shadow-float), 0 0 0 1px rgba(0, 0, 0, 0.05);
   }
   .tool-selection .tool-sep { display: none; }
+  /* lifted out of the row here, so it can come and go without moving anything */
+  .tool-selection { transition: opacity var(--dur) var(--ease), translate var(--dur) var(--ease); }
+  .tool-selection[data-active="false"] { opacity: 0; translate: 0 6px; pointer-events: none; visibility: hidden; transition: opacity var(--dur) var(--ease), translate var(--dur) var(--ease), visibility 0s var(--dur); }
 }
 
 /* club lighting: neutral near-black chrome, hairlines at 10 percent white, no coloured glow */
@@ -96,4 +101,57 @@
   .tool-play-sep { display: none; }
   .stage[data-club="true"] .tool-play { background: #1c1c1e; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1); }
   .stage[data-club="true"] .tool-play .segmented { background: transparent; }
+}
+
+/* the 3D view takes keyboard focus (arrows, R, Delete act on the selected part) */
+.stage-canvas:focus { outline: none; }
+.stage-canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 6px; }
+
+/* ---------- compact view bar: the toolbar as one row outside the model (phones, short landscape windows) ---------- */
+.viewbar {
+  position: relative; z-index: 7; flex: none; display: flex; align-items: center; gap: 6px; min-width: 0;
+  min-height: 44px; padding: 3px 8px; background: var(--bg); border-top: 1px solid var(--hairline);
+}
+.viewbar .tool-play { position: static; padding: 0; background: none; box-shadow: none; flex: none; }
+.viewbar .tool-play .segmented { background: var(--fill-2); }
+.viewbar .tool-play .segment { height: 32px; padding: 0 11px; font-size: 13px; }
+.viewbar .tool { height: 38px; min-width: 38px; padding: 0; color: var(--text); }
+.bar-space { flex: 1; min-width: 0; }
+.bar-menu { position: relative; flex: none; }
+.bar-btn {
+  display: inline-flex; align-items: center; gap: 3px; height: 36px; padding: 0 9px 0 13px; border-radius: var(--pill);
+  background: var(--fill); color: var(--text); font-size: 13px; font-weight: 500; white-space: nowrap;
+  transition: background var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.bar-btn svg { color: var(--text-2); flex: none; }
+.bar-btn:hover:not(:disabled), .bar-btn[aria-expanded="true"] { background: var(--fill-2); }
+.bar-btn:disabled { opacity: 0.4; }
+.bar-btn:focus-visible, .bar-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bar-pop {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; display: flex; flex-direction: column; min-width: 208px; padding: 6px;
+  background: #fff; border-radius: 14px; box-shadow: var(--shadow-pop), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+.bar-pop[data-align="end"] { left: auto; right: 0; }
+.bar-item {
+  display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 14px 0 12px; border-radius: 9px;
+  font-size: 15px; color: var(--text); text-align: left; white-space: nowrap;
+}
+.bar-item svg { flex: none; color: var(--text-2); }
+.bar-item:hover, .bar-item:active { background: var(--fill); }
+.bar-item[aria-checked="true"] { font-weight: 600; }
+.bar-item[aria-checked="true"]::after {
+  content: ""; margin-left: auto; width: 6px; height: 11px; border: solid var(--accent); border-width: 0 2px 2px 0; rotate: 45deg; translate: -2px -2px;
+}
+.bar-item[data-danger="true"], .bar-item[data-danger="true"] svg { color: var(--error); }
+.bar-rule { height: 1px; margin: 5px 10px; background: var(--hairline); }
+/* side by side with a short window: the bar is at the bottom of the screen, so its menus open upwards */
+@media (min-width: 720px) {
+  .bar-pop { top: auto; bottom: calc(100% + 8px); }
+  .viewbar { padding: 3px 12px; }
+}
+@media (max-width: 359.98px) {
+  .bar-btn svg { display: none; }
+  .bar-btn { padding: 0 11px; }
+  .viewbar { gap: 4px; padding: 3px 6px; }
+  .viewbar .tool-play .segment { padding: 0 9px; }
 }

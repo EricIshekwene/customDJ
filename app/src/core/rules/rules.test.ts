@@ -2,18 +2,32 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { estimatePowerW } from '../pricing/engine';
 import { COST } from '../pricing/costTable';
 import { resolveBuild } from '../resolve';
-import type { Build, Issue, ResolvedBuild, Verdict } from '../types';
+import { MAX_CHANNELS, MAX_DECKS } from '../defaults';
+import { describeBuild } from '../describe';
+import type { Build, Engraving, Issue, ResolvedBuild } from '../types';
 import { RULES, validate } from './index';
+import type { RichIssue, RichVerdict } from './index';
+
+type Verdict = RichVerdict;
 import { brandPattern, completeController, deckModules, make, mod, registerTestModules } from './testkit';
 
 beforeAll(() => registerTestModules());
 
-const byRule = (v: Verdict, ruleId: string): Issue[] => v.issues.filter((i) => i.ruleId === ruleId);
-const one = (v: Verdict, ruleId: string): Issue => {
+const byRule = (v: Verdict, ruleId: string): RichIssue[] => v.issues.filter((i) => i.ruleId === ruleId);
+const one = (v: Verdict, ruleId: string): RichIssue => {
   const found = byRule(v, ruleId);
   expect(found, `expected exactly one ${ruleId} issue, got: ${v.issues.map((i) => i.id).join(', ')}`).toHaveLength(1);
   return found[0];
 };
+const eng = (id: string, x: number, y: number, more: Partial<Engraving> = {}): Engraving => ({
+  id, text: 'MY RIG', x, y, size: 6, rot: 0, font: 'sans', style: 'inlay', color: '#ffffff', letterSpacing: 0.12, ...more,
+});
+/** what the store does with an updateEngraving fix */
+function applyEngravingFix(b: Build, i: Issue): Build {
+  const fix = i.fix;
+  if (!fix || fix.kind !== 'updateEngraving') throw new Error(`no engraving fix on ${i.id}`);
+  return { ...b, engravings: b.engravings.map((e) => (e.id === fix.engravingId ? { ...e, ...fix.patch } : e)) };
+}
 const errorsOf = (v: Verdict): string[] => v.issues.filter((i) => i.severity === 'error').map((i) => i.id);
 
 const BRANDS = brandPattern();
@@ -38,7 +52,23 @@ function checkHygiene(v: Verdict): void {
   expect(v.score).toBeGreaterThanOrEqual(0);
   expect(v.score).toBeLessThanOrEqual(100);
   expect(v.checklist.length).toBeGreaterThanOrEqual(6);
-  expect(v.checklist.length).toBeLessThanOrEqual(9);
+  expect(v.checklist.length).toBeLessThanOrEqual(12);
+  // never the same headline twice (user testing A3, C3)
+  const titles = v.issues.map((i) => `${i.ruleId}|${i.title}`);
+  expect(new Set(titles).size, titles.join('\n')).toBe(titles.length);
+  // one measure of completeness (A5) and two words for the UI (B10)
+  expect(v.done).toBe(v.checklist.filter((c) => c.done).length);
+  expect(v.total).toBe(v.checklist.length);
+  expect(v.score).toBe(Math.round((v.done / v.total) * 100));
+  expect(v.issueCount).toBe(v.errors + v.warnings);
+  expect(v.suggestions).toBe(v.issues.filter((i) => i.severity === 'info').length);
+  for (const i of v.issues) {
+    expect(i.level).toBe(i.severity === 'info' ? 'suggestion' : 'issue');
+    if (i.fixes) expect(i.fixes[0]).toEqual(i.fix);
+  }
+  // real places and plain words only (A4, A9)
+  const words = [...v.issues.flatMap((i) => [i.title, i.detail, ...(i.fixes ?? (i.fix ? [i.fix] : [])).map((f) => f.label)]), ...v.checklist.flatMap((c) => [c.label, c.hint, c.fix?.label ?? ''])].join(' | ');
+  expect(words).not.toMatch(/system settings|transport section|a transport|\u2014/i);
 }
 
 function check(r: ResolvedBuild): Verdict {
@@ -52,7 +82,7 @@ describe('rule registry', () => {
     const ids = RULES.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const r of RULES) expect(r.bases.length).toBeGreaterThan(0);
-    expect(RULES).toHaveLength(51); // keep in step with the count in knowledge/05-validity-rules.md
+    expect(RULES).toHaveLength(53); // keep in step with the count in knowledge/05-validity-rules.md
   });
 });
 
@@ -84,10 +114,17 @@ describe('controller completeness', () => {
     const i = one(v, 'deck.play');
     expect(i.id).toBe('deck.play:2');
     expect(i.severity).toBe('error');
-    expect(i.title).toBe('Deck 2 has no play button');
+    // play and cue come from the same part: one row with one button, not two rows with the same button
+    expect(i.title).toBe('Deck 2 has no play or cue buttons');
     expect(i.deck).toBe(2);
     expect(i.fix).toMatchObject({ kind: 'addModule', type: 'transport', deck: 2 });
-    expect(one(v, 'deck.cue').severity).toBe('warning');
+    expect(byRule(v, 'deck.cue')).toHaveLength(0);
+    // a deck that can play but has no cue still gets the cue warning; one that has cue but no play, the play error
+    const noCue = check(make('controller', completeController().map((m) => (m.type === 'transport' && m.deck === 2 ? { ...m, params: { cue: false } } : m))));
+    expect(one(noCue, 'deck.cue')).toMatchObject({ severity: 'warning', title: 'Deck 2 has no cue button' });
+    expect(byRule(noCue, 'deck.play')).toHaveLength(0);
+    const noPlay = check(make('controller', completeController().map((m) => (m.type === 'transport' && m.deck === 2 ? { ...m, params: { play: false } } : m))));
+    expect(one(noPlay, 'deck.play').title).toBe('Deck 2 has no play button');
     const item = v.checklist.find((c) => c.id === 'play-cue')!;
     expect(item.done).toBe(false);
     expect(item.fix).toMatchObject({ kind: 'addModule', type: 'transport', deck: 2 });
@@ -181,8 +218,8 @@ describe('player', () => {
 
   it('a player with only global sections still asks for play and cue', () => {
     const v = check(make('player', [mod('browse')]));
-    expect(one(v, 'deck.play').id).toBe('deck.play:1');
-    expect(one(v, 'deck.cue').severity).toBe('error');
+    expect(one(v, 'deck.play')).toMatchObject({ id: 'deck.play:1', severity: 'error', title: 'Deck 1 has no play or cue buttons' });
+    expect(v.checklist.find((c) => c.id === 'play-cue')).toMatchObject({ done: false, hint: 'Add play and cue buttons.' });
   });
 
   it('two decks on a player is just a note', () => {
@@ -235,19 +272,26 @@ describe('mixer', () => {
     expect(one(v, 'mixer.no-crossfader').severity).toBe('info');
   });
 
-  it('MIDI-only mixer is a note; deck sections on a mixer are a note', () => {
+  it('MIDI-only mixer is a note; a deck on a mixer joins the checklist instead of raising a note', () => {
     const v = check(make('mixer', [...strips(2), mod('master'), mod('transport', { deck: 1 })], { system: { audio: 'none', headphones: [] } }));
     expect(one(v, 'mixer.midi-only')).toMatchObject({ severity: 'info', fix: { kind: 'setSystem', patch: { audio: '4-in-4-out' } } });
     expect(v.errors).toBe(0);
-    expect(one(v, 'mixer.has-decks').severity).toBe('info');
+    // the "deck controls on a mixer, that is your call" note is gone: the name and the checklist say it (user testing B2)
+    expect(byRule(v, 'mixer.has-decks')).toHaveLength(0);
+    expect(v.checklist.map((c) => c.id)).toContain('play-cue');
     // once a mixer carries a deck, that deck is checked like any other (user testing B1)
     expect(byRule(v, 'deck.tempo')).toHaveLength(1);
   });
 
   it('a deck on a mixer base still needs play and cue', () => {
     const v = check(make('mixer', [...strips(2), mod('master'), mod('jog', { deck: 1 }), mod('jog', { deck: 2 })]));
-    expect(byRule(v, 'deck.play')).toHaveLength(2);
-    expect(byRule(v, 'deck.cue')).toHaveLength(2);
+    // one row for both decks, with both named and one fix per deck (user testing A3)
+    const play = one(v, 'deck.play');
+    expect(play.title).toBe('Decks 1 and 2 have no play or cue buttons');
+    expect(play.decks).toEqual([1, 2]);
+    expect(play.detail).toContain('those decks');
+    expect(play.fixes?.map((f) => f.label)).toEqual(['Add play and cue buttons to deck 1', 'Add play and cue buttons to deck 2']);
+    expect(byRule(v, 'deck.cue')).toHaveLength(0);
     expect(v.errors).toBeGreaterThan(0);
   });
 });
@@ -434,7 +478,8 @@ describe('fit rules', () => {
   });
 
   it('too big but already tight: warning without a do-nothing fix', () => {
-    const mods = [1, 2, 3, 4].flatMap((d) => deckModules(d, { size: 240 }));
+    // one part that is wider than a flight case on its own, so no arrangement can make the unit smaller
+    const mods = [mod('transport', { deck: 1 }), mod('pads', { deck: 1, params: { size: 240, count: 4 } })];
     const r = make('controller', mods);
     expect(r.build.chassis.width).toBeGreaterThan(900);
     const i = one(check(r), 'fit.too-big');
@@ -443,19 +488,25 @@ describe('fit rules', () => {
     expect(byRule(validate(r), 'fit.unused-space')).toHaveLength(0);
   });
 
-  it('an engraving centred off the faceplate: warning without a fix', () => {
+  it('an engraving that leaves the faceplate: warning with a fix that brings it back', () => {
     const b = make('controller', completeController()).build;
-    const eng = (id: string, x: number, y: number) => ({ id, text: 'MY RIG', x, y, size: 6, rot: 0, font: 'sans' as const, style: 'engraved' as const, color: '#ffffff' });
-    const inside = check(resolveBuild({ ...b, engravings: [eng('e1', b.chassis.width / 2, b.chassis.depth - 1)] as Build['engravings'] }));
+    const inside = check(resolveBuild({ ...b, engravings: [eng('e1', b.chassis.width / 2, b.chassis.depth - 8)] }));
     expect(byRule(inside, 'fit.engraving-off-plate')).toHaveLength(0);
-    const off = check(resolveBuild({ ...b, engravings: [eng('e1', 20, 20), eng('e2', b.chassis.width + 40, 20), eng('e3', 20, -5)] as Build['engravings'] }));
+    const off = check(resolveBuild({ ...b, engravings: [eng('e1', b.chassis.width / 2, b.chassis.depth - 8), eng('e2', b.chassis.width + 40, 20, { text: 'TWO' }), eng('e3', 20, -5, { text: 'THREE' }), eng('e4', 4, 30, { text: 'FOUR' })] }));
     const found = byRule(off, 'fit.engraving-off-plate');
-    expect(found.map((i) => i.id)).toEqual(['fit.engraving-off-plate:e2', 'fit.engraving-off-plate:e3']);
+    expect(found.map((i) => i.id)).toEqual(['fit.engraving-off-plate:e2', 'fit.engraving-off-plate:e3', 'fit.engraving-off-plate:e4']);
     for (const i of found) {
       expect(i.severity).toBe('warning');
-      expect(i.fix).toBeUndefined();
+      expect(i.step).toBe('engrave');
+      expect(i.fix).toMatchObject({ kind: 'updateEngraving', label: 'Move it back onto the faceplate' });
       expect(i.detail).toContain('Engrave step');
     }
+    // pressing every fix leaves nothing off the plate
+    let fixed = off;
+    let build = { ...b, engravings: [eng('e1', b.chassis.width / 2, b.chassis.depth - 8), eng('e2', b.chassis.width + 40, 20, { text: 'TWO' }), eng('e3', 20, -5, { text: 'THREE' }), eng('e4', 4, 30, { text: 'FOUR' })] };
+    for (const i of found) build = applyEngravingFix(build, i);
+    fixed = check(resolveBuild(build));
+    expect(byRule(fixed, 'fit.engraving-off-plate')).toHaveLength(0);
   });
 
   it('a very heavy build gets a note', () => {
@@ -510,12 +561,49 @@ describe('ergonomics and workflow', () => {
     expect(one(check(make('controller', mods, { system: { mode: 'standalone', power: 'dc-adapter', mediaSlots: 1 } })), 'workflow.stems').severity).toBe('warning');
   });
 
-  it('two unique sections on the same deck: warning with a remove fix for the extra', () => {
+  it('C2: a second copy on one deck offers "move it to the next free deck" first, then "remove"', () => {
     const mods = [...completeController(), mod('transport', { id: 'extra', deck: 2 })];
     const i = one(check(make('controller', mods)), 'workflow.duplicate');
     expect(i.id).toBe('workflow.duplicate:extra');
     expect(i.severity).toBe('warning');
-    expect(i.fix).toMatchObject({ kind: 'removeModule', moduleId: 'extra' });
+    expect(i.title).toBe('Deck 2 has 2 transports');
+    expect(i.fix).toMatchObject({ kind: 'assign', moduleId: 'extra', deck: 3, label: 'Move one to deck 3' });
+    expect(i.fixes?.[1]).toMatchObject({ kind: 'removeModule', moduleId: 'extra', label: 'Remove the extra one' });
+    // no deck left: only "remove" is on offer
+    const full = Array.from({ length: MAX_DECKS }, (_, d) => mod('transport', { deck: d + 1 }));
+    const none = one(check(make('controller', [...full, mod('transport', { id: 'x', deck: 1 })])), 'workflow.duplicate');
+    expect(none.fix).toMatchObject({ kind: 'removeModule', moduleId: 'x' });
+    // a second master section cannot move anywhere
+    expect(one(check(make('controller', [...completeController(), mod('master', { id: 'm2' })])), 'workflow.duplicate').fix).toMatchObject({ kind: 'removeModule', moduleId: 'm2' });
+  });
+
+  it('C3: five jog wheels on deck 1 are ONE warning with the right count', () => {
+    const extras = [1, 2, 3, 4].map((n) => mod('jog', { id: `j${n}`, deck: 1 }));
+    const v = check(make('controller', [...completeController(), ...extras]));
+    const i = one(v, 'workflow.duplicate');
+    expect(i.title).toBe('Deck 1 has 5 jog wheels');
+    expect(i.moduleIds).toHaveLength(5);
+    expect(i.deck).toBe(1);
+    expect(i.fix).toMatchObject({ kind: 'assign', moduleId: 'j4', deck: 3, label: 'Move one to deck 3' });
+    expect(i.fixes?.[1]).toMatchObject({ kind: 'removeModule', label: 'Remove one of the extras' });
+  });
+
+  it('A3: the same note on two decks is one note that names both decks and has an action', () => {
+    const mods = completeController().map((m) => (m.type === 'tempo' ? { ...m, params: { travel: 45 } } : m.type === 'pads' ? { ...m, params: { size: 18 } } : m));
+    const v = check(make('controller', mods));
+    const tempo = one(v, 'ergo.short-tempo');
+    expect(tempo.title).toBe('Decks 1 and 2 have a 45 mm tempo fader');
+    expect(tempo.level).toBe('suggestion');
+    expect(tempo.moduleIds).toHaveLength(2);
+    expect(tempo.fix).toMatchObject({ kind: 'setParam', key: 'travel', value: 100, label: 'Use a 100 mm fader on deck 1' });
+    expect(tempo.fixes).toHaveLength(2);
+    // any other rule that reports once per part is merged the same way
+    const pads = one(v, 'ergo.small-pads');
+    expect(pads.title).toBe('Decks 1 and 2: 18 mm pads are too small to play');
+    expect(pads.moduleIds).toHaveLength(2);
+    // one deck only: named, no "decks"
+    const single = one(check(make('controller', completeController().map((m) => (m.type === 'tempo' && m.deck === 2 ? { ...m, params: { travel: 45 } } : m)))), 'ergo.short-tempo');
+    expect(single).toMatchObject({ title: 'Deck 2 has a 45 mm tempo fader', deck: 2, fix: { label: 'Use a longer fader' } });
   });
 
   it('unknown section types are reported, not dropped silently', () => {
@@ -552,13 +640,16 @@ describe('checklist and score', () => {
     expect(v.checklist.every((c) => c.done && c.fix === undefined)).toBe(true);
   });
 
-  it('required items weigh double', () => {
+  it('A5: the score is the checklist: 8 of 9 done is 89, whatever the level of the open row', () => {
     const v = check(make('controller', completeController().filter((m) => m.type !== 'tempo')));
     const open = v.checklist.filter((c) => !c.done);
     expect(open.map((c) => c.id)).toEqual(['tempo']);
     expect(open[0].level).toBe('recommended');
-    const total = v.checklist.reduce((s, c) => s + (c.level === 'required' ? 2 : 1), 0);
-    expect(v.score).toBe(Math.round(((total - 1) / total) * 100));
+    expect([v.done, v.total]).toEqual([8, 9]);
+    expect(v.score).toBe(89);
+    const required = check(make('controller', completeController(), { system: { masterOut: [] } }));
+    expect(required.checklist.filter((c) => !c.done).map((c) => c.id)).toEqual(['master']);
+    expect(required.score).toBe(89);
   });
 
   it('every base has an ordered 6–9 item checklist with hints', () => {
@@ -568,5 +659,232 @@ describe('checklist and score', () => {
       expect(v.checklist.length).toBeLessThanOrEqual(9);
       for (const c of v.checklist) { expect(c.label.length).toBeGreaterThan(3); expect(c.hint.length).toBeGreaterThan(10); }
     }
+  });
+});
+
+describe('user testing round 1', () => {
+  const strips = (n: number) => Array.from({ length: n }, (_, i) => mod('channel-strip', { channel: i + 1 }));
+  const fullDeck = (deck: number) => [mod('transport', { deck }), mod('jog', { deck }), mod('tempo', { deck })];
+
+  it('A4: checklist hints name real steps of the app', () => {
+    for (const base of ['controller', 'player', 'mixer'] as const) {
+      const v = validate(make(base, []));
+      const system = v.checklist.find((c) => c.id === 'system')!;
+      expect(system.hint).toBe('Open the Connect step and check the power source and the sockets.');
+      expect(system.step).toBe('system');
+      for (const c of v.checklist) expect(c.hint).not.toMatch(/settings/i);
+    }
+    const media = validate(make('player', [mod('transport', { deck: 1 })], { system: { mediaSlots: 0 } })).checklist.find((c) => c.id === 'media')!;
+    expect(media.hint).toContain('Connect step');
+  });
+
+  it('A9: a missing play button is asked for in plain words, with the deck named', () => {
+    const mods = completeController().filter((m) => !(m.type === 'transport' && m.deck === 1));
+    const v = check(make('controller', mods));
+    const row = v.checklist.find((c) => c.id === 'play-cue')!;
+    expect(row.done).toBe(false);
+    expect(row.hint).toBe('Add play and cue buttons to deck 1.');
+    expect(row.fix).toMatchObject({ kind: 'addModule', type: 'transport', deck: 1, label: 'Add play and cue buttons to deck 1' });
+    const both = check(make('controller', completeController().filter((m) => m.type !== 'transport')));
+    expect(both.checklist.find((c) => c.id === 'play-cue')!.hint).toBe('Add play and cue buttons to decks 1 and 2.');
+  });
+
+  it('B2: a mixer that carries full decks is an all-in-one, and its checklist covers the decks', () => {
+    const plain = make('mixer', [...strips(4), mod('master')]);
+    expect(describeBuild(plain)).toMatchObject({ kind: 'mixer', label: 'Mixer', summary: '4 channels', changed: false });
+    expect(validate(plain).checklist.map((c) => c.id)).not.toContain('play-cue');
+
+    const r = make('mixer', [...strips(4), mod('master'), ...fullDeck(1), ...fullDeck(2)]);
+    expect(describeBuild(r)).toMatchObject({ kind: 'all-in-one', label: 'All-in-one', summary: '2 decks + 4 channels', title: 'All-in-one, 2 decks + 4 channels', changed: true });
+    const v = check(r);
+    expect(v.checklist.map((c) => c.id)).toEqual(['channels', 'trim', 'play-cue', 'jog', 'tempo', 'master', 'headphones', 'io', 'fit', 'system']);
+    expect(v.errors + v.warnings).toBe(0);
+    // no "deck controls on a mixer, that is your call" note: nothing to act on, so nothing is shown
+    expect(byRule(v, 'mixer.has-decks')).toHaveLength(0);
+    expect(v.issues.map((i) => `${i.title} ${i.detail}`).join(' ')).not.toMatch(/your call/i);
+
+    // a deck that is not finished keeps its own row open, with the deck named
+    const partial = check(make('mixer', [...strips(4), mod('master'), ...fullDeck(1), mod('transport', { deck: 2 }), mod('jog', { deck: 2 })]));
+    const tempo = partial.checklist.find((c) => c.id === 'tempo')!;
+    expect(tempo).toMatchObject({ done: false, hint: 'Add a tempo fader to deck 2.', fix: { kind: 'addModule', type: 'tempo', deck: 2 } });
+    expect(partial.score).toBeLessThan(100);
+
+    // decks without a matching channel: the note offers the strip that deck needs
+    const short = one(check(make('mixer', [...strips(2), mod('master'), ...fullDeck(1), ...fullDeck(4)])), 'mixer.has-decks');
+    expect(short).toMatchObject({ severity: 'info', title: 'Deck 4 has no channel strip of its own', deck: 4 });
+    expect(short.fix).toMatchObject({ kind: 'addModule', type: 'channel-strip', channel: 4, label: 'Add a channel strip for deck 4' });
+  });
+
+  it('B2: players and controllers are named after their parts too', () => {
+    expect(describeBuild(make('player', fullDeck(1))).kind).toBe('player');
+    expect(describeBuild(make('player', [...fullDeck(1), ...fullDeck(2)]))).toMatchObject({ kind: 'multi-player', summary: '2 decks, no mixer section' });
+    expect(describeBuild(make('player', [...fullDeck(1), ...fullDeck(2), ...strips(2)]))).toMatchObject({ kind: 'all-in-one', title: 'All-in-one, 2 decks + 2 channels' });
+    expect(describeBuild(make('controller', completeController()))).toMatchObject({ kind: 'controller', summary: '2 decks + 2 channels', changed: false });
+    // a controller with no mixer section says so, in the name and in the checklist
+    const bare = make('controller', [...fullDeck(1), ...fullDeck(2)]);
+    expect(describeBuild(bare).summary).toBe('2 decks, no mixer section');
+    expect(validate(bare).checklist.find((c) => c.id === 'blend')!.hint).toContain('no mixer section');
+    // a mixer with a jog but no play button is not an all-in-one yet
+    expect(describeBuild(make('mixer', [...strips(2), mod('jog', { deck: 1 })])).kind).toBe('mixer');
+  });
+
+  it('B8: no "control messages only is a valid choice" note next to "standalone needs a sound card"', () => {
+    const mods = [...strips(2), mod('master'), mod('main-display')];
+    for (const mode of ['standalone', 'hybrid'] as const) {
+      const v = check(make('mixer', mods, { system: { mode, audio: 'none', headphones: [], mediaSlots: 1 } }));
+      expect(one(v, 'standalone.audio').severity).toBe('error');
+      expect(byRule(v, 'mixer.midi-only')).toHaveLength(0);
+      expect(v.issues.map((i) => i.detail).join(' ')).not.toMatch(/valid choice/i);
+    }
+    expect(one(check(make('mixer', mods, { system: { mode: 'controller', audio: 'none', headphones: [] } })), 'mixer.midi-only').severity).toBe('info');
+  });
+
+  it('B9: "no way to choose a track" says what the screens on the build can do', () => {
+    const sys = { system: { mode: 'standalone' as const, mediaSlots: 1 } };
+    const base = [...strips(2), mod('master'), ...fullDeck(1), ...fullDeck(2)];
+    const none = one(check(make('mixer', base, sys)), 'standalone.browse');
+    expect(none.title).toBe('No way to choose a track');
+    // the catch-all checklist row says what is wrong and where to fix it
+    expect(check(make('mixer', [...base, mod('deck-display', { deck: 1 })], sys)).checklist.find((c) => c.id === 'system'))
+      .toMatchObject({ done: false, step: 'layout', hint: 'No way to choose a track: the screen is not touch. Fix it in the Layout step.' });
+    expect(check(make('mixer', base, sys)).checklist.find((c) => c.id === 'system')!.hint).toBe('Standalone playback needs a screen, and 1 more. Fix them in the Layout step.');
+    expect(none.detail).toContain('browse knob or a touch screen');
+    const two = one(check(make('mixer', [...base, mod('deck-display', { id: 's1', deck: 1 }), mod('deck-display', { id: 's2', deck: 2 })], sys)), 'standalone.browse');
+    expect(two.title).toBe('No way to choose a track: the screens are not touch');
+    expect(two.detail).toContain('Your 2 screens show the track but are not touch screens');
+    expect(two.moduleIds).toEqual(['s1', 's2']);
+    expect(two.fix).toMatchObject({ kind: 'addModule', type: 'browse', label: 'Add a browse knob' });
+    // a touch screen or a browse knob settles it
+    expect(byRule(check(make('mixer', [...base, mod('main-display')], sys)), 'standalone.browse')).toHaveLength(0);
+    expect(byRule(check(make('mixer', [...base, mod('deck-display', { deck: 1 }), mod('browse')], sys)), 'standalone.browse')).toHaveLength(0);
+  });
+
+  it('B10: a build whose only items are notes has zero issues and reads as complete', () => {
+    const mods = completeController().filter((m) => m.type !== 'browse');
+    const v = check(make('controller', mods, { system: { audio: 'none', headphones: [] } }));
+    expect(v.issues.length).toBeGreaterThan(0);
+    expect(v.issues.every((i) => i.level === 'suggestion')).toBe(true);
+    expect(v.issueCount).toBe(0);
+    expect(v.suggestions).toBe(v.issues.length);
+    expect(v.status).toBe(`Complete, ${v.suggestions} suggestion${v.suggestions === 1 ? '' : 's'}`);
+    expect(v.score).toBe(100);
+    const broken = check(make('controller', mods.filter((m) => m.type !== 'transport')));
+    expect(broken.issueCount).toBeGreaterThan(0);
+    expect(broken.status).toBe(`${broken.issueCount} issue${broken.issueCount === 1 ? '' : 's'}`);
+    expect(validate(make('controller', [])).status).toBe('Nothing here yet');
+  });
+
+  it('C1: six decks and six channels pass every rule that is not about size', () => {
+    const decks = Array.from({ length: MAX_DECKS }, (_, i) => i + 1);
+    const mods = [...decks.flatMap((d) => deckModules(d)), ...strips(MAX_CHANNELS), mod('master'), mod('crossfader'), mod('browse')];
+    const r = make('controller', mods);
+    expect(r.decks).toEqual(decks);
+    const v = check(r);
+    expect(v.issues.filter((i) => i.severity !== 'info' && i.category !== 'fit').map((i) => i.id)).toEqual([]);
+    expect(v.checklist.filter((c) => !c.done && c.id !== 'fit').map((c) => c.id)).toEqual([]);
+    expect(describeBuild(r).summary).toBe('6 decks + 6 channels');
+    // six decks on a mixer base work the same way
+    const mixer = check(make('mixer', [...decks.flatMap((d) => deckModules(d)), ...strips(MAX_CHANNELS), mod('master')]));
+    expect(mixer.issues.filter((i) => i.severity !== 'info' && i.category !== 'fit').map((i) => i.id)).toEqual([]);
+    // the "decks share strips" wording counts the decks it sees
+    const five = one(check(make('controller', [...[1, 2, 3, 4, 5].flatMap((d) => deckModules(d)), ...strips(2), mod('master'), mod('crossfader')])), 'mix.channels-per-deck');
+    expect(five.title).toBe('5 decks share only 2 channel strips');
+    expect(five.detail).toContain('5 decks on 2 channel strips');
+    expect(five.fix).toMatchObject({ channel: 3 });
+    // every strip taken: no fix that would ask for channel 7
+    const fullStrips = check(make('controller', [...deckModules(1), ...deckModules(2), ...strips(MAX_CHANNELS).map((m) => ({ ...m, params: { cue: false } })), mod('master')]));
+    expect(one(fullStrips, 'mix.headphone-cue').fix).toBeUndefined();
+  });
+
+  it('C5: the channel strip on offer follows the deck that needs it', () => {
+    const mods = [...deckModules(1), ...deckModules(2), ...deckModules(4), ...strips(2), mod('master'), mod('crossfader')];
+    const i = one(check(make('controller', mods)), 'mix.channels-per-deck');
+    expect(i.title).toBe('Deck 4 has no channel strip');
+    expect(i.deck).toBe(4);
+    expect(i.fix).toMatchObject({ kind: 'addModule', type: 'channel-strip', channel: 4, label: 'Add a channel strip for deck 4' });
+  });
+
+  it('D2: 40 characters at 30 mm run off the faceplate even with the centre in the middle', () => {
+    const r = make('controller', completeController());
+    const { width, depth } = r.build.chassis;
+    const long = eng('big', width / 2, depth / 2, { text: 'DJ LOVD '.repeat(5).trim().padEnd(40, 'X'), size: 30 });
+    expect([...long.text]).toHaveLength(40);
+    const b = { ...r.build, engravings: [long] };
+    const v = check(resolveBuild(b));
+    const off = one(v, 'fit.engraving-off-plate');
+    expect(off).toMatchObject({ severity: 'warning', level: 'issue', fix: { kind: 'updateEngraving', engravingId: 'big', label: 'Shrink it to fit' } });
+    expect(off.detail).toMatch(/about \d+ mm long/);
+    expect(v.score).toBe(100); // a warning about text does not reopen a checklist row, but the build no longer reads "complete"
+    expect(v.status).toMatch(/issue/);
+    const after = check(resolveBuild(applyEngravingFix(b, off)));
+    expect(byRule(after, 'fit.engraving-off-plate')).toHaveLength(0);
+  });
+
+  it('D2: an engraving under a control is reported with the part named and a "move to free space" fix', () => {
+    const r0 = make('controller', completeController());
+    // room at the front for the text to move to
+    const r = make('controller', r0.build.modules, { arrange: false, chassis: { depth: r0.build.chassis.depth + 60 } });
+    const knob = r.primitives.find((p) => p.prim.kind === 'encoder')!;
+    const b = { ...r.build, engravings: [eng('under', knob.fx, knob.fy)] };
+    const v = check(resolveBuild(b));
+    const hidden = one(v, 'fit.engraving-hidden');
+    expect(hidden.title).toBe('"MY RIG" is hidden under Browse');
+    expect(hidden.moduleIds).toEqual([knob.moduleId]);
+    expect(hidden.fix).toMatchObject({ kind: 'updateEngraving', engravingId: 'under', label: 'Move it to free space' });
+    const after = check(resolveBuild(applyEngravingFix(b, hidden)));
+    expect(after.issues.filter((i) => i.ruleId.includes('engraving')).map((i) => i.id)).toEqual([]);
+    // text in the open gap beside the controls of a section is fine
+    const jog = r.modules.find((m) => m.placed.type === 'jog')!;
+    const corner = check(resolveBuild({ ...r.build, engravings: [eng('c', jog.bounds.x + 6, jog.bounds.y + 5, { text: 'A', size: 4 })] }));
+    expect(byRule(corner, 'fit.engraving-hidden')).toHaveLength(0);
+  });
+
+  it('D5: text too close to the colour under it is flagged with a contrasting colour as the fix', () => {
+    const r = make('controller', completeController());
+    const at = { x: r.build.chassis.width / 2, y: r.build.chassis.depth - 8 };
+    const on = (faceColor: string, e: Partial<Engraving>, skin?: Build['chassis']['skin']): { b: Build; v: Verdict } => {
+      const b: Build = { ...r.build, chassis: { ...r.build.chassis, faceColor, ...(skin ? { skin } : {}) }, engravings: [eng('e', at.x, at.y, e)] };
+      return { b, v: check(resolveBuild(b)) };
+    };
+    // white print on a white faceplate
+    const white = on('#ffffff', { style: 'printed', color: '#e9e9ee' });
+    const w = one(white.v, 'look.engraving-contrast');
+    expect(w).toMatchObject({ severity: 'warning', fix: { kind: 'updateEngraving', patch: { color: '#161618' }, label: 'Use a dark colour' } });
+    expect(byRule(check(resolveBuild(applyEngravingFix(white.b, w))), 'look.engraving-contrast')).toHaveLength(0);
+    // dark inlay on a black faceplate
+    expect(one(on('#000000', { style: 'inlay', color: '#101012' }).v, 'look.engraving-contrast').fix).toMatchObject({ patch: { color: '#f2f2f4' }, label: 'Use a light colour' });
+    // a plain engraving on black: suggest an inlay with a light fill
+    const black = on('#000000', { style: 'engraved', color: '#ffffff' });
+    const e = one(black.v, 'look.engraving-contrast');
+    expect(e).toMatchObject({ severity: 'info', level: 'suggestion', fix: { patch: { style: 'inlay', color: '#f2f2f4' }, label: 'Fill it with a light colour' } });
+    expect(byRule(check(resolveBuild(applyEngravingFix(black.b, e))), 'look.engraving-contrast')).toHaveLength(0);
+    // fine: light print on dark, a plain engraving on a light plate, and the surface is the skin colour when a skin is on
+    expect(byRule(on('#1c1c1f', { style: 'printed', color: '#e9e9ee' }).v, 'look.engraving-contrast')).toHaveLength(0);
+    expect(byRule(on('#d8d8dc', { style: 'engraved' }).v, 'look.engraving-contrast')).toHaveLength(0);
+    const skinned = on('#1c1c1f', { style: 'printed', color: '#e9e9ee' }, { pattern: 'two-tone', colorA: '#f4f4f4', colorB: '#ff5a1f', scale: 1 });
+    expect(one(skinned.v, 'look.engraving-contrast').severity).toBe('warning');
+  });
+});
+
+describe('engraving size estimate', () => {
+  it('follows characters, size and letter spacing the way the faceplate texture draws them', async () => {
+    const { engravingSize, engravingRect } = await import('./util');
+    const base = { text: 'YOUR NAME', x: 100, y: 50, size: 7, rot: 0, font: 'sans', letterSpacing: 0 };
+    const plain = engravingSize(base);
+    // 9 characters at 7 mm cap height (font size 9.7 mm): between 50 and 70 mm wide
+    expect(plain.w).toBeGreaterThan(50);
+    expect(plain.w).toBeLessThan(70);
+    expect(plain.h).toBeCloseTo(8.4, 5);
+    // letter spacing is in em and sits between letters: 8 gaps of 0.12 × 9.72 mm
+    expect(engravingSize({ ...base, letterSpacing: 0.12 }).w - plain.w).toBeCloseTo(8 * 0.12 * (7 / 0.72), 5);
+    // width scales with size and with the number of characters
+    expect(engravingSize({ ...base, size: 14 }).w).toBeCloseTo(plain.w * 2, 5);
+    expect(engravingSize({ ...base, text: 'YOUR NAMEYOUR NAME' }).w).toBeCloseTo(plain.w * 2, 5);
+    expect(engravingSize({ ...base, text: '   ' })).toEqual({ w: 0, h: 0 });
+    // turned a quarter, width and height swap
+    const turned = engravingRect({ ...base, rot: 90 });
+    expect(turned.w).toBeCloseTo(plain.h, 5);
+    expect(turned.h).toBeCloseTo(plain.w, 5);
+    expect(turned.x + turned.w / 2).toBeCloseTo(100, 5);
   });
 });

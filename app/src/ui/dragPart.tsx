@@ -7,8 +7,10 @@ import { createPortal } from 'react-dom';
 import { create } from 'zustand';
 import { EDGE_MARGIN, GRID, findFreeSpot, snap } from '../core/arrange';
 import { rectsOverlap, resolveBuild, resolveModule } from '../core/resolve';
+import { priceBuild } from '../core/pricing/engine';
 import { useBuilder } from '../core/store';
 import type { Build, ModuleDef, PlacedModule, ResolvedBuild } from '../core/types';
+import { showUndoToast } from './Toast';
 import { useUi } from './uiState';
 
 export type DragPayload =
@@ -26,11 +28,20 @@ interface DragUi {
   over: boolean;
   /** landing footprint in client pixels, as an SVG points string */
   poly: string | null;
+  /** ok = lands under the pointer, snapped = lands on the nearest free spot (line from the pointer), blocked = no room, the drop is refused */
+  state: 'ok' | 'snapped' | 'blocked';
+  /** landing position in faceplate millimetres (top-left of the footprint) */
+  mm: { x: number; y: number } | null;
+  /** centre of the landing footprint in client pixels (end of the snap line) */
+  to: { x: number; y: number } | null;
+  hint: string;
 }
-const idle: DragUi = { active: false, label: '', x: 0, y: 0, over: false, poly: null };
+const idle: DragUi = { active: false, label: '', x: 0, y: 0, over: false, poly: null, state: 'ok', mm: null, to: null, hint: '' };
 export const usePartDrag = create<DragUi>(() => idle);
 
 const THRESHOLD = 6;
+/** touch: hold this long (ms) without moving before a row turns into a drag, so a swipe still scrolls the list */
+const LONG_PRESS = 320;
 
 /* the 3D helper lives in the lazy 3D chunk: fetch it on the first press, it is there long before the drop */
 type DropMaths = typeof import('../three/drop');
@@ -46,7 +57,39 @@ function resolvedNow(b: Build): ResolvedBuild {
 
 const clamp = (v: number, lo: number, hi: number): number => Math.min(Math.max(v, lo), Math.max(lo, hi));
 
-export interface DropPlan { x: number; y: number; w: number; h: number; deck?: number; channel?: number }
+export interface DropPlan {
+  x: number; y: number; w: number; h: number; deck?: number; channel?: number;
+  state: 'ok' | 'snapped' | 'blocked';
+  /** why a blocked plan is refused (shown as the hint and as the toast) */
+  reason?: string;
+}
+
+/** Decks (or channels) ordered by how close the drop is to the middle of the parts that already belong to each. */
+function slotsByDistance(r: ResolvedBuild, scope: 'deck' | 'channel', hx: number, hy: number, W: number): number[] {
+  const sum = new Map<number, { x: number; y: number; n: number }>();
+  for (const m of r.modules) {
+    if (m.def.scope !== scope) continue;
+    const n = (scope === 'deck' ? m.placed.deck : m.placed.channel) ?? 1;
+    const g = sum.get(n) ?? { x: 0, y: 0, n: 0 };
+    g.x += m.bounds.x + m.bounds.w / 2; g.y += m.bounds.y + m.bounds.h / 2; g.n++;
+    sum.set(n, g);
+  }
+  const side = hx < W / 2 ? 1 : 2;
+  if (scope === 'deck') {
+    // nothing to compare with: left half is deck 1, right half deck 2
+    if (sum.size === 0) return [side, side === 1 ? 2 : 1];
+    if (sum.size === 1) {
+      const [only, g] = [...sum.entries()][0];
+      const sameHalf = (g.x / g.n < W / 2) === (hx < W / 2);
+      const other = only === 1 ? 2 : 1;
+      return sameHalf ? [only, other] : [other, only];
+    }
+  }
+  return [...sum.entries()]
+    .map(([n, g]) => ({ n, d: Math.hypot(g.x / g.n - hx, (g.y / g.n - hy) * 0.5) }))
+    .sort((a, b) => a.d - b.d)
+    .map((e) => e.n);
+}
 
 /** Where the dragged part would land for a pointer at (cx, cy): null when the pointer is not over the model or the part cannot be added. */
 export function planDrop(p: DragPayload, cx: number, cy: number): DropPlan | null {
@@ -67,7 +110,7 @@ export function planDrop(p: DragPayload, cx: number, cy: number): DropPlan | nul
   } else {
     const def = p.def;
     if (def.scope === 'deck' || def.scope === 'channel') {
-      // same rule as the Add button (chosen slot, else the first free one), except that an unchosen deck follows the side of the drop
+      // the deck (or channel) follows the drop position: the nearest group of parts that already belong to one
       const count = def.scope === 'deck' ? 4 : 6;
       const used = new Set<number>();
       for (const m of b.modules) {
@@ -75,13 +118,15 @@ export function planDrop(p: DragPayload, cx: number, cy: number): DropPlan | nul
         const n = def.scope === 'deck' ? m.deck : m.channel;
         if (n) used.add(n);
       }
-      const firstFree = Array.from({ length: count }, (_, i) => i + 1).find((n) => !used.has(n)) ?? 1;
-      let slot = p.picked;
+      const order = slotsByDistance(r, def.scope, hit.x, hit.y, W);
+      // one-per-deck part and every deck near the drop has it: a deck chosen by hand on the card may start a new one, nothing else does
+      let slot = def.unique ? order.find((n) => !used.has(n)) : order[0];
+      if (slot == null && p.picked != null && !used.has(p.picked)) slot = p.picked;
+      if (slot == null && order.length === 0) slot = Array.from({ length: count }, (_, i) => i + 1).find((n) => !used.has(n));
       if (slot == null) {
-        const side = hit.x < W / 2 ? 1 : 2;
-        slot = def.scope === 'deck' && !(def.unique && used.has(side)) ? side : firstFree;
+        const noun = def.scope === 'deck' ? 'deck' : 'channel';
+        return { x: snap(hit.x - 20), y: snap(hit.y - 20), w: 40, h: 40, state: 'blocked', reason: `Every ${noun} here already has a ${def.name}. Pick a new ${noun} on its card first.` };
       }
-      if (def.unique && used.has(slot)) return null;
       if (def.scope === 'deck') deck = slot; else channel = slot;
     } else if (def.unique && b.modules.some((m) => m.type === def.type)) return null;
     const draft: PlacedModule = { id: '__drop', type: def.type, x: 0, y: 0, rot: 0, params: {}, deck, channel };
@@ -91,17 +136,26 @@ export function planDrop(p: DragPayload, cx: number, cy: number): DropPlan | nul
 
   // centre the footprint on the pointer, keep it on the faceplate, snap to the grid
   const lo = p.kind === 'add' ? EDGE_MARGIN : 0;
-  let x = clamp(snap(hit.x - w / 2), lo, Math.floor((W - w - lo) / GRID) * GRID);
-  let y = clamp(snap(hit.y - h / 2), lo, Math.floor((D - h - lo) / GRID) * GRID);
+  const x = clamp(snap(hit.x - w / 2), lo, Math.floor((W - w - lo) / GRID) * GRID);
+  const y = clamp(snap(hit.y - h / 2), lo, Math.floor((D - h - lo) / GRID) * GRID);
+  // a drop never grows the body: a part that is larger than the faceplate is refused
+  if (x + w > W || y + h > D) return { x, y, w, h, deck, channel, state: 'blocked', reason: 'Too big for this body. Make the body larger first.' };
   const others = r.modules.filter((m) => m.placed.id !== ignore).map((m) => m.bounds);
-  if (others.some((o) => rectsOverlap({ x, y, w, h }, o))) {
-    const spot = findFreeSpot(r, w, h, ignore, { x: clamp(hit.x, 0, W), y: clamp(hit.y, 0, D) });
-    // no room left: a new part may grow the body (the store does that), a moved part stays where it was
-    if (p.kind === 'move' && (spot.x + w > W || spot.y + h > D)) return null;
-    x = spot.x; y = spot.y;
-  }
-  return { x, y, w, h, deck, channel };
+  if (!others.some((o) => rectsOverlap({ x, y, w, h }, o))) return { x, y, w, h, deck, channel, state: 'ok' };
+  // the spot is taken: offer the nearest free spot when there is one close by, otherwise refuse
+  const spot = findFreeSpot(r, w, h, ignore, { x: clamp(hit.x, 0, W), y: clamp(hit.y, 0, D) });
+  const inside = spot.x >= 0 && spot.y >= 0 && spot.x + w <= W && spot.y + h <= D
+    && !others.some((o) => rectsOverlap({ x: spot.x, y: spot.y, w, h }, o));
+  const far = Math.hypot(spot.x + w / 2 - hit.x, spot.y + h / 2 - hit.y);
+  if (inside && far <= Math.max(w, h) / 2 + SNAP_REACH) return { x: spot.x, y: spot.y, w, h, deck, channel, state: 'snapped' };
+  return {
+    x, y, w, h, deck, channel, state: 'blocked',
+    reason: inside ? 'No room here. Drop on a free area.' : p.kind === 'add' ? 'The faceplate is full. Tap Add and the body grows to fit.' : 'No free space for it on the faceplate.',
+  };
 }
+
+/** how far (mm, beyond half the part) the landing spot may sit from the pointer before the drop is refused instead */
+const SNAP_REACH = 90;
 
 function outline(plan: DropPlan): string | null {
   if (!maths) return null;
@@ -114,16 +168,28 @@ function outline(plan: DropPlan): string | null {
   return pts.join(' ');
 }
 
+const money = (n: number): string => `${n < 0 ? '-' : '+'}$${Math.abs(Math.round(n)).toLocaleString('en-US')}`;
+
 function commitDrop(p: DragPayload, plan: DropPlan): boolean {
   const s = useBuilder.getState();
+  if (plan.state === 'blocked') {
+    useUi.getState().showToast(plan.reason ?? 'No room here. Drop on a free area.');
+    return false;
+  }
   if (p.kind === 'move') {
+    const name = resolvedNow(s.build).modules.find((m) => m.placed.id === p.id)?.def.name ?? 'Part';
     s.moveModule(p.id, plan.x, plan.y);
     s.select(p.id);
+    showUndoToast(`Moved ${name}`);
     return true;
   }
+  const before = priceBuild(resolvedNow(s.build)).total;
   const id = s.addModule(p.def.type, { deck: plan.deck, channel: plan.channel, x: plan.x, y: plan.y });
   if (!id) return false;
   s.setStep('layout');
+  const delta = priceBuild(resolveBuild(useBuilder.getState().build)).total - before;
+  const where = plan.deck != null ? ` to deck ${plan.deck}` : plan.channel != null ? ` to channel ${plan.channel}` : '';
+  showUndoToast(`Added ${p.def.name}${where} \u00b7 ${money(delta)} est.`);
   return true;
 }
 
@@ -142,13 +208,36 @@ export function beginPartDrag(e: ReactPointerEvent, payload: DragPayload, label:
   const pid = e.pointerId;
   const sx = e.clientX, sy = e.clientY;
   let active = false, cancelled = false, cover = false, raf = 0, lx = sx, ly = sy;
+  // touch: a swipe on the row scrolls the list. A drag starts from the drag handle (the icon) or after a long press.
+  const touch = e.pointerType === 'touch';
+  const onHandle = !!(e.target as HTMLElement).closest?.('.catalog-icon, .module-icon, [data-drag-handle]');
+  let armed = !touch || onHandle, timer = 0;
 
   const refresh = (): void => {
     raf = 0;
     if (!active || cancelled) return;
     const plan = planDrop(payload, lx, ly);
-    usePartDrag.setState({ active: true, label, x: lx, y: ly, over: !!plan, poly: plan ? outline(plan) : null });
+    usePartDrag.setState({
+      active: true, label, x: lx, y: ly, over: !!plan && plan.state !== 'blocked', poly: plan ? outline(plan) : null,
+      state: plan?.state ?? 'ok', mm: plan ? { x: plan.x, y: plan.y } : null,
+      to: plan && plan.state === 'snapped' && maths ? maths.plateToClient(plan.x + plan.w / 2, plan.y + plan.h / 2) : null,
+      hint: plan?.reason ?? '',
+    });
   };
+  const start = (): void => {
+    active = true;
+    window.getSelection()?.removeAllRanges();
+    // a sheet that lies over the model would hide the drop target: fade it for the length of the drag
+    const sheet = document.querySelector('.sheet')?.getBoundingClientRect();
+    const canvas = document.querySelector('.stage-canvas')?.getBoundingClientRect();
+    cover = !!sheet && !!canvas
+      && Math.min(sheet.right, canvas.right) - Math.max(sheet.left, canvas.left) > 40
+      && Math.min(sheet.bottom, canvas.bottom) - Math.max(sheet.top, canvas.top) > 40;
+    document.body.dataset.partDrag = cover ? 'cover' : 'on';
+    usePartDrag.setState({ ...idle, active: true, label, x: lx, y: ly });
+  };
+  // once a touch drag is live the page must not pan under it
+  const noPan = (ev: TouchEvent): void => { if (active && !cancelled && ev.cancelable) ev.preventDefault(); };
   const hide = (): void => {
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
@@ -156,6 +245,8 @@ export function beginPartDrag(e: ReactPointerEvent, payload: DragPayload, label:
     usePartDrag.setState(idle);
   };
   const off = (): void => {
+    window.clearTimeout(timer);
+    window.removeEventListener('touchmove', noPan);
     window.removeEventListener('pointermove', move, true);
     window.removeEventListener('pointerup', up, true);
     window.removeEventListener('pointercancel', abort, true);
@@ -167,16 +258,9 @@ export function beginPartDrag(e: ReactPointerEvent, payload: DragPayload, label:
     lx = ev.clientX; ly = ev.clientY;
     if (!active) {
       if (Math.hypot(lx - sx, ly - sy) <= THRESHOLD) return;
-      active = true;
-      window.getSelection()?.removeAllRanges();
-      // a sheet that lies over the model would hide the drop target: fade it for the length of the drag
-      const sheet = document.querySelector('.sheet')?.getBoundingClientRect();
-      const canvas = document.querySelector('.stage-canvas')?.getBoundingClientRect();
-      cover = !!sheet && !!canvas
-        && Math.min(sheet.right, canvas.right) - Math.max(sheet.left, canvas.left) > 40
-        && Math.min(sheet.bottom, canvas.bottom) - Math.max(sheet.top, canvas.top) > 40;
-      document.body.dataset.partDrag = cover ? 'cover' : 'on';
-      usePartDrag.setState({ active: true, label, x: lx, y: ly, over: false, poly: null });
+      // touch that moved before the long press ran out: it is a scroll, leave it to the browser
+      if (!armed) { off(); return; }
+      start();
     }
     ev.preventDefault();
     if (!raf) raf = requestAnimationFrame(refresh);
@@ -200,6 +284,16 @@ export function beginPartDrag(e: ReactPointerEvent, payload: DragPayload, label:
     cancelled = true;
     hide();
   };
+  if (touch) {
+    window.addEventListener('touchmove', noPan, { passive: false });
+    if (!armed) timer = window.setTimeout(() => {
+      if (active || cancelled) return;
+      armed = true;
+      start();
+      try { navigator.vibrate?.(8); } catch { /* not supported */ }
+      if (!raf) raf = requestAnimationFrame(refresh);
+    }, LONG_PRESS);
+  }
   window.addEventListener('pointermove', move, true);
   window.addEventListener('pointerup', up, true);
   window.addEventListener('pointercancel', abort, true);
@@ -214,11 +308,13 @@ export function PartDragLayer() {
   return createPortal(
     <div className="part-drag-layer" aria-hidden="true">
       {d.poly && (
-        <svg className="part-drag-outline" width="100%" height="100%">
+        <svg className="part-drag-outline" data-state={d.state} data-x={d.mm?.x} data-y={d.mm?.y} width="100%" height="100%">
+          {d.to && <line className="part-drag-link" x1={d.x} y1={d.y} x2={d.to.x} y2={d.to.y} />}
           <polygon points={d.poly} />
+          {d.to && <circle className="part-drag-dot" cx={d.to.x} cy={d.to.y} r="3.5" />}
         </svg>
       )}
-      <div className="part-drag-chip" data-over={d.over} style={{ transform: `translate3d(${Math.round(d.x + 14)}px, ${Math.round(d.y + 16)}px, 0)` }}>
+      <div className="part-drag-chip" data-over={d.over} data-state={d.poly ? d.state : undefined} style={{ transform: `translate3d(${Math.round(d.x + 14)}px, ${Math.round(d.y + 16)}px, 0)` }}>
         {d.label}
       </div>
     </div>,
@@ -230,10 +326,14 @@ export function PartDragLayer() {
 export function StageDropState() {
   const active = usePartDrag((s) => s.active);
   const over = usePartDrag((s) => s.over);
+  const state = usePartDrag((s) => s.state);
+  const hint = usePartDrag((s) => s.hint);
+  const shown = usePartDrag((s) => !!s.poly);
   if (!active) return null;
+  const blocked = shown && state === 'blocked';
   return (
-    <div className="stage-drop" data-over={over}>
-      <p className="stage-drop-hint" role="status">{over ? 'Drop to place' : 'Drag onto the model'}</p>
+    <div className="stage-drop" data-over={over} data-state={blocked ? 'blocked' : undefined}>
+      <p className="stage-drop-hint" role="status">{blocked ? hint || 'No room here' : over ? (state === 'snapped' ? 'Drop to place in the nearest free spot' : 'Drop to place') : 'Drag onto the model'}</p>
     </div>
   );
 }
