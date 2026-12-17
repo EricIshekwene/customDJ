@@ -1,0 +1,43 @@
+/* ---------- drag a part from the panel onto the 3D model ---------- */
+body[data-part-drag], body[data-part-drag] * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+/* a sheet that covers the model steps aside while the part is in the air */
+body[data-part-drag="cover"] .sheet { opacity: 0; pointer-events: none; transition: opacity 0.15s ease; }
+
+.catalog-card[data-draggable="true"] { cursor: grab; }
+.catalog-card[data-draggable="true"] button { cursor: pointer; }
+/* touch: the icon is the drag handle, the rest of the row still scrolls the list */
+.catalog-card[data-draggable="true"] .catalog-icon, .module-main .module-icon { touch-action: none; }
+.sheet-sub.drag-tip { font-size: 13px; }
+.tip.drag-tip { margin: 0; }
+
+.part-drag-layer { position: fixed; inset: 0; z-index: 1000; pointer-events: none; overflow: hidden; }
+.part-drag-outline { position: absolute; inset: 0; width: 100%; height: 100%; }
+.part-drag-outline polygon {
+  fill: color-mix(in srgb, var(--accent) 18%, transparent);
+  stroke: var(--accent); stroke-width: 2; stroke-linejoin: round;
+}
+.part-drag-chip {
+  position: absolute; top: 0; left: 0; max-width: 240px;
+  padding: 7px 12px; border-radius: var(--radius);
+  background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: var(--shadow-pop); opacity: 0.92;
+  will-change: transform;
+}
+.part-drag-chip[data-over="true"] { background: var(--accent); opacity: 1; }
+
+.stage-drop {
+  position: absolute; inset: 8px; z-index: 6; pointer-events: none;
+  border-radius: var(--radius-l);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+  transition: box-shadow 0.15s ease, background 0.15s ease;
+}
+.stage-drop[data-over="true"] { box-shadow: var(--ring); background: var(--accent-soft); }
+.stage-drop-hint {
+  position: absolute; left: 50%; top: 84px; transform: translateX(-50%);
+  margin: 0; padding: 8px 14px; border-radius: 999px;
+  background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap;
+  box-shadow: var(--shadow-pop);
+}
+.stage-drop[data-over="true"] .stage-drop-hint { background: var(--accent); }

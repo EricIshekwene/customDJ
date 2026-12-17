@@ -12,9 +12,9 @@ import { litOverride, usePlay } from '../play/store';
 import type { Chassis, Engraving, Look, ResolvedBuild, ResolvedModule } from '../core/types';
 import { PrimView } from './Prims';
 import {
-  CYL, D2R, FLAT, SANS, basic, cachedBig, envMats, cacheStats, halos, leds, live, lookMats, luminance, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows,
+  D2R, FLAT, SANS, basic, cachedBig, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows,
 } from './shared';
-import { PRINT_MARGIN, createFaceTextures, drawModulePrint, groundShadowTex, socketsNaturalWidth, socketsTex, woodTex } from './textures';
+import { createFaceTextures, drawModulePrint, grainTex, groundShadowTex, socketsNaturalWidth, socketsTex, woodTex } from './textures';
 
 const FEET = 3;
 export { stageHandles };
@@ -36,7 +36,7 @@ function Ticker({ look }: { look: Look }) {
   live.glow = look.glow;
   const targets = useMemo(() => ({ cap: new THREE.Color(), button: new THREE.Color(), pad: new THREE.Color() }), []);
   targets.cap.set(look.capColor); targets.button.set(look.buttonColor); targets.pad.set(look.padColor);
-  useLayoutEffect(() => { gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true; gl.domElement.style.touchAction = 'none'; }, [gl]);
+  useLayoutEffect(() => { stageHandles.memory = () => ({ ...gl.info.memory, ...cacheStats() }); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.04; gl.outputColorSpace = THREE.SRGBColorSpace; gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true; gl.domElement.style.touchAction = 'none'; }, [gl]);
   useEffect(() => { touchShadows(2); }, [stage, ch]);
   useLayoutEffect(() => {
     const c = key.current.shadow.camera;
@@ -161,7 +161,13 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
   const faceMat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#ffffff' }), []);
   const face = useMemo(() => createFaceTextures(), []);
   useEffect(() => () => { face.dispose(); bodyMat.dispose(); faceMat.dispose(); }, [face, bodyMat, faceMat]);
-  useLayoutEffect(() => { bodyMat.setValues(surfaceParams(ch.material, ch.finish)); bodyMat.needsUpdate = true; }, [bodyMat, ch.material, ch.finish]);
+  useLayoutEffect(() => {
+    const metal = ch.material === 'aluminum' || ch.material === 'steel';
+    // moulded / powder-coated shells carry a fine grain; lacquered and bare-metal ones stay smooth
+    const grain = ch.finish === 'gloss' ? 0 : metal ? (ch.finish === 'matte' ? 0.12 : 0.04) : ch.finish === 'matte' ? 0.3 : 0.14;
+    bodyMat.setValues({ ...surfaceParams(ch.material, ch.finish), bumpMap: grain ? grainTex(0.14) : null, bumpScale: grain });
+    bodyMat.needsUpdate = true;
+  }, [bodyMat, ch.material, ch.finish]);
   useLayoutEffect(() => {
     faceMat.setValues({ ...surfaceParams(ch.faceMaterial, ch.faceFinish), map: face.map, bumpMap: face.bump, bumpScale: 0.7 });
     faceMat.needsUpdate = true;
@@ -182,6 +188,8 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
   const cheekGeo = rrBox(8, ch.depth + 6, ch.height + 2.5, 2.5, 1.2, 3);
   const fx = ch.width / 2 - Math.max(22, ch.corner + 12), fz = ch.depth / 2 - Math.max(22, ch.corner + 12);
   const lightBody = luminance(ch.color) > 0.45;
+  const lightFace = luminance(ch.skin.pattern === 'none' ? ch.faceColor : ch.skin.colorA) > 0.45;
+  const scr = Math.max(6.2, ch.corner * 0.62);
   return (
     <group ref={group}>
       <mesh geometry={bodyGeo} material={bodyMat} castShadow receiveShadow />
@@ -192,7 +200,16 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
         <mesh key={s} geometry={cheekGeo} material={cheekMat} position={[s * (ch.width / 2 + 4), -1, 0]} castShadow receiveShadow />
       ))}
       {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => (
-        <mesh key={`${sx}${sz}`} geometry={CYL} material={std('foot', { color: '#070708', roughness: 0.9 })} position={[sx * fx, -FEET / 2, sz * fz]} scale={[9, FEET, 9]} />
+        <mesh key={`${sx}${sz}`} geometry={lathe('foot', [[0, 0], [7.6, 0], [9, 1], [9.4, FEET], [0, FEET]], 28)} material={std('foot', { color: '#0a0a0b', roughness: 0.92 })} position={[sx * fx, -FEET, sz * fz]} />
+      ))}
+      {/* base-plate seam: a hairline shadow gap around the shell */}
+      {bodyH > 16 && <mesh geometry={rrBox(ch.width + 0.1, ch.depth + 0.1, 0.55, ch.corner, 0, 1, 12)} material={std('seam', { color: '#030304', roughness: 0.9 })} position-y={4.2} />}
+      {/* faceplate fixing screws (hex socket heads) */}
+      {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => (
+        <group key={`s${sx}${sz}`} position={[sx * (ch.width / 2 - scr), bodyH + 1.2, sz * (ch.depth / 2 - scr)]}>
+          <mesh geometry={lathe('screwhead', [[1.9, 0], [1.9, 0.3], [1.55, 0.55], [0, 0.55]], 20)} material={lightFace ? std('screw:steel', { color: '#b9bcc3', metalness: 1, roughness: 0.3 }) : std('screw:black', { color: '#3a3b40', metalness: 1, roughness: 0.38 })} receiveShadow />
+          <mesh geometry={disc(0.85, 6)} material={std('screw:socket', { color: '#050506', roughness: 0.8 })} position-y={0.57} />
+        </group>
       ))}
       <Sockets r={r} light={lightBody} />
     </group>
@@ -275,7 +292,9 @@ function ModuleGroup({ rm, look, W, D, face }: { rm: ResolvedModule; look: Look;
   const onDown = (e: ThreeEvent<PointerEvent>): void => {
     if (e.button !== 0) return;
     const s = useBuilder.getState();
-    if (e.pointerType === 'touch' && s.selectedModuleId !== id) return;
+    // A drag that starts on a part orbits the camera unless that part is already selected:
+    // click to select, then drag to move. Stops parts moving by accident while orbiting.
+    if (s.selectedModuleId !== id) return;
     e.stopPropagation();
     if (stageHandles.controls) stageHandles.controls.enabled = false;
     const el = gl.domElement;
@@ -529,13 +548,18 @@ function Scene() {
     <>
       <Ticker look={r.build.look} />
       <Environment resolution={256} frames={1}>
-        <color attach="background" args={['#3b3d44']} />
-        <Lightformer form="rect" intensity={3.4} position={[0, 9, 1]} rotation-x={Math.PI / 2} scale={[16, 9, 1]} />
-        <Lightformer form="rect" intensity={2.4} position={[-11, 3, 3]} rotation-y={Math.PI / 2} scale={[12, 4, 1]} />
-        <Lightformer form="rect" intensity={1.6} position={[11, 3, -3]} rotation-y={-Math.PI / 2} scale={[12, 4, 1]} />
-        <Lightformer form="rect" intensity={3.2} position={[0, 4, -11]} scale={[14, 2.4, 1]} />
+        <color attach="background" args={['#34363d']} />
+        {/* large soft key overhead, slightly towards the viewer */}
+        <Lightformer form="rect" intensity={3.3} position={[-1, 9, 2]} rotation-x={Math.PI / 2} scale={[18, 11, 1]} />
+        {/* side fills: warm left, cooler right */}
+        <Lightformer form="rect" intensity={2.3} color="#fff6ea" position={[-11, 3, 3]} rotation-y={Math.PI / 2} scale={[12, 5, 1]} />
+        <Lightformer form="rect" intensity={1.5} color="#eaf1ff" position={[11, 3, -3]} rotation-y={-Math.PI / 2} scale={[12, 4, 1]} />
+        {/* rim strip behind: a crisp line on bevels, platter edges and gloss caps */}
+        <Lightformer form="rect" intensity={3.6} position={[0, 4, -11]} scale={[15, 2.2, 1]} />
         <Lightformer form="rect" intensity={0.9} position={[0, 3, 11]} rotation-y={Math.PI} scale={[16, 4, 1]} />
         <Lightformer form="ring" intensity={2.2} color="#dfe8ff" position={[7, 7, -6]} rotation-x={Math.PI / 2.4} scale={3} />
+        {/* ground bounce: the white sweep under the device lifts the undersides of knobs and chamfers */}
+        <Lightformer form="rect" intensity={0.55} color="#f1f1f5" position={[0, -6, 0]} rotation-x={-Math.PI / 2} scale={[30, 30, 1]} />
       </Environment>
       <CameraRig r={r} />
       <Ground ch={ch} />

@@ -69,7 +69,11 @@ export default function BaseStep() {
 
       <AnimatePresence initial={false}>
         {pending && (
-          <motion.div className="confirm" role="alertdialog" aria-label="Replace current build" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
+          <motion.div
+            className="confirm" role="alertdialog" aria-label="Replace current build" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
+            // the question opens under the cards: bring it into view, or the tap looks dead on a short window
+            onAnimationComplete={(def) => { if (typeof def === 'object' && def !== null && 'opacity' in def && def.opacity === 1) document.querySelector('.confirm')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }}
+          >
             <div className="confirm-inner">
               <div>
                 <p className="confirm-title">Replace your current build?</p>

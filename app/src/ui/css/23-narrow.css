@@ -23,3 +23,13 @@
   .tile.model-row { column-gap: 10px; }
 }
 @container phead (max-width: 400px) { .tab svg { display: none; } .tabs { gap: 0; } }
+
+/* three-across option tiles that carry a description wrapped to one or two words a line in a slim panel
+   (inspector "Loop style" at 340px): stack them so the hint reads as a sentence */
+@container pbody (max-width: 470px) {
+  .tiles[data-cols="3"]:has(.tile-hint) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .tiles[data-cols="3"]:has(.tile-hint) .tile { padding: 12px 14px; }
+}
+
+/* step headlines: avoid a lone word on the first line in a slim panel ("Connect. How / will you play it?") */
+.lead-title { text-wrap: balance; }

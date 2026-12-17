@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useBuilder } from '../core/store';
 import { usePlay } from '../play/store';
+import { PartDragLayer, StageDropState } from './dragPart';
 import Toolbar from './Toolbar';
 
 const loadStage = () => import('../three/Stage');
@@ -107,8 +108,10 @@ export default function StageArea() {
           </motion.div>
         )}
       </AnimatePresence>
-      <p className="stage-hint" data-hidden={touched || playing}>Drag to orbit · Scroll to zoom · Drag a part to move it</p>
+      <p className="stage-hint" data-hidden={touched || playing}>Drag to orbit · Scroll to zoom · Click a part, then drag to move it</p>
       <Toolbar />
+      <StageDropState />
+      <PartDragLayer />
     </div>
   );
 }

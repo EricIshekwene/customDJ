@@ -259,19 +259,22 @@ export function basic(key: string, p: THREE.MeshBasicMaterialParameters): THREE.
 
 /** physical surface parameters for a chassis material + finish */
 export function surfaceParams(material: ChassisMaterial, finish: ChassisFinish): THREE.MeshPhysicalMaterialParameters {
-  let roughness = 0.65, metalness = 0, clearcoat = 0, anisotropy = 0;
+  let roughness = 0.65, metalness = 0, clearcoat = 0, anisotropy = 0, sheen = 0, clearcoatRoughness = 0.12;
   if (material === 'polycarbonate') { roughness = 0.25; clearcoat = 0.6; }
   if (material === 'aluminum') { roughness = 0.35; metalness = 1; }
   if (material === 'steel') { roughness = 0.5; metalness = 1; }
   const metal = metalness > 0;
   switch (finish) {
-    case 'matte': roughness = Math.min(0.92, roughness + 0.2); clearcoat = 0; break;
-    case 'satin': break;
-    case 'gloss': roughness = Math.min(roughness, metal ? 0.14 : 0.2); clearcoat = metal ? 0.5 : 1; break;
-    case 'brushed': anisotropy = 0.75; roughness = Math.max(0.3, roughness); break;
+    // powder coat: very diffuse with a faint soft sheen at grazing angles
+    case 'matte': roughness = Math.min(0.94, roughness + 0.24); clearcoat = 0; sheen = metal ? 0 : 0.12; break;
+    // satin: a broad, soft highlight
+    case 'satin': roughness = metal ? roughness : 0.46; clearcoat = metal ? 0 : Math.max(clearcoat, 0.18); clearcoatRoughness = 0.45; break;
+    // gloss: lacquered, sharp reflections of the softboxes
+    case 'gloss': roughness = Math.min(roughness, metal ? 0.12 : 0.16); clearcoat = 1; clearcoatRoughness = 0.04; break;
+    case 'brushed': anisotropy = 0.8; roughness = Math.max(0.3, roughness); break;
     case 'anodized': metalness = Math.max(metalness, 0.85); roughness = Math.max(0.45, roughness + 0.1); break;
   }
-  return { roughness, metalness, clearcoat, clearcoatRoughness: 0.12, anisotropy };
+  return { roughness, metalness, clearcoat, clearcoatRoughness, anisotropy, sheen, sheenRoughness: 0.6, sheenColor: new THREE.Color('#b8b8c4') };
 }
 
 /* ----- materials that reflect less of the studio than the scene default -----
@@ -300,9 +303,12 @@ export function lookMat(src: 'cap' | 'button' | 'pad', variant: string, p: THREE
 
 export interface Led { mat: THREE.MeshStandardMaterial; target: THREE.Color; level: number; gain: number; dim: number; key?: string }
 export const leds = new Set<Led>();
-export function useLed(color: string, lit: boolean, opts: { base?: string; gain?: number; dim?: number; roughness?: number; key?: string } = {}): THREE.MeshStandardMaterial {
+export function useLed(color: string, lit: boolean, opts: { base?: string; gain?: number; dim?: number; roughness?: number; key?: string; coat?: number; bump?: THREE.Texture; bumpScale?: number } = {}): THREE.MeshStandardMaterial {
   const led = useMemo<Led>(() => ({
-    mat: dimEnv(new THREE.MeshStandardMaterial({ color: opts.base ?? '#101012', roughness: opts.roughness ?? 0.4, emissive: new THREE.Color(color), emissiveIntensity: 0 }), 0.5),
+    // a clear-coated cap (gloss plastic over the LED) is physical; everything else stays on the cheaper standard shader
+    mat: dimEnv(opts.coat
+      ? new THREE.MeshPhysicalMaterial({ color: opts.base ?? '#101012', roughness: opts.roughness ?? 0.4, emissive: new THREE.Color(color), emissiveIntensity: 0, clearcoat: opts.coat, clearcoatRoughness: 0.1 })
+      : new THREE.MeshStandardMaterial({ color: opts.base ?? '#101012', roughness: opts.roughness ?? 0.4, emissive: new THREE.Color(color), emissiveIntensity: 0, bumpMap: opts.bump ?? null, bumpScale: opts.bumpScale ?? 1 }), 0.5),
     target: new THREE.Color(color), level: 0, gain: 1, dim: 0.05,
   }), []); // eslint-disable-line react-hooks/exhaustive-deps
   led.target.set(color);

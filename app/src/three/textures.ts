@@ -602,6 +602,37 @@ export function knurlTex(ru: number, rv: number): THREE.CanvasTexture {
   });
 }
 
+/** fine isotropic grain (bump): moulded plastic, soft-touch rubber, powder coat. `rep` = tiles per UV unit (lathe UVs run 0..1, extruded parts use mm). */
+export function grainTex(rep: number, repV = rep): THREE.CanvasTexture {
+  return cached(`grain:${rep}:${repV}`, () => {
+    const [c, ctx] = makeCanvas(256, 256);
+    const img = ctx.createImageData(256, 256);
+    const r = rng(11);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = 120 + Math.floor((r() + r()) * 60);
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    const t = canvasTex(c, false, true);
+    t.repeat.set(rep, repV);
+    return t;
+  });
+}
+/** lathe-turned / brushed metal: fine lines that run around the part (constant along U), for roughness + bump on lathe geometry */
+export function brushedTex(repV = 2): THREE.CanvasTexture {
+  return cached(`brushed:${repV}`, () => {
+    const [c, ctx] = makeCanvas(4, 512);
+    const r = rng(23);
+    for (let y = 0; y < 512; y++) {
+      const v = 150 + Math.floor((r() * 0.7 + r() * 0.3) * 100);
+      ctx.fillStyle = `rgb(${v},${v},${v})`; ctx.fillRect(0, y, 4, 1);
+    }
+    const t = canvasTex(c, false, true);
+    t.repeat.set(1, repV);
+    return t;
+  });
+}
+
 /* ------------------------------------------------------------------ */
 /* Ground shadow + sockets                                              */
 /* ------------------------------------------------------------------ */
