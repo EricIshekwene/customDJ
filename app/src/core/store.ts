@@ -4,6 +4,8 @@ import { EDGE_MARGIN, ENGRAVING_MARGIN, GRID, MODULE_GAP, autoArrange, findFreeS
 import type { LayoutReport } from './arrange';
 import { MAX_CHANNELS, MAX_DECKS, SIZE_LIMITS, defaultChassis, emptyBuild, uid } from './defaults';
 import { priceBuild } from './pricing/engine';
+import { addCost, addCostNote, dropLanding, growText, placeTidy, tidiedMessage } from './place';
+import type { AddCost } from './place';
 import { getModuleDef } from './registry';
 import { rectsOverlap, resolveBuild, resolveModule } from './resolve';
 import { sanitizeBuild, sanitizeBuildReport } from './sanitize';
@@ -56,12 +58,16 @@ export interface BuilderState {
   newBuild(base: BaseKind, templateId?: string): void;
   /** after loading, `loadNotes` lists what had to be changed to make the build safe (empty = loaded as is) */
   loadBuild(build: Build): string[];
+  /** replace the build (a library unit, a starting point) as ONE undoable step: clears selection, highlights and lastLayout, keeps the step */
+  startFrom(build: Build): void;
   /** notes from the last loadBuild: what was clamped or dropped, plain language */
   loadNotes: string[];
   setName(name: string): void;
 
   // modules
   addModule(type: string, opts?: AddModuleOptions): string | null;
+  /** a full-deck bundle as one block and one undo step; returns the ids of the parts that were added */
+  addBundle(parts: Array<{ type: string; params?: Params }>, deck: number): string[];
   removeModule(id: string): void;
   duplicateModule(id: string): string | null;
   /** transient=true while dragging: no history entry. Call beginGesture() once before a drag. */
@@ -88,8 +94,8 @@ export interface BuilderState {
   /** what changed, e.g. report.message = "Body widened to 640 mm" */
   autoArrange(): LayoutReport;
   fitChassis(): LayoutReport;
-  /** report of the last layout action (auto-arrange, fit, fix, add, duplicate), for a toast */
-  lastLayout: LayoutReport | null;
+  /** report of the last layout action (auto-arrange, fit, fix, add, duplicate), for a toast; `tidied` = an add arranged the whole layout */
+  lastLayout: (LayoutReport & { tidied?: boolean }) | null;
 
   // history
   /** push the current build on the undo stack once, before a series of transient updates (drag, slider scrub) */
@@ -330,29 +336,40 @@ export function planAdd(b: Build, type: string, opts: Pick<AddModuleOptions, 'de
 }
 
 /**
- * Add a part. Without x and y it lands where a builder would put it: a deck part in its own deck's area, a channel
- * strip in order beside the other strips, shared parts near the other shared parts. The body grows (sideways first)
- * when there is no room, but never past SIZE_LIMITS: then everything is re-arranged in wrapped rows, and when even
- * that does not fit the add is refused (null). A part copies the settings of the same part on a sibling deck /
- * channel, so it matches (see planAdd). With x and y (a drop) the body never grows: a taken or off-plate spot snaps
- * to the nearest free one, or the add is refused. `near` is a faceplate point to land next to (used for duplicates).
+ * Add a part. Without x and y it lands where a tidy layout would put it (core/place.ts): next to its own deck's or
+ * channel's parts, a new deck as a block beside the others, mirrored decks on the far side of the mixer. The body
+ * grows only when no free fitting spot exists, never past SIZE_LIMITS; when the result would be clearly worse than
+ * a full auto-arrange the whole layout is tidied instead (`tidied` is true) and when even that does not fit the add
+ * is refused (null). A part copies the settings of the same part on a sibling deck / channel (see planAdd).
+ * With x and y (a drop) it lands there, or on the nearest spot where it fits, or the body grows on the nearest
+ * edge (dropLanding); a drop is refused only at the size limit. `near` is a point to land next to (duplicates).
  */
-export function addModuleToBuild(b: Build, type: string, opts: AddModuleOptions & { near?: { x: number; y: number } } = {}): { build: Build; id: string } | null {
+export function addModuleToBuild(b: Build, type: string, opts: AddModuleOptions & { near?: { x: number; y: number } } = {}): { build: Build; id: string; tidied?: boolean } | null {
   const r = resolveBuild(b);
   const plan = planAdd(b, type, opts, r);
   if (!plan) return null;
-  const { def, deck, channel, params, mirrored, w, h } = plan;
+  const { deck, channel, params, mirrored, w, h } = plan;
   const id = uid('m');
-  if (opts.x !== undefined && opts.y !== undefined && Number.isFinite(opts.x) && Number.isFinite(opts.y)) {
-    const at = dropSpot(r, w, h, opts.x, opts.y);
-    if (!at) return null;
-    return { build: { ...b, modules: [...b.modules, { id, type, x: at.x, y: at.y, rot: 0, params, deck, channel, mirrored }] }, id };
-  }
   const draft: PlacedModule = { id, type, x: 0, y: 0, rot: 0, params, deck, channel, mirrored };
+  if (opts.x !== undefined && opts.y !== undefined && Number.isFinite(opts.x) && Number.isFinite(opts.y)) {
+    const at = dropLanding(b, r, w, h, opts.x, opts.y);
+    if (!at) return null;
+    return { build: { ...at.build, modules: [...at.build.modules, { ...draft, x: at.x, y: at.y }] }, id };
+  }
+  const local = localAdd(b, r, plan, { ...draft }, opts.near);
+  if (opts.near) return local ? { build: local, id } : null;
+  const placed = placeTidy(b, draft, local);
+  return placed ? { build: placed.build, id, tidied: placed.tidied } : null;
+}
+
+/** The older, local rule: own deck column, in order beside the channel strips, near the other shared parts. */
+function localAdd(b: Build, r: ResolvedBuild, plan: AddPlan, draft: PlacedModule, nearPoint?: { x: number; y: number }): Build | null {
+  const { def, deck, channel, w, h } = plan;
+  const type = draft.type;
   let base = b;
   let spot: { x: number; y: number } | null = null;
-  if (def.scope === 'deck') spot = deckSpot(r, type, deck ?? 1, w, h, opts.near);
-  else if (def.scope === 'channel' && !opts.near) {
+  if (def.scope === 'deck') spot = deckSpot(r, type, deck ?? 1, w, h, nearPoint);
+  else if (def.scope === 'channel' && !nearPoint) {
     const strips = r.modules.filter((m) => m.def.scope === 'channel').sort((a, c) => (a.placed.channel ?? 1) - (c.placed.channel ?? 1));
     if (strips.length > 0) {
       const before = strips.filter((m) => (m.placed.channel ?? 1) <= (channel ?? 1)).pop();
@@ -372,7 +389,7 @@ export function addModuleToBuild(b: Build, type: string, opts: AddModuleOptions 
     const rr = base === b ? r : resolveBuild(base);
     // next to its own kind (the channel strips, or the other shared sections), never inside a deck
     const kin = rr.modules.filter((m) => (def.scope === 'channel' ? m.def.scope === 'channel' : m.def.scope === 'global'));
-    const near = opts.near ?? (kin.length
+    const near = nearPoint ?? (kin.length
       ? { x: kin.reduce((s, m) => s + m.bounds.x + m.bounds.w / 2, 0) / kin.length, y: kin.reduce((s, m) => s + m.bounds.y + m.bounds.h / 2, 0) / kin.length }
       : undefined);
     spot = findFreeSpot(rr, w, h, undefined, near);
@@ -380,11 +397,54 @@ export function addModuleToBuild(b: Build, type: string, opts: AddModuleOptions 
   draft.x = snap(spot.x); draft.y = snap(spot.y);
   // grow the body if the new part landed outside it (parts at negative coordinates pull everything back in)
   const next = fitChassisRaw({ ...base, modules: [...base.modules, draft] }, false);
-  if (!overLimits(next.chassis)) return { build: next, id };
+  if (!overLimits(next.chassis)) return next;
   // it would pass the largest body: re-arrange everything in wrapped rows, and refuse when even that does not fit
-  const wrapped = tryArrange({ ...b, modules: [...b.modules, draft] });
-  return wrapped ? { build: wrapped, id } : null;
+  return tryArrange({ ...b, modules: [...b.modules, draft] });
 }
+
+/**
+ * Add several parts to one deck at once (a full-deck bundle) as one block. Parts the deck already has (one-per-deck
+ * parts) are skipped. The parts are placed one after the other by the tidy rule; when the finished block still
+ * needs clearly more faceplate than a full auto-arrange, the layout is tidied once at the end.
+ */
+export function addBundleToBuild(b: Build, parts: Array<{ type: string; params?: Params }>, deck: number): { build: Build; ids: string[]; tidied: boolean } | null {
+  let cur = b; const ids: string[] = []; let tidied = false;
+  for (const part of parts) {
+    const def = getModuleDef(part.type);
+    if (!def) continue;
+    if (def.unique && cur.modules.some((m) => m.type === part.type && (def.scope !== 'deck' || (m.deck ?? 1) === deck))) continue;
+    const res = addModuleToBuild(cur, part.type, { deck: def.scope === 'deck' ? deck : undefined, params: part.params });
+    if (!res) continue;
+    cur = res.build; ids.push(res.id); tidied = tidied || !!res.tidied;
+  }
+  if (ids.length === 0) return null;
+  if (!tidied && (cur.chassis.width > b.chassis.width || cur.chassis.depth > b.chassis.depth)) {
+    const tidy = tryArrange(cur);
+    if (tidy && cur.chassis.width * cur.chassis.depth > tidy.chassis.width * tidy.chassis.depth * 1.1) { cur = tidy; tidied = true; }
+  }
+  return { build: cur, ids, tidied };
+}
+
+let estimateFor: Build | null = null;
+let estimateCache = new Map<string, AddCost>();
+/**
+ * What tapping Add on this part would do to the estimate, for the catalog cards: `part` is the part alone, `body`
+ * what a bigger body adds, `total` exactly how far the estimate moves, `grows` whether the body has to grow.
+ * Memoised per build object, so every card can call it on every render. A part that cannot be added costs nothing.
+ */
+export function estimateAdd(build: Build, type: string, opts: Pick<AddModuleOptions, 'deck' | 'channel' | 'params' | 'mirrored'> = {}): AddCost {
+  if (estimateFor !== build) { estimateFor = build; estimateCache = new Map(); }
+  const key = `${type}|${opts.deck ?? ''}|${opts.channel ?? ''}|${opts.mirrored ?? ''}|${opts.params ? JSON.stringify(opts.params) : ''}`;
+  let hit = estimateCache.get(key);
+  if (!hit) {
+    const res = addModuleToBuild(build, type, { deck: opts.deck, channel: opts.channel, params: opts.params, mirrored: opts.mirrored });
+    hit = res ? addCost(build, res.build) : { part: 0, body: 0, total: 0, grows: false };
+    estimateCache.set(key, hit);
+  }
+  return hit;
+}
+export { addCost, addCostNote, growText };
+export type { AddCost };
 
 /**
  * Where a w x h part dropped with its top-left at (x, y) lands: on the grid, on the faceplate, clear of every
@@ -722,22 +782,54 @@ export const useBuilder = create<BuilderState>((set, get) => {
       set((s) => ({ selectedModuleId: null, selectedEngravingId: null, frameNonce: s.frameNonce + 1, loadNotes: changes }));
       return changes;
     },
+    startFrom: (build) => {
+      const safe = sanitizeBuild(build);
+      if (!safe) return;
+      commit(() => safe);
+      set((s) => ({ selectedModuleId: null, selectedEngravingId: null, hoveredModuleId: null, highlightModuleIds: [], lastLayout: null, frameNonce: s.frameNonce + 1 }));
+    },
     setName: (name) => commit((b) => ({ ...b, name })),
 
     addModule: (type, opts) => {
       let newId: string | null = null;
+      let tidied = false;
       const before = get().build;
       commit((b) => {
         const res = addModuleToBuild(b, type, opts);
         if (!res) return b;
-        newId = res.id;
+        newId = res.id; tidied = !!res.tidied;
         return res.build;
       });
       if (newId && opts?.select !== false) set({ selectedModuleId: newId, selectedEngravingId: null });
-      if (newId) set({ lastLayout: layoutReport(before, get().build) });
-      // refused: say why (a drop that found no room, or a body that is already as large as it gets)
-      else if (getModuleDef(type)) set({ lastLayout: { ...layoutReport(before, before), refused: true, message: opts?.x !== undefined && opts?.y !== undefined ? NO_ROOM_HERE_MESSAGE : NO_ROOM_MESSAGE } });
+      if (newId) {
+        const after = get().build;
+        const report = layoutReport(before, after);
+        const added = after.modules.find((m) => m.id === newId);
+        // say it when the whole layout was tidied, or by how much the body grew
+        const grew = growText(before.chassis, after.chassis);
+        const message = tidied && added ? tidiedMessage(added) : grew ? `Body grew ${grew} to fit` : report.message;
+        set((s) => ({ lastLayout: { ...report, message, tidied }, ...(tidied ? { frameNonce: s.frameNonce + 1 } : {}) }));
+      }
+      // refused: the body is already as large as it gets
+      else if (getModuleDef(type)) set({ lastLayout: { ...layoutReport(before, before), refused: true, message: NO_ROOM_MESSAGE } });
       return newId;
+    },
+    addBundle: (parts, deck) => {
+      let ids: string[] = []; let tidied = false;
+      const before = get().build;
+      commit((b) => {
+        const res = addBundleToBuild(b, parts, deck);
+        if (!res) return b;
+        ids = res.ids; tidied = res.tidied;
+        return res.build;
+      });
+      if (ids.length) {
+        const after = get().build;
+        const report = layoutReport(before, after);
+        const grew = growText(before.chassis, after.chassis);
+        set((s) => ({ lastLayout: { ...report, tidied, message: tidied ? `Tidied the layout to fit deck ${deck}` : grew ? `Body grew ${grew} to fit` : report.message }, frameNonce: s.frameNonce + 1 }));
+      } else set({ lastLayout: { ...layoutReport(before, before), refused: true, message: NO_ROOM_MESSAGE } });
+      return ids;
     },
     removeModule: (id) => {
       commit((b) => (b.modules.some((m) => m.id === id) ? { ...b, modules: b.modules.filter((m) => m.id !== id) } : b));

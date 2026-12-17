@@ -3,7 +3,10 @@ import type { BaseKind, Capability, FixStep, Issue, IssueLevel, LabelledFix, Res
 
 export type { FixStep, IssueLevel, LabelledFix } from '../types';
 
-export const ALL_BASES: BaseKind[] = ['controller', 'player', 'mixer'];
+/** every base: rules about fit, power and engravings apply to anything with a faceplate */
+export const ALL_BASES: BaseKind[] = ['controller', 'player', 'mixer', 'turntable', 'addon'];
+/** the bases that play and mix tracks: deck, mixer and standalone rules only make sense on these */
+export const GEAR_BASES: BaseKind[] = ['controller', 'player', 'mixer'];
 
 /** Transport-case limits, mm */
 export const MAX_WIDTH = 900;

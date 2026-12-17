@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { useBuilder } from '../core/store';
 import type { ViewMode } from '../core/store';
 import { usePlay } from '../play/store';
+import { stageHandles } from '../three/shared';
 import { Segmented } from './controls/Tiles';
 import { removeWithToast } from './Toast';
 import {
@@ -16,6 +17,48 @@ const VIEWS: Array<{ id: ViewMode; label: string; icon: ReactNode }> = [
   { id: 'front', label: 'Front', icon: <IconFront size={18} /> },
   { id: 'back', label: 'Back', icon: <IconBack size={18} /> },
 ];
+
+/**
+ * True once the camera has been turned by hand since a named view was last asked for. "Top" is only lit while the
+ * model really is seen from the top: a drag that orbits away clears it, picking a view or "Fit to view" sets it again.
+ */
+function useTurnedByHand(): boolean {
+  const [turned, setTurned] = useState(false);
+  useEffect(() => {
+    type Controls = NonNullable<typeof stageHandles.controls>;
+    let c: Controls | null = null;
+    let from: { az: number; polar: number } | null = null;
+    const start = () => { if (c) from = { az: c.azimuthAngle, polar: c.polarAngle }; };
+    const move = () => {
+      if (!c || !from) return;
+      if (Math.abs(c.azimuthAngle - from.az) > 0.02 || Math.abs(c.polarAngle - from.polar) > 0.02) setTurned(true);
+    };
+    const detach = () => { c?.removeEventListener('controlstart', start); c?.removeEventListener('control', move); c = null; };
+    // the stage mounts after the toolbar and may be remounted: follow whichever controls are live
+    const attach = () => {
+      const live = stageHandles.controls;
+      if (live === c) return;
+      detach();
+      if (!live) return;
+      c = live;
+      c.addEventListener('controlstart', start);
+      c.addEventListener('control', move);
+    };
+    attach();
+    const poll = window.setInterval(attach, 500);
+    const off = useBuilder.subscribe((s, prev) => {
+      if (s.view !== prev.view || s.frameNonce !== prev.frameNonce) { from = null; setTurned(false); }
+    });
+    return () => { window.clearInterval(poll); off(); detach(); };
+  }, []);
+  return turned;
+}
+
+/** Goes to a named view. Asking for the view the store already holds re-frames, so the camera returns to it. */
+function goToView(v: ViewMode): void {
+  const a = useBuilder.getState();
+  if (a.view === v) a.frame(); else a.setView(v);
+}
 
 function Tool({ label, onClick, disabled, danger, children }: {
   label: string; onClick(): void; disabled?: boolean; danger?: boolean; children: ReactNode;
@@ -111,6 +154,9 @@ function ViewBar() {
   const selected = useBuilder((s) => s.selectedModuleId);
   const playing = usePlay((s) => s.enabled);
   const a = useBuilder.getState();
+  const turned = useTurnedByHand();
+  // a named view (not Orbit) stops being the current one once the camera is turned by hand
+  const shown = turned && view !== 'orbit' ? null : view;
   return (
     <div className="viewbar" role="toolbar" aria-label="3D view" data-club={stage === 'club'}>
       <PlaySwitch />
@@ -118,7 +164,7 @@ function ViewBar() {
         {(close) => (
           <>
             {VIEWS.map((v) => (
-              <Item key={v.id} label={`${v.label} view`} text={`${v.label} view`} icon={v.icon} checked={view === v.id} onClick={() => { a.setView(v.id); close(); }} />
+              <Item key={v.id} label={`${v.label} view`} text={`${v.label} view`} icon={v.icon} checked={shown === v.id} onClick={() => { goToView(v.id); close(); }} />
             ))}
             <span className="bar-rule" role="separator" />
             <Item label="Fit to view" text="Fit to view" icon={<IconFit size={18} />} onClick={() => { a.frame(); close(); }} />
@@ -155,7 +201,9 @@ export default function Toolbar({ bar }: { bar?: boolean }) {
   const selected = useBuilder((s) => s.selectedModuleId);
   const playing = usePlay((s) => s.enabled);
   const a = useBuilder.getState();
+  const turned = useTurnedByHand();
   if (bar) return <ViewBar />;
+  const shown = turned && view !== 'orbit' ? null : view;
   // the selection tools are always in the row (dimmed until a part is selected) so the toolbar never changes width
   const active = Boolean(selected) && !playing;
   const id = selected ?? '';
@@ -165,7 +213,7 @@ export default function Toolbar({ bar }: { bar?: boolean }) {
       <span className="tool-sep tool-play-sep" aria-hidden="true" />
       <div className="tool-group" role="group" aria-label="Camera">
         {VIEWS.map((v) => (
-          <button key={v.id} type="button" className="tool tool-view" aria-pressed={view === v.id} aria-label={`${v.label} view`} title={`${v.label} view`} onClick={() => a.setView(v.id)}>
+          <button key={v.id} type="button" className="tool tool-view" aria-pressed={shown === v.id} aria-label={`${v.label} view`} title={`${v.label} view`} onClick={() => goToView(v.id)}>
             {v.icon}<span className="tool-text">{v.label}</span>
           </button>
         ))}

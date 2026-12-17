@@ -10,6 +10,7 @@ import type { TileOption } from '../controls/Tiles';
 import { IconChevronDown, IconPlus, IconTrash } from '../icons';
 import { useEngraveFocus } from '../engraveFocus';
 import { deltaText, estimateOf, removeEngravingWithToast } from '../Toast';
+import { PlayLock } from '../PlayLock';
 
 const FONT_FACES: Record<Engraving['font'], string> = {
   sans: 'var(--font)',
@@ -164,7 +165,7 @@ export default function EngraveStep() {
   }, [build]);
   const priceNote = addPrice ? `Each engraving adds about ${addPrice} to the estimate, a little more for longer text.` : '';
   return (
-    <>
+    <PlayLock>
       <StepTitle lead="Engrave." tail="Sign your work." sub="Add a name or a short message anywhere on the faceplate." />
 
       <Section
@@ -191,6 +192,6 @@ export default function EngraveStep() {
       </Section>
 
       <JogEngravings />
-    </>
+    </PlayLock>
   );
 }

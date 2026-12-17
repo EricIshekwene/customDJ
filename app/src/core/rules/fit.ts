@@ -24,15 +24,30 @@ function tagged(m: ResolvedModule): string {
 
 const outOfBounds: Rule = rule('fit.out-of-bounds', ALL_BASES, (r) => {
   const { width, depth } = r.build.chassis;
-  return r.modules
-    .filter((m) => m.bounds.x < -EPS || m.bounds.y < -EPS || m.bounds.x + m.bounds.w > width + EPS || m.bounds.y + m.bounds.h > depth + EPS)
-    .map((m) => issue('fit.out-of-bounds', {
-      subject: m.placed.id, severity: 'error', category: 'fit', moduleIds: [m.placed.id],
-      title: `${tagged(m)} hangs off the faceplate`,
-      detail: 'Part of this section sits outside the edge of the unit, so it cannot be built. Move it back in or let the chassis grow to fit.',
-      fix: { kind: 'fitChassis', label: 'Resize the chassis to fit' },
-    }));
+  const off = r.modules.filter((m) => m.bounds.x < -EPS || m.bounds.y < -EPS || m.bounds.x + m.bounds.w > width + EPS || m.bounds.y + m.bounds.h > depth + EPS);
+  const fix: LabelledFix = { kind: 'fitChassis', label: 'Resize the chassis to fit' };
+  // one row, one button: every part that hangs off is cured by the same fix, so they are never listed one by one
+  if (off.length > 1) {
+    return [issue('fit.out-of-bounds', {
+      severity: 'error', category: 'fit', moduleIds: off.map((m) => m.placed.id),
+      title: `${off.length} parts hang off the faceplate`,
+      detail: `${off.length} parts sit partly outside the edge of the unit, so it cannot be built: ${listParts(off.map(tagged))}. Move them back in or let the chassis grow to fit them all.`,
+      fix,
+    })];
+  }
+  return off.map((m) => issue('fit.out-of-bounds', {
+    subject: m.placed.id, severity: 'error', category: 'fit', moduleIds: [m.placed.id],
+    title: `${tagged(m)} hangs off the faceplate`,
+    detail: 'Part of this section sits outside the edge of the unit, so it cannot be built. Move it back in or let the chassis grow to fit.',
+    fix,
+  }));
 });
+
+/** "Jog wheel (deck 1), Crossfader and 3 more" */
+function listParts(names: string[], max = 3): string {
+  if (names.length <= max) return names.join(', ');
+  return `${names.slice(0, max).join(', ')} and ${names.length - max} more`;
+}
 
 const overlap: Rule = rule('fit.overlap', ALL_BASES, (r) => {
   const out: Issue[] = [];
@@ -80,8 +95,9 @@ const tooBig: Rule = rule('fit.too-big', ALL_BASES, (r) => {
   const wide = width > MAX_WIDTH; const deep = depth > MAX_DEPTH;
   if (!wide && !deep) return [];
   const what = wide && deep ? `${Math.round(width)} × ${Math.round(depth)} mm` : wide ? `${Math.round(width)} mm wide` : `${Math.round(depth)} mm deep`;
+  // flagship four-deck units are wider than this, so it is a note about carrying it, never an issue
   return [issue('fit.too-big', {
-    severity: 'warning', category: 'fit',
+    severity: 'info', category: 'fit',
     title: `At ${what}, this is hard to transport`,
     detail: `Anything over ${MAX_WIDTH} mm wide or ${MAX_DEPTH} mm deep will not fit standard flight cases or most DJ booths. Tighten the layout if you plan to gig with it.`,
     fix: shrinkFix(r),

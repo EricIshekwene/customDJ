@@ -198,7 +198,7 @@ function BuildCode() {
   );
 }
 
-const BASE_NAMES = { controller: 'Controller', player: 'Player', mixer: 'Mixer' } as const;
+const BASE_NAMES: Record<string, string> = { controller: 'Controller', player: 'Player', mixer: 'Mixer', turntable: 'Turntable', addon: 'Add-on' };
 const POWER_NAMES = { 'usb-bus': 'USB bus power', 'dc-adapter': 'DC adapter', 'internal-psu': 'Internal supply' } as const;
 
 export default function ReviewStep() {
@@ -221,7 +221,7 @@ export default function ReviewStep() {
   return (
     <>
       <div className="bag-hero num">
-        <p className="eyebrow review-kind">{what.label || BASE_NAMES[build.base]}{what.summary ? ` · ${what.summary}` : ''}</p>
+        <p className="eyebrow review-kind">{what.label || BASE_NAMES[build.base] || 'Custom build'}{what.summary ? ` · ${what.summary}` : ''}</p>
         <p className="review-name">{build.name}{edited && <span className="review-edited"> (edited)</span>}</p>
         <StepTitle
           lead={`Your build comes to ${usd(price.total)}.`}

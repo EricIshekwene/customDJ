@@ -113,10 +113,10 @@ export function applyFixWithToast(fix: Fix & { label?: string }): boolean {
   return changed;
 }
 export function autoArrangeWithToast(): boolean {
-  return announce(() => useBuilder.getState().autoArrange(), 'Layout tidied', 'The layout is already tidy. Nothing was moved.');
+  return announce(() => useBuilder.getState().autoArrange(), 'Layout tidied', 'Already tidy. Nothing to move.');
 }
 export function fitBodyWithToast(): boolean {
-  return announce(() => useBuilder.getState().fitChassis(), 'Body fitted to the layout', 'The body already fits the layout. Nothing was changed.');
+  return announce(() => useBuilder.getState().fitChassis(), 'Body fitted to the layout', 'The body already fits the layout.');
 }
 
 /** Changes of this size or more are announced, so a $300 option never slips by unnoticed. */

@@ -65,8 +65,9 @@ describe('real catalog', () => {
       const b = buildFromTemplate(t.base, t.id);
       const v = validate(resolveBuild({ ...b, system: { ...b.system, audio: 'none' } }));
       // the one exception: a unit that plays music by itself cannot work without a sound card
-      const standalone = b.system.mode !== 'controller';
-      expect(loud(v), `template ${t.id}`).toEqual(standalone ? ['error standalone.audio'] : []);
+      const standalone = b.system.mode !== 'controller' || t.base === 'turntable';
+      // (a turntable is the same: no sound output, nothing to hear)
+      expect(loud(v), `template ${t.id}`).toEqual(t.base === 'turntable' ? ['error tt.output'] : standalone ? ['error standalone.audio'] : []);
       if (!standalone) {
         expect(v.buildable, `template ${t.id}`).toBe(true);
         expect(v.score, `template ${t.id}`).toBe(100);
@@ -97,7 +98,8 @@ describe('real catalog', () => {
     const found = validate(r).issues.filter((i) => i.ruleId === 'ergo.small-motor-platter');
     expect(jog?.prim).toMatchObject({ kind: 'jog', motorized: true, diameter: 152 });
     expect(found).toHaveLength(1);
-    expect(found[0]).toMatchObject({ severity: 'warning', fix: { kind: 'setParam', moduleId: 'jog-1', key: 'size', value: '7in', label: 'Make it a 7 inch platter' } });
+    // a suggestion since round 5: small motorized platters ship on real gear
+    expect(found[0]).toMatchObject({ severity: 'info', fix: { kind: 'setParam', moduleId: 'jog-1', key: 'size', value: '7in', label: 'Make it a 7 inch platter' } });
     const fixed = resolveBuild(autoArrange({ ...b, modules: b.modules.map((x) => (x.type === 'jog' ? { ...x, params: { ...x.params, size: '7in' } } : x)) }));
     expect(validate(fixed).issues.filter((i) => i.ruleId === 'ergo.small-motor-platter')).toEqual([]);
   });

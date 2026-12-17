@@ -10,12 +10,16 @@ import type { TemplateInfo } from '../../core/templates';
 import type { BaseKind, Build } from '../../core/types';
 import { Section, StepTitle } from '../controls/Section';
 import { ArtController, ArtMixer, ArtPlayer } from '../icons';
+import { GearPicker } from '../library/GearPicker';
+import { ArtAddon, ArtTurntable } from '../library/art';
 import { usd } from '../uiState';
 
 const BASES: Array<{ id: BaseKind; name: string; blurb: string; art: ReactNode }> = [
   { id: 'controller', name: 'Controller', blurb: 'All-in-one surface for a laptop or tablet', art: <ArtController className="base-art" /> },
   { id: 'player', name: 'Player', blurb: 'Club-style media player, one deck', art: <ArtPlayer className="base-art" /> },
   { id: 'mixer', name: 'Mixer', blurb: 'The centre of a modular setup', art: <ArtMixer className="base-art" /> },
+  { id: 'turntable', name: 'Turntable', blurb: 'Record deck with a platter and tonearm', art: <ArtTurntable className="base-art" /> },
+  { id: 'addon', name: 'Add-on', blurb: 'Pads or effects to sit beside your setup', art: <ArtAddon className="base-art" /> },
 ];
 
 /** "From $960" per starting point. Priced once per template with the real engine, then kept for the session. */
@@ -51,11 +55,17 @@ const fingerprint = (b: Build): string => stable({
 /** True while the build is still exactly the starting point it came from: replacing it loses nothing, so nothing is asked. */
 export function isUntouched(build: Build): boolean {
   try {
+    // a layout loaded from the real-gear list and not changed since: nothing of the user's to lose either
+    if (build.inspiredBy && gearLoaded === fingerprint(build)) return true;
     return fingerprint(buildFromTemplate(build.base, build.templateId)) === fingerprint(build);
   } catch {
     return false;
   }
 }
+
+/** Fingerprint of the build as it was right after a real-gear layout was loaded. */
+let gearLoaded = '';
+const noteGearLoaded = (): void => { gearLoaded = fingerprint(useBuilder.getState().build); };
 
 const isPhone = (): boolean => typeof window !== 'undefined' && window.matchMedia('(max-width: 719.98px)').matches;
 
@@ -99,7 +109,7 @@ export default function BaseStep() {
     <>
       <StepTitle lead="Base." tail="Which kind of gear?" sub="Every part can go on any base, so pick the one closest to how you play." />
 
-      <div className="base-cards" role="group" aria-label="Base">
+      <div className="base-cards" role="group" aria-label="Base" data-count={BASES.length}>
         {BASES.map((b) => (
           <button
             key={b.id} type="button" className="base-card" aria-pressed={b.id === base}
@@ -147,6 +157,10 @@ export default function BaseStep() {
           </div>
         </Section>
       )}
+
+      <Section title="Start from gear you know" hint="Pick a real unit and we lay out something similar for you to change. Sizes and positions are approximations.">
+        <GearPicker onLoaded={noteGearLoaded} />
+      </Section>
     </>
   );
 }

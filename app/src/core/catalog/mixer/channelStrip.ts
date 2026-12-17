@@ -9,6 +9,7 @@ const EQ_BANDS: Record<string, Array<{ id: string; legend: string }>> = {
   '2': [{ id: 'eq-hi', legend: 'HI' }, { id: 'eq-low', legend: 'LOW' }],
   '3': [{ id: 'eq-hi', legend: 'HI' }, { id: 'eq-mid', legend: 'MID' }, { id: 'eq-low', legend: 'LOW' }],
   '4': [{ id: 'eq-hi', legend: 'HI' }, { id: 'eq-himid', legend: 'HI MID' }, { id: 'eq-lowmid', legend: 'LOW MID' }, { id: 'eq-low', legend: 'LOW' }],
+  none: [],
   isolator: [{ id: 'eq-hi', legend: 'HI' }, { id: 'eq-mid', legend: 'MID' }, { id: 'eq-low', legend: 'LOW' }],
 };
 
@@ -28,8 +29,13 @@ export const channelStrip: ModuleDef = {
       opt('50', 'Wide (50 mm)', 'Extra finger room between channels'),
       opt('custom', 'Custom'),
     ], { help: 'How far apart neighbouring channels sit.' }),
-    range('widthMm', 'Exact strip width', 'Size', 44, 36, 52, 1, 'mm', { visibleIf: { key: 'width', in: ['custom'] } }),
+    select('spacing', 'Knob spacing', 'Size', 'normal', [
+      opt('normal', 'Normal', 'Club mixer spacing: room for fingers between the knobs'),
+      opt('compact', 'Compact', 'Knobs closer together, for small controllers. The strip gets about 30 mm shorter'),
+    ], { level: 'advanced', help: 'How much room is left between the controls of the strip, front to back.' }),
+    range('widthMm', 'Exact strip width', 'Size', 44, 24, 70, 1, 'mm', { visibleIf: { key: 'width', in: ['custom'] } }),
     select('eq', 'EQ', 'Layout', '3', [
+      opt('none', 'No EQ', 'Level only: tone is shaped somewhere else, as on some rotary and scratch mixers'),
       opt('2', '2-band', 'High and low only'),
       opt('3', '3-band', 'High, mid, low: the standard'),
       opt('4', '4-band', 'Two mids for surgical mixing'),
@@ -44,11 +50,13 @@ export const channelStrip: ModuleDef = {
       opt('rotary', 'Rotary knob', 'A big volume knob for long, smooth blends'),
     ]),
     select('travel', 'Fader length', 'Size', '60', [
+      opt('30', '30 mm', 'Very short, pocket units'),
       opt('45', '45 mm', 'Short, quick cuts'),
       opt('60', '60 mm', 'Club standard'),
+      opt('100', '100 mm', 'Long throw, studio style'),
       opt('custom', 'Custom'),
     ], { help: 'How far the volume fader travels.', visibleIf: { key: 'level', in: ['fader'] } }),
-    range('travelMm', 'Exact fader travel', 'Size', 60, 30, 100, 1, 'mm', { visibleIf: { key: 'travel', in: ['custom'] } }),
+    range('travelMm', 'Exact fader travel', 'Size', 60, 20, 100, 1, 'mm', { visibleIf: { key: 'travel', in: ['custom'] } }),
     select('meter', 'Level meter', 'Extras', '10', [
       opt('none', 'None'),
       opt('5', '5 LEDs'),
@@ -67,12 +75,12 @@ export const channelStrip: ModuleDef = {
     color('faderCapColor', 'Fader cap colour'),
   ],
   layout(p, ctx) {
-    const width = presetOr(p, 'width', 'widthMm', 44, 36, 52);
-    const eq = pick(p, 'eq', ['2', '3', '4', 'isolator'] as const, '3');
+    const width = presetOr(p, 'width', 'widthMm', 44, 24, 70);
+    const eq = pick(p, 'eq', ['none', '2', '3', '4', 'isolator'] as const, '3');
     const cap = pick(p, 'knobCap', KNOB_CAPS, 'soft-touch');
     const knobColor = colorOr(p, 'knobColor');
     const rotary = str(p, 'level', 'fader') === 'rotary';
-    const travel = presetOr(p, 'travel', 'travelMm', 60, 30, 100);
+    const travel = presetOr(p, 'travel', 'travelMm', 60, 20, 100);
     const segs = str(p, 'meter', '10') === 'none' ? 0 : clamp(num(p, 'meter', 10), 3, 30);
     const provides: Capability[] = ['mix.channelFader'];
     const rows: Item[] = [labelItem('title', ctx.channel ? `CH ${ctx.channel}` : 'CH')];
@@ -84,7 +92,7 @@ export const channelStrip: ModuleDef = {
       provides.push('mix.trim');
       rows.push(item({ id: 'trim', kind: 'knob', diameter: 13, height: 13, cap, detent: false, value: 0.55, color: knobColor, role: 'trim', legend: 'TRIM' }));
     }
-    provides.push('mix.eq');
+    if (eq !== 'none') provides.push('mix.eq');
     const iso = eq === 'isolator';
     for (const band of EQ_BANDS[eq]) {
       rows.push(item({
@@ -137,6 +145,6 @@ export const channelStrip: ModuleDef = {
       });
       rows.push(hgroup([fader, meter], 4));
     }
-    return finish(vgroup(rows, 8), provides, ctx, { minW: width });
+    return finish(vgroup(rows, str(p, 'spacing', 'normal') === 'compact' ? 4 : 8), provides, ctx, { minW: width });
   },
 };

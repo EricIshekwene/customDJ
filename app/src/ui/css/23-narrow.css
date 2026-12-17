@@ -1,7 +1,8 @@
 /* ---------- narrow options panel (half-screen window, embedded pane) ----------
    The desktop split holds from 720px up, so the right-hand panel can be as slim as 340px.
    These rules follow the panel's own width, not the window's. */
-.panel-head { container: phead / inline-size; }
+/* the step tabs sit at the top of the main card (round 5), so the tab rules follow that row's width */
+.panel-tabs { container: phead / inline-size; }
 .panel-body { container: pbody / inline-size; }
 
 /* The header itself goes to one row through .panel[data-compact] (03-panel.css). */

@@ -1,0 +1,118 @@
+/* ---------- floating shell (round 5) ----------
+   References: Krea 3D scene editor (full-bleed canvas, floating rounded toolbar and object panel), Deel order sheet
+   (sections as separate white cards with gaps), Slopes map sheet (phone), Grok canvas (floating pill action bar).
+   The studio backdrop belongs to the whole window. The right side is three white pieces floating on it, in the
+   same family as the bottom toolbar: status card, main card (tabs + step), footer pill. Imported last. */
+:root { --float-inset: 16px; --float-gap: 12px; --float-radius: 26px; }
+@media (max-width: 1180px), (max-height: 700px) { :root { --float-inset: 12px; --float-gap: 10px; --float-radius: 22px; } }
+@media (min-width: 720px) and (max-height: 520px) { :root { --float-inset: 8px; --float-gap: 8px; --float-radius: 18px; } }
+
+/* ---- one backdrop for the whole window: the studio sweep is centred on the model, not on the window ---- */
+.app {
+  position: relative; isolation: isolate; background: #e9e9ee;
+  --bg-cx: calc((100vw - var(--panel-w)) / 2); --bg-rx: calc((100vw - var(--panel-w)) * 0.9); --bg-ry: 80%;
+}
+.app::before, .app::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.app::before { background: radial-gradient(ellipse var(--bg-rx) var(--bg-ry) at var(--bg-cx) 42%, #ffffff 0%, #f5f5f7 46%, #e3e3e9 100%); }
+.app::after {
+  background: radial-gradient(ellipse var(--bg-rx) var(--bg-ry) at var(--bg-cx) 46%, #1d1d26 0%, #0b0b0f 55%, #040405 100%);
+  opacity: 0; transition: opacity 0.9s ease;
+}
+.app[data-club="true"]::after { opacity: 1; }
+/* the stage paints nothing of its own any more, so there is no edge where it ends */
+.stage, .stage[data-club="true"] { background: transparent; }
+.stage-canvas > div { background: transparent !important; }
+.stage-canvas > div > div[style*="radial-gradient"] { background: none !important; }
+
+/* whatever the 3D view draws up to its own edge (the club light pool on the floor, a zoomed-in model) fades into the
+   backdrop instead of ending on a line where the stage meets the options or the view row */
+@media (min-width: 720px) {
+  .stage-canvas > div { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+}
+@media (min-width: 720px) and (max-height: 520px) {
+  .stage-canvas > div {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent), linear-gradient(to bottom, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent), linear-gradient(to bottom, #000 calc(100% - 24px), transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+}
+@media (max-width: 719.98px) {
+  .stage-canvas > div { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); }
+}
+
+/* ---- the right side: floating pieces ---- */
+.panel {
+  background: transparent; border-left: 0; gap: var(--float-gap);
+  padding: var(--float-inset) var(--float-inset) var(--float-inset) 0;
+}
+.panel-sheet { display: contents; }
+.panel-head, .panel-main { background: #fff; border-radius: var(--float-radius); box-shadow: var(--shadow-panel), var(--float-ring); }
+.panel-head { position: relative; z-index: 4; padding: 10px 22px 10px 12px; }
+.panel[data-compact="true"] .panel-head { padding: 8px 16px 8px 10px; }
+.panel-main { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.panel-tabs { flex: none; padding: 6px var(--panel-pad) 0; }
+.panel .panel-tabs .tabs { margin-top: 0; }
+/* the scrolling step is clipped by the card: corners stay clean, sticky rows inside follow the radius */
+.panel-body { border-radius: 0 0 var(--float-radius) var(--float-radius); }
+.panel-main > .sheet { border-radius: inherit; overflow: hidden; }
+
+/* footer bar: a pill like the bottom toolbar, Back on the left and the main action on the right */
+.panel-foot {
+  position: relative; z-index: 3; padding: 4px; border-top: 0; border-radius: var(--pill);
+  background: #fff; box-shadow: var(--shadow-float), var(--float-ring);
+}
+.panel-foot .btn-quiet { padding: 0 18px 0 12px; }
+
+/* compact view bar (phones, short windows): the same floating pill, outside the model */
+.viewbar { margin: 0 var(--float-inset) var(--float-inset); padding: 4px 6px; border-top: 0; border-radius: var(--pill); background: #fff; box-shadow: var(--shadow-float), var(--float-ring); }
+
+@media (min-width: 720px) and (max-height: 520px) {
+  .panel[data-compact="true"] .panel-head { padding: 4px 14px 4px 8px; }
+  .panel-tabs { padding-top: 2px; }
+  .panel-foot { padding: 4px; }
+  .viewbar { min-height: 46px; }
+}
+
+/* ---- stage title: "(edited)" after the name, and the real unit the build follows ---- */
+.build-title { display: flex; align-items: baseline; gap: 0; max-width: 100%; min-width: 0; }
+.build-name-fit { display: inline-grid; min-width: 0; flex: 0 1 auto; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.022em; }
+.build-name-fit::after { content: attr(data-value) " "; grid-area: 1 / 1; visibility: hidden; white-space: pre; padding: 2px 8px; overflow: hidden; pointer-events: none; }
+.build-name-fit > .build-name { grid-area: 1 / 1; width: 100%; min-width: 0; font-size: inherit; }
+@media (min-width: 720px) and (max-height: 520px) { .build-name-fit { font-size: 18px; } }
+.build-edited { flex: none; font-size: 15px; color: var(--text-2); white-space: nowrap; }
+.stage-origin { max-width: 100%; padding-left: 8px; font-size: 12px; line-height: 1.35; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stage[data-club="true"] .build-edited, .stage[data-club="true"] .stage-origin { color: rgba(255, 255, 255, 0.56); }
+
+/* ---- phone: stage on the shared backdrop, the options as one rounded sheet, the footer as a floating bar ---- */
+@media (max-width: 719.98px) {
+  .app { --bg-cx: 50%; --bg-rx: 90%; --bg-ry: calc(var(--stage-full) * 0.8); }
+  .app::before { background: radial-gradient(ellipse var(--bg-rx) var(--bg-ry) at 50% calc(var(--stage-full) * 0.42), #ffffff 0%, #f5f5f7 46%, #e3e3e9 100%); }
+  .app::after { background: radial-gradient(ellipse var(--bg-rx) var(--bg-ry) at 50% calc(var(--stage-full) * 0.46), #1d1d26 0%, #0b0b0f 55%, #040405 100%); }
+  .viewbar { margin: 0 8px 8px; }
+  .panel { padding: 0 8px calc(8px + env(safe-area-inset-bottom)); gap: 8px; }
+  .panel-sheet {
+    display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden;
+    background: #fff; border-radius: 22px; box-shadow: var(--shadow-panel), var(--float-ring);
+  }
+  .panel-head, .panel-main { background: none; box-shadow: none; border-radius: 0; }
+  .panel-head, .panel[data-compact="true"] .panel-head { padding: 6px 10px 0; z-index: auto; }
+  .panel-top { gap: 6px; }
+  /* no stacking context here: the sheets are fixed to the window and must rise over the view bar and the footer */
+  .panel-main { z-index: auto; overflow: visible; }
+  .panel-tabs { padding: 0 12px; }
+  .panel-body { border-radius: 0; }
+  .panel-main > .sheet { border-radius: 22px 22px 0 0; }
+  /* the footer carries the price breakdown, which opens upwards over the sheet and the view row */
+  .panel-foot { padding: 4px; gap: 6px; z-index: 8; }
+  .panel-foot .btn-quiet { padding: 0 12px 0 8px; }
+  .build-name-fit { font-size: 17px; }
+  .build-edited { font-size: 12px; }
+  .stage-origin { font-size: 11px; }
+}
+
+/* the bottom toolbar needs about 730px with its labels: between there and the icon-only switch (700px) it used to
+   run under the options. Tighter gaps keep every button on the pill. */
+@container (min-width: 700.02px) and (max-width: 770px) {
+  .tool-sep { margin: 0 3px; }
+  .tool-view { padding: 0 8px; }
+}

@@ -18,7 +18,8 @@
  * any base (controller, player, mixer). That is the whole point of the product.
  */
 
-export type BaseKind = 'controller' | 'player' | 'mixer';
+/** turntable = a record deck (platter + tonearm). addon = a pad, effects or MIDI add-on unit that sits beside other gear. */
+export type BaseKind = 'controller' | 'player' | 'mixer' | 'turntable' | 'addon';
 
 /* ------------------------------------------------------------------ */
 /* Capabilities: what a build can DO. The rules engine reasons on these */
@@ -37,7 +38,11 @@ export type Capability =
   | 'mix.crossfader' | 'mix.masterLevel' | 'mix.boothLevel' | 'mix.headphoneLevel'
   | 'mix.headphoneMix' | 'mix.masterMeter' | 'mix.micLevel' | 'mix.micEq'
   | 'fx.unit' | 'fx.beatFx' | 'fx.colorFx' | 'fx.paddle'
-  | 'browse.encoder' | 'browse.load' | 'browse.view' | 'display.main' | 'display.touch';
+  | 'browse.encoder' | 'browse.load' | 'browse.view' | 'display.main' | 'display.touch'
+  // turntable (per deck)
+  | 'tt.platter' | 'tt.tonearm' | 'tt.startStop' | 'tt.speed'
+  // generic control banks and touch surfaces (add-on units, MIDI surfaces)
+  | 'ctl.knobs' | 'ctl.faders' | 'ctl.buttons' | 'ctl.encoders' | 'ctl.xy';
 
 export type Scope = 'deck' | 'channel' | 'global';
 
@@ -148,6 +153,23 @@ export interface JogPrim extends PrimitiveBase {
   ringColor?: string;
   /** text engraved around / on the platter (custom engraving hook) */
   engraving?: string;
+  /* ---- record platter extras (all optional; set by the `platter` module, see core/PRIMS-READY.md) ---- */
+  /** true = draw as a turntable record platter (heavy metal platter with a mat and spindle), not a controller jog */
+  record?: boolean;
+  /** rows of strobe dots cast into the platter rim (0 or undefined = none; real decks have 4) */
+  strobeDots?: number;
+  /** the mat on top of the platter: felt slipmat (DJ), rubber mat (hi-fi), cork, or none (bare metal) */
+  platterMat?: 'slipmat' | 'rubber' | 'cork' | 'none';
+  /** slipmat / mat colour (css hex). Omitted = near black */
+  slipmatColor?: string;
+  /** centre spindle diameter mm (7.2 on every record deck). 0 or undefined = no spindle */
+  spindle?: number;
+  /** show a record (vinyl disc with a label) lying on the mat */
+  recordOn?: boolean;
+  /** record label colour (css hex) when recordOn */
+  labelColor?: string;
+  /** direct = motor under the platter (DJ decks), belt = belt driven (hi-fi decks; drawn the same, thinner rim) */
+  drive?: 'direct' | 'belt';
 }
 
 export interface ScreenPrim extends PrimitiveBase {
@@ -188,6 +210,50 @@ export interface SwitchPrim extends PrimitiveBase {
   h: number;
 }
 
+/**
+ * Turntable tonearm. x/y = the PIVOT (the round bearing base). At rot 0 the arm tube points toward -y (away from
+ * the DJ) when parked; the 3D scene swings it. `length` is pivot to stylus. See core/PRIMS-READY.md.
+ */
+export interface TonearmPrim extends PrimitiveBase {
+  kind: 'tonearm';
+  /** s = S-shaped tube (DJ classic), straight = short straight arm (scratch decks), j = J-shaped */
+  shape: 's' | 'straight' | 'j';
+  /** effective length pivot to stylus, mm (typ. 230; 9 inch arms. 200 short straight, 250 long) */
+  length: number;
+  /** diameter of the round pivot base / height ring, mm (typ. 60 with height ring, 44 without) */
+  baseDiameter: number;
+  /** round counterweight at the back of the arm */
+  counterweight: boolean;
+  /** small anti-skate dial beside the pivot */
+  antiSkate: boolean;
+  /** big knurled height (VTA) ring around the base */
+  heightRing: boolean;
+  /** cue lever beside the base that lifts the arm */
+  cueLever: boolean;
+  /** headshell = removable headshell with a standard cartridge, integrated = one-piece plug-in cartridge, none = bare headshell */
+  cartridge: 'headshell' | 'integrated' | 'none';
+  /** where the arm sits when parked on its rest: degrees swung from the parked line toward the platter, 0 = on the rest. For rendering only. */
+  swing?: number;
+  /** arm tube colour (css hex). Omitted = silver */
+  color?: string;
+}
+
+/** XY touch pad for effects (two parameters at once under one finger). x/y = centre. */
+export interface XYPadPrim extends PrimitiveBase {
+  kind: 'xypad';
+  w: number;
+  h: number;
+  /** none = plain touch surface, grid = LED dots under the surface, screen = the pad is a colour touch screen */
+  surface: 'none' | 'grid' | 'screen';
+  /** LED dots across / down when surface is 'grid' (typ. 8 x 8) */
+  ledCols?: number;
+  ledRows?: number;
+  /** LED / glow colour (css hex). Omitted = build accent */
+  color?: string;
+  /** printed crosshair lines on the surface */
+  crosshair?: boolean;
+}
+
 /** Text printed on the faceplate by a module (section titles etc.). Custom user engravings are Build.engravings. */
 export interface LabelPrim extends PrimitiveBase {
   kind: 'label';
@@ -199,7 +265,7 @@ export interface LabelPrim extends PrimitiveBase {
 
 export type Primitive =
   | ButtonPrim | PadPrim | KnobPrim | EncoderPrim | FaderPrim | JogPrim
-  | ScreenPrim | MeterPrim | TouchStripPrim | SwitchPrim | LabelPrim;
+  | ScreenPrim | MeterPrim | TouchStripPrim | SwitchPrim | LabelPrim | TonearmPrim | XYPadPrim;
 
 export type PrimitiveKind = Primitive['kind'];
 
@@ -375,6 +441,8 @@ export interface SystemSpec {
   link: boolean;
   /** USB host ports for a second laptop (DJ changeover) */
   usbPorts: number;
+  /** 5-pin MIDI sockets (in / out), for add-on units that connect without USB. Optional: missing means none */
+  midiPorts?: number;
   /** software the DJ wants to use it with. Purely informational + drives compatibility notes. */
   software: string[];
 }
@@ -390,6 +458,8 @@ export interface Build {
   system: SystemSpec;
   modules: PlacedModule[];
   engravings: Engraving[];
+  /** set when the build started from a real unit in the reference library. Shown only as "In the style of {brand} {model}". */
+  inspiredBy?: { id: string; brand: string; model: string; approximate: boolean };
 }
 
 /* ------------------------------------------------------------------ */

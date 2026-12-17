@@ -22,7 +22,7 @@ export const tempo: ModuleDef = {
       opt('long', 'Long 100 mm', 'Club player length: 0.02% steps are easy to hit.'),
       opt('custom', 'Custom', 'Set the exact travel.'),
     ], { help: 'How far the cap slides. Long faders make small tempo changes much easier.' }),
-    range('travelMm', 'Exact travel', 'Size', 60, 30, 120, 1, 'mm', { visibleIf: { key: 'travel', in: ['custom'] } }),
+    range('travelMm', 'Exact travel', 'Size', 60, 20, 130, 1, 'mm', { visibleIf: { key: 'travel', in: ['custom'] } }),
     select('tech', 'Fader type', 'Feel', 'conductive-plastic', [
       opt('carbon', 'Carbon', 'Budget track. Wears faster.'),
       opt('conductive-plastic', 'Conductive plastic', 'Smooth pro fader with a long life.'),
@@ -41,7 +41,7 @@ export const tempo: ModuleDef = {
   ],
   layout(p, ctx) {
     const preset = str(p, 'travel', 'standard');
-    const travel = clamp(preset === 'custom' ? num(p, 'travelMm', 60) : TRAVEL[preset] ?? 60, 30, 120);
+    const travel = clamp(preset === 'custom' ? num(p, 'travelMm', 60) : TRAVEL[preset] ?? 60, 20, 130);
     const horizontal = str(p, 'orientation', 'vertical') === 'horizontal';
     const len = travel + FADER_END * 2;
     const hasRange = bool(p, 'rangeButton', true); const keylock = bool(p, 'keylock', true);

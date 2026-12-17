@@ -56,7 +56,7 @@ export function createFaceTextures(): FaceTextures {
       const px = Math.min(4, 4096 / Math.max(ch.width, ch.depth));
       const W = Math.round(ch.width * px), H = Math.round(ch.depth * px);
       if (c.width !== W || c.height !== H) { c.width = W; c.height = H; bc.width = W; bc.height = H; map.dispose(); bump.dispose(); }
-      const base = ch.skin.pattern === 'none' ? ch.faceColor : ch.skin.colorA;
+      const base = skinBase(ch);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.globalAlpha = 1;
       ctx.fillStyle = base;
@@ -187,9 +187,40 @@ function drawSkin(ctx: Ctx, bctx: Ctx, ch: Chassis, W: number, H: number, px: nu
 }
 
 /** flat-sawn timber: tonal bands, fine grain lines that follow one shared wave field, cathedral arches and open pores (plus relief when a bump context is given) */
-function drawGrain(ctx: Ctx, W: number, H: number, a: string, b: string, sc: number, bctx?: Ctx): void {
+const HSL = { h: 0, s: 0, l: 0 };
+const woodC = new THREE.Color();
+/**
+ * Timber tones for any picked colour: the hue is pulled into the brown range (oak to walnut), the saturation into what
+ * wood can have, and the lightness follows the pick (white gives pale oak, black gives dark walnut). `base` is the board
+ * colour, `dark` the late-wood grain. The second skin colour is ignored: wood grain is never pink or blue.
+ */
+export function woodPalette(a: string): { base: string; dark: string } {
+  woodC.set(a).getHSL(HSL);
+  const brownish = HSL.s > 0.12 && HSL.h > 0.035 && HSL.h < 0.125;
+  const h = brownish ? HSL.h : 0.075 + (HSL.l - 0.5) * 0.03;
+  const sat = THREE.MathUtils.clamp(brownish ? HSL.s : 0.46 - HSL.l * 0.1, 0.3, 0.6);
+  const l = THREE.MathUtils.clamp(0.2 + HSL.l * 0.4, 0.2, 0.6);
+  const base = `#${woodC.setHSL(h, sat, l).getHexString()}`;
+  const dark = `#${woodC.setHSL(Math.max(0.03, h - 0.02), Math.min(0.7, sat + 0.08), l * 0.36).getHexString()}`;
+  return { base, dark };
+}
+/** the colour the faceplate reads as under its skin (used for legend ink and screw colour) */
+export function skinBase(ch: Pick<Chassis, 'faceColor' | 'skin'>): string {
+  return ch.skin.pattern === 'none' ? ch.faceColor : ch.skin.pattern === 'wood' ? woodPalette(ch.skin.colorA).base : ch.skin.colorA;
+}
+/**
+ * N16: a skin pattern covers the whole faceplate with its own two colours, so the faceplate colour is hidden while a
+ * pattern is on. UI can use this to say so next to the faceplate colour ("covered by the skin pattern").
+ */
+export function faceColorHiddenBySkin(ch: Pick<Chassis, 'skin'>): boolean {
+  return ch.skin.pattern !== 'none';
+}
+
+function drawGrain(ctx: Ctx, W: number, H: number, a0: string, _b: string, sc: number, bctx?: Ctx): void {
   const r = rng(23);
+  const { base: a, dark: b } = woodPalette(a0);
   const dark = mix(a, b, 0.8), mid = mix(a, b, 0.4), light = mix(a, '#f2d6a2', 0.3);
+  void _b;
   ctx.fillStyle = a; ctx.fillRect(0, 0, W, H);
   const p1 = r() * 6, p2 = r() * 6, p3 = r() * 6;
   const f1 = 0.0016 / sc, f2 = 0.0047 / sc;
@@ -286,6 +317,8 @@ function drawEngraving(ctx: Ctx, bctx: Ctx, e: Engraving, px: number, base: stri
 /* ------------------------------------------------------------------ */
 
 export const PRINT_MARGIN = 10;
+/** kinds that get a contact shadow / cut-out in the print layer (anything else, including kinds from newer data, is left alone) */
+const PRINT_KINDS = new Set(['button', 'pad', 'knob', 'encoder', 'fader', 'jog', 'screen', 'meter', 'touchstrip', 'switch', 'tonearm', 'xypad']);
 
 export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'): { tex: THREE.CanvasTexture; w: number; h: number } {
   const b = rm.bounds;
@@ -302,7 +335,7 @@ export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'
   // 1. contact shadows
   for (const rp of rm.primitives) {
     const p = rp.prim;
-    if (p.kind === 'label') continue;
+    if (p.kind === 'label' || !PRINT_KINDS.has(p.kind)) continue;
     const e = primExtent(p);
     ctx.save();
     ctx.translate(rp.fx, rp.fy);
@@ -314,7 +347,7 @@ export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'
       ctx.shadowOffsetY = tall * 0.3 * px;
       ctx.fillStyle = 'rgba(0,0,0,0.5)';
       ctx.beginPath();
-      if (p.kind === 'jog' || p.kind === 'knob' || p.kind === 'encoder' || (p.kind === 'button' && p.shape === 'round')) ctx.ellipse(0, 0, e.w / 2 - 0.4, e.h / 2 - 0.4, 0, 0, Math.PI * 2);
+      if (p.kind === 'jog' || p.kind === 'knob' || p.kind === 'encoder' || p.kind === 'tonearm' || (p.kind === 'button' && p.shape === 'round')) ctx.ellipse(0, 0, e.w / 2 - 0.4, e.h / 2 - 0.4, 0, 0, Math.PI * 2);
       else ctx.roundRect(-e.w / 2 + 0.4, -e.h / 2 + 0.4, e.w - 0.8, e.h - 0.8, 1.5);
       ctx.fill();
     }
@@ -695,6 +728,42 @@ export function vinylLabelTex(): THREE.CanvasTexture {
   });
 }
 
+/** 12 inch record surface on polar UVs (u = label edge to rim): groove bands, the shiny gaps between tracks, lead-in and run-out */
+export function recordGrooveTex(): { map: THREE.CanvasTexture; bump: THREE.CanvasTexture } {
+  return cached('recgroove', () => {
+    const [c, ctx] = makeCanvas(1024, 4);
+    const [bc, bctx] = makeCanvas(1024, 4);
+    const r = rng(41);
+    const gaps = [0.3, 0.47, 0.63, 0.8];
+    for (let x = 0; x < 1024; x++) {
+      const u = x / 1023;
+      const smooth = u < 0.1 || u > 0.972 || gaps.some((g) => Math.abs(u - g) < 0.006);
+      const v = smooth ? 150 : 64 + Math.floor(r() * 46 + 20 * Math.sin(u * 37) + 14 * Math.sin(u * 131));
+      ctx.fillStyle = `rgb(${v},${v},${v + 4})`; ctx.fillRect(x, 0, 1, 4);
+      const b = smooth ? 128 : 90 + Math.floor(r() * 90);
+      bctx.fillStyle = `rgb(${b},${b},${b})`; bctx.fillRect(x, 0, 1, 4);
+    }
+    return { map: canvasTex(c), bump: canvasTex(bc, false) };
+  });
+}
+/** a blank record label (no text, no brand): paper in the given colour, a pale band, a pressing ring and the spindle hole. The band is off-centre so a turning record reads as turning. */
+export function recordLabelTex(color: string): THREE.CanvasTexture {
+  return cachedBig(`reclabel:${color}`, () => {
+    const S = 256, C = S / 2;
+    const [c, ctx] = makeCanvas(S, S);
+    ctx.fillStyle = '#060607'; ctx.fillRect(0, 0, S, S);
+    ctx.fillStyle = color; ctx.beginPath(); ctx.arc(C, C, C * 0.97, 0, Math.PI * 2); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(C, C, C * 0.97, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = luminance(color) > 0.6 ? 'rgba(0,0,0,0.14)' : 'rgba(255,255,255,0.2)';
+    ctx.fillRect(0, C * 1.18, S, C * 0.34);
+    ctx.fillRect(0, C * 1.58, S, C * 0.05);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(C, C, C * 0.36, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(C, C, C * 0.9, 0, Math.PI * 2); ctx.stroke();
+    return canvasTex(c);
+  });
+}
+
 export function jogCenterTex(kind: string, accent: string): THREE.CanvasTexture {
   return cachedBig(`jogc:${kind}:${accent}`, () => {
     const S = 512, C = 256;
@@ -778,6 +847,16 @@ export function brushedTex(repV = 2): THREE.CanvasTexture {
 /* Ground shadow + sockets                                              */
 /* ------------------------------------------------------------------ */
 
+/** soft round pool of light for the club floor (additive) */
+export function floorGlowTex(): THREE.CanvasTexture {
+  return cached('floorglow', () => {
+    const [c, ctx] = makeCanvas(256, 256);
+    const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    g.addColorStop(0, 'rgba(255,255,255,0.85)'); g.addColorStop(0.45, 'rgba(255,255,255,0.5)'); g.addColorStop(0.75, 'rgba(255,255,255,0.14)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
+    return canvasTex(c);
+  });
+}
 export function groundShadowTex(): THREE.CanvasTexture {
   return cached('groundshadow', () => {
     const [c, ctx] = makeCanvas(512, 512);

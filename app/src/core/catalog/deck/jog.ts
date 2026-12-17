@@ -2,7 +2,7 @@ import type { Capability, JogPrim, ModuleDef, Primitive } from '../../types';
 import { bool, color, colorOr, num, opt, range, select, str, text, toggle } from '../helpers';
 import { GAP, btn, clamp, finish, oneOf } from './shared';
 
-const SIZES: Record<string, number> = { compact: 100, '5in': 127, '6in': 152, '7in': 178, club: 206, '12in': 305 };
+const SIZES: Record<string, number> = { mini: 60, compact: 100, '5in': 127, '6in': 152, '7in': 178, club: 206, '8.5in': 216, '10in': 254, '12in': 305 };
 const TOPS = ['touch-metal', 'vinyl', 'textured', 'acrylic'] as const;
 const SIDES = ['dimpled', 'ribbed', 'smooth', 'knurled', 'finger-grooves'] as const;
 const RINGS = ['none', 'led-ring', 'halo'] as const;
@@ -21,16 +21,19 @@ export const jog: ModuleDef = {
   suggestedFor: ['controller', 'player'],
   params: [
     select('size', 'Platter size', 'Size', '6in', [
+      opt('mini', 'Mini 60 mm', 'Pocket controllers: a thumb wheel for nudging and seeking.'),
       opt('compact', 'Compact 100 mm', 'Travel controllers. Fine for nudging, tight for scratching.'),
       opt('5in', '5 inch (127 mm)', 'Entry controllers.'),
       opt('6in', '6 inch (152 mm)', 'The all-round controller size.'),
       opt('7in', '7 inch (178 mm)', 'Battle size, like a 7-inch record.'),
       opt('club', 'Club full size (206 mm)', 'The size you find in a club booth.'),
+      opt('8.5in', '8.5 inch (216 mm)', 'The largest jog on a flagship controller.'),
+      opt('10in', '10 inch (254 mm)', 'A large motorized platter.'),
       opt('12in', '12 inch (305 mm)', 'Turntable-style platter.'),
       opt('custom', 'Custom', 'Set the exact diameter.'),
     ], { help: 'Bigger platters give finer control and feel closer to vinyl, but take a lot of room.' }),
-    range('diameter', 'Exact diameter', 'Size', 152, 90, 320, 1, 'mm', { visibleIf: { key: 'size', in: ['custom'] }, help: 'Outer diameter of the platter.' }),
-    range('height', 'Platter height', 'Size', 18, 8, 32, 1, 'mm', { help: 'How far the platter stands above the faceplate. Taller is easier to grab from the side.' }),
+    range('diameter', 'Exact diameter', 'Size', 152, 30, 340, 1, 'mm', { visibleIf: { key: 'size', in: ['custom'] }, help: 'Outer diameter of the platter.' }),
+    range('height', 'Platter height', 'Size', 18, 2, 32, 1, 'mm', { help: 'How far the platter stands above the faceplate. Taller is easier to grab from the side.' }),
     select('top', 'Top surface', 'Feel', 'touch-metal', [
       opt('touch-metal', 'Touch metal', 'Capacitive metal plate: touch the top to scratch, the edge to nudge.'),
       opt('vinyl', 'Vinyl', 'Grooved record-style top with real slip feel.'),
@@ -67,7 +70,7 @@ export const jog: ModuleDef = {
     const preset = str(p, 'size', '6in');
     const motorized = bool(p, 'motorized');
     // the diameter always follows the size choice: a motorized platter under 7 inch is flagged by the rules, never resized here
-    const dia = clamp(preset === 'custom' ? num(p, 'diameter', 152) : SIZES[preset] ?? 152, 90, 320);
+    const dia = clamp(preset === 'custom' ? num(p, 'diameter', 152) : SIZES[preset] ?? 152, 30, 340);
     const R = dia / 2;
     const top = motorized ? 'vinyl' : oneOf(str(p, 'top', 'touch-metal'), TOPS, 'touch-metal');
     let center = oneOf(str(p, 'center', 'none'), CENTRES, 'none');
@@ -78,7 +81,7 @@ export const jog: ModuleDef = {
 
     const wheel: JogPrim = {
       id: 'jog', kind: 'jog', x: 0, y: 0, role: 'jog', legendPos: 'none',
-      diameter: dia, height: clamp(num(p, 'height', 18), 6, 40), top,
+      diameter: dia, height: clamp(num(p, 'height', 18), 2, 40), top,
       side: oneOf(str(p, 'side', 'dimpled'), SIDES, 'dimpled'),
       ring: oneOf(str(p, 'ring', 'led-ring'), RINGS, 'led-ring'),
       center, motorized, tensionAdjust: tension,

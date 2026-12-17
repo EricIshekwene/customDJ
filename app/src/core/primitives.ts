@@ -25,6 +25,11 @@ export function primExtent(p: Primitive): { w: number; h: number } {
     case 'touchstrip': return p.orientation === 'vertical' ? { w: p.w, h: p.length } : { w: p.length, h: p.w };
     case 'switch': return { w: p.w, h: p.h };
     case 'label': return { w: 0, h: 0 };
+    case 'xypad': return { w: p.w, h: p.h };
+    // the arm is drawn parked: pivot base at (x, y), tube running away from the DJ. The extent is the pivot base only
+    // (what a hand must not collide with on the faceplate); the tonearm module reserves the room for the tube itself.
+    case 'tonearm': return { w: p.baseDiameter, h: p.baseDiameter };
+    default: return { w: 0, h: 0 };
   }
 }
 

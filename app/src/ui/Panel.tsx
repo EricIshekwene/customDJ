@@ -109,11 +109,17 @@ export default function Panel() {
       />
   );
 
+  // the footer bar stays in view beside an open sheet, so Back and Next close the sheet first
+  const go = (id: StepId) => { useUi.getState().closeSheets(); setStep(id); };
+
   const StepView = STEPS[index].view;
   const isLast = index === STEPS.length - 1;
 
   return (
     <aside className="panel" aria-label="Options" data-compact={compact && !phone} data-phone={phone}>
+      {/* three floating pieces on the shared studio background: status card, main card, footer bar.
+          On a phone the first two join into one rounded sheet (.panel-sheet). */}
+      <div className="panel-sheet">
       <header className="panel-head">
         <div className="panel-top">
           {(!compact || phone) && modeSwitch}
@@ -122,44 +128,64 @@ export default function Panel() {
             {!phone && <PriceTicker />}
           </div>
         </div>
-        <nav className="tabs" aria-label="Steps" ref={tabsRef}>
-          {STEPS.map((s, i) => (
-            <button
-              key={s.id} type="button" className="tab" data-state={i < index ? 'done' : i === index ? 'current' : 'todo'}
-              aria-current={s.id === step ? 'step' : undefined} onClick={() => setStep(s.id)}
-            >
-              {i < index && <TabCheck />}
-              <span className="tab-label" data-label={s.label}>{s.label}</span>
-              {s.id === step && <motion.span layoutId="tab-underline" className="tab-underline" />}
-            </button>
-          ))}
-        </nav>
-        <div className="tabs-progress" aria-hidden="true" ref={trackRef}>
-          <motion.span className="tabs-progress-fill" initial={false} animate={{ width: fill }} transition={SLOW} />
-        </div>
       </header>
 
-      <div className="panel-body" ref={bodyRef} onScroll={onBodyScroll}>
-        {compact && !phone && (
-          <div className="mode-row"><span className="mode-row-label">Detail level</span>{modeSwitch}</div>
-        )}
-        <AnimatePresence mode="wait" initial={false} custom={dir}>
-          <motion.div
-            key={step} className="step" custom={dir}
-            variants={{
-              enter: (d: number) => ({ opacity: 0, x: 12 * d }),
-              center: { opacity: 1, x: 0 },
-              exit: (d: number) => ({ opacity: 0, x: -12 * d }),
-            }}
-            initial="enter" animate="center" exit="exit"
-          >
-            <StepView />
-          </motion.div>
+      <div className="panel-main">
+        <div className="panel-tabs">
+          <nav className="tabs" aria-label="Steps" ref={tabsRef}>
+            {STEPS.map((s, i) => (
+              <button
+                key={s.id} type="button" className="tab" data-state={i < index ? 'done' : i === index ? 'current' : 'todo'}
+                aria-current={s.id === step ? 'step' : undefined} onClick={() => setStep(s.id)}
+              >
+                {i < index && <TabCheck />}
+                <span className="tab-label" data-label={s.label}>{s.label}</span>
+                {s.id === step && <motion.span layoutId="tab-underline" className="tab-underline" />}
+              </button>
+            ))}
+          </nav>
+          <div className="tabs-progress" aria-hidden="true" ref={trackRef}>
+            <motion.span className="tabs-progress-fill" initial={false} animate={{ width: fill }} transition={SLOW} />
+          </div>
+        </div>
+
+        <div className="panel-body" ref={bodyRef} onScroll={onBodyScroll}>
+          {compact && !phone && (
+            <div className="mode-row"><span className="mode-row-label">Detail level</span>{modeSwitch}</div>
+          )}
+          <AnimatePresence mode="wait" initial={false} custom={dir}>
+            <motion.div
+              key={step} className="step" custom={dir}
+              variants={{
+                enter: (d: number) => ({ opacity: 0, x: 12 * d }),
+                center: { opacity: 1, x: 0 },
+                exit: (d: number) => ({ opacity: 0, x: -12 * d }),
+              }}
+              initial="enter" animate="center" exit="exit"
+            >
+              <StepView />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* the add-a-part sheet and the build check drawer open inside the main card */}
+        <AnimatePresence>
+          {catalogOpen && (
+            <motion.div key="catalog" className="sheet" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} transition={SLOW}>
+              <CatalogSheet />
+            </motion.div>
+          )}
+          {issuesOpen && (
+            <motion.div key="issues" className="sheet" initial={{ opacity: 0, x: 32 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 32 }} transition={SLOW}>
+              <IssuesDrawer />
+            </motion.div>
+          )}
         </AnimatePresence>
+      </div>
       </div>
 
       <footer className="panel-foot">
-        <button type="button" className="btn btn-quiet" disabled={index === 0} onClick={() => setStep(STEPS[index - 1].id)}>
+        <button type="button" className="btn btn-quiet" disabled={index === 0} onClick={() => go(STEPS[index - 1].id)}>
           <IconChevronLeft size={16} />Back
         </button>
         {phone && <div className="foot-price"><PriceTicker /></div>}
@@ -169,24 +195,11 @@ export default function Panel() {
             ? <button type="button" className="btn btn-primary" onClick={savePicture}><IconPicture />Save picture</button>
             : <button type="button" className="btn btn-primary" onClick={copyBuildCode}><IconCopy size={16} />Copy build code</button>
         ) : (
-          <button type="button" className="btn btn-primary" onClick={() => setStep(STEPS[index + 1].id)}>
+          <button type="button" className="btn btn-primary" onClick={() => go(STEPS[index + 1].id)}>
             Next: {STEPS[index + 1].label}<IconChevronRight size={16} />
           </button>
         )}
       </footer>
-
-      <AnimatePresence>
-        {catalogOpen && (
-          <motion.div key="catalog" className="sheet" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} transition={SLOW}>
-            <CatalogSheet />
-          </motion.div>
-        )}
-        {issuesOpen && (
-          <motion.div key="issues" className="sheet" initial={{ opacity: 0, x: 32 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 32 }} transition={SLOW}>
-            <IssuesDrawer />
-          </motion.div>
-        )}
-      </AnimatePresence>
     </aside>
   );
 }

@@ -1,12 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MAX_CHANNELS, MAX_DECKS } from '../core/defaults';
 import { partPrice } from '../core/pricing/partPrice';
 import { allModuleDefs, getModuleDef } from '../core/registry';
+import * as storeModule from '../core/store';
 import { useBuilder } from '../core/store';
 import type { Build, ModuleCategory, ModuleDef, Params } from '../core/types';
 import { IconClose, IconPlus, IconSearch, PartGlyph } from './icons';
 import { beginPartDrag } from './dragPart';
+import { PartPicture } from './partPicture';
+import { useTapWord } from './pointerWords';
 import { estimateMove, plainName, showUndoToast } from './Toast';
 import { usd, useUi } from './uiState';
 
@@ -37,6 +40,33 @@ const BUNDLES: Bundle[] = [
     parts: [{ type: 'jog', params: { size: '7in' } }, { type: 'transport' }, { type: 'pads' }, { type: 'tempo' }],
   },
 ];
+
+/** What one add will cost, as the store works it out: the part, the bigger body it may need, and both together. */
+interface AddEstimate { part: number; body: number; total: number; grows: boolean }
+type EstimateAdd = (build: Build, type: string, opts?: { deck?: number; channel?: number; params?: Params }) => AddEstimate;
+/** The store's `estimateAdd`, once it exists. Until then cards show the price of the part alone. */
+function estimateAddFn(): EstimateAdd | null {
+  const fn = (storeModule as unknown as Record<string, unknown>).estimateAdd;
+  return typeof fn === 'function' ? (fn as EstimateAdd) : null;
+}
+/** The estimate for adding this part now. Worked out after the card has drawn, so a long list opens at once. */
+function useAddEstimate(build: Build, type: string, deck: number | undefined, channel: number | undefined, skip: boolean): AddEstimate | null {
+  const [found, setFound] = useState<{ key: Build; slot: string; value: AddEstimate } | null>(null);
+  const slot = `${type}:${deck ?? ''}:${channel ?? ''}`;
+  useEffect(() => {
+    const fn = estimateAddFn();
+    if (!fn || skip) return;
+    const t = window.setTimeout(() => {
+      try {
+        const r = fn(build, type, { deck, channel });
+        if (r && Number.isFinite(r.total)) setFound({ key: build, slot, value: r });
+      } catch { /* keep the plain part price */ }
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, [build, type, deck, channel, slot, skip]);
+  return found && found.key === build && found.slot === slot && !skip ? found.value : null;
+}
+
 const bundlePrice = (b: Bundle): number => b.parts.reduce((sum, p) => sum + partPrice(p.type, p.params), 0);
 
 /** Folds everything added since `before` into one undo step, whatever the store did with each add. */
@@ -78,17 +108,17 @@ function BundleCard({ bundle }: { bundle: Bundle }) {
   const [picked, setPicked] = useState<number | null>(null);
   const deck = picked ?? firstFree;
   const price = useMemo(() => bundlePrice(bundle), [bundle]);
+  const main = getModuleDef(bundle.parts[0].type);
   return (
     <li className="catalog-card bundle-card">
-      <span className="catalog-icon" aria-hidden="true">
-        <svg width={20} height={20} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-          <rect x="2.500" y="3.500" width="15" height="13" rx="2.500" /><circle cx="8" cy="9" r="3" /><path d="M14 6.500v7M5 14h6" />
-        </svg>
+      <span className="catalog-icon catalog-picture" aria-hidden="true">
+        {main ? <PartPicture def={main} params={bundle.parts[0].params} /> : null}
       </span>
       <div className="catalog-text">
         <h4 className="catalog-name">{bundle.name}</h4>
         <p className="catalog-blurb">{bundle.blurb}</p>
-        <p className="catalog-price num" title="Estimated price of all its parts">{bundle.parts.length} parts · +{usd(price)} est.</p>
+        <p className="catalog-price num" title="Estimated price of all its parts">{bundle.parts.length} parts · from +{usd(price)} est.</p>
+        <p className="catalog-price-note">More if the body has to grow.</p>
       </div>
       <div className="catalog-actions">
         <div className="slot-picker" role="group" aria-label={`Deck for ${bundle.name}`}>
@@ -127,6 +157,10 @@ function CatalogCard({ def, showOrigin, onAdd }: { def: ModuleDef; showOrigin?: 
   const taken = def.unique && (count ? used.has(slot) : build.modules.some((m) => m.type === def.type));
   const noun = def.scope === 'deck' ? 'Deck' : 'Channel';
   const price = partPrice(def.type);
+  const estimate = useAddEstimate(build, def.type, def.scope === 'deck' ? slot : undefined, def.scope === 'channel' ? slot : undefined, Boolean(taken));
+  const shownPrice = estimate ? estimate.total : price;
+  // phones clamp long text to two lines: a tap on the text shows all of it
+  const [open, setOpen] = useState(false);
   return (
     <motion.li
       layout className="catalog-card" data-draggable={!taken}
@@ -136,12 +170,16 @@ function CatalogCard({ def, showOrigin, onAdd }: { def: ModuleDef; showOrigin?: 
         beginPartDrag(e, { kind: 'add', def, picked: count ? picked : null }, def.name);
       }}
     >
-      <span className="catalog-icon" aria-hidden="true"><PartGlyph type={def.type} category={def.category} /></span>
-      <div className="catalog-text" title={`${def.blurb} From: ${def.origin}`}>
+      <span className="catalog-icon catalog-picture" aria-hidden="true">
+        <PartPicture def={def} />
+        <span className="catalog-glyph"><PartGlyph type={def.type} category={def.category} /></span>
+      </span>
+      <div className="catalog-text" data-open={open} title={`${def.blurb} From: ${def.origin}`} onClick={() => setOpen((v) => !v)}>
         <h4 className="catalog-name">{def.name}</h4>
         <p className="catalog-blurb">{def.blurb}</p>
         {showOrigin && <p className="catalog-origin">From: {def.origin}</p>}
-        {price > 0 && <p className="catalog-price num" title="Estimated price with its standard options">+{usd(price)} est.</p>}
+        {(estimate || shownPrice > 0) && <p className="catalog-price num" title={estimate ? 'What the estimate goes up by if you add it now' : 'Estimated price with its standard options'}>+{usd(shownPrice)} est.</p>}
+        {estimate?.grows && estimate.body > 0 && <p className="catalog-price-note num">includes +{usd(estimate.body)} est. for a bigger body</p>}
       </div>
       <div className="catalog-actions">
         {count > 0 && (
@@ -169,6 +207,7 @@ export default function CatalogSheet() {
   const available = CATEGORIES.filter((c) => defs.some((d) => d.category === c.id));
   const [category, setCategory] = useState<ModuleCategory>(available[0]?.id ?? 'deck');
   const [query, setQuery] = useState('');
+  const tap = useTapWord();
 
   const q = query.trim().toLowerCase();
   const shown = useMemo(() => {
@@ -214,7 +253,7 @@ export default function CatalogSheet() {
         <div>
           <h2 className="sheet-title">Add a component</h2>
           <p className="sheet-sub">Any section from any kind of gear fits on your build.</p>
-          <p className="sheet-sub drag-tip">Drag a part onto the model, or tap Add. This list stays open so you can add several.</p>
+          <p className="sheet-sub drag-tip">Drag a part onto the model, or {tap} Add. This list stays open so you can add several.</p>
         </div>
         <button type="button" className="icon-btn" aria-label="Close catalog" onClick={close}><IconClose size={18} /></button>
       </header>

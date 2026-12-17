@@ -10,6 +10,7 @@ import { Stepper, Switch } from '../controls/Inputs';
 import { Field, Section, StepTitle } from '../controls/Section';
 import { Chips, Tiles } from '../controls/Tiles';
 import type { TileOption } from '../controls/Tiles';
+import { PlayLock } from '../PlayLock';
 
 const MODES: TileOption<SystemSpec['mode']>[] = [
   { value: 'controller', label: 'Controller', hint: 'Plugs into a laptop, tablet or phone that runs the music.' },
@@ -152,7 +153,7 @@ export default function ConnectStep() {
   const ports = portsOf(system);
   const portCount = ports.reduce((n, p) => n + (p.meta.startsWith('×') ? Number(p.meta.slice(1)) : 0), 0);
   return (
-    <>
+    <PlayLock>
       <StepTitle lead="Connect." tail="How will you play it?" sub="Choose how it plays, how it is powered and what plugs in." />
 
       <Section title="How it plays">
@@ -215,6 +216,6 @@ export default function ConnectStep() {
           </p>
         )}
       </Section>
-    </>
+    </PlayLock>
   );
 }

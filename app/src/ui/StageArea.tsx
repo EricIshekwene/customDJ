@@ -1,7 +1,9 @@
-import { Component, Suspense, lazy, useState } from 'react';
+import { Component, Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useBuilder } from '../core/store';
+import { buildFromTemplate } from '../core/templates';
+import type { Build } from '../core/types';
 import { usePlay } from '../play/store';
 import { PartDragLayer, StageDropState } from './dragPart';
 import Toolbar from './Toolbar';
@@ -61,13 +63,15 @@ function BuildNameField({ name }: { name: string }) {
     if (next && next !== name) setName(next); else setDraft(name);
   };
   return (
-    <input
-      className="build-name" aria-label="Build name" value={draft} maxLength={40} spellCheck={false}
-      size={Math.max(6, draft.length + 1)}
-      onChange={(e) => setDraft(e.target.value)}
-      onBlur={commit}
-      onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }}
-    />
+    // the hidden copy of the text (css ::after) sizes the field exactly, so "(edited)" sits right after the name
+    <span className="build-name-fit" data-value={draft}>
+      <input
+        className="build-name" aria-label="Build name" value={draft} maxLength={40} spellCheck={false} size={1}
+        onChange={(e) => setDraft(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }}
+      />
+    </span>
   );
 }
 
@@ -75,6 +79,73 @@ function BuildNameField({ name }: { name: string }) {
 function BuildName() {
   const name = useBuilder((s) => s.build.name);
   return <BuildNameField key={name} name={name} />;
+}
+
+/* ---- "(edited)": has the build changed since it was started from a template or a real unit? ---- */
+const stable = (v: unknown): string => {
+  if (Array.isArray(v)) return `[${v.map(stable).join(',')}]`;
+  if (v && typeof v === 'object') {
+    const o = v as Record<string, unknown>;
+    return `{${Object.keys(o).filter((k) => o[k] !== undefined).sort().map((k) => `${k}:${stable(o[k])}`).join(',')}}`;
+  }
+  return JSON.stringify(typeof v === 'number' ? Math.round(v * 100) / 100 : v) ?? 'null';
+};
+/** Everything the user can change except the name, without the random ids. */
+const fingerprint = (b: Build): string => stable({
+  ...b, id: '', name: '', modules: b.modules.map((m) => ({ ...m, id: '' })), engravings: b.engravings.map((e) => ({ ...e, id: '' })),
+});
+/** Starting points seen so far, by origin: one fingerprint each, worked out once. */
+const origins = new Map<string, string | null>();
+let firstBuildSeen = false;
+
+function useEdited(build: Build): boolean {
+  const key = build.inspiredBy ? `lib:${build.inspiredBy.id}` : build.templateId ? `tpl:${build.base}:${build.templateId}` : '';
+  const [, bump] = useState(0);
+  const print = useMemo(() => (key ? fingerprint(build) : ''), [key, build]);
+  if (key && !origins.has(key)) {
+    if (!build.inspiredBy) {
+      // a built-in template: build it once and keep its fingerprint
+      try { origins.set(key, fingerprint(buildFromTemplate(build.base, build.templateId))); } catch { origins.set(key, null); }
+    } else if (firstBuildSeen) {
+      // a real unit picked just now: this is the starting point
+      origins.set(key, print);
+    } else {
+      // restored from the last visit, possibly already changed: look the starting point up once (effect below)
+      origins.set(key, null);
+    }
+  }
+  firstBuildSeen = true;
+  const libId = build.inspiredBy?.id;
+  useEffect(() => {
+    if (!libId || origins.get(`lib:${libId}`) != null) return;
+    let live = true;
+    import('../core/library').then((lib) => lib.buildFromLibrary(libId)).then((b) => {
+      if (origins.get(`lib:${libId}`) == null) origins.set(`lib:${libId}`, fingerprint(b));
+      if (live) bump((n) => n + 1);
+    }).catch(() => { /* unknown starting point: say nothing */ });
+    return () => { live = false; };
+  }, [libId]);
+  const origin = key ? origins.get(key) : null;
+  return origin != null && origin !== print;
+}
+
+/** Title block: wordmark, the build name (with "(edited)" once it has changed), and the real unit it follows, if any. */
+function StageTitle() {
+  const build = useBuilder((s) => s.build);
+  const edited = useEdited(build);
+  const origin = build.inspiredBy;
+  return (
+    <div className="stage-brand">
+      <span className="wordmark eyebrow">Custom DJ Gear</span>
+      <div className="build-title">
+        <BuildName />
+        {edited && <span className="build-edited">(edited)</span>}
+      </div>
+      {origin && (
+        <p className="stage-origin">In the style of {origin.brand} {origin.model}{origin.approximate ? ' · approximate' : ''}</p>
+      )}
+    </div>
+  );
 }
 
 export default function StageArea() {
@@ -101,10 +172,7 @@ export default function StageArea() {
           </Suspense>
         </StageBoundary>
       </div>
-      <div className="stage-brand">
-        <span className="wordmark eyebrow">Custom DJ Gear</span>
-        <BuildName />
-      </div>
+      <StageTitle />
       <AnimatePresence>
         {playing && (
           <motion.div
