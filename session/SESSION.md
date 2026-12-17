@@ -1,42 +1,28 @@
-# SESSION — Custom DJ Gear Builder foundation
+# Session state (2026-12-17, stopped at the 2 PM ET hard stop)
 
-- Session: gear-builder-2026-12-17 · profile daddy-v1 · started 2026-12-17 15:56 UTC
-- State: ACTIVE
-- Controller: cloud thread "Build custom DJ hardware configurator" (session parent)
-- Hard stop: 2026-12-17 19:00 UTC (2 PM ET, Eric's usage reset)
-- Goal: strongest complete foundation for a one-screen "build your own controller / player / mixer"
-  configurator with live 3D, rules engine, live price estimate.
-- Sources: Eric's voice brief (thread root), Notion "Custom DJ Gear Builder — Demo Brief (for Claude)".
-- Exclusions (deferred by Eric): forms, email capture, AI assistant. Playable audio also deferred.
-- Repo: local git at /home/user/gear-builder (no remote yet — dj-queue is public and unrelated, so not pushed there).
+Goal: one-screen custom DJ gear configurator demo. See session/BRIEF.md.
 
-## Requirements
-- R1 Component model: any component from any device type usable on any base.
-- R2 Knowledge base: controllers, players, mixers, every user-facing component type, 3D/material notes.
-- R3 Rules engine: completeness + fit + system checks, errors/warnings with fixes.
-- R4 Live price estimate grounded in real costs and market anchors.
-- R5 3D model: draggable/zoomable, smooth animation, drag modules on the faceplate.
-- R6 UI: model left, options right, guided steps, simple and advanced depth, Apple-clean.
-- R7 Deep customisation: materials, jog side texture, fader length, engravings, skins.
-- R8 Verified in a real browser with screenshots.
+## Where things are
+- Live private artifact: https://claude.ai/artifact/GLt4kxBr9GZL8XYM4YeJU5
+- Wireframes and Mobbin decisions page: https://claude.ai/artifact/5giSiFn8Xzo1KeYxwBztLf (source in session/design-page/)
+- Mobbin reference map: session/DESIGN-REFS.md, images in session/refs/
+- Reviews: session/REVIEW-1.md (engine and 3D), session/REVIEW-2.md (rebuilt front end)
+- User-testing findings (separate thread): /mnt/project-files/gear-builder/user-testing/FINDINGS.md
+- Backup: /mnt/project-files/gear-builder/ (source tarball and git bundle). No GitHub remote yet.
 
-## Task tree (single working branch `main`, leaves with disjoint file ownership)
-| ID | Task | Owns | State |
-|----|------|------|-------|
-| P0 | Contract: types, store, resolve, arrange, fixture | app/src/core/*.ts (top level) | DONE |
-| L1 | Research: gear knowledge base | knowledge/01–04, 06 | ACTIVE |
-| L2 | Research: pricing + cost table | knowledge/07, core/pricing/costTable.ts, anchors.ts | ACTIVE |
-| L3 | Catalog: deck modules | core/catalog/deck/** | ACTIVE |
-| L4 | Catalog: mixer/global/single modules | core/catalog/mixer/** | ACTIVE |
-| L5 | Rules + pricing engines + tests | core/rules/**, core/pricing/engine.ts, knowledge/05 | ACTIVE |
-| L6 | 3D stage | src/three/** , three-dev.html | ACTIVE |
-| L7 | UI panel + app shell | src/ui/**, App.tsx, main.tsx, index.css, index.html | ACTIVE |
-| P1 | Integration: templates, wiring, live verification | session parent | PLANNED |
-| P2 | Independent milestone review | fresh reviewer | PLANNED |
-| P3 | Publish preview + hand-off | session parent | PLANNED |
+## Done today
+Core engine (27 part types, 51 rules, pricing), 3D stage, options panel, play mode, review round 1 and fixes,
+front end rebuilt against Mobbin references, desktop split down to 720px, drag from menu onto the model,
+first realism pass, review round 2 with fixes, design hand-off page, first user-testing fixes
+(orbit no longer moves parts, welcome card off the model, phone header one row, decks on a mixer base are checked).
 
-## Decisions
-- D1 Stack: Vite + React + TS + three.js via react-three-fiber. Procedural geometry only (no downloaded models): a configurator needs parametric parts, and it keeps licensing clean.
-- D2 Modules emit primitives; 3D renders primitives only; pricing and rules reason on primitives/capabilities.
-- D3 No brand names in the product; real gear only in the knowledge base and price references.
-- D4 Not pushed to dj-queue (public, unrelated). Needs its own private repo: ask Eric.
+## Checks at stop
+tsc clean, 240 vitest tests pass, tools/verify.cjs passes with no console errors.
+
+## Open (next session)
+1. User-testing findings still open: see FINDINGS.md. Worst: A1 (a fix that makes the build worse), A2, B2, B3,
+   C1 (4-deck cap), C2, D1 to D3 (engravings), E1 to E3 (phone), N1 (drop on a taken spot jumps), F2, F6.
+2. REVIEW-2.md open items.
+3. 3D realism: connectors as geometry, fader slots, shadows, platter glints, skins contrast.
+4. Phone layout per the Mobile section of the design page.
+5. Private GitHub repo (needs Eric to ask for it).

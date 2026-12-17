@@ -30,7 +30,7 @@ const needsDeck: Rule = rule('controller.needs-deck', ['controller'], (r) => {
   })];
 });
 
-const deckPlay: Rule = rule('deck.play', ['controller', 'player'], (r) => decksOf(r)
+const deckPlay: Rule = rule('deck.play', ALL_BASES, (r) => decksOf(r)
   .filter((d) => !deckHas(r, d, 'deck.play'))
   .map((d) => issue('deck.play', {
     subject: d, deck: d, severity: 'error', category: 'completeness',
@@ -39,7 +39,7 @@ const deckPlay: Rule = rule('deck.play', ['controller', 'player'], (r) => decksO
     fix: addFix(r, 'transport', `Add play and cue to deck ${d}`, { deck: d }),
   })));
 
-const deckCue: Rule = rule('deck.cue', ['controller', 'player'], (r) => decksOf(r)
+const deckCue: Rule = rule('deck.cue', ALL_BASES, (r) => decksOf(r)
   .filter((d) => !deckHas(r, d, 'deck.cue'))
   .map((d) => issue('deck.cue', {
     subject: d, deck: d, severity: r.build.base === 'player' ? 'error' : 'warning', category: 'completeness',
@@ -50,7 +50,7 @@ const deckCue: Rule = rule('deck.cue', ['controller', 'player'], (r) => decksOf(
     fix: addFix(r, 'transport', `Add play and cue to deck ${d}`, { deck: d }),
   })));
 
-const deckTempo: Rule = rule('deck.tempo', ['controller', 'player'], (r) => decksOf(r)
+const deckTempo: Rule = rule('deck.tempo', ALL_BASES, (r) => decksOf(r)
   .filter((d) => !deckHas(r, d, 'deck.tempo'))
   .map((d) => issue('deck.tempo', {
     subject: d, deck: d, severity: 'warning', category: 'completeness',
@@ -59,7 +59,7 @@ const deckTempo: Rule = rule('deck.tempo', ['controller', 'player'], (r) => deck
     fix: addFix(r, 'tempo', `Add a tempo fader to deck ${d}`, { deck: d }),
   })));
 
-const deckNudge: Rule = rule('deck.nudge', ['controller', 'player'], (r) => {
+const deckNudge: Rule = rule('deck.nudge', ALL_BASES, (r) => {
   const player = r.build.base === 'player';
   return decksOf(r)
     .filter((d) => (player ? !deckHas(r, d, 'deck.jog') : !deckHas(r, d, 'deck.jog') && !deckHas(r, d, 'deck.pitchBend')))
