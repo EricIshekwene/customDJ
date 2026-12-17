@@ -1,13 +1,12 @@
+import { useEffect, useId, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { useBuilder } from '../core/store';
 import type { ViewMode } from '../core/store';
 import { usePlay } from '../play/store';
 import { Segmented } from './controls/Tiles';
-import { showUndoToast } from './Toast';
-import { removeComponent } from './uiState';
+import { removeWithUndo } from './useShortcuts';
 import {
-  IconBack, IconDuplicate, IconFit, IconFront, IconMoon, IconOrbit, IconRedo, IconRotate, IconSun, IconTop,
+  IconBack, IconChevronDown, IconDuplicate, IconFit, IconFront, IconMoon, IconOrbit, IconRedo, IconRotate, IconSun, IconTop,
   IconTrash, IconUndo,
 } from './icons';
 
@@ -28,7 +27,83 @@ function Tool({ label, onClick, disabled, danger, children }: {
   );
 }
 
-export default function Toolbar() {
+function PlaySwitch() {
+  const playing = usePlay((s) => s.enabled);
+  return (
+    <div className="tool-play">
+      <Segmented
+        id="play" label="Design or play" value={playing ? 'play' : 'design'}
+        onChange={(v) => usePlay.getState().setEnabled(v === 'play')}
+        options={[{ value: 'design', label: 'Design' }, { value: 'play', label: 'Play' }]}
+      />
+    </div>
+  );
+}
+
+/** A named menu for the compact bar: one labelled button, a short list of labelled actions. */
+function BarMenu({ label, disabled, align, children }: {
+  label: string; disabled?: boolean; align?: 'end'; children(close: () => void): ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const id = useId();
+  const shown = open && !disabled;
+  useEffect(() => {
+    if (!shown) return;
+    const away = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      setOpen(false);
+      root.current?.querySelector<HTMLElement>('.bar-btn')?.focus();
+    };
+    document.addEventListener('pointerdown', away, true);
+    document.addEventListener('keydown', key, true);
+    return () => { document.removeEventListener('pointerdown', away, true); document.removeEventListener('keydown', key, true); };
+  }, [shown]);
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const items = Array.from(root.current?.querySelectorAll<HTMLElement>('.bar-item:not(:disabled)') ?? []);
+    if (!items.length) return;
+    e.preventDefault();
+    const at = items.indexOf(document.activeElement as HTMLElement);
+    items[(at + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length]?.focus();
+  };
+  return (
+    <div className="bar-menu" ref={root} onKeyDown={onKeyDown}>
+      <button
+        type="button" className="bar-btn" aria-haspopup="menu" aria-expanded={shown} aria-controls={shown ? id : undefined}
+        disabled={disabled} onClick={() => setOpen((v) => !v)}
+      >
+        {label}<IconChevronDown size={14} />
+      </button>
+      {shown && (
+        <div className="bar-pop" id={id} role="menu" aria-label={label} data-align={align}>
+          {children(() => setOpen(false))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Item({ label, text, icon, checked, danger, onClick }: {
+  label: string; text: string; icon: ReactNode; checked?: boolean; danger?: boolean; onClick(): void;
+}) {
+  return (
+    <button
+      type="button" className="bar-item" role={checked === undefined ? 'menuitem' : 'menuitemradio'} aria-checked={checked}
+      aria-label={label} data-danger={danger} onClick={onClick}
+    >
+      {icon}<span>{text}</span>
+    </button>
+  );
+}
+
+/**
+ * Phones and short landscape windows: one compact row outside the model. Design/Play, a "View" menu with named
+ * camera views, a "Part" menu for the selected part (always there, so nothing shifts), undo and redo.
+ */
+function ViewBar() {
   const view = useBuilder((s) => s.view);
   const stage = useBuilder((s) => s.stage);
   const canUndo = useBuilder((s) => s.past.length > 0);
@@ -37,14 +112,56 @@ export default function Toolbar() {
   const playing = usePlay((s) => s.enabled);
   const a = useBuilder.getState();
   return (
-    <motion.div className="toolbar" role="toolbar" aria-label="3D view" layout>
-      <div className="tool-play">
-        <Segmented
-          id="play" label="Design or play" value={playing ? 'play' : 'design'}
-          onChange={(v) => usePlay.getState().setEnabled(v === 'play')}
-          options={[{ value: 'design', label: 'Design' }, { value: 'play', label: 'Play' }]}
-        />
-      </div>
+    <div className="viewbar" role="toolbar" aria-label="3D view" data-club={stage === 'club'}>
+      <PlaySwitch />
+      <BarMenu label="View">
+        {(close) => (
+          <>
+            {VIEWS.map((v) => (
+              <Item key={v.id} label={`${v.label} view`} text={`${v.label} view`} icon={v.icon} checked={view === v.id} onClick={() => { a.setView(v.id); close(); }} />
+            ))}
+            <span className="bar-rule" role="separator" />
+            <Item label="Fit to view" text="Fit to view" icon={<IconFit size={18} />} onClick={() => { a.frame(); close(); }} />
+            <Item
+              label={stage === 'studio' ? 'Switch to club lighting' : 'Switch to studio lighting'}
+              text={stage === 'studio' ? 'Club lighting' : 'Studio lighting'}
+              icon={stage === 'studio' ? <IconMoon size={18} /> : <IconSun size={18} />}
+              onClick={() => { a.setStage(stage === 'studio' ? 'club' : 'studio'); close(); }}
+            />
+          </>
+        )}
+      </BarMenu>
+      <BarMenu label="Part" disabled={!selected || playing} align="end">
+        {(close) => selected && (
+          <>
+            <Item label="Rotate" text="Rotate" icon={<IconRotate size={18} />} onClick={() => a.rotateModule(selected)} />
+            <Item label="Duplicate" text="Duplicate" icon={<IconDuplicate size={18} />} onClick={() => { a.duplicateModule(selected); close(); }} />
+            <Item label="Delete" text="Delete" danger icon={<IconTrash size={18} />} onClick={() => { removeWithUndo(selected); close(); }} />
+          </>
+        )}
+      </BarMenu>
+      <span className="bar-space" />
+      <Tool label="Undo" disabled={!canUndo} onClick={a.undo}><IconUndo size={18} /></Tool>
+      <Tool label="Redo" disabled={!canRedo} onClick={a.redo}><IconRedo size={18} /></Tool>
+    </div>
+  );
+}
+
+export default function Toolbar({ bar }: { bar?: boolean }) {
+  const view = useBuilder((s) => s.view);
+  const stage = useBuilder((s) => s.stage);
+  const canUndo = useBuilder((s) => s.past.length > 0);
+  const canRedo = useBuilder((s) => s.future.length > 0);
+  const selected = useBuilder((s) => s.selectedModuleId);
+  const playing = usePlay((s) => s.enabled);
+  const a = useBuilder.getState();
+  if (bar) return <ViewBar />;
+  // the selection tools are always in the row (dimmed until a part is selected) so the toolbar never changes width
+  const active = Boolean(selected) && !playing;
+  const id = selected ?? '';
+  return (
+    <div className="toolbar" role="toolbar" aria-label="3D view">
+      <PlaySwitch />
       <span className="tool-sep tool-play-sep" aria-hidden="true" />
       <div className="tool-group" role="group" aria-label="Camera">
         {VIEWS.map((v) => (
@@ -62,19 +179,12 @@ export default function Toolbar() {
       <span className="tool-sep" aria-hidden="true" />
       <Tool label="Undo" disabled={!canUndo} onClick={a.undo}><IconUndo size={18} /></Tool>
       <Tool label="Redo" disabled={!canRedo} onClick={a.redo}><IconRedo size={18} /></Tool>
-      <AnimatePresence initial={false}>
-        {selected && !playing && (
-          <motion.div
-            key="selection" className="tool-group tool-selection" role="group" aria-label="Selected component"
-            initial={{ opacity: 0, width: 0 }} animate={{ opacity: 1, width: 'auto' }} exit={{ opacity: 0, width: 0 }}
-          >
-            <span className="tool-sep" aria-hidden="true" />
-            <Tool label="Rotate" onClick={() => a.rotateModule(selected)}><IconRotate size={18} /></Tool>
-            <Tool label="Duplicate" onClick={() => a.duplicateModule(selected)}><IconDuplicate size={18} /></Tool>
-            <Tool label="Delete" danger onClick={() => { removeComponent(selected); showUndoToast('Part removed'); }}><IconTrash size={18} /></Tool>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
+      <div className="tool-group tool-selection" role="group" aria-label="Selected component" data-active={active}>
+        <span className="tool-sep" aria-hidden="true" />
+        <Tool label="Rotate" disabled={!active} onClick={() => a.rotateModule(id)}><IconRotate size={18} /></Tool>
+        <Tool label="Duplicate" disabled={!active} onClick={() => a.duplicateModule(id)}><IconDuplicate size={18} /></Tool>
+        <Tool label="Delete" danger disabled={!active} onClick={() => removeWithUndo(id)}><IconTrash size={18} /></Tool>
+      </div>
+    </div>
   );
 }

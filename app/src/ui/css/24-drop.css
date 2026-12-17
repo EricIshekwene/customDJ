@@ -41,3 +41,12 @@ body[data-part-drag="cover"] .sheet { opacity: 0; pointer-events: none; transiti
   box-shadow: var(--shadow-pop);
 }
 .stage-drop[data-over="true"] .stage-drop-hint { background: var(--accent); }
+
+/* the spot under the pointer is taken: the outline jumps to the nearest free spot, a thin line ties it to the pointer */
+.part-drag-link { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 4; fill: none; }
+.part-drag-dot { fill: var(--accent); }
+/* no room: red outline, the drop is refused */
+.part-drag-outline[data-state="blocked"] polygon { fill: rgba(255, 69, 58, 0.2); stroke: #ff453a; stroke-dasharray: 6 4; }
+.part-drag-chip[data-state="blocked"] { background: #d93025; opacity: 1; }
+.stage-drop[data-state="blocked"] { box-shadow: inset 0 0 0 2px rgba(255, 69, 58, 0.55); background: rgba(255, 69, 58, 0.04); }
+.stage-drop[data-state="blocked"] .stage-drop-hint { background: #d93025; }

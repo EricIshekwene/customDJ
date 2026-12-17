@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
-import { useBuilder } from '../../core/store';
-import type { SystemSpec } from '../../core/types';
+import { useBuilder, useVerdict } from '../../core/store';
+import type { Issue, SystemSpec } from '../../core/types';
+import { IconAlert, IconError, IconInfo } from '../icons';
 import { Stepper, Switch } from '../controls/Inputs';
 import { Field, Section, StepTitle } from '../controls/Section';
 import { Chips, Tiles } from '../controls/Tiles';
@@ -34,8 +35,53 @@ const PHONES: Array<{ value: SystemSpec['headphones'][number]; label: string }> 
 ];
 
 const SOFTWARE = [
-  'Laptop DJ software (MIDI)', 'Open-source DJ software', 'Tablet and phone DJ apps', 'Stems-capable software', 'Standalone, no computer',
+  'Laptop DJ software (MIDI)', 'Open-source DJ software', 'Tablet and phone DJ apps', 'Stems-capable software',
 ].map((s) => ({ value: s, label: s }));
+/** An older chip that repeated "How it plays". It is no longer offered: the line under the chips is derived from the mode instead. */
+const RETIRED_SOFTWARE = 'Standalone, no computer';
+
+type Spot = 'mode' | 'audio' | 'power' | 'outputs' | 'inputs';
+const SPOT_OF_KEY: Record<string, Spot> = {
+  mode: 'mode', audio: 'audio', power: 'power', masterOut: 'outputs', boothOut: 'outputs', headphones: 'outputs',
+  micInputs: 'inputs', lineInputs: 'inputs', phonoInputs: 'inputs', mediaSlots: 'inputs', usbPorts: 'inputs', link: 'inputs',
+};
+/** Where on this step a connection problem is best shown: beside the choice its fix would change. */
+function spotOf(issue: Issue): Spot | null {
+  if (issue.category !== 'system') return null;
+  if (issue.fix?.kind === 'setSystem') {
+    for (const key of Object.keys(issue.fix.patch)) if (SPOT_OF_KEY[key]) return SPOT_OF_KEY[key];
+  }
+  const id = issue.ruleId;
+  if (/power|motor/.test(id)) return 'power';
+  if (/audio|sound/.test(id)) return 'audio';
+  if (/headphone|master|booth|output/.test(id)) return 'outputs';
+  if (/mic|line|phono|media|link|usb|input/.test(id)) return 'inputs';
+  return issue.fix ? null : 'mode';
+}
+
+/** A problem shown right under the choice that causes it, with its one-tap fix. */
+function InlineIssues({ issues }: { issues: Issue[] }) {
+  const applyFix = useBuilder((s) => s.applyFix);
+  if (issues.length === 0) return null;
+  return (
+    <ul className="inline-issues">
+      {issues.map((i) => (
+        <li key={i.id} className="inline-issue" data-severity={i.severity} role={i.severity === 'info' ? 'note' : 'alert'}>
+          <span className="inline-issue-icon" aria-hidden="true">
+            {i.severity === 'error' ? <IconError size={18} /> : i.severity === 'warning' ? <IconAlert size={18} /> : <IconInfo size={18} />}
+          </span>
+          <div className="inline-issue-text">
+            <p className="inline-issue-title">{i.title}</p>
+            <p className="inline-issue-detail">{i.detail}</p>
+            {i.fix && i.fix.kind === 'setSystem' && (
+              <button type="button" className="btn btn-small btn-fill" onClick={() => applyFix(i.fix!)}>{i.fix.label || 'Fix'}</button>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /** Local line glyphs for the back panel list, on the same 20px grid as the shared icons. */
 const GLYPHS = {
@@ -92,6 +138,10 @@ export default function ConnectStep() {
       <Stepper label={label} value={system[key]} min={min} max={max} onChange={(v) => setSystem({ [key]: v })} />
     </Field>
   );
+  const verdict = useVerdict();
+  const at = (spot: Spot) => verdict.issues.filter((i) => spotOf(i) === spot);
+  const flag = (spot: Spot) => (at(spot).some((i) => i.severity === 'error') ? 'error' : at(spot).some((i) => i.severity === 'warning') ? 'warning' : undefined);
+  const software = system.software.filter((x) => x !== RETIRED_SOFTWARE);
   const ports = portsOf(system);
   const portCount = ports.reduce((n, p) => n + (p.meta.startsWith('×') ? Number(p.meta.slice(1)) : 0), 0);
   return (
@@ -99,15 +149,18 @@ export default function ConnectStep() {
       <StepTitle lead="Connect." tail="How will you play it?" sub="Choose how it plays, how it is powered and what plugs in." />
 
       <Section title="How it plays">
-        <div className="option-rows"><Tiles label="How it plays" options={MODES} value={system.mode} onChange={(v) => setSystem({ mode: v })} columns={1} /></div>
+        <div className="option-rows" data-flag={flag('mode')}><Tiles label="How it plays" options={MODES} value={system.mode} onChange={(v) => setSystem({ mode: v })} columns={1} /></div>
+        <InlineIssues issues={at('mode')} />
       </Section>
 
       <Section title="Sound card">
-        <div className="option-rows"><Tiles label="Sound card" options={AUDIO} value={system.audio} onChange={(v) => setSystem({ audio: v })} columns={2} /></div>
+        <div className="option-rows" data-flag={flag('audio')}><Tiles label="Sound card" options={AUDIO} value={system.audio} onChange={(v) => setSystem({ audio: v })} columns={2} /></div>
+        <InlineIssues issues={at('audio')} />
       </Section>
 
       <Section title="Power">
-        <div className="option-rows"><Tiles label="Power" options={POWER} value={system.power} onChange={(v) => setSystem({ power: v })} columns={1} /></div>
+        <div className="option-rows" data-flag={flag('power')}><Tiles label="Power" options={POWER} value={system.power} onChange={(v) => setSystem({ power: v })} columns={1} /></div>
+        <InlineIssues issues={at('power')} />
       </Section>
 
       <Section title="Outputs">
@@ -116,6 +169,7 @@ export default function ConnectStep() {
           <Switch label="Booth out" checked={system.boothOut} onChange={(v) => setSystem({ boothOut: v })} />
         </Field>
         <Field label="Headphone jacks"><Chips label="Headphone jacks" options={PHONES} value={system.headphones} onChange={(v) => setSystem({ headphones: v })} /></Field>
+        <InlineIssues issues={at('outputs')} />
       </Section>
 
       <Section title="Inputs and ports">
@@ -127,6 +181,7 @@ export default function ConnectStep() {
         <Field label="Link" help="Network port to sync several players." inline>
           <Switch label="Link" checked={system.link} onChange={(v) => setSystem({ link: v })} />
         </Field>
+        <InlineIssues issues={at('inputs')} />
       </Section>
 
       <Section title="On the back panel" hint="The sockets your choices add up to." badge={<span className="count num">{portCount} {portCount === 1 ? 'socket' : 'sockets'}</span>}>
@@ -145,7 +200,13 @@ export default function ConnectStep() {
       </Section>
 
       <Section title="Works with" hint="Tell us what you plan to play with. Pick any that apply.">
-        <Chips label="Works with" options={SOFTWARE} value={system.software} onChange={(v) => setSystem({ software: v })} />
+        <Chips label="Works with" options={SOFTWARE} value={software} onChange={(v) => setSystem({ software: v })} />
+        {system.mode !== 'controller' && (
+          <p className="derived-note">
+            <span className="derived-chip">Plays on its own, no computer</span>
+            Set by “How it plays: {system.mode === 'standalone' ? 'Standalone' : 'Hybrid'}” above.
+          </p>
+        )}
       </Section>
     </>
   );

@@ -308,11 +308,13 @@ export const leds = new Set<Led>();
 export function useLed(color: string, lit: boolean, opts: { base?: string; gain?: number; dim?: number; roughness?: number; key?: string; coat?: number; bump?: THREE.Texture; bumpScale?: number } = {}): THREE.MeshStandardMaterial {
   const led = useMemo<Led>(() => ({
     // a clear-coated cap (gloss plastic over the LED) is physical; everything else stays on the cheaper standard shader
-    mat: dimEnv(opts.coat
+    // registered in envMats by the effect below, never here: a render that React throws away (strict mode, suspense) must not leave an orphan in the set
+    mat: opts.coat
       ? new THREE.MeshPhysicalMaterial({ color: opts.base ?? '#101012', roughness: opts.roughness ?? 0.4, emissive: new THREE.Color(color), emissiveIntensity: 0, clearcoat: opts.coat, clearcoatRoughness: 0.1 })
-      : new THREE.MeshStandardMaterial({ color: opts.base ?? '#101012', roughness: opts.roughness ?? 0.4, emissive: new THREE.Color(color), emissiveIntensity: 0, bumpMap: opts.bump ?? null, bumpScale: opts.bumpScale ?? 1 }), 0.5),
+      : new THREE.MeshStandardMaterial({ color: opts.base ?? '#101012', roughness: opts.roughness ?? 0.4, emissive: new THREE.Color(color), emissiveIntensity: 0, bumpMap: opts.bump ?? null, bumpScale: opts.bumpScale ?? 1 }),
     target: new THREE.Color(color), level: 0, gain: 1, dim: 0.05,
   }), []); // eslint-disable-line react-hooks/exhaustive-deps
+  led.mat.userData.envK = 0.5;
   led.target.set(color);
   led.dim = opts.dim ?? 0.05;
   led.level = lit ? 1 : led.dim;

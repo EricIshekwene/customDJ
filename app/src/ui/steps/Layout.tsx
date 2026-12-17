@@ -1,21 +1,38 @@
-import { useEffect, useRef } from 'react';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useBuilder, useResolved, useVerdict } from '../../core/store';
-import type { ChecklistItem, ModuleCategory, ResolvedModule } from '../../core/types';
+import type { ChecklistItem, ResolvedModule } from '../../core/types';
 import { Section, StepTitle } from '../controls/Section';
-import { IconCheck, IconChevronDown, IconChevronRight, IconDuplicate, IconFit, IconPlus, IconSparkle, IconTarget, IconTrash } from '../icons';
+import { IconCheck, IconChevronDown, IconChevronRight, IconDuplicate, IconFit, IconPlus, IconSparkle, IconTarget, IconTrash, PartGlyph } from '../icons';
 import Inspector from '../Inspector';
 import { beginPartDrag } from '../dragPart';
-import { removeComponent, useUi } from '../uiState';
+import { estimateMove, plainName, removeWithToast, showUndoToast } from '../Toast';
+import { useUi } from '../uiState';
 
 function Checklist({ items }: { items: ChecklistItem[] }) {
   const applyFix = useBuilder((s) => s.applyFix);
   const firstUndone = items.find((i) => !i.done)?.id;
   const done = items.filter((i) => i.done).length;
+  const [open, setOpen] = useState(false);
   if (items.length === 0) return null;
+  // everything in place: one line, so "Add a component" and the parts list start at the top of the step
+  if (done === items.length && !open) {
+    return (
+      <button type="button" className="check-done" aria-expanded={false} onClick={() => setOpen(true)}>
+        <span className="check-mark" data-done="true"><span><IconCheck size={14} /></span></span>
+        <span className="check-done-text">Everything a complete build needs is here</span>
+        <span className="count num">{done} of {items.length}</span>
+        <IconChevronDown size={16} className="chev" />
+      </button>
+    );
+  }
   return (
-    <Section title="What a complete build needs" action={<span className="count num">{done} of {items.length}</span>}>
+    <Section
+      title="What a complete build needs"
+      action={done === items.length
+        ? <button type="button" className="link" onClick={() => setOpen(false)}>Hide</button>
+        : <span className="count num">{done} of {items.length}</span>}
+    >
       <ul className="checklist">
         {items.map((item) => (
           <motion.li key={item.id} layout="position" className="check-item" data-done={item.done} data-open={item.id === firstUndone}>
@@ -51,54 +68,43 @@ function Checklist({ items }: { items: ChecklistItem[] }) {
   );
 }
 
-/** One line of the most telling options, e.g. "Jog size 152 mm · Side grip Dimpled". */
-function summarise(m: ResolvedModule): string {
+/** One line of the most telling options, e.g. "6 inch (152 mm) · Touch metal · Dimpled". Options that are hidden right now are left out. */
+export function summarise(m: ResolvedModule): string {
   const parts: string[] = [];
+  const value = (key: string) => m.params[key] ?? m.def.params.find((p) => p.key === key)?.default;
+  // switches that are on come first: they say the most ("Motorized")
   for (const p of m.def.params) {
-    if (p.level !== 'basic' || parts.length >= 3) continue;
-    const v = m.params[p.key] ?? p.default;
+    if (p.type !== 'toggle' || p.level !== 'basic' || !value(p.key)) continue;
+    if (p.visibleIf && !p.visibleIf.in.includes(value(p.visibleIf.key) as never)) continue;
+    parts.push(p.label.replace(/ platter$/, ''));
+  }
+  // a motorized platter always has a vinyl top, whatever was picked before
+  if (m.def.type === 'jog' && value('motorized')) parts.push('Vinyl top');
+  for (const p of m.def.params) {
+    if (p.level !== 'basic' || parts.length >= 3 || p.type === 'toggle') continue;
+    if (p.visibleIf && !p.visibleIf.in.includes(value(p.visibleIf.key) as never)) continue;
+    const v = value(p.key);
     if (p.type === 'select') parts.push(p.options?.find((o) => o.value === v)?.label ?? String(v));
     else if (p.type === 'range') parts.push(`${p.label} ${v}${p.unit ? ` ${p.unit}` : ''}`);
-    else if (p.type === 'toggle' && v) parts.push(p.label);
   }
   return parts.join(' · ') || m.def.blurb;
 }
 
-/** Small line glyph per part category, drawn on the same 20px grid as the shared icons. */
-const PART_GLYPHS: Record<ModuleCategory, ReactNode> = {
-  deck: <><circle cx="10" cy="10" r="6.5" /><circle cx="10" cy="10" r="1.75" /></>,
-  mixer: <><path d="M5.5 3.5v13M10 3.5v13M14.500 3.500v13" /><rect x="4" y="6" width="3" height="2.5" rx="0.75" fill="currentColor" stroke="none" /><rect x="8.500" y="11" width="3" height="2.5" rx="0.75" fill="currentColor" stroke="none" /><rect x="13" y="8" width="3" height="2.5" rx="0.75" fill="currentColor" stroke="none" /></>,
-  fx: <><circle cx="10" cy="10" r="5.5" /><path d="M10 10 12.500 6" /></>,
-  browse: <><path d="M4 5.500h12M4 10h12M4 14.500h7" /></>,
-  display: <><rect x="3.500" y="4.500" width="13" height="9" rx="1.500" /><path d="M7.500 16.500h5" /></>,
-  single: <><rect x="4" y="4" width="5" height="5" rx="1.250" /><rect x="11" y="4" width="5" height="5" rx="1.250" /><rect x="4" y="11" width="5" height="5" rx="1.250" /><rect x="11" y="11" width="5" height="5" rx="1.250" /></>,
-};
+function PartIcon({ type, category }: { type: string; category: string }) {
+  return <span className="module-icon" aria-hidden="true"><PartGlyph type={type} category={category} size={16} /></span>;
+}
 
-/** A few parts get their own glyph so a deck's rows are easy to tell apart. The rest fall back to the category. */
-const TYPE_GLYPHS: Record<string, ReactNode> = {
-  transport: <path d="M7 4.500v11l8.500-5.500L7 4.500Z" />,
-  tempo: <><path d="M10 3.500v13" /><rect x="6.500" y="7" width="7" height="3.500" rx="1" fill="currentColor" stroke="none" /></>,
-  pads: <><rect x="4" y="4" width="5" height="5" rx="1.250" /><rect x="11" y="4" width="5" height="5" rx="1.250" /><rect x="4" y="11" width="5" height="5" rx="1.250" /><rect x="11" y="11" width="5" height="5" rx="1.250" /></>,
-  hotcues: <><rect x="3.500" y="7" width="3.500" height="6" rx="1" /><rect x="8.250" y="7" width="3.500" height="6" rx="1" /><rect x="13" y="7" width="3.500" height="6" rx="1" /></>,
-  loop: <><path d="M5 9a4 4 0 0 1 4-4h5.500M12.500 3l2 2-2 2" /><path d="M15 11a4 4 0 0 1-4 4H5.500M7.500 17l-2-2 2-2" /></>,
-  stems: <path d="M4 12.500v-5M7 15V5M10 13V7M13 16V4M16 12V8" />,
-  search: <><circle cx="9" cy="9" r="5.250" /><path d="m13 13 3.500 3.500" /></>,
-  'deck-select': <><rect x="3.500" y="6" width="5.500" height="8" rx="1.500" /><rect x="11" y="6" width="5.500" height="8" rx="1.500" fill="currentColor" stroke="none" /></>,
-  'deck-display': <><rect x="3.500" y="4.500" width="13" height="9" rx="1.500" /><path d="M7.500 16.500h5" /></>,
-  mic: <><rect x="7.750" y="3" width="4.500" height="8.500" rx="2.250" /><path d="M5 10a5 5 0 0 0 10 0M10 15v2" /></>,
-  crossfader: <><path d="M3.500 10h13" /><rect x="8" y="6.500" width="4" height="7" rx="1" fill="currentColor" stroke="none" /></>,
-  master: <><path d="M4 12.500V10a6 6 0 0 1 12 0v2.500" /><rect x="3.500" y="11.500" width="3" height="5" rx="1.250" /><rect x="13.500" y="11.500" width="3" height="5" rx="1.250" /></>,
-  'master-meter': <path d="M6 16V9M10 16V4M14 16v-9" />,
-};
-
-function PartIcon({ type, category }: { type: string; category: ModuleCategory }) {
-  return (
-    <span className="module-icon" aria-hidden="true">
-      <svg width={16} height={16} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-        {TYPE_GLYPHS[type] ?? PART_GLYPHS[category] ?? PART_GLYPHS.single}
-      </svg>
-    </span>
-  );
+/** Copies a part and says which deck or channel the copy joined. The copy opens, with its deck picker at the top. */
+function duplicatePart(m: ResolvedModule): void {
+  const s = useBuilder.getState();
+  const before = s.build;
+  const id = s.duplicateModule(m.placed.id);
+  if (!id) return;
+  const copy = useBuilder.getState().build.modules.find((x) => x.id === id);
+  const where = m.def.scope === 'deck' ? ` on deck ${copy?.deck ?? 1}` : m.def.scope === 'channel' ? ` on channel ${copy?.channel ?? 1}` : '';
+  const hint = m.def.scope === 'deck' ? '. Pick another deck in its options' : m.def.scope === 'channel' ? '. Pick another channel in its options' : '';
+  s.focusModule(id);
+  showUndoToast(`Copied ${plainName(m.def.name)}${where}${hint}${estimateMove(before)}`);
 }
 
 interface Group { key: string; label: string; modules: ResolvedModule[] }
@@ -150,8 +156,8 @@ function ModuleRow({ module, selected }: { module: ResolvedModule; selected: boo
         </button>
         <div className="module-actions">
           <button type="button" className="icon-btn" aria-label={`Focus ${def.name}`} title="Focus" onClick={() => a.focusModule(placed.id)}><IconTarget size={16} /></button>
-          <button type="button" className="icon-btn" aria-label={`Duplicate ${def.name}`} title="Duplicate" onClick={() => a.duplicateModule(placed.id)}><IconDuplicate size={16} /></button>
-          <button type="button" className="icon-btn" data-danger aria-label={`Remove ${def.name}`} title="Remove" onClick={() => removeComponent(placed.id)}><IconTrash size={16} /></button>
+          <button type="button" className="icon-btn" aria-label={`Duplicate ${def.name}`} title="Duplicate" onClick={() => duplicatePart(module)}><IconDuplicate size={16} /></button>
+          <button type="button" className="icon-btn" data-danger aria-label={`Remove ${def.name}`} title="Remove" onClick={() => removeWithToast(placed.id, def.name)}><IconTrash size={16} /></button>
         </div>
         <IconChevronDown size={16} className="chev module-chev" data-open={selected} />
       </div>

@@ -24,9 +24,10 @@ export const deckSelect: ModuleDef = {
     color('color', 'Deck light', 'Look'),
   ],
   layout(p, ctx) {
-    // left-hand sides run decks 1 and 3, right-hand sides 2 and 4
-    const even = (ctx?.deck ?? 1) % 2 === 0;
-    const a = even ? 2 : 1; const b = a + 2;
+    // left-hand sides run decks 1 and 3, right-hand sides 2 and 4; a third pair of platters (decks 5 and 6) flips 5/3 and 6/4
+    const deck = ctx?.deck ?? 1;
+    const even = deck % 2 === 0;
+    const a = deck > 4 ? deck : even ? 2 : 1; const b = deck > 4 ? deck - 2 : a + 2;
     const single = str(p, 'style', 'pair') === 'single';
     const column = str(p, 'arrangement', 'row') === 'column';
     const c = colorOr(p, 'color');

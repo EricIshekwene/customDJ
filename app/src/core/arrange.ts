@@ -1,3 +1,4 @@
+import { SIZE_LIMITS } from './defaults';
 import { getModuleDef } from './registry';
 import { resolveBuild } from './resolve';
 import type { Build, PlacedModule, ResolvedBuild } from './types';
@@ -52,25 +53,93 @@ export function findFreeSpot(
 
 const clamp = (v: number, lo: number, hi: number): number => Math.min(Math.max(v, lo), Math.max(lo, hi));
 
-/** Grow (never shrink below content) the chassis so every module fits with the edge margin; also shifts modules that sit at negative coords. Engravings move with the modules and are kept on the faceplate. */
+/** A unit wider or deeper than this is awkward to carry: the arranger wraps decks into a second row before passing it. */
+export const TRANSPORT_WIDTH = 800;
+export const TRANSPORT_DEPTH = 500;
+/** Empty band (no part anywhere across the plate) that "fit" leaves between groups, mm. */
+const BAND_KEEP = MODULE_GAP * 2;
+
+/** What a layout action did, so the UI can say "Body widened to 640 mm". */
+export interface LayoutReport {
+  changed: boolean;
+  width: number;
+  depth: number;
+  /** the body got wider or deeper */
+  grew: boolean;
+  /** the body got narrower or shallower (and did not grow) */
+  shrank: boolean;
+  widthDelta: number;
+  depthDelta: number;
+  /** ready-to-show sentence, '' when nothing changed */
+  message: string;
+}
+
+export function layoutReport(before: Build, after: Build): LayoutReport {
+  const widthDelta = after.chassis.width - before.chassis.width;
+  const depthDelta = after.chassis.depth - before.chassis.depth;
+  const changed = !sameLayout(before, after);
+  const grew = widthDelta > 0 || depthDelta > 0;
+  const shrank = !grew && (widthDelta < 0 || depthDelta < 0);
+  const w = Math.round(after.chassis.width); const d = Math.round(after.chassis.depth);
+  let message = '';
+  if (changed) {
+    if (widthDelta > 0 && depthDelta > 0) message = `Body grew to ${w} × ${d} mm`;
+    else if (widthDelta * depthDelta < 0) message = `Body is now ${w} × ${d} mm`;
+    else if (widthDelta > 0) message = `Body widened to ${w} mm`;
+    else if (depthDelta > 0) message = `Body deepened to ${d} mm`;
+    else if (shrank) message = `Body trimmed to ${w} × ${d} mm`;
+    else message = 'Layout tidied, body size unchanged';
+  }
+  return { changed, width: after.chassis.width, depth: after.chassis.depth, grew, shrank, widthDelta, depthDelta, message };
+}
+
+/** Shift function that closes every completely empty band wider than BAND_KEEP along one axis. */
+function closeBands(spans: Array<[number, number]>): (v: number) => number {
+  const sorted = [...spans].sort((a, b) => a[0] - b[0]);
+  const cuts: Array<{ at: number; by: number }> = [];
+  let end = sorted.length ? sorted[0][1] : 0;
+  for (const [s, e] of sorted) {
+    const by = Math.floor((s - end - BAND_KEEP) / GRID) * GRID;
+    if (by >= GRID) cuts.push({ at: s, by });
+    end = Math.max(end, e);
+  }
+  if (cuts.length === 0) return (v) => v;
+  return (v) => v - cuts.reduce((sum, c) => (v >= c.at - 0.001 ? sum + c.by : sum), 0);
+}
+
+/**
+ * Fit the body around the parts with an even edge margin.
+ * shrink = false: only grow (and pull parts back in from negative coordinates).
+ * shrink = true: really trim. Completely empty bands across the faceplate (wider than 12 mm) are closed first, then
+ * the body is cut to the content. Engravings move with the parts and are kept on the faceplate.
+ */
 export function fitChassis(build: Build, shrink = true): Build {
   const r = resolveBuild(build);
   if (r.modules.length === 0) return build;
-  const minX = Math.min(...r.modules.map((m) => m.bounds.x));
-  const minY = Math.min(...r.modules.map((m) => m.bounds.y));
-  const dx = minX < EDGE_MARGIN || shrink ? EDGE_MARGIN - minX : 0;
-  const dy = minY < EDGE_MARGIN || shrink ? EDGE_MARGIN - minY : 0;
-  const maxX = Math.max(...r.modules.map((m) => m.bounds.x + m.bounds.w)) + dx;
-  const maxY = Math.max(...r.modules.map((m) => m.bounds.y + m.bounds.h)) + dy;
-  const width = snap(shrink ? maxX + EDGE_MARGIN : Math.max(build.chassis.width, maxX + EDGE_MARGIN), 2);
-  const depth = snap(shrink ? maxY + EDGE_MARGIN : Math.max(build.chassis.depth, maxY + EDGE_MARGIN), 2);
+  const sx = shrink ? closeBands(r.modules.map((m) => [m.bounds.x, m.bounds.x + m.bounds.w])) : (v: number) => v;
+  const sy = shrink ? closeBands(r.modules.map((m) => [m.bounds.y, m.bounds.y + m.bounds.h])) : (v: number) => v;
+  const rects = r.modules.map((m) => ({ x: sx(m.bounds.x), y: sy(m.bounds.y), w: m.bounds.w, h: m.bounds.h }));
+  const minX = Math.min(...rects.map((b) => b.x));
+  const minY = Math.min(...rects.map((b) => b.y));
+  let dx = minX < EDGE_MARGIN || shrink ? EDGE_MARGIN - minX : 0;
+  let dy = minY < EDGE_MARGIN || shrink ? EDGE_MARGIN - minY : 0;
+  const maxX = Math.max(...rects.map((b) => b.x + b.w)) + dx;
+  const maxY = Math.max(...rects.map((b) => b.y + b.h)) + dy;
+  let width = snap(shrink ? maxX + EDGE_MARGIN : Math.max(build.chassis.width, maxX + EDGE_MARGIN), 2);
+  let depth = snap(shrink ? maxY + EDGE_MARGIN : Math.max(build.chassis.depth, maxY + EDGE_MARGIN), 2);
+  // never below the smallest body the size controls allow: the content is centred in what is left
+  if (width < SIZE_LIMITS.width[0]) { if (shrink) dx += snap((SIZE_LIMITS.width[0] - width) / 2); width = SIZE_LIMITS.width[0]; }
+  if (depth < SIZE_LIMITS.depth[0]) { if (shrink) dy += snap((SIZE_LIMITS.depth[0] - depth) / 2); depth = SIZE_LIMITS.depth[0]; }
   return {
     ...build,
     chassis: { ...build.chassis, width, depth },
-    modules: build.modules.map((m) => ({ ...m, x: snap(m.x + dx), y: snap(m.y + dy) })),
+    modules: build.modules.map((m) => {
+      const x = snap(sx(m.x) + dx); const y = snap(sy(m.y) + dy);
+      return x === m.x && y === m.y ? m : { ...m, x, y };
+    }),
     engravings: (build.engravings ?? []).map((e) => {
-      const x = clamp(e.x + dx, ENGRAVING_MARGIN, width - ENGRAVING_MARGIN);
-      const y = clamp(e.y + dy, ENGRAVING_MARGIN, depth - ENGRAVING_MARGIN);
+      const x = clamp(sx(e.x) + dx, ENGRAVING_MARGIN, width - ENGRAVING_MARGIN);
+      const y = clamp(sy(e.y) + dy, ENGRAVING_MARGIN, depth - ENGRAVING_MARGIN);
       return x === e.x && y === e.y ? e : { ...e, x, y };
     }),
   };
@@ -95,6 +164,12 @@ export function sameLayout(a: Build, b: Build): boolean {
 interface Item { m: PlacedModule; w: number; h: number }
 interface RowSpec { items: Item[]; wrap: boolean; valign: 'top' | 'bottom' | 'center' }
 interface Packed { w: number; h: number; at: Map<string, { x: number; y: number }> }
+/** a zone measured but not yet placed: every row (also the empty ones) broken into lines that fit the zone width */
+interface Laid { w: number; rows: Array<{ h: number; valign: RowSpec['valign']; lines: Array<{ items: Item[]; h: number }> }> }
+
+/** widest a deck / the mixer section gets before a row of parts wraps onto a second line */
+const DECK_ZONE_MAX = 440;
+const CENTER_ZONE_MAX = 640;
 
 function measure(build: Build, m: PlacedModule): Item {
   const def = getModuleDef(m.type);
@@ -107,50 +182,77 @@ function measure(build: Build, m: PlacedModule): Item {
 
 const rowWidth = (items: Item[]): number => items.reduce((s, i) => s + i.w, 0) + MODULE_GAP * Math.max(0, items.length - 1);
 
-/** Pack rows top to bottom into a zone. Non-wrapping rows set the zone width; wrapping rows break into lines that fit it. */
-function packZone(rows: RowSpec[]): Packed {
-  const live = rows.filter((r) => r.items.length > 0);
-  const at = new Map<string, { x: number; y: number }>();
-  if (live.length === 0) return { w: 0, h: 0, at };
-  const fixed = live.filter((r) => !r.wrap).map((r) => rowWidth(r.items));
-  const widest = Math.max(...live.flatMap((r) => r.items.map((i) => i.w)));
+function breakLines(items: Item[], W: number): Item[][] {
+  const lines: Item[][] = [];
+  let line: Item[] = [];
+  for (const it of items) {
+    if (line.length && rowWidth([...line, it]) > W + 0.5) { lines.push(line); line = []; }
+    line.push(it);
+  }
+  if (line.length) lines.push(line);
+  return lines;
+}
+
+/** Measure a zone. Rows marked wrap = false set the zone width (up to maxW); every row then breaks into lines that fit it. */
+function layZone(rows: RowSpec[], maxW: number): Laid {
+  const all = rows.flatMap((r) => r.items);
+  if (all.length === 0) return { w: 0, rows: rows.map((r) => ({ h: 0, valign: r.valign, lines: [] })) };
+  const widest = Math.max(...all.map((i) => i.w));
+  const cap = Math.max(maxW, widest);
+  const fixed = rows.filter((r) => !r.wrap && r.items.length > 0)
+    .map((r) => Math.max(...breakLines(r.items, cap).map(rowWidth)));
   const W = Math.max(widest, ...fixed);
+  return {
+    w: W,
+    rows: rows.map((r) => {
+      const lines = breakLines(r.items, W).map((items) => ({ items, h: Math.max(...items.map((i) => i.h)) }));
+      const h = lines.reduce((s, l) => s + l.h, 0) + MODULE_GAP * Math.max(0, lines.length - 1);
+      return { h, valign: r.valign, lines };
+    }),
+  };
+}
+
+/**
+ * Place a measured zone. `slots` are the row heights to use (the tallest of that row over all decks of a bank, so
+ * the same row sits on the same baseline on every deck). mirror flips the zone left to right (right-hand decks).
+ * `spread` is extra depth shared out between the rows, so a short zone has no blank band at the back.
+ */
+function placeZone(z: Laid, slots: number[], mirror: boolean, spread = 0): Packed {
+  const at = new Map<string, { x: number; y: number }>();
+  const live = slots.filter((h) => h > 0).length;
+  const extra = live > 1 ? spread / (live - 1) : 0;
   let y = 0;
-  for (const row of live) {
-    const lines: Item[][] = [];
-    if (!row.wrap) lines.push(row.items);
-    else {
-      let line: Item[] = [];
-      for (const it of row.items) {
-        if (line.length && rowWidth([...line, it]) > W + 0.5) { lines.push(line); line = []; }
-        line.push(it);
-      }
-      if (line.length) lines.push(line);
-    }
-    for (const line of lines) {
-      const lh = Math.max(...line.map((i) => i.h));
-      let x = (W - rowWidth(line)) / 2;
-      for (const it of line) {
-        const dy = row.valign === 'top' ? 0 : row.valign === 'bottom' ? lh - it.h : (lh - it.h) / 2;
-        at.set(it.m.id, { x, y: y + dy });
+  z.rows.forEach((row, k) => {
+    const slot = slots[k];
+    if (!(slot > 0)) return;
+    let ly = y + (row.valign === 'top' ? 0 : row.valign === 'bottom' ? slot - row.h : (slot - row.h) / 2);
+    for (const line of row.lines) {
+      let x = (z.w - rowWidth(line.items)) / 2;
+      for (const it of line.items) {
+        const dy = row.valign === 'top' ? 0 : row.valign === 'bottom' ? line.h - it.h : (line.h - it.h) / 2;
+        at.set(it.m.id, { x: mirror ? z.w - x - it.w : x, y: ly + dy });
         x += it.w + MODULE_GAP;
       }
-      y += lh + MODULE_GAP;
+      ly += line.h + MODULE_GAP;
     }
-  }
-  return { w: W, h: y - MODULE_GAP, at };
+    y += slot + MODULE_GAP + extra;
+  });
+  const h = live === 0 ? 0 : slots.reduce((s, v) => s + v, 0) + MODULE_GAP * (live - 1) + (live > 1 ? spread : 0);
+  return { w: z.w, h, at };
 }
 
 const row = (wrap: boolean, valign: RowSpec['valign'] = 'center'): RowSpec => ({ items: [], wrap, valign });
 
 /**
  * Conventional auto-layout, the way real gear is laid out:
- *  - decks on the outside (odd decks left, even decks right), mixer in the middle;
- *  - inside a deck: screen on top, then hot cues / search / loop, then jog with the tempo fader on its right,
- *    then stems, then play/cue bottom-left with the pads beside them;
+ *  - decks on the outside (odd decks left, even decks right), mixer in the middle; right-hand decks are the mirror
+ *    image of left-hand ones;
+ *  - inside a deck: screen on top, then hot cues / search / loop, then jog with the tempo fader beside it,
+ *    then stems, then play/cue with the pads beside them; the same row sits on the same baseline on every deck;
  *  - inside the mixer: screen, browse and FX on top, channel strips side by side, crossfader centred at the front;
  *  - a player keeps its browse knob and screen with the deck;
- *  - zones are aligned at the front edge, then the body is fitted around everything.
+ *  - when one row of decks would pass the transport width, the outer decks move to a second row behind;
+ *  - the body is then fitted around everything with an even margin.
  */
 export function autoArrange(build: Build): Build {
   const deckItems = new Map<number, Item[]>();
@@ -174,9 +276,10 @@ export function autoArrange(build: Build): Build {
     center = center.filter((i) => !stays(i.m.type));
   }
 
-  const packDeck = (items: Item[], extra: Item[]): Packed => {
+  /** compact = play/cue goes under the jog instead of beside it (a narrower deck, used when the unit would get too wide) */
+  const layDeck = (items: Item[], extra: Item[], compact = false): Laid => {
     const rows = [row(true, 'bottom'), row(true, 'center'), row(false, 'bottom'), row(true, 'center'), row(false, 'bottom'), row(true, 'center')];
-    const tallTransport = items.some((i) => i.m.type === 'transport' && i.h > i.w * 1.5);
+    const tallTransport = !compact && items.some((i) => i.m.type === 'transport' && i.h > i.w * 1.5);
     const hasPads = items.some((i) => i.m.type === 'pads');
     const by = (t: string): Item[] => items.filter((i) => i.m.type === t);
     rows[0].items.push(...by('deck-display'), ...extra.filter((i) => i.m.type === 'main-display'), ...extra.filter((i) => i.m.type === 'browse'));
@@ -189,10 +292,10 @@ export function autoArrange(build: Build): Build {
     rows[4].items.push(...by('pads'));
     const known = new Set(['deck-display', 'hotcues', 'search', 'loop', 'deck-select', 'tempo', 'jog', 'stems', 'transport', 'pads']);
     rows[5].items.push(...items.filter((i) => !known.has(i.m.type)), ...extra.filter((i) => i.m.type.startsWith('single-')));
-    return packZone(rows);
+    return layZone(rows, DECK_ZONE_MAX);
   };
 
-  const packCenter = (items: Item[]): Packed => {
+  const layCenter = (items: Item[]): Laid => {
     const rows = [row(true, 'bottom'), row(true, 'center'), row(false, 'bottom'), row(false, 'center'), row(true, 'center')];
     const by = (t: string): Item[] => items.filter((i) => i.m.type === t);
     const tall = (i: Item): boolean => i.h > 110;
@@ -204,27 +307,97 @@ export function autoArrange(build: Build): Build {
     rows[3].items.push(...by('crossfader'));
     const known = new Set(['main-display', 'browse', 'fx-unit', 'mic', 'channel-strip', 'master', 'master-meter', 'crossfader']);
     rows[4].items.push(...items.filter((i) => !known.has(i.m.type)));
-    return packZone(rows);
+    return layZone(rows, CENTER_ZONE_MAX);
   };
 
-  const left = decks.filter((d) => d % 2 === 1).sort((a, b) => b - a); // 3, 1
-  const right = decks.filter((d) => d % 2 === 0); // 2, 4
-  const zones: Packed[] = [];
-  left.forEach((d) => zones.push(packDeck(deckItems.get(d)!, d === decks[0] ? withDeck : [])));
-  if (center.length) zones.push(packCenter(center));
-  right.forEach((d) => zones.push(packDeck(deckItems.get(d)!, d === decks[0] ? withDeck : [])));
+  const layDecks = (compact: boolean): Map<number, Laid> => {
+    const out = new Map<number, Laid>();
+    decks.forEach((d) => out.set(d, layDeck(deckItems.get(d)!, d === decks[0] ? withDeck : [], compact)));
+    return out;
+  };
+  const wideDecks = layDecks(false);
+  const compactDecks = layDecks(true);
+  const laidCenter = center.length ? layCenter(center) : null;
+  const centerSlots = laidCenter ? laidCenter.rows.map((r) => r.h) : [];
+  const centerNatural = laidCenter ? placeZone(laidCenter, centerSlots, false) : null;
 
-  const maxH = Math.max(0, ...zones.map((z) => z.h));
-  const pos = new Map<string, { x: number; y: number }>();
-  let cursorX = EDGE_MARGIN;
-  for (const z of zones) {
-    if (z.w === 0) continue;
-    const oy = EDGE_MARGIN + (maxH - z.h); // align zones at the front edge
-    for (const [id, p] of z.at) pos.set(id, { x: cursorX + p.x, y: oy + p.y });
-    cursorX += z.w + MODULE_GAP * 2;
+  const leftAll = decks.filter((d) => d % 2 === 1); // 1, 3, 5: inner to outer
+  const rightAll = decks.filter((d) => d % 2 === 0); // 2, 4, 6
+  const ZONE_GAP = MODULE_GAP * 2;
+
+  /** lay everything out with the decks in `banks` rows (front row first); coordinates are relative, fitChassis normalises */
+  const compose = (counts: number[], laidDeck: Map<number, Laid>): { pos: Map<string, { x: number; y: number }>; w: number; h: number } => {
+    const banks = counts.length;
+    const starts = counts.map((_, i) => counts.slice(0, i).reduce((a, c) => a + c, 0));
+    const pos = new Map<string, { x: number; y: number }>();
+    const cw = centerNatural ? centerNatural.w : 0;
+    let bottom = 0; // front edge of the current bank (y grows toward the DJ, banks stack toward the back)
+    let centerPlaced = false;
+    let minX = 0; let maxX = 0; let minY = 0;
+    for (let b = 0; b < banks; b++) {
+      const L = leftAll.slice(starts[b], starts[b] + counts[b]);
+      const R = rightAll.slice(starts[b], starts[b] + counts[b]);
+      const here = [...L, ...R];
+      if (here.length === 0 && (b > 0 || !centerNatural)) continue;
+      const rowCount = 6;
+      const slots = Array.from({ length: rowCount }, (_, k) => Math.max(0, ...here.map((d) => laidDeck.get(d)!.rows[k].h)));
+      const liveRows = slots.filter((h) => h > 0).length;
+      const bankH = liveRows === 0 ? 0 : slots.reduce((s, v) => s + v, 0) + MODULE_GAP * (liveRows - 1);
+      // the mixer sits in the front bank; a short mixer is spread over the depth of the decks beside it
+      let c: Packed | null = null;
+      if (b === 0 && centerNatural && laidCenter) {
+        const slack = bankH - centerNatural.h;
+        c = slack > 0 && slack <= centerNatural.h * 0.6 ? placeZone(laidCenter, centerSlots, false, slack) : centerNatural;
+        centerPlaced = true;
+      }
+      const h = Math.max(bankH, c ? c.h : 0);
+      // the middle column stays clear for as far back as the mixer reaches
+      const centerTop = centerPlaced && centerNatural ? -(Math.max(centerNatural.h, c ? c.h : 0)) : 0;
+      const reserve = b === 0 ? (c ? cw : -ZONE_GAP) : (centerTop < bottom - 0.5 ? cw : -ZONE_GAP);
+      if (c) for (const [id, p] of c.at) pos.set(id, { x: -cw / 2 + p.x, y: bottom - c.h + p.y });
+      if (c) { minX = Math.min(minX, -cw / 2); maxX = Math.max(maxX, cw / 2); }
+      let xl = -(reserve / 2) - ZONE_GAP;
+      for (const d of L) {
+        const z = placeZone(laidDeck.get(d)!, slots, false);
+        xl -= z.w;
+        for (const [id, p] of z.at) pos.set(id, { x: snap(xl + p.x), y: bottom - bankH + p.y });
+        minX = Math.min(minX, xl);
+        xl -= ZONE_GAP;
+      }
+      let xr = reserve / 2 + ZONE_GAP;
+      for (const d of R) {
+        // laid out as a left-hand deck at the mirrored place, then flipped over the centre line: an exact mirror image
+        const z = placeZone(laidDeck.get(d)!, slots, false);
+        const widthOf = new Map(deckItems.get(d)!.concat(withDeck).map((i) => [i.m.id, i.w]));
+        for (const [id, p] of z.at) pos.set(id, { x: -snap(-(xr + z.w) + p.x) - (widthOf.get(id) ?? 0), y: bottom - bankH + p.y });
+        xr += z.w;
+        maxX = Math.max(maxX, xr);
+        xr += ZONE_GAP;
+      }
+      minY = Math.min(minY, bottom - h);
+      bottom -= bankH + ZONE_GAP;
+      if (b === 0 && c && c.h > bankH && bankH === 0) bottom = -(c.h + ZONE_GAP);
+    }
+    return { pos, w: maxX - minX + EDGE_MARGIN * 2, h: -minY + EDGE_MARGIN * 2 };
+  };
+
+  // one row of decks unless that passes the transport width: then the outer decks go to a second (third) row behind
+  const N = Math.max(1, leftAll.length, rightAll.length);
+  const options: number[][] = N <= 1 ? [[1]] : N === 2 ? [[2], [1, 1]] : [[N], [N - 1, 1], [1, N - 1], [1, 1, N - 2]];
+  let best = compose(options[0], wideDecks);
+  let bestCost = Infinity;
+  let n = 0;
+  for (const laid of [wideDecks, compactDecks]) {
+    for (const counts of options) {
+      const c = n === 0 ? best : compose(counts, laid);
+      const cost = Math.max(0, c.w - TRANSPORT_WIDTH) / TRANSPORT_WIDTH + Math.max(0, c.h - TRANSPORT_DEPTH) / TRANSPORT_DEPTH
+        + (c.w > SIZE_LIMITS.width[1] ? 10 : 0) + (c.h > SIZE_LIMITS.depth[1] ? 10 : 0) + n * 0.001;
+      if (cost < bestCost) { best = c; bestCost = cost; }
+      n += 1;
+    }
   }
   const modules = build.modules.map((m) => {
-    const p = pos.get(m.id);
+    const p = best.pos.get(m.id);
     return p ? { ...m, x: snap(p.x), y: snap(p.y) } : m;
   });
   return fitChassis({ ...build, modules }, true);

@@ -5,6 +5,7 @@ import { useBuilder } from '../core/store';
 import { usePlay } from '../play/store';
 import { PartDragLayer, StageDropState } from './dragPart';
 import Toolbar from './Toolbar';
+import { BAR_QUERY, useMedia, useUi } from './uiState';
 
 const loadStage = () => import('../three/Stage');
 let Stage = lazy(loadStage);
@@ -81,12 +82,19 @@ export default function StageArea() {
   const club = useBuilder((s) => s.stage === 'club');
   const playing = usePlay((s) => s.enabled);
   const [attempt, setAttempt] = useState(0);
-  const touch = touched ? undefined : () => setTouched(true);
+  const bar = useMedia(BAR_QUERY);
+  const collapsed = useUi((s) => s.stageCollapsed);
+  // any press on the model wakes it: the first one hides the hint, and on a phone a slim strip grows back
+  const touch = touched && !collapsed ? undefined : () => { setTouched(true); if (collapsed) useUi.getState().expandStage(); };
   // a failed lazy import stays failed, so a reload needs a fresh one
   const reload = () => { Stage = lazy(loadStage); setAttempt((n) => n + 1); };
   return (
-    <div className="stage" data-club={club} onPointerDownCapture={touch} onWheelCapture={touch}>
-      <div className="stage-canvas">
+    <>
+    <div className="stage" data-club={club} data-collapsed={collapsed} onPointerDownCapture={touch} onWheelCapture={touch}>
+      <div
+        className="stage-canvas" role="application" tabIndex={0}
+        aria-label="3D model of your build. Drag to turn it, scroll or pinch to zoom, click a part to select it. With a part selected: arrow keys move it, R rotates it, Delete removes it, Escape lets go."
+      >
         <StageBoundary onReload={reload}>
           <Suspense fallback={<Placeholder />}>
             <Stage key={attempt} />
@@ -109,9 +117,11 @@ export default function StageArea() {
         )}
       </AnimatePresence>
       <p className="stage-hint" data-hidden={touched || playing}>Drag to orbit · Scroll to zoom · Click a part, then drag to move it</p>
-      <Toolbar />
+      {!bar && <Toolbar />}
       <StageDropState />
       <PartDragLayer />
     </div>
+    {bar && <Toolbar bar />}
+    </>
   );
 }

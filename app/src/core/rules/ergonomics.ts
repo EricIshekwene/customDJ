@@ -1,7 +1,8 @@
 /** ERGONOMICS AND WORKFLOW — will this feel right under the hands, and does the feature set make sense together? */
 import type { Issue, ResolvedBuild, ResolvedModule, Rule } from '../types';
+import { MAX_CHANNELS, MAX_DECKS } from '../defaults';
 import {
-  ALL_BASES, MIN_MOTOR_PLATTER, MIN_PAD, MIN_SCRATCH_JOG, MIN_TEMPO_TRAVEL, hasScratchJog, isStandalone, issue, rule,
+  ALL_BASES, MIN_MOTOR_PLATTER, MIN_PAD, MIN_SCRATCH_JOG, MIN_TEMPO_TRAVEL, firstFreeUpTo, hasScratchJog, isStandalone, issue, rule, subjectHave, withFixes,
 } from './util';
 import type { LabelledFix } from './util';
 
@@ -66,15 +67,37 @@ const smallMotorPlatter: Rule = rule('ergo.small-motor-platter', ALL_BASES, (r) 
   })];
 }));
 
-const shortTempo: Rule = rule('ergo.short-tempo', ALL_BASES, (r) => r.primitives.flatMap((p) => {
-  if (p.prim.kind !== 'fader' || p.prim.role !== 'tempo' || p.prim.travel >= MIN_TEMPO_TRAVEL) return [];
-  const m = moduleById(r, p.moduleId);
-  return [issue('ergo.short-tempo', {
-    subject: p.key, severity: 'info', category: 'ergonomics', moduleIds: [p.moduleId], deck: m?.placed.deck,
-    title: `A ${Math.round(p.prim.travel)} mm tempo fader is coarse`,
-    detail: 'A short tempo fader changes speed in big steps, which makes beatmatching by ear harder. A long-throw fader (100 mm) gives much finer control.',
-  })];
-}));
+/** The setting that makes a tempo fader long (100 mm): a "long" preset, or a plain travel number. */
+function longFaderFix(m: ResolvedModule | undefined, label: string): LabelledFix | undefined {
+  if (!m) return undefined;
+  const param = m.def.params.find((p) => p.key === 'travel');
+  if (!param) return undefined;
+  if (param.type === 'select' && (param.options ?? []).some((o) => o.value === 'long')) {
+    return { kind: 'setParam', moduleId: m.placed.id, key: 'travel', value: 'long', label };
+  }
+  if (param.type === 'range' && (param.max === undefined || param.max >= 100)) {
+    return { kind: 'setParam', moduleId: m.placed.id, key: 'travel', value: 100, label };
+  }
+  return undefined;
+}
+
+/** One note for every short tempo fader on the build, with the decks named, never one note per deck. */
+const shortTempo: Rule = rule('ergo.short-tempo', ALL_BASES, (r) => {
+  const short = r.primitives.filter((p) => p.prim.kind === 'fader' && p.prim.role === 'tempo' && p.prim.travel < MIN_TEMPO_TRAVEL);
+  if (short.length === 0) return [];
+  const mods = [...new Set(short.map((p) => p.moduleId))].map((id) => moduleById(r, id)).filter((m): m is ResolvedModule => m !== undefined);
+  const decks = [...new Set(mods.flatMap((m) => (m.def.scope === 'deck' ? [m.placed.deck ?? 1] : [])))].sort((a, b) => a - b);
+  const travels = [...new Set(short.map((p) => (p.prim.kind === 'fader' ? Math.round(p.prim.travel) : 0)))];
+  const what = travels.length === 1 ? `a ${travels[0]} mm tempo fader` : 'a short tempo fader';
+  const title = decks.length > 0 ? `${subjectHave('Deck', decks)} ${what}` : travels.length === 1 ? `A ${travels[0]} mm tempo fader is short` : 'The tempo faders are short';
+  const many = mods.length > 1;
+  const base = issue('ergo.short-tempo', {
+    subject: mods[0]?.placed.id, severity: 'info', category: 'ergonomics', moduleIds: mods.map((m) => m.placed.id), deck: decks.length === 1 ? decks[0] : undefined,
+    title,
+    detail: `A short tempo fader changes speed in big steps, which makes matching two tracks by ear harder. A 100 mm fader gives much finer control${many ? ' on each deck' : ''}.`,
+  });
+  return [withFixes(base, mods.map((m) => longFaderFix(m, many && m.def.scope === 'deck' ? `Use a 100 mm fader on deck ${m.placed.deck ?? 1}` : 'Use a longer fader')))];
+});
 
 /** find the param on a module that selects the fader technology, so the fix can switch it to magnetic */
 function magneticFix(m: ResolvedModule | undefined): LabelledFix | undefined {
@@ -99,21 +122,20 @@ const carbonCrossfader: Rule = rule('ergo.carbon-crossfader', ALL_BASES, (r) => 
 
 const playTop: Rule = rule('ergo.play-top', ['controller'], (r) => {
   const depth = r.build.chassis.depth;
-  const seen = new Set<number>();
-  const out: Issue[] = [];
+  const decks = new Set<number>();
+  const ids = new Set<string>();
   for (const p of r.primitives) {
     if (p.prim.role !== 'play' || !(p.fy < depth / 3)) continue;
-    const m = moduleById(r, p.moduleId);
-    const deck = m?.placed.deck ?? 1;
-    if (seen.has(deck)) continue;
-    seen.add(deck);
-    out.push(issue('ergo.play-top', {
-      subject: deck, severity: 'info', category: 'ergonomics', moduleIds: [p.moduleId], deck,
-      title: `Deck ${deck}'s play button sits at the back`,
-      detail: 'Most gear keeps play at the front edge, close to your hand. Placing it at the back is unconventional, and entirely your call.',
-    }));
+    decks.add(moduleById(r, p.moduleId)?.placed.deck ?? 1);
+    ids.add(p.moduleId);
   }
-  return out;
+  if (decks.size === 0) return [];
+  const list = [...decks].sort((a, b) => a - b);
+  return [issue('ergo.play-top', {
+    subject: list.join('+'), severity: 'info', category: 'ergonomics', moduleIds: [...ids], deck: list.length === 1 ? list[0] : undefined,
+    title: list.length === 1 ? `Deck ${list[0]}'s play button sits at the back` : `${subjectHave('Deck', list)} play at the back`,
+    detail: 'Most gear keeps play at the front edge, close to your hand. Placing it at the back is unusual but allowed, and it is your choice.',
+  })];
 });
 
 const stems: Rule = rule('workflow.stems', ALL_BASES, (r) => {
@@ -128,22 +150,56 @@ const stems: Rule = rule('workflow.stems', ALL_BASES, (r) => {
   })];
 });
 
+/** "jog wheels", "sets of performance pads", "Play & Cue sections" */
+function pluralName(name: string): string {
+  if (/&| and /.test(name) || /ion$/i.test(name)) return `${name} sections`;
+  const lower = name.charAt(0).toLowerCase() + name.slice(1);
+  return /s$/i.test(name) ? `sets of ${lower}` : `${lower}s`;
+}
+
+/**
+ * A part that can only be there once per deck / channel / build, placed more than once.
+ * ONE issue per deck and part, with the real count ("Deck 1 has 5 jog wheels"), never one per copy.
+ * First action: move one copy to the next deck (or channel) that has none. Second: remove one.
+ */
 const duplicateUnique: Rule = rule('workflow.duplicate', ALL_BASES, (r) => {
-  const seen = new Map<string, ResolvedModule>();
-  const out: Issue[] = [];
+  const groups = new Map<string, ResolvedModule[]>();
   for (const m of r.modules) {
     if (!m.def.unique) continue;
     const scopeKey = m.def.scope === 'deck' ? `d${m.placed.deck ?? 1}` : m.def.scope === 'channel' ? `c${m.placed.channel ?? 1}` : 'g';
     const key = `${m.def.type}|${scopeKey}`;
-    if (!seen.has(key)) { seen.set(key, m); continue; }
-    const place = m.def.scope === 'deck' ? `Deck ${m.placed.deck ?? 1} has` : m.def.scope === 'channel' ? `Channel ${m.placed.channel ?? 1} has` : 'Your build has';
-    out.push(issue('workflow.duplicate', {
-      subject: m.placed.id, severity: 'warning', category: 'workflow', moduleIds: [seen.get(key)!.placed.id, m.placed.id],
-      deck: m.def.scope === 'deck' ? m.placed.deck ?? 1 : undefined, channel: m.def.scope === 'channel' ? m.placed.channel ?? 1 : undefined,
-      title: `${place} two ${m.def.name} sections`,
-      detail: 'Both would control the same thing, so the second one adds cost without adding a function. Remove it, or assign it to another deck or channel.',
-      fix: { kind: 'removeModule', moduleId: m.placed.id, label: 'Remove the extra one' },
-    }));
+    groups.set(key, [...(groups.get(key) ?? []), m]);
+  }
+  const out: Issue[] = [];
+  // numbers handed out by a "move" fix earlier in this pass, so two issues never point at the same free deck
+  const taken = new Map<string, number[]>();
+  for (const group of groups.values()) {
+    if (group.length < 2) continue;
+    const [first, ...extras] = group;
+    const { def } = first;
+    const last = extras[extras.length - 1];
+    const deck = def.scope === 'deck' ? first.placed.deck ?? 1 : undefined;
+    const channel = def.scope === 'channel' ? first.placed.channel ?? 1 : undefined;
+    const place = deck !== undefined ? `Deck ${deck} has` : channel !== undefined ? `Channel ${channel} has` : 'Your build has';
+    const noun = deck !== undefined ? 'deck' : 'channel';
+    let move: LabelledFix | undefined;
+    if (def.scope !== 'global') {
+      const same = r.modules.filter((m) => m.placed.type === def.type);
+      const used = [...same.map((m) => (deck !== undefined ? m.placed.deck ?? 1 : m.placed.channel ?? 1)), ...(taken.get(`${def.type}|${noun}`) ?? [])];
+      const free = firstFreeUpTo(used, deck !== undefined ? MAX_DECKS : MAX_CHANNELS);
+      if (free !== undefined) {
+        taken.set(`${def.type}|${noun}`, [...(taken.get(`${def.type}|${noun}`) ?? []), free]);
+        move = { kind: 'assign', moduleId: last.placed.id, [noun]: free, label: `Move one to ${noun} ${free}` } as LabelledFix;
+      }
+    }
+    const remove: LabelledFix = { kind: 'removeModule', moduleId: last.placed.id, label: extras.length === 1 ? 'Remove the extra one' : 'Remove one of the extras' };
+    const others = def.scope === 'global' ? '' : ` Move ${extras.length === 1 ? 'it' : 'them'} to ${extras.length === 1 ? `another ${noun}` : `other ${noun}s`}, or remove ${extras.length === 1 ? 'it' : 'them'}.`;
+    const base = issue('workflow.duplicate', {
+      subject: extras[0].placed.id, severity: 'warning', category: 'workflow', moduleIds: group.map((m) => m.placed.id), deck, channel,
+      title: `${place} ${group.length} ${pluralName(def.name)}`,
+      detail: `${group.length === 2 ? 'Both' : `All ${group.length}`} would control the same thing, so the extra${extras.length === 1 ? '' : 's'} add${extras.length === 1 ? 's' : ''} cost without adding a function.${others || ' Remove what you do not need.'}`,
+    });
+    out.push(withFixes(base, [move, remove]));
   }
   return out;
 });

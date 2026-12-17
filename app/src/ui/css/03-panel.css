@@ -17,7 +17,6 @@
 .panel-foot .btn-quiet { color: var(--text); font-weight: 500; }
 .panel-foot .btn-quiet:hover:not(:disabled) { background: var(--fill); }
 .panel-foot .btn-primary { font-weight: 600; padding: 0 20px 0 24px; }
-.foot-price { display: none; }
 
 /* step tabs: check on visited steps, bold current step with underline, grey later steps, progress line underneath */
 .tabs { display: flex; justify-content: space-between; gap: 4px; margin-top: 10px; }
@@ -40,3 +39,38 @@
 .step-intro { display: flex; flex-direction: column; gap: 6px; }
 .step-title { font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.022em; }
 .step-sub { color: var(--text-2); font-size: 15px; max-width: 46ch; }
+
+/* ---------- compact header (panel in a window up to 1100px wide or 600px tall) ----------
+   One row: build check on the left, estimate on the right. Simple/Advanced is the first thing in the step body. */
+.panel[data-compact="true"] .panel-head { padding-top: 10px; }
+.panel[data-compact="true"] .panel-top { min-height: 44px; }
+.panel[data-compact="true"] .panel-status { width: 100%; justify-content: space-between; }
+.panel[data-compact="true"] .tabs { margin-top: 6px; }
+.panel[data-compact="true"] .tab { padding: 9px 0 11px; }
+/* the estimate reads on two short lines: label and range on the left, the total large on the right */
+.panel[data-compact="true"] .panel-head .ticker {
+  grid-template-columns: auto auto; grid-template-areas: "label total" "range total"; align-items: center; column-gap: 10px; padding: 2px 8px;
+}
+.panel[data-compact="true"] .panel-head .ticker-label { grid-area: label; justify-self: end; }
+.panel[data-compact="true"] .panel-head .ticker-range { grid-area: range; font-size: 11px; line-height: 1.2; }
+.panel[data-compact="true"] .panel-head .ticker-total { grid-area: total; font-size: 24px; min-width: 0; }
+.mode-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px var(--panel-pad) 0; }
+.mode-row-label { font-size: 13px; color: var(--text-2); }
+.mode-row .segment { height: 28px; padding: 0 12px; font-size: 12.5px; }
+.mode-row + .step { padding-top: 20px; }
+
+/* short windows (phone on its side, 844x390): tighter still so the options keep most of the height */
+@media (min-width: 720px) and (max-height: 520px) {
+  .panel[data-compact="true"] .panel-head { padding-top: 4px; }
+  .panel[data-compact="true"] .panel-top { min-height: 40px; }
+  .panel[data-compact="true"] .tabs { margin-top: 0; }
+  .panel[data-compact="true"] .tab { padding: 7px 0 9px; }
+  .panel[data-compact="true"] .panel-head .ticker-total { font-size: 21px; }
+  .panel-foot { padding-top: 6px; padding-bottom: 6px; }
+  .panel-foot .btn { height: 38px; font-size: 14px; }
+  .mode-row { padding-top: 8px; }
+  .mode-row + .step { padding-top: 14px; }
+  .step { gap: 28px; padding-bottom: 32px; }
+  .stage-brand { top: 10px; left: 10px; gap: 0; }
+  .build-name { font-size: 18px; }
+}

@@ -12,6 +12,7 @@ import { isControl, screenAreaSqIn, screenDiagonalIn } from '../primitives';
 import { deriveConnectors } from '../system';
 import type { Connector, PriceBreakdown, PriceLine, Primitive, ResolvedBuild } from '../types';
 import { ANCHORS } from './anchors';
+import type { AnchorClass } from './anchors';
 import { COST } from './costTable';
 
 /** finite number or 0 — keeps bad input (NaN sizes, missing table keys) out of the totals */
@@ -223,6 +224,30 @@ export function estimateWeightKg(r: ResolvedBuild): number {
 /* The estimate                                                         */
 /* ------------------------------------------------------------------ */
 
+/**
+ * The class of retail gear a build belongs to, read from what is on it (not from the base it started as),
+ * so the Compare list only shows like for like: an entry two-deck controller is never set beside a flagship standalone system.
+ */
+export function anchorClass(r: ResolvedBuild): AnchorClass {
+  const decks = r.decks.length;
+  const channels = r.channels.length;
+  const mode = r.build.system?.mode;
+  const playsAlone = mode === 'standalone' || mode === 'hybrid';
+  const big = decks > 2 || channels > 2;
+  if (decks === 0) {
+    if (r.build.base === 'player') return 'player';
+    if (r.build.base === 'controller') return channels > 2 ? 'ctl-4' : 'ctl-2';
+    return channels > 2 ? 'mixer-4' : 'mixer-2';
+  }
+  if (playsAlone) {
+    if (channels === 0) return 'player';
+    return big ? 'aio-4' : 'aio-2';
+  }
+  if (r.build.base === 'player' && channels === 0) return 'player';
+  if (r.primitives.some((p) => p.prim.kind === 'jog' && p.prim.motorized)) return 'ctl-motor';
+  return big ? 'ctl-4' : 'ctl-2';
+}
+
 export function priceBuild(r: ResolvedBuild): PriceBreakdown {
   const { chassis, system, engravings, base } = r.build;
   const lines: PriceLine[] = [];
@@ -330,8 +355,9 @@ export function priceBuild(r: ResolvedBuild): PriceBreakdown {
 
   // an empty canvas has nothing to compare with real gear yet
   const empty = r.build.modules.length === 0;
+  const cls = anchorClass(r);
   const anchors = empty ? [] : ANCHORS
-    .filter((a) => a.base === base && Number.isFinite(a.price))
+    .filter((a) => a.cls === cls && Number.isFinite(a.price))
     .sort((a, b) => Math.abs(a.price - total) - Math.abs(b.price - total))
     .slice(0, 3)
     .sort((a, b) => a.price - b.price)

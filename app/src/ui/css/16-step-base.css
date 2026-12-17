@@ -41,3 +41,13 @@
 
 /* room for the confirmation to clear the sticky footer when it scrolls into view */
 .confirm { scroll-margin-block: 24px 96px; }
+
+/* phone: "Replace your current build?" as a bottom sheet over a dimmed page */
+.confirm-layer { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; background: rgba(0, 0, 0, 0.32); }
+.confirm.confirm-sheet {
+  width: 100%; margin: 0; overflow: visible; padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  background: var(--bg); border-radius: 20px 20px 0 0; box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.18);
+}
+.confirm-sheet .confirm-inner { margin: 0; }
+.confirm-sheet .button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.confirm-sheet .button-row .btn { height: 44px; }

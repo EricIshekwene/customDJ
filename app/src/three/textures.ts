@@ -23,6 +23,11 @@ export function spaced(ctx: Ctx, text: string, x: number, y: number, spacing: nu
   ctx.textAlign = align;
 }
 
+/** keep only characters a printer / engraver can cut: basic Latin text and punctuation (no emoji, symbols or pictographs) */
+export function engravable(text: string): string {
+  return text.normalize('NFC').replace(/[^\x20-\x7E\u00A0-\u024F\u2010-\u2027\u2030-\u203A]/g, '').replace(/\s{2,}/g, ' ').trim();
+}
+
 function fontOf(font: Engraving['font'], px: number): string {
   switch (font) {
     case 'mono': return `600 ${px}px ${MONO}`;
@@ -56,19 +61,22 @@ export function createFaceTextures(): FaceTextures {
       ctx.globalAlpha = 1;
       ctx.fillStyle = base;
       ctx.fillRect(0, 0, W, H);
-      drawSkin(ctx, ch, W, H, px);
-      // bump base: mid grey + brushed streaks
+      // bump base: mid grey (skins and the brushed finish add their relief on top)
       bctx.setTransform(1, 0, 0, 1, 0, 0);
+      bctx.globalAlpha = 1;
       bctx.fillStyle = '#808080';
       bctx.fillRect(0, 0, W, H);
+      drawSkin(ctx, bctx, ch, W, H, px);
       if (ch.faceFinish === 'brushed') {
         const r = rng(7);
-        for (let i = 0; i < 2600; i++) {
-          const y = r() * H, x = r() * W, len = (40 + r() * 260) * (px / 4);
-          const v = r();
-          bctx.fillStyle = v > 0.5 ? `rgba(255,255,255,${0.05 + r() * 0.1})` : `rgba(0,0,0,${0.05 + r() * 0.1})`;
-          bctx.fillRect(x, y, len, 1);
-          if (i % 3 === 0) { ctx.fillStyle = v > 0.5 ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.05)'; ctx.fillRect(x, y, len, 1); }
+        const lightBase = luminance(base) > 0.4;
+        for (let i = 0; i < 9000; i++) {
+          const y = Math.floor(r() * H), x = r() * W * 1.2 - W * 0.2, len = (120 + r() * 900) * (px / 4);
+          const v = r(), th = r() > 0.85 ? 2 : 1;
+          bctx.fillStyle = v > 0.5 ? `rgba(255,255,255,${0.08 + r() * 0.16})` : `rgba(0,0,0,${0.08 + r() * 0.16})`;
+          bctx.fillRect(x, y, len, th);
+          ctx.fillStyle = v > 0.5 ? `rgba(255,255,255,${(lightBase ? 0.1 : 0.025) + r() * (lightBase ? 0.08 : 0.045)})` : `rgba(0,0,0,${(lightBase ? 0.05 : 0.12) + r() * 0.08})`;
+          ctx.fillRect(x, y, len, th);
         }
       }
       // soft vignette so big plates do not look flat
@@ -84,7 +92,7 @@ export function createFaceTextures(): FaceTextures {
   };
 }
 
-function drawSkin(ctx: Ctx, ch: Chassis, W: number, H: number, px: number): void {
+function drawSkin(ctx: Ctx, bctx: Ctx, ch: Chassis, W: number, H: number, px: number): void {
   const { pattern, colorA, colorB } = ch.skin;
   const sc = Math.max(0.2, ch.skin.scale) * px;
   const r = rng(11);
@@ -105,18 +113,32 @@ function drawSkin(ctx: Ctx, ch: Chassis, W: number, H: number, px: number): void
       break;
     }
     case 'carbon': {
-      const cell = Math.max(4, Math.round(2.2 * sc));
+      // 2x2 twill: each tow is a rounded bundle of fibres, lit across its width, with the weave relief in the bump
+      const cell = Math.max(6, Math.round(3.4 * sc));
       const [t, tc] = makeCanvas(cell * 2, cell * 2);
-      tc.fillStyle = colorA; tc.fillRect(0, 0, cell * 2, cell * 2);
+      const [bt, btc] = makeCanvas(cell * 2, cell * 2);
+      tc.fillStyle = mix(colorA, '#000000', 0.7); tc.fillRect(0, 0, cell * 2, cell * 2);
+      btc.fillStyle = '#404040'; btc.fillRect(0, 0, cell * 2, cell * 2);
+      const hi = mix(colorA, colorB, 0.5), lo = mix(colorA, '#000000', 0.6);
       for (let i = 0; i < 4; i++) {
         const x = (i % 2) * cell, y = Math.floor(i / 2) * cell;
         const horiz = (i === 0 || i === 3);
         const g = horiz ? tc.createLinearGradient(x, y, x, y + cell) : tc.createLinearGradient(x, y, x + cell, y);
-        g.addColorStop(0, mix(colorA, '#000000', 0.55)); g.addColorStop(0.5, mix(colorA, colorB, 0.55)); g.addColorStop(1, mix(colorA, '#000000', 0.55));
+        g.addColorStop(0, lo); g.addColorStop(horiz ? 0.42 : 0.58, horiz ? hi : mix(hi, lo, 0.6)); g.addColorStop(1, lo);
         tc.fillStyle = g; tc.fillRect(x, y, cell, cell);
+        const bg = horiz ? btc.createLinearGradient(x, y, x, y + cell) : btc.createLinearGradient(x, y, x + cell, y);
+        bg.addColorStop(0, '#3a3a3a'); bg.addColorStop(0.5, '#d0d0d0'); bg.addColorStop(1, '#3a3a3a');
+        btc.fillStyle = bg; btc.fillRect(x, y, cell, cell);
+        // individual fibres along the tow
+        tc.strokeStyle = 'rgba(0,0,0,0.28)'; tc.lineWidth = 1;
+        tc.beginPath();
+        for (let k = 1; k < 4; k++) { const o = (cell * k) / 4; if (horiz) { tc.moveTo(x, y + o); tc.lineTo(x + cell, y + o); } else { tc.moveTo(x + o, y); tc.lineTo(x + o, y + cell); } }
+        tc.stroke();
       }
       ctx.fillStyle = ctx.createPattern(t, 'repeat')!;
       ctx.fillRect(0, 0, W, H);
+      bctx.fillStyle = bctx.createPattern(bt, 'repeat')!;
+      bctx.fillRect(0, 0, W, H);
       break;
     }
     case 'camo': {
@@ -138,50 +160,99 @@ function drawSkin(ctx: Ctx, ch: Chassis, W: number, H: number, px: number): void
     }
     case 'speckle': {
       ctx.fillStyle = colorB;
-      const n = Math.round((W * H) / (px * px) / (14 * ch.skin.scale));
+      const n = Math.round((W * H) / (px * px) / (7 * ch.skin.scale));
       for (let i = 0; i < n; i++) {
-        ctx.globalAlpha = 0.35 + r() * 0.65;
-        ctx.beginPath(); ctx.arc(r() * W, r() * H, (0.25 + r() * r() * 1.1) * sc, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 0.55 + r() * 0.45;
+        const x = r() * W, y = r() * H, rad = (0.35 + r() * r() * r() * 2.6) * sc;
+        ctx.beginPath(); ctx.ellipse(x, y, rad, rad * (0.6 + r() * 0.4), r() * Math.PI, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
       break;
     }
     case 'grid': {
-      ctx.strokeStyle = colorB; ctx.globalAlpha = 0.5; ctx.lineWidth = Math.max(1, 0.25 * px);
+      ctx.strokeStyle = colorB; ctx.globalAlpha = 0.9; ctx.lineWidth = Math.max(1.5, 0.45 * px);
       const step = 10 * sc;
       ctx.beginPath();
       for (let x = step / 2; x < W; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
       for (let y = step / 2; y < H; y += step) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
-      ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.stroke();
+      // lighter crosses at the intersections, as on a cutting mat
+      ctx.globalAlpha = 1; ctx.fillStyle = mix(colorB, '#ffffff', 0.35);
+      const dot = Math.max(1.5, 0.6 * px);
+      for (let x = step / 2; x < W; x += step) for (let y = step / 2; y < H; y += step) ctx.fillRect(x - dot, y - dot, dot * 2, dot * 2);
       break;
     }
-    case 'wood': drawGrain(ctx, W, H, colorA, colorB, sc / 4); break;
+    case 'wood': drawGrain(ctx, W, H, colorA, colorB, sc / 4, bctx); break;
   }
 }
 
-function drawGrain(ctx: Ctx, W: number, H: number, a: string, b: string, sc: number): void {
+/** flat-sawn timber: tonal bands, fine grain lines that follow one shared wave field, cathedral arches and open pores (plus relief when a bump context is given) */
+function drawGrain(ctx: Ctx, W: number, H: number, a: string, b: string, sc: number, bctx?: Ctx): void {
   const r = rng(23);
+  const dark = mix(a, b, 0.8), mid = mix(a, b, 0.4), light = mix(a, '#f2d6a2', 0.3);
   ctx.fillStyle = a; ctx.fillRect(0, 0, W, H);
-  for (let i = 0; i < 260; i++) {
-    const y0 = r() * H, amp = (2 + r() * 10) * sc, f = (0.002 + r() * 0.006) / sc, ph = r() * 6;
-    ctx.strokeStyle = mix(a, b, r()); ctx.globalAlpha = 0.12 + r() * 0.3; ctx.lineWidth = (0.6 + r() * 2.4) * sc;
-    ctx.beginPath();
-    for (let x = 0; x <= W; x += 24) { const y = y0 + Math.sin(x * f + ph) * amp + Math.sin(x * f * 3.1 + ph) * amp * 0.3; if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
-    ctx.stroke();
+  const p1 = r() * 6, p2 = r() * 6, p3 = r() * 6;
+  const f1 = 0.0016 / sc, f2 = 0.0047 / sc;
+  // one wave field for every line, so the grain never crosses itself
+  const wave = (x: number, y: number): number => (Math.sin(x * f1 + p1 + y * 0.0019 / sc) * 16 + Math.sin(x * f2 + p2 + y * 0.004 / sc) * 5 + Math.sin(x * f2 * 2.7 + p3) * 1.6) * sc;
+  const line = (c: Ctx, y0: number): void => {
+    c.beginPath();
+    for (let x = -8; x <= W + 8; x += 12) { const y = y0 + wave(x, y0); if (x === -8) c.moveTo(x, y); else c.lineTo(x, y); }
+    c.stroke();
+  };
+  // broad early / late wood bands
+  for (let y = -40 * sc; y < H + 40 * sc;) {
+    const w = (5 + r() * r() * 46) * sc;
+    ctx.strokeStyle = r() > 0.45 ? mid : light; ctx.globalAlpha = 0.25 + r() * 0.45; ctx.lineWidth = w;
+    line(ctx, y + w / 2);
+    y += w * (0.8 + r() * 0.9);
+  }
+  // fine growth lines
+  for (let y = -30 * sc; y < H + 30 * sc;) {
+    const w = (0.5 + r() * r() * 2.2) * sc;
+    const v = r();
+    ctx.strokeStyle = v > 0.2 ? dark : light; ctx.globalAlpha = v > 0.2 ? 0.22 + r() * 0.5 : 0.25; ctx.lineWidth = w;
+    line(ctx, y);
+    if (bctx && v > 0.55) { bctx.strokeStyle = 'rgba(0,0,0,0.5)'; bctx.lineWidth = Math.max(1, w); line(bctx, y); }
+    y += (1.4 + r() * r() * 9) * sc;
+  }
+  // cathedral arches: nested stretched loops, as on a flat-sawn board
+  const arches = Math.max(2, Math.round((W * H) / (700000 * sc * sc)));
+  for (let k = 0; k < Math.min(arches, 7); k++) {
+    const cx = r() * W, cy = (0.15 + r() * 0.7) * H, n = 5 + Math.floor(r() * 6), stretch = 7 + r() * 7;
+    for (let i = 1; i <= n; i++) {
+      const ry = i * (3.2 + r() * 1.2) * sc, rx = ry * stretch;
+      ctx.strokeStyle = dark; ctx.globalAlpha = 0.5 * (1 - i / (n + 2)) + 0.12; ctx.lineWidth = (0.7 + r() * 1.3) * sc;
+      ctx.beginPath(); ctx.ellipse(cx, cy + wave(cx, cy), rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+  }
+  // open pores: short dark dashes along the grain
+  ctx.strokeStyle = mix(b, '#000000', 0.35); ctx.lineWidth = Math.max(0.6, 0.55 * sc);
+  if (bctx) { bctx.strokeStyle = 'rgba(0,0,0,0.6)'; bctx.lineWidth = Math.max(1, 0.7 * sc); }
+  const pores = Math.min(9000, Math.round((W * H) / (900 * sc * sc)));
+  for (let i = 0; i < pores; i++) {
+    const x = r() * W, y0 = r() * H, len = (3 + r() * 14) * sc, y = y0 + wave(x, y0);
+    ctx.globalAlpha = 0.18 + r() * 0.4;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + len, y0 + wave(x + len, y0)); ctx.stroke();
+    if (bctx && i % 2 === 0) { bctx.beginPath(); bctx.moveTo(x, y); bctx.lineTo(x + len, y0 + wave(x + len, y0)); bctx.stroke(); }
   }
   ctx.globalAlpha = 1;
 }
 
+/** side-cheek timber (Stage maps the cheek into the 0..1 range of this board; mirrored wrap keeps any overshoot seamless) */
 export function woodTex(a: string, b: string): THREE.CanvasTexture {
   return cached(`wood:${a}:${b}`, () => {
     const [c, ctx] = makeCanvas(1024, 256);
-    drawGrain(ctx, 1024, 256, a, b, 1);
-    return canvasTex(c);
+    drawGrain(ctx, 1024, 256, a, b, 0.5);
+    const t = canvasTex(c);
+    t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
+    return t;
   });
 }
 
 function drawEngraving(ctx: Ctx, bctx: Ctx, e: Engraving, px: number, base: string): void {
-  if (!e.text) return;
+  const text = engravable(e.text ?? '');
+  if (!text) return;
   const fpx = (e.size * px) / 0.72;
   const sp = e.letterSpacing * fpx + (e.font === 'stencil' ? fpx * 0.12 : 0);
   const light = luminance(base) > 0.45;
@@ -193,7 +264,7 @@ function drawEngraving(ctx: Ctx, bctx: Ctx, e: Engraving, px: number, base: stri
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     c.fillStyle = fill;
-    spaced(c, e.text, dx, dy, sp, e.font === 'stencil' && stencilFill ? (cx, w) => {
+    spaced(c, text, dx, dy, sp, e.font === 'stencil' && stencilFill ? (cx, w) => {
       c.fillStyle = stencilFill; c.fillRect(cx - fpx * 0.035, -fpx * 0.6 + dy, fpx * 0.07, fpx * 1.2); c.fillStyle = fill; void w;
     } : undefined);
     c.restore();
@@ -219,7 +290,7 @@ export const PRINT_MARGIN = 10;
 export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'): { tex: THREE.CanvasTexture; w: number; h: number } {
   const b = rm.bounds;
   const w = b.w + PRINT_MARGIN * 2, h = b.h + PRINT_MARGIN * 2;
-  const px = Math.min(4, 2048 / Math.max(w, h));
+  const px = Math.min(6, 2560 / Math.max(w, h));
   const [c, ctx] = makeCanvas(w * px, h * px);
   ctx.scale(px, px);
   ctx.translate(PRINT_MARGIN - b.x, PRINT_MARGIN - b.y);
@@ -227,7 +298,7 @@ export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'
   const lightFace = luminance(face) > 0.5;
   const inkLum = luminance(look.legendColor);
   const ink = lightFace ? (inkLum > 0.4 ? '#232327' : mix(look.legendColor, '#000000', 0.4)) : inkLum < 0.25 ? '#e9e9ee' : look.legendColor;
-  const legendWeight = lightFace ? 700 : 600;
+  const legendWeight = 700;
   // 1. contact shadows
   for (const rp of rm.primitives) {
     const p = rp.prim;
@@ -248,28 +319,44 @@ export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'
       ctx.fill();
     }
     ctx.shadowColor = 'transparent';
-    if (lightFace && (p.kind === 'button' || p.kind === 'pad' || p.kind === 'knob' || p.kind === 'encoder')) {
-      // the dark gap of the cut-out each cap sits in: gives light caps a crisp edge on a light plate
-      const g = p.kind === 'pad' ? 1.1 : 0.7;
-      ctx.fillStyle = 'rgba(24,24,30,0.42)';
-      ctx.beginPath();
-      if (p.kind !== 'pad' && (p.kind !== 'button' || p.shape === 'round')) ctx.ellipse(0, 0, e.w / 2 + g, e.h / 2 + g, 0, 0, Math.PI * 2);
-      else ctx.roundRect(-e.w / 2 - g, -e.h / 2 - g, e.w + g * 2, e.h + g * 2, p.kind === 'button' && p.shape === 'pill' ? Math.min(e.w, e.h) / 2 + g : 2.6 + g);
-      ctx.fill();
+    if (p.kind === 'button' || p.kind === 'pad' || p.kind === 'knob' || p.kind === 'encoder') {
+      // the cut-out each cap sits in: a chamfer that catches the light, then the dark shadowed gap of the well
+      const g = p.kind === 'pad' ? 1.2 : p.kind === 'button' ? 0.9 : 0.7;
+      const well = (grow: number): void => {
+        ctx.beginPath();
+        if (p.kind !== 'pad' && (p.kind !== 'button' || p.shape === 'round')) ctx.ellipse(0, 0, e.w / 2 + grow, e.h / 2 + grow, 0, 0, Math.PI * 2);
+        else ctx.roundRect(-e.w / 2 - grow, -e.h / 2 - grow, e.w + grow * 2, e.h + grow * 2, p.kind === 'button' && p.shape === 'pill' ? Math.min(e.w, e.h) / 2 + grow : 2.6 + grow);
+      };
+      ctx.fillStyle = lightFace ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.13)';
+      well(g + 0.32); ctx.fill();
+      ctx.fillStyle = lightFace ? 'rgba(20,20,26,0.62)' : 'rgba(0,0,0,0.92)';
+      well(g); ctx.fill();
     }
     if (p.kind === 'fader') {
       const len = p.travel + FADER_END * 2 - 6;
       const vert = p.orientation === 'vertical';
       ctx.fillStyle = 'rgba(0,0,0,0.35)';
       ctx.beginPath(); ctx.roundRect(vert ? -3 : -len / 2 - 1.2, vert ? -len / 2 - 1.2 : -3, vert ? 6 : len + 2.4, vert ? len + 2.4 : 6, 2.4); ctx.fill();
-      ctx.fillStyle = '#030304';
-      ctx.beginPath(); ctx.roundRect(vert ? -1.6 : -len / 2, vert ? -len / 2 : -1.6, vert ? 3.2 : len, vert ? len : 3.2, 1.4); ctx.fill();
+      // chamfered lip (lit side), the dark slot, a faint dust-brush line deep inside, and the end-stop screws
+      ctx.fillStyle = lightFace ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.16)';
+      ctx.beginPath(); ctx.roundRect(vert ? -2.1 : -len / 2 - 0.5, vert ? -len / 2 - 0.5 : -2.1, vert ? 4.2 : len + 1, vert ? len + 1 : 4.2, 1.9); ctx.fill();
+      ctx.fillStyle = '#020203';
+      ctx.beginPath(); ctx.roundRect(vert ? -1.7 : -len / 2, vert ? -len / 2 : -1.7, vert ? 3.4 : len, vert ? len : 3.4, 1.5); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.09)';
+      ctx.beginPath(); ctx.roundRect(vert ? -0.25 : -len / 2 + 1.5, vert ? -len / 2 + 1.5 : -0.25, vert ? 0.5 : len - 3, vert ? len - 3 : 0.5, 0.25); ctx.fill();
+      for (const s of [-1, 1]) {
+        const t = s * (len / 2 + 1.75);
+        const cx = vert ? 0 : t, cy = vert ? t : 0;
+        ctx.fillStyle = lightFace ? '#8f939b' : '#3b3d43'; ctx.beginPath(); ctx.arc(cx, cy, 1.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = lightFace ? '#c9ccd3' : '#5a5d65'; ctx.beginPath(); ctx.arc(cx - 0.12, cy - 0.16, 0.85, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#0a0a0c'; ctx.lineWidth = 0.3; ctx.beginPath(); ctx.moveTo(cx - 0.5, cy - 0.5); ctx.lineTo(cx + 0.5, cy + 0.5); ctx.moveTo(cx + 0.5, cy - 0.5); ctx.lineTo(cx - 0.5, cy + 0.5); ctx.stroke();
+      }
       if (p.scale !== false && look.legends) {
         ctx.strokeStyle = ink; ctx.lineCap = 'butt';
         for (let i = 0; i <= 10; i++) {
           const t = -p.travel / 2 + (p.travel * i) / 10;
           const major = i % 5 === 0;
-          ctx.globalAlpha = major ? 0.95 : 0.55; ctx.lineWidth = major ? 0.45 : 0.3;
+          ctx.globalAlpha = major ? 1 : 0.7; ctx.lineWidth = major ? 0.6 : 0.4;
           const a = 9.5, l = major ? 4 : 2.4;
           ctx.beginPath();
           for (const s of [-1, 1]) {
@@ -283,11 +370,22 @@ export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'
     if (look.legends && (p.kind === 'knob' || (p.kind === 'switch' && p.style === 'rotary'))) {
       const R = (p.kind === 'knob' ? p.diameter : Math.min(p.w, p.h)) / 2 + 2.2;
       const n = p.kind === 'knob' ? (p.detent ? 3 : 2) : Math.max(2, p.positions);
-      ctx.fillStyle = ink;
-      for (let i = 0; i < n; i++) {
-        const a = (-135 + (270 * i) / (n - 1)) * D2R - Math.PI / 2;
-        ctx.globalAlpha = 0.85;
-        ctx.beginPath(); ctx.arc(Math.cos(a) * R, Math.sin(a) * R, p.kind === 'knob' && p.detent && i === 1 ? 0.55 : 0.42, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = ink; ctx.strokeStyle = ink; ctx.lineCap = 'round';
+      if (p.kind === 'knob') {
+        const ticks = p.diameter < 13 ? 7 : 11;
+        for (let i = 0; i < ticks; i++) {
+          const a = (-135 + (270 * i) / (ticks - 1)) * D2R - Math.PI / 2;
+          const major = i === 0 || i === ticks - 1 || (p.detent && i === (ticks - 1) / 2);
+          ctx.globalAlpha = major ? 1 : 0.6; ctx.lineWidth = major ? 0.5 : 0.32;
+          const r0 = R - 0.9, r1 = R + (major ? 0.5 : 0);
+          ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); ctx.stroke();
+        }
+      } else {
+        for (let i = 0; i < n; i++) {
+          const a = (-135 + (270 * i) / (n - 1)) * D2R - Math.PI / 2;
+          ctx.globalAlpha = 0.9;
+          ctx.beginPath(); ctx.arc(Math.cos(a) * R, Math.sin(a) * R, 0.5, 0, Math.PI * 2); ctx.fill();
+        }
       }
       ctx.globalAlpha = 1;
     }
@@ -301,7 +399,7 @@ export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'
       if (p.kind === 'label') {
         ctx.font = `${p.weight === 'bold' ? 700 : 500} ${p.size / 0.72}px ${SANS}`;
         ctx.textAlign = p.align; ctx.textBaseline = 'middle';
-        spaced(ctx, p.text, rp.fx, rp.fy, p.size * 0.16);
+        spaced(ctx, engravable(p.text), rp.fx, rp.fy, p.size * 0.16);
         continue;
       }
       const pos = p.legendPos ?? 'above';
@@ -309,7 +407,7 @@ export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'
       let e = primExtent(p);
       if (rp.frot % 180 !== 0) e = { w: e.h, h: e.w };
       const pad = p.kind === 'knob' ? 4.4 : p.kind === 'fader' ? 3 : 2.4;
-      ctx.font = `${legendWeight} ${2.5 / 0.72}px ${SANS}`;
+      ctx.font = `${legendWeight} ${2.75 / 0.72}px ${SANS}`;
       ctx.textBaseline = 'middle';
       let x = rp.fx, y = rp.fy;
       ctx.textAlign = 'center';
@@ -317,7 +415,7 @@ export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'
       else if (pos === 'below') y += e.h / 2 + pad;
       else if (pos === 'left') { x -= e.w / 2 + pad * 0.7; ctx.textAlign = 'right'; }
       else { x += e.w / 2 + pad * 0.7; ctx.textAlign = 'left'; }
-      spaced(ctx, p.legend, x, y, 0.28);
+      spaced(ctx, engravable(p.legend), x, y, 0.3);
     }
   }
   return { tex: canvasTex(c), w, h };
@@ -329,7 +427,7 @@ export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'
 
 export function glyphTex(icon: string | undefined, text: string | undefined, w: number, h: number, color: string): THREE.CanvasTexture {
   return cached(`glyph:${icon}:${text}:${w}:${h}:${color}`, () => {
-    const px = Math.min(16, 256 / Math.max(w, h));
+    const px = Math.min(32, 512 / Math.max(w, h));
     const [c, ctx] = makeCanvas(w * px, h * px);
     const W = c.width, H = c.height, s = Math.min(W, H) * 0.3;
     ctx.translate(W / 2, H / 2);
@@ -363,7 +461,7 @@ export function glyphTex(icon: string | undefined, text: string | undefined, w: 
       case 'up': tri(3); break;
       case 'plus': ctx.beginPath(); ctx.moveTo(-s * 0.7, 0); ctx.lineTo(s * 0.7, 0); ctx.moveTo(0, -s * 0.7); ctx.lineTo(0, s * 0.7); ctx.stroke(); break;
       case 'minus': ctx.beginPath(); ctx.moveTo(-s * 0.7, 0); ctx.lineTo(s * 0.7, 0); ctx.stroke(); break;
-      default: if (text) label(text);
+      default: if (text) label(engravable(text));
     }
     return canvasTex(c);
   });
@@ -393,7 +491,7 @@ function waveform(ctx: Ctx, x: number, y: number, w: number, h: number, seed: nu
 }
 
 export function screenTex(content: string, w: number, h: number, accent: string): THREE.CanvasTexture {
-  return cachedBig(`screen:${content}:${Math.round(w)}:${Math.round(h)}:${accent}`, () => {
+  return cachedBig(`screen2:${content}:${Math.round(w)}:${Math.round(h)}:${accent}`, () => {
     const W = 768, H = Math.max(96, Math.round((768 * h) / w));
     const [c, ctx] = makeCanvas(W, H);
     const u = H / 100;
@@ -406,7 +504,7 @@ export function screenTex(content: string, w: number, h: number, accent: string)
     const r = rng(content.length * 31 + 5);
     if (content === 'waveform') {
       text('01', 3 * u, 9 * u, 9, accent, 'left', SANS, 800);
-      text('Midnight Circuit — Original Mix', 18 * u, 9 * u, 7.5);
+      text('Midnight Circuit', 18 * u, 9 * u, 7.5);
       text('128.00', W - 3 * u, 9 * u, 10, '#ffffff', 'right', MONO, 700);
       text('8A', W - 52 * u, 9 * u, 7.5, '#2bff6a', 'right');
       ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(0, 18 * u, W, 54 * u);
@@ -478,7 +576,7 @@ export function screenTex(content: string, w: number, h: number, accent: string)
 
 /** colour-neutral platter top: the platter colour is applied through material.color, so one canvas serves every colour */
 export function jogTopTex(top: string, diameter: number, hasCenter: boolean): { map: THREE.CanvasTexture; bump: THREE.CanvasTexture } {
-  return cachedBig(`jogtop:${top}:${Math.round(diameter / 10)}:${hasCenter}`, () => {
+  return cachedBig(`jogtop3:${top}:${Math.round(diameter / 10)}:${hasCenter}`, () => {
     const S = 1024, C = S / 2;
     const [c, ctx] = makeCanvas(S, S);
     const [bc, bctx] = makeCanvas(S, S);
@@ -487,24 +585,67 @@ export function jogTopTex(top: string, diameter: number, hasCenter: boolean): { 
     ctx.fillStyle = fixed ?? '#ffffff'; ctx.fillRect(0, 0, S, S);
     if (top === 'touch-metal' || top === 'vinyl') {
       // spun highlights (vinyl: darkening only, the material colour carries the sheen tone)
-      const cg = ctx.createConicGradient(0.6, C, C);
-      for (let i = 0; i <= 8; i++) {
-        cg.addColorStop(i / 8, top === 'vinyl' ? (i % 2 ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,0.7)') : i % 2 ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.28)');
+      if (top === 'vinyl') {
+        const cg = ctx.createConicGradient(0.6, C, C);
+        for (let i = 0; i <= 8; i++) cg.addColorStop(i / 8, i % 2 ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,0.7)');
+        ctx.fillStyle = cg; ctx.fillRect(0, 0, S, S);
+      } else {
+        // turned aluminium: two broad, soft light lobes computed per pixel (a canvas conic gradient leaves a hairline seam that reads as a stray radial glint)
+        const img = ctx.getImageData(0, 0, S, S), d = img.data;
+        for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+          const a = Math.atan2(y - C, x - C);
+          const f = 1 + 0.17 * Math.cos(2 * (a - 0.6)) + 0.05 * Math.cos(4 * a + 1);
+          const i = (y * S + x) * 4;
+          d[i] = 201 * f; d[i + 1] = 204 * f; d[i + 2] = 210 * f; d[i + 3] = 255;
+        }
+        ctx.putImageData(img, 0, 0);
       }
-      ctx.fillStyle = cg; ctx.fillRect(0, 0, S, S);
-      // concentric grooves
       const r = rng(5);
-      const step = top === 'vinyl' ? 2 : 3;
-      for (let rad = 30; rad < C; rad += step) {
-        const v = r();
-        bctx.strokeStyle = v > 0.5 ? `rgba(255,255,255,${0.15 + v * 0.3})` : `rgba(0,0,0,${0.3 + v * 0.3})`;
-        bctx.lineWidth = 1; bctx.beginPath(); bctx.arc(C, C, rad, 0, Math.PI * 2); bctx.stroke();
-        if (top === 'vinyl' && r() > 0.9) { ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(C, C, rad, 0, Math.PI * 2); ctx.stroke(); }
+      if (top === 'vinyl') {
+        for (let rad = 30; rad < C; rad += 2) {
+          const v = r();
+          bctx.strokeStyle = v > 0.5 ? `rgba(255,255,255,${0.15 + v * 0.3})` : `rgba(0,0,0,${0.3 + v * 0.3})`;
+          bctx.lineWidth = 1; bctx.beginPath(); bctx.arc(C, C, rad, 0, Math.PI * 2); bctx.stroke();
+          if (r() > 0.9) { ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(C, C, rad, 0, Math.PI * 2); ctx.stroke(); }
+        }
+        bctx.fillStyle = '#909090'; bctx.beginPath(); bctx.arc(C, C, S * 0.17, 0, Math.PI * 2); bctx.fill();
+      } else {
+        // lathe tool marks: wide, low-contrast rings (wide enough to survive minification without moire)
+        for (let rad = 24; rad < C;) {
+          const w = 5 + r() * 9, v = r();
+          bctx.strokeStyle = v > 0.5 ? `rgba(255,255,255,${0.05 + v * 0.1})` : `rgba(0,0,0,${0.08 + v * 0.12})`;
+          bctx.lineWidth = w; bctx.beginPath(); bctx.arc(C, C, rad + w / 2, 0, Math.PI * 2); bctx.stroke();
+          ctx.strokeStyle = v > 0.5 ? `rgba(255,255,255,${0.03 + v * 0.05})` : `rgba(0,0,0,${0.03 + v * 0.05})`;
+          ctx.lineWidth = w; ctx.beginPath(); ctx.arc(C, C, rad + w / 2, 0, Math.PI * 2); ctx.stroke();
+          rad += w;
+        }
       }
-      if (top === 'vinyl') { bctx.fillStyle = '#909090'; bctx.beginPath(); bctx.arc(C, C, S * 0.17, 0, Math.PI * 2); bctx.fill(); }
     } else if (top === 'textured') {
+      // moulded touch surface: fine stipple, raised concentric grip rings, a band of finger dimples and a recessed centre
       const r = rng(9);
-      for (let i = 0; i < 26000; i++) { const v = r() > 0.5 ? 255 : 0; bctx.fillStyle = `rgba(${v},${v},${v},0.35)`; bctx.fillRect(r() * S, r() * S, 3, 3); }
+      for (let i = 0; i < 16000; i++) { const v = r() > 0.5 ? 255 : 0; bctx.fillStyle = `rgba(${v},${v},${v},0.16)`; bctx.fillRect(r() * S, r() * S, 3, 3); }
+      const rg = ctx.createRadialGradient(C, C, C * 0.2, C, C, C);
+      rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,0.22)');
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, S, S);
+      for (let rad = C * 0.3; rad < C * 0.72; rad += 16) {
+        bctx.strokeStyle = 'rgba(255,255,255,0.55)'; bctx.lineWidth = 6; bctx.beginPath(); bctx.arc(C, C, rad, 0, Math.PI * 2); bctx.stroke();
+        bctx.strokeStyle = 'rgba(0,0,0,0.45)'; bctx.lineWidth = 4; bctx.beginPath(); bctx.arc(C, C, rad + 6, 0, Math.PI * 2); bctx.stroke();
+        ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(C, C, rad + 6, 0, Math.PI * 2); ctx.stroke();
+      }
+      const nd = 36, dr = C * 0.83, rad = C * 0.045;
+      for (let i = 0; i < nd; i++) {
+        const a = (i / nd) * Math.PI * 2, x = C + Math.cos(a) * dr, y = C + Math.sin(a) * dr;
+        const g = bctx.createRadialGradient(x, y, 0, x, y, rad);
+        g.addColorStop(0, 'rgba(0,0,0,0.85)'); g.addColorStop(0.75, 'rgba(0,0,0,0.5)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        bctx.fillStyle = g; bctx.beginPath(); bctx.arc(x, y, rad, 0, Math.PI * 2); bctx.fill();
+        const cgd = ctx.createRadialGradient(x, y - rad * 0.25, 0, x, y, rad);
+        cgd.addColorStop(0, 'rgba(0,0,0,0.5)'); cgd.addColorStop(0.8, 'rgba(0,0,0,0.3)'); cgd.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = cgd; ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+      }
+      if (!hasCenter) {
+        ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.arc(C, C, C * 0.27, 0, Math.PI * 2); ctx.fill();
+        bctx.fillStyle = '#585858'; bctx.beginPath(); bctx.arc(C, C, C * 0.27, 0, Math.PI * 2); bctx.fill();
+      }
     } else if (fixed) {
       const rg = ctx.createRadialGradient(C, C, 0, C, C, C);
       rg.addColorStop(0, 'rgba(255,255,255,0.5)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
@@ -530,7 +671,7 @@ export function jogEngraveTex(engraving: string, dark: boolean): THREE.CanvasTex
     const fpx = S * 0.05, rad = C * 0.8;
     for (const [col, dy] of [[dark ? 'rgba(0,0,0,0.6)' : 'rgba(255,255,255,0.6)', dark ? -2 : 2], [dark ? '#d9d9de' : 'rgba(0,0,0,0.72)', 0]] as Array<[string, number]>) {
       ctx.font = `700 ${fpx}px ${SANS}`; ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      const chars = [...engraving.toUpperCase()];
+      const chars = [...engravable(engraving).toUpperCase()];
       const ws = chars.map((ch) => ctx.measureText(ch).width + fpx * 0.22);
       const total = ws.reduce((a, b) => a + b, 0);
       let a = -total / 2 / rad;

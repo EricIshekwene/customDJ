@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { priceBuild } from '../../core/pricing/engine';
@@ -6,7 +7,7 @@ import { resolveBuild } from '../../core/resolve';
 import { useBuilder } from '../../core/store';
 import { TEMPLATES, buildFromTemplate } from '../../core/templates';
 import type { TemplateInfo } from '../../core/templates';
-import type { BaseKind } from '../../core/types';
+import type { BaseKind, Build } from '../../core/types';
 import { Section, StepTitle } from '../controls/Section';
 import { ArtController, ArtMixer, ArtPlayer } from '../icons';
 import { usd } from '../uiState';
@@ -34,17 +35,61 @@ function fromPrice(t: TemplateInfo): string {
 
 interface Pending { base: BaseKind; templateId?: string; label: string }
 
+/** JSON with sorted keys, so two builds made along different paths still compare equal. */
+function stable(v: unknown): string {
+  if (Array.isArray(v)) return `[${v.map(stable).join(',')}]`;
+  if (v && typeof v === 'object') {
+    const o = v as Record<string, unknown>;
+    return `{${Object.keys(o).filter((k) => o[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${stable(o[k])}`).join(',')}}`;
+  }
+  return JSON.stringify(typeof v === 'number' ? Math.round(v * 100) / 100 : v) ?? 'null';
+}
+/** Everything the user can change, without the random ids. */
+const fingerprint = (b: Build): string => stable({
+  ...b, id: '', modules: b.modules.map((m) => ({ ...m, id: '' })), engravings: b.engravings.map((e) => ({ ...e, id: '' })),
+});
+/** True while the build is still exactly the starting point it came from: replacing it loses nothing, so nothing is asked. */
+export function isUntouched(build: Build): boolean {
+  try {
+    return fingerprint(buildFromTemplate(build.base, build.templateId)) === fingerprint(build);
+  } catch {
+    return false;
+  }
+}
+
+const isPhone = (): boolean => typeof window !== 'undefined' && window.matchMedia('(max-width: 719.98px)').matches;
+
 export default function BaseStep() {
   const base = useBuilder((s) => s.build.base);
   const templateId = useBuilder((s) => s.build.templateId);
-  const modified = useBuilder((s) => s.past.length > 0);
   const newBuild = useBuilder((s) => s.newBuild);
   const [pending, setPending] = useState<Pending | null>(null);
+  const [sheet, setSheet] = useState(false);
 
   const start = (next: Pending) => {
-    if (modified) setPending(next);
-    else newBuild(next.base, next.templateId);
+    // ask only when there is real work to lose: the build differs from the starting point it came from
+    if (isUntouched(useBuilder.getState().build)) { setPending(null); newBuild(next.base, next.templateId); return; }
+    setSheet(isPhone());
+    setPending(next);
   };
+  useEffect(() => {
+    if (!pending) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setPending(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [pending]);
+  const question = pending && (
+    <div className="confirm-inner">
+      <div>
+        <p className="confirm-title">Replace your current build?</p>
+        <p className="confirm-text">Starting {pending.label} clears the layout you have now. You can undo it afterwards.</p>
+      </div>
+      <div className="button-row">
+        <button type="button" className="btn btn-small btn-fill" onClick={() => setPending(null)}>Keep my build</button>
+        <button type="button" className="btn btn-small btn-primary" onClick={() => { newBuild(pending.base, pending.templateId); setPending(null); }}>Replace</button>
+      </div>
+    </div>
+  );
   const templates = useMemo(
     () => TEMPLATES.filter((t) => t.base === base).map((t) => ({ ...t, from: fromPrice(t) })),
     [base],
@@ -68,25 +113,23 @@ export default function BaseStep() {
       </div>
 
       <AnimatePresence initial={false}>
-        {pending && (
+        {pending && !sheet && (
           <motion.div
             className="confirm" role="alertdialog" aria-label="Replace current build" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-            // the question opens under the cards: bring it into view, or the tap looks dead on a short window
-            onAnimationComplete={(def) => { if (typeof def === 'object' && def !== null && 'opacity' in def && def.opacity === 1) document.querySelector('.confirm')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }}
+            // the question opens under the cards: bring all of it into view, or the tap looks dead on a short window
+            onAnimationComplete={(def) => { if (typeof def === 'object' && def !== null && 'opacity' in def && def.opacity === 1) document.querySelector('.confirm')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }}
           >
-            <div className="confirm-inner">
-              <div>
-                <p className="confirm-title">Replace your current build?</p>
-                <p className="confirm-text">Starting {pending.label} clears the layout you have now. You can undo it afterwards.</p>
-              </div>
-              <div className="button-row">
-                <button type="button" className="btn btn-small btn-fill" onClick={() => setPending(null)}>Keep my build</button>
-                <button type="button" className="btn btn-small btn-primary" onClick={() => { newBuild(pending.base, pending.templateId); setPending(null); }}>Replace</button>
-              </div>
-            </div>
+            {question}
           </motion.div>
         )}
       </AnimatePresence>
+      {/* on a phone the question is a sheet at the bottom of the screen, so all of it is visible wherever the tap was */}
+      {pending && sheet && createPortal(
+        <div className="confirm-layer" onClick={(e) => { if (e.target === e.currentTarget) setPending(null); }}>
+          <div className="confirm confirm-sheet" role="alertdialog" aria-modal="true" aria-label="Replace current build">{question}</div>
+        </div>,
+        document.body,
+      )}
 
       {templates.length > 0 && (
         <Section title="Starting points" hint="Pick a layout to begin with, then change anything. Prices are estimates.">

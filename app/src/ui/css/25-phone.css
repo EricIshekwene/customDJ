@@ -1,0 +1,40 @@
+/* ---------- phone, last word ----------
+   Imported last so the phone shell wins over the small-screen rules spread across the other files. */
+@media (max-width: 719.98px) {
+  /* header row: build check on the left, Simple/Advanced small on the right */
+  .panel-head .check-pill { height: 34px; }
+  .panel-top > .segmented .segment { height: 30px; padding: 0 11px; font-size: 12.5px; }
+  .tab { font-size: 13px; }
+
+  /* the estimate lives in the footer only: label over total, the range is in the breakdown */
+  /* the footer carries the price breakdown, which opens upwards over the view row and the header */
+  .panel-foot { z-index: 8; }
+  .foot-price .ticker { padding: 2px 8px; margin: 0; justify-items: end; }
+  .foot-price .ticker-label { font-size: 10px; }
+  .foot-price .ticker-total { font-size: 18px; line-height: 1.15; min-width: 0; }
+  .foot-price .ticker-range { display: none; }
+  .foot-price .popover {
+    position: fixed; top: auto; left: 8px; right: 8px; bottom: calc(64px + env(safe-area-inset-bottom)); width: auto; padding: 20px;
+    max-height: calc(100dvh - 88px - env(safe-area-inset-bottom)); transform-origin: bottom center;
+  }
+
+  /* sheets rise from the bottom and leave the slim model strip in view above them */
+  .app:has(.sheet) .stage { height: var(--stage-slim); }
+  .app:has(.sheet) .stage-brand { opacity: 0; pointer-events: none; }
+  .sheet {
+    position: fixed; inset: var(--stage-slim) 0 0 0; z-index: 30; border-radius: 16px 16px 0 0; overflow: hidden;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  }
+  .sheet-head { padding: 16px 16px 10px; }
+
+  /* play mode note: small, top left under the name, never over the middle of the model */
+  .play-pill { top: 68px; left: 8px; }
+  .stage[data-collapsed="true"] .play-pill { top: 8px; }
+  .play-pill-hint { display: none; }
+
+  /* welcome: a card over the options instead of a block that pushes them off the screen */
+  .welcome-layer { position: fixed; inset: auto 0 0 0; z-index: 35; display: block; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); pointer-events: none; }
+  .welcome { pointer-events: auto; box-shadow: var(--shadow-pop), 0 0 0 1px rgba(0, 0, 0, 0.06); }
+
+  .toast-layer { bottom: calc(68px + env(safe-area-inset-bottom)); }
+}

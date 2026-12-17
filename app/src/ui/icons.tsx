@@ -95,3 +95,54 @@ export const ArtMixer = (p: ArtProps) => (
     <rect x="57" y="52" width="6" height="4" rx="1" />
   </Art>
 );
+
+/* ---------- one glyph per part type (catalog cards and the parts list). No two types share a glyph. ---------- */
+const filled = { fill: 'currentColor', stroke: 'none' } as const;
+const PART_TYPE_GLYPHS: Record<string, ReactNode> = {
+  jog: <><circle cx="10" cy="10" r="6.75" /><circle cx="10" cy="10" r="2" /><path d="M10 3.25v2" /></>,
+  transport: <path d="M7 4.5v11l8.5-5.500L7 4.500Z" />,
+  tempo: <><path d="M10 3.500v13" /><rect x="6.500" y="7" width="7" height="3.500" rx="1" {...filled} /></>,
+  pads: <><rect x="4" y="4" width="5" height="5" rx="1.250" /><rect x="11" y="4" width="5" height="5" rx="1.250" /><rect x="4" y="11" width="5" height="5" rx="1.250" /><rect x="11" y="11" width="5" height="5" rx="1.250" /></>,
+  hotcues: <><rect x="3.500" y="7" width="3.500" height="6" rx="1" /><rect x="8.250" y="7" width="3.500" height="6" rx="1" /><rect x="13" y="7" width="3.500" height="6" rx="1" /></>,
+  loop: <><path d="M5 9a4 4 0 0 1 4-4h5.500M12.500 3l2 2-2 2" /><path d="M15 11a4 4 0 0 1-4 4H5.500M7.500 17l-2-2 2-2" /></>,
+  stems: <path d="M4 12.500v-5M7 15V5M10 13V7M13 16V4M16 12V8" />,
+  search: <><path d="M9.500 5 4.500 10l5 5V5ZM15.500 5l-5 5 5 5V5Z" /></>,
+  'deck-select': <><rect x="3.500" y="6" width="5.500" height="8" rx="1.500" /><rect x="11" y="6" width="5.500" height="8" rx="1.500" {...filled} /></>,
+  'deck-display': <><rect x="3" y="4.500" width="14" height="11" rx="2" /><path d="M5.500 11.500 7 9l1.500 3 1.500-5 1.500 4 1-1.500h2" /></>,
+  browse: <><path d="M7.500 5.500h9M7.500 10h9M7.500 14.500h9M3.750 5.500v.010M3.750 10v.010M3.750 14.500v.010" /></>,
+  'main-display': <><rect x="2.500" y="4" width="15" height="9.500" rx="1.500" /><path d="M7 16.500h6M10 13.500v3" /></>,
+  master: <><path d="M4 12.500V10a6 6 0 0 1 12 0v2.500" /><rect x="3.500" y="11.500" width="3" height="5" rx="1.250" /><rect x="13.500" y="11.500" width="3" height="5" rx="1.250" /></>,
+  mic: <><rect x="7.750" y="3" width="4.500" height="8.500" rx="2.250" /><path d="M5 10a5 5 0 0 0 10 0M10 15v2" /></>,
+  'master-meter': <path d="M6 16V9M10 16V4M14 16v-9" />,
+  crossfader: <><path d="M3.500 10h13" /><rect x="8" y="6.500" width="4" height="7" rx="1" {...filled} /></>,
+  'fx-unit': <><circle cx="10" cy="10.500" r="5.500" /><path d="M10 10.500 12.500 7.500M3.500 4.500l1 1M16.500 4.500l-1 1M10 2.500v1" /></>,
+  'channel-strip': <><circle cx="10" cy="4.500" r="1.500" /><circle cx="10" cy="8.500" r="1.500" /><path d="M10 11.500v6" /><rect x="7.500" y="13" width="5" height="2.500" rx="0.750" {...filled} /></>,
+  'single-button': <rect x="4" y="6.500" width="12" height="7" rx="3.500" />,
+  'single-pad': <rect x="4.500" y="4.500" width="11" height="11" rx="2.500" />,
+  'single-knob': <><circle cx="10" cy="10" r="5.500" /><path d="M10 10V5.500" /></>,
+  'single-encoder': <><circle cx="10" cy="10" r="3" /><path d="M4 10a6 6 0 0 1 6-6M16 10a6 6 0 0 1-6 6" /></>,
+  'single-fader': <><rect x="8" y="3.500" width="4" height="13" rx="2" /><rect x="6" y="11" width="8" height="2.500" rx="0.750" {...filled} /></>,
+  'single-switch': <><rect x="3.500" y="6.500" width="13" height="7" rx="3.500" /><circle cx="13" cy="10" r="2" {...filled} /></>,
+  'single-strip': <><rect x="3.500" y="8" width="13" height="4" rx="2" /><path d="M7 10h.010M10 10h.010M13 10h.010" /></>,
+  'single-screen': <><rect x="4" y="5.500" width="12" height="9" rx="1.500" /><path d="M6.500 8.500h3" /></>,
+  'single-meter': <path d="M5 16v-3M8 16v-6M11 16v-8M14 16V4" />,
+};
+const PART_CATEGORY_GLYPHS: Record<string, ReactNode> = {
+  deck: <><circle cx="10" cy="10" r="6.500" /><path d="M10 10h.010" /></>,
+  mixer: <><path d="M5.500 3.500v13M14.500 3.500v13" /><rect x="4" y="6" width="3" height="2.500" rx="0.750" {...filled} /><rect x="13" y="11" width="3" height="2.500" rx="0.750" {...filled} /></>,
+  fx: <><path d="M4 10c2-6 4-6 6 0s4 6 6 0" /></>,
+  browse: <><path d="M4 5.500h12M4 10h12M4 14.500h7" /></>,
+  display: <><rect x="3.500" y="4.500" width="13" height="9" rx="1.500" /><path d="M7.500 16.500h5" /></>,
+  single: <><rect x="3.500" y="3.500" width="13" height="13" rx="3" /><circle cx="10" cy="10" r="2.500" /></>,
+};
+
+/** The glyph of one part type, with the category as a fallback for a type added later. */
+export function PartGlyph({ type, category, size = 20 }: { type: string; category?: string; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {PART_TYPE_GLYPHS[type] ?? PART_CATEGORY_GLYPHS[category ?? 'single'] ?? PART_CATEGORY_GLYPHS.single}
+    </svg>
+  );
+}
+/** Whether a part type has a glyph of its own (used by a dev check). */
+export const hasOwnGlyph = (type: string): boolean => type in PART_TYPE_GLYPHS;

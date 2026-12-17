@@ -1,22 +1,63 @@
-import type { ResolvedBuild } from './types';
+import type { Capability, ResolvedBuild } from './types';
 
 export type BuildKind = 'controller' | 'player' | 'mixer' | 'all-in-one' | 'multi-player';
 
+export interface BuildDescription {
+  kind: BuildKind;
+  /** "All-in-one", "Controller", ... for titles */
+  label: string;
+  /** "2 decks + 4 channels", "2 decks, no mixer section" */
+  summary: string;
+  /** `${label}, ${summary}`: "All-in-one, 2 decks + 4 channels" */
+  title: string;
+  /** true when the parts have outgrown the base the build started from (a mixer or player that is now an all-in-one) */
+  changed: boolean;
+  /** one plain sentence saying why, for the Review step. Empty when nothing changed. */
+  note: string;
+}
+
+const LABEL: Record<BuildKind, string> = {
+  controller: 'Controller', player: 'Player', mixer: 'Mixer', 'all-in-one': 'All-in-one', 'multi-player': 'Multi-deck player',
+};
+
+const count = (n: number, noun: string): string => `${n} ${noun}${n === 1 ? '' : 's'}`;
+
 /**
- * What the build has actually become, whatever base it started from.
- * A mixer that carries full decks is an all-in-one; a player with a mixer section too.
- * UI uses this for titles ("ALL-IN-ONE · ...") so the name follows the parts, not the starting point.
+ * What the build has actually become, whatever base it started from. The name follows the parts:
+ *   - a mixer that carries a deck you can play (it has a play button) is an all-in-one
+ *   - a player with a mixer section (channel strips or a crossfader) is an all-in-one
+ *   - a player with two or more decks and no mixer section is a multi-deck player
+ *   - a controller that plays on its own (standalone or hybrid) with decks and a mixer section is an all-in-one
+ *   - a controller with no mixer section stays a controller, and the summary says so
+ * UI uses this for titles ("ALL-IN-ONE · 2 decks + 4 channels") so the name never contradicts the build.
  */
-export function describeBuild(r: ResolvedBuild): { kind: BuildKind; label: string; summary: string } {
+export function describeBuild(r: ResolvedBuild): BuildDescription {
+  const base = r.build.base;
   const decks = r.decks.length;
   const channels = r.channels.length;
-  const base = r.build.base;
+  const has = (deck: number, cap: Capability): boolean => r.deckCaps[deck]?.has(cap) ?? false;
+  const playable = r.decks.filter((d) => has(d, 'deck.play')).length;
+  const mixerSection = channels > 0 || r.globalCaps.has('mix.crossfader');
+  const standalone = r.build.system.mode !== 'controller';
+
   let kind: BuildKind = base;
-  if (decks > 0 && channels > 0 && base !== 'controller') kind = 'all-in-one';
+  if (base === 'mixer' && playable > 0) kind = 'all-in-one';
+  else if (base === 'player' && decks > 0 && mixerSection) kind = 'all-in-one';
   else if (base === 'player' && decks > 1) kind = 'multi-player';
-  const label = { controller: 'Controller', player: 'Player', mixer: 'Mixer', 'all-in-one': 'All-in-one', 'multi-player': 'Multi-deck player' }[kind];
+  else if (base === 'controller' && standalone && playable > 0 && mixerSection) kind = 'all-in-one';
+
   const parts: string[] = [];
-  if (decks) parts.push(`${decks} ${decks === 1 ? 'deck' : 'decks'}`);
-  if (channels) parts.push(`${channels} ${channels === 1 ? 'channel' : 'channels'}`);
-  return { kind, label, summary: parts.join(', ') };
+  if (decks) parts.push(count(decks, 'deck'));
+  if (channels) parts.push(count(channels, 'channel'));
+  let summary = parts.join(' + ');
+  if (decks > 0 && !mixerSection && (base === 'controller' || kind === 'multi-player')) summary = `${summary}, no mixer section`;
+  else if (decks > 0 && channels === 0 && mixerSection) summary = `${summary} + crossfader`;
+  if (base === 'mixer' && decks > 0 && playable === 0) summary = `${summary}, deck controls without play`;
+
+  const changed = kind !== base;
+  const label = LABEL[kind];
+  const note = !changed ? ''
+    : kind === 'multi-player' ? `This started as a player and now has ${count(decks, 'deck')}, so it is a multi-deck player.`
+      : `This started as a ${base} and now has ${[decks ? count(decks, 'deck') : '', mixerSection ? 'a mixer section' : ''].filter(Boolean).join(' and ')}, so it is an all-in-one.`;
+  return { kind, label, summary, title: summary ? `${label}, ${summary}` : label, changed, note };
 }

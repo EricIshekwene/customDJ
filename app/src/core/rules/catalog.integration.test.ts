@@ -102,3 +102,68 @@ describe('real catalog', () => {
     expect(validate(fixed).issues.filter((i) => i.ruleId === 'ergo.small-motor-platter')).toEqual([]);
   });
 });
+
+describe('real catalog: user testing round 1', () => {
+  const template = (id: string) => {
+    const info = TEMPLATES.find((t) => t.id === id)!;
+    return buildFromTemplate(info.base, id);
+  };
+
+  it('A3: the pocket controller has ONE note about its short tempo faders, with the decks named and a fix', () => {
+    const v = validate(resolveBuild(template('ctl-pocket')));
+    const notes = v.issues.filter((i) => i.ruleId === 'ergo.short-tempo');
+    expect(notes).toHaveLength(1);
+    expect(notes[0].title).toBe('Decks 1 and 2 have a 45 mm tempo fader');
+    expect(notes[0].moduleIds).toHaveLength(2);
+    expect(notes[0].fix).toMatchObject({ kind: 'setParam', key: 'travel', value: 'long', label: 'Use a 100 mm fader on deck 1' });
+    expect(v.issueCount).toBe(0);
+    expect(v.status).toMatch(/^Complete, \d+ suggestions?$/);
+  });
+
+  it('A3, A4, A9: no template shows a headline twice or uses words the app does not have', () => {
+    for (const t of TEMPLATES) {
+      const v = validate(resolveBuild(buildFromTemplate(t.base, t.id)));
+      const titles = v.issues.map((i) => i.title);
+      expect(new Set(titles).size, `${t.id}: ${titles.join(' | ')}`).toBe(titles.length);
+      const words = [...v.issues.flatMap((i) => [i.title, i.detail, i.fix?.label ?? '']), ...v.checklist.flatMap((c) => [c.label, c.hint])].join(' | ');
+      expect(words, t.id).not.toMatch(/system settings|transport section|a transport|\u2014/i);
+      expect(v.score).toBe(Math.round((v.done / v.total) * 100));
+    }
+  });
+
+  it('B9: real deck screens are not touch by default, and the rule says so and offers to switch one', () => {
+    const b = template('mix-club');
+    b.system = { ...b.system, mode: 'standalone', mediaSlots: 1 };
+    b.modules = [...b.modules.filter((x) => x.type !== 'browse' && x.type !== 'main-display'), ...[1, 2].flatMap((deck) => [m('transport', { deck }), m('jog', { deck }), m('tempo', { deck }), m('deck-display', { deck })])];
+    const r = resolveBuild(autoArrange(b));
+    const v = validate(r);
+    const browse = v.issues.filter((i) => i.ruleId === 'standalone.browse');
+    expect(r.globalCaps.has('browse.encoder')).toBe(false);
+    expect(browse).toHaveLength(1);
+    expect(browse[0].title).toBe('No way to choose a track: the screens are not touch');
+    expect(browse[0].fixes?.map((f) => f.label)).toEqual(['Add a browse knob', 'Make the screen a touch screen']);
+    const touch = browse[0].fixes![1];
+    if (touch.kind !== 'setParam') throw new Error('expected a setParam fix');
+    const fixed = { ...autoArrange(b) };
+    fixed.modules = fixed.modules.map((x) => (x.id === touch.moduleId ? { ...x, params: { ...x.params, [touch.key]: touch.value } } : x));
+    expect(validate(resolveBuild(fixed)).issues.filter((i) => i.ruleId === 'standalone.browse')).toHaveLength(0);
+  });
+
+  it('D2: the tester\'s engraving (40 characters at 30 mm) is caught on a real template and the fixes clear it', () => {
+    let b = template('ctl-essentials');
+    b = { ...b, engravings: [{ id: 'e1', text: 'DJ LOVD THE NIGHT SHIFT CREW FROM BERLIN', x: b.chassis.width / 2, y: 14, size: 30, rot: 0, font: 'sans', style: 'inlay', color: '#e9e9ee', letterSpacing: 0.12 }] };
+    expect([...b.engravings[0].text]).toHaveLength(40);
+    const before = validate(resolveBuild(b));
+    expect(before.issues.filter((i) => i.ruleId === 'fit.engraving-off-plate')).toHaveLength(1);
+    // press the first engraving fix until none is left (never more than a few taps)
+    for (let n = 0; n < 4; n++) {
+      const next = validate(resolveBuild(b)).issues.find((i) => i.ruleId.includes('engraving') && i.severity !== 'info' && i.fix?.kind === 'updateEngraving');
+      if (!next || next.fix?.kind !== 'updateEngraving') break;
+      const { engravingId, patch } = next.fix;
+      b = { ...b, engravings: b.engravings.map((e) => (e.id === engravingId ? { ...e, ...patch } : e)) };
+    }
+    const left = validate(resolveBuild(b)).issues.filter((i) => i.ruleId.includes('engraving') && i.severity !== 'info');
+    console.log('D2 after fixes:', b.engravings[0], left.map((i) => `${i.id} ${i.title}`));
+    expect(left.filter((i) => i.ruleId === 'fit.engraving-off-plate')).toHaveLength(0);
+  });
+});

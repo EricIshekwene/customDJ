@@ -35,3 +35,11 @@
   font-variant-numeric: tabular-nums; field-sizing: content; max-width: 9ch;
 }
 .numfield-unit { font-size: 12px; color: var(--text-2); }
+
+/* a typed value that is not a number is refused: the old value comes back and the box says why */
+.numfield { position: relative; }
+.numfield[data-rejected="true"] { box-shadow: inset 0 0 0 2px var(--error); }
+.numfield-note {
+  position: absolute; right: 0; top: calc(100% + 4px); z-index: 2; padding: 3px 8px; border-radius: 8px; white-space: nowrap;
+  background: var(--ink, #1d1d1f); color: #fff; font-size: 12px; font-weight: 500;
+}

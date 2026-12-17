@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { allModuleDefs } from '../core/registry';
+import { MAX_CHANNELS, MAX_DECKS } from '../core/defaults';
+import { partPrice } from '../core/pricing/partPrice';
+import { allModuleDefs, getModuleDef } from '../core/registry';
 import { useBuilder } from '../core/store';
-import type { Build, ModuleCategory, ModuleDef } from '../core/types';
-import type { ReactNode } from 'react';
-import { IconClose, IconFaders, IconJog, IconKnob, IconList, IconPad, IconPlus, IconScreen, IconSearch } from './icons';
+import type { Build, ModuleCategory, ModuleDef, Params } from '../core/types';
+import { IconClose, IconPlus, IconSearch, PartGlyph } from './icons';
 import { beginPartDrag } from './dragPart';
-import { useUi } from './uiState';
+import { estimateMove, plainName, showUndoToast } from './Toast';
+import { usd, useUi } from './uiState';
 
 const CATEGORIES: Array<{ id: ModuleCategory; label: string }> = [
   { id: 'deck', label: 'Deck' },
@@ -17,16 +19,93 @@ const CATEGORIES: Array<{ id: ModuleCategory; label: string }> = [
   { id: 'single', label: 'Single controls' },
 ];
 
-const CATEGORY_ICON: Record<string, ReactNode> = {
-  deck: <IconJog size={20} />,
-  mixer: <IconFaders size={20} />,
-  fx: <IconKnob size={20} />,
-  browse: <IconList size={20} />,
-  display: <IconScreen size={20} />,
-  single: <IconPad size={20} />,
-};
+const slotCount = (def: ModuleDef) => (def.scope === 'deck' ? MAX_DECKS : def.scope === 'channel' ? MAX_CHANNELS : 0);
 
-const slotCount = (def: ModuleDef) => (def.scope === 'deck' ? 4 : def.scope === 'channel' ? 6 : 0);
+/** A whole deck in one tap. Each bundle is a set of catalog parts with a few options preset. */
+interface Bundle { id: string; name: string; blurb: string; parts: Array<{ type: string; params?: Params }> }
+const BUNDLES: Bundle[] = [
+  {
+    id: 'club', name: 'Club deck', blurb: 'Full-size jog wheel, play and cue, tempo fader, hot cues, loop and a deck screen.',
+    parts: [{ type: 'jog', params: { size: 'club' } }, { type: 'transport' }, { type: 'tempo' }, { type: 'hotcues' }, { type: 'loop' }, { type: 'deck-display' }],
+  },
+  {
+    id: 'controller', name: 'Controller deck', blurb: '6 inch jog wheel, play and cue, tempo fader, performance pads and loop.',
+    parts: [{ type: 'jog' }, { type: 'transport' }, { type: 'tempo' }, { type: 'pads' }, { type: 'loop' }],
+  },
+  {
+    id: 'battle', name: 'Battle deck', blurb: '7 inch jog wheel, play and cue, performance pads and a tempo fader. Made for scratching.',
+    parts: [{ type: 'jog', params: { size: '7in' } }, { type: 'transport' }, { type: 'pads' }, { type: 'tempo' }],
+  },
+];
+const bundlePrice = (b: Bundle): number => b.parts.reduce((sum, p) => sum + partPrice(p.type, p.params), 0);
+
+/** Folds everything added since `before` into one undo step, whatever the store did with each add. */
+function collapseHistory(before: Build): void {
+  useBuilder.setState((st) => {
+    const i = st.past.lastIndexOf(before);
+    return i >= 0 && i < st.past.length - 1 ? { past: st.past.slice(0, i + 1) } : {};
+  });
+}
+
+/** Adds every part of a bundle to one deck as a single undo step. Parts that deck already has are left alone. */
+function addBundle(bundle: Bundle, deck: number): void {
+  const s = useBuilder.getState();
+  const before = s.build;
+  s.beginGesture();
+  let added = 0;
+  for (const part of bundle.parts) {
+    const def = getModuleDef(part.type);
+    if (!def) continue;
+    const has = useBuilder.getState().build.modules.some((m) => m.type === part.type && (m.deck ?? 1) === deck);
+    if (def.unique && has) continue;
+    if (useBuilder.getState().addModule(part.type, { deck, params: part.params, select: false })) added += 1;
+  }
+  useBuilder.getState().endGesture();
+  if (added === 0) {
+    useUi.getState().showToast(`Deck ${deck} already has every part of the ${bundle.name.toLowerCase()}`);
+    return;
+  }
+  collapseHistory(before);
+  s.setStep('layout');
+  s.frame();
+  showUndoToast(`Added ${bundle.name} to deck ${deck}${estimateMove(before)}`);
+}
+
+function BundleCard({ bundle }: { bundle: Bundle }) {
+  const modules = useBuilder((s) => s.build.modules);
+  const used = useMemo(() => new Set(modules.filter((m) => m.type === 'jog').map((m) => m.deck ?? 1)), [modules]);
+  const firstFree = Array.from({ length: MAX_DECKS }, (_, i) => i + 1).find((n) => !used.has(n)) ?? 1;
+  const [picked, setPicked] = useState<number | null>(null);
+  const deck = picked ?? firstFree;
+  const price = useMemo(() => bundlePrice(bundle), [bundle]);
+  return (
+    <li className="catalog-card bundle-card">
+      <span className="catalog-icon" aria-hidden="true">
+        <svg width={20} height={20} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+          <rect x="2.500" y="3.500" width="15" height="13" rx="2.500" /><circle cx="8" cy="9" r="3" /><path d="M14 6.500v7M5 14h6" />
+        </svg>
+      </span>
+      <div className="catalog-text">
+        <h4 className="catalog-name">{bundle.name}</h4>
+        <p className="catalog-blurb">{bundle.blurb}</p>
+        <p className="catalog-price num" title="Estimated price of all its parts">{bundle.parts.length} parts · +{usd(price)} est.</p>
+      </div>
+      <div className="catalog-actions">
+        <div className="slot-picker" role="group" aria-label={`Deck for ${bundle.name}`}>
+          <span className="slot-label">Deck</span>
+          {Array.from({ length: MAX_DECKS }, (_, i) => i + 1).map((n) => (
+            <button key={n} type="button" className="slot num" aria-pressed={n === deck} data-used={used.has(n)} onClick={() => setPicked(n)}>
+              {n}
+            </button>
+          ))}
+        </div>
+        <button type="button" className="btn btn-small btn-tint" aria-label={`Add ${bundle.name} to deck ${deck}`} onClick={() => { addBundle(bundle, deck); setPicked(null); }}>
+          <IconPlus size={14} />Add
+        </button>
+      </div>
+    </li>
+  );
+}
 
 function usedSlots(build: Build, def: ModuleDef): Set<number> {
   const used = new Set<number>();
@@ -47,6 +126,7 @@ function CatalogCard({ def, showOrigin, onAdd }: { def: ModuleDef; showOrigin?: 
   const slot = picked ?? firstFree;
   const taken = def.unique && (count ? used.has(slot) : build.modules.some((m) => m.type === def.type));
   const noun = def.scope === 'deck' ? 'Deck' : 'Channel';
+  const price = partPrice(def.type);
   return (
     <motion.li
       layout className="catalog-card" data-draggable={!taken}
@@ -56,11 +136,12 @@ function CatalogCard({ def, showOrigin, onAdd }: { def: ModuleDef; showOrigin?: 
         beginPartDrag(e, { kind: 'add', def, picked: count ? picked : null }, def.name);
       }}
     >
-      <span className="catalog-icon" aria-hidden="true">{CATEGORY_ICON[def.category] ?? <IconPad size={20} />}</span>
+      <span className="catalog-icon" aria-hidden="true"><PartGlyph type={def.type} category={def.category} /></span>
       <div className="catalog-text" title={`${def.blurb} From: ${def.origin}`}>
         <h4 className="catalog-name">{def.name}</h4>
         <p className="catalog-blurb">{def.blurb}</p>
         {showOrigin && <p className="catalog-origin">From: {def.origin}</p>}
+        {price > 0 && <p className="catalog-price num" title="Estimated price with its standard options">+{usd(price)} est.</p>}
       </div>
       <div className="catalog-actions">
         {count > 0 && (
@@ -115,12 +196,17 @@ export default function CatalogSheet() {
 
   const add = (def: ModuleDef, slot?: number) => {
     const s = useBuilder.getState();
+    const before = s.build;
     const id = s.addModule(def.type, def.scope === 'deck' ? { deck: slot } : def.scope === 'channel' ? { channel: slot } : {});
     if (!id) return;
     s.setStep('layout');
-    s.focusModule(id);
-    close();
+    // the sheet stays open so several parts can be added in a row; the toast says where each one went
+    const where = def.scope === 'deck' ? ` to deck ${slot}` : def.scope === 'channel' ? ` to channel ${slot}` : '';
+    showUndoToast(`Added ${plainName(def.name)}${where}${estimateMove(before)}`);
   };
+  const bundles = q
+    ? BUNDLES.filter((b) => `${b.name} ${b.blurb} full deck bundle`.toLowerCase().includes(q))
+    : category === 'deck' ? BUNDLES : [];
 
   return (
     <div className="sheet-inner" role="dialog" aria-label="Add a component">
@@ -128,7 +214,7 @@ export default function CatalogSheet() {
         <div>
           <h2 className="sheet-title">Add a component</h2>
           <p className="sheet-sub">Any section from any kind of gear fits on your build.</p>
-          <p className="sheet-sub drag-tip">Drag a part onto the model, or tap to add it.</p>
+          <p className="sheet-sub drag-tip">Drag a part onto the model, or tap Add. This list stays open so you can add several.</p>
         </div>
         <button type="button" className="icon-btn" aria-label="Close catalog" onClick={close}><IconClose size={18} /></button>
       </header>
@@ -153,7 +239,15 @@ export default function CatalogSheet() {
         </div>
       </div>
       <div className="sheet-body">
-        {shown.length === 0 ? (
+        {bundles.length > 0 && (
+          <section className="catalog-group" aria-label="Add a full deck">
+            <h3 className="group-title">Add a full deck<span className="count">Every part at once</span></h3>
+            <ul className="catalog-list">
+              {bundles.map((b) => <BundleCard key={b.id} bundle={b} />)}
+            </ul>
+          </section>
+        )}
+        {shown.length === 0 && bundles.length > 0 ? null : shown.length === 0 ? (
           <div className="catalog-empty">
             <span className="catalog-empty-icon" aria-hidden="true"><IconSearch size={22} /></span>
             <p className="catalog-empty-title">{q ? `Nothing matches “${query.trim()}”.` : 'Nothing in this category yet.'}</p>

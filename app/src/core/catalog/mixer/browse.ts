@@ -1,4 +1,5 @@
 import type { Capability, ModuleDef, ScreenPrim } from '../../types';
+import { MAX_DECKS } from '../../defaults';
 import { bool, num, opt, r05, range, select, toggle } from '../helpers';
 import { clamp, finish, hgroup, item, pick, presetOr, vgroup } from './kit';
 import type { Item } from './kit';
@@ -25,6 +26,7 @@ export const browse: ModuleDef = {
       opt('0', 'None', 'Push the knob to load instead'),
       opt('2', '2 decks'),
       opt('4', '4 decks'),
+      opt('6', '6 decks'),
     ], { help: 'One button per deck that drops the highlighted track onto it.' }),
     toggle('back', 'Back button', 'Layout', true, { help: 'Steps back out of a folder or playlist.' }),
     toggle('view', 'View button', 'Layout', true, { help: 'Switches the screen between the library and the decks.' }),
@@ -35,7 +37,7 @@ export const browse: ModuleDef = {
   ],
   layout(p, ctx) {
     const dia = presetOr(p, 'size', 'sizeMm', 24, 16, 36);
-    const loads = clamp(Math.round(num(p, 'loads', 2)), 0, 4);
+    const loads = clamp(Math.round(num(p, 'loads', 2)), 0, MAX_DECKS);
     const provides: Capability[] = ['browse.encoder'];
     const load = (deck: number): Item => item({
       id: `load-${deck}`, kind: 'button', w: 20, h: 12, shape: 'rect', style: 'rubber', led: 'single', icon: 'load',
@@ -45,8 +47,8 @@ export const browse: ModuleDef = {
       id: 'browse', kind: 'encoder', diameter: dia, height: 18, push: true, stepped: true, ledRing: bool(p, 'ledRing'),
       cap: pick(p, 'cap', ['knurled', 'aluminum', 'soft-touch'] as const, 'knurled'), role: 'browse', legend: 'BROWSE',
     });
-    // decks sit where the DJ expects them: 3 1 [knob] 2 4
-    const order = loads >= 4 ? [3, 1, 0, 2, 4] : loads >= 2 ? [1, 0, 2] : loads === 1 ? [1, 0] : [0];
+    // decks sit where the DJ expects them: 5 3 1 [knob] 2 4 6
+    const order = loads >= 6 ? [5, 3, 1, 0, 2, 4, 6] : loads >= 4 ? [3, 1, 0, 2, 4] : loads >= 2 ? [1, 0, 2] : loads === 1 ? [1, 0] : [0];
     if (loads > 0) provides.push('browse.load');
     const top = hgroup(order.map((d) => (d === 0 ? encoder : load(d))), 5);
     const nav: Item[] = [];
