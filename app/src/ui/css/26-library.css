@@ -115,3 +115,23 @@
   .gear-meta-full { display: none; }
   .gear-meta-short { display: inline; }
 }
+
+/* ---------- round 6: quick picks and the hand-laid badge ---------- */
+/* "Popular": one small label and eight grey pills above the search. Wraps on a desktop; on a phone it is one row
+   that scrolls sideways edge to edge, like the kind-of-gear chips. */
+.gear-popular { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.gear-popular-label { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--text-2); }
+.gear-popular-row { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.chip.gear-pop { flex: none; height: 32px; min-height: 0; padding: 0 13px; font-size: 13px; white-space: nowrap; }
+.gear-pop[data-busy] { cursor: progress; opacity: 0.6; }
+.gear-pop:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gear-badge-hand { background: var(--ink); color: #fff; }
+@media (max-width: 719.98px) {
+  .gear-popular-row {
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    margin: -5px calc(-1 * var(--gear-bleed, 16px)); padding: 5px var(--gear-bleed, 16px); scroll-padding-inline: var(--gear-bleed, 16px);
+  }
+  .gear-popular-row::-webkit-scrollbar { display: none; }
+  .chip.gear-pop { position: relative; height: 34px; }
+  .chip.gear-pop::after { content: ""; position: absolute; inset: -5px 0; }
+}

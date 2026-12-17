@@ -7,19 +7,24 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'rea
 import * as THREE from 'three';
 import { ENGRAVING_MARGIN } from '../core/arrange';
 import { rectsOverlap } from '../core/resolve';
+import { bodyShape } from '../core/defaults';
 import { useBuilder, useResolved } from '../core/store';
 import { deriveConnectors } from '../core/system';
 import { litOverride, usePlay } from '../play/store';
 import type { Chassis, Engraving, Look, ResolvedBuild, ResolvedModule } from '../core/types';
 import { useEngraveFocus } from '../ui/engraveFocus';
 import { clientToPlate } from './drop';
+import { riseOf, shellDims, shellGeo, socketGeos, trayGeo } from './Body';
+import type { ShellDims } from './Body';
 import { PrimView } from './Prims';
 import {
-  D2R, FLAT, SANS, basic, cachedBig, colorFar, demand, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows, wake,
+  BOX as BOXGEO, D2R, FLAT, SANS, basic, cachedBig, colorFar, demand, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, mix, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows, wake,
 } from './shared';
 import { createFaceTextures, drawModulePrint, floorGlowTex, grainTex, groundShadowTex, skinBase, socketsNaturalWidth, socketsTex, woodTex } from './textures';
 
 const FEET = 3;
+/** meshes added in round 6 (dev stats count them to compare with the earlier body) */
+const R6 = { r6: 1 };
 export { stageHandles };
 if (import.meta.env.DEV) (window as unknown as { __stage: typeof stageHandles }).__stage = stageHandles;
 
@@ -168,31 +173,46 @@ function useSizeEase(ref: React.RefObject<THREE.Group | null>, w: number, h: num
   });
 }
 
-function Sockets({ r, light }: { r: ResolvedBuild; light: boolean }) {
+function Sockets({ r, light, dims }: { r: ResolvedBuild; light: boolean; dims: ShellDims }) {
   const ch = r.build.chassis;
   const all = useMemo(() => deriveConnectors(r.build.system, r.build.base), [r.build.system, r.build.base]);
-  const H = ch.height - 1.2;
+  const metal = std('sock:metal2', { vertexColors: true, metalness: 1, roughness: 0.2 });
+  const plastic = std('sock:plastic', { vertexColors: true, roughness: 0.42 });
   return (
     <>
       {(['rear', 'front'] as const).map((face) => {
         const list = all.filter((c) => c.face === face);
         if (!list.length) return null;
-        const h = Math.max(10, H - 5);
-        const w = socketsNaturalWidth(list, Math.max(60, ch.width - ch.corner * 2 - 10));
-        const tex = socketsTex(list, Math.round(w), Math.round(h), light);
+        // the flat band of the wall the sockets sit on: the recessed channel at the back, the upright part above the taper at the front
+        const lo = face === 'rear' ? (dims.recess ? dims.yA + 1.4 : dims.y0 + 1.2) : Math.max(dims.taper ? dims.yT : 0, dims.y0 + 1.2);
+        const hi = (face === 'rear' && dims.recess ? dims.yB - 1.4 : ch.height - 2.6) + (face === 'rear' ? bodyShape(ch).rearRise * (bodyShape(ch).raised ? 1 : 0) : 0);
+        const h = Math.max(8, hi - lo);
+        const maxW = Math.max(60, ch.width - ch.corner * 2 - 10);
+        const w = Math.round(socketsNaturalWidth(list, face === 'rear' && maxW > 260 ? maxW - 40 : maxW));
+        const lock = face === 'rear' && maxW - w >= 40 && h >= 14;
+        const tex = socketsTex(list, w, Math.round(h), light, true);
+        const geos = cachedBig(`sockgeo:${JSON.stringify(list)}:${w}:${Math.round(h)}:${lock}`, () => {
+          const g = socketGeos(list, w, Math.round(h), lock);
+          return { ...g, geometry: g.metal ?? g.plastic, dispose: () => { g.metal?.dispose(); g.plastic?.dispose(); } };
+        });
         const x = face === 'front' ? ch.width / 2 - ch.corner - 14 - w / 2 : 0;
+        const z = face === 'rear' ? -(ch.depth / 2 - dims.recess) : ch.depth / 2;
         return (
-          <mesh key={face} position={[face === 'rear' ? x : x, H / 2, (face === 'rear' ? -1 : 1) * (ch.depth / 2 + 0.12)]} rotation-y={face === 'rear' ? Math.PI : 0} scale={[w, h, 1]}
-            material={basicLit(tex)}>
-            <planeGeometry args={[1, 1]} />
-          </mesh>
+          <group key={face} position={[x, (lo + hi) / 2, z]} rotation-y={face === 'rear' ? Math.PI : 0}>
+            <mesh position-z={0.07} scale={[w, Math.round(h), 1]} material={basicLit(tex)} userData={{ ns: 1 }}>
+              <planeGeometry args={[1, 1]} />
+            </mesh>
+            {geos.metal && <mesh geometry={geos.metal} material={metal} receiveShadow userData={R6} />}
+            {geos.plastic && <mesh geometry={geos.plastic} material={plastic} receiveShadow userData={R6} />}
+          </group>
         );
       })}
     </>
   );
 }
+const lightBodyish = (hex: string): boolean => luminance(hex) > 0.45;
 function basicLit(tex: THREE.Texture): THREE.Material {
-  return cachedBig(`sock:${tex.uuid}`, () => new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.45, metalness: 0.2, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false }));
+  return cachedBig(`sock:${tex.uuid}`, () => new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.6, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false }));
 }
 
 function ChassisBody({ r }: { r: ResolvedBuild }) {
@@ -200,15 +220,45 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
   const group = useRef<THREE.Group>(null!);
   useSizeEase(group, ch.width, ch.height, ch.depth);
   const bodyH = ch.height - 1.2;
-  const bodyGeo = useMemo(() => rrBox(ch.width, ch.depth, bodyH, ch.corner, 1.6, 3, 12), [ch.width, ch.depth, bodyH, ch.corner]);
+  const hasRear = useMemo(() => deriveConnectors(r.build.system, r.build.base).some((c) => c.face === 'rear'), [r.build.system, r.build.base]);
+  // shell: a side profile swept around the outline (underside lip, tapered lower sides, rear socket channel, chamfer, lip around the faceplate)
+  const shape = bodyShape(ch);
+  const dims = useMemo(() => shellDims(ch.height, ch.corner, hasRear, shape), [ch.height, ch.corner, hasRear, shape.twoTone, shape.trayInset, shape.trayHeight]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rise = useMemo(() => riseOf(ch.depth, shape.rearRise, shape.rearRiseDepth, shape.rearRiseShape), [ch.depth, shape.rearRise, shape.rearRiseDepth, shape.rearRiseShape]);
+  const bodyGeo = useMemo(() => shellGeo(ch.width, ch.depth, ch.corner, dims, rise), [ch.width, ch.depth, ch.corner, dims, rise]);
+  const trayGeom = useMemo(() => trayGeo(ch.width, ch.depth, ch.corner, dims), [ch.width, ch.depth, ch.corner, dims]);
+  useEffect(() => () => bodyGeo.dispose(), [bodyGeo]);
+  useEffect(() => () => trayGeom.dispose(), [trayGeom]);
   const faceGeo = useMemo(() => {
-    const w = ch.width - 3, d = ch.depth - 3;
-    const g = new THREE.ExtrudeGeometry(rrShape(w, d, Math.max(1, ch.corner - 1.5)), { depth: 0.3, bevelEnabled: true, bevelSize: 0.45, bevelThickness: 0.45, bevelOffset: -0.45, bevelSegments: 3, curveSegments: 12 });
-    g.rotateX(-Math.PI / 2); g.translate(0, 0.45, 0);
-    const pos = g.attributes.position, uv = g.attributes.uv as THREE.BufferAttribute;
-    for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + ch.width / 2) / ch.width, 1 - (pos.getZ(i) + ch.depth / 2) / ch.depth);
-    return g;
-  }, [ch.width, ch.depth, ch.corner]);
+    const w = ch.width - dims.lip * 2 - 0.1, d = ch.depth - dims.lip * 2 - 0.1, cr = Math.max(1, ch.corner - dims.lip);
+    const opts = { depth: 0.3, bevelEnabled: true, bevelSize: 0.45, bevelThickness: 0.45, bevelOffset: -0.45, bevelSegments: 3, curveSegments: 12 };
+    const finish = (g: THREE.BufferGeometry): THREE.BufferGeometry => {
+      g.rotateX(-Math.PI / 2); g.translate(0, 0.45, 0);
+      const pos = g.attributes.position, uv = g.attributes.uv as THREE.BufferAttribute;
+      for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + ch.width / 2) / ch.width, 1 - (pos.getZ(i) + ch.depth / 2) / ch.depth);
+      return g;
+    };
+    if (!rise) return finish(new THREE.ExtrudeGeometry(rrShape(w, d, cr), opts));
+    // raised rear section: the plate is cut along the hinge line; the back piece is lifted (step) or tipped up (wedge)
+    const zh = rise.breaks[0], x = w / 2, zf = d / 2, zb = -d / 2;
+    const front = new THREE.Shape(), back = new THREE.Shape();
+    // shape space is (x, -z): y up = towards the back
+    front.moveTo(-x, -zh); front.lineTo(-x, -zf + cr); front.absarc(-x + cr, -zf + cr, cr, Math.PI, Math.PI * 1.5, false); front.lineTo(x - cr, -zf); front.absarc(x - cr, -zf + cr, cr, -Math.PI / 2, 0, false); front.lineTo(x, -zh); front.closePath();
+    back.moveTo(x, -zh); back.lineTo(x, -zb - cr); back.absarc(x - cr, -zb - cr, cr, 0, Math.PI / 2, false); back.lineTo(-x + cr, -zb); back.absarc(-x + cr, -zb - cr, cr, Math.PI / 2, Math.PI, false); back.lineTo(-x, -zh); back.closePath();
+    const gf = finish(new THREE.ExtrudeGeometry(front, opts)), gb = finish(new THREE.ExtrudeGeometry(back, opts));
+    const pos = gb.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) pos.setY(i, pos.getY(i) + rise.at(Math.min(pos.getZ(i), zh)));
+    gb.computeVertexNormals();
+    const n = gf.attributes.position.count, m = pos.count;
+    const out = new THREE.BufferGeometry();
+    for (const [name, size] of [['position', 3], ['normal', 3], ['uv', 2]] as const) {
+      const a = new Float32Array((n + m) * size);
+      a.set(gf.attributes[name].array as Float32Array, 0); a.set(gb.attributes[name].array as Float32Array, n * size);
+      out.setAttribute(name, new THREE.BufferAttribute(a, size));
+    }
+    gf.dispose(); gb.dispose();
+    return out;
+  }, [ch.width, ch.depth, ch.corner, dims.lip, rise]);
   useEffect(() => () => faceGeo.dispose(), [faceGeo]);
 
   const bodyMat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: ch.color }), []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -259,13 +309,20 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
     return g;
   }, [ch.depth, cheekH]);
   useEffect(() => () => cheekGeo.dispose(), [cheekGeo]);
+  // base pan colour: its own colour when the build names one, otherwise a darker shade of the body
+  const trayColor = shape.trayColor || mix(ch.color, '#050506', lightBodyish(ch.color) ? 0.6 : 0.42);
+  const trayMat = std(`tray:${trayColor}`, { color: trayColor, roughness: 0.82, bumpMap: grainTex(0.14), bumpScale: 0.2 });
   const fx = ch.width / 2 - Math.max(22, ch.corner + 12), fz = ch.depth / 2 - Math.max(22, ch.corner + 12);
   const lightBody = luminance(ch.color) > 0.45;
   const lightFace = luminance(skinBase(ch)) > 0.45;
   const scr = Math.max(6.2, ch.corner * 0.62);
   return (
     <group ref={group}>
-      <mesh geometry={bodyGeo} material={bodyMat} castShadow receiveShadow />
+      <mesh geometry={bodyGeo} material={bodyMat} castShadow receiveShadow userData={R6} />
+      {/* base pan: a darker tray set in under the shell */}
+      <mesh geometry={trayGeom} material={trayMat} castShadow receiveShadow userData={R6} />
+      {/* step riser: the upright wall between the main plate and a raised rear shelf */}
+      {rise && shape.rearRiseShape === 'step' && <mesh geometry={BOXGEO} material={bodyMat} position={[0, ch.height + shape.rearRise / 2 - 0.2, rise.breaks[0] - 0.4]} scale={[ch.width - dims.lip * 2, shape.rearRise, 0.8]} castShadow receiveShadow />}
       <mesh geometry={faceGeo} material={faceMat} position-y={bodyH} receiveShadow
         onClick={(e) => { if (e.delta < 4) { e.stopPropagation(); if (!usePlay.getState().enabled) useBuilder.getState().select(null); } }}
         onPointerOver={() => useBuilder.getState().hover(null)} />
@@ -273,10 +330,8 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
         <mesh key={s} geometry={cheekGeo} material={cheekMat} position={[s * (ch.width / 2 + 4), -1, 0]} castShadow receiveShadow />
       ))}
       {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => (
-        <mesh key={`${sx}${sz}`} geometry={lathe('foot', [[0, 0], [7.6, 0], [9, 1], [9.4, FEET], [0, FEET]], 28)} material={std('foot', { color: '#0a0a0b', roughness: 0.92 })} position={[sx * fx, -FEET, sz * fz]} />
+        <mesh key={`${sx}${sz}`} geometry={lathe('foot', [[0, 0], [7.6, 0], [9, 1], [9.4, FEET], [0, FEET]], 28)} material={std('foot2', { color: '#121214', roughness: 0.88 })} position={[sx * fx, -FEET, sz * fz]} />
       ))}
-      {/* base-plate seam: a hairline shadow gap around the shell */}
-      {bodyH > 16 && <mesh geometry={rrBox(ch.width + 0.1, ch.depth + 0.1, 0.55, ch.corner, 0, 1, 12)} material={std('seam', { color: '#030304', roughness: 0.9 })} position-y={4.2} />}
       {/* faceplate fixing screws (hex socket heads) */}
       {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => (
         <group key={`s${sx}${sz}`} position={[sx * (ch.width / 2 - scr), bodyH + 1.2, sz * (ch.depth / 2 - scr)]}>
@@ -285,17 +340,17 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
         </group>
       ))}
       {/* seam: a hairline shadow gap between the faceplate and the shell */}
-      <mesh geometry={rrBand(ch.width - 1.9, ch.depth - 1.9, Math.max(1, ch.corner - 0.9), 1.1)} material={basic('faceseam', { color: '#020203', transparent: true, opacity: 0.78, depthWrite: false })} position-y={bodyH + 0.03} renderOrder={1} />
+      <mesh geometry={rrBand(ch.width - dims.lip * 2 + 1, ch.depth - dims.lip * 2 + 1, Math.max(1, ch.corner - dims.lip + 0.5), 1.5)} material={std('faceseam2', { color: '#020203', roughness: 0.9 })} position-y={ch.height - 0.85} />
       {/* maker's badge: a small brushed plate let into the front edge */}
       {bodyH > 16 && ch.width > 220 && (
-        <group position={[-(ch.width / 2 - Math.max(ch.corner, 10) - 30), Math.min(bodyH - 7, bodyH * 0.56), ch.depth / 2]}>
+        <group position={[-(ch.width / 2 - Math.max(ch.corner, 10) - 30), Math.min(bodyH - 6, Math.max(bodyH * 0.56, dims.taper ? dims.yT + 5.2 : 0)), ch.depth / 2]}>
           <mesh geometry={rrBox(31, 8.6, 0.5, 1.6, 0.1, 1)} material={std('badge:bed', { color: '#050506', roughness: 0.85 })} rotation-x={Math.PI / 2} position={[0, 0, 0.42]} />
           <mesh geometry={rrBox(29.6, 7.2, 0.7, 1.2, 0.22, 2)} material={std('badge:plate', { color: lightBody ? '#8f939b' : '#c5c8cf', metalness: 1, roughness: 0.3, bumpMap: grainTex(0.14), bumpScale: 0.08 })} rotation-x={Math.PI / 2} position={[0, 0, 0.86]} />
         </group>
       )}
       {/* under-body darkness: the gap the feet leave above the table */}
       <mesh geometry={rrFlat(Math.max(10, ch.width - 8), Math.max(10, ch.depth - 8), ch.corner)} material={basic('underbody', { color: '#000000', transparent: true, opacity: 0.62, depthWrite: false, toneMapped: false })} position-y={-FEET + 0.08} />
-      <Sockets r={r} light={lightBody} />
+      <Sockets r={r} light={lightBody} dims={dims} />
     </group>
   );
 }
@@ -405,7 +460,7 @@ function SnapGuides({ W, D, accent }: { W: number; D: number; accent: string }) 
   );
 }
 
-function ModuleGroup({ rm, look, W, D, face }: { rm: ResolvedModule; look: Look; W: number; D: number; face: string }) {
+function ModuleGroup({ rm, look, W, D, face, lift, pitch }: { rm: ResolvedModule; look: Look; W: number; D: number; face: string; lift: number; pitch: number }) {
   const id = rm.placed.id;
   const selected = useBuilder((s) => s.selectedModuleId === id);
   const hovered = useBuilder((s) => s.hoveredModuleId === id);
@@ -421,7 +476,8 @@ function ModuleGroup({ rm, look, W, D, face }: { rm: ResolvedModule; look: Look;
   const fillRef = useRef<THREE.Mesh>(null!);
   const b = rm.bounds;
   const st = useRef({ pos: new THREE.Vector3(), init: false, bad: false, accent: new THREE.Color() }).current;
-  st.pos.set(b.x - W / 2, dragging ? 2 : 0, b.y - D / 2);
+  // a part on the raised rear section sits on that surface: lifted (step) or lifted and tipped along the ramp (wedge)
+  st.pos.set(b.x - W / 2, (dragging ? 2 : 0) + lift, b.y - D / 2);
   st.accent.set(look.accent);
   const lineMat = useMemo(() => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false }), []);
   const fillMat = useMemo(() => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false }), []);
@@ -432,6 +488,7 @@ function ModuleGroup({ rm, look, W, D, face }: { rm: ResolvedModule; look: Look;
     const dt = Math.min(d, 0.05), g = group.current;
     if (!st.init) { g.position.copy(st.pos); st.init = true; }
     let moving = easing.damp3(g.position, st.pos, dragging ? 0.05 : 0.16, dt);
+    if (easing.damp(g.rotation, 'x', pitch, 0.16, dt)) moving = true;
     if (dragging) touchShadows(0.5);
     let op = 0, fillOp = 0, col = COL.hover, grow = 1;
     if (dragging) { col = st.bad ? COL.bad : COL.ok; op = 1; fillOp = 0.16; }
@@ -693,6 +750,8 @@ function Modules({ r }: { r: ResolvedBuild }) {
   useEffect(() => { wake(3); });
   stageHandles.plate.set(THREE.Object3D.DEFAULT_UP, -ch.height);
   snapCtx.r = r;
+  const shape = bodyShape(ch);
+  const rise = riseOf(ch.depth, shape.rearRise, shape.rearRiseDepth, shape.rearRiseShape);
   const hover = useBuilder((s) => s.hoveredModuleId);
   const gl = useThree((s) => s.gl);
   const play = usePlay((s) => s.enabled);
@@ -702,7 +761,10 @@ function Modules({ r }: { r: ResolvedBuild }) {
     <group ref={deck}>
       {r.modules.map((rm) => {
         (rm as ResolvedModule & { __bad?: boolean }).__bad = dragging && sel === rm.placed.id && r.modules.some((o) => o !== rm && rectsOverlap(rm.bounds, o.bounds));
-        return <ModuleGroup key={rm.placed.id} rm={rm} look={r.build.look} W={ch.width} D={ch.depth} face={skinBase(ch)} />;
+        const raised = rise && rm.bounds.y + rm.bounds.h / 2 < ch.depth * shape.rearRiseDepth;
+        const wedge = raised && shape.rearRiseShape === 'wedge';
+        return <ModuleGroup key={rm.placed.id} rm={rm} look={r.build.look} W={ch.width} D={ch.depth} face={skinBase(ch)}
+          lift={raised ? rise.at(rm.bounds.y - ch.depth / 2) : 0} pitch={wedge ? Math.atan2(shape.rearRise, ch.depth * shape.rearRiseDepth) : 0} />;
       })}
       <Engravings r={r} />
       <SnapGuides W={ch.width} D={ch.depth} accent="#ff2d95" />

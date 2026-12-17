@@ -1,0 +1,226 @@
+<!doctype html><html><head><meta charset="utf-8"><title>refs3d</title>
+<style>html,body{margin:0;background:#d9dadd}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const BG = 0xd9dadd;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(1400, 1000);
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(BG);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.85;
+const hemi = new THREE.HemisphereLight(0xffffff, 0x9a9aa0, 0.35); scene.add(hemi);
+const key = new THREE.DirectionalLight(0xffffff, 1.6); scene.add(key); scene.add(key.target);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02;
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.28 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+let wrap = null, box = null, size = null, meshes = [];
+const S = 100; // normalise every model so its largest top-view side is 100 units
+
+window.loadModel = async (url, opts = {}) => {
+  const gltf = await new GLTFLoader().loadAsync(url);
+  if (wrap) scene.remove(wrap);
+  wrap = new THREE.Group();
+  const inner = new THREE.Group();
+  inner.add(gltf.scene);
+  for (const nm of (opts.resetNodes || [])) { const n = gltf.scene.getObjectByName(nm); if (n) { n.quaternion.identity(); n.updateMatrix(); } }
+  // bring the model's up axis to +Y
+  if (opts.up === 'z') inner.rotation.x = -Math.PI / 2;
+  else if (opts.up === '-z') inner.rotation.x = Math.PI / 2;
+  else if (opts.up === 'x') inner.rotation.z = Math.PI / 2;
+  else if (opts.up === '-x') inner.rotation.z = -Math.PI / 2;
+  else if (opts.up === '-y') inner.rotation.x = Math.PI;
+  const yawG = new THREE.Group(); yawG.add(inner);
+  yawG.rotation.y = THREE.MathUtils.degToRad(opts.yaw || 0);
+  if (opts.tilt) yawG.rotation.x = THREE.MathUtils.degToRad(opts.tilt); // undo a sloped stand
+  wrap.add(yawG);
+  scene.add(wrap);
+  if (opts.autoYaw) {
+    // find the yaw that minimises the top-view bounding rectangle (squares up a model saved at an angle)
+    wrap.updateMatrixWorld(true);
+    const pts = []; const v = new THREE.Vector3();
+    const skip = (opts.hide || []).map((x) => new RegExp(x, 'i'));
+    gltf.scene.traverse((o) => { if (!o.isMesh) return; if (skip.some((r) => r.test(o.name))) return; const p = o.geometry.attributes.position; const st = Math.max(1, Math.floor(p.count / 3000));
+      for (let i = 0; i < p.count; i += st) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); pts.push(v.x, v.z); } });
+    let best = 0, bestA = Infinity;
+    for (let a = -45; a < 45; a += 0.1) { const c = Math.cos(a * Math.PI / 180), sn = Math.sin(a * Math.PI / 180); let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+      for (let i = 0; i < pts.length; i += 2) { const x = pts[i] * c + pts[i + 1] * sn, z = -pts[i] * sn + pts[i + 1] * c; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; }
+      const A = (x1 - x0) * (z1 - z0); if (A < bestA) { bestA = A; best = a; } }
+    yawG.rotation.y += THREE.MathUtils.degToRad(best); window.__autoYaw = best;
+  }
+  const hide = (opts.hide || []).map((s) => new RegExp(s, 'i'));
+  const only = (opts.only || []).map((s) => new RegExp(s, 'i'));
+  const names = []; let tris = 0; meshes = [];
+  wrap.updateMatrixWorld(true);
+  gltf.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    let chain = []; for (let p = o; p && p !== gltf.scene; p = p.parent) chain.push(p.name || '');
+    const full = chain.reverse().join('/');
+    let vis = true;
+    if (hide.some((r) => r.test(full))) vis = false;
+    if (only.length && !only.some((r) => r.test(full))) vis = false;
+    o.visible = vis;
+    const b = new THREE.Box3().setFromObject(o);
+    const g = o.geometry; const t = (g.index ? g.index.count : g.attributes.position.count) / 3;
+    const m = Array.isArray(o.material) ? o.material[0] : o.material;
+    names.push({ name: full, vis, t: Math.round(t), min: b.min.toArray().map((v) => +v.toFixed(4)), max: b.max.toArray().map((v) => +v.toFixed(4)),
+      mat: m ? { n: m.name, c: m.color ? '#' + m.color.getHexString(THREE.SRGBColorSpace) : null, r: m.roughness, mt: m.metalness, map: !!m.map, rm: !!m.roughnessMap, nm: !!m.normalMap, tr: m.transmission || 0, op: m.opacity, em: m.emissive ? '#' + m.emissive.getHexString(THREE.SRGBColorSpace) : null, ei: m.emissiveIntensity, cc: m.clearcoat || 0 } : null });
+    if (!vis) return;
+    tris += t; o.castShadow = true; o.receiveShadow = true; meshes.push(o);
+    for (const mm of (Array.isArray(o.material) ? o.material : [o.material])) { if (mm && mm.userData.r0 === undefined) { mm.userData.r0 = mm.roughness ?? 1; mm.userData.m0 = mm.metalness ?? 0; mm.userData.e0 = mm.emissiveIntensity ?? 1; } }
+    if (opts.opaque) { for (const mm of (Array.isArray(o.material) ? o.material : [o.material])) { mm.transparent = false; mm.opacity = 1; mm.transmission = 0; mm.depthWrite = true; } }
+  });
+  // bbox of visible meshes only
+  let b0 = new THREE.Box3();
+  for (const o of meshes) b0.expandByObject(o);
+  if (opts.clip) { // clip box in raw wrapped units [minx,miny,minz,maxx,maxy,maxz]: drop meshes whose centre is outside
+    const cb = new THREE.Box3(new THREE.Vector3(...opts.clip.slice(0, 3)), new THREE.Vector3(...opts.clip.slice(3)));
+    b0 = new THREE.Box3(); const keep = [];
+    for (const o of meshes) { const b = new THREE.Box3().setFromObject(o); const c = b.getCenter(new THREE.Vector3()); if (cb.containsPoint(c)) { b0.expandByObject(o); keep.push(o); } else o.visible = false; }
+    meshes = keep;
+  }
+  const s0 = b0.getSize(new THREE.Vector3()); const c0 = b0.getCenter(new THREE.Vector3());
+  const k = S / Math.max(s0.x, s0.z);
+  wrap.scale.setScalar(k);
+  wrap.position.set(-c0.x * k, -b0.min.y * k, -c0.z * k);
+  wrap.updateMatrixWorld(true);
+  box = new THREE.Box3(); for (const o of meshes) box.expandByObject(o);
+  size = box.getSize(new THREE.Vector3());
+  ground.scale.setScalar(S * 30); ground.position.y = box.min.y - 0.01;
+  window.__opts = opts;
+  return { autoYaw: window.__autoYaw || 0, rawSize: s0.toArray(), rawMin: b0.min.toArray(), rawMax: b0.max.toArray(), size: size.toArray(), tris: Math.round(tris), meshes: names };
+};
+
+function matMode(mode) {
+  const o = window.__opts || {};
+  for (const me of meshes) for (const mm of (Array.isArray(me.material) ? me.material : [me.material])) {
+    if (!mm || mm.userData.r0 === undefined) continue;
+    if (mode === 'top') { mm.roughness = Math.max(mm.userData.r0, 0.6); mm.metalness = Math.min(mm.userData.m0, 0.25); }
+    else { mm.roughness = Math.max(mm.userData.r0, o.minRough ?? 0.12); mm.metalness = mm.userData.m0; }
+    mm.emissiveIntensity = mm.userData.e0 * (o.emissive ?? 1);
+  }
+  if (mode === 'top') { scene.environmentIntensity = 0.35; hemi.intensity = 1.1; key.intensity = 1.5; }
+  else { scene.environmentIntensity = o.env ?? 0.8; hemi.intensity = 0.3; key.intensity = 1.7; }
+}
+function setLight(tx, ty, tz, span, dir) {
+  const d = new THREE.Vector3(...dir).normalize();
+  key.target.position.set(tx, ty, tz);
+  key.position.set(tx + d.x * span * 3, ty + d.y * span * 3, tz + d.z * span * 3);
+  const c = key.shadow.camera; c.left = -span; c.right = span; c.top = span; c.bottom = -span; c.near = 0.1; c.far = span * 8; c.updateProjectionMatrix();
+  key.target.updateMatrixWorld();
+}
+
+// Straight-down orthographic view. region = [x0,y0,x1,y1] normalised in the body's top-view box (y 0 = back, 1 = front).
+window.shotTop = (region = [0, 0, 1, 1], maxW = 1400, maxH = 1000) => {
+  matMode('top');
+  const x0 = box.min.x + size.x * region[0], x1 = box.min.x + size.x * region[2];
+  const z0 = box.min.z + size.z * region[1], z1 = box.min.z + size.z * region[3];
+  const w = x1 - x0, d = z1 - z0, a = w / d;
+  let pw, ph; if (a >= maxW / maxH) { pw = maxW; ph = Math.round(maxW / a); } else { ph = maxH; pw = Math.round(maxH * a); }
+  renderer.setSize(pw, ph);
+  const cam = new THREE.OrthographicCamera(-w / 2, w / 2, d / 2, -d / 2, 0.1, size.y * 4 + 400);
+  cam.position.set((x0 + x1) / 2, box.max.y + size.y + 100, (z0 + z1) / 2);
+  cam.up.set(0, 0, -1); cam.lookAt((x0 + x1) / 2, 0, (z0 + z1) / 2);
+  ground.visible = false;
+  setLight(0, 0, 0, Math.max(size.x, size.z) * 0.75, [-0.25, 1, 0.3]);
+  renderer.render(scene, cam);
+  return { w: pw, h: ph, url: renderer.domElement.toDataURL('image/png') };
+};
+
+// Shrink a rough region to the solid body: drop edge rows and columns that are mostly background (cables, plugs, sockets).
+window.tighten = async (region = [0, 0, 1, 1], thr = 0.5) => {
+  const bg = scene.background; scene.background = new THREE.Color(0xff00ff);
+  let reg = region.slice();
+  for (let pass = 0; pass < 2; pass++) {
+    const r = window.shotTop(reg, 700, 700);
+    const c = document.createElement('canvas'); c.width = r.w; c.height = r.h; const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(renderer.domElement, 0, 0); const d = g.getImageData(0, 0, r.w, r.h).data;
+    const solid = (x, y) => { const i = (y * r.w + x) * 4; return !(d[i] > 200 && d[i + 1] < 90 && d[i + 2] > 200); };
+    const rowF = (y) => { let n = 0; for (let x = 0; x < r.w; x++) if (solid(x, y)) n++; return n / r.w; };
+    const colF = (x) => { let n = 0; for (let y = 0; y < r.h; y++) if (solid(x, y)) n++; return n / r.h; };
+    let y0 = 0, y1 = r.h - 1, x0 = 0, x1 = r.w - 1;
+    while (y0 < y1 && rowF(y0) < thr) y0++; while (y1 > y0 && rowF(y1) < thr) y1--;
+    while (x0 < x1 && colF(x0) < thr) x0++; while (x1 > x0 && colF(x1) < thr) x1--;
+    const w = reg[2] - reg[0], h = reg[3] - reg[1];
+    reg = [reg[0] + w * x0 / r.w, reg[1] + h * y0 / r.h, reg[0] + w * (x1 + 1) / r.w, reg[1] + h * (y1 + 1) / r.h];
+  }
+  scene.background = bg;
+  return reg;
+};
+function surfaceY(x, z) {
+  const rc = new THREE.Raycaster(new THREE.Vector3(x, box.max.y + 10, z), new THREE.Vector3(0, -1, 0));
+  const hits = rc.intersectObjects(meshes, false);
+  return hits.length ? hits[0].point.y : box.max.y;
+}
+
+// Perspective view. o = { az, el, at:[nx,ny] | null, frac, fov, y }  (az 0 = from the front, 90 = from the right)
+window.shotPersp = (o = {}) => {
+  matMode('persp');
+  renderer.setSize(1400, 1000);
+  const fov = o.fov || 28; const cam = new THREE.PerspectiveCamera(fov, 1.4, 0.05, 5000);
+  const az = THREE.MathUtils.degToRad(o.az ?? 28), el = THREE.MathUtils.degToRad(o.el ?? 38);
+  let T, dist, span;
+  if (o.at) {
+    const x = box.min.x + size.x * o.at[0], z = box.min.z + size.z * o.at[1];
+    const y = o.y != null ? box.min.y + size.y * o.y : (o.noRay ? box.max.y : surfaceY(x, z));
+    T = new THREE.Vector3(x, y, z);
+    const half = (o.frac || 0.25) * Math.max(size.x, size.z) / 2;
+    dist = half / Math.tan(THREE.MathUtils.degToRad(fov * 1.4 / 2)) * 1.0;
+    span = Math.max(size.x, size.z) * 0.75;
+  } else {
+    T = box.getCenter(new THREE.Vector3());
+    const r = size.length() / 2;
+    dist = r / Math.sin(THREE.MathUtils.degToRad(fov / 2)) * (o.zoom || 0.92);
+    span = r * 1.3;
+  }
+  cam.position.set(T.x + dist * Math.sin(az) * Math.cos(el), T.y + dist * Math.sin(el), T.z + dist * Math.cos(az) * Math.cos(el));
+  cam.lookAt(T);
+  ground.visible = true;
+  const la = (o.az ?? 28) * Math.PI / 180 - 0.75;
+  setLight(0, 0, 0, span, o.light || [Math.sin(la) * 0.75, 1, Math.cos(la) * 0.75]);
+  renderer.render(scene, cam);
+  return { w: 1400, h: 1000, url: renderer.domElement.toDataURL('image/png') };
+};
+
+// Compose a top view with a 10% grid and 0..1 axis labels (x left to right, y back to front).
+window.gridImage = async (url, label = '', sub = [0, 0, 1, 1]) => {
+  const img = new Image(); img.src = url; await img.decode();
+  const ML = 70, MT = 56, MR = 30, MB = 30;
+  const c = document.createElement('canvas'); c.width = img.width + ML + MR; c.height = img.height + MT + MB;
+  const g = c.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(img, ML, MT);
+  g.font = 'bold 15px sans-serif'; g.textBaseline = 'middle';
+  const [sx0, sy0, sx1, sy1] = sub;
+  const ticks = (a, b) => { const out = []; for (let i = 0; i <= 20; i++) { const v = i / 20; if (v >= a - 1e-9 && v <= b + 1e-9) out.push(v); } return out; };
+  // draw 5% minor and 10% major lines in body coordinates
+  for (const v of ticks(sx0, sx1)) {
+    const major = Math.round(v * 20) % 2 === 0; const x = ML + (v - sx0) / (sx1 - sx0) * img.width;
+    g.strokeStyle = major ? 'rgba(255,40,40,0.85)' : 'rgba(255,220,0,0.45)'; g.lineWidth = major ? 1.2 : 0.8;
+    g.beginPath(); g.moveTo(x, MT - (major ? 8 : 4)); g.lineTo(x, MT + img.height); g.stroke();
+    if (major) { g.fillStyle = '#b00000'; g.textAlign = 'center'; g.fillText(v.toFixed(1), x, MT - 18); }
+  }
+  for (const v of ticks(sy0, sy1)) {
+    const major = Math.round(v * 20) % 2 === 0; const y = MT + (v - sy0) / (sy1 - sy0) * img.height;
+    g.strokeStyle = major ? 'rgba(255,40,40,0.85)' : 'rgba(255,220,0,0.45)'; g.lineWidth = major ? 1.2 : 0.8;
+    g.beginPath(); g.moveTo(ML - (major ? 8 : 4), y); g.lineTo(ML + img.width, y); g.stroke();
+    if (major) { g.fillStyle = '#b00000'; g.textAlign = 'right'; g.fillText(v.toFixed(1), ML - 12, y); }
+  }
+  g.fillStyle = '#222'; g.textAlign = 'left'; g.font = '13px sans-serif';
+  g.fillText(label + '   x: 0 = left edge, 1 = right edge   y: 0 = back edge, 1 = front edge   red = 10%, yellow = 5%', 8, 12);
+  return { w: c.width, h: c.height, url: c.toDataURL('image/png') };
+};
+window.READY = true;
+</script></body></html>

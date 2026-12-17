@@ -23,9 +23,10 @@ const btn = (id: string, x: number, y: number, role: string): Primitive => ({ id
 const knob = (id: string, x: number, y: number, role: string): Primitive => ({ id, kind: 'knob', x, y, diameter: 15, height: 14, cap: 'soft-touch', detent: true, role });
 
 export const TEST_MODULES: ModuleDef[] = [
-  def('transport', 'Transport', 'deck', [toggle('play', true), toggle('cue', true)], (p) => {
+  def('transport', 'Transport', 'deck', [toggle('play', true), toggle('cue', true), toggle('sync', false)], (p) => {
     const prims: Primitive[] = [];
     const provides: Capability[] = [];
+    if (p.sync) { prims.push(btn('sync', 22, 8, 'sync')); provides.push('deck.sync'); }
     if (p.cue) { prims.push(btn('cue', 22, 20, 'cue')); provides.push('deck.cue'); }
     if (p.play) { prims.push(btn('play', 58, 20, 'play')); provides.push('deck.play'); }
     return { w: 80, d: 40, primitives: prims, provides };

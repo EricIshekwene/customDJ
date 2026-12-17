@@ -1,16 +1,16 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MAX_CHANNELS, MAX_DECKS } from '../core/defaults';
 import { partPrice } from '../core/pricing/partPrice';
 import { allModuleDefs, getModuleDef } from '../core/registry';
 import * as storeModule from '../core/store';
-import { useBuilder } from '../core/store';
+import { addCostNote, useBuilder } from '../core/store';
 import type { Build, ModuleCategory, ModuleDef, Params } from '../core/types';
 import { IconClose, IconPlus, IconSearch, PartGlyph } from './icons';
 import { beginPartDrag } from './dragPart';
 import { PartPicture } from './partPicture';
 import { useTapWord } from './pointerWords';
-import { estimateMove, plainName, showUndoToast } from './Toast';
+import { plainName, showUndoToast } from './Toast';
 import { usd, useUi } from './uiState';
 
 const CATEGORIES: Array<{ id: ModuleCategory; label: string }> = [
@@ -21,6 +21,9 @@ const CATEGORIES: Array<{ id: ModuleCategory; label: string }> = [
   { id: 'display', label: 'Display' },
   { id: 'single', label: 'Single controls' },
 ];
+
+/** "a jog wheel", "an EQ": the name of a part inside a sentence. Plural names ("pads") take no article. */
+const withArticle = (thing: string): string => (/s$/.test(thing) && !/ss$/.test(thing) ? thing : `${/^[aeiou]/.test(thing) ? 'an' : 'a'} ${thing}`);
 
 const slotCount = (def: ModuleDef) => (def.scope === 'deck' ? MAX_DECKS : def.scope === 'channel' ? MAX_CHANNELS : 0);
 
@@ -69,36 +72,25 @@ function useAddEstimate(build: Build, type: string, deck: number | undefined, ch
 
 const bundlePrice = (b: Bundle): number => b.parts.reduce((sum, p) => sum + partPrice(p.type, p.params), 0);
 
-/** Folds everything added since `before` into one undo step, whatever the store did with each add. */
-function collapseHistory(before: Build): void {
-  useBuilder.setState((st) => {
-    const i = st.past.lastIndexOf(before);
-    return i >= 0 && i < st.past.length - 1 ? { past: st.past.slice(0, i + 1) } : {};
-  });
-}
-
-/** Adds every part of a bundle to one deck as a single undo step. Parts that deck already has are left alone. */
+/** Adds every part of a bundle to one deck: one tidy block, one undo step (the store does both). Parts that deck already has are left alone. */
 function addBundle(bundle: Bundle, deck: number): void {
   const s = useBuilder.getState();
   const before = s.build;
-  s.beginGesture();
-  let added = 0;
-  for (const part of bundle.parts) {
-    const def = getModuleDef(part.type);
-    if (!def) continue;
-    const has = useBuilder.getState().build.modules.some((m) => m.type === part.type && (m.deck ?? 1) === deck);
-    if (def.unique && has) continue;
-    if (useBuilder.getState().addModule(part.type, { deck, params: part.params, select: false })) added += 1;
-  }
-  useBuilder.getState().endGesture();
-  if (added === 0) {
-    useUi.getState().showToast(`Deck ${deck} already has every part of the ${bundle.name.toLowerCase()}`);
+  const ids = s.addBundle(bundle.parts, deck);
+  if (ids.length === 0) {
+    const has = bundle.parts.every((part) => {
+      const def = getModuleDef(part.type);
+      return !def || (def.unique && before.modules.some((m) => m.type === part.type && (def.scope !== 'deck' || (m.deck ?? 1) === deck)));
+    });
+    useUi.getState().showToast(has
+      ? `Deck ${deck} already has every part of the ${bundle.name.toLowerCase()}`
+      : useBuilder.getState().lastLayout?.message || 'No room for a full deck. Remove a part first.');
     return;
   }
-  collapseHistory(before);
-  s.setStep('layout');
-  s.frame();
-  showUndoToast(`Added ${bundle.name} to deck ${deck}${estimateMove(before)}`);
+  const now = useBuilder.getState();
+  now.setStep('layout');
+  const tidied = now.lastLayout?.tidied ? now.lastLayout.message : '';
+  showUndoToast(`Added ${bundle.name} to deck ${deck}${addCostNote(before, now.build, { size: true })}${tidied ? ` · ${tidied}` : ''}`);
 }
 
 function BundleCard({ bundle }: { bundle: Bundle }) {
@@ -156,6 +148,14 @@ function CatalogCard({ def, showOrigin, onAdd }: { def: ModuleDef; showOrigin?: 
   const slot = picked ?? firstFree;
   const taken = def.unique && (count ? used.has(slot) : build.modules.some((m) => m.type === def.type));
   const noun = def.scope === 'deck' ? 'Deck' : 'Channel';
+  // why Add is greyed, in words: shown as a toast on a tap and read out as the button's description
+  const thing = plainName(def.name).toLowerCase();
+  const full = count > 0 && used.size >= count;
+  const why = !taken ? ''
+    : full ? `Every ${noun.toLowerCase()} already has ${withArticle(thing)}. Remove one first, or add a new ${noun.toLowerCase()}.`
+    : count ? `${noun} ${slot} already has ${withArticle(thing)}. Pick another ${noun.toLowerCase()}, or remove that one first.`
+    : `Your build already has ${withArticle(thing)}. Remove it first to add it again.`;
+  const whyId = useId();
   const price = partPrice(def.type);
   const estimate = useAddEstimate(build, def.type, def.scope === 'deck' ? slot : undefined, def.scope === 'channel' ? slot : undefined, Boolean(taken));
   const shownPrice = estimate ? estimate.total : price;
@@ -167,7 +167,7 @@ function CatalogCard({ def, showOrigin, onAdd }: { def: ModuleDef; showOrigin?: 
       onPointerDown={(e) => {
         // the slot buttons keep their own press; everything else on the row can start a drag onto the model
         if (taken || (e.target as HTMLElement).closest('.slot-picker')) return;
-        beginPartDrag(e, { kind: 'add', def, picked: count ? picked : null }, def.name);
+        beginPartDrag(e, { kind: 'add', def, picked: count ? slot : null }, def.name);
       }}
     >
       <span className="catalog-icon catalog-picture" aria-hidden="true">
@@ -192,9 +192,15 @@ function CatalogCard({ def, showOrigin, onAdd }: { def: ModuleDef; showOrigin?: 
             ))}
           </div>
         )}
-        <button type="button" className="btn btn-small btn-tint" disabled={taken} onClick={() => onAdd(def, count ? slot : undefined)}>
+        {/* never a dead button: greyed when the part is already there, and a tap says why */}
+        <button
+          type="button" className="btn btn-small btn-tint" aria-disabled={taken || undefined} data-taken={taken || undefined}
+          aria-describedby={taken ? whyId : undefined} title={taken ? why : undefined}
+          onClick={() => { if (taken) useUi.getState().showToast(why); else onAdd(def, count ? slot : undefined); }}
+        >
           {taken ? 'Added' : <><IconPlus size={14} />Add</>}
         </button>
+        {taken && <span id={whyId} className="sr-only">{why}</span>}
       </div>
     </motion.li>
   );
@@ -237,11 +243,17 @@ export default function CatalogSheet() {
     const s = useBuilder.getState();
     const before = s.build;
     const id = s.addModule(def.type, def.scope === 'deck' ? { deck: slot } : def.scope === 'channel' ? { channel: slot } : {});
-    if (!id) return;
+    if (!id) {
+      // never a silent tap: the store says why (no room left on the largest body)
+      useUi.getState().showToast(useBuilder.getState().lastLayout?.message || `${plainName(def.name)} could not be added here.`);
+      return;
+    }
     s.setStep('layout');
     // the sheet stays open so several parts can be added in a row; the toast says where each one went
+    const now = useBuilder.getState();
     const where = def.scope === 'deck' ? ` to deck ${slot}` : def.scope === 'channel' ? ` to channel ${slot}` : '';
-    showUndoToast(`Added ${plainName(def.name)}${where}${estimateMove(before)}`);
+    const tidied = now.lastLayout?.tidied ? now.lastLayout.message : '';
+    showUndoToast(`Added ${plainName(def.name)}${where}${addCostNote(before, now.build, { size: true })}${tidied ? ` · ${tidied}` : ''}`);
   };
   const bundles = q
     ? BUNDLES.filter((b) => `${b.name} ${b.blurb} full deck bundle`.toLowerCase().includes(q))

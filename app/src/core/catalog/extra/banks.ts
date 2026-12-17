@@ -159,7 +159,7 @@ export const faderBank: ModuleDef = {
       opt('60', '60 mm', 'The usual length.'), opt('100', '100 mm', 'Long throw for fine moves.'), opt('custom', 'Custom'),
     ], { help: 'How far each fader slides.' }),
     range('travelMm', 'Exact fader travel', 'Size', 60, 20, 125, 1, 'mm', { visibleIf: { key: 'travel', in: ['custom'] } }),
-    range('spacing', 'Distance between faders', 'Size', 26, 18, 60, 1, 'mm', { help: 'Centre to centre. 26 mm leaves a finger of room each side.' }),
+    range('pitch', 'Distance between faders', 'Size', 26, 18, 60, 1, 'mm', { help: 'Centre to centre. 26 mm leaves a finger of room each side.' }),
     select('orientation', 'Direction', 'Layout', 'vertical', [opt('vertical', 'Up and down'), opt('horizontal', 'Side to side', 'Faders stacked front to back.')], { level: 'advanced' }),
     select('cap', 'Fader caps', 'Look', 'line', [opt('line', 'Standard'), opt('fat', 'Fat', 'Wide and easy to grab.'), opt('slim', 'Slim', 'Narrow, for fingertip moves.')]),
     select('tech', 'Fader type', 'Feel', 'carbon', [
@@ -178,7 +178,8 @@ export const faderBank: ModuleDef = {
     const travel = clamp(preset === 'custom' ? num(p, 'travelMm', 60) : num(p, 'travel', 60), 20, 125);
     const horizontal = str(p, 'orientation', 'vertical') === 'horizontal';
     const scale = bool(p, 'scale');
-    const spacing = clamp(num(p, 'spacing', 26), scale ? 26 : 18, 80);
+    // `spacing` used to be this number (round 5 builds): a numeric value there still sets the pitch
+    const spacing = clamp(typeof p.spacing === 'number' ? p.spacing : num(p, 'pitch', 26), scale ? 26 : 18, 80);
     const numbered = str(p, 'legends', 'none') === 'numbers';
     const buttons = oneOf(str(p, 'buttons', 'none'), ['none', 'below', 'above'] as const, 'none');
     const len = travel + 18;

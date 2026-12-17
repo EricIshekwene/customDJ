@@ -91,8 +91,15 @@ const deckCue: Rule = rule('deck.cue', GEAR_BASES, (r) => perDeck('deck.cue', r,
 /** decks a "what is missing" rule looks at: on a mixer only the decks that can play (pads alone steer other gear) */
 const ownDecks = (r: Parameters<Rule['check']>[0]): number[] => (r.build.base === 'mixer' ? decksOf(r).filter((d) => deckHas(r, d, 'deck.play')) : decksOf(r));
 
+/**
+ * On a controller, a deck with no jog, no tempo fader and no pitch bend has no pitch control at all. Real button-only
+ * units get away with that because they have a sync button: with sync it is a suggestion, without it an issue.
+ */
+const noPitchAtAll = (r: Parameters<Rule['check']>[0], d: number): boolean =>
+  r.build.base === 'controller' && !deckHas(r, d, 'deck.jog') && !deckHas(r, d, 'deck.tempo') && !deckHas(r, d, 'deck.pitchBend') && !deckHas(r, d, 'deck.sync');
+
 // pocket and button-only controllers ship without a tempo fader or a jog and rely on sync: a suggestion there, an issue on a player
-const deckTempo: Rule = rule('deck.tempo', GEAR_BASES, (r) => perDeck('deck.tempo', r, ownDecks(r).filter((d) => !deckHas(r, d, 'deck.tempo')), {
+const deckTempo: Rule = rule('deck.tempo', GEAR_BASES, (r) => perDeck('deck.tempo', r, ownDecks(r).filter((d) => !deckHas(r, d, 'deck.tempo') && !noPitchAtAll(r, d)), {
   severity: r.build.base === 'player' ? 'warning' : 'info', missing: 'no tempo control',
   detail: 'Without a tempo fader you cannot match speeds by hand. You would rely on the sync button for every mix.',
   fix: (d) => addFix(r, 'tempo', `Add a tempo fader to deck ${d}`, { deck: d }),
@@ -101,13 +108,55 @@ const deckTempo: Rule = rule('deck.tempo', GEAR_BASES, (r) => perDeck('deck.temp
 const deckNudge: Rule = rule('deck.nudge', GEAR_BASES, (r) => {
   const player = r.build.base === 'player';
   const decks = ownDecks(r).filter((d) => (player ? !deckHas(r, d, 'deck.jog') : !deckHas(r, d, 'deck.jog') && !deckHas(r, d, 'deck.pitchBend')));
-  return perDeck('deck.nudge', r, decks, {
-    severity: player ? 'warning' : 'info', missing: player ? 'no jog wheel' : 'no jog or pitch bend',
-    detail: player
-      ? 'The jog wheel is how you nudge a track into time, scratch and find a spot quickly. A player without one is hard to mix on.'
-      : 'You have no way to nudge a track forward or back to keep two beats together, or to scratch. Add a jog wheel or pitch bend buttons.',
-    fix: (d) => addFix(r, 'jog', `Add a jog wheel to deck ${d}`, { deck: d }),
-  });
+  const stuck = decks.filter((d) => noPitchAtAll(r, d));
+  return [
+    ...perDeck('deck.nudge', r, stuck, {
+      severity: 'warning', missing: 'no jog and no pitch control',
+      detail: 'There is no jog wheel, no tempo fader and no pitch bend on this deck, and no sync button to do the work for you. You could start a track but never bring it into time with another one. Add a jog wheel, or a sync button if you want a button-only unit.',
+      fix: (d) => addFix(r, 'jog', `Add a jog wheel to deck ${d}`, { deck: d }) ?? addFix(r, 'tempo', `Add a tempo fader to deck ${d}`, { deck: d }),
+    }),
+    ...perDeck('deck.nudge', r, decks.filter((d) => !stuck.includes(d)), {
+      severity: player ? 'warning' : 'info', missing: player ? 'no jog wheel' : 'no jog or pitch bend',
+      detail: player
+        ? 'The jog wheel is how you nudge a track into time, scratch and find a spot quickly. A player without one is hard to mix on.'
+        : 'You have no way to nudge a track forward or back to keep two beats together, or to scratch. Add a jog wheel or pitch bend buttons.',
+      fix: (d) => addFix(r, 'jog', `Add a jog wheel to deck ${d}`, { deck: d }),
+    }),
+  ];
+});
+
+/** fewest controls a build of each base has before it stops being "nearly empty" (a turntable has its own rules) */
+const SPARSE_BELOW: Partial<Record<string, number>> = { controller: 6, player: 4, mixer: 4, addon: 2 };
+/** what to add next on a nearly empty build, in order: the first one the build does not have is offered */
+const SPARSE_NEXT: Record<string, Array<[string, string]>> = {
+  controller: [['transport', 'Add play and cue buttons'], ['jog', 'Add a jog wheel'], ['channel-strip', 'Add a channel strip'], ['crossfader', 'Add a crossfader']],
+  player: [['transport', 'Add play and cue buttons'], ['jog', 'Add a jog wheel'], ['tempo', 'Add a tempo fader']],
+  mixer: [['channel-strip', 'Add a channel strip'], ['crossfader', 'Add a crossfader'], ['master', 'Add master controls']],
+  addon: [['button-grid', 'Add a button grid'], ['knob-bank', 'Add a bank of knobs'], ['fader-bank', 'Add a row of faders']],
+};
+
+/**
+ * A build with only one or two controls on it is a start, not a finished unit: it must never read "Complete".
+ * Only when nothing else is already an issue (an empty deck, a missing play button and so on say it better).
+ */
+const sparse: Rule = rule('build.sparse', ['controller', 'player', 'mixer', 'addon'], (r) => {
+  const min = SPARSE_BELOW[r.build.base];
+  if (isEmpty(r) || min === undefined) return [];
+  // a real add-on can be one fader or one switch: a build that still follows a real unit is not told it has barely started
+  if (r.build.base === 'addon' && r.build.inspiredBy) return [];
+  const controls = r.primitives.filter((p) => isControl(p.prim) && p.prim.kind !== 'tonearm').length;
+  if (controls >= min) return [];
+  const next = (SPARSE_NEXT[r.build.base] ?? []).map(([type, label]) => {
+    const def = r.modules.find((m) => m.def.type === type);
+    if (def) return undefined;
+    return addFix(r, type, label, type === 'channel-strip' ? { channel: firstFree(r.channels) } : ['transport', 'jog', 'tempo'].includes(type) ? { deck: 1 } : {});
+  }).find((f) => f !== undefined);
+  return [issue('build.sparse', {
+    severity: 'warning', category: 'completeness',
+    title: controls === 0 ? 'Nothing to press, turn or slide yet' : `Only ${controls === 1 ? 'one control' : `${controls} controls`} so far`,
+    detail: `This ${NOUN[r.build.base]} has barely started: there is not enough on it to play a set. Keep adding parts, or pick a starting layout and change it.`,
+    fix: next,
+  })];
 });
 
 const deckHotcues: Rule = rule('deck.hotcues', ['controller'], (r) => perDeck('deck.hotcues', r, r.decks.filter((d) => !deckHas(r, d, 'deck.hotcues') && !deckHas(r, d, 'deck.pads')), {
@@ -388,7 +437,7 @@ const addonConnection: Rule = rule('addon.connection', ['addon'], (r) => {
 
 export const completenessRules: Rule[] = [
   ttPlatter, ttTonearm, ttStart, ttSpeed, ttOutput, addonControl, addonConnection,
-  empty, needsDeck, deckPlay, deckCue, deckTempo, deckNudge, deckHotcues,
+  empty, sparse, needsDeck, deckPlay, deckCue, deckTempo, deckNudge, deckHotcues,
   blend, channelsPerDeck, masterLevel, headphoneCue, browseLaptop, playerMultiDeck,
   mixerChannels, mixerTrim, mixerCue, mixerHeadphoneLevel, mixerNoCrossfader, mixerMidiOnly, mixerHasDecks,
 ];

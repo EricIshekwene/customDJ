@@ -36,7 +36,50 @@ export function defaultChassis(base: BaseKind): Chassis {
     sideCheeks: 'none',
     cheekColor: '#7a4a25',
     tilt: 0,
+    // one-to-one body fields, all "off" (they are in the default chassis so that save and reload keeps them)
+    rearRise: 0,
+    rearRiseDepth: 0,
+    rearRiseShape: 'wedge',
+    trayColor: '',
+    trayInset: 0,
+    trayHeight: 0.4,
+    feetHeight: 4,
   };
+}
+
+/** The one-to-one body fields of a chassis with every default filled in (old builds have none of them). */
+export interface BodyShape {
+  rearRise: number; rearRiseDepth: number; rearRiseShape: 'wedge' | 'step';
+  /** '' = same colour as the body */
+  trayColor: string; trayInset: number; trayHeight: number; feetHeight: number;
+  /** true when the body has a raised rear section to draw */
+  raised: boolean;
+  /** true when the bottom tray differs from the top shell (own colour or set in) */
+  twoTone: boolean;
+}
+const lim = (v: unknown, lo: number, hi: number, d: number): number => (typeof v === 'number' && Number.isFinite(v) ? Math.min(Math.max(v, lo), hi) : d);
+export function bodyShape(c: Partial<Chassis>): BodyShape {
+  const rearRise = lim(c.rearRise, 0, 80, 0);
+  const rearRiseDepth = lim(c.rearRiseDepth, 0, 0.6, 0);
+  const trayColor = typeof c.trayColor === 'string' ? c.trayColor : '';
+  const trayInset = lim(c.trayInset, 0, 30, 0);
+  return {
+    rearRise, rearRiseDepth, rearRiseShape: c.rearRiseShape === 'step' ? 'step' : 'wedge',
+    trayColor, trayInset, trayHeight: lim(c.trayHeight, 0.1, 0.9, 0.4), feetHeight: lim(c.feetHeight, 0, 30, 4),
+    raised: rearRise > 0 && rearRiseDepth > 0,
+    twoTone: trayInset > 0 || (trayColor !== '' && trayColor.toLowerCase() !== String(c.color ?? '').toLowerCase()),
+  };
+}
+
+/**
+ * Body shell height from a published overall height. Real spec sheets measure to the top of the tallest control and
+ * include the feet; `chassis.height` is the shell only.
+ * `tallest` = height of the tallest control above the faceplate (a club jog about 22, knobs about 18, a turntable
+ * platter and arm about 45, pads and buttons about 6), `feet` about 4 to 8, `rearRise` the hump when there is one.
+ */
+export function shellHeightFrom(published: number, opts: { tallest?: number; feet?: number; rearRise?: number } = {}): number {
+  const h = published - (opts.tallest ?? 18) - (opts.feet ?? 5) - (opts.rearRise ?? 0);
+  return Math.round(Math.min(Math.max(h, SIZE_LIMITS.height[0]), SIZE_LIMITS.height[1]));
 }
 
 export function defaultSystem(base: BaseKind): SystemSpec {

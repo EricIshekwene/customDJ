@@ -7,6 +7,7 @@ import type { Build } from '../../core/types';
 import { Dropdown } from '../controls/Inputs';
 import { IconAlert, IconClose, IconSearch } from '../icons';
 import { showUndoToast } from '../Toast';
+import { PHONE_QUERY, useUi } from '../uiState';
 import { gearMeta, gearTitle, plural } from './format';
 
 /** How many rows show at first, and how many each "Show more" adds. */
@@ -31,6 +32,14 @@ const inChip = (e: LibraryEntry, chip: ChipId): boolean => {
   const cats = CHIPS.find((c) => c.id === chip)?.cats;
   return !cats || cats.includes(e.category);
 };
+
+/** Quick picks above the search, in this order. An id the list does not have is skipped. */
+const POPULAR = [
+  'rane-performer', 'pioneer-dj-ddj-flx4', 'pioneer-dj-ddj-flx10', 'pioneer-dj-cdj-3000',
+  'pioneer-dj-djm-900nxs2', 'technics-sl-1200mk7', 'pioneer-dj-ddj-rev7', 'alphatheta-xdj-az',
+];
+/** Laid out by hand from reference top views. The field is optional and newer than some data files. */
+const isHandLaid = (e: LibraryEntry): boolean => (e as { handLaid?: unknown }).handLaid === true;
 
 /* The list is fetched once per session and shared by every mount of the Base step. */
 type Loaded = { state: 'loading' } | { state: 'ready'; list: LibraryEntry[] } | { state: 'error' };
@@ -120,7 +129,16 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
     for (const ch of CHIPS) c[ch.id] = ch.cats ? matched.filter((e) => inChip(e, ch.id)).length : matched.length;
     return c;
   }, [matched]);
-  const results = useMemo(() => (chip === 'all' ? matched : matched.filter((e) => inChip(e, chip))), [matched, chip]);
+  const results = useMemo(() => {
+    const inKind = chip === 'all' ? matched : matched.filter((e) => inChip(e, chip));
+    // nothing typed: the units laid out by hand lead the list (the order inside each group stays as it was)
+    if (query) return inKind;
+    return [...inKind.filter(isHandLaid), ...inKind.filter((e) => !isHandLaid(e))];
+  }, [matched, chip, query]);
+  const popular = useMemo(() => {
+    const byId = new Map((list ?? []).map((e) => [e.id, e] as const));
+    return POPULAR.map((id) => byId.get(id)).filter((e): e is LibraryEntry => !!e);
+  }, [list]);
   const visible = results.slice(0, shown);
   const filtered = chip !== 'all' || brand !== '';
   /** matches for the words alone, counted only when the filters leave nothing */
@@ -144,10 +162,17 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
       const before = row()?.getBoundingClientRect().top;
       startFromBuild(build);
       onLoaded?.();
+      // phone: the list is long, so the model is a slim strip (or out of view) by the time a row is tapped.
+      // Bring it back to full size and into view, so the unit that was just picked is what the person sees.
+      const phone = typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches;
+      if (phone) {
+        useUi.getState().expandStage();
+        document.querySelector('.stage')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
       // say so once the new model has drawn: on a slow device the 3D view takes a moment, and the toast's
       // few seconds with Undo should not be spent behind that
       const loaded = useBuilder.getState().build;
-      const say = () => { if (useBuilder.getState().build === loaded) showUndoToast(`Started from a layout in the style of ${gearTitle(e)}`); };
+      const say = () => { if (useBuilder.getState().build === loaded) showUndoToast(`Started from a layout based on the ${gearTitle(e)}`); };
       requestAnimationFrame(() => requestAnimationFrame(say));
       if (before !== undefined) {
         const hold = () => {
@@ -159,6 +184,8 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
         await Promise.resolve();
         hold();
         requestAnimationFrame(hold);
+        // the phone model grows back over about 280ms: keep the row under the finger once it has
+        if (phone) window.setTimeout(hold, 320);
       }
     } catch {
       if (alive.current) setFailed(e.id);
@@ -190,6 +217,22 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
 
   return (
     <div className="gear" data-ready={ready}>
+      {popular.length > 0 && (
+        <div className="gear-popular" role="group" aria-label="Popular starting points">
+          <span className="gear-popular-label">Popular</span>
+          <div className="gear-popular-row">
+            {popular.map((e) => (
+              <button
+                key={e.id} type="button" className="chip gear-pop" aria-pressed={e.id === currentId} data-busy={busy === e.id || undefined}
+                aria-label={`Start from a layout based on the ${gearTitle(e)}`} title={`${gearTitle(e)}${gearMeta(e) ? ` · ${gearMeta(e)}` : ''}`}
+                onClick={() => { void load(e); }}
+              >
+                {e.model}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <label className="search gear-search">
         <IconSearch size={18} />
         <span className="sr-only">Search real gear</span>
@@ -274,6 +317,7 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
               <span className="gear-row-side">
                 {isBusy
                   ? <span className="gear-spinner" role="img" aria-label="Loading" />
+                  : isHandLaid(e) ? <span className="gear-badge gear-badge-hand" title="Laid out by hand to follow the real unit">Hand-laid</span>
                   : e.fidelity === 'approximate' && <span className="gear-badge">Approximate</span>}
               </span>
             </button>
@@ -291,7 +335,7 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
 
       <div className="gear-foot">
         {credit && (
-          <p className="gear-credit">Your build started from a layout in the style of {gearTitle(credit)}.</p>
+          <p className="gear-credit">Your build started from a layout based on the {gearTitle(credit)}.</p>
         )}
         <p className="gear-disclaimer">{LIBRARY_DISCLAIMER}</p>
       </div>
