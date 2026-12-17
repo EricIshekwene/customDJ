@@ -1,17 +1,36 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { priceBuild } from '../../core/pricing/engine';
+import { resolveBuild } from '../../core/resolve';
 import { useBuilder } from '../../core/store';
-import { TEMPLATES } from '../../core/templates';
+import { TEMPLATES, buildFromTemplate } from '../../core/templates';
+import type { TemplateInfo } from '../../core/templates';
 import type { BaseKind } from '../../core/types';
-import { Section } from '../controls/Section';
+import { Section, StepTitle } from '../controls/Section';
 import { ArtController, ArtMixer, ArtPlayer } from '../icons';
+import { usd } from '../uiState';
 
 const BASES: Array<{ id: BaseKind; name: string; blurb: string; art: ReactNode }> = [
-  { id: 'controller', name: 'Controller', blurb: 'All-in-one surface for laptop or tablet DJing', art: <ArtController className="base-art" /> },
+  { id: 'controller', name: 'Controller', blurb: 'All-in-one surface for a laptop or tablet', art: <ArtController className="base-art" /> },
   { id: 'player', name: 'Player', blurb: 'Club-style media player, one deck', art: <ArtPlayer className="base-art" /> },
   { id: 'mixer', name: 'Mixer', blurb: 'The centre of a modular setup', art: <ArtMixer className="base-art" /> },
 ];
+
+/** "From $960" per starting point. Priced once per template with the real engine, then kept for the session. */
+const fromCache = new Map<string, string>();
+function fromPrice(t: TemplateInfo): string {
+  let label = fromCache.get(t.id);
+  if (label === undefined) {
+    try {
+      label = `From ${usd(priceBuild(resolveBuild(buildFromTemplate(t.base, t.id))).total)}`;
+    } catch {
+      label = '';
+    }
+    fromCache.set(t.id, label);
+  }
+  return label;
+}
 
 interface Pending { base: BaseKind; templateId?: string; label: string }
 
@@ -26,14 +45,14 @@ export default function BaseStep() {
     if (modified) setPending(next);
     else newBuild(next.base, next.templateId);
   };
-  const templates = TEMPLATES.filter((t) => t.base === base);
+  const templates = useMemo(
+    () => TEMPLATES.filter((t) => t.base === base).map((t) => ({ ...t, from: fromPrice(t) })),
+    [base],
+  );
 
   return (
     <>
-      <div className="step-intro">
-        <h2 className="step-title">Choose your base</h2>
-        <p className="step-sub">Start from a kind of gear. Every component can go on any base.</p>
-      </div>
+      <StepTitle lead="Base." tail="Which kind of gear?" sub="Every part can go on any base, so pick the one closest to how you play." />
 
       <div className="base-cards" role="group" aria-label="Base">
         {BASES.map((b) => (
@@ -41,7 +60,7 @@ export default function BaseStep() {
             key={b.id} type="button" className="base-card" aria-pressed={b.id === base}
             onClick={() => { if (b.id !== base) start({ base: b.id, label: `a new ${b.name.toLowerCase()}` }); }}
           >
-            {b.art}
+            <span className="base-art-wrap">{b.art}</span>
             <span className="base-name">{b.name}</span>
             <span className="base-blurb">{b.blurb}</span>
           </button>
@@ -66,15 +85,16 @@ export default function BaseStep() {
       </AnimatePresence>
 
       {templates.length > 0 && (
-        <Section title="Starting points" hint="Pick a layout to begin with, then change anything.">
-          <div className="tiles" id="starting-points" style={{ ['--cols' as string]: 2 }}>
+        <Section title="Starting points" hint="Pick a layout to begin with, then change anything. Prices are estimates.">
+          <div className="tiles model-rows" id="starting-points" role="group" aria-label="Starting points" data-cols={1} style={{ ['--cols' as string]: 1 }}>
             {templates.map((t) => (
               <button
-                key={t.id} type="button" className="tile" aria-pressed={t.id === templateId}
+                key={t.id} type="button" className="tile model-row" aria-pressed={t.id === templateId}
                 onClick={() => start({ base, templateId: t.id, label: `from “${t.name}”` })}
               >
                 <span className="tile-label">{t.name}</span>
                 <span className="tile-hint">{t.blurb}</span>
+                {t.from && <span className="tile-meta num">{t.from}</span>}
               </button>
             ))}
           </div>

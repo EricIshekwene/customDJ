@@ -1,17 +1,18 @@
 /* ---------- checklist ---------- */
-.checklist { list-style: none; margin: 0; padding: 4px 16px; border-radius: var(--radius); background: var(--fill); }
-.check-item { display: flex; gap: 12px; padding: 10px 0; }
+.checklist { list-style: none; margin: 0; padding: 2px 16px; border-radius: var(--radius); background: var(--bg); box-shadow: var(--ring-idle); }
+.check-item { display: flex; gap: 12px; padding: 12px 0; }
 .check-item + .check-item { border-top: 1px solid var(--hairline); }
 .check-mark {
-  display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; flex: none; color: #fff;
-  box-shadow: inset 0 0 0 1.5px #c7c7cc; transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; flex: none; color: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--border); transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 .check-mark > span { display: grid; }
 .check-item[data-done="true"] .check-mark { background: var(--success); box-shadow: none; }
 .check-item[data-open="true"] .check-mark { box-shadow: inset 0 0 0 1.5px var(--accent); }
 .check-text { flex: 1; min-width: 0; }
-.check-label { font-size: 14px; font-weight: 500; }
+.check-label { font-size: 14px; line-height: 22px; font-weight: 500; }
 .check-item[data-done="true"] .check-label { color: var(--text-2); font-weight: 400; }
 .check-more { overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; }
-.check-hint { font-size: 13px; color: var(--text-2); padding: 4px 0 10px; }
+.check-hint { font-size: 13px; color: var(--text-2); padding: 2px 0 10px; }
 .check-more .btn { margin-bottom: 4px; }
+.essentials-list .check-hint { padding-bottom: 0; }

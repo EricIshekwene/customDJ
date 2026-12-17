@@ -1,0 +1,53 @@
+/* ---------- step pages: layout, engrave, connect ---------- */
+
+/* Secondary pill actions (Apple "Gallery", "AR"). */
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Layout: the "add" entry is one clear primary row. */
+.add-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px 10px 10px; text-align: left;
+  border-radius: var(--radius); background: var(--accent); color: #fff; transition: background var(--dur) var(--ease), transform 120ms var(--ease);
+}
+.add-row:hover { background: #0077ed; }
+.add-row:active { transform: scale(0.99); }
+.add-row-icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(255, 255, 255, 0.18); }
+.add-row-text { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.add-row-title { font-size: 15px; font-weight: 600; }
+.add-row-sub { font-size: 13px; color: rgba(255, 255, 255, 0.82); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.add-row-chev { flex: none; opacity: 0.8; }
+
+/* Engrave */
+.inspector.engrave-form { display: flex; flex-direction: column; gap: 20px; padding: 16px 16px 20px; }
+.engrave-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px 20px 24px; border-radius: var(--radius-l); background: var(--fill); text-align: center; }
+.engrave-empty-mark { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 6px; border-radius: 12px; background: #fff; box-shadow: var(--ring-idle); font-family: "New York", Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 600; }
+.engrave-empty-title { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.engrave-empty-text { max-width: 36ch; font-size: 13px; line-height: 1.45; color: var(--text-2); }
+.engrave-empty .btn { margin-top: 12px; }
+.module-icon.engrave-glyph { font-size: 12px; font-weight: 600; line-height: 1; color: var(--text); }
+.font-tiles .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.font-tiles .tile { align-items: center; justify-content: center; gap: 4px; min-height: 72px; padding: 10px 2px 8px; text-align: center; background: var(--bg); }
+.font-tiles .tile[aria-pressed="true"] { background: var(--bg); }
+.font-specimen { font-size: 22px; line-height: 1.1; font-weight: 500; color: var(--text); }
+.font-tiles .tile-label { font-size: 11px; font-weight: 400; color: var(--text-2); overflow-wrap: normal; white-space: nowrap; }
+.style-tiles .tile { background: var(--bg); padding: 12px; min-height: 64px; }
+.style-tiles .tile[aria-pressed="true"] { background: var(--bg); }
+.engrave-note { align-items: center; }
+.engrave-note .btn-fill { background: #fff; box-shadow: var(--ring-idle); }
+
+/* Connect: option rows, then the back panel as Apple delivery rows. */
+.option-rows .tiles { gap: 10px; }
+.option-rows .tile { min-height: 64px; padding: 14px 16px; background: var(--bg); }
+.option-rows .tile[aria-pressed="true"] { background: var(--bg); }
+.port-list { list-style: none; margin: 0; padding: 0; }
+.port-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 0; }
+.port-row + .port-row { border-top: 1px solid var(--hairline); }
+.port-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: var(--radius-s); background: var(--fill); color: var(--text); }
+.port-text { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.port-name { font-size: 15px; font-weight: 500; }
+.port-note { font-size: 13px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.port-meta { flex: none; font-size: 14px; color: var(--text-2); }
+
+@media (max-width: 520px) {
+  .font-specimen { font-size: 19px; }
+  .option-rows .tiles[data-cols="2"] { grid-template-columns: minmax(0, 1fr); }
+}

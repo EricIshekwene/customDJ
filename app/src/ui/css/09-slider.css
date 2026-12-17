@@ -1,6 +1,7 @@
 /* ---------- slider + number ---------- */
-.slider { display: flex; flex-direction: column; gap: 8px; }
-.slider-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+/* Jitter / Rive inspector row: label left, compact grey value field right, track under. */
+.slider { display: flex; flex-direction: column; gap: 6px; }
+.slider-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 32px; }
 .slider input[type="range"] {
   -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y;
 }
@@ -11,19 +12,26 @@
 .slider input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--hairline); }
 .slider input[type="range"]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--accent); }
 .slider input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 50%; background: #fff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22), 0 0 0 0.5px rgba(0, 0, 0, 0.08); transition: transform 120ms var(--ease);
+  -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2), 0 0 0 0.5px rgba(0, 0, 0, 0.1); transition: transform 120ms var(--ease), box-shadow var(--dur) var(--ease);
 }
 .slider input[type="range"]::-moz-range-thumb {
-  width: 24px; height: 24px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2), 0 0 0 0.5px rgba(0, 0, 0, 0.1);
 }
-.slider input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.08); }
+.slider input[type="range"]:hover::-webkit-slider-thumb { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24), 0 0 0 0.5px rgba(0, 0, 0, 0.12); }
+.slider input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.06); }
 .slider input[type="range"]:focus-visible { outline: none; }
-.slider input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.4), 0 1px 4px rgba(0, 0, 0, 0.22); }
+.slider input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.3), 0 1px 4px rgba(0, 0, 0, 0.2); }
+.slider input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.3), 0 1px 4px rgba(0, 0, 0, 0.2); }
 .numfield {
-  display: inline-flex; align-items: baseline; gap: 3px; height: 32px; padding: 0 10px; border-radius: var(--radius-s); background: var(--fill); flex: none;
+  display: inline-flex; align-items: center; gap: 4px; height: 32px; min-width: 72px; padding: 0 10px; border-radius: var(--radius-s); background: var(--fill); flex: none;
+  justify-content: flex-end; cursor: text;
   transition: box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
 }
-.numfield:focus-within { background: #fff; box-shadow: 0 0 0 2px var(--accent); }
-.numfield input { width: auto; min-width: 0; border: 0; background: transparent; text-align: right; font-size: 13px; font-weight: 500; height: 32px; padding: 0; outline: none; }
+.numfield:hover { background: var(--fill-2); }
+.numfield:focus-within { background: #fff; box-shadow: inset 0 0 0 2px var(--accent); }
+.numfield input {
+  width: auto; min-width: 0; border: 0; background: transparent; text-align: right; font-size: 13px; font-weight: 500; height: 100%; padding: 0; outline: none;
+  font-variant-numeric: tabular-nums; field-sizing: content; max-width: 9ch;
+}
 .numfield-unit { font-size: 12px; color: var(--text-2); }

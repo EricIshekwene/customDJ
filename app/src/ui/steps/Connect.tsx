@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
 import { useBuilder } from '../../core/store';
 import type { SystemSpec } from '../../core/types';
 import { Stepper, Switch } from '../controls/Inputs';
-import { Field, Section } from '../controls/Section';
+import { Field, Section, StepTitle } from '../controls/Section';
 import { Chips, Tiles } from '../controls/Tiles';
 import type { TileOption } from '../controls/Tiles';
 
@@ -36,6 +37,53 @@ const SOFTWARE = [
   'Laptop DJ software (MIDI)', 'Open-source DJ software', 'Tablet and phone DJ apps', 'Stems-capable software', 'Standalone, no computer',
 ].map((s) => ({ value: s, label: s }));
 
+/** Local line glyphs for the back panel list, on the same 20px grid as the shared icons. */
+const GLYPHS = {
+  usb: <><path d="M10 3.500v11" /><path d="M7.500 6 10 3.500 12.500 6" /><path d="M10 12 6.500 10V8" /><path d="M10 10.500l3.500-2V7" /><circle cx="10" cy="15.750" r="1.250" /></>,
+  out: <><path d="M4 8v4h2.500L10 15V5L6.500 8H4Z" /><path d="M13 7.500a3.500 3.500 0 0 1 0 5M15 5.500a6.500 6.500 0 0 1 0 9" /></>,
+  phones: <><path d="M4 12.500V10a6 6 0 0 1 12 0v2.500" /><rect x="3.500" y="11.500" width="3" height="5" rx="1.250" /><rect x="13.500" y="11.500" width="3" height="5" rx="1.250" /></>,
+  mic: <><rect x="7.750" y="3" width="4.500" height="8.500" rx="2.250" /><path d="M5 10a5 5 0 0 0 10 0M10 15v2" /></>,
+  line: <><circle cx="10" cy="10" r="6.250" /><circle cx="10" cy="10" r="2" /></>,
+  media: <><path d="M6 3.500h5.500L15 7v8.500a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z" /><path d="M8 6.500v2M10.500 6.500v2" /></>,
+  link: <><rect x="4" y="5.500" width="12" height="9" rx="1.500" /><path d="M7 14.500v-3h6v3M8.500 8.500v.010M11.500 8.500v.010" /></>,
+  power: <><path d="M11 2.500 5.500 11H10l-1 6.500L14.500 9H10l1-6.500Z" /></>,
+} satisfies Record<string, ReactNode>;
+
+function Glyph({ name }: { name: keyof typeof GLYPHS }) {
+  return (
+    <span className="port-icon" aria-hidden="true">
+      <svg width={18} height={18} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+        {GLYPHS[name]}
+      </svg>
+    </span>
+  );
+}
+
+interface Port { id: string; icon: keyof typeof GLYPHS; name: string; note: string; meta: string }
+
+const POWER_PORTS: Record<SystemSpec['power'], { name: string; note: string }> = {
+  'usb-bus': { name: 'Power over USB', note: 'Shares the laptop cable' },
+  'dc-adapter': { name: 'DC power inlet', note: 'For the external power brick' },
+  'internal-psu': { name: 'Mains inlet', note: 'Standard mains cable' },
+};
+
+/** The sockets the choices above put on the back panel. Display only, read straight from the spec. */
+function portsOf(sys: SystemSpec): Port[] {
+  const ports: Port[] = [];
+  const x = (n: number) => `×${n}`;
+  if (sys.mode !== 'standalone') ports.push({ id: 'usb', icon: 'usb', name: 'USB to laptop', note: sys.usbPorts > 1 ? 'Two laptops for changeovers' : 'Data and control', meta: x(sys.usbPorts) });
+  if (sys.masterOut.length) ports.push({ id: 'master', icon: 'out', name: 'Master out', note: sys.masterOut.map((m) => m.toUpperCase()).join(', '), meta: x(sys.masterOut.length) });
+  if (sys.boothOut) ports.push({ id: 'booth', icon: 'out', name: 'Booth out', note: 'For the monitors next to you', meta: x(1) });
+  if (sys.headphones.length) ports.push({ id: 'phones', icon: 'phones', name: 'Headphones', note: sys.headphones.map((h) => `${h} mm`).join(', '), meta: x(sys.headphones.length) });
+  if (sys.micInputs) ports.push({ id: 'mic', icon: 'mic', name: 'Mic in', note: 'Combo socket', meta: x(sys.micInputs) });
+  if (sys.lineInputs) ports.push({ id: 'line', icon: 'line', name: 'Line in', note: 'Stereo pair each', meta: x(sys.lineInputs) });
+  if (sys.phonoInputs) ports.push({ id: 'phono', icon: 'line', name: 'Phono in', note: 'With ground post', meta: x(sys.phonoInputs) });
+  if (sys.mediaSlots) ports.push({ id: 'media', icon: 'media', name: 'Media slots', note: 'USB drives and cards', meta: x(sys.mediaSlots) });
+  if (sys.link) ports.push({ id: 'link', icon: 'link', name: 'Link', note: 'Network sync between players', meta: x(1) });
+  ports.push({ id: 'power', icon: 'power', ...POWER_PORTS[sys.power], meta: sys.power === 'usb-bus' ? 'Shared' : x(1) });
+  return ports;
+}
+
 export default function ConnectStep() {
   const system = useBuilder((s) => s.build.system);
   const setSystem = useBuilder((s) => s.setSystem);
@@ -44,23 +92,22 @@ export default function ConnectStep() {
       <Stepper label={label} value={system[key]} min={min} max={max} onChange={(v) => setSystem({ [key]: v })} />
     </Field>
   );
+  const ports = portsOf(system);
+  const portCount = ports.reduce((n, p) => n + (p.meta.startsWith('×') ? Number(p.meta.slice(1)) : 0), 0);
   return (
     <>
-      <div className="step-intro">
-        <h2 className="step-title">Plug it in</h2>
-        <p className="step-sub">Decide how it plays, how it is powered and what it connects to.</p>
-      </div>
+      <StepTitle lead="Connect." tail="How will you play it?" sub="Choose how it plays, how it is powered and what plugs in." />
 
       <Section title="How it plays">
-        <Tiles label="How it plays" options={MODES} value={system.mode} onChange={(v) => setSystem({ mode: v })} columns={3} />
+        <div className="option-rows"><Tiles label="How it plays" options={MODES} value={system.mode} onChange={(v) => setSystem({ mode: v })} columns={1} /></div>
       </Section>
 
       <Section title="Sound card">
-        <Tiles label="Sound card" options={AUDIO} value={system.audio} onChange={(v) => setSystem({ audio: v })} />
+        <div className="option-rows"><Tiles label="Sound card" options={AUDIO} value={system.audio} onChange={(v) => setSystem({ audio: v })} columns={2} /></div>
       </Section>
 
       <Section title="Power">
-        <Tiles label="Power" options={POWER} value={system.power} onChange={(v) => setSystem({ power: v })} columns={3} />
+        <div className="option-rows"><Tiles label="Power" options={POWER} value={system.power} onChange={(v) => setSystem({ power: v })} columns={1} /></div>
       </Section>
 
       <Section title="Outputs">
@@ -80,6 +127,21 @@ export default function ConnectStep() {
         <Field label="Link" help="Network port to sync several players." inline>
           <Switch label="Link" checked={system.link} onChange={(v) => setSystem({ link: v })} />
         </Field>
+      </Section>
+
+      <Section title="On the back panel" hint="The sockets your choices add up to." badge={<span className="count num">{portCount} {portCount === 1 ? 'socket' : 'sockets'}</span>}>
+        <ul className="port-list" aria-label="Ports">
+          {ports.map((p) => (
+            <li key={p.id} className="port-row">
+              <Glyph name={p.icon} />
+              <span className="port-text">
+                <span className="port-name">{p.name}</span>
+                <span className="port-note">{p.note}</span>
+              </span>
+              <span className="port-meta num">{p.meta}</span>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section title="Works with" hint="Tell us what you plan to play with. Pick any that apply.">

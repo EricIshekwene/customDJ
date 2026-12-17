@@ -1,7 +1,13 @@
 /* ---------- app shell ---------- */
 .app {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(440px, min(50vw, 640px));
+  grid-template-columns: minmax(0, 1fr) var(--panel-w);
   height: 100dvh;
   overflow: hidden;
 }
+
+/* Model on the left, all editing on the right. The split holds down to 720px wide so a
+   half-screen window or an embedded pane still gets the desktop layout. */
+:root { --panel-w: clamp(340px, 44vw, 640px); --panel-pad: 32px; }
+@media (max-width: 1180px) { :root { --panel-pad: 20px; } }
+@media (min-width: 2000px) { :root { --panel-w: 720px; } }

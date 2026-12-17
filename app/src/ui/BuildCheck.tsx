@@ -72,7 +72,7 @@ function IssueRow({ issue, onOpen }: { issue: Issue; onOpen?(): void }) {
         </span>
       </button>
       {issue.fix && (
-        <button type="button" className="btn btn-small btn-tint issue-fix" onClick={() => { a.setHighlight([]); a.applyFix(issue.fix!); }}>
+        <button type="button" className="btn btn-small btn-fill issue-fix" onClick={() => { a.setHighlight([]); a.applyFix(issue.fix!); }}>
           {issue.fix.label || 'Fix'}
         </button>
       )}
@@ -80,19 +80,25 @@ function IssueRow({ issue, onOpen }: { issue: Issue; onOpen?(): void }) {
   );
 }
 
-/** Issues grouped by severity. Shared by the drawer and the Review step. */
-export function IssueList({ verdict, onOpen }: { verdict: Verdict; onOpen?(): void }) {
-  if (verdict.issues.length === 0) {
-    return (
-      <div className="empty">
-        <span className="empty-badge"><IconCheck size={22} /></span>
+/** Green banner for a build with nothing left to fix. */
+function CompleteBanner() {
+  return (
+    <div className="empty">
+      <span className="empty-badge"><IconCheck size={18} /></span>
+      <div className="empty-copy">
         <p className="empty-title">This build works. Nice.</p>
         <p className="empty-text">Every deck, channel and connection it needs is in place.</p>
       </div>
-    );
-  }
+    </div>
+  );
+}
+
+/** Issues grouped by severity. Shared by the drawer and the Review step. */
+export function IssueList({ verdict, onOpen }: { verdict: Verdict; onOpen?(): void }) {
+  if (verdict.issues.length === 0) return <CompleteBanner />;
   return (
     <div className="issues">
+      {verdict.errors + verdict.warnings === 0 && <CompleteBanner />}
       {SEVERITIES.map((sev) => {
         const list = verdict.issues.filter((i) => i.severity === sev.id);
         if (!list.length) return null;
@@ -111,20 +117,58 @@ export function IssueList({ verdict, onOpen }: { verdict: Verdict; onOpen?(): vo
   );
 }
 
+/** The essentials for this base as a read-only list with check circles. Fixes live on the issue cards above. */
+function Essentials({ verdict }: { verdict: Verdict }) {
+  if (verdict.checklist.length === 0) return null;
+  return (
+    <section className="essentials">
+      <h4 className="issues-head">Essentials</h4>
+      <ul className="checklist essentials-list">
+        {verdict.checklist.map((item) => (
+          <li key={item.id} className="check-item" data-done={item.done}>
+            <span className="check-mark" data-level={item.level}>{item.done && <span><IconCheck size={14} /></span>}</span>
+            <div className="check-text">
+              <span className="check-label">
+                {item.label}
+                {!item.done && item.level === 'recommended' && <span className="tag">Recommended</span>}
+              </span>
+              {!item.done && <p className="check-hint">{item.hint}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function IssuesDrawer() {
   const verdict = useVerdict();
   const close = useUi((s) => s.closeSheets);
+  const total = verdict.checklist.length;
+  const done = verdict.checklist.filter((i) => i.done).length;
+  const tone = toneOf(verdict);
   return (
-    <div className="sheet-inner" role="dialog" aria-label="Build check">
-      <header className="sheet-head">
-        <div>
-          <h2 className="sheet-title">Build check</h2>
-          <p className="sheet-sub num">{verdict.score}% complete{verdict.buildable ? ' · playable as is' : ''}</p>
+    <div className="sheet-inner check-drawer" role="dialog" aria-label="Build check">
+      <header className="sheet-head check-head">
+        <div className="check-head-row">
+          <div>
+            <h2 className="sheet-title">Build check</h2>
+            <p className="sheet-sub num">{verdict.score}% complete{verdict.buildable ? ' · playable as is' : ''}</p>
+          </div>
+          <button type="button" className="icon-btn" aria-label="Close build check" title="Close" onClick={close}><IconClose size={18} /></button>
         </div>
-        <button type="button" className="icon-btn" aria-label="Close build check" onClick={close}><IconClose size={18} /></button>
+        {total > 0 && (
+          <div className="check-progress" data-tone={tone}>
+            <div className="check-progress-track" role="progressbar" aria-label="Essentials in place" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
+              <motion.span className="check-progress-fill" initial={false} animate={{ scaleX: done / total }} transition={{ duration: 0.26, ease: [0.25, 0.1, 0.25, 1] }} />
+            </div>
+            <span className="check-progress-count num">{done} of {total} essentials</span>
+          </div>
+        )}
       </header>
-      <div className="sheet-body">
+      <div className="sheet-body check-body">
         <IssueList verdict={verdict} onOpen={close} />
+        <Essentials verdict={verdict} />
       </div>
     </div>
   );

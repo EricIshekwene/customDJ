@@ -5,28 +5,28 @@
   width: 100%; height: 100%; display: grid; place-items: center;
   color: var(--text-2); font-size: 13px; letter-spacing: 0.01em;
 }
-.stage-brand { position: absolute; top: 24px; left: 24px; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
-.wordmark { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--text-2); padding-left: 8px; }
-.stage[data-club="true"] .wordmark, .stage[data-club="true"] .stage-hint { color: rgba(255, 255, 255, 0.62); }
+
+/* header: small grey eyebrow wordmark over a 24px build name that edits in place */
+.stage-brand { position: absolute; top: 24px; left: 24px; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; max-width: calc(100% - 48px); }
+.wordmark { padding-left: 8px; color: var(--text-2); }
 .build-name {
-  font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: var(--text);
-  background: transparent; border: 0; border-radius: var(--radius-s); padding: 2px 8px; max-width: 46vw;
+  font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.022em; color: var(--text);
+  background: transparent; border: 0; border-radius: var(--radius-s); padding: 2px 8px; max-width: 100%; text-overflow: ellipsis;
   transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease), color var(--dur) var(--ease);
 }
-.stage[data-club="true"] .build-name { color: #fff; }
 .build-name:hover { background: rgba(120, 120, 128, 0.12); }
 .build-name:focus { background: #fff; color: var(--text); box-shadow: 0 0 0 2px var(--accent); outline: none; }
 .stage-hint {
-  position: absolute; left: 32px; bottom: 76px; font-size: 12px; color: var(--text-2);
+  position: absolute; left: 32px; bottom: 80px; font-size: 12px; color: var(--text-2);
   transition: opacity 600ms var(--ease); pointer-events: none;
 }
 .stage-hint[data-hidden="true"] { opacity: 0; }
 
+/* floating toolbar: white pill, hairline dividers between groups, dark active segment, 36px targets */
 .toolbar {
   position: absolute; left: 50%; bottom: 20px; translate: -50% 0;
   display: flex; align-items: center; gap: 2px; padding: 4px;
-  background: rgba(255, 255, 255, 0.86); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-radius: var(--pill); box-shadow: var(--shadow-float); max-width: calc(100% - 24px);
+  background: #fff; border-radius: var(--pill); box-shadow: var(--shadow-float), 0 0 0 1px rgba(0, 0, 0, 0.05); max-width: calc(100% - 24px);
 }
 .tool-group { display: flex; align-items: center; gap: 2px; flex: none; }
 .tool-selection { overflow: hidden; }
@@ -36,17 +36,51 @@
   font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap; flex: none;
   transition: background var(--dur) var(--ease), color var(--dur) var(--ease), opacity var(--dur) var(--ease);
 }
-.tool:hover:not(:disabled) { background: rgba(120, 120, 128, 0.14); }
+.tool:hover:not(:disabled) { background: var(--fill); }
+.tool:active:not(:disabled) { background: var(--fill-2); }
 .tool:disabled { opacity: 0.3; }
-.tool[aria-pressed="true"] { background: var(--text); color: #fff; }
-.tool[data-danger="true"]:hover { background: var(--error-bg); color: var(--error); }
+.tool[aria-pressed="true"], .tool[aria-pressed="true"]:hover:not(:disabled) { background: var(--ink); color: #fff; }
+.tool[data-danger="true"]:hover:not(:disabled) { background: var(--error-bg); color: var(--error); }
 .tool-view svg { display: none; }
 .tool-view { padding: 0 12px; }
-.tool-sep { width: 1px; height: 20px; background: var(--hairline); margin: 0 4px; flex: none; }
+.tool-sep { width: 1px; height: 20px; background: var(--hairline); margin: 0 6px; flex: none; }
 
+@container (max-width: 860px) {
+  .stage-hint { display: none; }
+}
 @container (max-width: 700px) {
   .tool-text { display: none; }
   .tool-view svg { display: block; }
   .tool-view { padding: 0 9px; }
-  .stage-hint { display: none; }
+  .tool-sep { margin: 0 4px; }
+}
+
+/* narrow stage: the selection tools lift into their own pill above the toolbar instead of overflowing it */
+@container (max-width: 640px) {
+  .tool-selection {
+    position: absolute; right: 0; bottom: calc(100% + 8px); padding: 4px; border-radius: var(--pill);
+    background: #fff; box-shadow: var(--shadow-float), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  }
+  .tool-selection .tool-sep { display: none; }
+}
+
+/* club lighting: neutral near-black chrome, hairlines at 10 percent white, no coloured glow */
+.stage[data-club="true"] { background: #0b0b0c; }
+.stage[data-club="true"] .wordmark, .stage[data-club="true"] .stage-hint { color: rgba(255, 255, 255, 0.56); }
+.stage[data-club="true"] .build-name { color: #f5f5f7; }
+.stage[data-club="true"] .build-name:hover { background: rgba(255, 255, 255, 0.1); }
+.stage[data-club="true"] .build-name:focus { background: #fff; color: var(--text); }
+.stage[data-club="true"] .toolbar {
+  background: #1c1c1e; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.stage[data-club="true"] .tool { color: #f5f5f7; }
+.stage[data-club="true"] .tool:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+.stage[data-club="true"] .tool:active:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+.stage[data-club="true"] .tool[aria-pressed="true"], .stage[data-club="true"] .tool[aria-pressed="true"]:hover:not(:disabled) { background: #f5f5f7; color: var(--ink); }
+.stage[data-club="true"] .tool[data-danger="true"]:hover:not(:disabled) { background: rgba(255, 69, 58, 0.16); color: #ff6961; }
+.stage[data-club="true"] .tool-sep { background: rgba(255, 255, 255, 0.1); }
+.stage[data-club="true"] .stage-placeholder { color: rgba(255, 255, 255, 0.56); }
+.stage[data-club="true"] .tool-selection { background: #1c1c1e; }
+@container (max-width: 640px) {
+  .stage[data-club="true"] .tool-selection { box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1); }
 }

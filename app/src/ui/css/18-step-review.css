@@ -1,15 +1,66 @@
 /* ---------- review ---------- */
-.hero-card { display: flex; flex-direction: column; gap: 4px; padding: 24px; border-radius: 20px; background: var(--fill); }
-.hero-eyebrow { font-size: 12px; font-weight: 600; color: var(--text-2); letter-spacing: 0.04em; text-transform: uppercase; }
-.hero-name { font-size: 28px; font-weight: 600; letter-spacing: -0.022em; line-height: 1.15; overflow-wrap: anywhere; }
-.hero-price { font-size: 17px; font-weight: 500; margin-top: 2px; }
-.hero-price span { color: var(--text-2); font-weight: 400; font-size: 14px; }
-.hero-facts { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 16px; margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--hairline); }
-.hero-counts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; }
-.hero-counts li { padding: 4px 10px; border-radius: var(--pill); background: #fff; font-size: 13px; color: var(--text-2); }
+/* Apple bag: "Your bag total is $X." headline with a grey caption. */
+.bag-hero { display: flex; flex-direction: column; gap: 8px; }
+.bag-hero .eyebrow { overflow-wrap: anywhere; }
+.bag-hero .step-title { font-size: 30px; line-height: 1.1; letter-spacing: -0.025em; }
+.bag-hero .step-sub { margin-top: 6px; max-width: 44ch; }
+
+/* Resend metric cards: uppercase 11px label above a large tabular numeral. */
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.stat-card { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 14px 16px 14px; border-radius: var(--radius); background: var(--bg); box-shadow: var(--ring-idle); }
+.stat-card dt, .stat-card dd { margin: 0; }
+.stat-value { font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+.stat-unit { margin-left: 4px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--text-2); }
+.stat-sub { font-size: 12px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.hero-counts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: -12px 0 0; padding: 0; }
+.hero-counts li { padding: 4px 10px; border-radius: var(--pill); background: var(--fill); font-size: 13px; color: var(--text-2); }
 .hero-counts .num { color: var(--text); font-weight: 600; }
+
+/* Line items: hairlines between rows, amounts right-aligned, one bold total. */
+.bag { display: flex; flex-direction: column; font-size: 15px; }
+.bag-list { list-style: none; margin: 0; padding: 0; }
+.bag-line + .bag-line { border-top: 1px solid var(--hairline); }
+.bag-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; text-align: left; }
+.bag-row-button { min-height: 56px; padding: 10px 0; border-radius: var(--radius-s); }
+.bag-row-button:hover .bag-row-label { color: var(--accent); }
+.bag-row-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.bag-row-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; transition: color var(--dur) var(--ease); }
+.bag-row-label .chev { color: var(--text-3); transition: transform var(--dur) var(--ease); }
+.bag-row-label .chev[data-open="true"] { transform: rotate(180deg); }
+.bag-row-sub { font-size: 12px; color: var(--text-2); }
+.bag-amount { flex: none; font-weight: 500; }
+.bag-sublines { list-style: none; margin: 0; padding: 0; overflow: hidden; }
+.bag-subline { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; font-size: 13px; color: var(--text-2); }
+.bag-subline:last-child { padding-bottom: 14px; }
+.bag-subline > span:last-child { flex: none; }
+.bag-subtotals { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; padding: 16px 0; border-top: 1px solid var(--hairline); font-size: 14px; color: var(--text-2); }
+.bag-total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.bag-total-label { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.bag-total-amount { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.bag-note { margin-top: 10px; font-size: 12px; color: var(--text-2); }
+
 .review-list { list-style: none; margin: 0; padding: 0; }
 .review-list li + li { border-top: 1px solid var(--hairline); }
-.review-row { display: flex; justify-content: space-between; gap: 16px; width: 100%; padding: 12px 0; font-size: 14px; text-align: left; }
+.review-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 44px; padding: 10px 0; font-size: 15px; text-align: left; transition: color var(--dur) var(--ease); }
 .review-row:hover { color: var(--accent); }
-.review-meta { color: var(--text-2); font-size: 13px; }
+.review-meta { flex: none; color: var(--text-2); font-size: 13px; }
+
+/* Apple "Need a moment?" block. */
+.moment { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: var(--radius-l); background: var(--fill); }
+.moment-title { font-size: 15px; font-weight: 600; }
+.moment-text { margin-top: -8px; font-size: 13px; line-height: 1.45; color: var(--text-2); max-width: 52ch; }
+.moment .btn-fill { background: #fff; box-shadow: var(--ring-idle); }
+.moment .btn-fill:hover:not(:disabled) { background: #fff; box-shadow: inset 0 0 0 1px var(--border-strong); }
+.moment .load-inner { padding: 0; background: transparent; }
+.moment .load-text { background: #fff; }
+.moment-foot { padding-top: 12px; border-top: 1px solid var(--border); }
+.moment-reset { color: var(--text-2); }
+.moment-reset:hover { color: var(--error); }
+.moment-confirm { display: flex; flex-direction: column; gap: 10px; }
+.moment-confirm-text { font-size: 13px; color: var(--text); }
+
+@media (max-width: 520px) {
+  .bag-hero .step-title { font-size: 26px; }
+  .stat-value { font-size: 21px; }
+}

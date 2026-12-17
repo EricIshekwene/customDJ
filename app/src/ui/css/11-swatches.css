@@ -1,11 +1,34 @@
 /* ---------- swatches ---------- */
-.swatches { display: flex; flex-wrap: wrap; gap: 4px; }
-.swatch { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; transition: box-shadow var(--dur) var(--ease); cursor: pointer; }
-.swatch > span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); color: #fff; transition: transform var(--dur) var(--ease); }
+/* 28px round swatches; selected shows a white gap ring plus the accent ring (Apple colour dots, Wise card colours). */
+.swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 -4px; }
+.swatch { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; flex: none; }
+.swatch > span {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
 .swatch > span svg { mix-blend-mode: difference; }
-.swatch:hover > span { transform: scale(1.08); }
-.swatch[aria-pressed="true"], .swatch[data-on="true"] { box-shadow: 0 0 0 2px var(--accent); }
-.swatch-default > span { background: linear-gradient(135deg, #fff 46%, #d70015 46%, #d70015 54%, #fff 54%); }
+.swatch:hover > span { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), 0 0 0 2px var(--bg), 0 0 0 3px var(--border); }
+.swatch[aria-pressed="true"] > span, .swatch[data-on="true"] > span {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+/* "Default" is a labelled pill so it reads as a choice, not as a colour */
+.swatches .swatch-default {
+  display: inline-flex; align-items: center; gap: 6px; width: auto; height: 28px; margin: 4px 6px 4px 4px; padding: 0 12px 0 5px; border-radius: var(--pill);
+  background: var(--fill); font-size: 13px; font-weight: 500; color: var(--text);
+  transition: background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.swatches .swatch-default:hover { background: var(--fill-2); }
+.swatches .swatch-default > span, .swatches .swatch-default:hover > span, .swatches .swatch-default[aria-pressed="true"] > span {
+  width: 18px; height: 18px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+  background: linear-gradient(135deg, #fff 44%, #d70015 44%, #d70015 56%, #fff 56%);
+}
+.swatches .swatch-default[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
 .swatch-custom > span { background: conic-gradient(#ff2d55, #ffcc00, #34c759, #19d3ff, #5e5ce6, #ff2d55); }
 .swatch-custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
-.swatch-custom:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.swatch-custom:focus-within { outline: 2px solid var(--accent); outline-offset: 0; }
+@media (max-width: 719.98px) {
+  .swatches { gap: 0; }
+  .swatches .swatch-default { height: 36px; margin: 4px 8px 4px 4px; padding: 0 14px 0 8px; }
+  .swatches .swatch-default > span, .swatches .swatch-default:hover > span, .swatches .swatch-default[aria-pressed="true"] > span { width: 20px; height: 20px; }
+}

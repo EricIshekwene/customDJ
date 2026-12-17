@@ -82,7 +82,7 @@ export function Swatches({ label, value, allowDefault, onChange }: {
     <div className="swatches" role="group" aria-label={label}>
       {allowDefault && (
         <button type="button" className="swatch swatch-default" aria-pressed={current === ''} aria-label="Default" title="Default" onClick={() => onChange('', false)}>
-          <span />
+          <span />Default
         </button>
       )}
       {SWATCHES.map((s) => (

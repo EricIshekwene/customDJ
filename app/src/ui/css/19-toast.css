@@ -1,4 +1,15 @@
-/* ---------- toast ---------- */
+/* ---------- toast: dark pill at bottom centre, above the toolbar ---------- */
 .toast-layer { position: fixed; left: 0; right: 0; bottom: calc(84px + env(safe-area-inset-bottom)); display: flex; justify-content: center; pointer-events: none; z-index: 50; padding: 0 16px; }
-@media (min-width: 1024px) { .toast-layer { left: auto; width: max(440px, min(50vw, 640px)); } }
-.toast { padding: 12px 20px; border-radius: var(--pill); background: rgba(29, 29, 31, 0.92); color: #fff; font-size: 14px; font-weight: 500; box-shadow: var(--shadow-float); }
+@media (min-width: 720px) { .toast-layer { right: var(--panel-w); bottom: 80px; } }
+.toast {
+  display: inline-flex; align-items: center; gap: 14px; min-height: 40px; max-width: 100%; padding: 6px 18px; border-radius: 20px;
+  background: rgba(29, 29, 31, 0.96); color: #fff; font-size: 13px; font-weight: 500; pointer-events: auto;
+  box-shadow: var(--shadow-float), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.toast[data-action="true"] { padding-right: 6px; }
+.toast-action {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; height: 28px; padding: 0 12px 0 10px; border-radius: var(--pill);
+  font-size: 13px; font-weight: 600; color: #fff; background: rgba(255, 255, 255, 0.16); transition: background var(--dur) var(--ease);
+}
+.toast-action:hover { background: rgba(255, 255, 255, 0.26); }
+.toast-action:focus-visible { outline-color: #fff; }
