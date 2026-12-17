@@ -1,0 +1,193 @@
+/**
+ * SYSTEM — do the controls on top match the electronics and sockets inside?
+ * (standalone needs, headphone / mic / booth paths, master output, power budget, link, external inputs)
+ */
+import { estimatePowerW } from '../pricing/engine';
+import { COST } from '../pricing/costTable';
+import { hasCap } from '../resolve';
+import type { Rule, SystemSpec } from '../types';
+import { ALL_BASES, addFix, anyChannelHas, firstFree, hasAudio, isEmpty, isStandalone, issue, rule } from './util';
+
+const modeWord = (r: Parameters<Rule['check']>[0]): string => (r.build.system.mode === 'hybrid' ? 'hybrid' : 'standalone');
+
+const standaloneDisplay: Rule = rule('standalone.display', ALL_BASES, (r) => {
+  if (isEmpty(r) || !isStandalone(r) || hasCap(r, 'deck.display') || hasCap(r, 'display.main')) return [];
+  const fix = r.build.base === 'player'
+    ? addFix(r, 'deck-display', 'Add a deck display', { deck: r.decks[0] ?? 1 }) ?? addFix(r, 'main-display', 'Add a main display')
+    : addFix(r, 'main-display', 'Add a main display');
+  return [issue('standalone.display', {
+    severity: 'error', category: 'system',
+    title: 'Standalone playback needs a screen',
+    detail: `In ${modeWord(r)} mode there is no laptop to look at, so the unit needs its own display to show your tracks and waveforms.`,
+    fix,
+  })];
+});
+
+const standaloneBrowse: Rule = rule('standalone.browse', ALL_BASES, (r) => {
+  if (isEmpty(r) || !isStandalone(r) || r.globalCaps.has('browse.encoder') || hasCap(r, 'browse.encoder')) return [];
+  return [issue('standalone.browse', {
+    severity: 'error', category: 'system',
+    title: 'No way to choose a track',
+    detail: `In ${modeWord(r)} mode you pick music on the unit itself, so it needs a browse knob to scroll your library and load a track.`,
+    fix: addFix(r, 'browse', 'Add a browse section'),
+  })];
+});
+
+const standaloneMedia: Rule = rule('standalone.media', ALL_BASES, (r) => {
+  if (isEmpty(r) || !isStandalone(r) || r.build.system.mediaSlots >= 1) return [];
+  return [issue('standalone.media', {
+    severity: 'error', category: 'system',
+    title: 'Nowhere to plug in your music',
+    detail: `A ${modeWord(r)} unit plays from a USB stick or SD card, but this build has no media slot. Add at least one.`,
+    fix: { kind: 'setSystem', patch: { mediaSlots: 1 }, label: 'Add a USB media slot' },
+  })];
+});
+
+const standaloneAudio: Rule = rule('standalone.audio', ALL_BASES, (r) => {
+  if (isEmpty(r) || !isStandalone(r) || hasAudio(r)) return [];
+  const patch: Partial<SystemSpec> = { audio: '2-out' };
+  if (r.build.system.masterOut.length === 0) patch.masterOut = ['rca'];
+  return [issue('standalone.audio', {
+    severity: 'error', category: 'system',
+    title: 'Standalone playback needs a sound card',
+    detail: 'With no computer attached, the unit has to turn your tracks into sound itself. Add a built-in audio output.',
+    fix: { kind: 'setSystem', patch, label: 'Add a stereo audio output' },
+  })];
+});
+
+const headphoneSocket: Rule = rule('system.headphone-socket', ALL_BASES, (r) => {
+  if (!hasAudio(r) || r.build.system.headphones.length > 0) return [];
+  if (!r.globalCaps.has('mix.headphoneLevel') && !anyChannelHas(r, 'mix.cue')) return [];
+  return [issue('system.headphone-socket', {
+    severity: 'warning', category: 'system',
+    title: 'Headphone controls but no headphone socket',
+    detail: 'You have headphone cue controls on top, but nowhere to plug headphones in. Add a headphone socket.',
+    fix: { kind: 'setSystem', patch: { headphones: ['6.35', '3.5'] }, label: 'Add headphone sockets' },
+  })];
+});
+
+const headphonesNoAudio: Rule = rule('system.headphones-no-audio', ALL_BASES, (r) => {
+  if (hasAudio(r) || r.build.system.headphones.length === 0) return [];
+  const patch: Partial<SystemSpec> = { audio: '2-out' };
+  if (r.build.system.masterOut.length === 0) patch.masterOut = ['rca'];
+  return [issue('system.headphones-no-audio', {
+    severity: 'error', category: 'system',
+    title: 'Headphone socket with no sound card',
+    detail: 'A headphone socket needs a built-in sound card behind it, and this build has none. Add audio, or remove the socket in the system settings.',
+    fix: { kind: 'setSystem', patch, label: 'Add a stereo sound card' },
+  })];
+});
+
+const micInput: Rule = rule('system.mic-input', ALL_BASES, (r) => {
+  if (!hasAudio(r) || r.build.system.micInputs > 0 || !r.globalCaps.has('mix.micLevel')) return [];
+  return [issue('system.mic-input', {
+    severity: 'warning', category: 'system',
+    title: 'Mic controls but no mic input',
+    detail: 'There is a microphone level control on top, but no socket to plug a microphone into.',
+    fix: { kind: 'setSystem', patch: { micInputs: 1 }, label: 'Add a microphone input' },
+  })];
+});
+
+const micControl: Rule = rule('system.mic-control', ALL_BASES, (r) => {
+  if (isEmpty(r) || !hasAudio(r) || r.build.system.micInputs <= 0 || r.globalCaps.has('mix.micLevel')) return [];
+  return [issue('system.mic-control', {
+    severity: 'info', category: 'system',
+    title: 'Mic input with no mic level control',
+    detail: 'The microphone socket will work at a fixed level. Add a mic section if you want to set its volume from the faceplate.',
+    fix: addFix(r, 'mic', 'Add a mic section'),
+  })];
+});
+
+const boothOut: Rule = rule('system.booth-out', ALL_BASES, (r) => {
+  if (!hasAudio(r) || r.build.system.boothOut || !r.globalCaps.has('mix.boothLevel')) return [];
+  return [issue('system.booth-out', {
+    severity: 'warning', category: 'system',
+    title: 'Booth level knob but no booth output',
+    detail: 'The booth knob sets the volume of your own monitor speakers, but there is no booth output on the back to feed them.',
+    fix: { kind: 'setSystem', patch: { boothOut: true }, label: 'Add a booth output' },
+  })];
+});
+
+const boothControl: Rule = rule('system.booth-control', ALL_BASES, (r) => {
+  if (isEmpty(r) || !hasAudio(r) || !r.build.system.boothOut || r.globalCaps.has('mix.boothLevel')) return [];
+  return [issue('system.booth-control', {
+    severity: 'info', category: 'system',
+    title: 'Booth output with no booth level knob',
+    detail: 'Your monitor speakers will follow a fixed level. Add a booth knob to the master section if you want to turn them down separately.',
+  })];
+});
+
+const masterOut: Rule = rule('system.master-out', ALL_BASES, (r) => {
+  if (!hasAudio(r) || r.build.system.masterOut.length > 0) return [];
+  return [issue('system.master-out', {
+    severity: 'error', category: 'system',
+    title: 'No main output to the speakers',
+    detail: 'The build has a sound card but no master output socket, so there is nowhere to connect speakers or an amplifier.',
+    fix: { kind: 'setSystem', patch: { masterOut: ['rca'] }, label: 'Add an RCA master output' },
+  })];
+});
+
+const hasMotor = (r: Parameters<Rule['check']>[0]): boolean => r.primitives.some((p) => p.prim.kind === 'jog' && p.prim.motorized);
+
+const motorPower: Rule = rule('system.motor-power', ALL_BASES, (r) => {
+  if (r.build.system.power !== 'usb-bus' || !hasMotor(r)) return [];
+  const ids = [...new Set(r.primitives.filter((p) => p.prim.kind === 'jog' && p.prim.motorized).map((p) => p.moduleId))];
+  return [issue('system.motor-power', {
+    severity: 'error', category: 'system', moduleIds: ids,
+    title: "Motorized platters can't run from USB power",
+    detail: 'A spinning platter needs a strong motor, far more than a USB cable can supply. Switch to a power adapter.',
+    fix: { kind: 'setSystem', patch: { power: 'dc-adapter' }, label: 'Switch to a power adapter' },
+  })];
+});
+
+const powerBudget: Rule = rule('system.power-budget', ALL_BASES, (r) => {
+  if (isEmpty(r) || r.build.system.power !== 'usb-bus' || hasMotor(r)) return [];
+  const watts = estimatePowerW(r);
+  const shown = watts.toFixed(1);
+  if (watts > COST.power.usbCLimit) {
+    return [issue('system.power-budget', {
+      severity: 'error', category: 'system',
+      title: 'Too power-hungry for USB power',
+      detail: `This build draws about ${shown} W, more than the ${COST.power.usbCLimit} W a USB-C port can deliver. It needs its own power adapter.`,
+      fix: { kind: 'setSystem', patch: { power: 'dc-adapter' }, label: 'Switch to a power adapter' },
+    })];
+  }
+  if (watts > COST.power.usb2BusLimit) {
+    return [issue('system.power-budget', {
+      severity: 'warning', category: 'system',
+      title: 'Needs a USB-C port that can supply enough power',
+      detail: `This build draws about ${shown} W. Older USB ports give only ${COST.power.usb2BusLimit} W, so plug it into a USB-C port or use a power adapter.`,
+      fix: { kind: 'setSystem', patch: { power: 'dc-adapter' }, label: 'Switch to a power adapter' },
+    })];
+  }
+  return [];
+});
+
+const linkController: Rule = rule('system.link-controller', ALL_BASES, (r) => {
+  if (!r.build.system.link || r.build.system.mode !== 'controller') return [];
+  return [issue('system.link-controller', {
+    severity: 'info', category: 'system',
+    title: 'Network link is not used in controller mode',
+    detail: 'The link port syncs standalone players with each other. With a laptop running the show, the software handles that, so you could drop it.',
+    fix: { kind: 'setSystem', patch: { link: false }, label: 'Remove the link port' },
+  })];
+});
+
+const inputsNoChannels: Rule = rule('system.inputs-no-channels', ALL_BASES, (r) => {
+  const { lineInputs, phonoInputs } = r.build.system;
+  if (isEmpty(r) || !hasAudio(r) || lineInputs + phonoInputs <= 0 || r.channels.length > 0) return [];
+  const ch = firstFree(r.channels);
+  return [issue('system.inputs-no-channels', {
+    severity: 'warning', category: 'system',
+    title: 'External inputs but no channel strips',
+    detail: 'You have inputs for turntables or players on the back, but no channel strip to control their volume and EQ.',
+    fix: addFix(r, 'channel-strip', `Add a channel strip for channel ${ch}`, { channel: ch }),
+  })];
+});
+
+export const systemRules: Rule[] = [
+  standaloneDisplay, standaloneBrowse, standaloneMedia, standaloneAudio,
+  headphonesNoAudio, masterOut, motorPower, powerBudget,
+  headphoneSocket, micInput, boothOut, inputsNoChannels,
+  micControl, boothControl, linkController,
+];

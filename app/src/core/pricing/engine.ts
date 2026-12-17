@@ -1,5 +1,334 @@
-import type { PriceBreakdown, ResolvedBuild } from '../types';
-// STUB — replaced by the pricing-engine task.
-export function priceBuild(_r: ResolvedBuild): PriceBreakdown {
-  return { lines: [], parts: 0, assembly: 0, margin: 0, total: 0, low: 0, high: 0, weightKg: 0, powerW: 0, anchors: [] };
+/**
+ * PRICING ENGINE — turns a resolved build into an itemised ESTIMATE, a weight and a power draw.
+ *
+ * Every number comes from COST (core/pricing/costTable.ts); this file only holds the formulas.
+ *   parts    = sum of every non-assembly line (bill of materials)
+ *   assembly = sum of the assembly lines (labour, test, packaging)
+ *   total    = (parts + assembly) × COST.margin.multiplier, rounded to the nearest $10
+ *   margin   = total − parts − assembly
+ * Pure and total: never throws, never returns NaN, works on an empty build.
+ */
+import { isControl, screenAreaSqIn, screenDiagonalIn } from '../primitives';
+import { deriveConnectors } from '../system';
+import type { Connector, PriceBreakdown, PriceLine, Primitive, ResolvedBuild } from '../types';
+import { ANCHORS } from './anchors';
+import { COST } from './costTable';
+
+/** finite number or 0 — keeps bad input (NaN sizes, missing table keys) out of the totals */
+const fin = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+const pos = (v: unknown): number => Math.max(0, fin(v));
+const cents = (v: number): number => Math.round(fin(v) * 100) / 100;
+const round10 = (v: number): number => Math.round(fin(v) / 10) * 10;
+/** safe lookup in a cost sub-table by a key that came from user data */
+const pick = (table: Record<string, number>, key: string): number => fin(table[key]);
+
+/** LEDs assumed in a knob / encoder light ring, and LED spacing on a touch strip (mm) */
+const RING_LEDS = 11;
+const STRIP_LED_PITCH = 8;
+/** area of the small round display in a jog centre, in² */
+const JOG_LCD_SQIN = 2.4;
+
+/* ------------------------------------------------------------------ */
+/* Per-primitive cost                                                   */
+/* ------------------------------------------------------------------ */
+
+function jogAssemblyCost(diameter: number): number {
+  const steps = COST.jog.assembly;
+  for (const s of steps) if (diameter <= s.maxDiameter) return fin(s.cost);
+  return steps.length ? fin(steps[steps.length - 1].cost) : 0;
+}
+
+/** Estimated parts cost (USD) of one primitive. Labels are print only and cost nothing. */
+export function pricePrimitive(p: Primitive): number {
+  switch (p.kind) {
+    case 'button':
+      return cents(pick(COST.button.style, p.style) + pick(COST.button.led, p.led));
+    case 'pad':
+      return cents(fin(COST.pad.base) + pick(COST.pad.led, p.led) + (p.velocity ? fin(COST.pad.velocity) : 0) + pick(COST.pad.material, p.material));
+    case 'knob':
+      return cents(fin(COST.knob.pot) + (p.detent ? fin(COST.knob.detent) : 0) + (p.ledRing ? fin(COST.knob.ledRing) : 0) + pick(COST.knob.cap, p.cap));
+    case 'encoder':
+      return cents(fin(COST.encoder.base) + (p.push ? fin(COST.encoder.push) : 0) + (p.ledRing ? fin(COST.encoder.ledRing) : 0) + pick(COST.encoder.cap, p.cap));
+    case 'fader': {
+      const tech = (COST.fader.tech as Record<string, { base: number; perMm: number }>)[p.tech];
+      return cents(fin(tech?.base) + fin(tech?.perMm) * pos(p.travel) + pick(COST.fader.cap, p.cap));
+    }
+    case 'jog':
+      return cents(
+        jogAssemblyCost(pos(p.diameter)) + pick(COST.jog.top, p.top) + pick(COST.jog.side, p.side) + pick(COST.jog.ring, p.ring)
+        + pick(COST.jog.center, p.center) + (p.motorized ? fin(COST.jog.motorized) : 0) + (p.tensionAdjust ? fin(COST.jog.tensionAdjust) : 0),
+      );
+    case 'screen': {
+      const area = screenAreaSqIn(pos(p.w), pos(p.h));
+      return cents(fin(COST.screen.base) + fin(COST.screen.perSqIn) * area + (p.touch ? fin(COST.screen.touchPerSqIn) * area : 0));
+    }
+    case 'meter':
+      return cents(fin(COST.meter.perSegment) * pos(p.segments) * (p.stereo ? fin(COST.meter.stereoMultiplier) : 1));
+    case 'touchstrip':
+      return cents(fin(COST.touchstrip.base) + fin(COST.touchstrip.perMm) * pos(p.length) + (p.leds ? fin(COST.touchstrip.leds) : 0));
+    case 'switch':
+      return cents(pick(COST.switch, p.style));
+    case 'label':
+      return 0;
+    default:
+      return 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Line descriptions: identical parts share one line                     */
+/* ------------------------------------------------------------------ */
+
+interface PartDesc { group: PriceLine['group']; one: string; many: string }
+
+const cap1 = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+const LED_WORD = { none: '', single: 'backlit ', rgb: 'RGB ' } as const;
+const mm = (v: number): string => `${Math.round(pos(v))} mm`;
+
+function describe(p: Primitive): PartDesc | null {
+  switch (p.kind) {
+    case 'button': {
+      const style = { rubber: 'rubber button', hard: 'hard-cap button', tact: 'mini button', arcade: 'arcade button' }[p.style] ?? 'button';
+      const one = cap1(`${LED_WORD[p.led] ?? ''}${style}`);
+      return { group: 'controls', one, many: `${one}s` };
+    }
+    case 'pad': {
+      const mat = p.material === 'translucent' ? 'translucent ' : p.material === 'hard' ? 'hard-cap ' : '';
+      const one = cap1(`${LED_WORD[p.led] ?? ''}${mat}${p.velocity ? 'velocity ' : ''}performance pad`);
+      return { group: 'controls', one, many: `${one}s` };
+    }
+    case 'knob': {
+      const capName = { 'soft-touch': 'soft-touch', chroma: 'chrome-cap', aluminum: 'aluminum', fat: 'large', slim: 'slim', pointer: 'pointer' }[p.cap] ?? '';
+      const tail = p.ledRing ? ' with light ring' : '';
+      return { group: 'controls', one: cap1(`${capName} knob${tail}`.trim()), many: cap1(`${capName} knobs${tail}`.trim()) };
+    }
+    case 'encoder': {
+      const capName = { 'soft-touch': 'soft-touch', aluminum: 'aluminum', knurled: 'knurled metal' }[p.cap] ?? '';
+      const kind = p.push ? 'push encoder' : 'encoder';
+      const tail = p.ledRing ? ' with light ring' : '';
+      return { group: 'controls', one: cap1(`${capName} ${kind}${tail}`.trim()), many: cap1(`${capName} ${kind}s${tail}`.trim()) };
+    }
+    case 'fader': {
+      const tech = { carbon: 'standard', 'conductive-plastic': 'pro', magnetic: 'magnetic' }[p.tech] ?? '';
+      const what = p.cap === 'cross' || p.role === 'xfader' ? 'crossfader' : p.cap === 'tempo' || p.role === 'tempo' ? 'tempo fader' : 'line fader';
+      return { group: 'controls', one: cap1(`${tech} ${what}, ${mm(p.travel)}`.trim()), many: cap1(`${tech} ${what}s, ${mm(p.travel)}`.trim()) };
+    }
+    case 'jog': {
+      const what = p.motorized ? 'motorized platter' : 'jog wheel';
+      const extras = [p.top === 'vinyl' ? 'vinyl top' : p.top === 'acrylic' ? 'acrylic top' : p.top === 'touch-metal' ? 'metal touch top' : '',
+        p.center === 'lcd' ? 'centre display' : '', p.ring !== 'none' ? 'light ring' : ''].filter(Boolean);
+      const tail = extras.length ? ` (${extras.join(', ')})` : '';
+      return { group: 'jogs', one: `${mm(p.diameter)} ${what}${tail}`, many: `${mm(p.diameter)} ${what}s${tail}` };
+    }
+    case 'screen': {
+      const diag = screenDiagonalIn(pos(p.w), pos(p.h)).toFixed(1);
+      const what = p.touch ? 'touchscreen' : 'display';
+      return { group: 'screens', one: `${diag}-inch ${what}`, many: `${diag}-inch ${what}s` };
+    }
+    case 'meter':
+      return { group: 'controls', one: `${pos(p.segments)}-segment ${p.stereo ? 'stereo ' : ''}level meter`, many: `${pos(p.segments)}-segment ${p.stereo ? 'stereo ' : ''}level meters` };
+    case 'touchstrip':
+      return { group: 'controls', one: p.leds ? 'Lit touch strip' : 'Touch strip', many: p.leds ? 'Lit touch strips' : 'Touch strips' };
+    case 'switch': {
+      const names = { toggle: ['Toggle switch', 'Toggle switches'], slide: ['Slide switch', 'Slide switches'], rotary: ['Rotary selector', 'Rotary selectors'], paddle: ['Effect paddle', 'Effect paddles'] } as const;
+      const n = names[p.style] ?? ['Switch', 'Switches'];
+      return { group: 'controls', one: n[0], many: n[1] };
+    }
+    default:
+      return null;
+  }
+}
+
+const slug = (s: string): string => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const CONNECTOR_LABEL: Record<Connector, [string, string]> = {
+  'usb-c': ['USB-C port', 'USB-C ports'],
+  'usb-b': ['USB-B port', 'USB-B ports'],
+  'usb-a': ['USB media port', 'USB media ports'],
+  sd: ['SD card slot', 'SD card slots'],
+  'xlr-pair': ['Balanced XLR output pair', 'Balanced XLR output pairs'],
+  'rca-pair': ['RCA output pair', 'RCA output pairs'],
+  'trs-pair': ['Balanced jack output pair', 'Balanced jack output pairs'],
+  'phones-6.35': ['6.35 mm headphone socket', '6.35 mm headphone sockets'],
+  'phones-3.5': ['3.5 mm headphone socket', '3.5 mm headphone sockets'],
+  'mic-combo': ['Microphone combo socket', 'Microphone combo sockets'],
+  'rca-in-pair': ['RCA input pair', 'RCA input pairs'],
+  ethernet: ['Network link port', 'Network link ports'],
+  'dc-in': ['DC power socket', 'DC power sockets'],
+  iec: ['Mains power inlet', 'Mains power inlets'],
+  'ground-post': ['Turntable ground post', 'Turntable ground posts'],
+};
+
+const MATERIAL_NAME = { abs: 'ABS', polycarbonate: 'Polycarbonate', aluminum: 'Aluminum', steel: 'Steel' } as const;
+
+/* ------------------------------------------------------------------ */
+/* Power and weight                                                     */
+/* ------------------------------------------------------------------ */
+
+const standaloneLike = (r: ResolvedBuild): boolean => r.build.system.mode === 'standalone' || r.build.system.mode === 'hybrid';
+
+function areaCm2(r: ResolvedBuild): number {
+  return (pos(r.build.chassis.width) * pos(r.build.chassis.depth)) / 100;
+}
+
+/** Estimated worst-case power draw in watts (everything lit). Drives the USB bus-power rules. */
+export function estimatePowerW(r: ResolvedBuild): number {
+  const P = COST.power;
+  const led = (mode: string): number => (mode === 'rgb' ? fin(P.perLedRgb) : mode === 'single' ? fin(P.perLedSingle) : 0);
+  let w = fin(P.base);
+  for (const { prim: p } of r.primitives) {
+    switch (p.kind) {
+      case 'button':
+      case 'pad': w += led(p.led); break;
+      case 'knob':
+      case 'encoder': if (p.ledRing) w += RING_LEDS * fin(P.perLedSingle); break;
+      case 'meter': w += pos(p.segments) * (p.stereo ? 2 : 1) * fin(P.perLedSingle); break;
+      case 'touchstrip': if (p.leds) w += Math.round(pos(p.length) / STRIP_LED_PITCH) * fin(P.perLedSingle); break;
+      case 'screen': w += screenAreaSqIn(pos(p.w), pos(p.h)) * fin(P.perScreenSqIn); break;
+      case 'jog':
+        if (p.ring !== 'none') w += fin(P.jogRing);
+        if (p.center === 'lcd') w += JOG_LCD_SQIN * fin(P.perScreenSqIn);
+        if (p.motorized) w += fin(P.motorizedJog);
+        break;
+      default: break;
+    }
+  }
+  w += pick(P.audio, r.build.system.audio);
+  if (standaloneLike(r)) w += fin(P.standaloneCompute);
+  return Math.round(fin(w) * 100) / 100;
+}
+
+/** Estimated weight in kg: shell + faceplate by footprint and material, electronics, controls, jogs, screens. */
+export function estimateWeightKg(r: ResolvedBuild): number {
+  const W = COST.weight;
+  const c = r.build.chassis;
+  const area = areaCm2(r);
+  // the shell is roughly 70 % of the enclosure mass, the faceplate panel the rest
+  let kg = area * (0.7 * pick(W.bodyPerCm2, c.material) + 0.3 * pick(W.bodyPerCm2, c.faceMaterial));
+  kg += fin(W.electronicsBase);
+  for (const { prim: p } of r.primitives) {
+    if (isControl(p)) kg += fin(W.perControl);
+    if (p.kind === 'jog') kg += pos(p.diameter) * fin(W.perJogByDiameterMm) + (p.motorized ? fin(W.motorizedJog) : 0);
+    if (p.kind === 'screen') kg += screenAreaSqIn(pos(p.w), pos(p.h)) * fin(W.perScreenSqIn);
+  }
+  if (standaloneLike(r)) kg += fin(W.standaloneCompute);
+  return Math.round(fin(kg) * 100) / 100;
+}
+
+/* ------------------------------------------------------------------ */
+/* The estimate                                                         */
+/* ------------------------------------------------------------------ */
+
+export function priceBuild(r: ResolvedBuild): PriceBreakdown {
+  const { chassis, system, engravings, base } = r.build;
+  const lines: PriceLine[] = [];
+  const add = (group: PriceLine['group'], id: string, label: string, qty: number, cost: number): void => {
+    lines.push({ id: `${group}:${id}`, label, group, qty, cost: cents(cost) });
+  };
+
+  /* controls, jogs, screens — identical parts merged into one line */
+  const merged = new Map<string, { desc: PartDesc; qty: number; cost: number }>();
+  let controls = 0;
+  let jogs = 0;
+  const jogTexts: string[] = [];
+  for (const { prim } of r.primitives) {
+    if (isControl(prim)) controls += 1;
+    if (prim.kind === 'jog') {
+      jogs += 1;
+      if (prim.engraving && prim.engraving.trim()) jogTexts.push(prim.engraving);
+    }
+    const desc = describe(prim);
+    if (!desc) continue;
+    const key = `${desc.group}:${slug(desc.one)}`;
+    const cur = merged.get(key);
+    if (cur) { cur.qty += 1; cur.cost += pricePrimitive(prim); } else merged.set(key, { desc, qty: 1, cost: pricePrimitive(prim) });
+  }
+  const groupOrder: Array<PriceLine['group']> = ['jogs', 'screens', 'controls'];
+  for (const g of groupOrder) {
+    const rows = [...merged.entries()].filter(([, v]) => v.desc.group === g).sort((a, b) => b[1].cost - a[1].cost);
+    for (const [key, v] of rows) add(g, key.slice(g.length + 1), v.qty > 1 ? v.desc.many : v.desc.one, v.qty, v.cost);
+  }
+
+  /* chassis */
+  const area = areaCm2(r);
+  const bodyT = (COST.chassis.body as Record<string, { base: number; perCm2: number }>)[chassis.material];
+  const faceT = (COST.chassis.faceplate as Record<string, { base: number; perCm2: number }>)[chassis.faceMaterial];
+  add('chassis', 'body', `${MATERIAL_NAME[chassis.material] ?? 'Custom'} body shell`, 1, fin(bodyT?.base) + fin(bodyT?.perCm2) * area);
+  add('chassis', 'faceplate', `${MATERIAL_NAME[chassis.faceMaterial] ?? 'Custom'} faceplate`, 1, fin(faceT?.base) + fin(faceT?.perCm2) * area);
+  add('chassis', 'hardware', 'Feet, screws and hardware', 1, fin(COST.chassis.feetAndHardware));
+
+  /* finish: surface finishes, side cheeks, skin, engraving */
+  const bodyFinish = pick(COST.chassis.finish, chassis.finish);
+  const faceFinish = pick(COST.chassis.finish, chassis.faceFinish);
+  if (bodyFinish > 0) add('finish', 'body-finish', `${cap1(chassis.finish)} body finish`, 1, bodyFinish);
+  if (faceFinish > 0) add('finish', 'face-finish', `${cap1(chassis.faceFinish)} faceplate finish`, 1, faceFinish);
+  if (chassis.sideCheeks !== 'none') {
+    const name = { wood: 'Wood side cheeks', aluminum: 'Aluminum side cheeks', color: 'Colour side cheeks' }[chassis.sideCheeks] ?? 'Side cheeks';
+    add('finish', 'cheeks', name, 2, pick(COST.chassis.cheeks, chassis.sideCheeks));
+  }
+  if (chassis.skin && chassis.skin.pattern !== 'none') add('finish', 'skin', 'Printed faceplate skin', 1, fin(COST.chassis.skin));
+  const texts = [...(engravings ?? []).map((e) => e.text ?? ''), ...jogTexts].filter((t) => t.trim().length > 0);
+  if (texts.length > 0) {
+    const chars = texts.reduce((n, t) => n + t.replace(/\s/g, '').length, 0);
+    add('finish', 'engraving', texts.length > 1 ? 'Custom engravings' : 'Custom engraving', texts.length,
+      fin(COST.chassis.engraving.setup) + fin(COST.chassis.engraving.perChar) * chars);
+  }
+
+  /* electronics */
+  const E = COST.electronics;
+  add('electronics', 'main-board', 'Main control board', 1, fin(E.mainBoard));
+  if (controls > 0) add('electronics', 'control-scan', 'Control scanning and LED drivers', controls, fin(E.perControl) * controls);
+  if (system.audio !== 'none') {
+    const name = { '2-out': 'Built-in sound card (2 out)', '4-out': 'Built-in sound card (4 out)', '4-in-4-out': 'Built-in sound card (4 in / 4 out)' }[system.audio] ?? 'Built-in sound card';
+    add('electronics', 'audio', name, 1, pick(E.audio, system.audio));
+  }
+  if (standaloneLike(r)) add('electronics', 'compute', 'Standalone player computer', 1, fin(E.standaloneCompute));
+  const psu = pick(E.power, system.power);
+  if (psu > 0) add('electronics', 'power', system.power === 'internal-psu' ? 'Internal power supply' : 'External power adapter', 1, psu);
+  if (system.link) add('electronics', 'link', 'Network link interface', 1, fin(E.link));
+
+  /* I/O sockets and input stages */
+  const sockets = new Map<Connector, number>();
+  for (const c of deriveConnectors(system)) sockets.set(c.connector, (sockets.get(c.connector) ?? 0) + 1);
+  for (const [connector, qty] of sockets) {
+    const names = CONNECTOR_LABEL[connector] ?? ['Socket', 'Sockets'];
+    add('io', connector, qty > 1 ? names[1] : names[0], qty, pick(COST.io, connector) * qty);
+  }
+  if (system.audio !== 'none') {
+    const phono = Math.round(pos(system.phonoInputs));
+    const mic = Math.round(pos(system.micInputs));
+    if (phono > 0) add('io', 'phono-preamp', phono > 1 ? 'Turntable (phono) preamps' : 'Turntable (phono) preamp', phono, fin(COST.io.phonoPreamp) * phono);
+    if (mic > 0) add('io', 'mic-preamp', mic > 1 ? 'Microphone preamps' : 'Microphone preamp', mic, fin(COST.io.micPreamp) * mic);
+  }
+
+  /* assembly */
+  const A = COST.assembly;
+  add('assembly', 'base', 'Hand assembly', 1, fin(A.base));
+  if (controls > 0) add('assembly', 'controls', 'Fitting and wiring controls', controls, fin(A.perControl) * controls);
+  if (jogs > 0) add('assembly', 'jogs', 'Jog wheel fitting and calibration', jogs, fin(A.perJog) * jogs);
+  add('assembly', 'qa', 'Testing and quality check', 1, fin(A.testAndQa));
+  add('assembly', 'packaging', 'Packaging', 1, fin(A.packaging));
+
+  /* totals */
+  let parts = 0;
+  let assembly = 0;
+  for (const l of lines) {
+    if (l.group === 'assembly') assembly += l.cost; else parts += l.cost;
+  }
+  parts = cents(parts);
+  assembly = cents(assembly);
+  const multiplier = fin(COST.margin.multiplier) || 1;
+  const total = round10((parts + assembly) * multiplier);
+  const margin = cents(total - parts - assembly);
+  const low = Math.min(total, round10(total * fin(COST.margin.lowBand)));
+  const high = Math.max(total, round10(total * fin(COST.margin.highBand)));
+
+  const anchors = ANCHORS
+    .filter((a) => a.base === base && Number.isFinite(a.price))
+    .sort((a, b) => Math.abs(a.price - total) - Math.abs(b.price - total))
+    .slice(0, 3)
+    .sort((a, b) => a.price - b.price)
+    .map((a) => ({ label: a.label, price: a.price }));
+
+  return { lines, parts, assembly, margin, total, low, high, weightKg: estimateWeightKg(r), powerW: estimatePowerW(r), anchors };
 }

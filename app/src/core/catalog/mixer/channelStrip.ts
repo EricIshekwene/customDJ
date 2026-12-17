@@ -1,0 +1,142 @@
+import type { Capability, FaderPrim, ModuleDef } from '../../types';
+import { bool, color, colorOr, num, opt, range, select, str, toggle } from '../helpers';
+import {
+  FADER_TECHS, KNOB_CAPS, clamp, faderTechParam, finish, hgroup, item, knobCapParam, knobColorParam, labelItem, pick, presetOr, vgroup,
+} from './kit';
+import type { Item } from './kit';
+
+const EQ_BANDS: Record<string, Array<{ id: string; legend: string }>> = {
+  '2': [{ id: 'eq-hi', legend: 'HI' }, { id: 'eq-low', legend: 'LOW' }],
+  '3': [{ id: 'eq-hi', legend: 'HI' }, { id: 'eq-mid', legend: 'MID' }, { id: 'eq-low', legend: 'LOW' }],
+  '4': [{ id: 'eq-hi', legend: 'HI' }, { id: 'eq-himid', legend: 'HI MID' }, { id: 'eq-lowmid', legend: 'LOW MID' }, { id: 'eq-low', legend: 'LOW' }],
+  isolator: [{ id: 'eq-hi', legend: 'HI' }, { id: 'eq-mid', legend: 'MID' }, { id: 'eq-low', legend: 'LOW' }],
+};
+
+export const channelStrip: ModuleDef = {
+  type: 'channel-strip',
+  name: 'Channel strip',
+  category: 'mixer',
+  scope: 'channel',
+  unique: true,
+  blurb: 'One mixer channel from top to bottom: trim, EQ, filter, headphone cue and the volume fader.',
+  origin: '4-channel club mixers',
+  suggestedFor: ['mixer', 'controller'],
+  params: [
+    select('width', 'Strip width', 'Size', '44', [
+      opt('38', 'Narrow (38 mm)', 'Fits four channels in a compact controller'),
+      opt('44', 'Standard (44 mm)', 'Club mixer spacing'),
+      opt('50', 'Wide (50 mm)', 'Extra finger room between channels'),
+      opt('custom', 'Custom'),
+    ], { help: 'How far apart neighbouring channels sit.' }),
+    range('widthMm', 'Exact strip width', 'Size', 44, 36, 52, 1, 'mm', { visibleIf: { key: 'width', in: ['custom'] } }),
+    select('eq', 'EQ', 'Layout', '3', [
+      opt('2', '2-band', 'High and low only'),
+      opt('3', '3-band', 'High, mid, low: the standard'),
+      opt('4', '4-band', 'Two mids for surgical mixing'),
+      opt('isolator', '3-band isolator', 'Bigger knobs that cut each band to silence'),
+    ], { help: 'How many tone knobs each channel gets.' }),
+    toggle('trim', 'Trim knob', 'Layout', true, { help: 'Matches the loudness of quiet and loud tracks before the fader.' }),
+    toggle('filter', 'Filter knob', 'Layout', true, { help: 'One big knob: left cuts the highs, right cuts the lows.' }),
+    toggle('filterRing', 'Filter light ring', 'Extras', false, { help: 'A ring of light around the filter knob that shows when it is off centre.', visibleIf: { key: 'filter', in: [true] } }),
+    toggle('cue', 'Headphone cue button', 'Layout', true, { help: 'Sends this channel to your headphones.' }),
+    select('level', 'Volume control', 'Layout', 'fader', [
+      opt('fader', 'Line fader', 'Slide up and down, the standard'),
+      opt('rotary', 'Rotary knob', 'A big volume knob for long, smooth blends'),
+    ]),
+    select('travel', 'Fader length', 'Size', '60', [
+      opt('45', '45 mm', 'Short, quick cuts'),
+      opt('60', '60 mm', 'Club standard'),
+      opt('custom', 'Custom'),
+    ], { help: 'How far the volume fader travels.', visibleIf: { key: 'level', in: ['fader'] } }),
+    range('travelMm', 'Exact fader travel', 'Size', 60, 30, 100, 1, 'mm', { visibleIf: { key: 'travel', in: ['custom'] } }),
+    select('meter', 'Level meter', 'Extras', '10', [
+      opt('none', 'None'),
+      opt('5', '5 LEDs'),
+      opt('10', '10 LEDs'),
+      opt('15', '15 LEDs', 'Fine resolution for precise gain staging'),
+    ], { help: 'A column of LEDs that shows how loud this channel is.' }),
+    toggle('inputSelect', 'Input switch', 'Extras', false, { help: 'Switches the channel between sources, for example deck or turntable.' }),
+    toggle('xfAssign', 'Crossfader assign switch', 'Extras', false, { help: 'Puts the channel on side A or B of the crossfader, or bypasses it.' }),
+    toggle('fxAssign', 'FX assign button', 'Extras', false, { help: 'Sends this channel to the effects section.' }),
+    select('faderCap', 'Fader cap', 'Feel', 'line', [
+      opt('line', 'Standard'), opt('fat', 'Fat', 'Wide cap, easy to grab'), opt('slim', 'Slim', 'Narrow cap for fingertip moves'),
+    ], { level: 'advanced' }),
+    faderTechParam('faderTech', 'Fader type', 'conductive-plastic'),
+    knobCapParam(),
+    knobColorParam(),
+    color('faderCapColor', 'Fader cap colour'),
+  ],
+  layout(p, ctx) {
+    const width = presetOr(p, 'width', 'widthMm', 44, 36, 52);
+    const eq = pick(p, 'eq', ['2', '3', '4', 'isolator'] as const, '3');
+    const cap = pick(p, 'knobCap', KNOB_CAPS, 'soft-touch');
+    const knobColor = colorOr(p, 'knobColor');
+    const rotary = str(p, 'level', 'fader') === 'rotary';
+    const travel = presetOr(p, 'travel', 'travelMm', 60, 30, 100);
+    const segs = str(p, 'meter', '10') === 'none' ? 0 : clamp(num(p, 'meter', 10), 3, 30);
+    const provides: Capability[] = ['mix.channelFader'];
+    const rows: Item[] = [labelItem('title', ctx.channel ? `CH ${ctx.channel}` : 'CH')];
+
+    if (bool(p, 'inputSelect')) {
+      rows.push(item({ id: 'input', kind: 'switch', style: 'toggle', positions: 2, w: 8, h: 14, role: 'input-select', legend: 'INPUT' }));
+    }
+    if (bool(p, 'trim', true)) {
+      provides.push('mix.trim');
+      rows.push(item({ id: 'trim', kind: 'knob', diameter: 13, height: 13, cap, detent: false, value: 0.55, color: knobColor, role: 'trim', legend: 'TRIM' }));
+    }
+    provides.push('mix.eq');
+    const iso = eq === 'isolator';
+    for (const band of EQ_BANDS[eq]) {
+      rows.push(item({
+        id: band.id, kind: 'knob', diameter: iso ? 20 : 15, height: iso ? 16 : 14, cap, detent: true, value: 0.5,
+        color: knobColor, role: band.id, legend: band.legend,
+      }));
+    }
+    if (bool(p, 'filter', true)) {
+      provides.push('mix.filter');
+      rows.push(item({
+        id: 'filter', kind: 'knob', diameter: 22, height: 16, cap: cap === 'soft-touch' || cap === 'slim' ? 'fat' : cap, detent: true, value: 0.5,
+        color: knobColor, ledRing: bool(p, 'filterRing'), role: 'filter', legend: 'FILTER',
+      }));
+    }
+    if (bool(p, 'cue', true)) {
+      provides.push('mix.cue');
+      rows.push(item({
+        id: 'cue', kind: 'button', w: 22, h: 13, shape: 'rect', style: 'rubber', led: 'single', lit: ctx.channel === 1,
+        icon: 'headphones', role: 'cue-select', legend: 'CUE', legendPos: 'on',
+      }));
+    }
+    if (bool(p, 'fxAssign')) {
+      provides.push('mix.fxAssign');
+      rows.push(item({ id: 'fx-assign', kind: 'button', w: 18, h: 10, shape: 'rect', style: 'rubber', led: 'single', role: 'fx-assign', legend: 'FX', legendPos: 'on' }));
+    }
+    if (bool(p, 'xfAssign')) {
+      provides.push('mix.crossfaderAssign');
+      rows.push(item({ id: 'xf-assign', kind: 'switch', style: 'slide', positions: 3, w: 14, h: 6, role: 'xfader-assign', legend: 'A THRU B' }));
+    }
+
+    if (segs > 0) provides.push('mix.meter');
+    if (rotary) {
+      const inner = width - 12;
+      if (segs > 0) {
+        rows.push(item({ id: 'meter', kind: 'meter', segments: segs, w: inner, h: 5, orientation: 'horizontal', stereo: false, role: 'meter-channel', legendPos: 'none' }));
+      }
+      rows.push(item({
+        id: 'volume', kind: 'knob', diameter: Math.min(34, inner), height: 20, cap: cap === 'pointer' ? 'pointer' : cap === 'aluminum' ? 'aluminum' : 'fat',
+        detent: false, value: 0.7, color: knobColor, role: 'channel-fader', legend: 'LEVEL',
+      }));
+    } else {
+      const fader = item({
+        id: 'fader', kind: 'fader', travel, orientation: 'vertical', cap: pick(p, 'faderCap', ['line', 'fat', 'slim'] as const, 'line') as FaderPrim['cap'],
+        tech: pick(p, 'faderTech', FADER_TECHS, 'conductive-plastic'), value: 0.75, scale: true, capColor: colorOr(p, 'faderCapColor'),
+        role: 'channel-fader', legendPos: 'none',
+      });
+      const meter = segs > 0 && item({
+        id: 'meter', kind: 'meter', segments: segs, w: width < 40 ? 4 : 5, h: travel + 10, orientation: 'vertical', stereo: false,
+        role: 'meter-channel', legendPos: 'none',
+      });
+      rows.push(hgroup([fader, meter], 4));
+    }
+    return finish(vgroup(rows, 8), provides, ctx, { minW: width });
+  },
+};
