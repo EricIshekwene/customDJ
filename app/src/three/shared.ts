@@ -4,6 +4,7 @@
  */
 import type { CameraControls } from '@react-three/drei';
 import { useEffect, useMemo } from 'react';
+import { invalidate } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { ChassisFinish, ChassisMaterial } from '../core/types';
 
@@ -39,9 +40,14 @@ export const stageHandles = {
   memory: null as (() => Record<string, number>) | null,
   /** renders one frame and returns a PNG data URL of the stage (set by Stage; used by Review "Save picture") */
   snapshot: null as (() => string) | null,
+  /** renderer counters: frames drawn so far, draw calls / triangles of the last frame, shader programs (dev / tests) */
+  stats: null as (() => { frame: number; calls: number; triangles: number; programs: number }) | null,
+  /** request a redraw (the canvas only draws on demand); `frames` keeps it drawing for at least that many frames */
+  invalidate: (frames = 2): void => wake(frames),
 };
 export function touchShadows(seconds = 1.4): void {
   live.shadowUntil = Math.max(live.shadowUntil, live.now + seconds);
+  wake(3);
 }
 
 /* ---------------- generic caches with LRU eviction ---------------- */
@@ -363,4 +369,24 @@ export function useHalo(color: string, k: number, play?: { key?: string; on: num
     return () => { halos.delete(rec); rec.mat.dispose(); };
   }, [rec]);
   return rec.mat;
+}
+
+/* ---------------- on-demand drawing ---------------- */
+
+/** frames still owed after the last change (counted down by the ticker in Stage) */
+export const demand = { frames: 0, clock: null as THREE.Clock | null, last: 0, scheduled: false };
+/**
+ * Something changed: draw, and keep drawing for at least `frames` frames so every eased value gets going.
+ * Animations call this every frame until they reach their goal; when nobody calls it the canvas stops drawing.
+ */
+export function wake(frames = 2): void {
+  // waking from idle: drop the idle time from the clock, so the first frame is a normal short step (camera moves would otherwise jump to their end)
+  if (!demand.scheduled && demand.clock && performance.now() - demand.last > 250) demand.clock.getDelta();
+  demand.scheduled = true;
+  if (frames > demand.frames) demand.frames = frames;
+  invalidate();
+}
+/** true when two colours still differ visibly (an eased colour has not arrived yet) */
+export function colorFar(a: THREE.Color, b: THREE.Color): boolean {
+  return Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b) > 0.003;
 }
