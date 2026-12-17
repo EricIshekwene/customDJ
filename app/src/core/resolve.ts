@@ -1,0 +1,82 @@
+import { getModuleDef } from './registry';
+import type {
+  Build, Capability, ModuleDef, Params, PlacedModule, Rect, ResolvedBuild, ResolvedModule, ResolvedPrimitive,
+} from './types';
+
+export function fillParams(def: ModuleDef, overrides: Params): Params {
+  const out: Params = {};
+  for (const p of def.params) out[p.key] = overrides[p.key] ?? p.default;
+  return out;
+}
+
+/** Rotate a local point (inside a w×d module) by rot degrees clockwise; returns the point inside the rotated footprint. */
+export function rotateLocal(x: number, y: number, w: number, d: number, rot: number): { x: number; y: number } {
+  switch (((rot % 360) + 360) % 360) {
+    case 90: return { x: d - y, y: x };
+    case 180: return { x: w - x, y: d - y };
+    case 270: return { x: y, y: w - x };
+    default: return { x, y };
+  }
+}
+
+export function footprint(w: number, d: number, rot: number): { w: number; h: number } {
+  return rot === 90 || rot === 270 ? { w: d, h: w } : { w, h: d };
+}
+
+export function resolveModule(placed: PlacedModule, def: ModuleDef, build: Build): ResolvedModule {
+  const params = fillParams(def, placed.params);
+  const layout = def.layout(params, { base: build.base, deck: placed.deck, channel: placed.channel, mirrored: placed.mirrored });
+  const fp = footprint(layout.w, layout.d, placed.rot);
+  const bounds: Rect = { x: placed.x, y: placed.y, w: fp.w, h: fp.h };
+  const primitives: ResolvedPrimitive[] = layout.primitives.map((prim) => {
+    const p = rotateLocal(prim.x, prim.y, layout.w, layout.d, placed.rot);
+    return {
+      key: `${placed.id}:${prim.id}`,
+      moduleId: placed.id,
+      prim,
+      fx: placed.x + p.x,
+      fy: placed.y + p.y,
+      frot: (placed.rot + (prim.rot ?? 0)) % 360,
+    };
+  });
+  return { placed, def, params, layout, bounds, primitives };
+}
+
+export function resolveBuild(build: Build): ResolvedBuild {
+  const modules: ResolvedModule[] = [];
+  const unknown: PlacedModule[] = [];
+  const deckCaps: Record<number, Set<Capability>> = {};
+  const channelCaps: Record<number, Set<Capability>> = {};
+  const globalCaps = new Set<Capability>();
+
+  for (const placed of build.modules) {
+    const def = getModuleDef(placed.type);
+    if (!def) { unknown.push(placed); continue; }
+    const rm = resolveModule(placed, def, build);
+    modules.push(rm);
+    for (const cap of rm.layout.provides) {
+      if (def.scope === 'deck') (deckCaps[placed.deck ?? 1] ??= new Set()).add(cap);
+      else if (def.scope === 'channel') (channelCaps[placed.channel ?? 1] ??= new Set()).add(cap);
+      else globalCaps.add(cap);
+    }
+  }
+  const decks = Object.keys(deckCaps).map(Number).sort((a, b) => a - b);
+  const channels = Object.keys(channelCaps).map(Number).sort((a, b) => a - b);
+  return {
+    build, modules, unknown,
+    primitives: modules.flatMap((m) => m.primitives),
+    decks, channels, deckCaps, channelCaps, globalCaps,
+  };
+}
+
+/** true if any deck/channel/global scope provides the capability */
+export function hasCap(r: ResolvedBuild, cap: Capability): boolean {
+  if (r.globalCaps.has(cap)) return true;
+  for (const d of r.decks) if (r.deckCaps[d].has(cap)) return true;
+  for (const c of r.channels) if (r.channelCaps[c].has(cap)) return true;
+  return false;
+}
+
+export function rectsOverlap(a: Rect, b: Rect, gap = 0): boolean {
+  return a.x < b.x + b.w + gap && a.x + a.w + gap > b.x && a.y < b.y + b.h + gap && a.y + a.h + gap > b.y;
+}
