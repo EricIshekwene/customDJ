@@ -321,6 +321,8 @@ export const useBuilder = create<BuilderState>((set, get) => {
         case 'setChassis': s.setChassis(fix.patch); break;
         case 'autoArrange': s.autoArrange(); break;
         case 'fitChassis': s.fitChassis(); break;
+        case 'assign': s.setModuleAssign(fix.moduleId, { ...(fix.deck !== undefined ? { deck: fix.deck } : {}), ...(fix.channel !== undefined ? { channel: fix.channel } : {}) }); break;
+        case 'updateEngraving': s.updateEngraving(fix.engravingId, fix.patch); break;
       }
     },
     autoArrange: () => {
