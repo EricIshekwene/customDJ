@@ -1,7 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { estimatePowerW } from '../pricing/engine';
 import { COST } from '../pricing/costTable';
-import type { Issue, ResolvedBuild, Verdict } from '../types';
+import { resolveBuild } from '../resolve';
+import type { Build, Issue, ResolvedBuild, Verdict } from '../types';
 import { RULES, validate } from './index';
 import { brandPattern, completeController, deckModules, make, mod, registerTestModules } from './testkit';
 
@@ -51,6 +52,7 @@ describe('rule registry', () => {
     const ids = RULES.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const r of RULES) expect(r.bases.length).toBeGreaterThan(0);
+    expect(RULES).toHaveLength(51); // keep in step with the count in knowledge/05-validity-rules.md
   });
 });
 
@@ -214,12 +216,16 @@ describe('mixer', () => {
       mod('master'),
     ];
     const v = check(make('mixer', mods));
-    expect(one(v, 'mixer.eq').title).toBe('Channels 2 and 3 have no EQ');
-    expect(one(v, 'mixer.eq').severity).toBe('warning');
-    expect(one(v, 'mixer.channel-fader').title).toBe('Channel 2 has no volume fader');
-    expect(one(v, 'mixer.channel-fader').severity).toBe('error');
     expect(one(v, 'mixer.trim').title).toBe('Channel 3 has no trim');
+    expect(one(v, 'mixer.trim').severity).toBe('warning');
     expect(one(v, 'mixer.cue').severity).toBe('warning');
+    // every real channel strip has a fader and EQ, so those two rules are gone
+    expect(RULES.map((r) => r.id)).not.toContain('mixer.channel-fader');
+    expect(RULES.map((r) => r.id)).not.toContain('mixer.eq');
+    expect(byRule(v, 'mixer.channel-fader')).toHaveLength(0);
+    expect(byRule(v, 'mixer.eq')).toHaveLength(0);
+    expect(v.checklist.map((c) => c.id)).toEqual(['channels', 'trim', 'master', 'headphones', 'io', 'fit', 'system']);
+    expect(v.checklist.find((c) => c.id === 'trim')).toMatchObject({ done: false, level: 'recommended' });
   });
 
   it('no master level is an error, no headphone level a warning, no crossfader only a note', () => {
@@ -229,9 +235,11 @@ describe('mixer', () => {
     expect(one(v, 'mixer.no-crossfader').severity).toBe('info');
   });
 
-  it('MIDI-only mixer is a warning; deck sections on a mixer are a note', () => {
+  it('MIDI-only mixer is a note; deck sections on a mixer are a note', () => {
     const v = check(make('mixer', [...strips(2), mod('master'), mod('transport', { deck: 1 })], { system: { audio: 'none', headphones: [] } }));
-    expect(one(v, 'mixer.midi-only').severity).toBe('warning');
+    expect(one(v, 'mixer.midi-only')).toMatchObject({ severity: 'info', fix: { kind: 'setSystem', patch: { audio: '4-in-4-out' } } });
+    expect(v.errors + v.warnings).toBe(0);
+    expect(v.score).toBe(100);
     expect(one(v, 'mixer.has-decks').severity).toBe('info');
     expect(byRule(v, 'deck.tempo')).toHaveLength(0);
   });
@@ -290,9 +298,69 @@ describe('system rules', () => {
     expect(one(v, 'system.link-controller').severity).toBe('info');
   });
 
-  it('headphone socket with no sound card is an error', () => {
+  it('MIDI-only controller: headphone sockets are only a note, nothing above info', () => {
+    const base = check(make('controller', completeController()));
+    expect(base.errors + base.warnings).toBe(0);
     const v = check(make('controller', completeController(), { system: { audio: 'none' } }));
-    expect(one(v, 'system.headphones-no-audio')).toMatchObject({ severity: 'error', fix: { kind: 'setSystem', patch: { audio: '2-out' } } });
+    const i = one(v, 'system.headphones-no-audio');
+    expect(i).toMatchObject({ severity: 'info', title: 'Headphone sockets do nothing without a sound card', fix: { kind: 'setSystem', patch: { headphones: [] }, label: 'Remove the headphone sockets' } });
+    expect(v.issues.filter((x) => x.severity !== 'info').map((x) => x.id)).toEqual([]);
+    expect(v.buildable).toBe(true);
+    expect(v.score).toBe(100);
+    const cleared = check(make('controller', completeController(), { system: { audio: 'none', headphones: [] } }));
+    expect(byRule(cleared, 'system.headphones-no-audio')).toHaveLength(0);
+  });
+
+  it('MIDI-only with every socket and control still present: nothing above info, on every base', () => {
+    const sys = { audio: 'none' as const, boothOut: true, micInputs: 2, lineInputs: 2, phonoInputs: 2, link: true };
+    const ctl = check(make('controller', [...completeController(), mod('mic'), mod('master', { id: 'm2', params: { booth: true } })].filter((m, _, all) => m.type !== 'master' || m.id === 'm2' || !all.some((x) => x.id === 'm2')), { system: sys }));
+    expect(ctl.issues.filter((x) => x.severity !== 'info').map((x) => x.id)).toEqual([]);
+    const mix = check(make('mixer', [mod('channel-strip', { channel: 1 }), mod('channel-strip', { channel: 2 }), mod('master', { params: { booth: true } }), mod('mic')], { system: sys }));
+    expect(mix.issues.filter((x) => x.severity !== 'info').map((x) => x.id)).toEqual([]);
+    expect(mix.score).toBe(100);
+  });
+
+  it('inputs on a sound card without inputs: warning; with no sound card: note', () => {
+    for (const audio of ['2-out', '4-out'] as const) {
+      const v = check(make('controller', completeController(), { system: { audio, lineInputs: 1, phonoInputs: 1 } }));
+      expect(one(v, 'system.inputs-no-audio-in')).toMatchObject({ severity: 'warning', fix: { kind: 'setSystem', patch: { audio: '4-in-4-out' } } });
+    }
+    const ok = check(make('controller', completeController(), { system: { audio: '4-in-4-out', lineInputs: 2 } }));
+    expect(byRule(ok, 'system.inputs-no-audio-in')).toHaveLength(0);
+    const none = check(make('controller', completeController(), { system: { audio: '2-out' } }));
+    expect(byRule(none, 'system.inputs-no-audio-in')).toHaveLength(0);
+    const midi = check(make('controller', completeController(), { system: { audio: 'none', phonoInputs: 2 } }));
+    expect(one(midi, 'system.inputs-no-audio-in')).toMatchObject({ severity: 'info', fix: { kind: 'setSystem', patch: { lineInputs: 0, phonoInputs: 0 } } });
+  });
+
+  it('USB power note talks about a power source in standalone mode, a port in controller mode', () => {
+    let checked = 0;
+    for (const count of [16, 64, 256, 1024]) {
+      const mods = () => [mod('transport', { deck: 1 }), mod('pads', { deck: 1, params: { count } })];
+      const solo = byRule(validate(make('controller', mods(), { system: { mode: 'standalone' } })), 'system.power-budget')[0];
+      const laptop = byRule(validate(make('controller', mods())), 'system.power-budget')[0];
+      if (solo?.severity === 'info') {
+        checked += 1;
+        expect(solo.title).toBe('Needs a USB-C power source');
+        expect(solo.detail).toContain('a USB-C power source');
+        expect(`${solo.title} ${solo.detail}`).not.toMatch(/port|laptop/i);
+      }
+      if (laptop?.severity === 'info') expect(laptop.title).toBe('Plug it into a USB-C port');
+      if (solo?.severity === 'error') expect(solo.detail).toContain('USB-C power source');
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it('standalone: a touch screen counts as a way to browse', () => {
+    const noBrowse = completeController().filter((m) => m.type !== 'browse');
+    const sys = { mode: 'standalone' as const, power: 'dc-adapter' as const, mediaSlots: 1 };
+    const touch = check(make('controller', [...noBrowse, mod('main-display')], { system: sys }));
+    expect(byRule(touch, 'standalone.browse')).toHaveLength(0);
+    expect(byRule(touch, 'standalone.display')).toHaveLength(0);
+    // a screen without touch does not count
+    const plain = check(make('controller', [...noBrowse, mod('deck-display', { deck: 1 })], { system: sys }));
+    expect(one(plain, 'standalone.browse')).toMatchObject({ severity: 'error', fix: { kind: 'addModule', type: 'browse' } });
+    expect(one(plain, 'standalone.browse').detail).toContain('touch screen');
   });
 
   it('external inputs without channel strips: warning', () => {
@@ -330,20 +398,57 @@ describe('fit rules', () => {
     expect(i.fix).toMatchObject({ kind: 'fitChassis' });
   });
 
-  it('sections closer than 3 mm: one aggregated warning; touching is not an overlap', () => {
-    const mods = [mod('transport', { id: 'a', deck: 1, x: 20, y: 20 }), mod('tempo', { id: 'b', deck: 1, x: 101, y: 20, params: { travel: 10 } }), mod('stems', { id: 'c', deck: 1, x: 20, y: 60 })];
+  it('sections that touch without overlapping raise nothing (footprints already include padding)', () => {
+    const mods = [mod('transport', { id: 'a', deck: 1, x: 20, y: 20 }), mod('tempo', { id: 'b', deck: 1, x: 100, y: 20, params: { travel: 10 } }), mod('stems', { id: 'c', deck: 1, x: 20, y: 60 })];
     const v = check(make('controller', mods, { arrange: false }));
     expect(byRule(v, 'fit.overlap')).toHaveLength(0);
-    const i = one(v, 'fit.tight');
-    expect(i.severity).toBe('warning');
-    expect(i.title).toBe('3 pairs of sections are almost touching');
-    expect(i.moduleIds).toEqual(['a', 'b', 'c']);
+    expect(byRule(v, 'fit.tight')).toHaveLength(0);
+    expect(RULES.map((r) => r.id)).not.toContain('fit.tight');
   });
 
-  it('oversized chassis: warning; mostly empty faceplate: note', () => {
+  it('oversized chassis: warning; chassis much bigger than the content: note; both offer the shrink fix', () => {
     const v = check(make('controller', [mod('transport', { deck: 1, x: 20, y: 20 }), mod('tempo', { deck: 1, x: 200, y: 20 }), mod('stems', { deck: 1, x: 300, y: 20 })], { arrange: false, chassis: { width: 1000, depth: 520 } }));
-    expect(one(v, 'fit.too-big').severity).toBe('warning');
+    expect(one(v, 'fit.too-big')).toMatchObject({ severity: 'warning', fix: { kind: 'fitChassis' } });
     expect(one(v, 'fit.unused-space')).toMatchObject({ severity: 'info', fix: { kind: 'fitChassis' } });
+  });
+
+  it('a sparse but tight layout gets no unused-space note', () => {
+    // auto-arranged: the chassis is already exactly what the fit fix would produce
+    const sparse = make('controller', [mod('jog', { deck: 1, params: { size: 300 } }), mod('transport', { deck: 1 }), mod('stems', { deck: 1 }), mod('tempo', { deck: 2, params: { travel: 20 } }), mod('transport', { deck: 2 })]);
+    const v = check(sparse);
+    expect(byRule(v, 'fit.unused-space')).toHaveLength(0);
+    // 10 % more area than needed: still quiet
+    const { width, depth } = sparse.build.chassis;
+    const slightly = check(make('controller', sparse.build.modules, { arrange: false, chassis: { width: Math.round(width * 1.1), depth } }));
+    expect(byRule(slightly, 'fit.unused-space')).toHaveLength(0);
+    // 30 % more: note, with a fix that really shrinks
+    const roomy = check(make('controller', sparse.build.modules, { arrange: false, chassis: { width: Math.round(width * 1.3), depth } }));
+    expect(one(roomy, 'fit.unused-space')).toMatchObject({ severity: 'info', fix: { kind: 'fitChassis' } });
+  });
+
+  it('too big but already tight: warning without a do-nothing fix', () => {
+    const mods = [1, 2, 3, 4].flatMap((d) => deckModules(d, { size: 240 }));
+    const r = make('controller', mods);
+    expect(r.build.chassis.width).toBeGreaterThan(900);
+    const i = one(check(r), 'fit.too-big');
+    expect(i.severity).toBe('warning');
+    expect(i.fix).toBeUndefined();
+    expect(byRule(validate(r), 'fit.unused-space')).toHaveLength(0);
+  });
+
+  it('an engraving centred off the faceplate: warning without a fix', () => {
+    const b = make('controller', completeController()).build;
+    const eng = (id: string, x: number, y: number) => ({ id, text: 'MY RIG', x, y, size: 6, rot: 0, font: 'sans' as const, style: 'engraved' as const, color: '#ffffff' });
+    const inside = check(resolveBuild({ ...b, engravings: [eng('e1', b.chassis.width / 2, b.chassis.depth - 1)] as Build['engravings'] }));
+    expect(byRule(inside, 'fit.engraving-off-plate')).toHaveLength(0);
+    const off = check(resolveBuild({ ...b, engravings: [eng('e1', 20, 20), eng('e2', b.chassis.width + 40, 20), eng('e3', 20, -5)] as Build['engravings'] }));
+    const found = byRule(off, 'fit.engraving-off-plate');
+    expect(found.map((i) => i.id)).toEqual(['fit.engraving-off-plate:e2', 'fit.engraving-off-plate:e3']);
+    for (const i of found) {
+      expect(i.severity).toBe('warning');
+      expect(i.fix).toBeUndefined();
+      expect(i.detail).toContain('Engrave step');
+    }
   });
 
   it('a very heavy build gets a note', () => {
@@ -361,8 +466,19 @@ describe('ergonomics and workflow', () => {
     const v = check(make('controller', mods, { system: { power: 'dc-adapter' } }));
     expect(one(v, 'ergo.small-pads').severity).toBe('warning');
     expect(one(v, 'ergo.small-scratch-jog')).toMatchObject({ severity: 'warning', deck: 1 });
-    expect(one(v, 'ergo.small-motor-platter')).toMatchObject({ severity: 'warning', deck: 2 });
+    const motor = one(v, 'ergo.small-motor-platter');
+    expect(motor).toMatchObject({ severity: 'warning', deck: 2, fix: { kind: 'setParam', key: 'size', label: 'Make it a 7 inch platter' } });
     expect(one(v, 'ergo.short-tempo').severity).toBe('info');
+  });
+
+  it('a motorized platter under 178 mm always warns, even a tiny one, and 178 mm is fine', () => {
+    for (const size of [90, 127, 152, 177]) {
+      const v = check(make('controller', [mod('transport', { deck: 1 }), mod('jog', { id: 'j', deck: 1, params: { size, motorized: true } })], { system: { power: 'dc-adapter' } }));
+      expect(one(v, 'ergo.small-motor-platter')).toMatchObject({ id: 'ergo.small-motor-platter:j:jog', severity: 'warning', moduleIds: ['j'] });
+      expect(byRule(v, 'ergo.small-scratch-jog')).toHaveLength(0);
+    }
+    const ok = check(make('controller', [mod('transport', { deck: 1 }), mod('jog', { deck: 1, params: { size: 178, motorized: true } })], { system: { power: 'dc-adapter' } }));
+    expect(byRule(ok, 'ergo.small-motor-platter')).toHaveLength(0);
   });
 
   it('carbon crossfader on a scratch build: warning with a setParam fix', () => {
@@ -416,6 +532,17 @@ describe('checklist and score', () => {
     expect(scores[0]).toBe(0);
     expect(scores[scores.length - 1]).toBe(100);
     expect(new Set(scores).size).toBeGreaterThan(2);
+  });
+
+  it('info notes never lower the score: no errors and no warnings means 100', () => {
+    // play at the back, booth and mic sockets without controls, link in controller mode, no browse knob
+    const mods = completeController().filter((m) => m.type !== 'browse');
+    const v = check(make('controller', mods, { system: { boothOut: true, micInputs: 1, link: true, audio: 'none' } }));
+    expect(v.errors + v.warnings).toBe(0);
+    expect(v.issues.length).toBeGreaterThanOrEqual(2);
+    expect(v.issues.every((i) => i.severity === 'info')).toBe(true);
+    expect(v.score).toBe(100);
+    expect(v.checklist.every((c) => c.done && c.fix === undefined)).toBe(true);
   });
 
   it('required items weigh double', () => {

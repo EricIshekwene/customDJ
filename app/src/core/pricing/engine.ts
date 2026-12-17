@@ -198,7 +198,7 @@ export function estimatePowerW(r: ResolvedBuild): number {
   return Math.round(fin(w) * 100) / 100;
 }
 
-/** Estimated weight in kg: shell + faceplate by footprint and material, electronics, controls, jogs, screens. */
+/** Estimated weight in kg: shell + faceplate by footprint and material, side walls by height, power supply, electronics, controls, jogs, screens. */
 export function estimateWeightKg(r: ResolvedBuild): number {
   const W = COST.weight;
   const c = r.build.chassis;
@@ -212,6 +212,10 @@ export function estimateWeightKg(r: ResolvedBuild): number {
     if (p.kind === 'screen') kg += screenAreaSqIn(pos(p.w), pos(p.h)) * fin(W.perScreenSqIn);
   }
   if (standaloneLike(r)) kg += fin(W.standaloneCompute);
+  // side walls: perimeter × body height, so a tall mixer body weighs more than a slim controller
+  const wallCm2 = (2 * (pos(c.width) + pos(c.depth)) * pos(c.height)) / 100;
+  kg += wallCm2 * pick(W.wallPerCm2, c.material);
+  kg += pick(W.powerSupply, r.build.system.power);
   return Math.round(fin(kg) * 100) / 100;
 }
 
@@ -232,7 +236,8 @@ export function priceBuild(r: ResolvedBuild): PriceBreakdown {
   let jogs = 0;
   const jogTexts: string[] = [];
   for (const { prim } of r.primitives) {
-    if (isControl(prim)) controls += 1;
+    // a jog has its own fitting line, so it is not also counted as a per-control item
+    if (isControl(prim) && prim.kind !== 'jog') controls += 1;
     if (prim.kind === 'jog') {
       jogs += 1;
       if (prim.engraving && prim.engraving.trim()) jogTexts.push(prim.engraving);
@@ -323,7 +328,9 @@ export function priceBuild(r: ResolvedBuild): PriceBreakdown {
   const low = Math.min(total, round10(total * fin(COST.margin.lowBand)));
   const high = Math.max(total, round10(total * fin(COST.margin.highBand)));
 
-  const anchors = ANCHORS
+  // an empty canvas has nothing to compare with real gear yet
+  const empty = r.build.modules.length === 0;
+  const anchors = empty ? [] : ANCHORS
     .filter((a) => a.base === base && Number.isFinite(a.price))
     .sort((a, b) => Math.abs(a.price - total) - Math.abs(b.price - total))
     .slice(0, 3)

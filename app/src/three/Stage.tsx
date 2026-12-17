@@ -12,7 +12,7 @@ import { litOverride, usePlay } from '../play/store';
 import type { Chassis, Engraving, Look, ResolvedBuild, ResolvedModule } from '../core/types';
 import { PrimView } from './Prims';
 import {
-  CYL, D2R, FLAT, SANS, basic, cachedBig, envMats, haloMats, leds, live, lookMats, luminance, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows,
+  CYL, D2R, FLAT, SANS, basic, cachedBig, envMats, cacheStats, halos, leds, live, lookMats, luminance, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows,
 } from './shared';
 import { PRINT_MARGIN, createFaceTextures, drawModulePrint, groundShadowTex, socketsNaturalWidth, socketsTex, woodTex } from './textures';
 
@@ -65,7 +65,19 @@ function Ticker({ look }: { look: Look }) {
       const goal = level * l.gain * (play ? Math.max(live.glow, 0.6) : live.glow) * (1.1 + club * 1.5);
       l.mat.emissiveIntensity += (goal - l.mat.emissiveIntensity) * kLed;
     }
-    for (const h of haloMats) h.opacity = (h.userData.k as number) * (0.1 + 1.7 * club) * live.glow;
+    for (const h of halos) {
+      let hk = h.k, floor = 0.1;
+      if (play && h.key) {
+        const ov = litOverride(h.key);
+        if (ov !== undefined) hk = ov ? h.kOn : h.kOff;
+        if (pressed.has(h.key)) hk = Math.max(hk, h.kOn);
+        if (ov || pressed.has(h.key)) floor = 0.34; // a lit control keeps a visible bloom in studio light too
+      }
+      const goal = hk * (floor + 1.7 * club) * (play && h.key ? Math.max(live.glow, 0.6) : live.glow);
+      h.mat.opacity += (goal - h.mat.opacity) * kLed;
+    }
+    stageHandles.scene = scene;
+    if (!stageHandles.memory) stageHandles.memory = () => ({ ...gl.info.memory, ...cacheStats() });
     scene.environmentIntensity = 1 - club * 0.66;
     const env = scene.environment;
     if (env) for (const m of envMats) {

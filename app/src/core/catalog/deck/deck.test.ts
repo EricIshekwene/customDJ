@@ -54,12 +54,20 @@ describe('deck catalog', () => {
     }
   });
 
-  it('jog: motorized forces a vinyl top, at least 178 mm and scratch', () => {
-    const l = lay('jog', { size: 'compact', top: 'textured', motorized: true });
+  it('jog: motorized forces a vinyl top and scratch but never resizes the platter', () => {
+    const l = lay('jog', { size: '6in', top: 'textured', motorized: true });
     const j = l.primitives.find((p) => p.kind === 'jog');
-    expect(j?.kind === 'jog' && j.diameter).toBe(178);
+    expect(j?.kind === 'jog' && j.diameter).toBe(152);
     expect(j?.kind === 'jog' && j.top).toBe('vinyl');
+    expect(j?.kind === 'jog' && j.motorized).toBe(true);
     expect(l.provides).toContain('deck.scratch');
+    const small = lay('jog', { size: 'compact', motorized: true });
+    expect(small.primitives.find((p) => p.kind === 'jog')).toMatchObject({ diameter: 100, top: 'vinyl' });
+    expect(small.provides).toContain('deck.scratch');
+    expect(lay('jog', { size: 'custom', diameter: 140, motorized: true }).primitives.find((p) => p.kind === 'jog')).toMatchObject({ diameter: 140 });
+    expect(lay('jog', { size: '7in', motorized: true }).w).toBe(lay('jog', { size: '7in' }).w);
+    // the top-surface choice is hidden while motorized, because it does nothing then
+    expect(get('jog').params.find((p) => p.key === 'top')?.visibleIf).toEqual({ key: 'motorized', in: [false] });
     expect(lay('jog', { size: 'compact' }).provides).not.toContain('deck.scratch');
     expect(lay('jog', { top: 'textured' }).provides).not.toContain('deck.scratch');
   });

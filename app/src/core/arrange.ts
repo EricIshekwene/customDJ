@@ -1,6 +1,6 @@
 import { getModuleDef } from './registry';
-import { resolveBuild, rectsOverlap } from './resolve';
-import type { Build, PlacedModule, Rect, ResolvedBuild } from './types';
+import { resolveBuild } from './resolve';
+import type { Build, PlacedModule, ResolvedBuild } from './types';
 
 /** Gap kept between modules and to the chassis edge, mm. */
 export const MODULE_GAP = 6;
@@ -9,22 +9,50 @@ export const GRID = 2;
 
 export const snap = (v: number, grid = GRID): number => Math.round(v / grid) * grid;
 
-/** First free top-left position for a w×h footprint, scanning rows; falls back to below everything. */
-export function findFreeSpot(r: ResolvedBuild, w: number, h: number, ignoreId?: string): { x: number; y: number } {
+/** Margin kept between an engraving centre and the faceplate edge, mm. */
+export const ENGRAVING_MARGIN = 6;
+
+/**
+ * A free top-left position for a w×h footprint inside the current chassis, on the 2 mm grid.
+ * With `near` (a point on the faceplate) the free spot whose centre is closest to it wins, otherwise the first
+ * one scanning rows from the back-left. The usual gap to neighbours is tried first, then tighter fits, so a
+ * module dropped back into the exact hole it came from always lands there.
+ * Only when nothing fits inside the chassis: below everything (the caller grows the chassis).
+ */
+export function findFreeSpot(
+  r: ResolvedBuild, w: number, h: number, ignoreId?: string, near?: { x: number; y: number },
+): { x: number; y: number } {
   const { width, depth } = r.build.chassis;
   const others = r.modules.filter((m) => m.placed.id !== ignoreId).map((m) => m.bounds);
-  const step = 10;
-  for (let y = EDGE_MARGIN; y + h <= depth - EDGE_MARGIN; y += step) {
-    for (let x = EDGE_MARGIN; x + w <= width - EDGE_MARGIN; x += step) {
-      const rect: Rect = { x, y, w, h };
-      if (!others.some((o) => rectsOverlap(rect, o, MODULE_GAP))) return { x: snap(x), y: snap(y) };
+  const x0 = Math.ceil(EDGE_MARGIN / GRID) * GRID;
+  for (const gap of [MODULE_GAP, MODULE_GAP / 2, 0]) {
+    let best: { x: number; y: number } | null = null;
+    let bestDist = Infinity;
+    for (let y = x0; y + h <= depth - EDGE_MARGIN; y += GRID) {
+      // neighbours that can touch this row at all
+      const rowHits = others.filter((o) => y < o.y + o.h + gap && y + h + gap > o.y);
+      for (let x = x0; x + w <= width - EDGE_MARGIN; x += GRID) {
+        const hit = rowHits.find((o) => x < o.x + o.w + gap && x + w + gap > o.x);
+        if (hit) {
+          // jump past the blocking neighbour, staying on the grid
+          const skip = Math.ceil((hit.x + hit.w + gap - x) / GRID) * GRID;
+          if (skip > GRID) x += skip - GRID;
+          continue;
+        }
+        if (!near) return { x, y };
+        const dist = (x + w / 2 - near.x) ** 2 + (y + h / 2 - near.y) ** 2;
+        if (dist < bestDist) { bestDist = dist; best = { x, y }; }
+      }
     }
+    if (best) return best;
   }
-  const bottom = others.reduce((m, o) => Math.max(m, o.y + o.h), EDGE_MARGIN);
-  return { x: EDGE_MARGIN, y: snap(bottom + MODULE_GAP) };
+  const bottom = others.reduce((m, o) => Math.max(m, o.y + o.h), EDGE_MARGIN - MODULE_GAP);
+  return { x: x0, y: snap(bottom + MODULE_GAP) };
 }
 
-/** Grow (never shrink below content) the chassis so every module fits with the edge margin; also shifts modules that sit at negative coords. */
+const clamp = (v: number, lo: number, hi: number): number => Math.min(Math.max(v, lo), Math.max(lo, hi));
+
+/** Grow (never shrink below content) the chassis so every module fits with the edge margin; also shifts modules that sit at negative coords. Engravings move with the modules and are kept on the faceplate. */
 export function fitChassis(build: Build, shrink = true): Build {
   const r = resolveBuild(build);
   if (r.modules.length === 0) return build;
@@ -40,7 +68,28 @@ export function fitChassis(build: Build, shrink = true): Build {
     ...build,
     chassis: { ...build.chassis, width, depth },
     modules: build.modules.map((m) => ({ ...m, x: snap(m.x + dx), y: snap(m.y + dy) })),
+    engravings: (build.engravings ?? []).map((e) => {
+      const x = clamp(e.x + dx, ENGRAVING_MARGIN, width - ENGRAVING_MARGIN);
+      const y = clamp(e.y + dy, ENGRAVING_MARGIN, depth - ENGRAVING_MARGIN);
+      return x === e.x && y === e.y ? e : { ...e, x, y };
+    }),
   };
+}
+
+/** true when two builds have the same chassis size, module positions and rotations, and engraving positions */
+export function sameLayout(a: Build, b: Build): boolean {
+  if (a === b) return true;
+  if (a.chassis.width !== b.chassis.width || a.chassis.depth !== b.chassis.depth) return false;
+  if (a.modules.length !== b.modules.length || a.engravings.length !== b.engravings.length) return false;
+  for (let i = 0; i < a.modules.length; i++) {
+    const m = a.modules[i]; const n = b.modules[i];
+    if (m.id !== n.id || m.x !== n.x || m.y !== n.y || m.rot !== n.rot) return false;
+  }
+  for (let i = 0; i < a.engravings.length; i++) {
+    const e = a.engravings[i]; const f = b.engravings[i];
+    if (e.id !== f.id || e.x !== f.x || e.y !== f.y) return false;
+  }
+  return true;
 }
 
 interface Item { m: PlacedModule; w: number; h: number }
@@ -108,7 +157,7 @@ export function autoArrange(build: Build): Build {
   let center: Item[] = [];
   for (const m of build.modules) {
     const def = getModuleDef(m.type);
-    const it = measure(build, { ...m, rot: 0 });
+    const it = measure(build, m); // rotated modules keep their rotation and are measured as rotated
     if (def?.scope === 'deck') {
       const d = m.deck ?? 1;
       if (!deckItems.has(d)) deckItems.set(d, []);
@@ -176,7 +225,7 @@ export function autoArrange(build: Build): Build {
   }
   const modules = build.modules.map((m) => {
     const p = pos.get(m.id);
-    return p ? { ...m, rot: 0 as const, x: snap(p.x), y: snap(p.y) } : m;
+    return p ? { ...m, x: snap(p.x), y: snap(p.y) } : m;
   });
   return fitChassis({ ...build, modules }, true);
 }

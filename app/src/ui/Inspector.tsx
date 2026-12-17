@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useBuilder } from '../core/store';
-import type { ParamDef, ParamValue, ResolvedModule } from '../core/types';
+import type { Capability, ParamDef, ParamValue, ResolvedModule } from '../core/types';
 import { Dropdown, Stepper, Swatches, Switch, TextField } from './controls/Inputs';
 import { Field } from './controls/Section';
 import { Slider } from './controls/Slider';
@@ -50,6 +50,13 @@ function ParamControl({ def, value, onChange }: {
   }
 }
 
+/** capabilities that belong to one mixer channel (the same list resolveBuild routes by) */
+const CHANNEL_CAPS: ReadonlySet<Capability> = new Set<Capability>([
+  'mix.channelFader', 'mix.trim', 'mix.eq', 'mix.filter', 'mix.cue', 'mix.meter', 'mix.fxAssign', 'mix.crossfaderAssign',
+]);
+/** module types whose layout is never flipped, so a "Mirrored" switch would do nothing */
+const NEVER_MIRRORED: ReadonlySet<string> = new Set(['tempo', 'pads', 'deck-display', 'browse', 'main-display']);
+
 function groupParams(params: ParamDef[]): Array<{ group: string; params: ParamDef[] }> {
   const groups: Array<{ group: string; params: ParamDef[] }> = [];
   for (const p of params) {
@@ -72,7 +79,14 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
   const visible = def.params.filter((p) => !p.visibleIf || p.visibleIf.in.includes(params[p.visibleIf.key]));
   const hidden = advanced ? 0 : visible.filter((p) => p.level === 'advanced').length;
   const shown = advanced || showAll ? visible : visible.filter((p) => p.level === 'basic');
-  const slotMax = def.scope === 'deck' ? 4 : 6;
+  // A control counts for a deck / channel when what it currently provides belongs to one, whatever the
+  // def's scope is: a single button set to "Play" is a deck control, set to "Master level" it is not.
+  const single = def.category === 'single';
+  const provides = module.layout.provides;
+  const needsDeck = def.scope === 'deck' || provides.some((c) => c.startsWith('deck.'));
+  const needsChannel = def.scope === 'channel' || provides.some((c) => CHANNEL_CAPS.has(c));
+  const showAssign = (needsDeck || needsChannel) && (advanced || single);
+  const showMirror = def.scope === 'deck' && !single && !NEVER_MIRRORED.has(def.type);
 
   return (
     <div className="inspector">
@@ -92,19 +106,26 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
         </button>
       )}
 
+      {showAssign && (
+        <div className="inspector-group">
+          <h4 className="group-title">Assignment</h4>
+          {needsDeck && (
+            <Field label="Deck" help={single ? 'Which deck this control belongs to.' : undefined} inline>
+              <Stepper label="Deck" min={1} max={4} value={placed.deck ?? 1} onChange={(v) => a.setModuleAssign(id, { deck: v })} />
+            </Field>
+          )}
+          {needsChannel && (
+            <Field label="Mixer channel" help={single ? 'Which mixer channel this control belongs to.' : undefined} inline>
+              <Stepper label="Mixer channel" min={1} max={6} value={placed.channel ?? 1} onChange={(v) => a.setModuleAssign(id, { channel: v })} />
+            </Field>
+          )}
+        </div>
+      )}
+
       {advanced && (
         <div className="inspector-group">
           <h4 className="group-title">Placement</h4>
-          {def.scope !== 'global' && (
-            <Field label={def.scope === 'deck' ? 'Deck' : 'Mixer channel'} inline>
-              <Stepper
-                label={def.scope === 'deck' ? 'Deck' : 'Mixer channel'} min={1} max={slotMax}
-                value={(def.scope === 'deck' ? placed.deck : placed.channel) ?? 1}
-                onChange={(v) => a.setModuleAssign(id, def.scope === 'deck' ? { deck: v } : { channel: v })}
-              />
-            </Field>
-          )}
-          {def.scope === 'deck' && (
+          {showMirror && (
             <Field label="Mirrored" help="Flip the layout left to right, as on right-hand decks." inline>
               <Switch label="Mirrored" checked={Boolean(placed.mirrored)} onChange={(v) => a.setModuleAssign(id, { mirrored: v })} />
             </Field>

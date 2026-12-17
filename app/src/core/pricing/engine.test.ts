@@ -163,3 +163,45 @@ describe('pricePrimitive, power and weight', () => {
     expect(priceBuild(r).weightKg).toBe(estimateWeightKg(r));
   });
 });
+
+describe('review fixes: weight, empty build, jog counting, anchor data', () => {
+  it('a taller body weighs more, and so does a steel one', () => {
+    const low = make('mixer', completeController(), { chassis: { height: 48 } });
+    const tall = make('mixer', completeController(), { chassis: { height: 150 } });
+    expect(estimateWeightKg(tall)).toBeGreaterThan(estimateWeightKg(low) + 0.2);
+    const steel = make('mixer', completeController(), { chassis: { height: 150, material: 'steel' } });
+    expect(estimateWeightKg(steel)).toBeGreaterThan(estimateWeightKg(tall));
+  });
+
+  it('an internal power supply adds its mass, an external adapter adds none', () => {
+    const usb = make('controller', completeController(), { system: { power: 'usb-bus' } });
+    const dc = make('controller', completeController(), { system: { power: 'dc-adapter' } });
+    const psu = make('controller', completeController(), { system: { power: 'internal-psu' } });
+    expect(estimateWeightKg(dc)).toBe(estimateWeightKg(usb));
+    expect(estimateWeightKg(psu) - estimateWeightKg(usb)).toBeCloseTo(COST.weight.powerSupply['internal-psu'], 2);
+    expect(COST.weight.powerSupply['internal-psu']).toBeCloseTo(0.45, 1);
+  });
+
+  it('an empty build is priced but shows no market anchors', () => {
+    const p = priceBuild(make('mixer', []));
+    expect(p.total).toBeGreaterThan(0);
+    expect(p.anchors).toEqual([]);
+    expect(priceBuild(make('mixer', completeController())).anchors.length).toBeGreaterThan(0);
+  });
+
+  it('a jog is not also counted as a per-control item', () => {
+    const p = priceBuild(make('controller', [mod('jog', { deck: 1 })]));
+    expect(p.lines.find((l) => l.id === 'assembly:jogs')?.qty).toBe(1);
+    expect(p.lines.find((l) => l.id === 'assembly:controls')).toBeUndefined();
+    expect(p.lines.find((l) => l.id === 'electronics:control-scan')).toBeUndefined();
+  });
+
+  it('anchor data carries no product names or web addresses', () => {
+    for (const a of ANCHORS) {
+      expect(a.ref).toBeUndefined();
+      expect(a.source).toBeUndefined();
+      expect(a.label).not.toMatch(BRANDS);
+      expect(JSON.stringify(a)).not.toMatch(/https?:/);
+    }
+  });
+});

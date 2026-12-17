@@ -30,22 +30,39 @@ const smallPads: Rule = rule('ergo.small-pads', ALL_BASES, (r) => {
 });
 
 const smallScratchJog: Rule = rule('ergo.small-scratch-jog', ALL_BASES, (r) => r.primitives.flatMap((p) => {
-  if (p.prim.kind !== 'jog' || p.prim.diameter >= MIN_SCRATCH_JOG || !(p.prim.top === 'vinyl' || p.prim.motorized)) return [];
+  // a motorized platter of any small size is covered by ergo.small-motor-platter, which has a one-click fix
+  if (p.prim.kind !== 'jog' || p.prim.motorized || p.prim.diameter >= MIN_SCRATCH_JOG || p.prim.top !== 'vinyl') return [];
   const m = moduleById(r, p.moduleId);
   return [issue('ergo.small-scratch-jog', {
     subject: p.key, severity: 'warning', category: 'ergonomics', moduleIds: [p.moduleId], deck: m?.placed.deck,
     title: `A ${Math.round(p.prim.diameter)} mm jog is too small to scratch on`,
-    detail: `A ${p.prim.motorized ? 'motorized' : 'vinyl-style'} platter is made for scratching, but under ${MIN_SCRATCH_JOG} mm there is no room for your hand. Pick a larger jog or a simpler top.`,
+    detail: `A vinyl-style platter is made for scratching, but under ${MIN_SCRATCH_JOG} mm there is no room for your hand. Pick a larger jog or a simpler top.`,
   })];
 }));
 
+/** find the size param on a jog module, so the fix can set it to the 7 inch preset (or 178 mm on a plain number param) */
+function sevenInchFix(m: ResolvedModule | undefined): LabelledFix | undefined {
+  if (!m) return undefined;
+  const param = m.def.params.find((p) => p.key === 'size');
+  if (!param) return undefined;
+  const label = 'Make it a 7 inch platter';
+  if (param.type === 'select' && (param.options ?? []).some((o) => o.value === '7in')) {
+    return { kind: 'setParam', moduleId: m.placed.id, key: 'size', value: '7in', label };
+  }
+  if (param.type === 'range' && (param.max === undefined || param.max >= MIN_MOTOR_PLATTER)) {
+    return { kind: 'setParam', moduleId: m.placed.id, key: 'size', value: MIN_MOTOR_PLATTER, label };
+  }
+  return undefined;
+}
+
 const smallMotorPlatter: Rule = rule('ergo.small-motor-platter', ALL_BASES, (r) => r.primitives.flatMap((p) => {
-  if (p.prim.kind !== 'jog' || !p.prim.motorized || p.prim.diameter >= MIN_MOTOR_PLATTER || p.prim.diameter < MIN_SCRATCH_JOG) return [];
+  if (p.prim.kind !== 'jog' || !p.prim.motorized || p.prim.diameter >= MIN_MOTOR_PLATTER) return [];
   const m = moduleById(r, p.moduleId);
   return [issue('ergo.small-motor-platter', {
     subject: p.key, severity: 'warning', category: 'ergonomics', moduleIds: [p.moduleId], deck: m?.placed.deck,
-    title: `A ${Math.round(p.prim.diameter)} mm motorized platter is very small`,
-    detail: `Spinning platters feel like a turntable from about ${MIN_MOTOR_PLATTER} mm (7 inches) up. Smaller ones have little torque and feel twitchy under the hand.`,
+    title: `A ${Math.round(p.prim.diameter)} mm motorized platter is too small`,
+    detail: `Spinning platters feel like a turntable from about ${MIN_MOTOR_PLATTER} mm (7 inches) up. Smaller ones have little torque, feel twitchy under the hand and leave no room to scratch.`,
+    fix: sevenInchFix(m),
   })];
 }));
 

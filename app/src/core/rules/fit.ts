@@ -1,8 +1,10 @@
 /** FIT — does everything physically fit on the faceplate, and is the unit a sensible size to carry? */
+import { fitChassis } from '../arrange';
 import { estimateWeightKg } from '../pricing/engine';
 import { rectsOverlap } from '../resolve';
-import type { Issue, Rule } from '../types';
-import { ALL_BASES, HEAVY_KG, MAX_DEPTH, MAX_UNUSED_SHARE, MAX_WIDTH, MIN_MODULE_GAP, issue, rule } from './util';
+import type { Build, Issue, ResolvedBuild, Rule } from '../types';
+import { ALL_BASES, HEAVY_KG, MAX_CHASSIS_SLACK, MAX_DEPTH, MAX_WIDTH, issue, rule } from './util';
+import type { LabelledFix } from './util';
 
 /** tolerance for floating point / grid snapping, mm */
 const EPS = 0.01;
@@ -36,23 +38,27 @@ const overlap: Rule = rule('fit.overlap', ALL_BASES, (r) => {
   return out;
 });
 
-const tight: Rule = rule('fit.tight', ALL_BASES, (r) => {
-  const ids = new Set<string>();
-  let pairs = 0;
-  for (let i = 0; i < r.modules.length; i++) for (let j = i + 1; j < r.modules.length; j++) {
-    const a = r.modules[i]; const b = r.modules[j];
-    if (rectsOverlap(a.bounds, b.bounds, -EPS)) continue; // already reported as an overlap
-    if (!rectsOverlap(a.bounds, b.bounds, MIN_MODULE_GAP - EPS)) continue;
-    pairs += 1; ids.add(a.placed.id); ids.add(b.placed.id);
+/** The size the chassis would get from the "fit" fix; cached per build because two rules ask for it. */
+const fittedCache = new WeakMap<Build, { width: number; depth: number }>();
+function fittedSize(r: ResolvedBuild): { width: number; depth: number } {
+  const hit = fittedCache.get(r.build);
+  if (hit) return hit;
+  let size = { width: r.build.chassis.width, depth: r.build.chassis.depth };
+  if (r.modules.length > 0) {
+    try { const c = fitChassis(r.build, true).chassis; size = { width: c.width, depth: c.depth }; } catch { /* keep the current size */ }
   }
-  if (pairs === 0) return [];
-  return [issue('fit.tight', {
-    severity: 'warning', category: 'fit', moduleIds: [...ids],
-    title: pairs === 1 ? 'Two sections are almost touching' : `${pairs} pairs of sections are almost touching`,
-    detail: `Sections closer than ${MIN_MODULE_GAP} mm leave no room for your fingers or for the panel between them. Give them a little more space.`,
-    fix: { kind: 'autoArrange', label: 'Tidy the layout' },
-  })];
-});
+  fittedCache.set(r.build, size);
+  return size;
+}
+
+/** The "shrink to fit" fix, only when pressing it would really change the chassis. */
+function shrinkFix(r: ResolvedBuild): LabelledFix | undefined {
+  const fitted = fittedSize(r);
+  const { width, depth } = r.build.chassis;
+  if (Math.abs(fitted.width - width) <= EPS && Math.abs(fitted.depth - depth) <= EPS) return undefined;
+  if (fitted.width > width + EPS || fitted.depth > depth + EPS) return undefined; // it would grow, not shrink
+  return { kind: 'fitChassis', label: 'Shrink the chassis to fit' };
+}
 
 const tooBig: Rule = rule('fit.too-big', ALL_BASES, (r) => {
   const { width, depth } = r.build.chassis;
@@ -63,24 +69,39 @@ const tooBig: Rule = rule('fit.too-big', ALL_BASES, (r) => {
     severity: 'warning', category: 'fit',
     title: `At ${what}, this is hard to transport`,
     detail: `Anything over ${MAX_WIDTH} mm wide or ${MAX_DEPTH} mm deep will not fit standard flight cases or most DJ booths. Tighten the layout if you plan to gig with it.`,
-    fix: r.modules.length > 0 ? { kind: 'fitChassis', label: 'Shrink the chassis to fit' } : undefined,
+    fix: shrinkFix(r),
   })];
 });
 
 const unusedSpace: Rule = rule('fit.unused-space', ALL_BASES, (r) => {
-  if (r.modules.length < 3) return [];
+  if (r.modules.length === 0) return [];
   const { width, depth } = r.build.chassis;
   const face = width * depth;
-  if (!(face > 0)) return [];
-  const used = r.modules.reduce((s, m) => s + m.bounds.w * m.bounds.h, 0);
-  const unused = 1 - used / face;
-  if (unused <= MAX_UNUSED_SHARE) return [];
+  const fitted = fittedSize(r);
+  const needed = fitted.width * fitted.depth;
+  if (!(face > 0) || !(needed > 0) || face <= needed * (1 + MAX_CHASSIS_SLACK)) return [];
+  const fix = shrinkFix(r);
   return [issue('fit.unused-space', {
     severity: 'info', category: 'fit',
-    title: `About ${Math.round(unused * 100)}% of the faceplate is empty`,
-    detail: 'Open space is a valid look, but a tighter chassis is lighter, cheaper and easier to carry.',
-    fix: { kind: 'fitChassis', label: 'Shrink the chassis to fit' },
+    title: `The chassis is about ${Math.round((face / needed - 1) * 100)}% bigger than it needs to be`,
+    detail: `Your sections would fit on ${Math.round(fitted.width)} × ${Math.round(fitted.depth)} mm. Open space is a valid look, but a tighter chassis is lighter, cheaper and easier to carry.`,
+    fix,
   })];
+});
+
+const engravingOffPlate: Rule = rule('fit.engraving-off-plate', ALL_BASES, (r) => {
+  const { width, depth } = r.build.chassis;
+  return (r.build.engravings ?? [])
+    .filter((e) => e.x < -EPS || e.y < -EPS || e.x > width + EPS || e.y > depth + EPS)
+    .map((e) => {
+      const text = e.text.trim();
+      const shown = text.length > 18 ? `${text.slice(0, 17).trimEnd()}…` : text;
+      return issue('fit.engraving-off-plate', {
+        subject: e.id, severity: 'warning', category: 'fit',
+        title: shown ? `Engraving "${shown}" is off the faceplate` : 'An engraving is off the faceplate',
+        detail: 'The centre of this engraving sits outside the edge of the unit, so it would not be made. Move it back onto the faceplate in the Engrave step, or delete it there.',
+      });
+    });
 });
 
 const heavy: Rule = rule('fit.heavy', ALL_BASES, (r) => {
@@ -93,4 +114,4 @@ const heavy: Rule = rule('fit.heavy', ALL_BASES, (r) => {
   })];
 });
 
-export const fitRules: Rule[] = [outOfBounds, overlap, tight, tooBig, unusedSpace, heavy];
+export const fitRules: Rule[] = [outOfBounds, overlap, tooBig, engravingOffPlate, unusedSpace, heavy];

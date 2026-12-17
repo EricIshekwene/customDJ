@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
 import { create } from 'zustand';
-import { autoArrange, findFreeSpot, fitChassis, snap } from './arrange';
+import { autoArrange, findFreeSpot, fitChassis, sameLayout, snap } from './arrange';
 import { emptyBuild, uid } from './defaults';
 import { priceBuild } from './pricing/engine';
 import { getModuleDef } from './registry';
 import { resolveBuild, resolveModule } from './resolve';
+import { sanitizeBuild } from './sanitize';
 import { validate } from './rules';
 import { buildFromTemplate } from './templates';
 import type {
@@ -83,6 +84,8 @@ export interface BuilderState {
   // history
   /** push the current build on the undo stack once, before a series of transient updates (drag, slider scrub) */
   beginGesture(): void;
+  /** close the gesture opened by beginGesture(); if the build ended up exactly where it started, the undo entry is removed again */
+  endGesture(): void;
   undo(): void;
   redo(): void;
 
@@ -104,16 +107,48 @@ export interface BuilderState {
 const STORAGE_KEY = 'gear-builder.build.v1';
 const HISTORY_LIMIT = 80;
 
+const SAVE_DELAY_MS = 400;
+
+const storage = (): Storage | null => {
+  try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
+};
+
 function loadSaved(): Build | null {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = storage()?.getItem(STORAGE_KEY);
     if (!raw) return null;
-    const b = JSON.parse(raw) as Build;
-    return b && b.schema === 1 && Array.isArray(b.modules) ? b : null;
+    return sanitizeBuild(JSON.parse(raw));
   } catch { return null; }
 }
+
+let pendingSave: Build | null = null;
+let saveTimer: ReturnType<typeof setTimeout> | null = null;
+function flushSave(): void {
+  if (saveTimer !== null) { clearTimeout(saveTimer); saveTimer = null; }
+  const build = pendingSave;
+  pendingSave = null;
+  if (!build) return;
+  try { storage()?.setItem(STORAGE_KEY, JSON.stringify(build)); } catch { /* storage may be full or unavailable */ }
+}
+/** trailing debounce: a drag or a colour scrub writes once, shortly after it stops */
 function save(build: Build): void {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(build)); } catch { /* storage may be unavailable */ }
+  if (!storage()) return;
+  pendingSave = build;
+  if (saveTimer !== null) clearTimeout(saveTimer);
+  saveTimer = setTimeout(flushSave, SAVE_DELAY_MS);
+}
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  window.addEventListener('pagehide', flushSave);
+}
+
+/** true when every key of the patch already has that value (small JSON values only) */
+function patchIsNoop<T extends object>(current: T, patch: Partial<T>): boolean {
+  for (const key of Object.keys(patch) as Array<keyof T>) {
+    const a = current[key];
+    const b = patch[key];
+    if (a !== b && JSON.stringify(a) !== JSON.stringify(b)) return false;
+  }
+  return true;
 }
 
 export const useBuilder = create<BuilderState>((set, get) => {
@@ -123,12 +158,33 @@ export const useBuilder = create<BuilderState>((set, get) => {
     const next = fn(build);
     if (next === build) return;
     save(next);
-    if (transient) set({ build: next });
-    else set({ build: next, past: [...past.slice(-HISTORY_LIMIT + 1), build], future: [] });
+    if (transient) { set({ build: next }); return; }
+    // an open gesture that has not changed anything yet already put this build on the stack: reuse that entry
+    const reuse = gesture !== null && gesture.base === build && past[past.length - 1] === build;
+    gesture = null;
+    set({ build: next, past: reuse ? past : [...past.slice(-HISTORY_LIMIT + 1), build], future: [] });
   };
-  const patchModule = (b: Build, id: string, fn: (m: PlacedModule) => PlacedModule): Build => ({
-    ...b, modules: b.modules.map((m) => (m.id === id ? fn(m) : m)),
-  });
+  /** the build as it was when beginGesture() ran, and the redo stack it cleared */
+  let gesture: { base: Build; future: Build[] } | null = null;
+  /** returns the same build object when the module is missing or fn changed nothing */
+  const patchModule = (b: Build, id: string, fn: (m: PlacedModule) => PlacedModule): Build => {
+    let changed = false;
+    const modules = b.modules.map((m) => {
+      if (m.id !== id) return m;
+      const n = fn(m);
+      if (n !== m) changed = true;
+      return n;
+    });
+    return changed ? { ...b, modules } : b;
+  };
+  /** drop a selection that points at something the build no longer has */
+  const liveSelection = (b: Build): Pick<BuilderState, 'selectedModuleId' | 'selectedEngravingId'> => {
+    const { selectedModuleId, selectedEngravingId } = get();
+    return {
+      selectedModuleId: selectedModuleId && b.modules.some((m) => m.id === selectedModuleId) ? selectedModuleId : null,
+      selectedEngravingId: selectedEngravingId && b.engravings.some((e) => e.id === selectedEngravingId) ? selectedEngravingId : null,
+    };
+  };
 
   const addModuleTo = (b: Build, type: string, opts: AddModuleOptions = {}): { build: Build; id: string } | null => {
     const def = getModuleDef(type);
@@ -136,15 +192,30 @@ export const useBuilder = create<BuilderState>((set, get) => {
     const id = uid('m');
     const draft: PlacedModule = {
       id, type, x: 0, y: 0, rot: 0, params: { ...(opts.params ?? {}) },
-      deck: def.scope === 'deck' ? opts.deck ?? 1 : undefined,
-      channel: def.scope === 'channel' ? opts.channel ?? 1 : undefined,
+      // a deck / channel given by the caller is kept for any module (a single "Play" button can belong to deck 2)
+      deck: opts.deck ?? (def.scope === 'deck' ? 1 : undefined),
+      channel: opts.channel ?? (def.scope === 'channel' ? 1 : undefined),
       mirrored: opts.mirrored,
     };
     const r = resolveBuild(b);
     const rm = resolveModule(draft, def, b);
-    const spot = opts.x !== undefined && opts.y !== undefined
-      ? { x: opts.x, y: opts.y }
-      : findFreeSpot(r, rm.bounds.w, rm.bounds.h);
+    let spot: { x: number; y: number };
+    if (opts.x !== undefined && opts.y !== undefined) spot = { x: opts.x, y: opts.y };
+    else {
+      // land next to its own kind: the rest of its deck, the channel strips, or the other shared sections
+      const kin = r.modules.filter((m) => (
+        def.scope === 'deck' ? m.def.scope === 'deck' && (m.placed.deck ?? 1) === draft.deck
+        : def.scope === 'channel' ? m.def.scope === 'channel'
+        : m.def.scope === 'global'
+      ));
+      const near = kin.length
+        ? {
+          x: kin.reduce((s, m) => s + m.bounds.x + m.bounds.w / 2, 0) / kin.length,
+          y: kin.reduce((s, m) => s + m.bounds.y + m.bounds.h / 2, 0) / kin.length,
+        }
+        : undefined;
+      spot = findFreeSpot(r, rm.bounds.w, rm.bounds.h, undefined, near);
+    }
     draft.x = spot.x; draft.y = spot.y;
     let next: Build = { ...b, modules: [...b.modules, draft] };
     // grow the chassis if the new module landed outside it
@@ -173,7 +244,9 @@ export const useBuilder = create<BuilderState>((set, get) => {
       set((s) => ({ selectedModuleId: null, selectedEngravingId: null, frameNonce: s.frameNonce + 1 }));
     },
     loadBuild: (build) => {
-      commit(() => build);
+      const safe = sanitizeBuild(build);
+      if (!safe) return;
+      commit(() => safe);
       set((s) => ({ selectedModuleId: null, selectedEngravingId: null, frameNonce: s.frameNonce + 1 }));
     },
     setName: (name) => commit((b) => ({ ...b, name })),
@@ -190,7 +263,7 @@ export const useBuilder = create<BuilderState>((set, get) => {
       return newId;
     },
     removeModule: (id) => {
-      commit((b) => ({ ...b, modules: b.modules.filter((m) => m.id !== id) }));
+      commit((b) => (b.modules.some((m) => m.id === id) ? { ...b, modules: b.modules.filter((m) => m.id !== id) } : b));
       if (get().selectedModuleId === id) set({ selectedModuleId: null });
     },
     duplicateModule: (id) => {
@@ -205,13 +278,14 @@ export const useBuilder = create<BuilderState>((set, get) => {
     setModuleParam: (id, key, value, transient) =>
       commit((b) => patchModule(b, id, (m) => (m.params[key] === value ? m : { ...m, params: { ...m.params, [key]: value } })), transient),
     resetModuleParams: (id) => commit((b) => patchModule(b, id, (m) => ({ ...m, params: {} }))),
-    setModuleAssign: (id, patch) => commit((b) => patchModule(b, id, (m) => ({ ...m, ...patch }))),
+    setModuleAssign: (id, patch) => commit((b) => patchModule(b, id, (m) => (patchIsNoop(m, patch) ? m : { ...m, ...patch }))),
 
-    setChassis: (patch, transient) => commit((b) => ({ ...b, chassis: { ...b.chassis, ...patch } }), transient),
+    setChassis: (patch, transient) =>
+      commit((b) => (patchIsNoop(b.chassis, patch) ? b : { ...b, chassis: { ...b.chassis, ...patch } }), transient),
     setSkin: (patch, transient) =>
-      commit((b) => ({ ...b, chassis: { ...b.chassis, skin: { ...b.chassis.skin, ...patch } } }), transient),
-    setLook: (patch, transient) => commit((b) => ({ ...b, look: { ...b.look, ...patch } }), transient),
-    setSystem: (patch) => commit((b) => ({ ...b, system: { ...b.system, ...patch } })),
+      commit((b) => (patchIsNoop(b.chassis.skin, patch) ? b : { ...b, chassis: { ...b.chassis, skin: { ...b.chassis.skin, ...patch } } }), transient),
+    setLook: (patch, transient) => commit((b) => (patchIsNoop(b.look, patch) ? b : { ...b, look: { ...b.look, ...patch } }), transient),
+    setSystem: (patch) => commit((b) => (patchIsNoop(b.system, patch) ? b : { ...b, system: { ...b.system, ...patch } })),
 
     addEngraving: (partial) => {
       const id = uid('e');
@@ -226,9 +300,13 @@ export const useBuilder = create<BuilderState>((set, get) => {
       return id;
     },
     updateEngraving: (id, patch, transient) =>
-      commit((b) => ({ ...b, engravings: b.engravings.map((e) => (e.id === id ? { ...e, ...patch } : e)) }), transient),
+      commit((b) => {
+        const cur = b.engravings.find((e) => e.id === id);
+        if (!cur || patchIsNoop(cur, patch)) return b;
+        return { ...b, engravings: b.engravings.map((e) => (e.id === id ? { ...e, ...patch } : e)) };
+      }, transient),
     removeEngraving: (id) => {
-      commit((b) => ({ ...b, engravings: b.engravings.filter((e) => e.id !== id) }));
+      commit((b) => (b.engravings.some((e) => e.id === id) ? { ...b, engravings: b.engravings.filter((e) => e.id !== id) } : b));
       if (get().selectedEngravingId === id) set({ selectedEngravingId: null });
     },
 
@@ -245,26 +323,53 @@ export const useBuilder = create<BuilderState>((set, get) => {
         case 'fitChassis': s.fitChassis(); break;
       }
     },
-    autoArrange: () => { commit((b) => autoArrange(b)); set((s) => ({ frameNonce: s.frameNonce + 1 })); },
-    fitChassis: () => { commit((b) => fitChassis(b, true)); set((s) => ({ frameNonce: s.frameNonce + 1 })); },
+    autoArrange: () => {
+      const before = get().build;
+      commit((b) => { const next = autoArrange(b); return sameLayout(b, next) ? b : next; });
+      if (get().build !== before) set((s) => ({ frameNonce: s.frameNonce + 1 }));
+    },
+    fitChassis: () => {
+      const before = get().build;
+      commit((b) => { const next = fitChassis(b, true); return sameLayout(b, next) ? b : next; });
+      if (get().build !== before) set((s) => ({ frameNonce: s.frameNonce + 1 }));
+    },
 
     beginGesture: () => {
-      const { build, past } = get();
+      const { build, past, future } = get();
+      // idempotent while a gesture is open and nothing has changed yet
+      if (gesture !== null && gesture.base === build && past[past.length - 1] === build) return;
+      gesture = { base: build, future };
       set({ past: [...past.slice(-HISTORY_LIMIT + 1), build], future: [] });
     },
+    endGesture: () => {
+      const g = gesture;
+      gesture = null;
+      if (!g) return;
+      const { build, past } = get();
+      if (past[past.length - 1] !== g.base) return;
+      if (build !== g.base && JSON.stringify(build) !== JSON.stringify(g.base)) return;
+      // nothing changed: take the entry back and restore the redo stack
+      if (build !== g.base) save(g.base);
+      set({ build: g.base, past: past.slice(0, -1), future: g.future });
+    },
     undo: () => {
-      const { past, future, build } = get();
-      if (!past.length) return;
+      gesture = null;
+      const { future, build } = get();
+      let { past } = get();
+      // skip steps left by a gesture that never changed anything
+      while (past.length && past[past.length - 1] === build) past = past.slice(0, -1);
+      if (!past.length) { if (past !== get().past) set({ past }); return; }
       const prev = past[past.length - 1];
       save(prev);
-      set({ build: prev, past: past.slice(0, -1), future: [build, ...future] });
+      set({ build: prev, past: past.slice(0, -1), future: [build, ...future], ...liveSelection(prev) });
     },
     redo: () => {
+      gesture = null;
       const { past, future, build } = get();
       if (!future.length) return;
       const next = future[0];
       save(next);
-      set({ build: next, past: [...past, build], future: future.slice(1) });
+      set({ build: next, past: [...past, build], future: future.slice(1), ...liveSelection(next) });
     },
 
     setStep: (step) => set({ step }),

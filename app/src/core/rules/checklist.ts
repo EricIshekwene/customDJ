@@ -57,11 +57,10 @@ const SPECS: Record<BaseKind, ItemSpec[]> = {
   ],
   mixer: [
     { id: 'channels', label: 'At least two channels', level: 'required', rules: ['mixer.channels'], pre: (r) => r.channels.length >= 2, hint: 'Add a channel strip for each sound source.' },
-    { id: 'faders', label: 'A fader on every channel', level: 'required', rules: ['mixer.channel-fader'], pre: (r) => r.channels.length >= 1, hint: 'Turn on the volume fader in each channel strip.' },
-    { id: 'eq', label: 'Trim and EQ on every channel', level: 'recommended', rules: ['mixer.trim', 'mixer.eq'], pre: (r) => r.channels.length >= 1, hint: 'Turn on trim and EQ in each channel strip.' },
+    { id: 'trim', label: 'Gain trim on every channel', level: 'recommended', rules: ['mixer.trim'], pre: (r) => r.channels.length >= 1, hint: 'Turn on the trim knob in each channel strip.' },
     { id: 'master', label: 'Master level', level: 'required', rules: ['mix.master-level'], pre: notEmpty, hint: 'Add a master section.' },
     { id: 'headphones', label: 'Headphone cue', level: 'recommended', rules: ['mixer.cue', 'mix.headphone-level', 'system.headphone-socket'], pre: (r) => r.channels.length >= 1, hint: 'Add cue buttons, a headphone level knob and a headphone socket.' },
-    { id: 'io', label: 'Inputs and outputs', level: 'required', rules: ['system.master-out', 'system.headphones-no-audio', 'mixer.midi-only', 'system.inputs-no-channels'], pre: notEmpty, hint: 'Add a sound card with a master output in the system settings.' },
+    { id: 'io', label: 'Inputs and outputs', level: 'required', rules: ['system.master-out', 'system.inputs-no-audio-in', 'system.inputs-no-channels'], pre: notEmpty, hint: 'Check the sound card, the master output and the inputs in the system settings.' },
     FIT,
     SYSTEM,
   ],

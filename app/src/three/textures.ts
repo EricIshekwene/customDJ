@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { FADER_END, primExtent } from '../core/primitives';
 import type { PanelConnector } from '../core/system';
 import type { Chassis, Engraving, Look, ResolvedModule } from '../core/types';
-import { CONDENSED, D2R, MONO, SANS, SCRIPT, SERIF, cached, cachedBig, canvasTex, luminance, makeCanvas, mix, rng } from './shared';
+import { CONDENSED, D2R, MONO, SANS, SCRIPT, SERIF, cached, cachedBig, cachedIn, canvasTex, luminance, makeCanvas, mix, rng } from './shared';
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -476,19 +476,21 @@ export function screenTex(content: string, w: number, h: number, accent: string)
 /* Jog textures                                                         */
 /* ------------------------------------------------------------------ */
 
-export function jogTopTex(top: string, color: string | undefined, engraving: string | undefined, diameter: number, hasCenter: boolean): { map: THREE.CanvasTexture; bump: THREE.CanvasTexture } {
-  return cachedBig(`jogtop:${top}:${color}:${engraving}:${Math.round(diameter / 10)}:${hasCenter}`, () => {
+/** colour-neutral platter top: the platter colour is applied through material.color, so one canvas serves every colour */
+export function jogTopTex(top: string, diameter: number, hasCenter: boolean): { map: THREE.CanvasTexture; bump: THREE.CanvasTexture } {
+  return cachedBig(`jogtop:${top}:${Math.round(diameter / 10)}:${hasCenter}`, () => {
     const S = 1024, C = S / 2;
     const [c, ctx] = makeCanvas(S, S);
     const [bc, bctx] = makeCanvas(S, S);
     bctx.fillStyle = '#808080'; bctx.fillRect(0, 0, S, S);
-    const base = color ?? (top === 'touch-metal' ? '#c9ccd2' : top === 'vinyl' ? '#0c0c0e' : top === 'acrylic' ? '#dfe6ee' : '#1c1c1f');
-    ctx.fillStyle = base; ctx.fillRect(0, 0, S, S);
+    const fixed = top === 'touch-metal' ? '#c9ccd2' : top === 'acrylic' ? '#dfe6ee' : null;
+    ctx.fillStyle = fixed ?? '#ffffff'; ctx.fillRect(0, 0, S, S);
     if (top === 'touch-metal' || top === 'vinyl') {
-      // spun highlights
+      // spun highlights (vinyl: darkening only, the material colour carries the sheen tone)
       const cg = ctx.createConicGradient(0.6, C, C);
-      const hi = top === 'vinyl' ? 0.2 : 0.5, lo = top === 'vinyl' ? 0 : 0.28;
-      for (let i = 0; i <= 8; i++) cg.addColorStop(i / 8, i % 2 ? `rgba(255,255,255,${hi})` : `rgba(0,0,0,${lo})`);
+      for (let i = 0; i <= 8; i++) {
+        cg.addColorStop(i / 8, top === 'vinyl' ? (i % 2 ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,0.7)') : i % 2 ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.28)');
+      }
       ctx.fillStyle = cg; ctx.fillRect(0, 0, S, S);
       // concentric grooves
       const r = rng(5);
@@ -497,42 +499,58 @@ export function jogTopTex(top: string, color: string | undefined, engraving: str
         const v = r();
         bctx.strokeStyle = v > 0.5 ? `rgba(255,255,255,${0.15 + v * 0.3})` : `rgba(0,0,0,${0.3 + v * 0.3})`;
         bctx.lineWidth = 1; bctx.beginPath(); bctx.arc(C, C, rad, 0, Math.PI * 2); bctx.stroke();
-        if (top === 'vinyl' && r() > 0.93) { ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(C, C, rad, 0, Math.PI * 2); ctx.stroke(); }
+        if (top === 'vinyl' && r() > 0.9) { ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(C, C, rad, 0, Math.PI * 2); ctx.stroke(); }
       }
-      if (top === 'vinyl') {
-        ctx.fillStyle = '#d8d3c6'; ctx.beginPath(); ctx.arc(C, C, S * 0.17, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#17171a'; ctx.beginPath(); ctx.arc(C, C, S * 0.165, 0, Math.PI); ctx.fill();
-        bctx.fillStyle = '#909090'; bctx.beginPath(); bctx.arc(C, C, S * 0.17, 0, Math.PI * 2); bctx.fill();
-      }
+      if (top === 'vinyl') { bctx.fillStyle = '#909090'; bctx.beginPath(); bctx.arc(C, C, S * 0.17, 0, Math.PI * 2); bctx.fill(); }
     } else if (top === 'textured') {
       const r = rng(9);
       for (let i = 0; i < 26000; i++) { const v = r() > 0.5 ? 255 : 0; bctx.fillStyle = `rgba(${v},${v},${v},0.35)`; bctx.fillRect(r() * S, r() * S, 3, 3); }
-    } else {
+    } else if (fixed) {
       const rg = ctx.createRadialGradient(C, C, 0, C, C, C);
       rg.addColorStop(0, 'rgba(255,255,255,0.5)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = rg; ctx.fillRect(0, 0, S, S);
+    } else {
+      const rg = ctx.createRadialGradient(C, C, 0, C, C, C);
+      rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,0.42)');
+      ctx.fillStyle = rg; ctx.fillRect(0, 0, S, S);
     }
-    const dark = luminance(base) < 0.4;
     // rim line + centre well
-    ctx.strokeStyle = dark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.35)'; ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(C, C, C * 0.94, 0, Math.PI * 2); ctx.stroke();
     if (hasCenter) { ctx.fillStyle = '#060607'; ctx.beginPath(); ctx.arc(C, C, C * 0.4, 0, Math.PI * 2); ctx.fill(); }
-    if (engraving) {
-      const fpx = S * 0.05, rad = C * 0.8;
-      for (const [cx, col, dy] of [[ctx, dark ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.6)', 2], [ctx, dark ? '#d9d9de' : 'rgba(0,0,0,0.72)', 0], [bctx, '#202020', 0]] as Array<[Ctx, string, number]>) {
-        cx.font = `700 ${fpx}px ${SANS}`; cx.fillStyle = col; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-        const chars = [...engraving.toUpperCase()];
-        const ws = chars.map((ch) => cx.measureText(ch).width + fpx * 0.22);
-        const total = ws.reduce((a, b) => a + b, 0);
-        let a = -total / 2 / rad;
-        chars.forEach((ch, i) => {
-          a += ws[i] / 2 / rad;
-          cx.save(); cx.translate(C, C + dy); cx.rotate(a); cx.fillText(ch, 0, -rad); cx.restore();
-          a += ws[i] / 2 / rad;
-        });
-      }
-    }
     return { map: canvasTex(c), bump: canvasTex(bc, false) };
+  });
+}
+
+/** platter engraving as a transparent overlay; content-keyed, so it lives in a small LRU */
+export function jogEngraveTex(engraving: string, dark: boolean): THREE.CanvasTexture {
+  return cachedIn('jogEngrave', 24, `${dark}:${engraving}`, () => {
+    const S = 1024, C = S / 2;
+    const [c, ctx] = makeCanvas(S, S);
+    const fpx = S * 0.05, rad = C * 0.8;
+    for (const [col, dy] of [[dark ? 'rgba(0,0,0,0.6)' : 'rgba(255,255,255,0.6)', dark ? -2 : 2], [dark ? '#d9d9de' : 'rgba(0,0,0,0.72)', 0]] as Array<[string, number]>) {
+      ctx.font = `700 ${fpx}px ${SANS}`; ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const chars = [...engraving.toUpperCase()];
+      const ws = chars.map((ch) => ctx.measureText(ch).width + fpx * 0.22);
+      const total = ws.reduce((a, b) => a + b, 0);
+      let a = -total / 2 / rad;
+      chars.forEach((ch, i) => {
+        a += ws[i] / 2 / rad;
+        ctx.save(); ctx.translate(C, C + dy); ctx.rotate(a); ctx.fillText(ch, 0, -rad); ctx.restore();
+        a += ws[i] / 2 / rad;
+      });
+    }
+    return canvasTex(c);
+  });
+}
+
+export function vinylLabelTex(): THREE.CanvasTexture {
+  return cached('vinyllabel', () => {
+    const S = 256, C = S / 2;
+    const [c, ctx] = makeCanvas(S, S);
+    ctx.fillStyle = '#d8d3c6'; ctx.fillRect(0, 0, S, S);
+    ctx.fillStyle = '#17171a'; ctx.beginPath(); ctx.arc(C, C, C * 0.97, 0, Math.PI); ctx.fill();
+    return canvasTex(c);
   });
 }
 
