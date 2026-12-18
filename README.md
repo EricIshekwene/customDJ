@@ -11,6 +11,27 @@ works as an instrument (a deck with no play button is an error; a play button at
 and offers one-click fixes. A price ticker shows an itemised **estimate** with a low and high range. It is
 not a quote and nothing can be ordered.
 
+![The builder: a 3D model on the left, every option on the right, the live estimate top right](docs/media/01-start.jpg)
+
+![A 36-second tour: pick a starting point, the guided Build chapters zoom to the part being edited, start from a real unit's layout, dark mode, Review](docs/media/builder-tour.gif)
+
+The tour above as a video file: [`docs/media/builder-tour.mp4`](docs/media/builder-tour.mp4). Screens and the tour were
+captured from the app running locally from `main` (headless Chromium with software WebGL), so motion is smoother in a
+real browser.
+
+## Screens
+
+| | |
+|---|---|
+| ![Build step, Body chapter: size, slimness, tilt, feet and panels](docs/media/02-build-body.jpg) | ![Platters and jogs chapter: the camera zooms in on the jogs while you pick a wheel size](docs/media/03-guided-jogs.jpg) |
+| **Build, Body.** The shell comes first; later parts fit around it. | **Guided chapters.** The camera moves to the part being edited. |
+| ![Starting from a real unit's layout, shown in the style of the unit](docs/media/05-real-unit.jpg) | ![Dark mode: the app's theme changes, the device is drawn the same](docs/media/06-dark-mode.jpg) |
+| **Start from gear you know.** 357 real units as starting layouts, in the style of, never affiliated. | **Dark mode.** The app's theme only; the device looks the same. |
+| ![Direct-drive turntable base](docs/media/07-turntable.jpg) | ![Four-channel club mixer base](docs/media/08-mixer.jpg) |
+| **Turntable.** Platter, tonearm, speed and pitch, start and stop. | **Mixer.** Channels, EQ and filters, faders, effects, booth and mic. |
+| ![Review: size, weight, power draw, part counts and the build check](docs/media/04-review.jpg) | <img src="docs/media/09-phone.jpg" alt="Phone layout: model on top, editing below" width="300"> |
+| **Review.** Size, weight, power, parts and the build check, with the estimate range. | **Phone.** Model on top, editing below, the estimate in the bottom bar. |
+
 ## Status
 
 This is the **foundation** of a larger product. It was built in one session on 2026-12-17.
