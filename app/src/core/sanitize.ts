@@ -102,6 +102,8 @@ function sanitizeEngraving(input: unknown, width: number): Engraving | null {
     color: str(input.color, '#e9e9ee'),
     letterSpacing: num(input.letterSpacing, 0.12),
     ...(typeof input.art === 'string' && ART_ID.test(input.art) ? { art: input.art } : {}),
+    ...(typeof input.art === 'string' && ART_ID.test(input.art) && typeof input.artAspect === 'number' && Number.isFinite(input.artAspect)
+      ? { artAspect: Math.round(Math.min(10, Math.max(0.1, input.artAspect)) * 100) / 100 } : {}),
   };
 }
 

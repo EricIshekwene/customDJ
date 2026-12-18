@@ -639,6 +639,8 @@ export interface Engraving {
    * text (`text` stays as its name), `size` is the picture's height in mm. The pixels live on this device (core/artwork.ts).
    */
   art?: string;
+  /** round 12: the picture's width / height (0.1..10), saved when it is picked, so the rules know a logo's real width */
+  artAspect?: number;
 }
 
 export type Connector =
