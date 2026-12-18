@@ -461,6 +461,40 @@ export const useStagePointer = create<StagePointerState>((set) => ({
 }));
 if (import.meta.env?.DEV && typeof window !== 'undefined') (window as unknown as { __pointer: typeof useStagePointer }).__pointer = useStagePointer;
 
+/**
+ * UI14 (round 14): the parts the settle pass just moved or resized (`SettleReport.ids`). They are outlined in the calm
+ * blue-white of guided focus for about 1.2 s (the same thin line and faint fill as any highlight: no LED, no glow),
+ * then let go. Set through `flashParts`; separate from the store's `highlightModuleIds` (a hovered problem).
+ */
+export const FLASH_MS = 1200;
+export interface LinkFlashState { ids: string[]; until: number }
+export const useLinkFlash = create<LinkFlashState>(() => ({ ids: [], until: 0 }));
+let flashTimer: ReturnType<typeof setTimeout> | null = null;
+/** outline these parts for `ms` (1.2 s); an empty list clears at once */
+export function flashParts(ids: string[], ms = FLASH_MS): void {
+  if (flashTimer) clearTimeout(flashTimer);
+  flashTimer = null;
+  const list = [...new Set(ids.filter((id) => typeof id === 'string' && id))];
+  useLinkFlash.setState({ ids: list, until: list.length ? Date.now() + ms : 0 });
+  if (list.length) flashTimer = setTimeout(() => { flashTimer = null; useLinkFlash.setState({ ids: [], until: 0 }); wake(); }, ms);
+  wake();
+}
+
+/** UI14: the outline of a part the person set their own way (an override, Advanced mode): thin, amber, steady */
+export const OVERRIDE_AMBER = '#e8a33c';
+
+/** UI14: true when an override (`build.overrides`, PINS14) names this part */
+export function overrideHas(overrides: unknown, id: string): boolean {
+  return Array.isArray(overrides) && overrides.some((o) => !!o && Array.isArray((o as { ids?: unknown }).ids) && (o as { ids: unknown[] }).ids.includes(id));
+}
+/**
+ * R7-14: whether a part gets the thin amber outline of a part set its own way: Advanced mode only (Simple mode shows
+ * none of the override machinery), and only a part an override names. Stage's ModuleGroup draws from this.
+ */
+export function amberOutlined(s: { mode: string; build: { overrides?: unknown } }, id: string): boolean {
+  return s.mode === 'advanced' && overrideHas(s.build.overrides, id);
+}
+
 /** R5-9: a guided focus drift lasts this long (seconds of drift, after the flight), then the camera rests */
 export const DRIFT_S = 8;
 /** R5-9: speed of the drift at `age` seconds: full, then easing to a stop over the last 2 s (0 from DRIFT_S on) */

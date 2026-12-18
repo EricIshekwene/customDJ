@@ -5,7 +5,8 @@
  * The groups, their order and their words come from guide/flows.ts (`bodyCopy`): a turntable starts with its
  * plinth and isolation feet, a mixer with its slanted top and rack ears, an add-on with its stand angle.
  */
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { SECTION_PRESETS, bodyNeeds, sectionPresetOf, slimRange, slimnessOf } from '../../core/body';
 import type { SectionPreset } from '../../core/body';
 import { BEVEL_LIMITS, SIZE_LIMITS, bodyShape, maxTilt, rearSupport, tiltRise } from '../../core/defaults';
@@ -14,9 +15,12 @@ import { partName } from '../../core/place';
 import type { BandStop } from '../../core/links/band';
 import { useBuilder, useResolved } from '../../core/store';
 import type { BaseKind, Chassis, ResolvedBuild } from '../../core/types';
-import { Slider } from '../controls/Slider';
+import { NumberField, Slider } from '../controls/Slider';
+import { useScrub } from '../controls/useScrub';
+import { bandEdge, edgeCuts } from '../../core/links/edge';
+import { forceBand } from '../links';
 import { IconCheck, IconFit, IconSparkle, IconTarget } from '../icons';
-import { autoArrangeWithToast, fitBodyWithToast } from '../Toast';
+import { autoArrangeWithToast, fitBodyWithToast, showUndoToast } from '../Toast';
 import { feetWords, roundFeetWords } from '../bodyWords';
 import type { FeetDrawn } from '../bodyWords';
 import { bodyCopy } from './flows';
@@ -122,6 +126,92 @@ function BandTicks({ stops, now, onPick }: { stops: BandStop[]; now: number; onP
           </button>
         );
       })}
+    </div>
+  );
+}
+
+/** UI14: how long the band slider must rest between two stops before letting go there keeps it there */
+export const BAND_HOLD_MS = 600;
+/** true when `pct` (10 to 60) sits on one of the stops (within half a step of the slider) */
+export const onBandStop = (stops: BandStop[], pct: number): boolean => stops.some((st) => Math.abs(st.share * 100 - pct) < 0.75);
+
+/**
+ * UI14 (round 14), Advanced mode: "How far forward" with the stops as ticks. Dragging snaps the edge to the stops
+ * (the store's `setRaisedRear`). Holding the thumb still between two stops for 0.6 s lets it rest under the pointer,
+ * says which part the edge would cross, and letting go there keeps it there: a forced band (an override, amber on the
+ * model). Moving on before letting go goes back to snapping. Keys and taps on the ticks always snap.
+ */
+function BandSlider({ value, stops, help, r }: { value: number; stops: BandStop[]; help: string; r: ResolvedBuild }) {
+  const scrub = useScrub();
+  const [held, setHeld] = useState<number | null>(null);
+  const live = useRef({ raw: null as number | null, held: null as number | null, timer: 0 });
+  useEffect(() => () => window.clearTimeout(live.current.timer), []);
+  const pctNow = Math.round(value * 100);
+  const shown = held ?? pctNow;
+  const pct = ((shown - 10) / 50) * 100;
+  const crosses = (p: number): string => {
+    const edge = bandEdge({ ...r.build.chassis, rearRiseDepth: p / 100 });
+    if (edge === null) return '';
+    const cut = r.modules.find((m) => !m.placed.face || m.placed.face === 'top' ? edgeCuts(edge, m.bounds.y, m.bounds.h) : false);
+    return cut ? partName(cut.def.name) : '';
+  };
+  const begin = (): void => {
+    scrub.start();
+    const st = live.current;
+    st.raw = null; st.held = null; setHeld(null);
+    const done = (keep: boolean): void => {
+      window.removeEventListener('pointerup', up, true);
+      window.removeEventListener('pointercancel', cancel, true);
+      window.clearTimeout(st.timer);
+      const h = st.held;
+      st.raw = null; st.held = null; setHeld(null);
+      if (keep && h !== null) {
+        const before = useBuilder.getState().build;
+        const cut = crosses(h);
+        forceBand(h / 100);
+        const now = useBuilder.getState().build;
+        if (now !== before && Math.abs((Number(now.chassis.rearRiseDepth) || 0) - h / 100) < 0.004) showUndoToast(`Band edge kept your way at ${h} %${cut ? `, across the ${cut}` : ''}`);
+      }
+    };
+    const up = (): void => done(true);
+    const cancel = (): void => done(false);
+    window.addEventListener('pointerup', up, true);
+    window.addEventListener('pointercancel', cancel, true);
+  };
+  const change = (v: number): void => {
+    const st = live.current;
+    const t = scrub.transient();
+    window.clearTimeout(st.timer);
+    if (st.held !== null && v !== st.held) { st.held = null; setHeld(null); }
+    st.raw = t ? v : null;
+    useBuilder.getState().setRaisedRear({ depth: v / 100 }, t);
+    if (t && !onBandStop(stops, v)) st.timer = window.setTimeout(() => { if (st.raw === v) { st.held = v; setHeld(v); } }, BAND_HOLD_MS);
+  };
+  const cut = held !== null ? crosses(held) : '';
+  return (
+    <div className="slider band-slider" data-held={held !== null || undefined}>
+      <div className="slider-head">
+        <div className="field-text">
+          <span className="field-label">How far forward</span>
+          <span className="field-help">{help}</span>
+        </div>
+        {/* a typed number is taken as asked (forced in Advanced mode, LINKED-PARTS 4.5): what it crosses is set your way */}
+        <NumberField label="How far forward" value={shown} min={10} max={60} step={1} unit="%" onCommit={(v) => {
+          const before = useBuilder.getState().build;
+          const stop = stops.find((st) => Math.abs(st.share * 100 - v) < 0.75);
+          if (stop) { useBuilder.getState().setRaisedRear({ depth: stop.share }); return; }
+          const cut = crosses(v);
+          forceBand(v / 100);
+          if (useBuilder.getState().build !== before && cut) showUndoToast(`Band edge kept your way at ${v} %, across the ${cut}`);
+        }} />
+      </div>
+      <input
+        type="range" aria-label="How far forward" min={10} max={60} step={1} value={shown}
+        style={{ '--pct': `${Math.min(100, Math.max(0, pct))}%` } as CSSProperties}
+        onPointerDown={begin}
+        onChange={(e) => change(Number(e.target.value))}
+      />
+      <p className="band-hold" role="status" aria-live="polite">{held !== null ? `Let go to keep the edge here${cut ? `, across the ${cut}` : ''}. It stays your way.` : ''}</p>
     </div>
   );
 }
@@ -375,7 +465,12 @@ export function BodyChapter() {
           <>
             <P k="rearRiseHeight"><Slider label="How much higher" value={Math.round(shape.rearRise)} min={2} max={80} step={1} unit="mm" onChange={(v, t) => a.setRaisedRear({ rise: v }, t)} /></P>
             {bandCut.length > 0 && <p className="body-note" role="status">The band's edge runs through the {bandCut[0]}. Pick where it ends{mode === 'advanced' ? ': the ticks are the gaps between rows of parts' : ''}.</p>}
-            {mode === 'advanced' || bandAt.length === 0 ? (
+            {mode === 'advanced' && bandAt.length > 0 ? (
+              <P k="rearRiseDepth">
+                <BandSlider value={shape.rearRiseDepth} stops={bandAt} r={resolved} help="It snaps to the gaps between rows of parts. Hold it between two for a moment to keep it there." />
+                <BandTicks stops={bandAt} now={shape.rearRiseDepth} onPick={(v) => a.setRaisedRear({ depth: v })} />
+              </P>
+            ) : mode === 'advanced' || bandAt.length === 0 ? (
               <P k="rearRiseDepth">
                 <Slider label="How far forward" help={bandAt.length ? 'It stops in the gaps between rows of parts, so it never runs through one.' : 'Every edge here runs through a part: move the parts or pick None.'} value={Math.round(shape.rearRiseDepth * 100)} min={10} max={60} step={1} unit="%" onChange={(v, t) => a.setRaisedRear({ depth: v / 100 }, t)} />
                 <BandTicks stops={bandAt} now={shape.rearRiseDepth} onPick={(v) => a.setRaisedRear({ depth: v })} />

@@ -13,7 +13,10 @@ import { addCost, estimateDelta, growText } from './place';
 import { getModuleDef } from './registry';
 import { resolveBuild, resolveModule } from './resolve';
 import { validate } from './rules';
-import type { Build, ParamValue, PlacedModule, Rect } from './types';
+import { smallerVersions } from './fitpart';
+import { PIN_SIZE, bodyPinned, editTargets, settleCtx, withPins, withoutPins } from './links/pins';
+import { settle } from './links/index';
+import type { Build, Edit, ParamValue, PlacedModule, Rect } from './types';
 
 /* ------------------------------------------------------------------ */
 /* Problems a layout change can cause                                   */
@@ -149,6 +152,24 @@ export interface RoomResult {
   how: 'none' | 'nudged' | 'tidied' | 'grown' | 'refused' | 'same';
   /** ready-to-show sentence ("Body grew 40 mm wider, +$30 est."); '' when there is nothing to say */
   message: string;
+  /**
+   * PINS14: the body size is pinned and the choice only fits if the body grows ("40 mm deeper"). Refused unless the
+   * call said yes (`grow`); with the yes the body grew and the size is unpinned (`build.pins` loses 'body.size').
+   */
+  needsGrow?: string;
+  /** PINS14: refused on a pinned body: the closest smaller version of the part that fits this body as it is */
+  smaller?: { key: string; value: ParamValue; label: string };
+  /** R7-4: with `needsGrow`, how far the shown estimate would move when the body grows ("+$650 est."), '' when it would not */
+  price?: string;
+}
+
+/** PINS14: how the make-room ladder may treat the body */
+export interface RoomOpts {
+  /**
+   * The yes to growing a pinned body (the tap on a "Body grows N mm" tile). Default false. A body that is not
+   * pinned grows as before whatever this says.
+   */
+  grow?: boolean;
 }
 
 const usd = (n: number): string => `$${Math.round(Math.abs(n)).toLocaleString('en-US')}`;
@@ -220,29 +241,85 @@ function roomMessage(before: Build, after: Build, how: RoomResult['how']): strin
  * problem (overlap, off the body, crowding, a body past the size limits) wins. When none qualifies the choice is
  * refused: `build` is the input and `how` is 'refused'.
  */
-export function paramMakingRoom(b: Build, ids: string[], key: string, value: ParamValue): RoomResult {
+export function paramMakingRoom(b: Build, ids: string[], key: string, value: ParamValue, opts: RoomOpts = {}): RoomResult {
   const raw = setParams(b, ids, key, value);
   if (raw === b) return { build: b, how: 'same', message: '' };
   // round 11: a choice that keeps every part's size (a colour, a light) is taken as it is when it adds no layout problem
   if (!resizesParts(b, raw, ids) && newLayoutProblems(b, raw).length === 0) return { build: raw, how: 'none', message: '' };
-  const tidy = isTidy(b);
-  const tries: Array<[RoomResult['how'], () => Build | null]> = [
-    ...(tidy ? [['tidied', () => tryArrange(raw)] as [RoomResult['how'], () => Build | null]] : []),
-    ['none', () => raw],
-    ['nudged', () => pushApart(b, raw, ids)],
-    ['grown', () => fitChassisRaw(raw, false)],
-    ...(tidy ? [] : [['tidied', () => tryArrange(raw)] as [RoomResult['how'], () => Build | null]]),
-    ['tidied', () => tryArrange(fitChassisRaw(raw, false))],
-  ];
+  // PINS14: a body the person sized is never grown by a later part edit without a yes. The ladder first tries to fit
+  // inside it (retidy, nudge), then the smaller version of the part, and only then offers the growth
+  if (!bodyPinned(b)) return roomLadder(b, raw, ids, true);
+  const inside = roomLadder(b, raw, ids, false);
+  if (inside.how !== 'refused') return inside;
+  const grown = roomLadder(b, raw, ids, true);
+  if (grown.how === 'refused') return grown;
+  const needsGrow = growText(b.chassis, grown.build.chassis) || 'a little';
+  const d = estimateDelta(b, grown.build);
+  const price = Math.round(d) ? `${signed(d)} est.` : '';
+  if (opts.grow) return { ...grown, build: withoutPins(grown.build, (t) => t === PIN_SIZE), needsGrow, price };
+  const smaller = smallerFitting(b, ids, key, value);
+  const name = partLabel(b, ids);
+  // R7-17: "Jog wheels need", "Jog wheel needs"
+  const message = `${name} ${ids.length > 1 ? 'need' : 'needs'} the body to grow ${needsGrow}.${smaller ? ` ${cap(smaller.label)} fits this body.` : ''}`;
+  return { build: b, how: 'refused', message, needsGrow, price, ...(smaller ? { smaller } : {}) };
+}
+
+const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+const partLabel = (b: Build, ids: string[]): string => {
+  const m = b.modules.find((x) => x.id === ids[0]);
+  const name = (m && getModuleDef(m.type)?.name) || 'This part';
+  return ids.length > 1 ? `${name}s` : name;
+};
+
+/**
+ * PINS14: the make-room ladder for a change already made (`raw`, from `b`, the parts in `ids` changed). `grow`
+ * false keeps the body's size (every try that changes it is skipped): LINKS14's on-body repair calls this with
+ * `grow: !ctx.protects(build, 'body.size')`. Returns 'refused' with `build` = `b` when nothing qualifies.
+ */
+export function roomLadder(b: Build, raw: Build, ids: string[], grow = true): RoomResult {
+  // R7-4: a real unit keeps its layout like pins: its parts never move to make room, unless the person said yes to
+  // a bigger body (then the neighbours move out with it); it is never laid out again
+  const real = !!b.inspiredBy;
+  const tidy = !real && isTidy(b);
+  const tries: Array<[RoomResult['how'], () => Build | null]> = real
+    ? [['none', () => raw], ...(grow ? [['nudged', () => pushApart(b, raw, ids)], ['grown', () => fitChassisRaw(raw, false)]] as Array<[RoomResult['how'], () => Build | null]> : [])]
+    : [
+      ...(tidy ? [['tidied', () => tryArrange(raw)] as [RoomResult['how'], () => Build | null]] : []),
+      ['none', () => raw],
+      ['nudged', () => pushApart(b, raw, ids)],
+      ['grown', () => fitChassisRaw(raw, false)],
+      ...(tidy ? [] : [['tidied', () => tryArrange(raw)] as [RoomResult['how'], () => Build | null]]),
+      ['tidied', () => tryArrange(fitChassisRaw(raw, false))],
+    ];
+  const sameBody = (c: Build): boolean => Math.abs(c.chassis.width - b.chassis.width) < 0.01 && Math.abs(c.chassis.depth - b.chassis.depth) < 0.01;
   for (const [how, make] of tries) {
     let cand: Build | null;
     try { cand = make(); } catch { cand = null; }
     if (!cand) continue;
+    if (!grow && !sameBody(cand)) continue;
     if (newLayoutProblems(b, cand).length > 0) continue;
     const said = how === 'tidied' && sameLayout(cand, raw) ? 'none' : how;
     return { build: cand, how: said, message: roomMessage(b, cand, said) };
   }
   return { build: b, how: 'refused', message: NO_ROOM_FOR_CHOICE };
+}
+
+/** PINS14: the closest smaller version of the part (as asked) that fits this body without growing it, or undefined */
+function smallerFitting(b: Build, ids: string[], key: string, value: ParamValue): RoomResult['smaller'] {
+  const m = b.modules.find((x) => x.id === ids[0]);
+  const def = m && getModuleDef(m.type);
+  if (!m || !def) return undefined;
+  const asked = { ...m.params, [key]: value };
+  for (const sv of smallerVersions(b, def, asked, { deck: m.deck, channel: m.channel, mirrored: m.mirrored, rot: m.rot })) {
+    let raw = setParams(b, ids, key, value);
+    raw = setParams(raw, ids, sv.key, sv.value);
+    if (roomLadder(b, raw, ids, false).how === 'refused') continue;
+    // the label names the option as the person sees it: "8 inch" for the wheel size, "arrangement set to Two rows" otherwise
+    const pd = def.params.find((p) => p.key === sv.key);
+    const opt = pd?.options?.find((o) => o.value === sv.value);
+    return { key: sv.key, value: sv.value, label: sv.key === key && opt ? opt.label : sv.label };
+  }
+  return undefined;
 }
 
 export interface ParamPreview {
@@ -268,9 +345,28 @@ export interface ParamPreview {
   how: RoomResult['how'];
   /** round 11: the choice changes the size the parts take on the board (show the cost and body line, never preview it on the model before the tap) */
   resizes: boolean;
+  /** PINS14: the person set the body size ('body.size' is pinned): a tile that grows it reads "Body grows N mm" and its tap is the yes */
+  bodyPinned: boolean;
+  /** PINS14: the choice fits the body as it is (no growth). On a pinned body a resizing tile with this reads "Fits this body" */
+  fitsBody: boolean;
+  /**
+   * R7-19: the tap would be refused by the settle pass (a link the make-room ladder does not know: a pinned height too
+   * low for a motor, a band no stop can carry). The reason, as the toast would say it after "Not done: ".
+   */
+  refused?: string;
 }
 
 const previewCache = new WeakMap<Build, Map<string, ParamPreview>>();
+
+/** R7-19: the reason settle would refuse `made` (from `build`, as `edit`), or '' (call-time import: links import room) */
+function settleRefuses(build: Build, made0: Build, edit: Edit): string {
+  const made = withPins(made0, editTargets(edit));
+  const ctx = settleCtx(build, made, edit, { simple: true });
+  const out = settle(build, made, edit, ctx, { only: (l) => l.strength === 'required' || !!l.cheap });
+  if (out.build !== build) return '';
+  const says = out.report.left[0]?.says ?? out.report.said.replace(/^Not done: /, '');
+  return says || 'That would not fit here';
+}
 
 /**
  * What a choice would do, before the tap: whether the body grows, the issues after, and the price change.
@@ -281,20 +377,31 @@ export function previewParamChange(build: Build, ids: string[], key: string, val
   let memo = previewCache.get(build);
   const hit = memo?.get(memoKey);
   if (hit) return hit;
-  const res = paramMakingRoom(build, ids, key, value);
+  // PINS14: the tile shows what its tap does, and the tap is the yes to growing a pinned body
+  const res = paramMakingRoom(build, ids, key, value, { grow: true });
   const after = res.build;
+  const pinned = bodyPinned(build);
   const cost = res.how === 'refused' || after === build ? { total: 0, body: 0, grows: false } : addCost(build, after);
   const delta = res.how === 'refused' ? 0 : estimateDelta(build, after);
   const grew = growText(build.chassis, after.chassis);
   const v = validate(resolveBuild(res.how === 'refused' ? setParams(build, ids, key, value) : after), { vet: false });
   const had = problemsOf(build).loud;
   const newIssues = v.issues.filter((i) => i.severity !== 'info' && !had.has(i.id)).map((i) => i.title);
+  const resizes = choiceResizes(build, ids, key, value);
+  const fitsBody = res.how !== 'refused' && !grew;
   const note = res.how === 'refused' ? 'No room'
+    : pinned && grew ? [`Body grows ${grew}`, Math.round(delta) ? `${signed(delta)} est.` : ''].filter(Boolean).join(', ')
+    : pinned && resizes && fitsBody ? ['Fits this body', Math.round(delta) ? `${signed(delta)} est.` : ''].filter(Boolean).join(', ')
     : [Math.round(delta) ? `${signed(delta)} est.` : '', grew ? `body grows ${grew}` : ''].filter(Boolean).join(', ');
   const out: ParamPreview = {
     build: after, grows: cost.grows ? grew : '', growText: grew, issuesAfter: v.errors + v.warnings, newIssues,
-    priceDelta: delta, bodyDelta: cost.body, fits: res.how !== 'refused', note, how: res.how, resizes: choiceResizes(build, ids, key, value),
+    priceDelta: delta, bodyDelta: cost.body, fits: res.how !== 'refused', note, how: res.how, resizes, bodyPinned: pinned, fitsBody,
   };
+  // R7-19: what settle would do with the tap: the required links and the cheap follow links, as commit runs them
+  if (res.how !== 'refused' && after !== build) {
+    const why = settleRefuses(build, after, { kind: 'param', ids: [...ids], field: key });
+    if (why) out.refused = why;
+  }
   if (!memo) { memo = new Map(); previewCache.set(build, memo); }
   memo.set(memoKey, out);
   return out;

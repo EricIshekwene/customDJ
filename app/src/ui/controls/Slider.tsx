@@ -1,6 +1,19 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
+import { useBuilder } from '../../core/store';
 import { useScrub } from './useScrub';
+
+/**
+ * R7-9 (round 15): a typed number is taken as asked. In Advanced mode it runs inside the store's `forcing()`, so what
+ * it breaks is kept as an override (LINKED-PARTS 4.5: "a typed number" is forced), like a drag on the model; in Simple
+ * mode it is clamped or refused as any other edit. Every NumberField (and so every Slider's number box) commits
+ * through here.
+ */
+export function commitTyped(commit: () => void): void {
+  const s = useBuilder.getState();
+  if (s.mode === 'advanced' && typeof s.forcing === 'function') s.forcing(commit);
+  else commit();
+}
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 const decimals = (step: number) => (String(step).split('.')[1] ?? '').length;
@@ -13,12 +26,13 @@ export function NumberField({ label, value, min, max, step = 1, unit, onCommit }
   const [edit, setEdit] = useState<{ text: string; over: string } | null>(null);
   const draft = edit && edit.over === shown ? edit.text : null;
   const [rejected, setRejected] = useState(false);
-  const commit = () => {
+  // the text in the box when it lets go: what was typed over the current value, or the value itself (nothing typed)
+  const commit = (text: string) => {
     setEdit(null);
-    if (draft === null) return;
-    const n = Number(draft.trim().replace(',', '.'));
+    if (text === shown) return;
+    const n = Number(text.trim().replace(',', '.'));
     // not a number: keep the value that was there and flag the box for a moment
-    if (draft.trim() === '' || !Number.isFinite(n)) {
+    if (text.trim() === '' || !Number.isFinite(n)) {
       setRejected(true);
       window.setTimeout(() => setRejected(false), 1600);
       return;
@@ -26,7 +40,7 @@ export function NumberField({ label, value, min, max, step = 1, unit, onCommit }
     // a typed value is kept to the whole unit (592 mm stays 592 mm); only the slider itself moves in bigger steps
     const grid = Math.min(step, 1);
     const next = clamp(Math.round(n / grid) * grid, min, max);
-    if (next !== value) onCommit(Number(next.toFixed(decimals(grid))));
+    if (next !== value) commitTyped(() => onCommit(Number(next.toFixed(decimals(grid)))));
   };
   return (
     <label className="numfield" data-rejected={rejected} title={rejected ? 'Numbers only. The value was kept.' : undefined}>
@@ -34,7 +48,7 @@ export function NumberField({ label, value, min, max, step = 1, unit, onCommit }
       <input
         className="num" inputMode="decimal" value={draft ?? shown} size={Math.max(3, shown.length)} aria-invalid={rejected || undefined}
         onChange={(e) => setEdit({ text: e.target.value, over: shown })}
-        onBlur={commit}
+        onBlur={(e) => commit(draft ?? e.currentTarget.value)}
         onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }}
       />
       {unit && <span className="numfield-unit">{unit}</span>}

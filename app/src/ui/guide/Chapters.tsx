@@ -11,7 +11,7 @@ import { MoreButton } from '../menu/MoreButton';
 import { autoArrangeWithToast, estimateMove, plainName, showUndoToast } from '../Toast';
 import { useUi } from '../uiState';
 import { applyDeckSymmetry, deckSymmetryOf } from './symmetry';
-import { LAST_OUT, addOnDecks, powerOptions, setChannelCount, toggleKind } from './actions';
+import { LAST_OUT, addOnDecks, powerOptions, setChannelCount, storeReason, toggleKind } from './actions';
 import { PartChoices } from './Choices';
 import { BodyChapter } from './Body';
 import { EngravingChapter } from './Engraving';
@@ -292,7 +292,8 @@ function ChannelsWidget({ resolved }: { resolved: ResolvedBuild }) {
   // one tap, one undo step (R5-5): the strips come and go together
   const setCount = (n: number): void => {
     const r = setChannelCount(n);
-    if (r.message) showUndoToast(r.message, Boolean(r.refused));
+    // R7-6: a refusal says why, without Undo (nothing changed, and Undo would take back the edit before)
+    if (r.message) { if (r.refused) useUi.getState().showToast(r.message); else showUndoToast(r.message); }
   };
   const counts = [...new Set([2, 3, 4, 6, count].filter((n) => n > 0))].sort((a, b) => a - b);
   const HINT: Record<number, string> = { 2: 'Two players or turntables', 3: 'A third for a sampler', 4: 'The club standard', 6: 'Room for everything' };
@@ -385,7 +386,7 @@ function AddonKindWidget({ resolved }: { resolved: ResolvedBuild }) {
   const toggle = (type: string, label: string): void => {
     const before = useBuilder.getState().build;
     const r = toggleKind(type, label);
-    if (r.message) showUndoToast(`${r.message}${r.refused ? '' : estimateMove(before)}`, Boolean(r.refused));
+    if (r.message) { if (r.refused) useUi.getState().showToast(r.message); else showUndoToast(`${r.message}${estimateMove(before)}`); }
   };
   return (
     <div className="chapter-block">
@@ -435,7 +436,7 @@ function AddOffer({ offer, decks }: { offer: ChapterAdd; decks: number[] }) {
     // one part per deck, one undo step for all of them (R5-5)
     const n = addOnDecks(offer.type, targets, offer.params);
     if (n) { showUndoToast(`Added ${plainName(def.name)}${n > 1 ? ` on ${n} decks` : ''}${estimateMove(before)}`); return; }
-    showUndoToast('No room left for that. Make the body bigger in Body', true);
+    useUi.getState().showToast(storeReason('No room left for that. Make the body bigger in Body'));
   };
   return (
     <button type="button" className="add-offer" onClick={add}>

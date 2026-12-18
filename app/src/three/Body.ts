@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import type { PanelConnector } from '../core/system';
 import { rrPath, rrShape } from './shared';
-import { socketRows, socketWidth } from './textures';
+import { rowsSqueeze, socketWidth } from './textures';
 
 /* ---------------- swept shell ---------------- */
 
@@ -256,13 +256,14 @@ function mergeGeos(list: THREE.BufferGeometry[]): THREE.BufferGeometry | null {
  * Every connector of one panel face, laid out like the label strip (same rows, same centres) and merged into one metal and one
  * plastic geometry. Local space: x along the panel (centred), y up (centred on the strip), z out of the panel.
  */
-export function socketGeos(list: PanelConnector[], widthMm: number, heightMm: number, lock: boolean, rowsWanted?: number): { metal: THREE.BufferGeometry | null; plastic: THREE.BufferGeometry | null } {
+export function socketGeos(rows: PanelConnector[][], widthMm: number, heightMm: number, lock: boolean): { metal: THREE.BufferGeometry | null; plastic: THREE.BufferGeometry | null } {
   const all: Bag = { metal: [], plastic: [] };
   const add = (b: Bag, x: number, y: number, k: number): void => {
     for (const key of ['metal', 'plastic'] as const) for (const g of b[key]) { g.scale(k, k, k).translate(x, y, 0); all[key].push(g); }
   };
-  const { rows, squeeze } = socketRows(list, widthMm, heightMm, rowsWanted);
-  const rowH = heightMm / rows.length;
+  // R7-15: the rows are core's (`wallSocketRows`), the same the label strip draws
+  const squeeze = rowsSqueeze(rows, widthMm);
+  const rowH = heightMm / Math.max(1, rows.length);
   rows.forEach((row, ri) => {
     const used = row.reduce((a, s) => a + socketWidth(s), 0) * squeeze;
     const gap = (widthMm - used) / row.length;

@@ -1,6 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { socketRows, socketsNaturalWidth, socketWidth } from './textures';
-import type { PanelConnector } from '../core/system';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { rowsSqueeze, socketsStripWidth, socketWidth, wallSocketRows } from './textures';
+import { socketRows } from '../core/system';
+import { buildFromTemplate } from '../core/templates';
+import { loadCatalog } from '../core/catalog';
 
 // visibleArea (three/view.ts) is pure when it is given its rectangles
 const rect = (left: number, top: number, width: number, height: number): DOMRect => ({ left, top, width, height, right: left + width, bottom: top + height, x: left, y: top, toJSON: () => ({}) }) as DOMRect;
@@ -8,6 +10,7 @@ const el = (r: DOMRect, stage?: DOMRect) => ({ getBoundingClientRect: () => r, c
 const ov = (r: DOMRect, hidden = false) => ({ getBoundingClientRect: () => r, hidden });
 
 describe('round 10 three', () => {
+  beforeAll(() => { loadCatalog(); });
   it('frames inside the visible stage: title, toolbar and floating pills left out, panel beside the canvas ignored (THREE10 1)', async () => {
     const { visibleArea } = await import('./view');
     // 1440 x 900: canvas 806 wide, title 24..74, toolbar from 834, panel cards beside the canvas
@@ -33,18 +36,27 @@ describe('round 10 three', () => {
     expect(visibleArea(null).w).toBe(1);
   });
   // round 12: white light is no longer driven differently in the dark (no bloom, no dark drive; see round12.test.ts)
-  it('rear sockets are drawn in the rows the wall check gives (THREE10 3)', () => {
-    const list: PanelConnector[] = [
-      { connector: 'iec', face: 'rear', label: 'AC IN' }, { connector: 'usb-b', face: 'rear', label: 'USB' }, { connector: 'xlr-pair', face: 'rear', label: 'MASTER' },
-      { connector: 'rca-pair', face: 'rear', label: 'BOOTH' }, { connector: 'rca-pair', face: 'rear', label: 'LINE 1' }, { connector: 'rca-pair', face: 'rear', label: 'LINE 2' },
-    ] as PanelConnector[];
-    const total = list.reduce((a, s) => a + socketWidth(s), 0);
-    const two = socketRows(list, total, 60, 2);
-    expect(two.rows.length).toBe(2);
-    expect(two.rows.flat().length).toBe(list.length);
-    expect(socketRows(list, total / 2, 100, 1).rows.length).toBe(1);
-    expect(socketsNaturalWidth(list, 2000, 2)).toBeLessThan(socketsNaturalWidth(list, 2000, 1));
-    // without a verdict the old guess stands
-    expect(socketRows(list, total + 10, 60).rows.length).toBe(1);
+  it('rear sockets are drawn in the rows the wall check gives (THREE10 3, R7-15: core socketRows)', () => {
+    // a mixer-style back wall: core packs it in two rows on a tall body, one row on a wide one
+    const b = buildFromTemplate('mixer');
+    const tall = { ...b, chassis: { ...b.chassis, width: 280, height: 70 } };
+    const core = socketRows(tall, 'rear');
+    const rows = wallSocketRows(tall, 'rear');
+    // exactly core's split: every slot drawn once, in core's row, left to right
+    expect(rows.flat().length).toBe(core.slots.length);
+    expect(core.rows).toBe(2);
+    expect(rows.length).toBe(2);
+    for (const ri of [0, 1]) expect(rows[ri]).toEqual(core.slots.filter((s) => s.row === ri).sort((p, q) => p.x - q.x).map((s) => s.connector));
+    // a wide body: one row, as core says
+    const wide = { ...b, chassis: { ...b.chassis, width: 900, height: 70 } };
+    expect(socketRows(wide, 'rear').rows).toBe(1);
+    expect(wallSocketRows(wide, 'rear').length).toBe(1);
+    // the strip is sized from the widest row it draws, so nothing is squeezed while the body has room
+    const w = socketsStripWidth(rows, 2000);
+    expect(rowsSqueeze(rows, w)).toBe(1);
+    const widest = Math.max(...rows.map((r) => r.reduce((a, s) => a + socketWidth(s), 0)));
+    expect(w).toBeCloseTo(Math.max(80, widest * 1.25), 5);
+    // capped by the body: squeezed, never past the strip
+    expect(rowsSqueeze(rows, widest / 2)).toBeCloseTo(0.5, 5);
   });
 });

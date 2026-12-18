@@ -1,6 +1,7 @@
 import { EDGE_MARGIN, GRID, findFreeSpot, fitChassisRaw, overLimits, snap, tryArrange } from './arrange';
 import { BEVEL_LIMITS, MAX_OVERALL_HEIGHT, PUCK_FEET_LIMITS, REAR_LEGS, TILT_LIMITS, maxTilt, BASE_NAME, DEFAULT_LOOK, DROP_LIMITS, FEET_WIDTH_LIMITS, FRONT_EXTEND_LIMITS, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, MAX_SECTIONS, MIN_SECTION, SIZE_LIMITS, clampToSurface, defaultChassis, defaultSystem, engravingLimits, faceAllowed, isHexColor, onTopSurface, shortName, surfaceInfo, surfaceOf, uid, wallSize } from './defaults';
 import { getModuleDef } from './registry';
+import { KNOWN_LINKS, wholeLinkOk } from './links/pins';
 import { rectsOverlap, resolveBuild, resolveModule } from './resolve';
 import type { BaseKind, Build, Chassis, ChassisSection, Engraving, Params, PlacedModule, ResolvedModule, SystemSpec } from './types';
 
@@ -385,7 +386,60 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
       changes.push(...again.notes);
     }
   }
+  // PINS14: the person's pins and the links they forced survive a reload and the build code (old builds have none)
+  build = keepPinsAndOverrides(build, input.pins, input.overrides);
   return { build, changes };
+}
+
+const PIN_TARGET = /^(body\.[a-z]+|look\.[A-Za-z]+|engraving:\S{1,80}|part:\S{1,120})$/;
+const PIN_FIELD = /^[A-Za-z][\w]{0,40}$/;
+const LINK_ID = /^[a-z][a-z0-9-]{0,40}$/;
+const MAX_PINS = 400;
+const MAX_OVERRIDES = 120;
+
+/**
+ * PINS14: `pins` (well-formed targets, no repeats, parts that are still there, the most recent last) and `overrides`
+ * (`{ link, ids }` with a link id and the ids of parts that are still there) are kept; anything else is dropped
+ * silently (they are the person's history, never a reason to warn). Missing or empty: the keys stay absent.
+ */
+function keepPinsAndOverrides(build: Build, pinsIn: unknown, overridesIn: unknown): Build {
+  const live = new Set(build.modules.map((m) => m.id));
+  // 'part:<id>' or 'part:<id>.<field>' of a part that is still there (ids may hold dots: match the longest live id)
+  const partOk = (t: string): boolean => {
+    if (!t.startsWith('part:')) return true;
+    const rest = t.slice(5);
+    if (live.has(rest)) return true;
+    const dot = rest.lastIndexOf('.');
+    return dot > 0 && live.has(rest.slice(0, dot)) && PIN_FIELD.test(rest.slice(dot + 1));
+  };
+  let next = build;
+  if (Array.isArray(pinsIn)) {
+    const seen = new Set<string>();
+    const pins: string[] = [];
+    for (let i = pinsIn.length - 1; i >= 0 && pins.length < MAX_PINS; i--) {
+      const t = pinsIn[i];
+      if (typeof t !== 'string' || seen.has(t) || !PIN_TARGET.test(t) || !partOk(t)) continue;
+      seen.add(t); pins.unshift(t);
+    }
+    if (pins.length) next = { ...next, pins };
+  }
+  if (Array.isArray(overridesIn)) {
+    const overrides: Array<{ link: string; ids: string[] }> = [];
+    for (const o of overridesIn) {
+      if (overrides.length >= MAX_OVERRIDES) break;
+      if (!o || typeof o !== 'object') continue;
+      const { link, ids } = o as { link?: unknown; ids?: unknown };
+      if (typeof link !== 'string' || !LINK_ID.test(link) || !KNOWN_LINKS.has(link) || !Array.isArray(ids)) continue;
+      const kept = [...new Set(ids.filter((id): id is string => typeof id === 'string' && live.has(id)))].sort();
+      if (ids.length > 0 && kept.length === 0) continue;
+      // R7-10: no parts named is the whole link, allowed only for the body-level links (height, tilt, the band)
+      if (kept.length === 0 && !wholeLinkOk(link)) continue;
+      if (overrides.some((x) => x.link === link && x.ids.length === kept.length && x.ids.every((id, i) => id === kept[i]))) continue;
+      overrides.push({ link, ids: kept });
+    }
+    if (overrides.length) next = { ...next, overrides };
+  }
+  return next;
 }
 
 /**

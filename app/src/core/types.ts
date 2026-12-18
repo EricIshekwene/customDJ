@@ -697,7 +697,21 @@ export interface Build {
    * the add is refused ("No room here: ..."). Auto arrange is the one action that re-lays it (and clears this).
    */
   handArranged?: boolean;
+  /**
+   * PINS14 (round 14): values the person set themselves, oldest first ('body.size', 'body.band', 'body.feet',
+   * 'body.height', 'body.tilt', 'part:<id>.<param>', 'part:<id>.place'). Template values are not pins. Missing = none
+   * (old builds behave as before). A later edit never breaks a pin without a visible yes (core/links/pins.ts).
+   */
+  pins?: PinTarget[];
+  /** PINS14: links the person forced in Advanced mode; settle leaves their breaches alone until "Put it back in line" */
+  overrides?: Override[];
 }
+
+/** PINS14: what a pin (or a protect) names: 'body.size', 'body.band', 'part:<id>.<param>', ... (core/links/pins.ts) */
+export type PinTarget = string;
+
+/** PINS14: a link the person forced in Advanced mode, on these parts (kept until "Put it back in line" or they change) */
+export interface Override { link: string; ids: string[] }
 
 /* ------------------------------------------------------------------ */
 /* Resolved build (derived, never stored)                               */

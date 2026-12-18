@@ -13,8 +13,8 @@ import type { BaseKind, Build, ParamDef, ParamValue } from './types';
 import { FLOWS } from '../ui/guide/flows';
 import { surfaceInfo, surfacesOf } from './defaults';
 import { getModuleDef } from './registry';
-import { CLEAR_GAP, clearSpotOn, engravingCovers, socketStrip } from './spots';
-import { deriveConnectors, socketsFit } from './system';
+import { CLEAR_GAP, clearSpotOn, engravingCovers, socketStrip, stripSocketWidth } from './spots';
+import { deriveConnectors, socketRows, socketsFit } from './system';
 import { COST } from './pricing/costTable';
 import { priceBuild } from './pricing/engine';
 
@@ -133,7 +133,11 @@ describe('round 11: engravings keep clear of sockets and controls on every surfa
         if (!list.length) { expect(strip).toBeNull(); continue; }
         const ch = b.chassis; const maxW = Math.max(60, ch.width - ch.corner * 2 - 10);
         const rows = socketsFit(b)[face].rows === 2 && list.length > 1 ? 2 : 1;
-        const w = Math.round(socketsNaturalWidth(list, face === 'rear' && maxW > 260 ? maxW - 40 : maxW, rows));
+        // FIX14: two rows are as wide as the widest row of core `socketRows` (the split the 3D strip draws); three's
+        // `socketsNaturalWidth` still sizes a two-row strip by the round 10 half split until UI14 moves it over
+        const cap = face === 'rear' && maxW > 260 ? maxW - 40 : maxW;
+        const widest = Math.max(...[0, 1].map((r) => socketRows(b, face).slots.filter((x) => x.row === r).reduce((a, x) => a + stripSocketWidth(x.connector), 0)));
+        const w = rows === 2 ? Math.round(Math.min(cap, Math.max(80, widest * 1.25))) : Math.round(socketsNaturalWidth(list, cap, rows));
         expect(strip!.w - (face === 'rear' && maxW - w >= 40 ? 20 : 0), `${b.name} ${face}`).toBe(w);
         // the rear strip is centred; the front strip ends 14 mm inside the right-hand corner
         if (face === 'rear') expect(strip!.x + w / 2).toBeCloseTo(ch.width / 2, 5);

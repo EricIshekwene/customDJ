@@ -129,3 +129,36 @@ describe('R10-4: a jog face keeps its centre display, marker and buttons clear',
     expect(engravingCovers(after, after.engravings[after.engravings.length - 1])).toEqual([]);
   });
 });
+
+describe('FIX14: the two-row socket strip is as wide as core socketRows splits it', () => {
+  it('engravings keep clear of the strip the 3D draws: the widest row of socketRows, measured as the strip draws it', async () => {
+    const { buildFromLibrary } = await import('./library');
+    const { deriveConnectors, socketRows, socketsFit } = await import('./system');
+    const { stripSocketWidth } = await import('./spots');
+    const builds: Array<[string, Build]> = [
+      ['mix-club', buildFromTemplate('mixer', 'mix-club')],
+      ['mix-rotary', buildFromTemplate('mixer', 'mix-rotary')],
+      ['allen-heath-xone-92', await buildFromLibrary('allen-heath-xone-92')],
+      ['pioneer-dj-djm-900nxs2', await buildFromLibrary('pioneer-dj-djm-900nxs2')],
+    ];
+    let differs = 0;
+    for (const [name, b] of builds) {
+      expect(socketsFit(b).rear.rows, name).toBe(2);
+      const split = socketRows(b, 'rear');
+      const rows = [0, 1].map((r) => split.slots.filter((s) => s.row === r).reduce((a, s) => a + stripSocketWidth(s.connector), 0));
+      const widest = Math.max(...rows);
+      const ch = b.chassis;
+      const maxW = Math.max(60, ch.width - Math.max(0, ch.corner) * 2 - 10);
+      const cap = maxW > 260 ? maxW - 40 : maxW;
+      const w = Math.round(Math.min(cap, Math.max(80, widest * 1.25)));
+      expect(socketStrip(b, 'rear')!.w, name).toBe(w + (maxW - w >= 40 ? 20 : 0));
+      // the round 10 split (the first sockets up to half the width) gave another width on some of these walls
+      const list = deriveConnectors(b.system, b.base).filter((c) => c.face === 'rear');
+      const total = list.reduce((a, s) => a + stripSocketWidth(s), 0);
+      let acc = 0;
+      for (const s of list) { if (acc + stripSocketWidth(s) / 2 > total / 2) break; acc += stripSocketWidth(s); }
+      if (Math.abs(Math.max(acc, total - acc) - widest) > 0.5) differs++;
+    }
+    expect(differs).toBeGreaterThan(0);
+  });
+});

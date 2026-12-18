@@ -5,6 +5,7 @@ import { usePlay } from '../play/store';
 import { fixesOf, openIssue, useCheck } from './check';
 import type { RichIssue, RichVerdict } from './check';
 import { IconAlert, IconCheck, IconClose, IconError, IconInfo, IconPlus } from './icons';
+import { setYourWayWords } from './links';
 import { applyFixWithToast } from './Toast';
 import { useUi } from './uiState';
 
@@ -68,7 +69,10 @@ export function BuildCheckPill() {
   const openIssues = useUi((s) => s.openIssues);
   const tone = toneOf(verdict);
   const { done, total } = verdict;
-  const { headline, counts } = checkWords(verdict);
+  const { headline, counts: checkCounts } = checkWords(verdict);
+  // UI14: overrides in Advanced mode ("1 set your way"), after the check's own counts; Simple mode never shows them
+  const yourWay = useBuilder((s) => setYourWayWords(s.build, s.mode));
+  const counts = [checkCounts, yourWay].filter(Boolean).join(' · ');
   return (
     <button type="button" className="check-pill" data-tone={tone} onClick={openIssues} title={counts ? `${headline} · ${counts}` : headline} aria-label={`Build check: ${headline}${counts ? `, ${counts.replace(/ · /g, ', ')}` : ''}${total ? `, ${done} of ${total} essentials in place` : ''}. Open details`}>
       <Ring score={total ? (done / total) * 100 : 100} tone={tone} />
@@ -78,7 +82,7 @@ export function BuildCheckPill() {
         <span className="check-headline">{headline}</span>
         {counts && (
           <span className="check-notes num">
-            {counts.split(' · ').map((c, i, all) => <span key={c} className="check-count">{c}{i < all.length - 1 ? ' ·' : ''}</span>)}
+            {counts.split(' · ').map((c, i, all) => <span key={c} className={c === yourWay ? 'check-count check-count-yourway' : 'check-count'}>{c}{i < all.length - 1 ? ' ·' : ''}</span>)}
           </span>
         )}
       </span>
@@ -267,7 +271,8 @@ export function IssuesDrawer() {
   const { done, total } = verdict;
   const tone = toneOf(verdict);
   // the same words as the pill (checkWords): the headline and its counts on one line
-  const summary = checkWords(verdict).line;
+  const yourWay = useBuilder((s) => setYourWayWords(s.build, s.mode));
+  const summary = [checkWords(verdict).line, yourWay].filter(Boolean).join(' · ');
   return (
     <div className="sheet-inner check-drawer" role="dialog" aria-label="Build check">
       <header className="sheet-head check-head">

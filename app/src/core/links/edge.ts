@@ -43,3 +43,25 @@ export function panelUnderBand(c: Pick<Chassis, 'depth'> & Partial<Pick<Chassis,
 export const wholeOnBand = (edge: number, y: number, h: number): boolean => y + h <= edge + BAND_EPS;
 /** the band's edge runs through a part from `y` to `y + h` */
 export const edgeCuts = (edge: number, y: number, h: number): boolean => y < edge - BAND_EPS && y + h > edge + BAND_EPS;
+
+/**
+ * LINKS14: how far (mm) a rectangle on the faceplate reaches past the body's rounded corners (`chassis.corner`, the
+ * radius in plan view): 0 when every corner of the rectangle is inside the outline. The edges themselves are the
+ * rule `fit.out-of-bounds`' plain test; this adds the round corner, so a round corner never clips a part.
+ */
+export function cornerClip(c: Pick<Chassis, 'width' | 'depth'> & Partial<Pick<Chassis, 'corner'>>, r: { x: number; y: number; w: number; h: number }): number {
+  const R = Math.min(num(c.corner, 0, 60), c.width / 2, c.depth / 2);
+  if (!(R > 0)) return 0;
+  let worst = 0;
+  const check = (px: number, py: number, cx: number, cy: number, inX: boolean, inY: boolean): void => {
+    if (!inX || !inY) return;
+    const d = Math.hypot(px - cx, py - cy) - R;
+    if (d > worst) worst = d;
+  };
+  const { x, y, w, h } = r; const W = c.width, D = c.depth;
+  check(x, y, R, R, x < R, y < R);
+  check(x + w, y, W - R, R, x + w > W - R, y < R);
+  check(x, y + h, R, D - R, x < R, y + h > D - R);
+  check(x + w, y + h, W - R, D - R, x + w > W - R, y + h > D - R);
+  return worst;
+}

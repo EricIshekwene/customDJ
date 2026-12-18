@@ -632,3 +632,97 @@ every other action settles as `{ kind: 'other' }` until round 14 threads its own
   SC6000 style (browse and load); the XDJ-1000MK2 style is clean.
 - UI (ui/guide/Body.tsx): Simple mode shows the stops as "What sits on the band" tiles; Advanced keeps "How far forward"
   with a tick under the track at each stop.
+
+**The links (round 14, LINKS14).** `settle(before, made, edit, ctx?)` now runs the named links of LINKED-PARTS 4.1
+(`LINKS` in core/links/links.ts; each a `LinkSpec`: `Link` plus `cheap`, `on` and, for follow links, `follow`).
+`ctx` is PINS14's `settleCtx` (core/links/pins.ts; the store passes it); without one `defaultCtx(before, edit)`
+protects only the current edit. Order: rounds of (follow links on the change, then required repairs of every breach
+new since `before`), at most 4, until nothing changes; then round 13's `SETTLE_STEPS` on the result (so panels follow
+every part that moved). A new required breach nothing could repair refuses a non-forced edit: `build` is `before`
+itself, `report.left` lists the breaches and `report.said` is "Not done: ...". A forced one is kept and listed in
+`report.left` (the store makes it an override). `load` edits run the steps only. Breaches a build already had stay.
+
+| link | strength | watches | what it keeps / its repair |
+|---|---|---|---|
+| `on-body` | required, cheap | size, parts, params | top parts inside the faceplate, round corners counted on the real controls (`partCornerClip`, core/links/corner.ts). Drag: clamped onto the body. Part edit: the body grows (`fitChassisRaw`) unless `body.size` is protected, else a free part moves in. Body edit (width, depth, corner): the whole layout (panels, top engravings too) shifts inside on release; a scrub only shifts up to 4 mm (re-centring drift) and a corner scrub never, else the frame is refused |
+| `controls-clear` | required, cheap | parts, params, walls, height, band | no two parts' controls collide (walls: rectangles). Never during a scrub or for a dragged part (the drag stops short). Else `pushApart` around the higher-priority part (protected, else lower `rankOf`); a protected body: `arrangeKeepingBody`; a repair that would move a protected part is dropped. Walls: `settleWalls` |
+| `walls` | required, cheap | walls, size, parts, height, params, band | wall parts inside their wall: `settleWalls` (not when it would widen a protected body) |
+| `band-whole-parts` | required, cheap | band, parts, params, size | the band edge cuts no part (`bandCuts`): to the stop that carries what it carried, else (band edit or band not pinned) the nearest stop |
+| `height-needs` | required | height, params, parts, walls, band | `height >= bodyNeeds().minHeight`: set to it (a pinned height set earlier is not changed: refused) |
+| `tilt-limit` | required, cheap | height, size, band | `tilt <= maxTilt`: clamped (a pinned tilt: refused) |
+| `mirror-partner` | follow, cheap | params, parts (param, move, rotate) | one part of deck 1 (2) changed when the decks were mirrored or the same (`symmetryOf`): its partner (same type, same index on the paired deck) takes the options and the mirrored (or copied) move of each edge |
+| `deck-group` | follow, cheap | parts (move) | a jog that moved (the dragged one or its mirrored partner) takes its deck's top parts with it, one offset |
+| `strip-set` | follow | params, parts (param) | channel strips that matched take the new option; the crossfader, centred under the strips before, is re-centred |
+| `deck-has-strip` | follow | decks, parts (`add` with `field: 'duplicate'`) | Duplicate that makes a new deck gives it the first channel's strip when every deck had one |
+| `band-hugs` | follow, cheap | parts, params, size | the band edge follows what it carries (a screen that grows or moves): the stop carrying all of it and the least else |
+
+`WATCHED` maps each `EditKind` to the `Watch` values it touches (`other` = all; `look`, `load` = none); `runs(link,
+edit)` is the filter (a scrub runs only `cheap` links). `breachesOf(build, links?)` (cached per build object) and
+`breachKey` are what the property tests use. Report lines: "Deck 2's jog wheel matched deck 1, and 1 more", "Band now
+ends 180 mm from the back, with its parts", "Body set to 34 mm tall, what the parts need".
+
+Rule `fit.out-of-bounds` adds one row per part a round corner clips ("The round corner clips Pads (deck 1)", fix
+"Make the corner smaller" = the largest whole radius that clears it); a note (info) on a real unit.
+
+**Sockets in rows (round 14).** `socketsFit` takes `rows` and the needed width from `packSocketRows`: one row when the
+sockets fit side by side, else two when the wall is tall enough to stack the short ones; `minWidth` is the narrowest
+packing (`packSocketRows` with no width). `socketRows(build, face)` (core/system) returns the same split for drawing:
+row 0 holds every socket too tall to stack (taller than the wall height less the tallest socket and SOCKET_GAP); the
+short ones go widest first to the narrower row (row 1 when level). Inside a row the `deriveConnectors` order, left to
+right, centred on the wall with SOCKET_GAP between; row 0 at the wall's top margin (`y0`), row 1 SOCKET_GAP under row
+0's tallest socket. Each `SocketSlot` = `{ connector, w, h, row, x, y }` in the wall frame (mm).
+
+**Property tests (core/links/properties.test.ts).** P1: 200 seeds x 30 random store edits (body sliders, band,
+panels, tiles, inspector, add, remove, drag, rotate, decks, symmetry, auto-arrange, duplicate, engraving) in Simple
+mode over the 11 starters and 12 library units: no new required breach. P4: settle twice = once. P5 (settle level):
+width, depth, height, tilt, corner, band and a drag out and back end deep-equal; the store-level run is measured
+only (`/tmp/links14/p5-store.txt` when that folder exists). P8: on the Rane Performer style (80 parts), median settle
+of a scrub frame and a release, asserted under 8 ms and 40 ms.
+
+Library units with a required breach at load (left alone, "worth a look"; real units, library data not changed):
+height-needs, 27 (shell lower than `bodyNeeds` asks; slim real units): akai-midimix, akai-apc-mini-mk2,
+novation-launchpad-pro-mk3, novation-launchpad-x, novation-launchpad-mini-mk3, teenage-engineering-tp-7,
+teenage-engineering-tx-6, kmi-k-mix, monome-grid, ik-multimedia-irig-mix, soundswitch-control-one, korg-nanokontrol2,
+stanton-scs-3m-damix, denon-dj-prime-go-plus, denon-dj-prime-go, denon-dj-mc6000mk2, reloop-beatpad-2, reloop-neon,
+reloop-mixon-4, numark-mixtrack-platinum-fx, numark-mixtrack-pro-fx, numark-nv-ii, numark-dj2go2-touch, mwm-phase,
+audio-innovate-innofader-pro-2, jesse-dean-jddx2rs, ortofon-concorde-mkii. on-body, 14 (a round corner over a part's
+controls): alphatheta-ddj-flx2, novation-launchpad-mini-mk3, novation-dicer, stanton-scs-3d-dascratch, monster-go-dj,
+akai-apc-mini-mk2, denon-dj-dn-mc6000, hercules-djcontrol-inpulse-200-mk3, hercules-djcontrol-mix-ultra, reloop-ready,
+reloop-buddy, numark-ns4fx, numark-dj2go2, vestax-vci-400.
+
+**REVIEW-7 fixes (CORE15, round 14).** Tests: core/links/review7.test.ts.
+- *Pins use flow rank (R7-1).* A pin protects only what it names: `'part:x.labelColor'` never covers `'part:x'`, its
+  size or its place (a whole-owner pin still covers its fields). A repair may move a part unless `part:<id>.place` is
+  protected; a place pinned in a LATER chapter than the current edit's (its earliest target) gives way, keeping its
+  other pins. `rankOf('part:x')` is the best rank of any pin on x, so a repair moves the part the person cared least
+  about. A real unit (`inspiredBy`) counts as `body.size` pinned (`bodyPinned`) and each part's place pinned at its
+  chapter's rank.
+- *Put it back in line (R7-2).* The override's own parts are not protected during that settle: controls-clear makes room
+  as if the part that gives way had just arrived, on-body brings a part back on, and a mirror-partner override
+  re-matches the even deck's part to the odd deck's (`override:mirror-partner`).
+- *Release settle (R7-3).* While a gesture is open each accepted transient frame records its release (the action
+  again, not transient; numbers through their clamp). `endGesture` puts the build back to `gesture.base` and runs it,
+  into the gesture's history entry: every link, the Simple-mode clamp or refusal, overrides when forced. Refused: the
+  gesture is taken back and `lastLayout` says why.
+- *Inspector part edits (R7-4).* `setModuleParam` with a value that changes the part's room (`choiceResizes`) makes
+  room through `paramMakingRoom` with `grow: false` (with the mirrored partner when the decks match and its key is not
+  pinned). A real unit's ladder never re-lays or nudges without the yes. When only a bigger body would do,
+  `lastLayout` is refused with `offerGrow: { ids, key, value, label: 'Body grows N mm …', price?: '+$N est.' }`; the
+  toast's action calls `setParamMakingRoom(ids, key, value, false, { grow: true })`. A body that grew is said first,
+  with the price ("Body grew 52 mm wider, +$110 est., and deck 2's jog wheel matched deck 1"). `RoomResult.price`.
+- *Pins only on a release (R7-5):* never written by a transient frame (tile hover previews write nothing).
+- *Refused actions (R7-6):* `addModule` / `duplicateModule` return null, `addBundle` [], `setParamMakingRoom`
+  `how: 'refused'`, `setDeckSymmetry` false, `applyFix` a refused report; commit's `lastLayout.message` is kept and
+  nothing is selected.
+- *Mirror-partner (R7-7)* copies only `edit.field`'s keys that changed, never a key pinned on the partner; the place
+  follows only when the partner's place may move.
+- *One Undo (R7-8):* a non-transient commit while a gesture is open goes into the gesture's entry.
+- *Overrides from a build code (R7-10):* sanitize drops unknown link ids (`KNOWN_LINKS`) and part-link overrides with no
+  ids (`wholeLinkOk`: only height-needs, tilt-limit, band-*). In Simple mode a no-ids override covers nothing; a later
+  height (tilt) edit ends a no-ids height-needs (tilt-limit) override.
+- *Clamp (R7-11, R7-12):* the search probes with the cheap links only (`settle(..., { cheap: true })`, release
+  semantics), 6 steps; a full search runs only when a non-cheap link refuses its result. Toast: "Width stopped at 573
+  mm: …", "Jog wheel exact width stopped at 235 mm: …". Same-named parts get their deck, channel or a number.
+- *Other:* `REFUSE_EXEMPT` is gone (settle refuses every non-forced edit itself, R7-13); `setParamMakingRoom` defaults
+  to `grow: false` (R7-16); "Jog wheels need" (R7-17); `setName` settles as `look`, engravings as `engraving` (R7-18);
+  `previewParamChange` returns `refused?: string` when settle (required and cheap links) would refuse the tap (R7-19).

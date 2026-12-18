@@ -14,6 +14,7 @@ import {
 import type { LabelledFix } from './util';
 import { severityFor } from './policy';
 import { bandCuts, nearestBandStop } from '../links/band';
+import { partCornerClip } from '../links/corner';
 
 /** tolerance for floating point / grid snapping, mm */
 const EPS = 0.01;
@@ -50,13 +51,34 @@ const outOfBounds: Rule = rule('fit.out-of-bounds', ALL_BASES, (r) => {
       fix,
     })];
   }
-  return off.map((m) => issue('fit.out-of-bounds', {
+  const out = off.map((m) => issue('fit.out-of-bounds', {
     subject: m.placed.id, severity: 'error', category: 'fit', moduleIds: [m.placed.id],
     title: `${tagged(m)} hangs off the faceplate`,
     detail: 'Part of this section sits outside the edge of the unit, so it cannot be built. Move it back in or let the chassis grow to fit.',
     fix,
   }));
+  // LINKS14: a round corner never clips a part (its real controls against the corner radius; link `on-body`). On a
+  // build that follows a real unit the corner is our estimate, so it is only a note there.
+  if (off.length === 0 && (r.build.chassis.corner ?? 0) > 0) {
+    const severity = severityFor(r, 'error', 'info');
+    for (const m of onTop(r)) {
+      if (partCornerClip(r.build.chassis, m) <= EPS) continue;
+      out.push(issue('fit.out-of-bounds', {
+        subject: `${m.placed.id}:corner`, severity, category: 'fit', moduleIds: [m.placed.id],
+        title: `The round corner clips ${tagged(m)}`,
+        detail: `The body's ${Math.round(r.build.chassis.corner)} mm round corner cuts into this part. Move it in from the corner, make the corner smaller, or let the chassis grow.`,
+        fix: { kind: 'setChassis', patch: { corner: cornerThatClears(r, m) }, label: 'Make the corner smaller' },
+      }));
+    }
+  }
+  return out;
 });
+
+/** the largest corner radius (whole mm) that clears this part */
+function cornerThatClears(r: ResolvedBuild, m: ResolvedModule): number {
+  for (let c = Math.floor(r.build.chassis.corner); c > 0; c--) if (partCornerClip({ ...r.build.chassis, corner: c }, m) <= EPS) return c;
+  return 0;
+}
 
 /** "Jog wheel (deck 1), Crossfader and 3 more" */
 function listParts(names: string[], max = 3): string {

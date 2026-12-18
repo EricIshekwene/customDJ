@@ -14,6 +14,8 @@ import { Slider } from './controls/Slider';
 import { Tiles } from './controls/Tiles';
 import { IconClose, IconRotate, IconTrash } from './icons';
 import { MoreButton } from './menu/MoreButton';
+import { YourWayList } from './YourWay';
+import { overridesOn } from './links';
 import { deltaText, estimateOf, removeWithToast } from './Toast';
 
 /** What each choice of a part's options would do to the estimate, keyed `${param}=${value}`. Only real moves are kept. */
@@ -240,6 +242,14 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
               <IconRotate size={14} /><span className="num">{placed.rot}°</span>
             </button>
           </Field>
+        </div>
+      )}
+
+      {/* UI14: links this part was kept out of, its own way (Advanced mode; YourWayList shows nothing in Simple) */}
+      {advanced && overridesOn(build, id).length > 0 && (
+        <div className="inspector-group inspector-yourway">
+          <h4 className="group-title">Set your way</h4>
+          <YourWayList part={id} />
         </div>
       )}
 

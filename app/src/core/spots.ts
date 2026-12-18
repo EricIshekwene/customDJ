@@ -24,8 +24,8 @@ import { primExtent } from './primitives';
 import { getModuleDef } from './registry';
 import { resolveBuild, resolveModule } from './resolve';
 import { engravingRect } from './rules/util';
-import { deriveConnectors, socketsFit } from './system';
-import type { PanelConnector } from './system';
+import { deriveConnectors, socketRows, socketsFit } from './system';
+import type { PanelConnector, SocketRows } from './system';
 import type { Build, Engraving, EngravingSurface, JogPrim, Rect, ResolvedPrimitive } from './types';
 
 /** something an engraving must not sit on */
@@ -53,15 +53,26 @@ const STRIP_W: Record<string, number> = {
 };
 const socketW = (s: PanelConnector): number => Math.max(STRIP_W[s.connector] ?? 20, s.label.length * 2.75 + 5);
 
-/** the widest row when the sockets are shared out in two rows the way three/textures `socketRows` does */
-function twoRowWidth(list: PanelConnector[]): number {
-  const total = list.reduce((a, s) => a + socketW(s), 0);
-  const first: PanelConnector[] = [];
-  let acc = 0;
-  for (const s of list) { if (acc + socketW(s) / 2 > total / 2) break; first.push(s); acc += socketW(s); }
-  const rows = [first, list.slice(first.length)];
-  return Math.max(...rows.map((r) => r.reduce((a, s) => a + socketW(s), 0)));
+/**
+ * The widest row when the sockets are shared out in two rows (FIX14): the split core/system `socketRows` gives, the
+ * one `socketsFit` checks and the 3D strip draws, each row measured as the strip draws a socket (`socketW`). A
+ * socket the split leaves out (no cut-out size) counts in the first row.
+ */
+export function twoRowWidth(build: Pick<Build, 'chassis' | 'system' | 'base'>, face: 'front' | 'rear', list: PanelConnector[]): number {
+  let slots: SocketRows['slots'] = [];
+  try { slots = socketRows(build, face).slots; } catch { slots = []; }
+  const rows = [0, 0];
+  const left = [...list];
+  for (const s of slots) {
+    const i = left.findIndex((c) => c.connector === s.connector.connector && c.label === s.connector.label);
+    if (i >= 0) left.splice(i, 1);
+    rows[s.row === 1 ? 1 : 0] += socketW(s.connector);
+  }
+  rows[0] += left.reduce((a, s) => a + socketW(s), 0);
+  return Math.max(...rows);
 }
+/** how wide the strip draws one socket: the connector itself or its label, whichever is wider */
+export const stripSocketWidth = (s: PanelConnector): number => socketW(s);
 
 /**
  * Where the sockets of one wall are drawn, in that wall's ENGRAVING frame (the back wall seen from behind), or null
@@ -77,7 +88,7 @@ export function socketStrip(build: Pick<Build, 'chassis' | 'system' | 'base'>, f
   const maxW = Math.max(60, W - corner * 2 - 10);
   let rows: number | undefined;
   try { rows = socketsFit(build)[face].rows === 2 && list.length > 1 ? 2 : 1; } catch { rows = undefined; }
-  const total = rows === 2 ? twoRowWidth(list) : list.reduce((a, s) => a + socketW(s), 0);
+  const total = rows === 2 ? twoRowWidth(build, face, list) : list.reduce((a, s) => a + socketW(s), 0);
   const cap = face === 'rear' && maxW > 260 ? maxW - 40 : maxW;
   const w = Math.round(Math.min(cap, Math.max(80, total * 1.25)));
   if (face === 'front') {

@@ -1,13 +1,17 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { priceBuild } from '../core/pricing/engine';
-import { partName } from '../core/place';
+import { growText, partName } from '../core/place';
 import { getModuleDef } from '../core/registry';
 import { resolveBuild } from '../core/resolve';
 import { useBuilder } from '../core/store';
 import type { Build, Fix } from '../core/types';
 import { usePlay } from '../play/store';
 import ToolsLayer from './command/ToolsLayer';
+import { create } from 'zustand';
+import type { SettleReport } from '../core/types';
+import { canKeep, flashReport, keepMyWay, keepable, lastSettleOf, mergeLine } from './links';
+import type { Keepable } from './links';
 import { removeComponent, useUi, usd } from './uiState';
 
 /** Id of the last toast raised through showUndoToast. The shared toast state only carries text. */
@@ -176,6 +180,105 @@ function watchBigJumps(): void {
   });
 }
 
+/** UI14: the toast that carries "Keep it my way" (Advanced mode, after a repair) and the report it would keep */
+export const useKeepable = create<{ keep: Keepable | null }>(() => ({ keep: null }));
+
+let watchingSettle = false;
+/** true while "Keep it my way" runs: its own toast says what happened, the re-settled report is not said again */
+let keeping = false;
+/**
+ * UI14 (round 14): one toast, one line, one Undo per edit. When the settle pass reports a sentence for a committed
+ * edit (`SettleReport.said`), the toast says it; when the action already raised its own toast for that edit, the
+ * sentence is added to it, never said twice. The parts the pass moved are outlined for about 1.2 s. In Advanced mode a
+ * real repair (not the silent bookkeeping steps) puts "Keep it my way" on that toast.
+ */
+export function watchSettle(): void {
+  if (watchingSettle) return;
+  watchingSettle = true;
+  useBuilder.subscribe((s, prev) => {
+    const entry = lastSettleOf(s);
+    if (!entry || entry.report === lastSettleOf(prev)?.report || keeping) return;
+    // a scrub (an open gesture) or a drag in progress says nothing yet: the model and the slider's stops show it
+    if (s.gestureOpen || s.dragging || entry.edit?.scrub) return;
+    if (isUndo(s, prev)) return;
+    if (!entry.refused) flashReport(entry.report);
+    const was = useUi.getState().toast;
+    // after the action's own toast (raised right after the store call returns, in the same task), and after a clamp
+    // marks the entry (`clamped`, with "Stopped at ..." in lastLayout)
+    queueMicrotask(() => sayReport(entry.report, was));
+  });
+}
+function sayReport(r: SettleReport, was: { id: number; text: string } | null): void {
+  const s = useBuilder.getState();
+  const entry = lastSettleOf(s);
+  const now = useUi.getState().toast;
+  const own = now && now !== was ? now.text : null;
+  const note = typeof s.lastLayout?.message === 'string' ? s.lastLayout.message.trim() : '';
+  if (entry?.report === r && entry.refused) {
+    // nothing changed: the reason, without Undo, unless the action already said something
+    if (!own && (note || r.said.trim())) useUi.getState().showToast(note || r.said.trim());
+    useKeepable.setState({ keep: null });
+    return;
+  }
+  const line = entry?.report === r && entry.clamped && note ? note : r.said;
+  if (line.trim()) {
+    const text = mergeLine(own, line);
+    if (own !== text || !own) showUndoToast(text);
+  }
+  const keep = entry?.report === r && keepable(entry, s.mode) && canKeep() && !!useUi.getState().toast;
+  useKeepable.setState({ keep: keep ? { toastId: useUi.getState().toast?.id ?? 0, report: r } : null });
+}
+
+/**
+ * R7-4 (round 15): the store's offer to grow the body for an edit it would not make on a body the person set
+ * (`lastLayout.offerGrow`, CORE15: "Body grows 48 mm"). The toast that says why carries it as one action; that tap is
+ * the yes (`setParamMakingRoom(..., { grow: true })`), the same as tapping a "Body grows N mm" tile.
+ */
+export interface GrowOffer { ids: string[]; key: string; value: unknown; label: string; price?: string }
+/** the offer a store report carries, or null */
+export function growOfferOf(layout: unknown): GrowOffer | null {
+  const o = (layout as { offerGrow?: unknown } | null)?.offerGrow as Partial<GrowOffer> | undefined;
+  if (!o || !Array.isArray(o.ids) || o.ids.length === 0 || typeof o.key !== 'string' || typeof o.label !== 'string' || !o.label.trim()) return null;
+  return { ids: o.ids, key: o.key, value: o.value, label: o.label.trim(), ...(typeof o.price === 'string' && o.price.trim() ? { price: o.price.trim() } : {}) };
+}
+/** the offer on screen and the toast it belongs to */
+export const useGrowOffer = create<{ offer: (GrowOffer & { toastId: number }) | null }>(() => ({ offer: null }));
+/** the tap on the offer: grow the body for that edit (one Undo), and say what it did */
+export function takeGrowOffer(offer: GrowOffer): void {
+  useGrowOffer.setState({ offer: null });
+  const before = useBuilder.getState().build;
+  const res = useBuilder.getState().setParamMakingRoom(offer.ids, offer.key, offer.value as never, false, { grow: true });
+  const after = useBuilder.getState().build;
+  if (res.how === 'refused' || after === before) {
+    const why = messageOf(useBuilder.getState().lastLayout) || res.message;
+    if (why) useUi.getState().showToast(why);
+    return;
+  }
+  const grew = growText(before.chassis, after.chassis);
+  showUndoToast(`${grew ? `Body grew ${grew}` : 'The parts around it moved'} to make room${estimateMove(before)}`);
+}
+let watchingGrow = false;
+/** puts the store's offer on the toast that says why (raised by the action or the settle pass), or raises one */
+export function watchGrowOffers(): void {
+  if (watchingGrow) return;
+  watchingGrow = true;
+  useBuilder.subscribe((s, prev) => {
+    if (s.lastLayout === prev.lastLayout) return;
+    const offer = growOfferOf(s.lastLayout);
+    if (!offer) { if (useGrowOffer.getState().offer) useGrowOffer.setState({ offer: null }); return; }
+    const layout = s.lastLayout;
+    const was = useUi.getState().toast;
+    // after the action's own toast and the settle pass's (both in the same task)
+    queueMicrotask(() => {
+      if (useBuilder.getState().lastLayout !== layout) return;
+      let t = useUi.getState().toast;
+      const said = messageOf(layout);
+      if ((!t || t === was) && said) { useUi.getState().showToast(said); t = useUi.getState().toast; }
+      useGrowOffer.setState({ offer: t ? { ...offer, toastId: t.id } : null });
+    });
+  });
+}
+
 const IconUndoSmall = () => (
   <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M7 4 3.5 7.5 7 11" /><path d="M3.5 7.5h8a4.5 4.5 0 0 1 0 9H8" />
@@ -270,6 +373,12 @@ export default function Toast() {
   const canUndo = useBuilder((s) => s.past.length > 0);
   useEffect(watchBigJumps, []);
   useEffect(watchMoves, []);
+  useEffect(watchSettle, []);
+  useEffect(watchGrowOffers, []);
+  const keep = useKeepable((s) => s.keep);
+  const grow = useGrowOffer((s) => s.offer);
+  const growing = !!toast && !!grow && grow.toastId === toast.id;
+  const advanced = useBuilder((s) => s.mode === 'advanced');
   // round 13: Play mode's one-line note about a press the model cannot show ("Sync widened deck 2's tempo range to
   // ±10% to reach 114.1 BPM", play/store `note`), once per note
   useEffect(() => usePlay.subscribe((s, prev) => {
@@ -287,9 +396,9 @@ export default function Toast() {
   useEffect(() => {
     if (!toast) return;
     // a note without Undo stays long enough to read: a long sentence (a Play note, a refusal) gets more time
-    const t = window.setTimeout(() => clearToast(toast.id), undoable ? (toast.id === longId || /^(Started from|Started over|Build loaded|Loaded|Opened)\b/.test(toast.text) ? LOAD_UNDO_MS : UNDO_MS) : toast.text.length > 48 ? 4500 : 2600);
+    const t = window.setTimeout(() => clearToast(toast.id), undoable || growing ? (toast.id === longId || /^(Started from|Started over|Build loaded|Loaded|Opened)\b/.test(toast.text) ? LOAD_UNDO_MS : UNDO_MS) : toast.text.length > 48 ? 4500 : 2600);
     return () => window.clearTimeout(t);
-  }, [toast, clearToast, undoable]);
+  }, [toast, clearToast, undoable, growing]);
   return (
     <>
     <ToolsLayer />
@@ -297,10 +406,29 @@ export default function Toast() {
       <AnimatePresence>
         {toast && (
           <motion.div
-            key={toast.id} className="toast" data-action={undoable}
+            key={toast.id} className="toast" data-action={undoable || growing}
             initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}
           >
             <span className="toast-text">{toast.text}</span>
+            {undoable && advanced && keep && keep.toastId === toast.id && (
+              <button type="button" className="toast-action toast-keep" title="Keep what you set and leave the linked parts as they were. Put it back in line from Review."
+                onClick={() => {
+                  useKeepable.setState({ keep: null });
+                  clearToast(toast.id);
+                  keeping = true;
+                  let kept = false;
+                  try { kept = keepMyWay(); } finally { keeping = false; }
+                  if (kept) showUndoToast('Kept your way. Review lists it with Put it back in line');
+                }}>
+                Keep it my way
+              </button>
+            )}
+            {growing && grow && (
+              <button type="button" className="toast-action toast-grow" title={`Make the body bigger so this fits${grow.price ? ` (${grow.price})` : ''}. Undo takes it back.`}
+                onClick={() => { clearToast(toast.id); takeGrowOffer(grow); }}>
+                {grow.label}{grow.price && <span className="toast-grow-price num">{grow.price}</span>}
+              </button>
+            )}
             {undoable && (
               <button type="button" className="toast-action" onClick={() => { useBuilder.getState().undo(); clearToast(toast.id); }}>
                 <IconUndoSmall />Undo

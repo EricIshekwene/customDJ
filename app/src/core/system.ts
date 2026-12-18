@@ -1,4 +1,4 @@
-import { wallSize } from './defaults';
+import { packSocketRows, wallSize } from './defaults';
 import type { BaseKind, Build, Connector, SystemSpec } from './types';
 
 export interface PanelConnector {
@@ -69,7 +69,7 @@ export interface WallFit {
   available: number;
   /** the socket that needs the most height */
   tallest: Connector | null;
-  /** R5-7: rows of sockets the wall height allows (1 or 2; 0 = no sockets here) */
+  /** rows of sockets (0 = none here, 1, or 2 when one row is too wide and the wall is tall enough to stack the short ones): `packSocketRows`, drawn by `socketRows` */
   rows: number;
   /** R5-7: width the sockets need in that many rows (their cut-outs plus SOCKET_GAP between them), mm */
   neededWidth: number;
@@ -93,16 +93,49 @@ export interface SocketsFit {
   minWidth: number;
 }
 
-/** the widest row when `widths` are shared out over `rows` rows (largest first, each into the shorter row) */
-function rowWidth(widths: number[], rows: number): number {
-  const sums = new Array(Math.max(1, rows)).fill(0) as number[];
-  const counts = new Array(Math.max(1, rows)).fill(0) as number[];
-  for (const w of [...widths].sort((a, b) => b - a)) {
-    let k = 0;
-    for (let i = 1; i < sums.length; i++) if (sums[i] + counts[i] * SOCKET_GAP < sums[k] + counts[k] * SOCKET_GAP) k = i;
-    sums[k] += w; counts[k] += 1;
+/** one socket of a wall's rows: which connector, its cut-out, and where it sits (mm, wall frame: x from the body's
+ *  left edge, y down from the wall's top edge, the cut-out's top-left corner) */
+export interface SocketSlot { connector: PanelConnector; w: number; h: number; row: number; x: number; y: number }
+/** LINKS14: how the sockets of one wall are laid: `rows` (1 or 2; 0 = none) exactly as `packSocketRows` counts them */
+export interface SocketRows { face: 'front' | 'rear'; rows: number; width: number; fits: boolean; slots: SocketSlot[] }
+
+/**
+ * LINKS14: the sockets of one wall in rows, the split `socketsFit` and `packSocketRows` (core/defaults) use. One row
+ * when they fit side by side (or there is one socket). Otherwise two rows when the wall is tall enough: row 0 holds
+ * every socket too tall to stack (taller than the wall height less the tallest socket and SOCKET_GAP); the short ones
+ * are shared out widest first, each to the row that is narrower now (row 1 when the two are level), so row 1 only
+ * ever holds short sockets. Inside a row the sockets keep the order `deriveConnectors` gives, left to right, centred
+ * on the wall with SOCKET_GAP between them; row 0 sits at the wall's top margin, row 1 SOCKET_GAP under row 0's
+ * tallest socket. The 3D rear strip draws exactly this.
+ */
+export function socketRows(build: Pick<Build, 'chassis' | 'system' | 'base'>, face: 'front' | 'rear'): SocketRows {
+  const wall = wallSize(build.chassis, face);
+  const items = deriveConnectors(build.system, build.base).filter((c) => c.face === face && SOCKET_SIZE[c.connector])
+    .map((c, i) => ({ c, i, ...SOCKET_SIZE[c.connector] }));
+  const packed = packSocketRows(items.map((x) => ({ w: x.w, h: x.h })), wall, SOCKET_GAP);
+  const rowOf = new Map<number, number>();
+  if (packed.rows === 2) {
+    const tallest = Math.max(...items.map((x) => x.h));
+    const room = wall.height - tallest - SOCKET_GAP;
+    const a: number[] = [], b: number[] = [];
+    const free: typeof items = [];
+    for (const x of items) { if (x.h <= room + 0.01) free.push(x); else { a.push(x.w); rowOf.set(x.i, 0); } }
+    const width = (row: number[]): number => (row.length ? row.reduce((s, w) => s + w, 0) + (row.length - 1) * SOCKET_GAP : 0);
+    for (const x of [...free].sort((p, q) => q.w - p.w || p.i - q.i)) {
+      const toB = width(b) + (b.length ? SOCKET_GAP : 0) + x.w <= width(a) + (a.length ? SOCKET_GAP : 0) + x.w;
+      (toB ? b : a).push(x.w); rowOf.set(x.i, toB ? 1 : 0);
+    }
   }
-  return Math.max(...sums.map((v, i) => v + Math.max(0, counts[i] - 1) * SOCKET_GAP));
+  const slots: SocketSlot[] = [];
+  const rowTop = [wall.y0, wall.y0];
+  if (packed.rows === 2) rowTop[1] = wall.y0 + Math.max(0, ...items.filter((x) => (rowOf.get(x.i) ?? 0) === 0).map((x) => x.h)) + SOCKET_GAP;
+  for (const row of packed.rows === 2 ? [0, 1] : [0]) {
+    const list = items.filter((x) => (rowOf.get(x.i) ?? 0) === row);
+    const w = list.reduce((s, x) => s + x.w, 0) + Math.max(0, list.length - 1) * SOCKET_GAP;
+    let x0 = wall.fullWidth / 2 - w / 2;
+    for (const x of list) { slots.push({ connector: x.c, w: x.w, h: x.h, row, x: x0, y: rowTop[row] }); x0 += x.w + SOCKET_GAP; }
+  }
+  return { face, rows: packed.rows, width: packed.width, fits: packed.fits, slots };
 }
 
 /**
@@ -113,30 +146,36 @@ function rowWidth(widths: number[], rows: number): number {
  */
 export function socketsFit(build: Pick<Build, 'chassis' | 'system' | 'base'>): SocketsFit {
   const sockets = deriveConnectors(build.system, build.base);
-  const side = (face: 'front' | 'rear'): WallFit & { lost: number; margin: number } => {
+  const side = (face: 'front' | 'rear'): WallFit & { lost: number; margin: number; minW: number } => {
     const wall = wallSize(build.chassis, face);
     let needed = 0; let tallest: Connector | null = null;
-    const widths: number[] = [];
+    const widths: number[] = []; const heights: number[] = [];
     for (const c of sockets) {
       if (c.face !== face) continue;
       const size = SOCKET_SIZE[c.connector];
       if (!size) continue;
-      widths.push(size.w);
+      widths.push(size.w); heights.push(size.h);
       if (size.h > needed) { needed = size.h; tallest = c.connector; }
     }
-    const rows = widths.length === 0 ? 0 : widths.length > 1 && wall.height + 0.01 >= 2 * needed + SOCKET_GAP ? 2 : 1;
-    const neededWidth = rows ? rowWidth(widths, rows) : 0;
+    // LINKS14: rows and width are `packSocketRows`' (tall sockets in one row, short ones stacked in a second): the
+    // same split `socketRows` returns for drawing. `tightest` is the narrowest packing the wall's height allows.
+    const sizes = widths.map((w, i) => ({ w, h: heights[i] }));
+    const packed = packSocketRows(sizes, wall, SOCKET_GAP);
+    const tightest = packSocketRows(sizes, { width: 0, height: wall.height }, SOCKET_GAP);
+    const rows = packed.rows;
+    const neededWidth = packed.width;
+    const minW = tightest.width;
     const heightFits = needed <= wall.height + 0.01;
     const widthFits = neededWidth <= wall.width + 0.01;
     // what margins, an inset tray and a raised rear section take from (or add to) the shell height stays as it is when the shell grows
     return {
       needed, available: wall.height, tallest, rows, neededWidth, availableWidth: wall.width, heightFits, widthFits, fits: heightFits && widthFits,
-      lost: build.chassis.height - wall.height, margin: wall.fullWidth - wall.width,
+      lost: build.chassis.height - wall.height, margin: wall.fullWidth - wall.width, minW,
     };
   };
   const front = side('front'); const rear = side('rear');
   const minHeight = Math.max(0, Math.ceil(Math.max(front.needed ? front.needed + front.lost : 0, rear.needed ? rear.needed + rear.lost : 0) - 0.001));
-  const minWidth = Math.max(0, Math.ceil(Math.max(front.neededWidth ? front.neededWidth + front.margin : 0, rear.neededWidth ? rear.neededWidth + rear.margin : 0) - 0.001));
+  const minWidth = Math.max(0, Math.ceil(Math.max(front.minW ? front.minW + front.margin : 0, rear.minW ? rear.minW + rear.margin : 0) - 0.001));
   const strip = ({ needed, available, tallest, rows, neededWidth, availableWidth, heightFits, widthFits, fits }: WallFit): WallFit => ({ needed, available, tallest, rows, neededWidth, availableWidth, heightFits, widthFits, fits });
   return { fits: front.fits && rear.fits, front: strip(front), rear: strip(rear), minHeight, minWidth };
 }

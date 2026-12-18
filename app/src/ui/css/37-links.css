@@ -1,0 +1,34 @@
+/* ---------- UI14 (round 14): linked parts — "Keep it my way", "set your way" rows, the band's held edge ---------- */
+
+/* the quiet action left of Undo on the toast (Canva's "Dismiss" beside "Undo"): text only until hovered */
+.toast-action.toast-keep { background: transparent; color: rgba(255, 255, 255, 0.82); padding: 0 10px; font-weight: 500; }
+.toast-action.toast-keep:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+/* "1 set your way" after the build check counts: the amber of the outline on the model, as a small dot */
+.check-count-yourway { display: inline-flex; align-items: center; gap: 5px; }
+.check-count-yourway::before { content: ''; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #e8a33c; flex: none; }
+
+/* the list of overrides: one row per link, title over the parts, "Put it back in line" at the right */
+.yourway { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; }
+.yourway-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 6px; }
+.yourway-title { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.yourway-sub { margin: 0 0 8px; font-size: 13px; color: var(--text-2); }
+.yourway-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+.yourway-row:first-child { border-top: 0; }
+.yourway-mark { width: 10px; height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px #e8a33c; flex: none; }
+.yourway-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.yourway-name { font-size: 14px; font-weight: 500; }
+.yourway-note { font-size: 12.5px; color: var(--text-2); }
+.yourway-put { flex: none; height: 30px; padding: 0 12px; border-radius: var(--pill); font-size: 13px; font-weight: 500; color: var(--accent); background: var(--fill); white-space: nowrap; }
+.yourway-put:hover { filter: brightness(0.97); }
+.yourway-put:disabled { color: var(--text-2); cursor: default; }
+.yourway-card { padding: 14px 16px; border-radius: 14px; background: var(--card, var(--bg)); box-shadow: inset 0 0 0 1px var(--border); }
+
+/* the band slider: a held edge between two stops (Advanced) */
+.band-hold { margin: 2px 11px 0; font-size: 12.5px; color: #b7791f; min-height: 18px; }
+[data-theme="dark"] .band-hold { color: #f0b45a; }
+
+/* R7-4 (round 15): the one action on a refusal toast that says yes to a bigger body ("Body grows 48 mm"): the
+   toast's usual filled pill (Bonsai's single "Upgrade" action naming the cost), the estimate in a quieter weight */
+.toast-action.toast-grow { gap: 8px; }
+.toast-grow-price { font-weight: 500; color: rgba(255, 255, 255, 0.72); }

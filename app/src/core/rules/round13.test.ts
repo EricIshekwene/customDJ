@@ -75,7 +75,8 @@ describe('fit.sockets: rows as tall as their own sockets', () => {
 
   it('the Xone:92 style has no socket problem; a body too narrow even for two rows still has one', async () => {
     const b = await buildFromLibrary('allen-heath-xone-92');
-    expect(socketsFit(b).rear.widthFits).toBe(false); // what core/system says today (one row of the tallest)
+    expect(socketsFit(b).rear.widthFits).toBe(true); // round 14: socketsFit packs as packSocketRows does (two rows)
+    expect(socketsFit(b).rear.rows).toBe(2);
     const v = validate(resolveBuild(b));
     expect(v.issues.filter((i) => i.ruleId === 'fit.sockets')).toEqual([]);
     const sizes = deriveConnectors(b.system, b.base).filter((c) => c.face === 'rear').map((c) => SOCKET_SIZE[c.connector]);

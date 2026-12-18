@@ -16,6 +16,7 @@ import { isUntouched } from './Base';
 import { missingArtNotes, parseBuildCode } from '../buildCode';
 import { bodyRows, engravingRows } from '../bodyWords';
 import { goTo } from '../guide/goTo';
+import { YourWaySection } from '../YourWay';
 import { FAST, copyBuildCode, usd, useUi } from '../uiState';
 
 const KIND_LABELS: Array<{ kind: PrimitiveKind; one: string; many: string }> = [
@@ -274,6 +275,8 @@ export default function ReviewStep() {
         <IssueList verdict={verdict} />
         <Essentials verdict={verdict} />
       </Section>
+
+      <YourWaySection />
 
       <Section title="On the back panel" hint="The sockets this build has. Change them in the Connect step.">
         <ul className="socket-chips" aria-label="Sockets">

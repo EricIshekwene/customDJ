@@ -118,7 +118,11 @@ describe('R7-1: a guided size choice makes room for itself', () => {
       const { build } = buildRecord(records.find((r) => r.i === 'rane-performer')!);
       expect(isTidy(build)).toBe(false);
       const ids = ofType(build, 'jog').map((m) => m.id);
-      const res = paramMakingRoom(build, ids, 'size', '10in');
+      // R7-4: a real unit's body is the person's: without the yes it is refused and the growth offered
+      const no = paramMakingRoom(build, ids, 'size', '10in');
+      expect(no.how).toBe('refused');
+      expect(no.needsGrow).toBeTruthy();
+      const res = paramMakingRoom(build, ids, 'size', '10in', { grow: true });
       expect(res.how).toBe('nudged');
       expect(layoutIds(res.build).filter((x) => !layoutIds(build).includes(x))).toEqual([]);
       expect(res.message).toMatch(/^Body grew \d+ mm wider and \d+ mm deeper, \+\$\d+ est\.$/);

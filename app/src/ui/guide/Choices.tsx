@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useBuilder } from '../../core/store';
 import type { ParamDef, ParamValue, ResolvedModule } from '../../core/types';
-import { SIZE_KEYS, applyChoice, mmOf, previewChoice, resizesOn } from './sizing';
+import { SIZE_KEYS, applyChoice, fitsThisBodyIndex, mmOf, pinnedGrowth, previewChoice, refusedOf, resizesOn } from './sizing';
 import type { SizePreview } from './sizing';
 import { Slider } from '../controls/Slider';
 import { IconCheck } from '../icons';
@@ -85,10 +85,20 @@ function useChoicePreviews(frozen: boolean, ids: string[], options: Array<[strin
 
 /**
  * One short line under a tile whose option changes the room its parts take: what it costs and what happens to the
- * body ("+$110 est. · body 52 mm wider"), or "No room on this body" (the tile is then disabled).
+ * body ("+$110 est. · body 52 mm wider"), or "No room on this body" (the tile is then disabled). R7-19: a tile whose
+ * tap the settle pass would refuse reads its reason instead and is disabled the same way.
  */
-function costLine(p: SizePreview | undefined, chosen: boolean, size: boolean): string {
+export function costLine(p: SizePreview | undefined, chosen: boolean, size: boolean, grow = '', fitsHere = false): string {
   if (!p || chosen) return '';
+  // R7-19: the tap would be refused by the settle pass (a pinned height and a motor jog): say why, as "No room" does
+  const refused = refusedOf(p);
+  if (refused) return refused;
+  // UI14: on a body the person set themselves, a choice that needs more room asks first, and the one that fits says so
+  if (grow) {
+    const price = Math.round(p.priceDelta);
+    return [`Body grows ${grow}`, price > 0 ? `+$${price.toLocaleString('en-US')} est.` : ''].filter(Boolean).join(' · ');
+  }
+  if (fitsHere) return 'Fits this body';
   if (!p.fits) return 'No room on this body';
   if (!size && !p.resizes) return '';
   const price = Math.round(p.priceDelta);
@@ -97,8 +107,9 @@ function costLine(p: SizePreview | undefined, chosen: boolean, size: boolean): s
 }
 
 /** The problems an option would add, said on its tile before the tap ("Adds a problem: Deck 1 has no cue button"). */
-function warnLine(p: SizePreview | undefined, chosen: boolean): string {
-  if (!p || chosen || !p.fits || p.newIssues.length === 0) return '';
+export function warnLine(p: SizePreview | undefined, chosen: boolean): string {
+  // a tile whose tap is refused (no room, or R7-19's settle refusal) adds nothing: its reason is the one line it shows
+  if (!p || chosen || !p.fits || refusedOf(p) || p.newIssues.length === 0) return '';
   const more = p.newIssues.length - 1;
   return `Adds a problem: ${p.newIssues[0]}${more > 0 ? ` (and ${more} more)` : ''}`;
 }
@@ -143,10 +154,11 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
   useEffect(() => endPreview, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** one choice for every part of this kind here: one undo step. Every choice makes room for itself (R7-1, round 11). */
-  const apply = (key: string, value: ParamValue): void => {
+  const apply = (key: string, value: ParamValue, grow = false): void => {
     endPreview();
-    applyChoice(ids, key, value);
+    applyChoice(ids, key, value, grow ? { grow: true } : undefined);
   };
+  const build = useBuilder((s) => s.build);
 
   // the value the person has chosen (not the one being previewed)
   const chosen = (p: ParamDef): ParamValue => {
@@ -212,7 +224,11 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
         const roomy = sizeKey || (p.options ?? []).some((o) => o.value !== value && previewOf(p.key, o.value)?.resizes);
         const hovered = sizeHover?.key === p.key ? (p.options ?? []).find((o) => o.value === sizeHover.value) : undefined;
         const hp = hovered ? previewOf(p.key, hovered.value) : undefined;
-        const hoveredCost = hovered && hovered.value !== value ? [costLine(hp, false, sizeKey), warnLine(hp, false)].filter(Boolean).join(' · ') : '';
+        const opts = p.options ?? [];
+        const grows = opts.map((o) => (o.value === value ? '' : pinnedGrowth(build, previewOf(p.key, o.value))));
+        const fitAt = sizeKey ? fitsThisBodyIndex(build, opts.map((o) => (o.value === value ? undefined : previewOf(p.key, o.value))), opts.findIndex((o) => o.value === value)) : -1;
+        const hi = hovered ? opts.indexOf(hovered) : -1;
+        const hoveredCost = hovered && hovered.value !== value ? [costLine(hp, false, sizeKey, grows[hi] ?? '', hi === fitAt), warnLine(hp, false)].filter(Boolean).join(' · ') : '';
         const previewText = hovered && hovered.value !== value ? `${hovered.label}: ${hoveredCost || (!hp ? 'working out the cost' : 'no change to the price or the body')}` : '';
         return (
           <div key={p.key} className="choice">
@@ -226,15 +242,17 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
             >
               {(p.options ?? []).map((o, i) => {
                 const op = previewOf(p.key, o.value);
-                const cost = costLine(op, o.value === value, sizeKey);
+                const grow = grows[i];
+                const cost = costLine(op, o.value === value, sizeKey, grow, i === fitAt);
                 const warn = warnLine(op, o.value === value);
-                const noRoom = op?.fits === false && o.value !== value;
+                const noRoom = (op?.fits === false || !!refusedOf(op)) && o.value !== value && !grow;
                 return (
                   <button
                     key={o.value} type="button" className="choice-tile" aria-pressed={o.value === value} data-no-room={noRoom || undefined}
                     aria-disabled={noRoom || undefined} data-warn={warn ? true : undefined}
                     aria-description={[cost, warn].filter(Boolean).join('. ') || undefined} data-previewing={(hovered?.value === o.value && o.value !== value) || undefined}
-                    onClick={() => { setSizeHover(null); if (noRoom) return; apply(p.key, o.value); }}
+                    data-grows={grow ? true : undefined} data-fits-here={i === fitAt || undefined}
+                    onClick={() => { setSizeHover(null); if (noRoom) return; apply(p.key, o.value, !!grow); }}
                     onPointerEnter={(e) => {
                       if (e.pointerType !== 'mouse') return;
                       // a choice that changes the room its parts take is never applied before the tap: it only says what
@@ -269,7 +287,7 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
             const op = previewOf(p.key, !on);
             const cost = costLine(op, false, false);
             const warn = warnLine(op, false);
-            const noRoom = op?.fits === false;
+            const noRoom = op?.fits === false || !!refusedOf(op);
             return (
               <button
                 key={p.key} type="button" className="choice-toggle" role="switch" aria-checked={on} data-no-room={noRoom || undefined} aria-disabled={noRoom || undefined}

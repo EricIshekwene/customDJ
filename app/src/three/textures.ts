@@ -3,9 +3,10 @@ import * as THREE from 'three';
 import { surfaceOf } from '../core/defaults';
 import { isHexColor, sectionsOf } from '../core/defaults';
 import { faderEnd, primExtent } from '../core/primitives';
-import type { PanelConnector } from '../core/system';
+import { socketRows as coreSocketRows } from '../core/system';
+import type { PanelConnector, SocketSlot } from '../core/system';
 import { artIsClean, artMask, artPlacement, artRect, artworkStatus, getArtwork } from '../core/artwork';
-import type { Chassis, Engraving, Look, ResolvedModule } from '../core/types';
+import type { Build, Chassis, Engraving, Look, ResolvedModule } from '../core/types';
 import { CONDENSED, D2R, MONO, SANS, SCRIPT, SERIF, cached, cachedBig, cachedIn, canvasTex, luminance, makeCanvas, mix, rng } from './shared';
 
 type Ctx = CanvasRenderingContext2D;
@@ -1238,30 +1239,51 @@ const SOCKET_W: Record<string, number> = {
 export function socketWidth(s: PanelConnector): number {
   return Math.max(SOCKET_W[s.connector] ?? 20, s.label.length * 2.75 + 5);
 }
-/** rows of sockets that fit a panel of this size: one row when they fit, two when the panel is tall enough, else squeezed */
-export function socketRows(list: PanelConnector[], widthMm: number, heightMm: number, want?: number): { rows: PanelConnector[][]; squeeze: number } {
-  const total = list.reduce((a, s) => a + socketWidth(s), 0);
-  // round 10: the wall's own verdict (core socketsFit: rows) decides when it gives one; otherwise the old guess
-  const two = want === 2 ? list.length > 1 : want === 1 ? false : !(total <= widthMm || heightMm < 44 || list.length < 4);
-  if (!two) return { rows: [list], squeeze: Math.min(1, widthMm / total) };
-  const first: PanelConnector[] = [];
-  let acc = 0;
-  for (const s of list) { if (acc + socketWidth(s) / 2 > total / 2) break; first.push(s); acc += socketWidth(s); }
-  const rows = [first, list.slice(first.length)];
-  const widest = Math.max(...rows.map((r) => r.reduce((a, s) => a + socketWidth(s), 0)));
-  return { rows, squeeze: Math.min(1, widthMm / widest) };
+/**
+ * R7-15 (round 15): the sockets of one wall in rows exactly as core lays them (`socketRows(build, face)` in
+ * core/system: the split `socketsFit` checks), each row left to right. Empty rows are dropped, so a wall core packs in
+ * two rows with nothing short enough to stack draws as one. Sockets core has no cut-out size for are not drawn.
+ */
+export function wallSocketRows(build: Pick<Build, 'chassis' | 'system' | 'base'>, face: 'front' | 'rear'): PanelConnector[][] {
+  let slots: SocketSlot[] = [];
+  try { slots = coreSocketRows(build, face).slots; } catch { slots = []; }
+  const rows: PanelConnector[][] = [];
+  for (const s of [...slots].sort((a, b) => a.row - b.row || a.x - b.x)) (rows[s.row] ??= []).push(s.connector);
+  return rows.filter((r) => r && r.length > 0);
 }
-/** panel strip width that shows these sockets without crowding (capped by the caller to the body width) */
+
+/** how wide the widest row is drawn (each socket `socketWidth`: the connector as drawn or its label, whichever is wider), mm */
+function widestRow(rows: PanelConnector[][]): number {
+  return Math.max(0, ...rows.map((r) => r.reduce((a, s) => a + socketWidth(s), 0)));
+}
+
+/**
+ * Panel strip width that shows these rows without crowding: the widest row plus 25 % slack, at least 80 mm, capped by
+ * the caller to the body. The same measure core/spots `socketStrip` gives engravings (its `twoRowWidth` reads the same
+ * core rows), so text on the back wall keeps clear of what is drawn.
+ */
+export function socketsStripWidth(rows: PanelConnector[][], maxWidth: number): number {
+  return Math.min(maxWidth, Math.max(80, widestRow(rows) * 1.25));
+}
+
+/**
+ * The strip for ONE row of these sockets (kept for core/round11.test.ts, which compares the one-row case with
+ * core/spots `socketStrip`). Two rows are sized from core's rows: `socketsStripWidth(wallSocketRows(build, face), max)`.
+ */
 export function socketsNaturalWidth(list: PanelConnector[], maxWidth: number, rows = 1): number {
-  const total = rows === 2 && list.length > 1
-    ? Math.max(...socketRows(list, 1e6, 1e6, 2).rows.map((r) => r.reduce((a, s) => a + socketWidth(s), 0)))
-    : list.reduce((a, s) => a + socketWidth(s), 0);
-  return Math.min(maxWidth, Math.max(80, total * 1.25));
+  if (rows !== 1) throw new Error('socketsNaturalWidth sizes one row: use socketsStripWidth(wallSocketRows(build, face), max)');
+  return socketsStripWidth([list], maxWidth);
+}
+
+/** how much a row must shrink to fit the strip: 1 = drawn at full size */
+export function rowsSqueeze(rows: PanelConnector[][], widthMm: number): number {
+  const w = widestRow(rows);
+  return w > 0 ? Math.min(1, widthMm / w) : 1;
 }
 
 /** all sockets of one panel face drawn into one strip. heightMm is the panel height. */
-export function socketsTex(list: PanelConnector[], widthMm: number, heightMm: number, light: boolean, labelsOnly = false, rowsWanted?: number): THREE.CanvasTexture {
-  return cachedBig(`sockets:${JSON.stringify(list)}:${widthMm}:${heightMm}:${light}:${labelsOnly}:${rowsWanted ?? ''}`, () => {
+export function socketsTex(rows: PanelConnector[][], widthMm: number, heightMm: number, light: boolean, labelsOnly = false): THREE.CanvasTexture {
+  return cachedBig(`sockets:${JSON.stringify(rows)}:${widthMm}:${heightMm}:${light}:${labelsOnly}`, () => {
     const px = Math.min(8, 4096 / widthMm);
     const [c, ctx] = makeCanvas(widthMm * px, heightMm * px);
     ctx.scale(px, px);
@@ -1274,8 +1296,8 @@ export function socketsTex(list: PanelConnector[], widthMm: number, heightMm: nu
       ctx.fillStyle = '#9da1aa'; ctx.beginPath(); ctx.roundRect(x - w / 2 - 0.6, y - h / 2 - 0.6, w + 1.2, h + 1.2, r + 0.5); ctx.fill();
       ctx.fillStyle = inner; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, r); ctx.fill();
     };
-    const { rows, squeeze } = socketRows(list, widthMm, heightMm, rowsWanted);
-    const rowH = heightMm / rows.length;
+    const squeeze = rowsSqueeze(rows, widthMm);
+    const rowH = heightMm / Math.max(1, rows.length);
     rows.forEach((row, ri) => {
       const used = row.reduce((a, s) => a + socketWidth(s), 0) * squeeze;
       const gap = (widthMm - used) / row.length; // spare width shared out evenly, so a row always spans the strip tidily

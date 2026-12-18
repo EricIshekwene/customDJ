@@ -12,6 +12,20 @@ const isChannelPart = (type: string): boolean => getModuleDef(type)?.scope === '
 /** What a guide action did: the sentence for the toast, and whether it was refused (nothing changed). */
 export interface GuideResult { message: string; refused?: boolean }
 
+/**
+ * R7-6 (round 15): true only for a part that is really in the build now. A refused add returns null (CORE15); an id
+ * the build does not hold (a refused commit that still handed back the new id) counts as not added either.
+ */
+function isAdded(id: string | null | undefined): boolean {
+  return typeof id === 'string' && useBuilder.getState().build.modules.some((m) => m.id === id);
+}
+
+/** R7-6: the store's own reason for the refusal it just made (`lastLayout.message`), else `fallback` */
+export function storeReason(fallback: string): string {
+  const l = useBuilder.getState().lastLayout as { message?: unknown; refused?: unknown } | null;
+  return l && l.refused && typeof l.message === 'string' && l.message.trim() ? l.message.trim() : fallback;
+}
+
 /** One store transaction: everything `fn` does lands as one undo step. */
 function once<T>(fn: () => T): T {
   const s = useBuilder.getState();
@@ -22,7 +36,7 @@ function once<T>(fn: () => T): T {
 export function addOnDecks(type: string, decks: Array<number | undefined>, params?: Params): number {
   return once(() => {
     let n = 0;
-    for (const deck of decks) if (useBuilder.getState().addModule(type, { deck, params, select: false })) n++;
+    for (const deck of decks) if (isAdded(useBuilder.getState().addModule(type, { deck, params, select: false }))) n++;
     return n;
   });
 }
@@ -44,12 +58,12 @@ export function setChannelCount(n: number): GuideResult {
     let next = 1, k = 0;
     for (let i = count; i < n; i++) {
       while (used.has(next)) next++;
-      if (useBuilder.getState().addModule('channel-strip', { channel: next, params: strips[0]?.params, select: false })) k++;
+      if (isAdded(useBuilder.getState().addModule('channel-strip', { channel: next, params: strips[0]?.params, select: false }))) k++;
       used.add(next);
     }
     return k;
   });
-  if (!added) return { message: 'No room for another channel. Make the body bigger in Body', refused: true };
+  if (!added) return { message: storeReason('No room for another channel. Make the body bigger in Body'), refused: true };
   return { message: `Added ${added === 1 ? 'a channel' : `${added} channels`}${strips[0] ? ' like channel 1' : ''}` };
 }
 
@@ -61,8 +75,8 @@ export function toggleKind(type: string, label: string): GuideResult {
     once(() => { for (const m of have) useBuilder.getState().removeModule(m.id); });
     return { message: `Removed ${word}` };
   }
-  if (useBuilder.getState().addModule(type, { select: false })) return { message: `Added ${word}` };
-  return { message: 'No room left for that. Make the body bigger in Body', refused: true };
+  if (isAdded(useBuilder.getState().addModule(type, { select: false }))) return { message: `Added ${word}` };
+  return { message: storeReason('No room left for that. Make the body bigger in Body'), refused: true };
 }
 
 /** Said on the one output that is left: it cannot be switched off (R5-11). */

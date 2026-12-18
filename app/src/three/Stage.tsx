@@ -10,7 +10,7 @@ import { rectsOverlap } from '../core/resolve';
 import { panelUnderBand } from '../core/links/edge';
 import { bodyShape, surfaceOf } from '../core/defaults';
 import { useBuilder, useResolved } from '../core/store';
-import { deriveConnectors, socketsFit } from '../core/system';
+import { deriveConnectors } from '../core/system';
 import { litOverride, usePlay } from '../play/store';
 import type { Chassis, ChassisSection, Engraving, Look, ResolvedBuild, ResolvedModule } from '../core/types';
 import { useEngraveFocus } from '../ui/engraveFocus';
@@ -27,9 +27,9 @@ import type { ShellDims } from './Body';
 import { PrimView } from './Prims';
 import {
   BOX as BOXGEO, CYL, D2R, FLAT, SANS, basic, cachedBig, colorFar, demand, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, mix, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows, useStagePointer, wake,
-  DRIFT_S, driftSpeed, noseOf, noseAt, footWidthOf, ledDrive, haloDrive, glossViewK,
+  DRIFT_S, driftSpeed, noseOf, noseAt, footWidthOf, ledDrive, haloDrive, glossViewK, useLinkFlash, OVERRIDE_AMBER, amberOutlined,
 } from './shared';
-import { createFaceTextures, drawModulePrint, neverBlack, floorReflectionTex, grainTex, groundShadowTex, skinBase, socketsNaturalWidth, socketsTex, woodTex } from './textures';
+import { createFaceTextures, drawModulePrint, neverBlack, floorReflectionTex, grainTex, groundShadowTex, skinBase, socketsStripWidth, socketsTex, wallSocketRows, woodTex } from './textures';
 
 /** meshes added in round 6 (dev stats count them to compare with the earlier body) */
 const R6 = { r6: 1 };
@@ -170,27 +170,26 @@ function useSizeEase(ref: React.RefObject<THREE.Group | null>, w: number, h: num
 
 function Sockets({ r, light, dims }: { r: ResolvedBuild; light: boolean; dims: ShellDims }) {
   const ch = r.build.chassis;
-  const all = useMemo(() => deriveConnectors(r.build.system, r.build.base), [r.build.system, r.build.base]);
-  // round 10: one or two rows as the wall's own check says (core socketsFit), so the picture and the build check agree
-  const fit = useMemo(() => { try { return socketsFit(r.build); } catch { return null; } }, [r.build.system, r.build.base, r.build.chassis]); // eslint-disable-line react-hooks/exhaustive-deps
+  // R7-15: the rows exactly as core lays them (`socketRows(build, face)`, the split the wall check uses), so the
+  // picture and the build check agree and the strip is sized from the rows it draws
+  const walls = useMemo(() => ({ rear: wallSocketRows(r.build, 'rear'), front: wallSocketRows(r.build, 'front') }), [r.build.system, r.build.base, r.build.chassis]); // eslint-disable-line react-hooks/exhaustive-deps
   const metal = std('sock:metal2', { vertexColors: true, metalness: 1, roughness: 0.2 });
   const plastic = std('sock:plastic', { vertexColors: true, roughness: 0.42 });
   return (
     <>
       {(['rear', 'front'] as const).map((face) => {
-        const list = all.filter((c) => c.face === face);
-        if (!list.length) return null;
+        const rows = walls[face];
+        if (!rows.length) return null;
         // the flat band of the wall the sockets sit on: the recessed channel at the back, the upright part above the taper at the front
         const lo = face === 'rear' ? (dims.recess ? dims.yA + 1.4 : dims.y0 + 1.2) : Math.max(dims.taper ? dims.yT : 0, dims.y0 + 1.2);
         const hi = (face === 'rear' && dims.recess ? dims.yB - 1.4 : ch.height - 2.6) + (face === 'rear' ? bodyShape(ch).rearRise * (bodyShape(ch).raised ? 1 : 0) : 0);
         const h = Math.max(8, hi - lo);
         const maxW = Math.max(60, ch.width - ch.corner * 2 - 10);
-        const rows = fit?.[face]?.rows === 2 && list.length > 1 ? 2 : fit ? 1 : undefined;
-        const w = Math.round(socketsNaturalWidth(list, face === 'rear' && maxW > 260 ? maxW - 40 : maxW, rows));
+        const w = Math.round(socketsStripWidth(rows, face === 'rear' && maxW > 260 ? maxW - 40 : maxW));
         const lock = face === 'rear' && maxW - w >= 40 && h >= 14;
-        const tex = socketsTex(list, w, Math.round(h), light, true, rows);
-        const geos = cachedBig(`sockgeo:${JSON.stringify(list)}:${w}:${Math.round(h)}:${lock}:${rows ?? ''}`, () => {
-          const g = socketGeos(list, w, Math.round(h), lock, rows);
+        const tex = socketsTex(rows, w, Math.round(h), light, true);
+        const geos = cachedBig(`sockgeo:${JSON.stringify(rows)}:${w}:${Math.round(h)}:${lock}`, () => {
+          const g = socketGeos(rows, w, Math.round(h), lock);
           return { ...g, geometry: g.metal ?? g.plastic, dispose: () => { g.metal?.dispose(); g.plastic?.dispose(); } };
         });
         const x = face === 'front' ? ch.width / 2 - ch.corner - 14 - w / 2 : 0;
@@ -728,6 +727,9 @@ const wallOf = (rm: ResolvedModule): 'front' | 'rear' | null => { const f = (rm 
 const dragPlane = new THREE.Plane();
 const FRONT_N = new THREE.Vector3(0, 0, 1);
 
+/** one flat amber line for every overridden part: unlit, not tone mapped, so it reads the same in light and dark */
+const amberLine = new THREE.MeshBasicMaterial({ color: new THREE.Color(OVERRIDE_AMBER), transparent: true, opacity: 0.95, depthWrite: false });
+
 /** which tone the highlight pulse uses: calm for guided focus, warning for problems */
 function calmTone(): boolean {
   const tone = (useBuilder.getState() as { highlightTone?: unknown }).highlightTone;
@@ -743,6 +745,10 @@ function ModuleGroup({ rm, look, W, D, face, lift, pitch, out = 0 }: { rm: Resol
   const hovered = useBuilder((s) => s.hoveredModuleId === id);
   const dragging = useBuilder((s) => s.dragging && s.selectedModuleId === id);
   const highlighted = useBuilder((s) => s.highlightModuleIds.includes(id));
+  // UI14: a part the settle pass just moved (calm outline for 1.2 s), and a part the person set their own way (an
+  // override: a thin steady amber line, Advanced mode only). Neither glows: dark mode is the app's theme only.
+  const flashed = useLinkFlash((s) => s.ids.includes(id));
+  const overridden = useBuilder((s) => amberOutlined(s, id));
   const play = usePlay((s) => s.enabled);
   // on the Engrave step the engravings are the things you drag: parts are locked
   const locked = useBuilder((s) => s.step === 'engrave');
@@ -775,6 +781,7 @@ function ModuleGroup({ rm, look, W, D, face, lift, pitch, out = 0 }: { rm: Resol
     if (dragging) touchShadows(0.5);
     let op = 0, fillOp = 0, col = COL.hover, grow = 1;
     if (dragging) { col = st.bad ? COL.bad : COL.ok; op = 1; fillOp = 0.16; }
+    else if (flashed && !highlighted) { col = COL.calm; op = 0.85; fillOp = 0.06; }
     else if (highlighted) {
       // a problem pulses in the warning colour; guided focus (the UI says so with `highlightTone: 'calm'`, or highlights during a guided flight) breathes in a soft blue-white
       const calm = calmTone();
@@ -894,6 +901,7 @@ function ModuleGroup({ rm, look, W, D, face, lift, pitch, out = 0 }: { rm: Resol
       <ModulePrims rm={rm} sig={sig} look={look} face={face} />
       <mesh ref={outline} geometry={rrBand(b.w + 2, b.h + 2, 5, selected || dragging ? 0.9 : 0.6)} material={lineMat} position={[b.w / 2, 0.2, b.h / 2]} renderOrder={4} userData={{ ns: 1 }} />
       <mesh ref={fillRef} geometry={rrFlat(b.w + 2, b.h + 2, 5)} material={fillMat} position={[b.w / 2, 0.16, b.h / 2]} renderOrder={2} userData={{ ns: 1 }} />
+      {overridden && !play && <mesh geometry={rrBand(b.w + 5, b.h + 5, 6, 0.55)} material={amberLine} position={[b.w / 2, 0.22, b.h / 2]} renderOrder={4} userData={{ ns: 1, override: id }} />}
       {!play && !locked && (
         <mesh visible={false} position={[b.w / 2, hitH / 2, b.h / 2]} scale={[b.w, hitH, b.h]} userData={{ partId: id }}
           ref={(o) => { if (o) partHits.set(id, o); else partHits.delete(id); }}

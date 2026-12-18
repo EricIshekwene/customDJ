@@ -59,9 +59,12 @@ describe('menu for a part', () => {
     expect(runMenu('edit', t)).toMatchObject({ done: true, goTo: { moduleId: jog.id } });
     expect(st().selectedModuleId).toBe(jog.id);
     expect(st().focusNonce).toBe(focus + 1);
+    const strip = st().build.modules.filter((m) => m.type === 'channel-strip' && (m.channel ?? 1) === 1).length;
     const dup = runMenu('duplicate', t);
     expect(dup.done).toBe(true);
-    expect(st().build.modules.length).toBe(n + 1);
+    // FIX14: Duplicate on a jog makes deck 3, and deck 3 gets its own channel strip (deck-has-strip, R10-7)
+    expect(st().build.modules.length).toBe(n + 1 + strip);
+    expect(st().build.modules.some((m) => m.type === 'channel-strip' && m.channel === 3)).toBe(true);
     const eng = runMenu('engrave', t);
     expect(eng).toMatchObject({ done: true, goTo: { chapter: 'engraving' } });
     expect(surfaceOf(st().build.engravings[0])).toEqual({ part: jog.id });

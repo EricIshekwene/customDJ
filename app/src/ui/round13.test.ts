@@ -101,11 +101,18 @@ describe('Duplicate says where the copy went (round 13, lastLayout.message)', ()
     useBuilder.getState().newBuild('controller');
     const jog = useBuilder.getState().build.modules.find((m) => m.type === 'jog-wheel' || /jog/.test(m.type))!;
     const n = useBuilder.getState().build.modules.length;
+    const strips = (b = useBuilder.getState().build) => b.modules.filter((m) => m.type === 'channel-strip').length;
+    const s0 = strips();
     expect(duplicateWithToast(jog.id)).toBeTruthy();
-    expect(useBuilder.getState().build.modules.length).toBe(n + 1);
-    expect(useUi.getState().toast?.text).toMatch(/^Copied jog wheel to deck 3, a new deck/i);
+    // round 15: a copy that makes a new deck brings that deck's channel strip (the settle pass, deck-has-strip),
+    // and the toast says so; one Undo takes both back
+    expect(useBuilder.getState().build.modules.length).toBe(n + 2);
+    expect(strips()).toBe(s0 + 1);
+    expect(useUi.getState().toast?.text).toMatch(/^Copied jog wheel to deck 3, a new deck, with its channel strip/i);
     expect(useUi.getState().toast?.text).not.toMatch(/Layout tidied/);
     useBuilder.getState().undo();
+    expect(useBuilder.getState().build.modules.length).toBe(n);
+    expect(strips()).toBe(s0);
     const plain = useBuilder.getState().build.modules.find((m) => !m.deck && !m.channel)!;
     expect(duplicateWithToast(plain.id)).toBeTruthy();
     expect(useUi.getState().toast?.text).toMatch(/^Copied /);

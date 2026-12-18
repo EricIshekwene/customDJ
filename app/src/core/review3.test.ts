@@ -32,7 +32,7 @@ const rng = (seed: number) => () => {
 beforeEach(() => {
   loadCatalog();
   st().newBuild('controller', 'ctl-essentials');
-  useBuilder.setState({ past: [], future: [], selectedModuleId: null, selectedEngravingId: null, lastLayout: null });
+  useBuilder.setState({ past: [], future: [], selectedModuleId: null, selectedEngravingId: null, lastLayout: null, mode: 'simple' });
 });
 
 describe('R3-1: the body never passes SIZE_LIMITS and a reload never breaks a build', () => {
@@ -124,7 +124,9 @@ describe('R3-1: the body never passes SIZE_LIMITS and a reload never breaks a bu
     expect(within(st().build)).toBe(true);
     st().fitChassis();
     expect(within(st().build)).toBe(true);
-    // a part dragged far off the plate: "Fit body" refuses to grow past the limit and says so
+    // a part dragged far off the plate: "Fit body" refuses to grow past the limit and says so. Round 14: only an
+    // Advanced-mode drag is forced; in Simple mode the on-body link pulls the part back onto the body
+    st().setMode('advanced');
     const first = st().build.modules[0];
     st().moveModule(first.id, 4000, 0);
     const kept = st().build;
