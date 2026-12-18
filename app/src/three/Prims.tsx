@@ -14,6 +14,7 @@ import {
   BOX, CYL, D2R, FLAT, SPHERE, basic, cached, cachedBig, canvasTex, colorFar, dimEnv, disc, envMats, lathe, live, lookMat, luminance, makeCanvas, pressed, ringFlat, rrBox, rrFlat as rrFlatGeo, stageHandles, std, touchShadows, useHalo, useLed, wake, meterDots,
 } from './shared';
 import { CrossRidges, FaderSlot, RecordPlatter, Tonearm, XYPad, faderCap, inkWhite, polarRing } from './Parts';
+import { drawLitJogScreen, litScreenFor } from './jogScreen';
 import { brushedTex, drawJogCenter, drawJogDisplay, drawScreen, glyphTex, grainTex, jogEngraveTex, jogLabelTex, jogTopTex, knurlTex, needleMeterTex, rainbowRingTex, recordGrooveTex, rimTex, screenCanvasSize, screenShowsBpm, screenTex, textScreenTex, vinylLabelTex } from './textures';
 import { JOG_DISPLAY_COLORS, deckColor, jogDisplay } from '../core/catalog/deck/jog';
 
@@ -456,9 +457,14 @@ function JogCentre({ p, deck, R, Rt, y, accent }: { p: JogPrim; deck: number; R:
   useFrame(() => { if (turn.current) turn.current.rotation.y = spins && live.play ? -jogAngle(deck) : 0; });
   const color = d?.color === 'deck' ? deckColor(deck) : JOG_DISPLAY_COLORS[d?.color ?? 'white'] ?? '#f4f6fa';
   const showsBpm = legacy ? true : !!d && (d.content === 'bpm' || d.content === 'waveform') && kind !== 'logo' && kind !== 'led-ring';
-  const key = legacy ? `L:${legacy}:${accent}:${bpm}` : `${kind}:${d?.content}:${color}:${d?.color}:${d?.text}:${deck}:${showsBpm ? bpm : ''}`;
+  // round 11 likeness: a screen showing the tempo, a waveform or art is a LIT colour screen (dark glass, art tile, gauge
+  // arc, big figures in the display colour); legacy round 7 screens ('lcd', 'screen-round') too
+  const lit = legacy ? true : !!d && litScreenFor(kind, d.content);
+  const litShape = legacy === 'lcd' || kind === 'screen-small' ? 'small' : kind === 'screen-square' ? 'square' : 'round';
+  const key = (lit ? 'lit:' : '') + (legacy ? `L:${legacy}:${accent}:${bpm}` : `${kind}:${d?.content}:${color}:${d?.color}:${d?.text}:${deck}:${showsBpm || lit ? bpm : ''}`);
   const tex = useOwnCanvas(512, 512, key, (ctx) => {
-    if (legacy) drawJogCenter(ctx, legacy, accent, bpm);
+    if (lit) drawLitJogScreen(ctx, 512, { shape: litShape, content: legacy ? 'bpm' : d?.content ?? 'bpm', color: legacy ? accent : color, rainbow: !legacy && d?.color === 'rainbow', bpm, deck });
+    else if (legacy) drawJogCenter(ctx, legacy, accent, bpm);
     else if (d) drawJogDisplay(ctx, 512, { kind, content: d.content, color, rainbow: d.color === 'rainbow', text: d.text, bpm, deck });
   });
   const mat = useGlassMat(tex, 1.3 * ((d?.brightness ?? 0.8) / 0.8), kind === 'logo' && !legacy);
@@ -742,7 +748,9 @@ function Jog({ p, look, deck }: { p: JogPrim; look: Look; deck: number }) {
           )}
           {vinyl && !hasCenter && !p.labelDisc && <mesh geometry={disc(Rlab, 48)} material={cached('mat:vinyllabel', () => new THREE.MeshStandardMaterial({ map: vinylLabelTex(), roughness: 0.7 }))} position-y={topY + 0.02} userData={NS} />}
         </group>
-        {hasCenter && <JogCentre p={p} deck={deck} R={R} Rt={Rt} y={legacyRound ? topY : H + 0.14} accent={ringColor} />}
+        {/* round 11: on a record (vinyl top) every centre display sits on the record, not under it (the Performer and Four
+            screens were hidden under the dead-wax disc and read as flat grey discs) */}
+        {hasCenter && <JogCentre p={p} deck={deck} R={R} Rt={Rt} y={topY} accent={ringColor} />}
         {(vinyl || p.motorized) && !hasCenter && <mesh geometry={lathe('spindle', [[3.4, 0], [3.4, 5], [2.4, 6.4], [0, 6.6]], 20)} material={chrome()} position-y={vinyl ? topY - 0.1 : H} />}
       </group>
     </>

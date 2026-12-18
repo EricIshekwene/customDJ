@@ -533,7 +533,11 @@ export interface Chassis {
   faceMaterial: ChassisMaterial;
   faceFinish: ChassisFinish;
   /** `art`: id of the person's own picture when `pattern` is 'artwork' (round 11, D9; the pixels live on this device, core/artwork.ts) */
-  skin: { pattern: SkinPattern; colorA: string; colorB: string; scale: number; art?: string };
+  skin: {
+    pattern: SkinPattern; colorA: string; colorB: string; scale: number;
+    /** round 11 (D9), only with pattern 'artwork': the picture's id, how it fills the top panel and where it sits (0..1 each way) */
+    art?: string; fit?: 'cover' | 'contain'; posX?: number; posY?: number;
+  };
   sideCheeks: 'none' | 'wood' | 'aluminum' | 'color';
   cheekColor: string;
   /** degrees the WHOLE unit slopes (0 flat, at most 15): the front edge stays on the desk, the rear edge is lifted by depth x tan(tilt) = `tiltRise(chassis)` */
@@ -569,6 +573,17 @@ export interface Chassis {
    * blocks on big bodies on tall feet). Big controllers stand on wide block feet (about 68 mm on a 780 mm unit).
    */
   feetWidth?: number;
+  /* ---- round 11 likeness (core/BODY.md section 18): drawn by three/Likeness.tsx; never affect rules or price ---- */
+  /** horizontal ribs across the front wall, outside the mixer nose and the front plates (missing = plain) */
+  frontRibs?: boolean;
+  /** a framed plate behind each group of front-wall parts (mic, headphones; missing = none) */
+  frontPlates?: boolean;
+  /** the end caps carry on below the body at the four corners and stand on the desk as bracket feet (missing = no) */
+  capFeet?: boolean;
+  /** round puck feet under the decks, diameter in mm (30..100; missing or 0 = the usual feet) */
+  puckFeet?: number;
+  /** a lit strip along the front edge of the top, css hex colour (missing = none); glows in dark mode */
+  ledStrip?: string;
   /* ---- round 8 (core/BODY.md "Tilt and rear legs", "Body like a product") ---- */
   /**
    * What holds the rear up when `tilt` is above 0 (missing = 'auto'). auto = two fold-out legs appear whenever the

@@ -18,9 +18,24 @@ export const tiltRad = (ch: Partial<Chassis>): number => num(ch.tilt, 0, 30, 0) 
 export const feetOf = (ch: Partial<Chassis>): number => Math.max(bodyShape(ch).feetHeight, num(ch.feetHeight, 0, 70, 0));
 
 export interface FootSpots { x: number; zFront: number; zRear: number; /** half length of a foot along z */ half: number; style: 'round' | 'wedge' | 'tall' }
+/** round 11 likeness: where the puck feet stand, device x and z (the stage's own feet stand there too and hide inside) */
+export function puckSpots(ch: Pick<Chassis, 'width' | 'depth'>, diameter: number): { x: number; z: number } {
+  const r = diameter / 2;
+  // the measured Four: 70 mm feet centred 52 mm in from the ends and 50 mm in from the front and back edges
+  return { x: Math.max(r + 8, ch.width / 2 - (r + 17)), z: Math.max(r + 8, ch.depth / 2 - (r + 14)) };
+}
+/** where the stage's own feet go on a body standing on its end caps: inside the corner brackets */
+export function capFootSpots(ch: Pick<Chassis, 'width' | 'depth'>): { x: number; z: number } {
+  return { x: ch.width / 2 - 9, z: ch.depth / 2 - 12 };
+}
+
 /** where the four feet sit in device space (x is mirrored for the other side) */
 export function footSpots(ch: Chassis): FootSpots {
-  const style = bodyShape(ch).feet;
+  const shape = bodyShape(ch);
+  const style = shape.feet;
+  // round 11 likeness: puck feet under the decks, or feet tucked inside end caps that reach the desk (three/Likeness.tsx)
+  if (style === 'round' && shape.puckFeet > 0) { const p = puckSpots(ch, shape.puckFeet); return { x: p.x, zFront: p.z, zRear: -p.z, half: shape.puckFeet / 2, style }; }
+  if (style === 'round' && shape.capFeet) { const p = capFootSpots(ch); return { x: p.x, zFront: p.z, zRear: -p.z, half: 9.4, style }; }
   const corner = num(ch.corner, 0, 200, 4);
   const fx = ch.width / 2 - Math.max(22, corner + 12), fz = ch.depth / 2 - Math.max(22, corner + 12);
   if (style === 'wedge') return { x: ch.width / 2 - 11, zFront: ch.depth / 2 - 24, zRear: -(ch.depth / 2 - 24), half: 22, style };

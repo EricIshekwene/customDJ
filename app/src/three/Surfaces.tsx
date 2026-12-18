@@ -19,6 +19,7 @@ import { clientOnSurface, clientToSurface, sideOffset } from './drop';
 import { D2R, FLAT, SANS, basic, disc, live, ringFlat, rrBand, rrFlat, stageHandles, useStagePointer, wake } from './shared';
 import type { StageContext } from './shared';
 import { engravingDecalTex, neverBlack, skinBase } from './textures';
+import { artEngravingWidth, artworkStatus, useArtwork } from '../core/artwork';
 
 /** shared with the stage: a press or drag on the model that must not be read as a click on empty space */
 export const gesture = { justDragged: 0, engravePress: 0, orbiting: 0 };
@@ -26,6 +27,9 @@ export const gesture = { justDragged: 0, engravePress: 0, orbiting: 0 };
 let measureCtx: CanvasRenderingContext2D | null | undefined;
 /** Footprint of an engraving on its surface in millimetres (text extents plus a little air). */
 export function engravingSize(e: Engraving): { w: number; h: number } {
+  // round 11: a logo is its height (`size`) by that times the picture's ratio, plus the same air as text; a logo whose
+  // picture is not on this device shows its name, so it measures as text
+  if (e.art && artworkStatus(e.art) !== 'missing') return { w: Math.max(8, artEngravingWidth(e) + 4), h: Math.max(8, e.size + 4) };
   if (measureCtx === undefined) measureCtx = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
   // measured at 10x so sub-pixel font sizes do not get rounded by the canvas
   const fpx = (e.size / 0.72) * (e.font === 'script' ? 1.25 : 1);
@@ -86,7 +90,10 @@ function SurfaceGroup({ build, surface, spin, children }: { build: Build; surfac
 
 /** the text of one engraving on a wall, a side or a part face */
 function Decal({ e, base }: { e: Engraving; base: string }) {
-  const { w, h } = useMemo(() => engravingSize(e), [e.text, e.size, e.font, e.letterSpacing]); // eslint-disable-line react-hooks/exhaustive-deps
+  // a logo: renders again once its picture has loaded (or is found missing), then never again for it
+  const art = useArtwork(e.art);
+  const artState = e.art ? `${artworkStatus(e.art)}:${art ? art.w / art.h : 0}` : '';
+  const { w, h } = useMemo(() => engravingSize(e), [e.text, e.size, e.font, e.letterSpacing, e.art, artState]); // eslint-disable-line react-hooks/exhaustive-deps
   const tex = engravingDecalTex(e, base, w + 4, h + 4);
   // deep cut and etched text is matte; paint and inlay keep a little sheen. A touch of self-light keeps it readable in the dark room
   const paint = e.style === 'printed' || e.style === 'inlay';
@@ -98,11 +105,12 @@ function Decal({ e, base }: { e: Engraving; base: string }) {
 /* ---------------- the handle: outline, hit area and drag ---------------- */
 
 function Handle({ e, info, accent }: { e: Engraving; info: SurfaceInfo; accent: string }) {
+  useArtwork(e.art); // a logo's outline takes the picture's shape once it has loaded
   const focused = useEngraveFocus((s) => s.id === e.id);
   const gl = useThree((s) => s.gl);
   const [hover, setHover] = useState(false);
   const [moving, setMoving] = useState(false);
-  const { w, h } = useMemo(() => engravingSize(e), [e.text, e.size, e.font, e.letterSpacing]); // eslint-disable-line react-hooks/exhaustive-deps
+  const { w, h } = useMemo(() => engravingSize(e), [e.text, e.size, e.font, e.letterSpacing, e.art, artworkStatus(e.art)]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { gl.domElement.style.cursor = ''; }, [gl]);
   const lineMat = basic(`engr:line:${accent}`, { color: accent, transparent: true, opacity: 1, depthWrite: false, depthTest: false, toneMapped: false });
   const softMat = basic('engr:hover', { color: '#ffffff', transparent: true, opacity: 0.55, depthWrite: false, depthTest: false, toneMapped: false });

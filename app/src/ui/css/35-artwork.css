@@ -1,0 +1,72 @@
+/* Round 11 (D9): your own picture as a skin and as a logo engraving (ART11). Mobbin slots ART.pick, ART.picked,
+   ART.place, ART.logo in session/DESIGN-REFS.md. Shared tokens only, so the dark theme follows. */
+
+.art-picker { display: grid; gap: 8px; margin: 4px 0 12px; }
+.art-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* empty: a grey drop box with one button (Klaviyo "Select image") */
+.art-drop {
+  display: grid; justify-items: center; gap: 6px; padding: 18px 16px; text-align: center;
+  background: var(--fill); border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--border);
+  outline: 1px dashed transparent; transition: box-shadow 180ms ease, background 180ms ease;
+}
+.art-drop[data-over="true"], .art-card[data-over="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.art-drop[data-busy="true"] { opacity: 0.7; }
+.art-drop-glyph {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--fill-2); color: var(--text-2);
+}
+.art-drop-title { font-size: 15px; font-weight: 600; color: var(--text); }
+.art-drop-hint { font-size: 13px; color: var(--text-2); max-width: 30ch; }
+.art-drop .btn { margin-top: 4px; }
+
+/* picked: the picture on a checkerboard well, Change and Remove (Dribbble image inspector) */
+.art-card {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px;
+  background: var(--card-raised, #fff); border-radius: var(--radius); box-shadow: inset 0 0 0 1px var(--border);
+}
+.art-card[data-missing="true"] { box-shadow: inset 0 0 0 1px var(--border-strong); }
+.art-well {
+  display: grid; place-items: center; width: 96px; height: 72px; border-radius: var(--radius-s); overflow: hidden;
+  background-color: #fff;
+  background-image: linear-gradient(45deg, #e5e5ea 25%, transparent 25%, transparent 75%, #e5e5ea 75%),
+    linear-gradient(45deg, #e5e5ea 25%, transparent 25%, transparent 75%, #e5e5ea 75%);
+  background-size: 12px 12px; background-position: 0 0, 6px 6px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.art-well[data-empty="true"] { background: var(--fill); box-shadow: inset 0 0 0 1px var(--border); outline: 1px dashed var(--border-strong); outline-offset: -5px; }
+.art-thumb { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.art-card-text { display: grid; gap: 2px; min-width: 0; }
+.art-card-name { font-size: 15px; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.art-card-meta { font-size: 12px; color: var(--text-2); line-height: 1.35; }
+.art-card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+.art-note { margin: 0; font-size: 12px; color: var(--text-3); line-height: 1.4; }
+.art-error { margin: 0; font-size: 13px; color: var(--warning-ink, #b25000); line-height: 1.4; }
+
+/* the "Your own picture" skin tile shows the picture itself */
+.skin-preview.art-tile-preview {
+  display: grid; place-items: center; overflow: hidden; color: var(--text-2);
+  background: var(--fill); box-shadow: inset 0 0 0 1px var(--border);
+}
+.art-tile-thumb { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* the placement controls sit under the picker; hairline above like every section group */
+.art-skin { display: grid; gap: 4px; }
+.art-skin .segmented { width: 100%; }
+
+/* engraving card: Text / Your logo */
+.engrave-what { margin: 0 0 10px; }
+.engrave-what .segmented { width: 100%; }
+.engrave-logo { margin-bottom: 4px; }
+.module-icon.engrave-logo-glyph { overflow: hidden; font-size: 10px; }
+.art-row-thumb { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.engrave-add-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.engrave-add-row .btn { flex: 1 1 auto; justify-content: center; }
+
+[data-theme="dark"] .art-well { box-shadow: inset 0 0 0 1px var(--border); }
+[data-theme="dark"] .art-error { color: #ffb340; }
+@media (max-width: 380px) {
+  .art-card { grid-template-columns: 72px minmax(0, 1fr); }
+  .art-well { width: 72px; height: 56px; }
+}

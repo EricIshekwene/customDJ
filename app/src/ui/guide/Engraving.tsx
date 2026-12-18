@@ -29,6 +29,15 @@ import { focusStage, viewStage } from './focus';
 import { engravingSpots } from './Placement';
 import { useGuide } from './state';
 import { MoreButton } from '../menu/MoreButton';
+import { Segmented } from '../controls/Tiles';
+import { ArtThumb, ArtworkPicker } from '../controls/ArtworkPicker';
+import { useArtwork, useArtworkStatus } from '../../core/artwork';
+import type { LoadedArt } from '../../core/artwork';
+import * as coreArrange from '../../core/arrange';
+import * as coreDefaults from '../../core/defaults';
+import * as coreStore from '../../core/store';
+import type { EngravingSurface } from '../../core/types';
+import { artPriceLine } from '../buildCode';
 
 const FONT_FACES: Record<Engraving['font'], string> = {
   sans: 'var(--font)',
@@ -54,6 +63,35 @@ const STYLES: TileOption<Engraving['style']>[] = [
   { value: 'printed', label: 'Painted', hint: 'Silk-screen ink' },
   { value: 'inlay', label: 'Deep cut', hint: 'Cut deep, filled with colour' },
 ];
+
+/** Round 11 (D9): the same three styles said for a picture. */
+const LOGO_STYLES: TileOption<Engraving['style']>[] = [
+  { value: 'engraved', label: 'Etched', hint: 'Its shape cut in, one colour' },
+  { value: 'printed', label: 'Painted', hint: 'Printed in full colour' },
+  { value: 'inlay', label: 'Deep cut', hint: 'Cut deep, filled with one colour' },
+];
+const WHAT: Array<{ value: 'text' | 'logo'; label: string }> = [{ value: 'text', label: 'Text' }, { value: 'logo', label: 'Your logo' }];
+
+type ClearSpotFn = (b: Build, s: EngravingSurface, w: number, h: number, near?: { x: number; y: number }) => { x: number; y: number } | null | undefined;
+/** CORE11's `clearSpotOn` (a spot on a surface clear of sockets and front controls), read defensively: null when absent */
+export function clearSpot(b: Build, s: EngravingSurface, w: number, h: number, near?: { x: number; y: number }): { x: number; y: number } | null {
+  const fn = [coreStore, coreDefaults, coreArrange].map((m) => (m as unknown as Record<string, unknown>).clearSpotOn).find((f) => typeof f === 'function') as ClearSpotFn | undefined;
+  if (!fn) return null;
+  try {
+    const p = fn(b, s, w, h, near);
+    return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? { x: p.x, y: p.y } : null;
+  } catch { return null; }
+}
+
+/** A logo's height on a surface: readable, inside the surface's limits, never wider than half of it. */
+export function logoSize(s: { w: number; h: number }, aspect: number, top: boolean): number {
+  const [lo, hi] = top ? [3, 40] : engravingSizeLimits({ w: s.w, h: s.h });
+  const want = Math.min(top ? 24 : s.h * 0.6, (s.w * 0.5) / Math.max(0.05, aspect));
+  return Math.round(Math.min(hi, Math.max(lo, want)) * 2) / 2;
+}
+
+/** The name a logo engraving carries (shown when its picture is not on this device): letters the engraver can cut. */
+const logoName = (name: string): string => (name.replace(/[^A-Za-z0-9 .,'&+-]/g, '').trim() || 'Logo').slice(0, 40);
 
 /** True when a surface can take text at all. */
 const bigEnough = (s: { w: number; h: number }): boolean => s.w >= MIN_ENGRAVE_SURFACE.w && s.h >= MIN_ENGRAVE_SURFACE.h;
@@ -207,16 +245,36 @@ function EngravingCard({ engraving, selected, surfaces }: { engraving: Engraving
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected]);
   const toggle = (): void => a.selectEngraving(selected ? null : id);
+  // round 11: text or your logo
+  const logo = useArtwork(engraving.art);
+  const logoState = useArtworkStatus(engraving.art);
+  const [what, setWhat] = useState<'text' | 'logo'>(engraving.art ? 'logo' : 'text');
+  useEffect(() => { if (engraving.art) setWhat('logo'); }, [engraving.art]);
+  const isLogo = what === 'logo';
+  const applyLogo = (art: LoadedArt): void => {
+    const aspect = art.w / Math.max(1, art.h);
+    const s = info ?? { w: build.chassis.width, h: build.chassis.depth };
+    const nextSize = engraving.art ? engraving.size : logoSize(s, aspect, sid === 'top');
+    const spot = clearSpot(build, surfaceOf(engraving), nextSize * aspect + 4, nextSize + 4, { x: engraving.x, y: engraving.y });
+    set({ art: art.id, text: engraving.text.trim() ? engraving.text : logoName(art.name), size: nextSize, ...(engraving.art ? {} : { style: 'printed' as const }), ...(spot ?? {}) });
+  };
+  const pickWhat = (v: 'text' | 'logo'): void => {
+    setWhat(v);
+    if (v === 'text' && engraving.art) set({ art: undefined });
+  };
+  const logoPrice = useMemo(() => (isLogo && engraving.art ? artPriceLine(build, 'logo') : ''), [isLogo, engraving.art, build]);
   return (
     <motion.li ref={cardRef} layout="position" className="module engrave-card" data-selected={selected} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }}>
       <div className="module-row">
         <button type="button" className="module-main" aria-expanded={selected} aria-controls={`engraving-card-${id}`} onClick={toggle}>
-          <span className="module-icon engrave-glyph" aria-hidden="true" style={{ fontFamily: FONT_FACES[engraving.font] }}>Aa</span>
+          {engraving.art
+            ? <span className="module-icon engrave-glyph engrave-logo-glyph" aria-hidden="true">{logo ? <ArtThumb art={logo} className="art-row-thumb" /> : 'Logo'}</span>
+            : <span className="module-icon engrave-glyph" aria-hidden="true" style={{ fontFamily: FONT_FACES[engraving.font] }}>Aa</span>}
           <span className="module-text">
-            <span className="module-name" style={{ fontFamily: FONT_FACES[engraving.font] }}>{engraving.text || 'Empty engraving'}</span>
-            <span className="module-summary num">{info?.label ?? 'Surface gone'} · {STYLE_NAMES[engraving.style]} · {engraving.size} mm</span>
+            <span className="module-name" style={engraving.art ? undefined : { fontFamily: FONT_FACES[engraving.font] }}>{engraving.art ? `Logo: ${engraving.text || 'your picture'}` : engraving.text || 'Empty engraving'}</span>
+            <span className="module-summary num">{info?.label ?? 'Surface gone'} · {STYLE_NAMES[engraving.style]} · {engraving.size} mm{engraving.art && logoState === 'missing' ? ' · pick the picture again' : ''}</span>
           </span>
-          <span className="module-meta num">{engraving.text.length}/40</span>
+          {!engraving.art && <span className="module-meta num">{engraving.text.length}/40</span>}
         </button>
         <div className="module-actions engrave-actions">
           <button type="button" className="icon-btn" data-danger aria-label="Delete engraving" title="Delete" onClick={() => removeEngravingWithToast(id)}><IconTrash size={16} /></button>
@@ -236,9 +294,22 @@ function EngravingCard({ engraving, selected, surfaces }: { engraving: Engraving
         {selected && (
           <motion.div className="module-inspector" id={`engraving-card-${id}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
             <div className="inspector engrave-form">
+              <div className="engrave-what"><Segmented id={`what-${id}`} label="What it shows" options={WHAT} value={what} onChange={pickWhat} /></div>
+              {isLogo ? (
+                <div className="engrave-logo" data-param="art">
+                  <ArtworkPicker
+                    value={engraving.art} label="logo" autoOpen={!engraving.art}
+                    onPick={applyLogo}
+                    onRemove={() => { setWhat('text'); set({ art: undefined }); }}
+                    note={engraving.style === 'printed' ? 'Painted in full colour. Your picture stays on this device: a build code does not carry it.' : 'Etched and deep cut turn it into a one-colour mark of its shape. Your picture stays on this device.'}
+                  />
+                  {logoPrice && <p className="option-price num">On the price sheet as “{logoPrice}”.</p>}
+                </div>
+              ) : (
               <Field label="Text" help="Up to 40 letters, numbers and signs. Emoji cannot be engraved."><TextField label="Engraving text" value={engraving.text} max={40} placeholder="Your name" engravable onChange={(v, t) => set({ text: v }, t)} /></Field>
+              )}
               {!info && <p className="engrave-warn" role="status">The part this was on is gone. Pick a surface below to keep it.</p>}
-              {tooLong && info && <p className="engrave-warn" role="status">Too long for the {info.label.toLowerCase()} at this size. Make the text smaller or shorter, or pick a bigger surface.</p>}
+              {tooLong && info && !engraving.art && <p className="engrave-warn" role="status">Too long for the {info.label.toLowerCase()} at this size. Make the text smaller or shorter, or pick a bigger surface.</p>}
               <Field label="Surface" help="Where on the unit it sits.">
                 <div className="spot-chips" role="group" aria-label="Surface" data-param="surface">
                   {surfaces.map((s) => (
@@ -256,17 +327,17 @@ function EngravingCard({ engraving, selected, surfaces }: { engraving: Engraving
                   <button type="button" className="btn btn-small btn-fill" onClick={() => useGuide.getState().setPlacing({ text: engraving.text, moveId: id, surface: sid })}><IconTarget size={15} />{capital(tap)} a new place</button>
                 </div>
               </Field>
-              <Field label="Font"><div className="font-tiles"><Tiles label="Font" options={FONTS} value={engraving.font} onChange={(v) => set({ font: v })} columns={5} /></div></Field>
-              <Field label="Style"><div className="style-tiles"><Tiles label="Style" options={STYLES} value={engraving.style} onChange={(v) => set({ style: v })} columns={3} /></div></Field>
-              <Slider label="Size" help={maxSize < 30 ? `Up to ${maxSize} mm on this surface.` : undefined} value={Math.min(engraving.size, maxSize)} min={minSize} max={Math.max(maxSize, minSize + 0.5)} step={0.5} unit="mm" onChange={(v, t) => set({ size: v }, t)} />
+              {!engraving.art && <Field label="Font"><div className="font-tiles"><Tiles label="Font" options={FONTS} value={engraving.font} onChange={(v) => set({ font: v })} columns={5} /></div></Field>}
+              <Field label="Style"><div className="style-tiles"><Tiles label="Style" options={engraving.art ? LOGO_STYLES : STYLES} value={engraving.style} onChange={(v) => set({ style: v })} columns={3} /></div></Field>
+              <Slider label={engraving.art ? 'Height' : 'Size'} help={maxSize < 30 ? `Up to ${maxSize} mm on this surface.` : undefined} value={Math.min(engraving.size, maxSize)} min={minSize} max={Math.max(maxSize, minSize + 0.5)} step={0.5} unit="mm" onChange={(v, t) => set({ size: v }, t)} />
               <Slider label="Rotation" value={engraving.rot} min={-180} max={180} step={1} unit="°" onChange={(v, t) => set({ rot: v }, t)} />
-              <Slider label="Letter spacing" value={engraving.letterSpacing} min={0} max={0.6} step={0.01} unit="em" onChange={(v, t) => set({ letterSpacing: v }, t)} />
+              {!engraving.art && <Slider label="Letter spacing" value={engraving.letterSpacing} min={0} max={0.6} step={0.01} unit="em" onChange={(v, t) => set({ letterSpacing: v }, t)} />}
               <Slider label={sid === 'top' ? 'Position X' : 'Along the surface'} value={Math.round(Math.min(engraving.x, size.w))} min={0} max={Math.round(size.w)} step={1} unit="mm" onChange={(v, t) => set({ x: v }, t)} />
               <Slider label={sid === 'top' ? 'Position Y' : 'Down the surface'} value={Math.round(Math.min(engraving.y, size.h))} min={0} max={Math.round(size.h)} step={1} unit="mm" onChange={(v, t) => set({ y: v }, t)} />
-              {engraving.style !== 'engraved' && (
+              {engraving.style !== 'engraved' && !(engraving.art && engraving.style === 'printed') && (
                 <Field label="Colour"><Swatches label="Engraving colour" value={engraving.color} onChange={(v, t) => set({ color: v }, t)} /></Field>
               )}
-              <p className="engrave-foot num">Takes up about {Math.round(box.w)} by {Math.round(box.h)} mm.</p>
+              <p className="engrave-foot num">Takes up about {engraving.art && logo ? `${Math.round(engraving.size * (logo.w / logo.h))} by ${Math.round(engraving.size)}` : `${Math.round(box.w)} by ${Math.round(box.h)}`} mm.</p>
             </div>
           </motion.div>
         )}
@@ -379,7 +450,26 @@ export function EngravingChapter() {
     // the stage now waits for a tap on that surface (any surface under the pointer works)
     useGuide.getState().setPlacing({ text: placing && !placing.moveId ? placing.text : '', surface: s.id });
   };
-  const startAnywhere = (): void => { setRefused(null); a.selectEngraving(null); useGuide.getState().setPlacing({ text: '' }); };
+  const startAnywhere = (): void => { setRefused(null); setLogoMode(false); a.selectEngraving(null); useGuide.getState().setPlacing({ text: '' }); };
+  // round 11 (D9): a logo instead of text. The picture is picked first, then it lands in a clear spot of the surface
+  // picked (the top when none) and can be dragged, moved with the quick places or a new tap, like text
+  const [logoMode, setLogoMode] = useState(false);
+  const [logoOpen, setLogoOpen] = useState(false);
+  const startLogo = (): void => { setRefused(null); setLogoMode(true); setLogoOpen(true); a.selectEngraving(null); useGuide.getState().setPlacing({ text: '', ...(picked ? { surface: picked } : {}) }); };
+  const addLogo = (art: LoadedArt): void => {
+    const s = pickedInfo ?? surfaces.find((x) => x.id === 'top') ?? null;
+    const aspect = art.w / Math.max(1, art.h);
+    const top = !s || s.id === 'top';
+    const size = logoSize(s ?? { w: build.chassis.width, h: build.chassis.depth }, aspect, top);
+    const name = logoName(art.name);
+    const base = { text: name, art: art.id, size, style: 'printed' as const };
+    useGuide.getState().setPlacing(null);
+    setLogoMode(false); setLogoOpen(false); setPicked(null);
+    if (top && !pickedInfo) { a.addEngraving(base); return; }
+    const sw = s ?? { w: build.chassis.width, h: build.chassis.depth };
+    const spot = s ? clearSpot(build, s.surface, size * aspect + 4, size + 4, { x: sw.w / 2, y: sw.h / 2 }) : null;
+    a.addEngraving({ ...base, ...(s && !top ? { surface: s.surface } : {}), ...(spot ?? { x: sw.w / 2, y: sw.h / 2 }) });
+  };
   /** puts the new engraving on the picked surface at (x, y) of that surface */
   const addAt = (s: SurfaceInfo, x: number, y: number): void => {
     const text = placing?.text ?? '';
@@ -425,18 +515,26 @@ export function EngravingChapter() {
               <p className="place-card-text">{capital(tap)} the model to put it there, or use a quick place. You can drag it afterwards.</p>
             </div>
             {!placing.moveId && (
+              <div className="engrave-what"><Segmented id="what-new" label="What it shows" options={WHAT} value={logoMode ? 'logo' : 'text'} onChange={(v) => { setLogoMode(v === 'logo'); setLogoOpen(false); }} /></div>
+            )}
+            {!placing.moveId && logoMode && (
+              <div className="engrave-logo" data-param="art">
+                <ArtworkPicker label="logo" autoOpen={logoOpen} onPick={addLogo} note={`It goes in a clear spot on the ${(pickedInfo?.label ?? 'top panel').toLowerCase()}; drag it or pick a place afterwards. Your picture stays on this device.`} />
+              </div>
+            )}
+            {!placing.moveId && !logoMode && (
               <Field label="Text" help="You can also type it after placing.">
                 <TextField label="Engraving text" value={placing.text} max={40} placeholder="Your name" engravable onChange={(v) => useGuide.getState().setPlacing({ ...placing, text: v })} />
               </Field>
             )}
-            {!placing.moveId && pickedInfo && (
+            {!placing.moveId && !logoMode && pickedInfo && (
               <div className="spot-chips" role="group" aria-label={`Quick places on the ${pickedInfo.label.toLowerCase()}`}>
                 {newSpots.map((sp) => <button key={sp.id} type="button" className="chip" data-spot={sp.id} onClick={() => addAt(pickedInfo, sp.x, sp.y)}>{sp.label}</button>)}
               </div>
             )}
             <div className="button-row">
-              {!placing.moveId && !pickedInfo && <button type="button" className="btn btn-small btn-fill" onClick={() => { const text = placing.text; useGuide.getState().setPlacing(null); a.addEngraving({ text }); }}>Put it in a free spot on top</button>}
-              <button type="button" className="btn btn-small btn-quiet" onClick={() => { useGuide.getState().setPlacing(null); setPicked(null); }}>Cancel</button>
+              {!placing.moveId && !pickedInfo && !logoMode && <button type="button" className="btn btn-small btn-fill" onClick={() => { const text = placing.text; useGuide.getState().setPlacing(null); a.addEngraving({ text }); }}>Put it in a free spot on top</button>}
+              <button type="button" className="btn btn-small btn-quiet" onClick={() => { useGuide.getState().setPlacing(null); setPicked(null); setLogoMode(false); }}>Cancel</button>
             </div>
           </motion.div>
         )}
@@ -450,8 +548,11 @@ export function EngravingChapter() {
           <div className="engrave-empty">
             <span className="engrave-empty-mark" aria-hidden="true">Aa</span>
             <p className="engrave-empty-title">No engravings yet.</p>
-            <p className="engrave-empty-text">Put your name, a crew tag or a date on it. Pick a surface above, or start here and {tap} the model.</p>
-            <button type="button" className="btn btn-primary" onClick={startAnywhere}><IconPlus size={16} />Add an engraving{addPrice && <span className="btn-price num">{addPrice} est.</span>}</button>
+            <p className="engrave-empty-text">Put your name, a crew tag, a date or your own logo on it. Pick a surface above, or start here and {tap} the model.</p>
+            <div className="engrave-add-row">
+              <button type="button" className="btn btn-primary" onClick={startAnywhere}><IconPlus size={16} />Add an engraving{addPrice && <span className="btn-price num">{addPrice} est.</span>}</button>
+              <button type="button" className="btn btn-fill" onClick={startLogo} data-add="logo"><IconPlus size={16} />Add your logo</button>
+            </div>
           </div>
         )}
         <ul className="module-list">
@@ -460,7 +561,10 @@ export function EngravingChapter() {
           </AnimatePresence>
         </ul>
         {engravings.length > 0 && !placing && (
-          <button type="button" className="btn btn-fill btn-block" onClick={startAnywhere}><IconPlus size={16} />Add an engraving{addPrice && <span className="btn-price num">{addPrice} est.</span>}</button>
+          <div className="engrave-add-row">
+            <button type="button" className="btn btn-fill" onClick={startAnywhere}><IconPlus size={16} />Add an engraving{addPrice && <span className="btn-price num">{addPrice} est.</span>}</button>
+            <button type="button" className="btn btn-fill" onClick={startLogo} data-add="logo"><IconPlus size={16} />Add your logo</button>
+          </div>
         )}
         {addPrice && <p className="option-price num">Each engraving adds about {addPrice} to the estimate, a little more for longer text.</p>}
       </Section>

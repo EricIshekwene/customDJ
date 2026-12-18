@@ -470,3 +470,55 @@ after the tap (ui/guide/sizing.ts `applySize`) all quote it, so the tile, the to
 between points instead of steps (`jogAssemblyCost`, core/pricing/engine), so a bigger wheel always costs more: the
 named sizes 100, 127, 152, 178 and 206 mm keep their old price; 60 mm is cheaper than 100 mm; 216, 254 and 305 mm
 rise 150, 158, 165 (216 and 254 were 165).
+
+---
+
+# Round 11 additions (CORE11)
+
+## 18. Every guide choice makes room for itself
+
+Every choice tile tap (selects and switches) goes through `applyChoice(ids, key, value)` (ui/guide/sizing.ts) =
+the store's `setParamMakingRoom`: any option that changes a part's footprint (`choiceResizes(build, ids, key, value)`,
+core/room) makes room like a size; an option that keeps every footprint is taken as it is. `previewParamChange(...)`
+now carries `resizes` (show the cost / body line, never try it on the model before the tap). Every tile names the
+problems it would add before the tap ("Adds a problem: Deck 1 has no cue button", from `newIssues`) and a refused
+option reads "No room on this body" with `aria-disabled`. Engraving problems never refuse a choice (they are named).
+core/round11.test.ts taps all 633 options of every chapter on every base starter, the Performer, FLX4 and CDJ-3000
+styles: zero silent breaks.
+
+## 19. Engravings keep clear of sockets and controls
+
+```ts
+import { clearSpotOn, surfaceObstacles, socketStrip, engravingCovers, engravingBox, CLEAR_GAP } from 'core/spots'; // clearSpotOn, surfaceObstacles also from core/store
+clearSpotOn(build, surface, w, h, near?, { except?: engravingId, engravings?: boolean })  // centre {x, y} or null
+```
+Obstacles in the surface's own frame: top = parts; front / back wall = the socket strip where the 3D scene draws it
+(rear centred, plus the lock slot; front at the right-hand end) and the wall parts (back wall mirrored); sides =
+none; a part face = the controls over it and a jog's centre display or record label. `fit.engraving-hidden` covers
+every surface ("\"KAI\" sits on the sockets", fix "Move it to a clear spot" or "Shrink it and move it to a clear
+spot"). `addEngraving` and `moveEngravingToSurface` on a wall, side or part face land on the nearest clear spot to
+the point asked for (`clearSpotFor`, core/store); the top keeps its own free-space search. A picture engraving
+(`art`) is a square of its `size` until core knows its proportions.
+
+## 20. Artwork prices
+
+`COST.chassis.artworkSkin` { setup 7, perCm2 0.006 } (line `finish:artwork-skin`, "Your picture, UV printed on the
+top panel"; no `skin.art`, no line) and `COST.chassis.engraving.picture` { engraved 4, inlay 5.5, printed 6 } per
+picture (line `finish:engraving-art`, "Your picture, laser-cut" / "UV printed"; the name in `text` is never charged
+by its letters). Sources in knowledge/07 §3.7; §3.5 now matches `COST.jog` and a test keeps it so.
+
+# Round 11 additions (LIKE11, round 11 likeness)
+
+## 18. Likeness details of real bodies
+
+| field | default | sanitize | meaning (drawn by `three/Likeness.tsx`, `<BodyLikeness r={r} />` inside ChassisBody) |
+|---|---|---|---|
+| `chassis.frontRibs` | missing = plain | `true` kept, anything else removed | anthracite horizontal ribs across the front wall, on the deck panels (sections named `deck...`) or the whole wall, never on a nose or behind a plate |
+| `chassis.frontPlates` | missing = none | as above | a framed plate behind each group of front-wall parts on a deck panel (mic, headphones) |
+| `chassis.capFeet` | missing = no | as above | end-cap brackets at the four corners reach the desk as feet; the stage's own feet move inside them |
+| `chassis.puckFeet` | missing / 0 = usual feet | 30 to 100 mm (`PUCK_FEET_LIMITS`), 0.1 mm, note when clamped | round puck feet of that diameter, centred r + 17 mm in from the ends and r + 14 mm from the front and back (the measured Four) |
+| `chassis.ledStrip` | missing = none | css hex kept, anything else removed | a lit strip along the front edge of the top in that colour; glows in dark mode |
+
+None of them affects rules, price or size. `bodyShape(ch)` fills them in (`false`, `0`, `''`). Used by the Performer
+(`frontRibs`, `frontPlates`, `capFeet`) and the Four (`puckFeet: 70`, `frontPlates`, `ledStrip`). Tested in
+three/round11.test.ts.

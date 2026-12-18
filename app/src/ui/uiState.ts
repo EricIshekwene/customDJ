@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { create } from 'zustand';
 import { useBuilder } from '../core/store';
+import { copiedToast } from './buildCode';
 
 /** Transient UI niceties only (sheets, toast). The build itself lives in core/store. */
 interface UiState {
@@ -83,7 +84,8 @@ export async function copyBuildCode(): Promise<void> {
     await navigator.clipboard.writeText(JSON.stringify(useBuilder.getState().build));
     ok = true;
   } catch { /* blocked by the browser */ }
-  useUi.getState().showToast(ok ? 'Build code copied to the clipboard' : 'Could not reach the clipboard. The browser blocked the copy.');
+  // round 11: a build with the person's own picture says the picture stays on this device (the code only names it)
+  useUi.getState().showToast(ok ? copiedToast(useBuilder.getState().build) : 'Could not reach the clipboard. The browser blocked the copy.');
 }
 
 /** Removes a component. If the camera was zoomed in on it, pull back so the model is not left out of frame. */

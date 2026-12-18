@@ -297,7 +297,8 @@ export default function Panel() {
         ) : nextChapter ? (
           <button type="button" className="btn btn-primary" data-next="chapter" aria-label={`Next: ${chapterLabel(chapters, nextChapter)}`} onClick={() => nextChapterFrom(nextChapter)}>
             {/* a phone shares the bar with the estimate: the chapter name alone, cut with an ellipsis when long */}
-            <span className="next-label">{phone ? '' : 'Next: '}{chapterLabel(chapters, nextChapter)}</span><IconChevronRight size={16} />
+            {/* a slim desktop footer (800 x 600) cut long names to "Next: Platters an…": there the name goes alone too */}
+            <span className="next-label" data-long={chapterLabel(chapters, nextChapter).length >= 12 || undefined}>{phone ? '' : <span className="next-prefix">Next: </span>}{chapterLabel(chapters, nextChapter)}</span><IconChevronRight size={16} />
           </button>
         ) : (
           <button type="button" className="btn btn-primary" onClick={nextStep}>

@@ -165,13 +165,21 @@ function TiltDiagram({ chassis }: { chassis: Chassis }) {
   const support = rearSupport(chassis);
   const rise = tiltRise(chassis);
   const VW = 280, VH = 96;
-  const k = Math.min((VW - 60) / chassis.depth, 0.62);
+  // room on both sides: the rise in mm on the left and the angle on the right stay inside the picture in a slim panel
+  const k = Math.min((VW - 120) / chassis.depth, 0.62);
   const d = chassis.depth * k, h = Math.max(6, chassis.height * k), feet = Math.max(0, shape.feetHeight * k);
   const x1 = VW / 2 + d / 2, x0 = x1 - d, ground = VH - 14, base = ground - feet;
   const lift = rise * k;
+  const ghost = Math.min(10, maxTilt({ ...chassis, tilt: 0 }));
   return (
     <svg className="body-diagram tilt-diagram" viewBox={`0 0 ${VW} ${VH}`} role="img" aria-label={chassis.tilt > 0 ? `Side view: the back edge sits ${Math.round(rise)} millimetres higher than the front` : 'Side view: the unit sits flat'} data-tilt={chassis.tilt}>
       <path d={`M10 ${ground}H${VW - 10}`} stroke="var(--border-strong)" strokeWidth="1.4" strokeLinecap="round" />
+      {/* flat: a faint outline shows what a slope would do, so the space above the body is not just empty */}
+      {chassis.tilt === 0 && ghost > 0 && (
+        <g className="tilt-ghost" aria-hidden="true" style={{ transform: `rotate(${ghost}deg)`, transformOrigin: `${x1}px ${base}px` }}>
+          <rect x={x0} y={base - h} width={d} height={h} rx="3" fill="none" stroke="var(--border-strong)" strokeWidth="1" strokeDasharray="4 3" />
+        </g>
+      )}
       <g className="tilt-body" style={{ transform: `rotate(${chassis.tilt}deg)`, transformOrigin: `${x1}px ${base}px` }}>
         <rect x={x0} y={base - h} width={d} height={h} rx="3" fill="var(--bg)" stroke="var(--text)" strokeWidth="1.5" />
         {shape.raised && <rect x={x0} y={base - h - shape.rearRise * k} width={d * shape.rearRiseDepth} height={shape.rearRise * k + 2} rx="2" fill="var(--bg)" stroke="var(--text)" strokeWidth="1.5" />}

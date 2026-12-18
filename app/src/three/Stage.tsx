@@ -3,8 +3,9 @@ import { CameraControls, Environment, Html, Lightformer } from '@react-three/dre
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import type { ThreeEvent } from '@react-three/fiber';
 import { easing } from 'maath';
-import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import * as THREE from 'three';
+import { artworkVersion, subscribeArtwork } from '../core/artwork';
 import { rectsOverlap } from '../core/resolve';
 import { bodyShape, surfaceOf } from '../core/defaults';
 import { useBuilder, useResolved } from '../core/store';
@@ -22,6 +23,7 @@ import { reducedMotion, useStageFocus } from './focus';
 import { OVERLAYS, visibleArea } from './view';
 import type { VisibleArea } from './view';
 import { deviceToWorld, feetOf, footSpots, rearLeg, tiltBox, tiltPivot, tiltRad } from './tilt';
+import { BodyLikeness } from './Likeness';
 import type { FocusTarget } from './focus';
 import { riseOf, shellDims, shellGeo, socketGeos, trayGeo } from './Body';
 import type { ShellDims } from './Body';
@@ -566,7 +568,9 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
   // redraw the faceplate canvas on the next animation frame after the relevant state changed
   const pending = useRef<{ ch: Chassis; e: Engraving[] } | null>(null);
   const engr = r.build.engravings;
-  useLayoutEffect(() => { pending.current = { ch, e: engr }; wake(3); }, [ch.width, ch.depth, ch.faceColor, ch.faceFinish, ch.skin, engr, secKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  // round 11: a picture (skin or logo) that finishes loading redraws the canvas once; no frame loop is left running
+  const artV = useSyncExternalStore(subscribeArtwork, artworkVersion, artworkVersion);
+  useLayoutEffect(() => { pending.current = { ch, e: engr }; wake(3); }, [ch.width, ch.depth, ch.faceColor, ch.faceFinish, ch.skin, engr, secKey, artV]); // eslint-disable-line react-hooks/exhaustive-deps
   const bodyColor = neverBlack(ch.color);
   useFrame((_, dt) => {
     if (pending.current) { face.draw(pending.current.ch, pending.current.e); pending.current = null; }
@@ -632,6 +636,8 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
         </group>
       ))}
       <RearLegs ch={ch} rearFeet={rearFeet} under={underRef} />
+      {/* round 11 likeness: front ribs, framed front plates, end-cap feet, puck feet, the lit strip (three/Likeness.tsx) */}
+      <BodyLikeness r={r} />
       {/* round 7 end caps: black rails that stand proud of the body and wrap the front corners, or grab handles */}
       {/* round 9: ribbed end rails. Each rail reaches down most of the way to the desk, its outer face is ribbed front to
           back, and a bumper wraps the front corner 6 mm proud of the front wall */}
@@ -676,7 +682,7 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
       {/* seam: a hairline shadow gap between the faceplate and the shell */}
       <mesh geometry={rrBand(ch.width - dims.lip * 2 + 1, ch.depth - dims.lip * 2 + 1, Math.max(1, ch.corner - dims.lip + 0.5), 1.5)} material={std('faceseam2', { color: '#020203', roughness: 0.9 })} position-y={ch.height - 0.85} />
       {/* maker's badge: a small brushed plate let into the front edge */}
-      {bodyH > 16 && ch.width > 220 && (
+      {bodyH > 16 && ch.width > 220 && !(ch.frontRibs || ch.frontPlates || ch.ledStrip || ch.capFeet || (ch.puckFeet ?? 0) > 0) && (
         <group position={[-(ch.width / 2 - Math.max(ch.corner, 10) - 30), Math.min(bodyH - 6, Math.max(bodyH * 0.56, dims.taper ? dims.yT + 5.2 : 0)), ch.depth / 2]}>
           <mesh geometry={rrBox(31, 8.6, 0.5, 1.6, 0.1, 1)} material={std('badge:bed', { color: '#050506', roughness: 0.85 })} rotation-x={Math.PI / 2} position={[0, 0, 0.42]} />
           <mesh geometry={rrBox(29.6, 7.2, 0.7, 1.2, 0.22, 2)} material={std('badge:plate', { color: lightBody ? '#8f939b' : '#c5c8cf', metalness: 1, roughness: 0.3, bumpMap: grainTex(0.14), bumpScale: 0.08 })} rotation-x={Math.PI / 2} position={[0, 0, 0.86]} />

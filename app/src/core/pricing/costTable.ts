@@ -192,8 +192,19 @@ export const COST = {
     cheeks: { none: 0, wood: 28, aluminum: 36, color: 9 },
     /** full-colour UV-printed skin on the faceplate */
     skin: 16,
+    // source: est. (round 11, D9): the person's own picture as a full-colour UV print (white underbase + CMYK) on the
+    // whole top panel: a colour-managed file set-up and proof, then ink and flatbed time by area. Bounded by the
+    // stock-pattern skin above (16 on a mid controller) and short-run UV flatbed rates of about $10 to $15 per sq ft
+    // ($0.011 to $0.016 per cm²) at retail, a third to half of that at cost. See knowledge/07 §3.7.
+    artworkSkin: { setup: 7, perCm2: 0.006 },
     /** extraSurface (round 8): every surface after the first that carries text (a wall, a side, a platter) is a second set-up in the engraver */
-    engraving: { setup: 6, perChar: 0.35, extraSurface: 4 },
+    engraving: {
+      setup: 6, perChar: 0.35, extraSurface: 4,
+      // source: est. (round 11, D9): a picture engraving (the person's logo), per picture, on top of the engraver's
+      // set-up. 'engraved' = one laser raster pass (about 3 to 5 min of laser time at about $1 per min), 'inlay' = the
+      // same cut filled with paint and wiped, 'printed' = a full-colour UV print of the picture on that part. See knowledge/07 §3.7.
+      picture: { engraved: 4, inlay: 5.5, printed: 6 },
+    },
     feetAndHardware: 4,
     // ---- round 8 body options, est. (no price found): small moulded or machined parts on top of the standard four round feet ----
     /** foot style: wedge feet are a bigger moulding, tall feet are turned legs with rubber tips */

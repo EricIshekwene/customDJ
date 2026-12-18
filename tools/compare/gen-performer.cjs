@@ -31,7 +31,7 @@ const deck = (n) => [
   ['single-button', key(13, 6.5, { function: 'back', legend2: 'LOAD PREP', legend2Color: ORANGE }), 'button', 222.3, 22.2, 'D5 back'],
   ['single-encoder', { function: 'browse', size: 'custom', diameter: 17, cap: 'knurled', spacing: 'tight' }, 'encoder', 249, 16.5, 'D6 scroll / load'],
   ['single-knob', { function: 'custom', legend: 'STOP TIME', size: 'custom', diameter: 12, spacing: 'tight' }, 'knob', ...(TRUE_POS ? [21.5, 52.5] : [8.5, 26]), TRUE_POS ? 'D7 stop time' : 'D7 stop time: MOVED 29 mm up-left out of the platter square (real centre 21.5, 52.5)'],
-  ['jog', { size: 'custom', diameter: 216, height: 20, motorized: true, rim: 'strobe', side: 'smooth', ring: 'none', center: 'screen-round', platterColor: '#0c0c0e', slipmat: 'black', color: '#c9cbd0', spacing: 'tight' }, 'jog', 122, 145.5, 'D8 platter', { deck: n }],
+  ['jog', { size: 'custom', diameter: 216, height: 20, motorized: true, rim: 'strobe', side: 'smooth', ring: 'none', display: 'screen-round', displaySize: 42, displayContent: 'bpm', displayColor: 'deck', platterColor: '#0c0c0e', slipmat: 'black', color: '#c9cbd0', spacing: 'tight' }, 'jog', 122, 145.5, 'D8 platter', { deck: n }],
   ['single-button', key(17, 17, { legend: 'DECK', ledColor: BRIGHT }), 'button', 248.6, 49.5, 'D9 deck key (bright blue)'],
   ['button-grid', grid(2, 1, 13, 13, 3, 10.5, { color: GREEN }), 'btn-1', 248.1, 73.5, 'D9 two green keys (one 2 x 1 block: a build holds 80 parts at most)'],
   ['tempo', { travel: 'long', rangeButton: true, keylock: false, pitchBend: false, capColor: '#c8c9ce', spacing: 'tight' }, 'tempo', 248.5, 200, 'D10 pitch fader + range key', { deck: n }],
@@ -104,6 +104,8 @@ const body = {
   width: W, depth: D, height: 67, corner: 2, material: 'steel', finish: 'matte', color: '#121214', faceColor: '#1a1a1c',
   faceMaterial: 'aluminum', faceFinish: 'matte', sideCheeks: 'none', tilt: 0,
   endCaps: 'rails', feet: 'round', feetHeight: 22,
+  // round 11 likeness: anthracite ribbed front on the deck panels, framed mic and headphone plates, end caps as feet
+  frontRibs: true, frontPlates: true, capFeet: true,
   sections: [
     { id: 'deck-l', x: 0, y: 0, w: 278.5, h: D },
     // the mixer's nose: 7 mm proud of the front wall, chamfered corners (NOTES-performer.md; ChassisSection.frontExtend)

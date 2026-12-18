@@ -66,6 +66,8 @@ export interface BodyShape {
   tiltRise: number;
   rearLegs: 'auto' | 'legs' | 'wedge' | 'none';
   bevel: number;
+  /** round 11 likeness (BODY.md section 18): ribbed front wall, framed front plates, end caps as feet, puck feet (mm, 0 = off), LED strip colour ('' = none) */
+  frontRibs: boolean; frontPlates: boolean; capFeet: boolean; puckFeet: number; ledStrip: string;
 }
 const lim = (v: unknown, lo: number, hi: number, d: number): number => (typeof v === 'number' && Number.isFinite(v) ? Math.min(Math.max(v, lo), hi) : d);
 export function bodyShape(c: Partial<Chassis>): BodyShape {
@@ -85,8 +87,14 @@ export function bodyShape(c: Partial<Chassis>): BodyShape {
     tiltRise: lim(c.tilt, 0, 15, 0) > 0 ? Math.round(lim(c.depth, 0, 700, 0) * Math.tan((lim(c.tilt, 0, 15, 0) * Math.PI) / 180) * 10) / 10 : 0,
     rearLegs: c.rearLegs === 'legs' || c.rearLegs === 'wedge' || c.rearLegs === 'none' ? c.rearLegs : 'auto',
     bevel: lim(c.bevel, 0, 12, 0),
+    // round 11 likeness
+    frontRibs: c.frontRibs === true, frontPlates: c.frontPlates === true, capFeet: c.capFeet === true,
+    puckFeet: typeof c.puckFeet === 'number' && c.puckFeet >= PUCK_FEET_LIMITS[0] ? lim(c.puckFeet, PUCK_FEET_LIMITS[0], PUCK_FEET_LIMITS[1], 0) : 0,
+    ledStrip: typeof c.ledStrip === 'string' && isHexColor(c.ledStrip) ? c.ledStrip : '',
   };
 }
+/** round 11 likeness: `chassis.puckFeet` diameter range, mm */
+export const PUCK_FEET_LIMITS = [30, 100] as const;
 
 /* ------------------------------------------------------------------ */
 /* Round 7 body contract: sections and walls (core/BODY.md)            */

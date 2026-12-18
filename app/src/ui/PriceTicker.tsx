@@ -83,7 +83,7 @@ export function CompareList({ price }: { price: PriceBreakdown }) {
 }
 
 /** The full grouped breakdown. Used in the ticker popover (with its title) and inline on the Review step. */
-export function PriceBreakdownView({ price, titled }: { price: PriceBreakdown; titled?: boolean }) {
+export function PriceBreakdownView({ price, titled, pinnedTotal }: { price: PriceBreakdown; titled?: boolean; pinnedTotal?: boolean }) {
   const lb = price.weightKg * 2.20462;
   const inspired = useBuilder((s) => Boolean(s.build.inspiredBy));
   return (
@@ -104,7 +104,7 @@ export function PriceBreakdownView({ price, titled }: { price: PriceBreakdown; t
         <li className="price-row"><span>Parts</span><span className="num">{usd(price.parts)}</span></li>
         <li className="price-row"><span>Assembly and test</span><span className="num">{usd(price.assembly)}</span></li>
         <li className="price-row"><span>Made-to-order margin</span><span className="num">{usd(price.margin)}</span></li>
-        <li className="price-row price-total"><span>Estimate</span><span className="num">{usd(price.total)}</span></li>
+        {!pinnedTotal && <li className="price-row price-total"><span>Estimate</span><span className="num">{usd(price.total)}</span></li>}
       </ul>
       <dl className="price-facts">
         <div><dt>Weight</dt><dd className="num">{price.weightKg.toFixed(1)} kg · {lb.toFixed(1)} lb</dd></div>
@@ -145,11 +145,17 @@ export default function PriceTicker() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="popover" role="dialog" aria-label="Price estimate breakdown"
+            className="popover price-popover" role="dialog" aria-label="Price estimate breakdown"
             initial={{ opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={FAST}
           >
-            <PriceBreakdownView price={price} titled />
+            {/* the list scrolls; the estimate stays pinned at the foot, opaque, so the bottom edge is always one whole,
+                readable row (on a phone the cut-off row under it used to read as the panel showing through) */}
+            <div className="price-pop-scroll"><PriceBreakdownView price={price} titled pinnedTotal /></div>
+            <div className="price-pop-foot">
+              <span className="price-pop-total"><span>Estimate</span><span className="num">{usd(price.total)}</span></span>
+              <span className="price-pop-range num">Expect {usd(price.low)} – {usd(price.high)}</span>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

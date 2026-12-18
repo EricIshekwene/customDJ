@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { engravingCovers } from './spots';
 import { loadCatalog } from './catalog';
 import { MAX_MODULES, surfaceOf } from './defaults';
 import { FULL_REASON, menuFor, runMenu } from './menu';
@@ -116,7 +117,11 @@ describe('menu for the body', () => {
     expect(st().build.engravings[0]).toMatchObject({ x: 100, y: 30 });
     const wall = runMenu('engrave-here', { kind: 'body', surface: 'rear', x: 50, y: 10 });
     expect(wall.done).toBe(true);
-    expect(st().build.engravings[1]).toMatchObject({ surface: 'rear', x: 50, y: 10 });
+    // round 11: on a wall it lands on the nearest clear spot (inside the wall, off the sockets) to the point asked for
+    const e1 = st().build.engravings[1];
+    expect(e1.surface).toBe('rear');
+    expect(Math.hypot(e1.x - 50, e1.y - 10)).toBeLessThan(60);
+    expect(engravingCovers(st().build, e1)).toEqual([]);
     expect(st().selectedEngravingId).toBe(st().build.engravings[1].id);
   });
 });

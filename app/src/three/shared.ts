@@ -507,7 +507,9 @@ export function noseAt(ch: { width: number; depth: number; sections?: unknown },
  * mm: `feetWidth` when the build carries one (0..70), otherwise from the body: wide blocks only on bodies 600 mm and
  * wider standing on visible feet (12 mm or taller), up to 70 mm; 0 = the round lathe foot.
  */
-export function footWidthOf(ch: { width: number; feetHeight?: number; feetWidth?: unknown }, feetH: number): number {
+export function footWidthOf(ch: { width: number; feetHeight?: number; feetWidth?: unknown; puckFeet?: unknown; capFeet?: unknown }, feetH: number): number {
+  // round 11 likeness: under puck feet or end-cap feet the stage's own feet are the small round ones (they hide inside)
+  if ((typeof ch.puckFeet === 'number' && ch.puckFeet >= 30) || ch.capFeet === true) return 0;
   const own = Number(ch.feetWidth);
   if (Number.isFinite(own) && own > 0) return Math.min(70, own);
   if (ch.width < 600 || feetH < 12) return 0;

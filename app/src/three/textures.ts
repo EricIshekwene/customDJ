@@ -4,6 +4,8 @@ import { surfaceOf } from '../core/defaults';
 import { isHexColor, sectionsOf } from '../core/defaults';
 import { FADER_END, primExtent } from '../core/primitives';
 import type { PanelConnector } from '../core/system';
+import { artMask, artPlacement, artRect, artworkStatus, getArtwork } from '../core/artwork';
+import type { ArtSkin } from '../core/artwork';
 import type { Chassis, Engraving, Look, ResolvedModule } from '../core/types';
 import { CONDENSED, D2R, MONO, SANS, SCRIPT, SERIF, cached, cachedBig, cachedIn, canvasTex, luminance, makeCanvas, mix, rng } from './shared';
 
@@ -170,6 +172,21 @@ function drawSkin(ctx: Ctx, bctx: Ctx, ch: Chassis, W: number, H: number, px: nu
   const r = rng(11);
   switch (pattern) {
     case 'none': return;
+    case 'artwork': {
+      // round 11 (D9): the person's own picture, a full-colour UV print over Colour A (which fills round a contained
+      // or see-through picture). Not loaded yet, or not on this device: the plain skin colour; the stage redraws once
+      // the picture arrives (core/artwork subscribeArtwork)
+      const art = getArtwork(ch.skin.art);
+      if (!art) return;
+      const r = artRect(W, H, art.w, art.h, artPlacement(ch.skin as ArtSkin));
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(art.image, r.x, r.y, r.w, r.h);
+      ctx.restore();
+      return;
+    }
     case 'two-tone': {
       ctx.fillStyle = colorB;
       ctx.beginPath();
@@ -353,7 +370,40 @@ export function woodTex(a: string, b: string): THREE.CanvasTexture {
   });
 }
 
+/**
+ * Round 11 (D9): a logo engraving. Painted = the picture in full colour; etched and deep cut = a one-colour mark of its
+ * shape (core/artwork `artMask`), with the same light and shadow edges as cut text. `size` is the picture's height.
+ * Returns false when there is no picture to draw (then the caller draws the text: the picture is not on this device).
+ */
+function drawArtEngraving(ctx: Ctx, bctx: Ctx, e: Engraving, px: number, base: string): boolean {
+  const art = getArtwork(e.art);
+  if (!art) return false;
+  const h = e.size * px, w = h * (art.w / Math.max(1, art.h));
+  const light = luminance(base) > 0.45;
+  const pass = (c: Ctx, img: CanvasImageSource, dx: number, dy: number): void => {
+    c.save();
+    c.translate(e.x * px, e.y * px);
+    c.rotate(e.rot * D2R);
+    c.imageSmoothingEnabled = true;
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(img, -w / 2 + dx, -h / 2 + dy, w, h);
+    c.restore();
+  };
+  if (e.style === 'printed') { pass(ctx, art.image, 0, 0); return true; }
+  const edge = 0.035 * e.size * px + 0.6;
+  pass(ctx, artMask(art, light ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.2)'), 0, edge);
+  pass(ctx, artMask(art, 'rgba(0,0,0,0.55)'), 0, -edge * 0.5);
+  pass(ctx, artMask(art, e.style === 'engraved' ? mix(base, '#000000', light ? 0.38 : 0.62) : e.color), 0, 0);
+  pass(bctx, artMask(art, e.style === 'engraved' ? '#161616' : '#4a4a4a'), 0, 0);
+  return true;
+}
+
 function drawEngraving(ctx: Ctx, bctx: Ctx, e: Engraving, px: number, base: string): void {
+  if (e.art) {
+    if (drawArtEngraving(ctx, bctx, e, px, base)) return;
+    // still loading: nothing yet (no flash of the name); not on this device: the name stands in for the picture
+    if (artworkStatus(e.art) !== 'missing') return;
+  }
   const text = engravable(e.text ?? '');
   if (!text) return;
   const fpx = (e.size * px) / 0.72;
@@ -393,7 +443,9 @@ function drawEngraving(ctx: Ctx, bctx: Ctx, e: Engraving, px: number, base: stri
 
 /** one engraving as its own small canvas (walls, sides and part faces), `w` x `h` mm with the text centred and upright */
 export function engravingDecalTex(e: Engraving, base: string, w: number, h: number): THREE.CanvasTexture {
-  const key = `${e.text}|${e.size}|${e.font}|${e.style}|${e.color}|${e.letterSpacing}|${base}|${Math.round(w)}|${Math.round(h)}`;
+  // a logo engraving is keyed by its picture and whether that has arrived, so the decal is drawn again once it loads
+  const art = e.art ? `${e.art}:${artworkStatus(e.art)}` : '';
+  const key = `${e.text}|${e.size}|${e.font}|${e.style}|${e.color}|${e.letterSpacing}|${base}|${Math.round(w)}|${Math.round(h)}|${art}`;
   return cachedIn('engrave-decal', 24, key, () => {
     const px = Math.max(2, Math.min(8, 2048 / Math.max(w, h)));
     const [c, ctx] = makeCanvas(w * px, h * px);

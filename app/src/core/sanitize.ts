@@ -1,5 +1,5 @@
 import { EDGE_MARGIN, GRID, findFreeSpot, fitChassisRaw, overLimits, snap, tryArrange } from './arrange';
-import { BEVEL_LIMITS, MAX_OVERALL_HEIGHT, REAR_LEGS, TILT_LIMITS, maxTilt, BASE_NAME, DEFAULT_LOOK, DROP_LIMITS, FEET_WIDTH_LIMITS, FRONT_EXTEND_LIMITS, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, MAX_SECTIONS, MIN_SECTION, SIZE_LIMITS, clampToSurface, defaultChassis, defaultSystem, engravingLimits, faceAllowed, isHexColor, onTopSurface, shortName, surfaceInfo, surfaceOf, uid, wallSize } from './defaults';
+import { BEVEL_LIMITS, MAX_OVERALL_HEIGHT, PUCK_FEET_LIMITS, REAR_LEGS, TILT_LIMITS, maxTilt, BASE_NAME, DEFAULT_LOOK, DROP_LIMITS, FEET_WIDTH_LIMITS, FRONT_EXTEND_LIMITS, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, MAX_SECTIONS, MIN_SECTION, SIZE_LIMITS, clampToSurface, defaultChassis, defaultSystem, engravingLimits, faceAllowed, isHexColor, onTopSurface, shortName, surfaceInfo, surfaceOf, uid, wallSize } from './defaults';
 import { getModuleDef } from './registry';
 import { rectsOverlap, resolveBuild, resolveModule } from './resolve';
 import type { BaseKind, Build, Chassis, ChassisSection, Engraving, Params, PlacedModule, ResolvedModule, SystemSpec } from './types';
@@ -132,6 +132,16 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
   const dc = defaultChassis(base);
   const chassis = mergeOver(dc, input.chassis);
   chassis.skin = mergeOver(dc.skin, isObj(input.chassis) ? input.chassis.skin : undefined);
+  // the picture fields are not in the defaults (mergeOver keeps only default keys): copy them over, checked
+  {
+    const inSkin = isObj(input.chassis) && isObj(input.chassis.skin) ? input.chassis.skin : {};
+    if (typeof inSkin.art === 'string') chassis.skin.art = inSkin.art;
+    if (inSkin.fit === 'cover' || inSkin.fit === 'contain') chassis.skin.fit = inSkin.fit;
+    for (const k of ['posX', 'posY'] as const) {
+      const v = inSkin[k];
+      if (typeof v === 'number' && Number.isFinite(v)) chassis.skin[k] = Math.min(1, Math.max(0, v));
+    }
+  }
   // choice fields: only values the controls offer
   let choicesFixed = 0;
   const choice = <T extends object, K extends keyof T>(obj: T, key: K, allowed: readonly T[K][], fallback: T[K]): void => {
@@ -185,6 +195,20 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
       chassis.feetWidth = Math.round(clampTo(rawChassis.feetWidth, FEET_WIDTH_LIMITS) * 10) / 10;
       if (chassis.feetWidth !== rawChassis.feetWidth) changes.push(`Feet width limited to ${chassis.feetWidth} mm`);
     } else choicesFixed += 1;
+  }
+  // round 11 likeness: ribbed front, front plates, end caps as feet (true or left out), puck feet (30..100 mm), LED strip colour
+  for (const k of ['frontRibs', 'frontPlates', 'capFeet'] as const) {
+    if (rawChassis[k] === true) chassis[k] = true;
+    else if (rawChassis[k] !== undefined && rawChassis[k] !== null && rawChassis[k] !== false) choicesFixed += 1;
+  }
+  if (rawChassis.puckFeet !== undefined && rawChassis.puckFeet !== null && rawChassis.puckFeet !== 0) {
+    if (typeof rawChassis.puckFeet === 'number' && Number.isFinite(rawChassis.puckFeet) && rawChassis.puckFeet > 0) {
+      chassis.puckFeet = Math.round(clampTo(rawChassis.puckFeet, PUCK_FEET_LIMITS) * 10) / 10;
+      if (chassis.puckFeet !== rawChassis.puckFeet) changes.push(`Puck feet limited to ${chassis.puckFeet} mm`);
+    } else choicesFixed += 1;
+  }
+  if (rawChassis.ledStrip !== undefined && rawChassis.ledStrip !== null) {
+    if (isHexColor(rawChassis.ledStrip)) chassis.ledStrip = rawChassis.ledStrip; else choicesFixed += 1;
   }
   if (typeof rawChassis.bevel === 'number' && Number.isFinite(rawChassis.bevel)) {
     chassis.bevel = clampTo(rawChassis.bevel, BEVEL_LIMITS);

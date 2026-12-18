@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useBuilder } from '../../core/store';
 import type { ParamDef, ParamValue, ResolvedModule } from '../../core/types';
-import { SIZE_KEYS, applySize, mmOf, previewSize } from './sizing';
+import { SIZE_KEYS, applyChoice, mmOf, previewChoice, resizesOn } from './sizing';
 import type { SizePreview } from './sizing';
 import { Slider } from '../controls/Slider';
 import { IconCheck } from '../icons';
@@ -48,42 +48,59 @@ function ScaleArt({ type, mm, max }: { type: string; mm: number | null; max: num
   return <svg className="scale-art" width={S} height={S} viewBox={`0 0 ${S} ${S}`} aria-hidden="true">{shape}</svg>;
 }
 
-/** The cost of each size option, worked out one option at a time after the tiles are on screen (they stay quick). */
-function useSizePreviews(enabled: boolean, frozen: boolean, ids: string[], key: string, values: ParamValue[]): Record<string, SizePreview> {
+/** the key of one option in the preview map */
+const optKey = (key: string, value: ParamValue): string => `${key}\u0000${String(value)}`;
+
+/**
+ * What each option would do (cost, body growth, "No room", problems it adds), worked out a few options at a time
+ * after the tiles are on screen, so they stay quick (round 11: every option, not only sizes).
+ */
+function useChoicePreviews(frozen: boolean, ids: string[], options: Array<[string, ParamValue]>): Record<string, SizePreview> {
   const build = useBuilder((s) => s.build);
   const dragging = useBuilder((s) => s.dragging);
   const [out, setOut] = useState<{ build: unknown; map: Record<string, SizePreview> }>({ build: null, map: {} });
-  const idsKey = ids.join(','); const valuesKey = values.map(String).join('|');
+  const idsKey = ids.join(','); const optionsKey = options.map(([k, v]) => optKey(k, v)).join('|');
   useEffect(() => {
     // a hover preview on the model is not a new starting point: keep the lines worked out for the real build
-    if (!enabled || dragging || frozen) return;
+    if (options.length === 0 || dragging || frozen) return;
     let i = 0; let live = true; const map: Record<string, SizePreview> = {};
     let timer = 0;
-    // a few options per slice (each is a few milliseconds), so the page never stalls on a long row of sizes
+    // a few options per slice (each is a few milliseconds), so the page never stalls on a long row of tiles
     const step = (): void => {
       if (!live) return;
       const t0 = performance.now();
-      while (i < values.length && performance.now() - t0 < 40) {
-        const v = values[i++];
-        try { map[String(v)] = previewSize(build, ids, key, v); } catch { /* no line on that tile */ }
+      while (i < options.length && performance.now() - t0 < 40) {
+        const [k, v] = options[i++];
+        try { map[optKey(k, v)] = previewChoice(build, ids, k, v); } catch { /* no line on that tile */ }
       }
       setOut({ build, map: { ...map } });
-      if (i < values.length) timer = window.setTimeout(step, 0);
+      if (i < options.length) timer = window.setTimeout(step, 0);
     };
     timer = window.setTimeout(step, 120);
     return () => { live = false; window.clearTimeout(timer); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, build, idsKey, key, valuesKey, dragging, frozen]);
+  }, [build, idsKey, optionsKey, dragging, frozen]);
   return out.map;
 }
 
-/** One short line under a size tile: what it costs and what happens to the body ("+$110 est. · body 52 mm wider"). */
-function costLine(p: SizePreview | undefined, chosen: boolean): string {
+/**
+ * One short line under a tile whose option changes the room its parts take: what it costs and what happens to the
+ * body ("+$110 est. · body 52 mm wider"), or "No room on this body" (the tile is then disabled).
+ */
+function costLine(p: SizePreview | undefined, chosen: boolean, size: boolean): string {
   if (!p || chosen) return '';
   if (!p.fits) return 'No room on this body';
+  if (!size && !p.resizes) return '';
   const price = Math.round(p.priceDelta);
   const bits = [price ? `${price > 0 ? '+' : '\u2212'}$${Math.abs(price).toLocaleString('en-US')} est.` : '', p.grows ? `body ${p.grows}` : p.how === 'nudged' || p.how === 'tidied' ? 'moves parts' : ''].filter(Boolean);
   return bits.join(' · ');
+}
+
+/** The problems an option would add, said on its tile before the tap ("Adds a problem: Deck 1 has no cue button"). */
+function warnLine(p: SizePreview | undefined, chosen: boolean): string {
+  if (!p || chosen || !p.fits || p.newIssues.length === 0) return '';
+  const more = p.newIssues.length - 1;
+  return `Adds a problem: ${p.newIssues[0]}${more > 0 ? ` (and ${more} more)` : ''}`;
 }
 
 /**
@@ -99,7 +116,8 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
   const ids = modules.map((m) => m.placed.id);
   const preview = useRef<Preview | null>(null);
   const hoverTimer = useRef(0);
-  // a size tile under the pointer or keyboard focus: its cost is said under the row, and nothing changes until the tap
+  // a tile that changes the room its parts take (a size, play and cue side by side, ...) under the pointer or keyboard
+  // focus: its cost is said under the row, and nothing changes until the tap
   const [sizeHover, setSizeHover] = useState<{ key: string; value: ParamValue } | null>(null);
 
   const endPreview = (): void => {
@@ -124,13 +142,10 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
   // a preview never outlives its tiles (a chapter change by keyboard while the mouse rests on a tile)
   useEffect(() => endPreview, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /** one choice for every part of this kind here: one undo step. A size makes room for itself (R7-1). */
+  /** one choice for every part of this kind here: one undo step. Every choice makes room for itself (R7-1, round 11). */
   const apply = (key: string, value: ParamValue): void => {
     endPreview();
-    if (SIZE_KEYS.has(key)) { applySize(ids, key, value); return; }
-    a.beginGesture();
-    for (const id of ids) a.setModuleParam(id, key, value, true);
-    a.endGesture();
+    applyChoice(ids, key, value);
   };
 
   // the value the person has chosen (not the one being previewed)
@@ -162,10 +177,17 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
   }, [def, paramsKey, shown.map((p) => p.key).join(',')]);
 
   const selects = shown.filter((p) => p.type === 'select');
-  // the size choice of this chapter (one at most is costed: the one that matters most comes first in the flow)
-  const sizeParam = selects.find((p) => SIZE_KEYS.has(p.key));
-  const costs = useSizePreviews(Boolean(sizeParam), Boolean(preview.current), ids, sizeParam?.key ?? '', (sizeParam?.options ?? []).map((o) => o.value));
   const toggles = shown.filter((p) => p.type === 'toggle');
+  // every option of every tile is worked out (round 11): sizes first, then the other selects, then the switches
+  const sorted = [...selects.filter((p) => SIZE_KEYS.has(p.key)), ...selects.filter((p) => !SIZE_KEYS.has(p.key))];
+  const asked: Array<[string, ParamValue]> = [
+    ...sorted.flatMap((p) => (p.options ?? []).filter((o) => o.value !== chosen(p)).map((o) => [p.key, o.value] as [string, ParamValue])),
+    ...toggles.map((p) => [p.key, !(first.params[p.key] ?? p.default)] as [string, ParamValue]),
+  ];
+  const costs = useChoicePreviews(Boolean(preview.current), ids, asked);
+  const previewOf = (key: string, value: ParamValue): SizePreview | undefined => costs[optKey(key, value)];
+  /** a tile whose option changes the room its parts take says what it costs and is never tried on the model before the tap */
+  const textOnly = (key: string, value: ParamValue): boolean => SIZE_KEYS.has(key) || (previewOf(key, value)?.resizes ?? resizesOn(useBuilder.getState().build, ids, key, value));
   const ranges = shown.filter((p) => p.type === 'range');
   if (shown.length === 0) return null;
 
@@ -185,11 +207,13 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
         const scaled = SIZE_KEYS.has(p.key) && mms.filter((x) => x !== null).length >= 2;
         const maxMm = Math.max(...mms.map((x) => x ?? 0), 1);
         const pics = scaled ? null : pictures.get(p.key) ?? null;
-        const costed = sizeParam?.key === p.key;
-        const sizes = SIZE_KEYS.has(p.key);
-        const hovered = sizes && sizeHover?.key === p.key ? (p.options ?? []).find((o) => o.value === sizeHover.value) : undefined;
-        const hoveredCost = hovered && hovered.value !== value ? (costed ? costLine(costs[String(hovered.value)], false) : '') : '';
-        const previewText = hovered && hovered.value !== value ? `${hovered.label}: ${hoveredCost || (costed && !costs[String(hovered.value)] ? 'working out the cost' : 'no change to the price or the body')}` : '';
+        const sizeKey = SIZE_KEYS.has(p.key);
+        // a row whose tiles can change the room the parts take: the cost of the tile under the pointer is said under it
+        const roomy = sizeKey || (p.options ?? []).some((o) => o.value !== value && previewOf(p.key, o.value)?.resizes);
+        const hovered = sizeHover?.key === p.key ? (p.options ?? []).find((o) => o.value === sizeHover.value) : undefined;
+        const hp = hovered ? previewOf(p.key, hovered.value) : undefined;
+        const hoveredCost = hovered && hovered.value !== value ? [costLine(hp, false, sizeKey), warnLine(hp, false)].filter(Boolean).join(' · ') : '';
+        const previewText = hovered && hovered.value !== value ? `${hovered.label}: ${hoveredCost || (!hp ? 'working out the cost' : 'no change to the price or the body')}` : '';
         return (
           <div key={p.key} className="choice">
             <div className="choice-head">
@@ -198,36 +222,43 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
             </div>
             <div
               className="choice-tiles" role="group" aria-label={p.label} data-art={Boolean(pics) || scaled} data-scaled={scaled || undefined} data-many={many} data-param={p.key}
-              onPointerLeave={() => { endPreview(); if (sizes) setSizeHover(null); }}
+              onPointerLeave={() => { endPreview(); setSizeHover((h) => (h && h.key === p.key ? null : h)); }}
             >
               {(p.options ?? []).map((o, i) => {
-                const cost = costed ? costLine(costs[String(o.value)], o.value === value) : '';
-                const noRoom = costed && costs[String(o.value)]?.fits === false && o.value !== value;
+                const op = previewOf(p.key, o.value);
+                const cost = costLine(op, o.value === value, sizeKey);
+                const warn = warnLine(op, o.value === value);
+                const noRoom = op?.fits === false && o.value !== value;
                 return (
                   <button
                     key={o.value} type="button" className="choice-tile" aria-pressed={o.value === value} data-no-room={noRoom || undefined}
-                    aria-description={cost || undefined} data-previewing={(sizes && hovered?.value === o.value && o.value !== value) || undefined}
-                    onClick={() => { if (sizes) setSizeHover(null); apply(p.key, o.value); }}
+                    aria-disabled={noRoom || undefined} data-warn={warn ? true : undefined}
+                    aria-description={[cost, warn].filter(Boolean).join('. ') || undefined} data-previewing={(hovered?.value === o.value && o.value !== value) || undefined}
+                    onClick={() => { setSizeHover(null); if (noRoom) return; apply(p.key, o.value); }}
                     onPointerEnter={(e) => {
                       if (e.pointerType !== 'mouse') return;
-                      // a size is never applied before the tap: it only says what it would cost (round 9)
-                      if (sizes) { setSizeHover({ key: p.key, value: o.value }); return; }
+                      // a choice that changes the room its parts take is never applied before the tap: it only says what
+                      // it would cost (round 9 for sizes, round 11 for every such option)
+                      const sizes = o.value !== value && textOnly(p.key, o.value);
+                      if (sizes) { setSizeHover({ key: p.key, value: o.value }); endPreview(); return; }
+                      setSizeHover(o.value !== value && warn ? { key: p.key, value: o.value } : null);
                       if (o.value !== value) startPreview(p.key, o.value); else endPreview();
                     }}
-                    onFocus={() => { if (sizes) setSizeHover({ key: p.key, value: o.value }); }}
-                    onBlur={() => { if (sizes) setSizeHover((h) => (h && h.key === p.key && h.value === o.value ? null : h)); }}
+                    onFocus={() => { if (o.value !== value && (roomy || warn)) setSizeHover({ key: p.key, value: o.value }); }}
+                    onBlur={() => setSizeHover((h) => (h && h.key === p.key && h.value === o.value ? null : h))}
                   >
                     {scaled && <span className="choice-art" aria-hidden="true"><ScaleArt type={def.type} mm={mms[i]} max={maxMm} /></span>}
                     {pics && <span className="choice-art" aria-hidden="true">{pics[i]}</span>}
                     <span className="choice-name">{o.label}</span>
                     {say(o.hint) && !many && <span className="choice-hint">{say(o.hint)}</span>}
                     {cost && <span className="choice-cost num">{cost}</span>}
+                    {warn && <span className="choice-cost choice-warn" data-warn="true">{warn}</span>}
                     <span className="choice-tick" aria-hidden="true"><IconCheck size={12} /></span>
                   </button>
                 );
               })}
             </div>
-            {sizes && <p className="choice-preview num" aria-live="polite" data-empty={!previewText}>{previewText}</p>}
+            {(roomy || (p.options ?? []).some((o) => warnLine(previewOf(p.key, o.value), o.value === value))) && <p className="choice-preview num" aria-live="polite" data-empty={!previewText}>{previewText}</p>}
           </div>
         );
       })}
@@ -235,12 +266,22 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
         <div className="choice-toggles" role="group" aria-label={`${def.name} extras`}>
           {toggles.map((p) => {
             const on = Boolean(first.params[p.key] ?? p.default);
+            const op = previewOf(p.key, !on);
+            const cost = costLine(op, false, false);
+            const warn = warnLine(op, false);
+            const noRoom = op?.fits === false;
             return (
-              <button key={p.key} type="button" className="choice-toggle" role="switch" aria-checked={on} onClick={() => apply(p.key, !on)}>
+              <button
+                key={p.key} type="button" className="choice-toggle" role="switch" aria-checked={on} data-no-room={noRoom || undefined} aria-disabled={noRoom || undefined}
+                data-warn={warn ? true : undefined} aria-description={[cost, warn].filter(Boolean).join('. ') || undefined}
+                onClick={() => { if (!noRoom) apply(p.key, !on); }}
+              >
                 <span className="choice-toggle-mark" aria-hidden="true">{on && <IconCheck size={13} />}</span>
                 <span className="choice-toggle-text">
                   <span className="choice-name">{p.label}</span>
                   {say(p.help) && <span className="choice-hint">{say(p.help)}</span>}
+                  {cost && <span className="choice-cost num">{cost}</span>}
+                  {warn && <span className="choice-cost choice-warn" data-warn="true">{warn}</span>}
                 </span>
               </button>
             );

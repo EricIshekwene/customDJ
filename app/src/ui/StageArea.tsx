@@ -10,6 +10,7 @@ import Toolbar from './Toolbar';
 import { capital, useTapWord } from './pointerWords';
 import { BAR_QUERY, useMedia, useUi } from './uiState';
 import { PlacementLayer } from './guide/Placement';
+import { IconClose } from './icons';
 import { useGuide } from './guide/state';
 
 const loadStage = () => import('../three/Stage');
@@ -197,6 +198,11 @@ export default function StageArea() {
   const collapsed = useUi((s) => s.stageCollapsed);
   const tap = useTapWord();
   const placing = useGuide((s) => Boolean(s.placing));
+  // phone: the play note takes the title's place at the top of the stage and can be put away (it comes back the next
+  // time Play is switched on), so it never sits over the top of the model
+  const [noteHidden, setNoteHidden] = useState(false);
+  useEffect(() => { if (!playing) setNoteHidden(false); }, [playing]);
+  const playNote = playing && !noteHidden;
   // any press on the model wakes it: the first one hides the hint, and on a phone a slim strip grows back
   const touch = touched && !collapsed ? undefined : () => { setTouched(true); if (collapsed) useUi.getState().expandStage(); };
   // a failed lazy import stays failed, so a reload needs a fresh one
@@ -204,7 +210,7 @@ export default function StageArea() {
   const StageView = Stage as unknown as ComponentType<StageProps>;
   return (
     <>
-    <div className="stage" data-club={club} data-dark={dark} data-collapsed={collapsed} data-placing={placing || undefined} onPointerDownCapture={touch} onWheelCapture={touch}>
+    <div className="stage" data-club={club} data-dark={dark} data-collapsed={collapsed} data-placing={placing || undefined} data-play-note={playNote || undefined} onPointerDownCapture={touch} onWheelCapture={touch}>
       <div
         className="stage-canvas" role="application" tabIndex={0}
         aria-label={`3D model of your build. Drag to turn it, scroll or pinch to zoom, ${tap} a part to select it. With a part selected: arrow keys move it 2 mm at a time (10 mm with Shift), R rotates it, Delete removes it, Escape lets go.`}
@@ -219,12 +225,15 @@ export default function StageArea() {
       <div className="stage-top">
         <StageTitle />
         <AnimatePresence>
-          {playing && (
+          {playNote && (
             <motion.div
               key="play" className="play-pill" role="status"
               initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
             >
               <PlayPill tap={tap} />
+              <button type="button" className="play-pill-close" aria-label="Hide the play note" title="Hide" onClick={() => setNoteHidden(true)}>
+                <IconClose size={14} />
+              </button>
             </motion.div>
           )}
         </AnimatePresence>

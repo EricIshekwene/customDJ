@@ -13,7 +13,7 @@ import { IconChevronDown, IconCopy } from '../icons';
 import { CompareList, ESTIMATE_NOTE } from '../PriceTicker';
 import { showUndoToast } from '../Toast';
 import { isUntouched } from './Base';
-import { parseBuildCode } from '../buildCode';
+import { missingArtNotes, parseBuildCode } from '../buildCode';
 import { FAST, copyBuildCode, usd, useUi } from '../uiState';
 
 const KIND_LABELS: Array<{ kind: PrimitiveKind; one: string; many: string }> = [
@@ -139,6 +139,8 @@ function BuildCode() {
     if (state.build === before) { setError(notes[0] ?? 'This code could not be opened. Copy the whole code and paste it again.'); return; }
     setChanges(notes);
     close();
+    // round 11: a picture this device does not have shows the plain skin or the text, and says where to pick it again
+    void missingArtNotes(useBuilder.getState().build).then((art) => { if (art.length) setChanges((c) => [...new Set([...c, ...art])]); });
     showToast(notes.length
       ? `Build loaded with ${notes.length} ${notes.length === 1 ? 'change' : 'changes'} to make it fit. See the notes on this page. Undo brings back the one you had.`
       : 'Build loaded. Undo brings back the one you had.');

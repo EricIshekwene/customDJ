@@ -11,7 +11,7 @@ import { GRID, MODULE_GAP, fitChassisRaw, overLimits, sameLayout, snap, tryArran
 import { faceOf } from './defaults';
 import { addCost, estimateDelta, growText } from './place';
 import { getModuleDef } from './registry';
-import { resolveBuild } from './resolve';
+import { resolveBuild, resolveModule } from './resolve';
 import { validate } from './rules';
 import type { Build, ParamValue, PlacedModule, Rect } from './types';
 
@@ -35,7 +35,8 @@ function problemsOf(b: Build): Problems {
   for (const i of v.issues) {
     if (i.severity === 'info') continue;
     loud.add(i.id);
-    if (i.category === 'fit' || i.category === 'ergonomics') layout.add(i.id);
+    // engravings are text, not parts: a choice is never refused for them; the tile names them instead (`newIssues`)
+    if ((i.category === 'fit' || i.category === 'ergonomics') && !i.ruleId.startsWith('fit.engraving')) layout.add(i.id);
   }
   p = { layout, loud, errors: v.errors };
   problemCache.set(b, p);
@@ -154,6 +155,33 @@ const usd = (n: number): string => `$${Math.round(Math.abs(n)).toLocaleString('e
 const signed = (n: number): string => `${n >= 0 ? '+' : '\u2212'}${usd(n)}`;
 export const NO_ROOM_FOR_CHOICE = 'No room for that here, even in the largest body. Remove or move a part first.';
 
+/**
+ * Round 11: true when the parts in `ids` take a different footprint (or wall footprint) in `after` than in `before`
+ * (a horizontal tempo fader, play and cue side by side, 8 pad modes, a 4-band EQ, an effects touch pad). Such a
+ * choice goes through the same make-room path and tile preview as a size.
+ */
+function resizesParts(before: Build, after: Build, ids: string[]): boolean {
+  const want = new Set(ids);
+  const was = new Map(before.modules.filter((m) => want.has(m.id)).map((m) => [m.id, m]));
+  for (const m of after.modules) {
+    const o = was.get(m.id);
+    if (!o || o === m) continue;
+    const def = getModuleDef(m.type);
+    if (!def) continue;
+    try {
+      const a = resolveModule(o, def, before); const c = resolveModule(m, def, after);
+      if (Math.abs(a.bounds.w - c.bounds.w) > 0.01 || Math.abs(a.bounds.h - c.bounds.h) > 0.01) return true;
+    } catch { return true; }
+  }
+  return false;
+}
+
+/** Round 11: whether setting `key` = `value` on the parts in `ids` changes how much room they take (cheap: no rules run). */
+export function choiceResizes(b: Build, ids: string[], key: string, value: ParamValue): boolean {
+  const raw = setParams(b, ids, key, value);
+  return raw !== b && resizesParts(b, raw, ids);
+}
+
 function setParams(b: Build, ids: string[], key: string, value: ParamValue): Build {
   const want = new Set(ids);
   let changed = false;
@@ -195,6 +223,8 @@ function roomMessage(before: Build, after: Build, how: RoomResult['how']): strin
 export function paramMakingRoom(b: Build, ids: string[], key: string, value: ParamValue): RoomResult {
   const raw = setParams(b, ids, key, value);
   if (raw === b) return { build: b, how: 'same', message: '' };
+  // round 11: a choice that keeps every part's size (a colour, a light) is taken as it is when it adds no layout problem
+  if (!resizesParts(b, raw, ids) && newLayoutProblems(b, raw).length === 0) return { build: raw, how: 'none', message: '' };
   const tidy = isTidy(b);
   const tries: Array<[RoomResult['how'], () => Build | null]> = [
     ...(tidy ? [['tidied', () => tryArrange(raw)] as [RoomResult['how'], () => Build | null]] : []),
@@ -236,6 +266,8 @@ export interface ParamPreview {
   /** short words for the tile: "+$30 est., body grows 40 mm wider", "+$12 est.", "No room" or '' */
   note: string;
   how: RoomResult['how'];
+  /** round 11: the choice changes the size the parts take on the board (show the cost and body line, never preview it on the model before the tap) */
+  resizes: boolean;
 }
 
 const previewCache = new WeakMap<Build, Map<string, ParamPreview>>();
@@ -261,7 +293,7 @@ export function previewParamChange(build: Build, ids: string[], key: string, val
     : [Math.round(delta) ? `${signed(delta)} est.` : '', grew ? `body grows ${grew}` : ''].filter(Boolean).join(', ');
   const out: ParamPreview = {
     build: after, grows: cost.grows ? grew : '', growText: grew, issuesAfter: v.errors + v.warnings, newIssues,
-    priceDelta: delta, bodyDelta: cost.body, fits: res.how !== 'refused', note, how: res.how,
+    priceDelta: delta, bodyDelta: cost.body, fits: res.how !== 'refused', note, how: res.how, resizes: choiceResizes(build, ids, key, value),
   };
   if (!memo) { memo = new Map(); previewCache.set(build, memo); }
   memo.set(memoKey, out);

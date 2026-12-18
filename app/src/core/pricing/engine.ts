@@ -412,14 +412,34 @@ export function priceBuild(r: ResolvedBuild): PriceBreakdown {
     const name = { wood: 'Wood side cheeks', aluminum: 'Aluminium side cheeks', color: 'Colour side cheeks' }[chassis.sideCheeks] ?? 'Side cheeks';
     add('finish', 'cheeks', name, 2, pick(COST.chassis.cheeks, chassis.sideCheeks));
   }
-  if (chassis.skin && chassis.skin.pattern !== 'none') add('finish', 'skin', 'Printed faceplate skin', 1, fin(COST.chassis.skin));
-  const texts = [...(engravings ?? []).map((e) => e.text ?? ''), ...jogTexts].filter((t) => t.trim().length > 0);
+  const skin = chassis.skin;
+  if (skin && skin.pattern === 'artwork') {
+    // round 11 (D9): the person's own picture, a full-colour UV print over the whole top panel (no picture = no skin)
+    const art = COST.chassis.artworkSkin;
+    if (skin.art) add('finish', 'artwork-skin', 'Your picture, UV printed on the top panel', 1, fin(art?.setup) + fin(art?.perCm2) * area);
+  } else if (skin && skin.pattern !== 'none') add('finish', 'skin', 'Printed faceplate skin', 1, fin(COST.chassis.skin));
+  // round 11: a picture engraving keeps its name in `text`; it is priced as a picture, never by its letters
+  const textOnes = (engravings ?? []).filter((e) => !e.art && (e.text ?? '').trim().length > 0);
+  const pictures = (engravings ?? []).filter((e) => Boolean(e.art));
+  const texts = [...textOnes.map((e) => e.text), ...jogTexts];
+  const textSurfaces = new Set(textOnes.map((e) => surfaceId(surfaceOf(e))));
   if (texts.length > 0) {
     const chars = texts.reduce((n, t) => n + t.replace(/\s/g, '').length, 0);
     // round 8: text on a wall, a side or a part face is another set-up for every surface after the first
-    const surfaces = new Set((engravings ?? []).filter((e) => (e.text ?? '').trim().length > 0).map((e) => surfaceId(surfaceOf(e))));
     add('finish', 'engraving', texts.length > 1 ? 'Custom engravings' : 'Custom engraving', texts.length,
-      fin(COST.chassis.engraving.setup) + fin(COST.chassis.engraving.perChar) * chars + Math.max(0, surfaces.size - 1) * fin(COST.chassis.engraving.extraSurface));
+      fin(COST.chassis.engraving.setup) + fin(COST.chassis.engraving.perChar) * chars + Math.max(0, textSurfaces.size - 1) * fin(COST.chassis.engraving.extraSurface));
+  }
+  if (pictures.length > 0) {
+    // round 11 (D9): laser-cut ('engraved', 'inlay') or UV printed ('printed') by style, one price per picture; the
+    // engraver's set-up once for the whole build, and each surface the text does not already use is another set-up
+    const P = COST.chassis.engraving.picture as Record<string, number> | undefined;
+    const each = pictures.reduce((n, e) => n + fin(P?.[e.style]), 0);
+    const fresh = new Set(pictures.map((e) => surfaceId(surfaceOf(e))).filter((s) => !textSurfaces.has(s)));
+    const setups = texts.length > 0 ? fresh.size : Math.max(0, fresh.size - 1);
+    const printed = pictures.every((e) => e.style === 'printed'); const cut = pictures.every((e) => e.style !== 'printed');
+    const how = printed ? 'UV printed' : cut ? 'laser-cut' : 'laser-cut and printed';
+    add('finish', 'engraving-art', `${pictures.length > 1 ? 'Your pictures' : 'Your picture'}, ${how}`, pictures.length,
+      (texts.length > 0 ? 0 : fin(COST.chassis.engraving.setup)) + each + setups * fin(COST.chassis.engraving.extraSurface));
   }
 
   /* electronics */

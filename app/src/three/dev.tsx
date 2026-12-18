@@ -1,4 +1,5 @@
 /** Dev harness: mounts only <Stage/> full-window with the fixture build and a few debug buttons. */
+import { _roots } from '@react-three/fiber';
 import { createRoot } from 'react-dom/client';
 import { loadCatalog } from '../core/catalog';
 import { emptyBuild } from '../core/defaults';
@@ -17,6 +18,8 @@ build.engravings = [{ id: 'e1', text: 'NIGHT SHIFT', x: 350, y: 371, size: 4, ro
 useBuilder.getState().loadBuild(build);
 (window as unknown as { __builder: typeof useBuilder }).__builder = useBuilder;
 (window as unknown as { __stage: typeof stageHandles }).__stage = stageHandles;
+// round 11: the R3F roots, so tools (tools/compare) can reach the scene
+(window as unknown as { __r3fRoots: typeof _roots }).__r3fRoots = _roots;
 
 const btn: React.CSSProperties = { font: '600 12px -apple-system, "Helvetica Neue", Arial, sans-serif', padding: '6px 10px', borderRadius: 8, border: '1px solid rgba(128,128,128,0.4)', background: 'rgba(255,255,255,0.85)', cursor: 'pointer' };
 

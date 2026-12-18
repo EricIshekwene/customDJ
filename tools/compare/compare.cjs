@@ -47,15 +47,28 @@ function project(P, cam) {           // cam: { az, polar, dist, fov, aspect }, l
   const t = Math.tan(cam.fov * D2R / 2);
   return [(d[0] * r[0] + d[1] * r[1] + d[2] * r[2]) / (z * t), (d[0] * u[0] + d[1] * u[1] + d[2] * u[2]) / (z * t)];
 }
-/** least-squares scale + shift taking points a onto points b (no rotation); returns the residual per point, relative to b's spread */
-function similarity(a, b) {
+/**
+ * least-squares scale + turn + shift taking points a onto points b (round 11: with a turn, because maker renders are
+ * often rolled a few degrees); returns the residual per point, relative to b's spread
+ */
+function similarity(a, b, turn = true) {
   const n = a.length; const mean = (l, k) => l.reduce((s, p) => s + p[k], 0) / n;
   const ma = [mean(a, 0), mean(a, 1)], mb = [mean(b, 0), mean(b, 1)];
-  let num = 0, den = 0;
-  for (let i = 0; i < n; i++) { num += (a[i][0] - ma[0]) * (b[i][0] - mb[0]) + (a[i][1] - ma[1]) * (b[i][1] - mb[1]); den += (a[i][0] - ma[0]) ** 2 + (a[i][1] - ma[1]) ** 2; }
-  const s = num / den; let err = 0, spread = 0;
-  for (let i = 0; i < n; i++) { err += (s * (a[i][0] - ma[0]) + mb[0] - b[i][0]) ** 2 + (s * (a[i][1] - ma[1]) + mb[1] - b[i][1]) ** 2; spread += (b[i][0] - mb[0]) ** 2 + (b[i][1] - mb[1]) ** 2; }
-  return { s, ma, mb, err: Math.sqrt(err / spread) };
+  let re = 0, im = 0, den = 0;
+  for (let i = 0; i < n; i++) {
+    const ax = a[i][0] - ma[0], ay = a[i][1] - ma[1], bx = b[i][0] - mb[0], by = b[i][1] - mb[1];
+    re += ax * bx + ay * by; im += ax * by - ay * bx; den += ax * ax + ay * ay;
+  }
+  if (!turn) im = 0;
+  const s = Math.hypot(re, im) / den * Math.sign(re || 1), rot = turn ? Math.atan2(im, re) : 0;
+  const c = Math.cos(rot) * Math.abs(s), sn = Math.sin(rot) * Math.abs(s);
+  let err = 0, spread = 0;
+  for (let i = 0; i < n; i++) {
+    const ax = a[i][0] - ma[0], ay = a[i][1] - ma[1];
+    err += (c * ax - sn * ay + mb[0] - b[i][0]) ** 2 + (sn * ax + c * ay + mb[1] - b[i][1]) ** 2;
+    spread += (b[i][0] - mb[0]) ** 2 + (b[i][1] - mb[1]) ** 2;
+  }
+  return { s: turn ? Math.abs(s) : s, rot, ma, mb, err: Math.sqrt(err / spread) };
 }
 /** az / polar / distance of the camera whose view of a W x D rectangle best matches the four photo corners */
 function fitCamera(corners, W, D, fov, extra = []) {
@@ -122,6 +135,22 @@ function fitCamera(corners, W, D, fov, extra = []) {
   console.log(`loaded ${id} from the ${loaded.how}: ${loaded.parts} parts, body ${loaded.W} x ${loaded.D} x ${loaded.H} mm`);
   const { W, D } = loaded;
   await page.waitForTimeout(3500);               // the stage's own opening flight and re-frame must be over before we take the camera
+  // round 11 likeness (three/Likeness.tsx): when the stage does not mount <BodyLikeness/> yet, add its objects to the
+  // body by hand (three-dev.html exposes the R3F roots), so the comparison shows ribs, plates, end-cap and puck feet
+  console.log('likeness: ' + await page.evaluate(async () => {
+    const roots = window.__r3fRoots; if (!roots || !roots.size) return 'no R3F roots (three-dev.html too old)';
+    const scene = [...roots.values()][0].store.getState().scene;
+    let has = false, host = null;
+    scene.traverse((o) => { if (o.userData && o.userData.likeness) has = true; if (o.userData && o.userData.under !== undefined) host = o.parent; });
+    if (has) return 'mounted by the stage';
+    if (!host) return 'body group not found';
+    const L = await import('/src/three/Likeness.tsx'); const sh = await import('/src/three/shared.ts'); const R = await import('/src/core/resolve.ts');
+    const b = window.__builder.getState().build; const plan = L.likenessPlan(R.resolveBuild(b));
+    const obj = L.likenessGroup(plan, b.chassis); host.add(obj.group);
+    if (obj.led) { sh.leds.add(obj.led); sh.envMats.add(obj.led.mat); }
+    sh.wake(10); window.__stage.invalidate(10);
+    return `added by hand: ${plan.ribs.length} rib panels, ${plan.plates.length} plates, ${plan.brackets.length} brackets, ${plan.pucks.length} pucks, strip ${!!plan.strip}`;
+  }));
 
   /** put the camera somewhere, wait for the picture to settle, shoot, and say where the faceplate's corners landed (px) */
   const shoot = async (cam, file) => {
@@ -151,7 +180,7 @@ function fitCamera(corners, W, D, fov, extra = []) {
   /** compose: real left, ours right, both scaled so `a` (real) and `b` (ours) reference points coincide in size */
   const compose = async (realPath, oursPath, realPts, ourPts, outFile, titleL, titleR) => {
     const f = similarity(ourPts, realPts);       // scale that takes our corners onto the real ones
-    const url = await page.evaluate(async ({ real, ours, s, ma, mb, titleL, titleR }) => {
+    const url = await page.evaluate(async ({ real, ours, s, rot, ma, mb, titleL, titleR }) => {
       const load = async (u) => { const im = new Image(); im.src = u; await im.decode(); return im; };
       const a = await load(real), b = await load(ours);
       const gap = 24, head = 44, cw = a.width, chh = a.height;
@@ -162,12 +191,13 @@ function fitCamera(corners, W, D, fov, extra = []) {
       g.save(); g.beginPath(); g.rect(cw + gap, head, cw, chh); g.clip();
       g.fillStyle = '#ffffff'; g.fillRect(cw + gap, head, cw, chh);
       g.imageSmoothingQuality = 'high';
-      g.drawImage(b, cw + gap + mb[0] - ma[0] * s, head + mb[1] - ma[1] * s, b.width * s, b.height * s);
+      g.translate(cw + gap + mb[0], head + mb[1]); g.rotate(rot || 0); g.scale(s, s);
+      g.drawImage(b, -ma[0], -ma[1]);
       g.restore();
       g.fillStyle = '#111'; g.font = '600 20px -apple-system, "Helvetica Neue", Arial, sans-serif'; g.textBaseline = 'middle';
       g.fillText(titleL, 12, head / 2); g.fillText(titleR, cw + gap + 12, head / 2);
       return cv.toDataURL('image/png');
-    }, { real: dataUrl(realPath), ours: dataUrl(oursPath), s: f.s, ma: f.ma, mb: f.mb, titleL, titleR });
+    }, { real: dataUrl(realPath), ours: dataUrl(oursPath), s: f.s, rot: f.rot, ma: f.ma, mb: f.mb, titleL, titleR });
     fs.writeFileSync(outFile, Buffer.from(url.split(',')[1], 'base64'));
     return f;
   };
@@ -221,7 +251,7 @@ function fitCamera(corners, W, D, fov, extra = []) {
       realPts = pts.map((p) => [cx + (p[0] - m.ma[0]) * (dim[0] * k / span), cy + (p[1] - m.ma[1]) * (dim[0] * k / span)]);
     }
     const fA = await compose(realAngle, angleShot, realPts, pts, path.join(outDir, 'compare-angle.png'), 'Real unit (photo)', 'Ours (3D model, matched camera)');
-    console.log(`compare-angle.png written (ours scaled x${fA.s.toFixed(3)})`);
+    console.log(`compare-angle.png written (ours scaled x${fA.s.toFixed(3)}, turned ${(fA.rot * 180 / Math.PI).toFixed(1)} deg to the photo's roll)`);
   }
   if (errors.length) console.log('page errors: ' + errors.slice(0, 5).join(' | '));
   console.log('pictures in ' + outDir);

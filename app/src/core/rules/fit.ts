@@ -1,6 +1,7 @@
 /** FIT — does everything physically fit on the faceplate, and is the unit a sensible size to carry? */
 import { findFreeSpot, fitChassis } from '../arrange';
-import { SIZE_LIMITS, onTopSurface, rearSupport, surfaceOf, tiltRise, wallSize } from '../defaults';
+import { SIZE_LIMITS, engravingLimits, onTopSurface, rearSupport, surfaceInfo, surfaceOf, tiltRise, wallSize } from '../defaults';
+import { clearSpotOn, engravingBox, engravingCovers } from '../spots';
 import { deriveConnectors, socketsFit } from '../system';
 import type { SocketsFit } from '../system';
 import { primExtent } from '../primitives';
@@ -8,7 +9,7 @@ import { estimateWeightKg } from '../pricing/engine';
 import { rectsOverlap } from '../resolve';
 import type { Build, Issue, Rect, ResolvedBuild, ResolvedModule, Rule, SystemSpec } from '../types';
 import {
-  ALL_BASES, HEAVY_KG, MAX_CHASSIS_SLACK, MAX_DEPTH, MAX_WIDTH, contrast, darkenedLuminance, engravingRect, issue, luminanceOf, rule, withFixes,
+  ALL_BASES, HEAVY_KG, MAX_CHASSIS_SLACK, MAX_DEPTH, MAX_WIDTH, contrast, darkenedLuminance, issue, luminanceOf, rule, withFixes,
 } from './util';
 import type { LabelledFix } from './util';
 import { severityFor } from './policy';
@@ -356,7 +357,7 @@ function freeSpotFor(r: ResolvedBuild, e: Engraving): Partial<Engraving> | undef
   for (const scale of [1, 0.8, 0.65, 0.5, 0.4, 0.3]) {
     const size = scale === 1 ? e.size : round1(e.size * scale);
     if (scale < 1 && size < MIN_ENGRAVING) break;
-    const box = engravingRect({ ...e, size });
+    const box = engravingBox({ ...e, size });
     const w = box.w + ENGRAVING_GAP * 2; const h = box.h + ENGRAVING_GAP * 2;
     if (w > width || h > depth) continue;
     let spot: { x: number; y: number };
@@ -381,7 +382,7 @@ const engravingOffPlate: Rule = rule('fit.engraving-off-plate', ALL_BASES, (r) =
   for (const e of r.build.engravings ?? []) {
     // round 8: text on a wall, a side or a part face is kept on its surface by the store; only the top panel is checked here
     if (!onTopSurface(e)) continue;
-    const box = engravingRect(e);
+    const box = engravingBox(e);
     const centreOff = e.x < -EPS || e.y < -EPS || e.x > width + EPS || e.y > depth + EPS;
     const off = centreOff || box.x < -EPS || box.y < -EPS || box.x + box.w > width + EPS || box.y + box.h > depth + EPS;
     if (!off) continue;
@@ -392,7 +393,7 @@ const engravingOffPlate: Rule = rule('fit.engraving-off-plate', ALL_BASES, (r) =
       const k = Math.min((width - ENGRAVING_GAP * 2) / box.w, (depth - ENGRAVING_GAP * 2) / box.h);
       size = Math.max(1, Math.floor(e.size * k * 10) / 10);
     }
-    const fitted = engravingRect({ ...e, size });
+    const fitted = engravingBox({ ...e, size });
     const moveIn: Partial<Engraving> = {
       x: round1(clampTo(e.x, ENGRAVING_GAP + fitted.w / 2, width - ENGRAVING_GAP - fitted.w / 2)),
       y: round1(clampTo(e.y, ENGRAVING_GAP + fitted.h / 2, depth - ENGRAVING_GAP - fitted.h / 2)),
@@ -413,12 +414,50 @@ const engravingOffPlate: Rule = rule('fit.engraving-off-plate', ALL_BASES, (r) =
   return out;
 });
 
+/**
+ * Round 11: an engraving on a wall, a side or a part face that sits on the sockets, a wall part, a control or a
+ * jog's centre display (user test: "it lets text sit on top of the sockets"). The fix moves it to the nearest clear
+ * spot of the same surface, shrinking it when it has to (core/spots `clearSpotOn`).
+ */
+function hiddenOnSurface(r: ResolvedBuild, e: Engraving): Issue | null {
+  const over = engravingCovers(r.build, e);
+  if (over.length === 0) return null;
+  const surface = surfaceOf(e);
+  const sockets = over.some((o) => o.kind === 'socket');
+  const others = [...new Set(over.filter((o) => o.kind !== 'socket').map((o) => o.label))];
+  const what = [sockets ? 'the sockets' : '', others.length === 1 ? others[0] : others.length > 1 ? `${others.length} controls` : ''].filter(Boolean).join(' and ');
+  const shown = quoted(e);
+  const where = surfaceInfo(r.build, surface)?.label.toLowerCase() ?? 'this surface';
+  let patch: Partial<Engraving> | undefined;
+  const lo = engravingLimits(r.build, surface)[0];
+  for (const scale of [1, 0.8, 0.65, 0.5, 0.4, 0.3]) {
+    const size = scale === 1 ? e.size : round1(e.size * scale);
+    if (scale < 1 && size < lo) break;
+    const box = engravingBox({ ...e, size });
+    const spot = clearSpotOn(r.build, surface, box.w, box.h, { x: e.x, y: e.y }, { except: e.id });
+    if (!spot) continue;
+    patch = { x: spot.x, y: spot.y, ...(scale < 1 ? { size } : {}) };
+    break;
+  }
+  const base = issue('fit.engraving-hidden', {
+    subject: e.id, severity: 'warning', category: 'fit', moduleIds: [...new Set(over.flatMap((o) => (o.moduleId ? [o.moduleId] : [])))],
+    title: `${shown ? `"${shown}"` : e.art ? 'Your picture' : 'An engraving'} sits on ${what}`,
+    detail: sockets
+      ? `The sockets on the ${where} would cut through this engraving. Move it to a clear spot on the ${where} or make it smaller in the Engraving chapter.`
+      : `Part of this engraving sits under ${others.length === 1 ? others[0] : others.slice(0, 3).join(', ')}, so it would be covered. Move it to a clear spot or make it smaller in the Engraving chapter.`,
+  });
+  const fix: LabelledFix | undefined = patch
+    ? { kind: 'updateEngraving', engravingId: e.id, patch, label: patch.size !== undefined ? 'Shrink it and move it to a clear spot' : 'Move it to a clear spot' }
+    : undefined;
+  return { ...withFixes(base, [fix]), engravingId: e.id };
+}
+
 /** An engraving with a control sitting on top of it: it would be drilled through or hidden. */
 const engravingHidden: Rule = rule('fit.engraving-hidden', ALL_BASES, (r) => {
   const out: Issue[] = [];
   for (const e of r.build.engravings ?? []) {
-    if (!onTopSurface(e)) continue;
-    const over = partsOver(r, engravingRect(e));
+    if (!onTopSurface(e)) { const hit = hiddenOnSurface(r, e); if (hit) out.push(hit); continue; }
+    const over = partsOver(r, engravingBox(e));
     if (over.length === 0) continue;
     const names = [...new Set(over.map((m) => m.def.name))];
     const shown = quoted(e);

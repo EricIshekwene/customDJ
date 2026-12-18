@@ -13,6 +13,7 @@ import { engravingRect, setFixVetter, validate } from './rules';
 import { controlsCollide } from './rules/fit';
 import { buildFromTemplate } from './templates';
 import { deckSymmetry, isTidy, paramMakingRoom, scopeOf, withDeckSymmetry } from './room';
+import { clearSpotOn, engravingBox } from './spots';
 import type { RoomResult } from './room';
 import { sectionPreset as presetSections, setSlimness as slimBuild } from './body';
 import type { SectionPreset } from './body';
@@ -1079,7 +1080,9 @@ export function newEngraving(b: Build, partial: Partial<Engraving> = {}): Engrav
       const at = clampToSurface(info, partial.x ?? info.w / 2, partial.y ?? info.h / 2);
       const onBody = info.kind === 'wall' || info.kind === 'side';
       const darkHere = onBody ? luminance(b.chassis.color) < 0.45 : dark;
-      return { ...e, surface, x: at.x, y: at.y, size: clampNum(partial.size ?? Math.min(10, hi), lo, hi), color: partial.color ?? (darkHere ? '#f2f2f5' : '#17171a') };
+      const made: Engraving = { ...e, surface, x: at.x, y: at.y, size: clampNum(partial.size ?? Math.min(10, hi), lo, hi), color: partial.color ?? (darkHere ? '#f2f2f5' : '#17171a') };
+      // round 11: never on the sockets, a wall part or a control: the nearest clear spot to where it was asked for
+      return { ...made, ...clearSpotFor(b, made) };
     }
     delete e.surface; // that surface is not there (a part that is gone or too small): the top panel instead
     if (partial.x !== undefined && partial.y !== undefined) { const { surface: _s, x: _x, y: _y, ...rest } = partial; return newEngraving(b, { ...rest, id: e.id }); }
@@ -1139,7 +1142,28 @@ export function placeOnSurface(b: Build, e: Engraving, surface: EngravingSurface
   }
   const [lo, hi] = engravingLimits(b, target);
   const p = clampToSurface(info, at?.x ?? info.w / 2, at?.y ?? info.h / 2);
-  return { ...bare, surface: target, x: p.x, y: p.y, size: clampNum(e.size, lo, hi) };
+  const placed: Engraving = { ...bare, surface: target, x: p.x, y: p.y, size: clampNum(e.size, lo, hi) };
+  // round 11: never on the sockets, a wall part or a control: the nearest clear spot to where it was asked for
+  return { ...placed, ...clearSpotFor(b, placed) };
+}
+
+/**
+ * Round 11: where an engraving on a wall, a side or a part face lands so it sits on no socket, wall part, control or
+ * centre display, nor on another engraving: the nearest clear spot to where it is (`clearSpotOn`, core/spots), at its
+ * own size or, when nothing is clear, a smaller one down to the surface's smallest text. When nothing is clear at
+ * any size it stays where it is (the build check then says so, with a fix). An empty text keeps room for a name.
+ */
+export function clearSpotFor(b: Build, e: Engraving): Pick<Engraving, 'x' | 'y' | 'size'> {
+  const surface = surfaceOf(e);
+  const lo = engravingLimits(b, surface)[0];
+  for (const scale of [1, 0.8, 0.65, 0.5]) {
+    const size = scale === 1 ? e.size : Math.round(e.size * scale * 10) / 10;
+    if (scale < 1 && size < lo) break;
+    const box = e.art || e.text.trim() ? engravingBox({ ...e, size }) : engravingFootprint({ ...e, size });
+    const spot = clearSpotOn(b, surface, box.w, box.h, { x: e.x, y: e.y }, { except: e.id });
+    if (spot) return { x: spot.x, y: spot.y, size };
+  }
+  return { x: e.x, y: e.y, size: e.size };
 }
 
 /**
@@ -1804,3 +1828,5 @@ export function usePrice(): PriceBreakdown {
 }
 
 export { emptyBuild };
+/** round 11: the nearest clear spot for a text or picture box on any engraving surface (core/spots) */
+export { clearSpotOn, surfaceObstacles } from './spots';

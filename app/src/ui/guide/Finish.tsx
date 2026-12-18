@@ -2,7 +2,7 @@
  * Build step, Finish chapter: everything that is colour, material and light (what the Look step offered, minus the
  * body shape, which is the Body chapter now). The camera drifts slowly round the thing being styled.
  */
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { useBuilder } from '../../core/store';
 import type { Chassis, ChassisFinish, ChassisMaterial, SkinPattern } from '../../core/types';
@@ -12,9 +12,13 @@ import { Slider } from '../controls/Slider';
 import { IconMoon, IconSun } from '../icons';
 import { useUi } from '../uiState';
 import { focusStage, viewStage } from './focus';
-import { Tiles } from '../controls/Tiles';
+import { Segmented, Tiles } from '../controls/Tiles';
 import type { TileOption } from '../controls/Tiles';
 import { deltaText, estimateOf } from '../Toast';
+import { artPlacement, useArtwork } from '../../core/artwork';
+import type { ArtSkin } from '../../core/artwork';
+import { ArtThumb, ArtworkPicker } from '../controls/ArtworkPicker';
+import { artPriceLine } from '../buildCode';
 
 const MATERIALS: Array<{ value: ChassisMaterial; label: string; hint: string }> = [
   { value: 'abs', label: 'ABS', hint: 'Light, tough moulded plastic' },
@@ -54,7 +58,28 @@ const PATTERNS: Array<{ value: SkinPattern; label: string }> = [
   { value: 'none', label: 'None' }, { value: 'two-tone', label: 'Two-tone' }, { value: 'stripe', label: 'Stripe' },
   { value: 'carbon', label: 'Carbon' }, { value: 'camo', label: 'Camo' }, { value: 'gradient', label: 'Gradient' },
   { value: 'speckle', label: 'Speckle' }, { value: 'grid', label: 'Grid' }, { value: 'wood', label: 'Wood' },
+  // round 11 (D9): the person's own picture over the whole top panel
+  { value: 'artwork', label: 'Your own picture' },
 ];
+
+const FITS: Array<{ value: 'cover' | 'contain'; label: string }> = [
+  { value: 'cover', label: 'Fill the panel' },
+  { value: 'contain', label: 'Show it whole' },
+];
+
+/** the "Your own picture" tile: the picture itself once there is one, a picture glyph before */
+function ArtTilePreview({ id }: { id?: string }) {
+  const art = useArtwork(id);
+  return (
+    <span className="skin-preview art-tile-preview" data-pattern="artwork">
+      {art ? <ArtThumb art={art} className="art-tile-thumb" /> : (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="10" r="1.8" /><path d="M4 18l5-5 4 4 3-3 4 4" />
+        </svg>
+      )}
+    </span>
+  );
+}
 
 const CHEEKS: TileOption<Chassis['sideCheeks']>[] = [
   { value: 'none', label: 'None' }, { value: 'wood', label: 'Wood' }, { value: 'aluminum', label: 'Aluminum' }, { value: 'color', label: 'Color' },
@@ -75,9 +100,28 @@ export function FinishChapter() {
     } catch { return ''; }
   }, [build]);
   const skinVars = { '--a': skin.colorA, '--b': skin.colorB } as CSSProperties;
+  // "Your own picture": a tap with no picture yet opens the picker (and its file chooser) before the skin changes
+  const [wantArt, setWantArt] = useState(false);
+  const artOn = skin.pattern === 'artwork' || wantArt;
   const patternTiles: TileOption<SkinPattern>[] = PATTERNS.map((p) => ({
-    ...p, preview: <span className="skin-preview" data-pattern={p.value} style={skinVars} />,
+    ...p, preview: p.value === 'artwork' ? <ArtTilePreview id={skin.art} /> : <span className="skin-preview" data-pattern={p.value} style={skinVars} />,
   }));
+  const pickPattern = (v: SkinPattern): void => {
+    if (v !== 'artwork') { setWantArt(false); a.setSkin({ pattern: v }); return; }
+    if (skin.art) { setWantArt(false); a.setSkin({ pattern: 'artwork' }); return; }
+    setWantArt(true);
+  };
+  const place = artPlacement(skin as ArtSkin);
+  // placement fields ride on the skin beside `art` (core/artwork ArtSkin); the store merges them like any skin field
+  const setPlace = (patch: Partial<ArtSkin>, transient?: boolean): void => a.setSkin(patch as Partial<Chassis['skin']>, transient);
+  // what the picture skin adds, and the name of its line on the price sheet (CORE11's cost line, read defensively)
+  const artPrice = useMemo(() => {
+    try {
+      const withArt = { ...build, chassis: { ...build.chassis, skin: { ...build.chassis.skin, pattern: 'artwork' as SkinPattern, art: build.chassis.skin.art ?? 'art-probe00' } } };
+      const none = { ...build, chassis: { ...build.chassis, skin: { ...build.chassis.skin, pattern: 'none' as SkinPattern } } };
+      return { delta: deltaText(estimateOf(withArt) - estimateOf(none)), line: artPriceLine(withArt, 'skin') };
+    } catch { return { delta: '', line: '' }; }
+  }, [build]);
 
   const bodyMaterials = materialCards(chassis.color);
   const bodyFinishes = finishCards(chassis.color);
@@ -134,11 +178,37 @@ export function FinishChapter() {
         </Field>
       </Section>
 
-      <Section title="Skin" hint="A printed pattern over the faceplate.">
+      <Section title="Skin" hint="A printed pattern, or your own picture, over the faceplate.">
         <span className="param-anchor" data-param="pattern" />
-        <div className="finish-cards skin-cards"><Tiles label="Skin pattern" options={patternTiles} value={skin.pattern} onChange={(v) => a.setSkin({ pattern: v })} columns={3} /></div>
-        {skinPrice && <p className="option-price num">Any pattern adds about {skinPrice} to the estimate. “None” adds nothing.</p>}
-        {skin.pattern !== 'none' && (
+        <div className="finish-cards skin-cards"><Tiles label="Skin pattern" options={patternTiles} value={wantArt ? 'artwork' : skin.pattern} onChange={pickPattern} columns={3} /></div>
+        {skinPrice && !artOn && <p className="option-price num">Any pattern adds about {skinPrice} to the estimate. “None” adds nothing.</p>}
+        {artOn && (
+          <div className="art-skin" data-param="art">
+            <ArtworkPicker
+              value={skin.pattern === 'artwork' ? skin.art : undefined}
+              label="top panel"
+              autoOpen={wantArt}
+              onPick={(art) => { setWantArt(false); a.setSkin({ pattern: 'artwork', art: art.id }); }}
+              onRemove={() => { setWantArt(false); a.setSkin({ pattern: 'none' }); }}
+              note="Printed in full colour over the whole top panel. Your picture stays on this device: a build code does not carry it."
+            />
+            {skin.pattern === 'artwork' && (
+              <>
+                <Field label="Fit">
+                  <Segmented id="art-fit" label="How the picture fits" options={FITS} value={place.fit} onChange={(v) => setPlace({ fit: v })} />
+                </Field>
+                <Slider label="Size" value={Math.round(place.scale * 100)} min={25} max={400} step={5} unit="%" onChange={(v, t) => setPlace({ scale: v / 100 }, t)} />
+                <Slider label="Left to right" value={Math.round(place.posX * 100)} min={0} max={100} step={1} unit="%" onChange={(v, t) => setPlace({ posX: v / 100 }, t)} />
+                <Slider label="Back to front" value={Math.round(place.posY * 100)} min={0} max={100} step={1} unit="%" onChange={(v, t) => setPlace({ posY: v / 100 }, t)} />
+                <Field label="Behind the picture" help="Fills the panel round the picture and shows through its see-through parts.">
+                  <Swatches label="Colour behind the picture" value={skin.colorA} onChange={(v, t) => a.setSkin({ colorA: v }, t)} />
+                </Field>
+              </>
+            )}
+            {artPrice.delta && <p className="option-price num">Your own picture adds about {artPrice.delta} to the estimate{artPrice.line ? `, as “${artPrice.line}” on the price sheet` : ''}.</p>}
+          </div>
+        )}
+        {skin.pattern !== 'none' && !artOn && (
           <>
             <span className="param-anchor" data-param="colorA" />
         <Field label="Colour A"><Swatches label="Skin colour A" value={skin.colorA} onChange={(v, t) => a.setSkin({ colorA: v }, t)} /></Field>

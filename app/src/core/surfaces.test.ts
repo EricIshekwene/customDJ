@@ -9,7 +9,8 @@ import {
 } from './defaults';
 import { registerModules } from './registry';
 import { resolveBuild } from './resolve';
-import { validate } from './rules';
+import { engravingRect, validate } from './rules';
+import { engravingCovers } from './spots';
 import { sanitizeBuildReport } from './sanitize';
 import { engravingFootprint, engravingsToTop, newEngraving, placeOnSurface, useBuilder } from './store';
 import { buildFromTemplate } from './templates';
@@ -125,7 +126,11 @@ describe('round trip for every surface', () => {
     for (const [i, s] of all.entries()) {
       const e = b.engravings[i];
       expect(surfaceId(surfaceOf(e))).toBe(s.id);
-      if (s.id !== 'top') { expect(e.x).toBe(s.w / 2); expect(e.y).toBe(s.h / 2); }
+      // round 11: centred, unless the sockets, a wall part or a control are there: then the nearest clear spot
+      if (s.id !== 'top') {
+        const centred = { ...e, x: s.w / 2, y: s.h / 2 };
+        if (engravingCovers(b, centred).length === 0) { expect(e.x).toBe(s.w / 2); expect(e.y).toBe(s.h / 2); } else expect(engravingCovers(b, e)).toEqual([]);
+      }
       const [lo, hi] = engravingLimits(b, s.surface);
       expect(e.size).toBeGreaterThanOrEqual(lo); expect(e.size).toBeLessThanOrEqual(hi);
     }
@@ -186,7 +191,13 @@ describe('store actions', () => {
     const b = st().build;
     const id = st().addEngraving({ surface: 'rear', x: 40, y: 9999, text: 'BACK' });
     const e = st().build.engravings.find((x) => x.id === id)!;
-    expect(e.surface).toBe('rear'); expect(e.x).toBe(40); expect(e.y).toBe(surfaceSize(b, 'rear')!.h);
+    // round 11: clamped onto the wall, then the nearest clear spot: the whole text on the wall, off the sockets
+    const box = engravingRect(e); const wall = surfaceSize(b, 'rear')!;
+    expect(e.surface).toBe('rear'); expect(Math.abs(e.x - 40)).toBeLessThan(30);
+    expect(box.x).toBeGreaterThanOrEqual(0); expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.w).toBeLessThanOrEqual(wall.w); expect(box.y + box.h).toBeLessThanOrEqual(wall.h);
+    expect(e.y).toBeGreaterThan(wall.h / 2);
+    expect(engravingCovers(st().build, e)).toEqual([]);
     expect(st().selectedEngravingId).toBe(id);
     st().undo();
     expect(st().build.engravings).toHaveLength(0);

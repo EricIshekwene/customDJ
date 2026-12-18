@@ -200,14 +200,19 @@ which the panel prices do not support.
 
 | Key | Value | Basis | Label |
 |---|---|---|---|
-| `jog.assembly` ≤110 / 135 / 160 / 185 / 215 / 400 mm | 14 / 20 / 38 / 62 / 95 / 165 | Bottom-up: platter, bearing and shaft, rotation sensor, touch electrode, sub-PCB, hardware. Bounded above by spare retail: $207.70 (≈130 mm class) and $534.60 (≈150 mm class with display) ÷ 3–6 = $35–69 and $89–178 | E |
-| `jog.top.*` | 5 / 10 / 0 / 5 | Metal touch plate, vinyl + slip sheet, moulded texture (included), acrylic disc | E |
-| `jog.side.*` | 0 – 4 | Pattern machining/moulding premium | E |
-| `jog.ring.*` | 0 / 6 / 9 | LED ring PCB + diffuser | E |
-| `jog.center.lcd` | 16 | Small round/square IPS + lens + driver share (no 2" price read) | E |
-| `jog.center.led-marker` / `logo` | 2 / 1 | | E |
-| `jog.motorized` | 150 | See below | D/E |
+| `jog.assembly` at 30 / 60 / 100 / 127 / 152 / 178 / 206 / 216 / 254 / 305 mm | 6 / 9 / 14 / 20 / 38 / 62 / 95 / 150 / 158 / 165 | Straight lines between these points (round 10, `jogAssemblyCost`), flat past the ends, so a bigger wheel always costs more; the named sizes 100 to 206 mm keep the old step prices. Bottom-up: platter, bearing and shaft, rotation sensor, touch electrode, sub-PCB, hardware. Bounded above by spare retail: $207.70 (≈130 mm class) and $534.60 (≈150 mm class with display) ÷ 3–6 = $35–69 and $89–178 | E |
+| `jog.top.*` touch-metal / vinyl / textured / acrylic / brushed / glass | 5 / 10 / 0 / 5 / 6 / 9 | Metal touch plate, vinyl + slip sheet, moulded texture (included), acrylic disc, brushed and anodised plate, printed tempered cover glass | E |
+| `jog.side.*` dimpled / ribbed / smooth / knurled / finger-grooves | 1.5 / 1 / 0 / 4 / 2 | Pattern machining/moulding premium | E |
+| `jog.ring.*` none / led-ring / halo | 0 / 6 / 9 | LED ring PCB + diffuser | E |
+| `jog.center.*` none / lcd / led-marker / logo / screen-round | 0 / 16 / 2 / 1 / 27 | lcd: small round/square IPS + lens + driver share; screen-round: 2.1" round IPS module (retail $18–25 single, est. $13 at 100) + bridge, slip ring and lens | E |
+| `jog.display.*` screen-square / split (adders on the centre price) | 3 / −13 | Square glass in a round surround; "ring and number" is a segment display, far cheaper than the round screen it is counted as. Plus `displayPerPoint` 0.3 per point of diameter above 40 %, `displayRgb` 1.2 | E |
+| `jog.rim.*` plain / dimpled / ribbed / strobe / knurled / finger-grooves | 0.5 / 1.5 / 2.5 / 3.5 / 4 / 2 | Turned, machined or cast band round the top edge | E |
+| `jog.slipmat` / `sink` / `labelDisc` / `marker` | 2 / 3 / 0.4–0.8 / 0.1–0.3 | Felt ring, panel well, printed label disc, printed stripe or dot | E |
+| `jog.motorized` / `torqueLow` | 150 / −35 | See below; a low-torque motor saves about a quarter | D/E |
 | `jog.tensionAdjust` | 8 | Mechanical brake + knob | E |
+| Other round 8 options | `rimColor` 1.5, `rimFinish` 0.5–4, `sideDots` 3.5 + 0.02/mm per row, `sideHeight` 1.5, `ringMode` 1.5–3, `underglow` 4, `playhead` 1.2, `touchOn` 4 / `touchOff` −3, `weight` −2 / 6 | Small mechanical and lighting options on top of the assembly; 0 for a jog that sets none of them | E |
+
+The table above is `COST.jog` in `app/src/core/pricing/costTable.ts` (round 11: checked line by line against it).
 
 Motorized adder: a single motorized 12" platter controller retails $798.40 (V). At a mass-market retail multiple
 of about 3× that is roughly $265 of factory cost. Taking away about $100–120 for its chassis, electronics and
@@ -245,8 +250,10 @@ few dollars for the many control cut-outs.
 | `finish.brushed` | 8 | Linear graining | E |
 | `finish.anodized` | 18 | Flat adder; SendCutSend anodized examples (§2.5). Under-counts very large plates | D/E |
 | `cheeks.wood` / `aluminum` / `color` | 28 / 36 / 9 | Per pair (the engine shows quantity 2 but charges this once) | E |
-| `skin` | 16 | Full-colour UV print on the faceplate | E |
-| `engraving.setup` / `perChar` | 6 / 0.35 | Laser engraving | E |
+| `skin` | 16 | Full-colour UV print of a stock pattern on the faceplate | E |
+| `artworkSkin` setup / perCm2 | 7 / 0.006 | Round 11: the person's own picture as a full-colour UV print (white underbase + CMYK) over the whole top panel: colour-managed file set-up and proof, then ink and flatbed time by area (a 592 × 396 mm top: 7 + 0.006 × 2,344 = $21.06). Short-run UV flatbed printing retails about $10–15 per sq ft ($0.011–0.016 per cm²); cost taken at a third to half of that. Price line "Your picture, UV printed on the top panel" (`finish:artwork-skin`); no picture, no line | E |
+| `engraving.setup` / `perChar` / `extraSurface` | 6 / 0.35 / 4 | Laser engraving; every surface after the first is another set-up | E |
+| `engraving.picture` engraved / inlay / printed | 4 / 5.5 / 6 per picture | Round 11: a picture engraving (the person's logo). Engraved = one laser raster pass, about 3–5 min of laser time at about $1/min; inlay = the same cut, paint-filled and wiped; printed = a full-colour UV print of the picture on that surface. Plus the engraver set-up once (when there is no text) and `extraSurface` for each surface the text does not already use. Price line "Your picture, laser-cut" / "Your picture, UV printed" (`finish:engraving-art`); the picture's name is never charged by its letters | E |
 | `feetAndHardware` | 4 | Feet, screws, standoffs | E |
 
 No quote was obtained from Protolabs, Xometry, Front Panel Express, JLCPCB CNC or PCBWay; those sites quote

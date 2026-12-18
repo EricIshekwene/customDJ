@@ -91,9 +91,14 @@ const body = {
   faceMaterial: metal ? 'aluminum' : 'abs', faceFinish: 'matte', sideCheeks: 'none', tilt: 0,
   endCaps: B.end_caps && numOf(B.end_caps.count) >= 2 ? 'rails' : 'none',
   feet: 'round', feetHeight: clamp(Math.round(FEET_REAL), 0, 30),
+  // round 11 likeness (core/BODY.md section 18): big round puck feet at their measured diameter, framed plates behind
+  // the front controls (the printed MIC and HEADPHONES frames), the lit strip along the front edge of the top
+  ...(B.feet && numOf(B.feet.diameter_mm) >= 30 ? { puckFeet: clamp(numOf(B.feet.diameter_mm), 30, 100) } : {}),
+  ...(((D.front_panel && D.front_panel.prints) || []).some((p) => p.kind === 'printed_frame') ? { frontPlates: true } : {}),
+  ...(ID === 'rane-four' ? { ledStrip: '#2f7bff' } : {}),
 };
 if (FEET_REAL > 30) report.approx.push(`feet ${FEET_REAL} mm tall: the engine stops at 30 mm`);
-if (B.feet && numOf(B.feet.diameter_mm) > 30) report.todo.push(`feet ${numOf(B.feet.diameter_mm)} mm wide at ${JSON.stringify(B.feet.centres_mm || [])}: the engine has no foot diameter or position`);
+if (B.feet && numOf(B.feet.diameter_mm) > 30) report.approx.push(`feet ${numOf(B.feet.diameter_mm)} mm wide at ${JSON.stringify(B.feet.centres_mm || [])}: drawn as puckFeet (round 11), centred ${numOf(B.feet.diameter_mm) / 2 + 17} mm in from the ends`);
 if (B.end_caps) report.todo.push(`end caps: ${numOf(B.end_caps.width_mm)} mm wide, ribbed, with front bumpers ${numOf(B.end_caps.front_projection_mm)} mm proud: drawn as plain rails`);
 
 /* ------------------------------------------------------------------ 2. sections */
@@ -189,7 +194,7 @@ for (const c of free('jog_wheel')) {
     params: {
       size: 'custom', diameter: clamp(Math.round(dia), 30, 340), height: clamp(r1(numOf(c.h, 18)), 2, 32), top: 'vinyl', motorized: motor,
       rim: 'plain', side: /dot|dimple|stud/i.test(String(c.profile)) ? 'dimpled' : 'smooth', ring: 'none',
-      ...(disp > 0 ? { center: numOf(c.display_dia) > 0 ? 'lcd' : 'logo', display: numOf(c.display_dia) > 0 ? 'screen-small' : 'logo', displaySize: clamp(Math.round((disp / dia) * 100), 20, 70), displayContent: 'waveform' } : { center: 'none' }),
+      ...(disp > 0 ? { center: numOf(c.display_dia) > 0 ? 'lcd' : 'logo', display: numOf(c.display_dia) > 0 ? 'screen-small' : 'logo', displaySize: clamp(Math.round((disp / dia) * 100), 20, 70), displayContent: 'bpm', displayColor: 'blue' } : { center: 'none' }),
       ...(top < dia - 6 ? { sideHeight: 2, sideDots: 'none' } : {}),
       color: hexOf(material(/jog side/i), '#2a2b2e'), platterColor: hexOf(material(/jog top/i), '#1a1b1d'), rimColor: hexOf(material(/jog side/i), '#2a2b2e'), rimFinish: 'matte', spacing: 'tight',
     },
