@@ -10,6 +10,10 @@
  * prefers reduced motion), keeps the unit upright, and when `orbit` is true drifts slowly around the target until
  * the person touches the model. Any manual camera move stops the drift and sets `userMoved`.
  * Every setTarget call re-frames, also with an equal target (pass a fresh object to re-fly after the person moved).
+ *
+ * Round 13: a body resize keeps the guided target. The stage flies on to the same parts (or the same whole face, see
+ * `whole`) at the new size instead of re-framing the whole unit; with no target (or after the person moved the
+ * camera) it re-frames the whole unit from the camera's current angle. Callers need no re-focus after a resize.
  */
 import { create } from 'zustand';
 
@@ -24,6 +28,9 @@ export interface FocusTarget {
   orbit?: boolean;
   /** margin around the target in mm (default 45) */
   pad?: number;
+  /** round 13: frame the whole face (`face`, default top), whatever size the body has now or later. A `rect` that
+   *  covers the whole face is read the same way, so a body resize keeps framing the whole face */
+  whole?: boolean;
 }
 
 export interface StageFocusState {
@@ -44,6 +51,39 @@ export const useStageFocus = create<StageFocusState>((set, get) => ({
   setTarget: (t) => set({ target: t ? { ...t } : null, userMoved: false, nonce: get().nonce + 1 }),
   markUserMoved: () => { if (!get().userMoved) set({ userMoved: true }); },
 }));
+
+/** the body sizes a focus target is measured against (mm) */
+export interface FocusBody { width: number; depth: number; height: number }
+
+/** the size of a face of the body in its own mm (top: width x depth; front and rear walls: width x height) */
+export function faceSize(body: FocusBody, face: FocusTarget['face'] = 'top'): { w: number; h: number } {
+  return { w: body.width, h: face === 'front' || face === 'rear' ? body.height : body.depth };
+}
+
+/**
+ * Round 13: the target to keep framing after the body changed size from `before` to `after`. Part ids follow their
+ * parts by themselves; a whole-face target (`whole`, or a `rect` that covered the whole face of the old body, as the
+ * guide's "top" and "front" views send) grows or shrinks with the body; any other rect stays where it is.
+ * Returns the same object when nothing changes.
+ */
+export function refitTarget(t: FocusTarget, before: FocusBody, after: FocusBody): FocusTarget {
+  if (!t.rect && !t.whole) return t;
+  const was = faceSize(before, t.face), now = faceSize(after, t.face);
+  const r = t.rect;
+  const coversOld = !!r && Math.abs(r.x) < 0.5 && Math.abs(r.y) < 0.5 && Math.abs(r.w - was.w) < 0.5 && Math.abs(r.h - was.h) < 0.5;
+  if (!t.whole && !coversOld) return t;
+  if (r && r.x === 0 && r.y === 0 && r.w === now.w && r.h === now.h) return t;
+  return { ...t, rect: { x: 0, y: 0, w: now.w, h: now.h } };
+}
+
+/**
+ * Round 13: what the stage does when the body changes size. 'focus' = fly on to the guided target (refitted), so a
+ * Body or part choice that resizes the unit keeps the camera on what is being edited; 'whole' = re-frame the whole
+ * unit from the angle the camera has now (a side or top view stays a side or top view).
+ */
+export function resizeFraming(s: Pick<StageFocusState, 'target' | 'userMoved'>): 'focus' | 'whole' {
+  return s.target && !s.userMoved ? 'focus' : 'whole';
+}
 
 /** true when the person asked the system for less motion */
 export function reducedMotion(): boolean {

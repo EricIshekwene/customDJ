@@ -51,7 +51,7 @@ const TRIGGER: Capability[] = ['deck.pads', 'deck.hotcues', 'deck.loop', 'deck.s
 export interface DeckDuties {
   /** decks that must have a play control: missing it is an error */
   start: number[];
-  /** decks with only pads, loop or hot cue controls on a turntable or add-on: they need a play control to be a deck (a warning, a suggestion on a real unit) */
+  /** decks with only pads, loop or hot cue controls on a turntable: they need a play control to be a deck (a warning, a suggestion on a real unit). Never on an add-on (round 13) */
   soft: number[];
   /** decks that are checked for a tempo control and a jog */
   steer: number[];
@@ -64,7 +64,9 @@ export interface DeckDuties {
  *                       alone steer decks that live in other gear (a battle mixer), so nothing is asked of them.
  *   turntable, add-on   none until deck parts are added. A deck with a record platter or a tonearm is a record deck and
  *                       belongs to the tt.* rules. Any other deck with a jog, a cue or a play button is a real deck
- *                       (start). A deck with only pads, loop or hot cues is `soft`. A tempo fader alone asks for nothing.
+ *                       (start). A tempo fader alone asks for nothing. A deck with only pads, loop or hot cues is `soft`
+ *                       on a turntable; on an add-on it asks for nothing (round 13): an add-on's pads steer decks that
+ *                       live in software or in other gear, which start them (a pad add-on of the DDJ-XP2 kind).
  */
 export function deckDuties(r: ResolvedBuild): DeckDuties {
   const base = r.build.base;
@@ -78,7 +80,8 @@ export function deckDuties(r: ResolvedBuild): DeckDuties {
   const plain = all.filter((d) => !has(r, d, 'tt.platter') && !has(r, d, 'tt.tonearm'));
   return {
     start: plain.filter(own),
-    soft: plain.filter((d) => !own(d) && TRIGGER.some((c) => has(r, d, c))),
+    // an add-on's trigger-only decks are played from elsewhere: nothing to start them is asked of the add-on itself
+    soft: base === 'addon' ? [] : plain.filter((d) => !own(d) && TRIGGER.some((c) => has(r, d, c))),
     steer: plain.filter((d) => has(r, d, 'deck.play')),
   };
 }

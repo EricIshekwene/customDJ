@@ -1,4 +1,5 @@
 import { faceOf, sectionAt, DROP_LIMITS } from './defaults';
+import { bandEdge, bandLiftAt, panelUnderBand, wholeOnBand } from './links/edge';
 import { getModuleDef } from './registry';
 import type {
   Build, Capability, ModuleDef, Params, PlacedModule, Rect, ResolvedBuild, ResolvedModule, ResolvedPrimitive,
@@ -47,6 +48,14 @@ export function resolveModule(placed: PlacedModule, def: ModuleDef, build: Build
   const drop = typeof d === 'number' && Number.isFinite(d) ? Math.min(Math.max(d, DROP_LIMITS[0]), DROP_LIMITS[1]) : 0;
   const rm: ResolvedModule = { placed, def, params, layout, bounds, primitives, face, drop };
   if (section) rm.sectionId = section.id;
+  // LINK13: the raised band carries whole parts only (no centre test); a part in front of it keeps its panel's recess
+  const edge = bandEdge(build.chassis);
+  if (face === 'top') {
+    rm.onBand = edge !== null && wholeOnBand(edge, bounds.y, bounds.h);
+    rm.lift = rm.onBand ? bandLiftAt(build.chassis, bounds.y) : section && panelUnderBand(build.chassis, section) ? 0 : -drop;
+  } else {
+    rm.lift = face === 'rear' && edge !== null ? Math.min(Math.max(Number(build.chassis.rearRise) || 0, 0), 80) : 0;
+  }
   return rm;
 }
 

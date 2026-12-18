@@ -9,7 +9,7 @@ import { Section, StepTitle } from '../controls/Section';
 import { IconCheck, IconChevronDown, IconChevronRight, IconDuplicate, IconFit, IconPlus, IconSparkle, IconTarget, IconTrash, PartGlyph } from '../icons';
 import Inspector from '../Inspector';
 import { beginPartDrag } from '../dragPart';
-import { applyFixWithToast, autoArrangeWithToast, estimateMove, fitBodyWithToast, plainName, removeWithToast, showUndoToast } from '../Toast';
+import { applyFixWithToast, autoArrangeWithToast, duplicateWithToast, fitBodyWithToast, removeWithToast } from '../Toast';
 import { PHONE_QUERY, useUi } from '../uiState';
 import { PlayLock } from '../PlayLock';
 import { useTapWord } from '../pointerWords';
@@ -113,15 +113,10 @@ function PartIcon({ type, category }: { type: string; category: string }) {
 
 /** Copies a part and says which deck or channel the copy joined. The copy opens, with its deck picker at the top. */
 function duplicatePart(m: ResolvedModule): void {
-  const s = useBuilder.getState();
-  const before = s.build;
-  const id = s.duplicateModule(m.placed.id);
-  if (!id) return;
-  const copy = useBuilder.getState().build.modules.find((x) => x.id === id);
-  const where = m.def.scope === 'deck' ? ` on deck ${copy?.deck ?? 1}` : m.def.scope === 'channel' ? ` on channel ${copy?.channel ?? 1}` : '';
-  const hint = m.def.scope === 'deck' ? '. Pick another deck in its options' : m.def.scope === 'channel' ? '. Pick another channel in its options' : '';
-  s.focusModule(id);
-  showUndoToast(`Copied ${plainName(m.def.name)}${where}${hint}${estimateMove(before)}`);
+  // round 13: the store says when the copy joined another deck or channel ("Copied to deck 3, a new deck")
+  const hint = m.def.scope === 'deck' ? 'Pick another deck in its options' : m.def.scope === 'channel' ? 'Pick another channel in its options' : '';
+  const id = duplicateWithToast(m.placed.id, hint);
+  if (id) useBuilder.getState().focusModule(id);
 }
 
 interface Group { key: string; label: string; modules: ResolvedModule[] }

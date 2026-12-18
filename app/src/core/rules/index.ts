@@ -16,6 +16,8 @@
  *
  * For the UI there are only two words: errors and warnings are ISSUES, info is a SUGGESTION (`issue.level`).
  * A build whose only items are info has zero issues. Use `verdict.issueCount`, `verdict.suggestions` and `verdict.status`.
+ * Round 13: an info item that is one of the build's limits (`issue.limit`) is counted as a LIMIT, never as a
+ * suggestion: `verdict.limitCount` + `verdict.suggestions` = the info items, and the counts read "2 limits · 1 suggestion".
  *
  * Every rule is a small pure function with a stable id. Issue ids are `ruleId` or `ruleId:subject`.
  * The rulebook in knowledge/05-validity-rules.md documents each one — keep the two in step.
@@ -149,6 +151,11 @@ export type { VerdictTone } from '../types';
 export interface RichVerdict extends Verdict {
   /** the standard the build was held to (policy.ts). Everything else (tone, headline, summary, limits, optional, row states) is on Verdict in core/types since round 8. */
   strictness: Strictness;
+  /**
+   * round 13: info items that are limits (`issue.limit` set). They are listed under "Limits" and counted here, not in
+   * `suggestions`, so the headline, the counts and the list agree: errors + warnings + limitCount + suggestions = issues.
+   */
+  limitCount: number;
 }
 
 /** Every headline the UI can see. */
@@ -212,6 +219,9 @@ function markLimits<T extends Issue>(issues: T[], checklist: ChecklistItem[], li
   return { issues: out, limits: all };
 }
 
+/** "2 limits" / "1 limit" ('' for none): the count of info items that are limits (round 13) */
+const limitWords = (n: number | undefined): string => ((n ?? 0) > 0 ? plural(n ?? 0, 'limit') : '');
+
 /** The pill's words, split: `main` is set as the status, `extra` quieter beside it. `text` = `status` of the verdict. */
 export interface StatusLine { text: string; main: string; extra: string }
 
@@ -222,7 +232,8 @@ export interface StatusLine { text: string; main: string; extra: string }
  *  - warnings only: "N worth a look"
  *  - nothing loud but a required row missing (cannot happen, see the property test): "N essentials to add"
  *  - tone 'limits' (no errors or warnings, but the build cannot do something, or an optional row is not fitted):
- *    "With limits" (+ ", N suggestions"); the headline then says "Playable, with limits"
+ *    "With limits" (+ ", N suggestions"); the headline then says "Playable, with limits". Round 13: items that are
+ *    limits are not suggestions, so "With limits" over three limits and no other info item has no count after it
  *  - tone 'ok': "Complete" (+ ", N suggestions"); the headline says "Playable as is"
  * Never the word "issue": an error is "to fix", a warning "worth a look", an info item a "suggestion", the same words
  * as `summary` and the sheet's three groups.
@@ -242,7 +253,7 @@ export function statusLine(v: Pick<Verdict, 'errors' | 'warnings' | 'suggestions
 export interface CheckWords {
   /** "Playable, with limits" (the verdict's headline) */
   headline: string;
-  /** "1 worth a look · 4 suggestions" (what the line says after the headline; '' when nothing) */
+  /** "1 worth a look · 2 limits · 1 suggestion" (what the line says after the headline; '' when nothing) */
   counts: string;
   /** headline and counts in one line: "Playable, with limits · 1 worth a look · 4 suggestions" (the verdict's summary) */
   line: string;
@@ -254,10 +265,11 @@ export interface CheckWords {
  * R5 round 9: ONE source of the build-check words for the pill, the sheet and Review, read from the verdict so they can
  * never disagree. Never the word "issue": errors are "to fix", warnings "worth a look", info items "suggestions".
  */
-export function checkWords(v: Pick<Verdict, 'errors' | 'warnings' | 'suggestions' | 'tone'> & Partial<Pick<Verdict, 'headline' | 'summary' | 'status'>> & { buildable?: boolean; issueCount?: number }): CheckWords {
+export function checkWords(v: Pick<Verdict, 'errors' | 'warnings' | 'suggestions' | 'tone'> & Partial<Pick<Verdict, 'headline' | 'summary' | 'status'>> & { buildable?: boolean; issueCount?: number; limitCount?: number }): CheckWords {
   const counts = [
     v.errors > 0 ? `${v.errors} to fix` : '',
     v.warnings > 0 ? `${v.warnings} worth a look` : '',
+    limitWords(v.limitCount),
     v.suggestions > 0 ? plural(v.suggestions, 'suggestion') : '',
   ].filter(Boolean);
   const fallback = v.errors > 0 ? HEADLINES.blocked : v.errors + v.warnings > 0 ? HEADLINES.check : v.tone === 'limits' ? HEADLINES.limits : HEADLINES.ok;
@@ -293,7 +305,6 @@ export function validate(r: ResolvedBuild, opts: { vet?: boolean } = {}): RichVe
   // ONE source of truth for the counts: the severities of the listed items (finding B10)
   const errors = issues.filter((i) => i.severity === 'error').length;
   const warnings = issues.filter((i) => i.severity === 'warning').length;
-  const suggestions = issues.length - errors - warnings;
   const issueCount = errors + warnings;
   const checklist = buildChecklist(r, issues);
   if (opts.vet !== false) vetFixes(r.build, [], checklist, vetted);
@@ -304,6 +315,9 @@ export function validate(r: ResolvedBuild, opts: { vet?: boolean } = {}): RichVe
   const marked = empty ? { issues, limits: [] } : markLimits(issues, checklist, limitsOf(issues));
   issues = marked.issues;
   const limits = marked.limits;
+  // round 13: an info item behind a limit is counted as a limit, the rest of the info items as suggestions
+  const limitCount = issues.filter((i) => i.severity === 'info' && i.limit).length;
+  const suggestions = issues.length - errors - warnings - limitCount;
   const tone: VerdictTone = empty || errors > 0 || (issueCount === 0 && missing > 0) ? 'bad' : warnings > 0 ? 'warn' : limits.length > 0 || optional > 0 ? 'limits' : 'ok';
   const status = statusLine({ errors, warnings, suggestions, tone, empty, missing }).text;
   // "not ready to mix" is only said of gear that mixes: a controller or a mixer
@@ -316,11 +330,12 @@ export function validate(r: ResolvedBuild, opts: { vet?: boolean } = {}): RichVe
     headline,
     errors > 0 ? `${errors} to fix` : '',
     warnings > 0 ? `${warnings} worth a look` : '',
+    limitWords(limitCount),
     suggestions > 0 ? plural(suggestions, 'suggestion') : '',
   ].filter(Boolean).join(' · ');
   return {
     issues, errors, warnings, buildable: errors === 0, score: checklistScore(checklist), checklist, issueCount, suggestions, done, total, status,
-    tone, headline, summary, limits, optional, strictness: strictness(r.build),
+    tone, headline, summary, limits, optional, strictness: strictness(r.build), limitCount,
   };
 }
 

@@ -68,7 +68,10 @@ function broken(b: Build): string[] {
   // counts come from the rules' own severities: nothing is promoted or demoted on the way to the verdict
   if (v.errors !== raw.filter((i) => i.severity === 'error').length) out.push(`errors ${v.errors}`);
   if (v.warnings !== raw.filter((i) => i.severity === 'warning').length) out.push(`warnings ${v.warnings}`);
-  if (v.issueCount !== loud.length || v.suggestions !== raw.length - loud.length) out.push('counts');
+  if (v.issueCount !== loud.length || v.suggestions + v.limitCount !== raw.length - loud.length) out.push('counts');
+  // round 13: the items behind the limits are counted as limits, never as suggestions
+  if (v.limitCount !== v.issues.filter((i) => i.severity === 'info' && i.limit).length) out.push(`limit count ${v.limitCount}`);
+  if (v.limitCount > 0 && !v.summary.includes(`${v.limitCount} limit`)) out.push(`summary without its limits: ${v.summary}`);
   // round 8 (B10, R7-5): never "issue"; "to fix" exactly with errors, "worth a look" exactly with warnings; "Complete" only
   // with tone ok and "With limits" only with tone limits, so the pill can never contradict the headline
   if (/issue/i.test(v.status)) out.push(`status "${v.status}" says issue`);
@@ -143,7 +146,9 @@ describe('N19: a row is ticked only when it is true', () => {
 
   it('the same build started from a real button-only unit: optional rows in grey, 7 of 9, no praise', () => {
     const v = check({ ...without(essentials(), 'jog', 'tempo'), inspiredBy: REAL });
-    expect(v.status).toMatch(/^With limits, \d suggestions?$/);
+    // round 13: the jog and tempo items are limits, so they are not counted as suggestions
+    expect(v.status).toMatch(/^With limits(, \d suggestions?)?$/);
+    expect(v.summary).toMatch(/^Playable, with limits · \d limits?( · \d suggestions?)?$/);
     expect(v.issueCount).toBe(0);
     expect([v.done, v.total]).toEqual([7, 9]);
     expect(row(v, 'jog')).toMatchObject({ done: false, state: 'optional', note: 'Optional, not fitted', level: 'recommended' });
@@ -302,8 +307,14 @@ describe('R4-5: deck rules follow the parts on every base', () => {
     }
   });
 
-  it('pads alone on an add-on or a turntable: worth a look with a fix, a suggestion on a real pad unit, nothing on a battle mixer', () => {
-    for (const b of [turntable(), addon()]) {
+  it('pads alone on a turntable: worth a look with a fix, a suggestion on a real unit; nothing on an add-on or a battle mixer', () => {
+    // round 13 (DDJ-XP2 style): an add-on's pads steer decks that software starts, so nothing asks the add-on for play
+    for (const b of [addon(), { ...addon(), inspiredBy: REAL }]) {
+      const v = check(withParts(b, [{ type: 'pads', deck: 2 }]));
+      expect(sev(v, 'deck.play'), b.inspiredBy ? 'real' : 'own').toEqual([]);
+      expect(v.limits.filter((l) => /started/.test(l))).toEqual([]);
+    }
+    for (const b of [turntable()]) {
       const v = check(withParts(b, [{ type: 'pads', deck: 2 }]));
       expect(v.issues.find((i) => i.ruleId === 'deck.play'), b.base).toMatchObject({ severity: 'warning', title: 'Deck 2 has controls but no play button', fix: { kind: 'addModule', type: 'transport', deck: 2 } });
       expect(row(v, 'play-cue')?.state, b.base).toBe('missing');
@@ -429,8 +440,9 @@ describe('real gear passes and our templates are complete', () => {
     const exceptions: string[] = [];
     library.forEach((b, n) => {
       const v = check(b);
-      const loud = v.issues.filter((i) => i.severity !== 'info');
-      if (loud.length > 0 || !/^(Complete|With limits)/.test(v.status)) exceptions.push(`${libraryIds[n]}: ${v.status}: ${loud.map((i) => `[${i.severity}] ${i.ruleId} ${i.title}`).join('; ')}`);
+      // round 13 (LINK13): a raised band whose edge cuts a part is "worth a look" on a loaded build by design (fit.band-cuts)
+      const loud = v.issues.filter((i) => i.severity !== 'info' && i.ruleId !== 'fit.band-cuts');
+      if (loud.length > 0 || (!/^(Complete|With limits)/.test(v.status) && !v.issues.some((i) => i.ruleId === 'fit.band-cuts'))) exceptions.push(`${libraryIds[n]}: ${v.status}: ${loud.map((i) => `[${i.severity}] ${i.ruleId} ${i.title}`).join('; ')}`);
     });
     expect(exceptions).toEqual([]);
   });

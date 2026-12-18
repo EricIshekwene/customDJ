@@ -120,8 +120,9 @@ export function wheelTopLift(jog: Pick<JogPrim, 'height' | 'top' | 'slipmat' | '
   if (!jog) return 0;
   const vinyl = jog.top === 'vinyl';
   const onSlip = vinyl && typeof jog.slipmat === 'string' && /^#[0-9a-f]{3,8}$/i.test(jog.slipmat);
-  const motor = jog.motorized ? Math.max(0, 22 - jog.height) : 0;
-  return 1.2 + motor + (onSlip ? 1.0 + 0.14 + 1.25 : vinyl ? 0.16 : 0.14) + 0.08;
+  // round 13: the 1.2 mm base and a motorized platter's height are already in the surface's lift (core/defaults
+  // jogTopHeight); only what lies on the top is added here
+  return (onSlip ? 1.0 + 0.14 + 1.25 : vinyl ? 0.16 : 0.14) + 0.08;
 }
 
 /** the text of one engraving on a wall, a side or a part face */

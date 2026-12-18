@@ -11,6 +11,7 @@ import { validate } from './rules';
 import { sanitizeBuildReport } from './sanitize';
 import { useBuilder } from './store';
 import type { Build } from './types';
+import { firstBandStop } from './links/band';
 
 const st = () => useBuilder.getState();
 const reload = (b: Build): ReturnType<typeof sanitizeBuildReport> => sanitizeBuildReport(JSON.parse(JSON.stringify(b)));
@@ -126,8 +127,10 @@ describe('how slim', () => {
     expect(st().build.chassis.height).toBe(h0);
     st().setFeet({ style: 'tall', height: 99 });
     expect(st().build.chassis).toMatchObject({ feet: 'tall', feetHeight: 30 });
+    // LINK13: a band with no depth yet starts at the first stop (an edge in a gap between rows of parts), not at 0.3
+    const first = firstBandStop(st().build);
     st().setRaisedRear({ rise: 25 });
-    expect(st().build.chassis).toMatchObject({ rearRise: 25, rearRiseDepth: 0.3 });
+    expect(st().build.chassis).toMatchObject({ rearRise: 25, rearRiseDepth: first });
     st().setEndCaps('rails'); st().setCorner(999); st().setRearLegs('wedge'); st().setBevel(5); st().setRearLift(30);
     expect(st().build.chassis).toMatchObject({ endCaps: 'rails', corner: 60, rearLegs: 'wedge', bevel: 5 });
     expect(st().build.chassis.tilt).toBe(tiltForRise(st().build.chassis, 30));

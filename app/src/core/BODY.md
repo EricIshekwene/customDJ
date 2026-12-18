@@ -585,3 +585,50 @@ The Xone:96 and Xone:92 styles' trim item is a data problem (LIB12): their per-c
   cannot reach ..." **UI: show `note` as a toast when `noteId` changes.**
 - Auto arrange on a real unit: "This is laid out like the real unit and every part already fits the ... body, so the
   layout was kept. ..."
+
+# Round 13 additions (LINK13)
+
+## 26. Linked parts
+
+Design: `session/LINKED-PARTS.md`. Round 13 built its steps 1 and 2; round 14 (links, pins and priority, UI and 3D)
+starts from these. Everything below is exported from `core/links` (index) unless a file is named.
+
+| export | file | what |
+|---|---|---|
+| `Edit`, `EditKind` | core/types.ts | `{ kind, ids?, field?, scrub?, forced? }`: what a store action changed; `scrub` = commit's `transient` |
+| `SettleReport`, `Breach` | core/types.ts | `{ changed: string[], ids: string[], said: string, left: Breach[] }`; `Breach = { link, ids, says }` |
+| `Link`, `Strength`, `Watch`, `SettleCtx`, `SettleStep` | core/links/types.ts | the link shape of LINKED-PARTS 4.1 |
+| `settle(before, made, edit)`, `SETTLE_STEPS` | core/links/index.ts | the settle pass; `commit(fn, transient, edit?)` in core/store calls it |
+| `bandStops`, `firstBandStop`, `snapBand`, `bandCuts`, `nearestBandStop`, `BandStop` | core/links/band.ts | the band's clean edges (needs resolve; import this file directly from rules) |
+| `bandEdge`, `bandLiftAt`, `panelUnderBand`, `wholeOnBand`, `edgeCuts`, `BAND_MARGIN` (2 mm), `BAND_SHARE` ([0.1, 0.6]) | core/links/edge.ts | pure chassis maths; resolve and three read it |
+| `ResolvedModule.onBand`, `.lift` | core/types.ts, set by `resolveModule` | see below |
+
+**The settle pass (step 2, no behaviour change).** `commit` now runs `settle(before, made, edit)`. Round 13's
+`SETTLE_STEPS` are exactly what commit ran in round 12, in that order: `panels-follow` (`withScaledSections`),
+`engravings` (`keepEngravings`, now exported from core/store), `style-left` (`styleLeft`, skipped while `edit.scrub`).
+A no-op edit returns the same object. `report.said` carries the "no longer in the style of" message, which commit puts
+in `lastLayout` as before. Only `setRaisedRear` passes an `Edit` yet (`{ kind: 'band', field: 'rearRiseDepth' }`);
+every other action settles as `{ kind: 'other' }` until round 14 threads its own. Note: core/links/index.ts imports
+`keepEngravings` and `styleLeft` from core/store (call-time only; never use either at the top level of a module).
+
+**The band (step 1).** `chassis.rearRiseDepth` is unchanged as data. The band carries whole parts:
+- `bandStops(build)`: one stop per gap between rows of top parts (their depth ranges, merged where under 4 mm apart),
+  at the middle of the gap, kept 2 mm clear of each row and inside 10 % to 60 % of the depth; plus a bare shelf behind
+  the parts when that fits. Each stop: `{ edge (mm from the back), share (the rearRiseDepth to set, 4 decimals), label,
+  hint, ids }`. Club-style player: 151 mm "The deck screen", 179.5 mm "Deck screen and hot cue buttons", 229 mm
+  "Everything behind the jog wheel". No top parts: one stop at 0.3. Empty when every edge in range cuts a part.
+- `setRaisedRear({ depth })` snaps: a clean edge is kept as asked; an edge that would cut a part goes to the next stop
+  in the direction it moved (arrow keys step stop to stop), else the nearest. Switching a band on (rise > 0 from none)
+  with no depth starts at the first stop (was 0.3); Ramp and Step pass the first stop too. `setChassis({ rearRiseDepth })`
+  (fixes, raw patches) does not snap.
+- `ResolvedModule.onBand`: the part lies wholly on the band (top face). `lift`: mm the part's base sits above the main
+  plate: on the band `bandLiftAt(chassis, bounds.y)` (the rise on a step, the ramp height under the part's back edge on
+  a wedge, where the part is also tipped); in front of it `-drop`, except in a panel the band reaches over
+  (`panelUnderBand`, drawn flush): 0; rear wall: the rise; front wall: 0. three/Stage.tsx draws parts from `lift` (no
+  centre test) and keeps recessed panels in front of the band recessed (their opening is cut in the front piece).
+- Rule `fit.band-cuts` (warning, "worth a look"): the band's edge runs through a top part (loaded builds; from round 14
+  forced ones). Fix "Move the band edge to 151 mm" = `setChassis({ rearRiseDepth: nearest stop })`. Library units that
+  trip it today: CDJ-3000 style (hot cue buttons, a single button), CDJ-2000NXS2 style (hot cues, track navigation),
+  SC6000 style (browse and load); the XDJ-1000MK2 style is clean.
+- UI (ui/guide/Body.tsx): Simple mode shows the stops as "What sits on the band" tiles; Advanced keeps "How far forward"
+  with a tick under the track at each stop.

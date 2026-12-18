@@ -1,8 +1,8 @@
 /** FIT — does everything physically fit on the faceplate, and is the unit a sensible size to carry? */
 import { findFreeSpot, fitChassis } from '../arrange';
-import { SIZE_LIMITS, engravingLimits, onTopSurface, rearSupport, surfaceInfo, surfaceOf, tiltRise, wallSize } from '../defaults';
+import { SIZE_LIMITS, engravingLimits, onTopSurface, packSocketRows, rearSupport, surfaceInfo, surfaceOf, tiltRise, wallSize } from '../defaults';
 import { clearSpotOn, engravingBox, engravingCovers } from '../spots';
-import { deriveConnectors, socketsFit } from '../system';
+import { SOCKET_GAP, SOCKET_SIZE, deriveConnectors, socketsFit } from '../system';
 import type { SocketsFit } from '../system';
 import { primExtent } from '../primitives';
 import { estimateWeightKg } from '../pricing/engine';
@@ -13,6 +13,7 @@ import {
 } from './util';
 import type { LabelledFix } from './util';
 import { severityFor } from './policy';
+import { bandCuts, nearestBandStop } from '../links/band';
 
 /** tolerance for floating point / grid snapping, mm */
 const EPS = 0.01;
@@ -198,6 +199,10 @@ const socketsOnWall: Rule = rule('fit.sockets', ALL_BASES, (r) => {
   try { fit = socketsFit(r.build); } catch { return []; }
   if (fit.fits) return [];
   const tooLow = !fit.rear.heightFits || !fit.front.heightFits;
+  // round 13: a row is as tall as its own tallest socket (tall ones in one row, short ones stacked in the other), as on
+  // real back panels (the Xone:92 style's two rows). The width check is that packing's, not one row of the tallest.
+  const packed = tooLow ? null : packedWidths(r.build);
+  if (packed && packed.front.fits && packed.rear.fits) return [];
   const wall = tooLow ? (!fit.rear.heightFits ? 'rear' : 'front') : (!fit.rear.widthFits ? 'rear' : 'front');
   const side = fit[wall];
   const where = wall === 'rear' ? 'back' : 'front';
@@ -217,7 +222,9 @@ const socketsOnWall: Rule = rule('fit.sockets', ALL_BASES, (r) => {
   }
   // R5-7: too many sockets side by side for the wall
   const width = r.build.chassis.width;
-  const need = Math.ceil(fit.minWidth / 2) * 2;
+  const packedSide = packed?.[wall];
+  const minWidth = packed ? Math.max(packed.front.width ? packed.front.width + packed.front.margin : 0, packed.rear.width ? packed.rear.width + packed.rear.margin : 0) : fit.minWidth;
+  const need = Math.ceil(minWidth / 2) * 2;
   const fixes: LabelledFix[] = [];
   if (need <= SIZE_LIMITS.width[1]) fixes.push({ kind: 'setChassis', patch: { width: need }, label: `Make the body ${need - Math.round(width)} mm wider` });
   const fewer = fewerSockets(r.build.system);
@@ -225,9 +232,20 @@ const socketsOnWall: Rule = rule('fit.sockets', ALL_BASES, (r) => {
   return [withFixes(issue('fit.sockets', {
     severity, category: 'fit',
     title: `The sockets do not fit along the ${where} of a ${Math.round(width)} mm wide body`,
-    detail: `The sockets on the ${where} wall need ${Math.round(side.neededWidth)} mm side by side${side.rows > 1 ? ' in two rows' : ''} and only ${Math.max(0, Math.round(side.availableWidth))} mm is usable. Make the body wider, or use fewer sockets in the Connect step.`,
+    detail: `The sockets on the ${where} wall need ${Math.round(packedSide?.width ?? side.neededWidth)} mm side by side${(packedSide?.rows ?? side.rows) > 1 ? ' in two rows' : ''} and only ${Math.max(0, Math.round(side.availableWidth))} mm is usable. Make the body wider, or use fewer sockets in the Connect step.`,
   }), fixes)];
 });
+
+/** round 13: the sockets of each wall packed in rows of their own heights (`packSocketRows`), with the wall's end margins */
+function packedWidths(build: Build): Record<'front' | 'rear', { rows: number; width: number; fits: boolean; margin: number }> {
+  const sockets = deriveConnectors(build.system, build.base);
+  const side = (face: 'front' | 'rear') => {
+    const wall = wallSize(build.chassis, face);
+    const sizes = sockets.filter((c) => c.face === face).flatMap((c) => (SOCKET_SIZE[c.connector] ? [SOCKET_SIZE[c.connector]] : []));
+    return { ...packSocketRows(sizes, wall, SOCKET_GAP), margin: wall.fullWidth - wall.width };
+  };
+  return { front: side('front'), rear: side('rear') };
+}
 
 /** the one socket choice that frees the most room on the back wall (the system as plain choices; null when nothing can go) */
 function fewerSockets(s: SystemSpec): { patch: Partial<SystemSpec>; label: string } | null {
@@ -536,4 +554,21 @@ const heavy: Rule = rule('fit.heavy', ALL_BASES, (r) => {
   })];
 });
 
-export const fitRules: Rule[] = [outOfBounds, overlap, wallBounds, socketsOnWall, tiltSupport, tooBig, sharedSpace, engravingOffPlate, engravingHidden, engravingContrast, unusedSpace, heavy];
+/**
+ * LINK13 (LINKED-PARTS.md 4.4): the raised band at the back carries whole parts; its edge never runs through one.
+ * The band controls snap the edge to a gap, so this speaks up for loaded builds (and, from round 14, forced ones).
+ */
+const bandCutsRule: Rule = rule('fit.band-cuts', ALL_BASES, (r) => {
+  const cut = bandCuts(r);
+  if (cut.length === 0) return [];
+  const stop = nearestBandStop(r.build, r);
+  const big = [...cut].sort((a, b) => b.bounds.w * b.bounds.h - a.bounds.w * a.bounds.h)[0];
+  const what = `${tagged(big).replace(/^./, (c) => c.toLowerCase())}${cut.length > 1 ? ` and ${cut.length - 1} more` : ''}`;
+  return [withFixes(issue('fit.band-cuts', {
+    severity: 'warning', category: 'fit', moduleIds: cut.map((m) => m.placed.id),
+    title: `The raised band's edge cuts ${what}`,
+    detail: `The front edge of the raised band at the back runs through ${cut.length === 1 ? 'this part' : 'these parts'}, so part of it sits up on the band and part of it below. Move the edge to a gap between rows of parts, or move the part.`,
+  }), [stop ? { kind: 'setChassis', patch: { rearRiseDepth: stop.share }, label: `Move the band edge to ${Math.round(stop.edge)} mm` } : undefined])];
+});
+
+export const fitRules: Rule[] = [outOfBounds, overlap, wallBounds, socketsOnWall, tiltSupport, tooBig, sharedSpace, engravingOffPlate, engravingHidden, engravingContrast, unusedSpace, heavy, bandCutsRule];

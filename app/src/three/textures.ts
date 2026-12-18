@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { surfaceOf } from '../core/defaults';
 import { isHexColor, sectionsOf } from '../core/defaults';
-import { FADER_END, primExtent } from '../core/primitives';
+import { faderEnd, primExtent } from '../core/primitives';
 import type { PanelConnector } from '../core/system';
 import { artIsClean, artMask, artPlacement, artRect, artworkStatus, getArtwork } from '../core/artwork';
 import type { Chassis, Engraving, Look, ResolvedModule } from '../core/types';
@@ -510,15 +510,17 @@ export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'
       well(g); ctx.fill();
     }
     if (p.kind === 'fader') {
-      const len = p.travel + FADER_END * 2 - 6;
+      // round 13: a mini fader's slot is shorter and slimmer (the same length three/Prims.tsx faderSlotLen draws)
+      const len = p.travel + faderEnd(p) * 2 - (p.mini ? 3 : 6);
       const vert = p.orientation === 'vertical';
+      const sw = p.mini ? 0.75 : 1;
       ctx.fillStyle = 'rgba(0,0,0,0.35)';
-      ctx.beginPath(); ctx.roundRect(vert ? -3 : -len / 2 - 1.2, vert ? -len / 2 - 1.2 : -3, vert ? 6 : len + 2.4, vert ? len + 2.4 : 6, 2.4); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(vert ? -3 * sw : -len / 2 - 1.2, vert ? -len / 2 - 1.2 : -3 * sw, vert ? 6 * sw : len + 2.4, vert ? len + 2.4 : 6 * sw, 2.4); ctx.fill();
       // chamfered lip (lit side), the dark slot, a faint dust-brush line deep inside, and the end-stop screws
       ctx.fillStyle = lightFace ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.16)';
-      ctx.beginPath(); ctx.roundRect(vert ? -2.1 : -len / 2 - 0.5, vert ? -len / 2 - 0.5 : -2.1, vert ? 4.2 : len + 1, vert ? len + 1 : 4.2, 1.9); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(vert ? -2.1 * sw : -len / 2 - 0.5, vert ? -len / 2 - 0.5 : -2.1 * sw, vert ? 4.2 * sw : len + 1, vert ? len + 1 : 4.2 * sw, 1.9); ctx.fill();
       ctx.fillStyle = '#020203';
-      ctx.beginPath(); ctx.roundRect(vert ? -1.7 : -len / 2, vert ? -len / 2 : -1.7, vert ? 3.4 : len, vert ? len : 3.4, 1.5); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(vert ? -1.7 * sw : -len / 2, vert ? -len / 2 : -1.7 * sw, vert ? 3.4 * sw : len, vert ? len : 3.4 * sw, 1.5); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,0.09)';
       ctx.beginPath(); ctx.roundRect(vert ? -0.25 : -len / 2 + 1.5, vert ? -len / 2 + 1.5 : -0.25, vert ? 0.5 : len - 3, vert ? len - 3 : 0.5, 0.25); ctx.fill();
       for (const s of [-1, 1]) {

@@ -53,6 +53,32 @@ export function stepOfChapter(id: string): StepId {
 /** True for the three store steps that are the Build step. */
 export const isBuildStep = (step: StepId): boolean => step === 'layout' || step === 'look' || step === 'engrave';
 
+/** What the Build step shows now: the store step, the build it belongs to, and that build's open chapter. */
+export interface BuildPlace { step: StepId; key: string; chapter: string }
+/** What to change so the store step and the open chapter agree: `chapter` 'home' = the selected part's chapter, else All parts. */
+export interface PlaceFix { step?: StepId; chapter?: string }
+
+/**
+ * Round 13 (ART12's loop): the store step and the open chapter must agree, and ONE of them leads each time, so the
+ * two can never chase each other. Panel.tsx runs this after every render with what it drew before (`was`, null on
+ * the first run) and applies the answer once.
+ * - 'look' (an old link, a build-check row) opens Finish and becomes 'layout'.
+ * - Another build (a real unit, a template, an undo to another build) opens where that build was left, its own
+ *   chapter, and the step follows the chapter. Loading a real unit while Engraving is open used to flip between
+ *   Engraving and the new unit's first chapter for ever.
+ * - Otherwise the side that moved leads: a step set from outside (a build-check row, the parts sheet, a pick on the
+ *   model) opens its chapter, a chapter opened from outside sets its step.
+ */
+export function reconcilePlace(now: BuildPlace, was: BuildPlace | null): PlaceFix {
+  if (!isBuildStep(now.step)) return {};
+  if (now.step === 'look') return { chapter: FINISH, step: 'layout' };
+  if (now.step === stepOfChapter(now.chapter)) return {};
+  const otherBuild = was !== null && was.key !== now.key;
+  const stepMoved = was === null || was.step !== now.step;
+  if (otherBuild || !stepMoved) return { step: stepOfChapter(now.chapter) };
+  return { chapter: now.step === 'engrave' ? ENGRAVING : 'home' };
+}
+
 /** Which group of the rail a chapter id belongs to. */
 export function groupOf(c: { list: LiveChapter[] }, id: string): ChapterGroup | 'all' {
   if (id === ALL_PARTS) return 'all';

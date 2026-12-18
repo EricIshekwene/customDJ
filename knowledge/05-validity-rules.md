@@ -3,7 +3,7 @@
 This is the documented truth of what the builder accepts, flags and merely notes. It mirrors the code in
 `app/src/core/rules/` exactly: every rule id, when it runs, its severity and its fix. If you change a rule, change
 this page (the test "has unique rule ids" pins the count).
-Rewritten 2026-12-17 for round 7. 66 rules. Round 8 added `body.tilt-support` and the shared status words (section 5).
+Rewritten 2026-12-17 for round 7. 67 rules. Round 13 added `fit.band-cuts` (LINK13). Round 8 added `body.tilt-support` and the shared status words (section 5).
 
 ## The bar
 
@@ -53,7 +53,7 @@ Engine API (`rules/index.ts`): `validate(r): RichVerdict`, `RULES`, `runRules(r)
 |---|---|---|---|
 | controller, player | every deck (a player is deck 1 even before a deck part is placed) | none | every deck |
 | mixer | decks with a jog, a tempo fader or a cue button (an all-in-one) | none: pads or loop controls alone steer other gear (battle mixer) | decks that can play |
-| turntable, add-on | decks that are not record decks and have a jog, a cue or a play button | other decks with only pads, hot cues, loops, sampler, beat jump or stems | of those, decks that can play |
+| turntable, add-on | decks that are not record decks and have a jog, a cue or a play button | turntable only: other decks with only pads, hot cues, loops, sampler, beat jump or stems (round 13: never on an add-on, whose pads steer decks that software starts, as on the DDJ-XP2 style) | of those, decks that can play |
 
 A record deck is a deck with a platter or a tonearm (read from the parts of that deck). It belongs to the `tt.*`
 rules. A tempo fader alone asks for nothing. The add-on base has no deck requirement until deck parts are added.
@@ -66,7 +66,7 @@ rules. A tempo fader alone asks for nothing. The add-on base has no deck require
 | `build.sparse` | controller, player, mixer, add-on; beginner only | fewer controls than 6 / 4 / 4 / 2 | warning | add the next missing part (transport, jog, channel strip, crossfader ...) |
 | `controller.needs-deck` | controller | parts but no deck | warning / info | add play and cue buttons to deck 1 |
 | `deck.play` | all (decks in `start`) | no play control | error | add play and cue buttons to that deck |
-| `deck.play` | turntable, add-on (decks in `soft`) | pads or loop controls with nothing to start their deck | warning / info | add play and cue buttons to that deck |
+| `deck.play` | turntable (decks in `soft`; round 13: no longer on an add-on) | pads or loop controls with nothing to start their deck | warning / info | add play and cue buttons to that deck |
 | `deck.cue` | all | deck can play, has no cue button (not a turntable's platter deck) | player: error. Others: warning | add play and cue buttons (when the part is not there yet) |
 | `deck.nudge` | all (decks in `steer`) | a deck has no jog and no pitch bend (player: no jog). One item names every deck that misses a jog, a tempo fader or both, so a fix never splits one row into two. Holds the jog row, and the tempo row when a tempo fader is missing too | player: warning. A deck with no jog, tempo, pitch bend and no sync: warning. Otherwise warning / info | one per missing part per deck: add a jog wheel, add a tempo fader |
 | `deck.tempo` | all (decks in `steer`) | a deck has no tempo fader and no deck lacks a jog (else `deck.nudge` names it) | player: warning. Others: warning / info | add a tempo fader to that deck |
@@ -127,7 +127,8 @@ the DJ sees it, y down from the wall's top edge). A wall part is only ever check
 | `fit.overlap` | top: two part rectangles overlap AND their controls collide (real footprints, round controls as circles, 1 mm clearance, labels ignored; a part with no control collides by its rectangle). Wall: two parts on the same wall overlap by their rectangles | error | top: tidy the layout. Wall: none (slide one away) |
 | `fit.shared-space` | top: part rectangles overlap but no control collides (keys tucked beside a round platter). One row for the whole build | info | none ("These parts share space. Fine if it is what you want.") |
 | `fit.wall-bounds` | a front or rear part is outside the usable band of its wall (`wallSize`) | error | move it back onto the wall; when it is taller than the wall: make the body N mm tall; wider than the wall: none |
-| `fit.sockets` | the tallest socket on the front or rear wall is taller than that wall's usable height: `socketsFit(build)` from `core/system` | error / info | make the body N mm tall (`minHeight`) |
+| `fit.sockets` | the tallest socket on the front or rear wall is taller than that wall's usable height: `socketsFit(build)` from `core/system`. Or the sockets do not fit along the wall: round 13, in one row or in two rows each as tall as its OWN tallest socket (`packSocketRows`, core/defaults: tall sockets in one row, short ones stacked in the other, as on the Xone:92 style's back panel) | error / info | make the body N mm tall (`minHeight`); make the body wider / fewer sockets |
+| `fit.band-cuts` | round 13 (LINK13): the front edge of the raised band at the back runs through a part, so part of it sits up on the band and part below | warning | move the band edge to the nearest gap between rows of parts (`setChassis` `rearRiseDepth`) |
 | `body.tilt-support` | round 8: `chassis.tilt` above 0 and `rearLegs: 'none'` (rear legs fit themselves by default, so this needs the person to switch them off) | warning | add rear legs / use a wedge / make it flat |
 | `fit.too-big` | wider than 900 mm or deeper than 500 mm | info | shrink the chassis to fit (when that changes it) |
 | `fit.unused-space` | chassis area more than 15% over the fitted size | info | shrink the chassis to fit |
@@ -165,7 +166,7 @@ words as the sheet's three groups ("to fix", "worth a look", "suggestions"):
 | empty build | `Nothing here yet` (+ `, 1 to fix`) | Nothing here yet |
 | errors | `N to fix` (+ `, M worth a look`) | Not playable yet |
 | warnings only | `N worth a look` | Not ready to mix yet · Playable, with limits · Playable, with things to check |
-| nothing loud, tone `limits` | `With limits` (+ `, N suggestion(s)`) | Playable, with limits |
+| nothing loud, tone `limits` | `With limits` (+ `, N suggestion(s)`; round 13: the items that are limits are not counted as suggestions) | Playable, with limits |
 | nothing loud, tone `ok` | `Complete` (+ `, N suggestion(s)`) | Playable as is |
 
 Never the word "issue". "to fix" exactly when `errors > 0`, "worth a look" exactly when `warnings > 0`, "Complete"
@@ -186,7 +187,9 @@ beat-matched by hand or cued, or an essential is optional and not fitted) · `ok
 (a warning from `mix.blend`, `mix.headphone-cue`, `mix.master-level`, `mix.headphone-level`,
 `controller.needs-deck` or `build.sparse`, on a controller or a mixer only) · `Playable, with limits` (other warnings or suggestions that limit a
 deck) · `Playable, with things to check` (other warnings) · `Playable as is` (only with tone `ok`).
-`summary` adds the counts: `Not ready to mix yet · 2 worth a look · 1 suggestion`. `limits` lists the reasons in
+`summary` adds the counts: `Not ready to mix yet · 2 worth a look · 1 suggestion`. Round 13: an info item that is one of
+the limits (`issue.limit`) is counted as a limit, not a suggestion (`verdict.limitCount`; `limitCount + suggestions` =
+the info items): `Playable, with limits · 2 limits · 1 suggestion`. `limits` lists the reasons in
 plain words. "This build works" may only be shown with tone `ok`.
 
 ### Checklist rows: three honest states (N19)

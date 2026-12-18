@@ -158,3 +158,11 @@ Search run 2026-12-18 on Mobbin, iOS ("dismissable status chip with close button
 | Slot | Component | Files | Mobbin references | Decision |
 |------|-----------|-------|-------------------|----------|
 | R11.playnote | Play mode note on a phone: a dark chip over the model with a close button | `StageArea.tsx`, `css/34-fix9.css` | **Locked:** Tide Guide station map, a dark rounded hint pill over the full-bleed map with a small X at its right end [f1cff50c](https://mobbin.com/screens/f1cff50c-04e6-4f2e-bba8-95c72afaac5e). Considered: Citi Bike "Bike unlocked" banner at the top of the map [db753f40](https://mobbin.com/screens/db753f40-14e9-4588-a21e-383f017970db); BitePal "Food deleted!" status pill at the top of the camera [6aac2a14](https://mobbin.com/screens/6aac2a14-858f-48a2-b8e6-4d10896df50e) | Below 720 px the note takes the build name's place at the top of the stage (the name is not needed while playing), so it no longer covers the top of the model. A 32 px round X (44 px hit area) at its right end puts it away until Play is switched on again. Desktop is unchanged. |
+
+### Round 13 (LINK13): raised band stops
+
+Search run 2026-12-18 on Mobbin, web ("settings slider with tick marks at snap points"). No images were downloaded; open the links. Files: `ui/guide/Body.tsx` (raised band group).
+
+| Slot | Component | Files | Mobbin references | Decision |
+|------|-----------|-------|-------------------|----------|
+| R13.bandstops | "How far forward" slider with a tick under the track at each clean band edge (Advanced), and "What sits on the band" picture tiles (Simple) | `ui/guide/Body.tsx` | **Locked:** Fabric playback speed, a thin slider with small ticks under the track at the stops it snaps to [8cde5d76](https://mobbin.com/screens/8cde5d76-4135-429f-8fd8-11f3bb2d1063). Considered: Cofounder idea stage, named stops over a tick ruler [35cb5519](https://mobbin.com/screens/35cb5519-94fd-4168-937b-4cc105075693); Headspace playback speed, the same stops as a list of choices instead of a slider [301d8140](https://mobbin.com/screens/301d8140-eb03-43e6-8744-9e0904a7e28c) | Ticks under the existing Slider, each a button that jumps to its stop (title = what sits on the band); Simple mode shows the stops as the chapter's usual picture tiles, as Headspace does |

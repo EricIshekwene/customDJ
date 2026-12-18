@@ -48,20 +48,26 @@ export const COST = {
     cap: { 'soft-touch': 0.5, aluminum: 2.4, knurled: 2.8 },
   },
   // source: Mouser (CA) qty 100, converted at ~0.72 USD/CAD: carbon 45 mm $2.03, 60 mm $2.2–2.7 (TT PS60, Bourns PTL60,
-  // Alps RS6011); long-life 100 mm Alps RSA0N $9.94. Magnetic: contactless crossfaders retail $89.99–169.99
+  // Alps RS6011); long-life 100 mm Alps RSA0N $9.94. Magnetic crossfaders: contactless crossfaders retail $89.99–169.99
   // (Mini Innofader / Innofader Pro2), OEM spare $197–236; table uses ~55–60 % of the cheapest retail unit.
+  // Round 13 (LIB12): a magnetic LINE or tempo fader is a long-life slide (the conductive-plastic class, $7.25 at 45 mm)
+  // with a magnet and a linear hall sensor (Allegro A1324, LCSC from $0.72) on a small board in place of the track,
+  // est. $15–20 in parts at 45–60 mm (knowledge/07 §3.3). It was priced as a crossfader ($58 at 45 mm).
   fader: {
-    /** cost = base + perMm * travel */
+    /** cost = base + perMm * travel. `magnetic` is a line or tempo fader; a magnetic crossfader is `magneticCross` */
     tech: {
       carbon: { base: 1.2, perMm: 0.022 },
       'conductive-plastic': { base: 5, perMm: 0.05 },
-      magnetic: { base: 50, perMm: 0.18 },
+      magnetic: { base: 12, perMm: 0.12 },
     },
+    /** round 13: a contactless crossfader (built for cutting: low friction, sharp cut-in), as `magnetic` was before */
+    magneticCross: { base: 50, perMm: 0.18 },
     cap: { line: 0.6, tempo: 0.7, cross: 0.9, fat: 1.0, slim: 0.5 },
   },
   // source: est. bottom-up (platter, bearing, encoder, touch electrode, sub-PCB) bounded by spare-part retail:
   // complete jog assemblies $207.70 (mid controller) and $534.60 (large controller) at AVLGear, i.e. 3–6x factory cost.
-  // Motorized adder from the $798 retail of a single motorized 12" platter controller (see doc §3.5).
+  // Motorized adder (round 13): the same media player sold with a static jog and with a motorized platter, $1,599 vs
+  // $1,799 retail: $200 at a 2.5x retail multiple = $80 a deck (doc §3.5). The platter itself is in `assembly`.
   jog: {
     /** mechanical assembly (platter, bearing, encoder, touch sense) by outer diameter: straight lines between these
      *  points, flat past the ends. Round 10: was a step table (every wheel up to 110 mm cost the same, so a 60 mm thumb
@@ -89,7 +95,7 @@ export const COST = {
     rim: { plain: 0.5, dimpled: 1.5, ribbed: 2.5, strobe: 3.5, knurled: 4, 'finger-grooves': 2 },
     /** felt slipmat ring */
     slipmat: 2,
-    motorized: 150,
+    motorized: 80,
     tensionAdjust: 8,
     // ---- round 8: the editable jog. All est. (no price found): small mechanical and lighting options on top of the assembly ----
     /** a round well in the panel that the wheel sits down into (extra moulding or machining of the faceplate) */
@@ -122,7 +128,7 @@ export const COST = {
     touchOn: 4,
     touchOff: -3,
     /** a low torque motor instead of the high torque one */
-    torqueLow: -35,
+    torqueLow: -20,
     /** light = thinner moulded wheel, heavy = a cast metal weight inside */
     weight: { light: -2, heavy: 6 },
   },

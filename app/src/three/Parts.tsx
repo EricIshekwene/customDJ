@@ -52,7 +52,7 @@ function ringXZ(w: number, l: number, r: number): Array<[number, number]> {
   return pts;
 }
 
-export interface FaderCap { body: THREE.BufferGeometry; line: THREE.BufferGeometry | null; h: number; topW: number }
+export interface FaderCap { body: THREE.BufferGeometry; line: THREE.BufferGeometry | null; h: number; topW: number; /** footprint of the cap's base: across the slot (x) and along the travel (z), mm */ w: number; l: number }
 export function faderCap(kind: FaderPrim['cap']): FaderCap {
   const spec = CAPS[kind] ?? CAPS.line;
   const top = spec.secs[spec.secs.length - 1];
@@ -98,7 +98,13 @@ export function faderCap(kind: FaderPrim['cap']): FaderCap {
     g.computeVertexNormals();
     return g;
   }) : null;
-  return { body, line, h: top.y, topW: top.w };
+  return { body, line, h: top.y, topW: top.w, w: spec.secs[0].w, l: spec.secs[0].l };
+}
+/** round 13: the small cap of a mini fader (pocket mixers, BODY.md section 22): about 6 mm across the slot, 8 mm along it, 6 mm tall */
+export const MINI_CAP = { w: 6, l: 8, h: 6 } as const;
+/** scale that turns a full-size cap of this kind into the mini cap (x across the slot, y up, z along the travel) */
+export function miniCapScale(fc: Pick<FaderCap, 'w' | 'l' | 'h'>): [number, number, number] {
+  return [MINI_CAP.w / fc.w, MINI_CAP.h / fc.h, MINI_CAP.l / fc.l];
 }
 
 function sealTex(): THREE.CanvasTexture {
@@ -115,9 +121,9 @@ function sealTex(): THREE.CanvasTexture {
     return t;
   });
 }
-function slotFrame(len: number): THREE.BufferGeometry {
-  return cached(`slotframe:${Math.round(len * 10)}`, () => {
-    const w = 6.2, t = 1.25;
+function slotFrame(len: number, w = 6.2): THREE.BufferGeometry {
+  return cached(`slotframe:${Math.round(len * 10)}:${Math.round(w * 10)}`, () => {
+    const t = w < 6 ? 0.95 : 1.25;
     const rr = (s: THREE.Path, ww: number, dd: number, rad: number): void => {
       const x = -ww / 2, y = -dd / 2;
       s.moveTo(x + rad, y); s.lineTo(x + ww - rad, y); s.absarc(x + ww - rad, y + rad, rad, -HALF, 0, false);
@@ -126,21 +132,22 @@ function slotFrame(len: number): THREE.BufferGeometry {
       s.lineTo(x, y + rad); s.absarc(x + rad, y + rad, rad, Math.PI, Math.PI * 1.5, false);
     };
     const sh = new THREE.Shape();
-    rr(sh, w, len + 2.6, 3);
+    rr(sh, w, len + 2.6, Math.min(3, w / 2 - 0.05));
     const hole = new THREE.Path();
-    rr(hole, w - 2 * t, len + 2.6 - 2 * t, 1.8);
+    rr(hole, w - 2 * t, len + 2.6 - 2 * t, Math.min(1.8, w / 2 - t - 0.05));
     sh.holes.push(hole);
     const g = new THREE.ExtrudeGeometry(sh, { depth: 0.25, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.2, bevelOffset: -0.2, bevelSegments: 1, curveSegments: 3 });
     g.rotateX(-HALF);
     return g;
   });
 }
-/** the slot the lever travels in: a low satin escutcheon, a dark recess and the rubber dust seal. Local z = travel. */
-export function FaderSlot({ len }: { len: number }) {
+/** the slot the lever travels in: a low satin escutcheon, a dark recess and the rubber dust seal. Local z = travel.
+ *  round 13: `mini` = the slim slot of a pocket fader (4.4 mm escutcheon, 2.5 mm seal) */
+export function FaderSlot({ len, mini = false }: { len: number; mini?: boolean }) {
   return (
     <>
-      <mesh geometry={slotFrame(len)} material={std('slotframe', { color: '#2c2d32', metalness: 0.85, roughness: 0.36 })} position-y={0.07} userData={NS} />
-      <mesh geometry={FLAT} material={cached('mat:dustseal', () => new THREE.MeshStandardMaterial({ map: sealTex(), roughness: 0.92 }))} position-y={0.24} scale={[3.75, 1, len + 0.1]} userData={NS} />
+      <mesh geometry={slotFrame(len, mini ? 4.4 : 6.2)} material={std('slotframe', { color: '#2c2d32', metalness: 0.85, roughness: 0.36 })} position-y={0.07} userData={NS} />
+      <mesh geometry={FLAT} material={cached('mat:dustseal', () => new THREE.MeshStandardMaterial({ map: sealTex(), roughness: 0.92 }))} position-y={0.24} scale={[mini ? 2.5 : 3.75, 1, len + 0.1]} userData={NS} />
     </>
   );
 }

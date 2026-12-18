@@ -133,7 +133,7 @@ export default function ConnectStep() {
   // a problem whose section this kind of gear does not show is still said, at the top
   const shownSpots = new Set<Spot>(plan.sections.filter((x): x is Spot => x !== 'software'));
   const elsewhere = (['mode', 'audio', 'power', 'outputs', 'inputs'] as Spot[]).filter((x) => !shownSpots.has(x)).flatMap(at);
-  const audioOptions = AUDIO.map((o) => (plan.audioHint[o.value] ? { ...o, hint: plan.audioHint[o.value] } : o));
+  const audioOptions = AUDIO.filter((o) => plan.audioOptions.includes(o.value)).map((o) => (plan.audioHint[o.value] ? { ...o, hint: plan.audioHint[o.value] } : o));
   const SECTIONS: Record<ConnectSection, ReactNode> = {
     mode: (
       <Section key="mode" title={plan.titles.mode}>

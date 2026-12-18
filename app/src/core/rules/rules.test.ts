@@ -33,7 +33,7 @@ const errorsOf = (v: Verdict): string[] => v.issues.filter((i) => i.severity ===
 const BRANDS = brandPattern();
 
 /** wording and shape checks every verdict must pass */
-function checkHygiene(v: Verdict): void {
+function checkHygiene(v: RichVerdict): void {
   const ids = v.issues.map((i) => i.id);
   expect(new Set(ids).size).toBe(ids.length);
   const rank = { error: 0, warning: 1, info: 2 } as const;
@@ -61,7 +61,9 @@ function checkHygiene(v: Verdict): void {
   expect(v.total).toBe(v.checklist.length);
   expect(v.score).toBe(Math.round((v.done / v.total) * 100));
   expect(v.issueCount).toBe(v.errors + v.warnings);
-  expect(v.suggestions).toBe(v.issues.filter((i) => i.severity === 'info').length);
+  // round 13: an info item behind a limit is counted as a limit, never as a suggestion
+  expect(v.limitCount).toBe(v.issues.filter((i) => i.severity === 'info' && i.limit).length);
+  expect(v.suggestions).toBe(v.issues.filter((i) => i.severity === 'info' && !i.limit).length);
   for (const i of v.issues) {
     expect(i.level).toBe(i.severity === 'info' ? 'suggestion' : 'issue');
     if (i.fixes) expect(i.fixes[0]).toEqual(i.fix);
@@ -71,7 +73,7 @@ function checkHygiene(v: Verdict): void {
   expect(words).not.toMatch(/system settings|transport section|a transport|\u2014/i);
 }
 
-function check(r: ResolvedBuild): Verdict {
+function check(r: ResolvedBuild): RichVerdict {
   const v = validate(r);
   checkHygiene(v);
   return v;
@@ -82,7 +84,7 @@ describe('rule registry', () => {
     const ids = RULES.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const r of RULES) expect(r.bases.length).toBeGreaterThan(0);
-    expect(RULES).toHaveLength(66); // keep in step with the count in knowledge/05-validity-rules.md
+    expect(RULES).toHaveLength(67); // round 13: fit.band-cuts (LINK13) // keep in step with the count in knowledge/05-validity-rules.md
   });
 });
 
@@ -805,9 +807,10 @@ describe('user testing round 1', () => {
     expect(v.issues.length).toBeGreaterThan(0);
     expect(v.issues.every((i) => i.level === 'suggestion')).toBe(true);
     expect(v.issueCount).toBe(0);
-    expect(v.suggestions).toBe(v.issues.length);
+    expect(v.suggestions + v.limitCount).toBe(v.issues.length);
     // round 8 (B10): the pill uses the headline's words, "With limits" when the headline says "Playable, with limits"
-    expect(v.status).toBe(`${v.tone === 'limits' ? 'With limits' : 'Complete'}, ${v.suggestions} suggestion${v.suggestions === 1 ? '' : 's'}`);
+    // round 13: the suggestions it counts are the info items that are not limits
+    expect(v.status).toBe(`${v.tone === 'limits' ? 'With limits' : 'Complete'}${v.suggestions ? `, ${v.suggestions} suggestion${v.suggestions === 1 ? '' : 's'}` : ''}`);
     expect(v.tone === 'limits').toBe(v.headline === 'Playable, with limits');
     expect(v.score).toBe(100);
     const broken = check(make('controller', mods.filter((m) => m.type !== 'transport')));

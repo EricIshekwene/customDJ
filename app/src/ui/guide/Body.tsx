@@ -9,6 +9,9 @@ import type { ReactNode } from 'react';
 import { SECTION_PRESETS, bodyNeeds, sectionPresetOf, slimRange, slimnessOf } from '../../core/body';
 import type { SectionPreset } from '../../core/body';
 import { BEVEL_LIMITS, SIZE_LIMITS, bodyShape, maxTilt, rearSupport, tiltRise } from '../../core/defaults';
+import { bandCuts, bandStops, firstBandStop } from '../../core/links/band';
+import { partName } from '../../core/place';
+import type { BandStop } from '../../core/links/band';
 import { useBuilder, useResolved } from '../../core/store';
 import type { BaseKind, Chassis, ResolvedBuild } from '../../core/types';
 import { Slider } from '../controls/Slider';
@@ -90,6 +93,36 @@ function PanelsArt({ kind }: { kind: PanelPreset }) {
       {kind !== 'one' && <path d={`M${a} 6V${AH - 6}M${b} 6V${AH - 6}`} stroke="var(--text-2)" strokeWidth="1.1" />}
       {kind === 'recessed' && <rect x={a + 1.5} y={AH * 0.56} width={b - a - 3} height={AH * 0.44 - 7.5} rx="1.5" fill="var(--accent)" opacity="0.35" stroke="var(--accent)" strokeWidth="1" />}
     </Art>
+  );
+}
+
+/** LINK13: top view of the body (back at the top) with the raised band shaded to its edge */
+function BandArt({ share }: { share: number }) {
+  const x0 = 14, w = AW - 28, y0 = 5, h = AH - 10;
+  return (
+    <Art>
+      <rect x={x0} y={y0} width={w} height={h} rx="3" fill="var(--bg)" stroke="var(--text-2)" strokeWidth="1.3" />
+      <rect x={x0 + 1} y={y0 + 1} width={w - 2} height={Math.max(2, h * share - 1)} rx="2" fill="var(--accent)" opacity="0.3" />
+      <path d={`M${x0} ${y0 + h * share}H${x0 + w}`} stroke="var(--accent)" strokeWidth="1.4" />
+    </Art>
+  );
+}
+
+/** LINK13: a tick under the "How far forward" slider (10 % to 60 %) at each stop; a tick jumps to its stop */
+function BandTicks({ stops, now, onPick }: { stops: BandStop[]; now: number; onPick(share: number): void }) {
+  if (stops.length === 0) return null;
+  return (
+    <div className="band-ticks" style={{ position: 'relative', height: 16, margin: '-6px 11px 0' }}>
+      {stops.map((st) => {
+        const on = Math.abs(st.share - now) < 0.0006;
+        return (
+          <button key={st.share} type="button" title={`${st.label} · ${st.hint}`} aria-label={`Band ends at: ${st.label}`} aria-pressed={on} onClick={() => onPick(st.share)}
+            style={{ position: 'absolute', left: `${((st.share * 100 - 10) / 50) * 100}%`, top: 0, width: 16, height: 16, marginLeft: -8, padding: 0, border: 0, background: 'transparent', cursor: 'pointer' }}>
+            <span aria-hidden="true" style={{ display: 'block', width: 2, height: 8, margin: '0 auto', borderRadius: 1, background: on ? 'var(--accent)' : 'var(--text-2)' }} />
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -244,6 +277,9 @@ export function BodyChapter() {
     ? [['Thin', 1, 'Light, modern'], ['Classic', 0.6, 'The usual plinth'], ['Heavy', 0.15, 'Steady as a rock']]
     : [['Slim', 1, 'As slim as the parts allow'], ['Standard', 0.65, 'Most gear'], ['Chunky', 0.2, 'Club tank']];
   const heightAt = (v: number): number => Math.round(slimMax - (slimMax - slimMin) * v);
+  // LINK13: where the raised band's edge can end without cutting a part, and what it cuts now (a loaded build)
+  const bandAt = shape.raised ? bandStops(build, resolved) : [];
+  const bandCut = bandCuts(resolved).map((m) => partName(m.def.name));
 
   const groups: Record<BodyGroup, ReactNode> = {
     size: (
@@ -332,12 +368,25 @@ export function BodyChapter() {
             { value: 'wedge', label: 'Ramp', hint: 'Slopes up to the back', art: <SideArt h={12} rear="wedge" /> },
             { value: 'step', label: 'Step', hint: 'A raised shelf', art: <SideArt h={12} rear="step" /> },
           ]}
-          onPick={(v) => (v === 'none' ? set({ rearRise: 0 }) : set({ rearRiseShape: v as 'wedge' | 'step', rearRise: shape.rearRise || 18, rearRiseDepth: shape.rearRiseDepth || 0.28 }))}
+          // LINK13: Ramp and Step start at the first stop (an edge in a gap between rows of parts); the store snaps it
+          onPick={(v) => (v === 'none' ? a.setRaisedRear({ rise: 0 }) : a.setRaisedRear({ shape: v as 'wedge' | 'step', rise: shape.rearRise || 18, depth: shape.raised ? shape.rearRiseDepth : firstBandStop(build, resolved) }))}
         />
         {shape.raised && (
           <>
-            <P k="rearRiseHeight"><Slider label="How much higher" value={Math.round(shape.rearRise)} min={2} max={80} step={1} unit="mm" onChange={(v, t) => set({ rearRise: v }, t)} /></P>
-            <P k="rearRiseDepth"><Slider label="How far forward" help="The share of the top that is raised, from the back edge." value={Math.round(shape.rearRiseDepth * 100)} min={10} max={60} step={1} unit="%" onChange={(v, t) => set({ rearRiseDepth: v / 100 }, t)} /></P>
+            <P k="rearRiseHeight"><Slider label="How much higher" value={Math.round(shape.rearRise)} min={2} max={80} step={1} unit="mm" onChange={(v, t) => a.setRaisedRear({ rise: v }, t)} /></P>
+            {bandCut.length > 0 && <p className="body-note" role="status">The band's edge runs through the {bandCut[0]}. Pick where it ends{mode === 'advanced' ? ': the ticks are the gaps between rows of parts' : ''}.</p>}
+            {mode === 'advanced' || bandAt.length === 0 ? (
+              <P k="rearRiseDepth">
+                <Slider label="How far forward" help={bandAt.length ? 'It stops in the gaps between rows of parts, so it never runs through one.' : 'Every edge here runs through a part: move the parts or pick None.'} value={Math.round(shape.rearRiseDepth * 100)} min={10} max={60} step={1} unit="%" onChange={(v, t) => a.setRaisedRear({ depth: v / 100 }, t)} />
+                <BandTicks stops={bandAt} now={shape.rearRiseDepth} onPick={(v) => a.setRaisedRear({ depth: v })} />
+              </P>
+            ) : (
+              <PicTiles
+                label="What sits on the band" param="rearRiseDepth"
+                options={bandAt.map((st) => ({ value: st.share, label: st.label, hint: st.hint, art: <BandArt share={st.share} />, on: Math.abs(st.share - shape.rearRiseDepth) < 0.0006 }))}
+                onPick={(v) => a.setRaisedRear({ depth: v })}
+              />
+            )}
           </>
         )}
       </Group>

@@ -9,6 +9,7 @@ import Inspector from '../Inspector';
 import { PartPicture } from '../partPicture';
 import { MoreButton } from '../menu/MoreButton';
 import { autoArrangeWithToast, estimateMove, plainName, showUndoToast } from '../Toast';
+import { useUi } from '../uiState';
 import { applyDeckSymmetry, deckSymmetryOf } from './symmetry';
 import { LAST_OUT, addOnDecks, powerOptions, setChannelCount, toggleKind } from './actions';
 import { PartChoices } from './Choices';
@@ -150,12 +151,20 @@ export function BuildRail({ chapters }: { chapters: Chapters }) {
 const isDeckPart = (type: string): boolean => getModuleDef(type)?.scope === 'deck';
 
 /** Little top view of a board with n decks: circles for jogs, a strip in the middle from two decks up. */
-function DeckArt({ n, mirrored }: { n: number; mirrored?: boolean }) {
+/**
+ * A deck count drawn small: jogs with their tempo fader beside them. Round 13: `switched` (four decks on two jogs)
+ * puts a two-way deck switch under each jog, so the "4 decks" tile no longer looks like "2 decks"; the tempo fader
+ * keeps clear of its jog at every count (four small jogs read as letters before).
+ */
+function DeckArt({ n, mirrored, switched }: { n: number; mirrored?: boolean; switched?: boolean }) {
   const cols = Math.min(n, 4);
   const w = 84, h = 44;
   const slot = (w - 8) / (cols + (cols > 1 ? 0.5 : 0));
   const xs: number[] = [];
   for (let i = 0; i < cols; i++) xs.push(4 + slot * (i + 0.5) + (cols > 1 && i >= cols / 2 ? slot * 0.5 : 0));
+  // four jogs side by side have no room for a fader beside each: bigger jogs alone read better at this size
+  const crowded = cols > 2;
+  const r = Math.min(slot * (crowded ? 0.38 : 0.3), 10);
   return (
     <svg className="deck-art" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
       <rect x="0.5" y="0.5" width={w - 1} height={h - 1} rx="6" fill="var(--fill)" stroke="var(--border)" />
@@ -163,11 +172,17 @@ function DeckArt({ n, mirrored }: { n: number; mirrored?: boolean }) {
       {xs.map((x, i) => {
         const right = cols > 1 && i >= cols / 2;
         const flip = mirrored && right ? -1 : 1;
+        const bar = 3;
         return (
           <g key={i}>
-            <circle cx={x} cy={h / 2 - 3} r={Math.min(slot * 0.32, 11)} fill="var(--bg)" stroke="var(--text-2)" strokeWidth="1.2" />
-            <rect x={x + flip * Math.min(slot * 0.34, 12) - 1.5} y={h / 2 - 9} width="3" height="12" rx="1.5" fill={mirrored === undefined ? 'var(--border-strong)' : 'var(--accent)'} />
-            <rect x={x - 6} y={h - 10} width="12" height="4" rx="1" fill="var(--border-strong)" />
+            <circle cx={x} cy={h / 2 - 3} r={r} fill="var(--bg)" stroke="var(--text-2)" strokeWidth="1.2" />
+            {!crowded && <rect x={x + flip * (r + 2.5 + bar / 2) - bar / 2} y={h / 2 - 3 - r * 0.8} width={bar} height={r * 1.6} rx={bar / 2} fill={mirrored === undefined ? 'var(--border-strong)' : 'var(--accent)'} />}
+            {switched ? (
+              <g>
+                <rect x={x - 7} y={h - 10} width="6" height="4" rx="1" fill="var(--accent)" />
+                <rect x={x + 1} y={h - 10} width="6" height="4" rx="1" fill="var(--border-strong)" />
+              </g>
+            ) : <rect x={x - Math.min(6, r * 0.9)} y={h - 10} width={Math.min(12, r * 1.8)} height="4" rx="1" fill="var(--border-strong)" />}
           </g>
         );
       })}
@@ -209,12 +224,14 @@ function DecksWidget({ resolved }: { resolved: ResolvedBuild }) {
   const setCount = (v: number | 'sep4'): void => {
     if (v === tile) return;
     const r = useBuilder.getState().setDeckCount(v === 'sep4' ? 4 : v, v === 'sep4' ? 'separate' : 'switch');
-    if (r.message) showUndoToast(r.message, Boolean(r.refused));
+    // round 13: a refusal changed nothing, so it offers no Undo (it used to undo the change before it)
+    if (r.refused) { if (r.message) useUi.getState().showToast(r.message); }
+    else if (r.message) showUndoToast(r.message);
   };
   const setSymmetry = (mode: 'mirrored' | 'same'): void => {
     const before = useBuilder.getState().build;
     const res = applyDeckSymmetry(mode);
-    if (!res.ok) { if (res.message) showUndoToast(res.message, true); return; }
+    if (!res.ok) { if (res.message) useUi.getState().showToast(res.message); return; }
     showUndoToast(`${res.message || (mode === 'mirrored' ? 'The right-hand decks now mirror the left' : 'Every deck now has the same layout')}${estimateMove(before)}`);
   };
   const counts: Array<number | 'sep4'> = [...[...new Set([1, 2, 4, count].filter((n) => n > 0))].sort((a, b) => a - b), 'sep4'];
@@ -222,10 +239,10 @@ function DecksWidget({ resolved }: { resolved: ResolvedBuild }) {
   return (
     <div className="chapter-block">
       <BigTiles
-        label="How many decks" value={tile}
+        label="How many decks" value={tile} param="deckCount"
         options={counts.map((n) => n === 'sep4'
           ? { value: n, label: '4 separate jogs', hint: 'A jog for every deck: a much wider board', art: <DeckArt n={4} /> }
-          : { value: n, label: `${n} ${n === 1 ? 'deck' : 'decks'}`, hint: HINT[n], art: <DeckArt n={n === 4 ? 2 : n} /> })}
+          : { value: n, label: `${n} ${n === 1 ? 'deck' : 'decks'}`, hint: HINT[n], art: <DeckArt n={n === 4 ? 2 : n} switched={n === 4} /> })}
         onPick={setCount}
       />
       {count >= 2 && (
@@ -430,7 +447,7 @@ function AddOffer({ offer, decks }: { offer: ChapterAdd; decks: number[] }) {
 }
 
 /** How long after a guided choice the camera turns back to the part: after the stage's own re-frame of a resized body. */
-export const CHOICE_LOOK_MS = 420;
+export const CHOICE_LOOK_MS = 140;
 /** The parts a guided choice looks at: one deck's set (the other decks change with it), every channel or shared part. */
 export function choiceView(modules: ResolvedModule[]): string[] {
   const decks = modules.filter((m) => m.def.scope === 'deck').map((m) => m.placed.deck ?? 1);

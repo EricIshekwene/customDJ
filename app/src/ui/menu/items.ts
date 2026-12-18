@@ -11,7 +11,7 @@ import type { Build } from '../../core/types';
 import { jump } from '../command/run';
 import { useTools } from '../command/state';
 import type { MenuTarget } from '../command/state';
-import { autoArrangeWithToast, estimateMove, fitBodyWithToast, removeEngravingWithToast, removeWithToast, showUndoToast } from '../Toast';
+import { autoArrangeWithToast, duplicateWithToast, estimateMove, fitBodyWithToast, removeEngravingWithToast, removeWithToast, showUndoToast } from '../Toast';
 import { useUi } from '../uiState';
 
 export interface MenuItem { id: string; label: string; enabled: boolean; reason?: string; danger?: boolean; keys?: string; divider?: boolean; /** a title line for the rows under it (a second level, shown in place) */ heading?: boolean }
@@ -151,6 +151,12 @@ export function runItem(item: MenuItem, target: MenuTarget): void {
     else jump({ chapter: 'body' });
     return;
   }
+  // round 13: one toast for every Duplicate, in the store's words when the copy joined another deck or channel
+  if (role === 'duplicate' && target.kind === 'part' && target.id) {
+    const copy = duplicateWithToast(target.id);
+    if (copy) jump({ moduleId: copy });
+    return;
+  }
   if (role === 'delete') {
     if (target.kind === 'engraving' && target.id) removeEngravingWithToast(target.id);
     else if (target.id) removeWithToast(target.id);
@@ -194,7 +200,7 @@ export function runItem(item: MenuItem, target: MenuTarget): void {
     else if (freshId && now.build.engravings.length > before.engravings.length) jump({ chapter: 'engraving', moduleId: freshId });
     if (useUi.getState().toast === toastBefore) {
       const done = role === 'engrave' ? 'Engraving added. Type your text in the panel.'
-        : role === 'duplicate' ? 'Duplicated' : role === 'rotate' ? 'Rotated' : role === 'nudge' ? 'Nudged to the grid'
+        : role === 'rotate' ? 'Rotated' : role === 'nudge' ? 'Nudged to the grid'
         : res?.message || `Done: ${item.label.charAt(0).toLowerCase()}${item.label.slice(1)}`;
       if (now.build !== before) showUndoToast(`${res?.message && role !== 'engrave' ? res.message : done}${estimateMove(before)}`);
       else if (!res?.goTo) say(role === 'nudge' ? 'Already on the grid.' : res?.message || 'Nothing to change.');
@@ -204,12 +210,6 @@ export function runItem(item: MenuItem, target: MenuTarget): void {
   // local list, no core menu yet
   const id = target.id ?? '';
   if (role === 'engrave') { startEngraving(target); return; }
-  if (role === 'duplicate') {
-    const copy = s.duplicateModule(id);
-    if (copy) showUndoToast(`Duplicated${estimateMove(before)}`);
-    else useUi.getState().showToast(useBuilder.getState().lastLayout?.message || 'No room for a copy. Remove a part first.');
-    return;
-  }
   if (role === 'rotate') { s.rotateModule(id); showUndoToast('Rotated'); return; }
   if (role === 'nudge') {
     const m = s.build.modules.find((x) => x.id === id);

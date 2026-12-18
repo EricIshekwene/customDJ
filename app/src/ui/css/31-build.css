@@ -189,3 +189,7 @@
 .panel[data-compact="true"] .rail-tab[data-chapter="all"] .rail-icon { display: grid; }
 .panel[data-compact="true"] .rail-tab[data-chapter="all"] .rail-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .panel[data-compact="true"] .rail-tab[data-chapter="all"] { padding: 0 10px; }
+
+/* Round 13 (FIX13-UI): the deck count tiles (1, 2, 4 on two jogs, 4 separate jogs) two by two, so the fourth tile no
+   longer sits alone under three and every hint reads in full (slot GB.B2.mirror, the same tile grid) */
+.choice[data-param="deckCount"] .choice-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }

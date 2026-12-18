@@ -1,4 +1,4 @@
-import type { Capability, FaderPrim, ModuleDef, Primitive } from '../../types';
+import type { Capability, EncoderPrim, FaderPrim, ModuleDef, Primitive } from '../../types';
 import { FADER_BODY, FADER_END } from '../../primitives';
 import { bool, color, colorOr, num, opt, range, select, str, toggle } from '../helpers';
 import { GAP, LEG, btn, clamp, finish, oneOf } from './shared';
@@ -17,23 +17,28 @@ export const tempo: ModuleDef = {
   origin: 'Club media players and record decks',
   suggestedFor: ['controller', 'player', 'turntable'],
   params: [
+    // round 13 (LIB12 catalog gap): controllers without pitch faders (Kontrol S8 and Twitch styles) set the tempo with an endless knob
+    select('control', 'Tempo control', 'Layout', 'fader', [
+      opt('fader', 'Fader', 'A slider: the usual tempo control.'),
+      opt('encoder', 'Encoder knob', 'An endless knob that steps the tempo up or down. Push it to snap back to the track\'s own tempo. Saves a lot of room.'),
+    ], { help: 'A slider, or an endless knob that steps the tempo and saves room, as on units built without pitch faders.' }),
     select('travel', 'Fader length', 'Size', 'standard', [
       opt('short', 'Short 45 mm', 'Saves space. Fine with sync, fiddly for manual beatmatching.'),
       opt('standard', 'Standard 60 mm', 'The usual controller length.'),
       opt('long', 'Long 100 mm', 'Club player length: 0.02% steps are easy to hit.'),
       opt('custom', 'Custom', 'Set the exact travel.'),
-    ], { help: 'How far the cap slides. Long faders make small tempo changes much easier.' }),
+    ], { help: 'How far the cap slides. Long faders make small tempo changes much easier.', visibleIf: { key: 'control', in: ['fader'] } }),
     range('travelMm', 'Exact travel', 'Size', 60, 20, 130, 1, 'mm', { visibleIf: { key: 'travel', in: ['custom'] } }),
     select('tech', 'Fader type', 'Feel', 'conductive-plastic', [
       opt('carbon', 'Carbon', 'Budget track. Wears faster.'),
       opt('conductive-plastic', 'Conductive plastic', 'Smooth pro fader with a long life.'),
       opt('magnetic', 'Magnetic', 'Contactless: nothing to wear out, the most precise.'),
-    ]),
-    toggle('detent', 'Centre click', 'Feel', false, { help: 'A click at 0%. Easy to find zero, but many DJs prefer none so small nudges around zero stay smooth.' }),
+    ], { visibleIf: { key: 'control', in: ['fader'] } }),
+    toggle('detent', 'Centre click', 'Feel', false, { help: 'A click at 0%. Easy to find zero, but many DJs prefer none so small nudges around zero stay smooth.', visibleIf: { key: 'control', in: ['fader'] } }),
     select('orientation', 'Direction', 'Layout', 'vertical', [
       opt('vertical', 'Vertical', 'Pull toward you to speed up, like every club deck.'),
       opt('horizontal', 'Horizontal', 'Lies along the top edge. Saves depth on small builds.'),
-    ]),
+    ], { visibleIf: { key: 'control', in: ['fader'] } }),
     toggle('rangeButton', 'Tempo range button', 'Extras', true, { help: 'Switches the fader between ±6, ±10, ±16% and wide.' }),
     toggle('keylock', 'Key lock button', 'Extras', true, { help: 'Master tempo: change speed without changing the musical key.' }),
     toggle('pitchBend', 'Pitch bend − / +', 'Extras', false, { help: 'Hold to briefly slow down or speed up, like touching the side of a record.' }),
@@ -50,6 +55,7 @@ export const tempo: ModuleDef = {
     ], { help: 'A thin line of light beside the slot, so you can find the fader in the dark.' }),
   ],
   layout(p, ctx) {
+    const encoder = str(p, 'control', 'fader') === 'encoder';
     const preset = str(p, 'travel', 'standard');
     const travel = clamp(preset === 'custom' ? num(p, 'travelMm', 60) : TRAVEL[preset] ?? 60, 20, 130);
     const horizontal = str(p, 'orientation', 'vertical') === 'horizontal';
@@ -76,7 +82,22 @@ export const tempo: ModuleDef = {
     };
     const prims: Primitive[] = [];
 
-    if (!horizontal) {
+    if (encoder) {
+      // round 13: an endless tempo knob (push = back to the track's own tempo), its helper buttons in a row above it
+      // and the bend pair below, as on controllers without pitch faders
+      const D = 16;
+      const knob: EncoderPrim = { id: 'tempo', kind: 'encoder', x: 0, y: 0, diameter: D, height: 14, push: true, stepped: true, cap: 'soft-touch', role: 'tempo', legend: ctx.base === 'turntable' ? 'PITCH' : 'TEMPO', legendPos: 'above' };
+      const row: Array<{ w: number; make: (x: number, y: number) => Primitive }> = [];
+      if (hasRange) row.push({ w: BW, make: mk.range });
+      if (keylock) row.push({ w: BW, make: mk.key });
+      if (reset) row.push({ w: BW, make: mk.reset });
+      const total = row.reduce((a, r) => a + r.w, 0) + Math.max(0, row.length - 1) * GAP;
+      let x = -total / 2;
+      for (const r of row) { prims.push(r.make(x + r.w / 2, BH / 2)); x += r.w + GAP; }
+      const ky = (row.length ? BH + GAP : 0) + LEG + D / 2;
+      prims.push({ ...knob, y: ky });
+      if (bend) prims.push(mk.minus(-(SW + GAP) / 2, ky + D / 2 + GAP + BH / 2), mk.plus((SW + GAP) / 2, ky + D / 2 + GAP + BH / 2));
+    } else if (!horizontal) {
       // club player column: range and key lock above the slot, reset and the bend pair below it
       let y = 0;
       if (hasRange) { prims.push(mk.range(0, y + BH / 2)); y += BH + GAP; }

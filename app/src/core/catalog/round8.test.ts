@@ -382,11 +382,11 @@ describe('wording', () => {
 describe('prices: the templates did not move', () => {
   /** rounded total, parts and assembly of every template, measured before round 8 (the same numbers round 7 pinned) */
   const BEFORE: Record<string, [number, number, number]> = {
-    'ctl-essentials': [960, 444.02, 75.9], 'ctl-performance': [1760, 855.74, 96.6], 'ctl-battle': [2120, 1071.4, 76.2], // round 12: taller bodies, end caps and panels are priced
+    'ctl-essentials': [960, 444.02, 75.9], 'ctl-performance': [1760, 855.74, 96.6], 'ctl-battle': [1710, 850, 76.2], // round 12: taller bodies, end caps and panels are priced; round 13: motorized platters +$80 a deck (was 150)
     'ctl-pocket': [570, 244.88, 63.9], 'ply-club': [1110, 540.88, 59.2], 'ply-compact': [810, 380.17, 55],
     // R5-7 (round 9): mix-battle 10 mm wider so its back sockets fit (was 890, 428.87)
-    'mix-club': [900, 427.85, 60.5], 'mix-battle': [900, 433.99, 54.5], 'mix-rotary': [710, 329.72, 52.7],
-    'tt-direct': [1480, 749.7, 52], 'add-pads': [360, 141.6, 52.4],
+    'mix-club': [900, 427.85, 60.5], 'mix-battle': [750, 352.59, 54.5] /* round 13: magnetic line faders priced as line faders */, 'mix-rotary': [710, 329.72, 52.7],
+    'tt-direct': [1350, 679.7, 52] /* round 13: motor adder 80 */, 'add-pads': [360, 141.6, 52.4],
   };
   it('to the cent', () => {
     for (const t of TEMPLATES) {

@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useBuilder } from '../core/store';
 import { checkWords } from '../core/rules';
 import { usePlay } from '../play/store';
-import type { Severity } from '../core/types';
 import { fixesOf, openIssue, useCheck } from './check';
 import type { RichIssue, RichVerdict } from './check';
 import { IconAlert, IconCheck, IconClose, IconError, IconInfo, IconPlus } from './icons';
@@ -87,13 +86,24 @@ export function BuildCheckPill() {
   );
 }
 
-const SEVERITIES: Array<{ id: Severity; label: string }> = [
+/** The groups of the list, in order. Round 13: a suggestion behind one of the build's limits (`Issue.limit`, CORE12)
+ *  is listed under "Limits", apart from the suggestions: it is what the build leaves out, not advice. */
+type Group = 'error' | 'warning' | 'limit' | 'info';
+const GROUPS: Array<{ id: Group; label: string }> = [
   { id: 'error', label: 'Needs fixing' },
   { id: 'warning', label: 'Worth a look' },
+  { id: 'limit', label: 'Limits' },
   { id: 'info', label: 'Suggestions' },
 ];
+/** The limit an item names, or '' for any other item. */
+export const limitOf = (issue: RichIssue): string => {
+  const l = (issue as { limit?: unknown }).limit;
+  return issue.severity === 'info' && typeof l === 'string' && l.trim() ? l.trim() : '';
+};
+/** Which group of the list an item goes in. */
+export const issueGroupOf = (issue: RichIssue): Group => (limitOf(issue) ? 'limit' : issue.severity);
 
-const SeverityIcon = ({ severity }: { severity: Severity }) =>
+const SeverityIcon = ({ severity }: { severity: RichIssue['severity'] }) =>
   severity === 'error' ? <IconError size={18} /> : severity === 'warning' ? <IconAlert size={18} /> : <IconInfo size={18} />;
 
 /** The two ways forward from an empty board: the add-a-part sheet, or the Base step with its ready-made layouts. */
@@ -116,7 +126,7 @@ function IssueRow({ issue, onOpen }: { issue: RichIssue; onOpen?(): void }) {
   const fixes = fixesOf(issue);
   return (
     <motion.li
-      layout className="issue" data-severity={issue.severity}
+      layout className="issue" data-severity={issue.severity} data-group={issueGroupOf(issue)}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       onPointerEnter={() => a.setHighlight(issue.moduleIds ?? [])}
       onPointerLeave={() => a.setHighlight([])}
@@ -159,7 +169,9 @@ function CompleteBanner({ verdict }: { verdict: RichVerdict }) {
   const all = tone === 'ok' && rows.every((r) => r === 'done');
   const left = rows.filter((r) => r === 'optional').length;
   const x = verdict as Extra;
-  const limits = Array.isArray(x.limits) ? x.limits.filter((l): l is string => typeof l === 'string' && l.trim().length > 0) : [];
+  // the limits the list below already shows under "Limits" are not repeated here
+  const listed = new Set(verdict.issues.map(limitOf).filter(Boolean));
+  const limits = Array.isArray(x.limits) ? x.limits.filter((l): l is string => typeof l === 'string' && l.trim().length > 0 && !listed.has(l.trim())) : [];
   const headline = typeof x.headline === 'string' && x.headline.trim() ? x.headline.trim() : 'Playable, with limits';
   return (
     <div className="empty" data-banner={all ? 'complete' : 'limits'}>
@@ -168,6 +180,7 @@ function CompleteBanner({ verdict }: { verdict: RichVerdict }) {
         <p className="empty-title">{all ? 'This build works. Nice.' : `${headline}.`}</p>
         {all ? <p className="empty-text">Every deck, channel and connection it needs is in place.</p>
           : limits.length > 0 ? <ul className="empty-limits">{limits.map((l) => <li key={l}>{l}</li>)}</ul>
+          : listed.size > 0 ? <p className="empty-text">What it leaves out is listed under Limits.</p>
           : <p className="empty-text">{left > 0 ? 'Some optional parts are not fitted. The essentials list shows which.' : 'The essentials list shows what is left out.'}</p>}
       </div>
     </div>
@@ -180,11 +193,11 @@ export function IssueList({ verdict, onOpen }: { verdict: RichVerdict; onOpen?()
   return (
     <div className="issues">
       {verdict.issueCount === 0 && <CompleteBanner verdict={verdict} />}
-      {SEVERITIES.map((sev) => {
-        const list = verdict.issues.filter((i) => i.severity === sev.id);
+      {GROUPS.map((sev) => {
+        const list = verdict.issues.filter((i) => issueGroupOf(i) === sev.id);
         if (!list.length) return null;
         return (
-          <section key={sev.id}>
+          <section key={sev.id} data-group={sev.id}>
             <h4 className="issues-head" data-severity={sev.id}>{sev.label}<span className="num">{list.length}</span></h4>
             <ul className="issue-list">
               <AnimatePresence initial={false}>

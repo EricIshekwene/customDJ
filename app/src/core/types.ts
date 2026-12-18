@@ -732,6 +732,17 @@ export interface ResolvedModule {
   drop: number;
   /** id of the section under the part's centre (top face only), when there is one */
   sectionId?: string;
+  /**
+   * LINK13: true when the part lies wholly on the raised band at the back (top face only; `core/links/edge`).
+   * A part the band's edge runs through is NOT on the band (`fit.band-cuts` names it).
+   */
+  onBand?: boolean;
+  /**
+   * LINK13: mm the part's base sits above the main plate, as the 3D view draws it: on the band, the band's height under
+   * the part's back edge (`bandLiftAt`); otherwise `-drop` (a recessed panel lowers it), except in a panel the band
+   * reaches over (drawn flush: 0); on the rear wall, the band's rise; on the front wall 0. Always set by `resolveModule`.
+   */
+  lift?: number;
 }
 
 export interface ResolvedBuild {
@@ -748,6 +759,43 @@ export interface ResolvedBuild {
   deckCaps: Record<number, Set<Capability>>;
   channelCaps: Record<number, Set<Capability>>;
   globalCaps: Set<Capability>;
+}
+
+/* ------------------------------------------------------------------ */
+/* Linked parts (LINK13, session/LINKED-PARTS.md; code in core/links)   */
+/* ------------------------------------------------------------------ */
+
+/** what kind of edit a store action made; the settle pass runs the links that watch it (round 14) */
+export type EditKind =
+  | 'chassis' | 'band' | 'size' | 'height' | 'tilt' | 'sections' | 'param' | 'move' | 'rotate' | 'assign' | 'add' | 'remove'
+  | 'decks' | 'symmetry' | 'arrange' | 'engraving' | 'look' | 'system' | 'load' | 'other';
+
+/** the edit that `commit` is settling: the current selection, which wins over everything but buildable (LINKED-PARTS 4.2) */
+export interface Edit {
+  kind: EditKind;
+  /** the parts or engravings the edit touched */
+  ids?: string[];
+  /** the field it changed, e.g. 'rearRiseDepth' or a ParamDef key */
+  field?: string;
+  /** a slider scrub between beginGesture() and endGesture() (commit's `transient`): only cheap links run */
+  scrub?: boolean;
+  /** Advanced mode and a direct action: kept as an override (round 14) */
+  forced?: boolean;
+}
+
+/** a link that does not hold: "The band edge cuts the deck screen" */
+export interface Breach { link: string; ids: string[]; says: string }
+
+/** what the settle pass did after one edit: one toast line, the parts to highlight, one undo step (commit's) */
+export interface SettleReport {
+  /** the links (today: the steps commit always ran) that changed the build, in the order they ran */
+  changed: string[];
+  /** parts a link moved or resized, to highlight (none yet in round 13) */
+  ids: string[];
+  /** one sentence for the toast, '' when there is nothing to say */
+  said: string;
+  /** breaches left in place (forced, loaded, or no repair); none are collected yet in round 13 */
+  left: Breach[];
 }
 
 /* ------------------------------------------------------------------ */

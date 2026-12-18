@@ -156,7 +156,9 @@ function fitCamera(corners, W, D, fov, extra = []) {
   const shoot = async (cam, file) => {
     const place = () => page.evaluate(async ({ cam, W, D }) => {
       const c = window.__stage.controls; const camera = c.camera;
-      camera.fov = cam.fov; camera.near = 10; camera.far = 200000; camera.updateProjectionMatrix();
+      // round 13: near and far follow the distance (near 10 at ~4.5 m left about 0.12 mm of depth per step: the record and the
+      // platter top 0.16 mm under it fought, and deck 2's record showed grey shards)
+      camera.fov = cam.fov; camera.near = Math.max(10, cam.dist * 0.35); camera.far = cam.dist * 4; camera.updateProjectionMatrix();
       c.minDistance = 1; c.maxDistance = 1e6;
       const plate = window.__stage.plate; const y = plate && plate.normal && Math.abs(plate.normal.y) > 0.5 ? -plate.constant / plate.normal.y : 0;
       const sp = Math.sin(cam.polar);

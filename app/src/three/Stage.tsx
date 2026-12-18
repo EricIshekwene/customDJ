@@ -7,6 +7,7 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore
 import * as THREE from 'three';
 import { artworkVersion, subscribeArtwork } from '../core/artwork';
 import { rectsOverlap } from '../core/resolve';
+import { panelUnderBand } from '../core/links/edge';
 import { bodyShape, surfaceOf } from '../core/defaults';
 import { useBuilder, useResolved } from '../core/store';
 import { deriveConnectors, socketsFit } from '../core/system';
@@ -15,18 +16,18 @@ import type { Chassis, ChassisSection, Engraving, Look, ResolvedBuild, ResolvedM
 import { useEngraveFocus } from '../ui/engraveFocus';
 import { useUi } from '../ui/uiState';
 import { ContextPointer, SurfaceLayer, engravingSize, gesture, partHits, surfaceMatrix } from './Surfaces';
-import { reducedMotion, useStageFocus } from './focus';
+import { reducedMotion, refitTarget, resizeFraming, useStageFocus } from './focus';
 import { OVERLAYS, visibleArea } from './view';
 import type { VisibleArea } from './view';
 import { deviceToWorld, feetOf, footSpots, rearLeg, tiltBox, tiltPivot, tiltRad } from './tilt';
 import { BodyLikeness } from './Likeness';
-import type { FocusTarget } from './focus';
+import type { FocusBody, FocusTarget } from './focus';
 import { riseOf, shellDims, shellGeo, socketGeos, trayGeo } from './Body';
 import type { ShellDims } from './Body';
 import { PrimView } from './Prims';
 import {
   BOX as BOXGEO, CYL, D2R, FLAT, SANS, basic, cachedBig, colorFar, demand, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, mix, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows, useStagePointer, wake,
-  DRIFT_S, driftSpeed, noseOf, noseAt, footWidthOf, ledDrive, haloDrive,
+  DRIFT_S, driftSpeed, noseOf, noseAt, footWidthOf, ledDrive, haloDrive, glossViewK,
 } from './shared';
 import { createFaceTextures, drawModulePrint, neverBlack, floorReflectionTex, grainTex, groundShadowTex, skinBase, socketsNaturalWidth, socketsTex, woodTex } from './textures';
 
@@ -362,6 +363,15 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
     const front = new THREE.Shape(), back = new THREE.Shape();
     // shape space is (x, -z): y up = towards the back
     front.moveTo(-x, -zh); front.lineTo(-x, -zf + cr); front.absarc(-x + cr, -zf + cr, cr, Math.PI, Math.PI * 1.5, false); front.lineTo(x - cr, -zf); front.absarc(x - cr, -zf + cr, cr, -Math.PI / 2, 0, false); front.lineTo(x, -zh); front.closePath();
+    // LINK13: a recessed panel wholly in front of the band keeps its opening in the front piece of the plate
+    for (const s of sunk) {
+      if (panelUnderBand(ch, s)) continue;
+      const r = sectionRect(s, ch.width, ch.depth, dims.lip + 1.4);
+      if (!r || r.z0 < zh) continue;
+      const hole = new THREE.Path();
+      hole.moveTo(r.x0, -r.z0); hole.lineTo(r.x0, -r.z1); hole.lineTo(r.x1, -r.z1); hole.lineTo(r.x1, -r.z0); hole.closePath();
+      front.holes.push(hole);
+    }
     back.moveTo(x, -zh); back.lineTo(x, -zb - cr); back.absarc(x - cr, -zb - cr, cr, 0, Math.PI / 2, false); back.lineTo(-x + cr, -zb); back.absarc(-x + cr, -zb - cr, cr, Math.PI / 2, Math.PI, false); back.lineTo(-x, -zh); back.closePath();
     const gf = finish(new THREE.ExtrudeGeometry(front, opts)), gb = finish(new THREE.ExtrudeGeometry(back, opts));
     const pos = gb.attributes.position as THREE.BufferAttribute;
@@ -382,7 +392,8 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
   const panels = useMemo(() => {
     const out: Array<{ s: ChassisSection; drop: number; panel: THREE.BufferGeometry; wall: THREE.BufferGeometry | null }> = [];
     for (const s of shape.sections) {
-      const drop = rise ? 0 : sectionDrop(s);
+      // LINK13: a recessed panel in front of the band keeps its drop; one the band reaches over is drawn flush
+      const drop = rise && panelUnderBand(ch, s) ? 0 : sectionDrop(s);
       const ownFinish = !!s.finish && s.finish !== ch.faceFinish;
       if (!drop && !ownFinish) continue;
       const r = sectionRect(s, ch.width, ch.depth, dims.lip + 1.4);
@@ -397,7 +408,7 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
       out.push({ s, drop, panel: g, wall: drop ? sectionWallGeo(r, b, -drop) : null });
     }
     return out;
-  }, [secKey, ch.width, ch.depth, dims.lip, !!rise, ch.faceFinish]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [secKey, ch.width, ch.depth, dims.lip, rise, ch.faceFinish]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { for (const q of panels) { q.panel.dispose(); q.wall?.dispose(); } }, [panels]);
   // round 9: mixer noses (`sections[].frontExtend`): blocks proud of the front wall, in the section's colour on top
   const noses = useMemo(() => {
@@ -426,15 +437,15 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
     bodyMat.setValues({ ...surfaceParams(ch.material, ch.finish), bumpMap: grain ? grainTex(0.14) : null, bumpScale: grain });
     // near-black gear is painted or powder-coated metal: as a pure metal a dark shell has no diffuse light at all and its walls go black
     if (luminance(ch.color) < 0.08 && ch.finish !== 'brushed' && ch.finish !== 'anodized') { bodyMat.metalness = Math.min(bodyMat.metalness, 0.25); bodyMat.roughness = Math.min(bodyMat.roughness, 0.7); }
-    // gloss shells: a lacquer coat and a stronger studio reflection
-    bodyMat.envMapIntensity = ch.finish === 'gloss' ? 1.75 : 1.1;
+    // gloss shells: a lacquer coat (round 13: the studio reflection is scaled by the view, below)
     if (ch.finish === 'gloss') { bodyMat.clearcoat = Math.max(bodyMat.clearcoat, 0.9); bodyMat.clearcoatRoughness = Math.min(bodyMat.clearcoatRoughness, 0.06); }
+    bodyMat.userData.gloss = ch.finish === 'gloss';
     bodyMat.needsUpdate = true;
   }, [bodyMat, ch.material, ch.finish, luminance(ch.color) < 0.08]); // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => {
     faceMat.setValues({ ...surfaceParams(ch.faceMaterial, ch.faceFinish), map: face.map, bumpMap: face.bump, bumpScale: 0.7 });
-    faceMat.envMapIntensity = ch.faceFinish === 'gloss' ? 1.7 : 1.1;
     if (ch.faceFinish === 'gloss') { faceMat.clearcoat = Math.max(faceMat.clearcoat, 0.9); faceMat.clearcoatRoughness = Math.min(faceMat.clearcoatRoughness, 0.07); }
+    faceMat.userData.gloss = ch.faceFinish === 'gloss';
     faceMat.needsUpdate = true;
   }, [faceMat, face, ch.faceMaterial, ch.faceFinish]);
   // panels with their own finish share the plate's canvas (so skins and engravings run across them) under a different surface
@@ -443,13 +454,36 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
     const m = new Map<string, THREE.MeshPhysicalMaterial>();
     for (const f of finishKey ? finishKey.split(',') : []) {
       const mat = new THREE.MeshPhysicalMaterial({ color: '#ffffff', ...surfaceParams(ch.faceMaterial, f as Chassis['faceFinish']), map: face.map, bumpMap: face.bump, bumpScale: 0.7 });
-      mat.envMapIntensity = f === 'gloss' ? 1.7 : 1.1;
       if (f === 'gloss') { mat.clearcoat = 0.9; mat.clearcoatRoughness = 0.07; }
+      mat.userData.gloss = f === 'gloss';
       m.set(f, mat);
     }
     return m;
   }, [finishKey, face, ch.faceMaterial]);
   useEffect(() => () => { for (const m of finishMats.values()) m.dispose(); }, [finishMats]);
+  // round 13: gloss tops stay readable from above. The shell, the plate and the panels take the studio light through
+  // envMats (envK 1 = as before); a gloss one reflects less of it the more squarely the camera looks down on the top
+  // (glossViewK), so from the Top view it keeps its colour instead of mirroring the overhead softbox.
+  const glossMats = useMemo(() => [bodyMat, faceMat, ...finishMats.values()], [bodyMat, faceMat, finishMats]);
+  useEffect(() => {
+    for (const m of glossMats) { m.userData.envK = 1; envMats.add(m); }
+    wake(2);
+    return () => { for (const m of glossMats) envMats.delete(m); };
+  }, [glossMats]);
+  useFrame(({ camera }) => {
+    camera.getWorldDirection(glossDir);
+    glossUp.set(0, 1, 0).applyAxisAngle(AXIS_X, live.tilt);
+    const k = glossViewK(-glossDir.dot(glossUp));
+    let changed = false;
+    for (const m of glossMats) {
+      const want = m.userData.gloss ? k : 1;
+      if (Math.abs(want - ((m.userData.envK as number | undefined) ?? 1)) < 0.004) continue;
+      m.userData.envK = want;
+      if (m.envMap) m.envMapIntensity = want;
+      changed = true;
+    }
+    if (changed) wake();
+  });
   // redraw the faceplate canvas on the next animation frame after the relevant state changed
   const pending = useRef<{ ch: Chassis; e: Engraving[] } | null>(null);
   const engr = r.build.engravings;
@@ -913,11 +947,10 @@ function Modules({ r }: { r: ResolvedBuild }) {
       {r.modules.map((rm) => {
         const wall = wallOf(rm);
         (rm as ResolvedModule & { __bad?: boolean }).__bad = dragging && sel === rm.placed.id && r.modules.some((o) => o !== rm && wallOf(o) === wall && rectsOverlap(rm.bounds, o.bounds));
-        const raised = !wall && rise && rm.bounds.y + rm.bounds.h / 2 < ch.depth * shape.rearRiseDepth;
-        const wedge = raised && shape.rearRiseShape === 'wedge';
-        // a part sits at its section's height (recessed = lower); a rear-wall part hangs from the top of a raised rear section
-        const drop = wall || rise ? 0 : Number((rm as { drop?: number }).drop) || 0;
-        const lift = wall ? (wall === 'rear' && rise ? shape.rearRise : 0) : raised ? rise!.at(rm.bounds.y - ch.depth / 2) : -drop;
+        // LINK13: core decides (resolve's `onBand` and `lift`, core/links/edge): a part wholly on the raised band sits on
+        // it (tipped along a ramp), a part in front keeps its panel's recess, a rear-wall part hangs from the band's top
+        const wedge = !wall && !!rise && !!rm.onBand && shape.rearRiseShape === 'wedge';
+        const lift = rm.lift ?? (wall ? 0 : -(Number((rm as { drop?: number }).drop) || 0));
         // round 9: a front-wall part in front of a mixer nose sits on the nose's face
         const out = wall === 'front' ? noseAt(ch, rm.bounds.x + rm.bounds.w / 2) : 0;
         return <ModuleGroup key={rm.placed.id} rm={rm} look={r.build.look} W={ch.width} D={ch.depth} face={wall ? neverBlack(ch.color) : skinBase(ch)}
@@ -934,6 +967,10 @@ function Modules({ r }: { r: ResolvedBuild }) {
 
 const camT = new THREE.Vector3();
 const camP = new THREE.Vector3();
+/** round 13: scratch vectors for the gloss-top view factor in ChassisBody */
+const glossDir = new THREE.Vector3();
+const glossUp = new THREE.Vector3();
+const AXIS_X = new THREE.Vector3(1, 0, 0);
 
 function CameraRig({ r }: { r: ResolvedBuild }) {
   const ref = useRef<CameraControls>(null);
@@ -1024,15 +1061,48 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     }
     goView(true);
   }, [view, frameNonce]); // eslint-disable-line react-hooks/exhaustive-deps
-  // gentle re-frame when the chassis size changes
+  // gentle re-frame when the chassis size changes. Round 13: a guided focus is kept (the camera flies on to the same
+  // parts, or the same whole face, at the new size); otherwise the whole unit is re-framed from the camera's current
+  // angle, so a side or top view the guide turned to stays put. The UI needs no re-focus after a resize.
   const sizeKey = `${ch.width}:${ch.depth}:${ch.height}:${ch.tilt}:${feetOf(ch)}`;
   const lastSize = useRef(sizeKey);
+  const lastBody = useRef<FocusBody>({ width: ch.width, depth: ch.depth, height: ch.height });
   useEffect(() => {
     if (lastSize.current === sizeKey) return;
     lastSize.current = sizeKey;
-    const t = setTimeout(() => goView(true), 260);
+    const before = lastBody.current;
+    lastBody.current = { width: ch.width, depth: ch.depth, height: ch.height };
+    const t = setTimeout(() => reframeAfterResize(before), 260);
     return () => clearTimeout(t);
   }, [sizeKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const reframeAfterResize = (before: FocusBody): void => {
+    const c = ref.current;
+    if (!c) return;
+    const fs = useStageFocus.getState();
+    if (resizeFraming(fs) === 'focus' && fs.target) {
+      const t = refitTarget(fs.target, before, latest.current.build.chassis);
+      // keep the stored target in step with the body (no nonce: this is not a new request)
+      if (t !== fs.target) useStageFocus.setState({ target: t });
+      const goal = goalFor(t);
+      const f = fly.current;
+      if (f && f.t < f.dur) {
+        // still on the way: steer the same flight to the new goal (no second ease-in)
+        let daz = (goal.az - f.from.az) % (Math.PI * 2);
+        if (daz > Math.PI) daz -= Math.PI * 2; else if (daz < -Math.PI) daz += Math.PI * 2;
+        f.to = { ...goal, az: f.from.az + daz };
+        wake(3);
+      } else flyTo(goal, !!t.orbit);
+      return;
+    }
+    measure();
+    // the angle the camera is at (or heading to), the whole unit at its new size
+    c.getTarget(camT, true); c.getPosition(camP, true);
+    camP.sub(camT);
+    const d = Math.max(1, camP.length());
+    const az = Math.atan2(camP.x, camP.z), polar = THREE.MathUtils.clamp(Math.acos(THREE.MathUtils.clamp(camP.y / d, -1, 1)), 0.0001, c.maxPolarAngle);
+    const bx = tiltBox(latest.current.build.chassis);
+    place(az, polar, fitDist(bx.w, bx.h, bx.d, az, polar), bx.cy, true, 0, bx.cz);
+  };
   useEffect(() => {
     const c = ref.current;
     if (!c) return;
@@ -1191,7 +1261,8 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
       x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + h);
     };
     for (const m of mods) if (((m as { face?: string }).face ?? 'top') === face) grow(m.bounds.x, m.bounds.y, m.bounds.w, m.bounds.h);
-    if (t.rect) grow(t.rect.x, t.rect.y, t.rect.w, t.rect.h);
+    if (t.whole) grow(0, 0, cc.width, face === 'top' ? cc.depth : cc.height);
+    else if (t.rect) grow(t.rect.x, t.rect.y, t.rect.w, t.rect.h);
     const wallH = cc.height;
     if (x0 > x1) { x0 = 0; y0 = 0; x1 = cc.width; y1 = face === 'top' ? cc.depth : wallH; } // nothing to frame on this face: the whole face
     const pad = Math.max(0, Number.isFinite(t.pad) ? (t.pad as number) : 45);

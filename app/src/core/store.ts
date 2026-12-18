@@ -18,10 +18,12 @@ import { deckSymmetry, isTidy, paramMakingRoom, scopeOf, withDeckSymmetry } from
 import { clearSpotOn, engravingBox } from './spots';
 import type { RoomResult } from './room';
 import { sectionPreset as presetSections, setSlimness as slimBuild } from './body';
+import { settle } from './links';
+import { firstBandStop, snapBand } from './links/band';
 import type { SectionPreset } from './body';
 import type {
   BaseKind, Build, Chassis, ChassisSection, Engraving, EngravingSurface, Fix, Look, ModuleFace, Params, ParamValue, PlacedModule, PriceBreakdown,
-  ModuleDef, Rect, ResolvedBuild, ResolvedModule, SystemSpec, Verdict,
+  ModuleDef, Rect, ResolvedBuild, ResolvedModule, SystemSpec, Verdict, Edit,
 } from './types';
 
 export type StepId = 'base' | 'layout' | 'look' | 'engrave' | 'system' | 'review';
@@ -1367,7 +1369,8 @@ export function dragReport(before: Build, after: Build): (LayoutReport & { drag:
 }
 
 /** after any change: engravings of parts that are gone go to the top panel, every other one stays on its surface */
-function keepEngravings(before: Build, made: Build): Build {
+/** commit's step "engravings" (core/links SETTLE_STEPS): the engravings of a part that is gone go to the top panel */
+export function keepEngravings(before: Build, made: Build): Build {
   if (!made.engravings.some((e) => !onTopSurface(e))) return made;
   return settleEngravings(engravingsToTop(before, made).build);
 }
@@ -1393,24 +1396,25 @@ export function styleLeft(before: Build, after: Build): { build: Build; message:
 }
 
 export const useBuilder = create<BuilderState>((set, get) => {
-  /** apply a build change, recording history unless transient */
-  const commit = (fn: (b: Build) => Build, transient = false): void => {
+  /**
+   * apply a build change, recording history unless transient. LINK13: the settle pass (core/links `settle`) runs
+   * inside, so every action gets the same linked behaviour and one undo step; `edit` says what the action changed
+   * (actions that pass none settle as `{ kind: 'other' }`).
+   */
+  const commit = (fn: (b: Build) => Build, transient = false, edit?: Edit): void => {
     const { build, past } = get();
     const made = fn(build);
     if (made === build) return;
-    // whatever changed the body size, the faceplate panels follow it (a no-op when the action already did it);
-    // engravings of a part that is gone move to the top panel, the others stay on their own surface
-    let next = keepEngravings(build, withScaledSections(build, made));
-    // R4-14: a real unit with fewer than a third of its own parts left is no longer "in the style of" it
-    const style = transient ? null : styleLeft(build, next);
-    if (style) next = style.build;
+    const settled = settle(build, made, { ...(edit ?? { kind: 'other' }), scrub: transient });
+    const next = settled.build;
+    const style = settled.report.changed.includes('style-left');
     save(next);
     if (transient) { set({ build: next }); return; }
     // an open gesture that has not changed anything yet already put this build on the stack: reuse that entry
     const reuse = gesture !== null && gesture.base === build && past[past.length - 1] === build;
     gesture = null;
     set({ build: next, past: reuse ? past : [...past.slice(-HISTORY_LIMIT + 1), build], future: [], gestureOpen: false });
-    if (style) set({ lastLayout: { ...layoutReport(build, next), changed: true, styleCleared: true, message: style.message } });
+    if (style) set({ lastLayout: { ...layoutReport(build, next), changed: true, styleCleared: true, message: settled.report.said } });
   };
   /** the build as it was when beginGesture() ran, and the redo stack it cleared */
   let gesture: { base: Build; future: Build[] } | null = null;
@@ -1675,15 +1679,19 @@ export const useBuilder = create<BuilderState>((set, get) => {
       ...(patch.style !== undefined ? { feet: patch.style === 'wedge' || patch.style === 'tall' ? patch.style : 'round' } : {}),
       ...(typeof patch.height === 'number' && Number.isFinite(patch.height) ? { feetHeight: clampNum(Math.round(patch.height), 0, 30) } : {}),
     }, gesture?.base), transient),
+    // LINK13: the band carries whole parts. Its edge snaps to a gap between rows of parts (core/links/band): a clean
+    // edge is kept as asked, one that would cut a part goes to the next stop in the direction it moved
     setRaisedRear: (patch, transient) => commit((b) => {
       const p: Partial<Chassis> = {};
       if (typeof patch.rise === 'number' && Number.isFinite(patch.rise)) p.rearRise = clampNum(Math.round(patch.rise), 0, 80);
-      if (typeof patch.depth === 'number' && Number.isFinite(patch.depth)) p.rearRiseDepth = Math.round(clampNum(patch.depth, 0, 0.6) * 100) / 100;
+      const was = Number(b.chassis.rearRiseDepth) || 0;
+      if (typeof patch.depth === 'number' && Number.isFinite(patch.depth)) p.rearRiseDepth = snapBand(b, clampNum(patch.depth, 0, 0.6), was);
       if (patch.shape === 'wedge' || patch.shape === 'step') p.rearRiseShape = patch.shape;
-      // a rise with no depth yet shows nothing: give it the usual third of the body
-      if ((p.rearRise ?? 0) > 0 && !((p.rearRiseDepth ?? b.chassis.rearRiseDepth ?? 0) > 0)) p.rearRiseDepth = 0.3;
+      // a band switched on with no depth asked starts at the first stop (the band carries as little as it can)
+      const wasOn = (Number(b.chassis.rearRise) || 0) > 0 && was > 0;
+      if ((p.rearRise ?? 0) > 0 && p.rearRiseDepth === undefined && !wasOn) p.rearRiseDepth = firstBandStop(b);
       return withChassis(b, p, gesture?.base);
-    }, transient),
+    }, transient, { kind: 'band', field: 'rearRiseDepth' }),
     setEndCaps: (kind) => commit((b) => withChassis(b, { endCaps: kind === 'rails' || kind === 'handles' ? kind : 'none' })),
     setCorner: (mm, transient) => commit((b) => withChassis(b, { corner: clampNum(Number.isFinite(mm) ? Math.round(mm) : b.chassis.corner, 0, 60) }, gesture?.base), transient),
     setBevel: (mm, transient) => commit((b) => withChassis(b, { bevel: Number.isFinite(mm) ? mm : 0 }, gesture?.base), transient),

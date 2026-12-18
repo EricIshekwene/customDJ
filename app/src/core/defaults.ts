@@ -177,6 +177,35 @@ export function wallSize(chassis: Partial<Chassis>, face: ModuleFace): WallSize 
 }
 
 /** the surface a placed part sits on ('top' when missing or unreadable) */
+
+/**
+ * Round 13 (LIB12: the Xone:92 style's back wall): how sockets of these sizes fit along a wall, in one row or in two
+ * rows of their OWN heights. The old check stacked two rows only when the wall took two of the tallest socket; real
+ * back panels put the tall sockets (XLR, mic combo) in one row and stack the short ones (RCA, jacks, MIDI) in the
+ * other, so a row is as tall as its tallest socket. Returns the fewest rows that fit (1 or 2), the width they need
+ * (cut-outs plus `gap` between neighbours; the narrowest arrangement when nothing fits) and whether it fits.
+ * `core/system` `socketsFit` can use it for its rows and `minWidth` (the 3D strip and the arranger follow socketsFit).
+ */
+export function packSocketRows(sizes: Array<{ w: number; h: number }>, wall: { width: number; height: number }, gap: number): { rows: number; width: number; fits: boolean } {
+  const list = sizes.filter((s) => Number.isFinite(s.w) && Number.isFinite(s.h) && s.w > 0 && s.h > 0);
+  if (list.length === 0) return { rows: 0, width: 0, fits: true };
+  const tallest = Math.max(...list.map((s) => s.h));
+  const oneRow = list.reduce((a, s) => a + s.w, 0) + (list.length - 1) * gap;
+  const heightFits = tallest <= wall.height + 0.01;
+  if (oneRow <= wall.width + 0.01 || list.length === 1) return { rows: 1, width: oneRow, fits: heightFits && oneRow <= wall.width + 0.01 };
+  // two rows: the first row is as tall as the tallest socket; a socket may go to the second row when both rows fit
+  const room = wall.height - tallest - gap;
+  const rowA: number[] = []; const rowB: number[] = []; const free: number[] = [];
+  for (const s of list) (s.h <= room + 0.01 ? free : rowA).push(s.w);
+  const width = (row: number[]): number => (row.length ? row.reduce((a, w) => a + w, 0) + (row.length - 1) * gap : 0);
+  if (free.length > 0) {
+    // widest first, each to the row that is narrower now (the second row only takes the short ones)
+    for (const w of free.sort((a, b) => b - a)) (width(rowB) + (rowB.length ? gap : 0) + w <= width(rowA) + (rowA.length ? gap : 0) + w ? rowB : rowA).push(w);
+    const two = Math.max(width(rowA), width(rowB));
+    if (two < oneRow) return { rows: 2, width: two, fits: heightFits && two <= wall.width + 0.01 };
+  }
+  return { rows: 1, width: oneRow, fits: false };
+}
 export const faceOf = (m: { face?: unknown }): ModuleFace => (m.face === 'front' || m.face === 'rear' ? m.face : 'top');
 
 /** true when a part type may sit on this face. Read from ModuleDef.faces; a part without `faces` is top only. */
@@ -394,7 +423,7 @@ export interface SurfaceInfo {
   /** part surfaces: the surface's top-left corner on the faceplate, mm (faceplate frame; the frame does not turn with the part) */
   x0?: number;
   y0?: number;
-  /** part surfaces: mm the face stands above the faceplate under the part (a jog's height; 0 for a plate) */
+  /** part surfaces: mm the face stands above the faceplate under the part (a wheel: `jogTopHeight`, its height on its 1.2 mm base; 0 for a plate) */
   lift?: number;
 }
 
@@ -422,6 +451,22 @@ function fillDefaults(def: { params: Array<{ key: string; default: Params[string
   return out;
 }
 
+/** round 13: the plinth a jog wheel stands on, mm (three/Prims.tsx draws the wheel from 1.2 mm above the panel) */
+export const JOG_BASE = 1.2;
+/** round 13: a motorized platter is drawn at least this tall above its base, mm (three/Prims.tsx) */
+export const MOTOR_PLATTER_MIN_HEIGHT = 22;
+
+/**
+ * Round 13 (ART12): the height of a wheel's top face above the panel, mm: its `height` (a motorized platter at least
+ * MOTOR_PLATTER_MIN_HEIGHT) on the JOG_BASE plinth. A sunk wheel ends at the same height (its wall reaches down into
+ * the well). This is `SurfaceInfo.lift` of a wheel face; what lies ON the top (a record, a slipmat) is the
+ * renderer's few tenths of a millimetre more.
+ */
+export function jogTopHeight(jog: { height?: number; motorized?: boolean }): number {
+  const h = Number.isFinite(jog.height) ? Math.max(0, jog.height as number) : 0;
+  return Math.round(((jog.motorized ? Math.max(h, MOTOR_PLATTER_MIN_HEIGHT) : h) + JOG_BASE) * 100) / 100;
+}
+
 /** The engravable face of one placed part, or null (unknown type, a wall part, a small part, a part the catalog does not mark). */
 export function partSurface(build: Build, m: PlacedModule): SurfaceInfo | null {
   if (!m || faceOf(m) !== 'top') return null;
@@ -440,7 +485,7 @@ export function partSurface(build: Build, m: PlacedModule): SurfaceInfo | null {
     // the disc's centre after the part's quarter turns (same arithmetic as resolve.rotateLocal)
     const c = m.rot === 90 ? { x: layout.d - disc.y, y: disc.x } : m.rot === 180 ? { x: layout.w - disc.x, y: layout.d - disc.y } : m.rot === 270 ? { x: disc.y, y: layout.w - disc.x } : { x: disc.x, y: disc.y };
     const d = disc.diameter;
-    out = { ...base, w: d, h: d, round: true, x0: m.x + c.x - d / 2, y0: m.y + c.y - d / 2, lift: disc.height };
+    out = { ...base, w: d, h: d, round: true, x0: m.x + c.x - d / 2, y0: m.y + c.y - d / 2, lift: jogTopHeight(disc) };
   } else {
     out = { ...base, w: turned ? layout.d : layout.w, h: turned ? layout.w : layout.d, x0: m.x, y0: m.y, lift: 0 };
   }

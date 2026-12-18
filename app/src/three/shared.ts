@@ -305,11 +305,26 @@ export function surfaceParams(material: ChassisMaterial, finish: ChassisFinish):
     // satin: a broad, soft highlight
     case 'satin': roughness = metal ? roughness : 0.46; clearcoat = metal ? 0 : Math.max(clearcoat, 0.18); clearcoatRoughness = 0.45; break;
     // gloss: lacquered, sharp reflections of the softboxes
-    case 'gloss': roughness = Math.min(roughness, metal ? 0.12 : 0.16); clearcoat = 1; clearcoatRoughness = 0.04; break;
+    // round 13: gloss on a metal body is lacquered paint (colour under a clear coat), not a coloured mirror: a bare
+    // red mirror went near-black from the usual three-quarter view and pastel from above
+    case 'gloss': if (metal) { metalness = 0.3; roughness = 0.3; } else roughness = Math.min(roughness, 0.16); clearcoat = 1; clearcoatRoughness = 0.04; break;
     case 'brushed': anisotropy = 0.8; roughness = Math.max(0.3, roughness); break;
     case 'anodized': metalness = Math.max(metalness, 0.85); roughness = Math.max(0.45, roughness + 0.1); break;
   }
   return { roughness, metalness, clearcoat, clearcoatRoughness, anisotropy, sheen, sheenRoughness: 0.6, sheenColor: new THREE.Color('#b8b8c4') };
+}
+
+/**
+ * Round 13: how much of the studio a GLOSS top reflects, by how squarely the camera looks down on it (`facing` = the
+ * cosine between the view direction and the top's normal; 1 = straight from above). From above, a lacquered top would
+ * mirror the big overhead softbox over its whole face and its colour washed out to a pastel (LIB12's gloss variants);
+ * a real one seen from above mirrors the dark room and the camera. So the reflection fades out over the last 30 degrees
+ * to `GLOSS_TOP_K` straight down, and stays as it was (1) from the usual three-quarter views.
+ */
+export const GLOSS_TOP_K = 0.3;
+export function glossViewK(facing: number): number {
+  const t = THREE.MathUtils.clamp((facing - 0.86) / (0.985 - 0.86), 0, 1);
+  return 1 - (1 - GLOSS_TOP_K) * t * t * (3 - 2 * t);
 }
 
 /* ----- materials that reflect less of the studio than the scene default -----

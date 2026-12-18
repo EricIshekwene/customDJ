@@ -5,7 +5,7 @@ import { easing } from 'maath';
 import { memo, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import type { ReactNode } from 'react';
 import * as THREE from 'three';
-import { FADER_END, primExtent } from '../core/primitives';
+import { faderEnd, primExtent } from '../core/primitives';
 import { jogAngle, useDeckBpm, usePlay, valueOverride } from '../play/store';
 import type {
   ButtonPrim, EncoderPrim, FaderPrim, JogPrim, KnobPrim, Look, MeterPrim, PadPrim, ResolvedPrimitive, ScreenPrim, SwitchPrim, TouchStripPrim,
@@ -13,7 +13,7 @@ import type {
 import {
   BOX, CYL, D2R, FLAT, SPHERE, basic, cached, cachedBig, canvasTex, colorFar, dimEnv, disc, envMats, lathe, live, lookMat, luminance, makeCanvas, pressed, ringFlat, rrBox, rrFlat as rrFlatGeo, stageHandles, std, touchShadows, useHalo, useLed, wake, meterDots,
 } from './shared';
-import { CrossRidges, FaderSlot, RecordPlatter, Tonearm, XYPad, faderCap, inkWhite, polarRing } from './Parts';
+import { CrossRidges, FaderSlot, RecordPlatter, Tonearm, XYPad, faderCap, inkWhite, miniCapScale, polarRing } from './Parts';
 import { drawLitJogScreen, litScreenFor } from './jogScreen';
 import { brushedTex, drawJogCenter, drawJogDisplay, drawScreen, glyphTex, grainTex, jogEngraveTex, jogLabelTex, jogTopTex, knurlTex, needleMeterTex, rainbowRingTex, recordGrooveTex, rimTex, screenCanvasSize, screenShowsBpm, screenTex, textScreenTex, vinylLabelTex } from './textures';
 import { JOG_DISPLAY_COLORS, deckColor, jogDisplay } from '../core/catalog/deck/jog';
@@ -165,18 +165,28 @@ function Button({ p, look, k }: { p: ButtonPrim; look: Look; k: string }) {
   );
 }
 
+/** round 13: the dark face of an edge-lit key. Satin, and it reflects only half the studio: a clear-coated cap in the build's
+ *  button colour mirrored the overhead softbox and read light grey from above (the Performer style's START/STOP) */
+const edgeKeyFace = (): THREE.Material => cached('mat:edgekeyface', () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#141417', roughness: 0.42, clearcoat: 0.25, clearcoatRoughness: 0.35 }), 0.5));
+/** round 13: the lit outline of an edge-lit key, mm: a big START/STOP key carries a bold frame, other keys a thin line */
+export const edgeLineWidth = (p: Pick<ButtonPrim, 'size'>): number => (p.size === 'large' ? 1.9 : 0.95);
+
 function EdgeLitKey({ p, color, lit, k }: { p: ButtonPrim; color: string; lit: boolean; k: string }) {
-  const line = useLed(color, lit, { key: k, gain: 2, dim: 0.06, base: '#151518' });
+  // gain held where ACES keeps the hue: brighter only washed the line towards white (green read as pale mint)
+  const line = useLed(color, lit, { key: k, gain: 1.35, dim: 0.06, base: '#151518' });
   const sink = usePressSink(k);
   const H = 3.2, round = p.shape === 'round', R = Math.min(p.w, p.h) / 2, cr = p.shape === 'pill' ? R : Math.min(2.2, R * 0.4);
-  const outline = round ? ringFlat(R - 0.2, R + 0.75, 48) : bandGeo(p.w + 1.4, p.h + 1.4, cr + 0.7, 0.95);
+  const lw = edgeLineWidth(p);
+  const outline = round ? ringFlat(R + 0.75 - lw, R + 0.75, 48) : bandGeo(p.w + 1.4, p.h + 1.4, cr + 0.7, lw);
+  // the face sits inside the line (a large key's bold frame is not covered by its cap)
+  const fw = p.w - 0.8 - (lw - 0.95) * 2, fh = p.h - 0.8 - (lw - 0.95) * 2;
   const ink = lit ? `#${TINT.set(color).lerp(WHITE, 0.5).getHexString()}` : '#cfcfd6';
   return (
     <>
       <mesh geometry={round ? disc(R + 0.9, 48) : rrFlatGeo(p.w + 1.6, p.h + 1.6, cr + 0.8)} material={darkPlastic()} position-y={0.06} userData={NS} />
       <mesh geometry={outline} material={line} position-y={0.12} userData={NS} />
       <group ref={sink}>
-        <mesh geometry={round ? lathe(`edgek:${R}`, [[R - 0.4, 0], [R - 0.4, H - 0.5], [R - 0.9, H], [0, H]], 40) : rrBox(p.w - 0.8, p.h - 0.8, H, Math.max(0.3, cr - 0.4), 0.5, 4, 8)} material={lookMat('button', 'hard', { roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.08 })} />
+        <mesh geometry={round ? lathe(`edgek:${R}:${lw}`, [[R - 0.4 - (lw - 0.95), 0], [R - 0.4 - (lw - 0.95), H - 0.5], [R - 0.9 - (lw - 0.95), H], [0, H]], 40) : rrBox(fw, fh, H, Math.max(0.3, cr - 0.4), 0.5, 4, 8)} material={edgeKeyFace()} />
         {(p.icon || (p.legend && p.legendPos === 'on')) && <mesh geometry={FLAT} material={glyphMat(p.icon, p.legend, p.w, p.h, ink, lit ? 0.7 : 0.2)} position-y={H + 0.05} scale={[p.w, 1, p.h]} userData={NS} />}
       </group>
     </>
@@ -329,13 +339,16 @@ function Fader({ p, look, k }: { p: FaderPrim; look: Look; k: string }) {
   const mat = p.capColor ? std(`fcap:${p.capColor}`, { color: p.capColor, roughness: 0.5, bumpMap: grainTex(0.16), bumpScale: 0.2 }) : p.cap === 'cross' ? gloss('cap') : soft('cap', true);
   // the index line has to read on any cap colour
   const lightCap = luminance(p.capColor ?? look.capColor) > 0.55;
+  // round 13: a mini fader (pocket mixers): the slim slot `faderEnd(p)` past each end of the travel and a small cap
+  const mini = !!p.mini;
+  const slot = faderSlotLen(p);
   return (
     <group rotation-y={vert ? 0 : Math.PI / 2}>
-      <FaderSlot len={p.travel + FADER_END * 2 - 6} />
-      {p.slotLight && <SlotPill len={p.travel + FADER_END * 2 - 10} color={p.slotLight === 'accent' ? look.accent : hex(p.slotLight) ?? look.accent} />}
+      <FaderSlot len={slot} mini={mini} />
+      {p.slotLight && <SlotPill len={slot - 4} x={mini ? 4 : 5.6} color={p.slotLight === 'accent' ? look.accent : hex(p.slotLight) ?? look.accent} />}
       <group ref={cap}>
-        <mesh geometry={BOX} material={chrome()} position-y={1} scale={[1.2, 2, 4.2]} />
-        <group position-y={1.3}>
+        <mesh geometry={BOX} material={chrome()} position-y={mini ? 0.8 : 1} scale={mini ? [0.9, 1.6, 3] : [1.2, 2, 4.2]} />
+        <group position-y={mini ? 1 : 1.3} scale={mini ? miniCapScale(fc) : 1}>
           <mesh geometry={fc.body} material={mat} />
           {fc.line && <mesh geometry={fc.line} material={lightCap ? std('fline:dark', { color: '#1b1b1f', roughness: 0.5, side: THREE.DoubleSide }) : inkWhite()} userData={NS} />}
           {p.cap === 'cross' && <CrossRidges mat={mat} />}
@@ -345,12 +358,17 @@ function Fader({ p, look, k }: { p: FaderPrim; look: Look; k: string }) {
   );
 }
 
+/** the drawn slot of a fader, mm: the travel plus `faderEnd(p)` at each end, less what the cap's stem hides (round 13: mini aware) */
+export function faderSlotLen(p: Pick<FaderPrim, 'travel' | 'mini'>): number {
+  return p.travel + faderEnd(p) * 2 - (p.mini ? 3 : 6);
+}
+
 /** round 8: a thin lit pill the length of the slot beside the cap (the blue pills beside club faders) */
-function SlotPill({ len, color }: { len: number; color: string }) {
+function SlotPill({ len, color, x = 5.6 }: { len: number; color: string; x?: number }) {
   const mat = useLed(color, true, { gain: 1.6, dim: 0, base: '#1a1a1e' });
   return (
     <>
-      <mesh geometry={rrFlatGeo(1.6, len, 0.8)} material={mat} position={[5.6, 0.16, 0]} userData={NS} />
+      <mesh geometry={rrFlatGeo(1.6, len, 0.8)} material={mat} position={[x, 0.16, 0]} userData={NS} />
     </>
   );
 }

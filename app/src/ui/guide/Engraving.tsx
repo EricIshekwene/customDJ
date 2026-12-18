@@ -11,6 +11,7 @@
  * that is too small says so. The stage draws and drags what the store holds (three/Stage.tsx).
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { ENGRAVE_STYLE_WORDS } from '../bodyWords';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MIN_ENGRAVE_SURFACE, clampToSurface, engravingSizeLimits, surfaceId, surfaceInfo, surfaceOf, surfacesOf } from '../../core/defaults';
 import type { SurfaceInfo } from '../../core/defaults';
@@ -55,7 +56,7 @@ const FONTS: TileOption<Engraving['font']>[] = (
 }));
 
 /** The three ways the workshop can put text on a surface (the store's `style`), in plain words. */
-const STYLE_NAMES: Record<Engraving['style'], string> = { engraved: 'Etched', printed: 'Painted', inlay: 'Deep cut' };
+const STYLE_NAMES = ENGRAVE_STYLE_WORDS; // one list of the style words (ui/bodyWords.ts), shared with Review
 const STYLES: TileOption<Engraving['style']>[] = [
   { value: 'engraved', label: 'Etched', hint: 'Cut into the surface' },
   { value: 'printed', label: 'Painted', hint: 'Silk-screen ink' },

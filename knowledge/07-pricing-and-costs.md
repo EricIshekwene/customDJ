@@ -172,11 +172,24 @@ per pad including its PCB; the table gives 1.70 (RGB) to 3.10 (RGB + velocity) p
 |---|---|---|---|---|---|---|---|
 | `carbon` | 1.2 | 0.022 | 2.19 | 2.52 | 3.40 | 45 mm $2.03, 60 mm $2.22–2.69 (§2.1) | V/D |
 | `conductive-plastic` | 5 | 0.05 | 7.25 | 8.00 | 10.00 | Alps RSA0N 100 mm $9.94; 60 mm Alps RS6011YA $4.97 sits below the line | V/D |
-| `magnetic` | 50 | 0.18 | 58.10 | 60.80 | 68.00 | 55–60 % of the cheapest contactless retail unit ($89.99–99.99) as a trade price | D/E |
+| `magnetic` (line and tempo faders, round 13) | 12 | 0.12 | 17.40 | 19.20 | 24.00 | Bottom-up, see below: $15–20 at 45–60 mm | D/E |
+| `magneticCross` (crossfaders) | 50 | 0.18 | 58.10 | 60.80 | 68.00 | 55–60 % of the cheapest contactless retail unit ($89.99–99.99) as a trade price | D/E |
 
 The 100 mm carbon figure is extrapolated (no 100 mm carbon part was read). Magnetic OEM spares retail $197–236
 and the full-size aftermarket unit $169.99; a builder buying 100 would not pay retail, but the discount is an
 assumption. `fader.cap.*` (0.5–1.0) are E.
+
+Round 13 (LIB12's price check): until now a magnetic LINE fader was priced as a contactless crossfader ($58 at
+45 mm), so four magnetic channel faders added $235 of parts and the Performer style read $3,430 against the Rane
+Four style's $2,610 (real units about $2,200 and $1,800). A line or tempo fader does not need a crossfader's
+cutting mechanism: it is the long-life slide of the conductive-plastic class ($7.25 at 45 mm in this table, from
+the Alps RSA0N / RS6011YA prices in §2.1, V/D) with the resistive track replaced by a magnet and a linear hall
+sensor on a small board. Linear hall sensor Allegro A1324LLHLT-T: from $0.72 at LCSC
+(https://lcsc.com/product-detail/Sensors_ALLEGRO_A1324LLHLT-T_A1324LLHLT-T_C163316.html, stored copy of
+2026-10-29, V). Magnet $0.20–0.40, sensor board and connector $1–2, calibration and a tension spring $2–4 (E).
+Sum: about $11–17 at 45 mm, a little more for a longer slide → `base` 12, `perMm` 0.12: $17.40 at 45 mm, $19.20 at
+60 mm (D/E). The crossfader keeps the old line as `magneticCross` (the engine picks it for a fader with the
+`xfader` role or the `cross` cap).
 
 ### 3.4 Screens — `cost = base + perSqIn × area (+ touchPerSqIn × area)`
 
@@ -208,15 +221,23 @@ which the panel prices do not support.
 | `jog.display.*` screen-square / split (adders on the centre price) | 3 / −13 | Square glass in a round surround; "ring and number" is a segment display, far cheaper than the round screen it is counted as. Plus `displayPerPoint` 0.3 per point of diameter above 40 %, `displayRgb` 1.2 | E |
 | `jog.rim.*` plain / dimpled / ribbed / strobe / knurled / finger-grooves | 0.5 / 1.5 / 2.5 / 3.5 / 4 / 2 | Turned, machined or cast band round the top edge | E |
 | `jog.slipmat` / `sink` / `labelDisc` / `marker` | 2 / 3 / 0.4–0.8 / 0.1–0.3 | Felt ring, panel well, printed label disc, printed stripe or dot | E |
-| `jog.motorized` / `torqueLow` | 150 / −35 | See below; a low-torque motor saves about a quarter | D/E |
+| `jog.motorized` / `torqueLow` | 80 / −20 | See below (round 13: was 150 / −35); a low-torque motor saves about a quarter | D/E |
 | `jog.tensionAdjust` | 8 | Mechanical brake + knob | E |
 | Other round 8 options | `rimColor` 1.5, `rimFinish` 0.5–4, `sideDots` 3.5 + 0.02/mm per row, `sideHeight` 1.5, `ringMode` 1.5–3, `underglow` 4, `playhead` 1.2, `touchOn` 4 / `touchOff` −3, `weight` −2 / 6 | Small mechanical and lighting options on top of the assembly; 0 for a jog that sets none of them | E |
 
 The table above is `COST.jog` in `app/src/core/pricing/costTable.ts` (round 11: checked line by line against it).
 
-Motorized adder: a single motorized 12" platter controller retails $798.40 (V). At a mass-market retail multiple
-of about 3× that is roughly $265 of factory cost. Taking away about $100–120 for its chassis, electronics and
-strip leaves about $145–165 for motor, driver, platter and slip assembly → 150.
+Motorized adder (round 13): the same pro media player is sold with a static jog wheel and with a motorized
+platter: Denon DJ SC6000 Prime $1,599 and SC6000M Prime $1,799 (Digital DJ Tips reviews' price lines,
+https://www.digitaldjtips.com/reviews/denon-dj-sc6000-prime-media-player/ and
+https://www.digitaldjtips.com/reviews/denon-dj-sc6000m-prime-media-player/, read 2026-12-18, V; both reviews'
+conclusions quote $1,499 and $1,699, the same $200 gap). The motor version adds the motor, its driver and the
+slip-mat and control-vinyl assembly; the platter itself replaces the jog, which `jog.assembly` already prices.
+$200 of retail at a 2–4× retail multiple (§2.7) is $50–100 of factory cost; at 2.5× → **80 a deck** (D/E).
+The old value (150) came from the whole $798.40 single-platter controller (V) less its chassis and electronics,
+which also counted the platter that `jog.assembly` charges: on two decks it added about $260 too much to the
+estimate (LIB12: Performer style $3,430 vs Rane Four style $2,610 against real $2,200 vs $1,800; now about
+$2,870 vs $2,610 with the line-fader change in §3.3). A low-torque motor still saves about a quarter: −20.
 
 Jog assemblies are the largest unverified block in the table. A real quote for a 127 mm and a 206 mm platter is
 the single most valuable follow-up.

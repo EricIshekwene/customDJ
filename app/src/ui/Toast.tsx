@@ -6,6 +6,7 @@ import { getModuleDef } from '../core/registry';
 import { resolveBuild } from '../core/resolve';
 import { useBuilder } from '../core/store';
 import type { Build, Fix } from '../core/types';
+import { usePlay } from '../play/store';
 import ToolsLayer from './command/ToolsLayer';
 import { removeComponent, useUi, usd } from './uiState';
 
@@ -67,6 +68,29 @@ export function removeWithToast(id: string): void {
   const name = getModuleDef(part.type)?.name ?? 'part';
   removeComponent(id);
   if (useBuilder.getState().build !== before) showUndoToast(`Removed ${plainName(name)}${estimateMove(before)}`);
+}
+
+/**
+ * Round 13: the one way to duplicate a part (toolbar, Part menu, parts list, right-click), saying what the store did.
+ * A copy that joined another deck or channel says so in the store's own words (`lastLayout.message`: "Copied to deck
+ * 3, a new deck. Body grew 40 mm wider"), and so does a body that changed size; a refusal says why, without Undo.
+ * `hint` is added after the sentence (the parts list: "Pick another deck in its options"). Returns the copy's id.
+ */
+export function duplicateWithToast(id: string, hint = ''): string | null {
+  const s = useBuilder.getState();
+  const before = s.build;
+  const src = before.modules.find((m) => m.id === id);
+  if (!src) return null;
+  // inside the sentence the name is lower case: "Copied jog wheel to deck 3"
+  const name = partName(getModuleDef(src.type)?.name ?? 'part');
+  const copy = s.duplicateModule(id);
+  const report = useBuilder.getState().lastLayout;
+  const said = messageOf(report);
+  if (!copy) { useUi.getState().showToast(said || 'No room for a copy. Remove a part first.'); return null; }
+  const text = /^Copied\b/.test(said) ? said.replace(/^Copied\b/, `Copied ${name}`)
+    : `Copied ${name}${said && resized(report) ? `. ${said}` : ''}`;
+  showUndoToast(`${text}${hint ? `. ${hint}` : ''}${estimateMove(before)}`);
+  return copy;
 }
 
 /** The same for an engraving. */
@@ -246,6 +270,11 @@ export default function Toast() {
   const canUndo = useBuilder((s) => s.past.length > 0);
   useEffect(watchBigJumps, []);
   useEffect(watchMoves, []);
+  // round 13: Play mode's one-line note about a press the model cannot show ("Sync widened deck 2's tempo range to
+  // ±10% to reach 114.1 BPM", play/store `note`), once per note
+  useEffect(() => usePlay.subscribe((s, prev) => {
+    if (s.noteId !== prev.noteId && s.note.trim()) useUi.getState().showToast(s.note.trim());
+  }), []);
   // R10-7: a toast that offers Undo closes once its change is undone, whichever way (its own button, Ctrl+Z, the
   // toolbar, the search palette): it would otherwise stay on screen announcing a change that is gone
   useEffect(() => useBuilder.subscribe((s, prev) => {
@@ -257,7 +286,8 @@ export default function Toast() {
   const undoable = !!toast && canUndo && (toast.id === undoableId || /\bundo\b/i.test(toast.text));
   useEffect(() => {
     if (!toast) return;
-    const t = window.setTimeout(() => clearToast(toast.id), undoable ? (toast.id === longId || /^(Started from|Started over|Build loaded|Loaded|Opened)\b/.test(toast.text) ? LOAD_UNDO_MS : UNDO_MS) : 2600);
+    // a note without Undo stays long enough to read: a long sentence (a Play note, a refusal) gets more time
+    const t = window.setTimeout(() => clearToast(toast.id), undoable ? (toast.id === longId || /^(Started from|Started over|Build loaded|Loaded|Opened)\b/.test(toast.text) ? LOAD_UNDO_MS : UNDO_MS) : toast.text.length > 48 ? 4500 : 2600);
     return () => window.clearTimeout(t);
   }, [toast, clearToast, undoable]);
   return (

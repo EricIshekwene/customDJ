@@ -13,10 +13,11 @@ import BuildStep from './steps/Build';
 import ConnectStep from './steps/Connect';
 import ReviewStep from './steps/Review';
 import { COMPACT_QUERY, PHONE_QUERY, SLOW, copyBuildCode, useMedia, useUi } from './uiState';
-import { ALL_PARTS, ENGRAVING, FINISH, singleDeck } from './guide/flows';
+import { ALL_PARTS, singleDeck } from './guide/flows';
 import { focusStage } from './guide/focus';
 import { useGuide } from './guide/state';
-import { chapterLabel, isBuildStep, stepOfChapter, useChapters } from './guide/useChapters';
+import { chapterLabel, isBuildStep, reconcilePlace, stepOfChapter, useChapters } from './guide/useChapters';
+import type { BuildPlace } from './guide/useChapters';
 
 /**
  * Four steps (round 8): Start, Build, Connect, Review. Build is what used to be Layout, Look and Engrave: one guided
@@ -81,26 +82,26 @@ export default function Panel() {
 
   // One Build step, three store ids. Whoever sets the step from outside (a build-check row, an old link, the parts
   // sheet) lands on the right chapter: 'look' opens Finish, 'engrave' opens Engraving, 'layout' leaves Engraving.
+  // Round 13: ONE effect keeps the two in step, and reconcilePlace says which side leads (two effects that each
+  // corrected the other flipped between chapters for ever when a real unit was loaded with Engraving open).
   const chapterNow = chapters.current;
   const chapterKeyOfBuild = chapters.key;
+  const drawnPlace = useRef<BuildPlace | null>(null);
   useEffect(() => {
+    const now: BuildPlace = { step, key: chapterKeyOfBuild, chapter: chapterNow };
+    const fix = reconcilePlace(now, drawnPlace.current);
+    drawnPlace.current = now;
     const g = useGuide.getState();
     const b = useBuilder.getState();
-    if (step === 'look') { g.setChapter(chapterKeyOfBuild, FINISH, 1); b.setStep('layout'); }
-    else if (step === 'engrave' && chapterNow !== ENGRAVING) g.setChapter(chapterKeyOfBuild, ENGRAVING, 1);
-    else if (step === 'layout' && chapterNow === ENGRAVING) {
+    if (fix.chapter === 'home') {
       // a part was picked or added while Engraving was open: its chapter if it has one, otherwise the parts list
       const sel = b.selectedModuleId;
       const home = sel ? chapters.list.find((c) => c.modules.some((m) => m.placed.id === sel) && Object.keys(c.def.choices).length > 0) : null;
       g.setChapter(chapterKeyOfBuild, home ? home.def.id : ALL_PARTS, -1);
-    }
+    } else if (fix.chapter) g.setChapter(chapterKeyOfBuild, fix.chapter, 1);
+    if (fix.step && b.step !== fix.step) b.setStep(fix.step);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step, chapterKeyOfBuild]);
-  // a build that opens on its Engraving chapter (undo, another build) while the step says 'layout', and the reverse
-  useEffect(() => {
-    const b = useBuilder.getState();
-    if (isBuildStep(b.step) && b.step !== 'look' && b.step !== stepOfChapter(chapterNow)) b.setStep(stepOfChapter(chapterNow));
-  }, [chapterNow]);
+  }, [step, chapterKeyOfBuild, chapterNow]);
 
   const index = stepIndex(step);
   const [nav, setNav] = useState({ index, dir: 1 });

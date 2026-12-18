@@ -22,6 +22,11 @@ export const search: ModuleDef = {
       opt('custom', 'Custom', 'Set the exact length.'),
     ], { help: 'A touch strip that maps the whole track: touch a spot and playback jumps there.' }),
     range('stripMm', 'Exact strip length', 'Size', 120, 60, 220, 5, 'mm', { visibleIf: { key: 'strip', in: ['custom'] } }),
+    // round 13 (LIB12 catalog gap): on controllers without jog wheels (Kontrol S8 and Twitch styles) the strip also nudges
+    toggle('stripNudge', 'Strip nudges too', 'Extras', false, {
+      help: 'While the track plays, slide a finger along the strip to nudge it a little faster or slower into time, as controllers without jog wheels do. Stopped, it still jumps through the track.',
+      visibleIf: { key: 'strip', in: ['short', 'medium', 'long', 'custom'] },
+    }),
     toggle('trackButtons', 'Track skip buttons', 'Extras', true, { help: 'Previous / next track, and back to the start of the current one.' }),
     toggle('searchButtons', 'Search buttons', 'Extras', false, { help: 'Hold to fast-rewind or fast-forward through the track.' }),
     toggle('load', 'Load button', 'Extras', false, { help: 'Loads the highlighted track onto this deck.' }),
@@ -37,7 +42,8 @@ export const search: ModuleDef = {
     const prims: Primitive[] = [];
     const order: string[][] = [];
 
-    if (hasStrip) prims.push({ id: 'needle', kind: 'touchstrip', x: 0, y: 0, length, w: STRIP_W, orientation: 'horizontal', leds: true, role: 'needle', legend: 'NEEDLE SEARCH', legendPos: 'above' });
+    const nudges = hasStrip && bool(p, 'stripNudge');
+    if (hasStrip) prims.push({ id: 'needle', kind: 'touchstrip', x: 0, y: 0, length, w: STRIP_W, orientation: 'horizontal', leds: true, role: 'needle', legend: nudges ? 'NUDGE · SEARCH' : 'NEEDLE SEARCH', legendPos: 'above' });
 
     // groups in the button row: [search << >>] [track |< >|] [load], each pair under its own title
     const groups: Array<{ title?: string; ids: string[]; make: Array<(x: number, y: number) => Primitive> }> = [];
@@ -65,6 +71,8 @@ export const search: ModuleDef = {
 
     const provides: Capability[] = [];
     if (hasStrip) provides.push('deck.needleSearch', 'deck.search');
+    // a strip that nudges bends the pitch like the side of a jog: the deck can be pulled into time by hand
+    if (nudges) provides.push('deck.pitchBend');
     if (track || searchBtns) provides.push('deck.search');
     if (load) provides.push('deck.load');
     return finish(prims, provides, ctx, order);

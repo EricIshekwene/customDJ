@@ -21,6 +21,9 @@ export interface ConnectPlan {
   modes: Array<{ value: SystemSpec['mode']; label: string; hint: string }>;
   /** the sound card tiles' words */
   audioHint: Partial<Record<SystemSpec['audio'], string>>;
+  /** round 13: the sound card tiles on offer, in order (a turntable's USB out is none or 2-out); the build's own
+   *  choice always stays on offer, so nothing on the build becomes unreachable */
+  audioOptions: Array<SystemSpec['audio']>;
   /** which rows of the outputs section */
   booth: boolean;
   headphones: boolean;
@@ -58,6 +61,7 @@ export function connectPlan(build: Build, maxChannels: number): ConnectPlan {
       { value: 'hybrid', label: 'Hybrid', hint: 'Works on its own and as a controller.' },
     ],
     audioHint: {},
+    audioOptions: ['none', '2-out', '4-out', '4-in-4-out'],
     booth: true, headphones: true,
     counts: [
       { key: 'micInputs', label: 'Mic inputs', min: 0, max: 2 },
@@ -126,6 +130,8 @@ export function connectPlan(build: Build, maxChannels: number): ConnectPlan {
     plan.titles.audio = 'USB out';
     plan.titles.inputs = 'Ports';
     plan.audioHint = { none: 'Only the analogue leads.', '2-out': 'Also records your vinyl to a computer over USB.' };
+    // a turntable's USB out is one stereo pair or nothing: no cue output, no inputs (R10-7)
+    plan.audioOptions = ['none', '2-out', ...(sys.audio !== 'none' && sys.audio !== '2-out' ? [sys.audio] : [])];
     plan.booth = false;
     plan.headphones = sys.headphones.length > 0;
     plan.counts = [{ key: 'usbPorts', label: 'USB out', min: 0, max: 1, help: 'Record your vinyl to a computer.' }];

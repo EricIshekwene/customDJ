@@ -91,7 +91,9 @@ export function pricePrimitive(p: Primitive): number {
       // a value ring (ledRing) already lights the base: the base ring is only charged without it
       return cents(fin(COST.encoder.base) + (p.push ? fin(COST.encoder.push) : 0) + (p.ledRing ? fin(COST.encoder.ledRing) : pick(COST.encoder.ring, p.ring ?? 'none')) + pick(COST.encoder.cap, p.cap));
     case 'fader': {
-      const tech = (COST.fader.tech as Record<string, { base: number; perMm: number }>)[p.tech];
+      // round 13: a magnetic crossfader is a contactless cutting fader; a magnetic line or tempo fader costs far less
+      const cross = p.cap === 'cross' || p.role === 'xfader';
+      const tech = p.tech === 'magnetic' && cross ? COST.fader.magneticCross : (COST.fader.tech as Record<string, { base: number; perMm: number }>)[p.tech];
       return cents(fin(tech?.base) + fin(tech?.perMm) * pos(p.travel) + pick(COST.fader.cap, p.cap) + (p.slotLight ? fin(COST.extras.slotLight) : 0));
     }
     case 'jog':
