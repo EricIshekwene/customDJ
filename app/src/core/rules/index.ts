@@ -31,8 +31,9 @@ import { fitRules } from './fit';
 import { systemRules } from './system';
 import { strictness } from './policy';
 import type { Strictness } from './policy';
-import { STEP_NAME, clampTitle, decksOfIssue, isEmpty, levelOf, listNums, stepOf } from './util';
+import { FIX_PLACE, clampTitle, decksOfIssue, isEmpty, levelOf, listNums, stepOf } from './util';
 import type { LabelledFix, RichIssue } from './util';
+import { isFreshResolve } from '../resolve';
 
 export const RULES: Rule[] = [...completenessRules, ...systemRules, ...fitRules, ...ergonomicsRules];
 
@@ -289,6 +290,19 @@ export function checkWords(v: Pick<Verdict, 'errors' | 'warnings' | 'suggestions
  * status and the checklist states are the same either way.
  */
 export function validate(r: ResolvedBuild, opts: { vet?: boolean } = {}): RichVerdict {
+  // round 15 (C1-9): the quick verdict (no fix vetting, which depends on the store) is computed once per resolved build
+  if (opts.vet === false && isFreshResolve(r)) {
+    const hit = QUICK.get(r);
+    if (hit) return hit;
+    const v = validateFresh(r, opts);
+    QUICK.set(r, v);
+    return v;
+  }
+  return validateFresh(r, opts);
+}
+const QUICK = new WeakMap<ResolvedBuild, RichVerdict>();
+
+function validateFresh(r: ResolvedBuild, opts: { vet?: boolean }): RichVerdict {
   const found = runRules(r);
   // an empty build gets one friendly nudge and no other noise
   const shown = (isEmpty(r) ? found.filter((i) => i.ruleId === 'build.empty') : found).map(enrich);
@@ -300,7 +314,7 @@ export function validate(r: ResolvedBuild, opts: { vet?: boolean } = {}): RichVe
     const label = offered.get(i.id);
     if (i.severity === 'info' || i.fix || label === undefined) return i;
     // the fix would not fit here: the problem is as serious as before, so say how to do it by hand
-    return { ...i, detail: `${i.detail} The one-tap fix does not fit this layout, so do it by hand in the ${STEP_NAME[i.step]} step: ${lowerFirst(label)}.` };
+    return { ...i, detail: `${i.detail} The one-tap fix does not fit this layout, so do it by hand in ${FIX_PLACE[i.step]}: ${lowerFirst(label)}.` };
   }));
   // ONE source of truth for the counts: the severities of the listed items (finding B10)
   const errors = issues.filter((i) => i.severity === 'error').length;
@@ -343,7 +357,9 @@ export { strictness, deckDuties, severityFor } from './policy';
 export type { Strictness, DeckDuties } from './policy';
 export { OPTIONAL_NOTE, checklistRules } from './checklist';
 export type { ChecklistState } from './checklist';
-export { controlsCollide, CONTROL_CLEARANCE } from './fit';
+export { controlsCollide, CONTROL_CLEARANCE, fullyInside, spacingWords } from './fit';
+export { moveToDeckFixes } from './completeness';
+export { FIX_PLACE } from './util';
 export { buildChecklist, checklistProgress, checklistScore } from './checklist';
 export type { RichChecklistItem } from './checklist';
 export { engravingRect, engravingSize, levelOf } from './util';

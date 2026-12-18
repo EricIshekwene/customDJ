@@ -465,7 +465,26 @@ export const PRINT_MARGIN = 10;
 /** kinds that get a contact shadow / cut-out in the print layer (anything else, including kinds from newer data, is left alone) */
 const PRINT_KINDS = new Set(['button', 'pad', 'knob', 'encoder', 'fader', 'jog', 'screen', 'meter', 'touchstrip', 'switch', 'tonearm', 'xypad']);
 
+/**
+ * C1-8: what a part's print depends on besides its own primitives (which the caller keys by its layout signature): the
+ * legend ink and switch from the look, and the plate under it, only through its lightness and through which own-coloured
+ * labels stay readable on it. Accent, cap, button and pad colours and the glow do not change the print, so a colour
+ * scrub or the glow slider never redraws it. Same key, same picture.
+ */
+export function printKey(rm: Pick<ResolvedModule, 'primitives'>, look: Pick<Look, 'legendColor' | 'legends'>, face = '#151517'): string {
+  const faceLum = luminance(face);
+  let labels = '';
+  if (look.legends) for (const rp of rm.primitives) {
+    const p = rp.prim as { kind?: string; color?: unknown };
+    if (p?.kind === 'label' && isHexColor(p.color)) labels += Math.abs(luminance(p.color as string) - faceLum) > 0.12 ? '1' : '0';
+  }
+  return `${look.legendColor}|${look.legends ? 1 : 0}|${faceLum > 0.5 ? 1 : 0}|${labels}`;
+}
+
+/** C1-8: how many part prints were drawn (dev and tests: a colour scrub must not add any) */
+export const printStats = { draws: 0 };
 export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'): { tex: THREE.CanvasTexture; w: number; h: number } {
+  printStats.draws++;
   const b = rm.bounds;
   const w = b.w + PRINT_MARGIN * 2, h = b.h + PRINT_MARGIN * 2;
   const px = Math.min(6, 2560 / Math.max(w, h));

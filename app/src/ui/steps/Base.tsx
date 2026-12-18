@@ -12,7 +12,9 @@ import { Section, StepTitle } from '../controls/Section';
 import { ArtController, ArtMixer, ArtPlayer } from '../icons';
 import { GearPicker } from '../library/GearPicker';
 import { ArtAddon, ArtTurntable } from '../library/art';
-import { usd } from '../uiState';
+import { usd, useUi } from '../uiState';
+import { Segmented } from '../controls/Tiles';
+import { LoadNotes } from '../LoadCode';
 import { flowFor } from '../guide/flows';
 import { focusStage } from '../guide/focus';
 
@@ -67,7 +69,7 @@ export function isUntouched(build: Build): boolean {
 
 /** Fingerprint of the build as it was right after a real-gear layout was loaded. */
 let gearLoaded = '';
-const noteGearLoaded = (): void => { gearLoaded = fingerprint(useBuilder.getState().build); };
+export const noteGearLoaded = (): void => { gearLoaded = fingerprint(useBuilder.getState().build); };
 
 const isPhone = (): boolean => typeof window !== 'undefined' && window.matchMedia('(max-width: 719.98px)').matches;
 
@@ -118,11 +120,15 @@ export default function BaseStep() {
       </div>
     </div>
   );
+  // a build that came from a real unit opens on the gear list, any other on the ready-made layouts
+  const inspired = useBuilder((s) => Boolean(s.build.inspiredBy));
+  const [source, setSource] = useState<'templates' | 'gear'>(() => (inspired ? 'gear' : 'templates'));
   const templates = useMemo(
     () => TEMPLATES.filter((t) => t.base === base).map((t) => ({ ...t, from: fromPrice(t) })),
     [base],
   );
 
+  const shown = templates.length > 0 ? source : 'gear';
   return (
     <>
       <StepTitle lead="Start." tail="Which kind of gear?" sub="Every part can go on any base, so pick the one closest to how you play." />
@@ -171,7 +177,20 @@ export default function BaseStep() {
         document.body,
       )}
 
-      {templates.length > 0 && (
+      {/* UI16 (D-10): one decision at a time: ready-made layouts OR real gear, behind one segmented control, so the step
+          fits in one screen; and a build code from before opens from here too (SF-5) */}
+      <div className="start-source">
+        <Segmented
+          id="start-source" label="Begin from" value={source} onChange={(v: string) => setSource(v === 'gear' ? 'gear' : 'templates')}
+          options={templates.length > 0
+            ? [{ value: 'templates', label: 'Starting points' }, { value: 'gear', label: 'Gear you know' }]
+            : [{ value: 'gear', label: 'Gear you know' }]}
+        />
+        <button type="button" className="link start-load" onClick={() => useUi.getState().setLoadOpen(true)}>Have a build code? Load it</button>
+      </div>
+      <LoadNotes />
+
+      {templates.length > 0 && shown === 'templates' && (
         <Section title="Starting points" hint="Pick a layout to begin with, then change anything. Prices are estimates.">
           <div className="tiles model-rows" id="starting-points" role="group" aria-label="Starting points" data-cols={1} style={{ ['--cols' as string]: 1 }}>
             {templates.map((t) => (
@@ -188,9 +207,11 @@ export default function BaseStep() {
         </Section>
       )}
 
-      <Section title="Start from gear you know" hint="Pick a real unit and we lay out something similar for you to change. Sizes and positions are approximations.">
-        <GearPicker onLoaded={() => { noteGearLoaded(); previewTurn(); }} />
-      </Section>
+      {shown === 'gear' && (
+        <Section title="Start from gear you know" hint="Pick a real unit and we lay out something similar for you to change. Sizes and positions are approximations.">
+          <GearPicker onLoaded={() => { noteGearLoaded(); previewTurn(); }} />
+        </Section>
+      )}
     </>
   );
 }

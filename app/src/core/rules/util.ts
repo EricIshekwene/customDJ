@@ -238,7 +238,13 @@ export function stepOf(i: Issue): FixStep {
   return i.category === 'system' ? 'system' : 'layout';
 }
 
-export const STEP_NAME: Record<FixStep, string> = { layout: 'Layout', look: 'Look', engrave: 'Engrave', system: 'Connect' };
+/** the step's name as the app shows it (the Build step holds All parts, Finish and Engraving as chapters) */
+export const STEP_NAME: Record<FixStep, string> = { layout: 'Build', look: 'Build', engrave: 'Build', system: 'Connect' };
+/**
+ * Round 15 (S5, P3): where an item is fixed, as words that follow "in": a step and chapter that exist today
+ * ("Build, All parts", "Build, Finish", "Build, Engraving", "the Connect step"). Never "the Layout step".
+ */
+export const FIX_PLACE: Record<FixStep, string> = { layout: 'Build, All parts', look: 'Build, Finish', engrave: 'Build, Engraving', system: 'the Connect step' };
 
 /** every deck an issue is about (merged per-deck issues carry `decks`) */
 export function decksOfIssue(i: Issue): number[] {

@@ -209,7 +209,22 @@ function setParams(b: Build, ids: string[], key: string, value: ParamValue): Bui
   const modules = b.modules.map((m) => {
     if (!want.has(m.id) || m.params[key] === value) return m;
     changed = true;
-    return { ...m, params: { ...m.params, [key]: value } };
+    const next = { ...m, params: { ...m.params, [key]: value } };
+    // UC2 (CORE16-A): a top part that changes size keeps its centre (kept on the body), so a smaller one stays inside
+    // the room it had (a mini jog on a real unit no longer slides into the knob in the big wheel's corner) and going
+    // back to the size it had puts it back exactly where it was
+    const def = getModuleDef(m.type);
+    if (!def || faceOf(m) !== 'top') return next;
+    const was = resolveModule(m, def, b).bounds;
+    const now = resolveModule(next, def, b).bounds;
+    if (Math.abs(now.w - was.w) < 0.01 && Math.abs(now.h - was.h) < 0.01) return next;
+    const half = (v: number): number => Math.round(v * 2) / 2;
+    let dx = half((was.x + was.w / 2) - (now.x + now.w / 2)); let dy = half((was.y + was.h / 2) - (now.y + now.h / 2));
+    // kept on the faceplate: a part that grows near an edge grows away from it, as before
+    if (now.x + dx < 0) dx = -now.x; else if (now.x + now.w + dx > b.chassis.width) dx = Math.min(dx, b.chassis.width - now.x - now.w);
+    if (now.y + dy < 0) dy = -now.y; else if (now.y + now.h + dy > b.chassis.depth) dy = Math.min(dy, b.chassis.depth - now.y - now.h);
+    dx = Math.max(dx, -now.x); dy = Math.max(dy, -now.y);
+    return dx || dy ? { ...next, x: half(m.x + dx), y: half(m.y + dy) } : next;
   });
   return changed ? { ...b, modules } : b;
 }
@@ -350,6 +365,11 @@ export interface ParamPreview {
   /** PINS14: the choice fits the body as it is (no growth). On a pinned body a resizing tile with this reads "Fits this body" */
   fitsBody: boolean;
   /**
+   * S3 (CORE16-A): on a body the person set, a choice that needs it to grow: the same choice with one setting changed
+   * that fits as it is ({ key, value, label }: "Small (22 mm)" pads), so the tile can offer it beside "Body grows N mm"
+   */
+  smaller?: RoomResult['smaller'];
+  /**
    * R7-19: the tap would be refused by the settle pass (a link the make-room ladder does not know: a pinned height too
    * low for a motor, a band no stop can carry). The reason, as the toast would say it after "Not done: ".
    */
@@ -397,6 +417,12 @@ export function previewParamChange(build: Build, ids: string[], key: string, val
     build: after, grows: cost.grows ? grew : '', growText: grew, issuesAfter: v.errors + v.warnings, newIssues,
     priceDelta: delta, bodyDelta: cost.body, fits: res.how !== 'refused', note, how: res.how, resizes, bodyPinned: pinned, fitsBody,
   };
+  // S3 (CORE16-A): on a body the person set, a choice that needs a bigger body also names the smaller version of it
+  // that fits (the same controls in less room: "Small (22 mm)" pads for a 4 x 4 grid), for the tile and its toast
+  if (pinned && grew) {
+    const sm = smallerFitting(build, ids, key, value);
+    if (sm) out.smaller = sm;
+  }
   // R7-19: what settle would do with the tap: the required links and the cheap follow links, as commit runs them
   if (res.how !== 'refused' && after !== build) {
     const why = settleRefuses(build, after, { kind: 'param', ids: [...ids], field: key });

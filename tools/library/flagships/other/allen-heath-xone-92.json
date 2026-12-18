@@ -6,19 +6,35 @@
   "depth": 358,
   "height": 68,
   "corner": 2,
-  "color": "#3a4250",
-  "faceColor": "#454e5c",
+  "color": "#9a9da2",
+  "faceColor": "#a7abaf",
   "material": "steel",
   "finish": "matte",
-  "faceMaterial": "steel",
-  "faceFinish": "matte"
+  "faceMaterial": "aluminum",
+  "faceFinish": "brushed",
+  "sections": [
+   {
+    "id": "filter-1",
+    "x": 61,
+    "y": 62,
+    "w": 32,
+    "h": 285
+   },
+   {
+    "id": "filter-2",
+    "x": 235,
+    "y": 62,
+    "w": 33,
+    "h": 285
+   }
+  ]
  },
  "look": {
-  "accent": "#2f7bff",
+  "accent": "#e2342b",
   "capColor": "#1a1a1c",
-  "buttonColor": "#2a2a2e",
+  "buttonColor": "#26262a",
   "padColor": "#2a2a2e",
-  "legendColor": "#f4f4f4",
+  "legendColor": "#1e1e21",
   "legends": true
  },
  "system": {
@@ -45,26 +61,127 @@
   {
    "type": "knob-bank",
    "params": {
+    "rows": 2,
+    "cols": 2,
+    "size": "standard",
+    "gap": 9,
+    "rowGap": 11,
+    "cap": "soft-touch",
+    "color": "#1a1a1c",
+    "spacing": "compact",
+    "legends": "custom",
+    "legendText": "AUX 1,AUX 1,AUX 2,AUX 2"
+   },
+   "x": 11,
+   "y": 12,
+   "note": "aux sends of MIC/RTN 1 and 2"
+  },
+  {
+   "type": "single-knob",
+   "params": {
+    "function": "mic",
+    "legend": "LEVEL",
+    "size": "15",
+    "knobColor": "#1a1a1c",
+    "spacing": "compact"
+   },
+   "x": 12,
+   "y": 72
+  },
+  {
+   "type": "single-knob",
+   "params": {
+    "function": "custom",
+    "legend": "LEVEL",
+    "size": "15",
+    "knobColor": "#1a1a1c",
+    "spacing": "compact"
+   },
+   "x": 36,
+   "y": 72
+  },
+  {
+   "type": "knob-bank",
+   "params": {
+    "rows": 4,
+    "cols": 2,
+    "size": "standard",
+    "gap": 9,
+    "rowGap": 5,
+    "cap": "soft-touch",
+    "detent": true,
+    "color": "#1a1a1c",
+    "spacing": "compact",
+    "legends": "custom",
+    "legendText": "HI,HI,HM,HM,LM,LM,LO,LO"
+   },
+   "x": 11,
+   "y": 98,
+   "note": "EQ of MIC/RTN 1 and 2"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 1,
+    "cols": 2,
+    "style": "hard",
+    "size": "small",
+    "shape": "round",
+    "gap": 9,
+    "led": "single",
+    "color": "#ff3b30",
+    "spacing": "compact",
+    "legends": "custom",
+    "legendText": "CUE,CUE"
+   },
+   "x": 11,
+   "y": 190
+  },
+  {
+   "type": "fader-bank",
+   "params": {
+    "count": 2,
+    "travel": "60",
+    "pitch": 24,
+    "cap": "fat",
+    "tech": "conductive-plastic",
+    "scale": true,
+    "spacing": "compact",
+    "legends": "custom",
+    "legendText": "1,2",
+    "title": "MIC / RTN"
+   },
+   "x": 8,
+   "y": 228,
+   "note": "the short MIC/RTN faders, bottom left"
+  },
+  {
+   "type": "knob-bank",
+   "params": {
     "rows": 7,
     "cols": 1,
-    "size": "small",
-    "gap": 18,
-    "cap": "slim",
+    "size": "standard",
+    "gap": 9,
+    "rowGap": 9.5,
+    "cap": "soft-touch",
     "detent": true,
     "color": "#1a1a1c",
     "spacing": "compact",
     "role": "eq",
     "firstChannel": 1,
-    "eqRows": "gain,high,himid,lowmid,low,send,send"
+    "eqRows": "send,send,gain,high,himid,lowmid,low"
    },
-   "x": 86,
-   "y": 26
+   "x": 101,
+   "y": 12
   },
   {
    "type": "channel-strip",
    "channel": 1,
+   "mirrored": true,
    "params": {
-    "width": "44",
+    "width": "custom",
+    "widthMm": 33,
+    "spacing": "compact",
     "eq": "none",
     "trim": false,
     "filter": false,
@@ -75,32 +192,36 @@
     "faderCap": "slim",
     "faderTech": "conductive-plastic"
    },
-   "x": 72,
-   "y": 166
+   "x": 95,
+   "y": 216
   },
   {
    "type": "knob-bank",
    "params": {
     "rows": 7,
     "cols": 1,
-    "size": "small",
-    "gap": 18,
-    "cap": "slim",
+    "size": "standard",
+    "gap": 9,
+    "rowGap": 9.5,
+    "cap": "soft-touch",
     "detent": true,
     "color": "#1a1a1c",
     "spacing": "compact",
     "role": "eq",
     "firstChannel": 2,
-    "eqRows": "gain,high,himid,lowmid,low,send,send"
+    "eqRows": "send,send,gain,high,himid,lowmid,low"
    },
-   "x": 130,
-   "y": 26
+   "x": 136,
+   "y": 12
   },
   {
    "type": "channel-strip",
    "channel": 2,
+   "mirrored": true,
    "params": {
-    "width": "44",
+    "width": "custom",
+    "widthMm": 33,
+    "spacing": "compact",
     "eq": "none",
     "trim": false,
     "filter": false,
@@ -111,32 +232,36 @@
     "faderCap": "slim",
     "faderTech": "conductive-plastic"
    },
-   "x": 116,
-   "y": 166
+   "x": 130,
+   "y": 216
   },
   {
    "type": "knob-bank",
    "params": {
     "rows": 7,
     "cols": 1,
-    "size": "small",
-    "gap": 18,
-    "cap": "slim",
+    "size": "standard",
+    "gap": 9,
+    "rowGap": 9.5,
+    "cap": "soft-touch",
     "detent": true,
     "color": "#1a1a1c",
     "spacing": "compact",
     "role": "eq",
     "firstChannel": 3,
-    "eqRows": "gain,high,himid,lowmid,low,send,send"
+    "eqRows": "send,send,gain,high,himid,lowmid,low"
    },
-   "x": 174,
-   "y": 26
+   "x": 171,
+   "y": 12
   },
   {
    "type": "channel-strip",
    "channel": 3,
+   "mirrored": true,
    "params": {
-    "width": "44",
+    "width": "custom",
+    "widthMm": 33,
+    "spacing": "compact",
     "eq": "none",
     "trim": false,
     "filter": false,
@@ -147,32 +272,36 @@
     "faderCap": "slim",
     "faderTech": "conductive-plastic"
    },
-   "x": 160,
-   "y": 166
+   "x": 165,
+   "y": 216
   },
   {
    "type": "knob-bank",
    "params": {
     "rows": 7,
     "cols": 1,
-    "size": "small",
-    "gap": 18,
-    "cap": "slim",
+    "size": "standard",
+    "gap": 9,
+    "rowGap": 9.5,
+    "cap": "soft-touch",
     "detent": true,
     "color": "#1a1a1c",
     "spacing": "compact",
     "role": "eq",
     "firstChannel": 4,
-    "eqRows": "gain,high,himid,lowmid,low,send,send"
+    "eqRows": "send,send,gain,high,himid,lowmid,low"
    },
-   "x": 218,
-   "y": 26
+   "x": 206,
+   "y": 12
   },
   {
    "type": "channel-strip",
    "channel": 4,
+   "mirrored": true,
    "params": {
-    "width": "44",
+    "width": "custom",
+    "widthMm": 33,
+    "spacing": "compact",
     "eq": "none",
     "trim": false,
     "filter": false,
@@ -183,90 +312,264 @@
     "faderCap": "slim",
     "faderTech": "conductive-plastic"
    },
-   "x": 204,
-   "y": 166
+   "x": 200,
+   "y": 216
+  },
+  {
+   "type": "single-knob",
+   "params": {
+    "function": "custom",
+    "legend": "LFO DEPTH",
+    "size": "15",
+    "knobColor": "#1a1a1c",
+    "spacing": "compact"
+   },
+   "x": 66,
+   "y": 74
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "LFO ON",
+    "size": "small",
+    "style": "hard",
+    "shape": "round",
+    "led": "single",
+    "spacing": "compact",
+    "ledColor": "#ff3b30"
+   },
+   "x": 68.5,
+   "y": 100
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "TAP",
+    "size": "custom",
+    "style": "hard",
+    "shape": "round",
+    "led": "single",
+    "spacing": "compact",
+    "w": 14,
+    "h": 14,
+    "ledColor": "#ff3b30"
+   },
+   "x": 68,
+   "y": 126
+  },
+  {
+   "type": "single-knob",
+   "params": {
+    "function": "custom",
+    "legend": "RESONANCE",
+    "size": "15",
+    "knobColor": "#1a1a1c",
+    "spacing": "compact"
+   },
+   "x": 66,
+   "y": 160
   },
   {
    "type": "button-grid",
    "params": {
-    "rows": 1,
-    "cols": 3,
+    "rows": 3,
+    "cols": 1,
     "style": "hard",
-    "size": "small",
-    "shape": "wide",
-    "gap": 2,
+    "size": "custom",
+    "sizeMm": 12,
+    "shape": "round",
+    "gap": 7,
     "led": "single",
+    "color": "#ff9a1f",
     "spacing": "compact",
-    "color": "#2f7bff"
+    "legends": "custom",
+    "legendText": "HPF,BPF,LPF"
    },
-   "x": 10,
-   "y": 298
+   "x": 69,
+   "y": 232
   },
   {
    "type": "single-knob",
    "params": {
     "function": "filter",
     "legend": "FREQ",
-    "size": "30",
-    "knobCap": "fat",
+    "size": "22",
     "knobColor": "#1a1a1c",
     "spacing": "compact"
    },
-   "x": 6,
-   "y": 314
+   "x": 63,
+   "y": 290
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "FILTER ON",
+    "size": "custom",
+    "style": "hard",
+    "shape": "round",
+    "led": "single",
+    "spacing": "compact",
+    "w": 14,
+    "h": 14,
+    "ledColor": "#2f7bff"
+   },
+   "x": 68,
+   "y": 324
   },
   {
    "type": "single-knob",
    "params": {
     "function": "custom",
-    "legend": "RES",
+    "legend": "LFO DEPTH",
     "size": "15",
-    "spacing": "compact",
-    "knobColor": "#1a1a1c"
+    "knobColor": "#1a1a1c",
+    "spacing": "compact"
    },
-   "x": 48,
-   "y": 318
+   "x": 240,
+   "y": 74
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "LFO ON",
+    "size": "small",
+    "style": "hard",
+    "shape": "round",
+    "led": "single",
+    "spacing": "compact",
+    "ledColor": "#ff3b30"
+   },
+   "x": 242.5,
+   "y": 100
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "TAP",
+    "size": "custom",
+    "style": "hard",
+    "shape": "round",
+    "led": "single",
+    "spacing": "compact",
+    "w": 14,
+    "h": 14,
+    "ledColor": "#ff3b30"
+   },
+   "x": 242,
+   "y": 126
+  },
+  {
+   "type": "single-knob",
+   "params": {
+    "function": "custom",
+    "legend": "RESONANCE",
+    "size": "15",
+    "knobColor": "#1a1a1c",
+    "spacing": "compact"
+   },
+   "x": 240,
+   "y": 160
   },
   {
    "type": "button-grid",
    "params": {
-    "rows": 1,
-    "cols": 3,
+    "rows": 3,
+    "cols": 1,
     "style": "hard",
-    "size": "small",
-    "shape": "wide",
-    "gap": 2,
+    "size": "custom",
+    "sizeMm": 12,
+    "shape": "round",
+    "gap": 7,
     "led": "single",
+    "color": "#ff9a1f",
     "spacing": "compact",
-    "color": "#ff3b30"
+    "legends": "custom",
+    "legendText": "HPF,BPF,LPF"
    },
-   "x": 254,
-   "y": 298
+   "x": 243,
+   "y": 232
   },
   {
    "type": "single-knob",
    "params": {
     "function": "filter",
     "legend": "FREQ",
-    "size": "30",
-    "knobCap": "fat",
+    "size": "22",
     "knobColor": "#1a1a1c",
     "spacing": "compact"
    },
-   "x": 278,
-   "y": 314
+   "x": 237,
+   "y": 290
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "FILTER ON",
+    "size": "custom",
+    "style": "hard",
+    "shape": "round",
+    "led": "single",
+    "spacing": "compact",
+    "w": 14,
+    "h": 14,
+    "ledColor": "#2f7bff"
+   },
+   "x": 242,
+   "y": 324
   },
   {
    "type": "single-knob",
    "params": {
     "function": "custom",
-    "legend": "RES",
+    "legend": "TEMPO ADJ",
     "size": "15",
-    "spacing": "compact",
-    "knobColor": "#1a1a1c"
+    "knobColor": "#1a1a1c",
+    "spacing": "compact"
    },
-   "x": 252,
-   "y": 318
+   "x": 240,
+   "y": 10
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "START/STOP",
+    "size": "custom",
+    "style": "hard",
+    "shape": "round",
+    "led": "single",
+    "spacing": "compact",
+    "w": 14,
+    "h": 14,
+    "ledColor": "#2f7bff"
+   },
+   "x": 242,
+   "y": 38
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 4,
+    "cols": 1,
+    "style": "hard",
+    "size": "small",
+    "shape": "round",
+    "gap": 4,
+    "led": "single",
+    "color": "#ff3b30",
+    "spacing": "compact",
+    "legends": "custom",
+    "legendText": "POST EQ,SPLIT CUE,AUX 1,AUX 2"
+   },
+   "x": 284,
+   "y": 212,
+   "note": "monitor keys"
   },
   {
    "type": "crossfader",
@@ -276,88 +579,32 @@
     "cap": "cross",
     "curve": false
    },
-   "x": 104,
-   "y": 318
+   "x": 104.5,
+   "y": 325
   },
   {
    "type": "single-knob",
    "params": {
-    "function": "custom",
-    "legend": "LFO",
-    "size": "15",
-    "spacing": "compact",
-    "knobColor": "#1a1a1c"
-   },
-   "x": 72,
-   "y": 304
-  },
-  {
-   "type": "single-button",
-   "params": {
-    "function": "custom",
-    "legend": "TAP",
-    "size": "small",
-    "style": "hard",
-    "led": "single",
-    "ledColor": "#2f7bff",
-    "spacing": "compact"
-   },
-   "x": 230,
-   "y": 306
-  },
-  {
-   "type": "mic",
-   "params": {
-    "mics": "1",
-    "eq": true,
-    "onButton": true,
-    "layout": "column",
+    "function": "xfader-curve",
+    "legend": "XF CURVE",
+    "size": "11",
     "knobColor": "#1a1a1c",
     "spacing": "compact"
    },
-   "x": 6,
-   "y": 32
-  },
-  {
-   "type": "knob-bank",
-   "params": {
-    "rows": 4,
-    "cols": 1,
-    "size": "small",
-    "gap": 7,
-    "cap": "slim",
-    "color": "#1a1a1c",
-    "spacing": "compact"
-   },
-   "x": 44,
-   "y": 30
-  },
-  {
-   "type": "knob-bank",
-   "params": {
-    "rows": 4,
-    "cols": 2,
-    "size": "small",
-    "gap": 7,
-    "cap": "slim",
-    "color": "#1a1a1c",
-    "title": "",
-    "spacing": "compact"
-   },
-   "x": 14,
-   "y": 126
+   "x": 216,
+   "y": 326
   },
   {
    "type": "single-meter",
    "params": {
     "function": "master",
-    "segments": "15",
+    "segments": "10",
     "orientation": "vertical",
     "stereo": true,
     "spacing": "compact"
    },
-   "x": 276,
-   "y": 28
+   "x": 282,
+   "y": 12
   },
   {
    "type": "master",
@@ -370,9 +617,9 @@
     "knobColor": "#1a1a1c",
     "spacing": "compact"
    },
-   "x": 272,
-   "y": 120
+   "x": 279,
+   "y": 92
   }
  ],
- "notes": "Laid out from the library record (no reference picture). Blue grey panel. EQ and send knobs are a knob bank above a fader-only channel strip. Filter blocks and the LFO are single parts. Round 12 (LIB12): the knob column above each strip is that channel's gain, EQ and sends (role eq), so the build knows every channel has a trim."
+ "notes": "Round 16 (LIKE16): laid out again from the reference top view of the original silver unit. Two MIC/RTN columns with their short faders bottom left, FILTER 1 and FILTER 2 as columns either side of the four channels (LFO depth, LFO on, tap, resonance, HPF/BPF/LPF, the big FREQ knob, FILTER ON), tempo adjust and start/stop top right, the master, booth and monitor column on the right. Silver brushed aluminium faceplate with dark legends. The knob column above each strip is that channel's two sends, gain and 4-band EQ (role eq). Not expressible: the printed panel outlines (drawn as seams), the DUCK, FILTER and XFADE toggles under each strip, the headphone socket on the top."
 }

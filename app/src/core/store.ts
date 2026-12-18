@@ -79,6 +79,8 @@ export interface BuilderState {
    * `clamped`: the value was stopped at the nearest buildable one. null before the first edit.
    */
   lastSettle: { report: SettleReport; edit: Edit; refused?: boolean; clamped?: boolean } | null;
+  /** C1-5: set when the build could not be saved on this device (show it once as a toast); null once a save works */
+  saveFailed: string | null;
 
   // build lifecycle
   newBuild(base: BaseKind, templateId?: string): void;
@@ -194,6 +196,22 @@ export interface BuilderState {
   putBackInLine(which: number | Override): boolean;
   undo(): void;
   redo(): void;
+  /**
+   * CORE16-A: play store actions on a copy of the state and hand back the build they made (nothing saved, nothing
+   * shown, no history). `grow`: as if the person had said yes to a bigger body.
+   */
+  dryRun<T>(fn: () => T, grow?: boolean): { build: Build; result: T; lastLayout: BuilderState['lastLayout'] };
+  /**
+   * CORE16-A: what a tap would do, for its tile before the tap ("Body grows 119 mm wider", "+$150 est."): `fn` runs on
+   * a copy of the state with the yes to grow. `asks`: the body the person chose (or a real unit's) would grow, so the
+   * tile must read "Body grows {grows}" and its tap goes through growAsOffered or the action with `grow`.
+   */
+  previewTap(fn: () => unknown): { build: Build; grows: string; price?: string; refused: boolean; message: string; asks?: boolean };
+  /**
+   * CORE16-A: the "Body grows N mm" tap on any offer (`lastLayout.offerGrow`: an add, a part's option, or `again`, the
+   * refused action run again with the yes). One Undo. false when nothing changed (the build moved on since).
+   */
+  growAsOffered(): boolean;
 
   // ui actions
   setStep(step: StepId): void;
@@ -237,16 +255,34 @@ function loadSaved(): { build: Build; notes: string[] } | null {
 
 let pendingSave: Build | null = null;
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
+/** CORE16-A: while a dry run plays actions on a copy of the state, nothing is saved */
+let saveMuted = 0;
+/** C1-5: said when the build could not be kept on this device (storage full or blocked) */
+export const SAVE_FAILED_MESSAGE = 'This build is too big to keep on this device. Copy its build code to keep it.';
+/** C1-5: the largest build this app keeps (characters of JSON); a build code over it is refused when it is read */
+export const MAX_SAVED_CHARS = 4_000_000;
+export const BUILD_TOO_BIG_MESSAGE = 'This build code is too big to open here. Nothing was changed.';
 function flushSave(): void {
   if (saveTimer !== null) { clearTimeout(saveTimer); saveTimer = null; }
   const build = pendingSave;
   pendingSave = null;
   if (!build) return;
-  try { storage()?.setItem(STORAGE_KEY, JSON.stringify(build)); } catch { /* storage may be full or unavailable */ }
+  const st = storage();
+  if (!st) return;
+  // C1-5: a write that fails (storage full, a build too big) is said, once, instead of losing every later edit silently
+  let ok = true;
+  try {
+    const json = JSON.stringify(build);
+    if (json.length > MAX_SAVED_CHARS) ok = false;
+    else st.setItem(STORAGE_KEY, json);
+  } catch { ok = false; }
+  const was = useBuilder.getState().saveFailed;
+  if (!ok && !was) useBuilder.setState({ saveFailed: SAVE_FAILED_MESSAGE });
+  else if (ok && was) useBuilder.setState({ saveFailed: null });
 }
 /** trailing debounce: a drag or a colour scrub writes once, shortly after it stops */
 function save(build: Build): void {
-  if (!storage()) return;
+  if (saveMuted > 0 || !storage()) return;
   pendingSave = build;
   if (saveTimer !== null) clearTimeout(saveTimer);
   saveTimer = setTimeout(flushSave, SAVE_DELAY_MS);
@@ -254,6 +290,27 @@ function save(build: Build): void {
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
   window.addEventListener('pagehide', flushSave);
 }
+
+/**
+ * R14-3 / S6: what the page keeps across a reload besides the build: the detail mode and the step (the store writes
+ * both), and anything the UI adds (the chapter: `writeUiPrefs({ chapter })`). One key, merged on every write.
+ */
+export const UI_PREFS_KEY = 'gear-builder.ui.v1';
+export interface UiPrefs { mode?: DetailMode; step?: StepId; chapter?: string; [k: string]: unknown }
+export function readUiPrefs(): UiPrefs {
+  try {
+    const raw = storage()?.getItem(UI_PREFS_KEY);
+    const v = raw ? JSON.parse(raw) as unknown : null;
+    return v && typeof v === 'object' && !Array.isArray(v) ? v as UiPrefs : {};
+  } catch { return {}; }
+}
+export function writeUiPrefs(patch: Partial<UiPrefs>): void {
+  if (saveMuted > 0) return;
+  try { storage()?.setItem(UI_PREFS_KEY, JSON.stringify({ ...readUiPrefs(), ...patch })); } catch { /* storage may be full or unavailable */ }
+}
+const STEPS: readonly StepId[] = ['base', 'layout', 'look', 'engrave', 'system', 'review'];
+const savedMode = (): DetailMode => (readUiPrefs().mode === 'advanced' ? 'advanced' : 'simple');
+const savedStep = (): StepId => { const s = readUiPrefs().step; return typeof s === 'string' && (STEPS as readonly string[]).includes(s) ? s as StepId : 'base'; };
 
 /** true when every key of the patch already has that value (small JSON values only) */
 function patchIsNoop<T extends object>(current: T, patch: Partial<T>): boolean {
@@ -707,8 +764,38 @@ export function withDeckCount(b: Build, want: number, layout: DeckLayout = 'swit
   const n = Math.max(1, Math.min(MAX_DECKS, Math.round(want)));
   const setup = deckSetupOf(b);
   // round 12 (R10-5): four decks on two jogs with a deck switch each, or back from that
-  if (setup.switched || (n === 4 && layout === 'switch')) return switchedDeckCount(b, n, layout);
-  return separateDeckCount(b, n);
+  const out = setup.switched || (n === 4 && layout === 'switch') ? switchedDeckCount(b, n, layout) : separateDeckCount(b, n);
+  // S1 (CORE16-A): decks that mirrored (or matched) before still do: a deck switch is placed on deck 2 where deck 1's
+  // sits, reflected, so the Left and right line never says the decks were moved by hand when nobody moved them
+  const was = deckSymmetry(b);
+  if (out.build !== b && was !== 'custom' && deckSymmetry(out.build) === 'custom') {
+    const matched = matchDeckParts(out.build, 'deck-select', was);
+    if (matched !== out.build && deckSymmetry(matched) !== 'custom') return { ...out, build: matched };
+  }
+  return out;
+}
+
+/** S1: the parts of `type` on even decks moved to where their odd deck's sits, reflected about the jogs (or copied) when that spot is free */
+function matchDeckParts(b: Build, type: string, mode: 'mirrored' | 'same'): Build {
+  const r = resolveBuild(b);
+  const jogOf = (d: number): Rect | undefined => r.modules.find((m) => m.placed.type === 'jog' && (m.placed.deck ?? 1) === d)?.bounds;
+  let next = b;
+  for (const m of r.modules) {
+    const d = m.placed.deck ?? 1;
+    if (m.placed.type !== type || d % 2 !== 0) continue;
+    const l = r.modules.find((x) => x.placed.type === type && (x.placed.deck ?? 1) === d - 1);
+    const jl = jogOf(d - 1); const jr = jogOf(d);
+    if (!l || !jl || !jr) continue;
+    const dx = l.bounds.x + l.bounds.w / 2 - (jl.x + jl.w / 2);
+    const cx = jr.x + jr.w / 2 + (mode === 'mirrored' ? -dx : dx);
+    const bx = cx - m.bounds.w / 2; const by = jr.y + (l.bounds.y - jl.y);
+    const box = { x: bx, y: by, w: m.bounds.w, h: m.bounds.h };
+    if (bx < 0 || by < 0 || bx + box.w > b.chassis.width || by + box.h > b.chassis.depth) continue;
+    if (r.modules.some((o) => o.placed.id !== m.placed.id && faceOf(o.placed) === 'top' && rectsOverlap(box, o.bounds))) continue;
+    const x = m.placed.x + (bx - m.bounds.x); const y = m.placed.y + (by - m.bounds.y);
+    next = { ...next, modules: next.modules.map((p) => (p.id === m.placed.id ? { ...p, x, y } : p)) };
+  }
+  return next;
 }
 
 /** the deck switches and the channel strips of the switched decks (3 and 4) come or go; the jogs stay two */
@@ -1443,13 +1530,18 @@ export interface OfferGrow {
   ids: string[]; key: string; value: ParamValue; label: string; price?: string;
   /** FIX16: the offer is for an add (ids empty): the tap is `addModule(add.type, { ...add.opts, grow: true })` */
   add?: { type: string; opts: AddModuleOptions };
+  /**
+   * CORE16-A: any other action (a deck or channel count, a guide tile that adds several parts, a bundle, a duplicate,
+   * a fix): the tap is `growAsOffered()`, which runs it again with the yes. ids empty, no `add`.
+   */
+  again?: true;
 }
 
 /** R7-11: a settle the clamp's probe already ran, for commit to reuse (same build, same change) */
 interface Presettled { from: Build; made0: Build; res: { next: Build; made: Build; e: Edit; report: SettleReport; bad: SettleReport['left'] } }
 
 /** R7-12: how a clamped number is named in the toast ("Jog wheel width", "235 mm") */
-interface NumberLabel { name: string; unit?: string; show?: (v: number) => string }
+interface NumberLabel { name: string; unit?: string; show?: (v: number) => string; /** C1-3: the field as the committed build has it */ read?: (b: Build) => unknown }
 const lowerFirst = (s: string): string => s.charAt(0).toLowerCase() + s.slice(1);
 /** the toast's name and unit for a part's option ("Jog wheel width", mm) */
 function paramLabel(type: string, key: string): NumberLabel {
@@ -1460,9 +1552,10 @@ function paramLabel(type: string, key: string): NumberLabel {
 /** the toast's name and unit for a body field */
 function chassisLabel(k: string, depth: number): NumberLabel {
   const names: Record<string, string> = { width: 'Width', depth: 'Depth', height: 'Height', corner: 'Corner radius', tilt: 'Tilt', rearRise: 'Band height', feetHeight: 'Feet height', bevel: 'Bevel' };
-  if (k === 'rearRiseDepth') return { name: 'Band edge', show: (v) => `${Math.round(v * depth)} mm from the back` };
-  if (k === 'tilt') return { name: 'Tilt', show: (v) => `${Math.round(v * 10) / 10}°` };
-  return { name: names[k] ?? k, unit: 'mm' };
+  const read = (b: Build): unknown => (b.chassis as unknown as Record<string, unknown>)[k];
+  if (k === 'rearRiseDepth') return { name: 'Band edge', show: (v) => `${Math.round(v * depth)} mm from the back`, read };
+  if (k === 'tilt') return { name: 'Tilt', show: (v) => `${Math.round(v * 10) / 10}°`, read };
+  return { name: names[k] ?? k, unit: 'mm', read };
 }
 
 /** PINS14: the Edit of a chassis patch: 'size' for width / depth, 'band', 'height', 'tilt', else 'chassis'; field = its keys */
@@ -1491,6 +1584,18 @@ function frameSig(edit: Edit | undefined): string | null {
   return JSON.stringify([edit.kind, edit.ids ?? [], edit.field ?? '']);
 }
 
+/** CORE16-A: edits that may change a body's size the person chose: a body edit (width, depth, a body fix, Fit body) and a load */
+/** C1-2: which control an edit came from (kind, parts, field) */
+const ctlOf = (e: Edit | undefined): string => JSON.stringify([e?.kind ?? 'other', e?.ids ?? [], e?.field ?? '']);
+const bodyFree = (e: Edit): boolean => e.kind === 'size' || e.kind === 'load' || e.field === 'fit-body';
+const sizeMoved = (a: Build, b: Build): boolean => Math.abs(a.chassis.width - b.chassis.width) > 0.01 || Math.abs(a.chassis.depth - b.chassis.depth) > 0.01;
+const grewBody = (a: Build, b: Build): boolean => b.chassis.width > a.chassis.width + 0.01 || b.chassis.depth > a.chassis.depth + 0.01;
+/** "No room for that inside this 573 × 375 mm body" (a real unit: "the PERFORMER style's body") */
+function bodyKeptWhy(b: Build): string {
+  const size = `${Math.round(b.chassis.width)} \u00d7 ${Math.round(b.chassis.depth)} mm`;
+  return b.inspiredBy ? `No room for that inside the ${size} body of the ${b.inspiredBy.model ?? 'real unit'} style without making it bigger` : `No room for that inside the ${size} body you set without making it bigger`;
+}
+
 /** FIX14: overrides of required links whose breach is gone (repaired, or put back in line with another) are dropped */
 function withoutStaleOverrides(b: Build): Build {
   if (!b.overrides?.some((o) => isRequiredLink(o.link))) return b;
@@ -1499,7 +1604,17 @@ function withoutStaleOverrides(b: Build): Build {
     && !now.some((x) => x.link === o.link && (o.ids.length === 0 || x.ids.every((id) => o.ids.includes(id)))));
 }
 
-export const useBuilder = create<BuilderState>((set, get) => {
+export const useBuilder = create<BuilderState>((rawSet, rawGet) => {
+  /**
+   * CORE16-A: a dry run (`dryRun`) plays store actions on a copy of the state: `set` and `get` read and write that copy
+   * and nothing is saved, so a tile can say what a tap would do ("Body grows 119 mm wider") before the tap.
+   */
+  let sandbox: BuilderState | null = null;
+  const get = (): BuilderState => sandbox ?? rawGet();
+  const set = (p: Partial<BuilderState> | ((s: BuilderState) => Partial<BuilderState>)): void => {
+    if (sandbox) { const patch = typeof p === 'function' ? p(sandbox) : p; sandbox = { ...sandbox, ...patch }; return; }
+    rawSet(p);
+  };
   /**
    * apply a build change, recording history unless transient. LINK13: the settle pass (core/links `settle`) runs
    * inside, so every action gets the same linked behaviour and one undo step; `edit` says what the action changed
@@ -1537,6 +1652,9 @@ export const useBuilder = create<BuilderState>((set, get) => {
    * (Simple mode: the edit would leave a required breach; nothing changes and `lastLayout` says why) or 'done'.
    */
   const commit = (fn: (b: Build) => Build, transient = false, edit?: Edit, quiet = false, pre?: Presettled): 'same' | 'done' | 'refused' => {
+    // C1-2: a gesture left open by a control that never closed it (a text or colour field) ends before an edit of
+    // another control, so that edit is its own Undo, never shared with the typing before it
+    if (!transient && gesture !== null && gestureCtl !== null && !releasing && batchDepth === 0 && ctlOf(edit) !== gestureCtl) get().endGesture();
     const hook = releaseHook;
     releaseHook = null;
     const { build, past } = get();
@@ -1546,22 +1664,53 @@ export const useBuilder = create<BuilderState>((set, get) => {
     const sig = transient && gesture !== null ? frameSig(edit) : null;
     const from = sig !== null && frame !== null && frame.sig === sig && frame.to === build ? frame.from : build;
     if (!transient) frame = null;
-    const made0 = fn(from);
+    let made0 = fn(from);
+    // CORE16-A: a body the person chose is not trimmed by an edit that is not a body edit (fewer decks keep the body)
+    if (made0 !== from && growDepth === 0 && edit && !bodyFree(edit) && bodyPinned(from) && sizeMoved(from, made0) && !grewBody(from, made0)) made0 = keepBodySize(from, made0);
     if (from !== build && made0 === from) {
       frame = { sig: sig!, from, to: from };
-      // back where the scrub began: the release has nothing to settle
-      pendingRelease = null;
+      // back where the scrub began: the release has nothing to settle for this control
+      releases.delete(sig!);
+      refusedSigs.delete(sig!);
       save(from);
       set({ build: from });
       return 'done';
     }
-    if (made0 === build) { frame = sig !== null ? { sig, from, to: build } : null; return 'same'; }
+    if (made0 === build) {
+      frame = sig !== null ? { sig, from, to: build } : null;
+      // C1-4: the hand came back to what the build has: a refused frame of this control no longer asks for a clamp
+      if (refusedSigs.delete(sig ?? '')) releases.delete(sig ?? '');
+      return 'same';
+    }
     // R7-11: the clamp's probe already settled exactly this (same build, same change, no other follow link runs)
-    const { next, made, e, report, bad } = pre && !transient && pre.from === from && pre.made0 === made0 ? pre.res : settleEdit(from, made0, edit, transient);
+    const settled = pre && !transient && pre.from === from && pre.made0 === made0 ? pre.res : settleEdit(from, made0, edit, transient);
+    const { made, e, report, bad } = settled;
+    let { next } = settled;
+    // C1-4 / S4: a refused frame still says where the hand went: the release runs the clamp to that value (the
+    // furthest buildable one, and why), however fast the slider moved
+    const askedPast = (): void => { if (gesture !== null && hook) { releases.set(sig ?? '', hook); refusedSigs.add(sig ?? ''); } };
     if (transient && from !== build && next === from) {
       // a refused frame keeps the last good one (the slider stops there)
       frame = { sig: sig!, from, to: build };
+      askedPast();
       return 'refused';
+    }
+    if (transient && next === from && bad.length) askedPast();
+    // CORE16-A: a body the person chose (a size they set, a real unit's) changes size only on a body edit or the
+    // grow tap: an edit that would grow it is refused (the action's end offers "Body grows N mm"), and one that would
+    // trim it keeps the body as it was
+    let nextKept = next;
+    if (growDepth === 0 && !bodyFree(e) && bodyPinned(from) && sizeMoved(from, next)) {
+      if (grewBody(from, next)) {
+        // a scrub frame stops short (no offer per frame); its release asks
+        if (transient) { frame = sig !== null ? { sig, from, to: build } : null; askedPast(); return 'refused'; }
+        if (!growBlocked) growBlocked = { from, next };
+        refusedWhy = bodyKeptWhy(from);
+        if (!quiet) set({ lastSettle: { report, edit: e, refused: true }, lastLayout: { ...layoutReport(build, build), refused: true, message: refusedWhy } });
+        return 'refused';
+      }
+      nextKept = keepBodySize(from, next);
+      if (nextKept !== next) nextKept = settleEdit(from, nextKept, edit, transient).next;
     }
     if (bad.length && !transient) {
       refusedWhy = bad[0].says || report.said.replace(/^Not done: /, '');
@@ -1569,31 +1718,58 @@ export const useBuilder = create<BuilderState>((set, get) => {
       return 'refused';
     }
     const style = report.changed.includes('style-left');
+    next = nextKept;
     save(next);
     lastEdit = { before: from, made, edit: e, result: next, report };
     if (transient) {
+      if (gesture !== null) gestureCtl = ctlOf(edit);
       frame = sig !== null ? { sig, from, to: next } : null;
       // R7-3: what the gesture's release settles: this frame's action again, not transient, from the gesture's base
-      if (gesture !== null && next !== from) pendingRelease = hook ?? (() => { commit(fn, false, edit); });
+      // C1-1: one release per control (per part, for a slider that sets every part of a kind), all run at the end
+      if (gesture !== null && next !== from) { releases.set(sig ?? '', hook ?? (() => { commit(fn, false, edit); })); refusedSigs.delete(sig ?? ''); }
       set({ build: next });
       return 'done';
     }
     // an open gesture already put its base on the stack: this commit goes into that entry (R7-8: also after its
     // frames, so a forced value at the end of a drag is one Undo with the drag)
     const reuse = gesture !== null && past[past.length - 1] === gesture.base;
+    // B3: where a part dragged into an override was before the drag ("Put it back in line" takes it back there)
+    if (e.kind === 'move' && e.forced && next.overrides?.length) {
+      for (const id of e.ids ?? []) {
+        const was = (gesture?.base ?? from).modules.find((m) => m.id === id);
+        if (was && next.overrides.some((o) => o.ids.includes(id))) dragFrom.set(id, { x: was.x, y: was.y });
+      }
+    }
     gesture = null;
-    pendingRelease = null;
+    releases = new Map();
     set({ build: next, past: reuse ? past : [...past.slice(-HISTORY_LIMIT + 1), build], future: [], gestureOpen: false, lastSettle: { report, edit: e } });
     if (style) set({ lastLayout: { ...layoutReport(build, next), changed: true, styleCleared: true, message: report.said } });
     return 'done';
   };
   /** depth of open forcing() calls */
   let forcingDepth = 0;
+  /** CORE16-A: > 0 while the person's yes to a bigger body is being carried out (the grow tap, a dry run of it) */
+  let growDepth = 0;
+  /** CORE16-A: an edit of the running action was refused because it would grow a body the person chose */
+  let growBlocked: { from: Build; next: Build } | null = null;
+  /** CORE16-A: the action the person called (not the ones it calls), for the grow tap to run again */
+  let actionDepth = 0;
+  let topCall: { name: string; args: unknown[]; base: Build; past: Build[]; future: Build[] } | null = null;
+  /** CORE16-A: the call behind the offer on screen (`offerGrow.again`) and the build it was made on */
+  let offered: { name: string; args: unknown[]; base: Build } | null = null;
   /**
    * R7-3: the release of the open gesture: the last accepted frame's action, run again not transient (an action with
    * its own release path, e.g. the Simple-mode clamp of a number, sets `releaseHook` before its frame's commit)
    */
-  let pendingRelease: (() => void) | null = null;
+  let releases = new Map<string, () => void>();
+  /** C1-2: the control the open gesture's frames came from (`ctlOf`), null before its first frame */
+  let gestureCtl: string | null = null;
+  /** C1-2: true while endGesture runs the release hooks (their commits belong to the gesture) */
+  let releasing = false;
+  /** B3: where each part moved by hand into an override sat before (this session only) */
+  const dragFrom = new Map<string, { x: number; y: number }>();
+  /** C1-4: a frame of the open gesture was refused (the release must still run, to clamp and say why) */
+  let refusedSigs = new Set<string>();
   /** why commit last refused an edit (the first breach left), for the clamp's toast */
   let refusedWhy = '';
   let releaseHook: (() => void) | null = null;
@@ -1606,7 +1782,7 @@ export const useBuilder = create<BuilderState>((set, get) => {
    * would leave a required breach, the furthest buildable value between them is used instead and the toast says
    * so; when none is, the edit is refused with the reason.
    */
-  const commitNumber = (at: (b: Build, v: number) => Build, from: number, to: number, transient: boolean, edit: Edit, round = (v: number): number => v, label?: NumberLabel): void => {
+  const commitNumber = (at: (b: Build, v: number) => Build, from: number, to: number, transient: boolean, edit: Edit, round = (v: number): number => v, label?: NumberLabel, guess?: number): void => {
     if (!Number.isFinite(from) || !Number.isFinite(to)) return;
     const start = get().build;
     // R7-11: the value asked is probed first with the cheap links (geometry, release semantics; a failing repair is
@@ -1634,9 +1810,10 @@ export const useBuilder = create<BuilderState>((set, get) => {
       if (!m) { m = at0(b, v); made.set(v, m); }
       return m;
     };
-    const search = (hi0: number, cheap: boolean): number => {
-      let lo = 0; let hi = hi0;
-      for (let i = 0; i < 6; i++) { const mid = (lo + hi) / 2; if (probe(val(mid), cheap).ok) lo = mid; else hi = mid; }
+    const search = (lo0: number, cheap: boolean, hi0: number): number => {
+      let lo = lo0; let hi = hi0;
+      // C1-10: stops early once the two ends round to the same value (no probe can tell them apart)
+      for (let i = 0; i < 6 && val(lo) !== val(hi); i++) { const mid = (lo + hi) / 2; if (probe(val(mid), cheap).ok) lo = mid; else hi = mid; }
       return lo;
     };
     let reason = '';
@@ -1647,13 +1824,26 @@ export const useBuilder = create<BuilderState>((set, get) => {
       reason = refusedWhy;
     } else {
       reason = asked.why;
-      top = search(1, true);
+      top = -1;
+      // C1-10: a guess of where the limit is (a body's width: the span of its parts) is checked first, with the
+      // value one step either side, so a typed size usually costs three probes, not seven
+      const span = Math.abs(to - from);
+      if (guess !== undefined && Number.isFinite(guess) && span > 0) {
+        const unit = Math.max(round(1) - round(0), 1e-9) / span;
+        const tg = (round(guess) - from) / (to - from);
+        if (tg > 0 && tg < 1) {
+          if (probe(val(tg), true).ok) top = tg + unit < 1 && probe(val(tg + unit), true).ok ? search(tg + unit, true, 1) : tg;
+          else if (tg - unit > 0 && probe(val(tg - unit), true).ok) top = tg - unit;
+          else if (tg - unit > 0) top = search(0, true, tg - unit);
+        }
+      }
+      if (top < 0) top = search(0, true, 1);
     }
     let lo = top < 1 ? top : 0;
     let v = val(lo);
     let done = lo > 0 && v !== from && commit((b) => at(b, v), transient, edit, true, pres.get(v)) === 'done';
     if (!done && (top > 0)) {
-      lo = search(top, false);
+      lo = search(0, false, top);
       v = val(lo);
       done = lo > 0 && v !== from && commit((b) => at(b, v), transient, edit, true, pres.get(v)) === 'done';
     }
@@ -1662,7 +1852,10 @@ export const useBuilder = create<BuilderState>((set, get) => {
       return;
     }
     // R7-12: the field's name and unit ("Jog wheel width stopped at 235 mm: ...")
-    const shown = label?.show ? label.show(v) : `${Math.round(v * 100) / 100}${label?.unit ? ` ${label.unit}` : ''}`;
+    // C1-3: the number the build really has (a repair may have moved the same field again, e.g. the height a part needs)
+    const had = label?.read?.(get().build);
+    const real = typeof had === 'number' && Number.isFinite(had) ? had : v;
+    const shown = label?.show ? label.show(real) : `${Math.round(real * 100) / 100}${label?.unit ? ` ${label.unit}` : ''}`;
     const said = `${label?.name ?? 'Value'} stopped at ${shown}${reason ? `: ${lowerFirst(reason)}` : ''}`;
     set((st) => ({ lastSettle: st.lastSettle ? { ...st.lastSettle, clamped: true } : null, lastLayout: { ...layoutReport(start, get().build), message: said } }));
   };
@@ -1702,6 +1895,7 @@ export const useBuilder = create<BuilderState>((set, get) => {
     const out = commit((b) => { res = paramMakingRoom(b, ids, key, value, opts); return res.build; }, false, edit);
     if (out === 'refused') return { ...res, build: before, how: 'refused', message: get().lastLayout?.message ?? res.message };
     if (res.how === 'refused') {
+      if (res.needsGrow && !growBlocked) growBlocked = { from: before, next: before };
       const offerGrow: OfferGrow | undefined = res.needsGrow ? { ids: [...ids], key, value, label: `Body grows ${res.needsGrow}`, ...(res.price ? { price: res.price } : {}) } : undefined;
       set({ lastLayout: { ...layoutReport(before, before), refused: true, message: res.message, ...(offerGrow ? { offerGrow } : {}) } });
       return res;
@@ -1750,16 +1944,94 @@ export const useBuilder = create<BuilderState>((set, get) => {
     return report;
   };
 
+  /**
+   * CORE16-A: play `fn` (store actions) on a copy of the state and hand back what it made; nothing is saved, nothing
+   * on screen changes, the history is untouched. `grow`: as if the person had tapped "Body grows".
+   */
+  const dryRun = <T,>(fn: () => T, grow = false): { state: BuilderState; result: T } => {
+    const keep = { gesture, gestureCtl, releasing, refusedSigs: new Set(refusedSigs), frame, releases: new Map(releases), releaseHook, refusedWhy, lastEdit, batchDepth, growBlocked, topCall, offered, actionDepth, growDepth };
+    const outer = sandbox;
+    sandbox = { ...get() };
+    saveMuted += 1;
+    actionDepth = 0;
+    if (grow) growDepth += 1;
+    try {
+      const result = fn();
+      return { state: sandbox, result };
+    } finally {
+      sandbox = outer;
+      saveMuted -= 1;
+      ({ gesture, gestureCtl, releasing, refusedSigs, frame, releases, releaseHook, refusedWhy, lastEdit, batchDepth, growBlocked, topCall, offered, actionDepth, growDepth } = keep);
+    }
+  };
+  /** the person's call again (`offered`), by name */
+  const replay = (call: { name: string; args: unknown[] }): unknown => (get() as unknown as Record<string, (...a: unknown[]) => unknown>)[call.name](...call.args);
+  /** "+$150 est." for the move of the shown estimate ('' when it does not move) */
+  const priceMove = (before: Build, after: Build): string => {
+    const d = after === before ? 0 : Math.round(estimateDelta(before, after));
+    return d ? `${d > 0 ? '+' : '\u2212'}$${Math.abs(d).toLocaleString('en-US')} est.` : '';
+  };
+  /**
+   * CORE16-A: the end of an action the person called that was refused because it would grow a body they chose.
+   * Inside a batch (a guide tile that adds several parts, a channel count) the whole tap is taken back, so nothing
+   * half-done stays; the toast's "Body grows N mm" (`offerGrow.again`) is measured on a dry run of the same call
+   * with the yes. An action that made its own offer (one add, one part's option) keeps it.
+   */
+  const offerGeneric = (call: NonNullable<typeof topCall>): void => {
+    const own = get().lastLayout?.offerGrow;
+    if (own && (call.name === 'addModule' || call.name === 'setParamMakingRoom' || call.name === 'setModuleParam')) { offered = null; return; }
+    if (get().build !== call.base) {
+      // a number that was stopped at the furthest value that fits keeps it (its toast says why); a batch that did
+      // part of what was asked is taken back whole, so the tap either fits or asks
+      if (call.name !== 'batch') { offered = null; return; }
+      save(call.base);
+      set({ build: call.base, past: call.past, future: call.future, gestureOpen: false, ...liveSelection(call.base) });
+    }
+    const base = call.base;
+    let grown: Build = base;
+    try { grown = dryRun(() => { replay(call); return null; }, true).state.build; } catch { grown = base; }
+    const grows = growText(base.chassis, grown.chassis);
+    const message = bodyKeptWhy(base);
+    if (!grows || overLimits(grown.chassis)) {
+      offered = null;
+      set({ lastLayout: { ...layoutReport(base, base), refused: true, message } });
+      return;
+    }
+    const price = priceMove(base, grown);
+    const offerGrow: OfferGrow = { ids: [], key: '', value: '', label: `Body grows ${grows}`, again: true, ...(price ? { price } : {}) };
+    offered = { name: call.name, args: call.args, base };
+    set({ lastLayout: { ...layoutReport(base, base), refused: true, message, offerGrow } });
+  };
+  /** CORE16-A: the action the person called: remembered for the grow tap, and finished with offerGeneric when refused for the body */
+  const top = <A extends unknown[], R>(name: string, f: (...a: A) => R) => (...args: A): R => {
+    if (actionDepth > 0) return f(...args);
+    const { build, past, future } = get();
+    topCall = { name, args, base: build, past, future };
+    growBlocked = null;
+    actionDepth += 1;
+    let out: R;
+    try { out = f(...args); } finally { actionDepth -= 1; }
+    const call = topCall;
+    topCall = null;
+    if (growBlocked && growDepth === 0 && call) {
+      growBlocked = null;
+      offerGeneric(call);
+    }
+    return out;
+  };
+
   const saved = loadSaved();
-  return {
+  const api: BuilderState = {
     build: saved?.build ?? buildFromTemplate('controller'),
     // FIX16: what the saved build needed to open (an engraving whose part is gone moved to the top panel); ui/Toast says it once
     loadNotes: saved?.notes ?? [],
     lastLayout: null,
     past: [],
     future: [],
-    step: 'base',
-    mode: 'simple',
+    // R14-3 / S6: a reload keeps the detail mode and the step (only when a saved build came back with them)
+    step: saved ? savedStep() : 'base',
+    mode: savedMode(),
+    saveFailed: null,
     view: 'orbit',
     selectedModuleId: null,
     selectedEngravingId: null,
@@ -1777,6 +2049,10 @@ export const useBuilder = create<BuilderState>((set, get) => {
       set((s) => ({ selectedModuleId: null, selectedEngravingId: null, frameNonce: s.frameNonce + 1 }));
     },
     loadBuild: (build) => {
+      // C1-5: a build code bigger than this device keeps is refused before it is read (it could never be saved)
+      let size = 0;
+      try { size = JSON.stringify(build)?.length ?? 0; } catch { size = Infinity; }
+      if (size > MAX_SAVED_CHARS) { const notes = [BUILD_TOO_BIG_MESSAGE]; set({ loadNotes: notes }); return notes; }
       const { build: read, changes } = sanitizeBuildReport(build);
       if (!read) { const notes = ['This is not a build code this app can read.']; set({ loadNotes: notes }); return notes; }
       const safe = upgradeBuild(read);
@@ -1795,6 +2071,12 @@ export const useBuilder = create<BuilderState>((set, get) => {
     setName: (name) => commit((b) => { const n = shortName(String(name ?? '')); return n === b.name ? b : { ...b, name: n }; }, false, { kind: 'look', field: 'name' }),
 
     addModule: (type, opts) => {
+      // CORE16-A: the yes to grow (`grow: true`) also lets the body grow through commit's guard; so does a drop at a
+      // place (FIX16: the outline is where it lands, and the drag's preview showed the body it needs)
+      if ((opts?.grow === true || (opts?.x !== undefined && opts?.y !== undefined && opts?.face !== 'front' && opts?.face !== 'rear')) && growDepth === 0) {
+        growDepth += 1;
+        try { return get().addModule(type, opts); } finally { growDepth -= 1; }
+      }
       let newId: string | null = null;
       let tidied = false;
       const before = get().build;
@@ -1804,7 +2086,7 @@ export const useBuilder = create<BuilderState>((set, get) => {
       // smaller version, a tidy inside it); an add that would still grow it waits for the yes ("Body grows N mm").
       // A drop at a place is that place's own choice (it grows where the preview showed it).
       const dropped = opts?.x !== undefined && opts?.y !== undefined;
-      const askGrow = bodyPinned(before) && opts?.grow !== true && !dropped && opts?.face !== 'front' && opts?.face !== 'rear';
+      const askGrow = bodyPinned(before) && opts?.grow !== true && growDepth === 0 && !dropped && opts?.face !== 'front' && opts?.face !== 'rear';
       let wouldGrow: Build | null = null;
       const out = commit((b) => {
         const res = addModuleToBuild(b, type, opts);
@@ -1829,6 +2111,7 @@ export const useBuilder = create<BuilderState>((set, get) => {
       }
       else if (wouldGrow) {
         const grown: Build = wouldGrow;
+        if (!growBlocked) growBlocked = { from: before, next: grown };
         const grows = growText(before.chassis, grown.chassis);
         const d = Math.round(estimateDelta(before, grown));
         const name = partName(getModuleDef(type)?.name ?? 'part');
@@ -1957,12 +2240,12 @@ export const useBuilder = create<BuilderState>((set, get) => {
       if (m0 && !same(b0, m0, value) && choiceResizes(b0, [id], key, value)) {
         const partner = mirrorPartnerId(b0, id);
         const ids = partner && !isPinned(b0, partPin(partner, key)) ? [id, partner] : [id];
-        if (typeof value !== 'number' || typeof was !== 'number') { makeRoom(ids, key, value, { grow: false }, edit); return; }
+        if (typeof value !== 'number' || typeof was !== 'number') { makeRoom(ids, key, value, { grow: growDepth > 0 }, edit); return; }
         // a number (an exact width): settle's repairs are its ladder (push apart inside the body, tidy inside it), and
         // the clamp stops it at the furthest value that fits (R7-11: the search is cheap); on a body the person set
         // (or a real unit's) the toast also offers the growth the value asked for needs
         const step = pd?.step ?? 1;
-        commitNumber((b, v) => set1(b, v), was, value, false, edit, (v) => (step > 0 ? Math.round(v / step) * step : v), paramLabel(m0.type, key));
+        commitNumber((b, v) => set1(b, v), was, value, false, edit, (v) => (step > 0 ? Math.round(v / step) * step : v), { ...paramLabel(m0.type, key), read: (b) => b.modules.find((m) => m.id === id)?.params[key] });
         const now = get().build.modules.find((m) => m.id === id)?.params[key];
         if (now !== value && bodyPinned(b0)) {
           const raw: Build = { ...b0, modules: b0.modules.map((m) => (ids.includes(m.id) ? { ...m, params: { ...m.params, [key]: value } } : m)) };
@@ -1979,7 +2262,7 @@ export const useBuilder = create<BuilderState>((set, get) => {
       // PINS14: a number is clamped to the nearest buildable value in Simple mode (search between old and new)
       if (typeof value === 'number' && typeof was === 'number') {
         const step = pd?.step ?? 1;
-        commitNumber((b, v) => set1(b, v), was, value, false, edit, (v) => (step > 0 ? Math.round(v / step) * step : v), m0 ? paramLabel(m0.type, key) : undefined);
+        commitNumber((b, v) => set1(b, v), was, value, false, edit, (v) => (step > 0 ? Math.round(v / step) * step : v), m0 ? { ...paramLabel(m0.type, key), read: (b) => b.modules.find((m) => m.id === id)?.params[key] } : undefined);
         return;
       }
       commit((b) => set1(b, value), false, edit);
@@ -1993,10 +2276,12 @@ export const useBuilder = create<BuilderState>((set, get) => {
       if (transient) {
         releaseHook = () => { get().setParamMakingRoom(ids, key, value, false, opts); };
         let res: RoomResult = { build: get().build, how: 'same', message: '' };
-        commit((b) => { res = paramMakingRoom(b, ids, key, value, { grow: opts?.grow ?? false }); return res.build; }, true, edit);
+        commit((b) => { res = paramMakingRoom(b, ids, key, value, { grow: opts?.grow ?? growDepth > 0 }); return res.build; }, true, edit);
         return res;
       }
-      return makeRoom(ids, key, value, { grow: opts?.grow ?? false }, edit);
+      // the tap's own yes (`grow: true`) lets the body grow through commit's guard too
+      if (opts?.grow === true) { growDepth += 1; try { return makeRoom(ids, key, value, { grow: true }, edit); } finally { growDepth -= 1; } }
+      return makeRoom(ids, key, value, { grow: opts?.grow ?? growDepth > 0 }, edit);
     },
     setDeckCount: (n, layout = 'switch') => {
       const before = get().build;
@@ -2084,7 +2369,13 @@ export const useBuilder = create<BuilderState>((set, get) => {
         const base = gesture?.base;
         // mm to the whole millimetre, shares (the band's depth) to 4 decimals; the search only ever keeps a value it checked
         const step = Math.abs(was) > 2 || Math.abs(patch[k] as number) > 2 ? 1 : 0.0001;
-        commitNumber((b, v) => withChassis(b, { [k]: v } as Partial<Chassis>, base), was, patch[k] as number, false, edit, (v) => Math.round(v / step) * step, chassisLabel(String(k), get().build.chassis.depth));
+        // C1-10: a smaller width or depth stops about where the parts' span ends: the clamp checks there first
+        let guess: number | undefined;
+        if ((k === 'width' || k === 'depth') && (patch[k] as number) < was) {
+          const top = resolveBuild(get().build).modules.filter((m) => m.face === 'top');
+          if (top.length) guess = Math.ceil(k === 'width' ? Math.max(...top.map((m) => m.bounds.x + m.bounds.w)) - Math.min(...top.map((m) => m.bounds.x)) : Math.max(...top.map((m) => m.bounds.y + m.bounds.h)) - Math.min(...top.map((m) => m.bounds.y)));
+        }
+        commitNumber((b, v) => withChassis(b, { [k]: v } as Partial<Chassis>, base), was, patch[k] as number, false, edit, (v) => Math.round(v / step) * step, chassisLabel(String(k), get().build.chassis.depth), guess);
         return;
       }
       commit((b) => withChassis(b, patch, gesture?.base), transient, edit);
@@ -2170,7 +2461,9 @@ export const useBuilder = create<BuilderState>((set, get) => {
     applyFix: (fix) => {
       const before = get().build;
       let refused = false;
-      const report = layoutAction((b) => { const res = applyFixChecked(b, fix); refused = res.refused; return res.build; });
+      // CORE16-A: a fix that sets the body's size ("Make the body 600 mm wide", "Fit the body") is a body edit
+      const bodyFix = fix.kind === 'fitChassis' || (fix.kind === 'setChassis' && ('width' in fix.patch || 'depth' in fix.patch));
+      const report = layoutAction((b) => { const res = applyFixChecked(b, fix); refused = res.refused; return res.build; }, bodyFix ? { kind: 'size', field: 'fix' } : { kind: 'other', field: 'fix' });
       // R7-6: settle refused the fix (the report carries its reason)
       if (report.refused && !refused) { set({ lastLayout: report }); return report; }
       if (refused) {
@@ -2253,7 +2546,8 @@ export const useBuilder = create<BuilderState>((set, get) => {
         const next = fitChassisRaw(b, true);
         if (overLimits(next.chassis)) { tooBig = true; return b; }
         return sameLayout(b, next) ? b : next;
-      }, { kind: 'arrange' });
+        // CORE16-A: "Fit the body" is a body edit (it may grow or trim a body the person set)
+      }, { kind: 'arrange', field: 'fit-body' });
       if (!tooBig) return report;
       const no: LayoutReport = { ...report, changed: false, refused: true, message: 'These parts do not fit in the largest body. Move or remove parts first.' };
       set({ lastLayout: no });
@@ -2262,6 +2556,7 @@ export const useBuilder = create<BuilderState>((set, get) => {
 
     beginGesture: () => {
       frame = null;
+      if (gesture === null) { gestureCtl = null; refusedSigs = new Set(); }
       const { build, past, future } = get();
       // idempotent while a gesture is open and nothing has changed yet
       if (gesture !== null && gesture.base === build && past[past.length - 1] === build) return;
@@ -2269,23 +2564,27 @@ export const useBuilder = create<BuilderState>((set, get) => {
       set({ past: [...past.slice(-HISTORY_LIMIT + 1), build], future: [], gestureOpen: true });
     },
     endGesture: () => {
+      gestureCtl = null;
       const g = gesture;
-      const release = pendingRelease;
-      pendingRelease = null;
+      // C1-1: every control the gesture moved (each part a slider set) is released, in the order first moved
+      const hooks = [...releases.values()];
+      releases = new Map();
       frame = null;
       let { build } = get();
       const { past } = get();
       const ours = g !== null && past[past.length - 1] === g.base;
       // PINS14: a scrub that wrote only a pin (out and back) changed nothing; FIX14: nor one that left an override
       let changed = ours && build !== g.base && withoutMarksJson(build) !== withoutMarksJson(g.base);
-      if (changed && release && g) {
+      const refused = refusedSigs.size > 0;
+      refusedSigs = new Set();
+      if ((changed || (refused && ours)) && hooks.length && g) {
         // R7-3: the release settle. The frames ran the cheap links only; the last value is settled again from the
         // gesture's base with every link (the Simple-mode clamp or refusal, overrides in Advanced mode), into the
         // gesture's own history entry (commit reuses it while the gesture is open)
         save(g.base);
         set({ build: g.base });
-        gesture = g;
-        try { release(); } finally { gesture = null; }
+        releasing = true;
+        try { for (const h of hooks) { gesture = g; h(); } } finally { gesture = null; releasing = false; }
         build = get().build;
         changed = build !== g.base && withoutMarksJson(build) !== withoutMarksJson(g.base);
       }
@@ -2347,11 +2646,43 @@ export const useBuilder = create<BuilderState>((set, get) => {
       const i = typeof which === 'number' ? which : list.findIndex((o) => o.link === which.link && o.ids.length === which.ids.length && o.ids.every((id) => which.ids.includes(id)));
       if (!Number.isInteger(i) || i < 0 || i >= list.length) return false;
       const o = list[i];
-      const res = commit((b) => withoutOverrides(b, (_, j) => j === i), false, { kind: 'other', ids: [...o.ids], field: `override:${o.link}` });
-      return res === 'done';
+      // B3: a part dragged onto others made one override per part it overlaps: they are put back together
+      const joined = (x: Override, j: number): boolean => j === i || (o.ids.length > 0 && x.link === o.link && x.ids.some((id) => o.ids.includes(id)));
+      const ids = [...new Set(list.filter(joined).flatMap((x) => x.ids))].sort();
+      const field = `override:${o.link}`;
+      const res = commit((b) => withoutOverrides(b, joined), false, { kind: 'other', ids, field });
+      if (res === 'done') return true;
+      if (!o.ids.length) return false;
+      // B3: when the parts cannot make room around it, the part that was moved by hand goes back to where it was
+      // before the drag (or, after a reload, to the nearest free spot), so "Put it back in line" never does nothing
+      const b0 = get().build;
+      const pins = b0.pins ?? [];
+      const rankPin = (id: string): number => pins.lastIndexOf(`part:${id}.place`);
+      const mover = dragFrom.has(ids.find((id) => dragFrom.has(id)) ?? '') ? ids.find((id) => dragFrom.has(id))! : [...ids].sort((a, c) => rankPin(c) - rankPin(a))[0];
+      const r0 = resolveBuild(b0);
+      const rm = r0.modules.find((m) => m.placed.id === mover);
+      if (!rm || faceOf(rm.placed) !== 'top') return false;
+      const { w, h } = rm.bounds;
+      const back = dragFrom.get(mover);
+      const want = back ? { x: rm.bounds.x + (back.x - rm.placed.x), y: rm.bounds.y + (back.y - rm.placed.y) } : { x: rm.bounds.x, y: rm.bounds.y };
+      let spot: { x: number; y: number } | null = dropSpot(r0, w, h, want.x, want.y, mover);
+      if (!spot) {
+        const f = findFreeSpot(r0, w, h, mover, { x: want.x + w / 2, y: want.y + h / 2 });
+        const others = r0.modules.filter((m) => m.placed.id !== mover && faceOf(m.placed) === 'top').map((m) => m.bounds);
+        spot = f.x >= 0 && f.y >= 0 && f.x + w <= b0.chassis.width && f.y + h <= b0.chassis.depth && !others.some((x) => rectsOverlap({ x: f.x, y: f.y, w, h }, x)) ? f : null;
+      }
+      if (!spot) return false;
+      const at = { x: rm.placed.x + (spot.x - rm.bounds.x), y: rm.placed.y + (spot.y - rm.bounds.y) };
+      const res2 = commit((b) => withoutOverrides(patchModule(b, mover, (m) => ({ ...m, x: at.x, y: at.y })), joined), false, { kind: 'move', ids: [mover], field });
+      if (res2 !== 'done') return false;
+      dragFrom.delete(mover);
+      const name = partName(getModuleDef(rm.placed.type)?.name ?? 'part', true);
+      set({ lastLayout: { ...layoutReport(b0, get().build), message: `${name} put back in line` } });
+      return true;
     },
     undo: () => {
       gesture = null;
+      gestureCtl = null;
       frame = null;
       const { future, build } = get();
       let { past } = get();
@@ -2364,6 +2695,7 @@ export const useBuilder = create<BuilderState>((set, get) => {
     },
     redo: () => {
       gesture = null;
+      gestureCtl = null;
       frame = null;
       const { past, future, build } = get();
       if (!future.length) return;
@@ -2372,8 +2704,8 @@ export const useBuilder = create<BuilderState>((set, get) => {
       set({ build: next, past: [...past, build], future: future.slice(1), gestureOpen: false, ...liveSelection(next) });
     },
 
-    setStep: (step) => set({ step }),
-    setMode: (mode) => set({ mode }),
+    setStep: (step) => { if (!sandbox) writeUiPrefs({ step }); set({ step }); },
+    setMode: (mode) => { if (!sandbox) writeUiPrefs({ mode }); set({ mode }); },
     setView: (view) => set({ view }),
     select: (moduleId) => set({ selectedModuleId: moduleId, selectedEngravingId: moduleId ? null : get().selectedEngravingId }),
     selectEngraving: (id) => set({ selectedEngravingId: id, selectedModuleId: id ? null : get().selectedModuleId }),
@@ -2383,7 +2715,59 @@ export const useBuilder = create<BuilderState>((set, get) => {
     frame: () => set((s) => ({ frameNonce: s.frameNonce + 1 })),
     focusModule: (id) => set((s) => ({ selectedModuleId: id, selectedEngravingId: null, focusNonce: s.focusNonce + 1 })),
     setStage: (stage) => set({ stage }),
+
+    dryRun: (fn, grow) => {
+      const { state, result } = dryRun(fn, grow ?? false);
+      return { build: state.build, result, lastLayout: state.lastLayout };
+    },
+    previewTap: (fn) => {
+      const before = get().build;
+      let res: { state: BuilderState; result: unknown };
+      try { res = dryRun(fn, true); } catch { return { build: before, grows: '', refused: true, message: '' }; }
+      const after = res.state.build;
+      const grows = growText(before.chassis, after.chassis);
+      const price = priceMove(before, after);
+      const ll = res.state.lastLayout;
+      return {
+        build: after, grows, ...(price ? { price } : {}),
+        refused: after === before || !!ll?.refused, message: ll?.message ?? '',
+        // the body the person chose would grow: the tile reads "Body grows N mm" and its tap is the yes
+        asks: !!grows && bodyPinned(before),
+      };
+    },
+    growAsOffered: () => {
+      const st = get();
+      const o = st.lastLayout?.offerGrow;
+      if (!o) return false;
+      const before = st.build;
+      if (o.add) { st.addModule(o.add.type, { ...o.add.opts, grow: true }); }
+      else if (o.again) {
+        const call = offered;
+        if (!call || call.base !== before) { set({ lastLayout: { ...layoutReport(before, before), refused: true, message: 'The build changed since. Try that again.' } }); return false; }
+        offered = null;
+        growDepth += 1;
+        try { get().batch(() => replay(call)); } finally { growDepth -= 1; }
+      } else if (o.ids.length) { st.setParamMakingRoom(o.ids, o.key, o.value, false, { grow: true }); }
+      const after = get().build;
+      if (after === before) return false;
+      const grew = growText(before.chassis, after.chassis);
+      const said = get().lastLayout?.message ?? '';
+      // the whole tap's growth, said first with the price (an inner add's own "Body grew 50 mm wider to fit" is replaced)
+      if (grew && (!/Body grew/.test(said) || /^Body grew/.test(said))) {
+        const price = priceMove(before, after);
+        const rest = /^Body grew/.test(said) ? '' : said;
+        set((s) => ({ lastLayout: { ...layoutReport(before, after), ...(s.lastLayout ?? {}), refused: false, offerGrow: undefined, message: `Body grew ${grew}${price ? ` \u00b7 ${price}` : ''}${rest ? `. ${rest}` : ''}` } }));
+      }
+      return true;
+    },
   };
+  const GUARDED = ['addModule', 'addBundle', 'removeModule', 'duplicateModule', 'moveModule', 'rotateModule', 'setModuleParam', 'resetModuleParams',
+    'setModuleAssign', 'setParamMakingRoom', 'setDeckCount', 'setDeckSymmetry', 'setModuleFace', 'setSections', 'setChassis', 'setSlimness', 'setTilt',
+    'setRearLift', 'setRearLegs', 'setFeet', 'setRaisedRear', 'setEndCaps', 'setCorner', 'setBevel', 'setSectionPreset', 'applyFix', 'autoArrange',
+    'fitChassis', 'batch', 'putBackInLine', 'keepItMyWay', 'growAsOffered'] as const;
+  const table = api as unknown as Record<string, (...a: unknown[]) => unknown>;
+  for (const name of GUARDED) table[name] = top(name, table[name]);
+  return api;
 });
 
 /* ---------- derived hooks (memoised on the build object) ---------- */

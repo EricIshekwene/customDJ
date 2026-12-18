@@ -15,6 +15,7 @@ import type { Connector, PriceBreakdown, PriceLine, Primitive, ResolvedBuild } f
 import { ANCHORS } from './anchors';
 import type { AnchorClass } from './anchors';
 import { COST } from './costTable';
+import { isFreshResolve } from '../resolve';
 
 /** finite number or 0 — keeps bad input (NaN sizes, missing table keys) out of the totals */
 const fin = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
@@ -265,6 +266,50 @@ function areaCm2(r: ResolvedBuild): number {
   return (pos(r.build.chassis.width) * pos(r.build.chassis.depth)) / 100;
 }
 
+/**
+ * Round 15 (C1-7): the likeness body features the 3D draws, measured the way three/Likeness.tsx draws them, so the
+ * estimate, the weight and the power count what the person sees: the LED strip along the front edge (its length),
+ * the ribbed front (the body width), framed front plates (one per group of front-wall parts), puck feet (diameter),
+ * end caps that stand on the desk, wide block feet (`feetWidth`) and mixer noses (`sections[].frontExtend`).
+ */
+export interface BodyFeatures { stripMm: number; ribsMm: number; plates: number; puckMm: number; capFeet: boolean; feetWidth: number; noses: Array<{ w: number; extend: number }> }
+export function bodyFeatures(r: ResolvedBuild): BodyFeatures {
+  const out: BodyFeatures = { stripMm: 0, ribsMm: 0, plates: 0, puckMm: 0, capFeet: false, feetWidth: 0, noses: [] };
+  const c = r.build.chassis;
+  let shape: ReturnType<typeof bodyShape>;
+  try { shape = bodyShape(c); } catch { return out; }
+  const width = pos(c.width);
+  const edge = Math.max(3, Math.min(pos(c.corner), 30)) + (shape.endCaps === 'rails' ? 7.5 : shape.endCaps === 'handles' ? 2 : 0) + (shape.capFeet ? 13 : 0);
+  if (shape.ledStrip) out.stripMm = Math.max(0, width - 2 * edge - 4);
+  if (shape.frontRibs) out.ribsMm = width;
+  const depth = pos(c.depth);
+  if (shape.frontPlates) {
+    // as the 3D: front-wall parts less than 18 mm apart share a plate; on a body with deck panels only the plates on them are drawn
+    const decks = shape.sections.filter((q) => /deck/i.test(q.id) && q.y + q.h >= depth - 1);
+    const onDeck = (x: number): boolean => !decks.length || decks.some((q) => x >= q.x && x <= q.x + q.w);
+    const spans = r.modules.filter((m) => m.face === 'front').map((m) => [pos(m.bounds.x), pos(m.bounds.x) + pos(m.bounds.w)] as [number, number]).sort((a, b) => a[0] - b[0]);
+    const groups: Array<[number, number]> = [];
+    for (const [x0, x1] of spans) {
+      const cur = groups[groups.length - 1];
+      if (cur && x0 - cur[1] < 18) cur[1] = Math.max(cur[1], x1); else groups.push([x0, x1]);
+    }
+    for (const [x0, x1] of groups) {
+      const a = Math.max(edge, x0 - 12), b = Math.min(width - edge, x1 + 12);
+      if (b - a > 8 && onDeck((a + b) / 2)) out.plates += 1;
+    }
+  }
+  const round = shape.feet === 'round';
+  if (round && shape.puckFeet > 0 && shape.feetHeight > 0.5) out.puckMm = shape.puckFeet;
+  else if (round && shape.capFeet) out.capFeet = true;
+  else out.feetWidth = Math.min(70, pos((c as { feetWidth?: unknown }).feetWidth));
+  for (const sec of shape.sections) {
+    // as the 3D (three/shared noseOf): only a panel that reaches the front edge stands proud of it
+    const ext = Math.min(20, pos(sec.frontExtend));
+    if (ext >= 0.5 && sec.y + sec.h >= depth - 1) out.noses.push({ w: pos(sec.w), extend: ext });
+  }
+  return out;
+}
+
 /** Estimated worst-case power draw in watts (everything lit). Drives the USB bus-power rules. */
 export function estimatePowerW(r: ResolvedBuild): number {
   const P = COST.power;
@@ -301,6 +346,8 @@ export function estimatePowerW(r: ResolvedBuild): number {
   }
   w += pick(P.audio, r.build.system.audio);
   if (standaloneLike(r)) w += fin(P.standaloneCompute);
+  // round 15 (C1-7): the lit strip along the front edge
+  w += bodyFeatures(r).stripMm * fin(P.ledStripPerMm);
   return Math.round(fin(w) * 100) / 100;
 }
 
@@ -322,6 +369,10 @@ export function estimateWeightKg(r: ResolvedBuild): number {
   const wallCm2 = (2 * (pos(c.width) + pos(c.depth)) * pos(c.height)) / 100;
   kg += wallCm2 * pick(W.wallPerCm2, c.material);
   kg += pick(W.powerSupply, r.build.system.power);
+  // round 15 (C1-7): body features the 3D draws
+  const f = bodyFeatures(r);
+  kg += f.stripMm * fin(W.ledStripPerMm) + f.ribsMm * fin(W.frontRibsPerMm) + f.plates * fin(W.frontPlate) + 4 * f.puckMm * fin(W.puckFootPerMm) + (f.capFeet ? 4 * fin(W.capFoot) : 0);
+  for (const n of f.noses) kg += ((n.w * (n.extend + pos(c.height))) / 100) * pick(W.wallPerCm2, c.material);
   // a battery build carries its cells: the pack is sized for the build's own power draw
   if (r.build.system.power === 'battery') kg += fin(batteryPack(estimatePowerW(r)).weightKg);
   return Math.round(fin(kg) * 100) / 100;
@@ -346,7 +397,10 @@ export function anchorClass(r: ResolvedBuild): AnchorClass {
   if (decks === 0) {
     if (r.build.base === 'player') return 'player';
     if (r.build.base === 'controller') return channels > 2 ? 'ctl-4' : 'ctl-2';
-    return channels > 2 ? 'mixer-4' : 'mixer-2';
+    if (channels <= 2) return 'mixer-2';
+    // round 15 (UC6): a four-channel mixer with line faders is a club mixer; one that mixes on knobs is a rotary mixer
+    const lineFaders = r.primitives.some(({ prim: p }) => p.kind === 'fader' && p.cap !== 'cross' && p.role !== 'xfader' && p.cap !== 'tempo' && p.role !== 'tempo');
+    return lineFaders ? 'mixer-4' : 'mixer-rotary';
   }
   if (playsAlone) {
     if (channels === 0) return 'player';
@@ -357,7 +411,18 @@ export function anchorClass(r: ResolvedBuild): AnchorClass {
   return big ? 'ctl-4' : 'ctl-2';
 }
 
+const PRICED = new WeakMap<ResolvedBuild, PriceBreakdown>();
+/** The estimate of a resolved build. Round 15 (C1-9): computed once per resolved build (resolveBuild caches by build). */
 export function priceBuild(r: ResolvedBuild): PriceBreakdown {
+  if (!isFreshResolve(r)) return priceBuildFresh(r);
+  const hit = PRICED.get(r);
+  if (hit) return hit;
+  const p = priceBuildFresh(r);
+  PRICED.set(r, p);
+  return p;
+}
+
+function priceBuildFresh(r: ResolvedBuild): PriceBreakdown {
   const { chassis, system, engravings, base } = r.build;
   const lines: PriceLine[] = [];
   const add = (group: PriceLine['group'], id: string, label: string, qty: number, cost: number): void => {
@@ -429,6 +494,21 @@ export function priceBuild(r: ResolvedBuild): PriceBreakdown {
       add('chassis', 'rear-rise', 'Raised rear section', 1, fin(COST.chassis.rearRise.base) + fin(COST.chassis.rearRise.perCm2) * riser);
     }
   } catch { /* a half-made body: no extras */ }
+  // round 15 (C1-7): the likeness body features the 3D draws, each its own line
+  {
+    const C = COST.chassis;
+    const f = bodyFeatures(r);
+    if (f.stripMm > 0) add('chassis', 'led-strip', `Lit LED strip along the front edge (${Math.round(f.stripMm)} mm)`, 1, fin(C.ledStrip.base) + fin(C.ledStrip.perMm) * f.stripMm);
+    if (f.ribsMm > 0) add('chassis', 'front-ribs', 'Ribbed front wall', 1, fin(C.frontRibs.base) + fin(C.frontRibs.perMm) * f.ribsMm);
+    if (f.plates > 0) add('chassis', 'front-plates', f.plates > 1 ? 'Framed front plates' : 'Framed front plate', f.plates, f.plates * fin(C.frontPlate));
+    if (f.puckMm > 0) add('chassis', 'puck-feet', `Puck feet (${Math.round(f.puckMm)} mm)`, 4, 4 * fin(C.puckFootPerMm) * f.puckMm);
+    if (f.capFeet) add('chassis', 'cap-feet', 'End caps that stand on the desk', 2, 2 * fin(C.capFootEach));
+    if (f.feetWidth > 0) add('chassis', 'wide-feet', `Wide block feet (${Math.round(f.feetWidth)} mm)`, 4, 4 * fin(C.wideFootPerMm) * f.feetWidth);
+    if (f.noses.length > 0) {
+      const cost = f.noses.reduce((n, x) => n + fin(C.nose.base) + fin(C.nose.perCm2) * (x.w / 10) * ((x.extend + pos(chassis.height)) / 10), 0);
+      add('chassis', 'nose', f.noses.length > 1 ? 'Panels standing proud of the front' : 'Mixer panel standing proud of the front', f.noses.length, cost);
+    }
+  }
 
   /* finish: surface finishes, side cheeks, skin, engraving */
   const bodyFinish = pick(COST.chassis.finish, chassis.finish);
@@ -530,4 +610,33 @@ export function priceBuild(r: ResolvedBuild): PriceBreakdown {
     .map((a) => ({ label: a.label, price: a.price }));
 
   return { lines, parts, assembly, margin, total, low, high, weightKg: estimateWeightKg(r), powerW: estimatePowerW(r), anchors };
+}
+
+/* ------------------------------------------------------------------ */
+/* Round 15: words that agree with the numbers                          */
+/* ------------------------------------------------------------------ */
+
+/**
+ * UC6: the sentence under the Compare list. It says why a custom build costs more only when the estimate is above
+ * every retail row, and says so plainly when it is below or among them, so the copy never contradicts its own numbers.
+ * `null` when there is nothing to compare with.
+ */
+export function compareWords(price: Pick<PriceBreakdown, 'total' | 'anchors'>): { costs: 'more' | 'less' | 'within'; text: string } | null {
+  const prices = price.anchors.map((a) => a.price).filter((p) => Number.isFinite(p));
+  if (!prices.length) return null;
+  const lo = Math.min(...prices), hi = Math.max(...prices);
+  if (price.total > hi) return { costs: 'more', text: 'Why a custom build costs more: it is made one at a time in a small batch, with a faceplate cut just for your layout. Retail gear is made by the thousand.' };
+  if (price.total < lo) return { costs: 'less', text: 'This estimate is below these: it counts the parts and the work in this build. A retail price also pays for the maker\'s software, years of support and the shop.' };
+  return { costs: 'within', text: 'This estimate sits among retail gear of its class. It is made one at a time, with a faceplate cut just for your layout.' };
+}
+
+/**
+ * D-11: the totals the breakdown shows, in plain words. The made-to-order margin is never its own line: it is folded
+ * into "Build, test and support" with the labour, so Parts + that line = the estimate, to the dollar.
+ */
+export function priceTotalsRows(price: Pick<PriceBreakdown, 'parts' | 'assembly' | 'margin' | 'total'>): Array<{ id: 'parts' | 'build'; label: string; amount: number }> {
+  return [
+    { id: 'parts', label: 'Parts', amount: price.parts },
+    { id: 'build', label: 'Build, test and support', amount: cents(price.total - price.parts) },
+  ];
 }

@@ -45,14 +45,23 @@ export const ENGRAVING_MARGIN = 6;
  * module dropped back into the exact hole it came from always lands there.
  * Only when nothing fits inside the chassis: below everything (the caller grows the chassis).
  */
+/** UC3: mm a drop spot must be nearer to win over one with more room around it (per step: full gap, half gap, touching) */
+export const NEAR_SLACK = 40;
 export function findFreeSpot(
-  r: ResolvedBuild, w: number, h: number, ignoreId?: string, near?: { x: number; y: number },
+  r: ResolvedBuild, w: number, h: number, ignoreId?: string, near?: { x: number; y: number }, slack?: number,
 ): { x: number; y: number } {
   const { width, depth } = r.build.chassis;
   // the faceplate only: parts on the front or rear wall are on another surface
   const others = r.modules.filter((m) => m.placed.id !== ignoreId && faceOf(m.placed) === 'top').map((m) => m.bounds);
   const x0 = Math.ceil(EDGE_MARGIN / GRID) * GRID;
-  for (const gap of [MODULE_GAP, MODULE_GAP / 2, 0]) {
+  // round 15 (UC3): with a point to land near and a `slack` (a drop: NEAR_SLACK), a spot with less room around it wins
+  // over one with the full gap when it is clearly nearer (by more than `slack` mm per step down), so a part lands where
+  // it was dropped, not in the far corner that happens to have the full gap all round. Without `slack`: as before.
+  let kept: { at: { x: number; y: number }; score: number } | null = null;
+  const gaps = [MODULE_GAP, MODULE_GAP / 2, 0];
+  for (let gi = 0; gi < gaps.length; gi++) {
+    const gap = gaps[gi];
+    if (kept && kept.score <= gi * (slack ?? 0)) break;
     let best: { x: number; y: number } | null = null;
     let bestDist = Infinity;
     for (let y = x0; y + h <= depth - EDGE_MARGIN; y += GRID) {
@@ -71,8 +80,14 @@ export function findFreeSpot(
         if (dist < bestDist) { bestDist = dist; best = { x, y }; }
       }
     }
+    if (best && near && slack !== undefined) {
+      const score = Math.sqrt(bestDist) + gi * slack;
+      if (!kept || score < kept.score) kept = { at: best, score };
+      continue;
+    }
     if (best) return best;
   }
+  if (kept) return kept.at;
   const bottom = others.reduce((m, o) => Math.max(m, o.y + o.h), EDGE_MARGIN - MODULE_GAP);
   return { x: x0, y: snap(bottom + MODULE_GAP) };
 }

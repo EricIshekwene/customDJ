@@ -22,7 +22,7 @@ import { artPriceLine } from '../buildCode';
 const MATERIALS: Array<{ value: ChassisMaterial; label: string; hint: string }> = [
   { value: 'abs', label: 'ABS', hint: 'Light, tough moulded plastic' },
   { value: 'polycarbonate', label: 'Polycarbonate', hint: 'Stronger plastic, takes gloss well' },
-  { value: 'aluminum', label: 'Aluminum', hint: 'Cool, rigid, club-grade feel' },
+  { value: 'aluminum', label: 'Aluminium', hint: 'Cool, rigid, club-grade feel' },
   { value: 'steel', label: 'Steel', hint: 'Heavy and road-proof' },
 ];
 
@@ -81,7 +81,7 @@ function ArtTilePreview({ id }: { id?: string }) {
 }
 
 const CHEEKS: TileOption<Chassis['sideCheeks']>[] = [
-  { value: 'none', label: 'None' }, { value: 'wood', label: 'Wood' }, { value: 'aluminum', label: 'Aluminum' }, { value: 'color', label: 'Color' },
+  { value: 'none', label: 'None' }, { value: 'wood', label: 'Wood' }, { value: 'aluminum', label: 'Aluminium' }, { value: 'color', label: 'Colour' },
 ];
 
 export function FinishChapter() {
@@ -153,7 +153,7 @@ export function FinishChapter() {
       <Section title="Body">
         <span className="param-anchor" data-param="material" />
         <Field label="Material" help={hintOf(chassis.material)}>
-          <div className="finish-cards"><Tiles label="Body material" options={bodyMaterials} value={chassis.material} onChange={(v) => a.setChassis({ material: v })} columns={3} /></div>
+          <div className="finish-cards" data-materials><Tiles label="Body material" options={bodyMaterials} value={chassis.material} onChange={(v) => a.setChassis({ material: v })} columns={bodyMaterials.length === 4 ? 4 : 3} /></div>
         </Field>
         <span className="param-anchor" data-param="finish" />
         <Field label="Finish">
@@ -166,7 +166,7 @@ export function FinishChapter() {
       <Section title="Faceplate" hint="The top panel your controls sit in.">
         <span className="param-anchor" data-param="faceMaterial" />
         <Field label="Material" help={hintOf(chassis.faceMaterial)}>
-          <div className="finish-cards"><Tiles label="Faceplate material" options={faceMaterials} value={chassis.faceMaterial} onChange={(v) => a.setChassis({ faceMaterial: v })} columns={3} /></div>
+          <div className="finish-cards" data-materials><Tiles label="Faceplate material" options={faceMaterials} value={chassis.faceMaterial} onChange={(v) => a.setChassis({ faceMaterial: v })} columns={faceMaterials.length === 4 ? 4 : faceMaterials.length === 2 ? 2 : 3} /></div>
         </Field>
         <span className="param-anchor" data-param="faceFinish" />
         <Field label="Finish">

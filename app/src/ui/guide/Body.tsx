@@ -130,6 +130,14 @@ function BandTicks({ stops, now, onPick }: { stops: BandStop[]; now: number; onP
   );
 }
 
+/** UI16 (P3): the stop a drag lets go to, in words ("Behind the jogs, 32 %") */
+function nearestStopWords(stops: BandStop[], pct: number): string {
+  const near = [...stops].sort((a, b) => Math.abs(a.share * 100 - pct) - Math.abs(b.share * 100 - pct))[0];
+  if (!near) return 'the nearest stop';
+  const label = (near as { label?: unknown }).label;
+  return `${typeof label === 'string' && label ? `${label}, ` : ''}${Math.round(near.share * 100)} %`;
+}
+
 /** UI14: how long the band slider must rest between two stops before letting go there keeps it there */
 export const BAND_HOLD_MS = 600;
 /** true when `pct` (10 to 60) sits on one of the stops (within half a step of the slider) */
@@ -144,6 +152,8 @@ export const onBandStop = (stops: BandStop[], pct: number): boolean => stops.som
 function BandSlider({ value, stops, help, r }: { value: number; stops: BandStop[]; help: string; r: ResolvedBuild }) {
   const scrub = useScrub();
   const [held, setHeld] = useState<number | null>(null);
+  // UI16 (P3): the pointer's own value while dragging, so the line under the slider says what letting go will do
+  const [between, setBetween] = useState<number | null>(null);
   const live = useRef({ raw: null as number | null, held: null as number | null, timer: 0 });
   useEffect(() => () => window.clearTimeout(live.current.timer), []);
   const pctNow = Math.round(value * 100);
@@ -164,7 +174,7 @@ function BandSlider({ value, stops, help, r }: { value: number; stops: BandStop[
       window.removeEventListener('pointercancel', cancel, true);
       window.clearTimeout(st.timer);
       const h = st.held;
-      st.raw = null; st.held = null; setHeld(null);
+      st.raw = null; st.held = null; setHeld(null); setBetween(null);
       if (keep && h !== null) {
         const before = useBuilder.getState().build;
         const cut = crosses(h);
@@ -184,6 +194,7 @@ function BandSlider({ value, stops, help, r }: { value: number; stops: BandStop[
     window.clearTimeout(st.timer);
     if (st.held !== null && v !== st.held) { st.held = null; setHeld(null); }
     st.raw = t ? v : null;
+    setBetween(t && !onBandStop(stops, v) ? v : null);
     useBuilder.getState().setRaisedRear({ depth: v / 100 }, t);
     if (t && !onBandStop(stops, v)) st.timer = window.setTimeout(() => { if (st.raw === v) { st.held = v; setHeld(v); } }, BAND_HOLD_MS);
   };
@@ -211,7 +222,9 @@ function BandSlider({ value, stops, help, r }: { value: number; stops: BandStop[
         onPointerDown={begin}
         onChange={(e) => change(Number(e.target.value))}
       />
-      <p className="band-hold" role="status" aria-live="polite">{held !== null ? `Let go to keep the edge here${cut ? `, across the ${cut}` : ''}. It stays your way.` : ''}</p>
+      <p className="band-hold" role="status" aria-live="polite">{held !== null
+        ? `Let go to keep ${held} %, your way${cut ? `, across the ${cut}` : ''}.`
+        : between !== null ? `Let go to snap to ${nearestStopWords(stops, between)}. Hold still to keep ${between} % your way.` : ''}</p>
     </div>
   );
 }

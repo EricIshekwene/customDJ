@@ -102,8 +102,8 @@ export function PriceBreakdownView({ price, titled, pinnedTotal }: { price: Pric
       </ul>
       <ul className="price-list price-totals">
         <li className="price-row"><span>Parts</span><span className="num">{usd(price.parts)}</span></li>
-        <li className="price-row"><span>Assembly and test</span><span className="num">{usd(price.assembly)}</span></li>
-        <li className="price-row"><span>Made-to-order margin</span><span className="num">{usd(price.margin)}</span></li>
+        {/* D-11: assembly, testing and the made-to-order work as one plain line, no "margin" */}
+        <li className="price-row"><span>Build, test and support</span><span className="num">{usd(price.assembly + (price.margin ?? 0))}</span></li>
         {!pinnedTotal && <li className="price-row price-total"><span>Estimate</span><span className="num">{usd(price.total)}</span></li>}
       </ul>
       <dl className="price-facts">

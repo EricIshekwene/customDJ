@@ -355,3 +355,47 @@ export function engravingCovers(build: Build, e: Build['engravings'][number]): O
   if (!(box.w > 0) || !(box.h > 0)) return [];
   return surfaceObstacles(build, surfaceOf(e), { engravings: false }).filter((o) => overlaps(o, box, 0.5));
 }
+
+/* ------------------------------------------------------------------ */
+/* Round 15 (SF-4): quick spots that are clear of parts                 */
+/* ------------------------------------------------------------------ */
+
+/** a quick place for an engraving: its chip label and the text centre on the top */
+export interface QuickSpot { id: string; label: string; x: number; y: number }
+
+/**
+ * The quick places for an engraving on the top (Top left .. Front right, and "By the jog wheel"), each moved to the
+ * nearest spot where the whole text clears every part, socket and other engraving (`clearSpotOn`), so a one-tap
+ * spot never puts the name under the crossfader. A spot with no clear place at this text size keeps its plain place
+ * (the build check then says so). Two spots that end up in the same place are one chip.
+ */
+export function engravingQuickSpots(build: Build, e: Engraving, wheel?: { x: number; y: number; w: number; h: number; name: string } | null): QuickSpot[] {
+  const { width, depth } = build.chassis;
+  const box = engravingBox({ ...e, x: 0, y: 0 });
+  const EDGE = 6;
+  const hw = Math.min(box.w / 2, width / 2 - EDGE), hh = Math.min(box.h / 2, depth / 2 - EDGE);
+  const half = (n: number): number => Math.round(n * 2) / 2;
+  const plain = (x: number, y: number): { x: number; y: number } => ({
+    x: half(Math.min(Math.max(x, EDGE + hw), width - EDGE - hw)), y: half(Math.min(Math.max(y, EDGE + hh), depth - EDGE - hh)),
+  });
+  const clear = (x: number, y: number): { x: number; y: number } => {
+    const want = plain(x, y);
+    const s = clearSpotOn(build, 'top', box.w, box.h, want, { except: e.id });
+    return s ? { x: half(s.x), y: half(s.y) } : want;
+  };
+  const spots: QuickSpot[] = [
+    { id: 'tl', label: 'Top left', ...clear(0, 0) },
+    { id: 'tc', label: 'Top centre', ...clear(width / 2, 0) },
+    { id: 'tr', label: 'Top right', ...clear(width, 0) },
+    { id: 'fl', label: 'Front left', ...clear(0, depth) },
+    { id: 'fc', label: 'Front centre', ...clear(width / 2, depth) },
+    { id: 'fr', label: 'Front right', ...clear(width, depth) },
+  ];
+  if (wheel) {
+    const cx = wheel.x + wheel.w / 2;
+    const below = wheel.y + wheel.h + 3 + box.h / 2, above = wheel.y - 3 - box.h / 2;
+    const y = below + box.h / 2 + EDGE <= depth ? below : above;
+    spots.push({ id: 'wheel', label: `By the ${wheel.name}`, ...clear(cx, y) });
+  }
+  return spots.filter((s, i) => spots.findIndex((o) => Math.abs(o.x - s.x) < 1 && Math.abs(o.y - s.y) < 1) === i);
+}

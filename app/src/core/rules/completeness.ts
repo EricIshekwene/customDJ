@@ -9,6 +9,7 @@ import { deckDuties, deckProvides, recordDecks, severityFor, strictness } from '
 import {
   ALL_BASES, addFix, anyChannelHas, channelHas, count, deckHas, firstFree, firstFreeUpTo, hasAudio, isEmpty, isStandalone, issue, listNums, masterFix, rule, subjectHave, withFixes,
 } from './util';
+import type { LabelledFix } from './util';
 
 const NOUN = BASE_WORD;
 
@@ -59,12 +60,35 @@ function perDeck(
  * the same fix, so two rows with the same button would read like a repeat. deck.cue covers decks that can play.
  * Which decks are looked at is decided in one place: `deckDuties` (policy.ts). It follows the parts, on every base.
  */
+/**
+ * Round 15 (SF-1): a deck that holds one stray part (pads dragged onto a two-deck board and given a deck of their
+ * own) is first offered "Move the performance pads to deck 1 / 2": the decks that can already play, nearest first.
+ * Growing a whole new deck comes after.
+ */
+export function moveToDeckFixes(r: Parameters<Rule['check']>[0], d: number): LabelledFix[] {
+  const mine = r.modules.filter((m) => m.def.scope === 'deck' && (m.placed.deck ?? 1) === d && (m.face ?? 'top') === 'top');
+  if (mine.length !== 1) return [];
+  const part = mine[0];
+  const cx = part.bounds.x + part.bounds.w / 2, cy = part.bounds.y + part.bounds.h / 2;
+  const targets = r.decks.filter((t) => t !== d && deckHas(r, t, 'deck.play'))
+    .filter((t) => !(part.def.unique && r.modules.some((m) => m.placed.type === part.placed.type && (m.placed.deck ?? 1) === t)))
+    .map((t) => {
+      const own = r.modules.filter((m) => m.def.scope === 'deck' && (m.placed.deck ?? 1) === t);
+      const gx = own.reduce((n, m) => n + m.bounds.x + m.bounds.w / 2, 0) / Math.max(1, own.length);
+      const gy = own.reduce((n, m) => n + m.bounds.y + m.bounds.h / 2, 0) / Math.max(1, own.length);
+      return { t, dist: Math.hypot(gx - cx, (gy - cy) * 0.5) };
+    })
+    .sort((a, b) => a.dist - b.dist || a.t - b.t);
+  const name = part.def.name.toLowerCase();
+  return targets.slice(0, 2).map(({ t }) => ({ kind: 'assign', moduleId: part.placed.id, deck: t, label: `Move the ${name} to deck ${t}` }));
+}
+
 const deckPlay: Rule = rule('deck.play', ALL_BASES, (r) => {
   const duties = deckDuties(r);
   const noPlay = duties.start.filter((d) => !deckHas(r, d, 'deck.play'));
   const neither = noPlay.filter((d) => !deckHas(r, d, 'deck.cue'));
   const playOnly = noPlay.filter((d) => deckHas(r, d, 'deck.cue'));
-  const fix = (d: number): ReturnType<typeof addFix> => addFix(r, 'transport', `Add play and cue buttons to deck ${d}`, { deck: d });
+  const fix = (d: number): Array<LabelledFix | undefined> => [...moveToDeckFixes(r, d), addFix(r, 'transport', `Add play and cue buttons to deck ${d}`, { deck: d })];
   return [
     ...perDeck('deck.play', r, neither, {
       severity: 'error', missing: 'no play or cue buttons',
@@ -80,7 +104,8 @@ const deckPlay: Rule = rule('deck.play', ALL_BASES, (r) => {
     ...perDeck('deck.play', r, duties.soft, {
       severity: severityFor(r, 'warning', 'info'), missing: 'controls but no play button',
       detail: 'The pads and loop controls of this deck steer a track, but nothing on this unit starts or stops it. That is fine when the deck lives in other gear or in software. Add play and cue buttons if this unit should run the deck itself.',
-      fix,
+      // a deck that may live in software: adding its own play and cue comes first, moving the part to a deck second
+      fix: (d) => [addFix(r, 'transport', `Add play and cue buttons to deck ${d}`, { deck: d }), ...moveToDeckFixes(r, d)],
     }),
   ];
 });

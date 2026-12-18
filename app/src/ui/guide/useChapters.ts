@@ -123,8 +123,20 @@ export function useChapters(): Chapters {
       const b = useBuilder.getState();
       if (isBuildStep(b.step) && b.step !== stepOfChapter(id)) b.setStep(stepOfChapter(id));
     };
-    return { base, key, flow, list, current, index, dir, go, nextId: ids[index + 1] ?? null, prevId: index > 0 ? ids[index - 1] : null };
+    // UI16 (SF-3): Next from All parts carries on with the guide: the first chapter not worked through yet (the part
+    // chapters, then Finish and Engraving), and only once every chapter is done does it leave for Connect
+    const nextId = current === ALL_PARTS ? resumeAfterAllParts(list, key, worked) : ids[index + 1] ?? null;
+    return { base, key, flow, list, current, index, dir, go, nextId, prevId: index > 0 ? ids[index - 1] : null };
   }, [base, key, resolved, worked, stored, dir]);
+}
+
+/**
+ * UI16 (SF-3): where Next goes from the free-form parts list. The first chapter the person has not worked through
+ * (left with Next, or changed something in) in the guide's order, so a beginner who follows the blue button still
+ * sees Loops, Mixer, Finish and Engraving. Null once every chapter is done: Next then leaves for Connect.
+ */
+export function resumeAfterAllParts(list: LiveChapter[], key: string, worked: Record<string, true>): string | null {
+  return list.find((c) => !c.done && !worked[`${key}:${c.def.id}`])?.def.id ?? null;
 }
 
 /** Label for a chapter id in the footer ("Next: Pads"). */

@@ -9,6 +9,7 @@ import { getModuleDef } from '../../core/registry';
 import { isFull, useBuilder } from '../../core/store';
 import type { Build } from '../../core/types';
 import { jump } from '../command/run';
+import { openPartPicker } from '../PartPicker';
 import { useTools } from '../command/state';
 import type { MenuTarget } from '../command/state';
 import { autoArrangeWithToast, duplicateWithToast, estimateMove, fitBodyWithToast, removeEngravingWithToast, removeWithToast, showUndoToast } from '../Toast';
@@ -86,8 +87,115 @@ function localMenu(build: Build, t: MenuTarget): MenuItem[] {
   ];
 }
 
+/* ------------------------------------------------------------------ */
+/* PARTS16 (UC9): rows that fit the thing clicked                        */
+/* ------------------------------------------------------------------ */
+
+/** the part's own rows: [label, the first of these option keys the part has] (the row opens the editor on it) */
+const PART_ROWS: Record<string, Array<[string, string[]]>> = {
+  jog: [['Wheel size', ['size']], ['Ring light', ['ring', 'ringMode']], ['Centre display', ['display']], ['Top surface', ['top']]],
+  platter: [['Platter size', ['size']], ['Motor', ['drive']], ['Strobe', ['strobe']]],
+  'channel-strip': [['EQ knobs', ['eq']], ['Fader length', ['travel']], ['Filter', ['filter']]],
+  tempo: [['Fader length', ['travel']], ['Speed range key', ['rangeButton']]],
+  crossfader: [['Fader length', ['travel']], ['Curve knob', ['curve']], ['Fader type', ['tech']]],
+  'single-fader': [['Fader length', ['travel']], ['Cap', ['cap']]],
+  'fader-bank': [['Fader length', ['travel']], ['How many faders', ['count']]],
+  'single-knob': [['Knob size', ['size']], ['Light ring', ['ledRing']], ['Knob colour', ['knobColor']]],
+  'knob-bank': [['Knob size', ['size']], ['Rows and columns', ['rows']]],
+  'single-encoder': [['Knob size', ['size']], ['Light ring', ['ledRing']]],
+  'encoder-bank': [['Knob size', ['size']], ['Rows and columns', ['rows']]],
+  'main-display': [['Screen size', ['size']], ['Tilt toward you', ['tilt']], ['Touch screen', ['touch']]],
+  'deck-display': [['Screen size', ['size']], ['Tilt toward you', ['tilt']]],
+  'single-screen': [['Screen size', ['size']], ['Tilt toward you', ['tilt']]],
+  pads: [['Pad grid', ['grid']], ['Pad size', ['padSize']], ['Pad colour', ['padColor']]],
+  transport: [['Button style', ['style']], ['Arrangement', ['arrangement']]],
+  'fx-unit': [['Style', ['variant']], ['Paddles', ['paddles']]],
+};
+/** round parts: a quarter turn means nothing to a DJ */
+const ROUND = new Set(['jog', 'platter', 'single-knob', 'single-encoder']);
+const MY = 'x:';
+/** a row id of ours: `x:goto:<param>`, `x:swap`, `x:match-strips`, `x:body:<param>` */
+export const SWAP_ROW = `${MY}swap`;
+
+function tailoredPart(build: Build, id: string, list: MenuItem[]): MenuItem[] {
+  const m = build.modules.find((x) => x.id === id);
+  const def = m ? getModuleDef(m.type) : undefined;
+  if (!m || !def) return list;
+  let out = ROUND.has(m.type) ? list.filter((i) => roleOf(i.id) !== 'rotate') : [...list];
+  const keys = new Set(def.params.map((p) => p.key));
+  const own: MenuItem[] = [];
+  for (const [label, cands] of PART_ROWS[m.type] ?? []) {
+    const key = cands.find((k) => keys.has(k));
+    if (key) own.push({ id: `${MY}goto:${key}`, label, enabled: true });
+  }
+  if (m.type === 'channel-strip') {
+    const others = build.modules.filter((x) => x.type === 'channel-strip' && x.id !== id).length;
+    own.push({ id: `${MY}match-strips`, label: 'Match all strips to this one', enabled: others > 0, reason: others > 0 ? undefined : 'This is the only channel strip.' });
+  }
+  own.push({ id: SWAP_ROW, label: `Use ${/^[aeiou]/i.test(def.name) ? 'an' : 'a'} ${partName(def.name)} from another unit…`, enabled: true });
+  // Edit first, then the part's own rows, then the rest
+  const at = Math.max(0, out.findIndex((i) => roleOf(i.id) === 'edit') + 1);
+  out = [...out.slice(0, at), ...own, ...out.slice(at)];
+  if (own.length && out[at + own.length]) out[at + own.length] = { ...out[at + own.length], divider: true };
+  return out;
+}
+
+function tailoredBody(build: Build, target: MenuTarget, list: MenuItem[]): MenuItem[] {
+  const s = target.surface;
+  if (s !== undefined && s !== 'top' && !(typeof s === 'object')) return list;
+  const rows: MenuItem[] = [
+    { id: `${MY}body:tilt`, label: 'Tilt the body', enabled: true },
+    { id: `${MY}body:feet`, label: 'Feet', enabled: true },
+  ];
+  const at = Math.max(0, list.findIndex((i) => roleOf(i.id) === 'edit') + 1);
+  return [...list.slice(0, at), ...rows, ...list.slice(at)];
+}
+
+/** "Match all strips to this one": every other strip takes this strip's options, one Undo */
+function matchStrips(id: string): void {
+  const s = useBuilder.getState();
+  const before = s.build;
+  const m = before.modules.find((x) => x.id === id);
+  const def = m ? getModuleDef(m.type) : undefined;
+  if (!m || !def) return;
+  const others = before.modules.filter((x) => x.type === m.type && x.id !== id).map((x) => x.id);
+  s.batch(() => {
+    for (const p of def.params) {
+      const v = m.params[p.key] ?? p.default;
+      if (others.some((o) => (useBuilder.getState().build.modules.find((x) => x.id === o)?.params[p.key] ?? p.default) !== v)) {
+        useBuilder.getState().setParamMakingRoom(others, p.key, v, false);
+      }
+    }
+  });
+  const after = useBuilder.getState().build;
+  if (after === before) { useUi.getState().showToast(useBuilder.getState().lastLayout?.message || 'Every strip already matches this one.'); return; }
+  showUndoToast(`${others.length === 1 ? 'The other strip matches' : `All ${others.length + 1} strips match`} channel ${m.channel ?? 1}${estimateMove(before)}`);
+}
+
+/** runs one of our rows; false when the id is not ours */
+function runMine(item: MenuItem, target: MenuTarget): boolean {
+  if (!item.id.startsWith(MY)) return false;
+  const rest = item.id.slice(MY.length);
+  const id = target.id ?? '';
+  if (rest === 'swap') { openPartPicker(id); return true; }
+  if (rest === 'match-strips') { matchStrips(id); return true; }
+  if (rest.startsWith('goto:')) { jump({ moduleId: id, param: rest.slice(5) }); return true; }
+  if (rest.startsWith('body:')) { useBuilder.getState().select(null); jump({ chapter: 'body', param: rest.slice(5) }); return true; }
+  return true;
+}
+
 /** The menu for a target: core's list when it has one, else the local one. Delete is always last. */
 export function itemsFor(build: Build, target: MenuTarget): MenuItem[] {
+  return tailor(build, target, baseItems(build, target));
+}
+function tailor(build: Build, target: MenuTarget, list: MenuItem[]): MenuItem[] {
+  try {
+    const out = target.kind === 'part' && target.id ? tailoredPart(build, target.id, list) : target.kind === 'body' ? tailoredBody(build, target, list) : list;
+    const keep = out.map((i) => ({ ...i, keys: i.keys ?? (target.kind === 'part' ? KEYS[roleOf(i.id)] : undefined) }));
+    return [...keep.filter((i) => !i.danger), ...keep.filter((i) => i.danger)];
+  } catch { return list; }
+}
+function baseItems(build: Build, target: MenuTarget): MenuItem[] {
   let list: MenuItem[] | null = null;
   if (typeof core?.menuFor === 'function') {
     try {
@@ -140,6 +248,7 @@ function startEngraving(target: MenuTarget): void {
 
 /** Runs a row. Every run answers with a toast, an open editor or an open sheet. */
 export function runItem(item: MenuItem, target: MenuTarget): void {
+  if (runMine(item, target)) return;
   const s = useBuilder.getState();
   const role = roleOf(item.id);
   const before = s.build;

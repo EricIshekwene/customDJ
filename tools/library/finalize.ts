@@ -12,6 +12,7 @@ import { flagshipToBuild, layoutProblems, validateFlagship } from '../../app/src
 import type { FlagshipFile } from '../../app/src/core/library/flagship';
 import { assembleRecord, buildRecord, layoutIsClean, upgradeRecord } from '../../app/src/core/library/index';
 import type { LibraryRecord } from '../../app/src/core/library/index';
+import type { Build } from '../../app/src/core/types';
 import { SIZE_LIMITS, defaultChassis, defaultSystem } from '../../app/src/core/defaults';
 import { priceBuild } from '../../app/src/core/pricing/engine';
 import { getModuleDef } from '../../app/src/core/registry';
@@ -348,6 +349,32 @@ const avgMoves = [...fits.values()].filter((f) => f.hinted > 0).map((f) => f.avg
 const heights = (base: string): string => { const a = recs.filter((r) => r.s === base).map((r) => r.h).sort((x, y) => x - y); return a.length ? `${a[0]} / ${a[Math.floor(a.length / 2)]} / ${a[a.length - 1]}` : 'n/a'; };
 
 lines.push('# Library coverage', '');
+{
+  // round 16 (LIKE16): USERTEST-C UC4 (CDJ-3000 style) and UC5 (Xone:92 style), read back from this run's data
+  const built = (id: string): Build | undefined => { const q = recs.find((x) => x.i === id); try { return q ? buildRecord(q).build : undefined; } catch { return undefined; } };
+  const issuesOf = (b: Build): string => { const v = validate(resolveBuild(b), { vet: false }); return v.issues.length ? v.issues.map((i) => `${i.severity} ${i.ruleId}`).join(', ') : 'none'; };
+  lines.push('## Round 16: the CDJ-3000 and Xone:92 styles read as the real units (LIKE16)', '');
+  const cdj = built('pioneer-dj-cdj-3000');
+  if (cdj) {
+    const jog = cdj.modules.find((m) => m.type === 'jog');
+    const tr = cdj.modules.find((m) => m.type === 'transport');
+    const slots = cdj.modules.filter((m) => m.type === 'media-slot' && (m.face ?? 'top') === 'top').map((m) => String(m.params.media).toUpperCase());
+    lines.push(`- **CDJ-3000 style (UC4)**, compared with the maker's top and three-quarter renders: jog top ${jog?.params.top} in ${jog?.params.platterColor} (was a touch-metal plate, which the top camera draws as a mirror of the white studio, so it read light silver), rim ${jog?.params.rimFinish} ${jog?.params.rimColor}, side ${jog?.params.side}; feet ${cdj.chassis.feet} ${cdj.chassis.feetHeight} mm with ${cdj.chassis.puckFeet} mm pucks (the real feet are 40 mm tall metal pucks, the engine stops at 30; was 6 mm round feet), shell ${cdj.chassis.height} mm so the top stays near the real 87 mm; CUE and PLAY lit ${tr?.params.keyLight === 'edge' ? 'round the edge on dark keys' : 'as whole keys'}; media slots on the top left of the screen: ${slots.join(' and ') || 'none'}. Issues on load: ${issuesOf(cdj)}.`);
+  }
+  const xone = built('allen-heath-xone-92'); const mk2 = built('allen-heath-xone-92-mk2');
+  if (xone) {
+    const mic = xone.modules.find((m) => m.type === 'fader-bank');
+    const filt = xone.modules.filter((m) => m.type === 'single-knob' && m.params.legend === 'FREQ').map((m) => m.x).sort((a, b) => a - b);
+    const strips = xone.modules.filter((m) => m.type === 'channel-strip').map((m) => m.x).sort((a, b) => a - b);
+    lines.push(`- **Xone:92 style (UC5)**, laid out again from the reference top view of the silver original: faceplate ${xone.chassis.faceColor} ${xone.chassis.faceMaterial ?? ''} ${xone.chassis.faceFinish} with dark legends (was slate blue #454e5c); ${mic ? `${mic.params.count} MIC/RTN faders bottom left at x ${mic.x} mm` : 'no MIC/RTN faders'}; filter columns at x ${filt.join(' and ')} mm either side of the four strips (x ${strips[0]} to ${strips[strips.length - 1]} mm), each with LFO depth, LFO on, tap, resonance, HPF/BPF/LPF, FREQ and FILTER ON; ${xone.modules.length} parts. Issues on load: ${issuesOf(xone)}.`);
+  }
+  if (mk2) {
+    const one = recs.find((x) => x.i === 'allen-heath-xone-92'); const two = recs.find((x) => x.i === 'allen-heath-xone-92-mk2');
+    lines.push(`- **Xone:92 MK2 style**: hand-laid with the same layout, dark (faceplate ${mk2.chassis.faceColor}, black MIC/RTN and master insets, light legends), so the list counts both alike: "${one?.t}" and "${two?.t}" (the MK2 said 6 channels because the converter built the two MIC/RTN channels as strips). Issues on load: ${issuesOf(mk2)}.`);
+  }
+  lines.push('- **Not expressible yet** (asked of the 3D and core owners): metal (chrome) feet, a wide polished ring between a jog top and its side (`rim: plain` draws a 1 mm line), a dark touch-metal jog top seen from above, media slots placed on the top still also drawn on the front wall by the system sockets, printed panel outlines and red legends on a light faceplate, the DUCK / FILTER / XFADE toggles under each Xone strip, a headphone socket on the top.');
+  lines.push('');
+}
 {
   // round 12 (LIB12): the round 10 user test's real-unit findings, counted from this run's data
   const byId = (id: string): LibraryRecord | undefined => recs.find((q) => q.i === id);

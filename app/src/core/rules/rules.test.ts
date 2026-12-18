@@ -533,7 +533,7 @@ describe('fit rules', () => {
       expect(i.severity).toBe('warning');
       expect(i.step).toBe('engrave');
       expect(i.fix).toMatchObject({ kind: 'updateEngraving', label: 'Move it back onto the faceplate' });
-      expect(i.detail).toContain('Engrave step');
+      expect(i.detail).toContain('Build, Engraving');
     }
     // pressing every fix leaves nothing off the plate
     let fixed = off;
@@ -788,8 +788,8 @@ describe('user testing round 1', () => {
     expect(none.title).toBe('No way to choose a track');
     // the catch-all checklist row says what is wrong and where to fix it
     expect(check(make('mixer', [...base, mod('deck-display', { deck: 1 })], sys)).checklist.find((c) => c.id === 'system'))
-      .toMatchObject({ done: false, step: 'layout', hint: 'No way to choose a track: the screen is not touch. Fix it in the Layout step.' });
-    expect(check(make('mixer', base, sys)).checklist.find((c) => c.id === 'system')!.hint).toBe('Standalone playback needs a screen, and 1 more. Fix them in the Layout step.');
+      .toMatchObject({ done: false, step: 'layout', hint: 'No way to choose a track: the screen is not touch. Fix it in Build, All parts.' });
+    expect(check(make('mixer', base, sys)).checklist.find((c) => c.id === 'system')!.hint).toBe('Standalone playback needs a screen, and 1 more. Fix them in Build, All parts.');
     expect(none.detail).toContain('browse knob or a touch screen');
     const two = one(check(make('mixer', [...base, mod('deck-display', { id: 's1', deck: 1 }), mod('deck-display', { id: 's2', deck: 2 })], sys)), 'standalone.browse');
     expect(two.title).toBe('No way to choose a track: the screens are not touch');

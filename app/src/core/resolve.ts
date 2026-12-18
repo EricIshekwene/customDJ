@@ -1,4 +1,4 @@
-import { faceOf, sectionAt, DROP_LIMITS } from './defaults';
+import { bodyLimit, faceOf, sectionAt, DROP_LIMITS } from './defaults';
 import { bandEdge, bandLiftAt, panelUnderBand, wholeOnBand } from './links/edge';
 import { getModuleDef } from './registry';
 import type {
@@ -54,7 +54,7 @@ export function resolveModule(placed: PlacedModule, def: ModuleDef, build: Build
     rm.onBand = edge !== null && wholeOnBand(edge, bounds.y, bounds.h);
     rm.lift = rm.onBand ? bandLiftAt(build.chassis, bounds.y) : section && panelUnderBand(build.chassis, section) ? 0 : -drop;
   } else {
-    rm.lift = face === 'rear' && edge !== null ? Math.min(Math.max(Number(build.chassis.rearRise) || 0, 0), 80) : 0;
+    rm.lift = face === 'rear' && edge !== null ? bodyLimit('rearRise', Number(build.chassis.rearRise) || 0, 0) : 0;
   }
   return rm;
 }
@@ -64,7 +64,53 @@ const CHANNEL_CAPS: ReadonlySet<Capability> = new Set<Capability>([
   'mix.channelFader', 'mix.trim', 'mix.eq', 'mix.filter', 'mix.cue', 'mix.meter', 'mix.fxAssign', 'mix.crossfaderAssign',
 ]);
 
+/* ------------------------------------------------------------------ */
+/* Round 15 (C1-9): one resolve per build object                        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Every reader on a drag frame (stage, price, build check, chapters) asks for the same build: it is resolved once.
+ * The cache is keyed on the build object (a WeakMap, so old builds are freed) and guarded by a flat signature of the
+ * build's values four levels deep (build, modules, module, params; chassis, sections, section), so code that edits a
+ * build in place (sanitize, the library, tests) never reads a stale result. The signature costs microseconds; a resolve
+ * of the largest real unit costs milliseconds.
+ */
+const RESOLVED = new WeakMap<Build, { sig: unknown[]; r: ResolvedBuild }>();
+function flatSig(v: unknown, depth: number, out: unknown[]): void {
+  out.push(v);
+  if (depth <= 0 || v === null || typeof v !== 'object') return;
+  if (Array.isArray(v)) { out.push(v.length); for (const x of v) flatSig(x, depth - 1, out); return; }
+  for (const k in v as Record<string, unknown>) { out.push(k); flatSig((v as Record<string, unknown>)[k], depth - 1, out); }
+}
+function buildSig(build: Build): unknown[] {
+  const out: unknown[] = []; flatSig(build, 4, out);
+  // the part definitions too: tests clear and refill the registry
+  if (Array.isArray(build.modules)) for (const m of build.modules) out.push(m && typeof m === 'object' ? getModuleDef(m.type) : undefined);
+  return out;
+}
+const sameSig = (a: unknown[], b: unknown[]): boolean => {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (!Object.is(a[i], b[i])) return false;
+  return true;
+};
+/** true when `r` is the cached resolve of `r.build` and that build has not been edited in place since */
+export function isFreshResolve(r: ResolvedBuild): boolean {
+  const hit = r && r.build && typeof r.build === 'object' ? RESOLVED.get(r.build) : undefined;
+  return hit !== undefined && hit.r === r && sameSig(hit.sig, buildSig(r.build));
+}
+
 export function resolveBuild(build: Build): ResolvedBuild {
+  if (!build || typeof build !== 'object') return resolveBuildFresh(build);
+  const sig = buildSig(build);
+  const hit = RESOLVED.get(build);
+  if (hit && sameSig(hit.sig, sig)) return hit.r;
+  const r = resolveBuildFresh(build);
+  RESOLVED.set(build, { sig, r });
+  return r;
+}
+
+/** the resolve itself, never cached (resolveBuild caches it) */
+export function resolveBuildFresh(build: Build): ResolvedBuild {
   const modules: ResolvedModule[] = [];
   const unknown: PlacedModule[] = [];
   const deckCaps: Record<number, Set<Capability>> = {};

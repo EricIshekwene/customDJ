@@ -1,4 +1,8 @@
 import { useDeferredValue, useEffect, useId, useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
+import { fromUnitOf } from '../core/library/parts';
+import PartPicker, { PartPickerStyle, openPartPicker, usePartPicker } from './PartPicker';
+import { PartPicture } from './partPicture';
 import { MAX_CHANNELS, MAX_DECKS } from '../core/defaults';
 import { useBuilder } from '../core/store';
 import type { Build, Capability, ParamDef, ParamValue, ResolvedModule } from '../core/types';
@@ -45,23 +49,25 @@ function optionPrices(build: Build, moduleId: string, params: ParamDef[]): Map<s
 /** Longest text a part option takes when the catalog gives no limit of its own. */
 const TEXT_MAX: Record<string, number> = { displayText: 12, labelText: 16 };
 
-function ParamInner({ def, value, prices, art, onChange }: {
-  def: ParamDef; value: ParamValue; prices: Map<string, number>; art: boolean; onChange(v: ParamValue, transient: boolean): void;
+function ParamInner({ def, value, prices, art, picture, onChange }: {
+  def: ParamDef; value: ParamValue; prices: Map<string, number>; art: boolean; picture?: (v: string) => ReactNode; onChange(v: ParamValue, transient: boolean): void;
 }) {
   switch (def.type) {
     case 'select': {
       const all = def.options ?? [];
       const options = all.map((o, i) => {
         const d = prices.get(`${def.key}=${o.value}`);
-        const withArt = art && all.length <= 10 ? { ...o, hint: undefined, preview: <span className="option-art">{optionArt(def.key, o.value, i, all.length)}</span> } : o;
+        // D-4: a choice the part's own picture can show (the pad grid) gets the guide's picture tiles
+        const withArt = picture ? { ...o, hint: undefined, preview: <span className="option-art">{picture(o.value)}</span> }
+          : art && all.length <= 10 ? { ...o, hint: undefined, preview: <span className="option-art">{optionArt(def.key, o.value, i, all.length)}</span> } : o;
         return d ? { ...withArt, meta: `${deltaText(d)} est.` } : withArt;
       });
       const chosen = all.find((o) => o.value === String(value));
-      const tiles = options.length <= 6 || (art && options.length <= 10);
+      const tiles = options.length <= 6 || (art && options.length <= 10) || (Boolean(picture) && options.length <= 16);
       return (
         <Field label={def.label} help={art && chosen?.hint ? `${def.help ? `${def.help} ` : ''}${chosen.label}: ${chosen.hint}` : def.help}>
           {tiles
-            ? <Tiles label={def.label} options={options} value={String(value)} onChange={(v) => onChange(v, false)} columns={art ? 3 : options.length === 3 || options.length > 4 ? 3 : 2} />
+            ? <Tiles label={def.label} options={options} value={String(value)} onChange={(v) => onChange(v, false)} columns={art || picture ? 3 : options.length === 3 || options.length > 4 ? 3 : 2} />
             : <Dropdown label={def.label} options={options} value={String(value)} onChange={(v) => onChange(v, false)} />}
         </Field>
       );
@@ -96,7 +102,7 @@ function ParamInner({ def, value, prices, art, onChange }: {
 
 /** One option of a part. `data-param` lets search point at it; `art` draws picture tiles for its choices. */
 function ParamControl(props: {
-  def: ParamDef; value: ParamValue; prices: Map<string, number>; art?: boolean; onChange(v: ParamValue, transient: boolean): void;
+  def: ParamDef; value: ParamValue; prices: Map<string, number>; art?: boolean; picture?: (v: string) => ReactNode; onChange(v: ParamValue, transient: boolean): void;
 }) {
   return <div className="param" data-param={props.def.key} data-kind={props.def.type}><ParamInner {...props} art={Boolean(props.art)} /></div>;
 }
@@ -143,6 +149,18 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
   const deckCount = useMemo(() => new Set(build.modules.filter((m) => m.deck !== undefined).map((m) => m.deck)).size, [build.modules]);
   const oneDeck = singleDeck(build.base, deckCount);
   const askDeck = needsDeck && !oneDeck;
+  // D-4: only the decks this build has, plus one new deck (never 1 to 6 on a two-deck board)
+  const deckSlots = useMemo(() => {
+    const have = build.modules.map((m) => m.deck ?? 0).filter((d) => d > 0);
+    return Math.min(MAX_DECKS, Math.max(placed.deck ?? 1, ...have, 1) + 1);
+  }, [build.modules, placed.deck]);
+  const from = fromUnitOf(placed);
+  const pickerFor = usePartPicker((s) => s.id);
+  const picking = pickerFor === id;
+  // D-4: choices the part's own picture can show (rows and columns of pads) are picture tiles, as in the guide
+  const pictureOf = (key: string): ((v: string) => ReactNode) | undefined => (key === 'grid'
+    ? (v: string) => <PartPicture def={def} params={{ ...placed.params, [key]: v }} size={56} />
+    : undefined);
 
   // a long list of options is a tabbed editor: one section at a time, picture tiles for the choices
   const uid = useId();
@@ -174,12 +192,22 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
     if (TOP_DOWN.test(p.group)) lookAt(p.group);
   }, [want?.n, id]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (picking) {
+    return (
+      <div className="inspector">
+        <PartPicker module={placed} onClose={() => usePartPicker.getState().close()} />
+      </div>
+    );
+  }
+
   return (
     <div className="inspector">
+      <PartPickerStyle />
       <header className="inspector-head">
         <div>
           <h3 className="inspector-title">{def.name}</h3>
-          {!oneDeck && <p className="inspector-origin">From: {def.origin}</p>}
+          {/* PARTS16: where the part came from, when it was taken from a real unit (the catalog's "From:" line is gone, D-4) */}
+          {from && <p className="inspector-from" data-from-unit={from.id}>From the {from.name}</p>}
         </div>
         <div className="inspector-head-actions">
           {/* the same menu as a right-click on the part: duplicate, move to a wall, engrave, nudge, delete */}
@@ -187,11 +215,16 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
           <button type="button" className="icon-btn" aria-label={`Close ${def.name} options`} title="Close" onClick={() => a.select(null)}><IconClose size={16} /></button>
         </div>
       </header>
+      {/* PARTS16 (north star): the same part as a real unit has it */}
+      <button type="button" className="inspector-swap" data-action="use-part" onClick={() => openPartPicker(id)}>
+        <span>Use {/^[aeiou]/i.test(def.name) ? 'an' : 'a'} {def.name.toLowerCase()} from another unit</span>
+        <span>{from ? 'Change' : 'Browse'} ›</span>
+      </button>
       {(askDeck || needsChannel) && showAssign && (
         <div className="inspector-group inspector-assign">
           {askDeck && (
-            <Field label="Deck" help={single ? 'Which deck this control belongs to.' : `Which deck this part plays. Up to ${MAX_DECKS} decks.`}>
-              <SlotPicker label="Deck" max={MAX_DECKS} value={placed.deck ?? 1} used={def.unique ? usedDecks : undefined} onChange={(v) => a.setModuleAssign(id, { deck: v })} />
+            <Field label="Deck" help={single ? 'Which deck this control belongs to.' : `Which deck this part plays.${deckSlots > deckCount && deckCount > 0 ? ` ${deckSlots} starts a new deck.` : ''}`}>
+              <SlotPicker label="Deck" max={deckSlots} value={placed.deck ?? 1} used={def.unique ? usedDecks : undefined} onChange={(v) => a.setModuleAssign(id, { deck: v })} />
             </Field>
           )}
           {needsChannel && (
@@ -209,7 +242,7 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
         >
           {!layout.tabs && <h4 className="group-title">{g.group}</h4>}
           {g.params.map((p) => (
-            <ParamControl key={p.key} def={p} value={params[p.key] ?? p.default} prices={prices} art={layout.tabs} onChange={(v, t) => a.setModuleParam(id, p.key, v, t)} />
+            <ParamControl key={p.key} def={p} value={params[p.key] ?? p.default} prices={prices} art={layout.tabs} picture={pictureOf(p.key)} onChange={(v, t) => a.setModuleParam(id, p.key, v, t)} />
           ))}
           {motorized && g.params.some((p) => p.key === 'motorized') && (
             <p className="quiet-note">A motorized platter always has a vinyl top, so the top surface choice is hidden while this is on.</p>
@@ -218,8 +251,8 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
       ))}
       {shown.length === 0 && <p className="quiet-note">This component has no options to tune.</p>}
       {hidden > 0 && (
-        <button type="button" className="link" onClick={() => setShowAll(!showAll)}>
-          {showAll ? 'Hide advanced options' : `Show advanced options (${hidden})`}
+        <button type="button" className="more-pill" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
+          {showAll ? 'Fewer options' : `More options (${hidden})`}
         </button>
       )}
 

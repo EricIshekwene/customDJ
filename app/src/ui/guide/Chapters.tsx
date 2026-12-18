@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { getModuleDef } from '../../core/registry';
 import { deckSetupOf, useBuilder, useResolved } from '../../core/store';
@@ -74,8 +74,25 @@ export function BuildRail({ chapters }: { chapters: Chapters }) {
     go(ids[to]);
     window.requestAnimationFrame(() => navRef.current?.querySelector<HTMLElement>(`#chapter-tab-${ids[to]}`)?.focus({ preventScroll: true }));
   };
-  const total = list.length;
-  const reached = Math.min(index + 1, total);
+  // fades at the ends of the chapter row, only where there is more to scroll to
+  const [fade, setFade] = useState({ start: false, end: false });
+  const measureFade = (): void => {
+    const row = rowRef.current;
+    if (!row) return;
+    const start = row.scrollLeft > 2;
+    const end = row.scrollLeft + row.clientWidth < row.scrollWidth - 2;
+    setFade((f) => (f.start === start && f.end === end ? f : { start, end }));
+  };
+  const onRowScroll = (): void => measureFade();
+  useEffect(() => {
+    measureFade();
+    const row = rowRef.current;
+    if (!row || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measureFade);
+    ro.observe(row);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [group, parts.length]);
   const main = (id: string, label: string, icon: ReactNode, extra?: ReactNode) => {
     const on = current === id;
     const done = list.find((c) => c.def.id === id)?.done;
@@ -106,7 +123,8 @@ export function BuildRail({ chapters }: { chapters: Chapters }) {
             >
               <span className="rail-icon" aria-hidden="true"><IconSparkle size={14} /></span>
               <span className="rail-name">Parts</span>
-              <span className="rail-count num" aria-hidden="true">{partIndex >= 0 ? `${partIndex + 1}/${parts.length}` : parts.length}</span>
+              {/* UI16 (D-3): chapters done by their own done rule, not the place in the row ("8/8" on arrival at the last one) */}
+              <span className="rail-count num" data-all={partsDone === parts.length || undefined} aria-hidden="true" title={`${partsDone} of ${parts.length} part chapters done`}>{partsDone === parts.length ? <IconCheck size={11} /> : `${partsDone}/${parts.length}`}</span>
             </button>
           </div>
         </div>
@@ -122,7 +140,10 @@ export function BuildRail({ chapters }: { chapters: Chapters }) {
           <div className="rail-tabs">{main(ALL_PARTS, 'All parts', <IconList size={14} />)}</div>
         </div>
       </div>
-      <div className="chapters-row" role="tablist" aria-label="Part chapters" ref={rowRef}>
+      {/* UI16 (D-3): the numbered row only while a part chapter is open (on Body, Finish, Engraving and All parts no
+          part chapter is current), with soft fades at an edge that has more to scroll to */}
+      {group === 'parts' && (
+      <div className="chapters-row" role="tablist" aria-label="Part chapters" ref={rowRef} onScroll={onRowScroll} data-fade-start={fade.start || undefined} data-fade-end={fade.end || undefined}>
         {parts.map((c, i) => {
           const on = c.def.id === current;
           return (
@@ -137,9 +158,9 @@ export function BuildRail({ chapters }: { chapters: Chapters }) {
           );
         })}
       </div>
-      <div className="chapters-progress" role="progressbar" aria-label="Chapters done" aria-valuemin={0} aria-valuemax={total} aria-valuenow={current === ALL_PARTS ? total : reached}>
-        <span style={{ width: `${total ? ((current === ALL_PARTS ? total : reached) / total) * 100 : 0}%` }} />
-      </div>
+      )}
+      {/* a hairline under the rail; the current pill itself is the marker (the old fill line ran under "1 Decks" on Body) */}
+      <div className="chapters-progress" aria-hidden="true" />
     </nav>
   );
 }
@@ -422,8 +443,20 @@ const OFF_TOPIC = /\bdecks?\b|controllers?\b|mixers?\b/i;
 function spread(mods: ResolvedModule[], single: boolean): string {
   if (mods.length < 2) return '';
   const scope = mods[0].def.scope;
-  if (scope === 'deck') return single ? '' : mods.length === 2 ? 'Choices apply to both decks' : `Choices apply to all ${mods.length} decks`;
-  if (scope === 'channel') return mods.length === 2 ? 'Choices apply to both channels' : `Choices apply to all ${mods.length} channels`;
+  // UI16 (SF-2): count decks (and channels), not parts: two pad banks on each of two decks is "both decks, 2 banks each"
+  if (scope === 'deck') {
+    if (single) return '';
+    const decks = new Set(mods.map((m) => m.placed.deck ?? 1)).size;
+    const per = Math.ceil(mods.length / decks);
+    const word = /pad/i.test(mods[0].def.type) ? 'bank' : 'set';
+    const each = mods.length > decks ? `, ${per} ${word}s on each` : '';
+    if (decks < 2) return mods.length > 1 ? `Choices apply to all ${mods.length} on this deck` : '';
+    return `${decks === 2 ? 'Choices apply to both decks' : `Choices apply to all ${decks} decks`}${each}`;
+  }
+  if (scope === 'channel') {
+    const chans = new Set(mods.map((m) => m.placed.channel ?? 1)).size;
+    return chans === 2 ? 'Choices apply to both channels' : `Choices apply to all ${chans} channels`;
+  }
   return `Choices apply to all ${mods.length}`;
 }
 
@@ -463,7 +496,11 @@ function PartBlock({ modules, keys, single, selectedId, mute }: { modules: Resol
   const base = useBuilder((s) => s.build.base);
   const name = partName(base, first.def.type, first.def.name);
   const open = modules.find((m) => m.placed.id === selectedId) ?? null;
-  const where = (m: ResolvedModule): string => (m.def.scope === 'deck' && !single ? `Deck ${m.placed.deck ?? 1}` : m.def.scope === 'channel' ? `Channel ${m.placed.channel ?? 1}` : '');
+  // UI16 (SF-2): a second set on the same deck is "Deck 1, set 2", never a second "Deck 1"
+  const nth = (m: ResolvedModule): number => modules.filter((x) => (x.placed.deck ?? 1) === (m.placed.deck ?? 1) && x.def.scope === m.def.scope).indexOf(m) + 1;
+  const sets = (m: ResolvedModule): number => modules.filter((x) => (x.placed.deck ?? 1) === (m.placed.deck ?? 1) && x.def.scope === m.def.scope).length;
+ const setWord = /pad/i.test(first.def.type) ? 'bank' : 'set';
+  const where = (m: ResolvedModule): string => (m.def.scope === 'deck' && !single ? `Deck ${m.placed.deck ?? 1}${sets(m) > 1 ? `, ${setWord} ${nth(m)}` : ''}` : m.def.scope === 'channel' ? `Channel ${m.placed.channel ?? 1}` : '');
   const note = spread(modules, single);
   // the full options open under the choices: bring them into view (a part picked on the model opens them too)
   const inspectorRef = useRef<HTMLDivElement>(null);
@@ -540,7 +577,8 @@ export function ChapterView({ chapter, number, total }: { chapter: LiveChapter; 
   return (
     <div className="chapter" role="tabpanel" aria-labelledby={`chapter-tab-${def.id}`}>
       <header className="chapter-head">
-        <p className="chapter-count eyebrow num">{def.group && def.group !== 'parts' ? GROUP_LABEL[def.group] : `Part ${number} of ${total}`}</p>
+        {/* UI16 (D-2): no "Part 2 of 8" eyebrow: the numbered pill in the chapter row says where you are */}
+        <span className="sr-only">{def.group && def.group !== 'parts' ? GROUP_LABEL[def.group] : `Part ${number} of ${total}`}</span>
         <h3 className="chapter-title">{def.title}</h3>
         <p className="chapter-coach">{def.coach}</p>
       </header>

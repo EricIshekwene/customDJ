@@ -6,16 +6,15 @@
  * World space has the desk at Y = -feet height. world = pivot + Rx(tilt) * (device - pivot).
  */
 import * as THREE from 'three';
-import { bodyShape } from '../core/defaults';
+import { bodyLimit, bodyShape } from '../core/defaults';
 import type { Chassis } from '../core/types';
 
 const D2R = Math.PI / 180;
-const num = (v: unknown, lo: number, hi: number, d: number): number => (typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d);
 
-/** tilt in radians (0 to 30 degrees) */
-export const tiltRad = (ch: Partial<Chassis>): number => num(ch.tilt, 0, 30, 0) * D2R;
-/** feet height in mm: drawn up to 70 mm (the body contract may allow less) */
-export const feetOf = (ch: Partial<Chassis>): number => Math.max(bodyShape(ch).feetHeight, num(ch.feetHeight, 0, 70, 0));
+/** tilt in radians, inside the one limits table the rules use (core/defaults BODY_LIMITS.tilt, C1-6) */
+export const tiltRad = (ch: Partial<Chassis>): number => bodyLimit('tilt', ch.tilt, 0) * D2R;
+/** feet height in mm, as the rules count it (BODY_LIMITS.feetHeight through bodyShape, C1-6): the 3D never draws taller feet than the checks allow */
+export const feetOf = (ch: Partial<Chassis>): number => bodyShape(ch).feetHeight;
 
 export interface FootSpots { x: number; zFront: number; zRear: number; /** half length of a foot along z */ half: number; style: 'round' | 'wedge' | 'tall' }
 /** round 11 likeness: where the puck feet stand, device x and z (the stage's own feet stand there too and hide inside) */
@@ -36,7 +35,7 @@ export function footSpots(ch: Chassis): FootSpots {
   // round 11 likeness: puck feet under the decks, or feet tucked inside end caps that reach the desk (three/Likeness.tsx)
   if (style === 'round' && shape.puckFeet > 0) { const p = puckSpots(ch, shape.puckFeet); return { x: p.x, zFront: p.z, zRear: -p.z, half: shape.puckFeet / 2, style }; }
   if (style === 'round' && shape.capFeet) { const p = capFootSpots(ch); return { x: p.x, zFront: p.z, zRear: -p.z, half: 9.4, style }; }
-  const corner = num(ch.corner, 0, 200, 4);
+  const corner = bodyLimit('corner', ch.corner, 4);
   const fx = ch.width / 2 - Math.max(22, corner + 12), fz = ch.depth / 2 - Math.max(22, corner + 12);
   if (style === 'wedge') return { x: ch.width / 2 - 11, zFront: ch.depth / 2 - 24, zRear: -(ch.depth / 2 - 24), half: 22, style };
   if (style === 'tall') { const z = Math.min(fz, ch.depth / 2 - 30); return { x: Math.min(fx, ch.width / 2 - 30), zFront: z, zRear: -z, half: 17, style }; }

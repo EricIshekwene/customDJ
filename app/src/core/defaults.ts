@@ -71,22 +71,22 @@ export interface BodyShape {
 }
 const lim = (v: unknown, lo: number, hi: number, d: number): number => (typeof v === 'number' && Number.isFinite(v) ? Math.min(Math.max(v, lo), hi) : d);
 export function bodyShape(c: Partial<Chassis>): BodyShape {
-  const rearRise = lim(c.rearRise, 0, 80, 0);
-  const rearRiseDepth = lim(c.rearRiseDepth, 0, 0.6, 0);
+  const rearRise = bodyLimit('rearRise', c.rearRise, 0);
+  const rearRiseDepth = bodyLimit('rearRiseDepth', c.rearRiseDepth, 0);
   const trayColor = typeof c.trayColor === 'string' ? c.trayColor : '';
-  const trayInset = lim(c.trayInset, 0, 30, 0);
+  const trayInset = bodyLimit('trayInset', c.trayInset, 0);
   return {
     rearRise, rearRiseDepth, rearRiseShape: c.rearRiseShape === 'step' ? 'step' : 'wedge',
-    trayColor, trayInset, trayHeight: lim(c.trayHeight, 0.1, 0.9, 0.4), feetHeight: lim(c.feetHeight, 0, 30, 4),
+    trayColor, trayInset, trayHeight: bodyLimit('trayHeight', c.trayHeight, 0.4), feetHeight: bodyLimit('feetHeight', c.feetHeight, 4),
     raised: rearRise > 0 && rearRiseDepth > 0,
     twoTone: trayInset > 0 || (trayColor !== '' && trayColor.toLowerCase() !== String(c.color ?? '').toLowerCase()),
     sections: sectionsOf(c),
     endCaps: c.endCaps === 'rails' || c.endCaps === 'handles' ? c.endCaps : 'none',
     feet: c.feet === 'wedge' || c.feet === 'tall' ? c.feet : 'round',
-    tilt: lim(c.tilt, 0, 15, 0),
-    tiltRise: lim(c.tilt, 0, 15, 0) > 0 ? Math.round(lim(c.depth, 0, 700, 0) * Math.tan((lim(c.tilt, 0, 15, 0) * Math.PI) / 180) * 10) / 10 : 0,
+    tilt: bodyLimit('tilt', c.tilt, 0),
+    tiltRise: bodyLimit('tilt', c.tilt, 0) > 0 ? Math.round(lim(c.depth, 0, BODY_LIMITS.depth[1], 0) * Math.tan((bodyLimit('tilt', c.tilt, 0) * Math.PI) / 180) * 10) / 10 : 0,
     rearLegs: c.rearLegs === 'legs' || c.rearLegs === 'wedge' || c.rearLegs === 'none' ? c.rearLegs : 'auto',
-    bevel: lim(c.bevel, 0, 12, 0),
+    bevel: bodyLimit('bevel', c.bevel, 0),
     // round 11 likeness
     frontRibs: c.frontRibs === true, frontPlates: c.frontPlates === true, capFeet: c.capFeet === true,
     puckFeet: typeof c.puckFeet === 'number' && c.puckFeet >= PUCK_FEET_LIMITS[0] ? lim(c.puckFeet, PUCK_FEET_LIMITS[0], PUCK_FEET_LIMITS[1], 0) : 0,
@@ -370,6 +370,23 @@ export const MAX_DECKS = 6;
 export const MAX_CHANNELS = 8;
 /** Faceplate size limits in millimetres. One limit used everywhere (size controls, auto-arrange, build codes). */
 export const SIZE_LIMITS = { width: [60, 1600], depth: [60, 700], height: [10, 220] } as const;
+/**
+ * Round 15 (C1-6): THE one table of body limits, [min, max]. Sanitize clamps to it, `bodyShape` reads through it, the
+ * rules, the price, the sliders and the 3D (three/tilt.ts) must use it and never a range of their own.
+ * Units: mm, except `tilt` (degrees) and `rearRiseDepth` / `trayHeight` (share of the depth / the shell height).
+ */
+export const BODY_LIMITS = {
+  width: SIZE_LIMITS.width, depth: SIZE_LIMITS.depth, height: SIZE_LIMITS.height,
+  corner: [0, 60], feetHeight: [0, 30], feetWidth: FEET_WIDTH_LIMITS, puckFeet: PUCK_FEET_LIMITS,
+  tilt: TILT_LIMITS, bevel: BEVEL_LIMITS, rearRise: [0, 80], rearRiseDepth: [0, 0.6],
+  trayInset: [0, 30], trayHeight: [0.1, 0.9], drop: DROP_LIMITS, frontExtend: FRONT_EXTEND_LIMITS,
+} as const;
+export type BodyLimitKey = keyof typeof BODY_LIMITS;
+/** clamp a body number to BODY_LIMITS[key]; anything not a finite number gives `fallback` */
+export function bodyLimit(key: BodyLimitKey, v: unknown, fallback: number): number {
+  const [lo, hi] = BODY_LIMITS[key];
+  return typeof v === 'number' && Number.isFinite(v) ? Math.min(Math.max(v, lo), hi) : fallback;
+}
 /** Upper bound on parts in one build (build codes are clamped to this). Round 12: 120, so the largest real units (80 parts) have room for 40 more */
 export const MAX_MODULES = 120;
 /** shown (as `lastLayout.message`) when an add, bundle, duplicate, drop or fix would pass MAX_MODULES */

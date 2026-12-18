@@ -7,6 +7,7 @@ import { useEffect, useMemo } from 'react';
 import { invalidate } from '@react-three/fiber';
 import * as THREE from 'three';
 import { create } from 'zustand';
+import { BODY_LIMITS, PUCK_FEET_LIMITS } from '../core/defaults';
 import type { ChassisFinish, ChassisMaterial, EngravingSurface } from '../core/types';
 
 export const D2R = Math.PI / 180;
@@ -338,6 +339,14 @@ export function dimEnv<T extends THREE.MeshStandardMaterial>(mat: T, k: number):
   return mat;
 }
 
+/**
+ * C1-8: the look as the parts draw it: every colour and the legends, not the glow (the Ticker eases each LED and the jog
+ * underglow to live.glow every frame, so no part reads look.glow). Equal keys: the parts need no re-render.
+ */
+export function partsLookKey(look: { accent: string; capColor: string; buttonColor: string; padColor: string; legendColor: string; legends: boolean }): string {
+  return `${look.accent}|${look.capColor}|${look.buttonColor}|${look.padColor}|${look.legendColor}|${look.legends ? 1 : 0}`;
+}
+
 /* ----- look-bound shared materials: their colour follows look.capColor / buttonColor / padColor smoothly ----- */
 
 export const lookMats: Array<{ mat: THREE.MeshStandardMaterial; src: 'cap' | 'button' | 'pad' }> = [];
@@ -533,11 +542,13 @@ export function noseAt(ch: { width: number; depth: number; sections?: unknown },
  */
 export function footWidthOf(ch: { width: number; feetHeight?: number; feetWidth?: unknown; puckFeet?: unknown; capFeet?: unknown }, feetH: number): number {
   // round 11 likeness: under puck feet or end-cap feet the stage's own feet are the small round ones (they hide inside)
-  if ((typeof ch.puckFeet === 'number' && ch.puckFeet >= 30) || ch.capFeet === true) return 0;
+  if ((typeof ch.puckFeet === 'number' && ch.puckFeet >= PUCK_FEET_LIMITS[0]) || ch.capFeet === true) return 0;
+  // C1-6: the one limits table the rules use (core/defaults BODY_LIMITS)
+  const most = BODY_LIMITS.feetWidth[1];
   const own = Number(ch.feetWidth);
-  if (Number.isFinite(own) && own > 0) return Math.min(70, own);
+  if (Number.isFinite(own) && own > 0) return Math.min(most, own);
   if (ch.width < 600 || feetH < 12) return 0;
-  return Math.min(70, Math.round(ch.width * 0.087));
+  return Math.min(most, Math.round(ch.width * 0.087));
 }
 
 /** round 9: the LED ladder of a level meter: how many round LEDs, in how many columns, at what pitch and size (mm) */

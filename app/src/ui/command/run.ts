@@ -8,6 +8,7 @@ import { autoArrangeWithToast, fitBodyWithToast, showUndoToast } from '../Toast'
 import { toggleDark } from '../theme/theme';
 import * as uiStateModule from '../uiState';
 import { copyBuildCode, useUi } from '../uiState';
+import { isUntouched, noteGearLoaded } from '../steps/Base';
 import { useTools } from './state';
 import type { SearchResult } from './search';
 import { normalize } from './search';
@@ -93,6 +94,11 @@ export function uiActions(): UiAction[] {
     { id: 'view-front', title: 'Front view', subtitle: 'Look at the front wall', words: 'front view camera', run: view('front', 'Front') },
     { id: 'view-back', title: 'Back view', subtitle: 'Look at the sockets on the back', words: 'back rear view sockets camera', run: view('back', 'Back') },
     { id: 'copy', title: 'Copy build code', subtitle: 'Put this build on the clipboard as text', words: 'copy build code share save export', run: () => { void copyBuildCode(); } },
+    // UI16 (SF-5): open a saved design from search, the same sheet as Start and Review
+    // UI16 (UC1 search half): PARTS16's "Use a part from another unit" (ui/PartPicker `partPickerAction`, id 'use-part'),
+    // loaded on use so search does not pull the picker in, and no import cycle with PartPicker (which uses `jump`)
+    { id: 'use-part', title: 'Use a part from another unit', subtitle: 'Swap the selected part for the same part from a real unit, such as the tempo fader of the DDJ-FLX4 style', words: 'use part from another unit swap replace jog tempo fader pads crossfader real gear style of take borrow copy', run: () => { void import('../PartPicker').then((m) => m.partPickerAction().run()); } },
+    { id: 'load', title: 'Load a build code', subtitle: 'Open a design you saved as a code', words: 'load open paste build code saved design import restore', run: () => useUi.getState().setLoadOpen(true) },
   ];
 }
 
@@ -119,11 +125,28 @@ function addFromSearch(type: string): void {
   jump({ moduleId: id });
 }
 
-async function loadGear(id: string, title: string): Promise<void> {
+/**
+ * UI16 (UC7): search asks before a real unit replaces a build with the person's own changes, as the Start list does.
+ * An untouched starting point (or an untouched real unit) is replaced at once: nothing is lost.
+ */
+function loadGear(id: string, title: string): void {
+  const build = useBuilder.getState().build;
+  if (isUntouched(build)) { void loadGearNow(id, title); return; }
+  useUi.getState().setAsk({
+    title: 'Replace your current build?',
+    text: `Starting from the ${title} style clears “${build.name}”, the build you have now. You can undo it afterwards.`,
+    yes: 'Replace',
+    run: () => { void loadGearNow(id, title); },
+  });
+}
+
+async function loadGearNow(id: string, title: string): Promise<void> {
   try {
     const lib = await import('../../core/library');
     const build = await lib.buildFromLibrary(id);
     useBuilder.getState().startFrom(build);
+    // an untouched real unit asks nothing before the next replace (UC7: the Start list asked for one that came from search)
+    noteGearLoaded();
     showUndoToast(`Started from a layout in the style of ${title}`, true);
   } catch {
     useUi.getState().showToast('That layout could not be loaded. Nothing was changed.');
@@ -154,7 +177,7 @@ function runCoreAction(run: { action: string; type?: string; gearId?: string }, 
       return;
     }
     case 'addPart': if (run.type) addFromSearch(run.type); return;
-    case 'loadGear': if (run.gearId) void loadGear(run.gearId, r.title.replace(/^In the style of\s+/i, '')); return;
+    case 'loadGear': if (run.gearId) loadGear(run.gearId, r.title.replace(/^In the style of\s+/i, '')); return;
     default: say(`${r.title} is not available here yet.`);
   }
 }
@@ -181,5 +204,5 @@ export function runResult(r: SearchResult, type: string | undefined): void {
     return;
   }
   if (r.kind === 'catalog') { if (type) addFromSearch(type); else useUi.getState().openCatalog(); return; }
-  if (r.kind === 'gear') void loadGear(r.id.replace(/^(gear|library)[:.]/, ''), r.title.replace(/^In the style of\s+/i, ''));
+  if (r.kind === 'gear') loadGear(r.id.replace(/^(gear|library)[:.]/, ''), r.title.replace(/^In the style of\s+/i, ''));
 }

@@ -1,5 +1,5 @@
 import { EDGE_MARGIN, GRID, findFreeSpot, fitChassisRaw, overLimits, snap, tryArrange } from './arrange';
-import { BEVEL_LIMITS, MAX_OVERALL_HEIGHT, PUCK_FEET_LIMITS, REAR_LEGS, TILT_LIMITS, maxTilt, BASE_NAME, DEFAULT_LOOK, DROP_LIMITS, FEET_WIDTH_LIMITS, FRONT_EXTEND_LIMITS, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, MAX_SECTIONS, MIN_SECTION, SIZE_LIMITS, clampToSurface, defaultChassis, defaultSystem, engravingLimits, faceAllowed, isHexColor, onTopSurface, shortName, surfaceInfo, surfaceOf, uid, wallSize } from './defaults';
+import { BEVEL_LIMITS, BODY_LIMITS, MAX_OVERALL_HEIGHT, PUCK_FEET_LIMITS, REAR_LEGS, TILT_LIMITS, maxTilt, BASE_NAME, DEFAULT_LOOK, DROP_LIMITS, FEET_WIDTH_LIMITS, FRONT_EXTEND_LIMITS, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, MAX_SECTIONS, MIN_SECTION, SIZE_LIMITS, clampToSurface, defaultChassis, defaultSystem, engravingLimits, faceAllowed, isHexColor, onTopSurface, shortName, surfaceInfo, surfaceOf, uid, wallSize } from './defaults';
 import { getModuleDef } from './registry';
 import { KNOWN_LINKS, wholeLinkOk } from './links/pins';
 import { rectsOverlap, resolveBuild, resolveModule } from './resolve';
@@ -173,7 +173,15 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
       changes.push(`${label} ${chassis[key] > lim[1] ? 'limited' : 'raised'} to ${v} mm (was ${Math.round(chassis[key])} mm)`); chassis[key] = v;
     }
   }
-  const corner = clampTo(chassis.corner, [0, 60]); if (corner !== chassis.corner) { changes.push(`Corner radius limited to ${corner} mm`); chassis.corner = corner; }
+  const corner = clampTo(chassis.corner, BODY_LIMITS.corner); if (corner !== chassis.corner) { changes.push(`Corner radius limited to ${corner} mm`); chassis.corner = corner; }
+  // round 15 (C1-6): every body number is clamped to the one table (BODY_LIMITS) the rules, the price and the 3D read
+  for (const [key, label, unit] of [['feetHeight', 'Feet height', ' mm'], ['rearRise', 'Raised rear', ' mm'], ['rearRiseDepth', 'Raised rear depth', ''],
+    ['trayInset', 'Bottom tray inset', ' mm'], ['trayHeight', 'Bottom tray height', '']] as const) {
+    const cur = chassis[key];
+    if (typeof cur !== 'number') continue;
+    const v = clampTo(cur, BODY_LIMITS[key]);
+    if (v !== cur) { changes.push(`${label} limited to ${v}${unit}`); chassis[key] = v; }
+  }
   const tilt = clampTo(chassis.tilt, TILT_LIMITS); if (tilt !== chassis.tilt) { changes.push(`Tilt limited to ${tilt}°`); chassis.tilt = tilt; }
   // round 8: a tilt lifts the rear edge by depth x tan(tilt); it may not push the unit past the overall height limit
   const tiltRoom = maxTilt(chassis);

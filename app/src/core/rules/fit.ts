@@ -163,18 +163,42 @@ const overlap: Rule = rule('fit.overlap', ALL_BASES, (r) => {
   return out;
 });
 
-/** Part rectangles that overlap while no control collides: allowed, said once, never an issue. */
+/**
+ * Part rectangles that overlap while no control collides: allowed, said once, never an issue.
+ * Round 15 (UC10): a real unit as it loaded (`inspiredBy`, nothing moved by hand) is laid out like the real one, so
+ * its own shared space is not raised at all. Otherwise the note names the parts (the first pairs, then how many more),
+ * and `moduleIds` lists every one so the build check can show them on the model.
+ */
 const sharedSpace: Rule = rule('fit.shared-space', ALL_BASES, (r) => {
+  if (r.build.inspiredBy && !r.build.handArranged) return [];
   const pairs = overlappingPairs(onTop(r)).filter(([a, b]) => !controlsCollide(a, b));
   if (pairs.length === 0) return [];
   const ids = [...new Set(pairs.flatMap(([a, b]) => [a.placed.id, b.placed.id]))];
   const [a, b] = pairs[0];
+  const named = pairs.slice(0, 3).map(([x, y]) => `${tagged(x)} and ${tagged(y)}${fullyInside(x.bounds, y.bounds) ? ' (one sits right on the other)' : ''}`);
+  const more = pairs.length - named.length;
+  const which = pairs.length === 1 ? '' : ` They are ${named.join('; ')}${more > 0 ? `; and ${more} more ${more === 1 ? 'pair' : 'pairs'}` : ''}.`;
   return [issue('fit.shared-space', {
     severity: 'info', category: 'fit', moduleIds: ids,
     title: pairs.length === 1 ? `${tagged(a)} and ${tagged(b)} share space` : `${ids.length} parts share space`,
-    detail: 'These parts share space. Fine if it is what you want. No control touches another one, but printed labels of one part may sit under the other.',
+    detail: `These parts share space.${which} Fine if it is what you want. No control touches another one, but printed labels of one part may sit under the other.`,
   })];
 });
+/** true when one rectangle lies wholly inside the other (parts on top of each other, not just close) */
+export function fullyInside(a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }): boolean {
+  const inside = (p: typeof a, q: typeof a): boolean => p.x >= q.x - 0.01 && p.y >= q.y - 0.01 && p.x + p.w <= q.x + q.w + 0.01 && p.y + p.h <= q.y + q.h + 0.01;
+  return inside(a, b) || inside(b, a);
+}
+
+/**
+ * Round 15 (S5): the words for two parts left nearer than the usual gap, true to how near they are: on top of each
+ * other (one inside the other), overlapping, or only closer than usual. For the "Set your way" list and Review.
+ */
+export function spacingWords(a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }): { title: string; kept: string } {
+  if (fullyInside(a, b)) return { title: 'Parts on top of each other', kept: 'Left on top of each other' };
+  if (rectsOverlap(a, b, -EPS)) return { title: 'Parts overlap', kept: 'Left overlapping' };
+  return { title: 'Parts closer than usual', kept: 'Left closer together than the usual gap' };
+}
 
 /**
  * Parts on the front or rear wall must sit inside that wall: x from the body's left edge, y down from the top edge of
@@ -200,7 +224,7 @@ const wallBounds: Rule = rule('fit.wall-bounds', ALL_BASES, (r) => {
         subject: m.placed.id, severity: 'error', category: 'fit', moduleIds: [m.placed.id],
         title: tooTall ? `${tagged(m)} is taller than the ${WALL_WORD[wall]}` : tooWide ? `${tagged(m)} is wider than the ${WALL_WORD[wall]}` : `${tagged(m)} runs off the ${WALL_WORD[wall]}`,
         detail: tooTall
-          ? `This part needs ${Math.ceil(h)} mm of wall and the ${WALL_WORD[wall]} has ${Math.floor(size.height)} mm. Make the body taller in the Look step, or put the part on the top.`
+          ? `This part needs ${Math.ceil(h)} mm of wall and the ${WALL_WORD[wall]} has ${Math.floor(size.height)} mm. Make the body taller in Build, Body, or put the part on the top.`
           : tooWide ? `This part is ${Math.ceil(w)} mm wide and the ${WALL_WORD[wall]} has ${Math.floor(size.width)} mm. Make the body wider or put the part on the top.`
             : `Part of it sits past the edge of the ${WALL_WORD[wall]}, so it cannot be built. Slide it back onto the wall.`,
         fix,
@@ -445,8 +469,8 @@ const engravingOffPlate: Rule = rule('fit.engraving-off-plate', ALL_BASES, (r) =
       subject: e.id, severity: 'warning', category: 'fit',
       title: e.art ? 'Your logo runs off the faceplate' : shown ? `Engraving "${shown}" runs off the faceplate` : 'An engraving is off the faceplate',
       detail: tooBig
-        ? `At ${round1(e.size)} mm tall this text is about ${Math.round(Math.max(box.w, box.h))} mm long, more than the faceplate can hold, so the ends would be cut off. Make it smaller or shorten it in the Engrave step.`
-        : 'Part of this text sits outside the edge of the faceplate, so it would be cut off. Move it back in or make it smaller in the Engrave step.',
+        ? `At ${round1(e.size)} mm tall this text is about ${Math.round(Math.max(box.w, box.h))} mm long, more than the faceplate can hold, so the ends would be cut off. Make it smaller or shorten it in Build, Engraving.`
+        : 'Part of this text sits outside the edge of the faceplate, so it would be cut off. Move it back in or make it smaller in Build, Engraving.',
     });
     const label = tooBig ? 'Shrink it to fit' : 'Move it back onto the faceplate';
     out.push({ ...withFixes(base, [{ kind: 'updateEngraving', engravingId: e.id, patch: free ? { ...moveIn, ...free } : moveIn, label }]), engravingId: e.id });
@@ -508,7 +532,7 @@ const engravingHidden: Rule = rule('fit.engraving-hidden', ALL_BASES, (r) => {
     const base = issue('fit.engraving-hidden', {
       subject: e.id, severity: 'warning', category: 'fit', moduleIds: over.map((m) => m.placed.id),
       title: `${e.art ? 'Your logo' : shown ? `"${shown}"` : 'An engraving'} is hidden under ${names.length === 1 ? names[0] : `${names.length} parts`}`,
-      detail: `Part of this engraving sits under ${names.length === 1 ? names[0] : names.slice(0, 3).join(', ')}, so the controls would cover it. Move it to open space or make it smaller in the Engrave step.`,
+      detail: `Part of this engraving sits under ${names.length === 1 ? names[0] : names.slice(0, 3).join(', ')}, so the controls would cover it. Move it to open space or make it smaller in Build, Engraving.`,
     });
     const fix: LabelledFix | undefined = free
       ? { kind: 'updateEngraving', engravingId: e.id, patch: free, label: free.size !== undefined ? 'Shrink it and move it to free space' : 'Move it to free space' }
@@ -559,7 +583,7 @@ const engravingContrast: Rule = rule('look.engraving-contrast', ALL_BASES, (r) =
     const base = issue('look.engraving-contrast', {
       subject: e.id, severity: 'warning', category: 'ergonomics',
       title: `Engraving "${shown}" is almost the colour of the ${where}`,
-      detail: `The text colour is so close to the surface under it that it would be very hard to read. Pick a ${tone} colour in the Engrave step.`,
+      detail: `The text colour is so close to the surface under it that it would be very hard to read. Pick a ${tone} colour in Build, Engraving.`,
     });
     out.push({ ...withFixes(base, [{ kind: 'updateEngraving', engravingId: e.id, patch: { color: ink }, label: `Use a ${tone} colour` }]), engravingId: e.id });
   }

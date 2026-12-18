@@ -1,0 +1,138 @@
+/* ---------- round 16 (UI16): fewer layers before the first choice, a calmer chapter row, tailored Connect ----------
+   References: session/DESIGN-REFS.md "Round 16 (UI16)". Theme variables only, so 33-dark.css carries over. */
+
+/* --- D-3: the chapter row fades at an edge with more to scroll to (no hard cut through "Loops and cue") --- */
+.chapters-row { --fade: 24px; }
+.chapters-row[data-fade-end] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent); }
+.chapters-row[data-fade-start] { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade)); mask-image: linear-gradient(to right, transparent, #000 var(--fade)); }
+.chapters-row[data-fade-start][data-fade-end] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+/* the line under the rail is a hairline; the dark current pill is the marker */
+.build-rail .chapters-progress { height: 1px; border-radius: 0; background: var(--hairline); margin-top: 8px; }
+.build-rail[data-group="parts"] .chapters-progress { margin-top: 0; }
+.rail-count[data-all] { display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; background: var(--accent); color: #fff; }
+.rail-tab[data-state="current"] .rail-count[data-all] { background: var(--accent); color: #fff; }
+
+/* --- D-2: without the headline and the eyebrow the chapter starts right under the rail --- */
+.panel[data-step="build"] .chapter, .panel[data-step="build"] .all-parts { padding-top: 14px; }
+.panel[data-step="build"] .chapter-head { margin-bottom: 12px; }
+.panel[data-step="build"] .chapter-title { margin-top: 0; }
+.panel[data-step="build"] .build-rail { margin-top: 0; }
+
+/* --- D-2 phone: the status row folds into the tab row: the build check as its ring, the detail level behind "…" --- */
+.tabs-line { display: contents; }
+@media (max-width: 719.98px) {
+  .tabs-line { display: flex; align-items: center; gap: 4px; }
+  .tabs-line .tabs { flex: 1; min-width: 0; }
+  .tabs-tools { position: relative; display: flex; align-items: center; gap: 2px; flex: none; }
+  .tabs-tools .check-pill { width: 40px; height: 40px; min-height: 40px; padding: 0; justify-content: center; border-radius: 50%; background: transparent; box-shadow: none; }
+  .tabs-tools .check-pill .check-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tabs-more { position: relative; width: 40px; height: 40px; border-radius: 50%; color: var(--text-2); }
+  .tabs-more[aria-expanded="true"] { background: var(--fill); color: var(--text); }
+  .tabs-more-dot { position: absolute; top: 9px; right: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .tabs-pop {
+    position: absolute; top: calc(100% + 6px); right: 0; z-index: 20; width: 232px; padding: 12px; border-radius: 16px;
+    background: var(--bg); box-shadow: var(--shadow-pop), 0 0 0 1px var(--hairline);
+  }
+  .tabs-pop-title { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+  .tabs-pop .segmented { width: 100%; }
+  .tabs-pop-hint { margin: 8px 0 0; font-size: 12px; line-height: 1.35; color: var(--text-2); }
+}
+[data-theme="dark"] .tabs-pop { background: #2c2c2e; }
+@media (max-width: 719.98px) {
+  .panel[data-step="build"] .chapter, .panel[data-step="build"] .all-parts { padding-top: 8px; }
+  .panel[data-step="build"] .chapter-head { margin-bottom: 8px; }
+}
+
+/* --- D-5 Connect: picture tiles with one cost line pinned to the bottom, all the same height (R16.connect) --- */
+.pic-tiles { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 8px; }
+.pic-tile {
+  position: relative; display: grid; grid-template-rows: auto auto 1fr auto; justify-items: start; text-align: left; min-width: 0;
+  padding: 8px 8px 10px; border-radius: var(--radius); background: var(--bg); box-shadow: var(--ring-idle);
+  transition: box-shadow var(--dur) var(--ease);
+}
+.pic-tile:hover { box-shadow: inset 0 0 0 1px var(--border-strong); }
+.pic-tile[aria-pressed="true"], .pic-tile[aria-pressed="true"]:hover { box-shadow: var(--ring); }
+.pic-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pic-well { display: grid; place-items: center; width: 100%; height: 64px; margin-bottom: 8px; border-radius: var(--radius-s); background: var(--fill); color: var(--text-2); }
+.pic-well svg { width: 64px; height: 44px; }
+.pic-tile[aria-pressed="true"] .pic-well { color: var(--accent); }
+.pic-label { font-size: 14px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; color: var(--text); padding: 0 2px; }
+.pic-hint { align-self: start; margin-top: 2px; font-size: 12px; line-height: 1.3; color: var(--text-2); padding: 0 2px; }
+.pic-cost { margin-top: 6px; font-size: 12px; font-weight: 500; color: var(--text-2); padding: 0 2px; }
+.pic-cost[data-chosen] { color: var(--accent); }
+.pic-check { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; }
+.option-rows[data-flag] .pic-tile[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--warn, #c93400); }
+@media (max-width: 719.98px) { .pic-tiles { grid-template-columns: repeat(min(var(--cols, 2), 3), minmax(0, 1fr)); } .pic-well { height: 56px; } }
+/* D-6: tile wells and drawings in the dark theme: a dark well, light grey lines, the accent kept */
+[data-theme="dark"] .pic-tile { background: #1c1c1e; }
+[data-theme="dark"] .pic-well { background: #2c2c2e; color: #c7c7cc; }
+[data-theme="dark"] .pic-tile[aria-pressed="true"] .pic-well { color: var(--accent); }
+
+/* --- D-9 Review: one "Save and share" card, a red Start over behind a confirm (R16.review) --- */
+.share-card { margin-top: 28px; padding: 18px; border-radius: var(--radius-l); background: var(--fill); }
+.share-title { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.share-text { margin: 4px 0 12px; font-size: 14px; line-height: 1.4; color: var(--text-2); }
+.share-card .load-changes { margin-top: 12px; }
+.share-card .btn-fill { background: var(--bg); box-shadow: var(--ring-idle); }
+[data-theme="dark"] .share-card .btn-fill { background: #3a3a3c; box-shadow: none; }
+.share-foot { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--hairline); }
+.btn-danger-quiet { color: var(--danger, #d70015); background: transparent; padding-left: 0; }
+.btn-danger-quiet:hover { color: var(--danger, #d70015); text-decoration: underline; }
+[data-theme="dark"] .share-card { background: #232326; }
+[data-theme="dark"] .btn-danger-quiet { color: #ff6961; }
+.load-code-sheet { display: flex; flex-direction: column; height: 100%; }
+.load-code-sheet .load-inner { padding: 0 var(--panel-pad) 24px; }
+
+/* --- D-10 Start: every kind is the same row (art left, name and one line right) at every width; one segmented
+   control for where to begin (R16.start) --- */
+@media (min-width: 720px) {
+  .panel .base-cards, .panel .base-cards[data-count="5"] { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .panel .base-cards > .base-card, .panel .base-cards[data-count="5"] > .base-card,
+  .panel .base-cards[data-count="5"] > .base-card:nth-child(n + 4) {
+    grid-column: auto; display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center;
+    padding: 10px 16px 10px 10px;
+  }
+  .panel .base-cards .base-card .base-art-wrap { grid-row: 1 / span 2; margin-bottom: 0; padding: 6px; }
+  .panel .base-cards .base-card .base-name { align-self: end; }
+  .panel .base-cards .base-card .base-blurb { align-self: start; }
+}
+.start-source { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 28px; }
+.start-load { font-size: 13px; }
+.start-source + .load-changes, .start-source + * + .section { margin-top: 0; }
+
+/* --- UC7: the question before search replaces an edited build, over the options card --- */
+.panel-main > .ask-layer { position: absolute; top: 0; right: 0; bottom: 0; left: 0; height: auto; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding: 72px 16px 16px; background: rgba(0, 0, 0, 0.18); border-radius: inherit; }
+.ask-card { width: min(420px, 100%); margin: 0; padding: 18px; border-radius: var(--radius-l); box-shadow: var(--shadow-pop); background: var(--bg); }
+.ask-inner { display: flex; flex-direction: column; gap: 14px; }
+[data-theme="dark"] .ask-layer { background: rgba(0, 0, 0, 0.45); }
+[data-theme="dark"] .ask-card { background: #2c2c2e; }
+
+/* --- D-8: material tiles show the material: a 2:1 sample chip (matte plastic, clear-coated plastic, brushed
+   aluminium, steel) in the surface's colour; 4 across so nothing is left alone (2 across on a phone) --- */
+.finish-dot[data-material] { width: 64px; height: 32px; border-radius: 7px; background-size: auto; }
+.finish-dot[data-material="abs"] { background-image: radial-gradient(rgba(0, 0, 0, 0.18) 0.6px, transparent 1px), linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.08)); background-size: 3px 3px, auto; }
+.finish-dot[data-material="polycarbonate"] { background-image: linear-gradient(172deg, rgba(255, 255, 255, 0.7) 0 16%, rgba(255, 255, 255, 0.12) 30%, rgba(255, 255, 255, 0) 52%, rgba(0, 0, 0, 0.12)); }
+.finish-dot[data-material="aluminum"] {
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.22) 0 1px, rgba(0, 0, 0, 0.07) 1px 2px), linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0.4));
+}
+.finish-dot[data-material="steel"] {
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.1) 0 1px, rgba(0, 0, 0, 0.12) 1px 2px), linear-gradient(105deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.5) 48%, rgba(0, 0, 0, 0.35) 72%, rgba(255, 255, 255, 0.15));
+}
+@media (max-width: 719.98px) { .finish-cards[data-materials] .tiles { --cols: 2 !important; } }
+
+/* --- D-6: every sphere, chip and swatch gets a hairline ring so black (and white) never vanish into the card;
+   the picture wells of the option tiles go dark in the dark theme instead of glaring --- */
+.finish-dot, .swatch > span { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14), inset 0 1px 2px rgba(0, 0, 0, 0.12); }
+[data-theme="dark"] .finish-dot { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 1px 2px rgba(0, 0, 0, 0.3); }
+[data-theme="dark"] .choice-art { background: #2c2c2e; color: #c7c7cc; }
+[data-theme="dark"] .tile .finish-dot + .tile-label, [data-theme="dark"] .choice-art + .choice-name { color: var(--text); }
+
+/* --- D-7 option tiles: at most 4 across on desktop and 3 on a phone, equal heights, the cost pinned to the bottom --- */
+.choice-tiles[data-many="true"], .choice-tiles[data-art="false"][data-many="true"] { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+.choice-tile { height: 100%; }
+.choice-tile > .choice-cost { margin-top: auto; padding-top: 4px; }
+.choice-sub { font-size: 12px; line-height: 1.25; color: var(--text-2); }
+@media (max-width: 719.98px) { .choice-tiles[data-many="true"], .choice-tiles[data-art="false"][data-many="true"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

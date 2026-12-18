@@ -16,7 +16,7 @@ import type { Chassis, ChassisSection, Engraving, Look, ResolvedBuild, ResolvedM
 import { useEngraveFocus } from '../ui/engraveFocus';
 import { useUi } from '../ui/uiState';
 import { ContextPointer, SurfaceLayer, engravingSize, gesture, partHits, surfaceMatrix } from './Surfaces';
-import { reducedMotion, refitTarget, resizeFraming, useStageFocus } from './focus';
+import { GROWN_HOLD_MS, focusParts, grewBody, reducedMotion, refitTarget, resizeFraming, useStageFocus } from './focus';
 import { OVERLAYS, visibleArea } from './view';
 import type { VisibleArea } from './view';
 import { deviceToWorld, feetOf, footSpots, rearLeg, tiltBox, tiltPivot, tiltRad } from './tilt';
@@ -27,14 +27,14 @@ import type { ShellDims } from './Body';
 import { PrimView } from './Prims';
 import {
   BOX as BOXGEO, CYL, D2R, FLAT, SANS, basic, cachedBig, colorFar, demand, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, mix, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows, useStagePointer, wake,
-  DRIFT_S, driftSpeed, noseOf, noseAt, footWidthOf, ledDrive, haloDrive, glossViewK, useLinkFlash, OVERRIDE_AMBER, amberOutlined,
+  DRIFT_S, driftSpeed, noseOf, noseAt, footWidthOf, ledDrive, haloDrive, glossViewK, useLinkFlash, OVERRIDE_AMBER, amberOutlined, partsLookKey,
 } from './shared';
-import { createFaceTextures, drawModulePrint, neverBlack, floorReflectionTex, grainTex, groundShadowTex, skinBase, socketsStripWidth, socketsTex, wallSocketRows, woodTex } from './textures';
+import { createFaceTextures, drawModulePrint, neverBlack, printKey, printStats, floorReflectionTex, grainTex, groundShadowTex, skinBase, socketsStripWidth, socketsTex, wallSocketRows, woodTex } from './textures';
 
 /** meshes added in round 6 (dev stats count them to compare with the earlier body) */
 const R6 = { r6: 1 };
 export { stageHandles };
-if (import.meta.env.DEV) (window as unknown as { __stage: typeof stageHandles }).__stage = stageHandles;
+if (import.meta.env.DEV) Object.assign(window as unknown as Record<string, unknown>, { __stage: stageHandles, __printStats: printStats });
 
 /* ------------------------------------------------------------------ */
 /* Ticker: eases every shared value once per frame                      */
@@ -518,7 +518,7 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
   const trayColor = shape.trayColor || mix(ch.color, '#050506', lightBodyish(ch.color) ? 0.6 : 0.42);
   const trayMat = std(`tray:${trayColor}`, { color: trayColor, roughness: 0.82, bumpMap: grainTex(0.14), bumpScale: 0.2 });
   const spots = footSpots(ch);
-  // tall feet grow a little wider so a 70 mm foot is a leg, not a pin; `feetWidth` (read defensively, up to 70 mm) gives the wide block feet of big controllers
+  // tall feet grow a little wider so a tall foot is a leg, not a pin; `feetWidth` (BODY_LIMITS.feetWidth) gives the wide block feet of big controllers
   const footK = 1 + Math.max(0, feetH - 16) / 70;
   const footW = footWidthOf(ch as Chassis & { feetWidth?: unknown }, feetH);
   const rearFeet = useRef<THREE.Group>(null);
@@ -617,8 +617,11 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
 /* Modules                                                              */
 /* ------------------------------------------------------------------ */
 
-const ModulePrims = memo(function ModulePrims({ rm, look, face }: { rm: ResolvedModule; sig: string; look: Look; face: string }) {
-  const print = useMemo(() => drawModulePrint(rm, look, face), [rm, look, face]);
+const ModulePrims = memo(function ModulePrims({ rm, sig, look, face }: { rm: ResolvedModule; sig: string; look: Look; face: string }) {
+  // C1-8: the print is keyed by what it shows (the part's layout and what printKey reads), so a colour scrub re-renders
+  // the parts' caps and LEDs but never redraws, re-uploads or re-creates any print
+  const key = `${sig}|${printKey(rm, look, face)}`;
+  const print = useMemo(() => drawModulePrint(rm, look, face), [key]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => print.tex.dispose(), [print]);
   // matte ink: diffuse only, so a printed shadow can never catch the softbox and read lighter than the plate under it
   const mat = useMemo(() => new THREE.MeshLambertMaterial({ map: print.tex, transparent: true, depthWrite: false, emissive: '#ffffff', emissiveMap: print.tex, emissiveIntensity: 0.1 }), [print]);
@@ -930,6 +933,11 @@ function ModuleGroup({ rm, look, W, D, face, lift, pitch, out = 0 }: { rm: Resol
   );
 }
 
+/** C1-8: the same Look object for as long as the colours and legends the parts draw with stay the same (glow is left out) */
+function usePartsLook(look: Look): Look {
+  return useMemo(() => look, [partsLookKey(look)]); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
 function Modules({ r }: { r: ResolvedBuild }) {
   const ch = r.build.chassis;
   const deck = useRef<THREE.Group>(null!);
@@ -948,6 +956,9 @@ function Modules({ r }: { r: ResolvedBuild }) {
   const hover = useBuilder((s) => s.hoveredModuleId);
   const gl = useThree((s) => s.gl);
   const play = usePlay((s) => s.enabled);
+  // C1-8: the parts see the look without its glow (the Ticker eases every LED to live.glow), so the glow slider never
+  // re-renders a part; a change of any colour the parts draw with still does
+  const look = usePartsLook(r.build.look);
   useEffect(() => { if (!dragging) gl.domElement.style.cursor = hover && !play ? 'grab' : ''; }, [hover, dragging, gl, play]);
   useEffect(() => { if (play) useBuilder.getState().hover(null); }, [play]);
   return (
@@ -961,7 +972,7 @@ function Modules({ r }: { r: ResolvedBuild }) {
         const lift = rm.lift ?? (wall ? 0 : -(Number((rm as { drop?: number }).drop) || 0));
         // round 9: a front-wall part in front of a mixer nose sits on the nose's face
         const out = wall === 'front' ? noseAt(ch, rm.bounds.x + rm.bounds.w / 2) : 0;
-        return <ModuleGroup key={rm.placed.id} rm={rm} look={r.build.look} W={ch.width} D={ch.depth} face={wall ? neverBlack(ch.color) : skinBase(ch)}
+        return <ModuleGroup key={rm.placed.id} rm={rm} look={look} W={ch.width} D={ch.depth} face={wall ? neverBlack(ch.color) : skinBase(ch)}
           lift={lift} out={out} pitch={wedge ? Math.atan2(shape.rearRise, ch.depth * shape.rearRiseDepth) : 0} />;
       })}
       <SnapGuides W={ch.width} D={ch.depth} accent="#ff2d95" />
@@ -1083,6 +1094,18 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     const t = setTimeout(() => reframeAfterResize(before), 260);
     return () => clearTimeout(t);
   }, [sizeKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  /** round 15 (D-1): whole unit now, then back to the guided target unless a new one came or the person took the camera */
+  const grownTimer = useRef(0);
+  useEffect(() => () => window.clearTimeout(grownTimer.current), []);
+  const showGrown = (nonce: number): void => {
+    window.clearTimeout(grownTimer.current);
+    flyTo(goalFor(null), false);
+    grownTimer.current = window.setTimeout(() => {
+      const now = useStageFocus.getState();
+      if (now.nonce !== nonce || now.userMoved || !now.target) return;
+      flyTo(goalFor(now.target), !!now.target.orbit);
+    }, 700 + GROWN_HOLD_MS);
+  };
   const reframeAfterResize = (before: FocusBody): void => {
     const c = ref.current;
     if (!c) return;
@@ -1091,6 +1114,13 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
       const t = refitTarget(fs.target, before, latest.current.build.chassis);
       // keep the stored target in step with the body (no nonce: this is not a new request)
       if (t !== fs.target) useStageFocus.setState({ target: t });
+      // round 15 (D-1): the body grew while the camera was close on parts (a bigger jog, a pad grid that needs room):
+      // show the whole unit at its new size for a moment, so the growth the toast announces is seen, then go back
+      const st = useBuilder.getState();
+      if (t.moduleIds?.length && grewBody(before, latest.current.build.chassis) && !reducedMotion() && !st.gestureOpen && !st.dragging) {
+        showGrown(fs.nonce);
+        return;
+      }
       const goal = goalFor(t);
       const f = fly.current;
       if (f && f.t < f.dur) {
@@ -1260,17 +1290,23 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
       const bx = tiltBox(cc);
       return { az, polar, dist: fitDist(bx.w, bx.h, bx.d, az, polar), x: 0, y: bx.cy, z: bx.cz, swing: 30 * D2R };
     }
-    const mods = t.moduleIds?.length ? res.modules.filter((m) => t.moduleIds!.includes(m.placed.id)) : [];
-    const face = t.face ?? (mods.length && mods.every((m) => ((m as { face?: string }).face ?? 'top') === ((mods[0] as { face?: string }).face ?? 'top')) ? (((mods[0] as { face?: string }).face ?? 'top') as 'top' | 'front' | 'rear') : 'top');
+    // round 15 (D-1): the parts named and their deck partners (a chapter's choice applies to every deck)
+    const mods = focusParts(t, res.modules);
+    // with deck partners the box spans the decks: framed snugly (about 24 px to spare), not with a single part's air
+    const spread = new Set(mods.filter((m) => m.def.scope === 'deck').map((m) => m.placed.deck ?? 1)).size > 1;
+    const face = t.face ?? (mods.length && mods.every((m) => (m.face ?? 'top') === (mods[0].face ?? 'top')) ? ((mods[0].face ?? 'top') as 'top' | 'front' | 'rear') : 'top');
     // the framed rectangle in that face's own millimetres
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     const grow = (x: number, y: number, w: number, h: number): void => {
       if (![x, y, w, h].every(Number.isFinite)) return;
       x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x + w); y1 = Math.max(y1, y + h);
     };
-    for (const m of mods) if (((m as { face?: string }).face ?? 'top') === face) grow(m.bounds.x, m.bounds.y, m.bounds.w, m.bounds.h);
+    for (const m of mods) if ((m.face ?? 'top') === face) grow(m.bounds.x, m.bounds.y, m.bounds.w, m.bounds.h);
     if (t.whole) grow(0, 0, cc.width, face === 'top' ? cc.depth : cc.height);
     else if (t.rect) grow(t.rect.x, t.rect.y, t.rect.w, t.rect.h);
+    // round 15 (D-1): parts on every deck span the unit: keep its two ends in the picture too, so no end runs off the
+    // stage or under the panel (only the depth is closed in on)
+    if (spread && x1 > x0) { x0 = Math.min(x0, 0); x1 = Math.max(x1, cc.width); }
     const wallH = cc.height;
     if (x0 > x1) { x0 = 0; y0 = 0; x1 = cc.width; y1 = face === 'top' ? cc.depth : wallH; } // nothing to frame on this face: the whole face
     const pad = Math.max(0, Number.isFinite(t.pad) ? (t.pad as number) : 45);
@@ -1302,8 +1338,10 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
       // look from the side the target is on (so taller parts nearer the middle never hide it), a little from the front
       const side = Math.abs(cx) < cc.width * 0.08 ? (Math.sin(cur) > 0.05 ? 1 : -1) : Math.sign(cx);
       const az = side * 24 * D2R, polar = 37 * D2R;
-      const all = whole(az, polar);
-      const dist = Math.min(all, Math.max(fitDist(w + pad * 2, 30, h + pad * 2, az, polar, 0.74), nearest(cx, cc.height, cz, az, polar), all * floorK));
+      // round 15 (D-1): never so close that a framed part (or its deck partner) is cut: the parts themselves always fit
+      const all = Math.max(whole(az, polar), fitDist(w + pad, 30, h + pad, az, polar, 0.9));
+      const near = spread ? fitDist(w + pad, 30, h + pad, az, polar, 0.92) : fitDist(w + pad * 2, 30, h + pad * 2, az, polar, 0.74);
+      const dist = Math.min(all, Math.max(near, nearest(cx, cc.height, cz, az, polar), all * floorK));
       const at = dev(cx, cc.height, cz);
       const half = [-1, 1].flatMap((a) => [-1, 1].map((b) => dev(cx + a * (w / 2 + pad * 0.5), cc.height, cz + b * (h / 2 + pad * 0.5)).sub(at)));
       return inView({ az, polar, dist, x: at.x, y: at.y, z: at.z, swing: 32 * D2R }, half, dev(0, cc.height, 0));
@@ -1312,8 +1350,9 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     const side = Math.abs(cx) < cc.width * 0.08 ? -1 : Math.sign(cx);
     const az = (rear ? Math.PI : 0) + (rear ? -1 : 1) * side * 16 * D2R, polar = 76 * D2R;
     const ty = THREE.MathUtils.clamp(cc.height - (y0 + y1) / 2, 0, cc.height), tz = (rear ? -1 : 1) * cc.depth / 2;
-    const all = whole(az, polar);
-    const dist = Math.min(all, Math.max(fitDist(w + pad * 2, h + pad * 2, 20, az, polar, 0.7), nearest(cx, ty, tz, az, polar), all * floorK));
+    const all = Math.max(whole(az, polar), fitDist(w + pad, h + pad, 20, az, polar, 0.9));
+    const near = spread ? fitDist(w + pad, h + pad, 20, az, polar, 0.92) : fitDist(w + pad * 2, h + pad * 2, 20, az, polar, 0.7);
+    const dist = Math.min(all, Math.max(near, nearest(cx, ty, tz, az, polar), all * floorK));
     const at = dev(cx, ty, tz);
     const half = [-1, 1].flatMap((a) => [-1, 1].map((b) => dev(cx + a * (w / 2 + pad * 0.5), THREE.MathUtils.clamp(ty + b * (h / 2 + pad * 0.5), 0, cc.height), tz).sub(at)));
     return inView({ az, polar, dist, x: at.x, y: at.y, z: at.z, swing: 20 * D2R }, half, dev(0, cc.height / 2, tz));
@@ -1485,7 +1524,9 @@ function Scene() {
  */
 const BACKDROP_STOPS = {
   light: [[0, '#ffffff'], [0.55, '#f5f5f7'], [1, '#e3e3e9']] as Array<[number, string]>,
-  dark: [[0, '#1d1d26'], [0.55, '#0b0b0f'], [1, '#040405']] as Array<[number, string]>,
+  // round 15 (D-6): a touch lighter where the unit stands, so a black or dark-grey body keeps its outline against the
+  // dark theme with no glow and no change to the device (the room changes, the unit does not)
+  dark: [[0, '#272731'], [0.5, '#121217'], [1, '#050506']] as Array<[number, string]>,
 };
 const sweep = (stops: Array<[number, string]>, cy: number): string => `radial-gradient(ellipse 90% 80% at 50% ${cy}%, ${stops.map(([at, c]) => `${c} ${Math.round(at * 100)}%`).join(', ')})`;
 const BACKDROP = { light: sweep(BACKDROP_STOPS.light, 42), dark: sweep(BACKDROP_STOPS.dark, 46) };

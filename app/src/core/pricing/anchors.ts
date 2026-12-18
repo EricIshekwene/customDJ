@@ -9,7 +9,7 @@
  * 2026-12-17. Details and extra reference points: knowledge/07-pricing-and-costs.md §4.
  */
 export type AnchorClass =
-  | 'ctl-2' | 'ctl-4' | 'ctl-motor' | 'aio-2' | 'aio-4' | 'player' | 'mixer-2' | 'mixer-4' | 'turntable' | 'addon';
+  | 'ctl-2' | 'ctl-4' | 'ctl-motor' | 'aio-2' | 'aio-4' | 'player' | 'mixer-2' | 'mixer-4' | 'mixer-rotary' | 'turntable' | 'addon';
 
 /** How the UI names each class ("Street prices of typical ..."). Plain words, no brand names. */
 export const ANCHOR_CLASS_LABEL: Record<AnchorClass, string> = {
@@ -20,7 +20,9 @@ export const ANCHOR_CLASS_LABEL: Record<AnchorClass, string> = {
   'aio-4': 'four-deck standalone systems',
   player: 'standalone media players',
   'mixer-2': 'two-channel mixers',
-  'mixer-4': 'four-channel mixers',
+  // round 15 (UC6): a mixer with channel faders is compared with fader club mixers, one without with rotary mixers
+  'mixer-4': 'four-channel club mixers',
+  'mixer-rotary': 'four-channel rotary mixers',
   // no street prices have been checked for these two classes yet, so builds of this kind show no comparison list
   turntable: 'DJ turntables',
   addon: 'add-on controllers',
@@ -69,7 +71,11 @@ export const ANCHORS: MarketAnchor[] = [
   { id: 'mix-entry-2', base: 'mixer', cls: 'mixer-2', label: 'Entry 2-channel mixer', price: 419, checked: '2026-12-17' },
   { id: 'mix-battle-2', base: 'mixer', cls: 'mixer-2', label: 'Battle 2-channel mixer', price: 839, checked: '2026-12-17' },
   { id: 'mix-battle-flag', base: 'mixer', cls: 'mixer-2', label: 'Flagship battle mixer', price: 2269, checked: '2026-12-17' },
-  { id: 'mix-rotary-entry', base: 'mixer', cls: 'mixer-4', label: 'Entry 4-channel rotary mixer', price: 600, checked: '2026-12-17' },
-  { id: 'mix-rotary', base: 'mixer', cls: 'mixer-4', label: 'Boutique 4-channel rotary mixer', price: 1600, checked: '2026-12-17' },
+  { id: 'mix-rotary-entry', base: 'mixer', cls: 'mixer-rotary', label: 'Entry 4-channel rotary mixer', price: 600, checked: '2026-12-17' },
+  { id: 'mix-rotary', base: 'mixer', cls: 'mixer-rotary', label: 'Boutique 4-channel rotary mixer', price: 1600, checked: '2026-12-17' },
   { id: 'mix-club-4', base: 'mixer', cls: 'mixer-4', label: 'Flagship 4-channel club mixer', price: 2899, checked: '2026-12-17' },
+  // round 15 (UC6): fader club mixers, from knowledge/07 §4.2 (extra reference points, musiciansfriend.com)
+  { id: 'mix-club-4-compact', base: 'mixer', cls: 'mixer-4', label: 'Compact 4-channel club mixer', price: 999, checked: '2026-12-17' },
+  { id: 'mix-club-4-mid', base: 'mixer', cls: 'mixer-4', label: 'Mid-range 4-channel club mixer', price: 1599, checked: '2026-12-17' },
+  { id: 'mix-club-4-analog', base: 'mixer', cls: 'mixer-4', label: 'Analog 4-channel club mixer with filters', price: 1799, checked: '2026-12-17' },
 ];

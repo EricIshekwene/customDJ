@@ -106,6 +106,22 @@ export function costLine(p: SizePreview | undefined, chosen: boolean, size: bool
   return bits.join(' · ');
 }
 
+/** UI16 (D-7): "5 inch (127 mm)" as a name and a grey size under it. Labels without a bracket stay whole. */
+export function splitLabel(label: string): { main: string; sub: string } {
+  const m = /^(.+?)\s*\(([^()]+)\)$/.exec(label.trim());
+  return m ? { main: m[1], sub: m[2] } : { main: label, sub: '' };
+}
+/**
+ * UI16 (D-7): the tile's cost line in one short line ("+$110 est. · body grows"). The millimetres stay in the full
+ * line (the tile's description and title), the hover preview under the tiles and the toast after the tap.
+ */
+export function shortCost(cost: string): string {
+  return cost
+    .replace(/\bBody grows \d+ mm [a-z]+(?: and \d+ mm [a-z]+)?/, 'Body grows')
+    .replace(/\bbody \d+ mm [a-z]+(?: and \d+ mm [a-z]+)?/, 'body grows')
+    .trim();
+}
+
 /** The problems an option would add, said on its tile before the tap ("Adds a problem: Deck 1 has no cue button"). */
 export function warnLine(p: SizePreview | undefined, chosen: boolean): string {
   // a tile whose tap is refused (no room, or R7-19's settle refusal) adds nothing: its reason is the one line it shows
@@ -267,9 +283,11 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
                   >
                     {scaled && <span className="choice-art" aria-hidden="true"><ScaleArt type={def.type} mm={mms[i]} max={maxMm} /></span>}
                     {pics && <span className="choice-art" aria-hidden="true">{pics[i]}</span>}
-                    <span className="choice-name">{o.label}</span>
+                    {/* UI16 (D-7): "5 inch" with a grey "127 mm" under it, and one short cost line pinned to the bottom */}
+                    <span className="choice-name">{splitLabel(o.label).main}</span>
+                    {splitLabel(o.label).sub && <span className="choice-sub num">{splitLabel(o.label).sub}</span>}
                     {say(o.hint) && !many && <span className="choice-hint">{say(o.hint)}</span>}
-                    {cost && <span className="choice-cost num">{cost}</span>}
+                    {cost && <span className="choice-cost num" title={cost}>{shortCost(cost)}</span>}
                     {warn && <span className="choice-cost choice-warn" data-warn="true">{warn}</span>}
                     <span className="choice-tick" aria-hidden="true"><IconCheck size={12} /></span>
                   </button>

@@ -272,7 +272,7 @@ describe('R4-2 and N19b: a problem is never quieter because its fix is refused o
       const item = v.issues.find((i) => i.ruleId === 'mix.master-level')!;
       expect(item.severity).toBe('warning');
       expect(item.fix).toBeUndefined();
-      expect(item.detail).toMatch(/do it by hand in the Layout step: add a master level knob\.$/);
+      expect(item.detail).toMatch(/do it by hand in Build, All parts: add a master level knob\.$/);
       expect([v.status, v.issueCount, v.warnings, v.tone]).toEqual([before.status, before.issueCount, before.warnings, before.tone]);
       expect(v.checklist.map((c) => c.state)).toEqual(before.checklist.map((c) => c.state));
     } finally { setFixVetter((build, fix) => !applyFixChecked(build, fix).refused); }

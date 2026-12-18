@@ -76,7 +76,8 @@ export function connectPlan(build: Build, maxChannels: number): ConnectPlan {
   if (base === 'controller') {
     // a controller with no mixer channels has nothing to plug turntables or players into
     if (channels === 0 && sys.phonoInputs === 0 && sys.lineInputs === 0) plan.counts = plan.counts.filter((c) => c.key !== 'phonoInputs' && c.key !== 'lineInputs');
-    if (decks > 0) plan.sub = `Choose how it plays, how it is powered and what plugs in. ${decks === 1 ? 'One deck' : `${decks} decks`} on the board.`;
+    // UI16 (D-5): no stray "2 decks on the board." after the subtitle
+    void decks;
     return plan;
   }
 

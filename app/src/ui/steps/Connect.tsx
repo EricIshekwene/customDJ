@@ -9,8 +9,9 @@ import { applyFixWithToast } from '../Toast';
 import { IconAlert, IconError, IconInfo } from '../icons';
 import { Stepper, Switch } from '../controls/Inputs';
 import { Field, Section, StepTitle } from '../controls/Section';
-import { Chips, Tiles } from '../controls/Tiles';
+import { Chips } from '../controls/Tiles';
 import type { TileOption } from '../controls/Tiles';
+import { MODE_ART, POWER_ART, PicTiles, SOCKET_ART, audioArt, systemCost } from './connectArt';
 import { PlayLock } from '../PlayLock';
 import { MIDI_MAX, midiCount, portsOf } from '../ports';
 import { connectPlan } from './connectPlan';
@@ -37,6 +38,12 @@ const MASTER: Array<{ value: SystemSpec['masterOut'][number]; label: string }> =
 const PHONES: Array<{ value: SystemSpec['headphones'][number]; label: string }> = [
   { value: '6.35', label: '6.35 mm' }, { value: '3.5', label: '3.5 mm' },
 ];
+
+/** UI16 (D-7): one short line per tile, the first sentence of the longer help. */
+const short = (hint: string): string => hint.split(/(?<=\.)\s/)[0];
+/** Adds or takes away one value of a multi choice. */
+function toggle<T>(list: readonly T[], v: T): T[] { return list.includes(v) ? list.filter((x) => x !== v) : [...list, v]; }
+const OUT_HINT: Record<string, string> = { xlr: 'Locking, for club speakers', rca: 'Home speakers', trs: 'Studio monitors' };
 
 const SOFTWARE = [
   'Laptop DJ software (MIDI)', 'Open-source DJ software', 'Tablet and phone DJ apps', 'Stems-capable software',
@@ -137,31 +144,60 @@ export default function ConnectStep() {
   const SECTIONS: Record<ConnectSection, ReactNode> = {
     mode: (
       <Section key="mode" title={plan.titles.mode}>
-        <div className="option-rows" data-flag={flag('mode')}><Tiles label={plan.titles.mode} options={plan.modes} value={system.mode} onChange={(v) => setSystem({ mode: v })} columns={1} /></div>
+        <div className="option-rows" data-flag={flag('mode')}>
+          <PicTiles
+            label={plan.titles.mode} columns={3} isOn={(v) => v === system.mode} onPick={(v) => setSystem({ mode: v })}
+            options={plan.modes.map((m) => ({ value: m.value, label: m.label, hint: short(m.hint), art: MODE_ART[m.value], cost: systemCost(build, { mode: m.value }, false) }))}
+          />
+        </div>
         <InlineIssues issues={at('mode')} />
       </Section>
     ),
     audio: (
       <Section key="audio" title={plan.titles.audio}>
-        <div className="option-rows" data-flag={flag('audio')}><Tiles label={plan.titles.audio} options={audioOptions} value={system.audio} onChange={(v) => setSystem({ audio: v })} columns={2} /></div>
+        <div className="option-rows" data-flag={flag('audio')}>
+          <PicTiles
+            label={plan.titles.audio} columns={audioOptions.length > 3 ? 2 : audioOptions.length} isOn={(v) => v === system.audio} onPick={(v) => setSystem({ audio: v })}
+            options={audioOptions.map((o) => ({ value: o.value, label: o.label, hint: o.hint ? short(o.hint) : undefined, art: audioArt(o.value), cost: systemCost(build, { audio: o.value }, false) }))}
+          />
+        </div>
         <InlineIssues issues={at('audio')} />
       </Section>
     ),
     power: (
       <Section key="power" title={plan.titles.power}>
-        <div className="option-rows" data-flag={flag('power')}><Tiles label="Power" options={POWER} value={system.power} onChange={(v) => setSystem({ power: v })} columns={1} /></div>
+        <div className="option-rows" data-flag={flag('power')}>
+          <PicTiles
+            label="Power" columns={2} isOn={(v) => v === system.power} onPick={(v) => setSystem({ power: v })}
+            options={POWER.map((o) => ({ value: o.value, label: o.label, hint: o.hint, art: POWER_ART[o.value], cost: systemCost(build, { power: o.value }, false) }))}
+          />
+        </div>
         <InlineIssues issues={at('power')} />
       </Section>
     ),
     outputs: (
       <Section key="outputs" title={plan.titles.outputs}>
-        <Field label="Master outputs"><Chips label="Master outputs" options={MASTER} value={system.masterOut} onChange={(v) => setSystem({ masterOut: v })} /></Field>
+        <Field label="Master outputs" help="Pick one or more. Drawn to scale.">
+          <PicTiles
+            label="Master outputs" columns={3} multi isOn={(v) => system.masterOut.includes(v)}
+            onPick={(v) => setSystem({ masterOut: toggle(system.masterOut, v) })}
+            options={MASTER.map((o) => ({ value: o.value, label: o.label, hint: OUT_HINT[o.value], art: SOCKET_ART[o.value], cost: systemCost(build, { masterOut: toggle(system.masterOut, o.value) }, false) }))}
+          />
+        </Field>
         {plan.booth && (
           <Field label="Booth out" help="A second output for the monitors next to you." inline>
             <Switch label="Booth out" checked={system.boothOut} onChange={(v) => setSystem({ boothOut: v })} />
           </Field>
         )}
-        {plan.headphones && <Field label="Headphone jacks"><Chips label="Headphone jacks" options={PHONES} value={system.headphones} onChange={(v) => setSystem({ headphones: v })} /></Field>}
+        {plan.headphones && (
+          <Field label="Headphone jacks">
+            <PicTiles
+              label="Headphone jacks" columns={2} multi isOn={(v) => system.headphones.includes(v)}
+              onPick={(v) => setSystem({ headphones: toggle(system.headphones, v) })}
+              options={PHONES.map((o) => ({ value: o.value, label: o.label, hint: o.value === '6.35' ? 'Big studio plug' : 'Earbud plug', art: SOCKET_ART[o.value], cost: systemCost(build, { headphones: toggle(system.headphones, o.value) }, false) }))}
+            />
+          </Field>
+        )}
         <InlineIssues issues={at('outputs')} />
       </Section>
     ),

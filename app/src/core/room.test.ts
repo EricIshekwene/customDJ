@@ -101,7 +101,8 @@ describe('R7-1: a guided size choice makes room for itself', () => {
     expect(isTidy(hand)).toBe(false);
     const ids = ofType(hand, 'jog').map((m) => m.id);
     const res = paramMakingRoom(hand, ids, 'size', '7in');
-    expect(['nudged', 'grown', 'tidied']).toContain(res.how);
+    // CORE16-A (UC2): a part that changes size keeps its centre, so the bigger jog may now fit where it is ('none')
+    expect(['none', 'nudged', 'grown', 'tidied']).toContain(res.how);
     expect(layoutIds(res.build)).toEqual(layoutIds(hand));
     if (res.how === 'nudged') {
       // the mixer parts keep their order left to right

@@ -5,7 +5,7 @@ import { useBuilder, useResolved } from '../../core/store';
 import type { ResolvedModule } from '../../core/types';
 import { fixesOf, useCheck } from '../check';
 import type { LabelledFix, RichChecklistItem, RichIssue } from '../check';
-import { Section, StepTitle } from '../controls/Section';
+import { Section } from '../controls/Section';
 import { IconCheck, IconChevronDown, IconChevronRight, IconDuplicate, IconFit, IconPlus, IconSparkle, IconTarget, IconTrash, PartGlyph } from '../icons';
 import Inspector from '../Inspector';
 import { beginPartDrag } from '../dragPart';
@@ -361,9 +361,9 @@ export default function BuildStep() {
   return (
     <PlayLock>
       <div className="guide" data-chapter={current} data-own-camera={ownCamera}>
-      <div className="guide-top">
-        <StepTitle lead="Build." tail={TAIL[base] ?? TAIL.controller} />
-      </div>
+      {/* UI16 (D-2): the step tab already names the step, so the headline is read out but not shown: the rail is
+          the first thing under the tabs and the first choice sits higher (Givingli, Apple Store: one rail) */}
+      <h2 className="sr-only">Build. {TAIL[base] ?? TAIL.controller}</h2>
       <BuildRail chapters={chapters} />
       <div className="chapter-clip">
         <AnimatePresence mode="wait" initial={false} custom={dir}>

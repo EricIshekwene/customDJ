@@ -48,9 +48,9 @@ export default function Welcome() {
           >
             <div className="welcome-copy">
               <h2 className="welcome-title">Design your own DJ gear</h2>
-              <p className="welcome-text">Pick a base on the right, then change any part. The model follows every choice.</p>
+              <p className="welcome-text">Pick a kind of gear and a starting layout, then press Next to build it part by part. The model follows every choice.</p>
             </div>
-            <button type="button" className="btn btn-small btn-primary welcome-go" onClick={dismiss}>Start building</button>
+            {/* UI16 (D-10): no second blue button beside the footer's "Next: Build" (it only closed the card) */}
             <button type="button" className="icon-btn welcome-close" aria-label="Close welcome" title="Close" onClick={dismiss}><IconClose size={16} /></button>
           </motion.section>
         </div>

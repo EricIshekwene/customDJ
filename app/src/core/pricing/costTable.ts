@@ -231,6 +231,27 @@ export const COST = {
     endCaps: { base: 8.6, perCm2: 0.033, handlesEach: 11 },
     /** a raised rear section: a separate bent riser (its front wall, width × rise, and two side walls) */
     rearRise: { base: 8.6, perCm2: 0.033 },
+    // ---- round 15 (C1-7): the likeness body features the 3D draws (three/Likeness.tsx, three/Stage.tsx) ----
+    // source: est. (no price read). A lit strip along the front edge: single-colour LED tape about $3–5 per metre at
+    // quantity plus an aluminium diffuser channel about $4–6 per metre, and a small constant-current driver, cable and
+    // connector about $3.5. Length = the body width (it runs between the end caps).
+    ledStrip: { base: 3.5, perMm: 0.009 },
+    // source: est. A ribbed front wall is a more complex extrusion or mould face: a fixed tooling share plus a little
+    // per mm of width.
+    frontRibs: { base: 4, perMm: 0.012 },
+    // source: knowledge/07 §2.5 (SendCutSend fit, one cut and finished part about $8.6): one framed plate per group
+    // of front-wall parts, as `section.each`.
+    frontPlate: 8.6,
+    // source: est. Turned rubber or elastomer puck feet replace the four standard round feet (in `feetAndHardware`):
+    // the extra rubber, per foot, by diameter (a 70 mm puck about $2.1 more than a stock foot).
+    puckFootPerMm: 0.03,
+    // source: est. End caps that carry on to the desk: a longer bend and a rubber pad on each cap.
+    capFootEach: 2.5,
+    // source: est. Wide block feet (`feetWidth`): a bigger moulding than a stock foot, per foot per mm of width.
+    wideFootPerMm: 0.025,
+    // source: knowledge/07 §2.5 (as `rearRise`): a mixer nose (`sections[].frontExtend`) is a separate bent piece,
+    // its top (panel width × nose) and its front wall (panel width × shell height).
+    nose: { base: 8.6, perCm2: 0.033 },
   },
   // source: JLCPCB PCBA price list (standard: setup $25.56, stencil $8.21, SMT $0.0016/joint — negligible per unit at 100)
   // + est. board/MCU/passives. Compute: Raspberry Pi CM5 "from $67.50" (official page) and 16 GB variants $375–415
@@ -286,6 +307,8 @@ export const COST = {
     /** a belt-drive record platter uses a small DC motor */
     beltPlatter: 2,
     jogRing: 0.25,
+    /** round 15 (C1-7): a lit front-edge LED strip at its everyday brightness, watts per mm of strip (est. 1.5 W/m) */
+    ledStripPerMm: 0.0015,
     /** round 7: a lit encoder base ring (4 LEDs) and a needle meter lamp */
     encoderRing: 0.04,
     needleMeter: 0.06,
@@ -304,6 +327,9 @@ export const COST = {
     standaloneCompute: 0.6,
     /** kg per cm² of side wall (perimeter × body height), by body material */
     wallPerCm2: { abs: 0.0004, polycarbonate: 0.0004, aluminum: 0.0012, steel: 0.0023 },
+    /** round 15 (C1-7): body features, est.: LED strip and diffuser per mm, ribs per mm of width, one front plate,
+     *  one puck foot per mm of diameter, one cap foot */
+    ledStripPerMm: 0.00005, frontRibsPerMm: 0.0002, frontPlate: 0.04, puckFootPerMm: 0.0004, capFoot: 0.03,
     /** kg for a power supply inside the body (an external adapter is not part of the unit) */
     powerSupply: { 'usb-bus': 0, 'dc-adapter': 0, 'internal-psu': 0.45, battery: 0.05 },
   },

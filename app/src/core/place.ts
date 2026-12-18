@@ -6,7 +6,7 @@
  * neighbours in the layout the user has now. Nothing else moves. Only when that leaves a clearly worse board than a
  * full auto-arrange (see `layoutScore`) is the whole layout tidied, and the caller says so.
  */
-import { EDGE_MARGIN, GRID, MODULE_GAP, findFreeSpot, fitChassisRaw, overLimits, snap, tryArrange } from './arrange';
+import { EDGE_MARGIN, GRID, MODULE_GAP, NEAR_SLACK, findFreeSpot, fitChassisRaw, overLimits, snap, tryArrange } from './arrange';
 import { priceBuild } from './pricing/engine';
 import { addedPrice } from './pricing/partPrice';
 import { getModuleDef } from './registry';
@@ -278,7 +278,8 @@ export function dropLanding(b: Build, r: ResolvedBuild, w: number, h: number, x:
     const px = Math.min(Math.max(snap(x), lo), Math.floor((W - w - lo) / GRID) * GRID);
     const py = Math.min(Math.max(snap(y), lo), Math.floor((D - h - lo) / GRID) * GRID);
     if (!hits(others, px, py)) return { x: px, y: py, snapped: px !== snap(x) || py !== snap(y), grow: null, shift: none, build: b };
-    const s = findFreeSpot(r, w, h, undefined, c);
+    // UC3: the nearest free spot to the drop, a tighter one when the roomy one is far away
+    const s = findFreeSpot(r, w, h, undefined, c, NEAR_SLACK);
     if (s.x >= 0 && s.y >= 0 && s.x + w <= W && s.y + h <= D && !hits(others, s.x, s.y)) return { x: s.x, y: s.y, snapped: true, grow: null, shift: none, build: b };
   }
   // no room on the body: grow it. A pointer outside the body grows the edge nearest to it; otherwise (round 12, R10-3)

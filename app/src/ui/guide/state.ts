@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { readUiPrefs, useBuilder, writeUiPrefs } from '../../core/store';
 
 /**
  * Where the person is in the guided Build step. Kept outside the step so leaving and coming back lands on the
@@ -33,12 +34,32 @@ interface GuideState {
   setHoverSurface(id: string | null): void;
 }
 
+/**
+ * UI16 (R14-3): the open chapter and the ticks of the build on screen are kept across a reload (the store keeps the
+ * build, the step and the detail mode under the same key, core/store `UI_PREFS_KEY`). Only the build that is open is
+ * kept: another build starts at its own first chapter.
+ */
+function savedPlace(): { chapter: Record<string, string>; done: Record<string, true>; stepsDone: Record<string, true> } {
+  const out = { chapter: {} as Record<string, string>, done: {} as Record<string, true>, stepsDone: {} as Record<string, true> };
+  try {
+    const p = readUiPrefs();
+    const id = typeof p.chapterBuild === 'string' ? p.chapterBuild : '';
+    if (!id) return out;
+    if (typeof p.chapter === 'string' && p.chapter) out.chapter[id] = p.chapter;
+    const keys = (v: unknown): string[] => (Array.isArray(v) ? v.filter((k): k is string => typeof k === 'string' && k.startsWith(`${id}:`)) : []);
+    for (const k of keys(p.guideDone)) out.done[k] = true;
+    for (const k of keys(p.stepsDone)) out.stepsDone[k] = true;
+  } catch { /* nothing kept: start fresh */ }
+  return out;
+}
+const kept = savedPlace();
+
 export const useGuide = create<GuideState>((set, get) => ({
-  chapter: {},
+  chapter: kept.chapter,
   seen: {},
-  done: {},
+  done: kept.done,
   markDone: (key, id) => { if (!get().done[`${key}:${id}`]) set({ done: { ...get().done, [`${key}:${id}`]: true } }); },
-  stepsDone: {},
+  stepsDone: kept.stepsDone,
   markStepDone: (key, step) => { if (!get().stepsDone[`${key}:${step}`]) set({ stepsDone: { ...get().stepsDone, [`${key}:${step}`]: true } }); },
   dir: 1,
   setChapter: (key, id, dir = 1) => {
@@ -51,3 +72,13 @@ export const useGuide = create<GuideState>((set, get) => ({
   hoverSurface: null,
   setHoverSurface: (hoverSurface) => { if (get().hoverSurface !== hoverSurface) set({ hoverSurface }); },
 }));
+
+// keep the place of the build that is open whenever it changes (a few small keys, merged into the store's own prefs)
+if (typeof window !== 'undefined') {
+  useGuide.subscribe((g, prev) => {
+    if (g.chapter === prev.chapter && g.done === prev.done && g.stepsDone === prev.stepsDone) return;
+    const id = useBuilder.getState().build.id;
+    const mine = (r: Record<string, true>): string[] => Object.keys(r).filter((k) => k.startsWith(`${id}:`));
+    writeUiPrefs({ chapterBuild: id, chapter: g.chapter[id] ?? '', guideDone: mine(g.done), stepsDone: mine(g.stepsDone) });
+  });
+}

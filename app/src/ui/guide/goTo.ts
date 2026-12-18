@@ -66,6 +66,17 @@ function flash(el: HTMLElement): void {
   flashTimer = window.setTimeout(() => el.removeAttribute('data-flash'), 1800);
   // the first thing you can use inside it gets the keyboard, without a second scroll
   el.querySelector<HTMLElement>('button, input, select, [tabindex="0"]')?.focus({ preventScroll: true });
+  // UI16 (UC8): a part card that is still opening (or a row that scrolls its card to the top) moves the control after
+  // the first scroll ("Top colour" ended 611 px above the panel). Look again while it settles and bring it back.
+  for (const ms of [420, 900, 1500]) {
+    window.setTimeout(() => {
+      const root = document.querySelector<HTMLElement>('.panel-body');
+      if (!root || !el.isConnected) return;
+      const r = el.getBoundingClientRect();
+      const box = root.getBoundingClientRect();
+      if (r.top < box.top + 40 || r.bottom > box.bottom - 8) el.scrollIntoView({ block: 'center', behavior: 'auto' });
+    }, ms);
+  }
 }
 
 export function goTo(target: GoTo): void {

@@ -17,6 +17,15 @@ interface UiState {
   openCatalog(): void;
   openIssues(): void;
   closeSheets(): void;
+  /** UI16 (SF-5): the "Load a build code" sheet over the panel (Start, Review and search open it) */
+  loadOpen: boolean;
+  setLoadOpen(v: boolean): void;
+  /** what the last load changed or could not bring (missing pictures), until the person says "Got it" */
+  loadNotes: string[];
+  setLoadNotes(notes: string[]): void;
+  /** UI16 (UC7): a question before something replaces an edited build (search loading a real unit) */
+  ask: { title: string; text: string; yes: string; run: () => void } | null;
+  setAsk(a: UiState['ask']): void;
   showToast(text: string): void;
   clearToast(id: number): void;
   /**
@@ -49,9 +58,15 @@ export const useUi = create<UiState>((set, get) => ({
   stageHold: 0,
   expandStage: () => set({ stageCollapsed: false, stageHold: performance.now() + 600 }),
   setStageCollapsed: (v) => { if (get().stageCollapsed !== v) set({ stageCollapsed: v }); },
-  openCatalog: () => set({ catalogOpen: true, issuesOpen: false }),
-  openIssues: () => set({ issuesOpen: true, catalogOpen: false }),
-  closeSheets: () => set({ catalogOpen: false, issuesOpen: false }),
+  openCatalog: () => set({ catalogOpen: true, issuesOpen: false, loadOpen: false }),
+  openIssues: () => set({ issuesOpen: true, catalogOpen: false, loadOpen: false }),
+  closeSheets: () => set({ catalogOpen: false, issuesOpen: false, loadOpen: false }),
+  loadOpen: false,
+  setLoadOpen: (v) => set(v ? { loadOpen: true, catalogOpen: false, issuesOpen: false } : { loadOpen: false }),
+  loadNotes: [],
+  setLoadNotes: (loadNotes) => set({ loadNotes }),
+  ask: null,
+  setAsk: (ask) => set({ ask }),
   showToast: (text) => set({ toast: { id: Date.now(), text } }),
   clearToast: (id) => { if (get().toast?.id === id) set({ toast: null }); },
   dark: initialDark(),

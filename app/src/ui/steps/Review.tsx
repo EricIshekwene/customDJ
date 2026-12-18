@@ -4,16 +4,16 @@ import { useBuilder, usePrice, useResolved } from '../../core/store';
 import type { PriceBreakdown, PriceLine, PrimitiveKind } from '../../core/types';
 import { describeBuild } from '../../core/describe';
 import { useCheck } from '../check';
-import { useCanSavePicture } from '../savePicture';
+import { savePicture, useCanSavePicture } from '../savePicture';
+import { LoadNotes } from '../LoadCode';
 import { Essentials, IssueList, checkWords } from '../BuildCheck';
 import { ESTIMATE_ORIGIN_NOTE } from '../library/format';
 import { socketSummary } from '../ports';
 import { Section, StepTitle } from '../controls/Section';
-import { IconChevronDown, IconCopy } from '../icons';
+import { IconCheck, IconChevronDown, IconCopy } from '../icons';
 import { CompareList, ESTIMATE_NOTE } from '../PriceTicker';
 import { showUndoToast } from '../Toast';
 import { isUntouched } from './Base';
-import { missingArtNotes, parseBuildCode } from '../buildCode';
 import { bodyRows, engravingRows } from '../bodyWords';
 import { goTo } from '../guide/goTo';
 import { YourWaySection } from '../YourWay';
@@ -86,8 +86,8 @@ function BagLines({ price }: { price: PriceBreakdown }) {
       </ul>
       <ul className="bag-list bag-subtotals">
         <li className="bag-row"><span>Parts</span><span className="num">{usd(price.parts)}</span></li>
-        <li className="bag-row"><span>Assembly and test</span><span className="num">{usd(price.assembly)}</span></li>
-        <li className="bag-row"><span>Made-to-order margin</span><span className="num">{usd(price.margin)}</span></li>
+        {/* D-11: no "margin" line; assembly, testing and the made-to-order work are one plain line */}
+        <li className="bag-row"><span>Build, test and support</span><span className="num">{usd(price.assembly + (price.margin ?? 0))}</span></li>
       </ul>
       <div className="bag-total">
         <span className="bag-total-label">Estimated total</span>
@@ -101,109 +101,69 @@ function BagLines({ price }: { price: PriceBreakdown }) {
 }
 
 /**
- * The end of the flow: something to keep, and a plain line about what happens next (nothing, yet).
- * "Save picture" is the main button at the foot of the panel; when the 3D view cannot make one it is left out.
+ * UI16 (D-9): ONE "Save and share" card (Apple bag): save a picture, copy the build code, load one, and a proper
+ * Start over with a confirm step in red. The estimate is said once, under the headline.
  */
-function Finish() {
+function SaveAndShare() {
   const canSave = useCanSavePicture();
-  return (
-    <section className="finish" aria-label="Keep your design">
-      <h3 className="finish-title">Keep your design</h3>
-      <p className="finish-text">{canSave
-        ? 'Save a picture to show around with the button below, or copy the build code to open this design again later.'
-        : 'Copy the build code to open this design again later.'}</p>
-      <div className="pill-row">
-        <button type="button" className="btn btn-small btn-fill" onClick={copyBuildCode}><IconCopy size={15} />Copy build code</button>
-      </div>
-      <p className="finish-note">This is a design preview. Nothing is ordered and nothing is charged. Every price here is an estimate.</p>
-    </section>
-  );
-}
-
-/** "Need a moment?" Copy the build as text, or paste one back in. The textarea opens inline, nothing leaves the page. */
-function BuildCode() {
-  const showToast = useUi((s) => s.showToast);
   const base = useBuilder((s) => s.build.base);
-  const [open, setOpen] = useState(false);
-  const [text, setText] = useState('');
-  const [error, setError] = useState('');
   const [confirming, setConfirming] = useState(false);
-  const [changes, setChanges] = useState<string[]>([]);
-  const close = () => { setOpen(false); setText(''); setError(''); };
-  const load = () => {
-    const result = parseBuildCode(text);
-    if (!result.ok) { setError(result.message); return; }
-    const before = useBuilder.getState().build;
-    // the store says what it had to change to make the build safe: as the returned list, or in `loadNotes`
-    const returned: unknown = useBuilder.getState().loadBuild(result.build);
-    const state = useBuilder.getState();
-    const reported: unknown = Array.isArray(returned) ? returned : state.loadNotes;
-    const notes = [...new Set(Array.isArray(reported) ? reported.filter((n): n is string => typeof n === 'string' && n.trim().length > 0) : [])];
-    if (state.build === before) { setError(notes[0] ?? 'This code could not be opened. Copy the whole code and paste it again.'); return; }
-    setChanges(notes);
-    close();
-    // round 11: a picture this device does not have shows the plain skin or the text, and says where to pick it again
-    void missingArtNotes(useBuilder.getState().build).then((art) => { if (art.length) setChanges((c) => [...new Set([...c, ...art])]); });
-    showToast(notes.length
-      ? `Build loaded with ${notes.length} ${notes.length === 1 ? 'change' : 'changes'} to make it fit. See the notes on this page. Undo brings back the one you had.`
-      : 'Build loaded. Undo brings back the one you had.');
-  };
   const startOver = () => {
     const s = useBuilder.getState();
     s.newBuild(base);
     setConfirming(false);
-    setChanges([]);
+    useUi.getState().setLoadNotes([]);
     s.setStep('base');
     showUndoToast('Started over');
   };
   return (
-    <section className="moment" aria-label="Build code">
-      <h3 className="moment-title">Need a moment?</h3>
-      <p className="moment-text">Your whole design fits in a piece of text, the build code. Load one here to pick up where you left off.</p>
+    <section className="share-card" aria-label="Save and share">
+      <h3 className="share-title">Save and share</h3>
+      <p className="share-text">Your whole design fits in a piece of text, the build code. Copy it to open this design again later, here or on another device.</p>
       <div className="pill-row">
-        <button type="button" className="btn btn-small btn-fill" aria-expanded={open} onClick={() => (open ? close() : setOpen(true))}>Load a build code</button>
+        {canSave && <button type="button" className="btn btn-small btn-fill" onClick={savePicture}>Save picture</button>}
+        <button type="button" className="btn btn-small btn-fill" onClick={copyBuildCode}><IconCopy size={15} />Copy build code</button>
+        <button type="button" className="btn btn-small btn-fill" onClick={() => useUi.getState().setLoadOpen(true)}>Load a code</button>
       </div>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div className="load-sheet" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
-            <div className="load-inner">
-              <label className="load-label" htmlFor="build-code">Paste a build code</label>
-              <textarea
-                id="build-code" className="load-text" rows={5} spellCheck={false} autoFocus value={text} placeholder="Paste the code here"
-                aria-invalid={error ? true : undefined} aria-describedby={error ? 'build-code-error' : undefined}
-                onChange={(e) => { setText(e.target.value); if (error) setError(''); }}
-              />
-              {error && <p id="build-code-error" className="load-error" role="alert">{error}</p>}
-              <p className="load-note">Loading replaces the build you have now. You can undo it afterwards.</p>
-              <div className="button-row">
-                <button type="button" className="btn btn-small btn-primary" onClick={load}>Load build</button>
-                <button type="button" className="btn btn-small btn-fill" onClick={close}>Cancel</button>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      {changes.length > 0 && (
-        <div className="load-changes" role="status">
-          <p className="load-changes-title">The code had values the builder does not allow. This is what was changed to fit:</p>
-          <ul>{changes.map((c) => <li key={c}>{c}</li>)}</ul>
-          <button type="button" className="link" onClick={() => setChanges([])}>Got it</button>
-        </div>
-      )}
-      <div className="moment-foot">
+      <LoadNotes />
+      <div className="share-foot">
         {confirming ? (
           <div className="moment-confirm" role="alertdialog" aria-label="Start over">
-            <p className="moment-confirm-text">Start over with a fresh {base}? You can undo it afterwards.</p>
+            <p className="moment-confirm-text">Start over with a fresh {base}? This build goes away. You can undo it straight afterwards.</p>
             <div className="pill-row">
               <button type="button" className="btn btn-small btn-fill" onClick={() => setConfirming(false)}>Keep my build</button>
               <button type="button" className="btn btn-small btn-danger" onClick={startOver}>Start over</button>
             </div>
           </div>
         ) : (
-          <button type="button" className="link moment-reset" onClick={() => setConfirming(true)}>Start over</button>
+          <button type="button" className="btn btn-small btn-danger-quiet share-reset" onClick={() => setConfirming(true)}>Start over…</button>
         )}
       </div>
     </section>
+  );
+}
+
+/** UI16 (D-9): when every essential is in place and nothing needs a look, one line ("9 of 9 essentials") that opens. */
+function CheckSummary() {
+  const verdict = useCheck();
+  const [open, setOpen] = useState(false);
+  const clean = verdict.issues.length === 0 && verdict.done === verdict.total;
+  if (clean && !open) {
+    return (
+      <button type="button" className="check-done" aria-expanded={false} onClick={() => setOpen(true)}>
+        <span className="check-mark" data-done="true"><span><IconCheck size={14} /></span></span>
+        <span className="check-done-text">{verdict.total} of {verdict.total} essentials in place</span>
+        <span className="count">Show</span>
+        <IconChevronDown size={16} className="chev" />
+      </button>
+    );
+  }
+  return (
+    <>
+      <IssueList verdict={verdict} />
+      <Essentials verdict={verdict} />
+      {clean && <button type="button" className="link" onClick={() => setOpen(false)}>Hide</button>}
+    </>
   );
 }
 
@@ -234,7 +194,7 @@ export default function ReviewStep() {
         <p className="review-name">{build.name}{edited && <span className="review-edited"> (edited)</span>}</p>
         <StepTitle
           lead={`Your build comes to ${usd(price.total)}.`}
-          sub={`This is an estimate, not a quote. Expect between ${usd(price.low)} and ${usd(price.high)}.`}
+          sub={`An estimate for a one-off, made-to-order build, not a quote: nothing is ordered or charged. Expect between ${usd(price.low)} and ${usd(price.high)}.`}
         />
         {build.inspiredBy && <p className="origin-price-note">{ESTIMATE_ORIGIN_NOTE}</p>}
       </div>
@@ -272,8 +232,7 @@ export default function ReviewStep() {
         title="Build check"
         badge={<span className="count num review-check-words">{checkWords(verdict).line}</span>}
       >
-        <IssueList verdict={verdict} />
-        <Essentials verdict={verdict} />
+        <CheckSummary />
       </Section>
 
       <YourWaySection />
@@ -338,11 +297,7 @@ export default function ReviewStep() {
         {resolved.modules.length === 0 && <p className="quiet-note">No components yet.</p>}
       </Section>
 
-      <Finish />
-
-      <BuildCode />
-
-      <p className="disclaimer">{ESTIMATE_NOTE} Prices, weight and power are rough figures for a one-off, made-to-order build.</p>
+      <SaveAndShare />
     </>
   );
 }

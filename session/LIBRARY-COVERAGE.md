@@ -1,5 +1,12 @@
 # Library coverage
 
+## Round 16: the CDJ-3000 and Xone:92 styles read as the real units (LIKE16)
+
+- **CDJ-3000 style (UC4)**, compared with the maker's top and three-quarter renders: jog top vinyl in #141416 (was a touch-metal plate, which the top camera draws as a mirror of the white studio, so it read light silver), rim chrome #d9dbe0, side dimpled; feet round 30 mm with 60 mm pucks (the real feet are 40 mm tall metal pucks, the engine stops at 30; was 6 mm round feet), shell 55 mm so the top stays near the real 87 mm; CUE and PLAY lit round the edge on dark keys; media slots on the top left of the screen: USB and SD. Issues on load: none.
+- **Xone:92 style (UC5)**, laid out again from the reference top view of the silver original: faceplate #a7abaf aluminum brushed with dark legends (was slate blue #454e5c); 2 MIC/RTN faders bottom left at x 8 mm; filter columns at x 63 and 237 mm either side of the four strips (x 95 to 200 mm), each with LFO depth, LFO on, tap, resonance, HPF/BPF/LPF, FREQ and FILTER ON; 35 parts. Issues on load: none.
+- **Xone:92 MK2 style**: hand-laid with the same layout, dark (faceplate #3c3e43, black MIC/RTN and master insets, light legends), so the list counts both alike: "Mixer, 4 channels, 2003" and "Mixer, 4 channels, 2024" (the MK2 said 6 channels because the converter built the two MIC/RTN channels as strips). Issues on load: none.
+- **Not expressible yet** (asked of the 3D and core owners): metal (chrome) feet, a wide polished ring between a jog top and its side (`rim: plain` draws a 1 mm line), a dark touch-metal jog top seen from above, media slots placed on the top still also drawn on the front wall by the system sockets, printed panel outlines and red legends on a light faceplate, the DUCK / FILTER / XFADE toggles under each Xone strip, a headphone socket on the top.
+
 ## Round 12: real units look like the real thing (LIB12)
 
 - **Colour (Kontrol S8 style read light grey)**: the converter took "glossy display windows" for a gloss top plate, and the stage draws a gloss top as a mirror of the white studio from the top camera (a black top reads grey, a red one pink). A gloss on a display, window, strip or key no longer counts; a real gloss top is drawn satin, in plastic when the unit is plastic. Units with a gloss top plate now: 0. Every unit's top colour was checked against the first colour of its record: the only difference is rane-one-mkii (record "white", black on purpose since the round 7 user test).
@@ -7,14 +14,14 @@
 - **TX-6 at its carried size**: 90 x 62 mm (carried 90 x 62), six mini faders (core/BODY.md section 22) at 11 mm pitch under three knob rows.
 - **Xone:92 and Xone:96**: the knob column above each fader-only strip is that channel's gain, EQ and sends (knob bank role `eq`), so the build knows every channel has a trim: no more "Channels 1 to 4 have no trim" under four full strips.
 - **"Playable, with limits"** with only suggestions in the list (7 units): monster-go-dj (Decks 1 and 2 cannot be beat-matched by hand (no tempo fader); You cannot pre-listen to the next track in headphones); denon-dj-dn-hc4500 (There is no way to blend between the decks on this unit); hercules-djcontrol-mix (Decks 1 and 2 cannot be beat-matched by hand (no tempo fader)); hercules-djcontrol-starlight (Decks 1 and 2 cannot be beat-matched by hand (no tempo fader)); hercules-p32-dj (Decks 1 and 2 cannot be beat-matched by hand (a jog wheel or a tempo fader is missing)); reloop-mixtour-pro (Decks 1 and 2 cannot be beat-matched by hand (a jog wheel or a tempo fader is missing)); reloop-mixtour (Decks 1 and 2 cannot be beat-matched by hand (a jog wheel or a tempo fader is missing)). Each is what the real unit lacks (no jog or no pitch fader, no mixer on a deck controller, no play key on an add-on), so the data stays, with two catalog gaps: the S8 and Twitch strips do nudge (their records say "replaces the jog wheel: slide to nudge") but the needle-search strip cannot say so, and their tempo encoders have no part that counts as tempo control. The headline and the list disagree because the rules file a limit under "suggestions" (reported to the rules owner).
-- **Price, Performer style against Four style** (information; pricing is not the library's): $2,870 against $2,610 est. (the real ones list about $2,200 and $1,800). Parts differ by $140 and the margin roughly doubles that: motorised platters against jog wheels +$183, magnetic against standard line faders +$41, top panels −$109.
+- **Price, Performer style against Four style** (information; pricing is not the library's): $2,960 against $2,680 est. (the real ones list about $2,200 and $1,800). Parts differ by $154 and the margin roughly doubles that: motorised platters against jog wheels +$183, magnetic against standard line faders +$41, top panels −$109.
 
 ## Round 8: hand-laid units carry the body blocks, wall parts and real control footprints
 
 | Measure | Round 7 | Now |
 |---|---|---|
-| Hand-laid units | 47 | 59 |
-| Hand-laid units with faceplate panels and seams (`chassis.sections`) | 1 | **12** (pioneer-dj-ddj-flx10, pioneer-dj-ddj-flx4, pioneer-dj-ddj-rev7, pioneer-dj-djm-900nxs2, alphatheta-xdj-az, pioneer-dj-cdj-3000, denon-dj-sc6000-prime, rane-performer, rane-four, rane-one-mkii, rane-one, allen-heath-xone-96) |
+| Hand-laid units | 47 | 60 |
+| Hand-laid units with faceplate panels and seams (`chassis.sections`) | 1 | **14** (pioneer-dj-ddj-flx10, pioneer-dj-ddj-flx4, pioneer-dj-ddj-rev7, pioneer-dj-djm-900nxs2, alphatheta-xdj-az, pioneer-dj-cdj-3000, denon-dj-sc6000-prime, rane-performer, rane-four, rane-one-mkii, rane-one, allen-heath-xone-96, allen-heath-xone-92-mk2, allen-heath-xone-92) |
 | Hand-laid units with parts on the front wall (`face: 'front'`) | 0 (the loader dropped `face`) | **4** units, 27 parts (pioneer-dj-ddj-rev7, rane-performer, rane-four, rane-one-mkii) |
 | Hand-laid units that say their feet or end caps | 9 | **23** |
 | Units with a control tucked inside another part's rectangle (key beside a round platter, meter between knob columns) | 0 (rectangles had to clear) | 5 units, 77 pairs |
@@ -143,7 +150,7 @@ Score 0 to 8 from the data alone: real size kept (2), a light colour of its own,
 | headache-sound-omni | 2 | no real size in the research; no light colour in the record; plain one-panel black body; caps at the catalog default; fewer than 8 control groups in the research |
 | numark-ns6 | 2 | no real size in the research; light colour taken from the family; plain one-panel black body; caps at the catalog default; fewer than 8 control groups in the research |
 
-Likeness score spread over the 298 converted visible units (score 0 to 8): 0: 0, 1: 11, 2: 21, 3: 29, 4: 51, 5: 49, 6: 66, 7: 56, 8: 15.
+Likeness score spread over the 297 converted visible units (score 0 to 8): 0: 0, 1: 11, 2: 21, 3: 29, 4: 51, 5: 49, 6: 66, 7: 55, 8: 15.
 
 ### Decks stacked instead of beside the mixer (6)
 
@@ -157,7 +164,7 @@ In the app (3D): session/shots/round7-library/ (DDJ-FLX6 and DDJ-REV5 with three
 
 None.
 
-Written by tools/library/finalize.ts (after tools/library/convert.mjs, phase 2). 369 models, 183 detailed, 186 approximate, 0 failing. data.json is 559 kB. The round 5 report is kept in tools/library/coverage-before.md.
+Written by tools/library/finalize.ts (after tools/library/convert.mjs, phase 2). 369 models, 184 detailed, 185 approximate, 0 failing. data.json is 568 kB. The round 5 report is kept in tools/library/coverage-before.md.
 
 A model is **detailed** when it was laid out by hand (a flagship file), or when its real size is kept within 3%, at least 8 of its component rows were mapped to builder parts and no engine fix was needed. Everything else is approximate.
 
@@ -170,14 +177,14 @@ A model is **detailed** when it was laid out by hand (a flagship file), or when 
 | Units with no size in the research: sized from the closest sibling, and built at that size | 0 of 66 (fitted around a roomy arrange) | 61 of 66 |
 | Bodies that had to grow | 264 | 22 |
 | Median growth of the bodies that grew | width x1.11, depth x1.19 | width x1.00, depth x1.15 |
-| Detailed | 19 | 183 (59 hand-laid) |
+| Detailed | 19 | 184 (60 hand-laid) |
 | Body height | the published overall height | the shell only: overall minus the tallest control and the feet |
 | Arrangement | generic auto-arrange | each part at the free place nearest to its research position, decks matched, or hand-laid |
-| data.json | 341 kB | 559 kB |
+| data.json | 341 kB | 568 kB |
 
-Spacing used by the fitted units: standard 63, compact 187, tight 60. 0 units could not be fitted and use the roomy auto-arrange. Distance of parts from their research positions (the positions are rough estimates of control centres, and the sanity rules move parts on purpose: decks matched, screens at the back, crossfader front centre, one mixer block): the average part of a unit ends 26 mm away (median over 261 units with position hints), the furthest part of a unit 66 mm.
+Spacing used by the fitted units: standard 63, compact 186, tight 60. 0 units could not be fitted and use the roomy auto-arrange. Distance of parts from their research positions (the positions are rough estimates of control centres, and the sanity rules move parts on purpose: decks matched, screens at the back, crossfader front centre, one mixer block): the average part of a unit ends 26 mm away (median over 260 units with position hints), the furthest part of a unit 66 mm.
 
-Shell height by base, mm (lowest / median / highest): controller 16 / 44 / 78, mixer 22 / 86 / 110, player 68 / 88 / 110, turntable 90 / 93 / 116, add-on 10 / 28 / 60.
+Shell height by base, mm (lowest / median / highest): controller 16 / 44 / 78, mixer 22 / 86 / 110, player 55 / 88 / 110, turntable 90 / 93 / 116, add-on 10 / 28 / 60.
 
 ## Counts by category and fidelity
 
@@ -185,18 +192,18 @@ Shell height by base, mm (lowest / median / highest): controller 16 / 44 / 78, m
 |---|---|---|---|---|---|---|---|
 | controller | controller, addon | 132 | 6 | 93 | 23 | 39 | 114 of 121 |
 | all-in-one | controller | 28 | 0 | 23 | 8 | 5 | 26 of 26 |
-| mixer | mixer, addon | 91 | 10 | 32 | 13 | 59 | 58 of 59 |
+| mixer | mixer, addon | 91 | 10 | 33 | 14 | 58 | 58 of 59 |
 | player | player | 21 | 1 | 8 | 4 | 13 | 14 of 14 |
 | turntable | turntable, player | 37 | 0 | 18 | 5 | 19 | 26 of 30 |
 | pads | addon, controller | 27 | 1 | 6 | 5 | 21 | 25 of 26 |
 | effects | addon | 3 | 0 | 1 | 1 | 2 | 3 of 3 |
 | modular | addon | 9 | 1 | 0 | 0 | 9 | 7 of 7 |
 | other | addon | 21 | 0 | 2 | 0 | 19 | 13 of 17 |
-| all | | 369 | 19 | 183 | 59 | 186 | 286 of 303 |
+| all | | 369 | 19 | 184 | 60 | 185 | 286 of 303 |
 
 ## Hand-laid flagship files
 
-Merged (59): pioneer-dj-ddj-flx10, pioneer-dj-ddj-flx4, pioneer-dj-ddj-1000, pioneer-dj-ddj-400, pioneer-dj-ddj-xp2, pioneer-dj-ddj-rev7, pioneer-dj-ddj-rev1, pioneer-dj-ddj-sb3, pioneer-dj-ddj-sz, pioneer-dj-djm-a9, pioneer-dj-djm-s11, pioneer-dj-djm-s7, pioneer-dj-djm-900nxs2, pioneer-dj-djm-450, pioneer-rmx-1000, alphatheta-xdj-az, pioneer-dj-opus-quad, alphatheta-omnis-duo, pioneer-dj-xdj-rx3, pioneer-dj-xdj-xz, pioneer-dj-cdj-3000, pioneer-dj-cdj-2000nxs2, pioneer-dj-xdj-1000mk2, pioneer-dj-plx-1000, akai-apc40-mkii, akai-mpc-one, novation-launchpad-mini-mk3, ableton-push-3, teenage-engineering-tx-6, monster-go-dj, denon-dj-prime-4-plus, denon-dj-sc-live-4, denon-dj-sc6000-prime, denon-dj-x1850-prime, hercules-djcontrol-inpulse-500, hercules-djcontrol-mix, hercules-djcontrol-starlight, reloop-mixtour-pro, reloop-rp-8000-mk2, native-instruments-traktor-kontrol-s4-mk3, native-instruments-traktor-kontrol-s2-mk3, native-instruments-traktor-kontrol-z2, numark-mixtrack-platinum-fx, numark-dj2go2-touch, numark-ns7, rane-performer, rane-four, rane-one-mkii, rane-one, rane-seventy-two-mkii, rane-sixty-one, roland-dj-808, allen-heath-xone-96, allen-heath-xone-92, allen-heath-xone-k2, mastersounds-radius-4v, technics-sl-1200mk7, technics-sl-1200mk2, stokyo-record-mate.
+Merged (60): pioneer-dj-ddj-flx10, pioneer-dj-ddj-flx4, pioneer-dj-ddj-1000, pioneer-dj-ddj-400, pioneer-dj-ddj-xp2, pioneer-dj-ddj-rev7, pioneer-dj-ddj-rev1, pioneer-dj-ddj-sb3, pioneer-dj-ddj-sz, pioneer-dj-djm-a9, pioneer-dj-djm-s11, pioneer-dj-djm-s7, pioneer-dj-djm-900nxs2, pioneer-dj-djm-450, pioneer-rmx-1000, alphatheta-xdj-az, pioneer-dj-opus-quad, alphatheta-omnis-duo, pioneer-dj-xdj-rx3, pioneer-dj-xdj-xz, pioneer-dj-cdj-3000, pioneer-dj-cdj-2000nxs2, pioneer-dj-xdj-1000mk2, pioneer-dj-plx-1000, akai-apc40-mkii, akai-mpc-one, novation-launchpad-mini-mk3, ableton-push-3, teenage-engineering-tx-6, monster-go-dj, denon-dj-prime-4-plus, denon-dj-sc-live-4, denon-dj-sc6000-prime, denon-dj-x1850-prime, hercules-djcontrol-inpulse-500, hercules-djcontrol-mix, hercules-djcontrol-starlight, reloop-mixtour-pro, reloop-rp-8000-mk2, native-instruments-traktor-kontrol-s4-mk3, native-instruments-traktor-kontrol-s2-mk3, native-instruments-traktor-kontrol-z2, numark-mixtrack-platinum-fx, numark-dj2go2-touch, numark-ns7, rane-performer, rane-four, rane-one-mkii, rane-one, rane-seventy-two-mkii, rane-sixty-one, roland-dj-808, allen-heath-xone-96, allen-heath-xone-92-mk2, allen-heath-xone-92, allen-heath-xone-k2, mastersounds-radius-4v, technics-sl-1200mk7, technics-sl-1200mk2, stokyo-record-mate.
 
 Every flagship file present passed the checks.
 

@@ -4,6 +4,7 @@ import { useBuilder } from '../core/store';
 import type { StepId } from '../core/store';
 import { BuildCheckPill, IssuesDrawer } from './BuildCheck';
 import CatalogSheet from './CatalogSheet';
+import { LoadCodeSheet } from './LoadCode';
 import { Segmented } from './controls/Tiles';
 import { IconChevronLeft, IconChevronRight, IconCopy } from './icons';
 import { savePicture, useCanSavePicture } from './savePicture';
@@ -56,6 +57,14 @@ export default function Panel() {
   const setMode = useBuilder((s) => s.setMode);
   const catalogOpen = useUi((s) => s.catalogOpen);
   const issuesOpen = useUi((s) => s.issuesOpen);
+  const loadOpen = useUi((s) => s.loadOpen);
+  const ask = useUi((s) => s.ask);
+  useEffect(() => {
+    if (!ask) return;
+    const esc = (e: KeyboardEvent): void => { if (e.key === 'Escape') useUi.getState().setAsk(null); };
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [ask]);
   const phone = useMedia(PHONE_QUERY);
   const compact = useMedia(COMPACT_QUERY);
   const canSave = useCanSavePicture();
@@ -168,6 +177,18 @@ export default function Panel() {
     return () => ro.disconnect();
   }, [index]);
 
+  // phone: the detail level sits behind "…" in the tab row; a tap outside or Escape closes it
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!moreOpen) return;
+    const away = (e: PointerEvent): void => { if (!moreRef.current?.contains(e.target as Node)) setMoreOpen(false); };
+    const esc = (e: KeyboardEvent): void => { if (e.key === 'Escape') setMoreOpen(false); };
+    document.addEventListener('pointerdown', away);
+    window.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', away); window.removeEventListener('keydown', esc); };
+  }, [moreOpen]);
+
   // wide desktop: in the header. Slim or short panel: first thing in the step body. Phone: beside the build check.
   const modeSwitch = (
     <Segmented
@@ -213,6 +234,9 @@ export default function Panel() {
       {/* three floating pieces on the shared studio background: status card, main card, footer bar.
           On a phone the first two join into one rounded sheet (.panel-sheet). */}
       <div className="panel-sheet">
+      {/* UI16 (D-2): on a phone the status row folds into the tab row (the build check as its ring, the detail level
+          behind "…"), so the first choice starts higher in the sheet */}
+      {!phone && (
       <header className="panel-head">
         <div className="panel-top">
           {(!compact || phone) && modeSwitch}
@@ -222,9 +246,11 @@ export default function Panel() {
           </div>
         </div>
       </header>
+      )}
 
       <div className="panel-main">
         <div className="panel-tabs">
+          <div className="tabs-line">
           <nav className="tabs" aria-label="Steps" ref={tabsRef}>
             {STEPS.map((s, i) => (
               <button
@@ -237,6 +263,27 @@ export default function Panel() {
               </button>
             ))}
           </nav>
+          {phone && (
+            <div className="tabs-tools" ref={moreRef}>
+              <BuildCheckPill />
+              <button
+                type="button" className="icon-btn tabs-more" aria-expanded={moreOpen} aria-haspopup="dialog"
+                aria-label={`More: detail level, ${mode === 'advanced' ? 'Advanced' : 'Simple'}`} title="Detail level"
+                onClick={() => setMoreOpen((v) => !v)}
+              >
+                <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6" fill="currentColor" /><circle cx="10" cy="10" r="1.6" fill="currentColor" /><circle cx="15.5" cy="10" r="1.6" fill="currentColor" /></svg>
+                {mode === 'advanced' && <span className="tabs-more-dot" aria-hidden="true" />}
+              </button>
+              {moreOpen && (
+                <div className="tabs-pop" role="dialog" aria-label="Detail level">
+                  <p className="tabs-pop-title">Detail level</p>
+                  {modeSwitch}
+                  <p className="tabs-pop-hint">{mode === 'advanced' ? 'Every setting, and parts you set your own way.' : 'The choices most people make.'}</p>
+                </div>
+              )}
+            </div>
+          )}
+          </div>
           <div className="tabs-progress" aria-hidden="true" ref={trackRef}>
             <motion.span className="tabs-progress-fill" initial={false} animate={{ width: fill }} transition={SLOW} />
           </div>
@@ -265,11 +312,35 @@ export default function Panel() {
           </div>
         </div>
 
+        {/* UI16 (UC7): a question before an edited build is replaced from search */}
+        <AnimatePresence>
+          {ask && (
+            <motion.div key="ask" className="ask-layer" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={SLOW}>
+              <div className="ask-card" role="alertdialog" aria-label={ask.title}>
+                <div className="ask-inner">
+                  <div>
+                    <p className="confirm-title">{ask.title}</p>
+                    <p className="confirm-text">{ask.text}</p>
+                  </div>
+                  <div className="button-row">
+                    <button type="button" className="btn btn-small btn-fill" autoFocus onClick={() => useUi.getState().setAsk(null)}>Keep my build</button>
+                    <button type="button" className="btn btn-small btn-primary" onClick={() => { useUi.getState().setAsk(null); ask.run(); }}>{ask.yes}</button>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
         {/* the add-a-part sheet and the build check drawer open inside the main card */}
         <AnimatePresence>
           {catalogOpen && (
             <motion.div key="catalog" className="sheet" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} transition={SLOW}>
               <CatalogSheet />
+            </motion.div>
+          )}
+          {loadOpen && (
+            <motion.div key="load" className="sheet" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 24 }} transition={SLOW}>
+              <LoadCodeSheet />
             </motion.div>
           )}
           {issuesOpen && (

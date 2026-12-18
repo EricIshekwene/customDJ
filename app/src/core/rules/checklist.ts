@@ -7,11 +7,11 @@
  * left out, so the checklist and the issue list always tell the same story.
  *
  * Wording rules: every hint names a real place in the app. The steps are Base, Layout, Look, Engrave,
- * Connect and Review. Parts are added in the Layout step; power, sound card and sockets live in the Connect step.
+ * Connect and Review. Parts are added in the Build step; power, sound card and sockets live in the Connect step.
  */
 import type { BaseKind, ChecklistItem, ChecklistState, Issue, ResolvedBuild } from '../types';
 import { deckDuties, strictness } from './policy';
-import { STEP_NAME, decksOf, decksOfIssue, isEmpty, listNums, stepOf } from './util';
+import { FIX_PLACE, decksOf, decksOfIssue, isEmpty, listNums, stepOf } from './util';
 import type { FixStep } from './util';
 
 /**
@@ -56,7 +56,7 @@ const toDecks = (decks: number[]): string => (decks.length === 0 ? 'each deck' :
 
 const FIT: ItemSpec = {
   id: 'fit', label: 'Everything fits on the faceplate', level: 'required', errorCategory: 'fit', pre: anyResolved, step: 'layout',
-  hint: 'In the Layout step, move parts so none overlap or hang off the edge, or tidy the layout.',
+  hint: 'In Build, All parts, move parts so none overlap or hang off the edge, or tidy the layout.',
 };
 const SYSTEM: ItemSpec = {
   id: 'system', label: 'Power and connections add up', level: 'required', errorCategory: 'system', pre: notEmpty, step: 'system',
@@ -115,10 +115,10 @@ function controllerSpecs(r: ResolvedBuild): ItemSpec[] {
     });
   }
   if ((decks >= 2 || guide) && audio) {
-    rows.push({ id: 'headphones', label: 'Headphone cue', level: 'recommended', rules: ['mix.headphone-cue', 'system.headphone-socket'], pre: hasDeck, step: 'layout', hint: 'Add cue buttons and a headphone level knob in the Layout step, and a headphone socket in the Connect step.' });
+    rows.push({ id: 'headphones', label: 'Headphone cue', level: 'recommended', rules: ['mix.headphone-cue', 'system.headphone-socket'], pre: hasDeck, step: 'layout', hint: 'Add cue buttons and a headphone level knob in Build, All parts, and a headphone socket in the Connect step.' });
   }
   if ((decks >= 1 || guide) && audio) {
-    rows.push({ id: 'master', label: 'Master output', level: 'required', rules: ['system.master-out', 'mix.master-level'], pre: hasDeck, step: 'system', hint: 'Add a master level knob in the Layout step and a master output socket in the Connect step.' });
+    rows.push({ id: 'master', label: 'Master output', level: 'required', rules: ['system.master-out', 'mix.master-level'], pre: hasDeck, step: 'system', hint: 'Add a master level knob in Build, All parts, and a master output socket in the Connect step.' });
   }
   return [...rows, FIT, SYSTEM];
 }
@@ -147,7 +147,7 @@ function mixerSpecs(r: ResolvedBuild): ItemSpec[] {
     { id: 'trim', label: 'Gain trim on every channel', level: 'recommended', rules: ['mixer.trim'], pre: (b) => b.channels.length >= 1, step: 'layout', hint: 'Turn on the trim knob in each channel strip.' },
     ...deckRows(r, false, false),
     { id: 'master', label: 'Master level', level: 'required', rules: ['mix.master-level'], pre: notEmpty, step: 'layout', hint: 'Add a master level knob.' },
-    { id: 'headphones', label: 'Headphone cue', level: 'recommended', rules: ['mixer.cue', 'mix.headphone-level', 'system.headphone-socket'], pre: (b) => b.channels.length >= 1, step: 'layout', hint: 'Add cue buttons and a headphone level knob in the Layout step, and a headphone socket in the Connect step.' },
+    { id: 'headphones', label: 'Headphone cue', level: 'recommended', rules: ['mixer.cue', 'mix.headphone-level', 'system.headphone-socket'], pre: (b) => b.channels.length >= 1, step: 'layout', hint: 'Add cue buttons and a headphone level knob in Build, All parts, and a headphone socket in the Connect step.' },
     { id: 'io', label: 'Inputs and outputs', level: 'required', rules: ['system.master-out', 'system.inputs-no-audio-in', 'system.inputs-no-channels'], notesOnly: ['system.inputs-no-audio-in'], pre: notEmpty, step: 'system', hint: 'Open the Connect step and check the sound card, the master output and the inputs.' },
     FIT,
     SYSTEM,
@@ -156,8 +156,8 @@ function mixerSpecs(r: ResolvedBuild): ItemSpec[] {
 
 function turntableSpecs(r: ResolvedBuild): ItemSpec[] {
   return [
-    { id: 'platter', label: 'A platter to spin the record', level: 'required', rules: ['tt.platter'], pre: notEmpty, step: 'layout', hint: 'Add a record platter in the Layout step.' },
-    { id: 'tonearm', label: 'A tonearm to read the record', level: 'required', rules: ['tt.tonearm'], pre: notEmpty, step: 'layout', hint: 'Add a tonearm in the Layout step.' },
+    { id: 'platter', label: 'A platter to spin the record', level: 'required', rules: ['tt.platter'], pre: notEmpty, step: 'layout', hint: 'Add a record platter in Build, All parts.' },
+    { id: 'tonearm', label: 'A tonearm to read the record', level: 'required', rules: ['tt.tonearm'], pre: notEmpty, step: 'layout', hint: 'Add a tonearm in Build, All parts.' },
     { id: 'start', label: 'A start and stop button', level: 'required', rules: ['tt.start'], pre: notEmpty, step: 'layout', hint: 'Turn on the buttons of the platter, or add a start and stop button.' },
     { id: 'speed', label: 'Speed or pitch control', level: 'recommended', rules: ['tt.speed'], pre: notEmpty, step: 'layout', hint: 'Add 33 and 45 buttons to the platter, or a pitch fader.' },
     // deck parts that are not a record deck (a jog, pads): the deck rows follow them
@@ -170,7 +170,7 @@ function turntableSpecs(r: ResolvedBuild): ItemSpec[] {
 
 function addonSpecs(r: ResolvedBuild): ItemSpec[] {
   return [
-    { id: 'controls', label: 'At least one control', level: 'required', rules: ['addon.control'], pre: notEmpty, step: 'layout', hint: 'Add a button grid, a bank of knobs or a row of faders in the Layout step.' },
+    { id: 'controls', label: 'At least one control', level: 'required', rules: ['addon.control'], pre: notEmpty, step: 'layout', hint: 'Add a button grid, a bank of knobs or a row of faders in Build, All parts.' },
     // an add-on is free of deck requirements until deck parts are added
     ...deckRows(r, false, false),
     { id: 'connection', label: 'A way to connect', level: 'required', rules: ['addon.connection'], pre: notEmpty, step: 'system', hint: 'Add a USB port in the Connect step.' },
@@ -216,7 +216,7 @@ export function buildChecklist(r: ResolvedBuild, issues: Issue[]): RichChecklist
     if (spec.errorCategory !== undefined && blocking.length > 0) {
       step = stepOf(blocking[0]);
       const more = blocking.length - 1;
-      hint = `${blocking[0].title}${more > 0 ? `, and ${more} more` : ''}. Fix ${more > 0 ? 'them' : 'it'} in the ${STEP_NAME[step]} step.`;
+      hint = `${blocking[0].title}${more > 0 ? `, and ${more} more` : ''}. Fix ${more > 0 ? 'them' : 'it'} in ${FIX_PLACE[step]}.`;
     }
     const item: RichChecklistItem = { id: spec.id, label: spec.label, done: state === 'done', state, hint, level: state === 'optional' ? 'recommended' : spec.level, step };
     if (state === 'optional') { item.note = OPTIONAL_NOTE; item.because = notFitted.map((i) => i.id); }
