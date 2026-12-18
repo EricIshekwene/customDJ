@@ -178,13 +178,38 @@ const MIXING_RULES = new Set(['mix.blend', 'mix.headphone-cue', 'mix.master-leve
 function limitsOf(issues: Issue[]): string[] {
   const out: string[] = [];
   for (const i of issues) {
-    const say = LIMIT_RULES[i.ruleId];
-    if (!say) continue;
-    const decks = decksOfIssue(i);
-    const text = say(decks.length === 0 ? 'A deck' : decks.length === 1 ? `Deck ${decks[0]}` : `Decks ${listNums(decks)}`, i);
-    if (!out.includes(text)) out.push(text);
+    const text = limitText(i);
+    if (text && !out.includes(text)) out.push(text);
   }
   return out;
+}
+const limitText = (i: Issue): string | undefined => {
+  const say = LIMIT_RULES[i.ruleId];
+  if (!say) return undefined;
+  const decks = decksOfIssue(i);
+  return say(decks.length === 0 ? 'A deck' : decks.length === 1 ? `Deck ${decks[0]}` : `Decks ${listNums(decks)}`, i);
+};
+
+/**
+ * Round 12 (R10-7): "Playable, with limits" over a list of nothing but suggestions read as a contradiction (9 real
+ * units, e.g. "Channels 1 to 4 have no trim"). Every suggestion behind a limit now says so (`Issue.limit`), and a
+ * checklist row left optional adds its suggestions' titles to `limits`, so the limits are always named.
+ */
+function markLimits<T extends Issue>(issues: T[], checklist: ChecklistItem[], limits: string[]): { issues: T[]; limits: string[] } {
+  const extra = new Map<string, string>();
+  for (const row of checklist) for (const id of row.because ?? []) {
+    const i = issues.find((x) => x.id === id);
+    if (i && !limitText(i)) extra.set(id, i.title);
+  }
+  const all = [...limits];
+  const out = issues.map((i) => {
+    if (i.severity !== 'info') return i;
+    const text = limitText(i) ?? extra.get(i.id);
+    if (!text) return i;
+    if (!all.includes(text)) all.push(text);
+    return { ...i, limit: text };
+  });
+  return { issues: out, limits: all };
 }
 
 /** The pill's words, split: `main` is set as the status, `extra` quieter beside it. `text` = `status` of the verdict. */
@@ -259,7 +284,7 @@ export function validate(r: ResolvedBuild, opts: { vet?: boolean } = {}): RichVe
   const vetted = new Map<string, boolean>(); // one fix is tried once, for the issue list and the checklist together
   const offered = new Map<string, string>(shown.flatMap((i) => (i.fix ? [[i.id, i.fix.label] as [string, string]] : [])));
   if (opts.vet !== false) vetFixes(r.build, shown, [], vetted);
-  const issues = sortBySeverity(shown.map((i) => {
+  let issues = sortBySeverity(shown.map((i) => {
     const label = offered.get(i.id);
     if (i.severity === 'info' || i.fix || label === undefined) return i;
     // the fix would not fit here: the problem is as serious as before, so say how to do it by hand
@@ -276,7 +301,9 @@ export function validate(r: ResolvedBuild, opts: { vet?: boolean } = {}): RichVe
   const missing = checklist.filter((c) => c.state === 'missing').length;
   const optional = checklist.filter((c) => c.state === 'optional').length;
   const empty = isEmpty(r);
-  const limits = empty ? [] : limitsOf(issues);
+  const marked = empty ? { issues, limits: [] } : markLimits(issues, checklist, limitsOf(issues));
+  issues = marked.issues;
+  const limits = marked.limits;
   const tone: VerdictTone = empty || errors > 0 || (issueCount === 0 && missing > 0) ? 'bad' : warnings > 0 ? 'warn' : limits.length > 0 || optional > 0 ? 'limits' : 'ok';
   const status = statusLine({ errors, warnings, suggestions, tone, empty, missing }).text;
   // "not ready to mix" is only said of gear that mixes: a controller or a mixer

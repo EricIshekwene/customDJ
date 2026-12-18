@@ -40,11 +40,23 @@ function send(): void {
     }
     return;
   }
+  // phones: the model strip may be slim while the options are scrolled. Open it FIRST and frame once it has grown
+  // (round 12): framed inside the slim strip, the part came out small and far away once the strip opened
+  if (typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches && useUi.getState().stageCollapsed && !opened) {
+    useUi.getState().expandStage();
+    opened = true;
+    pending = t;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(send, STRIP_MS);
+    return;
+  }
+  opened = false;
   lastKey = keyOf(t);
   useStageFocus.getState().setTarget(t);
-  // phones: the model strip may be slim while the options are scrolled; open it so the move is seen
-  if (typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches && useUi.getState().stageCollapsed) useUi.getState().expandStage();
 }
+/** how long the phone's model strip takes to open (css/20-mobile.css: 280 ms), and a frame for the stage to measure it */
+const STRIP_MS = 320;
+let opened = false;
 
 /**
  * Ask the camera to frame a target (or the whole unit with `null`).

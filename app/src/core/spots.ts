@@ -19,14 +19,14 @@
  */
 import { jogDisplay } from './catalog/deck/jog';
 import { ENGRAVING_MARGIN } from './arrange';
-import { faceOf, surfaceInfo, surfaceOf, wallSize } from './defaults';
+import { bodyShape, faceOf, surfaceInfo, surfaceOf, wallSize } from './defaults';
 import { primExtent } from './primitives';
 import { getModuleDef } from './registry';
 import { resolveBuild, resolveModule } from './resolve';
 import { engravingRect } from './rules/util';
 import { deriveConnectors, socketsFit } from './system';
 import type { PanelConnector } from './system';
-import type { Build, EngravingSurface, JogPrim, Rect, ResolvedPrimitive } from './types';
+import type { Build, Engraving, EngravingSurface, JogPrim, Rect, ResolvedPrimitive } from './types';
 
 /** something an engraving must not sit on */
 export interface Obstacle extends Rect {
@@ -91,6 +91,103 @@ export function socketStrip(build: Pick<Build, 'chassis' | 'system' | 'base'>, f
 }
 
 /* ------------------------------------------------------------------ */
+/* the likeness details that stand on the walls (round 11, BODY.md)     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Round 12 (R6-3): the round 11 likeness details that stand in front of a wall and would hide text on it, as
+ * obstacles in that surface's engraving frame. The same sizes three/Likeness `likenessPlan` draws (three/surfaces
+ * test keeps them in step):
+ *  - end-cap brackets (capFeet, round feet): the outer 20 mm of each end of the front and back walls, and the front
+ *    and back ends of each side;
+ *  - the lit strip along the front edge of the top (ledStrip): the top 3.5 mm of the front wall;
+ *  - framed plates behind groups of front-wall parts (frontPlates): 12 mm round the parts, 5 mm above and below.
+ * The rib panels (frontRibs) are not obstacles: wall text is drawn on the face of the ribs (three/Surfaces.tsx).
+ */
+export function likenessObstacles(build: Build, surface: 'front' | 'rear' | 'left' | 'right'): Obstacle[] {
+  const ch = build.chassis;
+  const s = bodyShape(ch);
+  const W = Number(ch.width) || 0, D = Number(ch.depth) || 0, H = Number(ch.height) || 0;
+  const out: Obstacle[] = [];
+  const wallH = (face: 'front' | 'rear'): number => wallSize(ch, face).fullHeight;
+  if (s.capFeet && s.feet === 'round') {
+    // brackets: 22.4 mm wide from 2.4 mm past each end inward, front ones 30.4 mm deep from 6.4 mm in front of the
+    // front wall, back ones 27.6 mm deep from 3.6 mm behind the back wall; they run the whole height
+    const inX = 20, front = { z0: D - 24, z1: D }, back = { z0: 0, z1: 24 };
+    if (surface === 'front' || surface === 'rear') {
+      const h = wallH(surface);
+      out.push({ x: 0, y: 0, w: inX, h, kind: 'part', label: 'the end cap' }, { x: W - inX, y: 0, w: inX, h, kind: 'part', label: 'the end cap' });
+    } else {
+      // a side's own frame: the left side runs back to front, the right side front to back
+      for (const r of [front, back]) {
+        const x0 = surface === 'left' ? r.z0 : D - r.z1;
+        out.push({ x: x0, y: 0, w: r.z1 - r.z0, h: H, kind: 'part', label: 'the end cap' });
+      }
+    }
+  }
+  if (surface !== 'front') return out;
+  const edge = Math.max(3, Math.min(Number(ch.corner) || 0, 30)) + (s.endCaps === 'rails' ? 7.5 : s.endCaps === 'handles' ? 2 : 0) + (s.capFeet ? 13 : 0);
+  if (s.ledStrip) out.push({ x: edge + 2, y: 0, w: Math.max(0, W - 2 * (edge + 2)), h: 3.5, kind: 'part', label: 'the light strip' });
+  if (s.frontPlates) {
+    const decks = s.sections.filter((q) => /deck/i.test(q.id) && q.y + q.h >= D - 1).map((q) => ({ x0: q.x, x1: q.x + q.w }));
+    const onDeck = (x: number): boolean => !decks.length || decks.some((q) => x >= q.x0 && x <= q.x1);
+    const parts: Rect[] = [];
+    for (const p of build.modules) {
+      if (faceOf(p) !== 'front') continue;
+      const def = getModuleDef(p.type);
+      if (!def) continue;
+      try { parts.push(resolveModule(p, def, build).bounds); } catch { /* unreadable part */ }
+    }
+    parts.sort((a, b) => a.x - b.x);
+    const fh = wallH('front');
+    const push = (c: Rect): void => {
+      const x0 = Math.max(edge, c.x - 12), x1 = Math.min(W - edge, c.x + c.w + 12);
+      // likenessPlan works up from the underside (y0 >= 2.5, y1 <= H - 3.5); the wall frame runs down from the top
+      const y0 = Math.max(3.5, c.y - 5), y1 = Math.min(fh - 2.5, c.y + c.h + 5);
+      if (onDeck((x0 + x1) / 2) && x1 - x0 > 8 && y1 - y0 > 6) out.push({ x: x0, y: y0, w: x1 - x0, h: y1 - y0, kind: 'part', label: 'the front plate' });
+    };
+    let cur: Rect | null = null;
+    for (const p of parts) {
+      if (cur && p.x - (cur.x + cur.w) < 18) {
+        const x1 = Math.max(cur.x + cur.w, p.x + p.w), y0 = Math.min(cur.y, p.y), y1 = Math.max(cur.y + cur.h, p.y + p.h);
+        cur = { x: cur.x, y: y0, w: x1 - cur.x, h: y1 - y0 };
+      } else { if (cur) push(cur); cur = { ...p }; }
+    }
+    if (cur) push(cur);
+  }
+  return out;
+}
+
+/**
+ * Round 12 (R10-4): a jog's position marker at rest (12 o'clock on the wheel, turned with the part), in the part
+ * face's frame: a 3 mm stripe from the label or the display out to the rim, an 8 mm sticker at 85 % of the radius,
+ * or with neither the wheel's own index line. The same sizes three/Prims.tsx draws.
+ */
+function jogMarker(jog: JogPrim, frot: number, cx: number, cy: number): Rect | null {
+  const R = jog.diameter / 2;
+  const a = (frot * Math.PI) / 180;
+  const ux = Math.sin(a), uy = -Math.cos(a);
+  const along = (d0: number, d1: number, half: number, sign = 1): Rect => {
+    const xs = [cx + sign * ux * d0, cx + sign * ux * d1], ys = [cy + sign * uy * d0, cy + sign * uy * d1];
+    const x0 = Math.min(...xs) - half, y0 = Math.min(...ys) - half;
+    return { x: x0, y: y0, w: Math.max(...xs) + half - x0, h: Math.max(...ys) + half - y0 };
+  };
+  if (jog.marker !== 'stripe' && jog.marker !== 'sticker') {
+    // no marker of its own: the wheel's index line (three/Prims.tsx), 26 % of the radius long round 74 % out, at
+    // 12 o'clock (6 o'clock when text runs round the rim); a record with a slipmat has none
+    const slip = jog.top === 'vinyl' && typeof jog.slipmat === 'string' && /^#[0-9a-f]{3,8}$/i.test(jog.slipmat);
+    if (slip || (jog.top === 'vinyl' && !jog.display && jog.center === 'screen-round')) return null;
+    return along(R * 0.61, R * 0.87, Math.max(2, R * 0.045) / 2 + 0.5, jog.engraving ? -1 : 1);
+  }
+  if (jog.marker === 'sticker') return { x: cx + ux * R * 0.85 - 4, y: cy + uy * R * 0.85 - 4, w: 8, h: 8 };
+  const d = jogDisplay(jog);
+  const m0 = jog.labelDisc ? jog.diameter * 0.165 : Math.max(R * 0.2, d ? d.size * R + 2 : 0), m1 = R - 1;
+  const xs = [cx + ux * m0, cx + ux * m1], ys = [cy + uy * m0, cy + uy * m1];
+  const x0 = Math.min(...xs) - 1.5, y0 = Math.min(...ys) - 1.5;
+  return { x: x0, y: y0, w: Math.max(...xs) + 1.5 - x0, h: Math.max(...ys) + 1.5 - y0 };
+}
+
+/* ------------------------------------------------------------------ */
 /* what to keep clear of                                                */
 /* ------------------------------------------------------------------ */
 
@@ -133,6 +230,9 @@ export function surfaceObstacles(build: Build, surface: EngravingSurface | undef
       // engraving frame is seen from behind
       out.push({ x: s === 'rear' ? W - (b.x + b.w) : b.x, y: b.y, w: b.w, h: b.h, kind: 'part', label: def.name, moduleId: p.id });
     }
+    out.push(...likenessObstacles(build, s));
+  } else if (s === 'left' || s === 'right') {
+    out.push(...likenessObstacles(build, s));
   } else if (typeof s === 'object') {
     const x0 = info.x0 ?? 0; const y0 = info.y0 ?? 0;
     const face: Rect = { x: x0, y: y0, w: info.w, h: info.h };
@@ -150,6 +250,8 @@ export function surfaceObstacles(build: Build, surface: EngravingSurface | undef
             const size = jog.diameter * share;
             out.push({ x: info.w / 2 - size / 2, y: info.h / 2 - size / 2, w: size, h: size, kind: 'display', label: d ? 'the centre display' : 'the record label', moduleId: m.placed.id });
           }
+          const mark = jogMarker(jog, p.frot, info.w / 2, info.h / 2);
+          if (mark) out.push({ ...mark, kind: 'control', label: jog.marker ? 'the position marker' : 'the index line', moduleId: m.placed.id });
           continue;
         }
         const pr = primRect(p);
@@ -169,14 +271,22 @@ export function surfaceObstacles(build: Build, surface: EngravingSurface | undef
   return out;
 }
 
+/** A logo's width / height as the build keeps it (`artAspect`, round 12), 1 when an old build has none. */
+export const logoAspect = (e: Pick<Engraving, 'artAspect'>): number =>
+  typeof e.artAspect === 'number' && Number.isFinite(e.artAspect) ? Math.min(10, Math.max(0.1, e.artAspect)) : 1;
+
 /**
  * The rectangle an engraving covers on its own surface: its text (rules/util `engravingRect`), or for a picture
- * (`art`, round 11) a square of its height until the picture's own proportions are known to core.
+ * (`art`) its height (`size`) by that times the picture's proportions (`artAspect`, R6-2), turned by `rot` the way
+ * `engravingRect` turns text.
  */
-export function engravingBox(e: Build['engravings'][number]): Rect {
+export function engravingBox(e: Pick<Engraving, 'x' | 'y' | 'size' | 'text' | 'letterSpacing'> & Partial<Pick<Engraving, 'font' | 'rot' | 'art' | 'artAspect'>>): Rect {
   if (e.art) {
-    const s = Math.max(0, Number(e.size) || 0);
-    return { x: e.x - s / 2, y: e.y - s / 2, w: s, h: s };
+    const h0 = Math.max(0, Number(e.size) || 0), w0 = h0 * logoAspect(e);
+    const a = ((Number(e.rot) || 0) * Math.PI) / 180;
+    const w = Math.abs(w0 * Math.cos(a)) + Math.abs(h0 * Math.sin(a));
+    const h = Math.abs(w0 * Math.sin(a)) + Math.abs(h0 * Math.cos(a));
+    return { x: e.x - w / 2, y: e.y - h / 2, w, h };
   }
   return engravingRect(e);
 }

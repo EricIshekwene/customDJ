@@ -85,7 +85,7 @@ describe('menu for a part', () => {
     const b = st().build;
     const many = { ...b, modules: Array.from({ length: MAX_MODULES }, (_, i) => ({ ...b.modules[i % b.modules.length], id: `m${i}` })) };
     expect(get(many, { kind: 'part', id: 'm0' }, 'duplicate')).toMatchObject({ enabled: false, reason: FULL_REASON });
-    expect(FULL_REASON).toBe('A build can hold 80 parts');
+    expect(FULL_REASON).toBe(`A build can hold ${MAX_MODULES} parts`);
     expect(get(many, { kind: 'body' }, 'add-part')).toMatchObject({ enabled: false, reason: FULL_REASON });
   });
 });

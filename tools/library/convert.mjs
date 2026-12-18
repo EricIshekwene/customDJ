@@ -135,7 +135,16 @@ function chassisOf(c, text) {
   else if (/plastic|abs/.test(mat)) { out.material = 'abs'; }
   if (/alumin\w* (face|top|panel|plate)|brushed alumin|metal (face|top|panel)/.test(mat)) out.faceMaterial = 'aluminum';
   else if (/plastic (face|top)|all[- ]plastic/.test(mat)) out.faceMaterial = 'abs';
-  out.faceFinish = /brushed/.test(mat + fin) ? 'brushed' : /anodi/.test(mat + fin) ? 'anodized' : /gloss/.test(mat + fin) ? 'gloss' : /satin/.test(mat + fin) ? 'satin' : 'matte';
+  // round 12 (user test: the Kontrol S8 style read light grey): "glossy display windows" or "a gloss display strip" is
+  // about the screens, not the top plate, so only a gloss that is not on a display, window, strip or key counts
+  const face = (mat + ' ' + fin).replace(/(semi-)?gloss\w* (colou?r |touch ?)?(display|screen|window|strip|lens|button|pad|key|knob|cap)\w*/g, '');
+  out.faceFinish = /brushed/.test(mat + fin) ? 'brushed' : /anodi/.test(mat + fin) ? 'anodized' : /gloss/.test(face) ? 'gloss' : /satin/.test(mat + fin) ? 'satin' : 'matte';
+  // a gloss top on a plastic unit is plastic, and it is drawn satin: the stage's gloss mirrors the white studio from
+  // the top camera, so a gloss black top read mid grey and a gloss red one pink (round 12, LIB12; reported to THREE)
+  if (out.faceFinish === 'gloss') {
+    if (!out.faceMaterial && (out.material === 'abs' || out.material === 'polycarbonate')) out.faceMaterial = out.material;
+    out.faceFinish = 'satin';
+  }
   // silver units are aluminium (or look it): body and face
   if (silver) { out.material = out.material === 'steel' ? 'steel' : 'aluminum'; out.faceMaterial = 'aluminum'; if (out.faceFinish === 'matte') out.faceFinish = /anodi/.test(mat + fin) ? 'anodized' : 'brushed'; }
   out.finish = /gloss|piano/.test(fin) ? 'gloss' : /satin|semi-gloss/.test(fin) ? 'satin' : silver ? (out.faceFinish === 'anodized' ? 'anodized' : 'satin') : 'matte';

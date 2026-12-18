@@ -282,7 +282,7 @@ for (const sec of deckSections) {
     if (hasKeys) tune.push({ prim: 'btn-1', at: [keys[0].x, keys[0].y], axis: 'y', param: 'buttonGap', sign: -1 });
     push({
       type: 'fader-bank', anchor: 'fader-1', at: [f0.x, y(f0)], tune, size: 1e5, note: `${f0.section}: ${f.length} channel faders${hasKeys ? ' with their cue keys' : ''}`,
-      params: { count: f.length, role: 'channel-faders', firstChannel: first, ...(['30', '45', '60', '100'].includes(String(travel)) ? { travel: String(travel) } : { travel: 'custom', travelMm: clamp(travel, 20, 125) }), pitch: clamp(r1(blk.pitchX || 26), 18, 60), cap: 'line', tech: 'carbon', scale: !!f0.scale, buttons: hasKeys ? 'above' : 'none', ...(hasKeys ? { buttonGap: 8 } : {}), legends: 'numbers', capColor: isHex(f0.cap && f0.cap.color) ? f0.cap.color : '', spacing: 'standard' },
+      params: { count: f.length, role: 'channel-faders', firstChannel: first, ...(['30', '45', '60', '100'].includes(String(travel)) ? { travel: String(travel) } : { travel: 'custom', travelMm: clamp(travel, 20, 125) }), pitch: clamp(r1(blk.pitchX || 26), 18, 60), cap: 'line', tech: 'conductive-plastic', scale: !!f0.scale, buttons: hasKeys ? 'above' : 'none', ...(hasKeys ? { buttonGap: 8 } : {}), legends: 'numbers', capColor: isHex(f0.cap && f0.cap.color) ? f0.cap.color : '', spacing: 'standard' },
     });
     first += f.length; take(f); if (hasKeys) take(keys);
     if (hasKeys && f.some((c, i) => legend(c.label) && legend(c.label) !== String(i + 1))) report.approx.push(`${f0.section}: channels are numbered by position (1 to ${f.length}), the unit prints ${f.map((c) => legend(c.label)).join(' ')}`);

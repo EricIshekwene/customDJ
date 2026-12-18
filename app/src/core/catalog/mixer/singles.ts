@@ -11,7 +11,7 @@ import type {
   ButtonPrim, Capability, FaderPrim, LayoutContext, ModuleDef, ModuleLayout, ParamDef, ParamOption, Params, ScreenPrim, SwitchPrim,
 } from '../../types';
 import { bool, color, colorOr, num, opt, range, select, str, text, toggle } from '../helpers';
-import { FADER_TECHS, KNOB_CAPS, clamp, faderTechParam, finish, item, knobCapParam, meterColourOf, meterColourParam, pick, presetOr } from './kit';
+import { FADER_TECHS, KNOB_CAPS, clamp, faderSizeParam, faderTechParam, finish, item, knobCapParam, meterColourOf, meterColourParam, miniOf, pick, presetOr } from './kit';
 import type { Draft } from './kit';
 import { panelSize } from './browse';
 
@@ -258,6 +258,7 @@ const singleFader: ModuleDef = {
       opt('line', 'Line fader'), opt('tempo', 'Tempo', 'Low cap with a centre line'), opt('cross', 'Crossfader', 'Low and wide for fast cuts'),
       opt('fat', 'Fat'), opt('slim', 'Slim'),
     ]),
+    faderSizeParam(),
     faderTechParam('tech', 'Fader type', 'conductive-plastic'),
     toggle('scale', 'Printed scale', 'Look', true, { help: 'Tick marks beside the slot.' }),
     toggle('scaleNumbers', 'Numbers on the scale', 'Look', false, { visibleIf: { key: 'scale', in: [true] }, help: 'Prints small numbers beside the tick marks, so you can read the position.' }),
@@ -275,7 +276,7 @@ const singleFader: ModuleDef = {
       orientation: pick(p, 'orientation', ['vertical', 'horizontal'] as const, 'vertical'),
       cap: pick(p, 'cap', ['line', 'tempo', 'cross', 'fat', 'slim'] as const, 'line') as FaderPrim['cap'],
       tech: pick(p, 'tech', FADER_TECHS, 'conductive-plastic'), centerDetent: bool(p, 'centerDetent'), value: f.centre ? 0.5 : 0.75,
-      scale: bool(p, 'scale', true), capColor: colorOr(p, 'capColor'), role: f.role, legend: legendOf(p, f),
+      scale: bool(p, 'scale', true), capColor: colorOr(p, 'capColor'), role: f.role, legend: legendOf(p, f), ...miniOf(p),
       ...(bool(p, 'scale', true) && bool(p, 'scaleNumbers') ? { scaleNumbers: f.value === 'tempo' ? 'tempo' as const : 'level' as const } : {}),
       ...(SLOT_LIGHTS[str(p, 'slotLight', 'none')] ? { slotLight: SLOT_LIGHTS[str(p, 'slotLight', 'none')] } : {}),
     }, f, ctx);

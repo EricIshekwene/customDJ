@@ -219,7 +219,7 @@ export function buildChecklist(r: ResolvedBuild, issues: Issue[]): RichChecklist
       hint = `${blocking[0].title}${more > 0 ? `, and ${more} more` : ''}. Fix ${more > 0 ? 'them' : 'it'} in the ${STEP_NAME[step]} step.`;
     }
     const item: RichChecklistItem = { id: spec.id, label: spec.label, done: state === 'done', state, hint, level: state === 'optional' ? 'recommended' : spec.level, step };
-    if (state === 'optional') item.note = OPTIONAL_NOTE;
+    if (state === 'optional') { item.note = OPTIONAL_NOTE; item.because = notFitted.map((i) => i.id); }
     const offered = open.flatMap((i) => i.fixes ?? (i.fix ? [i.fix] : []));
     const fix = state === 'done' ? undefined : (spec.part ? offered.find((f) => f.kind === 'addModule' && f.type === spec.part) : undefined) ?? open.find((i) => i.fix)?.fix;
     if (fix) item.fix = fix;

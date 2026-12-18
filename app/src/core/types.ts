@@ -163,6 +163,9 @@ export interface FaderPrim extends PrimitiveBase {
   /** R8: a lit slot: a thin pill of light running the length of the slot beside the cap (css hex, or 'accent' for the build accent). Omitted = none */
   slotLight?: string;
   capColor?: string;
+  /** round 12: a mini fader as pocket mixers use: 10 mm body and a small cap (about 8 x 6 mm), 5 mm slot overhang
+   *  at each end (`faderBody` / `faderEnd` in core/primitives). Omitted = the 16 mm club fader */
+  mini?: boolean;
 }
 
 export interface JogPrim extends PrimitiveBase {
@@ -573,7 +576,7 @@ export interface Chassis {
    * blocks on big bodies on tall feet). Big controllers stand on wide block feet (about 68 mm on a 780 mm unit).
    */
   feetWidth?: number;
-  /* ---- round 11 likeness (core/BODY.md section 18): drawn by three/Likeness.tsx; never affect rules or price ---- */
+  /* ---- round 11 likeness (core/BODY.md section 21): drawn by three/Likeness.tsx; never affect rules or price ---- */
   /** horizontal ribs across the front wall, outside the mixer nose and the front plates (missing = plain) */
   frontRibs?: boolean;
   /** a framed plate behind each group of front-wall parts (mic, headphones; missing = none) */
@@ -795,6 +798,9 @@ export interface Issue {
   step?: FixStep;
   /** the checklist rows a merged issue keeps open beyond its own rule's (e.g. 'tempo' on a deck.nudge issue that also lacks a tempo fader) */
   rows?: string[];
+  /** round 12 (R10-7): set on a suggestion that is one of the build's limits (verdict `limits`): the limit in words.
+   *  A verdict that reads "Playable, with limits" always has at least one such item, so the list can show it as a limit */
+  limit?: string;
 }
 
 export type LabelledFix = Fix & { label: string };
@@ -866,6 +872,8 @@ export interface ChecklistItem {
   state: ChecklistState;
   /** only on an optional row: the words to show beside the label ("Optional, not fitted") */
   note?: string;
+  /** round 12: only on an optional row: the ids of the suggestions that leave it not fitted */
+  because?: string[];
   /** what to do when not done, one short sentence */
   hint: string;
   /** required = missing it is an error; recommended = warning */

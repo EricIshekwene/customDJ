@@ -14,6 +14,8 @@ import { CompareList, ESTIMATE_NOTE } from '../PriceTicker';
 import { showUndoToast } from '../Toast';
 import { isUntouched } from './Base';
 import { missingArtNotes, parseBuildCode } from '../buildCode';
+import { bodyRows, engravingRows } from '../bodyWords';
+import { goTo } from '../guide/goTo';
 import { FAST, copyBuildCode, usd, useUi } from '../uiState';
 
 const KIND_LABELS: Array<{ kind: PrimitiveKind; one: string; many: string }> = [
@@ -281,6 +283,40 @@ export default function ReviewStep() {
 
       <Section title="Price estimate" hint="Open a line to see what is in it.">
         <BagLines price={price} />
+      </Section>
+
+      {/* round 12 (R10-7): the body choices and the engravings by name, each one tap from its control in Build */}
+      <Section title="Body" hint="The shell and how it stands. Tap a line to change it.">
+        <ul className="review-list review-body">
+          {bodyRows(build).map((row) => (
+            <li key={row.group}>
+              <button type="button" className="review-row" onClick={() => goTo({ chapter: 'body', param: row.param })}>
+                <span>{row.title}</span>
+                <span className="review-meta num">{row.value}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section title="Engravings" badge={build.engravings.length ? <span className="count num">{build.engravings.length}</span> : undefined} hint={build.engravings.length ? 'Tap one to change its words, place or style.' : undefined}>
+        {build.engravings.length > 0 ? (
+          <ul className="review-list review-engravings">
+            {engravingRows(build).map((row) => (
+              <li key={row.id}>
+                <button type="button" className="review-row" onClick={() => goTo({ chapter: 'engraving', moduleId: row.id })}>
+                  <span className="review-engraving-title">{row.title}</span>
+                  <span className="review-meta num">{row.meta}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="review-empty">
+            <p className="quiet-note">No engravings. Your name or a logo can go on the top, the walls or a jog.</p>
+            <button type="button" className="btn btn-small btn-fill" onClick={() => goTo({ chapter: 'engraving' })}>Add an engraving</button>
+          </div>
+        )}
       </Section>
 
       <Section title="Components" badge={<span className="count num">{partCount} {partCount === 1 ? 'part' : 'parts'}</span>}>

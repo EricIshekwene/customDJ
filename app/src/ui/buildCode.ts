@@ -1,4 +1,4 @@
-import { artIdsOf, artworkStatus } from '../core/artwork';
+import { artIdsOf, artKeptWhere, artworkStatus } from '../core/artwork';
 import { BASE_KINDS } from '../core/defaults';
 import { priceBuild } from '../core/pricing/engine';
 import { resolveBuild } from '../core/resolve';
@@ -50,10 +50,15 @@ export function buildCodeText(build: Build): string {
   return JSON.stringify(build);
 }
 
-/** What to say after copying a code: the pictures stay on this device ('' when the build uses none). */
+/**
+ * What to say after copying a code: the pictures stay on this device ('' when the build uses none). A picture the
+ * browser did not let the builder save is said to last only until the page closes (R6-5).
+ */
 export function artCodeNote(build: Pick<Build, 'chassis' | 'engravings'>): string {
-  const n = artIdsOf(build).length;
+  const ids = artIdsOf(build);
+  const n = ids.length;
   if (!n) return '';
+  if (ids.some((id) => artKeptWhere(id) === 'visit')) return `The code does not carry your ${n === 1 ? 'picture' : 'pictures'}, and this browser keeps ${n === 1 ? 'it' : 'them'} only until you close the page.`;
   return n === 1 ? 'Your picture stays on this device: the code does not carry it.' : 'Your pictures stay on this device: the code does not carry them.';
 }
 
@@ -80,17 +85,15 @@ export async function missingArtNotes(build: Pick<Build, 'chassis' | 'engravings
   return notes;
 }
 
+/** the price engine's stable line ids for a picture (core/pricing/engine.ts) */
+export const ART_PRICE_IDS = { skin: 'finish:artwork-skin', logo: 'finish:engraving-art' } as const;
+
 /**
- * The name of the price sheet line that carries a picture (CORE11's cost lines, read defensively): `kind` 'skin' for
- * the top-panel print, 'logo' for a picture engraving. '' when the engine has no such line.
+ * The name of the price sheet line that carries a picture, by its stable id (R6-13): `kind` 'skin' for the
+ * top-panel print, 'logo' for a picture engraving. '' when the build has no such line.
  */
 export function artPriceLine(build: Build, kind: 'skin' | 'logo'): string {
   try {
-    const lines = priceBuild(resolveBuild(build)).lines;
-    const art = lines.filter((l) => /\b(art|artwork|picture|logo|uv)\b/i.test(`${l.id.replace(/[-_.]/g, ' ')} ${l.label}`));
-    const pick = art.find((l) => (kind === 'skin' ? /skin|panel|top/i : /logo|engrav|laser/i).test(`${l.id} ${l.label}`)) ?? art.find((l) => /logo|engrav/i.test(`${l.id} ${l.label}`) === (kind === 'logo'));
-    if (pick) return pick.label;
-    if (kind === 'skin') return lines.find((l) => l.id === 'skin')?.label ?? '';
-    return lines.find((l) => l.id === 'engraving')?.label ?? '';
+    return priceBuild(resolveBuild(build)).lines.find((l) => l.id === ART_PRICE_IDS[kind])?.label ?? '';
   } catch { return ''; }
 }

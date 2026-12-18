@@ -5,7 +5,11 @@
  *   frontPlates  a framed plate behind each group of front-wall parts (mic, headphones)
  *   capFeet      the end caps carry on below the body at the four corners and stand on the desk as bracket feet
  *   puckFeet     round puck feet under the decks (diameter, mm)
- *   ledStrip     a lit strip along the front edge of the top, in its colour; it glows in dark mode
+ *   ledStrip     a lit strip along the front edge of the top, in its colour (lit the same in light and dark mode)
+ *
+ * Round 12 (REVIEW-6 R6-4): puck feet and end-cap feet stand in for the ROUND feet only (`bodyShape(ch).feet ===
+ * 'round'`, as `footSpots` in tilt.ts assumes). With wedge or tall feet there are no pucks, and the end caps stop at the
+ * underside of the shell, so a body never stands on two sets of feet.
  *
  * Everything is in the body's own frame (the frame `ChassisBody` in Stage.tsx draws in: x right, y up from the
  * underside of the shell, z toward the DJ, the faceplate at y = height), so it follows tilt, feet and the size ease.
@@ -91,15 +95,18 @@ export function likenessPlan(r: Pick<ResolvedBuild, 'build' | 'modules'>): Liken
       ribs.push(...cut.filter((q) => q.x1 - q.x0 >= 10));
     }
   }
+  // round 12 (R6-4): the likeness feet replace the round feet only; wedge and tall feet are drawn by the stage instead
+  const roundFeet = s.feet === 'round';
   const brackets: LikenessPlan['brackets'] = [];
   if (s.capFeet) {
+    const y0 = roundFeet ? -feetH : 0;
     for (const sx of [-1, 1]) {
-      brackets.push({ x: sx * (W / 2 - 8.8), z: D / 2 - 8.8, w: 22.4, d: 30.4, y0: -feetH, y1: H + 2.6 });
-      brackets.push({ x: sx * (W / 2 - 8.8), z: -(D / 2 - 10.2), w: 22.4, d: 27.6, y0: -feetH, y1: H + 2.6 });
+      brackets.push({ x: sx * (W / 2 - 8.8), z: D / 2 - 8.8, w: 22.4, d: 30.4, y0, y1: H + 2.6 });
+      brackets.push({ x: sx * (W / 2 - 8.8), z: -(D / 2 - 10.2), w: 22.4, d: 27.6, y0, y1: H + 2.6 });
     }
   }
   const pucks: LikenessPlan['pucks'] = [];
-  if (s.puckFeet > 0 && feetH > 0.5) {
+  if (roundFeet && s.puckFeet > 0 && feetH > 0.5) {
     const at = puckSpots(ch, s.puckFeet);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) pucks.push({ x: sx * at.x, z: sz * at.z, r: s.puckFeet / 2, h: feetH });
   }

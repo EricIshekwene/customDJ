@@ -4,8 +4,10 @@ import { EDGE_MARGIN, ENGRAVING_MARGIN, GRID, MODULE_GAP, arrangeInSections, arr
 import type { LayoutReport } from './arrange';
 import { BEVEL_LIMITS, MAX_OVERALL_HEIGHT, REAR_LEGS, TILT_LIMITS, maxTilt, tiltForRise, FULL_MESSAGE, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, SIZE_LIMITS, clampToSurface, defaultChassis, emptyBuild, engravingLimits, faceAllowed, faceOf, onTopSurface, sameSurface, shortName, surfaceInfo, surfaceOf, uid, wallSize } from './defaults';
 import { priceBuild } from './pricing/engine';
-import { addCost, addCostNote, dropLanding, growText, partName, placeTidy, tidiedMessage } from './place';
+import { addCost, addCostNote, dropLanding, estimateDelta, growText, partName, placeTidy, tidiedMessage } from './place';
 import type { AddCost } from './place';
+import { smallerVersions } from './fitpart';
+import type { SmallerVersion } from './fitpart';
 import { getModuleDef } from './registry';
 import { rectsOverlap, resolveBuild, resolveModule } from './resolve';
 import { cleanSections, sanitizeBuild, sanitizeBuildReport, settleEngravings, upgradeBuild } from './sanitize';
@@ -91,8 +93,10 @@ export interface BuilderState {
    * is no room even in the largest body. See `previewParamChange` (core/room) for the cost before the tap.
    */
   setParamMakingRoom(ids: string[], key: string, value: ParamValue, transient?: boolean): RoomResult;
-  /** R7-2: n decks (1 to 6) as one undo step; reversible: 2 -> 4 -> 1 -> 2 gives back the same layout, body and price */
-  setDeckCount(n: number): LayoutReport;
+  /** R7-2: n decks (1 to 6) as one undo step; reversible: 2 -> 4 -> 1 -> 2 gives back the same layout, body and price.
+   *  Round 12 (R10-5): 4 decks = two jogs with a deck switch each ('switch', the default); 'separate' gives every deck
+   *  its own jog side by side (the message says when they do not all fit). Count the decks with `deckSetupOf` */
+  setDeckCount(n: number, layout?: DeckLayout): LayoutReport;
   /** R7-3: the right-hand decks mirror the left ('mirrored') or copy them ('same'); false when it would not fit */
   setDeckSymmetry(mode: 'mirrored' | 'same'): boolean;
   /** move a part to the top, front or rear face. false (and `lastLayout.message` says why) when its type may not sit there or there is no room */
@@ -415,7 +419,7 @@ export function planAdd(b: Build, type: string, opts: Pick<AddModuleOptions, 'de
  * With x and y (a drop) it lands there, or on the nearest spot where it fits, or the body grows on the nearest
  * edge (dropLanding); a drop is refused only at the size limit. `near` is a point to land next to (duplicates).
  */
-export function addModuleToBuild(b: Build, type: string, opts: AddModuleOptions & { near?: { x: number; y: number } } = {}): { build: Build; id: string; tidied?: boolean } | null {
+export function addModuleToBuild(b: Build, type: string, opts: AddModuleOptions & { near?: { x: number; y: number } } = {}): { build: Build; id: string; tidied?: boolean; smaller?: SmallerVersion } | null {
   // a build holds MAX_MODULES parts: one more would be lost on the next reload
   if (isFull(b)) return null;
   if (opts.face === 'front' || opts.face === 'rear') return addToWall(b, type, opts, opts.face);
@@ -450,7 +454,7 @@ function keepsPlaces(before: Build, after: Build): boolean {
   return true;
 }
 
-function addToTop(b: Build, type: string, opts: AddModuleOptions & { near?: { x: number; y: number } } = {}, keep = false): { build: Build; id: string; tidied?: boolean } | null {
+function addToTop(b: Build, type: string, opts: AddModuleOptions & { near?: { x: number; y: number } } = {}, keep = false): { build: Build; id: string; tidied?: boolean; smaller?: SmallerVersion } | null {
   // R5-1: a layout somebody arranged is never re-laid: the tidy-place search may only put the part in a free spot
   if (keep && (opts.near || (opts.x !== undefined && opts.y !== undefined))) return addKeeping(b, type, opts);
   const r = resolveBuild(b);
@@ -460,6 +464,8 @@ function addToTop(b: Build, type: string, opts: AddModuleOptions & { near?: { x:
   const id = uid('m');
   const draft: PlacedModule = { id, type, x: 0, y: 0, rot: 0, params, deck, channel, mirrored };
   if (opts.x !== undefined && opts.y !== undefined && Number.isFinite(opts.x) && Number.isFinite(opts.y)) {
+    // a drop lands exactly where the drag preview (dropLanding) shows it; round 12: when the body must grow it grows
+    // where that adds the least faceplate (R10-3: "Add a part here" no longer adds a 132 mm wing for 9 mm)
     const at = dropLanding(b, r, w, h, opts.x, opts.y);
     if (!at) return null;
     return { build: { ...at.build, modules: [...at.build.modules, { ...draft, x: at.x, y: at.y }] }, id };
@@ -480,14 +486,16 @@ function addToTop(b: Build, type: string, opts: AddModuleOptions & { near?: { x:
  * any free spot on the body is taken; else null (NO_ROOM_KEEP_MESSAGE). When the body grows at the left or back edge
  * every part keeps its place relative to the others (the whole board shifts by the same amount).
  */
-function addKeeping(b: Build, type: string, opts: AddModuleOptions & { near?: { x: number; y: number } } = {}): { build: Build; id: string } | null {
+function addKeeping(b: Build, type: string, opts: AddModuleOptions & { near?: { x: number; y: number } } = {}): { build: Build; id: string; smaller?: SmallerVersion } | null {
   const r = resolveBuild(b);
   const plan = planAdd(b, type, opts, r);
   if (!plan) return null;
   const { def, deck, channel, params, mirrored, w, h } = plan;
   const id = uid('m');
   const draft: PlacedModule = { id, type, x: 0, y: 0, rot: 0, params, deck, channel, mirrored };
-  const put = (base: Build, x: number, y: number): { build: Build; id: string } => ({ build: { ...base, modules: [...base.modules, { ...draft, x, y }] }, id });
+  const put = (base: Build, x: number, y: number, v?: SmallerVersion): { build: Build; id: string; smaller?: SmallerVersion } =>
+    ({ build: { ...base, modules: [...base.modules, { ...draft, x, y, ...(v ? { params: v.params } : {}) }] }, id, ...(v ? { smaller: v } : {}) });
+  const smaller = (): SmallerVersion[] => smallerVersions(b, def, params, { deck, channel, mirrored });
   if (opts.x !== undefined && opts.y !== undefined && Number.isFinite(opts.x) && Number.isFinite(opts.y)) {
     const at = dropLanding(b, r, w, h, opts.x, opts.y);
     return at ? put(at.build, at.x, at.y) : null;
@@ -515,8 +523,23 @@ function addKeeping(b: Build, type: string, opts: AddModuleOptions & { near?: { 
   const near = findFreeSpot(r, w, h, undefined, centreOf);
   const nearOk = inBody(near.x, near.y) && free(near.x, near.y, 0);
   if (nearOk && Math.hypot(near.x - want.x, near.y - want.y) <= KEEP_REACH) return put(b, near.x, near.y);
-  // 2. the body grows at the edge nearest to where the part belongs
-  const grown = dropLanding(b, r, w, h, want.x, want.y, EDGE_MARGIN, true);
+  // round 12 (R10-3): a smaller version of the part (the same controls in two rows, smaller keys...) in a free spot
+  // near where it belongs, before the body of a real unit grows
+  // where it belongs on the body as it is: the spot asked for, or (when that lies outside, a full deck column) the
+  // middle of its own deck's parts
+  const kinDeck = def.scope === 'deck' ? r.modules.filter((m) => m.def.scope === 'deck' && (m.placed.deck ?? 1) === (deck ?? 1) && m.face === 'top').map((m) => m.bounds) : [];
+  const K = kinDeck.length ? kinDeck.reduce((a, o) => ({ x0: Math.min(a.x0, o.x), y0: Math.min(a.y0, o.y), x1: Math.max(a.x1, o.x + o.w), y1: Math.max(a.y1, o.y + o.h) }), { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity }) : null;
+  const home = inBody(want.x, want.y) || !K ? centreOf : { x: (K.x0 + K.x1) / 2, y: (K.y0 + K.y1) / 2 };
+  for (const v of smaller()) {
+    const at = { x: snap(home.x - v.w / 2), y: snap(home.y - v.h / 2) };
+    const fits = (x: number, y: number, gap: number): boolean => x >= EDGE_MARGIN - 0.01 && y >= EDGE_MARGIN - 0.01 && x + v.w <= width - EDGE_MARGIN + 0.01
+      && y + v.h <= depth - EDGE_MARGIN + 0.01 && !all.some((o) => rectsOverlap({ x, y, w: v.w, h: v.h }, o, gap - 0.01));
+    if (fits(at.x, at.y, MODULE_GAP / 2)) return put(b, at.x, at.y, v);
+    const s2 = findFreeSpot(r, v.w, v.h, undefined, home);
+    if (fits(s2.x, s2.y, 0) && Math.hypot(s2.x - at.x, s2.y - at.y) <= KEEP_REACH) return put(b, s2.x, s2.y, v);
+  }
+  // 2. the body grows where it adds the least faceplate, the part staying next to where it belongs (place.dropLanding)
+  const grown = dropLanding(b, r, w, h, home.x - w / 2, home.y - h / 2, EDGE_MARGIN, true);
   if (grown) return put(grown.build, grown.x, grown.y);
   // 3. the body is as large as it gets: any free spot on it still moves nothing
   return nearOk ? put(b, near.x, near.y) : null;
@@ -612,7 +635,24 @@ export const decksIn = (b: Build): number[] => [...new Set(b.modules.filter((m) 
 /** the channel numbers that have at least one channel-strip part, lowest first */
 const channelsIn = (b: Build): number[] => [...new Set(b.modules.filter((m) => scopeOf(m.type) === 'channel').map((m) => m.channel ?? 1))].sort((a, c) => a - c);
 
-export interface DeckCountResult { build: Build; decks: number[]; stripsAdded: number[]; stripsRemoved: number[] }
+export interface DeckCountResult {
+  build: Build; decks: number[]; stripsAdded: number[]; stripsRemoved: number[];
+  /** round 12: the decks are played on two jogs, each with a deck switch (decks 1/3 on the left, 2/4 on the right) */
+  switched?: boolean;
+}
+
+/** round 12 (R10-5): how a build plays its decks. `jogs` = decks with parts of their own; each deck with a deck
+ *  switch also runs a second deck (1/3, 2/4), so `decks` = jogs + switched sides (at most MAX_DECKS) */
+export interface DeckSetup { decks: number; jogs: number; switched: boolean }
+export function deckSetupOf(b: Build): DeckSetup {
+  const jogs = decksIn(b);
+  const sw = new Set(b.modules.filter((m) => m.type === 'deck-select').map((m) => m.deck ?? 1));
+  const switchedSides = jogs.filter((d) => sw.has(d)).length;
+  return { decks: Math.min(MAX_DECKS, jogs.length + switchedSides), jogs: jogs.length, switched: switchedSides > 0 };
+}
+/** 'switch': four decks on two jogs with a deck switch each (the default, how real four-deck controllers work);
+ *  'separate': every deck gets its own jog, laid out side by side (null build change when they cannot fit) */
+export type DeckLayout = 'switch' | 'separate';
 
 /**
  * R7-2. The build with n decks. Removing keeps the lowest-numbered decks; when every deck had a channel strip of its
@@ -623,9 +663,64 @@ export interface DeckCountResult { build: Build; decks: number[]; stripsAdded: n
  * arranged by hand keeps its shape: new decks go beside it as a block, removed decks give their space back (the
  * body is trimmed to the parts).
  */
-export function withDeckCount(b: Build, want: number): DeckCountResult {
-  const decks = decksIn(b);
+export function withDeckCount(b: Build, want: number, layout: DeckLayout = 'switch'): DeckCountResult {
   const n = Math.max(1, Math.min(MAX_DECKS, Math.round(want)));
+  const setup = deckSetupOf(b);
+  // round 12 (R10-5): four decks on two jogs with a deck switch each, or back from that
+  if (setup.switched || (n === 4 && layout === 'switch')) return switchedDeckCount(b, n, layout);
+  return separateDeckCount(b, n);
+}
+
+/** the deck switches and the channel strips of the switched decks (3 and 4) come or go; the jogs stay two */
+function switchedDeckCount(b: Build, n: number, layout: DeckLayout): DeckCountResult {
+  const setup = deckSetupOf(b);
+  const tidy = isTidy(b);
+  const want = n === 4 && layout === 'switch';
+  if (want && setup.switched && setup.jogs === 2 && setup.decks === 4) return { build: b, decks: [1, 2, 3, 4], stripsAdded: [], stripsRemoved: [], switched: true };
+  const jogDecks = decksIn(b);
+  const chans = channelsIn(b);
+  // the strips of the switched decks go with the switches when every played deck had its own strip
+  const played = Array.from({ length: setup.decks }, (_, i) => i + 1);
+  const stripPerDeck = setup.switched && played.every((d) => chans.includes(d));
+  let cur = b; const stripsRemoved: number[] = [];
+  if (setup.switched) {
+    const extra = new Set(played.filter((d) => !jogDecks.includes(d)));
+    if (stripPerDeck) stripsRemoved.push(...[...extra].filter((c) => chans.includes(c)));
+    const gone = new Set(stripsRemoved);
+    cur = { ...cur, modules: cur.modules.filter((m) => m.type !== 'deck-select' && !(scopeOf(m.type) === 'channel' && gone.has(m.channel ?? 1))) };
+    if (!want) {
+      // back to plain decks: n jogs (each with its own deck), the body trimmed or re-tidied
+      const out = separateDeckCount(tidy ? (tryArrange(cur) ?? fitChassisRaw(cur, true)) : fitChassisRaw(cur, true), n);
+      return { ...out, stripsRemoved: [...stripsRemoved, ...out.stripsRemoved] };
+    }
+  }
+  // two jogs first (four separate decks become two; one deck gets its partner)
+  const two = separateDeckCount(cur, 2);
+  cur = two.build;
+  const chans2 = channelsIn(cur);
+  const strips = decksIn(cur).every((d) => chans2.includes(d)) && chans2.length > 0;
+  const stripSrc = chans2[0];
+  const strip = strips ? cur.modules.filter((m) => scopeOf(m.type) === 'channel' && (m.channel ?? 1) === stripSrc).map((m) => ({ type: m.type, params: m.params })) : [];
+  for (const d of decksIn(cur)) {
+    if (cur.modules.some((m) => m.type === 'deck-select' && (m.deck ?? 1) === d)) continue;
+    const res = addModuleToBuild(cur, 'deck-select', { deck: d });
+    if (!res) return { build: b, decks: decksIn(b), stripsAdded: [], stripsRemoved: [] };
+    cur = res.build;
+  }
+  const stripsAdded: number[] = [];
+  for (const ch of [3, 4]) {
+    if (!strip.length || channelsIn(cur).includes(ch)) continue;
+    let added = false;
+    for (const part of strip) { const r = addModuleToBuild(cur, part.type, { channel: ch, params: part.params }); if (r) { cur = r.build; added = true; } }
+    if (added) stripsAdded.push(ch);
+  }
+  if (tidy && cur !== b) { try { cur = tryArrange(cur) ?? cur; } catch { /* keep the layout */ } }
+  return { build: cur, decks: [1, 2, 3, 4], stripsAdded: [...two.stripsAdded, ...stripsAdded], stripsRemoved: [], switched: true };
+}
+
+/** R7-2: n decks, each with its own jog (see withDeckCount) */
+function separateDeckCount(b: Build, n: number): DeckCountResult {
+  const decks = decksIn(b);
   if (n === decks.length || (decks.length === 0 && n === 0)) return { build: b, decks, stripsAdded: [], stripsRemoved: [] };
   const tidy = isTidy(b);
   const chans = channelsIn(b);
@@ -1051,7 +1146,9 @@ const NAME_ROOM = 'MMMMMMMMMMMM';
  * or part face otherwise): the same formula the rules use (`engravingRect`), so "free space" here means "no
  * hidden-under warning" there. An empty or short text keeps room for a 12-letter name.
  */
-export function engravingFootprint(e: Pick<Engraving, 'x' | 'y' | 'size' | 'text' | 'letterSpacing'> & Partial<Pick<Engraving, 'font' | 'rot'>>): Rect {
+export function engravingFootprint(e: Pick<Engraving, 'x' | 'y' | 'size' | 'text' | 'letterSpacing'> & Partial<Pick<Engraving, 'font' | 'rot' | 'art' | 'artAspect'>>): Rect {
+  // round 12 (R6-2): a logo is its height by its picture's width (`artAspect`), never the box of its stand-in name
+  if (e.art) return engravingBox(e);
   const real = engravingRect(e);
   const room = engravingRect({ ...e, text: NAME_ROOM });
   return real.w >= room.w ? real : room;
@@ -1079,7 +1176,8 @@ export function newEngraving(b: Build, partial: Partial<Engraving> = {}): Engrav
       const [lo, hi] = engravingLimits(b, surface);
       const at = clampToSurface(info, partial.x ?? info.w / 2, partial.y ?? info.h / 2);
       const onBody = info.kind === 'wall' || info.kind === 'side';
-      const darkHere = onBody ? luminance(b.chassis.color) < 0.45 : dark;
+      // round 12: on a wheel the ink stands out on the wheel's own top (a silver top takes dark ink, a record light)
+      const darkHere = onBody ? luminance(b.chassis.color) < 0.45 : info.kind === 'part' && info.round ? wheelTopDark(b, info.part) : dark;
       const made: Engraving = { ...e, surface, x: at.x, y: at.y, size: clampNum(partial.size ?? Math.min(10, hi), lo, hi), color: partial.color ?? (darkHere ? '#f2f2f5' : '#17171a') };
       // round 11: never on the sockets, a wall part or a control: the nearest clear spot to where it was asked for
       return { ...made, ...clearSpotFor(b, made) };
@@ -1120,6 +1218,19 @@ export function newEngraving(b: Build, partial: Partial<Engraving> = {}): Engrav
   // no free space at all: where it covers the least
   if (least) return { ...e, size: least.size, x: least.x, y: least.y };
   return { ...e, x: cx, y: clampNum(14, ENGRAVING_MARGIN, Math.max(ENGRAVING_MARGIN, depth - ENGRAVING_MARGIN)) };
+}
+
+/**
+ * True when the top of a round part (a jog or platter face) is dark, as three/Surfaces.tsx `surfaceBase` draws it: a
+ * coloured platter by its colour, a record, glass or a textured top dark, a metal touch top silver (light).
+ */
+function wheelTopDark(b: Build, partId: string | undefined): boolean {
+  const m = b.modules.find((x) => x.id === partId);
+  if (!m) return true;
+  const pc = m.params?.platterColor;
+  if (typeof pc === 'string' && /^#[0-9a-f]{3,6}$/i.test(pc)) return luminance(pc) < 0.45;
+  const top = m.params?.top;
+  return m.type === 'platter' || m.params?.motorized === true || top === 'vinyl' || top === 'glass' || top === 'textured';
 }
 
 /** shown when an engraving is sent to a surface that cannot take one */
@@ -1380,10 +1491,11 @@ export const useBuilder = create<BuilderState>((set, get) => {
       let newId: string | null = null;
       let tidied = false;
       const before = get().build;
+      let smaller: SmallerVersion | undefined;
       commit((b) => {
         const res = addModuleToBuild(b, type, opts);
         if (!res) return b;
-        newId = res.id; tidied = !!res.tidied;
+        newId = res.id; tidied = !!res.tidied; smaller = res.smaller;
         return res.build;
       });
       if (newId && opts?.select !== false) set({ selectedModuleId: newId, selectedEngravingId: null });
@@ -1393,7 +1505,8 @@ export const useBuilder = create<BuilderState>((set, get) => {
         const added = after.modules.find((m) => m.id === newId);
         // say it when the whole layout was tidied, or by how much the body grew
         const grew = growText(before.chassis, after.chassis);
-        const message = tidied && added ? tidiedMessage(added) : grew ? `Body grew ${grew} to fit` : report.message;
+        const fitted = smaller ? `Added with ${(smaller as SmallerVersion).label} so it fits` : added && scopeOf(added.type) === 'deck' && !decksIn(before).includes(added.deck ?? 1) && decksIn(before).length > 0 ? `Added as deck ${added.deck ?? 1}, a new deck` : '';
+        const message = tidied && added ? tidiedMessage(added) : grew ? (fitted ? `${fitted}. Body grew ${grew}` : `Body grew ${grew} to fit`) : fitted || report.message;
         set((s) => ({ lastLayout: { ...report, message, tidied }, ...(tidied ? { frameNonce: s.frameNonce + 1 } : {}) }));
       }
       // refused: the build is full, the part may not sit on that wall or the wall is full, or the body is as large as it gets
@@ -1443,7 +1556,22 @@ export const useBuilder = create<BuilderState>((set, get) => {
         newId = res.id;
         return res.build;
       });
-      if (newId) set({ selectedModuleId: newId, selectedEngravingId: null, lastLayout: layoutReport(before, get().build) });
+      if (newId) {
+        // round 12 (R10-7): a copy that lands on another deck or channel says so ("Duplicate" on a jog makes deck 3)
+        const after = get().build;
+        const src = before.modules.find((m) => m.id === id);
+        const copy = after.modules.find((m) => m.id === newId);
+        const scope = copy ? scopeOf(copy.type) : undefined;
+        let message = '';
+        if (src && copy && scope === 'deck' && (copy.deck ?? 1) !== (src.deck ?? 1)) {
+          const fresh = !decksIn(before).includes(copy.deck ?? 1);
+          message = `Copied to deck ${copy.deck ?? 1}${fresh ? ', a new deck' : ''}`;
+        } else if (src && copy && scope === 'channel' && (copy.channel ?? 1) !== (src.channel ?? 1)) message = `Copied to channel ${copy.channel ?? 1}`;
+        const grew = growText(before.chassis, after.chassis);
+        if (message && grew) message += `. Body grew ${grew}`;
+        const report = layoutReport(before, after);
+        set({ selectedModuleId: newId, selectedEngravingId: null, lastLayout: message ? { ...report, message } : report });
+      }
       else if (before.modules.some((m) => m.id === id && getModuleDef(m.type))) {
         const src = before.modules.find((m) => m.id === id);
         const message = isFull(before) ? FULL_MESSAGE : src && faceOf(src) !== 'top' ? WALL_FULL_MESSAGE : NO_ROOM_MESSAGE;
@@ -1474,15 +1602,15 @@ export const useBuilder = create<BuilderState>((set, get) => {
       else if (after !== before) set((s) => ({ lastLayout: { ...layoutReport(before, after), message: res.message, ...(res.how === 'tidied' ? { tidied: true } : {}) }, ...(res.how === 'tidied' ? { frameNonce: s.frameNonce + 1 } : {}) }));
       return res;
     },
-    setDeckCount: (n) => {
+    setDeckCount: (n, layout = 'switch') => {
       const before = get().build;
       let res: DeckCountResult | null = null;
-      commit((b) => { res = withDeckCount(b, n); return res.build; });
+      commit((b) => { res = withDeckCount(b, n, layout); return res.build; });
       const after = get().build;
       const report = layoutReport(before, after);
       if (after === before || !res) {
         // more decks asked for and none added: the build is full or there is no room even in the largest body
-        if (n > decksIn(before).length) {
+        if (n > deckSetupOf(before).decks || (layout === 'separate' && n > deckSetupOf(before).jogs)) {
           const no: LayoutReport = { ...report, changed: false, refused: true, message: isFull(before) ? FULL_MESSAGE : NO_ROOM_MESSAGE };
           set({ lastLayout: no });
           return no;
@@ -1490,13 +1618,17 @@ export const useBuilder = create<BuilderState>((set, get) => {
         return report;
       }
       const r: DeckCountResult = res;
-      const count = r.decks.length;
+      const setup = deckSetupOf(after);
+      const count = setup.decks;
       const grew = growText(before.chassis, after.chassis);
       const strips = r.stripsAdded.length ? `, with ${r.stripsAdded.length === 1 ? 'a channel strip' : 'channel strips'} for deck ${r.stripsAdded.join(' and ')}` : '';
       const body = grew ? `. Body grew ${grew}` : report.shrank ? `. Body trimmed to ${Math.round(after.chassis.width)} \u00d7 ${Math.round(after.chassis.depth)} mm` : '';
-      const cost = Math.round(addCost(before, after).total);
+      // round 12 (R10-7): the move of the shown estimate (rounded to $10), the number the header moves by
+      const cost = Math.round(estimateDelta(before, after));
       const note = cost ? `${cost > 0 ? '+' : '\u2212'}$${Math.abs(cost).toLocaleString('en-US')} est.` : '';
-      const message = `Now ${count} ${count === 1 ? 'deck' : 'decks'}${strips}${body}${note ? ` · ${note}` : ''}`;
+      const how = setup.switched ? ` on 2 jogs with a deck switch` : '';
+      const short = layout === 'separate' && setup.jogs < n ? `. Only ${setup.jogs} separate jogs fit side by side in the largest body` : '';
+      const message = `Now ${count} ${count === 1 ? 'deck' : 'decks'}${how}${strips}${body}${short}${note ? ` · ${note}` : ''}`;
       const told = { ...report, message };
       set((s) => ({ lastLayout: told, ...liveSelection(after), frameNonce: s.frameNonce + 1 }));
       return told;
@@ -1648,7 +1780,9 @@ export const useBuilder = create<BuilderState>((set, get) => {
       });
       const size = `${Math.round(start.chassis.width)} \u00d7 ${Math.round(start.chassis.depth)} mm`;
       if (how === 'kept') {
-        const kept: LayoutReport = { ...report, changed: false, message: `Every part already fits the ${size} body, so the layout was kept. Make the body bigger first to arrange it from scratch.` };
+        // round 12 (R10-7): a real unit says why nothing moved
+        const real = start.inspiredBy ? 'This is laid out like the real unit and ' : '';
+        const kept: LayoutReport = { ...report, changed: false, message: `${real}${real ? 'every' : 'Every'} part already fits the ${size} body, so the layout was kept. Make the body bigger first to arrange it from scratch.` };
         set({ lastLayout: kept });
         return kept;
       }

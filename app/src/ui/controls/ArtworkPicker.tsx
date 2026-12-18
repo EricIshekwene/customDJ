@@ -9,7 +9,8 @@
  */
 import { useEffect, useId, useRef, useState } from 'react';
 import type { DragEvent } from 'react';
-import { ART_ACCEPT, pickArtwork, useArtwork, useArtworkStatus } from '../../core/artwork';
+import { ART_ACCEPT, ART_VISIT_ONLY, artIdsOf, artKeptWhere, forgetUnusedArtwork, pickArtwork, useArtwork, useArtworkStatus } from '../../core/artwork';
+import { useBuilder } from '../../core/store';
 import type { LoadedArt } from '../../core/artwork';
 
 function PictureGlyph() {
@@ -20,6 +21,37 @@ function PictureGlyph() {
       <path d="M4 18l5-5 4 4 3-3 4 4" />
     </svg>
   );
+}
+
+/**
+ * Opens the file chooser for a picture. Call it straight from a tap or click handler (R6-15: a chooser opened later,
+ * from an effect, is refused by some browsers). Resolves with the file, or null when the chooser closed without one.
+ */
+export function openArtFile(): Promise<File | null> {
+  return new Promise((resolve) => {
+    if (typeof document === 'undefined') { resolve(null); return; }
+    const input = document.createElement('input');
+    input.type = 'file'; input.accept = ART_ACCEPT; input.className = 'art-input'; input.tabIndex = -1;
+    input.setAttribute('aria-hidden', 'true');
+    input.dataset.artInput = 'chooser';
+    let done = false;
+    const finish = (f: File | null): void => { if (done) return; done = true; input.remove(); resolve(f); };
+    input.addEventListener('change', () => finish(input.files?.[0] ?? null));
+    input.addEventListener('cancel', () => finish(null));
+    document.body.appendChild(input);
+    try { input.click(); } catch { finish(null); }
+  });
+}
+
+/**
+ * R6-11: takes every picture off this device that this build (and its undo steps) does not use. Resolves with plain
+ * words for the person.
+ */
+export async function forgetOtherPictures(): Promise<string> {
+  const s = useBuilder.getState();
+  const keep = [s.build, ...s.past, ...s.future].flatMap((b) => artIdsOf(b));
+  const n = await forgetUnusedArtwork(keep);
+  return n === 0 ? 'No other pictures are kept on this device.' : `${n === 1 ? '1 picture' : `${n} pictures`} this build does not use ${n === 1 ? 'was' : 'were'} taken off this device.`;
 }
 
 /** the picture drawn into a small canvas (no data URL, no markup) */
@@ -40,7 +72,7 @@ export function ArtThumb({ art, className }: { art: LoadedArt; className?: strin
   return <canvas ref={ref} className={className ?? 'art-thumb'} role="img" aria-label={`Your picture, ${art.name}`} />;
 }
 
-export function ArtworkPicker({ value, label, onPick, onRemove, note, autoOpen }: {
+export function ArtworkPicker({ value, label, onPick, onRemove, note, incoming }: {
   /** the picture id in use, if any */
   value?: string;
   /** what the picture is for, read out with the buttons: "skin picture", "logo" */
@@ -49,18 +81,18 @@ export function ArtworkPicker({ value, label, onPick, onRemove, note, autoOpen }
   onRemove?(): void;
   /** one grey line under the picker */
   note?: string;
-  /** open the file chooser as soon as the picker appears (it was a tap on a tile that asked for a picture) */
-  autoOpen?: boolean;
+  /** a file the parent got from `openArtFile()` (its own tap opened the chooser): taken like a picked one */
+  incoming?: File | null;
 }) {
   const inputId = useId();
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [over, setOver] = useState(false);
+  const [forgot, setForgot] = useState('');
   const status = useArtworkStatus(value);
   const art = useArtwork(value);
   const choose = (): void => { setError(''); input.current?.click(); };
-  useEffect(() => { if (autoOpen && !value) choose(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const take = async (file: File | undefined | null): Promise<void> => {
     if (!file) return;
@@ -70,6 +102,9 @@ export function ArtworkPicker({ value, label, onPick, onRemove, note, autoOpen }
     if (r.ok) onPick(r.art);
     else setError(r.message);
   };
+  useEffect(() => { if (incoming) void take(incoming); }, [incoming]); // eslint-disable-line react-hooks/exhaustive-deps
+  // R6-5: a picture the browser would not let the builder save is said to be kept for this visit only
+  const visitOnly = artKeptWhere(value) === 'visit';
   const drop = (e: DragEvent): void => { e.preventDefault(); setOver(false); void take(e.dataTransfer.files?.[0]); };
   const dragOver = (e: DragEvent): void => { e.preventDefault(); if (!over) setOver(true); };
 
@@ -80,7 +115,9 @@ export function ArtworkPicker({ value, label, onPick, onRemove, note, autoOpen }
       onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; void take(f); }}
     />
   );
-  const foot = <p className="art-note">{note ?? 'Your picture stays on this device. A build code does not carry it.'}</p>;
+  const foot = visitOnly
+    ? <p className="art-note art-note-warn" role="status">{ART_VISIT_ONLY}</p>
+    : <p className="art-note">{note ?? 'Your picture stays on this device. A build code does not carry it.'}</p>;
   const err = error ? <p className="art-error" role="alert">{error}</p> : null;
 
   if (!value) {
@@ -122,6 +159,10 @@ export function ArtworkPicker({ value, label, onPick, onRemove, note, autoOpen }
       </div>
       {err}
       {foot}
+      <p className="art-forget">
+        <button type="button" className="link-btn" onClick={() => { void forgetOtherPictures().then(setForgot); }}>Forget pictures this build does not use</button>
+        {forgot && <span className="art-forget-done" role="status"> {forgot}</span>}
+      </p>
     </div>
   );
 }

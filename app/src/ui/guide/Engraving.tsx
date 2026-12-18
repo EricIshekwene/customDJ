@@ -30,12 +30,10 @@ import { engravingSpots } from './Placement';
 import { useGuide } from './state';
 import { MoreButton } from '../menu/MoreButton';
 import { Segmented } from '../controls/Tiles';
-import { ArtThumb, ArtworkPicker } from '../controls/ArtworkPicker';
-import { useArtwork, useArtworkStatus } from '../../core/artwork';
+import { ArtThumb, ArtworkPicker, openArtFile } from '../controls/ArtworkPicker';
+import { artAspectOf, useArtwork, useArtworkStatus } from '../../core/artwork';
 import type { LoadedArt } from '../../core/artwork';
-import * as coreArrange from '../../core/arrange';
-import * as coreDefaults from '../../core/defaults';
-import * as coreStore from '../../core/store';
+import { clearSpotOn, surfaceObstacles } from '../../core/spots';
 import type { EngravingSurface } from '../../core/types';
 import { artPriceLine } from '../buildCode';
 
@@ -72,13 +70,13 @@ const LOGO_STYLES: TileOption<Engraving['style']>[] = [
 ];
 const WHAT: Array<{ value: 'text' | 'logo'; label: string }> = [{ value: 'text', label: 'Text' }, { value: 'logo', label: 'Your logo' }];
 
-type ClearSpotFn = (b: Build, s: EngravingSurface, w: number, h: number, near?: { x: number; y: number }) => { x: number; y: number } | null | undefined;
-/** CORE11's `clearSpotOn` (a spot on a surface clear of sockets and front controls), read defensively: null when absent */
-export function clearSpot(b: Build, s: EngravingSurface, w: number, h: number, near?: { x: number; y: number }): { x: number; y: number } | null {
-  const fn = [coreStore, coreDefaults, coreArrange].map((m) => (m as unknown as Record<string, unknown>).clearSpotOn).find((f) => typeof f === 'function') as ClearSpotFn | undefined;
-  if (!fn) return null;
+/**
+ * A spot on a surface clear of sockets, wall parts, controls and centre displays (core/spots `clearSpotOn`); `except`
+ * = the engraving being moved, so its own old box does not push it away (R6-6). Null when nothing is clear.
+ */
+export function clearSpot(b: Build, s: EngravingSurface, w: number, h: number, near?: { x: number; y: number }, except?: string): { x: number; y: number } | null {
   try {
-    const p = fn(b, s, w, h, near);
+    const p = clearSpotOn(b, s, w, h, near, except ? { except } : {});
     return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? { x: p.x, y: p.y } : null;
   } catch { return null; }
 }
@@ -90,8 +88,11 @@ export function logoSize(s: { w: number; h: number }, aspect: number, top: boole
   return Math.round(Math.min(hi, Math.max(lo, want)) * 2) / 2;
 }
 
-/** The name a logo engraving carries (shown when its picture is not on this device): letters the engraver can cut. */
-const logoName = (name: string): string => (name.replace(/[^A-Za-z0-9 .,'&+-]/g, '').trim() || 'Logo').slice(0, 40);
+/**
+ * The stand-in a logo engraving carries in the build (drawn where its picture is not on this device). Never the
+ * file's name: that stays on this device (R6-7). Text the person typed before turning it into a logo is kept.
+ */
+const LOGO_STAND_IN = 'Logo';
 
 /** True when a surface can take text at all. */
 const bigEnough = (s: { w: number; h: number }): boolean => s.w >= MIN_ENGRAVE_SURFACE.w && s.h >= MIN_ENGRAVE_SURFACE.h;
@@ -117,18 +118,31 @@ export function keepOnSurface(s: { w: number; h: number; round?: boolean }, e: P
 }
 
 interface QuickSpot { id: string; label: string; x: number; y: number }
-/** Quick positions on a surface, in that surface's own words. */
+/**
+ * Quick positions on a surface, in that surface's own words. Off the top panel each one is the clear spot nearest to
+ * it (never on the sockets, a wall part, a control, the end caps or a jog's centre display, R10-4); a jog or platter
+ * with a centre display offers above and below it instead of its middle. Two that land on the same spot show once.
+ */
 function quickSpots(build: Build, s: SurfaceInfo, e: Engraving, wheel: { x: number; y: number; w: number; h: number; name: string } | null): QuickSpot[] {
   if (s.id === 'top') return engravingSpots(build, e, wheel);
-  const at = (id: string, label: string, x: number, y: number): QuickSpot => ({ id, label, ...keepOnSurface(s, { ...e, x, y }) });
-  if (s.round) return [at('c', 'Centre', s.w / 2, s.h / 2), at('u', 'Upper half', s.w / 2, s.h * 0.27), at('l', 'Lower half', s.w / 2, s.h * 0.73)];
-  if (s.kind === 'side') {
+  const box = engravingFootprint(e);
+  const at = (id: string, label: string, x: number, y: number): QuickSpot => {
+    const p = keepOnSurface(s, { ...e, x, y });
+    return { id, label, ...(clearSpot(build, s.surface, box.w, box.h, p, e.id) ?? p) };
+  };
+  let list: QuickSpot[];
+  if (s.round) {
+    const middle = surfaceObstacles(build, s.surface, { engravings: false }).find((o) => o.kind === 'display');
+    list = middle
+      ? [at('u', `Above ${middle.label}`, s.w / 2, s.h * 0.2), at('l', `Below ${middle.label}`, s.w / 2, s.h * 0.8)]
+      : [at('c', 'Centre', s.w / 2, s.h / 2), at('u', 'Upper half', s.w / 2, s.h * 0.27), at('l', 'Lower half', s.w / 2, s.h * 0.73)];
+  } else if (s.kind === 'side') {
     // a side's own frame runs from one end of the body to the other: say which end in the DJ's words
     const [first, last] = s.id === 'left' ? ['Back end', 'Front end'] : ['Front end', 'Back end'];
-    return [at('a', first, 0, s.h / 2), at('c', 'Centre', s.w / 2, s.h / 2), at('b', last, s.w, s.h / 2)];
-  }
-  if (s.kind === 'wall') return [at('a', 'Left', 0, s.h / 2), at('c', 'Centre', s.w / 2, s.h / 2), at('b', 'Right', s.w, s.h / 2)];
-  return [at('c', 'Centre', s.w / 2, s.h / 2), at('u', 'Top edge', s.w / 2, 0), at('l', 'Bottom edge', s.w / 2, s.h)];
+    list = [at('a', first, 0, s.h / 2), at('c', 'Centre', s.w / 2, s.h / 2), at('b', last, s.w, s.h / 2)];
+  } else if (s.kind === 'wall') list = [at('a', 'Left', 0, s.h / 2), at('c', 'Centre', s.w / 2, s.h / 2), at('b', 'Right', s.w, s.h / 2)];
+  else list = [at('c', 'Centre', s.w / 2, s.h / 2), at('u', 'Top edge', s.w / 2, 0), at('l', 'Bottom edge', s.w / 2, s.h)];
+  return list.filter((q, i) => !list.slice(0, i).some((o) => Math.abs(o.x - q.x) < 1 && Math.abs(o.y - q.y) < 1));
 }
 
 /* ------------------------------------------------------------------ */
@@ -139,15 +153,31 @@ function quickSpots(build: Build, s: SurfaceInfo, e: Engraving, wheel: { x: numb
  * The body unfolded like a box: the back wall above the top, the front wall below it, the two sides beside it.
  * Each face is a button. The numbers on a face are how many engravings it carries.
  */
+/** the smallest face a finger can hit, CSS px (Apple's 44 pt) */
+const TAP_PX = 44;
+
 function SurfaceMap({ surfaces, value, counts, hover, onPick }: { surfaces: SurfaceInfo[]; value: string | null; counts: Record<string, number>; hover: string | null; onPick(s: SurfaceInfo): void }) {
   const by = (id: string): SurfaceInfo | undefined => surfaces.find((s) => s.id === id);
   const top = by('top');
+  // how wide the diagram is drawn: on a narrow screen the walls and sides get thicker so each is at least 44 px
+  const ref = useRef<SVGSVGElement>(null);
+  const [px, setPx] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => setPx(el.getBoundingClientRect().width));
+    ro.observe(el);
+    setPx(el.getBoundingClientRect().width);
+    return () => ro.disconnect();
+  }, [Boolean(top)]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!top) return null;
   // to scale, with thin walls drawn at least thick enough to tap
-  const VW = 320, VH = 190;
-  const wall = 26, side = 26, gap = 5;
-  const k = Math.min((VW - side * 2 - gap * 2 - 8) / top.w, (VH - wall * 2 - gap * 2 - 8) / top.h);
+  const VW = 320, gap = 5;
+  const thick = px > 0 ? Math.max(26, Math.ceil(((TAP_PX + 2) * VW) / px)) : 26;
+  const wall = thick, side = thick;
+  const k = Math.min((VW - side * 2 - gap * 2 - 8) / top.w, (190 - 26 * 2 - gap * 2 - 8) / top.h);
   const w = top.w * k, h = top.h * k;
+  const VH = Math.round(h + wall * 2 + gap * 2 + 8);
   const x = (VW - w) / 2, y = (VH - h) / 2;
   const cells: Array<{ s: SurfaceInfo | undefined; x: number; y: number; w: number; h: number; short: string }> = [
     { s: by('rear'), x, y: y - gap - wall, w, h: wall, short: 'Back' },
@@ -158,7 +188,7 @@ function SurfaceMap({ surfaces, value, counts, hover, onPick }: { surfaces: Surf
   ];
   const parts = surfaces.filter((s) => s.kind === 'part');
   return (
-    <svg className="surface-map" viewBox={`0 0 ${VW} ${VH}`} role="group" aria-label="The surfaces of your unit, unfolded">
+    <svg ref={ref} className="surface-map" data-thick={thick} viewBox={`0 0 ${VW} ${VH}`} role="group" aria-label="The surfaces of your unit, unfolded">
       {cells.map((c) => {
         if (!c.s) return null;
         const s = c.s;
@@ -227,10 +257,8 @@ function EngravingCard({ engraving, selected, surfaces }: { engraving: Engraving
   };
   const moveSurface = (s: SurfaceInfo): void => {
     if (s.id === sid) { faceSurface(build, s); return; }
-    const [lo, hi] = engravingSizeLimits({ w: s.w, h: s.h });
-    const nextSize = Math.min(Math.max(engraving.size, lo), hi);
-    const spot = keepOnSurface(s, { ...engraving, size: nextSize, x: s.w / 2, y: s.h / 2 });
-    a.updateEngraving(id, { surface: s.surface, size: nextSize, ...spot });
+    // the store puts it in the clear spot nearest the middle of that surface (never on sockets or a display)
+    a.moveEngravingToSurface(id, s.surface);
     faceSurface(build, s);
   };
   useEffect(() => {
@@ -251,16 +279,21 @@ function EngravingCard({ engraving, selected, surfaces }: { engraving: Engraving
   const [what, setWhat] = useState<'text' | 'logo'>(engraving.art ? 'logo' : 'text');
   useEffect(() => { if (engraving.art) setWhat('logo'); }, [engraving.art]);
   const isLogo = what === 'logo';
+  // a file picked from the chooser the "Your logo" tap opened (R6-15)
+  const [incoming, setIncoming] = useState<File | null>(null);
   const applyLogo = (art: LoadedArt): void => {
-    const aspect = art.w / Math.max(1, art.h);
+    const aspect = artAspectOf(art);
     const s = info ?? { w: build.chassis.width, h: build.chassis.depth };
     const nextSize = engraving.art ? engraving.size : logoSize(s, aspect, sid === 'top');
-    const spot = clearSpot(build, surfaceOf(engraving), nextSize * aspect + 4, nextSize + 4, { x: engraving.x, y: engraving.y });
-    set({ art: art.id, text: engraving.text.trim() ? engraving.text : logoName(art.name), size: nextSize, ...(engraving.art ? {} : { style: 'printed' as const }), ...(spot ?? {}) });
+    // its own old box does not count (R6-6): the logo takes the text's place when it fits there
+    const spot = clearSpot(build, surfaceOf(engraving), nextSize * aspect, nextSize, { x: engraving.x, y: engraving.y }, id);
+    set({ art: art.id, artAspect: aspect, text: engraving.text.trim() ? engraving.text : LOGO_STAND_IN, size: nextSize, ...(engraving.art ? {} : { style: 'printed' as const }), ...(spot ?? {}) });
   };
   const pickWhat = (v: 'text' | 'logo'): void => {
     setWhat(v);
-    if (v === 'text' && engraving.art) set({ art: undefined });
+    if (v === 'text' && engraving.art) set({ art: undefined, artAspect: undefined });
+    // the chooser opens from this tap itself
+    if (v === 'logo' && !engraving.art) void openArtFile().then((f) => { if (f) setIncoming(f); });
   };
   const logoPrice = useMemo(() => (isLogo && engraving.art ? artPriceLine(build, 'logo') : ''), [isLogo, engraving.art, build]);
   return (
@@ -271,7 +304,7 @@ function EngravingCard({ engraving, selected, surfaces }: { engraving: Engraving
             ? <span className="module-icon engrave-glyph engrave-logo-glyph" aria-hidden="true">{logo ? <ArtThumb art={logo} className="art-row-thumb" /> : 'Logo'}</span>
             : <span className="module-icon engrave-glyph" aria-hidden="true" style={{ fontFamily: FONT_FACES[engraving.font] }}>Aa</span>}
           <span className="module-text">
-            <span className="module-name" style={engraving.art ? undefined : { fontFamily: FONT_FACES[engraving.font] }}>{engraving.art ? `Logo: ${engraving.text || 'your picture'}` : engraving.text || 'Empty engraving'}</span>
+            <span className="module-name" style={engraving.art ? undefined : { fontFamily: FONT_FACES[engraving.font] }}>{engraving.art ? (logo ? `Logo: ${logo.name}` : engraving.text && engraving.text !== LOGO_STAND_IN ? `Logo: ${engraving.text}` : 'Your logo') : engraving.text || 'Empty engraving'}</span>
             <span className="module-summary num">{info?.label ?? 'Surface gone'} · {STYLE_NAMES[engraving.style]} · {engraving.size} mm{engraving.art && logoState === 'missing' ? ' · pick the picture again' : ''}</span>
           </span>
           {!engraving.art && <span className="module-meta num">{engraving.text.length}/40</span>}
@@ -298,9 +331,9 @@ function EngravingCard({ engraving, selected, surfaces }: { engraving: Engraving
               {isLogo ? (
                 <div className="engrave-logo" data-param="art">
                   <ArtworkPicker
-                    value={engraving.art} label="logo" autoOpen={!engraving.art}
+                    value={engraving.art} label="logo" incoming={incoming}
                     onPick={applyLogo}
-                    onRemove={() => { setWhat('text'); set({ art: undefined }); }}
+                    onRemove={() => { setWhat('text'); set({ art: undefined, artAspect: undefined }); }}
                     note={engraving.style === 'printed' ? 'Painted in full colour. Your picture stays on this device: a build code does not carry it.' : 'Etched and deep cut turn it into a one-colour mark of its shape. Your picture stays on this device.'}
                   />
                   {logoPrice && <p className="option-price num">On the price sheet as “{logoPrice}”.</p>}
@@ -337,7 +370,7 @@ function EngravingCard({ engraving, selected, surfaces }: { engraving: Engraving
               {engraving.style !== 'engraved' && !(engraving.art && engraving.style === 'printed') && (
                 <Field label="Colour"><Swatches label="Engraving colour" value={engraving.color} onChange={(v, t) => set({ color: v }, t)} /></Field>
               )}
-              <p className="engrave-foot num">Takes up about {engraving.art && logo ? `${Math.round(engraving.size * (logo.w / logo.h))} by ${Math.round(engraving.size)}` : `${Math.round(box.w)} by ${Math.round(box.h)}`} mm.</p>
+              <p className="engrave-foot num">Takes up about {Math.round(box.w)} by {Math.round(box.h)} mm.</p>
             </div>
           </motion.div>
         )}
@@ -454,20 +487,25 @@ export function EngravingChapter() {
   // round 11 (D9): a logo instead of text. The picture is picked first, then it lands in a clear spot of the surface
   // picked (the top when none) and can be dragged, moved with the quick places or a new tap, like text
   const [logoMode, setLogoMode] = useState(false);
-  const [logoOpen, setLogoOpen] = useState(false);
-  const startLogo = (): void => { setRefused(null); setLogoMode(true); setLogoOpen(true); a.selectEngraving(null); useGuide.getState().setPlacing({ text: '', ...(picked ? { surface: picked } : {}) }); };
+  const [logoFile, setLogoFile] = useState<File | null>(null);
+  const startLogo = (): void => {
+    setRefused(null); setLogoMode(true); setLogoFile(null); a.selectEngraving(null);
+    useGuide.getState().setPlacing({ text: '', ...(picked ? { surface: picked } : {}) });
+    // the chooser opens from this tap itself (R6-15); closed without a file, the drop box stays with its button
+    void openArtFile().then((f) => { if (f) setLogoFile(f); });
+  };
   const addLogo = (art: LoadedArt): void => {
     const s = pickedInfo ?? surfaces.find((x) => x.id === 'top') ?? null;
-    const aspect = art.w / Math.max(1, art.h);
+    const aspect = artAspectOf(art);
     const top = !s || s.id === 'top';
     const size = logoSize(s ?? { w: build.chassis.width, h: build.chassis.depth }, aspect, top);
-    const name = logoName(art.name);
-    const base = { text: name, art: art.id, size, style: 'printed' as const };
+    // the build carries the picture's id and proportions, never its file name (R6-7)
+    const base = { text: LOGO_STAND_IN, art: art.id, artAspect: aspect, size, style: 'printed' as const };
     useGuide.getState().setPlacing(null);
-    setLogoMode(false); setLogoOpen(false); setPicked(null);
+    setLogoMode(false); setLogoFile(null); setPicked(null);
     if (top && !pickedInfo) { a.addEngraving(base); return; }
     const sw = s ?? { w: build.chassis.width, h: build.chassis.depth };
-    const spot = s ? clearSpot(build, s.surface, size * aspect + 4, size + 4, { x: sw.w / 2, y: sw.h / 2 }) : null;
+    const spot = s ? clearSpot(build, s.surface, size * aspect, size, { x: sw.w / 2, y: sw.h / 2 }) : null;
     a.addEngraving({ ...base, ...(s && !top ? { surface: s.surface } : {}), ...(spot ?? { x: sw.w / 2, y: sw.h / 2 }) });
   };
   /** puts the new engraving on the picked surface at (x, y) of that surface */
@@ -515,11 +553,11 @@ export function EngravingChapter() {
               <p className="place-card-text">{capital(tap)} the model to put it there, or use a quick place. You can drag it afterwards.</p>
             </div>
             {!placing.moveId && (
-              <div className="engrave-what"><Segmented id="what-new" label="What it shows" options={WHAT} value={logoMode ? 'logo' : 'text'} onChange={(v) => { setLogoMode(v === 'logo'); setLogoOpen(false); }} /></div>
+              <div className="engrave-what"><Segmented id="what-new" label="What it shows" options={WHAT} value={logoMode ? 'logo' : 'text'} onChange={(v) => { setLogoMode(v === 'logo'); setLogoFile(null); }} /></div>
             )}
             {!placing.moveId && logoMode && (
               <div className="engrave-logo" data-param="art">
-                <ArtworkPicker label="logo" autoOpen={logoOpen} onPick={addLogo} note={`It goes in a clear spot on the ${(pickedInfo?.label ?? 'top panel').toLowerCase()}; drag it or pick a place afterwards. Your picture stays on this device.`} />
+                <ArtworkPicker label="logo" incoming={logoFile} onPick={addLogo} note={`It goes in a clear spot on the ${(pickedInfo?.label ?? 'top panel').toLowerCase()}; drag it or pick a place afterwards. Your picture stays on this device.`} />
               </div>
             )}
             {!placing.moveId && !logoMode && (

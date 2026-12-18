@@ -5,6 +5,7 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { buildRecord, loadLibraryRecords } from './library';
 import type { LibraryRecord } from './library';
+import { MAX_MODULES } from './defaults';
 import { getModuleDef } from './registry';
 import { resolveBuild } from './resolve';
 import { NO_ROOM_FOR_CHOICE, deckSymmetry, isTidy, paramMakingRoom, previewParamChange, withDeckSymmetry } from './room';
@@ -148,7 +149,7 @@ describe('R7-1: a guided size choice makes room for itself', () => {
 describe('R7-2: the deck count is reversible', () => {
   it('2 -> 4 -> 1 -> 2 returns the same layout, body and price; 4 decks brings channel strips 3 and 4', () => {
     const start = essentials();
-    const four = withDeckCount(start, 4);
+    const four = withDeckCount(start, 4, 'separate');
     expect(decksIn(four.build)).toEqual([1, 2, 3, 4]);
     expect(four.stripsAdded).toEqual([3, 4]);
     expect(ofType(four.build, 'channel-strip').map((m) => m.channel).sort()).toEqual([1, 2, 3, 4]);
@@ -167,7 +168,7 @@ describe('R7-2: the deck count is reversible', () => {
   it('the store action is one undo step each and says what happened', () => {
     const s = useBuilder.getState();
     const start = s.build;
-    const r = s.setDeckCount(4);
+    const r = s.setDeckCount(4, 'separate');
     expect(r.message).toMatch(/^Now 4 decks, with channel strips for deck 3 and 4\. Body grew \d+ mm wider( and \d+ mm deeper)? · \+\$[\d,]+ est\.$/);
     expect(useBuilder.getState().setDeckCount(2).message).toMatch(/^Now 2 decks/);
     expect(signature(useBuilder.getState().build)).toEqual(signature(start));
@@ -178,17 +179,17 @@ describe('R7-2: the deck count is reversible', () => {
   it('a full build cannot take another deck: nothing changes and the report says why', () => {
     const s = useBuilder.getState();
     const b = essentials();
-    const filler = Array.from({ length: 80 - b.modules.length }, (_, i) => ({ id: `f${i}`, type: 'single-button', x: 0, y: 0, rot: 0 as const, params: {} }));
+    const filler = Array.from({ length: MAX_MODULES - b.modules.length }, (_, i) => ({ id: `f${i}`, type: 'single-button', x: 0, y: 0, rot: 0 as const, params: {} }));
     s.startFrom({ ...b, modules: [...b.modules, ...filler] });
     const full = useBuilder.getState().build;
     const r = useBuilder.getState().setDeckCount(4);
     expect(useBuilder.getState().build).toBe(full);
-    expect(r).toMatchObject({ refused: true, message: 'A build can hold 80 parts. Remove one to add another.' });
+    expect(r).toMatchObject({ refused: true, message: `A build can hold ${MAX_MODULES} parts. Remove one to add another.` });
   });
 
   it('a layout arranged by hand gets its space back when a deck goes', () => {
     const s = useBuilder.getState();
-    s.setDeckCount(4);
+    s.setDeckCount(4, 'separate');
     const four = useBuilder.getState().build;
     const browse = ofType(four, 'browse')[0];
     s.moveModule(browse.id, browse.x, browse.y + 2);
@@ -252,7 +253,7 @@ describe('R7-3: mirrored or the same on both sides', () => {
   });
 
   it('four decks: decks 3 and 4 follow the same choice', () => {
-    const four = withDeckCount(essentials(), 4).build;
+    const four = withDeckCount(essentials(), 4, 'separate').build;
     const same = withDeckSymmetry(four, 'same');
     expect(same.ok).toBe(true);
     expect(deckSymmetry(same.build)).toBe('same');

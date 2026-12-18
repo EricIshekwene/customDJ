@@ -129,6 +129,14 @@ export const faderTechParam = (key: string, label: string, def: (typeof FADER_TE
   opt('magnetic', 'Magnetic (contactless)', 'Scratch-grade: nothing touches, so nothing wears out'),
 ], { help: 'What is inside the fader. It changes the feel, the lifespan and the price.' });
 
+/** round 12: the fader's body size. 'mini' = the 10 mm pocket-mixer fader with a small cap (FaderPrim.mini) */
+export const faderSizeParam = (): ParamDef => select('faderSize', 'Fader size', 'Size', 'standard', [
+  opt('standard', 'Standard (16 mm)', 'The club fader: a 16 mm wide body and a full-size cap'),
+  opt('mini', 'Mini (10 mm)', 'The slim fader pocket mixers use: a 10 mm body and a small cap. Pair it with a short length'),
+], { help: 'How wide the fader body and its cap are.' });
+/** `{ mini: true }` when the part's faderSize is 'mini', else nothing (keeps old builds byte for byte) */
+export const miniOf = (p: Params): { mini?: true } => (str(p, 'faderSize', 'standard') === 'mini' ? { mini: true } : {});
+
 /* ---- round 8: one colour for every light of a level meter (white, blue or green on some club gear) ---- */
 const METER_COLOURS: Record<string, string | undefined> = { classic: undefined, white: '#f2f4f8', blue: '#3b9dff', green: '#2bff6a' };
 export const meterColourParam = (): ParamDef => select('ledColor', 'Light colour', 'Look', 'classic', [

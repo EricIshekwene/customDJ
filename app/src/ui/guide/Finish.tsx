@@ -16,8 +16,7 @@ import { Segmented, Tiles } from '../controls/Tiles';
 import type { TileOption } from '../controls/Tiles';
 import { deltaText, estimateOf } from '../Toast';
 import { artPlacement, useArtwork } from '../../core/artwork';
-import type { ArtSkin } from '../../core/artwork';
-import { ArtThumb, ArtworkPicker } from '../controls/ArtworkPicker';
+import { ArtThumb, ArtworkPicker, openArtFile } from '../controls/ArtworkPicker';
 import { artPriceLine } from '../buildCode';
 
 const MATERIALS: Array<{ value: ChassisMaterial; label: string; hint: string }> = [
@@ -100,8 +99,10 @@ export function FinishChapter() {
     } catch { return ''; }
   }, [build]);
   const skinVars = { '--a': skin.colorA, '--b': skin.colorB } as CSSProperties;
-  // "Your own picture": a tap with no picture yet opens the picker (and its file chooser) before the skin changes
+  // "Your own picture": a tap with no picture yet opens the file chooser from that tap (R6-15) and shows the picker;
+  // the skin changes once a picture is in. Closing the chooser without a file puts the tile back (R6-14)
   const [wantArt, setWantArt] = useState(false);
+  const [incoming, setIncoming] = useState<File | null>(null);
   const artOn = skin.pattern === 'artwork' || wantArt;
   const patternTiles: TileOption<SkinPattern>[] = PATTERNS.map((p) => ({
     ...p, preview: p.value === 'artwork' ? <ArtTilePreview id={skin.art} /> : <span className="skin-preview" data-pattern={p.value} style={skinVars} />,
@@ -110,10 +111,11 @@ export function FinishChapter() {
     if (v !== 'artwork') { setWantArt(false); a.setSkin({ pattern: v }); return; }
     if (skin.art) { setWantArt(false); a.setSkin({ pattern: 'artwork' }); return; }
     setWantArt(true);
+    void openArtFile().then((f) => { if (f) setIncoming(f); else setWantArt(false); });
   };
-  const place = artPlacement(skin as ArtSkin);
-  // placement fields ride on the skin beside `art` (core/artwork ArtSkin); the store merges them like any skin field
-  const setPlace = (patch: Partial<ArtSkin>, transient?: boolean): void => a.setSkin(patch as Partial<Chassis['skin']>, transient);
+  const place = artPlacement(skin);
+  // placement fields are fields of the skin; the store merges them like any skin field
+  const setPlace = (patch: Partial<Chassis['skin']>, transient?: boolean): void => a.setSkin(patch, transient);
   // what the picture skin adds, and the name of its line on the price sheet (CORE11's cost line, read defensively)
   const artPrice = useMemo(() => {
     try {
@@ -187,8 +189,8 @@ export function FinishChapter() {
             <ArtworkPicker
               value={skin.pattern === 'artwork' ? skin.art : undefined}
               label="top panel"
-              autoOpen={wantArt}
-              onPick={(art) => { setWantArt(false); a.setSkin({ pattern: 'artwork', art: art.id }); }}
+              incoming={incoming}
+              onPick={(art) => { setWantArt(false); setIncoming(null); a.setSkin({ pattern: 'artwork', art: art.id }); }}
               onRemove={() => { setWantArt(false); a.setSkin({ pattern: 'none' }); }}
               note="Printed in full colour over the whole top panel. Your picture stays on this device: a build code does not carry it."
             />
@@ -247,13 +249,13 @@ export function FinishChapter() {
         <span className="param-anchor" data-param="accent" />
         <Field label="LED accent"><Swatches label="LED accent colour" value={look.accent} onChange={(v, t) => a.setLook({ accent: v }, t)} /></Field>
         <span className="param-anchor" data-param="glow" />
-        <Slider label="LED glow" value={Math.round(look.glow * 100)} min={0} max={100} step={1} unit="%" onChange={(v, t) => a.setLook({ glow: v / 100 }, t)} />
-        {/* the lights only show what they do in the dark: one switch, the same one as the sun and moon on the stage */}
+        <Slider label="LED brightness" value={Math.round(look.glow * 100)} min={0} max={100} step={1} unit="%" onChange={(v, t) => a.setLook({ glow: v / 100 }, t)} />
+        {/* round 12 (owner): dark mode is the app's theme only; the unit is drawn the same. The same switch as the sun and moon on the stage */}
         <button type="button" className="dark-switch" role="switch" aria-checked={dark} data-param="dark" onClick={() => useUi.getState().toggleDark()}>
           <span className="dark-switch-icon" aria-hidden="true">{dark ? <IconMoon size={18} /> : <IconSun size={18} />}</span>
           <span className="dark-switch-text">
-            <span className="dark-switch-title">See it in the dark</span>
-            <span className="dark-switch-sub">{dark ? 'The room is dark and every light glows. Tap to turn the lights back on.' : 'Turns the room dark so pads, rings and screens glow.'}</span>
+            <span className="dark-switch-title">Dark mode</span>
+            <span className="dark-switch-sub">{dark ? 'The app is in dark colours. Tap to go back to light.' : 'Shows the app in dark colours. The unit looks the same.'}</span>
           </span>
           <span className="dark-switch-knob" aria-hidden="true" />
         </button>

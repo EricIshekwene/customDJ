@@ -81,17 +81,12 @@
 .panel[data-compact="true"] .panel-head .ticker-total { justify-self: end; }
 .panel-status .check-pill { flex: 0 1 auto; min-width: 44px; overflow: hidden; }
 .panel-status .check-pill .ring { flex: none; }
-.panel-status .check-pill > span:not(.check-notes) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* when the row is tight the quieter notes give way first, so the status word stays whole */
-.panel-status .check-pill .check-notes { flex: 0 1000 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @container ptop (max-width: 470px) {
   /* compact header: the range is one tap away in the breakdown; label over total, both right-aligned */
   .panel[data-compact="true"] .panel-head .ticker { grid-template-columns: auto; grid-template-areas: "label" "total"; justify-items: end; row-gap: 0; }
   .panel[data-compact="true"] .panel-head .ticker-range { display: none; }
 }
-@container ptop (max-width: 380px) {
-  .panel .check-pill .check-notes { width: 7px; height: 7px; min-width: 7px; padding: 0; margin-left: 1px; border: 0; border-radius: 50%; background: var(--accent); font-size: 0; color: transparent; flex: none; }
-}
+
 
 /* Real-gear picker: the fixed note sits right under the search, and one small line heads the rows. */
 .gear-disclaimer.gear-disclaimer-top { margin-top: -4px; max-width: none; }

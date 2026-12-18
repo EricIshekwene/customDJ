@@ -4,8 +4,7 @@ import { surfaceOf } from '../core/defaults';
 import { isHexColor, sectionsOf } from '../core/defaults';
 import { FADER_END, primExtent } from '../core/primitives';
 import type { PanelConnector } from '../core/system';
-import { artMask, artPlacement, artRect, artworkStatus, getArtwork } from '../core/artwork';
-import type { ArtSkin } from '../core/artwork';
+import { artIsClean, artMask, artPlacement, artRect, artworkStatus, getArtwork } from '../core/artwork';
 import type { Chassis, Engraving, Look, ResolvedModule } from '../core/types';
 import { CONDENSED, D2R, MONO, SANS, SCRIPT, SERIF, cached, cachedBig, cachedIn, canvasTex, luminance, makeCanvas, mix, rng } from './shared';
 
@@ -177,8 +176,9 @@ function drawSkin(ctx: Ctx, bctx: Ctx, ch: Chassis, W: number, H: number, px: nu
       // or see-through picture). Not loaded yet, or not on this device: the plain skin colour; the stage redraws once
       // the picture arrives (core/artwork subscribeArtwork)
       const art = getArtwork(ch.skin.art);
-      if (!art) return;
-      const r = artRect(W, H, art.w, art.h, artPlacement(ch.skin as ArtSkin));
+      // a picture that would taint this shared canvas is never drawn on it (R6-1)
+      if (!artIsClean(art)) return;
+      const r = artRect(W, H, art.w, art.h, artPlacement(ch.skin));
       ctx.save();
       ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
       ctx.imageSmoothingEnabled = true;
@@ -377,7 +377,8 @@ export function woodTex(a: string, b: string): THREE.CanvasTexture {
  */
 function drawArtEngraving(ctx: Ctx, bctx: Ctx, e: Engraving, px: number, base: string): boolean {
   const art = getArtwork(e.art);
-  if (!art) return false;
+  // a picture that would taint the canvas is never drawn (R6-1): the name stands in
+  if (!artIsClean(art)) return false;
   const h = e.size * px, w = h * (art.w / Math.max(1, art.h));
   const light = luminance(base) > 0.45;
   const pass = (c: Ctx, img: CanvasImageSource, dx: number, dy: number): void => {

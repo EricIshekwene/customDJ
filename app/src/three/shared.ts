@@ -19,8 +19,6 @@ export const CONDENSED = '"Arial Narrow", "Helvetica Neue", Arial, sans-serif';
 /* ---------------- live values (eased once per frame by the ticker in Stage) ---------------- */
 
 export const live = {
-  club: 0,
-  clubTarget: 0,
   glow: 0.8,
   cap: new THREE.Color('#1b1b1d'),
   button: new THREE.Color('#232326'),
@@ -32,50 +30,30 @@ export const live = {
   play: false,
   /** current (eased) tilt of the body in radians, written by the scene every frame */
   tilt: 0,
-  /** dark mode, eased 0..1 over 400 ms (round 8) */
+  /**
+   * dark mode, eased 0..1 over 400 ms (round 8). Round 12: dark mode is the app's theme only. The device is drawn and
+   * lit the same way in light and dark (the backdrop is darker); only a piece made to glow in the dark (the jog's
+   * "Glow under the wheel") shines more. No bloom pass, no extra drive, no halos round keys, pads, rings or screens.
+   */
   dark: 0,
   darkLin: 0,
   darkTarget: 0,
-  /** the bloom pass is mounted (halos then only add the spill onto the plate) */
-  bloom: false,
-  /** idle breathing of the lights, 1 +- a few percent (1 when off) */
-  breathe: 1,
-  /**
-   * round 9: how far the camera stands back, 0 (a close-up of a few parts) .. 1 (the whole unit or further), written by
-   * the ticker every frame. The dark room's glow scales with it so close-ups of pads, screens and meters keep their detail.
-   */
-  far: 1,
 };
 
 /**
- * round 9: camera distance as a share of the distance that shows the whole unit (0..1). Pure, for the stage and tests.
- * `dist` is the orbit distance (mm), `w` and `d` the body's width and depth (mm).
+ * Round 12: how hard an LED is driven (its emissive intensity before play-mode overrides). The same in light and dark
+ * mode: dark mode is only the app's theme. A piece made to glow in the dark (`darkBoost` > 0, only the jog's underglow)
+ * shines `1 + darkBoost` times as bright once the room is dark (`dark` 0..1).
  */
-export function farShare(dist: number, w: number, d: number): number {
-  const whole = Math.max(200, Math.hypot(w, d) * 1.05);
-  const k = dist / whole;
-  return Number.isFinite(k) ? Math.min(1, Math.max(0, k)) : 1;
+export function ledDrive(level: number, gain: number, glow: number, play: boolean, dark: number, darkBoost = 0): number {
+  return level * gain * (play ? Math.max(glow, 0.6) : glow) * 1.1 * (1 + Math.max(0, darkBoost) * Math.min(1, Math.max(0, dark)));
 }
 /**
- * round 9: bloom settings for a dark room seen from `far` (farShare). Seen whole, the glow is as before; in a close-up
- * the bloom gets weaker, tighter and only the brightest emitters pass the threshold, so a pad or a jog screen never
- * turns into a white blur.
+ * Round 12: the opacity of a soft pool of light on the panel (`useHalo`). Only the jog's underglow has one: faint in
+ * light mode, stronger in the dark (`darkBoost`), never through a bloom pass.
  */
-export function bloomFor(far: number): { strength: number; radius: number; threshold: number; knee: number } {
-  const z = Math.min(1, Math.max(0, far));
-  // round 10: a higher threshold with a soft knee: only what is clearly brighter than white paper blooms (pads, rings,
-  // meters driven hard), and a backlit key's face stays a lit face with its legend readable, not a blob
-  return { strength: 0.62 * (0.2 + 0.8 * z * z), radius: 0.24 + 0.3 * z, threshold: 1.05 + 0.5 * (1 - z), knee: 0.6 };
-}
-/**
- * Round 10: how white a light colour is, 0 (a saturated colour, or dark) .. 1 (white). White emitters are driven less in
- * the dark room: at the same strength they are far brighter than a coloured one and bloom over their own legends.
- */
-export function whiteness(c: { r: number; g: number; b: number }): number {
-  const mx = Math.max(c.r, c.g, c.b), mn = Math.min(c.r, c.g, c.b);
-  if (mx <= 0.001) return 0;
-  const sat = (mx - mn) / mx;
-  return Math.min(1, Math.max(0, (0.4 - sat) / 0.3)) * Math.min(1, Math.max(0, (mx - 0.35) / 0.35));
+export function haloDrive(k: number, glow: number, dark: number, darkBoost: number): number {
+  return k * glow * (0.22 + Math.max(0, darkBoost) * Math.min(1, Math.max(0, dark)));
 }
 /** keys of the controls currently held down in play mode */
 export const pressed = new Set<string>();
@@ -91,8 +69,6 @@ export const stageHandles = {
   snapshot: null as (() => string) | null,
   /** renderer counters: frames drawn so far, draw calls / triangles of the last frame, shader programs (dev / tests) */
   stats: null as (() => { frame: number; calls: number; triangles: number; programs: number }) | null,
-  /** draws one frame through the dark-mode bloom pass (set while it is mounted) */
-  render: null as (() => void) | null,
   /** request a redraw (the canvas only draws on demand); `frames` keeps it drawing for at least that many frames */
   invalidate: (frames = 2): void => wake(frames),
 };
@@ -360,9 +336,9 @@ export function lookMat(src: 'cap' | 'button' | 'pad', variant: string, p: THREE
 
 /* ----- LED materials: one per lit thing, emissive colour + intensity eased by the ticker ----- */
 
-export interface Led { mat: THREE.MeshStandardMaterial; target: THREE.Color; level: number; gain: number; dim: number; key?: string; /** eased intensity before the idle breathing is applied */ cur?: number }
+export interface Led { mat: THREE.MeshStandardMaterial; target: THREE.Color; level: number; gain: number; dim: number; key?: string; /** eased intensity */ cur?: number; /** round 12: only a glow-in-the-dark piece (the jog's underglow) shines more in the dark: 1 + darkBoost times */ darkBoost?: number }
 export const leds = new Set<Led>();
-export function useLed(color: string, lit: boolean, opts: { base?: string; gain?: number; dim?: number; roughness?: number; key?: string; coat?: number; bump?: THREE.Texture; bumpScale?: number } = {}): THREE.MeshStandardMaterial {
+export function useLed(color: string, lit: boolean, opts: { base?: string; gain?: number; dim?: number; roughness?: number; key?: string; coat?: number; bump?: THREE.Texture; bumpScale?: number; darkBoost?: number } = {}): THREE.MeshStandardMaterial {
   const led = useMemo<Led>(() => ({
     // a clear-coated cap (gloss plastic over the LED) is physical; everything else stays on the cheaper standard shader
     // registered in envMats by the effect below, never here: a render that React throws away (strict mode, suspense) must not leave an orphan in the set
@@ -377,6 +353,7 @@ export function useLed(color: string, lit: boolean, opts: { base?: string; gain?
   led.level = lit ? 1 : led.dim;
   led.key = opts.key;
   led.gain = opts.gain ?? 1;
+  led.darkBoost = opts.darkBoost;
   if (opts.base) led.mat.color.set(opts.base);
   useEffect(() => {
     leds.add(led);
@@ -386,9 +363,9 @@ export function useLed(color: string, lit: boolean, opts: { base?: string; gain?
   return led.mat;
 }
 
-/* ----- additive halos (fake bloom): one small material per mounted halo, opacity driven by the ticker ----- */
+/* ----- the soft pool of light under a jog (round 12: the one glow-in-the-dark piece; additive, opacity eased by the ticker) ----- */
 
-export interface HaloRec { mat: THREE.MeshBasicMaterial; k: number; key?: string; kOn: number; kOff: number; cur?: number }
+export interface HaloRec { mat: THREE.MeshBasicMaterial; k: number; darkBoost: number; cur?: number }
 export const halos = new Set<HaloRec>();
 let haloTexture: THREE.CanvasTexture | null = null;
 function haloTex(): THREE.CanvasTexture {
@@ -404,17 +381,15 @@ function haloTex(): THREE.CanvasTexture {
   haloTexture = canvasTex(c);
   return haloTexture;
 }
-/** k = design-time strength; with a control key the play ticker switches between kOn / kOff from litOverride */
-export function useHalo(color: string, k: number, play?: { key?: string; on: number; off: number }): THREE.MeshBasicMaterial {
+/** k = design-time strength; `darkBoost` = how much stronger the pool gets in the dark (see `haloDrive`) */
+export function useHalo(color: string, k: number, darkBoost = 0): THREE.MeshBasicMaterial {
   const rec = useMemo<HaloRec>(() => ({
     mat: new THREE.MeshBasicMaterial({ map: haloTex(), color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }),
-    k, kOn: k, kOff: k,
+    k, darkBoost,
   }), []); // eslint-disable-line react-hooks/exhaustive-deps
   rec.mat.color.set(color);
   rec.k = k;
-  rec.key = play?.key;
-  rec.kOn = play?.on ?? k;
-  rec.kOff = play?.off ?? k;
+  rec.darkBoost = darkBoost;
   useEffect(() => {
     halos.add(rec);
     return () => { halos.delete(rec); rec.mat.dispose(); };

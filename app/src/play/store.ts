@@ -27,6 +27,10 @@ export interface PlayApi {
   release(key: string): void;
   /** drag while pressed: delta as a fraction of full travel for faders / knobs (−1..1), radians for jogs */
   turn(key: string, delta: number): void;
+  /** round 12 (R10-7): one short sentence about the last press the person may not see on the model ("Sync widened
+   *  deck 2's tempo range to ±16% to reach 106.3 BPM"); '' when there is nothing to say. `noteId` grows with each note */
+  note: string;
+  noteId: number;
 }
 
 /* ------------------------------------------------------------------ */
@@ -213,6 +217,9 @@ function otherDeck(d: T.Deck): T.Deck | undefined {
   return engine.decks.find((x) => x !== d && x.playing) ?? undefined;
 }
 
+/** a note for the person (PlayApi.note) */
+function say(text: string): void { usePlay.setState((s) => ({ note: text, noteId: s.noteId + 1 })); }
+
 /** Pointer down on a control. */
 function onPress(c: Control, idx: Index): void {
   const now = engine.now();
@@ -238,7 +245,14 @@ function onPress(c: Control, idx: Index): void {
   else if (role === 'cue') T.cuePress(d, now);
   else if (role === 'sync') {
     const other = otherDeck(d) ?? engine.decks.find((x) => x !== d && idx.startable.has(x.n));
-    if (other) { T.sync(d, now, other); values.set(`tempo:${d.n}`, faderOfTempo(d.n, d.tempo)); }
+    if (other) {
+      const res = T.sync(d, now, other);
+      values.set(`tempo:${d.n}`, faderOfTempo(d.n, d.tempo));
+      const target = T.bpm(other).toFixed(1);
+      if (!res.reached) say(`Deck ${d.n} cannot reach ${target} BPM: its tempo range ends at ${T.bpm(d).toFixed(1)}`);
+      else if (res.widened !== null) say(`Sync widened deck ${d.n}'s tempo range to ${T.rangeLabel(res.widened)} to reach ${target} BPM`);
+      bpmChanged();
+    }
   }
   else if (role === 'tempo-range') T.nextRange(d, now);
   else if (role === 'pitch-bend-minus') T.setBend(d, now, -T.BEND);
@@ -299,6 +313,8 @@ function safe(fn: () => void): void {
 
 export const usePlay = create<PlayApi>((set, get) => ({
   enabled: false,
+  note: '',
+  noteId: 0,
   setEnabled: (on) => {
     if (on === get().enabled) return;
     set({ enabled: on });

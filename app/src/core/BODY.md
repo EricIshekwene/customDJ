@@ -30,7 +30,7 @@ import { deriveConnectors, socketsFit, batteryPack, SOCKET_SIZE } from 'core/sys
 - Sections may overlap; the LATER one in the list wins (`sectionAt` returns it) and is drawn on top.
 - The faceplate outside every section is the main plate at height 0.
 - A part whose CENTRE lies in a section sits at that section's height.
-- Sections never affect rules or price.
+- Sections never affect rules. Round 12: each section is priced as a separate cut plate (`COST.chassis.section`, line `chassis:panels`).
 - Sections move WITH THEIR PARTS (round 9, R5-3; `withScaledSections` in core/arrange does it, and the store runs it
   on every change). A section's parts are the top parts whose centre lies in it before the change. Then:
   - a drag or a nudge (one part moved, same body) leaves every section where it is (the part may change section);
@@ -509,7 +509,7 @@ by its letters). Sources in knowledge/07 §3.7; §3.5 now matches `COST.jog` and
 
 # Round 11 additions (LIKE11, round 11 likeness)
 
-## 18. Likeness details of real bodies
+## 21. Likeness details of real bodies
 
 | field | default | sanitize | meaning (drawn by `three/Likeness.tsx`, `<BodyLikeness r={r} />` inside ChassisBody) |
 |---|---|---|---|
@@ -522,3 +522,66 @@ by its letters). Sources in knowledge/07 §3.7; §3.5 now matches `COST.jog` and
 None of them affects rules, price or size. `bodyShape(ch)` fills them in (`false`, `0`, `''`). Used by the Performer
 (`frontRibs`, `frontPlates`, `capFeet`) and the Four (`puckFeet: 70`, `frontPlates`, `ledStrip`). Tested in
 three/round11.test.ts.
+
+# Round 12 additions (CORE12)
+
+## 22. Mini fader (pocket mixers)
+
+Published for LIB12 (TX-6) and THREE12. A part param, not a body field:
+
+| part | param | values | primitive |
+|---|---|---|---|
+| `channel-strip` (when `level: 'fader'`), `crossfader`, `single-fader`, `fader-bank` | `faderSize` | `'standard'` (default, 16 mm) or `'mini'` | `FaderPrim.mini: true` |
+
+A mini fader has a 10 mm body and 5 mm of slot past each end of the travel (`MINI_FADER_BODY`, `MINI_FADER_END`;
+read `faderBody(p)` and `faderEnd(p)` from `core/primitives` instead of `FADER_BODY` / `FADER_END`). Its extent is
+10 x (travel + 10) mm. Pair it with a short length (`travel: '30'`, or `'custom'` with `travelMm` 20 to 30) and
+`knobSize: 'pocket'`, `width: '28'` on the strip. A mini crossfader keeps 12 mm of hand room each side (24 for the
+standard one). Example, a pocket strip: `{ type: 'channel-strip', params: { width: '28', knobSize: 'pocket',
+faderSize: 'mini', travel: 'custom', travelMm: 25, meter: 'none' } }` is 28 mm wide. Price: same as its fader type.
+THREE: draw the cap smaller (about 8 x 6 mm) and the slot `faderEnd(p)` long when `p.mini`.
+
+## 23. Four decks, adds on real units, the part cap (round 12, R10-2, R10-3, R10-5)
+
+- `MAX_MODULES` is 120 (was 80): the largest real units (Performer and Rane Four styles, 80 parts) take 40 more.
+  `FULL_MESSAGE` follows it. Rule time on the Performer style at 120 parts: under 10 ms.
+- `deckSetupOf(build): { decks, jogs, switched }` (core/store): how a build plays its decks. A deck with a
+  `deck-select` part also runs a second deck (1/3 left, 2/4 right), so the Four-channel performance template is
+  `{ decks: 4, jogs: 2, switched: true }`. **UI: count decks with this, not from the parts' deck numbers.**
+- `setDeckCount(n, layout?: 'switch' | 'separate')` / `withDeckCount(b, n, layout)`: 4 decks defaults to `'switch'`
+  (two jogs, a deck switch on each, channel strips 3 and 4 copied from strip 1; nothing grows deeper). `'separate'`
+  gives every deck its own jog; the arranger now counts depth past 500 mm three times as costly as width past 800 mm,
+  so four jogs sit side by side (essentials: 1128 x 396 mm) and the message says "Only N separate jogs fit side by
+  side in the largest body" when they do not all fit. Back from 4 to 1 or 2 removes the switches and the strips of
+  decks 3 and 4. Messages: "Now 4 decks on 2 jogs with a deck switch, with channel strips for deck 3 and 4 · +$310 est."
+  The price in deck-change toasts is the move of the shown (rounded) estimate, `estimateDelta`.
+- Adds to a real unit or a hand-laid board (`addKeeping`) and drops: when nothing is free near the part's deck or
+  group, `smallerVersions(build, def, params, ctx)` (new core/fitpart.ts) offers the same part with one Size or
+  Layout setting changed that keeps every control and job (hot cues in two rows, smaller keys; never fewer cues); the
+  first that fits near its group is used and `addModuleToBuild` returns it as `smaller` (toast: "Added with
+  arrangement set to Two rows so it fits"). Otherwise the body grows where it adds the least faceplate, the part
+  next to its group (`dropLanding`: a pointer inside the body tries every edge; outside, the nearest edge as
+  before). FLX4 style + hot cues: 482 x 273 -> 482 x 300 mm (was 732 wide). Drops keep "the outline is where it
+  lands": no smaller version on a drop.
+- A part added to a new deck says "Added as deck 3, a new deck"; Duplicate says "Copied to deck 3, a new deck"
+  (`lastLayout.message`, also returned by the right-click menu).
+
+## 24. Limits are named (round 12, R10-7)
+
+`Issue.limit?: string` is set on every suggestion behind the verdict's `limits` (and the `limits` list gains the
+titles of suggestions that leave a checklist row optional, e.g. "Channels 1, 2, 3 and 4 have no trim"), so a
+"Playable, with limits" headline always comes with named limits. **UI: list items with `limit` under "Limits"
+rather than "Suggestions".** `ChecklistItem.because?: string[]` = the ids of the suggestions behind an optional row.
+The Xone:96 and Xone:92 styles' trim item is a data problem (LIB12): their per-channel knob columns are generic
+`knob-bank`s, not `role: 'eq'` banks, and the strips have `trim: false, eq: 'none'`.
+
+## 25. Body prices, sync, auto-arrange on a real unit (round 12, R10-7)
+
+- Body choices are priced from the sheet-metal evidence in knowledge/07 §2.5 (lines `chassis:tall-body`,
+  `chassis:panels`, `chassis:end-caps`, `chassis:rear-rise`; see knowledge/07 §3.7). A body at its base's usual
+  height, with no panels, end caps or raised rear, costs what it did.
+- Play: Sync widens the deck's tempo range to the next one that reaches the other deck (as club players do).
+  `usePlay` gains `note` / `noteId`: "Sync widened deck 2's tempo range to ±10% to reach 114.1 BPM", or "Deck 2
+  cannot reach ..." **UI: show `note` as a toast when `noteId` changes.**
+- Auto arrange on a real unit: "This is laid out like the real unit and every part already fits the ... body, so the
+  layout was kept. ..."

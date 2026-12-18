@@ -281,10 +281,14 @@ export function dropLanding(b: Build, r: ResolvedBuild, w: number, h: number, x:
     const s = findFreeSpot(r, w, h, undefined, c);
     if (s.x >= 0 && s.y >= 0 && s.x + w <= W && s.y + h <= D && !hits(others, s.x, s.y)) return { x: s.x, y: s.y, snapped: true, grow: null, shift: none, build: b };
   }
-  // no room on the body: grow it on the nearest edge
+  // no room on the body: grow it. A pointer outside the body grows the edge nearest to it; otherwise (round 12, R10-3)
+  // every edge is tried and the one that adds the least faceplate wins, the part staying near where it was asked for
+  // (a 246 mm row of hot cues under a deck adds 31 mm of depth, not a 250 mm wing beside it)
   const up = (v: number): number => Math.ceil(v / GRID) * GRID;
   const dist: Array<[Edge, number]> = [['left', c.x], ['right', W - c.x], ['back', c.y], ['front', D - c.y]];
   dist.sort((a, e) => a[1] - e[1]);
+  const outside = x + w / 2 <= 0.5 || x + w / 2 >= W - 0.5 || y + h / 2 <= 0.5 || y + h / 2 >= D - 0.5;
+  let best: { land: DropLanding; score: number } | null = null;
   for (const [edge] of dist) {
     const sideways = edge === 'left' || edge === 'right';
     const ext = up((sideways ? w : h) + MODULE_GAP);
@@ -314,9 +318,14 @@ export function dropLanding(b: Build, r: ResolvedBuild, w: number, h: number, x:
       engravings: big.engravings.map((e) => ((bx || by) && onTopSurface(e) ? { ...e, x: e.x - bx, y: e.y - by } : e)),
     };
     const by2 = sideways ? width - W : depth - D;
-    return { x: s.x - bx, y: s.y - by, snapped: true, grow: { edge, by: by2, width, depth }, shift: { x: dx - bx, y: dy - by }, build };
+    const land: DropLanding = { x: s.x - bx, y: s.y - by, snapped: true, grow: { edge, by: by2, width, depth }, shift: { x: dx - bx, y: dy - by }, build };
+    if (outside) return land;
+    // faceplate added, plus 100 mm2 for every mm the part lands away from where it was asked for
+    const away = Math.hypot(s.x + w / 2 - (c.x + dx), s.y + h / 2 - (c.y + dy));
+    const score = width * depth - W * D + 100 * away;
+    if (!best || score < best.score - 0.5) best = { land, score };
   }
-  return null;
+  return best?.land ?? null;
 }
 
 /** "the body grows 124 mm wider" / "126 mm deeper", for the drag hint and the toast */

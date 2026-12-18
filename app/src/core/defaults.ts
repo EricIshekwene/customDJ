@@ -66,7 +66,7 @@ export interface BodyShape {
   tiltRise: number;
   rearLegs: 'auto' | 'legs' | 'wedge' | 'none';
   bevel: number;
-  /** round 11 likeness (BODY.md section 18): ribbed front wall, framed front plates, end caps as feet, puck feet (mm, 0 = off), LED strip colour ('' = none) */
+  /** round 11 likeness (BODY.md section 21): ribbed front wall, framed front plates, end caps as feet, puck feet (mm, 0 = off), LED strip colour ('' = none) */
   frontRibs: boolean; frontPlates: boolean; capFeet: boolean; puckFeet: number; ledStrip: string;
 }
 const lim = (v: unknown, lo: number, hi: number, d: number): number => (typeof v === 'number' && Number.isFinite(v) ? Math.min(Math.max(v, lo), hi) : d);
@@ -341,8 +341,8 @@ export const MAX_DECKS = 6;
 export const MAX_CHANNELS = 8;
 /** Faceplate size limits in millimetres. One limit used everywhere (size controls, auto-arrange, build codes). */
 export const SIZE_LIMITS = { width: [60, 1600], depth: [60, 700], height: [10, 220] } as const;
-/** Upper bound on parts in one build (build codes are clamped to this). */
-export const MAX_MODULES = 80;
+/** Upper bound on parts in one build (build codes are clamped to this). Round 12: 120, so the largest real units (80 parts) have room for 40 more */
+export const MAX_MODULES = 120;
 /** shown (as `lastLayout.message`) when an add, bundle, duplicate, drop or fix would pass MAX_MODULES */
 export const FULL_MESSAGE = `A build can hold ${MAX_MODULES} parts. Remove one to add another.`;
 

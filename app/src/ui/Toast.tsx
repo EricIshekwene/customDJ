@@ -130,6 +130,11 @@ export function fitBodyWithToast(): boolean {
   return announce(() => useBuilder.getState().fitChassis(), 'Body fitted to the layout', 'The body already fits the layout.');
 }
 
+/** True when the store just stepped back through its history (an undo), not forward or sideways. */
+export function isUndo(s: { build: Build; future: Build[] }, prev: { build: Build; future: Build[] }): boolean {
+  return s.build !== prev.build && s.future.length > prev.future.length && s.future[0] === prev.build;
+}
+
 /** Changes of this size or more are announced, so a $300 option never slips by unnoticed. */
 const BIG_JUMP = 100;
 let watching = false;
@@ -241,6 +246,13 @@ export default function Toast() {
   const canUndo = useBuilder((s) => s.past.length > 0);
   useEffect(watchBigJumps, []);
   useEffect(watchMoves, []);
+  // R10-7: a toast that offers Undo closes once its change is undone, whichever way (its own button, Ctrl+Z, the
+  // toolbar, the search palette): it would otherwise stay on screen announcing a change that is gone
+  useEffect(() => useBuilder.subscribe((s, prev) => {
+    if (!isUndo(s, prev)) return;
+    const t = useUi.getState().toast;
+    if (t && (t.id === undoableId || /\bundo\b/i.test(t.text))) useUi.getState().clearToast(t.id);
+  }), []);
   // a toast is undoable when it was raised for a change, or when its own text points at undo
   const undoable = !!toast && canUndo && (toast.id === undoableId || /\bundo\b/i.test(toast.text));
   useEffect(() => {

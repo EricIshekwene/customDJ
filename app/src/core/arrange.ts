@@ -924,7 +924,9 @@ function arrangeCore(build: Build, target?: Size): Build | null {
   for (const laid of [wideDecks, compactDecks]) {
     for (const counts of options) {
       const c = compose(counts, laid);
-      const cost = Math.max(0, c.w - TRANSPORT_WIDTH) / TRANSPORT_WIDTH + Math.max(0, c.h - TRANSPORT_DEPTH) / TRANSPORT_DEPTH
+      // round 12 (R10-5): decks stacked in rows make a deep board, worse than a wide one (no real four-deck
+      // controller is 66 cm deep: four separate jogs sit in one row), so their depth past the limit counts three times
+      const cost = Math.max(0, c.w - TRANSPORT_WIDTH) / TRANSPORT_WIDTH + (counts.length > 1 ? 3 : 1) * Math.max(0, c.h - TRANSPORT_DEPTH) / TRANSPORT_DEPTH
         + (c.w > SIZE_LIMITS.width[1] ? 10 : 0) + (c.h > SIZE_LIMITS.depth[1] ? 10 : 0) + n * 0.001;
       cands.push({ c, cost });
       n += 1;

@@ -4,6 +4,13 @@ import type { Primitive } from './types';
 export const FADER_END = 9;
 /** Fader slot/cap body width, mm */
 export const FADER_BODY = 16;
+/** Round 12: a mini fader (pocket mixers): 10 mm body, 5 mm slot overhang at each end */
+export const MINI_FADER_BODY = 10;
+export const MINI_FADER_END = 5;
+/** body width of a fader primitive across its slot (16 mm, or 10 mm when `mini`) */
+export const faderBody = (p: { mini?: boolean }): number => (p.mini ? MINI_FADER_BODY : FADER_BODY);
+/** slot overhang beyond the travel at each end (9 mm, or 5 mm when `mini`) */
+export const faderEnd = (p: { mini?: boolean }): number => (p.mini ? MINI_FADER_END : FADER_END);
 
 /**
  * Physical extent of a primitive on the faceplate (mm, before its own rotation), centred on (x, y).
@@ -16,8 +23,9 @@ export function primExtent(p: Primitive): { w: number; h: number } {
     case 'knob':
     case 'encoder': return { w: p.diameter, h: p.diameter };
     case 'fader': {
-      const len = p.travel + FADER_END * 2;
-      return p.orientation === 'vertical' ? { w: FADER_BODY, h: len } : { w: len, h: FADER_BODY };
+      const len = p.travel + faderEnd(p) * 2;
+      const body = faderBody(p);
+      return p.orientation === 'vertical' ? { w: body, h: len } : { w: len, h: body };
     }
     case 'jog': return { w: p.diameter, h: p.diameter };
     case 'screen': return { w: p.w + p.bezel * 2, h: p.h + p.bezel * 2 };

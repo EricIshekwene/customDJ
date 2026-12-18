@@ -1,7 +1,7 @@
 import type { Capability, FaderPrim, ModuleDef } from '../../types';
 import { bool, color, colorOr, num, opt, range, select, str, toggle } from '../helpers';
 import {
-  FADER_TECHS, KNOB_CAPS, clamp, faderTechParam, finish, hgroup, item, knobCapParam, knobColorParam, labelItem, pick, presetOr, vgroup,
+  FADER_TECHS, KNOB_CAPS, clamp, faderSizeParam, faderTechParam, finish, miniOf, hgroup, item, knobCapParam, knobColorParam, labelItem, pick, presetOr, vgroup,
 } from './kit';
 import type { Item } from './kit';
 
@@ -76,6 +76,7 @@ export const channelStrip: ModuleDef = {
       opt('custom', 'Custom'),
     ], { help: 'How far the volume fader travels.', visibleIf: { key: 'level', in: ['fader'] } }),
     range('travelMm', 'Exact fader travel', 'Size', 60, 20, 100, 1, 'mm', { visibleIf: { key: 'travel', in: ['custom'] } }),
+    { ...faderSizeParam(), visibleIf: { key: 'level', in: ['fader'] } },
     select('meter', 'Level meter', 'Extras', '10', [
       opt('none', 'None'),
       opt('5', '5 LEDs'),
@@ -191,7 +192,7 @@ export const channelStrip: ModuleDef = {
       const fader = item({
         id: 'fader', kind: 'fader', travel, orientation: 'vertical', cap: pick(p, 'faderCap', ['line', 'fat', 'slim'] as const, 'line') as FaderPrim['cap'],
         tech: pick(p, 'faderTech', FADER_TECHS, 'conductive-plastic'), value: 0.75, scale: true, capColor: colorOr(p, 'faderCapColor'),
-        role: 'channel-fader', legendPos: 'none',
+        role: 'channel-fader', legendPos: 'none', ...miniOf(p),
       });
       // a pocket strip is too narrow for a meter beside the fader: it lies across the strip above the fader instead
       const across = pocket && width < 36;
@@ -202,7 +203,7 @@ export const channelStrip: ModuleDef = {
         id: 'meter', kind: 'meter', segments: segs, w: width < 40 ? 4 : 5, h: travel + 10, orientation: 'vertical', stereo: false,
         role: 'meter-channel', legendPos: 'none',
       });
-      rows.push(hgroup([fader, meter], 4));
+      rows.push(hgroup([fader, meter], fader.w < 16 ? 3 : 4));
     }
     return finish(vgroup(rows, pocket ? 3 : str(p, 'knobGap', 'normal') === 'compact' ? 4 : 8), provides, ctx, { minW: width });
   },

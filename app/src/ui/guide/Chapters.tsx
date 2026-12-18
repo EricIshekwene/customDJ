@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { getModuleDef } from '../../core/registry';
-import { useBuilder, useResolved } from '../../core/store';
+import { deckSetupOf, useBuilder, useResolved } from '../../core/store';
 import { deriveConnectors } from '../../core/system';
 import type { Build, ResolvedBuild, ResolvedModule, SystemSpec } from '../../core/types';
 import { IconCheck, IconChevronDown, IconList, IconPlus, IconSparkle, IconTarget } from '../icons';
@@ -198,15 +198,17 @@ function BigTiles<T extends string | number>({ label, value, options, onPick, pa
 /** Controller: how many decks, and whether the right-hand side mirrors the left. */
 function DecksWidget({ resolved }: { resolved: ResolvedBuild }) {
   const build = resolved.build;
-  const decks = [...new Set(build.modules.filter((m) => isDeckPart(m.type)).map((m) => m.deck ?? 1))].sort((a, b) => a - b);
-  const count = decks.length;
+  // round 12: four decks are usually two jogs with a deck switch each (CORE's deckSetupOf counts the switched decks)
+  const setup = useMemo(() => deckSetupOf(build), [build]);
+  const count = setup.decks;
+  const tile: number | 'sep4' = count === 4 && setup.jogs === 4 && !setup.switched ? 'sep4' : count;
   // what the board really is, from where the parts sit (R7-3): the tick shows it, the other tile changes it
   const symmetry = useMemo(() => deckSymmetryOf(build), [build]);
   // CORE's setDeckCount (R7-2): new decks copy deck 1 and bring their channel strips, fewer decks give the room
   // back, and 2 -> 4 -> 1 -> 2 comes back to the same board and price. One undo step, one sentence for the toast.
-  const setCount = (n: number): void => {
-    if (n === count) return;
-    const r = useBuilder.getState().setDeckCount(n);
+  const setCount = (v: number | 'sep4'): void => {
+    if (v === tile) return;
+    const r = useBuilder.getState().setDeckCount(v === 'sep4' ? 4 : v, v === 'sep4' ? 'separate' : 'switch');
     if (r.message) showUndoToast(r.message, Boolean(r.refused));
   };
   const setSymmetry = (mode: 'mirrored' | 'same'): void => {
@@ -215,13 +217,15 @@ function DecksWidget({ resolved }: { resolved: ResolvedBuild }) {
     if (!res.ok) { if (res.message) showUndoToast(res.message, true); return; }
     showUndoToast(`${res.message || (mode === 'mirrored' ? 'The right-hand decks now mirror the left' : 'Every deck now has the same layout')}${estimateMove(before)}`);
   };
-  const counts = [...new Set([1, 2, 4, count].filter((n) => n > 0))].sort((a, b) => a - b);
-  const HINT: Record<number, string> = { 1: 'One track at a time', 2: 'The classic pair', 4: 'Layer four tracks' };
+  const counts: Array<number | 'sep4'> = [...[...new Set([1, 2, 4, count].filter((n) => n > 0))].sort((a, b) => a - b), 'sep4'];
+  const HINT: Record<number, string> = { 1: 'One track at a time', 2: 'The classic pair', 4: 'Four channels, two jogs with a deck switch' };
   return (
     <div className="chapter-block">
       <BigTiles
-        label="How many decks" value={count}
-        options={counts.map((n) => ({ value: n, label: `${n} ${n === 1 ? 'deck' : 'decks'}`, hint: HINT[n], art: <DeckArt n={n} /> }))}
+        label="How many decks" value={tile}
+        options={counts.map((n) => n === 'sep4'
+          ? { value: n, label: '4 separate jogs', hint: 'A jog for every deck: a much wider board', art: <DeckArt n={4} /> }
+          : { value: n, label: `${n} ${n === 1 ? 'deck' : 'decks'}`, hint: HINT[n], art: <DeckArt n={n === 4 ? 2 : n} /> })}
         onPick={setCount}
       />
       {count >= 2 && (
@@ -425,6 +429,15 @@ function AddOffer({ offer, decks }: { offer: ChapterAdd; decks: number[] }) {
   );
 }
 
+/** How long after a guided choice the camera turns back to the part: after the stage's own re-frame of a resized body. */
+export const CHOICE_LOOK_MS = 420;
+/** The parts a guided choice looks at: one deck's set (the other decks change with it), every channel or shared part. */
+export function choiceView(modules: ResolvedModule[]): string[] {
+  const decks = modules.filter((m) => m.def.scope === 'deck').map((m) => m.placed.deck ?? 1);
+  const first = decks.length ? Math.min(...decks) : 1;
+  return modules.filter((m) => m.def.scope !== 'deck' || (m.placed.deck ?? 1) === first).map((m) => m.placed.id);
+}
+
 /** Parts of one kind in a chapter: a small header (picture, name, where the choices land), then the choices. */
 function PartBlock({ modules, keys, single, selectedId, mute }: { modules: ResolvedModule[]; keys: string[]; single: boolean; selectedId: string | null; mute?: RegExp }) {
   const a = useBuilder.getState();
@@ -442,8 +455,18 @@ function PartBlock({ modules, keys, single, selectedId, mute }: { modules: Resol
     const t = window.setTimeout(() => inspectorRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 260);
     return () => window.clearTimeout(t);
   }, [openId]);
+  // round 12 (R10-7): a guided choice brings the camera back to this part, on a phone too (it opens the model strip).
+  // A choice that resizes the body makes the stage re-frame the whole unit about 260 ms later; this lands after it.
+  const lookAfterChoice = (e: React.MouseEvent): void => {
+    if (!(e.target as Element | null)?.closest?.('.choice-tile, .choice-toggle')) return;
+    const before = useBuilder.getState().build;
+    window.setTimeout(() => {
+      if (useBuilder.getState().build === before) return; // refused, or the choice that was already on
+      focusStage({ moduleIds: choiceView(modules), pad: 40 }, { delay: CHOICE_LOOK_MS });
+    }, 0);
+  };
   return (
-    <section className="part-block" data-open={Boolean(open)} aria-label={name}>
+    <section className="part-block" data-open={Boolean(open)} aria-label={name} onClickCapture={lookAfterChoice}>
       <header className="part-block-head">
         <span className="part-block-art" aria-hidden="true"><PartPicture def={first.def} params={first.params} size={44} /></span>
         <div className="part-block-text">

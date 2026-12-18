@@ -423,7 +423,7 @@ describe('F6: build codes are clamped and the changes are listed', () => {
     expect(build!.modules[1].channel).toBe(MAX_CHANNELS);
     expect(Number(build!.modules[2].params.gap)).toBeLessThanOrEqual(10);
     expect(changes.join('\n')).toMatch(/Width limited to 1600 mm/);
-    expect(changes).toContain('This code had 403 parts. Kept the first 80, the most a build can hold.');
+    expect(changes).toContain(`This code had 403 parts. Kept the first ${MAX_MODULES}, the most a build can hold.`);
     expect(changes.join('\n')).toMatch(/deck/);
     expect(changes.length).toBeGreaterThanOrEqual(6);
     expect(priceBuild(resolveBuild(build!)).total).toBeLessThan(100000);

@@ -96,7 +96,10 @@ describe('one-to-one body fields', () => {
     const back = sanitizeBuild(JSON.parse(JSON.stringify(shaped)))!;
     expect([back.chassis.rearRise, back.chassis.rearRiseDepth, back.chassis.trayColor, back.chassis.trayInset]).toEqual([28, 0.33, '#2a2a2e', 4]);
     expect([back.chassis.rearRiseShape, back.chassis.trayHeight, back.chassis.feetHeight]).toEqual(['step', 0.5, 8]);
-    expect(priceBuild(resolveBuild(shaped)).total).toBe(priceBuild(resolveBuild(b)).total);
+    // round 12 (R10-7): the raised rear is a priced part now (line chassis:rear-rise); nothing else moves
+    const without = (x: typeof b): number => priceBuild(resolveBuild(x)).lines.filter((l) => l.id !== 'chassis:rear-rise').reduce((t, l) => t + l.cost, 0);
+    expect(without(shaped)).toBeCloseTo(without(b), 6);
+    expect(priceBuild(resolveBuild(shaped)).lines.map((l) => l.id)).toContain('chassis:rear-rise');
     // a build saved before round 6 loads with the fields off
     const { rearRise: _a, rearRiseDepth: _b, trayColor: _c, trayInset: _d, rearRiseShape: _e, trayHeight: _f, feetHeight: _g, ...oldChassis } = b.chassis;
     const old = sanitizeBuild(JSON.parse(JSON.stringify({ ...b, chassis: oldChassis })))!;

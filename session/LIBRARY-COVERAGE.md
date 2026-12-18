@@ -1,14 +1,23 @@
 # Library coverage
 
+## Round 12: real units look like the real thing (LIB12)
+
+- **Colour (Kontrol S8 style read light grey)**: the converter took "glossy display windows" for a gloss top plate, and the stage draws a gloss top as a mirror of the white studio from the top camera (a black top reads grey, a red one pink). A gloss on a display, window, strip or key no longer counts; a real gloss top is drawn satin, in plastic when the unit is plastic. Units with a gloss top plate now: 0. Every unit's top colour was checked against the first colour of its record: the only difference is rane-one-mkii (record "white", black on purpose since the round 7 user test).
+- **Sparse units hand-laid** (from memory and the carried size, no picture): numark-ns7 11 -> 22 parts at 762 x 403 mm; rane-sixty-one 4 -> 13 parts at 254 x 363 mm; native-instruments-traktor-kontrol-z2 4 -> 16 parts at 320 x 355 mm.
+- **TX-6 at its carried size**: 90 x 62 mm (carried 90 x 62), six mini faders (core/BODY.md section 22) at 11 mm pitch under three knob rows.
+- **Xone:92 and Xone:96**: the knob column above each fader-only strip is that channel's gain, EQ and sends (knob bank role `eq`), so the build knows every channel has a trim: no more "Channels 1 to 4 have no trim" under four full strips.
+- **"Playable, with limits"** with only suggestions in the list (10 units): pioneer-dj-ddj-xp2 (Decks 1 and 2 cannot be started from this unit); novation-twitch (Decks 1 and 2 cannot be beat-matched by hand (a jog wheel or a tempo fader is missing)); monster-go-dj (Decks 1 and 2 cannot be beat-matched by hand (no tempo fader); You cannot pre-listen to the next track in headphones); denon-dj-dn-hc4500 (There is no way to blend between the decks on this unit); hercules-djcontrol-mix (Decks 1 and 2 cannot be beat-matched by hand (no tempo fader)); hercules-djcontrol-starlight (Decks 1 and 2 cannot be beat-matched by hand (no tempo fader)); hercules-p32-dj (Decks 1 and 2 cannot be beat-matched by hand (a jog wheel or a tempo fader is missing)); reloop-mixtour-pro (Decks 1 and 2 cannot be beat-matched by hand (a jog wheel or a tempo fader is missing)); reloop-mixtour (Decks 1 and 2 cannot be beat-matched by hand (a jog wheel or a tempo fader is missing)); native-instruments-traktor-kontrol-s8 (Decks 1 and 2 cannot be beat-matched by hand (a jog wheel or a tempo fader is missing)). Each is what the real unit lacks (no jog or no pitch fader, no mixer on a deck controller, no play key on an add-on), so the data stays, with two catalog gaps: the S8 and Twitch strips do nudge (their records say "replaces the jog wheel: slide to nudge") but the needle-search strip cannot say so, and their tempo encoders have no part that counts as tempo control. The headline and the list disagree because the rules file a limit under "suggestions" (reported to the rules owner).
+- **Price, Performer style against Four style** (information; pricing is not the library's): $3,430 against $2,610 est. (the real ones list about $2,200 and $1,800). Parts differ by $443 and the margin roughly doubles that: motorised platters against jog wheels +$323, magnetic against standard line faders +$203, top panels −$109.
+
 ## Round 8: hand-laid units carry the body blocks, wall parts and real control footprints
 
 | Measure | Round 7 | Now |
 |---|---|---|
-| Hand-laid units | 47 | 55 |
+| Hand-laid units | 47 | 59 |
 | Hand-laid units with faceplate panels and seams (`chassis.sections`) | 1 | **12** (pioneer-dj-ddj-flx10, pioneer-dj-ddj-flx4, pioneer-dj-ddj-rev7, pioneer-dj-djm-900nxs2, alphatheta-xdj-az, pioneer-dj-cdj-3000, denon-dj-sc6000-prime, rane-performer, rane-four, rane-one-mkii, rane-one, allen-heath-xone-96) |
 | Hand-laid units with parts on the front wall (`face: 'front'`) | 0 (the loader dropped `face`) | **4** units, 27 parts (pioneer-dj-ddj-rev7, rane-performer, rane-four, rane-one-mkii) |
 | Hand-laid units that say their feet or end caps | 9 | **23** |
-| Units with a control tucked inside another part's rectangle (key beside a round platter, meter between knob columns) | 0 (rectangles had to clear) | 4 units, 66 pairs |
+| Units with a control tucked inside another part's rectangle (key beside a round platter, meter between knob columns) | 0 (rectangles had to clear) | 5 units, 77 pairs |
 
 - **Overlap test**: `layoutProblems` (app/src/core/library/flagship.ts) and this finalize step now test real control footprints with the engine's `controlsCollide` (1 mm between controls) instead of part rectangles; parts on a wall are compared with that wall only and must stay inside `wallSize`. `layoutIsClean(build, true)` is the same test for the library tests.
 - **`face` pass-through**: `FlagshipPart.face`, an optional 8th entry in the compact `hl` list (1 = front, 2 = rear), `validateFlagship` checks the catalog allows the wall. Body fields `sections`, `endCaps`, `feet`, `feetHeight` are validated and carried as given.
@@ -25,10 +34,10 @@
 | Units listed in the picker | 369 | **357** (12 hidden: not units you can build on) |
 | Published or third-party size, built within 3% | 103 of 119 (86.6%) | **108 of 116 (93.1%)** |
 | Published or third-party size, built over 1.3 times the real footprint | 10 | **0** |
-| Any listed size (incl. the researcher's estimates), built within 3% | 248 of 292 | 282 of 296 (95.3%) |
-| Any listed size, built over 1.3 times the real footprint | 26 | 1 |
+| Any listed size (incl. the researcher's estimates), built within 3% | 248 of 292 | 283 of 296 (95.6%) |
+| Any listed size, built over 1.3 times the real footprint | 26 | 0 |
 | Units turned the wrong way (wide where the real one is tall) | 0 (26 in the user test, one version earlier) | 0 |
-| Units with a light colour of their own or their family's | 146 | 268 |
+| Units with a light colour of their own or their family's | 146 | 270 |
 | Converted controllers with three faceplate panels (deck, mixer, deck) | 0 | 58 |
 | Units that load with a warning or error under the full rules (visible units) | 2 | 0 |
 | `system.software` | maker strings cut at 28 characters | only the builder's own four chips; names kept as search words in `sw` |
@@ -59,7 +68,7 @@
 | novation-launchpad-mini-mk3 | addon, 0 decks, 180 x 180 | addon, 0 decks, 180 x 180 | ring rule: buttons placed around the pad grid |
 | novation-twitch | controller, 2 decks, 350 x 350 | controller, 2 decks, 350 x 350 | jog rule: no jog built, the record has none |
 | behringer-cmd-mm-1 | addon, 0 decks, 157 x 305 | addon, 0 decks, 157 x 305 | add-on rule: the record's crossfader kept as a plain fader; strip rule: buttons in rows of one per fader |
-| teenage-engineering-tx-6 | mixer, 0 decks, 315 x 217 | addon, 0 decks, 145 x 99 | pocket mixer rule: built from its own knob and fader rows, not as a club mixer |
+| teenage-engineering-tx-6 | mixer, 0 decks, 315 x 217 | addon, 0 decks, 90 x 62 | pocket mixer rule: built from its own knob and fader rows, not as a club mixer |
 | faderfox-dj3 | controller, 2 decks, 468 x 273 | addon, 0 decks, 216 x 105 | jog rule: no jog built, the record has none |
 | electrix-tweaker | addon, 0 decks, 300 x 300 | addon, 0 decks, 300 x 300 | jog rule: no jog built, the record has none; add-on rule: the record's crossfader kept as a plain fader |
 | livid-ohmrgb | addon, 0 decks, 430 x 280 | addon, 0 decks, 430 x 280 | add-on rule: the record's crossfader kept as a plain fader |
@@ -84,11 +93,10 @@
 
 29 units. The rules are in tools/library/convert.mjs (search for RULE): jog, add-on, pocket mixer, ring, strip, screen, deck and section.
 
-### Still off size (14 visible units with a listed size; * = published or third-party)
+### Still off size (13 visible units with a listed size; * = published or third-party)
 
 | Unit | Real | Built | Footprint | Why |
 |---|---|---|---|---|
-| teenage-engineering-tx-6 | 90 x 62 | 145 x 99 | x2.57 | banks at their smallest pitch (faders 18 mm apart, knobs 3 mm apart) are still larger than the real, denser panel |
 | ik-multimedia-irig-mix | 210 x 110 | 210 x 137 | x1.25 | a body this shallow has its controls side by side in one row; our strips, jogs and pads stack front to back |
 | faderfox-dj3 | 180 x 105 | 216 x 105 | x1.20 | banks at their smallest pitch (faders 18 mm apart, knobs 3 mm apart) are still larger than the real, denser panel |
 | reloop-spin * | 370 x 260 | 370 x 299 | x1.15 | the shortest tonearm and its rest need more depth than this portable deck has |
@@ -135,7 +143,7 @@ Score 0 to 8 from the data alone: real size kept (2), a light colour of its own,
 | headache-sound-omni | 2 | no real size in the research; no light colour in the record; plain one-panel black body; caps at the catalog default; fewer than 8 control groups in the research |
 | numark-ns6 | 2 | no real size in the research; light colour taken from the family; plain one-panel black body; caps at the catalog default; fewer than 8 control groups in the research |
 
-Likeness score spread over the 302 converted visible units (score 0 to 8): 0: 0, 1: 11, 2: 21, 3: 29, 4: 54, 5: 50, 6: 66, 7: 56, 8: 15.
+Likeness score spread over the 298 converted visible units (score 0 to 8): 0: 0, 1: 11, 2: 21, 3: 29, 4: 51, 5: 49, 6: 66, 7: 56, 8: 15.
 
 ### Decks stacked instead of beside the mixer (6)
 
@@ -149,7 +157,7 @@ In the app (3D): session/shots/round7-library/ (DDJ-FLX6 and DDJ-REV5 with three
 
 None.
 
-Written by tools/library/finalize.ts (after tools/library/convert.mjs, phase 2). 369 models, 179 detailed, 190 approximate, 0 failing. data.json is 552 kB. The round 5 report is kept in tools/library/coverage-before.md.
+Written by tools/library/finalize.ts (after tools/library/convert.mjs, phase 2). 369 models, 183 detailed, 186 approximate, 0 failing. data.json is 559 kB. The round 5 report is kept in tools/library/coverage-before.md.
 
 A model is **detailed** when it was laid out by hand (a flagship file), or when its real size is kept within 3%, at least 8 of its component rows were mapped to builder parts and no engine fix was needed. Everything else is approximate.
 
@@ -158,16 +166,16 @@ A model is **detailed** when it was laid out by hand (a flagship file), or when 
 | Measure | Round 5 | Round 6 |
 |---|---|---|
 | Units with a published or third-party size that build at that size (within 3%) | 12 of 120 | **110 of 120 (91.7%)** |
-| Units with any listed size (published, third-party or the researcher's estimate) that build at it | 19 of 303 | 285 of 303 (94.1%) |
+| Units with any listed size (published, third-party or the researcher's estimate) that build at it | 19 of 303 | 286 of 303 (94.4%) |
 | Units with no size in the research: sized from the closest sibling, and built at that size | 0 of 66 (fitted around a roomy arrange) | 61 of 66 |
-| Bodies that had to grow | 264 | 23 |
+| Bodies that had to grow | 264 | 22 |
 | Median growth of the bodies that grew | width x1.11, depth x1.19 | width x1.00, depth x1.15 |
-| Detailed | 19 | 179 (55 hand-laid) |
+| Detailed | 19 | 183 (59 hand-laid) |
 | Body height | the published overall height | the shell only: overall minus the tallest control and the feet |
 | Arrangement | generic auto-arrange | each part at the free place nearest to its research position, decks matched, or hand-laid |
-| data.json | 341 kB | 552 kB |
+| data.json | 341 kB | 559 kB |
 
-Spacing used by the fitted units: standard 66, compact 187, tight 61. 0 units could not be fitted and use the roomy auto-arrange. Distance of parts from their research positions (the positions are rough estimates of control centres, and the sanity rules move parts on purpose: decks matched, screens at the back, crossfader front centre, one mixer block): the average part of a unit ends 26 mm away (median over 265 units with position hints), the furthest part of a unit 62 mm.
+Spacing used by the fitted units: standard 63, compact 187, tight 60. 0 units could not be fitted and use the roomy auto-arrange. Distance of parts from their research positions (the positions are rough estimates of control centres, and the sanity rules move parts on purpose: decks matched, screens at the back, crossfader front centre, one mixer block): the average part of a unit ends 26 mm away (median over 261 units with position hints), the furthest part of a unit 66 mm.
 
 Shell height by base, mm (lowest / median / highest): controller 16 / 44 / 78, mixer 22 / 86 / 110, player 68 / 88 / 110, turntable 90 / 93 / 116, add-on 10 / 28 / 60.
 
@@ -175,20 +183,20 @@ Shell height by base, mm (lowest / median / highest): controller 16 / 44 / 78, m
 
 | Category | Base | Models | Detailed before | Detailed now | Hand-laid | Approximate | Real size kept (of units with a listed size) |
 |---|---|---|---|---|---|---|---|
-| controller | controller, addon | 132 | 6 | 92 | 22 | 40 | 114 of 121 |
+| controller | controller, addon | 132 | 6 | 93 | 23 | 39 | 114 of 121 |
 | all-in-one | controller | 28 | 0 | 23 | 8 | 5 | 26 of 26 |
-| mixer | mixer, addon | 91 | 10 | 29 | 10 | 62 | 57 of 59 |
+| mixer | mixer, addon | 91 | 10 | 32 | 13 | 59 | 58 of 59 |
 | player | player | 21 | 1 | 8 | 4 | 13 | 14 of 14 |
 | turntable | turntable, player | 37 | 0 | 18 | 5 | 19 | 26 of 30 |
 | pads | addon, controller | 27 | 1 | 6 | 5 | 21 | 25 of 26 |
 | effects | addon | 3 | 0 | 1 | 1 | 2 | 3 of 3 |
 | modular | addon | 9 | 1 | 0 | 0 | 9 | 7 of 7 |
 | other | addon | 21 | 0 | 2 | 0 | 19 | 13 of 17 |
-| all | | 369 | 19 | 179 | 55 | 190 | 285 of 303 |
+| all | | 369 | 19 | 183 | 59 | 186 | 286 of 303 |
 
 ## Hand-laid flagship files
 
-Merged (55): pioneer-dj-ddj-flx10, pioneer-dj-ddj-flx4, pioneer-dj-ddj-1000, pioneer-dj-ddj-400, pioneer-dj-ddj-xp2, pioneer-dj-ddj-rev7, pioneer-dj-ddj-rev1, pioneer-dj-ddj-sb3, pioneer-dj-ddj-sz, pioneer-dj-djm-a9, pioneer-dj-djm-s11, pioneer-dj-djm-s7, pioneer-dj-djm-900nxs2, pioneer-dj-djm-450, pioneer-rmx-1000, alphatheta-xdj-az, pioneer-dj-opus-quad, alphatheta-omnis-duo, pioneer-dj-xdj-rx3, pioneer-dj-xdj-xz, pioneer-dj-cdj-3000, pioneer-dj-cdj-2000nxs2, pioneer-dj-xdj-1000mk2, pioneer-dj-plx-1000, akai-apc40-mkii, akai-mpc-one, novation-launchpad-mini-mk3, ableton-push-3, monster-go-dj, denon-dj-prime-4-plus, denon-dj-sc-live-4, denon-dj-sc6000-prime, denon-dj-x1850-prime, hercules-djcontrol-inpulse-500, hercules-djcontrol-mix, hercules-djcontrol-starlight, reloop-mixtour-pro, reloop-rp-8000-mk2, native-instruments-traktor-kontrol-s4-mk3, native-instruments-traktor-kontrol-s2-mk3, numark-mixtrack-platinum-fx, numark-dj2go2-touch, rane-performer, rane-four, rane-one-mkii, rane-one, rane-seventy-two-mkii, roland-dj-808, allen-heath-xone-96, allen-heath-xone-92, allen-heath-xone-k2, mastersounds-radius-4v, technics-sl-1200mk7, technics-sl-1200mk2, stokyo-record-mate.
+Merged (59): pioneer-dj-ddj-flx10, pioneer-dj-ddj-flx4, pioneer-dj-ddj-1000, pioneer-dj-ddj-400, pioneer-dj-ddj-xp2, pioneer-dj-ddj-rev7, pioneer-dj-ddj-rev1, pioneer-dj-ddj-sb3, pioneer-dj-ddj-sz, pioneer-dj-djm-a9, pioneer-dj-djm-s11, pioneer-dj-djm-s7, pioneer-dj-djm-900nxs2, pioneer-dj-djm-450, pioneer-rmx-1000, alphatheta-xdj-az, pioneer-dj-opus-quad, alphatheta-omnis-duo, pioneer-dj-xdj-rx3, pioneer-dj-xdj-xz, pioneer-dj-cdj-3000, pioneer-dj-cdj-2000nxs2, pioneer-dj-xdj-1000mk2, pioneer-dj-plx-1000, akai-apc40-mkii, akai-mpc-one, novation-launchpad-mini-mk3, ableton-push-3, teenage-engineering-tx-6, monster-go-dj, denon-dj-prime-4-plus, denon-dj-sc-live-4, denon-dj-sc6000-prime, denon-dj-x1850-prime, hercules-djcontrol-inpulse-500, hercules-djcontrol-mix, hercules-djcontrol-starlight, reloop-mixtour-pro, reloop-rp-8000-mk2, native-instruments-traktor-kontrol-s4-mk3, native-instruments-traktor-kontrol-s2-mk3, native-instruments-traktor-kontrol-z2, numark-mixtrack-platinum-fx, numark-dj2go2-touch, numark-ns7, rane-performer, rane-four, rane-one-mkii, rane-one, rane-seventy-two-mkii, rane-sixty-one, roland-dj-808, allen-heath-xone-96, allen-heath-xone-92, allen-heath-xone-k2, mastersounds-radius-4v, technics-sl-1200mk7, technics-sl-1200mk2, stokyo-record-mate.
 
 Every flagship file present passed the checks.
 
@@ -202,7 +210,6 @@ Ranked by how far the body grew past the real size, then by how far parts ended 
 | ortofon-concorde-mkii | 58 x 18 | 75 x 60 | x4.31 | tight | 0 mm | 2 |
 | reloop-tape-2 | 103 x 14 | 103 x 60 | x4.29 | standard | 0 mm | 2 |
 | reloop-tape | 103 x 14 (sibling) | 103 x 60 | x4.29 | standard | 0 mm | 3 |
-| teenage-engineering-tx-6 | 90 x 62 | 145 x 99 | x2.57 | tight | 56 mm | 5 |
 | soundswitch-control-one | 78 x 26 (sibling) | 78 x 60 | x2.31 | standard | 0 mm | 1 |
 | denon-dj-ds1 | 78 x 26 (sibling) | 78 x 60 | x2.31 | compact | 0 mm | 1 |
 | audio-innovate-innofader-pro-2 | 78 x 26 | 78 x 60 | x2.31 | compact | 0 mm | 1 |
@@ -223,6 +230,7 @@ Ranked by how far the body grew past the real size, then by how far parts ended 
 | denon-dj-sc6000m-prime | 320 x 463 | 320 x 463 | x1.00 | tight | 262 mm | 8 |
 | reloop-beatpad-2 | 460 x 325 | 460 x 325 | x1.00 | tight | 259 mm | 15 |
 | numark-mixtrack-pro-fx | 536 x 246 | 552 x 253 | x1.06 | tight | 212 mm | 17 |
+| numark-ns4fx | 597 x 274 | 597 x 274 | x1.00 | tight | 225 mm | 21 |
 
 ## The look: what is taken from the research
 
@@ -231,7 +239,7 @@ Ranked by how far the body grew past the real size, then by how far parts ended 
 - Pads: grid, size, velocity, RGB, single colour (with the colour) or unlit, pad material (rubber, translucent, hard), light pad colour for white pads. Play and cue: button style and light colours when named.
 - Knobs and faders: cap style (aluminum, slim, fat, pointer, chroma) and cap colour on channel strips, master, mic and effects; fader cap style and colour; crossfader cap and colour; tempo cap colour; browse knob cap.
 - Screens: count, size and touch. Turntables: strobe, target light, platter colour, mat, tonearm shape and colour.
-- Accent colour in `look`: the light colour the unit's controls name most often (268 units have one; RGB and multi-colour lights do not count, the rest keep the builder's accent). Cap, button and pad colours in `look` when most rows agree; dark legends on light bodies.
+- Accent colour in `look`: the light colour the unit's controls name most often (270 units have one; RGB and multi-colour lights do not count, the rest keep the builder's accent). Cap, button and pad colours in `look` when most rows agree; dark legends on light bodies.
 
 ### Appearance traits the catalog cannot express yet
 
@@ -303,12 +311,11 @@ Mapped = the row became a builder part or a param of one. Approximated = the par
 - controls assumed from the kind of unit: 4 models
 - tonearm assumed: 4 models
 
-## Models whose body is more than 3% away from the real size (23)
+## Models whose body is more than 3% away from the real size (22)
 
 Fitting order: standard spacing when no part has to move far from its research position, then compact, then tight with smaller gaps; only when tight does not fit does the body grow (one side first, then both), and `x.gr` in data.json records by how many mm. 178 models have 8 or more mapped component rows; 6 of them are approximate only because the body grew.
 
 - Novation Dicer (pair): real 95 x 95 mm, built at 95 x 104 mm
-- Teenage Engineering TX-6 field mixer: real 90 x 62 mm, built at 145 x 99 mm
 - Faderfox DJ3 (micromodul): real 180 x 105 mm, built at 216 x 105 mm
 - IK Multimedia iRig Mix: real 210 x 110 mm, built at 210 x 137 mm
 - SoundSwitch Control One: real 78 x 26 mm (from a sibling), built at 78 x 60 mm
@@ -346,4 +353,4 @@ None.
 
 ## Price estimate against list price (information only)
 
-237 models have a list price in the research. Median of our estimate divided by list price: 1.41. Our estimate is a made-to-order price, so it is expected to sit above mass-produced gear.
+237 models have a list price in the research. Median of our estimate divided by list price: 1.43. Our estimate is a made-to-order price, so it is expected to sit above mass-produced gear.

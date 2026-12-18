@@ -159,7 +159,7 @@ describe('replicas of real layouts validate', () => {
 
 describe('the built-in templates are untouched', () => {
   const PRICES: Record<string, number> = {
-    'ctl-essentials': 960, 'ctl-performance': 1750, 'ctl-battle': 2100, 'ctl-pocket': 570, 'ply-club': 1110, 'ply-compact': 810,
+    'ctl-essentials': 960, 'ctl-performance': 1760, 'ctl-battle': 2120, /* round 12: body choices priced */  'ctl-pocket': 570, 'ply-club': 1110, 'ply-compact': 810,
     'mix-club': 900, 'mix-battle': 900, 'mix-rotary': 710, // R5-7: mix-battle is 10 mm wider so its sockets fit
   };
   for (const [id, price] of Object.entries(PRICES)) {

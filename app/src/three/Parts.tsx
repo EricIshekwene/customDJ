@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { useBuilder } from '../core/store';
 import { jogAngle } from '../play/store';
 import type { FaderPrim, JogPrim, Look, ResolvedPrimitive, TonearmPrim, XYPadPrim } from '../core/types';
-import { BOX, D2R, FLAT, cached, cachedBig, canvasTex, dimEnv, disc, lathe, live, makeCanvas, rng, rrBox, std, useHalo, useLed, wake } from './shared';
+import { BOX, D2R, FLAT, cached, cachedBig, canvasTex, dimEnv, disc, lathe, live, makeCanvas, rng, rrBox, std, useLed, wake } from './shared';
 import { brushedTex, grainTex, knurlTex, recordGrooveTex, recordLabelTex, screenTex } from './textures';
 
 const NS = { ns: 1 };
@@ -410,7 +410,7 @@ function xyTex(w: number, h: number, cols: number, rows: number, grid: boolean, 
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, c.width, c.height);
     ctx.scale(px, px);
     if (grid) {
-      // every LED glows softly through the smoked glass; the ones around the finger position burn brighter
+      // every LED shows softly through the smoked glass; the ones around the finger position are brighter
       const m = 6, tx = w * 0.62, ty = h * 0.4, fall = Math.max(w, h) * 0.3;
       for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
         const x = cols > 1 ? m + ((w - 2 * m) * i) / (cols - 1) : w / 2, y = rows > 1 ? m + ((h - 2 * m) * j) / (rows - 1) : h / 2;
@@ -457,7 +457,6 @@ export function XYPad({ p, look, k }: { p: XYPadPrim; look: Look; k: string }) {
   const led = useLed(color, lit && !screen, { key: k, base: '#050506', gain: grid ? 1.5 : 0.7, dim: 0, roughness: 0.08, coat: 1 });
   const tex = lit && !screen ? xyTex(w - 6, h - 6, cols, rows, grid, !!p.crosshair) : null;
   if (led.emissiveMap !== tex) { led.emissiveMap = tex; led.needsUpdate = true; }
-  const halo = useHalo(color, grid ? 0.5 : 0);
   const glass = screen
     ? cachedBig(`screenmat:fx:${Math.round(w - 6)}:${Math.round(h - 6)}:${color}`, () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#000', emissive: '#fff', emissiveMap: screenTex('fx', w - 6, h - 6, color), emissiveIntensity: 1.25, roughness: 0.2, clearcoat: 0.5, clearcoatRoughness: 0.06 }), 0.14))
     : lit ? led
@@ -468,7 +467,6 @@ export function XYPad({ p, look, k }: { p: XYPadPrim; look: Look; k: string }) {
       <mesh geometry={rrBox(w, h, 1.5, 3.4, 0.4, 2, 6)} material={cached('mat:bezel', () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#08080a', roughness: 0.22, clearcoat: 0.8 }), 0.3))} />
       <mesh geometry={FLAT} material={glass} position-y={1.56} scale={[w - 5.6, 1, h - 5.6]} userData={NS} />
       <mesh geometry={frameGeo(w - 0.2, h - 0.2, 3.3, 3)} material={std('xyframe', { color: '#1b1c20', metalness: 0.85, roughness: 0.34 })} position-y={1.1} />
-      {grid && <mesh geometry={FLAT} material={halo} position-y={2.6} scale={[w * 1.5, 1, h * 1.5]} userData={NS} renderOrder={3} />}
     </>
   );
 }

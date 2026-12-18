@@ -73,8 +73,16 @@ export function BuildCheckPill() {
   return (
     <button type="button" className="check-pill" data-tone={tone} onClick={openIssues} title={counts ? `${headline} · ${counts}` : headline} aria-label={`Build check: ${headline}${counts ? `, ${counts.replace(/ · /g, ', ')}` : ''}${total ? `, ${done} of ${total} essentials in place` : ''}. Open details`}>
       <Ring score={total ? (done / total) * 100 : 100} tone={tone} />
-      <span className="check-headline">{headline}</span>
-      {counts && <span className="check-notes num">{counts}</span>}
+      {/* round 12 (R10-6): the words always read in full. With counts the pill has two lines, the headline over the
+          counts, and a long count line breaks between its counts ("1 worth a look ·" / "2 suggestions"), never inside one */}
+      <span className="check-words">
+        <span className="check-headline">{headline}</span>
+        {counts && (
+          <span className="check-notes num">
+            {counts.split(' · ').map((c, i, all) => <span key={c} className="check-count">{c}{i < all.length - 1 ? ' ·' : ''}</span>)}
+          </span>
+        )}
+      </span>
     </button>
   );
 }

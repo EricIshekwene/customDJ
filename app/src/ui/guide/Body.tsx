@@ -14,6 +14,8 @@ import type { BaseKind, Chassis, ResolvedBuild } from '../../core/types';
 import { Slider } from '../controls/Slider';
 import { IconCheck, IconFit, IconSparkle, IconTarget } from '../icons';
 import { autoArrangeWithToast, fitBodyWithToast } from '../Toast';
+import { feetWords, roundFeetWords } from '../bodyWords';
+import type { FeetDrawn } from '../bodyWords';
 import { bodyCopy } from './flows';
 import type { BodyGroup } from './flows';
 import { viewStage } from './focus';
@@ -48,14 +50,17 @@ function SideArt({ h, deg = 0, rear = 'none', feet = 2, support }: { h: number; 
     </Art>
   );
 }
-/** low front view: the body on its feet */
-function FeetArt({ kind, legs }: { kind: 'none' | 'round' | 'wedge' | 'tall'; legs?: boolean }) {
+/** low front view: the body on its feet (round 12: pucks, end caps and blocks drawn as the model draws them) */
+function FeetArt({ kind, legs }: { kind: FeetDrawn; legs?: boolean }) {
   const y = kind === 'none' ? AH - 6 : kind === 'tall' ? AH - 15 : AH - 10;
   return (
     <Art>
       {table}
       <rect x="12" y={y - 14} width={AW - 24} height="14" rx="2.5" fill="var(--bg)" stroke="var(--text-2)" strokeWidth="1.3" />
       {kind === 'round' && [18, AW - 26].map((x) => <rect key={x} x={x} y={y} width="8" height="4" rx="2" fill="var(--accent)" />)}
+      {kind === 'puck' && [20, AW - 38].map((x) => <rect key={x} x={x} y={y} width="18" height="4" rx="2" fill="var(--accent)" />)}
+      {kind === 'blocks' && [15, AW - 29].map((x) => <rect key={x} x={x} y={y} width="14" height="4" rx="1" fill="var(--accent)" />)}
+      {kind === 'caps' && [8, AW - 14].map((x) => <rect key={x} x={x} y={y - 16} width="6" height="20" rx="1.5" fill="var(--accent)" />)}
       {kind === 'wedge' && [16, AW - 28].map((x) => <path key={x} d={`M${x} ${y} h12 l-2.5 4 h-7 Z`} fill="var(--accent)" />)}
       {kind === 'tall' && [19, AW - 22].map((x) => <rect key={x} x={x} y={y} width="3.5" height="9" rx="1.2" fill="var(--accent)" />)}
       {legs && <path d={`M22 ${y - 2} L16 ${AH - 6} M${AW - 22} ${y - 2} L${AW - 16} ${AH - 6}`} stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" />}
@@ -116,8 +121,14 @@ function PicTiles<T extends string | number>({ label, help, value, options, onPi
 /** One group of the chapter. Touching anything in it turns the model to the view that shows the change. */
 function Group({ id, view, title, hint, children }: { id: BodyGroup; view: StageView; title: string; hint: string; children: ReactNode }) {
   const look = (): void => viewStage(view, { again: false });
+  // round 12: a choice that changes the body's size makes the stage re-frame the whole unit; turn back to this view after it
+  const lookAfter = (e: React.MouseEvent): void => {
+    if (!(e.target as Element | null)?.closest?.('.choice-tile, .btn')) return;
+    const before = useBuilder.getState().build;
+    window.setTimeout(() => { if (useBuilder.getState().build !== before) viewStage(view); }, 420);
+  };
   return (
-    <section className="body-group" data-group={id} aria-label={title} onPointerDownCapture={look} onFocusCapture={look}>
+    <section className="body-group" data-group={id} aria-label={title} onPointerDownCapture={look} onFocusCapture={look} onClickCapture={lookAfter}>
       <header className="body-group-head">
         <div className="body-group-text">
           <h4 className="body-group-title">{title}</h4>
@@ -222,7 +233,10 @@ export function BodyChapter() {
   const preset = sectionPresetOf(build);
   const set = (patch: Partial<Chassis>, transient = false): void => a.setChassis(patch, transient);
   const noFeet = shape.feetHeight === 0;
-  const feetKind: 'none' | 'round' | 'wedge' | 'tall' = noFeet ? 'none' : shape.feet;
+  // round 12 (R10-7): the tiles name what the model draws: pucks, end caps or blocks under a round foot style
+  const feetNow = feetWords(chassis);
+  const feetKind: FeetDrawn = feetNow.drawn;
+  const roundWords = roundFeetWords(chassis);
   const legsOn = chassis.tilt > 0 && support.kind === 'legs';
   const ends: 'plain' | 'rails' | 'handles' = shape.endCaps === 'none' ? 'plain' : shape.endCaps;
   const cheeks = chassis.sideCheeks !== 'none';
@@ -295,7 +309,7 @@ export function BodyChapter() {
           label="Feet" param="feet rearLegs legs"
           options={[
             { value: 'none', label: 'None', hint: 'Sits on the table', art: <FeetArt kind="none" />, on: feetKind === 'none' },
-            { value: 'round', label: 'Round', hint: 'Rubber pads', art: <FeetArt kind="round" />, on: feetKind === 'round' },
+            { value: 'round', label: roundWords.label, hint: roundWords.hint, art: <FeetArt kind={roundWords.drawn} />, on: feetKind === 'round' || feetKind === 'puck' || feetKind === 'caps' || feetKind === 'blocks' },
             { value: 'wedge', label: 'Wedge', hint: 'Wide and grippy', art: <FeetArt kind="wedge" />, on: feetKind === 'wedge' },
             { value: 'tall', label: 'Tall', hint: 'Slim legs', art: <FeetArt kind="tall" />, on: feetKind === 'tall' },
             { value: 'legs', label: 'Rear legs', hint: legsOn ? 'Holding the slope' : 'Prop the back up', art: <FeetArt kind={feetKind === 'none' ? 'round' : feetKind} legs />, on: legsOn },

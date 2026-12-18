@@ -157,7 +157,7 @@ interface ActionSeed { id: string; title: string; subtitle: string; run: SearchR
 export const ACTIONS: ActionSeed[] = [
   { id: 'act:autoArrange', title: 'Auto arrange', subtitle: 'Tidy every part into a clean layout', run: { action: 'autoArrange' }, words: 'arrange tidy layout organise organize sort clean align' },
   { id: 'act:fitBody', title: 'Fit body to parts', subtitle: 'Trim the body to what the parts need', run: { action: 'fitBody' }, words: 'fit shrink trim body size resize chassis' },
-  { id: 'act:darkMode', title: 'Dark mode', subtitle: 'Dim the room and let the lights glow', run: { action: 'darkMode' }, words: 'dark night club light mode theme glow leds' },
+  { id: 'act:darkMode', title: 'Dark mode', subtitle: 'The app in dark colours; the unit looks the same', run: { action: 'darkMode' }, words: 'dark night light mode theme' },
   { id: 'act:play', title: 'Play', subtitle: 'Try the controls', run: { action: 'play' }, words: 'play try test demo perform music' },
   { id: 'act:savePicture', title: 'Save picture', subtitle: 'Download a picture of the build', run: { action: 'savePicture' }, words: 'save picture image photo screenshot download export png' },
   { id: 'act:startOver', title: 'Start over', subtitle: 'Pick a new starting point', run: { action: 'startOver' }, words: 'start over new reset restart clear begin again', chapter: 'review' },

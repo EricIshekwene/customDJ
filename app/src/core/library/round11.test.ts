@@ -5,12 +5,11 @@
 import { describe, expect, it } from 'vitest';
 import { OUTLIER, loadLibrary } from './index';
 
-/** units still built over 1.3x, each with the reason it cannot be fixed in the library files */
-const EXCEPTIONS: Record<string, string> = {
-  // six channel faders: the engine's fader body is 16 mm wide (core/primitives.ts FADER_BODY), so six need 101 mm or
-  // more; the carried 90 x 62 mm (an estimate) cannot hold them until the catalog has a mini fader
-  'teenage-engineering-tx-6': 'six faders need more width than the whole unit has',
-};
+/**
+ * units still built over 1.3x, each with the reason it cannot be fixed in the library files. Round 12: none left; the
+ * TX-6 is hand-laid at its carried 90 x 62 mm with the mini fader (core/BODY.md section 22), tested in round12.test.ts.
+ */
+const EXCEPTIONS: Record<string, string> = {};
 
 const FIXED = ['monster-go-dj', 'stokyo-record-mate', 'numark-dj2go2-touch', 'hercules-djcontrol-mix', 'hercules-djcontrol-starlight'];
 

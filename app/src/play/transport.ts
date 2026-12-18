@@ -178,13 +178,24 @@ export function nextRange(d: Deck, t: number): void {
   setRange(d, t, TEMPO_RANGES[(i + 1) % TEMPO_RANGES.length]);
 }
 
-/** SYNC: match the other deck's tempo (as far as this deck's range allows) and line the beats up. */
-export function sync(d: Deck, t: number, other: Deck): void {
-  setTempo(d, t, (bpm(other) / d.baseBpm - 1) / rangeOf(d));
+/**
+ * SYNC: match the other deck's tempo and line the beats up. Round 12 (R10-7): when the other deck's tempo lies past
+ * this deck's range the range widens to the next one that reaches it (6, 10, 16 %, wide), as club players do; the
+ * result says so (`widened`, the new range) and whether the tempo was reached at all.
+ */
+export function sync(d: Deck, t: number, other: Deck): { widened: number | null; reached: boolean } {
+  const need = bpm(other) / d.baseBpm - 1;
+  let widened: number | null = null;
+  if (Math.abs(need) > rangeOf(d) + 1e-9) {
+    const wider = TEMPO_RANGES.find((r) => r > rangeOf(d) && Math.abs(need) <= r + 1e-9) ?? TEMPO_RANGES[TEMPO_RANGES.length - 1];
+    if (wider > rangeOf(d)) { setRange(d, t, wider); widened = wider; }
+  }
+  setTempo(d, t, need / rangeOf(d));
   const mine = posAt(d, t);
   const delta = mod(posAt(other, t) - mine + 0.5, 1) - 0.5; // shortest way to the other deck's beat phase
   if (Math.abs(delta) > 1e-4) jump(d, t, mine + delta);
   d.synced = true;
+  return { widened, reached: Math.abs(need) <= rangeOf(d) + 1e-9 };
 }
 
 /* ---------- jog ---------- */

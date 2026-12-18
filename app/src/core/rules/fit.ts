@@ -403,7 +403,7 @@ const engravingOffPlate: Rule = rule('fit.engraving-off-plate', ALL_BASES, (r) =
     const shown = quoted(e, 18);
     const base = issue('fit.engraving-off-plate', {
       subject: e.id, severity: 'warning', category: 'fit',
-      title: shown ? `Engraving "${shown}" runs off the faceplate` : 'An engraving is off the faceplate',
+      title: e.art ? 'Your logo runs off the faceplate' : shown ? `Engraving "${shown}" runs off the faceplate` : 'An engraving is off the faceplate',
       detail: tooBig
         ? `At ${round1(e.size)} mm tall this text is about ${Math.round(Math.max(box.w, box.h))} mm long, more than the faceplate can hold, so the ends would be cut off. Make it smaller or shorten it in the Engrave step.`
         : 'Part of this text sits outside the edge of the faceplate, so it would be cut off. Move it back in or make it smaller in the Engrave step.',
@@ -424,7 +424,10 @@ function hiddenOnSurface(r: ResolvedBuild, e: Engraving): Issue | null {
   if (over.length === 0) return null;
   const surface = surfaceOf(e);
   const sockets = over.some((o) => o.kind === 'socket');
-  const others = [...new Set(over.filter((o) => o.kind !== 'socket').map((o) => o.label))];
+  // a real part or control is named before what stands round it (a framed plate, an end cap)
+  const named = over.filter((o) => o.kind !== 'socket');
+  const real = named.filter((o) => o.moduleId);
+  const others = [...new Set((real.length ? real : named).map((o) => o.label))];
   const what = [sockets ? 'the sockets' : '', others.length === 1 ? others[0] : others.length > 1 ? `${others.length} controls` : ''].filter(Boolean).join(' and ');
   const shown = quoted(e);
   const where = surfaceInfo(r.build, surface)?.label.toLowerCase() ?? 'this surface';
@@ -441,7 +444,7 @@ function hiddenOnSurface(r: ResolvedBuild, e: Engraving): Issue | null {
   }
   const base = issue('fit.engraving-hidden', {
     subject: e.id, severity: 'warning', category: 'fit', moduleIds: [...new Set(over.flatMap((o) => (o.moduleId ? [o.moduleId] : [])))],
-    title: `${shown ? `"${shown}"` : e.art ? 'Your picture' : 'An engraving'} sits on ${what}`,
+    title: `${e.art ? 'Your logo' : shown ? `"${shown}"` : 'An engraving'} sits on ${what}`,
     detail: sockets
       ? `The sockets on the ${where} would cut through this engraving. Move it to a clear spot on the ${where} or make it smaller in the Engraving chapter.`
       : `Part of this engraving sits under ${others.length === 1 ? others[0] : others.slice(0, 3).join(', ')}, so it would be covered. Move it to a clear spot or make it smaller in the Engraving chapter.`,
@@ -464,7 +467,7 @@ const engravingHidden: Rule = rule('fit.engraving-hidden', ALL_BASES, (r) => {
     const free = freeSpotFor(r, e);
     const base = issue('fit.engraving-hidden', {
       subject: e.id, severity: 'warning', category: 'fit', moduleIds: over.map((m) => m.placed.id),
-      title: `${shown ? `"${shown}"` : 'An engraving'} is hidden under ${names.length === 1 ? names[0] : `${names.length} parts`}`,
+      title: `${e.art ? 'Your logo' : shown ? `"${shown}"` : 'An engraving'} is hidden under ${names.length === 1 ? names[0] : `${names.length} parts`}`,
       detail: `Part of this engraving sits under ${names.length === 1 ? names[0] : names.slice(0, 3).join(', ')}, so the controls would cover it. Move it to open space or make it smaller in the Engrave step.`,
     });
     const fix: LabelledFix | undefined = free

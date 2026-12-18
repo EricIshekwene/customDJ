@@ -394,7 +394,7 @@ describe("'battery' power and MIDI sockets", () => {
   });
 });
 
-describe('R4-1: a build holds 80 parts', () => {
+describe('R4-1: a build holds MAX_MODULES parts', () => {
   const fill = (b: Build, n: number): Build => {
     let cur = b;
     while (cur.modules.length < n) {
@@ -422,8 +422,8 @@ describe('R4-1: a build holds 80 parts', () => {
     expect(addBundleToBuild({ ...full, modules: full.modules.slice(0, MAX_MODULES - 4) }, parts, 5)?.ids).toHaveLength(4);
   });
 
-  it('the store says why: "A build can hold 80 parts. Remove one to add another."', { timeout: 60_000 }, () => {
-    expect(FULL_MESSAGE).toBe('A build can hold 80 parts. Remove one to add another.');
+  it('the store says why: "A build can hold N parts. Remove one to add another."', { timeout: 60_000 }, () => {
+    expect(FULL_MESSAGE).toBe(`A build can hold ${MAX_MODULES} parts. Remove one to add another.`);
     const st = (): ReturnType<typeof useBuilder.getState> => useBuilder.getState();
     st().startFrom(full);
     const start = st().build;

@@ -349,6 +349,31 @@ const heights = (base: string): string => { const a = recs.filter((r) => r.s ===
 
 lines.push('# Library coverage', '');
 {
+  // round 12 (LIB12): the round 10 user test's real-unit findings, counted from this run's data
+  const byId = (id: string): LibraryRecord | undefined => recs.find((q) => q.i === id);
+  const glossTops = recs.filter((q) => q.x.ch?.faceFinish === 'gloss').map((q) => q.i);
+  lines.push('## Round 12: real units look like the real thing (LIB12)', '');
+  lines.push(`- **Colour (Kontrol S8 style read light grey)**: the converter took "glossy display windows" for a gloss top plate, and the stage draws a gloss top as a mirror of the white studio from the top camera (a black top reads grey, a red one pink). A gloss on a display, window, strip or key no longer counts; a real gloss top is drawn satin, in plastic when the unit is plastic. Units with a gloss top plate now: ${glossTops.length}${glossTops.length ? ` (${glossTops.join(', ')})` : ''}. Every unit's top colour was checked against the first colour of its record: the only difference is rane-one-mkii (record "white", black on purpose since the round 7 user test).`);
+  const relaid: Array<[string, number]> = [['numark-ns7', 11], ['rane-sixty-one', 4], ['native-instruments-traktor-kontrol-z2', 4]];
+  lines.push(`- **Sparse units hand-laid** (from memory and the carried size, no picture): ${relaid.map(([id, was]) => { const q = byId(id); return q ? `${id} ${was} -> ${q.p} parts at ${q.w} x ${q.dp} mm` : `${id} missing`; }).join('; ')}.`);
+  const tx = byId('teenage-engineering-tx-6');
+  if (tx) lines.push(`- **TX-6 at its carried size**: ${tx.w} x ${tx.dp} mm (carried ${tx.x.tw} x ${tx.x.td}), six mini faders (core/BODY.md section 22) at 11 mm pitch under three knob rows.`);
+  lines.push('- **Xone:92 and Xone:96**: the knob column above each fader-only strip is that channel\'s gain, EQ and sends (knob bank role `eq`), so the build knows every channel has a trim: no more "Channels 1 to 4 have no trim" under four full strips.');
+  const limited: string[] = [];
+  for (const q of recs.filter((x) => !x.hd)) {
+    try { const v = validate(resolveBuild(buildRecord(q).build), { vet: false }); if (v.tone === 'limits') limited.push(`${q.i} (${v.limits.length ? v.limits.join('; ') : 'an optional row: ' + v.checklist.filter((c) => c.state === 'optional').map((c) => c.id).join(', ')})`); } catch { /* reported below */ }
+  }
+  lines.push(`- **"Playable, with limits"** with only suggestions in the list (${limited.length} units): ${limited.join('; ')}. Each is what the real unit lacks (no jog or no pitch fader, no mixer on a deck controller, no play key on an add-on), so the data stays, with two catalog gaps: the S8 and Twitch strips do nudge (their records say "replaces the jog wheel: slide to nudge") but the needle-search strip cannot say so, and their tempo encoders have no part that counts as tempo control. The headline and the list disagree because the rules file a limit under "suggestions" (reported to the rules owner).`);
+  // the Performer and Four styles are near-identical boards: where their estimates part
+  const priced = (['rane-performer', 'rane-four'] as const).map((id) => { const q = byId(id); return q ? priceBuild(resolveBuild(buildRecord(q).build)) : undefined; });
+  if (priced[0] && priced[1]) {
+    const line = (pb: NonNullable<typeof priced[0]>, re: RegExp): number => pb.lines.filter((l) => re.test(l.label)).reduce((t, l) => t + l.cost, 0);
+    const drivers = [['motorised platters against jog wheels', /platter|jog wheel/i], ['magnetic against standard line faders', /line faders/i], ['top panels', /top panel/i]] as const;
+    lines.push(`- **Price, Performer style against Four style** (information; pricing is not the library's): $${priced[0].total.toLocaleString("en-US")} against $${priced[1].total.toLocaleString("en-US")} est. (the real ones list about $2,200 and $1,800). Parts differ by $${Math.round(priced[0].parts - priced[1].parts)} and the margin roughly doubles that: ${drivers.map(([what, re]) => `${what} ${Math.round(line(priced[0]!, re) - line(priced[1]!, re)) >= 0 ? '+' : '−'}$${Math.abs(Math.round(line(priced[0]!, re) - line(priced[1]!, re)))}`).join(', ')}.`);
+  }
+  lines.push('');
+}
+{
   // round 8: what the hand-laid units carry now (counted from this run's data)
   const hand = recs.filter((q) => q.x.hl);
   const withPanels = hand.filter((q) => (q.x.ch.sections?.length ?? 0) > 0);

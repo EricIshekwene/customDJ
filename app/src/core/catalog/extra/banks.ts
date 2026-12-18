@@ -11,6 +11,8 @@ import type { ButtonPrim, Capability, EncoderPrim, FaderPrim, KnobPrim, LayoutCo
 import { bool, color, colorOr, num, opt, range, select, str, text, toggle } from '../helpers';
 import { clamp, finish, oneOf } from '../deck/shared';
 import { PART_MAX_D, PART_MAX_W } from '../spacing';
+import { faderSizeParam, miniOf } from '../mixer/kit';
+import { faderBody, faderEnd } from '../../primitives';
 
 export const BANK_MAX_ROWS = 8;
 export const BANK_MAX_COLS = 16;
@@ -379,7 +381,8 @@ export const faderBank: ModuleDef = {
       opt('60', '60 mm', 'The usual length.'), opt('100', '100 mm', 'Long throw for fine moves.'), opt('custom', 'Custom'),
     ], { help: 'How far each fader slides.' }),
     range('travelMm', 'Exact fader travel', 'Size', 60, 20, 125, 1, 'mm', { visibleIf: { key: 'travel', in: ['custom'] } }),
-    range('pitch', 'Distance between faders', 'Size', 26, 18, 60, 1, 'mm', { help: 'Centre to centre. 26 mm leaves a finger of room each side.' }),
+    range('pitch', 'Distance between faders', 'Size', 26, 12, 60, 1, 'mm', { help: 'Centre to centre. 26 mm leaves a finger of room each side.' }),
+    faderSizeParam(),
     select('orientation', 'Direction', 'Layout', 'vertical', [opt('vertical', 'Up and down'), opt('horizontal', 'Side to side', 'Faders stacked front to back.')], { level: 'advanced' }),
     select('cap', 'Fader caps', 'Look', 'line', [opt('line', 'Standard'), opt('fat', 'Fat', 'Wide and easy to grab.'), opt('slim', 'Slim', 'Narrow, for fingertip moves.')]),
     select('tech', 'Fader type', 'Feel', 'carbon', [
@@ -400,14 +403,16 @@ export const faderBank: ModuleDef = {
     const horizontal = str(p, 'orientation', 'vertical') === 'horizontal';
     const scale = bool(p, 'scale');
     // `spacing` used to be this number (round 5 builds): a numeric value there still sets the pitch
-    const spacing0 = clamp(typeof p.spacing === 'number' ? p.spacing : num(p, 'pitch', 26), scale ? 26 : 18, 80);
+    // round 12: a mini fader (10 mm body) lets pocket units pack their faders closer
+    const mini = miniOf(p); const body = faderBody(mini);
+    const spacing0 = clamp(typeof p.spacing === 'number' ? p.spacing : num(p, 'pitch', 26), (scale ? 10 : 2) + body, 80);
     // R4-11: sixteen faders stacked front to back would be deeper than the largest body
-    const fit = fitCells(Math.round(clamp(num(p, 'count', 8), 1, 16)), 16, spacing0 - 16, horizontal ? PART_MAX_D : PART_MAX_W, scale ? 10 : 2);
-    const count = fit.n; const spacing = 16 + fit.gap;
+    const fit = fitCells(Math.round(clamp(num(p, 'count', 8), 1, 16)), body, spacing0 - body, horizontal ? PART_MAX_D : PART_MAX_W, scale ? 10 : 2);
+    const count = fit.n; const spacing = body + fit.gap;
     const buttons = oneOf(str(p, 'buttons', 'none'), ['none', 'below', 'above'] as const, 'none');
     const job = roleOf(p, ctx, 1, count, FADER_ROLES);
     const channelFaders = str(p, 'role', 'generic') === 'channel-faders';
-    const len = travel + 18;
+    const len = travel + faderEnd(mini) * 2;
     const prims: Primitive[] = [];
     const cells = Array.from({ length: count }, (_, i) => job.cell(0, i, i + 1));
     const anyLegendAbove = !horizontal && cells.some((c) => Boolean(c.legend));
@@ -415,13 +420,13 @@ export const faderBank: ModuleDef = {
     const slotLight = SLOT_LIGHTS[str(p, 'slotLight', 'none')];
     for (let i = 0; i < count; i++) {
       const n = i + 1;
-      const along = i * spacing + 8;
+      const along = i * spacing + body / 2;
       const cell = cells[i];
       const f: FaderPrim = {
         id: `fader-${n}`, kind: 'fader', x: horizontal ? len / 2 : along, y: horizontal ? along : len / 2, travel,
         orientation: horizontal ? 'horizontal' : 'vertical', cap: oneOf(str(p, 'cap', 'line'), FADER_CAPS, 'line'),
         tech: oneOf(str(p, 'tech', 'carbon'), FADER_TECHS, 'carbon'), value: 0.7, scale, capColor: colorOr(p, 'capColor'),
-        role: cell.role, legend: cell.legend, legendPos: cell.legend ? (horizontal ? 'left' : 'above') : 'none',
+        role: cell.role, legend: cell.legend, legendPos: cell.legend ? (horizontal ? 'left' : 'above') : 'none', ...mini,
       };
       if (scale && bool(p, 'scaleNumbers')) f.scaleNumbers = 'level';
       if (slotLight) f.slotLight = slotLight;
@@ -441,7 +446,7 @@ export const faderBank: ModuleDef = {
       for (const e of job.providesFor) e.caps = [...e.caps, 'mix.cue'];
       if (job.provides.includes('mix.channelFader')) job.provides.push('mix.cue');
     }
-    return close(prims, horizontal ? len : (count - 1) * spacing + 16, str(p, 'title'), ['ctl.faders'], ctx, job);
+    return close(prims, horizontal ? len : (count - 1) * spacing + body, str(p, 'title'), ['ctl.faders'], ctx, job);
   },
 };
 

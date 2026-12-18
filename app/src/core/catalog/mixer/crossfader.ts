@@ -1,6 +1,6 @@
 import type { ModuleDef } from '../../types';
 import { bool, color, colorOr, opt, range, select, toggle } from '../helpers';
-import { FADER_TECHS, faderTechParam, finish, hgroup, item, pick, presetOr, vgroup } from './kit';
+import { FADER_TECHS, faderSizeParam, faderTechParam, finish, hgroup, item, miniOf, pick, presetOr, vgroup } from './kit';
 import type { Item } from './kit';
 
 /** clear faceplate left and right of the slot so the hand has room to cut */
@@ -23,6 +23,7 @@ export const crossfader: ModuleDef = {
       opt('custom', 'Custom'),
     ], { help: 'How far the crossfader travels from side to side.' }),
     range('travelMm', 'Exact travel', 'Size', 45, 20, 75, 1, 'mm', { visibleIf: { key: 'travel', in: ['custom'] } }),
+    faderSizeParam(),
     faderTechParam('tech', 'Fader type', 'conductive-plastic'),
     select('cap', 'Cap', 'Feel', 'cross', [
       opt('cross', 'Crossfader cap', 'Low and wide, made for fast cuts'),
@@ -53,9 +54,11 @@ export const crossfader: ModuleDef = {
     const fader = item({
       id: 'xfader', kind: 'fader', travel, orientation: 'horizontal', cap: pick(p, 'cap', ['cross', 'fat', 'slim'] as const, 'cross'),
       tech: pick(p, 'tech', FADER_TECHS, 'conductive-plastic'), value: 0.5, scale: true, capColor: colorOr(p, 'capColor'),
-      role: 'xfader', legendPos: 'none',
+      role: 'xfader', legendPos: 'none', ...miniOf(p),
     });
+    // a pocket mixer's mini crossfader leaves less room either side (its whole body is pocket sized)
+    const handRoom = miniOf(p).mini ? 12 : HAND_ROOM;
     const root = vgroup([extras.length > 0 && hgroup(extras, 6, 20), fader], 8);
-    return finish(root, ['mix.crossfader'], ctx, { minW: fader.w + HAND_ROOM * 2 });
+    return finish(root, ['mix.crossfader'], ctx, { minW: fader.w + handRoom * 2 });
   },
 };

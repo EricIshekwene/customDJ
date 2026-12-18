@@ -28,6 +28,11 @@ const LOCAL_PREFIX = 'gear-builder.art.';
 
 export type ArtKind = 'png' | 'jpeg' | 'webp' | 'svg';
 
+/** the largest picture decoded at all: about 40 megapixels (a bigger one can stall or crash a phone browser) */
+export const ART_MAX_PIXELS = 40_000_000;
+/** and no side longer than this (a canvas limit in some browsers) */
+export const ART_MAX_SIDE = 16_384;
+
 /** The person's picture once it is decoded: a canvas at most 1024 px, its name and whether it has see-through parts. */
 export interface LoadedArt {
   id: string;
@@ -41,7 +46,16 @@ export interface LoadedArt {
 
 export type ArtStatus = 'none' | 'loading' | 'ready' | 'missing';
 
-export type PickResult = { ok: true; art: LoadedArt } | { ok: false; message: string };
+/**
+ * `stored`: 'device' = saved in this browser (it is there after a reload); 'visit' = the browser did not let the
+ * builder save it, so it is kept only until the page closes.
+ */
+export type PickResult = { ok: true; art: LoadedArt; stored: 'device' | 'visit' } | { ok: false; message: string };
+
+/** what to tell the person when a picture could only be kept for this visit */
+export const ART_VISIT_ONLY = 'This picture is kept only until you close the page. Your browser did not let the builder save it.';
+/** an SVG the browser draws but will not let the builder read back (it has HTML inside) */
+export const ART_SVG_REFUSED = 'That SVG has parts the builder cannot draw. Save it as a PNG and pick that.';
 
 /* ------------------------------------------------------------------ */
 /* checks and ids (pure, tested in node)                                */
@@ -58,10 +72,8 @@ export function artKindOf(file: { name: string; type?: string }): ArtKind | null
   return null;
 }
 
-const mb = (bytes: number): string => {
-  const v = bytes / (1024 * 1024);
-  return `${v >= 10 ? Math.round(v) : Math.round(v * 10) / 10} MB`;
-};
+/** megabytes with one decimal, rounded up so a file over the limit never reads as the limit itself */
+const mb = (bytes: number): string => `${Math.ceil((bytes / (1024 * 1024)) * 10) / 10} MB`;
 
 /** Plain words for a file the app will not take, or null when it is fine. */
 export function checkArtFile(file: { name: string; size: number; type?: string }): string | null {
@@ -69,6 +81,58 @@ export function checkArtFile(file: { name: string; size: number; type?: string }
   if (file.size > ART_MAX_BYTES) return `That file is ${mb(file.size)}. Pick one under 10 MB.`;
   if (file.size === 0) return 'That file is empty. Pick another picture.';
   return null;
+}
+
+/**
+ * Round 12 (R6-1): an SVG with HTML inside (`<foreignObject>`, as diagrams.net and many editors export) taints any
+ * canvas it is drawn on, so it is refused before it is drawn. The text is only searched, never put into the page.
+ */
+export function svgRefusal(text: string): string | null {
+  return /<\s*(?:[a-z0-9_-]+:)?foreignObject\b/i.test(text) ? ART_SVG_REFUSED : null;
+}
+
+/**
+ * Round 12 (R6-8): the picture's size in pixels read from the first bytes of a PNG, JPEG or WebP file, without
+ * decoding it; null when the header cannot be read (the decoder then decides).
+ */
+export function imageHeaderSize(b: Uint8Array): { w: number; h: number } | null {
+  const u16be = (i: number): number => (b[i] << 8) | b[i + 1];
+  const u16le = (i: number): number => b[i] | (b[i + 1] << 8);
+  const u24le = (i: number): number => b[i] | (b[i + 1] << 8) | (b[i + 2] << 16);
+  const u32be = (i: number): number => ((b[i] << 24) >>> 0) + ((b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]);
+  const ascii = (i: number, n: number): string => String.fromCharCode(...b.subarray(i, i + n));
+  // PNG: the IHDR chunk comes first
+  if (b.length >= 24 && b[0] === 0x89 && ascii(1, 3) === 'PNG' && ascii(12, 4) === 'IHDR') return { w: u32be(16), h: u32be(20) };
+  // JPEG: walk the markers to the first start-of-frame
+  if (b.length >= 4 && b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < b.length) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1];
+      if (m === 0xff) { i++; continue; }
+      if (m === 0xd8 || m === 0x01 || (m >= 0xd0 && m <= 0xd7)) { i += 2; continue; }
+      const len = u16be(i + 2);
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { w: u16be(i + 7), h: u16be(i + 5) };
+      if (len < 2) return null;
+      i += 2 + len;
+    }
+    return null;
+  }
+  // WebP: RIFF....WEBP and a VP8, VP8L or VP8X chunk
+  if (b.length >= 30 && ascii(0, 4) === 'RIFF' && ascii(8, 4) === 'WEBP') {
+    const c = ascii(12, 4);
+    if (c === 'VP8X') return { w: u24le(24) + 1, h: u24le(27) + 1 };
+    if (c === 'VP8L' && b[20] === 0x2f) { const v = b[21] | (b[22] << 8) | (b[23] << 16) | (b[24] << 24); return { w: (v & 0x3fff) + 1, h: ((v >>> 14) & 0x3fff) + 1 }; }
+    if (c === 'VP8 ') return { w: u16le(26) & 0x3fff, h: u16le(28) & 0x3fff };
+  }
+  return null;
+}
+
+/** Plain words for a picture too big to decode, or null when it is fine. */
+export function checkArtPixels(w: number, h: number): string | null {
+  if (!(w > 0) || !(h > 0)) return null;
+  if (w * h <= ART_MAX_PIXELS && Math.max(w, h) <= ART_MAX_SIDE) return null;
+  return `That picture is ${w} x ${h} px. Pick one under 8000 px on its long side.`;
 }
 
 /** `art-` and a 64-bit FNV-1a hash of the bytes in base 36: the same picture always gets the same id. */
@@ -98,8 +162,8 @@ export interface ArtPlacement {
   scale: number;
 }
 
-/** the skin as this module reads it: the placement fields are optional extras on `chassis.skin` */
-export type ArtSkin = Chassis['skin'] & { fit?: 'cover' | 'contain'; posX?: number; posY?: number };
+/** the skin with its picture placement (`fit`, `posX`, `posY`, `scale` are fields of `Chassis['skin']`) */
+export type ArtSkin = Chassis['skin'];
 
 const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
 const finite = (v: unknown, d: number): number => (typeof v === 'number' && Number.isFinite(v) ? v : d);
@@ -131,12 +195,30 @@ export function artRect(W: number, H: number, iw: number, ih: number, p: ArtPlac
 /* the picture store                                                    */
 /* ------------------------------------------------------------------ */
 
+/** one-colour marks, per picture and colour (see `artMask`) */
+const masks = new Map<string, HTMLCanvasElement>();
+
 interface Stored { id: string; name: string; w: number; h: number; alpha: boolean; blob?: Blob; url?: string; at: number }
 
+/** at most this many decoded pictures are kept in memory; the oldest unused one is let go and read again when asked */
+const LOADED_MAX = 8;
 const loaded = new Map<string, LoadedArt>();
 const status = new Map<string, ArtStatus>();
+/** where each picture picked in this visit was kept */
+const keptWhere = new Map<string, 'device' | 'visit'>();
 const listeners = new Set<() => void>();
 let version = 0;
+
+function remember(art: LoadedArt): void {
+  loaded.delete(art.id);
+  loaded.set(art.id, art);
+  while (loaded.size > LOADED_MAX) {
+    const old = loaded.keys().next().value as string;
+    loaded.delete(old);
+    status.delete(old); // asked again, it loads again from this device
+    for (const k of [...masks.keys()]) if (k.startsWith(`${old}|`)) masks.delete(k);
+  }
+}
 
 function changed(): void {
   version += 1;
@@ -173,14 +255,23 @@ function db(): Promise<IDBDatabase | null> {
 }
 const memory = new Map<string, Stored>();
 
-async function putStored(rec: Stored): Promise<'device' | 'visit'> {
+/** a data URL the builder made itself (never a link that would make the page fetch something) */
+const isPictureUrl = (u: unknown): u is string => typeof u === 'string' && /^data:image\/(png|jpeg|webp);base64,/.test(u);
+
+/**
+ * Saves a picture on this device: the PNG in IndexedDB, or where that is missing or fails, a data URL in localStorage
+ * while it stays under the cap (`makeUrl` is only called then). A record with no pixels is never saved. 'visit' = it
+ * is only in memory until the page closes.
+ */
+async function putStored(rec: Stored, makeUrl: () => string | undefined): Promise<'device' | 'visit'> {
   memory.set(rec.id, rec);
-  const d = await db();
-  if (d) {
+  const d = rec.blob ? await db() : null;
+  if (d && rec.blob) {
+    const { url: _u, ...withBlob } = rec; void _u;
     const ok = await new Promise<boolean>((resolve) => {
       try {
         const tx = d.transaction(STORE, 'readwrite');
-        tx.objectStore(STORE).put(rec);
+        tx.objectStore(STORE).put(withBlob);
         tx.oncomplete = () => resolve(true);
         tx.onerror = () => resolve(false);
         tx.onabort = () => resolve(false);
@@ -190,15 +281,17 @@ async function putStored(rec: Stored): Promise<'device' | 'visit'> {
   }
   // no IndexedDB: localStorage, while the picture and the whole set stay under the cap
   try {
-    if (typeof localStorage !== 'undefined' && rec.url && rec.url.length <= ART_LOCAL_ONE) {
+    const url = rec.url ?? makeUrl();
+    if (typeof localStorage !== 'undefined' && isPictureUrl(url) && url.length <= ART_LOCAL_ONE) {
+      memory.set(rec.id, { ...rec, url });
       let total = 0;
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
         if (k && k.startsWith(LOCAL_PREFIX) && k !== LOCAL_PREFIX + rec.id) total += (localStorage.getItem(k) ?? '').length;
       }
-      if (total + rec.url.length <= ART_LOCAL_TOTAL) {
+      if (total + url.length <= ART_LOCAL_TOTAL) {
         const { blob: _b, ...rest } = rec; void _b;
-        localStorage.setItem(LOCAL_PREFIX + rec.id, JSON.stringify(rest));
+        localStorage.setItem(LOCAL_PREFIX + rec.id, JSON.stringify({ ...rest, url }));
         return 'device';
       }
     }
@@ -227,6 +320,49 @@ async function getStored(id: string): Promise<Stored | null> {
   return null;
 }
 
+/** every picture id saved on this device (IndexedDB and localStorage) */
+async function storedIds(): Promise<string[]> {
+  const out = new Set<string>(memory.keys());
+  const d = await db();
+  if (d) {
+    const keys = await new Promise<IDBValidKey[]>((resolve) => {
+      try {
+        const req = d.transaction(STORE, 'readonly').objectStore(STORE).getAllKeys();
+        req.onsuccess = () => resolve(req.result ?? []);
+        req.onerror = () => resolve([]);
+      } catch { resolve([]); }
+    });
+    for (const k of keys) if (typeof k === 'string') out.add(k);
+  }
+  try {
+    if (typeof localStorage !== 'undefined') for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(LOCAL_PREFIX)) out.add(k.slice(LOCAL_PREFIX.length));
+    }
+  } catch { /* blocked */ }
+  return [...out];
+}
+
+/** Takes a picture off this device (IndexedDB, localStorage and memory). */
+export async function forgetArtwork(id: string): Promise<void> {
+  memory.delete(id); loaded.delete(id); status.delete(id); keptWhere.delete(id);
+  for (const k of [...masks.keys()]) if (k.startsWith(`${id}|`)) masks.delete(k);
+  const d = await db();
+  if (d) await new Promise<void>((resolve) => {
+    try { const tx = d.transaction(STORE, 'readwrite'); tx.objectStore(STORE).delete(id); tx.oncomplete = () => resolve(); tx.onerror = () => resolve(); tx.onabort = () => resolve(); } catch { resolve(); }
+  });
+  try { if (typeof localStorage !== 'undefined') localStorage.removeItem(LOCAL_PREFIX + id); } catch { /* blocked */ }
+  changed();
+}
+
+/** Takes every picture off this device that none of `keep` uses (the builds still around). Returns how many went. */
+export async function forgetUnusedArtwork(keep: Iterable<string>): Promise<number> {
+  const used = new Set(keep);
+  const gone = (await storedIds()).filter((id) => !used.has(id));
+  for (const id of gone) await forgetArtwork(id);
+  return gone.length;
+}
+
 /* decoding: everything through an <img> or createImageBitmap, drawn onto a canvas */
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -238,7 +374,14 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-/** draws a decoded picture into a canvas at most ART_MAX_PX and says whether it has see-through parts */
+/** thrown when the browser will not let the builder read a picture back (an SVG with HTML inside) */
+class TaintedError extends Error { constructor() { super('tainted'); } }
+
+/**
+ * Draws a decoded picture into a canvas at most ART_MAX_PX and says whether it has see-through parts. A picture the
+ * browser will not let the page read back (it taints the canvas) is refused here, so it can never reach the shared
+ * faceplate canvas (R6-1).
+ */
 function rasterise(src: CanvasImageSource, sw: number, sh: number): { canvas: HTMLCanvasElement; alpha: boolean } {
   const { w, h } = fitWithin(sw, sh);
   const canvas = document.createElement('canvas');
@@ -247,17 +390,25 @@ function rasterise(src: CanvasImageSource, sw: number, sh: number): { canvas: HT
   if (!ctx) throw new Error('canvas');
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(src, 0, 0, w, h);
-  let alpha = false;
-  try {
-    const d = ctx.getImageData(0, 0, w, h).data;
-    let clear = 0;
-    for (let i = 3; i < d.length; i += 16) if (d[i] < 245) clear++;
-    alpha = clear > (d.length / 16) * 0.02;
-  } catch { /* a tainted canvas cannot be read: treat as opaque */ }
+  let d: Uint8ClampedArray;
+  try { d = ctx.getImageData(0, 0, w, h).data; } catch { throw new TaintedError(); }
+  let clear = 0;
+  for (let i = 3; i < d.length; i += 16) if (d[i] < 245) clear++;
+  const alpha = clear > (d.length / 16) * 0.02;
+  clean.add(canvas);
   return { canvas, alpha };
 }
 
-async function decodeFile(file: Blob, kind: ArtKind): Promise<{ canvas: HTMLCanvasElement; alpha: boolean }> {
+/** canvases this module drew and read back: safe to draw on any other canvas */
+const clean = new WeakSet<HTMLCanvasElement>();
+/** True when the picture can be drawn on a shared canvas without tainting it (every picture this module hands out). */
+export function artIsClean(art: LoadedArt | null | undefined): art is LoadedArt {
+  if (!art) return false;
+  if (clean.has(art.image)) return true;
+  try { art.image.getContext('2d')?.getImageData(0, 0, 1, 1); clean.add(art.image); return true; } catch { return false; }
+}
+
+async function decodeFile(file: Blob, kind: ArtKind, size?: { w: number; h: number } | null): Promise<{ canvas: HTMLCanvasElement; alpha: boolean }> {
   if (kind === 'svg') {
     // the SVG is only ever an image source: no markup goes into the page, scripts and outside links do not run
     const url = URL.createObjectURL(new Blob([file], { type: 'image/svg+xml' }));
@@ -271,10 +422,13 @@ async function decodeFile(file: Blob, kind: ArtKind): Promise<{ canvas: HTMLCanv
     } finally { URL.revokeObjectURL(url); }
   }
   if (typeof createImageBitmap === 'function') {
+    let bmp: ImageBitmap | null = null;
     try {
-      const bmp = await createImageBitmap(file);
-      try { return rasterise(bmp, bmp.width, bmp.height); } finally { bmp.close?.(); }
-    } catch { /* fall back to an <img> */ }
+      // a big picture is scaled down while it is decoded, so the full size never sits in memory
+      const t = size && Math.max(size.w, size.h) > ART_MAX_PX ? fitWithin(size.w, size.h) : null;
+      bmp = t ? await createImageBitmap(file, { resizeWidth: t.w, resizeHeight: t.h, resizeQuality: 'high' }) : await createImageBitmap(file);
+    } catch { bmp = null; /* fall back to an <img> */ }
+    if (bmp) { try { return rasterise(bmp, bmp.width, bmp.height); } finally { bmp.close?.(); } }
   }
   const url = URL.createObjectURL(file);
   try {
@@ -287,7 +441,7 @@ const canvasBlob = (c: HTMLCanvasElement): Promise<Blob | null> => new Promise((
   try { c.toBlob((b) => resolve(b), 'image/png'); } catch { resolve(null); }
 });
 
-/** the plain name of a file, without its extension, kept short */
+/** the plain name of a file, without its extension, kept short. It stays on this device: never put it in a build. */
 export function artName(fileName: string): string {
   const base = fileName.replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ').trim();
   return (base || 'Your picture').slice(0, 40);
@@ -295,7 +449,8 @@ export function artName(fileName: string): string {
 
 /**
  * Takes a file the person picked: checks it, decodes it here, scales it down, stores it on this device and returns
- * the loaded picture (its `id` goes into the build). Never throws; refusals come back in plain words.
+ * the loaded picture (its `id` goes into the build) and whether it was saved or is kept for this visit only. Never
+ * throws; refusals come back in plain words.
  */
 export async function pickArtwork(file: File): Promise<PickResult> {
   const refused = checkArtFile(file);
@@ -304,31 +459,48 @@ export async function pickArtwork(file: File): Promise<PickResult> {
   const kind = artKindOf(file)!;
   let bytes: Uint8Array;
   try { bytes = new Uint8Array(await file.arrayBuffer()); } catch { return { ok: false, message: 'That file could not be read. Pick it again.' }; }
+  if (kind === 'svg') {
+    // read as text only to look for HTML inside; the text never goes into the page
+    let text = '';
+    try { text = new TextDecoder().decode(bytes); } catch { text = ''; }
+    const no = svgRefusal(text);
+    if (no) return { ok: false, message: no };
+  }
+  const size = kind === 'svg' ? null : imageHeaderSize(bytes);
+  const tooBig = size ? checkArtPixels(size.w, size.h) : null;
+  if (tooBig) return { ok: false, message: tooBig };
   const id = artIdFor(bytes);
   let pic: { canvas: HTMLCanvasElement; alpha: boolean };
-  try { pic = await decodeFile(file, kind); } catch {
+  try { pic = await decodeFile(file, kind, size); } catch (err) {
+    if (err instanceof TaintedError) return { ok: false, message: ART_SVG_REFUSED };
     return { ok: false, message: kind === 'svg' ? 'That SVG could not be drawn. Save it as a PNG and pick that.' : 'That picture could not be opened. It may be damaged; try another file.' };
   }
   const name = artName(file.name);
   const art: LoadedArt = { id, name, w: pic.canvas.width, h: pic.canvas.height, image: pic.canvas, alpha: pic.alpha };
-  loaded.set(id, art);
+  remember(art);
   status.set(id, 'ready');
   const blob = await canvasBlob(pic.canvas);
-  let url: string | undefined;
-  try { url = pic.canvas.toDataURL(pic.alpha ? 'image/png' : 'image/jpeg', 0.86); } catch { url = undefined; }
-  await putStored({ id, name, w: art.w, h: art.h, alpha: art.alpha, ...(blob ? { blob } : {}), ...(url ? { url } : {}), at: Date.now() });
+  const makeUrl = (): string | undefined => { try { return pic.canvas.toDataURL(pic.alpha ? 'image/png' : 'image/jpeg', 0.86); } catch { return undefined; } };
+  const stored = await putStored({ id, name, w: art.w, h: art.h, alpha: art.alpha, ...(blob ? { blob } : {}), at: Date.now() }, makeUrl);
+  keptWhere.set(id, stored);
   changed();
-  return { ok: true, art };
+  return { ok: true, art, stored };
+}
+
+/** Where a picture picked in this visit was kept: 'device', 'visit' (lost when the page closes), or null when not known. */
+export function artKeptWhere(id: string | undefined | null): 'device' | 'visit' | null {
+  return id ? keptWhere.get(id) ?? null : null;
 }
 
 async function load(id: string): Promise<void> {
   const rec = await getStored(id);
-  if (!rec || (!rec.blob && !rec.url)) { status.set(id, 'missing'); changed(); return; }
+  const url = rec && isPictureUrl(rec.url) ? rec.url : undefined;
+  if (!rec || (!rec.blob && !url)) { status.set(id, 'missing'); changed(); return; }
   try {
     let pic: { canvas: HTMLCanvasElement; alpha: boolean };
     if (rec.blob) pic = await decodeFile(rec.blob, 'png');
-    else { const img = await loadImage(rec.url!); pic = rasterise(img, img.naturalWidth, img.naturalHeight); }
-    loaded.set(id, { id, name: rec.name, w: pic.canvas.width, h: pic.canvas.height, image: pic.canvas, alpha: rec.alpha ?? pic.alpha });
+    else { const img = await loadImage(url!); pic = rasterise(img, img.naturalWidth, img.naturalHeight); }
+    remember({ id, name: rec.name, w: pic.canvas.width, h: pic.canvas.height, image: pic.canvas, alpha: rec.alpha ?? pic.alpha });
     status.set(id, 'ready');
   } catch { status.set(id, 'missing'); }
   changed();
@@ -349,7 +521,7 @@ export function artworkStatus(id: string | undefined | null): ArtStatus {
 export function getArtwork(id: string | undefined | null): LoadedArt | null {
   if (!id) return null;
   const a = loaded.get(id);
-  if (a) return a;
+  if (a) { if (loaded.size > LOADED_MAX / 2) { loaded.delete(id); loaded.set(id, a); } return a; }
   artworkStatus(id);
   return null;
 }
@@ -369,7 +541,6 @@ export function useArtworkStatus(id: string | undefined | null): ArtStatus {
 /* the one-colour mark (engraved and deep cut logos)                    */
 /* ------------------------------------------------------------------ */
 
-const masks = new Map<string, HTMLCanvasElement>();
 /**
  * The picture as a one-colour mark in `color`: its see-through shape when it has one, otherwise its dark (or, on a
  * dark picture, its light) parts, judged from the colour round its edge. Cached per picture and colour.
@@ -381,6 +552,8 @@ export function artMask(art: LoadedArt, color: string): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = art.w; c.height = art.h;
   const ctx = c.getContext('2d', { willReadFrequently: true })!;
+  // never draw a picture that would taint the canvas (R6-1): an empty mark instead
+  if (!artIsClean(art)) return c;
   ctx.drawImage(art.image, 0, 0);
   try {
     const img = ctx.getImageData(0, 0, art.w, art.h);
@@ -431,8 +604,17 @@ export function artIdsOf(build: Pick<Build, 'chassis' | 'engravings'>): string[]
 /** true when the engraving shows a picture */
 export const isArtEngraving = (e: Pick<Engraving, 'art'>): boolean => typeof e.art === 'string' && e.art.length > 0;
 
-/** The width of a logo engraving in mm: its height (`size`) times the picture's ratio (1 until it has loaded). */
-export function artEngravingWidth(e: Pick<Engraving, 'art' | 'size'>): number {
-  const a = e.art ? loaded.get(e.art) : undefined;
-  return e.size * (a ? a.w / Math.max(1, a.h) : 1);
+/** A picture's width / height as the build keeps it (`Engraving.artAspect`): two decimals, 0.1 to 10. */
+export function artAspectOf(art: Pick<LoadedArt, 'w' | 'h'>): number {
+  return Math.round(clamp(art.w / Math.max(1, art.h), 0.1, 10) * 100) / 100;
+}
+
+/**
+ * The width of a logo engraving in mm: its height (`size`) times the picture's ratio, from the build's own
+ * `artAspect` (what the rules use), else the loaded picture, else 1.
+ */
+export function artEngravingWidth(e: Pick<Engraving, 'art' | 'size' | 'artAspect'>): number {
+  const kept = typeof e.artAspect === 'number' && Number.isFinite(e.artAspect) ? clamp(e.artAspect, 0.1, 10) : 0;
+  const a = !kept && e.art ? loaded.get(e.art) : undefined;
+  return e.size * (kept || (a ? a.w / Math.max(1, a.h) : 1));
 }

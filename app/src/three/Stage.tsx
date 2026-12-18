@@ -1,9 +1,9 @@
-/** The live 3D stage: chassis + primitives, studio / club lighting, camera, selection and drag. */
+/** The live 3D stage: chassis + primitives, studio lighting (the same in light and dark mode), camera, selection and drag. */
 import { CameraControls, Environment, Html, Lightformer } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import type { ThreeEvent } from '@react-three/fiber';
 import { easing } from 'maath';
-import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import * as THREE from 'three';
 import { artworkVersion, subscribeArtwork } from '../core/artwork';
 import { rectsOverlap } from '../core/resolve';
@@ -14,10 +14,6 @@ import { litOverride, usePlay } from '../play/store';
 import type { Chassis, ChassisSection, Engraving, Look, ResolvedBuild, ResolvedModule } from '../core/types';
 import { useEngraveFocus } from '../ui/engraveFocus';
 import { useUi } from '../ui/uiState';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ContextPointer, SurfaceLayer, engravingSize, gesture, partHits, surfaceMatrix } from './Surfaces';
 import { reducedMotion, useStageFocus } from './focus';
 import { OVERLAYS, visibleArea } from './view';
@@ -30,9 +26,9 @@ import type { ShellDims } from './Body';
 import { PrimView } from './Prims';
 import {
   BOX as BOXGEO, CYL, D2R, FLAT, SANS, basic, cachedBig, colorFar, demand, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, mix, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows, useStagePointer, wake,
-  farShare, bloomFor, DRIFT_S, driftSpeed, noseOf, noseAt, footWidthOf, whiteness,
+  DRIFT_S, driftSpeed, noseOf, noseAt, footWidthOf, ledDrive, haloDrive,
 } from './shared';
-import { createFaceTextures, drawModulePrint, neverBlack, floorGlowTex, floorReflectionTex, grainTex, groundShadowTex, skinBase, socketsNaturalWidth, socketsTex, woodTex } from './textures';
+import { createFaceTextures, drawModulePrint, neverBlack, floorReflectionTex, grainTex, groundShadowTex, skinBase, socketsNaturalWidth, socketsTex, woodTex } from './textures';
 
 /** meshes added in round 6 (dev stats count them to compare with the earlier body) */
 const R6 = { r6: 1 };
@@ -46,39 +42,34 @@ if (import.meta.env.DEV) (window as unknown as { __stage: typeof stageHandles })
 function Ticker({ look }: { look: Look }) {
   const stage = useBuilder((s) => s.stage);
   const key = useRef<THREE.DirectionalLight>(null!);
-  const fill = useRef<THREE.HemisphereLight>(null!);
-  const rim = useRef<THREE.DirectionalLight>(null!);
-  const clubA = useRef<THREE.DirectionalLight>(null!);
-  const clubB = useRef<THREE.DirectionalLight>(null!);
-  const clubC = useRef<THREE.DirectionalLight>(null!);
   const get = useThree((s) => s.get);
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const invalidate = useThree((s) => s.invalidate);
   const ch = useBuilder((s) => s.build.chassis);
-  // round 8: one dark mode. The old club switch and the app's dark switch turn the same room dark (the UI keeps them in step)
+  // round 8: one dark mode (the old club switch and the app's dark switch). Round 12: it is the app's theme only: the
+  // backdrop goes dark, the device keeps the studio light, and only the jog's underglow shines more
   const uiDark = useUi((s) => (s as { dark?: unknown }).dark === true);
   live.darkTarget = stage === 'club' || uiDark ? 1 : 0;
-  live.clubTarget = live.darkTarget;
   live.glow = look.glow;
   const targets = useMemo(() => ({ cap: new THREE.Color(), button: new THREE.Color(), pad: new THREE.Color() }), []);
   targets.cap.set(look.capColor); targets.button.set(look.buttonColor); targets.pad.set(look.padColor);
   useLayoutEffect(() => { stageHandles.memory = () => ({ ...gl.info.memory, ...cacheStats() }); stageHandles.stats = () => ({ frame: gl.info.render.frame, calls: gl.info.render.calls, triangles: gl.info.render.triangles, programs: gl.info.programs?.length ?? 0 }); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.04; gl.outputColorSpace = THREE.SRGBColorSpace; gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true; gl.domElement.style.touchAction = 'none'; }, [gl]);
-  useEffect(() => { touchShadows(2); }, [stage, uiDark, ch]);
+  useEffect(() => { touchShadows(2); }, [ch]);
   useLayoutEffect(() => {
     // one fresh frame, read back in the same task (the drawing buffer is only valid until the browser composites)
     stageHandles.snapshot = () => {
       const st = get();
-      if (stageHandles.render && live.darkTarget > 0.5) stageHandles.render(); else st.gl.render(st.scene, st.camera);
+      st.gl.render(st.scene, st.camera);
       const src = st.gl.domElement;
       try {
         const out = document.createElement('canvas');
         out.width = src.width; out.height = src.height;
         const ctx = out.getContext('2d');
         if (!ctx) return src.toDataURL('image/png');
-        const club = live.darkTarget > 0.5;
+        const dark = live.darkTarget > 0.5;
         const g = ctx.createRadialGradient(out.width / 2, out.height * 0.44, 0, out.width / 2, out.height * 0.44, Math.max(out.width, out.height) * 0.75);
-        g.addColorStop(0, club ? '#191a22' : '#ffffff'); g.addColorStop(0.55, club ? '#0b0b10' : '#f5f5f7'); g.addColorStop(1, club ? '#020203' : '#e3e3e9');
+        for (const [at, c] of dark ? BACKDROP_STOPS.dark : BACKDROP_STOPS.light) g.addColorStop(at, c);
         ctx.fillStyle = g; ctx.fillRect(0, 0, out.width, out.height);
         ctx.drawImage(src, 0, 0);
         return out.toDataURL('image/png');
@@ -111,14 +102,6 @@ function Ticker({ look }: { look: Look }) {
     // light <-> dark is a 400 ms fade (linear in time, smoothed), never a pop
     if (live.darkLin !== live.darkTarget) { live.darkLin = THREE.MathUtils.clamp(live.darkLin + Math.sign(live.darkTarget - live.darkLin) * (dt / 0.4), 0, 1); moving = true; }
     live.dark = live.darkLin * live.darkLin * (3 - 2 * live.darkLin);
-    live.club = live.dark;
-    const club = live.club, bloom = live.bloom;
-    const br = live.breathe;
-    // round 9: close-ups in the dark drive the emitters less hard (they fill the picture; seen whole they need the push)
-    const cc = stageHandles.controls;
-    const far = cc ? farShare(cc.distance, ch.width, ch.depth) : 1;
-    if (Math.abs(far - live.far) > 0.002) live.far = far;
-    const near = 0.45 + 0.55 * live.far;
     for (const m of lookMats) { const t = targets[m.src]; if (colorFar(m.mat.color, t)) { m.mat.color.lerp(t, k); moving = true; } else m.mat.color.copy(t); }
     const play = usePlay.getState().enabled;
     if (live.play && !play) pressed.clear();
@@ -132,44 +115,27 @@ function Ticker({ look }: { look: Look }) {
         if (ov !== undefined) level = ov ? 1 : l.dim;
         if (pressed.has(l.key)) level = Math.max(level, 0.75) * 1.6;
       }
-      // dark room: every emitter is driven harder (with real bloom a little less, the pass adds the glow). Round 10: white
-      // and near-white light (backlit keys, white rings) is pushed far less, so it glows without blooming over its legend
-      const wk = whiteness(l.target);
-      const goal = level * l.gain * (play ? Math.max(live.glow, 0.6) : live.glow) * (1.1 + club * (bloom ? 1.45 : 2.3) * near) * (1 - club * wk * (bloom ? 0.62 : 0.4));
+      // round 12: the same drive in light and dark mode; only the underglow (darkBoost) shines more in the dark
+      const goal = ledDrive(level, l.gain, live.glow, play, live.dark, l.darkBoost);
       const cur = l.cur ?? l.mat.emissiveIntensity;
       if (Math.abs(goal - cur) > 0.002) { l.cur = cur + (goal - cur) * kLed; moving = true; } else l.cur = goal;
-      // idle breathing rides on top of the eased value, so it never counts as "still moving"
-      l.mat.emissiveIntensity = l.cur * br;
+      l.mat.emissiveIntensity = l.cur;
     }
+    // the soft pool of light under a jog with underglow (the only halo left): faint in light mode, stronger in the dark
     for (const h of halos) {
-      let hk = h.k, floor = 0.1;
-      if (play && h.key) {
-        const ov = litOverride(h.key);
-        if (ov !== undefined) hk = ov ? h.kOn : h.kOff;
-        if (pressed.has(h.key)) hk = Math.max(hk, h.kOn);
-        if (ov || pressed.has(h.key)) floor = 0.34; // a lit control keeps a visible bloom in studio light too
-      }
-      // halos are the light that spills onto the plate around an emitter; without the bloom pass they are the whole glow
-      const goal = hk * (floor + (bloom ? 0.8 : 1.9) * club * near * (1 - whiteness(h.mat.color) * (bloom ? 0.7 : 0.45))) * (play && h.key ? Math.max(live.glow, 0.6) : live.glow);
+      const goal = haloDrive(h.k, live.glow, live.dark, h.darkBoost);
       const cur = h.cur ?? h.mat.opacity;
-      if (Math.abs(goal - cur) > 0.002) { h.cur = cur + (goal - cur) * kLed; moving = true; } else h.cur = goal;
-      h.mat.opacity = h.cur * br;
+      if (Math.abs(goal - cur) > 0.002) { h.cur = cur + (goal - cur) * k; moving = true; } else h.cur = goal;
+      h.mat.opacity = h.cur;
     }
     stageHandles.scene = scene;
     if (!stageHandles.memory) stageHandles.memory = () => ({ ...gl.info.memory, ...cacheStats() });
-    scene.environmentIntensity = 1 - club * 0.84;
+    // round 12: the device is lit the same way in light and dark mode (only the backdrop behind the canvas changes)
     const env = scene.environment;
     if (env) for (const m of envMats) {
       if (m.envMap !== env) { m.envMap = env; m.needsUpdate = true; }
-      m.envMapIntensity = (m.userData.envK as number) * scene.environmentIntensity;
+      m.envMapIntensity = m.userData.envK as number;
     }
-    // dark room: a soft key so the silhouette still reads, very low cool ambient, a cool back light on the edges
-    key.current.intensity = 2.3 - club * 1.92;
-    fill.current.intensity = 0.46 - club * 0.4;
-    rim.current.intensity = 0.8 + club * 0.25;
-    clubA.current.intensity = club * 0.5;
-    clubB.current.intensity = club * 1.15;
-    clubC.current.intensity = club * 0.55;
     if (live.now < live.shadowUntil) gl.shadowMap.needsUpdate = true;
     // play mode animates all the time (platters, blinking transport lights); otherwise draw only while something is still easing
     if (moving || play) demand.frames = Math.max(demand.frames, 2);
@@ -178,92 +144,11 @@ function Ticker({ look }: { look: Look }) {
   });
   return (
     <>
-      <hemisphereLight ref={fill} args={['#ffffff', '#b9b9c4', 0.55]} />
-      <directionalLight ref={key} position={[-380, 900, 420]} intensity={2.1} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.6} shadow-radius={5} />
-      <directionalLight ref={rim} position={[500, 380, -700]} intensity={0.7} color="#cfe0ff" />
-      <directionalLight ref={clubA} position={[-760, 300, -520]} intensity={0} color="#6a78ff" />
-      <directionalLight ref={clubB} position={[780, 340, -420]} intensity={0} color="#1fb8ff" />
-      <directionalLight ref={clubC} position={[120, 260, 900]} intensity={0} color="#7f8cff" />
+      <hemisphereLight args={['#ffffff', '#b9b9c4', 0.46]} />
+      <directionalLight ref={key} position={[-380, 900, 420]} intensity={2.3} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.6} shadow-radius={5} />
+      <directionalLight position={[500, 380, -700]} intensity={0.8} color="#cfe0ff" />
     </>
   );
-}
-
-/* ------------------------------------------------------------------ */
-/* Dark mode: real bloom (round 8)                                      */
-/* ------------------------------------------------------------------ */
-
-/** real bloom only where it is cheap enough: not on phones or low-memory devices, not under reduced transparency; `?bloom=0|1` forces it */
-function bloomAllowed(gl: THREE.WebGLRenderer): boolean {
-  if (typeof window === 'undefined') return false;
-  const q = /[?&]bloom=([01])/.exec(window.location.search);
-  if (q) return q[1] === '1';
-  if (!gl.capabilities.isWebGL2) return false;
-  const mm = (m: string): boolean => typeof window.matchMedia === 'function' && window.matchMedia(m).matches;
-  if (mm('(prefers-reduced-transparency: reduce)')) return false;
-  const mem = (navigator as { deviceMemory?: number }).deviceMemory;
-  if (typeof mem === 'number' && mem <= 2) return false;
-  if (mm('(pointer: coarse)') && Math.min(window.screen.width, window.screen.height) < 700) return false;
-  return true;
-}
-/**
- * Mounted only while the room is dark (or fading): takes over drawing with an effect composer, so only frames that
- * draw pay for it and light mode never touches it. A threshold keeps the bloom to the emitters.
- */
-function Bloom() {
-  const gl = useThree((s) => s.gl);
-  const scene = useThree((s) => s.scene);
-  const camera = useThree((s) => s.camera);
-  const size = useThree((s) => s.size);
-  const fx = useMemo(() => {
-    const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
-    const composer = new EffectComposer(gl, target);
-    const pass = new RenderPass(scene, camera);
-    pass.clearColor = new THREE.Color(0, 0, 0); pass.clearAlpha = 0;
-    const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0, 0.62, 0.92);
-    composer.addPass(pass); composer.addPass(bloom); composer.addPass(new OutputPass());
-    return { composer, bloom, target };
-  }, [gl, scene, camera]);
-  useEffect(() => {
-    fx.composer.setPixelRatio(Math.min(gl.getPixelRatio(), 1.5));
-    fx.composer.setSize(size.width, size.height);
-    wake(2);
-  }, [fx, gl, size.width, size.height]);
-  useEffect(() => {
-    live.bloom = true;
-    gl.info.autoReset = false; // the counters then cover every pass of a frame (dev stats)
-    stageHandles.render = () => fx.composer.render();
-    return () => { live.bloom = false; gl.info.autoReset = true; stageHandles.render = null; fx.composer.dispose(); fx.target.dispose(); fx.bloom.dispose(); wake(3); };
-  }, [fx, gl]);
-  // a positive priority hands drawing to this callback: the frame loop still only runs on demand
-  // round 9: the glow follows the camera distance (farShare, written by the ticker): full when the whole unit is in view,
-  // weaker, tighter and for the brightest emitters only in a close-up, so pads, jog screens and meters keep their detail
-  useFrame((_, dt) => {
-    const b = bloomFor(live.far);
-    fx.bloom.strength = b.strength * live.dark * live.breathe; fx.bloom.radius = b.radius; fx.bloom.threshold = b.threshold;
-    // round 10: a soft knee above the threshold, so a light just over it adds a little glow instead of all of its colour
-    const hp = (fx.bloom as unknown as { highPassUniforms?: { smoothWidth?: { value: number } } }).highPassUniforms;
-    if (hp?.smoothWidth) hp.smoothWidth.value = b.knee;
-    gl.info.reset(); fx.composer.render(dt);
-  }, 1);
-  return null;
-}
-/** dark room on (or still fading out): decides whether the bloom pass is mounted, and runs the slow idle breathing of the lights */
-function DarkRoom() {
-  const gl = useThree((s) => s.gl);
-  const stage = useBuilder((s) => s.stage);
-  const uiDark = useUi((s) => (s as { dark?: unknown }).dark === true);
-  const dark = stage === 'club' || uiDark;
-  const [on, setOn] = useState(dark);
-  useEffect(() => {
-    if (dark) { setOn(true); return; }
-    // keep the pass until the fade to light has finished
-    const t = setTimeout(() => setOn(false), 520);
-    return () => clearTimeout(t);
-  }, [dark]);
-  // round 10: no idle breathing any more. It kept the canvas drawing ten times a second for nine seconds after every
-  // change in the dark (and longer whenever a store ticked meanwhile); the frame loop now rests as soon as the fades end
-  useEffect(() => { live.breathe = 1; }, [dark]);
-  return on && bloomAllowed(gl) ? <Bloom /> : null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1420,8 +1305,6 @@ interface FocusFlight { last?: number; t: number; dur: number; drift: boolean; d
 function Ground({ ch }: { ch: Chassis }) {
   const ref = useRef<THREE.Mesh>(null!);
   const mat = basic('ground', { map: groundShadowTex(), transparent: true, opacity: 0.5, depthWrite: false, toneMapped: false });
-  const glowRef = useRef<THREE.Mesh>(null!);
-  const glow = basic('floorglow', { map: floorGlowTex(), color: '#6a70a8', transparent: true, opacity: 0, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending });
   // tilted: a tight contact shadow under the front edge and a softer one under the bar of the rear legs
   const frontRef = useRef<THREE.Mesh>(null!), rearRef = useRef<THREE.Mesh>(null!);
   const contact = basic('ground:contact', { map: groundShadowTex(), transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
@@ -1438,7 +1321,7 @@ function Ground({ ch }: { ch: Chassis }) {
     target.set((ch.width + (ch.sideCheeks !== 'none' ? 16 : 0)) * 1.76, 1, (a > 1e-4 ? bx.d : ch.depth) * (1.76 + 0.2 * t));
     if (easing.damp3(ref.current.scale, target, 0.18, Math.min(dt, 0.05))) wake();
     ref.current.position.z = (a > 1e-4 ? bx.cz - t * ch.depth * 0.04 : 0) + 6;
-    const dark = Math.max(live.club, live.dark);
+    const dark = live.dark;
     mat.opacity = (0.85 - dark * 0.45) * (1 - 0.34 * t);
     const piv = tiltPivot(ch);
     frontRef.current.visible = rearRef.current.visible = t > 0.02;
@@ -1452,15 +1335,9 @@ function Ground({ ch }: { ch: Chassis }) {
     // studio: a faint reflection of the front wall on the floor (it fades out in the dark, where the floor is dark, and under a tilted body)
     refl.opacity = 0.2 * (1 - dark) * (1 - t);
     reflRef.current.visible = refl.opacity > 0.01;
-    const g = glowRef.current;
-    g.visible = dark > 0.01;
-    glow.opacity = live.dark * 0.13;
-    g.scale.set(ref.current.scale.x * 1.75, 1, ref.current.scale.z * 2.1);
   });
   return (
     <>
-      {/* club: a pool of light on the floor around the device, so its outline reads against the dark */}
-      <mesh ref={glowRef} geometry={FLAT} material={glow} position={[0, -FEET + 0.02, 0]} renderOrder={-2} visible={false} />
       <mesh ref={reflRef} geometry={FLAT} material={refl} position={[0, -FEET + 0.07, ch.depth / 2 + reflLen / 2 + FEET * 0.5]} scale={[ch.width - 4, 1, reflLen]} renderOrder={0} userData={{ ns: 1 }} />
       <mesh ref={ref} geometry={FLAT} material={mat} position={[0, -FEET + 0.05, 6]} scale={[ch.width * 1.76, 1, ch.depth * 1.76]} renderOrder={-1} />
       <mesh ref={frontRef} geometry={FLAT} material={contact} visible={false} renderOrder={-1} userData={{ ns: 1 }} />
@@ -1510,7 +1387,6 @@ function Scene() {
       </Environment>
       <CameraRig r={r} />
       <ContextPointer resolved={latestR} />
-      <DarkRoom />
       <Ground ch={ch} />
       <group ref={tilt}>
         <group ref={device}>
@@ -1523,11 +1399,17 @@ function Scene() {
   );
 }
 
-const BACKDROP = {
-  studio: 'radial-gradient(ellipse 90% 80% at 50% 42%, #ffffff 0%, #f5f5f7 46%, #e3e3e9 100%)',
-  // R7: a touch of light behind the model, so a black body never melts into the backdrop
-  club: 'radial-gradient(ellipse 90% 80% at 50% 46%, #191a22 0%, #0b0b10 52%, #020203 100%)',
+/**
+ * The backdrop behind the (transparent) canvas: a soft white sweep, or in dark mode a near-black one (the same stops as
+ * the app's own backdrop in ui/css/27-float.css). Round 12: dark mode is the app's theme only; the device keeps its
+ * studio light and the floor has no pool of light. The stops are shared with "Save picture".
+ */
+const BACKDROP_STOPS = {
+  light: [[0, '#ffffff'], [0.55, '#f5f5f7'], [1, '#e3e3e9']] as Array<[number, string]>,
+  dark: [[0, '#1d1d26'], [0.55, '#0b0b0f'], [1, '#040405']] as Array<[number, string]>,
 };
+const sweep = (stops: Array<[number, string]>, cy: number): string => `radial-gradient(ellipse 90% 80% at 50% ${cy}%, ${stops.map(([at, c]) => `${c} ${Math.round(at * 100)}%`).join(', ')})`;
+const BACKDROP = { light: sweep(BACKDROP_STOPS.light, 42), dark: sweep(BACKDROP_STOPS.dark, 46) };
 
 export default function Stage() {
   const stage = useBuilder((s) => s.stage);
@@ -1535,8 +1417,8 @@ export default function Stage() {
   const dark = stage === 'club' || uiDark;
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: '#f5f5f7', touchAction: 'none', userSelect: 'none' }}>
-      <div style={{ position: 'absolute', inset: 0, background: BACKDROP.studio }} />
-      <div style={{ position: 'absolute', inset: 0, background: BACKDROP.club, opacity: dark ? 1 : 0, transition: 'opacity 0.4s ease' }} />
+      <div style={{ position: 'absolute', inset: 0, background: BACKDROP.light }} />
+      <div style={{ position: 'absolute', inset: 0, background: BACKDROP.dark, opacity: dark ? 1 : 0, transition: 'opacity 0.4s ease' }} />
       <Canvas
         style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
         dpr={[1, 2]}

@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import * as THREE from 'three';
-import { bloomFor, farShare, whiteness } from './shared';
 import { socketRows, socketsNaturalWidth, socketWidth } from './textures';
 import type { PanelConnector } from '../core/system';
 
@@ -34,16 +32,7 @@ describe('round 10 three', () => {
     // no canvas yet: a unit area, never NaN
     expect(visibleArea(null).w).toBe(1);
   });
-  it('white light is driven less in the dark and the bloom has a soft knee above a higher threshold (THREE10 2)', () => {
-    expect(whiteness(new THREE.Color('#ffffff'))).toBe(1);
-    expect(whiteness(new THREE.Color('#f0f4ff'))).toBeGreaterThan(0.8);
-    expect(whiteness(new THREE.Color('#ff2d95'))).toBe(0);
-    expect(whiteness(new THREE.Color('#22ff66'))).toBe(0);
-    expect(whiteness(new THREE.Color('#202020'))).toBe(0);
-    const whole = bloomFor(farShare(1100, 783, 376));
-    expect(whole.threshold).toBeGreaterThan(1);
-    expect(whole.knee).toBeGreaterThan(0.3);
-  });
+  // round 12: white light is no longer driven differently in the dark (no bloom, no dark drive; see round12.test.ts)
   it('rear sockets are drawn in the rows the wall check gives (THREE10 3)', () => {
     const list: PanelConnector[] = [
       { connector: 'iec', face: 'rear', label: 'AC IN' }, { connector: 'usb-b', face: 'rear', label: 'USB' }, { connector: 'xlr-pair', face: 'rear', label: 'MASTER' },

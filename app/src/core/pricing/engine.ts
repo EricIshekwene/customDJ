@@ -9,7 +9,7 @@
  * Pure and total: never throws, never returns NaN, works on an empty build.
  */
 import { isControl, screenAreaSqIn, screenDiagonalIn } from '../primitives';
-import { bodyShape, rearSupport, surfaceId, surfaceOf } from '../defaults';
+import { bodyShape, defaultChassis, rearSupport, surfaceId, surfaceOf } from '../defaults';
 import { batteryPack, deriveConnectors } from '../system';
 import type { Connector, PriceBreakdown, PriceLine, Primitive, ResolvedBuild } from '../types';
 import { ANCHORS } from './anchors';
@@ -402,6 +402,31 @@ export function priceBuild(r: ResolvedBuild): PriceBreakdown {
   const supportCost = pick(COST.chassis.rearLegs, support);
   if (supportCost > 0) add('chassis', 'rear-legs', support === 'wedge' ? 'Tilt wedge' : 'Fold-out rear legs', support === 'wedge' ? 1 : 2, supportCost);
   if (bevelled) add('chassis', 'bevel', 'Bevelled top edges', 1, fin(COST.chassis.bevel));
+  // round 12 (R10-7): body choices cost what their extra metal or plastic costs (knowledge/07 §3.7)
+  try {
+    const shape = bodyShape(chassis);
+    const cm = (mm: number): number => pos(mm) / 10;
+    const usual = defaultChassis(base).height;
+    const extraH = pos(chassis.height) - usual;
+    if (extraH > 0.5) {
+      const wall = 2 * (cm(chassis.width) + cm(chassis.depth)) * cm(extraH);
+      add('chassis', 'tall-body', `Taller body (${Math.round(pos(chassis.height))} mm)`, 1, wall * fin(bodyT?.perCm2));
+    }
+    const sections = shape.sections;
+    if (sections.length > 0) {
+      const dropped = sections.filter((x) => Math.abs(x.drop ?? 0) > 0.01).length;
+      add('chassis', 'panels', sections.length === 1 ? 'Separate top panel' : 'Separate top panels', sections.length,
+        sections.length * fin(COST.chassis.section.each) + dropped * fin(COST.chassis.section.dropped));
+    }
+    if (shape.endCaps === 'rails') {
+      const each = fin(COST.chassis.endCaps.base) + fin(COST.chassis.endCaps.perCm2) * cm(chassis.depth) * (cm(chassis.height) + 3);
+      add('chassis', 'end-caps', 'End rails', 2, 2 * each);
+    } else if (shape.endCaps === 'handles') add('chassis', 'end-caps', 'End handles', 2, 2 * fin(COST.chassis.endCaps.handlesEach));
+    if (shape.raised) {
+      const riser = cm(chassis.width) * cm(shape.rearRise) + 2 * cm(chassis.depth) * shape.rearRiseDepth * cm(shape.rearRise);
+      add('chassis', 'rear-rise', 'Raised rear section', 1, fin(COST.chassis.rearRise.base) + fin(COST.chassis.rearRise.perCm2) * riser);
+    }
+  } catch { /* a half-made body: no extras */ }
 
   /* finish: surface finishes, side cheeks, skin, engraving */
   const bodyFinish = pick(COST.chassis.finish, chassis.finish);

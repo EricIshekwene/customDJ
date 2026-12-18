@@ -55,8 +55,9 @@ function Mount({ x, z, rot, sx, sy, sz, children }: { x: number; z: number; rot:
   return <group ref={ref}>{children}</group>;
 }
 
-function Halo({ w, d, color, k = 1, y = 0.3, pk, on, off }: { w: number; d: number; color: string; k?: number; y?: number; pk?: string; on?: number; off?: number }) {
-  const mat = useHalo(color, k, pk ? { key: pk, on: on ?? k, off: off ?? k } : undefined);
+/** round 12: a soft pool of light on the panel. Only the jog's "Glow under the wheel" has one (the glow-in-the-dark piece) */
+function Halo({ w, d, color, k = 1, y = 0.3, darkBoost = 0 }: { w: number; d: number; color: string; k?: number; y?: number; darkBoost?: number }) {
+  const mat = useHalo(color, k, darkBoost);
   return <mesh geometry={FLAT} material={mat} position-y={y} scale={[w, 1, d]} userData={NS} renderOrder={3} />;
 }
 
@@ -134,11 +135,10 @@ function Button({ p, look, k }: { p: ButtonPrim; look: Look; k: string }) {
           <mesh geometry={lathe(`arcplg:${R}`, [[R * 0.76, 0], [R * 0.76, 5], [R * 0.66, 5.8], [R * 0.4, 5.1], [0, 4.7]], 40)} material={plain} />
           {showGlyph && <mesh geometry={FLAT} material={lightCap ? glyphMat(p.icon, p.legend, p.w, p.h, '#1d1d21', 0) : glyphMat(p.icon, p.legend, p.w, p.h, lit ? litInk : '#d4d4da', lit ? 0.9 : 0.3)} position-y={5.9} scale={[p.w * 0.6, 1, p.h * 0.6]} userData={NS} />}
         </group>
-        {hasLed && <Halo w={p.w * 2.4} d={p.h * 2.4} color={color} k={lit ? 0.9 : 0.12} pk={k} on={0.9} off={0.12} />}
       </>
     );
   }
-  // round 8 edge-lit key: a dark face and a thin lit outline in the light colour (only the outline glows, also in the dark)
+  // round 8 edge-lit key: a dark face and a thin lit outline in the light colour
   if (p.edgeLit) return <EdgeLitKey p={p} color={hex(p.glow) ?? hex(p.color) ?? look.accent} lit={p.lit !== false} k={k} />;
   // cap: thin base flange, straight wall, rounded top edge, slightly dished (hard) or pillowed (rubber) top
   const inset = 0.35, e = rubbery ? Math.min(0.9, H * 0.4) : 0.55, dish = rubbery ? -0.12 : 0.32;
@@ -161,7 +161,6 @@ function Button({ p, look, k }: { p: ButtonPrim; look: Look; k: string }) {
           <mesh geometry={FLAT} material={face && lit ? glyphMat(p.icon, p.legend, p.w, p.h, faceInk, 0) : lightCap && !hasLed ? glyphMat(p.icon, p.legend, p.w, p.h, '#26262a', 0) : lightCap && !backlit ? glyphMat(p.icon, p.legend, p.w, p.h, '#1d1d21', 0) : glyphMat(p.icon, p.legend, p.w, p.h, lit ? litInk : '#e6e6ea', lit ? 1 : 0.3)} position-y={H + 0.05} scale={[p.w, 1, p.h]} userData={NS} />
         )}
       </group>
-      {hasLed && <Halo w={p.w * (face ? 1.9 : 2.3)} d={p.h * (face ? 1.9 : 2.3)} color={color} k={lit ? (face ? 0.8 : 1.1) : 0.06} pk={k} on={face ? 0.8 : 1.1} off={0.06} />}
     </group>
   );
 }
@@ -180,7 +179,6 @@ function EdgeLitKey({ p, color, lit, k }: { p: ButtonPrim; color: string; lit: b
         <mesh geometry={round ? lathe(`edgek:${R}`, [[R - 0.4, 0], [R - 0.4, H - 0.5], [R - 0.9, H], [0, H]], 40) : rrBox(p.w - 0.8, p.h - 0.8, H, Math.max(0.3, cr - 0.4), 0.5, 4, 8)} material={lookMat('button', 'hard', { roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.08 })} />
         {(p.icon || (p.legend && p.legendPos === 'on')) && <mesh geometry={FLAT} material={glyphMat(p.icon, p.legend, p.w, p.h, ink, lit ? 0.7 : 0.2)} position-y={H + 0.05} scale={[p.w, 1, p.h]} userData={NS} />}
       </group>
-      <Halo w={p.w * 1.9} d={p.h * 1.9} color={color} k={lit ? 0.55 : 0.04} pk={k} on={0.55} off={0.04} />
     </>
   );
 }
@@ -210,7 +208,6 @@ function Pad({ p, look, k }: { p: PadPrim; look: Look; k: string }) {
       <group ref={sink}>
         <mesh geometry={rrBox(pw - 0.6, ph - 0.6, p.material === 'hard' ? 3.2 : through ? 3.6 : 4.2, 2.4, p.material === 'hard' ? 0.5 : through ? 0.9 : 1.3, 4)} material={mat} />
       </group>
-      {on && <Halo w={pw * (through ? 1.6 : 1.9)} d={ph * (through ? 1.6 : 1.9)} color={color} k={through ? 0.7 : 0.5} pk={k} on={through ? 0.7 : 0.5} off={0.03} />}
     </>
   );
 }
@@ -225,7 +222,7 @@ const padGap = (): THREE.Material => std('padgap', { color: '#030304', roughness
 
 /* ------------------------------ knob / encoder ------------------------------ */
 
-/** round 7: a lit collar around the base of an encoder cap (a translucent ring standing 2 mm proud), with a soft bloom on the plate */
+/** round 7: a lit collar around the base of an encoder cap (a translucent ring standing 2 mm proud) */
 function LitCollar({ r, color }: { r: number; color: string }) {
   const mat = useLed(color, true, { gain: 1.05, dim: 0.1, base: '#16161a', roughness: 0.62 });
   mat.userData.envK = 0.2;
@@ -233,7 +230,6 @@ function LitCollar({ r, color }: { r: number; color: string }) {
   return (
     <>
       <mesh geometry={lathe(`collar:${Math.round(r * 10)}`, [[r - 0.2, 0], [r + 3.7, 0], [r + 3.7, 1.3], [r + 3.1, 2], [r - 0.2, 2]], 48)} material={mat} userData={NS} />
-      <Halo w={(r + 3.6) * 3.2} d={(r + 3.6) * 3.2} color={color} k={0.4} />
     </>
   );
 }
@@ -243,7 +239,6 @@ function LedRing({ r, color, lit = true }: { r: number; color: string; lit?: boo
   return (
     <>
       <mesh geometry={ringFlat(r, r + 1.3, 48)} material={mat} position-y={0.45} userData={NS} />
-      <Halo w={r * 3.6} d={r * 3.6} color={color} k={0.45} />
     </>
   );
 }
@@ -350,13 +345,12 @@ function Fader({ p, look, k }: { p: FaderPrim; look: Look; k: string }) {
   );
 }
 
-/** round 8: a thin lit pill the length of the slot beside the cap (the blue pills beside club faders); glows in the dark */
+/** round 8: a thin lit pill the length of the slot beside the cap (the blue pills beside club faders) */
 function SlotPill({ len, color }: { len: number; color: string }) {
   const mat = useLed(color, true, { gain: 1.6, dim: 0, base: '#1a1a1e' });
   return (
     <>
       <mesh geometry={rrFlatGeo(1.6, len, 0.8)} material={mat} position={[5.6, 0.16, 0]} userData={NS} />
-      <Halo w={8} d={len * 1.1} color={color} k={0.35} y={0.12} />
     </>
   );
 }
@@ -517,7 +511,7 @@ function JogCentre({ p, deck, R, Rt, y, accent }: { p: JogPrim; deck: number; R:
   );
 }
 
-/** rows of small lit dots round the side wall of a jog (round 8 `sideDots`): one instanced mesh, glowing in the dark */
+/** rows of small lit dots round the side wall of a jog (round 8 `sideDots`): one instanced mesh */
 function SideDots({ rows, color, R, at }: { rows: 1 | 2; color: string; R: number; at: (row: number) => { y: number; r: number } }) {
   const mat = useLed(color, true, { gain: 1.7, dim: 0, base: '#202024' });
   const circ = 2 * Math.PI * R, n = Math.max(12, Math.round(circ / 6));
@@ -583,7 +577,8 @@ function Jog({ p, look, deck }: { p: JogPrim; look: Look; deck: number }) {
   }, [rainbow, ringLed]);
   const headLed = useLed('#ffffff', !!p.playhead, { gain: 2.4, dim: 0, base: '#f4f4f6' });
   const glowColor = hex(p.underglowColor) ?? (rainbow ? '#b48cff' : ringColor);
-  const glowLed = useLed(glowColor, !!p.underglow, { gain: 1.1, dim: 0, base: '#0c0c0e' });
+  // round 12: the glow-in-the-dark piece: the one light that shines more in dark mode (and the only soft pool on the panel)
+  const glowLed = useLed(glowColor, !!p.underglow, { gain: 1.1, dim: 0, base: '#0c0c0e', darkBoost: 0.8 });
   const wallColor = p.color ?? '#17171a';
   const fin = FINISH[p.rimFinish ?? ''];
   const metalWall = p.side === 'knurled' || p.motorized || !!band || (fin?.metalness ?? 0) >= 1;
@@ -696,18 +691,16 @@ function Jog({ p, look, deck }: { p: JogPrim; look: Look; deck: number }) {
   return (
     <>
       {p.ring === 'led-ring' && <mesh geometry={ringFlat(R + 1.2, R + 3.4, 96)} material={ringLed} position-y={0.5} userData={NS} />}
-      {p.ring !== 'none' && <Halo w={p.diameter * (p.ring === 'halo' ? 1.5 : 1.28)} d={p.diameter * (p.ring === 'halo' ? 1.5 : 1.28)} color={rainbow ? '#b48cff' : ringColor} k={p.ring === 'halo' ? 1.5 : 0.8} />}
       {p.ring === 'halo' && <mesh geometry={ringFlat(R - 2, R + 7, 96)} material={ringLed} position-y={0.45} userData={NS} />}
       {/* round 8 underglow: a soft pool of light on the panel, a little wider than the wheel */}
       {p.underglow && <mesh geometry={ringFlat(R + 0.6, R + 6, 96)} material={glowLed} position-y={0.4} userData={NS} />}
-      {p.underglow && <Halo w={p.diameter * 1.42} d={p.diameter * 1.42} color={glowColor} k={1.3} y={0.35} />}
+      {p.underglow && <Halo w={p.diameter * 1.42} d={p.diameter * 1.42} color={glowColor} k={1.3} y={0.35} darkBoost={1.9} />}
       {/* round 8 playhead: one bright light on the base ring that travels round with the track in Play */}
       {p.playhead && (
         <group ref={head}>
           <mesh geometry={rrBox(3.2, 2.6, 0.5, 0.8, 0.2, 1)} material={headLed} position={[0, 0.55, -(R + 2.3)]} userData={NS} />
         </group>
       )}
-      {p.playhead && <Halo w={16} d={16} color="#ffffff" k={0.5} y={0.6} />}
       {sink > 0
         ? <mesh geometry={ringFlat(R + 0.1, R + 3, 96)} material={std('jog:well', { color: '#030304', roughness: 0.92 })} position-y={0.22} userData={NS} />
         : <mesh geometry={lathe(`jogbase:${R}`, [[R + 0.9, 0], [R + 0.9, 1.2], [R - 2, 1.6], [0, 1.6]], 96)} material={darkPlastic()} />}
@@ -779,7 +772,6 @@ function Screen({ p, look, deck }: { p: ScreenPrim; look: Look; deck: number }) 
       <>
         <mesh geometry={lathe(`rscr2:${Math.round(Rr * 10)}:${bz}`, [[Rr + bz, 0], [Rr + bz, 1.1], [Rr + bz * 0.6, 1.6], [Rr, 1.6], [Rr - 0.3, 1.35], [0, 1.35]], 64)} material={roundBezel()} />
         <LiveScreenMat p={p} look={look} deck={deck}>{(m) => <mesh geometry={disc(Rr - 0.25, 64)} position-y={1.38} userData={NS} material={m} />}</LiveScreenMat>
-        <Halo w={Rr * 3} d={Rr * 3} color="#7fa8ff" k={0.2} />
       </>
     );
   }
@@ -798,7 +790,6 @@ function Screen({ p, look, deck }: { p: ScreenPrim; look: Look; deck: number }) 
         {mat ? glass(mat) : <LiveScreenMat p={p} look={look} deck={deck}>{glass}</LiveScreenMat>}
         {p.bezel >= 1.2 && <mesh geometry={bandGeo(W - 0.3, D - 0.3, 2.1, Math.min(p.bezel * 0.55, 1.6))} material={bezelLip()} position-y={T + 0.3} userData={NS} />}
       </group>
-      <Halo w={W * 1.25} d={D * 1.5} color={textual ? inkCol : '#7fa8ff'} k={textual ? 0.12 : 0.22} y={-1.1} />
     </group>
   );
 }
@@ -834,7 +825,6 @@ function NeedleMeter({ p }: { p: MeterPrim }) {
     <>
       <mesh geometry={rrBox(p.w + 3, p.h + 3, 1.6, 1.4, 0.4, 2)} material={darkPlastic()} />
       <mesh geometry={FLAT} material={mat} position-y={1.64} scale={[p.w, 1, p.h]} userData={NS} />
-      <Halo w={p.w * 1.6} d={p.h * 1.8} color="#ffd98a" k={0.25} />
     </>
   );
 }
@@ -873,7 +863,6 @@ function Meter({ p }: { p: MeterPrim }) {
       {/* a thin dark print under the ladder (the LEDs sit in the panel, not in a slot) */}
       <mesh geometry={rrFlatGeo(Math.max(1, p.w - 0.4), Math.max(1, p.h - 0.4), Math.min(p.w, p.h) * 0.3)} material={std('meter:print', { color: '#060607', roughness: 0.6 })} position-y={0.05} userData={NS} />
       <primitive object={obj} />
-      <Halo w={p.w * 3.4} d={p.h * 1.15} color={one ?? '#2bff6a'} k={0.3} />
     </>
   );
 }
@@ -898,7 +887,6 @@ function TouchStrip({ p, look }: { p: TouchStripPrim; look: Look }) {
     <group rotation-y={vert ? Math.PI / 2 : 0}>
       <mesh geometry={rrBox(p.length, p.w, 1.2, Math.min(2, p.w / 2 - 0.1), 0.3, 2)} material={cached('mat:strip', () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#060607', roughness: 0.1, clearcoat: 1 }), 0.25))} />
       {p.leds && <primitive object={obj} />}
-      {p.leds && <Halo w={p.length * 0.6} d={p.w * 3} color={look.accent} k={0.3} />}
     </group>
   );
 }

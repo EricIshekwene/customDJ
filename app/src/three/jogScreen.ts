@@ -3,8 +3,8 @@
  * jog displays, every library unit with a screen centre). Dark glass, an artwork tile, a coloured gauge arc round the
  * edge (or a waveform ring) and the deck's tempo in large figures, all in the jog's display colour.
  *
- * Bloom: the picture is mostly dark glass; the brightest marks are thin (the arc, the figures), and the figures are a
- * soft white (never pure #fff), so a dark room glows round them instead of turning the centre into one blob.
+ * The picture is mostly dark glass; the brightest marks are thin (the arc, the figures), and the figures are a soft
+ * white (never pure #fff). It is drawn the same in light and dark mode (round 12: dark mode is the app's theme only).
  * No words or marks of any maker: the art tile is an abstract two-colour picture.
  */
 import { MONO, SANS, rng } from './shared';

@@ -213,6 +213,18 @@ export const COST = {
     rearLegs: { none: 0, legs: 6, wedge: 4 },
     /** a chamfer along the top edges of the shell (an extra machining pass or a more complex mould) */
     bevel: 3,
+    // ---- round 12 (R10-7): body choices priced from the sheet-metal evidence in knowledge/07 §2.5 (SendCutSend fit:
+    // about $8.6 per part + $0.033 per cm² of anodized aluminium sheet at quantity 100) ----
+    // a body taller than its base's usual height pays for the extra side wall (perimeter × extra height) at the body
+    // material's own per-cm² rate (`body.*.perCm2`), so a 100 mm "chunky" controller pays for its walls (engine.ts)
+    /** a separate faceplate panel is a separate cut plate (its area is already in the faceplate line): one part's
+     *  set-up; a recessed or raised panel also needs a bent tray or standoffs */
+    section: { each: 8.6, dropped: 5 },
+    /** end rails: two bent aluminium end pieces, each (depth × (height + 30 mm)) of sheet; handles: two bent grab
+     *  handles, a small part each */
+    endCaps: { base: 8.6, perCm2: 0.033, handlesEach: 11 },
+    /** a raised rear section: a separate bent riser (its front wall, width × rise, and two side walls) */
+    rearRise: { base: 8.6, perCm2: 0.033 },
   },
   // source: JLCPCB PCBA price list (standard: setup $25.56, stencil $8.21, SMT $0.0016/joint — negligible per unit at 100)
   // + est. board/MCU/passives. Compute: Raspberry Pi CM5 "from $67.50" (official page) and 16 GB variants $375–415

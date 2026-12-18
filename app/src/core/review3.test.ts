@@ -406,6 +406,6 @@ describe('REVIEW-4 R4-1: the part limit holds for every way of adding', () => {
     const back = report(JSON.parse(JSON.stringify(b)));
     expect(back.changes).toEqual([]);
     expect(back.build!.modules).toHaveLength(MAX_MODULES);
-    expect(FULL_MESSAGE).toBe('A build can hold 80 parts. Remove one to add another.');
+    expect(FULL_MESSAGE).toBe(`A build can hold ${MAX_MODULES} parts. Remove one to add another.`);
   });
 });

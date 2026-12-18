@@ -273,7 +273,7 @@ describe('N10: a big part dropped on a full template lands, and the body grows w
     if (land.grow) {
       expect(land.grow.edge).toBe('right');
       expect(after.chassis.width).toBeGreaterThan(before.chassis.width);
-      expect(st().lastLayout!.message).toMatch(/^Body grew \d+ mm wider to fit$/);
+      expect(st().lastLayout!.message).toMatch(/^(Added as deck \d, a new deck\. Body grew \d+ mm wider|Body grew \d+ mm wider to fit)$/);
       expect(addCostNote(before, after, { size: true })).toMatch(/ · body grew \d+ mm wider, \+\$\d+ est\.$/);
     }
     // the old parts did not move
@@ -354,12 +354,12 @@ describe('N9: the card price is the price charged', () => {
 });
 
 describe('F6: a build code with far too many parts', () => {
-  it('400 jog wheels: a clear note, at most 80 parts, arranged so they fit, and a short issue list', () => {
+  it('400 jog wheels: a clear note, at most MAX_MODULES parts, arranged so they fit, and a short issue list', () => {
     const b = buildFromTemplate('controller', 'ctl-essentials');
     const jog = b.modules.find((m) => m.type === 'jog')!;
     const bad = { ...b, modules: Array.from({ length: 400 }, (_, i) => ({ ...jog, id: `x${i}` })) };
     const { build, changes } = sanitizeBuildReport(JSON.parse(JSON.stringify(bad)));
-    expect(changes[0]).toBe('This code had 400 parts. Kept the first 80, the most a build can hold.');
+    expect(changes[0]).toBe(`This code had 400 parts. Kept the first ${MAX_MODULES}, the most a build can hold.`);
     expect(build!.modules.length).toBeLessThanOrEqual(MAX_MODULES);
     expect(build!.modules.length).toBeGreaterThan(10);
     expect(overLimits(build!.chassis)).toBe(false);
@@ -376,12 +376,12 @@ describe('F6: a build code with far too many parts', () => {
     expect(JSON.stringify(again.build)).toBe(JSON.stringify(build));
   }, 30000);
 
-  it('a mixed code with 200 parts that would fit keeps the first 80 and arranges them', () => {
+  it('a mixed code with 200 parts that would fit keeps the first MAX_MODULES and arranges them', () => {
     const b = buildFromTemplate('controller', 'ctl-essentials');
     const small = b.modules.find((m) => m.type === 'loop') ?? b.modules[0];
     const bad = { ...b, modules: [...b.modules, ...Array.from({ length: 200 }, (_, i) => ({ ...small, id: `s${i}` }))] };
     const { build, changes } = sanitizeBuildReport(JSON.parse(JSON.stringify(bad)));
-    expect(changes[0]).toBe(`This code had ${b.modules.length + 200} parts. Kept the first 80, the most a build can hold.`);
+    expect(changes[0]).toBe(`This code had ${b.modules.length + 200} parts. Kept the first ${MAX_MODULES}, the most a build can hold.`);
     expect(overlaps(build!)).toBe(0);
     expect(offBody(build!)).toBe(0);
     expect(overLimits(build!.chassis)).toBe(false);

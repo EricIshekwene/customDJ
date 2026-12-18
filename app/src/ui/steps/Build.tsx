@@ -10,7 +10,7 @@ import { IconCheck, IconChevronDown, IconChevronRight, IconDuplicate, IconFit, I
 import Inspector from '../Inspector';
 import { beginPartDrag } from '../dragPart';
 import { applyFixWithToast, autoArrangeWithToast, estimateMove, fitBodyWithToast, plainName, removeWithToast, showUndoToast } from '../Toast';
-import { useUi } from '../uiState';
+import { PHONE_QUERY, useUi } from '../uiState';
 import { PlayLock } from '../PlayLock';
 import { useTapWord } from '../pointerWords';
 import { BuildRail, ChapterView } from '../guide/Chapters';
@@ -317,7 +317,11 @@ export default function BuildStep() {
   useEffect(() => {
     if (!live) { focusStage(null, { again: false }); glowParts([]); return; }
     const f = live.def.focus;
-    if (f.whole || (!f.face && ids.length === 0)) focusStage(null);
+    // round 12: on a phone the whole-unit chapters get a taller model strip (css/36-screens.css); frame the unit again
+    // once the strip has grown, so it fills the strip instead of keeping the size it had in the short one
+    const whole = f.whole || (!f.face && ids.length === 0);
+    if (whole && typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches) focusStage(null, { delay: 420 });
+    else if (whole) focusStage(null);
     else focusStage({ moduleIds: viewIds.length ? viewIds : undefined, face: f.face, orbit: f.orbit, pad: f.pad });
     glowParts(f.whole ? [] : ids);
     // eslint-disable-next-line react-hooks/exhaustive-deps

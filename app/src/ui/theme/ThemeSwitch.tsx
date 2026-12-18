@@ -2,8 +2,9 @@ import { IconMoon, IconSun } from '../icons';
 import { toggleDark, useDark } from './theme';
 
 /**
- * The sun and moon switch on the stage toolbar. One press turns the room dark, lets every light on the unit glow
- * and switches the app to its dark theme. It is a switch (role and state), so a screen reader says "Dark mode, on".
+ * The sun and moon switch on the stage toolbar. One press switches the app to its dark theme and darkens the backdrop
+ * behind the model. The unit itself looks the same (round 12); only a jog's "Glow under the wheel" shines more. It is
+ * a switch (role and state), so a screen reader says "Dark mode, on".
  */
 export function ThemeSwitch({ text }: { text?: boolean }) {
   const dark = useDark();

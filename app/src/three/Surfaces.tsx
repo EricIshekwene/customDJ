@@ -13,13 +13,15 @@ import { sameSurface, surfaceFrame, surfaceId, surfaceInfo, surfaceOf } from '..
 import type { SurfaceInfo } from '../core/defaults';
 import { useBuilder } from '../core/store';
 import { jogAngle, usePlay } from '../play/store';
-import type { Build, Engraving, EngravingSurface, ResolvedBuild } from '../core/types';
+import type { Build, Engraving, EngravingSurface, JogPrim, ResolvedBuild } from '../core/types';
 import { useEngraveFocus } from '../ui/engraveFocus';
 import { clientOnSurface, clientToSurface, sideOffset } from './drop';
-import { D2R, FLAT, SANS, basic, disc, live, ringFlat, rrBand, rrFlat, stageHandles, useStagePointer, wake } from './shared';
+import { D2R, FLAT, SANS, basic, disc, live, noseAt, ringFlat, rrBand, rrFlat, stageHandles, useStagePointer, wake } from './shared';
 import type { StageContext } from './shared';
 import { engravingDecalTex, neverBlack, skinBase } from './textures';
 import { artEngravingWidth, artworkStatus, useArtwork } from '../core/artwork';
+import { likenessPlan } from './Likeness';
+import type { LikenessPlan } from './Likeness';
 
 /** shared with the stage: a press or drag on the model that must not be read as a click on empty space */
 export const gesture = { justDragged: 0, engravePress: 0, orbiting: 0 };
@@ -88,18 +90,53 @@ function SurfaceGroup({ build, surface, spin, children }: { build: Build; surfac
   );
 }
 
+/**
+ * Round 12 (R6-3): how far (mm) text on the front wall is drawn out from the wall so it sits ON whatever stands in
+ * front of the wall there: the round 11 rib panels (their faces 2.8 mm out), a framed plate, the lit strip or a nose.
+ * `box` is the text's rectangle in the front wall's engraving frame (x from the left end, y down from the top).
+ * The end-cap brackets are not lifted onto: core/spots keeps text off them (`likenessObstacles`).
+ */
+export function decalLift(build: Pick<Build, 'chassis'>, plan: Pick<LikenessPlan, 'ribs' | 'plates' | 'strip'>, surface: EngravingSurface, box: { x: number; y: number; w: number; h: number }): number {
+  if (surface !== 'front') return 0;
+  const W = build.chassis.width, H = build.chassis.height;
+  // the box in the plan's frame: x from the body's centre, y up from the underside
+  const x0 = box.x - W / 2, x1 = box.x + box.w - W / 2, y0 = H - (box.y + box.h), y1 = H - box.y;
+  const hit = (q: { x0: number; x1: number; y0: number; y1: number }): boolean => Math.min(x1, q.x1) - Math.max(x0, q.x0) > 0.01 && Math.min(y1, q.y1) - Math.max(y0, q.y0) > 0.01;
+  let lift = 0;
+  for (let i = 0; i <= 4; i++) lift = Math.max(lift, noseAt(build.chassis, box.x + (box.w * i) / 4));
+  if (plan.ribs.some(hit)) lift = Math.max(lift, 2.8 + 0.1);
+  for (const q of plan.plates) if (hit(q)) lift = Math.max(lift, q.z + 1.6 + 0.1);
+  const st = plan.strip;
+  if (st && hit({ x0: st.x0, x1: st.x1, y0: st.y - 1.1, y1: st.y + 1.1 })) lift = Math.max(lift, st.z + 0.7 + 0.1);
+  return lift;
+}
+
+/**
+ * Round 12: how far above a wheel's `lift` (core/defaults: the jog's `height`) its top is drawn (three/Prims.tsx): the
+ * wheel stands on a 1.2 mm base, a motorized platter is at least 22 mm tall, and the top sits 0.14 mm up (the record
+ * 0.16 mm, a record on a slipmat 2.4 mm). Text on the wheel sits just above that, or the top would hide it.
+ */
+export function wheelTopLift(jog: Pick<JogPrim, 'height' | 'top' | 'slipmat' | 'motorized'> | null | undefined): number {
+  if (!jog) return 0;
+  const vinyl = jog.top === 'vinyl';
+  const onSlip = vinyl && typeof jog.slipmat === 'string' && /^#[0-9a-f]{3,8}$/i.test(jog.slipmat);
+  const motor = jog.motorized ? Math.max(0, 22 - jog.height) : 0;
+  return 1.2 + motor + (onSlip ? 1.0 + 0.14 + 1.25 : vinyl ? 0.16 : 0.14) + 0.08;
+}
+
 /** the text of one engraving on a wall, a side or a part face */
-function Decal({ e, base }: { e: Engraving; base: string }) {
+function Decal({ e, base, lift = 0 }: { e: Engraving; base: string; lift?: number }) {
   // a logo: renders again once its picture has loaded (or is found missing), then never again for it
   const art = useArtwork(e.art);
   const artState = e.art ? `${artworkStatus(e.art)}:${art ? art.w / art.h : 0}` : '';
   const { w, h } = useMemo(() => engravingSize(e), [e.text, e.size, e.font, e.letterSpacing, e.art, artState]); // eslint-disable-line react-hooks/exhaustive-deps
   const tex = engravingDecalTex(e, base, w + 4, h + 4);
-  // deep cut and etched text is matte; paint and inlay keep a little sheen. A touch of self-light keeps it readable in the dark room
+  // deep cut and etched text is matte; paint and inlay keep a little sheen. Lit like the rest of the body, the same
+  // in light and dark mode (round 12: no glow of its own)
   const paint = e.style === 'printed' || e.style === 'inlay';
-  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: tex, transparent: true, depthWrite: false, roughness: paint ? 0.5 : 0.92, metalness: 0, polygonOffset: true, polygonOffsetFactor: -3, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: paint ? 0.16 : 0.05 }), [tex, paint]);
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: tex, transparent: true, depthWrite: false, roughness: paint ? 0.5 : 0.92, metalness: 0, polygonOffset: true, polygonOffsetFactor: -3 }), [tex, paint]);
   useEffect(() => () => mat.dispose(), [mat]);
-  return <mesh geometry={FLAT} material={mat} position={[e.x, 0.12, e.y]} rotation-y={-e.rot * D2R} scale={[w + 4, 1, h + 4]} renderOrder={2} userData={{ ns: 1 }} />;
+  return <mesh geometry={FLAT} material={mat} position={[e.x, 0.12 + lift, e.y]} rotation-y={-e.rot * D2R} scale={[w + 4, 1, h + 4]} renderOrder={2} userData={{ ns: 1 }} />;
 }
 
 /* ---------------- the handle: outline, hit area and drag ---------------- */
@@ -231,6 +268,14 @@ function Highlight({ info }: { info: SurfaceInfo }) {
 
 export function SurfaceLayer({ r }: { r: ResolvedBuild }) {
   const build = r.build;
+  // the likeness details standing in front of the walls (ribs, plates, the lit strip): front text is drawn on them
+  const plan = useMemo(() => { try { return likenessPlan(r); } catch { return null; } }, [r]);
+  const liftOf = (e: Engraving, info: SurfaceInfo): number => {
+    if (info.kind === 'part' && info.round) return wheelTopLift(r.primitives.find((p) => p.moduleId === info.part && p.prim.kind === 'jog')?.prim as JogPrim | undefined);
+    if (!plan || info.id !== 'front') return 0;
+    const { w, h } = engravingSize(e);
+    return decalLift(build, plan, 'front', { x: e.x - w / 2, y: e.y - h / 2, w, h });
+  };
   const editing = useBuilder((s) => s.step === 'engrave');
   const play = usePlay((s) => s.enabled);
   const hover = useStagePointer((s) => s.hoverSurface);
@@ -253,7 +298,7 @@ export function SurfaceLayer({ r }: { r: ResolvedBuild }) {
     <>
       {[...groups.values()].map(({ info, list }) => (
         <SurfaceGroup key={info.id} build={build} surface={info.surface} spin={spinOf(info)}>
-          {info.id !== 'top' && list.map((e) => <Decal key={e.id} e={e} base={surfaceBase(build, info)} />)}
+          {info.id !== 'top' && list.map((e) => <Decal key={e.id} e={e} base={surfaceBase(build, info)} lift={liftOf(e, info)} />)}
           {editing && !play && list.map((e) => <Handle key={`h${e.id}`} e={e} info={info} accent={build.look.accent} />)}
         </SurfaceGroup>
       ))}

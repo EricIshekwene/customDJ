@@ -168,7 +168,7 @@ export const jog: ModuleDef = {
       opt('rainbow', 'Rainbow', 'Every colour, running round the display.'),
       opt('deck', 'Match the deck', 'Deck 1 blue, deck 2 orange, deck 3 green, deck 4 pink.'),
     ], { visibleIf: { key: 'display', in: LIT_KINDS }, help: 'The colour theme of the display.' }),
-    range('displayBrightness', 'Brightness', 'Centre display', 80, 20, 100, 5, '%', { visibleIf: { key: 'display', in: LIT_KINDS }, help: 'How strongly the display glows. You see it best in dark mode.' }),
+    range('displayBrightness', 'Brightness', 'Centre display', 80, 20, 100, 5, '%', { visibleIf: { key: 'display', in: LIT_KINDS }, help: 'How bright the display is.' }),
     // round 7 and older: kept so old saved builds and the real-gear library still load; never shown (display 'none' + this = the old centre)
     select('center', 'Centre (older builds)', 'Centre display', 'none', [
       opt('none', 'Plain'),
@@ -204,14 +204,14 @@ export const jog: ModuleDef = {
       opt('none', 'None'),
       opt('single', 'One row', 'A row of small lights all the way round the side wall.'),
       opt('double', 'Two rows', 'Two rows, as on the big motorized decks.'),
-    ], { help: 'Small lights round the side wall of the wheel. They glow in dark mode and make the spin easy to see.' }),
+    ], { help: 'Small lights round the side wall of the wheel. They make the spin easy to see.' }),
     color('sideDotsColor', 'Dot colour', 'Rim', { visibleIf: { key: 'sideDots', in: ['single', 'double'] }, help: 'Leave empty for white.' }),
     range('sideHeight', 'Side wall height', 'Rim', 0, 0, 32, 1, 'mm', { help: 'How tall the straight side wall is before the wheel slopes in toward the top. 0 = straight all the way up.' }),
     /* ---- Lights ---- */
     select('ring', 'Light around the base', 'Lights', 'led-ring', [
       opt('none', 'None'),
       opt('led-ring', 'Light ring', 'A lit ring around the wheel that shows where the track is.'),
-      opt('halo', 'Halo', 'A soft glow under the edge of the wheel.'),
+      opt('halo', 'Halo', 'A wide band of light round the foot of the wheel.'),
     ], { help: 'The light around the foot of the wheel.' }),
     select('ringMode', 'Ring colours', 'Lights', 'single', [
       opt('single', 'One colour', 'Your ring colour, or the accent colour of the build.'),
@@ -219,7 +219,7 @@ export const jog: ModuleDef = {
       opt('deck', 'Follows the deck', 'Deck 1 blue, deck 2 orange, deck 3 green, deck 4 pink.'),
     ], { visibleIf: { key: 'ring', in: ['led-ring', 'halo'] }, help: 'One colour, a rainbow, or the colour of the deck.' }),
     color('ringColor', 'Ring colour', 'Lights', { visibleIf: { key: 'ring', in: ['led-ring', 'halo'] } }),
-    toggle('underglow', 'Glow under the wheel', 'Lights', false, { help: 'A soft pool of light on the panel under the wheel.' }),
+    toggle('underglow', 'Glow under the wheel', 'Lights', false, { help: 'A soft pool of light on the panel under the wheel. It glows in the dark: strongest in dark mode.' }),
     color('underglowColor', 'Glow colour', 'Lights', { visibleIf: { key: 'underglow', in: [true] }, help: 'Leave empty to match the ring.' }),
     toggle('playhead', 'Moving position light', 'Lights', false, { help: 'One bright light that travels round the base of the wheel as the track plays.' }),
     /* ---- Feel ---- */

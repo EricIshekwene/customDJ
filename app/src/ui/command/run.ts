@@ -82,7 +82,7 @@ export function uiActions(): UiAction[] {
   const say = (text: string) => useUi.getState().showToast(text);
   const view = (v: 'orbit' | 'top' | 'front' | 'back', name: string) => () => { if (s().view === v) s().frame(); else s().setView(v); say(`${name} view`); };
   return [
-    { id: 'dark', title: 'Dark mode', subtitle: 'Dark room, glowing lights, dark panels. Switches back the same way.', words: 'dark mode light mode night theme club glow led', keys: 'D', run: () => say(toggleDark() ? 'Dark mode on' : 'Dark mode off') },
+    { id: 'dark', title: 'Dark mode', subtitle: 'The app in dark colours. The unit looks the same. Switches back the same way.', words: 'dark mode light mode night theme', keys: 'D', run: () => say(toggleDark() ? 'Dark mode on' : 'Dark mode off') },
     { id: 'arrange', title: 'Auto arrange', subtitle: 'Tidy every part into a clean layout', words: 'auto arrange tidy layout sort align', run: () => { autoArrangeWithToast(); } },
     { id: 'fit', title: 'Fit body to parts', subtitle: 'Make the body as small as the layout allows', words: 'fit body shrink size parts smaller', run: () => { fitBodyWithToast(); } },
     { id: 'add', title: 'Add a part', subtitle: 'Open the list of parts', words: 'add part component new catalog fader knob', run: () => useUi.getState().openCatalog() },
