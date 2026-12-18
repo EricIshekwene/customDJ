@@ -10,6 +10,17 @@ part can be picked on its own ("the jog wheel from unit X"). Two capability test
 
 Parts are shown in the builder "in the style of" a unit, never as official or affiliated parts.
 
+![Our 3D models of every device with a dossier so far, each built by the shared engine from its dossier.json](media/dossier-models.jpg)
+
+Every model above is our own render, generated from that unit's `dossier.json` by the engine (no downloaded 3D models,
+no maker photos). Each unit has more angles in `<unit>/model/renders/` (top, front, rear, sides, close-ups), and
+`<unit>/model/index.html` is a viewer you can orbit. Two of them up close:
+
+| | |
+|---|---|
+| ![Rane Four style model, hero render](rane-four/model/renders/hero.jpg) | ![Reloop Ready style model, hero render](reloop-ready/model/renders/hero.jpg) |
+| `rane-four/`, 187 controls to about 1 mm | `reloop-ready/`, 73 controls to about 0.3 mm |
+
 Batch 1 (2026-12-18), ten devices built in parallel with the shared engine below. Each model was checked against real
 photos and maker renders from solved cameras (0.3 to 5.5 px reprojection error); the side-by-sides stay private.
 
