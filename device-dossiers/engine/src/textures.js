@@ -78,6 +78,8 @@ export function topPrint(d, S, opts = {}) {
 }
 
 function drawPrint(x, p, legend) {
+  if (p.rot_deg) { const R = p.rect; const c = p.centre || (R ? [(R[0] + R[2]) / 2, (R[1] + R[3]) / 2] : [p.x || 0, p.y || 0]);
+    x.save(); x.translate(c[0], c[1]); x.rotate(p.rot_deg * Math.PI / 180); x.translate(-c[0], -c[1]); drawPrint(x, { ...p, rot_deg: 0 }, legend); x.restore(); return; }
   const col = p.color || legend; const R = p.rect; const lw = p.line_mm || 0.35;
   switch (p.kind) {
     case 'raised_inset': case 'removable_plate': case 'printed_fill': x.fillStyle = col; rr(x, ...R, p.r || 0); x.fill();
@@ -87,7 +89,9 @@ function drawPrint(x, p, legend) {
     case 'printed_frame': x.strokeStyle = col; x.lineWidth = lw; rr(x, ...R, p.r || 0); x.stroke();
       if (p.title) { const tw = Math.min(R[2] - R[0] - 4, p.title.length * 1.5 + 3); x.fillStyle = p.bg || '#1c1c1e'; x.fillRect((R[0] + R[2]) / 2 - tw / 2, R[1] - 1.4, tw, 2.8); text(x, p.title, (R[0] + R[2]) / 2, R[1], p.text_size || 2.0, p.text_color || col); } break;
     case 'printed_line': x.fillStyle = col; x.fillRect(R[0], R[1], Math.max(R[2] - R[0], lw), Math.max(R[3] - R[1], lw)); break;
-    case 'printed_lines': x.fillStyle = col; for (const v of (p.x || [])) x.fillRect(v - lw / 2, p.y[0], lw, p.y[1] - p.y[0]); for (const v of (p.y_list || [])) x.fillRect(p.x[0], v - lw / 2, p.x[1] - p.x[0], lw); break;
+    case 'printed_lines': { x.fillStyle = col; const ys = Array.isArray(p.y) ? p.y : R ? [R[1], R[3]] : null, xs = R ? [R[0], R[2]] : Array.isArray(p.x) && p.x.length === 2 ? p.x : null;
+      if (ys) for (const v of (Array.isArray(p.x) ? p.x : p.x_list || [])) x.fillRect(v - lw / 2, ys[0], lw, ys[1] - ys[0]);
+      if (xs) for (const v of (p.y_list || [])) x.fillRect(xs[0], v - lw / 2, xs[1] - xs[0], lw); break; }
     case 'printed_pattern': { x.fillStyle = col; const step = p.step_mm || 1.2, dot = p.dot_mm || 0.45; for (let yy = R[1] + step / 2; yy < R[3]; yy += step) for (let xx = R[0] + step / 2; xx < R[2]; xx += step) x.fillRect(xx - dot / 2, yy - dot / 2, dot, dot); break; }
     case 'printed_arc': x.strokeStyle = col; x.lineWidth = lw; x.beginPath(); x.arc(p.centre[0], p.centre[1], p.r, (p.from_deg) * Math.PI / 180, (p.to_deg) * Math.PI / 180); x.stroke();
       if (p.text) { const a = ((p.from_deg + p.to_deg) / 2) * Math.PI / 180; text(x, p.text, p.centre[0] + (p.r + 2) * Math.cos(a), p.centre[1] + (p.r + 2) * Math.sin(a), 1.8, col); } break;

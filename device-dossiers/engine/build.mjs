@@ -10,9 +10,12 @@ const [dossierPath, out] = args; if (!dossierPath || !out) { console.error('usag
 const nodePaths = [process.env.ENGINE_NODE_MODULES, path.join(here, 'node_modules'), '/home/user/engine-dev/node_modules'].filter(Boolean);
 const tmp = path.join(path.dirname(path.resolve(out)), '.engine-app.js');
 let entry = path.join(here, 'src/main.js'); const ext = opt('--extend');
-if (ext) { const shim = path.join(path.dirname(path.resolve(out)), '.engine-entry.js'); fs.writeFileSync(shim, `import extend from ${JSON.stringify(path.resolve(ext))}; window.__EXTEND__ = extend; import ${JSON.stringify(path.join(here, 'src/main.js'))};`); entry = shim; }
+// The hook is set in its own module, imported before main.js: ES imports run in order, so main.js sees it.
+const odir = path.dirname(path.resolve(out)), shim = path.join(odir, '.engine-entry.js'), reg = path.join(odir, '.engine-extend.js');
+if (ext) { fs.writeFileSync(reg, `import extend from ${JSON.stringify(path.resolve(ext))}; window.__EXTEND__ = extend;`);
+  fs.writeFileSync(shim, `import ${JSON.stringify(reg)}; import ${JSON.stringify(path.join(here, 'src/main.js'))};`); entry = shim; }
 await build({ entryPoints: [entry], bundle: true, minify: true, format: 'iife', outfile: tmp, logLevel: 'error', nodePaths });
-const js = fs.readFileSync(tmp, 'utf8').replace(/<\/script/g, '<\\/script'); fs.unlinkSync(tmp); if (ext) fs.unlinkSync(path.join(path.dirname(path.resolve(out)), '.engine-entry.js'));
+const js = fs.readFileSync(tmp, 'utf8').replace(/<\/script/g, '<\\/script'); fs.unlinkSync(tmp); if (ext) { fs.unlinkSync(shim); fs.unlinkSync(reg); }
 const uri = (f) => `data:${f.endsWith('.png') ? 'image/png' : f.endsWith('.jpg') ? 'image/jpeg' : 'font/woff2'};base64,` + fs.readFileSync(f).toString('base64');
 const assets = {}; const adir = opt('--assets'); if (adir && fs.existsSync(path.join(adir, 'top.png'))) assets.top = uri(path.join(adir, 'top.png'));
 const d = JSON.parse(fs.readFileSync(dossierPath, 'utf8'));

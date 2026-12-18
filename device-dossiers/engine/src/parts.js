@@ -14,8 +14,8 @@ export function makeKit() {
     white: std({ color: 0xececee, roughness: 0.45 }), grey: std({ color: 0x75787e, roughness: 0.5 }), black: std({ color: 0x08080a, roughness: 0.7 }),
     hole: std({ color: 0x040405, roughness: 0.95 }), chrome: std({ color: 0xd4d6da, roughness: 0.18, metalness: 1 }), nickel: std({ color: 0xb7babf, roughness: 0.32, metalness: 0.9 }),
     alu: std({ color: 0xb9bcc1, roughness: 0.34, metalness: 0.85 }), aluDark: std({ color: 0x55585e, roughness: 0.4, metalness: 0.8 }), gold: std({ color: 0xd6b45c, roughness: 0.3, metalness: 1 }),
-    faderCap: std({ color: 0x1d1e21, roughness: 0.55 }), keyCap: std({ color: 0x121214, roughness: 0.55 }), gloss: std({ color: 0x030304, roughness: 0.12, metalness: 0.0 }),
-    lens: new THREE.MeshPhysicalMaterial({ color: 0x050608, roughness: 0.08, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05 }),
+    faderCap: std({ color: 0x1d1e21, roughness: 0.55 }), keyCap: std({ color: 0x121214, roughness: 0.55 }), gloss: std({ color: 0x050506, roughness: 0.32, metalness: 0.0, envMapIntensity: 0.35 }),
+    lens: new THREE.MeshPhysicalMaterial({ color: 0x050608, roughness: 0.3, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.25, envMapIntensity: 0.35 }),
   };
   const glow = glowTexture();
   const cache = new Map();
@@ -197,6 +197,13 @@ export function display(c, K) {
   const areas = c.oleds && c.oleds.length ? c.oleds.map((a) => ({ x: a.x - c.x, y: a.y - c.y, w: a.w, d: a.d })) : [{ x: c.screen ? c.screen.x - c.x : 0, y: c.screen ? c.screen.y - c.y : 0, w: c.screen ? c.screen.w : w - 2 * bezel, d: c.screen ? c.screen.d : d - 2 * bezel }];
   areas.forEach((a, i) => { const s = new THREE.Mesh(new THREE.PlaneGeometry(a.w, a.d), new THREE.MeshBasicMaterial({ map: screenTexture(a.w, a.d, kind, isHex(c.accent) ? c.accent : '#2f8cff', i + 1 + Math.round(c.x)), toneMapped: false }));
     s.rotation.x = -Math.PI / 2; s.position.set(a.x, 0.62, a.y); o.add(s); });
+  // a screen in a raised housing, tilted toward the DJ about its front edge: tilt_deg, raise_mm (housing height at the front)
+  if (c.tilt_deg || c.raise_mm) { const t = (c.tilt_deg || 0) * Math.PI / 180, rz = c.raise_mm || 0; const hw = (c.housing && c.housing.w) || w + 6, hd = (c.housing && c.housing.d) || d + 6;
+    const inner = new THREE.Group(); while (o.children.length) inner.add(o.children[0]); inner.position.set(0, 0, -d / 2); const piv = new THREE.Group(); piv.position.set(0, rz, d / 2); piv.rotation.x = t; inner.position.set(0, 0, -d / 2); piv.add(inner);
+    const hz = (y) => Math.max(0.5, rz + Math.sin(t) * (d / 2 - y) - 1.6); // housing: a wedge from the panel up to the tilted screen
+    const sh = new THREE.Shape([new THREE.Vector2(-hd / 2, 0), new THREE.Vector2(hd / 2, 0), new THREE.Vector2(hd / 2, hz(-hd / 2)), new THREE.Vector2(-hd / 2, hz(hd / 2))]);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: hw, bevelEnabled: true, bevelThickness: 1, bevelSize: 1, bevelSegments: 2 }); geo.rotateY(Math.PI / 2); geo.translate(-hw / 2, 0, 0);
+    const hm = new THREE.Mesh(geo, c.housing && c.housing.color ? K.solid(c.housing.color, 0.6) : K.M.knob); o.add(hm); o.add(piv); }
   return o;
 }
 
@@ -204,7 +211,7 @@ export function meter(c, K) {
   const o = new THREE.Group(); const L = c.leds || {}; const n = L.count || 8; const cols = L.colors || []; const pitch = L.pitch || 4; const dia = L.dia || 2;
   const columns = L.columns ? L.columns.map((x) => x - c.x) : [0]; const vertical = c.orientation !== 'horizontal'; const first = L.y0 !== undefined ? L.y0 - c.y : -((n - 1) * pitch) / 2;
   for (const cx of columns) for (let i = 0; i < n; i++) { const col = cols[i] || cols[cols.length - 1] || '#22c55e'; const on = i >= n - (L.lit ?? Math.ceil(n * 0.6));
-    const m = new THREE.Mesh(L.shape === 'rect' ? new THREE.BoxGeometry(L.w || dia, 0.4, L.d || dia * 0.6) : new THREE.CylinderGeometry(dia / 2, dia / 2, 0.4, 16), on ? K.lit(col, 1.1) : K.solid(new THREE.Color(col).multiplyScalar(0.25), 0.4));
+    const m = new THREE.Mesh(L.shape === 'rect' ? new THREE.BoxGeometry(L.w || dia, 0.4, L.d || dia * 0.6) : new THREE.CylinderGeometry(dia / 2, dia / 2, 0.4, 16), on ? K.lit(col, 1.1) : K.solid('#' + new THREE.Color(col).multiplyScalar(0.25).getHexString(), 0.4));
     if (vertical) m.position.set(cx, 0.2, first + i * pitch); else m.position.set(first + i * pitch, 0.2, cx); o.add(m); }
   return o;
 }

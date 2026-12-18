@@ -110,7 +110,11 @@ export function buildDevice(d, A = {}) {
       const zc = (z0 + z1) / 2; const eps = 0.06;
       if (side === 'front') pl.position.set(0, zc, D / 2 + eps); if (side === 'rear') { pl.position.set(0, zc, -D / 2 - eps); pl.rotation.y = Math.PI; }
       if (side === 'left') { pl.position.set(-W / 2 - eps, zc, 0); pl.rotation.y = -Math.PI / 2; } if (side === 'right') { pl.position.set(W / 2 + eps, zc, 0); pl.rotation.y = Math.PI / 2; }
-      if (!(meas.wall_draft_mm)) add(pl, false);
+      const drafted = meas.wall_draft_mm && meas.top_plate_lip_mm;
+      if (!drafted) add(pl, false);
+      else { // follow the drafted wall: lean the print back by the draft angle and sit it on the wall at mid height
+        const pr = meas.wall_draft_mm, lip = meas.top_plate_lip_mm; const a = Math.atan((pr.inset[1] - 0.25) / (lip.z0 - pr.at_z[1])); const off = wallInset(zc) - eps * 2;
+        const holder = new THREE.Group(); holder.position.copy(pl.position); holder.rotation.copy(pl.rotation); pl.position.set(0, 0, -off); pl.rotation.set(a, 0, 0); holder.add(pl); add(holder, false); }
     }
     for (const c of ctrls) {
       let part = null; const t = c.type;

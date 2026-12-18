@@ -19,8 +19,9 @@ else:
 dr = ImageDraw.Draw(im); lw = max(2, im.width // 900)
 dr.line([P(0, 0), P(W, 0), P(W, D), P(0, D), P(0, 0)], fill=(255, 220, 0), width=lw)
 for c in d['top_panel']['controls']:
-    if c.get('slot'):
-        s = c['slot']; r = (s['x'] - s['w'] / 2, s['y0'], s['x'] + s['w'] / 2, s['y1']) if 'x' in s else (s['x0'], s['y'] - s['w'] / 2, s['x1'], s['y'] + s['w'] / 2)
+    sl = c.get('slot') if isinstance(c.get('slot'), dict) else {}
+    if sl and 'w' in sl and (('x' in sl and 'y0' in sl) or ('x0' in sl and 'y' in sl)):
+        s = sl; r = (s['x'] - s['w'] / 2, s['y0'], s['x'] + s['w'] / 2, s['y1']) if 'x' in s else (s['x0'], s['y'] - s['w'] / 2, s['x1'], s['y'] + s['w'] / 2)
         dr.line([P(r[0], r[1]), P(r[2], r[1]), P(r[2], r[3]), P(r[0], r[3]), P(r[0], r[1])], fill=(0, 255, 255), width=lw)
         cp = c.get('cap') or {}; w, dd = cp.get('w', 8), cp.get('d', 8)
         dr.line([P(c['x'] - w / 2, c['y'] - dd / 2), P(c['x'] + w / 2, c['y'] - dd / 2), P(c['x'] + w / 2, c['y'] + dd / 2), P(c['x'] - w / 2, c['y'] + dd / 2), P(c['x'] - w / 2, c['y'] - dd / 2)], fill=(0, 255, 255), width=lw)

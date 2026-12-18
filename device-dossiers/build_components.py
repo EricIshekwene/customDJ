@@ -92,7 +92,7 @@ def editable(c):
     elif t in ('pitch_fader', 'channel_fader', 'crossfader'):
         cap = c.get('cap', {}); sl = c.get('slot', {}); sc = c.get('scale', {})
         slot_len = abs((sl.get('y1', 0) - sl.get('y0', 0)) or (sl.get('x1', 0) - sl.get('x0', 0)))
-        E += [P('travel', 'Travel', 'choice', c.get('travel_mm'), 'mm', options=[30, 45, 60, 100], note='standard fader sizes'), P('slot_length', 'Slot length', 'length', round(slot_len, 1), 'mm', 30, 130, 0.1),
+        E += [P('travel', 'Travel', 'choice', tv(c.get('travel_mm')), 'mm', options=[30, 45, 60, 100], note='standard fader sizes'), P('slot_length', 'Slot length', 'length', round(slot_len, 1), 'mm', 30, 130, 0.1),
               P('slot_width', 'Slot width', 'length', sl.get('w'), 'mm', 1.5, 5, 0.1), P('orientation', 'Orientation', 'choice', c.get('orientation'), options=['vertical', 'horizontal']),
               P('cap_w', 'Cap width', 'length', cap.get('w'), 'mm', 5, 30, 0.1), P('cap_d', 'Cap depth', 'length', cap.get('d'), 'mm', 5, 30, 0.1), P('cap_h', 'Cap height', 'length', cap.get('h'), 'mm', 6, 25, 0.5),
               P('cap_color', 'Cap colour', 'color', cap.get('color')), P('cap_finish', 'Cap finish', 'text', cap.get('finish')), P('ticks', 'Printed scale ticks', 'int', sc.get('ticks'), None, 0, 41, 1),
@@ -133,14 +133,16 @@ NAMES = {'button': 'Lit key', 'performance_pad': 'Performance pad', 'knob': 'Kno
          'pitch_fader': 'Tempo (pitch) fader', 'channel_fader': 'Channel fader', 'crossfader': 'Crossfader', 'paddle_lever': 'FX paddle', 'display': 'Display', 'led_meter': 'Level meter', 'switch': 'Switch', 'socket': 'Socket', 'terminal': 'Terminal',
          'touch_strip': 'Touch strip'}
 
+def tv(v): return v.get('v') if isinstance(v, dict) else v  # travel_mm may be {v, c, src}
+
 def size_key(c):
     if 'dia' in c: return ('dia', round(c['dia'], 0))
-    if 'cap' in c and isinstance(c['cap'], dict) and 'w' in c['cap']: return ('cap', round(c['cap'].get('w', 0)), round(c['cap'].get('d', 0)), c.get('travel_mm'))
+    if 'cap' in c and isinstance(c['cap'], dict) and 'w' in c['cap']: return ('cap', round(c['cap'].get('w', 0)), round(c['cap'].get('d', 0)), tv(c.get('travel_mm')))
     if 'w' in c: return ('wd', round(c['w'], 0), round(c.get('d', c.get('hgt', 0)) or 0, 0))
     return ('n',)
 
 def size_text(c):
-    if c.get('travel_mm'): return f"{c['travel_mm']} mm"
+    if tv(c.get('travel_mm')): return f"{tv(c['travel_mm']):g} mm"
     if 'dia' in c: return f"{c['dia']:g} mm"
     if 'w' in c: return f"{c['w']:g} x {c.get('d', c.get('hgt', 0)):g} mm"
     return ''
@@ -164,23 +166,23 @@ def main(src, out):
         surf, c = items[0]; t = c['type']; st = c.get('style') or ''
         base = NAMES.get(t, t.replace('_', ' ').title())
         if t == 'button' and 'w' not in c: base = 'Push button'
-        qual = {'framed': f"with '{c.get('cap_text')}' on the cap", 'white_cap_ring': 'white cap, metal-look ring', 'white_cap_small': 'white cap', 'grey_cap_ring': 'grey cap, metal-look ring', 'grey_cap': 'grey cap', 'grey_cap_small': 'small, grey cap',
+        qual = {'framed': f"with '{c.get('cap_text')}' on the cap" if c.get('cap_text') else 'framed cap', 'white_cap_ring': 'white cap, metal-look ring', 'white_cap_small': 'white cap', 'grey_cap_ring': 'grey cap, metal-look ring', 'grey_cap': 'grey cap', 'grey_cap_small': 'small, grey cap',
                 'blue_lit': 'lit cap', 'fx_led_ring': 'with LED ring', 'small_pointer': 'small, pointer line', 'oled_strip': 'OLED strip', 'oled_single': 'single OLED', 'led_8': '8 LEDs', 'led_8x2': '2 x 8 LEDs',
                 'framed_icon': 'icon on the cap', 'round_icon': 'round, lit, icon on the cap', 'knob_pointer': 'pointer line', 'knob_pointer_skirt': 'pointer line, wide skirt',
                 'side_knob_pointer': 'side-mounted, pointer line', 'jog_compact_scalloped': 'compact, finger scallops',
                 'pitch_60': 'centre click', 'crossfader_45': 'dual-rail, fin cap', 'kensington': 'lock slot',
                 'mini_toggle': 'mini toggle', 'bat_toggle': 'bat toggle', 'mini_bat_toggle': 'mini bat toggle', 'slide_3pos': '3-position slide', 'slide_2pos': '2-position slide', 'slide_2pos_vertical': '2-position slide, vertical', 'crossfader_mag': 'contactless magnetic'}.get(st, st.replace('_', ' ') if t in ('socket', 'terminal') else '')
         if st == 'framed':
-            texts = list(dict.fromkeys(i.get('cap_text') for _, i in items))
+            texts = [x for x in dict.fromkeys(i.get('cap_text') for _, i in items) if x]
             if len(texts) > 1: qual = 'with ' + ' / '.join(f"'{x}'" for x in texts) + ' on the cap'
         name = f"{base}, {size_text(c)}" + (f", {qual}" if qual and qual not in ('rect',) else '')
         # role hint from the instances, when they share one
         roles = sorted({re.sub(r'^(deck_left|deck_right|mixer|front|rear|left|right)\.', '', i['id']) for _, i in items})
-        sid = slug(f"{t}-{st}-{size_text(c)}" + (f"-{re.sub(r'[0-9]', '', c.get('cap_text'))}" if st == 'framed' else '')); n = 2
+        sid = slug(f"{t}-{st}-{size_text(c)}" + (f"-{re.sub(r'[0-9]', '', c.get('cap_text') or '')}" if st == 'framed' and c.get('cap_text') else '')); n = 2
         while sid in used: sid = f"{sid}-{n}"; n += 1
         used.add(sid)
         conf = c.get('conf') if isinstance(c.get('conf'), dict) else {}
-        dims = {kk: c[kk] for kk in ('w', 'd', 'h', 'dia', 'skirt_dia', 'top_dia', 'hub_dia', 'display_dia', 'ring_outer_dia', 'recess_dia', 'hole_dia', 'hgt', 'protrude', 'travel_mm', 'ring_dia') if isinstance(c.get(kk), (int, float))}
+        dims = {kk: tv(c[kk]) for kk in ('w', 'd', 'h', 'dia', 'skirt_dia', 'top_dia', 'hub_dia', 'display_dia', 'ring_outer_dia', 'recess_dia', 'hole_dia', 'hgt', 'protrude', 'travel_mm', 'ring_dia') if isinstance(tv(c.get(kk)), (int, float))}
         for kk in ('hole', 'face', 'top'):
             if isinstance(c.get(kk), dict): dims[kk] = {a: b for a, b in c[kk].items() if isinstance(b, (int, float))}
         for kk in ('cap', 'slot'):

@@ -10,6 +10,22 @@ part can be picked on its own ("the jog wheel from unit X"). Two capability test
 
 Parts are shown in the builder "in the style of" a unit, never as official or affiliated parts.
 
+Batch 1 (2026-12-18), ten devices built in parallel with the shared engine below. Each model was checked against real
+photos and maker renders from solved cameras (0.3 to 5.5 px reprojection error); the side-by-sides stay private.
+
+| Unit | Controls | Accuracy | Main source | Templates |
+| --- | --- | --- | --- | --- |
+| `ddj-flx4/` | 88 (top 79, front 1, rear 8) | about 0.3 mm | manual vector drawing p.11 | 35 |
+| `ddj-flx10/` | 190 (top 162, front 2, rear 26) | about 0.3 mm | manual vector drawing p.10 | 65 |
+| `ddj-rev7/` | 168 (top 125, front 18, rear 25) | about 0.3 mm | manual vector drawings p.12, p.13 | 59 |
+| `rane-performer/` | 191 (top 155, front 15, rear 21) | about 0.5 mm | guide vector drawings p.6, 19, 22, 23, joined on the maker top render | 50 |
+| `rane-one-mkii/` | 158 (top 116, front 19, rear 23) | about 0.3 mm | guide vector drawings p.6, 13, 14 | 39 |
+| `mixtrack-platinum-fx/` | 89 (top 83, front 2, rear 4) | about 0.3 mm | guide vector drawings p.3, p.5 | 37 |
+| `inpulse-500/` | 108 (top 94, front 3, rear 11) | about 1 mm | partner top render (manual drawing not to scale) | 30 |
+| `sc-live-4/` | 157 (top 137, front 2, rear 18) | about 0.3 mm | guide vector drawing p.23 | 46 |
+| `traktor-s4-mk3/` | 185 (top 156, front 8, rear 21) | about 1 mm | manual raster overview p.22 (no vector drawing exists) | 34 |
+| `xdj-rx3/` | 173 (top 147, front 2, rear 24) | about 0.3 mm | manual vector drawing p.19 | 70 |
+
 ## Every device: the roadmap
 
 `roadmap/ROADMAP.md` lists every device in the controller library (366 to go) in batches of about 10: popular current
@@ -34,6 +50,9 @@ manuals (`pdf_vectors.py`), layout overlays (`overlay_layout.py`), camera solvin
   `python3 -I build_components.py <unit>/dossier.json <unit>/components.json`.
 - `<unit>/dossier.json`, `layout-top.csv`, `components.json`, `REPORT.md` (what we got, what could not be found, conflicts).
 - `<unit>/model/`: the three.js model generated from the dossier (source, build and screenshot scripts, our own renders).
+- `<unit>/model/extra.js`: the few device shapes the engine does not draw yet (platters, screen housings, edge-lit pads).
+  Build any unit with `node engine/build.mjs <unit>/dossier.json out.html --extend <unit>/model/extra.js`.
+- `<unit>/tools/`: that unit's measuring scripts (they read the private `raw/` folder).
 - `reloop-ready/tools/`: measuring the manual's vector drawing (`measure/`, `redraw.py`), building the dossier, layout
   overlays and the pad check, texture and comparison scripts.
 

@@ -54,7 +54,7 @@ Every control needs `type`, `x`, `y` and its size. `style` is free text; the eng
 | `jog_wheel` | `dia` (at the panel), `top_dia`, `h`, `hub_dia`, `display_dia`, `recess_dia` | `scalloped` (+`scallops`, `scallop_len_mm`), `static_display`/`cone` (grooved top), `metal` / `display_centre` (silver top), `platter` (motorised: `vinyl_dia`, `slipmat_color`, `platter_color`, `strobe_dots`, `label_color`); `top_finish` metal/grooved/satin/gloss, `top_color`, `rim_color`, `rim_ribs`, `ring_count`, `top_ring {inner_dia, outer_dia, color, lit}`, `led_ring {dia, count, color, z}` or `{inner_dia, outer_dia, color}`, `hub_color`, `display_accent`, `centre_cap_dia` |
 | `pitch_fader`, `channel_fader`, `crossfader` | `slot {x,y0,y1,w}` or `{y,x0,x1,w}`, `cap {w,d,h,color,finish,shape,line,line_color}` | cap `shape` `fin` or flat (default); `orientation`; `scale {x0,x1,y0,y1,ticks,labels,major_every}` printed |
 | `paddle_lever` | `w d h`, `cap {color}` | `light` |
-| `display` | `w d`, `screen {x,y,w,d}`, `oleds[]` | `lcd` (default), `oled`, `segment`; `accent`. Screens show our own generic drawing, never a maker UI |
+| `display` | `w d`, `screen {x,y,w,d}`, `oleds[]` | `lcd` (default), `oled`, `segment`; `accent`; a raised, tilted screen: `raise_mm` (housing height at the front edge), `tilt_deg` (rear edge up), `housing {w,d,color}`. Screens show our own generic drawing, never a maker UI |
 | `led_meter` | `leds {count, pitch, y0, dia, colors[], columns[], lit, shape}` | `orientation` |
 | `touch_strip` | `w d` | `light`, `leds {count}` |
 
@@ -66,7 +66,8 @@ with style words `rca_red|white|black`, `xlr_female|male`, `combo`, `jack_6_35` 
 Printed layer (`panels_and_prints[].kind`): `raised_inset`, `removable_plate` (+`screws`), `printed_fill`, `printed_box`
 (+`text`), `printed_frame` (+`title`), `printed_line`, `printed_lines`, `printed_pattern` (`step_mm`, `dot_mm`),
 `printed_arc` (+`text`), `printed_icon` (+`icon`), `printed_text` (`text` string or list, `align`, `rotate`),
-`recess_ring`, `recess`, `brand_mark` (never drawn). Control legends come from `label` (above), `sublabel` (below),
+`recess_ring`, `recess`, `brand_mark` (never drawn). Any print can take `rot_deg` (turns it about its `rect` centre, or
+`centre`). `printed_lines`: `x` = list of x positions with `y` = [y0, y1] (or a `rect`), and/or `y_list` with `x` = [x0, x1]. Control legends come from `label` (above), `sublabel` (below),
 `side_label` / `side_labels`, `group_label`; `legend_color`, `legend_mm`, `label_gap_mm`.
 
 ## Device-specific shapes
@@ -74,7 +75,12 @@ If a device needs a shape the engine does not have, do not fork the engine. Writ
 ```js
 export default function extend(group, dossier, THREE, { panel, K, X, Z, W, D, TOP, FOOT }) { /* add meshes */ }
 ```
-and pass `--extend model/extra.js`. Add the feature to the engine later if two devices need it.
+and pass `--extend model/extra.js`. Add the feature to the engine later if two devices need it. (Since 2026-12-18 the build
+registers the hook before the viewer starts; the `window.__EXTEND__ = extend` line batch 1 put at the end of each extra.js
+is no longer needed but does no harm.)
+
+Solved cameras: with `shot=1` the near and far planes follow the camera distance, so a far-away near-orthographic camera
+no longer clips or z-fights.
 
 ## Rules
 - Never draw a maker or partner logo. `brand_mark` zones stay blank.

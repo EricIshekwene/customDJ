@@ -1,0 +1,61 @@
+{
+ "tool": "../tools/solve_camera.py (OpenCV solvePnP, focal searched, principal point at the image centre)",
+ "cameras": [
+  {
+   "image": "raw/photos-official/rane-top-b8734c.webp",
+   "size": [
+    1588,
+    794
+   ],
+   "reprojection_px": 0.55,
+   "points": 47,
+   "focal_px": 3497.2,
+   "query": "view=persp&fov=12.953&pos=3.2,1591.7,29.5&look=2.7,-0.1,6.5&up=-0.000,0.014,-1.000",
+   "name": "top-maker",
+   "points_file": "work/cam-maker-top.json",
+   "note": "maker top render rane-top-b8734c.webp (1588x794); 45 lit keys/pads found by colour segmentation and matched to the layout, plus the 2 spindle tips"
+  },
+  {
+   "image": "work/press-3q-padded-small.jpg",
+   "size": [
+    1571,
+    1000
+   ],
+   "reprojection_px": 2.25,
+   "points": 16,
+   "focal_px": 906.0,
+   "query": "view=persp&fov=57.784&pos=496.3,225.6,323.2&look=77.2,37.9,-113.6&up=-0.208,0.955,-0.211",
+   "name": "angle-maker",
+   "points_file": "work/cam-press-3q-small.json",
+   "note": "maker press photo low-angle 9504x6336; its principal point is off-centre (cropped render), so tools/cam_shift.py padded it to 10921x6953 (offset 0,617), then scaled to 1571x1000 for the shot"
+  },
+  {
+   "image": "work/bonedo-01-small.jpg",
+   "size": [
+    1600,
+    941
+   ],
+   "reprojection_px": 2.01,
+   "points": 30,
+   "focal_px": 974.9,
+   "query": "view=persp&fov=51.527&pos=-188.7,634.7,199.2&look=-13.1,-8.9,17.3&up=0.434,0.353,-0.829",
+   "name": "angle-real",
+   "points_file": "work/cam-bonedo-01-small.json",
+   "note": "bonedo review photo of a real unit (1700x1000, scaled to 1600x941); 2 corners, 2 spindle tips, 13 pads, 5 pad-mode keys, 8 secondary keys"
+  },
+  {
+   "image": "raw/photos-official/serato-top-left-angle-xl.jpg",
+   "size": [
+    1800,
+    1200
+   ],
+   "reprojection_px": 7.97,
+   "points": 20,
+   "focal_px": 1351.2,
+   "query": "view=persp&fov=47.887&pos=488.4,229.8,329.6&look=56.6,-40.3,-45.3&up=-0.308,0.904,-0.297",
+   "name": "angle-serato (not used)",
+   "points_file": "work/cam-serato-angle.json",
+   "note": "serato-top-left-angle-xl.jpg: cropped render with an off-centre principal point; centred pinhole fit is 7.97 px, so the press photo was used for the maker 3/4"
+  }
+ ]
+}

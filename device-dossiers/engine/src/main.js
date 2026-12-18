@@ -24,10 +24,13 @@ async function start() {
   const fill = new THREE.DirectionalLight(0xffffff, 0.7); fill.position.set(0.8 * L, 1.1 * L, -0.7 * L); scene.add(fill);
   for (const s of [1, -1]) { const fl = new THREE.DirectionalLight(0xffffff, 0.9); fl.position.set(s * 2 * L, 0.45 * L, 0.6 * L); scene.add(fl); }
   const fr = new THREE.DirectionalLight(0xffffff, 0.8); fr.position.set(0, 0.45 * L, 2.6 * L); scene.add(fr);
+  const rr = new THREE.DirectionalLight(0xffffff, 0.75); rr.position.set(0.15 * L, 0.4 * L, -2.6 * L); scene.add(rr); // rear faces
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(20 * L, 20 * L), new THREE.ShadowMaterial({ opacity: 0.2 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const asp = innerWidth / innerHeight; let cam; const num = (k, v) => (q.get(k) !== null ? Number(q.get(k)) : v); const vec = (k, v) => (q.get(k) || v).split(',').map(Number);
   const ortho = (wmm, pos, look, up) => { const c = new THREE.OrthographicCamera(-wmm / 2, wmm / 2, wmm / asp / 2, -wmm / asp / 2, 1, 20 * L); c.position.set(...pos); if (up) c.up.set(...up); c.lookAt(...look); return c; };
-  const persp = (fov, pos, look) => { const c = new THREE.PerspectiveCamera(fov, asp, 5, 30 * L); c.position.set(...pos); if (q.get('up')) c.up.set(...vec('up', '0,1,0')); c.lookAt(...look); return c; };
+  // near and far follow the camera distance, so a far-away, near-orthographic solved camera keeps its depth precision
+  const persp = (fov, pos, look) => { const dist = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]);
+    const c = new THREE.PerspectiveCamera(fov, asp, q.get('shot') ? Math.max(5, dist - 2 * L) : 5, dist + (q.get('shot') ? 2 * L : 30 * L)); c.position.set(...pos); if (q.get('up')) c.up.set(...vec('up', '0,1,0')); c.lookAt(...look); return c; };
   const cy = num('cy', (maxH || TOP) / 2), far = 6 * L;
   if (view === 'top') cam = ortho(num('w', W * 1.08), [num('cx', 0), far, num('cz', 0)], [num('cx', 0), 0, num('cz', 0)], [0, 0, -1]);
   else if (view === 'front') cam = ortho(num('w', W * 1.08), [num('cx', 0), cy, far], [num('cx', 0), cy, 0]);
