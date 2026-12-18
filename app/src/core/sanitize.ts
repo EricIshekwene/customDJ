@@ -11,7 +11,9 @@ const STYLES: Engraving['style'][] = ['engraved', 'printed', 'inlay'];
 /** Every choice field and the values it may have. Anything else falls back to the default for the base, with a note. */
 const MATERIALS: Chassis['material'][] = ['abs', 'polycarbonate', 'aluminum', 'steel'];
 const FINISHES: Chassis['finish'][] = ['matte', 'satin', 'gloss', 'brushed', 'anodized'];
-const PATTERNS: Chassis['skin']['pattern'][] = ['none', 'two-tone', 'stripe', 'carbon', 'camo', 'gradient', 'speckle', 'grid', 'wood'];
+const PATTERNS: Chassis['skin']['pattern'][] = ['none', 'two-tone', 'stripe', 'carbon', 'camo', 'gradient', 'speckle', 'grid', 'wood', 'artwork'];
+/** a picture id the app made (core/artwork.ts): 'art-' and lower-case letters or digits */
+export const ART_ID = /^art-[a-z0-9]{6,40}$/;
 const CHEEKS: Chassis['sideCheeks'][] = ['none', 'wood', 'aluminum', 'color'];
 const MODES: SystemSpec['mode'][] = ['controller', 'standalone', 'hybrid'];
 const AUDIO: SystemSpec['audio'][] = ['none', '2-out', '4-out', '4-in-4-out'];
@@ -99,6 +101,7 @@ function sanitizeEngraving(input: unknown, width: number): Engraving | null {
     style: STYLES.includes(input.style as Engraving['style']) ? (input.style as Engraving['style']) : 'engraved',
     color: str(input.color, '#e9e9ee'),
     letterSpacing: num(input.letterSpacing, 0.12),
+    ...(typeof input.art === 'string' && ART_ID.test(input.art) ? { art: input.art } : {}),
   };
 }
 
@@ -140,6 +143,9 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
   choice(chassis, 'faceFinish', FINISHES, dc.faceFinish);
   choice(chassis, 'sideCheeks', CHEEKS, dc.sideCheeks);
   choice(chassis.skin, 'pattern', PATTERNS, dc.skin.pattern);
+  // a picture skin needs a picture id the app made; anything else is dropped (and an artwork skin without one is plain)
+  if (chassis.skin.art !== undefined && !(typeof chassis.skin.art === 'string' && ART_ID.test(chassis.skin.art))) { delete chassis.skin.art; choicesFixed += 1; }
+  if (chassis.skin.pattern === 'artwork' && !chassis.skin.art) { chassis.skin.pattern = 'none'; choicesFixed += 1; }
   const scale = clampTo(chassis.skin.scale, SKIN_SCALE_LIMITS);
   if (scale !== chassis.skin.scale) { changes.push(`Pattern scale limited to ${scale}×`); chassis.skin.scale = scale; }
   if (!(chassis.width > 0)) chassis.width = dc.width;

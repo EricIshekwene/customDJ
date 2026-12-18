@@ -486,7 +486,9 @@ export interface PlacedModule {
 
 export type ChassisMaterial = 'abs' | 'polycarbonate' | 'aluminum' | 'steel';
 export type ChassisFinish = 'matte' | 'satin' | 'gloss' | 'brushed' | 'anodized';
-export type SkinPattern = 'none' | 'two-tone' | 'stripe' | 'carbon' | 'camo' | 'gradient' | 'speckle' | 'grid' | 'wood';
+export type SkinPattern = 'none' | 'two-tone' | 'stripe' | 'carbon' | 'camo' | 'gradient' | 'speckle' | 'grid' | 'wood'
+  /** round 11 (D9): the person's own picture, `skin.art` names it (core/artwork.ts). No picture = reads as 'none' */
+  | 'artwork';
 
 /**
  * One faceplate panel (round 7, core/BODY.md). Rectangle in mm from the faceplate's top-left. A visible seam runs
@@ -530,7 +532,8 @@ export interface Chassis {
   faceColor: string;
   faceMaterial: ChassisMaterial;
   faceFinish: ChassisFinish;
-  skin: { pattern: SkinPattern; colorA: string; colorB: string; scale: number };
+  /** `art`: id of the person's own picture when `pattern` is 'artwork' (round 11, D9; the pixels live on this device, core/artwork.ts) */
+  skin: { pattern: SkinPattern; colorA: string; colorB: string; scale: number; art?: string };
   sideCheeks: 'none' | 'wood' | 'aluminum' | 'color';
   cheekColor: string;
   /** degrees the WHOLE unit slopes (0 flat, at most 15): the front edge stays on the desk, the rear edge is lifted by depth x tan(tilt) = `tiltRise(chassis)` */
@@ -616,6 +619,11 @@ export interface Engraving {
   style: 'engraved' | 'printed' | 'inlay';
   color: string;
   letterSpacing: number;
+  /**
+   * Round 11 (D9): id of the person's own picture (a logo). When set, the engraving shows the picture instead of the
+   * text (`text` stays as its name), `size` is the picture's height in mm. The pixels live on this device (core/artwork.ts).
+   */
+  art?: string;
 }
 
 export type Connector =
