@@ -1,13 +1,29 @@
 # Library coverage
 
+## Round 8: hand-laid units carry the body blocks, wall parts and real control footprints
+
+| Measure | Round 7 | Now |
+|---|---|---|
+| Hand-laid units | 47 | 47 |
+| Hand-laid units with faceplate panels and seams (`chassis.sections`) | 1 | **12** (pioneer-dj-ddj-flx10, pioneer-dj-ddj-flx4, pioneer-dj-ddj-rev7, pioneer-dj-djm-900nxs2, alphatheta-xdj-az, pioneer-dj-cdj-3000, denon-dj-sc6000-prime, rane-performer, rane-four, rane-one-mkii, rane-one, allen-heath-xone-96) |
+| Hand-laid units with parts on the front wall (`face: 'front'`) | 0 (the loader dropped `face`) | **4** units, 27 parts (pioneer-dj-ddj-rev7, rane-performer, rane-four, rane-one-mkii) |
+| Hand-laid units that say their feet or end caps | 9 | **19** |
+| Units with a control tucked inside another part's rectangle (key beside a round platter, meter between knob columns) | 0 (rectangles had to clear) | 2 units, 63 pairs |
+
+- **Overlap test**: `layoutProblems` (app/src/core/library/flagship.ts) and this finalize step now test real control footprints with the engine's `controlsCollide` (1 mm between controls) instead of part rectangles; parts on a wall are compared with that wall only and must stay inside `wallSize`. `layoutIsClean(build, true)` is the same test for the library tests.
+- **`face` pass-through**: `FlagshipPart.face`, an optional 8th entry in the compact `hl` list (1 = front, 2 = rear), `validateFlagship` checks the catalog allows the wall. Body fields `sections`, `endCaps`, `feet`, `feetHeight` are validated and carried as given.
+- **Measured dossiers**: `tools/library/flagships/gen-from-dossier.cjs` turns a device dossier into a flagship file (FORMAT.md, "From a measured dossier"). First unit: `rane-four` (153 top controls and 14 front parts -> 80 parts, scorecard in tools/library/flagships/controllers/NOTES-rane-four.md).
+- **Older hand-laid units**: `tools/library/flagships/apply-blocks.cjs` added panels with seams, feet, the jog centre display or platter look and a few front-wall parts to pioneer-dj-ddj-flx10, pioneer-dj-ddj-rev7, pioneer-dj-cdj-3000, pioneer-dj-djm-900nxs2, technics-sl-1200mk7, rane-one-mkii, rane-one, alphatheta-xdj-az, denon-dj-sc6000-prime, pioneer-dj-ddj-flx4 and allen-heath-xone-96. No existing part was moved.
+- **The flat top views** (topview.mjs, check-flagship.mjs) draw the panel seams and show front-wall parts on a strip under the faceplate.
+
 ## Round 7: honest list, real sizes, likeness (before = round 6 data, after = this run)
 
 | Measure | Before | After |
 |---|---|---|
 | Units listed in the picker | 369 | **357** (12 hidden: not units you can build on) |
-| Published or third-party size, built within 3% | 103 of 119 (86.6%) | **106 of 115 (92.2%)** |
+| Published or third-party size, built within 3% | 103 of 119 (86.6%) | **105 of 115 (91.3%)** |
 | Published or third-party size, built over 1.3 times the real footprint | 10 | **3** |
-| Any listed size (incl. the researcher's estimates), built within 3% | 248 of 292 | 265 of 285 (93.0%) |
+| Any listed size (incl. the researcher's estimates), built within 3% | 248 of 292 | 264 of 285 (92.6%) |
 | Any listed size, built over 1.3 times the real footprint | 26 | 9 |
 | Units turned the wrong way (wide where the real one is tall) | 0 (26 in the user test, one version earlier) | 0 |
 | Units with a light colour of their own or their family's | 146 | 264 |
@@ -66,7 +82,7 @@
 
 29 units. The rules are in tools/library/convert.mjs (search for RULE): jog, add-on, pocket mixer, ring, strip, screen, deck and section.
 
-### Still off size (20 visible units with a listed size; * = published or third-party)
+### Still off size (21 visible units with a listed size; * = published or third-party)
 
 | Unit | Real | Built | Footprint | Why |
 |---|---|---|---|---|
@@ -89,6 +105,7 @@
 | hercules-djcontrol-inpulse-200-mk3 * | 320 x 195 | 335 x 204 | x1.10 | at tight spacing with pocket options the parts still need this much |
 | novation-dicer | 95 x 95 | 95 x 104 | x1.09 | banks at their smallest pitch (faders 18 mm apart, knobs 3 mm apart) are still larger than the real, denser panel |
 | hercules-djcontrol-mix-ultra * | 315 x 174 | 333 x 174 | x1.06 | at tight spacing with pocket options the parts still need this much |
+| rane-four * | 783 x 402 | 783.3 x 376.3 | x0.94 | hand-laid file at its own size |
 | rane-performer * | 783 x 402 | 783.3 x 376 | x0.94 | hand-laid file at its own size |
 
 ### Worst 25 for likeness
@@ -137,7 +154,7 @@ In the app (3D): session/shots/round7-library/ (DDJ-FLX6 and DDJ-REV5 with three
 
 None.
 
-Written by tools/library/finalize.ts (after tools/library/convert.mjs, phase 2). 369 models, 168 detailed, 201 approximate, 0 failing. data.json is 528 kB. The round 5 report is kept in tools/library/coverage-before.md.
+Written by tools/library/finalize.ts (after tools/library/convert.mjs, phase 2). 369 models, 168 detailed, 201 approximate, 0 failing. data.json is 544 kB. The round 5 report is kept in tools/library/coverage-before.md.
 
 A model is **detailed** when it was laid out by hand (a flagship file), or when its real size is kept within 3%, at least 8 of its component rows were mapped to builder parts and no engine fix was needed. Everything else is approximate.
 
@@ -145,15 +162,15 @@ A model is **detailed** when it was laid out by hand (a flagship file), or when 
 
 | Measure | Round 5 | Round 6 |
 |---|---|---|
-| Units with a published or third-party size that build at that size (within 3%) | 12 of 119 | **108 of 119 (90.8%)** |
-| Units with any listed size (published, third-party or the researcher's estimate) that build at it | 19 of 292 | 268 of 292 (91.8%) |
+| Units with a published or third-party size that build at that size (within 3%) | 12 of 119 | **107 of 119 (89.9%)** |
+| Units with any listed size (published, third-party or the researcher's estimate) that build at it | 19 of 292 | 267 of 292 (91.4%) |
 | Units with no size in the research: sized from the closest sibling, and built at that size | 0 of 77 (fitted around a roomy arrange) | 65 of 77 |
-| Bodies that had to grow | 264 | 36 |
+| Bodies that had to grow | 264 | 37 |
 | Median growth of the bodies that grew | width x1.11, depth x1.19 | width x1.00, depth x1.30 |
 | Detailed | 19 | 168 (47 hand-laid) |
 | Body height | the published overall height | the shell only: overall minus the tallest control and the feet |
 | Arrangement | generic auto-arrange | each part at the free place nearest to its research position, decks matched, or hand-laid |
-| data.json | 341 kB | 528 kB |
+| data.json | 341 kB | 544 kB |
 
 Spacing used by the fitted units: standard 64, compact 184, tight 74. 0 units could not be fitted and use the roomy auto-arrange. Distance of parts from their research positions (the positions are rough estimates of control centres, and the sanity rules move parts on purpose: decks matched, screens at the back, crossfader front centre, one mixer block): the average part of a unit ends 28 mm away (median over 273 units with position hints), the furthest part of a unit 66 mm.
 
@@ -163,7 +180,7 @@ Shell height by base, mm (lowest / median / highest): controller 30 / 44 / 78, m
 
 | Category | Base | Models | Detailed before | Detailed now | Hand-laid | Approximate | Real size kept (of units with a listed size) |
 |---|---|---|---|---|---|---|---|
-| controller | controller, addon | 132 | 6 | 86 | 17 | 46 | 105 of 116 |
+| controller | controller, addon | 132 | 6 | 86 | 17 | 46 | 104 of 116 |
 | all-in-one | controller | 28 | 0 | 22 | 7 | 6 | 23 of 24 |
 | mixer | mixer, addon | 91 | 10 | 28 | 10 | 63 | 54 of 56 |
 | player | player | 21 | 1 | 8 | 4 | 13 | 14 of 14 |
@@ -172,7 +189,7 @@ Shell height by base, mm (lowest / median / highest): controller 30 / 44 / 78, m
 | effects | addon | 3 | 0 | 1 | 1 | 2 | 3 of 3 |
 | modular | addon | 9 | 1 | 0 | 0 | 9 | 6 of 7 |
 | other | addon | 21 | 0 | 2 | 0 | 19 | 13 of 17 |
-| all | | 369 | 19 | 168 | 47 | 201 | 268 of 292 |
+| all | | 369 | 19 | 168 | 47 | 201 | 267 of 292 |
 
 ## Hand-laid flagship files
 
@@ -291,9 +308,9 @@ Mapped = the row became a builder part or a param of one. Approximated = the par
 - controls assumed from the kind of unit: 4 models
 - tonearm assumed: 4 models
 
-## Models whose body is more than 3% away from the real size (36)
+## Models whose body is more than 3% away from the real size (37)
 
-Fitting order: standard spacing when no part has to move far from its research position, then compact, then tight with smaller gaps; only when tight does not fit does the body grow (one side first, then both), and `x.gr` in data.json records by how many mm. 178 models have 8 or more mapped component rows; 8 of them are approximate only because the body grew.
+Fitting order: standard spacing when no part has to move far from its research position, then compact, then tight with smaller gaps; only when tight does not fit does the body grow (one side first, then both), and `x.gr` in data.json records by how many mm. 178 models have 8 or more mapped component rows; 9 of them are approximate only because the body grew.
 
 - Novation Dicer (pair): real 95 x 95 mm, built at 95 x 104 mm
 - Teenage Engineering TX-6 field mixer: real 90 x 62 mm, built at 145 x 99 mm
@@ -324,6 +341,7 @@ Fitting order: standard spacing when no part has to move far from its research p
 - Numark NS7: real 325 x 197 mm (from a sibling), built at 585 x 197 mm
 - Numark DJ2GO2: real 314 x 86 mm, built at 329 x 90 mm
 - RANE PERFORMER: real 783 x 402 mm, built at 783.3 x 376 mm
+- RANE FOUR: real 783 x 402 mm, built at 783.3 x 376.3 mm
 - RANE SIXTY-ONE: real 210 x 110 mm (from a sibling), built at 210 x 181 mm
 - Vestax Handy Trax: real 350 x 265 mm, built at 350 x 304 mm
 - Audio Innovate Innofader Pro 2: real 78 x 26 mm, built at 78 x 60 mm

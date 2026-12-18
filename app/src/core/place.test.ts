@@ -5,6 +5,7 @@ import { loadCatalog } from './catalog';
 import { MAX_MODULES, SIZE_LIMITS } from './defaults';
 import { addCostNote, dropLanding, layoutScore } from './place';
 import { priceBuild } from './pricing/engine';
+import { addedPrice } from './pricing/partPrice';
 import { allModuleDefs } from './registry';
 import { rectsOverlap, resolveBuild } from './resolve';
 import { validate } from './rules';
@@ -333,7 +334,11 @@ describe('N9: the card price is the price charged', () => {
       const id = st().addModule(def.type, opts);
       if (!id) { expect(est.total).toBe(0); continue; }
       const after = st().build;
-      expect([t.id, def.type, est.total]).toEqual([t.id, def.type, total(after) - total(before)]);
+      // round 8: the move of the estimate from the unrounded numbers (pricing `addedPrice`), so a single knob never reads "+$0 est."
+      const real = addedPrice(priceBuild(resolveBuild(before)), priceBuild(resolveBuild(after)));
+      expect([t.id, def.type, est.total]).toEqual([t.id, def.type, real]);
+      expect(Math.abs(est.total - (total(after) - total(before)))).toBeLessThanOrEqual(10);
+      expect(est.total).not.toBe(0);
       expect(est.part + est.body).toBe(est.total);
       const bigger = after.chassis.width > before.chassis.width || after.chassis.depth > before.chassis.depth;
       expect(est.grows).toBe(bigger);

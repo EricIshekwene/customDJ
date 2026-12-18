@@ -3,9 +3,12 @@ import { motion } from 'framer-motion';
 import { MAX_CHANNELS, MAX_DECKS } from '../core/defaults';
 import { partPrice } from '../core/pricing/partPrice';
 import { allModuleDefs, getModuleDef } from '../core/registry';
+import { partName } from '../core/place';
 import * as storeModule from '../core/store';
-import { addCostNote, useBuilder } from '../core/store';
+import { addCostNote, isFull, useBuilder } from '../core/store';
 import type { Build, ModuleCategory, ModuleDef, Params } from '../core/types';
+import { useTools } from './command/state';
+import { singleDeck } from './guide/flows';
 import { IconClose, IconPlus, IconSearch, PartGlyph } from './icons';
 import { beginPartDrag } from './dragPart';
 import { PartPicture } from './partPicture';
@@ -24,6 +27,16 @@ const CATEGORIES: Array<{ id: ModuleCategory; label: string }> = [
 
 /** "a jog wheel", "an EQ": the name of a part inside a sentence. Plural names ("pads") take no article. */
 const withArticle = (thing: string): string => (/s$/.test(thing) && !/ss$/.test(thing) ? thing : `${/^[aeiou]/.test(thing) ? 'an' : 'a'} ${thing}`);
+
+/** Said on every Add button while the build holds the most parts one unit takes. */
+const FULL_WHY = 'Your build is full. Remove a part first, then add this one.';
+
+/** A blurb without its sentences about decks, for gear that has one implicit deck. Kept whole when nothing else is left. */
+function blurbFor(blurb: string, oneDeck: boolean): string {
+  if (!oneDeck || !/\bdecks?\b/i.test(blurb)) return blurb;
+  const kept = blurb.split(/(?<=[.!?])\s+/).filter((part) => !/\bdecks?\b/i.test(part)).join(' ').trim();
+  return kept || blurb.replace(/\s*(for|on|per) (each|every|one|a) deck\b/gi, '').replace(/\s*\bper deck\b/gi, '');
+}
 
 const slotCount = (def: ModuleDef) => (def.scope === 'deck' ? MAX_DECKS : def.scope === 'channel' ? MAX_CHANNELS : 0);
 
@@ -148,25 +161,30 @@ function usedSlots(build: Build, def: ModuleDef): Set<number> {
   return used;
 }
 
-function CatalogCard({ def, showOrigin, onAdd }: { def: ModuleDef; showOrigin?: boolean; onAdd(def: ModuleDef, slot?: number): void }) {
+function CatalogCard({ def, showOrigin, oneDeck, onAdd }: { def: ModuleDef; showOrigin?: boolean; oneDeck?: boolean; onAdd(def: ModuleDef, slot?: number): void }) {
   const build = useBuilder((s) => s.build);
-  const count = slotCount(def);
+  // gear with one implicit deck never asks which deck
+  const count = oneDeck && def.scope === 'deck' ? 0 : slotCount(def);
+  const buildFull = isFull(build);
   const used = useMemo(() => usedSlots(build, def), [build, def]);
   const firstFree = Array.from({ length: count }, (_, i) => i + 1).find((n) => !used.has(n)) ?? 1;
   const [picked, setPicked] = useState<number | null>(null);
   const slot = picked ?? firstFree;
-  const taken = def.unique && (count ? used.has(slot) : build.modules.some((m) => m.type === def.type));
+  const already = def.unique && (count ? used.has(slot) : build.modules.some((m) => m.type === def.type));
+  const taken = already || buildFull;
   const noun = def.scope === 'deck' ? 'Deck' : 'Channel';
   // why Add is greyed, in words: shown as a toast on a tap and read out as the button's description
-  const thing = plainName(def.name).toLowerCase();
+  const thing = partName(def.name);
   const full = count > 0 && used.size >= count;
   const why = !taken ? ''
+    : !already ? FULL_WHY
     : full ? `Every ${noun.toLowerCase()} already has ${withArticle(thing)}. Remove one first, or add a new ${noun.toLowerCase()}.`
     : count ? `${noun} ${slot} already has ${withArticle(thing)}. Pick another ${noun.toLowerCase()}, or remove that one first.`
     : `Your build already has ${withArticle(thing)}. Remove it first to add it again.`;
   const whyId = useId();
   const price = partPrice(def.type);
-  const estimate = useAddEstimate(build, def.type, def.scope === 'deck' ? slot : undefined, def.scope === 'channel' ? slot : undefined, Boolean(taken));
+  const blurb = blurbFor(def.blurb, Boolean(oneDeck));
+  const estimate = useAddEstimate(build, def.type, def.scope === 'deck' && count ? slot : undefined, def.scope === 'channel' ? slot : undefined, Boolean(taken));
   const shownPrice = estimate ? estimate.total : price;
   // phones clamp long text to two lines: a tap on the text shows all of it
   const [open, setOpen] = useState(false);
@@ -183,10 +201,10 @@ function CatalogCard({ def, showOrigin, onAdd }: { def: ModuleDef; showOrigin?: 
         <PartPicture def={def} />
         <span className="catalog-glyph"><PartGlyph type={def.type} category={def.category} /></span>
       </span>
-      <div className="catalog-text" data-open={open} title={`${def.blurb} From: ${def.origin}`} onClick={() => setOpen((v) => !v)}>
+      <div className="catalog-text" data-open={open} title={oneDeck ? blurb : `${blurb} From: ${def.origin}`} onClick={() => setOpen((v) => !v)}>
         <h4 className="catalog-name">{def.name}</h4>
-        <p className="catalog-blurb">{def.blurb}</p>
-        {showOrigin && <p className="catalog-origin">From: {def.origin}</p>}
+        <p className="catalog-blurb">{blurb}</p>
+        {showOrigin && !oneDeck && <p className="catalog-origin">From: {def.origin}</p>}
         {(estimate || shownPrice > 0) && <p className="catalog-price num" title={estimate ? 'What the estimate goes up by if you add it now' : 'Estimated price with its standard options'}>+{usd(shownPrice)} est.</p>}
         {estimate?.grows && estimate.body > 0 && <p className="catalog-price-note num">includes +{usd(estimate.body)} est. for a bigger body</p>}
       </div>
@@ -207,7 +225,7 @@ function CatalogCard({ def, showOrigin, onAdd }: { def: ModuleDef; showOrigin?: 
           aria-describedby={taken ? whyId : undefined} title={taken ? why : undefined}
           onClick={() => { if (taken) useUi.getState().showToast(why); else onAdd(def, count ? slot : undefined); }}
         >
-          {taken ? 'Added' : <><IconPlus size={14} />Add</>}
+          {already ? 'Added' : buildFull ? 'Full' : <><IconPlus size={14} />Add</>}
         </button>
         {taken && <span id={whyId} className="sr-only">{why}</span>}
       </div>
@@ -217,10 +235,20 @@ function CatalogCard({ def, showOrigin, onAdd }: { def: ModuleDef; showOrigin?: 
 
 export default function CatalogSheet() {
   const base = useBuilder((s) => s.build.base);
+  const deckCount = useBuilder((s) => new Set(s.build.modules.filter((m) => m.deck !== undefined).map((m) => m.deck)).size);
+  const full = useBuilder((s) => isFull(s.build));
+  const oneDeck = singleDeck(base, deckCount);
   const close = useUi((s) => s.closeSheets);
+  const spot = useTools((s) => s.spot);
+  // a spot picked on the model ("Add a part here") is used once; command/ToolsLayer forgets it when the sheet closes
   const defs = useMemo(() => allModuleDefs(), []);
-  const available = CATEGORIES.filter((c) => defs.some((d) => d.category === c.id));
-  const [category, setCategory] = useState<ModuleCategory>(available[0]?.id ?? 'deck');
+  // a turntable has no decks to count and no mixer of its own: its sheet opens on the parts that suit it
+  const cats = useMemo<Array<{ id: ModuleCategory | 'suggested'; label: string }>>(() => (base === 'turntable'
+    ? [{ id: 'suggested', label: 'For a turntable' }, ...CATEGORIES.filter((c) => c.id !== 'deck' && c.id !== 'mixer')]
+    : CATEGORIES), [base]);
+  const available = cats.filter((c) => (c.id === 'suggested' ? defs.some((d) => d.suggestedFor.includes(base)) : defs.some((d) => d.category === c.id)));
+  const [picked, setCategory] = useState<ModuleCategory | 'suggested'>(available[0]?.id ?? 'deck');
+  const category = cats.some((c) => c.id === picked) ? picked : (available[0]?.id ?? 'deck');
   const [query, setQuery] = useState('');
   const tap = useTapWord();
   // a mouse or a keyboard gets the cursor in the search field; on a touch device that would raise the keyboard over the list
@@ -230,7 +258,7 @@ export default function CatalogSheet() {
   const shown = useMemo(() => {
     const list = q
       ? defs.filter((d) => `${d.name} ${d.blurb} ${d.origin}`.toLowerCase().includes(q))
-      : defs.filter((d) => d.category === category);
+      : defs.filter((d) => (category === 'suggested' ? d.suggestedFor.includes(base) : d.category === category));
     const rank = (d: ModuleDef) => (d.suggestedFor.includes(base) ? 0 : 1);
     return [...list].sort((a, b) => rank(a) - rank(b));
   }, [defs, q, category, base]);
@@ -239,13 +267,14 @@ export default function CatalogSheet() {
   const groups = useMemo(() => {
     const out: Array<{ key: string; label: string; items: ModuleDef[] }> = [];
     if (q) {
-      for (const c of CATEGORIES) out.push({ key: c.id, label: c.label, items: shown.filter((d) => d.category === c.id) });
+      const named = (c: { id: ModuleCategory; label: string }) => (base !== 'turntable' ? c.label : c.id === 'deck' ? 'Turntable parts' : c.id === 'mixer' ? 'Mixing' : c.label);
+      for (const c of CATEGORIES) out.push({ key: c.id, label: named(c), items: shown.filter((d) => d.category === c.id) });
       out.push({ key: 'other', label: 'Other', items: shown.filter((d) => !CATEGORIES.some((c) => c.id === d.category)) });
     } else {
       const suggested = shown.filter((d) => d.suggestedFor.includes(base));
       const rest = shown.filter((d) => !d.suggestedFor.includes(base));
       out.push({ key: 'suggested', label: 'Suggested for your build', items: suggested });
-      out.push({ key: 'rest', label: suggested.length ? 'Also fits' : CATEGORIES.find((c) => c.id === category)?.label ?? 'All', items: rest });
+      out.push({ key: 'rest', label: suggested.length ? 'Also fits' : cats.find((c) => c.id === category)?.label ?? 'All', items: rest });
     }
     return out.filter((g) => g.items.length > 0);
   }, [shown, q, base, category]);
@@ -253,7 +282,9 @@ export default function CatalogSheet() {
   const add = (def: ModuleDef, slot?: number) => {
     const s = useBuilder.getState();
     const before = s.build;
-    const id = s.addModule(def.type, def.scope === 'deck' ? { deck: slot } : def.scope === 'channel' ? { channel: slot } : {});
+    const here = useTools.getState().spot;
+    const at = here ? { x: here.x, y: here.y, ...(here.face && here.face !== 'top' ? { face: here.face } : {}) } : {};
+    const id = s.addModule(def.type, { ...(def.scope === 'deck' ? { deck: slot } : def.scope === 'channel' ? { channel: slot } : {}), ...at });
     if (!id) {
       // never a silent tap: the store says why (no room left on the largest body)
       useUi.getState().showToast(useBuilder.getState().lastLayout?.message || `${plainName(def.name)} could not be added here.`);
@@ -262,13 +293,16 @@ export default function CatalogSheet() {
     s.setStep('layout');
     // the sheet stays open so several parts can be added in a row; the toast says where each one went
     const now = useBuilder.getState();
-    const where = def.scope === 'deck' ? ` to deck ${slot}` : def.scope === 'channel' ? ` to channel ${slot}` : '';
+    const where = def.scope === 'deck' && slot ? ` to deck ${slot}` : def.scope === 'channel' && slot ? ` to channel ${slot}` : '';
+    if (here) { useTools.getState().setSpot(null); useUi.getState().closeSheets(); }
     const tidied = now.lastLayout?.tidied ? now.lastLayout.message : '';
-    showUndoToast(`Added ${plainName(def.name)}${where}${addCostNote(before, now.build, { size: true })}${tidied ? ` · ${tidied}` : ''}`);
+    showUndoToast(`Added ${plainName(def.name)}${here ? ' where you clicked' : where}${addCostNote(before, now.build, { size: true })}${tidied ? ` · ${tidied}` : ''}`);
   };
   const bundles = q
     ? BUNDLES.filter((b) => `${b.name} ${b.blurb} full deck bundle`.toLowerCase().includes(q))
     : category === 'deck' ? BUNDLES : [];
+  // "Add a full deck" is for gear with decks to fill
+  const shownBundles = oneDeck ? [] : bundles;
 
   return (
     <div className="sheet-inner catalog-sheet" role="dialog" aria-label="Add a component">
@@ -290,7 +324,7 @@ export default function CatalogSheet() {
           )}
         </label>
         <div className="catalog-tabs" role="group" aria-label="Category">
-          {CATEGORIES.map((c) => (
+          {cats.map((c) => (
             <button
               key={c.id} type="button" className="chip" aria-pressed={!q && c.id === category}
               disabled={!available.includes(c)} onClick={() => { setCategory(c.id); setQuery(''); }}
@@ -301,15 +335,21 @@ export default function CatalogSheet() {
         </div>
       </div>
       <div className="sheet-body">
-        {bundles.length > 0 && (
+        {spot && (
+          <p className="catalog-spot" role="status">Pick a part. It goes where you clicked on the model.
+            <button type="button" onClick={() => useTools.getState().setSpot(null)}>Place it for me</button>
+          </p>
+        )}
+        {full && <p className="catalog-full" role="status">Your build is full. Remove a part to add another.</p>}
+        {shownBundles.length > 0 && (
           <section className="catalog-group" aria-label="Add a full deck">
             <h3 className="group-title">Add a full deck<span className="count">Every part at once</span></h3>
             <ul className="catalog-list">
-              {bundles.map((b) => <BundleCard key={b.id} bundle={b} />)}
+              {shownBundles.map((b) => <BundleCard key={b.id} bundle={b} />)}
             </ul>
           </section>
         )}
-        {shown.length === 0 && bundles.length > 0 ? null : shown.length === 0 ? (
+        {shown.length === 0 && shownBundles.length > 0 ? null : shown.length === 0 ? (
           <div className="catalog-empty">
             <span className="catalog-empty-icon" aria-hidden="true"><IconSearch size={22} /></span>
             <p className="catalog-empty-title">{q ? `Nothing matches “${query.trim()}”.` : 'Nothing in this category yet.'}</p>
@@ -321,7 +361,7 @@ export default function CatalogSheet() {
             <section key={g.key} className="catalog-group" aria-label={g.label}>
               <h3 className="group-title">{g.label}<span className="count num">{g.items.length}</span></h3>
               <ul className="catalog-list">
-                {g.items.map((d) => <CatalogCard key={d.type} def={d} showOrigin={Boolean(q)} onAdd={add} />)}
+                {g.items.map((d) => <CatalogCard key={d.type} def={d} showOrigin={Boolean(q)} oneDeck={oneDeck} onAdd={add} />)}
               </ul>
             </section>
           ))

@@ -24,7 +24,7 @@ describe('deck catalog', () => {
     });
     it(`${def.type}: params are well formed and layout survives junk input`, () => {
       for (const p of def.params) {
-        expect(p.group, `${def.type}.${p.key}`).toMatch(/^(Size|Feel|Layout|Look|Extras)$/);
+        expect(p.group, `${def.type}.${p.key}`).toMatch(/^(Size|Feel|Layout|Look|Extras|Top|Centre display|Rim|Lights)$/);
         if (p.type === 'select') expect(p.options?.some((o) => o.value === p.default), `${def.type}.${p.key} default`).toBe(true);
         if (p.visibleIf) {
           const master = def.params.find((q) => q.key === p.visibleIf?.key);

@@ -17,7 +17,7 @@ const lay = (def: ModuleDef, params: Params = {}) => def.layout(fillParams(def, 
 describe('round 5 parts', () => {
   it('all seven are registered through the catalog', () => {
     for (const t of ['platter', 'tonearm', 'knob-bank', 'encoder-bank', 'fader-bank', 'button-grid', 'xy-pad']) expect(getModuleDef(t), t).toBeDefined();
-    expect(extraModules).toHaveLength(11);
+    expect(extraModules).toHaveLength(12); // round 8 adds `socket`
   });
 
   for (const def of extraModules) {

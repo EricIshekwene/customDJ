@@ -1,6 +1,6 @@
 import type { Capability, ModuleDef } from '../../types';
 import { bool, colorOr, num, opt, range, select, str, toggle } from '../helpers';
-import { KNOB_CAPS, clamp, finish, hgroup, item, knobCapParam, knobColorParam, labelItem, pick, vgroup, widen } from './kit';
+import { KNOB_CAPS, clamp, finish, hgroup, item, knobCapParam, knobColorParam, labelItem, meterColourOf, meterColourParam, pick, vgroup, widen } from './kit';
 import type { Item } from './kit';
 
 /* ------------------------------------------------------------------ */
@@ -153,6 +153,7 @@ export const masterMeter: ModuleDef = {
     select('orientation', 'Direction', 'Layout', 'vertical', [opt('vertical', 'Vertical'), opt('horizontal', 'Horizontal')]),
     toggle('title', 'Printed title', 'Look', true, { help: 'Prints MASTER next to the meter.' }),
     range('pitch', 'LED spacing', 'Size', 5, 3, 7, 0.5, 'mm', { help: 'Distance from one LED to the next. It sets the length of the meter.' }),
+    meterColourParam(),
   ],
   layout(p, ctx) {
     const segs = clamp(num(p, 'segments', 12), 3, 40);
@@ -160,7 +161,7 @@ export const masterMeter: ModuleDef = {
     const vertical = str(p, 'orientation', 'vertical') !== 'horizontal';
     const meter = item({
       id: 'meter', kind: 'meter', segments: segs, w: vertical ? 12 : len, h: vertical ? len : 12,
-      orientation: vertical ? 'vertical' : 'horizontal', stereo: true, role: 'meter-master', legendPos: 'none',
+      orientation: vertical ? 'vertical' : 'horizontal', stereo: true, role: 'meter-master', legendPos: 'none', ...meterColourOf(p),
     });
     const root = vgroup([bool(p, 'title', true) && labelItem('title', 'MASTER', 2.5), meter], 2);
     return finish(root, ['mix.masterMeter'], ctx, { minW: bool(p, 'title', true) ? 30 : 0 });

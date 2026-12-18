@@ -1,5 +1,5 @@
 import { EDGE_MARGIN, GRID, findFreeSpot, fitChassisRaw, overLimits, snap, tryArrange } from './arrange';
-import { BASE_NAME, DEFAULT_LOOK, DROP_LIMITS, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, MAX_SECTIONS, MIN_SECTION, SIZE_LIMITS, defaultChassis, defaultSystem, faceAllowed, isHexColor, shortName, uid, wallSize } from './defaults';
+import { BEVEL_LIMITS, MAX_OVERALL_HEIGHT, REAR_LEGS, TILT_LIMITS, maxTilt, BASE_NAME, DEFAULT_LOOK, DROP_LIMITS, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, MAX_SECTIONS, MIN_SECTION, SIZE_LIMITS, clampToSurface, defaultChassis, defaultSystem, engravingLimits, faceAllowed, isHexColor, onTopSurface, shortName, surfaceInfo, surfaceOf, uid, wallSize } from './defaults';
 import { getModuleDef } from './registry';
 import { rectsOverlap, resolveBuild, resolveModule } from './resolve';
 import type { BaseKind, Build, Chassis, ChassisSection, Engraving, Params, PlacedModule, ResolvedModule, SystemSpec } from './types';
@@ -85,9 +85,12 @@ function sanitizeModule(input: unknown, flags: ModuleFlags): PlacedModule | null
 
 function sanitizeEngraving(input: unknown, width: number): Engraving | null {
   if (!isObj(input) || typeof input.text !== 'string') return null;
+  // the surface is kept exactly as given when it is one the app knows; anything else reads as the top panel
+  const surface = input.surface === undefined || input.surface === null ? undefined : surfaceOf(input);
   return {
     id: typeof input.id === 'string' && input.id ? input.id : uid('e'),
     text: input.text,
+    ...(surface !== undefined ? { surface } : {}),
     x: num(input.x, width / 2),
     y: num(input.y, 14),
     size: num(input.size, 7),
@@ -152,7 +155,10 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
     }
   }
   const corner = clampTo(chassis.corner, [0, 60]); if (corner !== chassis.corner) { changes.push(`Corner radius limited to ${corner} mm`); chassis.corner = corner; }
-  const tilt = clampTo(chassis.tilt, [0, 30]); if (tilt !== chassis.tilt) { changes.push(`Tilt limited to ${tilt}°`); chassis.tilt = tilt; }
+  const tilt = clampTo(chassis.tilt, TILT_LIMITS); if (tilt !== chassis.tilt) { changes.push(`Tilt limited to ${tilt}°`); chassis.tilt = tilt; }
+  // round 8: a tilt lifts the rear edge by depth x tan(tilt); it may not push the unit past the overall height limit
+  const tiltRoom = maxTilt(chassis);
+  if (chassis.tilt > tiltRoom) { changes.push(`Tilt limited to ${tiltRoom}° so the rear edge stays under ${MAX_OVERALL_HEIGHT} mm`); chassis.tilt = tiltRoom; }
   // round 7 body fields (core/BODY.md): kept only when present, so a build without them comes back without them
   const rawChassis = isObj(input.chassis) ? input.chassis : {};
   if (rawChassis.endCaps !== undefined && rawChassis.endCaps !== null) {
@@ -162,6 +168,14 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
   if (rawChassis.feet !== undefined && rawChassis.feet !== null) {
     if (FEET_CHOICES.includes(rawChassis.feet as NonNullable<Chassis['feet']>)) chassis.feet = rawChassis.feet as Chassis['feet'];
     else choicesFixed += 1;
+  }
+  if (rawChassis.rearLegs !== undefined && rawChassis.rearLegs !== null) {
+    if ((REAR_LEGS as readonly unknown[]).includes(rawChassis.rearLegs)) chassis.rearLegs = rawChassis.rearLegs as Chassis['rearLegs'];
+    else choicesFixed += 1;
+  }
+  if (typeof rawChassis.bevel === 'number' && Number.isFinite(rawChassis.bevel)) {
+    chassis.bevel = clampTo(rawChassis.bevel, BEVEL_LIMITS);
+    if (chassis.bevel !== rawChassis.bevel) changes.push(`Edge bevel limited to ${chassis.bevel} mm`);
   }
   if (rawChassis.sections !== undefined && rawChassis.sections !== null) {
     const cleaned = cleanSections(rawChassis.sections, chassis);
@@ -254,12 +268,15 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
     .map((e) => sanitizeEngraving(e, chassis.width))
     .filter((e): e is Engraving => e !== null);
   const engravings = allEngravings.slice(0, MAX_ENGRAVINGS).map((e) => {
+    // far-away limits here; an engraving on a wall, a side or a part is clamped onto its own surface at the end (settleEngravings)
+    const far = Math.max(chassis.width, chassis.depth) + FAR;
+    const top = onTopSurface(e);
     const fixed: Engraving = {
       ...e,
       text: e.text.slice(0, 40),
       size: clampTo(e.size, [3, 40]),
-      x: clampTo(e.x, [-FAR, chassis.width + FAR]),
-      y: clampTo(e.y, [-FAR, chassis.depth + FAR]),
+      x: clampTo(e.x, top ? [-FAR, chassis.width + FAR] : [-far, far]),
+      y: clampTo(e.y, top ? [-FAR, chassis.depth + FAR] : [-far, far]),
       letterSpacing: clampTo(e.letterSpacing, [-0.1, 1]),
     };
     if (fixed.text !== e.text || fixed.size !== e.size || fixed.x !== e.x || fixed.y !== e.y || fixed.letterSpacing !== e.letterSpacing) engravingsFixed += 1;
@@ -310,7 +327,43 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
   build = replaceUnplaced(build, unplaced, changes);
   if (overflow) build = fitAfterCut(build, changes);
   build = keepOnBody(build, limitedSize, changes);
+  build = settleEngravings(build, changes);
   return { build, changes };
+}
+
+/**
+ * Engravings that are not on the faceplate (round 8): each is kept on its own surface (centre clamped onto it, text
+ * size inside that surface's limits). One whose part is gone, or can no longer be engraved, moves to the top panel:
+ * at the place the part's face was when the part is still there, otherwise at the centre of the faceplate.
+ * An engraving that already obeys all of this is returned untouched (same object).
+ */
+export function settleEngravings(build: Build, changes?: string[]): Build {
+  if (!build.engravings.some((e) => !onTopSurface(e))) return build;
+  let orphans = 0; let clamped = 0;
+  const c2 = (v: number): number => Math.round(v * 100) / 100;
+  const engravings = build.engravings.map((e) => {
+    const surface = surfaceOf(e);
+    if (surface === 'top') return e;
+    const info = surfaceInfo(build, surface);
+    if (!info) {
+      orphans += 1;
+      const part = typeof surface === 'object' ? build.modules.find((m) => m.id === surface.part) : undefined;
+      const at = part && part.face !== 'front' && part.face !== 'rear'
+        ? { x: clampTo(part.x + e.x, [0, build.chassis.width]), y: clampTo(part.y + e.y, [0, build.chassis.depth]) }
+        : { x: build.chassis.width / 2, y: build.chassis.depth / 2 };
+      const { surface: _gone, ...rest } = e;
+      return { ...rest, x: c2(at.x), y: c2(at.y) };
+    }
+    const at = clampToSurface(info, e.x, e.y);
+    const size = clampTo(e.size, engravingLimits(build, surface));
+    if (at.x === e.x && at.y === e.y && size === e.size) return e;
+    clamped += 1;
+    return { ...e, x: at.x, y: at.y, size };
+  });
+  const s = (n: number, one: string, many: string): string => (n === 1 ? one : many.replace('#', String(n)));
+  if (orphans) changes?.push(s(orphans, '1 engraving was on a part that is gone and was moved to the top panel', '# engravings were on parts that are gone and were moved to the top panel'));
+  if (clamped) changes?.push(s(clamped, '1 engraving was moved or resized to stay on its surface', '# engravings were moved or resized to stay on their surface'));
+  return orphans || clamped ? { ...build, engravings } : build;
 }
 
 /** `inspiredBy` is kept only when it is well formed: three strings under 80 characters and a boolean flag */
@@ -461,7 +514,7 @@ function keepOnBody(build: Build, limited: boolean, changes: string[]): Build {
     // it fits: slide the whole layout back, keeping its shape
     const dx = Math.round((Math.min(Math.max(minX, EDGE_MARGIN), build.chassis.width - EDGE_MARGIN - (maxX - minX)) - minX) / GRID) * GRID;
     const dy = Math.round((Math.min(Math.max(minY, EDGE_MARGIN), build.chassis.depth - EDGE_MARGIN - (maxY - minY)) - minY) / GRID) * GRID;
-    const moved = { ...build, modules: build.modules.map((m) => (m.face === 'front' || m.face === 'rear' ? m : { ...m, x: m.x + dx, y: m.y + dy })), engravings: build.engravings.map((e) => ({ ...e, x: e.x + dx, y: e.y + dy })) };
+    const moved = { ...build, modules: build.modules.map((m) => (m.face === 'front' || m.face === 'rear' ? m : { ...m, x: m.x + dx, y: m.y + dy })), engravings: build.engravings.map((e) => (onTopSurface(e) ? { ...e, x: e.x + dx, y: e.y + dy } : e)) };
     if (partsOffBody(moved) === 0) { changes.push(`The parts were moved back onto the ${size} body`); return moved; }
   }
   const arranged = tryArrange(build);

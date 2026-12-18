@@ -208,7 +208,7 @@ describe('round 7 options', () => {
 
   it('front-face parts declare their faces; everything else is top only', () => {
     const fronts = allModuleDefs().filter((d) => d.faces?.includes('front')).map((d) => d.type).sort();
-    expect(fronts).toEqual(['headphones', 'media-slot', 'mic', 'single-button', 'single-knob', 'single-switch', 'text-display']);
+    expect(fronts).toEqual(['headphones', 'media-slot', 'mic', 'single-button', 'single-knob', 'single-switch', 'socket', 'text-display']);
     expect(getModuleDef('media-slot')!.faces).toContain('rear');
     // a front-lip row is low enough for a 40 mm wall
     for (const [type, params] of [['mic', { layout: 'row' }], ['headphones', {}], ['single-knob', {}], ['single-switch', {}], ['single-button', {}]] as Array<[string, Params]>) {
@@ -270,8 +270,8 @@ describe('role banks', () => {
   // resolveBuild (core/resolve.ts) has to add ModuleLayout.providesFor to each channel's set. Until it does, a role bank
   // only reaches the channel it is assigned to, and this comparison cannot run.
   const routed = (): boolean => resolveBuild(mixerOf([{ type: 'knob-bank', params: { role: 'eq', rows: 4, cols: 4 } }])).channels.length === 4;
-  it('with providesFor routed by resolveBuild, the banks satisfy the same channel rules as four channel strips', (ctx) => {
-    if (!routed()) return ctx.skip();
+  it('with providesFor routed by resolveBuild, the banks satisfy the same channel rules as four channel strips', () => {
+    expect(routed()).toBe(true);
     const banks = mixerOf([
       { type: 'knob-bank', params: { role: 'eq', rows: 4, cols: 4, legends: 'jobs' } },
       { type: 'fader-bank', params: { role: 'channel-faders', count: 4, buttons: 'below', tech: 'conductive-plastic' } },

@@ -2,17 +2,19 @@ import { useMemo } from 'react';
 import { create } from 'zustand';
 import { EDGE_MARGIN, ENGRAVING_MARGIN, GRID, MODULE_GAP, autoArrange, findFreeSpot, fitChassis, fitChassisRaw, joinFaces, layoutReport, overLimits, sameLayout, settleWalls, snap, topOnly, tryArrange, wallSpot, withScaledSections } from './arrange';
 import type { LayoutReport } from './arrange';
-import { FULL_MESSAGE, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, SIZE_LIMITS, defaultChassis, emptyBuild, faceAllowed, faceOf, shortName, uid, wallSize } from './defaults';
+import { BEVEL_LIMITS, MAX_OVERALL_HEIGHT, REAR_LEGS, TILT_LIMITS, maxTilt, tiltForRise, FULL_MESSAGE, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, SIZE_LIMITS, clampToSurface, defaultChassis, emptyBuild, engravingLimits, faceAllowed, faceOf, onTopSurface, sameSurface, shortName, surfaceInfo, surfaceOf, uid, wallSize } from './defaults';
 import { priceBuild } from './pricing/engine';
 import { addCost, addCostNote, dropLanding, growText, partName, placeTidy, tidiedMessage } from './place';
 import type { AddCost } from './place';
 import { getModuleDef } from './registry';
 import { rectsOverlap, resolveBuild, resolveModule } from './resolve';
-import { cleanSections, sanitizeBuild, sanitizeBuildReport } from './sanitize';
+import { cleanSections, sanitizeBuild, sanitizeBuildReport, settleEngravings } from './sanitize';
 import { engravingRect, setFixVetter, validate } from './rules';
 import { buildFromTemplate } from './templates';
+import { sectionPreset as presetSections, setSlimness as slimBuild } from './body';
+import type { SectionPreset } from './body';
 import type {
-  BaseKind, Build, Chassis, ChassisSection, Engraving, Fix, Look, ModuleFace, Params, ParamValue, PlacedModule, PriceBreakdown,
+  BaseKind, Build, Chassis, ChassisSection, Engraving, EngravingSurface, Fix, Look, ModuleFace, Params, ParamValue, PlacedModule, PriceBreakdown,
   ModuleDef, Rect, ResolvedBuild, ResolvedModule, SystemSpec, Verdict,
 } from './types';
 
@@ -89,9 +91,30 @@ export interface BuilderState {
   setLook(patch: Partial<Look>, transient?: boolean): void;
   setSystem(patch: Partial<SystemSpec>): void;
 
+  // body, edited like a product (round 8, core/BODY.md). Each is one undo step; `transient` for sliders
+  /** 0 = chunky, 1 = as slim as the parts allow: sets shell height, tray share and bevel together */
+  setSlimness(v: number, transient?: boolean): void;
+  /** tilt in degrees (0 to 15); clamped so the rear edge stays under the overall height limit (`lastLayout.message` says so) */
+  setTilt(deg: number, transient?: boolean): void;
+  /** the same tilt, set as millimetres the rear edge is lifted ("rear leg height") */
+  setRearLift(mm: number, transient?: boolean): void;
+  setRearLegs(kind: NonNullable<Chassis['rearLegs']>): void;
+  setFeet(patch: { style?: NonNullable<Chassis['feet']>; height?: number }, transient?: boolean): void;
+  /** the raised rear section: `rise` mm (0 = none), `depth` share of the body from the back (0 to 0.6), `shape` */
+  setRaisedRear(patch: { rise?: number; depth?: number; shape?: 'wedge' | 'step' }, transient?: boolean): void;
+  setEndCaps(kind: NonNullable<Chassis['endCaps']>): void;
+  setCorner(mm: number, transient?: boolean): void;
+  setBevel(mm: number, transient?: boolean): void;
+  /** faceplate panels from a preset, generated from where the parts are */
+  setSectionPreset(preset: SectionPreset): void;
+
   // engravings
+  /** a new engraving; `surface` picks where (default the top panel, in free space). With `x`, `y` it lands there, clamped onto the surface */
   addEngraving(partial?: Partial<Engraving>): string;
+  /** x, y and size are kept on the engraving's surface (the faceplate keeps its old freedom: the rules flag text off the plate) */
   updateEngraving(id: string, patch: Partial<Engraving>, transient?: boolean): void;
+  /** move an engraving to another surface (centred there, or at `at`). false, with `lastLayout.message`, when that surface cannot be engraved */
+  moveEngravingToSurface(id: string, surface: EngravingSurface, at?: { x: number; y: number }): boolean;
   removeEngraving(id: string): void;
 
   // intelligence
@@ -104,7 +127,7 @@ export interface BuilderState {
    * report of the last layout action (auto-arrange, fit, fix, add, duplicate, a finished drag), for a toast;
    * `tidied` = an add arranged the whole layout; `drag` + `moved` (the part's name) = a part was dragged to a new place
    */
-  lastLayout: (LayoutReport & { tidied?: boolean; drag?: boolean; moved?: string }) | null;
+  lastLayout: (LayoutReport & { tidied?: boolean; drag?: boolean; moved?: string; engravingsMoved?: number }) | null;
 
   // history
   /** push the current build on the undo stack once, before a series of transient updates (drag, slider scrub) */
@@ -274,7 +297,7 @@ function shiftRight(b: Build, r: ResolvedBuild, fromX: number, by: number): Buil
   return {
     ...b,
     modules: b.modules.map((m) => (moved.has(m.id) ? { ...m, x: m.x + by } : m)),
-    engravings: b.engravings.map((e) => (e.x >= fromX ? { ...e, x: e.x + by } : e)),
+    engravings: b.engravings.map((e) => (onTopSurface(e) && e.x >= fromX ? { ...e, x: e.x + by } : e)),
   };
 }
 
@@ -630,6 +653,11 @@ function withChassisTop(b: Build, patch: Partial<Chassis>): Build {
     const v = limited[key];
     if (typeof v === 'number') limited[key] = Number.isFinite(v) ? clampNum(v, SIZE_LIMITS[key][0], SIZE_LIMITS[key][1]) : b.chassis[key];
   }
+  if (typeof limited.bevel === 'number') limited.bevel = Number.isFinite(limited.bevel) ? clampNum(limited.bevel, BEVEL_LIMITS[0], BEVEL_LIMITS[1]) : b.chassis.bevel;
+  if (typeof limited.tilt === 'number') limited.tilt = Number.isFinite(limited.tilt) ? clampNum(limited.tilt, TILT_LIMITS[0], TILT_LIMITS[1]) : b.chassis.tilt;
+  // a tilt lifts the rear edge: whatever the patch changes (tilt, depth, height, feet, raised rear), the rear edge stays under the overall limit
+  const tiltRoom = maxTilt({ ...b.chassis, ...limited });
+  if (({ ...b.chassis, ...limited }).tilt > tiltRoom) limited.tilt = tiltRoom;
   patch = limited;
   if (patchIsNoop(b.chassis, patch)) return b;
   const chassis = { ...b.chassis, ...patch };
@@ -651,7 +679,7 @@ function withChassisTop(b: Build, patch: Partial<Chassis>): Build {
   return {
     ...b, chassis,
     modules: b.modules.map((m) => (faceOf(m) === 'top' ? { ...m, x: m.x + sx, y: m.y + sy } : sx ? { ...m, x: m.x + sx } : m)),
-    engravings: b.engravings.map((e) => ({ ...e, x: e.x + sx, y: e.y + sy })),
+    engravings: b.engravings.map((e) => (onTopSurface(e) ? { ...e, x: e.x + sx, y: e.y + sy } : e)),
   };
 }
 
@@ -747,18 +775,52 @@ export function applyFixToBuild(b: Build, fix: Fix): Build {
     case 'updateEngraving': {
       const cur = b.engravings.find((e) => e.id === fix.engravingId);
       if (!cur || patchIsNoop(cur, fix.patch)) return b;
-      return { ...b, engravings: b.engravings.map((e) => (e.id === fix.engravingId ? { ...e, ...fix.patch } : e)) };
+      return patchEngraving(b, fix.engravingId, fix.patch);
     }
     default: return b;
   }
 }
 
-const tally = (b: Build): { errors: number; total: number } => {
+interface Tally {
+  errors: number; total: number;
+  /** every error and warning by id: true when it is about the layout (fit, ergonomics), which a fix can cause */
+  problems: Map<string, boolean>;
+  /** errors and errors + warnings among the layout problems only */
+  layoutErrors: number; layoutTotal: number;
+}
+const tally = (b: Build): Tally => {
   // a body past the size limits is never an acceptable result
-  if (overLimits(b.chassis)) return { errors: Infinity, total: Infinity };
+  if (overLimits(b.chassis)) return { errors: Infinity, total: Infinity, problems: new Map(), layoutErrors: Infinity, layoutTotal: Infinity };
   const v = validate(resolveBuild(b), { vet: false });
-  return { errors: v.errors, total: v.errors + v.warnings };
+  const problems = new Map<string, boolean>();
+  let layoutErrors = 0; let layoutTotal = 0;
+  for (const i of v.issues) {
+    if (i.severity === 'info') continue;
+    const layout = i.category === 'fit' || i.category === 'ergonomics';
+    problems.set(i.id, layout);
+    if (layout) { layoutTotal += 1; if (i.severity === 'error') layoutErrors += 1; }
+  }
+  return { errors: v.errors, total: v.errors + v.warnings, problems, layoutErrors, layoutTotal };
 };
+
+/**
+ * Is the build after a fix no worse than before? By count, as always: no more errors, no more errors plus warnings.
+ * And, for a fix that ADDS something (a part, a socket), by the SET of problems: when the fix removed a problem
+ * that was there and every problem that is new is about something missing (never about the layout), it is accepted
+ * even when the count went up. Such a "new" problem was already true: a deck with no jog and no tempo fader shows
+ * one merged warning, and adding the jog leaves the tempo warning standing on its own beside whatever else the
+ * jog's deck now has to answer for. Layout problems (overlap, off the body, crowding) are never let through.
+ */
+function noWorse(before: Tally, after: Tally, adds: boolean): boolean {
+  if (after.errors <= before.errors && after.total <= before.total) return true;
+  if (!adds || !Number.isFinite(after.total) || !Number.isFinite(before.total)) return false;
+  if (after.layoutErrors > before.layoutErrors || after.layoutTotal > before.layoutTotal) return false;
+  let removed = false;
+  for (const id of before.problems.keys()) if (!after.problems.has(id)) { removed = true; break; }
+  if (!removed) return false;
+  for (const [id, layout] of after.problems) if (layout && !before.problems.has(id)) return false;
+  return true;
+}
 
 /**
  * A one-tap fix that never leaves the build worse. The plain fix is tried on a copy; when it adds errors, or errors
@@ -775,8 +837,9 @@ export function applyFixChecked(b: Build, fix: Fix): { build: Build; refused: bo
   const keep = (n: Build): Build => (adds ? keepBodySize(b, n) : n);
   const raw = keep(applyFixToBuild(b, fix));
   if (raw === b) return { build: b, refused: false };
-  const before = overLimits(b.chassis) ? { errors: Infinity, total: Infinity } : tally(b);
-  const ok = (t: { errors: number; total: number }): boolean => t.errors <= before.errors && t.total <= before.total;
+  const before = tally(b);
+  const surfaces = adds || fix.kind === 'setSystem';
+  const ok = (t: Tally): boolean => noWorse(before, t, surfaces);
   if (ok(tally(raw))) return { build: raw, refused: false };
   const repairs: Array<() => Build | null> = [() => fitChassisRaw(raw, false), ...(adds ? [] : [() => fitChassisRaw(raw, true)]), () => tryArrange(raw), () => tryArrange(fitChassisRaw(raw, false))];
   for (const repair of repairs) {
@@ -820,8 +883,9 @@ function luminance(hex: string): number {
 const NAME_ROOM = 'MMMMMMMMMMMM';
 
 /**
- * Footprint of an engraving on the faceplate, mm: the same formula the rules use (`engravingRect`), so "free space"
- * here means "no hidden-under warning" there. An empty or short text keeps room for a 12-letter name.
+ * Footprint of an engraving, mm, in the frame of ITS OWN surface (the faceplate for a 'top' engraving, the wall, side
+ * or part face otherwise): the same formula the rules use (`engravingRect`), so "free space" here means "no
+ * hidden-under warning" there. An empty or short text keeps room for a 12-letter name.
  */
 export function engravingFootprint(e: Pick<Engraving, 'x' | 'y' | 'size' | 'text' | 'letterSpacing'> & Partial<Pick<Engraving, 'font' | 'rot'>>): Rect {
   const real = engravingRect(e);
@@ -843,9 +907,23 @@ export function newEngraving(b: Build, partial: Partial<Engraving> = {}): Engrav
     id: uid('e'), text: '', x: b.chassis.width / 2, y: 14, size: 10, rot: 0, font: 'sans', style: 'inlay',
     color: dark ? '#f2f2f5' : '#17171a', letterSpacing: 0.12, ...partial,
   };
+  const surface = surfaceOf(e);
+  if (surface !== 'top') {
+    // a wall, a side or a part face: where the person pointed (or the middle), with text that fits that surface
+    const info = surfaceInfo(b, surface);
+    if (info) {
+      const [lo, hi] = engravingLimits(b, surface);
+      const at = clampToSurface(info, partial.x ?? info.w / 2, partial.y ?? info.h / 2);
+      const onBody = info.kind === 'wall' || info.kind === 'side';
+      const darkHere = onBody ? luminance(b.chassis.color) < 0.45 : dark;
+      return { ...e, surface, x: at.x, y: at.y, size: clampNum(partial.size ?? Math.min(10, hi), lo, hi), color: partial.color ?? (darkHere ? '#f2f2f5' : '#17171a') };
+    }
+    delete e.surface; // that surface is not there (a part that is gone or too small): the top panel instead
+    if (partial.x !== undefined && partial.y !== undefined) { const { surface: _s, x: _x, y: _y, ...rest } = partial; return newEngraving(b, { ...rest, id: e.id }); }
+  } else if (e.surface !== undefined && partial.surface === undefined) delete e.surface;
   if (partial.x !== undefined && partial.y !== undefined) return e;
   const { width, depth } = b.chassis;
-  const taken = [...resolveBuild(topOnly(b)).modules.map((m) => m.bounds), ...b.engravings.map((x) => engravingFootprint(x))];
+  const taken = [...resolveBuild(topOnly(b)).modules.map((m) => m.bounds), ...b.engravings.filter(onTopSurface).map((x) => engravingFootprint(x))];
   const cx = width / 2;
   const sizes = partial.size !== undefined ? [e.size] : [10, 9, 8, 7, 6, 5];
   let least: { x: number; y: number; size: number; area: number } | null = null;
@@ -878,6 +956,88 @@ export function newEngraving(b: Build, partial: Partial<Engraving> = {}): Engrav
   return { ...e, x: cx, y: clampNum(14, ENGRAVING_MARGIN, Math.max(ENGRAVING_MARGIN, depth - ENGRAVING_MARGIN)) };
 }
 
+/** shown when an engraving is sent to a surface that cannot take one */
+export const NO_SURFACE_MESSAGE = 'Too small to engrave';
+
+/**
+ * An engraving put on another surface of this build: centred there (or at `at`, clamped onto the surface) with its
+ * text size inside that surface's limits. On the top panel without `at` it lands in free space. null when the surface
+ * does not exist or cannot be engraved (a small part, a part that is gone).
+ */
+export function placeOnSurface(b: Build, e: Engraving, surface: EngravingSurface, at?: { x: number; y: number }): Engraving | null {
+  const target = surfaceOf({ surface });
+  const info = surfaceInfo(b, target);
+  if (!info) return null;
+  const { surface: _was, ...bare } = e;
+  if (target === 'top') {
+    if (at) return { ...bare, x: Math.round(at.x * 100) / 100, y: Math.round(at.y * 100) / 100 };
+    const { x: _x, y: _y, ...rest } = bare;
+    return newEngraving({ ...b, engravings: b.engravings.filter((o) => o.id !== e.id) }, rest);
+  }
+  const [lo, hi] = engravingLimits(b, target);
+  const p = clampToSurface(info, at?.x ?? info.w / 2, at?.y ?? info.h / 2);
+  return { ...bare, surface: target, x: p.x, y: p.y, size: clampNum(e.size, lo, hi) };
+}
+
+/**
+ * One engraving changed. On a wall, a side or a part its centre stays on the surface and its size inside that
+ * surface's limits; a patch that names another `surface` moves it there (to `x`, `y` when the patch has both,
+ * otherwise the middle). The same build when nothing changes.
+ */
+export function patchEngraving(b: Build, id: string, patch: Partial<Engraving>): Build {
+  const cur = b.engravings.find((e) => e.id === id);
+  if (!cur || patchIsNoop(cur, patch)) return b;
+  let next: Engraving = { ...cur, ...patch };
+  if ('surface' in patch && !sameSurface(surfaceOf(cur), surfaceOf(next))) {
+    const moved = placeOnSurface(b, { ...next, surface: cur.surface }, surfaceOf(next), patch.x !== undefined && patch.y !== undefined ? { x: patch.x, y: patch.y } : undefined);
+    if (!moved) return b;
+    next = moved;
+  } else {
+    if ('surface' in patch) next.surface = cur.surface;
+    if (next.surface === undefined) delete next.surface;
+    const surface = surfaceOf(next);
+    const info = surface === 'top' ? null : surfaceInfo(b, surface);
+    if (info) {
+      const at = clampToSurface(info, next.x, next.y);
+      const [lo, hi] = engravingLimits(b, surface);
+      next = { ...next, x: at.x, y: at.y, size: clampNum(next.size, lo, hi) };
+    }
+  }
+  if (patchIsNoop(cur, next) && Object.keys(next).length === Object.keys(cur).length) return b;
+  return { ...b, engravings: b.engravings.map((e) => (e.id === id ? next : e)) };
+}
+
+/**
+ * The engravings of parts that `after` no longer has, moved to the top panel at the spot the part's face was in
+ * `before` (round 8: deleting a part asks nothing). `moved` counts them and `from` names the parts.
+ */
+export function engravingsToTop(before: Build, after: Build): { build: Build; moved: number; from: string[] } {
+  const here = new Set(after.modules.map((m) => m.id));
+  const from: string[] = [];
+  let moved = 0;
+  const engravings = after.engravings.map((e) => {
+    const s = surfaceOf(e);
+    if (typeof s !== 'object' || here.has(s.part)) return e;
+    moved += 1;
+    const info = surfaceInfo(before, s);
+    const part = before.modules.find((m) => m.id === s.part);
+    const name = partName(getModuleDef(part?.type ?? '')?.name ?? 'part', true);
+    if (!from.includes(name)) from.push(name);
+    const { surface: _gone, ...rest } = e;
+    const x = info ? (info.x0 ?? 0) + e.x : after.chassis.width / 2;
+    const y = info ? (info.y0 ?? 0) + e.y : after.chassis.depth / 2;
+    return { ...rest, x: Math.round(clampNum(x, 0, after.chassis.width) * 100) / 100, y: Math.round(clampNum(y, 0, after.chassis.depth) * 100) / 100 };
+  });
+  return moved ? { build: { ...after, engravings }, moved, from } : { build: after, moved: 0, from };
+}
+
+/** "Moved 1 engraving from Jog wheel to the top panel." */
+export function engravingsMovedMessage(moved: number, from: string[]): string {
+  if (!moved) return '';
+  const what = moved === 1 ? '1 engraving' : `${moved} engravings`;
+  return `Moved ${what} from ${from.length === 1 ? partName(from[0]) : 'the removed parts'} to the top panel.`;
+}
+
 /** Choosing a skin starts from the colours already on the unit: A = faceplate, B = accent (unless the user set them). */
 export function withSkin(b: Build, patch: Partial<Chassis['skin']>): Build {
   const cur = b.chassis.skin;
@@ -908,14 +1068,21 @@ export function dragReport(before: Build, after: Build): (LayoutReport & { drag:
   return { ...layoutReport(before, after), drag: true, moved: name, message: `Moved ${name}${where}` };
 }
 
+/** after any change: engravings of parts that are gone go to the top panel, every other one stays on its surface */
+function keepEngravings(before: Build, made: Build): Build {
+  if (!made.engravings.some((e) => !onTopSurface(e))) return made;
+  return settleEngravings(engravingsToTop(before, made).build);
+}
+
 export const useBuilder = create<BuilderState>((set, get) => {
   /** apply a build change, recording history unless transient */
   const commit = (fn: (b: Build) => Build, transient = false): void => {
     const { build, past } = get();
     const made = fn(build);
     if (made === build) return;
-    // whatever changed the body size, the faceplate panels follow it (a no-op when the action already did it)
-    const next = withScaledSections(build, made);
+    // whatever changed the body size, the faceplate panels follow it (a no-op when the action already did it);
+    // engravings of a part that is gone move to the top panel, the others stay on their own surface
+    const next = keepEngravings(build, withScaledSections(build, made));
     save(next);
     if (transient) { set({ build: next }); return; }
     // an open gesture that has not changed anything yet already put this build on the stack: reuse that entry
@@ -1043,8 +1210,12 @@ export const useBuilder = create<BuilderState>((set, get) => {
       return ids;
     },
     removeModule: (id) => {
+      const before = get().build;
       commit((b) => (b.modules.some((m) => m.id === id) ? { ...b, modules: b.modules.filter((m) => m.id !== id) } : b));
       if (get().selectedModuleId === id) set({ selectedModuleId: null });
+      // nothing is asked: the part's engravings went to the top panel (commit did it), and the report says so
+      const gone = engravingsToTop(before, { ...before, modules: get().build.modules });
+      if (gone.moved && get().build !== before) set({ lastLayout: { ...layoutReport(before, get().build), changed: true, engravingsMoved: gone.moved, message: engravingsMovedMessage(gone.moved, gone.from) } });
     },
     duplicateModule: (id) => {
       let newId: string | null = null;
@@ -1092,6 +1263,32 @@ export const useBuilder = create<BuilderState>((set, get) => {
 
     // during a slider scrub the panels are scaled from the body as the scrub began, so up and back ends where it started
     setChassis: (patch, transient) => commit((b) => withChassis(b, patch, gesture?.base.chassis), transient),
+    setSlimness: (v, transient) => commit((b) => settleWalls(slimBuild(b, v)), transient),
+    setTilt: (deg, transient) => {
+      const before = get().build;
+      commit((b) => withChassis(b, { tilt: Math.round(clampNum(Number.isFinite(deg) ? deg : 0, TILT_LIMITS[0], TILT_LIMITS[1]) * 2) / 2 }, gesture?.base.chassis), transient);
+      const room = maxTilt(before.chassis);
+      if (!transient && deg > room + 0.01) set({ lastLayout: { ...layoutReport(before, get().build), message: `Tilt limited to ${room}° so the rear edge stays under ${MAX_OVERALL_HEIGHT} mm` } });
+    },
+    setRearLift: (mm, transient) => get().setTilt(tiltForRise(get().build.chassis, mm), transient),
+    setRearLegs: (kind) => commit((b) => withChassis(b, { rearLegs: (REAR_LEGS as readonly string[]).includes(kind) ? kind : 'auto' })),
+    setFeet: (patch, transient) => commit((b) => withChassis(b, {
+      ...(patch.style !== undefined ? { feet: patch.style === 'wedge' || patch.style === 'tall' ? patch.style : 'round' } : {}),
+      ...(typeof patch.height === 'number' && Number.isFinite(patch.height) ? { feetHeight: clampNum(Math.round(patch.height), 0, 30) } : {}),
+    }, gesture?.base.chassis), transient),
+    setRaisedRear: (patch, transient) => commit((b) => {
+      const p: Partial<Chassis> = {};
+      if (typeof patch.rise === 'number' && Number.isFinite(patch.rise)) p.rearRise = clampNum(Math.round(patch.rise), 0, 80);
+      if (typeof patch.depth === 'number' && Number.isFinite(patch.depth)) p.rearRiseDepth = Math.round(clampNum(patch.depth, 0, 0.6) * 100) / 100;
+      if (patch.shape === 'wedge' || patch.shape === 'step') p.rearRiseShape = patch.shape;
+      // a rise with no depth yet shows nothing: give it the usual third of the body
+      if ((p.rearRise ?? 0) > 0 && !((p.rearRiseDepth ?? b.chassis.rearRiseDepth ?? 0) > 0)) p.rearRiseDepth = 0.3;
+      return withChassis(b, p, gesture?.base.chassis);
+    }, transient),
+    setEndCaps: (kind) => commit((b) => withChassis(b, { endCaps: kind === 'rails' || kind === 'handles' ? kind : 'none' })),
+    setCorner: (mm, transient) => commit((b) => withChassis(b, { corner: clampNum(Number.isFinite(mm) ? Math.round(mm) : b.chassis.corner, 0, 60) }, gesture?.base.chassis), transient),
+    setBevel: (mm, transient) => commit((b) => withChassis(b, { bevel: Number.isFinite(mm) ? mm : 0 }, gesture?.base.chassis), transient),
+    setSectionPreset: (preset) => commit((b) => presetSections(b, preset)),
     setSkin: (patch, transient) => commit((b) => withSkin(b, patch), transient),
     setLook: (patch, transient) => commit((b) => (patchIsNoop(b.look, patch) ? b : { ...b, look: { ...b.look, ...patch } }), transient),
     setSystem: (patch) => commit((b) => (patchIsNoop(b.system, patch) ? b : { ...b, system: { ...b.system, ...patch } })),
@@ -1106,12 +1303,18 @@ export const useBuilder = create<BuilderState>((set, get) => {
       set({ selectedEngravingId: id, selectedModuleId: null });
       return id;
     },
-    updateEngraving: (id, patch, transient) =>
-      commit((b) => {
-        const cur = b.engravings.find((e) => e.id === id);
-        if (!cur || patchIsNoop(cur, patch)) return b;
-        return { ...b, engravings: b.engravings.map((e) => (e.id === id ? { ...e, ...patch } : e)) };
-      }, transient),
+    updateEngraving: (id, patch, transient) => commit((b) => patchEngraving(b, id, patch), transient),
+    moveEngravingToSurface: (id, surface, at) => {
+      const before = get().build;
+      const cur = before.engravings.find((e) => e.id === id);
+      if (!cur) return false;
+      if (sameSurface(surfaceOf(cur), surface) && !at) return true;
+      const moved = placeOnSurface(before, cur, surface, at);
+      if (!moved) { set({ lastLayout: { ...layoutReport(before, before), refused: true, message: NO_SURFACE_MESSAGE } }); return false; }
+      commit((b) => ({ ...b, engravings: b.engravings.map((e) => (e.id === id ? moved : e)) }));
+      set({ selectedEngravingId: id, selectedModuleId: null });
+      return true;
+    },
     removeEngraving: (id) => {
       commit((b) => (b.engravings.some((e) => e.id === id) ? { ...b, engravings: b.engravings.filter((e) => e.id !== id) } : b));
       if (get().selectedEngravingId === id) set({ selectedEngravingId: null });
@@ -1142,6 +1345,13 @@ export const useBuilder = create<BuilderState>((set, get) => {
         return fixed;
       }
       set(liveSelection(after));
+      // a fix that removed a part: its engravings went to the top panel, and the report says so
+      const gone = after !== before ? engravingsToTop(before, { ...before, modules: after.modules }) : null;
+      if (gone?.moved) {
+        const told: LayoutReport & { engravingsMoved: number } = { ...report, engravingsMoved: gone.moved, message: [report.message, engravingsMovedMessage(gone.moved, gone.from)].filter(Boolean).join('. ').replace(/\.\. /g, '. ') };
+        set({ lastLayout: told });
+        return told;
+      }
       return report;
     },
     autoArrange: () => {
@@ -1232,7 +1442,7 @@ export function useResolved(): ResolvedBuild {
  * issue.level / step / fixes). While a drag or a slider scrub is running the offered fixes are not re-checked on
  * every frame; they are checked once when the gesture ends.
  */
-export function useVerdict(): Verdict {
+export function useVerdict(): ReturnType<typeof validate> {
   const r = useResolved();
   const busy = useBuilder((s) => s.dragging || s.gestureOpen);
   return useMemo(() => validate(r, { vet: !busy }), [r, busy]);

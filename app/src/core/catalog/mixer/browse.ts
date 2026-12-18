@@ -77,6 +77,7 @@ export function panelSize(diagonalIn: number): { w: number; h: number } {
 
 export const mainDisplay: ModuleDef = {
   type: 'main-display',
+  engravable: true,
   name: 'Main screen',
   category: 'display',
   scope: 'global',

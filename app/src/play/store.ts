@@ -45,6 +45,8 @@ export interface Control {
   init: number | undefined;
   /** trailing number of the role: hotcue-3 -> 3 */
   n: number;
+  /** a fader that stands upright (its 1 end is away from the DJ). An upright tempo fader runs backwards: toward the DJ is faster */
+  vertical: boolean;
 }
 interface Index {
   build: Build;
@@ -57,6 +59,10 @@ interface Index {
   /** mixer-only builds: channels an "external player" keeps playing into */
   autoDecks: Set<number>;
   hasXfader: boolean;
+  /** decks with a tempo fader: only these show a tempo that moves (true = the fader stands upright, so toward the DJ is faster) */
+  tempoDecks: Map<number, boolean>;
+  /** decks with a RANGE key: their tempo fader can be switched between ±6, ±10, ±16 % and wide */
+  rangeDecks: Set<number>;
 }
 
 const VALUE_KINDS = new Set(['knob', 'fader', 'encoder', 'touchstrip']);
@@ -68,7 +74,7 @@ const SPEED = /^tt-(33|45|78)$/;
 const LAMPS = new Set(['tt-strobe', 'tt-target-light']);
 
 export function buildIndex(build: Build): Index {
-  const idx: Index = { build, byKey: new Map(), list: [], startable: new Set(), hotcueDecks: new Set(), autoDecks: new Set(), hasXfader: false };
+  const idx: Index = { build, byKey: new Map(), list: [], startable: new Set(), hotcueDecks: new Set(), autoDecks: new Set(), hasXfader: false, tempoDecks: new Map(), rangeDecks: new Set() };
   const resolved = resolveBuild(build);
   for (const m of resolved.modules) {
     for (const rp of m.primitives) {
@@ -78,12 +84,16 @@ export function buildIndex(build: Build): Index {
         // a role bank (EQ knobs, channel faders) serves one channel per column
         key: rp.key, role, kind: rp.prim.kind, scope: m.def.scope, deck: m.placed.deck ?? 1, channel: bankChannel(m.layout, rp.prim) ?? m.placed.channel ?? 1,
         init: 'value' in rp.prim ? rp.prim.value : undefined, n: Number(/-(\d+)$/.exec(role)?.[1] ?? 0),
+        // a part turned a quarter lays an upright fader down (and the other way round)
+        vertical: rp.prim.kind === 'fader' && (rp.prim.orientation === 'vertical') === ((m.placed.rot ?? 0) % 180 === 0),
       };
       idx.byKey.set(c.key, c);
       idx.list.push(c);
       if (STARTERS.test(role)) idx.startable.add(c.deck);
       if (role.startsWith('hotcue-')) idx.hotcueDecks.add(c.deck);
       if (role === 'xfader') idx.hasXfader = true;
+      if (role === 'tempo' && VALUE_KINDS.has(c.kind) && !idx.tempoDecks.has(c.deck)) idx.tempoDecks.set(c.deck, c.vertical);
+      if (role === 'tempo-range') idx.rangeDecks.add(c.deck);
     }
   }
   // a build with no deck controls at all (a mixer): "external players" feed its channels
@@ -133,10 +143,19 @@ const held = new Set<string>();
 
 const deckOf = (n: number): T.Deck | undefined => engine.decks[n - 1];
 
+/**
+ * Tempo fader position (0..1, as the 3D scene draws it: 1 = the far end of an upright fader, the right end of a lying one)
+ * to tempo −1..1. An upright tempo fader runs "backwards", as on every club player and record deck: pulling the cap
+ * toward you (position 0) is FASTER. A fader that lies along the top edge is slower to the left, faster to the right.
+ */
+const tempoSign = (deck: number): number => (index?.tempoDecks.get(deck) === false ? 1 : -1);
+const tempoOfFader = (deck: number, v: number): number => tempoSign(deck) * T.tempoFromFader(v);
+const faderOfTempo = (deck: number, tempo: number): number => T.faderFromTempo(tempoSign(deck) * tempo);
+
 function applyValue(id: string, v: number): void {
   values.set(id, v);
   const [name, a] = id.split(':');
-  if (name === 'tempo') { const d = deckOf(Number(a)); if (d) T.setTempo(d, engine.now(), T.tempoFromFader(v)); }
+  if (name === 'tempo') { const d = deckOf(Number(a)); if (d) T.setTempo(d, engine.now(), tempoOfFader(d.n, v)); bpmChanged(); }
   else if (name !== 'raw') engine.apply(id, v);
 }
 const stemLevel = (deck: number, stem: number): number => values.get(`stem:${deck}:${stem}`) ?? 1;
@@ -166,6 +185,13 @@ function reconcile(idx: Index): void {
     values.delete(id);
   }
   for (const key of [...held]) if (!idx.byKey.has(key)) held.delete(key);
+  // a deck with a RANGE key starts on ±10 %; one that lost its key goes back to the fixed ±8 %
+  for (const d of engine.decks) {
+    const keyed = idx.rangeDecks.has(d.n);
+    const onStep = T.TEMPO_RANGES.some((r) => Math.abs(r - d.range) < 1e-9);
+    if (keyed && !onStep) T.setRange(d, now, T.RANGE_START);
+    else if (!keyed && d.range !== T.TEMPO_RANGE) T.setRange(d, now, T.TEMPO_RANGE);
+  }
   engine.xfActive = idx.hasXfader;
   const master = engine.decks.find((d) => d.playing);
   for (const d of engine.decks) {
@@ -173,13 +199,14 @@ function reconcile(idx: Index): void {
     if (d.playing && !auto && !idx.startable.has(d.n)) T.stop(d, now); // its controls are gone
     if (auto && !d.playing) { // a mixer channel without a deck: an external player feeds it, beat-matched
       const ref = master ?? engine.decks.find((x) => x.playing);
-      if (ref) T.sync(d, now, ref); else T.setTempo(d, now, (T.BASE_BPM[0] / d.baseBpm - 1) / T.TEMPO_RANGE);
+      if (ref) T.sync(d, now, ref); else T.setTempo(d, now, (T.BASE_BPM[0] / d.baseBpm - 1) / d.range);
       T.playPress(d, now);
-      values.set(`tempo:${d.n}`, T.faderFromTempo(d.tempo));
+      values.set(`tempo:${d.n}`, faderOfTempo(d.n, d.tempo));
     }
   }
   engine.refresh(stemLevel);
   engine.tick();
+  bpmChanged();
 }
 
 function otherDeck(d: T.Deck): T.Deck | undefined {
@@ -206,13 +233,14 @@ function onPress(c: Control, idx: Index): void {
   if (!d) return;
   // turntable: 33 / 45 / 78 change the speed of the record, so the pitch follows
   const speed = SPEED.exec(role)?.[1];
-  if (speed) { T.setSpeed(d, now, T.RECORD_SPEEDS[speed] ?? 1); engine.tick(); return; }
+  if (speed) { T.setSpeed(d, now, T.RECORD_SPEEDS[speed] ?? 1); engine.tick(); bpmChanged(); return; }
   if (role === 'play') T.playPress(d, now);
   else if (role === 'cue') T.cuePress(d, now);
   else if (role === 'sync') {
     const other = otherDeck(d) ?? engine.decks.find((x) => x !== d && idx.startable.has(x.n));
-    if (other) { T.sync(d, now, other); values.set(`tempo:${d.n}`, T.faderFromTempo(d.tempo)); }
+    if (other) { T.sync(d, now, other); values.set(`tempo:${d.n}`, faderOfTempo(d.n, d.tempo)); }
   }
+  else if (role === 'tempo-range') T.nextRange(d, now);
   else if (role === 'pitch-bend-minus') T.setBend(d, now, -T.BEND);
   else if (role === 'pitch-bend-plus') T.setBend(d, now, T.BEND);
   else if (role.startsWith('hotcue-') && c.n >= 1 && c.n <= T.HOT_CUES) T.hotCue(d, now, c.n - 1);
@@ -235,6 +263,7 @@ function onPress(c: Control, idx: Index): void {
   else if (role === 'beatjump-fwd') T.beatJump(d, now, 4);
   else return;
   engine.tick(); // schedule the first notes now, not on the next timer tick
+  bpmChanged();
 }
 
 function onRelease(c: Control): void {
@@ -243,7 +272,7 @@ function onRelease(c: Control): void {
   if (c.role === 'fx-paddle') { engine.echoHold = false; engine.refresh(stemLevel); return; }
   if (!d) return;
   if (c.role === 'cue') { T.cueRelease(d, now); engine.tick(); }
-  else if (c.role === 'pitch-bend-minus' || c.role === 'pitch-bend-plus') T.setBend(d, now, 0);
+  else if (c.role === 'pitch-bend-minus' || c.role === 'pitch-bend-plus') { T.setBend(d, now, 0); bpmChanged(); }
 }
 
 function onTurn(c: Control, delta: number): void {
@@ -285,6 +314,7 @@ export const usePlay = create<PlayApi>((set, get) => ({
         // back to the design look, and a fresh set of decks for next time
         values.clear(); toggles.clear(); held.clear();
         engine.reset();
+        bpmChanged();
       }
     });
   },
@@ -315,6 +345,53 @@ export const usePlay = create<PlayApi>((set, get) => ({
     });
   },
 }));
+
+/* ------------------------------------------------------------------ */
+/* Live BPM (round 8): the tempo follows the tempo fader                */
+/* ------------------------------------------------------------------ */
+
+const round1 = (v: number): number => Math.round(v * 10) / 10;
+/** The tempo of a deck's demo track with the fader at 0 %. */
+export function deckBaseBpm(deck: number): number {
+  const n = Math.max(1, Math.round(Number.isFinite(deck) ? deck : 1));
+  return deckOf(n)?.baseBpm ?? T.BASE_BPM[(n - 1) % T.BASE_BPM.length];
+}
+/**
+ * The live tempo of a deck, one decimal: base x (1 + tempo fader x range + pitch bend while held) x record speed
+ * (33 / 45 / 78 on a turntable). A plain getter for per-frame code (3D screens, the jog display). Outside Play mode it
+ * is the base tempo.
+ */
+export function deckBpm(deck: number): number {
+  const d = deckOf(Math.round(deck));
+  if (!d || !usePlay.getState().enabled) return deckBaseBpm(deck);
+  return round1(T.liveBpm(d));
+}
+/** The tempo fader range of a deck right now: 0.06, 0.08, 0.1, 0.16 or 1 (wide), and the same as words ("±10%", "Wide"). */
+export function deckTempoRange(deck: number): number { return deckOf(Math.round(deck))?.range ?? T.TEMPO_RANGE; }
+export function deckTempoRangeLabel(deck: number): string { return T.rangeLabel(deckTempoRange(deck)); }
+/** true when the build has a tempo fader for this deck (only then can its tempo be moved by hand) */
+export function deckHasTempo(deck: number): boolean {
+  try { return current().tempoDecks.has(Math.round(deck)); } catch { return false; }
+}
+
+interface BpmState { bpm: number[]; range: number[] }
+const readBpm = (): BpmState => ({ bpm: engine.decks.map((d) => deckBpm(d.n)), range: engine.decks.map((d) => d.range) });
+/** reactive mirror of the live tempos, refreshed whenever something that moves a tempo happens (never per frame) */
+const useBpm = create<BpmState>(() => ({ bpm: T.BASE_BPM.slice(), range: [] }));
+function bpmChanged(): void {
+  const next = readBpm();
+  const now = useBpm.getState();
+  if (next.bpm.length === now.bpm.length && next.bpm.every((v, i) => v === now.bpm[i]) && next.range.every((v, i) => v === now.range[i])) return;
+  useBpm.setState(next);
+}
+/** React hook: the live tempo of a deck (see deckBpm). Re-renders only when the number changes. */
+export function useDeckBpm(deck: number): number {
+  return useBpm((s) => s.bpm[Math.round(deck) - 1] ?? deckBaseBpm(deck));
+}
+/** React hook: the tempo range of a deck as words ("±8%", "±10%", "Wide"). */
+export function useDeckTempoRange(deck: number): string {
+  return useBpm((s) => T.rangeLabel(s.range[Math.round(deck) - 1] ?? T.TEMPO_RANGE));
+}
 
 /* ------------------------------------------------------------------ */
 /* Per-frame reads for the 3D scene                                     */
@@ -453,12 +530,14 @@ export const debug = {
   lit: litOverride,
   value: valueOverride,
   jog: jogAngle,
+  /** the reactive store behind useDeckBpm / useDeckTempoRange (tests read it without React) */
+  bpmStore: (): { bpm: number[]; range: number[] } => useBpm.getState(),
   /** RMS of the master output right now */
   rms: (): number => engine.rms(),
   state: () => ({
     context: engine.contextState,
     now: engine.now(),
-    decks: engine.decks.map((d) => ({ n: d.n, playing: d.playing, pos: T.posAt(d, engine.now()), bpm: T.bpm(d), loop: d.loop })),
+    decks: engine.decks.map((d) => ({ n: d.n, playing: d.playing, pos: T.posAt(d, engine.now()), bpm: T.bpm(d), liveBpm: deckBpm(d.n), range: d.range, loop: d.loop })),
     values: Object.fromEntries(values),
   }),
 };

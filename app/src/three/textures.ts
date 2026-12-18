@@ -1,5 +1,6 @@
 /** Procedural canvas textures: faceplate, module print layers, glyphs, screens, jog tops, sockets. No network. */
 import * as THREE from 'three';
+import { surfaceOf } from '../core/defaults';
 import { isHexColor, sectionsOf } from '../core/defaults';
 import { FADER_END, primExtent } from '../core/primitives';
 import type { PanelConnector } from '../core/system';
@@ -88,7 +89,8 @@ export function createFaceTextures(): FaceTextures {
       ctx.fillStyle = vg;
       ctx.fillRect(0, 0, W, H);
       drawSections(ctx, bctx, ch, px, base);
-      for (const e of engravings) drawEngraving(ctx, bctx, e, px, base);
+      // round 8: only engravings on the top panel are part of this canvas (walls, sides and part faces draw their own decals)
+      for (const e of engravings) if (surfaceOf(e) === 'top') drawEngraving(ctx, bctx, e, px, base);
       map.needsUpdate = true;
       bump.needsUpdate = true;
     },
@@ -343,11 +345,30 @@ function drawEngraving(ctx: Ctx, bctx: Ctx, e: Engraving, px: number, base: stri
     pass(ctx, 0, 0, e.color, base);
     return;
   }
+  if ((e.style as string) === 'etched' || (e.style as string) === 'laser') {
+    // laser-etched: the coating is burnt off, so the mark is lighter and matte, with only a hair of depth
+    pass(ctx, 0, -edge * 0.3, 'rgba(0,0,0,0.3)');
+    pass(ctx, 0, 0, mix(base, '#ffffff', light ? 0.6 : 0.42), base);
+    pass(bctx, 0, 0, '#6a6a6a', '#808080');
+    return;
+  }
   pass(ctx, 0, edge, light ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.2)');
   pass(ctx, 0, -edge * 0.5, 'rgba(0,0,0,0.55)');
   if (e.style === 'engraved') pass(ctx, 0, 0, mix(base, '#000000', light ? 0.38 : 0.62), base);
   else pass(ctx, 0, 0, e.color, base);
   pass(bctx, 0, 0, e.style === 'engraved' ? '#161616' : '#4a4a4a', '#808080');
+}
+
+/** one engraving as its own small canvas (walls, sides and part faces), `w` x `h` mm with the text centred and upright */
+export function engravingDecalTex(e: Engraving, base: string, w: number, h: number): THREE.CanvasTexture {
+  const key = `${e.text}|${e.size}|${e.font}|${e.style}|${e.color}|${e.letterSpacing}|${base}|${Math.round(w)}|${Math.round(h)}`;
+  return cachedIn('engrave-decal', 24, key, () => {
+    const px = Math.max(2, Math.min(8, 2048 / Math.max(w, h)));
+    const [c, ctx] = makeCanvas(w * px, h * px);
+    const [, bctx] = makeCanvas(2, 2);
+    drawEngraving(ctx, bctx, { ...e, x: w / 2, y: h / 2, rot: 0 }, px, base);
+    return canvasTex(c);
+  });
 }
 
 /* ------------------------------------------------------------------ */
@@ -594,8 +615,10 @@ function waveform(ctx: Ctx, x: number, y: number, w: number, h: number, seed: nu
   ctx.globalAlpha = 1;
 }
 
-export function screenTex(content: string, w: number, h: number, accent: string): THREE.CanvasTexture {
-  return cachedBig(`screen2:${content}:${Math.round(w)}:${Math.round(h)}:${accent}`, () => {
+/** `bpm`: the tempo to print (Play mode passes the live value; omitted = the demo number, as before round 8) */
+export function screenTex(content: string, w: number, h: number, accent: string, bpm?: string): THREE.CanvasTexture {
+  const tempo = bpm && (content === 'waveform' || content === 'deck-info') ? bpm : '';
+  return cachedIn(tempo ? 'screen-live' : 'screen-static', tempo ? 6 : 24, `screen2:${content}:${Math.round(w)}:${Math.round(h)}:${accent}:${tempo}`, () => {
     const W = 768, H = Math.max(96, Math.round((768 * h) / w));
     const [c, ctx] = makeCanvas(W, H);
     const u = H / 100;
@@ -609,7 +632,7 @@ export function screenTex(content: string, w: number, h: number, accent: string)
     if (content === 'waveform') {
       text('01', 3 * u, 9 * u, 9, accent, 'left', SANS, 800);
       text('Midnight Circuit', 18 * u, 9 * u, 7.5);
-      text('128.00', W - 3 * u, 9 * u, 10, '#ffffff', 'right', MONO, 700);
+      text(tempo || '128.00', W - 3 * u, 9 * u, 10, '#ffffff', 'right', MONO, 700);
       text('8A', W - 52 * u, 9 * u, 7.5, '#2bff6a', 'right');
       ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(0, 18 * u, W, 54 * u);
       waveform(ctx, 0, 18 * u, W, 54 * u, 3, 3);
@@ -621,7 +644,7 @@ export function screenTex(content: string, w: number, h: number, accent: string)
       text('DECK 1', 4 * u, 12 * u, 8, accent, 'left', SANS, 800);
       text('Midnight Circuit', 4 * u, 32 * u, 13, '#ffffff');
       text('Original Mix · 8A', 4 * u, 50 * u, 8, '#9a9aa6');
-      text('128.00', W - 4 * u, 30 * u, 24, '#ffffff', 'right', MONO, 700);
+      text(tempo || '128.00', W - 4 * u, 30 * u, 24, '#ffffff', 'right', MONO, 700);
       text('BPM', W - 4 * u, 52 * u, 7, '#9a9aa6', 'right');
       text('-03:41.2', W - 4 * u, 70 * u, 12, accent, 'right', MONO, 700);
       ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(4 * u, 86 * u, W - 8 * u, 5 * u);
@@ -837,8 +860,8 @@ export function recordLabelTex(color: string): THREE.CanvasTexture {
   });
 }
 
-export function jogCenterTex(kind: string, accent: string): THREE.CanvasTexture {
-  return cachedBig(`jogc:${kind}:${accent}`, () => {
+export function jogCenterTex(kind: string, accent: string, bpm = ''): THREE.CanvasTexture {
+  return cachedIn(bpm ? 'jogc-live' : 'jogc-static', bpm ? 6 : 16, `jogc:${kind}:${accent}:${bpm}`, () => {
     const S = 512, C = 256;
     const [c, ctx] = makeCanvas(S, S);
     ctx.fillStyle = '#04050a'; ctx.fillRect(0, 0, S, S);
@@ -854,7 +877,7 @@ export function jogCenterTex(kind: string, accent: string): THREE.CanvasTexture 
       const a = -Math.PI / 2 + Math.PI * 0.77;
       ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(C + Math.cos(a) * 160, C + Math.sin(a) * 160, 13, 0, Math.PI * 2); ctx.fill();
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#ffffff'; ctx.font = `700 92px ${MONO}`; ctx.fillText('128.0', C, C - 6);
+      ctx.fillStyle = '#ffffff'; ctx.font = `700 92px ${MONO}`; ctx.fillText(bpm || '128.0', C, C - 6);
       ctx.fillStyle = '#8d8d99'; ctx.font = `600 34px ${SANS}`; ctx.fillText('BPM', C, C + 62);
       ctx.fillStyle = accent; ctx.font = `700 36px ${SANS}`; ctx.fillText('DECK', C, C - 86);
     } else if (kind === 'screen-round') {
@@ -885,7 +908,7 @@ export function jogCenterTex(kind: string, accent: string): THREE.CanvasTexture 
       }
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = accent; ctx.font = `700 30px ${SANS}`; ctx.fillText('DECK', C, C - 104);
-      ctx.fillStyle = '#ffffff'; ctx.font = `700 96px ${SANS}`; ctx.fillText('128.0', C, C - 30);
+      ctx.fillStyle = '#ffffff'; ctx.font = `700 96px ${SANS}`; ctx.fillText(bpm || '128.0', C, C - 30);
       ctx.fillStyle = '#9aa0b0'; ctx.font = `600 28px ${SANS}`; ctx.fillText('BPM', C, C + 34);
       ctx.fillStyle = '#e8eaf2'; ctx.font = `600 36px ${MONO}`; ctx.fillText('-02:41', C, C + 84);
       ctx.fillStyle = '#35d07f'; ctx.font = `700 28px ${SANS}`; ctx.fillText('8A', C, C + 128);
@@ -1066,7 +1089,7 @@ export function groundShadowTex(): THREE.CanvasTexture {
 
 const SOCKET_W: Record<string, number> = {
   'xlr-pair': 52, 'mic-combo': 27, 'rca-pair': 27, 'rca-in-pair': 27, 'trs-pair': 31, 'phones-6.35': 17, 'phones-3.5': 14, 'usb-c': 16, 'usb-b': 16,
-  'usb-a': 19, sd: 30, ethernet: 21, iec: 34, 'dc-in': 14, 'ground-post': 13,
+  'usb-a': 19, sd: 30, ethernet: 21, iec: 34, 'dc-in': 14, 'ground-post': 13, 'midi-din': 19,
 };
 /** width one socket needs on the panel, mm: the connector itself or its label, whichever is wider */
 export function socketWidth(s: PanelConnector): number {
@@ -1158,5 +1181,161 @@ export function socketsTex(list: PanelConnector[], widthMm: number, heightMm: nu
       }
     });
     return canvasTex(c);
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Round 8: the editable jog (centre display, label disc, light maps)   */
+/* ------------------------------------------------------------------ */
+
+export interface JogDisplaySpec { kind: string; content: string; color: string; rainbow: boolean; text: string; bpm: string; deck: number }
+/** draws the centre display of a jog into a square canvas of side S (redrawn in place when the tempo changes) */
+export function drawJogDisplay(ctx: Ctx, S: number, d: JogDisplaySpec): void {
+  const C = S / 2, k = S / 512;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.lineCap = 'butt';
+  ctx.clearRect(0, 0, S, S);
+  const hue = (t: number): string => (d.rainbow ? `hsl(${Math.round(t * 360)}, 95%, 60%)` : d.color);
+  if (d.kind === 'logo') {
+    // a flat badge disc: brushed metal with a turned ring (no words, no marks)
+    const g = ctx.createLinearGradient(0, 0, S, S);
+    g.addColorStop(0, '#d9dce2'); g.addColorStop(0.5, '#8f939b'); g.addColorStop(1, '#c9ccd3');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+    ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 6 * k; ctx.beginPath(); ctx.arc(C, C, C * 0.72, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 3 * k; ctx.beginPath(); ctx.arc(C, C, C * 0.68, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.beginPath(); ctx.arc(C, C, C * 0.16, 0, Math.PI * 2); ctx.fill();
+    return;
+  }
+  const bg = ctx.createRadialGradient(C, C, 10 * k, C, C, C * 1.4);
+  bg.addColorStop(0, '#0b0e16'); bg.addColorStop(1, '#020306');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, S, S);
+  if (d.kind === 'led-ring') {
+    // a ring of small lights; the bright one marks the needle position (the disc turns with the wheel in Play)
+    const N = 24;
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2 - Math.PI / 2;
+      ctx.fillStyle = i === 0 ? '#ffffff' : hue(i / N); ctx.globalAlpha = i === 0 ? 1 : 0.55;
+      ctx.beginPath(); ctx.arc(C + Math.cos(a) * C * 0.78, C + Math.sin(a) * C * 0.78, (i === 0 ? 22 : 15) * k, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    return;
+  }
+  const label = (t: string, y: number, size: number, color: string, font = SANS, weight = 700): void => {
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = color;
+    let px = size * k;
+    ctx.font = `${weight} ${px}px ${font}`;
+    const max = S * 0.74, w = ctx.measureText(t).width;
+    if (w > max) { px *= max / w; ctx.font = `${weight} ${px}px ${font}`; }
+    ctx.fillText(t, C, y);
+  };
+  const split = d.kind === 'split';
+  let content = d.content;
+  if (split && !['bpm', 'time', 'key', 'deck', 'text'].includes(content)) content = 'bpm';
+  if (split) {
+    // a lit ring (the outer quarter) around a round window with one big number
+    const N = 90;
+    for (let i = 0; i < N; i++) {
+      const a0 = (i / N) * Math.PI * 2 - Math.PI / 2, a1 = ((i + 1.08) / N) * Math.PI * 2 - Math.PI / 2;
+      ctx.strokeStyle = hue(i / N); ctx.lineWidth = C * 0.2;
+      ctx.beginPath(); ctx.arc(C, C, C * 0.86, a0, a1); ctx.stroke();
+    }
+    ctx.fillStyle = '#04050a'; ctx.beginPath(); ctx.arc(C, C, C * 0.72, 0, Math.PI * 2); ctx.fill();
+  } else if (content !== 'off' && content !== 'art') {
+    ctx.strokeStyle = hue(0.6); ctx.globalAlpha = 0.9; ctx.lineWidth = 5 * k;
+    ctx.beginPath(); ctx.arc(C, C, C * 0.93, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  const big = split ? 150 : 132;
+  switch (content) {
+    case 'bpm':
+      label(d.bpm || '128.0', C - 8 * k, big, '#ffffff', MONO);
+      label('BPM', C + 84 * k, 40, hue(0.55));
+      if (!split) label(`DECK ${d.deck}`, C - 112 * k, 34, hue(0.1));
+      break;
+    case 'time': label('-02:41', C - 6 * k, big * 0.86, '#ffffff', MONO); label('TIME LEFT', C + 80 * k, 34, hue(0.55)); break;
+    case 'key': label('8A', C - 6 * k, big * 1.25, hue(0.35)); label('KEY', C + 96 * k, 38, '#9aa0b0'); break;
+    case 'deck': label(String(d.deck), C - 4 * k, big * 1.7, hue(0.1)); label('DECK', C + 122 * k, 36, '#9aa0b0'); break;
+    case 'text': label((d.text || 'TEXT').toUpperCase(), C, big * 0.8, '#ffffff'); break;
+    case 'waveform': {
+      const r = rng(1207 + d.deck * 7), N = 132, played = 0.36;
+      for (let i = 0; i < N; i++) {
+        const a = (i / N) * Math.PI * 2 - Math.PI / 2;
+        const env = 0.35 + 0.65 * Math.abs(Math.sin(i * 0.21) * Math.cos(i * 0.057 + 1));
+        const len = (12 + r() * 58 * env) * k;
+        ctx.strokeStyle = i / N < played ? hue(i / N) : 'rgba(150,160,185,0.4)'; ctx.lineWidth = 7 * k;
+        ctx.beginPath(); ctx.moveTo(C + Math.cos(a) * C * 0.62, C + Math.sin(a) * C * 0.62); ctx.lineTo(C + Math.cos(a) * (C * 0.62 + len), C + Math.sin(a) * (C * 0.62 + len)); ctx.stroke();
+      }
+      label(d.bpm || '128.0', C - 4 * k, 74, '#ffffff', MONO); label('BPM', C + 48 * k, 26, '#9aa0b0');
+      break;
+    }
+    case 'art': {
+      // album art placeholder: a soft two-colour square with a note (never a real picture)
+      const q = C * 1.02, x = C - q / 2, g = ctx.createLinearGradient(x, x, x + q, x + q);
+      g.addColorStop(0, d.rainbow ? '#ff4fd8' : d.color); g.addColorStop(1, d.rainbow ? '#3b9dff' : '#1b2240');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(x, x, q, q, q * 0.12); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.beginPath(); ctx.ellipse(C - 30 * k, C + 52 * k, 34 * k, 26 * k, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(C - 2 * k, C - 82 * k, 14 * k, 136 * k);
+      ctx.beginPath(); ctx.moveTo(C + 12 * k, C - 82 * k); ctx.quadraticCurveTo(C + 78 * k, C - 62 * k, C + 62 * k, C - 4 * k); ctx.quadraticCurveTo(C + 52 * k, C - 40 * k, C + 12 * k, C - 46 * k); ctx.fill();
+      break;
+    }
+    case 'needle': {
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 3 * k;
+      for (const rr of [0.3, 0.55, 0.78]) { ctx.beginPath(); ctx.arc(C, C, C * rr, 0, Math.PI * 2); ctx.stroke(); }
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 12 * k; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(C, C); ctx.lineTo(C, C * 0.14); ctx.stroke();
+      ctx.fillStyle = hue(0.1); ctx.beginPath(); ctx.arc(C, C, 20 * k, 0, Math.PI * 2); ctx.fill();
+      break;
+    }
+    default: {
+      // off: dark glass with a faint sheen
+      const g = ctx.createLinearGradient(0, 0, S, S);
+      g.addColorStop(0, 'rgba(255,255,255,0.05)'); g.addColorStop(0.5, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+    }
+  }
+}
+/** paper label disc in the middle of a jog: plain, six stripes (they make spin visible), or words in an arc */
+export function jogLabelTex(kind: string, color: string, text: string): THREE.CanvasTexture {
+  return cachedIn('joglabel', 12, `${kind}:${color}:${text}`, () => {
+    const S = 256, C = S / 2;
+    const [c, ctx] = makeCanvas(S, S);
+    ctx.fillStyle = color; ctx.fillRect(0, 0, S, S);
+    const ink = luminance(color) > 0.55 ? '#141416' : '#ffffff';
+    if (kind === 'stripes') {
+      ctx.fillStyle = '#f4f4f6';
+      for (let i = 0; i < 6; i += 2) { ctx.beginPath(); ctx.moveTo(C, C); ctx.arc(C, C, S, (i / 6) * Math.PI * 2, ((i + 1) / 6) * Math.PI * 2); ctx.closePath(); ctx.fill(); }
+    } else if (kind === 'text' && text) {
+      const t = engravable(text).toUpperCase().slice(0, 16);
+      ctx.fillStyle = ink; ctx.font = `700 26px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const step = Math.min(0.26, (Math.PI * 1.2) / Math.max(1, t.length));
+      [...t].forEach((ch, i) => {
+        const a = (i - (t.length - 1) / 2) * step;
+        ctx.save(); ctx.translate(C + Math.sin(a) * 86, C - Math.cos(a) * 86); ctx.rotate(a); ctx.fillText(ch, 0, 0); ctx.restore();
+      });
+    }
+    ctx.strokeStyle = luminance(color) > 0.55 ? 'rgba(0,0,0,0.25)' : 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(C, C, C * 0.93, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#0a0a0c'; ctx.beginPath(); ctx.arc(C, C, 7, 0, Math.PI * 2); ctx.fill();
+    return canvasTex(c);
+  });
+}
+/** hue wheel for a rainbow light ring (planar UVs of a flat ring) */
+export function rainbowRingTex(): THREE.CanvasTexture {
+  return cached('tex:rainbowring', () => {
+    const S = 256, C = S / 2;
+    const [c, ctx] = makeCanvas(S, S);
+    for (let i = 0; i < 180; i++) {
+      ctx.fillStyle = `hsl(${i * 2}, 100%, 58%)`;
+      ctx.beginPath(); ctx.moveTo(C, C); ctx.arc(C, C, S, (i / 180) * Math.PI * 2, ((i + 1.4) / 180) * Math.PI * 2); ctx.closePath(); ctx.fill();
+    }
+    return canvasTex(c);
+  });
+}
+/** one round dot per tile (repeats round the side wall of a jog): white = lit */
+export function dotTex(): THREE.CanvasTexture {
+  return cached('tex:sidedot', () => {
+    const [c, ctx] = makeCanvas(32, 32);
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 32, 32);
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(16, 16, 8.6, 0, Math.PI * 2); ctx.fill();
+    return canvasTex(c, true, true);
   });
 }

@@ -1,0 +1,468 @@
+/**
+ * Build step, Engraving chapter: surface first.
+ *
+ *  1. "Where do you want it?": the unit unfolded as a small diagram (top, front, back, left, right) with the large
+ *     parts as chips. Pick one and the camera turns to face it; or simply tap the model, whatever is under the
+ *     pointer is the surface.
+ *  2. Tap to place, or use a quick position for that surface. Then type.
+ *  3. Every engraving is a card that opens and closes: text, surface, position, size, font and style.
+ *
+ * Surfaces come from core/defaults (`surfacesOf`): keys, pads, knobs and fader caps are never offered, and a surface
+ * that is too small says so. The stage draws and drags what the store holds (three/Stage.tsx).
+ */
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { MIN_ENGRAVE_SURFACE, clampToSurface, engravingSizeLimits, surfaceId, surfaceInfo, surfaceOf, surfacesOf } from '../../core/defaults';
+import type { SurfaceInfo } from '../../core/defaults';
+import { engravingFootprint, useBuilder, useResolved } from '../../core/store';
+import type { Build, Engraving } from '../../core/types';
+import { Swatches, Switch, TextField } from '../controls/Inputs';
+import { Field, Section } from '../controls/Section';
+import { Slider } from '../controls/Slider';
+import { Tiles } from '../controls/Tiles';
+import type { TileOption } from '../controls/Tiles';
+import { useEngraveFocus } from '../engraveFocus';
+import { IconChevronDown, IconPlus, IconTarget, IconTrash } from '../icons';
+import { capital, useTapWord } from '../pointerWords';
+import { deltaText, estimateOf, removeEngravingWithToast } from '../Toast';
+import { focusStage, viewStage } from './focus';
+import { engravingSpots } from './Placement';
+import { useGuide } from './state';
+
+const FONT_FACES: Record<Engraving['font'], string> = {
+  sans: 'var(--font)',
+  mono: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
+  serif: '"New York", Georgia, "Times New Roman", serif',
+  script: '"Snell Roundhand", "Brush Script MT", "Segoe Script", cursive',
+  stencil: '"Stencil", "Stencil Std", Impact, "Arial Narrow", sans-serif',
+};
+
+/** Font tiles show the face itself: a large "Aa" specimen above the name, both set in that font. */
+const FONTS: TileOption<Engraving['font']>[] = (
+  [['sans', 'Sans'], ['mono', 'Mono'], ['serif', 'Serif'], ['script', 'Script'], ['stencil', 'Stencil']] as const
+).map(([value, label]) => ({
+  value, label,
+  preview: <span className="font-specimen" aria-hidden="true" style={{ fontFamily: FONT_FACES[value] }}>Aa</span>,
+  labelStyle: { fontFamily: FONT_FACES[value] },
+}));
+
+/** The three ways the workshop can put text on a surface (the store's `style`), in plain words. */
+const STYLE_NAMES: Record<Engraving['style'], string> = { engraved: 'Etched', printed: 'Painted', inlay: 'Deep cut' };
+const STYLES: TileOption<Engraving['style']>[] = [
+  { value: 'engraved', label: 'Etched', hint: 'Cut into the surface' },
+  { value: 'printed', label: 'Painted', hint: 'Silk-screen ink' },
+  { value: 'inlay', label: 'Deep cut', hint: 'Cut deep, filled with colour' },
+];
+
+/** True when a surface can take text at all. */
+const bigEnough = (s: { w: number; h: number }): boolean => s.w >= MIN_ENGRAVE_SURFACE.w && s.h >= MIN_ENGRAVE_SURFACE.h;
+const tooSmallLine = (s: SurfaceInfo): string =>
+  `${s.label} is too small to engrave: it is ${Math.round(s.w)} by ${Math.round(s.h)} mm and text needs ${MIN_ENGRAVE_SURFACE.w} by ${MIN_ENGRAVE_SURFACE.h} mm.${s.kind === 'wall' || s.kind === 'side' ? ' A taller body (Body, How slim) makes room.' : ''}`;
+
+/** Turns the camera to face a surface. */
+export function faceSurface(build: Build, s: SurfaceInfo): void {
+  if (s.kind === 'part' && s.part) focusStage({ moduleIds: [s.part], pad: 30 });
+  else if (s.id === 'top') viewStage('top');
+  else viewStage(s.id as 'front' | 'rear' | 'left' | 'right');
+  void build;
+}
+
+/** The centre of a text kept on its surface with a small margin, so the whole word stays on it where it can. */
+export function keepOnSurface(s: { w: number; h: number; round?: boolean }, e: Pick<Engraving, 'x' | 'y' | 'size' | 'text' | 'letterSpacing'> & Partial<Pick<Engraving, 'font' | 'rot'>>): { x: number; y: number } {
+  const box = engravingFootprint(e);
+  const edge = Math.min(4, s.h / 8);
+  const hw = Math.min(box.w / 2 + edge, s.w / 2), hh = Math.min(box.h / 2 + edge, s.h / 2);
+  const x = Math.min(Math.max(e.x, hw), s.w - hw), y = Math.min(Math.max(e.y, hh), s.h - hh);
+  const p = clampToSurface(s, x, y);
+  return { x: Math.round(p.x * 2) / 2, y: Math.round(p.y * 2) / 2 };
+}
+
+interface QuickSpot { id: string; label: string; x: number; y: number }
+/** Quick positions on a surface, in that surface's own words. */
+function quickSpots(build: Build, s: SurfaceInfo, e: Engraving, wheel: { x: number; y: number; w: number; h: number; name: string } | null): QuickSpot[] {
+  if (s.id === 'top') return engravingSpots(build, e, wheel);
+  const at = (id: string, label: string, x: number, y: number): QuickSpot => ({ id, label, ...keepOnSurface(s, { ...e, x, y }) });
+  if (s.round) return [at('c', 'Centre', s.w / 2, s.h / 2), at('u', 'Upper half', s.w / 2, s.h * 0.27), at('l', 'Lower half', s.w / 2, s.h * 0.73)];
+  if (s.kind === 'side') {
+    // a side's own frame runs from one end of the body to the other: say which end in the DJ's words
+    const [first, last] = s.id === 'left' ? ['Back end', 'Front end'] : ['Front end', 'Back end'];
+    return [at('a', first, 0, s.h / 2), at('c', 'Centre', s.w / 2, s.h / 2), at('b', last, s.w, s.h / 2)];
+  }
+  if (s.kind === 'wall') return [at('a', 'Left', 0, s.h / 2), at('c', 'Centre', s.w / 2, s.h / 2), at('b', 'Right', s.w, s.h / 2)];
+  return [at('c', 'Centre', s.w / 2, s.h / 2), at('u', 'Top edge', s.w / 2, 0), at('l', 'Bottom edge', s.w / 2, s.h)];
+}
+
+/* ------------------------------------------------------------------ */
+/* the unfolded diagram                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The body unfolded like a box: the back wall above the top, the front wall below it, the two sides beside it.
+ * Each face is a button. The numbers on a face are how many engravings it carries.
+ */
+function SurfaceMap({ surfaces, value, counts, hover, onPick }: { surfaces: SurfaceInfo[]; value: string | null; counts: Record<string, number>; hover: string | null; onPick(s: SurfaceInfo): void }) {
+  const by = (id: string): SurfaceInfo | undefined => surfaces.find((s) => s.id === id);
+  const top = by('top');
+  if (!top) return null;
+  // to scale, with thin walls drawn at least thick enough to tap
+  const VW = 320, VH = 190;
+  const wall = 26, side = 26, gap = 5;
+  const k = Math.min((VW - side * 2 - gap * 2 - 8) / top.w, (VH - wall * 2 - gap * 2 - 8) / top.h);
+  const w = top.w * k, h = top.h * k;
+  const x = (VW - w) / 2, y = (VH - h) / 2;
+  const cells: Array<{ s: SurfaceInfo | undefined; x: number; y: number; w: number; h: number; short: string }> = [
+    { s: by('rear'), x, y: y - gap - wall, w, h: wall, short: 'Back' },
+    { s: by('left'), x: x - gap - side, y, w: side, h, short: 'Left' },
+    { s: top, x, y, w, h, short: 'Top' },
+    { s: by('right'), x: x + w + gap, y, w: side, h, short: 'Right' },
+    { s: by('front'), x, y: y + h + gap, w, h: wall, short: 'Front' },
+  ];
+  const parts = surfaces.filter((s) => s.kind === 'part');
+  return (
+    <svg className="surface-map" viewBox={`0 0 ${VW} ${VH}`} role="group" aria-label="The surfaces of your unit, unfolded">
+      {cells.map((c) => {
+        if (!c.s) return null;
+        const s = c.s;
+        const ok = bigEnough(s);
+        const on = value === s.id;
+        const n = counts[s.id] ?? 0;
+        const vertical = c.w < c.h * 0.5;
+        return (
+          <g
+            key={s.id} className="surface-face" role="button" tabIndex={0} aria-pressed={on} aria-disabled={!ok} data-surface={s.id} data-hover={hover === s.id}
+            aria-label={`${s.label}, ${Math.round(s.w)} by ${Math.round(s.h)} millimetres${ok ? '' : ', too small to engrave'}${n ? `, ${n} ${n === 1 ? 'engraving' : 'engravings'}` : ''}`}
+            onClick={() => onPick(s)}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(s); } }}
+          >
+            <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={s.id === 'top' ? 6 : 4} />
+            <text x={c.x + c.w / 2} y={c.y + c.h / 2 + (s.id === 'top' ? -4 : 4)} textAnchor="middle" transform={vertical ? `rotate(-90 ${c.x + c.w / 2} ${c.y + c.h / 2}) translate(0 0)` : undefined} className="surface-name">{c.short}</text>
+            {s.id === 'top' && <text x={c.x + c.w / 2} y={c.y + c.h / 2 + 12} textAnchor="middle" className="surface-size">{Math.round(s.w)} × {Math.round(s.h)} mm</text>}
+            {n > 0 && <g className="surface-count"><circle cx={c.x + c.w - 9} cy={c.y + 9} r="7" /><text x={c.x + c.w - 9} y={c.y + 12.5} textAnchor="middle">{n}</text></g>}
+          </g>
+        );
+      })}
+      {/* the large parts, drawn where they sit on the top */}
+      {parts.map((p) => {
+        const on = value === p.id;
+        const px = x + (p.x0 ?? 0) * k, py = y + (p.y0 ?? 0) * k, pw = p.w * k, ph = p.h * k;
+        return (
+          <g key={p.id} className="surface-face surface-part" role="button" tabIndex={0} aria-pressed={on} data-surface={p.id} data-hover={hover === p.id} aria-label={`${p.label}, ${Math.round(p.w)} millimetres ${p.round ? 'across' : `by ${Math.round(p.h)}`}`} onClick={(e) => { e.stopPropagation(); onPick(p); }} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); onPick(p); } }}>
+            {p.round ? <circle cx={px + pw / 2} cy={py + ph / 2} r={Math.max(6, pw / 2)} /> : <rect x={px} y={py} width={pw} height={ph} rx="3" />}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* one engraving                                                        */
+/* ------------------------------------------------------------------ */
+
+function EngravingCard({ engraving, selected, surfaces }: { engraving: Engraving; selected: boolean; surfaces: SurfaceInfo[] }) {
+  const a = useBuilder.getState();
+  const id = engraving.id;
+  const resolved = useResolved();
+  const build = resolved.build;
+  const set = (patch: Partial<Engraving>, transient = false): void => a.updateEngraving(id, patch, transient);
+  const cardRef = useRef<HTMLLIElement>(null);
+  const isEmpty = engraving.text === '';
+  const tap = useTapWord();
+  const sid = surfaceId(surfaceOf(engraving));
+  const info = surfaceInfo(build, surfaceOf(engraving));
+  const size = info ?? { w: build.chassis.width, h: build.chassis.depth };
+  const [minSize, maxSize] = engravingSizeLimits(info ? { w: info.w, h: info.h } : null);
+  const box = engravingFootprint(engraving);
+  // the text as typed (not the room kept for a name) against the surface it is on
+  const tooLong = info ? engraving.text.length > 0 && engraving.text.length * engraving.size * 0.62 > info.w : false;
+  const spots = useMemo(() => {
+    if (!selected || !info) return [];
+    const wheel = resolved.modules.find((m) => m.face === 'top' && (m.def.type === 'platter' || m.def.type === 'jog'));
+    return quickSpots(build, info, engraving, wheel ? { ...wheel.bounds, name: wheel.def.type === 'platter' ? 'platter' : 'jog wheel' } : null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected, resolved, engraving, sid]);
+  const moveTo = (x: number, y: number): void => {
+    a.updateEngraving(id, { x, y });
+    if (sid === 'top') focusStage({ rect: engravingFootprint({ ...engraving, x, y }), face: 'top', pad: 55 });
+    else if (info) faceSurface(build, info);
+  };
+  const moveSurface = (s: SurfaceInfo): void => {
+    if (s.id === sid) { faceSurface(build, s); return; }
+    const [lo, hi] = engravingSizeLimits({ w: s.w, h: s.h });
+    const nextSize = Math.min(Math.max(engraving.size, lo), hi);
+    const spot = keepOnSurface(s, { ...engraving, size: nextSize, x: s.w / 2, y: s.h / 2 });
+    a.updateEngraving(id, { surface: s.surface, size: nextSize, ...spot });
+    faceSurface(build, s);
+  };
+  useEffect(() => {
+    if (!selected) return;
+    const card = cardRef.current;
+    if (isEmpty) card?.querySelector<HTMLInputElement>('.engrave-form input')?.focus({ preventScroll: true });
+    const t = window.setTimeout(() => card?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 260);
+    // an engraving that is not on the top: turn the model to its surface (the stage flies to top engravings itself)
+    if (info && sid !== 'top') faceSurface(build, info);
+    return () => window.clearTimeout(t);
+    // only when the card opens: typing the first letter must not run this again
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected]);
+  const toggle = (): void => a.selectEngraving(selected ? null : id);
+  return (
+    <motion.li ref={cardRef} layout="position" className="module engrave-card" data-selected={selected} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }}>
+      <div className="module-row">
+        <button type="button" className="module-main" aria-expanded={selected} aria-controls={`engraving-card-${id}`} onClick={toggle}>
+          <span className="module-icon engrave-glyph" aria-hidden="true" style={{ fontFamily: FONT_FACES[engraving.font] }}>Aa</span>
+          <span className="module-text">
+            <span className="module-name" style={{ fontFamily: FONT_FACES[engraving.font] }}>{engraving.text || 'Empty engraving'}</span>
+            <span className="module-summary num">{info?.label ?? 'Surface gone'} · {STYLE_NAMES[engraving.style]} · {engraving.size} mm</span>
+          </span>
+          <span className="module-meta num">{engraving.text.length}/40</span>
+        </button>
+        <div className="module-actions engrave-actions">
+          <button type="button" className="icon-btn" data-danger aria-label="Delete engraving" title="Delete" onClick={() => removeEngravingWithToast(id)}><IconTrash size={16} /></button>
+        </div>
+        {/* a real button: it opens and closes this card every time (it used to be a picture beside the row's button) */}
+        <button
+          type="button" className="icon-btn card-toggle" aria-expanded={selected} aria-controls={`engraving-card-${id}`}
+          aria-label={selected ? 'Close this engraving' : 'Open this engraving'} title={selected ? 'Close' : 'Open'}
+          onClick={(e) => { e.stopPropagation(); toggle(); }}
+        >
+          <IconChevronDown size={16} className="chev" data-open={selected} />
+        </button>
+      </div>
+      <AnimatePresence initial={false}>
+        {selected && (
+          <motion.div className="module-inspector" id={`engraving-card-${id}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
+            <div className="inspector engrave-form">
+              <Field label="Text" help="Up to 40 letters, numbers and signs. Emoji cannot be engraved."><TextField label="Engraving text" value={engraving.text} max={40} placeholder="Your name" engravable onChange={(v, t) => set({ text: v }, t)} /></Field>
+              {!info && <p className="engrave-warn" role="status">The part this was on is gone. Pick a surface below to keep it.</p>}
+              {tooLong && info && <p className="engrave-warn" role="status">Too long for the {info.label.toLowerCase()} at this size. Make the text smaller or shorter, or pick a bigger surface.</p>}
+              <Field label="Surface" help="Where on the unit it sits.">
+                <div className="spot-chips" role="group" aria-label="Surface" data-param="surface">
+                  {surfaces.map((s) => (
+                    <button key={s.id} type="button" className="chip" aria-pressed={s.id === sid} disabled={!bigEnough(s)} title={bigEnough(s) ? undefined : tooSmallLine(s)} onClick={() => moveSurface(s)}>{s.label}</button>
+                  ))}
+                </div>
+              </Field>
+              <Field label="Place" help={`Drag it on the model, pick a spot, or ${tap} a new place.`}>
+                <div className="spot-row">
+                  <div className="spot-chips" role="group" aria-label="Quick places">
+                    {spots.map((sp) => (
+                      <button key={sp.id} type="button" className="chip" aria-pressed={Math.abs(engraving.x - sp.x) < 1 && Math.abs(engraving.y - sp.y) < 1} onClick={() => moveTo(sp.x, sp.y)}>{sp.label}</button>
+                    ))}
+                  </div>
+                  <button type="button" className="btn btn-small btn-fill" onClick={() => useGuide.getState().setPlacing({ text: engraving.text, moveId: id, surface: sid })}><IconTarget size={15} />{capital(tap)} a new place</button>
+                </div>
+              </Field>
+              <Field label="Font"><div className="font-tiles"><Tiles label="Font" options={FONTS} value={engraving.font} onChange={(v) => set({ font: v })} columns={5} /></div></Field>
+              <Field label="Style"><div className="style-tiles"><Tiles label="Style" options={STYLES} value={engraving.style} onChange={(v) => set({ style: v })} columns={3} /></div></Field>
+              <Slider label="Size" help={maxSize < 30 ? `Up to ${maxSize} mm on this surface.` : undefined} value={Math.min(engraving.size, maxSize)} min={minSize} max={Math.max(maxSize, minSize + 0.5)} step={0.5} unit="mm" onChange={(v, t) => set({ size: v }, t)} />
+              <Slider label="Rotation" value={engraving.rot} min={-180} max={180} step={1} unit="°" onChange={(v, t) => set({ rot: v }, t)} />
+              <Slider label="Letter spacing" value={engraving.letterSpacing} min={0} max={0.6} step={0.01} unit="em" onChange={(v, t) => set({ letterSpacing: v }, t)} />
+              <Slider label={sid === 'top' ? 'Position X' : 'Along the surface'} value={Math.round(Math.min(engraving.x, size.w))} min={0} max={Math.round(size.w)} step={1} unit="mm" onChange={(v, t) => set({ x: v }, t)} />
+              <Slider label={sid === 'top' ? 'Position Y' : 'Down the surface'} value={Math.round(Math.min(engraving.y, size.h))} min={0} max={Math.round(size.h)} step={1} unit="mm" onChange={(v, t) => set({ y: v }, t)} />
+              {engraving.style !== 'engraved' && (
+                <Field label="Colour"><Swatches label="Engraving colour" value={engraving.color} onChange={(v, t) => set({ color: v }, t)} /></Field>
+              )}
+              <p className="engrave-foot num">Takes up about {Math.round(box.w)} by {Math.round(box.h)} mm.</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.li>
+  );
+}
+
+const PLATTER_MAX = 32;
+
+/** Text around the platter of each jog wheel, edited here so nobody has to hunt for it in a part's advanced options. */
+function JogEngravings() {
+  const modules = useBuilder((s) => s.build.modules);
+  const jogs = useMemo(() => modules.filter((m) => m.type === 'jog').sort((a, b) => (a.deck ?? 1) - (b.deck ?? 1)), [modules]);
+  const texts = jogs.map((j) => (typeof j.params.engraving === 'string' ? j.params.engraving : ''));
+  const allSame = texts.every((t) => t === texts[0]);
+  // one text for every wheel is the usual wish, so it starts on unless the wheels already differ
+  const [together, setTogether] = useState(allSame);
+  const a = useBuilder.getState();
+  if (jogs.length === 0) return null;
+  const many = jogs.length > 1;
+  const all = many && together;
+  const write = (ids: string[], text: string, transient: boolean) => { for (const id of ids) a.setModuleParam(id, 'engraving', text, transient); };
+  const setAll = (on: boolean) => {
+    setTogether(on);
+    if (!on || allSame) return;
+    // switching on copies the first text that is filled in to every wheel, as one undo step
+    const text = texts.find((t) => t.trim()) ?? '';
+    a.beginGesture();
+    write(jogs.map((j) => j.id), text, true);
+    a.endGesture();
+  };
+  return (
+    <Section title="Round the jog wheels" hint="Text that follows the rim of the platter. Up to 32 characters.">
+      <div className="jog-engrave">
+        {many && (
+          <Field label="Apply to all jog wheels" help="One text on every platter." inline>
+            <Switch label="Apply to all jog wheels" checked={together} onChange={setAll} />
+          </Field>
+        )}
+        {all ? (
+          <Field label={`All ${jogs.length} jog wheels`}>
+            <TextField label="Platter engraving for all jog wheels" value={texts[0]} max={PLATTER_MAX} placeholder="Your name" engravable onChange={(v, t) => write(jogs.map((j) => j.id), v, t)} />
+          </Field>
+        ) : jogs.map((j, i) => (
+          <Field key={j.id} label={`Deck ${j.deck ?? 1} jog wheel`}>
+            <TextField label={`Platter engraving, deck ${j.deck ?? 1}`} value={texts[i]} max={PLATTER_MAX} placeholder="Your name" engravable onChange={(v, t) => write([j.id], v, t)} />
+          </Field>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* the chapter                                                          */
+/* ------------------------------------------------------------------ */
+
+export function EngravingChapter() {
+  const resolved = useResolved();
+  const build = resolved.build;
+  const engravings = build.engravings;
+  const selectedId = useBuilder((s) => s.selectedEngravingId);
+  const a = useBuilder.getState();
+  const placing = useGuide((s) => s.placing);
+  const hover = useGuide((s) => s.hoverSurface);
+  const tap = useTapWord();
+  const surfaces = useMemo(() => surfacesOf(build), [build]);
+  const counts = useMemo(() => {
+    const out: Record<string, number> = {};
+    for (const e of engravings) { const k = surfaceId(surfaceOf(e)); out[k] = (out[k] ?? 0) + 1; }
+    return out;
+  }, [engravings]);
+  // the surface the person picked for the next engraving (null = not yet)
+  const [picked, setPicked] = useState<string | null>(null);
+  const [refused, setRefused] = useState<string | null>(null);
+  const pickedInfo = surfaces.find((s) => s.id === picked) ?? null;
+
+  // One owner: the selected engraving in the build store decides which card is open. The focus store mirrors it
+  // for the 3D stage (outline, camera, drag target), and is cleared once the chapter is left.
+  const focusId = selectedId && engravings.some((e) => e.id === selectedId) ? selectedId : null;
+  useEffect(() => { if (useEngraveFocus.getState().id !== focusId) useEngraveFocus.getState().set(focusId); }, [focusId]);
+  useEffect(() => () => useEngraveFocus.getState().set(null), []);
+  // The stage writes the engraving that was pressed on the model into the focus store. That is a request:
+  // select it, and the mirror above then has nothing left to do, so the two never chase each other.
+  useEffect(() => useEngraveFocus.subscribe((f) => {
+    const s = useBuilder.getState();
+    if (f.id && f.id !== s.selectedEngravingId && s.build.engravings.some((e) => e.id === f.id)) s.selectEngraving(f.id);
+  }), []);
+  // leaving the chapter ends a placement that is waiting for a tap
+  useEffect(() => () => useGuide.getState().setPlacing(null), []);
+  // a tap on the model picked the surface: the diagram follows
+  const placedOn = placing?.surface ?? null;
+  useEffect(() => { if (placedOn && placedOn !== picked) setPicked(placedOn); }, [placedOn]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // what one more engraving would add to the estimate, from the real engine
+  const addPrice = useMemo(() => {
+    try {
+      const d = estimateOf({ ...build, engravings: [...build.engravings, { id: 'price-probe', text: 'YOUR NAME', x: 0, y: 0, size: 7, rot: 0, font: 'sans', style: 'engraved', color: '#e9e9ee', letterSpacing: 0.12 }] }) - estimateOf(build);
+      return deltaText(d);
+    } catch { return ''; }
+  }, [build]);
+
+  const pick = (s: SurfaceInfo): void => {
+    if (!bigEnough(s)) { setRefused(tooSmallLine(s)); return; }
+    setRefused(null);
+    setPicked(s.id);
+    a.selectEngraving(null);
+    faceSurface(build, s);
+    // the stage now waits for a tap on that surface (any surface under the pointer works)
+    useGuide.getState().setPlacing({ text: placing && !placing.moveId ? placing.text : '', surface: s.id });
+  };
+  const startAnywhere = (): void => { setRefused(null); a.selectEngraving(null); useGuide.getState().setPlacing({ text: '' }); };
+  /** puts the new engraving on the picked surface at (x, y) of that surface */
+  const addAt = (s: SurfaceInfo, x: number, y: number): void => {
+    const text = placing?.text ?? '';
+    const [lo, hi] = engravingSizeLimits({ w: s.w, h: s.h });
+    const size = Math.min(Math.max(10, lo), hi);
+    const spot = keepOnSurface(s, { text, size, letterSpacing: 0.12, x, y });
+    useGuide.getState().setPlacing(null);
+    a.addEngraving({ text, surface: s.surface, size, ...spot });
+    setPicked(null);
+  };
+  const newSpots = pickedInfo ? quickSpots(build, pickedInfo, { id: 'new', text: placing?.text ?? '', x: 0, y: 0, size: Math.min(10, engravingSizeLimits({ w: pickedInfo.w, h: pickedInfo.h })[1]), rot: 0, font: 'sans', style: 'engraved', color: '#fff', letterSpacing: 0.12 }, (() => {
+    const wheel = resolved.modules.find((m) => m.face === 'top' && (m.def.type === 'platter' || m.def.type === 'jog'));
+    return wheel ? { ...wheel.bounds, name: wheel.def.type === 'platter' ? 'platter' : 'jog wheel' } : null;
+  })()) : [];
+  const parts = surfaces.filter((s) => s.kind === 'part');
+  const adding = Boolean(placing && !placing.moveId);
+
+  return (
+    <div className="engraving-chapter">
+      <section className="surface-picker" aria-label="Where do you want it?" data-param="surface">
+        <header className="body-group-head">
+          <div className="body-group-text">
+            <h4 className="body-group-title">Where do you want it?</h4>
+            <p className="body-group-hint">Pick a surface here, or simply {tap} the model. Most surfaces take text: the top, the walls, the sides and large parts like a platter.</p>
+          </div>
+        </header>
+        <SurfaceMap surfaces={surfaces} value={adding ? picked : null} counts={counts} hover={hover} onPick={pick} />
+        {parts.length > 0 && (
+          <div className="spot-chips surface-parts" role="group" aria-label="Large parts">
+            <span className="surface-parts-label">Large parts</span>
+            {parts.map((p) => <button key={p.id} type="button" className="chip" aria-pressed={adding && picked === p.id} data-surface={p.id} onClick={() => pick(p)}>{p.label}</button>)}
+          </div>
+        )}
+        {refused && <p className="engrave-warn" role="status">{refused}</p>}
+        <p className="surface-note">Not on keys, pads, knobs or fader caps: they are too small to cut text into.</p>
+      </section>
+
+      <AnimatePresence initial={false}>
+        {placing && (
+          <motion.div key="placing" className="place-card" role="group" aria-label="Place the engraving" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0, marginBottom: 0, padding: 0 }}>
+            <div>
+              <p className="place-card-title">{placing.moveId ? 'Where should it move to?' : pickedInfo ? `On the ${pickedInfo.label.toLowerCase()}` : 'Where should it go?'}</p>
+              <p className="place-card-text">{capital(tap)} the model to put it there, or use a quick place. You can drag it afterwards.</p>
+            </div>
+            {!placing.moveId && (
+              <Field label="Text" help="You can also type it after placing.">
+                <TextField label="Engraving text" value={placing.text} max={40} placeholder="Your name" engravable onChange={(v) => useGuide.getState().setPlacing({ ...placing, text: v })} />
+              </Field>
+            )}
+            {!placing.moveId && pickedInfo && (
+              <div className="spot-chips" role="group" aria-label={`Quick places on the ${pickedInfo.label.toLowerCase()}`}>
+                {newSpots.map((sp) => <button key={sp.id} type="button" className="chip" data-spot={sp.id} onClick={() => addAt(pickedInfo, sp.x, sp.y)}>{sp.label}</button>)}
+              </div>
+            )}
+            <div className="button-row">
+              {!placing.moveId && !pickedInfo && <button type="button" className="btn btn-small btn-fill" onClick={() => { const text = placing.text; useGuide.getState().setPlacing(null); a.addEngraving({ text }); }}>Put it in a free spot on top</button>}
+              <button type="button" className="btn btn-small btn-quiet" onClick={() => { useGuide.getState().setPlacing(null); setPicked(null); }}>Cancel</button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <Section
+        title="Your engravings"
+        badge={engravings.length > 0 ? <span className="count num">{engravings.length} added</span> : undefined}
+      >
+        {engravings.length === 0 && !placing && (
+          <div className="engrave-empty">
+            <span className="engrave-empty-mark" aria-hidden="true">Aa</span>
+            <p className="engrave-empty-title">No engravings yet.</p>
+            <p className="engrave-empty-text">Put your name, a crew tag or a date on it. Pick a surface above, or start here and {tap} the model.</p>
+            <button type="button" className="btn btn-primary" onClick={startAnywhere}><IconPlus size={16} />Add an engraving{addPrice && <span className="btn-price num">{addPrice} est.</span>}</button>
+          </div>
+        )}
+        <ul className="module-list">
+          <AnimatePresence initial={false}>
+            {engravings.map((e) => <EngravingCard key={e.id} engraving={e} selected={e.id === selectedId} surfaces={surfaces} />)}
+          </AnimatePresence>
+        </ul>
+        {engravings.length > 0 && !placing && (
+          <button type="button" className="btn btn-fill btn-block" onClick={startAnywhere}><IconPlus size={16} />Add an engraving{addPrice && <span className="btn-price num">{addPrice} est.</span>}</button>
+        )}
+        {addPrice && <p className="option-price num">Each engraving adds about {addPrice} to the estimate, a little more for longer text.</p>}
+      </Section>
+
+      <JogEngravings />
+    </div>
+  );
+}

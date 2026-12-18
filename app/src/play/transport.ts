@@ -7,8 +7,13 @@
  * (wrapLoop). Any rate change "re-anchors" first so the position stays continuous.
  */
 
-/** tempo fader range: ±8 % */
+/** tempo fader range of a deck without a range key: ±8 % (the fixed range of a record deck's pitch fader) */
 export const TEMPO_RANGE = 0.08;
+/** the ranges a RANGE key steps through, as on club players: ±6 %, ±10 %, ±16 % and wide (±100 %) */
+export const TEMPO_RANGES = [0.06, 0.1, 0.16, 1] as const;
+/** a deck with a RANGE key starts on ±10 % */
+export const RANGE_START = 0.1;
+export const rangeLabel = (range: number): string => (range >= 1 ? 'Wide' : `±${Math.round(range * 100)}%`);
 /** momentary pitch bend buttons: ∓4 % */
 export const BEND = 0.04;
 /** base tempo per deck, different on purpose so beatmatching is a real thing to try */
@@ -28,8 +33,10 @@ export interface Deck {
   /** raw position in beats at clock time anchorT */
   anchorBeat: number;
   anchorT: number;
-  /** tempo fader, −1..1 (maps to ±8 %) */
+  /** tempo fader, −1..1: −1 = slowest, +1 = fastest (maps to ± `range`) */
   tempo: number;
+  /** how far the tempo fader reaches at its ends, as a share of the base tempo: 0.08, or one of TEMPO_RANGES */
+  range: number;
   /** pitch bend buttons, a rate offset (±0.04) */
   bend: number;
   /** jog nudge, a decaying rate offset */
@@ -56,7 +63,7 @@ export interface Deck {
 export function createDeck(n: number): Deck {
   return {
     n, baseBpm: BASE_BPM[(n - 1) % BASE_BPM.length], playing: false, anchorBeat: 0, anchorT: 0,
-    tempo: 0, bend: 0, nudge: 0, cue: 0, cueHeld: false, hot: new Array<number | undefined>(HOT_CUES).fill(undefined),
+    tempo: 0, range: TEMPO_RANGE, bend: 0, nudge: 0, cue: 0, cueHeld: false, hot: new Array<number | undefined>(HOT_CUES).fill(undefined),
     loop: null, lastLoop: null, loopLen: 4, loopIn: null, synced: false, angle: 0, speed: 1, epoch: 0,
   };
 }
@@ -66,17 +73,23 @@ const mod = (a: number, n: number): number => ((a % n) + n) % n;
 
 /* ---------- rate and position ---------- */
 
+const rangeOf = (d: Deck): number => (d.range > 0 && Number.isFinite(d.range) ? d.range : TEMPO_RANGE);
 /** fader position 0..1 (centre 0.5) -> tempo −1..1 */
 export const tempoFromFader = (v: number): number => clamp((v - 0.5) * 2, -1, 1);
 export const faderFromTempo = (tempo: number): number => clamp(tempo / 2 + 0.5, 0, 1);
 /** playback speed relative to the base tempo (1 = original) */
-export const rateRatio = (d: Deck): number => Math.max(0.05, (1 + TEMPO_RANGE * d.tempo + d.bend + d.nudge) * (d.speed > 0 ? d.speed : 1));
+export const rateRatio = (d: Deck): number => Math.max(0.05, (1 + rangeOf(d) * d.tempo + d.bend + d.nudge) * (d.speed > 0 ? d.speed : 1));
 /** record speeds of a turntable, as a multiple of 33 1/3 rpm */
 export const RECORD_SPEEDS: Record<string, number> = { '33': 1, '45': 45 / (100 / 3), '78': 78 / (100 / 3) };
 /** Switch the record speed (33 / 45 / 78): the platter turns faster and the music plays faster and higher, as on a real deck. */
 export function setSpeed(d: Deck, t: number, speed: number): void { reanchor(d, t); d.speed = speed > 0 && Number.isFinite(speed) ? speed : 1; d.synced = false; }
 /** the tempo the fader is set to (bend and nudge not included) */
-export const bpm = (d: Deck): number => d.baseBpm * (1 + TEMPO_RANGE * d.tempo);
+export const bpm = (d: Deck): number => d.baseBpm * (1 + rangeOf(d) * d.tempo);
+/**
+ * The tempo a DJ would read off the deck right now: base x (1 + tempo fader x range + pitch bend) x record speed.
+ * The jog nudge is left out (it decays in a blink and would make the number flicker). Never below 5 % of the base.
+ */
+export const liveBpm = (d: Deck): number => d.baseBpm * Math.max(0.05, (1 + rangeOf(d) * d.tempo + d.bend) * (d.speed > 0 ? d.speed : 1));
 export const beatsPerSec = (d: Deck): number => (d.baseBpm * rateRatio(d)) / 60;
 
 /** fold a raw position into the loop once it has passed the loop end */
@@ -157,10 +170,17 @@ export function hotCue(d: Deck, t: number, slot: number): 'set' | 'jump' {
 
 export function setTempo(d: Deck, t: number, tempo: number): void { reanchor(d, t); d.tempo = clamp(tempo, -1, 1); d.synced = false; }
 export function setBend(d: Deck, t: number, bend: number): void { reanchor(d, t); d.bend = bend; }
+/** Change how far the tempo fader reaches. The fader stays where it is, so the tempo jumps, as on a club player. */
+export function setRange(d: Deck, t: number, range: number): void { reanchor(d, t); d.range = range > 0 && Number.isFinite(range) ? range : TEMPO_RANGE; d.synced = false; }
+/** The RANGE key: step to the next range (6, 10, 16, wide, and round again). */
+export function nextRange(d: Deck, t: number): void {
+  const i = TEMPO_RANGES.findIndex((r) => Math.abs(r - d.range) < 1e-9);
+  setRange(d, t, TEMPO_RANGES[(i + 1) % TEMPO_RANGES.length]);
+}
 
-/** SYNC: match the other deck's tempo (as far as the ±8 % range allows) and line the beats up. */
+/** SYNC: match the other deck's tempo (as far as this deck's range allows) and line the beats up. */
 export function sync(d: Deck, t: number, other: Deck): void {
-  setTempo(d, t, (bpm(other) / d.baseBpm - 1) / TEMPO_RANGE);
+  setTempo(d, t, (bpm(other) / d.baseBpm - 1) / rangeOf(d));
   const mine = posAt(d, t);
   const delta = mod(posAt(other, t) - mine + 0.5, 1) - 0.5; // shortest way to the other deck's beat phase
   if (Math.abs(delta) > 1e-4) jump(d, t, mine + delta);

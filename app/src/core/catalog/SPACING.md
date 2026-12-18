@@ -1,4 +1,4 @@
-# Spacing and body fields (round 6, FIT; updated round 7)
+# Spacing and body fields (round 6, FIT; updated round 8)
 
 For layout authors (FLAGSHIP-A, FLAGSHIP-B, LIBRARY2) and for THREE2. Everything is in millimetres.
 The footprint table at the end is generated: `SPACING_MD=1 npx vitest run src/core/catalog/spacing.gen.test.ts`.
@@ -159,6 +159,29 @@ Typical use for a library unit with a real size and `position_norm` rows:
   `d` is the height the part needs on that wall. At `spacing: 'tight'` (width x height): `mic` with
   `layout: 'row'` 80 x 18, `headphones` 40 x 20, `single-knob` 20 x 20, `single-button` 25 x 16, `single-switch`
   12 x 18, `media-slot` 27 x 11, `text-display` 56 x 14. All fit a 40 mm front lip.
+
+## Round 8 additions
+
+Nothing below changes a footprint at its default: every default layout of round 7 is the same size (the table at the
+end is regenerated, the only new rows are the new choices and the `socket` part).
+
+- `jog`: no round 8 setting changes its footprint. `sink` (the well, 3 mm wider than the wheel) lives inside the
+  part's own 6 mm padding; `sideDots`, `underglow`, the centre display and the label are drawn on or under the wheel.
+  The settings are in six groups for the editor: Size, Top, Centre display, Rim, Lights, Feel.
+- A second legend line (`legend2` on single keys and knobs, `legendText2` on the four banks) needs 3.5 mm more: above
+  the control when the first legend is printed above it (rows of a bank move 3.5 mm apart), below the key when the
+  first legend is on the cap (a `single-button` grows 7 mm in depth and stays centred). `LEG2` in deck/shared.ts.
+- `knob-bank` and `encoder-bank` `cells`: single cells may be another size or empty. The grid does NOT move (every
+  control keeps its cell centre) and a bigger cap is clamped to its cell less 2 mm, so mixed sizes never collide.
+  When the last column or row is empty the footprint shrinks to the controls that are left.
+- `fx-paddles` `look: 'flat'`: the well is square, as wide as the paddle is long (20, 26 or 34 mm), so the part is
+  wider than with upright paddles.
+- `tempo` `scale: 'none'` saves the 8 mm the tick marks take beside the slot. `scale: 'numbers'` and every
+  `slotLight` are drawn inside the room the tick marks already have.
+- `socket` (new, `faces: ['top', 'front']`): flanges 13 mm (large headphone jack), 8 mm (small jack), 24 mm
+  (three-pin) and 26 mm (combo); at `tight` the default pair is 28 x 17 mm, low enough for a front lip.
+- Printed tick numbers round a knob (`tickNumbers`) reach about 3 mm past the tick ring; like the tick ring itself
+  they are not part of the footprint, so leave `gap` 8 mm or more on a bank that uses them.
 
 ## Footprints (width x depth, mm) at each spacing
 
@@ -322,6 +345,7 @@ Typical use for a library unit with a real size and `position_norm` rows:
 | `platter` | buttons = start-33-45-78 | 348 x 352 | 344 x 348 | 341 x 343 | 338 x 340 |
 | `platter` | buttons = start | 348 x 348 | 344 x 344 | 341 x 341 | 338 x 338 |
 | `platter` | buttons = none | 348 x 348 | 344 x 344 | 341 x 341 | 338 x 338 |
+| `platter` | startShape = round | 348 x 348 | 344 x 344 | 341 x 341 | 338 x 338 |
 | `platter` | diameter = 170 | 348 x 348 | 344 x 344 | 341 x 341 | 338 x 338 |
 | `platter` | diameter = 340 | 348 x 348 | 344 x 344 | 341 x 341 | 338 x 338 |
 | `tonearm` | default | 67 x 325 | 66 x 324 | 66 x 324 | 66 x 324 |
@@ -335,6 +359,7 @@ Typical use for a library unit with a real size and `position_norm` rows:
 | `knob-bank` | role = channel-faders | 115 x 59 | 102 x 52 | 88 x 44 | 80 x 40 |
 | `knob-bank` | size = mini | 91 x 47 | 78 x 40 | 64 x 32 | 56 x 28 |
 | `knob-bank` | size = small | 99 x 51 | 86 x 44 | 72 x 36 | 64 x 32 |
+| `knob-bank` | size = medium | 127 x 65 | 114 x 58 | 100 x 50 | 92 x 46 |
 | `knob-bank` | size = large | 135 x 69 | 122 x 62 | 108 x 54 | 100 x 50 |
 | `knob-bank` | size = xl | 167 x 85 | 154 x 78 | 140 x 70 | 132 x 66 |
 | `knob-bank` | rows = 1 | 115 x 31 | 102 x 27 | 88 x 22 | 80 x 20 |
@@ -392,3 +417,9 @@ Typical use for a library unit with a real size and `position_norm` rows:
 | `headphones` | default | 77 x 38 | 66 x 32 | 45 x 26 | 40 x 20 |
 | `headphones` | layout = column | 42 x 70 | 36 x 60 | 22 x 48 | 20 x 40 |
 | `headphones` | knobSize = pocket | 56 x 33 | 48 x 27 | 34 x 21 | 30 x 15 |
+| `socket` | default | 45 x 36 | 39 x 30 | 31 x 23 | 28 x 17 |
+| `socket` | kind = mic | 42 x 49 | 38 x 43 | 32 x 36 | 30 x 30 |
+| `socket` | phonesPlug = 6.35 | 29 x 36 | 25 x 30 | 19 x 23 | 17 x 17 |
+| `socket` | phonesPlug = 3.5 | 24 x 31 | 20 x 25 | 14 x 18 | 12 x 12 |
+| `socket` | micPlug = xlr | 45 x 36 | 39 x 30 | 31 x 23 | 28 x 17 |
+| `socket` | micPlug = jack | 45 x 36 | 39 x 30 | 31 x 23 | 28 x 17 |

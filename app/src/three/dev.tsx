@@ -1,11 +1,13 @@
 /** Dev harness: mounts only <Stage/> full-window with the fixture build and a few debug buttons. */
 import { createRoot } from 'react-dom/client';
+import { loadCatalog } from '../core/catalog';
 import { emptyBuild } from '../core/defaults';
 import { fixtureModules, registerFixture } from '../core/dev/fixture';
 import { useBuilder } from '../core/store';
 import type { ViewMode } from '../core/store';
 import Stage, { stageHandles } from './Stage';
 
+try { loadCatalog(); } catch { /* the harness still works with the fixture alone */ }
 registerFixture();
 const build = emptyBuild('controller');
 build.modules = fixtureModules();
@@ -23,7 +25,8 @@ function Harness() {
   const views: ViewMode[] = ['orbit', 'top', 'front', 'back'];
   return (
     <>
-      <Stage />
+      {/* same wrapper class as the app, so the pointer helpers in drop.ts find the canvas */}
+      <div className="stage-canvas" style={{ position: 'fixed', inset: 0 }}><Stage /></div>
       <div id="dev-bar" style={{ position: 'fixed', left: 12, top: 12, display: 'flex', gap: 6, zIndex: 50 }}>
         <button style={btn} onClick={() => s.select(s.build.modules[1]?.id ?? null)}>Select</button>
         <button style={btn} onClick={() => s.build.modules[0] && s.focusModule(s.build.modules[0].id)}>Focus</button>

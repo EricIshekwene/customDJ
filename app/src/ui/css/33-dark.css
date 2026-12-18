@@ -1,0 +1,136 @@
+/* ---------- dark theme (round 8) ----------
+   One switch on the stage toolbar sets data-theme="dark" on the root. The room goes dark, the unit's lights glow,
+   and the chrome follows so a white panel does not blind the scene. Apple-dark in feel: near-black translucent cards
+   (never pure black), soft white hairlines, the same blue tuned for contrast, text at AA or better.
+   Done at the token level first; below that, the places where the other files paint a fixed colour. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1c1c1e;
+  --card: rgba(28, 28, 30, 0.86);
+  --card-raised: rgba(38, 38, 41, 0.94);
+  --scrim: rgba(0, 0, 0, 0.5);
+  --text: #f5f5f7;
+  --text-2: #a1a1a6;
+  --text-3: #8e8e93;
+  --hairline: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.46);
+  /* selected chips, tabs and the dark pills keep white text: the fill lifts to a mid grey instead of flipping */
+  --ink: #5b5b61;
+  --fill: rgba(255, 255, 255, 0.08);
+  --fill-2: rgba(255, 255, 255, 0.14);
+  --accent: #2997ff;
+  --accent-fill: #0071e3;
+  --accent-soft: rgba(41, 151, 255, 0.18);
+  --success: #30d158;
+  --success-bg: rgba(48, 209, 88, 0.14);
+  --warning: #ff9f0a;
+  --warning-bg: rgba(255, 159, 10, 0.14);
+  --error: #ff6961;
+  --error-bg: rgba(255, 69, 58, 0.16);
+  --ring: inset 0 0 0 2px var(--accent);
+  --ring-idle: inset 0 0 0 1px var(--border);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-pop: 0 24px 70px rgba(0, 0, 0, 0.6), 0 2px 10px rgba(0, 0, 0, 0.4);
+  --shadow-float: 0 12px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-panel: 0 10px 36px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --float-ring: 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+[data-theme="dark"] body { background: #050506; color: var(--text); }
+
+/* the room: the dark backdrop the old club lighting used, held on whatever the lighting switch says */
+[data-theme="dark"] .app { background: #050506; }
+[data-theme="dark"] .app::before { opacity: 0; }
+[data-theme="dark"] .app::after { opacity: 1; }
+
+/* floating cards: translucent near-black with a blur, so the glow of the model shows through the edges */
+[data-theme="dark"] .panel-head,
+[data-theme="dark"] .panel-main,
+[data-theme="dark"] .panel-foot,
+[data-theme="dark"] .panel-sheet,
+[data-theme="dark"] .viewbar,
+[data-theme="dark"] .toolbar,
+[data-theme="dark"] .bar-pop,
+[data-theme="dark"] .tool-play,
+[data-theme="dark"] .tool-selection,
+[data-theme="dark"] .welcome,
+[data-theme="dark"] .price-pop,
+[data-theme="dark"] .stage-reload {
+  background: var(--card); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
+}
+[data-theme="dark"] .panel-sheet > .panel-head, [data-theme="dark"] .panel-sheet > .panel-main { -webkit-backdrop-filter: none; backdrop-filter: none; }
+[data-theme="dark"] .panel[data-phone="true"] .panel-head, [data-theme="dark"] .panel[data-phone="true"] .panel-main { background: transparent; }
+[data-theme="dark"] .sheet { background: #1c1c1e; }
+[data-theme="dark"] .ctx-menu, [data-theme="dark"] .palette { -webkit-backdrop-filter: blur(30px) saturate(1.5); backdrop-filter: blur(30px) saturate(1.5); }
+[data-theme="dark"] .palette-scrim[data-phone="true"] { background: #1c1c1e; }
+
+/* stage chrome */
+[data-theme="dark"] .wordmark, [data-theme="dark"] .stage-hint, [data-theme="dark"] .stage-placeholder,
+[data-theme="dark"] .build-edited, [data-theme="dark"] .stage-origin { color: rgba(255, 255, 255, 0.6); }
+[data-theme="dark"] .build-name { color: #f5f5f7; }
+[data-theme="dark"] .build-name:hover { background: rgba(255, 255, 255, 0.1); }
+[data-theme="dark"] .build-name:focus, [data-theme="dark"] .stage[data-club="true"] .build-name:focus { background: #2c2c2e; color: #f5f5f7; }
+[data-theme="dark"] .tool, [data-theme="dark"] .bar-btn, [data-theme="dark"] .bar-item { color: #f5f5f7; }
+[data-theme="dark"] .tool:hover:not(:disabled), [data-theme="dark"] .bar-btn:hover:not(:disabled), [data-theme="dark"] .bar-item:hover { background: rgba(255, 255, 255, 0.1); }
+[data-theme="dark"] .tool[aria-pressed="true"], [data-theme="dark"] .tool[aria-pressed="true"]:hover:not(:disabled),
+[data-theme="dark"] .stage[data-club="true"] .tool[aria-pressed="true"], [data-theme="dark"] .stage[data-club="true"] .tool[aria-pressed="true"]:hover:not(:disabled) { background: #f5f5f7; color: #1d1d1f; }
+[data-theme="dark"] .tool[data-danger="true"]:hover:not(:disabled), [data-theme="dark"] .bar-item[data-danger="true"] { color: #ff6961; }
+[data-theme="dark"] .tool-sep, [data-theme="dark"] .bar-rule { background: rgba(255, 255, 255, 0.12); }
+[data-theme="dark"] .tool-play .segmented { background: rgba(255, 255, 255, 0.1); }
+[data-theme="dark"] .tool-play .segment { color: rgba(255, 255, 255, 0.7); }
+[data-theme="dark"] .tool-play .segment[aria-pressed="true"] { color: #1d1d1f; }
+[data-theme="dark"] .tool-play .segment-thumb { background: #f5f5f7; box-shadow: none; }
+
+/* buttons: white text sits on the deeper blue, links and rings use the brighter one */
+[data-theme="dark"] .btn-primary, [data-theme="dark"] .add-row, [data-theme="dark"] .add-offer-plus,
+[data-theme="dark"] .chapter-tab[data-state="done"] .chapter-dot, [data-theme="dark"] .choice-tile[aria-pressed="true"] .choice-check { background: var(--accent-fill); color: #fff; }
+[data-theme="dark"] .btn-primary:hover:not(:disabled), [data-theme="dark"] .add-row:hover:not(:disabled) { background: #0a7cf0; }
+[data-theme="dark"] .btn-primary:disabled { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.4); }
+[data-theme="dark"] .btn-danger:hover:not(:disabled) { background: rgba(255, 69, 58, 0.26); }
+[data-theme="dark"] .confirm .btn-fill, [data-theme="dark"] .moment .btn-fill, [data-theme="dark"] .engrave-note .btn-fill,
+[data-theme="dark"] .inline-issue .btn, [data-theme="dark"] .moment .load-text, [data-theme="dark"] .load-text,
+[data-theme="dark"] .engrave-empty-mark { background: rgba(255, 255, 255, 0.1); color: var(--text); }
+[data-theme="dark"] .moment .btn-fill:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+[data-theme="dark"] textarea, [data-theme="dark"] input, [data-theme="dark"] select { color: var(--text); }
+[data-theme="dark"] select option { background: #2c2c2e; color: #f5f5f7; }
+
+/* fields and sliders */
+[data-theme="dark"] .numfield:focus-within { background: rgba(255, 255, 255, 0.12); }
+[data-theme="dark"] .switch:not([aria-checked="true"]) { background: rgba(255, 255, 255, 0.22); }
+[data-theme="dark"] .slider-tip, [data-theme="dark"] .scrub-tip { background: #f5f5f7; color: #1d1d1f; }
+[data-theme="dark"] input[type="range"]::-webkit-slider-runnable-track { background-color: rgba(255, 255, 255, 0.16); }
+[data-theme="dark"] input[type="range"]::-moz-range-track { background-color: rgba(255, 255, 255, 0.16); }
+
+/* selected chips, segments, slots, tabs: white pill, dark text (reads as "on" against grey fills) */
+[data-theme="dark"] .chip[aria-pressed="true"], [data-theme="dark"] .chip[aria-pressed="true"]:hover:not(:disabled),
+[data-theme="dark"] .chip.chip-small[aria-pressed="true"], [data-theme="dark"] .slot[aria-pressed="true"], [data-theme="dark"] .slot[aria-pressed="true"]:hover,
+[data-theme="dark"] .guide-all[aria-pressed="true"], [data-theme="dark"] .chapter-tab[data-state="current"],
+[data-theme="dark"] .group-tab[aria-selected="true"], [data-theme="dark"] .gear-badge-hand { background: #f5f5f7; color: #1d1d1f; }
+[data-theme="dark"] .chapter-tab[data-state="current"] .chapter-dot { background: rgba(0, 0, 0, 0.14); color: #1d1d1f; }
+[data-theme="dark"] .gear-chip[aria-pressed="true"] .gear-chip-count { color: rgba(0, 0, 0, 0.56); }
+[data-theme="dark"] .segment-thumb { background: #636366; }
+[data-theme="dark"] .segment[aria-pressed="true"], [data-theme="dark"] .segment[aria-pressed="true"]:hover { color: #fff; }
+
+/* swatches keep their own colours; the ring that marks the chosen one is cut from the card colour */
+[data-theme="dark"] .swatch[aria-pressed="true"] > span, [data-theme="dark"] .swatch-custom[data-on="true"] > span { box-shadow: 0 0 0 2px #1c1c1e, 0 0 0 4px var(--accent); }
+[data-theme="dark"] .swatch > span { outline: 1px solid rgba(255, 255, 255, 0.16); outline-offset: -1px; }
+[data-theme="dark"] .swatch-default > span { background: linear-gradient(135deg, #3a3a3c 44%, #ff453a 44%, #ff453a 56%, #3a3a3c 56%); }
+
+/* dark pills that were dark already: lift them off the dark cards with a hairline */
+[data-theme="dark"] .toast, [data-theme="dark"] .play-pill, [data-theme="dark"] .place-hint, [data-theme="dark"] .drag-chip, [data-theme="dark"] .drop-label {
+  background: rgba(58, 58, 60, 0.96); color: #fff; box-shadow: var(--shadow-float), 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+[data-theme="dark"] .place-ghost { background: rgba(28, 28, 30, 0.72); }
+
+/* pictures of parts are drawn for a white card: give them a light tile so they stay readable */
+[data-theme="dark"] .catalog-picture, [data-theme="dark"] .palette-picture, [data-theme="dark"] .choice-art, [data-theme="dark"] .part-picture {
+  background: #e8e8ed; color: #1d1d1f;
+}
+[data-theme="dark"] .palette-row[aria-selected="true"] .palette-picture { background: #f5f5f7; }
+
+/* status colours on dark */
+[data-theme="dark"] .empty-badge, [data-theme="dark"] .chapter-done-mark[data-done="true"] { color: #0b2912; }
+[data-theme="dark"] mark { background: none; color: inherit; }
+[data-theme="dark"] ::selection { background: rgba(41, 151, 255, 0.4); }
+[data-theme="dark"] :focus-visible { outline-color: #2997ff; }
+[data-theme="dark"] .panel-body, [data-theme="dark"] .sheet-body, [data-theme="dark"] .palette-list { scrollbar-color: rgba(255, 255, 255, 0.24) transparent; }

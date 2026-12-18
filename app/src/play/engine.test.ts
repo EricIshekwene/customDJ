@@ -358,7 +358,8 @@ describe('role mapping through the store', () => {
     expect(valueOverride(tempo)).toBe(0.5);
     p.turn(tempo, 0.25);
     expect(valueOverride(tempo)).toBe(0.75);
-    expect(T.bpm(debug.engine.decks[1])).toBeCloseTo(126 * 1.04, 9);
+    // round 8: an upright tempo fader runs backwards (toward the DJ is faster), over the deck's range
+    expect(T.bpm(debug.engine.decks[1])).toBeCloseTo(126 * (1 - 0.5 * debug.engine.decks[1].range), 9);
     p.turn(tempo, 5);
     expect(valueOverride(tempo)).toBe(1);
 

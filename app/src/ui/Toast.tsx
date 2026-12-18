@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { priceBuild } from '../core/pricing/engine';
+import { partName } from '../core/place';
 import { getModuleDef } from '../core/registry';
 import { resolveBuild } from '../core/resolve';
 import { useBuilder } from '../core/store';
 import type { Build, Fix } from '../core/types';
+import ToolsLayer from './command/ToolsLayer';
 import { removeComponent, useUi, usd } from './uiState';
 
 /** Id of the last toast raised through showUndoToast. The shared toast state only carries text. */
@@ -24,10 +26,12 @@ export function showUndoToast(text: string, long = false): void {
   if (long) longId = undoableId;
 }
 
-/** "Play & Cue" reads "Play and cue" in a sentence: plain words, sentence case. */
+/**
+ * A part's name inside a sentence: "Play & Cue" reads "Play and cue", "XY touch pad" keeps its capitals.
+ * The rules live in core/place (`partName`), so the toast, the catalog and the search all say the same.
+ */
 export function plainName(name: string): string {
-  const words = name.replace(/\s*&\s*/g, ' and ').trim();
-  return words.charAt(0).toUpperCase() + words.slice(1).toLowerCase();
+  return partName(name, true);
 }
 
 const totals = new WeakMap<Build, number>();
@@ -212,6 +216,8 @@ export default function Toast() {
     return () => window.clearTimeout(t);
   }, [toast, clearToast, undoable]);
   return (
+    <>
+    <ToolsLayer />
     <div className="toast-layer" role="status" aria-live="polite">
       <AnimatePresence>
         {toast && (
@@ -229,5 +235,6 @@ export default function Toast() {
         )}
       </AnimatePresence>
     </div>
+    </>
   );
 }

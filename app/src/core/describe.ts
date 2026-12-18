@@ -1,6 +1,7 @@
+import { overallHeight, rearSupport } from './defaults';
 import { isControl } from './primitives';
 import { POWER_LABEL } from './system';
-import type { Capability, ResolvedBuild } from './types';
+import type { Build, Capability, ResolvedBuild } from './types';
 
 export type BuildKind = 'controller' | 'player' | 'mixer' | 'all-in-one' | 'multi-player' | 'turntable' | 'addon';
 
@@ -79,4 +80,38 @@ export function describeBuild(r: ResolvedBuild): BuildDescription {
     : kind === 'multi-player' ? `This started as a player and now has ${count(decks, 'deck')}, so it is a multi-deck player.`
       : `This started as a ${base} and now has ${[decks ? count(decks, 'deck') : '', mixerSection ? 'a mixer section' : ''].filter(Boolean).join(' and ')}, so it is an all-in-one.`;
   return { kind, label, summary, title: summary ? `${label}, ${summary}` : label, changed, note, portable, power };
+}
+
+export interface SizeDescription {
+  /** "680 × 360 mm" */
+  footprint: string;
+  /** "52 mm tall at the front" (feet + shell) */
+  front: string;
+  /** "Rear sits 38 mm higher" for a tilted or raised-rear unit, '' when the top is level */
+  rear: string;
+  /** what holds a tilted unit up: "on rear legs", "on a wedge", '' */
+  support: string;
+  /** all of it in one line: "680 × 360 mm, 52 mm tall at the front. Rear sits 38 mm higher, on rear legs." */
+  text: string;
+  /** mm: front edge, rear edge and how far the rear edge is above the front (tilt rise plus a raised rear) */
+  frontHeight: number;
+  rearHeight: number;
+  rearHigher: number;
+}
+
+/** The size of the body in plain words, slope included: a tilted unit is taller at the back and the text says so. */
+export function describeSize(build: Pick<Build, 'chassis'>): SizeDescription {
+  const c = build.chassis;
+  const h = overallHeight(c);
+  const higher = Math.round(h.rear - h.front);
+  const support = rearSupport(c);
+  const footprint = `${Math.round(c.width)} × ${Math.round(c.depth)} mm`;
+  const front = `${Math.round(h.front)} mm tall at the front`;
+  const rear = higher > 0 ? `Rear sits ${higher} mm higher` : '';
+  const held = support.kind === 'legs' ? 'on rear legs' : support.kind === 'wedge' ? 'on a wedge' : '';
+  return {
+    footprint, front, rear, support: held,
+    text: `${footprint}, ${front}.${rear ? ` ${rear}${held ? `, ${held}` : ''}.` : ''}`,
+    frontHeight: h.front, rearHeight: h.rear, rearHigher: higher,
+  };
 }

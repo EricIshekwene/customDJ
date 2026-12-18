@@ -1,10 +1,10 @@
 import { Component, Suspense, lazy, useEffect, useMemo, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useBuilder } from '../core/store';
 import { buildFromTemplate } from '../core/templates';
 import type { Build } from '../core/types';
-import { usePlay } from '../play/store';
+import { playHints, useDeckBpm, usePlay } from '../play/store';
 import { PartDragLayer, StageDropState } from './dragPart';
 import Toolbar from './Toolbar';
 import { capital, useTapWord } from './pointerWords';
@@ -157,9 +157,37 @@ function StageTitle() {
   );
 }
 
+/** Play mode note: what this build can play (play/store `playHints`), and the live tempo of each deck. */
+function PlayPill({ tap }: { tap: string }) {
+  const build = useBuilder((s) => s.build);
+  const hints = useMemo(() => playHints(build), [build]);
+  const decks = useMemo(() => [...new Set(build.modules.filter((m) => m.deck !== undefined).map((m) => m.deck as number))].sort((a, b) => a - b).slice(0, 4), [build.modules]);
+  return (
+    <>
+      <span className="play-pill-title"><span className="play-dot" />{hints.playable ? `Play mode: ${tap} the controls. Sound on.` : 'Play mode'}</span>
+      <span className="play-pill-hint">{hints.message || hints.text}</span>
+      {hints.playable && decks.length > 0 && (
+        <span className="play-pill-bpm num" aria-label="Tempo of each deck, in beats per minute">
+          {decks.map((d) => <DeckBpm key={d} deck={d} label={decks.length > 1} />)}
+        </span>
+      )}
+    </>
+  );
+}
+function DeckBpm({ deck, label }: { deck: number; label: boolean }) {
+  const bpm = useDeckBpm(deck);
+  if (!Number.isFinite(bpm) || bpm <= 0) return null;
+  return <span className="play-bpm">{label && <span className="play-bpm-deck">Deck {deck}</span>}{bpm.toFixed(1)} BPM</span>;
+}
+
+/** The 3D stage takes `dark` as a prop (round 8): the room goes dark and every light glows. It may also read `useUi.dark`. */
+type StageProps = { dark?: boolean };
+
 export default function StageArea() {
   const [touched, setTouched] = useState(false);
-  const club = useBuilder((s) => s.stage === 'club');
+  const dark = useUi((s) => s.dark);
+  // the old club lighting and dark mode are one thing now: either switch turns the same room dark
+  const club = useBuilder((s) => s.stage === 'club') || dark;
   const playing = usePlay((s) => s.enabled);
   const [attempt, setAttempt] = useState(0);
   const bar = useMedia(BAR_QUERY);
@@ -170,16 +198,17 @@ export default function StageArea() {
   const touch = touched && !collapsed ? undefined : () => { setTouched(true); if (collapsed) useUi.getState().expandStage(); };
   // a failed lazy import stays failed, so a reload needs a fresh one
   const reload = () => { Stage = lazy(loadStage); setAttempt((n) => n + 1); };
+  const StageView = Stage as unknown as ComponentType<StageProps>;
   return (
     <>
-    <div className="stage" data-club={club} data-collapsed={collapsed} data-placing={placing || undefined} onPointerDownCapture={touch} onWheelCapture={touch}>
+    <div className="stage" data-club={club} data-dark={dark} data-collapsed={collapsed} data-placing={placing || undefined} onPointerDownCapture={touch} onWheelCapture={touch}>
       <div
         className="stage-canvas" role="application" tabIndex={0}
         aria-label={`3D model of your build. Drag to turn it, scroll or pinch to zoom, ${tap} a part to select it. With a part selected: arrow keys move it 2 mm at a time (10 mm with Shift), R rotates it, Delete removes it, Escape lets go.`}
       >
         <StageBoundary onReload={reload}>
           <Suspense fallback={<Placeholder />}>
-            <Stage key={attempt} />
+            <StageView key={attempt} dark={dark} />
           </Suspense>
         </StageBoundary>
       </div>
@@ -192,8 +221,7 @@ export default function StageArea() {
               key="play" className="play-pill" role="status"
               initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
             >
-              <span className="play-pill-title"><span className="play-dot" />Play mode: {tap} the controls. Sound on.</span>
-              <span className="play-pill-hint">Play, cue, pads, faders, crossfader, jog</span>
+              <PlayPill tap={tap} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -202,7 +230,7 @@ export default function StageArea() {
       {!bar && <Toolbar />}
       <StageDropState />
       <PartDragLayer />
-      {/* Engrave step: one tap on the model places a new engraving */}
+      {/* Engraving chapter: one tap on a surface of the model places a new engraving */}
       <PlacementLayer />
     </div>
     {bar && <Toolbar bar />}

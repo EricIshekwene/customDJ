@@ -14,7 +14,7 @@ import { getModuleDef } from '../registry';
 import { resolveBuild } from '../resolve';
 import { validate } from '../rules';
 import type { BaseKind, Build, Chassis, Fix, Look, Params, PlacedModule, SystemSpec, Verdict } from '../types';
-import { handLaidModules } from './flagship';
+import { handLaidModules, layoutProblems } from './flagship';
 import type { HandLaidSpec } from './flagship';
 
 export type LibCategory = 'controller' | 'all-in-one' | 'mixer' | 'player' | 'turntable' | 'pads' | 'effects' | 'modular' | 'other';
@@ -412,8 +412,13 @@ export function assembleRecord(rec: LibraryRecord, spacing: 'standard' | 'compac
   return { build: b, unknown, extras };
 }
 
-/** true when every part sits on the faceplate and no two overlap */
-export function layoutIsClean(build: Build): boolean {
+/**
+ * true when every part sits on the faceplate and no two overlap (part RECTANGLES: the arranged layouts keep them apart).
+ * `handLaid` = a hand-laid unit: parts may sit on the walls, and footprints may overlap as long as the controls stay
+ * clear (a key tucked beside a round platter), exactly as the flagship checker allows.
+ */
+export function layoutIsClean(build: Build, handLaid = false): boolean {
+  if (handLaid) { const lp = layoutProblems(build); return lp.overlaps.length === 0 && lp.outside.length === 0; }
   const r = resolveBuild(build);
   const { width, depth } = build.chassis;
   const eps = 0.01;

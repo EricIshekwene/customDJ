@@ -9,24 +9,27 @@ import { IconChevronLeft, IconChevronRight, IconCopy } from './icons';
 import { savePicture, useCanSavePicture } from './savePicture';
 import PriceTicker from './PriceTicker';
 import BaseStep from './steps/Base';
+import BuildStep from './steps/Build';
 import ConnectStep from './steps/Connect';
-import EngraveStep from './steps/Engrave';
-import LayoutStep from './steps/Layout';
-import LookStep from './steps/Look';
 import ReviewStep from './steps/Review';
 import { COMPACT_QUERY, PHONE_QUERY, SLOW, copyBuildCode, useMedia, useUi } from './uiState';
-import { singleDeck } from './guide/flows';
+import { ALL_PARTS, ENGRAVING, FINISH, singleDeck } from './guide/flows';
 import { focusStage } from './guide/focus';
-import { chapterLabel, useChapters } from './guide/useChapters';
+import { useGuide } from './guide/state';
+import { chapterLabel, isBuildStep, stepOfChapter, useChapters } from './guide/useChapters';
 
-const STEPS: Array<{ id: StepId; label: string; view: () => React.JSX.Element }> = [
-  { id: 'base', label: 'Base', view: BaseStep },
-  { id: 'layout', label: 'Layout', view: LayoutStep },
-  { id: 'look', label: 'Look', view: LookStep },
-  { id: 'engrave', label: 'Engrave', view: EngraveStep },
-  { id: 'system', label: 'Connect', view: ConnectStep },
-  { id: 'review', label: 'Review', view: ReviewStep },
+/**
+ * Four steps (round 8): Start, Build, Connect, Review. Build is what used to be Layout, Look and Engrave: one guided
+ * sequence of chapters (guide/flows.ts). The store keeps its old step ids, so 'layout', 'look' and 'engrave' are all
+ * the Build step here; which of them is set follows the open chapter (guide/useChapters.ts, stepOfChapter).
+ */
+const STEPS: Array<{ id: StepId; key: string; label: string; view: () => React.JSX.Element }> = [
+  { id: 'base', key: 'start', label: 'Start', view: BaseStep },
+  { id: 'layout', key: 'build', label: 'Build', view: BuildStep },
+  { id: 'system', key: 'connect', label: 'Connect', view: ConnectStep },
+  { id: 'review', key: 'review', label: 'Review', view: ReviewStep },
 ];
+const stepIndex = (step: StepId): number => (isBuildStep(step) ? 1 : Math.max(0, STEPS.findIndex((s) => s.id === step)));
 
 /** Small filled check for a step the user has already passed. */
 const TabCheck = () => (
@@ -59,9 +62,47 @@ export default function Panel() {
   const chapters = useChapters();
   const base = useBuilder((s) => s.build.base);
   const deckCount = useBuilder((s) => new Set(s.build.modules.filter((m) => m.deck !== undefined).map((m) => m.deck)).size);
-  const chapterKey = step === 'layout' ? chapters.current : '';
+  const inBuild = isBuildStep(step);
+  const chapterKey = inBuild ? chapters.current : '';
 
-  const index = Math.max(0, STEPS.findIndex((s) => s.id === step));
+  // dark mode: one attribute on the document root switches the whole chrome (css/33-dark.css), and the old club
+  // lighting switch of the stage stays in step with it, whichever of the two was pressed
+  const dark = useUi((s) => s.dark);
+  useLayoutEffect(() => { document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); }, [dark]);
+  useEffect(() => {
+    const sync = (): void => {
+      const club = useBuilder.getState().stage === 'club';
+      if (club !== useUi.getState().dark) useUi.getState().setDark(club);
+    };
+    // first run: the remembered (or system) choice lights the stage
+    useUi.getState().setDark(useUi.getState().dark);
+    return useBuilder.subscribe((s, prev) => { if (s.stage !== prev.stage) sync(); });
+  }, []);
+
+  // One Build step, three store ids. Whoever sets the step from outside (a build-check row, an old link, the parts
+  // sheet) lands on the right chapter: 'look' opens Finish, 'engrave' opens Engraving, 'layout' leaves Engraving.
+  const chapterNow = chapters.current;
+  const chapterKeyOfBuild = chapters.key;
+  useEffect(() => {
+    const g = useGuide.getState();
+    const b = useBuilder.getState();
+    if (step === 'look') { g.setChapter(chapterKeyOfBuild, FINISH, 1); b.setStep('layout'); }
+    else if (step === 'engrave' && chapterNow !== ENGRAVING) g.setChapter(chapterKeyOfBuild, ENGRAVING, 1);
+    else if (step === 'layout' && chapterNow === ENGRAVING) {
+      // a part was picked or added while Engraving was open: its chapter if it has one, otherwise the parts list
+      const sel = b.selectedModuleId;
+      const home = sel ? chapters.list.find((c) => c.modules.some((m) => m.placed.id === sel) && Object.keys(c.def.choices).length > 0) : null;
+      g.setChapter(chapterKeyOfBuild, home ? home.def.id : ALL_PARTS, -1);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, chapterKeyOfBuild]);
+  // a build that opens on its Engraving chapter (undo, another build) while the step says 'layout', and the reverse
+  useEffect(() => {
+    const b = useBuilder.getState();
+    if (isBuildStep(b.step) && b.step !== 'look' && b.step !== stepOfChapter(chapterNow)) b.setStep(stepOfChapter(chapterNow));
+  }, [chapterNow]);
+
+  const index = stepIndex(step);
   const [nav, setNav] = useState({ index, dir: 1 });
   if (nav.index !== index) setNav({ index, dir: index > nav.index ? 1 : -1 });
   const dir = nav.dir;
@@ -84,22 +125,10 @@ export default function Panel() {
 
   // Camera per step. Layout: its chapters drive it. Connect: the sockets are on the back. Everything else: the whole unit.
   useEffect(() => {
-    if (step === 'layout') return;
+    if (inBuild) return;
     if (step === 'system') focusStage({ face: 'rear' });
     else focusStage(null, { again: false });
-  }, [step]);
-  // Look: the camera goes to the thing being styled, and drifts slowly round it while options are tried
-  const lookFocus = step !== 'look' ? undefined : (e: React.SyntheticEvent): void => {
-    const title = (e.target as HTMLElement).closest?.('.section')?.querySelector('.section-title')?.textContent ?? '';
-    const { width: W, depth: D } = useBuilder.getState().build.chassis;
-    const whole = { x: 0, y: 0, w: W, h: D };
-    if (title === 'Body') focusStage({ rect: whole, face: 'front', orbit: true, pad: 30 }, { again: false });
-    else if (title === 'Faceplate' || title === 'Skin') focusStage({ rect: whole, face: 'top', orbit: true, pad: 10 }, { again: false });
-    else if (title === 'Side cheeks') focusStage({ rect: { x: 0, y: 0, w: Math.min(60, W / 4), h: D }, face: 'top', orbit: true, pad: 50 }, { again: false });
-    else if (title === 'Controls') focusStage({ rect: { x: W * 0.2, y: D * 0.2, w: W * 0.6, h: D * 0.6 }, face: 'top', orbit: true, pad: 20 }, { again: false });
-    else if (title === 'Lighting') focusStage({ rect: whole, face: 'top', orbit: true, pad: 40 }, { again: false });
-    else if (title) focusStage(null, { again: false });
-  };
+  }, [step, inBuild]);
   useEffect(() => { if (!phone) useUi.getState().setStageCollapsed(false); }, [phone]);
 
   // phone: the model shrinks to a slim strip while the options are scrolled and grows back at the top
@@ -147,17 +176,21 @@ export default function Panel() {
   );
 
   // the footer bar stays in view beside an open sheet, so Back and Next close the sheet first
-  const go = (id: StepId) => { useUi.getState().closeSheets(); setStep(id); };
+  /** Opens a step by its place in the bar. Build opens on the chapter the person was last in. */
+  const goStep = (i: number): void => {
+    if (i === index) return;
+    setStep(i === 1 ? stepOfChapter(chapters.current) : STEPS[i].id);
+  };
+  const goIndex = (i: number): void => { useUi.getState().closeSheets(); goStep(i); };
 
   const StepView = STEPS[index].view;
   const isLast = index === STEPS.length - 1;
-  const inLayout = step === 'layout';
-  const prevChapter = inLayout ? chapters.prevId : null;
-  const nextChapter = inLayout ? chapters.nextId : null;
+  const prevChapter = inBuild ? chapters.prevId : null;
+  const nextChapter = inBuild ? chapters.nextId : null;
   const goChapter = (id: string) => { useUi.getState().closeSheets(); useBuilder.getState().select(null); chapters.go(id); };
 
   return (
-    <aside className="panel" aria-label="Options" data-compact={compact && !phone} data-phone={phone} data-base={base} data-one-deck={singleDeck(base, deckCount)}>
+    <aside className="panel" aria-label="Options" data-compact={compact && !phone} data-phone={phone} data-base={base} data-one-deck={singleDeck(base, deckCount)} data-step={STEPS[index].key}>
       {/* three floating pieces on the shared studio background: status card, main card, footer bar.
           On a phone the first two join into one rounded sheet (.panel-sheet). */}
       <div className="panel-sheet">
@@ -176,12 +209,12 @@ export default function Panel() {
           <nav className="tabs" aria-label="Steps" ref={tabsRef}>
             {STEPS.map((s, i) => (
               <button
-                key={s.id} type="button" className="tab" data-state={i < index ? 'done' : i === index ? 'current' : 'todo'}
-                aria-current={s.id === step ? 'step' : undefined} onClick={() => setStep(s.id)}
+                key={s.key} type="button" className="tab" data-step={s.key} data-state={i < index ? 'done' : i === index ? 'current' : 'todo'}
+                aria-current={i === index ? 'step' : undefined} onClick={() => goStep(i)}
               >
                 {i < index && <TabCheck />}
                 <span className="tab-label" data-label={s.label}>{s.label}</span>
-                {s.id === step && <motion.span layoutId="tab-underline" className="tab-underline" />}
+                {i === index && <motion.span layoutId="tab-underline" className="tab-underline" />}
               </button>
             ))}
           </nav>
@@ -196,10 +229,10 @@ export default function Panel() {
           )}
           {/* the incoming step slides in from 12px to the side: clipped here, so the list is never wider than its
               scroller, not even while it moves (it used to measure 4 to 12px too wide during the slide) */}
-          <div className="step-clip" onPointerDownCapture={lookFocus} onFocusCapture={lookFocus}>
+          <div className="step-clip">
           <AnimatePresence mode="wait" initial={false} custom={dir}>
             <motion.div
-              key={step} className="step" custom={dir}
+              key={STEPS[index].key} className="step" custom={dir}
               variants={{
                 enter: (d: number) => ({ opacity: 0, x: 12 * d }),
                 center: { opacity: 1, x: 0 },
@@ -233,7 +266,7 @@ export default function Panel() {
         <button
           type="button" className="btn btn-quiet" disabled={index === 0 && !prevChapter}
           aria-label={prevChapter ? `Back: ${chapterLabel(chapters, prevChapter)}` : index > 0 ? `Back: ${STEPS[index - 1].label}` : 'Back'}
-          onClick={() => (prevChapter ? goChapter(prevChapter) : go(STEPS[index - 1].id))}
+          onClick={() => (prevChapter ? goChapter(prevChapter) : goIndex(index - 1))}
         >
           <IconChevronLeft size={16} />Back
         </button>
@@ -249,7 +282,7 @@ export default function Panel() {
             <span className="next-label">{phone ? '' : 'Next: '}{chapterLabel(chapters, nextChapter)}</span><IconChevronRight size={16} />
           </button>
         ) : (
-          <button type="button" className="btn btn-primary" onClick={() => go(STEPS[index + 1].id)}>
+          <button type="button" className="btn btn-primary" onClick={() => goIndex(index + 1)}>
             Next: {STEPS[index + 1].label}<IconChevronRight size={16} />
           </button>
         )}

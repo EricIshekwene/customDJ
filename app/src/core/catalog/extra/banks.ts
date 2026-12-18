@@ -31,6 +31,44 @@ const legendTextParam = (): ParamDef => text('legendText', 'Your labels', 'Look'
   visibleIf: { key: 'legends', in: ['custom'] },
   help: 'One short label per control, separated by commas, row by row from the top left. For example: HI, MID, LOW.',
 });
+/** round 8: a second, smaller line under each label, and its ink colour */
+const legend2Params = (): ParamDef[] => [
+  text('legendText2', 'Second line of labels', 'Look', '', { help: 'A smaller second word under each label, for example what the control does while you hold SHIFT. Separated by commas, row by row from the top left.' }),
+  color('legend2Color', 'Second line colour', 'Look', { help: 'The ink colour of the second line (orange on many decks). Leave empty to use the label colour of the build.' }),
+];
+const cellsParam = (what: string): ParamDef => text('cells', `Single ${what} that differ`, 'Layout', '', {
+  help: `Change single places in the bank. Write row.column=size in millimetres, or row.column=empty to leave a place free, separated by commas. For example 1.1=18, 2.3=empty gives the first ${what.replace(/s$/, '')} an 18 mm cap and leaves the third place in row two free.`,
+});
+/** `cells` text to a map: "1.1=18, 2.3=empty" -> { '1.1': 18, '2.3': 'empty' } (rows and columns count from 1) */
+export function parseCells(textValue: string): Map<string, number | 'empty'> {
+  const out = new Map<string, number | 'empty'>();
+  for (const part of textValue.split(',')) {
+    const m = /^\s*(\d{1,2})\s*[.:x]\s*(\d{1,2})\s*=\s*([a-z]+|\d+(?:\.\d+)?)\s*$/i.exec(part);
+    if (!m) continue;
+    const v = m[3].toLowerCase();
+    if (v === 'empty' || v === 'none' || v === 'off') out.set(`${Number(m[1])}.${Number(m[2])}`, 'empty');
+    else if (Number.isFinite(Number(v)) && Number(v) > 0) out.set(`${Number(m[1])}.${Number(m[2])}`, Number(v));
+  }
+  return out;
+}
+/** the second legend line of control `n` (1-based), cut and in capitals */
+const legend2Of = (p: Params): ((n: number) => string | undefined) => {
+  const list = str(p, 'legendText2').split(',').map((t) => t.trim().slice(0, 12).toUpperCase());
+  return (n) => list[n - 1] || undefined;
+};
+function withLegend2<T extends Primitive>(prim: T, second: string | undefined, p: Params): T {
+  if (!second) return prim;
+  prim.legend2 = second;
+  if (colorOr(p, 'legend2Color')) prim.legend2Color = colorOr(p, 'legend2Color');
+  return prim;
+}
+const SLOT_LIGHTS: Record<string, string> = { white: '#f2f4f8', blue: '#3b9dff', red: '#ff3b30', green: '#2bff6a', accent: 'accent' };
+const slotLightParam = (): ParamDef => select('slotLight', 'Lit slot', 'Look', 'none', [
+  opt('none', 'None'), opt('blue', 'Blue', 'A thin blue line of light along each slot, as on club mixers.'), opt('white', 'White'), opt('red', 'Red'), opt('green', 'Green'),
+  opt('accent', 'Accent colour', 'Follows the accent colour of the build.'),
+], { help: 'A thin line of light beside each fader slot, so you can find the faders in the dark.' });
+const scaleNumbersParam = (): ParamDef => toggle('scaleNumbers', 'Numbers on the scale', 'Look', false, { visibleIf: { key: 'scale', in: [true] }, help: 'Prints small numbers beside the tick marks, so you can read the position.' });
+
 const firstChannelParam = (roles: string[]): ParamDef => range('firstChannel', 'First channel', 'Layout', 1, 1, ROLE_MAX_CHANNEL, 1, '', {
   visibleIf: { key: 'role', in: roles },
   help: 'The mixer channel the left-hand column belongs to. The next column is the next channel, and so on.',
@@ -160,7 +198,7 @@ export function bankChannel(layout: ModuleLayout, prim: Primitive): number | nul
 
 /* ------------------------------- knob bank ------------------------------- */
 
-const KNOB_SIZES: Record<string, [number, number]> = { mini: [9, 9], small: [11, 11], standard: [15, 14], large: [20, 16], xl: [28, 20] };
+const KNOB_SIZES: Record<string, [number, number]> = { mini: [9, 9], small: [11, 11], standard: [15, 14], medium: [18, 15], large: [20, 16], xl: [28, 20] };
 const KNOB_CAPS = ['soft-touch', 'chroma', 'aluminum', 'fat', 'slim', 'pointer'] as const;
 const KNOB_ROLES: BankRole[] = ['generic', 'eq', 'filter', 'fx', 'channel-faders'];
 
@@ -180,11 +218,13 @@ export const knobBank: ModuleDef = {
       opt('mini', 'Mini (9 mm)', 'Trim pots on very small units.'),
       opt('small', 'Small (11 mm)', 'Tight banks with many knobs.'),
       opt('standard', 'Standard (15 mm)', 'The usual EQ knob.'),
+      opt('medium', 'Medium (18 mm)', 'The chunky mixer knob of big performance controllers.'),
       opt('large', 'Large (20 mm)', 'Filter size: easy to grab.'),
       opt('xl', 'Extra large (28 mm)', 'A big knob for one main job.'),
       opt('custom', 'Custom', 'Set the exact cap size.'),
     ]),
     range('knobMm', 'Exact knob size', 'Size', 15, 6, 55, 1, 'mm', { visibleIf: { key: 'size', in: ['custom'] } }),
+    cellsParam('knobs'),
     gapParam(10, 3, 40),
     range('rowGap', 'Space between rows', 'Size', 0, 0, 40, 0.5, 'mm', { help: 'Leave at 0 to use the same space as between columns.' }),
     select('cap', 'Knob caps', 'Look', 'soft-touch', [
@@ -195,8 +235,9 @@ export const knobBank: ModuleDef = {
     toggle('detent', 'Centre click', 'Feel', false, { help: 'A click in the middle, as on EQ and pan knobs.' }),
     toggle('ledRing', 'Light rings', 'Extras', false, { help: 'A ring of light around each knob that shows its value.' }),
     toggle('tickRing', 'Printed tick marks', 'Look', false, { help: 'A ring of small printed marks around each knob, so you can read its position.' }),
+    toggle('tickNumbers', 'Numbers round the marks', 'Look', false, { visibleIf: { key: 'tickRing', in: [true] }, help: 'Prints 0 to 10 round the tick marks.' }),
     color('pointer', 'Pointer line colour', 'Look', { help: 'The line on each cap that shows where the knob points. Leave empty for white.' }),
-    legendsParam(true), legendTextParam(), titleParam(), color('color', 'Knob colour'),
+    legendsParam(true), legendTextParam(), ...legend2Params(), titleParam(), color('color', 'Knob colour'),
     text('rowColors', 'Knob colour per row', 'Look', '', { help: 'A colour for each row, top row first, separated by commas (for example #8a8a90,#f2f2f2). Rows without one use the knob colour.' }),
   ],
   layout(p, ctx) {
@@ -208,10 +249,14 @@ export const knobBank: ModuleDef = {
     const gapX0 = clamp(num(p, 'gap', 10), 2, 60);
     const rowGapRaw = clamp(num(p, 'rowGap', 0), 0, 60);
     const fx = fitCells(g0.cols, dia, gapX0, PART_MAX_W, 2);
-    const fy = fitCells(g0.rows, dia, (rowGapRaw > 0 ? Math.max(2, rowGapRaw) : gapX0) + (labelled ? 5 : 0), PART_MAX_D, labelled ? 7 : 2);
+    const second = legend2Of(p); const twoLines = str(p, 'legendText2').trim() !== '';
+    const fy = fitCells(g0.rows, dia, (rowGapRaw > 0 ? Math.max(2, rowGapRaw) : gapX0) + (labelled ? 5 : 0) + (twoLines ? 3.5 : 0), PART_MAX_D, labelled ? 7 : 2);
     const rows = fy.n; const cols = fx.n;
     const pitchX = dia + fx.gap;
     const pitchY = dia + fy.gap;
+    // round 8: single cells may be another size or left empty. A bigger cap never grows past its cell (2 mm stays clear)
+    const overrides = parseCells(str(p, 'cells'));
+    const maxCell = Math.max(6, Math.min(cols > 1 ? pitchX : 55, rows > 1 ? pitchY - (labelled ? 5 : 0) - (twoLines ? 3.5 : 0) : 55) - 2);
     const cap = oneOf(str(p, 'cap', 'soft-touch'), KNOB_CAPS, 'soft-touch');
     const job = roleOf(p, ctx, rows, cols, KNOB_ROLES);
     const rowColors = str(p, 'rowColors').split(',').map((t) => t.trim()).map((t) => (/^#[0-9a-fA-F]{3,8}$/.test(t) ? t : undefined));
@@ -219,14 +264,17 @@ export const knobBank: ModuleDef = {
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const n = r * cols + c + 1;
       const cell = job.cell(r, c, n);
+      const over = overrides.get(`${r + 1}.${c + 1}`);
+      if (over === 'empty') continue;
+      const d1 = over === undefined ? dia : clamp(over, 6, Math.max(dia, maxCell));
       const k: KnobPrim = {
-        id: `knob-${n}`, kind: 'knob', x: c * pitchX + dia / 2, y: r * pitchY + dia / 2, diameter: dia, height, cap,
+        id: `knob-${n}`, kind: 'knob', x: c * pitchX + dia / 2, y: r * pitchY + dia / 2, diameter: d1, height: d1 === dia ? height : clamp(Math.round(d1 * 0.8), 6, 24), cap,
         detent: bool(p, 'detent') || Boolean(cell.detent), value: 0.5, color: rowColors[r] ?? colorOr(p, 'color'), ledRing: bool(p, 'ledRing') || undefined,
         role: cell.role, legend: cell.legend, legendPos: cell.legend ? 'above' : 'none',
       };
-      if (bool(p, 'tickRing')) k.tickRing = true;
+      if (bool(p, 'tickRing')) { k.tickRing = true; if (bool(p, 'tickNumbers')) k.tickNumbers = true; }
       if (colorOr(p, 'pointer')) k.pointer = colorOr(p, 'pointer');
-      prims.push(k);
+      prims.push(withLegend2(k, second(n), p));
     }
     return close(prims, (cols - 1) * pitchX + dia, str(p, 'title'), ['ctl.knobs'], ctx, job);
   },
@@ -256,6 +304,7 @@ export const encoderBank: ModuleDef = {
       opt('xl', 'Extra large (34 mm)', 'One big dial.'), opt('custom', 'Custom', 'Set the exact cap size.'),
     ]),
     range('knobMm', 'Exact knob size', 'Size', 16, 10, 60, 1, 'mm', { visibleIf: { key: 'size', in: ['custom'] } }),
+    cellsParam('knobs'),
     gapParam(12, 3, 40),
     range('rowGap', 'Space between rows', 'Size', 0, 0, 40, 0.5, 'mm', { help: 'Leave at 0 to use the same space as between columns.' }),
     toggle('push', 'Push to click', 'Feel', true, { help: 'Each knob is also a button.' }),
@@ -267,7 +316,7 @@ export const encoderBank: ModuleDef = {
       opt('rgb', 'Any colour', 'Pick the colour below, or leave it to follow the build accent.'),
     ], { help: 'A ring of light around the foot of each knob. It makes a row of encoders easy to find in the dark.' }),
     color('ringColor', 'Ring colour', 'Look', { visibleIf: { key: 'ring', in: ['rgb'] } }),
-    legendsParam(true), legendTextParam(), titleParam(),
+    legendsParam(true), legendTextParam(), ...legend2Params(), titleParam(),
   ],
   layout(p, ctx) {
     const g0 = grid(p, 1, 4);
@@ -278,24 +327,30 @@ export const encoderBank: ModuleDef = {
     const gap0 = clamp(num(p, 'gap', 12), 2, 60);
     const fx = fitCells(g0.cols, dia, gap0, PART_MAX_W, 2);
     const encRowGap = clamp(num(p, 'rowGap', 0), 0, 60);
-    const fy = fitCells(g0.rows, dia, (encRowGap > 0 ? Math.max(2, encRowGap) : gap0) + (labelled ? 5 : 0), PART_MAX_D, labelled ? 7 : 2);
+    const second = legend2Of(p); const twoLines = str(p, 'legendText2').trim() !== '';
+    const fy = fitCells(g0.rows, dia, (encRowGap > 0 ? Math.max(2, encRowGap) : gap0) + (labelled ? 5 : 0) + (twoLines ? 3.5 : 0), PART_MAX_D, labelled ? 7 : 2);
     const rows = fy.n; const cols = fx.n;
     const pitchX = dia + fx.gap;
     const pitchY = dia + fy.gap;
+    const overrides = parseCells(str(p, 'cells'));
+    const maxCell = Math.max(10, Math.min(cols > 1 ? pitchX : 60, rows > 1 ? pitchY - (labelled ? 5 : 0) - (twoLines ? 3.5 : 0) : 60) - 2);
     const ring = oneOf(str(p, 'ring', 'none'), ENC_RINGS, 'none');
     const job = roleOf(p, ctx, rows, cols, ENC_ROLES);
     const prims: Primitive[] = [];
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const n = r * cols + c + 1;
       const cell = job.cell(r, c, n);
+      const over = overrides.get(`${r + 1}.${c + 1}`);
+      if (over === 'empty') continue;
+      const d1 = over === undefined ? dia : clamp(over, 10, Math.max(dia, maxCell));
       const e: EncoderPrim = {
-        id: `enc-${n}`, kind: 'encoder', x: c * pitchX + dia / 2, y: r * pitchY + dia / 2, diameter: dia, height,
+        id: `enc-${n}`, kind: 'encoder', x: c * pitchX + dia / 2, y: r * pitchY + dia / 2, diameter: d1, height: d1 === dia ? height : clamp(Math.round(d1 * 0.8), 6, 22),
         push: bool(p, 'push', true), stepped: bool(p, 'stepped', true), ledRing: bool(p, 'ledRing') || undefined,
         cap: oneOf(str(p, 'cap', 'soft-touch'), ENC_CAPS, 'soft-touch'),
         role: cell.role, legend: cell.legend, legendPos: cell.legend ? 'above' : 'none',
       };
       if (ring !== 'none') { e.ring = ring; if (ring === 'rgb' && colorOr(p, 'ringColor')) e.ringColor = colorOr(p, 'ringColor'); }
-      prims.push(e);
+      prims.push(withLegend2(e, second(n), p));
     }
     return close(prims, (cols - 1) * pitchX + dia, str(p, 'title'), ['ctl.encoders'], ctx, job);
   },
@@ -332,11 +387,12 @@ export const faderBank: ModuleDef = {
       opt('magnetic', 'Magnetic (contactless)', 'Nothing touches, so nothing wears out.'),
     ], { level: 'advanced' }),
     toggle('scale', 'Printed scale', 'Look', false, { help: 'Tick marks beside each fader.' }),
+    scaleNumbersParam(), slotLightParam(),
     select('buttons', 'Button with each fader', 'Extras', 'none', [
       opt('none', 'None'), opt('below', 'One below', 'A lit button under each fader, for mute, solo or select. With the channel volumes job it is the headphone cue button.'), opt('above', 'One above'),
     ]),
     range('buttonGap', 'Space between fader and button', 'Size', 4, 2, 30, 0.5, 'mm', { visibleIf: { key: 'buttons', in: ['below', 'above'] } }),
-    legendsParam(true), legendTextParam(), titleParam(), color('capColor', 'Fader cap colour'),
+    legendsParam(true), legendTextParam(), ...legend2Params(), titleParam(), color('capColor', 'Fader cap colour'),
   ],
   layout(p, ctx) {
     const preset = str(p, 'travel', '60');
@@ -355,6 +411,8 @@ export const faderBank: ModuleDef = {
     const prims: Primitive[] = [];
     const cells = Array.from({ length: count }, (_, i) => job.cell(0, i, i + 1));
     const anyLegendAbove = !horizontal && cells.some((c) => Boolean(c.legend));
+    const second = legend2Of(p);
+    const slotLight = SLOT_LIGHTS[str(p, 'slotLight', 'none')];
     for (let i = 0; i < count; i++) {
       const n = i + 1;
       const along = i * spacing + 8;
@@ -365,7 +423,9 @@ export const faderBank: ModuleDef = {
         tech: oneOf(str(p, 'tech', 'carbon'), FADER_TECHS, 'carbon'), value: 0.7, scale, capColor: colorOr(p, 'capColor'),
         role: cell.role, legend: cell.legend, legendPos: cell.legend ? (horizontal ? 'left' : 'above') : 'none',
       };
-      prims.push(f);
+      if (scale && bool(p, 'scaleNumbers')) f.scaleNumbers = 'level';
+      if (slotLight) f.slotLight = slotLight;
+      prims.push(withLegend2(f, cell.legend ? second(n) : undefined, p));
       if (buttons === 'none') continue;
       const bg = clamp(num(p, 'buttonGap', 4), 2, 30);
       const off = buttons === 'below' ? len + bg + 5 : -(bg + 5 + (anyLegendAbove ? 5 : 0));
@@ -388,7 +448,7 @@ export const faderBank: ModuleDef = {
 /* ------------------------------- button grid ------------------------------ */
 
 const BTN_SIZES: Record<string, number> = { mini: 8, small: 11, medium: 15, large: 22, pad: 28, 'big-pad': 34 };
-const BTN_STYLES = ['rubber', 'hard', 'tact', 'arcade', 'backlit', 'pad'] as const;
+const BTN_STYLES = ['rubber', 'hard', 'tact', 'arcade', 'backlit', 'edge-lit', 'pad'] as const;
 const LEDS = ['rgb', 'single', 'none'] as const;
 
 export const buttonGrid: ModuleDef = {
@@ -409,6 +469,7 @@ export const buttonGrid: ModuleDef = {
       opt('tact', 'Mini button', 'Small low keys for many functions in little room.'),
       opt('arcade', 'Arcade button', 'Big round buttons built to be hit hard.'),
       opt('backlit', 'Backlit key', 'Hard keys that glow evenly from behind, in the colour you pick (white when empty).'),
+      opt('edge-lit', 'Edge-lit key', 'Dark keys with a thin line of light round the edge, in the colour you pick (white when empty).'),
     ]),
     select('size', 'Size', 'Size', 'pad', [
       opt('mini', 'Mini (8 mm)'), opt('small', 'Small (11 mm)'), opt('medium', 'Medium (15 mm)', 'Function key size.'),
@@ -419,14 +480,14 @@ export const buttonGrid: ModuleDef = {
     select('shape', 'Shape', 'Look', 'square', [
       opt('square', 'Square'), opt('wide', 'Wide', 'One and a half times as wide as tall, like clip buttons.'),
       opt('round', 'Round'), opt('pill', 'Pill', 'Wide with round ends.'),
-    ], { visibleIf: { key: 'style', in: ['rubber', 'hard', 'tact', 'arcade', 'backlit'] } }),
+    ], { visibleIf: { key: 'style', in: ['rubber', 'hard', 'tact', 'arcade', 'backlit', 'edge-lit'] } }),
     range('keyW', 'Exact key width', 'Size', 0, 0, 60, 0.5, 'mm', { help: 'Leave at 0 to take the width from the size and shape. Set it with the key height for keys of an exact size, for example 28 by 10 mm.' }),
     range('keyH', 'Exact key height', 'Size', 0, 0, 40, 0.5, 'mm', { help: 'Leave at 0 to take the height from the size.' }),
     gapParam(3, 1.5, 20),
     range('rowGap', 'Space between rows', 'Size', 0, 0, 30, 0.5, 'mm', { help: 'Leave at 0 to use the same space as between columns.' }),
     select('led', 'Lights', 'Look', 'rgb', [opt('rgb', 'Full colour'), opt('single', 'Single colour'), opt('none', 'No lights')]),
     toggle('velocity', 'Velocity sensitive', 'Feel', false, { help: 'Plays louder the harder you hit. Pads only.', visibleIf: { key: 'style', in: ['pad'] } }),
-    legendsParam(), legendTextParam(), titleParam(), color('color', 'Colour'),
+    legendsParam(), legendTextParam(), ...legend2Params(), titleParam(), color('color', 'Colour'),
     text('keyColors', 'Colour per key', 'Look', '', { help: 'A light colour for each key, row by row from the top left, separated by commas (for example #3b9dff,#2bff6a). Keys without one use the colour above. Up to 80 characters.' }),
   ],
   layout(p, ctx) {
@@ -450,20 +511,23 @@ export const buttonGrid: ModuleDef = {
     const baseTint = colorOr(p, 'color');
     const keyColors = str(p, 'keyColors').split(',').map((t) => t.trim()).map((t) => (/^#[0-9a-fA-F]{3,8}$/.test(t) ? t : undefined));
     const prims: Primitive[] = [];
+    const second = legend2Of(p); const twoLines = str(p, 'legendText2').trim() !== '';
+    const gapY2 = gapY + (twoLines ? 3.5 : 0);
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const n = r * cols + c + 1;
       const tint = keyColors[n - 1] ?? baseTint;
-      const x = c * (w + gap) + w / 2; const y = r * (size + gapY) + size / 2;
+      const x = c * (w + gap) + w / 2; const y = r * (size + gapY2) + size / 2;
       if (style === 'pad') {
         const pad: PadPrim = { id: `pad-${n}`, kind: 'pad', x, y, size, led, color: tint, velocity: bool(p, 'velocity'), material: 'rubber', role: `bank-${n}`, legend: legendOf(n), legendPos: legendOf(n) ? 'on' : 'none' };
-        prims.push(pad);
+        prims.push(withLegend2(pad, second(n), p));
       } else {
         const b: ButtonPrim = {
-          id: `btn-${n}`, kind: 'button', x, y, w, h: size, shape: shape === 'round' ? 'round' : shape === 'pill' ? 'pill' : 'rect', style, led, color: tint,
+          id: `btn-${n}`, kind: 'button', x, y, w, h: size, shape: shape === 'round' ? 'round' : shape === 'pill' ? 'pill' : 'rect', style: style === 'edge-lit' ? 'hard' : style, led, color: tint,
           ...(style === 'backlit' ? { glow: tint ?? '#f2f4f8', lit: true } : {}),
+          ...(style === 'edge-lit' ? { edgeLit: true, glow: tint ?? '#f2f4f8', lit: true } : {}),
           role: `bank-${n}`, legend: legendOf(n), legendPos: legendOf(n) ? 'on' : 'none',
         };
-        prims.push(b);
+        prims.push(withLegend2(b, second(n), p));
       }
     }
     return close(prims, (cols - 1) * (w + gap) + w, str(p, 'title'), ['ctl.buttons'], ctx);

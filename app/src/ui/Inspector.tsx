@@ -1,9 +1,15 @@
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useId, useMemo, useState } from 'react';
 import { MAX_CHANNELS, MAX_DECKS } from '../core/defaults';
 import { useBuilder } from '../core/store';
 import type { Build, Capability, ParamDef, ParamValue, ResolvedModule } from '../core/types';
+import { stageHandles } from '../three/shared';
+import { useTools } from './command/state';
+import { GroupTabs, editorGroups } from './controls/Grouped';
 import { Dropdown, SlotPicker, Stepper, Swatches, Switch, TextField } from './controls/Inputs';
+import { optionArt } from './controls/optionArt';
 import { Field } from './controls/Section';
+import { focusStage } from './guide/focus';
+import { singleDeck } from './guide/flows';
 import { Slider } from './controls/Slider';
 import { Tiles } from './controls/Tiles';
 import { IconClose, IconRotate, IconTrash } from './icons';
@@ -33,19 +39,26 @@ function optionPrices(build: Build, moduleId: string, params: ParamDef[]): Map<s
   return out;
 }
 
-function ParamControl({ def, value, prices, onChange }: {
-  def: ParamDef; value: ParamValue; prices: Map<string, number>; onChange(v: ParamValue, transient: boolean): void;
+/** Longest text a part option takes when the catalog gives no limit of its own. */
+const TEXT_MAX: Record<string, number> = { displayText: 12, labelText: 16 };
+
+function ParamInner({ def, value, prices, art, onChange }: {
+  def: ParamDef; value: ParamValue; prices: Map<string, number>; art: boolean; onChange(v: ParamValue, transient: boolean): void;
 }) {
   switch (def.type) {
     case 'select': {
-      const options = (def.options ?? []).map((o) => {
+      const all = def.options ?? [];
+      const options = all.map((o, i) => {
         const d = prices.get(`${def.key}=${o.value}`);
-        return d ? { ...o, meta: `${deltaText(d)} est.` } : o;
+        const withArt = art && all.length <= 10 ? { ...o, hint: undefined, preview: <span className="option-art">{optionArt(def.key, o.value, i, all.length)}</span> } : o;
+        return d ? { ...withArt, meta: `${deltaText(d)} est.` } : withArt;
       });
+      const chosen = all.find((o) => o.value === String(value));
+      const tiles = options.length <= 6 || (art && options.length <= 10);
       return (
-        <Field label={def.label} help={def.help}>
-          {options.length <= 6
-            ? <Tiles label={def.label} options={options} value={String(value)} onChange={(v) => onChange(v, false)} columns={options.length === 3 || options.length > 4 ? 3 : 2} />
+        <Field label={def.label} help={art && chosen?.hint ? `${def.help ? `${def.help} ` : ''}${chosen.label}: ${chosen.hint}` : def.help}>
+          {tiles
+            ? <Tiles label={def.label} options={options} value={String(value)} onChange={(v) => onChange(v, false)} columns={art ? 3 : options.length === 3 || options.length > 4 ? 3 : 2} />
             : <Dropdown label={def.label} options={options} value={String(value)} onChange={(v) => onChange(v, false)} />}
         </Field>
       );
@@ -72,10 +85,17 @@ function ParamControl({ def, value, prices, onChange }: {
     case 'text':
       return (
         <Field label={def.label} help={def.help}>
-          <TextField label={def.label} value={String(value)} max={32} placeholder="Type here" engravable onChange={onChange} />
+          <TextField label={def.label} value={String(value)} max={TEXT_MAX[def.key] ?? (def.max && def.max <= 64 ? def.max : 32)} placeholder="Type here" engravable onChange={onChange} />
         </Field>
       );
   }
+}
+
+/** One option of a part. `data-param` lets search point at it; `art` draws picture tiles for its choices. */
+function ParamControl(props: {
+  def: ParamDef; value: ParamValue; prices: Map<string, number>; art?: boolean; onChange(v: ParamValue, transient: boolean): void;
+}) {
+  return <div className="param" data-param={props.def.key} data-kind={props.def.type}><ParamInner {...props} art={Boolean(props.art)} /></div>;
 }
 
 /** capabilities that belong to one mixer channel (the same list resolveBuild routes by) */
@@ -85,14 +105,8 @@ const CHANNEL_CAPS: ReadonlySet<Capability> = new Set<Capability>([
 /** module types whose layout is never flipped, so a "Mirrored" switch would do nothing */
 const NEVER_MIRRORED: ReadonlySet<string> = new Set(['tempo', 'pads', 'deck-display', 'browse', 'main-display']);
 
-function groupParams(params: ParamDef[]): Array<{ group: string; params: ParamDef[] }> {
-  const groups: Array<{ group: string; params: ParamDef[] }> = [];
-  for (const p of params) {
-    const g = groups.find((x) => x.group === p.group);
-    if (g) g.params.push(p); else groups.push({ group: p.group, params: [p] });
-  }
-  return groups;
-}
+/** Sections whose subject is the middle of a wheel: the camera looks straight down at it. */
+const TOP_DOWN = /centre|center|display|label/i;
 
 /** Every option of one placed component, rendered from its ModuleDef. */
 export default function Inspector({ module }: { module: ResolvedModule }) {
@@ -122,19 +136,53 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
   const usedChannels = useMemo(() => new Set(build.modules.filter((m) => m.type === def.type && m.id !== id).map((m) => m.channel ?? 1)), [build.modules, def.type, id]);
   const motorized = def.type === 'jog' && Boolean(params.motorized);
   const showMirror = def.scope === 'deck' && !single && !NEVER_MIRRORED.has(def.type);
+  // gear with one implicit deck (a turntable, an add-on, a one-deck player): nothing is keyed to decks
+  const deckCount = useMemo(() => new Set(build.modules.filter((m) => m.deck !== undefined).map((m) => m.deck)).size, [build.modules]);
+  const oneDeck = singleDeck(build.base, deckCount);
+  const askDeck = needsDeck && !oneDeck;
+
+  // a long list of options is a tabbed editor: one section at a time, picture tiles for the choices
+  const uid = useId();
+  const layout = useMemo(() => editorGroups(shown), [shown.map((p) => `${p.key}:${p.group}`).join(',')]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [picked, setPicked] = useState<{ id: string; group: string } | null>(null);
+  const tab = layout.tabs ? (picked && picked.id === id && layout.groups.some((g) => g.group === picked.group) ? picked.group : layout.groups[0].group) : '';
+  const lookAt = (group: string) => {
+    if (!layout.tabs) return;
+    const down = TOP_DOWN.test(group);
+    focusStage({ moduleIds: [id], pad: down ? 6 : 28, top: down } as Parameters<typeof focusStage>[0]);
+    if (down) {
+      // straight down at the centre of the wheel, once the flight has arrived
+      const calm = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.setTimeout(() => {
+        const c = stageHandles.controls as unknown as { rotatePolarTo?: (polar: number, animate: boolean) => unknown } | null;
+        try { void c?.rotatePolarTo?.(0.06, !calm); } catch { /* the 3D view is not up */ }
+      }, calm ? 220 : 980);
+    }
+  };
+  const pickTab = (group: string) => { setPicked({ id, group }); lookAt(group); };
+  // search pointed at one option of this part: open the section that holds it (advanced ones too)
+  const want = useTools((t) => t.want);
+  useEffect(() => {
+    if (!want || (want.moduleId && want.moduleId !== id)) return;
+    const p = visible.find((x) => x.key === want.param);
+    if (!p) return;
+    if (p.level === 'advanced' && !advanced) setShowAll(true);
+    setPicked({ id, group: editorGroups(advanced || p.level === 'advanced' ? visible : shown).groups.find((g) => g.params.includes(p))?.group ?? p.group });
+    if (TOP_DOWN.test(p.group)) lookAt(p.group);
+  }, [want?.n, id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="inspector">
       <header className="inspector-head">
         <div>
           <h3 className="inspector-title">{def.name}</h3>
-          <p className="inspector-origin">From: {def.origin}</p>
+          {!oneDeck && <p className="inspector-origin">From: {def.origin}</p>}
         </div>
         <button type="button" className="icon-btn" aria-label={`Close ${def.name} options`} title="Close" onClick={() => a.select(null)}><IconClose size={16} /></button>
       </header>
-      {showAssign && (
+      {(askDeck || needsChannel) && showAssign && (
         <div className="inspector-group inspector-assign">
-          {needsDeck && (
+          {askDeck && (
             <Field label="Deck" help={single ? 'Which deck this control belongs to.' : `Which deck this part plays. Up to ${MAX_DECKS} decks.`}>
               <SlotPicker label="Deck" max={MAX_DECKS} value={placed.deck ?? 1} used={def.unique ? usedDecks : undefined} onChange={(v) => a.setModuleAssign(id, { deck: v })} />
             </Field>
@@ -146,11 +194,15 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
           )}
         </div>
       )}
-      {groupParams(shown).map((g) => (
-        <div key={g.group} className="inspector-group">
-          <h4 className="group-title">{g.group}</h4>
+      {layout.tabs && <GroupTabs id={uid} groups={layout.groups} value={tab} onChange={pickTab} />}
+      {layout.groups.filter((g) => !layout.tabs || g.group === tab).map((g) => (
+        <div
+          key={g.group} className={layout.tabs ? 'inspector-group group-panel' : 'inspector-group'} data-group={g.group}
+          {...(layout.tabs ? { role: 'tabpanel', id: `${uid}-panel`, 'aria-labelledby': `${uid}-tab-${g.group}` } : {})}
+        >
+          {!layout.tabs && <h4 className="group-title">{g.group}</h4>}
           {g.params.map((p) => (
-            <ParamControl key={p.key} def={p} value={params[p.key] ?? p.default} prices={prices} onChange={(v, t) => a.setModuleParam(id, p.key, v, t)} />
+            <ParamControl key={p.key} def={p} value={params[p.key] ?? p.default} prices={prices} art={layout.tabs} onChange={(v, t) => a.setModuleParam(id, p.key, v, t)} />
           ))}
           {motorized && g.params.some((p) => p.key === 'motorized') && (
             <p className="quiet-note">A motorized platter always has a vinyl top, so the top surface choice is hidden while this is on.</p>

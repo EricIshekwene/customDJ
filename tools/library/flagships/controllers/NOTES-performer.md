@@ -1,4 +1,4 @@
-# Performer: how the flagship file is made, and the honest scorecard (PERFORMER, round 7)
+# Performer: how the flagship file is made, and the honest scorecard (round 7 PERFORMER, round 8 UNITS)
 
 ## How it is made
 
@@ -8,7 +8,8 @@
   the JSON. Each part is placed by anchor: "this control's centre is at (x, y) mm on the real unit"; the script asks
   the engine where that control lies inside the part's footprint and works out the part's x, y. So when a part's
   padding or spacing changes in the catalog, re-running the script puts the controls back on the measured spots.
-- One command for everything: `tools/compare/performer.sh` (generate, check, shoot both comparison pictures).
+- One command for everything: `tools/compare/performer.sh` (generate, check, shoot both comparison pictures;
+  `performer.sh library` shoots the unit as the library entry builds it, after `node tools/library/convert.mjs`).
 - Any unit: `node tools/compare/compare.cjs <library id> <real-top.png> [real-angle.png]` (options at the top of the
   file: `--top-body`, `--angle-corners`, `--angle-points`, `--angle-cam`, `--file`). `tools/compare/probe.cjs '<json
   parts>'` prints a part's footprint and where each control sits in it.
@@ -18,51 +19,64 @@
 - Decks are the same way round (not mirrored): deck 2 = deck 1 + 507.5 mm.
 - No brand words anywhere in the JSON except the id (the two logos and the model word on the real plate are left off).
 
-## What stands in for what (TODO list, revisit when the block exists)
+## What changed in round 8
 
-State at the end of round 7: 73 parts, every one a catalog part with catalog parameters, nothing drawn by hand.
+- The checker and the library now test real control footprints (the engine's `controlsCollide`), so the stop-time
+  knob (21.5, 52.5), the shift key (28, 248) and the two lit blue pills (346 / 440, 327) sit on their MEASURED spots
+  inside the platter's and the fader bank's rectangles; the four channel meters are back on their measured x.
+  `gen-performer.cjs` writes these by default (`--moved` gives the old rectangle-safe places).
+- Mixer knob caps are the real 15 mm, in ONE 4 x 4 `knob-bank` again (`role: 'eq'`), meters between its columns.
+- Front lip: 12 parts with `face: 'front'` at the x positions of LAYOUT.md: three mic knobs, tension and contour
+  knobs, four crossfader-assign toggles, headphone mix and level knobs, the split-cue toggle. Sockets come from `system`.
+- New catalog settings used: meters `ledColor: 'white'`, paddles `look: 'flat'`, transport `keyLight: 'edge'`, pads
+  `stripText`, second legends in orange (`legendText2`, `legend2`, `legend2Color`) on the beat-jump, slip / censor,
+  back and loop keys, `scaleNumbers` on the channel faders; the tempo fader prints its tick scale by default.
+- A build holds 80 parts: with the 12 front parts the unit needed 87, so the two green keys are one 2 x 1 grid, the
+  two paddles one part, booth and sampler level one 2 x 1 knob bank (the engine no longer sees a booth knob: one
+  suggestion, `system.booth-control`).
+- `system.software` holds the builder's own chips only (no partner name in the file).
+
+## What still stands in for what (TODO, revisit when the block exists)
 
 | real block | in the file today | wanted, from whom |
 |---|---|---|
-| stop-time knob at (21.5, 52.5), tucked beside the platter | moved to the back-left corner (8.5, 26): the checker and `finalize.ts` test RECTANGLES, and the platter's rectangle covers that spot | LIBRARY3: `layoutProblems` (flagship.ts) and finalize.ts:95 should use the engine's `controlsCollide`. Then run `gen-performer.cjs --true` |
-| shift key at (28, 248), in the platter's front-left corner | 16.5 mm lower, at (28, 264.5), same reason | same; `--true` puts it back |
-| two lit blue pills under the fader pairs (346 / 440, 327) | LEFT OUT, they lie inside the fader bank's rectangle | same; `--true` adds them |
-| four channel level meters between the knob columns | four `single-meter`, 1.5 mm right of the measured spots; the knob grid is four 4 x 1 `knob-bank` columns so the rectangles clear. LEDs show green, the real ones are white | CORE-PARTS: a `color` on `single-meter`; with footprint overlap tests the grid can be one bank again |
-| front lip: three mic knobs + socket (left), two headphone knobs + switch + two sockets (right), tension and contour knobs + four assign switches (centre) | LEFT OUT: a flagship part cannot say `face: 'front'` (the loader drops it) | LIBRARY3: pass `face` through `validateFlagship` / `toHandLaid` / `handLaidModules`. Parts are ready: `mic` row at x 61, `headphones` row (split) at x 620, two `single-knob` at x 389.5 |
-| pad display strip: four small windows naming the pad columns | `pads.displayStrip`, right place and size, but it shows the stock words "ECHO 1/2" | CORE-PARTS: a `stripText` on `pads` |
-| effect paddles: a flat lever lying across a square gloss well | `fx-paddles` `size: 'large'`: an upright lever | CORE-PARTS / THREE-SHAPE: a "wide lever in a well" look |
-| mixer knobs: 15 mm white caps on black skirts, 25 mm tall | `knob-bank` `role: 'eq'`, 11 mm so the rectangle clears its neighbours; white caps read small from above | goes to 15 mm once overlaps are tested on real footprints |
-| SYNC dark with a blue edge, CUE dark with a white edge, START-STOP dark with a green edge | `transport` `square-stack`: right places and sizes, keys filled with light instead of edged | CORE-PARTS: an "edge-lit" key look |
-| the mixer's 7 mm nose past the front edge | LEFT OUT | CORE-BODY: a section that may run past the front edge |
-| ribbed side cheeks, 68 mm wide feet, recessed front panels | `endCaps: 'rails'` (thin), round feet, flat front wall | CORE-BODY / THREE-SHAPE |
-| second (shift) legends in orange, tick scales round the tempo fader, lit frame around the two stem keys | LEFT OUT | CORE-PARTS / THREE-SHAPE: second legend colour, group frame |
+| the mixer's 7 mm nose past the front edge, with chamfered corners | LEFT OUT: a panel cannot run past the faceplate | CORE: a `nose` on a section (BODY.md has `bevel` and rear legs this round, no nose) |
+| ribbed end cheeks 16 mm thick, 6 mm proud of the front wall | `endCaps: 'rails'`: thin plain rails | CORE / THREE: rail width, ribs, front bumper |
+| four feet 68 mm wide, 22 mm tall, 63 mm in from the ends | `feet: 'round'`, `feetHeight: 22`: right height, engine's own width and place | CORE / THREE: foot diameter and inset |
+| front wall: two inset plates, a slot under the nose, 6 mm chamfer at the top | flat wall (`bevel` exists since round 8 but is not set: untested with wall parts) | UNITS next pass: try `bevel: 6` |
+| edge-lit SYNC / CUE / START-STOP | `keyLight: 'edge'` in the data; the picture still shows filled keys | THREE: draw `edgeLit` |
+| pad display strip: four small windows, one per pad column | `stripText` set; the picture shows one line of text | PARTS / THREE: split the strip per column |
+| effect paddles in square gloss wells | `look: 'flat'`: flat levers in grey wells | THREE: gloss black well |
+| mixer knobs: white caps on black skirts, 25 mm tall | 15 mm caps, right from above; no skirt | PARTS: a skirted cap |
+| chunky fader caps, lit frame round the two stem keys, section titles | LEFT OUT | PARTS / THREE |
 | the two logos and the model word | LEFT OUT on purpose (no brand marks on our model) | nothing |
 
-## Scorecard (23:17 UTC, round 7 end; pictures: session/ref-photos/rane-performer/compare-top.png, compare-angle.png)
+## Scorecard (round 8 end; pictures: session/ref-photos/rane-performer/compare-top.png, compare-angle.png)
 
-Judged by eye on the two pictures, real unit left, ours right. MATCH = you would not notice at this size; CLOSE =
-right thing in the right place, a visible difference; OFF = wrong or missing.
+Judged by eye on the two pictures, real unit left, ours right, shot through the library entry
+(`lib.buildFromLibrary('rane-performer')`, 80 parts, 783.3 x 376 x 67 mm). MATCH = you would not notice at this
+size; CLOSE = right thing in the right place, a visible difference; OFF = wrong or missing. Round 7 score in brackets
+where it changed.
 
 | trait | score | what is different | needs, from whom |
 |---|---|---|---|
-| silhouette, top | CLOSE | outline, proportion and the three sections with their seams are right; no mixer nose, no rear socket bumps, feet do not show | CORE-BODY: nose section, wide feet |
-| silhouette, angle | CLOSE | right slab, right height, recessed fader panel reads; front wall is bare (real: knobs, sockets, recessed panels), cheeks are thin rails instead of ribbed blocks | LIBRARY3 `face`; CORE-BODY cheeks |
+| silhouette, top | CLOSE | outline, proportion, three sections with seams, recessed fader panel; no mixer nose, feet do not show | CORE: nose, foot width |
+| silhouette, angle | CLOSE | right slab and height, front wall now carries its knobs and toggles; cheeks are thin rails instead of ribbed blocks, the body seems to float on a dark tray where the real one stands on four wide feet | CORE / THREE: cheeks, feet |
 | platters | MATCH | place and size to the mm, black record, silver strobe rim, round screen; the screen artwork differs | nothing |
-| deck top row (keys, encoders) | CLOSE | all in place except the stop-time knob, 13 mm left and 26 mm back of its real spot | LIBRARY3 footprint overlap test |
+| deck top row (keys, encoders, stop-time knob) | MATCH (was CLOSE) | stop-time knob on its measured spot beside the platter | nothing |
 | deck right column (deck key, two green keys, tempo fader) | MATCH | | |
-| shift + SYNC / CUE / START-STOP | CLOSE | stack in place; shift 16.5 mm low; keys filled with light instead of edge-lit | LIBRARY3; CORE-PARTS edge-lit key |
-| pads, mode keys, display strip | CLOSE | place, size, 4:3 shape and rainbow right; the colour order differs from the photo; strip says "ECHO 1/2" | CORE-PARTS strip text (and a per-pad colour list) |
-| key clusters right of the pads | CLOSE | places within 1 mm; real has pink and orange keys we show white or blue in two spots | mine, next pass |
-| mixer: mic column, 4 x 4 knob grid, selectors, master column | CLOSE | every knob on its spot; knobs 11 mm instead of 15, so the grid looks thinner | LIBRARY3 footprint overlap test |
-| mixer: channel meters | CLOSE | in place (1.5 mm right), green LEDs where the real ones are white | CORE-PARTS: meter colour |
+| shift + SYNC / CUE / START-STOP | CLOSE | shift on its measured spot; keys still drawn filled with light, not edge-lit | THREE: `edgeLit` |
+| pads, mode keys, display strip | CLOSE | place, size, 4:3 shape and rainbow right; colour order differs from the photo; strip shows one line | PARTS / THREE |
+| key clusters right of the pads | CLOSE | places within 1 mm; pink and orange keys of the real unit are white or blue in two spots | UNITS: accent keys |
+| mixer: mic column, 4 x 4 knob grid, selectors, master column | CLOSE | every knob on its spot at 15 mm; real caps have black skirts and look heavier | PARTS: skirted cap |
+| mixer: channel meters | CLOSE | now on the measured spots; `ledColor: 'white'` is in the data but the picture still shows green LEDs, and ours are taller and brighter than the real dotted columns | THREE: draw the meter colour |
 | mixer: filter row, effect keys, display, joystick | CLOSE | in place, blue rings right; display text and key colours simplified | nothing blocking |
-| mixer: effect paddles | OFF | upright levers; real are flat levers lying in gloss wells | CORE-PARTS / THREE-SHAPE |
-| channel faders, cue keys, crossfader | CLOSE | in place inside the recessed panel; blue pills missing; real caps are chunkier | LIBRARY3 (pills); THREE-SHAPE cap |
-| front-lip controls | OFF | all missing | LIBRARY3 `face` pass-through |
-| colours | CLOSE | body near-black like the real one (darkened at 23:13), whites, blues and greens right; the real unit has more pink / orange accents and edge-lit keys | CORE-PARTS edge-lit key; mine: accent keys |
-| legends | OFF | main key words are there (SYNC, CUE, HOT CUE, ROLL ...); no orange second legends, no tick scales, no section titles | CORE-PARTS / THREE-SHAPE |
+| mixer: effect paddles | CLOSE (was OFF) | flat silver levers in square wells, right places and sizes; the wells are grey where the real ones are gloss black | THREE: well colour |
+| channel faders, cue keys, pills, crossfader | CLOSE | blue pills in; caps are slimmer than the real ones, cue keys are dark with an icon where the real ones glow pink | PARTS: cap width, cue key colour in a fader bank |
+| front-lip controls | CLOSE (was OFF) | 12 knobs and toggles at the measured x; no inset plates, sockets in the engine's own places, no chamfer | CORE: bevel with wall parts; socket positions |
+| colours | CLOSE | near-black body, whites, blues, greens right; fewer pink / orange accents than the real unit | UNITS: accent keys |
+| legends | CLOSE (was OFF) | key words, orange second words on six key groups, tick scales on tempo and channel faders; no section titles, small print hard to read at this size | PARTS: section titles |
+| nose, ribbed rails, wide feet | OFF | none of the three can be said yet | CORE / THREE |
 
-Checker at 23:16 UTC: `node tools/library/check-flagship.mjs rane-performer` gives RESULT: PASS (73 parts, overlaps none,
-outside none, engine 0 errors, 0 warnings, 4 suggestions). The pictures were shot through the library entry
-(`lib.buildFromLibrary('rane-performer')`, 73 parts, 783.3 x 376 x 67 mm) after `node tools/library/convert.mjs`.
-`system.software` still names the DJ software the unit works with (a format field, never printed on the model).
+Checker: `node tools/library/check-flagship.mjs rane-performer` gives RESULT: PASS (80 parts, 19 tucked pairs, overlaps
+none, outside none, engine 0 errors, 0 warnings, 5 suggestions).

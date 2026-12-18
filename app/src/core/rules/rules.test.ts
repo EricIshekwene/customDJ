@@ -82,7 +82,7 @@ describe('rule registry', () => {
     const ids = RULES.map((r) => r.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const r of RULES) expect(r.bases.length).toBeGreaterThan(0);
-    expect(RULES).toHaveLength(65); // keep in step with the count in knowledge/05-validity-rules.md
+    expect(RULES).toHaveLength(66); // keep in step with the count in knowledge/05-validity-rules.md
   });
 });
 

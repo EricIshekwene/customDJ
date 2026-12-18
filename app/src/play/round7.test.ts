@@ -114,7 +114,12 @@ describe('role banks in Play mode', () => {
     expect([1, 2, 3, 4].map((n) => of(`vol:fader-${n}`))).toEqual([1, 2, 3, 4]);
     expect(idx.byKey.get('vol:btn-3')).toMatchObject({ role: 'cue-select', channel: 3 });
     play(b);
-    usePlay.getState().turn('vol:fader-3', -0.3);
-    expect(debug.state().values['fader:3']).toBeCloseTo(debug.state().values['fader:2'] - 0.3, 6);
+    // round 8: resolveBuild routes the bank to four channels, so this is a four-channel mixer: channels 3 and 4 start closed
+    usePlay.getState().turn('vol:fader-2', -0.3);
+    expect(debug.state().values['fader:2']).toBeCloseTo(debug.state().values['fader:1'] - 0.3, 6);
+    expect(debug.state().values['fader:3']).toBe(0);
+    usePlay.getState().turn('vol:fader-3', 0.4);
+    expect(debug.state().values['fader:3']).toBeCloseTo(0.4, 6);
+    expect(debug.state().values['fader:4']).toBe(0);
   });
 });

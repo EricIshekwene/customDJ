@@ -20,7 +20,7 @@
  * Every rule is a small pure function with a stable id. Issue ids are `ruleId` or `ruleId:subject`.
  * The rulebook in knowledge/05-validity-rules.md documents each one — keep the two in step.
  */
-import type { Build, ChecklistItem, Issue, ResolvedBuild, Rule, Severity, Verdict, VerdictIssue } from '../types';
+import type { Build, ChecklistItem, Issue, ResolvedBuild, Rule, Severity, Verdict, VerdictIssue, VerdictTone } from '../types';
 import { buildChecklist, checklistProgress, checklistScore, rowsOf } from './checklist';
 import type { RichChecklistItem } from './checklist';
 import { completenessRules } from './completeness';
@@ -143,30 +143,11 @@ function vetFixes(build: Build, issues: VerdictIssue[], checklist: ChecklistItem
 }
 
 /** How the whole verdict should feel. One source for the colour of the pill, the ring and the banner. */
-export type VerdictTone =
-  /** nothing on the faceplate, or an error: it cannot work yet (red) */
-  | 'bad'
-  /** no error, at least one "Worth a look" item (orange) */
-  | 'warn'
-  /** no issue, but a deck cannot be beat-matched by hand or cued, or an essential is optional and not fitted (neutral, no praise) */
-  | 'limits'
-  /** no issue and nothing left out: the only tone that may say "This build works" (green) */
-  | 'ok';
+export type { VerdictTone } from '../types';
 
 /** The verdict with everything the UI needs to word it: the Verdict of core/types plus the honest wording of round 7. */
 export interface RichVerdict extends Verdict {
-  checklist: RichChecklistItem[];
-  /** colour and mood of the pill, the ring and the banner. Use this instead of deriving a tone from the counts. */
-  tone: VerdictTone;
-  /** the headline of the build check, to show verbatim (one of HEADLINES) */
-  headline: string;
-  /** the line under the headline, verbatim: "Not playable yet · 1 to fix · 2 worth a look · 1 suggestion" */
-  summary: string;
-  /** what this build cannot do, in plain words ("Deck 2 cannot be beat-matched by hand"). Empty when tone is 'ok'. */
-  limits: string[];
-  /** checklist rows that are optional and not fitted (shown grey, not counted in `done`) */
-  optional: number;
-  /** the standard the build was held to (policy.ts) */
+  /** the standard the build was held to (policy.ts). Everything else (tone, headline, summary, limits, optional, row states) is on Verdict in core/types since round 8. */
   strictness: Strictness;
 }
 

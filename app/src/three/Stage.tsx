@@ -5,22 +5,27 @@ import type { ThreeEvent } from '@react-three/fiber';
 import { easing } from 'maath';
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { ENGRAVING_MARGIN } from '../core/arrange';
 import { rectsOverlap } from '../core/resolve';
-import { bodyShape } from '../core/defaults';
+import { bodyShape, surfaceOf } from '../core/defaults';
 import { useBuilder, useResolved } from '../core/store';
 import { deriveConnectors } from '../core/system';
 import { litOverride, usePlay } from '../play/store';
 import type { Chassis, ChassisSection, Engraving, Look, ResolvedBuild, ResolvedModule } from '../core/types';
 import { useEngraveFocus } from '../ui/engraveFocus';
-import { clientToPlate } from './drop';
+import { useUi } from '../ui/uiState';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { ContextPointer, SurfaceLayer, engravingSize, gesture, partHits, surfaceMatrix } from './Surfaces';
 import { reducedMotion, useStageFocus } from './focus';
+import { deviceToWorld, feetOf, footSpots, rearLeg, tiltBox, tiltPivot, tiltRad } from './tilt';
 import type { FocusTarget } from './focus';
 import { riseOf, shellDims, shellGeo, socketGeos, trayGeo } from './Body';
 import type { ShellDims } from './Body';
 import { PrimView } from './Prims';
 import {
-  BOX as BOXGEO, D2R, FLAT, SANS, basic, cachedBig, colorFar, demand, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, mix, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows, wake,
+  BOX as BOXGEO, CYL, D2R, FLAT, SANS, basic, cachedBig, colorFar, demand, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, mix, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows, useStagePointer, wake,
 } from './shared';
 import { createFaceTextures, drawModulePrint, neverBlack, floorGlowTex, floorReflectionTex, grainTex, groundShadowTex, skinBase, socketsNaturalWidth, socketsTex, woodTex } from './textures';
 
@@ -46,26 +51,29 @@ function Ticker({ look }: { look: Look }) {
   const scene = useThree((s) => s.scene);
   const invalidate = useThree((s) => s.invalidate);
   const ch = useBuilder((s) => s.build.chassis);
-  live.clubTarget = stage === 'club' ? 1 : 0;
+  // round 8: one dark mode. The old club switch and the app's dark switch turn the same room dark (the UI keeps them in step)
+  const uiDark = useUi((s) => (s as { dark?: unknown }).dark === true);
+  live.darkTarget = stage === 'club' || uiDark ? 1 : 0;
+  live.clubTarget = live.darkTarget;
   live.glow = look.glow;
   const targets = useMemo(() => ({ cap: new THREE.Color(), button: new THREE.Color(), pad: new THREE.Color() }), []);
   targets.cap.set(look.capColor); targets.button.set(look.buttonColor); targets.pad.set(look.padColor);
   useLayoutEffect(() => { stageHandles.memory = () => ({ ...gl.info.memory, ...cacheStats() }); stageHandles.stats = () => ({ frame: gl.info.render.frame, calls: gl.info.render.calls, triangles: gl.info.render.triangles, programs: gl.info.programs?.length ?? 0 }); gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.04; gl.outputColorSpace = THREE.SRGBColorSpace; gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true; gl.domElement.style.touchAction = 'none'; }, [gl]);
-  useEffect(() => { touchShadows(2); }, [stage, ch]);
+  useEffect(() => { touchShadows(2); }, [stage, uiDark, ch]);
   useLayoutEffect(() => {
     // one fresh frame, read back in the same task (the drawing buffer is only valid until the browser composites)
     stageHandles.snapshot = () => {
       const st = get();
-      st.gl.render(st.scene, st.camera);
+      if (stageHandles.render && live.darkTarget > 0.5) stageHandles.render(); else st.gl.render(st.scene, st.camera);
       const src = st.gl.domElement;
       try {
         const out = document.createElement('canvas');
         out.width = src.width; out.height = src.height;
         const ctx = out.getContext('2d');
         if (!ctx) return src.toDataURL('image/png');
-        const club = live.clubTarget > 0.5;
+        const club = live.darkTarget > 0.5;
         const g = ctx.createRadialGradient(out.width / 2, out.height * 0.44, 0, out.width / 2, out.height * 0.44, Math.max(out.width, out.height) * 0.75);
-        g.addColorStop(0, club ? '#2b2c3a' : '#ffffff'); g.addColorStop(0.55, club ? '#13131a' : '#f5f5f7'); g.addColorStop(1, club ? '#060608' : '#e3e3e9');
+        g.addColorStop(0, club ? '#191a22' : '#ffffff'); g.addColorStop(0.55, club ? '#0b0b10' : '#f5f5f7'); g.addColorStop(1, club ? '#020203' : '#e3e3e9');
         ctx.fillStyle = g; ctx.fillRect(0, 0, out.width, out.height);
         ctx.drawImage(src, 0, 0);
         return out.toDataURL('image/png');
@@ -82,7 +90,7 @@ function Ticker({ look }: { look: Look }) {
   // the canvas draws on demand: any change in a store that feeds the scene asks for frames, and every animation keeps asking until it has arrived
   useEffect(() => {
     const kick = (): void => wake(3);
-    const off = [useBuilder.subscribe(kick), usePlay.subscribe(kick), useEngraveFocus.subscribe(kick)];
+    const off = [useBuilder.subscribe(kick), usePlay.subscribe(kick), useEngraveFocus.subscribe(kick), useUi.subscribe(kick), useStagePointer.subscribe(kick)];
     const el = gl.domElement;
     for (const ev of ['wheel', 'pointerdown', 'pointerup'] as const) el.addEventListener(ev, kick, { passive: true });
     wake(3);
@@ -95,8 +103,12 @@ function Ticker({ look }: { look: Look }) {
     const dt = Math.min(d, 0.05), k = 1 - Math.exp(-dt * 7);
     let moving = false;
     live.now += dt; // animation time: dt is clamped, so on a slow device the shadow window still outlasts the eased motion
-    if (Math.abs(live.clubTarget - live.club) > 0.001) { live.club += (live.clubTarget - live.club) * (1 - Math.exp(-dt * 4)); moving = true; } else live.club = live.clubTarget;
-    const club = live.club;
+    // light <-> dark is a 400 ms fade (linear in time, smoothed), never a pop
+    if (live.darkLin !== live.darkTarget) { live.darkLin = THREE.MathUtils.clamp(live.darkLin + Math.sign(live.darkTarget - live.darkLin) * (dt / 0.4), 0, 1); moving = true; }
+    live.dark = live.darkLin * live.darkLin * (3 - 2 * live.darkLin);
+    live.club = live.dark;
+    const club = live.club, bloom = live.bloom;
+    const br = live.breathe;
     for (const m of lookMats) { const t = targets[m.src]; if (colorFar(m.mat.color, t)) { m.mat.color.lerp(t, k); moving = true; } else m.mat.color.copy(t); }
     const play = usePlay.getState().enabled;
     if (live.play && !play) pressed.clear();
@@ -110,8 +122,12 @@ function Ticker({ look }: { look: Look }) {
         if (ov !== undefined) level = ov ? 1 : l.dim;
         if (pressed.has(l.key)) level = Math.max(level, 0.75) * 1.6;
       }
-      const goal = level * l.gain * (play ? Math.max(live.glow, 0.6) : live.glow) * (1.1 + club * 1.5);
-      if (Math.abs(goal - l.mat.emissiveIntensity) > 0.002) { l.mat.emissiveIntensity += (goal - l.mat.emissiveIntensity) * kLed; moving = true; } else l.mat.emissiveIntensity = goal;
+      // dark room: every emitter is driven harder (with real bloom a little less, the pass adds the glow)
+      const goal = level * l.gain * (play ? Math.max(live.glow, 0.6) : live.glow) * (1.1 + club * (bloom ? 1.45 : 2.3));
+      const cur = l.cur ?? l.mat.emissiveIntensity;
+      if (Math.abs(goal - cur) > 0.002) { l.cur = cur + (goal - cur) * kLed; moving = true; } else l.cur = goal;
+      // idle breathing rides on top of the eased value, so it never counts as "still moving"
+      l.mat.emissiveIntensity = l.cur * br;
     }
     for (const h of halos) {
       let hk = h.k, floor = 0.1;
@@ -121,25 +137,27 @@ function Ticker({ look }: { look: Look }) {
         if (pressed.has(h.key)) hk = Math.max(hk, h.kOn);
         if (ov || pressed.has(h.key)) floor = 0.34; // a lit control keeps a visible bloom in studio light too
       }
-      const goal = hk * (floor + 1.7 * club) * (play && h.key ? Math.max(live.glow, 0.6) : live.glow);
-      if (Math.abs(goal - h.mat.opacity) > 0.002) { h.mat.opacity += (goal - h.mat.opacity) * kLed; moving = true; } else h.mat.opacity = goal;
+      // halos are the light that spills onto the plate around an emitter; without the bloom pass they are the whole glow
+      const goal = hk * (floor + (bloom ? 0.8 : 1.9) * club) * (play && h.key ? Math.max(live.glow, 0.6) : live.glow);
+      const cur = h.cur ?? h.mat.opacity;
+      if (Math.abs(goal - cur) > 0.002) { h.cur = cur + (goal - cur) * kLed; moving = true; } else h.cur = goal;
+      h.mat.opacity = h.cur * br;
     }
     stageHandles.scene = scene;
     if (!stageHandles.memory) stageHandles.memory = () => ({ ...gl.info.memory, ...cacheStats() });
-    scene.environmentIntensity = 1 - club * 0.56;
+    scene.environmentIntensity = 1 - club * 0.84;
     const env = scene.environment;
     if (env) for (const m of envMats) {
       if (m.envMap !== env) { m.envMap = env; m.needsUpdate = true; }
       m.envMapIntensity = (m.userData.envK as number) * scene.environmentIntensity;
     }
-    key.current.intensity = 2.3 - club * 1.55;
-    fill.current.intensity = 0.46 - club * 0.36;
-    // club: the cool back light stays up (and the front wash below is stronger) so every edge of the body keeps a rim
-    rim.current.intensity = 0.8 + club * 0.7;
-    // club: coloured rim lights from behind and the sides pick the gear out of the dark
-    clubA.current.intensity = club * 3.4;
-    clubB.current.intensity = club * 3.0;
-    clubC.current.intensity = club * 1.9;
+    // dark room: a soft key so the silhouette still reads, very low cool ambient, a cool back light on the edges
+    key.current.intensity = 2.3 - club * 1.92;
+    fill.current.intensity = 0.46 - club * 0.4;
+    rim.current.intensity = 0.8 + club * 0.25;
+    clubA.current.intensity = club * 0.5;
+    clubB.current.intensity = club * 1.15;
+    clubC.current.intensity = club * 0.55;
     if (live.now < live.shadowUntil) gl.shadowMap.needsUpdate = true;
     // play mode animates all the time (platters, blinking transport lights); otherwise draw only while something is still easing
     if (moving || play) demand.frames = Math.max(demand.frames, 2);
@@ -151,11 +169,96 @@ function Ticker({ look }: { look: Look }) {
       <hemisphereLight ref={fill} args={['#ffffff', '#b9b9c4', 0.55]} />
       <directionalLight ref={key} position={[-380, 900, 420]} intensity={2.1} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.6} shadow-radius={5} />
       <directionalLight ref={rim} position={[500, 380, -700]} intensity={0.7} color="#cfe0ff" />
-      <directionalLight ref={clubA} position={[-760, 300, -520]} intensity={0} color="#ff2e9a" />
+      <directionalLight ref={clubA} position={[-760, 300, -520]} intensity={0} color="#6a78ff" />
       <directionalLight ref={clubB} position={[780, 340, -420]} intensity={0} color="#1fb8ff" />
-      <directionalLight ref={clubC} position={[120, 260, 900]} intensity={0} color="#8a5cff" />
+      <directionalLight ref={clubC} position={[120, 260, 900]} intensity={0} color="#7f8cff" />
     </>
   );
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark mode: real bloom (round 8)                                      */
+/* ------------------------------------------------------------------ */
+
+/** real bloom only where it is cheap enough: not on phones or low-memory devices, not under reduced transparency; `?bloom=0|1` forces it */
+function bloomAllowed(gl: THREE.WebGLRenderer): boolean {
+  if (typeof window === 'undefined') return false;
+  const q = /[?&]bloom=([01])/.exec(window.location.search);
+  if (q) return q[1] === '1';
+  if (!gl.capabilities.isWebGL2) return false;
+  const mm = (m: string): boolean => typeof window.matchMedia === 'function' && window.matchMedia(m).matches;
+  if (mm('(prefers-reduced-transparency: reduce)')) return false;
+  const mem = (navigator as { deviceMemory?: number }).deviceMemory;
+  if (typeof mem === 'number' && mem <= 2) return false;
+  if (mm('(pointer: coarse)') && Math.min(window.screen.width, window.screen.height) < 700) return false;
+  return true;
+}
+/**
+ * Mounted only while the room is dark (or fading): takes over drawing with an effect composer, so only frames that
+ * draw pay for it and light mode never touches it. A threshold keeps the bloom to the emitters.
+ */
+function Bloom() {
+  const gl = useThree((s) => s.gl);
+  const scene = useThree((s) => s.scene);
+  const camera = useThree((s) => s.camera);
+  const size = useThree((s) => s.size);
+  const fx = useMemo(() => {
+    const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
+    const composer = new EffectComposer(gl, target);
+    const pass = new RenderPass(scene, camera);
+    pass.clearColor = new THREE.Color(0, 0, 0); pass.clearAlpha = 0;
+    const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0, 0.62, 0.92);
+    composer.addPass(pass); composer.addPass(bloom); composer.addPass(new OutputPass());
+    return { composer, bloom, target };
+  }, [gl, scene, camera]);
+  useEffect(() => {
+    fx.composer.setPixelRatio(Math.min(gl.getPixelRatio(), 1.5));
+    fx.composer.setSize(size.width, size.height);
+    wake(2);
+  }, [fx, gl, size.width, size.height]);
+  useEffect(() => {
+    live.bloom = true;
+    gl.info.autoReset = false; // the counters then cover every pass of a frame (dev stats)
+    stageHandles.render = () => fx.composer.render();
+    return () => { live.bloom = false; gl.info.autoReset = true; stageHandles.render = null; fx.composer.dispose(); fx.target.dispose(); fx.bloom.dispose(); wake(3); };
+  }, [fx, gl]);
+  // a positive priority hands drawing to this callback: the frame loop still only runs on demand
+  useFrame((_, dt) => { fx.bloom.strength = 0.7 * live.dark * live.breathe; gl.info.reset(); fx.composer.render(dt); }, 1);
+  return null;
+}
+/** dark room on (or still fading out): decides whether the bloom pass is mounted, and runs the slow idle breathing of the lights */
+function DarkRoom() {
+  const gl = useThree((s) => s.gl);
+  const stage = useBuilder((s) => s.stage);
+  const uiDark = useUi((s) => (s as { dark?: unknown }).dark === true);
+  const dark = stage === 'club' || uiDark;
+  const [on, setOn] = useState(dark);
+  useEffect(() => {
+    if (dark) { setOn(true); return; }
+    // keep the pass until the fade to light has finished
+    const t = setTimeout(() => setOn(false), 520);
+    return () => clearTimeout(t);
+  }, [dark]);
+  // lights breathe very slightly: stepped ten times a second for a few seconds after the last interaction, then the canvas rests (never under reduced motion)
+  useEffect(() => {
+    if (!dark || reducedMotion()) { live.breathe = 1; return; }
+    let last = performance.now();
+    const touch = (): void => { last = performance.now(); };
+    const off = [useBuilder.subscribe(touch), useUi.subscribe(touch)];
+    const el = gl.domElement;
+    el.addEventListener('pointermove', touch, { passive: true });
+    const t0 = performance.now();
+    const id = setInterval(() => {
+      const idle = performance.now() - last;
+      if (idle > 9000 || document.hidden) { if (live.breathe !== 1) { live.breathe = 1; wake(1); } return; }
+      // fades in after a second of stillness and out again before it stops
+      const env = Math.min(1, Math.max(0, (idle - 600) / 1200)) * Math.min(1, (9000 - idle) / 1500);
+      live.breathe = 1 + 0.045 * env * Math.sin(((performance.now() - t0) / 1000) * 1.5);
+      wake(1);
+    }, 100);
+    return () => { clearInterval(id); off.forEach((f) => f()); el.removeEventListener('pointermove', touch); live.breathe = 1; };
+  }, [dark, gl]);
+  return on && bloomAllowed(gl) ? <Bloom /> : null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -253,6 +356,41 @@ function wedgeFootGeo(h: number): THREE.BufferGeometry {
   });
 }
 
+const footMat = (): THREE.Material => std('foot2', { color: '#121214', roughness: 0.88 });
+const legMat = (): THREE.Material => std('leg', { color: '#1b1c20', roughness: 0.36, metalness: 0.85 });
+/**
+ * Fold-out rear legs (round 8): when the body is tilted they hinge under the rear of the shell and reach straight down
+ * to the desk, joined by a bar, so the slant is visibly held up. They follow the eased tilt every frame.
+ */
+function RearLegs({ ch, rearFeet, under }: { ch: Chassis; rearFeet: React.RefObject<THREE.Group | null>; under: React.RefObject<THREE.Mesh | null> }) {
+  const g = useRef<THREE.Group>(null!);
+  const spot = rearLeg(ch, 0);
+  useFrame(() => {
+    const a = live.tilt, on = a > 0.004;
+    g.current.visible = on;
+    if (rearFeet.current) rearFeet.current.visible = !on;
+    // the dark gap plane hugs the underside of a tilted body (flat, it marks the gap the feet leave)
+    if (under.current) under.current.position.y = on ? -0.35 : -(under.current.userData.under as number) + 0.08;
+    if (!on) return;
+    const len = Math.max(2, rearLeg(ch, a).len);
+    g.current.rotation.x = -a;
+    const k = g.current.children;
+    for (let i = 0; i < 2; i++) { k[i].scale.y = len; k[i].position.y = -len / 2; k[2 + i].position.y = -len; }
+    k[4].position.y = -len + 5.5;
+  });
+  const w = Math.max(20, spot.x * 2);
+  return (
+    <>
+      {[-1, 1].map((sx) => <mesh key={sx} geometry={BOXGEO} material={legMat()} position={[sx * spot.x, -1.6, spot.z]} scale={[30, 3.2, 20]} visible={ch.tilt > 0} />)}
+      <group ref={g} position={[0, 0, spot.z]} visible={false}>
+        {[-1, 1].map((sx) => <mesh key={`l${sx}`} geometry={BOXGEO} material={legMat()} position-x={sx * spot.x} scale={[20, 1, 5]} castShadow />)}
+        {[-1, 1].map((sx) => <mesh key={`p${sx}`} geometry={rrBox(28, 13, 3.4, 3, 0.8, 2)} material={footMat()} position-x={sx * spot.x} />)}
+        <mesh geometry={CYL} material={legMat()} rotation-z={Math.PI / 2} scale={[3, w, 3]} castShadow />
+      </group>
+    </>
+  );
+}
+
 function ChassisBody({ r }: { r: ResolvedBuild }) {
   const ch = r.build.chassis;
   const group = useRef<THREE.Group>(null!);
@@ -261,7 +399,7 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
   const hasRear = useMemo(() => deriveConnectors(r.build.system, r.build.base).some((c) => c.face === 'rear'), [r.build.system, r.build.base]);
   // shell: a side profile swept around the outline (underside lip, tapered lower sides, rear socket channel, chamfer, lip around the faceplate)
   const shape = bodyShape(ch);
-  const feetH = shape.feetHeight;
+  const feetH = feetOf(ch);
   const secKey = JSON.stringify(shape.sections);
   const sunk = shape.sections.filter((s) => sectionDrop(s) > 0);
   const dims = useMemo(() => shellDims(ch.height, ch.corner, hasRear, shape), [ch.height, ch.corner, hasRear, shape.twoTone, shape.trayInset, shape.trayHeight]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -401,7 +539,12 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
   // base pan colour: its own colour when the build names one, otherwise a darker shade of the body
   const trayColor = shape.trayColor || mix(ch.color, '#050506', lightBodyish(ch.color) ? 0.6 : 0.42);
   const trayMat = std(`tray:${trayColor}`, { color: trayColor, roughness: 0.82, bumpMap: grainTex(0.14), bumpScale: 0.2 });
-  const fx = ch.width / 2 - Math.max(22, ch.corner + 12), fz = ch.depth / 2 - Math.max(22, ch.corner + 12);
+  const spots = footSpots(ch);
+  // tall feet grow a little wider so a 70 mm foot is a leg, not a pin; `feetWidth` (read defensively, up to 70 mm) gives the wide block feet of big controllers
+  const footK = 1 + Math.max(0, feetH - 16) / 70;
+  const footW = THREE.MathUtils.clamp(Number((ch as { feetWidth?: number }).feetWidth) || 0, 0, 70);
+  const rearFeet = useRef<THREE.Group>(null);
+  const underRef = useRef<THREE.Mesh>(null);
   const lightBody = luminance(ch.color) > 0.45;
   const lightFace = luminance(skinBase(ch)) > 0.45;
   const scr = Math.max(6.2, ch.corner * 0.62);
@@ -418,13 +561,21 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
       {ch.sideCheeks !== 'none' && [-1, 1].map((s) => (
         <mesh key={s} geometry={cheekGeo} material={cheekMat} position={[s * (ch.width / 2 + 4), -1, 0]} castShadow receiveShadow />
       ))}
-      {feetH > 0.2 && [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sz]) => (
-        shape.feet === 'wedge'
-          ? <mesh key={`${sx}${sz}`} geometry={wedgeFootGeo(feetH)} material={std('foot2', { color: '#121214', roughness: 0.88 })} position={[sx * (ch.width / 2 - 11), 0, sz * (ch.depth / 2 - 24)]} scale={[1, 1, sz]} />
-          : shape.feet === 'tall'
-            ? <mesh key={`${sx}${sz}`} geometry={lathe(`foot:tall:${feetH}`, [[0, 0], [15.5, 0], [17, 1.2], [17, feetH * 0.72], [15, feetH], [0, feetH]], 32)} material={std('foot2', { color: '#121214', roughness: 0.88 })} position={[sx * Math.min(fx, ch.width / 2 - 30), -feetH, sz * Math.min(fz, ch.depth / 2 - 30)]} />
-            : <mesh key={`${sx}${sz}`} geometry={lathe(`foot:${feetH}`, [[0, 0], [7.6, 0], [9, Math.min(1, feetH * 0.3)], [9.4, feetH], [0, feetH]], 28)} material={std('foot2', { color: '#121214', roughness: 0.88 })} position={[sx * fx, -feetH, sz * fz]} />
+      {/* feet: the front pair always; the rear pair folds away under a tilted body, where the fold-out legs take over */}
+      {feetH > 0.2 && [1, -1].map((sz) => (
+        <group key={`feet${sz}`} ref={sz < 0 ? rearFeet : undefined}>
+          {[-1, 1].map((sx) => (
+            shape.feet === 'wedge'
+              ? <mesh key={sx} geometry={wedgeFootGeo(feetH)} material={footMat()} position={[sx * spots.x, 0, sz * spots.zFront]} scale={[1, 1, sz]} />
+              : shape.feet === 'tall'
+                ? <mesh key={sx} geometry={lathe(`foot:tall:${feetH}`, [[0, 0], [15.5, 0], [17, 1.2], [17, feetH * 0.72], [15, feetH], [0, feetH]], 32)} material={footMat()} position={[sx * spots.x, -feetH, sz * spots.zFront]} />
+                : footW > 24
+                  ? <mesh key={sx} geometry={rrBox(footW, Math.min(footW * 0.5, 30), feetH, 5, 1.2, 2)} material={footMat()} position={[sx * Math.min(spots.x, ch.width / 2 - footW / 2 - 4), -feetH, sz * spots.zFront]} />
+                  : <mesh key={sx} geometry={lathe(`foot:${feetH}`, [[0, 0], [7.6 * footK, 0], [9 * footK, Math.min(1, feetH * 0.3)], [9.4 * footK, feetH], [0, feetH]], 28)} material={footMat()} position={[sx * spots.x, -feetH, sz * spots.zFront]} />
+          ))}
+        </group>
       ))}
+      <RearLegs ch={ch} rearFeet={rearFeet} under={underRef} />
       {/* round 7 end caps: black rails that stand proud of the body and wrap the front corners, or grab handles */}
       {shape.endCaps === 'rails' && [-1, 1].map((sx) => (
         <group key={`rail${sx}`} position-x={sx * (ch.width / 2 - 2.6)}>
@@ -465,7 +616,7 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
         </group>
       )}
       {/* under-body darkness: the gap the feet leave above the table */}
-      <mesh geometry={rrFlat(Math.max(10, ch.width - 8), Math.max(10, ch.depth - 8), ch.corner)} material={basic('underbody', { color: '#000000', transparent: true, opacity: 0.62, depthWrite: false, toneMapped: false })} position-y={-feetH + 0.08} />
+      <mesh geometry={rrFlat(Math.max(10, ch.width - 8), Math.max(10, ch.depth - 8), ch.corner)} material={basic('underbody', { color: '#000000', transparent: true, opacity: 0.62, depthWrite: false, toneMapped: false })} position-y={-feetH + 0.08} ref={underRef} userData={{ under: feetH }} />
       <Sockets r={r} light={lightBody} dims={dims} />
     </group>
   );
@@ -490,10 +641,10 @@ const ModulePrims = memo(function ModulePrims({ rm, look, face }: { rm: Resolved
   );
 }, (a, b) => a.sig === b.sig && a.look === b.look && a.face === b.face);
 
-const COL = { hover: new THREE.Color('#ffffff'), ok: new THREE.Color('#30d158'), bad: new THREE.Color('#ff453a'), warn: new THREE.Color('#ffb020') };
+const COL = { hover: new THREE.Color('#ffffff'), ok: new THREE.Color('#30d158'), bad: new THREE.Color('#ff453a'), warn: new THREE.Color('#ffb020'), calm: new THREE.Color('#bfe0ff') };
 
 interface DragState { id: string; startX: number; startY: number; active: boolean; offX: number; offY: number; pointerId: number }
-const drag = { current: null as DragState | null, justDragged: 0 };
+const drag = { current: null as DragState | null };
 const ray = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
 const hit = new THREE.Vector3();
@@ -585,6 +736,15 @@ const wallOf = (rm: ResolvedModule): 'front' | 'rear' | null => { const f = (rm 
 const dragPlane = new THREE.Plane();
 const FRONT_N = new THREE.Vector3(0, 0, 1);
 
+/** which tone the highlight pulse uses: calm for guided focus, warning for problems */
+function calmTone(): boolean {
+  const tone = (useBuilder.getState() as { highlightTone?: unknown }).highlightTone;
+  if (tone === 'calm') return true;
+  if (tone === 'warn' || tone === 'warning') return false;
+  // no tone given: highlights shown while the guide holds the camera on something are guidance
+  return useStageFocus.getState().target !== null;
+}
+
 function ModuleGroup({ rm, look, W, D, face, lift, pitch }: { rm: ResolvedModule; look: Look; W: number; D: number; face: string; lift: number; pitch: number }) {
   const id = rm.placed.id;
   const selected = useBuilder((s) => s.selectedModuleId === id);
@@ -623,7 +783,11 @@ function ModuleGroup({ rm, look, W, D, face, lift, pitch }: { rm: ResolvedModule
     if (dragging) touchShadows(0.5);
     let op = 0, fillOp = 0, col = COL.hover, grow = 1;
     if (dragging) { col = st.bad ? COL.bad : COL.ok; op = 1; fillOp = 0.16; }
-    else if (highlighted) { col = COL.warn; op = 0.55 + 0.45 * Math.sin(s.clock.elapsedTime * 6); fillOp = 0.1; }
+    else if (highlighted) {
+      // a problem pulses in the warning colour; guided focus (the UI says so with `highlightTone: 'calm'`, or highlights during a guided flight) breathes in a soft blue-white
+      const calm = calmTone();
+      col = calm ? COL.calm : COL.warn; op = calm ? 0.62 + 0.26 * Math.sin(s.clock.elapsedTime * 2.6) : 0.55 + 0.45 * Math.sin(s.clock.elapsedTime * 6); fillOp = calm ? 0.07 : 0.1;
+    }
     else if (selected) { col = st.accent; op = 1; fillOp = 0.05; }
     else if (hovered) { op = 0.4; grow = 1; }
     if (play) { op = 0; fillOp = 0; }
@@ -664,7 +828,7 @@ function ModuleGroup({ rm, look, W, D, face, lift, pitch }: { rm: ResolvedModule
       // the plane the part slides on: its section's own height (recessed or raised), or the wall it sits on
       const cur = rmRef.current, cc = useBuilder.getState().build.chassis;
       const w = wallOf(cur);
-      if (w) dragPlane.set(FRONT_N, w === 'front' ? 0 : cc.depth);
+      if (w) dragPlane.set(FRONT_N, w === 'front' ? -cc.depth / 2 : cc.depth / 2);
       else dragPlane.set(THREE.Object3D.DEFAULT_UP, -(cc.height - ((cur as { drop?: number }).drop ?? 0)));
       if (!localRay.intersectPlane(dragPlane, hit)) return false;
       if (w) hit.z = cc.height - hit.y - cc.depth / 2; // wall y (mm down from the top edge) rides in the slot the plate uses for depth
@@ -716,7 +880,7 @@ function ModuleGroup({ rm, look, W, D, face, lift, pitch }: { rm: ResolvedModule
       const st0 = useBuilder.getState();
       snapCtx.gx = snapCtx.gz = null;
       clearGuides();
-      if (ds.active) { st0.setDragging(false); drag.justDragged = performance.now(); el.style.cursor = ''; }
+      if (ds.active) { st0.setDragging(false); st0.endGesture(); gesture.justDragged = performance.now(); el.style.cursor = ''; }
       else if (ev.type === 'pointerup') st0.select(id);
       drag.current = null;
     };
@@ -739,14 +903,15 @@ function ModuleGroup({ rm, look, W, D, face, lift, pitch }: { rm: ResolvedModule
       <mesh ref={outline} geometry={rrBand(b.w + 2, b.h + 2, 5, selected || dragging ? 0.9 : 0.6)} material={lineMat} position={[b.w / 2, 0.2, b.h / 2]} renderOrder={4} userData={{ ns: 1 }} />
       <mesh ref={fillRef} geometry={rrFlat(b.w + 2, b.h + 2, 5)} material={fillMat} position={[b.w / 2, 0.16, b.h / 2]} renderOrder={2} userData={{ ns: 1 }} />
       {!play && !locked && (
-        <mesh visible={false} position={[b.w / 2, hitH / 2, b.h / 2]} scale={[b.w, hitH, b.h]}
+        <mesh visible={false} position={[b.w / 2, hitH / 2, b.h / 2]} scale={[b.w, hitH, b.h]} userData={{ partId: id }}
+          ref={(o) => { if (o) partHits.set(id, o); else partHits.delete(id); }}
           onPointerDown={onDown}
           onPointerOver={(e) => { e.stopPropagation(); if (!drag.current) useBuilder.getState().hover(id); }}
           onPointerOut={() => { const s = useBuilder.getState(); if (s.hoveredModuleId === id && !drag.current) s.hover(null); }}
           onClick={(e) => {
             e.stopPropagation();
             // a touch tap selects (touch only drags a part that is already selected, so one finger can still orbit)
-            if (e.delta < 6 && performance.now() - drag.justDragged > 250) useBuilder.getState().select(id);
+            if (e.delta < 6 && performance.now() - gesture.justDragged > 250) useBuilder.getState().select(id);
           }}
           onDoubleClick={(e) => { e.stopPropagation(); useBuilder.getState().focusModule(id); }}>
           <boxGeometry args={[1, 1, 1]} />
@@ -763,118 +928,6 @@ function ModuleGroup({ rm, look, W, D, face, lift, pitch }: { rm: ResolvedModule
       )}
     </group>
   );
-}
-
-/* ------------------------------------------------------------------ */
-/* Engravings: outline, hit area and drag (Engrave step)                */
-/* ------------------------------------------------------------------ */
-
-let measureCtx: CanvasRenderingContext2D | null | undefined;
-/** Footprint of an engraving on the faceplate in millimetres (text extents plus a little air). */
-function engravingSize(e: Engraving): { w: number; h: number } {
-  if (measureCtx === undefined) measureCtx = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
-  // measured at 10x so sub-pixel font sizes do not get rounded by the canvas
-  const fpx = (e.size / 0.72) * (e.font === 'script' ? 1.25 : 1);
-  const n = [...e.text].length;
-  let w = n * fpx * 0.62;
-  if (measureCtx) {
-    const fam = e.font === 'mono' ? 'ui-monospace, Menlo, monospace' : e.font === 'serif' ? 'Georgia, serif' : e.font === 'script' ? 'cursive' : SANS;
-    measureCtx.font = `${e.font === 'stencil' ? 800 : 600} ${fpx * 10}px ${fam}`;
-    w = measureCtx.measureText(e.text).width / 10;
-  }
-  w += n * (e.letterSpacing * fpx + (e.font === 'stencil' ? fpx * 0.12 : 0));
-  // an engraving with no text yet still shows where it will go
-  return { w: e.text ? Math.max(14, w + 5) : Math.max(48, fpx * 5), h: Math.max(8, fpx * 1.2 + 4) };
-}
-/** set when an engraving is pressed on the model, so the camera does not fly away under the pointer */
-const engravePress = { at: 0 };
-
-function EngravingHandle({ e, W, D, accent }: { e: Engraving; W: number; D: number; accent: string }) {
-  const focused = useEngraveFocus((s) => s.id === e.id);
-  const gl = useThree((s) => s.gl);
-  const [hover, setHover] = useState(false);
-  const [moving, setMoving] = useState(false);
-  const { w, h } = useMemo(() => engravingSize(e), [e.text, e.size, e.font, e.letterSpacing]); // eslint-disable-line react-hooks/exhaustive-deps
-  const live0 = useRef({ w, h, rot: e.rot });
-  live0.current = { w, h, rot: e.rot };
-  useEffect(() => () => { gl.domElement.style.cursor = ''; }, [gl]);
-  const lineMat = basic(`engr:line:${accent}`, { color: accent, transparent: true, opacity: 1, depthWrite: false, depthTest: false, toneMapped: false });
-  const softMat = basic('engr:hover', { color: '#ffffff', transparent: true, opacity: 0.55, depthWrite: false, depthTest: false, toneMapped: false });
-  const fillMat = basic(`engr:fill:${accent}`, { color: accent, transparent: true, opacity: 0.1, depthWrite: false, depthTest: false, toneMapped: false });
-
-  const onDown = (ev: ThreeEvent<PointerEvent>): void => {
-    if (ev.button !== 0) return;
-    ev.stopPropagation();
-    const el = gl.domElement;
-    const pid = ev.pointerId, sx = ev.clientX, sy = ev.clientY;
-    engravePress.at = performance.now();
-    useEngraveFocus.getState().set(e.id);
-    if (stageHandles.controls) stageHandles.controls.enabled = false;
-    try { el.setPointerCapture(pid); } catch { /* pointer already gone */ }
-    let active = false, offX = 0, offY = 0;
-    const move = (pe: PointerEvent): void => {
-      if (pe.pointerId !== pid) return;
-      const st = useBuilder.getState();
-      const cur = st.build.engravings.find((x) => x.id === e.id);
-      if (!cur) return;
-      if (!active) {
-        if (Math.hypot(pe.clientX - sx, pe.clientY - sy) <= 3) return;
-        const p0 = clientToPlate(sx, sy);
-        if (!p0) return;
-        active = true;
-        offX = cur.x - p0.x; offY = cur.y - p0.y;
-        st.beginGesture();
-        setMoving(true);
-        el.style.cursor = 'grabbing';
-      }
-      const p = clientToPlate(pe.clientX, pe.clientY);
-      if (!p) return;
-      // keep the whole text on the faceplate
-      const { width, depth } = st.build.chassis;
-      const a = live0.current.rot * D2R, c = Math.abs(Math.cos(a)), sn = Math.abs(Math.sin(a));
-      const hw = Math.min((live0.current.w * c + live0.current.h * sn) / 2 + ENGRAVING_MARGIN, width / 2);
-      const hh = Math.min((live0.current.w * sn + live0.current.h * c) / 2 + ENGRAVING_MARGIN, depth / 2);
-      const x = Math.round(THREE.MathUtils.clamp(p.x + offX, hw, width - hw) * 2) / 2;
-      const y = Math.round(THREE.MathUtils.clamp(p.y + offY, hh, depth - hh) * 2) / 2;
-      st.updateEngraving(e.id, { x, y }, true);
-    };
-    const up = (pe: Event): void => {
-      if (pe.type !== 'blur' && (pe as PointerEvent).pointerId !== pid) return;
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', up);
-      window.removeEventListener('pointercancel', up);
-      window.removeEventListener('blur', up);
-      try { if (el.hasPointerCapture(pid)) el.releasePointerCapture(pid); } catch { /* already released */ }
-      if (stageHandles.controls) stageHandles.controls.enabled = true;
-      if (active) { useBuilder.getState().endGesture(); drag.justDragged = performance.now(); setMoving(false); el.style.cursor = ''; }
-    };
-    window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', up);
-    window.addEventListener('pointercancel', up);
-    window.addEventListener('blur', up);
-  };
-  const show = focused || hover || moving;
-  return (
-    <group position={[e.x - W / 2, 0, e.y - D / 2]} rotation-y={-e.rot * D2R}>
-      {show && <mesh geometry={rrBand(w + 5, h + 5, 2.6, focused || moving ? 0.8 : 0.5)} material={focused || moving ? lineMat : softMat} position-y={0.3} renderOrder={5} userData={{ ns: 1 }} />}
-      {(focused || moving) && <mesh geometry={rrFlat(w + 5, h + 5, 2.6)} material={fillMat} position-y={0.26} renderOrder={4} userData={{ ns: 1 }} />}
-      <mesh visible={false} position-y={11} scale={[w + 14, 22, h + 14]}
-        onPointerDown={onDown}
-        onClick={(ev) => { ev.stopPropagation(); }}
-        onPointerOver={(ev) => { ev.stopPropagation(); setHover(true); gl.domElement.style.cursor = 'grab'; }}
-        onPointerOut={() => { setHover(false); gl.domElement.style.cursor = ''; }}>
-        <boxGeometry args={[1, 1, 1]} />
-      </mesh>
-    </group>
-  );
-}
-
-function Engravings({ r }: { r: ResolvedBuild }) {
-  const on = useBuilder((s) => s.step === 'engrave');
-  const play = usePlay((s) => s.enabled);
-  const ch = r.build.chassis;
-  if (!on || play) return null;
-  return <>{r.build.engravings.map((e) => <EngravingHandle key={e.id} e={e} W={ch.width} D={ch.depth} accent={r.build.look.accent} />)}</>;
 }
 
 function Modules({ r }: { r: ResolvedBuild }) {
@@ -910,7 +963,6 @@ function Modules({ r }: { r: ResolvedBuild }) {
         return <ModuleGroup key={rm.placed.id} rm={rm} look={r.build.look} W={ch.width} D={ch.depth} face={wall ? neverBlack(ch.color) : skinBase(ch)}
           lift={lift} pitch={wedge ? Math.atan2(shape.rearRise, ch.depth * shape.rearRiseDepth) : 0} />;
       })}
-      <Engravings r={r} />
       <SnapGuides W={ch.width} D={ch.depth} accent="#ff2d95" />
     </group>
   );
@@ -939,6 +991,8 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
   /** focus flight (round 7): a timed, eased move in orbit coordinates, then an optional slow drift around the target */
   const fly = useRef<FocusFlight | null>(null);
 
+  /** a point in the body's own frame as a world point (through the tilt) */
+  const dev = (x: number, y: number, z: number): THREE.Vector3 => deviceToWorld(latest.current.build.chassis, new THREE.Vector3(x, y, z));
   const place = (az: number, polar: number, dist: number, ty: number, animate: boolean, tx = 0, tz = 0): void => {
     const c = ref.current;
     if (!c) return;
@@ -949,8 +1003,10 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
   };
   /** Smallest camera distance at which a w×h×d box (centred on the target) fits the stage from this angle, with margin for the overlays. */
   const fitDist = (w: number, h: number, d: number, az = -26 * D2R, polar = 50 * D2R, margin = 0.8): number => {
-    const tv = Math.tan((camera.fov * D2R) / 2) * margin;
-    const th = tv * (size.width / Math.max(1, size.height));
+    const t0 = Math.tan((camera.fov * D2R) / 2);
+    // top view: the title and the toolbar lie over the stage, so the fit keeps clear of both (R8)
+    const tv = t0 * (polar < 0.35 ? Math.min(margin, Math.max(0.5, 1 - 236 / Math.max(1, size.height))) : margin);
+    const th = t0 * margin * (size.width / Math.max(1, size.height));
     const sp = Math.sin(polar);
     // camera basis: forward points from the camera to the target
     const f = new THREE.Vector3(-sp * Math.sin(az), -Math.cos(polar), -sp * Math.cos(az)).normalize();
@@ -966,10 +1022,9 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
   };
   const VIEWS: Record<string, [number, number]> = { top: [0, 0.0001], front: [0, 78 * D2R], back: [Math.PI, 66 * D2R], orbit: [-26 * D2R, 50 * D2R] };
   const goView = (animate: boolean): void => {
-    const c = latest.current.build.chassis;
-    const ty = c.height * 0.5;
+    const bx = tiltBox(latest.current.build.chassis);
     const [az, polar] = VIEWS[view] ?? VIEWS.orbit;
-    place(az, polar, fitDist(c.width, c.height + 24, c.depth, az, polar), ty, animate);
+    place(az, polar, fitDist(bx.w, bx.h, bx.d, az, polar), bx.cy, animate, 0, bx.cz);
   };
   useEffect(() => {
     const c = ref.current;
@@ -981,9 +1036,9 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     c.smoothTime = 0.32; c.draggingSmoothTime = 0.12;
     if (!booted.current) {
       booted.current = true;
-      const cc = latest.current.build.chassis;
-      const dist = fitDist(cc.width, cc.height + 24, cc.depth, -52 * D2R, 34 * D2R);
-      place(-52 * D2R, 34 * D2R, dist * 1.35, cc.height * 0.5, false);
+      const bx = tiltBox(latest.current.build.chassis);
+      const dist = fitDist(bx.w, bx.h, bx.d, -52 * D2R, 34 * D2R);
+      place(-52 * D2R, 34 * D2R, dist * 1.35, bx.cy, false, 0, bx.cz);
       c.smoothTime = 0.85;
       goView(true);
       const t = setTimeout(() => { c.smoothTime = 0.32; }, 1800);
@@ -992,7 +1047,7 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     goView(true);
   }, [view, frameNonce]); // eslint-disable-line react-hooks/exhaustive-deps
   // gentle re-frame when the chassis size changes
-  const sizeKey = `${ch.width}:${ch.depth}:${ch.height}`;
+  const sizeKey = `${ch.width}:${ch.depth}:${ch.height}:${ch.tilt}:${feetOf(ch)}`;
   const lastSize = useRef(sizeKey);
   useEffect(() => {
     if (lastSize.current === sizeKey) return;
@@ -1004,11 +1059,12 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     const c = ref.current;
     if (!c) return;
     // zoom limits follow the fitted size: close enough to admire a knob, never through the surface, never so far the model is a dot
-    const d = fitDist(ch.width, ch.height + 24, ch.depth);
+    const bx = tiltBox(ch);
+    const d = fitDist(bx.w, bx.h, bx.d);
     lim.current = { min: Math.max(170, d * 0.24), max: d * 2.1 };
     c.minDistance = lim.current.min; c.maxDistance = lim.current.max;
     // the orbit target stays on the device, so panning or zooming to the cursor can never lose the model
-    c.setBoundary(new THREE.Box3(new THREE.Vector3(-ch.width / 2, 0, -ch.depth / 2), new THREE.Vector3(ch.width / 2, ch.height + 8, ch.depth / 2)));
+    c.setBoundary(new THREE.Box3(new THREE.Vector3(-ch.width / 2, Math.min(0, bx.y0), bx.z0), new THREE.Vector3(ch.width / 2, bx.y1 - 16, bx.z1)));
   }, [sizeKey, size.width, size.height]); // eslint-disable-line react-hooks/exhaustive-deps
   // the camera may not sit inside the device: the nearest allowed distance is where the view line leaves its bounding box
   useFrame(() => {
@@ -1021,7 +1077,8 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     if (dist < 1) return;
     camP.divideScalar(dist);
     let exit = Infinity;
-    if (camP.y > 1e-4) exit = Math.min(exit, (cc.height + 50 - camT.y) / camP.y);
+    const top = cc.tilt ? tiltBox(cc, 50).y1 : cc.height + 50;
+    if (camP.y > 1e-4) exit = Math.min(exit, (top - camT.y) / camP.y);
     if (Math.abs(camP.x) > 1e-4) exit = Math.min(exit, (Math.sign(camP.x) * (cc.width / 2 + 16) - camT.x) / camP.x);
     if (Math.abs(camP.z) > 1e-4) exit = Math.min(exit, (Math.sign(camP.z) * (cc.depth / 2 + 16) - camT.z) / camP.z);
     const need = Math.min(Math.max(lim.current.min, exit + 70), lim.current.max);
@@ -1058,7 +1115,8 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     const az = c.azimuthAngle, polar = 40 * D2R;
     const whole = fitDist(cc.width, cc.height + 24, cc.depth, az, polar);
     const part = fitDist(b.w + 170, 34, b.h + 130, az, polar, 0.72);
-    place(az, polar, Math.min(whole, Math.max(part, whole * 0.5, lim.current.min)), cc.height, true, b.x + b.w / 2 - cc.width / 2, b.y + b.h / 2 - cc.depth / 2);
+    const at = dev(b.x + b.w / 2 - cc.width / 2, cc.height, b.y + b.h / 2 - cc.depth / 2);
+    place(az, polar, Math.min(whole, Math.max(part, whole * 0.5, lim.current.min)), at.y, true, at.x, at.z);
   }, [focusNonce]); // eslint-disable-line react-hooks/exhaustive-deps
   // Engrave step: fly to the engraving whose card is open (top-ish, the text upright and readable)
   const engraveId = useEngraveFocus((s) => s.id);
@@ -1067,13 +1125,20 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     const c = ref.current;
     const e = latest.current.build.engravings.find((x) => x.id === engraveId);
     if (!c || !e) return;
-    if (performance.now() - engravePress.at < 600) return; // picked on the model: it is already in view
+    if (performance.now() - gesture.engravePress < 600) return; // picked on the model: it is already in view
     const cc = latest.current.build.chassis;
     const { w, h } = engravingSize(e);
-    const polar = 22 * D2R;
-    const whole = fitDist(cc.width, cc.height + 24, cc.depth, 0, polar);
-    const near = fitDist(Math.max(w + 240, 400), 12, h + 200, 0, polar, 0.74);
-    place(0, polar, Math.min(whole, Math.max(near, lim.current.min)), cc.height, true, e.x - cc.width / 2, e.y - cc.depth / 2);
+    // the camera faces the surface the text is on: from above for the top panel and part faces, square on for a wall or a side
+    const m = new THREE.Matrix4();
+    if (!surfaceMatrix(latest.current.build, surfaceOf(e), m)) return;
+    const n = new THREE.Vector3().setFromMatrixColumn(m, 1);
+    const at = deviceToWorld(cc, new THREE.Vector3(e.x, 0, e.y).applyMatrix4(m));
+    const flat = n.y > 0.5;
+    const az = flat ? 0 : Math.atan2(n.x, n.z), polar = flat ? 22 * D2R : 72 * D2R;
+    const bxs = tiltBox(cc);
+    const whole = fitDist(bxs.w, bxs.h, bxs.d, az, polar);
+    const near = flat ? fitDist(Math.max(w + 240, 400), 12, h + 200, 0, polar, 0.74) : fitDist(Math.max(w + 200, 320), Math.max(h + 90, cc.height + 40), 20, 0, polar, 0.74);
+    place(az, polar, Math.min(whole, Math.max(near, lim.current.min)), at.y, true, at.x, at.z);
   }, [engraveId, engraveThere]); // eslint-disable-line react-hooks/exhaustive-deps
   /* ---- round 7: guided focus (useStageFocus) ---- */
   const focusNonce7 = useStageFocus((s) => s.nonce);
@@ -1112,7 +1177,8 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     const c = ref.current;
     if (!t) {
       const [az, polar] = VIEWS[view] ?? VIEWS.orbit;
-      return { az, polar, dist: fitDist(cc.width, cc.height + 24, cc.depth, az, polar), x: 0, y: cc.height * 0.5, z: 0, swing: 30 * D2R };
+      const bx = tiltBox(cc);
+      return { az, polar, dist: fitDist(bx.w, bx.h, bx.d, az, polar), x: 0, y: bx.cy, z: bx.cz, swing: 30 * D2R };
     }
     const mods = t.moduleIds?.length ? res.modules.filter((m) => t.moduleIds!.includes(m.placed.id)) : [];
     const face = t.face ?? (mods.length && mods.every((m) => ((m as { face?: string }).face ?? 'top') === ((mods[0] as { face?: string }).face ?? 'top')) ? (((mods[0] as { face?: string }).face ?? 'top') as 'top' | 'front' | 'rear') : 'top');
@@ -1136,14 +1202,16 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
       const side = Math.abs(cx) < cc.width * 0.08 ? (Math.sin(cur) > 0.05 ? 1 : -1) : Math.sign(cx);
       const az = side * 24 * D2R, polar = 37 * D2R;
       const dist = Math.min(whole(az, polar), Math.max(fitDist(w + pad * 2, 30, h + pad * 2, az, polar, 0.74), nearest(cx, cc.height, cz, az, polar)));
-      return { az, polar, dist, x: cx, y: cc.height, z: cz, swing: 32 * D2R };
+      const at = dev(cx, cc.height, cz);
+      return { az, polar, dist, x: at.x, y: at.y, z: at.z, swing: 32 * D2R };
     }
     const rear = face === 'rear';
     const side = Math.abs(cx) < cc.width * 0.08 ? -1 : Math.sign(cx);
     const az = (rear ? Math.PI : 0) + (rear ? -1 : 1) * side * 16 * D2R, polar = 76 * D2R;
     const ty = THREE.MathUtils.clamp(cc.height - (y0 + y1) / 2, 0, cc.height), tz = (rear ? -1 : 1) * cc.depth / 2;
     const dist = Math.min(whole(az, polar), Math.max(fitDist(w + pad * 2, h + pad * 2, 20, az, polar, 0.7), nearest(cx, ty, tz, az, polar)));
-    return { az, polar, dist, x: cx, y: ty, z: tz, swing: 20 * D2R };
+    const at = dev(cx, ty, tz);
+    return { az, polar, dist, x: at.x, y: at.y, z: at.z, swing: 20 * D2R };
   };
   const firstFocus = useRef(true);
   useEffect(() => {
@@ -1210,21 +1278,39 @@ function Ground({ ch }: { ch: Chassis }) {
   const mat = basic('ground', { map: groundShadowTex(), transparent: true, opacity: 0.5, depthWrite: false, toneMapped: false });
   const glowRef = useRef<THREE.Mesh>(null!);
   const glow = basic('floorglow', { map: floorGlowTex(), color: '#6a70a8', transparent: true, opacity: 0, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending });
+  // tilted: a tight contact shadow under the front edge and a softer one under the bar of the rear legs
+  const frontRef = useRef<THREE.Mesh>(null!), rearRef = useRef<THREE.Mesh>(null!);
+  const contact = basic('ground:contact', { map: groundShadowTex(), transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
   const target = useRef(new THREE.Vector3()).current;
-  const FEET = bodyShape(ch).feetHeight;
+  const tmp = useRef(new THREE.Vector3()).current;
+  const FEET = feetOf(ch);
   const reflRef = useRef<THREE.Mesh>(null!);
   const reflLen = Math.max(20, ch.height * 0.85);
   const refl = basic(`floorrefl:${neverBlack(ch.color)}`, { map: floorReflectionTex(), color: neverBlack(ch.color), transparent: true, opacity: 0.2, depthWrite: false, toneMapped: false });
-  target.set((ch.width + (ch.sideCheeks !== 'none' ? 16 : 0)) * 1.76, 1, ch.depth * 1.76);
   useFrame((_, dt) => {
+    // the footprint of the slanted body on the desk: shorter front to back, and the high rear casts a wider, lighter shadow
+    const a = live.tilt, t = Math.min(1, a / 0.26);
+    const bx = tiltBox(ch, 0, a);
+    target.set((ch.width + (ch.sideCheeks !== 'none' ? 16 : 0)) * 1.76, 1, (a > 1e-4 ? bx.d : ch.depth) * (1.76 + 0.2 * t));
     if (easing.damp3(ref.current.scale, target, 0.18, Math.min(dt, 0.05))) wake();
-    mat.opacity = 0.85 - live.club * 0.45;
-    // studio: a faint reflection of the front wall on the floor (it fades out in club light, where the floor is dark)
-    refl.opacity = 0.2 * (1 - live.club);
+    ref.current.position.z = (a > 1e-4 ? bx.cz - t * ch.depth * 0.04 : 0) + 6;
+    const dark = Math.max(live.club, live.dark);
+    mat.opacity = (0.85 - dark * 0.45) * (1 - 0.34 * t);
+    const piv = tiltPivot(ch);
+    frontRef.current.visible = rearRef.current.visible = t > 0.02;
+    contact.opacity = (0.62 - dark * 0.3) * t;
+    frontRef.current.position.set(0, -FEET + 0.06, piv.z - 8);
+    frontRef.current.scale.set(ch.width * 1.22, 1, 74);
+    const leg = rearLeg(ch, a);
+    deviceToWorld(ch, tmp.set(0, 0, leg.z), a);
+    rearRef.current.position.set(0, -FEET + 0.06, tmp.z);
+    rearRef.current.scale.set(leg.x * 2 + 90, 1, 46);
+    // studio: a faint reflection of the front wall on the floor (it fades out in the dark, where the floor is dark, and under a tilted body)
+    refl.opacity = 0.2 * (1 - dark) * (1 - t);
     reflRef.current.visible = refl.opacity > 0.01;
     const g = glowRef.current;
-    g.visible = live.club > 0.01;
-    glow.opacity = live.club * 0.5;
+    g.visible = dark > 0.01;
+    glow.opacity = live.dark * 0.13;
     g.scale.set(ref.current.scale.x * 1.75, 1, ref.current.scale.z * 2.1);
   });
   return (
@@ -1233,6 +1319,8 @@ function Ground({ ch }: { ch: Chassis }) {
       <mesh ref={glowRef} geometry={FLAT} material={glow} position={[0, -FEET + 0.02, 0]} renderOrder={-2} visible={false} />
       <mesh ref={reflRef} geometry={FLAT} material={refl} position={[0, -FEET + 0.07, ch.depth / 2 + reflLen / 2 + FEET * 0.5]} scale={[ch.width - 4, 1, reflLen]} renderOrder={0} userData={{ ns: 1 }} />
       <mesh ref={ref} geometry={FLAT} material={mat} position={[0, -FEET + 0.05, 6]} scale={[ch.width * 1.76, 1, ch.depth * 1.76]} renderOrder={-1} />
+      <mesh ref={frontRef} geometry={FLAT} material={contact} visible={false} renderOrder={-1} userData={{ ns: 1 }} />
+      <mesh ref={rearRef} geometry={FLAT} material={contact} visible={false} renderOrder={-1} userData={{ ns: 1 }} />
     </>
   );
 }
@@ -1241,12 +1329,22 @@ function Scene() {
   const r = useResolved();
   const ch = r.build.chassis;
   const tilt = useRef<THREE.Group>(null!);
-  useLayoutEffect(() => { stageHandles.body = tilt.current; return () => { stageHandles.body = null; }; }, []);
+  const device = useRef<THREE.Group>(null!);
+  const latestR = useRef<ResolvedBuild | null>(r);
+  latestR.current = r;
+  // round 8: the handle every pointer helper works in is the device group itself (the body's own frame), so tilt, feet and the pivot never leak into drag maths
+  useLayoutEffect(() => { stageHandles.body = device.current; return () => { stageHandles.body = null; }; }, []);
+  const pivot = tiltPivot(ch);
+  const first = useRef(true);
   useFrame((_, dt) => {
-    const a = easing.damp(tilt.current.rotation, 'x', ch.tilt * D2R, 0.2, Math.min(dt, 0.05));
-    const b = easing.damp(tilt.current.position, 'z', ch.depth / 2, 0.18, Math.min(dt, 0.05));
-    const c = easing.damp(tilt.current.children[0].position, 'z', -ch.depth / 2, 0.18, Math.min(dt, 0.05));
-    if (a || b || c) wake();
+    const t = tilt.current, d = device.current, k = Math.min(dt, 0.05);
+    if (first.current) { first.current = false; t.rotation.x = tiltRad(ch); t.position.set(0, pivot.y, pivot.z); d.position.set(0, -pivot.y, -pivot.z); }
+    // the body turns about the front edge of its front feet, so they stay on the desk while the rear lifts
+    const a = reducedMotion() ? (t.rotation.x !== tiltRad(ch) ? ((t.rotation.x = tiltRad(ch)), true) : false) : easing.damp(t.rotation, 'x', tiltRad(ch), 0.2, k);
+    const b = easing.damp(t.position, 'z', pivot.z, 0.18, k), b2 = easing.damp(t.position, 'y', pivot.y, 0.18, k);
+    const c = easing.damp(d.position, 'z', -pivot.z, 0.18, k), c2 = easing.damp(d.position, 'y', -pivot.y, 0.18, k);
+    live.tilt = t.rotation.x;
+    if (a || b || c || b2 || c2) { wake(); touchShadows(0.3); }
   });
   useEffect(() => { wake(3); });
   return (
@@ -1267,11 +1365,14 @@ function Scene() {
         <Lightformer form="rect" intensity={0.55} color="#f1f1f5" position={[0, -6, 0]} rotation-x={-Math.PI / 2} scale={[30, 30, 1]} />
       </Environment>
       <CameraRig r={r} />
+      <ContextPointer resolved={latestR} />
+      <DarkRoom />
       <Ground ch={ch} />
-      <group ref={tilt} position={[0, 0, ch.depth / 2]}>
-        <group position={[0, 0, -ch.depth / 2]}>
+      <group ref={tilt}>
+        <group ref={device}>
           <ChassisBody r={r} />
           <Modules r={r} />
+          <SurfaceLayer r={r} />
         </group>
       </group>
     </>
@@ -1281,15 +1382,17 @@ function Scene() {
 const BACKDROP = {
   studio: 'radial-gradient(ellipse 90% 80% at 50% 42%, #ffffff 0%, #f5f5f7 46%, #e3e3e9 100%)',
   // R7: a touch of light behind the model, so a black body never melts into the backdrop
-  club: 'radial-gradient(ellipse 90% 80% at 50% 46%, #2b2c3a 0%, #13131a 52%, #060608 100%)',
+  club: 'radial-gradient(ellipse 90% 80% at 50% 46%, #191a22 0%, #0b0b10 52%, #020203 100%)',
 };
 
 export default function Stage() {
   const stage = useBuilder((s) => s.stage);
+  const uiDark = useUi((s) => (s as { dark?: unknown }).dark === true);
+  const dark = stage === 'club' || uiDark;
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: '#f5f5f7', touchAction: 'none', userSelect: 'none' }}>
       <div style={{ position: 'absolute', inset: 0, background: BACKDROP.studio }} />
-      <div style={{ position: 'absolute', inset: 0, background: BACKDROP.club, opacity: stage === 'club' ? 1 : 0, transition: 'opacity 0.9s ease' }} />
+      <div style={{ position: 'absolute', inset: 0, background: BACKDROP.club, opacity: dark ? 1 : 0, transition: 'opacity 0.4s ease' }} />
       <Canvas
         style={{ position: 'absolute', inset: 0, touchAction: 'none' }}
         dpr={[1, 2]}
@@ -1297,7 +1400,7 @@ export default function Stage() {
         shadows="percentage"
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         camera={{ fov: 30, near: 20, far: 12000, position: [-900, 900, 1400] }}
-        onPointerMissed={(e) => { if (e.type === 'click' && performance.now() - drag.justDragged > 250 && !usePlay.getState().enabled) useBuilder.getState().select(null); }}
+        onPointerMissed={(e) => { if (e.type === 'click' && performance.now() - gesture.justDragged > 250 && !usePlay.getState().enabled) useBuilder.getState().select(null); }}
       >
         <Scene />
       </Canvas>

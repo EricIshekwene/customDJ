@@ -2,6 +2,9 @@ import { useEffect } from 'react';
 import { GRID } from '../core/arrange';
 import { useBuilder } from '../core/store';
 import { usePlay } from '../play/store';
+import { useTools } from './command/state';
+import { openMenuAt } from './menu/MoreButton';
+import { toggleDark } from './theme/theme';
 import { removeWithToast } from './Toast';
 import { useUi } from './uiState';
 
@@ -26,13 +29,41 @@ const ARROWS: Record<string, [number, number]> = {
 
 /**
  * With a part selected and focus outside a text field: Delete/Backspace removes (with undo), arrows nudge one grid step
- * (2 mm, the smallest move the store keeps), Shift+arrows 10 mm, R rotates. Always: Cmd/Ctrl+Z undo, Shift+Cmd/Ctrl+Z redo, Esc closes sheets or deselects.
+ * (2 mm, the smallest move the store keeps), Shift+arrows 10 mm, R rotates. Cmd/Ctrl+K or / opens search, D switches dark mode,
+ * the menu key or Shift+F10 opens the part menu. Always: Cmd/Ctrl+Z undo, Shift+Cmd/Ctrl+Z redo, Esc closes sheets or deselects.
  */
 export function useShortcuts(): void {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const s = useBuilder.getState();
       const ui = useUi.getState();
+      const tools = useTools.getState();
+      const mod = e.metaKey || e.ctrlKey;
+      // search to edit: Cmd/Ctrl+K anywhere, "/" when no field has focus
+      if ((mod && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') || (e.key === '/' && !mod && !e.altKey && !isTyping(e.target))) {
+        e.preventDefault();
+        if (tools.paletteOpen) tools.closePalette(); else tools.openPalette();
+        return;
+      }
+      if (tools.paletteOpen) return; // the palette owns the keyboard while it is open
+      // the menu key, or Shift+F10: the same menu as a right-click, for the focused row or the selected part
+      if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) {
+        const el = e.target instanceof HTMLElement ? e.target : null;
+        const row = el?.closest<HTMLElement>('[data-menu-kind]');
+        const kind = row?.dataset.menuKind;
+        if (row && (kind === 'part' || kind === 'engraving' || kind === 'body')) {
+          e.preventDefault();
+          openMenuAt({ kind, id: row.dataset.menuId || undefined }, row);
+        } else if (el && s.selectedModuleId && !isTyping(el) && el.closest('.stage-canvas, .inspector, .panel-body')) {
+          e.preventDefault();
+          openMenuAt({ kind: 'part', id: s.selectedModuleId }, el.closest<HTMLElement>('.stage-canvas') ? el : (el.closest<HTMLElement>('button, [tabindex]') ?? el));
+        } else if (el?.closest('.stage-canvas')) {
+          e.preventDefault();
+          openMenuAt({ kind: 'body', surface: 'top' }, el);
+        }
+        return;
+      }
+      if (tools.menu) return; // the open menu handles its own keys
       if (e.key === 'Escape') {
         if (e.defaultPrevented) return;
         if (ui.catalogOpen || ui.issuesOpen) ui.closeSheets();
@@ -41,10 +72,14 @@ export function useShortcuts(): void {
         return;
       }
       if (isTyping(e.target)) return;
-      const mod = e.metaKey || e.ctrlKey;
       if (mod && e.key.toLowerCase() === 'z') {
         e.preventDefault();
         if (e.shiftKey) s.redo(); else s.undo();
+        return;
+      }
+      // D: dark mode (the old club lighting key), unless Play mode is using the keyboard
+      if (!mod && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'd' && !usePlay.getState().enabled && !usesArrows(e.target)) {
+        toggleDark();
         return;
       }
       const id = s.selectedModuleId;

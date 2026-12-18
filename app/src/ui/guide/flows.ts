@@ -14,7 +14,11 @@
  */
 import type { BaseKind, Params } from '../../core/types';
 
-export type ChapterWidget = 'decks' | 'channels' | 'sockets' | 'addon-kind';
+export type ChapterWidget = 'decks' | 'channels' | 'sockets' | 'addon-kind' | 'body' | 'finish' | 'engraving';
+
+/** The three parts of the Build step, shown as groups in the chapter rail. */
+export type ChapterGroup = 'shape' | 'parts' | 'style';
+export const GROUP_LABEL: Record<ChapterGroup, string> = { shape: 'Shape', parts: 'Parts', style: 'Style' };
 
 export interface ChapterAdd {
   /** catalog module type to offer when the chapter has none of it */
@@ -30,6 +34,8 @@ export interface ChapterDef {
   id: string;
   /** plain title, also the label in the chapter nav */
   title: string;
+  /** which part of the Build step it belongs to (missing = 'parts') */
+  group?: ChapterGroup;
   /** one coaching sentence written for this kind of gear */
   coach: string;
   /** module types the chapter covers: these get the camera and the highlight */
@@ -282,7 +288,128 @@ const addon: FlowDef = {
   ],
 };
 
-export const FLOWS: Record<BaseKind, FlowDef> = { controller, player, mixer, turntable, addon };
+/* ------------------------------------------------------------------ */
+/* Round 8: one Build step. Body first, Finish and Engraving last.      */
+/* ------------------------------------------------------------------ */
+
+/** ids of the chapters every flow has */
+export const BODY = 'body';
+export const FINISH = 'finish';
+export const ENGRAVING = 'engraving';
+
+/** The groups of the Body chapter. Their order and their words change with the kind of gear. */
+export type BodyGroup = 'size' | 'slim' | 'tilt' | 'feet' | 'rear' | 'ends' | 'corners' | 'panels';
+
+export interface BodyCopy {
+  /** the coaching sentence of the Body chapter */
+  coach: string;
+  /** which group comes first for this kind of gear */
+  order: BodyGroup[];
+  /** title and one line per group, where the usual words do not fit this kind of gear */
+  words: Partial<Record<BodyGroup, { title: string; hint: string }>>;
+  /** the two ends of the thickness slider */
+  slimEnds: [string, string];
+}
+
+const BODY_WORDS: Record<BodyGroup, { title: string; hint: string }> = {
+  size: { title: 'Size', hint: 'How wide and how deep. The parts have to fit inside.' },
+  slim: { title: 'How slim', hint: 'A slim body looks sharp and travels light. A chunky one has room for bigger sockets.' },
+  tilt: { title: 'Tilt', hint: 'Slopes the whole unit: the back edge rises, the front edge stays on the table.' },
+  feet: { title: 'Feet and legs', hint: 'What it stands on, and how far it sits off the table.' },
+  rear: { title: 'Raised rear', hint: 'A taller band along the back, for a screen you can read from where you stand.' },
+  ends: { title: 'Ends', hint: 'What finishes the left and right end of the body.' },
+  corners: { title: 'Corners', hint: 'Seen from above: sharp like a rack unit, or soft like a toy.' },
+  panels: { title: 'Panels', hint: 'The top can be one plate, or split into panels with seams, recessed or raised.' },
+};
+
+const BODY_COPY: Record<BaseKind, BodyCopy> = {
+  controller: {
+    coach: 'The shell everything sits in. Set how big it is, how slim, and how it stands on the table.',
+    order: ['size', 'slim', 'tilt', 'feet', 'panels', 'ends', 'rear', 'corners'],
+    words: { panels: { title: 'Panels', hint: 'Deck, mixer, deck: split the top into panels, sink the mixer or lift the decks.' } },
+    slimEnds: ['Slim', 'Chunky'],
+  },
+  player: {
+    coach: 'A player is a box with a screen you read from above. Start with its footprint and the raised screen band.',
+    order: ['size', 'rear', 'tilt', 'slim', 'feet', 'ends', 'corners', 'panels'],
+    words: {
+      rear: { title: 'Raised screen band', hint: 'Club players carry the screen on a raised band at the back.' },
+      feet: { title: 'Feet', hint: 'Tall feet clear the cables that run under a player in a booth.' },
+    },
+    slimEnds: ['Slim', 'Chunky'],
+  },
+  mixer: {
+    coach: 'A mixer sits between two players, so its width is set by the channels. Choose the slant of the top and what is on its ends.',
+    order: ['size', 'tilt', 'ends', 'slim', 'feet', 'panels', 'rear', 'corners'],
+    words: {
+      tilt: { title: 'Slanted top', hint: 'A few degrees toward you makes the far knobs easier to reach and read.' },
+      ends: { title: 'Ends and rack ears', hint: 'Rails read as rack ears for a flight case. Handles make it easy to lift out.' },
+      slim: { title: 'How deep the box is', hint: 'A battle mixer is tall and solid. A slim one drops into a bag.' },
+    },
+    slimEnds: ['Slim', 'Tall'],
+  },
+  turntable: {
+    coach: 'The plinth is what keeps the needle steady. A thick, heavy one on soft feet shrugs off footsteps and bass.',
+    order: ['slim', 'feet', 'size', 'corners', 'ends', 'tilt', 'panels', 'rear'],
+    words: {
+      slim: { title: 'Plinth thickness', hint: 'Thicker is heavier and steadier. Thin looks light but passes more rumble.' },
+      feet: { title: 'Isolation feet', hint: 'Tall soft feet keep the bass in the room out of the needle.' },
+      tilt: { title: 'Tilt', hint: 'A turntable plays level. Leave this flat unless it sits on a slanted stand.' },
+      ends: { title: 'Ends', hint: 'Wood cheeks are the classic hi-fi look.' },
+    },
+    slimEnds: ['Thin plinth', 'Thick plinth'],
+  },
+  addon: {
+    coach: 'A small box that lives beside your main gear. Set the angle it stands at first, then make it as small as the controls allow.',
+    order: ['tilt', 'feet', 'size', 'slim', 'corners', 'ends', 'panels', 'rear'],
+    words: {
+      tilt: { title: 'Stand angle', hint: 'How far it leans toward you, like a small desk stand.' },
+      feet: { title: 'Feet and stand legs', hint: 'Rear legs prop it up at the angle you set.' },
+      size: { title: 'Size', hint: 'Small enough to sit above a deck. The controls have to fit inside.' },
+    },
+    slimEnds: ['Slim', 'Chunky'],
+  },
+};
+
+/** The Body chapter's words and order for a kind of gear, every group filled in. */
+export function bodyCopy(base: BaseKind): BodyCopy & { words: Record<BodyGroup, { title: string; hint: string }> } {
+  const c = BODY_COPY[base] ?? BODY_COPY.controller;
+  return { ...c, words: { ...BODY_WORDS, ...c.words } };
+}
+
+/** Settings that live in the Body chapter and in the Finish chapter (for goTo and the search palette). */
+export const BODY_PARAMS: ReadonlySet<string> = new Set([
+  'width', 'depth', 'size', 'height', 'slim', 'slimness', 'thickness', 'tilt', 'feet', 'feetHeight', 'legs', 'rearLegs',
+  'rearRise', 'rearRiseDepth', 'rearRiseShape', 'endCaps', 'ends', 'sideCheeks', 'corner', 'corners', 'sections', 'panels',
+]);
+export const FINISH_PARAMS: ReadonlySet<string> = new Set([
+  'material', 'finish', 'color', 'colour', 'faceMaterial', 'faceFinish', 'faceColor', 'skin', 'pattern', 'colorA', 'colorB', 'scale',
+  'cheekColor', 'cheeks', 'capColor', 'buttonColor', 'padColor', 'legends', 'legendColor', 'accent', 'glow', 'dark', 'lighting',
+]);
+
+function bodyChapter(base: BaseKind): ChapterDef {
+  return {
+    id: BODY, title: 'Body', group: 'shape', coach: bodyCopy(base).coach, types: [], choices: {}, widget: 'body',
+    focus: { whole: true }, done: 'visited', doneText: 'Done when the body is the size and shape you want.',
+  };
+}
+const FINISH_CHAPTER: ChapterDef = {
+  id: FINISH, title: 'Finish', group: 'style', coach: 'Materials, colours and light. Everything updates on the model as you choose.',
+  types: [], choices: {}, widget: 'finish', focus: { whole: true }, done: 'visited', doneText: 'Done when it looks like yours.',
+};
+const ENGRAVING_CHAPTER: ChapterDef = {
+  id: ENGRAVING, title: 'Engraving', group: 'style', coach: 'Sign your work. Pick a surface first, then type.',
+  types: [], choices: {}, widget: 'engraving', focus: { whole: true }, done: 'visited', doneText: 'Done when it carries your name, or stays clean.',
+};
+
+/** A flow with the chapters every kind of gear shares: Body first, then its own part chapters, then Finish and Engraving. */
+function withEnds(flow: FlowDef): FlowDef {
+  return { ...flow, chapters: [bodyChapter(flow.base), ...flow.chapters.map((c) => ({ ...c, group: 'parts' as const })), FINISH_CHAPTER, ENGRAVING_CHAPTER] };
+}
+
+export const FLOWS: Record<BaseKind, FlowDef> = {
+  controller: withEnds(controller), player: withEnds(player), mixer: withEnds(mixer), turntable: withEnds(turntable), addon: withEnds(addon),
+};
 
 /** The flow for a base. An unknown base (a future kind of gear) gets the controller flow rather than nothing. */
 export function flowFor(base: BaseKind): FlowDef {

@@ -219,6 +219,8 @@ function connector(c: PanelConnector['connector']): Bag {
       b.plastic.push(paint(plate(24.4, 16.4, 1.6, 0, 0.1), HOLE));
       for (const dx of [-7, 0, 7]) b.metal.push(paint(box(2, 5.6, 0.1, 1.9, dx, dx === 0 ? 3 : -1.6), SILVER));
       break;
+    // 5-pin DIN (MIDI): a 15 mm round metal shell, a dark insert and the five contacts on an arc
+    case 'midi-din': b.metal.push(paint(rev([[7.6, 0], [7.6, 1.1], [6.9, 1.6], [6.3, 1.6], [6.3, 0.3], [0, 0.3]], 20), NICKEL)); b.plastic.push(paint(cyl(6.2, 0.2, 0.34, 20), '#0d0d0f')); for (let i = 0; i < 5; i++) { const a = (-150 + i * 30) * (Math.PI / 180) + Math.PI; b.metal.push(paint(cyl(0.55, 0.3, 0.5, 6, Math.cos(a) * 3.6, -Math.sin(a) * 3.6), GOLD)); } b.plastic.push(paint(box(1.6, 1.2, 0.2, 0.5, 0, -5.4), '#0d0d0f')); break;
     case 'dc-in': b.plastic.push(paint(rev([[5, 0], [5, 1.2], [4.5, 1.7], [3.2, 1.7], [3.2, 0.3], [0, 0.3]], 16), '#141416')); b.metal.push(paint(cyl(0.95, 0.3, 1.7, 8), SILVER)); break;
     case 'ground-post': b.metal.push(paint(rev([[4.3, 0], [4.3, 0.8], [3.3, 0.8], [3.3, 1.3], [4, 1.8], [4, 5.6], [3.4, 6.2], [0, 6.2]], 14), NICKEL)); break;
   }

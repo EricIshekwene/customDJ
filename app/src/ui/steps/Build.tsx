@@ -6,14 +6,14 @@ import type { ResolvedModule } from '../../core/types';
 import { fixesOf, useCheck } from '../check';
 import type { LabelledFix, RichChecklistItem, RichIssue } from '../check';
 import { Section, StepTitle } from '../controls/Section';
-import { IconCheck, IconChevronDown, IconChevronRight, IconDuplicate, IconFit, IconList, IconPlus, IconSparkle, IconTarget, IconTrash, PartGlyph } from '../icons';
+import { IconCheck, IconChevronDown, IconChevronRight, IconDuplicate, IconFit, IconPlus, IconSparkle, IconTarget, IconTrash, PartGlyph } from '../icons';
 import Inspector from '../Inspector';
 import { beginPartDrag } from '../dragPart';
 import { applyFixWithToast, autoArrangeWithToast, estimateMove, fitBodyWithToast, plainName, removeWithToast, showUndoToast } from '../Toast';
 import { useUi } from '../uiState';
 import { PlayLock } from '../PlayLock';
 import { useTapWord } from '../pointerWords';
-import { ChapterNav, ChapterView } from '../guide/Chapters';
+import { BuildRail, ChapterView } from '../guide/Chapters';
 import { ALL_PARTS, singleDeck } from '../guide/flows';
 import { cancelFocus, focusStage, glowParts } from '../guide/focus';
 import { useGuide } from '../guide/state';
@@ -180,11 +180,19 @@ function ModuleRow({ module, selected }: { module: ResolvedModule; selected: boo
           <button type="button" className="icon-btn" aria-label={`Duplicate ${def.name}`} title="Duplicate" onClick={() => duplicatePart(module)}><IconDuplicate size={16} /></button>
           <button type="button" className="icon-btn" data-danger aria-label={`Remove ${def.name}`} title="Remove" onClick={() => removeWithToast(placed.id)}><IconTrash size={16} /></button>
         </div>
-        <IconChevronDown size={16} className="chev module-chev" data-open={selected} />
+        {/* a real button: it opens and closes this card every time (it used to be a picture beside the row's button) */}
+        <button
+          type="button" className="icon-btn card-toggle" aria-expanded={selected} aria-controls={`part-card-${placed.id}`}
+          aria-label={selected ? `Close ${def.name}` : `Open ${def.name}`} title={selected ? 'Close' : 'Open'}
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => { e.stopPropagation(); if (selected) a.select(null); else a.focusModule(placed.id); }}
+        >
+          <IconChevronDown size={16} className="chev" data-open={selected} />
+        </button>
       </div>
       <AnimatePresence initial={false}>
         {selected && (
-          <motion.div className="module-inspector" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
+          <motion.div className="module-inspector" id={`part-card-${placed.id}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
             <Inspector module={module} />
           </motion.div>
         )}
@@ -266,16 +274,20 @@ function AllParts() {
   );
 }
 
-/** One line under "Layout." per kind of gear. */
+/** One line under "Build." per kind of gear. */
 const TAIL: Record<string, string> = {
-  controller: 'Build your controller, one part at a time.',
-  player: 'Build your player, one part at a time.',
-  mixer: 'Build your mixer, one part at a time.',
-  turntable: 'Build your turntable, one part at a time.',
-  addon: 'Build your add-on, one part at a time.',
+  controller: 'Shape, parts and style of your controller.',
+  player: 'Shape, parts and style of your player.',
+  mixer: 'Shape, parts and style of your mixer.',
+  turntable: 'Shape, parts and style of your turntable.',
+  addon: 'Shape, parts and style of your add-on.',
 };
 
-export default function LayoutStep() {
+/**
+ * The Build step (round 8): what used to be Layout, Look and Engrave, as one guided sequence of chapters.
+ * Body, then the part chapters of this kind of gear, then Finish, Engraving and the full parts list.
+ */
+export default function BuildStep() {
   const chapters = useChapters();
   const { base, key, list, current, index, dir, go } = chapters;
   const selectedId = useBuilder((s) => s.selectedModuleId);
@@ -332,21 +344,18 @@ export default function LayoutStep() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const inAll = current === ALL_PARTS;
+  const partChapters = list.filter((c) => (c.def.group ?? 'parts') === 'parts');
+  const partNumber = Math.max(1, partChapters.findIndex((c) => c.def.id === current) + 1);
+  const partTotal = partChapters.length;
+  // the Body, Finish and Engraving chapters move the camera themselves, control by control
+  const ownCamera = Boolean(live && (live.def.widget === 'body' || live.def.widget === 'finish' || live.def.widget === 'engraving'));
   return (
     <PlayLock>
-      <div className="guide">
+      <div className="guide" data-chapter={current} data-own-camera={ownCamera}>
       <div className="guide-top">
-        <StepTitle lead="Layout." tail={TAIL[base] ?? TAIL.controller} />
-        <button
-          type="button" className="btn btn-small btn-fill guide-all" aria-pressed={inAll}
-          title={inAll ? 'Back to the guided chapters' : 'The full parts list, add a part, drag and drop'}
-          onClick={() => go(inAll ? list[0]?.def.id ?? ALL_PARTS : ALL_PARTS)}
-        >
-          <IconList size={15} />{inAll ? 'Guide' : 'All parts'}
-        </button>
+        <StepTitle lead="Build." tail={TAIL[base] ?? TAIL.controller} />
       </div>
-      <ChapterNav chapters={chapters} />
+      <BuildRail chapters={chapters} />
       <div className="chapter-clip">
         <AnimatePresence mode="wait" initial={false} custom={dir}>
           <motion.div
@@ -358,7 +367,7 @@ export default function LayoutStep() {
             }}
             initial="enter" animate="center" exit="exit" transition={{ duration: reduce ? 0.01 : 0.2, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            {live ? <ChapterView chapter={live} number={index + 1} total={list.length} /> : <AllParts />}
+            {live ? <ChapterView chapter={live} number={partNumber} total={partTotal} /> : <AllParts />}
           </motion.div>
         </AnimatePresence>
       </div>

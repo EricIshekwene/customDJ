@@ -3,7 +3,7 @@
 This is the documented truth of what the builder accepts, flags and merely notes. It mirrors the code in
 `app/src/core/rules/` exactly: every rule id, when it runs, its severity and its fix. If you change a rule, change
 this page (the test "has unique rule ids" pins the count).
-Rewritten 2026-12-17 for round 7. 65 rules.
+Rewritten 2026-12-17 for round 7. 66 rules. Round 8 added `body.tilt-support`.
 
 ## The bar
 
@@ -127,11 +127,12 @@ the DJ sees it, y down from the wall's top edge). A wall part is only ever check
 | `fit.overlap` | top: two part rectangles overlap AND their controls collide (real footprints, round controls as circles, 1 mm clearance, labels ignored; a part with no control collides by its rectangle). Wall: two parts on the same wall overlap by their rectangles | error | top: tidy the layout. Wall: none (slide one away) |
 | `fit.shared-space` | top: part rectangles overlap but no control collides (keys tucked beside a round platter). One row for the whole build | info | none ("These parts share space. Fine if it is what you want.") |
 | `fit.wall-bounds` | a front or rear part is outside the usable band of its wall (`wallSize`) | error | move it back onto the wall; when it is taller than the wall: make the body N mm tall; wider than the wall: none |
-| `fit.sockets` | the sockets do not fit the rear wall: `socketsFit(build)` from `defaults` or `system` when it exists, else tallest socket (table in section 6) plus 4 mm against the body height | error / info | make the body N mm tall |
+| `fit.sockets` | the tallest socket on the front or rear wall is taller than that wall's usable height: `socketsFit(build)` from `core/system` | error / info | make the body N mm tall (`minHeight`) |
+| `body.tilt-support` | round 8: `chassis.tilt` above 0 and `rearLegs: 'none'` (rear legs fit themselves by default, so this needs the person to switch them off) | warning | add rear legs / use a wedge / make it flat |
 | `fit.too-big` | wider than 900 mm or deeper than 500 mm | info | shrink the chassis to fit (when that changes it) |
 | `fit.unused-space` | chassis area more than 15% over the fitted size | info | shrink the chassis to fit |
 | `fit.heavy` | estimated weight over 12 kg | info | none |
-| `fit.engraving-off-plate` | an engraving's text runs off the faceplate | warning | shrink it to fit, or move it back |
+| `fit.engraving-off-plate` | an engraving's text runs off the faceplate (round 8: `'top'` engravings only; other surfaces are clamped by the store) | warning | shrink it to fit, or move it back |
 | `fit.engraving-hidden` | a control of a top part sits on an engraving | warning | move it (and shrink it) to free space, when there is room |
 | `look.engraving-contrast` | inked text close to the surface colour: warning. Plain engraving on a dark surface: info | warning / info as stated | use a light or dark colour; fill it with a light colour |
 

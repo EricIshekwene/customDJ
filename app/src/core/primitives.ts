@@ -12,7 +12,7 @@ export const FADER_BODY = 16;
 export function primExtent(p: Primitive): { w: number; h: number } {
   switch (p.kind) {
     case 'button': return { w: p.w, h: p.h };
-    case 'pad': return { w: p.size, h: p.size };
+    case 'pad': return { w: p.w ?? p.size, h: p.h ?? p.size };
     case 'knob':
     case 'encoder': return { w: p.diameter, h: p.diameter };
     case 'fader': {

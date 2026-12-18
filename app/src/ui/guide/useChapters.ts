@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
 import { useBuilder, useResolved } from '../../core/store';
 import type { BaseKind, ResolvedBuild, ResolvedModule } from '../../core/types';
-import { ALL_PARTS, flowFor } from './flows';
-import type { ChapterDef, FlowDef } from './flows';
+import type { StepId } from '../../core/store';
+import { ALL_PARTS, BODY, ENGRAVING, FINISH, flowFor } from './flows';
+import type { ChapterDef, ChapterGroup, FlowDef } from './flows';
 import { useGuide } from './state';
 
 export interface LiveChapter {
@@ -24,7 +25,7 @@ export function chaptersOf(flow: FlowDef, r: ResolvedBuild, seen: Record<string,
     const deckParts = r.modules.some((m) => m.def.scope === 'deck');
     const has = def.widget === 'decks' ? deckParts
       : def.widget === 'addon-kind' ? r.modules.length > 0
-        : def.widget === 'sockets' ? true
+        : def.widget === 'sockets' || def.widget === 'body' || def.widget === 'finish' || def.widget === 'engraving' ? true
           : modules.length > 0;
     // a build that follows a real unit only walks through what that unit has
     if (fromRealUnit && !has) continue;
@@ -32,6 +33,26 @@ export function chaptersOf(flow: FlowDef, r: ResolvedBuild, seen: Record<string,
     out.push({ def, modules, done: def.done === 'visited' ? visited : has && visited });
   }
   return out;
+}
+
+/**
+ * The store still has three step ids for what is now one Build step ('layout', 'look', 'engrave'): the stage and
+ * the build check read them. The open chapter decides which one is set: the Engraving chapter is 'engrave' (the
+ * stage then lets engravings be picked and dragged and holds the parts still), every other chapter is 'layout'.
+ * 'look' is only ever set from outside (an old link, a build-check row): Panel.tsx turns it into the Finish chapter.
+ */
+export function stepOfChapter(id: string): StepId {
+  return id === ENGRAVING ? 'engrave' : 'layout';
+}
+/** True for the three store steps that are the Build step. */
+export const isBuildStep = (step: StepId): boolean => step === 'layout' || step === 'look' || step === 'engrave';
+
+/** Which group of the rail a chapter id belongs to. */
+export function groupOf(c: { list: LiveChapter[] }, id: string): ChapterGroup | 'all' {
+  if (id === ALL_PARTS) return 'all';
+  if (id === BODY) return 'shape';
+  if (id === FINISH || id === ENGRAVING) return 'style';
+  return c.list.find((x) => x.def.id === id)?.def.group ?? 'parts';
 }
 
 export interface Chapters {
@@ -64,7 +85,12 @@ export function useChapters(): Chapters {
     const ids = [...list.map((c) => c.def.id), ALL_PARTS];
     const current = stored && ids.includes(stored) ? stored : ids[0];
     const index = ids.indexOf(current);
-    const go = (id: string): void => useGuide.getState().setChapter(key, id, ids.indexOf(id) >= index ? 1 : -1);
+    const go = (id: string): void => {
+      useGuide.getState().setChapter(key, id, ids.indexOf(id) >= index ? 1 : -1);
+      // the store step follows the chapter (see stepOfChapter), but only inside the Build step
+      const b = useBuilder.getState();
+      if (isBuildStep(b.step) && b.step !== stepOfChapter(id)) b.setStep(stepOfChapter(id));
+    };
     return { base, key, flow, list, current, index, dir, go, nextId: ids[index + 1] ?? null, prevId: index > 0 ? ids[index - 1] : null };
   }, [base, key, resolved, seen, stored, dir]);
 }

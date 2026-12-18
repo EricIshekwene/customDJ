@@ -69,6 +69,7 @@ if (rec && build) {
   const lp = layoutProblems(build);
   say(lp.overlaps.length ? `OVERLAPS (${lp.overlaps.length}):` : 'Overlaps: none');
   for (const o of lp.overlaps) say(`  - #${o.a} ${o.aType} and #${o.b} ${o.bType} share ${o.w} x ${o.h} mm`);
+  if (lp.tucked.length) say(`Tucked (footprints overlap, controls clear, allowed): ${lp.tucked.length} pairs, for example ${lp.tucked.slice(0, 3).map((o) => `#${o.a} ${o.aType} / #${o.b} ${o.bType}`).join('; ')}`);
   say(lp.outside.length ? `OUTSIDE THE BODY (${lp.outside.length}):` : 'Outside the body: none');
   for (const o of lp.outside) say(`  - #${o.index} ${o.type}: ${[o.left && `${o.left} mm past the left edge`, o.right && `${o.right} mm past the right edge`, o.back && `${o.back} mm past the back edge`, o.front && `${o.front} mm past the front edge`].filter(Boolean).join(', ')}`);
   let errors = 0;
@@ -88,9 +89,9 @@ if (rec && build) {
   if (mode === 'topview' && env.LIB_FLAGSHIP_STARTER === '1') {
     const starter: FlagshipFile = {
       id, base: build.base,
-      body: { width: c.width, depth: c.depth, height: c.height, corner: c.corner, material: c.material, finish: c.finish, color: c.color, faceColor: c.faceColor, faceMaterial: c.faceMaterial, faceFinish: c.faceFinish },
+      body: { width: c.width, depth: c.depth, height: c.height, corner: c.corner, material: c.material, finish: c.finish, color: c.color, faceColor: c.faceColor, faceMaterial: c.faceMaterial, faceFinish: c.faceFinish, ...(c.sections?.length ? { sections: c.sections } : {}), ...(c.endCaps ? { endCaps: c.endCaps } : {}), ...(c.feet ? { feet: c.feet } : {}), ...(c.feetHeight !== undefined ? { feetHeight: c.feetHeight } : {}) },
       look: build.look, system: build.system,
-      parts: build.modules.map((m) => ({ type: m.type, ...(m.deck ? { deck: m.deck } : {}), ...(m.channel ? { channel: m.channel } : {}), params: m.params, x: m.x, y: m.y, ...(m.rot ? { rot: m.rot } : {}), ...(m.mirrored ? { mirrored: true } : {}) })),
+      parts: build.modules.map((m) => ({ type: m.type, ...(m.deck ? { deck: m.deck } : {}), ...(m.channel ? { channel: m.channel } : {}), params: m.params, x: m.x, y: m.y, ...(m.rot ? { rot: m.rot } : {}), ...(m.mirrored ? { mirrored: true } : {}), ...(m.face && m.face !== 'top' ? { face: m.face } : {}) })),
       notes: 'Starter written by topview.mjs --starter from the converted unit. Move the parts to match the reference.',
     };
     writeFileSync(resolve(outDir, `${id}.starter.json`), JSON.stringify(starter, null, 1));

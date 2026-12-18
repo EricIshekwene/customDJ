@@ -5,7 +5,7 @@
  * 12 inch decks carry a 332 mm platter, platters run from 175 mm (portable) to 332 mm, 8 to 22 mm high.
  */
 import type { Capability, JogPrim, ModuleDef, Primitive } from '../../types';
-import { bool, color, colorOr, num, opt, range, select, str, toggle } from '../helpers';
+import { bool, color, colorOr, num, opt, range, select, str, text, toggle } from '../helpers';
 import { GAP, btn, clamp, finish, oneOf } from '../deck/shared';
 
 export const PLATTER_SIZES: Record<string, number> = { '12in': 332, '10in': 280, '7in': 200 };
@@ -19,6 +19,7 @@ export const platter: ModuleDef = {
   category: 'deck',
   scope: 'deck',
   unique: true,
+  engravable: true,
   blurb: 'The spinning plate a record sits on, with start and stop, speed buttons and a strobe to check the speed.',
   origin: 'DJ turntables and hi-fi record decks',
   suggestedFor: ['turntable'],
@@ -29,7 +30,7 @@ export const platter: ModuleDef = {
       opt('7in', '7 inch (200 mm)', 'Portable scratch decks. Larger records hang over the edge.'),
       opt('custom', 'Custom', 'Set the exact diameter.'),
     ], { help: 'How wide the platter is. A record can be bigger than the platter, but a full size platter is steadier.' }),
-    range('diameter', 'Exact diameter', 'Size', 332, 170, 340, 1, 'mm', { visibleIf: { key: 'size', in: ['custom'] } }),
+    range('diameter', 'Exact width', 'Size', 332, 170, 340, 1, 'mm', { visibleIf: { key: 'size', in: ['custom'] }, help: 'The width of the platter from edge to edge.' }),
     range('height', 'Platter height', 'Size', 18, 8, 24, 1, 'mm', { help: 'How far the platter stands above the top plate.' }),
     select('drive', 'Motor', 'Feel', 'direct', [
       opt('direct', 'Direct drive', 'The motor turns the platter itself. Fast start and strong pull: what DJs use.'),
@@ -41,23 +42,42 @@ export const platter: ModuleDef = {
       opt('start', 'Start and stop only', 'Speed is set somewhere else.'),
       opt('none', 'None', 'Add your own buttons as separate parts.'),
     ], { help: 'The buttons at the front left of the platter.' }),
-    select('startShape', 'Start button', 'Look', 'rect', [
+    select('startShape', 'Start button', 'Layout', 'rect', [
       opt('rect', 'Large rectangle', 'The classic wide start and stop key.'),
       opt('round', 'Round', 'A round key, as on club players.'),
     ], { visibleIf: { key: 'buttons', in: ['start-33-45', 'start-33-45-78', 'start'] } }),
-    toggle('strobe', 'Strobe dots and lamp', 'Extras', true, { help: 'Rows of dots on the rim and a small lamp. When the dots look still, the speed is exact.' }),
-    toggle('targetLight', 'Target light', 'Extras', true, { help: 'A small pop-up light that shines on the needle so you can cue in the dark.' }),
-    toggle('adaptor', '45 adaptor', 'Extras', true, { help: 'The puck that fits 7 inch singles with a big hole. It rests in a dimple at the back left.' }),
-    select('mat', 'Mat', 'Feel', 'slipmat', [
+    toggle('strobe', 'Strobe dots and lamp', 'Rim', true, { help: 'Rows of dots on the rim and a small lamp. When the dots look still, the speed is exact.' }),
+    color('strobeColor', 'Strobe light colour', 'Rim', { visibleIf: { key: 'strobe', in: [true] }, help: 'The colour of the lamp that lights the dots. Leave empty for the classic red.' }),
+    color('rimColor', 'Rim colour', 'Rim', { help: 'The colour of the edge of the platter. Leave empty for silver.' }),
+    select('rimFinish', 'Rim finish', 'Rim', 'auto', [
+      opt('auto', 'As it comes'), opt('matte', 'Matte', 'Soft and non-reflective.'), opt('gloss', 'Gloss', 'Shiny lacquer.'),
+      opt('brushed', 'Brushed', 'Fine brush lines in the metal.'), opt('chrome', 'Chrome', 'A mirror finish.'),
+    ], { level: 'advanced', help: 'How the edge of the platter catches the light.' }),
+    toggle('targetLight', 'Needle light', 'Lights', true, { help: 'A small pop-up light that shines on the needle, so you can find the start of a track in the dark.' }),
+    toggle('adaptor', 'Adaptor for singles', 'Extras', true, { help: 'The puck that fits 7 inch singles with a big hole. It rests in a dimple at the back left.' }),
+    select('mat', 'Mat', 'Top', 'slipmat', [
       opt('slipmat', 'Felt slipmat', 'Lets the record slip while the platter keeps turning: needed for scratching and cueing.'),
       opt('rubber', 'Rubber mat', 'Grips the record. For listening.'),
       opt('cork', 'Cork mat', 'A softer grip with less static.'),
       opt('none', 'Bare platter', 'No mat.'),
     ]),
-    color('matColor', 'Mat colour', 'Look', { visibleIf: { key: 'mat', in: ['slipmat', 'rubber', 'cork'] } }),
-    toggle('record', 'Show a record', 'Look', false, { help: 'Puts a record on the platter in the picture.' }),
-    color('labelColor', 'Record label colour', 'Look', { visibleIf: { key: 'record', in: [true] } }),
-    color('color', 'Platter colour', 'Look'),
+    color('matColor', 'Mat colour', 'Top', { visibleIf: { key: 'mat', in: ['slipmat', 'rubber', 'cork'] }, help: 'Leave empty for black.' }),
+    toggle('record', 'Show a record', 'Top', false, { help: 'Puts a record on the platter in the picture.' }),
+    select('labelDisc', 'Record label', 'Top', 'plain', [
+      opt('plain', 'Plain colour', 'A round paper label in one colour.'),
+      opt('text', 'With your words', 'A label with a few words printed round it.'),
+      opt('stripes', 'Stripes', 'A striped label, so you can see the record turn.'),
+    ], { visibleIf: { key: 'record', in: [true] }, help: 'The round label in the middle of the record.' }),
+    color('labelColor', 'Record label colour', 'Top', { visibleIf: { key: 'record', in: [true] }, help: 'Leave empty to use your accent colour.' }),
+    text('labelText', 'Words on the label', 'Top', '', { visibleIf: { key: 'labelDisc', in: ['text'] }, help: 'Up to 16 letters, printed round the label.' }),
+    select('marker', 'Position marker', 'Top', 'none', [
+      opt('none', 'None'),
+      opt('stripe-white', 'White stripe', 'A white line from the label to the edge.'),
+      opt('stripe-color', 'Coloured stripe', 'The same line in a colour you pick.'),
+      opt('sticker', 'Sticker dot', 'A small round dot near the edge, like the sticker DJs put on a record.'),
+    ], { help: 'A mark that turns with the record, so you can see where the track is and how fast it spins.' }),
+    color('markerColor', 'Marker colour', 'Top', { visibleIf: { key: 'marker', in: ['stripe-color', 'sticker'] }, help: 'Leave empty for white.' }),
+    color('color', 'Platter colour', 'Rim'),
   ],
   layout(p, ctx) {
     const preset = str(p, 'size', '12in');
@@ -74,6 +94,21 @@ export const platter: ModuleDef = {
       record: true, strobeDots: strobe ? 4 : 0, platterMat: mat, slipmatColor: mat === 'none' ? undefined : colorOr(p, 'matColor'),
       spindle: 7.2, recordOn: bool(p, 'record'), labelColor: colorOr(p, 'labelColor'), drive,
     };
+    // round 8 (shared with the jog): left out at their defaults, so an untouched platter is the round 7 object
+    const labelDisc = str(p, 'labelDisc', 'plain');
+    if (disc.recordOn && (labelDisc === 'text' || labelDisc === 'stripes')) {
+      disc.labelDisc = labelDisc;
+      const words = str(p, 'labelText').trim().slice(0, 16);
+      if (labelDisc === 'text' && words) disc.labelText = words;
+    }
+    const marker = str(p, 'marker', 'none');
+    if (marker === 'stripe-white' || marker === 'stripe-color') disc.marker = 'stripe';
+    else if (marker === 'sticker') disc.marker = 'sticker';
+    if (disc.marker && marker !== 'stripe-white' && colorOr(p, 'markerColor')) disc.markerColor = colorOr(p, 'markerColor');
+    if (colorOr(p, 'rimColor')) disc.rimColor = colorOr(p, 'rimColor');
+    const rimFinish = str(p, 'rimFinish', 'auto');
+    if (rimFinish === 'matte' || rimFinish === 'gloss' || rimFinish === 'brushed' || rimFinish === 'chrome') disc.rimFinish = rimFinish;
+    if (strobe && colorOr(p, 'strobeColor')) disc.sideDotsColor = colorOr(p, 'strobeColor');
     const prims: Primitive[] = [disc];
     const provides: Capability[] = ['tt.platter', 'deck.jog', 'deck.scratch', 'deck.pitchBend'];
 

@@ -462,3 +462,82 @@ describe('widening the body keeps the layout centred', () => {
     expect(withChassis(b, { color: '#123456' }).modules).toBe(b.modules);
   });
 });
+
+/* ------------------------------------------------------------------ */
+/* Round 8 leftovers                                                    */
+/* ------------------------------------------------------------------ */
+import { addCost as addCost8 } from './place';
+import { primExtent as primExtent8 } from './primitives';
+import { registerModules as register8 } from './registry';
+import { resolveBuild as resolve8 } from './resolve';
+import { validate as validate8 } from './rules';
+import { addModuleToBuild as add8, applyFixChecked as fix8 } from './store';
+import { buildFromTemplate as template8 } from './templates';
+import type { ModuleDef as Def8 } from './types';
+
+describe('round 8 leftovers', () => {
+  it('resolveBuild adds providesFor capabilities to the named channels and decks', () => {
+    const BANK: Def8 = {
+      type: 'test-role-bank', name: 'Test bank', category: 'mixer', scope: 'global', blurb: 'Test.', origin: 'test', suggestedFor: ['mixer'], unique: false, params: [],
+      layout: () => ({ w: 40, d: 40, primitives: [], provides: ['ctl.knobs'], providesFor: [{ channel: 2, caps: ['mix.eq', 'mix.trim'] }, { channel: 3, caps: ['mix.eq'] }, { deck: 2, caps: ['deck.tempo'] }] }),
+    };
+    register8([BANK]);
+    const b = template8('controller', 'ctl-essentials');
+    const r = resolve8({ ...b, modules: [{ id: 'bank', type: 'test-role-bank', x: 10, y: 10, rot: 0, params: {} }] });
+    expect([...r.channelCaps[2]]).toEqual(['mix.eq', 'mix.trim']);
+    expect([...r.channelCaps[3]]).toEqual(['mix.eq']);
+    expect(r.deckCaps[2].has('deck.tempo')).toBe(true);
+    expect(r.channels).toEqual([2, 3]);
+    expect(r.globalCaps.has('ctl.knobs')).toBe(true);
+  });
+
+  it('a wide pad has its real extent', () => {
+    expect(primExtent8({ id: 'p', kind: 'pad', x: 0, y: 0, size: 30, w: 30, h: 20, led: 'rgb', velocity: true, material: 'rubber' })).toEqual({ w: 30, h: 20 });
+    expect(primExtent8({ id: 'p', kind: 'pad', x: 0, y: 0, size: 24, led: 'rgb', velocity: true, material: 'rubber' })).toEqual({ w: 24, h: 24 });
+  });
+
+  it('a single knob never reads "+$0 est."', () => {
+    const b = template8('controller', 'ctl-essentials');
+    const added = add8(b, 'single-knob', {});
+    expect(added).toBeTruthy();
+    const cost = addCost8(b, added!.build);
+    expect(cost.total).toBeGreaterThan(0);
+    expect(cost.part + cost.body).toBe(cost.total);
+  });
+
+  it('"Add a jog wheel" on a deck with no jog and no tempo fader is never refused for the tempo problem that was already true', () => {
+    const b0 = template8('controller', 'ctl-essentials');
+    const b = { ...b0, modules: b0.modules.filter((m) => !(m.deck === 2 && (m.type === 'jog' || m.type === 'tempo'))) };
+    const before = validate8(resolve8(b));
+    const nudge = before.issues.find((i) => i.ruleId === 'deck.nudge')!;
+    expect(nudge.rows).toEqual(expect.arrayContaining(['tempo']));
+    for (const f of nudge.fixes!) {
+      const res = fix8(b, f);
+      expect(res.refused, f.label).toBe(false);
+      const after = validate8(resolve8(res.build));
+      expect(after.issues.some((i) => i.id === nudge.id && i.rows?.includes('jog') && /jog/i.test(f.label))).toBe(false);
+    }
+  });
+
+  it('a fix that adds a part is accepted when it removes its problem and only surfaces missing-thing problems, never layout ones', () => {
+    // a deck-3 part on a two-deck build: the fix that adds play to deck 3 must not be refused because deck 3 then also lacks other things
+    const b0 = template8('controller', 'ctl-essentials');
+    const jog = b0.modules.find((m) => m.type === 'jog')!;
+    const b = fitted8({ ...b0, modules: [...b0.modules, { ...jog, id: 'jog3', deck: 3, x: b0.chassis.width + 10 }] });
+    const v = validate8(resolve8(b));
+    for (const i of v.issues) for (const f of i.fixes ?? (i.fix ? [i.fix] : [])) {
+      if (f.kind !== 'addModule') continue;
+      const res = fix8(b, f);
+      if (res.refused) continue;
+      const after = validate8(resolve8(res.build), { vet: false });
+      const layoutBefore = v.issues.filter((x) => x.severity !== 'info' && (x.category === 'fit' || x.category === 'ergonomics')).length;
+      const layoutAfter = after.issues.filter((x) => x.severity !== 'info' && (x.category === 'fit' || x.category === 'ergonomics')).length;
+      expect(layoutAfter, f.label).toBeLessThanOrEqual(layoutBefore);
+    }
+  });
+});
+
+function fitted8(b: ReturnType<typeof template8>): ReturnType<typeof template8> {
+  const right = Math.max(...resolve8(b).modules.map((m) => m.bounds.x + m.bounds.w));
+  return { ...b, chassis: { ...b.chassis, width: Math.min(1600, Math.ceil(right + 20)) } };
+}

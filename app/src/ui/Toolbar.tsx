@@ -4,10 +4,14 @@ import { useBuilder } from '../core/store';
 import type { ViewMode } from '../core/store';
 import { usePlay } from '../play/store';
 import { stageHandles } from '../three/shared';
+import { SearchButton } from './command/SearchButton';
+import { useTools } from './command/state';
 import { Segmented } from './controls/Tiles';
+import { ThemeSwitch } from './theme/ThemeSwitch';
+import { toggleDark, useDark } from './theme/theme';
 import { removeWithToast } from './Toast';
 import {
-  IconBack, IconChevronDown, IconDuplicate, IconFit, IconFront, IconMoon, IconOrbit, IconRedo, IconRotate, IconSun, IconTop,
+  IconBack, IconChevronDown, IconDuplicate, IconFit, IconFront, IconMoon, IconOrbit, IconRedo, IconRotate, IconSearch, IconSun, IconTop,
   IconTrash, IconUndo,
 } from './icons';
 
@@ -148,7 +152,7 @@ function Item({ label, text, icon, checked, danger, onClick }: {
  */
 function ViewBar() {
   const view = useBuilder((s) => s.view);
-  const stage = useBuilder((s) => s.stage);
+  const dark = useDark();
   const canUndo = useBuilder((s) => s.past.length > 0);
   const canRedo = useBuilder((s) => s.future.length > 0);
   const selected = useBuilder((s) => s.selectedModuleId);
@@ -158,7 +162,7 @@ function ViewBar() {
   // a named view (not Orbit) stops being the current one once the camera is turned by hand
   const shown = turned && view !== 'orbit' ? null : view;
   return (
-    <div className="viewbar" role="toolbar" aria-label="3D view" data-club={stage === 'club'}>
+    <div className="viewbar" role="toolbar" aria-label="3D view" data-club={dark}>
       <PlaySwitch />
       <BarMenu label="View">
         {(close) => (
@@ -169,10 +173,10 @@ function ViewBar() {
             <span className="bar-rule" role="separator" />
             <Item label="Fit to view" text="Fit to view" icon={<IconFit size={18} />} onClick={() => { a.frame(); close(); }} />
             <Item
-              label={stage === 'studio' ? 'Switch to club lighting' : 'Switch to studio lighting'}
-              text={stage === 'studio' ? 'Club lighting' : 'Studio lighting'}
-              icon={stage === 'studio' ? <IconMoon size={18} /> : <IconSun size={18} />}
-              onClick={() => { a.setStage(stage === 'studio' ? 'club' : 'studio'); close(); }}
+              label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+              text={dark ? 'Light mode' : 'Dark mode'}
+              icon={dark ? <IconSun size={18} /> : <IconMoon size={18} />}
+              onClick={() => { toggleDark(); close(); }}
             />
           </>
         )}
@@ -187,6 +191,8 @@ function ViewBar() {
         )}
       </BarMenu>
       <span className="bar-space" />
+      <Tool label="Search to edit" onClick={() => useTools.getState().openPalette()}><IconSearch size={18} /></Tool>
+      <span className="bar-theme"><ThemeSwitch /></span>
       <Tool label="Undo" disabled={!canUndo} onClick={a.undo}><IconUndo size={18} /></Tool>
       <Tool label="Redo" disabled={!canRedo} onClick={a.redo}><IconRedo size={18} /></Tool>
     </div>
@@ -195,7 +201,6 @@ function ViewBar() {
 
 export default function Toolbar({ bar }: { bar?: boolean }) {
   const view = useBuilder((s) => s.view);
-  const stage = useBuilder((s) => s.stage);
   const canUndo = useBuilder((s) => s.past.length > 0);
   const canRedo = useBuilder((s) => s.future.length > 0);
   const selected = useBuilder((s) => s.selectedModuleId);
@@ -220,10 +225,9 @@ export default function Toolbar({ bar }: { bar?: boolean }) {
       </div>
       <span className="tool-sep" aria-hidden="true" />
       <Tool label="Fit to view" onClick={a.frame}><IconFit size={18} /></Tool>
-      <Tool label={stage === 'studio' ? 'Switch to club lighting' : 'Switch to studio lighting'} onClick={() => a.setStage(stage === 'studio' ? 'club' : 'studio')}>
-        {stage === 'studio' ? <IconSun size={18} /> : <IconMoon size={18} />}
-        <span className="tool-text">{stage === 'studio' ? 'Studio' : 'Club'}</span>
-      </Tool>
+      <ThemeSwitch />
+      <span className="tool-sep" aria-hidden="true" />
+      <SearchButton variant="tool" />
       <span className="tool-sep" aria-hidden="true" />
       <Tool label="Undo" disabled={!canUndo} onClick={a.undo}><IconUndo size={18} /></Tool>
       <Tool label="Redo" disabled={!canRedo} onClick={a.redo}><IconRedo size={18} /></Tool>

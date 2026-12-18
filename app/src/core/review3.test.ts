@@ -68,7 +68,7 @@ describe('R3-1: the body never passes SIZE_LIMITS and a reload never breaks a bu
       expect([t.id, errorsOf(again)]).toEqual([t.id, errorsOf(b)]);
       expect(refused).toBeGreaterThanOrEqual(0);
     }
-  }, 20000);
+  }, 60000); // 7 s alone; the suite shares four cores with other work, where 20 s was not always enough
 
   it('property: random adds, duplicates, arranges, fits and one-tap fixes (fixed seed) never pass the limits, and reload is a no-op', () => {
     const types = allModuleDefs().map((d) => d.type);

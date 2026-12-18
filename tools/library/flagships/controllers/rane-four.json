@@ -3,573 +3,1650 @@
  "base": "controller",
  "body": {
   "width": 783.3,
-  "depth": 402.3,
-  "height": 72,
-  "corner": 5,
+  "depth": 376.3,
+  "height": 54.5,
+  "corner": 2,
   "material": "steel",
   "finish": "matte",
-  "color": "#141416",
-  "faceColor": "#19191b",
+  "color": "#1b1c1e",
+  "faceColor": "#232427",
   "faceMaterial": "aluminum",
   "faceFinish": "matte",
   "sideCheeks": "none",
-  "tilt": 0 },
+  "tilt": 0,
+  "endCaps": "rails",
+  "feet": "round",
+  "feetHeight": 30,
+  "sections": [
+   {
+    "id": "deck-left",
+    "x": 0,
+    "y": 0,
+    "w": 279.5,
+    "h": 376.3
+   },
+   {
+    "id": "mixer",
+    "x": 279.5,
+    "y": 0,
+    "w": 224.7,
+    "h": 376.3
+   },
+   {
+    "id": "deck-right",
+    "x": 504.2,
+    "y": 0,
+    "w": 279.1,
+    "h": 376.3
+   },
+   {
+    "id": "fader-plate",
+    "x": 281,
+    "y": 233.5,
+    "w": 221.5,
+    "h": 138.5,
+    "drop": 1,
+    "color": "#272a31",
+    "finish": "matte"
+   },
+   {
+    "id": "deck-left-browse-inset",
+    "x": 211,
+    "y": 5,
+    "w": 56.5,
+    "h": 33.5,
+    "drop": -0.6,
+    "color": "#2c2e32"
+   },
+   {
+    "id": "deck-right-browse-inset",
+    "x": 715.4,
+    "y": 5,
+    "w": 56.5,
+    "h": 33.5,
+    "drop": -0.6,
+    "color": "#2c2e32"
+   },
+   {
+    "id": "deck-left-loop-inset",
+    "x": 190,
+    "y": 316.5,
+    "w": 37,
+    "h": 44.5,
+    "drop": -0.6,
+    "color": "#2c2e32"
+   },
+   {
+    "id": "deck-right-loop-inset",
+    "x": 694.4,
+    "y": 316.5,
+    "w": 37,
+    "h": 44.5,
+    "drop": -0.6,
+    "color": "#2c2e32"
+   },
+   {
+    "id": "mixer-sampler-inset",
+    "x": 469,
+    "y": 129,
+    "w": 23,
+    "h": 39,
+    "drop": -0.6,
+    "color": "#2c2e32"
+   },
+   {
+    "id": "deck-left-pitch-bend-inset",
+    "x": 230,
+    "y": 270.5,
+    "w": 37.5,
+    "h": 18,
+    "drop": -0.6,
+    "color": "#2c2e32"
+   },
+   {
+    "id": "deck-right-pitch-bend-inset",
+    "x": 734.4,
+    "y": 270.5,
+    "w": 37.5,
+    "h": 18,
+    "drop": -0.6,
+    "color": "#2c2e32"
+   },
+   {
+    "id": "mixer-fx-assign-inset-l",
+    "x": 294,
+    "y": 197,
+    "w": 18,
+    "h": 29.5,
+    "drop": -0.6,
+    "color": "#2c2e32"
+   }
+  ]
+ },
  "look": {
-  "accent": "#dfe8f2",
+  "accent": "#4b8ee8",
   "capColor": "#161618",
   "buttonColor": "#222225",
   "padColor": "#3a3a3e",
-  "legendColor": "#d6d6da",
+  "legendColor": "#e6e6ea",
   "legends": true,
-  "glow": 0.75 },
+  "glow": 0.85
+ },
  "system": {
   "mode": "controller",
-  "audio": "4-in-4-out",
-  "power": "internal-psu",
+  "mediaSlots": 0,
+  "link": false,
+  "headphones": [
+   "6.35",
+   "3.5"
+  ],
   "masterOut": [
    "xlr",
    "rca"
   ],
   "boothOut": true,
-  "headphones": [
-   "6.35",
-   "3.5"
-  ],
   "micInputs": 2,
   "lineInputs": 2,
   "phonoInputs": 2,
-  "mediaSlots": 0,
-  "link": false,
   "usbPorts": 2,
+  "power": "internal-psu",
+  "audio": "4-in-4-out",
   "software": [
-   "Serato DJ Pro"
-  ] },
+   "Laptop DJ software (MIDI)"
+  ]
+ },
  "parts": [
   {
-   "type": "single-button",
-   "params": {
-    "function": "back",
-    "legend": "",
-    "size": "small",
-    "style": "rubber",
-    "spacing": "tight" },
-   "x": 24,
-   "y": 12,
-   "note": "back / load prep" },
-  {
-   "type": "single-encoder",
-   "params": {
-    "function": "browse",
-    "size": "20",
-    "cap": "knurled",
-    "spacing": "tight" },
-   "x": 44,
-   "y": 6,
-   "note": "scroll and load, one per deck" },
-  {
-   "type": "deck-select",
-   "deck": 1,
-   "params": {
-    "style": "pair",
-    "spacing": "tight" },
-   "x": 74,
-   "y": 12 },
-  {
-   "type": "stems",
-   "deck": 1,
-   "params": {
-    "variant": "buttons",
-    "arrangement": "row",
-    "colours": "accent",
-    "spacing": "tight" },
-   "x": 132,
-   "y": 12 },
-  {
-   "type": "single-encoder",
-   "params": {
-    "function": "beatjump",
-    "size": "14",
-    "spacing": "tight" },
-   "x": 240,
-   "y": 8,
-   "note": "beat jump length" },
-  {
    "type": "jog",
    "deck": 1,
    "params": {
-    "size": "8.5in",
-    "height": 16,
-    "motorized": false,
-    "top": "textured",
-    "side": "finger-grooves",
-    "ring": "none",
-    "center": "lcd",
-    "color": "#1b1b1d",
-    "spacing": "tight" },
-   "x": 17,
-   "y": 36 },
-  {
-   "type": "single-button",
-   "deck": 1,
-   "params": {
-    "function": "slip",
-    "legend": "",
-    "size": "small",
-    "style": "rubber",
-    "spacing": "tight" },
-   "x": 1,
-   "y": 60 },
-  {
-   "type": "single-button",
-   "deck": 1,
-   "params": {
-    "function": "censor",
-    "legend": "",
-    "size": "small",
-    "style": "rubber",
-    "spacing": "tight" },
-   "x": 1,
-   "y": 80 },
-  {
-   "type": "tempo",
-   "deck": 1,
-   "params": {
-    "travel": "long",
-    "rangeButton": true,
-    "keylock": true,
-    "pitchBend": false,
-    "spacing": "tight" },
-   "x": 239,
-   "y": 70 },
-  {
-   "type": "transport",
-   "deck": 1,
-   "params": {
-    "style": "controller-rect",
-    "arrangement": "vertical",
-    "sync": true,
-    "shift": true,
-    "playColor": "#2bff6a",
-    "cueColor": "#f2f2f2",
-    "spacing": "tight" },
-   "x": 6,
-   "y": 318.5 },
-  {
-   "type": "button-grid",
-   "params": {
-    "rows": 1,
-    "cols": 4,
-    "style": "rubber",
-    "size": "small",
-    "shape": "wide",
-    "gap": 16.5,
-    "led": "single",
-    "spacing": "tight" },
-   "x": 75,
-   "y": 263,
-   "note": "four dual pad mode keys" },
-  {
-   "type": "single-strip",
-   "params": {
-    "function": "custom",
-    "legend": "",
-    "length": "custom",
-    "lengthMm": 128,
-    "width": 8,
-    "leds": true,
-    "spacing": "tight" },
-   "x": 52.5,
-   "y": 317,
-   "note": "stands in for the four small pad displays under one dark lens" },
-  {
-   "type": "pads",
-   "deck": 1,
-   "params": {
-    "grid": "2x4",
-    "padSize": "large",
-    "padMm": 28,
-    "gap": 4,
-    "material": "rubber",
-    "led": "rgb",
-    "modes": "none",
-    "spacing": "tight" },
-   "x": 52,
-   "y": 331.5 },
-  {
-   "type": "loop",
-   "deck": 1,
-   "params": {
-    "variant": "buttons",
-    "halfDouble": true,
-    "color": "#f2f2f2",
-    "spacing": "tight",
-    "beatJump": false },
-   "x": 186,
-   "y": 297.5 },
-  {
-   "type": "button-grid",
-   "params": {
-    "rows": 1,
-    "cols": 2,
-    "style": "rubber",
-    "size": "small",
-    "shape": "wide",
-    "led": "single",
-    "spacing": "tight" },
-   "x": 200,
-   "y": 335.5,
-   "note": "beat jump back and forward" },
-  {
-   "type": "button-grid",
-   "params": {
-    "rows": 1,
-    "cols": 2,
-    "style": "rubber",
-    "size": "small",
-    "shape": "wide",
-    "led": "single",
-    "spacing": "tight" },
-   "x": 200,
-   "y": 361.5,
-   "note": "key down and up" },
-  {
-   "type": "single-button",
-   "params": {
-    "function": "back",
-    "legend": "",
-    "size": "small",
-    "style": "rubber",
-    "spacing": "tight" },
-   "x": 542,
-   "y": 12,
-   "note": "back / load prep" },
-  {
-   "type": "single-encoder",
-   "params": {
-    "function": "browse",
-    "size": "20",
-    "cap": "knurled",
-    "spacing": "tight" },
-   "x": 562,
-   "y": 6,
-   "note": "scroll and load, one per deck" },
-  {
-   "type": "deck-select",
-   "deck": 2,
-   "params": {
-    "style": "pair",
-    "spacing": "tight" },
-   "x": 592,
-   "y": 12 },
-  {
-   "type": "stems",
-   "deck": 2,
-   "params": {
-    "variant": "buttons",
-    "arrangement": "row",
-    "colours": "accent",
-    "spacing": "tight" },
-   "x": 650,
-   "y": 12 },
-  {
-   "type": "single-encoder",
-   "params": {
-    "function": "beatjump",
-    "size": "14",
-    "spacing": "tight" },
-   "x": 758,
-   "y": 8,
-   "note": "beat jump length" },
-  {
-   "type": "jog",
-   "deck": 2,
-   "params": {
-    "size": "8.5in",
-    "height": 16,
-    "motorized": false,
-    "top": "textured",
-    "side": "finger-grooves",
-    "ring": "none",
-    "center": "lcd",
-    "color": "#1b1b1d",
-    "spacing": "tight" },
-   "x": 535,
-   "y": 36 },
-  {
-   "type": "single-button",
-   "deck": 2,
-   "params": {
-    "function": "slip",
-    "legend": "",
-    "size": "small",
-    "style": "rubber",
-    "spacing": "tight" },
-   "x": 519,
-   "y": 60 },
-  {
-   "type": "single-button",
-   "deck": 2,
-   "params": {
-    "function": "censor",
-    "legend": "",
-    "size": "small",
-    "style": "rubber",
-    "spacing": "tight" },
-   "x": 519,
-   "y": 80 },
-  {
-   "type": "tempo",
-   "deck": 2,
-   "params": {
-    "travel": "long",
-    "rangeButton": true,
-    "keylock": true,
-    "pitchBend": false,
-    "spacing": "tight" },
-   "x": 757,
-   "y": 70 },
-  {
-   "type": "transport",
-   "deck": 2,
-   "params": {
-    "style": "controller-rect",
-    "arrangement": "vertical",
-    "sync": true,
-    "shift": true,
-    "playColor": "#2bff6a",
-    "cueColor": "#f2f2f2",
-    "spacing": "tight" },
-   "x": 524,
-   "y": 318.5 },
-  {
-   "type": "button-grid",
-   "params": {
-    "rows": 1,
-    "cols": 4,
-    "style": "rubber",
-    "size": "small",
-    "shape": "wide",
-    "gap": 16.5,
-    "led": "single",
-    "spacing": "tight" },
-   "x": 593,
-   "y": 263,
-   "note": "four dual pad mode keys" },
-  {
-   "type": "single-strip",
-   "params": {
-    "function": "custom",
-    "legend": "",
-    "length": "custom",
-    "lengthMm": 128,
-    "width": 8,
-    "leds": true,
-    "spacing": "tight" },
-   "x": 570.5,
-   "y": 317,
-   "note": "stands in for the four small pad displays under one dark lens" },
-  {
-   "type": "pads",
-   "deck": 2,
-   "params": {
-    "grid": "2x4",
-    "padSize": "large",
-    "padMm": 28,
-    "gap": 4,
-    "material": "rubber",
-    "led": "rgb",
-    "modes": "none",
-    "spacing": "tight" },
-   "x": 570,
-   "y": 331.5 },
-  {
-   "type": "loop",
-   "deck": 2,
-   "params": {
-    "variant": "buttons",
-    "halfDouble": true,
-    "color": "#f2f2f2",
-    "spacing": "tight",
-    "beatJump": false },
-   "x": 704,
-   "y": 297.5 },
-  {
-   "type": "button-grid",
-   "params": {
-    "rows": 1,
-    "cols": 2,
-    "style": "rubber",
-    "size": "small",
-    "shape": "wide",
-    "led": "single",
-    "spacing": "tight" },
-   "x": 718,
-   "y": 335.5,
-   "note": "beat jump back and forward" },
-  {
-   "type": "button-grid",
-   "params": {
-    "rows": 1,
-    "cols": 2,
-    "style": "rubber",
-    "size": "small",
-    "shape": "wide",
-    "led": "single",
-    "spacing": "tight" },
-   "x": 718,
-   "y": 361.5,
-   "note": "key down and up" },
-  {
-   "type": "single-screen",
-   "params": {
-    "function": "fx",
     "size": "custom",
-    "diagonal": 1.5,
-    "bezel": 2,
-    "spacing": "tight" },
-   "x": 372,
-   "y": 12.5,
-   "note": "effects display" },
+    "diameter": 216,
+    "height": 13.5,
+    "top": "vinyl",
+    "motorized": false,
+    "rim": "plain",
+    "side": "dimpled",
+    "ring": "none",
+    "center": "lcd",
+    "display": "screen-small",
+    "displaySize": 35,
+    "displayContent": "waveform",
+    "sideHeight": 2,
+    "sideDots": "none",
+    "color": "#2a2b2e",
+    "platterColor": "#1a1b1d",
+    "rimColor": "#2a2b2e",
+    "rimFinish": "matte",
+    "spacing": "tight"
+   },
+   "x": 12.5,
+   "y": 36,
+   "note": "deck_left: jog"
+  },
   {
-   "type": "single-encoder",
+   "type": "jog",
+   "deck": 2,
    "params": {
-    "function": "fx-select",
-    "size": "14",
-    "spacing": "tight" },
-   "x": 382,
-   "y": 48.5,
-   "note": "effects parameter knob; the small joystick next to it has no part" },
+    "size": "custom",
+    "diameter": 216,
+    "height": 13.5,
+    "top": "vinyl",
+    "motorized": false,
+    "rim": "plain",
+    "side": "dimpled",
+    "ring": "none",
+    "center": "lcd",
+    "display": "screen-small",
+    "displaySize": 35,
+    "displayContent": "waveform",
+    "sideHeight": 2,
+    "sideDots": "none",
+    "color": "#2a2b2e",
+    "platterColor": "#1a1b1d",
+    "rimColor": "#2a2b2e",
+    "rimFinish": "matte",
+    "spacing": "tight"
+   },
+   "x": 517,
+   "y": 36,
+   "note": "deck_right: jog"
+  },
   {
-   "type": "fx-unit",
+   "type": "tempo",
+   "deck": 1,
    "params": {
-    "variant": "paddles",
-    "paddles": "1",
-    "knobCap": "aluminum",
-    "spacing": "compact" },
-   "x": 293.5,
-   "y": 10,
-   "note": "left paddle, three effect keys, depth" },
-  {
-   "type": "fx-unit",
-   "params": {
-    "variant": "paddles",
-    "paddles": "1",
-    "knobCap": "aluminum",
-    "spacing": "compact" },
-   "x": 413.5,
-   "y": 10,
-   "mirrored": true,
-   "note": "right paddle, three effect keys, depth" },
-  {
-   "type": "mic",
-   "params": {
-    "mics": "1",
-    "eq": true,
-    "onButton": true,
-    "layout": "column",
-    "spacing": "tight" },
-   "x": 268,
-   "y": 8 },
-  {
-   "type": "master",
-   "params": {
-    "layout": "column",
-    "booth": true,
-    "phonesMix": false,
-    "masterCue": false,
-    "meter": false,
-    "spacing": "tight" },
-   "x": 492.5,
-   "y": 10,
-   "note": "main, booth and sampler level on the real unit" },
-  {
-   "type": "channel-strip",
-   "channel": 1,
-   "params": {
-    "width": "44",
-    "eq": "3",
-    "trim": true,
-    "filter": true,
-    "filterRing": false,
-    "cue": true,
-    "level": "fader",
-    "travel": "45",
-    "meter": "10",
-    "faderCap": "line",
-    "knobCap": "soft-touch" },
-   "x": 283.5,
-   "y": 84 },
-  {
-   "type": "channel-strip",
-   "channel": 2,
-   "params": {
-    "width": "44",
-    "eq": "3",
-    "trim": true,
-    "filter": true,
-    "filterRing": false,
-    "cue": true,
-    "level": "fader",
-    "travel": "45",
-    "meter": "10",
-    "faderCap": "line",
-    "knobCap": "soft-touch" },
-   "x": 335.5,
-   "y": 84 },
-  {
-   "type": "channel-strip",
-   "channel": 3,
-   "params": {
-    "width": "44",
-    "eq": "3",
-    "trim": true,
-    "filter": true,
-    "filterRing": false,
-    "cue": true,
-    "level": "fader",
-    "travel": "45",
-    "meter": "10",
-    "faderCap": "line",
-    "knobCap": "soft-touch" },
-   "x": 403.5,
-   "y": 84 },
-  {
-   "type": "channel-strip",
-   "channel": 4,
-   "params": {
-    "width": "44",
-    "eq": "3",
-    "trim": true,
-    "filter": true,
-    "filterRing": false,
-    "cue": true,
-    "level": "fader",
-    "travel": "45",
-    "meter": "10",
-    "faderCap": "line",
-    "knobCap": "soft-touch" },
-   "x": 455.5,
-   "y": 84 },
-  {
-   "type": "master-meter",
-   "params": {
-    "segments": "12",
+    "travel": "custom",
+    "travelMm": 100,
     "orientation": "vertical",
-    "title": false,
-    "spacing": "tight" },
-   "x": 384,
-   "y": 118.5 },
+    "rangeButton": false,
+    "keylock": false,
+    "pitchBend": false,
+    "capColor": "#b9bcc0",
+    "scale": "ticks",
+    "spacing": "tight"
+   },
+   "x": 238.5,
+   "y": 139.5,
+   "note": "deck_left: pitch_fader"
+  },
+  {
+   "type": "tempo",
+   "deck": 2,
+   "params": {
+    "travel": "custom",
+    "travelMm": 100,
+    "orientation": "vertical",
+    "rangeButton": false,
+    "keylock": false,
+    "pitchBend": false,
+    "capColor": "#b9bcc0",
+    "scale": "ticks",
+    "spacing": "tight"
+   },
+   "x": 743,
+   "y": 139.5,
+   "note": "deck_right: pitch_fader"
+  },
+  {
+   "type": "pads",
+   "deck": 1,
+   "params": {
+    "grid": "2x4",
+    "padShape": "wide-4-3",
+    "padSize": "custom",
+    "padMm": 20,
+    "gap": 5.8,
+    "rowGap": 6,
+    "material": "translucent",
+    "led": "rainbow",
+    "modes": "none",
+    "modeRow": "4",
+    "modeRowHeight": 9,
+    "modeRowGap": 27.9,
+    "modeStyle": "backlit",
+    "modeColor": "#e2e0e0",
+    "displayStrip": true,
+    "stripText": "HOT CUE  ROLL  SAMPLER  STEMS",
+    "spacing": "standard"
+   },
+   "x": 52.5,
+   "y": 269.5,
+   "note": "deck_left: 2 x 4 pads 27.6 x 20.4, 4 mode keys, display strip"
+  },
+  {
+   "type": "pads",
+   "deck": 2,
+   "params": {
+    "grid": "2x4",
+    "padShape": "wide-4-3",
+    "padSize": "custom",
+    "padMm": 20,
+    "gap": 5.8,
+    "rowGap": 6,
+    "material": "translucent",
+    "led": "rainbow",
+    "modes": "none",
+    "modeRow": "4",
+    "modeRowHeight": 9,
+    "modeRowGap": 27.9,
+    "modeStyle": "backlit",
+    "modeColor": "#e2e0e0",
+    "displayStrip": true,
+    "stripText": "HOT CUE  ROLL  SAMPLER  STEMS",
+    "spacing": "standard"
+   },
+   "x": 557,
+   "y": 269.5,
+   "note": "deck_right: 2 x 4 pads 27.6 x 20.4, 4 mode keys, display strip"
+  },
+  {
+   "type": "transport",
+   "deck": 1,
+   "params": {
+    "style": "square-stack",
+    "scale": 102,
+    "sync": true,
+    "shift": false,
+    "bigKeyGap": 13.4,
+    "keyGap": 10.6,
+    "playColor": "#1fc46a",
+    "cueColor": "#e2e0e0",
+    "keyLight": "edge",
+    "spacing": "standard"
+   },
+   "x": 6,
+   "y": 267.5,
+   "note": "deck_left: sync, cue, play"
+  },
+  {
+   "type": "transport",
+   "deck": 2,
+   "params": {
+    "style": "square-stack",
+    "scale": 102,
+    "sync": true,
+    "shift": false,
+    "bigKeyGap": 13.4,
+    "keyGap": 10.6,
+    "playColor": "#1fc46a",
+    "cueColor": "#e2e0e0",
+    "keyLight": "edge",
+    "spacing": "standard"
+   },
+   "x": 510.5,
+   "y": 267.5,
+   "note": "deck_right: sync, cue, play"
+  },
+  {
+   "type": "fader-bank",
+   "params": {
+    "count": 4,
+    "role": "channel-faders",
+    "firstChannel": 1,
+    "travel": "45",
+    "pitch": 46,
+    "cap": "line",
+    "tech": "carbon",
+    "scale": true,
+    "buttons": "above",
+    "buttonGap": 4.7,
+    "legends": "numbers",
+    "capColor": "#26282c",
+    "spacing": "standard"
+   },
+   "x": 304.5,
+   "y": 231,
+   "note": "mixer: 4 channel faders with their cue keys"
+  },
   {
    "type": "crossfader",
    "params": {
     "travel": "45",
+    "cap": "slim",
     "tech": "magnetic",
-    "cap": "cross",
     "curve": false,
-    "spacing": "compact" },
-   "x": 357,
-   "y": 361,
-   "note": "curve, reverse and tension are on the front wall of the real unit" }
+    "capColor": "#26282c",
+    "spacing": "tight"
+   },
+   "x": 358,
+   "y": 343.5,
+   "note": "mixer: crossfader"
+  },
+  {
+   "type": "fx-paddles",
+   "params": {
+    "count": "2",
+    "size": "large",
+    "gap": 58,
+    "display": false,
+    "depth": false,
+    "legend": "FX",
+    "look": "flat",
+    "spacing": "standard"
+   },
+   "x": 322.5,
+   "y": 181.5,
+   "note": "mixer: fx_paddle_left, fx_paddle_right"
+  },
+  {
+   "type": "single-meter",
+   "channel": 1,
+   "params": {
+    "function": "channel",
+    "legend": "",
+    "segments": "10",
+    "pitch": 3.8,
+    "stereo": false,
+    "ledColor": "classic",
+    "spacing": "tight"
+   },
+   "x": 349,
+   "y": 61.5,
+   "note": "mixer: ch3_meter"
+  },
+  {
+   "type": "single-meter",
+   "channel": 2,
+   "params": {
+    "function": "channel",
+    "legend": "",
+    "segments": "10",
+    "pitch": 3.8,
+    "stereo": false,
+    "ledColor": "classic",
+    "spacing": "tight"
+   },
+   "x": 384.5,
+   "y": 61.5,
+   "note": "mixer: ch1_meter"
+  },
+  {
+   "type": "single-meter",
+   "channel": 3,
+   "params": {
+    "function": "channel",
+    "legend": "",
+    "segments": "10",
+    "pitch": 3.8,
+    "stereo": false,
+    "ledColor": "classic",
+    "spacing": "tight"
+   },
+   "x": 420,
+   "y": 61.5,
+   "note": "mixer: ch2_meter"
+  },
+  {
+   "type": "single-meter",
+   "channel": 4,
+   "params": {
+    "function": "channel",
+    "legend": "",
+    "segments": "10",
+    "pitch": 3.8,
+    "stereo": false,
+    "ledColor": "classic",
+    "spacing": "tight"
+   },
+   "x": 455.5,
+   "y": 61.5,
+   "note": "mixer: ch4_meter"
+  },
+  {
+   "type": "master-meter",
+   "params": {
+    "segments": "10",
+    "pitch": 3.8,
+    "title": false,
+    "ledColor": "classic",
+    "spacing": "tight"
+   },
+   "x": 473,
+   "y": 61.5,
+   "note": "mixer: main_meter"
+  },
+  {
+   "type": "knob-bank",
+   "params": {
+    "rows": 4,
+    "cols": 1,
+    "size": "custom",
+    "knobMm": 14.6,
+    "gap": 10,
+    "rowGap": 6.2,
+    "cap": "soft-touch",
+    "spacing": "standard",
+    "tickRing": false,
+    "color": "#8a8a90",
+    "rowColors": "#8a8a90,#f2f2f2,#f2f2f2,#4b8ee8",
+    "pointer": "",
+    "legends": "custom",
+    "legendText": "LEVEL,HIGH,LOW,ECHO"
+   },
+   "x": 289.5,
+   "y": 23.5,
+   "note": "mixer: 4 x 1 knobs (mic1_level, mic1_high, mic1_low, mic1_echo)"
+  },
+  {
+   "type": "knob-bank",
+   "params": {
+    "rows": 4,
+    "cols": 4,
+    "role": "eq",
+    "firstChannel": 1,
+    "eqRows": "trim,high,mid,low",
+    "size": "custom",
+    "knobMm": 17.2,
+    "gap": 18.5,
+    "rowGap": 8.7,
+    "cap": "soft-touch",
+    "spacing": "standard",
+    "tickRing": true,
+    "color": "#8a8a90",
+    "rowColors": "#8a8a90,#f2f2f2,#f2f2f2,#f2f2f2",
+    "pointer": "#1a1a1c"
+   },
+   "x": 323.5,
+   "y": 27.5,
+   "note": "mixer: 4 x 4 knobs (ch3_level, ch1_level, ch2_level, ch4_level, ch3_high, ch1_high, ch2_high, ch4_high, ch3_mid, ch1_mid, ch2_mid, ch4_mid, ch3_low, ch1_low, ch2_low, ch4_low)"
+  },
+  {
+   "type": "encoder-bank",
+   "params": {
+    "rows": 1,
+    "cols": 4,
+    "role": "filter",
+    "firstChannel": 1,
+    "size": "custom",
+    "knobMm": 21.1,
+    "gap": 14.6,
+    "rowGap": 0,
+    "cap": "soft-touch",
+    "spacing": "standard",
+    "push": false,
+    "stepped": false,
+    "ring": "rgb",
+    "ringColor": "#4b8ee8"
+   },
+   "x": 321.5,
+   "y": 135.5,
+   "note": "mixer: 4 lit-ring knobs (ch3_fx, ch1_fx, ch2_fx, ch4_fx)"
+  },
+  {
+   "type": "single-knob",
+   "params": {
+    "function": "master",
+    "legend": "MAIN",
+    "size": "custom",
+    "diameter": 14.6,
+    "tickRing": false,
+    "knobColor": "#8a8a90",
+    "spacing": "tight"
+   },
+   "x": 470.5,
+   "y": 32,
+   "note": "mixer: main_level"
+  },
+  {
+   "type": "single-knob",
+   "params": {
+    "function": "booth",
+    "legend": "BOOTH / ZONE",
+    "size": "custom",
+    "diameter": 14.6,
+    "tickRing": false,
+    "knobColor": "#8a8a90",
+    "spacing": "tight"
+   },
+   "x": 470.5,
+   "y": 103.5,
+   "note": "mixer: booth_level"
+  },
+  {
+   "type": "single-knob",
+   "params": {
+    "function": "custom",
+    "legend": "SAMPLER LEVEL",
+    "size": "custom",
+    "diameter": 12,
+    "tickRing": false,
+    "knobColor": "#8a8a90",
+    "spacing": "tight"
+   },
+   "x": 472,
+   "y": 132,
+   "note": "mixer: sampler_level"
+  },
+  {
+   "type": "single-knob",
+   "params": {
+    "function": "fx-depth",
+    "legend": "DEPTH",
+    "size": "custom",
+    "diameter": 17.2,
+    "tickRing": false,
+    "knobColor": "#4b8ee8",
+    "spacing": "tight"
+   },
+   "x": 380.5,
+   "y": 208,
+   "note": "mixer: fx_depth"
+  },
+  {
+   "type": "single-encoder",
+   "params": {
+    "function": "beatjump",
+    "legend": "BEAT JUMP LENGTH",
+    "size": "custom",
+    "diameter": 10,
+    "cap": "soft-touch",
+    "spacing": "tight"
+   },
+   "x": 70,
+   "y": 13,
+   "note": "deck_left: beat_jump_length"
+  },
+  {
+   "type": "single-encoder",
+   "params": {
+    "function": "browse",
+    "legend": "SCROLL / LOAD",
+    "size": "custom",
+    "diameter": 17,
+    "cap": "knurled",
+    "spacing": "tight"
+   },
+   "x": 237.5,
+   "y": 7.5,
+   "note": "deck_left: scroll_load"
+  },
+  {
+   "type": "single-encoder",
+   "params": {
+    "function": "beatjump",
+    "legend": "BEAT JUMP LENGTH",
+    "size": "custom",
+    "diameter": 10,
+    "cap": "soft-touch",
+    "spacing": "tight"
+   },
+   "x": 574.5,
+   "y": 13,
+   "note": "deck_right: beat_jump_length"
+  },
+  {
+   "type": "single-encoder",
+   "params": {
+    "function": "browse",
+    "legend": "SCROLL / LOAD",
+    "size": "custom",
+    "diameter": 17,
+    "cap": "knurled",
+    "spacing": "tight"
+   },
+   "x": 741.5,
+   "y": 7.5,
+   "note": "deck_right: scroll_load"
+  },
+  {
+   "type": "single-encoder",
+   "params": {
+    "function": "fx-select",
+    "legend": "PARAMETER",
+    "size": "custom",
+    "diameter": 10,
+    "cap": "soft-touch",
+    "spacing": "tight"
+   },
+   "x": 294.5,
+   "y": 176.5,
+   "note": "mixer: fx_parameter"
+  },
+  {
+   "type": "single-switch",
+   "params": {
+    "function": "input",
+    "legend": "",
+    "style": "rotary",
+    "positions": "4",
+    "scale": 80,
+    "spacing": "tight"
+   },
+   "x": 347,
+   "y": 11,
+   "note": "mixer: source_left"
+  },
+  {
+   "type": "single-switch",
+   "params": {
+    "function": "input",
+    "legend": "",
+    "style": "rotary",
+    "positions": "4",
+    "scale": 80,
+    "spacing": "tight"
+   },
+   "x": 418.5,
+   "y": 11,
+   "note": "mixer: source_right"
+  },
+  {
+   "type": "single-switch",
+   "params": {
+    "function": "input",
+    "legend": "",
+    "style": "toggle",
+    "positions": "2",
+    "scale": 80,
+    "spacing": "tight"
+   },
+   "x": 319,
+   "y": 13,
+   "note": "mixer: line_usb_3"
+  },
+  {
+   "type": "single-switch",
+   "params": {
+    "function": "input",
+    "legend": "",
+    "style": "toggle",
+    "positions": "2",
+    "scale": 80,
+    "spacing": "tight"
+   },
+   "x": 453.5,
+   "y": 13,
+   "note": "mixer: line_usb_4"
+  },
+  {
+   "type": "single-switch",
+   "params": {
+    "function": "custom",
+    "legend": "",
+    "style": "toggle",
+    "positions": "2",
+    "scale": 80,
+    "spacing": "tight"
+   },
+   "x": 282,
+   "y": 108,
+   "note": "mixer: mic1_echo_switch"
+  },
+  {
+   "type": "single-switch",
+   "params": {
+    "function": "fx-select",
+    "legend": "",
+    "style": "joystick",
+    "positions": "4",
+    "scale": 80,
+    "spacing": "tight"
+   },
+   "x": 472,
+   "y": 175,
+   "note": "mixer: fx_joystick"
+  },
+  {
+   "type": "text-display",
+   "params": {
+    "lines": "2",
+    "width": "custom",
+    "widthMm": 33,
+    "shows": "fx",
+    "text": "",
+    "glow": "white",
+    "spacing": "tight"
+   },
+   "x": 372,
+   "y": 170.5,
+   "note": "mixer: fx_display"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 2,
+    "cols": 2,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 7,
+    "shape": "square",
+    "keyW": 12.2,
+    "keyH": 7.2,
+    "gap": 6.4,
+    "rowGap": 7.4,
+    "led": "single",
+    "color": "#4b8ee8",
+    "legends": "custom",
+    "legendText": "FILTER,FILTER ROLL,NOISE,FLANGER",
+    "spacing": "standard"
+   },
+   "x": 281.5,
+   "y": 135,
+   "note": "mixer: chfx_sel_1, chfx_sel_2, chfx_sel_3, chfx_sel_4"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 1,
+    "cols": 3,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 7,
+    "shape": "square",
+    "keyW": 12.2,
+    "keyH": 7.2,
+    "gap": 6.4,
+    "rowGap": 0,
+    "led": "single",
+    "color": "#4b8ee8",
+    "legends": "custom",
+    "legendText": "ECHO,RECYCLER,SCALE ON",
+    "spacing": "standard"
+   },
+   "x": 311,
+   "y": 168,
+   "note": "mixer: main_fx_1, main_fx_2, main_fx_3"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 1,
+    "cols": 3,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 7,
+    "shape": "square",
+    "keyW": 12.2,
+    "keyH": 7.2,
+    "gap": 6.4,
+    "rowGap": 0,
+    "led": "single",
+    "color": "#4b8ee8",
+    "legends": "custom",
+    "legendText": "RISER,MATRIX,ECHO OUT",
+    "spacing": "standard"
+   },
+   "x": 411,
+   "y": 168,
+   "note": "mixer: main_fx_4, main_fx_5, main_fx_6"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 2,
+    "cols": 1,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 7,
+    "shape": "square",
+    "keyW": 12,
+    "keyH": 7.2,
+    "gap": 3,
+    "rowGap": 7.4,
+    "led": "single",
+    "color": "#4b8ee8",
+    "legends": "custom",
+    "legendText": "FX ASSIGN, ",
+    "spacing": "standard"
+   },
+   "x": 291,
+   "y": 194,
+   "note": "mixer: fx_assign_ch1, fx_assign_ch3"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 2,
+    "cols": 1,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 7,
+    "shape": "square",
+    "keyW": 12,
+    "keyH": 7.2,
+    "gap": 3,
+    "rowGap": 7.4,
+    "led": "single",
+    "color": "#4b8ee8",
+    "legends": "custom",
+    "legendText": "FX ASSIGN, ",
+    "spacing": "standard"
+   },
+   "x": 468,
+   "y": 194,
+   "note": "mixer: fx_assign_ch2, fx_assign_ch4"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 1,
+    "cols": 2,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 12,
+    "shape": "square",
+    "keyW": 11.8,
+    "keyH": 11.8,
+    "gap": 12.4,
+    "rowGap": 0,
+    "led": "single",
+    "color": "#e2e0e0",
+    "legends": "custom",
+    "legendText": "BEAT JUMP, ",
+    "spacing": "standard"
+   },
+   "x": 17,
+   "y": 9,
+   "note": "deck_left: beat_jump_back, beat_jump_fwd"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 1,
+    "cols": 2,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 12,
+    "shape": "square",
+    "keyW": 12,
+    "keyH": 12,
+    "gap": 12.2,
+    "rowGap": 0,
+    "led": "single",
+    "color": "#4b8ee8",
+    "keyColors": "#4b8ee8,#e94d41",
+    "legends": "custom",
+    "legendText": "SLIP,CENSOR",
+    "legendText2": "VINYL,REVERSE",
+    "spacing": "standard"
+   },
+   "x": 157.5,
+   "y": 9,
+   "note": "deck_left: slip, censor"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 2,
+    "cols": 1,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 12,
+    "shape": "square",
+    "keyW": 12.2,
+    "keyH": 12,
+    "gap": 3,
+    "rowGap": 10.9,
+    "led": "single",
+    "color": "#0adcbb",
+    "spacing": "standard"
+   },
+   "x": 236.5,
+   "y": 63,
+   "note": "deck_left: deck_layer_a, deck_layer_b"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 1,
+    "cols": 2,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 12,
+    "shape": "square",
+    "keyW": 11.8,
+    "keyH": 11.8,
+    "gap": 12.4,
+    "rowGap": 0,
+    "led": "single",
+    "color": "#e2e0e0",
+    "legends": "custom",
+    "legendText": "BEAT JUMP, ",
+    "spacing": "standard"
+   },
+   "x": 521.5,
+   "y": 9,
+   "note": "deck_right: beat_jump_back, beat_jump_fwd"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 1,
+    "cols": 2,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 12,
+    "shape": "square",
+    "keyW": 12,
+    "keyH": 12,
+    "gap": 12.2,
+    "rowGap": 0,
+    "led": "single",
+    "color": "#4b8ee8",
+    "keyColors": "#4b8ee8,#e94d41",
+    "legends": "custom",
+    "legendText": "SLIP,CENSOR",
+    "legendText2": "VINYL,REVERSE",
+    "spacing": "standard"
+   },
+   "x": 662,
+   "y": 9,
+   "note": "deck_right: slip, censor"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 2,
+    "cols": 1,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 12,
+    "shape": "square",
+    "keyW": 12.2,
+    "keyH": 12,
+    "gap": 3,
+    "rowGap": 10.9,
+    "led": "single",
+    "color": "#0adcbb",
+    "spacing": "standard"
+   },
+   "x": 741,
+   "y": 63,
+   "note": "deck_right: deck_layer_a, deck_layer_b"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 1,
+    "cols": 2,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 7,
+    "shape": "square",
+    "keyW": 11.8,
+    "keyH": 7,
+    "gap": 6.8,
+    "rowGap": 0,
+    "led": "single",
+    "color": "#e2e0e0",
+    "spacing": "standard"
+   },
+   "x": 187,
+   "y": 270.5,
+   "note": "deck_left: param_left, param_right"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 2,
+    "cols": 2,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 7,
+    "shape": "square",
+    "keyW": 12,
+    "keyH": 7,
+    "gap": 6.6,
+    "rowGap": 18.6,
+    "led": "single",
+    "color": "#e2e0e0",
+    "keyColors": "#e2e0e0,#e2e0e0,#4b8ee8,#4b8ee8",
+    "legends": "custom",
+    "legendText": " , ,KEY SYNC,RESET",
+    "spacing": "standard"
+   },
+   "x": 227.5,
+   "y": 270.5,
+   "note": "deck_left: pitch_bend_minus, pitch_bend_plus, key_down, key_up"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 1,
+    "cols": 2,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 7,
+    "shape": "square",
+    "keyW": 12.2,
+    "keyH": 7,
+    "gap": 6.4,
+    "rowGap": 0,
+    "led": "single",
+    "color": "#eb9f12",
+    "legends": "custom",
+    "legendText": "X1/2,X2",
+    "legendText2": "LOOP IN,LOOP OUT",
+    "spacing": "standard"
+   },
+   "x": 187,
+   "y": 339,
+   "note": "deck_left: loop_half, loop_double"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 1,
+    "cols": 2,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 7,
+    "shape": "square",
+    "keyW": 11.8,
+    "keyH": 7,
+    "gap": 6.8,
+    "rowGap": 0,
+    "led": "single",
+    "color": "#e2e0e0",
+    "spacing": "standard"
+   },
+   "x": 691.5,
+   "y": 270.5,
+   "note": "deck_right: param_left, param_right"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 2,
+    "cols": 2,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 7,
+    "shape": "square",
+    "keyW": 12,
+    "keyH": 7,
+    "gap": 6.6,
+    "rowGap": 18.6,
+    "led": "single",
+    "color": "#e2e0e0",
+    "keyColors": "#e2e0e0,#e2e0e0,#4b8ee8,#4b8ee8",
+    "legends": "custom",
+    "legendText": " , ,KEY SYNC,RESET",
+    "spacing": "standard"
+   },
+   "x": 732,
+   "y": 270.5,
+   "note": "deck_right: pitch_bend_minus, pitch_bend_plus, key_down, key_up"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 1,
+    "cols": 2,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 7,
+    "shape": "square",
+    "keyW": 12.2,
+    "keyH": 7,
+    "gap": 6.4,
+    "rowGap": 0,
+    "led": "single",
+    "color": "#eb9f12",
+    "legends": "custom",
+    "legendText": "X1/2,X2",
+    "legendText2": "LOOP IN,LOOP OUT",
+    "spacing": "standard"
+   },
+   "x": 691.5,
+   "y": 339,
+   "note": "deck_right: loop_half, loop_double"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 1,
+    "cols": 2,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 9,
+    "shape": "square",
+    "keyW": 31.6,
+    "keyH": 9.4,
+    "gap": 8.6,
+    "rowGap": 0,
+    "led": "single",
+    "color": "#eb9f12",
+    "keyColors": "#eb9f12,#4b8ee8",
+    "legends": "custom",
+    "legendText": "LOOP ON/OFF,ACAPELLA",
+    "legendText2": "RELOOP,STEM FX",
+    "spacing": "standard"
+   },
+   "x": 186.5,
+   "y": 315,
+   "note": "deck_left: loop_on, acapella"
+  },
+  {
+   "type": "button-grid",
+   "params": {
+    "rows": 1,
+    "cols": 2,
+    "style": "backlit",
+    "size": "custom",
+    "sizeMm": 9,
+    "shape": "square",
+    "keyW": 31.6,
+    "keyH": 9.4,
+    "gap": 8.6,
+    "rowGap": 0,
+    "led": "single",
+    "color": "#eb9f12",
+    "keyColors": "#eb9f12,#4b8ee8",
+    "legends": "custom",
+    "legendText": "LOOP ON/OFF,ACAPELLA",
+    "legendText2": "RELOOP,STEM FX",
+    "spacing": "standard"
+   },
+   "x": 691,
+   "y": 315,
+   "note": "deck_right: loop_on, acapella"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "back",
+    "legend": "BACK",
+    "size": "custom",
+    "w": 12,
+    "h": 7,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#e2e0e0",
+    "legend2": "LOAD PREP",
+    "spacing": "tight"
+   },
+   "x": 215,
+   "y": 18.5,
+   "note": "deck_left: back"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "STEM-SPLIT",
+    "size": "custom",
+    "w": 12.6,
+    "h": 7.6,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#4b8ee8",
+    "spacing": "tight"
+   },
+   "x": 241,
+   "y": 43.5,
+   "note": "deck_left: stem_split"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "RANGE",
+    "size": "custom",
+    "w": 12.2,
+    "h": 7.2,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#4b8ee8",
+    "legend2": "KEYLOCK",
+    "spacing": "tight"
+   },
+   "x": 241,
+   "y": 119.5,
+   "note": "deck_left: range"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "shift",
+    "legend": "SHIFT",
+    "size": "custom",
+    "w": 11.8,
+    "h": 12,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#e2e0e0",
+    "spacing": "tight"
+   },
+   "x": 21.5,
+   "y": 240.5,
+   "note": "deck_left: shift"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "INSTRUMENTAL",
+    "size": "custom",
+    "w": 31.6,
+    "h": 9.4,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#4b8ee8",
+    "legend2": "STEM FX",
+    "spacing": "tight"
+   },
+   "x": 231.5,
+   "y": 342,
+   "note": "deck_left: instrumental"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "back",
+    "legend": "BACK",
+    "size": "custom",
+    "w": 12,
+    "h": 7,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#e2e0e0",
+    "legend2": "LOAD PREP",
+    "spacing": "tight"
+   },
+   "x": 719.5,
+   "y": 18.5,
+   "note": "deck_right: back"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "STEM-SPLIT",
+    "size": "custom",
+    "w": 12.6,
+    "h": 7.6,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#4b8ee8",
+    "spacing": "tight"
+   },
+   "x": 745,
+   "y": 43.5,
+   "note": "deck_right: stem_split"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "RANGE",
+    "size": "custom",
+    "w": 12.2,
+    "h": 7.2,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#4b8ee8",
+    "legend2": "KEYLOCK",
+    "spacing": "tight"
+   },
+   "x": 745.5,
+   "y": 119.5,
+   "note": "deck_right: range"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "shift",
+    "legend": "SHIFT",
+    "size": "custom",
+    "w": 11.8,
+    "h": 12,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#e2e0e0",
+    "spacing": "tight"
+   },
+   "x": 526,
+   "y": 240.5,
+   "note": "deck_right: shift"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "INSTRUMENTAL",
+    "size": "custom",
+    "w": 31.6,
+    "h": 9.4,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#4b8ee8",
+    "legend2": "STEM FX",
+    "spacing": "tight"
+   },
+   "x": 735.5,
+   "y": 342,
+   "note": "deck_right: instrumental"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "mic-on",
+    "legend": "MIC 1 ON",
+    "size": "custom",
+    "w": 12,
+    "h": 7,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#0adcbb",
+    "legend2": "TALKOVER",
+    "spacing": "tight"
+   },
+   "x": 295.5,
+   "y": 13.5,
+   "note": "mixer: mic1_on"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "QUANTIZE",
+    "size": "custom",
+    "w": 11.8,
+    "h": 6.8,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#e2e0e0",
+    "spacing": "tight"
+   },
+   "x": 473,
+   "y": 13.5,
+   "note": "mixer: quantize"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "ASSIGN TO CH4",
+    "size": "custom",
+    "w": 11.8,
+    "h": 7,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#e2e0e0",
+    "spacing": "tight"
+   },
+   "x": 473,
+   "y": 156.5,
+   "note": "mixer: sampler_to_ch4"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "custom",
+    "legend": "HW / SW FX",
+    "size": "custom",
+    "w": 12,
+    "h": 7.2,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#4b8ee8",
+    "legend2": "MENU",
+    "spacing": "tight"
+   },
+   "x": 371.5,
+   "y": 195.5,
+   "note": "mixer: hw_sw_fx"
+  },
+  {
+   "type": "single-button",
+   "params": {
+    "function": "tap",
+    "legend": "TAP",
+    "size": "custom",
+    "w": 12,
+    "h": 7,
+    "style": "backlit",
+    "shape": "rect",
+    "led": "single",
+    "glow": "#e2e0e0",
+    "legend2": "AUTO",
+    "spacing": "tight"
+   },
+   "x": 397,
+   "y": 195.5,
+   "note": "mixer: tap"
+  },
+  {
+   "type": "single-knob",
+   "face": "front",
+   "params": {
+    "function": "mic",
+    "legend": "LEVEL",
+    "size": "custom",
+    "diameter": 10.5,
+    "knobColor": "#2a2a2e",
+    "spacing": "tight"
+   },
+   "x": 65.5,
+   "y": 23,
+   "note": "front.mic2_level"
+  },
+  {
+   "type": "single-knob",
+   "face": "front",
+   "params": {
+    "function": "mic",
+    "legend": "HIGH",
+    "size": "custom",
+    "diameter": 10.5,
+    "knobColor": "#2a2a2e",
+    "spacing": "tight"
+   },
+   "x": 95.5,
+   "y": 23,
+   "note": "front.mic2_high"
+  },
+  {
+   "type": "single-knob",
+   "face": "front",
+   "params": {
+    "function": "mic",
+    "legend": "LOW",
+    "size": "custom",
+    "diameter": 10.5,
+    "knobColor": "#2a2a2e",
+    "spacing": "tight"
+   },
+   "x": 125.5,
+   "y": 23,
+   "note": "front.mic2_low"
+  },
+  {
+   "type": "single-switch",
+   "face": "front",
+   "params": {
+    "function": "xfader-assign",
+    "legend": "CH 3",
+    "style": "slide",
+    "positions": "3",
+    "scale": 60,
+    "spacing": "tight"
+   },
+   "x": 298,
+   "y": 38,
+   "note": "front.xf_assign_ch3"
+  },
+  {
+   "type": "single-switch",
+   "face": "front",
+   "params": {
+    "function": "xfader-assign",
+    "legend": "CH 1",
+    "style": "slide",
+    "positions": "3",
+    "scale": 60,
+    "spacing": "tight"
+   },
+   "x": 342,
+   "y": 38,
+   "note": "front.xf_assign_ch1"
+  },
+  {
+   "type": "single-knob",
+   "face": "front",
+   "params": {
+    "function": "xfader-curve",
+    "legend": "CROSSFADER CONTOUR",
+    "size": "custom",
+    "diameter": 10.5,
+    "knobColor": "#2a2a2e",
+    "spacing": "tight"
+   },
+   "x": 384,
+   "y": 28,
+   "note": "front.xf_contour"
+  },
+  {
+   "type": "single-switch",
+   "face": "front",
+   "params": {
+    "function": "xfader-assign",
+    "legend": "CH 2",
+    "style": "slide",
+    "positions": "3",
+    "scale": 60,
+    "spacing": "tight"
+   },
+   "x": 427,
+   "y": 38,
+   "note": "front.xf_assign_ch2"
+  },
+  {
+   "type": "single-switch",
+   "face": "front",
+   "params": {
+    "function": "xfader-assign",
+    "legend": "CH 4",
+    "style": "slide",
+    "positions": "3",
+    "scale": 60,
+    "spacing": "tight"
+   },
+   "x": 471,
+   "y": 38,
+   "note": "front.xf_assign_ch4"
+  },
+  {
+   "type": "single-knob",
+   "face": "front",
+   "params": {
+    "function": "master",
+    "legend": "MIX",
+    "size": "custom",
+    "diameter": 10.5,
+    "knobColor": "#2a2a2e",
+    "spacing": "tight"
+   },
+   "x": 625,
+   "y": 23.5,
+   "note": "front.cue_mix"
+  },
+  {
+   "type": "single-knob",
+   "face": "front",
+   "params": {
+    "function": "phones",
+    "legend": "LEVEL",
+    "size": "custom",
+    "diameter": 10.5,
+    "knobColor": "#2a2a2e",
+    "spacing": "tight"
+   },
+   "x": 655,
+   "y": 23.5,
+   "note": "front.cue_level"
+  },
+  {
+   "type": "single-switch",
+   "face": "front",
+   "params": {
+    "function": "custom",
+    "legend": "SPLIT CUE",
+    "style": "slide",
+    "positions": "2",
+    "scale": 60,
+    "spacing": "tight"
+   },
+   "x": 685,
+   "y": 32,
+   "note": "front.split_cue"
+  }
  ],
- "notes": "Laid out from the library record and the published size; no reference picture. Both decks face the same way."
+ "notes": "Written by tools/library/flagships/gen-from-dossier.cjs from a measured device dossier (153 top controls, 14 front parts): edit the generator or the dossier, not this file. Faceplate = the measured top face. Not expressible yet: feet 70 mm wide at [{\"x\":52,\"y\":50},{\"x\":731.3,\"y\":50},{\"x\":52,\"y\":327},{\"x\":731.3,\"y\":327}]: the engine has no foot diameter or position; end caps: 20 mm wide, ribbed, with front bumpers 16 mm proud: drawn as plain rails; print deck_left.stem_split_frame (printed_frame): no printed frames or icons in the engine; print deck_left.stem_icon_vocal (printed_icon): no printed frames or icons in the engine; print deck_left.stem_icon_inst (printed_icon): no printed frames or icons in the engine; print deck_left.stems_frame (printed_frame): no printed frames or icons in the engine; print deck_right.stem_split_frame (printed_frame): no printed frames or icons in the engine; print deck_right.stem_icon_vocal (printed_icon): no printed frames or icons in the engine; print deck_right.stem_icon_inst (printed_icon): no printed frames or icons in the engine; print deck_right.stems_frame (printed_frame): no printed frames or icons in the engine; print mixer.channel_fx_frame (printed_frame): no printed frames or icons in the engine; print mixer.stem_split_legend_l (printed_icon): no printed frames or icons in the engine."
 }

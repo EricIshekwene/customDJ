@@ -58,7 +58,7 @@ describe('reference library', () => {
       if (r.unknown.length) problems.push('unresolved parts');
       if (build.modules.length === 0) problems.push('no parts');
       if (verdict.errors > 0) problems.push(verdict.issues.filter((i) => i.severity === 'error').map((i) => i.ruleId).join(', '));
-      if (!layoutIsClean(build)) problems.push('layout not clean');
+      if (!layoutIsClean(build, !!rec.x.hl)) problems.push('layout not clean');
       if (c.width < SIZE_LIMITS.width[0] || c.width > SIZE_LIMITS.width[1] || c.depth < SIZE_LIMITS.depth[0] || c.depth > SIZE_LIMITS.depth[1]
         || c.height < SIZE_LIMITS.height[0] || c.height > SIZE_LIMITS.height[1]) problems.push(`body ${c.width} x ${c.depth} x ${c.height}`);
       if (!(Number.isFinite(price) && price > 0)) problems.push(`price ${price}`);
@@ -199,7 +199,7 @@ describe('reference library', () => {
       const { build, report } = buildRecord(rec);
       const verdict = validate(resolveBuild(build), { vet: false });
       expect(verdict.errors, rec.i).toBe(0);
-      expect(layoutIsClean(build), rec.i).toBe(true);
+      expect(layoutIsClean(build, !!rec.x.hl), rec.i).toBe(true);
       expect(report.fixes, rec.i).toEqual([]);
       expect(build.modules.length, rec.i).toBe(rec.x.hl!.length);
       rec.x.hl!.forEach((spec, i) => { expect([build.modules[i].type, build.modules[i].x, build.modules[i].y], rec.i).toEqual([spec[0], spec[2], spec[3]]); });

@@ -9,7 +9,7 @@
  * Wording rules: every hint names a real place in the app. The steps are Base, Layout, Look, Engrave,
  * Connect and Review. Parts are added in the Layout step; power, sound card and sockets live in the Connect step.
  */
-import type { BaseKind, ChecklistItem, Issue, ResolvedBuild } from '../types';
+import type { BaseKind, ChecklistItem, ChecklistState, Issue, ResolvedBuild } from '../types';
 import { deckDuties, strictness } from './policy';
 import { STEP_NAME, decksOf, decksOfIssue, isEmpty, listNums, stepOf } from './util';
 import type { FixStep } from './util';
@@ -22,15 +22,11 @@ import type { FixStep } from './util';
  *              ("Optional, not fitted"), never ticked, never counted: the count reads "7 of 9".
  * `done` is kept for old readers and is exactly `state === 'done'`.
  */
-export type ChecklistState = 'done' | 'missing' | 'optional';
+export type { ChecklistState } from '../types';
 export const OPTIONAL_NOTE = 'Optional, not fitted';
 
-/** A checklist row plus its state and the step of the app where it is fixed ('system' is the Connect step). */
-export interface RichChecklistItem extends ChecklistItem {
-  state: ChecklistState;
-  /** only on an optional row: the words to show beside the label */
-  note?: string;
-}
+/** The checklist row of core/types (its `state` and `note` live there since round 8); the old name is kept for readers. */
+export type RichChecklistItem = ChecklistItem;
 
 interface HintContext { r: ResolvedBuild; /** decks named by the issues that keep the item open */ decks: number[] }
 
@@ -195,7 +191,7 @@ export function checklistRules(r: ResolvedBuild): Record<string, string[]> {
 }
 
 /** extra checklist rows an issue holds open besides the rows that own its rule (one item that names two needs) */
-export const rowsOf = (i: Issue): string[] => (i as { rows?: string[] }).rows ?? [];
+export const rowsOf = (i: Issue): string[] => i.rows ?? [];
 
 export function buildChecklist(r: ResolvedBuild, issues: Issue[]): RichChecklistItem[] {
   const specs = (SPECS[r.build.base] ?? controllerSpecs)(r);

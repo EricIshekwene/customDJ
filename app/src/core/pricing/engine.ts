@@ -9,6 +9,7 @@
  * Pure and total: never throws, never returns NaN, works on an empty build.
  */
 import { isControl, screenAreaSqIn, screenDiagonalIn } from '../primitives';
+import { bodyShape, rearSupport, surfaceId, surfaceOf } from '../defaults';
 import { batteryPack, deriveConnectors } from '../system';
 import type { Connector, PriceBreakdown, PriceLine, Primitive, ResolvedBuild } from '../types';
 import { ANCHORS } from './anchors';
@@ -39,11 +40,42 @@ function jogAssemblyCost(diameter: number): number {
   return steps.length ? fin(steps[steps.length - 1].cost) : 0;
 }
 
+/**
+ * Round 8: the editable jog. Every option of the wheel that is not in the round 7 formula; 0 for a jog that sets none of them,
+ * so older builds, the templates and the library keep their prices to the cent.
+ */
+function jogExtrasCost(p: Extract<Primitive, { kind: 'jog' }>): number {
+  const J = COST.jog;
+  let c = 0;
+  if (pos(p.sink) > 0) c += fin(J.sink);
+  if (p.labelDisc) c += pick(J.labelDisc, p.labelDisc);
+  if (p.marker) c += pick(J.marker, p.marker);
+  if (p.display) {
+    c += pick(J.display, p.display);
+    const screen = p.display !== 'logo' && p.display !== 'led-ring';
+    if (screen) c += Math.max(0, Math.round(pos(p.displaySize) * 100) - 40) * fin(J.displayPerPoint);
+    if (!screen && p.display === 'led-ring' && (p.displayColor === 'rainbow' || p.displayColor === 'deck')) c += fin(J.displayRgb);
+    if (p.display === 'split' && (p.displayColor === 'rainbow' || p.displayColor === 'deck')) c += fin(J.displayRgb);
+  }
+  if (p.rimColor) c += fin(J.rimColor);
+  if (p.rimFinish) c += pick(J.rimFinish, p.rimFinish);
+  if (!p.record && p.sideDots) c += pos(p.sideDots) * (fin(J.sideDots.perRow) + fin(J.sideDots.perRowPerMm) * pos(p.diameter));
+  if (pos(p.sideHeight) > 0) c += fin(J.sideHeight);
+  if (p.ringMode) c += pick(J.ringMode, p.ringMode);
+  if (p.underglow) c += fin(J.underglow);
+  if (p.playhead) c += fin(J.playhead);
+  if (p.touch === true) c += fin(J.touchOn);
+  if (p.touch === false) c += fin(J.touchOff);
+  if (p.torque === 'low' && p.motorized) c += fin(J.torqueLow);
+  if (p.weight) c += pick(J.weight, p.weight);
+  return c;
+}
+
 /** Estimated parts cost (USD) of one primitive. Labels are print only and cost nothing. */
 export function pricePrimitive(p: Primitive): number {
   switch (p.kind) {
     case 'button':
-      return cents(pick(COST.button.style, p.style) + pick(COST.button.led, p.led) + (p.size === 'large' ? fin(COST.button.large) : 0));
+      return cents(pick(COST.button.style, p.style) + pick(COST.button.led, p.led) + (p.size === 'large' ? fin(COST.button.large) : 0) + (p.edgeLit ? fin(COST.extras.edgeLit) : 0));
     case 'pad':
       return cents(fin(COST.pad.base) + pick(COST.pad.led, p.led) + (p.velocity ? fin(COST.pad.velocity) : 0) + pick(COST.pad.material, p.material));
     case 'knob':
@@ -53,14 +85,15 @@ export function pricePrimitive(p: Primitive): number {
       return cents(fin(COST.encoder.base) + (p.push ? fin(COST.encoder.push) : 0) + (p.ledRing ? fin(COST.encoder.ledRing) : pick(COST.encoder.ring, p.ring ?? 'none')) + pick(COST.encoder.cap, p.cap));
     case 'fader': {
       const tech = (COST.fader.tech as Record<string, { base: number; perMm: number }>)[p.tech];
-      return cents(fin(tech?.base) + fin(tech?.perMm) * pos(p.travel) + pick(COST.fader.cap, p.cap));
+      return cents(fin(tech?.base) + fin(tech?.perMm) * pos(p.travel) + pick(COST.fader.cap, p.cap) + (p.slotLight ? fin(COST.extras.slotLight) : 0));
     }
     case 'jog':
       return cents(
         jogAssemblyCost(pos(p.diameter)) + pick(COST.jog.top, p.top) + pick(COST.jog.side, p.side) + pick(COST.jog.ring, p.ring)
         + pick(COST.jog.center, p.center) + (p.motorized ? fin(COST.jog.motorized) : 0) + (p.tensionAdjust ? fin(COST.jog.tensionAdjust) : 0)
         + (p.rim ? pick(COST.jog.rim, p.rim) : 0) + (p.slipmat && p.slipmat !== 'none' ? fin(COST.jog.slipmat) : 0)
-        + (p.record ? (p.strobeDots ? fin(COST.platter.strobe) : 0) + pick(COST.platter.mat, p.platterMat ?? 'none') - (p.drive === 'belt' && p.motorized ? fin(COST.platter.beltDriveSaving) : 0) : 0),
+        + (p.record ? (p.strobeDots ? fin(COST.platter.strobe) + (p.sideDotsColor ? fin(COST.platter.strobeColor) : 0) : 0) + pick(COST.platter.mat, p.platterMat ?? 'none') - (p.drive === 'belt' && p.motorized ? fin(COST.platter.beltDriveSaving) : 0) : 0)
+        + jogExtrasCost(p),
       );
     case 'tonearm':
       return cents(pick(COST.tonearm.shape, p.shape) + (p.counterweight ? fin(COST.tonearm.counterweight) : 0) + (p.antiSkate ? fin(COST.tonearm.antiSkate) : 0)
@@ -78,11 +111,12 @@ export function pricePrimitive(p: Primitive): number {
     }
     case 'meter':
       if (p.style === 'needle') return cents(fin(COST.meter.needle) * (p.stereo ? 2 : 1));
-      return cents(fin(COST.meter.perSegment) * pos(p.segments) * (p.stereo ? fin(COST.meter.stereoMultiplier) : 1));
+      return cents((fin(COST.meter.perSegment) + (p.color ? fin(COST.meter.oneColourPerSegment) : 0)) * pos(p.segments) * (p.stereo ? fin(COST.meter.stereoMultiplier) : 1));
     case 'touchstrip':
       return cents(fin(COST.touchstrip.base) + fin(COST.touchstrip.perMm) * pos(p.length) + (p.leds ? fin(COST.touchstrip.leds) : 0));
     case 'switch':
-      return cents(pick(COST.switch, p.style));
+      if (p.style === 'slot' && p.media && p.media !== 'sd' && p.media !== 'usb') return cents(pick(COST.socket, p.media));
+      return cents(pick(COST.switch, p.style) + (p.style === 'paddle' && p.flat ? fin(COST.paddleFlat) : 0));
     case 'label':
       return 0;
     default:
@@ -147,9 +181,13 @@ function describe(p: Primitive): PartDesc | null {
         return { group: 'jogs', one: `${mm(p.diameter)} ${what}`, many: `${mm(p.diameter)} ${what}s` };
       }
       const what = p.motorized ? 'motorized platter' : 'jog wheel';
-      const extras = [p.top === 'vinyl' ? 'vinyl top' : p.top === 'acrylic' ? 'acrylic top' : p.top === 'touch-metal' ? 'metal touch top' : '',
-        p.center === 'lcd' ? 'centre display' : p.center === 'screen-round' ? 'round centre screen' : '', p.ring !== 'none' ? 'light ring' : '',
-        p.rim === 'strobe' ? 'strobe rim' : p.rim === 'ribbed' ? 'ribbed rim' : '', p.slipmat && p.slipmat !== 'none' ? 'slipmat' : ''].filter(Boolean);
+      const centre = p.display
+        ? ({ logo: '', 'led-ring': 'centre light ring', 'screen-small': 'centre display', 'screen-round': 'round centre screen', 'screen-square': 'square centre screen', split: 'ring and number display' } as Record<string, string>)[p.display] ?? ''
+        : p.center === 'lcd' ? 'centre display' : p.center === 'screen-round' ? 'round centre screen' : '';
+      const extras = [p.top === 'vinyl' ? 'vinyl top' : p.top === 'acrylic' ? 'acrylic top' : p.top === 'touch-metal' ? 'metal touch top' : p.top === 'brushed' ? 'brushed metal top' : p.top === 'glass' ? 'glass top' : '',
+        centre, p.ring !== 'none' ? 'light ring' : '',
+        p.rim === 'strobe' ? 'strobe rim' : p.rim === 'ribbed' ? 'ribbed rim' : '', p.slipmat && p.slipmat !== 'none' ? 'slipmat' : '',
+        p.sideDots && !p.record ? 'lit side dots' : '', p.underglow ? 'underglow' : '', p.weight === 'heavy' ? 'weighted' : ''].filter(Boolean);
       const tail = extras.length ? ` (${extras.join(', ')})` : '';
       return { group: 'jogs', one: `${mm(p.diameter)} ${what}${tail}`, many: `${mm(p.diameter)} ${what}s${tail}` };
     }
@@ -243,7 +281,11 @@ export function estimatePowerW(r: ResolvedBuild): number {
         if (p.ring !== 'none') w += fin(P.jogRing);
         if (p.center === 'lcd') w += JOG_LCD_SQIN * fin(P.perScreenSqIn);
         if (p.center === 'screen-round') w += screenAreaSqIn(pos(p.diameter) * 0.4, pos(p.diameter) * 0.4) * (Math.PI / 4) * fin(P.perScreenSqIn);
-        if (p.motorized) w += p.record && p.drive === 'belt' ? fin(P.beltPlatter) : fin(P.motorizedJog);
+        if (p.motorized) w += p.record && p.drive === 'belt' ? fin(P.beltPlatter) : fin(P.motorizedJog) * (p.torque === 'low' ? 0.6 : 1);
+        // round 8 lights: side dots per row, underglow and a moving position light each draw about as much as a base ring
+        if (p.sideDots && !p.record) w += pos(p.sideDots) * fin(P.jogRing);
+        if (p.underglow) w += fin(P.jogRing);
+        if (p.playhead) w += fin(P.jogRing) * 0.2;
         break;
       default: break;
     }
@@ -263,7 +305,7 @@ export function estimateWeightKg(r: ResolvedBuild): number {
   kg += fin(W.electronicsBase);
   for (const { prim: p } of r.primitives) {
     if (isControl(p)) kg += fin(W.perControl);
-    if (p.kind === 'jog') kg += pos(p.diameter) * fin(W.perJogByDiameterMm) + (p.motorized ? fin(W.motorizedJog) : 0);
+    if (p.kind === 'jog') kg += pos(p.diameter) * fin(W.perJogByDiameterMm) * (p.weight === 'heavy' ? 2 : p.weight === 'light' ? 0.7 : 1) + (p.motorized ? fin(W.motorizedJog) : 0);
     if (p.kind === 'screen') kg += screenAreaSqIn(pos(p.w), pos(p.h)) * fin(W.perScreenSqIn);
   }
   if (standaloneLike(r)) kg += fin(W.standaloneCompute);
@@ -344,6 +386,15 @@ export function priceBuild(r: ResolvedBuild): PriceBreakdown {
   add('chassis', 'body', `${MATERIAL_NAME[chassis.material] ?? 'Custom'} body shell`, 1, fin(bodyT?.base) + fin(bodyT?.perCm2) * area);
   add('chassis', 'faceplate', `${MATERIAL_NAME[chassis.faceMaterial] ?? 'Custom'} faceplate`, 1, fin(faceT?.base) + fin(faceT?.perCm2) * area);
   add('chassis', 'hardware', 'Feet, screws and hardware', 1, fin(COST.chassis.feetAndHardware));
+  // round 8 body options: each is its own line and costs nothing at its default (round feet, flat, square edges)
+  const feetCost = pick(COST.chassis.feet, chassis.feet ?? 'round');
+  if (feetCost > 0) add('chassis', 'feet', chassis.feet === 'tall' ? 'Tall feet' : 'Wedge feet', 4, feetCost);
+  let support = 'none';
+  let bevelled = false;
+  try { support = rearSupport(chassis).kind; bevelled = pos(bodyShape(chassis).bevel) > 0; } catch { /* a half-made body: no extras */ }
+  const supportCost = pick(COST.chassis.rearLegs, support);
+  if (supportCost > 0) add('chassis', 'rear-legs', support === 'wedge' ? 'Tilt wedge' : 'Fold-out rear legs', support === 'wedge' ? 1 : 2, supportCost);
+  if (bevelled) add('chassis', 'bevel', 'Bevelled top edges', 1, fin(COST.chassis.bevel));
 
   /* finish: surface finishes, side cheeks, skin, engraving */
   const bodyFinish = pick(COST.chassis.finish, chassis.finish);
@@ -358,8 +409,10 @@ export function priceBuild(r: ResolvedBuild): PriceBreakdown {
   const texts = [...(engravings ?? []).map((e) => e.text ?? ''), ...jogTexts].filter((t) => t.trim().length > 0);
   if (texts.length > 0) {
     const chars = texts.reduce((n, t) => n + t.replace(/\s/g, '').length, 0);
+    // round 8: text on a wall, a side or a part face is another set-up for every surface after the first
+    const surfaces = new Set((engravings ?? []).filter((e) => (e.text ?? '').trim().length > 0).map((e) => surfaceId(surfaceOf(e))));
     add('finish', 'engraving', texts.length > 1 ? 'Custom engravings' : 'Custom engraving', texts.length,
-      fin(COST.chassis.engraving.setup) + fin(COST.chassis.engraving.perChar) * chars);
+      fin(COST.chassis.engraving.setup) + fin(COST.chassis.engraving.perChar) * chars + Math.max(0, surfaces.size - 1) * fin(COST.chassis.engraving.extraSurface));
   }
 
   /* electronics */

@@ -42,6 +42,11 @@ export const transport: ModuleDef = {
     toggle('shift', 'Shift button', 'Extras', false, { help: 'Hold it to reach the second function of other controls.', visibleIf: { key: 'style', in: ['club-round', 'controller-rect', 'arcade', 'compact', 'square-stack'] } }),
     color('playColor', 'Play light', 'Look', { default: '#2bff6a' }),
     color('cueColor', 'Cue light', 'Look', { default: '#ff9a1f' }),
+    select('keyLight', 'How the keys light up', 'Look', 'filled', [
+      opt('filled', 'Whole key', 'The key glows in its colour.'),
+      opt('edge', 'Edge only', 'A dark key with a thin line of light round its edge, as on the big motorized decks.'),
+      opt('white', 'White', 'Every key glows white from behind.'),
+    ], { help: 'Whether the whole key glows, or only a thin line round its edge.' }),
   ],
   layout(p, ctx) {
     const styleKey = str(p, 'style', 'club-round');
@@ -85,6 +90,15 @@ export const transport: ModuleDef = {
     const provides: Capability[] = lone ? ['deck.play'] : ['deck.play', 'deck.cue'];
     if (sync) provides.push('deck.sync');
     if (shift) provides.push('deck.shift');
+    // round 8: edge-lit keys (lit outline, dark face) or all white backlit keys
+    const keyLight = str(p, 'keyLight', 'filled');
+    if (keyLight === 'edge' || keyLight === 'white') {
+      for (const b of prims) {
+        if (b.kind !== 'button') continue;
+        if (keyLight === 'edge') { b.edgeLit = true; b.glow = b.glow ?? b.color; }
+        else { b.style = 'backlit'; b.glow = '#f2f4f8'; b.color = '#f2f4f8'; b.lit = true; }
+      }
+    }
     return finish(prims, provides, ctx);
   },
 };

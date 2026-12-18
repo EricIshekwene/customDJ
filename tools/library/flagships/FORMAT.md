@@ -24,7 +24,7 @@ node tools/library/check-flagship.mjs <id> --no-png   # the same without the PNG
   format problems (unknown part type, unknown param, value out of range), a table of every part with its footprint
   (`w` x `d` in mm, so you can do the arithmetic), overlapping pairs with the shared mm, parts outside the body with
   how many mm, every engine issue with its severity, the part count and the price estimate. `RESULT: PASS` (exit
-  code 0) means: format ok, no overlap, nothing outside, zero engine errors. Warnings and suggestions do not fail it.
+  code 0) means: format ok, no controls colliding, nothing outside the faceplate or its wall, zero engine errors. Warnings and suggestions do not fail it.
 - Pictures: `tools/library/flagships/out/<id>.svg` and `<id>.png`. 1 SVG unit = 1 mm (the PNG is 2 px per mm).
   Back edge at the top, front edge (the DJ) at the bottom, rulers every 50 mm. Controls are drawn at their real
   sizes from the resolved primitives; each part's footprint is a dashed outline with `index type dN chN`; the index
@@ -47,6 +47,12 @@ node tools/library/check-flagship.mjs <id> --no-png   # the same without the PNG
     "faceColor": "#202023",           // the top panel
     "faceMaterial": "aluminum", "faceFinish": "matte",
     "sideCheeks": "none",             // optional: none | wood | aluminum | color, with "cheekColor"
+    "sections": [                     // optional, at most 12: faceplate panels with a seam along their borders (core/BODY.md).
+      { "id": "deck-l", "x": 0, "y": 0, "w": 80, "h": 320 },                    // mm from the faceplate's top-left
+      { "id": "faders", "x": 80, "y": 200, "w": 150, "h": 120, "drop": 2, "color": "#1f1f22", "finish": "matte" }   // drop: + recessed, - raised, -20 to 20
+    ],
+    "endCaps": "none",                // optional: none | rails | handles (black rails or handles on the two ends)
+    "feet": "round", "feetHeight": 6, // optional: round | wedge | tall, and 0 to 30 mm
     "tilt": 0,                        // optional: degrees the top slopes up toward the back, 0 to 20
     "rearRise": 0, "rearRiseDepth": 0 // optional: any other body field of app/src/core/catalog/SPACING.md ("Body fields":
                                       // rearRise, rearRiseDepth, rearRiseShape, trayColor, trayInset, feetHeight) is passed through as given
@@ -59,7 +65,8 @@ node tools/library/check-flagship.mjs <id> --no-png   # the same without the PNG
   "system": { "audio": "4-in-4-out", "power": "internal-psu", "masterOut": ["xlr", "rca"] },   // optional SystemSpec patch (see READY.md)
   "parts": [                          // required, 1 to 80 parts
     { "type": "channel-strip", "channel": 1, "params": { "travel": "45", "spacing": "compact" }, "x": 62, "y": 8 },
-    { "type": "crossfader", "params": {}, "x": 60, "y": 286, "rot": 0, "note": "free text, ignored" }
+    { "type": "crossfader", "params": {}, "x": 60, "y": 286, "rot": 0, "note": "free text, ignored" },
+    { "type": "single-knob", "face": "front", "params": { "function": "phones", "size": "11", "spacing": "tight" }, "x": 180, "y": 20 }
   ],
   "notes": "where the layout came from; ignored by the pipeline"
 }
@@ -80,6 +87,25 @@ A complete small file that passes the checker: `tools/library/flagships/example/
   of the rotated box. Most parts read correctly only at 0; rotate faders (`tempo`, `single-fader`, banks) and
   screens when the real unit has them sideways. `tempo` also has `orientation: 'horizontal'`.
 - Keep positions to whole or half mm.
+
+### Parts on the front and rear walls (`face`)
+
+`"face": "front"` or `"rear"` puts a part on that wall (default `"top"`). There `x` is mm from the body's LEFT edge
+as the DJ sees it (also on the rear wall: x never flips) and `y` is mm DOWN from the top edge of the wall, to the
+top-left of the part's footprint; `rot` stays 0. Only parts whose catalog entry allows the wall: today `single-knob`,
+`single-button`, `single-switch`, `mic`, `headphones`, `text-display` on the front, `media-slot` on front or rear
+(READY.md, "Front and rear walls"). Sockets are not parts: they come from `system`. A wall part must stay inside the
+wall's usable band (2 mm in from the top and the ends); the checker says by how much it sticks out. Use
+`layout: 'row'`, `knobSize: 'pocket'` and `spacing: 'tight'` on a low front lip.
+
+### What counts as an overlap (round 8)
+
+Two parts overlap when their CONTROLS collide: the checker uses the engine's own footprint test
+(`controlsCollide` in app/src/core/rules/fit.ts: a circle for round controls, a rectangle for the rest, 1 mm kept
+between them), not the parts' rectangles. So a key may sit in the corner of a platter's square, a meter may stand
+between the columns of a knob bank and a lit pill may lie inside a fader bank's rectangle, exactly as on real gear.
+The checker lists such pairs as "Tucked" (allowed). Parts on a wall are flat: any shared area there is an overlap.
+A build holds 80 parts: merge equal keys into a `button-grid`, equal knobs into a `knob-bank`.
 
 ### Decks and channels
 
@@ -117,10 +143,53 @@ transport order). Pads, banks, `deck-display`, `browse` and `xy-pad` never flip 
 - What the catalog cannot express (list it in your file's `notes`, LIBRARY2 collects these for the catalog): see the
   "Not expressible today" paragraph of READY.md.
 
+## From a measured dossier (the path for every new unit)
+
+A device dossier (`/mnt/project-files/gear-builder/device-dossiers/<id>/`, schema in `SCHEMA.md` there) holds every
+control of a unit measured in mm. One command turns it into a flagship file:
+
+```
+node tools/library/flagships/gen-from-dossier.cjs /mnt/project-files/gear-builder/device-dossiers/<id> [--id <library id>] [--dry]
+node tools/library/check-flagship.mjs <library id>
+node tools/compare/compare.cjs <library id> <the dossier's straight top photo> --file tools/library/flagships/controllers/<id>.json --top-body x0,y0,x1,y1
+```
+
+(dev server on :5190; `--dry` prints the report and writes nothing; `--ban a,b` adds words that must never be printed).
+The dossier is data: only numbers, types, colours and printed words are read. Its `raw/` photos, manuals and logos
+stay where they are; the comparison picture goes to `session/ref-photos/<id>/compare-top.png`, which git ignores.
+
+What the generator does:
+
+| step | from the dossier | to the flagship file |
+|---|---|---|
+| frame | top controls: centre x, y in mm from the rear-left corner of the top face | the same corner is our origin; each part is placed by anchor (the engine says where the control lies inside the part), so x, y of the part = measured centre minus that offset, to half a mm |
+| body | `body.measured` top face width and depth, chassis height, feet, end caps, `materials` colours | `body` width, depth, shell height, `feetHeight` (30 mm at most), `endCaps: 'rails'`, colours |
+| panels | `body.modules` rectangles, `removable_plate`, `raised_inset` | `body.sections` (plates recessed 1 mm unless the dossier says, insets raised 0.6 mm, 12 at most, largest first) |
+| jog, pitch fader, crossfader | `jog_wheel`, `pitch_fader`, `crossfader` | `jog` (diameter, height, centre display share, colours), `tempo`, `crossfader` (travel, cap colour) |
+| pad block | `performance_pad` on a grid, the row of keys above it, the display window between | one `pads` part: grid, pad size and shape, gaps, `modeRow`, `displayStrip`, `stripText` |
+| transport | keys named play, cue, sync in one column | `transport` `square-stack` (else `single-start`) |
+| faders | `channel_fader` in a row, a key above each | `fader-bank` `role: 'channel-faders'` with `buttons: 'above'` |
+| knobs | equal knobs on a regular grid; level / high / mid / low rows | `knob-bank` (an EQ grid gets `role: 'eq'`), lit-ring knobs an `encoder-bank`; the rest `single-knob` |
+| keys | equal keys in a row, column or grid | `button-grid` with `keyColors`, `legendText`, `legendText2`; the rest `single-button` with `legend`, `legend2` |
+| other | `encoder`, `rotary_switch`, `switch`, `joystick`, `paddle_lever`, `display`, `led_meter` | `single-encoder`, `single-switch`, `fx-paddles`, `text-display` or `single-screen`, `single-meter` / `master-meter` |
+| front wall | `front_panel.controls`: x from the left, z up from the desk | knobs, switches and keys with `face: 'front'`, y = wall top minus z; sockets go to `system.headphones` |
+| rear wall | `io` | `system` (master, booth, mic, line, phono, USB, power); rear switches cannot be said yet |
+
+After placing, the gaps of every bank, grid, pad block, transport stack and paddle pair are tuned against the engine
+until the second control of the block lies on its measured spot (the run prints the largest leftover error).
+Settings the catalog does not have (yet) are taken out and listed, so the same run picks them up when they land.
+A build holds 80 parts and 12 panels: what does not fit is left out smallest first and listed under LEFT OUT.
+Brand marks are skipped; a printed word that holds the maker's or a software partner's name is dropped.
+The file's `notes` say it is generated: edit the dossier or the generator, never the JSON.
+
+`tools/library/flagships/apply-blocks.cjs [id ...]` is the small brother for units laid out by hand before round 7:
+it adds panels with seams in the clear strips between decks and mixer, feet, jog centre and platter settings and a
+few front-wall parts from a table in the script, and never moves an existing part.
+
 ## What the pipeline does with the file
 
 `node tools/library/convert.mjs` reads every file in `controllers/` and `other/`, validates it with the same code as
 the checker and stores the parts with their positions in `app/src/core/library/data.json` (`x.hl`). `buildFromLibrary(id)`
-then returns exactly your layout in your body, named "<model> style", with `inspiredBy` set. The library test builds
+then returns exactly your layout in your body (panels, end caps, feet and wall parts included), named "<model> style", with `inspiredBy` set. The library test builds
 every flagship and fails on an overlap, a part outside the body or an engine error. Brand names never go into part
 params, engravings or names.

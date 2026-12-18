@@ -85,9 +85,9 @@ for (const rec of recs) {
     const fl = rec.x.fl; delete rec.x.fl;
     const file: FlagshipFile = {
       id: rec.i, ...(fl.base ? { base: fl.base } : {}), body: fl.body, ...(fl.look ? { look: fl.look } : {}), ...(fl.system ? { system: fl.system } : {}),
-      parts: fl.parts.map(([type, params, x, y, rot, slot, mirrored]) => {
+      parts: fl.parts.map(([type, params, x, y, rot, slot, mirrored, face]) => {
         const scope = getModuleDef(type)?.scope;
-        return { type, params, x, y, rot: rot as 0 | 90 | 180 | 270, ...(scope === 'deck' ? { deck: slot } : {}), ...(scope === 'channel' ? { channel: slot } : {}), ...(mirrored ? { mirrored: true } : {}) };
+        return { type, params, x, y, rot: rot as 0 | 90 | 180 | 270, ...(scope === 'deck' ? { deck: slot } : {}), ...(scope === 'channel' ? { channel: slot } : {}), ...(mirrored ? { mirrored: true } : {}), ...(face === 1 ? { face: 'front' as const } : face === 2 ? { face: 'rear' as const } : {}) };
       }),
     };
     const why: string[] = validateFlagship(file, rec.i).slice(0, 3);
@@ -300,7 +300,7 @@ for (const rec of recs) {
     disagreements.set(e.ruleId, d);
   }
   if (report.errors.length) for (const f of report.fixes) disagreements.get(report.errors[0].ruleId)?.fixes.add(f);
-  if (verdict.errors > 0 || !layoutIsClean(build)) failing.push(`${rec.i}: ${report.remaining.join('; ') || 'layout not clean'}`);
+  if (verdict.errors > 0 || !layoutIsClean(build, !!rec.x.hl)) failing.push(`${rec.i}: ${report.remaining.join('; ') || 'layout not clean'}`);
   for (const i of verdict.issues) if (i.severity === 'warning') warnings.set(i.ruleId, (warnings.get(i.ruleId) ?? 0) + 1);
   try { const vv = validate(r); const ws = vv.issues.filter((i) => i.severity === 'warning' || i.severity === 'error'); if (ws.length && !rec.hd) warned.push(`${rec.i}: ${ws.map((i) => `${i.ruleId} (${i.severity})`).join(', ')}`); } catch { /* counted above */ }
   const msrp = stats.models[rec.i]?.msrp;
@@ -345,6 +345,30 @@ const avgMoves = [...fits.values()].filter((f) => f.hinted > 0).map((f) => f.avg
 const heights = (base: string): string => { const a = recs.filter((r) => r.s === base).map((r) => r.h).sort((x, y) => x - y); return a.length ? `${a[0]} / ${a[Math.floor(a.length / 2)]} / ${a[a.length - 1]}` : 'n/a'; };
 
 lines.push('# Library coverage', '');
+{
+  // round 8: what the hand-laid units carry now (counted from this run's data)
+  const hand = recs.filter((q) => q.x.hl);
+  const withPanels = hand.filter((q) => (q.x.ch.sections?.length ?? 0) > 0);
+  const withWall = hand.filter((q) => q.x.hl!.some((p) => (p[7] ?? 0) > 0));
+  const wallParts = hand.reduce((t, q) => t + q.x.hl!.filter((p) => (p[7] ?? 0) > 0).length, 0);
+  const withFeet = hand.filter((q) => q.x.ch.feet !== undefined || q.x.ch.endCaps !== undefined);
+  let tuckedUnits = 0; let tuckedPairs = 0;
+  for (const q of hand) { try { const t = layoutProblems(buildRecord(q).build).tucked.length; if (t) { tuckedUnits += 1; tuckedPairs += t; } } catch { /* reported below as failing */ } }
+  lines.push('## Round 8: hand-laid units carry the body blocks, wall parts and real control footprints', '');
+  lines.push('| Measure | Round 7 | Now |', '|---|---|---|');
+  lines.push(`| Hand-laid units | 47 | ${hand.length} |`);
+  lines.push(`| Hand-laid units with faceplate panels and seams (\`chassis.sections\`) | 1 | **${withPanels.length}** (${withPanels.map((q) => q.i).join(', ')}) |`);
+  lines.push(`| Hand-laid units with parts on the front wall (\`face: 'front'\`) | 0 (the loader dropped \`face\`) | **${withWall.length}** units, ${wallParts} parts (${withWall.map((q) => q.i).join(', ')}) |`);
+  lines.push(`| Hand-laid units that say their feet or end caps | 9 | **${withFeet.length}** |`);
+  lines.push(`| Units with a control tucked inside another part's rectangle (key beside a round platter, meter between knob columns) | 0 (rectangles had to clear) | ${tuckedUnits} units, ${tuckedPairs} pairs |`);
+  lines.push('');
+  lines.push('- **Overlap test**: `layoutProblems` (app/src/core/library/flagship.ts) and this finalize step now test real control footprints with the engine\'s `controlsCollide` (1 mm between controls) instead of part rectangles; parts on a wall are compared with that wall only and must stay inside `wallSize`. `layoutIsClean(build, true)` is the same test for the library tests.');
+  lines.push('- **`face` pass-through**: `FlagshipPart.face`, an optional 8th entry in the compact `hl` list (1 = front, 2 = rear), `validateFlagship` checks the catalog allows the wall. Body fields `sections`, `endCaps`, `feet`, `feetHeight` are validated and carried as given.');
+  lines.push('- **Measured dossiers**: `tools/library/flagships/gen-from-dossier.cjs` turns a device dossier into a flagship file (FORMAT.md, "From a measured dossier"). First unit: `rane-four` (153 top controls and 14 front parts -> 80 parts, scorecard in tools/library/flagships/controllers/NOTES-rane-four.md).');
+  lines.push('- **Older hand-laid units**: `tools/library/flagships/apply-blocks.cjs` added panels with seams, feet, the jog centre display or platter look and a few front-wall parts to pioneer-dj-ddj-flx10, pioneer-dj-ddj-rev7, pioneer-dj-cdj-3000, pioneer-dj-djm-900nxs2, technics-sl-1200mk7, rane-one-mkii, rane-one, alphatheta-xdj-az, denon-dj-sc6000-prime, pioneer-dj-ddj-flx4 and allen-heath-xone-96. No existing part was moved.');
+  lines.push('- **The flat top views** (topview.mjs, check-flagship.mjs) draw the panel seams and show front-wall parts on a strip under the faceplate.');
+  lines.push('');
+}
 {
   const vis = recs.filter((q) => !q.hd); const hid = recs.filter((q) => q.hd);
   const pubV = vis.filter((q) => q.x.sz === 'pub' || q.x.sz === '3p');

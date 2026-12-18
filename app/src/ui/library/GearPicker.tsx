@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { KeyboardEvent } from 'react';
-import { LIBRARY_DISCLAIMER, buildFromLibrary, loadLibrary, searchLibrary } from '../../core/library';
+import { LIBRARY_DISCLAIMER, buildFromLibrary, loadLibrary, searchLibrary, searchLibraryDetailed } from '../../core/library';
 import type { LibCategory, LibraryEntry } from '../../core/library';
 import { useBuilder } from '../../core/store';
 import type { Build } from '../../core/types';
@@ -136,10 +136,13 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
     return [...names.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, [list]);
   /** everything that matches the words and the brand, before the category chip */
-  const matched = useMemo(
-    () => (list ? searchLibrary(list, query, brand ? { brand } : undefined) : []),
+  const detailed = useMemo(
+    () => (list ? searchLibraryDetailed(list, query, brand ? { brand } : undefined) : null),
     [list, query, brand],
   );
+  const matched = detailed?.entries ?? [];
+  /** the typed text has no letters or digits we can search for (symbols, or a script the list is not written in) */
+  const unsearchable = detailed?.empty === 'unsearchable';
   const counts = useMemo(() => {
     const c = {} as Record<ChipId, number>;
     for (const ch of CHIPS) c[ch.id] = ch.cats ? matched.filter((e) => inChip(e, ch.id)).length : matched.length;
@@ -341,8 +344,13 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
         {ready && results.length === 0 && (
           <div className="gear-empty" role="status">
             <span className="gear-empty-icon"><IconSearch size={20} /></span>
-            <p className="gear-empty-title">{query ? `No matches for “${query}”` : 'Nothing matches these filters'}</p>
-            {filtered && anywhere > 0 ? (
+            <p className="gear-empty-title">{unsearchable ? 'We cannot search for that' : query ? `No matches for “${query}”` : 'Nothing matches these filters'}</p>
+            {unsearchable ? (
+              <>
+                <p className="gear-empty-sub">The list is searched by letters and numbers. Type a maker or a model name, like “four channel” or “1200”.</p>
+                <button type="button" className="btn btn-small btn-fill" onClick={clear}>Clear search</button>
+              </>
+            ) : filtered && anywhere > 0 ? (
               <>
                 <p className="gear-empty-sub">{query ? plural(anywhere, 'match', 'matches') : plural(anywhere, 'unit', 'units')} in other kinds or makers of gear.</p>
                 <button type="button" className="btn btn-small btn-fill" onClick={showAll}>Search all gear</button>
@@ -374,6 +382,7 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
               <span className="gear-row-side">
                 {isBusy
                   ? <span className="gear-spinner" role="img" aria-label="Loading" />
+                  : e.match === 'compatibility' ? <span className="gear-badge gear-badge-works" title={`Made to work with what you searched for${query.trim() ? `: ${query.trim()}` : ''}. The name itself does not match.`}>Works with</span>
                   : isHandLaid(e) ? <span className="gear-badge gear-badge-hand" title="Laid out by hand to follow the real unit">Hand-laid</span>
                   : e.fidelity === 'approximate' && <span className="gear-badge">Approximate</span>}
               </span>

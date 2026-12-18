@@ -18,6 +18,26 @@ interface UiState {
   closeSheets(): void;
   showToast(text: string): void;
   clearToast(id: number): void;
+  /**
+   * Dark mode (round 8): the room goes dark, every light on the unit glows, and the app chrome switches to its dark
+   * theme. One switch, remembered under localStorage `gear-builder.dark.v1`; the first visit follows the system.
+   * The document root carries `data-theme="dark" | "light"` (set in Panel.tsx). The 3D stage's old "club" lighting
+   * (`useBuilder.stage`) is kept in step with it, both ways, so either switch turns the same thing on.
+   */
+  dark: boolean;
+  setDark(v: boolean): void;
+  toggleDark(): void;
+}
+
+export const DARK_KEY = 'gear-builder.dark.v1';
+function initialDark(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const saved = window.localStorage.getItem(DARK_KEY);
+    if (saved === '1' || saved === 'true') return true;
+    if (saved === '0' || saved === 'false') return false;
+  } catch { /* private mode: fall through to the system setting */ }
+  try { return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false; } catch { return false; }
 }
 
 export const useUi = create<UiState>((set, get) => ({
@@ -33,7 +53,21 @@ export const useUi = create<UiState>((set, get) => ({
   closeSheets: () => set({ catalogOpen: false, issuesOpen: false }),
   showToast: (text) => set({ toast: { id: Date.now(), text } }),
   clearToast: (id) => { if (get().toast?.id === id) set({ toast: null }); },
+  dark: initialDark(),
+  setDark: (v) => {
+    const dark = Boolean(v);
+    try { window.localStorage.setItem(DARK_KEY, dark ? '1' : '0'); } catch { /* not remembered, still works */ }
+    if (get().dark !== dark) set({ dark });
+    // the stage's lighting follows (three/Stage reads `stage === 'club'`)
+    const b = useBuilder.getState();
+    if ((b.stage === 'club') !== dark) b.setStage(dark ? 'club' : 'studio');
+  },
+  toggleDark: () => get().setDark(!get().dark),
 }));
+
+/** Jump straight to a place in the Build step (search palette, right-click menu). See guide/goTo.ts. */
+export { goTo } from './guide/goTo';
+export type { GoTo } from './guide/goTo';
 
 export const EASE = [0.25, 0.1, 0.25, 1] as const;
 export const FAST = { duration: 0.18, ease: EASE };

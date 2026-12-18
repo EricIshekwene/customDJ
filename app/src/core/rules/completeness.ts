@@ -51,7 +51,7 @@ function perDeck(
     title: `${subjectHave('Deck', decks)} ${init.missing}`,
     detail: one ? init.detail : init.detail.replace(/\bthis deck\b/g, 'those decks'),
   });
-  return [{ ...withFixes(base, decks.flatMap((d) => [init.fix(d)].flat())), decks, ...(init.rows ? { rows: init.rows } : {}) } as Issue];
+  return [{ ...withFixes(base, decks.flatMap((d) => [init.fix(d)].flat())), decks, ...(init.rows ? { rows: init.rows } : {}) }];
 }
 
 /**

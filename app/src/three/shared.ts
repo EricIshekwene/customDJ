@@ -6,7 +6,8 @@ import type { CameraControls } from '@react-three/drei';
 import { useEffect, useMemo } from 'react';
 import { invalidate } from '@react-three/fiber';
 import * as THREE from 'three';
-import type { ChassisFinish, ChassisMaterial } from '../core/types';
+import { create } from 'zustand';
+import type { ChassisFinish, ChassisMaterial, EngravingSurface } from '../core/types';
 
 export const D2R = Math.PI / 180;
 export const SANS = '-apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif';
@@ -29,6 +30,16 @@ export const live = {
   now: 0,
   /** play mode on (mirrors usePlay.enabled, refreshed every frame by the ticker) */
   play: false,
+  /** current (eased) tilt of the body in radians, written by the scene every frame */
+  tilt: 0,
+  /** dark mode, eased 0..1 over 400 ms (round 8) */
+  dark: 0,
+  darkLin: 0,
+  darkTarget: 0,
+  /** the bloom pass is mounted (halos then only add the spill onto the plate) */
+  bloom: false,
+  /** idle breathing of the lights, 1 +- a few percent (1 when off) */
+  breathe: 1,
 };
 /** keys of the controls currently held down in play mode */
 export const pressed = new Set<string>();
@@ -36,12 +47,16 @@ export const pressed = new Set<string>();
 export const stageHandles = {
   controls: null as CameraControls | null, plate: new THREE.Plane(), body: null as THREE.Group | null,
   scene: null as THREE.Scene | null,
+  /** the canvas element the stage draws into */
+  canvas: null as HTMLCanvasElement | null,
   /** renderer.info.memory + cache sizes (dev / tests) */
   memory: null as (() => Record<string, number>) | null,
   /** renders one frame and returns a PNG data URL of the stage (set by Stage; used by Review "Save picture") */
   snapshot: null as (() => string) | null,
   /** renderer counters: frames drawn so far, draw calls / triangles of the last frame, shader programs (dev / tests) */
   stats: null as (() => { frame: number; calls: number; triangles: number; programs: number }) | null,
+  /** draws one frame through the dark-mode bloom pass (set while it is mounted) */
+  render: null as (() => void) | null,
   /** request a redraw (the canvas only draws on demand); `frames` keeps it drawing for at least that many frames */
   invalidate: (frames = 2): void => wake(frames),
 };
@@ -309,7 +324,7 @@ export function lookMat(src: 'cap' | 'button' | 'pad', variant: string, p: THREE
 
 /* ----- LED materials: one per lit thing, emissive colour + intensity eased by the ticker ----- */
 
-export interface Led { mat: THREE.MeshStandardMaterial; target: THREE.Color; level: number; gain: number; dim: number; key?: string }
+export interface Led { mat: THREE.MeshStandardMaterial; target: THREE.Color; level: number; gain: number; dim: number; key?: string; /** eased intensity before the idle breathing is applied */ cur?: number }
 export const leds = new Set<Led>();
 export function useLed(color: string, lit: boolean, opts: { base?: string; gain?: number; dim?: number; roughness?: number; key?: string; coat?: number; bump?: THREE.Texture; bumpScale?: number } = {}): THREE.MeshStandardMaterial {
   const led = useMemo<Led>(() => ({
@@ -337,7 +352,7 @@ export function useLed(color: string, lit: boolean, opts: { base?: string; gain?
 
 /* ----- additive halos (fake bloom): one small material per mounted halo, opacity driven by the ticker ----- */
 
-export interface HaloRec { mat: THREE.MeshBasicMaterial; k: number; key?: string; kOn: number; kOff: number }
+export interface HaloRec { mat: THREE.MeshBasicMaterial; k: number; key?: string; kOn: number; kOff: number; cur?: number }
 export const halos = new Set<HaloRec>();
 let haloTexture: THREE.CanvasTexture | null = null;
 function haloTex(): THREE.CanvasTexture {
@@ -390,3 +405,32 @@ export function wake(frames = 2): void {
 export function colorFar(a: THREE.Color, b: THREE.Color): boolean {
   return Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b) > 0.003;
 }
+
+/* ---------------- pointer state shared with the UI (round 8 contract) ---------------- */
+
+/** what a right-click or long-press landed on; the UI renders the menu and clears it */
+export interface StageContext {
+  kind: 'part' | 'body' | 'engraving';
+  /** the part's or the engraving's id */
+  id?: string;
+  /** the surface under the pointer and the point on it, mm in that surface's own frame */
+  surface?: EngravingSurface;
+  x: number;
+  y: number;
+  clientX: number;
+  clientY: number;
+}
+export interface StagePointerState {
+  context: StageContext | null;
+  /** engraving placement: the surface to light up on the model (the placement layer of the UI sets it from `clientToSurface`; null = none) */
+  hoverSurface: EngravingSurface | null;
+  setContext(c: StageContext | null): void;
+  setHoverSurface(s: EngravingSurface | null): void;
+}
+export const useStagePointer = create<StagePointerState>((set) => ({
+  context: null,
+  hoverSurface: null,
+  setContext: (context) => set({ context }),
+  setHoverSurface: (hoverSurface) => set({ hoverSurface }),
+}));
+if (import.meta.env?.DEV && typeof window !== 'undefined') (window as unknown as { __pointer: typeof useStagePointer }).__pointer = useStagePointer;

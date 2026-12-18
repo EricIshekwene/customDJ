@@ -1,4 +1,5 @@
-import type { BaseKind, Build, Chassis, ChassisSection, Look, ModuleFace, SystemSpec } from './types';
+import { getModuleDef } from './registry';
+import type { BaseKind, Build, Chassis, ChassisSection, Engraving, EngravingSurface, Look, ModuleFace, Params, PlacedModule, SystemSpec } from './types';
 
 let counter = 0;
 export function uid(prefix = 'm'): string {
@@ -60,6 +61,11 @@ export interface BodyShape {
   sections: ChassisSection[];
   endCaps: 'none' | 'rails' | 'handles';
   feet: 'round' | 'wedge' | 'tall';
+  /** round 8: tilt in degrees (0 to 15), the mm it lifts the rear edge, the chosen rear support and the top-edge chamfer */
+  tilt: number;
+  tiltRise: number;
+  rearLegs: 'auto' | 'legs' | 'wedge' | 'none';
+  bevel: number;
 }
 const lim = (v: unknown, lo: number, hi: number, d: number): number => (typeof v === 'number' && Number.isFinite(v) ? Math.min(Math.max(v, lo), hi) : d);
 export function bodyShape(c: Partial<Chassis>): BodyShape {
@@ -75,6 +81,10 @@ export function bodyShape(c: Partial<Chassis>): BodyShape {
     sections: sectionsOf(c),
     endCaps: c.endCaps === 'rails' || c.endCaps === 'handles' ? c.endCaps : 'none',
     feet: c.feet === 'wedge' || c.feet === 'tall' ? c.feet : 'round',
+    tilt: lim(c.tilt, 0, 15, 0),
+    tiltRise: lim(c.tilt, 0, 15, 0) > 0 ? Math.round(lim(c.depth, 0, 700, 0) * Math.tan((lim(c.tilt, 0, 15, 0) * Math.PI) / 180) * 10) / 10 : 0,
+    rearLegs: c.rearLegs === 'legs' || c.rearLegs === 'wedge' || c.rearLegs === 'none' ? c.rearLegs : 'auto',
+    bevel: lim(c.bevel, 0, 12, 0),
   };
 }
 
@@ -169,9 +179,86 @@ export function faceAllowed(def: unknown, face: ModuleFace): boolean {
  * `tallest` = height of the tallest control above the faceplate (a club jog about 22, knobs about 18, a turntable
  * platter and arm about 45, pads and buttons about 6), `feet` about 4 to 8, `rearRise` the hump when there is one.
  */
-export function shellHeightFrom(published: number, opts: { tallest?: number; feet?: number; rearRise?: number } = {}): number {
-  const h = published - (opts.tallest ?? 18) - (opts.feet ?? 5) - (opts.rearRise ?? 0);
+export function shellHeightFrom(published: number, opts: { tallest?: number; feet?: number; rearRise?: number; tiltRise?: number } = {}): number {
+  // a tilted unit is measured at its raised rear edge: pass `tiltRise` (tiltRise(chassis)) so the slope is not counted as shell
+  const h = published - (opts.tallest ?? 18) - (opts.feet ?? 5) - (opts.rearRise ?? 0) - (opts.tiltRise ?? 0);
   return Math.round(Math.min(Math.max(h, SIZE_LIMITS.height[0]), SIZE_LIMITS.height[1]));
+}
+
+/* ------------------------------------------------------------------ */
+/* Round 8: tilt, rear legs, overall height (core/BODY.md)             */
+/* ------------------------------------------------------------------ */
+
+/** `chassis.tilt` in degrees: the one range for the slider, sanitize and the store */
+export const TILT_LIMITS = [0, 15] as const;
+/** `chassis.bevel` in mm */
+export const BEVEL_LIMITS = [0, 12] as const;
+export const REAR_LEGS = ['auto', 'legs', 'wedge', 'none'] as const;
+/**
+ * Tallest a body may stand at its rear edge, mm, controls not counted: feet + shell + raised rear + tilt rise.
+ * It is the sum of each part's own limit (30 + 220 + 80), so only a tilt can push a body past it.
+ */
+export const MAX_OVERALL_HEIGHT = 330;
+
+const tiltOf = (c: Partial<Chassis>): number => lim(c.tilt, TILT_LIMITS[0], TILT_LIMITS[1], 0);
+
+/** mm the REAR edge of a tilted unit is lifted off its flat position: depth x tan(tilt). 0 when flat. 0.1 mm precision. */
+export function tiltRise(c: Partial<Chassis>): number {
+  const t = tiltOf(c);
+  if (t <= 0) return 0;
+  return Math.round(lim(c.depth, 0, SIZE_LIMITS.depth[1], 0) * Math.tan((t * Math.PI) / 180) * 10) / 10;
+}
+
+/** the tilt (degrees, 0.5 steps, inside TILT_LIMITS) that lifts the rear edge by about `mm`: for a "rear leg height" slider */
+export function tiltForRise(c: Partial<Chassis>, mm: number): number {
+  const depth = lim(c.depth, 0, SIZE_LIMITS.depth[1], 0);
+  if (!(depth > 0) || !(mm > 0)) return 0;
+  const deg = (Math.atan(mm / depth) * 180) / Math.PI;
+  return Math.min(TILT_LIMITS[1], Math.max(0, Math.round(deg * 2) / 2));
+}
+
+/**
+ * Heights of the body as it stands on the desk, mm. `front` = feet + shell at the front edge; `rear` = the same plus
+ * a raised rear section and the tilt rise; `overall` = `rear` plus `tallest` (the tallest control above the
+ * faceplate, 0 when not given). `rise` = tiltRise.
+ */
+export function overallHeight(c: Partial<Chassis>, tallest = 0): { front: number; rear: number; overall: number; rise: number } {
+  const shape = bodyShape(c);
+  const shell = lim(c.height, 0, SIZE_LIMITS.height[1], 0);
+  const rise = tiltRise(c);
+  const front = shape.feetHeight + shell;
+  const rear = Math.round((front + (shape.raised ? shape.rearRise : 0) + rise) * 10) / 10;
+  return { front, rear, overall: Math.round((Math.max(front, rear) + Math.max(0, tallest)) * 10) / 10, rise };
+}
+
+/** the largest tilt (degrees, 0.5 steps) this body can take before its rear edge passes MAX_OVERALL_HEIGHT */
+export function maxTilt(c: Partial<Chassis>): number {
+  const flat = overallHeight({ ...c, tilt: 0 }).rear;
+  const depth = lim(c.depth, 0, SIZE_LIMITS.depth[1], 0);
+  const room = MAX_OVERALL_HEIGHT - flat;
+  if (!(depth > 0)) return TILT_LIMITS[1];
+  if (room <= 0) return 0;
+  const deg = (Math.atan(room / depth) * 180) / Math.PI;
+  return Math.min(TILT_LIMITS[1], Math.floor(deg * 2 + 1e-9) / 2);
+}
+
+export interface RearSupport {
+  /** what to draw under the rear edge: 'none' when the unit is flat or the person chose none */
+  kind: 'none' | 'legs' | 'wedge';
+  /** how tall the support stands, mm: the tilt rise plus the feet height (the legs replace the rear feet) */
+  height: number;
+  /** true when the unit is tilted and so needs holding up */
+  needed: boolean;
+  /** true when it is tilted and something holds it (false = the rules speak up) */
+  held: boolean;
+}
+/** What holds a tilted unit up at the back. Flat = nothing. Tilted = legs unless `rearLegs` says wedge or none. */
+export function rearSupport(c: Partial<Chassis>): RearSupport {
+  const rise = tiltRise(c);
+  const needed = rise > 0;
+  const choice = c.rearLegs === 'wedge' || c.rearLegs === 'none' || c.rearLegs === 'legs' ? c.rearLegs : 'auto';
+  const kind = !needed || choice === 'none' ? 'none' : choice === 'wedge' ? 'wedge' : 'legs';
+  return { kind, height: needed ? Math.round((rise + bodyShape(c).feetHeight) * 10) / 10 : 0, needed, held: needed && kind !== 'none' };
 }
 
 export function defaultSystem(base: BaseKind): SystemSpec {
@@ -261,3 +348,171 @@ export function shortName(name: string, max = 80): string {
   cut = cut.replace(/[\s,;:(\[\-\/·]+$/, '');
   return `${cut}…`;
 }
+
+/* ------------------------------------------------------------------ */
+/* Round 8: engraving surfaces (core/BODY.md "Engraving surfaces")     */
+/* ------------------------------------------------------------------ */
+
+/** a surface smaller than this (mm) cannot be engraved: keys, pads, knobs and fader caps never qualify */
+export const MIN_ENGRAVE_SURFACE = { w: 30, h: 12 } as const;
+/** part types whose large top face can always be engraved; other parts qualify when the catalog marks them `engravable` */
+export const ENGRAVABLE_TYPES: readonly string[] = ['jog', 'platter'];
+/** the five body surfaces, in the order pickers show them */
+export const BODY_SURFACES = ['top', 'front', 'rear', 'left', 'right'] as const;
+export type BodySurface = (typeof BODY_SURFACES)[number];
+export const SURFACE_LABEL: Record<BodySurface, string> = {
+  top: 'Top panel', front: 'Front wall', rear: 'Back wall', left: 'Left side', right: 'Right side',
+};
+
+export interface SurfaceInfo {
+  /** stable key: 'top' | 'front' | 'rear' | 'left' | 'right' | `part:${moduleId}` (see surfaceId / surfaceFromId) */
+  id: string;
+  /** the value to store in `Engraving.surface` */
+  surface: EngravingSurface;
+  /** plain name for pickers: "Top panel", "Back wall", "Jog wheel, deck 2" */
+  label: string;
+  kind: 'top' | 'wall' | 'side' | 'part';
+  /** size of the surface in its own frame, mm (a disc: w = h = diameter) */
+  w: number;
+  h: number;
+  /** true when the surface is a disc (a jog or platter top): keep text inside the circle of diameter `w` */
+  round?: boolean;
+  /** part surfaces: the part's id */
+  part?: string;
+  /** part surfaces: the surface's top-left corner on the faceplate, mm (faceplate frame; the frame does not turn with the part) */
+  x0?: number;
+  y0?: number;
+  /** part surfaces: mm the face stands above the faceplate under the part (a jog's height; 0 for a plate) */
+  lift?: number;
+}
+
+/** the surface an engraving is on; old engravings and unreadable values read as 'top' */
+export function surfaceOf(e: { surface?: unknown }): EngravingSurface {
+  const s = e?.surface;
+  if (s === 'front' || s === 'rear' || s === 'left' || s === 'right') return s;
+  if (s && typeof s === 'object' && typeof (s as { part?: unknown }).part === 'string' && (s as { part: string }).part) return { part: (s as { part: string }).part };
+  return 'top';
+}
+/** one string per surface: 'top', 'front', 'rear', 'left', 'right' or `part:${moduleId}` */
+export const surfaceId = (s: EngravingSurface | undefined): string => (s && typeof s === 'object' ? `part:${s.part}` : s ?? 'top');
+/** the reverse of surfaceId; anything unreadable is 'top' */
+export function surfaceFromId(id: string): EngravingSurface {
+  if (typeof id === 'string' && id.startsWith('part:') && id.length > 5) return { part: id.slice(5) };
+  return surfaceOf({ surface: id });
+}
+export const sameSurface = (a: EngravingSurface | undefined, b: EngravingSurface | undefined): boolean => surfaceId(a) === surfaceId(b);
+/** true for an engraving on the faceplate (the only engravings that take part in layout shifts and overlap rules) */
+export const onTopSurface = (e: { surface?: unknown }): boolean => surfaceOf(e) === 'top';
+
+function fillDefaults(def: { params: Array<{ key: string; default: Params[string] }> }, over: Params): Params {
+  const out: Params = {};
+  for (const p of def.params) out[p.key] = over?.[p.key] ?? p.default;
+  return out;
+}
+
+/** The engravable face of one placed part, or null (unknown type, a wall part, a small part, a part the catalog does not mark). */
+export function partSurface(build: Build, m: PlacedModule): SurfaceInfo | null {
+  if (!m || faceOf(m) !== 'top') return null;
+  const def = getModuleDef(m.type);
+  if (!def) return null;
+  const marked = (def as { engravable?: boolean }).engravable;
+  if (marked === false || (marked !== true && !ENGRAVABLE_TYPES.includes(def.type))) return null;
+  let layout;
+  try { layout = def.layout(fillDefaults(def, m.params), { base: build.base, deck: m.deck, channel: m.channel, mirrored: m.mirrored }); } catch { return null; }
+  const turned = m.rot === 90 || m.rot === 270;
+  const where = def.scope === 'deck' ? `, deck ${m.deck ?? 1}` : def.scope === 'channel' ? `, channel ${m.channel ?? 1}` : '';
+  const base = { id: `part:${m.id}`, surface: { part: m.id }, label: `${def.name}${where}`, kind: 'part' as const, part: m.id };
+  const disc = layout.primitives.find((p) => p.kind === 'jog');
+  let out: SurfaceInfo;
+  if (disc && disc.kind === 'jog') {
+    // the disc's centre after the part's quarter turns (same arithmetic as resolve.rotateLocal)
+    const c = m.rot === 90 ? { x: layout.d - disc.y, y: disc.x } : m.rot === 180 ? { x: layout.w - disc.x, y: layout.d - disc.y } : m.rot === 270 ? { x: disc.y, y: layout.w - disc.x } : { x: disc.x, y: disc.y };
+    const d = disc.diameter;
+    out = { ...base, w: d, h: d, round: true, x0: m.x + c.x - d / 2, y0: m.y + c.y - d / 2, lift: disc.height };
+  } else {
+    out = { ...base, w: turned ? layout.d : layout.w, h: turned ? layout.w : layout.d, x0: m.x, y0: m.y, lift: 0 };
+  }
+  if (!(out.w >= MIN_ENGRAVE_SURFACE.w && out.h >= MIN_ENGRAVE_SURFACE.h)) return null;
+  return out;
+}
+
+function bodySurface(chassis: Partial<Chassis>, s: BodySurface): SurfaceInfo {
+  const width = lim(chassis.width, 0, SIZE_LIMITS.width[1], 0);
+  const depth = lim(chassis.depth, 0, SIZE_LIMITS.depth[1], 0);
+  const shell = lim(chassis.height, 0, SIZE_LIMITS.height[1], 0);
+  const base = { id: s, surface: s as EngravingSurface, label: SURFACE_LABEL[s] };
+  if (s === 'top') return { ...base, kind: 'top', w: width, h: depth };
+  if (s === 'front' || s === 'rear') return { ...base, kind: 'wall', w: wallSize(chassis, s).fullWidth, h: wallSize(chassis, s).fullHeight };
+  return { ...base, kind: 'side', w: depth, h: shell };
+}
+
+/**
+ * Every surface of this build that can carry an engraving: the five body surfaces (always), then one per part with a
+ * large face, in part order. Sizes are mm in each surface's own frame (BODY.md "Engraving surfaces").
+ */
+export function surfacesOf(build: Build): SurfaceInfo[] {
+  const out: SurfaceInfo[] = BODY_SURFACES.map((s) => bodySurface(build.chassis, s));
+  for (const m of build.modules ?? []) { const p = partSurface(build, m); if (p) out.push(p); }
+  return out;
+}
+
+/** One surface with its size, or null when it does not exist (a part that is gone, too small, or not engravable). */
+export function surfaceInfo(build: Build, surface: EngravingSurface | undefined): SurfaceInfo | null {
+  const s = surfaceOf({ surface });
+  if (typeof s === 'string') return bodySurface(build.chassis, s);
+  const m = (build.modules ?? []).find((x) => x.id === s.part);
+  return m ? partSurface(build, m) : null;
+}
+
+/** Size of a surface in its own frame, mm: `{ w, h, round? }`, or null when the surface does not exist. */
+export function surfaceSize(build: Build, surface: EngravingSurface | undefined): { w: number; h: number; round?: boolean } | null {
+  const i = surfaceInfo(build, surface);
+  if (!i) return null;
+  return i.round ? { w: i.w, h: i.h, round: true } : { w: i.w, h: i.h };
+}
+
+/** Cap height limits (mm) for text on a surface: 3 to 40 on the faceplate, never taller than 60 % of a smaller surface's short side. */
+export function engravingSizeLimits(size: { w: number; h: number } | null): readonly [number, number] {
+  if (!size) return [3, 40];
+  const max = Math.min(40, Math.max(3, Math.floor(Math.min(size.w, size.h) * 0.6)));
+  return [Math.min(3, max), max];
+}
+
+/** Cap height limits (mm) for text on one surface of this build. The faceplate always takes 3 to 40 mm (as before round 8). */
+export function engravingLimits(build: Build, surface: EngravingSurface | undefined): readonly [number, number] {
+  const s = surfaceOf({ surface });
+  return s === 'top' ? [3, 40] : engravingSizeLimits(surfaceSize(build, s));
+}
+
+/** A point kept on a surface: inside the rectangle, and inside the circle when the surface is a disc. */
+export function clampToSurface(size: { w: number; h: number; round?: boolean }, x: number, y: number): { x: number; y: number } {
+  let cx = Math.min(Math.max(x, 0), size.w); let cy = Math.min(Math.max(y, 0), size.h);
+  if (size.round) {
+    const r = size.w / 2; const dx = cx - r; const dy = cy - r; const dist = Math.hypot(dx, dy);
+    if (dist > r && dist > 0) { cx = r + (dx / dist) * r; cy = r + (dy / dist) * r; }
+  }
+  return { x: Math.round(cx * 100) / 100, y: Math.round(cy * 100) / 100 };
+}
+
+/**
+ * Where a surface sits in the body's own 3D frame, before tilt and feet (1 unit = 1 mm, X = x - width/2, Y up with
+ * Y = 0 at the underside of the shell, Z = y - depth/2). A surface point (x, y) is `origin + u * x + v * y`; `n` points
+ * out of the surface. Null when the surface does not exist.
+ */
+export function surfaceFrame(build: Build, surface: EngravingSurface | undefined): { origin: [number, number, number]; u: [number, number, number]; v: [number, number, number]; n: [number, number, number] } | null {
+  const i = surfaceInfo(build, surface);
+  if (!i) return null;
+  const W = lim(build.chassis.width, 0, SIZE_LIMITS.width[1], 0) / 2; const D = lim(build.chassis.depth, 0, SIZE_LIMITS.depth[1], 0) / 2;
+  const H = lim(build.chassis.height, 0, SIZE_LIMITS.height[1], 0);
+  switch (i.id) {
+    case 'top': return { origin: [-W, H, -D], u: [1, 0, 0], v: [0, 0, 1], n: [0, 1, 0] };
+    case 'front': return { origin: [-W, i.h, D], u: [1, 0, 0], v: [0, -1, 0], n: [0, 0, 1] };
+    case 'rear': return { origin: [W, i.h, -D], u: [-1, 0, 0], v: [0, -1, 0], n: [0, 0, -1] };
+    case 'left': return { origin: [-W, H, -D], u: [0, 0, 1], v: [0, -1, 0], n: [-1, 0, 0] };
+    case 'right': return { origin: [W, H, D], u: [0, 0, -1], v: [0, -1, 0], n: [1, 0, 0] };
+    default: return { origin: [(i.x0 ?? 0) - W, H + (i.lift ?? 0) - dropAt(build.chassis, (i.x0 ?? 0) + i.w / 2, (i.y0 ?? 0) + i.h / 2), (i.y0 ?? 0) - D], u: [1, 0, 0], v: [0, 0, 1], n: [0, 1, 0] };
+  }
+}
+
+/** engravings on one surface */
+export const engravingsOn = (build: Build, surface: EngravingSurface): Engraving[] => (build.engravings ?? []).filter((e) => sameSurface(surfaceOf(e), surface));

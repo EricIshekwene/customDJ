@@ -12,6 +12,8 @@ export const PAD = 6;
 export const GAP = 4;
 /** room reserved for a legend printed above / below a control, mm */
 export const LEG = 5;
+/** room reserved for a second legend line (round 8), mm */
+export const LEG2 = 3.5;
 /** approximate printed width of one legend character, mm */
 const CHAR_W = 1.6;
 
@@ -52,6 +54,15 @@ function reach(p: Primitive): Box {
       b.x1 = Math.max(b.x1, p.x + lw / 2);
     } else if (pos === 'left') b.x0 -= lw + 2;
     else b.x1 += lw + 2;
+  }
+  // round 8: a second legend line. It stacks under the first one when that is printed above or below the control,
+  // and goes under the control when the first legend is on the cap (or there is none)
+  if (p.legend2) {
+    const lw2 = p.legend2.length * CHAR_W * 0.75;
+    if (p.legend && pos === 'above') b.y0 -= LEG2;
+    else if (pos === 'left' || pos === 'right') { if (pos === 'left') b.x0 = Math.min(b.x0, p.x - w / 2 - lw2 - 2); else b.x1 = Math.max(b.x1, p.x + w / 2 + lw2 + 2); }
+    else b.y1 += LEG2;
+    if (pos !== 'left' && pos !== 'right') { b.x0 = Math.min(b.x0, p.x - lw2 / 2); b.x1 = Math.max(b.x1, p.x + lw2 / 2); }
   }
   return b;
 }

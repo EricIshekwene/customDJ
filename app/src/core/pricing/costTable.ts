@@ -72,17 +72,52 @@ export const COST = {
       { maxDiameter: 215, cost: 95 },
       { maxDiameter: 400, cost: 165 },
     ],
-    top: { 'touch-metal': 5, vinyl: 10, textured: 0, acrylic: 5 },
+    /** round 8: brushed = brushed and anodised aluminium plate, glass = printed and tempered cover glass, est. */
+    top: { 'touch-metal': 5, vinyl: 10, textured: 0, acrylic: 5, brushed: 6, glass: 9 },
     side: { dimpled: 1.5, ribbed: 1, smooth: 0, knurled: 4, 'finger-grooves': 2 },
     ring: { none: 0, 'led-ring': 6, halo: 9 },
     /** screen-round (round 7): 2.1 inch round IPS module, retail $18 to $25 in single units, est. $13 at 100 + bridge, slip ring and lens */
     center: { none: 0, lcd: 16, 'led-marker': 2, logo: 1, 'screen-round': 27 },
     /** round 7: the band around the top edge. Machined ribs and cast strobe dots cost more than a plain turned edge, est. */
-    rim: { plain: 0.5, dimpled: 1.5, ribbed: 2.5, strobe: 3.5 },
+    rim: { plain: 0.5, dimpled: 1.5, ribbed: 2.5, strobe: 3.5, knurled: 4, 'finger-grooves': 2 },
     /** felt slipmat ring */
     slipmat: 2,
     motorized: 150,
     tensionAdjust: 8,
+    // ---- round 8: the editable jog. All est. (no price found): small mechanical and lighting options on top of the assembly ----
+    /** a round well in the panel that the wheel sits down into (extra moulding or machining of the faceplate) */
+    sink: 3,
+    /** printed paper or film label disc in the middle of the top */
+    labelDisc: { plain: 0.4, text: 0.8, stripes: 0.6 },
+    /** printed position stripe / sticker dot */
+    marker: { stripe: 0.3, sticker: 0.1 },
+    /** adder on top of `center` for the round 8 displays: square glass in a round surround costs a little more than the small round
+     *  module; "ring and number" is a segment display with an LED ring, far cheaper than the round colour screen it is counted as */
+    display: { logo: 0, 'led-ring': 0, 'screen-small': 0, 'screen-round': 0, 'screen-square': 3, split: -13 },
+    /** a screen bigger than 40 % of the wheel: per percentage point of the diameter above 40 */
+    displayPerPoint: 0.3,
+    /** colour display themes: rainbow and match-the-deck need RGB LEDs on the ring displays (colour screens show them for free) */
+    displayRgb: 1.2,
+    /** painted or anodised rim band, and its surface */
+    rimColor: 1.5,
+    rimFinish: { matte: 0.5, gloss: 1, brushed: 1.5, chrome: 4 },
+    /** lit dots round the side wall: a light pipe ring with LEDs behind it, per row = perRow + perRowPerMm * diameter */
+    sideDots: { perRow: 3.5, perRowPerMm: 0.02 },
+    /** a bevelled upper wall (second turning operation) */
+    sideHeight: 1.5,
+    /** base ring colours: rainbow = addressable RGB LEDs, deck = two-colour LEDs */
+    ringMode: { rainbow: 3, deck: 1.5 },
+    /** LEDs under the wheel shining on the panel */
+    underglow: 4,
+    /** one extra bright LED channel that travels round the ring */
+    playhead: 1.2,
+    /** touch sensing added to a top that has none (electrode and sensing chip), and the saving when a touch top goes without */
+    touchOn: 4,
+    touchOff: -3,
+    /** a low torque motor instead of the high torque one */
+    torqueLow: -35,
+    /** light = thinner moulded wheel, heavy = a cast metal weight inside */
+    weight: { light: -2, heavy: 6 },
   },
   // source: est. (no price found). Tonearm assemblies are sold to makers as complete units; spare complete arms for
   // DJ decks retail $90-180, so factory cost is taken as about a third. Cartridge: entry DJ cartridges retail $40-70.
@@ -97,7 +132,8 @@ export const COST = {
   // source: est. (resistive / capacitive touch panel by area, LED matrix per dot, or a touch display priced like `screen`).
   xypad: { base: 6, perSqIn: 0.5, perLed: 0.1 },
   // source: est. Record platter extras on top of the jog assembly and motor: slipmat, strobe ring casting, belt drive saving.
-  platter: { strobe: 3, mat: { slipmat: 2, rubber: 4, cork: 5, none: 0 }, beltDriveSaving: 110 },
+  /** strobeColor (round 8): a white or coloured strobe LED instead of the usual red one */
+  platter: { strobe: 3, strobeColor: 0.4, mat: { slipmat: 2, rubber: 4, cork: 5, none: 0 }, beltDriveSaving: 110 },
   // source: buydisplay.com qty 100: 4.3" IPS 800x480 $11.95, 7" 1024x600 $14.77 (bare panels), 10.1" capacitive
   // touch panel $16.16 (= $0.35/in²). Table adds driver/bridge, backlight drive, cover lens and bonding (est.).
   screen: {
@@ -113,12 +149,21 @@ export const COST = {
   },
   // source: est. (LED + driver share + light pipe per segment).
   /** needle (round 7): one moving-coil VU movement with lamp per channel, $6 to $12 in small lots, est. */
-  meter: { perSegment: 0.12, stereoMultiplier: 2, needle: 8.5 },
+  /** oneColourPerSegment (round 8): white and blue LEDs cost a little more than the green, amber and red of a classic meter */
+  meter: { perSegment: 0.12, stereoMultiplier: 2, needle: 8.5, oneColourPerSegment: 0.02 },
   // source: est. (capacitive strip is PCB copper + one touch IC; LEDs optional).
   touchstrip: { base: 2.5, perMm: 0.03, leds: 2 },
   // source: est. (commodity toggle/slide/rotary switches; paddle = spring-return FX lever, a DJ-specific part).
   /** round 7: joystick = 2-axis thumb stick module, lever = long-throw lever on a slide pot, slot = panel cut-out, guide and reader socket (est.) */
   switch: { toggle: 2.2, slide: 0.5, rotary: 3, paddle: 6.5, joystick: 3.8, lever: 5.5, slot: 1.6 },
+  /** round 8: a paddle lying flat in a gloss well (wider lever, well insert), est. */
+  paddleFlat: 1.5,
+  /** round 8: audio sockets set into the panel or the front wall (panel-mount jack, XLR or combo socket with nut and wiring), est. from
+   *  catalogue prices of $0.6 to $4 at 100. The sound card behind them is priced from `system` as before */
+  socket: { 'jack-6.35': 1.1, 'jack-3.5': 0.6, xlr: 2.8, combo: 3.6 },
+  /** round 8 key and fader extras, est.: edgeLit = a light guide frame round a dark key; slotLight = light pipe and two LEDs beside a fader slot.
+   *  A second legend line, printed scales and tick numbers are print only: no cost */
+  extras: { edgeLit: 0.6, slotLight: 1.4, legend2: 0, scaleNumbers: 0, tickNumbers: 0 },
   // source: SendCutSend published examples at qty 100: anodized 5052 aluminium, 6.5x7.5 in $18.97, 4x3.25 in $11.36
   // (fit: ~$8.6 + $0.033/cm² incl. anodize); powder coat +$16 on a $27 part. Plastic bodies are est. for fabricated /
   // thermoformed sheet at 100 units (no injection mould; moulds only pay above ~1,000 units — Eric's Dec 2026 research).
@@ -140,8 +185,16 @@ export const COST = {
     cheeks: { none: 0, wood: 28, aluminum: 36, color: 9 },
     /** full-colour UV-printed skin on the faceplate */
     skin: 16,
-    engraving: { setup: 6, perChar: 0.35 },
+    /** extraSurface (round 8): every surface after the first that carries text (a wall, a side, a platter) is a second set-up in the engraver */
+    engraving: { setup: 6, perChar: 0.35, extraSurface: 4 },
     feetAndHardware: 4,
+    // ---- round 8 body options, est. (no price found): small moulded or machined parts on top of the standard four round feet ----
+    /** foot style: wedge feet are a bigger moulding, tall feet are turned legs with rubber tips */
+    feet: { round: 0, wedge: 1.5, tall: 4 },
+    /** what holds the rear up on a tilted unit: two fold-out legs with hinges, or one full-width wedge moulding */
+    rearLegs: { none: 0, legs: 6, wedge: 4 },
+    /** a chamfer along the top edges of the shell (an extra machining pass or a more complex mould) */
+    bevel: 3,
   },
   // source: JLCPCB PCBA price list (standard: setup $25.56, stencil $8.21, SMT $0.0016/joint — negligible per unit at 100)
   // + est. board/MCU/passives. Compute: Raspberry Pi CM5 "from $67.50" (official page) and 16 GB variants $375–415

@@ -4,35 +4,63 @@ import { getModuleDef } from '../../core/registry';
 import { useBuilder, useResolved } from '../../core/store';
 import { deriveConnectors } from '../../core/system';
 import type { Build, ResolvedBuild, ResolvedModule, SystemSpec } from '../../core/types';
-import { IconCheck, IconList, IconPlus, IconSparkle, IconTarget } from '../icons';
+import { IconCheck, IconChevronDown, IconList, IconPlus, IconSparkle, IconTarget } from '../icons';
 import Inspector from '../Inspector';
 import { PartPicture } from '../partPicture';
 import { autoArrangeWithToast, plainName, removeWithToast, showUndoToast } from '../Toast';
 import { PartChoices } from './Choices';
-import { ALL_PARTS, partName, singleDeck } from './flows';
+import { BodyChapter } from './Body';
+import { EngravingChapter } from './Engraving';
+import { FinishChapter } from './Finish';
+import { ALL_PARTS, BODY, ENGRAVING, FINISH, GROUP_LABEL, partName, singleDeck } from './flows';
 import type { ChapterAdd, ChapterDef } from './flows';
 import { focusStage, glowParts } from './focus';
+import { groupOf } from './useChapters';
 import type { Chapters, LiveChapter } from './useChapters';
 
 /* ------------------------------------------------------------------ */
 /* chapter navigation                                                   */
 /* ------------------------------------------------------------------ */
 
+const IconFinish = () => (
+  <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+    <circle cx="10" cy="10" r="6.75" /><path d="M10 3.25a6.75 6.75 0 0 1 0 13.5Z" fill="currentColor" stroke="none" />
+  </svg>
+);
+const IconBody = () => (
+  <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
+    <path d="M2.5 8 10 5l7.5 3v4L10 15l-7.500-3V8Z" /><path d="M2.5 8 10 11l7.5-3M10 11v4" />
+  </svg>
+);
+
 /**
- * The stepper inside the step: numbered chapters with a check once done, "All parts" at the end, a thin progress
- * line under it. Arrow keys move between chapters (a tab list), Home and End jump to the ends.
+ * The section rail of the Build step. Two rows:
+ *  1. the three groups, always in view: Shape (Body) · Parts · Style (Finish, Engraving), and the full parts list.
+ *     Body, Finish and Engraving are one click from anywhere; "Parts" goes back to the part chapter you were in.
+ *  2. the numbered part chapters of this kind of gear, a sideways-scrolling row that keeps the current one centred.
+ * Arrow keys walk through every chapter in order, Home and End jump to the ends.
  */
-export function ChapterNav({ chapters }: { chapters: Chapters }) {
+export function BuildRail({ chapters }: { chapters: Chapters }) {
   const { list, current, index, go } = chapters;
   const rowRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const ids = [...list.map((c) => c.def.id), ALL_PARTS];
+  const group = groupOf(chapters, current);
+  const parts = list.filter((c) => (c.def.group ?? 'parts') === 'parts');
+  const partIndex = parts.findIndex((c) => c.def.id === current);
+  // "Parts" comes back to the part chapter the person was last in
+  const lastPart = useRef<string | null>(null);
+  if (partIndex >= 0) lastPart.current = current;
+  const partsHome = lastPart.current && parts.some((c) => c.def.id === lastPart.current) ? lastPart.current : parts[0]?.def.id ?? ALL_PARTS;
+  const partsDone = parts.filter((c) => c.done).length;
   useEffect(() => {
-    // keep the current chapter in view in the row without moving the page
-    const row = rowRef.current;
-    const tab = row?.querySelector<HTMLElement>('[aria-selected="true"]');
-    if (!row || !tab) return;
-    const left = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
-    row.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    // keep the current chapter in view in its row without moving the page
+    for (const row of [rowRef.current, navRef.current?.querySelector<HTMLElement>('.rail-main')]) {
+      const tab = row?.querySelector<HTMLElement>('[aria-selected="true"], [aria-current="true"]');
+      if (!row || !tab) continue;
+      const left = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+      row.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    }
   }, [current]);
   const onKey = (e: React.KeyboardEvent): void => {
     const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -40,18 +68,62 @@ export function ChapterNav({ chapters }: { chapters: Chapters }) {
     if (to < 0 || to === index) return;
     e.preventDefault();
     go(ids[to]);
-    window.requestAnimationFrame(() => rowRef.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.focus({ preventScroll: true }));
+    window.requestAnimationFrame(() => navRef.current?.querySelector<HTMLElement>(`#chapter-tab-${ids[to]}`)?.focus({ preventScroll: true }));
   };
   const total = list.length;
   const reached = Math.min(index + 1, total);
+  const main = (id: string, label: string, icon: ReactNode, extra?: ReactNode) => {
+    const on = current === id;
+    const done = list.find((c) => c.def.id === id)?.done;
+    return (
+      <button
+        type="button" id={`chapter-tab-${id}`} className="rail-tab" data-chapter={id} data-state={on ? 'current' : done ? 'done' : 'todo'}
+        aria-current={on ? 'true' : undefined} onClick={() => go(id)}
+      >
+        <span className="rail-icon" aria-hidden="true">{icon}</span>
+        <span className="rail-name">{label}</span>
+        {extra}
+      </button>
+    );
+  };
   return (
-    <nav className="chapters" aria-label="Chapters of this step">
-      <div className="chapters-row" role="tablist" aria-label="Chapters" ref={rowRef} onKeyDown={onKey}>
-        {list.map((c, i) => {
+    <nav className="chapters build-rail" aria-label="Sections of Build" data-group={group} ref={navRef} onKeyDown={onKey}>
+      <div className="rail-main">
+        <div className="rail-group" data-group="shape" data-on={group === 'shape'}>
+          <span className="rail-eyebrow">{GROUP_LABEL.shape}</span>
+          <div className="rail-tabs">{main(BODY, 'Body', <IconBody />)}</div>
+        </div>
+        <div className="rail-group" data-group="parts" data-on={group === 'parts'}>
+          <span className="rail-eyebrow">{GROUP_LABEL.parts}</span>
+          <div className="rail-tabs">
+            <button
+              type="button" className="rail-tab" data-chapter="parts" data-state={group === 'parts' ? 'current' : 'todo'} aria-current={group === 'parts' ? 'true' : undefined}
+              aria-label={`Parts: ${parts.length} chapters, ${partsDone} done`} onClick={() => { if (group !== 'parts') go(partsHome); }}
+            >
+              <span className="rail-icon" aria-hidden="true"><IconSparkle size={14} /></span>
+              <span className="rail-name">Parts</span>
+              <span className="rail-count num" aria-hidden="true">{partIndex >= 0 ? `${partIndex + 1}/${parts.length}` : parts.length}</span>
+            </button>
+          </div>
+        </div>
+        <div className="rail-group" data-group="style" data-on={group === 'style'}>
+          <span className="rail-eyebrow">{GROUP_LABEL.style}</span>
+          <div className="rail-tabs">
+            {main(FINISH, 'Finish', <IconFinish />)}
+            {main(ENGRAVING, 'Engraving', <span className="rail-aa">Aa</span>)}
+          </div>
+        </div>
+        <div className="rail-group" data-group="all" data-on={group === 'all'}>
+          <span className="rail-eyebrow" aria-hidden="true">List</span>
+          <div className="rail-tabs">{main(ALL_PARTS, 'All parts', <IconList size={14} />)}</div>
+        </div>
+      </div>
+      <div className="chapters-row" role="tablist" aria-label="Part chapters" ref={rowRef}>
+        {parts.map((c, i) => {
           const on = c.def.id === current;
           return (
             <button
-              key={c.def.id} type="button" role="tab" id={`chapter-tab-${c.def.id}`} className="chapter-tab" aria-selected={on} tabIndex={on ? 0 : -1}
+              key={c.def.id} type="button" role="tab" id={`chapter-tab-${c.def.id}`} className="chapter-tab" aria-selected={on} tabIndex={on || (partIndex < 0 && i === 0) ? 0 : -1}
               data-state={on ? 'current' : c.done ? 'done' : 'todo'} onClick={() => go(c.def.id)}
             >
               <span className="chapter-dot num" aria-hidden="true">{c.done && !on ? <IconCheck size={11} /> : i + 1}</span>
@@ -60,13 +132,6 @@ export function ChapterNav({ chapters }: { chapters: Chapters }) {
             </button>
           );
         })}
-        <button
-          type="button" role="tab" id="chapter-tab-all" className="chapter-tab chapter-tab-all" aria-selected={current === ALL_PARTS} tabIndex={current === ALL_PARTS ? 0 : -1}
-          data-state={current === ALL_PARTS ? 'current' : 'todo'} onClick={() => go(ALL_PARTS)}
-        >
-          <span className="chapter-dot" aria-hidden="true"><IconList size={12} /></span>
-          <span className="chapter-name">All parts</span>
-        </button>
       </div>
       <div className="chapters-progress" role="progressbar" aria-label="Chapters done" aria-valuemin={0} aria-valuemax={total} aria-valuenow={current === ALL_PARTS ? total : reached}>
         <span style={{ width: `${total ? ((current === ALL_PARTS ? total : reached) / total) * 100 : 0}%` }} />
@@ -319,7 +384,7 @@ function AddonKindWidget({ resolved }: { resolved: ResolvedBuild }) {
     const have = s.build.modules.filter((m) => m.type === type);
     if (have.length) { for (const m of have) removeWithToast(m.id); return; }
     if (s.addModule(type, { select: false })) showUndoToast(`Added ${label.toLowerCase()}`);
-    else showUndoToast('No room left for that. Make the body bigger in Look');
+    else showUndoToast('No room left for that. Make the body bigger in Body');
   };
   return (
     <div className="chapter-block">
@@ -368,7 +433,7 @@ function AddOffer({ offer, decks }: { offer: ChapterAdd; decks: number[] }) {
     const targets = offer.perDeck && decks.length ? decks : [undefined];
     let n = 0;
     for (const deck of targets) if (s.addModule(offer.type, { deck, params: offer.params, select: false })) n++;
-    showUndoToast(n ? `Added ${plainName(def.name)}${n > 1 ? ` on ${n} decks` : ''}` : 'No room left for that. Make the body bigger in Look');
+    showUndoToast(n ? `Added ${plainName(def.name)}${n > 1 ? ` on ${n} decks` : ''}` : 'No room left for that. Make the body bigger in Body');
   };
   return (
     <button type="button" className="add-offer" onClick={add}>
@@ -420,7 +485,17 @@ function PartBlock({ modules, keys, single, selectedId, mute }: { modules: Resol
           );
         })}
       </div>
-      {open && <div className="part-block-inspector" ref={inspectorRef}><Inspector module={open} /></div>}
+      {open && (
+        <div className="part-block-inspector" ref={inspectorRef} id={`part-options-${first.def.type}`}>
+          <div className="part-block-inspector-head">
+            <span className="part-block-inspector-title">Every option{where(open) ? ` · ${where(open)}` : ''}</span>
+            <button type="button" className="icon-btn card-toggle" aria-expanded="true" aria-controls={`part-options-${first.def.type}`} aria-label={`Close every option of ${name}`} title="Close" onClick={() => a.select(null)}>
+              <IconChevronDown size={16} className="chev" data-open="true" />
+            </button>
+          </div>
+          <Inspector module={open} />
+        </div>
+      )}
     </section>
   );
 }
@@ -441,16 +516,19 @@ export function ChapterView({ chapter, number, total }: { chapter: LiveChapter; 
   return (
     <div className="chapter" role="tabpanel" aria-labelledby={`chapter-tab-${def.id}`}>
       <header className="chapter-head">
-        <p className="chapter-count eyebrow num">Part {number} of {total}</p>
+        <p className="chapter-count eyebrow num">{def.group && def.group !== 'parts' ? GROUP_LABEL[def.group] : `Part ${number} of ${total}`}</p>
         <h3 className="chapter-title">{def.title}</h3>
         <p className="chapter-coach">{def.coach}</p>
       </header>
+      {def.widget === 'body' && <BodyChapter />}
+      {def.widget === 'finish' && <FinishChapter />}
+      {def.widget === 'engraving' && <EngravingChapter />}
       {def.widget === 'decks' && <DecksWidget resolved={resolved} />}
       {def.widget === 'channels' && <ChannelsWidget resolved={resolved} />}
       {def.widget === 'sockets' && <SocketsWidget build={build} />}
       {def.widget === 'addon-kind' && <AddonKindWidget resolved={resolved} />}
       {blocks.map((b) => <PartBlock key={b.type} modules={b.modules} keys={b.keys} single={single} selectedId={selectedId} mute={build.base === 'turntable' ? OFF_TOPIC : undefined} />)}
-      {blocks.length === 0 && !def.widget && offers.length === 0 && (
+      {def.id !== BODY && def.id !== FINISH && def.id !== ENGRAVING && blocks.length === 0 && !def.widget && offers.length === 0 && (
         <p className="quiet-note">Nothing on the board for this part yet. Add it from All parts.</p>
       )}
       {offers.length > 0 && (

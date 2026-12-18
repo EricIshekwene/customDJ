@@ -1,11 +1,12 @@
 import { create } from 'zustand';
 
 /**
- * Where the person is in the guided Layout step. Kept outside the step so leaving and coming back lands on the
+ * Where the person is in the guided Build step. Kept outside the step so leaving and coming back lands on the
  * same chapter, and so the footer (Panel.tsx) can move through chapters before it leaves the step.
  */
 /** `moveId`: an engraving that is already there is being put somewhere else (otherwise a new one is added) */
-export interface Placing { text: string; moveId?: string }
+/** `surface`: the surface id the person picked for it ('top', 'front', 'rear', 'left', 'right', 'part:<id>'); a tap on the model may still land on another one */
+export interface Placing { text: string; moveId?: string; surface?: string }
 
 interface GuideState {
   /** current chapter id per build id ('all' = the free-form parts list): a new build starts at its first chapter, undo comes back to where it was */
@@ -18,6 +19,9 @@ interface GuideState {
   /** Engrave step: waiting for a tap on the model to place a new engraving */
   placing: Placing | null;
   setPlacing(p: Placing | null): void;
+  /** placement mode: the surface under the pointer right now (the diagram and the stage light it up) */
+  hoverSurface: string | null;
+  setHoverSurface(id: string | null): void;
 }
 
 export const useGuide = create<GuideState>((set, get) => ({
@@ -30,5 +34,7 @@ export const useGuide = create<GuideState>((set, get) => ({
     set({ chapter: { ...s.chapter, [key]: id }, seen: { ...s.seen, [`${key}:${id}`]: true }, dir });
   },
   placing: null,
-  setPlacing: (placing) => set({ placing }),
+  setPlacing: (placing) => set(placing ? { placing } : { placing, hoverSurface: null }),
+  hoverSurface: null,
+  setHoverSurface: (hoverSurface) => { if (get().hoverSurface !== hoverSurface) set({ hoverSurface }); },
 }));

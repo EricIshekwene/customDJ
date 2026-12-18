@@ -110,7 +110,7 @@ export default function BaseStep() {
     <div className="confirm-inner">
       <div>
         <p className="confirm-title">Replace your current build?</p>
-        <p className="confirm-text">Starting {pending.label} clears the layout you have now. You can undo it afterwards.</p>
+        <p className="confirm-text">Starting {pending.label} clears “{useBuilder.getState().build.name}”, the build you have now. You can undo it afterwards.</p>
       </div>
       <div className="button-row">
         <button type="button" className="btn btn-small btn-fill" onClick={() => setPending(null)}>Keep my build</button>
@@ -125,7 +125,7 @@ export default function BaseStep() {
 
   return (
     <>
-      <StepTitle lead="Base." tail="Which kind of gear?" sub="Every part can go on any base, so pick the one closest to how you play." />
+      <StepTitle lead="Start." tail="Which kind of gear?" sub="Every part can go on any base, so pick the one closest to how you play." />
 
       <div className="base-cards" role="group" aria-label="Base" data-count={BASES.length}>
         {BASES.map((b) => (

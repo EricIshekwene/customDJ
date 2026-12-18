@@ -10,7 +10,8 @@ const { chromium } = require('playwright');
   // other engineers' hot reloads must not reset the page in the middle of a pass
   await page.routeWebSocket(/.*/, () => {});
   await page.goto('http://localhost:5190/', { waitUntil: 'load' });
-  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('gear-builder.welcome.v1', '1'); });
+  // the first visit follows the system colour scheme: pin the light theme so every check starts from the studio look
+  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('gear-builder.welcome.v1', '1'); localStorage.setItem('gear-builder.dark.v1', '0'); });
   await page.reload({ waitUntil: 'load' });
   // the store is there once the app has started; on a busy machine that can take longer than a fixed wait
   await page.waitForFunction(() => !!window.__builder, null, { timeout: 30000 }).catch(() => errors.push('APP did not start: window.__builder is missing after 30 s'));
@@ -262,6 +263,98 @@ const { chromium } = require('playwright');
     } else lib.failed.push('memory counts not available (window.__stage.memory)');
     for (const f of lib.failed) { errors.push('LIBRARY ' + f); failed.push('library: ' + f); }
     res.library = lib;
+  }
+
+  // H. round 8: the four steps, search to edit, the right-click menu, dark mode
+  {
+    const tools = { failed: [] };
+    const count = () => S(() => window.__builder.getState().build.modules.length);
+    await S(() => { const s = window.__builder.getState(); s.newBuild('controller', 'ctl-essentials'); s.setStep('base'); s.select(null); });
+    await page.waitForTimeout(2500);
+    // the flow reads Start, Build, Connect, Review
+    tools.steps = await S(() => [...document.querySelectorAll('.tabs .tab')].map((t) => t.innerText.replace(/\s+/g, ' ').trim()).join(' · '));
+    if (tools.steps !== 'Start · Build · Connect · Review') tools.failed.push(`steps read "${tools.steps}", expected "Start · Build · Connect · Review"`);
+    await page.locator('.tabs .tab', { hasText: 'Build' }).click({ timeout: 10000 }).catch((e) => tools.failed.push('no Build tab to click: ' + e.message.slice(0, 80)));
+    await page.waitForTimeout(1200);
+    tools.buildStep = await S(() => document.querySelector('.tabs .tab[aria-current="step"]')?.innerText.trim());
+    if (tools.buildStep !== 'Build') tools.failed.push(`after a click on Build the current step reads "${tools.buildStep}"`);
+
+    // search to edit: open with the keyboard, type "pads", Enter: the pads editor is open
+    await page.keyboard.press('Control+k');
+    const field = page.locator('.palette [role="combobox"]');
+    const opened = await field.waitFor({ state: 'visible', timeout: 5000 }).then(() => true, () => false);
+    if (!opened) tools.failed.push('Ctrl+K did not open the search palette');
+    else {
+      await page.keyboard.type('pads');
+      await page.waitForTimeout(900);
+      tools.searchFirst = await S(() => document.querySelector('.palette-row[aria-selected="true"]')?.innerText.replace(/\s+/g, ' ').trim());
+      tools.searchGroups = await S(() => [...document.querySelectorAll('.palette-group-label')].map((g) => g.innerText.trim()));
+      await page.screenshot({ path: `${out}/v-5-search-pads.png` });
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(2200);
+      tools.padsEditor = await S(() => {
+        const s = window.__builder.getState();
+        const m = s.build.modules.find((x) => x.id === s.selectedModuleId);
+        const titles = [...document.querySelectorAll('.inspector-title, .part-block[data-open="true"] .part-title, .guide[data-chapter="pads"] h3')].map((e) => e.innerText.trim());
+        return { selected: m ? m.type : null, titles, chapter: document.querySelector('.guide')?.getAttribute('data-chapter') || null, paletteOpen: !!document.querySelector('.palette') };
+      });
+      const pe = tools.padsEditor;
+      if (pe.paletteOpen) tools.failed.push('the palette stayed open after Enter');
+      if (pe.selected !== 'pads' && pe.chapter !== 'pads') tools.failed.push(`search "pads" + Enter: selected part is ${pe.selected}, chapter ${pe.chapter}, expected the pads editor`);
+      if (!pe.titles.some((t) => /pads/i.test(t))) tools.failed.push(`search "pads" + Enter: no pads editor on screen (titles: ${pe.titles.join(' | ') || 'none'})`);
+      await page.screenshot({ path: `${out}/v-5-search-opened.png` });
+    }
+
+    // the right-click menu: Delete takes one part away, Undo brings it back
+    const n0 = await count();
+    const padId = await S(() => window.__builder.getState().build.modules.find((m) => m.type === 'pads')?.id);
+    const viaStore = await S((id) => {
+      if (!window.__pointer || !id) return false;
+      window.__pointer.getState().setContext({ kind: 'part', id, x: 0, y: 0, clientX: 320, clientY: 320 });
+      return true;
+    }, padId);
+    if (!viaStore) await page.locator('.more-btn').first().click({ timeout: 5000 }).catch(() => {});
+    const menuUp = await page.locator('.ctx-menu [role="menuitem"]').first().waitFor({ state: 'visible', timeout: 5000 }).then(() => true, () => false);
+    tools.menu = { via: viaStore ? 'useStagePointer' : 'more button', items: await S(() => [...document.querySelectorAll('.ctx-item')].map((i) => i.querySelector('.ctx-label')?.innerText.trim())) };
+    if (!menuUp) tools.failed.push(`the part menu did not open (${tools.menu.via})`);
+    else {
+      await page.screenshot({ path: `${out}/v-6-menu.png` });
+      if (tools.menu.items[tools.menu.items.length - 1] !== 'Delete') tools.failed.push(`the menu's last row is "${tools.menu.items[tools.menu.items.length - 1]}", expected Delete`);
+      await page.locator('.ctx-item[data-danger="true"]').click();
+      await page.waitForTimeout(900);
+      const n1 = await count();
+      tools.menu.afterDelete = n1;
+      if (n1 !== n0 - 1) tools.failed.push(`menu Delete: ${n0} parts before, ${n1} after, expected ${n0 - 1}`);
+      const undo = page.locator('.toast-action');
+      if (!(await undo.count())) tools.failed.push('no Undo on the toast after Delete');
+      else {
+        await undo.click();
+        await page.waitForTimeout(900);
+        const n2 = await count();
+        tools.menu.afterUndo = n2;
+        if (n2 !== n0) tools.failed.push(`Undo after Delete: ${n2} parts, expected ${n0}`);
+      }
+      if (await page.locator('.ctx-menu').count()) tools.failed.push('the menu stayed open after a choice');
+    }
+
+    // dark mode: the sun and moon switch sets data-theme on the root, and back
+    const theme = () => S(() => document.documentElement.getAttribute('data-theme'));
+    const sw = page.locator('.toolbar [data-theme-switch]').first();
+    if (!(await sw.count())) tools.failed.push('no dark mode switch on the stage toolbar');
+    else {
+      tools.themeBefore = await theme();
+      await sw.click();
+      await page.waitForTimeout(1500);
+      tools.themeOn = await theme();
+      await page.screenshot({ path: `${out}/v-7-dark.png` });
+      if (tools.themeOn !== 'dark') tools.failed.push(`after the switch the root has data-theme="${tools.themeOn}", expected dark`);
+      await sw.click();
+      await page.waitForTimeout(1200);
+      tools.themeOff = await theme();
+      if (tools.themeOff === 'dark') tools.failed.push('the switch did not turn dark mode off again');
+    }
+    for (const f of tools.failed) failed.push('tools: ' + f);
+    res.tools = tools;
   }
 
   // F. mobile

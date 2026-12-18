@@ -185,3 +185,185 @@ Behaviour notes:
 - A full-deck bundle added to a layout the user arranged by hand goes beside it as one block (`tidied` is false and
   nothing else moves, apart from the uniform shift when the body grows to the left or the back). A layout that is
   still exactly what auto-arrange gives is handled as before.
+
+---
+
+# Round 8 additions (CORE)
+
+## 9. Engraving surfaces
+
+`Engraving.surface?: 'top' | 'front' | 'rear' | 'left' | 'right' | { part: moduleId }` (type `EngravingSurface`).
+Missing = `'top'`: old engravings are untouched. Always read it with `surfaceOf(e)`.
+`Engraving.x`, `.y` = the CENTRE of the text in millimetres in the surface's own frame. Every frame has its origin at
+the surface's top-left corner **as seen facing that surface from outside**, +x to the viewer's right, +y down
+(on the top: toward the DJ). Text reads left to right along +x, so it is never mirrored on any surface.
+
+```ts
+import { surfacesOf, surfaceSize, surfaceInfo, surfaceFrame, surfaceOf, surfaceId, surfaceFromId, sameSurface,
+         clampToSurface, engravingSizeLimits, partSurface, engravingsOn, onTopSurface,
+         BODY_SURFACES, SURFACE_LABEL, MIN_ENGRAVE_SURFACE, ENGRAVABLE_TYPES } from 'core/defaults';
+
+surfacesOf(build)             // SurfaceInfo[]: the five body surfaces (always), then one per part with a large face
+surfaceSize(build, surface)   // { w, h, round? } | null (null = that part is gone, too small or not engravable)
+surfaceFrame(build, surface)  // { origin, u, v, n } in the body's 3D frame: point = origin + u * x + v * y
+```
+
+`SurfaceInfo = { id, surface, label, kind: 'top' | 'wall' | 'side' | 'part', w, h, round?, part?, x0?, y0?, lift? }`.
+`id` is a string key (`'top'`, `'front'`, `'rear'`, `'left'`, `'right'`, `'part:<moduleId>'`): `surfaceId(surface)` and
+`surfaceFromId(id)` convert.
+
+| surface | label | w x h (mm) | origin (seen from outside) | +x runs | +y runs | in faceplate / body terms |
+|---|---|---|---|---|---|---|
+| `'top'` | Top panel | `width` x `depth` | rear-left corner of the faceplate, seen from above | to the DJ's right | toward the DJ | faceplate mm, as always. The text sits at the section height there: `dropAt(chassis, x, y)` |
+| `'front'` | Front wall | `width` x `height` (`wallSize(c, 'front').fullWidth / .fullHeight`) | top-left of the front wall, standing in front (where the DJ stands) | to the DJ's right | down the wall | body X = x - width/2, at Z = +depth/2 |
+| `'rear'` | Back wall | `width` x (`height` + `rearRise` when raised) | top-left of the back wall, standing BEHIND the unit | to that viewer's right = toward the DJ's LEFT | down the wall | body X = width/2 - x, at Z = -depth/2. NOTE: mirrored against wall PARTS, whose x never flips: part x = width - engraving x |
+| `'left'` | Left side | `depth` x `height` | top-rear corner of the left side, standing at the DJ's left | toward the front (the DJ) | down | faceplate y = x, at body X = -width/2 |
+| `'right'` | Right side | `depth` x `height` | top-front corner of the right side, standing at the DJ's right | toward the rear | down | faceplate y = depth - x, at body X = +width/2 |
+| `{ part: id }` | part name + deck or channel | a disc: `w` = `h` = diameter, `round: true`; a plate: the part's footprint after rotation | top-left of the face seen from above; `x0`, `y0` = that corner on the faceplate | to the DJ's right | toward the DJ | faceplate point = (`x0` + x, `y0` + y), raised by `lift` mm (the jog's height), lowered by the section drop under the part |
+
+- Side walls are the full depth by the shell height (cheeks, when set, are that same face: draw on the cheek).
+  Rails and handles (`endCaps`) are not surfaces of their own.
+- The frame of a part surface does NOT turn with the part: it is always aligned with the faceplate, so rotating a
+  part leaves its engraving upright and moving a part carries the engraving along (its x, y are relative).
+- Which parts have a surface (`partSurface(build, placedModule)`): parts on the top face only, whose catalog entry
+  says `engravable: true`, or whose type is in `ENGRAVABLE_TYPES` (`jog`, `platter`) unless the catalog says
+  `engravable: false`. A part with a jog primitive gives a disc (the platter top); any other marked part gives its
+  footprint (a deck or mixer plate, a screen surround). Nothing under 30 x 12 mm (`MIN_ENGRAVE_SURFACE`): keys, pads,
+  knobs and fader caps never qualify.
+- Text size: `engravingSizeLimits(surfaceSize(...))` = `[min, max]` cap height; 3 to 40 mm on big surfaces, never
+  more than 60 % of the surface's short side (a 40 mm tall front wall takes 3 to 24 mm text).
+- Keeping a point on a surface: `clampToSurface(size, x, y)` (inside the rectangle; inside the circle on a disc).
+- `surfaceFrame` is before tilt and feet: Y = 0 at the underside of the shell, the faceplate at Y = `height`. Apply
+  the same tilt transform you apply to the body.
+
+Engine behaviour:
+- `sanitizeBuild` keeps `surface`, drops unknown values to `'top'`, clamps the centre onto its surface and the text
+  size into that surface's limits. An engraving whose part no longer exists (or is no longer engravable) goes to
+  `'top'` at the place the part face was (centre of the faceplate when the part is unknown), with the note
+  "1 engraving was on a part that is gone and was moved to the top panel".
+- Deleting a part (`removeModule`, a remove fix) never asks: its engravings move to `'top'` at the same spot and
+  `lastLayout.message` says "Moved 1 engraving from Jog wheel to the top panel."
+- Rules: `fit.engraving-off-plate` and `fit.engraving-hidden` look at `'top'` engravings only. Engravings on other
+  surfaces cannot leave their surface (the store and sanitize clamp them).
+- Price: unchanged, one line per engraving whatever the surface (no new pricing key).
+
+Store (core/store):
+
+| action | what it does |
+|---|---|
+| `addEngraving({ surface, x, y, ...rest })` | new engraving on that surface (default `'top'`, free space as before); returns the id. On another surface: at (x, y) clamped onto it, or its centre; the text size starts inside that surface's limits |
+| `updateEngraving(id, patch, transient?)` | as before; x, y and size are clamped to the engraving's surface (the faceplate keeps its old freedom: the rules flag text off the plate) |
+| `moveEngravingToSurface(id, surface, at?)` | move to another surface: centred there (or at `at`), size clamped; returns false with a `lastLayout.message` when that surface does not exist ("Too small to engrave") |
+| `engravingFootprint(e, build?)` | the rectangle the text covers, in ITS surface's frame |
+
+Pure versions: `placeOnSurface(build, engraving, surface, at?)`, `engravingsToTop(build, moduleId)` (core/store).
+
+## 10. Tilt and rear legs (round 8)
+
+`chassis.tilt` (degrees, 0 to 15, `TILT_LIMITS`) is the slope of the WHOLE unit: it turns about the front bottom edge.
+The front edge stays on the desk (front feet at `feetHeight`), the rear edge is lifted by
+`tiltRise(chassis)` = depth x tan(tilt) mm. Nothing else moves: parts, walls and engravings tilt with the body.
+
+```ts
+import { tiltRise, tiltForRise, overallHeight, maxTilt, rearSupport, MAX_OVERALL_HEIGHT, TILT_LIMITS, REAR_LEGS } from 'core/defaults';
+import { describeSize } from 'core/describe';
+
+tiltRise(chassis)            // mm the rear edge is lifted (0 when flat). Also bodyShape(chassis).tiltRise
+overallHeight(chassis, tallest?)  // { front, rear, overall, rise }: feet + shell (+ raised rear + tilt rise at the rear)
+maxTilt(chassis)             // largest tilt before the rear edge passes MAX_OVERALL_HEIGHT (330 mm)
+rearSupport(chassis)         // { kind: 'none' | 'legs' | 'wedge', height, needed, held }
+describeSize(build)          // { footprint, front, rear: "Rear sits 38 mm higher", support: "on rear legs", text, ... }
+shellHeightFrom(published, { tallest, feet, rearRise, tiltRise })  // a tilted real unit is measured at its rear edge
+```
+
+**`chassis.rearLegs?: 'auto' | 'legs' | 'wedge' | 'none'`** (missing = `'auto'`). Decision: the feet style (`feet`)
+stays what it is, the four feet; the rear support is its own field, and it fits itself:
+
+| `rearSupport(c).kind` | when | draw |
+|---|---|---|
+| `'none'` | flat (`tilt` 0), or the person chose `'none'` | nothing (when tilted with `'none'` the rule `body.tilt-support` warns, with fixes "Add rear legs", "Use a wedge", "Make it flat") |
+| `'legs'` | tilted with `'auto'` or `'legs'` | two fold-out legs under the rear edge, in place of the two rear feet, about 12 % of the width in from each end. Each is `rearSupport(c).height` tall (tilt rise + feet height), vertical to the desk, with the same tip as the feet |
+| `'wedge'` | tilted with `'wedge'` | one full-width wedge under the body: zero at the front feet, `height` at the rear edge |
+
+Limits: sanitize, `setChassis` and `setTilt` clamp tilt to `maxTilt(chassis)` (note / `lastLayout.message`:
+"Tilt limited to 9° so the rear edge stays under 330 mm"). Loaded builds keep at most 15°.
+
+## 11. Body like a product (round 8)
+
+Every field a beginner edits, its range, and the store action (all one undo step; `transient` = slider scrub
+between `beginGesture()` and `endGesture()`):
+
+| what | field(s) | range, default | action |
+|---|---|---|---|
+| How slim | `height`, `trayHeight`, `bevel` together | 0 (chunky, 120 mm) to 1 (as slim as the parts allow) | `setSlimness(v, transient?)`; read `slimnessOf(build)`, `slimRange(build)`, `bodyNeeds(build)` (core/body) |
+| Height | `height` | 10 to 220 mm | `setChassis({ height })` |
+| Edge bevel | `bevel` (NEW) | 0 to 12 mm, default 0: chamfer along the top edges of the shell | `setBevel(mm, transient?)` |
+| Corner radius | `corner` | 0 to 60 mm | `setCorner(mm, transient?)` |
+| Feet | `feet`, `feetHeight` | round / wedge / tall; 0 to 30 mm, default 4 | `setFeet({ style?, height? }, transient?)` |
+| Tilt | `tilt` | 0 to 15° | `setTilt(deg, transient?)`, or `setRearLift(mm, transient?)` ("rear leg height") |
+| Rear legs | `rearLegs` (NEW) | auto / legs / wedge / none | `setRearLegs(kind)` |
+| Raised rear | `rearRise`, `rearRiseDepth`, `rearRiseShape` | 0 to 80 mm; 0 to 0.6 of the depth (0.3 when first raised); wedge / step | `setRaisedRear({ rise?, depth?, shape? }, transient?)` |
+| End caps | `endCaps` | none / rails / handles | `setEndCaps(kind)` |
+| Side cheeks | `sideCheeks`, `cheekColor` | none / wood / aluminum / color | `setChassis` |
+| Panels | `sections` | presets below, or by hand | `setSectionPreset(preset)`, `setSections(list)` |
+
+`setSlimness(build, v)` (core/body, pure): height runs from 120 mm (v = 0) down to `bodyNeeds(build).minHeight`
+(v = 1): the tallest socket must fit its wall, wall parts must fit, and the deepest control needs room under the
+faceplate (a motorized platter 38 mm, a jog 22, faders 20, a screen 16, anything else 12). Tray share 0.5 to 0.3,
+bevel 8 to 2 mm. `bodyNeeds(build).reason` says what holds it ("the sockets on the back").
+
+Panel presets (core/body): `sectionPreset(build, 'none' | 'three-panel' | 'mixer-recess' | 'decks-raised')` returns
+the build with `chassis.sections` generated from where the parts are (`sectionsForPreset` gives just the list,
+`sectionPresetOf(build)` says which one is on, or `'custom'`, `SECTION_PRESETS` has labels and hints).
+Three panels = `deck-l`, `mixer`, `deck-r`: the mixer panel spans the parts that belong to no deck and each seam
+runs halfway to the nearest deck part (thirds when there is no such split). `mixer-recess` adds `faders`
+(drop 3) from 6 mm above the faders to the front edge; `decks-raised` gives both deck panels drop -2.
+
+For pricing (PARTS): nothing here needs a key to keep working. If rear legs and bevel should cost something:
+`COST.chassis.rearLegs` (suggest 6 for legs, 4 for a wedge, read `rearSupport(chassis).kind`) and
+`COST.chassis.bevel` (suggest 3 when `bodyShape(chassis).bevel > 0`).
+
+## 12. Search and the right-click menu (round 8, for UX-TOOLS)
+
+```ts
+import { buildSearchIndex, searchBuild, attachGear, withGear, runSearchAction, SETTINGS, ACTIONS } from 'core/search';
+const index = useMemo(() => buildSearchIndex(build), [build]);       // about 1 ms
+const hits = searchBuild(index, query, 12);                          // well under 5 ms on an 80-part build
+// hit: { kind: 'part' | 'setting' | 'action' | 'catalog' | 'gear', id, title, subtitle, chapter?, moduleId?, param?, run?, score }
+// jump:  goTo({ chapter: hit.chapter, moduleId: hit.moduleId, param: hit.param })   (chapter 'engraving': moduleId is the engraving id)
+// run:   const r = runSearchAction(hit.run)  ->  { done: true, moduleId?, engravingId?, message? }
+//                                             |  { done: false, request: 'darkMode' | 'play' | 'savePicture' | 'startOver' }
+//                                             |  { done: false, request: 'loadGear', gearId }
+attachGear(index).then(setIndex)   // optional, lazy: real gear names (kind 'gear'), always listed last
+```
+
+`param` of a body setting is written with its owner (`chassis.tilt`, `chassis.slim`, `chassis.rearLegs`,
+`look.accent`, `skin.pattern`, `system.power`, `engraving.surface`): the full list is `SETTINGS`. Controls should
+carry `data-param` with the last word. A part setting's `param` is the ParamDef key and `moduleId` the part.
+
+```ts
+import { menuFor, runMenu, FULL_REASON, TOO_SMALL_REASON } from 'core/menu';
+menuFor(build, { kind: 'part', id })                    // edit, duplicate, move-front | move-rear | move-top (only when faceAllowed), engrave, rotate, nudge, delete
+menuFor(build, { kind: 'body', surface?, x?, y? })      // edit-body, add-part, auto-arrange, fit-body, engrave-here, reset-view
+menuFor(build, { kind: 'engraving', id })               // edit, move, move-to (children: surface:<surfaceId>), delete
+// item: { id, label, enabled, reason?, danger?, divider?, children? }
+runMenu(item.id, target)
+//  { done: true, goTo?, message?, moduleId?, engravingId? }      the store did it; jump with goTo, toast message
+//  { done: false, request: 'addPart', x, y, face }               open the catalog sheet, then addModule(type, { x, y, face })
+//  { done: false, request: 'moveEngraving', id }                 start placement, then moveEngravingToSurface(id, surface, { x, y })
+//  { done: false, request: 'resetView' }                         (store.frame() was already called)
+//  { done: false, refused: 'Too small to engrave' }              a disabled item, with its reason
+```
+
+## 13. Other round 8 changes in core
+
+- `resolveBuild` routes `layout.providesFor` to `channelCaps[e.channel]` / `deckCaps[e.deck]`.
+- `primExtent` of a pad is `w x h` when the pad has them.
+- `addCost` (toasts, catalog cards) works from `addedPrice` (unrounded): a single knob never reads "+$0 est.".
+- core/types: `ChecklistItem.state`, `.note`, `Issue.rows`, `Verdict.tone`, `.headline`, `.summary`, `.limits`,
+  `.optional`, `VerdictTone`, `ChecklistState` are real fields now. `RichVerdict` is `Verdict` plus `strictness`;
+  `RichChecklistItem` is an alias of `ChecklistItem`; `useVerdict()` returns the rich verdict, so
+  `useVerdict() as RichVerdict` in ui/check.ts can lose its cast.
+- A fix that adds a part or a socket is accepted when it removes a problem and every newly listed problem is about
+  something missing (never about the layout): problems are compared by id, not counted.
+- `fit.sockets` is `socketsFit(build)` and nothing else; new rule `body.tilt-support`.

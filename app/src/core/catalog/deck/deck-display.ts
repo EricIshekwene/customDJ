@@ -7,6 +7,7 @@ const CONTENT = ['waveform', 'deck-info', 'library'] as const;
 
 export const deckDisplay: ModuleDef = {
   type: 'deck-display',
+  engravable: true,
   name: 'Deck screen',
   category: 'deck',
   scope: 'deck',

@@ -1,9 +1,7 @@
 /** FIT — does everything physically fit on the faceplate, and is the unit a sensible size to carry? */
 import { findFreeSpot, fitChassis } from '../arrange';
-import * as bodyDefaults from '../defaults';
-import { SIZE_LIMITS, wallSize } from '../defaults';
-import * as bodySystem from '../system';
-import { deriveConnectors } from '../system';
+import { SIZE_LIMITS, onTopSurface, rearSupport, surfaceOf, tiltRise, wallSize } from '../defaults';
+import { deriveConnectors, socketsFit } from '../system';
 import { primExtent } from '../primitives';
 import { estimateWeightKg } from '../pricing/engine';
 import { rectsOverlap } from '../resolve';
@@ -187,51 +185,48 @@ const wallBounds: Rule = rule('fit.wall-bounds', ALL_BASES, (r) => {
   return out;
 });
 
-/** Room a socket needs on the rear wall, mm tall (the socket body plus its nut or flange) */
-const SOCKET_HEIGHT: Record<string, number> = {
-  iec: 20, 'xlr-pair': 24, 'mic-combo': 26, 'trs-pair': 12, 'rca-pair': 10, 'rca-in-pair': 10, ethernet: 14, 'dc-in': 10, 'usb-c': 4, 'usb-a': 6, 'ground-post': 8,
-};
-
-/** What `socketsFit(build)` (CORE-BODY) answers, in whichever of its shapes: undefined when it is not there or unreadable. */
-function askSocketsFit(build: Build): { ok: boolean; need?: number } | undefined {
-  const fn = (bodyDefaults as Record<string, unknown>).socketsFit ?? (bodySystem as Record<string, unknown>).socketsFit;
-  if (typeof fn !== 'function') return undefined;
-  try {
-    const res = (fn as (b: Build) => unknown)(build);
-    if (typeof res === 'boolean') return { ok: res };
-    if (res && typeof res === 'object') {
-      const o = res as Record<string, unknown>;
-      const ok = typeof o.ok === 'boolean' ? o.ok : typeof o.fits === 'boolean' ? o.fits : typeof o.fit === 'boolean' ? o.fit : undefined;
-      const need = [o.minHeight, o.needHeight, o.neededHeight, o.height, o.need].find((v): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0);
-      if (ok !== undefined) return { ok, need };
-    }
-  } catch { /* fall through to our own estimate */ }
-  return undefined;
-}
-
 /**
- * Review R4-15: the sockets must fit the rear wall. `socketsFit(build)` decides when CORE-BODY provides it; until
- * then the tallest socket of the build (SOCKET_HEIGHT) plus 2 mm above and below must fit the body height.
+ * Review R4-15: the sockets must fit the wall they sit on. `socketsFit(build)` (core/system) decides: the tallest
+ * socket on each wall against that wall's usable height (margins, an inset tray and a raised rear counted).
+ * The fix sets the shell to `minHeight`, the height at which everything fits.
  */
 const socketsOnWall: Rule = rule('fit.sockets', ALL_BASES, (r) => {
   if (r.build.modules.length === 0) return [];
-  let sockets: Array<{ connector: string; label: string }> = [];
-  try { sockets = deriveConnectors(r.build.system, r.build.base); } catch { sockets = []; }
-  if (sockets.length === 0) return [];
-  const tallest = sockets.reduce((best, s) => ((SOCKET_HEIGHT[s.connector] ?? 12) > (SOCKET_HEIGHT[best.connector] ?? 12) ? s : best), sockets[0]);
-  const own = (SOCKET_HEIGHT[tallest.connector] ?? 12) + 4;
-  const asked = askSocketsFit(r.build);
+  let fit: ReturnType<typeof socketsFit>;
+  try { fit = socketsFit(r.build); } catch { return []; }
+  if (fit.fits) return [];
+  const wall = !fit.rear.fits ? 'rear' : 'front';
+  const side = fit[wall];
   const height = r.build.chassis.height;
-  const ok = asked ? asked.ok : height + EPS >= own;
-  if (ok) return [];
-  const need = Math.min(SIZE_LIMITS.height[1], Math.ceil(Math.max(asked?.need ?? 0, asked?.need ? 0 : own, height + 1)));
+  const need = Math.min(SIZE_LIMITS.height[1], Math.max(Math.ceil(fit.minHeight), Math.round(height) + 1));
+  let label = 'tallest';
+  try { label = deriveConnectors(r.build.system, r.build.base).find((c) => c.connector === side.tallest && c.face === wall)?.label ?? label; } catch { /* keep the plain word */ }
   // on a build that follows a real unit the shell height is our estimate of a body that exists, so it is only a note
   return [issue('fit.sockets', {
     severity: severityFor(r, 'error', 'info'), category: 'fit',
     title: `The sockets do not fit a ${Math.round(height)} mm tall body`,
-    detail: `The ${tallest.label} socket and its neighbours need a rear wall about ${need} mm tall, and this body is ${Math.round(height)} mm. Make the body taller, or pick smaller sockets in the Connect step.`,
+    detail: `The ${label} socket needs ${Math.round(side.needed)} mm on the ${wall === 'rear' ? 'back' : 'front'} wall and only ${Math.max(0, Math.round(side.available))} mm is usable. Make the body taller, or pick smaller sockets in the Connect step.`,
     fix: { kind: 'setChassis', patch: { height: need }, label: `Make the body ${need} mm tall` },
   })];
+});
+
+/**
+ * Round 8: a tilted unit needs something under its rear edge. Rear legs fit themselves by default (`rearLegs` 'auto');
+ * this speaks up only when the person switched them off.
+ */
+const tiltSupport: Rule = rule('body.tilt-support', ALL_BASES, (r) => {
+  const support = rearSupport(r.build.chassis);
+  if (!support.needed || support.held) return [];
+  const rise = Math.round(tiltRise(r.build.chassis));
+  return [withFixes(issue('body.tilt-support', {
+    severity: 'warning', category: 'fit',
+    title: 'The tilted body has nothing holding the rear up',
+    detail: `A ${r.build.chassis.tilt}° tilt lifts the rear edge ${rise} mm off the desk, and the rear legs are switched off. Add rear legs or a wedge, or set the tilt back to flat.`,
+  }), [
+    { kind: 'setChassis', patch: { rearLegs: 'legs' }, label: 'Add rear legs' },
+    { kind: 'setChassis', patch: { rearLegs: 'wedge' }, label: 'Use a wedge' },
+    { kind: 'setChassis', patch: { tilt: 0 }, label: 'Make it flat' },
+  ])];
 });
 
 /** The size the chassis would get from the "fit" fix; cached per build because two rules ask for it. */
@@ -355,6 +350,8 @@ const engravingOffPlate: Rule = rule('fit.engraving-off-plate', ALL_BASES, (r) =
   const { width, depth } = r.build.chassis;
   const out: Issue[] = [];
   for (const e of r.build.engravings ?? []) {
+    // round 8: text on a wall, a side or a part face is kept on its surface by the store; only the top panel is checked here
+    if (!onTopSurface(e)) continue;
     const box = engravingRect(e);
     const centreOff = e.x < -EPS || e.y < -EPS || e.x > width + EPS || e.y > depth + EPS;
     const off = centreOff || box.x < -EPS || box.y < -EPS || box.x + box.w > width + EPS || box.y + box.h > depth + EPS;
@@ -382,7 +379,7 @@ const engravingOffPlate: Rule = rule('fit.engraving-off-plate', ALL_BASES, (r) =
         : 'Part of this text sits outside the edge of the faceplate, so it would be cut off. Move it back in or make it smaller in the Engrave step.',
     });
     const label = tooBig ? 'Shrink it to fit' : 'Move it back onto the faceplate';
-    out.push({ ...withFixes(base, [{ kind: 'updateEngraving', engravingId: e.id, patch: free ? { ...moveIn, ...free } : moveIn, label }]), engravingId: e.id } as Issue);
+    out.push({ ...withFixes(base, [{ kind: 'updateEngraving', engravingId: e.id, patch: free ? { ...moveIn, ...free } : moveIn, label }]), engravingId: e.id });
   }
   return out;
 });
@@ -391,6 +388,7 @@ const engravingOffPlate: Rule = rule('fit.engraving-off-plate', ALL_BASES, (r) =
 const engravingHidden: Rule = rule('fit.engraving-hidden', ALL_BASES, (r) => {
   const out: Issue[] = [];
   for (const e of r.build.engravings ?? []) {
+    if (!onTopSurface(e)) continue;
     const over = partsOver(r, engravingRect(e));
     if (over.length === 0) continue;
     const names = [...new Set(over.map((m) => m.def.name))];
@@ -404,7 +402,7 @@ const engravingHidden: Rule = rule('fit.engraving-hidden', ALL_BASES, (r) => {
     const fix: LabelledFix | undefined = free
       ? { kind: 'updateEngraving', engravingId: e.id, patch: free, label: free.size !== undefined ? 'Shrink it and move it to free space' : 'Move it to free space' }
       : undefined;
-    out.push({ ...withFixes(base, [fix]), engravingId: e.id } as Issue);
+    out.push({ ...withFixes(base, [fix]), engravingId: e.id });
   }
   return out;
 });
@@ -421,32 +419,38 @@ const DARK_INK = '#161618';
  */
 const engravingContrast: Rule = rule('look.engraving-contrast', ALL_BASES, (r) => {
   const ch = r.build.chassis;
-  const surface = ch.skin?.pattern && ch.skin.pattern !== 'none' ? ch.skin.colorA : ch.faceColor;
-  const surfaceLum = luminanceOf(surface);
-  const ink = surfaceLum > 0.3 ? DARK_INK : LIGHT_INK;
-  const tone = surfaceLum > 0.3 ? 'dark' : 'light';
+  const faceColour = ch.skin?.pattern && ch.skin.pattern !== 'none' ? ch.skin.colorA : ch.faceColor;
   const out: Issue[] = [];
   for (const e of r.build.engravings ?? []) {
     if (!e.text.trim()) continue;
+    // the colour under the text: the faceplate on top, the body on a wall or a side. A part face has its own colours
+    // (a platter, a record), which this rule does not know: no verdict there
+    const on = surfaceOf(e);
+    if (typeof on === 'object') continue;
+    const surface = on === 'top' ? faceColour : ch.color;
+    const where = on === 'top' ? 'faceplate' : 'body';
+    const surfaceLum = luminanceOf(surface);
+    const ink = surfaceLum > 0.3 ? DARK_INK : LIGHT_INK;
+    const tone = surfaceLum > 0.3 ? 'dark' : 'light';
     const shown = quoted(e);
     if (e.style === 'engraved') {
       const cut = darkenedLuminance(surface, surfaceLum > 0.45 ? 0.38 : 0.62);
       if (contrast(cut, surfaceLum) >= MIN_ENGRAVING_CONTRAST) continue;
       const base = issue('look.engraving-contrast', {
         subject: e.id, severity: 'info', category: 'ergonomics',
-        title: `Engraving "${shown}" is hard to see on a dark faceplate`,
+        title: `Engraving "${shown}" is hard to see on a dark ${where}`,
         detail: 'A plain engraving is a cut with no colour of its own, so on a dark surface it only shows when light catches it. Fill it with a light colour (an inlay) if you want it to stand out.',
       });
-      out.push({ ...withFixes(base, [{ kind: 'updateEngraving', engravingId: e.id, patch: { style: 'inlay', color: LIGHT_INK }, label: 'Fill it with a light colour' }]), engravingId: e.id } as Issue);
+      out.push({ ...withFixes(base, [{ kind: 'updateEngraving', engravingId: e.id, patch: { style: 'inlay', color: LIGHT_INK }, label: 'Fill it with a light colour' }]), engravingId: e.id });
       continue;
     }
     if (contrast(luminanceOf(e.color), surfaceLum) >= MIN_ENGRAVING_CONTRAST) continue;
     const base = issue('look.engraving-contrast', {
       subject: e.id, severity: 'warning', category: 'ergonomics',
-      title: `Engraving "${shown}" is almost the colour of the faceplate`,
+      title: `Engraving "${shown}" is almost the colour of the ${where}`,
       detail: `The text colour is so close to the surface under it that it would be very hard to read. Pick a ${tone} colour in the Engrave step.`,
     });
-    out.push({ ...withFixes(base, [{ kind: 'updateEngraving', engravingId: e.id, patch: { color: ink }, label: `Use a ${tone} colour` }]), engravingId: e.id } as Issue);
+    out.push({ ...withFixes(base, [{ kind: 'updateEngraving', engravingId: e.id, patch: { color: ink }, label: `Use a ${tone} colour` }]), engravingId: e.id });
   }
   return out;
 });
@@ -461,4 +465,4 @@ const heavy: Rule = rule('fit.heavy', ALL_BASES, (r) => {
   })];
 });
 
-export const fitRules: Rule[] = [outOfBounds, overlap, wallBounds, socketsOnWall, tooBig, sharedSpace, engravingOffPlate, engravingHidden, engravingContrast, unusedSpace, heavy];
+export const fitRules: Rule[] = [outOfBounds, overlap, wallBounds, socketsOnWall, tiltSupport, tooBig, sharedSpace, engravingOffPlate, engravingHidden, engravingContrast, unusedSpace, heavy];

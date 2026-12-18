@@ -5,6 +5,7 @@ import { GAP, LEG, btn, clamp, finish, oneOf } from './shared';
 
 const TRAVEL: Record<string, number> = { short: 45, standard: 60, long: 100 };
 const TECH = ['carbon', 'conductive-plastic', 'magnetic'] as const;
+const SLOT_LIGHTS: Record<string, string> = { white: '#f2f4f8', blue: '#3b9dff', red: '#ff3b30', green: '#2bff6a', accent: 'accent' };
 
 export const tempo: ModuleDef = {
   type: 'tempo',
@@ -12,9 +13,9 @@ export const tempo: ModuleDef = {
   category: 'deck',
   scope: 'deck',
   unique: true,
-  blurb: 'The pitch slider you ride to beatmatch by ear: longer travel means finer tempo steps.',
-  origin: 'Club media players and turntables',
-  suggestedFor: ['controller', 'player'],
+  blurb: 'The slider that makes a track faster or slower, so two tracks can run at the same speed. A longer one gives finer steps.',
+  origin: 'Club media players and record decks',
+  suggestedFor: ['controller', 'player', 'turntable'],
   params: [
     select('travel', 'Fader length', 'Size', 'standard', [
       opt('short', 'Short 45 mm', 'Saves space. Fine with sync, fiddly for manual beatmatching.'),
@@ -38,6 +39,15 @@ export const tempo: ModuleDef = {
     toggle('pitchBend', 'Pitch bend − / +', 'Extras', false, { help: 'Hold to briefly slow down or speed up, like touching the side of a record.' }),
     toggle('reset', 'Tempo reset button', 'Extras', false, { help: 'Snaps playback to the original tempo wherever the fader is.' }),
     color('capColor', 'Cap colour', 'Look'),
+    select('scale', 'Printed scale', 'Look', 'ticks', [
+      opt('ticks', 'Tick marks', 'Small marks beside the slot.'),
+      opt('numbers', 'Marks and numbers', 'Marks with 0 in the middle and the percent toward each end.'),
+      opt('none', 'None', 'A clean slot.'),
+    ], { help: 'What is printed beside the slot, so you can read how far the tempo is from normal.' }),
+    select('slotLight', 'Lit slot', 'Look', 'none', [
+      opt('none', 'None'), opt('blue', 'Blue', 'A thin blue line of light along the slot.'), opt('white', 'White'), opt('red', 'Red'), opt('green', 'Green'),
+      opt('accent', 'Accent colour', 'Follows the accent colour of the build.'),
+    ], { help: 'A thin line of light beside the slot, so you can find the fader in the dark.' }),
   ],
   layout(p, ctx) {
     const preset = str(p, 'travel', 'standard');
@@ -48,11 +58,14 @@ export const tempo: ModuleDef = {
     const bend = bool(p, 'pitchBend'); const reset = bool(p, 'reset');
     const BW = 22; const BH = 10; const SW = 14;
 
+    const scaleKind = oneOf(str(p, 'scale', 'ticks'), ['ticks', 'numbers', 'none'] as const, 'ticks');
+    const slotLight = SLOT_LIGHTS[str(p, 'slotLight', 'none')];
     const fader = (x: number, y: number): FaderPrim => ({
-      id: 'tempo', kind: 'fader', x, y, role: 'tempo', legend: 'TEMPO', legendPos: 'above',
+      id: 'tempo', kind: 'fader', x, y, role: 'tempo', legend: ctx.base === 'turntable' ? 'PITCH' : 'TEMPO', legendPos: 'above',
       travel, orientation: horizontal ? 'horizontal' : 'vertical', cap: 'tempo',
       tech: oneOf(str(p, 'tech', 'conductive-plastic'), TECH, 'conductive-plastic'),
-      centerDetent: bool(p, 'detent'), value: 0.5, scale: true, capColor: colorOr(p, 'capColor'),
+      centerDetent: bool(p, 'detent'), value: 0.5, scale: scaleKind !== 'none', capColor: colorOr(p, 'capColor'),
+      ...(scaleKind === 'numbers' ? { scaleNumbers: 'tempo' as const } : {}), ...(slotLight ? { slotLight } : {}),
     });
     const mk = {
       range: (x: number, y: number) => btn('tempo-range', x, y, BW, BH, { role: 'tempo-range', legend: 'RANGE' }),

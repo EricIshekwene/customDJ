@@ -1,5 +1,5 @@
 import type { ButtonPrim, Capability, ModuleDef, PadPrim, Primitive } from '../../types';
-import { bool, color, colorOr, num, opt, range, select, str, toggle } from '../helpers';
+import { bool, color, colorOr, num, opt, range, select, str, text, toggle } from '../helpers';
 import { GAP, btn, clamp, finish, oneOf } from './shared';
 
 /** rows, columns */
@@ -90,6 +90,7 @@ export const pads: ModuleDef = {
     range('modeRowHeight', 'Mode key height', 'Size', 8, 6, 14, 0.5, 'mm', { visibleIf: { key: 'modeRow', in: ['2', '3', '4', '5', '6', '7', '8'] } }),
     range('modeRowGap', 'Space under the mode keys', 'Size', 5, 3, 40, 0.5, 'mm', { visibleIf: { key: 'modeRow', in: ['2', '3', '4', '5', '6', '7', '8'] }, help: 'The clear space between the mode keys and the first row of pads.' }),
     toggle('displayStrip', 'Display strip', 'Extras', false, { visibleIf: { key: 'modeRow', in: ['2', '3', '4', '5', '6', '7', '8'] }, help: 'A thin black display between the mode keys and the pads that names what each pad column does.' }),
+    text('stripText', 'Words on the display strip', 'Extras', '', { visibleIf: { key: 'displayStrip', in: [true] }, help: 'What the strip shows in the picture, for example HOT CUE  ROLL  SLICER  SAMPLER. Leave empty for a standard example.' }),
     select('modeStyle', 'Mode key style', 'Look', 'rubber', [
       opt('rubber', 'Rubber', 'Soft keys with a small light.'),
       opt('backlit', 'Backlit', 'Hard keys that glow evenly, white unless you pick a colour.'),
@@ -147,7 +148,8 @@ export const pads: ModuleDef = {
       // the display strip (11 mm glass in a 1.5 mm frame) needs 4 mm of air on both sides
       const strip = bool(p, 'displayStrip');
       const under = Math.max(clamp(num(p, 'modeRowGap', GAP + 1), 3, 40), strip ? 14 + 2 * GAP : 0);
-      if (strip) prims.push({ id: 'mode-display', kind: 'screen', x: gridW / 2, y: -under / 2, w: Math.max(20, gridW - 3), h: 11, touch: false, content: 'text', lines: 1, tilt: 0, bezel: 1.5, role: 'display', legendPos: 'none' });
+      const stripText = str(p, 'stripText').trim().slice(0, 48).toUpperCase();
+      if (strip) prims.push({ id: 'mode-display', kind: 'screen', x: gridW / 2, y: -under / 2, w: Math.max(20, gridW - 3), h: 11, touch: false, content: 'text', lines: 1, tilt: 0, bezel: 1.5, ...(stripText ? { text: stripText } : {}), role: 'display', legendPos: 'none' });
       for (let i = 0; i < n; i++) {
         prims.push(btn(`pad-mode-${i + 1}`, (gridW - rowW) / 2 + i * (bw + mg) + bw / 2, -(under + bh / 2), bw, bh, {
           role: `pad-mode-${i + 1}`, legend: MODES[i], lit: i === 0, ...modeLook,

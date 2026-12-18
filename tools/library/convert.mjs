@@ -1165,7 +1165,7 @@ if (ids.size !== out.length) throw new Error('duplicate ids in the library');
       try { file = JSON.parse(readFileSync(resolve(dir, f), 'utf8')); } catch (e) { console.error(`flagship ${f}: does not parse (${e.message}), the converter's result stays`); continue; }
       if (!file || !Array.isArray(file.parts) || !file.body || !(file.body.width > 0) || !(file.body.depth > 0)) { console.error(`flagship ${f}: no body or parts, the converter's result stays`); continue; }
       // kept beside the converter's own result: finalize takes the file only when it builds cleanly
-      r.x.fl = { base: file.base, body: file.body, look: file.look, system: file.system, parts: file.parts.map((q) => [q.type, q.params ?? {}, Math.round(q.x * 10) / 10, Math.round(q.y * 10) / 10, q.rot ?? 0, q.deck ?? q.channel ?? 0, q.mirrored ? 1 : 0]) };
+      r.x.fl = { base: file.base, body: file.body, look: file.look, system: file.system, parts: file.parts.map((q) => { const spec = [q.type, q.params ?? {}, Math.round(q.x * 10) / 10, Math.round(q.y * 10) / 10, q.rot ?? 0, q.deck ?? q.channel ?? 0, q.mirrored ? 1 : 0]; const face = ['top', 'front', 'rear'].indexOf(q.face); if (face > 0) spec.push(face); return spec; }) };
       merged += 1;
     }
   }

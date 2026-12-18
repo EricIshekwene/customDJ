@@ -11,7 +11,7 @@ import type {
   ButtonPrim, Capability, FaderPrim, LayoutContext, ModuleDef, ModuleLayout, ParamDef, ParamOption, Params, ScreenPrim, SwitchPrim,
 } from '../../types';
 import { bool, color, colorOr, num, opt, range, select, str, text, toggle } from '../helpers';
-import { FADER_TECHS, KNOB_CAPS, clamp, faderTechParam, finish, item, knobCapParam, pick, presetOr } from './kit';
+import { FADER_TECHS, KNOB_CAPS, clamp, faderTechParam, finish, item, knobCapParam, meterColourOf, meterColourParam, pick, presetOr } from './kit';
 import type { Draft } from './kit';
 import { panelSize } from './browse';
 
@@ -24,6 +24,16 @@ const fnParams = (fns: Fn[]): ParamDef[] => [
 ];
 const fnOf = (p: Params, fns: Fn[]): Fn => fns.find((f) => f.value === str(p, 'function', fns[0].value)) ?? fns[0];
 const legendOf = (p: Params, f: Fn): string | undefined => (str(p, 'legend').trim().slice(0, 14).toUpperCase() || f.legend || undefined);
+/** round 8: a second, smaller legend line (the job with SHIFT held) and its ink colour */
+const legend2Params = (): ParamDef[] => [
+  text('legend2', 'Second label line', 'Look', '', { help: 'A smaller second word under the label, for example what the control does while you hold SHIFT.' }),
+  color('legend2Color', 'Second line colour', 'Look', { help: 'The ink colour of the second line (orange on many decks). Leave empty to use the label colour of the build.' }),
+];
+const legend2Of = (p: Params): { legend2?: string; legend2Color?: string } => {
+  const second = str(p, 'legend2').trim().slice(0, 14).toUpperCase();
+  return second ? { legend2: second, ...(colorOr(p, 'legend2Color') ? { legend2Color: colorOr(p, 'legend2Color') } : {}) } : {};
+};
+const SLOT_LIGHTS: Record<string, string> = { white: '#f2f4f8', blue: '#3b9dff', red: '#ff3b30', green: '#2bff6a', accent: 'accent' };
 
 const single = (d: Draft, f: Fn, ctx: LayoutContext): ModuleLayout => finish(item(d), f.provides ?? [], ctx, { mirror: false });
 
@@ -69,10 +79,12 @@ const singleButton: ModuleDef = {
       opt('rubber', 'Soft rubber', 'Quiet and cushioned'), opt('hard', 'Hard click', 'Firm click you can feel, club player style'),
       opt('tact', 'Low-profile', 'Small and flat'), opt('arcade', 'Arcade', 'Big concave button built for hammering'),
       opt('backlit', 'Backlit key', 'A hard key that glows evenly from behind, white or blue like club gear'),
+      opt('edge-lit', 'Edge-lit key', 'A dark key with a thin line of light round its edge'),
     ]),
-    select('led', 'Light', 'Look', 'single', [opt('none', 'None'), opt('single', 'One colour'), opt('rgb', 'Full colour (RGB)')]),
+    select('led', 'Light', 'Look', 'single', [opt('none', 'None'), opt('single', 'One colour'), opt('rgb', 'Full colour')]),
     color('ledColor', 'Light colour'),
-    color('glow', 'Backlight colour', 'Look', { visibleIf: { key: 'style', in: ['backlit'] }, help: 'The glow of a backlit key. Leave empty for white.' }),
+    color('glow', 'Backlight colour', 'Look', { visibleIf: { key: 'style', in: ['backlit', 'edge-lit'] }, help: 'The glow of a backlit or edge-lit key. Leave empty for white.' }),
+    ...legend2Params(),
   ],
   layout(p, ctx) {
     const f = fnOf(p, BUTTON_FNS);
@@ -83,14 +95,21 @@ const singleButton: ModuleDef = {
     const w = shape === 'round' ? side : pw;
     const h = shape === 'round' ? side : ph;
     const legend = legendOf(p, f);
-    const style = pick(p, 'style', ['rubber', 'hard', 'tact', 'arcade', 'backlit'] as const, 'rubber');
-    return single({
+    const style0 = pick(p, 'style', ['rubber', 'hard', 'tact', 'arcade', 'backlit', 'edge-lit'] as const, 'rubber');
+    const edge = style0 === 'edge-lit';
+    const style = edge ? 'hard' : style0;
+    const second = legend2Of(p);
+    const key = item({
       id: 'button', kind: 'button', w, h, shape, style,
-      ...(style === 'backlit' ? { glow: colorOr(p, 'glow') ?? colorOr(p, 'ledColor') ?? '#f2f4f8' } : {}), ...(size === 'big-square' ? { size: 'large' as const } : {}),
-      // a backlit key always glows: that is what it is
-      led: pick(p, 'led', ['none', 'single', 'rgb'] as const, 'single'), color: colorOr(p, 'ledColor'), lit: f.value === 'play' || style === 'backlit',
-      icon: f.icon, role: f.role, legend, legendPos: w >= 16 && h >= 9 ? 'on' : 'above',
-    }, f, ctx);
+      ...(style === 'backlit' || edge ? { glow: colorOr(p, 'glow') ?? colorOr(p, 'ledColor') ?? '#f2f4f8' } : {}), ...(size === 'big-square' ? { size: 'large' as const } : {}),
+      ...(edge ? { edgeLit: true } : {}),
+      // a backlit or edge-lit key always glows: that is what it is
+      led: pick(p, 'led', ['none', 'single', 'rgb'] as const, 'single'), color: colorOr(p, 'ledColor'), lit: f.value === 'play' || style === 'backlit' || edge,
+      icon: f.icon, role: f.role, legend, legendPos: w >= 16 && h >= 9 ? 'on' : 'above', ...second,
+    });
+    // a second line under a key whose first legend is on the cap needs its own room below
+    const below = second.legend2 && w >= 16 && h >= 9;
+    return finish(below ? { ...key, h: key.h + 7, make: (x, y) => key.make(x, y - 3.5) } : key, f.provides ?? [], ctx, { mirror: false });
   },
 };
 
@@ -159,6 +178,8 @@ const singleKnob: ModuleDef = {
     toggle('detent', 'Centre click', 'Feel', false, { help: 'A notch you can feel at 12 o\'clock. EQ, filter and mix knobs always have one.' }),
     toggle('ledRing', 'Light ring', 'Extras', false),
     toggle('tickRing', 'Printed tick marks', 'Look', false, { help: 'A ring of small printed marks around the knob, so you can read its position.' }),
+    toggle('tickNumbers', 'Numbers round the marks', 'Look', false, { visibleIf: { key: 'tickRing', in: [true] }, help: 'Prints 0 to 10 round the tick marks.' }),
+    ...legend2Params(),
     color('pointer', 'Pointer line colour', 'Look', { help: 'The line on the cap that shows where the knob points. Leave empty for white.' }),
     color('knobColor', 'Knob colour'),
   ],
@@ -168,8 +189,8 @@ const singleKnob: ModuleDef = {
     return single({
       id: 'knob', kind: 'knob', diameter: d, height: Math.round(clamp(8 + d * 0.4, 11, 22)), cap: pick(p, 'knobCap', KNOB_CAPS, 'soft-touch'),
       detent: bool(p, 'detent') || Boolean(f.centre), value: f.centre ? 0.5 : 0.65, color: colorOr(p, 'knobColor'), ledRing: bool(p, 'ledRing'),
-      ...(bool(p, 'tickRing') ? { tickRing: true } : {}), ...(colorOr(p, 'pointer') ? { pointer: colorOr(p, 'pointer') } : {}),
-      role: f.role, legend: legendOf(p, f),
+      ...(bool(p, 'tickRing') ? { tickRing: true, ...(bool(p, 'tickNumbers') ? { tickNumbers: true } : {}) } : {}), ...(colorOr(p, 'pointer') ? { pointer: colorOr(p, 'pointer') } : {}),
+      role: f.role, legend: legendOf(p, f), ...(legendOf(p, f) ? legend2Of(p) : {}),
     }, f, ctx);
   },
 };
@@ -239,6 +260,11 @@ const singleFader: ModuleDef = {
     ]),
     faderTechParam('tech', 'Fader type', 'conductive-plastic'),
     toggle('scale', 'Printed scale', 'Look', true, { help: 'Tick marks beside the slot.' }),
+    toggle('scaleNumbers', 'Numbers on the scale', 'Look', false, { visibleIf: { key: 'scale', in: [true] }, help: 'Prints small numbers beside the tick marks, so you can read the position.' }),
+    select('slotLight', 'Lit slot', 'Look', 'none', [
+      opt('none', 'None'), opt('blue', 'Blue', 'A thin blue line of light along the slot, as on club mixers.'), opt('white', 'White'), opt('red', 'Red'), opt('green', 'Green'),
+      opt('accent', 'Accent colour', 'Follows the accent colour of the build.'),
+    ], { help: 'A thin line of light beside the fader slot, so you can find the fader in the dark.' }),
     toggle('centerDetent', 'Centre click', 'Feel', false, { help: 'A notch you can feel in the middle, handy for tempo at 0%.' }),
     color('capColor', 'Cap colour'),
   ],
@@ -250,6 +276,8 @@ const singleFader: ModuleDef = {
       cap: pick(p, 'cap', ['line', 'tempo', 'cross', 'fat', 'slim'] as const, 'line') as FaderPrim['cap'],
       tech: pick(p, 'tech', FADER_TECHS, 'conductive-plastic'), centerDetent: bool(p, 'centerDetent'), value: f.centre ? 0.5 : 0.75,
       scale: bool(p, 'scale', true), capColor: colorOr(p, 'capColor'), role: f.role, legend: legendOf(p, f),
+      ...(bool(p, 'scale', true) && bool(p, 'scaleNumbers') ? { scaleNumbers: f.value === 'tempo' ? 'tempo' as const : 'level' as const } : {}),
+      ...(SLOT_LIGHTS[str(p, 'slotLight', 'none')] ? { slotLight: SLOT_LIGHTS[str(p, 'slotLight', 'none')] } : {}),
     }, f, ctx);
   },
 };
@@ -386,8 +414,9 @@ const singleMeter: ModuleDef = {
     range('pitch', 'LED spacing', 'Size', 5, 3, 7, 0.5, 'mm', { help: 'Distance from one LED to the next.' }),
     select('style', 'Kind', 'Look', 'led', [
       opt('led', 'LED row', 'A row of lights'),
-      opt('needle', 'Needle (VU)', 'A moving needle behind a small window, the classic hi-fi and rotary mixer look'),
+      opt('needle', 'Needle', 'A moving needle behind a small window, the classic hi-fi and rotary mixer look'),
     ]),
+    { ...meterColourParam(), visibleIf: { key: 'style', in: ['led'] } },
   ],
   layout(p, ctx) {
     const f = fnOf(p, METER_FNS);
@@ -406,7 +435,7 @@ const singleMeter: ModuleDef = {
     const vertical = str(p, 'orientation', 'vertical') !== 'horizontal';
     return single({
       id: 'meter', kind: 'meter', segments: segs, w: vertical ? thick : len, h: vertical ? len : thick,
-      orientation: vertical ? 'vertical' : 'horizontal', stereo, role: f.role, legend: legendOf(p, f),
+      orientation: vertical ? 'vertical' : 'horizontal', stereo, role: f.role, legend: legendOf(p, f), ...meterColourOf(p),
     }, f, ctx);
   },
 };

@@ -74,6 +74,19 @@ export function resolveBuild(build: Build): ResolvedBuild {
       else if (CHANNEL_CAPS.has(cap)) (channelCaps[placed.channel ?? 1] ??= new Set()).add(cap);
       else globalCaps.add(cap);
     }
+    // role banks (round 7): capabilities a part gives to OTHER channels or decks, exactly as if a part assigned there provided them
+    for (const e of rm.layout.providesFor ?? []) {
+      if (!e || !Array.isArray(e.caps)) continue;
+      const ch = typeof e.channel === 'number' && Number.isFinite(e.channel) ? e.channel : undefined;
+      const dk = typeof e.deck === 'number' && Number.isFinite(e.deck) ? e.deck : undefined;
+      for (const cap of e.caps) {
+        if (ch !== undefined && CHANNEL_CAPS.has(cap)) (channelCaps[ch] ??= new Set()).add(cap);
+        else if (dk !== undefined && cap.startsWith('deck.')) (deckCaps[dk] ??= new Set()).add(cap);
+        else if (ch !== undefined) (channelCaps[ch] ??= new Set()).add(cap);
+        else if (dk !== undefined) (deckCaps[dk] ??= new Set()).add(cap);
+        else globalCaps.add(cap);
+      }
+    }
   }
   const decks = Object.keys(deckCaps).map(Number).sort((a, b) => a - b);
   const channels = Object.keys(channelCaps).map(Number).sort((a, b) => a - b);

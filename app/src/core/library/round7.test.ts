@@ -104,7 +104,7 @@ describe('round 7: every visible unit loads clean', () => {
       const v = validate(resolveBuild(b));
       const loud = v.issues.filter((i) => i.severity === 'error' || i.severity === 'warning');
       if (loud.length) bad.push(`${e.id}: ${loud.map((i) => `${i.ruleId} (${i.severity})`).join(', ')}`);
-      if (!layoutIsClean(b)) bad.push(`${e.id}: layout`);
+      if (!layoutIsClean(b, !!e.handLaid)) bad.push(`${e.id}: layout`);
       if (b.modules.length === 0) bad.push(`${e.id}: empty`);
     }
     expect(bad).toEqual([]);

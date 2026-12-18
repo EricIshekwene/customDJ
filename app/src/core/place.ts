@@ -8,9 +8,11 @@
  */
 import { EDGE_MARGIN, GRID, MODULE_GAP, findFreeSpot, fitChassisRaw, overLimits, snap, tryArrange } from './arrange';
 import { priceBuild } from './pricing/engine';
+import { addedPrice } from './pricing/partPrice';
 import { getModuleDef } from './registry';
 import { rectsOverlap, resolveBuild } from './resolve';
-import type { Build, PlacedModule, Rect, ResolvedBuild, ResolvedModule } from './types';
+import { onTopSurface } from './defaults';
+import type { Build, PlacedModule, PriceBreakdown, Rect, ResolvedBuild, ResolvedModule } from './types';
 
 /** a placement may use at most this much more faceplate than a full auto-arrange before the layout is tidied instead */
 export const AREA_SLACK = 1.1;
@@ -288,7 +290,7 @@ export function dropLanding(b: Build, r: ResolvedBuild, w: number, h: number, x:
     const big: Build = {
       ...b, chassis: { ...b.chassis, width: W2, depth: D2 },
       modules: b.modules.map((m) => (dx || dy ? { ...m, x: m.x + dx, y: onTop(m) ? m.y + dy : m.y } : m)),
-      engravings: b.engravings.map((e) => (dx || dy ? { ...e, x: e.x + dx, y: e.y + dy } : e)),
+      engravings: b.engravings.map((e) => ((dx || dy) && onTopSurface(e) ? { ...e, x: e.x + dx, y: e.y + dy } : e)),
     };
     const rb = resolveBuild(big);
     const s = findFreeSpot(rb, w, h, undefined, { x: c.x + dx, y: c.y + dy });
@@ -304,7 +306,7 @@ export function dropLanding(b: Build, r: ResolvedBuild, w: number, h: number, x:
     const build: Build = {
       ...big, chassis: { ...b.chassis, width, depth },
       modules: big.modules.map((m) => (bx || by ? { ...m, x: m.x - bx, y: onTop(m) ? m.y - by : m.y } : m)),
-      engravings: big.engravings.map((e) => (bx || by ? { ...e, x: e.x - bx, y: e.y - by } : e)),
+      engravings: big.engravings.map((e) => ((bx || by) && onTopSurface(e) ? { ...e, x: e.x - bx, y: e.y - by } : e)),
     };
     const by2 = sideways ? width - W : depth - D;
     return { x: s.x - bx, y: s.y - by, snapped: true, grow: { edge, by: by2, width, depth }, shift: { x: dx - bx, y: dy - by }, build };
@@ -335,20 +337,21 @@ export interface AddCost {
   grows: boolean;
 }
 
-const totals = new WeakMap<Build, number>();
-/** the estimate of a build, remembered per build object (every catalog card asks for the same `before`) */
-const totalOf = (b: Build): number => {
-  let t = totals.get(b);
-  if (t === undefined) { t = priceBuild(resolveBuild(b)).total; totals.set(b, t); }
-  return t;
+const prices = new WeakMap<Build, PriceBreakdown>();
+/** the price of a build, remembered per build object (every catalog card asks for the same `before`) */
+const priceOf = (b: Build): PriceBreakdown => {
+  let p = prices.get(b);
+  if (p === undefined) { p = priceBuild(resolveBuild(b)); prices.set(b, p); }
+  return p;
 };
 
 /** Split the move of the estimate between `before` and `after` into the new parts and the change of body size. */
 export function addCost(before: Build, after: Build): AddCost {
-  const t0 = totalOf(before);
-  const total = totalOf(after) - t0;
+  // from the unrounded numbers (pricing `addedPrice`): totals are rounded to $10, which made a single knob read "+$0 est."
+  const p0 = priceOf(before);
+  const total = addedPrice(p0, priceOf(after));
   const sameBody = after.chassis.width === before.chassis.width && after.chassis.depth === before.chassis.depth;
-  const part = sameBody ? total : totalOf({ ...after, chassis: { ...after.chassis, width: before.chassis.width, depth: before.chassis.depth } }) - t0;
+  const part = sameBody ? total : addedPrice(p0, priceOf({ ...after, chassis: { ...after.chassis, width: before.chassis.width, depth: before.chassis.depth } }));
   const grows = after.chassis.width > before.chassis.width + 0.01 || after.chassis.depth > before.chassis.depth + 0.01;
   return { part, body: total - part, total, grows };
 }

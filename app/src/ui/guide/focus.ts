@@ -52,15 +52,73 @@ function send(): void {
  */
 export function focusStage(target: FocusTarget | null, opts: { delay?: number; again?: boolean } = {}): void {
   if (typeof window === 'undefined') return;
-  if (opts.again === false && keyOf(target) === lastKey && !useStageFocus.getState().userMoved) return;
+  if (opts.again === false && lastView === '' && keyOf(target) === lastKey && !useStageFocus.getState().userMoved) return;
+  window.clearTimeout(viewTimer);
+  lastView = '';
   pending = target;
   window.clearTimeout(timer);
   timer = window.setTimeout(send, opts.delay ?? 140);
 }
 
+/* ---- whole-unit views for the Body, Finish and Engraving chapters (round 8) ---- */
+
+/**
+ * A view of the whole unit that shows what a control changes:
+ *  'side'       level with the table from the DJ's left: thickness, tilt, a raised rear (the back is on the left of the picture)
+ *  'front-low'  low from the front: feet, legs and the ends
+ *  'top'        from above: size, corners and panels
+ *  'drift'      a slow turn round the unit: materials and colours
+ *  'front' 'rear' 'left' 'right'   straight at one wall (engraving surfaces)
+ */
+export type StageView = 'side' | 'front-low' | 'top' | 'drift' | 'front' | 'rear' | 'left' | 'right';
+
+let viewTimer = 0;
+let lastView = '';
+const D2R = Math.PI / 180;
+/** azimuth and polar angle (degrees) of the views the stage's focus contract has no face for */
+const ANGLES: Partial<Record<StageView, [number, number]>> = { side: [-82, 83], left: [-90, 78], right: [90, 78] };
+
+/** Ask for one of the whole-unit views. `again: false` skips it when that view is already up and untouched. */
+export function viewStage(view: StageView, opts: { again?: boolean } = {}): void {
+  if (typeof window === 'undefined') return;
+  if (opts.again === false && lastView === view && !useStageFocus.getState().userMoved) return;
+  const { width: W, depth: D, height: H } = useBuilder.getState().build.chassis;
+  const angles = ANGLES[view];
+  if (!angles) {
+    if (view === 'top') focusStage({ rect: { x: 0, y: 0, w: W, h: D }, face: 'top', pad: 24 });
+    else if (view === 'drift') focusStage({ rect: { x: 0, y: 0, w: W, h: D }, face: 'top', orbit: true, pad: 40 });
+    else if (view === 'front-low' || view === 'front') focusStage({ rect: { x: 0, y: 0, w: W, h: H }, face: 'front', pad: view === 'front' ? 24 : 60 });
+    else focusStage({ rect: { x: 0, y: 0, w: W, h: H }, face: 'rear', pad: 24 });
+    lastView = view;
+    return;
+  }
+  // the stage has no side face to fly to: frame the whole unit first (that also ends a drift), then turn to the side
+  const home = keyOf(null) === lastKey && pending === undefined && !useStageFocus.getState().target;
+  if (!home) focusStage(null);
+  lastView = view;
+  window.clearTimeout(viewTimer);
+  viewTimer = window.setTimeout(() => {
+    void import('../../three/shared').then(({ stageHandles }) => {
+      if (lastView !== view || useBuilder.getState().dragging) return;
+      const c = stageHandles.controls;
+      if (!c) return;
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // the shortest way round from where the camera is now
+      let az = angles[0] * D2R;
+      const cur = c.azimuthAngle;
+      while (az - cur > Math.PI) az -= Math.PI * 2;
+      while (az - cur < -Math.PI) az += Math.PI * 2;
+      void c.rotateTo(az, angles[1] * D2R, !still);
+      stageHandles.invalidate(90);
+      if (window.matchMedia(PHONE_QUERY).matches && useUi.getState().stageCollapsed) useUi.getState().expandStage();
+    }).catch(() => { /* the 3D view is not there: nothing to turn */ });
+  }, home ? 120 : 980);
+}
+
 /** Drop a request that has not been sent yet (a hover that ended before its 400 ms). */
 export function cancelFocus(): void {
   window.clearTimeout(timer);
+  window.clearTimeout(viewTimer);
   pending = undefined;
 }
 

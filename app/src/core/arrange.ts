@@ -1,4 +1,4 @@
-import { SIZE_LIMITS, WALL_MARGIN, faceOf, sectionsOf, wallSize } from './defaults';
+import { SIZE_LIMITS, WALL_MARGIN, faceOf, onTopSurface, sectionsOf, wallSize } from './defaults';
 import { getModuleDef } from './registry';
 import { resolveBuild } from './resolve';
 import { asSpacing, denser, type Spacing } from './catalog/spacing';
@@ -182,6 +182,7 @@ function fitTopRaw(build: Build, shrink: boolean, edge: number, bandKeep: number
       return x === m.x && y === m.y ? m : { ...m, x, y };
     }),
     engravings: (build.engravings ?? []).map((e) => {
+      if (!onTopSurface(e)) return e;
       const x = clamp(sx(e.x) + dx, ENGRAVING_MARGIN, width - ENGRAVING_MARGIN);
       const y = clamp(sy(e.y) + dy, ENGRAVING_MARGIN, depth - ENGRAVING_MARGIN);
       return x === e.x && y === e.y ? e : { ...e, x, y };
@@ -582,7 +583,7 @@ function arrangeToTargetTop(build: Build, target: { width: number; depth: number
     ...b,
     chassis: { ...b.chassis, width, depth },
     modules: dx || dy ? b.modules.map((m) => ({ ...m, x: m.x + dx, y: m.y + dy })) : b.modules,
-    engravings: dx || dy ? (b.engravings ?? []).map((e) => ({ ...e, x: e.x + dx, y: e.y + dy })) : b.engravings,
+    engravings: dx || dy ? (b.engravings ?? []).map((e) => (onTopSurface(e) ? { ...e, x: e.x + dx, y: e.y + dy } : e)) : b.engravings,
   };
   return { ...best, build: centred, width, depth };
 }
@@ -1064,7 +1065,7 @@ export function settleWalls(b: Build, relay = false): Build {
     out = withScaledSections(out, {
       ...out, chassis: { ...out.chassis, width },
       modules: out.modules.map((m) => (dx ? { ...m, x: m.x + dx } : m)),
-      engravings: (out.engravings ?? []).map((e) => (dx ? { ...e, x: e.x + dx } : e)),
+      engravings: (out.engravings ?? []).map((e) => (dx && onTopSurface(e) ? { ...e, x: e.x + dx } : e)),
     });
   }
   const moved = new Map<string, { x: number; y: number }>();
@@ -1161,7 +1162,7 @@ export function joinFaces(before: Build, afterTop: Build, relay = false): Build 
     out = {
       ...out, chassis: { ...out.chassis, width },
       modules: out.modules.map((m) => (pad && isTop(m) ? { ...m, x: m.x + pad } : m)),
-      engravings: (out.engravings ?? []).map((e) => (pad ? { ...e, x: e.x + pad } : e)),
+      engravings: (out.engravings ?? []).map((e) => (pad && onTopSurface(e) ? { ...e, x: e.x + pad } : e)),
     };
   }
   return settleWalls(out, relay);

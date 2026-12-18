@@ -49,7 +49,7 @@ export function item(d: Draft, top?: number): Item {
   const swap = (d.rot ?? 0) % 180 !== 0;
   const above = Boolean(d.legend) && (d.legendPos === undefined || d.legendPos === 'above');
   return {
-    w: swap ? e.h : e.w, h: swap ? e.w : e.h, top: top ?? (above ? LEGEND : 0),
+    w: swap ? e.h : e.w, h: swap ? e.w : e.h, top: top ?? (above ? LEGEND + (d.legend2 ? 3.5 : 0) : 0),
     make: (x, y) => [{ ...d, x: r2(x), y: r2(y) } as Primitive],
   };
 }
@@ -128,3 +128,11 @@ export const faderTechParam = (key: string, label: string, def: (typeof FADER_TE
   opt('conductive-plastic', 'Conductive plastic', 'Smooth pro-grade fader with a long life'),
   opt('magnetic', 'Magnetic (contactless)', 'Scratch-grade: nothing touches, so nothing wears out'),
 ], { help: 'What is inside the fader. It changes the feel, the lifespan and the price.' });
+
+/* ---- round 8: one colour for every light of a level meter (white, blue or green on some club gear) ---- */
+const METER_COLOURS: Record<string, string | undefined> = { classic: undefined, white: '#f2f4f8', blue: '#3b9dff', green: '#2bff6a' };
+export const meterColourParam = (): ParamDef => select('ledColor', 'Light colour', 'Look', 'classic', [
+  opt('classic', 'Green, amber, red', 'Green for safe, amber for loud, red for too loud.'),
+  opt('white', 'White', 'All white, as on some battle mixers.'), opt('blue', 'Blue'), opt('green', 'Green'),
+], { help: 'The colour of the lights in the meter.' });
+export const meterColourOf = (p: Params): { color?: string } => { const c = METER_COLOURS[str(p, 'ledColor', 'classic')]; return c ? { color: c } : {}; };

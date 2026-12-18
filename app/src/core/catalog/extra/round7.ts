@@ -63,6 +63,10 @@ export const fxPaddles: ModuleDef = {
     select('size', 'Paddle size', 'Size', 'standard', [
       opt('small', 'Small (9 × 20 mm)', 'Pocket mixers.'), opt('standard', 'Standard (12 × 26 mm)'), opt('large', 'Large (18 × 34 mm)', 'A wide paddle that is easy to find without looking.'),
     ]),
+    select('look', 'How the paddle sits', 'Look', 'upright', [
+      opt('upright', 'Standing up', 'A lever that stands up from the panel.'),
+      opt('flat', 'Lying flat in a well', 'A wide flat lever lying across a square glossy well, as on the big motorized decks.'),
+    ], { help: 'Whether the paddle stands up or lies flat in a shallow well.' }),
     range('gap', 'Space between paddles', 'Size', 24, 6, 120, 1, 'mm', { visibleIf: { key: 'count', in: ['2'] }, help: 'How far apart the two paddles sit.' }),
     toggle('display', 'Small display', 'Extras', false, { help: 'A thin text display between the paddles that shows the effect name and beat length.' }),
     toggle('depth', 'Depth knob', 'Extras', false, { help: 'A knob that sets how strong the effect is.' }),
@@ -74,8 +78,11 @@ export const fxPaddles: ModuleDef = {
     const two = str(p, 'count', '2') !== '1';
     const [pw, ph] = ({ small: [9, 20], standard: [12, 26], large: [18, 34] } as Record<string, [number, number]>)[str(p, 'size', 'standard')] ?? [12, 26];
     const legend = str(p, 'legend', 'FX').trim().slice(0, 10).toUpperCase() || undefined;
+    // lying flat: the well is square, as wide as the paddle is long
+    const flat = str(p, 'look', 'upright') === 'flat';
     const paddle = (n: number): Item => widen(item({
-      id: `paddle-${n}`, kind: 'switch', style: 'paddle', positions: 3, w: pw, h: ph, role: 'fx-paddle', legend: legend && two ? `${legend} ${n}` : legend,
+      id: `paddle-${n}`, kind: 'switch', style: 'paddle', positions: 3, w: flat ? ph : pw, h: ph, role: 'fx-paddle', legend: legend && two ? `${legend} ${n}` : legend,
+      ...(flat ? { flat: true } : {}),
     }), 18);
     const middle: Item[] = [];
     if (bool(p, 'display')) middle.push(item(textScreen('screen', 30, 2, 'ECHO 1/2', undefined)));

@@ -66,6 +66,9 @@ interface PrimitiveBase {
   legend?: string;
   /** legend placement relative to the control. default 'above' */
   legendPos?: 'above' | 'below' | 'on' | 'left' | 'right' | 'none';
+  /** R8: a second legend line (the shift job), printed smaller under the first one (or under the control when the first is 'on' the cap), and its ink colour (css hex; omitted = the build's legend colour) */
+  legend2?: string;
+  legend2Color?: string;
   /** R7: which wall of the body this control sits on. Copied from the placed module by resolveBuild; omitted = 'top'. On 'front' and 'rear' the control pokes out of that wall. */
   face?: 'top' | 'front' | 'rear';
 }
@@ -80,6 +83,8 @@ export interface ButtonPrim extends PrimitiveBase {
   style: 'rubber' | 'hard' | 'tact' | 'arcade' | 'backlit';
   /** R7: light colour of a 'backlit' key or of a lit frame (css hex). Omitted = `color`, then the build accent */
   glow?: string;
+  /** R8: true = edge-lit key: a dark face with a thin lit outline in `glow` (then `color`, then the build accent). The face stays dark when lit; only the outline glows */
+  edgeLit?: boolean;
   /** R7: 'large' = a big square key (START/STOP on motorized decks, 30 mm and up) drawn with a lit frame. Omitted = 'normal' */
   size?: 'normal' | 'large';
   led: LedMode;
@@ -121,6 +126,8 @@ export interface KnobPrim extends PrimitiveBase {
   tickRing?: boolean;
   /** R7: colour of the pointer line on the cap (css hex). Omitted = white */
   pointer?: string;
+  /** R8: small printed numbers 0 to 10 outside the tick ring (needs `tickRing`) */
+  tickNumbers?: boolean;
 }
 
 export interface EncoderPrim extends PrimitiveBase {
@@ -151,6 +158,10 @@ export interface FaderPrim extends PrimitiveBase {
   value?: number;
   /** tick marks printed beside the slot */
   scale?: boolean;
+  /** R8: printed numbers beside the tick marks ('level' = 10 at the top down to 0, 'tempo' = 0 in the middle with + and - toward the ends). Needs `scale` */
+  scaleNumbers?: 'level' | 'tempo';
+  /** R8: a lit slot: a thin pill of light running the length of the slot beside the cap (css hex, or 'accent' for the build accent). Omitted = none */
+  slotLight?: string;
   capColor?: string;
 }
 
@@ -160,18 +171,61 @@ export interface JogPrim extends PrimitiveBase {
   diameter: number;
   /** height above faceplate mm */
   height: number;
-  top: 'touch-metal' | 'vinyl' | 'textured' | 'acrylic';
+  /** R8 adds 'brushed' (straight brushed aluminium) and 'glass' (black gloss glass) */
+  top: 'touch-metal' | 'vinyl' | 'textured' | 'acrylic' | 'brushed' | 'glass';
   /** the grip pattern on the outer side wall */
   side: 'dimpled' | 'ribbed' | 'smooth' | 'knurled' | 'finger-grooves';
   ring: 'none' | 'led-ring' | 'halo';
   /** R7 'screen-round' = a round colour screen in the middle of the platter (about 40% of the diameter) */
   center: 'none' | 'lcd' | 'led-marker' | 'logo' | 'screen-round';
   /** R7: the silver band around the edge of the top. 'strobe' = rows of strobe dots, 'ribbed' = fine radial ribs, 'dimpled' = finger dimples, 'plain' = smooth. Omitted = today's look (from `side`) */
-  rim?: 'plain' | 'dimpled' | 'ribbed' | 'strobe';
+  rim?: 'plain' | 'dimpled' | 'ribbed' | 'strobe' | 'knurled' | 'finger-grooves';
   /** R7: colour of the platter top / record surface (css hex). Omitted = from `top` (vinyl = near black) */
   platterColor?: string;
   /** R7: a felt slipmat ring showing under the record on a motorized jog: its colour (css hex), or 'none'. Omitted = 'none' */
   slipmat?: string;
+  /* ---- R8: the editable jog (all optional; omitted = the round 7 look). Documented in catalog/extra/READY.md "New in round 8" ---- */
+  /** the wheel sits in a round well this deep (mm): a dark ring-shaped recess 3 mm wider than the wheel. `height` stays the height above the panel */
+  sink?: number;
+  /** a paper label disc in the middle like on a record (33 % of the diameter). 'text' prints `labelText` in an arc, 'stripes' = six pie stripes of `labelColor` and white */
+  labelDisc?: 'plain' | 'text' | 'stripes';
+  labelText?: string;
+  /** a position marker that turns with the wheel: 'stripe' = a 3 mm radial line out to the rim at 12 o'clock, 'sticker' = an 8 mm dot at 85 % radius. `markerColor` omitted = white */
+  marker?: 'stripe' | 'sticker';
+  markerColor?: string;
+  /** what sits in the middle. When set it replaces `center` (which still holds the nearest round 7 value). Use `jogDisplay(prim)` from catalog/deck/jog.ts to read it for old and new builds alike */
+  display?: 'logo' | 'led-ring' | 'screen-small' | 'screen-round' | 'screen-square' | 'split';
+  /** outer size of the centre display as a share of `diameter`, 0.2 to 0.7 (for 'screen-square': its diagonal) */
+  displaySize?: number;
+  /** what a centre screen shows */
+  displayContent?: 'bpm' | 'waveform' | 'time' | 'key' | 'deck' | 'art' | 'needle' | 'text' | 'off';
+  /** the words shown with displayContent 'text' (12 characters at most) */
+  displayText?: string;
+  /** colour theme of the centre display; 'deck' = the colour of the deck this jog belongs to */
+  displayColor?: 'white' | 'blue' | 'amber' | 'green' | 'rainbow' | 'deck';
+  /** emissive strength of the centre display, 0.2 to 1 */
+  displayBrightness?: number;
+  /** colour (css hex) and surface of the rim band and side wall. Omitted = silver, as before */
+  rimColor?: string;
+  rimFinish?: 'matte' | 'gloss' | 'brushed' | 'chrome';
+  /** rows of small LIT dots round the side wall (1 or 2), one dot every 6 mm, and their colour (css hex; omitted = white). On a record platter `sideDotsColor` is the strobe light colour */
+  sideDots?: 1 | 2;
+  sideDotsColor?: string;
+  /** height (mm from the panel) of the straight grip wall; above it the wheel slopes in to the top. Omitted = straight all the way up */
+  sideHeight?: number;
+  /** base light ring: 'rainbow' = the hue runs once round the ring, 'deck' = the deck's colour. Omitted = one colour (`ringColor` or the accent) */
+  ringMode?: 'rainbow' | 'deck';
+  /** a soft pool of light on the panel under the wheel, and its colour (css hex; omitted = the ring colour) */
+  underglow?: boolean;
+  underglowColor?: string;
+  /** one bright white light on the base ring that travels round with the track in Play mode */
+  playhead?: boolean;
+  /** touch-sensitive top. Omitted = decided by `top` (metal and vinyl tops sense touch). Nothing to draw */
+  touch?: boolean;
+  /** motor strength of a motorized platter. Omitted = 'high'. Nothing to draw */
+  torque?: 'low' | 'high';
+  /** flywheel weight of the wheel. Omitted = standard. Nothing to draw */
+  weight?: 'light' | 'heavy';
   motorized: boolean;
   /** has a mechanical tension / feel adjust */
   tensionAdjust: boolean;
@@ -228,6 +282,8 @@ export interface MeterPrim extends PrimitiveBase {
   stereo: boolean;
   /** R7: 'needle' = a moving-needle VU window (w x h is the window; `segments` is ignored). Omitted = 'led' */
   style?: 'led' | 'needle';
+  /** R8: one colour for every segment of an LED meter (css hex; white, blue or green on some club gear). Omitted = the classic green, amber, red */
+  color?: string;
 }
 
 export interface TouchStripPrim extends PrimitiveBase {
@@ -243,8 +299,10 @@ export interface SwitchPrim extends PrimitiveBase {
   /** toggle = metal bat lever, slide = small slide switch, rotary = chunky rotary selector, paddle = spring-loaded FX paddle */
   /** R7 'joystick' = a small thumb stick (w = h = cap diameter), 'lever' = a long throw lever in a slot (w x h is the slot), 'slot' = a media slot in the panel (SD card or USB, w x h is the opening; see `media`) */
   style: 'toggle' | 'slide' | 'rotary' | 'paddle' | 'joystick' | 'lever' | 'slot';
-  /** R7: what a 'slot' takes */
-  media?: 'sd' | 'usb';
+  /** R7: what a 'slot' takes. R8: also audio sockets set into the panel or the front wall: 'jack-6.35' and 'jack-3.5' (headphones), 'xlr', 'combo' (XLR and jack in one) for a microphone; w x h is then the socket's round flange */
+  media?: 'sd' | 'usb' | 'jack-6.35' | 'jack-3.5' | 'xlr' | 'combo';
+  /** R8: a 'paddle' that lies flat across a square gloss well (w x h is the well) instead of standing upright */
+  flat?: boolean;
   positions: number;
   w: number;
   h: number;
@@ -390,6 +448,10 @@ export interface ModuleDef {
   params: ParamDef[];
   /** R7: which walls of the body this part may be placed on. Omitted = ['top'] only. 'front' = the front lip (mic and headphone knobs), 'rear' = the back wall */
   faces?: Array<'top' | 'front' | 'rear'>;
+  /** R8: the part has a large flat face that can carry an engraving (jog or platter top, a screen surround, a big plate). Small keys, pads, knobs and fader caps never do */
+  engravable?: boolean;
+  /** R8: rewrite params saved by an older version into today's keys (pure; returns the same object when nothing changes). Example: jog `center: 'lcd'` becomes `display: 'screen-small'` */
+  upgrade?(params: Params): Params;
   /** PURE function. Must be fast and deterministic: called on every param change. */
   layout(params: Params, ctx: LayoutContext): ModuleLayout;
 }
@@ -466,7 +528,7 @@ export interface Chassis {
   skin: { pattern: SkinPattern; colorA: string; colorB: string; scale: number };
   sideCheeks: 'none' | 'wood' | 'aluminum' | 'color';
   cheekColor: string;
-  /** degrees the top slopes up toward the back (0 flat) */
+  /** degrees the WHOLE unit slopes (0 flat, at most 15): the front edge stays on the desk, the rear edge is lifted by depth x tan(tilt) = `tiltRise(chassis)` */
   tilt: number;
   /* ---- one-to-one body fields (round 6). All optional, all default to "off"; read them with bodyShape() from core/defaults. ---- */
   /**
@@ -494,6 +556,15 @@ export interface Chassis {
   endCaps?: 'none' | 'rails' | 'handles';
   /** the shape of the four feet (missing = 'round'); their height is `feetHeight` */
   feet?: 'round' | 'wedge' | 'tall';
+  /* ---- round 8 (core/BODY.md "Tilt and rear legs", "Body like a product") ---- */
+  /**
+   * What holds the rear up when `tilt` is above 0 (missing = 'auto'). auto = two fold-out legs appear whenever the
+   * unit is tilted; legs = the same, said explicitly; wedge = one full-width wedge under the body; none = nothing is
+   * drawn (the rules then say the tilt has no support). Their height is derived: `rearSupport(chassis).height`.
+   */
+  rearLegs?: 'auto' | 'legs' | 'wedge' | 'none';
+  /** chamfer along the top edges of the shell, mm (0 to 12; missing = 0, a square edge). Slim bodies use a small one. */
+  bevel?: number;
 }
 
 export interface Look {
@@ -512,10 +583,19 @@ export interface Look {
   glow: number;
 }
 
+/**
+ * Round 8: the surface an engraving sits on. 'top' = the faceplate, 'front' / 'rear' = the long walls, 'left' / 'right'
+ * = the side walls (or cheeks), `{ part }` = the large face of one part (a jog or platter top, a deck or mixer plate).
+ * Frames, sizes and which parts qualify: core/BODY.md "Engraving surfaces"; `surfacesOf(build)` lists them.
+ */
+export type EngravingSurface = 'top' | 'front' | 'rear' | 'left' | 'right' | { part: string };
+
 export interface Engraving {
   id: string;
   text: string;
-  /** centre, faceplate mm */
+  /** the surface the text is on (missing = 'top'; old engravings have none). Read it with `surfaceOf(e)` from core/defaults */
+  surface?: EngravingSurface;
+  /** centre of the text, mm, in the surface's own frame (top-left origin as seen facing that surface; on 'top': faceplate mm) */
   x: number;
   y: number;
   /** cap height mm */
@@ -672,6 +752,8 @@ export interface Issue {
   level?: IssueLevel;
   /** the step of the app where it is fixed (always set on verdict issues) */
   step?: FixStep;
+  /** the checklist rows a merged issue keeps open beyond its own rule's (e.g. 'tempo' on a deck.nudge issue that also lacks a tempo fader) */
+  rows?: string[];
 }
 
 export type LabelledFix = Fix & { label: string };
@@ -692,6 +774,11 @@ export interface Rule {
   check(r: ResolvedBuild): Issue[];
 }
 
+/** How the whole verdict should feel: one source for the colour of the pill, the ring and the banner. bad = cannot work yet, warn = worth a look, limits = works with limits, ok = works as is. */
+export type VerdictTone = 'bad' | 'warn' | 'limits' | 'ok';
+/** done = true of this build (ticked, counted); missing = an issue says it is not there; optional = not fitted and that is allowed (grey, not counted) */
+export type ChecklistState = 'done' | 'missing' | 'optional';
+
 export interface Verdict {
   issues: VerdictIssue[];
   errors: number;
@@ -711,13 +798,27 @@ export interface Verdict {
   total: number;
   /** ready-made one-liner for the pill, to show verbatim: "Nothing here yet, 1 issue", "2 issues", "Complete, 1 suggestion", "Complete". Has the word "issue" whenever issueCount > 0, and "Complete" (never "issue") when it is 0. */
   status: string;
+  /** colour and mood of the pill, the ring and the banner. Use this instead of deriving a tone from the counts. */
+  tone: VerdictTone;
+  /** the headline of the build check, to show verbatim ("Playable as is", "Not playable yet" ...) */
+  headline: string;
+  /** the line under the headline, verbatim: "Not playable yet · 1 to fix · 2 worth a look · 1 suggestion" */
+  summary: string;
+  /** what this build cannot do, in plain words ("Deck 2 cannot be beat-matched by hand"). Empty when tone is 'ok'. */
+  limits: string[];
+  /** checklist rows that are optional and not fitted (shown grey, not counted in `done`) */
+  optional: number;
 }
 
 export interface ChecklistItem {
   id: string;
   /** e.g. "Play and cue on every deck" */
   label: string;
+  /** exactly `state === 'done'` (kept for old readers) */
   done: boolean;
+  state: ChecklistState;
+  /** only on an optional row: the words to show beside the label ("Optional, not fitted") */
+  note?: string;
   /** what to do when not done, one short sentence */
   hint: string;
   /** required = missing it is an error; recommended = warning */
