@@ -10,6 +10,21 @@ part can be picked on its own ("the jog wheel from unit X"). Two capability test
 
 Parts are shown in the builder "in the style of" a unit, never as official or affiliated parts.
 
+## Every device: the roadmap
+
+`roadmap/ROADMAP.md` lists every device in the controller library (366 to go) in batches of about 10: popular current
+controllers first, then the club booth, all-in-ones, more controllers, battle gear, mixers, players, starter units and pad
+controllers, then the rest by family. Units that share a parent's chassis are marked "variant" and only need the
+differences measured. `METHOD.md` is the step-by-step method each device follows.
+
+## One engine for every model
+
+`engine/` builds the 3D model of any device from its `dossier.json`: body, every top control, face I/O and printed
+legends, with no per-device code. Part types and style words are listed in `engine/README.md`; a device that needs an
+unusual shape adds a small `model/extra.js`. `tools/` has the shared measuring and checking scripts: vector drawings in
+manuals (`pdf_vectors.py`), layout overlays (`overlay_layout.py`), camera solving from known control positions
+(`solve_camera.py`), side-by-side and 50/50 comparisons (`compare.py`), and `layout_csv.py`.
+
 ## Files
 
 - `SCHEMA.md`: the dossier format (v1.1). Millimetres, origin at the rear-left of the top face, a source and a confidence tag
