@@ -149,6 +149,20 @@ export function toHandLaid(parts: FlagshipPart[]): HandLaidSpec[] {
   });
 }
 
+/**
+ * Where a global part's slot goes (round 14, LIB13): a single control doing a deck job (SYNC, SHIFT, LOAD, a needle
+ * strip) keeps its deck, one doing a mixer-channel job (EQ, filter, a channel meter) its channel, so resolve and Play
+ * count it there (the deck 2 SYNC of a hand-laid unit used to count for deck 1). Other global parts keep neither.
+ */
+function slotOf(def: NonNullable<ReturnType<typeof getModuleDef>>, params: Params, slot: number): Partial<PlacedModule> {
+  if (!(slot > 0)) return {};
+  let caps: readonly string[] = [];
+  try { caps = def.layout(params, { base: 'controller', deck: slot, channel: slot }).provides; } catch { return {}; }
+  if (caps.some((c) => c.startsWith('deck.'))) return { deck: slot };
+  if (caps.some((c) => c.startsWith('mix.'))) return { channel: slot };
+  return {};
+}
+
 /** PlacedModules from the compact hand-laid list: positions are kept exactly, nothing is arranged */
 export function handLaidModules(list: HandLaidSpec[]): { modules: PlacedModule[]; unknown: string[] } {
   loadCatalog();
@@ -164,6 +178,7 @@ export function handLaidModules(list: HandLaidSpec[]): { modules: PlacedModule[]
       ...(onWall ? { face } : {}),
       ...(def.scope === 'deck' ? { deck: slot || 1 } : {}),
       ...(def.scope === 'channel' ? { channel: slot || 1 } : {}),
+      ...(def.scope === 'global' ? slotOf(def, params, slot) : {}),
       ...(mirrored ? { mirrored: true } : {}),
       params: { ...params },
     });

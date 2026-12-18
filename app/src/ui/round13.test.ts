@@ -79,12 +79,12 @@ describe('Connect: a turntable offers only the USB outs it can have (R10-7)', ()
 });
 
 describe('Build check: limits are listed apart from suggestions (round 13, Issue.limit)', () => {
-  it('the Kontrol S8 style lists its missing jogs under Limits and the rest under Suggestions', async () => {
+  it('the DJControl Mix style lists its missing tempo faders under Limits and the rest under Suggestions', async () => {
     const { buildFromLibrary } = await import('../core/library');
     const { resolveBuild } = await import('../core/resolve');
     const { validate } = await import('../core/rules');
     const { issueGroupOf, limitOf } = await import('./BuildCheck');
-    const v = validate(resolveBuild((await buildFromLibrary('native-instruments-traktor-kontrol-s8'))!));
+    const v = validate(resolveBuild((await buildFromLibrary('hercules-djcontrol-mix'))!));
     const limits = v.issues.filter((i) => issueGroupOf(i) === 'limit');
     expect(limits.length).toBeGreaterThan(0);
     for (const i of limits) expect(limitOf(i)).toBe((i as { limit?: string }).limit);

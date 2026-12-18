@@ -126,14 +126,13 @@ describe('resolve: onBand and lift (the 3D view draws from them, no centre test)
   });
 });
 
-describe('library units with a band (for the library engineer)', () => {
-  it('CDJ-3000, CDJ-2000NXS2 and SC6000 styles cut a part; the XDJ-1000MK2 style is clean', async () => {
+describe('library units with a band', () => {
+  it('CDJ-3000, CDJ-2000NXS2, SC6000 and XDJ-1000MK2 styles: the band cuts no part (LIB13 set each band on a stop)', async () => {
     const cuts: Record<string, string[]> = {};
     for (const id of ['pioneer-dj-cdj-3000', 'pioneer-dj-cdj-2000nxs2', 'denon-dj-sc6000-prime', 'pioneer-dj-xdj-1000mk2']) {
       cuts[id] = [...new Set(cutNames(await buildFromLibrary(id)))];
     }
     console.log('LINK13 library band cuts', JSON.stringify(cuts));
-    expect(cuts['pioneer-dj-xdj-1000mk2']).toEqual([]);
-    expect(cuts['pioneer-dj-cdj-3000'].length + cuts['pioneer-dj-cdj-2000nxs2'].length + cuts['denon-dj-sc6000-prime'].length).toBeGreaterThan(0);
+    for (const id of Object.keys(cuts)) expect(cuts[id], id).toEqual([]);
   });
 });

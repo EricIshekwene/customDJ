@@ -25,7 +25,7 @@ const DARK_LOOK = { accent: '#ffffff', capColor: '#1c1c1e', buttonColor: '#26262
 /* ------------------------------------------------------------------ */
 unit('pioneer-dj-cdj-3000', {
   base: 'player',
-  body: { width: 329, depth: 453, height: 70, corner: 6, ...BLACK, faceFinish: 'brushed', tilt: 0, rearRise: 30, rearRiseDepth: 0.37, rearRiseShape: 'wedge' },
+  body: { width: 329, depth: 453, height: 70, corner: 6, ...BLACK, faceFinish: 'brushed', tilt: 0, rearRise: 30, rearRiseDepth: 0.356, rearRiseShape: 'wedge' },
   look: { ...DARK_LOOK, accent: '#f2f2f2' },
   system: { mode: 'standalone', audio: '2-out', power: 'internal-psu', masterOut: ['rca'], boothOut: false, headphones: [], micInputs: 0, lineInputs: 0, phonoInputs: 0, mediaSlots: 2, link: true, usbPorts: 1 },
   parts: [
@@ -40,7 +40,7 @@ unit('pioneer-dj-cdj-3000', {
     P('single-button', 291, 122, { size: 'small', style: 'hard', legend: 'TAG', spacing: 'compact' }),
     // eight hot cues in one row right under the screen, call key on the left
     P('single-button', 12, 163, { size: 'small', style: 'hard', legend: 'CALL', led: 'none', spacing: 'compact' }),
-    P('hotcues', 40, 159, { count: '8', rows: 'row', size: 'standard', feel: 'hard', colours: 'multi', deleteButton: true }, { deck: 1 }),
+    P('hotcues', 40, 164, { count: '8', rows: 'row', size: 'standard', feel: 'hard', colours: 'multi', deleteButton: true }, { deck: 1 }),
     // jog: centre (164.5, 313), 206 mm with the display in the middle
     P('jog', 55.5, 204, { size: 'custom', diameter: 206, height: 20, top: 'touch-metal', side: 'finger-grooves', ring: 'led-ring', ringColor: '#ffffff', center: 'lcd', tensionAdjust: true, color: '#2a2a2d' }, { deck: 1 }),
     // left column, back to front: loop in / out / beat loop / jump, direction lever, track search and search, cue, play
@@ -389,16 +389,16 @@ unit('allen-heath-xone-92', analogueClub({ W: 320, D: 358, shell: 68, knobTop: 2
 /* ------------------------------------------------------------------ */
 unit('denon-dj-sc6000-prime', {
   base: 'player',
-  body: { width: 320, depth: 463, height: 72, corner: 5, ...BLACK, rearRise: 34, rearRiseDepth: 0.34, rearRiseShape: 'wedge' },
+  body: { width: 320, depth: 463, height: 72, corner: 5, ...BLACK, rearRise: 34, rearRiseDepth: 0.3348, rearRiseShape: 'wedge' },
   look: { ...DARK_LOOK, accent: '#19e0ff', padColor: '#3a3a40' },
   system: { mode: 'standalone', audio: '4-out', power: 'internal-psu', masterOut: ['rca'], boothOut: false, headphones: [], micInputs: 0, lineInputs: 0, phonoInputs: 0, mediaSlots: 4, link: true, usbPorts: 1 },
   parts: [
-    P('deck-display', 36, 4, { size: '10.1in', touch: true, tilt: 16, content: 'waveform' }, { deck: 1 }),
+    P('deck-display', 36, 2, { size: '10.1in', touch: true, tilt: 16, content: 'waveform' }, { deck: 1 }),
     // row under the screen: navigation keys, auto loop knob, select knob with back and view
     P('button-grid', 4, 164, { rows: 2, cols: 3, style: 'hard', size: 'small', shape: 'wide', gap: 2, led: 'single', spacing: 'compact' }),
     P('search', 70, 166, { strip: 'none', trackButtons: true, searchButtons: false, spacing: 'compact' }, { deck: 1 }),
     P('loop', 196, 162, { variant: 'encoder', halfDouble: false, beatJump: false, spacing: 'compact' }, { deck: 1 }),
-    P('browse', 266, 156, { size: '24', loads: '0', back: true, view: true, cap: 'aluminum', spacing: 'tight' }),
+    P('browse', 266, 158, { size: '24', loads: '0', back: true, view: true, cap: 'aluminum', spacing: 'tight' }),
     // jog centre (153, 313): 216 mm with a display in the middle and a lit ring
     P('jog', 42, 202, { size: '8.5in', height: 20, top: 'touch-metal', side: 'ribbed', ring: 'halo', ringColor: '#19e0ff', center: 'lcd', spacing: 'tight' }, { deck: 1 }),
     // left column: deck keys, sync, then cue and play
@@ -441,14 +441,14 @@ function player7(o) {
   ];
   return {
     base: 'player',
-    body: { width: W, depth: D, height: o.shell, corner: 5, ...BLACK, faceMaterial: 'abs', rearRise: 28, rearRiseDepth: 0.36, rearRiseShape: 'wedge' },
+    body: { width: W, depth: D, height: o.shell, corner: 5, ...BLACK, faceMaterial: 'abs', rearRise: 28, rearRiseDepth: o.band ?? 0.36, rearRiseShape: 'wedge' },
     look: { ...DARK_LOOK, accent: o.accent ?? '#f2f2f2' },
     system: { mode: 'standalone', audio: '2-out', power: 'internal-psu', masterOut: ['rca'], boothOut: false, headphones: [], micInputs: 0, lineInputs: 0, phonoInputs: 0, mediaSlots: o.slots ?? 2, link: true, usbPorts: 1 },
     parts,
     notes: o.notes,
   };
 }
-unit('pioneer-dj-cdj-2000nxs2', player7({ W: 320, D: 414.2, shell: 70, screenX: 62, screenY: 24, jogX: 48, jogY: 190, jogBox: 218,
+unit('pioneer-dj-cdj-2000nxs2', player7({ W: 320, D: 414.2, shell: 70, screenX: 62, screenY: 24, jogX: 48, jogY: 190, band: 0.4116, jogBox: 218,
   extra: [
     // four hot cue keys stacked left of the screen, needle search strip under it
     P('hotcues', 12, 52, { count: '4', rows: 'row', size: 'standard', feel: 'hard', colours: 'multi', deleteButton: false, spacing: 'compact' }, { deck: 1, rot: 90 }),

@@ -72,6 +72,10 @@ const SIZE_FIX = {
   'denon-dj-dn-mc3000': { w: 488, d: 262, h: 58, c: 'mem', why: 'a 19 inch wide laptop controller with 6 inch jogs, not a 3U rack unit' },
   'denon-dj-dn-mc2000': { w: 480, d: 239, h: 56, c: 'mem', why: 'a 19 inch wide laptop controller with 6 inch jogs, not a 3U rack unit' },
   'hercules-p32-dj': { w: 320, d: 230, h: 50, c: 'mem', why: 'two 4 x 4 pad grids with a small mixer: deeper than the Mix Ultra it borrowed from' },
+  // round 14 (LIB13): controllers built without jog wheels or pitch faders. `deckAdd` puts one part on every deck
+  // (with its left-deck position hint, 0 = free room); the touch strip nudges as well as searching (mem)
+  'native-instruments-traktor-kontrol-s8': { set: { search: { stripNudge: true } }, deckAdd: [['tempo', { control: 'encoder', rangeButton: false, keylock: false }, 0]], why: 'no jogs or pitch faders: the touch strip nudges, the tempo is an endless knob (mem)' },
+  'novation-twitch': { set: { search: { stripNudge: true } }, deckAdd: [['tempo', { control: 'encoder', rangeButton: false, keylock: false }, 0]], why: 'no jogs or pitch faders: the touch strip nudges, the tempo is an endless knob (mem)' },
 };
 for (const c of models) {
   const fix = SIZE_FIX[c.id];
@@ -1179,6 +1183,11 @@ for (const r of out) {
   for (const [type, params] of fix.add ?? []) {
     r.x.g.push([type, { ...params }, 1]); // a leftover: it takes free room on the real faceplate
     if (r.x.gh) r.x.gh.push(0);
+  }
+  for (const [type, params, hint] of fix.deckAdd ?? []) {
+    if (r.x.dk.some((m) => m[0] === type)) continue;
+    r.x.dk.push([type, { ...params }]);
+    if (r.x.dh) r.x.dh.push(hint ?? 0);
   }
 }
 const ids = new Set(out.map((r) => r.i));
