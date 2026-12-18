@@ -508,10 +508,10 @@ dossier = {
    'naming': 'Show as "in the style of a 4-channel club mixer"; never as the maker\'s or as affiliated.',
    'sibling': 'DJM-900NXS (2012 predecessor, 331 x 409 mm per the maker flight-case FAQ); DJM-A9 (later flagship, comparison image in raw/photos-official)',
    'variants': [
-     {'name': 'DJM-900NXS2-W', 'note': 'white version: white top panel (part DNB1263) and white fader panel (DNB1264) per AVLGEAR part pages; same layout and size (Gear4music lists the same 333 x 107.9 x 414.2 mm, 8 kg). Maker white renders saved.',
-      'c': '3p', 'src': 'raw/pages/avlgear_dnb1264_fader-panel-white.txt', 'also': ['raw/pages/retailer_gear4music_white.txt', 'raw/photos-official/pioneerdj-wayback_djm-900nxs2-w-main.png']},
-     {'name': 'DJM-TOUR1', 'note': 'listed as a variant in the roadmap. Saved sources only show that it shares parts with the NXS2 (fader panel DAH3125, FAD2 assembly DWX3724, TRM4 assembly DWX4655, balance knob DAA1265 per AVLGEAR part pages) and that it is a 4-channel mixer (Equipboard). Its panel, size and differences are not in the saved sources: unknown.',
-      'c': '3p', 'src': 'raw/pages/avlgear_dah3125_fader-panel.txt', 'also': ['raw/pages/avlgear_dwx4655_trm4-assy.txt', 'raw/pages/avlgear_dwx3724_fad2-assy.txt', 'raw/pages/equipboard.txt']}]},
+     {'name': 'DJM-900NXS2-W', 'note': 'white version: white top panel and white fader panel (maker white renders saved); same layout and size (Gear4music lists the white unit at the same 333 x 107.9 x 414.2 mm, 8 kg). The white part numbers came only from parts-dealer pages that were removed 2026-12-18 (fetched past a block).',
+      'c': '3p', 'src': 'raw/pages/retailer_gear4music_white.txt', 'also': ['raw/photos-official/pioneerdj-wayback_djm-900nxs2-w-main.png']},
+     {'name': 'DJM-TOUR1', 'note': 'listed as a variant in the roadmap. Saved sources only show that it exists: the maker lists DJM-TOUR1 next to the DJM-900NXS2 among the mixers PRO DJ LINK Bridge supports, and DJ TechTools saw a DJM-Tour1 prototype at NAMM. Its panel, size and differences are not in the saved sources: unknown. (Parts-dealer and Equipboard pages that linked it to NXS2 parts were removed 2026-12-18 as fetched past a block.)',
+      'c': 'pub', 'src': 'raw/pages/alphatheta_support_djm-900nxs2-pro-dj-link-bridge-for-mac.txt', 'also': ['raw/pages/djtechtools_namm-hands-on-review.txt']}]},
  'coordinate_system': {
    'units': 'mm',
    'top': 'origin at the rear-left corner of the top face seen from above, DJ at the bottom; x right, y toward the DJ. The flat top plate runs to y 390.0; 390.0..396.85 is the rounded front edge.',
@@ -528,7 +528,7 @@ dossier['body'] = {
    'width_mm': V(333.0, 'pub', QS), 'height_mm': V(107.9, 'pub', QS), 'depth_mm': V(414.2, 'pub', QS, '"Max. dimensions"'), 'weight_kg': V(8.0, 'pub', QS, '17.6 lb'),
    'conflicts': [
      'Depth: 414.2 mm (maker spec, quick start p.14, 2016 news page, 2019 spec page) vs 418 mm (maker support FAQ on flight cases: "333 mm in width, 418mm in depth"; raw/pages/alphatheta_support_can-i-use-the-djm-900nxs-s-flight-case-with-this-unit.txt). The drawing gives 414.45 mm including the PHONO pin plugs (396.85 body + 17.6).',
-     'Size order: Digital DJ Tips "414 x 108 x 333mm"; Product London "414 mm wide, 108 mm high, and 333 mm deep" (width and depth swapped). Musician\'s Friend 13.11 x 4.25 x 16.31 in.',
+     'Size order: Digital DJ Tips "414 x 108 x 333mm"; Product London "414 mm wide, 108 mm high, and 333 mm deep" (width and depth swapped).',
      'Power: 60 W (maker) vs 42 W (Gear4music US / NL / white pages).',
      'Price: $2299 / \u00a32069 / \u20ac2399 (Digital DJ Tips, at launch); no maker price saved.']},
  'measured': {

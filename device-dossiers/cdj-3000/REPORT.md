@@ -10,20 +10,20 @@ Verdict: reaches the Reloop Ready bar. All 61 top controls are on the maker's ve
   - precautions sheet, two addenda, the streaming user guide, the MIDI message list and the update guide;
   - 19 firmware change histories and 3 software connection guides (Wayback);
   - the CDJ-3000X manual (sibling, kept apart).
-- **Pages (70 texts):**
+- **Pages (59 texts):**
   - maker product pages (black and white);
   - launch news and firmware news;
   - 25 AlphaTheta help articles;
-  - 13 reviews (Attack, bonedo ×2, Crossfader, Digital DJ Tips, DJ Mag, DJTechTools, Mixdown, MusicRadar, MusicTech, Recordcase, Smartworld);
-  - 9 retailers;
+  - 11 reviews (Attack, bonedo ×2, Crossfader, Digital DJ Tips ×2, DJTechTools, Mixdown, MusicTech, Recordcase, Smartworld);
+  - 3 retailers (DJ City AU, Long & McQuade, Perfect Circuit);
   - Serato and VirtualDJ pages;
-  - the AVLGEAR parts list;
   - two Pioneer community answers (foot spacing);
-  - three CDJ-3000X sibling pages.
-- **241 saved files** besides the texts:
-  - 61 maker images, including the 2478x3300 orthographic top render and 3300 px front, rear, angle and front-angle renders;
-  - 71 retailer photos, among them 35 Guitar Center used-unit photos at 2000 px, covering top, rear and underside;
-  - 49 other photos, 14 diagrams, 14 internals files and 32 manual files.
+  - two CDJ-3000X sibling pages.
+- **211 saved files** besides the texts:
+  - 58 maker and press images, including the 2478x3300 orthographic top render and 3300 px front, rear, angle and front-angle renders;
+  - 53 retailer photos, among them 35 Guitar Center used-unit photos at 2000 px, covering top, rear and underside;
+  - 44 other photos, 14 diagrams, 10 teardown video thumbnails and 32 manual files.
+- **Removed on 2026-12-18** because they were fetched past a block (listed in raw/NOT-FOUND.md): 41 files and 1 link from Newegg (7), zZounds (7, the white CDJ-3000-W renders and page), MusicRadar (6, review and photos, and its link), Amazon (6), AVL Gear (5, the parts list and 4 part photos), DJ Mag (4), Vintage King (2) and one each from Serato Support, The DJ Hookup shop, Musician's Friend and the Pioneer DJ Store. None of them carried a camera, comparison, overlay or measurement. The board names and part numbers (including the foot part number) had no other source and were dropped (`internals.known` is empty; `body.feet.part_no` is `est`, unknown).
 - **Specs:** 329 x 453 x 118 mm, 5.5 kg, 9-inch touch screen, release 2020-09-10, price, media and file formats, audio, network, USB and power. The software list is standalone USB/SD, rekordbox, Serato DJ Pro and TRAKTOR PRO. Conflicting published figures are recorded side by side.
 - **Top panel:** 61 controls. Each has its type, position, size, legend, lit colour and manual callout number (1 to 50):
   - 56 measured on the drawing (`drw`, about 0.3 mm);
@@ -37,7 +37,7 @@ Verdict: reaches the Reloop Ready bar. All 61 top controls are on the maker's ve
   - glass tilted 11.7°, from z 117.5 at the rear to 88.9 at the front;
   - rear face leaning 14.4°;
   - a raised browse wing with a ring bulge.
-- **Internals:** function level only, from the AVLGEAR parts list.
+- **Internals:** none. No service manual or parts list; only teardown and repair video thumbnails (videos not downloaded).
 - **Templates:** 40 in components.json:
   - display 1, buttons 19, LED/indicators 5, encoder 1, sockets 9;
   - direction lever 1, knobs 2, tempo fader 1, jog 1.
@@ -45,6 +45,7 @@ Verdict: reaches the Reloop Ready bar. All 61 top controls are on the maker's ve
 ## Not obtainable
 - No side elevation anywhere (renders, press kit, manual). The hood lean and the front chamfer come from the front and rear renders and from photos.
 - No service manual, schematic or exploded view. The press portal refused the connection. ManualsLib was not tried.
+- No parts list or board names: the only one (AVL Gear) was fetched past a block and removed.
 - No published jog-display or bezel dimensions. The jog is 206 mm in bonedo only.
 - No maker underside view; used-unit photos only.
 - 3D models (Sketchfab, GrabCAD) recorded as links, never downloaded.

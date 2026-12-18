@@ -407,7 +407,7 @@ d['body'] = {
         'centres_mm': [{'x': 36.4, 'y': 35.9}, {'x': 292.6, 'y': 35.9}, {'x': 36.4, 'y': 388.3}, {'x': 292.6, 'y': 388.3}],
         'centres_conf': {'x': {'c': 'photo', 'src': FRONT, 'note': '36.4 mm in from each end: 256.2 mm apart (community answer 10 1/8 in = 257.2 mm)'},
                          'y': {'c': '3p', 'src': 'raw/pages/pioneer-community_fit-nxs2-stand.txt', 'note': '13 7/8 in = 352.4 mm front to back, placed symmetrically on the top face (est); the underside photo gc-used_121507207-02 agrees within a few mm'}},
-        'part_no': {'v': 'DNK6852', 'c': '3p', 'src': 'raw/pages/avlgear_cdj-3000_parts-list.txt'}},
+        'part_no': {'v': None, 'c': 'est', 'note': 'not known: the only source, an AVL Gear parts list, was removed 2026-12-18 (fetched past a block)'}},
     'underside': {'note': 'flat black slab bottom (z 40) with a lower box between the feet; vent grille near the rear and the rating label on the box bottom (used-unit photos)', 'c': 'photo',
                   'src': ['raw/photos-retailer/gc-used_121720836-05.jpg', 'raw/photos-retailer/gc-used_122493903-02.jpg', 'raw/photos-other/bonedo_4_Pioneer_CDJ-3000_Test.jpg']},
     'top_plate_finish': {'v': 'brushed dark aluminium (fine lines along y)', 'c': 'photo', 'src': TOP},
@@ -420,7 +420,7 @@ d['materials'] = [
     {'part': 'top plate', 'material': {'v': 'aluminium, brushed and dark anodised', 'c': 'pub', 'src': PROD}, 'finish': 'brushed dark grey', 'color': '#262628', 'color_src': TOP},
     {'part': 'chassis / slab sides', 'material': {'v': 'black housing', 'c': 'photo', 'src': ANGLE}, 'finish': 'satin black', 'color': '#121213', 'color_src': FRONT},
     {'part': 'screen hood and wing', 'material': {'v': 'gloss black plastic; smoked glossy rear face', 'c': 'photo', 'src': 'raw/photos-retailer/gc-used_121507207-03.jpg'}, 'finish': 'gloss black', 'color': '#0c0c0d'},
-    {'part': 'feet', 'material': {'v': 'metal-look cylinder on a rubber base (part DNK6852)', 'c': 'photo', 'src': FRONT}, 'finish': 'brushed silver', 'color': '#9a9ba0'},
+    {'part': 'feet', 'material': {'v': 'metal-look cylinder on a rubber base', 'c': 'photo', 'src': FRONT}, 'finish': 'brushed silver', 'color': '#9a9ba0'},
     {'part': 'jog platter', 'material': {'v': 'acrylic top, slightly grooved', 'c': '3p', 'src': 'raw/pages/review_digitaldjtips.txt'}, 'finish': 'gloss black', 'color': '#141416'},
     {'part': 'jog scallop ring', 'material': {'v': 'dark grey plastic with scallops and bumps', 'c': 'photo', 'src': TOP}, 'finish': 'satin dark grey', 'color': '#393939'},
     {'part': 'jog bevel ring and edge band', 'material': {'v': 'polished metal-look ring', 'c': 'photo', 'src': TOP}, 'finish': 'silver', 'color': '#a1a1a1'},
@@ -465,17 +465,11 @@ d['front_panel'] = {'size_mm': [W, 82.8], 'controls': [], 'prints': [], 'note': 
 d['rear_panel'] = {'size_mm': [W, 117.5], 'controls': RC, 'prints': RP,
                    'note': 'positions from the maker rear render (orthographic, 9.119 px per mm, desk at y 1221 px); names from manual p.17. The hood rear face leans back 14 degrees above z 85.6.'}
 d['internals'] = {
-    'known': [
-        {'assembly': a, 'c': '3p', 'src': 'raw/pages/avlgear_cdj-3000_parts-list.txt'} for a in
-        ['MAIN', 'AUDB', 'PNLB', 'MLCB', 'JOGB', 'JLCD (jog LCD)', 'ENCB', 'SDCB', 'USBA', 'FANB', 'KSWB', 'CONB', 'SLDB', 'SUB1', 'SUB2', 'ILMB', 'JILM1-4 (jog illumination)', 'COIL1/2', 'SSK1-3']] + [
-        {'part': 'DAH3258 top panel', 'c': '3p', 'src': 'raw/pages/avlgear_cdj-3000_parts-list.txt'}, {'part': 'DAH3206 jog window', 'c': '3p', 'src': 'raw/pages/avlgear_cdj-3000_parts-list.txt'},
-        {'part': 'DNK6778 jog dial', 'c': '3p', 'src': 'raw/pages/avlgear_cdj-3000_parts-list.txt'}, {'part': 'DEA1122 jog LCD', 'c': '3p', 'src': 'raw/pages/avlgear_cdj-3000_parts-list.txt'},
-        {'part': 'DWX4227 main LCD, DSX1145 touch screen', 'c': '3p', 'src': 'raw/pages/avlgear_cdj-3000_parts-list.txt'}, {'part': 'DCV1032 tempo fader (VR8701)', 'c': '3p', 'src': 'raw/pages/avlgear_cdj-3000_parts-list.txt'},
-        {'part': 'DAA1405 vinyl speed knob, DAA1444 jog adjust knob, DAC3097 direction lever knob', 'c': '3p', 'src': 'raw/pages/avlgear_cdj-3000_parts-list.txt'},
-        {'part': 'DNK6852 foot', 'c': '3p', 'src': 'raw/pages/avlgear_cdj-3000_parts-list.txt'}, {'part': 'DWR1589 power supply', 'c': '3p', 'src': 'raw/pages/avlgear_cdj-3000_parts-list.txt'}],
-    'sources': ['raw/pages/avlgear_cdj-3000_parts-list.txt', 'raw/internals/'],
-    'not_known': ['board outlines and positions under the top plate', 'fan position (FANB is listed; the rear hex vent is the likely outlet)', 'how the hood is fixed to the chassis'],
-    'note': 'part names from a parts dealer listing; no service manual was found'}
+    'known': [],
+    'sources': ['raw/internals/'],
+    'not_known': ['board list and part numbers (the AVL Gear parts list that gave them was removed 2026-12-18 as fetched past a block; no other saved source has them)',
+                  'board outlines and positions under the top plate', 'whether there is a fan and where (the rear hex vent is the likely outlet)', 'how the hood is fixed to the chassis'],
+    'note': 'no service manual or parts list; raw/internals holds only teardown and repair video thumbnails (videos recorded, not downloaded)'}
 d['models_3d'] = {
     'exact': None,
     'nearest': [
@@ -489,8 +483,7 @@ S = json.load(open('raw/sources.json'))
 d['reference_files'] = [{k: e.get(k) for k in ('file', 'url', 'page_url', 'kind', 'view', 'source_type', 'owner', 'pixels', 'notes')} for e in S if e.get('file')]
 d['reference_links'] = [{k: e.get(k) for k in ('url', 'page_url', 'kind', 'owner', 'notes')} for e in S if not e.get('file')]
 d['reference_links'] += [
-    {'url': 'https://www.pioneerdj.com/en/product/player/cdj-3000/black/specs/', 'kind': 'confirmed', 'owner': 'Pioneer DJ', 'notes': 'saved text raw/pages/pioneerdj_product_cdj-3000_black.txt confirms 329 x 453 x 118 mm, 5.5 kg, 9-inch touch screen, aluminium top plate, 8 hot cues, $2,549'},
-    {'url': 'https://musicradar.com/reviews/pioneer-dj-cdj-3000-review', 'kind': 'confirmed', 'owner': 'MusicRadar', 'notes': 'saved text raw/pages/review_musicradar.txt (review; no dimension used from it)'}]
+    {'url': 'https://www.pioneerdj.com/en/product/player/cdj-3000/black/specs/', 'kind': 'confirmed', 'owner': 'Pioneer DJ', 'notes': 'saved text raw/pages/pioneerdj_product_cdj-3000_black.txt confirms 329 x 453 x 118 mm, 5.5 kg, 9-inch touch screen, aluminium top plate, 8 hot cues, $2,549'}]
 d['gaps'] = [
     'No side (end) view exists: the hood rear-face lean (14 degrees) and the front chamfer come from the front and rear renders and photos.',
     'Glass tilt 11.7 degrees and the wing height (2 mm under the glass) come from the front render silhouette; the solved cameras check them (REPORT.md).',

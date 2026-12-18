@@ -4,11 +4,12 @@ import os
 from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = lambda p: os.path.join(ROOT, p)
-JOBS = [('raw/photos-official/pressrender_black_ddj-flx10_prm_top_230209.png', 'work/refs/top_1600.png', 1600),
-        ('raw/photos-official/pressrender_black_ddj-flx10_prm_angle_230209.png', 'work/refs/angle_1580.png', 1580),
+# 2026-12-18: the top, 3/4, front and rear jobs read DJ Hookup copies of the press renders, which were fetched past a block and
+# removed. Their replacements (work/refs/top_pioneerdj_1600.jpg, angle_pioneerdj.jpg, front_pioneerdj_1600.jpg, rear_crossfader_1600.jpg)
+# were cut from raw/photos-official/pioneerdj_black_{top_3,angle_1,front_4}.png and crossfader-hosted_DDJ-FLX10_prm_rear_230209.png,
+# cropped to the unit with a 3 % margin (angle: 20 px) and scaled to fit 1600 x 1000.
+JOBS = [
         ('raw/photos-other/review-bonedo-01_Pioneer_DJ_DDJ-FLX10-74835.jpg', 'work/refs/bonedo01_1600.jpg', 1600),
-        ('raw/photos-official/pressrender_black_ddj-flx10_prm_front_230209.png', 'work/refs/front_1600.png', 1600),
-        ('raw/photos-official/pressrender_black_ddj-flx10_prm_rear_230209.png', 'work/refs/rear_1600.png', 1600),
         ('raw/photos-other/review-bonedo-07_Pioneer_DJ_DDJ-FLX10-74814.jpg', 'work/refs/left_1600.jpg', 1600),
         ('raw/photos-other/review-bonedo-08_Pioneer_DJ_DDJ-FLX10-74841.jpg', 'work/refs/right_1600.jpg', 1600)]
 for src, dst, w in JOBS:

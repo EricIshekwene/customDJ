@@ -424,7 +424,7 @@ body = {
         'height_mm': V(99.1, 'pub', PP, '3.9 in; 9.9 cm in the guide metric line; the screen pod is the tallest part of the body'),
         'weight_kg': V(5.8, 'pub', SPEC2, '12.8 lb / 5.8 kg (guide technical data, maker page)'),
         'conflicts': [
-            'Weight: 12.8 lb / 5.8 kg (maker guide p.108 and product page; Guitar Center line 326; Reverb line 236; Thomann 5.8 kg line 97) '
+            'Weight: 12.8 lb / 5.8 kg (maker guide p.108 and product page; Guitar Center line 326; Thomann 5.8 kg line 97) '
             'against 13.6 lb (Amazon listing "Item Weight", raw/pages/amazon_B0BKT9XK4H.txt line 274). Both kept; 13.6 lb may be a shipping or rounding figure, not checked.',
             'Size: 719 x 99 x 404 mm (Thomann line 96) against 28.3 x 15.9 x 3.9 in = 718.8 x 403.9 x 99.1 mm (maker). Same within rounding.',
         ],

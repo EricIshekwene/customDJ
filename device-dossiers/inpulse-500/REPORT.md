@@ -10,15 +10,13 @@ Verdict: every visible control is placed: 94 on the top, 3 on the front and 11 o
   - the 22-language manual;
   - the quick start guide;
   - the MIDI commands PDF;
-  - the warranty leaflet;
-  - press releases (EN, DE, FR and the Gold Edition).
-- Pages (44 saved texts):
-  - maker product, shop and support pages for the standard and Silver Edition;
-  - Serato, VirtualDJ (7), DJUCED and Mixxx pages;
-  - 6 reviews (bonedo, Crossfader, Digital DJ Tips, Gear4music blog, Magnetic Mag x2) and 3 news items (Digital DJ Tips, DJ Mag, Rekkerd);
-  - 15 retailer pages (Amazon, Andertons, Guitar Center, LDLC, Long & McQuade, Musician's Friend x2, Reverb x5, Thomann, Woodbrass, zZounds);
-  - 3 forum threads.
-- Files: 244 saved (40 maker images, 60 retailer photos, 57 other photos, 34 diagrams, 9 manual files, 44 pages) and 60 more links. All are in `reference_files` / `reference_links`.
+  - the warranty leaflet.
+- Pages (28 saved texts):
+  - Serato, VirtualDJ (7), DJUCED and Mixxx pages, and Crossfader's getting-started page;
+  - 6 reviews (bonedo, Crossfader, Digital DJ Tips, Gear4music blog, Magnetic Mag x2) and 2 news items (Digital DJ Tips, Rekkerd);
+  - 8 retailer pages (Amazon, Andertons, Guitar Center, LDLC, Long & McQuade, Musician's Friend x2, Thomann);
+  - 1 forum thread (VirtualDJ).
+- Files: 157 saved (52 retailer photos, 38 other photos, 34 diagrams, 5 manual files, 28 pages) and 57 more links. All are in `reference_files` / `reference_links`.
 - Published specs:
   - 542 x 296 mm and 3.2 kg;
   - USB bus power;
@@ -41,7 +39,7 @@ Verdict: every visible control is placed: 94 on the top, 3 on the front and 11 o
   - modules, seams, end caps, 4 feet and the underside.
 - Materials: listed for the housing, the metal faceplate, knobs, pads, keys and fader caps.
 - Internals: function level only (USB-MIDI and audio interface, no radio, label marks).
-- Variants in `identity.variants`: the Silver Edition (same chassis; silver finishes, bag, DJUCED Pro) and the Gold Edition and other colourways (colour only).
+- Variants in `identity.variants`: the Silver Edition (same chassis; silver finishes, DJUCED Pro) and the Gold Edition and other colourways (colour only; now an estimate, because its press release was removed).
 - Templates: components.json holds 30 pickable parts: 7 keys, jog, 2 encoders, pad, pitch, 4 LED meters, 3 knobs, channel fader, crossfader, switch and 8 sockets.
 
 ## Not obtainable
@@ -53,6 +51,7 @@ Verdict: every visible control is placed: 94 on the top, 3 on the front and 11 o
 - No straight-on view of either end. The grip groove (y 95–200, z 9–15) and the end-cap shape are estimated from close-ups.
 - No dimension drawing, spec sheet or CE declaration from the maker. The manual p.2 drawing is not to scale (see Checks).
 - The underside label cannot be read at 800 px. The small hole between the headphone jacks is unexplained.
+- **Removed on 2026-12-18** because they were fetched past a block (listed in raw/NOT-FOUND.md): 87 files and 3 links from Hercules (50 files and 3 links: the hercules.com product, shop, support and press pages, their 40 images and the 4 press releases), Reverb (24), zZounds (7), Woodbrass (3), the Hercules DJMixRoom forum (2) and DJ Mag (1). No camera, comparison or overlay used them. Redone: the published size, height with feet extended, jog size, software, box contents, backing plate and Silver Edition entries now cite Guitar Center, Musician's Friend, Amazon, Thomann, Serato, Rekkerd and the Silver Edition retailer pages (tagged `3p`); the Gold Edition is now an estimate; the jog-friction note now cites the VirtualDJ forum.
 - Blocked or not found:
   - Sweetwater (404) and Juno (403);
   - Newegg and Galaxus;
@@ -63,11 +62,11 @@ Verdict: every visible control is placed: 94 on the top, 3 on the front and 11 o
   - the end grip groove;
   - the front small-hole size.
 - Published numbers disagree. All of them are recorded side by side in dossier.json:
-  - **Height:** 56 mm with the feet folded and 91 mm extended (manual p.4); 70 mm "Body" (product page, shop, Thomann, Guitar Center, Musician's Friend, Gear4music); 80 mm with the feet extended (product page); 57 mm (Andertons, Silver Edition). Measured: 46.2 mm to the top face and 67.2 mm to the top of the browse encoder. So 70 mm probably includes the knobs; the manual's 56 mm matches neither measurement.
+  - **Height:** 56 mm with the feet folded and 91 mm extended (manual p.4); 70 mm "Body" (Thomann, Guitar Center, Musician's Friend, Gear4music); 80 mm with the feet extended (maker text on the Amazon listing); 57 mm (Andertons, Silver Edition). Measured: 46.2 mm to the top face and 67.2 mm to the top of the browse encoder. So 70 mm probably includes the knobs; the manual's 56 mm matches neither measurement.
   - **Depth:** 296 mm published (bonedo 300), against 289 mm for the top face on the render, the drawing and a real top photo. Where the other 7 mm sits is not visible.
   - **Width:** 542 mm against 540 mm (manual and bonedo).
   - **Weight:** 3.2 kg against 11.6 lb, which is probably the shipping weight.
-  - **Jog:** 140 mm at the base (maker) against 115–120 mm for the top surface (reviews). Both are confirmed by measurement: 140.9 / 141.9 mm and 117.0 / 117.4 mm.
+  - **Jog:** 140 mm / 5.5" at the base (retailer spec lists) against 115–120 mm for the top surface (reviews). Both are confirmed by measurement: 140.9 / 141.9 mm and 117.0 / 117.4 mm.
 
 ## Checks
 - **Manual p.2 vector drawing (357 paths): rejected as the measuring source.** Scaled by width, it fails:

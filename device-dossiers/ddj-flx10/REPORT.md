@@ -1,15 +1,16 @@
 # DDJ-FLX10 dossier: what we got and what we could not (2026-12-18)
 
 Device id `ddj-flx10`: 4-channel, 2-deck DJ controller with a static LCD in each jog (2023; a white limited edition DDJ-FLX10-W followed in 2025 with the same layout).
-Verdict: every visible control on the top (162), rear (26) and front (2) is placed from the maker's own vector drawing (manual DRI1822D p.10 top, p.58 rear, p.61 front), scaled by the published width. The 3D model is built only from dossier.json. From three solved cameras it lines up part for part with the maker's top render, the maker's 3/4 render and a real photo.
+Verdict: every visible control on the top (162), rear (26) and front (2) is placed from the maker's own vector drawing (manual DRI1822D p.10 top, p.58 rear, p.61 front), scaled by the published width. The 3D model is built only from dossier.json. From its cameras it lines up part for part with the maker's top render, the maker's 3/4 render and a real photo.
 
 ## Got
 - Manuals: operating instructions DRI1822D (current) and DRI1822A. The top panel drawing on p.10 and the rear and front drawings on p.58 and p.61 are vector paths. Also the quick start, the MIDI message list, hardware diagrams (rekordbox, Serato, djay) and firmware notes.
-- Pages and photos: 274 saved files and 24 links (`raw/sources.json`). They include the maker product pages (black and white), the comparison page, the launch news, reviews, retailers, 3300 px press renders (top, 3/4, front, rear) and real-unit photos (bonedo: 3/4, both ends, underside).
+- Pages and photos: 175 saved files and 22 links (`raw/sources.json`). They include the maker product pages (black and white), the comparison page, the launch news, reviews, retailers, the maker's own 1792 px renders (top, 3/4, front, rear), a 2880 px rear render and real-unit photos (bonedo: 3/4, both ends, underside).
+- Removed on 2026-12-18 because they were fetched past a block (listed in raw/NOT-FOUND.md): 99 files from The DJ Hookup shop (23, including the 3300 px press renders), Guitar Center (19), Pioneer DJ Store (12), Serato Support (9), Woodbrass (8), AVL Gear (8), zZounds (6), Turntable Lab (5), MusicRadar (4) and one each from Equipboard, Musician's Friend, Newegg, Reverb and Vintage King.
 - Published specs: 716 x 400.3 x 73.4 mm, 6.7 kg, jog 206 mm (comparison page), DC 12 V 1800 mA, audio figures, I/O list, software, prices (US$1,729 black, US$1,839 white).
 - Top panel: 162 controls (deck_left 43, deck_right 43, mixer 66, fx 10).
   - By type: 80 buttons, 32 knobs, 16 pads, 11 LED meters, 9 switches, 4 channel faders, 2 encoders, 2 jogs, 2 tempo faders, 2 rotary switches, 1 display and 1 crossfader.
-  - Position and size are tagged `drw` for all 162. Height is `photo` for 106 (silhouettes on the front and rear renders) and `est` for 56 (low keys and indicators).
+  - Position and size are tagged `drw` for all 162. Height is `photo` for 106 (silhouettes on the front and rear renders; first read on the 3300 px press renders, re-checked on the maker's 1792 px copies after those were removed) and `est` for 56 (low keys and indicators).
   - 616 prints: 297 lines (285 read from the vector paths), 219 legends, 58 grey sublabel boxes, 14 frames, 13 recesses, 7 arcs, 1 icon, 1 recess ring and 6 `brand_mark` zones that are not drawn.
 - Rear: 26 controls (`drw`, checked on the rear render within 0.3 to 0.4 mm), 31 prints.
   - Connector frames with title bars.
@@ -22,7 +23,7 @@ Verdict: every visible control on the top (162), rear (26) and front (2) is plac
   - The base slopes inward below 10.8 mm to a 10 mm inset at the feet.
   - 5 feet, 41 x 21 x 2 mm, plus side grips.
 - Templates: 65 in components.json (button 32, socket 12, knob 4, switch 4, led_meter 4, and one each of encoder, jog_wheel, performance_pad, pitch_fader, channel_fader, crossfader, display, rotary_switch, cord_hook).
-- Internals: function level, plus AVLGEAR spare-part numbers and board photos (main, pad, rear jack boards; the jog LCD is shared with the DDJ-REV7).
+- Internals: function level only. The AVL Gear spare-part numbers and board photos were removed (fetched past a block) and could not be re-sourced.
 
 ## Not obtainable
 - No teardown, service manual, schematic or FCC internal photos.
@@ -30,25 +31,25 @@ Verdict: every visible control on the top (162), rear (26) and front (2) is plac
 - No maker side renders. The end faces come from two real photos (bonedo 07 and 08).
 - Not published: the jog display size (66.72 mm circle on the drawing) and the fader travel (channel and crossfader slots 46.4 mm, tempo slot 106.2 mm on the drawing; the printed scales span about 44.4 and 100 mm). Control heights are not published either; they were read from the render silhouettes.
 - Published figures that disagree (all recorded side by side in dossier.json):
-  - Weight: 6.7 kg (maker), 14.77 / 14.7 lb at retailers, 8.60 kg shipping.
+  - Weight: 6.7 kg (maker), 14.77 lb at a retailer, 8.60 kg shipping.
   - One review's spec box gives 676 x 345.7 x 68.7 mm / 7.2 kg. These are another model's figures and were not used.
-  - Power: "DC 12V, 3A" at one retailer is the adapter rating.
+  - Power: 12 V 3 A is the adapter rating (manual); the unit draws 1 800 mA.
 - Estimates: heights of the low keys and indicators (56 controls), the corner feet x (the underside photo puts them about 5 mm wider than the drawing; the drawing was kept), and lit colours (they depend on mode and software).
 
 ## Checks
 - Scale: the drawing body is 381.607 pt, set to the published 716 mm (1.876276 mm/pt). Against the other published sizes:
   - Depth: 390.68 mm top face + 9.16 mm cord hook = 399.84 mm against 400.3 published (-0.46 mm, -0.11 %). The published depth includes the hook.
   - Jog: drawing outlines 207.45 mm and 205.0 mm against 206 mm published (+0.7 % / -0.5 %).
-  - Height: front render, feet to the tallest knob, 73.3 mm against 73.4 mm (-0.1 mm).
-  - Maker top render: 716 x 400.0 mm at 4.193 px/mm. Rear positions on the p.58 drawing agree with the rear render within 0.3 to 0.4 mm. The right deck is the left deck moved 467.12 mm (upper half) and 466.90 mm (lower half), not mirrored.
-- Layout drawn back over the measuring source (`verification/overlay_manual-p10.jpg`) and over the maker top render (`verification/overlay_press-top-black.jpg`). The outlines sit on every control. Both files are private because they contain maker images.
+  - Height: front render, feet to the tallest knob, 73.3 mm against 73.4 mm (-0.1 mm). Re-check on the maker's 1792 px front and rear renders (0.47 mm per px): overall 73.5 and 72.6 mm; our model's silhouette top sits within 1 mm of the render over 83 % (front) and 88 % (rear) of the width.
+  - Maker top render (pioneerdj.com, 1792 px): 716 x 401.0 mm at 2.279 px/mm; lit keys and pads sit 0.37 mm (median) and 0.86 mm (p90) from the dossier. The first check used the 3300 px press render (since removed): 716 x 400.0 mm at 4.193 px/mm, rear positions within 0.3 to 0.4 mm of the p.58 drawing. The right deck is the left deck moved 467.12 mm (upper half) and 466.90 mm (lower half), not mirrored.
+- Layout drawn back over the measuring source (`verification/overlay_manual-p10.jpg`) and over the maker top render (`verification/overlay_top-render-pioneerdj.jpg`, remade on the maker's own copy). The outlines sit on every control. Both files are private because they contain maker images.
 - Cameras (`work/cam-*.json`, solved with ../tools/solve_camera.py):
 
   | camera | points | reprojection |
   |---|---|---|
-  | maker top render | 29 controls | 0.98 px (perspective, fov 2.2°) |
-  | maker top render, orthographic fit (tools/ortho_fit.py, used for the comparison) | 29 | 1.29 px RMS, 2.53 px max (0.63 mm) |
-  | maker 3/4 render | 25 controls | 2.9 px |
+  | maker top render (pioneerdj.com) | orthographic, framed by matching silhouettes | 716.0 x 400.6 mm against our 716.0 x 402.2 mm |
+  | maker 3/4 render (pioneerdj.com) | 20 controls (pads, CUE/PLAY rings, stem keys) | 1.05 px |
+  | maker front and rear renders | orthographic, framed by matching silhouettes | 2.108 px/mm |
   | real photo (bonedo 01) | 9 controls | 2.97 px |
   | real photo, with the 4 rounded body corners added | 13 | 5.23 px |
 

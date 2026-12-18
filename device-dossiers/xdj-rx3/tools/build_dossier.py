@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M19 = 'raw/manuals/XDJ-RX3_DRI1702C_manual_EN.pdf#page=19'
 M20 = 'raw/manuals/XDJ-RX3_DRI1702C_manual_EN.pdf#page=20'
 MAN = 'raw/manuals/XDJ-RX3_DRI1702C_manual_EN.pdf'
-ZT = 'raw/photos-retailer/zzounds_XDJ-RX3_prm_top_210803.jpg'
+ZT = 'raw/photos-retailer/longmcquade_d05011da2afabe50ddfe6e0381344a4f.webp'   # maker top render, Long & McQuade copy (the zZounds 2300 px copy first used was removed 2026-12-18)
 PROD = 'raw/pages/pioneerdj_product_xdj-rx3.txt'
 NEWS = 'raw/pages/pioneerdj_news_2021_xdj-rx3-new-2-channel-performance-all-in-one-dj-system.txt'
 BON = 'raw/pages/review_bonedo.txt'
@@ -182,7 +182,7 @@ def deck(n):
               'a 58 mm black centre ring around the colour on-jog display', side_labels=None,
       manual_ref='jog 1-2', function='scratch / bend / search; the on-jog display shows the playhead, cue and mode',
       cf={'pos': 'drw', 'size': 'drw', 'h': 'drw', 'tol_mm': {'pos': 0.3, 'size': 1.0, 'h': 0.8}},
-      dia_note='drawing: 152.5 mm rotating part, 166.9 mm recess; published by third parties: 154 mm (bonedo) and 6 inch (Equipboard); recorded side by side in specs.jog')
+      dia_note='drawing: 152.5 mm rotating part, 166.9 mm recess; published by a third party: 154 mm (bonedo); recorded side by side in specs.jog')
 deck(1); deck(2)
 
 # ------------------------------------------------------------------ mixer (manual sections 7-12: pages 85, 90, 91, 94, 96, 100)
@@ -382,10 +382,10 @@ def rp(text, xr, z, size=1.9): return {'kind': 'printed_text', 'text': text, 'x'
 REAR_PRINTS = [rp('MASTER 1', 119.0, 43.5), rp('MASTER 2', 160.0, 43.5), rp('BOOTH', 189.5, 43.5), rp('USB', 244.0, 30.0), rp('PHONO   LINE', 292.0, 43.5),
                rp('CH 2', 292.0, 46.6, 1.7), rp('PHONO   LINE', 346.0, 43.5), rp('CH 1', 346.0, 46.6, 1.7), rp('AUX LINE', 373.0, 43.5), rp('PORTABLE', 393.0, 30.0, 1.6),
                rp('SIGNAL GND', 420.7, 45.5, 1.6), rp('MIC 2', 477.0, 45.5), rp('MIC 1', 515.0, 45.5), rp('AC IN', 613.0, 43.5),
-               {'kind': 'recess', 'id': 'rear.connector_bay', 'rect_xz': [82.7, 6.8, 643.7, 50.0], 'depth_mm': T(16.0, 'est', 'raw/photos-other/reverb_104621895_06.jpg', 'about 15-16 mm by eye; the plan drawing hides it'),
+               {'kind': 'recess', 'id': 'rear.connector_bay', 'rect_xz': [82.7, 6.8, 643.7, 50.0], 'depth_mm': T(16.0, 'est', 'raw/photos-other/bonedo_12_Pioneer_XDJ-RX3.jpg', 'about 15-16 mm by eye on the bonedo rear 3/4 photo (the Reverb photo first used was removed)'),
                 'note': 'recessed connector plate under the slab, x_rear 82.7..643.7 (unit x 84.4..645.4), z 6.8..50.0; the slab rear face above it spans z 51..77.5', 'c': 'drw', 'src': M20},
-               {'kind': 'label_area', 'id': 'rear.rating_label', 'rect_xz': [560, 6.8, 640, 18], 'note': 'rating label and compliance marks (photo reverb_68081065_02, low resolution): not drawn', 'c': 'photo',
-                'src': 'raw/photos-retailer/reverb_68081065_02.jpg'}]
+               {'kind': 'label_area', 'id': 'rear.rating_label', 'rect_xz': [560, 6.8, 640, 18], 'note': 'rating block (model, 110-240 V 50/60 Hz 54 W, AlphaTheta Corporation, made in Malaysia) printed on the connector plate just left of AC IN seen from behind (real unit, photo bonedo_12); rectangle not re-measured after the Reverb photo first used was removed: not drawn', 'c': 'est',
+                'src': 'raw/photos-other/bonedo_12_Pioneer_XDJ-RX3.jpg'}]
 FRONT = {'size_mm': [W, TOP], 'controls': [
     {'id': 'front.phones_mini', 'name': 'PHONES 3.5 mm stereo mini jack', 'type': 'socket', 'x': 48.56, 'z': 51.5, 'dia': 7.72, 'style': 'jack_3_5', 'protrude': 1.0, 'label': 'PHONES',
      'surface': 'front', 'manual_ref': 'front 1', 'conf': {'pos': 'drw', 'size': 'drw', 'tol_mm': {'pos': 0.5, 'size': 0.5}}, 'src': M20},
@@ -394,9 +394,9 @@ FRONT = {'size_mm': [W, TOP], 'controls': [
     'prints': [{'kind': 'recess', 'id': 'front.phones_recess', 'rect_xz': [32.7, 38.8, 90.0, 67.3], 'depth_mm': T(1.35, 'drw', M19, 'front edge notch in the top view'), 'c': 'drw', 'src': M20},
                {'kind': 'printed_line', 'id': 'front.phones_link', 'rect_xz': [53.4, 51.3, 67.0, 51.7], 'c': 'drw', 'src': M20}],
     'note': 'Plain slab front face (z 38..77.5) with the PHONES recess at the left; the lower box under the slab is set back and dark.'}
-LEFT = {'size_mm': [D, TOP], 'controls': [], 'prints': [], 'note': 'no I/O on the left end; plain black slab end (photo reverb_104621895_06)'}
-RIGHT = {'size_mm': [D, TOP], 'controls': [], 'prints': [{'kind': 'brand_mark', 'id': 'right.logo', 'rect_yz': [200, 52, 330, 70], 'note': 'maker logo printed on the right end face (photo reverb_104621895_05): not drawn',
-                                                     'c': 'photo', 'src': 'raw/photos-other/reverb_104621895_05.jpg'}], 'note': 'no I/O on the right end'}
+LEFT = {'size_mm': [D, TOP], 'controls': [], 'prints': [], 'note': 'no I/O on the left end; a maker logo is printed on the left end face (real unit, photo bonedo_06): not drawn'}
+RIGHT = {'size_mm': [D, TOP], 'controls': [], 'prints': [{'kind': 'brand_mark', 'id': 'right.logo', 'rect_yz': [200, 52, 330, 70], 'note': 'maker logo printed on the right end face (maker 3/4 render pioneer_mc_51c2c77024; the zone projected through the solved camera covers it): not drawn',
+                                                     'c': 'photo', 'src': 'raw/photos-official/pioneer_mc_51c2c77024.png'}], 'note': 'no I/O on the right end'}
 
 # ------------------------------------------------------------------ body
 S122 = MAN + '#page=122'; S123 = MAN + '#page=123'
@@ -409,8 +409,7 @@ body = {
                               'Size: bonedo gives 728 x 118 x 469 mm (rounded); Digital DJ Tips 73 x 47 x 12 cm.',
                               'Weight: 9.3 kg / 20.5 lb (maker) vs "knapp 9 kg" (bonedo). DJ TechTools: 20.5 lb (RX2: 20.05 lb).',
                               'Screen resolution: 1280 x 800 WXGA (maker news, written "1280:800") vs "1200:800" (bonedo, likely a typo).',
-                              'Jog: 152.5 mm rotating part at the panel and 166.9 mm recess (drawing) vs 154 mm (bonedo, 3p) vs 6 inch, about 152 mm (Equipboard, 3p). The maker gives no jog size.',
-                              'On-jog display: 2.7 inch (Leisuretec, 3p) vs a 58 mm (2.3 inch) black centre ring on the drawing; the maker gives no size.']},
+                              'Jog: 152.5 mm rotating part at the panel and 166.9 mm recess (drawing) vs 154 mm (bonedo, 3p). The maker gives no jog size.']},
   'measured': {
     'top_face_width_mm': T(728.1, 'drw', M19, 'the drawing is scaled so the top face width equals the published width (k = 1.935741 mm per pt)'),
     'top_face_depth_mm': T(377.97, 'drw', M19),
@@ -418,9 +417,9 @@ body = {
     'overall_depth_mm': T(466.4, 'drw', M19, 'published 469.5 (-0.66 %)'),
     'top_face_above_desk_mm': T(TOP, 'drw', M20, 'front view; slab z 38.0..77.5'),
     'slab_mm': {'z0': 38.0, 'z1': 77.5, 'c': 'drw', 'src': M20, 'note': 'one thick slab; the end faces lean in about 2 mm toward the bottom; vertical corners round about 5 mm'},
-    'lower_box_mm': {'x0': 59.7, 'x1': 668.4, 'z0': 2.8, 'z1': 38.0, 'y0': 16.0, 'y1': T(350.0, 'est', 'raw/photos-other/reverb_104621895_05.jpg'), 'c': 'drw', 'src': M20,
+    'lower_box_mm': {'x0': 59.7, 'x1': 668.4, 'z0': 2.8, 'z1': 38.0, 'y0': 16.0, 'y1': T(350.0, 'est', 'raw/photos-other/bonedo_12_Pioneer_XDJ-RX3.jpg', 'by eye; the Reverb photo first used was removed (fetched past a block); the bonedo rear 3/4 photos show the box under the slab but no straight side view'), 'c': 'drw', 'src': M20,
                      'note': 'dark box under the slab between the feet; its rear face is the recessed connector plate (x 84.4..645.4, z 6.8..50.0); a shallow trapezoid facet at x 233..495 on its front'},
-    'rear_bay_mm': {'x0': 84.4, 'x1': 645.4, 'z0': 6.8, 'z1': 50.0, 'ceiling_z': 51.0, 'depth': T(16.0, 'est', 'raw/photos-other/reverb_104621895_06.jpg'), 'c': 'drw', 'src': M20},
+    'rear_bay_mm': {'x0': 84.4, 'x1': 645.4, 'z0': 6.8, 'z1': 50.0, 'ceiling_z': 51.0, 'depth': T(16.0, 'est', 'raw/photos-other/bonedo_12_Pioneer_XDJ-RX3.jpg', 'about 15-16 mm by eye on the bonedo rear 3/4 photo (the Reverb photo first used was removed)'), 'c': 'drw', 'src': M20},
     'screen_glass_z_mm': {'front': 79.0, 'rear': 118.4, 'tilt_deg': SCREEN_T, 'c': 'drw', 'src': M20, 'note': 'rear top edge 118.4 = published height'},
     'browse_wing_z_mm': {'at_load_keys_y48': 84.5, 'at_back_keys_y-31': 102.9, 'tilt_deg': WING_T, 'c': 'drw', 'src': M20},
     'tallest_part_above_desk_mm': T(118.4, 'drw', M20, 'screen housing rear top edge; the screen keys stand at 117.1'),
@@ -430,7 +429,7 @@ body = {
       'Tempo scale: 51 ticks at 2.00 mm over 100.0 mm; bonedo says 100 mm pitch faders (0.0 %).',
       'Channel fader scale: 11 lines over 44.0 mm; bonedo says 45 mm channel faders (-2.2 %, scale vs travel).',
       'Screen active area 216.2 mm wide: a 10.1-inch 16:10 panel is about 217.0 mm (-0.4 %).',
-      'Maker top render (zZounds 2300 x 1485): 3.1589 px per mm from the width; its top face depth comes out at 378.1 mm, the drawing says 377.97 (0.03 %); housing edges agree within 0.5 mm.']},
+      'Maker top render (Long & McQuade copy, 1750 x 1180; the zZounds 2300 px copy first used was removed): 35 lit keys and pads fit at 2.2414 px per mm with 0.26 mm median residual (p90 0.89); its top face depth comes out at 378.0 mm, the drawing says 377.97; the housing stands 91.8 mm behind the top face (render total 469.8 mm).']},
   'silhouette_top': {'shape': 'rounded rectangle with the screen housing standing out behind the rear edge', 'corner_radius_mm': T(5.0, 'drw', M19),
                      'outline_mm': [[0, 0], [237.87, 0], [237.87, -88.45], [489.6, -88.45], [489.6, -51.9], [528.27, -51.9], [528.27, 0], [W, 0], [W, D], [0, D]],
                      'extras': 'power button stands 1.9 mm out of the rear face at x 104.8..125.6; PHONES recess notch 1.35 mm deep at the front-left (x 32.7..90.0)'},
@@ -453,7 +452,7 @@ body = {
            'stack_mm': [{'part': 'rubber base', 'z0': 0, 'z1': 7.0, 'dia0': 48.0, 'dia1': 34.0, 'color': '#0e0e0f'}, {'part': 'metal cylinder', 'z0': 7.0, 'z1': 31.0, 'dia': 67.0, 'color': '#8c8d91'},
                         {'part': 'neck', 'z0': 31.0, 'z1': 38.0, 'dia0': 58.0, 'dia1': 66.0, 'color': '#1a1a1b'}],
            'centres_mm': FEET, 'conf': {'pos': 'est', 'tol_mm': {'pos': 10.0}, 'note': 'x from the front view (drw); y estimated from the corner photos; no underside photo'},
-           'src': 'raw/photos-other/reverb_104621895_05.jpg'},
+           'src': 'raw/photos-other/bonedo_06_Pioneer_XDJ-RX3.jpg (real unit, front-left 3/4) and raw/photos-official/pioneer_mc_51c2c77024.png'},
   'underside': {'source': 'raw/internals/instrumentalparts_xdj-rx3_-_9.2_bottom_section.png', 'parts': ['4 rubber feet (VEB1349)', 'chassis DNK6704', 'base DNK6708', 'rear panels DAH3358 / DAH3361'],
                 'note': 'no underside photo found; layout from the service exploded view only'},
   'top_plate_finish': 'deck plates and the MIC/USB strips are brushed dark grey metal-look; the mixer plate is near-black; the screen housing and wing are gloss black',
@@ -465,23 +464,22 @@ body = {
 materials = [
   {'part': 'top plates (decks, MIC and USB strips)', 'material': T('metal-look brushed finish (likely painted / printed aluminium or plastic)', 'est'), 'finish': 'brushed dark grey', 'color': '#282828', 'color_src': ZT},
   {'part': 'mixer plate', 'material': T('plate, near-black', 'est'), 'finish': 'satin black', 'color': '#0b0b0b', 'color_src': ZT},
-  {'part': 'chassis / slab sides', 'material': T('black housing (chassis DNK6704 and base DNK6708 are listed as separate parts)', 'pub', 'raw/pages/instrumentalparts_bottom-section.txt'), 'finish': 'matte black', 'color': '#151516', 'color_src': 'raw/photos-other/reverb_104621895_05.jpg'},
-  {'part': 'screen housing and browse wing', 'material': T('gloss black plastic', 'photo', 'raw/photos-retailer/zzounds_XDJ-RX3_prm_angle_210803.jpg'), 'finish': 'gloss black', 'color': '#0b0b0c'},
-  {'part': 'feet', 'material': T('metal-look cylinder on a rubber base (rubber foot VEB1349)', 'photo', 'raw/photos-other/reverb_104621895_05.jpg'), 'finish': 'satin silver', 'color': '#8c8d91'},
+  {'part': 'chassis / slab sides', 'material': T('black housing (chassis DNK6704 and base DNK6708 are listed as separate parts)', 'pub', 'raw/pages/instrumentalparts_bottom-section.txt'), 'finish': 'matte black', 'color': '#151516', 'color_src': 'raw/photos-other/bonedo_06_Pioneer_XDJ-RX3.jpg'},
+  {'part': 'screen housing and browse wing', 'material': T('gloss black plastic', 'photo', 'raw/photos-official/pioneer_mc_51c2c77024.png'), 'finish': 'gloss black', 'color': '#0b0b0c'},
+  {'part': 'feet', 'material': T('metal-look cylinder on a rubber base (rubber foot VEB1349)', 'photo', 'raw/photos-other/bonedo_06_Pioneer_XDJ-RX3.jpg'), 'finish': 'satin silver', 'color': '#8c8d91'},
   {'part': 'knobs', 'material': T('black plastic, ribbed, white pointer; grey caps on TRIM; chrome ring on COLOR', 'photo', ZT), 'finish': 'black', 'color': '#18191b'},
   {'part': 'CUE / PLAY caps', 'material': T('metallic grey caps inside lit rings', 'photo', ZT), 'finish': 'brushed grey', 'color': '#7e7e7e'},
   {'part': 'performance pads', 'material': T('rubber pads, edge-lit RGB', 'photo', ZT), 'finish': 'dark centre, lit coloured rim', 'color': '#1a1a1b'},
   {'part': 'jog wheel', 'material': T('black top with fine rings, scalloped rim', 'photo', ZT), 'finish': 'satin black', 'color': '#252525'}]
 
 specs = {
-  'release': T('2021-11-09 (announced)', 'pub', NEWS), 'price_usd': T(2269, 'pub', PROD, 'also $2,269.00 at zZounds (raw/pages/retailer_zzounds.txt)'),
+  'release': T('2021-11-09 (announced)', 'pub', NEWS), 'price_usd': T(2269, 'pub', PROD),
   'category': 'two-channel all-in-one DJ system (USB storage player + mixer)', 'decks': 2, 'channels': 2,
   'software': [T('rekordbox (export / USB, Link Export)', 'pub', PROD), T('Serato DJ Pro (hardware unlock)', 'pub', 'raw/pages/pioneerdj_news_2022_xdj-rx3-supports-serato-dj-pro.txt')],
   'screen': {'size': T('10.1 inch touch screen', 'pub', NEWS), 'resolution': T('1280 x 800 WXGA', 'pub', NEWS), 'touch': T('resistive', '3p', 'raw/pages/review_crossfader.txt')},
   'jog': {'diameter_mm': T(152.5, 'drw', M19, 'rotating part at the panel; recess 166.9; top about 136'), 'display': T('Color On Jog Display (LCD in the centre of each jog)', 'pub', NEWS),
           'feeling_adjust': T('JOG ADJUST knob sets the weight', 'pub', NEWS),
-          'diameter_published_3p': [T(154, '3p', BON, '"das 154 mm grosse Jogwheel"'), T('6 inch', '3p', 'raw/pages/retailer_equipboard.txt', '"2 x 6\" Jog Wheels with LCD Displays"')],
-          'display_size_3p': T('2.7 inch', '3p', 'raw/pages/review_leisuretec.txt', '"2.7-inch LCD on-jog displays"; the drawing shows a 58 mm centre ring, so this is not forced onto the model')},
+          'diameter_published_3p': [T(154, '3p', BON, '"das 154 mm grosse Jogwheel"')]},
   'pads': T('8 per deck, RGB, 4 pad modes (HOT CUE / BEAT LOOP / SLIP LOOP / BEAT JUMP) plus second modes (GATE CUE, BEAT LOOP 2, RELEASE FX, BEAT JUMP 2)', 'pub', MAN + '#page=76'),
   'fx': {'beat_fx': T(14, 'pub', NEWS), 'sound_color_fx': T(6, 'pub', NEWS), 'release_fx': T('8 types', 'pub', NEWS)},
   'faders': {'tempo_mm': T(100, '3p', BON), 'channel_mm': T(45, '3p', BON), 'crossfader_slot_mm': T(55.2, 'drw', M19), 'tempo_ranges': T('±6 / ±10 / ±16 / WIDE', 'pub', MAN + '#page=53')},
@@ -561,7 +559,7 @@ d = {'schema_version': '1.1', 'id': 'xdj-rx3', 'generated': datetime.date.today(
                            'note': 'Right deck = left deck moved 468.01 mm right (not mirrored).'},
      'confidence_tags': {'pub': 'stated by the maker', '3p': 'stated by a third party (in the saved page text)',
                          'drw': 'measured on the maker\'s vector drawings in the operating instructions rev C (p.19 top view scaled to the published 728.1 mm width; p.20 front and rear views, same scale check: height 118.4 mm)',
-                         'photo': 'measured on the maker\'s orthographic top render (zZounds 2300 x 1485, 3.1589 px per mm) or a photo', 'est': 'estimate', 'mem': 'model memory, not checked'},
+                         'photo': 'measured on the maker\'s orthographic top render (first on the zZounds 2300 x 1485 copy at 3.1589 px per mm, removed 2026-12-18; re-checked on the Long & McQuade 1750 x 1180 copy at 2.2414 px per mm) or a photo', 'est': 'estimate', 'mem': 'model memory, not checked'},
      'body': body, 'materials': materials, 'specs': specs, 'io': io,
      'top_panel': {'size_mm': [W, D], 'print_source': 'legends, frames and lines are our own text and shapes placed from the drawing and render; brand marks left blank',
                    'controls': C, 'panels_and_prints': PR, 'wells': WELLS},

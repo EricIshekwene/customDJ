@@ -2,7 +2,8 @@
 Top: quick start guide DRH1701A p.1 (the same drawing as the manual DRI1785B p.9, without the red callouts), read with
 tools/features.py and tools/near.py; scale k = 407.4 / 292.311 = 1.393721 mm per pt (body width = published width).
 Front and rear: manual DRI1785B p.10 (tools/faces.py), k = 407.4 / 419.546 = 0.971050 mm per pt.
-Colours of lit parts: sampled on the zZounds top render (tools/sample.py); body colours on real photos (bonedo).
+Colours of lit parts: sampled on the maker top render (tools/sample.py; first on the zZounds copy, re-checked on the DJ City AU copy
+after the zZounds copy was removed on 2026-12-18 as fetched past a block); body colours on real photos (bonedo).
 usage: python3 -I tools/build_dossier.py   (writes dossier.json in the device folder)"""
 import json, math, os
 
@@ -13,7 +14,7 @@ TOPD = QS + '#page=1'                 # top drawing used for measuring
 P9 = MAN + '#page=9'                  # the same top drawing with callouts (cross-check)
 P10 = MAN + '#page=10'                # front and rear drawings
 SPEC = MAN + '#page=89'
-ZT = 'raw/photos-retailer/zzounds_Pioneer_DJM-A9_Professional_DJ_Mixer-6-_860278-648f8e633143541f4753a57aa6be42c6.jpg'
+ZT = 'raw/photos-retailer/djcityau_Pioneer-DJ-DJM-A9-DJ-Mixer-4-Channel00019.jpg'   # maker top render, DJ City AU copy (the zZounds copy first used was removed 2026-12-18)
 NEWS = 'raw/pages/pioneerdj_news_2023_launch.txt'
 PROD = 'raw/pages/pioneerdj_product_djm-a9.txt'
 B10 = 'raw/photos-other/bonedo_10_Pioneer_DJM-A9-60933.jpg'
@@ -411,9 +412,9 @@ PR.append({'id': 'usb.frame', 'kind': 'printed_fill', 'rect': [9.0, 24.75, 90.6,
 SCREWS = [[7.8, 9.0], [124.0, 9.1], [283.5, 9.9], [398.8, 10.2], [398.3, 74.7], [9.5, 164.6], [188.0, 175.3], [188.3, 260.0], [398.8, 260.0], [9.8, 276.5], [109.5, 276.7],
           [267.5, 276.2], [188.1, 363.8], [9.5, 408.4], [48.5, 408.7], [97.6, 408.4], [109.1, 408.4], [268.0, 408.7], [279.4, 408.7], [398.3, 408.3]]
 PR.append({'id': 'top.screws', 'kind': 'screw_heads', 'centres': SCREWS, 'dia_mm': 6.2, 'color': '#0d0d0e', 'c': 'photo', 'src': ZT, 'tol_mm': 1.0,
-           'note': 'black cross-head screws visible on the maker top render (HoughCircles at 6.55 px/mm, checked by eye); the manual drawing omits them. Drawn by model/extra.js'})
+           'note': 'black cross-head screws visible on the maker top render (HoughCircles at 5.41 px/mm on the DJ City AU copy: 19 of 20 within 1.4 mm, the rear-left one checked by eye; the zZounds copy first used was removed 2026-12-18); the manual drawing omits them. Drawn by model/extra.js'})
 PR.append({'id': 'mixer.fader_plate', 'kind': 'removable_plate_outline', 'rect': [104.1, 269.7, 272.1, 418.4], 'screw_centres': [[109.5, 276.7], [267.5, 276.2], [109.1, 408.4], [268.0, 408.7]],
-           'c': 'drw', 'src': TOPD, 'note': 'fader panel (spare part DAH3386, avlgear list) held by 4 corner screws; printed as a frame line only'})
+           'c': 'drw', 'src': TOPD, 'note': 'fader panel held by 4 corner screws; printed as a frame line only'})
 for id, r in [('brand.top_logo', [137.0, 5.0, 240.0, 19.0]), ('brand.model_name', [370.0, 410.0, 402.0, 417.0]), ('brand.crossfader_mark', [166.5, 382.0, 209.5, 385.6])]:
     PR.append({'id': id, 'kind': 'brand_mark', 'rect': r, 'c': 'drw', 'src': TOPD, 'note': 'maker logo / model name / crossfader trademark: never drawn'})
 
@@ -508,7 +509,7 @@ body = {
                 'height_mm': T(107.9, 'pub', SPEC), 'height_antenna_up_mm': T(140.7, 'pub', SPEC), 'weight_kg': T(10.2, 'pub', SPEC),
                 'conflicts': ['Depth 458.3 mm (maker) is the body 423.8 mm plus the antenna, which stands on an arm 29.81 mm behind the rear edge (base edge 34.48 mm behind; top drawing: 458.28 mm in all); the same depth is given with the antenna upright.',
                               'Height 107.9 mm (maker) is to the top of the tallest knob pointer ridges; the top face is 87.5 mm, the antenna standing up 140.7 mm (both maker and drawing).',
-                              "Rounded figures: 407 x 458 x 108 mm (bonedo, Digital DJ Tips); weight 10 kg / 22 lb (Digital DJ Tips) vs 10.2 kg / 22.5 lb (maker; bonedo 10.2 kg, Equipboard 22.5 lbs, Chuck Levin's 22.49 lb).",
+                              "Rounded figures: 407 x 458 x 108 mm (bonedo, Digital DJ Tips); weight 10 kg / 22 lb (Digital DJ Tips) vs 10.2 kg / 22.5 lb (maker; bonedo 10.2 kg, Chuck Levin's 22.49 lb).",
                               "Chuck Levin's lists the same numbers in W x H x D order (407.4 x 107.9 x 458.3 mm).",
                               'Front fascia proud of the top plate edge: 5.4 mm on the drawing (top view band y 418.4..423.8) vs about 3 mm by eye on the side photo bonedo_09 (perspective; drawing kept).']},
   'measured': {
@@ -526,11 +527,11 @@ body = {
                      'Front view, same width scaling (k = 0.971050): knob ridges 107.9 mm = published height 107.9; antenna tip 140.70 mm = published 140.7 (antenna up).',
                      'Part sizes come out as round CAD numbers at this scale: keys 14.60 x 9.90, CUE 18.40 x 9.50 and 12.50 x 9.50, knobs 16.00 and 14.06, meters 3.40 x 99.20, screen frame 70.00 x 59.50, '
                      'channel pitch 43.00, fader scale 44.00, crossfader ticks 45.00, jacks 11.00 / 7.50; rear XLR 22.00, 1/4 in jacks 17.00, RCA 11.29.',
-                     'Maker top render (zZounds -6, 2669 x 3001 px) at 6.5513 px per mm with the top face at y 225.9 px: the drawing layout sits on the controls (verification/).']},
+                     'Maker top render (DJ City AU copy, 2500 x 2500 px) at 5.4102 px per mm with the top face at (147.5, 196.8) px, fitted on 20 lit keys and indicators: they sit within 0.08 mm median, 0.18 mm p90 of the drawing layout, and the body outline gives 5.4148 px per mm and 423.8 mm depth (verification/). The zZounds copy first used was removed 2026-12-18.']},
   'silhouette_top': {'shape': 'rounded rectangle', 'corner_radius_mm': T(1.2, 'drw', TOPD, 'rear corners 1.1 mm; front fascia corners about 3 mm'),
                      'outline_mm': [[0, 0], [W, 0], [W, D], [0, D]], 'extras': 'antenna base at the rear left (x 25.6); rear jacks stand about 3.5 mm proud of the rear face'},
-  'modules': [{'id': 'top_plate', 'rect': [0, 0, W, 418.4], 'pcb': 'MAIN DWX4755 and panel boards (avlgear parts list)', 'c': 'drw', 'src': TOPD},
-              {'id': 'fader_plate', 'rect': [104.1, 269.7, 272.1, 418.4], 'pcb': 'CHF1/CHF3 fader boards DWX4783/4785, crossfader DEA1159 (avlgear)', 'c': 'drw', 'src': TOPD},
+  'modules': [{'id': 'top_plate', 'rect': [0, 0, W, 418.4], 'pcb': 'main and panel boards (part numbers not known)', 'c': 'drw', 'src': TOPD},
+              {'id': 'fader_plate', 'rect': [104.1, 269.7, 272.1, 418.4], 'pcb': 'fader boards and crossfader (part numbers not known)', 'c': 'drw', 'src': TOPD},
               {'id': 'beat_fx_glass', 'rect': [327.4, 83.75, 397.8, 210.45], 'pcb': 'LCD DWX4330, X-PAD', 'c': 'drw', 'src': TOPD}],
   'seams': [{'y': 418.4, 'x0': 0.5, 'x1': 406.9, 'width_mm': 0.4, 'c': 'drw', 'src': TOPD, 'note': 'top plate front edge'}],
   'end_caps': None,
@@ -556,9 +557,9 @@ materials = [
 specs = {
   'release': {'announced': T('2023-02-28', 'pub', NEWS), 'available': T('early March 2023', '3p', 'raw/pages/edm_news.txt')},
   'price': {'launch_usd': T(2699, '3p', 'raw/pages/djtechtools_launch.txt', 'also Crossfader, EDM.com, MusicTech'), 'launch_gbp': T(2469, '3p', 'raw/pages/crossfader_review.txt'),
-            'launch_eur': T(2799, '3p', 'raw/pages/crossfader_review.txt'), 'review_usd': T(2799, '3p', 'raw/pages/digitaldjtips_review.txt', 'Digital DJ Tips review; Equipboard also quotes $2,799'),
+            'launch_eur': T(2799, '3p', 'raw/pages/crossfader_review.txt'), 'review_usd': T(2799, '3p', 'raw/pages/digitaldjtips_review.txt', 'Digital DJ Tips review'),
             'review_eur': T(2799, '3p', 'raw/pages/bonedo_test_djm-a9.txt', 'bonedo test'),
-            'current_usd': T(2899, '3p', 'raw/pages/retailer_pioneerdjstore_djm-a9.txt', "also on the saved zZounds and Chuck Levin's pages"),
+            'current_usd': T(2899, '3p', 'raw/pages/retailer_chucklevins_djm-a9.txt', 'also on the saved Music & Arts page'),
             'note': 'launch $2,699 vs later $2,799 / $2,899: different dates, recorded side by side'},
   'software': {'rekordbox': T('yes (DVS, from rekordbox March 2023)', 'pub', NEWS), 'serato_dj_pro': T('yes (licence or subscription; DVS)', 'pub', NEWS),
                'stagehand': T('Wi-Fi monitoring app for front of house', 'pub', NEWS)},
@@ -581,7 +582,7 @@ specs = {
                         'send': T('-6 dBu / 10 kΩ / 700 Ω', 'pub', MAN + '#page=90'), 'phones': T('+8 dBu / 32 Ω / 1 Ω or lower', 'pub', MAN + '#page=90')}},
   'power': {'supply': T('AC 110-240 V, 50/60 Hz (internal supply)', 'pub', SPEC), 'consumption_w': T(61, 'pub', SPEC), 'off_w': T(0.3, 'pub', SPEC, 'rev B manual only')},
   'wireless': {'wifi': T('IEEE 802.11 a/b/g/n/ac, 2.4 / 5 GHz', 'pub', MAN + '#page=91'), 'bluetooth': T('Bluetooth 5.0, SBC / AAC, about 10 m', 'pub', MAN + '#page=91'),
-               'module': T('Silex N6C-PMACS (FCC ID on the US label)', 'photo', 'raw/photos-retailer/reverb_98035359_11.jpg')},
+               'module': T('Silex N6C-PMACS (FCC ID on the US label)', 'est', None, 'read off a US label photo on a Reverb listing and the fccid.io module pages; both were removed 2026-12-18 (fetched past a block) and no other saved source shows the label')},
   'usb': {'pc': T('2 x (USB Type-B + Type-C), one active per deck', 'pub', MAN + '#page=91'), 'mobile': T('USB Type-A, 5 V / 2.1 A', 'pub', MAN + '#page=91')},
   'midi': T('MIDI / HID over USB; MIDI message list saved (DJM-A9_MIDI_Message_List_E_10.pdf)', 'pub', 'raw/manuals/DJM-A9_MIDI_Message_List_E_10.pdf'),
   'operating': {'temperature': T('+5 to +35 °C', 'pub', SPEC), 'humidity': T('5-85 %, no condensation', 'pub', SPEC)},
@@ -593,15 +594,11 @@ io = {'rear': [{'id': c['id'], 'name': c['name'], 'type': c.get('style') or c['t
       'counts': {'phono_rca_pairs': 4, 'line_rca_pairs': 4, 'digital_in_coax': 4, 'mic': 2, 'return_trs': 2, 'send_trs': 2, 'master1_xlr': 2, 'master2_rca': 2, 'booth_trs': 2, 'rec_out_rca': 2,
                  'digital_master_out': 1, 'phones': '2 sets of 1/4 in + 3.5 mm (A on top, B on the front)', 'usb_pc': '2 x (B + C)', 'usb_a_mobile': 1, 'link_rj45': 1, 'signal_gnd': 2, 'ac_in': 1}}
 internals = {
-  'known': [{'part': 'boards (spare-parts list)', 'v': 'MAIN DWX4755, UCOM DWX4768, HPJM DWX4760, HPJC DWX4761, MTRM DWX4762, AOUT DWX4764, USB DWX4767, USBA DWX4756, USBBC DWX4757, '
-             'CFX1-3 DWX4773-4775, CHF1/CHF3 DWX4783/4785, PNLL DWX4781, PNLC DWX4777, LEDB DWX4769, CRFB DWX4772, CDCB DWX4771, REGB DWX4763, SHADE V2 DWX4792, LCD DWX4330',
-             'c': '3p', 'src': 'raw/pages/avlgear_spare-parts_search_djma9.txt'},
-            {'part': 'mechanical parts', 'v': 'crossfader assembly DEA1159; fader panel DAH3386; window DAH3385; Wi-Fi antenna DSD1004', 'c': '3p', 'src': 'raw/pages/avlgear_spare-parts_search_djma9.txt'},
-            {'part': 'converters', 'v': 'ESS Technology 32-bit A/D (channels) and D/A (master, booth)', 'c': 'pub', 'src': NEWS},
+  'known': [{'part': 'converters', 'v': 'ESS Technology 32-bit A/D (channels) and D/A (master, booth)', 'c': 'pub', 'src': NEWS},
             {'part': 'converter PCB close-up', 'v': 'Gizmodo Japan photo of the ESS chips', 'c': 'photo', 'src': 'raw/internals/gizmodo-jp_img_346883_4_ESS-AD-DA-converter-PCB.jpg'},
-            {'part': 'radio', 'v': 'Silex N6C-PMACS Wi-Fi + Bluetooth module (2.4 / 5 GHz)', 'c': 'photo', 'src': 'raw/photos-retailer/reverb_98035359_11.jpg'}],
-  'not_known': ['no teardown, service manual or exploded view', 'no FCC internal photos of the mixer (it has no FCC ID of its own)', 'DSP and MCU part numbers', 'fader and knob part numbers apart from the crossfader'],
-  'note': 'board names come from one third-party spare-parts listing; most listings show no picture'}
+            {'part': 'radio', 'v': 'Silex N6C-PMACS Wi-Fi + Bluetooth module (2.4 / 5 GHz)', 'c': 'est', 'src': None, 'note': 'read off a US label photo on a Reverb listing and the fccid.io module pages; both were removed 2026-12-18 (fetched past a block) and no other saved source shows the label'}],
+  'not_known': ['no teardown, service manual or exploded view', 'no FCC internal photos of the mixer (no FCC ID of its own was found)', 'board, DSP and MCU part numbers', 'fader, crossfader and knob part numbers'],
+  'note': 'no board list: the one third-party spare-parts listing (AVL Gear) was removed 2026-12-18 as fetched past a block'}
 models_3d = {'exact': None, 'nearest': [{'name': 'Pioneer CDJ 3000 Pioneer DJM A9 (Sketchfab, CC-BY)', 'url': 'https://sketchfab.com/3d-models/none-de807aa8a5e146bb866b95b58d0c531b', 'note': 'recorded only, not downloaded or used'},
                                       {'name': 'Pioneer DJM-A9 (V1), SketchUp 3D Warehouse', 'url': 'https://embed-3dwarehouse-classic.sketchup.com/model/0b1ac3b4-03a8-445c-a13e-32b405cb0deb/Pioneer-DJM-A9-V1', 'note': 'recorded only'}],
              'searched': ['Sketchfab', 'SketchUp 3D Warehouse', 'TurboSquid (paid bundles)', 'RenderHub (paid)', 'GrabCAD', 'Thingiverse', 'CGTrader'],
@@ -613,7 +610,7 @@ reference_links = [{k: e.get(k) for k in ['url', 'page_url', 'kind', 'owner', 'n
 gaps = ['No straight-on side or underside drawing; feet y from one underside photo (±3 mm).', 'Knob heights: 16 mm knobs, master column, send and crossfader from the front and rear drawings; booth EQ knobs, '
         'input selectors (rear silhouette 103.0 mm), fader caps and keys estimated.', 'USB B port layout under its closed cover assumed the same as port A.', 'Beat FX selector cap size estimated (the drawing shows its pointer outline).',
         'Lit colours sampled on the maker render (software-set; the real unit is dark when off).', 'Front fascia overhang 5.4 mm (drawing) vs about 3 mm on a side photo.',
-        'No teardown, service manual or internal photos; board list from one third-party parts site.', 'Legend positions for small text read off the drawing by eye (about 0.5 mm).']
+        'No teardown, service manual, internal photos or board list (the one third-party parts list was removed: fetched past a block).', 'Radio module ID estimated: its only sources (a US label photo and the fccid.io pages) were removed.', 'Legend positions for small text read off the drawing by eye (about 0.5 mm).']
 
 d = {'schema_version': '1.1', 'id': 'djm-a9', 'generated': '2026-12-18',
      'identity': {'brand': 'Pioneer DJ', 'model': 'DJM-A9', 'maker': 'AlphaTheta Corporation (Pioneer DJ brand), Yokohama; made in Malaysia (rating label)', 'category': 'mixer',

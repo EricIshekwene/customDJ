@@ -1,0 +1,54 @@
+{
+ "note": "Solved cameras for the likeness comparisons in model/comparisons/ (private). Reference images were scaled down into work/ so that every render stays at or under 1600 x 1000.",
+ "cameras": [
+  {
+   "name": "top-maker",
+   "image": "raw/photos-official/serato-rane-one-top-down-flat-xl.jpg",
+   "scaled_copy": "work/ref-top-serato.jpg 1500x1000",
+   "method": "near-orthographic: one scale + offset fitted to 45 lit key centres found by tools/fit_top.py (pads left out: their lit gradient biases the blob centre by about 2 mm)",
+   "points": 45,
+   "mean_px": 0.65,
+   "rms_px": 0.84,
+   "rms_mm": 0.43,
+   "max_px": 2.61,
+   "k_px_per_mm": 1.9599,
+   "origin_px": [
+    89.87,
+    193.72
+   ],
+   "separate_scales": {
+    "kx": 1.9598,
+    "ky": 1.9607,
+    "origin_px": [
+     89.91,
+     193.55
+    ],
+    "rms_px": 0.83,
+    "rms_mm": 0.43
+   },
+   "query": "view=top&w=765.35&cx=-0.18&cz=-1.88"
+  },
+  {
+   "name": "angle-maker",
+   "image": "raw/photos-official/serato-rane-one-top-down-angle-xl.jpg",
+   "scaled_copy": "work/ref-angle-serato.jpg 1500x1000",
+   "method": "solvePnP (../tools/solve_camera.py), focal searched; 28 key / pad tops picked by eye on gridded zooms + 2 top-face corners",
+   "points_file": "work/cam-angle-serato-points.json",
+   "points": 30,
+   "mean_px": 1.35,
+   "focal_px": 4160.3,
+   "query": "view=persp&fov=13.706&pos=802.4,1932.0,1076.6&look=-8.5,5.8,-4.1&up=-0.198,0.542,-0.817"
+  },
+  {
+   "name": "top-real",
+   "image": "raw/photos-other/review-bonedo-13_Rane_One.jpg",
+   "scaled_copy": "work/ref-real-bonedo13.jpg 1600x960",
+   "method": "solvePnP; 4 top-face corners picked by eye, then 61 unlit key / pad tops found as bright blobs (tools/detect_points.py)",
+   "points_file": "work/cam-real-bonedo13-points.json",
+   "points": 65,
+   "mean_px": 1.65,
+   "focal_px": 1783.5,
+   "query": "view=persp&fov=30.127&pos=-24.7,1011.0,226.2&look=-5.2,-0.2,0.2&up=0.004,0.218,-0.976"
+  }
+ ]
+}

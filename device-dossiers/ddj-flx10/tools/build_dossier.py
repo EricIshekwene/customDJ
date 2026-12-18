@@ -12,9 +12,9 @@ import p10  # noqa: E402
 
 MAN = 'raw/manuals/DDJ-FLX10_DRI1822D_operating-instructions_en.pdf'
 SRC10 = MAN + '#page=10'
-PR_TOP = 'raw/photos-official/pressrender_black_ddj-flx10_prm_top_230209.png'
-PR_FRONT = 'raw/photos-official/pressrender_black_ddj-flx10_prm_front_230209.png'
-PR_REAR = 'raw/photos-official/pressrender_black_ddj-flx10_prm_rear_230209.png'
+PR_TOP = 'raw/photos-official/pioneerdj_black_top_3.png'  # DJ Hookup press-render copies removed 2026-12-18 (fetched past a block)
+PR_FRONT = 'raw/photos-official/pioneerdj_black_front_4.png'
+PR_REAR = 'raw/photos-official/crossfader-hosted_DDJ-FLX10_prm_rear_230209.png'
 PG_BLACK = 'raw/pages/pioneerdj_product-page-black.txt'
 PG_NEWS = 'raw/pages/pioneerdj_news-2023-launch.txt'
 PG_CMP = 'raw/pages/pioneerdj_comparison-dj-controller.txt'
@@ -682,9 +682,9 @@ dossier = {
         'price': [{'v': 'US$1,729 (black)', 'c': 'pub', 'src': PG_BLACK}, {'v': 'US$1,839 (white)', 'c': 'pub', 'src': PG_WHITE}],
         'variants': [{'model': 'DDJ-FLX10-W', 'year': 2025, 'c': 'pub', 'src': PG_WHITE + ' ; raw/pages/news_weraveyou-white.txt',
                       'note': 'limited white edition: same layout and controls, white top and case with dark legends; '
-                              'maker press renders dated 2025-06-11; sold only in the United States, Europe, Japan and China'}],
+                              'sold only in the United States, Europe, Japan and China'}],
         'naming': 'Show as "in the style of a 4-channel DJ controller"; never as the maker\'s or as affiliated.',
-        'sibling': 'DDJ-REV7 shares the jog LCD part (DWX4567, AVLGEAR listing)',
+        'sibling': 'DDJ-REV7 (a shared jog LCD part number was listed only by AVL Gear, whose pages were fetched past a block and removed)',
     },
     'coordinate_system': {
         'units': 'mm',
@@ -704,12 +704,12 @@ dossier['body'] = {
         'width_mm': {'v': 716, 'c': 'pub', 'src': PG_BLACK}, 'depth_mm': {'v': 400.3, 'c': 'pub', 'src': PG_BLACK, 'note': 'manual: "max. external dimensions"'},
         'height_mm': {'v': 73.4, 'c': 'pub', 'src': PG_BLACK}, 'weight_kg': {'v': 6.7, 'c': 'pub', 'src': PG_BLACK + ' ; ' + MAN + '#page=177'},
         'conflicts': [
-            'Weight: 6.7 kg / 14.8 lb (maker page and manual), 14.77 lb and 14.7 lb at retailers; 8.60 kg shipping weight (Musikhaus Korn). '
+            'Weight: 6.7 kg / 14.8 lb (maker page and manual), 14.77 lb at a retailer (Audio46); 8.60 kg shipping weight (Musikhaus Korn). '
             'Digital DJ Tips lists 676 x 345.7 x 68.7 mm / 7.2 kg, which are another model\'s figures (not used).',
             'Depth: 400.3 mm published is the maximum external size. The top face measures 390.68 mm; the rear cord hook adds 9.16 mm (399.84 mm, '
             '-0.46 mm against 400.3); the rest is probably the rear jacks (about 3 to 4 mm proud) or rounding.',
-            'Power: DC 12 V, 1 800 mA consumption (maker spec table); "DC 12V, 3A" at Guitar Center is the adapter\'s rating (manual: adapter output 12 V 3 A).',
-            'Jog: 206 mm published (maker comparison page "Big (206mm)", also Long & McQuade, Audio46, Boullard, Turntable Lab 8.1 in); the drawing shows a 207.45 mm outer '
+            'Power: DC 12 V, 1 800 mA consumption (maker spec table); the supplied adapter is rated 12 V 3 A (manual).',
+            'Jog: 206 mm published (maker comparison page "Big (206mm)", also Long & McQuade, Audio46, Boullard); the drawing shows a 207.45 mm outer '
             'outline and a 205.0 mm circle just inside it.']},
     'measured': {
         'top_face_width_mm': {'v': 716.0, 'c': 'pub', 'src': SRC10, 'note': 'the drawing is scaled so the body width equals the published width'},
@@ -809,14 +809,12 @@ dossier['front_panel'] = {'face_mm': {'width': W, 'z0': 2.0, 'z1': TOP}, 'contro
 dossier['rear_panel'] = {'face_mm': {'width': W, 'z0': 2.0, 'z1': TOP}, 'controls': rear, 'prints': rear_prints}
 dossier['internals'] = {
     'known': [
-        'Spare-part listings (AVLGEAR, saved pages and photos): DWX4824 main board, DWX4830 pad board 1, DWX4834 board, DWX4841 BJP2 rear jack board; '
-        'DWX4826 / DWX4827 jog 1 and jog 2 assemblies; DNK7338 jog dial (white edition); DWX4567 jog LCD (shared with DDJ-REV7).',
         'Jog: mechanical rotation detection, touch-sensitive top, static round LCD in the centre (maker comparison page).',
         'Crossfader: magnetic MAGVEL FADER with 4 sensors (maker).',
         'USB audio 24 bit / 44.1 kHz; two USB-C ports for two computers (maker).',
         'DMX512 lighting output, 1 universe (manual).'],
-    'files': ['raw/internals/avlgear_dwx4824.jpg', 'raw/internals/avlgear_dwx4830.jpg', 'raw/internals/avlgear_dwx4834.jpg', 'raw/internals/avlgear_dwx4841.jpg'],
-    'not_found': 'no teardown, service manual, schematic or FCC internal photos (see raw/NOT-FOUND.md)'}
+    'files': [],
+    'not_found': 'no teardown, service manual, schematic or FCC internal photos (see raw/NOT-FOUND.md); the AVL Gear spare-part pages and photos (board and jog part numbers) were fetched past a block and removed on 2026-12-18'}
 dossier['models_3d'] = {'exact': None, 'nearest': [],
                         'searched': ['Sketchfab', 'TurboSquid', 'Printables', 'Thingiverse (links only, nothing downloaded or used)'],
                         'technique_refs': 'engine jog_wheel, performance_pad and fader parts; model/extra.js for the cone rim with pads, dark pad tops, ring-sector part buttons and the cord hook'}

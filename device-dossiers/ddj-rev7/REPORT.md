@@ -3,14 +3,13 @@
 Verdict: all 168 visible controls (125 top, 18 front, 25 rear) were measured on the maker's own to-scale vector drawing (manual DRI1713D, page 12 top and page 13 front and rear). The drawing scales to every published size it shows. The 3D model is built only from the dossier. It lines up part for part with the maker's top and 3/4 renders and with two real photos (cameras solved to 0.29 to 1.70 px).
 
 ## Got
-- **Manuals:** Operating Instructions rev D (current) and rev B, with technical data p.106-108 and the to-scale drawings on p.12 and p.13. Also the quick start, the rekordbox and Serato hardware diagrams, and the slip-sheet FAQ (17 manual files, 29 diagrams).
-- **Pages:** 70 saved page texts, including:
+- **Manuals:** Operating Instructions rev D (current) and rev B, with technical data p.106-108 and the to-scale drawings on p.12 and p.13. Also the quick start, the rekordbox and Serato hardware diagrams, and the slip-sheet FAQ (16 manual files, 29 diagrams).
+- **Pages:** 57 saved page texts, including:
   - the maker product page and the gold DDJ-REV7-N page;
   - news, Serato and the Red Dot entry;
   - reviews from bonedo, djtechtools and digitaldjtips;
-  - retailers (thedjshop, Reverb, Korn, Woodbrass, Musician's Friend and others);
-  - the avlgear service parts list.
-- **Photos:** 79 maker renders, including the 4546 x 2372 orthographic top render; 61 retailer photos; 79 other photos (reviews, side photo); 10 internals thumbnails.
+  - retailers (thedjshop, Korn and others).
+- **Photos:** 57 maker renders, including the maker's own 1792 px orthographic top render; 23 retailer photos; 79 other photos (reviews, side photo); 10 internals thumbnails.
 - **Published specs:**
   - size and weight: 732 x 382.2 x 82.4 mm, 10.7 kg;
   - platter: 207 mm die-cast, 3-phase brushless servo direct drive, 0.18 N m starting torque, 33 1/3 and 45 rpm, pitch +/-8/16/50 %;
@@ -49,12 +48,13 @@ Verdict: all 168 visible controls (125 top, 18 front, 25 rear) were measured on 
 - **Fader travel is not published:** channel 40 mm and crossfader 44 mm are the printed scales.
 - **Published numbers disagree (recorded, not forced):**
   - tempo slider "60 mm" (thedjshop) vs 100 mm on the drawing and "10 cm" (bonedo);
-  - jog top plate 175 mm (Reverb) vs 7 inch marketed vs 207 mm platter (manual); drawing: Ø173.0 top plate edge, Ø203.6 rim;
+  - jog top plate 7 inch marketed vs 207 mm platter (manual); drawing: Ø173.0 top plate edge, Ø203.6 rim;
   - slip sheet OD 174 mm (manual p.104) vs 175 mm (support FAQ);
   - djtechtools "9-inch steel platters" (likely wrong);
   - bonedo "250 x 200 mm" pads and "350 x 100 mm" OLED (typos).
 - **Dropped:** homedjstudio 731 x 81.3 x 381 mm is not in the saved page text.
 - **Blocked sites:** Kirstein, Musik Produktiv, Thomann (item gone), MusicRadar, Amazon and others (see raw/NOT-FOUND.md).
+- **Removed on 2026-12-18** because they were fetched past a block (raw/NOT-FOUND.md): 74 files and 6 links from Alto Music (15), zZounds (15), Pioneer DJ Store (13), Guitar Center (11), Woodbrass (7), DJ Kit (5), AVL Gear (2), Leisuretec (2) and one each from Equipboard, Musician's Friend, Reverb and Serato Support. Redone: the top and 3/4 comparisons and the top overlay (now on the maker's own renders); the 18 AVL part numbers and the parts-list board names could not be re-sourced and are now empty `est` entries.
 
 ## Checks
 - **Drawing p.12 scaled to the published 732.0 mm width:**
@@ -65,7 +65,7 @@ Verdict: all 168 visible controls (125 top, 18 front, 25 rear) were measured on 
 - **Symmetry:**
   - right deck = left deck + 490.0 mm on every shared control;
   - mixer channel 2 = 732 - x of channel 1 (EQ 429.11 vs 429.0).
-- **Maker top render:** orthographic, 4544 x 2247 px of body = 732.0 x 362.0 mm, at 6.2072 px/mm on both axes.
+- **Maker top render:** first checked on the 4544 px zZounds copy (6.2072 px/mm on both axes; since removed). Re-checked on the maker's own 1792 px render (2.2268 px/mm): lit pads and keys sit 0.32 mm (median) from the dossier; the lit slot keys read 2.4 mm off because only their label band lights.
 - **Layout overlays** (verification/), drawn back over:
   - the drawing;
   - the maker top render;
@@ -77,8 +77,8 @@ Verdict: all 168 visible controls (125 top, 18 front, 25 rear) were measured on 
 
 | Camera | Points | Error |
 |---|---|---|
-| maker-top | 20 (16 pads + 4 corners) | 0.29 px (orthographic) |
-| maker-angle | 22 (pads, START/STOP, crossfader, PHONES jack, 2 corners) | 1.64 px |
+| maker-top (pioneerdj.com render) | orthographic, framed by matching silhouettes | 732.0 x 382.2 mm against our 732.0 x 380.9 mm |
+| maker-angle (Crossfader-hosted press render) | 18 (16 pads, both START/STOP rings) | 1.45 px |
 | real bonedo 3/4 | 20 (16 pads + 4 corners) | 1.70 px |
 | real djlifemag top | 18 (16 pads + 2 corners) | 0.31 px |
 

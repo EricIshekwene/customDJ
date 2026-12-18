@@ -1,17 +1,17 @@
 # Pioneer DJ XDJ-RX3 dossier: what we got and what we could not (2026-12-18)
 
-Verdict: the third device reaches the Reloop Ready bar. All 147 top controls are measured on the maker's vector drawing (operating instructions rev C, p.19), scaled to the published 728.1 mm width. The 3D model is built only from dossier.json and lines up part for part with the maker's top and 3/4 renders and with a real used-listing photo. The tilted 10.1-inch screen, its housing and the browse wing are what make it read as this unit; they are drawn from the p.20 front and rear views.
+Verdict: the third device reaches the Reloop Ready bar. All 147 top controls are measured on the maker's vector drawing (operating instructions rev C, p.19), scaled to the published 728.1 mm width. The 3D model is built only from dossier.json and lines up part for part with the maker's top and 3/4 renders and with a real unit photo (bonedo review). The tilted 10.1-inch screen, its housing and the browse wing are what make it read as this unit; they are drawn from the p.20 front and rear views.
 
 ## Got
 - **Manuals:** operating instructions rev C (current, with technical data, the p.19 top drawing and the p.20 front and rear drawings) and rev B (Full Compass); a Polish rev A; 4 regional quickstarts plus the addendum; MIDI message list; firmware update guide; firmware and driver change histories; the XDJ-RX2 manual as a sibling.
-- **Pages (67 texts):** maker product page, launch news and 7 firmware news items, Pioneer DJ Store, 8 AlphaTheta support pages, 7 Instrumental Parts service pages, Serato and 10 VirtualDJ pages, 12 reviews (bonedo, Crossfader, Digital DJ Tips, DJ Hookup, Leisuretec and others), 12 retailers, 7 Reverb listings.
-- **351 saved files:**
-  - 31 maker images and 77 retailer photos, including zZounds 2300 px top, 3/4, front and rear renders;
-  - 97 other photos (real units, from both ends and the rear);
+- **Pages (51 texts):** maker product page, launch news and 7 firmware news items, 8 AlphaTheta support pages, 7 Instrumental Parts service pages, Serato and 10 VirtualDJ pages, 11 reviews (bonedo, Crossfader, Digital DJ Tips, DJ Hookup and others), 5 retailers.
+- **263 saved files:**
+  - 25 maker images and 32 retailer photos (maker renders served by Long & McQuade, Bop DJ, Korn and DJ City, including a 1750 px top render);
+  - 76 other photos (real units, including front-left and rear 3/4 views);
   - 27 diagrams;
   - 38 internals files (service exploded views 9.1 to 9.5, spare-part photos);
-  - 14 manual files and 67 page texts.
-  - 26 more links are recorded.
+  - 14 manual files and 51 page texts.
+  - 25 more links are recorded.
 - **Published specs:**
   - 728.1 x 118.4 x 469.5 mm, 9.3 kg;
   - 10.1-inch 1280 x 800 touch screen;
@@ -25,7 +25,7 @@ Verdict: the third device reaches the Reloop Ready bar. All 147 top controls are
 - **Other faces:**
   - Rear: 24 items (power button, AC inlet and 22 sockets on a recessed bay).
   - Front: 2 PHONES jacks.
-  - Left end: plain.
+  - Left end: no I/O; a maker logo (seen on a real unit photo, not drawn).
   - Right end: a brand-mark zone only.
 - **Body:**
   - slab 38 to 77.5 mm, with a lower box and a recessed rear bay;
@@ -44,10 +44,10 @@ Verdict: the third device reaches the Reloop Ready bar. All 147 top controls are
   - button and pad heights.
 - No 3D model of this unit except a rough Sketchfab scan (CC BY). It is recorded as a reference only and was not imported.
 - Blocked and not bypassed: Sweetwater, Thomann (geo), Guitar Center search, Scan, ProAudioStar, MusicRadar; see raw/NOT-FOUND.md.
+- **Removed on 2026-12-18** because they were fetched past a block (listed in raw/NOT-FOUND.md): 88 files and 1 link from Reverb (39, through its API), Amazon (13), Pioneer DJ Store (7), Guitar Center (7), Woodbrass (7), zZounds (7, including the 2300 px top and 3/4 renders), Vintage King (5) and one each from Equipboard, Musician's Friend and Leisuretec. Redone: all three cameras and comparisons and both verification overlays (now on the Long & McQuade top render, the pioneerdj.com 3/4 render and a bonedo photo); the 97 prints, 2 indicators, 4 switch levers and 6 material notes that cited the zZounds top were re-checked on the Long & McQuade copy of the same render; the foot, end-face, rear-bay and rating-label notes that cited Reverb photos now cite bonedo photos or the maker 3/4 render (still estimates); the Equipboard jog size, the Leisuretec on-jog display size and the zZounds price note were dropped.
 - Published numbers disagree. All are recorded side by side in dossier.json:
   - **Depth:** the maker gives 469.5 mm. The drawing gives 466.4 mm (top face plus housing at the glass edge). The render gives 470.0 mm (it includes the housing's rear slope).
-  - **Jog:** the drawing gives 152.5 mm (rotating part). bonedo gives 154 mm and Equipboard 6 inch; the maker gives no size.
-  - **On-jog display:** Leisuretec gives 2.7 inch. The drawing shows a 58 mm centre ring.
+  - **Jog:** the drawing gives 152.5 mm (rotating part). bonedo gives 154 mm; the maker gives no size.
   - **Weight:** the maker gives 9.3 kg; bonedo says "knapp 9 kg".
   - **Screen resolution:** the maker gives 1280 x 800; bonedo writes 1200:800.
   - **BEAT FX selector skirt:** the drawing shows a 19.1 mm outer circle, but the render shows no skirt wider than about 16 mm. The model uses 16.2 (est).
@@ -58,15 +58,15 @@ Verdict: the third device reaches the Reloop Ready bar. All 147 top controls are
   - The tempo scale is 100.0 mm against bonedo's 100 mm.
   - The channel-fader scale is 44.0 mm against bonedo's 45 mm (-2.2 %; scale against travel).
   - The screen is 216.2 mm wide against about 217.0 mm for a 10.1-inch 16:10 panel.
-  - The top-face depth is 377.97 mm on the drawing and 378.1 mm on the render.
-- **Layout drawn back over the controls** (verification/, private): the drawing (overlay-drawing-p19.jpg), the maker top render (overlay-render-top.jpg) and a real photo (overlay-real-photo-reverb105514927.jpg).
+  - The top-face depth is 377.97 mm on the drawing and 378.0 mm on the render (Long & McQuade copy).
+- **Layout drawn back over the controls** (verification/, private): the drawing (overlay-drawing-p19.jpg), the maker top render (overlay-render-top-longmcquade.jpg; lit keys and pads 0.26 mm median) and a real photo (overlay-real-photo-bonedo73.jpg).
 - **Cameras solved from known control positions** (work/cameras/*.solved.txt):
 
   | Camera | Points | Reprojection error |
   |---|---|---|
-  | Maker top render | 18 | 0.65 px (0.21 mm) |
-  | Maker 3/4 render | 21 | 5.48 px on 2300 px |
-  | Real used-listing photo | 12 | 3.24 px on 1600 px |
+  | Maker top render (Long & McQuade copy) | 26 | 0.42 px (0.22 mm) |
+  | Maker 3/4 render (pioneerdj.com) | 38 | 2.21 px on 1792 px |
+  | Real unit photo (bonedo) | 27 | 4.46 px on 2032 px |
 
 ## 3D model (model/)
 - **How it is built:**

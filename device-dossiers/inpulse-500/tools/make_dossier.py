@@ -351,21 +351,21 @@ right = {'size_mm': [D, TOP_Z - 2.0], 'controls': [], 'prints': [{'kind': 'print
 # ------------------------------------------------------------------ body
 body = {
     'published': {
-        'width_mm': V(542, 'pub', 'raw/pages/hercules_product-page.txt', '"Body: 21.3 x 11.7 x 2.8\u201d / 54.2 x 29.6 x 7 cm"; the manual p.4 says 54 cm'),
-        'depth_mm': V(296, 'pub', 'raw/pages/hercules_product-page.txt'),
+        'width_mm': V(542, '3p', 'raw/pages/retailer_guitarcenter.txt', 'Guitar Center spec list: "Dimensions (WxHxD): 21.3\" (54.2 cm) x 2.8\" (7 cm) x 11.7\" (29.6 cm)"; the same on Musician\'s Friend and the Gear4music blog, Thomann 542 mm; the manual p.4 says 54 cm. The maker product page first cited was removed 2026-12-18 (fetched past a block)'),
+        'depth_mm': V(296, '3p', 'raw/pages/retailer_guitarcenter.txt', 'also Musician\'s Friend, Gear4music blog, Andertons; Thomann 296 mm'),
         'height_mm': [V(56, 'pub', MAN + '#page=4', 'feet retracted (folded in); 91 mm with feet extended'),
-                      V(70, 'pub', 'raw/pages/hercules_product-page.txt', '"Body ... 7 cm"; also hercules-shop_en-gb, Guitar Center, Musician\'s Friend, Gear4music, Thomann (70 mm) and the shop render callout shop_djcontrolinpulse500_main2.jpg, which spans the front view with its knobs'),
+                      V(70, '3p', 'raw/pages/retailer_guitarcenter.txt', '"2.8\" (7 cm)"; also Musician\'s Friend, Gear4music and Thomann (70 mm)'),
                       V(57, '3p', 'raw/pages/retailer_andertons_silver.txt', 'Silver Edition page: 54 x 29.6 x 5.7 cm')],
-        'height_feet_extended_mm': [V(91, 'pub', MAN + '#page=4'), V(80, 'pub', 'raw/pages/hercules_product-page.txt', '"3.1\u201d / 8 cm tall with its feet extended"')],
-        'weight_kg': V(3.2, 'pub', MAN + '#page=4', '7.1 lb; the product page says 7 lb / 3.2 kg'),
+        'height_feet_extended_mm': [V(91, 'pub', MAN + '#page=4'), V(80, '3p', 'raw/pages/retailer_amazon.txt', 'maker text on the Amazon listing: "3.1\u201d / 8 cm tall with its feet extended"')],
+        'weight_kg': V(3.2, 'pub', MAN + '#page=4', '7.1 lb; retailers say 7 lb / 3.2 kg'),
         'conflicts': [
-            'Height: 5.6 cm feet retracted / 9.1 cm feet extended (maker manual p.4; Guitar Center and Musician\'s Friend spec lists repeat 2.2"), 7 cm "Body" (maker product page, maker shop, Guitar Center, Musician\'s Friend, Gear4music, Thomann 70 mm), 5.7 cm (Andertons, Silver Edition), 8 cm feet extended (maker product page). Measured here: body 44.2 mm + folded feet about 2 mm = top face 46.2 mm; tallest part (browse encoder) about 21 mm above that = about 67 mm, which sits between 56 and 70. The 56 mm figure cannot include the knobs.',
-            'Width: 54.2 cm (maker page, shop, retailers, Thomann 542 mm), 54 cm (maker manual), 540 mm (bonedo). The model uses 542.0 mm.',
+            'Height: 5.6 cm feet retracted / 9.1 cm feet extended (maker manual p.4; Guitar Center and Musician\'s Friend spec lists repeat 2.2"), 7 cm "Body" (Guitar Center, Musician\'s Friend, Gear4music, Thomann 70 mm), 5.7 cm (Andertons, Silver Edition), 8 cm feet extended (maker text on the Amazon listing). Measured here: body 44.2 mm + folded feet about 2 mm = top face 46.2 mm; tallest part (browse encoder) about 21 mm above that = about 67 mm, which sits between 56 and 70. The 56 mm figure cannot include the knobs.',
+            'Width: 54.2 cm (Guitar Center, Musician\'s Friend, Gear4music, Amazon; Thomann 542 mm), 54 cm (maker manual), 540 mm (bonedo). The model uses 542.0 mm.',
             'Depth: 29.6 cm everywhere (Thomann 296 mm), 300 mm (bonedo). The top face measures 289.0 mm on the measuring render when scaled by 542 mm width (render, manual drawing and Thomann top photo all give a 1.87 width/depth ratio); the underside photo gives 1.833 (= 542 / 296). So the base is probably 296 mm deep and the top face about 289 mm; where the 7 mm goes (front lip, rear overhang or chamfers) is not visible in any straight view. The model uses 289.0 mm for the whole box.',
-            'Jog: 14 cm (maker), 140 mm at the bottom and 115 mm at the top (Digital DJ Tips), about 140 mm bottom and a good 120 mm top (bonedo). Measured: 140.9 mm platter base, 117.0 mm top, 158.3 mm outer silver bevel ring.',
-            'Weight: 3.2 kg / 7 lb (maker page and retailers), 7.1 lb (manual); 11.6 lb on Amazon and Digital DJ Tips is probably the boxed weight.']},
+            'Jog: 14 cm / 5.5" (retailer spec lists and the Amazon listing), 140 mm at the bottom and 115 mm at the top (Digital DJ Tips), about 140 mm bottom and a good 120 mm top (bonedo). Measured: 140.9 mm platter base, 117.0 mm top, 158.3 mm outer silver bevel ring.',
+            'Weight: 3.2 kg / 7 lb (retailers), 7.1 lb (manual); 11.6 lb on Amazon and Digital DJ Tips is probably the boxed weight.']},
     'measured': {
-        'top_face_width_mm': V(542.0, 'pub', 'raw/pages/hercules_product-page.txt', 'the measuring render is scaled by this width'),
+        'top_face_width_mm': V(542.0, '3p', 'raw/pages/retailer_guitarcenter.txt', 'the measuring render is scaled by this width (54.2 cm on the retailer spec lists; 54 cm in the manual)'),
         'top_face_depth_mm': V(289.0, 'photo', TOPSRC, 'rear edge y = 174.5 px, front top edge about 1027 px at 2.9511 px/mm'),
         'top_face_above_desk_mm': V(TOP_Z, 'photo', 'raw/photos-retailer/thomann_15207645_800.jpg; raw/photos-retailer/thomann_15197068_800.jpg',
                                     'body 44.2 mm tall on both square-on front photos (785 px = 542 mm) plus about 2 mm of folded feet'),
@@ -407,7 +407,7 @@ body = {
              'note': 'feet extended, the base lights up (render serato_front-xl, ddjt photos)'},
     'underside': {'screws': V(16, 'photo', 'raw/photos-retailer/thomann_15197063_800.jpg', 'about 16 screw holes'),
                   'label': {'text': ['maker label with FC, CE, EAC and WEEE marks, serial bar code', 'GUILLEMOT CORPORATION'], 'rect_mm': [233, 125, 312, 175], 'c': 'photo'},
-                  'finish': V('black plastic over a metal backing plate', 'pub', 'raw/pages/hercules_product-page.txt', '"a sturdy metal backing plate"'),
+                  'finish': V('black plastic over a metal backing plate', '3p', 'raw/pages/news_rekkerd.txt', '"sturdy metal backing plate on the mixer" (maker text on Rekkerd and the Amazon listing)'),
                   'grip_recesses': 'both ends, y about 95-205 mm'},
     'side_insets': [{'face': 'left', 'y0': 95.0, 'y1': 200.0, 'z0': 9.0, 'z1': 15.0, 'r_top': 2.0, 'holds': [], 'c': 'est', 'note': 'grip groove'},
                     {'face': 'right', 'y0': 95.0, 'y1': 200.0, 'z0': 9.0, 'z1': 15.0, 'r_top': 2.0, 'holds': [], 'c': 'est', 'note': 'grip groove'}],
@@ -418,7 +418,7 @@ body = {
 materials = [
     {'part': 'chassis', 'material': V('plastic, anthracite', '3p', 'raw/pages/review_bonedo-de.txt', '"Das Chassis besteht aus anthrazitfarbenem Kunststoff"'), 'finish': 'matte black', 'color': '#1a1a1c'},
     {'part': 'mixer faceplate', 'material': V('metal', '3p', 'raw/pages/review_crossfader.txt', '"metal faceplate on the mixer"; also Digital DJ Tips, Gear4music, Magnetic Mag'), 'finish': 'dark grey, Filter/FX area brushed silver', 'color': '#1d1d20'},
-    {'part': 'base', 'material': V('metal backing plate', 'pub', 'raw/pages/hercules_product-page.txt'), 'finish': 'black', 'color': '#161618'},
+    {'part': 'base', 'material': V('metal backing plate', '3p', 'raw/pages/news_rekkerd.txt', 'maker text quoted by Rekkerd and the Amazon listing'), 'finish': 'black', 'color': '#161618'},
     {'part': 'knobs', 'material': V('plastic caps on aluminium shafts', '3p', 'raw/pages/review_bonedo-de.txt', '"Potis auf Aluminiumstiften"'), 'finish': 'black ribbed, white pointer line', 'color': '#18191b'},
     {'part': 'keys', 'material': V('rubber-feel plastic', 'est', TOPSRC), 'finish': 'dark grey caps, white legends; CUE and PLAY framed in orange / green light', 'color': KEY_GREY},
     {'part': 'pads', 'material': V('silicone, RGB backlit', 'est', TOPSRC), 'finish': 'translucent', 'color': '#2f5bff'},
@@ -429,11 +429,11 @@ materials = [
 specs = {
     'release': [V('2020-07-03 (available), announced June 2020', '3p', 'raw/pages/news_rekkerd.txt', '"commercially available on July 3rd, 2020"')],
     'price': [V('USD 299.99 (recommended retail)', '3p', 'raw/pages/news_rekkerd.txt'), V('USD 489.99 Silver Edition', '3p', 'raw/pages/retailer_musiciansfriend_silver-edition.txt')],
-    'software': [V('Serato DJ Lite (included)', 'pub', 'raw/pages/hercules_product-page.txt'), V('Serato DJ Pro (paid upgrade)', 'pub', 'raw/pages/hercules_product-page.txt'),
-                 V('DJUCED (included)', 'pub', 'raw/pages/hercules_product-page.txt'), V('VirtualDJ and Mixxx mappings', '3p', 'raw/pages/virtualdj_index.txt; raw/pages/mixxx_manual_inpulse500.txt')],
+    'software': [V('Serato DJ Lite (included)', '3p', 'raw/pages/serato_hardware-page.txt', 'Serato: "This hardware unlocks Serato DJ Lite for free"; also Thomann and Guitar Center'), V('Serato DJ Pro (paid upgrade)', '3p', 'raw/pages/serato_hardware-page.txt', 'Serato: "Paid upgrade to ... Serato DJ Pro"'),
+                 V('DJUCED (included)', '3p', 'raw/pages/retailer_thomann.txt', 'Thomann: "Includes Serato DJ Lite and DJUCED and USB cable"'), V('VirtualDJ and Mixxx mappings', '3p', 'raw/pages/virtualdj_index.txt; raw/pages/mixxx_manual_inpulse500.txt')],
     'decks': 2, 'channels': 2,
     'pads': V('16 RGB pads, 8 per deck, 21 x 21 mm measured; 4 mode keys per deck give 8 modes with Shift', 'pub', MAN + '#page=4', 'size measured on the render'),
-    'jog': {'touch': 'capacitive', 'diameter_mm': [V(140, 'pub', 'raw/pages/hercules_product-page.txt', '5.5" / 14 cm'), V(140.9, 'photo', TOPSRC, 'platter base; top 117.0 mm'),
+    'jog': {'touch': 'capacitive', 'diameter_mm': [V(140, '3p', 'raw/pages/retailer_guitarcenter.txt', '5.5" (Guitar Center, Musician\'s Friend, Gear4music blog); 14 cm on the Amazon listing; 140 mm LDLC'), V(140.9, 'photo', TOPSRC, 'platter base; top 117.0 mm'),
                                                    V('140 bottom / 115 top', '3p', 'raw/pages/review_digitaldjtips.txt'), V('about 140 bottom / a good 120 top', '3p', 'raw/pages/review_bonedo-de.txt')]},
     'faders': {'channel_mm': V(40, '3p', 'raw/pages/review_bonedo-de.txt', '"zwei ebenso lange Linefader"'), 'crossfader_mm': V(40, '3p', 'raw/pages/review_bonedo-de.txt', 'switchable curve, 3 positions'),
                'pitch_scale_mm': V(55.9, 'photo', TOPSRC, 'printed scale; travel not published'), 'pitch_ranges': V('8 / 16 / 50 %', 'pub', MAN, 'Shift + QUANT')},
@@ -444,16 +444,16 @@ specs = {
               'inputs': ['mic: balanced 1/4" jack with volume, 2-band EQ and a 2-colour ring meter (hardware)', 'aux: 2 x RCA + 1/8" mini-jack with volume and filter (hardware)']},
     'power': V('USB bus power (USB-B)', 'pub', MAN + '#page=4'),
     'counts': V('52 buttons, 18 rotary controls, 3 push encoders, 5 faders', '3p', 'raw/pages/review_bonedo-de.txt', 'this dossier lists 53 keys and pads (bonedo may not count one), 18 knobs, 3 encoders, 5 faders'),
-    'box_contents': [V('controller, USB cable, quick start guide, warranty leaflet', 'pub', MAN), V('braided USB cable, Serato DJ Lite and DJUCED licences', 'pub', 'raw/pages/hercules_product-page.txt')]}
+    'box_contents': [V('controller, USB cable, quick start guide, warranty leaflet', 'pub', MAN), V('USB cable, Serato DJ Lite and DJUCED', '3p', 'raw/pages/retailer_thomann.txt', 'Thomann: "Includes Serato DJ Lite and DJUCED and USB cable"; Andertons lists a braided USB cable for the Silver Edition')]}
 
 io = [{'panel': 'rear', 'id': c['id'], 'type': c['style'], 'role': c['name'], 'count': 1} for c in rear['controls']] + \
      [{'panel': 'front', 'id': c['id'], 'type': c['style'], 'role': c['name'], 'count': 1} for c in front['controls']]
 
 internals = {'known': ['USB-MIDI controller with a built-in 2-in / 4-out audio interface, 24 bit / 44.1 kHz (manual; bonedo names AKM Velvet Sound converters).',
                        'Mic, aux, master and headphone level controls are analogue hardware functions (manual).',
-                       'Pots on aluminium shafts (bonedo).', 'Metal base plate (maker) and metal mixer faceplate (reviews).',
+                       'Pots on aluminium shafts (bonedo).', 'Metal backing plate (maker text on Rekkerd and Amazon) and metal mixer faceplate (reviews).',
                        'No radio, USB only; the base label shows FC, CE and EAC marks (photo).',
-                       'Jog friction is set inside; Hercules support sends opening instructions on request (forum text, raw/pages/forum_*.txt).'],
+                       'Jog friction is set inside by tension screws (VirtualDJ forum, raw/pages/forum_virtualdj_right-jog-slower.txt); no opening instructions were saved.'],
              'not_known': ['board layout and chip set', 'fader, pot and encoder part numbers', 'jog bearing and touch sensor design', 'what holds the fold-out feet'],
              'note': 'No teardown, service manual, parts list or FCC photos exist (raw/NOT-FOUND.md).'}
 
@@ -481,10 +481,10 @@ identity = {
     'item_no': None,
     'naming': 'Show as "in the style of a 2-deck DJ controller"; never as the maker\'s or as affiliated.',
     'variants': [
-        {'name': 'DJControl Inpulse 500 Silver Edition', 'c': 'pub', 'src': 'raw/pages/hercules_product-page_silver-edition.txt; raw/pages/hercules-shop_en-gb_silver-edition.txt',
-         'differs': 'silver-coloured finishes (silver mixer faceplate and jog trim in the photos), includes a transport bag and a DJUCED Pro licence (plus Serato DJ Lite); same chassis, controls and I/O as far as the saved pages and photos show. Retail USD 489.99 (Musician\'s Friend). Andertons lists it at 54 x 29.6 x 5.7 cm, 3.2 kg.'},
-        {'name': 'Gold Edition (2021, 1,000 numbered units) and other colourways', 'c': 'pub', 'src': 'raw/manuals/PR_DJControlInpulse500GOLDEDITION_EN.pdf; raw/NOT-FOUND.md',
-         'differs': 'colour only, per the press release; not measured'}],
+        {'name': 'DJControl Inpulse 500 Silver Edition', 'c': '3p', 'src': 'raw/pages/retailer_musiciansfriend_silver-edition.txt; raw/pages/retailer_andertons_silver.txt; raw/pages/retailer_long-mcquade_silver-edition.txt',
+         'differs': 'silver-coloured finishes (silver metal faceplate and jog trim in the photos), includes a DJUCED Pro licence (plus Serato DJ Lite); same chassis, controls and I/O as far as the saved pages and photos show. Retail USD 489.99 (Musician\'s Friend). Andertons lists it at 54 x 29.6 x 5.7 cm, 3.2 kg.'},
+        {'name': 'Gold Edition (2021, 1,000 numbered units) and other colourways', 'c': 'est', 'src': None, 'note': 'known only from the maker press release, which was removed 2026-12-18 (fetched past a block); no other saved source mentions it',
+         'differs': 'colour only (not re-checked); not measured'}],
     'sibling': 'Inpulse 300 / 200 (smaller units of the same family)'}
 
 dossier = {

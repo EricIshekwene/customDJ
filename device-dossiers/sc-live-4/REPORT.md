@@ -4,7 +4,7 @@ Verdict: every visible control is in the dossier. All 137 top controls were meas
 
 ## Got
 - Manuals: every revision of the combined user guide that covers this unit (v2.3.3 to v5.4.0, 15 files). Page 23 is a vector top drawing with about 15,360 paths. Page 27 has raster front and rear views with callouts. Pages 107 and 108 hold the technical data.
-- 363 saved files: 15 manuals, 59 web pages, 18 maker images, 87 retailer photos (including one underside photo), 131 other photos, 37 diagrams and 16 spare-part photos. 67 more links are recorded.
+- 308 saved files: 15 manuals, 58 web pages, 18 maker images, 87 retailer photos (including one underside photo), 77 other photos, 37 diagrams and 16 spare-part photos. 67 more links are recorded. 55 Reverb files (54 listing photos and one page) were removed on 2026-12-18 because Reverb refused plain requests and they came through a headless load (raw/NOT-FOUND.md); no value, camera or comparison used them.
 - Published specs:
   - size 718.8 x 403.9 x 99.1 mm (28.3 x 15.9 x 3.9 in);
   - weight 12.8 lb / 5.8 kg (guide p.108);
@@ -32,7 +32,7 @@ Verdict: every visible control is in the dossier. All 137 top controls were meas
 - No published fader travel.
 - The rear view on page 27 is raster only.
 - Most cap heights are estimates.
-- Weight is not settled: 12.8 lb (maker, guide p.108, Thomann, Guitar Center, Reverb) against 13.6 lb (Amazon "Item Weight"). Both are kept side by side.
+- Weight is not settled: 12.8 lb (maker, guide p.108, Thomann, Guitar Center) against 13.6 lb (Amazon "Item Weight"). Both are kept side by side.
 
 ## Checks
 The drawing was scaled so its width equals the published 718.8 mm (1.405938 mm per pt). Published sizes compared with the scaled drawing:

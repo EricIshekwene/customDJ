@@ -6,9 +6,9 @@ import json, sys, os, copy, datetime
 DEV = sys.argv[1] if len(sys.argv) > 1 else '.'
 MAN = 'raw/manuals/DDJ_REV7_DRI1713D_manual_en.pdf'
 P12, P13, P106 = MAN + '#page=12', MAN + '#page=13', MAN + '#page=106'
-TOPR = 'raw/photos-official/press-render_via-zzounds_DDJ-REV7_prm_top_211206_842724-11ea4267e8172e92f8c2711c4468ca25.jpg'
-REARR = 'raw/photos-official/press-render_via-zzounds_DDJ-REV7_prm_rear_211206_842723-f2b355ea5e9936ab45417f90dfddc8d4.jpg'
-FRONTR = 'raw/photos-official/press-render_via-zzounds_DDJ-REV7_prm_front_211206_842723-ab2faa74381b761d290f3b1c3b36e953.jpg'
+TOPR = 'raw/photos-official/pioneerdj_ddj-rev7_4.png'  # zZounds press-render copies removed 2026-12-18 (fetched past a block)
+REARR = 'raw/photos-official/crossfader_DDJ-REV7_prm_rear_211206.png'
+FRONTR = 'raw/photos-official/pioneerdj_ddj-rev7_7.png'
 SIDEP = 'raw/photos-other/bonedo_04_Pioneer_DJ_Rev7_Seite.jpg'
 PAGE = 'raw/pages/pioneerdj_product_ddj-rev7.txt'
 W, D, TOP = 732.0, 362.0, 62.0
@@ -42,7 +42,7 @@ def deck(n):
                frame={'outer': [16.95, 11.45, 146.05, 36.55], 'inner': [20.9, 13.9, 142.1, 34.1], 'note': 'dark recessed frame around the slot'},
                h=8.0, shape='slot', style='pitch_horizontal', orientation='horizontal',
                function='tempo; minus at the left, plus at the right (battle layout, slider turned 90 degrees and moved to the rear)',
-               part_no=V('DNK6682 (knob tempo, shared with DDJ-1000SRT)', '3p', 'raw/pages/avlgear_ddj-rev7_parts-list.txt'),
+               part_no=V(None, 'est', None, 'a part number (DNK6682 (knob tempo, shared with DDJ-1000SRT)) was read from an AVL Gear parts list that was fetched past a block and removed on 2026-12-18; not found in any other saved source'),
                cf=conf(h='photo', th=1.0), notes='cap height 8.0 mm from the maker rear render (6.21 px/mm); travel about 100 mm from the printed scale (100.5 mm)'))
     c.append(C(k('tempo_range'), s, 'button', 'TEMPO RANGE', 'p41 #6', 23.5, 52.0, dia=9.0, hole_dia=11.58, h=1.5, shape='round',
                style='round metal_bezel unlit', cap_color='#1a1a1c', side_label=['', 'TEMPO RANGE'], function='tempo range 6/10/16 %/WIDE'))
@@ -102,7 +102,7 @@ def deck(n):
                notes='drawing circles: 238.65 (shadow), 209.0, 203.57, 181.37, 178.4, 176.24, 173.0; grooves every 2 mm from 94.13 to 168.13 dia; front view: base 207 wide at z 62.1-63.7, ~45 deg slope to a flat top 16.5 mm above the face for r <= 88'))
     c.append(C(k('stop_time'), s, 'knob', 'STOP TIME', 'p41 #13', 205.63, 136.46, dia=12.0, skirt_dia=13.2, h=11.0, shape='round',
                style='knob_pointer', label='STOP TIME', scale={'dots': 7}, cf=conf(h='est', th=3.0),
-               function='brake / start time of the platter', part_no=V('DAA1463', '3p', 'raw/pages/avlgear_ddj-rev7_parts-list.txt')))
+               function='brake / start time of the platter', part_no=V(None, 'est', None, 'a part number (DAA1463) was read from an AVL Gear parts list that was fetched past a block and removed on 2026-12-18; not found in any other saved source')))
     c.append(C(k('pitch_bend_minus'), s, 'button', 'PITCH BEND - (WAVEFORM ZOOM -)', 'p41 #9', 27.04, 342.99, w=12.41, d=5.01, h=1.5,
                hole={'w': 13.0, 'd': 7.63}, shape='rounded_rect', style='dark_text', light=WHITE, cap_text='-'))
     c.append(C(k('pitch_bend_plus'), s, 'button', 'PITCH BEND + (WAVEFORM ZOOM +)', 'p41 #9', 46.04, 342.99, w=12.41, d=5.01, h=1.5,
@@ -141,10 +141,10 @@ def mixer():
                    cf=conf(h='est', th=2.0), notes='3-position slide switch, travel across x; lever drawn at the left (drawing) but rests in the middle in the render'))
         c.append(C(k('trim'), s, 'knob', 'TRIM, channel %d' % ch, 'p69 #3', m(263.0), 46.5, dia=13.11, h=15.5, shape='round',
                    style='knob_pointer metal', body_color='#707175', label='TRIM', side_label=['-inf', '+9'], scale={'dots': 11},
-                   part_no=V('DAA1464', '3p', 'raw/pages/avlgear_ddj-rev7_parts-list.txt'), cf=conf(h='est', th=2.5)))
+                   part_no=V(None, 'est', None, 'a part number (DAA1464) was read from an AVL Gear parts list that was fetched past a block and removed on 2026-12-18; not found in any other saved source'), cf=conf(h='est', th=2.5)))
         c.append(C(k('filter'), s, 'knob', 'FILTER, channel %d' % ch, 'p81 #1', m(263.0), 70.7, dia=14.4, skirt_dia=15.0, h=18.2, shape='round',
                    style='knob_pointer chrome metal', label='FILTER', side_label=['LPF', 'HPF'], scale={'arc': True, 'centre_mark': True, 'gap_mm': 2.4},
-                   part_no=V('DAA1320 (shared with DJM-900SRT / DJM-S11)', '3p', 'raw/pages/avlgear_ddj-rev7_parts-list.txt'),
+                   part_no=V(None, 'est', None, 'a part number (DAA1320 (shared with DJM-900SRT / DJM-S11)) was read from an AVL Gear parts list that was fetched past a block and removed on 2026-12-18; not found in any other saved source'),
                    cf=conf(h='drw', th=0.8), notes='chrome knurled cap; tallest of the trim/filter column in the front view (80.2 mm above the desk)'))
         for nm, yy, lab in (('eq_hi', 22.0, 'HI'), ('eq_mid', 46.5, 'MID'), ('eq_low', 71.0, 'LOW')):
             c.append(C(k(nm), s, 'knob', '%s EQ, channel %d' % (lab, ch), 'p69 #2', m(303.0), yy, dia=14.6, skirt_dia=16.0, h=20.4, shape='round',
@@ -159,7 +159,7 @@ def mixer():
         c.append(C(k('fx_lever'), s, 'paddle_lever', 'Effect lever, channel %d (LOCK ON / off / ON)' % ch, 'p84 #3', m(316.0), 115.35,
                    w=23.9, d=6.7, h=14.7, cap={'color': '#3a3b3e'}, light='#0080ff', housing={'rect': [m(303.0) if ch == 1 else m(329.0), 104.2, m(329.0) if ch == 1 else m(303.0), 124.0]},
                    shape='paddle', style='paddle_lever', function='up: effect locked on; centre: off; down (toward the DJ): momentary on',
-                   part_no=V('DAC3081 (knob lever effect, shared with DJM-S11)', '3p', 'raw/pages/avlgear_ddj-rev7_parts-list.txt'),
+                   part_no=V(None, 'est', None, 'a part number (DAC3081 (knob lever effect, shared with DJM-S11)) was read from an AVL Gear parts list that was fetched past a block and removed on 2026-12-18; not found in any other saved source'),
                    cf=conf(h='drw', th=1.0), notes='front view: lever cap top 76.7 mm above the desk; housing frame 26.0 x 19.8 mm'))
         c.append(C(k('param1_left'), s, 'button', 'PARAMETER 1 < (PARAMETER 2 <), deck %d' % ch, 'p49 #1', m(248.5) if ch == 1 else 469.0, 137.0, w=8.5, d=6.4, h=1.5,
                    hole={'w': 10.8, 'd': 7.0}, shape='rounded_rect', style='dark_icon', light=ORANGE, cap_icon='arrow_left'))
@@ -182,17 +182,17 @@ def mixer():
                    cap={'w': 20.87, 'd': 11.84, 'h': 16.2, 'color': '#b4b6ba', 'finish': 'chrome', 'shape': 'flat', 'line_color': '#3a3a3a'},
                    scale={'x0': m(337.61) if ch == 2 else 311.39, 'x1': m(311.39) if ch == 2 else 337.61, 'y0': 250.0, 'y1': 290.0, 'ticks': 11, 'lines': True},
                    h=16.2, shape='slot', style='channel_fader', orientation='vertical', function='channel volume',
-                   part_no=V('DAC3233 (knob fader, shared with DJM-S11 / S9)', '3p', 'raw/pages/avlgear_ddj-rev7_parts-list.txt'),
+                   part_no=V(None, 'est', None, 'a part number (DAC3233 (knob fader, shared with DJM-S11 / S9)) was read from an AVL Gear parts list that was fetched past a block and removed on 2026-12-18; not found in any other saved source'),
                    notes='cap drawn at the bottom (y 290.22) in the manual drawing; placed at y 270 as in the maker top render; scale lines every 4 mm (40 mm)'))
     c.append(C('mixer.booth_level', s, 'knob', 'BOOTH LEVEL', 'p75 #1', 346.0, 22.0, dia=14.7, skirt_dia=18.27, h=16.5, shape='round',
                style='knob_pointer', label='BOOTH LEVEL', side_label=['-inf', '0'], scale={'dots': 11}))
     c.append(C('mixer.master_level', s, 'knob', 'MASTER LEVEL', 'p69 #8', 386.0, 22.0, dia=14.7, skirt_dia=18.27, h=16.5, shape='round',
                style='knob_pointer', label='MASTER LEVEL', side_label=['-inf', '+5dB'], scale={'dots': 11},
-               part_no=V('DAA1435', '3p', 'raw/pages/avlgear_ddj-rev7_parts-list.txt')))
+               part_no=V(None, 'est', None, 'a part number (DAA1435) was read from an AVL Gear parts list that was fetched past a block and removed on 2026-12-18; not found in any other saved source')))
     c.append(C('mixer.fx_display', s, 'display', 'Effect section display (OLED)', 'p84 #1', 366.0, 61.15, w=38.1, d=15.8, h=0.6,
                screen={'x': 366.0, 'y': 61.15, 'w': 33.5, 'd': 11.5}, style='oled', accent='#e8e8ec',
                cf=conf(size='drw', h='est'), notes='frame 38.1 x 15.8 mm drawn; the lit area (33.5 x 11.5) is an estimate from the render. Our own generic content.',
-               part_no=V('DWX4595 (oled assembly)', '3p', 'raw/pages/avlgear_ddj-rev7_parts-list.txt')))
+               part_no=V(None, 'est', None, 'a part number (DWX4595 (oled assembly)) was read from an AVL Gear parts list that was fetched past a block and removed on 2026-12-18; not found in any other saved source')))
     c.append(C('mixer.beat_left', s, 'button', 'Beat < (PARAMETER <)', 'p85 #6', 346.6, 81.25, w=13.0, d=7.4, h=1.5, hole={'w': 15.65, 'd': 9.3},
                shape='rounded_rect', style='dark_icon', light=WHITE, cap_icon='arrow_left'))
     c.append(C('mixer.tap', s, 'button', 'TAP (AUTO BPM)', 'p85 #7', 366.0, 81.25, w=13.0, d=7.4, h=1.5, hole={'w': 15.65, 'd': 9.3},
@@ -202,7 +202,7 @@ def mixer():
     c.append(C('mixer.level_depth', s, 'knob', 'LEVEL/DEPTH', 'p85 #5', 366.0, 114.0, dia=14.7, skirt_dia=16.0, h=16.5, shape='round',
                style='knob_pointer', label='LEVEL / DEPTH', side_label=['MIN', 'MAX'], scale={'dots': 11}))
     c.append(C('mixer.shift', s, 'button', 'SHIFT', 'p49 #3', 366.0, 139.0, w=13.81, d=5.0, h=1.5, hole={'w': 21.65, 'd': 9.65},
-               shape='rounded_rect', style='lit_full', light='#b8b8bc', cap_text='SHIFT', part_no=V('DAC3602', '3p', 'raw/pages/avlgear_ddj-rev7_parts-list.txt')))
+               shape='rounded_rect', style='lit_full', light='#b8b8bc', cap_text='SHIFT', part_no=V(None, 'est', None, 'a part number (DAC3602) was read from an AVL Gear parts list that was fetched past a block and removed on 2026-12-18; not found in any other saved source')))
     c.append(C('mixer.sampler_volume', s, 'knob', 'SAMPLER VOLUME', 'p49 #4', 254.01, 239.02, dia=12.0, skirt_dia=13.52, h=14.2, shape='round',
                style='knob_pointer', label='SAMPLER VOLUME', side_label=['-inf', '0'], scale={'dots': 7}))
     c.append(C('mixer.smooth_echo', s, 'button', 'SMOOTH ECHO ON (SAMPLER FX)', 'p95 #1', 254.0, 263.6, w=10.2, d=5.8, h=1.5, hole={'w': 13.2, 'd': 8.8},
@@ -218,11 +218,11 @@ def mixer():
                cap={'w': 11.8, 'd': 20.8, 'h': 16.2, 'color': '#b4b6ba', 'finish': 'chrome', 'shape': 'flat', 'line_color': '#3a3a3a'},
                scale={'x0': 344.03, 'x1': 387.97, 'y0': 319.88, 'y1': 346.11, 'ticks': 3, 'lines': True},
                h=16.2, shape='slot', style='crossfader', orientation='horizontal', mechanism='magnetic, contact-free (maker: MAGVEL FADER PRO)',
-               part_no=V('DEA1095 slider / DNH3211 lever', '3p', 'raw/pages/avlgear_ddj-rev7_parts-list.txt'),
+               part_no=V(None, 'est', None, 'a part number (DEA1095 slider / DNH3211 lever) was read from an AVL Gear parts list that was fetched past a block and removed on 2026-12-18; not found in any other saved source'),
                cf=conf(h='est', th=1.5), notes='cap drawn at the left end; placed in the centre as in the maker render; cap height taken as the channel fader caps; travel ~44 mm between the outer scale lines'))
     c.append(C('mixer.hp_level', s, 'knob', 'Headphones LEVEL', 'p74 #1', 453.99, 239.02, dia=12.0, skirt_dia=13.09, h=14.2, shape='round',
                style='knob_pointer', label='LEVEL', side_label=['-inf', '0'], scale={'dots': 7},
-               part_no=V('DAA1346', '3p', 'raw/pages/avlgear_ddj-rev7_parts-list.txt')))
+               part_no=V(None, 'est', None, 'a part number (DAA1346) was read from an AVL Gear parts list that was fetched past a block and removed on 2026-12-18; not found in any other saved source')))
     c.append(C('mixer.hp_mix', s, 'knob', 'Headphones MIX', 'p74 #2', 478.0, 239.02, dia=12.0, skirt_dia=13.09, h=14.2, shape='round',
                style='knob_pointer', label='MIX', side_label=['CUE', 'MASTER'], scale={'dots': 7}, notes='drawn outline 14.84 includes the scale'))
     c.append(C('mixer.hp_cue_fader', s, 'crossfader', 'Headphones cue fader (CH1 / CH2)', 'p74 #3', 478.0, 260.08,
@@ -230,7 +230,7 @@ def mixer():
                cap={'w': 6.98, 'd': 10.44, 'h': 10.0, 'color': '#a9abaf', 'finish': 'chrome', 'shape': 'flat', 'line_color': '#3a3a3a'},
                scale={'x0': 466.4, 'x1': 489.6, 'y0': 255.0, 'y1': 265.2, 'ticks': 3, 'lines': True},
                h=10.0, shape='slot', style='mini_fader', orientation='horizontal', cf=conf(h='est', th=3.0),
-               part_no=V('DCV1014 control / DAC3088 knob', '3p', 'raw/pages/avlgear_ddj-rev7_parts-list.txt')))
+               part_no=V(None, 'est', None, 'a part number (DCV1014 control / DAC3088 knob) was read from an AVL Gear parts list that was fetched past a block and removed on 2026-12-18; not found in any other saved source')))
     return [o for o in c if o]
 
 # ------------------------------------------------------------------ prints on the top
@@ -440,7 +440,7 @@ dossier = {
     'body': {
         'published': {'width_mm': pub(732.0), 'depth_mm': pub(382.2), 'height_mm': pub(82.4), 'weight_kg': pub(10.7, '23.6 lbs'),
                       'also': [V('732.0 x 382.2 x 82.4 mm, 10.7 kg', 'pub', PAGE), V('732 x 382 mm, depth (height) 82 mm, 10.7 kg', '3p', 'raw/pages/bonedo_test_de.txt')],
-                      'conflicts': ['Jog size: "7-inch" (maker) is the platter top; the die-cast platter is 207 mm (manual p.107) and the slip sheets 174 mm (manual p.104) or 175 mm (maker support page). Reverb lists 175 mm (top plate) and 207 mm (platter).',
+                      'conflicts': ['Jog size: "7-inch" (maker) is the platter top; the die-cast platter is 207 mm (manual p.107) and the slip sheets 174 mm (manual p.104) or 175 mm (maker support page).',
                                     'Tempo slider length: 60 mm (thedjshop) vs about 100 mm (printed scale 100.5 mm on the drawing; slot 106.4 mm). The drawing is CAD-exact, so 60 mm looks wrong.',
                                     'Pads: bonedo writes "250 x 200 mm" (clearly 25 x 20 mm meant); the drawing gives caps 23.87 x 19.37 mm in 26.4 x 21.9 mm openings.',
                                     'FX display: bonedo writes "350 x 100 mm" (35 x 10 mm meant); the drawing gives a 38.1 x 15.8 mm frame.',
@@ -532,11 +532,9 @@ dossier = {
         'known': ['Motor: servo direct drive, 3-phase brushless DC, electronic brake, starting torque 0.18 N m (manual p.107).',
                   'Platter: aluminium die-cast, 207 mm; only the outer ring turns, the screen in the centre is fixed; a plastic ring under the top plate carries the position tooth (djtechtools).',
                   'Top plate: removable acrylic with groove texture over 2 slip sheets (OD 174 / ID 135 mm, < 1.6 mm, manual p.104; support page says OD 175).',
-                  'Strobe-style dots on the platter rim, no strobe lamp (bonedo).',
-                  'Parts list (avlgear, compiled from listings): motor assembly DWX4580, jog platter DNS1233, JLCD assembly DWX4579, jog window DAH3368, jog window base DNK7015, LCD jog wheel DWX4567 (shared with DDJ-FLX10), OLED assembly DWX4595, level meter LVLM DWX4596, crossfader DEA1095, MAIN DWX4571, PADB DWX4572.',
-                  'Boards named in the flex-cable list: MAIN, DCMC, AOUT, HPJK, AUXB, RLY1, RLY2, JLCD, ENCV, ENCP1, ENCP2, DCK1R/F, DCK2R/F, MIXB, SMPL, HPMX, PADB, LVLM, MICS, FDC1, FDC2, CHF1/2, CRFD, OLED, JOGCC.'],
-        'not_known': ['chassis material and wall thickness', 'motor and bearing dimensions', 'screw count and underside layout', 'feet positions in y'],
-        'src': ['raw/pages/avlgear_ddj-rev7_parts-list.txt', 'raw/pages/djtechtools_2022_launch-article.txt', 'raw/pages/bonedo_test_de.txt', MAN],
+                  'Strobe-style dots on the platter rim, no strobe lamp (bonedo).'],
+        'not_known': ['service part numbers and board names: the AVL Gear parts list that gave them was fetched past a block and removed on 2026-12-18', 'chassis material and wall thickness', 'motor and bearing dimensions', 'screw count and underside layout', 'feet positions in y'],
+        'src': ['raw/pages/djtechtools_2022_launch-article.txt', 'raw/pages/bonedo_test_de.txt', MAN],
         'photos': ['raw/internals/digitaldjtips_slipsheets_top-plate-removed.jpg', 'raw/internals/djtechtools_IMG_6984_top-plate-removed.jpeg'],
     },
     'models_3d': {'exact': None, 'nearest': [{'name': 'Pioneer Rev 7 Controller (Sketchfab, by DDman1000)', 'downloadable': False, 'used': False, 'note': 'recorded only; never imported, converted or traced'}],

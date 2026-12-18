@@ -3,9 +3,10 @@ usage: python3 -I tools/build_dossier.py  (run from the device folder)"""
 import json, math, os, datetime
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GC = 'raw/photos-retailer/guitarcenter_L47964000000000-00-2000.jpg'          # maker top render (orthographic), 4.3861 px/mm
+GC = 'raw/photos-retailer/perfectcircuit_Technics_SL-1200MK7Black_01.jpg'   # maker black top render (orthographic), Perfect Circuit copy, 2.2440 px/mm, top face from px (166.5, 105.5).
+# First measured on the Guitar Center copy (2000 px, 4.3861 px/mm), removed 2026-12-18 as fetched past a block; re-checked on this copy.
 SIL = 'raw/photos-official/stereonet_direct_drive_turntable_system_sl_1200mk7s_03__large_full.jpg'  # silver top render, 2.3322 px/mm
-GC_FRONT = 'raw/photos-retailer/guitarcenter_L47964000000000-02-2000.jpg'
+GC_FRONT = 'raw/photos-retailer/perfectcircuit_Technics_SL-1200MK7Black_04.jpg'   # maker front elevation, Perfect Circuit copy (the Guitar Center copy was removed)
 MAN = 'raw/manuals/SL1200MK7_TQBM0410_ENG_FRE.pdf'
 P8 = MAN + '#page=8'
 P23 = MAN + '#page=23'
@@ -95,7 +96,7 @@ ctrl(id='deck.platter', section='deck', type='turntable_platter', name='Turntabl
                       {'r_top_view': 157.4, 'count': 176, 'dot_mm': 1.6, 'reads': '+3.3 %'},
                       {'r_top_view': 160.4, 'count': 182, 'dot_mm': 3.2, 'reads': '0 %'},
                       {'r_top_view': 163.4, 'count': 188, 'dot_mm': 1.6, 'reads': '-3.3 %'}],
-             'c': 'photo', 'src': GC, 'note': 'counts by Fourier analysis of the dot rows in both maker top renders (same counts); their ratios match the printed legend +6.4 / +3.3 / 0 / -3.3 %; manual p20: four rows of strobe mirrors'},
+             'c': 'photo', 'src': GC, 'note': 'counts by Fourier analysis of the dot rows in both maker top renders (same counts; 171/176/182/188 again on the Perfect Circuit copy of the black one); their ratios match the printed legend +6.4 / +3.3 / 0 / -3.3 %; manual p20: four rows of strobe mirrors'},
      slipmat={'dia': 302.0, 'top_h': 11.85, 'thickness': 2.0, 'color': '#26272a', 'ring_r': 143.8, 'ring_color': '#55575c',
               'c': 'photo', 'src': GC, 'note': 'felt slipmat with a printed grey ring; the large maker logo on the mat is a brand_mark and is not drawn'},
      platter_color='#121214', dot_color='#d9dadd', chamfer_color='#c4c5c8',
@@ -137,7 +138,7 @@ ctrl(id='deck.ep_adaptor', section='deck', type='ep_adaptor', name='EP record ad
 ctrl(id='deck.power', section='deck', type='power_switch_knob', name='ON/OFF (power) knob', manual_ref='18', x=23.6, y=280.4, dia=28.0, top_dia=25.1, h=18.6,
      knurl_dia=25.0, base_dia=38.0, legend='OFF / ON (arrow) printed on the knurled ring',
      conf={'pos': 'photo', 'size': 'drw', 'h': 'drw', 'tol_mm': {'pos': 1.2, 'size': 0.4, 'h': 0.5}}, src=P8,
-     note='x: rear elevation 24.9 (drw), top renders 22.6 (black) and 23.4 (silver); y 280.4 (photo). Rotary push-free knob; the strobe light sits in its base')
+     note='x: rear elevation 24.9 (drw), top renders 23.6 (black, Perfect Circuit copy; 22.6 on the removed Guitar Center copy) and 23.4 (silver); y 280.4 (photo). Rotary push-free knob; the strobe light sits in its base')
 ctrl(id='deck.strobe_light', section='deck', type='strobe_light', name='Strobe light', manual_ref='20', x=44.5, y=277.0, w=4.0, d=18.0, h=6.0,
      arc={'centre': [23.6, 280.4], 'r': 21.5, 'from_deg': -30, 'to_deg': 18}, light='#ff2a1f',
      conf={'pos': 'photo', 'size': 'photo', 'tol_mm': {'pos': 1.5}}, src=GC, note='red (factory) or blue lens in the power-knob base facing the strobe dots; lit in the maker renders')
@@ -157,7 +158,7 @@ ctrl(id='pitch.range_x2', section='pitch', type='button', name='Pitch range sele
      style='unlit', hole={'w': 20.5, 'd': 8.7}, cap_text='×2', led={'x0': 421.3, 'x1': 427.8, 'y0': 167.8, 'y1': 170.0, 'lit': False}, light='#ff2a1f',
      conf={'pos': 'photo', 'size': 'photo', 'h': 'est', 'tol_mm': {'pos': 0.4, 'size': 0.4}}, src=GC, note='switches +-8 % / +-16 %; LED lights in x2 mode')
 ctrl(id='pitch.fader', section='pitch', type='pitch_fader', name='PITCH ADJ control', manual_ref='20', x=419.25, y=247.6, base_z=1.6,
-     slot={'x': 419.25, 'y0': 192.0, 'y1': 301.0, 'w': 3.6}, travel_mm=V(101.1, 'photo', GC, 'printed -8..+8 scale spans 101.1 mm; slot 109 mm'),
+     slot={'x': 419.25, 'y0': 192.0, 'y1': 301.0, 'w': 3.6}, travel_mm=V(100.0, 'photo', GC, 'printed -8..+8 squares 99.9 mm apart on the Perfect Circuit copy and 100.2 mm on the StereoNET silver render (101.1 first read on the removed Guitar Center copy); slot 109 mm. The drawn scale prints still span 101.1 mm, within 1.2 mm of the squares'),
      cap={'w': 17.6, 'd': 19.0, 'h': 9.0, 'color': '#141416', 'line': True, 'line_color': '#e8e8ea', 'shape': 'flat_ridge'},
      escutcheon={'rect': [410.0, 186.0, 430.2, 310.0], 'h': 1.6, 'color': '#1e1f22'},
      mechanism='contactless digital pitch control (coreless motor drive); centre 0 detent not stated', range=V('+-8 %, +-16 % (x2)', 'pub', P23),
@@ -250,32 +251,33 @@ body = {
             'Power supply: AC 120 V 60 Hz (North American manual p23) vs "AC 110 - 240 V, 60 Hz" (US spec sheet); regional units differ.',
             'Height 169 mm (maker) is with the dust cover closed; bonedo calls 453 x 169 x 353 the "Chassis". The body alone is 86.6 mm (drw).',
             'Tone arm pivot: concentric arm-base circles at (377.5, 89.0) give 216.1 mm pivot-to-spindle (published geometry 230 - 15 = 215 mm); the maker top render draws the rear half of the arm tube and the counterweight 5-9 mm further right (x 385-386, which would be 223 mm). The rear elevation (vector) puts the counterweight at x 379.6. We use the circle centre.',
-            'Power knob x: 24.9 (rear elevation) vs 22.6 / 23.4 (top renders): 23.6 used.',
+            'Power knob x: 24.9 (rear elevation) vs 23.6 / 23.4 (black and silver top renders): 23.6 used.',
             'Dust cover: the task brief mentions dust-cover hinges; the MK7 has none (lift-off cover, StereoNET, Positive Feedback, bonedo, manual p13).',
         ],
     },
     'measured': {
         'top_face_width_mm': V(453.0, 'pub', P23, 'scale reference for the drawing and renders'),
-        'top_face_depth_mm': V(352.8, 'photo', GC, 'maker top render scaled by the width: 352.8 (black), 352.3 (silver); published 353 used'),
+        'top_face_depth_mm': V(352.9, 'photo', GC, 'maker top render scaled by the width: 352.9 (black, Perfect Circuit copy; 352.8 on the removed Guitar Center copy), 352.3 (silver, StereoNET), 353.2 (silver, DJ Box); published 353 used'),
         'top_face_above_desk_mm': V(TOP, 'drw', P8, 'rear elevation: top plate top 86.6 mm above the insulator bottoms (feet at factory height)'),
         'top_plate_band_mm': V(10.46, 'drw', P8, 'aluminium die-cast top plate band z 76.15-86.62'),
         'lower_body': {'z0': 9.6, 'z1': 76.15, 'inset_per_side_mm': 0.77, 'c': 'drw', 'src': P8, 'note': 'ABS + 20 % glass-fibre lower cabinet, slightly inset under the top plate',
-                       'plinth': {'inset_mm': 7.0, 'z_top': 25.2, 'chamfer_top_z': 40.1, 'c': 'photo', 'src': GC_FRONT, 'note': 'maker front elevation: plain face 42.8 mm below the top, a lighter inward chamfer 13.7 mm, then a dark set-back plinth 14.3 mm to the bottom; heights scaled to the drawing body height, inset estimated'}},
+                       'plinth': {'inset_mm': 7.0, 'z_top': 25.2, 'chamfer_top_z': 40.1, 'c': 'photo', 'src': GC_FRONT, 'note': 'maker front elevation: plain face 42.8 mm below the top, a lighter inward chamfer 13.7 mm, then a dark set-back plinth 14.3 mm to the bottom; heights scaled to the drawing body height, inset estimated. Re-checked on the Perfect Circuit copy: 42.4-43.1, 13.7-13.9 and 14.7-14.9 mm'}},
         'corner_pockets': {'ceiling_z': 42.6, 'notch_top_mm': 44.2, 'notch_bottom_mm': 63.7, 'c': 'drw', 'src': P8,
                            'note': 'each corner of the lower body is cut away above the insulator: ceiling 42.6 mm above the desk, slanted inner walls from 44.2 mm (top) to 63.7 mm (bottom) from the end; the same depth from the front/rear is assumed (est)'},
         'tallest_part_above_top_mm': V(52.5, 'drw', P8, 'tone arm yoke; counterweight top 49.2'),
         'scale_checks': [
             'Rear elevation (p8, vector): top plate 306.55 pt wide = 453 mm gives 1.4777 mm/pt; platter bottom edge then measures 333.2 mm (published 332, +0.4 %).',
-            'Maker top render (black, 2000x2000): body 1986.9 x 1547.4 px; width 453 gives 4.3861 px/mm and depth 352.8 mm (published 353, -0.06 %); platter outer lip 332.4 mm (published 332).',
+            'Maker top render (black), Perfect Circuit copy (1350x1003): body 1016.5 x 791.9 px; width 453 gives 2.2440 px/mm and depth 352.9 mm (published 353, -0.03 %); platter outer lip 333.1 mm (published 332). Circle fits put the platter, spindle, EP adaptor, power knob, RESET, head shell stand and arm well within 1.0 mm of the layout; the keys, LEDs, pitch fader and tone-arm parts sit on their outlines by eye. (First measured on the Guitar Center copy, 2000 px, at 4.3861 px/mm; that copy was removed 2026-12-18.)',
+            'Silver top render, DJ Box copy (1530x1203): 3.323 px/mm, depth 353.2 mm; EP adaptor, power knob, RESET, head shell stand and arm well within 1.0 mm of the layout.',
             'Silver top render (1600x1106): 2.3322 px/mm, depth 352.3 mm (-0.2 %); spindle at (178.7, 174.8) vs (179.2, 174.9) on the black render.',
-            'Arm-height ring: 81.8 mm in the rear elevation, about 82 mm in the top render.',
+            'Arm-height ring: 81.8 mm in the rear elevation, about 82-83 mm in the top renders.',
             'Pivot to spindle 216.1 mm (measured) vs 215 mm (published effective length 230 minus overhang 15).',
             'Strobe dot counts 171/176/182/188: ratios +6.4/+3.3/0/-3.2 % match the printed legend +6.4/3.3/0/-3.3.',
-            'Insulator: knurled ring 54.4 mm (drawing) and 54.7 mm (maker front render).',
+            'Insulator: knurled ring 54.4 mm (drawing); 55-56 mm on the maker front render (Perfect Circuit copy, at the front-face scale; 54.7 on the removed Guitar Center copy).',
             'Power knob 28.0 mm (drawing) vs 24.9-25.4 mm knurled top in the renders (the 28 mm housing has a smaller top cap, 25.1 mm in the drawing).',
         ],
     },
-    'silhouette_top': {'shape': 'rounded rectangle', 'corner_radius_mm': V(3.0, 'photo', GC, 'small radius on the die-cast top plate corners'),
+    'silhouette_top': {'shape': 'rounded rectangle', 'corner_radius_mm': V(3.0, 'est', None, 'small radius on the die-cast top plate corners; read on the 2000 px Guitar Center copy of the top render, which was removed 2026-12-18; the kept 1350 px copy is too coarse to confirm it (1-3 mm)'),
                        'outline_mm': [[0, 0], [W, 0], [W, D], [0, D]], 'extras': 'no bumpers; platter, tone arm and power knob stand above the plate; corner pockets above the four insulators'},
     'modules': [],
     'feet': {'count': 4, 'shape': 'height-adjustable insulators: knurled 54.4 mm ring, rubber base pad, spring and rubber inside, conical cup under a corner pocket',
@@ -292,8 +294,8 @@ body = {
     'dust_cover': {'type': V('lift-off, no hinges; placed by aligning its four corners with the unit', 'pub', MAN + '#page=13'),
                    'footprint_mm': V([453, 353], 'est', None, 'sits on the top plate corner to corner (manual p13)'),
                    'height_above_top_mm': V(82.4, 'pub', P23, '169 published height minus the 86.6 mm deck (derived): the top of the cover with its raised area over the tone arm'),
-                   'main_height_mm': V(60.0, 'est', 'raw/photos-retailer/zzounds_TCN_SL1200MK7B_Main_944233_orig.jpg', 'lower main box; a raised bubble over the tone arm reaches the full height'),
-                   'bubble_rect_mm': V([318, 8, 447, 190], 'est', 'raw/photos-retailer/zzounds_TCN_SL1200MK7B_Main_944233_orig.jpg'),
+                   'main_height_mm': V(60.0, 'est', None, 'lower main box; a raised bubble over the tone arm reaches the full height. Estimated on a zZounds photo of the unit with its cover, removed 2026-12-18 (fetched past a block); no other saved image shows the cover'),
+                   'bubble_rect_mm': V([318, 8, 447, 190], 'est', None, 'estimated on the removed zZounds photo; not re-checked'),
                    'finish': 'smoked transparent', 'model': 'off by default; ?cover=1 shows it'},
     'engine': {'body_color': '#232427', 'top_color': '#1f2023', 'face_color': '#232427', 'top_plate_mm': 10.46, 'top_plate_color': '#232427',
                'legend_color': LG, 'legend_dim_color': DIM, 'skip_face_prints': True, 'top_roughness': 0.62, 'body_roughness': 0.7},
@@ -401,7 +403,7 @@ gaps = [
 ]
 
 top_panel = {'size_mm': [W, D], 'controls': C, 'panels_and_prints': PR,
-             'print_source': 'measured on the maker top render (orthographic) at 4.3861 px/mm; checked on the silver render; no maker image is used in the model'}
+             'print_source': 'measured on the maker top render (orthographic; Guitar Center copy at 4.3861 px/mm, removed 2026-12-18); checked on the silver render and re-checked on the Perfect Circuit copy of the black render (ink boxes 0.7 mm median from the layout; the pitch-scale squares within 1.2 mm); no maker image is used in the model'}
 
 d = {
     'schema_version': '1.1', 'id': 'sl-1200mk7', 'generated': datetime.date.today().isoformat(),

@@ -4,8 +4,8 @@ Verdict: every visible top, front and rear control is placed from the maker's ow
 
 ## Got
 - **Manuals:** user guide v1.3, v1.4 and v1.5. v1.5 has the vector drawings: deck top (p6), mixer top (p19), front (p22), rear (p23). It also has the spec table (p48-50) and box contents (p4). Also saved: 2 firmware release-note PDFs, the Serato quick-start and 12 maker support articles (FAQ included).
-- **Pages:** rane.com product and downloads pages, plus the Serato and VirtualDJ pages. 6 reviews (bonedo test and news, Crossfader, Digital DJ Tips, The DJ Hookup, gearnews). 8 retailers (Alto, Gear4music, Guitar Center, Musician's Friend, Newegg, Reverb, Thomann, zZounds), plus Instrumental Parts for spare parts.
-- **Files:** 202 reference files and 68 more links in dossier.json, taken from raw/sources.json plus Eric's 4 photos. Notes on entries copied from the FOUR folder are rewritten for this unit. The files used for measuring carry a `used_for` field.
+- **Pages:** rane.com product and downloads pages, plus the Serato and VirtualDJ pages. 6 reviews (bonedo test and news, Crossfader, Digital DJ Tips, The DJ Hookup, gearnews). 5 retailers (Gear4music, Guitar Center, Musician's Friend, Thomann, zZounds), plus Instrumental Parts for spare parts.
+- **Files:** 199 reference files and 68 more links in dossier.json, taken from raw/sources.json plus Eric's 4 photos. Notes on entries copied from the FOUR folder are rewritten for this unit. The files used for measuring carry a `used_for` field.
 - **Spec table:** 783.3 x 402.3 x 109.7 mm and 12.8 kg (with platters). IEC mains, 100-240 V, 150 W. 24-bit / 48 kHz Cirrus Logic converters, with dynamic range, mic, line, phono, output and headphone figures. 16 pads and 9 OLEDs. Two 3.5 in 320 x 240 platter LCDs. MagFour crossfader, 4 Precision Feel channel faders, 29 Main FX plus 4 Channel FX. Box contents. Prices: USD 1,999 release (DJ Hookup, bonedo news), GBP 1,999 and EUR 2,299 (Crossfader), EUR 2,298 (bonedo test), USD 1,899 later street price.
 - **Top panel:** 155 controls (left deck 42, mixer 71, right deck 42), all positioned `drw`. Heights are `est` except the platter and the faders (`photo`, from the front render). Each control has type, size, cap style, lit colour, legend and shift legend (red), and a manual callout number.
   - The right deck is the left plate moved 505.05 mm, not mirrored, as on the unit.
@@ -39,6 +39,7 @@ Verdict: every visible top, front and rear control is placed from the maker's ow
 - **Heights:** key, pad and knob heights are estimates (+-1.5 mm). Channel fader travel is 45 mm (est): the printed scale spans 40.5 mm and bonedo says 50 mm.
 - **3D model:** the only existing model (Sketchfab, view-only) was not downloaded or used.
 - **Retailers:** Sweetwater, B&H, Adorama, Music Store, Full Compass, Musik Produktiv and Juno were blocked by bot checks and not bypassed (first run).
+- **Removed on 2026-12-18:** the Alto, Newegg and Reverb page texts, which came through a headless load after those sites refused plain requests (listed in raw/NOT-FOUND.md). No value, camera or comparison used them, so nothing had to be redone.
 - **Published numbers that disagree** (all recorded in dossier.json):
   - Size: 783 x 402 x 110 (maker), 783 x 402 x 109 (bonedo), 780 x 394 x 109 (Thomann), 783 x 393 x 109 (Digital DJ Tips), 780.2 x 402.3 x 103.6 (Gear4music).
   - Depth: 402.3 mm = 376.9 mm top face + 14.4 mm bumpers + about 11 mm of rear connectors.

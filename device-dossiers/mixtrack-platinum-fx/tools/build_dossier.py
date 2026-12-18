@@ -3,20 +3,22 @@
 
 usage: python3 -I build_dossier.py <device dir>
 Measurements: tools/vector_layers.py + tools/measure_top.py (scale 331.74 pt = 536 mm, 1.615723 mm per pt);
-face heights from the zZounds front/rear edge renders with a perspective correction (see REPORT.md).
+face heights from the maker front/rear edge renders with a perspective correction, first on the zZounds hi-res copies
+(removed 2026-12-18, fetched past a block) and re-checked on the Serato-hosted copies (see REPORT.md).
 """
 import json, sys, os, datetime
 
 MAN = 'raw/manuals/mixtrack-platinum-fx_user-guide_v1.2.pdf#page=3'
 MAN5 = 'raw/manuals/mixtrack-platinum-fx_user-guide_v1.2.pdf#page=5'
 MAN31 = 'raw/manuals/mixtrack-platinum-fx_user-guide_v1.2.pdf#page=31'
-ZZT = 'raw/photos-retailer/zzounds_Numark_MixtrackPlatinumFX_ortho_hires.jpg'
-ZZF = 'raw/photos-retailer/zzounds_Numark_MixtrackPlatinumFX_front_hires.jpg'
-ZZR = 'raw/photos-retailer/zzounds_Numark_MixtrackPlatinumFX_rear_hires.jpg'
+ZZT = 'raw/diagrams/serato_top-down-flat-xl.jpg'      # maker top render, Serato-hosted copy (the zZounds copy was removed)
+ZZF = 'raw/photos-other/serato_front-xl.jpg'          # maker front edge render, Serato-hosted copy
+ZZR = 'raw/photos-other/serato_reverse-xl.jpg'        # maker rear edge render, Serato-hosted copy
 SIDE = 'raw/photos-official/numark_side_left_web.jpg'
 PC1 = 'raw/photos-other/perfectcircuit_used_U23-38815_01.jpg'
 NUM = 'raw/pages/numark-com-product-page.txt'
-HSRC = ZZF + ' and ' + ZZR + ' (silhouettes, perspective-corrected)'
+HSRC = ZZF + ' and ' + ZZR + ' (Serato-hosted copies of the maker edge renders; silhouettes, perspective-corrected)'
+RE = 'Re-checked 2026-12-18 on the Serato-hosted copies (1800 px, 2.98 px/mm) after the zZounds hi-res copies were removed: '
 W, D = 536.0, 241.2
 DX = 329.85      # right deck = left deck moved right, not mirrored
 TOPZ = 34.3      # top face above the desk
@@ -137,7 +139,7 @@ for n, x in ((1, 219.55), (2, 316.75)):
         function='send the channel to the headphones', notes='"CUE" printed beside the key, toward the centre', conf=conf(h='est'))
     add(id=f'mixer.channel_fader_{n}', section='mixer', type='channel_fader', name=f'Channel {n} fader', manual_ref='14', x=219.75 if n == 1 else 316.8, y=159.7,
         slot={'x': 219.75 if n == 1 else 316.8, 'y0': 147.0, 'y1': 197.2, 'w': 3.0}, travel_mm=45, travel_source=V(45, 'drw', MAN, 'printed scale 149.8-194.35 = 44.55 mm; not published'),
-        cap={'w': 20.3, 'd': 9.2, 'h': 15.0, 'color': '#1d1e21', 'finish': 'black fin cap, centre groove, white index line', 'shape': 'fin', 'part_no': 'CALE431-03'},
+        cap={'w': 20.3, 'd': 9.2, 'h': 15.0, 'color': '#1d1e21', 'finish': 'black fin cap, centre groove, white index line', 'shape': 'fin'},
         scale={'x0': 209.0 if n == 1 else 305.7, 'x1': 230.7 if n == 1 else 327.6, 'y0': 149.8, 'y1': 194.35, 'ticks': 10},
         h=15.0, shape='slot', style='channel_45', light=None, label=None, sublabel=None, orientation='vertical', function='channel volume')
     add(id=f'mixer.load_{n}', section='mixer', type='button', name=f'Load deck {n}', manual_ref='7', x=244.3 if n == 1 else 291.95, y=19.95, dia=6.9, hole_dia=9.6, h=1.5,
@@ -310,8 +312,8 @@ def main(dev):
                                  V('$199 against $249 at launch', '3p', 'raw/pages/news_rekkerd-launch.txt'),
                                  V('5.3 lb against 5 lb (DJ TechTools)', '3p', 'raw/pages/review_djtechtools.txt')],
                  'not_known': 'exact Pro FX key legends and jog top print; no Pro FX drawing or render was saved'},
-                {'name': 'Mixtrack Platinum FX Silver / Special Edition (MTPFXSE)', 'relation': 'same chassis and specs, silver finish',
-                 'src': 'raw/pages/retailer_guitarcenter_silver-edition.txt', 'c': '3p'}],
+                {'name': 'Mixtrack Platinum FX Silver / Special Edition (MTPFXSE)', 'relation': 'same chassis and controls, silver finish (maker gallery image)',
+                 'src': 'raw/photos-official/numark_MTPFXSE_SpecialEdition.jpg', 'c': 'pub'}],
             'predecessor': V('Mixtrack Platinum (2016)', '3p', 'raw/pages/review_digitaldjtips.txt', 'the FX is "slightly deeper than the original"')},
         'coordinate_system': {
             'units': 'mm', 'top': 'origin at the rear-left corner of the top face seen from above, DJ at the bottom; x right, y toward the DJ',
@@ -326,27 +328,27 @@ def main(dev):
                 'width_mm': V(536, 'pub', MAN31), 'depth_mm': V(246, 'pub', MAN31), 'height_mm': V(51, 'pub', MAN31, '21.1 x 9.7 x 2.0 in / 53.6 x 24.6 x 5.1 cm'),
                 'weight_kg': [V(2.4, 'pub', MAN31, '5.35 lb, User Guide v1.1 and v1.2'), V(2.3, 'pub', NUM, '5.0 lb, numark.com product page')],
                 'conflicts': [
-                    'Weight: 2.4 kg / 5.35 lb (User Guide p.31, zZounds, Gear4music) against 2.3 kg / 5.0 lb (numark.com, Digital DJ Tips, DJ TechTools 5 lb).',
+                    'Weight: 2.4 kg / 5.35 lb (User Guide p.31, Gear4music) against 2.3 kg / 5.0 lb (numark.com, Digital DJ Tips, DJ TechTools 5 lb).',
                     'Depth 246 mm includes the RCA jacks: the top face is 241.2 mm deep on the drawing and the RCA jacks stand 5.1 mm behind it (246.3 mm).',
                     'Height 51 mm: top face 34.3 mm + knobs 16.2 mm = 50.5 mm; the browse knob reaches 52.6 mm on the maker renders.',
-                    'Release month: May 2020 (Rekkerd, Digital DJ Tips) against June 2020 (DJ TechTools review).',
-                    'Amazon\'s product-dimensions field (9.48 x 21.61 x 2 in) disagrees with every other source; ignored (see raw/NOT-FOUND.md).']},
+                    'Release month: May 2020 (Rekkerd, Digital DJ Tips) against June 2020 (DJ TechTools review).']},
             'measured': {
                 'top_face_width_mm': V(536.0, 'pub', MAN, 'the drawing is scaled so this equals the published width'),
                 'top_face_depth_mm': V(D, 'drw', MAN, '149.28 pt x 1.615723 mm/pt'),
                 'depth_with_rca_mm': V(246.3, 'drw', MAN, 'RCA jacks drawn 5.1-5.2 mm behind the rear edge'),
-                'top_face_above_desk_mm': V(TOPZ, 'photo', HSRC, 'front edge 34.4, rear edge 34.3: the top is flat, not tilted'),
-                'upper_shell_mm': {'z0': 13.2, 'z1': TOPZ, 'c': 'photo', 'src': HSRC, 'note': 'the upper shell carries the faces, sockets and logos; a groove line at z 12.6-13.2 separates it from the lower body'},
+                'top_face_above_desk_mm': V(TOPZ, 'photo', HSRC, 'front edge 34.4, rear edge 34.3: the top is flat, not tilted. ' + RE + '35.1 mm (rear) and 35.3 mm (front) without perspective correction; value kept.'),
+                'upper_shell_mm': {'z0': 13.2, 'z1': TOPZ, 'c': 'photo', 'src': HSRC, 'note': 'the upper shell carries the faces, sockets and logos; a groove line at z 12.6-13.2 separates it from the lower body. ' + RE + 'the end sweep starts at z 14.1-14.6 mm without perspective correction; value kept.'},
                 'lower_body_mm': {'z0': FOOT, 'z1': 13.2, 'c': 'photo', 'src': HSRC,
                                   'end_sweep_x_by_z': [[13.8, 2.0], [13.4, 6.0], [12.4, 10.0], [10.4, 15.0], [8.6, 18.0], [6.5, 21.0], [3.9, 24.0], [0.0, 27.0]],
                                   'note': 'the lower body sweeps up at both ends (front and rear renders agree): at the end faces only the upper shell remains; '
-                                          'front and rear chamfers are small (about 2.5 mm over 10 mm, side render). Reviewers call these "chamfered cutouts on all four sides".'},
-                'feet_height_mm': V(FOOT, 'photo', HSRC), 'tallest_part_above_top_mm': V(18.3, 'photo', HSRC, 'browse knob'),
+                                          'front and rear chamfers are small (about 2.5 mm over 10 mm, side render). Reviewers call these "chamfered cutouts on all four sides". ' + RE + 'the end sweep reads within 1 mm of these steps (for example 24.3 mm in at z 3.8, 15.9 mm at z 10.2); value kept.'},
+                'feet_height_mm': V(FOOT, 'photo', HSRC, RE + '2.2 mm (rear) and 2.9 mm (front); value kept.'),
+                'tallest_part_above_top_mm': V(18.3, 'photo', HSRC, 'browse knob. ' + RE + '16.2 mm (front, knob farther from the camera) and 17.7 mm (rear) without perspective correction; value kept.'),
                 'scale_checks': [
                     'Jog wheel: 152.2 mm across on the drawing, published 6 in (152.4 mm), 0.13 %.',
                     'Depth with RCA jacks: 241.2 + 5.1 = 246.3 mm, published 246 mm, 0.1 %.',
                     'Pitch fader scale: 99.0 mm (19 ticks at 5.5 mm), DJ Kit says 100 mm.',
-                    'Maker top render (zZounds ortho_hires): body 2662 x 1195 px, aspect 2.228 against 2.223 on the drawing (0.2 %); 4.966 px/mm; RCA jacks 5.0 mm proud.',
+                    'Maker top render (Serato-hosted copy, raw/diagrams/serato_top-down-flat-xl.jpg; the zZounds hi-res copy was removed): body silhouette 1598 x 717 px, aspect 2.229 against 2.222 on the drawing (0.3 %); 47 lit keys and pads fit at 2.976 px/mm with 0.52 mm median residual (p90 1.15 mm); RCA jacks 5.1 mm proud.',
                     'Right deck = left deck moved 329.85 mm (the right pitch ticks sit 0.15 mm lower in y, ignored).']},
             'silhouette_top': {'shape': 'rounded rectangle', 'corner_radius_mm': V(4.2, 'drw', MAN), 'outline_mm': [[0, 0], [W, 0], [W, D], [0, D]],
                                'edge_bevel_mm': V(2.9, 'drw', MAN, 'inner line of the top edge bevel'),
@@ -360,7 +362,7 @@ def main(dev):
                       {'note': 'upper shell meets the lower body at z = 13.2 mm all round', 'c': 'photo'}],
             'end_caps': None,
             'front_fascia': {'print': 'maker wordmark centred, headphone jacks at the left of centre', 'controls': ['front.phones_6_35', 'front.phones_3_5']},
-            'feet': {'count': 6, 'shape': 'rectangular rubber pads', 'size_mm': V([25.0, 27.0], 'photo', HSRC + ' and ' + SIDE, 'width from the front/rear renders, depth from the side render'),
+            'feet': {'count': 6, 'shape': 'rectangular rubber pads', 'size_mm': V([25.0, 27.0], 'photo', HSRC + ' and ' + SIDE, 'width from the front/rear renders, depth from the side render. Re-checked 2026-12-18 on the Serato-hosted front render: front feet 24.8 mm wide.'),
                      'height_mm': V(FOOT, 'photo', HSRC),
                      'centres_mm': [{'x': 46.0, 'y': 23.5}, {'x': 268.0, 'y': 23.5}, {'x': 490.0, 'y': 23.5}, {'x': 46.0, 'y': 215.4}, {'x': 268.0, 'y': 215.4}, {'x': 490.0, 'y': 215.4}],
                      'conf': {'pos': 'photo', 'tol_mm': {'pos': 3.0}}, 'src': HSRC + '; ' + SIDE,
@@ -380,7 +382,7 @@ def main(dev):
              'color': '#343535', 'rim_color': '#616669'},
             {'part': 'transport keys (sync, cue, play)', 'material': V('rubber', 'photo', PC1), 'finish': 'light grey with coloured legends', 'color': '#d0d0d0'},
             {'part': 'knobs', 'material': V('plastic', 'est', None), 'finish': 'black ribbed, white pointer; EQ knobs have a grey metallic top', 'color': '#1a1a1b'},
-            {'part': 'fader caps', 'material': V('plastic', 'est', None), 'finish': 'black, white index line', 'color': '#1d1e21', 'part_no': V('CALE431-03', '3p', 'raw/internals/reverb_94159378_64e8812d-ea40-4f91-82b2-7757129c8f01.jpg', 'dealer listing: fits Mixtrack Platinum and Platinum FX')},
+            {'part': 'fader caps', 'material': V('plastic', 'est', None), 'finish': 'black, white index line', 'color': '#1d1e21', 'part_no': V(None, 'est', None, 'not known: the only source, a Reverb dealer listing read through the Reverb API, was removed (fetched past a block)')},
             {'part': 'FX paddles', 'material': V('plastic, silver finish', 'photo', ZZT), 'finish': 'silver levers in dark wells', 'color': '#c9cbce'},
             {'part': 'feet', 'material': V('rubber', 'est', None), 'finish': 'black', 'color': '#0f0f10'}],
         'specs': {
@@ -402,9 +404,9 @@ def main(dev):
             'system_requirements': V('macOS 10.13-10.15 or Windows 10 64-bit (at launch)', 'pub', NUM),
             'firmware': V('v1.10 (Mac and Windows updaters)', 'pub', NUM),
             'box_contents': V(['Mixtrack Platinum FX', 'USB cable', 'software download card', 'user guide', 'safety & warranty manual'], 'pub', 'raw/manuals/mixtrack-platinum-fx_user-guide_v1.2.pdf#page=2'),
-            'price': [V('$249 MSRP at launch (Pro FX $199)', '3p', 'raw/pages/news_rekkerd-launch.txt'), V('GBP 245 at launch', '3p', 'raw/pages/news_musicradar-launch.txt'),
-                      V('$279 / GBP 219 / EUR 249', '3p', 'raw/pages/review_digitaldjtips.txt'), V('$279.00 (zZounds, saved 2026-12-17)', '3p', 'raw/pages/retailer_zzounds.txt'),
-                      V('$279.00 (Guitar Center, no longer available); Silver edition $289.00', '3p', 'raw/pages/retailer_guitarcenter.txt'),
+            'price': [V('$249 MSRP at launch (Pro FX $199)', '3p', 'raw/pages/news_rekkerd-launch.txt'), 
+                      V('$279 / GBP 219 / EUR 249', '3p', 'raw/pages/review_digitaldjtips.txt'), 
+                      
                       V('GBP 249.00 (DJ Kit, no longer available)', '3p', 'raw/pages/retailer_djkit.txt'), V('$219.00 used (Perfect Circuit)', '3p', 'raw/pages/retailer_perfectcircuit-used.txt')],
             'bundle': V('SoundSwitch trial and software offers (varied by retailer and date)', 'pub', NUM)},
         'io': [{'panel': c['surface'], 'id': c['id'], 'type': c['style'], 'role': c['name'], 'count': 1} for c in front_panel + rear_panel],
@@ -421,10 +423,10 @@ def main(dev):
                 'Main PCB assembly TWPC19C01901 and Function PCB assembly TWPC19C02001 (spare-parts listings, Instrumental Parts).',
                 'The Function PCB photo shows a deck-side board carrying the pitch fader, pad contacts and the jog sensor boards (raw/internals/part-pcb-function-assembly-twpc19c02001-instrumentalparts-1.png).',
                 'Browse knob part PT1110649601 (Instrumental Parts, no photo).',
-                'Fader cap CALE431-03 fits the channel faders of the Mixtrack Platinum and Platinum FX (Reverb dealer listing, 5 photos in raw/internals).',
+                
                 'USB bus powered; 24-bit / 44.1 kHz audio interface with a master RCA pair, two headphone jacks and a mic input (manual).',
                 'Jogs: capacitive touch top; the non-touch outer ring bends pitch (manual).'],
-            'not_known': ['chip set and board count', 'fader and pot part numbers (except the cap)', 'jog encoder and bearing', 'display part and driver', 'screw count and underside layout'],
+            'not_known': ['chip set and board count', 'fader, fader cap and pot part numbers', 'jog encoder and bearing', 'display part and driver', 'screw count and underside layout'],
             'note': 'No teardown, service manual, schematic or underside photo was found (raw/NOT-FOUND.md).'},
         'models_3d': {'exact': None, 'nearest': [{'name': 'Numark Mixtrack Pro 1', 'url': 'https://sketchfab.com', 'note': 'a different, older controller; not used'}],
                       'searched': ['Sketchfab API', 'GrabCAD (inconclusive)', 'CGTrader (403)', 'TurboSquid (403)', 'Thingiverse'],
@@ -435,7 +437,7 @@ def main(dev):
             'No teardown, service manual or schematic: internals are part numbers only.',
             'No MIDI implementation chart from the maker (Mixxx community mapping saved instead).',
             'No 3D model of this unit anywhere searched.',
-            'Heights are from the maker edge renders with a perspective correction (about 1 mm); key and pad heights 1.4-2.8 mm are partly estimates.',
+            'Heights are from the maker edge renders with a perspective correction (about 1 mm; re-checked on the Serato-hosted copies); key and pad heights 1.4-2.8 mm are partly estimates.',
             'Channel fader, crossfader and jog display sizes are not published; they are measured on the drawing.',
             'Pitch fader length 100 mm comes from one retailer (DJ Kit); the drawing scale gives 99.0 mm.',
             'Lit colours are as seen in the maker renders (red pads and frames, white/red meters); the real unit unpowered shows grey pad rims.',

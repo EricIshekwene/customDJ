@@ -4,8 +4,8 @@ Verdict: this mixer reaches the Reloop Ready bar. All 132 top controls, 41 rear 
 
 ## Got
 - **Manuals:** operating instructions rev B (English, with the p.89–91 specifications, the p.9 top drawing and the p.10 front and rear drawings), an English rev A (third party), a Polish rev A, the quick start guide (vector top drawing, no callouts), the addenda, the MIDI message list, the update guide, change histories and the Serato connection guide.
-- **Pages:** maker product page and launch news, 4 firmware news items, the maker's US store, 87 AlphaTheta FAQ pages, Serato and VirtualDJ pages, reviews and news (bonedo, Crossfader, Digital DJ Tips, DJ TechTools, djing, Record Case, Shimamura, The DJ Hookup, Gizmodo JP, EDM.com, Mixmag, MusicTech), 18 retailer pages (zZounds, Chuck Levin's, Guitar Center, Turntable Lab and others), Equipboard, and the avlgear spare-parts list.
-- **434 saved files and 48 links** (raw/sources.json). Among them: maker renders (top, front, rear, 3/4, the full-colour 3/4 press render), real-unit photos of the top, 3/4, front, both sides and the underside (bonedo), and a US label close-up.
+- **Pages:** maker product page and launch news, 4 firmware news items, 87 AlphaTheta FAQ pages, Serato and VirtualDJ pages, reviews and news (bonedo, Crossfader, Digital DJ Tips, DJ TechTools, djing, Record Case, Shimamura, Gizmodo JP, EDM.com, Mixmag, MusicTech), and 9 retailer pages (Chuck Levin's, Music & Arts, Andertons, DJ City AU, Gear4music and others).
+- **334 saved files and 47 links** (raw/sources.json). Among them: maker renders (top, front, rear, 3/4, the full-colour 3/4 press render) and real-unit photos of the top, 3/4, front, both sides, the underside and the EU/JP label (bonedo).
 - **Published specs:**
   - 407.4 x 458.3 x 107.9 mm, or 140.7 mm high with the antenna up. 10.2 kg.
   - AC 110–240 V, 61 W.
@@ -29,16 +29,18 @@ Verdict: this mixer reaches the Reloop Ready bar. All 132 top controls, 41 rear 
   - Top face 87.5 mm above the desk; feet 2.05 mm, Ø18.8.
   - 20 black top screws.
   - The underside, materials and colours come from photos.
-- **Internals:** spare-parts board list (MAIN DWX4755, UCOM, panel, fader and USB boards, LCD DWX4330), crossfader assembly DEA1159, the Silex N6C-PMACS radio module and the ESS converter close-up.
+- **Internals:** the ESS converters (maker launch news) and Gizmodo Japan's close-up of them. The radio module (Silex N6C-PMACS) is kept only as an estimate: the US label photo and the fccid.io pages it was read from were removed.
 - **Templates:** 72 pickable parts in components.json, each with editable settings: 37 buttons, 15 sockets, 5 meters, 4 knobs, 4 switches, 2 rotary selectors, and one each of channel fader, crossfader, display, touch strip and encoder.
 
 ## Not obtainable
-- No teardown, service manual, exploded view or schematic. The unit has no FCC ID of its own (it contains N6C-PMACS), so there are no FCC internal photos.
+- No teardown, service manual, exploded view or schematic. No FCC ID of the mixer's own was found, so there are no FCC internal photos.
+- No board or spare-part numbers: the only list (an AVL Gear search page) was fetched past a block and removed.
 - No straight-on side or underside drawing. The foot y positions come from one underside photo (±3 mm).
 - These heights are estimates: booth EQ knobs, fader caps, keys and the Beat FX selector cap.
 - The USB B port layout under its closed cover is assumed to match port A.
 - No usable 3D model. A Sketchfab model and a 3D Warehouse model are recorded only, not downloaded.
 - Blocked and not bypassed: see raw/NOT-FOUND.md.
+- **Removed on 2026-12-18** because they were fetched past a block (listed in raw/NOT-FOUND.md): 100 files and 1 link from Reverb (35), The DJ Hookup shop (17), Guitar Center (11), zZounds (11, including the 2669 px top render), Leisuretec (6), Vintage King (6), Turntable Lab (4), Pioneer DJ Store (3), fccid.io (3), AVL Gear (2) and one each from Equipboard, Musician's Friend and Newegg. Redone: the top camera, both top comparisons and the top overlay (now on the DJ City AU copy of the same maker render); the screws, material notes and lit colours that cited the zZounds copy were re-checked on that copy; the current US price now cites Chuck Levin's. The AVL board and part numbers and the radio module's label reading could not be re-sourced.
 - Published numbers disagree. All are recorded side by side in dossier.json:
   - **Depth:** 458.3 mm is the 423.8 mm body plus the antenna base 34.48 mm behind the rear edge. The drawing gives 458.28 mm in all.
   - **Height:** 107.9 mm is to the tops of the knob pointer ridges. The top face is at 87.5 mm, and the antenna stands up to 140.7 mm.
@@ -51,12 +53,12 @@ Verdict: this mixer reaches the Reloop Ready bar. All 132 top controls, 41 rear 
   - The plan depth including the antenna is 458.28 mm against 458.3 published (−0.004 %).
   - In the front view at its own width scaling, the knob ridges are at 107.9 mm (published 107.9) and the antenna tip at 140.70 mm (published 140.7).
   - Parts come out as round CAD sizes: keys 14.60 x 9.90, CUE 18.40 x 9.50, knobs 16.00, meters 3.40 x 99.20, screen frame 70.00 x 59.50, channel pitch 43.00, fader scale 44.00, XLR 22.00.
-- **Layout drawn back over the controls** (verification/): the drawing (overlay-top-drawing.jpg), the maker top render at 6.5513 px/mm (overlay-top-maker-render.jpg) and a real top photo with a homography (overlay-top-real-photo.jpg). These three are private because the source image sits under the overlay. layout-top-plain.jpg has no image under it and is public.
+- **Layout drawn back over the controls** (verification/): the drawing (overlay-top-drawing.jpg), the maker top render, DJ City AU copy, at 5.4102 px/mm (overlay-top-maker-render-djcityau.jpg; 20 lit keys and indicators sit 0.08 mm median from the layout) and a real top photo with a homography (overlay-top-real-photo.jpg). These three are private because the source image sits under the overlay. layout-top-plain.jpg has no image under it and is public.
 - **Cameras solved from known control positions** (work/cameras/*.solved.txt):
 
   | Camera | Points | Reprojection error |
   |---|---|---|
-  | Maker top render (zZounds, 889 px) | 10 | 0.73 px (0.33 mm) |
+  | Maker top render (DJ City AU copy, 920 px) | 24 (20 lit keys and indicators, 4 corners) | 0.24 px (0.11 mm) |
   | Maker 3/4 press render (1053 px) | 14 | 3.39 px |
   | Real 3/4 photo, bonedo (1600 px) | 13 | 3.87 px |
 
@@ -77,7 +79,7 @@ Verdict: this mixer reaches the Reloop Ready bar. All 132 top controls, 41 rear 
   - The look is lit, as on the maker renders: meters full, keys lit.
   - No console errors.
 - **Renders** (model/renders/): top, front, rear, left, right, hero (dpr 2), and close-ups of the channel strips, the faders and crossfader, the effects section, and the buttons (mic FX and Sound Color FX). The pads and jog do not exist on this unit. Our renders from the three solved cameras are in renders/cameras/.
-- **Comparisons** (model/comparisons/, private): side-by-side and 50/50 overlays against the maker top render (solved camera and orthographic), the maker 3/4 render and the real 3/4 photo.
+- **Comparisons** (model/comparisons/, private): side-by-side and 50/50 overlays against the maker top render (DJ City AU copy; solved camera and orthographic), the maker 3/4 render and the real 3/4 photo.
 - **Still different:**
   - The screen shows our own generic picture, not the maker UI.
   - The engine's legend font is narrower than the maker's.

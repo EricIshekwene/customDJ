@@ -1,6 +1,6 @@
 """Build the ddj-flx4 dossier.json from values measured on the maker's to-scale vector drawings
 (instruction manual DRI1804A, English: top panel p.11, rear p.34, front p.36), cross-checked on the maker's
-orthographic top render (zZounds 4270 x 2415) and real photos.
+orthographic top render (Coolblue copy, 2048 x 1158; the zZounds copy was removed) and real photos.
 
 usage: python3 -I tools/build_dossier.py raw/sources.json .        (run from the device folder)
 
@@ -15,8 +15,7 @@ TOPD = MAN + '#page=11'
 REAR = MAN + '#page=34'
 FRONT = MAN + '#page=36'
 SPEC = MAN + '#page=159'
-ZZ = 'raw/photos-retailer/zzounds_DDJ-FLX4_prm_top.jpg'
-REAL = 'raw/photos-retailer/reverb_used_105454650_07dbc9f0-681f-470d-89f2-75a932780c84.jpg'
+ZZ = 'raw/photos-retailer/coolblue_1864541.jpg'  # was the zZounds copy, removed 2026-12-18 (fetched past a block)
 W, D = 482.0, 267.30          # top face; the published 272.8 mm depth includes the rear sockets and knob
 DX = 314.70                    # right deck = left deck moved right (not mirrored); see body.measured.scale_checks
 TOPZ = 39.98                   # top face above the desk (rear and front elevations agree within 0.01 mm)
@@ -320,7 +319,7 @@ add(id='mixer.crossfader', section=M, type='crossfader', name='Crossfader', manu
     slot={'y': 248.89, 'x0': 216.94, 'x1': 265.18, 'w': 3.78}, travel_mm=44.0, travel_note='est: slot 48.25 mm less the cap stem; travel not published',
     cap={'w': 9.58, 'd': 21.19, 'h': 16.25, 'color': '#1b1b1d', 'finish': 'black, white index line'},
     h=16.25, shape='slot', style='crossfader flat', light=None, orientation='horizontal', function='blend channels 1 and 2',
-    service_part=V('crossfader PCB assembly DWX4854', '3p', 'https://avlgear.com/search?q=flx4&type=product'), conf=conf(h='drw', th=0.4))
+    service_part=V(None, 'est', None, 'a service part (crossfader PCB assembly DWX4854) was read from AVL Gear listings that were fetched past a block and removed on 2026-12-18; not found in any other saved source'), conf=conf(h='drw', th=0.4))
 P(id='mixer.xf_marks', kind='printed_lines', x=[221.55, 241.03, 260.52], y=[237.6, 260.1], line_mm=1.0, color=LINE, note='three vertical marks across the crossfader slot')
 # channel strip rules and seams
 for x in (202.53, 279.45):
@@ -394,7 +393,7 @@ def main(sources_path, out):
             'item_no': None, 'library_id': 'pioneer-dj-ddj-flx4', 'status': 'current',
             'naming': 'Show as "in the style of a 2-deck DJ controller"; never as the maker\'s or as affiliated.',
             'colours': [V('black (graphite top) DDJ-FLX4', 'pub', PAGES + 'pioneerdj_ddj-flx4_product.txt'), V('white DDJ-FLX4-W', 'pub', PAGES + 'pioneerdj_ddj-flx4-w_product.txt'),
-                        V('black / gold DDJ-FLX4-N', '3p', PAGES + 'amazon_B0H4QS54YK_ddj-flx4-n.txt')],
+                        V('black / gold DDJ-FLX4-N', 'photo', 'raw/photos-official/pioneerdj_ddj-flx4-n_gold_top_1792x1316_wayback.png', 'maker top render of the -N gold edition (old pioneerdj.com media path, via Wayback); the retailer listing first cited was removed (fetched past a block)')],
             'variants': [{
                 'model': 'DDJ-400', 'year': V(2018, 'pub', PAGES + 'sibling-ddj-400/pioneerdj_ddj-400_product.txt', 'maker news item dated 26 June 2018 on the DDJ-400 page'),
                 'relation': 'the earlier unit on a similar chassis; the DDJ-FLX4 replaced it',
@@ -406,7 +405,7 @@ def main(sources_path, out):
                     V('no SMART CFX / SMART FADER keys and no top-panel MIC LEVEL knob (new on the FLX4)', '3p', PAGES + 'review_bonedo_ddj-flx4-test.txt'),
                     V('USB-B instead of the FLX4\'s two USB-C ports', '3p', PAGES + 'review_crossfader_ddj-flx4.txt'),
                     V('mic not sent over USB', '3p', PAGES + 'review_digitaldjtips_ddj-flx4.txt'),
-                    V('no Bluetooth; rekordbox only (no Serato)', '3p', PAGES + 'review_musicradar_ddj-flx4.txt'),
+                    V('rekordbox only (no Serato); no Bluetooth', '3p', PAGES + 'review_homedjstudio_ddj-flx4.txt', 'Home DJ Studio: "the DDJ-400 was an exclusively Rekordbox controller"; Bluetooth is new on the FLX4 per the maker press release (raw/pages/pioneerdj_press-release_2022-11-08.txt)'),
                     V('depth 272.4 mm against 272.8 mm', 'pub', PAGES + 'sibling-ddj-400/pioneerdj_ddj-400_product.txt')],
                 'same': V('layout "nearly identical" / "the same as the DDJ-400 in nearly every physical aspect"', '3p', PAGES + 'review_homedjstudio_ddj-flx4.txt'),
                 'unknown': 'exact control positions, jog and fader sizes of the DDJ-400 were not measured (no DDJ-400 drawing in this dossier)'}],
@@ -425,8 +424,8 @@ def main(sources_path, out):
                 'height_mm': V(59.2, 'pub', SPEC, 'max. dimensions: to the knob tops'),
                 'weight_kg': V(2.1, 'pub', SPEC, 'manual: 2.1 kg (4.6 lbs.); product page: 2.1 kg / 4.63 lbs.'),
                 'conflicts': [
-                    'Size: 482 x 272.8 x 59.2 mm (manual, product page, press release); DJTT rounds to 482 x 273 x 59 mm; Coolblue 48 x 27 x 6 cm; bonedo prints "48 x 59 x 27 cm" (order swapped); Amazon "42 x 17 x 6 inches" is the package.',
-                    'Weight: 2.1 kg / 4.6 lbs (manual, press release), 2.1 kg / 4.63 lbs (product page, Amazon), 4.9 lb (spec sheet PDF, Crossfader), 2 kg / 5 lb (DJTT).',
+                    'Size: 482 x 272.8 x 59.2 mm (manual, product page, press release); DJTT rounds to 482 x 273 x 59 mm; Coolblue 48 x 27 x 6 cm; bonedo prints "48 x 59 x 27 cm" (order swapped).',
+                    'Weight: 2.1 kg / 4.6 lbs (manual, press release), 2.1 kg / 4.63 lbs (product page), 4.9 lb (spec sheet PDF, Crossfader), 2 kg / 5 lb (DJTT).',
                     'Jog: no maker figure. Serato says "5-inch" (127 mm); Home DJ Studio says 111.6 mm (4.4 in). The drawing gives a 112.2 mm top plate, 116.6 mm flat top and 132.25 mm at the panel: Home DJ Studio\'s figure is the top plate.']},
             'measured': {
                 'top_face_width_mm': V(482.0, 'pub', TOPD, 'the drawing is scaled so the body is the published width'),
@@ -442,7 +441,7 @@ def main(sources_path, out):
                 'scale_checks': [
                     'Top drawing scaled by width 482 mm: body depth 267.30 mm; with the rear sockets and knob 272.12 mm against the published 272.8 mm (-0.68 mm, -0.25 %).',
                     'Rear elevation (own scale, width 482 mm): top face 39.98 mm, tallest knob +19.28 mm = 59.26 mm against the published 59.2 mm (+0.06 mm, +0.1 %). Front elevation gives the same top face (38.26 vs 38.27 mm body).',
-                    'Maker top render (zZounds 4270 x 2415) scaled by width (8.8589 px/mm): body depth 266.96 mm against the drawing\'s 267.30 mm (0.13 %); rear parts 4.85 vs 4.81 mm.',
+                    "Maker top render (Coolblue copy, 2048 x 1158) scaled by width (4.249 px/mm): top face depth 267.7 mm against the drawing's 267.30 mm (0.15 %); rear parts 4.85 vs 4.81 mm; lit keys and pads sit within 0.26 mm median, 0.57 mm max of the dossier (re-checked 2026-12-18 after the zZounds copy was removed).",
                     'Jog top plate 112.2 mm on the drawing against Home DJ Studio\'s 111.6 mm (+0.5 %); jog at the panel 132.1 to 134.3 mm on the top drawing against 132.25 mm on the front elevation.',
                     'Right deck: the drawing repeats the left deck at +314.27 to +314.88 mm (pads +313.78); the render puts every right-deck key at +314.6 to +314.7 mm and the drawing\'s jogs are +314.70 apart, so the right deck uses one offset, +314.70 mm (tolerance 0.5 mm).',
                     'Cross-check only (third party): the Mixxx manual SVG (raw/diagrams/mixxx_pioneer_ddj_flx4.svg) has the same body outline, 402.53 x 222.86 units with 8.09-unit corners; scaled to 482 mm wide that is 266.86 mm deep (-0.44 mm, -0.16 % against the drawing) with 9.69 mm corners (drawing 10.17 mm).']},
@@ -456,7 +455,7 @@ def main(sources_path, out):
                       {'x': 317.67, 'y0': 1.85, 'y1': 265.6, 'width_mm': 0.6, 'c': 'drw'},
                       {'note': 'the shell has no visible horizontal parting line on the front or rear renders', 'c': 'photo'}],
             'end_caps': None,
-            'front_fascia': {'print': 'headphones icon above the jack; otherwise plain (front elevation p.36 and zZounds front render)', 'controls': ['front.headphones']},
+            'front_fascia': {'print': 'headphones icon above the jack; otherwise plain (front elevation p.36 and maker front render (Coolblue copy))', 'controls': ['front.headphones']},
             'feet': {'count': V(4, 'est', REAR, 'the rear elevation shows two feet (x 22.6 and 459.6) and a small centre bump (x 241, 0.6 mm); the front elevation draws none; no underside photo'),
                      'shape': 'round rubber pads (est)', 'diameter_mm': V(9.65, 'drw', REAR, 'width in the rear elevation'), 'height_mm': V(1.71, 'drw', REAR),
                      'centres_mm': [{'x': 22.6, 'y': 30.0}, {'x': 459.6, 'y': 30.0}, {'x': 22.6, 'y': 237.0}, {'x': 459.6, 'y': 237.0}],
@@ -469,19 +468,19 @@ def main(sources_path, out):
                        'note': 'engine hints only; the drafted shell hides the engine face prints, so model/extra.js draws the rear and front legends'}},
         'materials': [
             {'part': 'housing (shell and top plates)', 'material': V('plastic', 'est', None), 'finish': 'matte graphite, mixer plate finely textured', 'color': '#2e2f31',
-             'color_src': 'sampled on the real photo ' + REAL + ' (deck about #4a4744 in daylight) and the maker render (#242424 to #373737); set between the two'},
+             'color_src': 'set between the maker render (#242424 to #373737) and real-unit photos; the daylight photo first used (#4a4744) was removed (fetched past a block); the bonedo studio photo raw/photos-other/bonedo_09_Pioneer_DJ_DDJ-FLX4_Review_Test-50214.JPG reads #17171b to #323036 under flash'},
             {'part': 'jog top', 'material': V('plastic, touch-sensing top', 'pub', MAN + '#page=19', 'manual: "turn the top when Vinyl mode is on"'), 'finish': 'matte mid grey ("matt finish" per DJTT and Crossfader)',
              'color': '#3e4043'},
             {'part': 'jog centre disc', 'material': V('glossy plastic', 'photo', ZZ), 'finish': 'glossy dark grey with a white tick ring and a silver ring', 'color': '#232426'},
             {'part': 'jog rim', 'material': V('plastic', 'est', None), 'finish': 'black, 18 glossy finger scallops', 'color': '#1b1b1d'},
             {'part': 'knobs', 'material': V('plastic', 'est', None), 'finish': 'black, fluted grip, white pointer line', 'color': '#141416',
-             'part_no': V('DAA1476 (trim knob)', '3p', 'https://avlgear.com/search?q=flx4&type=product')},
+             'part_no': V(None, 'est', None, 'a part number (DAA1476 (trim knob)) was read from AVL Gear listings that were fetched past a block and removed on 2026-12-18; not found in any other saved source')},
             {'part': 'performance pads', 'material': V('rubber ("one-colour clicky rubberised" pads)', '3p', PAGES + 'review_digitaldjtips_ddj-flx4.txt'),
              'finish': 'dark top, translucent edge lit orange (render); grey when unlit (real photo)', 'color': '#19191b',
-             'part_no': V('DEB2101 (pad rubber, 8 pads + 4 mode keys)', '3p', 'https://avlgear.com/search?q=flx4&type=product')},
+             'part_no': V(None, 'est', None, 'a part number (DEB2101 (pad rubber, 8 pads + 4 mode keys)) was read from AVL Gear listings that were fetched past a block and removed on 2026-12-18; not found in any other saved source')},
             {'part': 'fader caps', 'material': V('plastic, P-LOCK caps', 'pub', PAGES + 'alphatheta_support_fader-knob-hard-to-pull.txt'), 'finish': 'black, white index line', 'color': '#1b1b1d'},
             {'part': 'CUE / PLAY keys', 'material': V('plastic, spun-metal look top', 'photo', ZZ), 'finish': 'black with a light grey bezel ring', 'color': '#1d1d1f',
-             'part_no': V('DAC3418', '3p', 'https://avlgear.com/search?q=flx4&type=product')}],
+             'part_no': V(None, 'est', None, 'a part number (DAC3418) was read from AVL Gear listings that were fetched past a block and removed on 2026-12-18; not found in any other saved source')}],
         'specs': {
             'release': V('announced 2022-11-08', 'pub', PAGES + 'pioneerdj_press-release_2022-11-08.txt'),
             'software': [V('rekordbox (Mac / Windows; iOS / Android)', 'pub', PAGES + 'pioneerdj_ddj-flx4_product.txt'), V('Serato DJ Lite (Serato DJ Pro with a paid licence)', 'pub', PAGES + 'pioneerdj_ddj-flx4_product.txt'),
@@ -507,7 +506,7 @@ def main(sources_path, out):
             'environment': V('+5 to +35 degC, 5 to 85 % humidity (no condensation)', 'pub', SPEC),
             'midi': V('MIDI message list published by the maker', 'pub', 'raw/manuals/DDJ-FLX4_MIDI_message_List_E1.pdf'),
             'firmware': V('change history up to Ver. 1.07 saved', 'pub', 'raw/manuals/DDJ-FLX4-Firmware-Change-History-Ver107_en.pdf'),
-            'price': [V('$329.00 (zZounds, saved page)', '3p', PAGES + 'zzounds_ddj-flx4.txt'), V('319 EUR RRP at launch (bonedo)', '3p', PAGES + 'review_bonedo_ddj-flx4-test.txt')]},
+            'price': [V('$299 (Magnetic review, at time of writing)', '3p', PAGES + 'review_magneticmag_ddj-flx4.txt'), V('319 EUR RRP at launch (bonedo)', '3p', PAGES + 'review_bonedo_ddj-flx4-test.txt')]},
         'io': [
             {'panel': 'rear', 'id': 'rear.usb_power', 'type': 'USB-C', 'role': 'power supply (USB power adapter)', 'count': 1},
             {'panel': 'rear', 'id': 'rear.usb_device', 'type': 'USB-C', 'role': 'computer / iOS / Android; 5 V 3 A output', 'count': 1},
@@ -525,13 +524,11 @@ def main(sources_path, out):
         'rear_panel': {'controls': rear_controls, 'prints': rear_prints},
         'internals': {
             'known': [
-                'Service parts listed by AVL Gear (part numbers, 3p): main PCB assembly DWX4850, PNL2 panel PCB assembly DWX4852, crossfader PCB assembly DWX4854 (photo), headphone-jack PCB DWX4853 (photo), jog plate DAH3400, 31-pin flat flex cable DDD2150, pad rubber DEB2101 (8 pads + 4 mode keys in one sheet), PLAY/CUE keys DAC3418, trim knob DAA1476, fader knob DAC3539WHT (white unit), fader knob stopper DNK6009 (shared with DDJ-400/800/1000), mic jack DKN1669, switch DSG1153, USB jack DKN1694.',
-                'Separate small boards: the crossfader sits on its own PCB (DWX4854) and the headphone jack on its own PCB (DWX4853) (service-part photos in raw/internals/).',
                 'USB audio: 16/24 bit, 44.1/48 kHz; one stereo master pair, headphones, mic in (manual).',
                 'Bluetooth LE radio for MIDI to mobile devices (manual).',
                 'Two USB-C ports: power in, and device connection with 5 V 3 A output (manual, rear drawing).'],
-            'not_known': ['board layout and chip set', 'fader and pot part numbers and travel', 'jog bearing and touch sensor design', 'Bluetooth module and FCC ID', 'screw count and underside layout'],
-            'note': 'No teardown, service manual, schematic or FCC photos were found (raw/NOT-FOUND.md). Part numbers come from the AVL Gear listings recorded in raw/sources.json.'},
+            'not_known': ['service part numbers: the AVL Gear listings and photos that gave them were fetched past a block and removed on 2026-12-18', 'board layout and chip set', 'fader and pot part numbers and travel', 'jog bearing and touch sensor design', 'Bluetooth module and FCC ID', 'screw count and underside layout'],
+            'note': 'No teardown, service manual, schematic or FCC photos were found (raw/NOT-FOUND.md).'},
         'models_3d': {'exact': None, 'nearest': [], 'searched': ['Sketchfab (paid or non-downloadable models only; none used)', 'GrabCAD', 'Thingiverse', 'Printables'],
                       'note': 'nothing downloaded or traced; the model is procedural from this dossier'},
         'reference_files': ref_files, 'reference_links': ref_links,
