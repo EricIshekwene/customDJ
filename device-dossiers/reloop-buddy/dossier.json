@@ -1,0 +1,6272 @@
+{
+ "schema_version": "1.1",
+ "id": "reloop-buddy",
+ "generated": "2026-12-18",
+ "identity": {
+  "brand": "Reloop",
+  "model": "Buddy",
+  "maker": "Reloop (Global Distribution GmbH & Co. KG, Muenster, Germany)",
+  "category": "controller",
+  "decks": 2,
+  "mixer_channels": 2,
+  "year_released": {
+   "v": 2021,
+   "c": "3p",
+   "src": "raw/pages/bonedo_buddy-test_full.txt",
+   "note": "bonedo test dated 2021-02-03; DJ Mag review (hosted by the maker) says \"Released in 2022\"; Thomann lists it \"available since May 2023\"; manual REV 1.1 is (c) 2020"
+  },
+  "item_no": {
+   "v": "243599",
+   "c": "pub",
+   "src": "raw/sources.json",
+   "note": "maker image file names 243599_Reloop_*; Thomann item 567228"
+  },
+  "naming": "Show as \"in the style of a compact 2-channel DJ controller\"; never as the maker's or as affiliated.",
+  "software": {
+   "v": "Algoriddim djay Pro (iOS, iPadOS, Android, Mac, Windows)",
+   "c": "pub",
+   "src": "raw/pages/reloop_buddy-vs-ready.txt",
+   "note": "djay only; the Serato hardware page for this unit is 404"
+  },
+  "variants": {
+   "variant_of": "reloop-ready",
+   "note": "Same 315 x 220 mm chassis, top plate lip, jog wheels, channel faders, crossfader and side panels as the Reloop Ready (re-measured on this unit's own drawing). Differences: a tablet docking slot across the rear, 8 smaller pads per deck (18 vs 23 mm), 45 mm pitch faders on the outer edges (Ready: 60 mm in the mixer), loop encoders beside the jogs, one FX section with two paddles and an FX knob (Ready: two FX units with three keys each), two-band EQ plus filter with Neural Mix legends, no gain knobs, round LOAD and CUE keys, djay-only software.",
+   "parent_files_copied": [
+    "dossier.json (as work/parent-reloop-ready-dossier.json; start point)"
+   ],
+   "parent_has_no_extra_js": "reloop-ready has no model/extra.js (its model is an older standalone build); this unit's model/extra.js is new"
+  },
+  "sibling": "Reloop Ready (same chassis, Serato DJ Lite, 23 mm pads)"
+ },
+ "coordinate_system": {
+  "units": "mm",
+  "top": "origin at the rear-left corner of the top face seen from above, DJ at the bottom; x right, y toward the DJ",
+  "left_panel": "the left end face: y as on top (from the rear edge), z up from the desk",
+  "right_panel": "the right end face: y as on top (from the rear edge), z up from the desk",
+  "heights": "h is height above the top face; the top face is 29.0 mm above the desk",
+  "note": "All I/O is on the two end faces; the front and rear faces are plain (front carries an embossed maker logo)."
+ },
+ "confidence_tags": {
+  "pub": "stated by the maker",
+  "3p": "stated by a third party",
+  "drw": "measured on the maker's to-scale vector drawing in the manual (scaled so the body depth is the published 220 mm)",
+  "photo": "measured on a maker render or photo scaled by a published size",
+  "est": "estimate",
+  "mem": "model memory, not checked"
+ },
+ "body": {
+  "published": {
+   "width_mm": {
+    "v": 325,
+    "c": "pub",
+    "src": "raw/pages/reloop_buddy_product-page.txt"
+   },
+   "depth_mm": {
+    "v": 220,
+    "c": "pub",
+    "src": "raw/pages/reloop_buddy_product-page.txt"
+   },
+   "height_mm": {
+    "v": 48,
+    "c": "pub",
+    "src": "raw/pages/reloop_buddy_product-page.txt"
+   },
+   "weight_kg": {
+    "v": 1.042,
+    "c": "pub",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf",
+    "note": "manual technical data; the product page writes \"1,042 kg\""
+   },
+   "conflicts": [
+    "Weight: 1.042 kg (maker manual and product page), 1.1 kg (Thomann spec list), 1.2 kg (Thomann data block, likely shipping), \"just over 1 kg\" (DJ Mag).",
+    "Width 325 mm counts the side knobs: the body is 315.0 mm and the right-side knobs stand 9.95 mm proud (drawing), 324.95 mm.",
+    "Height 48 mm is more than the drawing shows: top face 29.0 mm plus the tallest cap 17.1 mm (channel faders) = 46.1 mm.",
+    "Release: 2021 (bonedo test 2021-02-03), \"2022\" (DJ Mag), on sale at Thomann \"since May 2023\".",
+    "Software: djay Pro (maker comparison page) vs \"djay LE\" (Thomann).",
+    "Tablet slot: \"up to 12.9 inch\" (maker) vs \"up to 12 inches\" (DJ Mag)."
+   ]
+  },
+  "measured": {
+   "top_face_width_mm": {
+    "v": 315.0,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   "top_face_depth_mm": {
+    "v": 220.0,
+    "c": "pub",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "the drawing is scaled so this equals the published depth"
+   },
+   "overall_width_with_side_knobs_mm": {
+    "v": 324.95,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   "top_face_above_desk_mm": {
+    "v": 29.0,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "both side views"
+   },
+   "top_plate_lip_mm": {
+    "z0": 25.5,
+    "z1": 29.0,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "same 3.5 mm lip band as the parent"
+   },
+   "wall_draft_mm": {
+    "at_z": [
+     25.5,
+     1.9,
+     1.0
+    ],
+    "inset": [
+     0.0,
+     2.1,
+     3.1
+    ],
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "walls lean in toward the bottom, then round off (same as the parent)"
+   },
+   "feet_height_mm": {
+    "v": 1.0,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   "tallest_part_above_top_mm": {
+    "v": 17.1,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "channel fader caps (side view top 46.1 mm above the desk)"
+   },
+   "scale_checks": [
+    "Body outline 451.92 x 315.63 pt -> 315.0 x 220.0 mm; drawn circles have equal width and height, so x and y share one scale.",
+    "Overall width with side knobs 324.95 mm, maker says 325 mm (0.02 %).",
+    "Pads: cap measures 18.0 mm, maker comparison page says 18 x 18 mm.",
+    "Channel faders: printed scale spans 45.1 mm; pitch scale 45.08 mm; crossfader ticks 44.96 mm (no published Buddy fader length).",
+    "Maker top render (reloop_TP.jpg): body 1505 x 1050 px -> 4.778 and 4.773 px/mm, the same 315 x 220 mm within 0.1 %.",
+    "Thomann-hosted manual REV 1.1 page 3: same outline and geometry; only the logo artwork, the model wordmark and the browse ring path differ."
+   ]
+  },
+  "silhouette_top": {
+   "shape": "rounded rectangle",
+   "corner_radius_mm": {
+    "v": 3.0,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "corner arcs 2.93 mm"
+   },
+   "outline_mm": [
+    [
+     0,
+     0
+    ],
+    [
+     315.0,
+     0
+    ],
+    [
+     315.0,
+     220.0
+    ],
+    [
+     0,
+     220.0
+    ]
+   ],
+   "extras": "plain slab with a docking slot across the rear; side knobs and RCA jacks stick out of the right end"
+  },
+  "modules": [
+   {
+    "id": "deck_left",
+    "rect": [
+     0,
+     25.3,
+     117.51,
+     220.0
+    ]
+   },
+   {
+    "id": "mixer",
+    "rect": [
+     117.51,
+     25.3,
+     197.49,
+     220.0
+    ]
+   },
+   {
+    "id": "deck_right",
+    "rect": [
+     197.49,
+     25.3,
+     315.0,
+     220.0
+    ],
+    "note": "pads and keys = left ones moved 169.0 mm; jog moved 194.0 mm; loop encoder, pitch fader and shift mirrored"
+   },
+   {
+    "id": "dock",
+    "rect": [
+     13.7,
+     3.7,
+     301.2,
+     25.3
+    ]
+   }
+  ],
+  "seams": [
+   {
+    "note": "the top is one plate; the deck/mixer lines are printed",
+    "c": "photo",
+    "src": "raw/photos-other/bonedo_08_Reloop_Buddy_DJ-Controller.jpg"
+   },
+   {
+    "note": "the top plate meets the lower shell at z = 25.5 mm all round",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   }
+  ],
+  "front_fascia": {
+   "print": "embossed maker logo on the front face, left of centre (maker 3/4 CGI thomann_567228_21740057_800.jpg); not drawn",
+   "controls": []
+  },
+  "feet": {
+   "count": 4,
+   "shape": "rectangular rubber strips",
+   "size_mm": {
+    "v": [
+     8.0,
+     18.0
+    ],
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "length 18 mm (y 14-32 and 169-187) in both side views; width 8 mm from the parent, not confirmed"
+   },
+   "height_mm": {
+    "v": 1.0,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   "centres_mm": [
+    {
+     "x": 7.0,
+     "y": 23.0
+    },
+    {
+     "x": 308.0,
+     "y": 23.0
+    },
+    {
+     "x": 7.0,
+     "y": 178.0
+    },
+    {
+     "x": 308.0,
+     "y": 178.0
+    }
+   ],
+   "conf": {
+    "pos": "est",
+    "tol_mm": {
+     "pos": 2.0
+    }
+   },
+   "src": "parent reloop-ready, not confirmed (x); y from raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+  },
+  "underside": {
+   "note": "no underside photo or drawing of this unit found",
+   "c": "est",
+   "src": null
+  },
+  "side_insets": [
+   {
+    "face": "left",
+    "y0": 29.6,
+    "y1": 65.4,
+    "z0": 1.9,
+    "z1": 21.0,
+    "r_top": 2.4,
+    "holds": [
+     "usb_b",
+     "source_switch"
+    ],
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3 (LEFT PANEL / RIGHT PANEL views)"
+   },
+   {
+    "face": "left",
+    "y0": 95.6,
+    "y1": 120.4,
+    "z0": 1.9,
+    "z1": 21.0,
+    "r_top": 2.4,
+    "holds": [
+     "usb_a"
+    ],
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3 (LEFT PANEL / RIGHT PANEL views)"
+   },
+   {
+    "face": "right",
+    "y0": 23.3,
+    "y1": 113.7,
+    "z0": 1.0,
+    "z1": 22.3,
+    "r_top": 2.4,
+    "holds": [
+     "rca x2",
+     "knobs x3",
+     "headphones"
+    ],
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3 (LEFT PANEL / RIGHT PANEL views)"
+   }
+  ],
+  "top_plate_finish": "matte black; white and grey legends; a mid-grey FX plate in the mixer",
+  "docking_slot": {
+   "opening_rect_mm": {
+    "v": [
+     13.7,
+     3.7,
+     301.2,
+     25.3
+    ],
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "trough outline in the top view; corners about r 2"
+   },
+   "profile_yz_mm": {
+    "v": [
+     [
+      3.7,
+      29.0
+     ],
+     [
+      14.1,
+      16.5
+     ],
+     [
+      14.1,
+      16.0
+     ],
+     [
+      15.6,
+      16.0
+     ],
+     [
+      15.6,
+      22.0
+     ],
+     [
+      17.8,
+      22.0
+     ],
+     [
+      25.3,
+      22.0
+     ],
+     [
+      25.3,
+      29.0
+     ]
+    ],
+    "c": "est",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "y positions of the lines from the drawing (3.7 rear edge, 14.1 foot of the sloped back, 15.6 / 17.8 lip, 25.3 front edge); depths estimated from the right-end photo (bonedo 11)"
+   },
+   "stops_x_mm": [
+    67.5,
+    127.5,
+    187.5,
+    247.5
+   ],
+   "stops_note": "four small 2.2 x 2 mm stops on the slot lip at y 15.8-17.8 (drawing)",
+   "holds": {
+    "v": "smartphones and tablets up to 12.9 inch",
+    "c": "pub",
+    "src": "raw/pages/reloop_buddy_product-page.txt"
+   },
+   "note": "callout 1 in the manual (docking station)"
+  },
+  "engine": {
+   "legend_color": "#e6e7ea",
+   "legend_dim_color": "#8c8c8e",
+   "top_roughness": 0.8
+  },
+  "end_caps": null
+ },
+ "materials": [
+  {
+   "part": "housing (top plate and shell)",
+   "material": {
+    "v": "plastic",
+    "c": "est",
+    "src": "parent reloop-ready, not confirmed"
+   },
+   "finish": "matte black",
+   "color": "#1b1b1d",
+   "color_src": {
+    "v": "#1b1b1d",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg",
+    "note": "maker render samples #191919-#1b1b1b"
+   }
+  },
+  {
+   "part": "FX plate print",
+   "material": {
+    "v": "printed",
+    "c": "photo",
+    "src": "raw/photos-other/bonedo_14_Reloop_Buddy_DJ-Controller.jpg"
+   },
+   "finish": "mid grey with black legends",
+   "color": "#767677"
+  },
+  {
+   "part": "knob caps",
+   "material": {
+    "v": "plastic",
+    "c": "est",
+    "src": "parent reloop-ready, not confirmed"
+   },
+   "finish": "black, ribbed, white pointer (FX knob: light-blue pointer)",
+   "color": "#161618"
+  },
+  {
+   "part": "performance pads",
+   "material": {
+    "v": "silicone rubber",
+    "c": "est",
+    "src": "parent reloop-ready, not confirmed"
+   },
+   "finish": "translucent white when off (bonedo 13n), RGB lit",
+   "color": "clear white off, RGB lit",
+   "src": "raw/photos-other/bonedo_13n_Reloop_Buddy_DJ-Controller.jpg"
+  },
+  {
+   "part": "keys",
+   "material": {
+    "v": "rubber caps",
+    "c": "photo",
+    "src": "raw/photos-other/bonedo_13n_Reloop_Buddy_DJ-Controller.jpg"
+   },
+   "finish": "dark grey caps with white legends; lit frames in the maker render",
+   "color": "#141416"
+  },
+  {
+   "part": "FX paddles",
+   "material": {
+    "v": "glossy plastic rocker",
+    "c": "photo",
+    "src": "raw/photos-other/bonedo_14_Reloop_Buddy_DJ-Controller.jpg"
+   },
+   "finish": "black gloss, light-blue stripe",
+   "color": "#0b0b0c"
+  },
+  {
+   "part": "jog top",
+   "material": {
+    "v": "plastic, touch-sensing",
+    "c": "est",
+    "src": "parent reloop-ready, not confirmed"
+   },
+   "finish": "satin black with a light grey ring",
+   "color": "#121214"
+  },
+  {
+   "part": "fader caps",
+   "material": {
+    "v": "plastic",
+    "c": "est",
+    "src": "parent reloop-ready, not confirmed"
+   },
+   "finish": "black, white index line",
+   "color": "#1d1e21"
+  },
+  {
+   "part": "feet",
+   "material": {
+    "v": "rubber",
+    "c": "est",
+    "src": "parent reloop-ready, not confirmed"
+   },
+   "finish": "black",
+   "color": "#0f0f10"
+  }
+ ],
+ "specs": {
+  "audio": {
+   "sample_rate_bits": {
+    "v": "24 bit / 48 kHz",
+    "c": "pub",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf"
+   },
+   "frequency_response": {
+    "v": "20 Hz - 20 kHz",
+    "c": "pub",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf"
+   },
+   "snr_db": {
+    "v": 95,
+    "c": "pub",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf",
+    "note": "USB"
+   },
+   "thd": {
+    "v": "< 0.1 %",
+    "c": "pub",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf"
+   }
+  },
+  "power": {
+   "v": "DC 5 V, > 2 A over USB-B; optional PSU item 243382 (5 V 2.1 A)",
+   "c": "pub",
+   "src": "raw/manuals/reloop-buddy_instruction-manual.pdf"
+  },
+  "outputs": {
+   "v": "Master out RCA; headphones 3.5 mm",
+   "c": "pub",
+   "src": "raw/manuals/reloop-buddy_instruction-manual.pdf"
+  },
+  "connectivity": {
+   "v": "USB-B to computer; USB-A for iOS / Android devices; PC / iOS switch",
+   "c": "pub",
+   "src": "raw/pages/reloop_buddy_product-page.txt"
+  },
+  "weight_kg": {
+   "manual": {
+    "v": 1.042,
+    "c": "pub",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf"
+   },
+   "product_page": {
+    "v": 1.042,
+    "c": "pub",
+    "src": "raw/pages/reloop_buddy_product-page.txt",
+    "note": "written \"1,042 kg\""
+   },
+   "thomann_spec_list": {
+    "v": 1.1,
+    "c": "3p",
+    "src": "raw/pages/thomann_buddy.txt"
+   },
+   "thomann_data_block": {
+    "v": 1.2,
+    "c": "3p",
+    "src": "raw/pages/thomann_buddy.txt"
+   },
+   "djmag": {
+    "v": "just over 1 kg",
+    "c": "3p",
+    "src": "raw/pages/reloop-buddy_djmag-review.pdf"
+   }
+  },
+  "dimensions_mm": {
+   "v": [
+    325,
+    220,
+    48
+   ],
+   "c": "pub",
+   "src": "raw/pages/reloop_buddy_product-page.txt",
+   "note": "W x D x H; Thomann gives 325 x 48 x 220 (W x H x D)"
+  },
+  "pads": {
+   "v": "8 RGB pads per deck, 18 x 18 mm; 8 modes: hot cue, auto loop, touch FX, sampler, slicer, bounce loop, Neural Mix, looper",
+   "c": "pub",
+   "src": "raw/pages/reloop_buddy-vs-ready.txt"
+  },
+  "box_contents": {
+   "v": "controller, USB cable, RCA cable, manual",
+   "c": "pub",
+   "src": "raw/manuals/reloop-buddy_instruction-manual.pdf"
+  },
+  "price": {
+   "maker_eur": {
+    "v": 219.99,
+    "c": "pub",
+    "src": "raw/pages/reloop_buddy-vs-ready.txt"
+   },
+   "thomann_gbp": {
+    "v": 188,
+    "c": "3p",
+    "src": "raw/pages/thomann_buddy.txt"
+   },
+   "djmag_gbp": {
+    "v": 215,
+    "c": "3p",
+    "src": "raw/pages/reloop-buddy_djmag-review.pdf"
+   },
+   "bonedo_eur": {
+    "v": 219,
+    "c": "3p",
+    "src": "raw/pages/bonedo_buddy-test_full.txt"
+   }
+  },
+  "reviews": {
+   "bonedo": {
+    "v": "4 / 5 (Peter Westermeier, 2021-02-03)",
+    "c": "3p",
+    "src": "raw/pages/bonedo_buddy-test_full.txt"
+   },
+   "djmag": {
+    "v": "8.4 / 10",
+    "c": "3p",
+    "src": "raw/pages/reloop-buddy_djmag-review.pdf"
+   }
+  }
+ },
+ "io": [
+  {
+   "panel": "left",
+   "id": "left.kensington",
+   "type": "kensington",
+   "role": "Kensington lock slot",
+   "count": 1
+  },
+  {
+   "panel": "left",
+   "id": "left.usb_b",
+   "type": "usb_b",
+   "role": "USB-B computer and power",
+   "count": 1
+  },
+  {
+   "panel": "left",
+   "id": "left.source_switch",
+   "type": "slide_2pos",
+   "role": "USB source switch (PC / iOS)",
+   "count": 1
+  },
+  {
+   "panel": "left",
+   "id": "left.usb_a",
+   "type": "usb_a",
+   "role": "USB-A for iOS / Android devices",
+   "count": 1
+  },
+  {
+   "panel": "right",
+   "id": "right.master_out_r",
+   "type": "rca_red",
+   "role": "Master out R (RCA)",
+   "count": 1
+  },
+  {
+   "panel": "right",
+   "id": "right.master_out_l",
+   "type": "rca_white",
+   "role": "Master out L (RCA)",
+   "count": 1
+  },
+  {
+   "panel": "right",
+   "id": "right.headphones",
+   "type": "jack_3_5",
+   "role": "Headphones out, 3.5 mm",
+   "count": 1
+  }
+ ],
+ "top_panel": {
+  "size_mm": [
+   315.0,
+   220.0
+  ],
+  "controls": [
+   {
+    "id": "deck_left.jog",
+    "section": "deck_left",
+    "type": "jog_wheel",
+    "name": "Jog wheel (touch-sensitive top, rim bend)",
+    "manual_ref": "12",
+    "x": 60.5,
+    "y": 86.5,
+    "dia": 95.0,
+    "ring_outer_dia": 97.2,
+    "recess_dia": 101.4,
+    "top_dia": 88.3,
+    "h": 7.0,
+    "shape": "round",
+    "style": "jog_compact_scalloped",
+    "scallops": 15,
+    "scallop_len_mm": 11.5,
+    "top_ring": {
+     "inner_dia": 83.2,
+     "outer_dia": 87.4,
+     "color": "#d9dadc"
+    },
+    "centre_print": {
+     "dash_rings": [
+      {
+       "r0": 13.25,
+       "r1": 15.41,
+       "count": 64,
+       "w": 0.91
+      },
+      {
+       "r0": 15.65,
+       "r1": 17.07,
+       "count": 64,
+       "w": 1.13
+      }
+     ],
+     "dash_color": "#e6e7ea",
+     "logo_dia": 18.0,
+     "logo": "brand_mark (not drawn)",
+     "c": "drw"
+    },
+    "top_color": "#0c0c0d",
+    "touch": "capacitive (\"reacts to body tension\", manual)",
+    "top_surface": "smooth black plastic, satin",
+    "edge": "sloped ring with 15 finger scallops (one every 24 degrees in the drawing)",
+    "profile": "flat 88.3 mm top 7.0 mm above the panel; the side slopes down to 95 mm at the panel; sits in a 101.4 mm recess ring",
+    "function": "touch top: scratch or hold; rim: pitch bend",
+    "shift_fn": "quick search (manual)",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.5
+     }
+    },
+    "note": "same jog as the parent: every ring diameter re-measured on this drawing",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.loop",
+    "section": "deck_left",
+    "type": "encoder",
+    "name": "Loop encoder (push)",
+    "manual_ref": "13",
+    "x": 16.0,
+    "y": 136.5,
+    "dia": 12.0,
+    "skirt_dia": 13.5,
+    "top_dia": 10.0,
+    "h": 13.5,
+    "shape": "round",
+    "style": "encoder_small",
+    "label": "LOOP",
+    "label_gap_mm": 8.0,
+    "legend_mm": 2.3,
+    "function": "turn: loop size; push: loop on/off (SET)",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.7
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.shift",
+    "section": "deck_left",
+    "type": "button",
+    "name": "Shift",
+    "manual_ref": "14",
+    "x": 104.0,
+    "y": 138.5,
+    "w": 14.0,
+    "d": 6.0,
+    "h": 1.7,
+    "hole": {
+     "w": 14.9,
+     "d": 6.9
+    },
+    "face": {
+     "w": 13.3,
+     "d": 5.3
+    },
+    "shape": "rounded_rect",
+    "style": "framed",
+    "light": "#e8e8ea",
+    "cap_text": "SHIFT",
+    "function": "second layer",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.8
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pitch",
+    "section": "deck_left",
+    "type": "pitch_fader",
+    "name": "Tempo (pitch) fader, deck 1",
+    "manual_ref": "15",
+    "x": 16.0,
+    "y": 180.5,
+    "slot": {
+     "x": 16.0,
+     "y0": 154.33,
+     "y1": 206.67,
+     "w": 3.04
+    },
+    "travel_mm": 45,
+    "cap": {
+     "w": 14.1,
+     "d": 20.0,
+     "h": 10.8,
+     "color": "#1d1e21",
+     "finish": "black, flared hat profile, white centre line"
+    },
+    "scale": {
+     "x0": 7.07,
+     "x1": 24.93,
+     "y0": 157.96,
+     "y1": 203.04,
+     "tick_count": 11,
+     "pitch_mm": 4.51,
+     "drawn_as": "deck_left.pitch_scale print",
+     "labels": [
+      "-",
+      "0%",
+      "+"
+     ]
+    },
+    "h": 10.8,
+    "shape": "slot",
+    "style": "pitch_45",
+    "orientation": "vertical",
+    "centre_detent": true,
+    "function": "tempo; minus at the top, plus toward the DJ",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.6
+     }
+    },
+    "note": "45 mm travel: the printed scale spans 45.1 mm. The cap is 14.1 mm wide at the top, 14.5 mm at the foot, 20 mm deep, 10.8 mm tall (side view).",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad1",
+    "section": "deck_left",
+    "type": "performance_pad",
+    "name": "Performance pad 1",
+    "manual_ref": "16",
+    "x": 40.75,
+    "y": 159.25,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#fe737e",
+    "mode": "HOT CUE",
+    "function": "pad 1; with MODE held selects hot cue",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad2",
+    "section": "deck_left",
+    "type": "performance_pad",
+    "name": "Performance pad 2",
+    "manual_ref": "16",
+    "x": 62.25,
+    "y": 159.25,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#fece66",
+    "mode": "AUTO LOOP",
+    "function": "pad 2; with MODE held selects auto loop",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad3",
+    "section": "deck_left",
+    "type": "performance_pad",
+    "name": "Performance pad 3",
+    "manual_ref": "16",
+    "x": 83.75,
+    "y": 159.25,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#fdfd8b",
+    "mode": "TOUCH FX",
+    "function": "pad 3; with MODE held selects touch fx",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad4",
+    "section": "deck_left",
+    "type": "performance_pad",
+    "name": "Performance pad 4",
+    "manual_ref": "16",
+    "x": 105.25,
+    "y": 159.25,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#b8f775",
+    "mode": "SAMPLER",
+    "function": "pad 4; with MODE held selects sampler",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad5",
+    "section": "deck_left",
+    "type": "performance_pad",
+    "name": "Performance pad 5",
+    "manual_ref": "16",
+    "x": 40.75,
+    "y": 180.75,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#fe737e",
+    "mode": "SLICER",
+    "function": "pad 5; with MODE held selects slicer",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad6",
+    "section": "deck_left",
+    "type": "performance_pad",
+    "name": "Performance pad 6",
+    "manual_ref": "16",
+    "x": 62.25,
+    "y": 180.75,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#fece66",
+    "mode": "BOUNCE LOOP",
+    "function": "pad 6; with MODE held selects bounce loop",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad7",
+    "section": "deck_left",
+    "type": "performance_pad",
+    "name": "Performance pad 7",
+    "manual_ref": "16",
+    "x": 83.75,
+    "y": 180.75,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#fdfd8b",
+    "mode": "NEURAL MIX",
+    "function": "pad 7; with MODE held selects neural mix",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad8",
+    "section": "deck_left",
+    "type": "performance_pad",
+    "name": "Performance pad 8",
+    "manual_ref": "16",
+    "x": 105.25,
+    "y": 180.75,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#b8f775",
+    "mode": "LOOPER",
+    "function": "pad 8; with MODE held selects looper",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.mode",
+    "section": "deck_left",
+    "type": "button",
+    "name": "Mode (hold + pad: pad mode)",
+    "manual_ref": "17",
+    "x": 40.75,
+    "y": 202.0,
+    "w": 18.0,
+    "d": 10.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.9,
+     "d": 10.9
+    },
+    "face": {
+     "w": 17.3,
+     "d": 9.3
+    },
+    "shape": "rounded_rect",
+    "style": "framed",
+    "light": "#72b5f2",
+    "cap_text": "MODE",
+    "function": "hold + pad: choose the pad mode",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.8
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.sync",
+    "section": "deck_left",
+    "type": "button",
+    "name": "Sync",
+    "manual_ref": "18",
+    "x": 62.25,
+    "y": 202.0,
+    "w": 18.0,
+    "d": 10.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.9,
+     "d": 10.9
+    },
+    "face": {
+     "w": 17.3,
+     "d": 9.3
+    },
+    "shape": "rounded_rect",
+    "style": "framed",
+    "light": "#e6e669",
+    "cap_text": "SYNC",
+    "function": "sync tempo to the other deck",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.8
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.cue",
+    "section": "deck_left",
+    "type": "button",
+    "name": "Cue",
+    "manual_ref": "19",
+    "x": 83.75,
+    "y": 202.0,
+    "w": 18.0,
+    "d": 10.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.9,
+     "d": 10.9
+    },
+    "face": {
+     "w": 17.3,
+     "d": 9.3
+    },
+    "shape": "rounded_rect",
+    "style": "framed",
+    "light": "#e66656",
+    "cap_text": "CUE",
+    "function": "cue",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.8
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.play",
+    "section": "deck_left",
+    "type": "button",
+    "name": "Play / Pause",
+    "manual_ref": "20",
+    "x": 105.25,
+    "y": 202.0,
+    "w": 18.0,
+    "d": 10.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.9,
+     "d": 10.9
+    },
+    "face": {
+     "w": 17.3,
+     "d": 9.3
+    },
+    "shape": "rounded_rect",
+    "style": "framed",
+    "light": "#81e571",
+    "cap_icon": "play_pause",
+    "function": "play / pause",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.8
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.jog",
+    "section": "deck_right",
+    "type": "jog_wheel",
+    "name": "Jog wheel (touch-sensitive top, rim bend)",
+    "manual_ref": "12",
+    "x": 254.5,
+    "y": 86.5,
+    "dia": 95.0,
+    "ring_outer_dia": 97.2,
+    "recess_dia": 101.4,
+    "top_dia": 88.3,
+    "h": 7.0,
+    "shape": "round",
+    "style": "jog_compact_scalloped",
+    "scallops": 15,
+    "scallop_len_mm": 11.5,
+    "top_ring": {
+     "inner_dia": 83.2,
+     "outer_dia": 87.4,
+     "color": "#d9dadc"
+    },
+    "centre_print": {
+     "dash_rings": [
+      {
+       "r0": 13.25,
+       "r1": 15.41,
+       "count": 64,
+       "w": 0.91
+      },
+      {
+       "r0": 15.65,
+       "r1": 17.07,
+       "count": 64,
+       "w": 1.13
+      }
+     ],
+     "dash_color": "#e6e7ea",
+     "logo_dia": 18.0,
+     "logo": "brand_mark (not drawn)",
+     "c": "drw"
+    },
+    "top_color": "#0c0c0d",
+    "touch": "capacitive (\"reacts to body tension\", manual)",
+    "top_surface": "smooth black plastic, satin",
+    "edge": "sloped ring with 15 finger scallops (one every 24 degrees in the drawing)",
+    "profile": "flat 88.3 mm top 7.0 mm above the panel; the side slopes down to 95 mm at the panel; sits in a 101.4 mm recess ring",
+    "function": "touch top: scratch or hold; rim: pitch bend",
+    "shift_fn": "quick search (manual)",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.5
+     }
+    },
+    "note": "same jog as the parent: every ring diameter re-measured on this drawing",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.loop",
+    "section": "deck_right",
+    "type": "encoder",
+    "name": "Loop encoder (push)",
+    "manual_ref": "13",
+    "x": 299.0,
+    "y": 136.5,
+    "dia": 12.0,
+    "skirt_dia": 13.5,
+    "top_dia": 10.0,
+    "h": 13.5,
+    "shape": "round",
+    "style": "encoder_small",
+    "label": "LOOP",
+    "label_gap_mm": 8.0,
+    "legend_mm": 2.3,
+    "function": "turn: loop size; push: loop on/off (SET)",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.7
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.shift",
+    "section": "deck_right",
+    "type": "button",
+    "name": "Shift",
+    "manual_ref": "14",
+    "x": 211.0,
+    "y": 138.5,
+    "w": 14.0,
+    "d": 6.0,
+    "h": 1.7,
+    "hole": {
+     "w": 14.9,
+     "d": 6.9
+    },
+    "face": {
+     "w": 13.3,
+     "d": 5.3
+    },
+    "shape": "rounded_rect",
+    "style": "framed",
+    "light": "#e8e8ea",
+    "cap_text": "SHIFT",
+    "function": "second layer",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.8
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pitch",
+    "section": "deck_right",
+    "type": "pitch_fader",
+    "name": "Tempo (pitch) fader, deck 2",
+    "manual_ref": "15",
+    "x": 299.0,
+    "y": 180.5,
+    "slot": {
+     "x": 299.0,
+     "y0": 154.33,
+     "y1": 206.67,
+     "w": 3.04
+    },
+    "travel_mm": 45,
+    "cap": {
+     "w": 14.1,
+     "d": 20.0,
+     "h": 10.8,
+     "color": "#1d1e21",
+     "finish": "black, flared hat profile, white centre line"
+    },
+    "scale": {
+     "x0": 290.07,
+     "x1": 307.93,
+     "y0": 157.96,
+     "y1": 203.04,
+     "tick_count": 11,
+     "pitch_mm": 4.51,
+     "drawn_as": "deck_right.pitch_scale print",
+     "labels": [
+      "-",
+      "0%",
+      "+"
+     ]
+    },
+    "h": 10.8,
+    "shape": "slot",
+    "style": "pitch_45",
+    "orientation": "vertical",
+    "centre_detent": true,
+    "function": "tempo; minus at the top, plus toward the DJ",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.6
+     }
+    },
+    "note": "45 mm travel: the printed scale spans 45.1 mm. The cap is 14.1 mm wide at the top, 14.5 mm at the foot, 20 mm deep, 10.8 mm tall (side view).",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad1",
+    "section": "deck_right",
+    "type": "performance_pad",
+    "name": "Performance pad 1",
+    "manual_ref": "16",
+    "x": 209.75,
+    "y": 159.25,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#61cffc",
+    "mode": "HOT CUE",
+    "function": "pad 1; with MODE held selects hot cue",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad2",
+    "section": "deck_right",
+    "type": "performance_pad",
+    "name": "Performance pad 2",
+    "manual_ref": "16",
+    "x": 231.25,
+    "y": 159.25,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#5285fd",
+    "mode": "AUTO LOOP",
+    "function": "pad 2; with MODE held selects auto loop",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad3",
+    "section": "deck_right",
+    "type": "performance_pad",
+    "name": "Performance pad 3",
+    "manual_ref": "16",
+    "x": 252.75,
+    "y": 159.25,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#8f5ddc",
+    "mode": "TOUCH FX",
+    "function": "pad 3; with MODE held selects touch fx",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad4",
+    "section": "deck_right",
+    "type": "performance_pad",
+    "name": "Performance pad 4",
+    "manual_ref": "16",
+    "x": 274.25,
+    "y": 159.25,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#fd85fc",
+    "mode": "SAMPLER",
+    "function": "pad 4; with MODE held selects sampler",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad5",
+    "section": "deck_right",
+    "type": "performance_pad",
+    "name": "Performance pad 5",
+    "manual_ref": "16",
+    "x": 209.75,
+    "y": 180.75,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#61cffc",
+    "mode": "SLICER",
+    "function": "pad 5; with MODE held selects slicer",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad6",
+    "section": "deck_right",
+    "type": "performance_pad",
+    "name": "Performance pad 6",
+    "manual_ref": "16",
+    "x": 231.25,
+    "y": 180.75,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#5285fd",
+    "mode": "BOUNCE LOOP",
+    "function": "pad 6; with MODE held selects bounce loop",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad7",
+    "section": "deck_right",
+    "type": "performance_pad",
+    "name": "Performance pad 7",
+    "manual_ref": "16",
+    "x": 252.75,
+    "y": 180.75,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#8f5ddc",
+    "mode": "NEURAL MIX",
+    "function": "pad 7; with MODE held selects neural mix",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad8",
+    "section": "deck_right",
+    "type": "performance_pad",
+    "name": "Performance pad 8",
+    "manual_ref": "16",
+    "x": 274.25,
+    "y": 180.75,
+    "w": 18.0,
+    "d": 18.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.84,
+     "d": 18.84
+    },
+    "top": {
+     "w": 17.0,
+     "d": 17.0
+    },
+    "corner_r": 1.4,
+    "shape": "rounded_rect",
+    "style": "pad_rgb",
+    "light": "RGB",
+    "photo_color": "#fd85fc",
+    "mode": "LOOPER",
+    "function": "pad 8; with MODE held selects looper",
+    "conf": {
+     "pos": "drw",
+     "size": "pub",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "note": "h kept from the parent (1.7 mm), not measured here",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.mode",
+    "section": "deck_right",
+    "type": "button",
+    "name": "Mode (hold + pad: pad mode)",
+    "manual_ref": "17",
+    "x": 209.75,
+    "y": 202.0,
+    "w": 18.0,
+    "d": 10.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.9,
+     "d": 10.9
+    },
+    "face": {
+     "w": 17.3,
+     "d": 9.3
+    },
+    "shape": "rounded_rect",
+    "style": "framed",
+    "light": "#72b5f2",
+    "cap_text": "MODE",
+    "function": "hold + pad: choose the pad mode",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.8
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.sync",
+    "section": "deck_right",
+    "type": "button",
+    "name": "Sync",
+    "manual_ref": "18",
+    "x": 231.25,
+    "y": 202.0,
+    "w": 18.0,
+    "d": 10.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.9,
+     "d": 10.9
+    },
+    "face": {
+     "w": 17.3,
+     "d": 9.3
+    },
+    "shape": "rounded_rect",
+    "style": "framed",
+    "light": "#e6e669",
+    "cap_text": "SYNC",
+    "function": "sync tempo to the other deck",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.8
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.cue",
+    "section": "deck_right",
+    "type": "button",
+    "name": "Cue",
+    "manual_ref": "19",
+    "x": 252.75,
+    "y": 202.0,
+    "w": 18.0,
+    "d": 10.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.9,
+     "d": 10.9
+    },
+    "face": {
+     "w": 17.3,
+     "d": 9.3
+    },
+    "shape": "rounded_rect",
+    "style": "framed",
+    "light": "#e66656",
+    "cap_text": "CUE",
+    "function": "cue",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.8
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.play",
+    "section": "deck_right",
+    "type": "button",
+    "name": "Play / Pause",
+    "manual_ref": "20",
+    "x": 274.25,
+    "y": 202.0,
+    "w": 18.0,
+    "d": 10.0,
+    "h": 1.7,
+    "hole": {
+     "w": 18.9,
+     "d": 10.9
+    },
+    "face": {
+     "w": 17.3,
+     "d": 9.3
+    },
+    "shape": "rounded_rect",
+    "style": "framed",
+    "light": "#81e571",
+    "cap_icon": "play_pause",
+    "function": "play / pause",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.8
+     }
+    },
+    "h_src": "parent reloop-ready, not confirmed",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.high_1",
+    "section": "mixer",
+    "type": "knob",
+    "name": "High EQ, channel 1 (Neural Mix: vocals)",
+    "manual_ref": "2",
+    "x": 130.0,
+    "y": 32.0,
+    "dia": 12.0,
+    "skirt_dia": 13.26,
+    "h": 13.8,
+    "shape": "round",
+    "style": "knob_pointer",
+    "scale": {
+     "arc": true,
+     "gap_mm": 1.9,
+     "color": "#3c3c3f"
+    },
+    "function": "high EQ band; in Neural Mix mode vocals",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.7
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.low_1",
+    "section": "mixer",
+    "type": "knob",
+    "name": "Low EQ, channel 1 (Neural Mix: harmonic)",
+    "manual_ref": "3",
+    "x": 130.0,
+    "y": 55.6,
+    "dia": 12.0,
+    "skirt_dia": 13.26,
+    "h": 13.8,
+    "shape": "round",
+    "style": "knob_pointer",
+    "scale": {
+     "arc": true,
+     "gap_mm": 1.9,
+     "color": "#3c3c3f"
+    },
+    "function": "low EQ band; in Neural Mix mode harmonic",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.7
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.filter_1",
+    "section": "mixer",
+    "type": "knob",
+    "name": "Filter, channel 1 (Neural Mix: drums)",
+    "manual_ref": "4",
+    "x": 130.0,
+    "y": 79.2,
+    "dia": 16.0,
+    "skirt_dia": 17.26,
+    "h": 13.8,
+    "shape": "round",
+    "style": "knob_pointer",
+    "scale": {
+     "arc": true,
+     "gap_mm": 0.8,
+     "color": "#3c3c3f"
+    },
+    "function": "bipolar filter; in Neural Mix mode drums",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.7
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.fx_paddle_1",
+    "section": "mixer",
+    "type": "paddle_lever",
+    "name": "FX paddle, deck 1 (push: FX ON latched, pull: FX HOLD momentary)",
+    "manual_ref": "6",
+    "x": 130.0,
+    "y": 112.0,
+    "w": 16.0,
+    "d": 6.0,
+    "h": 9.7,
+    "cap": {
+     "color": "#0b0b0c",
+     "finish": "glossy black curved rocker"
+    },
+    "light": "#38b4ec",
+    "well": {
+     "rect": [
+      120.0,
+      97.0,
+      140.0,
+      127.0
+     ],
+     "bezel": [
+      119.83,
+      96.83,
+      140.17,
+      127.17
+     ]
+    },
+    "function": "FX ON (push away, latches) / FX HOLD (pull toward you, momentary)",
+    "shape": "rocker",
+    "style": "paddle_rocker",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "note": "rocker shape and the light-blue stripe from the real photo (bonedo 14); top 9.7 mm above the panel (side view)",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.channel_fader_1",
+    "section": "mixer",
+    "type": "channel_fader",
+    "name": "Channel 1 fader",
+    "manual_ref": "9",
+    "x": 136.0,
+    "y": 160.0,
+    "slot": {
+     "x": 136.0,
+     "y0": 133.83,
+     "y1": 186.17,
+     "w": 3.04
+    },
+    "travel_mm": 45,
+    "cap": {
+     "w": 20.0,
+     "d": 10.0,
+     "h": 17.1,
+     "color": "#1d1e21",
+     "finish": "black fin cap, white index line"
+    },
+    "scale": {
+     "x0": 124.86,
+     "x1": 147.14,
+     "y0": 137.45,
+     "y1": 182.55,
+     "tick_count": 11,
+     "drawn_as": "mixer.channel_fader_1_scale print"
+    },
+    "h": 17.1,
+    "shape": "slot",
+    "style": "channel_45",
+    "orientation": "vertical",
+    "function": "channel volume",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.5
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.load_1",
+    "section": "mixer",
+    "type": "button",
+    "name": "Load deck A",
+    "manual_ref": "8",
+    "x": 149.5,
+    "y": 55.5,
+    "dia": 7.96,
+    "hole_dia": 8.91,
+    "h": 3.0,
+    "shape": "round",
+    "style": "round_text",
+    "light": "#e8e8ea",
+    "cap_text": "A",
+    "function": "load the selected track to the deck",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.5
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.cue_1",
+    "section": "mixer",
+    "type": "button",
+    "name": "Headphone cue A",
+    "manual_ref": "9",
+    "x": 149.5,
+    "y": 81.0,
+    "dia": 7.96,
+    "hole_dia": 8.91,
+    "h": 3.0,
+    "shape": "round",
+    "style": "round_icon",
+    "light": "#e8403f",
+    "cap_icon": "headphones",
+    "ring": {
+     "outer_dia": 7.79,
+     "inner_dia": 6.2
+    },
+    "function": "send the channel to the headphones",
+    "shift_fn": "Neural Mix mode (label under the key)",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.5
+     }
+    },
+    "note": "lit red ring and icon in the maker render; on the real unpowered unit the ring is light grey",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.fx_select_left",
+    "section": "mixer",
+    "type": "button",
+    "name": "FX select left",
+    "manual_ref": "11",
+    "x": 149.5,
+    "y": 122.0,
+    "dia": 7.96,
+    "hole_dia": 8.91,
+    "h": 3.0,
+    "shape": "round",
+    "style": "round_icon",
+    "light": "#e8e8ea",
+    "cap_icon": "arrow_left",
+    "function": "choose the effect",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.5
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.high_2",
+    "section": "mixer",
+    "type": "knob",
+    "name": "High EQ, channel 2 (Neural Mix: vocals)",
+    "manual_ref": "2",
+    "x": 185.0,
+    "y": 32.0,
+    "dia": 12.0,
+    "skirt_dia": 13.26,
+    "h": 13.8,
+    "shape": "round",
+    "style": "knob_pointer",
+    "scale": {
+     "arc": true,
+     "gap_mm": 1.9,
+     "color": "#3c3c3f"
+    },
+    "function": "high EQ band; in Neural Mix mode vocals",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.7
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.low_2",
+    "section": "mixer",
+    "type": "knob",
+    "name": "Low EQ, channel 2 (Neural Mix: harmonic)",
+    "manual_ref": "3",
+    "x": 185.0,
+    "y": 55.6,
+    "dia": 12.0,
+    "skirt_dia": 13.26,
+    "h": 13.8,
+    "shape": "round",
+    "style": "knob_pointer",
+    "scale": {
+     "arc": true,
+     "gap_mm": 1.9,
+     "color": "#3c3c3f"
+    },
+    "function": "low EQ band; in Neural Mix mode harmonic",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.7
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.filter_2",
+    "section": "mixer",
+    "type": "knob",
+    "name": "Filter, channel 2 (Neural Mix: drums)",
+    "manual_ref": "4",
+    "x": 185.0,
+    "y": 79.2,
+    "dia": 16.0,
+    "skirt_dia": 17.26,
+    "h": 13.8,
+    "shape": "round",
+    "style": "knob_pointer",
+    "scale": {
+     "arc": true,
+     "gap_mm": 0.8,
+     "color": "#3c3c3f"
+    },
+    "function": "bipolar filter; in Neural Mix mode drums",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.7
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.fx_paddle_2",
+    "section": "mixer",
+    "type": "paddle_lever",
+    "name": "FX paddle, deck 2 (push: FX ON latched, pull: FX HOLD momentary)",
+    "manual_ref": "6",
+    "x": 185.0,
+    "y": 112.0,
+    "w": 16.0,
+    "d": 6.0,
+    "h": 9.7,
+    "cap": {
+     "color": "#0b0b0c",
+     "finish": "glossy black curved rocker"
+    },
+    "light": "#38b4ec",
+    "well": {
+     "rect": [
+      175.0,
+      97.0,
+      195.0,
+      127.0
+     ],
+     "bezel": [
+      174.83,
+      96.83,
+      195.17,
+      127.17
+     ]
+    },
+    "function": "FX ON (push away, latches) / FX HOLD (pull toward you, momentary)",
+    "shape": "rocker",
+    "style": "paddle_rocker",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.0
+     }
+    },
+    "note": "rocker shape and the light-blue stripe from the real photo (bonedo 14); top 9.7 mm above the panel (side view)",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.channel_fader_2",
+    "section": "mixer",
+    "type": "channel_fader",
+    "name": "Channel 2 fader",
+    "manual_ref": "9",
+    "x": 179.0,
+    "y": 160.0,
+    "slot": {
+     "x": 179.0,
+     "y0": 133.83,
+     "y1": 186.17,
+     "w": 3.04
+    },
+    "travel_mm": 45,
+    "cap": {
+     "w": 20.0,
+     "d": 10.0,
+     "h": 17.1,
+     "color": "#1d1e21",
+     "finish": "black fin cap, white index line"
+    },
+    "scale": {
+     "x0": 167.86,
+     "x1": 190.14,
+     "y0": 137.45,
+     "y1": 182.55,
+     "tick_count": 11,
+     "drawn_as": "mixer.channel_fader_2_scale print"
+    },
+    "h": 17.1,
+    "shape": "slot",
+    "style": "channel_45",
+    "orientation": "vertical",
+    "function": "channel volume",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.5
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.load_2",
+    "section": "mixer",
+    "type": "button",
+    "name": "Load deck B",
+    "manual_ref": "8",
+    "x": 165.5,
+    "y": 55.5,
+    "dia": 7.96,
+    "hole_dia": 8.91,
+    "h": 3.0,
+    "shape": "round",
+    "style": "round_text",
+    "light": "#e8e8ea",
+    "cap_text": "B",
+    "function": "load the selected track to the deck",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.5
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.cue_2",
+    "section": "mixer",
+    "type": "button",
+    "name": "Headphone cue B",
+    "manual_ref": "9",
+    "x": 165.5,
+    "y": 81.0,
+    "dia": 7.96,
+    "hole_dia": 8.91,
+    "h": 3.0,
+    "shape": "round",
+    "style": "round_icon",
+    "light": "#e8403f",
+    "cap_icon": "headphones",
+    "ring": {
+     "outer_dia": 7.79,
+     "inner_dia": 6.2
+    },
+    "function": "send the channel to the headphones",
+    "shift_fn": "Neural Mix mode (label under the key)",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.5
+     }
+    },
+    "note": "lit red ring and icon in the maker render; on the real unpowered unit the ring is light grey",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.fx_select_right",
+    "section": "mixer",
+    "type": "button",
+    "name": "FX select right",
+    "manual_ref": "11",
+    "x": 165.5,
+    "y": 122.0,
+    "dia": 7.96,
+    "hole_dia": 8.91,
+    "h": 3.0,
+    "shape": "round",
+    "style": "round_icon",
+    "light": "#e8e8ea",
+    "cap_icon": "arrow_right",
+    "function": "choose the effect",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.5
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.browse",
+    "section": "mixer",
+    "type": "encoder",
+    "name": "Browse encoder (push)",
+    "manual_ref": "7",
+    "x": 157.5,
+    "y": 38.0,
+    "dia": 15.0,
+    "ring_dia": 18.5,
+    "h": 13.8,
+    "shape": "round",
+    "style": "encoder_large",
+    "function": "turn: browse the library; push: enter",
+    "shift_fn": "back",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "est",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 1.5
+     }
+    },
+    "note": "knurled knob 14.94 mm; rings 18.5 / 19.7 mm in the drawing; height not drawn separately (est from the side view)",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.fx_param",
+    "section": "mixer",
+    "type": "knob",
+    "name": "FX parameter (dry / wet)",
+    "manual_ref": "10",
+    "x": 157.5,
+    "y": 104.75,
+    "dia": 12.0,
+    "skirt_dia": 13.26,
+    "h": 13.8,
+    "shape": "round",
+    "style": "knob_pointer no_pointer",
+    "pointer_color": "#2f9be0",
+    "scale": {
+     "arc": true,
+     "gap_mm": 1.9,
+     "color": "#2a2a2c"
+    },
+    "function": "effect amount, dry to wet",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.7
+     }
+    },
+    "note": "light-blue pointer line (maker render and bonedo 14); drawn by model/extra.js",
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.crossfader",
+    "section": "mixer",
+    "type": "crossfader",
+    "name": "Crossfader",
+    "manual_ref": "5",
+    "x": 157.5,
+    "y": 203.0,
+    "slot": {
+     "y": 203.0,
+     "x0": 131.65,
+     "x1": 183.35,
+     "w": 3.04
+    },
+    "travel_mm": 45,
+    "cap": {
+     "w": 9.8,
+     "d": 20.0,
+     "h": 16.7,
+     "color": "#1d1e21",
+     "finish": "black, flat top, white index line"
+    },
+    "scale": {
+     "x": [
+      135.02,
+      144.76,
+      157.5,
+      168.74,
+      179.98
+     ],
+     "drawn_as": "mixer.crossfader_ticks prints"
+    },
+    "h": 16.7,
+    "shape": "slot",
+    "style": "crossfader_45",
+    "orientation": "horizontal",
+    "function": "blend channel 1 and 2",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "h": "drw",
+     "tol_mm": {
+      "pos": 0.3,
+      "size": 0.3,
+      "h": 0.5
+     }
+    },
+    "surface": "top",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   }
+  ],
+  "panels_and_prints": [
+   {
+    "id": "deck_left.loop_size_set",
+    "kind": "printed_text",
+    "rect": [
+     10.0,
+     124.09,
+     22.0,
+     125.71
+    ],
+    "text": "SIZE ○  ◉ SET",
+    "text_size": 1.35,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.loop_arc",
+    "kind": "printed_arc",
+    "centre": [
+     16.0,
+     136.5
+    ],
+    "r": 8.6,
+    "from_deg": 135,
+    "to_deg": 405,
+    "line_mm": 0.7,
+    "color": "#c9cacc",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "white arc around the loop encoder, 7 to 5 o'clock; grey in the maker render"
+   },
+   {
+    "id": "deck_left.loop_minus",
+    "kind": "printed_text",
+    "rect": [
+     7.5,
+     141.22,
+     9.5,
+     143.38
+    ],
+    "text": "-",
+    "text_size": 1.8,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.loop_plus",
+    "kind": "printed_text",
+    "rect": [
+     22.5,
+     141.22,
+     24.5,
+     143.38
+    ],
+    "text": "+",
+    "text_size": 1.8,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pitch_scale",
+    "kind": "printed_lines",
+    "rect": [
+     7.07,
+     157.96,
+     24.93,
+     203.04
+    ],
+    "y_list": [
+     157.96,
+     162.47,
+     166.98,
+     171.48,
+     175.99,
+     180.5,
+     185.01,
+     189.52,
+     194.02,
+     198.53,
+     203.04
+    ],
+    "line_mm": 0.45,
+    "color": "#c9cacc",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "11 long tick lines across the slot (the slot hole is drawn over them); end ticks are thicker in the drawing"
+   },
+   {
+    "id": "deck_left.pitch_end_157",
+    "kind": "printed_line",
+    "rect": [
+     7.07,
+     157.48,
+     24.93,
+     158.44
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pitch_end_203",
+    "kind": "printed_line",
+    "rect": [
+     7.07,
+     202.56,
+     24.93,
+     203.52
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.tempo_label",
+    "kind": "printed_text",
+    "rect": [
+     13.05,
+     150.26,
+     18.95,
+     152.54
+    ],
+    "text": "TEMPO",
+    "text_size": 1.9,
+    "color": "#e6e7ea",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg"
+   },
+   {
+    "id": "deck_left.tempo_minus",
+    "kind": "printed_text",
+    "rect": [
+     25.4,
+     156.58,
+     27.4,
+     159.22
+    ],
+    "text": "-",
+    "text_size": 2.2,
+    "color": "#e6e7ea",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg"
+   },
+   {
+    "id": "deck_left.tempo_plus",
+    "kind": "printed_text",
+    "rect": [
+     25.4,
+     201.48,
+     27.4,
+     204.12
+    ],
+    "text": "+",
+    "text_size": 2.2,
+    "color": "#e6e7ea",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg"
+   },
+   {
+    "id": "deck_left.tempo_zero",
+    "kind": "printed_text",
+    "rect": [
+     24.9,
+     179.72,
+     27.9,
+     181.28
+    ],
+    "text": "0%",
+    "text_size": 1.3,
+    "color": "#e6e7ea",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg"
+   },
+   {
+    "id": "deck_left.tempo_up",
+    "kind": "printed_text",
+    "rect": [
+     25.4,
+     177.42,
+     27.4,
+     178.98
+    ],
+    "text": "▲",
+    "text_size": 1.3,
+    "color": "#e6e7ea",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg"
+   },
+   {
+    "id": "deck_left.tempo_down",
+    "kind": "printed_text",
+    "rect": [
+     25.4,
+     182.02,
+     27.4,
+     183.58
+    ],
+    "text": "▼",
+    "text_size": 1.3,
+    "color": "#e6e7ea",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg"
+   },
+   {
+    "id": "deck_left.pad1_tag",
+    "kind": "printed_frame",
+    "rect": [
+     40.2,
+     169.05,
+     48.75,
+     170.75
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad1_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     41.8,
+     169.1,
+     48.45,
+     170.7
+    ],
+    "text": "HOT CUE",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad1_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     40.5,
+     169.3,
+     41.7,
+     170.5
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_left.pad2_tag",
+    "kind": "printed_frame",
+    "rect": [
+     59.9,
+     169.05,
+     70.25,
+     170.75
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad2_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     61.5,
+     169.1,
+     69.95,
+     170.7
+    ],
+    "text": "AUTO LOOP",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad2_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     60.2,
+     169.3,
+     61.4,
+     170.5
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_left.pad3_tag",
+    "kind": "printed_frame",
+    "rect": [
+     82.3,
+     169.05,
+     91.75,
+     170.75
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad3_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     83.9,
+     169.1,
+     91.45,
+     170.7
+    ],
+    "text": "TOUCH FX",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad3_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     82.6,
+     169.3,
+     83.8,
+     170.5
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_left.pad4_tag",
+    "kind": "printed_frame",
+    "rect": [
+     103.9,
+     169.05,
+     113.25,
+     170.75
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad4_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     105.5,
+     169.1,
+     112.95,
+     170.7
+    ],
+    "text": "SAMPLER",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad4_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     104.2,
+     169.3,
+     105.4,
+     170.5
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_left.pad5_tag",
+    "kind": "printed_frame",
+    "rect": [
+     41.3,
+     190.55,
+     48.75,
+     192.25
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad5_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     42.9,
+     190.6,
+     48.45,
+     192.2
+    ],
+    "text": "SLICER",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad5_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     41.6,
+     190.8,
+     42.8,
+     192.0
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_left.pad6_tag",
+    "kind": "printed_frame",
+    "rect": [
+     57.8,
+     190.55,
+     70.25,
+     192.25
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad6_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     59.4,
+     190.6,
+     69.95,
+     192.2
+    ],
+    "text": "BOUNCE LOOP",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad6_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     58.1,
+     190.8,
+     59.3,
+     192.0
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_left.pad7_tag",
+    "kind": "printed_frame",
+    "rect": [
+     80.4,
+     190.55,
+     91.75,
+     192.25
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad7_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     82.0,
+     190.6,
+     91.45,
+     192.2
+    ],
+    "text": "NEURAL MIX",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad7_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     80.7,
+     190.8,
+     81.9,
+     192.0
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_left.pad8_tag",
+    "kind": "printed_frame",
+    "rect": [
+     105.2,
+     190.55,
+     113.25,
+     192.25
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad8_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     106.8,
+     190.6,
+     112.95,
+     192.2
+    ],
+    "text": "LOOPER",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.pad8_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     105.5,
+     190.8,
+     106.7,
+     192.0
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_left.perf_modes",
+    "kind": "printed_text",
+    "rect": [
+     62.05,
+     144.68,
+     84.05,
+     146.72
+    ],
+    "text": "PERFORMANCE MODES",
+    "text_size": 1.7,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.perf_rule_l",
+    "kind": "printed_line",
+    "rect": [
+     31.9,
+     145.55,
+     60.4,
+     145.85
+    ],
+    "color": "#c9cacc",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.perf_rule_r",
+    "kind": "printed_line",
+    "rect": [
+     85.7,
+     145.55,
+     114.2,
+     145.85
+    ],
+    "color": "#c9cacc",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.jog_recess",
+    "kind": "recess_ring",
+    "centre": [
+     60.5,
+     86.5
+    ],
+    "r0": 47.5,
+    "r1": 50.7,
+    "color": "#0b0b0c",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.jog_logo",
+    "kind": "brand_mark",
+    "centre": [
+     60.5,
+     86.5
+    ],
+    "r": 9.0,
+    "note": "maker mark in the centre of the jog; leave blank",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_left.skip_band",
+    "kind": "printed_arc",
+    "centre": [
+     60.5,
+     86.5
+    ],
+    "r": 52.3,
+    "from_deg": 206,
+    "to_deg": 244,
+    "line_mm": 2.6,
+    "color": "#3c3c3e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "grey band outside the jog recess carrying SKIP"
+   },
+   {
+    "id": "deck_left.skip_text",
+    "kind": "printed_text",
+    "rect": [
+     20.52,
+     48.56,
+     26.52,
+     50.48
+    ],
+    "text": "SKIP",
+    "text_size": 1.6,
+    "color": "#d8d9db",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "rot_deg": 315.0
+   },
+   {
+    "id": "deck_right.loop_size_set",
+    "kind": "printed_text",
+    "rect": [
+     293.0,
+     124.09,
+     305.0,
+     125.71
+    ],
+    "text": "SIZE ○  ◉ SET",
+    "text_size": 1.35,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.loop_arc",
+    "kind": "printed_arc",
+    "centre": [
+     299.0,
+     136.5
+    ],
+    "r": 8.6,
+    "from_deg": 135,
+    "to_deg": 405,
+    "line_mm": 0.7,
+    "color": "#c9cacc",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "white arc around the loop encoder, 7 to 5 o'clock; grey in the maker render"
+   },
+   {
+    "id": "deck_right.loop_minus",
+    "kind": "printed_text",
+    "rect": [
+     290.5,
+     141.22,
+     292.5,
+     143.38
+    ],
+    "text": "-",
+    "text_size": 1.8,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.loop_plus",
+    "kind": "printed_text",
+    "rect": [
+     305.5,
+     141.22,
+     307.5,
+     143.38
+    ],
+    "text": "+",
+    "text_size": 1.8,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pitch_scale",
+    "kind": "printed_lines",
+    "rect": [
+     290.07,
+     157.96,
+     307.93,
+     203.04
+    ],
+    "y_list": [
+     157.96,
+     162.47,
+     166.98,
+     171.48,
+     175.99,
+     180.5,
+     185.01,
+     189.52,
+     194.02,
+     198.53,
+     203.04
+    ],
+    "line_mm": 0.45,
+    "color": "#c9cacc",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "11 long tick lines across the slot (the slot hole is drawn over them); end ticks are thicker in the drawing"
+   },
+   {
+    "id": "deck_right.pitch_end_157",
+    "kind": "printed_line",
+    "rect": [
+     290.07,
+     157.48,
+     307.93,
+     158.44
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pitch_end_203",
+    "kind": "printed_line",
+    "rect": [
+     290.07,
+     202.56,
+     307.93,
+     203.52
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.tempo_label",
+    "kind": "printed_text",
+    "rect": [
+     296.06,
+     150.26,
+     301.94,
+     152.54
+    ],
+    "text": "TEMPO",
+    "text_size": 1.9,
+    "color": "#e6e7ea",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg"
+   },
+   {
+    "id": "deck_right.tempo_minus",
+    "kind": "printed_text",
+    "rect": [
+     287.6,
+     156.58,
+     289.6,
+     159.22
+    ],
+    "text": "-",
+    "text_size": 2.2,
+    "color": "#e6e7ea",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg"
+   },
+   {
+    "id": "deck_right.tempo_plus",
+    "kind": "printed_text",
+    "rect": [
+     287.6,
+     201.48,
+     289.6,
+     204.12
+    ],
+    "text": "+",
+    "text_size": 2.2,
+    "color": "#e6e7ea",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg"
+   },
+   {
+    "id": "deck_right.tempo_zero",
+    "kind": "printed_text",
+    "rect": [
+     287.1,
+     179.72,
+     290.1,
+     181.28
+    ],
+    "text": "0%",
+    "text_size": 1.3,
+    "color": "#e6e7ea",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg"
+   },
+   {
+    "id": "deck_right.tempo_up",
+    "kind": "printed_text",
+    "rect": [
+     287.6,
+     177.42,
+     289.6,
+     178.98
+    ],
+    "text": "▲",
+    "text_size": 1.3,
+    "color": "#e6e7ea",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg"
+   },
+   {
+    "id": "deck_right.tempo_down",
+    "kind": "printed_text",
+    "rect": [
+     287.6,
+     182.02,
+     289.6,
+     183.58
+    ],
+    "text": "▼",
+    "text_size": 1.3,
+    "color": "#e6e7ea",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg"
+   },
+   {
+    "id": "deck_right.pad1_tag",
+    "kind": "printed_frame",
+    "rect": [
+     209.2,
+     169.05,
+     217.75,
+     170.75
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad1_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     210.8,
+     169.1,
+     217.45,
+     170.7
+    ],
+    "text": "HOT CUE",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad1_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     209.5,
+     169.3,
+     210.7,
+     170.5
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_right.pad2_tag",
+    "kind": "printed_frame",
+    "rect": [
+     228.9,
+     169.05,
+     239.25,
+     170.75
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad2_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     230.5,
+     169.1,
+     238.95,
+     170.7
+    ],
+    "text": "AUTO LOOP",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad2_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     229.2,
+     169.3,
+     230.4,
+     170.5
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_right.pad3_tag",
+    "kind": "printed_frame",
+    "rect": [
+     251.3,
+     169.05,
+     260.75,
+     170.75
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad3_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     252.9,
+     169.1,
+     260.45,
+     170.7
+    ],
+    "text": "TOUCH FX",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad3_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     251.6,
+     169.3,
+     252.8,
+     170.5
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_right.pad4_tag",
+    "kind": "printed_frame",
+    "rect": [
+     272.9,
+     169.05,
+     282.25,
+     170.75
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad4_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     274.5,
+     169.1,
+     281.95,
+     170.7
+    ],
+    "text": "SAMPLER",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad4_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     273.2,
+     169.3,
+     274.4,
+     170.5
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_right.pad5_tag",
+    "kind": "printed_frame",
+    "rect": [
+     210.3,
+     190.55,
+     217.75,
+     192.25
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad5_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     211.9,
+     190.6,
+     217.45,
+     192.2
+    ],
+    "text": "SLICER",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad5_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     210.6,
+     190.8,
+     211.8,
+     192.0
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_right.pad6_tag",
+    "kind": "printed_frame",
+    "rect": [
+     226.8,
+     190.55,
+     239.25,
+     192.25
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad6_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     228.4,
+     190.6,
+     238.95,
+     192.2
+    ],
+    "text": "BOUNCE LOOP",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad6_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     227.1,
+     190.8,
+     228.3,
+     192.0
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_right.pad7_tag",
+    "kind": "printed_frame",
+    "rect": [
+     249.4,
+     190.55,
+     260.75,
+     192.25
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad7_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     251.0,
+     190.6,
+     260.45,
+     192.2
+    ],
+    "text": "NEURAL MIX",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad7_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     249.7,
+     190.8,
+     250.9,
+     192.0
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_right.pad8_tag",
+    "kind": "printed_frame",
+    "rect": [
+     274.2,
+     190.55,
+     282.25,
+     192.25
+    ],
+    "line_mm": 0.2,
+    "color": "#e6e7ea",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad8_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     275.8,
+     190.6,
+     281.95,
+     192.2
+    ],
+    "text": "LOOPER",
+    "text_size": 1.05,
+    "align": "right",
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.pad8_tag_icon",
+    "kind": "printed_icon",
+    "rect": [
+     274.5,
+     190.8,
+     275.7,
+     192.0
+    ],
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "small mode icon (a diagonal-split square in the drawing); drawn as a plain outline"
+   },
+   {
+    "id": "deck_right.perf_modes",
+    "kind": "printed_text",
+    "rect": [
+     231.04,
+     144.68,
+     253.04,
+     146.72
+    ],
+    "text": "PERFORMANCE MODES",
+    "text_size": 1.7,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.perf_rule_l",
+    "kind": "printed_line",
+    "rect": [
+     200.9,
+     145.55,
+     229.4,
+     145.85
+    ],
+    "color": "#c9cacc",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.perf_rule_r",
+    "kind": "printed_line",
+    "rect": [
+     254.7,
+     145.55,
+     283.2,
+     145.85
+    ],
+    "color": "#c9cacc",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.jog_recess",
+    "kind": "recess_ring",
+    "centre": [
+     254.5,
+     86.5
+    ],
+    "r0": 47.5,
+    "r1": 50.7,
+    "color": "#0b0b0c",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.jog_logo",
+    "kind": "brand_mark",
+    "centre": [
+     254.5,
+     86.5
+    ],
+    "r": 9.0,
+    "note": "maker mark in the centre of the jog; leave blank",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.skip_band",
+    "kind": "printed_arc",
+    "centre": [
+     254.5,
+     86.5
+    ],
+    "r": 52.3,
+    "from_deg": -64,
+    "to_deg": -26,
+    "line_mm": 2.6,
+    "color": "#3c3c3e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "grey band outside the jog recess carrying SKIP"
+   },
+   {
+    "id": "deck_right.skip_text",
+    "kind": "printed_text",
+    "rect": [
+     288.48,
+     48.56,
+     294.48,
+     50.48
+    ],
+    "text": "SKIP",
+    "text_size": 1.6,
+    "color": "#d8d9db",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "rot_deg": 45.0
+   },
+   {
+    "id": "deck_left.maker_logo",
+    "kind": "brand_mark",
+    "rect": [
+     13.8,
+     28.1,
+     51.7,
+     34.1
+    ],
+    "note": "maker logo; leave blank",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "deck_right.partner_logo",
+    "kind": "brand_mark",
+    "rect": [
+     269.5,
+     27.0,
+     301.5,
+     34.6
+    ],
+    "note": "software partner logo; leave blank",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.high_1_minus",
+    "kind": "printed_text",
+    "rect": [
+     123.45,
+     37.56,
+     124.95,
+     39.24
+    ],
+    "text": "-",
+    "text_size": 1.4,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.high_1_plus",
+    "kind": "printed_text",
+    "rect": [
+     135.05,
+     37.56,
+     136.55,
+     39.24
+    ],
+    "text": "+",
+    "text_size": 1.4,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.low_1_minus",
+    "kind": "printed_text",
+    "rect": [
+     123.45,
+     61.16,
+     124.95,
+     62.84
+    ],
+    "text": "-",
+    "text_size": 1.4,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.low_1_plus",
+    "kind": "printed_text",
+    "rect": [
+     135.05,
+     61.16,
+     136.55,
+     62.84
+    ],
+    "text": "+",
+    "text_size": 1.4,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.high_1_legend",
+    "kind": "printed_text",
+    "rect": [
+     120.0,
+     40.95,
+     140.0,
+     43.05
+    ],
+    "text": "HIGH // VOCALS",
+    "text_size": 1.75,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.low_1_legend",
+    "kind": "printed_text",
+    "rect": [
+     120.0,
+     64.5,
+     140.0,
+     66.6
+    ],
+    "text": "LOW // HARMONIC",
+    "text_size": 1.75,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.filter_1_legend",
+    "kind": "printed_text",
+    "rect": [
+     120.0,
+     89.25,
+     140.0,
+     91.35
+    ],
+    "text": "FILTER // DRUMS",
+    "text_size": 1.75,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.filter_1_dots",
+    "kind": "printed_pattern",
+    "rect": [
+     117.6,
+     67.2,
+     142.4,
+     92.4
+    ],
+    "step_mm": 1.25,
+    "dot_mm": 0.45,
+    "color": "#3a3a3c",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "dot screen behind the filter knob"
+   },
+   {
+    "id": "mixer.fx_paddle_1_well",
+    "kind": "recess",
+    "rect": [
+     120.0,
+     97.0,
+     140.0,
+     127.0
+    ],
+    "r": 1.0,
+    "color": "#050506",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.fx_on_1",
+    "kind": "printed_text",
+    "rect": [
+     125.0,
+     93.78,
+     135.0,
+     95.82
+    ],
+    "text": "FX ON",
+    "text_size": 1.7,
+    "color": "#111113",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.fx_hold_1",
+    "kind": "printed_text",
+    "rect": [
+     124.0,
+     128.28,
+     136.0,
+     130.32
+    ],
+    "text": "FX HOLD",
+    "text_size": 1.7,
+    "color": "#111113",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.channel_fader_1_scale",
+    "kind": "printed_lines",
+    "rect": [
+     124.86,
+     137.45,
+     147.14,
+     182.55
+    ],
+    "y_list": [
+     137.45,
+     141.96,
+     146.47,
+     150.98,
+     155.49,
+     160.0,
+     164.51,
+     169.02,
+     173.53,
+     178.04,
+     182.55
+    ],
+    "line_mm": 0.45,
+    "color": "#c9cacc",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.cue_1_ab",
+    "kind": "printed_text",
+    "rect": [
+     148.0,
+     74.18,
+     151.0,
+     76.22
+    ],
+    "text": "A",
+    "text_size": 1.7,
+    "color": "#e6e7ea",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg"
+   },
+   {
+    "id": "mixer.neural_1_tag",
+    "kind": "printed_frame",
+    "rect": [
+     144.5,
+     86.85,
+     154.5,
+     88.7
+    ],
+    "line_mm": 0.2,
+    "color": "#c9cacc",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.neural_1_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     144.7,
+     86.95,
+     154.3,
+     88.6
+    ],
+    "text": "NEURAL MIX",
+    "text_size": 1.15,
+    "color": "#c9cacc",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.high_2_minus",
+    "kind": "printed_text",
+    "rect": [
+     178.45,
+     37.56,
+     179.95,
+     39.24
+    ],
+    "text": "-",
+    "text_size": 1.4,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.high_2_plus",
+    "kind": "printed_text",
+    "rect": [
+     190.05,
+     37.56,
+     191.55,
+     39.24
+    ],
+    "text": "+",
+    "text_size": 1.4,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.low_2_minus",
+    "kind": "printed_text",
+    "rect": [
+     178.45,
+     61.16,
+     179.95,
+     62.84
+    ],
+    "text": "-",
+    "text_size": 1.4,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.low_2_plus",
+    "kind": "printed_text",
+    "rect": [
+     190.05,
+     61.16,
+     191.55,
+     62.84
+    ],
+    "text": "+",
+    "text_size": 1.4,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.high_2_legend",
+    "kind": "printed_text",
+    "rect": [
+     175.0,
+     40.95,
+     195.0,
+     43.05
+    ],
+    "text": "HIGH // VOCALS",
+    "text_size": 1.75,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.low_2_legend",
+    "kind": "printed_text",
+    "rect": [
+     175.0,
+     64.5,
+     195.0,
+     66.6
+    ],
+    "text": "LOW // HARMONIC",
+    "text_size": 1.75,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.filter_2_legend",
+    "kind": "printed_text",
+    "rect": [
+     175.0,
+     89.25,
+     195.0,
+     91.35
+    ],
+    "text": "FILTER // DRUMS",
+    "text_size": 1.75,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.filter_2_dots",
+    "kind": "printed_pattern",
+    "rect": [
+     172.6,
+     67.2,
+     197.4,
+     92.4
+    ],
+    "step_mm": 1.25,
+    "dot_mm": 0.45,
+    "color": "#3a3a3c",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "dot screen behind the filter knob"
+   },
+   {
+    "id": "mixer.fx_paddle_2_well",
+    "kind": "recess",
+    "rect": [
+     175.0,
+     97.0,
+     195.0,
+     127.0
+    ],
+    "r": 1.0,
+    "color": "#050506",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.fx_on_2",
+    "kind": "printed_text",
+    "rect": [
+     180.0,
+     93.78,
+     190.0,
+     95.82
+    ],
+    "text": "FX ON",
+    "text_size": 1.7,
+    "color": "#111113",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.fx_hold_2",
+    "kind": "printed_text",
+    "rect": [
+     179.0,
+     128.28,
+     191.0,
+     130.32
+    ],
+    "text": "FX HOLD",
+    "text_size": 1.7,
+    "color": "#111113",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.channel_fader_2_scale",
+    "kind": "printed_lines",
+    "rect": [
+     167.86,
+     137.45,
+     190.14,
+     182.55
+    ],
+    "y_list": [
+     137.45,
+     141.96,
+     146.47,
+     150.98,
+     155.49,
+     160.0,
+     164.51,
+     169.02,
+     173.53,
+     178.04,
+     182.55
+    ],
+    "line_mm": 0.45,
+    "color": "#c9cacc",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.cue_2_ab",
+    "kind": "printed_text",
+    "rect": [
+     164.0,
+     74.18,
+     167.0,
+     76.22
+    ],
+    "text": "B",
+    "text_size": 1.7,
+    "color": "#e6e7ea",
+    "c": "photo",
+    "src": "raw/photos-official/reloop_TP.jpg"
+   },
+   {
+    "id": "mixer.neural_2_tag",
+    "kind": "printed_frame",
+    "rect": [
+     160.5,
+     86.85,
+     170.5,
+     88.7
+    ],
+    "line_mm": 0.2,
+    "color": "#c9cacc",
+    "r": 0.2,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.neural_2_tag_text",
+    "kind": "printed_text",
+    "rect": [
+     160.7,
+     86.95,
+     170.3,
+     88.6
+    ],
+    "text": "NEURAL MIX",
+    "text_size": 1.15,
+    "color": "#c9cacc",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.crossfader_ticks_outer",
+    "kind": "printed_lines",
+    "x": [
+     135.02,
+     179.98
+    ],
+    "y": [
+     191.19,
+     214.81
+    ],
+    "line_mm": 0.5,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "outer ticks run 191.2 to 214.8 mm; the slot is drawn over them"
+   },
+   {
+    "id": "mixer.crossfader_ticks_inner",
+    "kind": "printed_lines",
+    "x": [
+     144.76,
+     168.74
+    ],
+    "y": [
+     194.01,
+     211.99
+    ],
+    "line_mm": 0.5,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.crossfader_tick_centre",
+    "kind": "printed_lines",
+    "x": [
+     157.5
+    ],
+    "y": [
+     191.19,
+     214.81
+    ],
+    "line_mm": 0.5,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.line_left",
+    "kind": "printed_line",
+    "rect": [
+     117.36,
+     25.29,
+     117.66,
+     207.86
+    ],
+    "color": "#5c5c5e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "grey border line of the mixer section"
+   },
+   {
+    "id": "mixer.line_right",
+    "kind": "printed_line",
+    "rect": [
+     197.34,
+     25.29,
+     197.64,
+     207.86
+    ],
+    "color": "#5c5c5e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.channel1_box",
+    "kind": "printed_box",
+    "rect": [
+     113.32,
+     25.29,
+     117.51,
+     45.59
+    ],
+    "color": "#838385",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.channel1_text",
+    "kind": "printed_text",
+    "rect": [
+     113.32,
+     25.29,
+     117.51,
+     45.59
+    ],
+    "text": "CHANNEL 1",
+    "rotate": true,
+    "text_size": 1.7,
+    "color": "#111113",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "CHANNEL 1 reads bottom to top, CHANNEL 2 top to bottom"
+   },
+   {
+    "id": "mixer.channel2_box",
+    "kind": "printed_box",
+    "rect": [
+     197.49,
+     25.29,
+     201.68,
+     45.59
+    ],
+    "color": "#838385",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.channel2_text",
+    "kind": "printed_text",
+    "rect": [
+     197.49,
+     25.29,
+     201.68,
+     45.59
+    ],
+    "text": "CHANNEL 2",
+    "rotate": true,
+    "rot_deg": 180,
+    "text_size": 1.7,
+    "color": "#111113",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "CHANNEL 1 reads bottom to top, CHANNEL 2 top to bottom"
+   },
+   {
+    "id": "mixer.browse_frame_l",
+    "kind": "printed_line",
+    "rect": [
+     141.42,
+     25.29,
+     141.72,
+     66.45
+    ],
+    "color": "#3a3a3c",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.browse_frame_r",
+    "kind": "printed_line",
+    "rect": [
+     173.47,
+     25.29,
+     173.77,
+     66.45
+    ],
+    "color": "#3a3a3c",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.browse_ring",
+    "kind": "printed_arc",
+    "centre": [
+     157.5,
+     37.92
+    ],
+    "r": 11.76,
+    "from_deg": 0,
+    "to_deg": 360,
+    "line_mm": 3.72,
+    "color": "#6e6e70",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "grey printed ring (r 9.9 to 13.6) with BROWSE / ENTER / BACK"
+   },
+   {
+    "id": "mixer.browse_text",
+    "kind": "printed_text",
+    "rect": [
+     145.2,
+     28.82,
+     153.2,
+     30.38
+    ],
+    "text": "○ BROWSE",
+    "text_size": 1.3,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "rot_deg": -42
+   },
+   {
+    "id": "mixer.enter_text",
+    "kind": "printed_text",
+    "rect": [
+     161.8,
+     28.82,
+     169.8,
+     30.38
+    ],
+    "text": "◉ ENTER",
+    "text_size": 1.3,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "rot_deg": 42
+   },
+   {
+    "id": "mixer.back_text",
+    "kind": "printed_text",
+    "rect": [
+     153.5,
+     48.82,
+     161.5,
+     50.38
+    ],
+    "text": "◉ BACK",
+    "text_size": 1.3,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.load_text",
+    "kind": "printed_text",
+    "rect": [
+     154.5,
+     54.54,
+     160.5,
+     56.46
+    ],
+    "text": "LOAD",
+    "text_size": 1.6,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.cue_text",
+    "kind": "printed_text",
+    "rect": [
+     155.0,
+     80.54,
+     160.0,
+     82.46
+    ],
+    "text": "CUE",
+    "text_size": 1.6,
+    "color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.neuralmix_logo",
+    "kind": "brand_mark",
+    "rect": [
+     145.5,
+     67.3,
+     169.6,
+     70.3
+    ],
+    "note": "software feature logo; leave blank",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.fx_plate",
+    "kind": "printed_fill",
+    "rect": [
+     117.45,
+     91.85,
+     197.55,
+     131.54
+    ],
+    "color": "#767677",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "grey FX section plate (colour from the maker render)"
+   },
+   {
+    "id": "mixer.fx_tab",
+    "kind": "printed_fill",
+    "rect": [
+     145.0,
+     90.6,
+     170.0,
+     92.2
+    ],
+    "color": "#767677",
+    "r": 0.6,
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "tab carrying FX SECTION"
+   },
+   {
+    "id": "mixer.fx_section",
+    "kind": "printed_text",
+    "rect": [
+     149.5,
+     91.76,
+     165.5,
+     94.04
+    ],
+    "text": "FX SECTION",
+    "text_size": 1.9,
+    "color": "#111113",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.fx_dry",
+    "kind": "printed_text",
+    "rect": [
+     148.5,
+     111.78,
+     152.5,
+     113.22
+    ],
+    "text": "DRY",
+    "text_size": 1.2,
+    "color": "#111113",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.fx_wet",
+    "kind": "printed_text",
+    "rect": [
+     162.5,
+     111.78,
+     166.5,
+     113.22
+    ],
+    "text": "WET",
+    "text_size": 1.2,
+    "color": "#111113",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.fx_param_text",
+    "kind": "printed_text",
+    "rect": [
+     151.5,
+     113.66,
+     163.5,
+     115.82
+    ],
+    "text": "FX PARAM",
+    "text_size": 1.8,
+    "color": "#111113",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.fx_select_box",
+    "kind": "printed_box",
+    "rect": [
+     145.5,
+     128.45,
+     169.5,
+     130.15
+    ],
+    "color": "#2a2a2c",
+    "text": "◀ FX SELECT ▶",
+    "text_size": 1.25,
+    "text_color": "#e6e7ea",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.model_name",
+    "kind": "brand_mark",
+    "rect": [
+     149.5,
+     137.0,
+     165.5,
+     141.0
+    ],
+    "note": "model name in large letters; leave blank",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "mixer.dock_slot",
+    "kind": "recess",
+    "rect": [
+     13.7,
+     3.7,
+     301.2,
+     25.3
+    ],
+    "r": 2.0,
+    "color": "#0d0d0e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "docking slot opening (tablet stand); model/extra.js cuts it as a real trough"
+   },
+   {
+    "id": "edge_print_left.usb",
+    "kind": "printed_text",
+    "rect": [
+     5.3,
+     37.07,
+     7.1,
+     45.07
+    ],
+    "text": "USB",
+    "rotate": true,
+    "rot_deg": 180,
+    "text_size": 1.55,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "vertical text near the left edge marking the side ports; reads top to bottom"
+   },
+   {
+    "id": "edge_print_left.usb_tick",
+    "kind": "printed_line",
+    "rect": [
+     3.6,
+     40.95,
+     4.6,
+     41.19
+    ],
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "edge_print_left.ios",
+    "kind": "printed_text",
+    "rect": [
+     5.3,
+     103.99,
+     7.1,
+     111.99
+    ],
+    "text": "iOS",
+    "rotate": true,
+    "rot_deg": 180,
+    "text_size": 1.55,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "vertical text near the left edge marking the side ports; reads top to bottom"
+   },
+   {
+    "id": "edge_print_left.ios_tick",
+    "kind": "printed_line",
+    "rect": [
+     3.6,
+     107.87,
+     4.6,
+     108.11
+    ],
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "edge_print_right.master_out",
+    "kind": "printed_text",
+    "rect": [
+     309.7,
+     35.26,
+     311.5,
+     47.26
+    ],
+    "text": "MASTER OUT",
+    "rotate": true,
+    "text_size": 1.55,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "vertical text near the right edge beside the side controls; reads bottom to top"
+   },
+   {
+    "id": "edge_print_right.master_out_tick",
+    "kind": "printed_line",
+    "rect": [
+     312.3,
+     41.14,
+     313.3,
+     41.38
+    ],
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "edge_print_right.master_vol",
+    "kind": "printed_text",
+    "rect": [
+     309.7,
+     56.76,
+     311.5,
+     68.76
+    ],
+    "text": "MASTER VOL",
+    "rotate": true,
+    "text_size": 1.55,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "vertical text near the right edge beside the side controls; reads bottom to top"
+   },
+   {
+    "id": "edge_print_right.master_vol_tick",
+    "kind": "printed_line",
+    "rect": [
+     312.3,
+     62.64,
+     313.3,
+     62.88
+    ],
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "edge_print_right.cue_mix",
+    "kind": "printed_text",
+    "rect": [
+     309.7,
+     71.27,
+     311.5,
+     83.27
+    ],
+    "text": "CUE MIX",
+    "rotate": true,
+    "text_size": 1.55,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "vertical text near the right edge beside the side controls; reads bottom to top"
+   },
+   {
+    "id": "edge_print_right.cue_mix_tick",
+    "kind": "printed_line",
+    "rect": [
+     312.3,
+     77.15,
+     313.3,
+     77.39
+    ],
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "edge_print_right.cue_vol",
+    "kind": "printed_text",
+    "rect": [
+     309.7,
+     85.74,
+     311.5,
+     97.74
+    ],
+    "text": "CUE VOL",
+    "rotate": true,
+    "text_size": 1.55,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "vertical text near the right edge beside the side controls; reads bottom to top"
+   },
+   {
+    "id": "edge_print_right.cue_vol_tick",
+    "kind": "printed_line",
+    "rect": [
+     312.3,
+     91.62,
+     313.3,
+     91.86
+    ],
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   },
+   {
+    "id": "edge_print_right.headphones",
+    "kind": "printed_text",
+    "rect": [
+     309.7,
+     99.57,
+     311.5,
+     111.57
+    ],
+    "text": "HEADPHONES",
+    "rotate": true,
+    "text_size": 1.55,
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3",
+    "note": "vertical text near the right edge beside the side controls; reads bottom to top"
+   },
+   {
+    "id": "edge_print_right.headphones_tick",
+    "kind": "printed_line",
+    "rect": [
+     312.3,
+     105.45,
+     313.3,
+     105.69
+    ],
+    "color": "#8c8c8e",
+    "c": "drw",
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3"
+   }
+  ],
+  "print_source": "legends placed from the drawing (positions) and the maker top render / bonedo photos (colours, legends the drawing leaves out: TEMPO, 0 %, A / B)"
+ },
+ "left_panel": {
+  "size_mm": [
+   220.0,
+   29.0
+  ],
+  "controls": [
+   {
+    "id": "left.kensington",
+    "name": "Kensington lock slot",
+    "type": "socket",
+    "manual_ref": "24",
+    "y": 14.0,
+    "z": 16.0,
+    "w": 3.0,
+    "hgt": 6.0,
+    "style": "kensington",
+    "label": "lock icon",
+    "surface": "left",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "tol_mm": {
+      "pos": 0.4,
+      "size": 0.4
+     }
+    },
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3 (LEFT PANEL / RIGHT PANEL views)",
+    "print_label": false
+   },
+   {
+    "id": "left.usb_b",
+    "name": "USB-B PC / power port",
+    "type": "socket",
+    "manual_ref": "23",
+    "y": 41.0,
+    "z": 12.6,
+    "w": 12.8,
+    "hgt": 11.8,
+    "opening": {
+     "w": 8.0,
+     "hgt": 7.5
+    },
+    "style": "usb_b",
+    "label": "PC / POWER",
+    "surface": "left",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "tol_mm": {
+      "pos": 0.4,
+      "size": 0.4
+     }
+    },
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3 (LEFT PANEL / RIGHT PANEL views)",
+    "print_label": false
+   },
+   {
+    "id": "left.source_switch",
+    "name": "USB source switch (PC / iOS)",
+    "type": "switch",
+    "manual_ref": "22",
+    "y": 59.0,
+    "z": 12.1,
+    "w": 6.4,
+    "hgt": 4.9,
+    "protrude": 1.6,
+    "shape": "slide",
+    "positions": 2,
+    "style": "slide_2pos",
+    "label": "PC  iOS",
+    "note": "protrusion 1.6 mm kept from the parent (est); nothing passes x = 0 in this drawing",
+    "surface": "left",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "tol_mm": {
+      "pos": 0.4,
+      "size": 0.4
+     }
+    },
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3 (LEFT PANEL / RIGHT PANEL views)",
+    "print_label": false
+   },
+   {
+    "id": "left.usb_a",
+    "name": "USB-A port for iOS / Android",
+    "type": "socket",
+    "manual_ref": "21",
+    "y": 108.0,
+    "z": 11.0,
+    "w": 15.3,
+    "hgt": 7.8,
+    "opening": {
+     "w": 11.0,
+     "hgt": 5.0
+    },
+    "style": "usb_a",
+    "label": "iOS",
+    "surface": "left",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "tol_mm": {
+      "pos": 0.4,
+      "size": 0.4
+     }
+    },
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3 (LEFT PANEL / RIGHT PANEL views)",
+    "print_label": false
+   }
+  ],
+  "prints": [
+   {
+    "text": "PC / POWER",
+    "y": 41.0,
+    "z": 4.3
+   },
+   {
+    "text": "PC",
+    "y": 56.8,
+    "z": 4.3
+   },
+   {
+    "text": "iOS",
+    "y": 61.2,
+    "z": 4.3
+   },
+   {
+    "text": "iOS",
+    "y": 108.0,
+    "z": 4.3
+   },
+   {
+    "icon": "lock",
+    "y": 14.0,
+    "z": 7.8
+   }
+  ]
+ },
+ "right_panel": {
+  "size_mm": [
+   220.0,
+   29.0
+  ],
+  "controls": [
+   {
+    "id": "right.master_out_r",
+    "name": "Master out R (RCA, red)",
+    "type": "socket",
+    "manual_ref": "25",
+    "y": 34.0,
+    "z": 13.6,
+    "dia": 10.0,
+    "sleeve_dia": 8.3,
+    "protrude": 2.3,
+    "style": "rca_red",
+    "label": "MASTER OUT",
+    "surface": "right",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "tol_mm": {
+      "pos": 0.4,
+      "size": 0.4
+     }
+    },
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3 (LEFT PANEL / RIGHT PANEL views)",
+    "print_label": false
+   },
+   {
+    "id": "right.master_out_l",
+    "name": "Master out L (RCA, white)",
+    "type": "socket",
+    "manual_ref": "25",
+    "y": 48.0,
+    "z": 13.6,
+    "dia": 10.0,
+    "sleeve_dia": 8.3,
+    "protrude": 2.3,
+    "style": "rca_white",
+    "label": "MASTER OUT",
+    "surface": "right",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "tol_mm": {
+      "pos": 0.4,
+      "size": 0.4
+     }
+    },
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3 (LEFT PANEL / RIGHT PANEL views)",
+    "print_label": false
+   },
+   {
+    "id": "right.master_vol",
+    "name": "Master volume",
+    "type": "knob",
+    "manual_ref": "26",
+    "y": 62.5,
+    "z": 13.6,
+    "dia": 9.0,
+    "protrude": 9.9,
+    "style": "side_knob_pointer",
+    "label": "MASTER VOL",
+    "scale": "-inf .. max, dots",
+    "surface": "right",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "tol_mm": {
+      "pos": 0.4,
+      "size": 0.4
+     }
+    },
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3 (LEFT PANEL / RIGHT PANEL views)",
+    "print_label": false
+   },
+   {
+    "id": "right.cue_mix",
+    "name": "Headphone cue mix",
+    "type": "knob",
+    "manual_ref": "27",
+    "y": 77.0,
+    "z": 13.6,
+    "dia": 9.0,
+    "protrude": 9.9,
+    "style": "side_knob_pointer",
+    "label": "CUE MIX",
+    "scale": "cue .. mst, dots",
+    "surface": "right",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "tol_mm": {
+      "pos": 0.4,
+      "size": 0.4
+     }
+    },
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3 (LEFT PANEL / RIGHT PANEL views)",
+    "print_label": false
+   },
+   {
+    "id": "right.cue_vol",
+    "name": "Headphone volume",
+    "type": "knob",
+    "manual_ref": "28",
+    "y": 91.5,
+    "z": 13.6,
+    "dia": 9.0,
+    "protrude": 9.9,
+    "style": "side_knob_pointer",
+    "label": "CUE VOL",
+    "scale": "-inf .. max, dots",
+    "surface": "right",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "tol_mm": {
+      "pos": 0.4,
+      "size": 0.4
+     }
+    },
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3 (LEFT PANEL / RIGHT PANEL views)",
+    "print_label": false
+   },
+   {
+    "id": "right.headphones",
+    "name": "Headphones out, 3.5 mm",
+    "type": "socket",
+    "manual_ref": "29",
+    "y": 105.5,
+    "z": 9.6,
+    "dia": 5.78,
+    "hole_dia": 3.5,
+    "protrude": 0.6,
+    "style": "jack_3_5",
+    "label": "headphones icon",
+    "surface": "right",
+    "conf": {
+     "pos": "drw",
+     "size": "drw",
+     "tol_mm": {
+      "pos": 0.4,
+      "size": 0.4
+     }
+    },
+    "src": "raw/manuals/reloop-buddy_instruction-manual.pdf#page=3 (LEFT PANEL / RIGHT PANEL views)",
+    "print_label": false
+   }
+  ],
+  "prints": [
+   {
+    "text": "MASTER OUT",
+    "y": 40.8,
+    "z": 3.8
+   },
+   {
+    "text": "MASTER VOL",
+    "y": 62.6,
+    "z": 3.8
+   },
+   {
+    "text": "CUE MIX",
+    "y": 77.2,
+    "z": 3.8
+   },
+   {
+    "text": "CUE VOL",
+    "y": 91.3,
+    "z": 3.8
+   },
+   {
+    "icon": "headphones",
+    "y": 105.5,
+    "z": 15.1
+   }
+  ]
+ },
+ "front_panel": {
+  "controls": [],
+  "prints": [
+   {
+    "kind": "brand_mark",
+    "rect_xz": [
+     62.0,
+     6.0,
+     128.0,
+     20.0
+    ],
+    "c": "photo",
+    "src": "raw/photos-retailer/thomann_567228_21740057_800.jpg",
+    "note": "embossed maker logo, left of centre; position read roughly off the 3/4 render; leave blank"
+   }
+  ]
+ },
+ "rear_panel": {
+  "controls": [],
+  "prints": [],
+  "note": "plain rear face; the docking slot opens upward, not through the rear"
+ },
+ "internals": {
+  "known": [
+   "USB audio interface, 24 bit / 48 kHz, one stereo output pair plus headphones (maker).",
+   "USB hub-style iOS port: USB-A host port for iPhone / iPad, power from USB-B (maker).",
+   "No radio module and no FCC ID: the underside carries the FC supplier's declaration mark only (photo).",
+   "Faders: 45 mm dual-rail channel and crossfader (maker); 60 mm pitch with centre detent (bonedo).",
+   "Pads: silicone rubber over switches, RGB LEDs under each pad, not velocity sensitive (maker comparison table).",
+   "Jog: capacitive touch top plus an encoder on the rotating ring (manual: \"reacts to body tension\"; rim used for pitch bend).",
+   "Housing: about 16 screws from the underside (photo)."
+  ],
+  "not_known": [
+   "board layout, number of boards, chip set",
+   "fader, pot and encoder part numbers",
+   "jog bearing and encoder type",
+   "LED driver and power regulation",
+   "internal bracing and mounting"
+  ],
+  "note": "Function level only; no teardown, service manual or FCC photos of this unit (USB only, no radio). Kept from the parent where generic: parent reloop-ready, not confirmed."
+ },
+ "models_3d": {
+  "exact": null,
+  "nearest": [],
+  "searched": [
+   "Sketchfab API (\"reloop buddy\": 0 results)"
+  ],
+  "technique_refs": "see /mnt/project-files/gear-builder/refs3d/TECHNIQUES.md (compact controller slabs, fin fader caps)"
+ },
+ "reference_files": [
+  {
+   "file": "photos-official/reloop_TP.jpg",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_TP.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "top",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1800x1800",
+   "notes": "Maker product gallery image 243599_Reloop_TP, original (non-cache) size, white background CGI."
+  },
+  {
+   "file": "photos-official/reloop_FR.jpg",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_FR.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "front",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1800x1800",
+   "notes": "Maker product gallery image 243599_Reloop_FR, original (non-cache) size, white background CGI."
+  },
+  {
+   "file": "photos-official/reloop_BA.jpg",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_BA.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "rear",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1800x1799",
+   "notes": "Maker product gallery image 243599_Reloop_BA, original (non-cache) size, white background CGI."
+  },
+  {
+   "file": "photos-official/reloop_PP.jpg",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_PP.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "angle",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1800x1800",
+   "notes": "Maker product gallery image 243599_Reloop_PP, original (non-cache) size, white background CGI."
+  },
+  {
+   "file": "photos-official/reloop_AB1.jpg",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_AB1.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "angle",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1800x1800",
+   "notes": "Maker product gallery image 243599_Reloop_AB1, original (non-cache) size, white background CGI."
+  },
+  {
+   "file": "photos-official/reloop_AB2.jpg",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_AB2.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "angle",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1800x1800",
+   "notes": "Maker product gallery image 243599_Reloop_AB2, original (non-cache) size, white background CGI."
+  },
+  {
+   "file": "photos-official/reloop_AB3.jpg",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_AB3.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1800x1800",
+   "notes": "Maker product gallery image 243599_Reloop_AB3, original (non-cache) size, white background CGI."
+  },
+  {
+   "file": "photos-official/reloop_AB4.jpg",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_AB4.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1800x1800",
+   "notes": "Maker product gallery image 243599_Reloop_AB4, original (non-cache) size, white background CGI."
+  },
+  {
+   "file": "photos-official/reloop_AB5.jpg",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_AB5.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1800x1800",
+   "notes": "Maker product gallery image 243599_Reloop_AB5, original (non-cache) size, white background CGI."
+  },
+  {
+   "file": "photos-official/reloop_AB6.jpg",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_AB6.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1800x1800",
+   "notes": "Maker product gallery image 243599_Reloop_AB6, original (non-cache) size, white background CGI."
+  },
+  {
+   "file": "photos-official/reloop_AB7.jpg",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_AB7.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1800x1800",
+   "notes": "Maker product gallery image 243599_Reloop_AB7, original (non-cache) size, white background CGI."
+  },
+  {
+   "file": "photos-official/reloop_AB8.jpg",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_AB8.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1800x1800",
+   "notes": "Maker product gallery image 243599_Reloop_AB8, original (non-cache) size, white background CGI."
+  },
+  {
+   "file": "photos-official/reloop_AB9.jpg",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_AB9.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "angle",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1800x1800",
+   "notes": "Maker product gallery image 243599_Reloop_AB9, original (non-cache) size, white background CGI."
+  },
+  {
+   "file": "photos-official/reloop_TP.png",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_TP.png",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "top",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1200x1200",
+   "notes": "Same CGI as the jpg but PNG with alpha, 1200 px (jpg is larger at 1800). TP = straight-on top render, key view."
+  },
+  {
+   "file": "photos-official/reloop_FR.png",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_FR.png",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "front",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1200x1200",
+   "notes": "Same CGI as the jpg but PNG with alpha, 1200 px (jpg is larger at 1800). "
+  },
+  {
+   "file": "photos-official/reloop_BA.png",
+   "url": "https://www.reloop.com/media/catalog/product/2/4/3/243599_Reloop_BA.png",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "rear",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1200x1200",
+   "notes": "Same CGI as the jpg but PNG with alpha, 1200 px (jpg is larger at 1800). "
+  },
+  {
+   "file": "photos-official/page_middle_skizze.jpg",
+   "url": "https://www.reloop.com/media/wysiwyg/reloop/products/buddy/middle_skizze.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "top",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "894x713",
+   "notes": "Maker \"Skizze\" sketch/line art of the Buddy top (also served as vs page buddy_skizze.jpg, identical bytes); check for dimension use."
+  },
+  {
+   "file": "photos-official/page_middle_ab1.jpg",
+   "url": "https://www.reloop.com/media/wysiwyg/reloop/products/buddy/middle_ab1.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "894x550",
+   "notes": "Product page middle banner, angle render"
+  },
+  {
+   "file": "photos-official/page_middle_ab1_features_2.jpg",
+   "url": "https://www.reloop.com/media/wysiwyg/reloop/products/buddy/middle_ab1_features_2.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "894x825",
+   "notes": "Product page feature callout image"
+  },
+  {
+   "file": "photos-official/page_reloop_buddy_setup_expample.jpg",
+   "url": "https://www.reloop.com/media/wysiwyg/reloop/products/buddy/reloop_buddy_setup_expample.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1118x730",
+   "notes": "Setup example with tablet in the docking slot"
+  },
+  {
+   "file": "photos-official/page_left_ab3.jpg",
+   "url": "https://www.reloop.com/media/wysiwyg/reloop/products/buddy/left_ab3.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1920x548",
+   "notes": "Product page banner, left side detail crop"
+  },
+  {
+   "file": "photos-official/page_right_ab4.jpg",
+   "url": "https://www.reloop.com/media/wysiwyg/reloop/products/buddy/right_ab4.jpg",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1920x479",
+   "notes": "Product page banner, right side detail crop"
+  },
+  {
+   "file": "photos-official/vs_ready_skizze.jpg",
+   "url": "https://www.reloop.com/media/wysiwyg/reloop/content/ready-vs-buddy/ready_skizze.jpg",
+   "page_url": "https://www.reloop.com/buddy-vs-ready",
+   "kind": "photo",
+   "view": "top",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "894x736",
+   "notes": "Ready sketch from the Buddy vs Ready page, for comparing the two chassis"
+  },
+  {
+   "file": "photos-official/vs_buddy_content.jpg",
+   "url": "https://www.reloop.com/media/wysiwyg/reloop/content/ready-vs-buddy/buddy_content.jpg",
+   "page_url": "https://www.reloop.com/buddy-vs-ready",
+   "kind": "photo",
+   "view": "angle",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": "1919x868",
+   "notes": "Buddy hero on comparison page"
+  },
+  {
+   "file": "manuals/reloop-buddy_instruction-manual.pdf",
+   "url": "https://www.reloop.com/media/custom/upload/Reloop-243599_Reloop_IM.pdf",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "manual",
+   "view": "top",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": null,
+   "notes": "Instruction manual EN/DE/FR/ES, 28 pp. VECTOR drawings: p.3 (also 9,15,21) whole-unit top panel with numbered controls plus right and left side panel views (11513 drawings); p.4 connection drawing. Key to-scale source."
+  },
+  {
+   "file": "manuals/reloop-buddy_manual_v1.1_thomann-hosted.pdf",
+   "url": "https://fast-images.static-thomann.de/pics/atg/atgdata/document/manual/567228_reloop_buddy_v1.1_web.pdf",
+   "page_url": "https://www.thomann.de/gb/reloop_buddy.htm",
+   "kind": "manual",
+   "view": "top",
+   "source_type": "retailer",
+   "owner": "Thomann",
+   "pixels": null,
+   "notes": "Manual v1.1 as hosted by Thomann; differs from the maker file (4372019 vs 4373015 bytes), probably another revision. Same vector layout."
+  },
+  {
+   "file": "manuals/reloop-buddy_setup-guide.pdf",
+   "url": "https://www.reloop.com/media/custom/upload/Reloop-Buddy_Setup_Guide.pdf",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "manual",
+   "view": "n/a",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": null,
+   "notes": "Setup Guide V1.0, 3 pp: Mac/PC, iOS/iPadOS, Android, powering. Photos of the unit with cables. (Thomann hosts an identical copy, md5 equal, not saved.)"
+  },
+  {
+   "file": "pages/reloop-buddy_djmag-review.pdf",
+   "url": "https://www.reloop.com/media/custom/upload/Reloop-Buddy_DJMag_Review.pdf",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "page",
+   "view": "n/a",
+   "source_type": "review",
+   "owner": "DJ Mag",
+   "pixels": null,
+   "notes": "DJ Mag review PDF hosted by Reloop"
+  },
+  {
+   "file": "pages/reloop_buddy_product-page.txt",
+   "url": "https://www.reloop.com/reloop-buddy",
+   "page_url": "https://www.reloop.com/reloop-buddy",
+   "kind": "page",
+   "view": "n/a",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": null,
+   "notes": "Maker product page text; Technical Data: 325(W) x 220(D) x 48(H) mm, 1,042 kg, 24bit/48kHz, USB 5V/2A"
+  },
+  {
+   "file": "pages/reloop_buddy-vs-ready.txt",
+   "url": "https://www.reloop.com/buddy-vs-ready",
+   "page_url": "https://www.reloop.com/buddy-vs-ready",
+   "kind": "page",
+   "view": "n/a",
+   "source_type": "maker",
+   "owner": "Reloop",
+   "pixels": null,
+   "notes": "Buddy vs Ready comparison: pad size Buddy 18x18 mm vs Ready 23x23 mm, performance modes, FX, docking station"
+  },
+  {
+   "file": "pages/virtualdj_buddy_manual-index.txt",
+   "url": "https://virtualdj.com/manuals/hardware/reloop/buddy/index.html",
+   "page_url": "https://virtualdj.com/manuals/hardware/reloop/buddy/index.html",
+   "kind": "page",
+   "view": "n/a",
+   "source_type": "third-party",
+   "owner": "VirtualDJ",
+   "pixels": null,
+   "notes": "VirtualDJ Buddy manual index"
+  },
+  {
+   "file": "pages/thomann_buddy.txt",
+   "url": "https://www.thomann.de/gb/reloop_buddy.htm",
+   "page_url": "https://www.thomann.de/gb/reloop_buddy.htm",
+   "kind": "page",
+   "view": "n/a",
+   "source_type": "retailer",
+   "owner": "Thomann",
+   "pixels": null,
+   "notes": "Thomann UK page: 325 x 48 x 220 mm; weight 1.1 kg in spec list, 1.2 kg in shipping block (conflict)"
+  },
+  {
+   "file": "pages/bonedo_buddy-test_full.txt",
+   "url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "page",
+   "view": "n/a",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": null,
+   "notes": "Bonedo German review text"
+  },
+  {
+   "file": "pages/algoriddim_hardware_buddy.txt",
+   "url": "https://www.algoriddim.com/hardware/reloop-buddy",
+   "page_url": "https://www.algoriddim.com/hardware/reloop-buddy",
+   "kind": "page",
+   "view": "n/a",
+   "source_type": "third-party",
+   "owner": "Algoriddim",
+   "pixels": null,
+   "notes": "djay partner hardware page text"
+  },
+  {
+   "file": "photos-retailer/thomann_567228_21740057_800.jpg",
+   "url": "https://thumbs.static-thomann.de/thumb/bdbmagic/pics/bdb/_56/567228/21740057_800.jpg",
+   "page_url": "https://www.thomann.de/gb/reloop_buddy.htm",
+   "kind": "photo",
+   "view": "angle",
+   "source_type": "retailer",
+   "owner": "Thomann",
+   "pixels": "820x609",
+   "notes": "Thomann gallery image, 820x609"
+  },
+  {
+   "file": "photos-retailer/thomann_567228_prod.jpg",
+   "url": "https://thumbs.static-thomann.de/thumb/bdbmagic/pics/prod/567228.jpg",
+   "page_url": "https://www.thomann.de/gb/reloop_buddy.htm",
+   "kind": "photo",
+   "view": "top",
+   "source_type": "retailer",
+   "owner": "Thomann",
+   "pixels": "420x315",
+   "notes": "Thomann product thumb, small"
+  },
+  {
+   "file": "photos-other/bonedo_02_Reloop_Buddy.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/02_Reloop_Buddy.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_05_Reloop_Buddy.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/05_Reloop_Buddy.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_05n_Reloop_Buddy_DJ-Controller.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/05n_Reloop_Buddy_DJ-Controller.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_06_Reloop_Buddy_DJ-Controller.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/06_Reloop_Buddy_DJ-Controller.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_08_Reloop_Buddy_DJ-Controller.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/08_Reloop_Buddy_DJ-Controller.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_09_Reloop_Buddy_DJ-Controller.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/09_Reloop_Buddy_DJ-Controller.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_10_Reloop_Buddy_DJ-Controller.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/10_Reloop_Buddy_DJ-Controller.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_11_Reloop_Buddy_DJ-Controller.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/11_Reloop_Buddy_DJ-Controller.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_13n_Reloop_Buddy_DJ-Controller.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/13n_Reloop_Buddy_DJ-Controller.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_14_Reloop_Buddy_DJ-Controller.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/14_Reloop_Buddy_DJ-Controller.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_15_Reloop_Buddy_DJ-Controller.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/15_Reloop_Buddy_DJ-Controller.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_16n_Reloop_Buddy_DJ-Controller.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/16n_Reloop_Buddy_DJ-Controller.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_22_Reloop_Buddy_DJ-Controller.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/22_Reloop_Buddy_DJ-Controller.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_Reloop_Buddy_DJ_Pro_AI.png",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/Reloop_Buddy_DJ_Pro_AI.png",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_Reloop_Buddy_DJ_Pro_AI_0.png",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/Reloop_Buddy_DJ_Pro_AI_0.png",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_Reloop_Buddy_DJ_Pro_AI_10.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/Reloop_Buddy_DJ_Pro_AI_10.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_Reloop_Buddy_DJ_Pro_AI_2.png",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/Reloop_Buddy_DJ_Pro_AI_2.png",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_Reloop_Buddy_DJ_Pro_AI_3.png",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/Reloop_Buddy_DJ_Pro_AI_3.png",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_Reloop_Buddy_DJ_Pro_AI_5.png",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/Reloop_Buddy_DJ_Pro_AI_5.png",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_Reloop_Buddy_DJ_Pro_AI_6.png",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/Reloop_Buddy_DJ_Pro_AI_6.png",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_Reloop_Buddy_DJ_Pro_AI_8.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/Reloop_Buddy_DJ_Pro_AI_8.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_Reloop_Buddy_Test_DJ-Controller.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/02/Reloop_Buddy_Test_DJ-Controller.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "2032x1219",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/bonedo_reloop_buddy_algoriddim_djay-768x424-1.jpg",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/12/reloop_buddy_algoriddim_djay-768x424-1.jpg",
+   "page_url": "https://www.bonedo.de/artikel/reloop-buddy-test/",
+   "kind": "photo",
+   "view": "detail",
+   "source_type": "review",
+   "owner": "bonedo",
+   "pixels": "768x424",
+   "notes": "Bonedo review photo (real unit, studio shots and screenshots), 2032 px wide; view not individually classified"
+  },
+  {
+   "file": "photos-other/algoriddim_product-reloop-buddy.png",
+   "url": "https://www.algoriddim.com/hardware/reloop-buddy",
+   "page_url": "https://www.algoriddim.com/hardware/reloop-buddy",
+   "kind": "photo",
+   "view": "angle",
+   "source_type": "third-party",
+   "owner": "Algoriddim",
+   "pixels": "656x575",
+   "notes": "Algoriddim product image"
+  },
+  {
+   "file": "diagrams/virtualdj_hwp_rlbuddy.png",
+   "url": "https://virtualdj.com/img/329992/88742/hwp_reloop_rlbuddy.png",
+   "page_url": "https://virtualdj.com/manuals/hardware/reloop/buddy/index.html",
+   "kind": "diagram",
+   "view": "angle",
+   "source_type": "third-party",
+   "owner": "VirtualDJ / Atomix",
+   "pixels": "800x450",
+   "notes": "VirtualDJ product image"
+  },
+  {
+   "file": "diagrams/virtualdj_controls_Layout.png",
+   "url": "https://virtualdj.com/img/330002/98575/Layout.png",
+   "page_url": "https://virtualdj.com/manuals/hardware/reloop/buddy/controls.html",
+   "kind": "diagram",
+   "view": "top",
+   "source_type": "third-party",
+   "owner": "VirtualDJ / Atomix",
+   "pixels": "800x514",
+   "notes": "VirtualDJ labelled layout, small"
+  },
+  {
+   "file": "diagrams/virtualdj_pads_Pads.png",
+   "url": "https://virtualdj.com/img/330006/5418/Pads.png",
+   "page_url": "https://virtualdj.com/manuals/hardware/reloop/buddy/pads.html",
+   "kind": "diagram",
+   "view": "detail",
+   "source_type": "third-party",
+   "owner": "VirtualDJ / Atomix",
+   "pixels": "250x218",
+   "notes": "pad screenshot"
+  },
+  {
+   "file": "diagrams/virtualdj_pads_RLMODES.png",
+   "url": "https://virtualdj.com/img/330007/53504/RLMODES.png",
+   "page_url": "https://virtualdj.com/manuals/hardware/reloop/buddy/pads.html",
+   "kind": "diagram",
+   "view": "n/a",
+   "source_type": "third-party",
+   "owner": "VirtualDJ / Atomix",
+   "pixels": "321x123",
+   "notes": "pad modes"
+  },
+  {
+   "file": "diagrams/virtualdj_TouchFX.png",
+   "url": "https://virtualdj.com/img/330009/64570/TouchFX.png",
+   "page_url": "https://virtualdj.com/manuals/hardware/reloop/buddy/controls.html",
+   "kind": "diagram",
+   "view": "n/a",
+   "source_type": "third-party",
+   "owner": "VirtualDJ / Atomix",
+   "pixels": "321x122",
+   "notes": "FX touch graphic"
+  }
+ ],
+ "reference_links": [
+  {
+   "url": "https://www.reloop.com/reloop-buddy",
+   "kind": "product",
+   "owner": "Reloop",
+   "notes": "product page (saved as raw/pages/reloop_buddy_product-page.txt)"
+  },
+  {
+   "url": "https://www.reloop.com/buddy-vs-ready",
+   "kind": "comparison",
+   "owner": "Reloop",
+   "notes": "Buddy vs Ready table (saved)"
+  },
+  {
+   "url": "https://serato.com/dj/hardware/reloop-buddy",
+   "kind": "partner",
+   "owner": "Serato",
+   "notes": "404: djay-only controller"
+  },
+  {
+   "url": "https://api.sketchfab.com/v3/search?type=models&q=reloop%20buddy",
+   "kind": "model",
+   "owner": "Sketchfab",
+   "notes": "0 results"
+  },
+  {
+   "url": "https://fccid.io/search.php?q=reloop",
+   "kind": "part",
+   "owner": "fccid.io",
+   "notes": "no Buddy grantee; USB-only device"
+  },
+  {
+   "url": "https://www.digitaldjtips.com/reloop-buddy-review/",
+   "kind": "review",
+   "owner": "Digital DJ Tips",
+   "notes": "404 (guessed URL)"
+  }
+ ],
+ "gaps": [
+  "No underside photo or drawing: feet width and x positions are the parent's.",
+  "Docking slot depths (floor and lip heights) estimated from photos; only the plan lines are drawn.",
+  "Pad, key and browse-knob heights not drawn separately; kept from the parent or estimated.",
+  "No teardown, service manual, schematic, MIDI chart or FCC photos: internals are function level only.",
+  "No 3D model of this unit anywhere searched.",
+  "Pad and key lit colours are as rendered by the maker; actual colours are set by software.",
+  "Published height 48 mm is 1.9 mm more than the drawing shows (46.1 mm)."
+ ]
+}
