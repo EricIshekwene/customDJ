@@ -147,18 +147,29 @@ function MenuInner({ menu }: { menu: NonNullable<ReturnType<typeof useTools.getS
   }, [pos === null]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
+    let armed = false;
     const away = (e: Event) => { if (!root.current?.contains(e.target as Node)) close(false); };
+    // a scroll closes the menu only when it moved what the menu hangs from (or, opened on the model, once it has
+    // settled): a panel that nudges itself while focus moves into the menu must not close it on the spot (round 9)
+    const at = menu.from?.getBoundingClientRect();
+    const scrolled = (e: Event) => {
+      if (root.current?.contains(e.target as Node)) return;
+      if (menu.from && at) {
+        const now = menu.from.getBoundingClientRect();
+        if (Math.abs(now.top - at.top) < 2 && Math.abs(now.left - at.left) < 2) return;
+      } else if (!armed) return;
+      close(false);
+    };
     const gone = () => close(false);
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } };
     document.addEventListener('pointerdown', away, true);
     document.addEventListener('wheel', away, { capture: true, passive: true });
-    document.addEventListener('scroll', away, true);
+    document.addEventListener('scroll', scrolled, true);
     document.addEventListener('keydown', key, true);
     window.addEventListener('resize', gone);
     window.addEventListener('blur', gone);
     // a camera move (orbit, zoom, a guided flight) closes it: the point it was opened at is no longer under it
     const controls = stageHandles.controls;
-    let armed = false;
     const arm = window.setTimeout(() => { armed = true; }, 250);
     const cam = () => { if (armed) close(false); };
     controls?.addEventListener('controlstart', cam);
@@ -167,7 +178,7 @@ function MenuInner({ menu }: { menu: NonNullable<ReturnType<typeof useTools.getS
       window.clearTimeout(arm);
       document.removeEventListener('pointerdown', away, true);
       document.removeEventListener('wheel', away, true);
-      document.removeEventListener('scroll', away, true);
+      document.removeEventListener('scroll', scrolled, true);
       document.removeEventListener('keydown', key, true);
       window.removeEventListener('resize', gone);
       window.removeEventListener('blur', gone);

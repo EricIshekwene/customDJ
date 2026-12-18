@@ -26,6 +26,7 @@ function field(e: object, ...names: string[]): number {
  * Decks and channels are what the layout loads with (the built counts, when the list carries them).
  * The size is the published size of the real unit when the list has one. Without one, the size of our layout is
  * shown and named as ours: a built size is never passed off as the unit's.
+ * When the list carries a `sizeNote` (top and overall size differ), the full line shows it in place of the one size.
  * `short` is for rows too slim to hold the whole line.
  */
 export function gearMeta(e: LibraryEntry, short = false): string {
@@ -36,7 +37,10 @@ export function gearMeta(e: LibraryEntry, short = false): string {
   const layout = [decks > 0 ? plural(decks, 'deck', 'decks') : '', channels > 0 ? plural(channels, 'channel', 'channels') : ''].filter(Boolean).join(', ');
   if (layout) bits.push(layout);
   const rw = field(e, 'realWidth'), rd = field(e, 'realDepth');
-  if (rw && rd) bits.push(`${short ? 'real' : 'real unit'} ${Math.round(rw)} × ${Math.round(rd)} mm`);
+  // a hand-laid unit built to its faceplate says both sizes, so the two never seem to disagree (R4-7, R7-6)
+  const note = typeof e.sizeNote === 'string' ? e.sizeNote.trim() : '';
+  if (note && !short) bits.push(`real unit ${note}`);
+  else if (rw && rd) bits.push(`${short ? 'real' : 'real unit'} ${Math.round(rw)} × ${Math.round(rd)} mm`);
   else if (e.width > 0 && e.depth > 0) bits.push(`${short ? 'ours' : 'our layout'} ${short ? '' : 'about '}${Math.round(e.width)} × ${Math.round(e.depth)} mm`);
   return bits.join(' · ');
 }

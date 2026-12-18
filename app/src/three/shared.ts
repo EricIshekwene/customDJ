@@ -40,7 +40,31 @@ export const live = {
   bloom: false,
   /** idle breathing of the lights, 1 +- a few percent (1 when off) */
   breathe: 1,
+  /**
+   * round 9: how far the camera stands back, 0 (a close-up of a few parts) .. 1 (the whole unit or further), written by
+   * the ticker every frame. The dark room's glow scales with it so close-ups of pads, screens and meters keep their detail.
+   */
+  far: 1,
 };
+
+/**
+ * round 9: camera distance as a share of the distance that shows the whole unit (0..1). Pure, for the stage and tests.
+ * `dist` is the orbit distance (mm), `w` and `d` the body's width and depth (mm).
+ */
+export function farShare(dist: number, w: number, d: number): number {
+  const whole = Math.max(200, Math.hypot(w, d) * 1.05);
+  const k = dist / whole;
+  return Number.isFinite(k) ? Math.min(1, Math.max(0, k)) : 1;
+}
+/**
+ * round 9: bloom settings for a dark room seen from `far` (farShare). Seen whole, the glow is as before; in a close-up
+ * the bloom gets weaker, tighter and only the brightest emitters pass the threshold, so a pad or a jog screen never
+ * turns into a white blur.
+ */
+export function bloomFor(far: number): { strength: number; radius: number; threshold: number } {
+  const z = Math.min(1, Math.max(0, far));
+  return { strength: 0.7 * (0.2 + 0.8 * z * z), radius: 0.28 + 0.34 * z, threshold: 0.92 + 0.5 * (1 - z) };
+}
 /** keys of the controls currently held down in play mode */
 export const pressed = new Set<string>();
 /** shared camera / plate handles (also used by the dev harness) */
@@ -434,3 +458,59 @@ export const useStagePointer = create<StagePointerState>((set) => ({
   setHoverSurface: (hoverSurface) => set({ hoverSurface }),
 }));
 if (import.meta.env?.DEV && typeof window !== 'undefined') (window as unknown as { __pointer: typeof useStagePointer }).__pointer = useStagePointer;
+
+/** R5-9: a guided focus drift lasts this long (seconds of drift, after the flight), then the camera rests */
+export const DRIFT_S = 8;
+/** R5-9: speed of the drift at `age` seconds: full, then easing to a stop over the last 2 s (0 from DRIFT_S on) */
+export function driftSpeed(age: number): number {
+  const k = Math.min(1, Math.max(0, (DRIFT_S - age) / 2));
+  return k * k * (3 - 2 * k);
+}
+
+/**
+ * Round 9: the mixer "nose". A section that reaches the front edge may stand `frontExtend` mm proud of the front wall
+ * (0..20, read defensively: old builds and codes have none). Its front corners are chamfered.
+ */
+export const NOSE_MAX = 20;
+export function noseOf(s: unknown, depth: number): number {
+  if (!s || typeof s !== 'object') return 0;
+  const o = s as { frontExtend?: unknown; y?: unknown; h?: unknown };
+  const e = typeof o.frontExtend === 'number' && Number.isFinite(o.frontExtend) ? Math.min(NOSE_MAX, Math.max(0, o.frontExtend)) : 0;
+  if (e < 0.5) return 0;
+  const y = Number(o.y), h = Number(o.h);
+  return Number.isFinite(y) && Number.isFinite(h) && y + h >= depth - 1 ? e : 0;
+}
+/** how far the front wall stands out at `x` mm from the body's left edge (the deepest nose covering it; 0 = flush) */
+export function noseAt(ch: { width: number; depth: number; sections?: unknown }, x: number): number {
+  if (!Array.isArray(ch.sections)) return 0;
+  let out = 0;
+  for (const s of ch.sections as Array<{ x?: number; w?: number }>) {
+    const e = noseOf(s, ch.depth);
+    if (e && Number(s.x) <= x && x <= Number(s.x) + Number(s.w)) out = Math.max(out, e);
+  }
+  return out;
+}
+/**
+ * Round 9: feet of big controllers are wide blocks (the four on a 780 mm unit are about 68 mm wide). The foot width in
+ * mm: `feetWidth` when the build carries one (0..70), otherwise from the body: wide blocks only on bodies 600 mm and
+ * wider standing on visible feet (12 mm or taller), up to 70 mm; 0 = the round lathe foot.
+ */
+export function footWidthOf(ch: { width: number; feetHeight?: number; feetWidth?: unknown }, feetH: number): number {
+  const own = Number(ch.feetWidth);
+  if (Number.isFinite(own) && own > 0) return Math.min(70, own);
+  if (ch.width < 600 || feetH < 12) return 0;
+  return Math.min(70, Math.round(ch.width * 0.087));
+}
+
+/** round 9: the LED ladder of a level meter: how many round LEDs, in how many columns, at what pitch and size (mm) */
+export function meterDots(p: { segments: number; w: number; h: number; orientation: string; stereo: boolean }): { n: number; cols: number; pitch: number; dot: number } {
+  const vert = p.orientation === 'vertical';
+  const cols = p.stereo ? 2 : 1;
+  const len = vert ? p.h : p.w, wid = vert ? p.w : p.h;
+  const n = Math.max(1, Math.round(p.segments));
+  const pitch = (len - 2) / n, cw = (wid - 1.2) / cols;
+  // a round LED: never wider than its column, always a visible gap to the next one along the ladder
+  const dot = Math.max(0.8, Math.min(cw * 0.78, pitch * 0.66, 3.2));
+  return { n, cols, pitch, dot };
+}
+

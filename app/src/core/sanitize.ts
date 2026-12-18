@@ -224,6 +224,9 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
           m.params[p.key] = v === 'true' || v === 'on' || v === '1' || v === 1; paramsFixed += 1;
         } else if (p.type === 'text' && typeof v === 'string' && v.length > 80) {
           m.params[p.key] = v.slice(0, 80); paramsFixed += 1;
+        } else if (p.type === 'color' && v !== '' && !(typeof v === 'string' && isHexColor(v))) {
+          // R5-13: a colour is a css hex (or empty: follow the build colours); anything else goes back to the default
+          delete m.params[p.key]; paramsFixed += 1;
         }
       }
     }
@@ -302,6 +305,11 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
     }
   }
   if (choicesFixed) changes.push(s(choicesFixed, '1 choice was not one this builder offers and was set back to the default', '# choices were not ones this builder offers and were set back to the default'));
+  // R5-13: the software list is short plain words (search chips), never an unbounded array
+  const sw = Array.isArray(system.software) ? system.software : [];
+  const software = [...new Set(sw.filter((v): v is string => typeof v === 'string' && v.trim() !== '').map((v) => v.trim().slice(0, MAX_SOFTWARE_NAME)))].slice(0, MAX_SOFTWARE);
+  if (software.length !== sw.length || software.some((v, i) => v !== sw[i])) { if (sw.length > MAX_SOFTWARE || !Array.isArray(system.software)) changes.push(`Only the first ${MAX_SOFTWARE} software names were kept`); }
+  system.software = software;
   // optional count: MIDI sockets on add-on units and older gear
   const midiIn = isObj(input.system) ? (input.system as Record<string, unknown>).midiPorts : undefined;
   if (typeof midiIn === 'number' && Number.isFinite(midiIn)) system.midiPorts = clampTo(Math.round(midiIn), [0, 8]);
@@ -324,10 +332,20 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
   if (typeof input.templateId === 'string') build.templateId = input.templateId;
   const inspiredBy = sanitizeInspiredBy(input.inspiredBy);
   if (inspiredBy) build.inspiredBy = inspiredBy;
+  if (input.handArranged === true) build.handArranged = true;
   build = replaceUnplaced(build, unplaced, changes);
   if (overflow) build = fitAfterCut(build, changes);
   build = keepOnBody(build, limitedSize, changes);
   build = settleEngravings(build, changes);
+  // R5-13: whatever the layout steps did to the panels, they leave as a second pass would read them (idempotent)
+  if (Array.isArray(build.chassis.sections) && build.chassis.sections.length > 0) {
+    const again = cleanSections(build.chassis.sections, build.chassis);
+    if (JSON.stringify(again.sections) !== JSON.stringify(build.chassis.sections)) {
+      build = { ...build, chassis: { ...build.chassis, sections: again.sections.length ? again.sections : undefined } };
+      if (!again.sections.length) delete build.chassis.sections;
+      changes.push(...again.notes);
+    }
+  }
   return { build, changes };
 }
 
@@ -337,6 +355,28 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
  * at the place the part's face was when the part is still there, otherwise at the centre of the faceplate.
  * An engraving that already obeys all of this is returned untouched (same object).
  */
+/**
+ * Settings saved by an older version, read as today's (ModuleDef.upgrade: a jog's old `center` becomes its centre
+ * display, so the editor shows it and "Nothing" removes it). Pure; the same object when nothing changes. The store
+ * runs it after sanitizeBuild on every load (startFrom, loadBuild, the saved build) and templates are built upgraded.
+ * Not inside sanitizeBuild itself: library units must round-trip sanitize unchanged (core/library tests) until the
+ * library builder upgrades too.
+ */
+export function upgradeBuild(b: Build): Build {
+  let changed = false;
+  const modules = b.modules.map((m) => {
+    const up = getModuleDef(m.type)?.upgrade?.(m.params);
+    if (!up || up === m.params) return m;
+    changed = true;
+    return { ...m, params: { ...up } };
+  });
+  return changed ? { ...b, modules } : b;
+}
+
+/** R5-13: at most this many software names, each at most this long */
+export const MAX_SOFTWARE = 12;
+export const MAX_SOFTWARE_NAME = 40;
+
 export function settleEngravings(build: Build, changes?: string[]): Build {
   if (!build.engravings.some((e) => !onTopSurface(e))) return build;
   let orphans = 0; let clamped = 0;

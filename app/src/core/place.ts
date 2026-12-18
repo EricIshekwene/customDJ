@@ -151,8 +151,10 @@ export interface PlaceResult {
  * better suggestion. Order: the tidy spot inside the body, the local spot when the body does not grow, any free
  * spot near the tidy one, then spots that grow the body; when all of them are clearly worse than a full
  * auto-arrange, the auto-arrange wins (`tidied`). null = it does not fit in the largest body.
+ * `keep` (R5-1, a real unit or a hand-arranged layout): steps 5 and 6 are skipped and null is returned instead, so
+ * the whole layout is never re-laid; `local` must then be a result that moved no existing part.
  */
-export function placeTidy(b: Build, draft: PlacedModule, local: Build | null): PlaceResult | null {
+export function placeTidy(b: Build, draft: PlacedModule, local: Build | null, keep = false): PlaceResult | null {
   if (b.modules.length === 0) return local ? { build: local, tidied: false } : null;
   const rNow = resolveBuild(b);
   const withDraft = (x: number, y: number, base: Build = b): Build => ({ ...base, modules: [...base.modules, { ...draft, x, y }] });
@@ -195,13 +197,15 @@ export function placeTidy(b: Build, draft: PlacedModule, local: Build | null): P
       if (ok(cand)) return { build: cand, tidied: false };
     }
   }
-  // 4. the body has to grow: the tidy place first, then the local rule
-  for (const s of spots.slice(0, 4)) {
+  // 4. the body has to grow: the tidy place first, then the local rule (a kept layout grows at one edge only: the caller does it)
+  for (const s of keep ? [] : spots.slice(0, 4)) {
     if (!freeAt(s.x, s.y, MODULE_GAP)) continue;
     const cand = fitChassisRaw(withDraft(s.x, s.y), false);
     if (ok(cand)) return { build: cand, tidied: false };
   }
-  if (local && ok(local)) return { build: local, tidied: false };
+  if (local && (!keep || !grows(local)) && ok(local)) return { build: local, tidied: false };
+  // R5-1: a layout somebody arranged (a real unit, a hand-laid board) is never re-laid: the caller grows the body at one edge or refuses
+  if (keep) return null;
   // 5. everything above is clearly worse than a tidy board: arrange the whole layout
   if (tidy && tidyScore?.clean) return { build: tidy, tidied: true };
   if (local && layoutScore(local, draft.id).clean) return { build: local, tidied: false };
@@ -260,8 +264,9 @@ export interface DropLanding {
  * grows on the edge nearest to the pointer (then the next nearest), exactly as far as the part needs, never past
  * SIZE_LIMITS. null = the body is at its largest size and nothing fits.
  * The drag preview and addModule both call this, so the outline is where the part lands.
+ * `growOnly`: skip the body as it is and go straight to growing it (an add to a hand-arranged layout, R5-1).
  */
-export function dropLanding(b: Build, r: ResolvedBuild, w: number, h: number, x: number, y: number, lo = EDGE_MARGIN): DropLanding | null {
+export function dropLanding(b: Build, r: ResolvedBuild, w: number, h: number, x: number, y: number, lo = EDGE_MARGIN, growOnly = false): DropLanding | null {
   const { width: W, depth: D } = b.chassis;
   // the faceplate only: parts on the front or rear wall are on another surface (they move sideways with the body, never in depth)
   const onTop = (m: { face?: string }): boolean => m.face !== 'front' && m.face !== 'rear';
@@ -269,7 +274,7 @@ export function dropLanding(b: Build, r: ResolvedBuild, w: number, h: number, x:
   const hits = (list: Rect[], px: number, py: number): boolean => list.some((o) => rectsOverlap({ x: px, y: py, w, h }, o));
   const c = { x: Math.min(Math.max(x + w / 2, 0), W), y: Math.min(Math.max(y + h / 2, 0), D) };
   const none = { x: 0, y: 0 };
-  if (w <= W - 2 * lo + 0.01 && h <= D - 2 * lo + 0.01) {
+  if (!growOnly && w <= W - 2 * lo + 0.01 && h <= D - 2 * lo + 0.01) {
     const px = Math.min(Math.max(snap(x), lo), Math.floor((W - w - lo) / GRID) * GRID);
     const py = Math.min(Math.max(snap(y), lo), Math.floor((D - h - lo) / GRID) * GRID);
     if (!hits(others, px, py)) return { x: px, y: py, snapped: px !== snap(x) || py !== snap(y), grow: null, shift: none, build: b };

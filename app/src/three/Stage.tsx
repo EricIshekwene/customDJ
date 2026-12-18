@@ -26,6 +26,7 @@ import type { ShellDims } from './Body';
 import { PrimView } from './Prims';
 import {
   BOX as BOXGEO, CYL, D2R, FLAT, SANS, basic, cachedBig, colorFar, demand, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, mix, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows, useStagePointer, wake,
+  farShare, bloomFor, DRIFT_S, driftSpeed, noseOf, noseAt, footWidthOf,
 } from './shared';
 import { createFaceTextures, drawModulePrint, neverBlack, floorGlowTex, floorReflectionTex, grainTex, groundShadowTex, skinBase, socketsNaturalWidth, socketsTex, woodTex } from './textures';
 
@@ -109,6 +110,11 @@ function Ticker({ look }: { look: Look }) {
     live.club = live.dark;
     const club = live.club, bloom = live.bloom;
     const br = live.breathe;
+    // round 9: close-ups in the dark drive the emitters less hard (they fill the picture; seen whole they need the push)
+    const cc = stageHandles.controls;
+    const far = cc ? farShare(cc.distance, ch.width, ch.depth) : 1;
+    if (Math.abs(far - live.far) > 0.002) live.far = far;
+    const near = 0.45 + 0.55 * live.far;
     for (const m of lookMats) { const t = targets[m.src]; if (colorFar(m.mat.color, t)) { m.mat.color.lerp(t, k); moving = true; } else m.mat.color.copy(t); }
     const play = usePlay.getState().enabled;
     if (live.play && !play) pressed.clear();
@@ -123,7 +129,7 @@ function Ticker({ look }: { look: Look }) {
         if (pressed.has(l.key)) level = Math.max(level, 0.75) * 1.6;
       }
       // dark room: every emitter is driven harder (with real bloom a little less, the pass adds the glow)
-      const goal = level * l.gain * (play ? Math.max(live.glow, 0.6) : live.glow) * (1.1 + club * (bloom ? 1.45 : 2.3));
+      const goal = level * l.gain * (play ? Math.max(live.glow, 0.6) : live.glow) * (1.1 + club * (bloom ? 1.45 : 2.3) * near);
       const cur = l.cur ?? l.mat.emissiveIntensity;
       if (Math.abs(goal - cur) > 0.002) { l.cur = cur + (goal - cur) * kLed; moving = true; } else l.cur = goal;
       // idle breathing rides on top of the eased value, so it never counts as "still moving"
@@ -138,7 +144,7 @@ function Ticker({ look }: { look: Look }) {
         if (ov || pressed.has(h.key)) floor = 0.34; // a lit control keeps a visible bloom in studio light too
       }
       // halos are the light that spills onto the plate around an emitter; without the bloom pass they are the whole glow
-      const goal = hk * (floor + (bloom ? 0.8 : 1.9) * club) * (play && h.key ? Math.max(live.glow, 0.6) : live.glow);
+      const goal = hk * (floor + (bloom ? 0.8 : 1.9) * club * near) * (play && h.key ? Math.max(live.glow, 0.6) : live.glow);
       const cur = h.cur ?? h.mat.opacity;
       if (Math.abs(goal - cur) > 0.002) { h.cur = cur + (goal - cur) * kLed; moving = true; } else h.cur = goal;
       h.mat.opacity = h.cur * br;
@@ -223,7 +229,13 @@ function Bloom() {
     return () => { live.bloom = false; gl.info.autoReset = true; stageHandles.render = null; fx.composer.dispose(); fx.target.dispose(); fx.bloom.dispose(); wake(3); };
   }, [fx, gl]);
   // a positive priority hands drawing to this callback: the frame loop still only runs on demand
-  useFrame((_, dt) => { fx.bloom.strength = 0.7 * live.dark * live.breathe; gl.info.reset(); fx.composer.render(dt); }, 1);
+  // round 9: the glow follows the camera distance (farShare, written by the ticker): full when the whole unit is in view,
+  // weaker, tighter and for the brightest emitters only in a close-up, so pads, jog screens and meters keep their detail
+  useFrame((_, dt) => {
+    const b = bloomFor(live.far);
+    fx.bloom.strength = b.strength * live.dark * live.breathe; fx.bloom.radius = b.radius; fx.bloom.threshold = b.threshold;
+    gl.info.reset(); fx.composer.render(dt);
+  }, 1);
   return null;
 }
 /** dark room on (or still fading out): decides whether the bloom pass is mounted, and runs the slow idle breathing of the lights */
@@ -391,6 +403,41 @@ function RearLegs({ ch, rearFeet, under }: { ch: Chassis; rearFeet: React.RefObj
   );
 }
 
+/**
+ * Round 9 mixer nose: the section's own block standing `e` mm proud of the front wall across the section's width, with
+ * chamfered front corners, from low on the wall up to the plate. Device space (x right, y up, z toward the DJ).
+ */
+function noseGeo(x0: number, x1: number, zf: number, e: number, y0: number, y1: number): { side: THREE.BufferGeometry; top: THREE.BufferGeometry } {
+  const c = Math.min(e * 0.8, 6, (x1 - x0) / 4);
+  // shape space is (x, -z) so that rotateX(-90 deg) takes it onto the floor plane facing up
+  const sh = new THREE.Shape();
+  sh.moveTo(x0, -(zf - 1)); sh.lineTo(x1, -(zf - 1)); sh.lineTo(x1, -(zf + e - c)); sh.lineTo(x1 - c, -(zf + e)); sh.lineTo(x0 + c, -(zf + e)); sh.lineTo(x0, -(zf + e - c)); sh.closePath();
+  const side = new THREE.ExtrudeGeometry(sh, { depth: Math.max(1, y1 - y0), bevelEnabled: false });
+  side.rotateX(-Math.PI / 2); side.translate(0, y0, 0);
+  const top = new THREE.ShapeGeometry(sh);
+  top.rotateX(-Math.PI / 2); top.translate(0, y1 + 0.02, 0);
+  return { side, top };
+}
+/** Round 9 ribbed end rail: the outer face of a rail as one comb-profile extrusion (ribs run front to back) */
+function ribGeo(h: number, len: number): THREE.BufferGeometry {
+  return cachedBig(`railribs:${Math.round(h * 10)}:${Math.round(len)}`, () => {
+    const sh = new THREE.Shape();
+    const pitch = 3.2, n = Math.max(2, Math.floor((h - 6) / pitch));
+    const y0 = (h - n * pitch) / 2;
+    sh.moveTo(-0.6, 1);
+    sh.lineTo(-0.6, y0);
+    for (let i = 0; i < n; i++) {
+      const y = y0 + i * pitch;
+      sh.lineTo(0, y); sh.lineTo(0.9, y + 0.35); sh.lineTo(0.9, y + pitch - 0.95); sh.lineTo(0, y + pitch - 0.6);
+    }
+    sh.lineTo(-0.6, y0 + n * pitch); sh.lineTo(-0.6, h - 1); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: len, bevelEnabled: false, curveSegments: 1 });
+    g.translate(0, 0, -len / 2);
+    g.computeVertexNormals();
+    return g;
+  });
+}
+
 function ChassisBody({ r }: { r: ResolvedBuild }) {
   const ch = r.build.chassis;
   const group = useRef<THREE.Group>(null!);
@@ -471,6 +518,21 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
     return out;
   }, [secKey, ch.width, ch.depth, dims.lip, !!rise, ch.faceFinish]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { for (const q of panels) { q.panel.dispose(); q.wall?.dispose(); } }, [panels]);
+  // round 9: mixer noses (`sections[].frontExtend`): blocks proud of the front wall, in the section's colour on top
+  const noses = useMemo(() => {
+    const out: Array<{ x0: number; x1: number; id: string; color: string; g: { side: THREE.BufferGeometry; top: THREE.BufferGeometry } }> = [];
+    for (const s of shape.sections) {
+      const e = noseOf(s, ch.depth);
+      if (!e) continue;
+      const x0 = Math.max(0, s.x) - ch.width / 2, x1 = Math.min(ch.width, s.x + s.w) - ch.width / 2;
+      if (x1 - x0 < 8) continue;
+      // two panels across the same width (a plate and its recessed fader panel): one nose, the later panel's (it wins on top)
+      for (let i = out.length - 1; i >= 0; i--) if (Math.abs(out[i].x0 - x0) < 1 && Math.abs(out[i].x1 - x1) < 1) { out[i].g.side.dispose(); out[i].g.top.dispose(); out.splice(i, 1); }
+      out.push({ x0, x1, id: s.id, color: s.color ?? ch.faceColor, g: noseGeo(x0 + 0.4, x1 - 0.4, ch.depth / 2, e, Math.max(1, ch.height * 0.12), ch.height - 0.45) });
+    }
+    return out;
+  }, [secKey, ch.width, ch.depth, ch.height, ch.faceColor]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => { for (const n of noses) { n.g.side.dispose(); n.g.top.dispose(); } }, [noses]);
 
   const bodyMat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: neverBlack(ch.color) }), []); // eslint-disable-line react-hooks/exhaustive-deps
   const faceMat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#ffffff' }), []);
@@ -542,7 +604,7 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
   const spots = footSpots(ch);
   // tall feet grow a little wider so a 70 mm foot is a leg, not a pin; `feetWidth` (read defensively, up to 70 mm) gives the wide block feet of big controllers
   const footK = 1 + Math.max(0, feetH - 16) / 70;
-  const footW = THREE.MathUtils.clamp(Number((ch as { feetWidth?: number }).feetWidth) || 0, 0, 70);
+  const footW = footWidthOf(ch as Chassis & { feetWidth?: unknown }, feetH);
   const rearFeet = useRef<THREE.Group>(null);
   const underRef = useRef<THREE.Mesh>(null);
   const lightBody = luminance(ch.color) > 0.45;
@@ -570,18 +632,29 @@ function ChassisBody({ r }: { r: ResolvedBuild }) {
               : shape.feet === 'tall'
                 ? <mesh key={sx} geometry={lathe(`foot:tall:${feetH}`, [[0, 0], [15.5, 0], [17, 1.2], [17, feetH * 0.72], [15, feetH], [0, feetH]], 32)} material={footMat()} position={[sx * spots.x, -feetH, sz * spots.zFront]} />
                 : footW > 24
-                  ? <mesh key={sx} geometry={rrBox(footW, Math.min(footW * 0.5, 30), feetH, 5, 1.2, 2)} material={footMat()} position={[sx * Math.min(spots.x, ch.width / 2 - footW / 2 - 4), -feetH, sz * spots.zFront]} />
+                  ? <mesh key={sx} geometry={rrBox(footW, Math.min(footW * 0.5, 30), feetH, 5, 1.2, 2)} material={footMat()} position={[sx * Math.min(spots.x, ch.width / 2 - footW / 2 - Math.max(4, ch.width * 0.08)), -feetH, sz * spots.zFront]} castShadow />
                   : <mesh key={sx} geometry={lathe(`foot:${feetH}`, [[0, 0], [7.6 * footK, 0], [9 * footK, Math.min(1, feetH * 0.3)], [9.4 * footK, feetH], [0, feetH]], 28)} material={footMat()} position={[sx * spots.x, -feetH, sz * spots.zFront]} />
           ))}
         </group>
       ))}
       <RearLegs ch={ch} rearFeet={rearFeet} under={underRef} />
       {/* round 7 end caps: black rails that stand proud of the body and wrap the front corners, or grab handles */}
-      {shape.endCaps === 'rails' && [-1, 1].map((sx) => (
-        <group key={`rail${sx}`} position-x={sx * (ch.width / 2 - 2.6)}>
-          <mesh geometry={rrBox(9, ch.depth + 7, ch.height + 3.4, 1.4, 0.7, 2)} material={railMat()} position-y={-0.8} castShadow receiveShadow />
-          <mesh geometry={rrBox(20, 3.6, ch.height + 3.4, 1.2, 0.6, 2)} material={railMat()} position={[-sx * 6.5, -0.8, ch.depth / 2 + 1.75]} castShadow receiveShadow />
-          <mesh geometry={BOXGEO} material={std('rail:groove', { color: '#030304', roughness: 0.7 })} position={[sx * 4.56, ch.height * 0.5, 0]} scale={[0.12, 0.9, ch.depth - 30]} />
+      {/* round 9: ribbed end rails. Each rail reaches down most of the way to the desk, its outer face is ribbed front to
+          back, and a bumper wraps the front corner 6 mm proud of the front wall */}
+      {shape.endCaps === 'rails' && [-1, 1].map((sx) => {
+        const down = Math.min(feetH * 0.8, 24), rh = ch.height + 3.4 + down;
+        return (
+          <group key={`rail${sx}`} position-x={sx * (ch.width / 2 - 2.6)}>
+            <mesh geometry={rrBox(9, ch.depth + 7, rh, 1.4, 0.7, 2)} material={railMat()} position-y={-0.8 - down} castShadow receiveShadow />
+            <mesh geometry={ribGeo(rh - 4, ch.depth - 6)} material={railMat()} position={[sx * 4.5, -0.8 - down + 2, 0]} scale-x={sx} castShadow receiveShadow />
+            <mesh geometry={rrBox(20, 6, rh, 1.4, 0.7, 2)} material={railMat()} position={[-sx * 6.5, -0.8 - down, ch.depth / 2 + 3]} castShadow receiveShadow />
+          </group>
+        );
+      })}
+      {noses.map((n) => (
+        <group key={`nose${n.id}`}>
+          <mesh geometry={n.g.side} material={bodyMat} castShadow receiveShadow />
+          <mesh geometry={n.g.top} material={std(`nose:top:${n.color}`, { color: neverBlack(n.color), roughness: 0.62, metalness: 0.3 })} receiveShadow />
         </group>
       ))}
       {shape.endCaps === 'handles' && [-1, 1].map((sx) => (
@@ -745,7 +818,7 @@ function calmTone(): boolean {
   return useStageFocus.getState().target !== null;
 }
 
-function ModuleGroup({ rm, look, W, D, face, lift, pitch }: { rm: ResolvedModule; look: Look; W: number; D: number; face: string; lift: number; pitch: number }) {
+function ModuleGroup({ rm, look, W, D, face, lift, pitch, out = 0 }: { rm: ResolvedModule; look: Look; W: number; D: number; face: string; lift: number; pitch: number; out?: number }) {
   const id = rm.placed.id;
   const selected = useBuilder((s) => s.selectedModuleId === id);
   const hovered = useBuilder((s) => s.hoveredModuleId === id);
@@ -763,7 +836,7 @@ function ModuleGroup({ rm, look, W, D, face, lift, pitch }: { rm: ResolvedModule
   const st = useRef({ pos: new THREE.Vector3(), init: false, bad: false, accent: new THREE.Color() }).current;
   // a part on the raised rear section sits on that surface: lifted (step) or lifted and tipped along the ramp (wedge)
   const wall = wallOf(rm);
-  if (wall === 'front') st.pos.set(b.x - W / 2, lift - b.y, D / 2 + (dragging ? 2 : 0));
+  if (wall === 'front') st.pos.set(b.x - W / 2, lift - b.y, D / 2 + out + (dragging ? 2 : 0));
   else if (wall === 'rear') st.pos.set(b.x + b.w - W / 2, lift - b.y, -D / 2 - (dragging ? 2 : 0));
   else st.pos.set(b.x - W / 2, (dragging ? 2 : 0) + lift, b.y - D / 2);
   st.accent.set(look.accent);
@@ -960,8 +1033,10 @@ function Modules({ r }: { r: ResolvedBuild }) {
         // a part sits at its section's height (recessed = lower); a rear-wall part hangs from the top of a raised rear section
         const drop = wall || rise ? 0 : Number((rm as { drop?: number }).drop) || 0;
         const lift = wall ? (wall === 'rear' && rise ? shape.rearRise : 0) : raised ? rise!.at(rm.bounds.y - ch.depth / 2) : -drop;
+        // round 9: a front-wall part in front of a mixer nose sits on the nose's face
+        const out = wall === 'front' ? noseAt(ch, rm.bounds.x + rm.bounds.w / 2) : 0;
         return <ModuleGroup key={rm.placed.id} rm={rm} look={r.build.look} W={ch.width} D={ch.depth} face={wall ? neverBlack(ch.color) : skinBase(ch)}
-          lift={lift} pitch={wedge ? Math.atan2(shape.rearRise, ch.depth * shape.rearRiseDepth) : 0} />;
+          lift={lift} out={out} pitch={wedge ? Math.atan2(shape.rearRise, ch.depth * shape.rearRiseDepth) : 0} />;
       })}
       <SnapGuides W={ch.width} D={ch.depth} accent="#ff2d95" />
     </group>
@@ -1271,7 +1346,7 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     if (!f || !c) return;
     // wall-clock time (a slow device still arrives in 700 ms); a long pause between frames counts as a quarter second at most
     const now = performance.now();
-    const dt = f.last ? Math.min((now - f.last) / 1000, 1) : 0;
+    const dt = f.last ? Math.min((now - f.last) / 1000, 0.25) : 0;
     f.last = now;
     let az: number, polar: number, dist: number, x: number, y: number, z: number;
     if (f.t < f.dur) {
@@ -1284,12 +1359,15 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
       const b = f.to;
       az = b.az; polar = b.polar; dist = b.dist; x = b.x; y = b.y; z = b.z;
       if (f.drift) {
-        // a slow sweep around the target: 4 degrees a second through the middle, easing round at the ends, with a small bob
-        f.driftT += dt;
+        // a slow sweep around the target: 4 degrees a second through the middle, easing round at the ends, with a small bob.
+        // R5-9: it slows to a stop over its last 2 s and ends DRIFT_S after it began (the canvas then rests: draw on demand)
+        f.age = (f.age ?? 0) + dt;
+        f.driftT += dt * driftSpeed(f.age);
         const w = (4 * D2R) / f.swing;
         az += f.swing * Math.sin(f.driftT * w);
         polar = Math.min(polar + 2.2 * D2R * Math.sin(f.driftT * w * 2.3), c.maxPolarAngle);
         dist = Math.max(dist, Math.min(nearest(x, y, z, az, polar), f.to.dist * 1.6));
+        if (f.age >= DRIFT_S) fly.current = null;
       } else if (f.dur === 0 || f.t >= f.dur) fly.current = null;
     }
     polar = THREE.MathUtils.clamp(polar, Math.max(c.minPolarAngle, 0.0001), c.maxPolarAngle);
@@ -1300,7 +1378,7 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
   return <CameraControls ref={ref} makeDefault />;
 }
 interface FocusGoal { az: number; polar: number; dist: number; x: number; y: number; z: number; swing: number }
-interface FocusFlight { last?: number; t: number; dur: number; drift: boolean; driftT: number; swing: number; from: Omit<FocusGoal, 'swing'>; to: FocusGoal }
+interface FocusFlight { last?: number; t: number; dur: number; drift: boolean; driftT: number; age?: number; swing: number; from: Omit<FocusGoal, 'swing'>; to: FocusGoal }
 
 /* ------------------------------------------------------------------ */
 /* Scene + Stage                                                        */

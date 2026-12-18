@@ -13,6 +13,7 @@
  *  - a build started from a real unit keeps the flow of its base, with the chapters that exist on that unit.
  */
 import type { BaseKind, Params } from '../../core/types';
+import { JOG_GUIDE_CHOICES } from '../../core/catalog/deck/jog';
 
 export type ChapterWidget = 'decks' | 'channels' | 'sockets' | 'addon-kind' | 'body' | 'finish' | 'engraving';
 
@@ -110,7 +111,7 @@ const controller: FlowDef = {
     },
     {
       id: 'jogs', title: 'Platters and jogs', coach: 'The wheel under your hand. Bigger feels closer to vinyl, smaller leaves room for everything else.',
-      types: ['jog', 'platter'], choices: { jog: ['size', 'motorized', 'top', 'ring', 'center'], platter: ['size', 'drive', 'mat'] },
+      types: ['jog', 'platter'], choices: { jog: [...JOG_GUIDE_CHOICES], platter: ['size', 'drive', 'mat'] },
       focus: { orbit: true }, done: 'has-part', doneText: 'Done when each deck has the wheel you want.',
       add: [{ type: 'jog', label: 'Add a jog wheel', hint: 'One on every deck: nudge, scratch and spin back.', perDeck: true }],
     },
@@ -223,7 +224,7 @@ const player: FlowDef = {
     },
     {
       id: 'jog', title: 'Jog', coach: 'The big wheel in the middle. Club players use a wide one you can nudge with a fingertip.',
-      types: ['jog'], choices: { jog: ['size', 'motorized', 'top', 'ring', 'center'] },
+      types: ['jog'], choices: { jog: [...JOG_GUIDE_CHOICES] },
       focus: { orbit: true }, done: 'has-part', doneText: 'Done when the wheel is the size and feel you want.',
       add: [{ type: 'jog', label: 'Add a jog wheel', hint: 'Nudge, scratch and spin back.' }],
     },

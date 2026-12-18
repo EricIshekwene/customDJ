@@ -2,10 +2,11 @@
 import { findFreeSpot, fitChassis } from '../arrange';
 import { SIZE_LIMITS, onTopSurface, rearSupport, surfaceOf, tiltRise, wallSize } from '../defaults';
 import { deriveConnectors, socketsFit } from '../system';
+import type { SocketsFit } from '../system';
 import { primExtent } from '../primitives';
 import { estimateWeightKg } from '../pricing/engine';
 import { rectsOverlap } from '../resolve';
-import type { Build, Issue, Rect, ResolvedBuild, ResolvedModule, Rule } from '../types';
+import type { Build, Issue, Rect, ResolvedBuild, ResolvedModule, Rule, SystemSpec } from '../types';
 import {
   ALL_BASES, HEAVY_KG, MAX_CHASSIS_SLACK, MAX_DEPTH, MAX_WIDTH, contrast, darkenedLuminance, engravingRect, issue, luminanceOf, rule, withFixes,
 } from './util';
@@ -192,23 +193,51 @@ const wallBounds: Rule = rule('fit.wall-bounds', ALL_BASES, (r) => {
  */
 const socketsOnWall: Rule = rule('fit.sockets', ALL_BASES, (r) => {
   if (r.build.modules.length === 0) return [];
-  let fit: ReturnType<typeof socketsFit>;
+  let fit: SocketsFit;
   try { fit = socketsFit(r.build); } catch { return []; }
   if (fit.fits) return [];
-  const wall = !fit.rear.fits ? 'rear' : 'front';
+  const tooLow = !fit.rear.heightFits || !fit.front.heightFits;
+  const wall = tooLow ? (!fit.rear.heightFits ? 'rear' : 'front') : (!fit.rear.widthFits ? 'rear' : 'front');
   const side = fit[wall];
-  const height = r.build.chassis.height;
-  const need = Math.min(SIZE_LIMITS.height[1], Math.max(Math.ceil(fit.minHeight), Math.round(height) + 1));
-  let label = 'tallest';
-  try { label = deriveConnectors(r.build.system, r.build.base).find((c) => c.connector === side.tallest && c.face === wall)?.label ?? label; } catch { /* keep the plain word */ }
-  // on a build that follows a real unit the shell height is our estimate of a body that exists, so it is only a note
-  return [issue('fit.sockets', {
-    severity: severityFor(r, 'error', 'info'), category: 'fit',
-    title: `The sockets do not fit a ${Math.round(height)} mm tall body`,
-    detail: `The ${label} socket needs ${Math.round(side.needed)} mm on the ${wall === 'rear' ? 'back' : 'front'} wall and only ${Math.max(0, Math.round(side.available))} mm is usable. Make the body taller, or pick smaller sockets in the Connect step.`,
-    fix: { kind: 'setChassis', patch: { height: need }, label: `Make the body ${need} mm tall` },
-  })];
+  const where = wall === 'rear' ? 'back' : 'front';
+  // on a build that follows a real unit the body is our estimate of one that exists, so it is only a note
+  const severity = severityFor(r, 'error', 'info');
+  if (tooLow) {
+    const height = r.build.chassis.height;
+    const need = Math.min(SIZE_LIMITS.height[1], Math.max(Math.ceil(fit.minHeight), Math.round(height) + 1));
+    let label = 'tallest';
+    try { label = deriveConnectors(r.build.system, r.build.base).find((c) => c.connector === side.tallest && c.face === wall)?.label ?? label; } catch { /* keep the plain word */ }
+    return [issue('fit.sockets', {
+      severity, category: 'fit',
+      title: `The sockets do not fit a ${Math.round(height)} mm tall body`,
+      detail: `The ${label} socket needs ${Math.round(side.needed)} mm on the ${where} wall and only ${Math.max(0, Math.round(side.available))} mm is usable. Make the body taller, or pick smaller sockets in the Connect step.`,
+      fix: { kind: 'setChassis', patch: { height: need }, label: `Make the body ${need} mm tall` },
+    })];
+  }
+  // R5-7: too many sockets side by side for the wall
+  const width = r.build.chassis.width;
+  const need = Math.ceil(fit.minWidth / 2) * 2;
+  const fixes: LabelledFix[] = [];
+  if (need <= SIZE_LIMITS.width[1]) fixes.push({ kind: 'setChassis', patch: { width: need }, label: `Make the body ${need - Math.round(width)} mm wider` });
+  const fewer = fewerSockets(r.build.system);
+  if (fewer) fixes.push({ kind: 'setSystem', patch: fewer.patch, label: fewer.label });
+  return [withFixes(issue('fit.sockets', {
+    severity, category: 'fit',
+    title: `The sockets do not fit along the ${where} of a ${Math.round(width)} mm wide body`,
+    detail: `The sockets on the ${where} wall need ${Math.round(side.neededWidth)} mm side by side${side.rows > 1 ? ' in two rows' : ''} and only ${Math.max(0, Math.round(side.availableWidth))} mm is usable. Make the body wider, or use fewer sockets in the Connect step.`,
+  }), fixes)];
 });
+
+/** the one socket choice that frees the most room on the back wall (the system as plain choices; null when nothing can go) */
+function fewerSockets(s: SystemSpec): { patch: Partial<SystemSpec>; label: string } | null {
+  if (s.masterOut.length > 1) return { patch: { masterOut: s.masterOut.slice(0, 1) }, label: 'Fewer outputs' };
+  if (s.boothOut) return { patch: { boothOut: false }, label: 'No booth output' };
+  if (s.lineInputs > 0) return { patch: { lineInputs: s.lineInputs - 1 }, label: 'One input fewer' };
+  if (s.phonoInputs > 0) return { patch: { phonoInputs: s.phonoInputs - 1 }, label: 'One input fewer' };
+  if (s.micInputs > 1) return { patch: { micInputs: s.micInputs - 1 }, label: 'One mic input fewer' };
+  if (s.usbPorts > 1) return { patch: { usbPorts: s.usbPorts - 1 }, label: 'One USB port fewer' };
+  return null;
+}
 
 /**
  * Round 8: a tilted unit needs something under its rear edge. Rear legs fit themselves by default (`rearLegs` 'auto');

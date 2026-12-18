@@ -7,7 +7,12 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "gen:ready": "vitest run --config tools/gen/vitest.config.ts tools/gen/ready.gen.ts -t \"READY.md\"",
+    "gen:sizes": "vitest run --config tools/gen/vitest.config.ts tools/gen/ready.gen.ts -t \"sizes\"",
+    "gen:base-diff": "vitest run --config tools/gen/vitest.config.ts tools/gen/ready.gen.ts -t \"defaults did not move\"",
+    "gen:lib-diff": "vitest run --config tools/gen/vitest.config.ts tools/gen/ready.gen.ts -t \"library parts did not move\"",
+    "gen:spacing": "vitest run --config tools/gen/vitest.config.ts tools/gen/spacing.gen.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

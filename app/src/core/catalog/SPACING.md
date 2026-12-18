@@ -1,7 +1,7 @@
 # Spacing and body fields (round 6, FIT; updated round 8)
 
 For layout authors (FLAGSHIP-A, FLAGSHIP-B, LIBRARY2) and for THREE2. Everything is in millimetres.
-The footprint table at the end is generated: `SPACING_MD=1 npx vitest run src/core/catalog/spacing.gen.test.ts`.
+The footprint table at the end is generated: `npm run gen:spacing` (from app/; the generator is app/tools/gen/spacing.gen.ts).
 
 ## Body fields
 

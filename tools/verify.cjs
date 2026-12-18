@@ -433,6 +433,70 @@ const { chromium } = require('playwright');
     res.tools = tools;
   }
 
+  // I. round 9: Review says the pill's words, a "more" button on a part row opens the menu, one guided tap is one
+  // undo step, Connect speaks the language of each kind of gear, a size tile never changes the build on hover
+  {
+    const r9 = { failed: [] };
+    const norm = (t) => (t || '').replace(/·/g, ' ').replace(/\s+/g, ' ').trim();
+    await S(() => { const s = window.__builder.getState(); s.newBuild('controller', 'ctl-essentials'); s.setStep('review'); s.select(null); });
+    await page.waitForTimeout(2500);
+    r9.words = await S(() => ({ pill: document.querySelector('.check-pill')?.innerText, review: document.querySelector('.review-check-words')?.innerText }));
+    if (!r9.words.review) r9.failed.push('Review shows no build check words');
+    else if (norm(r9.words.pill) !== norm(r9.words.review)) r9.failed.push(`pill "${norm(r9.words.pill)}" and Review "${norm(r9.words.review)}" disagree`);
+    if (/issue/i.test(`${r9.words.pill} ${r9.words.review}`)) r9.failed.push('the build check says "issue"');
+    // the jog chapter asks the real jog choices; hovering a size tile changes nothing
+    await S(() => window.__builder.getState().setStep('layout'));
+    await page.waitForTimeout(800);
+    await page.locator('.chapter-tab#chapter-tab-jogs').click({ timeout: 8000 }).catch((e) => r9.failed.push('no jog chapter tab: ' + e.message.slice(0, 60)));
+    await page.waitForTimeout(1500);
+    const sizes = () => S(() => JSON.stringify(window.__builder.getState().build.modules.filter((m) => m.type === 'jog').map((m) => m.params.size)));
+    const before = await sizes();
+    const tile = page.locator('.choice-tiles[data-param="size"] .choice-tile[aria-pressed="false"]').first();
+    if (await tile.count()) {
+      await tile.hover(); await page.waitForTimeout(1200);
+      if (await sizes() !== before) r9.failed.push('hovering a size tile changed the jog size before the tap');
+      r9.sizePreview = await S(() => document.querySelector('.choice-tiles[data-param="size"] + .choice-preview')?.innerText || '');
+      if (!r9.sizePreview) r9.failed.push('hovering a size tile says nothing about its cost');
+      await page.mouse.move(4, 4);
+    } else r9.failed.push('the jog chapter shows no size tiles');
+    // one guided tap (Add on every deck) is one undo step, and Undo restores the build exactly
+    await S(() => { const s = window.__builder.getState(); for (const m of s.build.modules.filter((x) => x.type === 'pads')) s.removeModule(m.id); });
+    await page.waitForTimeout(500);
+    await page.locator('.chapter-tab', { hasText: /pads/i }).first().click({ timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(1200);
+    if (await page.locator('.add-offer').count()) {
+      const snap = await S(() => JSON.stringify(window.__builder.getState().build));
+      const p0 = await S(() => window.__builder.getState().past.length);
+      await page.locator('.add-offer').first().click(); await page.waitForTimeout(900);
+      r9.offerSteps = (await S(() => window.__builder.getState().past.length)) - p0;
+      if (r9.offerSteps !== 1) r9.failed.push(`one "add on every deck" tap made ${r9.offerSteps} undo steps`);
+      // a real pointer press on Undo, once (locator.click() can hang on the busy swiftshader page and a retry would
+      // press the next toast's button too)
+      const ub = await page.locator('.toast-action').boundingBox().catch(() => null);
+      if (ub) await page.mouse.click(ub.x + ub.width / 2, ub.y + ub.height / 2);
+      else r9.failed.push('the "add on every deck" toast has no Undo button');
+      await page.waitForTimeout(800);
+      if (snap !== await S(() => JSON.stringify(window.__builder.getState().build))) r9.failed.push('Undo after "add on every deck" did not restore the build exactly');
+    } else r9.failed.push('the pads chapter offers no add button after the pads are removed');
+    // the "more" button on a part row in All parts opens the part menu
+    await page.locator('.rail-tab[data-chapter="all"]').click({ timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(1200);
+    await page.locator('.module-row > .more-btn').first().click({ timeout: 5000 }).catch((e) => r9.failed.push('no more button on a part row: ' + e.message.slice(0, 60)));
+    const up = await page.locator('.ctx-menu [role="menuitem"]').first().waitFor({ state: 'visible', timeout: 4000 }).then(() => true, () => false);
+    r9.rowMenu = up ? await S(() => [...document.querySelectorAll('.ctx-item .ctx-label')].map((e) => e.innerText.trim())) : null;
+    if (!up) r9.failed.push('the more button on a part row did not open the menu');
+    await page.screenshot({ path: `${out}/v-9-row-menu.png` });
+    await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+    // Connect on a turntable: no controllers, no decks
+    await S(() => { const s = window.__builder.getState(); s.newBuild('turntable', 'tt-direct'); s.setStep('system'); });
+    await page.waitForTimeout(2000);
+    r9.turntable = await S(() => document.querySelector('.panel-body')?.innerText || '');
+    if (/\bController\b|\bdecks?\b/i.test(r9.turntable)) r9.failed.push('the turntable Connect step talks about controllers or decks');
+    r9.turntable = r9.turntable.slice(0, 120);
+    for (const f of r9.failed) failed.push('round 9: ' + f);
+    res.round9 = r9;
+  }
+
   // F. mobile
   await page.setViewportSize({ width: 390, height: 844 });
   await S(() => { const s = window.__builder.getState(); s.newBuild('player', 'ply-club'); s.setStep('layout'); });

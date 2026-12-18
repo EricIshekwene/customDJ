@@ -421,7 +421,7 @@ padding, an arrange mode tighter than the 6 mm gap.
 
 ## Every part in the catalog
 
-Generated from the live registry (`READY_MD=1 npx vitest run src/core/catalog/extra/ready.gen.test.ts`), so keys, values and
+Generated from the live registry (`npm run gen:ready` in app/), so keys, values and
 defaults are exact. Every part also has `spacing` (last row of each table).
 
 ### `jog` (Jog wheel)

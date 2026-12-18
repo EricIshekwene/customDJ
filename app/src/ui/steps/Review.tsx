@@ -5,7 +5,7 @@ import type { PriceBreakdown, PriceLine, PrimitiveKind } from '../../core/types'
 import { describeBuild } from '../../core/describe';
 import { useCheck } from '../check';
 import { useCanSavePicture } from '../savePicture';
-import { Essentials, IssueList } from '../BuildCheck';
+import { Essentials, IssueList, checkWords } from '../BuildCheck';
 import { ESTIMATE_ORIGIN_NOTE } from '../library/format';
 import { socketSummary } from '../ports';
 import { Section, StepTitle } from '../controls/Section';
@@ -265,7 +265,7 @@ export default function ReviewStep() {
 
       <Section
         title="Build check"
-        badge={<span className="count num">{verdict.status}</span>}
+        badge={<span className="count num review-check-words">{checkWords(verdict).line}</span>}
       >
         <IssueList verdict={verdict} />
         <Essentials verdict={verdict} />

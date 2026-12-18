@@ -1,6 +1,7 @@
 import { SIZE_LIMITS, WALL_MARGIN, faceOf, onTopSurface, sectionsOf, wallSize } from './defaults';
 import { getModuleDef } from './registry';
 import { resolveBuild } from './resolve';
+import { socketsFit } from './system';
 import { asSpacing, denser, type Spacing } from './catalog/spacing';
 import type { Build, Chassis, ChassisSection, ModuleFace, PlacedModule, ResolvedBuild } from './types';
 
@@ -481,6 +482,105 @@ export function tryArrange(build: Build, opts: ArrangeOpts = {}): Build | null {
   // the faceplate is arranged on its own; front and rear parts are then laid along their wall (see joinFaces)
   return faced(build, (top) => arrangeTop(top, opts), true);
 }
+/** a body with no sockets: what a block of the faceplate is arranged with (the sockets belong to the whole body) */
+const NO_SOCKETS: Build['system'] = {
+  mode: 'controller', audio: 'none', power: 'usb-bus', masterOut: [], boothOut: false, headphones: [], micInputs: 0, lineInputs: 0,
+  phonoInputs: 0, mediaSlots: 0, link: false, usbPorts: 0, midiPorts: 0, software: [],
+};
+
+/**
+ * R5-3: auto arrange for a body with panels side by side (deck | mixer | deck, each the full depth): each panel's
+ * parts are arranged on their own, as a block the width of what they need, and the blocks are set side by side in
+ * the same order, so every part stays on its own panel and the panels follow their parts. A panel inside another one
+ * (a recessed fader panel) is rebuilt around its parts. null when the panels are not side by side columns, when a
+ * column cannot be arranged, or when a part would end up on another panel: the caller then arranges the usual way.
+ */
+export function arrangeInSections(build: Build): Build | null {
+  const secs = sectionsOf(build.chassis);
+  if (secs.length < 2) return null;
+  const { width: W, depth: D } = build.chassis;
+  const cols = secs.filter((c) => c.y <= 0.5 && c.y + c.h >= D - 0.5).sort((a, c) => a.x - c.x);
+  if (cols.length < 2 || cols[0].x > 0.5 || cols[cols.length - 1].x + cols[cols.length - 1].w < W - 0.5) return null;
+  for (let i = 1; i < cols.length; i++) if (Math.abs(cols[i].x - (cols[i - 1].x + cols[i - 1].w)) > 0.5) return null;
+  const sectionOf = (b: Build, x: number, y: number): ChassisSection | null => {
+    const list = sectionsOf(b.chassis);
+    for (let i = list.length - 1; i >= 0; i--) { const c = list[i]; if (x >= c.x && x < c.x + c.w && y >= c.y && y < c.y + c.h) return c; }
+    return null;
+  };
+  return faced(build, (top) => {
+    const r = resolveBuild(top);
+    const colOf = (cx: number): number => cols.findIndex((c) => cx >= c.x && cx < c.x + c.w);
+    // per column: blocks of parts, one for the column's own parts and one per panel inside it, front to back as they were
+    const blocks: Array<Map<ChassisSection | null, { parts: PlacedModule[]; cy: number }>> = cols.map(() => new Map());
+    for (const m of r.modules) {
+      const cx = m.bounds.x + m.bounds.w / 2; const cy = m.bounds.y + m.bounds.h / 2;
+      const k = colOf(cx);
+      if (k < 0) return null;
+      const own = sectionOf(top, cx, cy);
+      const key = own && !cols.includes(own) ? own : null;
+      const blk = blocks[k].get(key) ?? { parts: [], cy: 0 };
+      blk.parts.push(m.placed); blk.cy += cy;
+      blocks[k].set(key, blk);
+    }
+    let x = 0; let depth = 0;
+    const placed: PlacedModule[] = [];
+    const colBoxes: Array<{ x: number; w: number }> = [];
+    const nestedBox = new Map<ChassisSection, { y: number; h: number; k: number }>();
+    for (let k = 0; k < cols.length; k++) {
+      const c = cols[k];
+      const list = [...blocks[k].entries()].map(([sec, v]) => ({ sec, parts: v.parts, cy: v.cy / v.parts.length })).sort((a, z) => a.cy - z.cy);
+      if (list.length === 0) { colBoxes.push({ x, w: c.w }); x += c.w; continue; }
+      let y = 0; let w = 2 * EDGE_MARGIN;
+      const laidBlocks: Array<{ sec: ChassisSection | null; laid: Build; y: number }> = [];
+      // each block aims at the size its panel had: a panel inside the column its own height, the rest what is left
+      const inner = list.reduce((sum, blk) => sum + (blk.sec ? blk.sec.h : 0), 0);
+      for (const blk of list) {
+        const target = { width: c.w, depth: Math.max(2 * EDGE_MARGIN + GRID, blk.sec ? blk.sec.h : D - inner) };
+        // a block of the faceplate: the sockets belong to the whole body, not to the block
+        const sub: Build = { ...top, system: NO_SOCKETS, chassis: { ...top.chassis, ...target, sections: undefined }, modules: blk.parts.map((m) => ({ ...m, x: m.x - c.x, y: m.y })) };
+        const laid = arrangeTop(sub, { target }) ?? arrangeTop(sub, {});
+        if (!laid) return null;
+        laidBlocks.push({ sec: blk.sec, laid, y });
+        w = Math.max(w, laid.chassis.width);
+        // blocks share the edge margin between them
+        y += laid.chassis.depth - (blk === list[list.length - 1] ? 0 : EDGE_MARGIN);
+      }
+      for (const lb of laidBlocks) {
+        for (const m of lb.laid.modules) placed.push({ ...m, x: m.x + x, y: m.y + lb.y });
+        if (lb.sec) nestedBox.set(lb.sec, { y: lb.y, h: lb.laid.chassis.depth, k });
+      }
+      colBoxes.push({ x, w });
+      depth = Math.max(depth, y);
+      x += w;
+    }
+    const width = Math.ceil(x / GRID - 0.001) * GRID;
+    depth = Math.ceil(Math.max(depth, 2 * EDGE_MARGIN) / GRID - 0.001) * GRID;
+    if (width > SIZE_LIMITS.width[1] || depth > SIZE_LIMITS.depth[1]) return null;
+    const last = colBoxes.length - 1;
+    const colSecs = new Map(cols.map((c, k) => [c, { ...c, x: cents(colBoxes[k].x), y: 0, w: cents(k === last ? width - colBoxes[k].x : colBoxes[k].w), h: depth }]));
+    const sections = secs.map((c) => {
+      const col = colSecs.get(c);
+      if (col) return col;
+      const nb = nestedBox.get(c);
+      if (!nb) return c;
+      const home = colSecs.get(cols[nb.k])!;
+      // a panel that reached the front edge still does
+      const h = c.y + c.h >= D - 0.5 ? depth - nb.y : nb.h;
+      return { ...c, x: home.x, y: cents(nb.y), w: home.w, h: cents(h) };
+    });
+    const next: Build = { ...top, chassis: { ...top.chassis, width, depth, sections }, modules: placed };
+    // every part on its own panel, or this is not the right arrangement
+    const at = new Map(resolveBuild(next).modules.map((m) => [m.placed.id, m.bounds]));
+    for (const m of r.modules) {
+      const was = sectionOf(top, m.bounds.x + m.bounds.w / 2, m.bounds.y + m.bounds.h / 2);
+      const b = at.get(m.placed.id);
+      if (!b) return null;
+      if ((was?.id ?? null) !== (sectionOf(next, b.x + b.w / 2, b.y + b.h / 2)?.id ?? null)) return null;
+    }
+    return next;
+  }, true);
+}
+
 function arrangeTop(build: Build, opts: ArrangeOpts): Build | null {
   if (opts.target) return arrangeToTarget(build, opts.target, opts).build;
   const b = opts.spacing ? withSpacingAll(build, opts.spacing) : build;
@@ -995,16 +1095,146 @@ export function scaleSections(sections: ChassisSection[] | undefined, from: { wi
 }
 
 /**
- * `after` with its faceplate panels scaled to its body size when that differs from `before`'s and the panels were
- * not changed in between. `origin` (optional) is the chassis to scale FROM instead of `before`: a slider scrub
- * passes the body as it was when the scrub began, so scrubbing up and back ends exactly where it started.
+ * R5-3: `after` with its faceplate panels moved along with their parts. Each panel (section) belongs with the top parts
+ * whose centre lies in it in `before` (`sectionAt`). Then:
+ *  - a drag or a nudge (one part moved, same body) leaves the panels where they are;
+ *  - when every part moved by the same offset (a body resize keeps the layout centred, a body grown at the left or
+ *    back edge shifts the board), every panel shifts by that offset;
+ *  - after a relayout (parts moved by different amounts) a panel whose parts all moved alike shifts with them, any
+ *    other panel is rebuilt around its parts (their bounds plus the margins the panel had around them);
+ *  - only panels at the body's edges stretch: one that touched an edge before still reaches it (and the new body's
+ *    far edge), so the panels keep filling the faceplate. Panels with no parts shift by the common offset or scale.
+ * `origin` (a slider scrub): the build as the scrub began, so scrubbing up and back ends where it started. A chassis
+ * passed here is ignored (kept for old callers). The same object when nothing has to change.
  */
-export function withScaledSections(before: Build, after: Build, origin?: Chassis): Build {
+export function withScaledSections(before: Build, after: Build, origin?: Build | Chassis): Build {
   if (after === before || after.chassis.sections !== before.chassis.sections) return after;
-  const from = origin ?? before.chassis;
-  if (!Array.isArray(from.sections) || from.sections.length === 0) return after;
-  const scaled = scaleSections(from.sections, from, after.chassis);
-  return scaled === after.chassis.sections ? after : { ...after, chassis: { ...after.chassis, sections: scaled } };
+  // a scrub: from the build as it began (its panels and parts), so the panels are a function of where the parts are now
+  const base = origin && 'modules' in origin && Array.isArray(origin.chassis.sections) ? origin : before;
+  const secs = base.chassis.sections;
+  if (!Array.isArray(secs) || secs.length === 0) return after;
+  const next = followSections(base, after);
+  return next === secs ? after : { ...after, chassis: { ...after.chassis, sections: next } };
+}
+
+const same = (a: number, b: number): boolean => Math.abs(a - b) <= 0.01;
+
+function followSections(before: Build, after: Build): ChassisSection[] {
+  const secs = before.chassis.sections!;
+  const W0 = before.chassis.width; const D0 = before.chassis.depth;
+  const W1 = after.chassis.width; const D1 = after.chassis.depth;
+  const prev = new Map(before.modules.filter(isTop).map((m) => [m.id, m]));
+  const deltas: Array<{ id: string; dx: number; dy: number }> = [];
+  for (const m of after.modules) {
+    const p = isTop(m) ? prev.get(m.id) : undefined;
+    if (p) deltas.push({ id: m.id, dx: m.x - p.x, dy: m.y - p.y });
+  }
+  const sized = !same(W0, W1) || !same(D0, D1);
+  const moved = deltas.filter((d) => !same(d.dx, 0) || !same(d.dy, 0));
+  const rotated = after.modules.some((m) => { const p = prev.get(m.id); return !!p && p.rot !== m.rot; });
+  if (!sized && moved.length <= 1 && !rotated) return secs;
+  const common = moved.length === 0 ? { dx: 0, dy: 0 }
+    : moved.length === deltas.length && moved.every((d) => same(d.dx, moved[0].dx) && same(d.dy, moved[0].dy)) && !rotated ? moved[0] : null;
+  type Box = { x: number; y: number; w: number; h: number };
+  let boxes: Box[];
+  /** after a relayout: the centres of each panel's parts as they are now (for the overlap pass at the end) */
+  let centres: Array<Array<{ x: number; y: number }>> | null = null;
+  if (common) boxes = secs.map((s) => ({ x: s.x + common.dx, y: s.y + common.dy, w: s.w, h: s.h }));
+  else {
+    // members of each panel, by the panel their centre lies in before the change
+    const rb = resolveBuild(topOnly(before)); const ra = resolveBuild(topOnly(after));
+    const at = new Map(ra.modules.map((m) => [m.placed.id, m.bounds]));
+    const delta = new Map(deltas.map((d) => [d.id, d]));
+    const members: Array<Array<{ was: Box; now: Box; id: string }>> = secs.map(() => []);
+    for (const m of rb.modules) {
+      const c = { x: m.bounds.x + m.bounds.w / 2, y: m.bounds.y + m.bounds.h / 2 };
+      let idx = -1;
+      for (let i = secs.length - 1; i >= 0; i--) { const s = secs[i]; if (c.x >= s.x && c.x < s.x + s.w && c.y >= s.y && c.y < s.y + s.h) { idx = i; break; } }
+      const now = at.get(m.placed.id);
+      if (idx >= 0 && now) members[idx].push({ was: m.bounds, now, id: m.placed.id });
+    }
+    centres = members.map((list) => list.map((p) => ({ x: p.now.x + p.now.w / 2, y: p.now.y + p.now.h / 2 })));
+    // the offset most parts moved by, for panels with no parts
+    const tally = new Map<string, number>();
+    for (const d of deltas) { const k = `${Math.round(d.dx * 100)},${Math.round(d.dy * 100)}`; tally.set(k, (tally.get(k) ?? 0) + 1); }
+    const top = [...tally.entries()].sort((a, b) => b[1] - a[1])[0];
+    const usual = top ? { dx: Number(top[0].split(',')[0]) / 100, dy: Number(top[0].split(',')[1]) / 100 } : { dx: 0, dy: 0 };
+    boxes = secs.map((s, i) => {
+      const list = members[i];
+      if (list.length === 0) return { x: s.x + usual.dx, y: s.y + usual.dy, w: s.w, h: s.h };
+      const d0 = delta.get(list[0].id) ?? { dx: 0, dy: 0 };
+      const alike = list.every((p) => { const d = delta.get(p.id); return !!d && same(d.dx, d0.dx) && same(d.dy, d0.dy) && same(p.was.w, p.now.w) && same(p.was.h, p.now.h); });
+      if (alike) return { x: s.x + d0.dx, y: s.y + d0.dy, w: s.w, h: s.h };
+      const bb = (k: 'was' | 'now'): Box => {
+        const x0 = Math.min(...list.map((p) => p[k].x)); const y0 = Math.min(...list.map((p) => p[k].y));
+        const x1 = Math.max(...list.map((p) => p[k].x + p[k].w)); const y1 = Math.max(...list.map((p) => p[k].y + p[k].h));
+        return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+      };
+      const was = bb('was'); const now = bb('now');
+      const l = Math.max(0, was.x - s.x); const t = Math.max(0, was.y - s.y);
+      const r = Math.max(0, s.x + s.w - (was.x + was.w)); const b = Math.max(0, s.y + s.h - (was.y + was.h));
+      return { x: now.x - l, y: now.y - t, w: now.w + l + r, h: now.h + t + b };
+    });
+  }
+  const out = secs.map((s, i) => {
+    let { x, y, w, h } = boxes[i];
+    // only panels at the edges stretch: one that reached an edge still reaches it
+    if (s.x <= 0.01) { w += x; x = 0; }
+    if (s.y <= 0.01) { h += y; y = 0; }
+    if (s.x + s.w >= W0 - 0.01) w = W1 - x;
+    if (s.y + s.h >= D0 - 0.01) h = D1 - y;
+    // and nothing hangs over the body
+    if (x < 0) { w += x; x = 0; }
+    if (y < 0) { h += y; y = 0; }
+    w = Math.min(w, W1 - x); h = Math.min(h, D1 - y);
+    return { x, y, w: Math.max(0, w), h: Math.max(0, h) };
+  });
+  if (centres) settleOverlaps(out, centres);
+  const list = secs.map((s, i) => {
+    const b = out[i];
+    const n = { ...s, x: cents(b.x), y: cents(b.y), w: cents(b.w), h: cents(b.h) };
+    return same(n.x, s.x) && same(n.y, s.y) && same(n.w, s.w) && same(n.h, s.h) ? s : n;
+  });
+  return list.every((n, i) => n === secs[i]) ? secs : list;
+}
+
+/**
+ * After a relayout, panels rebuilt around their parts may overlap a part of another panel. Where panels overlap the
+ * later one wins (sectionAt), so: a panel that does not hold one of its own parts is grown to hold it, and a later
+ * panel that covers another panel's part is cut back on the side that loses least of it and keeps its own parts.
+ */
+function settleOverlaps(boxes: Array<{ x: number; y: number; w: number; h: number }>, centres: Array<Array<{ x: number; y: number }>>): void {
+  const inside = (b: { x: number; y: number; w: number; h: number }, c: { x: number; y: number }): boolean => c.x >= b.x && c.x < b.x + b.w && c.y >= b.y && c.y < b.y + b.h;
+  const owner = (c: { x: number; y: number }): number => { for (let i = boxes.length - 1; i >= 0; i--) if (inside(boxes[i], c)) return i; return -1; };
+  for (let pass = 0; pass < 4; pass++) {
+    let changed = false;
+    for (let i = 0; i < boxes.length; i++) {
+      for (const c of centres[i]) {
+        const k = owner(c);
+        if (k === i) continue;
+        changed = true;
+        if (k > i) {
+          // cut the later panel k back so c falls outside it, keeping k's own parts
+          const b = boxes[k]; const own = centres[k];
+          const cuts: Array<{ x: number; y: number; w: number; h: number }> = [];
+          if (own.every((o) => o.x < c.x)) cuts.push({ ...b, w: c.x - b.x });
+          if (own.every((o) => o.x > c.x)) cuts.push({ ...b, x: c.x + 0.02, w: b.x + b.w - c.x - 0.02 });
+          if (own.every((o) => o.y < c.y)) cuts.push({ ...b, h: c.y - b.y });
+          if (own.every((o) => o.y > c.y)) cuts.push({ ...b, y: c.y + 0.02, h: b.y + b.h - c.y - 0.02 });
+          const best = cuts.filter((n) => n.w > 0 && n.h > 0).sort((a, z) => z.w * z.h - a.w * a.h)[0];
+          if (best) boxes[k] = best;
+          else changed = false;
+        } else {
+          // grow panel i to hold its own part
+          const b = boxes[i];
+          const x0 = Math.min(b.x, c.x - 0.5); const y0 = Math.min(b.y, c.y - 0.5);
+          const x1 = Math.max(b.x + b.w, c.x + 0.5); const y1 = Math.max(b.y + b.h, c.y + 0.5);
+          boxes[i] = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+        }
+      }
+    }
+    if (!changed) break;
+  }
 }
 
 interface WallPart { m: PlacedModule; w: number; h: number }
@@ -1159,11 +1389,12 @@ export function joinFaces(before: Build, afterTop: Build, relay = false): Build 
   if (need > out.chassis.width + 0.01) {
     const width = Math.ceil(need / GRID) * GRID;
     const pad = snap((width - out.chassis.width) / 2);
-    out = {
+    // the panels move with the parts (R5-3)
+    out = withScaledSections(out, {
       ...out, chassis: { ...out.chassis, width },
       modules: out.modules.map((m) => (pad && isTop(m) ? { ...m, x: m.x + pad } : m)),
       engravings: (out.engravings ?? []).map((e) => (pad && onTopSurface(e) ? { ...e, x: e.x + pad } : e)),
-    };
+    });
   }
   return settleWalls(out, relay);
 }
@@ -1176,9 +1407,29 @@ export function faced(build: Build, fn: (top: Build) => Build | null, relay = fa
   const top = topOnly(build);
   const out = fn(top);
   if (!out) return null;
-  if (top === build) return withScaledSections(build, out);
+  if (top === build) return withScaledSections(build, roomForSockets(out));
   const joined = out === top ? settleWalls(build, relay) : joinFaces(build, out, relay);
-  return withScaledSections(build, joined);
+  return withScaledSections(build, roomForSockets(joined));
+}
+
+/**
+ * R5-7: fit and auto-arrange never make the body narrower than the sockets on its walls need (in two rows when the
+ * wall is tall enough, see socketsFit): the body is widened and the layout keeps its place in the middle. The same
+ * object when the sockets fit (or when even the widest body would not hold them: the rule fit.sockets says so).
+ */
+export function roomForSockets(b: Build): Build {
+  let need: number;
+  try { need = socketsFit(b).minWidth; } catch { return b; }
+  if (need <= b.chassis.width + 0.01) return b;
+  const width = Math.min(Math.ceil(need / GRID - 0.001) * GRID, SIZE_LIMITS.width[1]);
+  if (width <= b.chassis.width + 0.01) return b;
+  const dx = snap((width - b.chassis.width) / 2);
+  // the panels move with the parts (R5-3)
+  return withScaledSections(b, {
+    ...b, chassis: { ...b.chassis, width },
+    modules: b.modules.map((m) => (dx ? { ...m, x: m.x + dx } : m)),
+    engravings: (b.engravings ?? []).map((e) => (dx && onTopSurface(e) ? { ...e, x: e.x + dx } : e)),
+  });
 }
 
 /** `WALL_MARGIN`, re-exported for callers that only import the arranger */

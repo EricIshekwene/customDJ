@@ -291,13 +291,13 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
   return (
     <div className="gear" data-ready={ready}>
       {popular.length > 0 && (
-        <div className="gear-popular" role="group" aria-label="Popular starting points">
+        <div className="gear-popular" role="group" aria-label="Popular layouts, in the style of">
           <span className="gear-popular-label">Popular layouts, in the style of</span>
           <div className="gear-popular-row">
             {popular.map((e) => (
               <button
                 key={e.id} type="button" className="chip gear-pop" aria-pressed={e.id === currentId} data-busy={busy === e.id || undefined}
-                aria-label={`Start from a layout in the style of ${gearTitle(e)}`} title={`${gearTitle(e)}${gearMeta(e) ? ` · ${gearMeta(e)}` : ''}`}
+                aria-label={`Start from ${gearTitle(e)}`} title={`${gearTitle(e)}${gearMeta(e) ? ` · ${gearMeta(e)}` : ''}`}
                 onClick={() => pick(e)}
               >
                 {e.model}
@@ -395,8 +395,8 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
           return (
             <button
               key={e.id} type="button" className="gear-row" aria-pressed={e.id === currentId} aria-busy={isBusy || undefined}
-              data-busy={isBusy || undefined} data-id={e.id} title={gearTitle(e)}
-              aria-label={`In the style of ${gearTitle(e)}${meta ? `. ${meta}` : ''}`}
+              data-busy={isBusy || undefined} data-id={e.id} title={meta ? `${gearTitle(e)} · ${meta}` : gearTitle(e)}
+              aria-label={`${gearTitle(e)}${meta ? `. ${meta}` : ''}`}
               onClick={() => pick(e)}
             >
               <span className="gear-row-title">{gearTitle(e)}</span>

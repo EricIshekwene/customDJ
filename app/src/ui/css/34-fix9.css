@@ -1,0 +1,40 @@
+/* ---------- round 9 (FIX-UI) ---------- */
+
+/* R4-19: the 3D view's own backdrops (studio and dark) are left to the window's sweep (27-float.css). Picked by what
+   they are (the empty layers beside the canvas), never by the text of an inline style. */
+.stage-canvas > div > div:empty { background: none !important; }
+
+/* R4-19: phones with a notch or rounded corners (viewport-fit=cover in index.html): keep the app inside the safe area.
+   The bottom inset is already kept by the panel, the sheets and the toast. */
+@media (max-width: 719.98px) {
+  .app { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+}
+
+/* the "more" button on part rows and engraving cards: always in view (it is how touch and keyboard reach the menu) */
+.module-row > .more-btn { width: 32px; height: 32px; margin-left: 2px; border-radius: 50%; }
+.module-row > .more-btn:hover { background: var(--fill-2); color: var(--text); }
+.part-block-head > .more-btn { width: 32px; height: 32px; border-radius: 50%; }
+@media (max-width: 719.98px), (pointer: coarse) {
+  .module-row > .more-btn, .part-block-head > .more-btn { width: 44px; height: 44px; margin-left: 0; }
+}
+/* touch and slim panels: Duplicate lives in the "more" menu, so the row keeps Remove, More and Open and the part's
+   name keeps its room */
+@media (hover: none), (any-pointer: coarse), (max-width: 1240px) {
+  .module-actions:not(.engrave-actions) .icon-btn:nth-child(2) { display: none; }
+}
+
+/* R5-11: the last sound output cannot be switched off; it says why instead */
+.choice-toggle:disabled { cursor: default; opacity: 1; }
+.choice-toggle:disabled .choice-hint { color: var(--text-2); }
+
+/* the size tiles: the cost of the tile under the pointer or focus, said once under the row (nothing changes yet) */
+.choice-preview { min-height: 18px; margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--text-2); }
+.choice-preview[data-empty="true"] { visibility: hidden; }
+.choice-tile[data-previewing="true"] { box-shadow: var(--ring-idle); }
+
+/* Review: the build check words wrap rather than push the badge out of the card */
+.review-check-words { white-space: normal; text-align: right; }
+
+
+/* Connect: one line that says what this kind of gear plugs into */
+.connect-intro { margin: 0 0 12px; font-size: 14px; line-height: 1.45; color: var(--text-2); }

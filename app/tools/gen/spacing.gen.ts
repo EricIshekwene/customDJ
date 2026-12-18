@@ -1,10 +1,10 @@
 // @ts-nocheck
-/** SPACING_MD=1 npx vitest run src/core/catalog/spacing.gen.test.ts  writes /tmp/fit/spacing-table.md (the table in SPACING.md) */
+/** npm run gen:spacing  writes /tmp/fit/spacing-table.md (the table in SPACING.md) */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { describe, it } from 'vitest';
-import { allModuleDefs } from '../registry';
-import { loadCatalog } from './index';
-import { SPACINGS } from './spacing';
+import { allModuleDefs } from '../../src/core/registry';
+import { loadCatalog } from '../../src/core/catalog/index';
+import { SPACINGS } from '../../src/core/catalog/spacing';
 
 loadCatalog();
 const defs = () => allModuleDefs();
@@ -14,7 +14,7 @@ const size = (def, params) => {
   return `${Math.round(l.w)} x ${Math.round(l.d)}`;
 };
 
-describe.runIf(process.env.SPACING_MD === '1')('table', () => {
+describe('table', () => {
   it('writes the footprint table', () => {
     const rows = ['| Part | Choice | roomy | standard | compact | tight |', '| --- | --- | --- | --- | --- | --- |'];
     for (const def of defs()) {

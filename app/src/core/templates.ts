@@ -1,6 +1,7 @@
 import { autoArrange } from './arrange';
 import { loadCatalog } from './catalog';
 import { emptyBuild, uid } from './defaults';
+import { getModuleDef } from './registry';
 import type { BaseKind, Build, Chassis, Look, Params, PlacedModule, SystemSpec } from './types';
 
 export interface TemplateInfo {
@@ -218,6 +219,8 @@ export const DEFAULT_TEMPLATE: Record<BaseKind, string> = {
 };
 
 /** A complete starting build for a base. Layout comes from autoArrange, so templates always fit. */
+const upgraded = (type: string, params: Params): Params => getModuleDef(type)?.upgrade?.(params) ?? params;
+
 export function buildFromTemplate(base: BaseKind, templateId?: string): Build {
   loadCatalog();
   const t = TEMPLATE_DEFS.find((x) => x.id === (templateId ?? DEFAULT_TEMPLATE[base])) ?? TEMPLATE_DEFS.find((x) => x.base === base)!;
@@ -227,8 +230,11 @@ export function buildFromTemplate(base: BaseKind, templateId?: string): Build {
   b.chassis = { ...b.chassis, ...t.chassis };
   b.look = { ...b.look, ...t.look };
   b.system = { ...b.system, ...t.system };
+  // a template's settings read as today's (ModuleDef.upgrade: a jog's old `center` becomes its centre display)
   b.modules = t.modules.map((s): PlacedModule => ({
-    id: uid('m'), type: s.type, x: 0, y: 0, rot: 0, deck: s.deck, channel: s.channel, params: { ...(s.params ?? {}) },
+    id: uid('m'), type: s.type, x: 0, y: 0, rot: 0, deck: s.deck, channel: s.channel, params: upgraded(s.type, { ...(s.params ?? {}) }),
   }));
+  // the body is at least as wide as its sockets need (R5-7: autoArrange sees to it)
   return autoArrange(b);
 }
+

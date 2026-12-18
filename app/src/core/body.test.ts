@@ -300,13 +300,15 @@ describe('body contract: each face is its own surface', () => {
 });
 
 describe('body contract: sections follow the body size', () => {
-  it('a size change scales every section rectangle and the layout report says so', () => {
+  it('a size change moves the panels with their parts (R5-3): middle panels keep their size, edge panels stretch, and the report says so', () => {
     const b = threeSection();
     const wide = withChassis(b, { width: b.chassis.width * 2 });
-    const k = wide.chassis.width / b.chassis.width;
+    const dx = wide.modules.find((m) => m.face === undefined)!.x - b.modules.find((m) => m.face === undefined)!.x;
     wide.chassis.sections!.forEach((sec, i) => {
       const was = b.chassis.sections![i];
-      expect(sec.x).toBeCloseTo(was.x * k, 1); expect(sec.w).toBeCloseTo(was.w * k, 1);
+      if (was.x <= 0.01) { expect(sec.x).toBe(0); expect(sec.w).toBeCloseTo(was.w + dx, 1); }
+      else if (was.x + was.w >= b.chassis.width - 0.01) { expect(sec.x).toBeCloseTo(was.x + dx, 1); expect(sec.x + sec.w).toBeCloseTo(wide.chassis.width, 1); }
+      else { expect(sec.x).toBeCloseTo(was.x + dx, 1); expect(sec.w).toBeCloseTo(was.w, 1); }
       expect([sec.y, sec.h, sec.id, sec.drop]).toEqual([was.y, was.h, was.id, was.drop]);
     });
     const report = layoutReport(b, wide);
@@ -337,8 +339,10 @@ describe('body contract: sections follow the body size', () => {
     const rep = useBuilder.getState().fitChassis();
     const after = useBuilder.getState().build;
     expect(after.chassis.width).toBeLessThan(1200);
-    expect(rep.sectionsScaled).toBe(true);
-    expect(after.chassis.sections![0].w).toBeCloseTo(before.chassis.sections![0].w * (after.chassis.width / 1200), 1);
+    // the panels follow the parts (R5-3): every faceplate part is on the panel it was on
+    const panel = (bb: Build, id: string): string | undefined => { const m = resolveBuild(bb).modules.find((x) => x.placed.id === id)!; return sectionAt(bb.chassis, m.bounds.x + m.bounds.w / 2, m.bounds.y + m.bounds.h / 2)?.id; };
+    for (const m of before.modules.filter((x) => x.face === undefined)) expect(panel(after, m.id)).toBe(panel(before, m.id));
+    void rep;
     expect(roundTrip(after).changes).toEqual([]);
   });
 });

@@ -296,7 +296,8 @@ describe('prices', () => {
   const BEFORE: Record<string, [number, number, number]> = {
     'ctl-essentials': [960, 444.02, 75.9], 'ctl-performance': [1750, 851.39, 96.6], 'ctl-battle': [2100, 1057.6, 76.2],
     'ctl-pocket': [570, 244.88, 63.9], 'ply-club': [1110, 540.88, 59.2], 'ply-compact': [810, 380.17, 55],
-    'mix-club': [900, 423.89, 60.5], 'mix-battle': [890, 428.87, 54.5], 'mix-rotary': [710, 329.72, 52.7],
+    // R5-7 (round 9): mix-battle 10 mm wider so its back sockets fit (was 890, 428.87)
+    'mix-club': [900, 423.89, 60.5], 'mix-battle': [900, 430.75, 54.5], 'mix-rotary': [710, 329.72, 52.7],
     'tt-direct': [1480, 749.7, 52], 'add-pads': [360, 141.6, 52.4],
   };
   it.each(Object.entries(BEFORE))('template %s keeps its exact price', (id, [total, parts, assembly]) => {

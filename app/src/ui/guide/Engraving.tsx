@@ -28,6 +28,7 @@ import { deltaText, estimateOf, removeEngravingWithToast } from '../Toast';
 import { focusStage, viewStage } from './focus';
 import { engravingSpots } from './Placement';
 import { useGuide } from './state';
+import { MoreButton } from '../menu/MoreButton';
 
 const FONT_FACES: Record<Engraving['font'], string> = {
   sans: 'var(--font)',
@@ -220,6 +221,8 @@ function EngravingCard({ engraving, selected, surfaces }: { engraving: Engraving
         <div className="module-actions engrave-actions">
           <button type="button" className="icon-btn" data-danger aria-label="Delete engraving" title="Delete" onClick={() => removeEngravingWithToast(id)}><IconTrash size={16} /></button>
         </div>
+        {/* the same menu as a right-click on the engraving: edit, move, delete */}
+        <MoreButton target={{ kind: 'engraving', id }} name={engraving.text ? `engraving ${engraving.text}` : 'this engraving'} />
         {/* a real button: it opens and closes this card every time (it used to be a picture beside the row's button) */}
         <button
           type="button" className="icon-btn card-toggle" aria-expanded={selected} aria-controls={`engraving-card-${id}`}

@@ -99,6 +99,8 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
   const ids = modules.map((m) => m.placed.id);
   const preview = useRef<Preview | null>(null);
   const hoverTimer = useRef(0);
+  // a size tile under the pointer or keyboard focus: its cost is said under the row, and nothing changes until the tap
+  const [sizeHover, setSizeHover] = useState<{ key: string; value: ParamValue } | null>(null);
 
   const endPreview = (): void => {
     window.clearTimeout(hoverTimer.current);
@@ -184,22 +186,36 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
         const maxMm = Math.max(...mms.map((x) => x ?? 0), 1);
         const pics = scaled ? null : pictures.get(p.key) ?? null;
         const costed = sizeParam?.key === p.key;
+        const sizes = SIZE_KEYS.has(p.key);
+        const hovered = sizes && sizeHover?.key === p.key ? (p.options ?? []).find((o) => o.value === sizeHover.value) : undefined;
+        const hoveredCost = hovered && hovered.value !== value ? (costed ? costLine(costs[String(hovered.value)], false) : '') : '';
+        const previewText = hovered && hovered.value !== value ? `${hovered.label}: ${hoveredCost || (costed && !costs[String(hovered.value)] ? 'working out the cost' : 'no change to the price or the body')}` : '';
         return (
           <div key={p.key} className="choice">
             <div className="choice-head">
               <span className="choice-label">{p.label}</span>
               {say(p.help) && <span className="choice-help">{say(p.help)}</span>}
             </div>
-            <div className="choice-tiles" role="group" aria-label={p.label} data-art={Boolean(pics) || scaled} data-scaled={scaled || undefined} data-many={many} data-param={p.key} onPointerLeave={endPreview}>
+            <div
+              className="choice-tiles" role="group" aria-label={p.label} data-art={Boolean(pics) || scaled} data-scaled={scaled || undefined} data-many={many} data-param={p.key}
+              onPointerLeave={() => { endPreview(); if (sizes) setSizeHover(null); }}
+            >
               {(p.options ?? []).map((o, i) => {
                 const cost = costed ? costLine(costs[String(o.value)], o.value === value) : '';
                 const noRoom = costed && costs[String(o.value)]?.fits === false && o.value !== value;
                 return (
                   <button
                     key={o.value} type="button" className="choice-tile" aria-pressed={o.value === value} data-no-room={noRoom || undefined}
-                    aria-description={cost || undefined}
-                    onClick={() => apply(p.key, o.value)}
-                    onPointerEnter={(e) => { if (e.pointerType === 'mouse' && o.value !== value) startPreview(p.key, o.value); else if (e.pointerType === 'mouse') endPreview(); }}
+                    aria-description={cost || undefined} data-previewing={(sizes && hovered?.value === o.value && o.value !== value) || undefined}
+                    onClick={() => { if (sizes) setSizeHover(null); apply(p.key, o.value); }}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType !== 'mouse') return;
+                      // a size is never applied before the tap: it only says what it would cost (round 9)
+                      if (sizes) { setSizeHover({ key: p.key, value: o.value }); return; }
+                      if (o.value !== value) startPreview(p.key, o.value); else endPreview();
+                    }}
+                    onFocus={() => { if (sizes) setSizeHover({ key: p.key, value: o.value }); }}
+                    onBlur={() => { if (sizes) setSizeHover((h) => (h && h.key === p.key && h.value === o.value ? null : h)); }}
                   >
                     {scaled && <span className="choice-art" aria-hidden="true"><ScaleArt type={def.type} mm={mms[i]} max={maxMm} /></span>}
                     {pics && <span className="choice-art" aria-hidden="true">{pics[i]}</span>}
@@ -211,6 +227,7 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
                 );
               })}
             </div>
+            {sizes && <p className="choice-preview num" aria-live="polite" data-empty={!previewText}>{previewText}</p>}
           </div>
         );
       })}

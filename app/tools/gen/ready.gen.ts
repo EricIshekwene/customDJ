@@ -1,18 +1,18 @@
 // @ts-nocheck
-/** READY_MD=1 npx vitest run src/core/catalog/extra/ready.gen.test.ts  rewrites the "Every part in the catalog" section of READY.md from the live registry */
+/** npm run gen:ready  rewrites the "Every part in the catalog" section of READY.md from the live registry */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it } from 'vitest';
-import { allModuleDefs } from '../../registry';
-import { partPrice } from '../../pricing/partPrice';
-import { fillParams } from '../../resolve';
-import { getModuleDef } from '../../registry';
-import { loadCatalog } from '../index';
-import { applySpacing, asSpacing } from '../spacing';
+import { allModuleDefs } from '../../src/core/registry';
+import { partPrice } from '../../src/core/pricing/partPrice';
+import { fillParams } from '../../src/core/resolve';
+import { getModuleDef } from '../../src/core/registry';
+import { loadCatalog } from '../../src/core/catalog/index';
+import { applySpacing, asSpacing } from '../../src/core/catalog/spacing';
 
 loadCatalog();
-const file = join(dirname(fileURLToPath(import.meta.url)), 'READY.md');
+const file = join(dirname(fileURLToPath(import.meta.url)), '../../src/core/catalog/extra/READY.md');
 const MARK = '## Every part in the catalog';
 
 function paramRow(p, def) {
@@ -28,9 +28,9 @@ function paramRow(p, def) {
   return `| \`${p.key}\` | ${p.type} | \`${d}\` | ${(what + only).replace(/\|/g, '/')} |`;
 }
 
-describe.runIf(process.env.READY_MD === '1')('READY.md', () => {
+describe('READY.md', () => {
   it('rewrites the part tables', () => {
-    const out = [MARK, '', 'Generated from the live registry (`READY_MD=1 npx vitest run src/core/catalog/extra/ready.gen.test.ts`), so keys, values and', 'defaults are exact. Every part also has `spacing` (last row of each table).', ''];
+    const out = [MARK, '', 'Generated from the live registry (`npm run gen:ready` in app/), so keys, values and', 'defaults are exact. Every part also has `spacing` (last row of each table).', ''];
     for (const def of allModuleDefs()) {
       const base = Object.fromEntries(def.params.map((p) => [p.key, p.default]));
       const l = def.layout(base, { base: 'controller', deck: 1, channel: 1 });
@@ -49,8 +49,8 @@ describe.runIf(process.env.READY_MD === '1')('READY.md', () => {
   });
 });
 
-/** READY_SIZES=1: footprints, primitive counts and prices of the round 7 recipes quoted in READY.md and SPACING.md, to /tmp/sizes.txt */
-describe.runIf(process.env.READY_SIZES === '1')('sizes', () => {
+/** npm run gen:sizes: footprints, primitive counts and prices of the round 7 recipes quoted in READY.md and SPACING.md, to /tmp/sizes.txt */
+describe('sizes', () => {
   it('writes them', () => {
     const out = [];
     const sz = (type, params) => {
@@ -80,8 +80,8 @@ describe.runIf(process.env.READY_SIZES === '1')('sizes', () => {
   });
 });
 
-/** READY_BASE=1: the default layout of every older part against /tmp/old-base.json (dumped from the review 4 tree); differences to /tmp/base-diff.txt */
-describe.runIf(process.env.READY_BASE === '1')('defaults did not move', () => {
+/** npm run gen:base-diff: the default layout of every older part against /tmp/old-base.json (dumped from the review 4 tree); differences to /tmp/base-diff.txt */
+describe('defaults did not move', () => {
   it('compares', () => {
     const old = JSON.parse(readFileSync('/tmp/old-base.json', 'utf8')).layouts;
     const diff = [];
@@ -95,8 +95,8 @@ describe.runIf(process.env.READY_BASE === '1')('defaults did not move', () => {
   });
 });
 
-/** READY_LIB=1: every [type, params] pair in the library data, laid out by this catalog and by the review 4 tree (/tmp/review4); differences to /tmp/lib-diff.txt */
-describe.runIf(process.env.READY_LIB === '1')('library parts did not move', () => {
+/** npm run gen:lib-diff: every [type, params] pair in the library data, laid out by this catalog and by the review 4 tree (/tmp/review4); differences to /tmp/lib-diff.txt */
+describe('library parts did not move', () => {
   it('compares', async () => {
     const oldCat = await import('/tmp/review4/src/app/src/core/catalog');
     const oldReg = await import('/tmp/review4/src/app/src/core/registry');

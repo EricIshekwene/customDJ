@@ -55,7 +55,7 @@ export function describeBuild(r: ResolvedBuild): BuildDescription {
     const controls = r.primitives.filter((p) => isControl(p.prim)).length;
     const jog = r.primitives.find((p) => p.prim.kind === 'jog');
     const summary = base === 'turntable'
-      ? [jog && jog.prim.kind === 'jog' ? `${Math.round(jog.prim.diameter / 25.4)} inch platter` : '', jog && jog.prim.kind === 'jog' && jog.prim.record ? `${jog.prim.drive === 'belt' ? 'belt' : 'direct'} drive` : ''].filter(Boolean).join(', ')
+      ? [jog && jog.prim.kind === 'jog' ? platterWords(jog.prim.diameter) : '', jog && jog.prim.kind === 'jog' && jog.prim.record ? `${jog.prim.drive === 'belt' ? 'belt' : 'direct'} drive` : ''].filter(Boolean).join(', ')
       : controls ? count(controls, 'control') : '';
     const label = LABEL[base];
     return { kind: base, label, summary, title: summary ? `${label}, ${summary}` : label, changed: false, note: '', portable, power };
@@ -114,4 +114,16 @@ export function describeSize(build: Pick<Build, 'chassis'>): SizeDescription {
     text: `${footprint}, ${front}.${rear ? ` ${rear}${held ? `, ${held}` : ''}.` : ''}`,
     frontHeight: h.front, rearHeight: h.rear, rearHigher: higher,
   };
+}
+
+/** record sizes a platter is made for: [record inches, smallest and largest platter diameter in mm for it] */
+const RECORD_CLASSES: Array<[number, number, number]> = [[12, 300, 345], [10, 255, 299], [7, 170, 215]];
+/**
+ * How a platter's size reads (round 9): by the record it plays when it is one of the usual sizes, with the true
+ * diameter beside it ("12 inch platter (332 mm)": a 332 mm platter is not "13 inch"), else in millimetres.
+ */
+export function platterWords(diameter: number): string {
+  const d = Math.round(diameter);
+  const cls = RECORD_CLASSES.find(([, lo, hi]) => d >= lo && d <= hi);
+  return cls ? `${cls[0]} inch platter (${d} mm)` : `${d} mm platter`;
 }

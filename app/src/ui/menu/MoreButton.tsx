@@ -1,5 +1,6 @@
 import { useTools } from '../command/state';
 import type { MenuTarget } from '../command/state';
+import { cancelFocus } from '../guide/focus';
 
 const Dots = () => (
   <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -23,8 +24,9 @@ export function MoreButton({ target, name }: { target: MenuTarget; name?: string
     <button
       type="button" className="icon-btn more-btn" aria-label={name ? `More for ${name}` : 'More'} title="More" aria-haspopup="menu" aria-expanded={Boolean(openFor)}
       data-menu-kind={target.kind} data-menu-id={target.id ?? ''}
-      onClick={(e) => { e.stopPropagation(); if (openFor) useTools.getState().closeMenu(); else openMenuAt(target, e.currentTarget); }}
-      onPointerDown={(e) => e.stopPropagation()}
+      onClick={(e) => { e.stopPropagation(); cancelFocus(); if (openFor) useTools.getState().closeMenu(); else openMenuAt(target, e.currentTarget); }}
+      // a row's hover flight that is still waiting would move the camera and close the menu it opens: cancel it
+      onPointerDown={(e) => { e.stopPropagation(); cancelFocus(); }}
     >
       <Dots />
     </button>

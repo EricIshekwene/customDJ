@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { MAX_CHANNELS } from '../../core/defaults';
 import { useBuilder } from '../../core/store';
@@ -12,12 +13,8 @@ import { Chips, Tiles } from '../controls/Tiles';
 import type { TileOption } from '../controls/Tiles';
 import { PlayLock } from '../PlayLock';
 import { MIDI_MAX, midiCount, portsOf } from '../ports';
-
-const MODES: TileOption<SystemSpec['mode']>[] = [
-  { value: 'controller', label: 'Controller', hint: 'Plugs into a laptop, tablet or phone that runs the music.' },
-  { value: 'standalone', label: 'Standalone', hint: 'Plays from USB drives or cards. No computer needed.' },
-  { value: 'hybrid', label: 'Hybrid', hint: 'Works on its own and as a controller.' },
-];
+import { connectPlan } from './connectPlan';
+import type { ConnectPlan, ConnectSection } from './connectPlan';
 
 const AUDIO: TileOption<SystemSpec['audio']>[] = [
   { value: 'none', label: 'None', hint: 'MIDI only. Sound comes from your computer.' },
@@ -117,11 +114,14 @@ function Glyph({ name }: { name: keyof typeof GLYPHS }) {
 }
 
 export default function ConnectStep() {
-  const system = useBuilder((s) => s.build.system);
+  const build = useBuilder((s) => s.build);
+  const system = build.system;
   const setSystem = useBuilder((s) => s.setSystem);
-  const count = (label: string, key: 'micInputs' | 'lineInputs' | 'phonoInputs' | 'mediaSlots' | 'usbPorts', min: number, max: number, help?: string) => (
-    <Field label={label} help={help} inline>
-      <Stepper label={label} value={system[key]} min={min} max={max} onChange={(v) => setSystem({ [key]: v })} />
+  // the questions of this kind of gear, from its base and the parts on the board (connectPlan.ts)
+  const plan = useMemo(() => connectPlan(build, MAX_CHANNELS), [build]);
+  const count = (c: ConnectPlan['counts'][number]) => (
+    <Field key={c.key} label={c.label} help={c.help} inline>
+      <Stepper label={c.label} value={system[c.key]} min={c.min} max={c.max} onChange={(v) => setSystem({ [c.key]: v })} />
     </Field>
   );
   const verdict = useCheck();
@@ -130,48 +130,75 @@ export default function ConnectStep() {
   const software = system.software.filter((x) => x !== RETIRED_SOFTWARE);
   const ports = portsOf(system);
   const portCount = ports.reduce((n, p) => n + (p.meta.startsWith('×') ? Number(p.meta.slice(1)) : 0), 0);
-  return (
-    <PlayLock>
-      <StepTitle lead="Connect." tail="How will you play it?" sub="Choose how it plays, how it is powered and what plugs in." />
-
-      <Section title="How it plays">
-        <div className="option-rows" data-flag={flag('mode')}><Tiles label="How it plays" options={MODES} value={system.mode} onChange={(v) => setSystem({ mode: v })} columns={1} /></div>
+  // a problem whose section this kind of gear does not show is still said, at the top
+  const shownSpots = new Set<Spot>(plan.sections.filter((x): x is Spot => x !== 'software'));
+  const elsewhere = (['mode', 'audio', 'power', 'outputs', 'inputs'] as Spot[]).filter((x) => !shownSpots.has(x)).flatMap(at);
+  const audioOptions = AUDIO.map((o) => (plan.audioHint[o.value] ? { ...o, hint: plan.audioHint[o.value] } : o));
+  const SECTIONS: Record<ConnectSection, ReactNode> = {
+    mode: (
+      <Section key="mode" title={plan.titles.mode}>
+        <div className="option-rows" data-flag={flag('mode')}><Tiles label={plan.titles.mode} options={plan.modes} value={system.mode} onChange={(v) => setSystem({ mode: v })} columns={1} /></div>
         <InlineIssues issues={at('mode')} />
       </Section>
-
-      <Section title="Sound card">
-        <div className="option-rows" data-flag={flag('audio')}><Tiles label="Sound card" options={AUDIO} value={system.audio} onChange={(v) => setSystem({ audio: v })} columns={2} /></div>
+    ),
+    audio: (
+      <Section key="audio" title={plan.titles.audio}>
+        <div className="option-rows" data-flag={flag('audio')}><Tiles label={plan.titles.audio} options={audioOptions} value={system.audio} onChange={(v) => setSystem({ audio: v })} columns={2} /></div>
         <InlineIssues issues={at('audio')} />
       </Section>
-
-      <Section title="Power">
+    ),
+    power: (
+      <Section key="power" title={plan.titles.power}>
         <div className="option-rows" data-flag={flag('power')}><Tiles label="Power" options={POWER} value={system.power} onChange={(v) => setSystem({ power: v })} columns={1} /></div>
         <InlineIssues issues={at('power')} />
       </Section>
-
-      <Section title="Outputs">
+    ),
+    outputs: (
+      <Section key="outputs" title={plan.titles.outputs}>
         <Field label="Master outputs"><Chips label="Master outputs" options={MASTER} value={system.masterOut} onChange={(v) => setSystem({ masterOut: v })} /></Field>
-        <Field label="Booth out" help="A second output for the monitors next to you." inline>
-          <Switch label="Booth out" checked={system.boothOut} onChange={(v) => setSystem({ boothOut: v })} />
-        </Field>
-        <Field label="Headphone jacks"><Chips label="Headphone jacks" options={PHONES} value={system.headphones} onChange={(v) => setSystem({ headphones: v })} /></Field>
+        {plan.booth && (
+          <Field label="Booth out" help="A second output for the monitors next to you." inline>
+            <Switch label="Booth out" checked={system.boothOut} onChange={(v) => setSystem({ boothOut: v })} />
+          </Field>
+        )}
+        {plan.headphones && <Field label="Headphone jacks"><Chips label="Headphone jacks" options={PHONES} value={system.headphones} onChange={(v) => setSystem({ headphones: v })} /></Field>}
         <InlineIssues issues={at('outputs')} />
       </Section>
-
-      <Section title="Inputs and ports">
-        {count('Mic inputs', 'micInputs', 0, 2)}
-        {count('Line inputs', 'lineInputs', 0, MAX_CHANNELS, 'For media players and other line-level gear.')}
-        {count('Phono inputs', 'phonoInputs', 0, MAX_CHANNELS, 'For turntables.')}
-        {count('Media slots', 'mediaSlots', 0, 3, 'USB drive and card slots for standalone playback.')}
-        {count('Laptop USB ports', 'usbPorts', 1, 2, 'Two ports make DJ changeovers seamless.')}
-        <Field label="MIDI sockets" help="Round five-pin sockets that send the beat and notes to drum machines, synths and older gear. Most laptop setups need none." inline>
-          <Stepper label="MIDI sockets" value={midiCount(system)} min={0} max={MIDI_MAX} onChange={(v) => setSystem({ midiPorts: v })} />
-        </Field>
-        <Field label="Link" help="Network port to sync several players." inline>
-          <Switch label="Link" checked={system.link} onChange={(v) => setSystem({ link: v })} />
-        </Field>
+    ),
+    inputs: (
+      <Section key="inputs" title={plan.titles.inputs}>
+        {plan.counts.map(count)}
+        {plan.midi && (
+          <Field label="MIDI sockets" help="Round five-pin sockets that send the beat and notes to drum machines, synths and older gear. Most laptop setups need none." inline>
+            <Stepper label="MIDI sockets" value={midiCount(system)} min={0} max={MIDI_MAX} onChange={(v) => setSystem({ midiPorts: v })} />
+          </Field>
+        )}
+        {plan.link && (
+          <Field label="Link" help="Network port to sync several players." inline>
+            <Switch label="Link" checked={system.link} onChange={(v) => setSystem({ link: v })} />
+          </Field>
+        )}
         <InlineIssues issues={at('inputs')} />
       </Section>
+    ),
+    software: (
+      <Section key="software" title={plan.titles.software} hint="Tell us what you plan to play with. Pick any that apply.">
+        <Chips label="Works with" options={SOFTWARE} value={software} onChange={(v) => setSystem({ software: v })} />
+        {system.mode !== 'controller' && plan.sections.includes('mode') && (
+          <p className="derived-note">
+            <span className="derived-chip">Plays on its own, no computer</span>
+            Set by “{plan.titles.mode}: {plan.modes.find((m) => m.value === system.mode)?.label ?? system.mode}” above.
+          </p>
+        )}
+      </Section>
+    ),
+  };
+  return (
+    <PlayLock>
+      <StepTitle lead={plan.lead} tail={plan.tail} sub={plan.sub} />
+      {elsewhere.length > 0 && <InlineIssues issues={elsewhere} />}
+
+      {plan.sections.filter((x) => x !== 'software').map((x) => SECTIONS[x])}
 
       <Section title="On the back panel" hint="The sockets your choices add up to." badge={<span className="count num">{portCount} {portCount === 1 ? 'socket' : 'sockets'}</span>}>
         <ul className="port-list" aria-label="Ports">
@@ -188,15 +215,7 @@ export default function ConnectStep() {
         </ul>
       </Section>
 
-      <Section title="Works with" hint="Tell us what you plan to play with. Pick any that apply.">
-        <Chips label="Works with" options={SOFTWARE} value={software} onChange={(v) => setSystem({ software: v })} />
-        {system.mode !== 'controller' && (
-          <p className="derived-note">
-            <span className="derived-chip">Plays on its own, no computer</span>
-            Set by “How it plays: {system.mode === 'standalone' ? 'Standalone' : 'Hybrid'}” above.
-          </p>
-        )}
-      </Section>
+      {plan.sections.includes('software') && SECTIONS.software}
     </PlayLock>
   );
 }

@@ -7,8 +7,10 @@ import type { Build, ResolvedBuild, ResolvedModule, SystemSpec } from '../../cor
 import { IconCheck, IconChevronDown, IconList, IconPlus, IconSparkle, IconTarget } from '../icons';
 import Inspector from '../Inspector';
 import { PartPicture } from '../partPicture';
-import { autoArrangeWithToast, estimateMove, plainName, removeWithToast, showUndoToast } from '../Toast';
+import { MoreButton } from '../menu/MoreButton';
+import { autoArrangeWithToast, estimateMove, plainName, showUndoToast } from '../Toast';
 import { applyDeckSymmetry, deckSymmetryOf } from './symmetry';
+import { LAST_OUT, addOnDecks, powerOptions, setChannelCount, toggleKind } from './actions';
 import { PartChoices } from './Choices';
 import { BodyChapter } from './Body';
 import { EngravingChapter } from './Engraving';
@@ -146,7 +148,6 @@ export function BuildRail({ chapters }: { chapters: Chapters }) {
 /* ------------------------------------------------------------------ */
 
 const isDeckPart = (type: string): boolean => getModuleDef(type)?.scope === 'deck';
-const isChannelPart = (type: string): boolean => getModuleDef(type)?.scope === 'channel';
 
 /** Little top view of a board with n decks: circles for jogs, a strip in the middle from two decks up. */
 function DeckArt({ n, mirrored }: { n: number; mirrored?: boolean }) {
@@ -267,22 +268,10 @@ function ChannelsWidget({ resolved }: { resolved: ResolvedBuild }) {
   const count = strips.length;
   // a layout made of knob and fader banks has no strips to count: leave it to its own options
   if (count === 0 && build.inspiredBy) return null;
+  // one tap, one undo step (R5-5): the strips come and go together
   const setCount = (n: number): void => {
-    const s = useBuilder.getState();
-    if (n < count) {
-      const keep = new Set(strips.slice(0, n).map((m) => m.channel ?? 1));
-      s.startFrom({ ...build, modules: build.modules.filter((m) => !isChannelPart(m.type) || keep.has(m.channel ?? 1)) });
-      showUndoToast(`Now ${n} ${n === 1 ? 'channel' : 'channels'}`);
-      return;
-    }
-    const used = new Set(strips.map((m) => m.channel ?? 1));
-    let next = 1, added = 0;
-    for (let i = count; i < n; i++) {
-      while (used.has(next)) next++;
-      if (s.addModule('channel-strip', { channel: next, params: strips[0]?.params, select: false })) added++;
-      used.add(next);
-    }
-    if (added) showUndoToast(`Added ${added === 1 ? 'a channel' : `${added} channels`}${strips[0] ? ' like channel 1' : ''}`);
+    const r = setChannelCount(n);
+    if (r.message) showUndoToast(r.message, Boolean(r.refused));
   };
   const counts = [...new Set([2, 3, 4, 6, count].filter((n) => n > 0))].sort((a, b) => a - b);
   const HINT: Record<number, string> = { 2: 'Two players or turntables', 3: 'A third for a sampler', 4: 'The club standard', 6: 'Room for everything' };
@@ -318,22 +307,27 @@ function SocketsWidget({ build }: { build: Build }) {
         <div className="choice-toggles" role="group" aria-label="Sound out">
           {(['rca', 'xlr', 'trs'] as const).map((o) => {
             const on = sys.masterOut.includes(o);
+            // the last way out stays on, and says why (R5-11)
+            const last = on && sys.masterOut.length === 1;
             return (
-              <button key={o} type="button" className="choice-toggle" role="switch" aria-checked={on} onClick={() => toggleOut(o)}>
+              <button
+                key={o} type="button" className="choice-toggle" role="switch" aria-checked={on} disabled={last}
+                aria-describedby={last ? `last-out-${o}` : undefined} title={last ? LAST_OUT : undefined} onClick={() => toggleOut(o)}
+              >
                 <span className="choice-toggle-mark" aria-hidden="true">{on && <IconCheck size={13} />}</span>
-                <span className="choice-toggle-text"><span className="choice-name">{OUT_NAME[o]}</span><span className="choice-hint">{OUT_HINT[o]}</span></span>
+                <span className="choice-toggle-text">
+                  <span className="choice-name">{OUT_NAME[o]}</span>
+                  <span className="choice-hint" id={last ? `last-out-${o}` : undefined}>{last ? LAST_OUT : OUT_HINT[o]}</span>
+                </span>
               </button>
             );
           })}
         </div>
       </div>
       <BigTiles
-        label="Power" value={sys.power === 'dc-adapter' ? 'dc-adapter' : sys.power === 'internal-psu' ? 'internal-psu' : sys.power}
-        options={[
-          { value: 'internal-psu', label: 'Mains lead', hint: 'Power supply built in' },
-          { value: 'dc-adapter', label: 'Power brick', hint: 'A lighter, slimmer body' },
-        ]}
-        onPick={(v) => s.setSystem({ power: v as SystemSpec['power'] })}
+        label="Power" value={sys.power}
+        options={powerOptions(sys.power)}
+        onPick={(v) => s.setSystem({ power: v })}
       />
       <div className="choice">
         <div className="choice-toggles" role="group" aria-label="Extras on the back">
@@ -366,12 +360,11 @@ const ADDON_KINDS: Array<{ type: string; label: string; hint: string }> = [
 
 /** Add-on: what the box carries. Each tile puts that kind of control on the board or takes it off. */
 function AddonKindWidget({ resolved }: { resolved: ResolvedBuild }) {
+  // taking a kind off removes every part of it as ONE undo step with one toast (R5-5)
   const toggle = (type: string, label: string): void => {
-    const s = useBuilder.getState();
-    const have = s.build.modules.filter((m) => m.type === type);
-    if (have.length) { for (const m of have) removeWithToast(m.id); return; }
-    if (s.addModule(type, { select: false })) showUndoToast(`Added ${label.toLowerCase()}`);
-    else showUndoToast('No room left for that. Make the body bigger in Body');
+    const before = useBuilder.getState().build;
+    const r = toggleKind(type, label);
+    if (r.message) showUndoToast(`${r.message}${r.refused ? '' : estimateMove(before)}`, Boolean(r.refused));
   };
   return (
     <div className="chapter-block">
@@ -382,7 +375,7 @@ function AddonKindWidget({ resolved }: { resolved: ResolvedBuild }) {
             const def = getModuleDef(k.type);
             const on = resolved.build.modules.some((m) => m.type === k.type);
             return (
-              <button key={k.type} type="button" className="choice-tile" role="switch" aria-checked={on} aria-pressed={on} onClick={() => toggle(k.type, k.label)}>
+              <button key={k.type} type="button" className="choice-tile" role="switch" aria-checked={on} onClick={() => toggle(k.type, k.label)}>
                 {def && <span className="choice-art" aria-hidden="true"><PartPicture def={def} size={64} /></span>}
                 <span className="choice-name">{k.label}</span>
                 <span className="choice-hint">{k.hint}</span>
@@ -416,11 +409,12 @@ function AddOffer({ offer, decks }: { offer: ChapterAdd; decks: number[] }) {
   const def = getModuleDef(offer.type);
   if (!def) return null;
   const add = (): void => {
-    const s = useBuilder.getState();
+    const before = useBuilder.getState().build;
     const targets = offer.perDeck && decks.length ? decks : [undefined];
-    let n = 0;
-    for (const deck of targets) if (s.addModule(offer.type, { deck, params: offer.params, select: false })) n++;
-    showUndoToast(n ? `Added ${plainName(def.name)}${n > 1 ? ` on ${n} decks` : ''}` : 'No room left for that. Make the body bigger in Body');
+    // one part per deck, one undo step for all of them (R5-5)
+    const n = addOnDecks(offer.type, targets, offer.params);
+    if (n) { showUndoToast(`Added ${plainName(def.name)}${n > 1 ? ` on ${n} decks` : ''}${estimateMove(before)}`); return; }
+    showUndoToast('No room left for that. Make the body bigger in Body', true);
   };
   return (
     <button type="button" className="add-offer" onClick={add}>
@@ -459,6 +453,8 @@ function PartBlock({ modules, keys, single, selectedId, mute }: { modules: Resol
         <button type="button" className="icon-btn" aria-label={`Show ${name} on the model`} title="Show on the model" onClick={() => { focusStage({ moduleIds: modules.map((m) => m.placed.id), pad: 30 }); glowParts(modules.map((m) => m.placed.id)); }}>
           <IconTarget size={16} />
         </button>
+        {/* one part: the same menu as a right-click on it */}
+        {modules.length === 1 && <MoreButton target={{ kind: 'part', id: first.placed.id }} name={name} />}
       </header>
       <PartChoices modules={modules} keys={keys} mute={mute} />
       <div className="part-block-more">

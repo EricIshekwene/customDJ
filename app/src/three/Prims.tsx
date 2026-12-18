@@ -11,7 +11,7 @@ import type {
   ButtonPrim, EncoderPrim, FaderPrim, JogPrim, KnobPrim, Look, MeterPrim, PadPrim, ResolvedPrimitive, ScreenPrim, SwitchPrim, TouchStripPrim,
 } from '../core/types';
 import {
-  BOX, CYL, D2R, FLAT, SPHERE, basic, cached, cachedBig, canvasTex, colorFar, dimEnv, disc, envMats, lathe, live, lookMat, luminance, makeCanvas, pressed, ringFlat, rrBox, rrFlat as rrFlatGeo, stageHandles, std, touchShadows, useHalo, useLed, wake,
+  BOX, CYL, D2R, FLAT, SPHERE, basic, cached, cachedBig, canvasTex, colorFar, dimEnv, disc, envMats, lathe, live, lookMat, luminance, makeCanvas, pressed, ringFlat, rrBox, rrFlat as rrFlatGeo, stageHandles, std, touchShadows, useHalo, useLed, wake, meterDots,
 } from './shared';
 import { CrossRidges, FaderSlot, RecordPlatter, Tonearm, XYPad, faderCap, inkWhite, polarRing } from './Parts';
 import { brushedTex, drawJogCenter, drawJogDisplay, drawScreen, glyphTex, grainTex, jogEngraveTex, jogLabelTex, jogTopTex, knurlTex, needleMeterTex, rainbowRingTex, recordGrooveTex, rimTex, screenCanvasSize, screenShowsBpm, screenTex, textScreenTex, vinylLabelTex } from './textures';
@@ -467,7 +467,9 @@ function JogCentre({ p, deck, R, Rt, y, accent }: { p: JogPrim; deck: number; R:
     const Rs = Rt * 0.38;
     return (
       <group position-y={y}>
-        <mesh geometry={lathe(`rscr:${Math.round(Rs)}`, [[Rs + 1.7, 0], [Rs + 1.7, 0.8], [Rs + 1.1, 1.3], [Rs, 1.3], [Rs - 0.3, 1.05], [0, 1.05]], 64)} material={roundBezel()} userData={NS} />
+        {/* round 9: the bezel is an open ring (no cap under the glass): a cap 0.03 mm below the screen z-fought with it
+            from far away (the comparison's top view showed a grey, blank deck 1 screen) */}
+        <mesh geometry={lathe(`rscr9:${Math.round(Rs)}`, [[Rs + 1.7, 0], [Rs + 1.7, 0.8], [Rs + 1.1, 1.3], [Rs, 1.3], [Rs - 0.3, 1.05], [Rs - 0.3, 0.2]], 64)} material={roundBezel()} userData={NS} />
         <mesh geometry={disc(Rs - 0.25, 64)} position-y={1.08} userData={NS} material={mat} />
       </group>
     );
@@ -475,8 +477,8 @@ function JogCentre({ p, deck, R, Rt, y, accent }: { p: JogPrim; deck: number; R:
   if (legacy === 'lcd') {
     return (
       <>
-        <mesh geometry={disc(Rt * 0.39, 64)} position-y={y + 0.06} userData={NS} material={mat} />
-        <mesh geometry={ringFlat(Rt * 0.39, Rt * 0.39 + 1.1, 64)} material={chrome()} position-y={y + 0.08} userData={NS} />
+        <mesh geometry={disc(Rt * 0.39, 64)} position-y={y + 0.4} userData={NS} material={mat} />
+        <mesh geometry={ringFlat(Rt * 0.39, Rt * 0.39 + 1.1, 64)} material={chrome()} position-y={y + 0.45} userData={NS} />
       </>
     );
   }
@@ -484,8 +486,8 @@ function JogCentre({ p, deck, R, Rt, y, accent }: { p: JogPrim; deck: number; R:
   if (kind === 'logo' || kind === 'led-ring') {
     return (
       <group ref={turn} position-y={y}>
-        <mesh geometry={disc(Rd, 64)} material={mat} position-y={0.08} userData={NS} />
-        <mesh geometry={ringFlat(Rd, Rd + 1.1, 64)} material={chrome()} position-y={0.1} userData={NS} />
+        <mesh geometry={disc(Rd, 64)} material={mat} position-y={0.4} userData={NS} />
+        <mesh geometry={ringFlat(Rd, Rd + 1.1, 64)} material={chrome()} position-y={0.45} userData={NS} />
       </group>
     );
   }
@@ -493,9 +495,9 @@ function JogCentre({ p, deck, R, Rt, y, accent }: { p: JogPrim; deck: number; R:
     const side = Rd * Math.SQRT2 * 0.96;
     return (
       <group position-y={y}>
-        <mesh geometry={lathe(`rsq:${Math.round(Rd * 10)}`, [[Rd + 1.2, 0], [Rd + 1.2, 0.8], [Rd + 0.6, 1.2], [0, 1.2]], 64)} material={roundBezel()} userData={NS} />
+        <mesh geometry={lathe(`rsq9:${Math.round(Rd * 10)}`, [[Rd + 1.2, 0], [Rd + 1.2, 0.8], [Rd + 0.6, 1.2], [Rd, 1.2], [Rd, 0.7], [0, 0.7]], 64)} material={roundBezel()} userData={NS} />
         <mesh geometry={rrFlatGeo(side, side, Math.max(1, side * 0.08))} material={std('jog:sqframe', { color: '#020203', roughness: 0.3 })} position-y={1.22} userData={NS} />
-        <mesh geometry={FLAT} material={mat} position-y={1.25} scale={[side - 1.2, 1, side - 1.2]} userData={NS} />
+        <mesh geometry={FLAT} material={mat} position-y={1.62} scale={[side - 1.2, 1, side - 1.2]} userData={NS} />
       </group>
     );
   }
@@ -503,7 +505,7 @@ function JogCentre({ p, deck, R, Rt, y, accent }: { p: JogPrim; deck: number; R:
   const glass = kind === 'screen-small' ? Rd * 0.75 : Rd - 0.9;
   return (
     <group position-y={y}>
-      <mesh geometry={lathe(`rscr3:${Math.round(Rd * 10)}`, [[Rd + 0.6, 0], [Rd + 0.6, 0.8], [Rd, 1.3], [glass + 0.4, 1.3], [glass, 1.05], [0, 1.05]], 64)} material={roundBezel()} userData={NS} />
+      <mesh geometry={lathe(`rscr9b:${Math.round(Rd * 10)}`, [[Rd + 0.6, 0], [Rd + 0.6, 0.8], [Rd, 1.3], [glass + 0.4, 1.3], [glass, 1.05], [glass, 0.2]], 64)} material={roundBezel()} userData={NS} />
       <mesh geometry={disc(glass, 64)} position-y={1.08} userData={NS} material={mat} />
     </group>
   );
@@ -816,7 +818,7 @@ function bandGeo(w: number, d: number, r: number, t: number): THREE.BufferGeomet
 }
 
 const METER_COLORS = ['#25e860', '#f5a81c', '#f2362c'].map((c) => new THREE.Color(c));
-const meterLens = (): THREE.Material => cached('mat:meterlens', () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#08090b', transparent: true, opacity: 0.34, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05, depthWrite: false }), 0.55));
+const METER_OFF = new THREE.Color('#d8dade');
 
 function NeedleMeter({ p }: { p: MeterPrim }) {
   const mat = cachedBig(`needlemat:${Math.round(p.w)}:${Math.round(p.h)}`, () => dimEnv(new THREE.MeshPhysicalMaterial({ color: '#000', emissive: '#fff', emissiveMap: needleMeterTex(p.w, p.h), emissiveIntensity: 0.85, roughness: 0.15, clearcoat: 1, clearcoatRoughness: 0.05 }), 0.2));
@@ -829,37 +831,40 @@ function NeedleMeter({ p }: { p: MeterPrim }) {
   );
 }
 
+/**
+ * An LED level meter as real club gear has it (round 9): a ladder of separate small round LEDs set into the panel, with
+ * the panel showing between them, not a bar in a slot. Unlit LEDs read as pale dots; lit ones glow.
+ */
 function Meter({ p }: { p: MeterPrim }) {
   const vert = p.orientation === 'vertical';
-  const cols = p.stereo ? 2 : 1;
   const len = vert ? p.h : p.w, wid = vert ? p.w : p.h;
   // round 8: one colour for every segment (white, blue or green on some club gear)
   const one = hex(p.color);
+  const { n, cols, pitch, dot } = meterDots(p);
   const obj = useMemo(() => {
-    const n = p.segments * cols;
-    const m = new THREE.InstancedMesh(BOX, basic('meterseg', { toneMapped: false }), n);
+    const m = new THREE.InstancedMesh(CYL, basic('meterseg', { toneMapped: false }), n * cols);
     const mat = new THREE.Matrix4(), c = new THREE.Color();
-    const pitch = (len - 2) / p.segments, cw = (wid - 1.6) / cols;
-    for (let col = 0; col < cols; col++) for (let i = 0; i < p.segments; i++) {
-      const along = -len / 2 + 1 + pitch * (i + 0.5), across = -wid / 2 + 0.8 + cw * (col + 0.5);
-      mat.makeScale(vert ? cw * 0.8 : pitch * 0.62, 0.5, vert ? pitch * 0.62 : cw * 0.8);
-      mat.setPosition(vert ? across : along, 1.25, vert ? -along : across);
-      m.setMatrixAt(col * p.segments + i, mat);
-      const f = i / p.segments;
+    const cw = (wid - 1.2) / cols;
+    for (let col = 0; col < cols; col++) for (let i = 0; i < n; i++) {
+      const along = -len / 2 + 1 + pitch * (i + 0.5), across = -wid / 2 + 0.6 + cw * (col + 0.5);
+      mat.makeScale(dot / 2, 0.36, dot / 2);
+      mat.setPosition(vert ? across : along, 0.42, vert ? -along : across);
+      m.setMatrixAt(col * n + i, mat);
+      const f = i / n;
       if (one) c.set(one); else c.copy(METER_COLORS[f > 0.86 ? 2 : f > 0.66 ? 1 : 0]);
-      if (f > 0.62 - col * 0.1) c.multiplyScalar(0.07);
-      m.setColorAt(col * p.segments + i, c);
+      // unlit LEDs are pale dots in the panel (a tint of their colour), lit ones full colour
+      if (f > 0.62 - col * 0.1) c.lerp(METER_OFF, 0.86).multiplyScalar(0.34);
+      m.setColorAt(col * n + i, c);
     }
     m.userData.ns = 1;
     return m;
-  }, [p.segments, cols, len, wid, vert, one]);
+  }, [n, cols, len, wid, vert, one, pitch, dot]);
   useEffect(() => () => obj.dispose(), [obj]);
   return (
     <>
-      <mesh geometry={rrBox(p.w, p.h, 1.2, 0.8, 0.25, 2)} material={darkPlastic()} />
+      {/* a thin dark print under the ladder (the LEDs sit in the panel, not in a slot) */}
+      <mesh geometry={rrFlatGeo(Math.max(1, p.w - 0.4), Math.max(1, p.h - 0.4), Math.min(p.w, p.h) * 0.3)} material={std('meter:print', { color: '#060607', roughness: 0.6 })} position-y={0.05} userData={NS} />
       <primitive object={obj} />
-      {/* smoked lens over the segments: dark glass with a soft reflection */}
-      <mesh geometry={rrFlatGeo(p.w - 0.7, p.h - 0.7, 0.6)} material={meterLens()} position-y={1.56} userData={R6} renderOrder={2} />
       <Halo w={p.w * 3.4} d={p.h * 1.15} color={one ?? '#2bff6a'} k={0.3} />
     </>
   );

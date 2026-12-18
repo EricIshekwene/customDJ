@@ -165,16 +165,21 @@ function setParams(b: Build, ids: string[], key: string, value: ParamValue): Bui
   return changed ? { ...b, modules } : b;
 }
 
-/** "Body grew 40 mm wider, +$30 est." / "Moved 3 parts to make room" / "Tidied the layout to make room" */
+/**
+ * "Body grew 40 mm wider, +$108 est." / "Moved 3 parts to make room, +$12 est." / "Tidied the layout to make room".
+ * The price is how far the whole estimate moves (`addCost(...).total`), the same number `previewParamChange` puts on
+ * the tile before the tap (round 9: the toast used to quote the body's share only, "+$19" against the tile's "+$108").
+ */
 function roomMessage(before: Build, after: Build, how: RoomResult['how']): string {
   const grew = growText(before.chassis, after.chassis);
   const c = addCost(before, after);
-  if (grew) return `Body grew ${grew}${Math.round(c.body) ? `, ${signed(c.body)} est.` : ''}`;
-  if (how === 'tidied') return 'Tidied the layout to make room';
+  const price = Math.round(c.total) ? `, ${signed(c.total)} est.` : '';
+  if (grew) return `Body grew ${grew}${price}`;
+  if (how === 'tidied') return `Tidied the layout to make room${price}`;
   if (how === 'nudged') {
     const was = new Map(before.modules.map((m) => [m.id, m]));
     const moved = after.modules.filter((m) => { const w = was.get(m.id); return w && (w.x !== m.x || w.y !== m.y) && w.params === m.params; }).length;
-    return moved > 0 ? `Moved ${moved === 1 ? '1 part' : `${moved} parts`} to make room` : '';
+    return moved > 0 ? `Moved ${moved === 1 ? '1 part' : `${moved} parts`} to make room${price}` : '';
   }
   return '';
 }

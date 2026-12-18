@@ -31,9 +31,25 @@ import { deriveConnectors, socketsFit, batteryPack, SOCKET_SIZE } from 'core/sys
 - The faceplate outside every section is the main plate at height 0.
 - A part whose CENTRE lies in a section sits at that section's height.
 - Sections never affect rules or price.
-- When the body's width or depth changes (size sliders, fit, auto-arrange, an add that grows the body) every section
-  rectangle is scaled by the same factor, and the layout report says so (`report.sectionsScaled`, and the message
-  ends "Panels resized to match."). Auto-arrange never creates, deletes or re-orders sections.
+- Sections move WITH THEIR PARTS (round 9, R5-3; `withScaledSections` in core/arrange does it, and the store runs it
+  on every change). A section's parts are the top parts whose centre lies in it before the change. Then:
+  - a drag or a nudge (one part moved, same body) leaves every section where it is (the part may change section);
+  - when all parts moved by one offset (size sliders keep the layout centred, a body grown at the left or back edge
+    shifts the board), every section shifts by that offset;
+  - after a relayout, a section whose parts all moved alike shifts with them; any other is rebuilt around its parts
+    (their bounds plus the margins it had), and overlaps are settled so every part stays in its own section;
+  - only sections at the body's edges stretch: one that touched an edge still reaches it and the new far edge;
+  - never scaled: a recessed fader panel keeps its size. Invariant (tested in core/round9.test.ts on the Performer,
+    FLX6 and Prime 4 styles): no part's `sectionAt` changes after a resize, an add, a bundle or auto-arrange.
+  The layout report says so when sections changed with a new body size (`report.sectionsScaled`, message ends
+  "Panels resized to match.").
+- Auto-arrange on a body whose sections are side-by-side columns (deck | mixer | deck, full depth) arranges each
+  column's parts on its own (a section inside a column, such as the fader panel, as its own block) and sets the
+  columns side by side again (`arrangeInSections`); otherwise it arranges as before and the sections follow. It never
+  creates, deletes or re-orders sections.
+- Adds never re-lay a real unit (`inspiredBy`) or a layout placed by hand (`build.handArranged`, set by drags and
+  moves, cleared by auto-arrange): free spot near its own deck or section, else the body grows at one edge, else
+  "No room here: make the body bigger or drag it where you want it" (R5-1).
 
 ### `chassis.endCaps?: 'none' | 'rails' | 'handles'` (default `'none'`)
 Black rails or grab handles on the left and right ends. Separate from `sideCheeks` (both may be set; cheeks are the
@@ -161,7 +177,7 @@ for (const m of resolved.modules) {
 | `setModuleFace(id, face)` | move a part to another face; refused (returns false, `lastLayout.message` says why) when its `ModuleDef.faces` does not allow it or the wall has no room. It lands in free space on that face |
 | `addModule(type, { face })` | add straight onto a wall (same permission check) |
 | `moveModule(id, x, y)` | keeps `face`; a wall part is clamped inside its wall |
-| `autoArrange()` | top parts as before; front and rear parts are laid in a row along their wall when they overlap or hang off it, otherwise left where they are; sections untouched (scaled only when the body size changes) |
+| `autoArrange()` | top parts as before (per column with `arrangeInSections` when the sections are columns); front and rear parts are laid in a row along their wall when they overlap or hang off it, otherwise left where they are; sections follow their parts (see above) |
 | `fitChassis()` | never ends narrower or lower than the wall parts need |
 
 Pure versions for tools and tests: `setModuleFaceInBuild(build, id, face)`, `cleanSections(list, chassis)` (core/sanitize),

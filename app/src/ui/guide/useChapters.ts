@@ -19,8 +19,9 @@ const order = (m: ResolvedModule): number => (m.placed.deck ?? 0) * 100 + (m.pla
  * The chapters of a build's flow that apply to what is on the board. Pure: Panel and the step share it.
  * `worked`: the chapters the person has worked through (guide/state `done`): a chapter is ticked only when its own
  * criterion holds, never just because it was opened or jumped past (R7-4).
+ * `keep`: the chapter that is open now. It is never dropped from the list while it is open (R5-12).
  */
-export function chaptersOf(flow: FlowDef, r: ResolvedBuild, worked: Record<string, true>): LiveChapter[] {
+export function chaptersOf(flow: FlowDef, r: ResolvedBuild, worked: Record<string, true>, keep?: string): LiveChapter[] {
   const key = r.build.id;
   const fromRealUnit = Boolean(r.build.inspiredBy);
   const out: LiveChapter[] = [];
@@ -31,8 +32,9 @@ export function chaptersOf(flow: FlowDef, r: ResolvedBuild, worked: Record<strin
       : def.widget === 'addon-kind' ? r.modules.length > 0
         : def.widget === 'sockets' || def.widget === 'body' || def.widget === 'finish' || def.widget === 'engraving' ? true
           : modules.length > 0;
-    // a build that follows a real unit only walks through what that unit has
-    if (fromRealUnit && !has) continue;
+    // a build that follows a real unit only walks through what that unit has; the open chapter stays in the list
+    // until the person leaves it, even when its last part was just removed (R5-12)
+    if (fromRealUnit && !has && def.id !== keep) continue;
     const visited = Boolean(worked[`${key}:${def.id}`]);
     out.push({ def, modules, done: def.done === 'visited' ? visited : has && visited });
   }
@@ -85,7 +87,7 @@ export function useChapters(): Chapters {
   const dir = useGuide((s) => s.dir);
   return useMemo(() => {
     const flow = flowFor(base);
-    const list = chaptersOf(flow, resolved, worked);
+    const list = chaptersOf(flow, resolved, worked, stored);
     const ids = [...list.map((c) => c.def.id), ALL_PARTS];
     const current = stored && ids.includes(stored) ? stored : ids[0];
     const index = ids.indexOf(current);

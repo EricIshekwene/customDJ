@@ -653,6 +653,12 @@ export interface Build {
   engravings: Engraving[];
   /** set when the build started from a real unit in the reference library. Shown only as "In the style of {brand} {model}". */
   inspiredBy?: { id: string; brand: string; model: string; approximate: boolean };
+  /**
+   * R5-1: true once a person placed parts by hand (a drag, a nudge, a move from the menu). Such a layout, like a real
+   * unit (`inspiredBy`), is never re-laid by an add: a new part takes a free spot, or the body grows at one edge, or
+   * the add is refused ("No room here: ..."). Auto arrange is the one action that re-lays it (and clears this).
+   */
+  handArranged?: boolean;
 }
 
 /* ------------------------------------------------------------------ */

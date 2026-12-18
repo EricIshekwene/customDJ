@@ -213,6 +213,36 @@ export function statusLine(v: Pick<Verdict, 'errors' | 'warnings' | 'suggestions
   return { text: extra ? `${main}, ${extra}` : main, main, extra };
 }
 
+/** What `checkWords` gives: the same words for the pill, the build-check sheet and the Review step. */
+export interface CheckWords {
+  /** "Playable, with limits" (the verdict's headline) */
+  headline: string;
+  /** "1 worth a look · 4 suggestions" (what the line says after the headline; '' when nothing) */
+  counts: string;
+  /** headline and counts in one line: "Playable, with limits · 1 worth a look · 4 suggestions" (the verdict's summary) */
+  line: string;
+  /** the short status: "Complete, 4 suggestions", "2 to fix, 1 worth a look", "With limits" (the verdict's status) */
+  status: string;
+}
+
+/**
+ * R5 round 9: ONE source of the build-check words for the pill, the sheet and Review, read from the verdict so they can
+ * never disagree. Never the word "issue": errors are "to fix", warnings "worth a look", info items "suggestions".
+ */
+export function checkWords(v: Pick<Verdict, 'errors' | 'warnings' | 'suggestions' | 'tone'> & Partial<Pick<Verdict, 'headline' | 'summary' | 'status'>> & { buildable?: boolean; issueCount?: number }): CheckWords {
+  const counts = [
+    v.errors > 0 ? `${v.errors} to fix` : '',
+    v.warnings > 0 ? `${v.warnings} worth a look` : '',
+    v.suggestions > 0 ? plural(v.suggestions, 'suggestion') : '',
+  ].filter(Boolean);
+  const fallback = v.errors > 0 ? HEADLINES.blocked : v.errors + v.warnings > 0 ? HEADLINES.check : v.tone === 'limits' ? HEADLINES.limits : HEADLINES.ok;
+  const headline = typeof v.headline === 'string' && v.headline.trim() ? v.headline.trim() : fallback;
+  const line = typeof v.summary === 'string' && v.summary.trim() ? v.summary.trim() : [headline, ...counts].join(' · ');
+  const rest = line.startsWith(headline) ? line.slice(headline.length).replace(/^\s*·\s*/, '') : counts.join(' · ');
+  const status = typeof v.status === 'string' && v.status.trim() ? v.status.trim() : statusLine(v).text;
+  return { headline, counts: rest, line, status };
+}
+
 /**
  * `status` is the wording the pill shows verbatim, from `statusLine` (see there for every case).
  *

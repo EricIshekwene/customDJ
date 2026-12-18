@@ -59,6 +59,9 @@ export const SOCKET_SIZE: Record<Connector, { w: number; h: number }> = {
   'midi-din': { w: 20, h: 18 },
 };
 
+/** room between two sockets on a wall, and between rows, mm */
+export const SOCKET_GAP = 6;
+
 export interface WallFit {
   /** height the tallest socket on this wall needs, mm (0 = no sockets here) */
   needed: number;
@@ -66,7 +69,18 @@ export interface WallFit {
   available: number;
   /** the socket that needs the most height */
   tallest: Connector | null;
+  /** R5-7: rows of sockets the wall height allows (1 or 2; 0 = no sockets here) */
+  rows: number;
+  /** R5-7: width the sockets need in that many rows (their cut-outs plus SOCKET_GAP between them), mm */
+  neededWidth: number;
+  /** R5-7: usable width of the wall, mm */
+  availableWidth: number;
+  /** height and width both fit */
   fits: boolean;
+  /** the sockets are tall enough for the wall (false = the body must be taller) */
+  heightFits: boolean;
+  /** the sockets fit along the wall (false = the body must be wider, or fewer sockets) */
+  widthFits: boolean;
 }
 export interface SocketsFit {
   /** every socket fits the wall it is on */
@@ -75,29 +89,56 @@ export interface SocketsFit {
   rear: WallFit;
   /** the smallest `chassis.height` (mm, whole) at which everything fits; equals the current height or less when it already does */
   minHeight: number;
+  /** R5-7: the smallest `chassis.width` (mm, whole) at which the sockets fit along their walls at the current height */
+  minWidth: number;
+}
+
+/** the widest row when `widths` are shared out over `rows` rows (largest first, each into the shorter row) */
+function rowWidth(widths: number[], rows: number): number {
+  const sums = new Array(Math.max(1, rows)).fill(0) as number[];
+  const counts = new Array(Math.max(1, rows)).fill(0) as number[];
+  for (const w of [...widths].sort((a, b) => b - a)) {
+    let k = 0;
+    for (let i = 1; i < sums.length; i++) if (sums[i] + counts[i] * SOCKET_GAP < sums[k] + counts[k] * SOCKET_GAP) k = i;
+    sums[k] += w; counts[k] += 1;
+  }
+  return Math.max(...sums.map((v, i) => v + Math.max(0, counts[i] - 1) * SOCKET_GAP));
 }
 
 /**
- * R4-15: is each wall tall enough for the sockets the system puts on it? A 10 mm body with a mains inlet and XLR
- * outputs is not. The rule that reports it belongs to the rules engine; `minHeight` is the height its fix should set.
+ * R4-15 and R5-7: do the sockets the system puts on each wall fit it? Height: the tallest socket against the wall's
+ * usable height (a 10 mm body with a mains inlet and XLR outputs does not fit). Width: the cut-outs side by side with
+ * SOCKET_GAP between them, in one row, or two rows when the wall is tall enough for two, against the wall's usable
+ * width. The rule fit.sockets reports it; `minHeight` and `minWidth` are what its fixes set.
  */
 export function socketsFit(build: Pick<Build, 'chassis' | 'system' | 'base'>): SocketsFit {
   const sockets = deriveConnectors(build.system, build.base);
-  const side = (face: 'front' | 'rear'): WallFit & { lost: number } => {
+  const side = (face: 'front' | 'rear'): WallFit & { lost: number; margin: number } => {
     const wall = wallSize(build.chassis, face);
     let needed = 0; let tallest: Connector | null = null;
+    const widths: number[] = [];
     for (const c of sockets) {
       if (c.face !== face) continue;
-      const h = SOCKET_SIZE[c.connector]?.h ?? 0;
-      if (h > needed) { needed = h; tallest = c.connector; }
+      const size = SOCKET_SIZE[c.connector];
+      if (!size) continue;
+      widths.push(size.w);
+      if (size.h > needed) { needed = size.h; tallest = c.connector; }
     }
+    const rows = widths.length === 0 ? 0 : widths.length > 1 && wall.height + 0.01 >= 2 * needed + SOCKET_GAP ? 2 : 1;
+    const neededWidth = rows ? rowWidth(widths, rows) : 0;
+    const heightFits = needed <= wall.height + 0.01;
+    const widthFits = neededWidth <= wall.width + 0.01;
     // what margins, an inset tray and a raised rear section take from (or add to) the shell height stays as it is when the shell grows
-    return { needed, available: wall.height, tallest, fits: needed <= wall.height + 0.01, lost: build.chassis.height - wall.height };
+    return {
+      needed, available: wall.height, tallest, rows, neededWidth, availableWidth: wall.width, heightFits, widthFits, fits: heightFits && widthFits,
+      lost: build.chassis.height - wall.height, margin: wall.fullWidth - wall.width,
+    };
   };
   const front = side('front'); const rear = side('rear');
   const minHeight = Math.max(0, Math.ceil(Math.max(front.needed ? front.needed + front.lost : 0, rear.needed ? rear.needed + rear.lost : 0) - 0.001));
-  const strip = ({ needed, available, tallest, fits }: WallFit): WallFit => ({ needed, available, tallest, fits });
-  return { fits: front.fits && rear.fits, front: strip(front), rear: strip(rear), minHeight };
+  const minWidth = Math.max(0, Math.ceil(Math.max(front.neededWidth ? front.neededWidth + front.margin : 0, rear.neededWidth ? rear.neededWidth + rear.margin : 0) - 0.001));
+  const strip = ({ needed, available, tallest, rows, neededWidth, availableWidth, heightFits, widthFits, fits }: WallFit): WallFit => ({ needed, available, tallest, rows, neededWidth, availableWidth, heightFits, widthFits, fits });
+  return { fits: front.fits && rear.fits, front: strip(front), rear: strip(rear), minHeight, minWidth };
 }
 
 /** hours of play a battery is sized for */

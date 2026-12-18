@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useBuilder } from '../core/store';
+import { checkWords } from '../core/rules';
 import { usePlay } from '../play/store';
 import type { Severity } from '../core/types';
 import { fixesOf, openIssue, useCheck } from './check';
@@ -56,25 +57,12 @@ function Ring({ score, tone }: { score: number; tone: Tone }) {
 }
 
 /**
- * The words of the build check, ONE source for the pill and the sheet (user test B10 / R7-5: the pill said "1 issue"
- * and "Complete" while the sheet said "1 worth a look" and "Playable, with limits"). Both read the verdict's own
- * `headline` and `summary` ("Playable, with limits · 1 worth a look · 4 suggestions"): the pill shows the headline and,
- * quieter, the counts after it; the sheet shows the whole line. Nothing is counted or reworded here.
+ * The words of the build check, ONE source for the pill, the sheet and the Review step (user test B10 / R7-5, round 9):
+ * core/rules `checkWords` reads the verdict's own `headline` and `summary` ("Playable, with limits · 1 worth a look ·
+ * 4 suggestions"). The pill shows the headline and, quieter, the counts after it; the sheet and Review show the whole
+ * line. Nothing is counted or reworded here, and the word "issue" never appears.
  */
-export function checkWords(v: RichVerdict): { headline: string; counts: string; line: string } {
-  const x = v as Extra;
-  const counts = [
-    v.errors > 0 ? `${v.errors} to fix` : '',
-    v.warnings > 0 ? `${v.warnings} worth a look` : '',
-    v.suggestions > 0 ? plural(v.suggestions, 'suggestion') : '',
-  ].filter(Boolean);
-  const fallback = !v.buildable ? 'Not playable yet' : v.issueCount > 0 ? 'Playable, with things to check' : 'Playable as is';
-  const headline = typeof x.headline === 'string' && x.headline.trim() ? x.headline.trim() : fallback;
-  const line = typeof x.summary === 'string' && x.summary.trim() ? x.summary.trim() : [headline, ...counts].join(' · ');
-  // the counts are whatever the line says after its headline, so the two can never disagree
-  const rest = line.startsWith(headline) ? line.slice(headline.length).replace(/^\s*·\s*/, '') : counts.join(' · ');
-  return { headline, counts: rest, line };
-}
+export { checkWords };
 
 export function BuildCheckPill() {
   const verdict = useCheck();

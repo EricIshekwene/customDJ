@@ -18,6 +18,7 @@ import { ALL_PARTS, singleDeck } from '../guide/flows';
 import { cancelFocus, focusStage, glowParts } from '../guide/focus';
 import { useGuide } from '../guide/state';
 import { useChapters } from '../guide/useChapters';
+import { MoreButton } from '../menu/MoreButton';
 
 /** The essentials for this base. `done` and `total` come from the build check, the same numbers the pill shows. */
 function Checklist({ items, issues, done, total }: { items: RichChecklistItem[]; issues: RichIssue[]; done: number; total: number }) {
@@ -180,6 +181,8 @@ function ModuleRow({ module, selected }: { module: ResolvedModule; selected: boo
           <button type="button" className="icon-btn" aria-label={`Duplicate ${def.name}`} title="Duplicate" onClick={() => duplicatePart(module)}><IconDuplicate size={16} /></button>
           <button type="button" className="icon-btn" data-danger aria-label={`Remove ${def.name}`} title="Remove" onClick={() => removeWithToast(placed.id)}><IconTrash size={16} /></button>
         </div>
+        {/* the same menu as a right-click on the part (Shift+F10 on the row too) */}
+        <MoreButton target={{ kind: 'part', id: placed.id }} name={def.name} />
         {/* a real button: it opens and closes this card every time (it used to be a picture beside the row's button) */}
         <button
           type="button" className="icon-btn card-toggle" aria-expanded={selected} aria-controls={`part-card-${placed.id}`}

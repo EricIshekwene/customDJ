@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { create } from 'zustand';
-import { EDGE_MARGIN, ENGRAVING_MARGIN, GRID, MODULE_GAP, autoArrange, findFreeSpot, fitChassis, fitChassisRaw, joinFaces, layoutReport, overLimits, sameLayout, settleWalls, snap, topOnly, tryArrange, wallSpot, withScaledSections } from './arrange';
+import { EDGE_MARGIN, ENGRAVING_MARGIN, GRID, MODULE_GAP, arrangeInSections, autoArrange, findFreeSpot, fitChassis, fitChassisRaw, joinFaces, layoutReport, overLimits, sameLayout, settleWalls, snap, topOnly, tryArrange, wallSpot, withScaledSections } from './arrange';
 import type { LayoutReport } from './arrange';
 import { BEVEL_LIMITS, MAX_OVERALL_HEIGHT, REAR_LEGS, TILT_LIMITS, maxTilt, tiltForRise, FULL_MESSAGE, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, SIZE_LIMITS, clampToSurface, defaultChassis, emptyBuild, engravingLimits, faceAllowed, faceOf, onTopSurface, sameSurface, shortName, surfaceInfo, surfaceOf, uid, wallSize } from './defaults';
 import { priceBuild } from './pricing/engine';
@@ -8,7 +8,7 @@ import { addCost, addCostNote, dropLanding, growText, partName, placeTidy, tidie
 import type { AddCost } from './place';
 import { getModuleDef } from './registry';
 import { rectsOverlap, resolveBuild, resolveModule } from './resolve';
-import { cleanSections, sanitizeBuild, sanitizeBuildReport, settleEngravings } from './sanitize';
+import { cleanSections, sanitizeBuild, sanitizeBuildReport, settleEngravings, upgradeBuild } from './sanitize';
 import { engravingRect, setFixVetter, validate } from './rules';
 import { buildFromTemplate } from './templates';
 import { deckSymmetry, isTidy, paramMakingRoom, scopeOf, withDeckSymmetry } from './room';
@@ -140,13 +140,19 @@ export interface BuilderState {
    * report of the last layout action (auto-arrange, fit, fix, add, duplicate, a finished drag), for a toast;
    * `tidied` = an add arranged the whole layout; `drag` + `moved` (the part's name) = a part was dragged to a new place
    */
-  lastLayout: (LayoutReport & { tidied?: boolean; drag?: boolean; moved?: string; engravingsMoved?: number }) | null;
+  lastLayout: (LayoutReport & { tidied?: boolean; drag?: boolean; moved?: string; engravingsMoved?: number; styleCleared?: boolean }) | null;
 
   // history
   /** push the current build on the undo stack once, before a series of transient updates (drag, slider scrub) */
   beginGesture(): void;
   /** close the gesture opened by beginGesture(); if the build ended up exactly where it started, the undo entry is removed again */
   endGesture(): void;
+  /**
+   * R5-5: run several store actions (adds, removals, deck or channel counts, param changes) as ONE history entry, so
+   * one Undo gives back the build exactly as it was before `fn`. Nested batches join the outer one. Returns what `fn`
+   * returns. Nothing is recorded when the build ends up unchanged. `lastLayout` is whatever the last action inside set.
+   */
+  batch<T>(fn: () => T): T;
   undo(): void;
   redo(): void;
 
@@ -178,7 +184,8 @@ function loadSaved(): Build | null {
   try {
     const raw = storage()?.getItem(STORAGE_KEY);
     if (!raw) return null;
-    return sanitizeBuild(JSON.parse(raw));
+    const b = sanitizeBuild(JSON.parse(raw));
+    return b ? upgradeBuild(b) : null;
   } catch { return null; }
 }
 
@@ -342,6 +349,18 @@ export const NO_ROOM_MESSAGE = 'No room left. The body is at its largest size.';
 export const NO_ROOM_HERE_MESSAGE = 'No room here. Drop on a free area.';
 export const FIX_REFUSED_MESSAGE = 'That fix would not help here';
 export const FACE_REFUSED_MESSAGE = 'This part cannot sit on that side of the body.';
+/** R5-1: an add to a layout someone arranged (a real unit, a hand-laid board) found no free spot and the body cannot grow */
+export const NO_ROOM_KEEP_MESSAGE = 'No room here: make the body bigger or drag it where you want it';
+/** a free spot this far (mm) from where the part belongs still counts as "local" on a hand-arranged layout */
+const KEEP_REACH = 160;
+/**
+ * R5-1: true when an add must keep every part where it is: the build is a real unit (`inspiredBy`) or a person placed
+ * parts by hand (`handArranged`, set by drags and moves), i.e. the layout is not the arranger's own. Such a layout is
+ * never re-laid by an add: the new part takes the tidy-place spot only when it is free, else a free spot near its own
+ * deck or section, else the body grows at one edge (the drop path's grow), else the add is refused
+ * (NO_ROOM_KEEP_MESSAGE, or NO_ROOM_MESSAGE at the size limit).
+ */
+export const keepsLayout = (b: Build): boolean => !!b.inspiredBy || !!b.handArranged;
 export const WALL_FULL_MESSAGE = 'No room on that side of the body. Make the body taller or wider, or move a part.';
 export { FULL_MESSAGE };
 /** true when the build holds as many parts as a build can (MAX_MODULES): every add is refused with FULL_MESSAGE */
@@ -400,7 +419,7 @@ export function addModuleToBuild(b: Build, type: string, opts: AddModuleOptions 
   if (opts.face === 'front' || opts.face === 'rear') return addToWall(b, type, opts, opts.face);
   // the faceplate is its own surface: parts on the walls take no part in the placement and are put back after
   const top = topOnly(b);
-  const res = addToTop(top, type, opts);
+  const res = addToTop(top, type, opts, keepsLayout(b));
   if (!res) return null;
   return { ...res, build: withScaledSections(b, top === b ? res.build : joinFaces(b, res.build)) };
 }
@@ -416,7 +435,22 @@ function addToWall(b: Build, type: string, opts: AddModuleOptions, face: 'front'
   return { build: { ...b, modules: [...b.modules, part] }, id };
 }
 
-function addToTop(b: Build, type: string, opts: AddModuleOptions & { near?: { x: number; y: number } } = {}): { build: Build; id: string; tidied?: boolean } | null {
+/** every part of `before` sits in `after` at the same place relative to the others (the whole board may shift by one offset) */
+function keepsPlaces(before: Build, after: Build): boolean {
+  const at = new Map(after.modules.map((m) => [m.id, m]));
+  let dx: number | null = null; let dy = 0;
+  for (const m of before.modules) {
+    const n = at.get(m.id);
+    if (!n || n.rot !== m.rot) return false;
+    if (dx === null) { dx = n.x - m.x; dy = n.y - m.y; continue; }
+    if (Math.abs(n.x - m.x - dx) > 0.01 || Math.abs(n.y - m.y - dy) > 0.01) return false;
+  }
+  return true;
+}
+
+function addToTop(b: Build, type: string, opts: AddModuleOptions & { near?: { x: number; y: number } } = {}, keep = false): { build: Build; id: string; tidied?: boolean } | null {
+  // R5-1: a layout somebody arranged is never re-laid: the tidy-place search may only put the part in a free spot
+  if (keep && (opts.near || (opts.x !== undefined && opts.y !== undefined))) return addKeeping(b, type, opts);
   const r = resolveBuild(b);
   const plan = planAdd(b, type, opts, r);
   if (!plan) return null;
@@ -428,10 +462,62 @@ function addToTop(b: Build, type: string, opts: AddModuleOptions & { near?: { x:
     if (!at) return null;
     return { build: { ...at.build, modules: [...at.build.modules, { ...draft, x: at.x, y: at.y }] }, id };
   }
-  const local = localAdd(b, r, plan, { ...draft }, opts.near);
+  const local0 = localAdd(b, r, plan, { ...draft }, opts.near);
+  // on a kept layout the local rule counts only when it moved nothing (no strips shifted over, no re-arrange)
+  const local = keep && local0 && !keepsPlaces(b, local0) ? null : local0;
   if (opts.near) return local ? { build: local, id } : null;
-  const placed = placeTidy(b, draft, local);
-  return placed ? { build: placed.build, id, tidied: placed.tidied } : null;
+  const placed = placeTidy(b, draft, local, keep);
+  if (placed) return { build: placed.build, id, tidied: placed.tidied };
+  return keep ? addKeeping(b, type, opts) : null;
+}
+
+/**
+ * R5-1: an add that moves no part that is already there (a real unit, a hand-arranged board). The new part goes to
+ * the free spot nearest to where it belongs (its own deck's column, beside its channel strips, near the other shared
+ * parts; or `near`), then the body grows at the edge nearest to that place, as a drop there would; at the size limit
+ * any free spot on the body is taken; else null (NO_ROOM_KEEP_MESSAGE). When the body grows at the left or back edge
+ * every part keeps its place relative to the others (the whole board shifts by the same amount).
+ */
+function addKeeping(b: Build, type: string, opts: AddModuleOptions & { near?: { x: number; y: number } } = {}): { build: Build; id: string } | null {
+  const r = resolveBuild(b);
+  const plan = planAdd(b, type, opts, r);
+  if (!plan) return null;
+  const { def, deck, channel, params, mirrored, w, h } = plan;
+  const id = uid('m');
+  const draft: PlacedModule = { id, type, x: 0, y: 0, rot: 0, params, deck, channel, mirrored };
+  const put = (base: Build, x: number, y: number): { build: Build; id: string } => ({ build: { ...base, modules: [...base.modules, { ...draft, x, y }] }, id });
+  if (opts.x !== undefined && opts.y !== undefined && Number.isFinite(opts.x) && Number.isFinite(opts.y)) {
+    const at = dropLanding(b, r, w, h, opts.x, opts.y);
+    return at ? put(at.build, at.x, at.y) : null;
+  }
+  const { width, depth } = b.chassis;
+  const all = r.modules.map((m) => m.bounds);
+  const free = (x: number, y: number, gap: number): boolean => !all.some((o) => rectsOverlap({ x, y, w, h }, o, gap - 0.01));
+  const inBody = (x: number, y: number): boolean => x >= EDGE_MARGIN - 0.01 && y >= EDGE_MARGIN - 0.01 && x + w <= width - EDGE_MARGIN + 0.01 && y + h <= depth - EDGE_MARGIN + 0.01;
+  // where it belongs: the local rule's spot (it may lie outside the body: then the body grows towards it)
+  let want: { x: number; y: number };
+  if (opts.near) want = { x: opts.near.x - w / 2, y: opts.near.y - h / 2 };
+  else if (def.scope === 'deck') want = deckSpot(r, type, deck ?? 1, w, h);
+  else {
+    const strips = r.modules.filter((m) => m.def.scope === 'channel').sort((a, c) => (a.placed.channel ?? 1) - (c.placed.channel ?? 1));
+    const before = def.scope === 'channel' ? strips.filter((m) => (m.placed.channel ?? 1) <= (channel ?? 1)).pop() : undefined;
+    const kin = r.modules.filter((m) => (def.scope === 'channel' ? m.def.scope === 'channel' : m.def.scope === 'global'));
+    if (before) want = { x: before.bounds.x + before.bounds.w + MODULE_GAP, y: before.bounds.y + before.bounds.h - h };
+    else if (kin.length) want = { x: kin.reduce((s, m) => s + m.bounds.x + m.bounds.w / 2, 0) / kin.length - w / 2, y: kin.reduce((s, m) => s + m.bounds.y + m.bounds.h / 2, 0) / kin.length - h / 2 };
+    else want = { x: width / 2 - w / 2, y: depth / 2 - h / 2 };
+  }
+  want = { x: snap(want.x), y: snap(want.y) };
+  // 1. that spot, or the free spot nearest to it, on the body as it is
+  for (const gap of [MODULE_GAP, MODULE_GAP / 2]) if (inBody(want.x, want.y) && free(want.x, want.y, gap)) return put(b, want.x, want.y);
+  const centreOf = { x: want.x + w / 2, y: want.y + h / 2 };
+  const near = findFreeSpot(r, w, h, undefined, centreOf);
+  const nearOk = inBody(near.x, near.y) && free(near.x, near.y, 0);
+  if (nearOk && Math.hypot(near.x - want.x, near.y - want.y) <= KEEP_REACH) return put(b, near.x, near.y);
+  // 2. the body grows at the edge nearest to where the part belongs
+  const grown = dropLanding(b, r, w, h, want.x, want.y, EDGE_MARGIN, true);
+  if (grown) return put(grown.build, grown.x, grown.y);
+  // 3. the body is as large as it gets: any free spot on it still moves nothing
+  return nearOk ? put(b, near.x, near.y) : null;
 }
 
 /** The older, local rule: own deck column, in order beside the channel strips, near the other shared parts. */
@@ -496,7 +582,7 @@ export function addBundleToBuild(b: Build, parts: Array<{ type: string; params?:
     cur = res.build; ids.push(res.id); tidied = tidied || !!res.tidied;
   }
   if (ids.length === 0) return null;
-  if (!tidied && !block && (cur.chassis.width > b.chassis.width || cur.chassis.depth > b.chassis.depth)) {
+  if (!tidied && !block && !keepsLayout(b) && (cur.chassis.width > b.chassis.width || cur.chassis.depth > b.chassis.depth)) {
     const tidy = tryArrange(cur);
     if (tidy && cur.chassis.width * cur.chassis.depth > tidy.chassis.width * tidy.chassis.depth * 1.1) { cur = tidy; tidied = true; }
   }
@@ -716,7 +802,7 @@ export function duplicateInBuild(b: Build, id: string): { build: Build; id: stri
  * the edges (the new space, or the space taken away, is shared between both sides) instead of all of it landing on
  * one side. A pure shift cannot make parts overlap. Scrubbing a size slider up and back down ends where it started.
  */
-export function withChassis(b: Build, patch: Partial<Chassis>, origin?: Chassis): Build {
+export function withChassis(b: Build, patch: Partial<Chassis>, origin?: Build | Chassis): Build {
   const next = withChassisTop(b, patch);
   if (next === b) return b;
   // faceplate panels scale with the body (from `origin`, the body as a slider scrub began, when given); wall parts stay on their wall
@@ -1150,6 +1236,26 @@ function keepEngravings(before: Build, made: Build): Build {
   return settleEngravings(engravingsToTop(before, made).build);
 }
 
+/** the ids of a real unit's own parts, per `inspiredBy` object (the parts the build had when it was first seen) */
+const ownParts = new WeakMap<object, Set<string>>();
+/**
+ * R4-14: when fewer than a third of the unit's own parts remain, `inspiredBy` is cleared (the layout then counts as
+ * placed by hand, `handArranged`) and the message says so. Own parts are the parts the build had when this store
+ * first saw its `inspiredBy` (a load, a start from the library, a reload). null when nothing changes.
+ */
+export function styleLeft(before: Build, after: Build): { build: Build; message: string } | null {
+  const ref = after.inspiredBy;
+  if (!ref || before.inspiredBy !== ref) return null;
+  let own = ownParts.get(ref);
+  if (!own) { own = new Set(before.modules.map((m) => m.id)); ownParts.set(ref, own); }
+  if (own.size === 0) return null;
+  const left = after.modules.filter((m) => own!.has(m.id)).length;
+  if (left * 3 >= own.size) return null;
+  const next: Build = { ...after, handArranged: true };
+  delete next.inspiredBy;
+  return { build: next, message: `No longer in the style of the ${ref.brand} ${ref.model}: fewer than a third of its parts are left` };
+}
+
 export const useBuilder = create<BuilderState>((set, get) => {
   /** apply a build change, recording history unless transient */
   const commit = (fn: (b: Build) => Build, transient = false): void => {
@@ -1158,16 +1264,22 @@ export const useBuilder = create<BuilderState>((set, get) => {
     if (made === build) return;
     // whatever changed the body size, the faceplate panels follow it (a no-op when the action already did it);
     // engravings of a part that is gone move to the top panel, the others stay on their own surface
-    const next = keepEngravings(build, withScaledSections(build, made));
+    let next = keepEngravings(build, withScaledSections(build, made));
+    // R4-14: a real unit with fewer than a third of its own parts left is no longer "in the style of" it
+    const style = transient ? null : styleLeft(build, next);
+    if (style) next = style.build;
     save(next);
     if (transient) { set({ build: next }); return; }
     // an open gesture that has not changed anything yet already put this build on the stack: reuse that entry
     const reuse = gesture !== null && gesture.base === build && past[past.length - 1] === build;
     gesture = null;
     set({ build: next, past: reuse ? past : [...past.slice(-HISTORY_LIMIT + 1), build], future: [], gestureOpen: false });
+    if (style) set({ lastLayout: { ...layoutReport(build, next), changed: true, styleCleared: true, message: style.message } });
   };
   /** the build as it was when beginGesture() ran, and the redo stack it cleared */
   let gesture: { base: Build; future: Build[] } | null = null;
+  /** depth of open batch() calls: the outermost one rewrites the history to one entry when it closes */
+  let batchDepth = 0;
   /** returns the same build object when the module is missing or fn changed nothing */
   const patchModule = (b: Build, id: string, fn: (m: PlacedModule) => PlacedModule): Build => {
     let changed = false;
@@ -1222,15 +1334,17 @@ export const useBuilder = create<BuilderState>((set, get) => {
       set((s) => ({ selectedModuleId: null, selectedEngravingId: null, frameNonce: s.frameNonce + 1 }));
     },
     loadBuild: (build) => {
-      const { build: safe, changes } = sanitizeBuildReport(build);
-      if (!safe) { const notes = ['This is not a build code this app can read.']; set({ loadNotes: notes }); return notes; }
+      const { build: read, changes } = sanitizeBuildReport(build);
+      if (!read) { const notes = ['This is not a build code this app can read.']; set({ loadNotes: notes }); return notes; }
+      const safe = upgradeBuild(read);
       commit(() => safe);
       set((s) => ({ selectedModuleId: null, selectedEngravingId: null, frameNonce: s.frameNonce + 1, loadNotes: changes }));
       return changes;
     },
     startFrom: (build) => {
-      const safe = sanitizeBuild(build);
-      if (!safe) return;
+      const read = sanitizeBuild(build);
+      if (!read) return;
+      const safe = upgradeBuild(read);
       commit(() => safe);
       set((s) => ({ selectedModuleId: null, selectedEngravingId: null, hoveredModuleId: null, highlightModuleIds: [], lastLayout: null, frameNonce: s.frameNonce + 1 }));
     },
@@ -1260,7 +1374,8 @@ export const useBuilder = create<BuilderState>((set, get) => {
       // refused: the build is full, the part may not sit on that wall or the wall is full, or the body is as large as it gets
       else if (getModuleDef(type)) {
         const wall = opts?.face === 'front' || opts?.face === 'rear';
-        const message = isFull(before) ? FULL_MESSAGE : wall ? (faceAllowed(getModuleDef(type), opts!.face!) ? WALL_FULL_MESSAGE : FACE_REFUSED_MESSAGE) : NO_ROOM_MESSAGE;
+        const atLimit = before.chassis.width >= SIZE_LIMITS.width[1] - GRID && before.chassis.depth >= SIZE_LIMITS.depth[1] - GRID;
+        const message = isFull(before) ? FULL_MESSAGE : wall ? (faceAllowed(getModuleDef(type), opts!.face!) ? WALL_FULL_MESSAGE : FACE_REFUSED_MESSAGE) : keepsLayout(before) && !atLimit ? NO_ROOM_KEEP_MESSAGE : NO_ROOM_MESSAGE;
         set({ lastLayout: { ...layoutReport(before, before), refused: true, message } });
       }
       return newId;
@@ -1291,7 +1406,8 @@ export const useBuilder = create<BuilderState>((set, get) => {
       if (get().selectedModuleId === id) set({ selectedModuleId: null });
       // nothing is asked: the part's engravings went to the top panel (commit did it), and the report says so
       const gone = engravingsToTop(before, { ...before, modules: get().build.modules });
-      if (gone.moved && get().build !== before) set({ lastLayout: { ...layoutReport(before, get().build), changed: true, engravingsMoved: gone.moved, message: engravingsMovedMessage(gone.moved, gone.from) } });
+      const styleNote = get().lastLayout?.styleCleared && before.inspiredBy && !get().build.inspiredBy ? `${get().lastLayout!.message}. ` : '';
+      if (gone.moved && get().build !== before) set({ lastLayout: { ...layoutReport(before, get().build), changed: true, engravingsMoved: gone.moved, message: `${styleNote}${engravingsMovedMessage(gone.moved, gone.from)}`, ...(styleNote ? { styleCleared: true } : {}) } });
     },
     duplicateModule: (id) => {
       let newId: string | null = null;
@@ -1312,7 +1428,11 @@ export const useBuilder = create<BuilderState>((set, get) => {
     },
     // only x and y change: `face` (and everything else) is kept; a wall part stays inside its wall
     moveModule: (id, x, y, transient) =>
-      commit((b) => patchModule(b, id, (m) => { const at = moveTarget(b, m, x, y); return m.x === at.x && m.y === at.y ? m : { ...m, x: at.x, y: at.y }; }), transient),
+      commit((b) => {
+        const next = patchModule(b, id, (m) => { const at = moveTarget(b, m, x, y); return m.x === at.x && m.y === at.y ? m : { ...m, x: at.x, y: at.y }; });
+        // a part placed by hand: from now on an add never re-lays this layout (R5-1); a drag marks it when it ends
+        return next === b || transient || next.handArranged ? next : { ...next, handArranged: true };
+      }, transient),
     rotateModule: (id) =>
       commit((b) => patchModule(b, id, (m) => ({ ...m, rot: ((m.rot + 90) % 360) as PlacedModule['rot'] }))),
     setModuleParam: (id, key, value, transient) =>
@@ -1384,11 +1504,11 @@ export const useBuilder = create<BuilderState>((set, get) => {
     setSections: (sections, transient) => commit((b) => withSections(b, sections), transient),
 
     // during a slider scrub the panels are scaled from the body as the scrub began, so up and back ends where it started
-    setChassis: (patch, transient) => commit((b) => withChassis(b, patch, gesture?.base.chassis), transient),
+    setChassis: (patch, transient) => commit((b) => withChassis(b, patch, gesture?.base), transient),
     setSlimness: (v, transient) => commit((b) => settleWalls(slimBuild(b, v)), transient),
     setTilt: (deg, transient) => {
       const before = get().build;
-      commit((b) => withChassis(b, { tilt: Math.round(clampNum(Number.isFinite(deg) ? deg : 0, TILT_LIMITS[0], TILT_LIMITS[1]) * 2) / 2 }, gesture?.base.chassis), transient);
+      commit((b) => withChassis(b, { tilt: Math.round(clampNum(Number.isFinite(deg) ? deg : 0, TILT_LIMITS[0], TILT_LIMITS[1]) * 2) / 2 }, gesture?.base), transient);
       const room = maxTilt(before.chassis);
       if (!transient && deg > room + 0.01) set({ lastLayout: { ...layoutReport(before, get().build), message: `Tilt limited to ${room}° so the rear edge stays under ${MAX_OVERALL_HEIGHT} mm` } });
     },
@@ -1397,7 +1517,7 @@ export const useBuilder = create<BuilderState>((set, get) => {
     setFeet: (patch, transient) => commit((b) => withChassis(b, {
       ...(patch.style !== undefined ? { feet: patch.style === 'wedge' || patch.style === 'tall' ? patch.style : 'round' } : {}),
       ...(typeof patch.height === 'number' && Number.isFinite(patch.height) ? { feetHeight: clampNum(Math.round(patch.height), 0, 30) } : {}),
-    }, gesture?.base.chassis), transient),
+    }, gesture?.base), transient),
     setRaisedRear: (patch, transient) => commit((b) => {
       const p: Partial<Chassis> = {};
       if (typeof patch.rise === 'number' && Number.isFinite(patch.rise)) p.rearRise = clampNum(Math.round(patch.rise), 0, 80);
@@ -1405,11 +1525,11 @@ export const useBuilder = create<BuilderState>((set, get) => {
       if (patch.shape === 'wedge' || patch.shape === 'step') p.rearRiseShape = patch.shape;
       // a rise with no depth yet shows nothing: give it the usual third of the body
       if ((p.rearRise ?? 0) > 0 && !((p.rearRiseDepth ?? b.chassis.rearRiseDepth ?? 0) > 0)) p.rearRiseDepth = 0.3;
-      return withChassis(b, p, gesture?.base.chassis);
+      return withChassis(b, p, gesture?.base);
     }, transient),
     setEndCaps: (kind) => commit((b) => withChassis(b, { endCaps: kind === 'rails' || kind === 'handles' ? kind : 'none' })),
-    setCorner: (mm, transient) => commit((b) => withChassis(b, { corner: clampNum(Number.isFinite(mm) ? Math.round(mm) : b.chassis.corner, 0, 60) }, gesture?.base.chassis), transient),
-    setBevel: (mm, transient) => commit((b) => withChassis(b, { bevel: Number.isFinite(mm) ? mm : 0 }, gesture?.base.chassis), transient),
+    setCorner: (mm, transient) => commit((b) => withChassis(b, { corner: clampNum(Number.isFinite(mm) ? Math.round(mm) : b.chassis.corner, 0, 60) }, gesture?.base), transient),
+    setBevel: (mm, transient) => commit((b) => withChassis(b, { bevel: Number.isFinite(mm) ? mm : 0 }, gesture?.base), transient),
     setSectionPreset: (preset) => commit((b) => presetSections(b, preset)),
     setSkin: (patch, transient) => commit((b) => withSkin(b, patch), transient),
     setLook: (patch, transient) => commit((b) => (patchIsNoop(b.look, patch) ? b : { ...b, look: { ...b.look, ...patch } }), transient),
@@ -1479,11 +1599,15 @@ export const useBuilder = create<BuilderState>((set, get) => {
     autoArrange: () => {
       let tooBig = false;
       const report = layoutAction((b) => {
-        let next = tryArrange(b);
+        // R5-3: panels side by side keep their own parts: each is arranged on its own when that works
+        let next = arrangeInSections(b) ?? tryArrange(b);
         if (!next) { tooBig = true; return b; }
         // auto-arrange mirrors the right-hand decks; a board set to "Same both sides" stays that way (R7-3)
         if (deckSymmetry(b) === 'same' && deckSymmetry(next) !== 'same') { const same = withDeckSymmetry(next, 'same'); if (same.ok) next = same.build; }
-        return sameLayout(b, next) ? b : next;
+        if (sameLayout(b, next)) return b;
+        // the arranger laid it out: adds may tidy it again (R5-1)
+        if (next.handArranged) { next = { ...next }; delete next.handArranged; }
+        return next;
       });
       if (!tooBig) return report;
       const no: LayoutReport = { ...report, changed: false, refused: true, message: 'These parts do not fit in the largest body. The layout was left as it is.' };
@@ -1518,11 +1642,31 @@ export const useBuilder = create<BuilderState>((set, get) => {
       const changed = ours && build !== g.base && JSON.stringify(build) !== JSON.stringify(g.base);
       // a committed drag: say which part went where, for the toast (in the same update that closes the gesture)
       const drag = changed ? dragReport(g.base, build) : null;
-      if (get().gestureOpen || drag) set({ gestureOpen: false, ...(drag ? { lastLayout: drag } : {}) });
+      // a part dragged to a new place: the layout is now arranged by hand (R5-1)
+      const marked = drag && !build.handArranged ? { ...build, handArranged: true } : null;
+      if (marked) save(marked);
+      if (get().gestureOpen || drag) set({ gestureOpen: false, ...(drag ? { lastLayout: drag } : {}), ...(marked ? { build: marked } : {}) });
       if (!g || !ours || changed) return;
       // nothing changed: take the entry back and restore the redo stack
       if (build !== g.base) save(g.base);
       set({ build: g.base, past: past.slice(0, -1), future: g.future });
+    },
+    batch: (fn) => {
+      if (batchDepth > 0) return fn();
+      const { build: base, past, future } = get();
+      batchDepth += 1;
+      try {
+        return fn();
+      } finally {
+        batchDepth -= 1;
+        const after = get().build;
+        const changed = after !== base && JSON.stringify(after) !== JSON.stringify(base);
+        if (changed) set({ past: [...past.slice(-HISTORY_LIMIT + 1), base], future: [], gestureOpen: false });
+        else {
+          if (after !== base) save(base);
+          set({ build: base, past, future, gestureOpen: false, ...liveSelection(base) });
+        }
+      }
     },
     undo: () => {
       gesture = null;
@@ -1565,15 +1709,69 @@ export function useResolved(): ResolvedBuild {
   return useMemo(() => resolveBuild(build), [build]);
 }
 
+/* ---------- the build check: listed at once, offered fixes checked lazily (R5-6) ---------- */
+
+type RichVerdict = ReturnType<typeof validate>;
+/** vetted verdicts by build fingerprint (the build's JSON), newest last; a few are enough for undo and redo */
+const vetted = new Map<string, RichVerdict>();
+const VET_CACHE = 24;
+const fingerprints = new WeakMap<Build, string>();
+const fingerprint = (b: Build): string => {
+  let f = fingerprints.get(b);
+  if (f === undefined) { f = JSON.stringify(b); fingerprints.set(b, f); }
+  return f;
+};
+/** the verdict with every offered fix checked (each fix that would be refused taken off), if it was already worked out */
+export function cachedVettedVerdict(b: Build): RichVerdict | undefined {
+  return vetted.get(fingerprint(b));
+}
+/** the verdict with every offered fix checked: from the cache, or worked out now and remembered by build fingerprint */
+export function vettedVerdict(r: ResolvedBuild): RichVerdict {
+  const key = fingerprint(r.build);
+  let v = vetted.get(key);
+  if (v) { vetted.delete(key); vetted.set(key, v); return v; }
+  v = validate(r, { vet: true });
+  vetted.set(key, v);
+  while (vetted.size > VET_CACHE) vetted.delete(vetted.keys().next().value as string);
+  return v;
+}
+/** the quick verdict (no fix check): the list, the counts, the status and the checklist, which are the same either way */
+export function quickVerdict(r: ResolvedBuild): RichVerdict {
+  return cachedVettedVerdict(r.build) ?? validate(r, { vet: false });
+}
+
+type Idle = (cb: () => void, opts?: { timeout: number }) => number;
+const idle = (cb: () => void): (() => void) => {
+  const g = globalThis as unknown as { requestIdleCallback?: Idle; cancelIdleCallback?: (h: number) => void };
+  if (typeof g.requestIdleCallback === 'function') { const h = g.requestIdleCallback(cb, { timeout: 1200 }); return () => g.cancelIdleCallback?.(h); }
+  const h = setTimeout(cb, 120);
+  return () => clearTimeout(h);
+};
+
 /**
  * The verdict of the current build, with every field the UI needs (status, issueCount, suggestions, done, total,
- * issue.level / step / fixes). While a drag or a slider scrub is running the offered fixes are not re-checked on
- * every frame; they are checked once when the gesture ends.
+ * issue.level / step / fixes). R5-6: listed at once without checking the offered fixes (a few ms even on the largest
+ * units); the fixes are checked in idle time (never during a drag or a slider scrub) and the verdict is replaced by the
+ * checked one, cached by build fingerprint so undo, redo and a re-render cost nothing. Words and counts never change
+ * between the two; only a fix that would be refused disappears (its item then says how to do it by hand).
  */
-export function useVerdict(): ReturnType<typeof validate> {
+export function useVerdict(): RichVerdict {
   const r = useResolved();
   const busy = useBuilder((s) => s.dragging || s.gestureOpen);
-  return useMemo(() => validate(r, { vet: !busy }), [r, busy]);
+  const quick = useMemo(() => quickVerdict(r), [r]);
+  const [late, setLate] = useState<{ build: Build; v: RichVerdict } | null>(null);
+  useEffect(() => {
+    if (busy || cachedVettedVerdict(r.build)) return undefined;
+    return idle(() => setLate({ build: r.build, v: vettedVerdict(r) }));
+  }, [r, busy]);
+  return late && late.build === r.build ? late.v : quick;
+}
+
+/** the verdict with every offered fix checked now (cached): for the build-check sheet when it opens and for Review */
+export function useVettedVerdict(): RichVerdict {
+  const r = useResolved();
+  const busy = useBuilder((s) => s.dragging || s.gestureOpen);
+  return useMemo(() => (busy ? quickVerdict(r) : vettedVerdict(r)), [r, busy]);
 }
 
 export function usePrice(): PriceBreakdown {
