@@ -118,7 +118,25 @@ export function keepOnSurface(s: { w: number; h: number; round?: boolean }, e: P
   return { x: Math.round(p.x * 2) / 2, y: Math.round(p.y * 2) / 2 };
 }
 
-interface QuickSpot { id: string; label: string; x: number; y: number }
+interface QuickSpot {
+  id: string; label: string; x: number; y: number;
+  /** FIX16 (P3): why the spot is not where its name says ("Moved left to clear the sockets"); shown under the chips */
+  why?: string;
+}
+
+/**
+ * FIX16 (P3, user test): a quick spot that had to give way says so, in the surface's own left/right/up/down (the
+ * chips' words): "Moved left to clear the sockets". '' when it sits where its name says (within 2 mm).
+ */
+export function spotWhy(build: Build, surface: EngravingSurface, asked: { x: number; y: number }, got: { x: number; y: number }, box: { w: number; h: number }, except?: string): string {
+  const dx = got.x - asked.x, dy = got.y - asked.y;
+  if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return '';
+  const rect = { x: asked.x - box.w / 2 - 3, y: asked.y - box.h / 2 - 3, w: box.w + 6, h: box.h + 6 };
+  const hit = surfaceObstacles(build, surface, { engravings: true }).find((o) => o.engravingId !== except
+    && rect.x < o.x + o.w && o.x < rect.x + rect.w && rect.y < o.y + o.h && o.y < rect.y + rect.h);
+  const way = Math.abs(dx) >= Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
+  return `Moved ${way} to clear ${hit ? hit.label : 'what is there'}`;
+}
 /**
  * Quick positions on a surface, in that surface's own words. Off the top panel each one is the clear spot nearest to
  * it (never on the sockets, a wall part, a control, the end caps or a jog's centre display, R10-4); a jog or platter
@@ -129,7 +147,9 @@ function quickSpots(build: Build, s: SurfaceInfo, e: Engraving, wheel: { x: numb
   const box = engravingFootprint(e);
   const at = (id: string, label: string, x: number, y: number): QuickSpot => {
     const p = keepOnSurface(s, { ...e, x, y });
-    return { id, label, ...(clearSpot(build, s.surface, box.w, box.h, p, e.id) ?? p) };
+    const got = clearSpot(build, s.surface, box.w, box.h, p, e.id) ?? p;
+    const why = spotWhy(build, s.surface, p, got, box, e.id);
+    return { id, label, ...got, ...(why ? { why } : {}) };
   };
   let list: QuickSpot[];
   if (s.round) {
@@ -355,9 +375,14 @@ function EngravingCard({ engraving, selected, surfaces }: { engraving: Engraving
                 <div className="spot-row">
                   <div className="spot-chips" role="group" aria-label="Quick places">
                     {spots.map((sp) => (
-                      <button key={sp.id} type="button" className="chip" aria-pressed={Math.abs(engraving.x - sp.x) < 1 && Math.abs(engraving.y - sp.y) < 1} onClick={() => moveTo(sp.x, sp.y)}>{sp.label}</button>
+                      <button key={sp.id} type="button" className="chip" aria-pressed={Math.abs(engraving.x - sp.x) < 1 && Math.abs(engraving.y - sp.y) < 1} data-adjusted={sp.why ? 'true' : undefined} title={sp.why} onClick={() => moveTo(sp.x, sp.y)}>{sp.label}</button>
                     ))}
                   </div>
+                  {(() => {
+                    // FIX16: the chosen spot gave way to something on the surface: say why under the choice
+                    const on = spots.find((sp) => sp.why && Math.abs(engraving.x - sp.x) < 1 && Math.abs(engraving.y - sp.y) < 1);
+                    return on ? <p className="spot-why" role="note">{on.why}</p> : null;
+                  })()}
                   <button type="button" className="btn btn-small btn-fill" onClick={() => useGuide.getState().setPlacing({ text: engraving.text, moveId: id, surface: sid })}><IconTarget size={15} />{capital(tap)} a new place</button>
                 </div>
               </Field>

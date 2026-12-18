@@ -234,12 +234,28 @@ function sayReport(r: SettleReport, was: { id: number; text: string } | null): v
  * (`lastLayout.offerGrow`, CORE15: "Body grows 48 mm"). The toast that says why carries it as one action; that tap is
  * the yes (`setParamMakingRoom(..., { grow: true })`), the same as tapping a "Body grows N mm" tile.
  */
-export interface GrowOffer { ids: string[]; key: string; value: unknown; label: string; price?: string }
+export interface GrowOffer {
+  ids: string[]; key: string; value: unknown; label: string; price?: string;
+  /** FIX16: an add the body had no room for (a real unit's body, a size the person set): the tap adds it, growing the body */
+  add?: { type: string; opts?: Record<string, unknown> };
+}
 /** the offer a store report carries, or null */
 export function growOfferOf(layout: unknown): GrowOffer | null {
   const o = (layout as { offerGrow?: unknown } | null)?.offerGrow as Partial<GrowOffer> | undefined;
-  if (!o || !Array.isArray(o.ids) || o.ids.length === 0 || typeof o.key !== 'string' || typeof o.label !== 'string' || !o.label.trim()) return null;
-  return { ids: o.ids, key: o.key, value: o.value, label: o.label.trim(), ...(typeof o.price === 'string' && o.price.trim() ? { price: o.price.trim() } : {}) };
+  if (!o || typeof o.label !== 'string' || !o.label.trim()) return null;
+  const price = typeof o.price === 'string' && o.price.trim() ? { price: o.price.trim() } : {};
+  const add = o.add && typeof o.add === 'object' && typeof o.add.type === 'string' && o.add.type ? o.add : null;
+  if (add) return { ids: [], key: '', value: undefined, label: o.label.trim(), add: { type: add.type, opts: add.opts && typeof add.opts === 'object' ? { ...add.opts } : {} }, ...price };
+  if (!Array.isArray(o.ids) || o.ids.length === 0 || typeof o.key !== 'string') return null;
+  return { ids: o.ids, key: o.key, value: o.value, label: o.label.trim(), ...price };
+}
+/** FIX16: "Body grew 56 mm wider · +$85 est." said first, before what the edit did ('' when the body did not grow) */
+export function grewFirst(before: Build, after: Build, rest: string): string {
+  const grew = growText(before.chassis, after.chassis);
+  if (!grew) return rest;
+  const d = deltaText(estimateOf(after) - estimateOf(before));
+  const tail = rest.trim().replace(/\.$/, '');
+  return `Body grew ${grew}${d ? ` · ${d} est.` : '.'}${tail ? ` ${tail}.` : ''}`;
 }
 /** the offer on screen and the toast it belongs to */
 export const useGrowOffer = create<{ offer: (GrowOffer & { toastId: number }) | null }>(() => ({ offer: null }));
@@ -247,6 +263,14 @@ export const useGrowOffer = create<{ offer: (GrowOffer & { toastId: number }) | 
 export function takeGrowOffer(offer: GrowOffer): void {
   useGrowOffer.setState({ offer: null });
   const before = useBuilder.getState().build;
+  if (offer.add) {
+    const def = getModuleDef(offer.add.type);
+    const id = useBuilder.getState().addModule(offer.add.type, { ...(offer.add.opts ?? {}), grow: true });
+    const after = useBuilder.getState().build;
+    if (!id || after === before) { useUi.getState().showToast(messageOf(useBuilder.getState().lastLayout) || 'No room for that. Nothing was changed.'); return; }
+    showUndoToast(grewFirst(before, after, `Added ${partName(def?.name ?? 'part')}`));
+    return;
+  }
   const res = useBuilder.getState().setParamMakingRoom(offer.ids, offer.key, offer.value as never, false, { grow: true });
   const after = useBuilder.getState().build;
   if (res.how === 'refused' || after === before) {
@@ -277,6 +301,76 @@ export function watchGrowOffers(): void {
       useGrowOffer.setState({ offer: t ? { ...offer, toastId: t.id } : null });
     });
   });
+}
+
+/** edits that set the body itself: the person asked for its size, so a toast needs not say it grew */
+const BODY_EDITS = new Set(['size', 'chassis', 'height', 'tilt', 'band', 'sections', 'load']);
+/** FIX16: a toast line with its body-growth clauses and estimate tails taken out (grewFirst puts them first, once) */
+export function withoutGrowth(text: string): string {
+  return text
+    .replace(/\s*·\s*body grew[^·]*/gi, '')
+    .replace(/(^|[.,]\s*)Body grew [^.·]*?(?=$|\.|·)/g, '$1')
+    .replace(/\s*·\s*[+\u2212]\$[\d,]+ est\.?/g, '')
+    .replace(/^[\s.,·]+/, '')
+    .replace(/[\s,·.]+$/, '')
+    .replace(/\.\s*\./g, '.')
+    .trim();
+}
+let watchingGrowth = false;
+/** the build before the edits of this task, while their check is queued */
+let growthBase: Build | null = null;
+/**
+ * FIX16 (P3, user test): every edit that grows the body says so first, with the size and the move of the estimate
+ * ("Body grew 56 mm wider · +$85 est. Added effects unit."): adds, duplicates, guide tiles, inspector edits and fixes.
+ * Runs after the action's own toast and the settle pass's line (same task) and rewrites that toast, or raises one.
+ * Not for edits of the body itself (its sliders and tiles), undo and redo, scrubs, or a new starting point.
+ */
+export function watchGrowth(): void {
+  if (watchingGrowth) return;
+  watchingGrowth = true;
+  useBuilder.subscribe((s, prev) => {
+    if (s.build === prev.build || s.past === prev.past || s.gestureOpen) return;
+    if (isUndo(s, prev) || prev.future[0] === s.build) return;
+    if (s.build.base !== prev.build.base || s.build.templateId !== prev.build.templateId || s.build.id !== prev.build.id) return;
+    const kind = lastSettleOf(s)?.edit?.kind;
+    if (kind && BODY_EDITS.has(kind)) return;
+    if (growthBase) return;
+    growthBase = prev.build;
+    const was = useUi.getState().toast;
+    queueMicrotask(() => {
+      const base = growthBase; growthBase = null;
+      const now = useBuilder.getState().build;
+      if (!base || !growText(base.chassis, now.chassis)) return;
+      const t = useUi.getState().toast;
+      const own = t && t !== was ? t.text : '';
+      if (/^Body grew\b[^.]*\best\./.test(own)) return;
+      const text = grewFirst(base, now, withoutGrowth(own));
+      const keep = useKeepable.getState().keep;
+      showUndoToast(text);
+      if (keep && t && keep.toastId === t.id) useKeepable.setState({ keep: { ...keep, toastId: useUi.getState().toast?.id ?? 0 } });
+    });
+  });
+}
+
+/**
+ * FIX16 (R13-1): what the saved build needed when the page opened (`loadNotes` at start: an engraving whose part is
+ * gone moved to the top panel), as one calm line, or '' when it opened as saved.
+ */
+export function savedBuildNote(notes: readonly unknown[]): string {
+  const list = [...new Set(notes.filter((n): n is string => typeof n === 'string' && n.trim().length > 0).map((n) => n.trim().replace(/\.$/, '')))];
+  if (!list.length) return '';
+  // engravings first: text that moved is what the person sees changed
+  list.sort((a, b) => Number(/engraving/i.test(b)) - Number(/engraving/i.test(a)));
+  const more = list.length > 1 ? ` (and ${list.length - 1} more ${list.length === 2 ? 'change' : 'changes'})` : '';
+  return `Opened your saved build. ${list[0]}${more}.`;
+}
+let saidSaved = false;
+/** says the saved build's notes once, when the page opens */
+function saySavedNotes(): void {
+  if (saidSaved) return;
+  saidSaved = true;
+  const text = savedBuildNote(useBuilder.getState().loadNotes ?? []);
+  if (text) useUi.getState().showToast(text);
 }
 
 const IconUndoSmall = () => (
@@ -375,6 +469,8 @@ export default function Toast() {
   useEffect(watchMoves, []);
   useEffect(watchSettle, []);
   useEffect(watchGrowOffers, []);
+  useEffect(watchGrowth, []);
+  useEffect(saySavedNotes, []);
   const keep = useKeepable((s) => s.keep);
   const grow = useGrowOffer((s) => s.offer);
   const growing = !!toast && !!grow && grow.toastId === toast.id;

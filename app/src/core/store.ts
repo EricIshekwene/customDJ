@@ -14,6 +14,7 @@ import { cleanSections, sanitizeBuild, sanitizeBuildReport, settleEngravings, up
 import { engravingRect, setFixVetter, validate } from './rules';
 import { controlsCollide } from './rules/fit';
 import { buildFromTemplate } from './templates';
+import { loadCatalog } from './catalog';
 import { choiceResizes, deckSymmetry, isTidy, paramMakingRoom, scopeOf, withDeckSymmetry } from './room';
 import { clearSpotOn, engravingBox } from './spots';
 import type { RoomOpts, RoomResult } from './room';
@@ -42,6 +43,11 @@ export interface AddModuleOptions {
   select?: boolean;
   /** add the part on the front or rear wall (only when its ModuleDef `faces` allows it). With `x` it lands near that wall x. */
   face?: ModuleFace;
+  /**
+   * FIX16: the yes to grow a body the person chose (a real unit's, a size they set). Without it an add that only fits
+   * by growing that body is refused, and `lastLayout.offerGrow` offers "Body grows N mm" (with `add` to repeat it).
+   */
+  grow?: boolean;
 }
 
 export interface BuilderState {
@@ -213,12 +219,19 @@ const storage = (): Storage | null => {
   try { return typeof localStorage === 'undefined' ? null : localStorage; } catch { return null; }
 };
 
-function loadSaved(): Build | null {
+/**
+ * The build saved by the last visit, read as a build code is, with what had to change (`notes`).
+ * FIX16 (R13-1): the catalog is registered first. The store is imported (App) before main.tsx registers the catalog,
+ * so the saved build used to be read with no parts known: every part face looked gone and its engravings went to the
+ * top panel ("Top panel · Deep cut" under the jog after a reload).
+ */
+function loadSaved(): { build: Build; notes: string[] } | null {
   try {
     const raw = storage()?.getItem(STORAGE_KEY);
     if (!raw) return null;
-    const b = sanitizeBuild(JSON.parse(raw));
-    return b ? upgradeBuild(b) : null;
+    loadCatalog();
+    const { build, changes } = sanitizeBuildReport(JSON.parse(raw));
+    return build ? { build: upgradeBuild(build), notes: changes } : null;
   } catch { return null; }
 }
 
@@ -1426,7 +1439,11 @@ export function styleLeft(before: Build, after: Build): { build: Build; message:
  * is the yes: `setParamMakingRoom(offerGrow.ids, offerGrow.key, offerGrow.value, false, { grow: true })`.
  * `label` "Body grows 52 mm wider", `price` "+$30 est." (absent when the estimate does not move).
  */
-export interface OfferGrow { ids: string[]; key: string; value: ParamValue; label: string; price?: string }
+export interface OfferGrow {
+  ids: string[]; key: string; value: ParamValue; label: string; price?: string;
+  /** FIX16: the offer is for an add (ids empty): the tap is `addModule(add.type, { ...add.opts, grow: true })` */
+  add?: { type: string; opts: AddModuleOptions };
+}
 
 /** R7-11: a settle the clamp's probe already ran, for commit to reuse (same build, same change) */
 interface Presettled { from: Build; made0: Build; res: { next: Build; made: Build; e: Edit; report: SettleReport; bad: SettleReport['left'] } }
@@ -1733,9 +1750,11 @@ export const useBuilder = create<BuilderState>((set, get) => {
     return report;
   };
 
+  const saved = loadSaved();
   return {
-    build: loadSaved() ?? buildFromTemplate('controller'),
-    loadNotes: [],
+    build: saved?.build ?? buildFromTemplate('controller'),
+    // FIX16: what the saved build needed to open (an engraving whose part is gone moved to the top panel); ui/Toast says it once
+    loadNotes: saved?.notes ?? [],
     lastLayout: null,
     past: [],
     future: [],
@@ -1781,9 +1800,16 @@ export const useBuilder = create<BuilderState>((set, get) => {
       const before = get().build;
       let smaller: SmallerVersion | undefined;
       const edit: Edit = { kind: 'add', ids: [] };
+      // FIX16 (P3): a body the person chose (a real unit's, a size they set) is fitted around first (a free spot, a
+      // smaller version, a tidy inside it); an add that would still grow it waits for the yes ("Body grows N mm").
+      // A drop at a place is that place's own choice (it grows where the preview showed it).
+      const dropped = opts?.x !== undefined && opts?.y !== undefined;
+      const askGrow = bodyPinned(before) && opts?.grow !== true && !dropped && opts?.face !== 'front' && opts?.face !== 'rear';
+      let wouldGrow: Build | null = null;
       const out = commit((b) => {
         const res = addModuleToBuild(b, type, opts);
         if (!res) return b;
+        if (askGrow && growText(b.chassis, res.build.chassis)) { wouldGrow = res.build; return b; }
         newId = res.id; tidied = !!res.tidied; smaller = res.smaller;
         edit.ids = [res.id];
         return res.build;
@@ -1800,6 +1826,17 @@ export const useBuilder = create<BuilderState>((set, get) => {
         const fitted = smaller ? `Added with ${(smaller as SmallerVersion).label} so it fits` : added && scopeOf(added.type) === 'deck' && !decksIn(before).includes(added.deck ?? 1) && decksIn(before).length > 0 ? `Added as deck ${added.deck ?? 1}, a new deck` : '';
         const message = tidied && added ? tidiedMessage(added) : grew ? (fitted ? `${fitted}. Body grew ${grew}` : `Body grew ${grew} to fit`) : fitted || report.message;
         set((s) => ({ lastLayout: { ...report, message, tidied }, ...(tidied ? { frameNonce: s.frameNonce + 1 } : {}) }));
+      }
+      else if (wouldGrow) {
+        const grown: Build = wouldGrow;
+        const grows = growText(before.chassis, grown.chassis);
+        const d = Math.round(estimateDelta(before, grown));
+        const name = partName(getModuleDef(type)?.name ?? 'part');
+        const offerGrow: OfferGrow = {
+          ids: [], key: '', value: '', label: `Body grows ${grows}`, add: { type, opts: { ...(opts ?? {}) } },
+          ...(d ? { price: `${d > 0 ? '+' : '\u2212'}$${Math.abs(d).toLocaleString('en-US')} est.` } : {}),
+        };
+        set({ lastLayout: { ...layoutReport(before, before), refused: true, message: `No room for the ${name} inside this body without moving your parts`, offerGrow } });
       }
       // refused: the build is full, the part may not sit on that wall or the wall is full, or the body is as large as it gets
       else if (getModuleDef(type)) {
