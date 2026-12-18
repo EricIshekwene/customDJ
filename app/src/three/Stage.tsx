@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { rectsOverlap } from '../core/resolve';
 import { bodyShape, surfaceOf } from '../core/defaults';
 import { useBuilder, useResolved } from '../core/store';
-import { deriveConnectors } from '../core/system';
+import { deriveConnectors, socketsFit } from '../core/system';
 import { litOverride, usePlay } from '../play/store';
 import type { Chassis, ChassisSection, Engraving, Look, ResolvedBuild, ResolvedModule } from '../core/types';
 import { useEngraveFocus } from '../ui/engraveFocus';
@@ -19,6 +19,8 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { ContextPointer, SurfaceLayer, engravingSize, gesture, partHits, surfaceMatrix } from './Surfaces';
 import { reducedMotion, useStageFocus } from './focus';
+import { OVERLAYS, visibleArea } from './view';
+import type { VisibleArea } from './view';
 import { deviceToWorld, feetOf, footSpots, rearLeg, tiltBox, tiltPivot, tiltRad } from './tilt';
 import type { FocusTarget } from './focus';
 import { riseOf, shellDims, shellGeo, socketGeos, trayGeo } from './Body';
@@ -26,7 +28,7 @@ import type { ShellDims } from './Body';
 import { PrimView } from './Prims';
 import {
   BOX as BOXGEO, CYL, D2R, FLAT, SANS, basic, cachedBig, colorFar, demand, disc, envMats, cacheStats, halos, lathe, leds, live, lookMats, luminance, mix, pressed, rrBand, rrBox, rrFlat, rrShape, stageHandles, std, surfaceParams, touchShadows, useStagePointer, wake,
-  farShare, bloomFor, DRIFT_S, driftSpeed, noseOf, noseAt, footWidthOf,
+  farShare, bloomFor, DRIFT_S, driftSpeed, noseOf, noseAt, footWidthOf, whiteness,
 } from './shared';
 import { createFaceTextures, drawModulePrint, neverBlack, floorGlowTex, floorReflectionTex, grainTex, groundShadowTex, skinBase, socketsNaturalWidth, socketsTex, woodTex } from './textures';
 
@@ -128,8 +130,10 @@ function Ticker({ look }: { look: Look }) {
         if (ov !== undefined) level = ov ? 1 : l.dim;
         if (pressed.has(l.key)) level = Math.max(level, 0.75) * 1.6;
       }
-      // dark room: every emitter is driven harder (with real bloom a little less, the pass adds the glow)
-      const goal = level * l.gain * (play ? Math.max(live.glow, 0.6) : live.glow) * (1.1 + club * (bloom ? 1.45 : 2.3) * near);
+      // dark room: every emitter is driven harder (with real bloom a little less, the pass adds the glow). Round 10: white
+      // and near-white light (backlit keys, white rings) is pushed far less, so it glows without blooming over its legend
+      const wk = whiteness(l.target);
+      const goal = level * l.gain * (play ? Math.max(live.glow, 0.6) : live.glow) * (1.1 + club * (bloom ? 1.45 : 2.3) * near) * (1 - club * wk * (bloom ? 0.62 : 0.4));
       const cur = l.cur ?? l.mat.emissiveIntensity;
       if (Math.abs(goal - cur) > 0.002) { l.cur = cur + (goal - cur) * kLed; moving = true; } else l.cur = goal;
       // idle breathing rides on top of the eased value, so it never counts as "still moving"
@@ -144,7 +148,7 @@ function Ticker({ look }: { look: Look }) {
         if (ov || pressed.has(h.key)) floor = 0.34; // a lit control keeps a visible bloom in studio light too
       }
       // halos are the light that spills onto the plate around an emitter; without the bloom pass they are the whole glow
-      const goal = hk * (floor + (bloom ? 0.8 : 1.9) * club * near) * (play && h.key ? Math.max(live.glow, 0.6) : live.glow);
+      const goal = hk * (floor + (bloom ? 0.8 : 1.9) * club * near * (1 - whiteness(h.mat.color) * (bloom ? 0.7 : 0.45))) * (play && h.key ? Math.max(live.glow, 0.6) : live.glow);
       const cur = h.cur ?? h.mat.opacity;
       if (Math.abs(goal - cur) > 0.002) { h.cur = cur + (goal - cur) * kLed; moving = true; } else h.cur = goal;
       h.mat.opacity = h.cur * br;
@@ -234,6 +238,9 @@ function Bloom() {
   useFrame((_, dt) => {
     const b = bloomFor(live.far);
     fx.bloom.strength = b.strength * live.dark * live.breathe; fx.bloom.radius = b.radius; fx.bloom.threshold = b.threshold;
+    // round 10: a soft knee above the threshold, so a light just over it adds a little glow instead of all of its colour
+    const hp = (fx.bloom as unknown as { highPassUniforms?: { smoothWidth?: { value: number } } }).highPassUniforms;
+    if (hp?.smoothWidth) hp.smoothWidth.value = b.knee;
     gl.info.reset(); fx.composer.render(dt);
   }, 1);
   return null;
@@ -251,25 +258,9 @@ function DarkRoom() {
     const t = setTimeout(() => setOn(false), 520);
     return () => clearTimeout(t);
   }, [dark]);
-  // lights breathe very slightly: stepped ten times a second for a few seconds after the last interaction, then the canvas rests (never under reduced motion)
-  useEffect(() => {
-    if (!dark || reducedMotion()) { live.breathe = 1; return; }
-    let last = performance.now();
-    const touch = (): void => { last = performance.now(); };
-    const off = [useBuilder.subscribe(touch), useUi.subscribe(touch)];
-    const el = gl.domElement;
-    el.addEventListener('pointermove', touch, { passive: true });
-    const t0 = performance.now();
-    const id = setInterval(() => {
-      const idle = performance.now() - last;
-      if (idle > 9000 || document.hidden) { if (live.breathe !== 1) { live.breathe = 1; wake(1); } return; }
-      // fades in after a second of stillness and out again before it stops
-      const env = Math.min(1, Math.max(0, (idle - 600) / 1200)) * Math.min(1, (9000 - idle) / 1500);
-      live.breathe = 1 + 0.045 * env * Math.sin(((performance.now() - t0) / 1000) * 1.5);
-      wake(1);
-    }, 100);
-    return () => { clearInterval(id); off.forEach((f) => f()); el.removeEventListener('pointermove', touch); live.breathe = 1; };
-  }, [dark, gl]);
+  // round 10: no idle breathing any more. It kept the canvas drawing ten times a second for nine seconds after every
+  // change in the dark (and longer whenever a store ticked meanwhile); the frame loop now rests as soon as the fades end
+  useEffect(() => { live.breathe = 1; }, [dark]);
   return on && bloomAllowed(gl) ? <Bloom /> : null;
 }
 
@@ -292,6 +283,8 @@ function useSizeEase(ref: React.RefObject<THREE.Group | null>, w: number, h: num
 function Sockets({ r, light, dims }: { r: ResolvedBuild; light: boolean; dims: ShellDims }) {
   const ch = r.build.chassis;
   const all = useMemo(() => deriveConnectors(r.build.system, r.build.base), [r.build.system, r.build.base]);
+  // round 10: one or two rows as the wall's own check says (core socketsFit), so the picture and the build check agree
+  const fit = useMemo(() => { try { return socketsFit(r.build); } catch { return null; } }, [r.build.system, r.build.base, r.build.chassis]); // eslint-disable-line react-hooks/exhaustive-deps
   const metal = std('sock:metal2', { vertexColors: true, metalness: 1, roughness: 0.2 });
   const plastic = std('sock:plastic', { vertexColors: true, roughness: 0.42 });
   return (
@@ -304,11 +297,12 @@ function Sockets({ r, light, dims }: { r: ResolvedBuild; light: boolean; dims: S
         const hi = (face === 'rear' && dims.recess ? dims.yB - 1.4 : ch.height - 2.6) + (face === 'rear' ? bodyShape(ch).rearRise * (bodyShape(ch).raised ? 1 : 0) : 0);
         const h = Math.max(8, hi - lo);
         const maxW = Math.max(60, ch.width - ch.corner * 2 - 10);
-        const w = Math.round(socketsNaturalWidth(list, face === 'rear' && maxW > 260 ? maxW - 40 : maxW));
+        const rows = fit?.[face]?.rows === 2 && list.length > 1 ? 2 : fit ? 1 : undefined;
+        const w = Math.round(socketsNaturalWidth(list, face === 'rear' && maxW > 260 ? maxW - 40 : maxW, rows));
         const lock = face === 'rear' && maxW - w >= 40 && h >= 14;
-        const tex = socketsTex(list, w, Math.round(h), light, true);
-        const geos = cachedBig(`sockgeo:${JSON.stringify(list)}:${w}:${Math.round(h)}:${lock}`, () => {
-          const g = socketGeos(list, w, Math.round(h), lock);
+        const tex = socketsTex(list, w, Math.round(h), light, true, rows);
+        const geos = cachedBig(`sockgeo:${JSON.stringify(list)}:${w}:${Math.round(h)}:${lock}:${rows ?? ''}`, () => {
+          const g = socketGeos(list, w, Math.round(h), lock, rows);
           return { ...g, geometry: g.metal ?? g.plastic, dispose: () => { g.metal?.dispose(); g.plastic?.dispose(); } };
         });
         const x = face === 'front' ? ch.width / 2 - ch.corner - 14 - w / 2 : 0;
@@ -1050,28 +1044,6 @@ function Modules({ r }: { r: ResolvedBuild }) {
 const camT = new THREE.Vector3();
 const camP = new THREE.Vector3();
 
-/**
- * R7-4: the part of the stage canvas that the build title card and a floating panel leave free, measured from their
- * rectangles: its centre as a pixel offset from the canvas centre, and `k` the share of the canvas it keeps (0.45..1).
- */
-function freeArea(): { dx: number; dy: number; k: number } {
-  const el = stageHandles.canvas;
-  if (!el || typeof document === 'undefined') return { dx: 0, dy: 0, k: 1 };
-  const r = el.getBoundingClientRect();
-  if (r.width < 50 || r.height < 50) return { dx: 0, dy: 0, k: 1 };
-  let top = r.top, right = r.right, left = r.left, bottom = r.bottom;
-  for (const sel of ['.build-title', '.panel']) {
-    const q = document.querySelector(sel)?.getBoundingClientRect();
-    if (!q || q.width < 1 || q.height < 1 || q.right <= r.left + 4 || q.left >= r.right - 4 || q.bottom <= r.top + 4 || q.top >= r.bottom - 4) continue; // not over the stage
-    if (q.top <= r.top + 48 && q.height < r.height * 0.45) top = Math.max(top, q.bottom + 8); // a card along the top
-    else if (q.left > r.left + r.width * 0.35) right = Math.min(right, q.left - 8); // a panel floating on the right
-    else if (q.right < r.left + r.width * 0.65) left = Math.max(left, q.right + 8);
-    else if (q.top > r.top + r.height * 0.4) bottom = Math.min(bottom, q.top - 8); // a sheet from below
-  }
-  if (right - left < r.width * 0.35 || bottom - top < r.height * 0.35) return { dx: 0, dy: 0, k: 1 };
-  return { dx: (left + right) / 2 - (r.left + r.width / 2), dy: (top + bottom) / 2 - (r.top + r.height / 2), k: Math.max(0.45, Math.min((right - left) / r.width, (bottom - top) / r.height)) };
-}
-
 function CameraRig({ r }: { r: ResolvedBuild }) {
   const ref = useRef<CameraControls>(null);
   const view = useBuilder((s) => s.view);
@@ -1088,6 +1060,22 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
   /** focus flight (round 7): a timed, eased move in orbit coordinates, then an optional slow drift around the target */
   const fly = useRef<FocusFlight | null>(null);
 
+  /**
+   * Round 10: the stage area the person sees (visibleArea): the camera's view offset puts the centre of the picture in
+   * its middle, and every fit below is sized to it. Measured again before each framing and whenever the layout moves.
+   */
+  const free = useRef<VisibleArea>({ x: 0, y: 0, w: 1, h: 1, W: 1, H: 1 });
+  const measure = (): void => {
+    const f = visibleArea();
+    free.current = f;
+    const dx = f.x + f.w / 2 - f.W / 2, dy = f.y + f.h / 2 - f.H / 2;
+    const v = camera.view;
+    const same = v?.enabled ? Math.abs(v.offsetX + dx) < 0.5 && Math.abs(v.offsetY + dy) < 0.5 && v.fullWidth === f.W && v.fullHeight === f.H : Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5;
+    if (same) return;
+    if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) camera.clearViewOffset();
+    else camera.setViewOffset(f.W, f.H, -dx, -dy, f.W, f.H);
+    wake(2);
+  };
   /** a point in the body's own frame as a world point (through the tilt) */
   const dev = (x: number, y: number, z: number): THREE.Vector3 => deviceToWorld(latest.current.build.chassis, new THREE.Vector3(x, y, z));
   const place = (az: number, polar: number, dist: number, ty: number, animate: boolean, tx = 0, tz = 0): void => {
@@ -1101,9 +1089,10 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
   /** Smallest camera distance at which a w×h×d box (centred on the target) fits the stage from this angle, with margin for the overlays. */
   const fitDist = (w: number, h: number, d: number, az = -26 * D2R, polar = 50 * D2R, margin = 0.8): number => {
     const t0 = Math.tan((camera.fov * D2R) / 2);
-    // top view: the title and the toolbar lie over the stage, so the fit keeps clear of both (R8)
-    const tv = t0 * (polar < 0.35 ? Math.min(margin, Math.max(0.5, 1 - 236 / Math.max(1, size.height))) : margin);
-    const th = t0 * margin * (size.width / Math.max(1, size.height));
+    // round 10: sized to the visible stage area (the title, the toolbar and any floating card are already left out)
+    const va = free.current.W > 1 ? free.current : { w: size.width, h: size.height, H: size.height };
+    const tv = t0 * margin * (va.h / Math.max(1, va.H));
+    const th = t0 * margin * (va.w / Math.max(1, va.H));
     const sp = Math.sin(polar);
     // camera basis: forward points from the camera to the target
     const f = new THREE.Vector3(-sp * Math.sin(az), -Math.cos(polar), -sp * Math.cos(az)).normalize();
@@ -1119,6 +1108,7 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
   };
   const VIEWS: Record<string, [number, number]> = { top: [0, 0.0001], front: [0, 78 * D2R], back: [Math.PI, 66 * D2R], orbit: [-26 * D2R, 50 * D2R] };
   const goView = (animate: boolean): void => {
+    measure();
     const bx = tiltBox(latest.current.build.chassis);
     const [az, polar] = VIEWS[view] ?? VIEWS.orbit;
     place(az, polar, fitDist(bx.w, bx.h, bx.d, az, polar), bx.cy, animate, 0, bx.cz);
@@ -1191,6 +1181,28 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     for (const ev of evs) c.addEventListener(ev, kick);
     return () => { for (const ev of evs) c.removeEventListener(ev, kick); };
   }, []);
+  // round 10: the floating pieces over the stage move (title wraps, play note, phone strip collapses): keep the view offset
+  // on the visible area. A change of the offset alone moves the picture's centre with it, so nothing needs re-framing.
+  useEffect(() => {
+    measure();
+    if (typeof window === 'undefined') return;
+    let raf = 0;
+    const later = (): void => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => measure()); };
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(later) : null;
+    const watch = (): void => {
+      if (!ro) return;
+      ro.disconnect();
+      const els = [stageHandles.canvas, stageHandles.canvas?.closest('.stage'), ...OVERLAYS.map((q) => document.querySelector(q))];
+      for (const el of els) if (el) ro.observe(el);
+    };
+    watch();
+    // the play note comes and goes, the phone strip slides: look again shortly after the UI changes
+    let timer = 0;
+    const off = useUi.subscribe(() => { window.clearTimeout(timer); timer = window.setTimeout(() => { watch(); later(); }, 320); });
+    const offPlay = usePlay.subscribe((s, prev) => { if (s.enabled !== prev.enabled) { window.clearTimeout(timer); timer = window.setTimeout(() => { watch(); later(); }, 320); } });
+    window.addEventListener('resize', later);
+    return () => { ro?.disconnect(); off(); offPlay(); window.clearTimeout(timer); cancelAnimationFrame(raf); window.removeEventListener('resize', later); camera.clearViewOffset(); };
+  }, [camera]); // eslint-disable-line react-hooks/exhaustive-deps
   // keep the build framed when the stage itself is resized (window resize, phone rotation)
   const stageKey = `${Math.round(size.width / 40)}:${Math.round(size.height / 40)}`;
   const lastStage = useRef(stageKey);
@@ -1208,6 +1220,7 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     if (!rm || !c) return;
     const cc = latest.current.build.chassis;
     const b = rm.bounds;
+    measure();
     // loose framing: the part with its neighbours, never a macro shot and never closer than about half the whole-device view
     const az = c.azimuthAngle, polar = 40 * D2R;
     const whole = fitDist(cc.width, cc.height + 24, cc.depth, az, polar);
@@ -1223,6 +1236,7 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     const e = latest.current.build.engravings.find((x) => x.id === engraveId);
     if (!c || !e) return;
     if (performance.now() - gesture.engravePress < 600) return; // picked on the model: it is already in view
+    measure();
     const cc = latest.current.build.chassis;
     const { w, h } = engravingSize(e);
     // the camera faces the surface the text is on: from above for the top panel and part faces, square on for a wall or a side
@@ -1291,17 +1305,26 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     if (x0 > x1) { x0 = 0; y0 = 0; x1 = cc.width; y1 = face === 'top' ? cc.depth : wallH; } // nothing to frame on this face: the whole face
     const pad = Math.max(0, Number.isFinite(t.pad) ? (t.pad as number) : 45);
     const w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2 - cc.width / 2;
-    // R7-4: the build title card and a floating panel lie over the stage: frame into the part of the canvas they leave free
-    const free = freeArea();
-    const shifted = (g: FocusGoal): FocusGoal => {
-      if (!free.dx && !free.dy) return g;
-      const t0 = Math.tan((camera.fov * D2R) / 2), sp = Math.sin(g.polar), k = (2 * g.dist * t0) / Math.max(1, size.height);
-      const f = new THREE.Vector3(-sp * Math.sin(g.az), -Math.cos(g.polar), -sp * Math.cos(g.az)).normalize();
-      const right = new THREE.Vector3().crossVectors(f, g.polar < 0.01 ? new THREE.Vector3(0, 0, -1) : THREE.Object3D.DEFAULT_UP).normalize();
-      const up = new THREE.Vector3().crossVectors(right, f).normalize();
-      // look a little the other way, so the target lands in the middle of the free area
-      return { ...g, x: g.x - right.x * free.dx * k + up.x * free.dy * k, y: g.y - right.y * free.dx * k + up.y * free.dy * k, z: g.z - right.z * free.dx * k + up.z * free.dy * k };
+    // round 10: the target box stays whole inside the visible stage area, and the look point slides toward the middle of
+    // the unit as far as that allows, so a close-up of a deck part shows its own end of the unit and not a cut-off half
+    measure();
+    const inView = (g: FocusGoal, half: THREE.Vector3[], centre: THREE.Vector3): FocusGoal => {
+      const t0 = Math.tan((camera.fov * D2R) / 2), f0 = free.current;
+      const hw = g.dist * t0 * (f0.w / Math.max(1, f0.H)) * 0.94, hh = g.dist * t0 * (f0.h / Math.max(1, f0.H)) * 0.94;
+      const sp = Math.sin(g.polar);
+      const fw = new THREE.Vector3(-sp * Math.sin(g.az), -Math.cos(g.polar), -sp * Math.cos(g.az)).normalize();
+      const right = new THREE.Vector3().crossVectors(fw, g.polar < 0.01 ? new THREE.Vector3(0, 0, -1) : THREE.Object3D.DEFAULT_UP).normalize();
+      const up = new THREE.Vector3().crossVectors(right, fw).normalize();
+      let er = 0, eu = 0;
+      for (const v of half) { er = Math.max(er, Math.abs(v.dot(right))); eu = Math.max(eu, Math.abs(v.dot(up))); }
+      const d = centre.clone().sub(new THREE.Vector3(g.x, g.y, g.z));
+      const sr = THREE.MathUtils.clamp(d.dot(right), -Math.max(0, hw - er), Math.max(0, hw - er));
+      const su = THREE.MathUtils.clamp(d.dot(up), -Math.max(0, hh - eu), Math.max(0, hh - eu));
+      return { ...g, x: g.x + right.x * sr + up.x * su, y: g.y + right.y * sr + up.y * su, z: g.z + right.z * sr + up.z * su };
     };
+    // a guided view of a part with room around it (chapters, hovers, picks) keeps some of the unit in the picture;
+    // the inspector's tight close-ups (small pad) may go closer
+    const floorK = pad >= 30 ? 0.5 : 0;
     const whole = (az: number, polar: number): number => fitDist(cc.width, cc.height + 24, cc.depth, az, polar);
     const cur = c ? c.azimuthAngle : 0;
     if (face === 'top') {
@@ -1309,17 +1332,21 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
       // look from the side the target is on (so taller parts nearer the middle never hide it), a little from the front
       const side = Math.abs(cx) < cc.width * 0.08 ? (Math.sin(cur) > 0.05 ? 1 : -1) : Math.sign(cx);
       const az = side * 24 * D2R, polar = 37 * D2R;
-      const dist = Math.min(whole(az, polar), Math.max(fitDist(w + pad * 2, 30, h + pad * 2, az, polar, 0.74 * free.k), nearest(cx, cc.height, cz, az, polar)));
+      const all = whole(az, polar);
+      const dist = Math.min(all, Math.max(fitDist(w + pad * 2, 30, h + pad * 2, az, polar, 0.74), nearest(cx, cc.height, cz, az, polar), all * floorK));
       const at = dev(cx, cc.height, cz);
-      return shifted({ az, polar, dist, x: at.x, y: at.y, z: at.z, swing: 32 * D2R });
+      const half = [-1, 1].flatMap((a) => [-1, 1].map((b) => dev(cx + a * (w / 2 + pad * 0.5), cc.height, cz + b * (h / 2 + pad * 0.5)).sub(at)));
+      return inView({ az, polar, dist, x: at.x, y: at.y, z: at.z, swing: 32 * D2R }, half, dev(0, cc.height, 0));
     }
     const rear = face === 'rear';
     const side = Math.abs(cx) < cc.width * 0.08 ? -1 : Math.sign(cx);
     const az = (rear ? Math.PI : 0) + (rear ? -1 : 1) * side * 16 * D2R, polar = 76 * D2R;
     const ty = THREE.MathUtils.clamp(cc.height - (y0 + y1) / 2, 0, cc.height), tz = (rear ? -1 : 1) * cc.depth / 2;
-    const dist = Math.min(whole(az, polar), Math.max(fitDist(w + pad * 2, h + pad * 2, 20, az, polar, 0.7 * free.k), nearest(cx, ty, tz, az, polar)));
+    const all = whole(az, polar);
+    const dist = Math.min(all, Math.max(fitDist(w + pad * 2, h + pad * 2, 20, az, polar, 0.7), nearest(cx, ty, tz, az, polar), all * floorK));
     const at = dev(cx, ty, tz);
-    return shifted({ az, polar, dist, x: at.x, y: at.y, z: at.z, swing: 20 * D2R });
+    const half = [-1, 1].flatMap((a) => [-1, 1].map((b) => dev(cx + a * (w / 2 + pad * 0.5), THREE.MathUtils.clamp(ty + b * (h / 2 + pad * 0.5), 0, cc.height), tz).sub(at)));
+    return inView({ az, polar, dist, x: at.x, y: at.y, z: at.z, swing: 20 * D2R }, half, dev(0, cc.height / 2, tz));
   };
   const firstFocus = useRef(true);
   useEffect(() => {

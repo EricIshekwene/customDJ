@@ -10,8 +10,8 @@ import { previewParamChange } from '../../core/room';
 import type { ParamPreview } from '../../core/room';
 import { useBuilder } from '../../core/store';
 import type { Build, ParamValue } from '../../core/types';
-import { growText } from '../../core/place';
-import { deltaText, estimateOf, showUndoToast } from '../Toast';
+import { estimateDelta, growText } from '../../core/place';
+import { deltaText, showUndoToast } from '../Toast';
 
 /** Option keys that change how much room a part takes: only these get the make-room treatment and a cost line. */
 export const SIZE_KEYS: ReadonlySet<string> = new Set(['size', 'padSize', 'grid', 'travel', 'length', 'diameter', 'padMm', 'width', 'count', 'rows', 'cols', 'padShape', 'displaySize']);
@@ -32,7 +32,7 @@ export function applySize(ids: string[], key: string, value: ParamValue): void {
   // the same words and the same number as the tile showed before the tap: how far the whole estimate moved
   const after = useBuilder.getState().build;
   const grew = growText(before.chassis, after.chassis);
-  const price = deltaText(estimateOf(after) - estimateOf(before));
+  const price = deltaText(estimateDelta(before, after));
   showUndoToast(`${grew ? `Body grew ${grew}` : 'The parts around it moved'} to make room${price ? ` · ${price} est.` : ''}`);
 }
 

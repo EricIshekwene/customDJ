@@ -70,18 +70,22 @@ export function createFaceTextures(): FaceTextures {
       bctx.fillRect(0, 0, W, H);
       drawSkin(ctx, bctx, ch, W, H, px);
       if (ch.faceFinish === 'brushed') {
-        const r = rng(7);
+        // round 10: fine brushing. Every row of the plate gets its own faint grain from one tile of short, low-contrast
+        // strokes (no gaps and no pile-ups of long lines, which read as heavy streaks once the plate is minified in the
+        // top view); the bump carries only a whisper of it, so the anisotropic sheen does the rest
         const lightBase = luminance(base) > 0.4;
-        // round 8 (R7-4): many short, faint, one-pixel lines. The old long dark strokes read as heavy streaks in the top view
-        // (a whole-plate texture is minified ~4x there), so the colour map now only carries a whisper and the bump the grain
-        for (let i = 0; i < 14000; i++) {
-          const y = Math.floor(r() * H), x = r() * W * 1.1 - W * 0.1, len = (40 + r() * 260) * (px / 4);
-          const v = r();
-          bctx.fillStyle = v > 0.5 ? `rgba(255,255,255,${0.03 + r() * 0.04})` : `rgba(0,0,0,${0.03 + r() * 0.04})`;
-          bctx.fillRect(x, y, len, 1);
-          ctx.fillStyle = v > 0.5 ? `rgba(255,255,255,${(lightBase ? 0.035 : 0.012) + r() * 0.02})` : `rgba(0,0,0,${(lightBase ? 0.02 : 0.03) + r() * 0.02})`;
-          ctx.fillRect(x, y, len, 1);
-        }
+        const tile = brushTile();
+        ctx.save(); bctx.save();
+        const k = px / 4; // the tile is drawn for 4 px per mm
+        ctx.scale(k, k); bctx.scale(k, k);
+        ctx.globalAlpha = lightBase ? 0.55 : 0.4;
+        ctx.fillStyle = ctx.createPattern(tile, 'repeat') ?? 'transparent';
+        ctx.fillRect(0, 0, W / k, H / k);
+        bctx.globalAlpha = 0.35;
+        bctx.fillStyle = bctx.createPattern(tile, 'repeat') ?? 'transparent';
+        bctx.fillRect(0, 0, W / k, H / k);
+        ctx.restore(); bctx.restore();
+        ctx.globalAlpha = 1; bctx.globalAlpha = 1;
       }
       // soft vignette so big plates do not look flat
       const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.hypot(W, H) * 0.56);
@@ -96,6 +100,33 @@ export function createFaceTextures(): FaceTextures {
       bump.needsUpdate = true;
     },
   };
+}
+
+/**
+ * Round 10: one tile of fine brushing (1024 x 512 px, 4 px per mm, so 256 x 128 mm before it repeats): every pixel row
+ * is a run of short strokes, each a little lighter or darker than the plate, never more than about 6 % either way.
+ */
+let brushTileCanvas: HTMLCanvasElement | null = null;
+export function brushTile(): HTMLCanvasElement {
+  if (brushTileCanvas) return brushTileCanvas;
+  const [c, ctx] = makeCanvas(1024, 512);
+  const r = rng(11);
+  for (let y = 0; y < 512; y++) {
+    const row = (r() - 0.5) * 0.6; // each row leans a little light or dark, so the lines read as lines up close
+    let x = -r() * 120;
+    while (x < 1024) {
+      const len = 24 + r() * 150, v = row + (r() - 0.5);
+      const a = Math.min(0.06, Math.abs(v) * 0.07);
+      ctx.fillStyle = v > 0 ? `rgba(255,255,255,${a.toFixed(3)})` : `rgba(0,0,0,${a.toFixed(3)})`;
+      // strokes wrap round the tile edge so the repeat has no seam
+      ctx.fillRect(x, y, len, 1);
+      if (x + len > 1024) ctx.fillRect(x - 1024, y, len, 1);
+      if (x < 0) ctx.fillRect(x + 1024, y, len, 1);
+      x += len;
+    }
+  }
+  brushTileCanvas = c;
+  return c;
 }
 
 /** a near-black the studio can still shape: pure black swallows every highlight */
@@ -1153,9 +1184,11 @@ export function socketWidth(s: PanelConnector): number {
   return Math.max(SOCKET_W[s.connector] ?? 20, s.label.length * 2.75 + 5);
 }
 /** rows of sockets that fit a panel of this size: one row when they fit, two when the panel is tall enough, else squeezed */
-export function socketRows(list: PanelConnector[], widthMm: number, heightMm: number): { rows: PanelConnector[][]; squeeze: number } {
+export function socketRows(list: PanelConnector[], widthMm: number, heightMm: number, want?: number): { rows: PanelConnector[][]; squeeze: number } {
   const total = list.reduce((a, s) => a + socketWidth(s), 0);
-  if (total <= widthMm || heightMm < 44 || list.length < 4) return { rows: [list], squeeze: Math.min(1, widthMm / total) };
+  // round 10: the wall's own verdict (core socketsFit: rows) decides when it gives one; otherwise the old guess
+  const two = want === 2 ? list.length > 1 : want === 1 ? false : !(total <= widthMm || heightMm < 44 || list.length < 4);
+  if (!two) return { rows: [list], squeeze: Math.min(1, widthMm / total) };
   const first: PanelConnector[] = [];
   let acc = 0;
   for (const s of list) { if (acc + socketWidth(s) / 2 > total / 2) break; first.push(s); acc += socketWidth(s); }
@@ -1164,14 +1197,16 @@ export function socketRows(list: PanelConnector[], widthMm: number, heightMm: nu
   return { rows, squeeze: Math.min(1, widthMm / widest) };
 }
 /** panel strip width that shows these sockets without crowding (capped by the caller to the body width) */
-export function socketsNaturalWidth(list: PanelConnector[], maxWidth: number): number {
-  const total = list.reduce((a, s) => a + socketWidth(s), 0);
+export function socketsNaturalWidth(list: PanelConnector[], maxWidth: number, rows = 1): number {
+  const total = rows === 2 && list.length > 1
+    ? Math.max(...socketRows(list, 1e6, 1e6, 2).rows.map((r) => r.reduce((a, s) => a + socketWidth(s), 0)))
+    : list.reduce((a, s) => a + socketWidth(s), 0);
   return Math.min(maxWidth, Math.max(80, total * 1.25));
 }
 
 /** all sockets of one panel face drawn into one strip. heightMm is the panel height. */
-export function socketsTex(list: PanelConnector[], widthMm: number, heightMm: number, light: boolean, labelsOnly = false): THREE.CanvasTexture {
-  return cachedBig(`sockets:${JSON.stringify(list)}:${widthMm}:${heightMm}:${light}:${labelsOnly}`, () => {
+export function socketsTex(list: PanelConnector[], widthMm: number, heightMm: number, light: boolean, labelsOnly = false, rowsWanted?: number): THREE.CanvasTexture {
+  return cachedBig(`sockets:${JSON.stringify(list)}:${widthMm}:${heightMm}:${light}:${labelsOnly}:${rowsWanted ?? ''}`, () => {
     const px = Math.min(8, 4096 / widthMm);
     const [c, ctx] = makeCanvas(widthMm * px, heightMm * px);
     ctx.scale(px, px);
@@ -1184,7 +1219,7 @@ export function socketsTex(list: PanelConnector[], widthMm: number, heightMm: nu
       ctx.fillStyle = '#9da1aa'; ctx.beginPath(); ctx.roundRect(x - w / 2 - 0.6, y - h / 2 - 0.6, w + 1.2, h + 1.2, r + 0.5); ctx.fill();
       ctx.fillStyle = inner; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, r); ctx.fill();
     };
-    const { rows, squeeze } = socketRows(list, widthMm, heightMm);
+    const { rows, squeeze } = socketRows(list, widthMm, heightMm, rowsWanted);
     const rowH = heightMm / rows.length;
     rows.forEach((row, ri) => {
       const used = row.reduce((a, s) => a + socketWidth(s), 0) * squeeze;

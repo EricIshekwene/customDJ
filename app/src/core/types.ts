@@ -504,6 +504,11 @@ export interface ChassisSection {
   color?: string;
   /** panel finish. Missing = the faceplate finish */
   finish?: ChassisFinish;
+  /**
+   * round 10: the mixer "nose", mm (0..20, `FRONT_EXTEND_LIMITS`; missing = 0 = flush): how far this panel stands proud
+   * of the front wall. Only drawn on a panel that reaches the front edge; it does not change `depth`.
+   */
+  frontExtend?: number;
 }
 
 export interface Chassis {
@@ -556,6 +561,11 @@ export interface Chassis {
   endCaps?: 'none' | 'rails' | 'handles';
   /** the shape of the four feet (missing = 'round'); their height is `feetHeight` */
   feet?: 'round' | 'wedge' | 'tall';
+  /**
+   * round 10: width of each foot, mm (0..70, `FEET_WIDTH_LIMITS`; missing or 0 = automatic: the round foot, or wide
+   * blocks on big bodies on tall feet). Big controllers stand on wide block feet (about 68 mm on a 780 mm unit).
+   */
+  feetWidth?: number;
   /* ---- round 8 (core/BODY.md "Tilt and rear legs", "Body like a product") ---- */
   /**
    * What holds the rear up when `tilt` is above 0 (missing = 'auto'). auto = two fold-out legs appear whenever the

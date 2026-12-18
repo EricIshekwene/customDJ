@@ -426,3 +426,47 @@ Rules of the game:
   `autoArrange` keeps a board that was "same" the same.
 - Status words for the pill (R7-5, B10): see knowledge/05-validity-rules.md section 5 (`statusLine`): "Nothing here
   yet", "N to fix", "N worth a look", "With limits", "Complete", never "issue".
+
+---
+
+# Round 10 additions (CORE10)
+
+## 15. Mixer nose and feet width
+
+| field | unit | default | limits (sanitize) | meaning |
+|---|---|---|---|---|
+| `chassis.sections[].frontExtend` | mm | missing = 0 (flush) | 0 to 20 (`FRONT_EXTEND_LIMITS`), 0.01 mm; not a number = removed | how far that panel stands proud of the front wall (the mixer "nose" of a Performer or Rane Four). Drawn only on a panel that reaches the front edge (`y + h` = `depth`); it does not change `depth`, the walls, rules or price |
+| `chassis.feetWidth` | mm | missing or 0 = automatic | 0 to 70 (`FEET_WIDTH_LIMITS`), 0.1 mm; not a number = removed | width of each of the four feet. Automatic = the round foot, or wide blocks on bodies 600 mm and wider on feet 12 mm and taller (THREE's `footWidthOf`). Height stays `feetHeight` |
+
+- Both are kept by `sanitizeBuild` exactly when valid (no note, deep-equal after a reload); out of range they are
+  clamped with a note ("Feet width limited to 70 mm", "1 faceplate panel was corrected ..."). A build without them
+  comes back without them. Tested in core/round10.test.ts.
+- Read them defensively in the renderer (old builds and pasted codes have none): `noseOf` / `noseAt` and
+  `footWidthOf` in three/shared.ts already do.
+- Example: `{ "id": "mixer", "x": 278.5, "y": 0, "w": 226.5, "h": 376, "frontExtend": 7 }`, `"feetWidth": 68`.
+
+## 16. Auto arrange keeps a body that fits (round 10)
+
+`autoArrange()` (store) first asks whether the layout already fits its body: `layoutFits(build, controlsCollide)`
+(core/arrange: every faceplate part on the body, every wall part inside its wall, no two parts' CONTROLS colliding;
+keys tucked beside a round platter are fine).
+
+| the layout | what auto arrange does | message |
+|---|---|---|
+| fits, and the usual arrangement ends at the same body size | the usual arrangement (templates: nothing moves) | "Layout tidied, body size unchanged" or none |
+| fits | `arrangeKeepingBody(build)`: each side-by-side panel arranged on its own at its own size, panels exactly where they were (`arrangeInSections(build, { keep: true })`), else the whole faceplate arranged at the body's size (`arrangeToTarget(build, size, { asIs: true })`; panels then follow their parts, and the result is taken only when no part lands on another panel). The parts keep their own spacing (never made compact or tight to fit) | "Layout tidied, body size unchanged" |
+| fits, and neither of those lands inside the body (hand-laid real units: the real layout is denser than the arranger) | nothing moves, the body keeps its size | "Every part already fits the 783 × 376 mm body, so the layout was kept. Make the body bigger first to arrange it from scratch." |
+| does not fit (parts overlap or hang off) | as before: arranged and the body grows | "Body grew to 810 × 596 mm. The parts did not fit the 783 × 376 mm body." |
+| does not fit even the largest body | refused, unchanged | "These parts do not fit in the largest body. The layout was left as it is." |
+
+`ArrangeOpts.asIs` (with `target`): never change the parts' spacing to reach the target.
+
+## 17. One price for a size choice (round 10)
+
+`estimateDelta(before, after)` (core/place) = the change of the shown estimate (`priceBuild(...).total`, rounded to
+$10). `previewParamChange(...).priceDelta` and `.note`, the store's `setParamMakingRoom` message and the guide's toast
+after the tap (ui/guide/sizing.ts `applySize`) all quote it, so the tile, the toast and the header move by one number.
+`bodyDelta` stays the body's unrounded share. The jog assembly price (`COST.jog.assembly`) is now straight lines
+between points instead of steps (`jogAssemblyCost`, core/pricing/engine), so a bigger wheel always costs more: the
+named sizes 100, 127, 152, 178 and 206 mm keep their old price; 60 mm is cheaper than 100 mm; 216, 254 and 305 mm
+rise 150, 158, 165 (216 and 254 were 165).

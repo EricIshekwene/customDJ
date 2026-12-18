@@ -61,9 +61,21 @@ export function farShare(dist: number, w: number, d: number): number {
  * the bloom gets weaker, tighter and only the brightest emitters pass the threshold, so a pad or a jog screen never
  * turns into a white blur.
  */
-export function bloomFor(far: number): { strength: number; radius: number; threshold: number } {
+export function bloomFor(far: number): { strength: number; radius: number; threshold: number; knee: number } {
   const z = Math.min(1, Math.max(0, far));
-  return { strength: 0.7 * (0.2 + 0.8 * z * z), radius: 0.28 + 0.34 * z, threshold: 0.92 + 0.5 * (1 - z) };
+  // round 10: a higher threshold with a soft knee: only what is clearly brighter than white paper blooms (pads, rings,
+  // meters driven hard), and a backlit key's face stays a lit face with its legend readable, not a blob
+  return { strength: 0.62 * (0.2 + 0.8 * z * z), radius: 0.24 + 0.3 * z, threshold: 1.05 + 0.5 * (1 - z), knee: 0.6 };
+}
+/**
+ * Round 10: how white a light colour is, 0 (a saturated colour, or dark) .. 1 (white). White emitters are driven less in
+ * the dark room: at the same strength they are far brighter than a coloured one and bloom over their own legends.
+ */
+export function whiteness(c: { r: number; g: number; b: number }): number {
+  const mx = Math.max(c.r, c.g, c.b), mn = Math.min(c.r, c.g, c.b);
+  if (mx <= 0.001) return 0;
+  const sat = (mx - mn) / mx;
+  return Math.min(1, Math.max(0, (0.4 - sat) / 0.3)) * Math.min(1, Math.max(0, (mx - 0.35) / 0.35));
 }
 /** keys of the controls currently held down in play mode */
 export const pressed = new Set<string>();

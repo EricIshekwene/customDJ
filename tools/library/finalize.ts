@@ -10,7 +10,7 @@ import { fitRecord, positionsOf } from '../../app/src/core/library/fit';
 import type { FitResult } from '../../app/src/core/library/fit';
 import { flagshipToBuild, layoutProblems, validateFlagship } from '../../app/src/core/library/flagship';
 import type { FlagshipFile } from '../../app/src/core/library/flagship';
-import { assembleRecord, buildRecord, layoutIsClean } from '../../app/src/core/library/index';
+import { assembleRecord, buildRecord, layoutIsClean, upgradeRecord } from '../../app/src/core/library/index';
 import type { LibraryRecord } from '../../app/src/core/library/index';
 import { SIZE_LIMITS, defaultChassis, defaultSystem } from '../../app/src/core/defaults';
 import { priceBuild } from '../../app/src/core/pricing/engine';
@@ -44,6 +44,9 @@ let sectioned = 0;
 const hintsFile = resolve(HERE, 'hints.json');
 const hints = (existsSync(hintsFile) ? JSON.parse(readFileSync(hintsFile, 'utf8')) : {}) as Record<string, Pick<LibraryRecord['x'], 'dh' | 'gh' | 'sh'>>;
 for (const rec of recs) { const h = hints[rec.i]; if (h && !rec.x.hl) Object.assign(rec.x, h); }
+// round 10: every part's settings as today's (ModuleDef.upgrade: a jog's old `center` becomes its centre display), so
+// data.json holds upgraded settings and a library build round-trips sanitize unchanged
+for (let k = 0; k < recs.length; k++) recs[k] = upgradeRecord(recs[k]);
 
 const grown: string[] = [];
 const disagreements = new Map<string, { title: string; models: string[]; fixes: Set<string> }>();

@@ -96,6 +96,10 @@ export function bodyShape(c: Partial<Chassis>): BodyShape {
 export const MAX_SECTIONS = 12;
 /** a section's `drop` stays inside this range, mm (+ = recessed, - = raised) */
 export const DROP_LIMITS = [-20, 20] as const;
+/** round 10: a section's `frontExtend` (the mixer nose) stays inside this range, mm */
+export const FRONT_EXTEND_LIMITS = [0, 20] as const;
+/** round 10: `chassis.feetWidth` stays inside this range, mm (0 = automatic) */
+export const FEET_WIDTH_LIMITS = [0, 70] as const;
 /** the smallest panel that is kept, mm (each side) */
 export const MIN_SECTION = 4;
 /** a part on the front or rear wall keeps this far (mm) from the wall's top and bottom edge and from its ends */

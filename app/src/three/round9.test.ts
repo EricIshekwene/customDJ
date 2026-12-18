@@ -5,7 +5,7 @@ describe('round 9 three helpers', () => {
   it('bloom in the dark gets weaker, tighter and picks only the brightest emitters in a close-up (FIX-THREE 2)', () => {
     const whole = bloomFor(farShare(1100, 783, 376));
     const close = bloomFor(farShare(260, 783, 376));
-    expect(whole.strength).toBeCloseTo(0.7, 5);
+    expect(whole.strength).toBeCloseTo(0.62, 5); // round 10: a little less, with a higher threshold and a soft knee
     expect(close.strength).toBeLessThan(whole.strength * 0.35);
     expect(close.threshold).toBeGreaterThan(whole.threshold + 0.25);
     expect(close.radius).toBeLessThan(whole.radius);

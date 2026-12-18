@@ -156,12 +156,20 @@ export function styleName(model: string): string {
   return `${m} style`;
 }
 
-/** "top 783 × 376 mm, overall 783 × 402 mm with what sticks out" for a hand-laid unit built smaller than its published size */
+/** a listed unit built more than this many times its real top area is a size outlier (round 10) */
+export const OUTLIER = 1.3;
+/**
+ * "top 783 × 376 mm, overall 783 × 402 mm with what sticks out" for a hand-laid unit built smaller than its published size;
+ * "90 × 62 mm, ours 145 × 99 mm: our parts are bigger than its own" for a size outlier (round 10).
+ */
 export function sizeNoteOf(r: LibraryRecord, known: boolean): string {
-  if (!known || !r.x.hl || !(r.w > 0) || !(r.dp > 0)) return '';
+  if (!known || !(r.w > 0) || !(r.dp > 0)) return '';
+  const mm = (v: number): number => Math.round(v);
+  // round 10: a unit our parts cannot fit (built over OUTLIER times the real top area) says so, never just the real size
+  if (r.w * r.dp > r.x.tw * r.x.td * OUTLIER) return `${mm(r.x.tw)} × ${mm(r.x.td)} mm, ours ${mm(r.w)} × ${mm(r.dp)} mm: our parts are bigger than its own`;
+  if (!r.x.hl) return '';
   const off = (a: number, b: number): boolean => b - a > b * 0.03;
   if (!off(r.w, r.x.tw) && !off(r.dp, r.x.td)) return '';
-  const mm = (v: number): number => Math.round(v);
   return `top ${mm(r.w)} × ${mm(r.dp)} mm, overall ${mm(r.x.tw)} × ${mm(r.x.td)} mm with what sticks out`;
 }
 
@@ -560,11 +568,43 @@ function fitToBody(arranged: Build, targetW: number, targetD: number): Build {
   };
 }
 
+/** one part's settings as today's (ModuleDef.upgrade: a jog's old `center` becomes its centre display); same object when nothing changes */
+function upgradeParams(type: string, params: Params): Params {
+  loadCatalog();
+  return getModuleDef(type)?.upgrade?.(params) ?? params;
+}
+
+/**
+ * Round 10: a library record with every part's settings read as today's (`ModuleDef.upgrade`), so a library jog shows
+ * its real centre display in the editor and "Nothing" removes it. tools/library/finalize.ts runs it at conversion time,
+ * so data.json already holds upgraded settings and a library build round-trips sanitize unchanged. Pure: returns the
+ * same record when nothing changes.
+ */
+export function upgradeRecord(rec: LibraryRecord): LibraryRecord {
+  let changed = false;
+  const up = <T extends [string, Params, ...unknown[]]>(spec: T): T => {
+    const p = upgradeParams(spec[0], spec[1]);
+    if (p === spec[1]) return spec;
+    changed = true;
+    const out = [...spec] as T; out[1] = p; return out;
+  };
+  const x = rec.x;
+  const dk = x.dk.map(up); const g = x.g.map(up);
+  const st0 = x.st ? upgradeParams('channel-strip', x.st[1]) : undefined;
+  if (x.st && st0 !== x.st[1]) changed = true;
+  const hl = x.hl?.map(up);
+  const fl = x.fl ? { ...x.fl, parts: x.fl.parts.map(up) } : undefined;
+  if (!changed) return rec;
+  return { ...rec, x: { ...x, dk, g, ...(x.st ? { st: [x.st[0], st0!] as [number, Params] } : {}), ...(hl ? { hl } : {}), ...(fl ? { fl } : {}) } };
+}
+
 /** The synchronous core of buildFromLibrary, with a report of what was needed. `applyFix` is the store's applyFixChecked. */
 export function buildRecord(
   rec: LibraryRecord,
   applyFix?: (b: Build, fix: Fix) => { build: Build; refused: boolean },
 ): { build: Build; report: LibraryBuildReport } {
+  // data.json is upgraded at conversion time; this keeps an older data file reading the same way (a no-op otherwise)
+  rec = upgradeRecord(rec);
   const { build: raw, unknown, extras } = assembleRecord(rec);
   const targetW = rec.x.tw || 0; const targetD = rec.x.td || 0;
   let build: Build | null = null;

@@ -25,11 +25,11 @@
 | Units listed in the picker | 369 | **357** (12 hidden: not units you can build on) |
 | Published or third-party size, built within 3% | 103 of 119 (86.6%) | **107 of 116 (92.2%)** |
 | Published or third-party size, built over 1.3 times the real footprint | 10 | **2** |
-| Any listed size (incl. the researcher's estimates), built within 3% | 248 of 292 | 274 of 293 (93.5%) |
-| Any listed size, built over 1.3 times the real footprint | 26 | 7 |
+| Any listed size (incl. the researcher's estimates), built within 3% | 248 of 292 | 278 of 296 (93.9%) |
+| Any listed size, built over 1.3 times the real footprint | 26 | 6 |
 | Units turned the wrong way (wide where the real one is tall) | 0 (26 in the user test, one version earlier) | 0 |
 | Units with a light colour of their own or their family's | 146 | 266 |
-| Converted controllers with three faceplate panels (deck, mixer, deck) | 0 | 58 |
+| Converted controllers with three faceplate panels (deck, mixer, deck) | 0 | 59 |
 | Units that load with a warning or error under the full rules (visible units) | 2 | 0 |
 | `system.software` | maker strings cut at 28 characters | only the builder's own four chips; names kept as search words in `sw` |
 
@@ -63,16 +63,16 @@
 | faderfox-dj3 | controller, 2 decks, 468 x 273 | addon, 0 decks, 216 x 105 | jog rule: no jog built, the record has none |
 | electrix-tweaker | addon, 0 decks, 300 x 300 | addon, 0 decks, 300 x 300 | jog rule: no jog built, the record has none; add-on rule: the record's crossfader kept as a plain fader |
 | livid-ohmrgb | addon, 0 decks, 430 x 280 | addon, 0 decks, 430 x 280 | add-on rule: the record's crossfader kept as a plain fader |
-| monster-go-dj | controller, 2 decks, 480 x 230 | controller, 2 decks, 339 x 162 | fader rule: volume knobs, the record lists no channel faders |
+| monster-go-dj | controller, 2 decks, 480 x 230 | controller, 2 decks, 240 x 230 | fader rule: volume knobs, the record lists no channel faders |
 | korg-nanokontrol2 | addon, 0 decks, 325 x 103 | addon, 0 decks, 325 x 83 | strip rule: buttons in rows of one per fader |
 | akai-force | addon, 0 decks, 350 x 389 | addon, 0 decks, 350 x 389 | add-on rule: the record's crossfader kept as a plain fader |
 | stanton-scs-3m-damix | controller, 2 decks, 360 x 600 | addon, 0 decks, 120 x 200 | jog rule: no jog built, the record has none; add-on rule: the record's crossfader kept as a plain fader |
-| hercules-djcontrol-mix | controller, 2 decks, 340 x 200 | controller, 2 decks, 442 x 130 | fader rule: volume knobs, the record lists no channel faders |
-| hercules-djcontrol-starlight | controller, 2 decks, 340 x 200 | controller, 2 decks, 442 x 130 | fader rule: volume knobs, the record lists no channel faders |
+| hercules-djcontrol-mix | controller, 2 decks, 340 x 200 | controller, 2 decks, 402 x 118 | fader rule: volume knobs, the record lists no channel faders |
+| hercules-djcontrol-starlight | controller, 2 decks, 340 x 200 | controller, 2 decks, 402 x 118 | fader rule: volume knobs, the record lists no channel faders |
 | reloop-mixtour-pro | controller, 2 decks, 296 x 310 | controller, 2 decks, 129 x 310 | jog rule: no jog built, the record has none |
 | native-instruments-traktor-kontrol-s8 | controller, 2 decks, 585 x 388 | controller, 2 decks, 585 x 388 | jog rule: no jog built, the record has none |
 | native-instruments-traktor-kontrol-s4-mk2 | controller, 2 decks, 500 x 322 | controller, 2 decks, 500 x 322 | screen rule: no screen inferred, loads as a controller |
-| numark-dj2go2-touch | controller, 2 decks, 314 x 172 | controller, 2 decks, 314 x 141 | fader rule: volume knobs, the record lists no channel faders |
+| numark-dj2go2-touch | controller, 2 decks, 314 x 172 | controller, 2 decks, 314 x 120 | fader rule: volume knobs, the record lists no channel faders |
 | numark-dj2go2 | controller, 2 decks, 628 x 172 | controller, 2 decks, 329 x 90 | fader rule: volume knobs, the record lists no channel faders |
 | allen-heath-xone-k3 | addon, 0 decks, 135 x 358 | addon, 0 decks, 135 x 358 | jog rule: no jog built, the record has none |
 | allen-heath-xone-k2 | addon, 0 decks, 135 x 358 | addon, 0 decks, 135 x 358 | jog rule: no jog built, the record has none |
@@ -84,17 +84,16 @@
 
 29 units. The rules are in tools/library/convert.mjs (search for RULE): jog, add-on, pocket mixer, ring, strip, screen, deck and section.
 
-### Still off size (19 visible units with a listed size; * = published or third-party)
+### Still off size (18 visible units with a listed size; * = published or third-party)
 
 | Unit | Real | Built | Footprint | Why |
 |---|---|---|---|---|
 | teenage-engineering-tx-6 | 90 x 62 | 145 x 99 | x2.57 | banks at their smallest pitch (faders 18 mm apart, knobs 3 mm apart) are still larger than the real, denser panel |
-| monster-go-dj | 240 x 115 | 339 x 162 | x1.99 | a body this shallow has its controls side by side in one row; our strips, jogs and pads stack front to back |
-| hercules-djcontrol-mix * | 340 x 100 | 442 x 130 | x1.69 | a body this shallow has its controls side by side in one row; our strips, jogs and pads stack front to back |
-| hercules-djcontrol-starlight | 340 x 100 | 442 x 130 | x1.69 | a body this shallow has its controls side by side in one row; our strips, jogs and pads stack front to back |
-| korg-kaoss-dj | 307 x 158 | 307 x 260 | x1.65 | at tight spacing with pocket options the parts still need this much |
-| numark-dj2go2-touch | 314 x 86 | 314 x 141 | x1.64 | a body this shallow has its controls side by side in one row; our strips, jogs and pads stack front to back |
+| monster-go-dj | 240 x 115 | 240 x 230 | x2.00 | a body this shallow has its controls side by side in one row; our strips, jogs and pads stack front to back |
 | stokyo-record-mate * | 381 x 216 | 381 x 302 | x1.40 | the shortest tonearm and its rest need more depth than this portable deck has |
+| numark-dj2go2-touch | 314 x 86 | 314 x 120 | x1.40 | a body this shallow has its controls side by side in one row; our strips, jogs and pads stack front to back |
+| hercules-djcontrol-mix * | 340 x 100 | 402 x 118 | x1.40 | a body this shallow has its controls side by side in one row; our strips, jogs and pads stack front to back |
+| hercules-djcontrol-starlight | 340 x 100 | 402 x 118 | x1.40 | a body this shallow has its controls side by side in one row; our strips, jogs and pads stack front to back |
 | ik-multimedia-irig-mix | 210 x 110 | 210 x 137 | x1.25 | a body this shallow has its controls side by side in one row; our strips, jogs and pads stack front to back |
 | faderfox-dj3 | 180 x 105 | 216 x 105 | x1.20 | banks at their smallest pitch (faders 18 mm apart, knobs 3 mm apart) are still larger than the real, denser panel |
 | reloop-spin * | 370 x 260 | 370 x 299 | x1.15 | the shortest tonearm and its rest need more depth than this portable deck has |
@@ -116,8 +115,6 @@ Score 0 to 8 from the data alone: real size kept (2), a light colour of its own,
 |---|---|---|
 | hercules-djcontrol-mix | 1 | body not at the real size; light colour taken from the family; plain one-panel black body; jog with no trait of its own; pads with no colour of their own; fewer than 8 control groups in the research |
 | hercules-djcontrol-starlight | 1 | body not at the real size; light colour taken from the family; plain one-panel black body; jog with no trait of its own; pads with no colour of their own; fewer than 8 control groups in the research |
-| denon-dj-dn-mc2000 | 1 | no real size in the research; light colour taken from the family; plain one-panel black body; jog with no trait of its own; caps at the catalog default; fewer than 8 control groups in the research |
-| denon-dj-dn-mc3000 | 1 | no real size in the research; light colour taken from the family; plain one-panel black body; jog with no trait of its own; caps at the catalog default; fewer than 8 control groups in the research |
 | denon-dj-dn-mc6000 | 1 | no real size in the research; light colour taken from the family; plain one-panel black body; jog with no trait of its own; caps at the catalog default; fewer than 8 control groups in the research |
 | denon-dj-dn-sc2900 | 1 | no real size in the research; light colour taken from the family; plain one-panel black body; jog with no trait of its own; caps at the catalog default; fewer than 8 control groups in the research |
 | numark-mixdeck-express | 1 | no real size in the research; light colour taken from the family; plain one-panel black body; jog with no trait of its own; caps at the catalog default; fewer than 8 control groups in the research |
@@ -139,12 +136,14 @@ Score 0 to 8 from the data alone: real size kept (2), a light colour of its own,
 | alphatheta-djm-v5 | 2 | no real size in the research; light colour taken from the family; plain one-panel black body; caps at the catalog default; fewer than 8 control groups in the research |
 | denon-dj-dn-s3700 | 2 | no real size in the research; light colour taken from the family; plain one-panel black body; caps at the catalog default; fewer than 8 control groups in the research |
 | denon-dj-dn-sc3900 | 2 | no real size in the research; light colour taken from the family; plain one-panel black body; caps at the catalog default; fewer than 8 control groups in the research |
+| denon-dj-dn-x1600 | 2 | no real size in the research; light colour taken from the family; plain one-panel black body; caps at the catalog default; fewer than 8 control groups in the research |
+| denon-dj-dn-x1700 | 2 | no real size in the research; light colour taken from the family; plain one-panel black body; caps at the catalog default; fewer than 8 control groups in the research |
 
-Likeness score spread over the 307 converted visible units (score 0 to 8): 0: 0, 1: 15, 2: 23, 3: 28, 4: 55, 5: 50, 6: 66, 7: 54, 8: 16.
+Likeness score spread over the 307 converted visible units (score 0 to 8): 0: 0, 1: 13, 2: 23, 3: 30, 4: 54, 5: 50, 6: 66, 7: 56, 8: 15.
 
-### Decks stacked instead of beside the mixer (10)
+### Decks stacked instead of beside the mixer (8)
 
-The real body is too small for one of our deck blocks on each side of the mixer, so deck parts take the free places nearest to their research positions (`x.stk`): behringer-cmd-studio-4a, monster-go-dj, denon-dj-mc6000mk2, hercules-djcontrol-mix, hercules-djcontrol-starlight, hercules-p32-dj, reloop-ready, reloop-buddy, numark-dj2go2, vestax-vci-400.
+The real body is too small for one of our deck blocks on each side of the mixer, so deck parts take the free places nearest to their research positions (`x.stk`): behringer-cmd-studio-4a, denon-dj-mc6000mk2, hercules-djcontrol-mix, hercules-djcontrol-starlight, reloop-ready, reloop-buddy, numark-dj2go2, vestax-vci-400.
 
 ### Pictures
 
@@ -154,7 +153,7 @@ In the app (3D): session/shots/round7-library/ (DDJ-FLX6 and DDJ-REV5 with three
 
 None.
 
-Written by tools/library/finalize.ts (after tools/library/convert.mjs, phase 2). 369 models, 173 detailed, 196 approximate, 0 failing. data.json is 547 kB. The round 5 report is kept in tools/library/coverage-before.md.
+Written by tools/library/finalize.ts (after tools/library/convert.mjs, phase 2). 369 models, 174 detailed, 195 approximate, 0 failing. data.json is 549 kB. The round 5 report is kept in tools/library/coverage-before.md.
 
 A model is **detailed** when it was laid out by hand (a flagship file), or when its real size is kept within 3%, at least 8 of its component rows were mapped to builder parts and no engine fix was needed. Everything else is approximate.
 
@@ -163,16 +162,16 @@ A model is **detailed** when it was laid out by hand (a flagship file), or when 
 | Measure | Round 5 | Round 6 |
 |---|---|---|
 | Units with a published or third-party size that build at that size (within 3%) | 12 of 120 | **109 of 120 (90.8%)** |
-| Units with any listed size (published, third-party or the researcher's estimate) that build at it | 19 of 300 | 277 of 300 (92.3%) |
-| Units with no size in the research: sized from the closest sibling, and built at that size | 0 of 69 (fitted around a roomy arrange) | 61 of 69 |
-| Bodies that had to grow | 264 | 31 |
-| Median growth of the bodies that grew | width x1.11, depth x1.19 | width x1.00, depth x1.28 |
-| Detailed | 19 | 173 (50 hand-laid) |
+| Units with any listed size (published, third-party or the researcher's estimate) that build at it | 19 of 303 | 281 of 303 (92.7%) |
+| Units with no size in the research: sized from the closest sibling, and built at that size | 0 of 66 (fitted around a roomy arrange) | 61 of 66 |
+| Bodies that had to grow | 264 | 27 |
+| Median growth of the bodies that grew | width x1.11, depth x1.19 | width x1.00, depth x1.18 |
+| Detailed | 19 | 174 (50 hand-laid) |
 | Body height | the published overall height | the shell only: overall minus the tallest control and the feet |
 | Arrangement | generic auto-arrange | each part at the free place nearest to its research position, decks matched, or hand-laid |
-| data.json | 341 kB | 547 kB |
+| data.json | 341 kB | 549 kB |
 
-Spacing used by the fitted units: standard 66, compact 184, tight 69. 0 units could not be fitted and use the roomy auto-arrange. Distance of parts from their research positions (the positions are rough estimates of control centres, and the sanity rules move parts on purpose: decks matched, screens at the back, crossfader front centre, one mixer block): the average part of a unit ends 26 mm away (median over 270 units with position hints), the furthest part of a unit 66 mm.
+Spacing used by the fitted units: standard 66, compact 187, tight 66. 0 units could not be fitted and use the roomy auto-arrange. Distance of parts from their research positions (the positions are rough estimates of control centres, and the sanity rules move parts on purpose: decks matched, screens at the back, crossfader front centre, one mixer block): the average part of a unit ends 26 mm away (median over 270 units with position hints), the furthest part of a unit 63 mm.
 
 Shell height by base, mm (lowest / median / highest): controller 30 / 44 / 78, mixer 22 / 86 / 110, player 68 / 88 / 110, turntable 90 / 93 / 116, add-on 10 / 28 / 60.
 
@@ -180,16 +179,16 @@ Shell height by base, mm (lowest / median / highest): controller 30 / 44 / 78, m
 
 | Category | Base | Models | Detailed before | Detailed now | Hand-laid | Approximate | Real size kept (of units with a listed size) |
 |---|---|---|---|---|---|---|---|
-| controller | controller, addon | 132 | 6 | 89 | 19 | 43 | 108 of 119 |
+| controller | controller, addon | 132 | 6 | 89 | 19 | 43 | 111 of 121 |
 | all-in-one | controller | 28 | 0 | 22 | 7 | 6 | 25 of 26 |
 | mixer | mixer, addon | 91 | 10 | 29 | 10 | 62 | 57 of 59 |
 | player | player | 21 | 1 | 8 | 4 | 13 | 14 of 14 |
 | turntable | turntable, player | 37 | 0 | 17 | 4 | 20 | 26 of 30 |
-| pads | addon, controller | 27 | 1 | 5 | 5 | 22 | 24 of 25 |
+| pads | addon, controller | 27 | 1 | 6 | 5 | 21 | 25 of 26 |
 | effects | addon | 3 | 0 | 1 | 1 | 2 | 3 of 3 |
 | modular | addon | 9 | 1 | 0 | 0 | 9 | 7 of 7 |
 | other | addon | 21 | 0 | 2 | 0 | 19 | 13 of 17 |
-| all | | 369 | 19 | 173 | 50 | 196 | 277 of 300 |
+| all | | 369 | 19 | 174 | 50 | 195 | 281 of 303 |
 
 ## Hand-laid flagship files
 
@@ -208,18 +207,14 @@ Ranked by how far the body grew past the real size, then by how far parts ended 
 | reloop-tape-2 | 103 x 14 | 103 x 60 | x4.29 | standard | 0 mm | 2 |
 | reloop-tape | 103 x 14 (sibling) | 103 x 60 | x4.29 | standard | 0 mm | 3 |
 | teenage-engineering-tx-6 | 90 x 62 | 145 x 99 | x2.57 | tight | 56 mm | 5 |
-| monster-go-dj | 240 x 115 | 339 x 162 | x1.99 | tight | 299 mm | 15 |
 | soundswitch-control-one | 78 x 26 (sibling) | 78 x 60 | x2.31 | standard | 0 mm | 1 |
 | denon-dj-ds1 | 78 x 26 (sibling) | 78 x 60 | x2.31 | compact | 0 mm | 1 |
 | audio-innovate-innofader-pro-2 | 78 x 26 | 78 x 60 | x2.31 | compact | 0 mm | 1 |
-| hercules-djcontrol-mix | 340 x 100 | 442 x 130 | x1.69 | tight | 343 mm | 15 |
-| hercules-djcontrol-starlight | 340 x 100 | 442 x 130 | x1.69 | tight | 349 mm | 15 |
-| korg-kaoss-dj | 307 x 158 | 307 x 260 | x1.65 | tight | 172 mm | 16 |
-| hercules-p32-dj | 315 x 174 (sibling) | 315 x 243 | x1.40 | tight | 253 mm | 13 |
-| numark-dj2go2-touch | 314 x 86 | 314 x 141 | x1.64 | tight | 94 mm | 15 |
-| denon-dj-dn-mc3000 | 482 x 133 (sibling) | 619 x 170 | x1.64 | tight | 0 mm | 13 |
-| denon-dj-dn-mc2000 | 482 x 133 (sibling) | 619 x 170 | x1.64 | tight | 0 mm | 11 |
+| monster-go-dj | 240 x 115 | 240 x 230 | x2.00 | tight | 18 mm | 12 |
+| hercules-djcontrol-mix | 340 x 100 | 402 x 118 | x1.40 | tight | 308 mm | 13 |
+| hercules-djcontrol-starlight | 340 x 100 | 402 x 118 | x1.40 | tight | 314 mm | 13 |
 | reloop-ready | 325 x 220 | 344 x 233 | x1.12 | tight | 318 mm | 17 |
+| numark-dj2go2-touch | 314 x 86 | 314 x 120 | x1.40 | tight | 114 mm | 13 |
 | reloop-buddy | 325 x 220 | 325 x 226 | x1.03 | tight | 300 mm | 18 |
 | behringer-cmd-studio-4a | 430 x 300 | 430 x 300 | x1.00 | tight | 396 mm | 16 |
 | denon-dj-mc6000mk2 | 460 x 254 | 460 x 254 | x1.00 | tight | 322 mm | 19 |
@@ -228,6 +223,10 @@ Ranked by how far the body grew past the real size, then by how far parts ended 
 | pioneer-dj-ddj-sr2 | 554 x 335 | 554 x 335 | x1.00 | compact | 300 mm | 22 |
 | rane-twelve-mkii | 413 x 368 | 413 x 368 | x1.00 | compact | 338 mm | 6 |
 | rane-twelve | 413 x 368 | 413 x 368 | x1.00 | compact | 338 mm | 5 |
+| rane-seventy-two | 284 x 445 | 284 x 445 | x1.00 | compact | 340 mm | 12 |
+| denon-dj-prime-4 | 728 x 497 | 728 x 497 | x1.00 | compact | 292 mm | 22 |
+| numark-mixstream-pro-plus | 566 x 284 | 582 x 284 | x1.03 | tight | 251 mm | 18 |
+| numark-mixstream-pro-go | 566 x 284 | 582 x 284 | x1.03 | tight | 251 mm | 18 |
 
 ## The look: what is taken from the research
 
@@ -308,32 +307,28 @@ Mapped = the row became a builder part or a param of one. Approximated = the par
 - controls assumed from the kind of unit: 4 models
 - tonearm assumed: 4 models
 
-## Models whose body is more than 3% away from the real size (31)
+## Models whose body is more than 3% away from the real size (27)
 
-Fitting order: standard spacing when no part has to move far from its research position, then compact, then tight with smaller gaps; only when tight does not fit does the body grow (one side first, then both), and `x.gr` in data.json records by how many mm. 178 models have 8 or more mapped component rows; 7 of them are approximate only because the body grew.
+Fitting order: standard spacing when no part has to move far from its research position, then compact, then tight with smaller gaps; only when tight does not fit does the body grow (one side first, then both), and `x.gr` in data.json records by how many mm. 178 models have 8 or more mapped component rows; 6 of them are approximate only because the body grew.
 
 - Novation Dicer (pair): real 95 x 95 mm, built at 95 x 104 mm
 - Teenage Engineering TX-6 field mixer: real 90 x 62 mm, built at 145 x 99 mm
 - Faderfox DJ3 (micromodul): real 180 x 105 mm, built at 216 x 105 mm
-- Monster (JD Sound) GO-DJ: real 240 x 115 mm, built at 339 x 162 mm
+- Monster (JD Sound) GO-DJ: real 240 x 115 mm, built at 240 x 230 mm
 - IK Multimedia iRig Mix: real 210 x 110 mm, built at 210 x 137 mm
 - SoundSwitch Control One: real 78 x 26 mm (from a sibling), built at 78 x 60 mm
-- Korg KAOSS DJ: real 307 x 158 mm, built at 307 x 260 mm
 - Denon DJ X1850 Prime: real 333 x 414 mm (from a sibling), built at 320 x 437 mm
 - Denon DJ DS1: real 78 x 26 mm (from a sibling), built at 78 x 60 mm
-- Denon DJ DN-MC3000: real 482 x 133 mm (from a sibling), built at 619 x 170 mm
-- Denon DJ DN-MC2000: real 482 x 133 mm (from a sibling), built at 619 x 170 mm
 - Hercules DJControl Inpulse 200 MK3: real 320 x 195 mm, built at 335 x 204 mm
 - Hercules DJControl Mix Ultra: real 315 x 174 mm, built at 333 x 174 mm
-- Hercules DJControl Mix: real 340 x 100 mm, built at 442 x 130 mm
-- Hercules DJControl Starlight: real 340 x 100 mm, built at 442 x 130 mm
-- Hercules P32 DJ: real 315 x 174 mm (from a sibling), built at 315 x 243 mm
+- Hercules DJControl Mix: real 340 x 100 mm, built at 402 x 118 mm
+- Hercules DJControl Starlight: real 340 x 100 mm, built at 402 x 118 mm
 - Reloop Ready: real 325 x 220 mm, built at 344 x 233 mm
 - Reloop Spin: real 370 x 260 mm, built at 370 x 299 mm
 - Reloop RP-7: real 350 x 270 mm, built at 350 x 297 mm
 - Reloop Tape 2: real 103 x 14 mm, built at 103 x 60 mm
 - Reloop Tape: real 103 x 14 mm (from a sibling), built at 103 x 60 mm
-- Numark DJ2GO2 Touch: real 314 x 86 mm, built at 314 x 141 mm
+- Numark DJ2GO2 Touch: real 314 x 86 mm, built at 314 x 120 mm
 - Numark DJ2GO2: real 314 x 86 mm, built at 329 x 90 mm
 - RANE PERFORMER: real 783 x 402 mm, built at 783.3 x 376 mm
 - RANE FOUR: real 783 x 402 mm, built at 783.3 x 376.3 mm

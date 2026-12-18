@@ -34,10 +34,17 @@ const JOG_LCD_SQIN = 2.4;
 /* Per-primitive cost                                                   */
 /* ------------------------------------------------------------------ */
 
-function jogAssemblyCost(diameter: number): number {
-  const steps = COST.jog.assembly;
-  for (const s of steps) if (diameter <= s.maxDiameter) return fin(s.cost);
-  return steps.length ? fin(steps[steps.length - 1].cost) : 0;
+/** the jog's mechanical assembly: straight lines between the points of `COST.jog.assembly`, flat past both ends, so a
+ *  bigger wheel never costs less and two different sizes below club size never cost the same (round 10) */
+export function jogAssemblyCost(diameter: number): number {
+  const pts = COST.jog.assembly;
+  if (!pts.length) return 0;
+  if (!(diameter > pts[0].diameter)) return fin(pts[0].cost);
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1]; const b = pts[i];
+    if (diameter <= b.diameter) return cents(fin(a.cost) + (fin(b.cost) - fin(a.cost)) * (diameter - a.diameter) / (b.diameter - a.diameter));
+  }
+  return fin(pts[pts.length - 1].cost);
 }
 
 /**

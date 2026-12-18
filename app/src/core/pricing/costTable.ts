@@ -63,14 +63,21 @@ export const COST = {
   // complete jog assemblies $207.70 (mid controller) and $534.60 (large controller) at AVLGear, i.e. 3–6x factory cost.
   // Motorized adder from the $798 retail of a single motorized 12" platter controller (see doc §3.5).
   jog: {
-    /** mechanical assembly (platter, bearing, encoder, touch sense) by outer diameter; first entry whose maxDiameter >= diameter wins */
+    /** mechanical assembly (platter, bearing, encoder, touch sense) by outer diameter: straight lines between these
+     *  points, flat past the ends. Round 10: was a step table (every wheel up to 110 mm cost the same, so a 60 mm thumb
+     *  wheel and a 100 mm wheel read the same price on the size tiles); the points keep the old price at each named
+     *  size up to club size (100, 127, 152, 178, 206 mm) and rise gently from 8.5 inch to 12 inch instead of one step */
     assembly: [
-      { maxDiameter: 110, cost: 14 },
-      { maxDiameter: 135, cost: 20 },
-      { maxDiameter: 160, cost: 38 },
-      { maxDiameter: 185, cost: 62 },
-      { maxDiameter: 215, cost: 95 },
-      { maxDiameter: 400, cost: 165 },
+      { diameter: 30, cost: 6 },
+      { diameter: 60, cost: 9 },
+      { diameter: 100, cost: 14 },
+      { diameter: 127, cost: 20 },
+      { diameter: 152, cost: 38 },
+      { diameter: 178, cost: 62 },
+      { diameter: 206, cost: 95 },
+      { diameter: 216, cost: 150 },
+      { diameter: 254, cost: 158 },
+      { diameter: 305, cost: 165 },
     ],
     /** round 8: brushed = brushed and anodised aluminium plate, glass = printed and tempered cover glass, est. */
     top: { 'touch-metal': 5, vinyl: 10, textured: 0, acrylic: 5, brushed: 6, glass: 9 },

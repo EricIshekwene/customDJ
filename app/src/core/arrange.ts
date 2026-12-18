@@ -26,6 +26,8 @@ export interface ArrangeOpts {
   edge?: number;
   /** try to end at exactly this body size (spacing, gap and deck wrap are chosen for it). See arrangeToTarget for the report. */
   target?: { width: number; depth: number };
+  /** with target: never change the parts' own spacing to reach it (only the gaps and the deck wrap); round 10 */
+  asIs?: boolean;
 }
 
 /** the same build with one spacing on every part */
@@ -495,7 +497,8 @@ const NO_SOCKETS: Build['system'] = {
  * (a recessed fader panel) is rebuilt around its parts. null when the panels are not side by side columns, when a
  * column cannot be arranged, or when a part would end up on another panel: the caller then arranges the usual way.
  */
-export function arrangeInSections(build: Build): Build | null {
+export function arrangeInSections(build: Build, opts: { keep?: boolean } = {}): Build | null {
+  const keep = !!opts.keep;
   const secs = sectionsOf(build.chassis);
   if (secs.length < 2) return null;
   const { width: W, depth: D } = build.chassis;
@@ -534,30 +537,45 @@ export function arrangeInSections(build: Build): Build | null {
       const laidBlocks: Array<{ sec: ChassisSection | null; laid: Build; y: number }> = [];
       // each block aims at the size its panel had: a panel inside the column its own height, the rest what is left
       const inner = list.reduce((sum, blk) => sum + (blk.sec ? blk.sec.h : 0), 0);
+      // keep: the blocks must fill the column exactly (they share the edge margin between them, so the column's own
+      // block gets those margins back), on whole grid steps so a fitted block never ends wider than its panel
+      const down = (v: number): number => Math.floor(v / GRID + 0.001) * GRID;
       for (const blk of list) {
-        const target = { width: c.w, depth: Math.max(2 * EDGE_MARGIN + GRID, blk.sec ? blk.sec.h : D - inner) };
+        const want = blk.sec ? blk.sec.h : D - inner + (keep ? EDGE_MARGIN * (list.length - 1) : 0);
+        const target = keep
+          ? { width: down(c.w), depth: Math.max(2 * EDGE_MARGIN + GRID, down(want)) }
+          : { width: c.w, depth: Math.max(2 * EDGE_MARGIN + GRID, want) };
         // a block of the faceplate: the sockets belong to the whole body, not to the block
         const sub: Build = { ...top, system: NO_SOCKETS, chassis: { ...top.chassis, ...target, sections: undefined }, modules: blk.parts.map((m) => ({ ...m, x: m.x - c.x, y: m.y })) };
-        const laid = arrangeTop(sub, { target }) ?? arrangeTop(sub, {});
+        let laid: Build | null;
+        if (keep) {
+          // the parts keep their own spacing and the block must land inside its panel, or this is not the way
+          const res = arrangeToTarget(sub, target, { asIs: true });
+          if (!res.hit) return null;
+          laid = res.build;
+        } else laid = arrangeTop(sub, { target }) ?? arrangeTop(sub, {});
         if (!laid) return null;
         laidBlocks.push({ sec: blk.sec, laid, y });
         w = Math.max(w, laid.chassis.width);
         // blocks share the edge margin between them
         y += laid.chassis.depth - (blk === list[list.length - 1] ? 0 : EDGE_MARGIN);
       }
+      // keep: every column stays where it was, its blocks centred across it on the grid
+      const x0 = keep ? c.x + snap((c.w - w) / 2) : x;
+      if (keep && (x0 < c.x - 0.01 || x0 + w > c.x + c.w + 0.01 || y > D + 0.01)) return null;
       for (const lb of laidBlocks) {
-        for (const m of lb.laid.modules) placed.push({ ...m, x: m.x + x, y: m.y + lb.y });
+        for (const m of lb.laid.modules) placed.push({ ...m, x: m.x + x0, y: m.y + lb.y });
         if (lb.sec) nestedBox.set(lb.sec, { y: lb.y, h: lb.laid.chassis.depth, k });
       }
-      colBoxes.push({ x, w });
+      colBoxes.push(keep ? { x: c.x, w: c.w } : { x, w });
       depth = Math.max(depth, y);
-      x += w;
+      x += keep ? c.w : w;
     }
-    const width = Math.ceil(x / GRID - 0.001) * GRID;
-    depth = Math.ceil(Math.max(depth, 2 * EDGE_MARGIN) / GRID - 0.001) * GRID;
+    const width = keep ? W : Math.ceil(x / GRID - 0.001) * GRID;
+    depth = keep ? D : Math.ceil(Math.max(depth, 2 * EDGE_MARGIN) / GRID - 0.001) * GRID;
     if (width > SIZE_LIMITS.width[1] || depth > SIZE_LIMITS.depth[1]) return null;
     const last = colBoxes.length - 1;
-    const colSecs = new Map(cols.map((c, k) => [c, { ...c, x: cents(colBoxes[k].x), y: 0, w: cents(k === last ? width - colBoxes[k].x : colBoxes[k].w), h: depth }]));
+    const colSecs = new Map(cols.map((c, k) => [c, keep ? c : { ...c, x: cents(colBoxes[k].x), y: 0, w: cents(k === last ? width - colBoxes[k].x : colBoxes[k].w), h: depth }]));
     const sections = secs.map((c) => {
       const col = colSecs.get(c);
       if (col) return col;
@@ -566,6 +584,8 @@ export function arrangeInSections(build: Build): Build | null {
       const home = colSecs.get(cols[nb.k])!;
       // a panel that reached the front edge still does
       const h = c.y + c.h >= D - 0.5 ? depth - nb.y : nb.h;
+      // keep: a panel inside a column keeps its own width and place across it
+      if (keep) return { ...c, y: cents(nb.y), h: cents(h) };
       return { ...c, x: home.x, y: cents(nb.y), w: home.w, h: cents(h) };
     });
     const next: Build = { ...top, chassis: { ...top.chassis, width, depth, sections }, modules: placed };
@@ -579,6 +599,64 @@ export function arrangeInSections(build: Build): Build | null {
     }
     return next;
   }, true);
+}
+
+/**
+ * Round 10: true when every faceplate part is on the body and no two parts' controls collide (keys tucked into the
+ * corners beside a round platter are fine, as on real gear), and every wall part is inside its wall. Such a layout
+ * fits its body: auto-arrange then keeps the body (`arrangeKeepingBody`).
+ */
+export function layoutFits(build: Build, collide: (a: ResolvedBuild['modules'][number], b: ResolvedBuild['modules'][number]) => boolean): boolean {
+  const r = resolveBuild(build);
+  const { width, depth } = build.chassis;
+  const eps = 0.5;
+  for (let i = 0; i < r.modules.length; i++) {
+    const m = r.modules[i]; const a = m.bounds;
+    if (m.face === 'top') {
+      if (a.x < -eps || a.y < -eps || a.x + a.w > width + eps || a.y + a.h > depth + eps) return false;
+    } else {
+      const wall = wallSize(build.chassis, m.face);
+      if (a.x < wall.x0 - eps || a.y < wall.y0 - eps || a.x + a.w > wall.x0 + wall.width + eps || a.y + a.h > wall.y0 + wall.height + eps) return false;
+    }
+    for (let j = i + 1; j < r.modules.length; j++) {
+      const o = r.modules[j];
+      if (o.face !== m.face) continue;
+      const c = o.bounds;
+      const w = Math.min(a.x + a.w, c.x + c.w) - Math.max(a.x, c.x);
+      const h = Math.min(a.y + a.h, c.y + c.h) - Math.max(a.y, c.y);
+      if (!(w > 0.01 && h > 0.01)) continue;
+      if (m.face !== 'top' || collide(m, o)) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Round 10: auto arrange INSIDE the body it has (a real unit's published size, or a size the person chose), with the
+ * parts' own spacing. First each side-by-side panel on its own at its own size (the panels stay exactly where they
+ * are), then the whole faceplate at the body's size (the panels then follow their parts, see withScaledSections).
+ * null when neither fits: the caller keeps a layout that already fits, or grows the body and says so.
+ */
+export function arrangeKeepingBody(build: Build): Build | null {
+  const size = { width: build.chassis.width, depth: build.chassis.depth };
+  const inSections = arrangeInSections(build, { keep: true });
+  if (inSections && inSections.chassis.width === size.width && inSections.chassis.depth === size.depth) return inSections;
+  const whole = arrangeToTarget(build, size, { asIs: true });
+  if (!whole.hit) return null;
+  let b = whole.build;
+  // the target is met on whole grid steps: put the exact body back (the layout was centred inside it)
+  if (b.chassis.width !== size.width || b.chassis.depth !== size.depth) b = { ...b, chassis: { ...b.chassis, width: size.width, depth: size.depth } };
+  if (sectionsOf(build.chassis).length === 0) return b;
+  // panels must follow their parts (R5-3): when one part would land on another panel, this is not the way
+  const next = withScaledSections(build, b);
+  const panelOf = (x: Build, m: { bounds: { x: number; y: number; w: number; h: number } }): string | null => {
+    const list = sectionsOf(x.chassis); const cx = m.bounds.x + m.bounds.w / 2; const cy = m.bounds.y + m.bounds.h / 2;
+    for (let i = list.length - 1; i >= 0; i--) { const c = list[i]; if (cx >= c.x && cx < c.x + c.w && cy >= c.y && cy < c.y + c.h) return c.id; }
+    return null;
+  };
+  const was = new Map(resolveBuild(build).modules.filter((m) => m.face === 'top').map((m) => [m.placed.id, panelOf(build, m)]));
+  for (const m of resolveBuild(next).modules) if (m.face === 'top' && was.get(m.placed.id) !== panelOf(next, m)) return null;
+  return next;
 }
 
 function arrangeTop(build: Build, opts: ArrangeOpts): Build | null {
@@ -653,6 +731,7 @@ function arrangeToTargetTop(build: Build, target: { width: number; depth: number
     const from = order.indexOf(opts.spacing);
     steps = [[opts.spacing, 6, 10], [opts.spacing, 4, 8], [opts.spacing, 2, 6], [opts.spacing, 2, 4], ...TARGET_STEPS.filter(([s]) => s !== 'asis' && order.indexOf(s as Spacing) > from)];
   }
+  if (opts.asIs) steps = steps.filter(([sp]) => sp === 'asis');
   if (opts.gap !== undefined || opts.edge !== undefined) {
     const seen = new Set<string>();
     steps = steps.map(([s, g, e]): [Spacing | 'asis', number, number] => [s, opts.gap ?? g, opts.edge ?? e]).filter(([s, g, e]) => { const k = `${s}|${g}|${e}`; if (seen.has(k)) return false; seen.add(k); return true; });

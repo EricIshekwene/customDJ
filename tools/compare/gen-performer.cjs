@@ -106,7 +106,8 @@ const body = {
   endCaps: 'rails', feet: 'round', feetHeight: 22,
   sections: [
     { id: 'deck-l', x: 0, y: 0, w: 278.5, h: D },
-    { id: 'mixer', x: 278.5, y: 0, w: 226.5, h: D },
+    // the mixer's nose: 7 mm proud of the front wall, chamfered corners (NOTES-performer.md; ChassisSection.frontExtend)
+    { id: 'mixer', x: 278.5, y: 0, w: 226.5, h: D, frontExtend: 7 },
     { id: 'deck-r', x: 505, y: 0, w: Math.round((W - 505) * 100) / 100, h: D },
     { id: 'faders', x: 278.5, y: 232, w: 226.5, h: D - 232, drop: 2, color: '#1f1f22', finish: 'matte' },
   ],

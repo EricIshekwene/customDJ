@@ -9,7 +9,7 @@
  */
 import { GRID, MODULE_GAP, fitChassisRaw, overLimits, sameLayout, snap, tryArrange } from './arrange';
 import { faceOf } from './defaults';
-import { addCost, growText } from './place';
+import { addCost, estimateDelta, growText } from './place';
 import { getModuleDef } from './registry';
 import { resolveBuild } from './resolve';
 import { validate } from './rules';
@@ -167,13 +167,14 @@ function setParams(b: Build, ids: string[], key: string, value: ParamValue): Bui
 
 /**
  * "Body grew 40 mm wider, +$108 est." / "Moved 3 parts to make room, +$12 est." / "Tidied the layout to make room".
- * The price is how far the whole estimate moves (`addCost(...).total`), the same number `previewParamChange` puts on
- * the tile before the tap (round 9: the toast used to quote the body's share only, "+$19" against the tile's "+$108").
+ * The price is how far the shown estimate moves (`estimateDelta`), the same number `previewParamChange` puts on the
+ * tile before the tap and the header moves by (round 9: the toast quoted the body's share only, "+$19" against the
+ * tile's "+$108"; round 10: the tile quoted the unrounded move, "-$85" while the header and the toast moved $80).
  */
 function roomMessage(before: Build, after: Build, how: RoomResult['how']): string {
   const grew = growText(before.chassis, after.chassis);
-  const c = addCost(before, after);
-  const price = Math.round(c.total) ? `, ${signed(c.total)} est.` : '';
+  const d = estimateDelta(before, after);
+  const price = Math.round(d) ? `, ${signed(d)} est.` : '';
   if (grew) return `Body grew ${grew}${price}`;
   if (how === 'tidied') return `Tidied the layout to make room${price}`;
   if (how === 'nudged') {
@@ -225,9 +226,10 @@ export interface ParamPreview {
   issuesAfter: number;
   /** titles of the errors and warnings the choice would add (about missing features: the layout never adds any) */
   newIssues: string[];
-  /** how far the estimate moves (unrounded dollars; the part and the body together) */
+  /** how far the shown estimate moves (`estimateDelta`: the change of the total rounded to $10, the part and the body
+   *  together): the number the tile, the toast after the tap and the header all quote */
   priceDelta: number;
-  /** the body's share of priceDelta */
+  /** the body's share of the move (unrounded dollars) */
   bodyDelta: number;
   /** false = the choice would be refused (no room even in the largest body): disable the tile */
   fits: boolean;
@@ -250,16 +252,16 @@ export function previewParamChange(build: Build, ids: string[], key: string, val
   const res = paramMakingRoom(build, ids, key, value);
   const after = res.build;
   const cost = res.how === 'refused' || after === build ? { total: 0, body: 0, grows: false } : addCost(build, after);
+  const delta = res.how === 'refused' ? 0 : estimateDelta(build, after);
   const grew = growText(build.chassis, after.chassis);
   const v = validate(resolveBuild(res.how === 'refused' ? setParams(build, ids, key, value) : after), { vet: false });
   const had = problemsOf(build).loud;
   const newIssues = v.issues.filter((i) => i.severity !== 'info' && !had.has(i.id)).map((i) => i.title);
-  const price = Math.round(cost.total);
   const note = res.how === 'refused' ? 'No room'
-    : [price ? `${signed(cost.total)} est.` : '', grew ? `body grows ${grew}` : ''].filter(Boolean).join(', ');
+    : [Math.round(delta) ? `${signed(delta)} est.` : '', grew ? `body grows ${grew}` : ''].filter(Boolean).join(', ');
   const out: ParamPreview = {
     build: after, grows: cost.grows ? grew : '', growText: grew, issuesAfter: v.errors + v.warnings, newIssues,
-    priceDelta: cost.total, bodyDelta: cost.body, fits: res.how !== 'refused', note, how: res.how,
+    priceDelta: delta, bodyDelta: cost.body, fits: res.how !== 'refused', note, how: res.how,
   };
   if (!memo) { memo = new Map(); previewCache.set(build, memo); }
   memo.set(memoKey, out);

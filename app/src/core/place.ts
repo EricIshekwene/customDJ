@@ -361,6 +361,15 @@ export function addCost(before: Build, after: Build): AddCost {
   return { part, body: total - part, total, grows };
 }
 
+/**
+ * How far the estimate the person sees moves between two builds: the change of the shown total (rounded to $10),
+ * so a size tile, its toast after the tap and the header all quote one number (round 10). Rounding keeps the order:
+ * of two choices the dearer one never shows the smaller move.
+ */
+export function estimateDelta(before: Build, after: Build): number {
+  return before === after ? 0 : priceOf(after).total - priceOf(before).total;
+}
+
 const usd = (n: number): string => `$${Math.round(Math.abs(n)).toLocaleString('en-US')}`;
 const signed = (n: number): string => `${n >= 0 ? '+' : '\u2212'}${usd(n)}`;
 

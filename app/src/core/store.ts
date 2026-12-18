@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { create } from 'zustand';
-import { EDGE_MARGIN, ENGRAVING_MARGIN, GRID, MODULE_GAP, arrangeInSections, autoArrange, findFreeSpot, fitChassis, fitChassisRaw, joinFaces, layoutReport, overLimits, sameLayout, settleWalls, snap, topOnly, tryArrange, wallSpot, withScaledSections } from './arrange';
+import { EDGE_MARGIN, ENGRAVING_MARGIN, GRID, MODULE_GAP, arrangeInSections, arrangeKeepingBody, autoArrange, layoutFits, findFreeSpot, fitChassis, fitChassisRaw, joinFaces, layoutReport, overLimits, sameLayout, settleWalls, snap, topOnly, tryArrange, wallSpot, withScaledSections } from './arrange';
 import type { LayoutReport } from './arrange';
 import { BEVEL_LIMITS, MAX_OVERALL_HEIGHT, REAR_LEGS, TILT_LIMITS, maxTilt, tiltForRise, FULL_MESSAGE, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, SIZE_LIMITS, clampToSurface, defaultChassis, emptyBuild, engravingLimits, faceAllowed, faceOf, onTopSurface, sameSurface, shortName, surfaceInfo, surfaceOf, uid, wallSize } from './defaults';
 import { priceBuild } from './pricing/engine';
@@ -10,6 +10,7 @@ import { getModuleDef } from './registry';
 import { rectsOverlap, resolveBuild, resolveModule } from './resolve';
 import { cleanSections, sanitizeBuild, sanitizeBuildReport, settleEngravings, upgradeBuild } from './sanitize';
 import { engravingRect, setFixVetter, validate } from './rules';
+import { controlsCollide } from './rules/fit';
 import { buildFromTemplate } from './templates';
 import { deckSymmetry, isTidy, paramMakingRoom, scopeOf, withDeckSymmetry } from './room';
 import type { RoomResult } from './room';
@@ -1598,17 +1599,40 @@ export const useBuilder = create<BuilderState>((set, get) => {
     },
     autoArrange: () => {
       let tooBig = false;
+      let how = 'arranged' as 'arranged' | 'kept' | 'grown';
+      const start = get().build;
       const report = layoutAction((b) => {
+        const sameBody = (n: Build): boolean => Math.abs(n.chassis.width - b.chassis.width) < 0.01 && Math.abs(n.chassis.depth - b.chassis.depth) < 0.01;
+        // round 10: a layout that fits its body keeps the body (a real unit keeps its real size): arranged inside it,
+        // the panels with their parts. Only parts that truly do not fit make the body grow, and the message says so
+        const fits = layoutFits(b, controlsCollide);
         // R5-3: panels side by side keep their own parts: each is arranged on its own when that works
-        let next = arrangeInSections(b) ?? tryArrange(b);
+        const usual = arrangeInSections(b) ?? tryArrange(b);
+        let next: Build | null = usual;
+        if (fits && !(usual && sameBody(usual))) {
+          next = arrangeKeepingBody(b);
+          // the arranger cannot lay these parts out any better in this body: they fit where they are, so they stay
+          if (!next) { how = 'kept'; return b; }
+        } else if (!fits && usual && !sameBody(usual)) how = 'grown';
         if (!next) { tooBig = true; return b; }
         // auto-arrange mirrors the right-hand decks; a board set to "Same both sides" stays that way (R7-3)
-        if (deckSymmetry(b) === 'same' && deckSymmetry(next) !== 'same') { const same = withDeckSymmetry(next, 'same'); if (same.ok) next = same.build; }
+        if (deckSymmetry(b) === 'same' && deckSymmetry(next) !== 'same') { const same = withDeckSymmetry(next, 'same'); if (same.ok && (!fits || sameBody(same.build))) next = same.build; }
         if (sameLayout(b, next)) return b;
         // the arranger laid it out: adds may tidy it again (R5-1)
         if (next.handArranged) { next = { ...next }; delete next.handArranged; }
         return next;
       });
+      const size = `${Math.round(start.chassis.width)} \u00d7 ${Math.round(start.chassis.depth)} mm`;
+      if (how === 'kept') {
+        const kept: LayoutReport = { ...report, changed: false, message: `Every part already fits the ${size} body, so the layout was kept. Make the body bigger first to arrange it from scratch.` };
+        set({ lastLayout: kept });
+        return kept;
+      }
+      if (how === 'grown' && report.changed) {
+        const grown: LayoutReport = { ...report, message: `${report.message.replace(/\.$/, '')}. The parts did not fit the ${size} body.` };
+        set({ lastLayout: grown });
+        return grown;
+      }
       if (!tooBig) return report;
       const no: LayoutReport = { ...report, changed: false, refused: true, message: 'These parts do not fit in the largest body. The layout was left as it is.' };
       set({ lastLayout: no });

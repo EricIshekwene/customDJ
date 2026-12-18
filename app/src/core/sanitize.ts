@@ -1,5 +1,5 @@
 import { EDGE_MARGIN, GRID, findFreeSpot, fitChassisRaw, overLimits, snap, tryArrange } from './arrange';
-import { BEVEL_LIMITS, MAX_OVERALL_HEIGHT, REAR_LEGS, TILT_LIMITS, maxTilt, BASE_NAME, DEFAULT_LOOK, DROP_LIMITS, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, MAX_SECTIONS, MIN_SECTION, SIZE_LIMITS, clampToSurface, defaultChassis, defaultSystem, engravingLimits, faceAllowed, isHexColor, onTopSurface, shortName, surfaceInfo, surfaceOf, uid, wallSize } from './defaults';
+import { BEVEL_LIMITS, MAX_OVERALL_HEIGHT, REAR_LEGS, TILT_LIMITS, maxTilt, BASE_NAME, DEFAULT_LOOK, DROP_LIMITS, FEET_WIDTH_LIMITS, FRONT_EXTEND_LIMITS, MAX_CHANNELS, MAX_DECKS, MAX_MODULES, MAX_SECTIONS, MIN_SECTION, SIZE_LIMITS, clampToSurface, defaultChassis, defaultSystem, engravingLimits, faceAllowed, isHexColor, onTopSurface, shortName, surfaceInfo, surfaceOf, uid, wallSize } from './defaults';
 import { getModuleDef } from './registry';
 import { rectsOverlap, resolveBuild, resolveModule } from './resolve';
 import type { BaseKind, Build, Chassis, ChassisSection, Engraving, Params, PlacedModule, ResolvedModule, SystemSpec } from './types';
@@ -172,6 +172,13 @@ export function sanitizeBuildReport(input: unknown): SanitizeReport {
   if (rawChassis.rearLegs !== undefined && rawChassis.rearLegs !== null) {
     if ((REAR_LEGS as readonly unknown[]).includes(rawChassis.rearLegs)) chassis.rearLegs = rawChassis.rearLegs as Chassis['rearLegs'];
     else choicesFixed += 1;
+  }
+  // round 10: width of the feet (0 to 70 mm, 0 = automatic)
+  if (rawChassis.feetWidth !== undefined && rawChassis.feetWidth !== null) {
+    if (typeof rawChassis.feetWidth === 'number' && Number.isFinite(rawChassis.feetWidth)) {
+      chassis.feetWidth = Math.round(clampTo(rawChassis.feetWidth, FEET_WIDTH_LIMITS) * 10) / 10;
+      if (chassis.feetWidth !== rawChassis.feetWidth) changes.push(`Feet width limited to ${chassis.feetWidth} mm`);
+    } else choicesFixed += 1;
   }
   if (typeof rawChassis.bevel === 'number' && Number.isFinite(rawChassis.bevel)) {
     chassis.bevel = clampTo(rawChassis.bevel, BEVEL_LIMITS);
@@ -447,6 +454,10 @@ export function cleanSections(input: unknown, chassis: { width: number; depth: n
     }
     if (raw.color !== undefined && raw.color !== null) { if (isHexColor(raw.color)) sec.color = raw.color; else changed = true; }
     if (raw.finish !== undefined && raw.finish !== null) { if (FINISHES.includes(raw.finish as Chassis['finish'])) sec.finish = raw.finish as Chassis['finish']; else changed = true; }
+    // round 10: the mixer nose, kept and clamped (0 to 20 mm)
+    if (raw.frontExtend !== undefined && raw.frontExtend !== null) {
+      if (fin(raw.frontExtend)) { sec.frontExtend = c2(clampTo(raw.frontExtend, FRONT_EXTEND_LIMITS)); if (sec.frontExtend !== raw.frontExtend) changed = true; } else changed = true;
+    }
     if (changed) fixed += 1;
     out.push(sec);
   }

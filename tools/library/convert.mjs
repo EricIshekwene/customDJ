@@ -62,6 +62,16 @@ const SIZE_FIX = {
   'hercules-djcontrol-jogvision': { w: 530, d: 275, h: 60, c: 'mem', why: 'two-deck controller with large lit jog wheels' },
   'reloop-mixtour': { drop: ['jog', 'tempo'], set: { transport: { sync: true } }, why: 'mixer-format unit: no jog wheels or pitch faders inferred; sync keys in the transport' },
   'intech-studio-grid': { keep: ['encoder-bank'], why: 'one module of the modular family (16 encoders), not the whole family on one plate' },
+  // round 10: the size outliers (built over 1.3x the carried size). `add` puts one shared part on the plate.
+  'monster-go-dj': { drop: ['deck-display', 'stems'], add: [['main-display', { size: 'custom', diagonal: 4.3 }]], why: 'one touch screen in the middle for both decks, not one per deck; no stem keys (mem)' },
+  'korg-kaoss-dj': { drop: ['search', 'loop'], why: 'the touch pad in the middle does the effects and loops: no needle-search strips or loop rows (mem)' },
+  'hercules-djcontrol-mix': { drop: ['loop'], why: 'loops live on the four pads of each deck, no loop row (mem)' },
+  'hercules-djcontrol-starlight': { drop: ['loop'], why: 'loops live on the four pads of each deck, no loop row (mem)' },
+  'numark-dj2go2-touch': { drop: ['loop'], why: 'loops live on the four pads of each deck, no loop row (mem)' },
+  // sizes borrowed from a sibling of another kind (the rack-width DN-HC4500, the Mix Ultra): from memory, read as estimates
+  'denon-dj-dn-mc3000': { w: 488, d: 262, h: 58, c: 'mem', why: 'a 19 inch wide laptop controller with 6 inch jogs, not a 3U rack unit' },
+  'denon-dj-dn-mc2000': { w: 480, d: 239, h: 56, c: 'mem', why: 'a 19 inch wide laptop controller with 6 inch jogs, not a 3U rack unit' },
+  'hercules-p32-dj': { w: 320, d: 230, h: 50, c: 'mem', why: 'two 4 x 4 pad grids with a small mixer: deeper than the Mix Ultra it borrowed from' },
 };
 for (const c of models) {
   const fix = SIZE_FIX[c.id];
@@ -1157,6 +1167,10 @@ for (const r of out) {
   r.x.g = r.x.g.filter(keepIt);
   if (fix.keep) { delete r.x.st; delete r.x.rg; }
   for (const m of [...r.x.dk, ...r.x.g]) if (fix.set?.[m[0]]) Object.assign(m[1], fix.set[m[0]]);
+  for (const [type, params] of fix.add ?? []) {
+    r.x.g.push([type, { ...params }, 1]); // a leftover: it takes free room on the real faceplate
+    if (r.x.gh) r.x.gh.push(0);
+  }
 }
 const ids = new Set(out.map((r) => r.i));
 if (ids.size !== out.length) throw new Error('duplicate ids in the library');

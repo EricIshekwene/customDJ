@@ -367,7 +367,9 @@ describe('leftovers: old jog settings are upgraded where builds come in', () => 
   it('templates, startFrom and loadBuild give jogs a real centre display and no old `center`; "Nothing" removes it', () => {
     for (const t of TEMPLATES) for (const m of buildFromTemplate(t.base, t.id).modules) expect(m.params.center, `${t.id} ${m.type}`).toBeUndefined();
     const rec = recs.find((r) => r.i === 'alphatheta-cdj-3000x') ?? recs.find((r) => buildRecord(r).build.modules.some((m) => m.params.center !== undefined))!;
-    const raw = buildRecord(rec).build;
+    let raw = buildRecord(rec).build;
+    // round 10: the library is upgraded at conversion time, so a unit may no longer carry the old setting: give it one
+    if (!raw.modules.some((m) => m.type === 'jog' && m.params.center !== undefined)) raw = { ...raw, modules: raw.modules.map((m) => (m.type === 'jog' ? { ...m, params: { ...m.params, center: 'lcd' } } : m)) };
     const jog0 = raw.modules.find((m) => m.type === 'jog' && m.params.center !== undefined)!;
     expect(jog0).toBeDefined();
     const s = store9.getState;
