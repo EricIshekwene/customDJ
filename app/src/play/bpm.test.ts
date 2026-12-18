@@ -7,6 +7,7 @@ import { buildFromTemplate } from '../core/templates';
 import type { Build, PlacedModule } from '../core/types';
 import { debug, deckBaseBpm, deckBpm, deckHasTempo, deckTempoRange, deckTempoRangeLabel, useDeckBpm, usePlay, valueOverride } from './store';
 import * as T from './transport';
+import * as api from './index';
 
 beforeAll(() => loadCatalog());
 afterEach(() => usePlay.getState().setEnabled(false));
@@ -125,7 +126,11 @@ describe('live BPM', () => {
     const k33 = key('tt-33'); P().press(k33); P().release(k33);
     expect(deckBpm(1)).toBe(124);
     const pitch = debug.keyFor('tempo', 1);
-    if (pitch) { setFader(pitch, 0); expect(deckBpm(1)).toBeGreaterThan(124); setFader(pitch, 1); expect(deckBpm(1)).toBeLessThan(124); }
+    expect(pitch).toBeDefined(); // the record deck template has its pitch fader
+    setFader(pitch!, 0); expect(deckBpm(1)).toBeGreaterThan(124); setFader(pitch!, 1); expect(deckBpm(1)).toBeLessThan(124);
+    // 45 with the pitch fader pulled down: both at once
+    P().press(k45); P().release(k45); setFader(pitch!, 0);
+    expect(deckBpm(1)).toBeGreaterThan(124 * 1.35);
   });
 
   it('outside Play mode every deck reads its base tempo, and the hook store follows the getter', () => {
@@ -144,5 +149,12 @@ describe('live BPM', () => {
     usePlay.getState().setEnabled(false);
     expect(deckBpm(2)).toBe(126);
     expect(debug.bpmStore().bpm[1]).toBe(126);
+  });
+
+  it('the public play API (app/src/play) gives the same BPM functions', () => {
+    expect(api.useDeckBpm).toBe(useDeckBpm);
+    expect(api.deckBpm).toBe(deckBpm);
+    expect(api.deckTempoRangeLabel).toBe(deckTempoRangeLabel);
+    expect(api.deckTempoRange).toBe(deckTempoRange);
   });
 });

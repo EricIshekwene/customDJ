@@ -55,21 +55,38 @@ function Ring({ score, tone }: { score: number; tone: Tone }) {
   );
 }
 
+/**
+ * The words of the build check, ONE source for the pill and the sheet (user test B10 / R7-5: the pill said "1 issue"
+ * and "Complete" while the sheet said "1 worth a look" and "Playable, with limits"). Both read the verdict's own
+ * `headline` and `summary` ("Playable, with limits · 1 worth a look · 4 suggestions"): the pill shows the headline and,
+ * quieter, the counts after it; the sheet shows the whole line. Nothing is counted or reworded here.
+ */
+export function checkWords(v: RichVerdict): { headline: string; counts: string; line: string } {
+  const x = v as Extra;
+  const counts = [
+    v.errors > 0 ? `${v.errors} to fix` : '',
+    v.warnings > 0 ? `${v.warnings} worth a look` : '',
+    v.suggestions > 0 ? plural(v.suggestions, 'suggestion') : '',
+  ].filter(Boolean);
+  const fallback = !v.buildable ? 'Not playable yet' : v.issueCount > 0 ? 'Playable, with things to check' : 'Playable as is';
+  const headline = typeof x.headline === 'string' && x.headline.trim() ? x.headline.trim() : fallback;
+  const line = typeof x.summary === 'string' && x.summary.trim() ? x.summary.trim() : [headline, ...counts].join(' · ');
+  // the counts are whatever the line says after its headline, so the two can never disagree
+  const rest = line.startsWith(headline) ? line.slice(headline.length).replace(/^\s*·\s*/, '') : counts.join(' · ');
+  return { headline, counts: rest, line };
+}
+
 export function BuildCheckPill() {
   const verdict = useCheck();
   const openIssues = useUi((s) => s.openIssues);
   const tone = toneOf(verdict);
-  const { done, total, issueCount } = verdict;
-  // the core words the status ("2 issues", "Complete, 1 suggestion"); the part after the comma is set quieter
-  const words = String(verdict.status ?? '').trim();
-  const [status, ...rest] = (words.charAt(0).toUpperCase() + words.slice(1)).split(', ');
-  // a status that does not name the open issues ("Nothing here yet") still shows how many there are
-  const extra = rest.join(', ') || (issueCount > 0 && !/issue/.test(status) ? plural(issueCount, 'issue') : '');
+  const { done, total } = verdict;
+  const { headline, counts } = checkWords(verdict);
   return (
-    <button type="button" className="check-pill" data-tone={tone} onClick={openIssues} aria-label={`Build check: ${status}${extra ? `, ${extra}` : ''}${total ? `, ${done} of ${total} essentials in place` : ''}. Open details`}>
+    <button type="button" className="check-pill" data-tone={tone} onClick={openIssues} title={counts ? `${headline} · ${counts}` : headline} aria-label={`Build check: ${headline}${counts ? `, ${counts.replace(/ · /g, ', ')}` : ''}${total ? `, ${done} of ${total} essentials in place` : ''}. Open details`}>
       <Ring score={total ? (done / total) * 100 : 100} tone={tone} />
-      <span>{status}</span>
-      {extra && <span className="check-notes num">{extra}</span>}
+      <span className="check-headline">{headline}</span>
+      {counts && <span className="check-notes num">{counts}</span>}
     </button>
   );
 }
@@ -238,15 +255,10 @@ export function Essentials({ verdict }: { verdict: RichVerdict }) {
 export function IssuesDrawer() {
   const verdict = useCheck();
   const close = useUi((s) => s.closeSheets);
-  const { done, total, issueCount, suggestions } = verdict;
+  const { done, total } = verdict;
   const tone = toneOf(verdict);
-  // the verdict's own headline when it sends one ("Playable, with limits"); today's shape gives the pieces instead
-  const headline = (verdict as Extra).summary ?? (verdict as Extra).headline;
-  const summary = typeof headline === 'string' && headline.trim() ? headline.trim() : [
-    !verdict.buildable ? 'Not playable yet' : issueCount > 0 ? 'Playable, with limits' : 'Playable as is',
-    issueCount > 0 ? `${plural(issueCount, 'issue')} to fix` : '',
-    suggestions > 0 ? plural(suggestions, 'suggestion') : '',
-  ].filter(Boolean).join(' · ');
+  // the same words as the pill (checkWords): the headline and its counts on one line
+  const summary = checkWords(verdict).line;
   return (
     <div className="sheet-inner check-drawer" role="dialog" aria-label="Build check">
       <header className="sheet-head check-head">

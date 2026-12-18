@@ -11,7 +11,7 @@ import { fillParams, resolveBuild } from '../resolve';
 import { sanitizeBuild } from '../sanitize';
 import { TEMPLATES, buildFromTemplate } from '../templates';
 import type { Build, ButtonPrim, FaderPrim, JogPrim, KnobPrim, ModuleLayout, Params, Primitive } from '../types';
-import { DECK_COLORS, JOG_DISPLAYS, JOG_GROUPS, deckColor, jogDisplay, upgradeJogParams } from './deck/jog';
+import { DECK_COLORS, JOG_DISPLAYS, JOG_GROUPS, JOG_GUIDE_CHOICES, deckColor, jogDisplay, upgradeJogParams } from './deck/jog';
 import { parseCells } from './extra/banks';
 import { loadCatalog } from './index';
 import { SPACINGS } from './spacing';
@@ -56,6 +56,10 @@ describe('the editable jog', () => {
     for (const g of JOG_GROUPS) expect(def.params.filter((p) => p.group === g).length, g).toBeGreaterThanOrEqual(3);
     expect(checkModuleDef(def)).toEqual([]);
     expect(def.engravable).toBe(true);
+    // the guided chapter asks the centre display, never the hidden old `center`
+    for (const k of JOG_GUIDE_CHOICES) expect(def.params.some((p) => p.key === k), k).toBe(true);
+    expect(JOG_GUIDE_CHOICES).toContain('display');
+    expect(JOG_GUIDE_CHOICES as readonly string[]).not.toContain('center');
   });
 
   it('size: free diameter, height and a well', () => {
@@ -319,6 +323,37 @@ describe('wording', () => {
     }
   });
 
+  it('R7-4: every choice of every part has a one-line description, in plain words', () => {
+    /** shorthand a beginner would not know; allowed only in brackets after the plain words, so search still finds it */
+    const JARGON = /\b(FX|LEDs?|EQ|encoder)\b/;
+    const bare = (label: string): string => label.replace(/\([^)]*\)/g, '');
+    const missing: string[] = [];
+    for (const def of allModuleDefs()) {
+      for (const p of def.params) {
+        for (const o of p.options ?? []) {
+          const where = `${def.type}.${p.key}=${o.value}`;
+          if (!o.hint) { missing.push(where); continue; }
+          expect(o.hint.length, where).toBeLessThanOrEqual(130);
+          expect(o.hint, where).toMatch(/^[A-Z0-9]/);
+          expect(bare(o.label), where).not.toMatch(JARGON);
+        }
+      }
+      for (const p of def.params) expect(bare(p.label), `${def.type}.${p.key}`).not.toMatch(JARGON);
+    }
+    expect(missing).toEqual([]);
+    // the one the user test named, and the shared fallbacks
+    const tonearm = getModuleDef('tonearm')!.params.find((p) => p.key === 'shape')!;
+    expect(tonearm.options!.find((o) => o.value === 'j')!.hint).toMatch(/bend/);
+    const hint = (type: string, key: string, value: string): string | undefined => getModuleDef(type)!.params.find((p) => p.key === key)!.options!.find((o) => o.value === value)!.hint;
+    expect(hint('jog', 'slipmat', 'red')).toBe('A red felt mat.');
+    expect(hint('pads', 'modeRow', '4')).toMatch(/^4 small keys/);
+    expect(hint('single-knob', 'function', 'eq-low')).toMatch(/bass/);
+    expect(getModuleDef('single-knob')!.params[0].options!.find((o) => o.value === 'fx-depth')!.label).toBe('Effect amount');
+    expect(getModuleDef('channel-strip')!.params.find((p) => p.key === 'eq')!.label).toBe('Tone knobs (EQ)');
+    // values and defaults are untouched by the wording
+    expect(getModuleDef('single-knob')!.params[0].options!.map((o) => o.value)).toContain('fx-depth');
+  });
+
   it('tempo, platter and tonearm read right on a turntable, a player and a mixer', () => {
     const tempo = getModuleDef('tempo')!;
     const travel = tempo.params.find((p) => p.key === 'travel')!;
@@ -358,6 +393,22 @@ describe('prices: the templates did not move', () => {
       if (BEFORE[t.id]) expect([t.id, p.total, p.parts, p.assembly]).toEqual([t.id, ...BEFORE[t.id]]);
     }
     expect(TEMPLATES.filter((t) => BEFORE[t.id]).length).toBe(11);
+  });
+
+  it('turning old `center` settings into `display` (ModuleDef.upgrade) keeps every template price and every drawn centre', () => {
+    const upgraded = (b: Build): Build => ({ ...b, modules: b.modules.map((m) => ({ ...m, params: getModuleDef(m.type)?.upgrade?.(m.params) ?? m.params })) });
+    let jogs = 0;
+    for (const t of TEMPLATES) {
+      const before = buildFromTemplate(t.base, t.id);
+      const after = upgraded(before);
+      const p0 = priceBuild(resolveBuild(before));
+      const p1 = priceBuild(resolveBuild(after));
+      expect([t.id, p1.total, p1.parts, p1.assembly]).toEqual([t.id, p0.total, p0.parts, p0.assembly]);
+      const centres = (b: Build): unknown[] => resolveBuild(b).primitives.filter((r) => r.prim.kind === 'jog').map((r) => { const d = jogDisplay(r.prim as JogPrim); return d && [d.kind, d.size]; });
+      expect(centres(after), t.id).toEqual(centres(before));
+      for (const m of after.modules) if (m.type === 'jog') { jogs++; expect(m.params.center, t.id).toBeUndefined(); }
+    }
+    expect(jogs).toBeGreaterThan(4);
   });
 
   it('body options cost something only when chosen: feet style, rear legs or wedge, bevel, a second engraving surface', () => {

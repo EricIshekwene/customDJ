@@ -95,12 +95,13 @@ describe('replicas of real layouts validate', () => {
     expect(v.issues.filter((i) => i.severity !== 'info').map((i) => i.ruleId)).toEqual([]);
     expect(v.issues.find((i) => i.ruleId === 'mix.blend')).toMatchObject({ level: 'suggestion', fix: { kind: 'addModule', type: 'crossfader' } });
     for (const id of ['deck.nudge']) expect(v.issues.find((i) => i.ruleId === id)?.level, id).toBe('suggestion');
-    expect(v.status.startsWith('Complete')).toBe(true);
+    // round 8 (B10, R7-5): the pill uses the headline's words, never "Complete" beside "Playable, with limits"
+    expect(v.status.startsWith('With limits')).toBe(true);
     expect(v.headline).toBe('Playable, with limits');
     const strict = validate(resolveBuild(own));
     expect(strict.issues.filter((i) => i.severity === 'warning').map((i) => i.ruleId).sort()).toEqual(['deck.nudge', 'mix.blend']);
     for (const i of strict.issues.filter((x) => x.severity === 'warning')) expect(i.fix, i.id).toBeDefined();
-    expect(strict.status).toBe('2 issues');
+    expect(strict.status).toBe('2 worth a look');
   });
 
   it('mixers: one to eight channels, rotary or fader, with or without a crossfader, are never an error', () => {

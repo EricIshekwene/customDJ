@@ -353,13 +353,13 @@ describe('R3-13 / R3-18: sanitize validates choices and says what it corrected',
 });
 
 describe('R3-15 / R3-8: the verdict carries the wording and the fields the UI shows', () => {
-  it('status: "Nothing here yet, 1 issue" when empty, "Complete" with no issues, "N issue(s)" otherwise, never "issue" for suggestions only', () => {
+  it('status (round 8 words, B10): "Nothing here yet, 1 to fix" when empty, "Complete" or "With limits" with nothing loud, "N to fix" / "N worth a look" otherwise, never "issue"', () => {
     const empty: Verdict = validate(resolveBuild(emptyBuild('controller')));
     // an empty build has one open issue (the blank canvas), so the status names it
     expect(empty.issueCount).toBe(1);
-    expect(empty.status).toBe('Nothing here yet, 1 issue');
+    expect(empty.status).toBe('Nothing here yet, 1 to fix');
     // the rule for every state: "issue" whenever there are errors or warnings, "Complete" and never "issue" otherwise
-    const rule = (v: Verdict): boolean => (v.issueCount > 0 ? /issue/.test(v.status) && !/Complete/.test(v.status) : /Complete/.test(v.status) && !/issue/i.test(v.status));
+    const rule = (v: Verdict): boolean => !/issue/i.test(v.status) && (v.issueCount > 0 ? /to fix|worth a look/.test(v.status) && !/Complete|With limits/.test(v.status) : /^(Complete|With limits)/.test(v.status));
     expect(rule(empty)).toBe(true);
     for (const t of TEMPLATES) {
       const b = buildFromTemplate(t.base, t.id);
@@ -374,8 +374,9 @@ describe('R3-15 / R3-8: the verdict carries the wording and the fields the UI sh
         expect([t.id, k, less.status, rule(less)]).toEqual([t.id, k, less.status, true]);
       }
       const broken: Verdict = validate(resolveBuild({ ...b, modules: b.modules.slice(1) }));
-      if (broken.issueCount > 0) expect(broken.status).toBe(`${broken.issueCount} issue${broken.issueCount === 1 ? '' : 's'}`);
-      else expect(broken.status).toMatch(/^Complete/);
+      const v2 = broken;
+      if (v2.issueCount > 0) expect(v2.status).toBe(`${v2.errors > 0 ? `${v2.errors} to fix` : `${v2.warnings} worth a look`}${v2.errors > 0 && v2.warnings > 0 ? `, ${v2.warnings} worth a look` : ''}`);
+      else expect(broken.status).toMatch(/^(Complete|With limits)/);
       expect(broken.done).toBeLessThanOrEqual(broken.total);
       for (const i of broken.issues) { expect(['issue', 'suggestion']).toContain(i.level); expect(['layout', 'look', 'engrave', 'system']).toContain(i.step); }
       for (const c of broken.checklist) expect(['layout', 'look', 'engrave', 'system']).toContain(c.step);

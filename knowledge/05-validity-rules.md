@@ -3,7 +3,7 @@
 This is the documented truth of what the builder accepts, flags and merely notes. It mirrors the code in
 `app/src/core/rules/` exactly: every rule id, when it runs, its severity and its fix. If you change a rule, change
 this page (the test "has unique rule ids" pins the count).
-Rewritten 2026-12-17 for round 7. 66 rules. Round 8 added `body.tilt-support`.
+Rewritten 2026-12-17 for round 7. 66 rules. Round 8 added `body.tilt-support` and the shared status words (section 5).
 
 ## The bar
 
@@ -156,10 +156,28 @@ the DJ sees it, y down from the wall's top edge). A wall part is only ever check
 Counts have ONE source: the severities of the listed items. `errors`, `warnings`, `issueCount = errors + warnings`,
 `suggestions`. Nothing else decides the pill's words or colour (finding B10).
 
-`status` (the pill, verbatim): `Nothing here yet, 1 issue` · `N issue(s)` · `Complete, N suggestion(s)` · `Complete`.
-It has the word "issue" exactly when `issueCount > 0`, and "Complete" exactly when there are none and no row is
-missing. (`N essential(s) to add` exists as a guard for a missing row with no issue behind it; a property test shows
-it cannot happen.)
+`status` (the pill, verbatim; round 8, findings B10 and R7-5: the pill and the sheet never disagree). One function
+makes it, `statusLine(v)` in `index.ts`, from the same counts and tone as the headline and the summary, in the same
+words as the sheet's three groups ("to fix", "worth a look", "suggestions"):
+
+| state | `status` | headline beside it |
+|---|---|---|
+| empty build | `Nothing here yet` (+ `, 1 to fix`) | Nothing here yet |
+| errors | `N to fix` (+ `, M worth a look`) | Not playable yet |
+| warnings only | `N worth a look` | Not ready to mix yet · Playable, with limits · Playable, with things to check |
+| nothing loud, tone `limits` | `With limits` (+ `, N suggestion(s)`) | Playable, with limits |
+| nothing loud, tone `ok` | `Complete` (+ `, N suggestion(s)`) | Playable as is |
+
+Never the word "issue". "to fix" exactly when `errors > 0`, "worth a look" exactly when `warnings > 0`, "Complete"
+exactly when `tone` is `ok`, "With limits" exactly when `tone` is `limits` (a property test over every template,
+60 library units and 300 random changes holds all of this). The part before the first ", " is the main word, the
+rest is set quieter (`statusLine` returns `main` and `extra`). (`N essential(s) to add` exists as a guard for a
+missing row with no error or warning behind it; a property test shows it cannot happen.)
+
+Where things count (round 8, R7-5): a role bank's `providesFor` (an EQ bank, a fader bank with cue buttons) gives
+each named channel its strip capabilities, so channels 2 to 4 served by banks are channel strips for
+`mix.channels-per-deck` and `mixer.has-decks`; parts on the front or rear wall count like parts on top, so a
+headphone section on the front lip gives the headphone level for `mix.headphone-cue` and the "Headphone cue" row.
 
 `tone`: `bad` (empty or an error) · `warn` (no error, a warning) · `limits` (no issue, but a deck cannot be
 beat-matched by hand or cued, or an essential is optional and not fitted) · `ok` (nothing open at all).

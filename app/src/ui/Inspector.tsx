@@ -13,6 +13,7 @@ import { singleDeck } from './guide/flows';
 import { Slider } from './controls/Slider';
 import { Tiles } from './controls/Tiles';
 import { IconClose, IconRotate, IconTrash } from './icons';
+import { MoreButton } from './menu/MoreButton';
 import { deltaText, estimateOf, removeWithToast } from './Toast';
 
 /** What each choice of a part's options would do to the estimate, keyed `${param}=${value}`. Only real moves are kept. */
@@ -178,7 +179,11 @@ export default function Inspector({ module }: { module: ResolvedModule }) {
           <h3 className="inspector-title">{def.name}</h3>
           {!oneDeck && <p className="inspector-origin">From: {def.origin}</p>}
         </div>
-        <button type="button" className="icon-btn" aria-label={`Close ${def.name} options`} title="Close" onClick={() => a.select(null)}><IconClose size={16} /></button>
+        <div className="inspector-head-actions">
+          {/* the same menu as a right-click on the part: duplicate, move to a wall, engrave, nudge, delete */}
+          <MoreButton target={{ kind: 'part', id }} name={def.name} />
+          <button type="button" className="icon-btn" aria-label={`Close ${def.name} options`} title="Close" onClick={() => a.select(null)}><IconClose size={16} /></button>
+        </div>
       </header>
       {(askDeck || needsChannel) && showAssign && (
         <div className="inspector-group inspector-assign">

@@ -43,6 +43,31 @@ const POPULAR = [
 /** Laid out by hand from reference top views. The field is optional and newer than some data files. */
 const isHandLaid = (e: LibraryEntry): boolean => (e as { handLaid?: unknown }).handLaid === true;
 
+/**
+ * How closely a layout follows the real unit. Every row has one of three (user test R7-6: 121 rows had none and nobody
+ * could tell what that meant). The same words are in the key above the list.
+ */
+const QUALITY = {
+  hand: { label: 'Hand-laid', key: 'follows the real top view', title: 'Laid out by hand to follow the real unit' },
+  detailed: { label: 'Detailed', key: 'every control, our own layout', title: 'Every control the real unit has, placed by our layout rules' },
+  approximate: { label: 'Approximate', key: 'close, a few controls stand in', title: 'Close to the real unit: a few controls we do not have yet stand in for the real ones' },
+} as const;
+const qualityOf = (e: LibraryEntry): keyof typeof QUALITY => (isHandLaid(e) ? 'hand' : e.fidelity === 'detailed' ? 'detailed' : 'approximate');
+function QualityBadge({ e }: { e: LibraryEntry }) {
+  const q = qualityOf(e);
+  return <span className={`gear-badge gear-badge-${q}`} title={QUALITY[q].title}>{QUALITY[q].label}</span>;
+}
+/** One line that says what the badges mean (Featurebase status key: the mark, then its meaning). */
+function BadgeKey() {
+  return (
+    <p className="gear-key" aria-label="What the badges mean">
+      {(Object.keys(QUALITY) as Array<keyof typeof QUALITY>).map((q) => (
+        <span key={q} className="gear-key-item"><span className={`gear-badge gear-badge-${q}`}>{QUALITY[q].label}</span>{QUALITY[q].key}</span>
+      ))}
+    </p>
+  );
+}
+
 /* The list is fetched once per session and shared by every mount of the Base step. */
 type Loaded = { state: 'loading' } | { state: 'ready'; list: LibraryEntry[] } | { state: 'error' } | { state: 'empty' };
 let cached: LibraryEntry[] | null = null;
@@ -340,6 +365,7 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
             <p className="gear-empty-sub">It shows up here in a moment.</p>
           </div>
         )}
+        {ready && results.length > 0 && <BadgeKey />}
         {ready && results.length > 0 && <p className="gear-list-head" id="gear-list-head">Layouts in the style of:</p>}
         {ready && results.length === 0 && (
           <div className="gear-empty" role="status">
@@ -382,9 +408,10 @@ export function GearPicker({ onLoaded }: { /** called after a unit became the cu
               <span className="gear-row-side">
                 {isBusy
                   ? <span className="gear-spinner" role="img" aria-label="Loading" />
-                  : e.match === 'compatibility' ? <span className="gear-badge gear-badge-works" title={`Made to work with what you searched for${query.trim() ? `: ${query.trim()}` : ''}. The name itself does not match.`}>Works with</span>
-                  : isHandLaid(e) ? <span className="gear-badge gear-badge-hand" title="Laid out by hand to follow the real unit">Hand-laid</span>
-                  : e.fidelity === 'approximate' && <span className="gear-badge">Approximate</span>}
+                  : <>
+                    {e.match === 'compatibility' && <span className="gear-badge gear-badge-works" title={`Made to work with what you searched for${query.trim() ? `: ${query.trim()}` : ''}. The name itself does not match.`}>Works with</span>}
+                    <QualityBadge e={e} />
+                  </>}
               </span>
             </button>
           );

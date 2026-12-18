@@ -141,16 +141,227 @@ export const FIXES: Record<string, Fix> = {
   'media-slot.media': { help: 'What you plug in. Remember to count it under media slots in the Connect step.' },
   'socket.kind': { help: 'What plugs in here. Remember to add it in the Connect step too, so the sound card has the matching output or input.' },
   'single-meter.style=needle': { hint: 'A moving needle behind a small window, the classic hi-fi look' },
+  // round 8 jargon sweep: LED, EQ and encoder read as plain words (the short form stays in brackets so search finds it)
+  'channel-strip.eq': { label: 'Tone knobs (EQ)' },
+  'master.meterSegments': { label: 'Meter lights' },
+  'master-meter.segments': { label: 'Lights per side' },
+  'master-meter.pitch': { label: 'Light spacing' },
+  'single-meter.segments': { label: 'Lights' },
+  'single-meter.pitch': { label: 'Light spacing' },
 };
 
-function fixOf(type: string, key: string): Fix | undefined { return FIXES[`${type}.${key}`] ?? FIXES[`*.${key}`]; }
+/**
+ * Round 8 (user test R7-4): every choice has a one-line description. These are the ones a part file leaves out and
+ * `defaultHint` cannot write by itself; keys as in FIXES. Short labels that were jargon are renamed in LABELS.
+ */
+export const HINTS: Record<string, string> = {
+  // jog and platter
+  'jog.slipmat=none': 'No mat: the top sits right on the wheel.',
+  'jog.slipmat=custom': 'Pick any colour for the felt mat below.',
+  'jog.weight=standard': 'The weight most wheels have.',
+  'jog.rimFinish=auto': 'Silver, the way most wheels come.',
+  'platter.rimFinish=auto': 'Silver, the way most platters come.',
+  'jog.center=none': 'A plain top (the name older builds used).',
+  'jog.center=lcd': 'A small round screen in a wide frame (the name older builds used).',
+  'jog.center=led-marker': 'A small ring of lights (the name older builds used).',
+  'jog.center=logo': 'A flat round badge (the name older builds used).',
+  'jog.center=screen-round': 'A round screen right to its edge (the name older builds used).',
+  // deck parts
+  'pads.led=single': 'All the pads light up in one colour.',
+  'pads.led=none': 'The pads stay dark. The cheapest choice.',
+  'hotcues.colours=single': 'Every key lights up in the same colour.',
+  'stems.arrangement=row': 'The keys sit side by side.',
+  'stems.arrangement=column': 'The keys sit one above the other.',
+  'stems.arrangement=2x2': 'Two rows of two keys.',
+  'stems.colours=accent': 'Lit in the accent colour of your build.',
+  'deck-display.size=5in': 'A small screen: room for the waveform, the time and the tempo.',
+  'deck-display.aspect=16:9': 'Wide, like a phone turned on its side.',
+  'search.strip=short': 'A short touch strip: slide a finger along it to jump through the track.',
+  'deck-select.arrangement=row': 'The keys sit side by side.',
+  'deck-select.arrangement=column': 'The keys sit one above the other.',
+  // mixer parts
+  'channel-strip.sends=0': 'No effect amount knobs.',
+  'channel-strip.faderCap=line': 'The usual flat cap with a line across it.',
+  'fader-bank.cap=line': 'The usual flat cap with a line across it.',
+  'master.knobSize=standard': 'The usual size: 15 mm, and 18 mm for the main volume.',
+  'mic.mics=1': 'Controls for one microphone.',
+  'fx-unit.padSize=small': 'A 3.5 inch touch pad. Saves room.',
+  'fx-unit.padSize=large': 'A 5 inch touch pad: room for big sweeps.',
+  'browse.cap=aluminum': 'Cool, solid metal.',
+  // single controls: what each job does
+  'single-button.function=play': 'Starts and pauses the track.',
+  'single-button.function=cue': 'Jumps back to your start point. Hold it to listen from there.',
+  'single-button.function=sync': 'Matches the speed and the beat to the other deck with one press.',
+  'single-button.function=shift': 'Hold it to give the other controls a second job.',
+  'single-button.function=loop': 'Repeats the beat you are on until you press it again.',
+  'single-button.function=load': 'Puts the track you picked onto this deck.',
+  'single-button.function=back': 'Goes back one step in your music list.',
+  'single-button.function=view': 'Switches what the screen shows.',
+  'single-button.function=fx-on': 'Turns the effect on and off.',
+  'single-button.function=mic-on': 'Turns the microphone on and off.',
+  'single-button.function=headphone-cue': 'Sends this channel to your headphones, so you hear the next track before the room does.',
+  'single-button.shape=rect': 'A rectangle with softly rounded corners.',
+  'single-button.shape=round': 'A round button.',
+  'single-button.shape=pill': 'A long button with round ends.',
+  'button-grid.shape=square': 'Square keys with softly rounded corners.',
+  'button-grid.shape=round': 'Round keys.',
+  'single-pad.function=sampler': 'Plays a short sound: a horn, a drop, a jingle.',
+  'single-pad.function=roll': 'Repeats a short slice of the beat for as long as you hold it.',
+  'single-knob.function=filter': 'Turn one way to cut the lows, the other way to cut the highs. A quick sweep.',
+  'single-knob.function=trim': 'Evens out quiet and loud tracks before the volume fader.',
+  'single-knob.function=eq-hi': 'Turns the high sounds up or down: hi-hats and the shine on voices.',
+  'single-knob.function=eq-mid': 'Turns the middle sounds up or down: voices and most instruments.',
+  'single-knob.function=eq-low': 'Turns the bass and the kick drum up or down.',
+  'single-knob.function=master': 'The volume of the whole mix going to the room.',
+  'single-knob.function=booth': 'The volume of the speakers beside you in the DJ booth.',
+  'single-knob.function=phones': 'How loud your headphones are.',
+  'single-knob.function=phones-mix': 'Blends the next track with what the room hears, in your headphones.',
+  'single-knob.function=mic': 'How loud the microphone is.',
+  'single-knob.function=fx-depth': 'How strong the effect is.',
+  'single-knob.function=fx-param': 'Changes one setting of the effect, such as its speed.',
+  'single-knob.function=xfader-curve': 'How fast the crossfader brings a track in: smooth for mixing, sharp for scratching.',
+  'single-encoder.function=browse': 'Turn to scroll through your music, push to pick a track.',
+  'single-encoder.function=beatjump': 'Turn to jump forward or back by whole beats.',
+  'single-encoder.function=fx-beats': 'Sets how long the effect lasts, in beats.',
+  'single-encoder.function=fx-select': 'Turn to choose the effect.',
+  'single-fader.function=channel': 'Sets how loud this channel is in the mix.',
+  'single-fader.function=xfader': 'Fades from the decks on the left to the decks on the right.',
+  'single-fader.function=tempo': 'Speeds the track up or slows it down.',
+  'single-fader.function=master': 'The volume of the whole mix going to the room.',
+  'single-fader.function=fx-depth': 'How strong the effect is.',
+  'single-fader.cap=line': 'The usual flat cap of a channel fader.',
+  'single-fader.cap=fat': 'A big cap that is easy to grab.',
+  'single-fader.cap=slim': 'A thin cap that saves room.',
+  'single-switch.function=input': 'Picks what plays on the channel: the computer, a record deck or another player.',
+  'single-switch.function=xfader-assign': 'Puts the channel on the left or right side of the crossfader, or skips it.',
+  'single-switch.function=xfader-reverse': 'Swaps the two sides of the crossfader.',
+  'single-switch.function=fx-paddle': 'A spring lever: tap it for a quick effect, push it the other way to keep it on.',
+  'single-switch.function=fx-select': 'Clicks through the effects.',
+  'single-switch.function=tempo-range': 'Sets how far the tempo fader can change the speed.',
+  'single-switch.function=vinyl': 'Switches the wheel between scratching and only nudging.',
+  'single-strip.function=fx': 'Slide a finger along it to bend the effect.',
+  'single-strip.function=pitch-bend': 'Slide to speed the track up or slow it down for a moment.',
+  'single-strip.length=60': 'Short. Saves room.',
+  'single-strip.length=100': 'The usual length.',
+  'single-strip.length=140': 'Long, for finer moves.',
+  'single-screen.function=custom': 'The track name, the time and the tempo.',
+  'single-screen.function=main': 'The big screen: your music list and the track you are playing.',
+  'single-screen.function=waveform': 'The shape of the track as it plays.',
+  'single-screen.function=mixer': 'The levels and settings of the mixer.',
+  'single-screen.function=fx': 'The effect you picked and its settings.',
+  'single-screen.function=stems': 'The voice, drums and bass of the track, each on its own line.',
+  'single-screen.size=4.3': 'Small: the tempo, the time and a waveform.',
+  'single-screen.size=5': 'Room for the waveform and the track name.',
+  'single-screen.size=7': 'The big screen of a player: your music list and the waveform.',
+  'single-screen.shape=rect': 'An ordinary flat screen.',
+  'single-meter.function=master': 'Shows how loud the whole mix is.',
+  'single-meter.function=channel': 'Shows how loud one channel is.',
+  'fader-bank.buttons=above': 'A button above each fader.',
+  'xy-pad.size=wide': 'A wide pad: room for big sweeps.',
+  'text-display.width=50': 'Room for about eight letters.',
+  'fx-paddles.count=1': 'One lever for one effect.',
+  'media-slot.media=usb': 'Plug in a USB stick with your music on it.',
+  'media-slot.media=sd': 'A slot for a small memory card.',
+  'media-slot.count=1': 'One slot.',
+};
 
-/** One setting with its wording fixed and a help text for certain. Returns the same object when nothing changes. */
+/** Choice names that were shorthand or jargon, renamed (keys as in FIXES). */
+export const LABELS: Record<string, string> = {
+  'single-button.function=fx-on': 'Effect on / off',
+  'single-button.function=headphone-cue': 'Headphone listen',
+  'single-knob.function=trim': 'Input level (trim)',
+  'single-knob.function=booth': 'DJ speaker level',
+  'single-knob.function=phones-mix': 'Headphone mix: next track and room',
+  'single-knob.function=fx-depth': 'Effect amount',
+  'single-knob.function=fx-param': 'Effect setting',
+  'single-encoder.function=fx-beats': 'Effect length in beats',
+  'single-encoder.function=fx-select': 'Effect choice',
+  'single-fader.function=fx-depth': 'Effect amount',
+  'single-switch.function=fx-paddle': 'Effect lever',
+  'single-switch.function=fx-select': 'Effect choice',
+  'single-switch.function=vinyl': 'Scratch mode',
+  'single-strip.function=fx': 'Effect control',
+  'single-screen.function=fx': 'Effects screen',
+  'single-screen.function=stems': 'Track parts screen',
+  'single-switch.style=paddle': 'Effect lever',
+  'stems.variant=buttons-fx': 'Buttons + stem effect',
+  'fx-unit.variant=beat-fx': 'Beat effects column',
+  'loop.variant=encoder': 'Auto-loop knob',
+  'channel-strip.eq=none': 'No tone knobs',
+  'channel-strip.meter=5': '5 lights',
+  'channel-strip.meter=10': '10 lights',
+  'channel-strip.meter=15': '15 lights',
+  'single-knob.function=eq-hi': 'Tone: highs (EQ)',
+  'single-knob.function=eq-mid': 'Tone: mids (EQ)',
+  'single-knob.function=eq-low': 'Tone: lows (EQ)',
+  'single-meter.style=led': 'Row of lights',
+  'knob-bank.role=eq': 'Channel tone (EQ)',
+  'encoder-bank.role=eq': 'Channel tone (EQ)',
+  'xy-pad.surface=grid': 'Grid of lights',
+};
+
+const COLOURS: Record<string, string> = { white: 'white', blue: 'blue', amber: 'amber', green: 'green', red: 'red', black: 'black', grey: 'grey' };
+
+/** A plain hint for the choices every part shares (none, custom, colours, counts, directions, sizes, lights, caps). */
+export function defaultHint(key: string, value: string, label: string): string | undefined {
+  const c = COLOURS[value];
+  if (c) {
+    if (key === 'slipmat') return `A ${c} felt mat.`;
+    if (key === 'slotLight') return `A thin ${c} line of light along the slot.`;
+    if (key === 'ledColor') return `All the lights are ${c}.`;
+    return `Glows ${c}.`;
+  }
+  const n = Number(value);
+  if (value !== '' && Number.isFinite(n) && n > 0) {
+    if (key === 'modeRow') return `${n} small keys above the pads that change what the pads do.`;
+    if (key === 'segments' || key === 'meter') return `${n} lights show the level.`;
+    if (key === 'meterSegments') return `${n} lights on each side show the level.`;
+    if (key === 'positions') return `It clicks into ${n} positions.`;
+    if (key === 'loads') return `Load keys for ${n} decks.`;
+  }
+  if (value === 'none') {
+    if (key === 'legends') return 'No printed words.';
+    if (key === 'buttons') return 'No buttons.';
+    if (key === 'led' || key === 'ring' || key === 'slotLight') return 'No light.';
+    if (key === 'meter') return 'No level lights.';
+    return 'Leave it off.';
+  }
+  if (value === 'custom') return key === 'function' ? 'A job of your own: set it up in your DJ software and type its label below.' : 'Set the exact measurement yourself.';
+  if (key === 'orientation') {
+    if (value === 'vertical') return 'Runs toward you and away from you.';
+    if (value === 'horizontal') return 'Runs from left to right.';
+  }
+  if (key === 'led' || key === 'colours') {
+    if (value === 'single') return 'Lights up in one colour.';
+    if (value === 'rgb') return 'Lights up in any colour you pick.';
+  }
+  if (key === 'cap') {
+    if (value === 'soft-touch') return 'A soft, slightly rubbery coating that grips.';
+    if (value === 'aluminum') return 'Cool, solid metal.';
+  }
+  if (/^(Standard|Normal)\b/.test(label) || value === 'standard') return 'The usual size.';
+  if (/^(Small|Compact|Mini)\b/.test(label)) return 'Smaller. Saves room.';
+  if (/^(Large|Big|Wide|Extra large)\b/.test(label)) return 'Bigger. Easier to use, takes more room.';
+  return undefined;
+}
+
+function fixOf(type: string, key: string): Fix | undefined { return FIXES[`${type}.${key}`] ?? FIXES[`*.${key}`]; }
+const hintOf = (type: string, key: string): string | undefined => HINTS[`${type}.${key}`] ?? HINTS[`*.${key}`];
+const labelOf = (type: string, key: string): string | undefined => LABELS[`${type}.${key}`] ?? LABELS[`*.${key}`];
+
+/** One setting with its wording fixed, a help text and a one-line description on every choice. Returns the same object when nothing changes. */
 export function wordParam(type: string, p: ParamDef): ParamDef {
   const fix = fixOf(type, p.key);
   let options = p.options;
-  if (options?.some((o) => fixOf(type, `${p.key}=${o.value}`))) {
-    options = options.map((o) => { const f = fixOf(type, `${p.key}=${o.value}`); return f ? { ...o, label: f.label ?? o.label, hint: f.hint ?? o.hint } : o; });
+  if (options) {
+    const next = options.map((o) => {
+      const k = `${p.key}=${o.value}`;
+      const f = fixOf(type, k);
+      const label = f?.label ?? labelOf(type, k) ?? o.label;
+      const hint = f?.hint ?? o.hint ?? hintOf(type, k) ?? defaultHint(p.key, String(o.value), label);
+      return label === o.label && hint === o.hint ? o : { ...o, label, ...(hint ? { hint } : {}) };
+    });
+    if (next.some((o, i) => o !== options![i])) options = next;
   }
   const help = fix?.help ?? p.help ?? DEFAULT_HELP[p.key] ?? `Sets the ${p.label.charAt(0).toLowerCase()}${p.label.slice(1)}.`;
   const label = fix?.label ?? p.label;

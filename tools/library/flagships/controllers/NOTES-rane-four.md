@@ -42,7 +42,7 @@
 
 Left out by the limits: one front toggle (mic 2 on/off; the 81st part) and one of nine raised insets (the 13th panel).
 
-## Scorecard (round 8; picture: session/ref-photos/rane-four/compare-top.png, real left, ours right)
+## Scorecard (round 8; picture: session/ref-photos/rane-four/compare-top.png, real left, ours right; looked at again by the UNITS replacement)
 
 Judged by eye. MATCH = you would not notice at this size; CLOSE = right thing in the right place, a visible
 difference; OFF = wrong or missing. Only a top view was compared (the dossier has no straight side view, and its
@@ -54,7 +54,7 @@ front render was not shot against ours this round).
 | panels | CLOSE | fader plate and the lighter insets are there; the plate still reads bluer and lighter than the real satin plate (colour already toned 60 % toward the faceplate), six plate screws missing | THREE: panel shading closer to the main plate; screws |
 | jog wheels | CLOSE | place and size to the mm, black grooved top, round centre display at the right size; real has a sloped side with four rows of dots and a gloss hub, ours a straight wall and our own screen picture | THREE: draw `sideHeight` slope and raised (unlit) dots |
 | deck top row and right column | CLOSE | every key and encoder on its spot with its colour (blue slip, red censor, teal layer keys); small encoders drawn at 10 mm, key legends smaller than the print | nothing blocking |
-| shift + sync / cue / play | CLOSE | sizes and places right; `keyLight: 'edge'` is in the data but the picture still shows filled keys | THREE: draw `edgeLit` |
+| shift + sync / cue / play | MATCH (was CLOSE) | sizes and places right; edge-lit keys now drawn: dark faces with a lit outline, green round play | nothing |
 | pads, mode keys, display strip | CLOSE | 4:3 pads on the measured grid, mode keys with the right words; rainbow colours instead of the render's stems colours; strip shows one word, the real one four small windows | PARTS / THREE: four strip windows; per-pad colour list |
 | key clusters right of the pads | CLOSE | all in place inside their lighter insets; orange loop key and blue stem keys right; printed frames round the stem keys missing | PARTS: printed frame around a block |
 | mixer knob grid and meters | CLOSE | 17.2 mm caps with tick rings on the measured grid, meters between the columns in red / amber / green; the real caps are dark with a white top and a grey skirt, ours read as all-white discs, and our meters are brighter | PARTS: skirted cap |

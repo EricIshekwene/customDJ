@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { priceBuild } from '../core/pricing/engine';
 import { partName } from '../core/place';
@@ -15,7 +15,7 @@ let undoableId = 0;
 /** Id of a toast that stays longer: a whole build was replaced, and Undo is the only way back to the old one. */
 let longId = 0;
 /** How long a toast with Undo stays, and how long after a build was replaced (a real unit, a template, a build code). */
-const UNDO_MS = 5000;
+const UNDO_MS = 7000;
 export const LOAD_UNDO_MS = 9000;
 
 /** Shows a toast that offers "Undo" for the change that was just made. `long` keeps it for 9 seconds (after a load: at least 8). */
@@ -202,8 +202,41 @@ function watchMoves(): void {
   });
 }
 
+/**
+ * Stage controls a toast may never cover: Design / Play, the toolbars and their buttons, the play pill, the placing
+ * hint and the orbit hint. Whatever the window size, the toast sits 8 px above the highest of them that lies along the
+ * bottom of the stage (user test: the toast covered Design / Play at 800 x 600).
+ */
+const KEEP_CLEAR = '.stage .tool-play, .stage .toolbar, .stage .tool, .viewbar, .stage .play-pill, .stage .place-hint, .stage .stage-hint';
+function placeToast(layer: HTMLElement | null): void {
+  if (!layer || typeof window === 'undefined') return;
+  layer.style.bottom = '';
+  // the phone layout has its own home above the footer bar (css/25-phone.css)
+  if (window.innerWidth < 720) return;
+  const h = window.innerHeight;
+  const area = layer.getBoundingClientRect();
+  let top = Infinity;
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>(KEEP_CLEAR))) {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0 || r.top < h * 0.5) continue;
+    if (r.right <= area.left || r.left >= area.right) continue;
+    top = Math.min(top, r.top);
+  }
+  if (!Number.isFinite(top)) return;
+  const css = parseFloat(window.getComputedStyle(layer).bottom) || 0;
+  const need = Math.ceil(h - top + 8);
+  if (need > css) layer.style.bottom = `${need}px`;
+}
+
 export default function Toast() {
   const toast = useUi((s) => s.toast);
+  const layer = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => { if (toast) placeToast(layer.current); }, [toast]);
+  useEffect(() => {
+    const again = () => placeToast(layer.current);
+    window.addEventListener('resize', again);
+    return () => window.removeEventListener('resize', again);
+  }, []);
   const clearToast = useUi((s) => s.clearToast);
   const canUndo = useBuilder((s) => s.past.length > 0);
   useEffect(watchBigJumps, []);
@@ -218,7 +251,7 @@ export default function Toast() {
   return (
     <>
     <ToolsLayer />
-    <div className="toast-layer" role="status" aria-live="polite">
+    <div className="toast-layer" role="status" aria-live="polite" ref={layer}>
       <AnimatePresence>
         {toast && (
           <motion.div

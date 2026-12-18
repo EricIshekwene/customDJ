@@ -244,7 +244,7 @@ const CONNECTOR_LABEL: Record<Connector, [string, string]> = {
   'midi-din': ['MIDI socket', 'MIDI sockets'],
 };
 
-const MATERIAL_NAME = { abs: 'ABS', polycarbonate: 'Polycarbonate', aluminum: 'Aluminum', steel: 'Steel' } as const;
+const MATERIAL_NAME = { abs: 'ABS', polycarbonate: 'Polycarbonate', aluminum: 'Aluminium', steel: 'Steel' } as const;
 
 /* ------------------------------------------------------------------ */
 /* Power and weight                                                     */
@@ -402,7 +402,7 @@ export function priceBuild(r: ResolvedBuild): PriceBreakdown {
   if (bodyFinish > 0) add('finish', 'body-finish', `${cap1(chassis.finish)} body finish`, 1, bodyFinish);
   if (faceFinish > 0) add('finish', 'face-finish', `${cap1(chassis.faceFinish)} faceplate finish`, 1, faceFinish);
   if (chassis.sideCheeks !== 'none') {
-    const name = { wood: 'Wood side cheeks', aluminum: 'Aluminum side cheeks', color: 'Colour side cheeks' }[chassis.sideCheeks] ?? 'Side cheeks';
+    const name = { wood: 'Wood side cheeks', aluminum: 'Aluminium side cheeks', color: 'Colour side cheeks' }[chassis.sideCheeks] ?? 'Side cheeks';
     add('finish', 'cheeks', name, 2, pick(COST.chassis.cheeks, chassis.sideCheeks));
   }
   if (chassis.skin && chassis.skin.pattern !== 'none') add('finish', 'skin', 'Printed faceplate skin', 1, fin(COST.chassis.skin));

@@ -51,7 +51,7 @@
 | chunky fader caps, lit frame round the two stem keys, section titles | LEFT OUT | PARTS / THREE |
 | the two logos and the model word | LEFT OUT on purpose (no brand marks on our model) | nothing |
 
-## Scorecard (round 8 end; pictures: session/ref-photos/rane-performer/compare-top.png, compare-angle.png)
+## Scorecard (round 8 end, re-shot by the UNITS replacement through the library entry after `convert.mjs`; pictures: session/ref-photos/rane-performer/compare-top.png, compare-angle.png)
 
 Judged by eye on the two pictures, real unit left, ours right, shot through the library entry
 (`lib.buildFromLibrary('rane-performer')`, 80 parts, 783.3 x 376 x 67 mm). MATCH = you would not notice at this
@@ -65,11 +65,11 @@ where it changed.
 | platters | MATCH | place and size to the mm, black record, silver strobe rim, round screen; the screen artwork differs | nothing |
 | deck top row (keys, encoders, stop-time knob) | MATCH (was CLOSE) | stop-time knob on its measured spot beside the platter | nothing |
 | deck right column (deck key, two green keys, tempo fader) | MATCH | | |
-| shift + SYNC / CUE / START-STOP | CLOSE | shift on its measured spot; keys still drawn filled with light, not edge-lit | THREE: `edgeLit` |
+| shift + SYNC / CUE / START-STOP | CLOSE | shift on its measured spot; SYNC and CUE now drawn edge-lit (dark face, lit outline) as on the real unit; START-STOP's outline is grey where the real one is green | UNITS: outline colour on the play key |
 | pads, mode keys, display strip | CLOSE | place, size, 4:3 shape and rainbow right; colour order differs from the photo; strip shows one line | PARTS / THREE |
 | key clusters right of the pads | CLOSE | places within 1 mm; pink and orange keys of the real unit are white or blue in two spots | UNITS: accent keys |
 | mixer: mic column, 4 x 4 knob grid, selectors, master column | CLOSE | every knob on its spot at 15 mm; real caps have black skirts and look heavier | PARTS: skirted cap |
-| mixer: channel meters | CLOSE | now on the measured spots; `ledColor: 'white'` is in the data but the picture still shows green LEDs, and ours are taller and brighter than the real dotted columns | THREE: draw the meter colour |
+| mixer: channel meters | CLOSE | on the measured spots and now drawn white; ours are solid bars where the real ones are dotted columns | THREE: dotted segments |
 | mixer: filter row, effect keys, display, joystick | CLOSE | in place, blue rings right; display text and key colours simplified | nothing blocking |
 | mixer: effect paddles | CLOSE (was OFF) | flat silver levers in square wells, right places and sizes; the wells are grey where the real ones are gloss black | THREE: well colour |
 | channel faders, cue keys, pills, crossfader | CLOSE | blue pills in; caps are slimmer than the real ones, cue keys are dark with an icon where the real ones glow pink | PARTS: cap width, cue key colour in a fader bank |
@@ -77,6 +77,11 @@ where it changed.
 | colours | CLOSE | near-black body, whites, blues, greens right; fewer pink / orange accents than the real unit | UNITS: accent keys |
 | legends | CLOSE (was OFF) | key words, orange second words on six key groups, tick scales on tempo and channel faders; no section titles, small print hard to read at this size | PARTS: section titles |
 | nose, ribbed rails, wide feet | OFF | none of the three can be said yet | CORE / THREE |
+
+R7-5: the unit loads with 0 errors and 0 warnings; the headphone cue is met by the front-lip mix and level knobs
+(app/src/core/library/round8.test.ts). The 4 suggestions are the booth knob, shared space, weight and tight spacing.
+In the re-shot top view the deck 1 centre screen was caught blank while its live BPM picture redrew (deck 2 shows
+126.0): a capture-timing quirk of the live screen (THREE), not the data.
 
 Checker: `node tools/library/check-flagship.mjs rane-performer` gives RESULT: PASS (80 parts, 19 tucked pairs, overlaps
 none, outside none, engine 0 errors, 0 warnings, 5 suggestions).

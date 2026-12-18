@@ -5,13 +5,12 @@ import type { ViewMode } from '../core/store';
 import { usePlay } from '../play/store';
 import { stageHandles } from '../three/shared';
 import { SearchButton } from './command/SearchButton';
-import { useTools } from './command/state';
 import { Segmented } from './controls/Tiles';
 import { ThemeSwitch } from './theme/ThemeSwitch';
 import { toggleDark, useDark } from './theme/theme';
 import { removeWithToast } from './Toast';
 import {
-  IconBack, IconChevronDown, IconDuplicate, IconFit, IconFront, IconMoon, IconOrbit, IconRedo, IconRotate, IconSearch, IconSun, IconTop,
+  IconBack, IconChevronDown, IconDuplicate, IconFit, IconFront, IconMoon, IconOrbit, IconRedo, IconRotate, IconSun, IconTop,
   IconTrash, IconUndo,
 } from './icons';
 
@@ -191,7 +190,7 @@ function ViewBar() {
         )}
       </BarMenu>
       <span className="bar-space" />
-      <Tool label="Search to edit" onClick={() => useTools.getState().openPalette()}><IconSearch size={18} /></Tool>
+      <SearchButton variant="tool" />
       <span className="bar-theme"><ThemeSwitch /></span>
       <Tool label="Undo" disabled={!canUndo} onClick={a.undo}><IconUndo size={18} /></Tool>
       <Tool label="Redo" disabled={!canRedo} onClick={a.redo}><IconRedo size={18} /></Tool>

@@ -18,11 +18,16 @@ const { chromium } = require('playwright');
   await page.waitForTimeout(5000);
   const S = (fn, arg) => page.evaluate(fn, arg);
   const res = {};
-  // the build check pill in the header, as a person reads it: "Complete", "Complete 2 suggestions", "3 issues"
+  // the build check pill in the header, as a person reads it. Since round 8 it shows the verdict's own headline and
+  // counts, the same words as the sheet (B10 / R7-5): "Playable as is", "Playable as is 2 suggestions",
+  // "Not playable yet 1 to fix", "Playable, with things to check 1 worth a look"
   const verdict = () => S(() => {
     const el = document.querySelector('.check-pill');
     return el ? el.innerText.replace(/\s+/g, ' ').trim() : '?';
   });
+  // what "Complete" was: no error and no warning open (suggestions and limits are allowed)
+  const clean = (pill) => /^Playable/.test(pill) && !/to fix|worth a look|issue/i.test(pill);
+  const broken = (pill) => /Not playable yet|to fix/.test(pill) && !/^Playable as is/.test(pill);
   // what stands between a build and "Complete": the titles of its errors and warnings, straight from the rules
   const issueTitles = () => S(async () => {
     try {
@@ -41,7 +46,7 @@ const { chromium } = require('playwright');
     await S((t) => { const s = window.__builder.getState(); s.newBuild(t.startsWith('ctl') ? 'controller' : t.startsWith('ply') ? 'player' : 'mixer', t); }, t);
     await page.waitForTimeout(3500);
     res.templates[t] = { pill: await verdict(), price: await S(() => document.body.innerText.match(/\$[\d,]+/)?.[0]) };
-    if (!/Complete/.test(res.templates[t].pill) || /issue/i.test(res.templates[t].pill)) failed.push(`template ${t}: pill reads "${res.templates[t].pill}", expected Complete: ${(await issueTitles()).join(' / ')}`);
+    if (!clean(res.templates[t].pill)) failed.push(`template ${t}: pill reads "${res.templates[t].pill}", expected "Playable" with nothing to fix or look at: ${(await issueTitles()).join(' / ')}`);
     await page.screenshot({ path: `${out}/v-t-${t}.png` });
   }
 
@@ -60,7 +65,7 @@ const { chromium } = require('playwright');
     return { issueAfterRemove: before };
   });
   res.singlePlay.pillAfter = await verdict();
-  if (!/Complete/.test(res.singlePlay.pillAfter)) failed.push(`single play and cue buttons: pill reads "${res.singlePlay.pillAfter}": ${(await issueTitles()).join(' / ')}`);
+  if (!clean(res.singlePlay.pillAfter)) failed.push(`single play and cue buttons: pill reads "${res.singlePlay.pillAfter}": ${(await issueTitles()).join(' / ')}`);
   // fix path: remove a jog, apply the fix from the drawer, expect Complete and same chassis depth
   res.fix = await S(async () => {
     const s = window.__builder.getState(); s.newBuild('controller', 'ctl-essentials');
@@ -70,16 +75,20 @@ const { chromium } = require('playwright');
     return { d0 };
   });
   await page.waitForTimeout(600);
-  // wording: with an error or a warning open the pill says "issue" and never "Complete"
+  // wording: with an error open the pill says "Not playable yet · 1 to fix", the same words as the sheet
   res.fix.pillBroken = await verdict();
-  if (!/issue/i.test(res.fix.pillBroken) || /Complete/.test(res.fix.pillBroken)) failed.push(`deck 2 without play and cue: pill reads "${res.fix.pillBroken}", expected the word "issue"`);
+  if (!broken(res.fix.pillBroken)) failed.push(`deck 2 without play and cue: pill reads "${res.fix.pillBroken}", expected "Not playable yet" and "to fix"`);
   await page.locator('.check-pill').click(); await page.waitForTimeout(600);
+  // B10 / R7-5: the sheet's line under "Build check" is the pill's words, headline and counts, in the same order
+  res.fix.sheetLine = await S(() => document.querySelector('.check-drawer .sheet-sub')?.innerText.replace(/\s+/g, ' ').trim() || '?');
+  const same = (t) => t.replace(/·/g, ' ').replace(/\s+/g, ' ').trim();
+  if (same(res.fix.sheetLine) !== same(res.fix.pillBroken)) failed.push(`pill "${res.fix.pillBroken}" and sheet "${res.fix.sheetLine}" do not say the same`);
   const fixBtn = page.getByRole('button', { name: /play and cue/i }).last();
   res.fix.button = await fixBtn.innerText().catch(() => 'NONE');
   await fixBtn.click({ timeout: 20000 }).catch((e) => { res.fix.clickError = e.message.slice(0, 80); });
   await page.waitForTimeout(1200); await page.keyboard.press('Escape'); await page.waitForTimeout(400);
   res.fix.pillAfter = await verdict();
-  if (!/Complete/.test(res.fix.pillAfter)) failed.push(`after the one-tap fix: pill reads "${res.fix.pillAfter}": ${(await issueTitles()).join(' / ')}`);
+  if (!clean(res.fix.pillAfter)) failed.push(`after the one-tap fix: pill reads "${res.fix.pillAfter}": ${(await issueTitles()).join(' / ')}`);
   res.fix.d1 = await S(() => window.__builder.getState().build.chassis.depth);
   await page.screenshot({ path: `${out}/v-1-after-fix.png` });
 
@@ -87,7 +96,7 @@ const { chromium } = require('playwright');
   await S(() => { const s = window.__builder.getState(); s.newBuild('controller', 'ctl-essentials'); s.setSystem({ audio: 'none' }); });
   await page.waitForTimeout(800);
   res.midiOnly = await verdict();
-  if (!/Complete/.test(res.midiOnly)) failed.push(`MIDI only: pill reads "${res.midiOnly}": ${(await issueTitles()).join(' / ')}`);
+  if (!clean(res.midiOnly)) failed.push(`MIDI only: pill reads "${res.midiOnly}": ${(await issueTitles()).join(' / ')}`);
 
   // D. play mode: sound + moving platter
   await S(() => { const s = window.__builder.getState(); s.newBuild('controller', 'ctl-essentials'); s.setView('orbit'); });
@@ -209,10 +218,10 @@ const { chromium } = require('playwright');
       else if (edit && !got.asked) lib.failed.push(`${p.id}: replaced an edited build without asking`);
       else if (edit && !/Replace your current build\?/.test(got.askedText)) lib.failed.push(`${p.id}: the question reads "${got.askedText.slice(0, 80)}"`);
       else if (!edit && got.asked) lib.failed.push(`${p.id}: asked before replacing an untouched build`);
-      if (!got.error && !/Complete/.test(pill)) {
+      if (!got.error && !clean(pill)) {
         const titles = await issueTitles();
         lib.units[p.id].issues = titles;
-        lib.failed.push(`${p.id}: pill reads "${pill}", expected Complete. Open: ${titles.join(' / ') || 'nothing listed'}`);
+        lib.failed.push(`${p.id}: pill reads "${pill}", expected "Playable" with nothing to fix or look at. Open: ${titles.join(' / ') || 'nothing listed'}`);
       }
     }
     await page.screenshot({ path: `${out}/v-4-library-last.png` });
@@ -326,9 +335,11 @@ const { chromium } = require('playwright');
       tools.menu.afterDelete = n1;
       if (n1 !== n0 - 1) tools.failed.push(`menu Delete: ${n0} parts before, ${n1} after, expected ${n0 - 1}`);
       const undo = page.locator('.toast-action');
+      tools.menu.toast = await page.locator('.toast').innerText().then((t) => t.replace(/\s+/g, ' '), () => '');
       if (!(await undo.count())) tools.failed.push('no Undo on the toast after Delete');
       else {
-        await undo.click();
+        // a toast that is replaced while the pointer travels (a second message) is clicked where it is now
+        await undo.click({ timeout: 5000 }).catch(async () => { tools.menu.undoRetried = await page.locator('.toast').innerText().catch(() => 'gone'); await S(() => document.querySelector('.toast-action')?.click()); });
         await page.waitForTimeout(900);
         const n2 = await count();
         tools.menu.afterUndo = n2;
@@ -353,6 +364,71 @@ const { chromium } = require('playwright');
       tools.themeOff = await theme();
       if (tools.themeOff === 'dark') tools.failed.push('the switch did not turn dark mode off again');
     }
+    // a real right-click on the model opens the menu for what is under the pointer
+    {
+      const box = await page.locator('.stage-canvas').boundingBox();
+      if (box) {
+        await page.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.5, { button: 'right' });
+        const up = await page.locator('.ctx-menu').waitFor({ state: 'visible', timeout: 4000 }).then(() => true, () => false);
+        tools.rightClick = up ? await S(() => ({ title: document.querySelector('.ctx-menu .ctx-title')?.innerText.trim(), items: [...document.querySelectorAll('.ctx-item .ctx-label')].map((e) => e.innerText.trim()) })) : null;
+        if (!up) tools.failed.push('a right-click on the model did not open the menu');
+        else if (!tools.rightClick.items.some((t) => /Edit/.test(t))) tools.failed.push(`right-click menu has no Edit row: ${tools.rightClick.items.join(' | ')}`);
+        await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+        if (await page.locator('.ctx-menu').count()) tools.failed.push('Escape did not close the menu');
+      }
+    }
+
+    // "/" opens search; a setting result jumps to its control ("tilt" -> the Body chapter's tilt)
+    await page.locator('.panel').click({ position: { x: 5, y: 5 } }).catch(() => {});
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('/');
+    if (await page.locator('.palette').waitFor({ state: 'visible', timeout: 3000 }).then(() => true, () => false)) {
+      await page.keyboard.type('tilt'); await page.waitForTimeout(700);
+      tools.searchTilt = await S(() => document.querySelector('.palette-row[aria-selected="true"]')?.innerText.replace(/\s+/g, ' ').trim());
+      await page.keyboard.press('Enter'); await page.waitForTimeout(1800);
+      tools.tiltChapter = await S(() => document.querySelector('.guide')?.getAttribute('data-chapter'));
+      if (tools.tiltChapter !== 'body') tools.failed.push(`search "tilt" + Enter opened chapter "${tools.tiltChapter}", expected body`);
+    } else tools.failed.push('"/" did not open the search palette');
+
+    // dark chrome: with dark mode on, the panel is dark (not the white card over a dark room)
+    await S(() => { localStorage.setItem('gear-builder.dark.v1', '1'); });
+    if (await sw.count()) {
+      await sw.click(); await page.waitForTimeout(900);
+      tools.darkPanel = await S(() => { const el = document.querySelector('.panel-main') || document.querySelector('aside.panel'); const c = el ? getComputedStyle(el).backgroundColor : ''; const m = c.match(/\d+(\.\d+)?/g) || []; return { color: c, light: m.length >= 3 ? (Number(m[0]) + Number(m[1]) + Number(m[2])) / 3 : null }; });
+      if (tools.darkPanel.light !== null && tools.darkPanel.light > 120) tools.failed.push(`dark mode: the panel stays light (${tools.darkPanel.color})`);
+      await page.keyboard.press('Control+k'); await page.waitForTimeout(500);
+      await page.screenshot({ path: `${out}/v-7-dark-search.png` });
+      await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+      await sw.click(); await page.waitForTimeout(600);
+    }
+
+    // the toast never covers the Design / Play switch (user test, 800 x 600)
+    await page.setViewportSize({ width: 800, height: 600 });
+    await page.waitForTimeout(1200);
+    await S(() => { const s = window.__builder.getState(); s.select(null); });
+    await page.keyboard.press('Control+k'); await page.waitForTimeout(400);
+    await page.keyboard.type('auto arrange'); await page.waitForTimeout(600);
+    await page.keyboard.press('Enter');
+    const toastUp = await page.locator('.toast').waitFor({ state: 'visible', timeout: 4000 }).then(() => true, () => false);
+    await page.waitForTimeout(400);
+    if (toastUp) {
+      const t = await page.locator('.toast').boundingBox();
+      const p = await page.locator('.tool-play').filter({ visible: true }).first().boundingBox().catch(() => null);
+      tools.toast800 = { toast: t, play: p };
+      if (t && p && t.y < p.y + p.height && t.y + t.height > p.y && t.x < p.x + p.width && t.x + t.width > p.x) tools.failed.push('at 800 x 600 the toast covers the Design / Play switch');
+      await page.screenshot({ path: `${out}/v-8-toast-800.png` });
+    } else tools.failed.push('"auto arrange" from search raised no toast');
+    await page.setViewportSize({ width: 1600, height: 1000 });
+    await page.waitForTimeout(800);
+
+    // R7-6: every row of the gear list has a badge, and one line says what the badges mean
+    await S(() => window.__builder.getState().setStep('base'));
+    await page.locator('.gear-row').first().waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
+    tools.gearBadges = await S(() => { const rows = [...document.querySelectorAll('.gear-row')]; return { rows: rows.length, without: rows.filter((r) => !r.querySelector('.gear-badge')).length, key: document.querySelector('.gear-key')?.innerText.replace(/\s+/g, ' ').trim() || null, basedOn: /Based on/.test(document.body.innerText) }; });
+    if (!tools.gearBadges.rows) tools.failed.push('the gear list shows no rows');
+    else if (tools.gearBadges.without) tools.failed.push(`${tools.gearBadges.without} of ${tools.gearBadges.rows} gear rows have no badge`);
+    if (!tools.gearBadges.key) tools.failed.push('no line explains the gear badges');
+
     for (const f of tools.failed) failed.push('tools: ' + f);
     res.tools = tools;
   }

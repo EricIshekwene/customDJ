@@ -50,6 +50,13 @@ export interface LibraryEntry {
    * the research does not have carry no real size at all (their layout is fitted to the closest sibling's body).
    */
   realSizeSource?: 'published' | 'third-party' | 'estimate';
+  /**
+   * Round 8 (user test R7-6): set when the published size and the layout differ for a reason, so the two never seem
+   * to disagree. Today: a hand-laid unit whose faceplate is measured smaller than the published size, because the
+   * published size counts what sticks out (bumpers, the front knobs, rear sockets). Example:
+   * "top 783 × 376 mm, overall 783 × 402 mm with what sticks out". Show it in place of "real unit W × D mm".
+   */
+  sizeNote?: string;
   /** what actually loads: decks that have parts on the board, and channel strips. `decks` and `channels` agree with these */
   builtDecks: number;
   builtChannels: number;
@@ -149,6 +156,15 @@ export function styleName(model: string): string {
   return `${m} style`;
 }
 
+/** "top 783 × 376 mm, overall 783 × 402 mm with what sticks out" for a hand-laid unit built smaller than its published size */
+export function sizeNoteOf(r: LibraryRecord, known: boolean): string {
+  if (!known || !r.x.hl || !(r.w > 0) || !(r.dp > 0)) return '';
+  const off = (a: number, b: number): boolean => b - a > b * 0.03;
+  if (!off(r.w, r.x.tw) && !off(r.dp, r.x.td)) return '';
+  const mm = (v: number): number => Math.round(v);
+  return `top ${mm(r.w)} × ${mm(r.dp)} mm, overall ${mm(r.x.tw)} × ${mm(r.x.td)} mm with what sticks out`;
+}
+
 function toEntry(r: LibraryRecord): LibraryEntry {
   const model = normalize(r.m);
   const brand = normalize(r.b);
@@ -165,6 +181,7 @@ function toEntry(r: LibraryRecord): LibraryEntry {
     parts: r.p, blurb: r.t, search, ...(r.x.hl ? { handLaid: true } : {}),
     // a size borrowed from a sibling model is what the layout was fitted to, not this unit's real size: it is not passed off as one
     ...(known ? { realWidth: r.x.tw, realDepth: r.x.td, realSizeSource: src } : {}), ...(r.rh ? { realHeight: r.rh } : {}),
+    ...(sizeNoteOf(r, known) ? { sizeNote: sizeNoteOf(r, known) } : {}),
     builtDecks, builtChannels, ...(r.ld && r.ld > builtDecks ? { switchableDecks: r.ld } : {}),
     ...(r.hd ? { hidden: true, hiddenReason: r.hd } : {}), ...(r.sw?.length ? { software: r.sw } : {}),
   };

@@ -789,14 +789,20 @@ export interface Verdict {
   score: number;
   /** the guided "what a complete build needs" list for this base, in build order */
   checklist: ChecklistItem[];
-  /** errors + warnings: things that need attention. Word these as "issues". */
+  /** errors + warnings: things that need attention. Never word these as "issues" (round 8, B10): errors are "to fix", warnings are "worth a look" (`status` has both). */
   issueCount: number;
   /** info items: the build is fine without them. Word these as "suggestions". */
   suggestions: number;
   /** checklist rows done and in total. `score` is exactly done / total, so show "8 of 9" wherever a number is needed. */
   done: number;
   total: number;
-  /** ready-made one-liner for the pill, to show verbatim: "Nothing here yet, 1 issue", "2 issues", "Complete, 1 suggestion", "Complete". Has the word "issue" whenever issueCount > 0, and "Complete" (never "issue") when it is 0. */
+  /**
+   * ready-made one-liner for the pill, to show verbatim, in the same words as `summary` (round 8, R7-5 / B10):
+   * "Nothing here yet, 1 to fix", "2 to fix, 1 worth a look", "1 worth a look", "With limits, 4 suggestions",
+   * "Complete, 1 suggestion", "Complete". The part before the first ", " is the main word, the rest is set quieter
+   * (`statusLine(v)` in core/rules splits it). Never the word "issue". "Complete" exactly when `tone` is 'ok';
+   * "With limits" exactly when `tone` is 'limits' (the headline then says "Playable, with limits").
+   */
   status: string;
   /** colour and mood of the pill, the ring and the banner. Use this instead of deriving a tone from the counts. */
   tone: VerdictTone;

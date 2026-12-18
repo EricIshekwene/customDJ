@@ -300,8 +300,15 @@ export default function BuildStep() {
   const viewIds = live ? live.modules.filter((m) => (!inView || inView.includes(m.def.type)) && (m.def.scope !== 'deck' || (m.placed.deck ?? 1) === firstDeck)).map((m) => m.placed.id) : [];
   const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // the chapter that is open counts as visited (also the first one, which nobody clicked)
+  // the chapter that is open is remembered (also the first one, which nobody clicked)
   useEffect(() => { useGuide.getState().setChapter(key, current, useGuide.getState().dir); }, [key, current]);
+  // A chapter is ticked once the person has worked in it: a change made while it is open (one undo step, a slider
+  // let go, a tile picked) counts; opening it, or a hover preview, does not (R7-4). Next in the footer counts too (Panel).
+  useEffect(() => useBuilder.subscribe((s, prev) => {
+    const committed = s.past.length > prev.past.length && !s.gestureOpen && s.build !== prev.build;
+    const released = prev.gestureOpen && !s.gestureOpen && s.past.length >= prev.past.length && s.build !== s.past[s.past.length - 1];
+    if (committed || released) useGuide.getState().markDone(key, current);
+  }), [key, current]);
 
   // camera and highlight follow the chapter: its parts, a wall, or the whole unit
   useEffect(() => {

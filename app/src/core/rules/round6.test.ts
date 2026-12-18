@@ -72,7 +72,7 @@ describe('a beginner is told what is missing', () => {
   it('an empty build of any base never reads Complete', () => {
     for (const base of BASE_KINDS) {
       const v = check(emptyBuild(base));
-      expect(v.status, base).toBe('Nothing here yet, 1 issue');
+      expect(v.status, base).toBe('Nothing here yet, 1 to fix');
       expect(v.buildable).toBe(false);
     }
   });
@@ -82,7 +82,8 @@ describe('a beginner is told what is missing', () => {
       const v = check(made(base, [{ type, deck: type === 'tonearm' ? 1 : undefined }]));
       expect(v.status.startsWith('Complete'), `${base} + ${type}: ${v.status}`).toBe(false);
       expect(v.issueCount, `${base} + ${type}`).toBeGreaterThan(0);
-      expect(v.status).toContain('issue');
+      expect(v.status).toMatch(/to fix|worth a look/);
+      expect(v.status).not.toMatch(/issue/);
     }
   });
 
@@ -102,7 +103,7 @@ describe('a beginner is told what is missing', () => {
     // held to the beginner standard: the missing jog and tempo fader are named too, each with its own fix (N19)
     expect(ids(v, 'warning').sort()).toEqual(['build.sparse', 'deck.nudge', 'mix.master-level']);
     expect(v.checklist.filter((c) => c.id === 'jog' || c.id === 'tempo').map((c) => c.state)).toEqual(['missing', 'missing']);
-    expect(v.status).toBe('3 issues');
+    expect(v.status).toBe('3 worth a look');
     expect(v.headline).toBe('Not ready to mix yet');
   });
 

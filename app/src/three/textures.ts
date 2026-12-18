@@ -72,14 +72,15 @@ export function createFaceTextures(): FaceTextures {
       if (ch.faceFinish === 'brushed') {
         const r = rng(7);
         const lightBase = luminance(base) > 0.4;
-        for (let i = 0; i < 9000; i++) {
-          const y = Math.floor(r() * H), x = r() * W * 1.2 - W * 0.2, len = (120 + r() * 900) * (px / 4);
-          const v = r(), th = r() > 0.85 ? 2 : 1;
-          // fine, low relief: real brushed plates show a soft directional sheen, not scratches
-          bctx.fillStyle = v > 0.5 ? `rgba(255,255,255,${0.04 + r() * 0.07})` : `rgba(0,0,0,${0.04 + r() * 0.07})`;
-          bctx.fillRect(x, y, len, th);
-          ctx.fillStyle = v > 0.5 ? `rgba(255,255,255,${(lightBase ? 0.1 : 0.025) + r() * (lightBase ? 0.08 : 0.045)})` : `rgba(0,0,0,${(lightBase ? 0.05 : 0.12) + r() * 0.08})`;
-          ctx.fillRect(x, y, len, th);
+        // round 8 (R7-4): many short, faint, one-pixel lines. The old long dark strokes read as heavy streaks in the top view
+        // (a whole-plate texture is minified ~4x there), so the colour map now only carries a whisper and the bump the grain
+        for (let i = 0; i < 14000; i++) {
+          const y = Math.floor(r() * H), x = r() * W * 1.1 - W * 0.1, len = (40 + r() * 260) * (px / 4);
+          const v = r();
+          bctx.fillStyle = v > 0.5 ? `rgba(255,255,255,${0.03 + r() * 0.04})` : `rgba(0,0,0,${0.03 + r() * 0.04})`;
+          bctx.fillRect(x, y, len, 1);
+          ctx.fillStyle = v > 0.5 ? `rgba(255,255,255,${(lightBase ? 0.035 : 0.012) + r() * 0.02})` : `rgba(0,0,0,${(lightBase ? 0.02 : 0.03) + r() * 0.02})`;
+          ctx.fillRect(x, y, len, 1);
         }
       }
       // soft vignette so big plates do not look flat
@@ -457,6 +458,16 @@ export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'
           ctx.stroke();
         }
         ctx.globalAlpha = 1;
+        // round 8 printed numbers beside the ticks: level 10 at the top down to 0, or tempo 0 in the middle and the range toward each end
+        if (p.scaleNumbers) {
+          ctx.fillStyle = ink; ctx.font = `600 ${1.7 / 0.72}px ${SANS}`; ctx.textBaseline = 'middle';
+          const nums = p.scaleNumbers === 'tempo' ? ['-8', '-4', '0', '+4', '+8'] : ['10', '', '5', '', '0'];
+          nums.forEach((n, i) => {
+            if (!n) return;
+            const t = -p.travel / 2 + (p.travel * i) / 4;
+            if (vert) { ctx.textAlign = 'left'; ctx.fillText(n, 14.6, t); } else { ctx.save(); ctx.translate(t, 14.6); ctx.textAlign = 'center'; ctx.fillText(n, 0, 0.6); ctx.restore(); }
+          });
+        }
       }
     }
     if (look.legends && (p.kind === 'knob' || (p.kind === 'switch' && p.style === 'rotary'))) {
@@ -472,6 +483,12 @@ export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'
           ctx.globalAlpha = major ? 1 : 0.85; ctx.lineWidth = major ? 0.62 : 0.46; ctx.lineCap = 'butt';
           const r0 = Rt - (major ? 1.7 : 1.1), r1 = Rt + 0.3;
           ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); ctx.stroke();
+          // round 8: 0 to 10 printed just outside the tick ring (upright whatever the part's turn)
+          if (p.tickNumbers && i % 2 === 0) {
+            const rn = Rt + 1.9;
+            ctx.save(); ctx.globalAlpha = 1; ctx.translate(Math.cos(a) * rn, Math.sin(a) * rn); ctx.rotate(-rp.frot * D2R);
+            ctx.font = `600 ${1.45 / 0.72}px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i), 0, 0); ctx.restore();
+          }
         }
       } else if (p.kind === 'knob') {
         const ticks = p.diameter < 13 ? 7 : 11;
@@ -528,9 +545,23 @@ export function drawModulePrint(rm: ResolvedModule, look: Look, face = '#151517'
         continue;
       }
       const pos = p.legendPos ?? 'above';
-      if (!p.legend || pos === 'none' || pos === 'on') continue;
       let e = primExtent(p);
       if (rp.frot % 180 !== 0) e = { w: e.h, h: e.w };
+      // round 8 second legend line (about 70 % size, its own colour): under the first legend, or under the control when the first sits on the cap
+      const l2 = p.legend2 ? engravable(String(p.legend2)) : '';
+      if (l2) {
+        const pad2 = p.kind === 'knob' ? 4.4 : p.kind === 'fader' ? 3 : 2.4;
+        const under = !p.legend || pos === 'on' || pos === 'none' || pos === 'below';
+        const y2 = under ? rp.fy + e.h / 2 + pad2 + (pos === 'below' && p.legend ? 3.2 : 0) : pos === 'above' ? rp.fy - e.h / 2 - pad2 + 2.9 : rp.fy + 2.9;
+        const x2 = pos === 'left' && !under ? rp.fx - e.w / 2 - pad2 * 0.7 : pos === 'right' && !under ? rp.fx + e.w / 2 + pad2 * 0.7 : rp.fx;
+        ctx.save();
+        ctx.fillStyle = isHexColor(p.legend2Color) && Math.abs(luminance(p.legend2Color) - luminance(face)) > 0.12 ? p.legend2Color : ink;
+        ctx.font = `${legendWeight} ${(2.75 * 0.7) / 0.72}px ${SANS}`; ctx.textBaseline = 'middle';
+        ctx.textAlign = pos === 'left' && !under ? 'right' : pos === 'right' && !under ? 'left' : 'center';
+        spaced(ctx, l2, x2, y2, 0.22);
+        ctx.restore();
+      }
+      if (!p.legend || pos === 'none' || pos === 'on') continue;
       const pad = p.kind === 'knob' ? 4.4 : p.kind === 'fader' ? 3 : 2.4;
       ctx.font = `${legendWeight} ${2.75 / 0.72}px ${SANS}`;
       ctx.textBaseline = 'middle';
@@ -617,10 +648,22 @@ function waveform(ctx: Ctx, x: number, y: number, w: number, h: number, seed: nu
 
 /** `bpm`: the tempo to print (Play mode passes the live value; omitted = the demo number, as before round 8) */
 export function screenTex(content: string, w: number, h: number, accent: string, bpm?: string): THREE.CanvasTexture {
-  const tempo = bpm && (content === 'waveform' || content === 'deck-info') ? bpm : '';
+  const tempo = bpm && screenShowsBpm(content) ? bpm : '';
   return cachedIn(tempo ? 'screen-live' : 'screen-static', tempo ? 6 : 24, `screen2:${content}:${Math.round(w)}:${Math.round(h)}:${accent}:${tempo}`, () => {
-    const W = 768, H = Math.max(96, Math.round((768 * h) / w));
+    const [W, H] = screenCanvasSize(w, h);
     const [c, ctx] = makeCanvas(W, H);
+    drawScreen(ctx, W, H, content, accent, tempo);
+    return canvasTex(c);
+  });
+}
+/** screens whose picture carries the deck's tempo (round 8: the live BPM in Play mode) */
+export const screenShowsBpm = (content: string): boolean => content === 'waveform' || content === 'deck-info';
+/** canvas size of a deck or mixer screen of w x h mm */
+export const screenCanvasSize = (w: number, h: number): [number, number] => [768, Math.max(96, Math.round((768 * h) / Math.max(1, w)))];
+/** draws a deck or mixer screen into a W x H canvas (in place: a live screen redraws the same canvas when the tempo changes) */
+export function drawScreen(ctx: CanvasRenderingContext2D, W: number, H: number, content: string, accent: string, tempo = ''): void {
+  {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
     const u = H / 100;
     const g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, '#0b0d12'); g.addColorStop(1, '#050608');
@@ -693,8 +736,7 @@ export function screenTex(content: string, w: number, h: number, accent: string,
       });
       ctx.fillStyle = '#ffffff'; ctx.fillRect(W * 0.45, 2 * u, 2, H - 4 * u);
     }
-    return canvasTex(c);
-  });
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -708,7 +750,7 @@ export function jogTopTex(top: string, diameter: number, hasCenter: boolean): { 
     const [c, ctx] = makeCanvas(S, S);
     const [bc, bctx] = makeCanvas(S, S);
     bctx.fillStyle = '#808080'; bctx.fillRect(0, 0, S, S);
-    const fixed = top === 'touch-metal' ? '#c9ccd2' : top === 'acrylic' ? '#dfe6ee' : null;
+    const fixed = top === 'touch-metal' ? '#c9ccd2' : top === 'brushed' ? '#c4c7cd' : top === 'acrylic' ? '#dfe6ee' : null;
     ctx.fillStyle = fixed ?? '#ffffff'; ctx.fillRect(0, 0, S, S);
     if (top === 'touch-metal' || top === 'vinyl') {
       // spun highlights (vinyl: darkening only, the material colour carries the sheen tone)
@@ -748,6 +790,14 @@ export function jogTopTex(top: string, diameter: number, hasCenter: boolean): { 
           ctx.lineWidth = w; ctx.beginPath(); ctx.arc(C, C, rad + w / 2, 0, Math.PI * 2); ctx.stroke();
           rad += w;
         }
+      }
+    } else if (top === 'brushed') {
+      // straight brushed aluminium: fine lines across the disc (not spun), low contrast so they survive minification
+      const r = rng(31);
+      for (let y = 0; y < S; y += 2) {
+        const v = r(), a = 0.03 + v * 0.07;
+        ctx.fillStyle = v > 0.5 ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${a})`; ctx.fillRect(0, y, S, 2);
+        bctx.fillStyle = v > 0.5 ? `rgba(255,255,255,${a * 2})` : `rgba(0,0,0,${a * 2})`; bctx.fillRect(0, y, S, 2);
       }
     } else if (top === 'textured') {
       // moulded touch surface: fine stipple, raised concentric grip rings, a band of finger dimples and a recessed centre
@@ -862,8 +912,16 @@ export function recordLabelTex(color: string): THREE.CanvasTexture {
 
 export function jogCenterTex(kind: string, accent: string, bpm = ''): THREE.CanvasTexture {
   return cachedIn(bpm ? 'jogc-live' : 'jogc-static', bpm ? 6 : 16, `jogc:${kind}:${accent}:${bpm}`, () => {
+    const [c, ctx] = makeCanvas(512, 512);
+    drawJogCenter(ctx, kind, accent, bpm);
+    return canvasTex(c);
+  });
+}
+/** the round 7 centre of a jog ('lcd', 'screen-round', 'led-marker', 'logo') into a 512 px square canvas, in place */
+export function drawJogCenter(ctx: CanvasRenderingContext2D, kind: string, accent: string, bpm = ''): void {
+  {
     const S = 512, C = 256;
-    const [c, ctx] = makeCanvas(S, S);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.lineCap = 'butt';
     ctx.fillStyle = '#04050a'; ctx.fillRect(0, 0, S, S);
     if (kind === 'lcd') {
       const r = rng(77);
@@ -922,8 +980,7 @@ export function jogCenterTex(kind: string, accent: string, bpm = ''): THREE.Canv
       ctx.beginPath(); ctx.arc(C, C, 120, Math.PI * 0.2, Math.PI * 1.8); ctx.stroke();
       ctx.beginPath(); ctx.arc(C, C, 60, Math.PI * 1.2, Math.PI * 2.8); ctx.stroke();
     }
-    return canvasTex(c);
-  });
+  }
 }
 
 /** one tile of a platter rim band (u around, v across the band): rows of strobe dots or fine ribs. Colour + bump, repeat it around the platter. */

@@ -150,7 +150,14 @@ function PaletteInner() {
     const found = searchIndex(index, q);
     const have = new Set(found.filter((r) => r.kind === 'action').map((r) => normalize(r.title)));
     const all = [...found, ...searchActions(q).filter((a) => !have.has(normalize(a.title))), ...(found.some((r) => r.kind === 'gear') ? [] : gearHits)];
-    for (const g of GROUPS) {
+    // a result whose title IS what was typed ("Add a part", "Tilt", "Dark mode"), or starts with it, comes first,
+    // whatever its group
+    const nq = normalize(q);
+    const fit = (r: SearchResult): number => { const t = normalize(r.title); return t === nq ? 2 : t.startsWith(nq) ? 1 : 0; };
+    // ("add fader": the parts named "Add fader ..." before the general "Add a part")
+    const best = (kind: string): number => Math.max(0, ...all.filter((r) => r.kind === kind).map(fit));
+    const order = [...GROUPS].sort((a, b) => best(b.kind) - best(a.kind));
+    for (const g of order) {
       // a real unit is only ever named as "In the style of ..."
       const named = (r: SearchResult): SearchResult => {
         if (r.kind === 'gear' && !/^in the style of/i.test(r.title)) return { ...r, title: `In the style of ${r.title}` };
@@ -158,7 +165,8 @@ function PaletteInner() {
         const def = r.kind === 'catalog' ? getModuleDef(typeOf(r, build) ?? '') : undefined;
         return def ? { ...r, title: `Add ${partName(def.name)}` } : r;
       };
-      const rows = all.filter((r) => r.kind === g.kind).slice(0, g.kind === 'gear' ? 4 : PER_GROUP).map((result) => ({ result: named(result), type: typeOf(result, build) }));
+      const rows = all.filter((r) => r.kind === g.kind).map((r, i) => ({ r, i })).sort((a, b) => fit(b.r) - fit(a.r) || a.i - b.i).map((x) => x.r)
+        .slice(0, g.kind === 'gear' ? 4 : PER_GROUP).map((result) => ({ result: named(result), type: typeOf(result, build) }));
       if (rows.length) out.push({ label: g.label, rows });
     }
     return out;

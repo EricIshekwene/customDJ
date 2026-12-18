@@ -13,6 +13,15 @@ interface GuideState {
   chapter: Record<string, string>;
   /** chapters the person has opened, as `${build id}:${chapter id}` */
   seen: Record<string, true>;
+  /**
+   * chapters the person has worked through, as `${build id}:${chapter id}`: left with Next, or changed something
+   * while it was open. Opening a chapter, or jumping past it, does not count (user test R7-4).
+   */
+  done: Record<string, true>;
+  markDone(buildId: string, id: string): void;
+  /** steps of the step bar the person has finished, as `${build id}:${step key}` ('build', 'connect'): left with Next */
+  stepsDone: Record<string, true>;
+  markStepDone(buildId: string, step: string): void;
   /** +1 forward, -1 back: the direction the chapter content slides */
   dir: 1 | -1;
   setChapter(buildId: string, id: string, dir?: 1 | -1): void;
@@ -27,6 +36,10 @@ interface GuideState {
 export const useGuide = create<GuideState>((set, get) => ({
   chapter: {},
   seen: {},
+  done: {},
+  markDone: (key, id) => { if (!get().done[`${key}:${id}`]) set({ done: { ...get().done, [`${key}:${id}`]: true } }); },
+  stepsDone: {},
+  markStepDone: (key, step) => { if (!get().stepsDone[`${key}:${step}`]) set({ stepsDone: { ...get().stepsDone, [`${key}:${step}`]: true } }); },
   dir: 1,
   setChapter: (key, id, dir = 1) => {
     const s = get();

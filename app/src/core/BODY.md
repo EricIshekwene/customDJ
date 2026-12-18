@@ -367,3 +367,46 @@ runMenu(item.id, target)
 - A fix that adds a part or a socket is accepted when it removes a problem and every newly listed problem is about
   something missing (never about the layout): problems are compared by id, not counted.
 - `fit.sockets` is `socketsFit(build)` and nothing else; new rule `body.tilt-support`.
+
+## 14. Choices that make room, deck count, left and right (round 8, user test R7-1 to R7-3, R7-5)
+
+```ts
+import { previewParamChange, paramMakingRoom, deckSymmetry, withDeckSymmetry, isTidy, MIRROR_FIXED_TYPES } from 'core/room';
+import { withDeckCount, decksIn, DEFAULT_DECK } from 'core/store';
+import { statusLine } from 'core/rules';
+
+// R7-1: one option on several parts (both jogs) as ONE undo step, making room for itself
+useBuilder.getState().setParamMakingRoom(ids, 'size', '7in');   // -> RoomResult { build, how, message }
+//   how: 'none' (fitted as it was) | 'tidied' (a tidy layout arranged again) | 'nudged' (neighbours pushed out,
+//        body grown) | 'grown' (body only) | 'refused' (no room even in the largest body: nothing changes) | 'same'
+//   lastLayout.message: "Body grew 52 mm wider, +$40 est." / "Moved 3 parts to make room" / "Tidied the layout to make room"
+previewParamChange(build, ids, key, value)
+//   -> { build, grows: '52 mm wider' | '', growText, issuesAfter, newIssues: string[], priceDelta, bodyDelta,
+//        fits, note: '+$108 est., body grows 52 mm wider' | 'No room' | '', how }
+//   about 5 to 15 ms a tile, remembered per build object and choice.
+
+// R7-2: n decks, reversible (2 -> 4 -> 1 -> 2 gives back the same layout, body and price)
+useBuilder.getState().setDeckCount(4);   // "Now 4 decks, with channel strips for deck 3 and 4. Body grew 300 mm wider · +$420 est."
+
+// R7-3: left and right
+deckSymmetry(build)                       // 'mirrored' | 'same' | 'custom' (from where the parts are) -> the tile's tick
+useBuilder.getState().setDeckSymmetry('same')   // really moves deck 2 (4, 6); false + lastLayout.message when it cannot
+```
+
+Rules of the game:
+- A guided choice never leaves a new layout problem (overlap, off the body, crowding, past the size limits). Order of
+  tries: a layout that is exactly what auto-arrange gives (`isTidy`) is arranged again first, so a smaller choice gives
+  its space back; then the value as it is; then the changed parts grow about their centre and every faceplate part
+  they run into is pushed outward (pairs that already shared space are left alone), and the body grows; then the body
+  grows alone; then a full arrange. Completeness changes (a part that loses its cue button) are the person's choice and
+  are not blocked: `newIssues` names them for the tile.
+- Deck count: removing keeps the lowest-numbered decks and, when every deck had its own strip, removes the strips of
+  the removed decks; adding copies deck 1 (options included) and, when every deck has a strip, copies strip 1 to the
+  new decks' channels (up to 8; otherwise `mix.channels-per-deck` says why). A tidy layout is arranged again; a layout
+  arranged by hand keeps its shape (new decks as a block beside it, removed decks give their space back by a trim).
+- Symmetry: pairs are decks 1-2, 3-4, 5-6 (odd on the left). Mirrored = the left deck's layout reflected about the
+  right deck's centre line, with each moved part's own `mirrored` flag on (never for `MIRROR_FIXED_TYPES`: tempo, pads,
+  deck screen, browse, main screen); same = a straight copy, flags off. Auto-arrange always mirrors; the store's
+  `autoArrange` keeps a board that was "same" the same.
+- Status words for the pill (R7-5, B10): see knowledge/05-validity-rules.md section 5 (`statusLine`): "Nothing here
+  yet", "N to fix", "N worth a look", "With limits", "Complete", never "issue".

@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import { useBuilder } from '../../core/store';
 import type { ParamDef, ParamValue, ResolvedModule } from '../../core/types';
+import { SIZE_KEYS, applySize, mmOf, previewSize } from './sizing';
+import type { SizePreview } from './sizing';
 import { Slider } from '../controls/Slider';
 import { IconCheck } from '../icons';
 import { partPicture } from '../partPicture';
@@ -12,6 +14,77 @@ const signature = (el: ReactElement | null): string => {
 };
 
 interface Preview { key: string; value: ParamValue; raws: Array<[string, ParamValue | undefined]> }
+
+/**
+ * Size options drawn to scale (R7-4: ten platter sizes used to show ten identical drawings). The size comes from the
+ * option's own label ("6 inch (152 mm)"), the shape from the kind of part: a wheel is a circle, a fader a slot, a
+ * pad a square. The largest option fills the tile; "Any size" is a dashed outline.
+ */
+function ScaleArt({ type, mm, max }: { type: string; mm: number | null; max: number }) {
+  const S = 64;
+  const f = mm === null ? 0.62 : Math.max(0.12, mm / max);
+  const d = (S - 4) * f;
+  const c = S / 2;
+  const dashed = mm === null ? '3 3' : undefined;
+  const stroke = 'var(--text-2)';
+  let shape: ReactElement;
+  if (type === 'jog' || type === 'platter') {
+    shape = (
+      <>
+        <circle cx={c} cy={c} r={d / 2} fill="var(--bg)" stroke={stroke} strokeWidth="1.3" strokeDasharray={dashed} />
+        {mm !== null && <circle cx={c} cy={c} r={Math.max(1.5, d * 0.16)} fill="var(--border-strong)" />}
+      </>
+    );
+  } else if (type === 'tempo' || type === 'crossfader' || type === 'fader-bank' || type === 'channel-strip') {
+    shape = (
+      <>
+        <rect x={c - 2} y={c - d / 2} width="4" height={d} rx="2" fill="var(--border-strong)" strokeDasharray={dashed} />
+        <rect x={c - 7} y={c - 3} width="14" height="6" rx="1.5" fill="var(--text)" />
+      </>
+    );
+  } else {
+    shape = <rect x={c - d / 2} y={c - d / 2} width={d} height={d} rx={Math.max(1.5, d * 0.14)} fill="var(--bg)" stroke={stroke} strokeWidth="1.3" strokeDasharray={dashed} />;
+  }
+  return <svg className="scale-art" width={S} height={S} viewBox={`0 0 ${S} ${S}`} aria-hidden="true">{shape}</svg>;
+}
+
+/** The cost of each size option, worked out one option at a time after the tiles are on screen (they stay quick). */
+function useSizePreviews(enabled: boolean, frozen: boolean, ids: string[], key: string, values: ParamValue[]): Record<string, SizePreview> {
+  const build = useBuilder((s) => s.build);
+  const dragging = useBuilder((s) => s.dragging);
+  const [out, setOut] = useState<{ build: unknown; map: Record<string, SizePreview> }>({ build: null, map: {} });
+  const idsKey = ids.join(','); const valuesKey = values.map(String).join('|');
+  useEffect(() => {
+    // a hover preview on the model is not a new starting point: keep the lines worked out for the real build
+    if (!enabled || dragging || frozen) return;
+    let i = 0; let live = true; const map: Record<string, SizePreview> = {};
+    let timer = 0;
+    // a few options per slice (each is a few milliseconds), so the page never stalls on a long row of sizes
+    const step = (): void => {
+      if (!live) return;
+      const t0 = performance.now();
+      while (i < values.length && performance.now() - t0 < 40) {
+        const v = values[i++];
+        try { map[String(v)] = previewSize(build, ids, key, v); } catch { /* no line on that tile */ }
+      }
+      setOut({ build, map: { ...map } });
+      if (i < values.length) timer = window.setTimeout(step, 0);
+    };
+    timer = window.setTimeout(step, 120);
+    return () => { live = false; window.clearTimeout(timer); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabled, build, idsKey, key, valuesKey, dragging, frozen]);
+  return out.map;
+}
+
+/** One short line under a size tile: what it costs and what happens to the body ("+$110 est. · body 52 mm wider"). */
+function costLine(p: SizePreview | undefined, chosen: boolean): string {
+  if (!p || chosen) return '';
+  if (!p.fits) return 'No room on this body';
+  const price = Math.round(p.priceDelta);
+  const bits = [price ? `${price > 0 ? '+' : '\u2212'}$${Math.abs(price).toLocaleString('en-US')} est.` : '', p.grows ? `body ${p.grows}` : p.how === 'nudged' || p.how === 'tidied' ? 'moves parts' : ''].filter(Boolean);
+  return bits.join(' · ');
+}
 
 /**
  * The few options of one kind of part that matter in this chapter, as large picture tiles.
@@ -49,9 +122,10 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
   // a preview never outlives its tiles (a chapter change by keyboard while the mouse rests on a tile)
   useEffect(() => endPreview, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /** one choice for every part of this kind here: one undo step */
+  /** one choice for every part of this kind here: one undo step. A size makes room for itself (R7-1). */
   const apply = (key: string, value: ParamValue): void => {
     endPreview();
+    if (SIZE_KEYS.has(key)) { applySize(ids, key, value); return; }
     a.beginGesture();
     for (const id of ids) a.setModuleParam(id, key, value, true);
     a.endGesture();
@@ -86,6 +160,9 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
   }, [def, paramsKey, shown.map((p) => p.key).join(',')]);
 
   const selects = shown.filter((p) => p.type === 'select');
+  // the size choice of this chapter (one at most is costed: the one that matters most comes first in the flow)
+  const sizeParam = selects.find((p) => SIZE_KEYS.has(p.key));
+  const costs = useSizePreviews(Boolean(sizeParam), Boolean(preview.current), ids, sizeParam?.key ?? '', (sizeParam?.options ?? []).map((o) => o.value));
   const toggles = shown.filter((p) => p.type === 'toggle');
   const ranges = shown.filter((p) => p.type === 'range');
   if (shown.length === 0) return null;
@@ -99,28 +176,40 @@ export function PartChoices({ modules, keys, mute }: { modules: ResolvedModule[]
         />
       ))}
       {selects.map((p) => {
-        const pics = pictures.get(p.key) ?? null;
         const value = String(chosen(p));
         const many = (p.options?.length ?? 0) > 6;
+        // sizes are drawn to scale from their labels when at least two of them name a size in mm
+        const mms = (p.options ?? []).map((o) => mmOf(o.label));
+        const scaled = SIZE_KEYS.has(p.key) && mms.filter((x) => x !== null).length >= 2;
+        const maxMm = Math.max(...mms.map((x) => x ?? 0), 1);
+        const pics = scaled ? null : pictures.get(p.key) ?? null;
+        const costed = sizeParam?.key === p.key;
         return (
           <div key={p.key} className="choice">
             <div className="choice-head">
               <span className="choice-label">{p.label}</span>
               {say(p.help) && <span className="choice-help">{say(p.help)}</span>}
             </div>
-            <div className="choice-tiles" role="group" aria-label={p.label} data-art={Boolean(pics)} data-many={many} onPointerLeave={endPreview}>
-              {(p.options ?? []).map((o, i) => (
-                <button
-                  key={o.value} type="button" className="choice-tile" aria-pressed={o.value === value}
-                  onClick={() => apply(p.key, o.value)}
-                  onPointerEnter={(e) => { if (e.pointerType === 'mouse' && o.value !== value) startPreview(p.key, o.value); else if (e.pointerType === 'mouse') endPreview(); }}
-                >
-                  {pics && <span className="choice-art" aria-hidden="true">{pics[i]}</span>}
-                  <span className="choice-name">{o.label}</span>
-                  {say(o.hint) && !many && <span className="choice-hint">{say(o.hint)}</span>}
-                  <span className="choice-tick" aria-hidden="true"><IconCheck size={12} /></span>
-                </button>
-              ))}
+            <div className="choice-tiles" role="group" aria-label={p.label} data-art={Boolean(pics) || scaled} data-scaled={scaled || undefined} data-many={many} data-param={p.key} onPointerLeave={endPreview}>
+              {(p.options ?? []).map((o, i) => {
+                const cost = costed ? costLine(costs[String(o.value)], o.value === value) : '';
+                const noRoom = costed && costs[String(o.value)]?.fits === false && o.value !== value;
+                return (
+                  <button
+                    key={o.value} type="button" className="choice-tile" aria-pressed={o.value === value} data-no-room={noRoom || undefined}
+                    aria-description={cost || undefined}
+                    onClick={() => apply(p.key, o.value)}
+                    onPointerEnter={(e) => { if (e.pointerType === 'mouse' && o.value !== value) startPreview(p.key, o.value); else if (e.pointerType === 'mouse') endPreview(); }}
+                  >
+                    {scaled && <span className="choice-art" aria-hidden="true"><ScaleArt type={def.type} mm={mms[i]} max={maxMm} /></span>}
+                    {pics && <span className="choice-art" aria-hidden="true">{pics[i]}</span>}
+                    <span className="choice-name">{o.label}</span>
+                    {say(o.hint) && !many && <span className="choice-hint">{say(o.hint)}</span>}
+                    {cost && <span className="choice-cost num">{cost}</span>}
+                    <span className="choice-tick" aria-hidden="true"><IconCheck size={12} /></span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         );

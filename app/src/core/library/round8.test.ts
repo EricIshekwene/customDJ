@@ -8,7 +8,7 @@ import { resolveBuild } from '../resolve';
 import { validate } from '../rules';
 import { faceCode, flagshipToBuild, handLaidModules, layoutProblems, toHandLaid, validateFlagship } from './flagship';
 import type { FlagshipFile } from './flagship';
-import { buildRecord, layoutIsClean, loadLibraryRecords } from './index';
+import { buildRecord, layoutIsClean, loadLibrary, loadLibraryRecords } from './index';
 import type { LibraryRecord } from './index';
 
 const BODY = { width: 600, depth: 320, height: 60 };
@@ -111,5 +111,60 @@ describe('round 8: the two proof units in the library', () => {
       for (const v of Object.values(spec[1])) if (typeof v === 'string' && banned.test(v)) bad.push(`${rec.i}: ${spec[0]} "${v}"`);
     }
     expect(bad).toEqual([]);
+  });
+});
+
+describe('round 8: user-test fixes in the library (R7 real gear, R7-6)', () => {
+  let records: LibraryRecord[] = [];
+  beforeAll(async () => { records = await loadLibraryRecords(); }, 60_000);
+  const rec = (id: string): LibraryRecord => records.find((r) => r.i === id)!;
+
+  it('Push 3, Xone:K2 and Mixtour Pro are hand-laid at their size and load clean', () => {
+    for (const [id, w, d] of [['ableton-push-3', 380, 318], ['allen-heath-xone-k2', 135, 358], ['reloop-mixtour-pro', 129, 310]] as const) {
+      const r = rec(id);
+      expect(r.x.hl, id).toBeTruthy();
+      const { build, report } = buildRecord(r);
+      expect(report.fixes, id).toEqual([]);
+      expect([Math.round(build.chassis.width), Math.round(build.chassis.depth)], id).toEqual([w, d]);
+      expect(layoutIsClean(build, true), id).toBe(true);
+      const v = validate(resolveBuild(build));
+      expect(v.issues.filter((i) => i.severity === 'error' || i.severity === 'warning').map((i) => i.ruleId), id).toEqual([]);
+    }
+    // Push 3: ONE 8 x 8 grid; Xone:K2: the faders lie above the 4 x 4 key matrix
+    const push = rec('ableton-push-3').x.hl!;
+    expect(push.filter((p) => p[0] === 'button-grid' && p[1].rows === 8 && p[1].cols === 8)).toHaveLength(1);
+    const k2 = rec('allen-heath-xone-k2').x.hl!;
+    const faders = k2.find((p) => p[0] === 'fader-bank')!;
+    const matrix = k2.find((p) => p[0] === 'button-grid' && p[1].rows === 4 && p[1].cols === 4)!;
+    expect(faders[3]).toBeLessThan(matrix[3]);
+  });
+
+  it('the sizes the user test called wrong are fixed, and none is borrowed from a sibling any more', () => {
+    const want: Record<string, [number, number]> = {
+      'numark-ns7': [762, 403], 'rane-sixty-one': [254, 363], 'rane-sixty-two': [254, 363], 'native-instruments-traktor-kontrol-z2': [320, 355],
+      'pioneer-dj-xdj-aero': [620, 341], 'pioneer-dj-xdj-r1': [617, 354], 'denon-dj-dn-hc4500': [482, 133], 'hercules-djcontrol-jogvision': [530, 275],
+    };
+    for (const [id, [w, d]] of Object.entries(want)) {
+      const r = rec(id);
+      expect([r.x.tw, r.x.td, r.x.sz === 'sib'], id).toEqual([w, d, false]);
+      expect(r.x.gr, id).toBeUndefined();
+    }
+  });
+
+  it('ONE MKII is black, battle-mixer pads light in colours', () => {
+    const mk2 = buildRecord(rec('rane-one-mkii')).build;
+    expect(mk2.chassis.faceColor?.toLowerCase()).toBe('#19191b');
+    for (const id of ['pioneer-dj-djm-s11', 'rane-seventy-two-mkii']) {
+      const pads = rec(id).x.hl!.filter((p) => p[0] === 'pads');
+      expect(pads.length, id).toBeGreaterThan(0);
+      expect(pads.every((p) => p[1].led === 'rainbow'), id).toBe(true);
+    }
+  });
+
+  it('R7-6: the Performer row explains top size against published size', async () => {
+    const perf = (await loadLibrary()).find((e) => e.id === 'rane-performer')!;
+    expect(perf.sizeNote).toBe('top 783 × 376 mm, overall 783 × 402 mm with what sticks out');
+    const push = (await loadLibrary()).find((e) => e.id === 'ableton-push-3')!;
+    expect(push.sizeNote).toBeUndefined();
   });
 });

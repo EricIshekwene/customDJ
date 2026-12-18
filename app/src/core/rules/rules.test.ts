@@ -124,7 +124,7 @@ describe('controller completeness', () => {
     // (the play and cue part is already there, so there is no one-tap fix: it stays "Worth a look" all the same, review R4-2)
     expect(one(noCue, 'deck.cue')).toMatchObject({ severity: 'warning', title: 'Deck 2 has no cue button' });
     expect(one(noCue, 'deck.cue').fix).toBeUndefined();
-    expect(noCue.status).toBe('1 issue');
+    expect(noCue.status).toBe('1 worth a look');
     expect(noCue.checklist.find((c) => c.id === 'play-cue')).toMatchObject({ done: false, state: 'missing' });
     expect(byRule(noCue, 'deck.play')).toHaveLength(0);
     const noPlay = check(make('controller', completeController().map((m) => (m.type === 'transport' && m.deck === 2 ? { ...m, params: { play: false } } : m))));
@@ -806,12 +806,15 @@ describe('user testing round 1', () => {
     expect(v.issues.every((i) => i.level === 'suggestion')).toBe(true);
     expect(v.issueCount).toBe(0);
     expect(v.suggestions).toBe(v.issues.length);
-    expect(v.status).toBe(`Complete, ${v.suggestions} suggestion${v.suggestions === 1 ? '' : 's'}`);
+    // round 8 (B10): the pill uses the headline's words, "With limits" when the headline says "Playable, with limits"
+    expect(v.status).toBe(`${v.tone === 'limits' ? 'With limits' : 'Complete'}, ${v.suggestions} suggestion${v.suggestions === 1 ? '' : 's'}`);
+    expect(v.tone === 'limits').toBe(v.headline === 'Playable, with limits');
     expect(v.score).toBe(100);
     const broken = check(make('controller', mods.filter((m) => m.type !== 'transport')));
     expect(broken.issueCount).toBeGreaterThan(0);
-    expect(broken.status).toBe(`${broken.issueCount} issue${broken.issueCount === 1 ? '' : 's'}`);
-    expect(validate(make('controller', [])).status).toBe('Nothing here yet, 1 issue');
+    expect(broken.status).toBe([broken.errors ? `${broken.errors} to fix` : '', broken.warnings ? `${broken.warnings} worth a look` : ''].filter(Boolean).join(', '));
+    expect(broken.status).not.toMatch(/issue/);
+    expect(validate(make('controller', [])).status).toBe('Nothing here yet, 1 to fix');
   });
 
   it('C1: six decks and six channels pass every rule that is not about size', () => {
@@ -856,7 +859,7 @@ describe('user testing round 1', () => {
     expect(off.detail).toMatch(/about \d+ mm long/);
     // text that runs off the faceplate does not fit: the "Everything fits" row is open for as long as the issue is listed (R4-3)
     expect(v.checklist.filter((c) => !c.done).map((c) => [c.id, c.state])).toEqual([['fit', 'missing']]);
-    expect(v.status).toMatch(/issue/);
+    expect(v.status).toMatch(/worth a look/);
     const after = check(resolveBuild(applyEngravingFix(b, off)));
     expect(byRule(after, 'fit.engraving-off-plate')).toHaveLength(0);
   });

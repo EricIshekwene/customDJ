@@ -15,8 +15,12 @@ export interface LiveChapter {
 
 const order = (m: ResolvedModule): number => (m.placed.deck ?? 0) * 100 + (m.placed.channel ?? 0);
 
-/** The chapters of a build's flow that apply to what is on the board. Pure: Panel and the step share it. */
-export function chaptersOf(flow: FlowDef, r: ResolvedBuild, seen: Record<string, true>): LiveChapter[] {
+/**
+ * The chapters of a build's flow that apply to what is on the board. Pure: Panel and the step share it.
+ * `worked`: the chapters the person has worked through (guide/state `done`): a chapter is ticked only when its own
+ * criterion holds, never just because it was opened or jumped past (R7-4).
+ */
+export function chaptersOf(flow: FlowDef, r: ResolvedBuild, worked: Record<string, true>): LiveChapter[] {
   const key = r.build.id;
   const fromRealUnit = Boolean(r.build.inspiredBy);
   const out: LiveChapter[] = [];
@@ -29,7 +33,7 @@ export function chaptersOf(flow: FlowDef, r: ResolvedBuild, seen: Record<string,
           : modules.length > 0;
     // a build that follows a real unit only walks through what that unit has
     if (fromRealUnit && !has) continue;
-    const visited = Boolean(seen[`${key}:${def.id}`]);
+    const visited = Boolean(worked[`${key}:${def.id}`]);
     out.push({ def, modules, done: def.done === 'visited' ? visited : has && visited });
   }
   return out;
@@ -77,11 +81,11 @@ export function useChapters(): Chapters {
   const base = useBuilder((s) => s.build.base);
   const key = useBuilder((s) => s.build.id);
   const stored = useGuide((s) => s.chapter[key]);
-  const seen = useGuide((s) => s.seen);
+  const worked = useGuide((s) => s.done);
   const dir = useGuide((s) => s.dir);
   return useMemo(() => {
     const flow = flowFor(base);
-    const list = chaptersOf(flow, resolved, seen);
+    const list = chaptersOf(flow, resolved, worked);
     const ids = [...list.map((c) => c.def.id), ALL_PARTS];
     const current = stored && ids.includes(stored) ? stored : ids[0];
     const index = ids.indexOf(current);
@@ -92,7 +96,7 @@ export function useChapters(): Chapters {
       if (isBuildStep(b.step) && b.step !== stepOfChapter(id)) b.setStep(stepOfChapter(id));
     };
     return { base, key, flow, list, current, index, dir, go, nextId: ids[index + 1] ?? null, prevId: index > 0 ? ids[index - 1] : null };
-  }, [base, key, resolved, seen, stored, dir]);
+  }, [base, key, resolved, worked, stored, dir]);
 }
 
 /** Label for a chapter id in the footer ("Next: Pads"). */

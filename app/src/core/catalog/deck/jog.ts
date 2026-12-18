@@ -17,6 +17,8 @@ const out05 = (v: number): number => Math.ceil(v * 2) / 2;
 
 /** the six sections of the jog editor, in order (`ParamDef.group` of every jog setting is one of these) */
 export const JOG_GROUPS = ['Size', 'Top', 'Centre display', 'Rim', 'Lights', 'Feel'] as const;
+/** the jog settings a guided chapter should ask first, in order (the rest stay in the grouped editor) */
+export const JOG_GUIDE_CHOICES = ['size', 'motorized', 'top', 'display', 'displayContent', 'displayColor', 'rim', 'ring', 'ringMode'] as const;
 export const JOG_DISPLAYS = ['logo', 'led-ring', 'screen-small', 'screen-round', 'screen-square', 'split'] as const;
 export type JogDisplayKind = (typeof JOG_DISPLAYS)[number];
 export const JOG_CONTENTS = ['bpm', 'waveform', 'time', 'key', 'deck', 'art', 'needle', 'text', 'off'] as const;

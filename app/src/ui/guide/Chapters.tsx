@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { getModuleDef } from '../../core/registry';
 import { useBuilder, useResolved } from '../../core/store';
@@ -7,7 +7,8 @@ import type { Build, ResolvedBuild, ResolvedModule, SystemSpec } from '../../cor
 import { IconCheck, IconChevronDown, IconList, IconPlus, IconSparkle, IconTarget } from '../icons';
 import Inspector from '../Inspector';
 import { PartPicture } from '../partPicture';
-import { autoArrangeWithToast, plainName, removeWithToast, showUndoToast } from '../Toast';
+import { autoArrangeWithToast, estimateMove, plainName, removeWithToast, showUndoToast } from '../Toast';
+import { applyDeckSymmetry, deckSymmetryOf } from './symmetry';
 import { PartChoices } from './Choices';
 import { BodyChapter } from './Body';
 import { EngravingChapter } from './Engraving';
@@ -146,9 +147,6 @@ export function BuildRail({ chapters }: { chapters: Chapters }) {
 
 const isDeckPart = (type: string): boolean => getModuleDef(type)?.scope === 'deck';
 const isChannelPart = (type: string): boolean => getModuleDef(type)?.scope === 'channel';
-/** parts whose layout is never flipped (the same list the part options use) */
-const NEVER_MIRRORED: ReadonlySet<string> = new Set(['tempo', 'pads', 'deck-display', 'browse', 'main-display']);
-const DEFAULT_DECK: Array<{ type: string }> = [{ type: 'jog' }, { type: 'transport' }, { type: 'tempo' }, { type: 'pads' }];
 
 /** Little top view of a board with n decks: circles for jogs, a strip in the middle from two decks up. */
 function DeckArt({ n, mirrored }: { n: number; mirrored?: boolean }) {
@@ -176,12 +174,12 @@ function DeckArt({ n, mirrored }: { n: number; mirrored?: boolean }) {
   );
 }
 
-function BigTiles<T extends string | number>({ label, value, options, onPick }: {
-  label: string; value: T; options: Array<{ value: T; label: string; hint?: string; art?: ReactNode }>; onPick(v: T): void;
+function BigTiles<T extends string | number>({ label, value, options, onPick, param, note }: {
+  label: string; value: T; options: Array<{ value: T; label: string; hint?: string; art?: ReactNode }>; onPick(v: T): void; param?: string; note?: string;
 }) {
   return (
-    <div className="choice">
-      <div className="choice-head"><span className="choice-label">{label}</span></div>
+    <div className="choice" data-param={param}>
+      <div className="choice-head"><span className="choice-label">{label}</span>{note && <span className="choice-help">{note}</span>}</div>
       <div className="choice-tiles" role="group" aria-label={label} data-art="true">
         {options.map((o) => (
           <button key={String(o.value)} type="button" className="choice-tile" aria-pressed={o.value === value} onClick={() => { if (o.value !== value) onPick(o.value); }}>
@@ -201,32 +199,20 @@ function DecksWidget({ resolved }: { resolved: ResolvedBuild }) {
   const build = resolved.build;
   const decks = [...new Set(build.modules.filter((m) => isDeckPart(m.type)).map((m) => m.deck ?? 1))].sort((a, b) => a - b);
   const count = decks.length;
-  const mirrorable = build.modules.filter((m) => isDeckPart(m.type) && !NEVER_MIRRORED.has(m.type) && (m.deck ?? 1) % 2 === 0);
-  const mirrored = mirrorable.length > 0 && mirrorable.every((m) => m.mirrored);
+  // what the board really is, from where the parts sit (R7-3): the tick shows it, the other tile changes it
+  const symmetry = useMemo(() => deckSymmetryOf(build), [build]);
+  // CORE's setDeckCount (R7-2): new decks copy deck 1 and bring their channel strips, fewer decks give the room
+  // back, and 2 -> 4 -> 1 -> 2 comes back to the same board and price. One undo step, one sentence for the toast.
   const setCount = (n: number): void => {
-    const s = useBuilder.getState();
-    if (n < count) {
-      const keep = new Set(decks.slice(0, n));
-      s.startFrom({ ...build, modules: build.modules.filter((m) => !isDeckPart(m.type) || keep.has(m.deck ?? 1)) });
-      showUndoToast(`Now ${n} ${n === 1 ? 'deck' : 'decks'}. The other deck parts were removed`);
-      return;
-    }
-    // new decks copy the first one, options and all
-    const src = decks[0];
-    const copy = src === undefined ? [] : build.modules.filter((m) => isDeckPart(m.type) && (m.deck ?? 1) === src).map((m) => ({ type: m.type, params: m.params }));
-    const parts = copy.length ? copy : DEFAULT_DECK;
-    let next = 1, added = 0;
-    for (let i = count; i < n; i++) {
-      while (decks.includes(next)) next++;
-      if (s.addBundle(parts, next).length) added++;
-      decks.push(next);
-    }
-    if (added) showUndoToast(`Added ${added === 1 ? 'a deck' : `${added} decks`} like deck ${src ?? 1}`);
+    if (n === count) return;
+    const r = useBuilder.getState().setDeckCount(n);
+    if (r.message) showUndoToast(r.message, Boolean(r.refused));
   };
-  const setMirrored = (on: boolean): void => {
-    const ids = new Set(mirrorable.map((m) => m.id));
-    useBuilder.getState().startFrom({ ...build, modules: build.modules.map((m) => (ids.has(m.id) ? { ...m, mirrored: on } : m)) });
-    showUndoToast(on ? 'The right-hand decks now mirror the left' : 'Every deck now has the same layout');
+  const setSymmetry = (mode: 'mirrored' | 'same'): void => {
+    const before = useBuilder.getState().build;
+    const res = applyDeckSymmetry(mode);
+    if (!res.ok) { if (res.message) showUndoToast(res.message, true); return; }
+    showUndoToast(`${res.message || (mode === 'mirrored' ? 'The right-hand decks now mirror the left' : 'Every deck now has the same layout')}${estimateMove(before)}`);
   };
   const counts = [...new Set([1, 2, 4, count].filter((n) => n > 0))].sort((a, b) => a - b);
   const HINT: Record<number, string> = { 1: 'One track at a time', 2: 'The classic pair', 4: 'Layer four tracks' };
@@ -237,14 +223,15 @@ function DecksWidget({ resolved }: { resolved: ResolvedBuild }) {
         options={counts.map((n) => ({ value: n, label: `${n} ${n === 1 ? 'deck' : 'decks'}`, hint: HINT[n], art: <DeckArt n={n} /> }))}
         onPick={setCount}
       />
-      {count >= 2 && mirrorable.length > 0 && (
+      {count >= 2 && (
         <BigTiles
-          label="Left and right" value={mirrored ? 'mirror' : 'same'}
+          label="Left and right" value={symmetry} param="symmetry"
+          note={symmetry === 'custom' ? 'Right now neither: the decks were moved by hand. Pick one to line them up.' : undefined}
           options={[
-            { value: 'mirror', label: 'Mirrored', hint: 'Both hands get the same reach', art: <DeckArt n={2} mirrored /> },
-            { value: 'same', label: 'Same both sides', hint: 'Every deck reads the same way', art: <DeckArt n={2} mirrored={false} /> },
+            { value: 'mirrored', label: 'Mirrored', hint: 'Deck 2 is deck 1 flipped: both hands get the same reach', art: <DeckArt n={2} mirrored /> },
+            { value: 'same', label: 'Same both sides', hint: 'Deck 2 is a copy of deck 1: every deck reads the same way', art: <DeckArt n={2} mirrored={false} /> },
           ]}
-          onPick={(v) => setMirrored(v === 'mirror')}
+          onPick={(v) => { if (v !== 'custom') setSymmetry(v); }}
         />
       )}
       <div className="pill-row">

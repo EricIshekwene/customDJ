@@ -93,6 +93,10 @@ loaded with an old `center` shows "None" in the new `display` control while it d
 **`ModuleDef.engravable?: boolean`**: true on parts with a large flat face (`jog`, `platter`, `main-display`,
 `deck-display`): the engraving surface list may offer `{ part: moduleId }` for them (core/BODY.md, `partSurface`).
 
+**For the guided chapter**: `JOG_GUIDE_CHOICES` (deck/jog.ts) = `size`, `motorized`, `top`, `display`,
+`displayContent`, `displayColor`, `rim`, `ring`, `ringMode`: the jog settings a chapter should ask first, in order.
+`ui/guide/flows.ts` still asks `'center'` (hidden, so the centre display cannot be changed from the guide): use this list.
+
 Notes for the editor: the old `center` setting is still in `jog.params` (so `sanitizeBuild` and `fillParams` keep it)
 but never visible; `ui/guide/flows.ts` lists `'center'` among the jog choices and should list `'display'` (and
 `'displayContent'`) instead. Text settings are cut by the layout: `labelText` 16, `displayText` 12 characters.
@@ -141,6 +145,12 @@ text. End caps and sections stay free. A flat body on round feet with square edg
 part file leaves out) and `FIXES` rewords what only fitted a controller or was jargon ("The usual controller length"
 is "The length most DJ gear uses."; fader types read Basic / Smooth, long life / Magnetic; "RGB" is "Any colour").
 The tempo fader prints PITCH on a turntable and TEMPO everywhere else (`ctx.base`), and is suggested for turntables.
+User test R7-4: **every choice of every part now has a one-line description** (`option.hint`): the part file's own,
+else `HINTS` (what each job of a single control does, and so on), else `defaultHint` (none, custom, colours, counts,
+directions, sizes, lights, caps). `LABELS` renames choices that were shorthand: FX reads "Effect" ("Effect amount",
+"Effect choice", "Effect lever", "Effects screen"), LEDs read "lights", EQ reads "Tone ... (EQ)", "Trim" is "Input
+level (trim)", "Booth level" is "DJ speaker level", "Vinyl mode" is "Scratch mode". Values and defaults never change, so
+saved builds are untouched; the short form stays in brackets where people search for it. A test keeps it that way.
 
 **Still not expressible** after round 8: concentric knobs; motorized faders; a tonearm on the left; logo plates; a
 recessed fader cut-out of its own (use a `chassis.sections` panel with `drop`); a lit frame around a GROUP of keys;
@@ -148,7 +158,7 @@ per-cell colours in a knob bank beyond one colour per row.
 
 ### Play: live BPM (app/src/play)
 
-    import { useDeckBpm, deckBpm, deckBaseBpm } from '../play/store';
+    import { useDeckBpm, deckBpm, deckBaseBpm } from '../play';   // app/src/play/index.ts (or '../play/store')
     useDeckBpm(deck)   // hook: live BPM of deck 1..n, a number with one decimal (for example 128.0)
     deckBpm(deck)      // the same as a plain getter (for useFrame loops)
 

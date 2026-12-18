@@ -22,14 +22,32 @@ function goToFn(): GoTo | null {
   return typeof b === 'function' ? (b as GoTo) : null;
 }
 
-/** Marks the control a search result pointed at: scrolls it into view and gives it a short ring. */
-function markControl(param: string, tries = 8): void {
+/**
+ * Marks the control a search result pointed at: scrolls it into view (only when it is not already in full view) and
+ * gives it a short ring. A part's own option is looked for in its editor first, so "jog colour" never rings the same
+ * option in a chapter card. Waits for the editor's section to open (the tab holding the option is chosen from `want`).
+ */
+function markControl(param: string, inPart: boolean, tries = 10): void {
   if (typeof document === 'undefined') return;
-  const el = document.querySelector<HTMLElement>(`[data-param="${CSS.escape(param)}"]`);
-  if (!el) { if (tries > 0) window.setTimeout(() => markControl(param, tries - 1), 150); return; }
-  el.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const sel = `[data-param~="${CSS.escape(param)}"]`;
+  const el = (inPart ? document.querySelector<HTMLElement>(`.inspector ${sel}`) : null) ?? document.querySelector<HTMLElement>(sel);
+  if (!el) { if (tries > 0) window.setTimeout(() => markControl(param, inPart, tries - 1), 150); return; }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  bringIntoView(el, reduce ? 'auto' : 'smooth');
+  // the chapter may still be settling (its own scroll to the part card): look again once, and land on the control
+  window.setTimeout(() => { if (el.isConnected) bringIntoView(el, 'auto'); }, 750);
   el.setAttribute('data-found', 'true');
-  window.setTimeout(() => el.removeAttribute('data-found'), 2200);
+  window.setTimeout(() => el.removeAttribute('data-found'), 2400);
+}
+
+/** Scrolls the nearest scrolling box so the whole element shows (to its middle), unless it already shows whole. */
+function bringIntoView(el: HTMLElement, behavior: ScrollBehavior): void {
+  let box: HTMLElement | null = el.parentElement;
+  while (box && !/(auto|scroll)/.test(window.getComputedStyle(box).overflowY)) box = box.parentElement;
+  const r = el.getBoundingClientRect();
+  const b = box ? box.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+  if (r.top >= b.top && r.bottom <= Math.min(b.bottom, window.innerHeight)) return;
+  el.scrollIntoView({ block: r.height > b.bottom - b.top - 40 ? 'start' : 'center', behavior });
 }
 
 /** Opens the panel at a part, a chapter or one control, with the camera on it. */
@@ -40,19 +58,20 @@ export function jump(target: JumpTarget): void {
   const go = goToFn();
   if (go) { try { go(target); went = true; } catch { went = false; } }
   if (!went) {
-    // until the Build step exports goTo: select the part through the store, which opens its editor
+    // without goTo: select the part through the store, which opens its editor
     useUi.getState().closeSheets();
     if (target.moduleId) {
       if (s.step !== 'layout') s.setStep('layout');
       s.select(target.moduleId);
       s.focusModule(target.moduleId);
     } else if (target.chapter) {
-      const step = target.chapter === 'engraving' ? 'engrave' : target.chapter === 'finish' || target.chapter === 'body' ? 'look' : 'layout';
+      const step = target.chapter === 'engraving' ? 'engrave' : target.chapter === 'finish' ? 'look' : 'layout';
       try { s.setStep(step as never); } catch { /* the step was renamed: goTo will take over */ }
     }
   }
-  // goTo scrolls to the control and flashes it itself; without it, do the same here
-  if (target.param && !went) window.setTimeout(() => markControl(target.param!), 260);
+  // the control itself: once the editor has opened the section that holds it (goTo may already ring it)
+  // (after goTo's own scroll and the editor's switch to the section that holds it, so the last word is the control's)
+  if (target.param) window.setTimeout(() => markControl(target.param!, Boolean(target.moduleId)), went ? 900 : 260);
 }
 
 export interface UiAction { id: string; title: string; subtitle: string; words: string; keys?: string; run(): void }

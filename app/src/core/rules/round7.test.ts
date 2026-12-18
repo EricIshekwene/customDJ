@@ -69,9 +69,16 @@ function broken(b: Build): string[] {
   if (v.errors !== raw.filter((i) => i.severity === 'error').length) out.push(`errors ${v.errors}`);
   if (v.warnings !== raw.filter((i) => i.severity === 'warning').length) out.push(`warnings ${v.warnings}`);
   if (v.issueCount !== loud.length || v.suggestions !== raw.length - loud.length) out.push('counts');
-  if (v.status.includes('issue') !== loud.length > 0) out.push(`status "${v.status}" with ${loud.length} loud`);
+  // round 8 (B10, R7-5): never "issue"; "to fix" exactly with errors, "worth a look" exactly with warnings; "Complete" only
+  // with tone ok and "With limits" only with tone limits, so the pill can never contradict the headline
+  if (/issue/i.test(v.status)) out.push(`status "${v.status}" says issue`);
+  if (/to fix/.test(v.status) !== v.errors > 0) out.push(`status "${v.status}" with ${v.errors} errors`);
+  if (/worth a look/.test(v.status) !== v.warnings > 0) out.push(`status "${v.status}" with ${v.warnings} warnings`);
   if (v.status.includes('Complete') && (loud.length > 0 || v.checklist.some((c) => c.state === 'missing'))) out.push(`"${v.status}" with a row missing`);
-  if (loud.length === 0 && b.modules.length > 0 && !v.status.startsWith('Complete')) out.push(`no issue but "${v.status}"`);
+  if (v.status.startsWith('Complete') !== (v.tone === 'ok' && b.modules.length > 0)) out.push(`"${v.status}" with tone ${v.tone}`);
+  if (v.status.startsWith('With limits') !== (v.tone === 'limits')) out.push(`"${v.status}" with tone ${v.tone}`);
+  if (v.tone === 'limits' && v.headline !== 'Playable, with limits') out.push(`tone limits with headline "${v.headline}"`);
+  if (loud.length === 0 && b.modules.length > 0 && !/^(Complete|With limits)/.test(v.status)) out.push(`no issue but "${v.status}"`);
   if (v.done !== v.checklist.filter((c) => c.state === 'done').length) out.push('done count');
   if (v.tone === 'ok' && (v.done !== v.total || loud.length > 0 || v.limits.length > 0)) out.push('tone ok with something open');
   if ((v.headline === HEADLINES.ok) !== (v.tone === 'ok')) out.push(`headline "${v.headline}" with tone ${v.tone}`);
@@ -114,7 +121,7 @@ beforeAll(async () => {
 describe('N19: a row is ticked only when it is true', () => {
   it('two-deck essentials with both jogs and all tempo faders removed, held to the beginner standard', () => {
     const v = check(without(essentials(), 'jog', 'tempo'));
-    expect(v.status).toBe('1 issue');
+    expect(v.status).toBe('1 worth a look');
     expect(v.status).not.toMatch(/Complete/);
     expect([v.done, v.total]).toEqual([7, 9]);
     expect(row(v, 'jog')).toMatchObject({ done: false, state: 'missing' });
@@ -136,7 +143,7 @@ describe('N19: a row is ticked only when it is true', () => {
 
   it('the same build started from a real button-only unit: optional rows in grey, 7 of 9, no praise', () => {
     const v = check({ ...without(essentials(), 'jog', 'tempo'), inspiredBy: REAL });
-    expect(v.status).toMatch(/^Complete, \d suggestions?$/);
+    expect(v.status).toMatch(/^With limits, \d suggestions?$/);
     expect(v.issueCount).toBe(0);
     expect([v.done, v.total]).toEqual([7, 9]);
     expect(row(v, 'jog')).toMatchObject({ done: false, state: 'optional', note: 'Optional, not fitted', level: 'recommended' });
@@ -165,7 +172,7 @@ describe('N19: a row is ticked only when it is true', () => {
     const empty = check(emptyBuild('controller'));
     expect(empty.checklist.length).toBeGreaterThanOrEqual(8);
     expect(empty.checklist.every((c) => c.state === 'missing')).toBe(true);
-    expect(empty.status).toBe('Nothing here yet, 1 issue');
+    expect(empty.status).toBe('Nothing here yet, 1 to fix');
   });
 });
 
@@ -220,7 +227,7 @@ describe('R4-2 and N19b: a problem is never quieter because its fix is refused o
     expect(b.system.audio).not.toBe('none');
     expect(b.modules.some((m) => m.type === 'crossfader')).toBe(true);
     const v = check(b);
-    expect(v.status).toMatch(/^\d issues$/);
+    expect(v.status).toMatch(/^\d worth a look$/);
     expect(v.headline).toBe('Not ready to mix yet');
     expect(row(v, 'headphones')).toMatchObject({ done: false, state: 'missing' });
     expect(row(v, 'master')).toMatchObject({ done: false, state: 'missing' });
@@ -246,7 +253,7 @@ describe('R4-2 and N19b: a problem is never quieter because its fix is refused o
       b = res.build;
     }
     const end = check(b);
-    expect(end.status.startsWith('Complete')).toBe(true);
+    expect(end.status).toMatch(/^(Complete|With limits)/);
     expect(sev(end, 'system.booth-out')).toEqual([]);
     expect(row(end, 'headphones')?.state).toBe('done');
   });
@@ -314,7 +321,7 @@ describe('B10: one source of truth for the counts', () => {
     const real = check({ ...b, inspiredBy: REAL });
     expect(real.issues.find((i) => i.ruleId === 'mix.blend')).toMatchObject({ severity: 'info', level: 'suggestion', title: 'No way to blend between your decks' });
     expect(real.issueCount).toBe(0);
-    expect(real.status.startsWith('Complete')).toBe(true);
+    expect(real.status).toMatch(real.tone === 'limits' ? /^With limits/ : /^Complete/);
     expect(['limits', 'ok']).toContain(real.tone);
     const own = check(b).issues.find((i) => i.ruleId === 'mix.blend')!;
     expect(own).toMatchObject({ severity: 'warning', level: 'issue', fix: { kind: 'addModule', type: 'crossfader' } });
@@ -325,7 +332,7 @@ describe('B10: one source of truth for the counts', () => {
       const at = libraryIds.indexOf(id);
       if (at < 0) continue; // the library owner may drop a unit: the rule above covers the case
       const v = check(library[at]);
-      expect([id, v.issueCount, v.status.startsWith('Complete'), v.tone === 'bad' || v.tone === 'warn']).toEqual([id, 0, true, false]);
+      expect([id, v.issueCount, /^(Complete|With limits)/.test(v.status), v.tone === 'bad' || v.tone === 'warn']).toEqual([id, 0, true, false]);
     }
   });
 });
@@ -423,7 +430,7 @@ describe('real gear passes and our templates are complete', () => {
     library.forEach((b, n) => {
       const v = check(b);
       const loud = v.issues.filter((i) => i.severity !== 'info');
-      if (loud.length > 0 || !v.status.startsWith('Complete')) exceptions.push(`${libraryIds[n]}: ${v.status}: ${loud.map((i) => `[${i.severity}] ${i.ruleId} ${i.title}`).join('; ')}`);
+      if (loud.length > 0 || !/^(Complete|With limits)/.test(v.status)) exceptions.push(`${libraryIds[n]}: ${v.status}: ${loud.map((i) => `[${i.severity}] ${i.ruleId} ${i.title}`).join('; ')}`);
     });
     expect(exceptions).toEqual([]);
   });

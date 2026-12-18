@@ -8,6 +8,8 @@ import { resolveBuild } from './resolve';
 import { cleanSections } from './sanitize';
 import { socketsFit } from './system';
 import type { Build, ChassisSection, Rect, ResolvedModule } from './types';
+// round 8 (R7-1, R7-3): also reachable from here for the guide's run-time lookups (ui/guide/sizing.ts, symmetry.ts)
+export { deckSymmetry, previewParamChange } from './room';
 
 const clamp = (v: number, lo: number, hi: number): number => Math.min(Math.max(v, lo), hi);
 

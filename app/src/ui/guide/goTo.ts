@@ -74,7 +74,7 @@ export function goTo(target: GoTo): void {
   const g = useGuide.getState();
   const build = s.build;
   const param = target.param ? target.param.split('.').pop()! : undefined;
-  const list = chaptersOf(flowFor(build.base), resolveBuild(build), g.seen);
+  const list = chaptersOf(flowFor(build.base), resolveBuild(build), g.done);
   const ids = [...list.map((c) => c.def.id), ALL_PARTS];
   const engraving = target.moduleId ? build.engravings.find((e) => e.id === target.moduleId) : undefined;
   const part = target.moduleId && !engraving ? build.modules.find((m) => m.id === target.moduleId) : undefined;

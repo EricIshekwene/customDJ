@@ -44,6 +44,31 @@ const MAX_SINGLES = 8;
 const src = JSON.parse(readFileSync(SRC, 'utf8'));
 const models = Array.isArray(src) ? src : src.controllers;
 
+/*
+ * SIZE FIX (round 8, from the round 7 user test): units whose research size is missing or was borrowed from a sibling
+ * that is plainly a different kind of unit. Each line says where the number comes from: '3p' = a shop's spec page,
+ * 'mem' = from memory (read as the researcher's estimate, never as published). `drop` takes out part types the
+ * converter inferred for a record that lists no parts (a jog on a mixer-format unit), `keep` keeps only these types
+ * (one module of a modular family), `set` adds settings per part type. Width x depth is the top face as the DJ sees it, height the overall height.
+ */
+const SIZE_FIX = {
+  'numark-ns7': { w: 762, d: 403, h: 98, c: '3p', why: 'shop spec page: 762 x 403.2 x 98.4 mm' },
+  'rane-sixty-one': { w: 254, d: 363, h: 107, c: 'mem', why: 'a 10 inch two-channel battle mixer' },
+  'rane-sixty-two': { w: 254, d: 363, h: 107, c: 'mem', why: 'a 10 inch two-channel battle mixer' },
+  'native-instruments-traktor-kontrol-z2': { w: 320, d: 355, h: 107, c: 'mem', why: 'a full two-channel club-format mixer, not the pocket Z1' },
+  'pioneer-dj-xdj-aero': { w: 620, d: 341, h: 108, c: 'mem', why: 'two-deck all-in-one, smaller than the XDJ-RX family' },
+  'pioneer-dj-xdj-r1': { w: 617, d: 354, h: 103, c: 'mem', why: 'two-deck all-in-one, smaller than the XDJ-RX family' },
+  'denon-dj-dn-hc4500': { w: 482, d: 133, h: 80, c: 'mem', why: 'a 19 inch rack-width controller, 3 units high' },
+  'hercules-djcontrol-jogvision': { w: 530, d: 275, h: 60, c: 'mem', why: 'two-deck controller with large lit jog wheels' },
+  'reloop-mixtour': { drop: ['jog', 'tempo'], set: { transport: { sync: true } }, why: 'mixer-format unit: no jog wheels or pitch faders inferred; sync keys in the transport' },
+  'intech-studio-grid': { keep: ['encoder-bank'], why: 'one module of the modular family (16 encoders), not the whole family on one plate' },
+};
+for (const c of models) {
+  const fix = SIZE_FIX[c.id];
+  if (!fix || !fix.w) continue;
+  c.body = { ...(c.body ?? {}), width_mm: { v: fix.w, c: fix.c }, depth_mm: { v: fix.d, c: fix.c }, ...(fix.h ? { height_mm: { v: fix.h, c: fix.c } } : {}) };
+}
+
 const lc = (s) => String(s ?? '').toLowerCase();
 const v = (o) => (o && typeof o === 'object' && typeof o.v === 'number' && Number.isFinite(o.v) ? o.v : null);
 const clamp = (x, lo, hi) => Math.min(Math.max(x, lo), hi);
@@ -1121,6 +1146,18 @@ function convert(c) {
 }
 
 const out = models.map(convert);
+for (const r of out) {
+  const fix = SIZE_FIX[r.i];
+  if (!fix) continue;
+  const keepIt = (m) => (fix.keep ? fix.keep.includes(m[0]) : !(fix.drop ?? []).includes(m[0]));
+  // position hints run in step with the part lists: drop them with their part
+  if (r.x.dh) r.x.dh = r.x.dh.filter((_, i) => keepIt(r.x.dk[i]));
+  if (r.x.gh) r.x.gh = r.x.gh.filter((_, i) => keepIt(r.x.g[i]));
+  r.x.dk = r.x.dk.filter(keepIt);
+  r.x.g = r.x.g.filter(keepIt);
+  if (fix.keep) { delete r.x.st; delete r.x.rg; }
+  for (const m of [...r.x.dk, ...r.x.g]) if (fix.set?.[m[0]]) Object.assign(m[1], fix.set[m[0]]);
+}
 const ids = new Set(out.map((r) => r.i));
 if (ids.size !== out.length) throw new Error('duplicate ids in the library');
 

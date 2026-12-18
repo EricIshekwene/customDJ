@@ -11,6 +11,8 @@ import { rectsOverlap, resolveBuild, resolveModule } from './resolve';
 import { cleanSections, sanitizeBuild, sanitizeBuildReport, settleEngravings } from './sanitize';
 import { engravingRect, setFixVetter, validate } from './rules';
 import { buildFromTemplate } from './templates';
+import { deckSymmetry, isTidy, paramMakingRoom, scopeOf, withDeckSymmetry } from './room';
+import type { RoomResult } from './room';
 import { sectionPreset as presetSections, setSlimness as slimBuild } from './body';
 import type { SectionPreset } from './body';
 import type {
@@ -80,6 +82,17 @@ export interface BuilderState {
   setModuleParam(id: string, key: string, value: ParamValue, transient?: boolean): void;
   resetModuleParams(id: string): void;
   setModuleAssign(id: string, patch: { deck?: number; channel?: number; mirrored?: boolean }): void;
+  /**
+   * R7-1: set one option on several parts (both decks' jogs) as ONE undo step and make room for the result: the
+   * neighbours are nudged, the layout re-tidied or the body grown, so the choice never leaves a new layout problem.
+   * `lastLayout.message` says what happened ("Body grew 40 mm wider, +$30 est."); refused (nothing changes) when there
+   * is no room even in the largest body. See `previewParamChange` (core/room) for the cost before the tap.
+   */
+  setParamMakingRoom(ids: string[], key: string, value: ParamValue, transient?: boolean): RoomResult;
+  /** R7-2: n decks (1 to 6) as one undo step; reversible: 2 -> 4 -> 1 -> 2 gives back the same layout, body and price */
+  setDeckCount(n: number): LayoutReport;
+  /** R7-3: the right-hand decks mirror the left ('mirrored') or copy them ('same'); false when it would not fit */
+  setDeckSymmetry(mode: 'mirrored' | 'same'): boolean;
   /** move a part to the top, front or rear face. false (and `lastLayout.message` says why) when its type may not sit there or there is no room */
   setModuleFace(id: string, face: ModuleFace): boolean;
   /** replace the faceplate panels (chassis.sections); cleaned the way sanitize does */
@@ -501,6 +514,69 @@ export function bundleCount(b: Build, parts: Array<{ type: string; params?: Para
     seen.add(part.type); n += 1;
   }
   return n;
+}
+
+/** the parts a new deck starts with when the build has no deck to copy */
+export const DEFAULT_DECK: Array<{ type: string; params?: Params }> = [{ type: 'jog' }, { type: 'transport' }, { type: 'tempo' }, { type: 'pads' }];
+
+/** the deck numbers that have at least one part, lowest first */
+export const decksIn = (b: Build): number[] => [...new Set(b.modules.filter((m) => scopeOf(m.type) === 'deck').map((m) => m.deck ?? 1))].sort((a, c) => a - c);
+/** the channel numbers that have at least one channel-strip part, lowest first */
+const channelsIn = (b: Build): number[] => [...new Set(b.modules.filter((m) => scopeOf(m.type) === 'channel').map((m) => m.channel ?? 1))].sort((a, c) => a - c);
+
+export interface DeckCountResult { build: Build; decks: number[]; stripsAdded: number[]; stripsRemoved: number[] }
+
+/**
+ * R7-2. The build with n decks. Removing keeps the lowest-numbered decks; when every deck had a channel strip of its
+ * own, the strips of the removed decks go too. Adding copies the first deck (options included) to the next free
+ * deck numbers and, when every deck has a strip, copies the first strip to the new decks' channels (up to
+ * MAX_CHANNELS; otherwise the rule mix.channels-per-deck says what is missing). A layout that was exactly what
+ * auto-arrange gives is arranged again (so 2 -> 4 -> 1 -> 2 comes back to the same layout, body and price); a layout
+ * arranged by hand keeps its shape: new decks go beside it as a block, removed decks give their space back (the
+ * body is trimmed to the parts).
+ */
+export function withDeckCount(b: Build, want: number): DeckCountResult {
+  const decks = decksIn(b);
+  const n = Math.max(1, Math.min(MAX_DECKS, Math.round(want)));
+  if (n === decks.length || (decks.length === 0 && n === 0)) return { build: b, decks, stripsAdded: [], stripsRemoved: [] };
+  const tidy = isTidy(b);
+  const chans = channelsIn(b);
+  const stripPerDeck = chans.length > 0 && decks.length > 0 && decks.every((d) => chans.includes(d));
+  if (n < decks.length) {
+    const drop = new Set(decks.slice(n));
+    const stripsRemoved = stripPerDeck ? chans.filter((c) => drop.has(c)) : [];
+    const gone = new Set(stripsRemoved);
+    const cut: Build = { ...b, modules: b.modules.filter((m) => {
+      const scope = scopeOf(m.type);
+      return !(scope === 'deck' && drop.has(m.deck ?? 1)) && !(scope === 'channel' && gone.has(m.channel ?? 1));
+    }) };
+    let out: Build | null = null;
+    if (tidy) { try { out = tryArrange(cut); } catch { out = null; } }
+    if (!out) out = fitChassisRaw(cut, true);
+    return { build: out, decks: decks.slice(0, n), stripsAdded: [], stripsRemoved };
+  }
+  const src = decks[0];
+  const copy = src === undefined ? DEFAULT_DECK : b.modules.filter((m) => scopeOf(m.type) === 'deck' && (m.deck ?? 1) === src).map((m) => ({ type: m.type, params: m.params }));
+  const stripSrc = chans[0];
+  const strip = stripPerDeck ? b.modules.filter((m) => scopeOf(m.type) === 'channel' && (m.channel ?? 1) === stripSrc).map((m) => ({ type: m.type, params: m.params })) : [];
+  let cur = b; const now = [...decks]; const stripsAdded: number[] = [];
+  let next = 1;
+  for (let i = decks.length; i < n; i++) {
+    while (now.includes(next)) next++;
+    const res = addBundleToBuild(cur, copy.length ? copy : DEFAULT_DECK, next);
+    if (!res) break;
+    cur = res.build; now.push(next);
+    if (strip.length > 0 && next <= MAX_CHANNELS && !chans.includes(next) && !stripsAdded.includes(next)) {
+      let added = false;
+      for (const part of strip) {
+        const r = addModuleToBuild(cur, part.type, { channel: next, params: part.params });
+        if (r) { cur = r.build; added = true; }
+      }
+      if (added) stripsAdded.push(next);
+    }
+  }
+  if (tidy && cur !== b) { try { cur = tryArrange(cur) ?? cur; } catch { /* keep the block layout */ } }
+  return { build: cur, decks: now.sort((a, c) => a - c), stripsAdded, stripsRemoved: [] };
 }
 
 /**
@@ -1243,6 +1319,52 @@ export const useBuilder = create<BuilderState>((set, get) => {
       commit((b) => patchModule(b, id, (m) => (m.params[key] === value ? m : { ...m, params: { ...m.params, [key]: value } })), transient),
     resetModuleParams: (id) => commit((b) => patchModule(b, id, (m) => ({ ...m, params: {} }))),
     setModuleAssign: (id, patch) => commit((b) => patchModule(b, id, (m) => (patchIsNoop(m, patch) ? m : { ...m, ...patch }))),
+    setParamMakingRoom: (ids, key, value, transient) => {
+      const before = get().build;
+      let res: RoomResult = { build: before, how: 'same', message: '' };
+      commit((b) => { res = paramMakingRoom(b, ids, key, value); return res.build; }, transient);
+      if (transient) return res;
+      const after = get().build;
+      if (res.how === 'refused') set({ lastLayout: { ...layoutReport(before, before), refused: true, message: res.message } });
+      else if (after !== before) set((s) => ({ lastLayout: { ...layoutReport(before, after), message: res.message, ...(res.how === 'tidied' ? { tidied: true } : {}) }, ...(res.how === 'tidied' ? { frameNonce: s.frameNonce + 1 } : {}) }));
+      return res;
+    },
+    setDeckCount: (n) => {
+      const before = get().build;
+      let res: DeckCountResult | null = null;
+      commit((b) => { res = withDeckCount(b, n); return res.build; });
+      const after = get().build;
+      const report = layoutReport(before, after);
+      if (after === before || !res) {
+        // more decks asked for and none added: the build is full or there is no room even in the largest body
+        if (n > decksIn(before).length) {
+          const no: LayoutReport = { ...report, changed: false, refused: true, message: isFull(before) ? FULL_MESSAGE : NO_ROOM_MESSAGE };
+          set({ lastLayout: no });
+          return no;
+        }
+        return report;
+      }
+      const r: DeckCountResult = res;
+      const count = r.decks.length;
+      const grew = growText(before.chassis, after.chassis);
+      const strips = r.stripsAdded.length ? `, with ${r.stripsAdded.length === 1 ? 'a channel strip' : 'channel strips'} for deck ${r.stripsAdded.join(' and ')}` : '';
+      const body = grew ? `. Body grew ${grew}` : report.shrank ? `. Body trimmed to ${Math.round(after.chassis.width)} \u00d7 ${Math.round(after.chassis.depth)} mm` : '';
+      const cost = Math.round(addCost(before, after).total);
+      const note = cost ? `${cost > 0 ? '+' : '\u2212'}$${Math.abs(cost).toLocaleString('en-US')} est.` : '';
+      const message = `Now ${count} ${count === 1 ? 'deck' : 'decks'}${strips}${body}${note ? ` · ${note}` : ''}`;
+      const told = { ...report, message };
+      set((s) => ({ lastLayout: told, ...liveSelection(after), frameNonce: s.frameNonce + 1 }));
+      return told;
+    },
+    setDeckSymmetry: (mode) => {
+      const before = get().build;
+      let res: { build: Build; ok: boolean; message: string } = { build: before, ok: false, message: '' };
+      commit((b) => { res = withDeckSymmetry(b, mode); return res.build; });
+      const after = get().build;
+      if (!res.ok) { if (res.message) set({ lastLayout: { ...layoutReport(before, before), refused: true, message: res.message } }); return false; }
+      set({ lastLayout: { ...layoutReport(before, after), message: res.message } });
+      return true;
+    },
     setModuleFace: (id, face) => {
       const before = get().build;
       let reason: 'same' | 'not-allowed' | 'no-room' | undefined;
@@ -1356,7 +1478,13 @@ export const useBuilder = create<BuilderState>((set, get) => {
     },
     autoArrange: () => {
       let tooBig = false;
-      const report = layoutAction((b) => { const next = tryArrange(b); if (!next) { tooBig = true; return b; } return sameLayout(b, next) ? b : next; });
+      const report = layoutAction((b) => {
+        let next = tryArrange(b);
+        if (!next) { tooBig = true; return b; }
+        // auto-arrange mirrors the right-hand decks; a board set to "Same both sides" stays that way (R7-3)
+        if (deckSymmetry(b) === 'same' && deckSymmetry(next) !== 'same') { const same = withDeckSymmetry(next, 'same'); if (same.ok) next = same.build; }
+        return sameLayout(b, next) ? b : next;
+      });
       if (!tooBig) return report;
       const no: LayoutReport = { ...report, changed: false, refused: true, message: 'These parts do not fit in the largest body. The layout was left as it is.' };
       set({ lastLayout: no });

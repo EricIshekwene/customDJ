@@ -132,12 +132,15 @@ function useEdited(build: Build): boolean {
   return origin != null && origin !== print;
 }
 
-/** The real unit a build follows, in words only (no logos): never presented as the unit itself. */
+/**
+ * The real unit a build follows, in words only (no logos): never presented as the unit itself. "In the style of",
+ * never "Based on" (user test R7-6), and "approximate" stays where the layout is our own approximation.
+ */
 function basedOn(o: NonNullable<Build['inspiredBy']>): string {
   const brand = (o.brand ?? '').trim(), model = (o.model ?? '').trim();
   // some models already carry the brand ("Pioneer DJ DDJ-400"): say it once
   const unit = model.toLowerCase().startsWith(brand.toLowerCase()) ? model : `${brand} ${model}`.trim();
-  return `Based on the ${unit}${o.approximate ? ' · our own approximation' : ''}`;
+  return `In the style of the ${unit}${o.approximate ? ' · approximate layout' : ''}`;
 }
 
 /** Title block: wordmark, the build name (with "(edited)" once it has changed), and the real unit it follows, if any. */

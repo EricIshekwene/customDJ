@@ -188,6 +188,24 @@ export default function Panel() {
   const prevChapter = inBuild ? chapters.prevId : null;
   const nextChapter = inBuild ? chapters.nextId : null;
   const goChapter = (id: string) => { useUi.getState().closeSheets(); useBuilder.getState().select(null); chapters.go(id); };
+  // Next (not Back, not a jump from the rail or the tabs) is what finishes a chapter or a step (R7-4)
+  const nextChapterFrom = (id: string): void => { useGuide.getState().markDone(chapters.key, chapters.current); goChapter(id); };
+  const nextStep = (): void => {
+    const g = useGuide.getState();
+    if (inBuild) { g.markDone(chapters.key, chapters.current); g.markStepDone(chapters.key, 'build'); }
+    else if (STEPS[index].key !== 'start') g.markStepDone(chapters.key, STEPS[index].key);
+    goIndex(index + 1);
+  };
+  const stepsDone = useGuide((s) => s.stepsDone);
+  const allChaptersDone = chapters.list.length > 0 && chapters.list.every((c) => c.done);
+  /** a step is ticked in the bar only when it was finished, never because a later one was opened (R7-4) */
+  const stepDone = (i: number): boolean => {
+    if (i >= index) return false;
+    const k = STEPS[i].key;
+    if (k === 'start') return true;
+    if (k === 'build') return Boolean(stepsDone[`${chapters.key}:build`]) || allChaptersDone;
+    return Boolean(stepsDone[`${chapters.key}:${k}`]);
+  };
 
   return (
     <aside className="panel" aria-label="Options" data-compact={compact && !phone} data-phone={phone} data-base={base} data-one-deck={singleDeck(base, deckCount)} data-step={STEPS[index].key}>
@@ -209,10 +227,10 @@ export default function Panel() {
           <nav className="tabs" aria-label="Steps" ref={tabsRef}>
             {STEPS.map((s, i) => (
               <button
-                key={s.key} type="button" className="tab" data-step={s.key} data-state={i < index ? 'done' : i === index ? 'current' : 'todo'}
+                key={s.key} type="button" className="tab" data-step={s.key} data-state={stepDone(i) ? 'done' : i === index ? 'current' : 'todo'}
                 aria-current={i === index ? 'step' : undefined} onClick={() => goStep(i)}
               >
-                {i < index && <TabCheck />}
+                {stepDone(i) && <TabCheck />}
                 <span className="tab-label" data-label={s.label}>{s.label}</span>
                 {i === index && <motion.span layoutId="tab-underline" className="tab-underline" />}
               </button>
@@ -277,12 +295,12 @@ export default function Panel() {
             ? <button type="button" className="btn btn-primary" onClick={savePicture}><IconPicture />Save picture</button>
             : <button type="button" className="btn btn-primary" onClick={copyBuildCode}><IconCopy size={16} />Copy build code</button>
         ) : nextChapter ? (
-          <button type="button" className="btn btn-primary" data-next="chapter" aria-label={`Next: ${chapterLabel(chapters, nextChapter)}`} onClick={() => goChapter(nextChapter)}>
+          <button type="button" className="btn btn-primary" data-next="chapter" aria-label={`Next: ${chapterLabel(chapters, nextChapter)}`} onClick={() => nextChapterFrom(nextChapter)}>
             {/* a phone shares the bar with the estimate: the chapter name alone, cut with an ellipsis when long */}
             <span className="next-label">{phone ? '' : 'Next: '}{chapterLabel(chapters, nextChapter)}</span><IconChevronRight size={16} />
           </button>
         ) : (
-          <button type="button" className="btn btn-primary" onClick={() => goIndex(index + 1)}>
+          <button type="button" className="btn btn-primary" onClick={nextStep}>
             Next: {STEPS[index + 1].label}<IconChevronRight size={16} />
           </button>
         )}

@@ -975,6 +975,28 @@ function Modules({ r }: { r: ResolvedBuild }) {
 const camT = new THREE.Vector3();
 const camP = new THREE.Vector3();
 
+/**
+ * R7-4: the part of the stage canvas that the build title card and a floating panel leave free, measured from their
+ * rectangles: its centre as a pixel offset from the canvas centre, and `k` the share of the canvas it keeps (0.45..1).
+ */
+function freeArea(): { dx: number; dy: number; k: number } {
+  const el = stageHandles.canvas;
+  if (!el || typeof document === 'undefined') return { dx: 0, dy: 0, k: 1 };
+  const r = el.getBoundingClientRect();
+  if (r.width < 50 || r.height < 50) return { dx: 0, dy: 0, k: 1 };
+  let top = r.top, right = r.right, left = r.left, bottom = r.bottom;
+  for (const sel of ['.build-title', '.panel']) {
+    const q = document.querySelector(sel)?.getBoundingClientRect();
+    if (!q || q.width < 1 || q.height < 1 || q.right <= r.left + 4 || q.left >= r.right - 4 || q.bottom <= r.top + 4 || q.top >= r.bottom - 4) continue; // not over the stage
+    if (q.top <= r.top + 48 && q.height < r.height * 0.45) top = Math.max(top, q.bottom + 8); // a card along the top
+    else if (q.left > r.left + r.width * 0.35) right = Math.min(right, q.left - 8); // a panel floating on the right
+    else if (q.right < r.left + r.width * 0.65) left = Math.max(left, q.right + 8);
+    else if (q.top > r.top + r.height * 0.4) bottom = Math.min(bottom, q.top - 8); // a sheet from below
+  }
+  if (right - left < r.width * 0.35 || bottom - top < r.height * 0.35) return { dx: 0, dy: 0, k: 1 };
+  return { dx: (left + right) / 2 - (r.left + r.width / 2), dy: (top + bottom) / 2 - (r.top + r.height / 2), k: Math.max(0.45, Math.min((right - left) / r.width, (bottom - top) / r.height)) };
+}
+
 function CameraRig({ r }: { r: ResolvedBuild }) {
   const ref = useRef<CameraControls>(null);
   const view = useBuilder((s) => s.view);
@@ -1194,6 +1216,17 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
     if (x0 > x1) { x0 = 0; y0 = 0; x1 = cc.width; y1 = face === 'top' ? cc.depth : wallH; } // nothing to frame on this face: the whole face
     const pad = Math.max(0, Number.isFinite(t.pad) ? (t.pad as number) : 45);
     const w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2 - cc.width / 2;
+    // R7-4: the build title card and a floating panel lie over the stage: frame into the part of the canvas they leave free
+    const free = freeArea();
+    const shifted = (g: FocusGoal): FocusGoal => {
+      if (!free.dx && !free.dy) return g;
+      const t0 = Math.tan((camera.fov * D2R) / 2), sp = Math.sin(g.polar), k = (2 * g.dist * t0) / Math.max(1, size.height);
+      const f = new THREE.Vector3(-sp * Math.sin(g.az), -Math.cos(g.polar), -sp * Math.cos(g.az)).normalize();
+      const right = new THREE.Vector3().crossVectors(f, g.polar < 0.01 ? new THREE.Vector3(0, 0, -1) : THREE.Object3D.DEFAULT_UP).normalize();
+      const up = new THREE.Vector3().crossVectors(right, f).normalize();
+      // look a little the other way, so the target lands in the middle of the free area
+      return { ...g, x: g.x - right.x * free.dx * k + up.x * free.dy * k, y: g.y - right.y * free.dx * k + up.y * free.dy * k, z: g.z - right.z * free.dx * k + up.z * free.dy * k };
+    };
     const whole = (az: number, polar: number): number => fitDist(cc.width, cc.height + 24, cc.depth, az, polar);
     const cur = c ? c.azimuthAngle : 0;
     if (face === 'top') {
@@ -1201,17 +1234,17 @@ function CameraRig({ r }: { r: ResolvedBuild }) {
       // look from the side the target is on (so taller parts nearer the middle never hide it), a little from the front
       const side = Math.abs(cx) < cc.width * 0.08 ? (Math.sin(cur) > 0.05 ? 1 : -1) : Math.sign(cx);
       const az = side * 24 * D2R, polar = 37 * D2R;
-      const dist = Math.min(whole(az, polar), Math.max(fitDist(w + pad * 2, 30, h + pad * 2, az, polar, 0.74), nearest(cx, cc.height, cz, az, polar)));
+      const dist = Math.min(whole(az, polar), Math.max(fitDist(w + pad * 2, 30, h + pad * 2, az, polar, 0.74 * free.k), nearest(cx, cc.height, cz, az, polar)));
       const at = dev(cx, cc.height, cz);
-      return { az, polar, dist, x: at.x, y: at.y, z: at.z, swing: 32 * D2R };
+      return shifted({ az, polar, dist, x: at.x, y: at.y, z: at.z, swing: 32 * D2R });
     }
     const rear = face === 'rear';
     const side = Math.abs(cx) < cc.width * 0.08 ? -1 : Math.sign(cx);
     const az = (rear ? Math.PI : 0) + (rear ? -1 : 1) * side * 16 * D2R, polar = 76 * D2R;
     const ty = THREE.MathUtils.clamp(cc.height - (y0 + y1) / 2, 0, cc.height), tz = (rear ? -1 : 1) * cc.depth / 2;
-    const dist = Math.min(whole(az, polar), Math.max(fitDist(w + pad * 2, h + pad * 2, 20, az, polar, 0.7), nearest(cx, ty, tz, az, polar)));
+    const dist = Math.min(whole(az, polar), Math.max(fitDist(w + pad * 2, h + pad * 2, 20, az, polar, 0.7 * free.k), nearest(cx, ty, tz, az, polar)));
     const at = dev(cx, ty, tz);
-    return { az, polar, dist, x: at.x, y: at.y, z: at.z, swing: 20 * D2R };
+    return shifted({ az, polar, dist, x: at.x, y: at.y, z: at.z, swing: 20 * D2R });
   };
   const firstFocus = useRef(true);
   useEffect(() => {

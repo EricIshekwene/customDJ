@@ -187,11 +187,34 @@ function limitsOf(issues: Issue[]): string[] {
   return out;
 }
 
+/** The pill's words, split: `main` is set as the status, `extra` quieter beside it. `text` = `status` of the verdict. */
+export interface StatusLine { text: string; main: string; extra: string }
+
 /**
- * `status` is the wording the pill shows verbatim: "Nothing here yet, 1 issue" for an empty build, "N issue(s)" when
- * there are errors or warnings, otherwise "Complete" (with ", N suggestion(s)" when only suggestions are left).
- * It has the word "issue" exactly when errors + warnings > 0, and "Complete" exactly when there are none and no
- * required checklist row is missing.
+ * One status line for the pill, the sheet and every other place, from the same counts as the headline (R7-5, B10):
+ *  - empty build: "Nothing here yet" (+ ", N to fix")
+ *  - errors: "N to fix" (+ ", M worth a look")
+ *  - warnings only: "N worth a look"
+ *  - nothing loud but a required row missing (cannot happen, see the property test): "N essentials to add"
+ *  - tone 'limits' (no errors or warnings, but the build cannot do something, or an optional row is not fitted):
+ *    "With limits" (+ ", N suggestions"); the headline then says "Playable, with limits"
+ *  - tone 'ok': "Complete" (+ ", N suggestions"); the headline says "Playable as is"
+ * Never the word "issue": an error is "to fix", a warning "worth a look", an info item a "suggestion", the same words
+ * as `summary` and the sheet's three groups.
+ */
+export function statusLine(v: Pick<Verdict, 'errors' | 'warnings' | 'suggestions' | 'tone'> & { empty?: boolean; missing?: number }): StatusLine {
+  const loud = [v.errors > 0 ? `${v.errors} to fix` : '', v.warnings > 0 ? `${v.warnings} worth a look` : ''].filter(Boolean);
+  const sugg = v.suggestions > 0 ? plural(v.suggestions, 'suggestion') : '';
+  let main: string; let extra: string;
+  if (v.empty) { main = 'Nothing here yet'; extra = loud.join(', '); }
+  else if (loud.length > 0) { main = loud[0]; extra = loud.slice(1).join(', '); }
+  else if ((v.missing ?? 0) > 0) { main = `${plural(v.missing ?? 0, 'essential')} to add`; extra = ''; }
+  else { main = v.tone === 'limits' ? 'With limits' : 'Complete'; extra = sugg; }
+  return { text: extra ? `${main}, ${extra}` : main, main, extra };
+}
+
+/**
+ * `status` is the wording the pill shows verbatim, from `statusLine` (see there for every case).
  *
  * Severity is what the rule said (policy.ts): nothing here promotes or demotes an item. A warning whose one-tap fixes
  * were all refused stays a warning, and its text gains the step to do by hand (review R4-2).
@@ -224,12 +247,8 @@ export function validate(r: ResolvedBuild, opts: { vet?: boolean } = {}): RichVe
   const optional = checklist.filter((c) => c.state === 'optional').length;
   const empty = isEmpty(r);
   const limits = empty ? [] : limitsOf(issues);
-  const status = empty ? (issueCount > 0 ? `Nothing here yet, ${plural(issueCount, 'issue')}` : 'Nothing here yet')
-    : issueCount > 0 ? plural(issueCount, 'issue')
-      // cannot happen (every missing row has an error or a warning behind it, see the property test): never "Complete" then
-      : missing > 0 ? `${plural(missing, 'essential')} to add`
-        : suggestions > 0 ? `Complete, ${plural(suggestions, 'suggestion')}` : 'Complete';
   const tone: VerdictTone = empty || errors > 0 || (issueCount === 0 && missing > 0) ? 'bad' : warnings > 0 ? 'warn' : limits.length > 0 || optional > 0 ? 'limits' : 'ok';
+  const status = statusLine({ errors, warnings, suggestions, tone, empty, missing }).text;
   // "not ready to mix" is only said of gear that mixes: a controller or a mixer
   const mixes = r.build.base === 'controller' || r.build.base === 'mixer';
   const headline = empty ? HEADLINES.empty
