@@ -47,6 +47,8 @@ import flx_keys
 
 
 def spun(p, c, w, h):
+    if c.get("key_profile", {}).get("radius"):
+        return flx_keys.transport(p, c, h)
     if S.dev.id == "xdj-az" and c.get("ring_h"):
         ring = c["ring_light"]
         r = ring["inner_dia"] / 2

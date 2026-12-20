@@ -6,6 +6,7 @@ import json, os
 
 HERE = Path(__file__).resolve().parent
 LIB = HERE.parent.parent / "device-dossiers"
+KEY_PROFILES = json.loads((HERE / "control-profiles.json").read_text())
 CALIBRATION = json.loads((HERE.parent / "inspection" / "turntable-measures.json").read_text())[
     "instruments"
 ]
@@ -80,9 +81,12 @@ class Device:
             for face, c in self.ctrls:
                 if face == "rear":
                     c.update(io.get(c["id"], {}))
+        for profile in KEY_PROFILES.get(id, []):
             for c in self.deck:
-                if c.get('lit_ring') and c.get('cap') and c['style'] == 'transport':
-                    c['h'] = 1.7
+                group, _, key = c["id"].partition(".")
+                if group in ("deck_left", "deck_right") and key in profile["controls"]:
+                    c["h"] = profile["height"]
+                    c["key_profile"] = profile
         if id == "xdj-az":
             # Dimension addendum p1. The outer rim stands 0.5 mm
             # above the central transport key in both elevations.

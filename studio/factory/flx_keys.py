@@ -7,24 +7,37 @@ import mechanics as M
 import ink
 
 def transport(p,c,h):
-    top=c['cap']['dia']/2
-    dark=c['lit_ring']['inner_dia']/2
-    outer=c['lit_ring']['outer_dia']/2
+    profile=c.get("key_profile",{})
+    silver=S.dev.id=="xdj-rx3"
+    opus=S.dev.id=="opus-quad"
+    # The height comes from the side profile. The guide lip and RX3
+    # face radius are estimates from the oblique view.
+    if "radius" in profile:
+        top=profile["radius"]
+        outer=c["dia"]/2
+        dark=outer-c["ring_width_mm"]
+    else:
+        top=c['cap']['dia']/2
+        dark=c['lit_ring']['inner_dia']/2
+        outer=c['lit_ring']['outer_dia']/2
+    rim=profile.get("rim",.055)
     # The metal shoulder obscures the edge of the flush optical guide.
     def turned(name,profile,material,seal=False,uv=None):
         g=M._Part()
         g.turn(profile,material,144,seal=seal,ring=not seal)
         return S.holder(name,p,mesh=g.mesh(name,uv))
     turned('Transport seat',[(outer+.52,.002),(outer+.52,.09),(outer+.27,.24),(outer+.09,.25),(outer,.18),(outer,.002)],S.recess)
-    turned('Light guide',[(outer,.008),(outer,.042),(outer-.05,.055),(dark+.04,.055),(dark,.04),(dark,.008)],S.gel(c['light']))
+    turned('Light guide',[(outer,.008),(outer,rim*.78),(outer-.05,rim),(dark+.04,rim),(dark,rim*.72),(dark,.008)],S.gel('#f2f2f6' if opus else c['light']))
     turned('Transport shoulder',[(dark,.003),(dark,.12),(dark-.12,.24),(dark-.41,.33),(top+.26,.33),(top+.26,.003)],S.recess)
-    turned('Turned bevel',[(dark-.49,.34),(dark-.49,.49),(dark-.56,.63),(top+.51,h-.17),(top+.25,h-.059),(top,h-.034),(top,.34)],S.mat('Anthracite edge','393a3e',.215,.82))
+    turned('Turned bevel',[(dark-.49,.34),(dark-.49,.49),(dark-.56,.63),(top+.51,h-.17),(top+.25,h-.059),(top,h-.034),(top,.34)],S.steel if silver else S.mat('Anthracite edge','393a3e',.215,.82))
     def brushed():
         # Fine circular cuts in the dark insert. The lettering is ink on the
         # turned top face. It has no independent geometry above that face.
         y,x=np.mgrid[-256:256,-256:256]
         r=np.hypot(x,y)
         a=np.array([28,29,32])*(1+.105*np.sin(r*2.37)+.03*np.cos(.683*r))[:,:,None]
+        if silver:
+            a=np.array([143,143,146])*(1+.053*np.sin(r*2.37)+.16*np.cos(4*np.arctan2(y,x)))[:,:,None]
         im=Image.fromarray(np.uint8(a))
         dr=ImageDraw.Draw(im)
         fg='#e0e2e4'
@@ -36,7 +49,7 @@ def transport(p,c,h):
             f=ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf',72)
             dr.text((256,255),'CUE',font=f,anchor='mm',fill=fg)
         return im
-    a=S.mat('Spin face '+c['cap_text'],r=.31,m=.68,image=brushed)
+    a=S.mat('Spin face '+c['id'].split('.')[-1],r=.31,m=.68,image=brushed)
     turned('Spun key face',[(top,.32),(top,h-.06),(top-.058,h-.015),(top-.143,h)],a,True,(top*2,top*2))
 
 def sector(p,c,h):
@@ -79,7 +92,6 @@ def sector(p,c,h):
 
 def key(p,c,w,d,h):
     k=c['id'].split('.')[-1]
-    if k=='deck_select':h=1.9
     icon=c.get('cap_icon')
     txt=c.get('cap_text','')
     style=c.get('style','')
@@ -138,7 +150,6 @@ def circular(p,c,w,h):
         S.holder('Optical dome',p,mesh=g.mesh('Blue FX key'))
         return True
     if k not in ['loop_in' ,'loop_out','four_beat','tempo_reset','link']:return False
-    if k!='tempo_reset':h=min(h,1.9)
     S.cyl(p,0,0,.013,outer,.155,S.recess,.054,92,'Circular well')
     r=w*.5
     S.tube(p,0,0,.135,r-.38,outer-.27,.61,S.poly,104,'Black surround')

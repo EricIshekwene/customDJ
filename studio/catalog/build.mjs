@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { alignPerformer } from './performer.mjs'
 const here = dirname(fileURLToPath(import.meta.url))
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
+const keyProfiles = read(join(here, "../factory/control-profiles.json"))
 const mm = (value) => Math.round(value * 10000) / 10000
 const val = (entry) => entry?.v ?? (Number.isFinite(entry) ? entry : undefined)
 const good = (n) => Number.isFinite(n) && n > 0
@@ -204,12 +205,15 @@ function controls(device, face, q, template) {
     delete p.confidence.tolerance.h
     p.estimated = p.estimated.filter((key) => key !== 'h')
   }
-  if (device.id === 'ddj-flx10' && q.lit_ring && q.cap && q.style === 'transport') {
+  const key = /^deck_(?:left|right)\.(.+)$/.exec(id)?.[1]
+  const profile = keyProfiles[device.id]?.find(r => r.controls.includes(key))
+  if (profile && face === 'top') {
     p.originalHeight = p.h
-    p.h = 1.7
-    p.rimHeight = 0.055
-    p.confidence.h = 'photo'
-    p.confidence.tolerance.h = 0.35
+    p.h = profile.height
+    if (profile.rim != null) p.rimHeight = profile.rim
+    p.confidence.h = profile.source
+    p.confidence.tolerance.h = profile.tolerance
+    if (profile.source !== 'est') p.estimated = p.estimated.filter(k => k !== 'h')
   }
   const survey = tableSurvey[device.id]
   const override = face === 'top' ? survey?.overrides?.[id] : null
