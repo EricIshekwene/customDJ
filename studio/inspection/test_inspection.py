@@ -6,6 +6,8 @@ import unittest
 import numpy as np
 
 import capture
+import elevations
+import finish
 import geometry
 import grade
 import optical
@@ -95,6 +97,50 @@ class InspectionTests(unittest.TestCase):
         np.testing.assert_allclose(measured, [58, 63], atol=0.1)
         with self.assertRaisesRegex(ValueError, "Insufficient radial"):
             capture.radial_center(np.zeros_like(im), [60, 60], 36)
+
+    def test_dial_elevations_reproduce_physical_heights(self):
+        sources = grade.read(grade.HERE / "turntable-measures.json")
+        for device, entry in sources["instruments"].items():
+            guide = entry["rearDrawing"]
+            u, v = guide["gripPt"]
+            q = guide["profilePt"]
+            points = np.array(
+                [[q["left"], q["plate"]], [q["right"], q["plate"]], [u, q["face"]], [v, q["shoulder"]]]
+            )
+            result = elevations.dial(points, guide)
+            key = "tonearm.anti_skate" if device.startswith("audio-") else "tonearm.anti_skating"
+            control = entry["overrides"].get(key, {"h": 18.3})
+            self.assertLess(abs(result["faceHeightMm"] - control["h"]), 0.1)
+            if "x" in control:
+                self.assertLess(abs(result["centerXMm"] - control["x"]), 0.05)
+
+    def test_finish_preserves_all_binary_payload_and_node_data(self):
+        import tempfile
+        from pathlib import Path
+
+        scene = {
+            "nodes": [{"translation": [1, 2, 3]}],
+            "materials": [
+                {
+                    "name": "Diffuser pad " + str(i),
+                    "pbrMetallicRoughness": {"baseColorFactor": [0.1, 0.2, 0.3, 1]},
+                }
+                for i in range(8)
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory) / "base.glb"
+            preview = Path(directory) / "preview.glb"
+            raw = finish.pack(scene, b"payload!")
+            base.write_bytes(raw)
+            with self.assertRaisesRegex(ValueError, "separate"):
+                finish.variant(base, base, "rane-performer")
+            finish.variant(base, preview, "rane-performer")
+            checked, tail = finish.unpack(preview.read_bytes())
+            self.assertEqual(base.read_bytes(), raw)
+            self.assertEqual(tail, b"payload!")
+            self.assertEqual(checked["nodes"], scene["nodes"])
+            self.assertNotEqual(checked["materials"], scene["materials"])
 
     def test_reference_index(self):
         refs = grade.read(grade.HERE / "references.json")

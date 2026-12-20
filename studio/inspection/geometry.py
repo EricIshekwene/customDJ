@@ -192,6 +192,16 @@ def check(model, controls, width, depth, height, v2, dev=""):
             if v2 and p["type"] == "channel_fader":
                 expected[1] = float(np.clip(y, 291.336 - 22.5, 291.336 + 22.5))
             topnode = cap if cap in model.bounds else name
+            if dev == "xdj-az" and name in {
+                f"deck_{side}.{button}" for side in ("left", "right") for button in ("cue", "play")
+            }:
+                # The observed center is the spun button. Its surrounding
+                # retaining ring projects 0.5 mm farther above the plate.
+                cap_names = [v for v in model.children[name] if v.startswith("Spun metal cap")]
+                if len(cap_names) == 1:
+                    topnode = cap_names[0]
+                else:
+                    errors.append(f"Missing central transport face for {name}")
             up = model.axes[topnode][:, 1]
             peak = center + up * (model.local[topnode][1, 1] - center @ up)
             landmarks[name] = peak

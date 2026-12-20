@@ -32,6 +32,9 @@ def inspect(dev, refs, args):
     faces = {key: (data.get(key + "_panel") or {}).get("controls", []) for key in FACES}
     ctr = [(c["id"], (key, c.copy())) for key, items in faces.items() for c in items]
     controls = dict(ctr)
+    calibrated = read(HERE / "turntable-measures.json")["instruments"].get(dev, {}).get("overrides", {})
+    for label, values in calibrated.items():
+        controls[label][1].update(values)
     path = args.models / (dev + ".glb")
     revision = dev == "rane-performer" and getattr(args, "revised_performer", None)
     v2 = dev == "rane-performer" and (args.performer is not None or revision)
@@ -91,6 +94,21 @@ def inspect(dev, refs, args):
         problems.append(f"Invalid model data ({e})")
         report["status"] = "failed"
         return report
+    if calibrated:
+        measurements = {}
+        for key in calibrated:
+            if key not in model.bounds:
+                continue
+            p = controls[key][1]
+            if p["type"] == "tonearm_dial":
+                target = float(p["h"])
+                actual = round(float(model.bounds[key][1, 1]), 3)
+                measurements[key] = dict(heightMm=actual, sourceMm=target)
+                if abs(target - actual) > 0.1:
+                    errors.append(f"Anti-skate height mismatch for {key}")
+            else:
+                measurements[key] = dict(xMm=round(float(coords[key][0]), 3), sourceMm=p["x"])
+        stats["checks"]["turntable"] = measurements
     problems.extend(errors)
     notes.extend(warnings)
     report.update(stats)
