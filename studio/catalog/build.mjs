@@ -207,7 +207,14 @@ function controls(device, face, q, template) {
   }
   const key = /^deck_(?:left|right)\.(.+)$/.exec(id)?.[1]
   const profile = keyProfiles[device.id]?.find(r => r.controls.includes(key))
-  if (profile && face === 'top') {
+  if (profile?.width && face === 'top') {
+    p.originalWidth = p.w
+    p.originalDepth = p.d
+    p.w = profile.width
+    p.d = profile.depth
+    p.confidence.size = profile.source
+    p.confidence.tolerance.size = profile.tolerance
+  } else if (profile && face === 'top') {
     p.originalHeight = p.h
     p.h = profile.height
     if (profile.rim != null) p.rimHeight = profile.rim

@@ -372,38 +372,8 @@ def controls(p, q, w, d, h):
             S.tube(p, 0, 0, 0.02, q["bezel"]["inner_dia"] / 2, ring, 1.8, S.steel, 76, "Browse collar")
         S.C.knob(p, "browse", w, h)
     elif style == "transport_metal_cap":
-        r = q["cap_dia"] * 0.5
-        a = S.gel(q["light"])
-        S.cyl(p, 0, 0, 0.01, w / 2 + 0.48, 0.27, S.recess, 0.12, 92, "Switch well")
-        S.tube(p, 0, 0, 0.14, r + 0.4, w / 2, 0.85, a, 96, "Transport lens")
-        S.cyl(p, 0, 0, 0.11, r, h - 0.11, S.steel, 0.47, 96, "Turned actuator")
-        if q.get("cap_icon") == "play_pause":
-            g = M._Part()
-            g.face(g.loop([(-4, -2.3, h + 0.03), (-0.51, 0, h + 0.03), (-4, 2.3, h + 0.03)]), S.poly)
-            S.holder("Play", p, mesh=g.mesh("Triangle"))
-            for x in [1.0, 3.64]:
-                S.box(p, x, 0, h - 0.03, 1.02, 4.58, 0.09, S.poly, 0.18, 0.04, "Pause")
-        else:
-            # Small silk-screen CUE glyphs on the metal actuator.
-            for i, ch in enumerate("CUE"):
-                for row, bits in enumerate(
-                    {"C": [7, 4, 4, 4, 7], "U": [5, 5, 5, 5, 7], "E": [7, 4, 7, 4, 7]}[ch]
-                ):
-                    for j in range(3):
-                        if bits & (4 >> j):
-                            S.box(
-                                p,
-                                (i - 1) * 2.33 + (j - 1) * 0.55,
-                                (2 - row) * 0.55,
-                                h - 0.018,
-                                0.55,
-                                0.55,
-                                0.052,
-                                S.poly,
-                                0.049,
-                                0.018,
-                                "CUE",
-                            )
+        import club_keys
+        club_keys.build(p,q,w,h)
     elif n == "media.usb_port":
         S.box(p, 0, 0.51, 0.012, w, d, 0.28, S.poly, 1.61, 0.12, "USB surround")
         S.box(p, 0, 0.51, 0.19, 17.91, 12.99, 0.76, S.black, 0.77, 0.31, "Socket")

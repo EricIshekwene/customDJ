@@ -85,6 +85,9 @@ class Device:
             for c in self.deck:
                 group, _, key = c["id"].partition(".")
                 if group in ("deck_left", "deck_right") and key in profile["controls"]:
+                    if "width" in profile:
+                        c.update(w=profile["width"], d=profile["depth"])
+                        continue
                     c["h"] = profile["height"]
                     c["key_profile"] = profile
         if id == "xdj-az":
