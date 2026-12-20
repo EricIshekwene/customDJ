@@ -1,0 +1,76 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import {createCanvas,loadImage} from '@napi-rs/canvas'
+import {build} from '../catalog/build.mjs'
+import {build as bundle} from 'esbuild'
+const folder=process.env.SCR||'.build/v3',site=path.resolve(process.env.OUT||'dist','BuilderV3')
+const exists=fs.existsSync
+const copy=(src,to)=>fs.copyFileSync(src,path.join(site,to))
+for(const sub of ['models','thumbs','progress','checks','parts','examples'])fs.mkdirSync(path.join(site,sub),{recursive:true})
+const cat=build()
+const shipped=[]
+const performer=path.join(folder,'inspection/performer/build')
+for(const d of cat.devices){
+ const f=d.id+'.glb',target='models/'+f
+ const file=d.id==='rane-performer'?path.join(performer,'Twin.glb'):path.join(folder,'factory/dist',f)
+ if(exists(file)&&(!exists(path.join(site,target))||fs.statSync(file).mtimeMs>fs.statSync(path.join(site,target)).mtimeMs)){
+  const buf=fs.readFileSync(file)
+  if(buf.length===buf.readUInt32LE(8)&&buf.toString('ascii',0,4)==='glTF')fs.writeFileSync(path.join(site,target),buf)
+ }
+ if(exists(path.join(site,target)))shipped.push(d.id)
+ const sheet=path.join(folder,'parts',d.id+'.png'),asset=path.join(site,'parts',d.id+'.webp')
+ if(exists(sheet)&&(!exists(asset)||fs.statSync(sheet).mtimeMs>fs.statSync(asset).mtimeMs)){
+    try{
+     const img=await loadImage(sheet)
+     if(img.width!==1760||img.height!==136*Math.ceil(d.parts.length/10))throw Error('source or size mismatch')
+     const c=createCanvas(img.width,img.height)
+     c.getContext('2d').drawImage(img,0,0)
+     fs.writeFileSync(asset,c.toBuffer('image/webp',91))
+    }catch(e){console.log('Pending sheet',d.id,e.message)}
+ }
+ d.sheet=exists(asset)
+ for(const shot of ['hero','top']){
+   const out=path.join(site,'thumbs',d.id+'-'+shot+'.webp')
+   if(exists(out)&&!process.env.FRESH)continue
+   const src=[shot==='hero'&&d.id!=='rane-performer'&&path.join(folder,'factory/preview',d.id+'.jpg'),d.id==='rane-performer'&&path.join(performer,shot==='top'?'overhead.jpg':'hero.jpg'),...['jpg','png'].map(ext=>'../device-dossiers/'+d.id+'/model/renders/'+shot+'.'+ext)].find(f=>f&&exists(f))
+   if(!src){console.warn('Missing preview',d.id,shot);continue}
+   const img=await loadImage(src),width=shot==='hero'?440:760,height=Math.round(width*img.height/img.width)
+   const c=createCanvas(width,height),ctx=c.getContext('2d')
+   ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,width,height)
+   fs.writeFileSync(out,c.toBuffer('image/webp',86))
+ }
+}
+fs.writeFileSync(path.join(site,'catalog.json'),JSON.stringify({...cat,shipped}))
+for(const name of ['rig-io.json','rig-io.report.json','rig-io.step','rig-io.display.step','rig-io.walls.step']){
+ const src=path.join(folder,'catalog/cad',name)
+ if(exists(src))copy(src,'examples/'+name)
+}
+for(const name of ['summary.csv','REPORT.md','REVIEW.md','ranked.csv','residuals.csv',...shipped.map(id=>id+'.json')]){
+ const src=path.join(folder,'inspection/dist',name)
+ if(exists(src))copy(src,'checks/'+name)
+}
+const report=path.join(folder,'inspection/dist/index.json')
+if(exists(report))copy(report,'checks/index.json')
+else fs.writeFileSync(path.join(site,'checks/index.json'),'{}')
+copy('assets/BarlowCondensed-600.woff2','BarlowCondensed-600.woff2')
+copy('assets/OFL-BarlowCondensed.txt','OFL-BarlowCondensed.txt')
+for(const dependency of ['three','camera-controls'])copy('node_modules/'+dependency+'/LICENSE',dependency+'-LICENSE.txt')
+copy('V3-PLAN.md','Plan.md')
+console.log('Published locally',shipped.length,'3D assemblies',cat.counts)
+if(exists('lab/main.js')){
+ await bundle({entryPoints:['lab/main.js'],bundle:true,format:'esm',minify:true,outfile:path.join(site,'app.js')})
+ for(const p of ['index.html','ui.css'])copy('lab/'+p,p)
+}
+for(const id of ['rane-four','djm-s11','cdj-3000','ddj-flx10','ddj-rev7','ddj-flx4','djm-a9','opus-quad','plx-1000','plx-crss12','sl-1200mk7']){
+ for(const view of ['hero','top','front','rear','transport','jog','cdj','hood','meter','paddle','headshell','bearing']){
+   for(const stage of ['stage1','stage2','']){
+     const name=id+'-'+view+'.jpg',file=path.join(folder,'factory/check',stage,name)
+     if(exists(file))copy(file,'progress/'+(stage?stage+'-':'')+name)
+   }
+ }
+}
+for(const f of ['review.html','review.js'])if(exists('lab/'+f))copy('lab/'+f,f)
+for(const shot of ['jog','mixer','faders','pads','lens']){
+ const file=path.join(performer,shot+'.jpg')
+ if(exists(file))copy(file,'progress/'+shot+'.jpg')
+}

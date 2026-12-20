@@ -1,0 +1,72 @@
+const $=id=>document.getElementById(id)
+const read=url=>fetch(url).then(r=>r.json())
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const phases={'Shell':'rig-io-shell','Panel':'rig-io-surface','Exploded':'rig-layers-layers','Assembly':'rig-io-hero','Top':'rig-io-top','Rear':'rig-io-back','Front':'rig-io-front'}
+for(const [name,id] of Object.entries(phases)){
+ const btn=document.createElement('button')
+ btn.textContent=name;btn.setAttribute('aria-pressed',name==='Assembly')
+ btn.onclick=()=>{
+   for(const b of $('steps').children)b.setAttribute('aria-pressed',b===btn)
+   $('display').src='progress/'+id+'.jpg';$('display').alt=name+' view of the club rig'
+ }
+ $('steps').appendChild(btn)
+}
+const modal=document.querySelector('dialog')
+function zoom(img){
+ modal.querySelector('img').src=img.src
+ modal.querySelector('h3').textContent=img.alt
+ modal.showModal()
+}
+$('close').onclick=()=>modal.close()
+$('display').onclick=()=>zoom($('display'))
+$('display').style.cursor='zoom-in'
+for(const [id,name,desc] of [['motor-four','Motorized Four','Both platter assemblies come from the Performer. The Four keeps its mixer, hot cues and 187 controls.'],['split-decks','Split decks','A Performer left deck and Four right deck share one panel with an S11 mixer.'],['rig-io','Club rig','A 950 × 469 mm faceplate carries two tilted screens and 205 top controls. Its four walls hold another 26 controls.']]){
+ $('hybrids').insertAdjacentHTML('beforeend','<article><a href="./#'+(id==='rig-io'?'rig':id)+'"><img src="progress/'+id+'-hero.jpg" alt="'+name+'"></a><h3>'+name+'</h3><p>'+desc+'</p><div class="actions"><a href="./#'+(id==='rig-io'?'rig':id)+'">Edit build ↗</a>'+['blend','glb','json'].map(ext=>'<a href="examples/'+id+'.'+ext+'" download>'+ext.toUpperCase()+'</a>').join('')+'</div></article>')
+}
+for(const [name,alt] of Object.entries({'stage1-rane-four-hero':'Four · First assembly','stage2-rane-four-hero':'Four · Second pass','rane-four-hero':'Four · Revised optics','rane-four-transport':'Four · Play and cue','rane-four-jog':'Four · Jog hub','jog':'Performer · Platter','lens':'Performer · Lens','pads':'Performer · Hot cues','cdj-3000-hood':'CDJ · Tilted screen','cdj-3000-cdj':'CDJ · Scalloped wheel','djm-s11-paddle':'S11 · Effect paddles','djm-s11-meter':'S11 · Meter bridge','plx-1000-headshell':'PLX · Cartridge','plx-1000-bearing':'PLX · Arm bearing','sl-1200mk7-headshell':'MK7 · Headshell','sl-1200mk7-bearing':'MK7 · Pivot'})){
+ const b=document.createElement('button');b.innerHTML='<img loading="lazy" src="progress/'+name+'.jpg" alt="'+alt+'"><span>'+alt+'</span>'
+ b.onclick=()=>zoom(b.querySelector('img'));$('museum').appendChild(b)
+}
+const [cat,grades]=await Promise.all([read('catalog.json'),read('checks/index.json')])
+const items=cat.devices.filter(d=>cat.shipped.includes(d.id)).map(d=>({...d,g:grades[d.id]}))
+const good=items.filter(d=>d.g.status==='checked').length,views=items.flatMap(d=>d.g.views),scored=views.filter(v=>v.passed)
+$('stats').innerHTML=[[items.length,'3D presets'],[cat.counts.templates.toLocaleString(),'Part templates'],[cat.counts.parts.toLocaleString(),'Individual controls'],[good+' / '+items.length,'Passed three views']].map(([n,l])=>'<div><b>'+n+'</b><small>'+l+'</small></div>').join('')
+$('totals').textContent=scored.length+' of '+views.length+' measured views passed. '+(items.length*3-views.length)+' views still need evidence. Pick a device below to inspect the top control positions and the image checks.'
+const state=g=>g.status==='checked'?'<span class="badge">Checked</span>':'<span class="badge amber">In review</span>'
+const value=(x,unit=' px')=>x==null?'—':x+unit
+const label=d=>[d.brand,d.name].filter(Boolean).join(' ')
+let active=location.hash.slice(1),serial=0
+if(!items.some(d=>d.id===active))active='rane-performer'
+function draw(){
+ const list=items.filter(d=>label(d).toLowerCase().includes($('search').value.trim().toLowerCase())&&(!$('filter').value||d.g.status===$('filter').value))
+ $('found').textContent=list.length+' models'
+ const metric=(d,name)=>value(d.g.views.find(v=>v.name===name)?.rmsPx)
+ $('devices').innerHTML=list.map(d=>'<tr aria-current="'+(d.id===active)+'"><td><button><img loading="lazy" src="thumbs/'+d.id+'-hero.webp" alt="">'+esc(label(d))+'</button></td><td>'+d.parts.length+'</td><td>'+value(d.g.topP90mm,' mm')+'</td><td>'+metric(d,'Angle')+'</td><td>'+metric(d,'Photo')+'</td><td>'+d.g.viewsPassed+'/3</td><td>'+state(d.g)+'</td></tr>').join('')
+ Array.from($('devices').children).forEach((tr,i)=>tr.onclick=()=>{
+  active=list[i].id;history.replaceState(null,'','#'+active)
+  for(const row of $('devices').children)row.setAttribute('aria-current',row===tr)
+  show()
+  $('inspection').scrollIntoView()
+ })
+}
+async function show(){
+ const i=++serial,d=items.find(d=>d.id===active),g=await read('checks/'+d.id+'.json')
+ if(serial!==i)return
+ const measured=g.landmarks?.Top?.test||{}
+ const parts=d.parts.filter(p=>p.face==='top')
+ const top=Math.min(0,...parts.map(p=>p.y-p.d/2))
+ const color=a=>a==null?'#c2c9d3':a<=.5?'#267d7b':a<=1?'#4976d5':'#d07a27'
+ $('map').innerHTML='<small>'+[[.2,'≤ 0.5 mm'],[.9,'≤ 1 mm'],[2,'> 1 mm'],[null,'Unscored']].map(([a,l])=>'<span><i style="background:'+color(a)+'"></i>'+l+'</span>').join('')+'</small><svg viewBox="-5 '+(top-5)+' '+(d.width+10)+' '+(d.depth-top+10)+'"><rect x="0" y="0" rx="4" width="'+d.width+'" height="'+d.depth+'" fill="white" stroke="#bcc5d1"/>'+parts.map((p,id)=>'<rect data-part="'+id+'" x="'+(p.x-p.w/2)+'" y="'+(p.y-p.d/2)+'" width="'+p.w+'" height="'+p.d+'" rx="'+(p.shape==='round'?p.w/2:1)+'" fill="'+color(measured[p.id]?.errorMm)+'"><title>'+esc(p.id)+'</title></rect>').join('')+'</svg><div id="readout">Point to a control to see its measured offset.</div>'
+ for(const el of $('map').querySelectorAll('[data-part]')){
+  el.onpointerenter=el.onclick=()=>{const p=parts[el.dataset.part],a=measured[p.id];$('readout').textContent=p.id+' · '+(a?value(a.errorMm,' mm')+' / '+value(a.errorPx):'No top measurement')}
+ }
+ $('gauge').innerHTML='<div class="heading"><h3>'+esc(label(d))+'</h3>'+state(g)+'</div><small>'+g.mapped+' mapped controls · '+g.templates+' templates · '+Number(g.triangles).toLocaleString()+' triangles</small>'+
+ ['Top','Angle','Photo'].map(view=>{
+   const v=g.views.find(a=>a.name===view)
+   if(!v)return '<div class="metric"><div class="bar">'+view+'<small>Needs reference</small></div></div>'
+   return '<div class="metric"><div class="bar"><strong>'+view+'</strong><b>'+value(v.rmsPx)+' / '+v.limitPx+' px</b></div><small>'+v.points+' landmarks'+(v.p90mm!=null?' · p90 '+v.p90mm+' mm':'')+' · '+esc(v.method)+'</small><div class="track"><i class="'+(v.passed?'':'warn')+'" style="width:'+Math.min(100,v.rmsPx/v.limitPx*100)+'%"></i></div></div>'
+ }).join('')+'<div class="actions"><a class="btn action" href="./#preset/'+d.id+'">Open preset ↗</a><a href="checks/'+d.id+'.json" download>Measurements</a><a href="models/'+d.id+'.glb" download>GLB</a></div>'
+}
+$('search').oninput=$('filter').onchange=draw
+draw();await show()
+if(location.hash&&active===location.hash.slice(1))$('inspection').scrollIntoView()

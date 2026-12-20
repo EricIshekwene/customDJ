@@ -1,0 +1,238 @@
+import {wallPosition} from '../catalog/walls.js'
+// A recipe stores references to the actual donor and instance, never an averaged catalog mesh.
+export const finishes={Original:null,Carbon:'#272930',Silver:'#afb2b7',Ivory:'#e6e2db',Marine:'#194d77',Pine:'#23584e',Wine:'#7e2636'}
+export const paints={Original:null,Ice:'#f4f1ec',Carbon:'#21252b',Blue:'#458bff',Violet:'#9955ed',Red:'#ed384d',Orange:'#ff952d',Mint:'#37ddac'}
+export const round=v=>Math.round(v*100)/100
+export const words=s=>String(s).replaceAll('_',' ').replace(/\b\w/g,s=>s.toUpperCase()).replace(/\b(Xlr|Usb|Fx|Rca|Eq|Led|Lcd|Bpm|Dj)\b/g,s=>s.toUpperCase())
+export const locationName=p=>p.face==='top'?words(p.section||p.id.split('.')[0]):words(p.face)
+export const sides=['L','R','C','D']
+export const prefix=k=>({L:'deck_left.',R:'deck_right.',C:'deck_c.',D:'deck_d.'})[k]
+export const sideOf=role=>sides.find(k=>role?.startsWith(prefix(k)))||'L'
+export const tag=k=>'ABCD'[sides.indexOf(k)]
+export const bankRole=(r,banks)=>{
+ if(banks?.linkMixer&&/^mixer\.(?:fader_ch|ch)[12](?:_|$)/.test(r)){
+   return r.replace(/ch([12])/,(_,n)=>'ch'+(sides.indexOf(banks[n==='1'?'L':'R'])+1))
+ }
+ const side=sideOf(r)
+ return banks?.[side]&&r.startsWith(prefix(side))?prefix(banks[side])+r.substring(prefix(side).length):r
+}
+const deckFunctions={start_stop:'Play / pause',cue:'Cue',pitch_fader:'Tempo',jog:'Jog',sync:'Sync',loop_on:'Loop',loop_half:'Half loop',loop_double:'Double loop',beat_jump_back:'Beat back',beat_jump_fwd:'Beat forward',range:'Range',pitch_bend_minus:'Bend −',pitch_bend_plus:'Bend +',screen:'Track screen',pads:'Pad screen'}
+for(let i=1;i<=8;i++)deckFunctions['pad_'+i]='Hot cue '+i
+export const roles={'':'Visual only','mixer.main_level':'Master level','mixer.crossfader':'Crossfader','mixer.screen':'Mixer display'}
+for(const [i,s] of sides.entries()){
+ const deck=tag(s)
+ for(const [k,v] of Object.entries(deckFunctions))roles[prefix(s)+k]=deck+' · '+v
+ roles['mixer.fader_ch'+(i+1)]=deck+' · Channel level'
+ for(const [k,v] of Object.entries({low:'Low',mid:'Mid',high:'High',level:'Trim',fx:'Filter'}))roles['mixer.ch'+(i+1)+'_'+k]=deck+' · '+v
+}
+for(const side of ['L','R'])for(const next of [side,side==='L'?'C':'D','toggle']){
+ roles['bank.'+side+'.'+next]=(side==='L'?'Left':'Right')+' layer · '+(next==='toggle'?'Switch decks':'Deck '+tag(next))
+}
+for(const [i,effect] of ['Echo','Recycler','Scale down','Reverb','Matrix','Echo out'].entries())roles['mixer.main_fx_'+(i+1)]='Effect · '+effect
+for(const [i,effect] of ['Filter','Filter roll','Noise','Flanger'].entries()){
+ roles['mixer.chfx_sel_'+(i+1)]='Channel effect · '+effect
+ roles['mixer.fx_assign_ch'+(i+1)]='FX assign · '+'ABCD'[i]
+}
+for(const [id,label] of Object.entries({fx_on:'On / off',fx_select:'Next effect',beat_left:'Shorter beat',beat_right:'Longer beat',fx_depth:'Depth',fx_parameter:'Parameter',fx_beat:'Beat time',fx_paddle_left:'Left paddle',fx_paddle_right:'Right paddle'}))roles['mixer.'+id]='FX · '+label
+export const continuous=r=>/^mixer\.(?:main_level|ch[1-4]_|crossfader|fader_ch|fx_(?:depth|parameter|beat)$)|pitch_fader$/.test(r)
+export function validRoles(p){
+ const allowed=r=>!r||(/jog_wheel|^jog$|turntable_platter|^platter$/.test(p.type)?r.endsWith('.jog'):
+ /display|screen/.test(p.type)?/screen$|\.pads$/.test(r):
+ /fader|knob|encoder|rotary|touch_strip|joystick/.test(p.type)?continuous(r):
+ /button|pad|switch|lever|key|paddle/.test(p.type)?!continuous(r)&&!/(jog|screen|\.pads)$/.test(r):false)
+ return Object.entries(roles).filter(([r])=>allowed(r))
+}
+export function mapping(p,d,forced){
+ const k=p.id.toLowerCase().replace(/-/g,'_'),tail=k.split('.').at(-1),t=p.type
+ const explicit=k.match(/(?:^|\.)(?:deck|channel|rear)[_.]?(right|left|[ab12])(?:\.|_|$)/)?.[1]
+ const single=['player','turntable'].includes(d.kind)
+ const side=forced||(single?'L':explicit?['right','b','2'].includes(explicit)?'R':'L':p.x>d.width*.5?'R':'L')
+ const use=prefix(side)
+ if(p.face!=='top'||/^(?:trs|bt|midi|link|vt)\.|^mixer\.trs_|hp_cue|headphone/.test(k))return ''
+ if(/jog_wheel|^jog$|turntable_platter|^platter$/.test(t))return use+'jog'
+ if(/display|screen/.test(t))return /pad/.test(k)?use+'pads':/fx/.test(k)?'mixer.screen':use+'screen'
+ if(d.id==='rane-four'&&/^mixer\.main_fx_[34]$/.test(k))return ''
+ if(roles[k]&&validRoles(p).some(([r])=>r===k)&&k.startsWith('mixer.'))return k
+ if(t==='paddle_lever'&&/fx|lever|lock_fx/.test(k)&&!/(3|4)$/.test(k)){
+   const left=/_1$|left|^deck1\.|^channel_1\./.test(k)
+   return 'mixer.fx_paddle_'+(left?'left':'right')
+ }
+ if(/knob|encoder|joystick/.test(t)){
+   if(!/^deck/.test(k)&&/^(?:level_depth|fx_level|fx_depth)$/.test(tail))return 'mixer.fx_depth'
+   if(tail==='fx_joystick'||k==='beat_fx.time')return 'mixer.fx_beat'
+ }
+ if(t==='button'){
+   if(/^(beat_fx|fx)\.on_off$/.test(k))return 'mixer.fx_on'
+   if(/^(?:beat_fx\.)?beat_(left|right)$|^fx\.beat_(back|fwd)$/.test(k))return 'mixer.beat_'+(/back|left/.test(k)?'left':'right')
+   if(k==='mixer.scfx_noise'||k==='scfx.noise')return 'mixer.chfx_sel_3'
+   if(k==='mixer.scfx_filter'||k==='scfx.filter')return 'mixer.chfx_sel_1'
+   if(/^beat_fx\.ch_select_[1-4]$/.test(k))return 'mixer.fx_assign_ch'+k.at(-1)
+   const fx=tail.match(/^fx_select_([1-6])$/)
+   if(fx){
+     if(/SOFTWARE FX/.test(p.name))return 'mixer.main_fx_'+fx[1]
+     if(/SELECT ECHO/.test(p.name))return 'mixer.main_fx_1'
+     if(/SELECT REVERB/.test(p.name))return 'mixer.main_fx_4'
+     return ''
+   }
+ }
+ if(t==='crossfader'||/cross_fader|crossfader/.test(tail)&&t.includes('fader'))return 'mixer.crossfader'
+ if(t==='pitch_fader'||t==='tempo_fader'||t==='fader'&&tail==='tempo')return use+'pitch_fader'
+ const numeric=k.match(/(?:channel|ch|deck)_?([1-4])(?:\b|_)/)?.[1]||tail.match(/_([1-4])$/)?.[1]
+ const letter=d.id.startsWith('traktor')&&(k.match(/ch_([a-d])\./)?.[1]||tail.match(/_([a-d])$/)?.[1])
+ const number=numeric||(letter?'abcd'.indexOf(letter)+1:null)||(/channel_(?:left|right)/.test(k)?(side==='R'?2:1):null)
+ if(t==='channel_fader'||t==='fader'&&number){
+   if(d.id==='xone-96'&&k.startsWith('ch_'))return ''
+   return 'mixer.fader_ch'+(number||(side==='R'?2:1))
+ }
+ if(/knob|encoder/.test(t)){
+  if(/^(main|master)(_vol(ume)?|_level|_out)?$/.test(tail)||/^master\.level1?$/.test(k))return 'mixer.main_level'
+  if(/mic|monitor|booth|headphone|sampler|sweep_fx|fx_depth|lo_mid/.test(k)||!number)return ''
+  const v=/mid/.test(tail)?'mid':/low|bass|(?:^|_)lo(?:_|$)/.test(tail)?'low':/high|treble|(?:^|_)hi(?:_|$)/.test(tail)?'high':/trim|gain|level/.test(tail)?'level':/fx|filter|color|lp_hp/.test(tail)?'fx':''
+  return v?'mixer.ch'+number+'_'+v:''
+ }
+ if(!/button|pad|switch|lever|key/.test(t))return ''
+ if(tail==='cue'&&!/^(deck|transport)/.test(k))return ''
+ const layer=tail.match(/^deck_(?:layer_)([ab])$/)?.[1]
+ if(layer&&['L','R'].includes(side))return 'bank.'+side+'.'+(layer==='a'?side:side==='L'?'C':'D')
+ const select=tail.match(/^deck(?:_select)?_?([1-4a-d])$/)?.[1]
+ if(select&&!k.startsWith('strip.')){
+   const dest=sides[/[a-d]/.test(select)?'abcd'.indexOf(select):Number(select)-1]
+   return 'bank.'+(['L','C'].includes(dest)?'L':'R')+'.'+dest
+ }
+ if(/^(deck_select|layer)$/.test(tail)&&['L','R'].includes(side))return 'bank.'+side+'.toggle'
+ const dual=tail.match(/^pad([1-8])_([12])$/),numark=tail.match(/^pad_([12])_([1-8])$/)
+ if(dual||numark)return prefix(forced||((dual?.[2]??numark[1])==='1'?'L':'R'))+'pad_'+(dual?.[1]??numark[2])
+ if(/^hot_?cue_[a-h]$/.test(tail))return use+'pad_'+(tail.charCodeAt(tail.length-1)-96)
+ if(roles[p.id]&&k.startsWith('deck_'))return forced?p.id.replace(/^deck_(left|right)\./,use):p.id
+ const pad=tail.match(/^(?:pad|hot_?cue)_?0?([1-8])$/)
+ if(pad)return use+'pad_'+pad[1]
+ if(k.startsWith('hotcue.')&&/^[a-h]$/.test(tail))return use+'pad_'+(tail.charCodeAt(0)-96)
+ if(/^play(_pause)?$|^start(_stop)?$|^playpause$/.test(tail))return use+'start_stop'
+ if(/^(beat_)?sync$/.test(tail))return use+'sync'
+ if(/^cue(_button)?$/.test(tail))return use+'cue'
+ if(/^(auto_loop|beat_loop|loop_on|loop_on_off|reloop|loop)$/.test(tail))return use+'loop_on'
+ if(k.startsWith('beatjump.'))return use+'beat_jump_'+(tail==='back'?'back':'fwd')
+ if(['beat_jump_back','beat_jump_fwd','loop_half','loop_double','pitch_bend_minus','pitch_bend_plus','range'].includes(tail))return use+tail
+ return ''
+}
+export const recipe=(base='rane-performer',name='')=>({version:3,base,name,finish:'Original',size:[780,390,70],edits:{},extra:[]})
+export const ref=p=>({device:p.device,part:p.id})
+export function indexCatalog(c){
+ const devices=new Map(c.devices.map(d=>[d.id,{...d,byId:new Map(d.parts.map(p=>[p.id,p]))}]))
+ const lookup=r=>devices.get(r?.device)?.byId.get(r.part)
+ const templates=[]
+ const seen=new Set()
+ for(const d of devices.values())for(const p of d.parts){
+  const key=d.id+'/'+(p.template||p.id)+'/'+p.face
+  if(!seen.has(key)){seen.add(key);templates.push(p)}
+ }
+ return {devices,lookup,templates}
+}
+export function compile(db,c){
+ const d=c.base==='custom'?{id:'custom',name:'Custom panel',kind:'custom',width:c.size[0],depth:c.size[1],height:c.size[2],parts:[]}:db.devices.get(c.base)
+ if(!d)throw Error('Unknown preset')
+ const parts=[]
+ function place(uid,original,basis,extra){
+  const mod=c.edits[uid]||{}
+  if(mod.removed)return
+  const src=mod.device?db.lookup(mod):original
+  if(!src)throw Error('Unknown component')
+  const x=mod.x??basis.x,y=mod.y??basis.y,z=mod.z??basis.z??0
+  const placement=original.face==='top'?{x,y,z:0}:wallPosition(d,original.face,isSide(original)?y:x,z)
+  const role=mod.role??basis.role??mapping(original,db.devices.get(original.device))
+  parts.push({...src,id:uid,...placement,face:original.face,section:basis.section||original.section,
+    original,src,role,extra,paint:mod.paint||'Original',moved:x!==basis.x||y!==basis.y||z!==(basis.z??0),swapped:original!==src,
+    group:basis.group||'',groupName:basis.groupName||''})
+ }
+ for(const p of d.parts)place(p.id,p,p,false)
+ for(const e of c.extra)place(e.uid,db.lookup(e),e,true)
+ return {...d,parts,finish:c.finish,title:c.name||d.name,custom:d.id==='custom',rebuilt:d.id==='custom'||parts.some(p=>p.face==='top'&&(p.moved||p.extra||p.swapped&&(p.w!==p.original.w||p.d!==p.original.d||p.travel!==p.original.travel||p.shape!==p.original.shape)))||d.parts.some(p=>p.face==='top'&&c.edits[p.id]?.removed)}
+}
+export function validate(db,c){
+ const bad=()=>{throw Error('This file is not a supported CustomDJ V3 design.')}
+ if(!c||c.version!==3||typeof c.name!=='string'||c.name.length>80||!Object.hasOwn(finishes,c.finish)||!Array.isArray(c.size)||c.size.length!==3||!Array.isArray(c.extra)||c.extra.length>400||!c.edits||Object.getPrototypeOf(c.edits)!==Object.prototype)bad()
+ if(!c.size.every((v,i)=>Number.isFinite(v)&&v>=[180,160,28][i]&&v<=[1800,850,185][i]))bad()
+ const d=db.devices.get(c.base)
+ if(!d&&c.base!=='custom')bad()
+ const used=new Set(d?.byId.keys()||[])
+ const pos=v=>Number.isFinite(v)&&Math.abs(v)<=2500
+ for(const e of c.extra){
+  if(!e||!/^new[0-9]{1,7}$/.test(e.uid)||used.has(e.uid)||!db.lookup(e)||db.lookup(e).face!=='top'&&(c.base!=='custom'||!pos(e.z))||e.z!==undefined&&!pos(e.z)||!pos(e.x)||!pos(e.y)||!Object.hasOwn(roles,e.role)||!['group','groupName','section'].every(k=>e[k]==null||typeof e[k]==='string'&&e[k].length<=120))bad()
+  if(Object.keys(e).some(k=>!['uid','device','part','x','y','z','role','section','group','groupName'].includes(k)))bad()
+  used.add(e.uid)
+ }
+ for(const [id,v] of Object.entries(c.edits)){
+  if(!used.has(id)||!v||Object.keys(v).some(k=>!['x','y','z','device','part','paint','role','removed'].includes(k)))bad()
+  if(v.role!==undefined&&!Object.hasOwn(roles,v.role)||v.paint!==undefined&&!Object.hasOwn(paints,v.paint)||v.x!==undefined&&!pos(v.x)||v.y!==undefined&&!pos(v.y)||v.z!==undefined&&!pos(v.z)||v.removed!==undefined&&typeof v.removed!=='boolean')bad()
+  if(('device'in v||'part'in v)&&!db.lookup(v))bad()
+ }
+ const out=compile(db,c)
+ for(const p of out.parts){
+  if((p.face!=='top'&&!out.custom&&p.moved)||p.src.face!==p.original.face||p.src.type!==p.original.type||!validRoles(p.src).some(([r])=>r===p.role)&&p.role!==mapping(p.original,db.devices.get(p.original.device)))bad()
+ }
+ return structuredClone({version:3,base:c.base,name:c.name,finish:c.finish,size:c.size,edits:c.edits,extra:c.extra})
+}
+export function editPart(c,id,patch){
+ c.edits[id]={...c.edits[id],...patch}
+ for(const k of Object.keys(c.edits[id]))if(c.edits[id][k]===undefined)delete c.edits[id][k]
+ if(!Object.keys(c.edits[id]).length)delete c.edits[id]
+}
+export const isSide=p=>['left','right'].includes(p.face)
+export const uv=p=>[isSide(p)?p.y:p.x,p.face==='top'?p.y:-p.z]
+export function panelPosition(d,p,u,v){
+ return p.face==='top'?{x:u,y:v}:wallPosition(d,p.face,u,-v)
+}
+export function addPart(c,p,x,y,role,group='',groupName='',z=p.z){
+ const uid='new'+(1+Math.max(0,...c.extra.map(e=>Number(e.uid.slice(3)))))
+ c.extra.push({uid,...ref(p),x:round(x),y:round(y),role,group,groupName,...(p.face==='top'?{}:{z:round(z)})})
+ return uid
+}
+export function removePart(c,p){
+ if(!p.extra)return editPart(c,p.id,{removed:true})
+ delete c.edits[p.id]
+ c.extra=c.extra.filter(e=>e.uid!==p.id)
+}
+export const extent=p=>({w:p.w+(p.axis==='x'?p.travel||0:0),d:p.d+(p.axis==='y'?p.travel||0:0)})
+export function box(parts){
+ const x=Math.min(...parts.map(p=>p.x-extent(p).w/2)),y=Math.min(...parts.map(p=>p.y-extent(p).d/2))
+ return {x,y,w:Math.max(...parts.map(p=>p.x+extent(p).w/2))-x,d:Math.max(...parts.map(p=>p.y+extent(p).d/2))-y}
+}
+export function freeSpot(build,p){
+ const {w,d}=extent(p),all=build.parts.filter(q=>q.face==='top').map(q=>({...extent(q),x:q.x,y:q.y}))
+ for(const margin of [6,1]){
+  for(let y=d/2+margin;y<=build.depth-d/2-margin;y+=4)
+   for(let x=w/2+margin;x<=build.width-w/2-margin;x+=4)
+    if(!all.some(a=>Math.abs(a.x-x)<(a.w+w)/2+margin&&Math.abs(a.y-y)<(a.d+d)/2+margin))return {x,y}
+ }
+ return null
+}
+export function groups(d){
+ const top=d.parts.filter(p=>p.face==='top')
+ const left=top.filter(p=>/^deck[._ ]?(left|l|1|a)(\b|_|\.)/i.test(p.section||p.id))
+ const right=top.filter(p=>/^deck[._ ]?(right|r|2|b)(\b|_|\.)/i.test(p.section||p.id))
+ const middle=top.filter(p=>!left.includes(p)&&!right.includes(p))
+ const pads=top.filter(p=>/performance_pad/.test(p.type))
+ const faders=top.filter(p=>/^channel_fader$|^crossfader$/.test(p.type))
+ const options={'Whole panel':top,'Left deck':left,'Mixer':left.length&&right.length?middle:[],'Right deck':right,'Pad bank':pads.filter(p=>p.x<d.width/2),'Fader bank':faders}
+ return Object.entries(options).filter(([,a])=>a.length>=2)
+}
+export function compose(db,slots){
+ const sections=slots.map(({device,section,side})=>{
+  const d=db.devices.get(device)
+  const parts=groups(d).find(([name])=>name===section)?.[1]
+  if(!parts)throw Error('No such section')
+  const bounds=box(parts)
+  return {d,parts,section,side,bounds,width:Math.ceil(bounds.w+20)}
+ })
+ const c=recipe('custom','Custom build')
+ c.size=[Math.max(180,sections.reduce((a,s)=>a+s.width,0)+12),Math.max(160,...sections.map(s=>Math.ceil(s.bounds.d+30))),78]
+ if(c.size[0]>1800||c.size[1]>850)throw Error('Choose smaller sections to stay within 1,800 × 850 mm.')
+ let x=6
+ sections.forEach(({d,parts,section,side,bounds,width},i)=>{
+  const top=(c.size[1]-bounds.d)/2
+  for(const p of parts)addPart(c,p,x+10+p.x-bounds.x,top+p.y-bounds.y,mapping(p,d,side),'s'+i,d.name+' · '+section)
+  x+=width
+ })
+ if(c.extra.length>400)throw Error('Choose fewer than 401 controls.')
+ return c
+}

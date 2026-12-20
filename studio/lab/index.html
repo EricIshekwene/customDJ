@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CustomDJ · Builder V3</title><link rel="stylesheet" href="ui.css"></head>
+<body>
+<header inert>
+ <a href="./" class="brand" aria-label="CustomDJ home"><svg viewBox="0 0 37 32"><path d="M2 13v6M8 7v18M15 3v26M21 11v10M28 6v20M35 13v6"/></svg>CustomDJ</a>
+ <nav><button id="design" aria-pressed="true"><i data-i="sliders"></i>Design</button><button id="play"><i data-i="play"></i>Play</button></nav>
+ <div class="tools"><button id="undo" title="Undo" disabled><i data-i="undo"></i></button><button id="redo" title="Redo" disabled><i data-i="redo"></i></button><span class="line"></span><button id="save" title="Save preset"><i data-i="save"></i><span>Save</span></button><button id="export" class="primary" aria-label="Export"><i data-i="export"></i><span>Export</span></button></div>
+</header>
+<main inert>
+ <section id="stage">
+  <canvas id="viewport" aria-label="3D instrument"></canvas>
+  <div id="hud"><div id="eyebrow"></div><button id="title" title="Rename design"><h1></h1><i data-i="edit"></i></button><div id="summary"></div></div>
+  <div id="corner">
+   <button id="returnView" hidden><i data-i="undo"></i>Back</button>
+   <button id="explode" aria-pressed="false" title="Explode assembly"><i data-i="stack"></i><span>Explode</span></button>
+   <button id="navlock" hidden aria-pressed="false"><i data-i="eye"></i><span>Inspect</span></button>
+   <button id="expand" title="Focus view"><i data-i="expand"></i></button>
+  </div>
+  <canvas id="cube" width="264" height="264" title="Drag to orbit or click a face" aria-label="Orientation cube"></canvas>
+  <div class="rail">
+   <button id="jump" title="Find part (/)"><i data-i="search"></i></button>
+   <button id="move" title="Move parts" aria-pressed="false"><i data-i="move"></i></button>
+   <button id="inspect" title="Zoom to selection" disabled><i data-i="target"></i></button>
+   <hr><button id="plus" title="Zoom in"><i data-i="plus"></i></button><button id="minus" title="Zoom out"><i data-i="minus"></i></button><button id="fit" title="Fit model (F)"><i data-i="fit"></i></button>
+  </div>
+  <div id="hoverTip" hidden></div><div id="status" role="status" hidden></div><div id="busy"><b></b>Preparing assemblies…</div>
+  <div id="dock">
+   <div id="views"><button id="angleSnap" data-view="angle">Angle</button><button id="topSnap" data-view="top">Top</button><button id="frontSnap" data-view="front">Front</button><button id="rearSnap" data-view="rear">Rear</button><button id="leftSnap" data-view="left">Left</button><button id="rightSnap" data-view="right">Right</button><button id="bottomSnap" data-view="bottom">Base</button></div>
+   <div id="hint"></div>
+  </div>
+  <button id="navhelp" title="Navigation settings" aria-label="Navigation settings">?</button>
+ </section>
+ <aside>
+  <section id="designPanel">
+   <div class="tabs"><button id="buildTab" aria-pressed="true">Build</button><button id="partsTab">Parts <small id="count"></small></button><button id="checkTab">Checks <b id="dot"></b></button></div>
+   <div id="editor"></div>
+  </section>
+  <section id="playPanel" hidden>
+   <div class="row between"><h2>Decks</h2><div class="row"><button class="outlined" id="midi">MIDI</button><button id="stopall">Pause all</button></div></div>
+   <div class="bank row"><small>Left</small><button data-layer="L" title="Left controls use deck A">A</button><button data-layer="C" title="Left controls use deck C">C</button><small>Right</small><button data-layer="R" title="Right controls use deck B">B</button><button data-layer="D" title="Right controls use deck D">D</button></div>
+   <div id="decks"></div>
+   <div class="section">
+    <h3>Crossfader</h3><div class="track"><b>A/C</b><input id="xfade" type="range" min="0" max="1" value=".5" step=".002" aria-label="Crossfader"><b>B/D</b></div>
+    <h3>Master <span id="level"></span></h3><input type="range" min="0" max="1" step=".01" id="master" aria-label="Master volume">
+   </div>
+   <p class="muted">Use the assigned controls on the model. Drag a record to scratch. Inspect locks the hardware while you navigate. Imported audio stays on this Mac.</p>
+   <button id="mapping" class="outlined full">View assignments</button>
+  </section>
+  <button id="price" title="View estimate"><span><small>Estimated cost</small><strong></strong></span><i data-i="right"></i></button>
+ </aside>
+</main>
+<dialog id="manual"><div class="row between"><h2>Navigate in 3D</h2><button data-close title="Close"><i data-i="close"></i></button></div>
+<label>Two-finger scroll<select id="gesture"><option value="orbit">Orbit</option><option value="pan">Pan</option><option value="zoom">Zoom</option></select></label>
+<label>Trackpad speed<input type="range" id="speed" min=".25" max="2" value="1" step=".05"></label>
+<p>Select a part to see its options. Double-click to look closer. Drag the cube to turn the instrument or click a face to see it straight on.</p>
+<p>In Design, use Move parts to drag a control. Hold ⌘ for 0.1 mm steps. In Play, use Inspect to avoid moving the controls while navigating.</p>
+<dl><dt>Orbit</dt><dd>Drag or Option + drag</dd><dt>Pan</dt><dd>Shift + drag</dd><dt>Zoom</dt><dd>Pinch or + / −</dd><dt>Find part</dt><dd>/</dd><dt>Fit</dt><dd>F</dd><dt>Back</dt><dd>Escape</dd><dt>Inspect in Play</dt><dd>I</dd></dl></dialog>
+<dialog id="popup"><div id="modalHead" class="row between"><h2></h2><button data-close title="Close"><i data-i="close"></i></button></div><div id="content"></div></dialog>
+<script type="module" src="app.js"></script></body></html>

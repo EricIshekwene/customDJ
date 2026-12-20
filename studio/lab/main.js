@@ -1,0 +1,549 @@
+import {createMidiEditor} from '../live/editor.js'
+import {DeckEngine} from '../web/audio.js'
+import {decks} from '../web/decks.js'
+import {estimate} from '../catalog/price.js'
+import {checkLayout,checkSwap,nearestFree} from '../catalog/fit.js'
+import {createStage} from './stage.js'
+import {verticalPanels} from '../catalog/panels.js'
+import {openings,layoutSVG} from './plate.js'
+import {indexCatalog,recipe,compile,roles,isSide,uv,panelPosition,validRoles,words,finishes,paints,locationName,compose,groups,editPart,addPart,removePart,round,validate,ref,mapping} from './project.js'
+import {$,esc,icon,on,press,money} from './icons.js'
+const read=async url=>{const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('Could not open '+url);return response.json()}
+const btn=(id,name,i='',style='outlined')=>'<button id="'+id+'" class="'+style+'">'+(i?icon(i):'')+esc(name)+'</button>'
+const opt=(key,label,active)=>'<option value="'+esc(key)+'" '+(active===key?'selected':'')+'>'+esc(label)+'</option>'
+const pill=(s,style='')=>'<span class="badge '+style+'">'+esc(s)+'</span>'
+const section=(name,body,action='',cls='')=>'<div class="section '+cls+'"><h3>'+esc(name)+action+'</h3>'+body+'</div>'
+const hint=s=>'<p class="info">'+esc(s)+'</p>'
+const thumb=id=>'<div class="thumb"><img loading="lazy" alt="" src="thumbs/'+esc(id)+'-hero.webp"></div>'
+const sourceLabel=d=>[d.brand,d.name].filter(Boolean).join(' ')
+const card=(id,title,sub,kind='grid',picture='')=>'<button class="card" id="'+esc(id)+'">'+(picture||'<div class="identity">'+icon(kind)+'</div>')+'<span><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></span>'+icon('right')+'</button>'
+const kindTitle=t=>({jog_wheel:'Jog wheel',performance_pad:'Performance pad',pitch_fader:'Tempo fader',led_meter:'LED meter'}[t]||words(t))
+const short=p=>words(p.id.split('.').at(-1)).replace('Ch1 ','Ch 1 ').replace('Ch2 ','Ch 2 ')
+const label=p=>p.original.label||p.original.capText||short(p.original)
+const size=p=>round(p.w)+' × '+round(p.d)+' mm'
+const typeIcon=t=>/jog|platter/.test(t)?'disc':/button|pad/.test(t)?'grid':/fader/.test(t)?'sliders':'target'
+const searchBox=placeholder=>'<input id="query" type="search" aria-label="Search" autocomplete="off" autofocus placeholder="'+esc(placeholder)+'">'
+const choices=(items,current)=>items.map(([key,text])=>opt(key,text,current)).join('')
+const has=(s,q)=>q.toLowerCase().trim().split(/\s+/).every(t=>s.toLowerCase().includes(t))
+let clock,sticky=false
+function toast(message,duration=2900,error=false){
+ clearTimeout(clock);$('status').hidden=false;$('status').className=error?'error':'';$('status').textContent=message
+ clock=setTimeout(()=>$('status').hidden=true,duration)
+}
+function fail(e){console.error(e);toast(e.message||String(e),5700,true)}
+function close(){$('popup').close()}
+function modal(heading,content,wide=false){
+ const d=$('popup')
+ d.className=wide?'wide':''
+ d.querySelector('h2').textContent=heading
+ $('content').innerHTML=content
+ if(!d.open)d.showModal()
+ d.scrollTop=0
+ $('query')?.focus()
+}
+function download(data,name){
+ const a=document.createElement('a'),url=typeof data==='string'?data:URL.createObjectURL(data)
+ a.href=url;a.download=name;a.click()
+ if(data instanceof Blob)setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+const blob=(s,type='application/json')=>new Blob([s],{type})
+function cache(k,def){try{return JSON.parse(localStorage.getItem('customdj.v3.'+k))??def}catch{return def}}
+function store(k,val){try{localStorage.setItem('customdj.v3.'+k,JSON.stringify(val));return true}catch{toast('Browser storage full. Export the design as JSON.',4500,true);return false}}
+const byPriority=['rane-performer','rane-four','ddj-flx4','cdj-3000','djm-s11','ddj-rev7','djm-a9','ddj-flx10','opus-quad']
+const order=id=>byPriority.includes(id)?byPriority.indexOf(id):999
+document.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i))
+document.querySelectorAll('[data-close]').forEach(el=>el.onclick=()=>el.closest('dialog').close())
+document.querySelectorAll('dialog').forEach(el=>el.addEventListener('click',e=>{
+ const b=el.getBoundingClientRect()
+ if(e.target===el&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))el.close()
+}))
+async function run(){
+ const [catalog,grades]=await Promise.all([read('catalog.json'),read('checks/index.json'),document.fonts.load('600 16px "Barlow Condensed"')])
+ const db=indexCatalog(catalog)
+ const devices=Array.from(db.devices.values()).filter(d=>catalog.shipped.includes(d.id)).sort((a,b)=>order(a.id)-order(b.id))
+ const engine=new DeckEngine(4),past=[],future=[]
+ let c=recipe(),d,fit,cost,cut,playing=false,moving=false,selected=null,tab='build',loading=false,filter='',sectionFilter='',bookmarks=cache('saved',[])
+ if(!Array.isArray(bookmarks))bookmarks=[]
+ const update=decks(engine,()=>stage.changed(),toast)
+ const stage=createStage(db,engine,{update,toast,select,move,drag:(x,y)=>toast('X '+x+'    Y '+y+' mm',700)})
+ for(const key of document.querySelectorAll('[data-layer]'))key.onclick=()=>{
+    const to=key.dataset.layer,wing=['L','C'].includes(to)?'L':'R'
+    engine.press('bank.'+wing+'.'+to)
+    stage.changed()
+ }
+ const nav=stage.nav
+ const midi=createMidiEditor({engine,getParts:()=>d?.parts||[],isPlaying:()=>playing,changed:()=>stage.changed(),notify:toast})
+ on('midi',()=>midi.open(selected))
+ const selectedPart=()=>d.parts.find(p=>p.id===selected)
+ const device=id=>db.devices.get(id)
+ const title=()=>d.title==='PERFORMER'?'Performer':d.title==='FOUR'?'Four':d.title
+ const available=id=>catalog.shipped.includes(id)
+ const modelName=id=>device(id)?.name||'Custom panel'
+ function preview(p){
+   const m=device(p.device)
+   if(!m.sheet)return thumb(m.id)
+   const i=m.parts.indexOf(p),rows=Math.ceil(m.parts.length/10)
+   if(i<0)return thumb(m.id)
+   return '<div class="thumb component"><div style="background-image:url(parts/'+esc(m.id)+'.webp);background-size:1000% '+(100*rows)+'%;background-position:'+(100*(i%10)/9)+'% '+(100*Math.floor(i/10)/Math.max(1,rows-1))+'%"></div></div>'
+ }
+ const currentPreset=()=>({id:c.base,name:title()})
+ function setMoving(v){
+   moving=v
+   stage.setMove(v);press('move',v)
+   if(v){const view=selectedPart()?.face||'top';nav.fit(view);toast('Drag a part to reposition it · ⌘ for fine steps')}
+ }
+ function select(id,focus=false){
+   selected=id;stage.select(id)
+   if(id&&focus)stage.focus(id)
+   if(!playing){tab='build';render(true)}else heading()
+ }
+ function heading(){
+  const p=selectedPart()
+  $('eyebrow').textContent=p?kindTitle(p.type):[d.brand,words(d.kind)].filter(Boolean).join('   /   ')
+  $('title').querySelector('h1').textContent=p?label(p):title()
+  $('summary').textContent=p?modelName(p.src.device)+'  ·  '+size(p):[round(d.width)+' × '+round(d.depth)+' mm',d.parts.length+' parts'].join('  ·  ')
+  $('inspect').disabled=!p
+ }
+ function mode(v){
+  if(!d||loading)return
+  if(v)engine._activate()
+  if(!v){$('stopall').click();engine.resetFx?.()}
+  playing=v;setMoving(false);stage.mode(v)
+  for(const key of ['navlock','playPanel'])$(key).hidden=!v
+  for(const key of ['designPanel','explode','move'])$(key).hidden=v
+  press('design',!v);press('play',v)
+  render()
+ }
+ async function apply(next,{reset=false,save=true,pick=selected,history=true}={}){
+  if(loading)return false
+  loading=true
+  try{
+   const clean=validate(db,next),result=compile(db,clean)
+   const layout=checkLayout(result),price=estimate(result),holes=openings(result)
+   if(!await stage.load(result,reset))return false
+   if(history&&d){past.push(c);if(past.length>60)past.shift();future.length=0}
+   c=clean;d=result;fit=layout;cost=price;cut={...holes,walls:verticalPanels(d)}
+   selected=d.parts.some(p=>p.id===pick)?pick:null
+   stage.select(selected)
+   if(save){
+    store('current',c)
+    if(location.hash&&!reset)window.history.replaceState(null,'',location.pathname)
+   }
+   if(reset){engine.banks={L:'L',R:'R'};tab='build';filter=sectionFilter='';setMoving(false)}
+   engine.banks.linkMixer=!d.parts.some(p=>/^mixer\.(?:ch|fader_ch)[34]/.test(p.role))
+   midi.refresh()
+   render(reset)
+   document.querySelector('header').inert=false
+   document.querySelector('main').inert=false
+   return true
+  }catch(e){fail(e);return false}finally{loading=false}
+ }
+ function edit(change,opts={}){
+  const next=structuredClone(c)
+  change(next)
+  return apply(next,opts)
+ }
+ async function replaceProject(next){
+   close()
+   if(playing)mode(false)
+   if(await apply(next,{reset:true,pick:null})&&location.hash)window.history.replaceState(null,'',location.pathname)
+ }
+ async function history(from,to){
+   if(!from.length||loading)return
+   const before=c,target=from.pop()
+   if(await apply(target,{reset:target.base!==c.base,history:false})){to.push(before)}else from.push(target)
+   $('undo').disabled=!past.length;$('redo').disabled=!future.length
+ }
+ function move(id,x,y){
+  const p=d.parts.find(p=>p.id===id)
+  if(!p||p.face!=='top'&&!d.custom)return
+  if(![x,y].every(Number.isFinite))return toast('Enter both coordinates in mm.')
+  const pos=panelPosition(d,p,x,y)
+  const adjusted={...p,...pos,moved:true}
+  const test=checkLayout(d,d.parts.map(q=>q===p?adjusted:q))
+  const issue=test.issues.find(i=>i.severity==='error'&&i.ids.includes(id))
+  if(issue){toast(issue.message,4400,true);select(id);return}
+  edit(z=>editPart(z,id,pos),{pick:id})
+ }
+ function activateTab(name){
+   tab=name
+   if(name==='build'){selected=null;stage.select(null)}
+   render(true)
+ }
+ function render(scroll=false){
+  heading()
+  $('undo').disabled=!past.length;$('redo').disabled=!future.length
+  $('count').textContent=d.parts.length
+  $('price').querySelector('strong').textContent=money(cost.low)+' – '+money(cost.high)
+  $('dot').className=fit.ok?(fit.issues.some(i=>i.severity==='warning')||grades[d.id]?.status!=='checked'?'warn':''):'error'
+  for(const k of ['build','parts','check'])press(k+'Tab',k===tab)
+  if(playing)return
+  const host=$('editor'),prev=host.scrollTop
+  if(tab==='parts')partsList(host)
+  else if(tab==='check')checks(host)
+  else if(selectedPart())inspector(host,selectedPart())
+  else dashboard(host)
+  host.scrollTop=scroll?0:prev
+ }
+ function swatches(items,active){
+  return '<div class="swatches">'+Object.entries(items).map(([name,color])=>'<button title="'+name+'" aria-label="'+name+'" aria-pressed="'+(name===active)+'" style="--c:'+(color||'conic-gradient(#f06463,#f9d35e,#4bd2b3,#4981f7,#b885e8,#f06463)')+'"></button>').join('')+'</div>'
+ }
+ function colors(host,apply){
+   host.querySelectorAll('.swatches button').forEach(el=>el.onclick=()=>apply(el.title))
+ }
+ function dashboard(host){
+  const defaults=[['Platter','jog','jog_wheel','Record, grip & display'],['Mixer knobs','mixer','knob','Profiles & finishes'],['Performance pads','pads','performance_pad','Lighting & hot cues'],['Faders','faders','channel_fader','Caps & travel'],['Transport','pads','button','Playback controls'],['Displays','lens','display','Screen assignment'],['Tempo fader','faders','pitch_fader','Pitch range']]
+  const hits=[]
+  for(const [name,pic,type,sub] of defaults){
+    const p=d.parts.find(p=>p.id==='mixer.ch1_high'&&type==='knob')||d.parts.find(p=>p.type===type&&p.face==='top')
+    if(p&&hits.length<4)hits.push({name,pic,type,sub,p})
+  }
+  const sourceCount=new Set(d.parts.map(p=>p.src.device)).size
+  host.innerHTML='<div class="dashboard">'+section('Starting point',
+   card('starter',title(),d.custom?sourceCount+' source models':(d.brand||'')+' · '+words(d.kind),'grid',d.custom?'':thumb(d.id)).replace('class="card"','class="card outlined"')+
+   '<div class="two">'+btn('presets','Presets','grid')+btn('sections','Combine','build')+'</div>',btn('blank','Start blank','','link'))+
+  section('Faceplate',swatches(finishes,c.finish)+(d.custom?btn('dimensions','Resize chassis','edit','link'):''),'<small>'+esc(c.finish)+'</small>')+
+  section('Components','<div class="shortcuts">'+hits.map(({name,pic,sub,p},i)=>card('quick'+i,name,sub,typeIcon(p.type),d.id==='rane-performer'&&!p.swapped?'<img alt="" src="progress/'+pic+'.jpg">':preview(p.src))).join('')+'</div>'+(!hits.length?hint('Add individual controls or combine a deck and mixer to get started.'):'')+btn('addMain','Add a part','plus','primary full'),btn('allparts','View all','','link'),'jumpSection')+'</div>'
+  on('presets',presets);on('starter',presets);on('sections',()=>sections());on('blank',()=>dimensions(false));if(d.custom)on('dimensions',()=>dimensions(true))
+  on('allparts',()=>activateTab('parts'));on('addMain',()=>browse())
+  colors(host,x=>edit(z=>z.finish=x))
+  hits.forEach(({p},i)=>on('quick'+i,()=>select(p.id,true)))
+ }
+ function inspector(host,p){
+  const orig=p.original,src=p.src,top=p.face==='top',canMove=top||d.custom
+  const assign=validRoles(src)
+  const changed=!!c.edits[p.id]
+  const metadata=('<dl><dt>Footprint</dt><dd>'+size(p)+'</dd><dt>Face</dt><dd>'+esc(locationName(p))+'</dd>'+(p.travel?'<dt>Travel</dt><dd>'+round(p.travel)+' mm</dd>':'')+'</dl>')
+  const built=section(kindTitle(p.type),'<div class="card outlined">'+preview(src)+'<span><strong>'+esc(modelName(src.device))+'</strong><small>'+esc(short(src))+'</small></span></div>'+metadata+btn('swap','Swap part','swap','accent full')+
+   (p.swapped?hint('Original part from '+modelName(orig.device)+'. Its assignment stays with this position.'):'')+
+   (src.device==='rane-performer'&&p.type==='jog_wheel'?'<div class="two" style="margin-top:10px">'+btn('display','Jog display')+btn('layers','Layers')+'</div>':''),
+   btn('overview','All controls','left','link'))
+  const customize=section('Finish',swatches(paints,p.paint),'<small>'+esc(p.paint)+'</small>')+
+    (assign.length>1?section('Playback','<select id="editRole" class="full" aria-label="Assigned function">'+choices(assign,p.role)+'</select>',p.role?btn('midiEdit','MIDI','','link'):''):'')+
+    (canMove?section('Position','<div class="two">'+['x','y'].map((k,i)=>'<label>'+(top?k.toUpperCase():i?'Down':isSide(p)?'Depth':'Across')+' <input aria-label="'+k.toUpperCase()+' position" type="number" step=".1" id="'+k+'Pos" value="'+round(uv(p)[i])+'"></label>').join('')+'</div><div class="two" style="margin-top:10px">'+btn('applyPos','Apply')+btn('findSpace','Find space')+'</div><p class="muted" style="margin-top:8px">'+(top?'Millimetres from the top left.':(isSide(p)?'Depth from the rear edge.':'Across from the left edge as seen from above.')+' Down from the top, in mm.')+' Use Move parts to drag on the panel.</p>',btn('toMove',moving?'Finish moving':'Move parts','move','link')):'')+
+    '<div class="row between">'+(changed?btn('revert','Restore','undo','link'):'')+(canMove?btn('duplicate','Duplicate','copy','link'):'')+btn('delete','Remove','trash','danger')+'</div>'
+  host.innerHTML='<div class="inspector"><div>'+built+'</div><div>'+customize+'</div></div>'
+  on('overview',()=>{if(nav.detail)nav.back();activateTab('build')})
+  on('swap',()=>browse(p))
+  if($('display')){on('display',()=>stage.focus(p.id,'display'));on('layers',()=>stage.focus(p.id,'layers'))}
+  colors(host,col=>edit(z=>editPart(z,p.id,{paint:col})))
+  if($('midiEdit'))on('midiEdit',()=>midi.open(p.id))
+  if($('editRole'))$('editRole').onchange=e=>edit(z=>editPart(z,p.id,{role:e.target.value}))
+  if(canMove){
+    on('applyPos',()=>move(p.id,Number($('xPos').value),Number($('yPos').value)))
+    on('findSpace',()=>{
+      const pos=nearestFree(d,p,Number($('xPos').value),(top?1:-1)*Number($('yPos').value))
+      if(pos)move(p.id,...uv({...p,...pos}).map(round));else toast('No space available on this panel.')
+    })
+    on('toMove',()=>{setMoving(!moving);render()})
+    on('duplicate',()=>insert(p.src))
+  }
+  if(changed)on('revert',()=>edit(z=>delete z.edits[p.id]))
+  on('delete',()=>{if(nav.detail)nav.back();edit(z=>removePart(z,p),{pick:null});toast('Part removed · Undo to restore')})
+ }
+ function matchPart(p,q){return has([p.id,p.name,p.label,p.capText,p.type,p.face,p.section,modelName(p.src.device),locationName(p),roles[p.role],short(p.src)].join(' ').replaceAll('_',' '),q)}
+ function partsList(host){
+  host.innerHTML='<div class="section"><div class="row"><input type="search" id="partsSearch" placeholder="Filter parts" aria-label="Filter parts" value="'+esc(filter)+'">'+btn('add','Add','plus','primary')+'</div><select aria-label="Part type" id="partType" class="full">'+choices([['','All types'],...Array.from(new Set(d.parts.map(p=>p.type))).sort().map(k=>[k,kindTitle(k)])],sectionFilter)+'</select><div id="partList"></div></div>'
+  const draw=()=>{
+   const parts=d.parts.filter(p=>(!sectionFilter||p.type===sectionFilter)&&matchPart(p,filter))
+   $('partList').innerHTML=parts.map((p,i)=>card('instance'+i,label(p),locationName(p)+' · '+modelName(p.src.device),typeIcon(p.type),preview(p.src))).join('')||hint('No parts match this filter.')
+   parts.forEach((p,i)=>on('instance'+i,()=>select(p.id,true)))
+  }
+  on('add',()=>browse());$('partType').onchange=e=>{sectionFilter=e.target.value;draw()};$('partsSearch').oninput=e=>{filter=e.target.value;draw()};draw()
+ }
+ function checks(host){
+  const g=grades[d.id],issues=fit.issues,actions=new Set(d.parts.map(p=>p.role)),mapped=d.parts.filter(p=>p.role).length
+  const miss=['left','right'].filter(side=>actions.has('deck_'+side+'.jog')&&!actions.has('deck_'+side+'.start_stop'))
+  const omitted=[cut,...cut.auxiliary,...cut.walls].flatMap(q=>q.skipped)
+  const physical=!d.custom&&g?section('Source model','<p class="muted">'+esc(sourceLabel(d))+' · '+g.mapped+' / '+g.controls+' mapped</p>'+
+   '<dl>'+g.views.map(v=>'<dt>'+esc(v.name)+' · '+v.points+' points</dt><dd>'+round(v.rmsPx)+' px '+(v.passed?'✓':'· review')+'</dd>').join('')+'</dl>'+
+   '<p class="muted">'+esc([...(g.issues??[]),...(g.notes??[])].join(' · '))+'</p>'+hint('Checks apply to the original preset. Material likeness and physical fit need separate evidence.'),
+   pill(g.viewsPassed+' / '+g.viewsRequired+' views',g.status==='checked'?'':'amber')):''
+  host.innerHTML=section('Layout',hint('Checks use swept control footprints. Unchanged source overlaps are preserved.')+issues.slice(0,20).map((issue,i)=>'<div class="notice">'+esc(issue.message)+(issue.ids?.length?btn('issue'+i,'Inspect','','link'):'')+'</div>').join('')+(issues.length>20?'<small>'+ (issues.length-20)+' additional notes</small>':''),
+   pill(fit.ok?'No new overlaps':'Needs attention',fit.ok?'':'red'))+
+   section('Panel study','<p class="muted">'+panelSummary()+'</p>'+(omitted.length?hint(omitted.length+' openings omitted. '+omitted.slice(0,5).join(', ')+(omitted.length>5?'…':'')):'')+btn('plateReport','Open layout report','right','link'))+
+   section('Playback','<p class="muted">'+mapped+' controls assigned · '+(d.parts.length-mapped)+' visual</p>'+miss.map(k=>hint('Add a play button for deck '+(k==='left'?'A':'B')+'.')).join('')+btn('routes','View assignments','right','link'))+
+   physical+section('Library',btn('quality','Review all models','grid','outlined full')+'<a href="review.html" class="reportlink">Assembly gallery and inspection results ↗</a>')
+  on('plateReport',plateReport);on('routes',bindings);on('quality',quality)
+  issues.slice(0,20).forEach((q,i)=>{if($('issue'+i))on('issue'+i,()=>select(q.ids[0],true))})
+ }
+ function presets(){
+  modal('Choose a preset',searchBox('Search 62 models by name or manufacturer')+'<div class="pills" id="categories"></div><div id="results" class="tiles"></div><p class="muted">Choose a starting point. All devices are independent models inspired by the original hardware. Open Checks to see measurement coverage.</p>',true)
+  let key='All'
+  const categories=['All','Saved','Hybrids','Controller','Mixer','Player','Standalone','Turntable']
+  function draw(){
+   const saved=key==='Saved',query=$('query').value
+   if(key==='Hybrids'){
+    const cards=[['rig-io','Club rig','Two players, mixer and 26 ports'],['split-decks','Split decks','Performer, S11 and Four'],['motor-four','Motorized Four','Performer platters on a Four']].filter(a=>has(a.join(' '),query))
+    $('results').innerHTML=cards.map(([id,name,detail],i)=>'<button id="mix'+i+'" class="choice"><div class="thumb"><img src="progress/'+id+'-hero.jpg" alt=""></div><span><strong>'+name+'</strong><small>'+detail+'</small></span></button>').join('')||hint('No matching hybrids.')
+    cards.forEach(([id],i)=>on('mix'+i,async()=>replaceProject(await read('examples/'+id+'.json'))))
+    return
+   }
+   const list=(saved?bookmarks:devices).filter(p=>has(saved?p.name:sourceLabel(p),query)&&(saved||key==='All'||key.toLowerCase()===p.kind))
+   $('results').innerHTML=list.map((p,i)=>{
+     const id=saved?p.base:p.id
+     const g=grades[id]
+     return '<button class="choice" id="choice'+i+'">'+(id==='custom'?'<div class="thumb">'+icon('build')+'</div>':thumb(id))+'<span><strong>'+esc(p.name)+'</strong><small>'+esc(saved?modelName(id):[p.brand,words(p.kind)].join(' · '))+'</small></span><div class="meta">'+(saved?'Saved design':p.parts.length+' parts · '+(g?.status==='checked'?'3 views checked':g?.status==='failed'?'Check issues':'In review'))+'</div></button>'
+   }).join('')||hint(saved?'No saved presets match. Use Save to keep a copy here.':'No matching instruments.')
+   list.forEach((p,i)=>on('choice'+i,()=>replaceProject(saved?p:recipe(p.id))))
+   $('results').scrollTop=0
+  }
+  $('categories').innerHTML=categories.map(x=>btn('cat'+x,x,'','')).join('')
+  categories.forEach(k=>on('cat'+k,()=>{key=k;categories.forEach(v=>press('cat'+v,k===v));draw()}))
+  press('catAll',true)
+  $('query').oninput=draw;draw()
+ }
+ function sections(initial){
+  let slots=initial||[{device:'cdj-3000',section:'Whole panel',side:'L'},{device:'djm-s11',section:'Whole panel',side:''},{device:'cdj-3000',section:'Whole panel',side:'R'}]
+  const board=()=>compose(db,slots)
+  modal('Combine sections','<p>Choose the panels from left to right. Controls keep their original size on a new shared faceplate. Front and rear connectors stay with the source devices.</p><div id="slots"></div><div class="row between">'+btn('another','Add section','plus')+btn('demo','Club layout','','link')+'</div><div id="sectionResult"></div>'+btn('assemble','Create layout','build','primary full'),true)
+  const options=devices.map(x=>[x.id,sourceLabel(x)])
+  function draw(){
+   $('slots').innerHTML=slots.map((p,i)=>'<div class="slot"><div class="thumb"><img src="thumbs/'+p.device+'-hero.webp" alt=""></div><select id="dev'+i+'" aria-label="Source '+(i+1)+'">'+choices(options,p.device)+'</select><select id="sect'+i+'" aria-label="Section '+(i+1)+'">'+choices(groups(device(p.device)).map(([k,a])=>[k,k+' · '+a.length]),p.section)+'</select><select id="side'+i+'" aria-label="Deck '+(i+1)+'">'+choices([['','Auto'],['L','Deck A'],['R','Deck B'],['C','Deck C'],['D','Deck D']],p.side)+'</select>'+btn('drop'+i,'','close','')+'</div>').join('')
+   slots.forEach((p,i)=>{
+    $('dev'+i).onchange=e=>{p.device=e.target.value;p.section='Whole panel';draw()}
+    $('sect'+i).onchange=e=>{p.section=e.target.value;draw()}
+    $('side'+i).onchange=e=>{p.side=e.target.value;draw()}
+    $('drop'+i).title='Remove section';$('drop'+i).disabled=slots.length===1
+    on('drop'+i,()=>{slots.splice(i,1);draw()})
+   })
+   $('another').disabled=slots.length>=6
+   try{
+    const config=board(),result=compile(db,config),status=checkLayout(result)
+    $('sectionResult').innerHTML=hint(config.extra.length+' parts · '+config.size.join(' × ')+' mm · '+(status.ok?'No new overlaps':status.issues.find(q=>q.severity==='error').message))
+    $('assemble').disabled=!status.ok
+   }catch(e){$('sectionResult').innerHTML=hint(e.message);$('assemble').disabled=true}
+  }
+  on('another',()=>{slots.push({device:'ddj-flx4',section:'Left deck',side:''});draw()})
+  on('demo',()=>sections());on('assemble',()=>replaceProject(board()))
+  draw()
+ }
+ function dimensions(resize){
+  let z=resize?structuredClone(c):recipe('custom')
+  modal(resize?'Resize chassis':'Start with a blank panel','<p>Dimensions are in millimetres. Height is measured from the desk to the faceplate.</p>'+['Width','Depth','Height'].map((name,i)=>'<label>'+name+'<input id="dim'+i+'" type="number" value="'+z.size[i]+'" min="'+[180,160,28][i]+'" max="'+[1800,850,185][i]+'" step="0.1"></label>').join('')+'<p id="invalid" class="danger"></p>'+btn('confirmSize',resize?'Apply size':'Create panel','build','primary full'))
+  on('confirmSize',()=>{
+   z.size=z.size.map((_,i)=>Number($('dim'+i).value))
+   const bad=z.size.findIndex((_,i)=>!$('dim'+i).checkValidity()||!$('dim'+i).value)
+   if(bad>=0){$('invalid').textContent='Choose '+$('dim'+bad).min+'–'+$('dim'+bad).max+' mm for this dimension.';return}
+   const result=checkLayout(compile(db,z))
+   if(!result.ok){$('invalid').textContent=result.issues[0].message;return}
+   replaceProject(z)
+  })
+ }
+ async function insert(src){
+  const pos=nearestFree(d,{...src,id:'__pending'},(isSide(src)?d.depth:d.width)/2,src.face==='top'?d.depth/2:-d.height*.45)
+  if(!pos){toast('No free space. Move or remove a part, or start a larger panel.',4400,true);return}
+  const next=structuredClone(c)
+  const role=mapping(src,device(src.device))
+  const uid=addPart(next,src,pos.x,pos.y,role,'','',pos.z)
+  const compiled=compile(db,next),report=checkLayout(compiled)
+  if(!report.ok){toast(report.issues[0].message,4000,true);return}
+  close();tab='build'
+  if(await apply(next,{pick:uid})){select(uid);setMoving(true)}
+ }
+ function browse(target){
+  const swap=!!target
+  const options=devices.flatMap(d=>d.parts).filter(p=>available(p.device)&&(swap?p.type===target.type&&p.face===target.face:d.custom||p.face==='top')).sort((a,b)=>order(a.device)-order(b.device))
+  const types=[...new Set(options.map(p=>p.type))].sort()
+  const sources=devices.filter(d=>options.some(p=>p.device===d.id))
+  modal(swap?'Swap '+kindTitle(target.type).toLowerCase():'Add a part',searchBox('Find a control, model or style')+'<div class="row filter"><select aria-label="Source model" id="source">'+choices([['','All models'],...sources.map(d=>[d.id,sourceLabel(d)])])+'</select>'+
+   (swap?'<label><input type="checkbox" id="fitsOnly"> Fits only</label>':'<select aria-label="Category" id="category">'+choices([['','All part types'],...types.map(k=>[k,kindTitle(k)])])+'</select>')+
+   '</div>'+(!swap&&d.custom?'<div id="faces" class="pills">'+['top','front','rear','left','right'].map(k=>btn('face-'+k,words(k),'','')).join('')+'</div>':'')+'<label class="toggle"><input type="checkbox" id="exact"> Show each individual control</label><p class="muted" id="listInfo"></p><div id="results"></div>',true)
+  let face=target?.face||'top'
+  function draw(){
+    if($('faces'))for(const k of ['top','front','rear','left','right']){
+      press('face-'+k,k===face)
+      on('face-'+k,()=>{face=k;$('category').value='';$('source').value='';draw()})
+    }
+    const query=$('query').value,dev=$('source').value,type=$('category')?.value
+    const exact=$('exact').checked||!!dev||query.trim().length>1, used=new Set()
+    const matches=options.filter(p=>p.face===face&&(!dev||p.device===dev)&&(!type||p.type===type)&&has([p.name,kindTitle(p.type),short(p),p.style,sourceLabel(device(p.device)),p.label,p.id,locationName(p)].join(' '),query)).filter(p=>{
+       const key=[p.device,p.template||p.id,p.face].join('/')
+       if(exact)return true
+       if(used.has(key))return false
+       used.add(key);return true
+    })
+    const results=matches.map(p=>({p,test:swap?checkSwap(d,target.id,p):null})).filter(({test})=>!$('fitsOnly')?.checked||test.ok)
+    if(swap){
+      const score=p=>Math.abs(Math.log(p.w/target.w))+Math.abs(Math.log(p.d/target.d))+(p.id===target.src.id?0:.06)
+      results.sort((a,b)=>Number(b.test.ok)-Number(a.test.ok)||score(a.p)-score(b.p))
+    }
+    $('listInfo').textContent=results.length+' options'+(swap?' · Target '+size(target)+' · '+(roles[target.role]||'Visual only'):' · Place at full size, then drag to adjust')
+    const host=$('results');host.replaceChildren()
+    let offset=0
+    function more(){
+     $('loadmore')?.remove()
+     for(const {p,test} of results.slice(offset,offset+45)){
+      const b=document.createElement('button'),problem=test?.issues.find(q=>q.severity==='error')
+      b.className='card donor'
+      const status=swap?(problem?pill('Blocked','red'):target.src===p?pill('Current'):pill('Fits layout')):icon('plus')
+      b.innerHTML=preview(p)+'<span><strong>'+esc(modelName(p.device))+' · '+esc(short(p))+'</strong><small>'+esc(locationName(p))+' · '+esc(kindTitle(p.type)+' · '+size(p)+(p.travel?' · '+p.travel+' mm travel':''))+'</small><small>'+esc(problem?.message||p.name)+'</small></span>'+status
+      b.setAttribute('aria-disabled',problem?'true':'false')
+      b.onclick=async()=>{
+       if(problem)return
+       if(!swap){close();insert(p);return}
+       close()
+       const patch=p===target.original?{device:undefined,part:undefined}:ref(p)
+       if(await edit(z=>editPart(z,target.id,patch))){
+         stage.focus(target.id);toast('Swapped to '+modelName(p.device)+' · '+roles[target.role])
+       }
+      }
+      host.append(b)
+     }
+     offset+=45
+     if(offset<results.length){host.insertAdjacentHTML('beforeend',btn('loadmore','Show more','plus'));on('loadmore',more)}
+    }
+    if(results.length)more();else host.innerHTML=hint('No matches. Try another model or filter.')
+    host.scrollTop=0
+  }
+  $('exact').onchange=draw;$('query').oninput=draw;$('source').onchange=draw;$(swap?'fitsOnly':'category').onchange=draw;draw()
+ }
+ function find(){
+  modal('Find a part',searchBox('Try jog, pitch, pads or XLR')+'<div id="results"></div>')
+  const q=$('query')
+  function draw(){
+   const results=d.parts.filter(p=>matchPart(p,q.value)).sort((a,b)=>Number(!!b.role)-Number(!!a.role))
+   $('results').innerHTML=results.map((p,i)=>card('match'+i,label(p),locationName(p)+' · '+modelName(p.src.device)+' · '+roles[p.role],typeIcon(p.type))).join('')||hint('No matching parts.')
+   results.forEach((p,i)=>on('match'+i,()=>{close();if(playing&&!nav.locked)$('navlock').click();select(p.id,true)}))
+   $('results').scrollTop=0
+  }
+  q.oninput=draw;q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('match0')?.click()}if(e.key==='ArrowDown'){e.preventDefault();$('match0')?.focus()}}
+  $('results').onkeydown=e=>{if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();(e.key==='ArrowUp'?e.target.previousElementSibling||q:e.target.nextElementSibling)?.focus()}}
+  draw()
+ }
+ function bindings(){
+  modal('Playback assignments','<p>Choose a control to edit its assignment in Design. This pauses all decks.</p><div id="results"></div>')
+  const active=d.parts.filter(p=>!!p.role)
+  $('results').innerHTML=active.map((p,i)=>card('binding'+i,roles[p.role],modelName(p.src.device)+' · '+label(p),typeIcon(p.type))).join('')||hint('No controls assigned yet.')
+  active.forEach((p,i)=>on('binding'+i,()=>{close();mode(false);select(p.id,true)}))
+ }
+ function quality(){
+  const checked=devices.filter(m=>grades[m.id]?.status==='checked')
+  modal('Model checks','<p>'+checked.length+' of '+devices.length+' presets passed three reference views. Target RMS below 5 pixels on renders and 10 pixels on photos. These checks measure position, not material accuracy.</p>'+searchBox('Filter models')+'<div id="results"></div>')
+  function draw(){
+   const list=devices.filter(m=>has(sourceLabel(m),$('query').value))
+   $('results').innerHTML=list.map((m,i)=>{
+    const g=grades[m.id]
+    return card('grade'+i,m.name,(g?.mapped||0)+' parts · '+(g?.viewsPassed||0)+'/3 views · '+(g?.status==='checked'?'Checked':g?.status==='failed'?'Issues':'In review'),'grid',thumb(m.id))
+   }).join('')
+   list.forEach((m,i)=>on('grade'+i,()=>grade(m)))
+  }
+  $('query').oninput=draw;draw()
+ }
+ function grade(m){
+  const g=grades[m.id]
+  modal(m.name+' checks',!g?hint('Awaiting inspection'):('<p>'+g.mapped+' / '+g.controls+' mapped controls. '+g.viewsPassed+' of 3 reference checks passed.</p>'+g.views.map(v=>'<div class="notice"><div class="row between"><b>'+esc(v.name)+'</b>'+pill(v.passed?'Passed':'Review',v.passed?'':'amber')+'</div><p>'+v.points+' landmarks · '+v.rmsPx+' px RMS · '+v.limitPx+' px target'+(v.p90mm?' · p90 '+v.p90mm+' mm':'')+'</p></div>').join('')+
+   hint([...(g.issues||[]),...(g.notes||[])].join(' ')||'Landmark checks passed. Materials, alignment beyond tested landmarks and production fit remain unverified.')+
+   '<div class="row between">'+btn('backQuality','All models','left','link')+btn('openPreset','Load preset','grid','primary')+'</div>'))
+  if(g){on('backQuality',quality);on('openPreset',()=>replaceProject(recipe(m.id)))}
+ }
+ function panelSummary(){
+   const aux=cut.auxiliary,all=[cut,...aux,...cut.walls],holes=all.flatMap(q=>q.holes)
+   const second=aux.length?' · '+aux.map(q=>q.holes.length).join(' + ')+' on raised panels':''
+   return cut.holes.length+' main openings'+second+(cut.walls.length?' · '+cut.walls.flatMap(w=>w.holes).length+' on walls':'')+' · '+holes.filter(a=>a.est).length+' estimated · '+all.flatMap(q=>q.shared).length+' shared mounts'
+ }
+ function plateReport(){
+  const plans=[cut,...cut.auxiliary,...cut.walls],svg=plans.map((plan,i)=>layoutSVG(i?plan:d,plan))
+  modal('Panel study','<p>'+panelSummary()+'</p>'+hint('Blue indicates estimated geometry. Verify shaft, wiring and internal clearances before fabrication.')+
+  plans.map((q,i)=>'<div class="section"><h3>'+(q.face?words(q.face)+' wall · outside view':i?'Raised panel '+i+' · '+q.angle+'°':'Main panel')+'</h3>'+
+   svg[i].replace('<svg ','<svg style="display:block;width:100%;height:auto" ')+
+   hint(q.holes.length+' openings · '+q.holes.filter(a=>a.est).length+' estimated · '+q.skipped.length+' omitted')+
+   q.unresolved.map(a=>'<p>'+esc(a.id+' · '+a.reason)+'</p>').join('')+
+   (q.shared.length?'<details><summary>'+q.shared.length+' shared mounts</summary>'+q.shared.map(a=>'<p>'+esc(a.id+' → '+a.host+' · '+a.reason)+'</p>').join('')+'</details>':'')+
+   btn('savePlate'+i,'Download layout SVG','download','outlined full')+'</div>').join(''),true)
+  svg.forEach((s,i)=>on('savePlate'+i,()=>download(blob(s,'image/svg+xml'),'CustomDJ-'+(plans[i].face||(i?'raised-'+i:'main'))+'.svg')))
+ }
+ function named(save){
+   modal(save?'Save preset':'Rename design','<label>Name <input id="name" value="'+esc(title().slice(0,74)+(save?' copy':''))+'" maxlength="80" autofocus></label>'+
+   (save?'<p>Saved in this browser. Use Export for a portable copy.</p>':'')+'<p id="nameHint"></p>'+btn('nameIt',save?'Save preset':'Rename','save','primary full'))
+   const input=$('name');input.select()
+   on('nameIt',()=>{
+    const name=input.value.trim()
+    if(!name)return
+    if(save&&bookmarks.some(p=>p.name===name)){$('nameHint').textContent='That name is already saved. Choose a different name.';return}
+    if(save){
+     const list=[{...c,name},...bookmarks]
+     if(!store('saved',list))return
+     bookmarks=list;toast('Saved in Presets → Saved')
+    }
+    close();edit(z=>z.name=name)
+   })
+   input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('nameIt').click()}}
+ }
+ function pricing(){
+  modal('Estimated cost','<p>'+esc(cost.note)+'</p><h2>'+money(cost.low)+' – '+money(cost.high)+'</h2><dl>'+cost.lines.map(l=>'<dt>'+esc(l.label)+(l.count>1?' × '+l.count:'')+'</dt><dd>'+money(l.total)+'</dd>').join('')+'</dl>'+hint('Small-batch planning estimate based on the project cost table dated '+cost.asOf+'. No orders or payments.')+(cost.unpriced.length?'<p>Excluded parts</p><p>'+esc(cost.unpriced.join(', '))+'</p>':''))
+ }
+ function exports(){
+  modal('Export design','<p>Current design</p><div class="stack">'+btn('json','Save editable design · JSON','save')+btn('mesh','Save assembled model · GLB','stack')+btn('shot','Save image · PNG','download')+
+   '<label class="file outlined">Open a design<input type="file" hidden accept=".json" id="import"></label></div><p>Panel study</p><div class="stack">'+btn('plate','Inspect layout · SVG','grid')+btn('cad','Export chassis · STEP','download')+(cut.walls.some(w=>w.holes.length)?btn('walls','Export walls · STEP','download'):'')+(cut.auxiliary.length?btn('displays','Export raised panels · STEP','download'):'')+'</div>'+hint('The STEP study covers a concept shell and main panel. '+panelSummary()+'. '+[cut,...cut.auxiliary,...cut.walls].flatMap(q=>q.skipped).length+' unresolved. Verify all dimensions before fabrication.')+
+   '<p id="notice">GLB includes the current geometry with static demo screens. Audio and track names stay private.</p>')
+  const name='CustomDJ-'+c.base
+  on('json',()=>download(blob(JSON.stringify(c,null,2)),name+'.json'))
+  on('shot',()=>download(stage.picture(),name+'.png'))
+  on('plate',plateReport)
+  const status=$('notice')
+  async function task(button,fn,ext){
+   const b=$(button),html=b.innerHTML
+   b.disabled=true;b.textContent='Building '+ext.toUpperCase()+'…'
+   try{const data=await fn();download(data,name+(button==='displays'?'-displays':button==='walls'?'-walls':'')+'.'+ext);status.textContent='Exported '+Math.ceil(data.size/1024)+' KB.'}catch(e){status.textContent=e.message}finally{b.disabled=false;b.innerHTML=html}
+  }
+  on('mesh',()=>task('mesh',()=>stage.export(),'glb'))
+  for(const key of ['cad','displays','walls'])if($(key))on(key,()=>task(key,async()=>{
+    const res=await fetch(key==='cad'?'api/step':key==='walls'?'api/wall-step':'api/display-step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)})
+    if(!res.ok)throw Error(res.status===501||res.status===404?'Launch Open Builder V3.command to enable local CAD export.':(await res.text()).slice(0,240))
+    return res.blob()
+  },'step'))
+  $('import').onchange=async e=>{
+   const f=e.target.files[0]
+   if(!f)return
+   try{
+    if(f.size>1048576)throw Error('This file is too large.')
+    const next=validate(db,JSON.parse(await f.text()))
+    await replaceProject(next)
+   }catch{status.textContent='Choose a valid CustomDJ V3 design file.'}
+  }
+ }
+ on('buildTab',()=>activateTab('build'));on('partsTab',()=>activateTab('parts'));on('checkTab',()=>activateTab('check'))
+ on('design',()=>mode(false));on('play',()=>mode(true));on('mapping',bindings)
+ on('save',()=>named(true));on('export',exports);on('price',pricing);on('title',()=>named(false))
+ on('undo',()=>history(past,future));on('redo',()=>history(future,past))
+ on('explode',()=>{setMoving(false);stage.explode()})
+ on('move',()=>{setMoving(!moving);render()});on('inspect',()=>stage.focus(selected))
+ on('jump',find)
+ on('expand',()=>{const v=document.body.classList.toggle('focus');$('expand').title=v?'Show editor':'Focus view';$('expand').innerHTML=icon(v?'close':'expand')})
+ for(const el of $('views').children)el.onclick=()=>{if(el.dataset.view!=='top')setMoving(false);nav.fit(el.dataset.view)}
+ on('returnView',()=>nav.back());on('fit',()=>{setMoving(false);nav.fit();select(null)})
+ on('plus',()=>nav.zoom(1.27));on('minus',()=>nav.zoom(1/1.27))
+ window.addEventListener('keydown',e=>{
+  if(!d||loading||document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}
+  if(e.key==='Escape'){
+   if(nav.detail)nav.back()
+   else if(moving){setMoving(false);render()}
+   else if(selected)select(null)
+   else if(document.body.classList.contains('focus'))$('expand').click()
+   else nav.fit()
+  }
+  if(e.key===' '&&playing&&e.target===document.body){e.preventDefault();$('stopall').click()}
+ })
+ const club=()=>compose(db,[{device:'cdj-3000',section:'Whole panel',side:'L'},{device:'djm-s11',section:'Whole panel',side:''},{device:'cdj-3000',section:'Whole panel',side:'R'}])
+ async function launch(first){
+   const [path,key]=location.hash.slice(1).split('/')
+   let config=first?cache('current',recipe()):c
+   if(path==='preset'&&available(key))config=recipe(key)
+   if(path==='club')config=club()
+   if(path==='rig')config=await read('examples/rig-io.json')
+   if(['split-decks','motor-four'].includes(path))config=await read('examples/'+path+'.json')
+   if(path==='blank')config=recipe('custom')
+   if(!await apply(config,{reset:true,save:!first,history:!first,pick:null}))await apply(recipe(),{reset:true,history:false,save:false})
+   if(path==='library')presets()
+   if(path==='parts')browse()
+   if(path==='quality')quality()
+   if(path==='combine')sections()
+   if(path==='part'&&d.parts.some(p=>p.id===key))select(key,true)
+   if(path==='view'&&$(key+'Snap')?.dataset.view)$(key+'Snap').click()
+ }
+ window.addEventListener('hashchange',()=>launch(false))
+ await launch(true)
+}
+run().catch(e=>{$('busy').hidden=true;fail(e)})

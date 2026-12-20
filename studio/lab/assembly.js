@@ -1,0 +1,342 @@
+import * as T from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
+import {paints,finishes,bankRole,sideOf,sides} from './project.js'
+import {chassis,plate} from './plate.js'
+export const label=o=>o.userData.name||o.name
+const std=new GLTFLoader()
+const v2='rane-performer'
+const layer={ 'Acrylic disc':93,'Grooved surface':93,'Cue sticker':107,'Slip ring':52,'Fixed bezel':9,LCD:21,Aperture:37,Lens:62 }
+function release(root){
+ const all=new Set()
+ root.traverse(o=>{
+  if(!o.isMesh)return
+  all.add(o.geometry)
+  for(const m of [o.material].flat()){
+    for(const tex of Object.values(m))if(tex?.isTexture)all.add(tex)
+    all.add(m)
+  }
+ })
+ all.forEach(o=>o.dispose())
+}
+function setRootTransform(o,m){
+ m.decompose(o.position,o.quaternion,o.scale)
+ o.updateMatrix()
+}
+export function unpack(g,d){
+ const src=g.scene
+ src.scale.setScalar(1000)
+ src.updateMatrixWorld(true)
+ const parts=new Map(),hosts=[]
+ src.traverse(o=>{
+  const id=label(o)
+  if(d.byId.has(id))hosts.push(o)
+  if(!o.isMesh)return
+  o.castShadow=o.receiveShadow=true
+  if(id.startsWith('Lens.')){
+    o.castShadow=false
+    o.material=new T.MeshPhysicalMaterial({color:0xfafbff,transmission:.985,roughness:.036,thickness:1.21,ior:1.49,specularIntensity:.56,envMapIntensity:.28})
+  }
+  if(id.startsWith('Aperture.'))o.castShadow=false
+  if(o.material.map)o.material.map.anisotropy=6
+ })
+ // Three sanitizes dots in node names. Use the original glTF names for all joins.
+ for(const o of hosts){
+  const p=d.byId.get(label(o))
+  const m=o.matrixWorld.clone()
+  o.removeFromParent()
+  setRootTransform(o,m)
+  if(d.id===v2&&p.axis){
+   const slot=new T.Group()
+   slot.name=p.id
+   slot.position.set(p.x-d.width/2,d.height,p.y-d.depth/2)
+   o.position.sub(slot.position)
+   o.userData.name=o.name='Cap:'+p.id
+   slot.add(o)
+   parts.set(p.id,slot)
+  }else{
+   if(d.id!==v2)o.position.y+=d.height
+   parts.set(p.id,o)
+  }
+ }
+ if(parts.size!==d.parts.length)throw Error('Model missing '+(d.parts.length-parts.size)+' components on '+d.name)
+ if(d.id!==v2)src.position.y+=d.height
+ return {id:d.id,info:d,parts,body:src,dispose(){release(src);parts.forEach(release)}}
+}
+export function library(db){
+ const cache=new Map()
+ async function fetchDevice(id){
+  if(!cache.has(id)){
+   const job=std.loadAsync('models/'+id+'.glb').then(g=>unpack(g,db.devices.get(id)))
+   cache.set(id,job)
+   job.catch(()=>cache.delete(id))
+  }
+  return cache.get(id)
+ }
+ return {
+  async load(d){
+   const need=new Set(d.parts.map(p=>p.src.device))
+   if(!d.custom)need.add(d.id)
+   const found=new Map()
+   // Limit peak decode pressure for recipes containing many different instruments.
+   const queue=[...need]
+   async function worker(){while(queue.length){const id=queue.shift();found.set(id,await fetchDevice(id))}}
+   await Promise.all([worker(),worker()])
+   return found
+  },
+  prune(found){
+   for(const [id,item] of cache)if(!found.has(id)&&cache.size>Math.max(found.size,3)){
+    cache.delete(id);item.then(x=>x.dispose()).catch(()=>{})
+   }
+  }
+ }
+}
+function liveDisplay(o,p,engine,state){
+ const name=label(o),c=document.createElement('canvas')
+ const role=p.role
+ const isPads=role.endsWith('.pads')||name.startsWith('OLED.Pads')
+ const isFX=role==='mixer.screen'||name==='OLED.FX'
+ const round=name.startsWith('Pixels:')&&role.endsWith('.jog')
+ const landscape=!isFX&&!isPads&&p.type==='display'&&p.w/p.d>1.12
+ c.width=isPads?800:landscape?800:360
+ c.height=round?360:isPads?86:isFX?120:landscape?Math.round(800/Math.min(5,p.w/p.d)):480
+ const map=new T.CanvasTexture(c)
+ map.flipY=false;map.colorSpace=T.SRGBColorSpace;map.anisotropy=6
+ const m=new T.MeshStandardMaterial({color:0x000000,emissiveMap:map,emissive:0xffffff,emissiveIntensity:1.36,roughness:.66})
+ state.temp.add(m);state.temp.add(map)
+ state.stockDisplays.set(o.uuid,o.material)
+ o.material=m;o.receiveShadow=false
+ state.screens.push(()=>{
+   const side=sideOf(bankRole(role,engine.banks))
+   if(isPads)engine.drawPads(side,c)
+   else if(isFX)engine.drawFx(c)
+   else if(round)roundDisplay(c,engine,side)
+   else if(landscape)wideDisplay(c,engine,side)
+   else engine.draw(side,c)
+   map.needsUpdate=true
+ })
+}
+function roundDisplay(canvas,engine,side){
+ const c=canvas.getContext('2d'),t=engine.state(side),r=180
+ c.fillStyle='#090c10';c.fillRect(0,0,360,360)
+ c.save();c.translate(r,r)
+ const arc=(rad,theta,weight,color)=>{
+   c.lineWidth=weight;c.strokeStyle=color;c.beginPath()
+   c.arc(0,0,rad,-Math.PI/2,theta-Math.PI/2);c.stroke()
+ }
+ const color=side==='L'?'#69b3ff':'#68f0da',u=t.time/t.duration
+ arc(156,Math.PI*2,15,'#303641');arc(156,2*Math.PI*u,15,color)
+ c.fillStyle='white';c.textAlign='center';c.font='600 51px Barlow Condensed,sans-serif'
+ c.fillText(t.bpm.toFixed(1),0,-55)
+ const sec=Math.max(0,t.duration-t.time)
+ c.font='600 38px Barlow Condensed,sans-serif'
+ c.fillText('−'+Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0')+'.'+Math.floor(sec*10)%10,0,91)
+ const peaks=engine.tracks[side].peaks,n=peaks.length/4
+ for(let x=-128;x<128;x+=3){
+   const k=Math.floor((u+x/(82*t.duration))*n)
+   if(k<0||k>=n)continue
+   const amp=1+Math.max(peaks[k*4],peaks[k*4+1])*48
+   c.fillStyle=peaks[k*4+2]>.3?'#ff9d70':color
+   c.fillRect(x,-amp,2,amp*2)
+ }
+ c.fillStyle='white';c.fillRect(-1.5,-40,3,80)
+ c.rotate(t.angle);c.fillRect(-4,-177,8,42)
+ c.restore()
+}
+function wideDisplay(canvas,engine,side){
+ const ctx=canvas.getContext('2d'),t=engine.state(side),{width:w,height:h}=canvas
+ const peaks=engine.tracks[side].peaks,n=peaks.length/4
+ const blue=({L:'#85caff',R:'#62f5b9',C:'#ffc674',D:'#c7b1ff'})[side]
+ ctx.fillStyle='#080c12';ctx.fillRect(0,0,w,h)
+ ctx.fillStyle='white';ctx.font='600 '+Math.min(44,h*.17)+'px Barlow Condensed,sans-serif'
+ ctx.fillText(t.name,22,h*.21,490)
+ ctx.fillStyle=blue;ctx.fillText(t.bpm.toFixed(1)+' BPM',570,h*.21,200)
+ const frac=t.time/t.duration,mid=h*.54
+ for(let i=0;i<w;i+=3){
+  const k=4*Math.floor((frac+(i/w-.5)*Math.min(1,10/t.duration))*n)
+  if(k<0||k>=peaks.length)continue
+  ctx.fillStyle=peaks[k+2]>.32?'#f9ac6e':blue
+  const dy=h*.24*Math.max(peaks[k],peaks[k+1])
+  ctx.fillRect(i,mid-dy,2,2*dy+.8)
+ }
+ ctx.fillStyle='#fff';ctx.fillRect(w/2,h*.27,2,h*.55)
+ ctx.fillStyle='#455061';ctx.fillRect(16,h*.89,w-32,5)
+ ctx.fillStyle=blue;ctx.fillRect(16,h*.89,(w-32)*frac,5)
+}
+function decorate(o,p,s,engine){
+ const part={o,p,angle:o.rotation.y,pos:o.position.clone(),cap:null,rotor:null,rocker:null,signals:[]}
+ o.userData.slot=p.id
+ o.traverse(a=>{
+  const n=label(a)
+  if(/^Rotor[:.]/.test(n))part.rotor=a
+  if(n.startsWith('Cap:'))part.cap=a
+  if(n.startsWith('FX rocker'))part.rocker=a
+  if(layer[n.split('.')[0]])s.layers.push([a,a.position.y,layer[n.split('.')[0]]])
+  if(!a.isMesh)return
+  if(/^(LCD\.|OLED\.|Pixels:)/.test(n)&&p.role){liveDisplay(a,p,engine,s);return}
+  if(n.startsWith('LED.'))s.lights.push([a,a.material,n.split('.')])
+  const color=paints[p.paint]
+  if(color){
+   const name=a.material.name
+   if(/gasket|diode|liner|spindle|well|chrom|index|strobe|screw|shadow|aperture|lens|letter|pointer|inlay|window|glass|pixel/i.test(name+' '+n))return
+   if(/jog|platter/.test(p.type)&&!/acrylic|grip|record|groove|skirt/i.test(name))return
+   const m=a.material.clone()
+   m.color.set(color)
+   if(m.emissive?.getHex())m.emissive.set(color)
+   a.material=m;s.temp.add(m)
+  }
+ })
+ if(p.role&&/pad|button|lever|switch/.test(p.type)){
+   o.traverse(a=>{
+     if(!a.isMesh||!a.material?.emissive||Array.isArray(a.material))return
+     const m=a.material
+     if(!m.emissive.getHex()&&!/cap |diffuser|actuator|key|illumin|led|light|glow|lit |paddle|button/i.test(m.name+' '+label(a)))return
+     if(/glass|lens|gasket|inlay|print|letter|body|screw|frame|mount|stud/i.test(m.name))return
+     const glow=m.clone()
+     if(!glow.emissive.getHex())glow.emissive.set('#78baff')
+     glow.emissiveIntensity=Math.max(.55,glow.emissiveIntensity*2)
+     const dim=m.clone();dim.emissiveIntensity=.045;dim.color.multiplyScalar(.36)
+     part.signals.push([a,m,glow,dim]);s.temp.add(glow);s.temp.add(dim)
+   })
+ }
+ if(p.face!=='top'&&p.extra){
+    const axis=['front','rear'].includes(p.face)?'z':'x'
+    const delta=['front','right'].includes(p.face)?56:-56
+    s.layers.push([o,o.position[axis],delta,axis])
+ }
+ if(p.face==='top')s.layers.push([o,o.position.y,part.rotor?86:/knob|encoder|fader/.test(p.type)?103:76])
+ s.parts.set(p.id,part)
+}
+// A whole sloped display module travels with its panel. Standalone controls
+// mount on the new face. Use donor datums in mm, including negative overhangs.
+function displayModules(d,assets,s){
+ const groups=new Map()
+ if(!d.custom)return groups
+ for(const p of d.parts){
+  if(!p.group||p.moved||p.swapped||p.type!=='display'||p.d<75)continue
+  const donor=assets.get(p.src.device),host=donor.parts.get(p.src.id)
+  const supports=[]
+  donor.body.traverse(o=>{if(['Display hood','Browse wing'].includes(label(o)))supports.push(o)})
+  if(!supports.length||Math.abs(host.rotation.x)<.05)continue
+  const offset=new T.Vector3(p.x-d.width/2-host.position.x,d.height-donor.info.height,p.y-d.depth/2-host.position.z)
+  const group=new T.Group()
+  group.name='Display mount '+p.group
+  group.position.copy(offset)
+  donor.body.updateMatrixWorld(true)
+  for(const mesh of supports){
+    const o=mesh.clone()
+    setRootTransform(o,mesh.matrixWorld);group.add(o)
+  }
+  s.root.add(group)
+  s.layers.push([group,offset.y,45])
+  groups.set(p.group,{offset,dev:p.src.device,tilt:host.rotation.x})
+ }
+ return groups
+}
+export function assembly(d,assets,engine){
+ const state={root:new T.Group(),parts:new Map(),temp:new Set(),layers:[],screens:[],lights:[],stockDisplays:new Map(),generated:[]}
+ const s=state
+ s.root.name='CustomDJ'
+ s.dispose=()=>{s.temp.forEach(x=>x.dispose());s.generated.forEach(release)}
+ const base=d.custom?chassis(d):assets.get(d.id).body.clone()
+ if(d.custom)s.generated.push(base)
+ base.traverse(o=>{
+  const n=label(o)
+  if(!o.isMesh)return
+  const m=o.material
+  const top=/^(Panel(Mixer|Faders|Left|Right)|Plate)$/.test(n)||/^Silkscreen • (Plate|Panel)/.test(m.name)
+  if(top){
+    if(d.rebuilt){o.visible=false;return}
+    s.layers.push([o,o.position.y,46])
+    if(finishes[d.finish]){
+      o.material=m.clone()
+      o.material.color.set(finishes[d.finish]).multiplyScalar(1/.022)
+      s.temp.add(o.material)
+    }
+  }
+ })
+ s.root.add(base)
+ if(d.rebuilt){
+  const sheet=plate(d)
+  s.generated.push(sheet);sheet.position.y=d.custom?0:.25
+  s.root.add(sheet);s.layers.push([sheet,sheet.position.y,45])
+ }
+ const modules=displayModules(d,assets,s)
+ for(const p of d.parts){
+  const donor=assets.get(p.src.device).parts.get(p.src.id)
+  const o=donor.clone()
+  const group=modules.get(p.group)
+  if(p.face!=='top'&&d.custom){
+    o.position.set(p.x-d.width/2,d.height+p.z,p.y-d.depth/2)
+    const phi={front:0,rear:Math.PI,right:Math.PI/2,left:-Math.PI/2}[p.face]
+    o.quaternion.setFromEuler(new T.Euler(Math.PI/2,phi,0,'YXZ'))
+  }else if(!p.extra&&!p.moved&&!d.rebuilt){
+    if(p.swapped){
+      const stock=assets.get(d.id).parts.get(p.original.id)
+      o.position.copy(stock.position);o.quaternion.copy(stock.quaternion)
+    }
+  }else if(group&&group.dev===p.original.device&&!p.moved&&Math.abs(assets.get(group.dev).parts.get(p.original.id).rotation.x-group.tilt)<.005){
+    const slot=assets.get(group.dev).parts.get(p.original.id)
+    o.position.copy(slot.position).add(group.offset);o.quaternion.copy(slot.quaternion)
+  }else if(!p.extra&&!p.moved&&(!d.rebuilt||p.face!=='top'||Math.abs(assets.get(d.id).parts.get(p.original.id).rotation.x)>.15)){
+    const stock=assets.get(d.id).parts.get(p.original.id)
+    o.position.copy(stock.position);o.quaternion.copy(stock.quaternion)
+  }else if(p.face==='top'){
+    o.rotation.x=0
+    o.position.set(p.x-d.width/2,d.height+(d.custom?0:.25),p.y-d.depth/2)
+  }
+  o.userData.name=o.name=p.id
+  o.userData.source=p.src.device+'/'+p.src.id
+  o.userData.role=p.role
+  s.root.add(o)
+  decorate(o,p,s,engine)
+ }
+ const lamps=['#1e2127','#35ee86','#ffb712','#ff3535'].map(color=>new T.MeshBasicMaterial({color,toneMapped:false}))
+ lamps.forEach(m=>s.temp.add(m))
+ const counts=new Map()
+ for(const [,,[,,id,l,i]] of s.lights)counts.set(id+'/'+l,Math.max(counts.get(id+'/'+l)||0,Number(i)+1))
+ s.tick=(play,split,dt)=>{
+  if(s.lastSplit!==split){
+    s.lastSplit=split
+    for(const [o,base,amount,axis='y'] of s.layers)o.position[axis]=base+amount*split
+  }
+  const active=Object.fromEntries(engine.sides.map(k=>[k,engine.state(k)])),master=engine.outputMeters()
+  for(const {o,p,cap,angle,rotor,rocker,signals} of s.parts.values()){
+   const resolved=bankRole(p.role,engine.banks),side=active[sideOf(resolved)]||active.L
+   if(rocker&&resolved.startsWith('mixer.fx_paddle_')&&!rocker.userData.gripped)rocker.rotation.x=play&&engine.lit?.(resolved)?-.34:0
+   if(signals.length){
+     const bank=resolved.startsWith('bank.')?resolved.split('.'):null
+     const pad=resolved.match(/\.pad_([1-8])$/)?.[1]
+     const on=play&&(resolved.endsWith('.start_stop')?side.playing:resolved.endsWith('.loop_on')?side.loop:pad?side.hot===Number(pad):bank?engine.banks[bank[1]]===bank[2]:engine.lit?.(resolved))
+     const off=play&&((pad&&side.cues?.[Number(pad)-1]==null)||bank&&bank[2]!=='toggle'&&!on)
+     for(const [a,stock,light,dim] of signals)a.material=on?light:off?dim:stock
+   }
+   if(rotor)rotor.rotation.y=p.role?-side.angle:0
+   const val=engine.value(resolved)
+   if(cap&&p.axis){
+    const v=play&&p.role?(p.role.includes('fader_ch')?1-val:val):p.home??.5
+    cap.position[p.axis==='x'?'x':'z']=(v-.5)*(p.travel||0)
+   }else if(/knob|encoder|rotary/.test(p.type)&&p.face==='top')o.rotation.y=angle+(play&&p.role?(.5-val)*4.74:0)
+  }
+  for(const [m,stock,[,,id,l,i]] of s.lights){
+    const channel=sides[Number(id?.match(/^ch([1-4])_meter/)?.[1])-1]
+    const v=id==='main_meter'?master[+l]||0:active[engine.banks.linkMixer?engine.banks[channel]||channel:channel]?.level||0
+    const count=counts.get(id+'/'+l)||8
+    m.material=play?lamps[+i<Math.round(v*count)?(+i>=count-1?3:+i>=count*.62?2:1):0]:stock
+  }
+ }
+ s.export=async()=>{
+  const clone=s.root.clone(),a=[],b=[]
+  s.root.traverse(o=>a.push(o));clone.traverse(o=>b.push(o))
+  for(let i=0;i<a.length;i++){
+   const o=b[i]
+   if(s.stockDisplays.has(a[i].uuid))o.material=s.stockDisplays.get(a[i].uuid)
+   if(o.isMesh&&o.material.thickness){o.material=o.material.clone();o.material.thickness/=1000}
+  }
+  clone.scale.setScalar(.001)
+  clone.updateMatrixWorld(true)
+  const buf=await new GLTFExporter().parseAsync(clone,{binary:true,trs:true,onlyVisible:true})
+  return new Blob([buf],{type:'model/gltf-binary'})
+ }
+ return s
+}
