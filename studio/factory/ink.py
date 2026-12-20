@@ -315,7 +315,14 @@ def plate(d):
         # Multiple source tables can describe the very same box. Draw a single
         # complete rectangle and its text, never a second opaque blank over it.
         records={}
+        # The right recess and keyline were both centred on BACK alone.
+        # The top press render centres them on the pair.
+        pair = [c["x"] for c in d.deck if c["id"] in ("deck_right.beat_jump_back","deck_right.beat_jump_fwd")]
         for mark in marks:
+            if len(pair)==2 and mark.get("id") in ("deck_right.beat_jump_frame","deck_right.beat_jump_frame_edge"):
+                x0,y0,x1,y1=mark["rect"]
+                dx=(sum(pair)-x0-x1)/2
+                mark={**mark,"rect":[x0+dx,y0,x1+dx,y1]}
             records[repr(mark)]=mark
         marks=list(records.values())
     for mark in marks:
