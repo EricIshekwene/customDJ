@@ -118,7 +118,7 @@ function controls(device, face, q, template) {
     shape,
     template: template.id,
     x: face === 'left' ? 0 : face === 'right' ? device.width : q.x,
-    y: face === 'front' ? device.depth : face === 'rear' ? (q.face_y ?? 0) : q.y,
+    y: q.face_y ?? (face === 'front' ? device.depth : face === 'rear' ? 0 : q.y),
     z: face === 'top' ? 0 : mm(q.z - device.height),
     ...geometry,
     ...(/fader$/.test(type) ? faderPose(q, estimated, device.id) : {}),
@@ -306,6 +306,21 @@ function compile(dir, id) {
       if (q.z < panel.z[1]) {
         q.face_y = val(panel.recess_mm)
         q.bay_source = panel.recess_mm.c
+      }
+  }
+  if (['plx-1000', 'plx-crss12', 'sc6000-prime', 'technics-sl-1200gr2'].includes(id)) {
+    const rear = data.rear_panel
+    for (const q of rear.controls) {
+      if (q.type === 'hinge_block') continue
+      if (id === 'sc6000-prime') q.face_y = q.face_setback_mm
+      else if (id === 'technics-sl-1200gr2') q.face_y = q.depth_mm ?? 3
+      else q.face_y = val((rear.recess ?? rear.well).depth_mm)
+      q.bay_source = 'est'
+    }
+    if (id === 'sc6000-prime')
+      for (const q of data.front_panel.controls) {
+        q.face_y = mm(depth - q.face_setback_mm)
+        q.bay_source = 'est'
       }
   }
   const { identity } = data

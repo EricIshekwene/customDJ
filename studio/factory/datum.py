@@ -79,6 +79,18 @@ class Device:
             for face, q in self.ctrls:
                 if face == "rear" and q["z"] < panel["z"][1]:
                     q["face_y"] = v(panel["recess_mm"])
+        for face, q in self.ctrls:
+            if face not in ("front", "rear"):
+                continue
+            rear = data.get("rear_panel") or {}
+            if face == "rear" and id in ("plx-1000", "plx-crss12"):
+                q["face_y"] = v((rear.get("recess") or rear["well"])["depth_mm"])
+            elif face == "rear" and id == "technics-sl-1200gr2" and q["type"] != "hinge_block":
+                q["face_y"] = v(q.get("depth_mm"), 3)
+            elif id == "sc6000-prime":
+                q["face_y"] = (
+                    q["face_setback_mm"] if face == "rear" else self.D - q["face_setback_mm"]
+                )
         self.deck = [c for face, c in self.ctrls if face == "top"]
         # Calibrated dial top heights use the deck datum. The plinth
         # height is local to the cap. The same evidence includes revised

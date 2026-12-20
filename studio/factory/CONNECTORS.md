@@ -58,6 +58,19 @@ METAL=1 PROOF_FAST=1 SAMPLES=3 BOUNCES=2 "$BP" factory/io_series.py \
 
 A rebuild of only the camera or lighting requires `--force`, since default caching keys on the GLB hash. Use `--device` to select a single assembly.
 
+## Turntable and media player replay
+
+The GR2 manual p11 gives the tapered lower case, crown, platter shield and feet. Rear photographs show slotted cover receivers, a PHONO terminal bracket and an open-bottom AC cable recess. The simulated bracket setback (3 mm), inlet setback (18 mm), internal passage and screw placement are estimates. The dark AC opening has no assigned pin layout. The PLX-1000 and PLX-CRSS12 terminal blocks sit in 14 mm and 4 mm recesses respectively, estimated from the source views. The SC6000 rear and front touch points sit 75 mm and 22 mm inside the lid outline. The stock model and the catalog use those positions, while transplanting the connectors uses the recipient wall. Rebuild the catalog when introducing these four new cases.
+
+The GR2, both PLX models, SC6000, OPUS-QUAD, PRIME GO+, Ready, SL-1200MK7 and AT-LP140XP replay covered 588 roots and 105 installed panel items. All axial rays reached the intended controls. A total of 1,685 out of 1,785 rays reached those controls across all approach angles. No adjacent panel controls intersected. Moving the SC6000 ray origins from 70 to 110 mm, fully beyond its lid, kept all 16 axial hits and the same 237 total hits.
+
+On PLX-1000, SL-1200MK7 and AT-LP140XP the Blender assembly cuts an opening into the CAD blank and supporting shell. The PLX-1000 shape uses its p9 drawing. Notches on the other two stands and the socket depths on all three are estimates. A vertical center ray must reach the named seat floor below the plate. The measured drop was 8.72 mm on each. Render the three installed views with the matching GLB and audit for each unit.
+
+```sh
+PROOF_THREADS=2 PROOF_FAST=1 SAMPLES=5 BOUNCES=2 "$BP" factory/io_proof.py \
+  "$MODELS/plx-1000.glb" "$SCR/ports.json" "$SCR/storage" --storage
+```
+
 ## Limits
 
-These checks cannot certify cable insertion, PCB clearance, weather sealing, dielectric isolation or electrical safety. Blind depths, flange construction, materials and contacts are estimates unless the survey includes those details. Undefined accessory pinouts and many side fasteners are incomplete. The GR2 inlet type is unconfirmed. Its representation remains generic. A clear center alone cannot prove the correct socket style, lettering or finish. Use the rendered sheets alongside the local maker references for that review.
+These checks cannot certify cable insertion, PCB clearance, weather sealing, dielectric isolation or electrical safety. Blind depths, flange construction, materials and contacts are estimates unless the survey includes those details. Undefined accessory pinouts and many side fasteners are incomplete. The GR2 inlet type is unconfirmed. A clear center alone cannot prove the correct socket style, lettering or finish. Use the rendered sheets alongside the local maker references for that review.

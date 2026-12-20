@@ -69,6 +69,10 @@ def verify(key):
         if role in ("tonearm_dial", "tonearm_lock"):
             top = model.bounds[name][1][1]
             assert abs(top - q["h"]) < 0.001, (key, name, top, q["h"])
+        if role == "headshell_stand":
+            assert "Spare shell sleeve" in parts
+            assert "Key seat floor" in parts
+            assert model.bounds["Key seat floor"][1, 1] < -8
         if role.endswith("fader"):
             x, y, hor, width, length = slot(q)
             assert np.linalg.norm(actual[[0, 2]] - [x - d.W / 2, y - d.D / 2]) < 0.001, (key, name)
@@ -84,7 +88,7 @@ def verify(key):
             counts["pixels"] += 1
         if face == "top":
             err = actual[[0, 2]] - [q["x"] - d.W / 2, q["y"] - d.D / 2]
-        elif face == "rear" and "face_y" in q:
+        elif face in ("front", "rear") and "face_y" in q:
             err = actual - [q["x"] - d.W / 2, q["z"] - d.H, q["face_y"] - d.D / 2]
         elif face in ("left", "right"):
             err = actual[[2, 1]] - [q["y"] - d.D / 2, q["z"] - d.H]

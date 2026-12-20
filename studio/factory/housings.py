@@ -73,6 +73,14 @@ def pod(d, c):
             (max(rear, 0), -3.5),
             (front, z0 - 2.3),
         ]
+        if d.id == "sc6000-prime":
+            underside = d.m["lid_underside"]
+            pts = [
+                (front, z0 - 0.09),
+                (rear, z1 - 0.09),
+                (rear, underside["z_at_y0"] - d.H),
+                (front, underside["z_at_y0"] + front * underside["slope"] - d.H),
+            ]
         if d.id == "prime-4-plus":
             pts = [(front, z0 - 0.09), (rear, z1 - 0.09), (foot, z1 - 13), (front - 8, -9)]
         if d.id == "opus-quad":
@@ -140,6 +148,10 @@ def pod(d, c):
 
 
 def shell(d, c, finish):
+    import turntable_io
+
+    if turntable_io.shell(d, c, finish):
+        return
     W, D, H = d.W, d.D, d.H
     bottom = -H + d.foot
     r = d.radius
@@ -182,9 +194,17 @@ def shell(d, c, finish):
         S.holder("Splayed shell", c, mesh=g.mesh("Splayed shell"))
         # Connector plate from the rear view. Return the mounting surface
         # into the taper at the bottom, directly under the upper reveal.
-        face(d, c, "Rear", 795.5, 60.37, 66.62, 462.85, W - 462.85, 0, pi, 12.2)
+        face(d, c, "Rear", 795.5, 60.37, 66.62, 462.85, W - 462.85, -0.14, pi, 12.2)
+        p = S.holder("Rear service hardware", c, (W / 2, D / 2, -H))
+        p.rotation_euler = (pi / 2, 0, pi)
+        import flx_housing as F
+
+        for row in d.data["rear_panel"]["prints"]:
+            if row["kind"] == "screws":
+                for x, z in row["points_xz"]:
+                    F.phillips(p, W - x, z, 0.08, row["dia_mm"] / 2 - 0.63)
         face(d, c, "Front", 244, 25.1, 60.55, 462.84, 462.84, 422.44, 0, 0.63)
-        face(d, c, "Front wing", 331, 25.1, 60.55, 170.22, 170.22, 409.98, -0.0735, 0.63)
+        face(d, c, "Front wing", 331, 25.1, 60.55, 170.22, 170.22, 410.37, -0.0735, 0.63)
         return
     draft = d.m.get("base_chamfer_mm", {}).get("profile_z_inset")
     if d.id == "ddj-flx4":
@@ -212,6 +232,8 @@ def shell(d, c, finish):
             continue
         label = "Front" if sign < 0 else "Rear"
         depth = H - d.foot - d.t - 2
+        if d.id in ("prime-go-plus", "reloop-ready"):
+            depth = H - d.foot - d.t - 0.26
         if draft and d.id in ("ddj-flx4", "ddj-flx10", "djm-s11", "ddj-rev7"):
             depth = H - draft[0][0] - d.t - 0.4
         face(

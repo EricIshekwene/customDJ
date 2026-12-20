@@ -21,6 +21,9 @@ def open_well(parent, w, d=None, r=0.65, depth=8):
 
 
 def mill(dev, chassis):
+    import turntable_io
+
+    turntable_io.trim(dev, chassis)
     if dev.id == "rane-twelve-mkii":
         import service_bays
 
@@ -48,6 +51,9 @@ def mill(dev, chassis):
             "Front",
             "Rear",
             "Rear apron",
+            "Phono bracket",
+            "Rear block",
+            "Raised rear shoulder",
             "Lower tray",
             "Left",
             "Right",
@@ -155,7 +161,11 @@ def phone(p, q, w, h):
     k = q["style"]
     r = w / 2
     bore = min(r * 0.81, 1.755 if "3_5" in k else 3.175)
-    insert = F.socket_gold() if "gold" in k else S.black if "black" in k else S.nickel
+    insert = (
+        F.socket_gold()
+        if "gold" in k or S.dev.id == "opus-quad" and "booth" in q["id"]
+        else S.black if "black" in k else S.nickel
+    )
     # The sleeve returns into the well, behind the retaining nut.
     S.cyl(p, 0, 0, -6.65, bore + 0.44, 0.36, S.recess, n="Jack floor")
     S.tube(p, 0, 0, -6.38, bore, bore + 0.36, 6.55, S.poly, 48, "Jack body")
@@ -194,7 +204,7 @@ def phono(p, q, w):
     k = q["style"]
     depth = max(1.55, S.v(q.get("protrude"), 7.8))
     metal = F.socket_gold() if "gold" in k or S.dev.id.startswith(("rane", "djm")) else S.nickel
-    if S.dev.id == "cdj-3000":
+    if S.dev.id in ("cdj-3000", "plx-1000", "plx-crss12", "opus-quad"):
         metal = F.socket_gold()
     if S.dev.id == "rane-twelve-mkii":
         metal = S.nickel
@@ -245,7 +255,7 @@ def data(p, q, w, d):
         shell = S.holder("Shield", p)
         if S.dev.id == "ddj-rev1":
             shell.scale.x, shell.scale.y = 0.90, 0.86
-        elif d > w:
+        elif d > w and S.dev.id != "sc6000-prime":
             shell.rotation_euler.z = pi / 2
         color = (
             S.mat("USB blue", "185a94", 0.46)
@@ -311,7 +321,7 @@ def data(p, q, w, d):
                 )
         open_well(p, 8.59, 2.62, 1.25, 7.1)
     elif k.startswith("rj45"):
-        if S.dev.id == "cdj-3000":
+        if S.dev.id in ("cdj-3000", "sc6000-prime", "opus-quad"):
             p = S.holder("Link", p)
             p.rotation_euler.z = pi
         w = max(w, 14.25)
@@ -361,6 +371,17 @@ def data(p, q, w, d):
 
 
 def control(dev, p, q, w, d, h):
+    if dev.id in (
+        "technics-sl-1200gr2",
+        "plx-1000",
+        "plx-crss12",
+        "audio-technica-at-lp140xp",
+        "sl-1200mk7",
+    ):
+        import turntable_io
+
+        if turntable_io.part(dev, p, q, w, h):
+            return True
     k = q.get("style", "").lower()
     if p["surface"] == "top":
         if dev.id == "plx-crss12" and q["id"] in ("pitch.reset_led", "deck.motor_off_led"):
@@ -371,7 +392,10 @@ def control(dev, p, q, w, d, h):
         return False
     if dev.id == "ddj-flx10":
         return False
-    if dev.id in ("prime-4-plus", "sc-live-2", "sc-live-4") and q["id"] == "rear.power":
+    if (
+        dev.id in ("prime-4-plus", "sc-live-2", "sc-live-4", "sc6000-prime")
+        and q["id"] == "rear.power"
+    ):
         import service_bays
 
         service_bays.power_button(p, q, w, h)
@@ -457,6 +481,8 @@ def wall(dev, face, width, depth, top, mid):
     engine = dev.body.get("engine") or {}
     bg = S.ink.color(engine.get("face_color"), "#1a1b1f")
     fg = S.ink.color(engine.get("legend_color"), "#d7d7da")
+    if dev.id == "technics-sl-1200gr2":
+        fg = "#ededed"
     scale = max(5, min(10, round(5250 / width)))
     image = Image.new("RGB", (round(width * scale), round(depth * scale)), bg)
     draw = ImageDraw.Draw(image)
@@ -532,6 +558,46 @@ def wall(dev, face, width, depth, top, mid):
 
         service_bays.live_legends(dev, rows, draw, xy, mark, scale, fg)
         return image
+    if dev.id == "plx-crss12" and face == "rear":
+        rows = [
+            (
+                {**r, "color": "#a9aaac", "text_color": "#141518"}
+                if r.get("kind") == "printed_box"
+                else r
+            )
+            for r in rows
+        ]
+        mark(100.2, 24.6, "power icon", 3.5)
+        mark(124.4, 27.6, "laptop icon", 3.52)
+        mark(154.4, 28.1, "ground icon", 3.31)
+    if dev.id == "plx-1000" and face == "rear":
+        for row in list(rows):
+            if row.get("kind") == "printed_frame" and row.get("text"):
+                x0, z0, x1, z1 = row["rect_xz_rear_view"]
+                rows.append(
+                    dict(
+                        kind="printed_box",
+                        text=row["text"],
+                        rect_xz_rear_view=[x0, z0, x1, z0 + 3.88],
+                    )
+                )
+    if dev.id == "sc6000-prime":
+        for row in rows:
+            if row.get("kind") == "vent_holes":
+                for a, b in row["blocks_x_rear_view"]:
+                    for j, z in enumerate(row["rows_z"]):
+                        x = a + (j % 2) * row["pitch_mm"] / 2
+                        r = row["hole_dia"] / 2
+                        while x <= b:
+                            draw.ellipse((*xy(x - r, z + r), *xy(x + r, z - r)), fill="#030406")
+                            x += row["pitch_mm"]
+            elif row.get("text") == "□ SD":
+                row["text"] = "SD"
+                draw.rectangle(
+                    (*xy(127.6, 28.3), *xy(129.45, 25.92)),
+                    outline=fg,
+                    width=max(1, round(scale * 0.27)),
+                )
     group = []
     for row in rows:
         if row.get("kind") == "label_groups":
@@ -606,7 +672,9 @@ def wall(dev, face, width, depth, top, mid):
                         (z + z1) / 2,
                         row["text"],
                         min(3.8, (z1 - z) * 0.91),
-                        S.ink.color(row.get("text_color"), "#131418"),
+                        S.ink.color(
+                            row.get("text_color"), "#e6e7ea" if dev.id == "plx-crss12" else "#131418"
+                        ),
                         max(2, x1 - x - 1.2),
                     )
         elif k == "label_boxes" and dev.id == "xdj-az":
@@ -679,6 +747,46 @@ def wall(dev, face, width, depth, top, mid):
         )
         >= 3
     )
+    if dev.id == "opus-quad" and face == "rear":
+        # Printed lines below the sockets on the manufacturer's straight rear view.
+        for u0, t in [
+            (102.9, "USB 3"),
+            (155.66, "USB"),
+            (200.7, "LINK"),
+            (233.3, "lock icon"),
+            (319.86, "MASTER 2"),
+            (360.86, "MASTER 1"),
+            (416.86, "ZONE"),
+            (467.36, "BOOTH"),
+            (548.86, "LINE/PHONO"),
+            (614.86, "MIC 1"),
+            (717.86, "power icon"),
+            (777.86, "AC IN"),
+        ]:
+            mark(u0, 14.5, t, 3.8 if t.endswith("icon") else 3.17)
+        for u0, z, t in [
+            (347.86, 19, "R"),
+            (373.86, 19, "L"),
+            (403.86, 19, "R"),
+            (429.86, 19, "L"),
+            (457.86, 18.4, "R"),
+            (476.86, 18.4, "L"),
+            (536.86, 18.6, "CH4"),
+            (560.86, 18.6, "CH3"),
+            (506.86, 29.6, "SIGNAL GND"),
+            (467.36, 37.7, "BALANCED"),
+            (614.86, 51.9, "BALANCED"),
+            (360.86, 52.4, "BALANCED"),
+            (416.86, 52.4, "BALANCED"),
+            (309, 41.2, "L"),
+            (309, 27.2, "R"),
+            (571, 41.2, "L"),
+            (571, 27.2, "R"),
+        ]:
+            mark(u0, z, t, 3.03)
+        return image
+    if dev.id == "technics-sl-1200gr2" and face == "rear":
+        return image
     if dev.id == "cdj-3000" and face == "rear":
         mark(233.5, 61.8, "laptop icon", 4.5)
         mark(245.7, 21, "lock icon", 4.1)
@@ -705,6 +813,10 @@ def wall(dev, face, width, depth, top, mid):
             offset = h / 2 + 3.25
             zz = z + offset if z + offset < top - 1.3 else z - offset
             mark(x, zz, label, 2.92, fg, max(14, w + 7))
+    if dev.id == "rane-seventy" and face == "front" and (S.HERE / "seventy.py").is_file():
+        import seventy
+
+        seventy.front(dev, mark, draw, xy, fg)
     return image
 
 

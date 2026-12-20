@@ -240,3 +240,26 @@ test('stock connector recesses follow the source geometry and flatten on a custo
     assert.ok(checkLayout(build).ok)
   }
 })
+
+test('turntable recesses and the media slots on both SC6000 faces retain their stock offsets', () => {
+  const sockets = [
+    ['technics-sl-1200gr2', 'rear.ac_in', 18],
+    ['technics-sl-1200gr2', 'rear.phono_out_l', 3],
+    ['plx-1000', 'rear.ac_in', 14],
+    ['plx-crss12', 'rear.usb', 4],
+    ['sc6000-prime', 'rear.ac_in', 75],
+    ['sc6000-prime', 'front.usb_1', 441.15],
+    ['sc6000-prime', 'front.sd', 441.15],
+  ]
+  for (const [model, key, depth] of sockets) {
+    const source = device(model).byId.get(key)
+    const stock = compile(db, recipe(model))
+    assert.equal(source.y, depth)
+    assert.equal(stock.parts.find((p) => p.id === key).y, depth)
+    const blank = recipe('custom')
+    addPart(blank, source, 310, source.y, '', '', '', -35)
+    const build = compile(db, blank)
+    assert.equal(build.parts[0].y, source.face === 'front' ? build.depth : 0)
+    assert.ok(checkLayout(build).ok)
+  }
+})

@@ -15,6 +15,11 @@ parser.add_argument("source", type=Path)
 parser.add_argument("audit", type=Path)
 parser.add_argument("folder", type=Path)
 parser.add_argument("--ppm", type=float, default=8)
+parser.add_argument(
+    "--storage",
+    action="store_true",
+    help="Inspect a spare headshell socket only, in a separate folder",
+)
 args = parser.parse_args()
 source = args.source
 folder = args.folder
@@ -48,7 +53,7 @@ if os.environ.get("PROOF_FAST"):
     s.cycles.denoising_prefilter = "FAST"
     s.cycles.denoising_quality = "BALANCED"
 s.render.threads_mode = "FIXED"
-s.render.threads = 6
+s.render.threads = int(os.environ.get("PROOF_THREADS", 6))
 s.view_settings.view_transform = "AgX"
 s.view_settings.look = "AgX - Medium High Contrast"
 s.render.image_settings.file_format = "JPEG"
@@ -102,6 +107,54 @@ def font(size):
             pass
     return ImageFont.load_default(size=size)
 
+
+def storage_closeups():
+    from datum import Device
+
+    q = next(t for t in Device(id).deck if t["type"] == "headshell_stand")
+    oref = bpy.data.objects[q["id"]]
+    anchor = oref.matrix_world.translation.copy()
+    hit, pt, _, _, obj, _ = s.ray_cast(
+        bpy.context.evaluated_depsgraph_get(), anchor + Vector((0, 0, 9)), Vector((0, 0, -1))
+    )
+    if not hit or obj.name != "Key seat floor" or (pt - anchor).z > -8:
+        raise ValueError(f"Blocked seat in {id}")
+    cw, ch = 440, 330
+    sheet = Image.new("RGB", (cw * 3 + 32, ch + 78), "#e9edf1")
+    dr = ImageDraw.Draw(sheet)
+    dr.text((12, 9), id.upper() + "   /   " + q["id"], font=font(21), fill="#152c3c")
+    dr.text(
+        (sheet.width - 12, 12),
+        f"Ø{q['hole_dia']:g} mm   ·   {digest[:12]}",
+        font=font(16),
+        fill="#304659",
+        anchor="ra",
+    )
+    for ix, (direction, title) in enumerate(
+        [
+            ((-0.53, -0.72, 1), "From the left"),
+            ((0, -0.0001, 1), "Top"),
+            ((0.42, -0.86, 1), "From the right"),
+        ]
+    ):
+        away = Vector(direction).normalized()
+        o.location = anchor + away * 800
+        o.rotation_euler = (-away).to_track_quat("-Z", "Y").to_euler()
+        cam.ortho_scale = 31
+        s.render.resolution_x = cw
+        s.render.resolution_y = ch
+        s.render.filepath = str(folder / f"{id}-{ix}.jpg")
+        bpy.ops.render.render(write_still=True)
+        with Image.open(s.render.filepath) as crop:
+            dr.text((8 + ix * (cw + 8), 39), title, font=font(16), fill="#304659")
+            sheet.paste(crop, (8 + ix * (cw + 8), 65))
+    sheet.save(folder / (id + ".jpg"), quality=96)
+    print(id, "bore reaches", round((pt - anchor).z, 3), "mm", flush=True)
+
+
+if args.storage:
+    storage_closeups()
+    raise SystemExit(0)
 
 t1, t2, t3 = font(24), font(17), font(14)
 parts = []
