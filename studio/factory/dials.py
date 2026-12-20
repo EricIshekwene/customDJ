@@ -497,6 +497,11 @@ def _legend(p, text, delta, length, size=2.17):
 def quadrant(dev, p, c, w, d, h):
     if os.environ.get("DIAL_SURVEY") == "stock" or p.get("surface") != "top":
         return False
+    if (dev.id, c["id"]) in {("rane-four", "mixer.fx_joystick"), ("rane-seventy", "fx.beat")}:
+        import small_stick
+
+        small_stick.build(p, w, h)
+        return True
     # Bespoke chrome grips bypass dial() later in the factory. Keep their
     # stock profiles and add the same low mounting return used elsewhere.
     if (dev.id, c["id"]) in {
