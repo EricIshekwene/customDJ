@@ -8,7 +8,7 @@ import ink
 sys.path.insert(0, str(HERE.parent / "model"))
 import bpy, numpy as np
 import mechanics as M, controls as C, ports
-import club, surfaces, flx_housing, dials
+import club, surfaces, flx_housing, dials, io_housing
 import arms, housings, four as r4
 from ink import color
 
@@ -727,6 +727,7 @@ def component(face, c):
     if (
         dials.quadrant(dev, p, c, w, d, h)
         or flx_housing.control(dev, p, c, w, d, h)
+        or io_housing.control(dev, p, c, w, d, h)
         or surfaces.controls(p, c, w, d, h)
         or club.controls(p, c, w, d, h)
         or arms.mechanism(p, c, w, d, h)
@@ -833,6 +834,10 @@ def component(face, c):
         cyl(p, 0, 0, 0, w * 0.5, 0.25, gel(color(c.get("light"), "#eb8967")))
     else:
         box(p, 0, 0, 0, w, d, h, poly, 0.9, 0.22, "Housing")
+    if face == "top":
+        import seats
+
+        seats.reveal(dev, p, c)
     return {
         "id": n,
         "type": t,
@@ -967,6 +972,7 @@ def build(id):
     root = holder("Instrument")
     body()
     parts = [component(face, c) for face, c in dev.ctrls]
+    io_housing.mill(dev, bpy.data.objects["Chassis"])
     bpy.context.view_layer.update()
     for part in parts:
         assert bpy.data.objects[part["id"]].parent == root, part
