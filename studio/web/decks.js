@@ -68,8 +68,8 @@ function overview(peaks, width, height, active, side) {
 
 function drawDeck(panel, side, engine, changed, toast) {
   const deck = document.createElement('section')
-  const tag = side === 'L' ? 'A' : 'B'
-  const prefix = side === 'L' ? 'deck_left.' : 'deck_right.'
+  const tag = ({L:'A',R:'B',C:'C',D:'D'})[side]
+  const prefix = ({L:'deck_left.',R:'deck_right.',C:'deck_c.',D:'deck_d.'})[side]
   const pitchId = prefix + 'pitch_fader'
   const label = 'Deck ' + tag
   deck.className = 'deck block'
@@ -181,7 +181,7 @@ function drawDeck(panel, side, engine, changed, toast) {
     engine.sync(side)
     changed()
     const a = engine.state(side),
-      b = engine.state(side === 'L' ? 'R' : 'L')
+      b = engine.state(engine.syncTo(side))
     if (Math.abs(a.bpm - b.bpm) > 0.05) toast('Tempo is outside the pitch range.')
     else toast(label + ' matched ' + a.bpm.toFixed(1) + ' BPM')
   }
@@ -295,10 +295,22 @@ export function decks(engine, refresh, toast) {
     update()
     refresh()
   }
-  const left = drawDeck(host, 'L', engine, changed, toast)
-  const right = drawDeck(host, 'R', engine, changed, toast)
+  const sides=engine.sides||['L','R']
+  const views=sides.map(s=>drawDeck(host,s,engine,changed,toast))
+  const mixer=[]
+  if(sides.length===4){
+    for(const [i,element] of [...host.children].entries()){
+      const volume=document.createElement('label')
+      volume.className='track channel'
+      volume.innerHTML='<small>Level</small><input type="range" min="0" max="1" step=".01" aria-label="Deck '+'ABCD'[i]+' level">'
+      const slider=volume.querySelector('input'),id='mixer.fader_ch'+(i+1)
+      slider.oninput=()=>{engine.set(id,Number(slider.value));changed()}
+      mixer.push(()=>{slider.value=engine.value(id)})
+      element.append(volume)
+    }
+  }
   stop.onclick = () => {
-    for (const s of ['L', 'R']) if (engine.state(s).playing) engine.toggle(s)
+    for (const s of sides) if (engine.state(s).playing) engine.toggle(s)
     changed()
   }
   for (const [slider, id] of [
@@ -315,9 +327,14 @@ export function decks(engine, refresh, toast) {
     changed()
   }
   function update() {
-    const a = left(),
-      b = right()
-    stop.disabled = !a && !b
+    const playing=views.map(draw=>draw())
+    stop.disabled=!playing.some(Boolean)
+    for(const update of mixer)update()
+    if(sides.length===4){
+      const wing=Object.values(engine.banks)
+      for(const [i,element] of [...host.children].entries())element.classList.toggle('linked',wing.includes(sides[i]))
+      for(const btn of panel.querySelectorAll('[data-layer]'))btn.setAttribute('aria-pressed',String(wing.includes(btn.dataset.layer)))
+    }
     const output = engine.value('mixer.main_level'),
       fade = engine.value('mixer.crossfader')
     if (Math.abs(Number(master.value) - output) >= 0.005) master.value = output

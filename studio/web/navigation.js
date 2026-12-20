@@ -117,7 +117,7 @@ function compass(canvas, visit, rotate) {
   }
   return draw
 }
-export function navigation(canvas, camera, invalidate, getSpan, closeSplit) {
+export function navigation(canvas, camera, invalidate, getSpan, closeSplit, getBounds=null) {
   camera.position.set(-728, 1134, 1422)
   const cam = new CameraControls(camera)
   cam.minDistance = 53
@@ -210,6 +210,20 @@ export function navigation(canvas, camera, invalidate, getSpan, closeSplit) {
       flat = view === 'top' || view === 'bottom',
       angled = view === 'angle',
       span = getSpan()
+    if(getBounds){
+      const {width,depth,height}=getBounds()
+      const elevation=angled?(w/h>1.52?.64:.79):e
+      const azimuth=angled?(width>depth*1.6?-.355:-.435):a
+      const at=height*.57,ca=Math.cos(azimuth),sa=Math.sin(azimuth),ce=Math.cos(elevation),se=Math.sin(elevation)
+      let distance=100
+      const verticalSpace=Math.max(.55,1-(h<450?106:166)/h)
+      for(const x of [-width/2,width/2])for(const z of [-depth/2-10,depth/2+14])for(const y of [-at,height+18-at]){
+        const u=ca*x-sa*z,v=ce*y-se*(sa*x+ca*z),toward=se*y+ce*(sa*x+ca*z)
+        distance=Math.max(distance,toward+3.84*Math.max(Math.abs(u)/.91,Math.abs(v)*w/h/verticalSpace))
+      }
+      direct(0,at,0,azimuth,elevation,distance,immediate)
+      return
+    }
     const width = side
       ? 460 + span / 3.84
       : angled
@@ -238,7 +252,7 @@ export function navigation(canvas, camera, invalidate, getSpan, closeSplit) {
   function exploded() {
     mode = 'exploded'
     detail = false
-    direct(0, 146, 0, -0.36, 0.395, distance(getSpan() + 212, 545))
+    direct(0, 146, 0, -0.36, 0.395, distance(getSpan() + 212, getBounds ? getBounds().depth*.44+365 : 545))
   }
   function back() {
     closeSplit()
@@ -272,7 +286,7 @@ export function navigation(canvas, camera, invalidate, getSpan, closeSplit) {
     const p = center()
       .addScaledVector(right, -dx * scale)
       .addScaledVector(up, dy * scale)
-    p.clamp(new V(-getSpan() / 2 - 38, -30, -235), new V(getSpan() / 2 + 38, 300, 235))
+    p.clamp(new V(-getSpan() / 2 - 38, -30, -(getBounds?getBounds().depth/2+35:235)), new V(getSpan() / 2 + 38, 300, getBounds?getBounds().depth/2+35:235))
     cam.smoothTime = 0.068
     cam.moveTo(p.x, p.y, p.z, animate())
     invalidate()
@@ -290,7 +304,7 @@ export function navigation(canvas, camera, invalidate, getSpan, closeSplit) {
       const p = center()
         .addScaledVector(right, dx * scale)
         .addScaledVector(up, -dy * scale)
-      p.clamp(new V(-getSpan() / 2 - 20, 0, -210), new V(getSpan() / 2 + 20, 275, 210))
+      p.clamp(new V(-getSpan() / 2 - 20, 0, -(getBounds?getBounds().depth/2+20:210)), new V(getSpan() / 2 + 20, 275, getBounds?getBounds().depth/2+20:210))
       cam.moveTo(p.x, p.y, p.z, animate())
     }
     mode = ''
@@ -355,6 +369,7 @@ export function navigation(canvas, camera, invalidate, getSpan, closeSplit) {
       ArrowUp: [0, 0.19],
       ArrowDown: [0, -0.19],
     }
+    if(e.target.getAttribute('role')==='slider')return
     if (arrows[e.key]) {
       e.preventDefault()
       const [x, y] = arrows[e.key]
@@ -389,6 +404,12 @@ export function navigation(canvas, camera, invalidate, getSpan, closeSplit) {
     const active = cam.update(dt)
     camera.updateMatrixWorld()
     const s = cam.getSpherical(new T.Spherical(), false)
+    if(getBounds){
+      // At whole-controller scale a 3 mm near plane collapses the depth
+      // difference between the key, diffuser, and printed legends.
+      const near=clamp(s.radius*.105,2,240)
+      if(Math.abs(near-camera.near)>.2){camera.near=near;camera.updateProjectionMatrix()}
+    }
     cube(s.theta, quarter - s.phi)
     $('stage').classList.toggle('detail', detail || s.radius < getSpan() * 1.9)
     $('returnView').hidden = !detail

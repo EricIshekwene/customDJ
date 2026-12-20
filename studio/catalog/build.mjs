@@ -236,7 +236,7 @@ function compile(dir, id) {
     depth,
     height,
     published: dimensionsRecord(published),
-    source: id === 'rane-performer' ? 'performer-v2' : 'dossier',
+    source: id === 'rane-performer' ? 'performer-v3' : 'dossier',
     confidence: {
       width: measured.top_face_width_mm?.c,
       depth: measured.top_face_depth_mm?.c,

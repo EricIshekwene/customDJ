@@ -8,6 +8,7 @@ export function alignPerformer(data) {
     outlines = read('outlines'),
     details = read('measured_details')
   const ref = read('reference')
+  const {offsets}=JSON.parse(readFileSync(new URL('../inspection/performer-offsets.json',import.meta.url),'utf8'))
   const faderHeights = { pitch_fader: 12.3, crossfader: 15.5, channel_fader: 14.5 }
   const base = new Map(
     ['top', 'front', 'rear'].flatMap((face) => ref[face + '_panel'].controls.map((p) => [p.id, p])),
@@ -16,6 +17,7 @@ export function alignPerformer(data) {
     for (const q of data[face + '_panel'].controls) {
       const { type: t, id } = q
       Object.assign(q, base.get(id), measurements[id])
+      if(offsets[id])q.x=Number((q.x+offsets[id].dx).toFixed(3))
       const [w, d] = outlines[id.replace(/pad_mode_1$/, 'pad_mode_2')]
       if (face === 'front' && t === 'knob') q.dia = w
       if (face === 'rear') {
