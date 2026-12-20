@@ -1,8 +1,10 @@
 """Rank local discrepancies. Errors are observations, not machining instructions."""
 
 import csv
+import json
 import math
 from collections import Counter
+from pathlib import Path
 
 
 def offset(row, view):
@@ -95,7 +97,8 @@ def publish(out, reports):
         s.append(
             f"| {name} | {v['name']} | {v['rmsPx']} | {v['worst']} | {v['maxPx']} | {', '.join(v['failures'])} |"
         )
-    s += ["", "## Missing views", ""]
+    if len(all_views) < len(reports) * 3:
+        s += ["", "## Missing views", ""]
     for r in reports.values():
         if r.get("missingViews"):
             s.append(f"- {r['id']} — {', '.join(r['missingViews'])}")
@@ -103,4 +106,56 @@ def publish(out, reports):
         "",
         "See ranked.csv for individual scored errors, residuals.csv for controls outside each test set, and each model JSON for its calibration and fader checks.",
     ]
+    history = json.loads(Path(__file__).with_name("review-baseline.json").read_text())
+    comparison = []
+    for name, baseline in history.items():
+        for v in reports.get(name, {}).get("views", []):
+            old = baseline["views"][v["name"]]
+            if old["referenceSha256"] != v["referenceSha256"]:
+                continue
+            if v["name"] == "Photo" and old["passed"] and v["passed"]:
+                continue
+            if v["name"] == "Top" and old["passed"] and v["passed"]:
+                continue
+            comparison.append(
+                dict(
+                    device=name,
+                    view=v["name"],
+                    baselineRmsPx=old["rmsPx"],
+                    baselineP90mm=old.get("p90mm"),
+                    baselineAnchorRmsPx=old.get("anchorRmsPx"),
+                    baselinePoints=old["points"],
+                    beforeNativeMarksRmsPx=v.get("originalRmsPx") if v["name"] == "Angle" else None,
+                    rmsPx=v["rmsPx"],
+                    p90mm=v.get("p90mm"),
+                    anchorRmsPx=v.get("anchorRmsPx"),
+                    points=v["points"],
+                    oldPassed=old["passed"],
+                    passed=v["passed"],
+                    baselineModel=baseline["modelSha256"],
+                    model=reports[name]["modelSha256"],
+                    reference=v["referenceSha256"],
+                )
+            )
+    if comparison:
+        with (out / "changes.csv").open("w", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=comparison[0])
+            writer.writeheader()
+            writer.writerows(comparison)
+        s.extend(
+            [
+                "",
+                "## Rechecked measurements",
+                "",
+                "The baseline is the first complete run with all three references per device. The middle reading uses the current mesh with the initial angle markers. Native markings use the visible cap face. Each row keeps its original test and calibration IDs. Top registration includes raised light centers where visible. See changes.csv for digests and additional metrics.",
+                "",
+                "| Model | View | Baseline RMS px | Before native marks px | Current RMS px | Result |",
+                "|---|---|---:|---:|---:|---|",
+            ]
+        )
+        for m in comparison:
+            state = "within target" if m["passed"] else "review"
+            s.append(
+                f"| {m['device']} | {m['view']} | {m['baselineRmsPx']} | {m['beforeNativeMarksRmsPx'] or '—'} | {m['rmsPx']} | {state} |"
+            )
     (out / "REVIEW.md").write_text("\n".join(s) + "\n")

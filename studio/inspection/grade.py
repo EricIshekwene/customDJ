@@ -132,8 +132,19 @@ def inspect(dev, refs, args):
                     if any(observed[k] != ref[k] for k in ("anchors", "test")):
                         raise ValueError("Optical landmark recovery changed")
                 pairs, extras = optical.perspective(im, ref, points)
-            if ref.get("registration"):
-                corrected, adjusted = optical.register_top(im, ref, pairs, extras, points, depth)
+            if "capFaceOffsetsPx" in ref or ref.get("registration"):
+                if "capFaceOffsetsPx" in ref:
+                    native = optical.native_centers(im, ref)
+                    corrected, adjusted = optical.perspective(im, native, points)
+                else:
+                    updated = pairs.copy()
+                    if lamp := ref.get("turnedLamp"):
+                        label = lamp["id"]
+                        center = capture.radial_center(im, lamp["seedPx"], lamp["radiusPx"])
+                        updated[label] = (pairs[label][0], center)
+                    corrected, adjusted = optical.register_top(im, ref, updated, extras, points, depth)
+                    if lamp:
+                        adjusted["lampFacePx"] = center.tolist()
                 old = ref["name"] + "Original"
                 landmarks[old] = optical.details(ref, pairs, extras, controls, points, width, depth)
                 original = optical.assess(im, ref, pairs, extras)
@@ -147,6 +158,12 @@ def inspect(dev, refs, args):
                 result.update(
                     originalP90mm=original["p90mm"],
                     originalRmsPx=original["rmsPx"],
+                    originalPoints=original["points"],
+                )
+            elif "capFaceOffsetsPx" in ref:
+                result.update(
+                    originalRmsPx=original["rmsPx"],
+                    originalAnchorRmsPx=original["anchorRmsPx"],
                     originalPoints=original["points"],
                 )
             elif "pixelsPerMm" in extras and ("bounds" in ref or not result["passed"]):
@@ -199,7 +216,14 @@ def publish(out, reports):
                 k: v
                 for k, v in r.items()
                 if k
-                not in ("landmarks", "railDetails", "alternate", "TopOriginal", "AlternateOriginal")
+                not in (
+                    "landmarks",
+                    "railDetails",
+                    "alternate",
+                    "TopOriginal",
+                    "AlternateOriginal",
+                    "AngleOriginal",
+                )
             }
             for d, r in reports.items()
         },

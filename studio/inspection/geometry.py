@@ -202,6 +202,21 @@ def check(model, controls, width, depth, height, v2, dev=""):
             expected = [p[axis], p["z"]]
             landmarks[name] = center.copy()
         distances[name] = float(np.linalg.norm(np.subtract(base, expected)))
+    # Explicit calibration landmarks for sparse, horizontal rectangular
+    # turntables. The nominal corner is the intersection of tangent edges.
+    if "Plate" in model.bounds:
+        lo, hi = model.bounds["Plate"]
+        axis = model.axes["Plate"][:, 1]
+        if np.allclose(axis, [0, 1, 0], atol=1e-6) and np.allclose(
+            (hi - lo)[[0, 2]], [width, depth], atol=0.1
+        ):
+            for k, x, z in (
+                ("@backLeft", lo[0], lo[2]),
+                ("@backRight", hi[0], lo[2]),
+                ("@frontLeft", lo[0], hi[2]),
+                ("@frontRight", hi[0], hi[2]),
+            ):
+                landmarks[k] = np.array([x, hi[1], z])
     if missed:
         errors.append(f"{len(missed)} missing, duplicate or empty part nodes including {missed[0]}")
     if not distances:

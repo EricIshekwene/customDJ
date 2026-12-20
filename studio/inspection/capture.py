@@ -60,3 +60,37 @@ def discover(top, im, d, ref, m):
         homography=H.tolist(),
         searchSpan=meta["span"],
     )
+
+
+def radial_center(image, approximate, radius):
+    """Intersect radial highlights on the turned top of a raised metal lamp.
+
+    Away from the annular edge, intensity gradients are approximately normal
+    to highlight rays. Solve for their common intersection in native pixels.
+    """
+    xy = np.array(approximate, dtype=float)
+    x, y = np.rint(xy - radius * 1.25).astype(int)
+    size = int(2.5 * radius)
+    crop = image[y : y + size, x : x + size]
+    if crop.shape[:2] != (size, size):
+        raise ValueError("Lamp crop outside image")
+    a = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY).astype(float)
+    yy, xx = np.indices(a.shape)
+    xx = xx + x
+    yy = yy + y
+    gy, gx = np.gradient(cv2.GaussianBlur(a, (3, 3), 0.5))
+    g = np.hypot(gx, gy)
+    gx = gx / (g + 0.001)
+    gy = gy / (g + 0.001)
+    for _ in range(4):
+        d = np.hypot(xx - xy[0], yy - xy[1])
+        mask = (d > radius * 0.25) & (d < radius * 0.77) & (g > 1)
+        A = np.c_[gx[mask], gy[mask]]
+        q = (xx * gx + yy * gy)[mask]
+        keep = np.abs(A @ xy - q) < radius * 0.55
+        if keep.sum() < 18 or np.linalg.cond(A[keep]) > 4:
+            raise ValueError("Insufficient radial evidence")
+        xy = np.linalg.lstsq(A[keep], q[keep], rcond=None)[0]
+    if np.linalg.norm(xy - approximate) > radius * 0.35:
+        raise ValueError("Unstable radial center")
+    return np.round(xy, 2)

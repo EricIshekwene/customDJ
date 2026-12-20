@@ -5,6 +5,7 @@ import unittest
 
 import numpy as np
 
+import capture
 import geometry
 import grade
 import optical
@@ -70,15 +71,43 @@ class InspectionTests(unittest.TestCase):
         for p, q in updated.values():
             self.assertAlmostEqual(np.linalg.norm(p - q), 3)
 
+    def test_cap_face_annotations_preserve_the_original_split(self):
+        im = np.zeros((320, 480, 3))
+        entry = dict(
+            frame=[240, 10],
+            anchors={"x": [46.5, 70.25]},
+            test={"y": [31, 40]},
+            capFaceOffsetsPx={"x": [-2, 3], "y": [1, 0]},
+        )
+        result = optical.native_centers(im, entry)
+        self.assertEqual(entry["frame"], [240, 10])
+        self.assertEqual(result["frame"], [480, 0])
+        self.assertEqual(result["anchors"], {"x": [91.5, 164.0]})
+        self.assertEqual(result["test"], {"y": [63.5, 100.5]})
+        with self.assertRaisesRegex(ValueError, "Missing or unexpected"):
+            optical.native_centers(im, dict(entry, capFaceOffsetsPx={"y": [0, 1]}))
+
+    def test_lamp_center_uses_visible_metal_finish(self):
+        y, x = np.indices((121, 121))
+        z = np.cos(4 * np.arctan2(y - 63, x - 58))
+        im = np.repeat((125 + 100 * z).astype(np.uint8)[:, :, None], 3, axis=2)
+        measured = capture.radial_center(im, [60, 60], 36)
+        np.testing.assert_allclose(measured, [58, 63], atol=0.1)
+        with self.assertRaisesRegex(ValueError, "Insufficient radial"):
+            capture.radial_center(np.zeros_like(im), [60, 60], 36)
+
     def test_reference_index(self):
         refs = grade.read(grade.HERE / "references.json")
         inventory = {p.parent.name for p in grade.DATA.glob("*/components.json")}
         self.assertEqual(set(refs), inventory)
         for name, records in refs.items():
-            self.assertEqual(records[0]["name"], "Top")
+            self.assertEqual([r["name"] for r in records[:3]], ["Top", "Angle", "Photo"])
             self.assertEqual(len({v["sha256"] for v in records}), len(records))
+            d = grade.read(grade.DATA / name / "dossier.json")
             fixed = {
-                p["id"] for p in grade.read(grade.DATA / name / "dossier.json")["top_panel"]["controls"]
+                p["id"]
+                for face in grade.FACES
+                for p in (d.get(face + "_panel") or {}).get("controls", [])
             }
             for rec in records:
                 self.assertNotIn("..", rec["file"].split("/"))
@@ -88,8 +117,14 @@ class InspectionTests(unittest.TestCase):
                 anchors = set(rec["anchors"])
                 test = set(rec["test"])
                 self.assertTrue(anchors.isdisjoint(test))
-                self.assertTrue((anchors | test).issubset(fixed))
+                self.assertTrue(
+                    anchors.issubset(fixed | {"@backLeft", "@backRight", "@frontLeft", "@frontRight"})
+                )
+                self.assertTrue(test.issubset(fixed))
                 self.assertGreaterEqual(min(len(anchors), len(test)), 6)
+                if "capFaceOffsetsPx" in rec:
+                    self.assertEqual(set(rec["capFaceOffsetsPx"]), anchors | test)
+                    self.assertEqual(rec["name"], "Angle")
 
     def test_offsets_only_change_paired_controls(self):
         base = grade.read(performer.MODEL / "measurements.json")

@@ -264,6 +264,26 @@ def mark(im, pairs, path):
     cv2.imwrite(str(path), marked)
 
 
+def native_centers(im, ref):
+    """Re-mark visible cap faces in native pixels. Keep every label and its split."""
+    width, top = ref["frame"]
+    offsets = ref["capFaceOffsetsPx"]
+    if set(offsets) != set(ref["anchors"]) | set(ref["test"]):
+        raise ValueError("Missing or unexpected cap annotation")
+    measured = dict(ref, frame=[im.shape[1], 0], observations="native cap faces")
+    for role in ("anchors", "test"):
+        measured[role] = {}
+        for k, xy in ref[role].items():
+            offset = np.asarray(offsets[k], dtype=float)
+            if offset.shape != (2,) or not np.all(np.isfinite(offset)):
+                raise ValueError("Invalid cap annotation")
+            uv = (np.array(xy) + [0.5, top + 0.5]) * im.shape[1] / width - 0.5 + offset
+            if not np.all((uv >= 0) & (uv < np.array(im.shape[1::-1]))):
+                raise ValueError("Cap annotation outside image")
+            measured[role][k] = uv.tolist()
+    return measured
+
+
 def perspective(im, ref, landmarks):
     """Pinhole fit from at least six labeled anchors. Score different points."""
     H, W = im.shape[:2]
@@ -283,7 +303,9 @@ def perspective(im, ref, landmarks):
     holdout, marks = data("test")
 
     def solve(f):
-        K = np.array([[f, 0.0, (W - 1) / 2], [0.0, f, (H - 1) / 2], [0.0, 0.0, 1.0]])
+        K = np.array(
+            [[f, 0.0, (W - 1) / 2], [0.0, f * ref.get("pixelAspect", 1), (H - 1) / 2], [0.0, 0.0, 1.0]]
+        )
         ok, r, t = cv2.solvePnP(xyz, uv, K, None, flags=cv2.SOLVEPNP_SQPNP)
         if not ok:
             return math.inf, None
@@ -310,6 +332,7 @@ def perspective(im, ref, landmarks):
         calibration=len(uv),
         anchorRmsPx=round(float(rms), 3),
         focalPx=round(float(f), 1),
+        **({"pixelAspect": ref["pixelAspect"]} if "pixelAspect" in ref else {}),
     )
 
 
