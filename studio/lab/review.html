@@ -48,10 +48,11 @@ dialog{max-width:min(1040px,92vw);border:0;border-radius:15px;padding:16px}dialo
 .filmstrip figure img{cursor:zoom-in}
 .filmstrip .dots{padding-top:6px}
 @media(max-width:780px){.filmstrip{grid-template-columns:1fr}}
+section{scroll-margin-top:78px}@media(max-width:830px){nav .bar>a:not(.action){display:none}}.detailPair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:12px 0}.detailPair img{width:100%;display:block;border-radius:10px;margin:8px 0}.detailPair button{background:none;padding:0;text-align:left;border:none;cursor:zoom-in;font:inherit;color:inherit}.detailPair span{display:block;font-size:13px;color:#536071}#details .dots{margin:14px 0}@media(max-width:600px){.detailPair{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<nav><a href="./"><svg viewBox="0 0 37 32"><path d="M2 13v6M8 7v18M15 3v26M21 11v10M28 6v20M35 13v6"/></svg>CustomDJ</a><div class="bar"><a href="#builds">Hybrid builds</a><a href="#compare">Compare</a><a href="#inspection">Measurement checks</a><a class="btn action" href="./">Open builder ↗</a></div></nav>
+<nav><a href="./"><svg viewBox="0 0 37 32"><path d="M2 13v6M8 7v18M15 3v26M21 11v10M28 6v20M35 13v6"/></svg>CustomDJ</a><div class="bar"><a href="inspect.html">Part views</a><a href="#builds">Hybrid builds</a><a href="#motion">Motion</a><a href="#compare">Compare</a><a href="#inspection">Measurement checks</a><a class="btn action" href="./">Open builder ↗</a></div></nav>
 <main>
 <section><div class="cover">
 <div><h4>V3 / Assembly gallery</h4><h1>Five instruments.<br>One controller.</h1>
@@ -69,6 +70,7 @@ dialog{max-width:min(1040px,92vw);border:0;border-radius:15px;padding:16px}dialo
 <div id="legend"><button data-percent="100">Claude · original</button><button data-percent="50" aria-pressed="true">Split view</button><button data-percent="0">Codex · V3</button><a class="btn action" id="open3d" href="./">Open in 3D ↗</a></div>
 <p>Drag across the image to reveal each model. Both are renders from the project. Their lighting and framing differ. The measurements below use separate device references.</p>
 </section>
+<section id="details"><h4>DDJ-FLX10 · Geometry and print</h4><h2>What changed on the FLX10?</h2><p>Matched cameras show the exported model before and after each change. Choose a detail to enlarge it.</p><div class="dots" id="detailKeys"></div><div class="detailPair"></div><div class="actions"><a class="btn action" href="./#preset/ddj-flx10">Open FLX10 ↗</a><a href="./#adapt/ddj-flx10">Try a custom panel ↗</a></div></section>
 <section id="inspection"><h4>Independent measurement checks</h4><h2>How close is each model?</h2>
 <p id="totals">Reading measured landmarks…</p>
 <div id="inspect"><div id="map"></div><div id="gauge"></div></div>

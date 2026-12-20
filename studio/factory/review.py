@@ -68,7 +68,20 @@ def stage(d, view):
     cam.type = "ORTHO"
     if view == "top":
         y = max(y, max((c.get("d", 0) * 0.5 - c["y"] for c in d.deck if c.get("d")), default=0) * 0.5)
-    if view in (
+    if view in ("keys", "iso", "sectors", "lip"):
+        x,y,span,delta={
+            "keys":(32.13,335.48,94,(-710,-1000,552)),
+            "lip":(32.13,358.37,56,(0,-1200,157)),
+            "iso":(339.91,226.45,44,(0,-305,1190)),
+            "sectors":(449.67,181.1,63,(0,-482,1390)),
+        }[view]
+        target=Vector((x-d.W/2,d.D/2-y,1.4))
+        obj.location=target+Vector(delta)
+        look(obj,target)
+        cam.ortho_scale=span
+        s.render.resolution_x=w
+        s.render.resolution_y=round(w*(.55 if view=="lip" else .81))
+    elif view in (
         "wheel",
         "lamp",
         "bearing",

@@ -1,3 +1,4 @@
+import {flxDisplay} from './jog.js'
 import {setupArms} from './arms.js'
 import {actuator,rotorAngle} from '../web/mechanics.js'
 import {stylePanel,refineMaterial} from './surfaces.js'
@@ -39,7 +40,7 @@ export function unpack(g,d,refined=false){
   o.castShadow=o.receiveShadow=true
   if(id.startsWith('Lens.')){
     o.castShadow=false
-    o.material=new T.MeshPhysicalMaterial({color:0xfafbff,transmission:.985,roughness:.036,thickness:1.21,ior:1.49,specularIntensity:.56,envMapIntensity:.28})
+    o.material=new T.MeshPhysicalMaterial({color:0xfafbff,transmission:.985,roughness:.036,thickness:d.id==='ddj-flx10'?.46:1.21,ior:1.49,specularIntensity:d.id==='ddj-flx10'?.23:.56,envMapIntensity:.28})
   }
   if(id.startsWith('Aperture.'))o.castShadow=false
   if(refined)refineMaterial(o,d.id,textures)
@@ -106,9 +107,10 @@ function liveDisplay(o,p,engine,state){
  const isPads=role.endsWith('.pads')||name.startsWith('OLED.Pads')
  const isFX=role==='mixer.screen'||name==='OLED.FX'
  const round=name.startsWith('Pixels:')&&role.endsWith('.jog')
+ const flx=round&&p.src.device==='ddj-flx10'
  const landscape=!isFX&&!isPads&&p.type==='display'&&p.w/p.d>1.12
- c.width=isPads?800:landscape?800:360
- c.height=round?360:isPads?86:isFX?120:landscape?Math.round(800/Math.min(5,p.w/p.d)):480
+ c.width=flx?520:isPads?800:landscape?800:360
+ c.height=flx?520:round?360:isPads?86:isFX?120:landscape?Math.round(800/Math.min(5,p.w/p.d)):480
  const map=new T.CanvasTexture(c)
  map.flipY=false;map.colorSpace=T.SRGBColorSpace;map.anisotropy=6
  const m=new T.MeshStandardMaterial({color:0x000000,emissiveMap:map,emissive:0xffffff,emissiveIntensity:1.36,roughness:.66})
@@ -119,6 +121,7 @@ function liveDisplay(o,p,engine,state){
    const side=sideOf(bankRole(role,engine.banks))
    if(isPads)engine.drawPads(side,c)
    else if(isFX)engine.drawFx(c)
+   else if(flx)flxDisplay(c,engine,side)
    else if(round)roundDisplay(c,engine,side,['ns4fx','mixtrack-platinum-fx'].includes(p.src.device))
    else if(landscape)wideDisplay(c,engine,side)
    else engine.draw(side,c)

@@ -1,3 +1,4 @@
+import {sectorCut,sectorKey,sectorSVG} from './sectors.js'
 import {wallMaterial,stylePanel} from './surfaces.js'
 import {wallFaces,wallFrame} from '../catalog/walls.js'
 import {verticalPanels,planOpenings} from '../catalog/panels.js'
@@ -19,6 +20,8 @@ function rounded(s,x,y,w,d,r){
 }
 export function cut(p){
  if(p.face!=='top')return
+ const sector=sectorCut(p)
+ if(sector)return sector
  if(p.cutout?.w>0&&p.cutout?.d>0)return {...p.cutout,est:false}
  if(p.window)return {...p.window,shape:'rect',est:true,basis:'Active display area'}
  if(p.axis){
@@ -96,9 +99,23 @@ function legend(d){
     else c.fillRect(x+k-.18,y-h/2-2.2,.36,i?4:6)
    }
   }
+  const key=sectorKey(p)
+  if(key){
+   if(key.angle===-90&&top.filter(q=>{
+    const k=sectorKey(q)
+    return k&&Math.hypot(q.x+k.cx-x-key.cx,q.y+k.cy-y-key.cy)<.05
+   }).length===3){
+    c.strokeStyle=dim;c.lineWidth=.38
+    for(const r of [11,13.3,15.7]){
+      c.beginPath();c.arc(x+key.cx,y+key.cy,r,0,2*Math.PI);c.stroke()
+    }
+   }
+   if(!p.caption)continue
+  }
   if(/jog|platter|performance_pad|led_meter/.test(p.type))continue
+  if(!p.caption&&p.capText&&!p.label)continue
   const text=String(p.caption||p.label||p.capText||(p.role?roles[p.role]:'')?.split(' · ').at(-1)||words(p.src.id.split('.').at(-1))).toUpperCase()
-  const ty=y-h/2-(/knob/.test(p.type)?5:3.15),tw=Math.min(Math.max(12,w+6),c.measureText(text).width,52)
+  const ty=y-Math.max(h,p.cutout?.d||0)/2-(/knob/.test(p.type)?5:3.15),tw=Math.min(Math.max(12,w+6),c.measureText(text).width,52)
   if(ty<2||texts.some(([bx,by,bw])=>Math.abs(ty-by)<3.6&&Math.abs(bx-x)<(tw+bw)/2+.8))continue
   if(top.some(q=>q!==p&&Math.abs(q.x-x)<(q.w+tw)/2+.5&&Math.abs(q.y-ty)<q.d/2+1.9))continue
   texts.push([x,ty,tw]);c.fillStyle=ink;c.fillText(text,x,ty,tw)
@@ -114,7 +131,13 @@ function sheetOutline(w,h,holes,r){
  const s=rounded(new T.Shape(),0,0,w,h,r)
  for(const a of holes){
   const p=new T.Path(),x=a.x-w/2,y=h/2-a.y
-  if(a.shape==='round')p.absarc(x,y,a.r,0,Math.PI*2,true)
+  if(a.arc){
+   const {cx,cy,start,end,inner,outer}=a.arc
+   const t=-Math.PI/180
+   p.absarc(x+cx,y-cy,outer,t*start,t*end,true)
+   p.absarc(x+cx,y-cy,inner,t*end,t*start,false)
+   p.closePath()
+  }else if(a.shape==='round')p.absarc(x,y,a.r,0,Math.PI*2,true)
   else rounded(p,x,y,a.w,a.d,a.r)
   s.holes.push(p)
  }
@@ -136,5 +159,5 @@ export function plate(d){
 export function layoutSVG(d,plan=openings(d)){
  const {holes,skipped}=plan
  const num=round
- return '<svg xmlns="http://www.w3.org/2000/svg" width="'+d.width+'mm" height="'+d.depth+'mm" viewBox="0 0 '+d.width+' '+d.depth+'"><title>Layout study in millimetres. Blue indicates inferred openings. '+skipped.length+' unresolved openings. Check hardware before fabrication.</title><g fill="none" stroke-width=".18" stroke="#20232e"><rect x=".1" y=".1" width="'+(d.width-.2)+'" height="'+(d.depth-.2)+'" rx="3.4"/>'+holes.map(a=>'<rect x="'+num(a.x-a.w/2)+'" y="'+num(a.y-a.d/2)+'" width="'+num(a.w)+'" height="'+num(a.d)+'" rx="'+num(a.r)+'" stroke="'+(a.est?'#1662dd':'#151722')+'"/>').join('')+'</g></svg>'
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+d.width+'mm" height="'+d.depth+'mm" viewBox="0 0 '+d.width+' '+d.depth+'"><title>Layout study in millimetres. Blue indicates inferred openings. '+skipped.length+' unresolved openings. Check hardware before fabrication.</title><g fill="none" stroke-width=".18" stroke="#20232e"><rect x=".1" y=".1" width="'+(d.width-.2)+'" height="'+(d.depth-.2)+'" rx="3.4"/>'+holes.map(a=>a.arc?sectorSVG(a):'<rect x="'+num(a.x-a.w/2)+'" y="'+num(a.y-a.d/2)+'" width="'+num(a.w)+'" height="'+num(a.d)+'" rx="'+num(a.r)+'" stroke="'+(a.est?'#1662dd':'#151722')+'"/>').join('')+'</g></svg>'
 }

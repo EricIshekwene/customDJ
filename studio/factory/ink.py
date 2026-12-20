@@ -70,7 +70,26 @@ def plate(d):
     def P(*a):
         return tuple(round(x * s) for x in a)
 
+    printed = []
     def text(x, y, t, height=3, width=25, col=white):
+        # Measured artwork is emitted first. Skip a second label at the same
+        # location from the control metadata, keeping labels on other keys.
+        if isinstance(t,str):
+            key=''.join(t.casefold().split())
+            if len(key)>1 and any(k==key and abs(x-p)<(7 if d.id=='ddj-flx10' else 3.1) and abs(y-q)<3.9 for k,p,q in printed):
+                return
+            printed.append((key,x,y))
+            if d.id=='ddj-flx10':
+                if t.isdigit() and 204<y<213 and 300<x<418: height=9
+                if 430<x<468 and 261<y<311:
+                    # Move the entire legend beyond the selector's collar.
+                    cy=274.92 if y<290 else 306.57
+                    r=11.07 if y<290 else 10.91
+                    dy=max(0,abs(y-cy)-.78*height)
+                    delta=max(0,r*r-dy*dy)**.5
+                    x=449.64+(1 if x>449.64 else -1)*max(abs(x-449.64),delta+width*.5)
+                if 'DISPLAY MODE' in t:t='◀ DISPLAY MODE ▶'
+                if 'ADJUST / RELOOP' in t:height=2.22
         lettering(draw, P(x, y), t, tone_at(x, y, col), s * height, s * width)
 
     def segment(x, y, a, b, col, th=0.35):
@@ -98,7 +117,15 @@ def plate(d):
                 draw.rectangle(P(*rect), panel["color"])
             if panel["id"].startswith("speaker_"):
                 grille(draw, s, rect)
-    for mark in d.data["top_panel"].get("panels_and_prints", []) or []:
+    marks=d.data["top_panel"].get("panels_and_prints",[]) or []
+    if d.id=='ddj-flx10':
+        # Multiple source tables can describe the very same box. Draw a single
+        # complete rectangle and its text, never a second opaque blank over it.
+        records={}
+        for mark in marks:
+            records[repr(mark)]=mark
+        marks=list(records.values())
+    for mark in marks:
         if not isinstance(mark, dict):
             continue
         k = mark.get("kind", "")
@@ -143,7 +170,7 @@ def plate(d):
                     mark["text"],
                     v(mark.get("text_size"), 2.4),
                     (a - x) + 1,
-                    color(mark.get("text_color"), white),
+                    color(mark.get("text_color"), color(mark.get("color"),white) if d.id=="ddj-flx10" and k=="printed_text" else white),
                 )
         elif k == "printed_arc" and mark.get("centre") and isinstance(mark["centre"], list):
             x, y = mark["centre"]
@@ -156,13 +183,31 @@ def plate(d):
                     ink,
                     max(1, round(v(mark.get("line_mm"), 0.45) * s)),
                 )
+    if d.id=='ddj-flx10':
+        x,y=449.67,183.3
+        for radius in (11,13.3,15.7):
+            draw.ellipse(P(x-radius,y-radius,x+radius,y+radius),outline=white,width=max(1,round(.48*s)))
+        # Mask the spaces under the molded sectors.
+        for angle in (30,150,270):
+            draw.pieslice(P(x-17.35,y-17.35,x+17.35,y+17.35),angle-30,angle+30,fill='#09090d')
+        for a in (30,150,270):
+            draw.arc(P(x-4.05,y-4.05,x+4.05,y+4.05),a-48,a+48,white,max(1,round(1.56*s)))
+        draw.ellipse(P(x-1.3,y-1.3,x+1.3,y+1.3),fill=white)
     for c in d.deck:
         typ = c["type"]
         if d.id == "plx-1000" and c["id"] == "pitch.reset":
             # The source already gives the printed legend's measured rectangle.
             continue
+        if d.id=='ddj-flx10' and c["id"]=='fx.on_off':
+            text(c["x"],c["y"]-14.1,'ON/OFF',2.7,19)
+            continue
+        if d.id=='ddj-flx10' and c.get('sublabel_box'):
+            c={**c,'sublabel':None}
         x, y = c["x"], c["y"]
         w, l = size(c)
+        if d.id=="ddj-flx10" and c.get("lit_ring") and c.get("cap") and c["style"]=="transport":
+            text(x,y-c["lit_ring"]["outer_dia"]/2-4.85,c.get("label"),3.45,31)
+            continue
         if typ.endswith("fader"):
             x, y, horiz, sw, length = slot(c)
             half = v(c.get("travel_mm"), length - 5) / 2
@@ -229,6 +274,20 @@ def plate(d):
         ):
             continue
         if typ in ("knob", "rotary_switch", "encoder"):
+            if d.id=='ddj-flx10' and c.get('side_label'):
+                for sign,name in zip((-1,1),c['side_label']):text(x+sign*6.35,y+9.45,name,2.54,9)
+            if d.id=='ddj-flx10':
+                rr=max(w,v(c.get('skirt_dia')),v(c.get('ring_dia')))*.5
+                if c.get('scale',{}).get('dots') and 'color_ch' not in c['id']:
+                    count=c['scale']['dots']
+                    r=rr+v(c['scale'].get('gap_mm'),1.5)
+                    for a in [(j/(count-1)-.5)*4.95 for j in range(count)]:
+                        xx=x+sin(a)*r;yy=y-cos(a)*r
+                        dot=.49 if abs(a)<.01 else .35
+                        draw.ellipse(P(xx-dot,yy-dot,xx+dot,yy+dot),fill=white)
+                text(x,y-rr-4.6,c.get('label'),3.04,max(w+5,20))
+                text(x,y+rr+2.8,c.get('sublabel'),2.85,max(w+5,28))
+                continue
             if typ != "encoder":
                 r = w / 2 + 1.65
                 for j in range(-5, 6):

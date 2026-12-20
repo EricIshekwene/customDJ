@@ -24,7 +24,7 @@ const extraDesigns=await read('examples/editions.json').catch(()=>[])
 for(const [id,name,desc] of [['motor-four','Motorized Four','Both platter assemblies come from the Performer. The Four keeps its mixer, hot cues and 187 controls.'],['split-decks','Split decks','A Performer left deck and Four right deck share one panel with an S11 mixer.'],['rig-io','Club rig','A 950 × 469 mm faceplate carries two tilted screens and 205 top controls. Its four walls hold another 26 controls.'],...extraDesigns]){
  $('hybrids').insertAdjacentHTML('beforeend','<article><a href="./#'+(id==='rig-io'?'rig':id)+'"><img src="progress/'+id+'-hero.jpg" alt="'+name+'"></a><h3>'+name+'</h3><p>'+desc+'</p><div class="actions"><a href="./#'+(id==='rig-io'?'rig':id)+'">Edit build ↗</a>'+['blend','glb','json'].map(ext=>'<a href="examples/'+id+'.'+ext+'" download>'+ext.toUpperCase()+'</a>').join('')+'<a href="cad/'+id+'.step" download>STEP</a></div></article>')
 }
-for(const [name,alt] of Object.entries({'stage1-rane-four-hero':'Four · First assembly','stage2-rane-four-hero':'Four · Second pass','rane-four-hero':'Four · Revised optics','rane-four-transport':'Four · Play and cue','rane-four-jog':'Four · Jog hub','jog':'Performer · Platter','lens':'Performer · Lens','pads':'Performer · Hot cues','cdj-3000-hood':'CDJ · Tilted screen','cdj-3000-cdj':'CDJ · Scalloped wheel','djm-s11-paddle':'S11 · Effect paddles','djm-s11-meter':'S11 · Meter bridge','plx-1000-headshell':'PLX · Cartridge','plx-1000-bearing':'PLX · Arm bearing','sl-1200mk7-headshell':'MK7 · Headshell','sl-1200mk7-bearing':'MK7 · Pivot'})){
+for(const [name,alt] of Object.entries({'stage1-rane-four-hero':'Four · First assembly','stage2-rane-four-hero':'Four · Second pass','rane-four-hero':'Four · Revised optics','rane-four-transport':'Four · Play and cue','rane-four-jog':'Four · Jog hub','jog':'Performer · Platter','lens':'Performer · Lens','pads':'Performer · Hot cues','cdj-3000-hood':'CDJ · Tilted screen','cdj-3000-cdj':'CDJ · Scalloped wheel','ddj-flx10-wheel':'FLX10 · Display and rim','djm-s11-paddle':'S11 · Effect paddles','djm-s11-meter':'S11 · Meter bridge','plx-1000-headshell':'PLX · Cartridge','plx-1000-bearing':'PLX · Arm bearing','sl-1200mk7-headshell':'MK7 · Headshell','sl-1200mk7-bearing':'MK7 · Pivot'})){
  const b=document.createElement('button');b.innerHTML='<img loading="lazy" src="progress/'+name+'.jpg" alt="'+alt+'"><span>'+alt+'</span>'
  b.onclick=()=>zoom(b.querySelector('img'));$('museum').appendChild(b)
 }
@@ -163,3 +163,22 @@ draw();await show()
 if(location.hash&&active===location.hash.slice(1))$('inspection').scrollIntoView()
 
 if(location.hash.startsWith('#compare/'))$('compare').scrollIntoView()
+if(['#motion','#builds'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView()
+
+for(const [key,name,was,now] of [
+['keys','Play and cue','6.9 mm cap and tall luminous wall','1.7 mm cap, flush light guide and a dark beveled edge'],
+['lip','Side profile','The glowing side hides the rim','Shallow cap over a separate optical guide'],
+['iso','Part ISO','Two labels compete for one space','One measured gray block on each channel'],
+['sectors','FX keys','Flat labels overlap the sector edges','Lettering follows each curved surface']
+]){
+ const el=document.createElement('button')
+ el.textContent=name
+ el.onclick=()=>{
+  for(const k of $('detailKeys').children)k.setAttribute('aria-pressed',k===el)
+  document.querySelector('.detailPair').innerHTML=[['old-','Before',was],['','Revised',now]].map(([a,b,c])=>'<button><strong>'+b+'</strong><img src="progress/'+a+'ddj-flx10-'+key+'.jpg" alt="'+name+' · '+b+'"><span>'+c+'</span></button>').join('')
+  document.querySelectorAll('.detailPair button').forEach(o=>o.onclick=()=>zoom(o.querySelector('img')))
+ }
+ $('detailKeys').appendChild(el)
+ if(key==='keys')el.click()
+}
+if(location.hash==='#details')$('details').scrollIntoView()

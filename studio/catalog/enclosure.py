@@ -45,18 +45,31 @@ def aperture_area(w, d, r):
 def pierced_plate(plan,t,h):
     w,d=plan["width"],plan["depth"]
     apertures=[]
-    outer = contour(0,0,w,d,3.4)
+    boundary = contour(0,0,w,d,3.4)
     area = aperture_area(w,d,3.4)
     cuts = []
     for hole in plan["holes"]:
         x, y = hole["x"]-w/2, d/2-hole["y"]
         a, b, radius = hole_profile(hole)
-        cuts.append(contour(x,y,a,b,radius))
-        area -= aperture_area(a,b,radius)
+        if "arc" in hole:
+            arc=hole["arc"]
+            outer,inner=arc["outer"],arc["inner"]
+            lo,hi=(math.radians(arc[k]) for k in ("start","end"))
+            mid=(lo+hi)*.5
+            def at(r,t):
+                return (x+arc["cx"]+r*math.cos(t),y-arc["cy"]-r*math.sin(t))
+            path=(cq.Workplane("XY").moveTo(*at(outer,lo))
+                  .threePointArc(at(outer,mid),at(outer,hi)).lineTo(*at(inner,hi))
+                  .threePointArc(at(inner,mid),at(inner,lo)).close().val())
+            cuts.append(path)
+            area-=(outer**2-inner**2)*(hi-lo)/2
+        else:
+            cuts.append(contour(x,y,a,b,radius))
+            area -= aperture_area(a,b,radius)
         apertures.append((x,y,a,b))
     # Extruding a single face with through-apertures avoids hundreds of
     # serial Boolean cuts on the same thin plate.
-    plate = cq.Solid.extrudeLinear(outer,cuts,(0,0,t)).translate((0,0,h-t))
+    plate = cq.Solid.extrudeLinear(boundary,cuts,(0,0,t)).translate((0,0,h-t))
     require(math.isclose(plate.Volume(),area*t,abs_tol=.002), "Unexpected plate volume")
     return plate,apertures
 

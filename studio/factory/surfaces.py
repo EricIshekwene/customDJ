@@ -43,43 +43,7 @@ def pad(p, q, w, d, h):
         S.box(p, 0, 0, 0.04, w, d, h - 0.04, a, r, 0.7, "Silicone pad", True)
 
 
-def sector(p, c, h):
-    s = c["sector"]
-    a = S.gel(c["light"])
-    g = M._Part()
-    last = None
-    for i in range(25):
-        angle = radians(-s["mid_deg"] + (0.5 - i / 24) * s["span_deg"])
-        x0, y0 = s["cx"] - c["x"], c["y"] - s["cy"]
-        r0, r1 = s["r0"], s["r1"]
-        loop = g.loop(
-            [
-                (x0 + cos(angle) * r, y0 + sin(angle) * r, z)
-                for r, z in (
-                    (r0, 0.075),
-                    (r1, 0.075),
-                    (r1, h - 0.3),
-                    (r1 - 0.27, h),
-                    (r0 + 0.28, h),
-                    (r0, h - 0.31),
-                )
-            ]
-        )
-        if i:
-            g.wall(last, loop, a)
-        else:
-            g.face(loop[::-1], a)
-        last = loop
-    g.face(last, a)
-    S.holder("Part selection", p, mesh=g.mesh("Sector key"))
-
-    def mark():
-        im = Image.new("RGB", (164, 53), c["light"])
-        ink.lettering(ImageDraw.Draw(im), (82, 25), c["cap_text"], "#101113", 42, 156)
-        return im
-
-    a = S.mat("FX " + c["cap_text"], r=0.44, glow=0.34, image=mark)
-    S.box(p, 0, 0, h - 0.014, 8.63, 2.51, 0.042, a, 0.19, 0.014, "Select legend", True)
+import flx_keys
 
 
 def spun(p, c, w, h):
@@ -288,23 +252,7 @@ def flx10(p, q):
         S.poly,
     )
     segment(rotor, "Ring lens", [(84.9, 15.51), (85.31, 16.18), (83.34, 17.2), (82.91, 17.1)], light)
-    segment(
-        rotor,
-        "Touch surface",
-        [
-            (top, 16.87),
-            (top, 17.24),
-            (82.2, h),
-            (81.91, h),
-            (hub + 1.03, h),
-            (hub + 0.63, h),
-            (hub + 0.16, h - 0.57),
-            (hub + 0.16, h - 1.2),
-        ],
-        S.mat("Satin touch", "131416", 0.29, 0.62),
-    )
-    shape = q["display_shape"]
-    aperture(p, q, shape["w"], shape["d"], h - 0.17, q["display_dia"] / 2, hub, "landscape")
+    flx_keys.jog(p,rotor,q,h,hub,top)
 
 
 def rev7(p, q):
@@ -431,7 +379,13 @@ def controls(p, q, w, d, h):
     elif t == "paddle_lever":
         club.paddle(p, q, w, d, h, True)
     elif q.get("sector"):
-        sector(p, q, h)
+        flx_keys.sector(p, q, h)
+    elif k=="ddj-flx10" and q.get('lit_ring') and q.get('cap'):
+        flx_keys.transport(p,q,h)
+    elif k=='ddj-flx10' and t=='button' and flx_keys.circular(p,q,w,h):
+        return True
+    elif k=='ddj-flx10' and t=='button' and flx_keys.key(p,q,w,d,h):
+        return True
     elif "transport" in q.get("style", "") and w > 27:
         spun(p, q, w, h)
     else:

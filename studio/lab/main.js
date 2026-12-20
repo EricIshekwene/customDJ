@@ -302,7 +302,7 @@ async function run(){
    pill(fit.ok?'No new overlaps':'Needs attention',fit.ok?'':'red'))+
    section('Panel study','<p class="muted">'+panelSummary()+'</p>'+(omitted.length?hint(omitted.length+' openings omitted. '+omitted.slice(0,5).join(', ')+(omitted.length>5?'…':'')):'')+btn('plateReport','Open layout report','right','link'))+
    section('Playback','<p class="muted">'+mapped+' controls assigned · '+(d.parts.length-mapped)+' visual</p>'+miss.map(k=>hint('Add a play button for deck '+(k==='left'?'A':'B')+'.')).join('')+btn('routes','View assignments','right','link'))+
-   physical+section('Library',btn('quality','Review all models','grid','outlined full')+(!d.custom?'<a class="reportlink" href="review.html#compare/'+d.id+'">Compare original and V3 ↗</a>':'')+'<a href="review.html" class="reportlink">Assembly gallery and inspection results ↗</a>')
+   physical+section('Library',btn('quality','Review all models','grid','outlined full')+(!d.custom?'<a class="reportlink" href="inspect.html#'+d.id+'">Inspect ten angles ↗</a><a class="reportlink" href="review.html#compare/'+d.id+'">Compare original and V3 ↗</a>':'')+'<a href="review.html" class="reportlink">Assembly gallery and inspection results ↗</a>')
   on('runAdvice',()=>advice.open());on('plateReport',plateReport);on('routes',bindings);on('quality',quality)
   issues.slice(0,20).forEach((q,i)=>{if($('issue'+i))on('issue'+i,()=>select(q.ids[0],true))})
  }
