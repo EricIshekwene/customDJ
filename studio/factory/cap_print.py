@@ -88,7 +88,17 @@ def compact(p, c, w, d, h):
     Both 400 images show a black SYNC centre with red type inside a ring.
     """
     dev, key = S.dev.id, c["id"].split(".")[-1]
-    if dev not in ("ddj-400", "ddj-flx2") or c["type"] != "button":
+    if dev == "ddj-grv6" and c.get("lit_strip"):
+        strip_key(p, c, w, d, h)
+        return True
+    if dev == "ddj-flx6" and c.get("style") == "icon" and c.get("cap_text"):
+        # Both VIEW and the four LOAD keys have white print on dark plastic.
+        face = Face(w - 0.7, d - 0.7, c["cap_color"])
+        face.lettering(c["cap_text"], c["light"], 2.34, w * 0.76)
+        S.box(p, 0, 0, 0, w + 0.72, d + 0.72, 0.11, S.recess, 1, 0.04, "Cap reveal")
+        button(p, "Key lens", w, d, 0.04, h, face.material(key, 0), c["corner_r"], 0.35)
+        return True
+    if dev not in ("ddj-400", "ddj-flx2", "ddj-grv6", "ddj-flx6") or c["type"] != "button":
         return False
     if dev == "ddj-flx2" and c.get("cap_frame"):
         # SHIFT is an unlit print within a frame on an opaque black key.
@@ -104,8 +114,8 @@ def compact(p, c, w, d, h):
         button(p, "Key lens", w, d, 0.04, h, frame.material(key, 0), bevel=0.35)
         return True
     spec = c.get("cap_face", {})
-    if dev == "ddj-400" and c.get("style") == "round_icon":
-        # 7.5 mm black mould with a white arrow.
+    if c.get("style") == "round_icon":
+        # Dark CALL mould with a white arrow on all three measured DDJ variants.
         face = Face(w, w, "#242426")
         face.arrow(-1 if c["cap_icon"] == "arrow_left" else 1, 1.78, 1.84, c["light"])
         glow = 0
@@ -189,3 +199,66 @@ def play(p, w, d, h):
     for x in (1.01, 4.72):
         face.bar(x, 1.74, 6.15, white)
     button(p, "Actuator", w, d, 0.42, h + 0.05, face.material("Play", 0.05), 0.51, 0.21)
+
+
+def strip_support(parent, dev, artwork):
+    # The raised rail shares the deck artwork. Project global plate UVs
+    # onto the module so its legends stay aligned with the 31 controls.
+    module = next(m for m in dev.body["modules"] if m["id"] == "rear_strip")
+    x, y, x1, y1 = module["rect"]
+    tx, ty = (x + x1 - dev.W) / 2, (dev.D - y1 - y) / 2
+    heights = {c["base_z"] for c in dev.data["top_panel"]["controls"] if c.get("base_z")}
+    assert len(heights) == 1
+    height = heights.pop()
+    obj = S.box(parent, tx, ty, 0, x1 - x, y1 - y, height, artwork, dev.radius, 0.34, "Groove rail")
+    S.uvMap(obj.data, lambda p: ((p.x + tx) / dev.W + 0.5, (p.y + ty) / dev.D + 0.5))
+
+
+def strip_key(p, c, w, d, h):
+    # Light window offsets are drawing coordinates. +dy points towards
+    # the player, so the same sign applies in the downward image axis.
+    spec = c["lit_strip"]
+    corner, bevel = c["corner_r"], 0.39
+    framed = c["style"] == "framed"
+    if framed:
+        S.box(p, 0, 0, 0.04, w, d, h - 0.17, S.gel(c["light"]), corner, 0.28, "Guide")
+        w, d = w - 2.0, d - 2.0
+        corner, bevel = 0.35, 0.18
+    else:
+        hole = c.get("hole", {})
+        S.box(p, 0, 0, 0, hole.get("w", w + 0.4), hole.get("d", d + 0.4),
+              0.11, S.recess, corner + 0.17, 0.04, "Cap reveal")
+    face = Face(w - 2 * bevel, d - 2 * bevel, c.get("cap_color", "#151517"))
+    x, y = spec["dx"], spec["dy"]
+    a, b = spec["w"] / 2, spec["d"] / 2
+    assert abs(x) + a < w / 2 - bevel and abs(y) + b < d / 2 - bevel
+    for image in face.surface, face.mask:
+        ImageDraw.Draw(image).rounded_rectangle(
+            (*face.point(x - a, y - b), *face.point(x + a, y + b)),
+            radius=round(0.23 * face.scale), fill=spec["color"]
+        )
+    name = "Silicone pad" if c["type"] == "performance_pad" else "Key lens"
+    button(p, name, w, d, h * 0.34 if framed else 0.05, h, face.material(c["id"], 0.92), corner, bevel)
+
+
+def release(p, c, w, d, h):
+    # Measured pivot well and handle. In the maker 3300 px image, the
+    # orange region itself is 40 x 8 px at 4.217 px/mm. The 12.2 x 5.0
+    # mm note includes the black shoulder around that region.
+    outer, inner = c["well"]["outer"], c["well"]["inner"]
+    S.box(p, 0, 0, 0.01, outer["w"], outer["d"], 0.44, S.poly, 1.08, 0.2, "Pocket")
+    S.box(p, 0, 0, 0.41, inner["w"], inner["d"], 0.08, S.recess, 0.68, 0.03, "Well")
+    arm = S.holder("FX rocker " + c["id"], p, (0, 0, 0.48))
+    z = h - 0.48
+    S.box(arm, 0, 0, -0.17, w - 1.7, d - 1.4, z - 1.8, S.poly, 0.95, 0.38, "Toggle")
+    face = Face(12.2, 5.0, c["cap"]["color"])
+    for image in face.surface, face.mask:
+        ImageDraw.Draw(image).rounded_rectangle(
+            (*face.point(-4.75, -0.95), *face.point(4.75, 0.95)),
+            radius=round(0.39 * face.scale), fill=c["light"]
+        )
+    g = M._Part()
+    g.mould([(w - 0.25, d - 0.25, z - 4.3), (w, d, z - 2.0), (w - 1, d - 1, z - 0.41),
+             (12.2, 5.0, z)], face.material("Drum release", 0.92), 0.65, 7)
+    obj = S.holder("Lever grip", arm, mesh=g.mesh("Lever cap", (12.2, 5.0)))
+    obj["printSurface"] = "integral"

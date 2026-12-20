@@ -840,6 +840,9 @@ def component(face, c):
                     0.045,
                     f"LED.mixer.{name}.{j}.{i}",
                 )
+    elif t == "paddle_lever" and dev.id == "ddj-grv6":
+        import cap_print
+        cap_print.release(p, c, w, d, h)
     elif t == "paddle_lever" and w > 15:
         box(p, 0, 0, 0.01, 32, 32, 0.17, recess, 1.62, 0.06, "Pocket")
         C.paddle(p)
@@ -900,6 +903,9 @@ def body():
     )
     plate = holder("Plate", c, (0, 0, dev.height(D / 2)), mesh)
     plate.rotation_euler.x = dev.tilt
+    if dev.id == "ddj-grv6":
+        import cap_print
+        cap_print.strip_support(c, dev, mesh.materials[0])
     f = dev.foot
     a = mat("Enclosure", color((dev.body.get("engine") or {}).get("body_color"), "#191a1f"), 0.58, 0.22)
     if not flx_housing.shell(dev, c, a):
