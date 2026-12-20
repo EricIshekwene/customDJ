@@ -432,44 +432,17 @@ def controls(p, q, w, d, h):
     elif style in ("chrome_cap", "lit_dome"):
         r = w / 2
         S.cyl(p, 0, 0, 0.01, q.get("bezel_dia", w + 1.9) / 2, 0.42, S.poly, 0.18, 64, "Seat")
-        a = S.gel(q["light"]) if style == "lit_dome" else S.black
-        S.cyl(p, 0, 0, 0.21, r, h - 0.21, a, 0.71, 64, "Switch")
-        if q.get("light") and style == "chrome_cap":
-            S.cyl(p, 0, 0, h - 0.016, r * 0.26, 0.074, S.gel(q["light"]), 0.02, 36, "Status")
         if q.get("cap_icon"):
-            sign = -1 if q["cap_icon"] in ("prev", "rew", "arrow_left") else 1
-            count = 2 if q["cap_icon"] in ("ffw", "rew") else 1
-            for x in [0] if count == 1 else [-0.18 * r, 0.18 * r]:
-                col = S.gel(q.get("icon_color", "#efa817"))
-                g = M._Part()
-                g.face(
-                    g.loop(
-                        [
-                            (x - sign * 0.13 * r, -sign * 0.17 * r, h + 0.02),
-                            (x + sign * 0.16 * r, 0, h + 0.02),
-                            (x - sign * 0.13 * r, sign * 0.17 * r, h + 0.02),
-                        ]
-                    ),
-                    col,
-                )
-                S.holder("Index", p, mesh=g.mesh("Arrow"))
+            import cap_print
+            cap_print.search(p, q, w, h)
+        else:
+            a = S.gel(q["light"]) if style == "lit_dome" else S.black
+            S.cyl(p, 0, 0, 0.21, r, h - 0.21, a, 0.71, 64, "Switch")
+            if q.get("light") and style == "chrome_cap":
+                S.cyl(p, 0, 0, h - 0.016, r * 0.26, 0.074, S.gel(q["light"]), 0.02, 36, "Status")
     elif q.get("cap_icon") in ("arrow_left", "arrow_right"):
-        a = S.gel(q.get("light", "#ececec"))
-        S.box(p, 0, 0, 0.01, w, d, h - 0.01, a if style == "framed" else S.poly, 0.59, 0.24, "Guide")
-        S.box(p, 0, 0, h - 0.44, w - 1.3, d - 1.3, 0.47, S.black, 0.47, 0.12, "Key")
-        sign = -1 if q["cap_icon"] == "arrow_left" else 1
-        g = M._Part()
-        g.face(
-            g.loop(
-                [
-                    (-sign * 1.79, -sign * 1.4, h + 0.08),
-                    (sign * 1.82, 0, h + 0.08),
-                    (-sign * 1.79, sign * 1.4, h + 0.08),
-                ]
-            ),
-            a,
-        )
-        S.holder("Arrow", p, mesh=g.mesh("Arrow"))
+        import cap_print
+        cap_print.step(p, q, w, d, h)
     elif t == "knob" and "chrome" in style:
         r = w / 2
         g = M._Part()

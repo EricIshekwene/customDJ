@@ -61,12 +61,16 @@ def texture(im, label, mm):
 def read_caps(path, labels):
     obj = Export(path)
     found = {}
-    for image in obj.g["images"]:
-        key = image.get("name", "")
+    # Material names retain the complete key. Escaped line breaks can
+    # push the shorter image name past its 56 character export limit.
+    for material in obj.g["materials"]:
+        key = material.get("name", "")
         if not key.startswith("Cap • "):
             continue
         size, _, _, text = key[6:].split(" ", 3)
-        label = " ".join(text.replace("_", "/").split())
+        index = material["pbrMetallicRoughness"]["baseColorTexture"]["index"]
+        image = obj.g["images"][obj.g["textures"][index]["source"]]
+        label = " ".join(text.replace("_NL_", " ").replace("_CR_", " ").split())
         if label not in labels:
             continue
         if label in found:

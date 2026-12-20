@@ -61,29 +61,12 @@ def pad(p, c, w, d, h, r):
 def transport(p, c, w, d, h):
     key = c["id"].split(".")[-1]
     border = S.mat("Diffuser • " + key, c["light"], 0.53, 0.0, 0.33)
-    face = S.mat("Transport face", "19191b", 0.54)
-    white = S.mat("Transport print", "e5e9f1", 0.59, 0.0, 0.05)
-    # The black insert and the light pipe are separate mouldings. The play
-    # pictogram uses small white inlays even with the green perimeter lit.
     S.box(p, 0, 0, 0.005, w + 0.85, d + 0.85, 0.15, S.recess, 1.35, 0.05, "Key reveal")
     S.box(p, 0, 0, 0.04, w, d, h - 0.04, border, 1.07, 0.26, "Guide")
     tw, td = w - 3.04, d - 3.04
     if key == "play":
-        S.box(p, 0, 0, 0.42, tw, td, h - 0.37, face, 0.51, 0.21, "Actuator")
-        g = M._Part()
-        g.face(
-            g.loop(
-                [
-                    (-5.87, -3.13, h + 0.07),
-                    (-0.94, 0, h + 0.07),
-                    (-5.87, 3.13, h + 0.07),
-                ]
-            ),
-            white,
-        )
-        S.holder("Play triangle", p, mesh=g.mesh("Play"))
-        for x in (1.01, 4.72):
-            S.box(p, x, 0, h + 0.035, 1.74, 6.15, 0.052, white, 0.075, 0.015, "Pause")
+        import cap_print
+        cap_print.play(p, tw, td, h)
     else:
 
         def artwork():

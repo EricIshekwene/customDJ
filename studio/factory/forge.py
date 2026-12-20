@@ -468,6 +468,9 @@ def fader(p, c, w, h):
 
 
 def keys(p, c, w, d, h):
+    import cap_print
+    if cap_print.compact(p, c, w, d, h):
+        return
     style = c.get("style", "")
     key = c["id"].split(".")[-1]
     rnd = c.get("shape") == "round" or "round" in style or bool(c.get("dia"))
