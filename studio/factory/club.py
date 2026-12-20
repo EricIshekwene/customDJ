@@ -227,7 +227,40 @@ def jog(p, q):
 
 def hotcue(p, q, w, d, h):
     S.box(p, 0, 0, 0.01, w + 0.71, d + 0.71, 0.21, S.recess, 1.22, 0.08, "Switch seat")
-    S.box(p, 0, 0, 0.14, w, d, h - 0.16, S.poly, 1.1, 0.51, "Hot cue")
+    letter = q["letter"]
+    bevel = 0.51
+
+    def stamp():
+        from PIL import ImageFont
+
+        # box(..., uv=True) maps the full tangent rectangle inside the bevel.
+        # Keep the letter's measured centre in plate coordinates. Its reported
+        # height is cap ink, not the height of a font's em square.
+        fw, fd = w - 2 * bevel, d - 2 * bevel
+        sx, sy = round(fw * 24), round(fd * 24)
+        im = Image.new("RGB", (sx, sy), q["cap_color"])
+        name = letter["text"]
+        path = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
+        target = letter["h"] * sy / fd
+        candidates = (
+            ImageFont.truetype(path, sz) for sz in range(int(target * 1.25), int(target * 1.55))
+        )
+
+        def error(font):
+            _, top, _, bottom = font.getbbox(name)
+            return abs(bottom - top - target)
+
+        font = min(candidates, key=error)
+        mask = Image.new("L", (sx, sy))
+        ImageDraw.Draw(mask).text((sx // 2, sy // 2), name, font=font, anchor="mm", fill=255)
+        mask = mask.crop(mask.getbbox())
+        x = round((0.5 + (letter["x"] - q["x"]) / fw) * sx - mask.width / 2)
+        y = round((0.5 + (letter["y"] - q["y"]) / fd) * sy - mask.height / 2)
+        im.paste(q["light"], (x, y, x + mask.width, y + mask.height), mask)
+        return im
+
+    printed = S.mat("Hot cue " + letter["text"], r=0.43, m=0.02, glow=0.18, image=stamp)
+    S.box(p, 0, 0, 0.14, w, d, h - 0.16, printed, 1.1, bevel, "Hot cue", True)
     a = S.gel(q["light"])
     bar = q["bar"]
     S.box(
@@ -242,28 +275,6 @@ def hotcue(p, q, w, d, h):
         0.2,
         0.021,
         "Cue color",
-    )
-    letter = q["letter"]
-
-    def stamp():
-        im = Image.new("RGB", (60, 60), "#111217")
-        ink.lettering(ImageDraw.Draw(im), (30, 29), letter["text"], q["light"], 52, 50)
-        return im
-
-    printmat = S.mat("Cue " + letter["text"], r=0.43, glow=0.18, image=stamp)
-    S.box(
-        p,
-        letter["x"] - q["x"],
-        q["y"] - letter["y"],
-        h - 0.02,
-        3.3,
-        3.3,
-        0.066,
-        printmat,
-        0.22,
-        0.018,
-        "Cue letter",
-        True,
     )
 
 
