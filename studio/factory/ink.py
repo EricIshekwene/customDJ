@@ -3,7 +3,7 @@
 from PIL import Image, ImageDraw, ImageFont
 import re, os
 from functools import lru_cache
-from math import cos, sin
+from math import cos, sin, radians
 from datum import v, size, slot
 from legends import glyph, wall_label
 
@@ -50,6 +50,190 @@ def grille(draw, s, rect, fill="#303035", pitch=1.8, hole=1.1):
             cx = (x + (col - 0.5 * (row % 2)) * pitch) * s
             draw.ellipse((cx - r, cy - r, cx + r, cy + r + 0.17 * s), "#52535a")
             draw.ellipse((cx - r, cy - r, cx + r, cy + r), "#0a0b0c")
+
+
+def _ring_caption(img, ppm, centre, rho, angle, mark, bg=None):
+    """Place tangent text by its baseline angle clockwise from twelve o'clock."""
+    text = mark["text"]
+    height = ppm * v(mark.get("text_size"), 2)
+    f = font(round(height))
+    w, h = round(f.getlength(text) + height * 0.9), round(height * 1.38)
+    fill = color(mark.get("text_color"), "#141416" if bg else mark.get("color", "#eeeeee"))
+    patch = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    dr = ImageDraw.Draw(patch)
+    if bg:
+        dr.rounded_rectangle((0, 0, w - 1, h - 1), radius=round(ppm * 0.28), fill=bg)
+    dr.text((w * 0.5, h * 0.5), text, anchor="mm", font=f, fill=fill)
+    rot = angle if abs(angle) <= 90 else angle - (180 if angle > 0 else -180)
+    patch = patch.rotate(-rot, resample=Image.Resampling.BICUBIC, expand=True)
+    x, y = centre
+    a = radians(angle)
+    dest = (
+        round((x + rho * sin(a)) * ppm - patch.width / 2),
+        round((y - rho * cos(a)) * ppm - patch.height / 2),
+    )
+    img.paste(patch, dest, patch)
+
+
+def _rotary_scale(device, c, radius, base, draw, P, s, segment, marks):
+    """Use the measured print pattern when provided. Radius includes the skirt."""
+    dev, key = device.id, c["id"]
+    x, y = c["x"], c["y"]
+    if c["type"] == "encoder":
+        return
+    cfg = c.get("scale") or c.get("dial") or {}
+    if not isinstance(cfg, dict):
+        cfg = {}
+    # The art on these decks already has per-mark scale rectangles. The MX2
+    # and FLX6 Merge FX guides have no graduated print in the maker views.
+    if dev in {
+        "ddj-400",
+        "ddj-flx2",
+        "ddj-grv6",
+        "djm-900nxs2",
+        "numark-scratch",
+        "reloop-elite",
+        "traktor-mx2",
+        "djcontrol-inpulse-t7",
+    }:
+        return
+    if dev == "ddj-flx6" and key.endswith(".merge_fx"):
+        return
+    if dev == "djm-a9" and key.endswith(".color"):
+        return
+    if dev == "djcontrol-inpulse-300-mk2":
+        return  # Five individual rotated rectangles per active scale.
+    if dev == "reloop-mixtour-pro" and not cfg:
+        return
+    if dev == "rane-system-one":
+        cfg = c.get("scale_print") or {}
+        if not cfg:
+            if ".sweep_fx" in key:
+                return
+            cfg = {"dots": 11, "gap_mm": 1.52}
+    if dev == "sc6000-prime" and key.endswith(".wheel_adjust"):
+        cfg = {**cfg, "from_deg": -53, "to_deg": 53}
+    if dev == "x1850-prime" and ".filter" in key:
+        cfg = {"arc": True}
+    if dev in ("djm-s7", "djm-s11") and "filter" in key:
+        cfg = {"arc": True}
+    if dev == "xone-96" and not cfg:
+        return
+    ink = color(cfg.get("color"), base)
+    sweep = v(cfg.get("sweep_deg"), v(cfg.get("span_deg_photo"), 290))
+    count = int(v(cfg.get("dots")))
+    angle = cfg.get("angles_deg", [])
+    if count > 1:
+        lo, hi = v(cfg.get("from_deg"), -sweep / 2), v(cfg.get("to_deg"), sweep / 2)
+        angle = [lo + (hi - lo) * j / (count - 1) for j in range(count)]
+    if dev == "rane-system-one" and c.get("scale_print"):
+        # System One specifies clockwise angles measured from three o'clock.
+        angle = [a - 270 for a in angle if a not in cfg.get("skip_deg", [])]
+    gap = v(cfg.get("gap_mm"), 1.44)
+    if angle:
+        r = max(radius + 0.58, v(cfg.get("r"), radius + gap))
+        dia = v(cfg.get("dot_dia"), v(cfg.get("dot_mm"), 0.86))
+        for j, deg in enumerate(angle):
+            a = radians(deg)
+            xx, yy = x + sin(a) * r, y - cos(a) * r
+            sz = (
+                v(cfg.get("top_dot_dia"), dia)
+                if deg == 0
+                else v(cfg.get("end_dots_mm"), dia)
+                if j in (0, len(angle) - 1)
+                else dia
+            ) / 2
+            hollow = deg in cfg.get("hollow_deg", [])
+            draw.ellipse(
+                P(xx - sz, yy - sz, xx + sz, yy + sz),
+                fill=None if hollow else ink,
+                outline=ink,
+                width=max(1, round(s * 0.19)),
+            )
+    if cfg.get("arc") and dev != "sc6000-prime":
+        # Preserve source split arcs, scale breaks and thicknesses already drawn.
+        exists = any(
+            isinstance(q, dict)
+            and q.get("kind") == "printed_arc"
+            and isinstance(q.get("centre"), list)
+            and len(q["centre"]) == 2
+            and abs(q["centre"][0] - x) < 1
+            and abs(q["centre"][1] - y) < 1
+            for q in marks
+        )
+        if not exists:
+            r = radius + max(gap, 1.25)
+            draw.arc(P(x - r, y - r, x + r, y + r), 125, 415, ink, max(1, round(0.71 * s)))
+    ticks = int(v(cfg.get("ticks"), 2 if cfg.get("end_ticks") else 0))
+    if not cfg:
+        ticks = 11
+    if ticks > 1:
+        # Short two-ended scales and tightly spaced filter gradients start
+        # beyond the physical lip. The original generic radius used grip width.
+        r = radius + (0.45 if ticks < 6 else max(0.36, gap - 0.6))
+        for j in range(ticks):
+            a = radians(sweep * (j / (ticks - 1) - 0.5))
+            end = j in (0, ticks - 1)
+            length = (2.35 if end else 1.36) if ticks <= 5 else (1.55 if ticks >= 40 else 0.84)
+            thick = 0.37 if ticks > 20 or dev == "xone-96" else 0.54
+            segment(
+                x + sin(a) * r,
+                y - cos(a) * r,
+                x + sin(a) * (r + length),
+                y - cos(a) * (r + length),
+                ink,
+                thick,
+            )
+    if cfg.get("centre_mark"):
+        segment(x, y - radius - 0.16, x, y - radius - 2.1, ink, 0.54)
+
+
+def _special_mark(d, mark, img, s, draw, P, ink):
+    """The source rectangles here describe tilted legends or scale strokes."""
+    key = mark.get("id")
+    if d.id == "sc6000-prime" and mark.get("text") == "LIGHT  •  •  •  HEAVY":
+        # The seven physical scale stations are drawn around the shaft.
+        for x, word in ((244.32, "LIGHT"), (260.22, "HEAVY")):
+            lettering(draw, P(x, 189.5), word, ink, 1.8 * s, 6.5 * s)
+        return True
+    if d.id == "reloop-mixtour-pro" and key in (
+        "mixer.back_box",
+        "mixer.seek_text",
+        "mixer.browse_text",
+    ):
+        angle = {"mixer.back_box": -125, "mixer.seek_text": 125, "mixer.browse_text": 0}[key]
+        _ring_caption(img, s, (64.53, 39.6), 9.35, angle, mark, ink if key == "mixer.back_box" else None)
+        return True
+    if d.id == "reloop-rp-8000-mk2" and key and key.startswith("nav.lbl_"):
+        angles = {"back": 0, "nav": 90, "instdouble": -66, "load": -135, "octave": 180}
+        if key[8:] in angles:
+            _ring_caption(img, s, (50.5, 68), 14.45, angles[key[8:]], mark, mark.get("box_color"))
+            return True
+    if d.id == "reloop-rp-8000-mk2" and key in (
+        "pitch.lbl_classic", "pitch.lbl_turbo", "pitch.lbl_min", "pitch.lbl_6sec"
+    ):
+        x, _, a, _ = mark["rect"]
+        lettering(draw, P((x + a) / 2, 169.04), mark["text"], ink, 1.6 * s, (a - x + .35) * s)
+        return True
+    deg = v(mark.get("rot_deg"))
+    if (
+        deg
+        and mark["kind"] == "printed_line"
+        and d.id in ("ddj-400", "numark-scratch", "ddj-grv6", "djm-900nxs2", "djcontrol-inpulse-300-mk2")
+    ):
+        x, y, a, b = mark["rect"]
+        if max(a - x, b - y) < 6:
+            u, v0 = (a - x) * 0.5, (b - y) * 0.5
+            x += u
+            y += v0
+            t = radians(deg)
+            vertices = [
+                P(x + du * cos(t) - dv * sin(t), y + du * sin(t) + dv * cos(t))
+                for du, dv in ((-u, -v0), (u, -v0), (u, v0), (-u, v0))
+            ]
+            draw.polygon(vertices, ink)
+            return True
+    return False
 
 
 def plate(d):
@@ -137,6 +321,8 @@ def plate(d):
         rect = mark.get("rect")
         ink = color(mark.get("color"), dim)
         if isinstance(rect, list) and len(rect) == 4 and all(isinstance(t, (float, int)) for t in rect):
+            if _special_mark(d, mark, img, s, draw, P, ink):
+                continue
             x, y, a, b = rect
             if a < x or b < y:
                 continue
@@ -293,7 +479,10 @@ def plate(d):
                 text(x,y-rr-4.6,c.get('label'),3.04,max(w+5,20))
                 text(x,y+rr+2.8,c.get('sublabel'),2.85,max(w+5,28))
                 continue
-            if typ != "encoder":
+            skirt = max(w, v(c.get("skirt_dia")), v(c.get("ring_dia"))) / 2
+            if c.get("skirt_dia") or d.id == "reloop-mixtour-pro":
+                _rotary_scale(d, c, skirt, tone_at(x, y, dim), draw, P, s, segment, marks)
+            elif typ != "encoder":
                 r = w / 2 + 1.65
                 for j in range(-5, 6):
                     a = j * 0.48
@@ -305,8 +494,21 @@ def plate(d):
                         dim,
                         0.55,
                     )
-            text(x, y - l / 2 - 4.6, c.get("label"), 2.9, max(w + 5, 20))
-            text(x, y + l / 2 + 3.6, c.get("sublabel"), 2.85, max(w + 5, 20))
+            # Preserve existing measured positions if visible. Otherwise move
+            # the center of the word just beyond the lip and the upper tick.
+            above = max(l / 2 + 4.6, skirt + (2.25 if typ == "encoder" else 3.62))
+            below = max(l / 2 + 3.6, skirt + 2.22)
+            if d.id == "djm-a9" and c["id"].endswith(".color"):
+                above = 16.83  # the 2.3 mm LOCK box sits between COLOR and the arc
+            if d.id == "x1850-prime":
+                below = max(below, v(c.get("sublabel_gap_mm")) + l / 2, skirt + 3.05)
+                text(x, y + below, c.get("sublabel"), v(c.get("legend_mm"), 2.85), max(w + 5, 20))
+                text(x, y - above, c.get("label"), 2.9, max(w + 5, 20))
+                continue
+            if d.id == "rane-system-one" and ".sweep_fx" in c["id"]:
+                below = 13.1
+            text(x, y - above, c.get("label"), 2.9, max(w + 5, 20))
+            text(x, y + below, c.get("sublabel"), 2.85, max(w + 5, 20))
         else:
             text(x, y - l / 2 - 2.6, c.get("label"), 2.9, max(w + 5, 15))
             text(
