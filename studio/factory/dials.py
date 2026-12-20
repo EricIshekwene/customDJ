@@ -495,6 +495,11 @@ def _legend(p, text, delta, length, size=2.17):
 
 
 def quadrant(dev, p, c, w, d, h):
+    if dev.id == "rane-seventy":
+        import seventy
+
+        if seventy.control(dev, p, c, w, d, h):
+            return True
     if os.environ.get("DIAL_SURVEY") == "stock" or p.get("surface") != "top":
         return False
     if (dev.id, c["id"]) in {("rane-four", "mixer.fx_joystick"), ("rane-seventy", "fx.beat")}:
