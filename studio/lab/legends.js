@@ -108,3 +108,67 @@ export function layoutLegend(c, tokens, size, maximum) {
     },
   }
 }
+
+function intersectsLegend(q, x, y, hw, hd) {
+  const dx = Math.abs(q.x - x) - hw,
+    dy = Math.abs(q.y - y) - hd
+  if (q.shape === 'round' || /jog|platter/.test(q.type)) {
+    return Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) < q.w / 2
+  }
+  return dx < q.w / 2 && dy < q.d / 2
+}
+
+// Use a shared keyline only while both donor keys still sit in their measured
+// arrangement. A single moved key or an explicit caption keeps its own label.
+export function beatJumpPairs(top) {
+  const pairs = []
+  for (const back of top) {
+    if (back.src?.device !== 'ddj-flx10' || !back.src.id.endsWith('.beat_jump_back')) continue
+    const next = back.src.id.replace(/_back$/, '_fwd')
+    const forward = top.find(
+      (q) =>
+        q.src?.device === back.src.device &&
+        q.src.id === next &&
+        Math.abs(q.x - back.x - 16.11) <= 0.02 &&
+        Math.abs(q.y - back.y) <= 0.02,
+    )
+    if (!forward) continue
+    const x = (back.x + forward.x) / 2,
+      y = (back.y + forward.y) / 2
+    const blocked = top.some((q) => q !== back && q !== forward && intersectsLegend(q, x, y, 15.7, 7.65))
+    if (!blocked) pairs.push({ back, forward, x, y })
+  }
+  return pairs
+}
+
+export function paintBeatJump(c, d, top, texts, ink, light) {
+  const labelled = new Set()
+  c.save()
+  for (const { back, forward, x, y } of beatJumpPairs(top)) {
+    if (x < 15.7 || y < 7.6 || x + 15.7 > d.width || y + 7.6 > d.depth) continue
+    c.beginPath()
+    c.roundRect(x - 15.43, y - 7.37, 30.86, 14.74, 1.5)
+    c.lineWidth = 0.45
+    c.fillStyle = light ? '#14151920' : '#141519'
+    c.fill()
+    c.strokeStyle = light ? '#20213490' : '#606269'
+    c.stroke()
+    if (
+      back.caption ||
+      forward.caption ||
+      !back.role?.endsWith('beat_jump_back') ||
+      !forward.role?.endsWith('beat_jump_fwd')
+    )
+      continue
+    const ty = y - 9.94
+    if (ty < 2 || top.some((q) => intersectsLegend(q, x, ty, 12.8, 1.7))) continue
+    c.font = '600 2.8px "Barlow Condensed",Arial'
+    c.fillStyle = ink
+    c.fillText('BEAT JUMP', x, ty, 24)
+    texts.push([x, ty, 24])
+    labelled.add(back)
+    labelled.add(forward)
+  }
+  c.restore()
+  return labelled
+}

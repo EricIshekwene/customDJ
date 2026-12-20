@@ -46,3 +46,53 @@ test('generated wall legends fit and all catalog symbols produce pixels', () => 
     }
   assert.ok(glyphs > 30)
 })
+
+test('a custom FLX10 Beat Jump frame follows the measured pair and respects captions', async () => {
+  const { paintBeatJump, beatJumpPairs } = await import('../lab/legends.js')
+  const p = (x, k) => ({
+    x,
+    y: 36,
+    w: 11.6,
+    d: 11.35,
+    src: { device: 'ddj-flx10', id: 'deck_right.beat_jump_' + k },
+    role: 'R.beat_jump_' + k,
+  })
+  const a = p(32, 'back'),
+    b = p(48.11, 'fwd')
+  const cv = createCanvas(800, 800),
+    c = cv.getContext('2d')
+  c.scale(10, 10)
+  c.textAlign = 'center'
+  const labels = [],
+    plate = { width: 80, depth: 80 }
+  assert.equal(beatJumpPairs([a]).length, 0)
+  assert.equal(beatJumpPairs([a, { ...b, x: 49 }]).length, 0)
+  assert.equal(beatJumpPairs([a, { ...b, src: { ...b.src, device: 'other' } }]).length, 0)
+  assert.equal(beatJumpPairs([a, b, { x: 40, y: 32, w: 1, d: 2 }]).length, 0)
+  assert.equal(paintBeatJump(c, plate, [a, b], labels, 'white', false).size, 2)
+  assert.ok(Math.abs(labels[0][0] - 40.055) < 0.001)
+  const alpha = (x) => c.getImageData(x, 360, 1, 1).data[3]
+  assert.deepEqual([alpha(239), alpha(253), alpha(548), alpha(562)], [0, 255, 255, 0])
+  assert.equal(paintBeatJump(c, plate, [a, { ...b, caption: 'FORWARD' }], [], 'white', false).size, 0)
+  assert.equal(paintBeatJump(c, plate, [a, { ...b, role: 'R.play' }], [], 'white', false).size, 0)
+})
+
+test('both FLX10 key groups fit next to a real circular jog after assembly', async () => {
+  const { paintBeatJump } = await import('../lab/legends.js')
+  const { indexCatalog, recipe, addPart, mapping, compile } = await import('../lab/project.js')
+  const db = indexCatalog(build())
+  const src = db.devices.get('ddj-flx10'),
+    layout = recipe('custom')
+  layout.size = [src.width, src.depth, src.height]
+  for (const p of src.parts.filter((x) => x.face === 'top'))
+    addPart(layout, p, p.x, p.y, mapping(p, src))
+  const job = compile(db, layout)
+  const cv = createCanvas(800, 500),
+    c = cv.getContext('2d'),
+    labels = []
+  assert.equal(paintBeatJump(c, job, job.parts, labels, 'white', false).size, 4)
+  assert.deepEqual(
+    labels.map(([x]) => +x.toFixed(3)),
+    [32.145, 499.035],
+  )
+})

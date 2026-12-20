@@ -1,3 +1,4 @@
+import {paintBeatJump} from './legends.js'
 import {sectorCut,sectorKey,sectorSVG} from './sectors.js'
 import {wallMaterial,stylePanel} from './surfaces.js'
 import {wallFaces,wallFrame} from '../catalog/walls.js'
@@ -74,6 +75,7 @@ function legend(d){
  const light=['Ivory','Silver'].includes(d.finish),ink=light?'#272934':'#ecedf0',dim=light?'#545767':'#a7aab5'
  c.textAlign='center';c.textBaseline='middle';c.font='600 3.25px "Barlow Condensed",Arial'
  const regions=new Map(),texts=[],top=d.parts.filter(p=>p.face==='top')
+ const labelled=paintBeatJump(c,d,top,texts,ink,light)
  for(const p of top){
   const {x,y}=p,{w,d:h}=extent(p)
   if(p.group){
@@ -112,7 +114,7 @@ function legend(d){
    }
    if(!p.caption)continue
   }
-  if(/jog|platter|performance_pad|led_meter/.test(p.type))continue
+  if(labelled.has(p)||/jog|platter|performance_pad|led_meter/.test(p.type))continue
   if(!p.caption&&p.capText&&(!p.label||String(p.label).trim().toLowerCase()===String(p.capText).trim().toLowerCase()))continue
   const text=String(p.caption||p.label||p.capText||(p.role?roles[p.role]:'')?.split(' · ').at(-1)||words(p.src.id.split('.').at(-1))).toUpperCase()
   const ty=y-Math.max(h,p.cutout?.d||0)/2-(/knob/.test(p.type)?5:3.15),tw=Math.min(Math.max(12,w+6),c.measureText(text).width,52)

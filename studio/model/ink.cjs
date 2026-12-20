@@ -52,11 +52,44 @@ function circle(c, x, y, r, col, l = 0, a = 0, b = tau) {
     c.fill()
   }
 }
+// The deck and channel diagrams use a handheld mic and three piano keys.
+// Draw the symbols within each measured frame, masking the connecting rule.
+function stemIcon(c, x, y, w, h, radius, border, mic) {
+  rect(c, x, y, w, h, radius, y > 300 ? '#252529' : dark)
+  rect(c, x, y, w, h, radius, border, 0.42)
+  c.save()
+  c.translate(x + w / 2, y + h / 2)
+  c.scale(w / 8, h / 8)
+  if (mic) {
+    c.rotate(pi / 4)
+    circle(c, 0, -1.26, 1.43, ink)
+    rect(c, -1.55, -1.52, 3.1, 0.32, 0, dark)
+    c.fillStyle = ink
+    c.beginPath()
+    c.moveTo(-0.81, 0.19)
+    c.lineTo(0.81, 0.19)
+    c.lineTo(0.38, 2.87)
+    c.lineTo(-0.38, 2.87)
+    c.fill()
+    rect(c, -0.35, 0.53, 0.7, 0.63, 0.16, dark)
+  } else {
+    rect(c, -2.38, -2.2, 4.76, 4.4, 0.21, ink)
+    rect(c, -1.92, -1.61, 3.84, 0.32, 0.08, dark)
+    for (const dx of [-0.8, 0.8]) {
+      rect(c, dx - 0.41, -0.78, 0.82, 1.88, 0.08, dark)
+      rect(c, dx - 0.12, 0.5, 0.24, 1.7, 0, dark)
+    }
+  }
+  c.restore()
+}
 function panel(c, data) {
   rect(c, 0, 0, W, D, 0, dark)
   rect(c, 278, 0, 227, D, 0, '#1f2025')
   rect(c, 278.6, 233, 225.8, 144, 0, '#252529')
-  for (const p of data.panels_and_prints) {
+  // Keep connection rules below the blue STEM-SPLIT text boxes.
+  const aboveRule = (p) => p.id.startsWith('mixer.stem_split_box')
+  const prints = [...data.panels_and_prints].sort((a, b) => Number(aboveRule(a)) - Number(aboveRule(b)))
+  for (const p of prints) {
     const { kind: k, color: col = ink, r = 0 } = p
     if (k === 'printed_lines') {
       if (p.y_list) for (const y of p.y_list) rect(c, p.x[0], y, p.x[1] - p.x[0], 0.36, 0, col)
@@ -72,7 +105,15 @@ function panel(c, data) {
       X = x + w / 2,
       Y = y + h / 2
     if (['printed_fill', 'printed_line', 'printed_box', 'raised_inset'].includes(k))
-      rect(c, x, y, w, h, r, k === 'raised_inset' ? '#2d2e33' : col)
+      rect(
+        c,
+        x,
+        y,
+        w,
+        h,
+        r,
+        k === 'raised_inset' ? '#2d2e33' : p.id.startsWith('mixer.assign_line_') ? '#4b8ee8' : col,
+      )
     if (k === 'printed_frame') {
       rect(c, x, y, w, h, r, col, 0.35)
       if (p.title) {
@@ -91,8 +132,7 @@ function panel(c, data) {
     if (k === 'printed_icon') {
       if (p.id.includes('pitch')) label(c, p.icon ? (p.icon === 'arrow_up' ? '▲' : '▼') : '0', X, Y, 2.7)
       else {
-        rect(c, x, y, w, h, r, col, 0.45)
-        label(c, p.icon === 'mic' ? '♪' : '▥', X, Y, 5)
+        stemIcon(c, x, y, w, h, r, col, p.icon === 'mic')
       }
     }
     if (p.text) label(c, p.text, X, Y, p.text_size ? p.text_size * 1.45 : 3.45, p.text_color || ink, w)
@@ -136,6 +176,14 @@ function panel(c, data) {
       if (t === 'rotary_switch') {
         label(c, 'A  •     •  B', x, y - 9, 3.5)
         label(c, b, x, y + 11, 3.4)
+      } else if (id === 'mixer.fx_beat') {
+        for (const side of [-1, 1]) {
+          const mark = side < 0 ? '◀' : '▶'
+          const bpm = q.side_labels[side < 0 ? 0 : 1]
+          label(c, side < 0 ? mark + ' ' + bpm : bpm + ' ' + mark, x + side * 8.9, y, 3.12, ink, 7.1)
+          label(c, side < 0 ? a : b, x, y + side * 7.45, 3.12, ink, 7)
+          label(c, side < 0 ? '▲' : '▼', x, y + side * 9.85, 2.18)
+        }
       } else if (t === 'encoder' || t === 'joystick') {
         label(c, a, x, y - 9, 3.5, ink, 24)
         label(c, b, x, y + (dia > 15 ? 12 : 9), 3.4)
@@ -148,6 +196,11 @@ function panel(c, data) {
       rect(c, x - w / 2 - 0.5, y - d / 2 - 0.5, w + 1, d + 1, 1.6, '#09090c')
       c.restore()
       if (id.includes('cue_ch')) a = 'CUE'
+      if (id.endsWith('.stem_split')) {
+        label(c, b, x, y + d / 2 + 3, 3.25, ink, 16)
+        continue
+      }
+      if (id === 'mixer.sampler_to_ch4') label(c, '◀', x - 9, y, 3.9)
       if (id.includes('fx_assign')) label(c, id.slice(-1), x < 350 ? x - 12 : x + 12, y, 5)
       label(c, a, x, y - d / 2 - 3, 3.5, ink, id.includes('censor') ? 22 : Math.max(w, 17))
       label(
@@ -228,7 +281,8 @@ for (let rear of [false, true]) {
         [496.07, 25.8, 'GROUND', 3.29],
         [526.41, 14, 'MIC 2', 4.1],
         [553.9, 14, 'MIC 1', 4.1],
-      ]) label(c, text, x, y, h)
+      ])
+        label(c, text, x, y, h)
       for (const x of [411.68, 434.8]) rect(c, x, 8.75, 0.47, 41.67, 0, ink)
       for (const x of [449.11, 496.48]) {
         label(c, 'LINE', x, 32, 2.85)
@@ -248,7 +302,8 @@ for (let rear of [false, true]) {
         label(c, q.label, x, y - 17, 4.6)
         label(c, 'L   THRU   R', x, y - 7, 3.4)
       } else if (q.style.startsWith('slide')) label(c, q.label, x, y - 9, 3.4)
-      else if (!q.style.startsWith('jack')) label(c, q.label, x, y - (q.dia || q.hgt) / 2 - 7, 4.1, ink, 24)
+      else if (!q.style.startsWith('jack'))
+        label(c, q.label, x, y - (q.dia || q.hgt) / 2 - 7, 4.1, ink, 24)
     }
   })
 }
