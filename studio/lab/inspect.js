@@ -126,7 +126,7 @@ function addShot(name,slug,n){
  }
  image.onload=b.paint
  image.onerror=()=>label.textContent='Image unavailable'
- image.src='angles/'+slug+'/'+name+'.jpg?v='+current.hash
+ image.src=(current.folder||'angles/'+slug)+'/'+name+'.jpg?v='+current.hash
  b.onclick=()=>{
    const full=dialog.querySelector('img')
    full.src=rectShowing()?canvas.toDataURL('image/png'):image.src
@@ -144,9 +144,9 @@ async function select(slug,key){
  $('shots').replaceChildren();$('part').replaceChildren()
  showText('title',current.title)
  showText('intro',index.reduce((n,m)=>n+(m.sheets?.count||0),0).toLocaleString()+' parts visually reviewed. '+ready.length+' of '+index.length+' assemblies have ten camera views and visibility results. This build has '+(current.views?.length||0)+' of 10 views.')
- showText('tally','Build '+current.hash.slice(0,12)+' · '+(current.stock?'Catalog preset':'Hybrid assembly'))
+ showText('tally',current.renderer+' · Build '+current.hash.slice(0,12)+' · '+(current.stock?'Catalog preset':'Hybrid assembly'))
  entries={};checks=null
- const [audit,dims]=await Promise.all([current.coverage?read('angles/'+slug+'/visibility.json'):null,current.flagged!=null?read('checks/'+slug+'.parts.json'):null])
+ const [audit,dims]=await Promise.all([current.coverage?read((current.folder||'angles/'+slug)+'/visibility.json'):null,current.flagged!=null?read('checks/'+slug+'.parts.json'):null])
  if(n!==serial)return
  if(audit&&audit.sha256===current.hash)entries=audit.parts
  if(dims&&dims.modelSha256===current.hash)checks=dims

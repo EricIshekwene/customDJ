@@ -3,14 +3,14 @@ import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 const hash=path=>createHash('sha256').update(readFileSync(path)).digest('hex')
 const read=p=>JSON.parse(readFileSync(p))
-export function indexSheets({id,hash:digest,parts},dir,visible){
- const src=join(process.env.SCR,'catalog/visual',id)
+export function indexSheets({id,hash:digest,parts},dir,visible,browser=false){
+ const src=join(process.env.SCR,browser?'browser/visual':'catalog/visual',id)
  const list=join(src,'index.json')
  if(!existsSync(list))return
  const sheet=read(list)
  if(sheet.model!==digest||sheet.rows.length!==parts||sheet.id!==id)return
  const ids=new Set(Object.keys(visible))
- const out=join(dir,'sheets',digest.slice(0,12))
+ const out=join(dir,browser?'webgl-sheets':'sheets',digest.slice(0,12))
  const rows=sheet.rows
  if(rows.some((p,i)=>!ids.delete(p.id)||p.page!==1+Math.floor(i/12))||ids.size)return
  mkdirSync(out,{recursive:true})
@@ -25,7 +25,7 @@ export function indexSheets({id,hash:digest,parts},dir,visible){
     if(hash(tmp)!==sha)return
     renameSync(tmp,target)
    }
-   pages.push({file:'angles/'+id+'/sheets/'+digest.slice(0,12)+'/'+name,sha,parts:rows.slice((i-1)*12,i*12).map(p=>p.id)})
+   pages.push({file:'angles/'+id+(browser?'/webgl-sheets/':'/sheets/')+digest.slice(0,12)+'/'+name,sha,parts:rows.slice((i-1)*12,i*12).map(p=>p.id)})
  }
  const report='lab/reviewed/'+id+'.json'
  const inspections=existsSync(report)?read(report).inspections:[]
