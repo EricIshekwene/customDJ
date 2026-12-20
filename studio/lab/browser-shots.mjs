@@ -15,7 +15,7 @@ const host='127.0.0.1:'+(process.env.PHOTO_PORT||5396)
 const index=()=>read(join(site,'angles/index.json'))
 const assets=new Map(index().map(o=>['/'+o.model,join(site,o.model)]))
 const targets=new Map(index().map(o=>[o.id,join(site,o.model)]))
-const views=Object.keys(directions),rigFor=id=>id==='ddj-flx10'?'WebGL 3':'WebGL 1'
+const views=Object.keys(directions),rigFor=id=>['ddj-flx10','xdj-az'].includes(id)?'WebGL 3':'WebGL 1'
 function queue(){
  const q=index().filter(o=>{
    if(process.argv.length>2&&!process.argv.slice(2).includes(o.id))return false
