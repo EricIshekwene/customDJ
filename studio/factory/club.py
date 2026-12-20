@@ -283,7 +283,19 @@ def paddle(p, q, w, d, h, s11):
     S.box(arm, 0, 0, -0.44, w - 0.42, d + 1.93, z * 0.81, S.poly, 0.86, 0.43, "Toggle")
     S.box(arm, 0, 0, z * 0.64, w, d, z * 0.36, S.black, 1.02, 0.62, "Handle")
     if s11:
-        S.box(arm, 0, 0, z - 0.13, w - 2.46, 1.45, 0.17, S.gel(q["light"]), 0.46, 0.07, "Latch light")
+        S.box(
+            arm,
+            0,
+            0,
+            z - 0.13,
+            w - 2.46,
+            1.45,
+            0.17,
+            S.gel(q["light"]) if q.get("light") else S.poly,
+            0.46,
+            0.07,
+            "Latch light",
+        )
     else:
         for j in range(5):
             S.box(arm, 0, (j - 2) * 1.82, z - 0.04, w - 1.95, 0.62, 0.31, S.poly, 0.25, 0.12, "Grip")

@@ -387,17 +387,14 @@ def mechanism(p, q, w, d, h):
             clamp.rotation_euler.z = pi / 2
         S.box(clamp, -1.8, 0, z + 5.44, 17.4, 4, 2.52, S.black, 0.81, 0.34, "Latch")
         S.box(clamp, 5.97, 0, z - 7, 2.6, 4, 14, S.black, 0.58, 0.28, "Hinge")
-    elif t in ("tonearm_lock", "cue_lever"):
+    elif t in ("tonearm_lock", "tonearm_dial"):
+        bearing_switch(p, q, w, h)
+    elif t == "cue_lever":
         S.cyl(p, 0, 0, 0, 4.3, h - 2, S.poly, 0.57)
-        if t == "cue_lever":
-            tip = Vector((0.5, -d * 0.59, 0)) if S.dev.id != "plx-crss12" else Vector((12, -3, 0))
-            end = Vector((0, 0, h - 1.4)) + tip
-            rod(p, (0, 0, h - 7), end, 1.24, metal)
-            rod(p, end - tip.normalized() * 7, end, 1.89, S.black)
-        else:
-            S.box(
-                p, 5.77, 4.5, h - 4.36, 18.7, 4.2, 4.2, S.black, 1.72, 0.8, "Height lock"
-            ).rotation_euler.z = 0.68
+        tip = Vector((0.5, -d * 0.59, 0)) if S.dev.id != "plx-crss12" else Vector((12, -3, 0))
+        end = Vector((0, 0, h - 1.4)) + tip
+        rod(p, (0, 0, h - 7), end, 1.24, metal)
+        rod(p, end - tip.normalized() * 7, end, 1.89, S.black)
     elif t == "strobe_light" and q.get("arc"):
         g = M._Part()
         arc = q["arc"]
@@ -499,9 +496,47 @@ def mechanism(p, q, w, d, h):
         S.cyl(p, 0, 0, 0, w * 0.56, 0.5, S.recess)
         S.tube(p, 0, 0, 0.35, w * 0.467, w * 0.525, h - 0.65, S.gel("#26aef4"), 72, "Start light")
         S.cyl(p, 0, 0, 0.32, w * 0.463, h - 0.32, S.steel, 0.68, 88, "Start button")
+    elif (
+        t == "target_light"
+        and q["id"] == "deck.stylus_light"
+        and S.dev.id in ("plx-1000", "technics-sl-1200gr2")
+    ):
+        # The maker stills show this spring-loaded lamp raised. Both heights
+        # are specified above the deck surface in the elevation drawing.
+        plx = S.dev.id == "plx-1000"
+        z = q["h_up"]
+        r = q.get("body_dia", q.get("post_dia")) / 2
+        if plx:
+            S.box(p, 6.5, 0, 0.005, 26.8, 13.8, 0.23, S.recess, 6.89, 0.097, "Shared lamp pocket")
+        S.tube(p, 0, 0, 0.01, r + 0.05, w / 2, h - 0.01, S.steel, 76, "Collar")
+        S.tube(p, 0, 0, 0.013, r - 0.14, r + 0.10, h * 0.7, S.black, 76, "Wiper")
+        lamp = S.holder("Lamp:" + q["id"], p, (0, 0, z - h))
+        lamp["travelMm"] = z - h
+        lamp["raised"] = True
+        lamp["switch"] = "deck.stylus_light_switch"
+        S.cyl(lamp, 0, 0, h - z, r, z - 0.6, S.poly if plx else S.steel, 0.28, 82, "Spring post")
+        S.cyl(lamp, 0, 0, h - 0.73, r - 0.12, 0.73, S.steel, 0.24, 82, "Button")
+        S.tube(lamp, 0, 0, h - 1, r - 0.31, r + 0.02, 0.28, S.black, 82, "Seal")
+        theta = 0.32
+        for width, depth, y, material in [
+            (3.33, 0.54, r - 0.038, S.recess),
+            (2.2, 0.48, r + 0.09, S.gel(q["light"])),
+        ]:
+            S.box(
+                lamp,
+                -y * sin(theta),
+                y * cos(theta),
+                h - 8.46,
+                width,
+                depth,
+                width * 1.44,
+                material,
+                0.24,
+                0.14,
+                "Lamp window",
+            ).rotation_euler.z = theta
     elif t in (
         "spindle",
-        "tonearm_dial",
         "target_light",
         "power_switch_knob",
         "headshell_stand",
@@ -510,7 +545,7 @@ def mechanism(p, q, w, d, h):
     ):
         a = metal if t in ("spindle", "target_light", "locking_nut", "ep_adaptor") else S.black
         S.cyl(p, 0, 0, 0.04, w / 2, h, a, 0.38, 60, "Precision spindle")
-        if t in ("tonearm_dial", "power_switch_knob"):
+        if t == "power_switch_knob":
             g = M._Part()
             for j in range(50):
                 a = tau * j / 50
@@ -529,3 +564,63 @@ def mechanism(p, q, w, d, h):
     else:
         return False
     return True
+
+
+def bearing_switch(p, q, w, h):
+    # These h values include the base plinth and are relative to the deck.
+    base = v(q.get("base_z"))
+    dial = q["type"] == "tonearm_dial"
+    r = w / 2
+    dz = h - base
+    assert dz > 0
+    gr2 = S.dev.id == "technics-sl-1200gr2"
+    if base:
+        S.cyl(p, 0, 0, -base, r + (1.79 if dial else 0.47), base, S.black, 0.41, 80, "Dial plinth")
+        S.tube(p, 0, 0, -0.28, r - 0.31, r + 0.73, 0.31, S.recess, 72, "Dial seal")
+    g = M._Part()
+    count = 86 if dial else 42
+
+    def knurl(i, j):
+        return -0.27 * (1, 1, 0.3, 0)[i % 4] * (0, 0.56, 1, 1, 0.34, 0)[j]
+
+    g.turn(
+        [
+            (r - 0.34, 0.03),
+            (r, 0.17),
+            (r, 0.4),
+            (r, dz - 0.45),
+            (r - 0.11, dz - 0.19),
+            (r - 0.28, dz - 0.09),
+        ],
+        S.steel if gr2 and dial else S.black,
+        n=count * 4,
+        seal=True,
+        warp=knurl,
+    )
+    S.holder("Anti-skate wheel" if dial else "Latch", p, mesh=g.mesh("Knurled body"))
+    if not dial:
+        x, y = (-5.77, 4.08) if S.dev.id == "plx-crss12" else (0, 7.2)
+        angle = atan2(y, x)
+        S.box(
+            p, x, y, dz - 2.54, 13.61, 3.26, 2.54, S.poly, 1.24, 0.54, "Height lock"
+        ).rotation_euler.z = angle
+        return
+    divisions = {"audio-technica-at-lp140xp": 7, "plx-1000": 4, "plx-crss12": 4}.get(S.dev.id, 3)
+
+    def scale():
+        im = Image.new("RGB", (448, 448), "#adb0b6" if gr2 else "#141519")
+        dr = ImageDraw.Draw(im)
+        color = "#151618" if gr2 else "#ebeef0"
+        for i in range(4 * divisions + 1):
+            a = radians(180 + i * 260 / (4 * divisions))
+            length = 143 if i % 4 == 0 else 177
+            dr.line([(224 + b * cos(a), 224 + b * sin(a)) for b in (length, 212)], color, 5)
+            if i % 4 == 0:
+                ink.lettering(dr, (224 + 112 * cos(a), 224 + 112 * sin(a)), str(i // 4), color, 45, 57)
+        return im
+
+    a = S.mat("Anti-skating scale", r=0.41, m=0.32 if gr2 else 0.02, image=scale)
+    g = M._Part()
+    g.turn([(r - 0.8, dz - 0.12), (r - 0.64, dz - 0.04), (r - 0.88, dz)], a, n=88, seal=True)
+    S.holder("Scale", p, mesh=g.mesh("Anti-skating scale", (w - 1.7, w - 1.7)))
+    S.cyl(p, 0, 0, dz - 0.53, r * 0.306, 0.53, S.steel if gr2 else S.black, 0.19, 56, "Scale center")

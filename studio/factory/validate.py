@@ -1,6 +1,6 @@
 """Check the actual factory GLBs, their embedded maps and their detachable transforms."""
 
-import csv, json, struct, sys
+import csv, json, struct, sys, re
 from collections import Counter
 from PIL import Image
 from io import BytesIO
@@ -40,6 +40,17 @@ def verify(key):
         assert node["extras"]["surface"] == face and node["extras"]["role"] == role
         parts = {nodes[i]["name"] for i in node["children"]}
         actual = model.origins[name].copy()
+        if name == "deck.stylus_light" and key in ("plx-1000", "technics-sl-1200gr2"):
+            moving = "Lamp:" + name
+            assert moving in parts
+            lamp = next(c for c in nodes if c.get("name") == moving)
+            extras = lamp["extras"]
+            assert extras["switch"] in children and extras["raised"]
+            assert abs(extras["travelMm"] + q["h"] - q["h_up"]) < 0.001
+            assert abs(model.bounds[moving][1][1] - q["h_up"]) < 0.001
+        if role in ("tonearm_dial", "tonearm_lock"):
+            top = model.bounds[name][1][1]
+            assert abs(top - q["h"]) < 0.001, (key, name, top, q["h"])
         if role.endswith("fader"):
             x, y, hor, width, length = slot(q)
             assert np.linalg.norm(actual[[0, 2]] - [x - d.W / 2, y - d.D / 2]) < 0.001, (key, name)
@@ -60,6 +71,9 @@ def verify(key):
         else:
             err = actual[[0, 1]] - [q["x"] - d.W / 2, q["z"] - d.H]
         offset.append(np.linalg.norm(err))
+    for led in (n for n in model.count if n.startswith("LED.mixer.")):
+        assert re.fullmatch(r"LED\.mixer\.(?:ch[1-4]|main)_meter\.[01]\.\d+", led), (key, led)
+        assert model.count[led] == 1
     if key == "rane-four":
         from rotor import verify as measure_wheels
 
@@ -113,6 +127,10 @@ def verify(key):
 if __name__ == "__main__":
     records = [verify(k) for k in sys.argv[1:] or ORDER]
     if len(sys.argv) == 1:
+        from rotor import audit_all
+
+        wheels = audit_all()
+        assert sum(len(x) for x in wheels.values()) == sum(row["rotors"] for row in records)
         with (OUT / "assembly-checks.csv").open("w", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=records[0])
             writer.writeheader()

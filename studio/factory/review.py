@@ -66,8 +66,23 @@ def stage(d, view):
     w = int(os.getenv("PIXELS", "1000"))
     y = 39 if d.id == "opus-quad" else 15 if d.id == "cdj-3000" else 0
     cam.type = "ORTHO"
-    if view in ("bearing", "headshell", "transport", "jog", "cdj", "paddle", "meter", "hood"):
+    if view == "top":
+        y = max(y, max((c.get("d", 0) * 0.5 - c["y"] for c in d.deck if c.get("d")), default=0) * 0.5)
+    if view in (
+        "wheel",
+        "lamp",
+        "bearing",
+        "headshell",
+        "transport",
+        "jog",
+        "cdj",
+        "paddle",
+        "meter",
+        "hood",
+    ):
         attr, role, span = {
+            "lamp": ("id", "deck.stylus_light", 73),
+            "wheel": ("type", "jog_wheel", 236),
             "cdj": ("id", "jog.wheel", 257),
             "paddle": ("id", "mixer.fx_lever_1", 135),
             "meter": ("id", "mixer.level_meter", 157),
@@ -77,8 +92,13 @@ def stage(d, view):
             "transport": ("id", "deck_left.pad_display", 295),
             "jog": ("id", "deck_left.jog", 243),
         }[view]
-        anchor = next(q for q in d.deck if q[attr] == role)
+        anchor = next(q for q in d.deck if q[attr] == role or view == "wheel" and q[attr] == "jog")
         target = Vector((anchor["x"] - d.W / 2, d.D / 2 - anchor["y"], 21))
+        if view == "wheel":
+            span = anchor["dia"] * 1.21
+            target.z = anchor["h"] * 0.53
+        if view == "lamp":
+            target.z = 11.7
         if view == "transport":
             target.y -= 14
             target.z = 3

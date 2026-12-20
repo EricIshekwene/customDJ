@@ -8,7 +8,7 @@ import ink
 sys.path.insert(0, str(HERE.parent / "model"))
 import bpy, numpy as np
 import mechanics as M, controls as C, ports
-import club
+import club, surfaces
 import arms, housings, four as r4
 from ink import color
 
@@ -448,7 +448,7 @@ def fader(p, c, w, h):
             elif "Pitch index" in sl.material.name:
                 sl.link = "OBJECT"
                 sl.material = ice
-    if dev.id == "djm-s11" and q.get("finish") == "chrome":
+    if dev.id in ("djm-s11", "ddj-rev7", "rane-twelve-mkii", "djm-s7") and q.get("finish") == "chrome":
         for sl in child.material_slots:
             material = steel if "Fader mould" in sl.material.name else black
             sl.link = "OBJECT"
@@ -722,7 +722,11 @@ def component(face, c):
     p["role"] = t
     p["surface"] = face
     p["section"] = c.get("section") or face
-    if club.controls(p, c, w, d, h) or arms.mechanism(p, c, w, d, h):
+    if (
+        surfaces.controls(p, c, w, d, h)
+        or club.controls(p, c, w, d, h)
+        or arms.mechanism(p, c, w, d, h)
+    ):
         pass
     elif t in ("jog", "jog_wheel", "turntable_platter"):
         jog(p, c, w)
@@ -841,7 +845,15 @@ def body():
     mesh.from_pydata(stock["v"].tolist(), [], stock["f"].tolist())
     mesh.update()
     uvMap(mesh, lambda p: (p.x / W + 0.5, p.y * cos(dev.tilt) / D + 0.5))
-    mesh.materials.append(mat("Silkscreen • Plate", r=0.52, m=0.14, image=lambda: ink.plate(dev)))
+    gloss = dev.id in ("ddj-flx10", "ddj-rev7")
+    mesh.materials.append(
+        mat(
+            "Silkscreen • Plate",
+            r=0.31 if gloss else 0.52,
+            m=0.11 if gloss else 0.14,
+            image=lambda: ink.plate(dev),
+        )
+    )
     plate = holder("Plate", c, (0, 0, dev.height(D / 2)), mesh)
     plate.rotation_euler.x = dev.tilt
     f = dev.foot

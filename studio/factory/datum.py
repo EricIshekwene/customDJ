@@ -6,6 +6,9 @@ import json, os
 
 HERE = Path(__file__).resolve().parent
 LIB = HERE.parent.parent / "device-dossiers"
+CALIBRATION = json.loads((HERE.parent / "inspection" / "turntable-measures.json").read_text())[
+    "instruments"
+]
 OUT = Path(os.environ.get("FACTORY_OUT", HERE / ".build"))
 PRIMARY = "rane-four ddj-flx4 djm-s11 cdj-3000 ddj-rev7 ddj-flx10 djm-a9 opus-quad".split()
 ORDER = PRIMARY + sorted(
@@ -66,6 +69,12 @@ class Device:
             for c in (data.get(face + "_panel", {}) or {}).get("controls", [])
         ]
         self.deck = [c for face, c in self.ctrls if face == "top"]
+        # Calibrated dial top heights use the deck datum. The plinth
+        # height is local to the cap. The same evidence includes revised
+        # speed cap dimensions and indicator centerlines on two models.
+        corrections = CALIBRATION.get(id, {}).get("overrides", {})
+        for c in self.deck:
+            c.update(corrections.get(c["id"], {}))
         # The manual depicts only 95.39 mm of a nominal 100 mm pitch fader.
         # In the 1200 x 750 maker top image, both openings cover rows 271..432,
         # columns 430–431 / 1021–1022. The 597 mm case spans 902 pixels.

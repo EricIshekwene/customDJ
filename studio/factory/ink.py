@@ -76,7 +76,22 @@ def plate(d):
     def segment(x, y, a, b, col, th=0.35):
         draw.line(P(x, y, a, b), tone_at(x, y, col), max(1, round(s * th)))
 
-    if silver or d.id in ("sc-live-2", "sc-live-4", "mixstream-pro-plus"):
+    if silver or d.id in (
+        "djm-s5",
+        "djm-s7",
+        "rane-one",
+        "rane-seventy",
+        "rane-seventy-two-mkii",
+        "x1850-prime",
+        "djcontrol-inpulse-t7",
+        "prime-4-plus",
+        "sc-live-2",
+        "sc-live-4",
+        "mixstream-pro-plus",
+        "ddj-flx10",
+        "ddj-rev7",
+        "ddj-grv6",
+    ):
         for panel in d.body.get("modules", []):
             rect = panel["rect"]
             if panel.get("color"):
@@ -151,6 +166,28 @@ def plate(d):
         if typ.endswith("fader"):
             x, y, horiz, sw, length = slot(c)
             half = v(c.get("travel_mm"), length - 5) / 2
+            if d.id == "ddj-flx10":
+                # All the tick marks are already present as printed_line records.
+                continue
+            if d.id == "ddj-rev7":
+                scale = c.get("scale")
+                if not scale:
+                    continue
+                n = scale["ticks"]
+                for i in range(n):
+                    t = i / (n - 1)
+                    if horiz:
+                        xx = scale["x0"] * (1 - t) + scale["x1"] * t
+                        if n == 3:
+                            segment(xx, scale["y0"], xx, y - 3, dim, 0.38)
+                            segment(xx, y + 3, xx, scale["y1"], dim, 0.38)
+                        else:
+                            segment(xx, scale["y0"], xx, scale["y1"], dim, 0.39)
+                    else:
+                        yy = scale["y0"] * (1 - t) + scale["y1"] * t
+                        segment(scale["x0"], yy, x - 2.63, yy, dim, 0.39)
+                        segment(x + 2.63, yy, scale["x1"], yy, dim, 0.39)
+                continue
             if d.id == "djm-s11":
                 if c["id"] == "mixer.hp_cue_fader":
                     continue
@@ -225,7 +262,12 @@ def plate(d):
 
 def face(d, which):
     s = 5
-    im = Image.new("RGB", (round(d.W * s), round((d.H - d.foot) * s)), "#1a1b1f")
+    tone = "#1a1b1f"
+    legend = "#c3c4ca"
+    if d.id in ("rane-one-mkii", "prime-go-plus", "omnis-duo"):
+        tone = d.body["engine"].get("face_color", tone)
+        legend = d.body["engine"].get("legend_color", legend)
+    im = Image.new("RGB", (round(d.W * s), round((d.H - d.foot) * s)), tone)
     draw = ImageDraw.Draw(im)
     if d.id == "mixstream-pro-plus" and which == "front":
         hint = d.body["engine"]
@@ -245,7 +287,7 @@ def face(d, which):
         y = d.H - q["z"]
         w, l = size(q)
         lettering(
-            draw, (x * s, (y - l / 2 - 3.1) * s), q.get("label"), "#c3c4ca", 3.1 * s, max(16, w + 3) * s
+            draw, (x * s, (y - l / 2 - 3.1) * s), q.get("label"), legend, 3.1 * s, max(16, w + 3) * s
         )
     return im
 
