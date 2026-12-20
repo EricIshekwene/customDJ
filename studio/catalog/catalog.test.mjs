@@ -56,6 +56,10 @@ test('Rane Four benchmark and independent V2 coordinates are distinct', () => {
     [p.w, p.d, p.h, p.y, p.sourceY, p.home],
     [20.059, 11.789, 14.5, 291.336, 271.246, 0.0536],
   )
+  for (const channel of [1, 2, 3, 4]) {
+    const fader = performer.byId.get('mixer.fader_ch' + channel)
+    assert.ok(Math.abs((fader.home - 0.5) * fader.travel - (channel < 3 ? -20 : 20)) < 0.1)
+  }
   assert.equal(performer.byId.get('mixer.ch1_high').w, 17.298)
   assert.equal(performer.byId.get('rear.main_xlr_l').x, 426.228)
   assert.deepEqual([performer.width, performer.depth, performer.height], [783.3, 376.9, 90.5])

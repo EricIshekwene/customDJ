@@ -84,7 +84,7 @@ function faderPose(q, estimated, device) {
     sourceY: q.y,
     slotLength: mm(length),
     slotWidth: s.w,
-    home: mm(Math.max(0, Math.min(1, 0.5 + (q[axis] - center) / travel))),
+    home: mm(Math.max(0, Math.min(1, 0.5 + (q.stockOffset ?? (q[axis] - center)) / travel))),
   }
 }
 // Shared with the factory model. Only controlled dimensional fields enter

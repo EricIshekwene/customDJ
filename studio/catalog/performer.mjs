@@ -41,7 +41,7 @@ export function alignPerformer(data) {
           Object.assign(q.slot, { x: q.x, y0: 264.5, y1: 318.172 })
           // Match the stock pose in model/scene.py. In Play, the engine
           // independently controls channel gain and animated thumb position.
-          q.y = (q.slot.y0 + q.slot.y1) / 2 + (/[12]$/.test(id) ? -20 : 20)
+          if (/[34]$/.test(id)) q.stockOffset = 20
         }
         if (t === 'crossfader') q.slot.y = q.y
       }
