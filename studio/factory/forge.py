@@ -751,6 +751,7 @@ def component(face, c):
         dials.quadrant(dev, p, c, w, d, h)
         or flx_housing.control(dev, p, c, w, d, h)
         or io_housing.control(dev, p, c, w, d, h)
+        or (dev.id == 'ddj-flx4' and ink.flx4.control(p, c, w, d, h))
         or surfaces.controls(p, c, w, d, h)
         or club.controls(p, c, w, d, h)
         or arms.mechanism(p, c, w, d, h)

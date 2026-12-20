@@ -5,7 +5,7 @@ import re, os
 from functools import lru_cache
 from math import cos, sin, radians
 from datum import v, size, slot
-import letterfit, marks
+import letterfit, marks, flx4
 from legends import glyph, wall_label, mixed_legend
 
 
@@ -289,6 +289,7 @@ def plate(d):
         draw.line(P(x, y, a, b), tone_at(x, y, col), max(1, round(s * th)))
 
     if silver or d.id in (
+        "ddj-flx4",
         "djm-s5",
         "djm-s7",
         "rane-one",
@@ -310,6 +311,10 @@ def plate(d):
                 draw.rectangle(P(*rect), panel["color"])
             if panel["id"].startswith("speaker_"):
                 grille(draw, s, rect)
+    if d.id=="ddj-flx4":
+        panel=next(p["rect"] for p in d.body["modules"] if p["id"]=="mixer")
+        for x in panel[::2]:
+            segment(x,panel[1]+1,x,panel[3]-1,"#0b0b0e",.61)
     marks=d.data["top_panel"].get("panels_and_prints",[]) or []
     if d.id=='ddj-flx10':
         # Multiple source tables can describe the very same box. Draw a single
@@ -325,8 +330,13 @@ def plate(d):
                 mark={**mark,"rect":[x0+dx,y0,x1+dx,y1]}
             records[repr(mark)]=mark
         marks=list(records.values())
+    if d.id == "rane-seventy":
+        import seventy
+        marks = list(seventy.marks(marks))
     for mark in marks:
         if not isinstance(mark, dict):
+            continue
+        if d.id=="ddj-flx4" and flx4.mark(mark,img,s,draw,P):
             continue
         k = mark.get("kind", "")
         if k == "brand_mark":
@@ -379,7 +389,21 @@ def plate(d):
         elif k == "printed_arc" and mark.get("centre") and isinstance(mark["centre"], list):
             x, y = mark["centre"]
             r = v(mark.get("r"))
-            if r > 0:
+            if r > 0 and d.id=="ddj-flx4" and mark.get("id","").endswith((".cue_bezel",".play_bezel")):
+                # Actual printed arc. Calculate subpixel coverage locally so a
+                # 0.45 mm edge survives close inspection without stepping.
+                pad=round(r*s)+4
+                cx,cy=P(x,y)
+                k=8
+                mask=Image.new("L",(2*pad*k,2*pad*k))
+                pen=ImageDraw.Draw(mask)
+                tx,ty=(x*s-cx+pad)*k,(y*s-cy+pad)*k
+                half=mark["line_mm"]*.5
+                for radius,value in ((r+half,255),(r-half,0)):
+                    rad=radius*s*k
+                    pen.ellipse((tx-rad,ty-rad,tx+rad,ty+rad),value)
+                img.paste(ink,(cx-pad,cy-pad,cx+pad,cy+pad),mask.resize((2*pad,2*pad),Image.Resampling.LANCZOS))
+            elif r > 0:
                 draw.arc(
                     P(x - r, y - r, x + r, y + r),
                     v(mark.get("from_deg")),
@@ -397,8 +421,12 @@ def plate(d):
         for a in (30,150,270):
             draw.arc(P(x-4.05,y-4.05,x+4.05,y+4.05),a-48,a+48,white,max(1,round(1.56*s)))
         draw.ellipse(P(x-1.3,y-1.3,x+1.3,y+1.3),fill=white)
+    if d.id == "rane-seventy":
+        seventy.print_panel(d, draw, P, text, segment, white, dim)
     for c in d.deck:
         typ = c["type"]
+        if d.id == "rane-seventy" and (typ in ("knob","rotary_switch","joystick") or typ.endswith("fader")):
+            continue
         if d.id == "rane-four":
             # Four prints one shared legend between the Beat Jump pair and
             # larger numbers at individual channel datums in deck_print.
@@ -422,6 +450,8 @@ def plate(d):
         if typ.endswith("fader"):
             x, y, horiz, sw, length = slot(c)
             half = v(c.get("travel_mm"), length - 5) / 2
+            if d.id=="ddj-flx4" and c["id"]=="mixer.crossfader":
+                continue
             if d.id == "ddj-flx10":
                 # All the tick marks are already present as printed_line records.
                 continue
