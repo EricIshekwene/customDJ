@@ -14,7 +14,8 @@ def shoot(src,slug):
     directory.mkdir(exist_ok=True)
     checkpoint=directory/'views.json'
     fingerprint=hashlib.sha256(src.read_bytes()).hexdigest()
-    cfg={'sha256':fingerprint,'width':int(os.getenv('WIDTH',2220)),'samples':int(os.getenv('SAMPLES',4)),'rig':1}
+    optics=os.getenv('OPTICS')=='1'
+    cfg={'sha256':fingerprint,'width':int(os.getenv('WIDTH',2220)),'samples':int(os.getenv('SAMPLES',16 if optics else 4)),'rig':3 if optics else 1}
     known=json.loads(checkpoint.read_text()) if checkpoint.exists() else {}
     ready=known.get('views',{}) if known.get('source')==cfg else {}
     pending=[k for k in views if not (ready.get(k) and (directory/(k+'.jpg')).is_file())]
@@ -27,8 +28,12 @@ def shoot(src,slug):
     scene.world=world
     world.use_nodes=True
     world.node_tree.nodes['Background'].inputs['Color'].default_value=(.61,.63,.68,1)
-    for pos,size,energy,col in [((-.67,-.52,1.3),(.88,.46),12,(1,.96,.91)),((.9,.75,.61),(.27,.78),9,(.77,.85,1)),((-.4,1,.24),(.87,.19),6,(.88,.93,1)),((.3,-.88,.31),(.9,.17),4,(.88,.93,1)),((-.16,-.3,-.9),(.83,.36),8,(1,.98,.98))]:
+    # Put the softboxes outside the strongest platter reflection in the diagonal shots.
+    key=(-.52,-.23,1.55) if optics else (-.67,-.52,1.3)
+    fill=(.26,1.10,.86) if optics else (.9,.75,.61)
+    for pos,size,energy,col in [(key,(.88,.46),12,(1,.96,.91)),(fill,(.27,.78),9,(.77,.85,1)),((-.4,1,.24),(.87,.19),6,(.88,.93,1)),((.3,-.88,.31),(.9,.17),4,(.88,.93,1)),((-.16,-.3,-.9),(.83,.36),8,(1,.98,.98))]:
         l=bpy.data.lights.new('Softbox','AREA')
+        if optics:l.specular_factor=.5
         l.energy=energy;l.shape='RECTANGLE';l.color=col;l.size,l.size_y=size
         o=bpy.data.objects.new('Stand',l);scene.collection.objects.link(o)
         o.location=pos;o.rotation_euler=(-o.location).to_track_quat('-Z','Y').to_euler()
@@ -46,6 +51,9 @@ def shoot(src,slug):
         if any(g.use for g in prefs.devices):
             scene.cycles.device="GPU"
     scene.cycles.samples=cfg['samples'];scene.cycles.max_bounces=2;scene.cycles.use_denoising=True
+    if optics:
+        scene.cycles.max_bounces=5
+        scene.cycles.transmission_bounces=4
     r.use_persistent_data=True
     r.resolution_percentage=100
     r.image_settings.file_format='JPEG';r.image_settings.quality=94

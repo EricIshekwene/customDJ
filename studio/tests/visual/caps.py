@@ -38,7 +38,7 @@ def inspect(path, ids):
         image = g["images"][t["source"]]
         size = Image.open(io.BytesIO(view(image["bufferView"]))).size
         if size == (128, 64) or m["name"].startswith(
-            ("Cap •", "Status ", "Transport ", "Scale •", "Pad icon ")
+            ("Cap •", "Status ", "Transport ", "Scale •", "Pad icon ", "FLX4 key ", "Radial face ")
         ):
             dims[i] = size
 
