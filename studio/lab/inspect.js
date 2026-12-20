@@ -42,8 +42,8 @@ function review(key){
  const proof=prints[current.id]
  if(current.stock){
    if(proof?.sha256===current.hash&&!proof.errors.length){
-     box.append(info('small','Automated checks covered '+proof.count+' parts and '+proof.required+' required markings. Review the images for accuracy and placement.'))
-   }else box.append(info('small','Artwork checks pending for this version.'))
+     box.append(info('p','Automated checks covered '+proof.count+' parts and '+proof.required+' required markings. Review the images for accuracy and placement.'))
+   }else box.append(info('p','Artwork checks pending for this version.'))
  }
  if(key)box.append(info('b',s.pages[n]?.notes?'Selected part reviewed':'Selected part awaiting review'))
  const row=info('div','')
