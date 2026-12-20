@@ -10,6 +10,35 @@ PREFIX = "✦"
 def label(c):
     """Use literal artwork when provided. A space means an unmarked key."""
     text = c.get("cap_text")
+    mark = c.get("cap_mark") or ""
+    print_note = c.get("cap_print") or ""
+    if c.get("cap_symbol") == "gear":
+        return PREFIX + "gear"
+    if c.get("cap_icon_print", "").startswith("two white wedge"):
+        return PREFIX + "wedges"
+    if mark.startswith("two white triangles"):
+        return PREFIX + "inward"
+    if mark.startswith("white list") or (
+        c["id"] == "mixer.assistant" and c.get("style") == "metal_bezel unlit"
+    ):
+        return PREFIX + "list"
+    if mark.startswith("mode icon"):
+        return PREFIX + "mode"
+    if mark == "square" and text == "ON":
+        return PREFIX + "on"
+    if print_note.startswith("list icon"):
+        return PREFIX + ("plus" if "+" in (text or "") else "list")
+    if print_note.startswith("CLEAR ("):
+        return "CLEAR"
+    if " in a ring" in print_note:
+        return PREFIX + "ring:" + print_note[0]
+    if c.get("cap_marks"):
+        return PREFIX + "meter:" + c["id"]
+    if isinstance(text, str) and ("triangle in the lower-right" in mark or c.get("corner_mark")):
+        corner = c.get("corner_mark")
+        size = corner["size_mm"] if isinstance(corner, dict) else 3.2 if corner else 1.7
+        number = corner[-1] if isinstance(corner, str) and corner[-1].isdigit() else "-"
+        return PREFIX + f"corner:{size}:{number}:" + text
     if isinstance(text, str) and text.strip():
         return text.strip()
     kind = c.get("cap_icon")
@@ -59,6 +88,81 @@ def print_icon(im, text, color, width, depth, font):
     def symbol(token, x=0, y=0, r=1):
         return glyph(draw, rect(x, y, x + r, y + r), token, color)
 
+    if kind.startswith("corner:"):
+        _, mm, number, word = kind.split(":", 3)
+        mx = min(ppm * float(mm), 0.39 * h)
+        face = font(round(min(ppm * 3.45, h * 0.53)))
+        if face.getlength(word) > w * 0.78:
+            face = font(round(face.size * w * 0.78 / face.getlength(word)))
+        draw.text((cx, cy * 0.97), word, fill=color, font=face, anchor="mm")
+        x, y = w - ppm * 0.31, h - ppm * 0.31
+        draw.polygon([(x - mx, y), (x, y - mx), (x, y)], fill=color)
+        if number.isdigit():
+            draw.text(
+                (x - 0.27 * mx, y - 0.27 * mx),
+                number,
+                font=font(round(mx * 0.53)),
+                anchor="mm",
+                fill="#191a1d",
+            )
+        return True
+    if kind.startswith("meter:"):
+        # Xone 96 ring/dot diameters, line weight and type sizes come from cap_marks.
+        key = kind.split(":", 1)[1]
+
+        def disc(dia, **options):
+            r = 0.5 * ppm * dia
+            draw.ellipse((cx - r, cy - r, cx + r, cy + r), **options)
+
+        if key.startswith("master.midi"):
+            disc(8.2, fill="#c9f3c9")
+            draw.text((cx, cy), key[-1], fill="#6fae6f", font=font(round(4.6 * ppm)), anchor="mm")
+        else:
+            disc(7.4, outline="#f4f4f4", width=round(0.9 * ppm))
+            if key == "rtn_c.on":
+                disc(3.4, fill="#59e35c")
+        return True
+    if kind.startswith("ring:"):
+        r = 0.33 * min(w, h)
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=color, width=pen)
+        draw.text((cx, cy), kind[-1], font=font(round(0.45 * h)), fill=color, anchor="mm")
+        return True
+    if kind == "wedges":
+        for side in (-1, 1):
+            draw.polygon(
+                [(cx + side * x * ppm, cy + y * ppm) for x, y in [(5.2, -1.4), (1.4, -1.4), (1.9, 1.8)]],
+                fill=color,
+            )
+        return True
+    if kind in ("list", "plus"):
+        for i in range(4):
+            y = 0.04 + i * 0.30
+            draw.ellipse(rect(0, y - 0.07, 0.14, y + 0.07), fill=color)
+            line((0.26, y), (0.62 if kind == "plus" else 1, y))
+        if kind == "plus":
+            line((0.77, 0.48), (1.3, 0.48))
+            line((1.03, 0.21), (1.03, 0.75))
+        return True
+    if kind == "mode":
+        draw.rectangle(rect(0.02, 0.02, 0.98, 0.98), outline=color, width=pen)
+        line((0.03, 0.97), (0.97, 0.03))
+        return True
+    if kind == "on":
+        x, y = ppm * 1.2, ppm * 1.04
+        side = ppm * 1.35
+        draw.rectangle((x, y, x + side, y + side), fill=color)
+        draw.text(
+            (x + side + ppm * 0.65, y + side / 2),
+            "ON",
+            font=font(round(ppm * 2.22)),
+            fill=color,
+            anchor="lm",
+        )
+        return True
+    if kind == "inward":
+        symbol("arrow_right", -1, 0.08, 0.84)
+        symbol("arrow_left", 1.16, 0.08, 0.84)
+        return True
     if symbol(kind):
         return True
     if kind in ("prev", "next", "skip_back", "skip_fwd", "search_back", "search_fwd", "rew", "ffw"):

@@ -22,7 +22,9 @@ class Artwork(unittest.TestCase):
                     continue
                 ids.add(tag)
                 pixels = ink.cap(tag, "#ffffff", "#161616", entry.get("w", 12), entry.get("d", 10))
-                self.assertEqual(pixels.convert("L").getextrema(), (22, 255), tag)
+                lo, hi = pixels.convert("L").getextrema()
+                self.assertEqual(lo, 22, tag)
+                self.assertGreater(hi, 212 if tag.startswith(marks.PREFIX + "meter:") else 254, tag)
         self.assertGreater(len(ids), 20)
 
     def test_whitespace_and_gear(self):
