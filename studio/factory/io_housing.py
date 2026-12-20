@@ -202,6 +202,16 @@ def phono(p, q, w):
         ),
         S.poly,
     )
+    if S.dev.id == "rane-four":
+        # In the rear socket macro the RCA sleeves have a distinct
+        # gold shoulder and share a black bridge with a screw at +6.5.
+        depth = 6.5
+        S.tube(p, 0, 0, -0.11, 4.13, 5.6, 1.17, S.poly, 64, "Pair support")
+        S.tube(p, 0, 0, 0.9, 3.97, 4.71, 1.04, metal, 64, "Plated collar")
+        if q["id"].endswith("_l"):
+            S.box(p, 0, -7, -0.11, 10.82, 2.62, 0.97, S.poly, 1.12, 0.22, "Moulded bridge")
+            S.cyl(p, 6.38, -7, -0.12, 3.56, 1.06, S.poly, 0.3, 52, "Screw tab")
+            F.phillips(p, 6.38, -7, 0.78, 2.56)
     r = max(4.12, w / 2)
     ro = min(4.13, r - 0.07)
     S.cyl(p, 0, 0, -5.69, 2.74, 0.4, S.recess, n="Signal well")
@@ -344,6 +354,29 @@ def control(dev, p, q, w, d, h):
         return False
     if dev.id == "ddj-flx10":
         return False
+    if dev.id == "rane-four" and k.startswith("slide"):
+        S.box(p, 0, 0, -0.11, w + 0.16, d + 0.14, 0.36, S.recess, 0.58, 0.08, "Pivot")
+        if p["surface"] == "front":
+            # The runtime selects direct children named Slide or Rib.
+            S.box(p, 0, 0, 0.16, 3.92, 5.87, h - 0.27, S.poly, 0.44, 0.18, "Slide")
+            S.box(p, 0, 0, h - 0.12, 1.06, 4.46, 0.16, S.ice, 0.31, 0.06, "Rib")
+        else:
+            S.box(p, 0, 0.94, 0.13, 4.3, 4.19, h - 0.38, S.poly, 0.34, 0.14, "Slide")
+            for i in range(7):
+                S.box(
+                    p,
+                    0,
+                    0.94 + (i - 3) * 0.54,
+                    h - 0.33,
+                    3.87,
+                    0.26,
+                    0.34,
+                    S.black,
+                    0.09,
+                    0.05,
+                    "Rib",
+                )
+        return True
     if k.startswith(("xlr", "combo")):
         microphone(p, q, w)
     elif k.startswith("iec"):
