@@ -298,3 +298,6 @@ def deck_print(text, segment, draw, P):
     for x, mark in ((470.7, "−"), (490, "+")):
         text(x, 183.5, "BPM", 2.75, 7.8)
         text(x + (-4.9 if x < 480 else 4.9), 183.5, mark, 2.7, 2.8)
+    for dx, dy in ((-6.18, 0), (6.18, 0), (0, -6.18), (0, 6.18)):
+        x, y = 480.3 + dx, 183.5 + dy
+        draw.ellipse(P(x - 0.35, y - 0.35, x + 0.35, y + 0.35), fill=white)

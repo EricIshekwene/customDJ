@@ -24,6 +24,9 @@ def holder(n, p=None, xyz=(0, 0, 0), mesh=None):
 
 
 def mat(n, color="ffffff", r=0.5, m=0.0, glow=0, image=None, grain=False):
+    # Three inserts material names into a single-line shader directive.
+    # Preserve intentional line breaks only in the drawn artwork.
+    n = n.replace("\r", "_CR_").replace("\n", "_NL_")
     if n in bpy.data.materials:
         return bpy.data.materials[n]
     a = bpy.data.materials.new(n)
