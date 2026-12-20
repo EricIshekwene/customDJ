@@ -492,6 +492,8 @@ def keys(p, c, w, d, h):
     if rnd:
         r = w / 2
         ro = max(r + 0.28, min(r + 2.6, v(c.get("bezel_ring_dia"), 0) / 2))
+        if dev.id=="ddj-grv6" and c.get("lit_ring"):
+            ro=c["lit_ring"]["inner_dia"]*.5-.01
         tube(
             p,
             0,
