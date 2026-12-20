@@ -5,7 +5,7 @@ import re, os
 from functools import lru_cache
 from math import cos, sin, radians
 from datum import v, size, slot
-from legends import glyph, wall_label
+from legends import glyph, wall_label, mixed_legend
 
 
 def color(val, fallback):
@@ -26,7 +26,11 @@ def lettering(draw, p, text, fill, sz, width):
     if not isinstance(text, str) or not text:
         return
     text = text.replace("\n", " ")
-    if re.search(r"\b(rane|pioneer|serato|technics|numark|denon|traktor|reloop)\b", text, re.I):
+    # RELOOP is also the transport function printed next to the loop key.
+    action = re.fullmatch(r"(OUT ADJUST\s*/\s*)?RELOOP(\s*/\s*EXIT)?", text.strip())
+    if not action and re.search(r"\b(rane|pioneer|serato|technics|numark|denon|traktor|reloop)\b", text, re.I):
+        return
+    if mixed_legend(draw, p, text, fill, sz, width, font):
         return
     f = font(round(sz))
     sw = f.getlength(text)

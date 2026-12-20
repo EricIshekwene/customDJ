@@ -9,7 +9,8 @@ from PIL import Image,ImageDraw
 
 STUDIO=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(STUDIO/'factory'))
-from legends import glyph,wall_label,wall_tokens
+from legends import glyph,wall_label,wall_tokens,PANEL_MARKS,mixed_legend
+from PIL import ImageFont
 
 class Engraving(unittest.TestCase):
     def test_descriptive_tokens(self):
@@ -29,6 +30,17 @@ class Engraving(unittest.TestCase):
                 x,y,r,b=img.getbbox()
                 self.assertGreaterEqual(min(x,y),8)
                 self.assertLessEqual(max(r,b),33)
+
+    def test_missing_font_glyphs(self):
+        shapes=set()
+        for symbol in PANEL_MARKS:
+            im=Image.new('L',(72,72))
+            self.assertTrue(mixed_legend(ImageDraw.Draw(im),(36,36),symbol,255,60,70,ImageFont.load_default))
+            self.assertIsNotNone(im.getbbox(),symbol)
+            shapes.add(im.tobytes())
+        self.assertEqual(len(shapes),len(PANEL_MARKS))
+        im=Image.new('L',(96,40))
+        self.assertFalse(mixed_legend(ImageDraw.Draw(im),(48,20),'CUE',255,16,90,ImageFont.load_default))
 
     def test_all_dossier_wall_labels(self):
         printed=0

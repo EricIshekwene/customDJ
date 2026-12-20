@@ -104,3 +104,82 @@ def wall_label(draw, center, label, color, size, width, lettering):
             lettering(draw,(x+w/2,y),value,color,scale,w)
         x+=w+.31*scale
     return True
+
+# The condensed panel font lacks these pictographs. Draw them to the same
+# cap height as the surrounding words so they remain legible on small keys.
+PANEL_MARKS = '⎓⏻↗↘▯▶◀◢◣↻▷⏏△▽◉◎★'
+_MARKS = re.compile('([' + PANEL_MARKS + '])')
+
+
+def _mark(draw, symbol, x, y, size, fill):
+    from math import pi, sin, cos
+    k = .78 * size
+    pen = max(1, round(k * .12))
+    def pt(a, b):
+        return round(x + a * k), round(y + b * k)
+    def rect(a, b, c, d):
+        return (*pt(a, b), *pt(c, d))
+    def line(*pts):
+        draw.line([pt(*p) for p in pts], fill, pen, joint="curve")
+    if symbol in "▶◀⏻":
+        kind = {'▶':'arrow_right','◀':'arrow_left','⏻':'power'}[symbol]
+        glyph(draw, rect(-.45,-.5,.45,.5), kind, fill)
+    elif symbol == "⎓":
+        line((-.53,-.16),(.53,-.16))
+        for xx in (-.53,-.13,.27):
+            line((xx,.16),(xx+.25,.16))
+    elif symbol in "↗↘":
+        sign = -1 if symbol=='↗' else 1
+        line((-.42,-.42*sign),(.42,.42*sign))
+        line((-.16,.42*sign),(.42,.42*sign),(.42,-.16*sign))
+    elif symbol == "▯":
+        draw.rectangle(rect(-.32,-.48,.32,.48), outline=fill, width=pen)
+    elif symbol in "◢◣":
+        sign = 1 if symbol=='◢' else -1
+        draw.polygon([pt(-.47,.47),pt(.47,.47),pt(.47*sign,-.47)],fill=fill)
+    elif symbol == "↻":
+        draw.arc(rect(-.43,-.43,.43,.43),0,315,fill=fill,width=pen)
+        draw.polygon([pt(.08,-.17),pt(.47,-.12),pt(.44,-.51)],fill=fill)
+    elif symbol == "▷":
+        line((-.42,-.45),(.46,0),(-.42,.45),(-.42,-.45))
+    elif symbol == "⏏":
+        draw.polygon([pt(-.5,.14),pt(.5,.14),pt(0,-.47)],fill=fill)
+        line((-.47,.4),(.47,.4))
+    elif symbol in "△▽":
+        up = 1 if symbol=='△' else -1
+        line((0,-.47*up),(.46,.36*up),(-.46,.36*up),(0,-.47*up))
+    elif symbol in "◉◎":
+        draw.ellipse(rect(-.47,-.47,.47,.47),outline=fill,width=pen)
+        draw.ellipse(rect(-.22,-.22,.22,.22),outline=fill,width=pen,fill=fill if symbol=='◉' else None)
+    elif symbol == "★":
+        corners=[]
+        for i in range(10):
+            angle=i*pi/5
+            radius=.5 if i%2==0 else .22
+            corners.append(pt(radius*sin(angle),-radius*cos(angle)))
+        draw.polygon(corners,fill=fill)
+
+
+def mixed_legend(draw, center, text, ink, size, width, font):
+    """Paint mixed text and vector marks. Fall through for ordinary words."""
+    if not _MARKS.search(text):
+        return False
+    parts = [s for s in _MARKS.split(text) if s]
+    def advance(run, height):
+        if len(run) == 1 and run in PANEL_MARKS:
+            return height * (.98 if run == '⎓' else .91)
+        return font(round(height)).getlength(run)
+    scale = min(1, width / sum(advance(p, size) for p in parts))
+    height = size * scale
+    widths = [advance(p, height) for p in parts]
+    if sum(widths) > 1.2 * width:
+        return True
+    x, y = center
+    x -= sum(widths) / 2
+    for p, w in zip(parts, widths):
+        if len(p) == 1 and p in PANEL_MARKS:
+            _mark(draw, p, x+w/2, y, height, ink)
+        else:
+            draw.text((x+w/2,y),p,anchor='mm',fill=ink,font=font(round(height)))
+        x += w
+    return True
