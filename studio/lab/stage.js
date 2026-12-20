@@ -219,8 +219,15 @@ export function createStage(db,engine,api){
   if(touches.size>1){cancel();pinch=distance();return}
   const target=e.button===0?pick(e):null,p=target?.p
   const editCue=playing&&!nav.locked&&e.shiftKey&&/\.pad_[1-8]$/.test(p?.role)&&!!engine.setHot
-  const pan=e.shiftKey&&!editCue||e.button!==0
+  const memory=playing&&!nav.locked&&e.shiftKey&&/\.call_(back|fwd)$/.test(p?.role)
+  const pan=e.shiftKey&&!editCue&&!memory||e.button!==0
   const role=bankRole(p?.role||'',engine.banks),side=sideOf(role)
+  if(memory){
+   const storing=role.endsWith('.call_back')
+   const result=storing?engine.storeMemory(side):engine.deleteMemory(side)
+   changed();api.toast('Deck '+tag(side)+' · '+(result===false?'No change to memory':storing?'Memory cue saved':'Memory cue removed'))
+   return
+  }
   if(editCue){
    const num=Number(role.slice(-1))
    if(e.altKey)engine.clearHot(side,num);else engine.setHot(side,num)
@@ -233,10 +240,9 @@ export function createStage(db,engine,api){
   if(kind==='jog'){
     drag.angle=hit?Math.atan2(hit.z-pos.z,hit.x-pos.x):0;engine.grab(side);changed()
   }
-  if(kind==='press'&&/\.pitch_bend_(minus|plus)$/.test(role)&&engine.hold){
-    drag.held=true
-    engine.hold(role,true)
-    drag.target.o.position.copy(drag.target.pos);drag.target.o.translateY(-1.3)
+  if(kind==='press'&&engine.hold&&(/\.(pitch_bend_(minus|plus)|slip_reverse)$/.test(role)||(/\.pad_[1-8]$/.test(role)&&engine.state(side).playing&&engine.state(side).slip&&engine.state(side).padMode==='hot'))){
+    drag.held=engine.hold(role,true)!==false
+    drag.target.o.position.copy(drag.target.pos);drag.target.o.translateY(-Math.min(1,(p.h||2)*.36))
     changed()
   }
   if(kind==='press'&&role.startsWith('mixer.fx_paddle_')&&engine.hold){
@@ -330,7 +336,7 @@ export function createStage(db,engine,api){
    if(!role||!engine.press(role)){api.toast(target.rocker?'Paddle motion preview · Effects not routed':'No transport action assigned');return}
    if(role.startsWith('bank.'))api.toast('Deck '+tag(engine.banks[role.split('.')[1]])+' selected')
    const o=target.o
-   o.position.copy(target.pos);o.translateY(-1.3)
+   o.position.copy(target.pos);o.translateY(-Math.min(.82,(target.p.h||2)*.32))
    clearTimeout(target.timer);target.timer=setTimeout(()=>{o.position.copy(target.pos);changed()},110)
   }else if(target)api.select(target.p.id,false)
   else api.select(null)

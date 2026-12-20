@@ -366,9 +366,12 @@ export function assembly(d,assets,engine){
     m.material=play?lamps[+i<Math.round(v*count)?(+i>=count-1?3:+i>=count*.62?2:1):0]:stock
   }
  }
- s.export=async()=>{
-  const clone=s.root.clone(),a=[],b=[]
-  s.root.traverse(o=>a.push(o));clone.traverse(o=>b.push(o))
+ s.export=()=>saveGeometry(s.root,s.stockDisplays)
+ return s
+}
+export async function saveGeometry(root,stockDisplays=new Map()){
+  const clone=root.clone(),a=[],b=[]
+  root.traverse(o=>a.push(o));clone.traverse(o=>b.push(o))
   for(let i=0;i<a.length;i++){
    const o=b[i]
    if(o.isMesh&&o.geometry.attributes.normal){
@@ -385,13 +388,11 @@ export function assembly(d,assets,engine){
        break
      }
    }
-   if(s.stockDisplays.has(a[i].uuid))o.material=s.stockDisplays.get(a[i].uuid)
+   if(stockDisplays.has(a[i].uuid))o.material=stockDisplays.get(a[i].uuid)
    if(o.isMesh&&o.material.thickness){o.material=o.material.clone();o.material.thickness/=1000}
   }
-  clone.scale.setScalar(.001)
+  clone.scale.multiplyScalar(.001)
   clone.updateMatrixWorld(true)
   const buf=await new GLTFExporter().parseAsync(clone,{binary:true,trs:true,onlyVisible:true})
   return new Blob([buf],{type:'model/gltf-binary'})
  }
- return s
-}
