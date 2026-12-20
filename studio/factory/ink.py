@@ -5,6 +5,7 @@ import re, os
 from functools import lru_cache
 from math import cos, sin
 from datum import v, size, slot
+from legends import glyph, wall_label
 
 
 def color(val, fallback):
@@ -76,7 +77,9 @@ def plate(d):
         # location from the control metadata, keeping labels on other keys.
         if isinstance(t,str):
             key=''.join(t.casefold().split())
-            if len(key)>1 and any(k==key and abs(x-p)<(7 if d.id=='ddj-flx10' else 3.1) and abs(y-q)<3.9 for k,p,q in printed):
+            # Four repaints the blue strip after the underlying legends.
+            repaint=d.id=="rane-four" and t=="S T E M S"
+            if not repaint and len(key)>1 and any(k==key and abs(x-p)<(7 if d.id=='ddj-flx10' else 3.1) and abs(y-q)<3.9 for k,p,q in printed):
                 return
             printed.append((key,x,y))
             if d.id=='ddj-flx10':
@@ -163,6 +166,8 @@ def plate(d):
                 )
             if d.id == "mixstream-pro-plus" and mark.get("id", "").endswith(".grille"):
                 grille(draw, s, rect, ink, hint["grille_pitch_mm"], hint["grille_hole_mm"])
+            if k in ("printed_icon", "printed_icon_x") and mark.get("icon"):
+                glyph(draw, P(*rect), mark["icon"], tone_at((x+a)/2, (y+b)/2, ink))
             if mark.get("text") and k in ("printed_text", "printed_box"):
                 text(
                     (x + a) / 2,
@@ -345,8 +350,9 @@ def face(d, which):
         x = (d.W - q["x"]) if which == "rear" else q["x"]
         y = d.H - q["z"]
         w, l = size(q)
-        lettering(
-            draw, (x * s, (y - l / 2 - 3.1) * s), q.get("label"), legend, 3.1 * s, max(16, w + 3) * s
+        wall_label(
+            draw, (x * s, (y - l / 2 - 3.1) * s), q.get("label"), legend, 3.1 * s,
+            max(16, w + 3) * s, lettering
         )
     return im
 
