@@ -244,15 +244,17 @@ export function createMidiEditor({
         ? 'Show all controls to add a mapping.'
         : 'Assign a playback function in Design first.'
       : midi.listening
-        ? kind === 'press' || kind === 'paddle'
+        ? kind === 'press' || kind === 'paddle' || kind === 'nudge'
           ? 'Press the matching hardware button.'
           : kind === 'jog'
             ? 'Turn the hardware jog wheel.'
             : 'Move a hardware knob or fader.'
         : kind === 'jog'
           ? 'Learn a relative encoder. Choose the response matching its step values.'
-          : kind === 'press' || kind === 'paddle'
-            ? 'Learn a note or CC button. Paddles can latch or follow a held button.'
+          : kind === 'press' || kind === 'paddle' || kind === 'nudge'
+            ? kind === 'nudge'
+              ? 'Learn a note or CC. Hold to bend until release, or choose Button for a brief nudge.'
+              : 'Learn a note or CC button. Paddles can latch or follow a held button.'
             : 'Learn a CC or pitch bend message. Relative and 14-bit modes are available after learning.'
     ui.config.hidden = !row
     ui.details.hidden = !p
@@ -264,8 +266,8 @@ export function createMidiEditor({
       ui.mode.disabled = modes.length === 1
       const abs = ['absolute', 'cc14'].includes(row.mode)
       ui.pickupWrap.hidden = !abs
-      ui.gainWrap.hidden = abs || kind === 'press' || kind === 'paddle'
-      ui.invertWrap.hidden = kind === 'press' || kind === 'paddle'
+      ui.gainWrap.hidden = abs || kind === 'press' || kind === 'paddle' || kind === 'nudge'
+      ui.invertWrap.hidden = kind === 'press' || kind === 'paddle' || kind === 'nudge'
       ui.gain.replaceChildren(...[0.25, 0.5, 1, 2, 4, 8].map((v) => makeOption(String(v), v + '×')))
       ui.gain.value = String(row.sensitivity)
       ui.invert.checked = row.invert

@@ -471,3 +471,45 @@ test('loaded media retains mechanical settings and stops at actual track end acr
     a.destroy()
   }
 })
+
+test('held pitch bend follows the active fader and releases back to it without moving the fader', () => {
+  const a = new DeckEngine()
+  a.toggle('L')
+  a.hold('deck_left.pitch_bend_minus', true)
+  close(a.state('L').rate, 0.96)
+  assert.ok(a.lit('deck_left.pitch_bend_minus'))
+  a.ctx.currentTime = 0.25
+  a.set('deck_left.pitch_fader', 0.75)
+  close(a.state('L').rate, 1.05 * 0.96)
+  a.ctx.currentTime = 0.5
+  a.hold('deck_left.pitch_bend_minus', false)
+  close(a.state('L').time, 0.25 * (0.96 + 1.05 * 0.96))
+  close(a.value('deck_left.pitch_fader'), 0.75)
+  close(a.state('L').rate, 1.05)
+  close(a.state('R').rate, 1)
+  a.hold('deck_left.pitch_bend_minus', true)
+  a.hold('deck_left.pitch_bend_plus', true)
+  close(a.state('L').rate, 1.05)
+  a.hold('deck_left.pitch_bend_minus', false)
+  close(a.state('L').rate, 1.05 * 1.04)
+  a.stopAll()
+  close(a.state('L').rate, 1.05)
+  assert.ok(!a.lit('deck_left.pitch_bend_plus'))
+  a.destroy()
+})
+test('a one-shot nudge schedules restoration and only advances 180 ms at the bent speed', () => {
+  const a = new DeckEngine()
+  a.toggle('L')
+  const points = []
+  a.tracks.L.src.playbackRate.setValueAtTime = (...v) => points.push(v)
+  a.press('deck_left.pitch_bend_plus')
+  assert.deepEqual(points, [
+    [1.04, 0],
+    [1, 0.18],
+  ])
+  a.ctx.currentTime = 1.8
+  close(a.state('L').time, 1.8 + 0.18 * 0.04)
+  close(a.state('L').rate, 1)
+  close(a.value('deck_left.pitch_fader'), 0.5)
+  a.destroy()
+})

@@ -30,7 +30,7 @@ test('each catalog wheel is classified and its physical keys map to live control
     }
   }
   assert.deepEqual(stats, { jog: 70, motor: 15, record: 6 })
-  assert.equal(controls, 27)
+  assert.equal(controls, 37)
 })
 test('wheel swaps follow donor mechanics and paired layers inherit the wing profile', () => {
   const p = { ...passive, src: motor, role: 'deck_left.jog' }

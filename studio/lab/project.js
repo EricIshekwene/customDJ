@@ -37,8 +37,15 @@ for(const [i,effect] of ['Filter','Filter roll','Noise','Flanger'].entries()){
 for(const [id,label] of Object.entries({fx_on:'On / off',fx_select:'Next effect',beat_left:'Shorter beat',beat_right:'Longer beat',fx_depth:'Depth',fx_parameter:'Parameter',fx_beat:'Beat time',fx_paddle_left:'Left paddle',fx_paddle_right:'Right paddle'}))roles['mixer.'+id]='FX · '+label
 for(const [k,v] of Object.entries({cue_level:'Level',cue_mix:'Cue / master',cue_crossfader:'Channel blend',master_cue:'Master cue',split_cue:'Split cue'}))roles['mixer.'+k]='Headphones · '+v
 export const continuous=r=>/^mixer\.(?:cue_(?:level|mix|crossfader)$|main_level|ch[1-4]_|crossfader|fader_ch|fx_(?:depth|parameter|beat)$)|pitch_fader$|\.brake$/.test(r)
+// Push encoders keep the continuous roles for custom mappings. Only verified
+// press-to-loop models also offer the loop button action.
+function loopSwitch(p){
+ const src=p.src||p
+ return src.type==='encoder'&&/\.(?:loop|auto_?loop|beat_loop)$/.test(src.id)||
+   src.device==='opus-quad'&&src.type==='knob'&&src.id.endsWith('.beat_loop')
+}
 export function validRoles(p){
- const allowed=r=>!r||r.endsWith('.motor')&&/knob|switch/.test(p.type)||(/jog_wheel|^jog$|turntable_platter|^platter$/.test(p.type)?r.endsWith('.jog'):
+ const allowed=r=>!r||r.endsWith('.loop_on')&&loopSwitch(p)||r.endsWith('.motor')&&/knob|switch/.test(p.type)||(/jog_wheel|^jog$|turntable_platter|^platter$/.test(p.type)?r.endsWith('.jog'):
  /display|screen/.test(p.type)?/screen$|\.pads$/.test(r):
  /fader|knob|encoder|rotary|touch_strip|joystick/.test(p.type)?continuous(r):
  /button|pad|switch|lever|key|paddle/.test(p.type)?!continuous(r)&&!/(jog|screen|\.pads)$/.test(r):false)
@@ -48,6 +55,13 @@ export function validRoles(p){
 // controls and non-channel cue sources as independent visual components.
 export function monitorRole(k,t,d){
  if(/^(?:phones_b|phones2)\./.test(k))return ''
+ if(d.id==='xone-96'&&k==='monitor.level')return 'mixer.cue_level'
+ if(t==='button'){
+   // Seventy-Two MKII User Guide v1.4 p6, top-panel item 28 is PFL.
+   if(d.id==='rane-seventy-two-mkii'&&/^deck[12]\.cue$/.test(k))return 'mixer.cue_ch'+k[4]
+   if(d.id==='reloop-mixtour-pro'&&/^fx_(?:left|right)\.cfx$/.test(k))return 'mixer.cue_ch'+(k.includes('left')?1:2)
+   if(/^mixer\.pfl_[1-4]$/.test(k))return 'mixer.cue_ch'+k.at(-1)
+ }
  if(/knob|encoder|rotary/.test(t)){
    if(/^(?:cue\.mix|hp\.(?:mixing|cue_mix)|(?:headphones|phones_a)\.(?:mix|cue_master)|monitor\.cue_mst|deck_left\.headphone_mix|(?:right|front|mixer)\.(?:cue_mix|hp_mix|phones_mix|hp_mixing)|mixer\.cue_knob_2)$/.test(k)||d.id==='roland-dj-808'&&k==='front.mixing')return 'mixer.cue_mix'
    if(/^(?:(?:headphones|hp|phones_a|cue)\.(?:level|gain)|deck_left\.headphone_volume|(?:left|right|front|mixer)\.(?:cue_level|cue_gain|cue_vol|headphones?_level|hp_level|phones_level|phones_vol|cue_knob_1|headphones))$/.test(k)||d.id==='roland-dj-808'&&k==='front.volume')return 'mixer.cue_level'
@@ -72,21 +86,53 @@ export function mapping(p,d,forced){
  if(k==='transport.motor'||k==='deck.motor'||k==='deck.power'&&d.kind==='turntable')return use+'motor'
  const monitor=monitorRole(k,t,d)
  if(monitor)return monitor
+ if(t==='knob'&&(/^(?:right\.master_vol|left\.master_level|deck_right\.master_gain)$/.test(k)||d.id==='reloop-mixon-8-pro'&&k==='mixer.volume'))return 'mixer.main_level'
  if(p.face!=='top'||/^(?:trs|bt|midi|link|vt)\.|^mixer\.trs_|hp_cue|headphone/.test(k))return ''
  if(/jog_wheel|^jog$|turntable_platter|^platter$/.test(t))return use+'jog'
- if(/display|screen/.test(t))return /pad/.test(k)?use+'pads':/fx/.test(k)?'mixer.screen':use+'screen'
+ if(loopSwitch(p))return use+'loop_on'
+ if(/display|screen/.test(t)){
+   if(/pad/.test(k))return use+'pads'
+   if(/fx/.test(k)||d.id==='reloop-elite'&&tail==='oled'||d.id==='rane-seventy'&&k==='display')return 'mixer.screen'
+   // A central display has no left/right hardware assignment. Avoid letting
+   // sub-mm measurement noise select the displayed software deck.
+   return !forced&&!explicit&&Math.abs(p.x-d.width/2)<3?'deck_left.screen':use+'screen'
+ }
  if(d.id==='rane-four'&&k==='mixer.main_fx_4')return 'mixer.main_fx_11'
- if(d.id==='rane-four'&&k==='mixer.main_fx_3')return ''
+ // Four User Guide v1.3 p33 confirms FX 3 defaults to Scale DN.
  if(roles[k]&&validRoles(p).some(([r])=>r===k)&&k.startsWith('mixer.'))return k
  if(t==='paddle_lever'&&/fx|lever|lock_fx/.test(k)&&!/(3|4)$/.test(k)){
    const left=/_1$|left|^deck1\.|^channel_1\./.test(k)
    return 'mixer.fx_paddle_'+(left?'left':'right')
  }
  if(/knob|encoder|joystick/.test(t)){
+   if(tail==='stop_time'&&['rane-performer','rane-one','rane-one-mkii','rane-system-one','ddj-rev7'].includes(d.id))return use+'brake'
+   if(d.id==='mixstream-pro-plus'&&/^deck_(left|right)\.filter$/.test(k))return 'mixer.ch'+(k.includes('left')?1:2)+'_fx'
+   const sweep=k.match(/^(?:mixer\.)?ch([1-4])\.sweep_fx$/)||k.match(/^mixer\.sweep_fx_([12])$/)
+   if(sweep&&d.id!=='x1850-prime')return 'mixer.ch'+sweep[1]+'_fx'
+   if(/^(?:mixer\.(?:fx_wet_dry|fx_level_depth|bpm_fx_amount)|fx\.(?:wet_dry|dry_wet|amount|mix))$/.test(k)||d.id==='reloop-buddy'&&k==='mixer.fx_param')return 'mixer.fx_depth'
+   if(d.id==='rane-seventy'&&k==='fx.time')return 'mixer.fx_parameter'
+   if(/^(?:mixer\.(?:fx_time|fx_beats|beat|bpm_fx_time_param)|fx\.(?:time|beat|time_param|time_parameter))$/.test(k))return 'mixer.fx_beat'
    if(!/^deck/.test(k)&&/^(?:level_depth|fx_level|fx_depth)$/.test(tail))return 'mixer.fx_depth'
    if(tail==='fx_joystick'||k==='beat_fx.time')return 'mixer.fx_beat'
  }
  if(t==='button'){
+   if(/^(?:mixer\.(?:fx_on_off|bpm_fx_on)|fx\.(?:on|bpm_fx_on))$/.test(k))return 'mixer.fx_on'
+   if(k==='fx.beat_fx_select')return 'mixer.fx_select'
+   if(/^(?:mixer\.(?:fx_minus|beat_down|fx_beat_left)|fx\.beat_left)$/.test(k))return 'mixer.beat_left'
+   if(/^(?:mixer\.(?:fx_plus|beat_up|fx_beat_right)|fx\.beat_right)$/.test(k))return 'mixer.beat_right'
+   if(/^fx\.(?:ch_select_ch|assign_)[1-4]$/.test(k))return 'mixer.fx_assign_ch'+k.at(-1)
+   if(k==='mixer.sweep_fx_filter'||k==='mixer.chfx_filter'||k==='mixer.filter'&&d.id.startsWith('traktor'))return 'mixer.chfx_sel_1'
+   if(k==='mixer.sweep_fx_noise')return 'mixer.chfx_sel_3'
+   if(d.id==='rane-one-mkii'&&/^mixer\.fx_[1-6]$/.test(k))return 'mixer.main_fx_'+k.at(-1)
+   // Bind named software and beat effects only. A similarly named color,
+   // mic or send effect acts on a different signal path.
+   const mainFx={echo:1,reverb:4,flanger:8,phaser:10}
+   const named=k.match(/^(?:mixer\.fx_|fx\.)(echo|reverb|flanger|phaser)$/)?.[1]
+   if(named)return 'mixer.main_fx_'+mainFx[named]
+   if(d.id==='numark-scratch'&&/^fx\.select_[1-6]$/.test(k)||d.id==='ddj-rev7'&&/^mixer\.fx_select_[a-c]_[12]$/.test(k)){
+     const label=p.name.toLowerCase().match(/select:? (echo|flanger|reverb|phaser)\b/)?.[1]
+     if(label)return 'mixer.main_fx_'+mainFx[label]
+   }
    if(/^(beat_fx|fx)\.on_off$/.test(k))return 'mixer.fx_on'
    if(/^(?:beat_fx\.)?beat_(left|right)$|^fx\.beat_(back|fwd)$/.test(k))return 'mixer.beat_'+(/back|left/.test(k)?'left':'right')
    if(k==='mixer.scfx_noise'||k==='scfx.noise')return 'mixer.chfx_sel_3'
@@ -119,6 +165,11 @@ export function mapping(p,d,forced){
  }
  if(!/button|pad|switch|lever|key/.test(t))return ''
  if(tail==='cue'&&!/^(deck|transport)/.test(k))return ''
+ if(d.id==='sc6000-prime'&&k==='deck.loop')return '' // pad mode
+ if(d.id==='prime-4-plus'&&/^deck_(left|right)\.deck_(upper|lower)$/.test(k)&&['L','R'].includes(side)){
+   const dest=tail==='deck_upper'?side:side==='L'?'C':'D'
+   return 'bank.'+side+'.'+dest
+ }
  const layer=tail.match(/^deck_(?:layer_)([ab])$/)?.[1]
  if(layer&&['L','R'].includes(side))return 'bank.'+side+'.'+(layer==='a'?side:side==='L'?'C':'D')
  const select=tail.match(/^deck(?:_select)?_?([1-4a-d])$/)?.[1]
@@ -129,6 +180,10 @@ export function mapping(p,d,forced){
  if(/^(deck_select|layer)$/.test(tail)&&['L','R'].includes(side))return 'bank.'+side+'.toggle'
  const dual=tail.match(/^pad([1-8])_([12])$/),numark=tail.match(/^pad_([12])_([1-8])$/)
  if(dual||numark)return prefix(forced||((dual?.[2]??numark[1])==='1'?'L':'R'))+'pad_'+(dual?.[1]??numark[2])
+ // Mixtour Pro manual p5. In Split, each vertical column addresses
+ // the first four cues of its own deck. A forced single deck gets all eight.
+ if(d.id==='reloop-mixtour-pro'&&!forced&&/^pads\.pad[1-8]$/.test(k))return use+'pad_'+Math.ceil(Number(k.at(-1))/2)
+ if(/^pad_[a-h]$/.test(tail)&&d.id==='omnis-duo')return use+'pad_'+(tail.charCodeAt(tail.length-1)-96)
  if(/^hot_?cue_[a-h]$/.test(tail))return use+'pad_'+(tail.charCodeAt(tail.length-1)-96)
  if(roles[p.id]&&k.startsWith('deck_'))return forced?p.id.replace(/^deck_(left|right)\./,use):p.id
  const pad=tail.match(/^(?:pad|hot_?cue)_?0?([1-8])$/)
@@ -137,14 +192,19 @@ export function mapping(p,d,forced){
  if(/^play(_pause)?$|^start(_stop)?$|^playpause$/.test(tail))return use+'start_stop'
  if(/^(beat_)?sync$/.test(tail))return use+'sync'
  if(/^cue(_button)?$/.test(tail))return use+'cue'
- if(/^(auto_loop|beat_loop|loop_on|loop_on_off|reloop|loop)$/.test(tail))return use+'loop_on'
+ if(/^(auto_loop|beat_loop|loop_on|loop_on_off|reloop|reloop_exit|four_beat|loop)$/.test(tail))return use+'loop_on'
+ if(tail==='tempo_range'||k==='pitch.range_x2')return use+'range'
+ if(d.id==='rane-system-one'&&/^loop_(in|out)$/.test(tail))return use+(tail==='loop_in'?'loop_half':'loop_double')
+ if(d.id==='djcontrol-inpulse-200-mk2'&&/^(half|double)$/.test(tail))return use+'loop_'+tail
+ if(tail==='pitch_bend_down'||tail==='bend_minus')return use+'pitch_bend_minus'
+ if(tail==='pitch_bend_up'||tail==='bend_plus')return use+'pitch_bend_plus'
  if(k.startsWith('beatjump.'))return use+'beat_jump_'+(tail==='back'?'back':'fwd')
  if(['beat_jump_back','beat_jump_fwd','loop_half','loop_double','pitch_bend_minus','pitch_bend_plus','range'].includes(tail))return use+tail
  return ''
 }
 export const coats=['Original','Powder coat','Brushed alloy','Satin','Gloss']
 export const environments=['Studio','Daylight','Booth','Blackout']
-export const defaults={coat:'Original',light:'Studio',inscription:''}
+export const defaults={refined:false,coat:'Original',light:'Studio',inscription:''}
 export const recipe=(base='rane-performer',name='')=>({version:3,base,name,finish:'Original',size:[780,390,70],edits:{},extra:[]})
 export const ref=p=>({device:p.device,part:p.id})
 export function indexCatalog(c){
@@ -184,7 +244,7 @@ export function validate(db,c){
  if(!c.size.every((v,i)=>Number.isFinite(v)&&v>=[180,160,28][i]&&v<=[1800,850,185][i]))bad()
  const d=db.devices.get(c.base)
  if(!d&&c.base!=='custom')bad()
- if(c.look!==undefined&&(!c.look||!coats.includes(c.look.coat)||!environments.includes(c.look.light)||typeof c.look.inscription!=='string'||c.look.inscription.length>36||Object.keys(c.look).some(k=>!Object.hasOwn(defaults,k))))bad()
+ if(c.look!==undefined&&(!c.look||c.look.refined!==undefined&&typeof c.look.refined!=='boolean'||!coats.includes(c.look.coat)||!environments.includes(c.look.light)||typeof c.look.inscription!=='string'||c.look.inscription.length>36||Object.keys(c.look).some(k=>!Object.hasOwn(defaults,k))))bad()
  const used=new Set(d?.byId.keys()||[])
  const pos=v=>Number.isFinite(v)&&Math.abs(v)<=2500
  for(const e of c.extra){

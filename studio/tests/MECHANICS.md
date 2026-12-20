@@ -2,11 +2,15 @@
 
 Call `engine.mechanicsLayout(compiled.parts)` when a design changes. The installed donor determines the drive. Decks C and D inherit the corresponding A and B wing unless explicitly assigned their own wheels. If multiple platters share one transport, the first sets that transport's timing. Both decks in the older two-deck view retain the Performer profile. A control assignment of `deck_left.jog` and its equivalents handles grab, turn and release. Use `rotorAngle(part, state)` for physical motion and `state.angle` for the display needle.
 
-The 62 presets have 70 passive wheels, 15 motorized digital platters and 6 record turntables. Their 27 physical speed, motor and braking controls share engine bindings with the Play panel and MIDI. The four-deck panel shows motor power, speed selection and current rpm on powered decks. These are virtual controls and can include settings absent from the physical front panel.
+The 62 presets have 70 passive wheels, 15 motorized digital platters and 6 record turntables. Their 37 physical speed, motor and braking controls share engine bindings with the Play panel and MIDI. The four-deck panel shows motor power, speed selection and current rpm on powered decks. These are virtual controls and can include settings absent from the physical front panel.
 
 * **Passive wheel** holds its position during playback. A hand or encoder can move it. Release velocity is capped at 100 rpm in either direction. It decays under constant friction in at most 180 ms over at most 54°. Holding still for 80 ms before lifting suppresses coast. Audio resumes at the last dragged sample. Freewheel coast after release is visual only.
 * **Motorized digital platter** follows pitch and 33⅓ or 45 rpm using a torque ramp. The control disc's speed sets scratch distance per turn. The digital song clock advances immediately at the pitch setting, independent of startup, brake or turning the motor off.
 * **Record turntable** treats the source as a 33⅓ rpm recording. At 45 rpm it reaches 1.35 times the original pitch and tempo. The pitch control multiplies this factor. The modeled winding up and braking ramp is scheduled on Web Audio's playback rate. The clock integrates ramp area, splitting frames at cruise and the end of a file. The brake schedules a source stop even when browser animation frames are suspended. Stop all and Cue silence immediately. This models direct record playback. External DVS applications are outside the simulation.
+
+### Temporary pitch bend
+
+Holding either bend control changes tempo by ±4% relative to the current pitch fader. Releasing restores the latest fader setting. A trigger-only MIDI assignment gives a 180 ms nudge, with restoration scheduled in the Web Audio graph even if animation frames are suspended. These are simulator settings. Native hardware can have a different bend depth or accelerate progressively when held. The digital platter Stop Time knobs affect visual braking. Playback on motorized controllers still stops immediately.
 
 ## Mechanical data
 

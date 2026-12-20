@@ -31,11 +31,12 @@ export function decodeMidi(bytes) {
 export function controlKind(p) {
   const r = p?.role
   if (!r || !Object.hasOwn(roles, r) || /(?:\.screen|\.pads)$/.test(r)) return null
+  if (/\.pitch_bend_(minus|plus)$/.test(r)) return 'nudge'
   if (/^mixer\.fx_paddle_(left|right)$/.test(r)) return 'paddle'
   return r.endsWith('.jog') ? 'jog' : continuous(r) ? 'value' : 'press'
 }
 export function midiModes(type, kind, number) {
-  if (kind === 'paddle')
+  if (kind === 'paddle' || kind === 'nudge')
     return type === 'note' ? ['hold', 'button'] : type === 'cc' ? ['hold', 'button', 'toggle'] : []
   if (type === 'note') return kind === 'press' ? ['button'] : []
   if (type === 'bend') return kind === 'value' ? ['absolute'] : []
@@ -223,7 +224,7 @@ export function createMidi({
       if (!mode) return false
       const replaced = assign(id, { ...event, mode })
       // A press used for learning is never also a Play or Cue action.
-      if ((kind === 'press' || kind === 'paddle') && event.value) pending = code
+      if ((kind === 'press' || kind === 'paddle' || kind === 'nudge') && event.value) pending = code
       notify(messageLabel(event) + (replaced.length ? ' reassigned' : ' assigned'))
       return false
     }
@@ -242,6 +243,12 @@ export function createMidi({
     const role = bankRole(p.role, engine.banks)
     let state = motion.get(m.id)
     if (!state || state.role !== role) {
+      // A layer key may have moved the hardware button since note-on.
+      // Its note-off must always release the original deck.
+      if (state?.held) {
+        engine.hold(state.role, false)
+        changed(m.id, state.role)
+      }
       state = { role }
       motion.set(m.id, state)
     }
@@ -252,7 +259,7 @@ export function createMidi({
         state.held = down
         acted = engine.hold(role, down) !== false
       }
-    } else if (kind === 'press' || kind === 'paddle') {
+    } else if (kind === 'press' || kind === 'paddle' || kind === 'nudge') {
       const down = m.invert ? !event.value : !!event.value
       const trigger = m.mode === 'toggle' ? down !== state.down : down && !state.down
       state.down = down

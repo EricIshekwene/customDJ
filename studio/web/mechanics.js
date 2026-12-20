@@ -153,15 +153,23 @@ export class Wheel {
     )
     return (2 * remaining) / (this.speed + endSpeed)
   }
-  schedule(param, now, playing, rate) {
+  schedule(param, now, playing, rate, release = 0, nominal = rate) {
     param.cancelScheduledValues(now)
+    const pulse = playing && release > now
     if (!this.analog) {
       param.setValueAtTime(rate, now)
+      if (pulse) param.setValueAtTime(nominal, release)
       return 0
     }
-    const { target, duration } = this.motion(playing, rate)
+    const { target, duration, next } = this.motion(playing, rate, pulse ? release - now : 0)
     param.setValueAtTime(this.speed, now)
-    if (duration > 0) param.linearRampToValueAtTime(target, now + duration)
+    if (pulse) {
+      const rampEnd = Math.min(now + duration, release)
+      if (duration > 0) param.linearRampToValueAtTime(next, rampEnd)
+      if (rampEnd < release) param.setValueAtTime(next, release)
+      const restore = Math.abs(nominal - next) * (nominal > next ? this.profile.start : this.brake)
+      if (restore > 0) param.linearRampToValueAtTime(nominal, release + restore)
+    } else if (duration > 0) param.linearRampToValueAtTime(target, now + duration)
     return duration
   }
   grab(now) {

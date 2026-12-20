@@ -221,6 +221,11 @@ function analyze(track) {
       braking: false,
       held: false,
       rate: 1,
+      nominal: 1,
+      bendPlus: false,
+      bendMinus: false,
+      nudge: 0,
+      nudgeEnd: 0,
       range: 0.1,
       cue: 0,
       beats: 4,
@@ -402,6 +407,15 @@ export class DeckEngine {
   _clock(t) {
     if (!this.ctx || t.held) return
     const now = this.ctx.currentTime
+    if (t.nudge && now >= t.nudgeEnd) {
+      if (t.stamp < t.nudgeEnd) this._advance(t, t.nudgeEnd)
+      t.nudge = 0
+      t.rate = t.nominal
+      this._mix()
+    }
+    this._advance(t, now)
+  }
+  _advance(t, now) {
     const dt = Math.max(0, now - t.stamp)
     t.stamp = now
     const wheel = t.wheel
@@ -466,7 +480,7 @@ export class DeckEngine {
         src.loopStart + mod(t.time - src.loopStart, Math.max(0.00001, src.loopEnd - src.loopStart))
     }
     if (t.time >= t.duration) t.time = 0
-    t.wheel.schedule(src.playbackRate, now, true, t.rate)
+    this._schedule(t, now)
     src.connect(gain).connect(this.buses[side].input)
     gain.gain.setValueAtTime(0, now)
     gain.gain.linearRampToValueAtTime(1, now + 0.004)
@@ -494,7 +508,7 @@ export class DeckEngine {
     track.wheel.rest()
     track.stamp = ctx.currentTime
     track.range = old.range
-    track.rate = track.wheel.recordRatio
+    track.rate = track.nominal = track.wheel.recordRatio
     this.tracks[side] = track
     this.values[prefix(side) + 'pitch_fader'] = 0.5
     this._mix()
@@ -513,10 +527,16 @@ export class DeckEngine {
     this._mix()
     return t.playing
   }
-  _schedule(t) {
+  _schedule(t, now = this.ctx?.currentTime) {
     if (!t.src) return
-    const now = this.ctx.currentTime
-    const duration = t.wheel.schedule(t.src.playbackRate, now, t.playing, t.rate)
+    const duration = t.wheel.schedule(
+      t.src.playbackRate,
+      now,
+      t.playing,
+      t.rate,
+      t.nudge ? t.nudgeEnd : 0,
+      t.nominal,
+    )
     if (t.braking) t.src.stop(now + duration)
   }
   stopAll() {
@@ -525,7 +545,9 @@ export class DeckEngine {
       const t = this.tracks[side]
       this._clock(t)
       this._stop(t)
-      t.playing = t.held = false
+      t.playing = t.held = t.bendPlus = t.bendMinus = false
+      t.nudge = 0
+      t.rate = t.nominal
       t.wheel.rest()
     }
     this._mix()
@@ -606,6 +628,7 @@ export class DeckEngine {
     if (!t.held) return
     t.held = false
     t.stamp = this.ctx?.currentTime ?? 0
+    this._clock(t)
     t.wheel.release(t.stamp)
     this._restart(side)
     this._mix()
@@ -673,7 +696,7 @@ export class DeckEngine {
       other = this.tracks[this.syncTo(side)]
     this._clock(t)
     this._clock(other)
-    const rate = clamp((other.bpm * other.rate) / t.bpm / t.wheel.recordRatio, 0.5, 1.5)
+    const rate = clamp((other.bpm * other.nominal) / t.bpm / t.wheel.recordRatio, 0.5, 1.5)
     if (Math.abs(rate - 1) > t.range)
       t.range = t.wheel.ranges.find((r) => r >= Math.abs(rate - 1)) ?? t.wheel.ranges.at(-1)
     this.set(prefix(side) + 'pitch_fader', 0.5 + (rate - 1) / (2 * t.range))
@@ -691,8 +714,8 @@ export class DeckEngine {
       if (!side) return false
       const t = this.tracks[side]
       this._clock(t)
-      t.rate = (1 + (2 * v - 1) * t.range) * t.wheel.recordRatio
-      this._schedule(t)
+      t.nominal = (1 + (2 * v - 1) * t.range) * t.wheel.recordRatio
+      this._bend(t)
     } else if (/^deck_(left|right|c|d)\.brake$/.test(id)) {
       const side = this.sides.find((s) => id.startsWith(names[s]))
       if (!side) return false
@@ -738,14 +761,35 @@ export class DeckEngine {
   get fx() {
     return this.fxState().name.toUpperCase()
   }
+  // Pitch bend temporarily nudges the transport. The stored pitch position
+  // remains under the fader's control, even when it changes mid-gesture.
+  _bend(t) {
+    const offset = Number(t.bendPlus) - Number(t.bendMinus) || t.nudge
+    t.rate = t.nominal * (1 + 0.04 * offset)
+    this._schedule(t)
+  }
   hold(id, down) {
-    if (!this.effects.hold(id, down)) return false
+    if (/^deck_(left|right|c|d)\.pitch_bend_(minus|plus)$/.test(id)) {
+      const side = this.sides.find((s) => id.startsWith(names[s]))
+      if (!side) return false
+      const t = this.tracks[side]
+      this._clock(t)
+      t[id.endsWith('plus') ? 'bendPlus' : 'bendMinus'] = !!down
+      t.nudge = 0
+      this._bend(t)
+    } else if (!this.effects.hold(id, down)) return false
     this._mix()
     return true
   }
   lit(id) {
     const side = this.sides.find((s) => id.startsWith(names[s]))
-    if (side) return this.tracks[side].wheel.roleLit(id.split('.')[1])
+    if (side) {
+      const t = this.tracks[side],
+        k = id.split('.')[1]
+      if (k === 'pitch_bend_plus') return t.bendPlus || t.nudge === 1
+      if (k === 'pitch_bend_minus') return t.bendMinus || t.nudge === -1
+      return t.wheel.roleLit(k)
+    }
     return this.monitor.lit(id) || this.effects.lit(id)
   }
   resetFx() {
@@ -795,8 +839,12 @@ export class DeckEngine {
       t.range = ranges[(ranges.indexOf(t.range) + 1) % ranges.length]
       this.set(prefix(side) + 'pitch_fader', this.value(prefix(side) + 'pitch_fader'))
     } else if (k === 'pitch_bend_minus' || k === 'pitch_bend_plus') {
-      const key = prefix(side) + 'pitch_fader'
-      this.set(key, this.value(key) + (k === 'pitch_bend_plus' ? 0.01 : -0.01))
+      if (t.playing && !t.held && !t.bendPlus && !t.bendMinus) {
+        t.nudge = k === 'pitch_bend_plus' ? 1 : -1
+        t.nudgeEnd = this.ctx.currentTime + 0.18
+        this._bend(t)
+        this._mix()
+      }
     } else return false
     return true
   }
