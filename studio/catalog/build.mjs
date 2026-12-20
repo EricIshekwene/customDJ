@@ -91,6 +91,7 @@ function faderPose(q, estimated, device) {
 // Shared with the factory model. Only controlled dimensional fields enter
 // the browser catalog. Survey hashes and evidence stay in the source file.
 const flxSurvey = read(resolve(here, '../factory/flx-measures.json')).overrides
+const opusSurvey = read(resolve(here, '../factory/opus-measures.json'))
 const tableSurvey = read(resolve(here, '../inspection/turntable-measures.json')).instruments
 function controls(device, face, q, template) {
   const { id, type } = q
@@ -204,6 +205,14 @@ function controls(device, face, q, template) {
     p.h = type === 'performance_pad' ? 2 : 1.5
     if (type === 'button') p.rimHeight = 2
     p.elevationPage = 1
+    p.confidence.h = 'drw'
+    delete p.confidence.tolerance.h
+    p.estimated = p.estimated.filter((key) => key !== 'h')
+  }
+  if (device.id === 'opus-quad' && face === 'front' && opusSurvey.tips[id]) {
+    p.originalHeight = p.h
+    p.h = opusSurvey.standOff
+    p.elevationPage = opusSurvey.page
     p.confidence.h = 'drw'
     delete p.confidence.tolerance.h
     p.estimated = p.estimated.filter((key) => key !== 'h')

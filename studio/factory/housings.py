@@ -156,35 +156,12 @@ def shell(d, c, finish):
     bottom = -H + d.foot
     r = d.radius
     if d.id == "opus-quad":
-        pts = [
-            (30.15, 0),
-            (W - 30.15, 0),
-            (W - 1.5, 397.6),
-            (586.74, 422.4),
-            (338.94, 422.4),
-            (1.5, 397.6),
-        ]
+        from opus_pan import profiles
+
         g = M._Part()
         prev = None
-        for z, scale in [
-            (-H + 16.26, 0.954),
-            (-H + 28, 0.993),
-            (-H + 35, 1),
-            (-H + 61, 1),
-            (None, 0.9985),
-        ]:
-            ring = g.loop(
-                reversed(
-                    [
-                        (
-                            (x - W / 2) * scale,
-                            (D / 2 - y) * scale,
-                            z if z is not None else d.height(y) - d.t - 0.08,
-                        )
-                        for x, y in pts
-                    ]
-                )
-            )
+        for contour in profiles(d):
+            ring = g.loop(reversed(contour))
             if prev:
                 g.wall(prev, ring, finish, False)
             else:

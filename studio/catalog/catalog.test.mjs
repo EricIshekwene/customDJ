@@ -263,3 +263,21 @@ test('turntable recesses and the media slots on both SC6000 faces retain their s
     assert.ok(checkLayout(build).ok)
   }
 })
+
+test('OPUS microphone crowns project 6.24 mm along the sloping front wing', () => {
+  const board = device('opus-quad')
+  const tips = [
+    ['level', 196.085, 418.116],
+    ['low', 225.618, 420.289],
+    ['mid', 251.548, 422.196],
+    ['hi', 277.478, 424.104],
+  ]
+  for (const [key, x, y] of tips) {
+    const part = board.byId.get('front.mic2_' + key)
+    const height = (y - part.y) * Math.cos(0.0735) - (x - part.x) * Math.sin(0.0735)
+    assert.ok(Math.abs(height - part.h) < 0.01)
+    assert.equal(part.confidence.h, 'drw')
+    assert.equal(part.originalHeight, 14)
+    assert.equal(part.estimated.includes('h'), false)
+  }
+})

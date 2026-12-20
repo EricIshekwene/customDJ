@@ -103,6 +103,11 @@ class Device:
             for face, c in self.ctrls:
                 if face == "rear":
                     c.update(io.get(c["id"], {}))
+        if id == "opus-quad":
+            knobs = json.loads((HERE / "opus-measures.json").read_text())
+            for face, c in self.ctrls:
+                if face == "front" and c["id"] in knobs["tips"]:
+                    c["protrude"] = knobs["standOff"]
         for profile in KEY_PROFILES.get(id, []):
             for c in self.deck:
                 group, _, key = c["id"].partition(".")
