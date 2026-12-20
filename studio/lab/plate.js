@@ -113,7 +113,7 @@ function legend(d){
    if(!p.caption)continue
   }
   if(/jog|platter|performance_pad|led_meter/.test(p.type))continue
-  if(!p.caption&&p.capText&&!p.label)continue
+  if(!p.caption&&p.capText&&(!p.label||String(p.label).trim().toLowerCase()===String(p.capText).trim().toLowerCase()))continue
   const text=String(p.caption||p.label||p.capText||(p.role?roles[p.role]:'')?.split(' · ').at(-1)||words(p.src.id.split('.').at(-1))).toUpperCase()
   const ty=y-Math.max(h,p.cutout?.d||0)/2-(/knob/.test(p.type)?5:3.15),tw=Math.min(Math.max(12,w+6),c.measureText(text).width,52)
   if(ty<2||texts.some(([bx,by,bw])=>Math.abs(ty-by)<3.6&&Math.abs(bx-x)<(tw+bw)/2+.8))continue

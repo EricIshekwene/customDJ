@@ -671,12 +671,13 @@ async function run(){
    const [path,key,focusKey]=location.hash.slice(1).split('/')
    let config=first?cache('current',recipe()):c
    if(['preset','adapt','locate','finish'].includes(path)&&available(key))config=recipe(key)
+   if(path==='built'&&available(key))config=reshell(db,recipe(key)).next
    if(path==='finish'&&device(key)?.refined)config.look={...defaults,refined:true}
    if(path==='club')config=club()
    if(path==='rig')config=await read('examples/rig-io.json')
    if(['split-decks','motor-four',...editions.map(a=>a[0])].includes(path))config=await read('examples/'+path+'.json')
    if(path==='blank')config=recipe('custom')
-   if(!await apply(config,{reset:true,save:!first,history:!first,pick:null}))await apply(recipe(),{reset:true,history:false,save:false})
+   if(!await apply(config,{reset:true,save:!first&&path!=='built',history:!first,pick:null}))await apply(recipe(),{reset:true,history:false,save:false})
    if(path==='library')presets()
    if(path==='parts')browse()
    if(path==='quality')quality()
@@ -685,8 +686,8 @@ async function run(){
    if(path==='modules')sectionEditor()
    if(path==='panel')plan()
    if(path==='adapt'&&available(key))adapt()
-   if(path==='locate'&&available(key)){
-     const p=d.parts.find(p=>encodeURIComponent(p.id)===focusKey)
+   if(['locate','built'].includes(path)&&available(key)){
+     const p=d.parts.find(p=>encodeURIComponent(path==='built'?p.src.id:p.id)===focusKey)
      if(p)select(p.id,true)
    }
    if(path==='part'&&d.parts.some(p=>p.id===key))select(key,true)

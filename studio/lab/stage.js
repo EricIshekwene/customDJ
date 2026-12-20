@@ -1,3 +1,4 @@
+import {sectorKey} from './sectors.js'
 import {environments} from './surfaces.js'
 import * as T from 'three'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
@@ -55,10 +56,17 @@ export function createStage(db,engine,api){
    if(outlined!==o){
     const {w,d}=extent(p),round=rotor||p.shape==='round'||/knob|encoder/.test(p.type)
     const shape=new T.Shape(),hole=new T.Path()
+    const arc=sectorKey(p)
     const weight=Math.min(1.6,Math.max(.6,w*.018))
     for(const [path,margin] of [[shape,2+weight],[hole,2]]){
       const x=w/2+margin,y=d/2+margin,r=3
-      if(round)path.absellipse(0,0,x,y,0,Math.PI*2,path===hole)
+      if(arc){
+        const gap=path===hole?.55:1.02,t=-Math.PI/180
+        const a=(arc.angle-30.6-gap*4)*t,b=(arc.angle+30.6+gap*4)*t
+        path.absarc(arc.cx,-arc.cy,17.44+gap,a,b,true)
+        path.absarc(arc.cx,-arc.cy,8.96-gap,b,a,false)
+        path.closePath()
+      }else if(round)path.absellipse(0,0,x,y,0,Math.PI*2,path===hole)
       else{
         path.moveTo(-x+r,-y);path.lineTo(x-r,-y);path.quadraticCurveTo(x,-y,x,-y+r)
         path.lineTo(x,y-r);path.quadraticCurveTo(x,y,x-r,y)

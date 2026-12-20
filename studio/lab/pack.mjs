@@ -1,6 +1,6 @@
 import {editions} from './editions.js'
 import {createHash} from 'node:crypto'
-import {compose,indexCatalog} from './project.js'
+import {compose,indexCatalog,mapping} from './project.js'
 import fs from 'node:fs'
 import path from 'node:path'
 import {createCanvas,loadImage} from '@napi-rs/canvas'
@@ -73,11 +73,16 @@ for(const name of ['summary.csv','REPORT.md','REVIEW.md','changes.csv','ranked.c
 const rigFile=path.join(site,'examples/rig-io.json')
 if(exists(rigFile)){
  const rig=JSON.parse(fs.readFileSync(rigFile))
- const club=compose(indexCatalog(cat),[{device:'cdj-3000',section:'Whole panel',side:'L'},{device:'djm-s11',section:'Whole panel'},{device:'cdj-3000',section:'Whole panel',side:'R'}])
+ const db=indexCatalog(cat)
+ const club=compose(db,[{device:'cdj-3000',section:'Whole panel',side:'L'},{device:'djm-s11',section:'Whole panel'},{device:'cdj-3000',section:'Whole panel',side:'R'}])
  for(const slot of club.extra){
    const e=rig.extra.find(q=>q.uid===slot.uid)
    if(!e||e.device!==slot.device||e.part!==slot.part||e.x!==slot.x||e.y!==slot.y)throw Error('Recheck the measured club rig before export')
    e.role=slot.role
+ }
+ for(const e of rig.extra){
+   const p=db.lookup(e)
+   if(p.face!=='top'&&!e.role)e.role=mapping(p,db.devices.get(e.device))
  }
  fs.writeFileSync(rigFile,JSON.stringify(rig,null,2)+'\n')
 }

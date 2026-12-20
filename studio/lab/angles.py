@@ -37,6 +37,14 @@ def shoot(src,slug):
     corners=[o.matrix_world@Vector(q) for o in scene.objects if o.type=='MESH' for q in o.bound_box]
     r=scene.render
     r.engine='CYCLES';r.threads_mode='FIXED';r.threads=int(os.getenv('THREADS',6))
+    if os.environ.get("METAL")=="1":
+        prefs=bpy.context.preferences.addons["cycles"].preferences
+        prefs.compute_device_type="METAL"
+        prefs.refresh_devices()
+        for gpu in prefs.devices:
+            gpu.use=gpu.type=="METAL"
+        if any(g.use for g in prefs.devices):
+            scene.cycles.device="GPU"
     scene.cycles.samples=cfg['samples'];scene.cycles.max_bounces=2;scene.cycles.use_denoising=True
     r.use_persistent_data=True
     r.resolution_percentage=100
