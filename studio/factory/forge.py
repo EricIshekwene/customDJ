@@ -3,7 +3,7 @@
 import sys, json, os, struct, traceback
 from math import pi, sin, cos, tau
 from datum import Device, OUT, HERE, ORDER, PRIMARY, v, size, slot
-import ink
+import ink, idle_screen
 
 sys.path.insert(0, str(HERE.parent / "model"))
 import bpy, numpy as np
@@ -160,7 +160,7 @@ def turn(p, name, key, fn):
 
 def glass(p, c, w, d, z, round_=False, x=0, y=0):
     name = "Pixels:" + c["id"]
-    a = mat("Display • " + c["id"], r=0.22, m=0.04, glow=0.49, image=lambda: ink.idle(w, d, round_))
+    a = mat("Display • " + c["id"], r=0.22, m=0.04, glow=0.49, image=lambda: idle_screen.draw(dev.id,c,w,d) or ink.idle(w, d, round_))
     if round_:
         g = M._Part()
         g.face(
@@ -772,7 +772,12 @@ def component(face, c):
         scr = c.get("screen") if isinstance(c.get("screen"), dict) else {}
         x0 = 0
         y0 = 0
-        if dev.id == "cdj-3000":
+        if dev.id in ("ddj-flx10", "ddj-rev7", "reloop-rp-8000-mk2"):
+            x0 = scr.get("x", x) - x
+            y0 = y - scr.get("y", y)
+        elif dev.id == "plx-crss12":
+            scr = {"w": w - 2*c["bezel_mm"], "d": d - 2*c["bezel_mm"]}
+        elif dev.id == "cdj-3000":
             y0 = -12.56
         elif "plan_y0" in scr and "plan_y1" in scr:
             y0 = (y - (scr["plan_y0"] + scr["plan_y1"]) / 2) / cos(tilt)
