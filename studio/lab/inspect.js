@@ -15,9 +15,30 @@ $('dismiss').onclick=()=>dialog.close()
 function showText(id,s){$(id).textContent=s}
 const info=(k,s)=>{const el=document.createElement(k);el.textContent=s;return el}
 const partLabel=p=>p?.name||words(p?.id||'')
+function review(key){
+ const box=$('audit'),s=current.sheets
+ box.replaceChildren(info('h3','Visual review'))
+ if(!s){box.append(info('p','Waiting for numbered close-ups for this build.'));return}
+ const n=s.pages.findIndex(p=>p.parts.includes(key))
+ box.append(info('p',current.parts+' photographed · '+s.count+' visually reviewed'))
+ if(key)box.append(info('b',s.pages[n]?.notes?'Selected part reviewed':'Selected part awaiting review'))
+ const row=info('div','')
+ row.className='pages'
+ s.pages.forEach((p,i)=>{
+   const a=info('a',String(i+1))
+   a.href=p.file+'?v='+p.sha.slice(0,10);a.target='_blank';a.rel='noopener'
+   a.classList.toggle('selected',i===n)
+   a.classList.toggle('seen',!!p.notes)
+   a.title='Open sheet '+(i+1)+' · '+(p.notes?'Reviewed':'Awaiting review')+' · '+p.parts[0]+' – '+p.parts.at(-1)
+   row.append(a)
+ })
+ box.append(row,info('small','Open a numbered sheet for three close-ups per part. Green marks reviewed sheets.'))
+ for(const note of s.notes)if(!key||note.pages.includes(n+1))box.append(info('p',note.observation))
+}
 function draw(){
  const key=$('part').value
  pick=key
+ review(key)
  const v=entries[key],point=v?.meta,rec=checks?.controls?.[key]
  const hash='#'+current.id+(v?'/'+encodeURIComponent(key):'')
  history.replaceState(null,'',location.pathname+hash)
@@ -47,7 +68,7 @@ function choose(key){
     const v=entries[k],p=v.meta
     const s=[k,v.source,p?.name,p?.type,p?.label,p?.capText].join(' ').toLowerCase().replace(/[_.]/g,' ')
     if(!query.every(t=>s.includes(t.replace(/[_.]/g,' '))))return false
-    return filter==='all'||filter==='flagged'&&checks?.controls?.[k]?.review.length||filter==='hidden'&&!v.visible.length||filter===p?.face
+    return filter==='all'||filter==='pending'&&!current.sheets?.pages.some(p=>p.notes&&p.parts.includes(k))||filter==='flagged'&&checks?.controls?.[k]?.review.length||filter==='hidden'&&!v.visible.length||filter===p?.face
  })
  $('part').replaceChildren(opt('Full assembly',''),...shortlist.map(k=>opt(k+' · '+partLabel(entries[k].meta),k)))
  if(key&&shortlist.includes(key))$('part').value=key
@@ -87,7 +108,7 @@ function addShot(name,slug,n){
  }
  image.onload=b.paint
  image.onerror=()=>label.textContent='Image unavailable'
- image.src='angles/'+slug+'/'+name+'.jpg'
+ image.src='angles/'+slug+'/'+name+'.jpg?v='+current.hash
  b.onclick=()=>{
    const full=dialog.querySelector('img')
    full.src=rectShowing()?canvas.toDataURL('image/png'):image.src
@@ -104,7 +125,7 @@ async function select(slug,key){
  current=models.get(slug)
  $('shots').replaceChildren();$('part').replaceChildren()
  showText('title',current.title)
- showText('intro',ready.length+' of '+index.length+' assemblies have ten camera views and visibility results. This build has '+(current.views?.length||0)+' of 10 views.')
+ showText('intro',index.reduce((n,m)=>n+(m.sheets?.count||0),0).toLocaleString()+' parts visually reviewed. '+ready.length+' of '+index.length+' assemblies have ten camera views and visibility results. This build has '+(current.views?.length||0)+' of 10 views.')
  showText('tally','Build '+current.hash.slice(0,12)+' · '+(current.stock?'Catalog preset':'Hybrid assembly'))
  entries={};checks=null
  const [audit,dims]=await Promise.all([current.coverage?read('angles/'+slug+'/visibility.json'):null,current.flagged!=null?read('checks/'+slug+'.parts.json'):null])

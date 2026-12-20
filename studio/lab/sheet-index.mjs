@@ -1,0 +1,47 @@
+import {readFileSync,existsSync,mkdirSync,copyFileSync,renameSync} from 'node:fs'
+import {join} from 'node:path'
+import {createHash} from 'node:crypto'
+const hash=path=>createHash('sha256').update(readFileSync(path)).digest('hex')
+const read=p=>JSON.parse(readFileSync(p))
+export function indexSheets({id,hash:digest,parts},dir,visible){
+ const src=join(process.env.SCR,'catalog/visual',id)
+ const list=join(src,'index.json')
+ if(!existsSync(list))return
+ const sheet=read(list)
+ if(sheet.model!==digest||sheet.rows.length!==parts||sheet.id!==id)return
+ const ids=new Set(Object.keys(visible))
+ const out=join(dir,'sheets',digest.slice(0,12))
+ const rows=sheet.rows
+ if(rows.some((p,i)=>!ids.delete(p.id)||p.page!==1+Math.floor(i/12))||ids.size)return
+ mkdirSync(out,{recursive:true})
+ const pages=[]
+ for(let i=1;i<=sheet.pages;i++){
+   const name=String(i).padStart(2,'0')+'.jpg',from=join(src,name),target=join(out,name)
+   if(!existsSync(from))return
+   const sha=hash(from)
+   if(!existsSync(target)||hash(target)!==sha){
+    const tmp=target+'.'+process.pid
+    copyFileSync(from,tmp)
+    if(hash(tmp)!==sha)return
+    renameSync(tmp,target)
+   }
+   pages.push({file:'angles/'+id+'/sheets/'+digest.slice(0,12)+'/'+name,sha,parts:rows.slice((i-1)*12,i*12).map(p=>p.id)})
+ }
+ const report='lab/reviewed/'+id+'.json'
+ const inspections=existsSync(report)?read(report).inspections:[]
+ const reviewed=new Set(),notes=[]
+ for(const item of inspections){
+  if(item.model!==digest)continue
+  const selected=Object.entries(item.sheets).filter(([n,h])=>pages[n-1]?.sha===h).map(([n])=>Number(n))
+  if(!selected.length)continue
+  const number=notes.length
+  notes.push({pages:selected,observation:item.observation})
+  for(const n of selected){
+   const page=pages[n-1]
+   if(!page.parts.every(p=>item.parts.includes(p)))continue
+   page.parts.forEach(p=>reviewed.add(p))
+   ;(page.notes??=[]).push(number)
+  }
+ }
+ return {pages,notes,count:reviewed.size}
+}

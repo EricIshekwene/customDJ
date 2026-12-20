@@ -1,3 +1,4 @@
+import {indexSheets} from './sheet-index.mjs'
 import {readFileSync,writeFileSync,existsSync,readdirSync,copyFileSync,renameSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {join} from 'node:path'
@@ -26,6 +27,7 @@ for(const folder of ['models','examples']){
     if(info.views.length===10&&existsSync(visible)){
      const details=read(visible)
      if(details.sha256===digest){
+       info.sheets=indexSheets(info,dir,details.parts)
        info.hidden=details.hidden.length
        info.parts=Object.keys(details.parts).length
        info.coverage=Object.values(details.parts).reduce((n,p)=>n+p.visible.length,0)
@@ -35,7 +37,7 @@ for(const folder of ['models','examples']){
    rows.push(info)
  }
 }
-writeFileSync(join(root,'index.part'),JSON.stringify(rows))
-renameSync(join(root,'index.part'),join(root,'index.json'))
+writeFileSync(join(root,'index.'+process.pid+'.part'),JSON.stringify(rows))
+renameSync(join(root,'index.'+process.pid+'.part'),join(root,'index.json'))
 console.log(rows.length,'models,',rows.filter(q=>q.coverage).length,'have completed ten angles,',rows.reduce((n,r)=>n+(r.views?.length||0),0),'renders,',rows.filter(q=>q.coverage).reduce((n,r)=>n+r.parts,0),'components tested')
 for(const name of ['inspect.html','inspect.js'])if(existsSync('lab/'+name))copyFileSync('lab/'+name,join(site,name))
