@@ -753,7 +753,10 @@ def component(face, c):
     p["role"] = t
     p["surface"] = face
     p["section"] = c.get("section") or face
-    if (
+    if dev.id == "traktor-mx2" and (c.get("ring_light") or c.get("style") == "legend"):
+        import mx2
+        mx2.key(p, c, w, d, h)
+    elif (
         dials.quadrant(dev, p, c, w, d, h)
         or flx_housing.control(dev, p, c, w, d, h)
         or io_housing.control(dev, p, c, w, d, h)
