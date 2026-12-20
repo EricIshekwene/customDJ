@@ -483,6 +483,7 @@ def keys(p, c, w, d, h):
     base = "#15161b" if dark else clr
     a = glow
     if txt:
+        textcol, base = ink.cap_colors(dev.id, c, textcol, base)
         a = mat(
             "Cap • " + txt + " " + clr + base,
             r=0.47,

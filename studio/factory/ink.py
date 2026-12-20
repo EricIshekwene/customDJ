@@ -226,7 +226,8 @@ def _special_mark(d, mark, img, s, draw, P, ink):
         and d.id in ("ddj-400", "numark-scratch", "ddj-grv6", "djm-900nxs2", "djcontrol-inpulse-300-mk2")
     ):
         x, y, a, b = mark["rect"]
-        if max(a - x, b - y) < 6:
+        divider = d.id == "numark-scratch" and key in ("line.divider_l", "line.divider_r")
+        if max(a - x, b - y) < 6 or (divider and abs(deg) == 90):
             u, v0 = (a - x) * 0.5, (b - y) * 0.5
             x += u
             y += v0
@@ -561,6 +562,16 @@ def face(d, which):
             max(16, w + 3) * s, lettering
         )
     return im
+
+
+def cap_colors(device, control, text_ink, base):
+    # These are measured cap finishes. The generic button styles use a dark
+    # legend and otherwise risk putting that same ink on a dark substrate.
+    if device == "reloop-rp-8000-mk2" and control.get("style") == "rubber unlit":
+        return "#e3e4e8", color(control.get("cap_color"), base)
+    if device == "djcontrol-inpulse-200-mk2" and control["id"].endswith(".shift"):
+        return color(control.get("light"), text_ink), color(control.get("cap_color"), base)
+    return text_ink, base
 
 
 def cap(text, ink, base):
