@@ -83,6 +83,46 @@ def sector(p, c, h):
 
 
 def spun(p, c, w, h):
+    if S.dev.id == "xdj-az" and c.get("ring_h"):
+        ring = c["ring_light"]
+        r = ring["inner_dia"] / 2
+        r1 = ring["outer_dia"] / 2
+        z = c["ring_h"]
+        S.cyl(p, 0, 0, 0.011, c["hole_dia"] / 2, 0.31, S.recess, 0.11, 84, "Transport reveal")
+        S.tube(p, 0, 0, 0.018, r1, w * 0.5, z - 0.018, S.black, 104, "Retaining ring")
+        S.tube(p, 0, 0, 0.092, r, r1, z - 0.092, S.gel(ring["color"]), 104, "Illuminated ring")
+
+        def spun_metal():
+            y, x = np.mgrid[-196:196, -196:196]
+            radius = np.hypot(x, y)
+            base = np.array([int(c["cap_color"][i : i + 2], 16) for i in (1, 3, 5)])
+            rgb = base * (1 + 0.076 * np.cos(1.87 * radius))[:, :, None]
+            art = Image.fromarray(np.clip(rgb, 0, 255).astype("uint8"))
+            dr = ImageDraw.Draw(art)
+            if c["id"].endswith("play"):
+                dr.polygon([(132, 140), (132, 252), (205, 196)], "#16171b")
+                for x in (223, 255):
+                    dr.rectangle((x, 141, x + 13, 250), "#16171b")
+            else:
+                ink.lettering(dr, (196, 196), "CUE", "#101115", 85, 193)
+            return art
+
+        mat = S.mat("Domed " + c["id"].split(".")[-1], r=0.346, m=0.66, image=spun_metal)
+        g = M._Part()
+        g.turn(
+            [
+                (r - 0.15, 0.18),
+                (r - 0.15, h - 0.64),
+                (r - 0.26, h - 0.29),
+                (r - 0.59, h - 0.056),
+                (r - 1, h),
+            ],
+            mat,
+            104,
+            seal=True,
+        )
+        S.holder("Spun metal cap", p, mesh=g.mesh("Spun key", (r * 2, r * 2)))
+        return
     sign = S.dev.id == "ddj-rev7"
     cap = c.get("cap") or c.get("face") or {}
     if not isinstance(cap, dict):

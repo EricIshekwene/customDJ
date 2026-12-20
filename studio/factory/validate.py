@@ -48,6 +48,11 @@ def verify(key):
             assert extras["switch"] in children and extras["raised"]
             assert abs(extras["travelMm"] + q["h"] - q["h_up"]) < 0.001
             assert abs(model.bounds[moving][1][1] - q["h_up"]) < 0.001
+        if key == "xdj-az" and (role == "performance_pad" or q.get("ring_h")):
+            assert abs(model.bounds[name][1][1] - 2) < 0.001
+            if q.get("ring_h"):
+                cap = next(i for i in parts if i.startswith("Spun metal cap"))
+                assert abs(model.bounds[cap][1][1] - 1.5) < 0.001
         if role in ("tonearm_dial", "tonearm_lock"):
             top = model.bounds[name][1][1]
             assert abs(top - q["h"]) < 0.001, (key, name, top, q["h"])

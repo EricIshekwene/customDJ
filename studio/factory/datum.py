@@ -75,6 +75,20 @@ class Device:
         corrections = CALIBRATION.get(id, {}).get("overrides", {})
         for c in self.deck:
             c.update(corrections.get(c["id"], {}))
+        if id == "xdj-az":
+            # Dimension addendum p1. The outer rim stands 0.5 mm
+            # above the central transport key in both elevations.
+            for c in self.deck:
+                if c["type"] == "performance_pad":
+                    c["h"] = 2.0
+                elif c["id"] in (
+                    "deck_left.play",
+                    "deck_right.play",
+                    "deck_left.cue",
+                    "deck_right.cue",
+                ):
+                    c["h"] = 1.5
+                    c["ring_h"] = 2.0
         # The manual depicts only 95.39 mm of a nominal 100 mm pitch fader.
         # In the 1200 x 750 maker top image, both openings cover rows 271..432,
         # columns 430–431 / 1021–1022. The 597 mm case spans 902 pixels.
