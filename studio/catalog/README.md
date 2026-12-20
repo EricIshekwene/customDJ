@@ -95,3 +95,7 @@ Custom builds can move or add a vertical donor on its source face. Store chassis
 - The Four and Performer studies include all 34 and 36 vertical placements respectively. The two-player custom example with 26 vertical parts has 177 main, 26 raised display and 26 wall apertures, plus two indicator surrounds sharing their ports. The 60 detached wall files contain 109 duplicate wall solids in total.
 
 The enclosure is a rectangular design study. It excludes actual chassis bevels and profile changes, hinge and mounting hardware, PCB supports and control bodies. Display plates flatten the display and browse wing into one rectangle. RX3 uses a 2 mm extension beyond the wing keys. The STEP model uses true arcs and the browser approximates them. Review the report alongside any CAD model. Further measurement and mechanical design are required before fabrication.
+
+### Rear-elevation dial measurements
+
+The anti-skating dial heights for SL-1200MK7, SL-1200GR2 and AT-LP140XP follow the same rear elevation measurements as the factory model. Their tops are 20.05, 20.05 and 19.54 mm above the deck. Their plinths are 15.0, 15.5 and 14.44 mm. Subtract the plinth height for the exposed cap. The original estimates remain in `originalHeight`, with the source manual page in `elevationPage`. Plan coordinates are unchanged.

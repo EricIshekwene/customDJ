@@ -164,3 +164,16 @@ test('NS4FX slot calibration and original end-stop cap poses survive normalizati
     }
   }
 })
+
+test('three tonearm dials use the rear elevation above the deck', () => {
+  for (const [id, h, plinth, page] of [
+    ['sl-1200mk7', 20.05, 15, 8],
+    ['technics-sl-1200gr2', 20.05, 15.5, 11],
+    ['audio-technica-at-lp140xp', 19.54, 14.44, 6],
+  ]) {
+    const p = donor(id, 'tonearm_dial')
+    assert.deepEqual([p.h, p.plinth, p.elevationPage], [h, plinth, page])
+    assert.equal(p.confidence.h, 'drw')
+    assert.ok(!p.estimated.includes('h') && p.originalHeight < h)
+  }
+})

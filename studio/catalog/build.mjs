@@ -86,6 +86,13 @@ function faderPose(q, estimated, device) {
     home: mm(Math.max(0, Math.min(1, 0.5 + (q[axis] - center) / travel))),
   }
 }
+// Rear elevations, matching factory/datum.py. Height is above the deck,
+// not above the dial plinth. The last field is the source manual page.
+const dialHeights = {
+  'sl-1200mk7': [20.05, 15, 8],
+  'technics-sl-1200gr2': [20.05, 15.5, 11],
+  'audio-technica-at-lp140xp': [19.54, 14.44, 6],
+}
 function controls(device, face, q, template) {
   const { id, type } = q
   const { pos, size, h, tol_mm: tol } = q.conf
@@ -184,6 +191,16 @@ function controls(device, face, q, template) {
       tolerance: { pos: val(tol?.pos), size: val(tol?.size), h: val(tol?.h) },
     },
     estimated: [...estimated],
+  }
+  if (type === 'tonearm_dial' && dialHeights[device.id]) {
+    const [aboveDeck, plinth, page] = dialHeights[device.id]
+    p.originalHeight = p.h
+    p.h = aboveDeck
+    p.plinth = plinth
+    p.elevationPage = page
+    p.confidence.h = 'drw'
+    delete p.confidence.tolerance.h
+    p.estimated = p.estimated.filter((key) => key !== 'h')
   }
   if (
     ![p.x, p.y, p.z, p.h].every(Number.isFinite) ||
