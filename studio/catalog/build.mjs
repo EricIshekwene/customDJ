@@ -98,6 +98,7 @@ function controls(device, face, q, template) {
   const { pos, size, h, tol_mm: tol } = q.conf
   const estimated = new Set()
   if (pos === 'est') estimated.add('position')
+  if (q.bay_source === 'est') estimated.add('y')
   if (size === 'est') {
     estimated.add('w')
     estimated.add('d')
@@ -117,7 +118,7 @@ function controls(device, face, q, template) {
     shape,
     template: template.id,
     x: face === 'left' ? 0 : face === 'right' ? device.width : q.x,
-    y: face === 'front' ? device.depth : face === 'rear' ? 0 : q.y,
+    y: face === 'front' ? device.depth : face === 'rear' ? (q.face_y ?? 0) : q.y,
     z: face === 'top' ? 0 : mm(q.z - device.height),
     ...geometry,
     ...(/fader$/.test(type) ? faderPose(q, estimated, device.id) : {}),
@@ -291,6 +292,22 @@ function compile(dir, id) {
   const [width, depth] = data.top_panel.size_mm
   const height = val(measured.top_face_above_desk_mm)
   if (![width, depth, height].every(good)) throw Error('Invalid body for ' + id)
+  const bay = measured.rear_bay_mm?.depth ?? measured.rear_plate_mm?.recess
+  if (bay && ['cdj-3000', 'xdj-az', 'xdj-rx3', 'xdj-xz'].includes(id))
+    for (const q of data.rear_panel.controls) {
+      if (q.in_bay) {
+        q.face_y = val(bay)
+        q.bay_source = bay.c
+      }
+    }
+  if (id === 'prime-2') {
+    const panel = data.rear_panel.io_panel
+    for (const q of data.rear_panel.controls)
+      if (q.z < panel.z[1]) {
+        q.face_y = val(panel.recess_mm)
+        q.bay_source = panel.recess_mm.c
+      }
+  }
   const { identity } = data
   const device = {
     id,

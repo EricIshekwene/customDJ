@@ -22,6 +22,13 @@ def measure(dev, source):
         return np.frombuffer(blob, dtype=kind, count=count, offset=offset).reshape((-1, 3))
 
     ids = {p["id"]: p for p in dev["parts"]}
+    if dev["id"] == "rane-twelve-mkii" and any(
+        n.get("name", "").startswith("under.") for n in doc["nodes"]
+    ):
+        from service_bays import under_parts
+        from datum import Device
+
+        ids.update({p["id"]: p for p in under_parts(Device(dev["id"]))})
     vertices = []
     tris = []
     owners = []
@@ -86,7 +93,13 @@ def measure(dev, source):
             continue
         o = centers[key]
         unit = np.array(
-            {"front": (0, 0, 1), "rear": (0, 0, -1), "left": (-1, 0, 0), "right": (1, 0, 0)}[face]
+            {
+                "underside": (0, 0, -1),
+                "front": (0, 0, 1),
+                "rear": (0, 0, -1),
+                "left": (-1, 0, 0),
+                "right": (1, 0, 0),
+            }[face]
         )
         target = np.array([p["x"] - dev["width"] / 2, p["z"], p["y"] - dev["depth"] / 2])
         local = np.vstack(points[key]) - o

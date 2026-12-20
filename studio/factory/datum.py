@@ -69,6 +69,16 @@ class Device:
             for face in ("top", "front", "rear", "left", "right")
             for c in (data.get(face + "_panel", {}) or {}).get("controls", [])
         ]
+        bay = m.get("rear_bay_mm", {}).get("depth") or m.get("rear_plate_mm", {}).get("recess")
+        if bay and id in ("cdj-3000", "xdj-az", "xdj-rx3", "xdj-xz"):
+            for face, q in self.ctrls:
+                if face == "rear" and q.get("in_bay"):
+                    q["face_y"] = v(bay)
+        if id == "prime-2":
+            panel = data["rear_panel"]["io_panel"]
+            for face, q in self.ctrls:
+                if face == "rear" and q["z"] < panel["z"][1]:
+                    q["face_y"] = v(panel["recess_mm"])
         self.deck = [c for face, c in self.ctrls if face == "top"]
         # Calibrated dial top heights use the deck datum. The plinth
         # height is local to the cap. The same evidence includes revised

@@ -9,7 +9,7 @@ sys.path.insert(0, str(HERE.parent / "model"))
 import bpy, numpy as np
 import mechanics as M, controls as C, ports
 import club, surfaces, flx_housing, dials, io_housing
-import arms, housings, four as r4
+import arms, housings, service_bays, four as r4
 from ink import color
 
 
@@ -899,6 +899,8 @@ def body():
             x, y = foot["x"], foot["y"]
         else:
             x, y = foot[:2]
+        if dev.id in service_bays.STEPPED and service_bays.foot(dev, c, x, y):
+            continue
         rr = v(feet.get("diameter_mm"))
         if rr:
             r1 = rr / 2
@@ -953,8 +955,6 @@ def body():
             )
     if dev.id == "rane-four":
         r4.shell(dev, c)
-    if dev.id == "cdj-3000":
-        box(c, 0, 6, -H + 3.1, 188.6, 402, 36.9, poly, 3, 0.64, "Lower tray")
 
 
 def export(path):

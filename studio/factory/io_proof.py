@@ -81,6 +81,16 @@ for xyz, w, d, energy in [
     e.rotation_euler = (-e.location).to_track_quat("-Z", "Y").to_euler()
 
 
+if id == "rane-twelve-mkii":
+    a = bpy.data.lights.new("Service inspection strip", "AREA")
+    a.energy = 168000
+    a.size = 218
+    a.shape = "RECTANGLE"
+    a.size_y = 72
+    e = bpy.data.objects.new("Underlight", a)
+    s.collection.objects.link(e)
+    e.location = (0, 218, -163)
+    e.rotation_euler = (Vector((0, 92, -54)) - e.location).to_track_quat("-Z", "Y").to_euler()
 bpy.context.view_layer.update()
 
 
@@ -96,8 +106,13 @@ def font(size):
 t1, t2, t3 = font(24), font(17), font(14)
 parts = []
 eyes = ["left high", "straight on", "right low"]
+angles = [(-32, 6), (0, 0), (32, -5)]
+if any(spec["face"] == "underside" for spec in dev["parts"]):
+    angles = [(-18, -52), (0, -35), (18, -57)]
+    eyes = ["left below", "central below", "right below"]
 views = []
 for face, vec in [
+    ("underside", (0, 1, 0)),
     ("rear", (0, 1, 0)),
     ("front", (0, -1, 0)),
     ("left", (-1, 0, 0)),
@@ -113,11 +128,14 @@ for face, vec in [
         anchor = bpy.data.objects[spec["id"]].matrix_world.translation.copy()
         target = anchor + normal * max(0, spec["peak"] * 0.43)
         span = max(51, 1.52 * spec["spanX"], 1.95 * spec["spanZ"])
+        if face == "underside":
+            span = 74
+            target -= up * (16 if spec["id"] == "under.power" else 10)
         rows.append((spec, target, span, []))
     if not rows:
         continue
     rows.sort(key=lambda row: (round(row[1].dot(side), 1), -row[1].z))
-    for angle, height in [(-32, 6), (0, 0), (32, -5)]:
+    for angle, height in angles:
         direction = (
             normal + side * math.tan(math.radians(angle)) + up * math.tan(math.radians(height))
         ).normalized()
@@ -188,7 +206,7 @@ for start in range(0, len(parts), 4):
             source=source.name,
             sha256=digest,
             views=views,
-            angles=[[-32, 6], [0, 0], [32, -5]],
+            angles=angles,
             pixelsPerMillimetre=args.ppm,
             samples=s.cycles.samples,
         ),

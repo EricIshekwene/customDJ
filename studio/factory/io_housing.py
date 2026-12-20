@@ -21,6 +21,10 @@ def open_well(parent, w, d=None, r=0.65, depth=8):
 
 
 def mill(dev, chassis):
+    if dev.id == "rane-twelve-mkii":
+        import service_bays
+
+        service_bays.twelve(dev, chassis)
     cutters = getattr(dev, "openings", None)
     if not cutters:
         return
@@ -43,6 +47,7 @@ def mill(dev, chassis):
             "Splayed shell",
             "Front",
             "Rear",
+            "Rear apron",
             "Lower tray",
             "Left",
             "Right",
@@ -92,7 +97,7 @@ def iec(p, q):
     if vertical:
         plate.rotation_euler.z = pi / 2
     flange = q.get("flange_w", 31)
-    module = S.mat("Keyed blue AC", "295db8", 0.51) if "blue" in k else S.poly
+    module = S.mat("Keyed blue AC", "204ba8", 0.51) if "blue" in k else S.poly
     # For flanges with mounting tabs, preserve the measured screw spacing.
     if flange >= 40:
         ports._mouth(
@@ -103,8 +108,8 @@ def iec(p, q):
             -0.18,
             0.91,
             -0.18,
-            S.black,
-            S.poly,
+            module if "blue" in k else S.black,
+            module,
             True,
         )
         for sign in (-1, 1):
@@ -189,6 +194,10 @@ def phono(p, q, w):
     k = q["style"]
     depth = max(1.55, S.v(q.get("protrude"), 7.8))
     metal = F.socket_gold() if "gold" in k or S.dev.id.startswith(("rane", "djm")) else S.nickel
+    if S.dev.id == "cdj-3000":
+        metal = F.socket_gold()
+    if S.dev.id == "rane-twelve-mkii":
+        metal = S.nickel
     insulator = next(
         (
             S.mat("RCA " + c, rgb, 0.52)
@@ -228,6 +237,11 @@ def data(p, q, w, d):
     w = q.get("w", gap.get("w", w))
     d = q.get("hgt", gap.get("hgt", d))
     if k.startswith("usb_b"):
+        if S.dev.id == "cdj-3000":
+            import service_bays
+
+            service_bays.usb3(p)
+            return True
         shell = S.holder("Shield", p)
         if S.dev.id == "ddj-rev1":
             shell.scale.x, shell.scale.y = 0.90, 0.86
@@ -297,6 +311,9 @@ def data(p, q, w, d):
                 )
         open_well(p, 8.59, 2.62, 1.25, 7.1)
     elif k.startswith("rj45"):
+        if S.dev.id == "cdj-3000":
+            p = S.holder("Link", p)
+            p.rotation_euler.z = pi
         w = max(w, 14.25)
         d = max(d, 12.13)
         chisel(p, "Ethernet shield", w, d, 12.47, 10.87, 0.5, 0.54, -11.65, S.steel)
@@ -354,6 +371,15 @@ def control(dev, p, q, w, d, h):
         return False
     if dev.id == "ddj-flx10":
         return False
+    if dev.id in ("prime-4-plus", "sc-live-2", "sc-live-4") and q["id"] == "rear.power":
+        import service_bays
+
+        service_bays.power_button(p, q, w, h)
+        return True
+    if dev.id == "cdj-3000" and q["id"] == "rear.power":
+        S.box(p, 0, 0, -3.21, 19.6, 15.3, 3.81, S.poly, 1.06, 0.3, "Key housing")
+        S.box(p, 0, 0, 0.34, 15.9, 11.3, h - 0.3, S.black, 0.89, 0.36, "Power key")
+        return True
     if dev.id == "rane-four" and k.startswith("slide"):
         S.box(p, 0, 0, -0.11, w + 0.16, d + 0.14, 0.36, S.recess, 0.58, 0.08, "Pivot")
         if p["surface"] == "front":
@@ -496,12 +522,26 @@ def wall(dev, face, width, depth, top, mid):
                 engine["grille_pitch_mm"],
                 engine["grille_hole_mm"],
             )
+    if dev.id in ("prime-4-plus", "prime-2") and face == "rear":
+        import service_bays
+
+        service_bays.legend_backdrop(dev, draw, xy, scale)
     rows = [r for r in (dev.data.get(face + "_panel") or {}).get("prints", []) if isinstance(r, dict)]
+    if dev.id in ("sc-live-2", "sc-live-4") and face == "rear":
+        import service_bays
+
+        service_bays.live_legends(dev, rows, draw, xy, mark, scale, fg)
+        return image
     group = []
     for row in rows:
         if row.get("kind") == "label_groups":
             group.extend(
-                {**item, "kind": "printed_text", "size": row.get("size", 2.2), "z": row["z"]}
+                {
+                    **item,
+                    "kind": "printed_text",
+                    "size": row.get("size", 2.2),
+                    "z": item.get("z", row["z"]),
+                }
                 for item in row["groups"]
             )
     rows.extend(group)
@@ -511,13 +551,14 @@ def wall(dev, face, width, depth, top, mid):
         "printed_frame": 2,
         "printed_line": 2,
         "printed_box": 3,
+        "label_boxes": 3,
     }
     for row in sorted(rows, key=lambda row: priority.get(row.get("kind"), 5)):
         k = row.get("kind")
         z = row.get("z")
         color = S.ink.color(row.get("color"), fg)
         sz = S.v(row.get("size"), S.v(row.get("text_size"), 2.42))
-        if k in priority:
+        if k in priority and k != "label_boxes":
             b = rect(row)
             if not b or len(b) != 4:
                 continue
@@ -568,6 +609,15 @@ def wall(dev, face, width, depth, top, mid):
                         S.ink.color(row.get("text_color"), "#131418"),
                         max(2, x1 - x - 1.2),
                     )
+        elif k == "label_boxes" and dev.id == "xdj-az":
+            b, t = row["z"]
+            for a, c in row["boxes_x"]:
+                draw.rectangle((*xy(dev.W - c, t), *xy(dev.W - a, t - 4.2)), "#101112")
+                draw.rectangle(
+                    (*xy(dev.W - c, t), *xy(dev.W - a, b)),
+                    outline="#79797b",
+                    width=max(1, round(0.31 * scale)),
+                )
         elif k == "printed_lines":
             if isinstance(row.get("x_rear_view"), list) and isinstance(z, list) and len(z) == 2:
                 for x in row["x_rear_view"]:
@@ -575,7 +625,11 @@ def wall(dev, face, width, depth, top, mid):
                         (xy(x, z[0]), xy(x, z[1])), fill=color, width=max(1, round(0.33 * scale))
                     )
         elif k in ("printed_text", "io_label", None):
-            mark(u(row), z, row.get("text"), sz * 1.19, color)
+            if isinstance(row.get("text"), list) and dev.id == "prime-4-plus":
+                for line, text in enumerate(row["text"]):
+                    mark(u(row), z - line * 3.3, text, 2.98, color)
+            else:
+                mark(u(row), z, row.get("text"), sz * 1.19, color)
         elif k in ("printed_icon", "printed_icon_face"):
             tag = row.get("icon", "").split(" ")[0]
             if tag in (
@@ -625,7 +679,10 @@ def wall(dev, face, width, depth, top, mid):
         )
         >= 3
     )
-    if dev.id == "rane-four":
+    if dev.id == "cdj-3000" and face == "rear":
+        mark(233.5, 61.8, "laptop icon", 4.5)
+        mark(245.7, 21, "lock icon", 4.1)
+    elif dev.id == "rane-four":
         four_legend(face, mark, draw, xy, fg)
     elif not detailed:
         for f, q in dev.ctrls:

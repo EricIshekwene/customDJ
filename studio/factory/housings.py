@@ -5,6 +5,7 @@ from mathutils import Vector
 import mechanics as M
 from datum import v
 import __main__ as S
+import service_bays
 
 # Top plane endpoints in y, plane at front z above main top, angle,
 # horizontal shell extents and overhanging rear foot.
@@ -206,6 +207,9 @@ def shell(d, c, finish):
             c, 0, 0, bottom, W - 0.58, D - 0.52, H - d.foot - d.t - 0.15, finish, r, 0.64, "Unibody"
         )
     for sign in (-1, 1):
+        if sign > 0 and d.id in service_bays.STEPPED:
+            service_bays.rear_panel(d, c)
+            continue
         label = "Front" if sign < 0 else "Rear"
         depth = H - d.foot - d.t - 2
         if draft and d.id in ("ddj-flx4", "ddj-flx10", "djm-s11", "ddj-rev7"):

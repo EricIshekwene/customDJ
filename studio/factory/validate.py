@@ -30,6 +30,19 @@ def verify(key):
     children = {nodes[i]["name"]: nodes[i] for i in root["children"]}
     assert set(children) == {"Chassis"} | {q["id"] for face, q in d.ctrls}
     assert model.count["Plate"] == 1
+    if key == "rane-twelve-mkii":
+        from service_bays import under_parts
+
+        actual = {node["name"] for node in nodes if node.get("name", "").startswith("under.")}
+        assert actual == {row["id"] for row in d.body["underside"]["io"]}
+        assert model.count["Recessed service bay"] == 1
+        for part in under_parts(d):
+            origin = model.origins[part["id"]]
+            expected = [part["x"] - d.W / 2, part["z"], part["y"] - d.D / 2]
+            assert np.linalg.norm(origin - expected) < 0.001
+    if "rear_bay_mm" in d.m or key in ("cdj-3000", "prime-2"):
+        assert model.count["Rear apron"] == 1
+        assert model.count["Lower tray"] == 1
     counts = Counter()
     offset = []
     for face, q in d.ctrls:
@@ -71,6 +84,8 @@ def verify(key):
             counts["pixels"] += 1
         if face == "top":
             err = actual[[0, 2]] - [q["x"] - d.W / 2, q["y"] - d.D / 2]
+        elif face == "rear" and "face_y" in q:
+            err = actual - [q["x"] - d.W / 2, q["z"] - d.H, q["face_y"] - d.D / 2]
         elif face in ("left", "right"):
             err = actual[[2, 1]] - [q["y"] - d.D / 2, q["z"] - d.H]
         else:

@@ -27,6 +27,37 @@ The geometric check reads raw exported triangles. A normal and two rings of eigh
 
 The recorded datum compares with a flat nominal panel. The angled front of the OPUS and the lowered tension recess under the Performer lip use independent offsets. The projected envelope includes mounting ears and fasteners, whereas measured panel sizes often describe an aperture alone.
 
+## Recessed panel replay
+
+The original wall used the upper enclosure height as its bottom edge on every device. On eight instruments that measurement describes the underside of a slab above a second box. A socket in the empty space below the slab could pass a visibility test even though it had no surrounding plate. The revised assembly uses the corresponding lower box or base from each dossier. The plate covers both heights and transfers the rear legends into the same plane as the connectors. On three XDJs and the CDJ the feet use the diameter and finish of each layer in the elevation records. Desk heights and top positions stay fixed.
+
+| Assembly | Rear inset | Basis | Recessed controls | Clear axial rays | All rays before → after |
+|---|---:|---|---:|---:|---:|
+| CDJ-3000 | 3 mm | Rear photographic estimate | 7 | 8 / 8 | 134 → 134 |
+| PRIME 2 | 10 mm | Rear three-quarter photo estimate | 17 | 24 / 24 | 408 → 408 |
+| PRIME 4+ | Flush | Side and rear renders | 0 | 38 / 38 | 646 → 646 |
+| SC LIVE 2 | Flush | Rear and underside images | 0 | 14 / 14 | 213 → 213 |
+| SC LIVE 4 | Flush | Rear and underside images | 0 | 20 / 20 | 306 → 306 |
+| XDJ-AZ | 4.7 mm | Dimension drawing, right view | 17 | 22 / 22 | 359 → 354 |
+| XDJ-RX3 | 16 mm | Rear three-quarter photo estimate | 23 | 26 / 26 | 411 → 401 |
+| XDJ-XZ | 16 mm | Rear photo estimate | 27 | 30 / 30 | 490 → 480 |
+| Twelve MKII | 113 mm to recessed wall | User guide p8 | 6 fixed chassis items | 6 / 6 | 0 → 59 |
+
+All 91 recessed catalog controls preserve their depth on an original unit. Moving a part into a blank shell uses the new wall. Retaining the original camera angles with raised overhangs hides some oblique rays on the XDJs. The lower views still reach all 188 service and panel components head-on. The adjudication recorded 3,001 hits on 3,196 rays, no intersections between the controls, and a maximum placement difference of 0.000016 mm across 1,366 catalog controls. This measures consistency with the input coordinates. Photo estimates remain less precise.
+
+The CDJ rear view confirms blue mounting ears on the AC socket, a two-level USB receptacle, white label strips under each section and a stepped metal apron. The first apron replay placed the legend surface 0.008 mm behind the lower tray. Only two letters of AUDIO OUT were visible. The printed skin now projects 0.13 mm beyond the tray. A separate close-up verifies the four section labels, AC legend and lock marking. The grille has raised hexagonal webs over a dark backing. The other vents remain a combination of surface details and artwork.
+
+The Twelve MKII dossier gives six additional items under the chassis. They appear in the exported model under the exact names in the underside record. They do not change the 7,402 transferable items in the builder. The pocket footprint and connector X positions are drawing measurements. The 40 mm cavity depth, vertical placements and switch profiles are estimates. The six normal rays begin inside the pocket. The lip and feet obstruct some oblique views. The three dedicated proof cameras look upward into the pocket and include the torque, audio and mains legends.
+
+Run a complete proof replay using the published GLB directory and the matching audit. Every updated export needs a fresh audit before the renderer accepts it. The compact index, crop files and full sheets are generated together.
+
+```sh
+METAL=1 PROOF_FAST=1 SAMPLES=3 BOUNCES=2 "$BP" factory/io_series.py \
+  "$MODELS" "$SCR/ports.json" "$SCR/views"
+```
+
+A rebuild of only the camera or lighting requires `--force`, since default caching keys on the GLB hash. Use `--device` to select a single assembly.
+
 ## Limits
 
-These checks cannot certify cable insertion, PCB clearance, weather sealing, dielectric isolation or electrical safety. Blind depths, flange construction, materials and contacts are estimates unless the survey includes those details. Undefined accessory pinouts, inset cable bays and many side fasteners are incomplete. The GR2 inlet type is unconfirmed. Its representation remains generic. A clear center alone cannot prove the correct socket style, lettering or finish. Use the rendered sheets alongside the local maker references for that review.
+These checks cannot certify cable insertion, PCB clearance, weather sealing, dielectric isolation or electrical safety. Blind depths, flange construction, materials and contacts are estimates unless the survey includes those details. Undefined accessory pinouts and many side fasteners are incomplete. The GR2 inlet type is unconfirmed. Its representation remains generic. A clear center alone cannot prove the correct socket style, lettering or finish. Use the rendered sheets alongside the local maker references for that review.

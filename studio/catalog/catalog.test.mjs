@@ -217,3 +217,26 @@ test('XDJ-AZ pad and transport heights follow the dimension drawing on both deck
       assert.deepEqual([p.h, p.rimHeight, p.originalHeight, p.confidence.h], [1.5, 2, 4, 'drw'])
     }
 })
+
+test('stock connector recesses follow the source geometry and flatten on a custom wall', () => {
+  const mounts = [
+    ['cdj-3000', 'rear.link', 3],
+    ['xdj-az', 'rear.ac_in', 4.7],
+    ['xdj-rx3', 'rear.usb_b', 16],
+    ['xdj-xz', 'rear.link_ch4', 16],
+    ['prime-2', 'rear.usb_b', 10],
+  ]
+  for (const [id, key, recess] of mounts) {
+    const donor = device(id).byId.get(key)
+    const stock = compile(db, recipe(id))
+    assert.equal(donor.y, recess)
+    assert.equal(stock.parts.find((p) => p.id === key).y, recess)
+    assert.equal(stock.parts.find((p) => p.id === 'rear.power').y, 0)
+    const blank = recipe('custom')
+    addPart(blank, donor, 330, donor.y, '', '', '', -41)
+    const build = compile(db, blank)
+    assert.equal(build.parts[0].y, 0)
+    assert.equal(build.parts[0].z, -41)
+    assert.ok(checkLayout(build).ok)
+  }
+})
