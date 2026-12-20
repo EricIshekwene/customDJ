@@ -37,20 +37,20 @@ export function progress(site,rows){
  <p>${m.stock?'Preset':'Custom assembly'} · ${m.views?.length||0} angles · ${m.hidden||0} hidden · ${link(m)} ↗</p>
  ${(m.sheets?.notes||[]).map(n=>'<p>'+esc(n.observation)+'</p>').join('')}</details>`).join('')}
  const views=sum(rows,m=>m.views?.length||0),count=sum(rows,inspected),parts=sum(rows,m=>m.parts||0)
- const metric=(name,n,max)=>`<div><small>${name}</small><strong>${num(n)} <i>/ ${num(max)}</i></strong><progress value="${n}" max="${max}"></progress></div>`
+ const metric=(name,n,max)=>`<div><small>${name}</small><strong>${num(n)} <i>/ ${num(max)}</i></strong><aside aria-hidden="true"><b style="width:${100*n/Math.max(max,1)}%"></b></aside></div>`
  writeFileSync(join(site,'progress.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>CustomDJ · Completion plan</title>
  <style>
- *{box-sizing:border-box}body{background:#f6f7fa;color:#161c28;margin:0 auto;padding:24px clamp(16px,5vw,56px) 80px;max-width:1040px;font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+ *{box-sizing:border-box}body{background:#f6f7fa;color:#161c28;margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}main{height:100dvh;overflow:auto;scroll-padding-top:14px}article{max-width:1040px;margin:auto;padding:24px clamp(16px,5vw,56px) 80px}
  nav,section{display:flex;gap:18px;flex-wrap:wrap}nav b{margin-right:auto}a{color:#214ec3;text-underline-offset:3px}h1{font-size:clamp(32px,5vw,50px);letter-spacing:-.045em;margin:42px 0 4px;line-height:1.1}h2{margin:36px 0 10px;letter-spacing:-.025em}p{margin:10px 0 18px;color:#445065}
- section{margin:24px 0;gap:10px}div{background:white;padding:16px;border-radius:13px;flex:1 1 170px}small{font-size:14px;color:#445065}strong{display:block;font-size:26px;margin:6px 0 0}i{font-style:normal;font-size:18px;color:#5c6878}progress{accent-color:#2752cd;width:100%;height:10px}
+ section{margin:24px 0;gap:10px}div{background:white;padding:16px;border-radius:13px;flex:1 1 150px}small{font-size:14px;color:#445065}strong{display:block;font-size:26px;margin:6px 0 0}i{font-style:normal;font-size:18px;color:#5c6878}aside{margin-top:8px;background:#e9edf5;border-radius:8px;overflow:hidden}aside b{display:block;height:6px;background:#2752cd}
  li{margin:12px 0}ol{padding-left:1.3em}details{border-top:1px solid #d7dce5}summary{cursor:pointer;padding:12px 0;font-weight:550}span{float:right;color:#46546d;font-weight:400;font-variant-numeric:tabular-nums}details[open]{clear:both}details p{clear:both}summary:hover{color:#214ec3}
- </style><nav><b>CustomDJ &nbsp; / &nbsp; V3</b><a href="./">Builder</a><a href="inspect.html">Inspect</a><a href="#catalog">Catalog</a></nav>
+ </style><body><main><article><nav><b>CustomDJ &nbsp; / &nbsp; V3</b><a href="./">Builder</a><a href="inspect.html">Inspect</a><a href="#catalog">Catalog</a></nav>
  <h1>Completion plan</h1><p>Local build · ${num(cat.counts.templates)} part templates from ${byId.size} presets, plus ${hybrids.length} custom assemblies. Counts refresh when the inspection index is rebuilt.</p>
  <section>${metric('Camera views captured',views,10*rows.length)}${metric('Parts inspected',count,parts)}${metric('Assemblies inspected',rows.length-pending.length,rows.length)}${metric('Roadmap entries built',matched,total)}</section>
  <p>Each installation counts separately. An inspection records what the reviewer saw. Issues can remain open after all parts have been viewed.</p>
  <h2>First inspection findings</h2>
- <p>Both Performer displays were visible from above in the <a href="./#preset/rane-performer">live editor</a>. The exported model showed white reflections in the overhead test. Compare the lighting and lens materials before changing the screen geometry. The Ready needs shared captions for the parameter arrows and clearer FX labels.</p>
+ <p>Both Performer displays were visible from above in the <a href="./#preset/rane-performer">live editor</a>. The exported model showed white reflections in the overhead test. Compare the lighting and lens materials before changing the screen geometry. The Ready needs shared captions for the parameter arrows and clearer FX labels. On the Four, correct SCALE ON to SCALE DN and separate the BEAT labels from the joystick markings.</p>
  <h2>What to finish first</h2><ol>
  <li><b>Check the reference models.</b> Review ${benchmarks.concat(byId.get('rane-performer')).filter(Boolean).map(link).join(', ')}. Compare the assembled controls with source photos, including pressed buttons and active displays. Fix shared parts first and recheck every affected build.</li>
  <li><b>Prove a custom build works.</b> Start with a blank panel and repeat from a preset. Combine Performer platters, a DJM-S11 mixer section and FLX4 transport keys. Check clearance, cost, undo and assignments. Load music and test cue, jog, tempo, displays and the mix. Save, reopen and compare the exported model with the editor.</li>
@@ -66,5 +66,5 @@ export function progress(site,rows){
  <h2>Inspection notes · ${rows.length-pending.length}</h2>${queue(rows.filter(complete))}
  <h2 id="catalog">Original catalog · ${total-matched} remaining</h2>
  <p>The plan lists ${plan.done.length} original benchmarks and ${plan.devices.length} additional entries. The final batch includes individual parts. Linked entries have a current model.</p>
- ${backlog.join('')}</html>`)
+ ${backlog.join('')}</article></main></body></html>`)
 }
