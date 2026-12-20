@@ -433,7 +433,7 @@ def mechanism(p, q, w, d, h):
                 r=0.41,
                 glow=0.36,
                 image=lambda: ink.cap(
-                    q["window_text"], "#132f53" if lit else "#aeb7bb", color if lit else "#26282a"
+                    q["window_text"], "#132f53" if lit else "#aeb7bb", color if lit else "#26282a", w-.16,d-.16
                 ),
             )
         S.box(p, 0, 0, 0.005, w, d, h, mat, 0.37, 0.08, "Indicator lens", bool(q.get("window_text")))

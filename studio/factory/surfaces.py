@@ -684,11 +684,11 @@ def other(p, q, w, d, h):
             "Key opening",
         )
         a = S.mat(
-            "Transport " + cap + light + str(label),
+            f"Transport {w}x{d} " + cap + light + str(label),
             r=0.32,
             m=0.34 if silver else 0.03,
             glow=0.15,
-            image=lambda: ink.cap(str(label), light, cap),
+            image=lambda: ink.cap(str(label), light, cap,w-2*min(.44,h*.42-.017),d-2*min(.44,h*.42-.017)),
         )
         S.box(p, 0, 0, 0.042, w, d, h - 0.042, a, 0.97, 0.44, "Backlit insert", True)
         return True

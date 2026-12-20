@@ -431,7 +431,7 @@ def controls(p, q, w, d, h):
                     "Status " + word["text"],
                     r=0.4,
                     glow=0.47,
-                    image=lambda: ink.cap(word["text"], word["color"], "#16161a"),
+                    image=lambda: ink.cap(word["text"], word["color"], "#16161a",15.872,5.512),
                 )
                 S.box(p, 0, q["y"] - word["y"], 0.01, 16, 5.64, 0.2, a, 0.21, 0.064, "Mode", True)
         else:

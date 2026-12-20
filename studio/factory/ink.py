@@ -574,24 +574,28 @@ def cap_colors(device, control, text_ink, base):
     return text_ink, base
 
 
-def cap(text, ink, base):
-    im = Image.new("RGB", (128, 64), base)
+def cap(text, ink, base, width_mm, depth_mm):
+    """Print at a single texel density in X and Y, including on round keys."""
+    ppm = min(24, 640 / max(width_mm, depth_mm))
+    w = max(16, round(width_mm * ppm))
+    d = max(16, round(depth_mm * ppm))
+    im = Image.new("RGB", (w, d), base)
     dr = ImageDraw.Draw(im)
-    if text in (">||", "▶Ⅱ", "▶/Ⅱ", "▶❚❚", "▶ ||", "▶/II"):
-        dr.polygon([(42, 20), (42, 44), (64, 32)], ink)
-        for x in (72, 84):
-            dr.rectangle((x, 20, x + 5, 44), ink)
+    cx, cy = w / 2, d / 2
+    if text in (">||", "▶Ⅱ", "▶/Ⅱ", "▶❚❚", "▶ ||", "▶/II", "►/II", "▶/||"):
+        r = min(w * .18, d * .24, ppm * 3)
+        dr.polygon([(cx - 1.6*r, cy - r), (cx - 1.6*r, cy + r), (cx - .15*r, cy)], ink)
+        for dx in (.26, 1.06):
+            dr.rectangle((cx + dx*r, cy - r, cx + (dx+.4)*r, cy + r), ink)
     else:
         lines = text.split("\n")
+        line_height = min(d * .73 / len(lines), ppm * 4.6)
+        size = min(line_height * .86, d * .57, ppm * 3.8)
+        max_length = max((font(round(size)).getlength(line) for line in lines),default=0)
+        if max_length > w * .86:
+            size *= w * .86 / max_length
         for i, line in enumerate(lines):
-            lettering(
-                dr,
-                (64, 32 + (i - (len(lines) - 1) / 2) * 20),
-                line,
-                ink,
-                26 if len(lines) == 1 else 18,
-                112,
-            )
+            lettering(dr,(cx,cy+(i-(len(lines)-1)/2)*line_height),line,ink,size,w*.88)
     return im
 
 

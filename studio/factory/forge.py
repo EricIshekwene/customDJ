@@ -86,9 +86,13 @@ def make(n, p, loc, key, fn, uv=None):
     return holder(n, p, loc, cache[key])
 
 
+def shoulder(w, d, h, radius, bevel):
+    r = min(w * 0.498, d * 0.498, radius)
+    return r, min(bevel, h * 0.42, r * 0.85)
+
+
 def box(p, x, y, z, w, d, h, a, r=0.55, b=0.18, n="Housing", uv=False):
-    r = min(w * 0.498, d * 0.498, r)
-    b = min(b, h * 0.42, r * 0.85)
+    r, b = shoulder(w, d, h, r, b)
 
     def geom():
         g = M._Part()
@@ -484,11 +488,22 @@ def keys(p, c, w, d, h):
     a = glow
     if txt:
         textcol, base = ink.cap_colors(dev.id, c, textcol, base)
+        if rnd:
+            tw = td = 2 * max(0.45, w / 2 - f)
+        else:
+            radius = min(v(c.get("corner_r"), 1.23), 0.37 * min(w, d))
+            if framed and min(w, d) > 2 * f + 1:
+                _, bevel = shoulder(w-2*f, d-2*f, .605*h, max(.24, radius-f*.5), .16)
+                border = 2 * (f + bevel)
+            else:
+                _, bevel = shoulder(w, d, h-.04, radius, min(.47, .22*h))
+                border = 2 * bevel
+            tw, td = w-border, d-border
         a = mat(
-            "Cap • " + txt + " " + clr + base,
+            f"Cap • {tw:.3f}x{td:.3f} {textcol} {base} {txt}",
             r=0.47,
             glow=0.16,
-            image=lambda: ink.cap(txt, textcol, base),
+            image=lambda: ink.cap(txt, textcol, base, tw, td),
         )
     if rnd:
         r = w / 2
