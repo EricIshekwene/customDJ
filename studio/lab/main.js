@@ -1,3 +1,4 @@
+import {collect} from './contact.js'
 import {legacyTemplates,previewTemplate,previewLegacy} from '../legacy/index.js'
 import {editions} from './editions.js'
 import {reshell} from './reshell.js'
@@ -299,12 +300,12 @@ async function run(){
    '<dl>'+g.views.map(v=>'<dt>'+esc(v.name)+' · '+v.points+' points</dt><dd>'+round(v.rmsPx)+' px '+(v.passed?'✓':'· review')+'</dd>').join('')+'</dl>'+
    '<p class="muted">'+esc([...(g.issues??[]),...(g.notes??[])].join(' · '))+'</p>'+hint('Checks apply to the original preset. Material likeness and physical fit need separate evidence.'),
    pill(g.viewsPassed+' / '+g.viewsRequired+' views',g.status==='checked'?'':'amber')):''
-  host.innerHTML=section('Design review',btn('runAdvice','Check my design','check','primary full')+hint('Find missing controls, repair assignments and plan audio ports.'))+section('Layout',hint('Checks use swept control footprints. Unchanged source overlaps are preserved.')+issues.slice(0,20).map((issue,i)=>'<div class="notice">'+esc(issue.message)+(issue.ids?.length?btn('issue'+i,'Inspect','','link'):'')+'</div>').join('')+(issues.length>20?'<small>'+ (issues.length-20)+' additional notes</small>':''),
+  host.innerHTML=section('Design review',btn('runAdvice','Check my design','check','primary full')+hint('Find missing controls, repair assignments and plan audio ports.')+btn('mounted','Photograph mounted parts','grid','outlined full'))+section('Layout',hint('Checks use swept control footprints. Unchanged source overlaps are preserved.')+issues.slice(0,20).map((issue,i)=>'<div class="notice">'+esc(issue.message)+(issue.ids?.length?btn('issue'+i,'Inspect','','link'):'')+'</div>').join('')+(issues.length>20?'<small>'+ (issues.length-20)+' additional notes</small>':''),
    pill(fit.ok?'No new overlaps':'Needs attention',fit.ok?'':'red'))+
    section('Panel study','<p class="muted">'+panelSummary()+'</p>'+(omitted.length?hint(omitted.length+' openings omitted. '+omitted.slice(0,5).join(', ')+(omitted.length>5?'…':'')):'')+btn('plateReport','Open layout report','right','link'))+
    section('Playback','<p class="muted">'+mapped+' controls assigned · '+(d.parts.length-mapped)+' visual</p>'+miss.map(k=>hint('Add a play button for deck '+(k==='left'?'A':'B')+'.')).join('')+btn('routes','View assignments','right','link'))+
    physical+section('Library',btn('quality','Review all models','grid','outlined full')+(!d.custom?'<a class="reportlink" href="inspect.html#'+d.id+'">Inspect ten angles ↗</a><a class="reportlink" href="review.html#compare/'+d.id+'">Compare original and V3 ↗</a>':'')+'<a href="review.html" class="reportlink">Assembly gallery and inspection results ↗</a>')
-  on('runAdvice',()=>advice.open());on('plateReport',plateReport);on('routes',bindings);on('quality',quality)
+  on('mounted',contact);on('runAdvice',()=>advice.open());on('plateReport',plateReport);on('routes',bindings);on('quality',quality)
   issues.slice(0,20).forEach((q,i)=>{if($('issue'+i))on('issue'+i,()=>select(q.ids[0],true))})
  }
  function originalPreview({recipe:next,stats:s,notes},back){
@@ -654,13 +655,36 @@ async function run(){
  function pricing(){
   modal('Estimated cost','<p>'+esc(cost.note)+'</p><h2>'+money(cost.low)+' – '+money(cost.high)+'</h2><dl>'+cost.lines.map(l=>'<dt>'+esc(l.label)+(l.count>1?' × '+l.count:'')+'</dt><dd>'+money(l.total)+'</dd>').join('')+'</dl>'+hint('Small-batch planning estimate based on the project cost table dated '+cost.asOf+'. No orders or payments.')+(cost.unpriced.length?'<p>Excluded parts</p><p>'+esc(cost.unpriced.join(', '))+'</p>':''))
  }
+ function contact(){
+  modal('Photograph mounted parts','<p>Capture the assembled design from ten directions, then frame every installed part with its neighbors. Some angles will be blocked by the case or other parts.</p><label>Close-ups per part<select id="howMany"><option value="3">Three · mounting face and two angles</option><option value="10">All ten directions</option></select></label><p id="howMuch"></p><div id="liveProof" style="display:grid;place-items:center"></div><progress hidden id="photoProgress" style="width:100%"></progress><p id="photoStatus" role="status">The ZIP stays on this Mac. Captures use the current lighting. Each part has a number and an entry in index.json.</p>'+btn('takePhotos','Capture and save ZIP','download','primary full'))
+  const status=$('photoStatus'),bar=$('photoProgress'),preview=$('liveProof'),button=$('takePhotos'),mode=$('howMany')
+  const active=()=>$('popup').open&&status.isConnected
+  mode.onchange=()=>$('howMuch').textContent=d.parts.length+' installed parts · '+(10+d.parts.length*Number(mode.value)).toLocaleString()+' views'
+  mode.onchange()
+  on('takePhotos',async()=>{
+   button.disabled=mode.disabled=true
+   bar.hidden=false;bar.value=0
+   try{
+    const data=await collect({name:title(),parts:d.parts,shot:stage.photos(),all:mode.value==='10',active,
+     progress(c,n,total,label){
+      c.style.cssText='max-width:100%;max-height:230px;border-radius:8px'
+      preview.replaceChildren(c);bar.max=total;bar.value=n
+      status.textContent=n+' of '+total+' · '+label+' · Close to cancel'
+     }})
+    if(!active())return
+    download(data,'CustomDJ-'+c.base+'-mounted.zip')
+    status.textContent=bar.max+' views captured · '+(data.size/1048576).toFixed(1)+' MB. Visual review pending.'
+   }catch(e){if(active())status.textContent=e.message}
+   finally{button.disabled=mode.disabled=false;bar.hidden=true}
+  })
+ }
  function exports(){
-  modal('Export design','<p>Current design</p><div class="stack">'+btn('json','Save editable design · JSON','save')+btn('mesh','Save assembled model · GLB','stack')+btn('shot','Save image · PNG','download')+
+  modal('Export design','<p>Current design</p><div class="stack">'+btn('json','Save editable design · JSON','save')+btn('mesh','Save assembled model · GLB','stack')+btn('shot','Save image · PNG','download')+btn('exportMounted','Photograph mounted parts · ZIP','grid')+
    '<label class="file outlined">Open a design<input type="file" hidden accept=".json" id="import"></label></div><p>Panel study</p><div class="stack">'+btn('plate','Inspect layout · SVG','grid')+btn('cad','Export chassis · STEP','download')+(cut.walls.some(w=>w.holes.length)?btn('walls','Export walls · STEP','download'):'')+(cut.auxiliary.length?btn('displays','Export raised panels · STEP','download'):'')+'</div>'+hint('The STEP study covers a concept shell and main panel. '+panelSummary()+'. '+[cut,...cut.auxiliary,...cut.walls].flatMap(q=>q.skipped).length+' unresolved. Verify all dimensions before fabrication.')+
    '<p id="notice">GLB includes the current geometry with static demo screens. Audio and track names stay private.</p>')
   const name='CustomDJ-'+c.base
   on('json',()=>download(blob(JSON.stringify(c,null,2)),name+'.json'))
-  on('shot',()=>download(stage.picture(),name+'.png'))
+  on('exportMounted',contact);on('shot',()=>download(stage.picture(),name+'.png'))
   on('plate',plateReport)
   const status=$('notice')
   async function task(button,fn,ext){

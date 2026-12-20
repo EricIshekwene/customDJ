@@ -1,3 +1,4 @@
+import {photograph} from './contact.js'
 import {sectorKey} from './sectors.js'
 import {environments} from './surfaces.js'
 import * as T from 'three'
@@ -369,6 +370,25 @@ export function createStage(db,engine,api){
  canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(touches.delete(e.pointerId))cancel()}
  return {load,nav,focus,changed,lighting,select(id){selected=id;invalidate()},setMove(v){moving=v;canvas.style.cursor=v?'move':'grab'},mode(v){playing=v;nav.mode(v);if(v&&splitGoal)nav.fit();changed()},
   explode(){if(splitGoal)nav.fit();else{nav.exploded();separate(true)}},
+  photos(){
+    if(!s||busy)throw Error('Wait for the model to load.')
+    if(playing)throw Error('Switch to Design first. This keeps live screens out of the archive.')
+    if(split||splitGoal)throw Error('Assemble the model before capturing parts.')
+    const initial=s
+    return (id,key,wide)=>{
+      if(playing||split||splitGoal||busy||initial!==s)throw Error('The assembly changed. Start the capture again.')
+      const displays=[]
+      s.root.traverse(o=>{
+        const stock=s.stockDisplays.get(o.uuid)
+        if(stock){displays.push([o,o.material]);o.material=stock}
+      })
+      try{return photograph(r,scene,s,outline,floor,id,key,wide)}
+      finally{
+        for(const [o,material] of displays)o.material=material
+        r.render(scene,camera)
+      }
+    }
+  },
   picture(){r.render(scene,camera);return canvas.toDataURL('image/png')},
   export(){return s.export()}}
 }
