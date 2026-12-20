@@ -17,10 +17,31 @@ h4{margin:0 0 11px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
 dialog{max-width:min(1040px,92vw);border:0;border-radius:15px;padding:16px}dialog img{max-height:74dvh;object-fit:contain;aspect-ratio:auto;margin-top:14px}dialog::backdrop{background:#0e1521a3}.bar a{font-size:14px;font-weight:530}
 @media(max-width:880px){.cover,#inspect{grid-template-columns:1fr}.cover{gap:20px}section{padding:32px 0}.cards{grid-template-columns:1fr 1fr}.meta div{padding:0 13px}.preview{grid-template-columns:1fr 1fr}nav .bar>a:first-child{display:none}#inspect{padding:16px}}
 @media(max-width:580px){.meta{grid-template-columns:1fr 1fr;gap:16px 0}.meta div:nth-child(2){border:0}.cards{grid-template-columns:1fr}nav .bar>a:not(.action){display:none}.dots button{flex:auto}.row input{min-width:0;width:100%}#inspect{padding:12px}.bar{gap:6px}#map small{gap:8px}h1{font-size:38px}.heading{gap:8px}}
+
+#compare select{max-width:100%;font-size:15px}
+#versus{--x:50%;position:relative;margin:20px auto 12px;width:min(100%, calc(69dvh * var(--r,2)));aspect-ratio:var(--r,2);isolation:isolate;overflow:hidden;background:#eef0f4;border:1px solid #dae0e9;border-radius:15px}
+#versus img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:contain}
+#earlier{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#versus .divider{position:absolute;top:0;left:var(--x);height:100%;background:#fff;box-shadow:0 0 5px #21345070;width:2px;transform:translateX(-1px);pointer-events:none}
+#versus .divider:after{content:"↔";display:grid;place-items:center;position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);border-radius:100%;color:#15294a;font-weight:680;font-size:19px;background:#fff;box-shadow:0 0 8px #132d5328;width:38px;height:38px}
+#versus input{cursor:ew-resize;position:absolute;top:0;left:-9px;opacity:0;width:calc(100% + 18px);height:100%;margin:0;touch-action:pan-y;padding:0}
+#versus:focus-within{outline:2px solid #3767ed;outline-offset:3px}
+#legend{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+#compare>p{margin:12px auto 0;text-align:center;font-size:14px}
+#compare .heading{flex-wrap:wrap}
+#legend button{min-height:34px;border-radius:10px;border:1px solid #d6dce7;background:white;padding:5px 13px;font-size:13px}
+#legend button[aria-pressed=true]{color:#fff;background:#1d283a;border-color:#1d283a}
+#readout a{font-weight:620;color:#2654dd;padding:5px;display:inline-block}
+#map rect.chosen{stroke:#182f55;stroke-width:2.5}
+#inspect .actions{flex-wrap:wrap}
+#map .record{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
+#map .record select{min-width:0;width:100%;font-size:13px}
+#map .record a{font-size:13px}
+@media(max-width:580px){#legend{gap:4px}#legend button{padding:6px 8px;font-size:12px}}
 </style>
 </head>
 <body>
-<nav><a href="./"><svg viewBox="0 0 37 32"><path d="M2 13v6M8 7v18M15 3v26M21 11v10M28 6v20M35 13v6"/></svg>CustomDJ</a><div class="bar"><a href="#builds">Hybrid builds</a><a href="#inspection">Measurement checks</a><a class="btn action" href="./">Open builder ↗</a></div></nav>
+<nav><a href="./"><svg viewBox="0 0 37 32"><path d="M2 13v6M8 7v18M15 3v26M21 11v10M28 6v20M35 13v6"/></svg>CustomDJ</a><div class="bar"><a href="#builds">Hybrid builds</a><a href="#compare">Compare</a><a href="#inspection">Measurement checks</a><a class="btn action" href="./">Open builder ↗</a></div></nav>
 <main>
 <section><div class="cover">
 <div><h4>V3 / Assembly gallery</h4><h1>Five instruments.<br>One controller.</h1>
@@ -30,16 +51,23 @@ dialog{max-width:min(1040px,92vw);border:0;border-radius:15px;padding:16px}dialo
 <figure><img alt="Assembled concept controller" id="display" src="progress/rig-io-hero.jpg"><figcaption class="dots" id="steps"></figcaption></figure></div>
 <div class="meta" id="stats"></div></section>
 <section id="builds"><h4>Editable examples</h4><h2>Mix parts across devices</h2><div class="cards" id="hybrids"></div></section>
+<section id="compare">
+<h4>Model history</h4>
+<div class="heading"><h2>Compare the two builds</h2><select id="pair" aria-label="Model to compare"></select></div>
+<figure id="versus"><img id="latest" alt="CustomDJ V3 overhead render"><img id="earlier" alt="Earlier overhead render from Claude"><span class="divider"></span><input type="range" min="0" max="100" value="50" aria-label="Amount of original model visible" id="wipe"></figure>
+<div id="legend"><button data-percent="100">Claude · original</button><button data-percent="50" aria-pressed="true">Split view</button><button data-percent="0">Codex · V3</button><a class="btn action" id="open3d" href="./">Open in 3D ↗</a></div>
+<p>Drag across the image to reveal each model. Both are renders from the project. Their lighting and framing differ. The measurements below use separate device references.</p>
+</section>
 <section id="inspection"><h4>Independent measurement checks</h4><h2>How close is each model?</h2>
 <p id="totals">Reading measured landmarks…</p>
 <div id="inspect"><div id="map"></div><div id="gauge"></div></div>
 <div class="heading"><div class="row"><input type="search" id="search" placeholder="Find a model" aria-label="Find a model"><select id="filter" aria-label="Inspection status"><option value="">All statuses</option><option value="checked">Checked</option><option value="review">Needs review</option></select></div><small id="found"></small></div>
 <div id="tableWrap"><table><thead><tr><th>Device</th><th>Controls</th><th>Top p90</th><th>Angle</th><th>Photo</th><th>Views</th><th>Result</th></tr></thead><tbody id="devices"></tbody></table></div>
 <p>Each view needs at least six test landmarks. The target is a root mean square error below 5 pixels for renders and 10 pixels for photos. Top views also need 90% of measured positions within 1 mm. The checks cover sampled control positions. They leave surface finish, internal clearances and production fit unverified.</p>
-<div class="resources"><a href="checks/REPORT.md">Inspection report</a><a href="checks/REVIEW.md">Discrepancies</a><a href="checks/assemblies.csv" download>Geometry totals</a><a href="checks/ranked.csv" download>Measured offsets</a></div>
+<div class="resources"><a href="checks/REPORT.md">Inspection report</a><a href="checks/REVIEW.md">Discrepancies</a><a href="checks/assemblies.csv" download>Geometry totals</a><a href="checks/ranked.csv" download>Measured offsets</a><a href="checks/changes.csv" download>Corrections</a><a href="checks/wheel-audit.json" download>Rotor dimensions</a></div>
 </section>
 <section><h4>Blender studies</h4><h2>Details and earlier passes</h2><div id="museum" class="preview"></div></section>
-<footer><h3>Scope and source material</h3><p>These are original procedural models. The device layouts start from the existing measurement dossiers. Revisions use published dimensions and independent image checks. Private references stay outside this gallery. The STEP files are design studies. Many mounting openings are estimates. Check the individual parts before fabrication.</p><div class="resources"><a href="Plan.md">Build plan</a><a href="./#library">Browse all presets</a><a href="examples/rig-io.report.json">Club rig CAD report</a></div></footer>
+<footer><h3>Scope and source material</h3><p>These are original procedural models. The device layouts start from the existing measurement dossiers. Revisions use published dimensions and independent image checks. Private references stay outside this gallery. The STEP files are design studies. Many mounting openings are estimates. Check the individual parts before fabrication.</p><div class="resources"><a href="Plan.md">Build plan</a><a href="checks/effects-render.html">Effects check</a><a href="checks/monitor-render.html">Headphone check</a><a href="./#library">Browse all presets</a><a href="examples/rig-io.report.json">Club rig CAD report</a></div></footer>
 </main>
 <dialog><div class="heading"><h3></h3><button id="close">Close</button></div><img alt=""></dialog>
 <script type="module" src="review.js"></script>

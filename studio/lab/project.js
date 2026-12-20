@@ -10,17 +10,18 @@ export const prefix=k=>({L:'deck_left.',R:'deck_right.',C:'deck_c.',D:'deck_d.'}
 export const sideOf=role=>sides.find(k=>role?.startsWith(prefix(k)))||'L'
 export const tag=k=>'ABCD'[sides.indexOf(k)]
 export const bankRole=(r,banks)=>{
- if(banks?.linkMixer&&/^mixer\.(?:fader_ch|ch)[12](?:_|$)/.test(r)){
+ if(banks?.linkMixer&&/^mixer\.(?:cue_ch|fader_ch|ch)[12](?:_|$)/.test(r)){
    return r.replace(/ch([12])/,(_,n)=>'ch'+(sides.indexOf(banks[n==='1'?'L':'R'])+1))
  }
  const side=sideOf(r)
  return banks?.[side]&&r.startsWith(prefix(side))?prefix(banks[side])+r.substring(prefix(side).length):r
 }
-const deckFunctions={start_stop:'Play / pause',cue:'Cue',pitch_fader:'Tempo',jog:'Jog',sync:'Sync',loop_on:'Loop',loop_half:'Half loop',loop_double:'Double loop',beat_jump_back:'Beat back',beat_jump_fwd:'Beat forward',range:'Range',pitch_bend_minus:'Bend −',pitch_bend_plus:'Bend +',screen:'Track screen',pads:'Pad screen'}
+const deckFunctions={speed_33:'33⅓ rpm',speed_45:'45 rpm',motor:'Motor power',motor_off:'Motor stop',brake:'Brake time',brake_step:'Change brake time',start_stop:'Play / pause',cue:'Cue',pitch_fader:'Tempo',jog:'Jog',sync:'Sync',loop_on:'Loop',loop_half:'Half loop',loop_double:'Double loop',beat_jump_back:'Beat back',beat_jump_fwd:'Beat forward',range:'Range',pitch_bend_minus:'Bend −',pitch_bend_plus:'Bend +',screen:'Track screen',pads:'Pad screen'}
 for(let i=1;i<=8;i++)deckFunctions['pad_'+i]='Hot cue '+i
 export const roles={'':'Visual only','mixer.main_level':'Master level','mixer.crossfader':'Crossfader','mixer.screen':'Mixer display'}
 for(const [i,s] of sides.entries()){
  const deck=tag(s)
+ roles['mixer.cue_ch'+(i+1)]=deck+' · Headphone cue'
  for(const [k,v] of Object.entries(deckFunctions))roles[prefix(s)+k]=deck+' · '+v
  roles['mixer.fader_ch'+(i+1)]=deck+' · Channel level'
  for(const [k,v] of Object.entries({low:'Low',mid:'Mid',high:'High',level:'Trim',fx:'Filter'}))roles['mixer.ch'+(i+1)+'_'+k]=deck+' · '+v
@@ -34,13 +35,30 @@ for(const [i,effect] of ['Filter','Filter roll','Noise','Flanger'].entries()){
  roles['mixer.fx_assign_ch'+(i+1)]='FX assign · '+'ABCD'[i]
 }
 for(const [id,label] of Object.entries({fx_on:'On / off',fx_select:'Next effect',beat_left:'Shorter beat',beat_right:'Longer beat',fx_depth:'Depth',fx_parameter:'Parameter',fx_beat:'Beat time',fx_paddle_left:'Left paddle',fx_paddle_right:'Right paddle'}))roles['mixer.'+id]='FX · '+label
-export const continuous=r=>/^mixer\.(?:main_level|ch[1-4]_|crossfader|fader_ch|fx_(?:depth|parameter|beat)$)|pitch_fader$/.test(r)
+for(const [k,v] of Object.entries({cue_level:'Level',cue_mix:'Cue / master',cue_crossfader:'Channel blend',master_cue:'Master cue',split_cue:'Split cue'}))roles['mixer.'+k]='Headphones · '+v
+export const continuous=r=>/^mixer\.(?:cue_(?:level|mix|crossfader)$|main_level|ch[1-4]_|crossfader|fader_ch|fx_(?:depth|parameter|beat)$)|pitch_fader$|\.brake$/.test(r)
 export function validRoles(p){
- const allowed=r=>!r||(/jog_wheel|^jog$|turntable_platter|^platter$/.test(p.type)?r.endsWith('.jog'):
+ const allowed=r=>!r||r.endsWith('.motor')&&/knob|switch/.test(p.type)||(/jog_wheel|^jog$|turntable_platter|^platter$/.test(p.type)?r.endsWith('.jog'):
  /display|screen/.test(p.type)?/screen$|\.pads$/.test(r):
  /fader|knob|encoder|rotary|touch_strip|joystick/.test(p.type)?continuous(r):
  /button|pad|switch|lever|key|paddle/.test(p.type)?!continuous(r)&&!/(jog|screen|\.pads)$/.test(r):false)
  return Object.entries(roles).filter(([r])=>allowed(r))
+}
+// The first headphone bus is routable. Preserve secondary headphone
+// controls and non-channel cue sources as independent visual components.
+export function monitorRole(k,t,d){
+ if(/^(?:phones_b|phones2)\./.test(k))return ''
+ if(/knob|encoder|rotary/.test(t)){
+   if(/^(?:cue\.mix|hp\.(?:mixing|cue_mix)|(?:headphones|phones_a)\.(?:mix|cue_master)|monitor\.cue_mst|deck_left\.headphone_mix|(?:right|front|mixer)\.(?:cue_mix|hp_mix|phones_mix|hp_mixing)|mixer\.cue_knob_2)$/.test(k)||d.id==='roland-dj-808'&&k==='front.mixing')return 'mixer.cue_mix'
+   if(/^(?:(?:headphones|hp|phones_a|cue)\.(?:level|gain)|deck_left\.headphone_volume|(?:left|right|front|mixer)\.(?:cue_level|cue_gain|cue_vol|headphones?_level|hp_level|phones_level|phones_vol|cue_knob_1|headphones))$/.test(k)||d.id==='roland-dj-808'&&k==='front.volume')return 'mixer.cue_level'
+ }
+ if(t.includes('fader')&&/^(?:mixer\.(?:hp_)?cue_fader|headphones\.cue_fader|cue\.slider)$/.test(k))return 'mixer.cue_crossfader'
+ if(!/switch|button/.test(t))return ''
+ if(/^(?:cue\.split|(?:mixer|front|monitor|hp|phones_a)\.(?:mono_split|split_cue|cue_split|hp_split|mono_split_stereo))$/.test(k))return 'mixer.split_cue'
+ if(/^(?:(?:mixer|fx)\.(?:master_cue|cue_master)|master\.cue(?:_a)?)$/.test(k))return 'mixer.master_cue'
+ const cue=/^(?:mixer\.)?(?:ch_?|channel_)([1-4a-d])\.cue(?:_a)?$/.exec(k)||/^(?:mixer|headphones)\.(?:hp_)?cue_(?:ch)?([1-4a-d])$/.exec(k)
+ if(!cue||d.id==='xone-96'&&/[ab]/.test(cue[1]))return ''
+ return 'mixer.cue_ch'+(Number(cue[1])||'abcd'.indexOf(cue[1])+1)
 }
 export function mapping(p,d,forced){
  const k=p.id.toLowerCase().replace(/-/g,'_'),tail=k.split('.').at(-1),t=p.type
@@ -48,6 +66,12 @@ export function mapping(p,d,forced){
  const single=['player','turntable'].includes(d.kind)
  const side=forced||(single?'L':explicit?['right','b','2'].includes(explicit)?'R':'L':p.x>d.width*.5?'R':'L')
  const use=prefix(side)
+ if((k==='front.brake'&&d.id==='plx-crss12')||k==='motor.brake')return prefix(forced||'L')+(k==='motor.brake'?'brake':'brake_step')
+ if(/^(?:deck(?:_left|_right)?\.speed_|transport\.rpm_)(33|45)$/.test(k))return use+'speed_'+k.slice(-2)
+ if(k==='deck.motor_off')return use+'motor_off'
+ if(k==='transport.motor'||k==='deck.motor'||k==='deck.power'&&d.kind==='turntable')return use+'motor'
+ const monitor=monitorRole(k,t,d)
+ if(monitor)return monitor
  if(p.face!=='top'||/^(?:trs|bt|midi|link|vt)\.|^mixer\.trs_|hp_cue|headphone/.test(k))return ''
  if(/jog_wheel|^jog$|turntable_platter|^platter$/.test(t))return use+'jog'
  if(/display|screen/.test(t))return /pad/.test(k)?use+'pads':/fx/.test(k)?'mixer.screen':use+'screen'

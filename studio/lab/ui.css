@@ -281,3 +281,17 @@ svg.plan-preview{height:auto;stroke:none;aspect-ratio:auto}
 #stage:is([data-light=Blackout],[data-light=Booth]) #title:hover{background:#ffffff14}
 #stage:is([data-light=Blackout],[data-light=Booth]) #hud{background:transparent;box-shadow:none}
 #caption{width:100%}
+#popup:has(#planner){width:min(96%,1150px);max-height:96dvh}
+#planner .barrow{display:flex;gap:7px;align-items:center;margin-top:9px;flex-wrap:wrap;font-size:13px}
+#planner .barrow .stretch{flex:1}
+#planner label{margin:0;gap:6px}
+#planner select{max-width:min(285px,82vw)}
+#planner input[type=number]{max-width:78px}
+#planner .plStage{background:#f0f3f9;border-radius:12px;margin:10px 0;padding:7px 10px}
+#plSvg{width:100%;height:clamp(175px,40vh,510px);stroke:none;display:block;user-select:none;touch-action:none;cursor:crosshair;border-radius:6px}
+#plSvg [data-key]{cursor:move}
+#plSvg [data-key]:hover rect{stroke:#2854dd;stroke-width:2}
+#plRect{pointer-events:none}
+#plState{color:#334462;font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums}
+#plState.invalid{color:#ac2e24}
+@media(max-height:820px){#plSvg{height:32dvh}#planner button,#planner input,#planner select{padding:7px 9px}}

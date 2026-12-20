@@ -310,8 +310,8 @@ export function createStage(db,engine,api){
    if(!role||!engine.press(role)){api.toast(target.rocker?'Paddle motion preview · Effects not routed':'No transport action assigned');return}
    if(role.startsWith('bank.'))api.toast('Deck '+tag(engine.banks[role.split('.')[1]])+' selected')
    const o=target.o
-   o.position.y=target.pos.y-1.3
-   clearTimeout(target.timer);target.timer=setTimeout(()=>{o.position.y=target.pos.y;changed()},110)
+   o.position.copy(target.pos);o.translateY(-1.3)
+   clearTimeout(target.timer);target.timer=setTimeout(()=>{o.position.copy(target.pos);changed()},110)
   }else if(target)api.select(target.p.id,false)
   else api.select(null)
  }

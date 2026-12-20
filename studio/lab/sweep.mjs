@@ -23,6 +23,7 @@ async function device(id){
  return unpack(data,db.devices.get(id))
 }
 function inspect(b,s){
+ engine.mechanicsLayout(b.parts);engine.monitorLayout(b.parts)
  const q=openings(b),all=[q,...q.auxiliary],stock=!b.custom&&!b.parts.some(p=>p.swapped)
  const targets=new Set(all.flatMap(a=>[...a.holes.map(p=>p.id),...a.shared.map(p=>p.id),...a.skipped]))
  assert.equal(targets.size,b.parts.filter(p=>p.face==='top').length)
@@ -38,7 +39,7 @@ function inspect(b,s){
     if(!stock)continue
     if(p.face==='top'){
       const x=o.position.x+b.width/2,y=o.position.z+b.depth/2
-      if(Math.abs(p.x-x)>.05||Math.abs(p.y-y)>.05)console.log(b.id,id,'origin offset',+(x-p.x).toFixed(2),+(y-p.y).toFixed(2))
+      assert.ok(Math.hypot(p.x-x,p.y-y)<.05,id+' origin differs from current catalog by '+Math.hypot(p.x-x,p.y-y).toFixed(4)+' mm')
     }
  }
  s.tick(false,0)

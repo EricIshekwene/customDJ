@@ -1,3 +1,4 @@
+import {rotorAngle} from '../web/mechanics.js'
 import {stylePanel} from './surfaces.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -166,7 +167,7 @@ function wideDisplay(canvas,engine,side){
  ctx.fillStyle=blue;ctx.fillRect(16,h*.89,(w-32)*frac,5)
 }
 function decorate(o,p,s,engine){
- const part={o,p,angle:o.rotation.y,pos:o.position.clone(),cap:null,rotor:null,rocker:null,signals:[]}
+ const part={o,p,angle:o.rotation.y,pose:o.quaternion.clone(),pos:o.position.clone(),cap:null,rotor:null,rocker:null,signals:[]}
  o.userData.slot=p.id
  o.traverse(a=>{
   const n=label(a)
@@ -181,7 +182,7 @@ function decorate(o,p,s,engine){
     s.lamps.set([p.group,p.src.device,a.userData.switch].join('/'),lamp)
   }
   if(p.face==='top'&&p.src.device!==v2){
-    const distance=/^Rotor:/.test(n)?25:/^Pixels:/.test(n)?10:/^Annular glass|^Cover lip|^Lens gasket/.test(n)?17:/^Slipmat|^Mat pinstripe/.test(n)?16:0
+    const distance=/^Rotor:/.test(n)?25:/^Pixels:/.test(n)?(p.type==='display'?20:10):/^Annular glass|^Cover lip|^Lens gasket/.test(n)?17:/^Slipmat|^Mat pinstripe/.test(n)?16:0
     if(distance)s.layers.push([a,a.position.y,distance])
   }
   if(n.startsWith('FX rocker'))part.rocker=a
@@ -328,7 +329,7 @@ export function assembly(d,assets,engine){
     for(const [o,base,amount,axis='y'] of s.layers)o.position[axis]=base+amount*split
   }
   const active=Object.fromEntries(engine.sides.map(k=>[k,engine.state(k)])),master=engine.outputMeters()
-  for(const {o,p,cap,angle,rotor,rocker,signals} of s.parts.values()){
+  for(const {o,p,cap,pose,rotor,rocker,signals} of s.parts.values()){
    const resolved=bankRole(p.role,engine.banks),side=active[sideOf(resolved)]||active.L
    if(rocker&&resolved.startsWith('mixer.fx_paddle_')&&!rocker.userData.gripped)rocker.rotation.x=play&&engine.lit?.(resolved)?-.21:0
    if(signals.length){
@@ -338,12 +339,15 @@ export function assembly(d,assets,engine){
      const off=play&&((pad&&side.cues?.[Number(pad)-1]==null)||bank&&bank[2]!=='toggle'&&!on)
      for(const [a,stock,light,dim] of signals)a.material=on?light:off?dim:stock
    }
-   if(rotor)rotor.rotation.y=p.role?-side.angle:0
+   if(rotor)rotor.rotation.y=p.role?-rotorAngle(p,side):0
    const val=engine.value(resolved)
    if(cap&&p.axis){
     const v=play&&p.role?(p.role.includes('fader_ch')?1-val:val):p.home??.5
     cap.position[p.axis==='x'?'x':'z']=(v-.5)*(p.travel||0)
-   }else if(/knob|encoder|rotary/.test(p.type)&&p.face==='top')o.rotation.y=angle+(play&&p.role?(.5-val)*4.74:0)
+   }else if(/knob|encoder|rotary/.test(p.type)&&p.role){
+     o.quaternion.copy(pose)
+     if(play)o.rotateY(resolved.endsWith('.motor')?(side.motor?-.67:0):(.5-val)*4.74)
+   }
   }
   for(const [m,stock,[,,id,l,i]] of s.lights){
     const channel=sides[Number(id?.match(/^ch([1-4])_meter/)?.[1])-1]

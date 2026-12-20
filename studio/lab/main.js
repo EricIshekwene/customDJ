@@ -1,3 +1,5 @@
+import {reshell} from './reshell.js'
+import {planner} from './planner.js'
 import {createAdviceEditor} from '../advice/editor.js'
 import {appendSection,changeSection,groupsIn,planPreview} from './modules.js'
 import {createMidiEditor} from '../live/editor.js'
@@ -135,6 +137,8 @@ async function run(){
    }
    if(reset){engine.banks={L:'L',R:'R'};tab='build';filter=sectionFilter='';setMoving(false)}
    engine.banks.linkMixer=!d.parts.some(p=>/^mixer\.(?:ch|fader_ch)[34]/.test(p.role))
+   engine.monitorLayout?.(d.parts)
+   engine.mechanicsLayout?.(d.parts)
    midi.refresh()
    render(reset)
    document.querySelector('header').inert=false
@@ -207,9 +211,10 @@ async function run(){
    card('starter',title(),d.custom?sourceCount+' source models':(d.brand||'')+' · '+words(d.kind),'grid',d.custom?'':thumb(d.id)).replace('class="card"','class="card outlined"')+
    '<div class="two">'+btn('presets','Presets','grid')+btn('sections','Combine','build')+'</div>'+
    '<div class="row between">'+btn('moduleAdd','Add section','plus','link')+(d.parts.some(p=>p.group)?btn('moduleEditBtn','Sections','edit','link'):'')+'</div>',btn('blank','Start blank','','link'))+
-  section('Faceplate',swatches(finishes,c.finish)+'<div class="row between">'+btn('surface','Material & light','sliders','link')+(d.custom?btn('dimensions','Resize','edit','link'):'')+'</div>','<small>'+esc(c.finish)+'</small>')+
+  section('Faceplate',(d.parts.some(p=>p.face==='top')?btn('openPlan','Panel editor','edit','outlined full'):'')+swatches(finishes,c.finish)+'<div class="row between">'+btn('surface','Material & light','sliders','link')+(d.custom?btn('dimensions','Resize','edit','link'):btn('reshell','Custom case','build','link'))+'</div>','<small>'+esc(c.finish)+'</small>')+
   section('Components','<div class="shortcuts">'+hits.map(({name,pic,sub,p},i)=>card('quick'+i,name,sub,typeIcon(p.type),d.id==='rane-performer'&&!p.swapped?'<img alt="" src="progress/'+pic+'.jpg">':preview(p.src))).join('')+'</div>'+(!hits.length?hint('Add individual controls or combine a deck and mixer to get started.'):'')+btn('addMain','Add a part','plus','primary full'),btn('allparts','View all','','link'),'jumpSection')+'</div>'
-  on('presets',presets);on('starter',presets);on('sections',()=>sections());on('blank',()=>dimensions(false));if(d.custom)on('dimensions',()=>dimensions(true))
+  on('presets',presets);on('starter',presets);on('sections',()=>sections());on('blank',()=>dimensions(false));if(d.custom)on('dimensions',()=>dimensions(true));else on('reshell',adapt)
+  if($('openPlan'))on('openPlan',plan)
   on('surface',appearance)
   on('moduleAdd',()=>addSection())
   if($('moduleEditBtn'))on('moduleEditBtn',()=>sectionEditor())
@@ -217,6 +222,7 @@ async function run(){
   colors(host,x=>edit(z=>z.finish=x))
   hits.forEach(({p},i)=>on('quick'+i,()=>select(p.id,true)))
  }
+ function plan(){planner({db,c,selected,modal,close,apply,store,cache,toast})}
  function appearance(){
   const look={...d.look}
   modal('Material & light','<label>Lighting<select id="rigLight">'+choices(environments.map(k=>[k,k]),look.light)+'</select></label>'+
@@ -291,7 +297,7 @@ async function run(){
    pill(fit.ok?'No new overlaps':'Needs attention',fit.ok?'':'red'))+
    section('Panel study','<p class="muted">'+panelSummary()+'</p>'+(omitted.length?hint(omitted.length+' openings omitted. '+omitted.slice(0,5).join(', ')+(omitted.length>5?'…':'')):'')+btn('plateReport','Open layout report','right','link'))+
    section('Playback','<p class="muted">'+mapped+' controls assigned · '+(d.parts.length-mapped)+' visual</p>'+miss.map(k=>hint('Add a play button for deck '+(k==='left'?'A':'B')+'.')).join('')+btn('routes','View assignments','right','link'))+
-   physical+section('Library',btn('quality','Review all models','grid','outlined full')+'<a href="review.html" class="reportlink">Assembly gallery and inspection results ↗</a>')
+   physical+section('Library',btn('quality','Review all models','grid','outlined full')+(!d.custom?'<a class="reportlink" href="review.html#compare/'+d.id+'">Compare original and V3 ↗</a>':'')+'<a href="review.html" class="reportlink">Assembly gallery and inspection results ↗</a>')
   on('runAdvice',()=>advice.open());on('plateReport',plateReport);on('routes',bindings);on('quality',quality)
   issues.slice(0,20).forEach((q,i)=>{if($('issue'+i))on('issue'+i,()=>select(q.ids[0],true))})
  }
@@ -348,7 +354,11 @@ async function run(){
  }
  function addSection(copy){
   const defaults=copy?copy.parts[0].src.device:'rane-four'
-  const targets=devices.map(x=>[x.id,sourceLabel(x)])
+  const saved=[]
+  for(const entry of cache('sections',[])){
+    try{const kit=compile(db,validate(db,entry));if(kit.parts.length)saved.push({name:entry.name,parts:kit.parts})}catch{}
+  }
+  const targets=[...saved.map((v,i)=>['kit'+i,'Saved · '+v.name]),...devices.map(x=>[x.id,sourceLabel(x)])]
   const deckChoices=[['','Keep assignments'],['L','Deck A'],['R','Deck B'],['C','Deck C'],['D','Deck D']]
   const place=[['inside','Find space on panel'],...(d.custom?[['left','Extend left edge'],['right','Extend right edge']]:[])]
   const startPlace=d.custom&&d.parts.length?'right':'inside'
@@ -357,9 +367,9 @@ async function run(){
     '<label>Routing<select id="deckModule">'+choices(deckChoices,'')+'</select></label>'+
     '<label>Placement<select id="placeModule">'+choices(place,startPlace)+'</select></label>'+
     '<div id="modulePreview"></div>'+btn('insertModule','Add to design','plus','primary full'),true)
-  let candidate
+  let candidate,kit=copy
   function draw(){
-   const args={device:copy?defaults:$('sourceModule').value,section:$('module')?.value,side:$('deckModule').value,placement:$('placeModule').value,items:copy?.parts,name:copy?.name}
+   const args={device:kit?kit.parts[0].src.device:$('sourceModule').value,section:kit?undefined:$('module').value,side:$('deckModule').value,placement:$('placeModule').value,items:kit?.parts,name:kit?.name}
    try{
     candidate=appendSection(db,c,args)
     const {build:b,group}=candidate
@@ -372,7 +382,11 @@ async function run(){
    }
   }
   function load(){
-    const list=groups(device($('sourceModule').value))
+    const k=$('sourceModule').value
+    kit=k.startsWith('kit')?saved[Number(k.slice(3))]:null
+    $('module').closest('label').hidden=!!kit
+    if(kit){draw();return}
+    const list=groups(device(k))
     $('module').innerHTML=choices(list.map(([k,parts])=>[k,k+' · '+parts.length]),list.find(([k])=>k==='Channel 1')?.[0]||list[0]?.[0])
     draw()
   }
@@ -425,9 +439,23 @@ async function run(){
    on('newSection',()=>addSection())
    on('dropSection',()=>change('remove'))
  }
+ function adapt(){
+  try{
+   const {next,build:b,moved,wallCount,missing,offset}=reshell(db,c)
+   modal('Make a custom case',
+   '<p>Keep your controls, colors and assignments. Replace the stock body and printed artwork with a rectangular enclosure, new labels and movable ports. You can resize it or extend either edge.</p>'+
+   '<dl><dt>Current case</dt><dd>'+[d.width,d.depth,d.height].join(' × ')+' mm</dd><dt>Custom case</dt><dd>'+next.size.join(' × ')+' mm</dd><dt>Controls retained</dt><dd>'+b.parts.length+' / '+d.parts.length+'</dd><dt>Wall openings</dt><dd>'+wallCount+'</dd></dl>'+planPreview(b)+
+   (offset.some(Boolean)?hint('The top panel shifts '+offset[0]+' mm right and '+offset[1]+' mm forward to leave edge clearance.'):'')+
+   moved.map(row=>hint(row.name+' moves '+row.distance+' mm to clear the new frame.')).join('')+
+   (missing.length?hint('Shown without mounting holes · '+missing.join(', ')):'')+
+   hint('The case is a fit study. Inspect the parts and estimated openings in Checks. Undo restores the original case.')+
+   btn('toCustom','Use custom case','build','primary full'))
+   on('toCustom',()=>replaceProject(next))
+  }catch(e){toast(e.message,4500,true)}
+ }
  function dimensions(resize){
   let z=resize?structuredClone(c):recipe('custom')
-  modal(resize?'Resize chassis':'Start with a blank panel','<p>Dimensions are in millimetres. Height is measured from the desk to the faceplate.</p>'+['Width','Depth','Height'].map((name,i)=>'<label>'+name+'<input id="dim'+i+'" type="number" value="'+z.size[i]+'" min="'+[180,160,28][i]+'" max="'+[1800,850,185][i]+'" step="0.1"></label>').join('')+'<p id="invalid" class="danger"></p>'+btn('confirmSize',resize?'Apply size':'Create panel','build','primary full'))
+  modal(resize?'Resize chassis':'Start with a blank panel','<p>Dimensions are in millimetres. Height is measured from the desk to the faceplate.</p>'+['Width','Depth','Height'].map((name,i)=>'<label>'+name+'<input id="dim'+i+'" type="number" value="'+z.size[i]+'" min="'+[180,160,28][i]+'" max="'+[1800,850,185][i]+'" step="0.01"></label>').join('')+'<p id="invalid" class="danger"></p>'+btn('confirmSize',resize?'Apply size':'Create panel','build','primary full'))
   on('confirmSize',()=>{
    z.size=z.size.map((_,i)=>Number($('dim'+i).value))
    const bad=z.size.findIndex((_,i)=>!$('dim'+i).checkValidity()||!$('dim'+i).value)
@@ -635,9 +663,9 @@ async function run(){
  })
  const club=()=>compose(db,[{device:'cdj-3000',section:'Whole panel',side:'L'},{device:'djm-s11',section:'Whole panel',side:''},{device:'cdj-3000',section:'Whole panel',side:'R'}])
  async function launch(first){
-   const [path,key]=location.hash.slice(1).split('/')
+   const [path,key,focusKey]=location.hash.slice(1).split('/')
    let config=first?cache('current',recipe()):c
-   if(path==='preset'&&available(key))config=recipe(key)
+   if(['preset','adapt','locate'].includes(path)&&available(key))config=recipe(key)
    if(path==='club')config=club()
    if(path==='rig')config=await read('examples/rig-io.json')
    if(['split-decks','motor-four'].includes(path))config=await read('examples/'+path+'.json')
@@ -649,6 +677,12 @@ async function run(){
    if(path==='advice')advice.open()
    if(path==='combine')sections()
    if(path==='modules')sectionEditor()
+   if(path==='panel')plan()
+   if(path==='adapt'&&available(key))adapt()
+   if(path==='locate'&&available(key)){
+     const p=d.parts.find(p=>encodeURIComponent(p.id)===focusKey)
+     if(p)select(p.id,true)
+   }
    if(path==='part'&&d.parts.some(p=>p.id===key))select(key,true)
    if(path==='view'&&$(key+'Snap')?.dataset.view)$(key+'Snap').click()
  }

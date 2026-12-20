@@ -35,7 +35,30 @@ $('totals').textContent=scored.length+' of '+views.length+' measured views passe
 const state=g=>g.status==='checked'?'<span class="badge">Checked</span>':'<span class="badge amber">In review</span>'
 const value=(x,unit=' px')=>x==null?'—':x+unit
 const label=d=>[d.brand,d.name].filter(Boolean).join(' ')
-let active=location.hash.slice(1),serial=0
+const pair=$('pair')
+pair.innerHTML=items.map(d=>'<option value="'+d.id+'">'+esc(label(d))+'</option>').join('')
+function wipe(n){
+ $('versus').style.setProperty('--x',n+'%')
+ $('wipe').value=n
+ $('wipe').setAttribute('aria-valuetext',n+' percent original, '+(100-n)+' percent V3')
+ for(const el of $('legend').querySelectorAll('button'))el.setAttribute('aria-pressed',Number(el.dataset.percent)===Number(n))
+}
+$('wipe').oninput=e=>wipe(e.target.value)
+for(const el of $('legend').querySelectorAll('button'))el.onclick=()=>wipe(el.dataset.percent)
+wipe(50)
+function compare(d){
+ pair.value=d.id
+ $('versus').style.setProperty('--r',d.width/d.depth)
+ for(const [key,edition] of [['latest','v3'],['earlier','original']]){
+    $(key).src='compare/'+d.id+'-'+edition+'.webp'
+    $(key).alt=label(d)+' · '+(edition==='v3'?'Blender V3':'Original')
+ }
+ $('open3d').href='./#preset/'+d.id
+}
+pair.onchange=()=>{
+ active=pair.value;history.replaceState(null,'','#compare/'+active);draw();show()
+}
+let active=location.hash.slice(1).replace(/^compare\//,''),serial=0
 if(!items.some(d=>d.id===active))active='rane-performer'
 function draw(){
  const list=items.filter(d=>label(d).toLowerCase().includes($('search').value.trim().toLowerCase())&&(!$('filter').value||d.g.status===$('filter').value))
@@ -52,26 +75,47 @@ function draw(){
 async function show(){
  const i=++serial,d=items.find(d=>d.id===active),g=await read('checks/'+d.id+'.json')
  if(serial!==i)return
+ compare(d)
  const measured=g.landmarks?.Top?.test||{}
  const parts=d.parts.filter(p=>p.face==='top')
  const top=Math.min(0,...parts.map(p=>p.y-p.d/2))
  const color=a=>a==null?'#c2c9d3':a<=.5?'#267d7b':a<=1?'#4976d5':'#d07a27'
  $('map').innerHTML='<small>'+[[.2,'≤ 0.5 mm'],[.9,'≤ 1 mm'],[2,'> 1 mm'],[null,'Unscored']].map(([a,l])=>'<span><i style="background:'+color(a)+'"></i>'+l+'</span>').join('')+'</small><svg viewBox="-5 '+(top-5)+' '+(d.width+10)+' '+(d.depth-top+10)+'"><rect x="0" y="0" rx="4" width="'+d.width+'" height="'+d.depth+'" fill="white" stroke="#bcc5d1"/>'+parts.map((p,id)=>'<rect data-part="'+id+'" x="'+(p.x-p.w/2)+'" y="'+(p.y-p.d/2)+'" width="'+p.w+'" height="'+p.d+'" rx="'+(p.shape==='round'?p.w/2:1)+'" fill="'+color(measured[p.id]?.errorMm)+'"><title>'+esc(p.id)+'</title></rect>').join('')+'</svg><div id="readout">Point to a control to see its measured offset.</div>'
- for(const el of $('map').querySelectorAll('[data-part]')){
-  el.onpointerenter=el.onclick=()=>{const p=parts[el.dataset.part],a=measured[p.id];$('readout').textContent=p.id+' · '+(a?value(a.errorMm,' mm')+' / '+value(a.errorPx):'No top measurement')}
+ $('map').insertAdjacentHTML('beforeend','<div class="record"><select id="measurement" aria-label="Measured control">'+parts.map((p,k)=>'<option value="'+k+'">'+esc(p.name||p.id)+'</option>').join('')+'</select><a class="btn" id="inspect3d">Inspect in 3D ↗</a></div>')
+ function inspect(k){
+    const p=parts[k],a=measured[p.id]
+    $('measurement').value=k
+    $('map').querySelector('.chosen')?.classList.remove('chosen')
+    $('map').querySelector('[data-part="'+k+'"]').classList.add('chosen')
+    $('inspect3d').href='./#locate/'+d.id+'/'+encodeURIComponent(p.id)
+    $('readout').textContent=p.id+' · '+(a?value(a.errorMm,' mm')+' / '+value(a.errorPx):'No top measurement')
  }
+ for(const el of $('map').querySelectorAll('[data-part]')){
+  el.onclick=()=>inspect(el.dataset.part)
+  el.onpointerenter=()=>{const p=parts[el.dataset.part],a=measured[p.id];$('readout').textContent=p.id+' · '+(a?value(a.errorMm,' mm')+' / '+value(a.errorPx):'No top measurement')}
+ }
+ $('measurement').onchange=e=>inspect(e.target.value)
+ $('map').querySelector('svg').onpointerleave=()=>inspect($('measurement').value)
+ inspect(Math.max(0,parts.findIndex(p=>p.id===g.views[0]?.worst)))
  $('gauge').innerHTML='<div class="heading"><h3>'+esc(label(d))+'</h3>'+state(g)+'</div><small>'+g.mapped+' mapped controls · '+g.templates+' templates · '+Number(g.triangles).toLocaleString()+' triangles</small>'+
  ['Top','Angle','Photo'].map(view=>{
    const v=g.views.find(a=>a.name===view)
    if(!v)return '<div class="metric"><div class="bar">'+view+'<small>Needs reference</small></div></div>'
    return '<div class="metric"><div class="bar"><strong>'+view+'</strong><b>'+value(v.rmsPx)+' / '+v.limitPx+' px</b></div><small>'+v.points+' landmarks'+(v.p90mm!=null?' · p90 '+v.p90mm+' mm':'')+' · '+esc(v.method)+'</small><div class="track"><i class="'+(v.passed?'':'warn')+'" style="width:'+Math.min(100,v.rmsPx/v.limitPx*100)+'%"></i></div></div>'
- }).join('')+'<div class="actions"><a class="btn action" href="./#preset/'+d.id+'">Open preset ↗</a><a href="checks/'+d.id+'.json" download>Measurements</a><a href="models/'+d.id+'.glb" download>GLB</a><a href="blender/'+d.id+'.blend" download>Blender</a></div><div id="cadLink"></div>'
+ }).join('')+'<div class="actions"><a class="btn action" href="./#preset/'+d.id+'">Open preset ↗</a><a href="checks/'+d.id+'.json" download>Measurements</a><a href="models/'+d.id+'.glb" download>GLB</a><a href="blender/'+d.id+'.blend" download>Blender</a></div><div id="cadLink"></div><div id="variantLink"></div>'
  fetch('cad/'+d.id+'.json').then(r=>r.ok?r.json():null).then(a=>{
     if(!a||i!==serial)return
     const count=a.omittedOffPanel.length+a.skippedTop.length
     $('cadLink').innerHTML='<small>CAD shell study · '+count+' unresolved mounts</small><div class="actions"><a href="cad/'+d.id+'.step" download>Shell STEP</a>'+(a.wallStudy?'<a href="cad/'+d.id+'-walls.step" download>Walls STEP</a>':'')+(a.auxiliaryStudy?'<a href="cad/'+d.id+'-display.step" download>Displays STEP</a>':'')+'<a href="cad/'+d.id+'.json" download>Mount report</a></div>'
  })
+ fetch('adapted/'+d.id+'.json').then(r=>r.ok?r.json():null).then(a=>{
+    if(!a||i!==serial)return
+    const n=a.omittedOffPanel.length+a.skippedTop.length
+    $('variantLink').innerHTML='<small>Custom case · '+[a.width,a.depth,a.height].join(' × ')+' mm · '+n+' unresolved mounts</small><div class="actions"><a href="./#adapt/'+d.id+'">Preview changes ↗</a><a href="adapted/'+d.id+'-design.json" download>Design</a><a href="adapted/'+d.id+'.step" download>Case STEP</a>'+(a.wallStudy?'<a href="adapted/'+d.id+'-walls.step" download>Walls</a>':'')+(a.auxiliaryStudy?'<a href="adapted/'+d.id+'-display.step" download>Displays</a>':'')+'<a href="adapted/'+d.id+'.json" download>Report</a></div>'
+ })
 }
 $('search').oninput=$('filter').onchange=draw
 draw();await show()
 if(location.hash&&active===location.hash.slice(1))$('inspection').scrollIntoView()
+
+if(location.hash.startsWith('#compare/'))$('compare').scrollIntoView()

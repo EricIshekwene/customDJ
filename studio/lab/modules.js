@@ -10,7 +10,7 @@ const position=(p,x,y)=>({...p,x:round(x),y:round(y)})
 export function remap(role,side){
  if(!side)return role
  const n=sides.indexOf(side)+1
- return role.replace(/^deck_(left|right|c|d)\./,prefix(side)).replace(/^mixer\.(fader_ch|ch)[1-4](_|$)/,(_,id,end)=>'mixer.'+id+n+end)
+ return role.replace(/^deck_(left|right|c|d)\./,prefix(side)).replace(/^mixer\.(fader_ch|cue_ch|ch)[1-4](_|$)/,(_,id,end)=>'mixer.'+id+n+end)
 }
 export function shift(c,items,dx,dy){
  if(!Number.isFinite(dx+dy))throw Error('Choose a valid displacement.')
@@ -87,6 +87,7 @@ export function appendSection(db,c,{device,section,side='',placement='right',ite
    const src=p.src||p
    const role=remap(p.role??mapping(src,donor,side),side&&(!section||section.startsWith('Channel '))?side:'')
    const id=addPart(next,src,p.x+dx,p.y+dy,role,group,groupName)
+   if(p.caption)editPart(next,id,{caption:p.caption})
    if(p.paint&&p.paint!=='Original')editPart(next,id,{paint:p.paint})
  }
  const b=compile(db,validate(db,next))

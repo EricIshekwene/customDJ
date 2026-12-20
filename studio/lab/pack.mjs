@@ -33,7 +33,7 @@ for(const d of cat.devices){
  for(const shot of ['hero','top']){
    const out=path.join(site,'thumbs',d.id+'-'+shot+'.webp')
    if(exists(out)&&!process.env.FRESH)continue
-   const src=[shot==='hero'&&d.id!=='rane-performer'&&path.join(folder,'factory/preview',d.id+'.jpg'),d.id==='rane-performer'&&path.join(performer,shot==='top'?'overhead.jpg':'hero.jpg'),...['jpg','png'].map(ext=>'../device-dossiers/'+d.id+'/model/renders/'+shot+'.'+ext)].find(f=>f&&exists(f))
+   const src=[shot==='top'&&d.id!=='rane-performer'&&path.join(folder,'factory/check',d.id+'-top.jpg'),shot==='hero'&&d.id!=='rane-performer'&&path.join(folder,'factory/preview',d.id+'.jpg'),d.id==='rane-performer'&&path.join(performer,shot==='top'?'overhead.jpg':'hero.jpg'),...['jpg','png'].map(ext=>'../device-dossiers/'+d.id+'/model/renders/'+shot+'.'+ext)].find(f=>f&&exists(f))
    if(!src){console.warn('Missing preview',d.id,shot);continue}
    const img=await loadImage(src),width=shot==='hero'?440:760,height=Math.round(width*img.height/img.width)
    const c=createCanvas(width,height),ctx=c.getContext('2d')
@@ -63,10 +63,14 @@ if(exists(rigFile)){
  }
  fs.writeFileSync(rigFile,JSON.stringify(rig,null,2)+'\n')
 }
-if(exists('tests/effects-render.html')){
- copy('tests/effects-render.html','checks/effects-render.html')
- await bundle({entryPoints:['tests/effects-render.js'],bundle:true,format:'esm',minify:true,outfile:path.join(site,'checks/effects-render.js')})
+for(const name of ['effects-render','monitor-render'])if(exists('tests/'+name+'.html')){
+ copy('tests/'+name+'.html','checks/'+name+'.html')
+ await bundle({entryPoints:['tests/'+name+'.js'],bundle:true,format:'esm',minify:true,outfile:path.join(site,'checks/'+name+'.js')})
 }
+const surface=path.join(folder,'inspection/verify/surface.json')
+if(exists(surface))copy(surface,'checks/surface.json')
+const wheels=path.join(folder,'factory/wheel-audit.json')
+if(exists(wheels))copy(wheels,'checks/wheel-audit.json')
 const report=path.join(folder,'inspection/dist/index.json')
 if(exists(report))copy(report,'checks/index.json')
 else fs.writeFileSync(path.join(site,'checks/index.json'),'{}')
@@ -79,8 +83,8 @@ if(exists('lab/main.js')){
  await bundle({entryPoints:['lab/main.js'],bundle:true,format:'esm',minify:true,outfile:path.join(site,'app.js')})
  for(const p of ['index.html','ui.css'])copy('lab/'+p,p)
 }
-for(const id of ['rane-four','djm-s11','cdj-3000','ddj-flx10','ddj-rev7','ddj-flx4','djm-a9','opus-quad','plx-1000','plx-crss12','sl-1200mk7']){
- for(const view of ['hero','top','front','rear','transport','jog','cdj','hood','meter','paddle','headshell','bearing']){
+for(const id of ['rane-four','djm-s11','cdj-3000','ddj-flx10','ddj-rev7','ddj-flx4','djm-a9','opus-quad','plx-1000','plx-crss12','sl-1200mk7','technics-sl-1200gr2','ddj-flx6','ddj-grv6','omnis-duo','prime-4-plus','rane-twelve-mkii','sc6000-prime','traktor-s4-mk3','xdj-xz']){
+ for(const view of ['hero','top','front','rear','wheel','lamp','transport','jog','cdj','hood','meter','paddle','headshell','bearing']){
    for(const stage of ['stage1','stage2','']){
      const name=id+'-'+view+'.jpg',file=path.join(folder,'factory/check',stage,name)
      if(exists(file))copy(file,'progress/'+(stage?stage+'-':'')+name)

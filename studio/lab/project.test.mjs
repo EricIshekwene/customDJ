@@ -105,3 +105,29 @@ test('Changing deck layers reroutes a two-channel strip, keeping physical four-c
  assert.equal(bankRole('mixer.fader_ch2',{L:'C',R:'D',linkMixer:true}),'mixer.fader_ch4')
  assert.equal(bankRole('mixer.ch1_high',{L:'C',R:'D',linkMixer:false}),'mixer.ch1_high')
 })
+test('Headphone controls use the first monitor, distinguish cue and crossfaders, and follow a two-channel bank',()=>{
+ for(const id of ['rane-four','rane-performer']){
+   const get=key=>prep(recipe(id)).parts.find(q=>q.id===key).role
+   assert.equal(get('front.cue_level'),'mixer.cue_level')
+   assert.equal(get('front.cue_mix'),'mixer.cue_mix')
+   assert.equal(get('front.split_cue'),'mixer.split_cue')
+   for(let i=1;i<=4;i++)assert.equal(get('mixer.cue_ch'+i),'mixer.cue_ch'+i)
+ }
+ assert.equal(bankRole('mixer.cue_ch2',{L:'C',R:'D',linkMixer:true}),'mixer.cue_ch4')
+ const deck=prep(recipe('djm-s11'))
+ assert.equal(deck.parts.filter(q=>q.role==='mixer.crossfader').length,1)
+ assert.equal(deck.parts.find(q=>q.id==='mixer.hp_cue_fader').role,'mixer.cue_crossfader')
+ const a9=prep(recipe('djm-a9'))
+ assert.equal(a9.parts.find(q=>q.id==='ch1.cue_a').role,'mixer.cue_ch1')
+ assert.equal(a9.parts.find(q=>q.id==='ch1.cue_b').role,'')
+})
+test('Speed buttons, drive switches and braking use the correct wing and action',()=>{
+ const pick=(d,id)=>prep(recipe(d)).parts.find(p=>p.id===id)?.role
+ assert.equal(pick('ddj-rev7','deck_right.speed_45'),'deck_right.speed_45')
+ assert.equal(pick('sl-1200mk7','deck.speed_33'),'deck_left.speed_33')
+ assert.equal(pick('sl-1200mk7','deck.power'),'deck_left.motor')
+ assert.equal(pick('rane-twelve-mkii','transport.rpm_45'),'deck_left.speed_45')
+ assert.equal(pick('reloop-rp-8000-mk2','motor.brake'),'deck_left.brake')
+ assert.equal(pick('plx-crss12','front.brake'),'deck_left.brake_step')
+ assert.equal(pick('rane-seventy','fx.brake'),'')
+})
