@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id)
 const read=async p=>{const response=await fetch(p,{cache:'no-store'});if(!response.ok)throw Error('This report is being rebuilt.');return response.json()}
 const words=s=>s.replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase())
 const opt=(p,k)=>new Option(p,k)
-const [index,cat]=await Promise.all([read('angles/index.json'),read('catalog.json')])
+const [index,cat,prints]=await Promise.all([read('angles/index.json'),read('catalog.json'),read('checks/inscriptions.json').catch(()=>({}))])
 const models=new Map(index.map(v=>[v.id,v])),catalog=new Map(cat.devices.map(d=>[d.id,d]))
 const [requested,partKey]=location.hash.slice(1).split('/').map(decodeURIComponent)
 const ready=index.filter(a=>a.coverage)
@@ -38,7 +38,13 @@ function review(key){
  box.replaceChildren(info('h3','Visual review'))
  if(!s){box.append(info('p','Waiting for numbered close-ups for this build.'));return}
  const n=s.pages.findIndex(p=>p.parts.includes(key))
- box.append(info('p',current.parts+' photographed · '+s.count+' visually reviewed'))
+ box.append(info('p',current.parts+' parts on file · '+s.count+' visually reviewed'))
+ const proof=prints[current.id]
+ if(current.stock){
+   if(proof?.sha256===current.hash&&!proof.errors.length){
+     box.append(info('small','Automated checks covered '+proof.count+' parts and '+proof.required+' required markings. Review the images for accuracy and placement.'))
+   }else box.append(info('small','Artwork checks pending for this version.'))
+ }
  if(key)box.append(info('b',s.pages[n]?.notes?'Selected part reviewed':'Selected part awaiting review'))
  const row=info('div','')
  row.className='pages'
