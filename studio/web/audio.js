@@ -1,3 +1,4 @@
+import { MonitorRack, trimGain } from './monitor.js'
 import { EffectsRack, effectsBus } from './effects.js'
 import { restoreCues, storeCues } from './cues.js'
 // Two or four decks. The same sample data feeds the turntables, overview and OLEDs.
@@ -252,11 +253,14 @@ function makeBus(ctx, out) {
   const analyser = ctx.createAnalyser()
   analyser.fftSize = 512
   input.connect(trim).connect(low).connect(mid).connect(high).connect(lp).connect(hp)
-  const effects = effectsBus(ctx, hp, fader)
+  const pre = ctx.createGain()
+  const effects = effectsBus(ctx, hp, pre)
+  pre.connect(fader)
   fader.connect(analyser).connect(cross).connect(out)
   return {
     input,
     effects,
+    pre,
     trim,
     low,
     mid,
@@ -282,6 +286,9 @@ export class DeckEngine {
     }
     this.values = {
       'mixer.main_level': 0.75,
+      'mixer.cue_mix': 0,
+      'mixer.cue_level': 0.45,
+      'mixer.cue_crossfader': 0.5,
       'mixer.fx_depth': 0.45,
       'mixer.fx_parameter': 0.5,
       'mixer.fx_beat': 0.6,
@@ -292,6 +299,7 @@ export class DeckEngine {
     }
     this.requests = Object.fromEntries(this.sides.map((s) => [s, 0]))
     this.buses = {}
+    this.monitor = new MonitorRack(this.sides)
     this.effects = new EffectsRack(this.sides.length)
   }
   _activate() {
@@ -304,7 +312,8 @@ export class DeckEngine {
       limiter.knee.value = 2
       limiter.attack.value = 0.003
       limiter.release.value = 0.14
-      out.connect(limiter).connect(ctx.destination)
+      const mix = ctx.createGain()
+      mix.connect(out).connect(limiter)
       if (ctx.createChannelSplitter) {
         const stereo = ctx.createChannelSplitter(2)
         limiter.connect(stereo)
@@ -315,8 +324,9 @@ export class DeckEngine {
           return { node, buffer: new Float32Array(512) }
         })
       }
-      for (const side of this.sides) this.buses[side] = makeBus(ctx, out)
-      this._mix()
+      for (const side of this.sides) this.buses[side] = makeBus(ctx, mix)
+      this.monitor.connect(ctx, this.buses, mix, limiter)
+      this._mix(true)
     }
     if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {})
     return this.ctx
@@ -333,17 +343,21 @@ export class DeckEngine {
   value(id) {
     return this.values[id] ?? 0.5
   }
-  _mix() {
+  _mix(initial = false) {
     if (!this.ctx) return
     const now = this.ctx.currentTime,
-      adjust = (p, v) => p.setTargetAtTime(v, now, 0.008),
+      adjust = (p, v) => {
+        if (initial) p.value = v
+        else p.setTargetAtTime(v, now, 0.008)
+      },
       v = (id) => this.value('mixer.' + id)
+    this.monitor.mix(this.values, this.banks, adjust)
     const effects = this.fxState()
     adjust(this.out.gain, v('main_level') * 0.75)
     this.sides.forEach((side, i) => {
       const b = this.buses[side],
         ch = 'ch' + (i + 1) + '_'
-      adjust(b.trim.gain, v(ch + 'level') * 2)
+      adjust(b.trim.gain, trimGain(v(ch + 'level')))
       for (const k of ['low', 'mid', 'high']) {
         const pos = v(ch + k) - 0.5
         adjust(b[k].gain, pos * (pos < 0 ? 56 : 24))
@@ -636,14 +650,34 @@ export class DeckEngine {
     } else if (id === 'mixer.fx_beat') v = Math.round(v * 5) / 5
     else if (this.sides.length === 2 && /ch[34]/.test(id)) return false
     else if (
-      !/^mixer\.(ch[1-4]_(fx|low|mid|high|level)|crossfader|main_level|fader_ch[1-4]|fx_depth|fx_parameter)$/.test(
+      !/^mixer\.(cue_mix|cue_level|cue_crossfader|ch[1-4]_(fx|low|mid|high|level)|crossfader|main_level|fader_ch[1-4]|fx_depth|fx_parameter)$/.test(
         id,
       )
     )
       return false
+    if (id === 'mixer.cue_crossfader') this.monitor.blend = true
     this.values[id] = v
     this._mix()
     return true
+  }
+  monitorState() {
+    return this.monitor.state(this.values, this.banks)
+  }
+  monitorMeters() {
+    return this.monitor.meters()
+  }
+  monitorLayout(parts) {
+    this.monitor.layout(parts)
+    this._mix()
+  }
+  setOutput(mode) {
+    if (!this.monitor.route(mode)) return false
+    this._mix()
+    return true
+  }
+  setCueBlend(active) {
+    this.monitor.blend = !!active
+    this._mix()
   }
   fxState() {
     return this.effects.state(this.values)
@@ -657,7 +691,7 @@ export class DeckEngine {
     return true
   }
   lit(id) {
-    return this.effects.lit(id)
+    return this.monitor.lit(id) || this.effects.lit(id)
   }
   resetFx() {
     this.effects.reset()
@@ -665,7 +699,7 @@ export class DeckEngine {
   }
   press(id) {
     if (id.startsWith('mixer.')) {
-      if (!this.effects.press(id, this.values)) return false
+      if (!this.monitor.press(id) && !this.effects.press(id, this.values)) return false
       this._mix()
       return true
     }
@@ -674,6 +708,7 @@ export class DeckEngine {
         other = { L: 'C', R: 'D' }[wing]
       if (!other || ![wing, other, 'toggle'].includes(layer)) return false
       this.banks[wing] = layer === 'toggle' ? (this.banks[wing] === wing ? other : wing) : layer
+      this._mix()
       return true
     }
     const side = this.sides.find((s) => id.startsWith(names[s]))

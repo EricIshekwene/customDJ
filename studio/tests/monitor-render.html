@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CustomDJ · Headphone routing check</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6fa;color:#172332;font:14px system-ui;margin:0 auto;padding:24px;max-width:1050px}
+h1{font-size:22px;margin:0 0 6px}p{margin:6px 0 16px;color:#4c5768}
+section{display:grid;grid-template-columns:minmax(140px,1.2fr) repeat(4,minmax(80px,1fr)) minmax(58px,.4fr);gap:12px;padding:11px 14px;align-items:center;background:white;border-bottom:1px solid #e5e9f0;font-size:13px}
+header{font-weight:600;color:#4c5768}#summary{margin-top:14px;font-weight:600;padding:14px;background:#183963;color:white;border-radius:8px}
+output{font:12px ui-monospace,monospace}
+i{display:block;height:5px;border-radius:2px;background:linear-gradient(to right,#2b65d2 var(--v),#e9edf5 var(--v));margin-top:4px}
+i+b{display:block}
+i:last-child{background:linear-gradient(to right,#009171 var(--v),#e9edf5 var(--v));margin-top:2px}
+strong{color:#008263}.bad{color:#af2525}
+@media(max-width:650px){body{padding:8px}section{grid-template-columns:78px repeat(4,minmax(40px,1fr)) 30px;gap:5px;padding:8px 0;font-size:10px}output{font-size:10px}}
+</style>
+<h1>CustomDJ · Headphone routing check</h1>
+<p>Deck A plays a 220 Hz cue tone with its channel fader closed. Deck B plays 880 Hz through the master. Values show measured amplitudes in dBFS, first A in blue and then B in green. All processing is offline.</p>
+<header><section><div>Signal path</div><div>1 · Left</div><div>2 · Right</div><div>3 · Left</div><div>4 · Right</div><div>Result</div></section></header>
+<main></main>
+<div id="summary">Rendering…</div>
+<script type="module" src="./monitor-render.js"></script>
+</html>

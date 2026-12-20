@@ -1,3 +1,4 @@
+import { createMonitorEditor } from '../live/monitor.js'
 import { addCueControls, addFxControls } from './live-controls.js'
 // Playback panel. Models, waveform seeks and controls share the same audio clock.
 const clamp = (v) => Math.max(0, Math.min(1, v))
@@ -303,6 +304,8 @@ export function decks(engine, refresh, toast) {
     refresh()
   }
   const sides = engine.sides || ['L', 'R']
+  const monitor = sides.length === 4 ? createMonitorEditor({ engine, changed, notify: toast }) : null
+  if (monitor) host.before(monitor.button)
   const views = sides.map((s) => drawDeck(host, s, engine, changed, toast))
   const mixer = []
   if (sides.length === 4) {
@@ -345,6 +348,7 @@ export function decks(engine, refresh, toast) {
     changed()
   }
   function update() {
+    monitor?.update()
     const playing = views.map((draw) => draw())
     const fxActive = updateFx?.()
     stop.disabled = !playing.some(Boolean) && !fxActive
