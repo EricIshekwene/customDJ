@@ -281,5 +281,250 @@ def custom(dev, p, c, w, h):
     return False
 
 
+# Four keys around the desktop encoders and two pairs on the sloping
+# display wings. Desktop notch radii come from the individual dossiers.
+# The pod notches are estimated from the top photograph, with the shoulder
+# diameter serving as a hard clearance limit.
+_CUT_RADIUS = {
+    "prime-2": 14.2,
+    "prime-4-plus": 16.6,
+    "prime-go-plus": 17.5,
+    "sc-live-2": 16.1,
+    "sc-live-4": 16.4,
+    "sc6000-prime": 16.1,
+}
+
+
+def _browse(dev, p, c, h):
+    # On Prime GO the 19.6 dimension belongs to the ribbed skirt. The
+    # white light pipe and black lip continue past it. Prime 2 lists its
+    # 27.4 mm outer bezel separately from the 24.97 mm inner section.
+    go = dev.id == "prime-go-plus"
+    chrome = dev.id == "prime-2"
+    outer = 13.05 if go else 13.7 if chrome else c["skirt_dia"] * 0.5
+    band = c.get("lit_band") or c.get("lit_ring") or {}
+    dial = (c["skirt_dia"] if go else c["dia"]) * 0.5
+    top = c.get("top_dia", 14.0) * 0.5
+    white = S.gel(c.get("light") or "#eeeef2")
+    cap = S.nickel if chrome else S.mat("Browse satin", "222328", 0.33, 0.14)
+    rim = S.mat("Encoder knurl", "393940", 0.4)
+
+    def generate():
+        g = M._Part()
+        low = band.get("inner_dia", dial * 2) * 0.5
+        high = band.get("outer_dia", outer * 2 - 0.26) * 0.5
+        g.turn(
+            [
+                (dial - 0.3, 0.04),
+                (outer, 0.04),
+                (outer, 0.48),
+                (outer - 0.17, 0.61),
+                (dial - 0.22, 0.61),
+            ],
+            S.poly,
+            80,
+            ring=True,
+        )
+        g.turn(
+            [
+                (low, 0.59),
+                (high, 0.59),
+                (high, 0.68),
+                (high - 0.1, 0.83),
+                (low + 0.12, 0.83),
+                (low, 0.73),
+            ],
+            white,
+            80,
+            ring=True,
+        )
+
+        def tooth(i, j):
+            return -0.74 * (0.5 + 0.5 * cos(tau * i / 7)) ** 2 * (0, 0.3, 1, 1, 0.84, 0.18, 0)[j]
+
+        g.turn(
+            [
+                (dial - 0.75, 0.46),
+                (dial - 0.13, 1.03),
+                (dial, 1.4),
+                (dial - 0.32, h * 0.59),
+                (max(dial - 0.44, top + 0.07), h - 2.3),
+                (top + 0.25, h - 1.25),
+                (top - 0.1, h - 1.0),
+            ],
+            rim,
+            112,
+            seal=True,
+            warp=tooth,
+        )
+        g.turn(
+            [
+                (top - 0.25, h - 1.6),
+                (top, h - 1.45),
+                (top, h - 0.94),
+                (top - 0.26, h - 0.57),
+                (top - 0.61, h - 0.32),
+                (top * 0.75, h - 0.19),
+                (top * 0.4, h - 0.054),
+                (top * 0.11, h),
+            ],
+            cap,
+            80,
+            seal=True,
+        )
+        return g
+
+    S.turn(p, "Browse with guide", ("Browse", dev.id), generate)
+
+
+def _quad_profile(w, d, corner, x, y, cut, bevel, z):
+    # Build an exact split along vertical slices. At a concave edge the
+    # inward limit is a circular arc around the spindle in panel coordinates.
+    from math import pi, sqrt
+
+    r = corner - bevel
+    low = []
+    high = []
+    for i in range(65):
+        u = (w * 0.5 - bevel) * -cos(i * pi / 64)
+        v = max(0.0, abs(u) - (w * 0.5 - corner))
+        dy = d * 0.5 - corner + sqrt(max(0.0, r * r - v * v))
+        near = max(-dy, sqrt(max(0.0, (cut + bevel) ** 2 - (abs(x) + u) ** 2)) - abs(y))
+        if near >= dy:
+            raise ValueError("Browse cut leaves no material")
+        xx = u if x > 0 else -u
+        low.append((xx, near if y > 0 else -dy, z))
+        high.append((xx, dy if y > 0 else -near, z))
+    if x < 0:
+        low.reverse()
+        high.reverse()
+    return low + high[::-1]
+
+
+def _face(g, loop, mat, reverse=False):
+    # Avoid triangulating a concave cap via a fan through its removed corner.
+    for i in range(len(loop) // 2 - 1):
+        q = (loop[i], loop[i + 1], loop[-2 - i], loop[-1 - i])
+        g.face(q[::-1] if reverse else q, mat)
+
+
+def _key(dev, p, c, w, d, h, center, key):
+    from PIL import Image, ImageDraw
+
+    # World Z projection of cap heights was already handled by the housing.
+    # Convert only the base displacement back into the inclined face plane.
+    x = c["x"] - center["x"]
+    y = (center["y"] - c["y"]) / cos(p.rotation_euler.x)
+    corner = c.get("corner_r", 1.35)
+    cut = _CUT_RADIUS[dev.id]
+    base = c.get("cap_color") or "#1b1c21"
+    dark = S.mat("Browse key " + base, base, 0.49)
+    cap = dark
+    if dev.id.startswith("prime-"):
+
+        def graphic():
+            import ink
+
+            W, H = round(w * 15), round(d * 15)
+            im = Image.new("RGB", (W, H), base)
+            dr = ImageDraw.Draw(im)
+            u = W * (0.31 if x < 0 else 0.69)
+            color = c.get("light") or "#f4f4f6"
+            if y > 0:
+                ink.lettering(
+                    dr, (u, 0.255 * H), "BACK" if key == "back" else "FWD", color, 0.17 * H, 0.47 * W
+                )
+            else:
+                s = -1 if x < 0 else 1
+                ink.lettering(dr, (u, 0.796 * H), "LOAD", color, 0.17 * H, 0.47 * W)
+                dr.polygon(
+                    [(u - s * 22, 0.476 * H), (u - s * 22, 0.634 * H), (u + s * 22, 0.555 * H)], color
+                )
+            return im
+
+        cap = S.mat("Browse label " + key, r=0.46, image=graphic, glow=0.14)
+    g = M._Part()
+    levels = [
+        (0.105, 0.032),
+        (0.0, 0.18),
+        (0.0, h - 0.28),
+        (0.085, h - 0.13),
+        (0.22, h - 0.04),
+        (0.31, h),
+    ]
+    last = None
+    for bevel, z in levels:
+        loop = g.loop(_quad_profile(w, d, corner, x, y, cut, bevel, z))
+        if last is not None:
+            g.wall(last, loop, dark, False)
+        else:
+            _face(g, loop, dark, True)
+        last = loop
+    if dev.id == "prime-2":
+        inset = g.loop(_quad_profile(w, d, corner, x, y, cut, 0.88, h))
+        g.wall(last, inset, S.ice, False)
+        last = inset
+    _face(g, last, cap)
+    S.holder("Curved key", p, mesh=g.mesh("Key " + key, (w, d)))
+
+
+def _legend(p, text, delta, length, size=2.17):
+    """Fixed silk on the wing. Keep the writing out of moving key subtrees."""
+    import bpy
+    from mathutils import Vector
+
+    label = bpy.data.curves.new("Wing silk", "FONT")
+    label.body = text
+    label.size = size * 1.4
+    label.align_x = "CENTER"
+    label.align_y = "CENTER"
+    label.resolution_u = 3
+    label.extrude = 0.008
+    src = bpy.data.objects.new("Ink master", label)
+    S.scene.collection.objects.link(src)
+    bpy.context.view_layer.update()
+    factor = min(1.0, length / max(src.dimensions.x, 0.01))
+    mesh = bpy.data.meshes.new_from_object(src.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(src, do_unlink=True)
+    bpy.data.curves.remove(label)
+    mesh.materials.append(S.ice)
+    pos = p.location + p.rotation_euler.to_matrix() @ Vector((0, delta, 0.023))
+    obj = S.holder("Wing print " + text, bpy.data.objects.get("Chassis") or S.root, pos, mesh)
+    obj.rotation_euler = p.rotation_euler.copy()
+    obj.scale.x = factor
+
+
 def quadrant(dev, p, c, w, d, h):
-    return False
+    if os.environ.get("DIAL_SURVEY") == "stock" or p.get("surface") != "top":
+        return False
+    # Bespoke chrome grips bypass dial() later in the factory. Keep their
+    # stock profiles and add the same low mounting return used elsewhere.
+    if (dev.id, c["id"]) in {
+        ("cdj-3000", "right.vinyl_speed"),
+        ("cdj-3000", "right.jog_adjust"),
+        ("djm-s11", "mixer.filter_1"),
+        ("djm-s11", "mixer.filter_2"),
+    }:
+        _skirt(dev, p, c, w, h)
+        return False
+    center = _QUADRANTS.get(dev.id)
+    if not center:
+        return False
+    if c["id"] == center:
+        _browse(dev, p, c, h)
+        if dev.id == "sc6000-prime":
+            _legend(p, "SELECT / ZOOM", -18, 27.0)
+            _legend(p, "•  LOAD", -23, 17.0, 1.62)
+            _legend(p, "••  INST. DOUBLES", -26.6, 23.0, 1.62)
+        return True
+    section, _, key = c["id"].rpartition(".")
+    if section != center.split(".")[0] or key not in ("back", "fwd", "load_left", "load_right"):
+        return False
+    pivot = next(v for v in dev.deck if v["id"] == center)
+    _key(dev, p, c, w, d, h, pivot, key)
+    if not dev.id.startswith("prime-"):
+        if key in ("back", "fwd"):
+            _legend(p, key.upper(), d * 0.5 + 3.26, w - 0.85)
+        else:
+            _legend(p, "< LOAD" if key == "load_left" else "LOAD >", -d * 0.5 - 3.23, w - 0.4, 1.8)
+    return True

@@ -30,6 +30,12 @@ def compare(dev, controls, base, trial):
             envelope = max(envelope, p["lit_ring"].get("outer_dia", 0))
         if dev == "ddj-flx10" and p.get("ring_dia"):
             envelope = max(envelope, p["ring_dia"])
+        # Prime 2 has a separate outer bezel. Prime Go has a dark lip
+        # outside its light pipe. Both widths are recorded in the dossier.
+        if dev == "prime-2" and k == "mixer.browse":
+            envelope = 27.4
+        if dev == "prime-go-plus" and k == "browse.encoder":
+            envelope = 26.1
         records[k] = dict(
             sourceShoulderMm=c["target"],
             sourceWidthMm=envelope,
