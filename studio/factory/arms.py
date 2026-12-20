@@ -581,46 +581,103 @@ def bearing_switch(p, q, w, h):
     count = 86 if dial else 42
 
     def knurl(i, j):
+        if j >= 6:
+            return 0
         return -0.27 * (1, 1, 0.3, 0)[i % 4] * (0, 0.56, 1, 1, 0.34, 0)[j]
 
-    g.turn(
-        [
-            (r - 0.34, 0.03),
-            (r, 0.17),
-            (r, 0.4),
-            (r, dz - 0.45),
-            (r - 0.11, dz - 0.19),
-            (r - 0.28, dz - 0.09),
-        ],
-        S.steel if gr2 and dial else S.black,
-        n=count * 4,
-        seal=True,
-        warp=knurl,
-    )
-    S.holder("Anti-skate wheel" if dial else "Latch", p, mesh=g.mesh("Knurled body"))
+    def profile(finish):
+        g.turn(
+            [
+                (r - 0.34, 0.03),
+                (r, 0.17),
+                (r, 0.4),
+                (r, dz - 0.45),
+                (r - 0.11, dz - 0.19),
+                (r - 0.33, dz if dial else dz - 0.09),
+            ]
+            + (
+                [
+                    (r * 0.378, dz),
+                    (r * 0.352, dz - 0.16),
+                    (r * 0.33, dz - 0.16),
+                    (r * 0.308, dz - 0.04),
+                ]
+                if dial
+                else []
+            ),
+            finish,
+            n=count * 4,
+            seal=True,
+            warp=knurl,
+        )
+
     if not dial:
+        profile(S.black)
+        S.holder("Latch", p, mesh=g.mesh("Knurled body"))
         x, y = (-5.77, 4.08) if S.dev.id == "plx-crss12" else (0, 7.2)
         angle = atan2(y, x)
         S.box(
             p, x, y, dz - 2.54, 13.61, 3.26, 2.54, S.poly, 1.24, 0.54, "Height lock"
         ).rotation_euler.z = angle
         return
-    divisions = {"audio-technica-at-lp140xp": 7, "plx-1000": 4, "plx-crss12": 4}.get(S.dev.id, 3)
 
     def scale():
-        im = Image.new("RGB", (448, 448), "#adb0b6" if gr2 else "#141519")
+        # Numbers follow the circumference. The parked zero shifts with
+        # the index tab, including the 90-degree battle orientation.
+        k = S.dev.id
+        lp = k == "audio-technica-at-lp140xp"
+        plx = k.startswith("plx-")
+        zero = {"plx-crss12": 90, "technics-sl-1200gr2": 270}.get(k, 180)
+        im = Image.new("RGB", (448, 448), "#676971" if gr2 else "#28292d")
         dr = ImageDraw.Draw(im)
-        color = "#151618" if gr2 else "#ebeef0"
-        for i in range(4 * divisions + 1):
-            a = radians(180 + i * 260 / (4 * divisions))
-            length = 143 if i % 4 == 0 else 177
-            dr.line([(224 + b * cos(a), 224 + b * sin(a)) for b in (length, 212)], color, 5)
-            if i % 4 == 0:
-                ink.lettering(dr, (224 + 112 * cos(a), 224 + 112 * sin(a)), str(i // 4), color, 45, 57)
+        color = "#ffffff"
+
+        def pt(angle, d):
+            a = radians(angle)
+            return (round(224 + d * cos(a)), round(224 + d * sin(a)))
+
+        def letter(c, angle, rad, size, rot):
+            mask = Image.new("L", (88, 88), 0)
+            ImageDraw.Draw(mask).text((44, 44), c, anchor="mm", fill=255, font=ink.font(size))
+            x, y = pt(angle, rad)
+            im.paste(
+                color,
+                (x - 44, y - 44, x + 44, y + 44),
+                mask.rotate(rot, resample=Image.Resampling.BICUBIC),
+            )
+
+        if lp:
+            for j in range(29):
+                a = zero - 9.5 * j
+                dr.line([pt(a, 166 if j % 4 == 0 else 190), pt(a, 213)], color, 5)
+                if j % 4 == 0:
+                    letter(str(j // 4), a, 140, 40, 180 - a)
+            label = "ANTI-SKATE"
+            for i, c in enumerate(label):
+                a = 193 + i * 7.15
+                letter(c, a, 176, 31, 270 - a)
+            return im
+        for i, c in enumerate("ANTI-SKATING"):
+            a = zero + 39 + i * 9.1
+            letter(c, a, 181, 45, 270 - a)
+        x, y = pt(zero, 188)
+        dr.ellipse((x - 10, y - 10, x + 10, y + 10), color)
+        letter("0", zero, 145, 54, 180 - zero)
+        for j in range(10, 31):
+            a = zero - 7 * j
+            dr.line([pt(a, 160 if j % 5 == 0 else 188), pt(a, 215)], color, 5)
+            if j % 10 == 0:
+                letter(str(j // (5 if plx else 10)), a, 126, 52, 180 - a)
         return im
 
     a = S.mat("Anti-skating scale", r=0.41, m=0.32 if gr2 else 0.02, image=scale)
-    g = M._Part()
-    g.turn([(r - 0.8, dz - 0.12), (r - 0.64, dz - 0.04), (r - 0.88, dz)], a, n=88, seal=True)
-    S.holder("Scale", p, mesh=g.mesh("Anti-skating scale", (w - 1.7, w - 1.7)))
-    S.cyl(p, 0, 0, dz - 0.53, r * 0.306, 0.53, S.steel if gr2 else S.black, 0.19, 56, "Scale center")
+    # Ink resides on the turned face itself. The grip takes the base
+    # colour from an unprinted corner of the same material.
+    profile(a)
+    mesh = g.mesh("Anti-skate wheel", (w - 0.66, w - 0.66))
+    uv = mesh.uv_layers.active.data
+    for loop in range(mesh.polygons[5 * count * 4].loop_start):
+        uv[loop].uv = (0.03, 0.03)
+    for loop in mesh.polygons[-2].loop_indices:
+        uv[loop].uv = (0.03, 0.03)
+    S.holder("Anti-skate wheel", p, mesh=mesh)["printSurface"] = "integral"

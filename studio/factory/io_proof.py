@@ -20,6 +20,9 @@ parser.add_argument(
     action="store_true",
     help="Inspect a spare headshell socket only, in a separate folder",
 )
+parser.add_argument(
+    "--dial", action="store_true", help="Inspect the installed anti-skate wheel in a separate folder"
+)
 args = parser.parse_args()
 source = args.source
 folder = args.folder
@@ -108,24 +111,33 @@ def font(size):
     return ImageFont.load_default(size=size)
 
 
-def storage_closeups():
+def tonearm_closeups():
     from datum import Device
 
-    q = next(t for t in Device(id).deck if t["type"] == "headshell_stand")
+    role = "tonearm_dial" if args.dial else "headshell_stand"
+    q = next(t for t in Device(id).deck if t["type"] == role)
     oref = bpy.data.objects[q["id"]]
     anchor = oref.matrix_world.translation.copy()
+    if args.dial:
+        anchor.z += q["h"] - q.get("base_z", 0)
     hit, pt, _, _, obj, _ = s.ray_cast(
-        bpy.context.evaluated_depsgraph_get(), anchor + Vector((0, 0, 9)), Vector((0, 0, -1))
+        bpy.context.evaluated_depsgraph_get(),
+        anchor + Vector((q["dia"] * 0.30 if args.dial else 0, 0, 9)),
+        Vector((0, 0, -1)),
     )
-    if not hit or obj.name != "Key seat floor" or (pt - anchor).z > -8:
+    if args.dial:
+        if not hit or obj.name != "Anti-skate wheel" or abs((pt - anchor).z) > 0.001:
+            raise ValueError(f"Raised or hidden dial in {id}")
+    elif not hit or obj.name != "Key seat floor" or (pt - anchor).z > -8:
         raise ValueError(f"Blocked seat in {id}")
     cw, ch = 440, 330
     sheet = Image.new("RGB", (cw * 3 + 32, ch + 78), "#e9edf1")
     dr = ImageDraw.Draw(sheet)
     dr.text((12, 9), id.upper() + "   /   " + q["id"], font=font(21), fill="#152c3c")
+    diameter = q["dia"] if args.dial else q["hole_dia"]
     dr.text(
         (sheet.width - 12, 12),
-        f"Ø{q['hole_dia']:g} mm   ·   {digest[:12]}",
+        f"Ø{diameter:g} mm   ·   {digest[:12]}",
         font=font(16),
         fill="#304659",
         anchor="ra",
@@ -140,7 +152,9 @@ def storage_closeups():
         away = Vector(direction).normalized()
         o.location = anchor + away * 800
         o.rotation_euler = (-away).to_track_quat("-Z", "Y").to_euler()
-        cam.ortho_scale = 31
+        if ix == 1:
+            o.rotation_euler = (0, 0, 0)
+        cam.ortho_scale = max(31, diameter * 1.82)
         s.render.resolution_x = cw
         s.render.resolution_y = ch
         s.render.filepath = str(folder / f"{id}-{ix}.jpg")
@@ -149,11 +163,17 @@ def storage_closeups():
             dr.text((8 + ix * (cw + 8), 39), title, font=font(16), fill="#304659")
             sheet.paste(crop, (8 + ix * (cw + 8), 65))
     sheet.save(folder / (id + ".jpg"), quality=96)
-    print(id, "bore reaches", round((pt - anchor).z, 3), "mm", flush=True)
+    print(
+        id,
+        "cap deviation" if args.dial else "bore reaches",
+        round((pt - anchor).z, 3),
+        "mm",
+        flush=True,
+    )
 
 
-if args.storage:
-    storage_closeups()
+if args.storage or args.dial:
+    tonearm_closeups()
     raise SystemExit(0)
 
 t1, t2, t3 = font(24), font(17), font(14)

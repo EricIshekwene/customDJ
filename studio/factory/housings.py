@@ -220,6 +220,12 @@ def shell(d, c, finish):
             (W - 0.6, D - 0.6, -d.t - 0.48),
             (W - 0.93, D - 0.93, -d.t - 0.09),
         ]
+        if d.id == "ddj-flx4":
+            # The p34 elevation only fixes the taper at the two ends.
+            # The upright rear wall carries the 5V legend at z=6 mm.
+            stations = [
+                (a, D - 0.6 if i < len(draft) else b, z) for i, (a, b, z) in enumerate(stations)
+            ]
         g.mould(stations, finish, r, 10)
         S.holder("Chamfered pan", c, mesh=g.mesh("Pan"))
     else:
@@ -236,6 +242,8 @@ def shell(d, c, finish):
             depth = H - d.foot - d.t - 0.26
         if draft and d.id in ("ddj-flx4", "ddj-flx10", "djm-s11", "ddj-rev7"):
             depth = H - draft[0][0] - d.t - 0.4
+        if d.id == "ddj-flx4":
+            depth = H - d.foot - d.t - 0.42
         face(
             d,
             c,

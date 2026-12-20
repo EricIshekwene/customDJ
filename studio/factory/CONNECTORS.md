@@ -71,6 +71,17 @@ PROOF_THREADS=2 PROOF_FAST=1 SAMPLES=5 BOUNCES=2 "$BP" factory/io_proof.py \
   "$MODELS/plx-1000.glb" "$SCR/ports.json" "$SCR/storage" --storage
 ```
 
+## Integral power keys, dials and FLX4 wall
+
+The SC LIVE 2, SC LIVE 4, SC6000 and PRIME 4+ now carry the standby icon on the top polygon of the power key. A single turned mesh includes the face, radius and return. Each of the six turntables carries its anti-skate scale on the same mesh as its knurl and a recessed central groove. The curved numerals and text follow the orientation of the stationary index. Tick counts, the LP140XP layout and the groove profile remain visual estimates. The proof command below checks that a vertical ray at 60 percent radius strikes the wheel itself at the catalog height. It produces a head-on view and two oblique views with the complete arm installed.
+
+```sh
+PROOF_THREADS=3 PROOF_FAST=1 SAMPLES=5 BOUNCES=2 "$BP" factory/io_proof.py \
+  "$MODELS/reloop-rp-8000-mk2.glb" "$SCR/ports.json" "$SCR/dials" --dial
+```
+
+The FLX4 drawing p34 fixes the chamfer at the ends. Extending that taper all around the case had hidden the USB output rating at 6 mm above the desk. The press rear view shows a continuous upright face below the marking. The revised wall retains the end profile and extends the artwork to the lower edge. The microphone jack uses the measured 6.49 mm opening with a brass lip inside the black moulding. Master output sleeve diameters, switch lever dimensions and USB openings use the drawing. The screw profile, lip thickness, colour and depth of the bevel are visual estimates. All nine panel items passed all 153 approach rays. The wider eleven-device replay covered 877 roots, 133 panel controls and 2,135 of 2,261 rays. Every axial ray reached its intended control.
+
 ## Limits
 
 These checks cannot certify cable insertion, PCB clearance, weather sealing, dielectric isolation or electrical safety. Blind depths, flange construction, materials and contacts are estimates unless the survey includes those details. Undefined accessory pinouts and many side fasteners are incomplete. The GR2 inlet type is unconfirmed. A clear center alone cannot prove the correct socket style, lettering or finish. Use the rendered sheets alongside the local maker references for that review.

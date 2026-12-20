@@ -24,6 +24,13 @@ def mill(dev, chassis):
     import turntable_io
 
     turntable_io.trim(dev, chassis)
+    if dev.id == "ddj-flx4":
+        mount = S.holder(
+            "Master output clamp", chassis, (173.68 - dev.W / 2, dev.D / 2, 23.05 - dev.H)
+        )
+        mount.rotation_euler = (pi / 2, 0, pi)
+        F.phillips(mount, 0, 0, 0.09, 2.54)
+
     if dev.id == "rane-twelve-mkii":
         import service_bays
 
@@ -166,6 +173,13 @@ def phone(p, q, w, h):
         if "gold" in k or S.dev.id == "opus-quad" and "booth" in q["id"]
         else S.black if "black" in k else S.nickel
     )
+    flx4 = S.dev.id == "ddj-flx4" and q["id"] == "rear.mic_in"
+    if flx4:
+        # Gold ring on a turned black shroud, 6.49 mm clear bore (p34).
+        bore = q["hole_dia"] / 2
+        insert = F.socket_gold()
+        h = 0.94
+        S.tube(p, 0, 0, 0.31, 4.31, r - 0.32, 0.55, S.poly, 64, "Insulating boss")
     # The sleeve returns into the well, behind the retaining nut.
     S.cyl(p, 0, 0, -6.65, bore + 0.44, 0.36, S.recess, n="Jack floor")
     S.tube(p, 0, 0, -6.38, bore, bore + 0.36, 6.55, S.poly, 48, "Jack body")
@@ -190,7 +204,7 @@ def phone(p, q, w, h):
         0,
         0.08,
         bore,
-        max(bore + 0.32, min(0.91 * r, 4.42)),
+        4.05 if flx4 else max(bore + 0.32, min(0.91 * r, 4.42)),
         max(0.42, h - 0.07),
         insert,
         56,
@@ -232,7 +246,7 @@ def phono(p, q, w):
             S.cyl(p, 6.38, -7, -0.12, 3.56, 1.06, S.poly, 0.3, 52, "Screw tab")
             F.phillips(p, 6.38, -7, 0.78, 2.56)
     r = max(4.12, w / 2)
-    ro = min(4.13, r - 0.07)
+    ro = q["sleeve_dia"] / 2 if S.dev.id == "ddj-flx4" else min(4.13, r - 0.07)
     S.cyl(p, 0, 0, -5.69, 2.74, 0.4, S.recess, n="Signal well")
     S.tube(p, 0, 0, -0.16, ro - 0.45, r, min(0.91, depth * 0.43), S.poly, 44, "RCA mounting shoulder")
     S.tube(p, 0, 0, -1.6, ro - 0.54, ro, depth + 1.6, metal, 52, "RCA barrel")
@@ -302,7 +316,21 @@ def data(p, q, w, d):
     elif k.startswith("usb_c"):
         w = max(8.86, w)
         d = max(2.83, d)
-        chisel(p, "Reversible shield", w, d, 8.31, 2.35, 1.31, 0.46, -6.39, S.steel)
+        if S.dev.id == "ddj-flx4":
+            chisel(
+                p,
+                "Reversible shield",
+                w,
+                d,
+                q["opening"]["w"],
+                q["opening"]["hgt"],
+                1.57,
+                0.13,
+                -6.39,
+                S.black,
+            )
+        else:
+            chisel(p, "Reversible shield", w, d, 8.31, 2.35, 1.31, 0.46, -6.39, S.steel)
         S.box(p, 0, 0, -6.38, 6.52, 0.95, 5.82, S.poly, 0.32, 0.12, "Reversible tongue")
         for j in range(12):
             for sign in (-1, 1):
@@ -392,6 +420,12 @@ def control(dev, p, q, w, d, h):
         return False
     if dev.id == "ddj-flx10":
         return False
+    if dev.id == "ddj-flx4" and q["id"] == "rear.android_switch":
+        S.box(p, 0, 0, -0.13, w, d, 0.29, S.recess, 0.49, 0.12, "Pivot")
+        S.box(p, 0, 0, 0.14, 2.31, 3.12, h - 0.19, S.black, 0.19, 0.11, "Slide")
+        for j in range(4):
+            S.box(p, (j - 1.5) * 0.45, 0, h - 0.09, 0.19, 2.89, 0.09, S.poly, 0.063, 0.038, "Rib")
+        return True
     if (
         dev.id in ("prime-4-plus", "sc-live-2", "sc-live-4", "sc6000-prime")
         and q["id"] == "rear.power"
@@ -558,6 +592,17 @@ def wall(dev, face, width, depth, top, mid):
 
         service_bays.live_legends(dev, rows, draw, xy, mark, scale, fg)
         return image
+    if dev.id == "ddj-flx4" and face == "rear":
+        # Actual DC symbol via mixed_legend. Preserve the small selector dots.
+        for delta in (-1.0, 1.0):
+            dot = dev.W - 273.5 + delta
+            draw.ellipse((*xy(dot - 0.43, 19.42), *xy(dot + 0.43, 18.56)), fill=fg)
+        rows = [r for r in rows if r.get("kind") != "recess"]
+        for row in rows:
+            if "⎓" in row.get("text", ""):
+                assert row["z"] - 1.16 > top - depth
+                S.ink.lettering(draw, xy(u(row), row["z"]), row["text"], fg, 2.44 * scale, 19 * scale)
+        rows = [r for r in rows if "⎓" not in r.get("text", "")]
     if dev.id == "plx-crss12" and face == "rear":
         rows = [
             (

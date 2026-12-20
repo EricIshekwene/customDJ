@@ -638,13 +638,20 @@ def usb3(p):
 
 
 def power_button(p, q, w, h):
+    import mechanics as M
     from PIL import Image, ImageDraw
     import legends
 
     def stamp():
         image = Image.new("RGB", (192, 192), "#b8bbbf")
         legends.wall_label(
-            ImageDraw.Draw(image), (96, 96), "power icon", "#252628", 88, 128, S.ink.lettering
+            ImageDraw.Draw(image),
+            (96, 96),
+            "power icon",
+            "#252628",
+            133 if S.dev.id == "prime-4-plus" else 102,
+            134,
+            S.ink.lettering,
         )
         return image
 
@@ -652,5 +659,26 @@ def power_button(p, q, w, h):
     S.tube(p, 0, 0, -0.12, w / 2 - 0.15, outer, 0.89, S.poly, 52, "Power rim")
     S.tube(p, 0, 0, 0.65, w / 2 - 0.12, w / 2 + 0.37, 0.33, S.steel, 52, "Power bezel")
     finish = S.mat("Power icon", r=0.39, m=0.58, image=stamp)
-    S.cyl(p, 0, 0, -0.12, w / 2, h + 0.08, S.steel, 0.29, 56, "Power switch")
-    S.box(p, 0, 0, h - 0.15, w * 0.64, w * 0.64, 0.151, finish, 0.91, 0.051, "Standby emblem", True)
+    # The press surface and rounded return are one lathe profile. The only
+    # printed face is the top polygon. All side loops sample the bare alloy.
+    r = w / 2
+    g = M._Part()
+    g.turn(
+        [
+            (r - 0.19, -0.12),
+            (r, 0.12),
+            (r, h - 0.34),
+            (r - 0.08, h - 0.14),
+            (r - 0.19, h - 0.03),
+            (r - 0.34, h),
+        ],
+        finish,
+        n=80,
+        seal=True,
+    )
+    width = w - 0.68
+    mesh = g.mesh("Power switch", (width, width))
+    uv = mesh.uv_layers.active.data
+    for loop in range(mesh.polygons[-1].loop_start):
+        uv[loop].uv = (0.03, 0.03)
+    S.holder("Power switch", p, mesh=mesh)["printSurface"] = "integral"
