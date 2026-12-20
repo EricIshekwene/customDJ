@@ -177,3 +177,27 @@ test('three tonearm dials use the rear elevation above the deck', () => {
     assert.ok(!p.estimated.includes('h') && p.originalHeight < h)
   }
 })
+
+test('speed key caps and light positions agree with the corrected source survey', () => {
+  for (const [id, depth] of [
+    ['sl-1200mk7', 6],
+    ['technics-sl-1200gr2', 6.1],
+  ]) {
+    const d = device(id)
+    for (const [name, x, led] of [
+      ['deck.speed_33', 70, 73],
+      ['deck.speed_45', 95.3, 98.4],
+    ]) {
+      const p = d.byId.get(name)
+      assert.deepEqual([p.x, p.w, p.d, p.led.x0], [x, 21.4, depth, led])
+      assert.equal(p.confidence.pos, 'photo')
+      assert.equal(p.confidence.tolerance.size, 0.7)
+    }
+  }
+})
+
+test('MK7 rear drawing measures the dial along X and retains photo Y', () => {
+  const p = device('sl-1200mk7').byId.get('tonearm.anti_skating')
+  assert.deepEqual([p.originalX, p.x, p.y], [420.4, 416.9, 92.9])
+  assert.deepEqual([p.confidence.x, p.confidence.y], ['drw', 'photo'])
+})

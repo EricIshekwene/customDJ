@@ -86,13 +86,9 @@ function faderPose(q, estimated, device) {
     home: mm(Math.max(0, Math.min(1, 0.5 + (q[axis] - center) / travel))),
   }
 }
-// Rear elevations, matching factory/datum.py. Height is above the deck,
-// not above the dial plinth. The last field is the source manual page.
-const dialHeights = {
-  'sl-1200mk7': [20.05, 15, 8],
-  'technics-sl-1200gr2': [20.05, 15.5, 11],
-  'audio-technica-at-lp140xp': [19.54, 14.44, 6],
-}
+// Shared with the factory model. Only controlled dimensional fields enter
+// the browser catalog. Survey hashes and evidence stay in the source file.
+const tableSurvey = read(resolve(here, '../inspection/turntable-measures.json')).instruments
 function controls(device, face, q, template) {
   const { id, type } = q
   const { pos, size, h, tol_mm: tol } = q.conf
@@ -192,12 +188,30 @@ function controls(device, face, q, template) {
     },
     estimated: [...estimated],
   }
-  if (type === 'tonearm_dial' && dialHeights[device.id]) {
-    const [aboveDeck, plinth, page] = dialHeights[device.id]
+  const survey = tableSurvey[device.id]
+  const override = face === 'top' ? survey?.overrides?.[id] : null
+  if (override?.led && type === 'button') {
+    p.x = override.x
+    p.w = override.w
+    p.d = override.d
+    p.led = { ...override.led }
+    p.confidence.pos = p.confidence.size = 'photo'
+    p.confidence.tolerance.pos = p.confidence.tolerance.size = survey.speedCaps.mmUncertainty
+    p.estimated = p.estimated.filter((key) => !['w', 'd', 'position'].includes(key))
+  }
+  if (type === 'tonearm_dial' && override) {
+    const { h: aboveDeck, base_z: plinth } = override
+    const page = survey.rearDrawing.page
     p.originalHeight = p.h
     p.h = aboveDeck
     p.plinth = plinth
     p.elevationPage = page
+    if (Number.isFinite(override.x)) {
+      p.originalX = p.x
+      p.x = override.x
+      p.confidence.x = 'drw'
+      p.confidence.y = p.confidence.pos
+    }
     p.confidence.h = 'drw'
     delete p.confidence.tolerance.h
     p.estimated = p.estimated.filter((key) => key !== 'h')
