@@ -177,9 +177,6 @@ tile('Surface', W, D + 7.5, 8, (c) => {
   panel(c, data.top_panel)
   for (const x of [0, 505.05]) {
     label(c, '◀◀', x + 28.5, 316, 3.2)
-    label(c, '◀  PARAMETER  ▶', x + 211, 273.2, 3.3)
-    label(c, '−  PITCH BEND  +', x + 247.8, 273.2, 3.1)
-    label(c, '−  KEY ADJUST  +', x + 247.8, 300, 3.1)
     label(c, '−', x + 263, 151, 4)
     label(c, '+', x + 263, 250.5, 4)
     label(c, '0', x + 263, 200.8, 3.6)
