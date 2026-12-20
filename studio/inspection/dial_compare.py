@@ -36,11 +36,30 @@ def compare(dev, controls, base, trial):
             envelope = 27.4
         if dev == "prime-go-plus" and k == "browse.encoder":
             envelope = 26.1
+        # Compare the measured skirt/knurl independently of a separate
+        # fixed liner. A wide liner cannot hide an undersized shoulder.
+        seats = {
+            name: extents(after, k, name)["w"]
+            for name in after.children[k]
+            if name.startswith(("Circular collar", "Opening liner"))
+        }
+        body = max(
+            (
+                extents(after, k, name)["w"]
+                for name in after.children[k]
+                if name not in seats and name in after.local
+            ),
+            default=b["w"],
+        )
+        shell = max(envelope, p.get("ring_dia") or 0, p.get("hole_dia") or 0) if seats else envelope
         records[k] = dict(
             sourceShoulderMm=c["target"],
             sourceWidthMm=envelope,
             oldWidthMm=a["w"],
-            widthMm=b["w"],
+            widthMm=body,
+            overallWidthMm=b["w"],
+            sourceOuterMm=shell,
+            fixedSeatsMm=seats,
             oldHeightMm=a["height"],
             heightMm=b["height"],
             datumShiftMm=round(pos, 5),
@@ -64,6 +83,8 @@ def summary(r):
         n=len(rows),
         outsideBefore=sum(e > 0.1 for e in a),
         outsideAfter=sum(e > 0.1 for e in b),
+        separateSeats=sum(bool(r["fixedSeatsMm"]) for r in rows),
+        outsideOverall=sum(abs(r["overallWidthMm"] - r["sourceOuterMm"]) > 0.1 for r in rows),
         observedEdges=sum(row["observation"] == "compatible" for row in rows),
         maxDatumMm=max(row["datumShiftMm"] for row in rows),
         maxHeightChangeMm=round(max(abs(row["heightMm"] - row["oldHeightMm"]) for row in rows), 3),

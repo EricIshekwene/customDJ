@@ -26,7 +26,14 @@ PROFILES = {
     "ddj-400": (1.45, 0.20),
     "ddj-flx4": (1.48, 0.30),
     "ddj-flx6": (1.63, 0.41),
+    "ddj-grv6": (1.8, 0.35),
+    "xdj-xz": (1.8, 0.40),
 }
+
+
+# Page 6 shows both the grip outline and the outer concentric contour.
+# A line drawing cannot tell us which material forms the outer edge.
+ENCODER_RIMS = {"beat_jump_length": 13.344, "scroll_load": 19.062}
 
 
 def number(x):
@@ -45,7 +52,7 @@ def extents(model, parent, node):
     )
 
 
-def audit(model, dev, face, p):
+def audit(model, dev, face, p, outlines=None):
     k = p["id"]
     t = p["type"]
     alerts = []
@@ -73,11 +80,38 @@ def audit(model, dev, face, p):
             result["requiresSectorReview"] = True
             return result
         dia = number(p.get("dia"))
+        twin = dev == "rane-performer" and t in ("knob", "encoder") and k in (outlines or {})
+        if twin:
+            # common.py consumes the grip outlines and sets the working height
+            # using independent rear-view silhouettes. Preserve the first dossier.
+            result["dossierDiameterMm"] = dia
+            result["dossierSkirtMm"] = number(p.get("skirt_dia"))
+            dia = outlines[k][0]
+            result["drawingOutlineMm"] = dia
+            grip = next((g for n, g in parts.items() if n.startswith("Grip")), None)
+            if grip is None:
+                alerts.append("missing grip mesh")
+            else:
+                result["gripMm"] = grip
+                if abs(grip["w"] - dia) > 0.1:
+                    review("grip width", dia, grip["w"])
+            rim = ENCODER_RIMS.get(k.split(".")[-1])
+            if rim:
+                result["drawingRimMm"] = rim
+                result["nominalSkirtDeltaMm"] = round(max(q["w"], q["d"]) - result["dossierSkirtMm"], 3)
+                fixed = next((g for n, g in parts.items() if n.startswith("Opening liner")), None)
+                result["fixedLinerMm"] = fixed
+                if fixed is None:
+                    review("inspect outer contour", rim, max(q["w"], q["d"]))
+                elif min(abs(fixed["w"] - rim), abs(fixed["w"] - rim - 0.297)) > 0.16:
+                    review("liner diameter", rim, fixed["w"])
         for axis, val in [("w", dia or number(p.get("w"))), ("d", dia or number(p.get("d")))]:
             if val and q[axis] + max(0.5, val * 0.04) < val:
                 review("footprint " + axis, val, q[axis])
         if dia and t in ("knob", "encoder", "rotary_switch", "button", "jog", "jog_wheel"):
             for field in ("knurl_dia", "skirt_dia", "ring_dia", "hole_dia", "recess_dia"):
+                if twin and field == "skirt_dia" and "drawingRimMm" in result:
+                    continue
                 val = number(p.get(field))
                 if val and val > dia and val > max(q["w"], q["d"]) + max(0.5, val * 0.03):
                     review(
@@ -112,6 +146,10 @@ def audit(model, dev, face, p):
         # of their older nominal heights. Retain both measurements for traceability.
         if h is not None:
             result["nominalHeightMm"] = h
+        if twin:
+            result["nominalHeightDeltaMm"] = round(q["height"] - h, 3) if h else None
+            result["silhouetteHeightMm"] = [16.5, 0.7]
+            h = 16.5
         if t == "button" and k.endswith((".cue", ".play")) and dia and dia >= 20:
             key = next(
                 (
@@ -123,6 +161,26 @@ def audit(model, dev, face, p):
             )
             cap = parts[key] if key else q
             result["faceHeightMm"] = cap["height"]
+            if dev in ("xdj-xz", "ddj-grv6"):
+                sizes = (
+                    {
+                        "Spun key face": 26.7,
+                        "Transport shoulder": 29.1,
+                        "Guide gasket": 30.8,
+                        "Light guide": 35.5,
+                    }
+                    if dev == "xdj-xz"
+                    else {"Spun key face": 23.48, "Transport shoulder": 26.97, "Key pocket": 30.95}
+                )
+                readings = result["profileDiametersMm"] = {}
+                for label, diameter in sizes.items():
+                    child = next((g for n, g in parts.items() if n.startswith(label)), None)
+                    if child is None:
+                        alerts.append("missing profile component " + label)
+                        continue
+                    readings[label] = dict(source=diameter, mesh=child["w"], tolerance=0.4)
+                    if abs(child["w"] - diameter) > 0.4:
+                        review("diameter " + label, diameter, child["w"])
             if dev in PROFILES:
                 target, tolerance = PROFILES[dev]
                 result["profileMm"] = [target, tolerance]
@@ -133,7 +191,7 @@ def audit(model, dev, face, p):
         elif (
             h is not None
             and h > 0
-            and abs(q["height"] - h) > max(0.7, 0.08 * h)
+            and abs(q["height"] - h) > (0.7 if twin else max(0.7, 0.08 * h))
             and not p.get("base_z")
         ):
             review("nominal height", h, q["height"])
@@ -168,11 +226,14 @@ def inspect(file, d, dev):
         .get("overrides", {})
     )
 
+    outlines = (
+        grade.read(grade.HERE.parent / "model" / "outlines.json") if dev == "rane-performer" else {}
+    )
     for face in grade.FACES:
         for c in (d.get(face + "_panel") or {}).get("controls", []):
             if c["id"] in rows:
                 raise ValueError("duplicate control " + c["id"])
-            rows[c["id"]] = audit(model, dev, face, c | overrides.get(c["id"], {}))
+            rows[c["id"]] = audit(model, dev, face, c | overrides.get(c["id"], {}), outlines)
     return dict(
         id=dev,
         modelSha256=model.digest,

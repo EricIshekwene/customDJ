@@ -9,9 +9,11 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+import caprelief
 import geometry
 import grade
 import optical
+from parts import PROFILES
 
 
 def check(path, src):
@@ -136,6 +138,7 @@ def transport(model):
                     "Spun",
                     "Turned",
                     "Illuminated",
+                    "Guide gasket",
                     "Light guide",
                     "Transport",
                     "Retaining",
@@ -171,7 +174,17 @@ def main():
             file = args.staged / file.name
         model = geometry.Model(file)
         q = result[dev] = dict(modelSha256=model.digest, mesh=transport(model))
+        if dev in PROFILES:
+            q["nominalAndToleranceMm"] = list(PROFILES[dev])
         for role, src in sources.items():
+            if role == "oblique":
+                control = next(p for p in d["top_panel"]["controls"] if p["id"] == "deck_left.play")
+                dia = control.get("hole_dia", control["dia"])
+                q[role] = [caprelief.oblique(cv2.imread(str(check(raw, r))), r, dia) for r in src]
+            if role == "raisedFront":
+                q[role] = caprelief.raised_front(cv2.imread(str(check(raw, src))), src, w)
+            if role == "radial":
+                q[role] = caprelief.radial(cv2.imread(str(check(raw, src))), src, w)
             if role == "front":
                 q[role] = [profile(raw, r, w) for r in src]
             if role == "drawing":
