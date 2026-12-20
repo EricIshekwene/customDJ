@@ -465,7 +465,9 @@ def _key(dev, p, c, w, d, h, center, key):
         g.wall(last, inset, S.ice, False)
         last = inset
     _face(g, last, cap)
-    S.holder("Curved key", p, mesh=g.mesh("Key " + key, (w, d)))
+    obj=S.holder("Curved key", p, mesh=g.mesh("Key " + key, (w, d)))
+    if dev.id.startswith("prime-"):
+        obj["printSurface"]="integral"
 
 
 def _legend(p, text, delta, length, size=2.17):

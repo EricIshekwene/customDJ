@@ -88,6 +88,17 @@ def compact(p, c, w, d, h):
     Both 400 images show a black SYNC centre with red type inside a ring.
     """
     dev, key = S.dev.id, c["id"].split(".")[-1]
+    if dev == "ddj-rev1" and key == "deck_select":
+        # The manual gives separate actuator, rim and aperture diameters.
+        # The top reference shows amber numerals about 12 px high at 3 px/mm.
+        r = c["dia"] / 2
+        light = c["light"]
+        face = Face(2*r, 2*r, "#17171a")
+        face.lettering(c["cap_text"], light, 4.0, 4.2)
+        S.cyl(p, 0, 0, .01, c["hole_dia"]/2, .2, S.recess, .05, 96, "Deck key seat")
+        S.tube(p, 0, 0, .15, r+.035, c["ring_dia"]/2, h-.43, S.gel(light), 96, "Deck light guide")
+        button(p, "Deck actuator", 2*r, None, .05, h, face.material("Deck "+c["cap_text"], .54))
+        return True
     if dev == "ddj-rev1" and c.get("lit_bar"):
         bar = dict(c["lit_bar"], dx=0, dy=0, color=c["light"])
         strip_key(p, dict(c, style="framed", lit_strip=bar), w, d, h)

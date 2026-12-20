@@ -224,17 +224,24 @@ def scalloped(p, q):
         curve = [(r, 0), (r - 0.33, h * 0.19), (top + 1.46, h * 0.83), (top, h)]
     radii, heights = zip(*reversed(curve))
     # Sample around each measured oval and press into the local cone.
-    radial = np.linspace(r, top, 21)
+    radial = np.linspace(r, top, 45 if k=="ddj-flx4" else 21)
     stations = [(rho, max(0.1, np.interp(rho, radii, heights))) for rho in radial]
     if k == "xdj-az":
         stations.insert(1, (r - 0.12, 8.5))
-    count = n * 19
+    count = n * (38 if k=="ddj-flx4" else 19)
 
     def pocket(i, j):
         rho = stations[j][0]
         da = ((i * 360 / count - phase + 180 / n) % (360 / n)) - 180 / n
         u = radians(da) * rho / (w * 0.5)
         vv = (rho - center_r) / (depth * 0.5)
+        if k=="ddj-flx4":
+            # 18 moulded hollows, 14.93 x 6.29 in plan. Their major axis
+            # follows the circumference. A tight fillet defines the lip.
+            a=u*u+vv*vv
+            if a>=1: return 0.
+            t=min(1.,(1-a)/.25)
+            return -2.16*(1-.56*a)*t*t*(3-2*t)
         power = 4 if k == "ddj-flx6" else 2
         fac = max(0, 1 - abs(u) ** power - abs(vv) ** power)
         return -min(2.03, 0.224 * (r - top)) * fac**1.4

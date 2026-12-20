@@ -1,6 +1,6 @@
 """Check the actual factory GLBs, their embedded maps and their detachable transforms."""
 
-import csv, json, struct, sys, re
+import csv, json, struct, sys, re, subprocess
 from collections import Counter
 from PIL import Image
 from io import BytesIO
@@ -149,7 +149,10 @@ def verify(key):
 
 
 if __name__ == "__main__":
-    records = [verify(k) for k in sys.argv[1:] or ORDER]
+    targets = sys.argv[1:] or ORDER
+    records = [verify(k) for k in targets]
+    subprocess.run(["node", str(HERE.parent / "lab" / "print-check.mjs"),
+                    *(str(OUT / "dist" / (key + ".glb")) for key in targets)], check=True)
     if len(sys.argv) == 1:
         from rotor import audit_all
 

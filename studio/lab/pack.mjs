@@ -1,3 +1,5 @@
+import {checkImages} from './print-pixels.mjs'
+import {requirePrintCheck} from './print-check.js'
 import {editions} from './editions.js'
 import {createHash} from 'node:crypto'
 import {compose,indexCatalog,mapping} from './project.js'
@@ -17,7 +19,26 @@ const sha=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex')
 fs.mkdirSync(path.join(site,'finishes'),{recursive:true})
 for(const file of ['manifest.json','surface.json','comparison.json'])if(exists(path.join(finish,file)))copy(path.join(finish,file),'finishes/'+file)
 const shipped=[]
+const angleIndex=path.join(site,'angles/index.json')
+const captures=new Map((exists(angleIndex)?JSON.parse(fs.readFileSync(angleIndex)):[]).map(o=>[o.id,o]))
 const performer=path.join(folder,'inspection/performer/build')
+// Validate every candidate before writing any of the new model files.
+const inscriptions={}
+for(const d of cat.devices){
+ const model=d.id+'.glb'
+ const source=d.id==='rane-performer'?path.join(performer,'Twin.glb'):path.join(folder,'factory/dist',model)
+ const target=path.join(site,'models',model)
+ const file=exists(source)&&(!exists(target)||fs.statSync(source).mtimeMs>fs.statSync(target).mtimeMs)?source:target
+ if(!exists(file))continue
+ const bytes=fs.readFileSync(file)
+ const parts=d.parts
+ inscriptions[d.id]={...requirePrintCheck(bytes,d.id,parts),images:await checkImages(bytes,parts,d.id),sha256:sha(file)}
+ if(manifest[d.id]?.sourceSha256===inscriptions[d.id].sha256){
+   const variant=path.join(finish,model)
+   if(exists(variant)&&manifest[d.id].variantSha256===sha(variant))requirePrintCheck(fs.readFileSync(variant),d.id+' finish',parts)
+ }
+}
+fs.writeFileSync(path.join(site,'checks','inscriptions.json'),JSON.stringify(inscriptions,null,2))
 for(const d of cat.devices){
  for(const part of d.parts.filter(p=>p.type==='tonearm')){
     let spec
@@ -51,7 +72,9 @@ for(const d of cat.devices){
  for(const shot of ['hero','top']){
    const out=path.join(site,'thumbs',d.id+'-'+shot+'.webp')
    if(exists(out)&&!process.env.FRESH)continue
-   const src=[shot==='top'&&d.id!=='rane-performer'&&path.join(folder,'factory/check',d.id+'-top.jpg'),shot==='hero'&&d.id!=='rane-performer'&&path.join(folder,'factory/preview',d.id+'.jpg'),d.id==='rane-performer'&&path.join(performer,shot==='top'?'overhead.jpg':'hero.jpg'),...['jpg','png'].map(ext=>'../device-dossiers/'+d.id+'/model/renders/'+shot+'.'+ext)].find(f=>f&&exists(f))
+   const shotSet=captures.get(d.id)
+   const current=shotSet?.hash===inscriptions[d.id]?.sha256&&shotSet?.coverage&&path.join(site,shotSet.folder||'angles/'+d.id,shot==='top'?'top.jpg':'front-left.jpg')
+   const src=[current,shot==='top'&&d.id!=='rane-performer'&&path.join(folder,'factory/check',d.id+'-top.jpg'),shot==='hero'&&d.id!=='rane-performer'&&path.join(folder,'factory/preview',d.id+'.jpg'),d.id==='rane-performer'&&path.join(performer,shot==='top'?'overhead.jpg':'hero.jpg'),...['jpg','png'].map(ext=>'../device-dossiers/'+d.id+'/model/renders/'+shot+'.'+ext)].find(f=>f&&exists(f))
    if(!src){console.warn('Missing preview',d.id,shot);continue}
    const img=await loadImage(src),width=shot==='hero'?440:760,height=Math.round(width*img.height/img.width)
    const c=createCanvas(width,height),ctx=c.getContext('2d')
@@ -115,6 +138,12 @@ for(const id of ['rane-four','djm-s11','cdj-3000','ddj-flx10','ddj-rev7','ddj-fl
      if(exists(file))copy(file,'progress/'+(stage?stage+'-':'')+name)
    }
  }
+}
+for(const [prefix,src] of [['old-','before-proof'],['','final']]){
+ const folder4=path.join(folder,'sticker',src,'ddj-flx4')
+ if(!exists(path.join(folder4,'index.json')))continue
+ if(!prefix&&JSON.parse(fs.readFileSync(path.join(folder4,'index.json'))).sha256!==inscriptions['ddj-flx4'].sha256)continue
+ for(const view of ['top','angle'])copy(path.join(folder4,'transport-left-'+view+'.jpg'),'progress/'+prefix+'ddj-flx4-'+view+'.jpg')
 }
 for(const f of ['review.html','review.js'])if(exists('lab/'+f))copy('lab/'+f,f)
 for(const shot of ['jog','mixer','faders','pads','lens']){

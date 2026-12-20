@@ -151,8 +151,15 @@ def key(p,c,w,d,h):
     else:
         hole=c.get('hole') or {}
         S.box(p,0,0,.01,hole.get('w',w+.55),hole.get('d',d+.55),.13,S.recess,.9,.045,'Key seat')
-        S.box(p,0,0,.075,w,d,h-.17,S.gel(accent) if lit else S.poly,.78,.205,'Light border' if lit else 'Button edge')
-        S.box(p,0,0,h-.245,fw,fd,.245,a,.37,.088,'Printed actuator',True)
+        # Sidewall and printed crown share one continuous mould. Assign the
+        # crown material to the last polygon, never a second floating solid.
+        g=M._Part()
+        edge=S.gel(accent) if lit else S.poly
+        g.mould([(w-.12,d-.12,.075),(w,d,h-.29),(w-.10,d-.10,h-.14),
+                 (w-.22,d-.22,h-.068),(fw,fd,h)],edge,min(.72,.4*fd),steps=8)
+        g.colors[-1]=a
+        obj=S.holder("Printed actuator",p,mesh=g.mesh("Moulded actuator",(fw,fd)))
+        obj["printSurface"]="integral"
     return True
 
 def circular(p,c,w,h):
@@ -180,9 +187,8 @@ def circular(p,c,w,h):
         S.cyl(p,0,0,.15,r,h-.17,S.poly,.37,80,'Reset key')
         S.cyl(p,0,0,h-.05,c['centre_led_dia']/2,.05,S.gel(c['light']),.019,64,'Reset light')
     else:
-        S.cyl(p,0,0,.15,r,h-.28,S.poly,.37,88,'Loop key')
         rr=r*(.72 if k=='four_beat' else .9)
-        S.tube(p,0,0,h-.15,rr-.1,rr+(.93 if k=='four_beat' else .34),.14,S.gel(c['light']),96,'Loop light')
+        outer=min(r-.04,rr+(.93 if k=='four_beat' else .34))
         def art():
             im=Image.new('RGB',(256,256),'#19191b')
             dr=ImageDraw.Draw(im)
@@ -190,8 +196,12 @@ def circular(p,c,w,h):
             return im
         m=S.mat('Loop '+k,r=.42,glow=.23,image=art)
         g=M._Part()
-        g.turn([(rr,h-.14),(rr,h-.04),(rr-.05,h)],m,88,seal=True)
-        S.holder('Loop print',p,mesh=g.mesh('Legend',(2*rr,2*rr)))
+        g.turn([(r-.18,.15),(r,.32),(r,h-.28),(outer,h-.04),
+                (rr,h-.04),(rr-.05,h)],S.poly,128,seal=True)
+        g.colors[3*128:4*128]=[S.gel(c['light'])]*128
+        g.colors[-1]=m
+        obj=S.holder('Loop key',p,mesh=g.mesh('Integral loop key',(2*rr,2*rr)))
+        obj["printSurface"]="integral"
     return True
 
 def jog(p,rotor,c,h,hub,top):

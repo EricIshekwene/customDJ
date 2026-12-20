@@ -1,8 +1,9 @@
+import {Mesh,Group} from 'three'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { compile, indexCatalog, recipe, continuous } from '../lab/project.js'
 import { build } from '../catalog/build.mjs'
-import { BASE_RPM, OMEGA, Wheel, layoutProfiles, rotorAngle, wheelProfile } from '../web/mechanics.js'
+import { actuator, BASE_RPM, OMEGA, Wheel, layoutProfiles, rotorAngle, wheelProfile } from '../web/mechanics.js'
 import { DeckEngine } from '../web/audio.js'
 
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-7, a + ' vs ' + b)
@@ -101,4 +102,18 @@ test('reaching the final sample during spin up or slowing to a new speed solves 
   a.advance(0.7, true, 1.4)
   const slow = a.timeToEnd(0.7, 0.1)
   close(a.advance(slow, true, 0.7), 0.1)
+})
+
+test('turned joystick tilts its grip around the origin and leaves the collar fixed',()=>{
+  const root = new Group(), lever = new Mesh(), ring = new Mesh()
+  lever.name = 'Thumb lever'
+  ring.name = 'Pivot ring'
+  root.add(lever,ring)
+  const stick = actuator({type:'joystick',role:'mixer.fx_beat',h:11},root)
+  stick.tick(true,0)
+  stick.tick(true,1)
+  close(Math.abs(lever.rotation.z),.23)
+  close(ring.rotation.z,0)
+  stick.tick(false,0)
+  close(lever.rotation.z,0)
 })

@@ -213,7 +213,10 @@ export function actuator(part, root) {
   const legacy = part.src?.device === 'rane-performer'
   const moving = meshes.filter((o) =>
     stick
-      ? o.position.y > (legacy ? 0.1 : part.h * 0.24)
+      // Turned thumb levers are drawn in pivot coordinates. Their object
+      // origin sits on the panel even though the grip rises above it.
+      ? /^Thumb[ _]lever(?:\.|$)/.test(o.userData.name || o.name) ||
+        o.position.y > (legacy ? 0.1 : part.h * 0.24)
       : legacy
         ? o.position.y >= 0
         : /^(Slide|Rib)(\.|$)/.test(o.userData.name || o.name),

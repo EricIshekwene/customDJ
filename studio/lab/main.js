@@ -606,7 +606,7 @@ async function run(){
    const list=devices.filter(m=>has(sourceLabel(m),$('query').value))
    $('results').innerHTML=list.map((m,i)=>{
     const g=grades[m.id]
-    return card('grade'+i,m.name,(g?.mapped||0)+' parts · '+(g?.viewsPassed||0)+'/3 views · '+(g?.status==='checked'?'Checked':g?.status==='failed'?'Issues':'In review'),'grid',thumb(m.id))
+    return card('grade'+i,m.name,(g?.mapped||0)+' parts · '+(g?.viewsPassed||0)+'/3 views · '+(g?.status==='checked'?'Camera match':g?.status==='failed'?'Issues':'In review'),'grid',thumb(m.id))
    }).join('')
    list.forEach((m,i)=>on('grade'+i,()=>grade(m)))
   }

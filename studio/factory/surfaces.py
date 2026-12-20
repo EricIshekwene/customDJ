@@ -45,7 +45,7 @@ def pad(p, q, w, d, h):
         td = v(top.get("d"), d - 2.51)
         S.box(p, 0, 0, 0.085, w, d, h * 0.81, S.gel(clr), r, 0.31, "Pad light guide")
         elastomer = S.mat("Soft touch " + surface, surface, 0.61, 0.01)
-        print_bottom = q.get("cap_legend_pos") == "bottom" and q.get("cap_icon")
+        print_bottom = q.get("cap_legend_pos") == "bottom" and (q.get("cap_icon") or q.get("cap_text"))
         if print_bottom:
             def paint():
                 im = ink.cap(ink.marks.label(q), "#e0e1e5", surface, tw-.7, td-.7)
@@ -67,45 +67,8 @@ def spun(p, c, w, h):
     if S.dev.id == "xdj-az" and c.get("ring_h"):
         import club_keys
         return club_keys.build(p,c,w,h)
-    sign = S.dev.id == "ddj-rev7"
-    cap = c.get("cap") or c.get("face") or {}
-    if not isinstance(cap, dict):
-        cap = {}
-    r1 = w / 2
-    r0 = v(cap.get("dia"), w - 4.45) / 2
-    S.cyl(p, 0, 0, 0.03, r1 + 0.71, 0.34, S.recess, 0.14, 76, "Transport reveal")
-    S.tube(p, 0, 0, 0.15, r0 + 0.12, r1, max(0.62, h - 0.86), S.gel(c["light"]), 96, "Illuminated ring")
-    if sign:
-        S.tube(p, 0, 0, 0.12, r1 - 0.18, r1 + 0.51, 0.55, S.steel, 92, "Chrome bezel")
-    a = S.mat("Turned key", "646669" if sign else "34353a", 0.29, 0.78)
-    g = M._Part()
-    edge = [(r0 - 0.35, 0.21), (r0, 0.51), (r0, h - 0.79), (r0 - 0.35, h - 0.31)]
-    for j in range(1, 25):
-        t = j / 24
-        edge.extend(
-            [
-                (r0 * (1 - t) + 0.3, h - 0.22 * (1 - t) ** 2),
-                (r0 * (1 - t) + 0.23, h - 0.22 * (1 - t) ** 2 - 0.032),
-            ]
-        )
-    g.turn(edge, a, 80, seal=True)
-    S.holder("Spun metal cap", p, mesh=g.mesh("Spun key"))
-    if c["id"].endswith("play"):
-        g = M._Part()
-        g.face(g.loop([(-3.5, -2.07, h + 0.03), (-0.39, 0, h + 0.03), (-3.5, 2.07, h + 0.03)]), S.ice)
-        S.holder("Play", p, mesh=g.mesh("Play"))
-        for x in (0.65, 3.07):
-            S.box(p, x, 0, h - 0.03, 0.9, 4.1, 0.07, S.ice, 0.18, 0.026, "Pause")
-    elif c.get("cap_text") or c["id"].endswith("cue"):
-        label = str(c.get("cap_text") or "CUE")
-
-        def art():
-            im = Image.new("RGB", (172, 52), "#34353a")
-            ink.lettering(ImageDraw.Draw(im), (86, 26), label, "#d0d0d6", 45, 164)
-            return im
-
-        a = S.mat("Actuator " + label, r=0.37, m=0.45, image=art)
-        S.box(p, 0, 0, h - 0.06, 12, 3.88, 0.089, a, 0.23, 0.028, "Label", True)
+    import spun_face
+    return spun_face.build(p,c,w,h)
 
 
 def segment(p, n, pts, material):
@@ -294,6 +257,18 @@ def rev7(p, q):
         )
 
 
+def indicator_legend(p, q):
+    # These single LEDs illuminate a word through a flush, masked window.
+    # The lens itself goes into the opening. Only its glyphs transmit light.
+    from cap_print import Face, button
+    led = q["leds"]
+    w, d = led["w"], led["d"]
+    face = Face(w - .08, d - .08, "#191a1d")
+    face.lettering(q["cap_text"], led["colors"][0], d * .83, w * .93)
+    a = face.material("Signal " + q["cap_text"], .85)
+    button(p, "Indicator window", w, d, -.22, .155, a, .14, .04)
+
+
 def led(p, q):
     spec = q["leds"]
     colors = spec["colors"]
@@ -345,6 +320,25 @@ def led(p, q):
 
 def controls(p, q, w, d, h):
     k = S.dev.id
+    if q.get("type") == "led_meter" and q.get("style") in ("indicator_text", "indicator lit_legend") and q.get("cap_text"):
+        indicator_legend(p, q)
+        return True
+    if k=="xdj-az" and q.get("style")=="round_ring_lit" and q.get("ring_light"):
+        r=q["ring_light"]
+        inner,outer=r["inner_dia"]/2,r["outer_dia"]/2
+        S.cyl(p,0,0,.01,q["hole_dia"]/2,.23,S.recess,.09,128,"Loop seat")
+        S.cyl(p,0,0,.14,w/2,h-.49,S.black,.33,144,"Loop key")
+        S.tube(p,0,0,h-.35,inner,outer,.32,S.gel(r["color"]),144,"Illuminated ring")
+        text=q.get("cap_text","").strip()
+        if text:
+            dia=2*inner-.27
+            a=S.mat("Loop face "+text,r=.4,image=lambda:ink.cap(text,"#f3f3f3",q["cap_color"],dia,dia))
+            cap=S.cyl(p,0,0,h-.75,inner-.025,.75,a,.11,144,"Loop button face")
+            if not cap.data.uv_layers:S.uvMap(cap.data,S.flat(dia,dia))
+            cap["printSurface"]="integral"
+        else:
+            S.cyl(p,0,0,h-.35,inner-.025,.35,S.poly,.11,144,"Loop button face")
+        return True
     if k not in ("ddj-flx10", "ddj-rev7"):
         return family(p, q, w, d, h)
     t = q["type"]
@@ -546,7 +540,7 @@ def family(p, q, w, d, h):
         and q.get("dia")
         and w > 16
         and q.get("light")
-        and (n.endswith(("play", "cue", "play_pause")) or "transport" in style)
+        and (n.split(".")[-1] in ("play", "cue", "play_pause") or "transport" in style)
     ):
         spun(p, q, w, h)
     elif n.endswith("merge_fx") and q.get("ring_dia"):
@@ -814,7 +808,7 @@ def other(p, q, w, d, h):
         and q.get("dia")
         and w > 16
         and ink.color(q.get("light"), None)
-        and (n.endswith(("play", "cue", "play_pause")) or "transport" in style)
+        and (n.split(".")[-1] in ("play", "cue", "play_pause") or "transport" in style)
     ):
         spun(p, q, w, h)
     else:

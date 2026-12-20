@@ -67,6 +67,12 @@ def stage(model, args):
 
 
 def groups(dev, items, mode):
+    if mode == "transport":
+        for side in ("left","right"):
+            keys = [f"deck_{side}.{key}" for key in ("cue","play","play_pause") if f"deck_{side}.{key}" in items]
+            if keys:
+                yield "transport-" + side, keys, 53
+        return
     if mode == "cluster":
         for k in items:
             if (
@@ -108,7 +114,7 @@ def shoot(model, args):
     items = {
         p["id"]: p
         for p in d["top_panel"]["controls"]
-        if p["type"] in ("knob", "encoder", "rotary_switch", "switch")
+        if p["type"] in (("button",) if args.mode == "transport" else ("knob", "encoder", "rotary_switch", "switch"))
     }
     if not items:
         return
@@ -122,7 +128,7 @@ def shoot(model, args):
             ("top", (0, 0, 1)),
             ("angle", (0.37 if j % 2 == 0 else -0.37, -0.71, 1.32)),
         ]:
-            if side == "top" and args.mode != "cluster" and not args.paired:
+            if side == "top" and args.mode == "dials" and not args.paired:
                 continue
             q = (
                 Quaternion((1, 0, 0, 0))
@@ -134,11 +140,12 @@ def shoot(model, args):
             hi = Vector(max(v[i] for v in boxes) for i in range(3))
             camera_center = (lo + hi) * 0.5
             if side == "angle":
-                camera_center.y += 4.0
+                camera_center.y += 1.0 if args.mode == "transport" else 4.0
             target = q @ camera_center
             obj.rotation_euler = q.to_euler()
             obj.location = target + Vector(vector) * 880
-            cam.ortho_scale = max(span, hi.x - lo.x + 64, (hi.y - lo.y + 62) / 0.83)
+            mx, my = (34, 39) if args.mode == "transport" else (64, 62)
+            cam.ortho_scale = max(span, hi.x - lo.x + mx, (hi.y - lo.y + my) / 0.83)
             file = out / f"{key}-{side}.jpg"
             scene.render.filepath = str(file)
             bpy.ops.render.render(write_still=True)
@@ -153,7 +160,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--models", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--mode", default="dials", choices=["dials", "cluster"])
+    p.add_argument("--mode", default="dials", choices=["dials", "cluster", "transport"])
     p.add_argument("--paired", action="store_true")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--threads", type=int, default=4)

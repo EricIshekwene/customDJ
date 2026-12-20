@@ -3,6 +3,7 @@
 // a small border. This is a presentation aid. It is excluded from all grades.
 import {createCanvas,loadImage} from '@napi-rs/canvas'
 import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import {join} from 'node:path'
 const root=join(process.env.OUT,'BuilderV3'),temp=process.env.SCR,folder=join(root,'compare')
 mkdirSync(folder,{recursive:true})
@@ -28,8 +29,14 @@ function frame(img,d){
  return {x:(x0+x1)/2,y:(y0+y1)/2,width,height,ratio}
 }
 const summary={}
+const index=join(root,'angles/index.json')
+const captures=new Map((existsSync(index)?JSON.parse(readFileSync(index)):[]).map(o=>[o.id,o]))
 for(const d of ds){
  const sources=[['jpg','png'].map(ext=>'../device-dossiers/'+d.id+'/model/renders/top.'+ext).find(f=>existsSync(f)),join(temp,d.id==='rane-performer'?'inspection/performer/build/overhead.jpg':'factory/check/'+d.id+'-top.jpg')]
+ const latest=captures.get(d.id)
+ if(latest?.coverage&&latest.hash===createHash('sha256').update(readFileSync(join(root,latest.model))).digest('hex')){
+   sources[1]=join(root,latest.folder||'angles/'+d.id,'top.jpg')
+ }
  const pair=await Promise.all(sources.map(f=>loadImage(f)))
  const w=Math.min(2140,Math.round(2140*d.width/d.depth)),h=Math.round(w*d.depth/d.width)
  summary[d.id]=[]

@@ -75,7 +75,7 @@ const items=cat.devices.filter(d=>cat.shipped.includes(d.id)).map(d=>({...d,g:gr
 const good=items.filter(d=>d.g.status==='checked').length,views=items.flatMap(d=>d.g.views),scored=views.filter(v=>v.passed)
 $('stats').innerHTML=[[items.length,'3D presets'],[cat.counts.templates.toLocaleString(),'Part templates'],[cat.counts.parts.toLocaleString(),'Individual controls'],[good+' / '+items.length,'Passed three views']].map(([n,l])=>'<div><b>'+n+'</b><small>'+l+'</small></div>').join('')
 $('totals').textContent=scored.length+' of '+views.length+' measured views passed. '+(items.length*3-views.length)+' views still need evidence. Pick a device below to inspect the top control positions and the image checks.'
-const state=g=>g.status==='checked'?'<span class="badge">Checked</span>':'<span class="badge amber">In review</span>'
+const state=g=>g.status==='checked'?'<span class="badge">3 views matched</span>':'<span class="badge amber">In review</span>'
 const value=(x,unit=' px')=>x==null?'—':x+unit
 const label=d=>[d.brand,d.name].filter(Boolean).join(' ')
 const pair=$('pair')
@@ -166,7 +166,9 @@ if(location.hash.startsWith('#compare/'))$('compare').scrollIntoView()
 if(['#motion','#builds'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView()
 
 for(const [key,name,was,now] of [
-['keys','Play and cue','6.9 mm cap and tall luminous wall','1.7 mm cap, flush light guide and a dark beveled edge'],
+['top','FLX4 · Top','The gray rectangle sits above the metal.','The letters and play symbol share the cap surface.'],
+['angle','FLX4 · Angle','A raised label covers the circular finish.','The reflection continues through the spaces around the letters.'],
+['keys','FLX10 · Play and cue','6.9 mm cap and tall luminous wall','1.7 mm cap, flush light guide and a dark beveled edge'],
 ['lip','Side profile','The glowing side hides the rim','Shallow cap over a separate optical guide'],
 ['iso','Part ISO','Two labels compete for one space','One measured gray block on each channel'],
 ['sectors','FX keys','Flat labels overlap the sector edges','Lettering follows each curved surface']
@@ -175,10 +177,10 @@ for(const [key,name,was,now] of [
  el.textContent=name
  el.onclick=()=>{
   for(const k of $('detailKeys').children)k.setAttribute('aria-pressed',k===el)
-  document.querySelector('.detailPair').innerHTML=[['old-','Before',was],['','Revised',now]].map(([a,b,c])=>'<button><strong>'+b+'</strong><img src="progress/'+a+'ddj-flx10-'+key+'.jpg" alt="'+name+' · '+b+'"><span>'+c+'</span></button>').join('')
+  document.querySelector('.detailPair').innerHTML=[['old-','Before',was],['','Revised',now]].map(([a,b,c])=>'<button><strong>'+b+'</strong><img src="progress/'+a+(['top','angle'].includes(key)?'ddj-flx4-':'ddj-flx10-')+key+'.jpg" alt="'+name+' · '+b+'"><span>'+c+'</span></button>').join('')
   document.querySelectorAll('.detailPair button').forEach(o=>o.onclick=()=>zoom(o.querySelector('img')))
  }
  $('detailKeys').appendChild(el)
- if(key==='keys')el.click()
+ if(key==='top')el.click()
 }
 if(location.hash==='#details')$('details').scrollIntoView()

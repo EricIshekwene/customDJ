@@ -114,6 +114,8 @@ export function createStage(db,engine,api){
    const domainChanged=d.id!==next.id||d.width!==next.width||d.depth!==next.depth
    if(s){scene.remove(s.root);s.dispose()}
    s=candidate;d=next;lighting(d.look.light)
+   // Keep the overhead softbox off the jog LCDs in the top camera.
+   scene.environmentRotation.x=assets.has('ddj-flx10')?.55:0
    scene.add(s.root);s.root.updateMatrixWorld(true)
    lib.prune(assets);shadow(d)
    if(reset||domainChanged){split=0;nav.fit('angle',true)}

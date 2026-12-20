@@ -1,3 +1,4 @@
+import {requirePrintCheck} from './print-check.js'
 import {instrument,drawInstrument} from '../web/instruments.js'
 import {flxDisplay} from './jog.js'
 import {setupArms} from './arms.js'
@@ -331,6 +332,7 @@ export function assembly(d,assets,engine){
   o.userData.name=o.name=p.id
   o.userData.source=p.src.device+'/'+p.src.id
   o.userData.role=p.role
+  if(p.src.capArtwork)o.userData.capArtwork=p.src.capArtwork
   s.root.add(o)
   decorate(o,p,s,engine)
  }
@@ -416,5 +418,6 @@ export async function saveGeometry(root,stockDisplays=new Map()){
   clone.scale.multiplyScalar(.001)
   clone.updateMatrixWorld(true)
   const buf=await new GLTFExporter().parseAsync(clone,{binary:true,trs:true,onlyVisible:true})
+  requirePrintCheck(new Uint8Array(buf),'Exported assembly')
   return new Blob([buf],{type:'model/gltf-binary'})
  }
