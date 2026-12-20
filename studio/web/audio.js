@@ -1,10 +1,12 @@
-// Two physical decks. The same sample data feeds the turntables, overview and OLEDs.
+import { EffectsRack, effectsBus } from './effects.js'
+import { restoreCues, storeCues } from './cues.js'
+// Two or four decks. The same sample data feeds the turntables, overview and OLEDs.
 // Decode happens on this device. No audio, metadata or filenames are sent anywhere.
 const TAU = 2 * Math.PI,
   RPM = (TAU * 100) / 180
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
 const mod = (v, n) => ((v % n) + n) % n
-const names={L:'deck_left.',R:'deck_right.',C:'deck_c.',D:'deck_d.'}
+const names = { L: 'deck_left.', R: 'deck_right.', C: 'deck_c.', D: 'deck_d.' }
 const prefix = (s) => names[s]
 const colors = ['#ff4365', '#ffaf34', '#5499ff', '#ffdf41', '#20e07e', '#b273fd', '#0fdcff', '#e286f6']
 const clock = (seconds) => {
@@ -20,19 +22,25 @@ const clock = (seconds) => {
 
 // Render the original demo loops once. Drum transients and panned chords are made
 // directly in PCM so a user gesture is unnecessary for the initial display.
-function pattern(right,alternate=false) {
+function pattern(right, alternate = false) {
   const sr = 32000,
-    bpm = alternate?(right?120:128):right ? 126 : 124,
+    bpm = alternate ? (right ? 120 : 128) : right ? 126 : 124,
     beat = 60 / bpm,
     n = Math.round(beat * 32 * sr)
   const channels = [new Float32Array(n), new Float32Array(n)]
-  const gates = alternate?[1,2,7,9,12,15]:right ? [2, 5, 7, 10, 11, 14] : [2, 3, 6, 9, 10, 14]
+  const gates = alternate ? [1, 2, 7, 9, 12, 15] : right ? [2, 5, 7, 10, 11, 14] : [2, 3, 6, 9, 10, 14]
   const starts = right ? [1, 6, 10, 13] : [2, 7, 11, 14]
   let rand = right ? 986 : 131,
     prev = 0
   const random = () => (rand = (Math.imul(rand, 1664525) + 1013904223) >>> 0) / 2147483648 - 1
   const tone = (hz, t) => Math.sin(TAU * hz * t)
-  const roots = alternate?(right?[49,41.203,55,65.406]:[65.406,55,49,43.654]):right ? [55, 65.406, 49, 55] : [55, 55, 43.654, 49]
+  const roots = alternate
+    ? right
+      ? [49, 41.203, 55, 65.406]
+      : [65.406, 55, 49, 43.654]
+    : right
+      ? [55, 65.406, 49, 55]
+      : [55, 55, 43.654, 49]
   for (let i = 0; i < n; i++) {
     const b = (i / n) * 32,
       step = Math.floor(b * 4),
@@ -80,7 +88,7 @@ function pattern(right,alternate=false) {
     sr,
     bpm,
     key: '8A',
-    name: alternate?(right?'Mercury':'Sun Deck'):right ? 'Glass Steps' : 'Night Shift',
+    name: alternate ? (right ? 'Mercury' : 'Sun Deck') : right ? 'Glass Steps' : 'Night Shift',
     duration: n / sr,
     demo: true,
   }
@@ -203,23 +211,25 @@ function analyze(track) {
     track.bpm = reliable ? Math.round(tempo * 10) / 10 : 120
     track.estimated = reliable ? 'estimate' : 'fallback'
   }
-  return Object.assign(track, {
-    playing: false,
-    time: 0,
-    angle: 0,
-    stamp: 0,
-    motorStamp: 0,
-    speed: 0,
-    held: false,
-    rate: 1,
-    range: 0.1,
-    cue: 0,
-    beats: 4,
-    loop: false,
-    loopStart: 0,
-    hot: 0,
-    bank: 0,
-  })
+  return restoreCues(
+    Object.assign(track, {
+      playing: false,
+      time: 0,
+      angle: 0,
+      stamp: 0,
+      motorStamp: 0,
+      speed: 0,
+      held: false,
+      rate: 1,
+      range: 0.1,
+      cue: 0,
+      beats: 4,
+      loop: false,
+      loopStart: 0,
+      hot: 0,
+      bank: 0,
+    }),
+  )
 }
 
 function makeBus(ctx, out) {
@@ -241,19 +251,12 @@ function makeBus(ctx, out) {
     hp = eq('highpass', 18, 0.72)
   const analyser = ctx.createAnalyser()
   analyser.fftSize = 512
-  input
-    .connect(trim)
-    .connect(low)
-    .connect(mid)
-    .connect(high)
-    .connect(lp)
-    .connect(hp)
-    .connect(fader)
-    .connect(analyser)
-    .connect(cross)
-    .connect(out)
+  input.connect(trim).connect(low).connect(mid).connect(high).connect(lp).connect(hp)
+  const effects = effectsBus(ctx, hp, fader)
+  fader.connect(analyser).connect(cross).connect(out)
   return {
     input,
+    effects,
     trim,
     low,
     mid,
@@ -268,28 +271,32 @@ function makeBus(ctx, out) {
 }
 
 export class DeckEngine {
-  constructor(count=2) {
-    this.sides=count===4?['L','R','C','D']:['L','R']
-    this.banks={L:'L',R:'R'}
+  constructor(count = 2, makeContext = () => new AudioContext({ latencyHint: 'interactive' })) {
+    this.makeContext = makeContext
+    this.sides = count === 4 ? ['L', 'R', 'C', 'D'] : ['L', 'R']
+    this.banks = { L: 'L', R: 'R' }
     this.tracks = { L: analyze(pattern(false)), R: analyze(pattern(true)) }
-    if(count===4){
-      this.tracks.C=analyze(pattern(false,true))
-      this.tracks.D=analyze(pattern(true,true))
+    if (count === 4) {
+      this.tracks.C = analyze(pattern(false, true))
+      this.tracks.D = analyze(pattern(true, true))
     }
     this.values = {
       'mixer.main_level': 0.75,
+      'mixer.fx_depth': 0.45,
+      'mixer.fx_parameter': 0.5,
+      'mixer.fx_beat': 0.6,
       'mixer.fader_ch1': 1,
       'mixer.fader_ch2': 1,
-      'mixer.fader_ch3': count===4?1:0,
-      'mixer.fader_ch4': count===4?1:0,
+      'mixer.fader_ch3': count === 4 ? 1 : 0,
+      'mixer.fader_ch4': count === 4 ? 1 : 0,
     }
-    this.requests = Object.fromEntries(this.sides.map(s=>[s,0]))
+    this.requests = Object.fromEntries(this.sides.map((s) => [s, 0]))
     this.buses = {}
-    this.fx = 'FILTER'
+    this.effects = new EffectsRack(this.sides.length)
   }
   _activate() {
     if (!this.ctx) {
-      const ctx = (this.ctx = new AudioContext({ latencyHint: 'interactive' }))
+      const ctx = (this.ctx = this.makeContext())
       const out = (this.out = ctx.createGain()),
         limiter = ctx.createDynamicsCompressor()
       limiter.threshold.value = -5
@@ -331,6 +338,7 @@ export class DeckEngine {
     const now = this.ctx.currentTime,
       adjust = (p, v) => p.setTargetAtTime(v, now, 0.008),
       v = (id) => this.value('mixer.' + id)
+    const effects = this.fxState()
     adjust(this.out.gain, v('main_level') * 0.75)
     this.sides.forEach((side, i) => {
       const b = this.buses[side],
@@ -340,11 +348,14 @@ export class DeckEngine {
         const pos = v(ch + k) - 0.5
         adjust(b[k].gain, pos * (pos < 0 ? 56 : 24))
       }
-      const f = v(ch + 'fx') * 2 - 1
+      const signed = v(ch + 'fx') * 2 - 1
+      const f = effects.colorNumber <= 2 ? signed : 0
+      const track = this.tracks[side]
+      b.effects?.apply(effects, i, track.bpm * track.rate, signed, track.playing || track.held)
       adjust(b.lp.frequency, 20000 * Math.pow(0.004, Math.max(0, -f)))
       adjust(b.hp.frequency, 18 * Math.pow(500, Math.max(0, f)))
       adjust(b.fader.gain, v('fader_ch' + (i + 1)))
-      adjust(b.cross.gain, Math.cos(((i%2 ? 1 - v('crossfader') : v('crossfader')) * Math.PI) / 2))
+      adjust(b.cross.gain, Math.cos(((i % 2 ? 1 - v('crossfader') : v('crossfader')) * Math.PI) / 2))
     })
   }
   moving() {
@@ -384,6 +395,7 @@ export class DeckEngine {
         t.time = t.duration
         t.playing = false
         this._stop(t)
+        this._mix()
       }
     }
   }
@@ -445,6 +457,7 @@ export class DeckEngine {
     this._stop(this.tracks[side])
     this.tracks[side] = track
     this.values[prefix(side) + 'pitch_fader'] = 0.5
+    this._mix()
     return this.state(side)
   }
   toggle(side) {
@@ -452,6 +465,7 @@ export class DeckEngine {
     this._clock(t)
     t.playing = !t.playing
     this._restart(side)
+    this._mix()
     return t.playing
   }
   cue(side) {
@@ -464,11 +478,13 @@ export class DeckEngine {
     t.angle = mod(t.time * RPM, TAU)
     t.hot = 0
     this._stop(t)
+    this._mix()
   }
   setCue(side) {
     const t = this.tracks[side]
     this._clock(t)
     t.cue = clamp(t.time, 0, t.duration - 0.001)
+    storeCues(t, Object.values(this.tracks))
   }
   seek(side, seconds) {
     if (!Number.isFinite(seconds)) return
@@ -484,10 +500,34 @@ export class DeckEngine {
     t.hot = 0
     this._restart(side)
   }
+  setHot(side, n, seconds) {
+    const t = this.tracks[side]
+    if (
+      !t ||
+      !Number.isInteger(n) ||
+      n < 1 ||
+      n > 8 ||
+      (seconds !== undefined && !Number.isFinite(seconds))
+    )
+      return false
+    this._clock(t)
+    t.cues[n - 1] = clamp(seconds ?? t.time, 0, t.duration - 0.001)
+    t.hot = n
+    storeCues(t, Object.values(this.tracks))
+    return true
+  }
+  clearHot(side, n) {
+    const t = this.tracks[side]
+    if (!t || !Number.isInteger(n) || n < 1 || n > 8) return false
+    t.cues[n - 1] = null
+    storeCues(t, Object.values(this.tracks))
+    return true
+  }
   pad(side, n) {
     const t = this.tracks[side]
     if (!Number.isInteger(n) || n < 1 || n > 8) return
-    this.seek(side, ((n - 1) * t.duration) / 8)
+    if (t.cues[n - 1] === null) return this.setHot(side, n)
+    this.seek(side, t.cues[n - 1])
     t.hot = n
     if (!t.playing) this.toggle(side)
   }
@@ -498,6 +538,7 @@ export class DeckEngine {
     this._clock(t)
     this._stop(t)
     t.held = true
+    this._mix()
     t.speed = 0
     t.grainAt = undefined
     t.sweep = 0
@@ -507,6 +548,7 @@ export class DeckEngine {
     if (!t.held) return
     t.held = false
     this._restart(side)
+    this._mix()
   }
   // Windowed, overlapping stereo grains. The speed and direction of the gesture
   // control the pitch. A turn without a grab is still a one-shot jog.
@@ -557,12 +599,15 @@ export class DeckEngine {
     this._clock(t)
     t.bpm = bpm
     t.estimated = false
+    this._mix()
     if (t.loop) this._restart(side)
     return true
   }
-  syncTo(side){
-    const partner={L:'R',R:'L',C:'D',D:'C'}[side]
-    return this.tracks[partner].playing?partner:this.sides.find(s=>s!==side&&this.tracks[s].playing)||partner
+  syncTo(side) {
+    const partner = { L: 'R', R: 'L', C: 'D', D: 'C' }[side]
+    return this.tracks[partner].playing
+      ? partner
+      : this.sides.find((s) => s !== side && this.tracks[s].playing) || partner
   }
   sync(side) {
     const t = this.tracks[side],
@@ -582,27 +627,56 @@ export class DeckEngine {
     if (!Number.isFinite(v)) return false
     v = clamp(v)
     if (/^deck_(left|right|c|d)\.pitch_fader$/.test(id)) {
-      const side = this.sides.find(s=>id.startsWith(names[s]))
-      if(!side)return false
+      const side = this.sides.find((s) => id.startsWith(names[s]))
+      if (!side) return false
       const t = this.tracks[side]
       this._clock(t)
       t.rate = 1 + (2 * v - 1) * t.range
       if (t.src) t.src.playbackRate.setValueAtTime(t.rate, this.ctx.currentTime)
-    } else if (this.sides.length===2&&/ch[34]/.test(id))return false
-    else if (!/^mixer\.(ch[1-4]_(fx|low|mid|high|level)|crossfader|main_level|fader_ch[1-4])$/.test(id))
+    } else if (id === 'mixer.fx_beat') v = Math.round(v * 5) / 5
+    else if (this.sides.length === 2 && /ch[34]/.test(id)) return false
+    else if (
+      !/^mixer\.(ch[1-4]_(fx|low|mid|high|level)|crossfader|main_level|fader_ch[1-4]|fx_depth|fx_parameter)$/.test(
+        id,
+      )
+    )
       return false
     this.values[id] = v
     this._mix()
     return true
   }
+  fxState() {
+    return this.effects.state(this.values)
+  }
+  get fx() {
+    return this.fxState().name.toUpperCase()
+  }
+  hold(id, down) {
+    if (!this.effects.hold(id, down)) return false
+    this._mix()
+    return true
+  }
+  lit(id) {
+    return this.effects.lit(id)
+  }
+  resetFx() {
+    this.effects.reset()
+    this._mix()
+  }
   press(id) {
-    if(id.startsWith('bank.')&&this.sides.length===4){
-      const [,wing,layer]=id.split('.'),other={L:'C',R:'D'}[wing]
-      if(!other||![wing,other,'toggle'].includes(layer))return false
-      this.banks[wing]=layer==='toggle'?(this.banks[wing]===wing?other:wing):layer
+    if (id.startsWith('mixer.')) {
+      if (!this.effects.press(id, this.values)) return false
+      this._mix()
       return true
     }
-    const side=this.sides.find(s=>id.startsWith(names[s]))
+    if (id.startsWith('bank.') && this.sides.length === 4) {
+      const [, wing, layer] = id.split('.'),
+        other = { L: 'C', R: 'D' }[wing]
+      if (!other || ![wing, other, 'toggle'].includes(layer)) return false
+      this.banks[wing] = layer === 'toggle' ? (this.banks[wing] === wing ? other : wing) : layer
+      return true
+    }
+    const side = this.sides.find((s) => id.startsWith(names[s]))
     if (!side) return false
     const k = id.split('.')[1],
       t = this.tracks[side]
@@ -660,6 +734,9 @@ export class DeckEngine {
       rate: t.rate,
       level,
       hot: t.hot,
+      cues: t.cues.slice(),
+      cueVersion: t.cueVersion,
+      cuesSaved: t.cuesSaved,
       pitch: t.rate - 1,
       range: t.range,
       estimated: t.estimated || false,
@@ -669,7 +746,7 @@ export class DeckEngine {
     const { c, text, box, line, circle } = surface(canvas, 360, 480)
     const t = this.state(side),
       track = this.tracks[side]
-    const left = side === 'L'||side==='C',
+    const left = side === 'L' || side === 'C',
       fg = '#f5faff',
       pale = '#9eeaff'
     const x = left ? 51 : 309
@@ -731,7 +808,8 @@ export class DeckEngine {
     }
     // Eight cue points match the trigger pads, including the loop and cue state.
     for (let i = 0; i < 8; i++) {
-      const point = (i * t.duration) / 8
+      const point = t.cues[i]
+      if (point === null) continue
       tri(x + (left ? 32 : -32), trackY(point), left ? -1 : 1, colors[i], 16)
       if (t.loop && (point < track.loopStart || point >= loopEnd)) continue
       const pos = detailY(point)
@@ -762,7 +840,7 @@ export class DeckEngine {
     c.lineCap = 'round'
     circle(31, 41, 14, fg, 5, Math.PI * 1.07, Math.PI * 1.94)
     tri(40, 37, 1, fg, 12)
-    text(String(this.sides.indexOf(side)+1), 72, 36, 32, t.playing ? pale : fg)
+    text(String(this.sides.indexOf(side) + 1), 72, 36, 32, t.playing ? pale : fg)
     const readout = (whole, fraction, x, yy, size, width) => {
       c.font = font(size)
       const major = Math.min(c.measureText(whole).width, width)
@@ -805,9 +883,9 @@ export class DeckEngine {
       for (let j = 0; j < 2; j++) {
         const n = i + j * 4,
           y = 25 + j * 36
-        box(x - 78, y - 11, 7, 22, colors[n])
+        box(x - 78, y - 11, 7, 22, s.cues[n] === null ? '#394252' : colors[n])
         text(
-          n + 1 + '   ' + clock((n * s.duration) / 8),
+          n + 1 + '   ' + (s.cues[n] === null ? 'EMPTY' : clock(s.cues[n])),
           x + 6,
           y,
           25,
@@ -821,21 +899,26 @@ export class DeckEngine {
   drawFx(canvas) {
     const { c, text, box } = surface(canvas, 360, 120)
     box(0, 0, 360, 120, '#020305')
-    const a = this.state('L'),
-      b = this.state('R')
-    text('1   ' + a.bpm.toFixed(1) + '      2   ' + b.bpm.toFixed(1), 180, 34, 42, '#f4ffff', 336)
-    text(
-      this.fx + '      MIX   ' + Math.round(this.value('mixer.crossfader') * 100) + '%',
-      180,
-      85,
-      33,
-      '#c2d4da',
-      330,
-    )
+    const fx = this.fxState()
+    const lamp = fx.active.some(Boolean) ? '#53ecc4' : '#99a8b9'
+    const live = fx.active.map((v, i) => (v ? 'ABCD'[i] : '')).join('')
+    const label = live ? 'ON · ' + live : fx.assigned.some(Boolean) ? 'READY' : 'ASSIGN'
+    text(fx.name.toUpperCase(), 118, 26, 37, '#ffffff', 219)
+    text(label, 290, 26, 25, lamp, 120)
+    box(13, 49, 334, 5, '#233243')
+    if (fx.depth > 0) box(13, 49, 334 * fx.depth, 5, lamp)
+    text(fx.beat + ' BEAT    DEPTH ' + Math.round(fx.depth * 100) + '%', 180, 75, 25, '#d6e4ef', 334)
+    const note = live
+      ? fx.help
+      : !fx.assigned.some(Boolean)
+        ? 'Select a channel to route FX'
+        : 'Hold paddle down · Push up to latch'
+    text(note, 180, 104, 18, '#8fb3d7', 336)
     c.restore()
   }
   destroy() {
     for (const s of this.sides) {
+      this.buses[s]?.effects?.destroy()
       this.requests[s]++
       this.tracks[s].playing = false
       this.tracks[s].speed = 0

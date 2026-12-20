@@ -1,3 +1,4 @@
+import { addCueControls, addFxControls } from './live-controls.js'
 // Playback panel. Models, waveform seeks and controls share the same audio clock.
 const clamp = (v) => Math.max(0, Math.min(1, v))
 const stamp = (seconds) => {
@@ -7,7 +8,7 @@ const stamp = (seconds) => {
 
 // Cache two full-track envelopes per loaded buffer. Each bar samples both
 // channels over its own time window, including short percussive transients.
-function overview(peaks, width, height, active, side) {
+function overview(peaks, width, height, active, side, cues, duration) {
   const bitmap = document.createElement('canvas')
   bitmap.width = width
   bitmap.height = height
@@ -48,7 +49,8 @@ function overview(peaks, width, height, active, side) {
     }
   }
   for (let i = 0; i < 8; i++) {
-    const x = (i * width) / 8
+    if (cues[i] === null) continue
+    const x = (cues[i] * width) / duration
     ctx.fillStyle = '#ffffff2a'
     ctx.fillRect(x, 0, 1, height)
     ctx.fillStyle = [
@@ -68,8 +70,8 @@ function overview(peaks, width, height, active, side) {
 
 function drawDeck(panel, side, engine, changed, toast) {
   const deck = document.createElement('section')
-  const tag = ({L:'A',R:'B',C:'C',D:'D'})[side]
-  const prefix = ({L:'deck_left.',R:'deck_right.',C:'deck_c.',D:'deck_d.'})[side]
+  const tag = { L: 'A', R: 'B', C: 'C', D: 'D' }[side]
+  const prefix = { L: 'deck_left.', R: 'deck_right.', C: 'deck_c.', D: 'deck_d.' }[side]
   const pitchId = prefix + 'pitch_fader'
   const label = 'Deck ' + tag
   deck.className = 'deck block'
@@ -97,6 +99,8 @@ function drawDeck(panel, side, engine, changed, toast) {
       <button type="button" class="pitch" style="min-width:43px;font:11px ui-monospace,monospace;color:var(--sub);padding:4px 0" title="Reset pitch" aria-label="Reset ${label} pitch"></button>
     </div>`
   panel.appendChild(deck)
+  const updateCues =
+    engine.sides.length === 4 ? addCueControls(deck, side, label, engine, changed, toast) : null
   const $ = (selector) => deck.querySelector(selector)
   const name = $('strong'),
     load = $('.file'),
@@ -111,6 +115,7 @@ function drawDeck(panel, side, engine, changed, toast) {
     percent = $('.pitch')
   const { width, height } = canvas
   let cached,
+    cueVersion = -1,
     future,
     past,
     lastColumn = -1,
@@ -240,11 +245,13 @@ function drawDeck(panel, side, engine, changed, toast) {
   return () => {
     const t = engine.state(side),
       track = engine.tracks[side]
-    if (track !== cached) {
+    updateCues?.(t)
+    if (track !== cached || cueVersion !== t.cueVersion) {
+      cueVersion = t.cueVersion
       cached = track
       lastColumn = -1
-      future = overview(track.peaks, width, height, false, side)
-      past = overview(track.peaks, width, height, true, side)
+      future = overview(track.peaks, width, height, false, side, t.cues, t.duration)
+      past = overview(track.peaks, width, height, true, side, t.cues, t.duration)
       name.textContent = name.title = t.name
     }
     const fraction = clamp(t.time / t.duration),
@@ -295,21 +302,32 @@ export function decks(engine, refresh, toast) {
     update()
     refresh()
   }
-  const sides=engine.sides||['L','R']
-  const views=sides.map(s=>drawDeck(host,s,engine,changed,toast))
-  const mixer=[]
-  if(sides.length===4){
-    for(const [i,element] of [...host.children].entries()){
-      const volume=document.createElement('label')
-      volume.className='track channel'
-      volume.innerHTML='<small>Level</small><input type="range" min="0" max="1" step=".01" aria-label="Deck '+'ABCD'[i]+' level">'
-      const slider=volume.querySelector('input'),id='mixer.fader_ch'+(i+1)
-      slider.oninput=()=>{engine.set(id,Number(slider.value));changed()}
-      mixer.push(()=>{slider.value=engine.value(id)})
+  const sides = engine.sides || ['L', 'R']
+  const views = sides.map((s) => drawDeck(host, s, engine, changed, toast))
+  const mixer = []
+  if (sides.length === 4) {
+    for (const [i, element] of [...host.children].entries()) {
+      const volume = document.createElement('label')
+      volume.className = 'track channel'
+      volume.innerHTML =
+        '<small>Level</small><input type="range" min="0" max="1" step=".01" aria-label="Deck ' +
+        'ABCD'[i] +
+        ' level">'
+      const slider = volume.querySelector('input'),
+        id = 'mixer.fader_ch' + (i + 1)
+      slider.oninput = () => {
+        engine.set(id, Number(slider.value))
+        changed()
+      }
+      mixer.push(() => {
+        slider.value = engine.value(id)
+      })
       element.append(volume)
     }
   }
+  const updateFx = sides.length === 4 ? addFxControls(host, engine, changed) : null
   stop.onclick = () => {
+    engine.resetFx()
     for (const s of sides) if (engine.state(s).playing) engine.toggle(s)
     changed()
   }
@@ -327,13 +345,16 @@ export function decks(engine, refresh, toast) {
     changed()
   }
   function update() {
-    const playing=views.map(draw=>draw())
-    stop.disabled=!playing.some(Boolean)
-    for(const update of mixer)update()
-    if(sides.length===4){
-      const wing=Object.values(engine.banks)
-      for(const [i,element] of [...host.children].entries())element.classList.toggle('linked',wing.includes(sides[i]))
-      for(const btn of panel.querySelectorAll('[data-layer]'))btn.setAttribute('aria-pressed',String(wing.includes(btn.dataset.layer)))
+    const playing = views.map((draw) => draw())
+    const fxActive = updateFx?.()
+    stop.disabled = !playing.some(Boolean) && !fxActive
+    for (const update of mixer) update()
+    if (sides.length === 4) {
+      const wing = Object.values(engine.banks)
+      for (const [i, element] of [...host.children].entries())
+        element.classList.toggle('linked', wing.includes(sides[i]))
+      for (const btn of panel.querySelectorAll('[data-layer]'))
+        btn.setAttribute('aria-pressed', String(wing.includes(btn.dataset.layer)))
     }
     const output = engine.value('mixer.main_level'),
       fade = engine.value('mixer.crossfader')

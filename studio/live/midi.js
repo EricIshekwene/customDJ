@@ -31,9 +31,12 @@ export function decodeMidi(bytes) {
 export function controlKind(p) {
   const r = p?.role
   if (!r || !Object.hasOwn(roles, r) || /(?:\.screen|\.pads)$/.test(r)) return null
+  if (/^mixer\.fx_paddle_(left|right)$/.test(r)) return 'paddle'
   return r.endsWith('.jog') ? 'jog' : continuous(r) ? 'value' : 'press'
 }
 export function midiModes(type, kind, number) {
+  if (kind === 'paddle')
+    return type === 'note' ? ['hold', 'button'] : type === 'cc' ? ['hold', 'button', 'toggle'] : []
   if (type === 'note') return kind === 'press' ? ['button'] : []
   if (type === 'bend') return kind === 'value' ? ['absolute'] : []
   if (type !== 'cc') return []
@@ -105,6 +108,11 @@ export function createMidi({
   const save = () => Array.from(map.values(), (r) => ({ ...r }))
   const binding = (id) => (map.has(id) ? { ...map.get(id) } : null)
   function reset() {
+    for (const [id, state] of motion)
+      if (state.held) {
+        engine.hold(state.role, false)
+        changed(id, state.role)
+      }
     motion.clear()
     pending = null
   }
@@ -215,7 +223,7 @@ export function createMidi({
       if (!mode) return false
       const replaced = assign(id, { ...event, mode })
       // A press used for learning is never also a Play or Cue action.
-      if (kind === 'press' && event.value) pending = code
+      if ((kind === 'press' || kind === 'paddle') && event.value) pending = code
       notify(messageLabel(event) + (replaced.length ? ' reassigned' : ' assigned'))
       return false
     }
@@ -238,7 +246,13 @@ export function createMidi({
       motion.set(m.id, state)
     }
     let acted = false
-    if (kind === 'press') {
+    if (m.mode === 'hold') {
+      const down = !!event.value
+      if (down !== !!state.held) {
+        state.held = down
+        acted = engine.hold(role, down) !== false
+      }
+    } else if (kind === 'press' || kind === 'paddle') {
       const down = m.invert ? !event.value : !!event.value
       const trigger = m.mode === 'toggle' ? down !== state.down : down && !state.down
       state.down = down

@@ -83,7 +83,8 @@ const template = `
 <span class="mi-caption">Mappings stay in this browser. Hardware controls take effect in Play.</span>
 `
 const labels = {
-  button: 'Press and release',
+  button: 'Trigger on press',
+  hold: 'Hold while pressed',
   toggle: 'Alternating switch',
   absolute: 'Absolute position',
   cc14: '14-bit CC pair',
@@ -243,15 +244,15 @@ export function createMidiEditor({
         ? 'Show all controls to add a mapping.'
         : 'Assign a playback function in Design first.'
       : midi.listening
-        ? kind === 'press'
+        ? kind === 'press' || kind === 'paddle'
           ? 'Press the matching hardware button.'
           : kind === 'jog'
             ? 'Turn the hardware jog wheel.'
             : 'Move a hardware knob or fader.'
         : kind === 'jog'
           ? 'Learn a relative encoder. Choose the response matching its step values.'
-          : kind === 'press'
-            ? 'Learn a note or CC button. Each press triggers once.'
+          : kind === 'press' || kind === 'paddle'
+            ? 'Learn a note or CC button. Paddles can latch or follow a held button.'
             : 'Learn a CC or pitch bend message. Relative and 14-bit modes are available after learning.'
     ui.config.hidden = !row
     ui.details.hidden = !p
@@ -263,8 +264,8 @@ export function createMidiEditor({
       ui.mode.disabled = modes.length === 1
       const abs = ['absolute', 'cc14'].includes(row.mode)
       ui.pickupWrap.hidden = !abs
-      ui.gainWrap.hidden = abs || kind === 'press'
-      ui.invertWrap.hidden = kind === 'press'
+      ui.gainWrap.hidden = abs || kind === 'press' || kind === 'paddle'
+      ui.invertWrap.hidden = kind === 'press' || kind === 'paddle'
       ui.gain.replaceChildren(...[0.25, 0.5, 1, 2, 4, 8].map((v) => makeOption(String(v), v + '×')))
       ui.gain.value = String(row.sensitivity)
       ui.invert.checked = row.invert
