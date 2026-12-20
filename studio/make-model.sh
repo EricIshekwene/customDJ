@@ -1,13 +1,14 @@
 #!/bin/bash
 set -eu
 export SCR="${SCR:-$PWD/.build}"
-site="${OUT:-dist}/Studio"
+site="${OUT:-dist}/StudioV2"
 mkdir -p "$site/model" "$site/renders"
 ./run.sh cad
+"$SCR/cad/bin/python" model/check_fit.py "$SCR/build/Enclosure.step" --csv "$site/fit.csv"
 ./run.sh modules
 ./run.sh ink
 ./run.sh blend
-views=(hero overhead jog mixer pads faders front back side)
+views=(hero overhead jog lens dial mixer pads faders front back side)
 SAMPLES=32 ./run.sh render "${views[@]}"
 ./run.sh animate
 SAMPLES=20 ./run.sh render exploded

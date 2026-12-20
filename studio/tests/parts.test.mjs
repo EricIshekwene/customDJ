@@ -24,3 +24,14 @@ test('deck spacing and pitch scales agree with the survey', () => {
   }
   assert.ok(Math.abs(Math.abs(d.deck_pitch_ink_y[1] - d.deck_pitch_ink_y[0]) - 100) < 0.5)
 })
+test('all guide footprints and platter tracks have valid extents', () => {
+  const shapes = read('outlines'),
+    profile = read('record')
+  assert.deepEqual(Object.keys(shapes).sort(), Object.keys(measurements).sort())
+  for (const [id, d] of Object.entries(shapes))
+    assert.ok(d.length === 2 && d.every((x) => x > 0 && Number.isFinite(x)), id)
+  assert.equal(profile.tracks.length, 27)
+  assert.ok(
+    profile.tracks.every((r, i) => r < profile.crown && r > (profile.tracks[i - 1] || 51) + 0.84),
+  )
+})

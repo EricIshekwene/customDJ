@@ -12,7 +12,7 @@ python measure_performer.py "$raw/manuals/performer-user-guide-v1.5.pdf"
 python check_centers.py "$raw/photos-official/rane-top-b760c8.jpg"
 ```
 
-The survey script checks the PDF digest and path counts before using manually identified path indices. It writes positions to `measurements.json` and selected dimensions to `measured_details.json`. Supply `--compare path/to/dossier.json` to compare IDs and positions after computing the survey. All lengths use millimetres. Three decimal places preserve repeatability and do not represent manufacturing tolerances.
+The survey script checks the PDF digest and path counts before using manually identified path indices. It writes positions to `measurements.json` and selected dimensions to `measured_details.json`. V2 also saves the corresponding plan extents in `outlines.json` and guide radii in `record.json`. The second deck reuses the first drawing. Supply `--compare path/to/dossier.json` to compare IDs and positions after computing the survey. All lengths use millimetres. Three decimal places preserve repeatability and do not represent manufacturing tolerances.
 
 ## Registration
 

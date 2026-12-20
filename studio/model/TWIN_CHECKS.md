@@ -1,4 +1,4 @@
-# Assembled model against three additional views
+# V2 assembly against three additional views
 
 The exported Twin GLB was checked at 82 landmarks in three manufacturer and software partner images. The earlier survey's overhead test is separate. Each error is the Euclidean distance between a model point projected into the reference and a manually marked center, in native image pixels.
 
@@ -6,7 +6,7 @@ The exported Twin GLB was checked at 82 landmarks in three manufacturer and soft
 |---|---:|---:|---:|---:|---:|---:|
 | Serato front | 1800 × 1200 | 15 | 0.999 | 1.112 | 1.722 | 1.758 |
 | Rane rear | 1739 × 268 | 21 | 1.515 | 1.560 | 2.128 | 2.143 |
-| Rane angle | 1200 × 1200 | 46 | 2.401 | 2.284 | 4.487 | 5.069 |
+| Rane angle | 1200 × 1200 | 46 | 2.347 | 2.270 | 4.359 | 5.063 |
 
 ## Method
 
@@ -16,7 +16,7 @@ The checker reads the GLB hierarchy, composes each object's world transform, and
 - The angle view uses eight case landmarks. Four corners and two panel seams on the top, plus the lower ends of the two seams on the front, constrain a perspective pose. OpenCV solves the pose with a centered principal point, square pixels and zero distortion. Searching focal lengths from 600 to 5000 pixels gives 1596 pixels and an anchor RMS error of 1.827 pixels. The 46 test points include 16 pads, both platter centers, pitch faders, deck buttons and knobs, front switches and headphone sockets. The top surface height comes from each assembly's upper bound. The headphone position uses the end of its sleeve.
 - The projections use points on the exported parts. They do not measure texture quality, materials, silhouettes, mechanical clearances or physical production tolerances. Read the third decimal place as a way to reproduce the calculation. Hand marking and pose ambiguity alone can cost several pixels.
 
-## Findings
+## V1 history before the V2 rebuild
 
 The first export placed the two main XLR identifiers in reverse channel order. The corrected export projects the R output onto the viewer's left and L onto the right when looking at the back. Both now fall within 2.1 pixels of the marks. The script flags a future reversal separately from physical socket spacing.
 

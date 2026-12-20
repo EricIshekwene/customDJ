@@ -75,7 +75,15 @@ function pattern(right) {
   const delay = Math.round(beat * sr * 0.75)
   for (let c = 0; c < 2; c++)
     for (let i = 0; i < n; i++) channels[c][i] += 0.075 * channels[1 - c][(i + n - delay) % n]
-  return { channels, sr, bpm, name: right ? 'Glass Steps' : 'Night Shift', duration: n / sr, demo: true }
+  return {
+    channels,
+    sr,
+    bpm,
+    key: '8A',
+    name: right ? 'Glass Steps' : 'Night Shift',
+    duration: n / sr,
+    demo: true,
+  }
 }
 
 // Peak envelopes for both channels. Bass and treble energy color the waveform.
@@ -86,18 +94,35 @@ function analyze(track) {
   const stride = Math.max(72, Math.ceil(a.length / 36000)),
     n = Math.ceil(a.length / stride)
   const peaks = new Float32Array(n * 4)
+  // Use envelope ratios of three bands for the color of each vertical scanline.
+  const lowPole = 1 - Math.exp((-TAU * 190) / sr)
+  const highPole = 1 - Math.exp((-TAU * 2800) / sr)
+  let low = 0,
+    body = 0
   let max = 0.001
   for (let j = 0, i = 0; j < n; j++) {
     let l = 0,
       r = 0,
-      delta = 0
+      treb = 0,
+      mids = 0,
+      bass = 0
     const end = Math.min(a.length, i + stride)
     for (; i < end; i++) {
       l = Math.max(l, Math.abs(a[i]))
       r = Math.max(r, Math.abs(b[i]))
-      delta += Math.abs(a[i] - (a[i - 1] || 0))
+      const sum = (a[i] + b[i]) * 0.5
+      low += lowPole * (sum - low)
+      body += highPole * (sum - body)
+      bass += Math.abs(low)
+      mids += Math.abs(body - low)
+      treb += Math.abs(sum - body)
     }
-    peaks.set([l, r, clamp((delta * 8) / (stride * (l + 0.04))), 0], j * 4)
+    const sum = Math.max(0.00001, treb + mids + bass)
+    const k = j * 4
+    peaks[k] = l
+    peaks[k + 1] = r
+    peaks[k + 2] = treb / sum
+    peaks[k + 3] = mids / sum
     max = Math.max(max, l, r)
   }
   for (let i = 0; i < peaks.length; i += 4) {
@@ -105,6 +130,24 @@ function analyze(track) {
     peaks[i + 1] = Math.sqrt(peaks[i + 1] / max)
   }
   track.peaks = peaks
+  track.overview = new Float32Array(168 * 4)
+  for (let y = 0; y < 168; y++) {
+    let strength = 0
+    const out = y * 4
+    for (let i = Math.floor((y * n) / 168); i < Math.ceil(((y + 1) * n) / 168); i++) {
+      const k = 4 * i
+      const weight = peaks[k] + peaks[k + 1]
+      track.overview[out] = Math.max(track.overview[out], peaks[k])
+      track.overview[out + 1] = Math.max(track.overview[out + 1], peaks[k + 1])
+      track.overview[out + 2] += weight * peaks[k + 2]
+      track.overview[out + 3] += weight * peaks[k + 3]
+      strength += weight
+    }
+    if (strength) {
+      track.overview[out + 2] /= strength
+      track.overview[out + 3] /= strength
+    }
+  }
   if (!track.demo) {
     const step = Math.max(1, Math.round(sr / 200)),
       len = Math.floor(Math.min(a.length, sr * 90) / step)
@@ -165,6 +208,9 @@ function analyze(track) {
     time: 0,
     angle: 0,
     stamp: 0,
+    motorStamp: 0,
+    speed: 0,
+    held: false,
     rate: 1,
     range: 0.1,
     cue: 0,
@@ -206,7 +252,19 @@ function makeBus(ctx, out) {
     .connect(analyser)
     .connect(cross)
     .connect(out)
-  return { input, trim, low, mid, high, lp, hp, fader, cross, analyser, samples: new Float32Array(512) }
+  return {
+    input,
+    trim,
+    low,
+    mid,
+    high,
+    lp,
+    hp,
+    fader,
+    cross,
+    analyser,
+    samples: new Float32Array(512),
+  }
 }
 
 export class DeckEngine {
@@ -283,13 +341,32 @@ export class DeckEngine {
       adjust(b.cross.gain, Math.cos(((i ? 1 - v('crossfader') : v('crossfader')) * Math.PI) / 2))
     })
   }
+  moving() {
+    return SIDES.some((side) => {
+      const t = this.tracks[side]
+      this._clock(t)
+      return t.playing || t.speed > 0
+    })
+  }
   _clock(t) {
+    if (!this.ctx || t.held) return
+    const now = this.ctx.currentTime
+    // Integrate platter velocity independently of digital transport. Constant
+    // torque reaches 33 1/3 rpm in 150 ms, with a longer 240 ms coast to rest.
+    // Split the frame at the target velocity to keep rotation frame-rate independent.
+    const delta = Math.max(0, now - t.motorStamp)
+    const target = t.playing ? t.rate : 0
+    const change = target - t.speed
+    const ramp = Math.abs(change) * (t.playing ? 0.15 : 0.24)
+    const next = delta >= ramp ? target : t.speed + change * (delta / ramp)
+    const travel = (t.speed + next) * 0.5 * Math.min(delta, ramp) + target * Math.max(0, delta - ramp)
+    t.angle = mod(t.angle + RPM * travel, TAU)
+    t.speed = next
+    t.motorStamp = now
     if (!t.playing) return
-    const now = this.ctx.currentTime,
-      dt = (now - t.stamp) * t.rate
+    const dt = (now - t.stamp) * t.rate
     const elapsed = t.loop || t.demo ? dt : Math.min(dt, t.duration - t.time)
     t.stamp = now
-    t.angle = mod(t.angle + RPM * elapsed, TAU)
     t.time += elapsed
     if (t.loop) {
       const end = Math.min(t.duration, t.loopStart + (60 * t.beats) / t.bpm)
@@ -322,7 +399,7 @@ export class DeckEngine {
   _restart(side) {
     const t = this.tracks[side]
     this._stop(t)
-    if (!t.playing) return
+    if (!t.playing || t.held) return
     const ctx = this._activate(),
       now = ctx.currentTime
     const src = (t.src = ctx.createBufferSource()),
@@ -341,6 +418,7 @@ export class DeckEngine {
     gain.gain.setValueAtTime(0, now)
     gain.gain.linearRampToValueAtTime(1, now + 0.004)
     t.stamp = now
+    t.motorStamp = now
     src.start(now, t.time)
   }
   async load(side, file) {
@@ -375,6 +453,7 @@ export class DeckEngine {
     this._clock(t)
     t.playing = false
     t.loop = false
+    t.speed = 0
     t.time = t.cue
     t.angle = mod(t.time * RPM, TAU)
     t.hot = 0
@@ -390,7 +469,11 @@ export class DeckEngine {
     const t = this.tracks[side]
     this._clock(t)
     t.time = clamp(seconds, 0, t.duration - 0.00001)
-    t.angle = mod(t.time * RPM, TAU)
+    // Hot cues move the digital playhead without snapping a spinning platter.
+    if (!t.playing) {
+      t.speed = 0
+      t.angle = mod(t.time * RPM, TAU)
+    }
     t.loop = false
     t.hot = 0
     this._restart(side)
@@ -402,31 +485,65 @@ export class DeckEngine {
     t.hot = n
     if (!t.playing) this.toggle(side)
   }
-  // Audition a short forward or reverse PCM slice when scratching a paused platter.
+  // Hold the record without losing the play/paused state. On release, normal
+  // transport resumes exactly at the PCM position reached by the last drag.
+  grab(side) {
+    const t = this.tracks[side]
+    this._clock(t)
+    this._stop(t)
+    t.held = true
+    t.speed = 0
+    t.grainAt = undefined
+    t.sweep = 0
+  }
+  release(side) {
+    const t = this.tracks[side]
+    if (!t.held) return
+    t.held = false
+    this._restart(side)
+  }
+  // Windowed, overlapping stereo grains. The speed and direction of the gesture
+  // control the pitch. A turn without a grab is still a one-shot jog.
   turn(side, radians) {
     if (!Number.isFinite(radians) || !radians) return
     const t = this.tracks[side]
     this._clock(t)
     const ctx = this._activate()
-    const before = t.time
-    this.seek(side, mod(t.time + radians / RPM, t.duration))
-    if (t.playing || ctx.currentTime < (t.grainAt || 0)) return
-    const n = Math.min(t.channels[0].length, Math.floor(0.054 * t.sr))
+    const distance = radians / RPM
+    t.sweep = (t.sweep || 0) + distance
+    t.time = mod(t.time + distance, t.duration)
+    t.angle = mod(t.angle + radians, TAU)
+    t.speed = 0
+    t.hot = 0
+    t.loop = false
+    if (!t.held) this._restart(side)
+    const elapsed = ctx.currentTime - (t.grainAt ?? -1)
+    if (elapsed < 0.014) return
+    const velocity =
+      Math.sign(t.sweep) * clamp(Math.abs(t.sweep) / (elapsed > 0.1 ? 0.024 : elapsed), 0.1, 4)
+    t.grainAt = ctx.currentTime
+    t.sweep = 0
+    if (!velocity) return
+    const n = Math.floor(0.045 * t.sr)
     const buf = ctx.createBuffer(t.channels.length, n, t.sr)
     for (let ch = 0; ch < t.channels.length; ch++) {
       const src = t.channels[ch],
         dest = buf.getChannelData(ch)
-      for (let i = 0; i < n; i++)
-        dest[i] =
-          src[mod(Math.floor(before * t.sr) + Math.sign(radians) * i, src.length)] *
-          Math.sin((i * Math.PI) / n) *
-          0.52
+      let pos = mod(t.time * t.sr - 0.5 * n * velocity, src.length)
+      for (let i = 0; i < n; i++) {
+        const index = Math.floor(pos)
+        const fraction = pos - index
+        const sample = (1 - fraction) * src[index] + fraction * src[(index + 1) % src.length]
+        dest[i] = sample * (1 - Math.cos((TAU * i) / n)) * 0.32
+        pos += velocity
+        if (pos >= src.length) pos -= src.length
+        if (pos < 0) pos += src.length
+      }
     }
     const grain = ctx.createBufferSource()
     grain.buffer = buf
     grain.connect(this.buses[side].input)
     grain.start()
-    t.grainAt = ctx.currentTime + 0.026
   }
   setBpm(side, bpm) {
     if (!Number.isFinite(bpm) || bpm < 30 || bpm > 300) return false
@@ -503,7 +620,7 @@ export class DeckEngine {
       b = this.buses[side]
     this._clock(t)
     let level = 0
-    if (b && t.playing) {
+    if (b && (t.playing || t.held)) {
       b.analyser.getFloatTimeDomainData(b.samples)
       let sum = 0
       for (const x of b.samples) sum += x * x
@@ -516,6 +633,8 @@ export class DeckEngine {
       time: t.time,
       duration: t.duration,
       angle: t.angle,
+      rpm: t.speed * (100 / 3),
+      held: t.held,
       name: t.name,
       cue: t.cue,
       loop: t.loop,
@@ -532,105 +651,130 @@ export class DeckEngine {
     const { c, text, box, line, circle } = surface(canvas, 360, 480)
     const t = this.state(side),
       track = this.tracks[side]
-    const accent = side === 'L' ? '#357dff' : '#14cbb9',
-      fg = '#f7faff',
-      dim = '#bfc8d9'
-    const percent = t.time / t.duration
-    box(0, 0, 360, 480, '#040609')
-    // The position arc follows the track. The long white needle follows the motor.
-    circle(180, 242, 163, '#272c36', 22)
-    if (percent > 0) circle(180, 242, 163, accent, 22, -Math.PI / 2, -Math.PI / 2 + TAU * percent)
-    circle(180 + 163 * Math.sin(TAU * percent), 242 - 163 * Math.cos(TAU * percent), 8.5, fg)
-    text((t.estimated ? '~' : '') + t.bpm.toFixed(1), 180, 38, 61, fg, 169)
-    text('±' + Math.round(t.range * 100) + '%', 312, 24, 23, dim, 82)
-    text((t.pitch >= 0 ? '+' : '') + (t.pitch * 100).toFixed(1) + '%', 312, 52, 24, fg, 88)
-    text(t.playing ? '▶' : 'Ⅱ', 25, 39, 26, t.playing ? '#4ef4a4' : fg)
-    text(side === 'L' ? '1' : '2', 62, 39, 38, fg)
-    // The colored bands map to the sampled channels. Narrow amber highlights show
-    // higher-frequency transients. Each column spans the actual audio range shown.
+    const left = side === 'L',
+      fg = '#f5faff',
+      pale = '#9eeaff'
+    const x = left ? 51 : 309
+    const top = 72,
+      height = 336,
+      y = 240
+    const trackY = (seconds) => top + (height * seconds) / t.duration
+    // One rotation of the record spans the central view. The other strip shows
+    // the full file. Both read from this track's PCM channel envelopes.
+    const secondsPerRow = TAU / RPM / height
+    const detailY = (seconds) => y + (seconds - t.time) / secondsPerRow
     const peaks = track.peaks,
-      n = peaks.length / 4,
-      w = 282,
-      left = 39,
-      y = 242
-    const offset = clamp(Math.floor(percent * n), 0, n - 1)
-    const window = Math.min(n, Math.max(150, Math.floor((((n * 60) / t.baseBpm) * 10) / t.duration)))
-    const first = offset - Math.floor(window * 0.5)
-    box(left, y - 43, w, 86, '#0f141e')
-    const sliceSecs = (window * t.duration) / n,
-      beat = 60 / t.baseBpm
-    const start = (first * t.duration) / n
-    for (
-      let j = Math.max(0, Math.ceil(start / beat));
-      j * beat <= Math.min(start + sliceSecs, t.duration);
-      j++
-    ) {
-      const x = left + (w * (j * beat - start)) / sliceSecs
-      line(x, y - 43, x, y + 43, j % 4 ? '#22303d' : '#385273', j % 4 ? 1 : 2)
-    }
-    for (let x = 0; x < w; x++) {
-      const from = first + Math.floor((x * window) / w),
-        to = first + Math.ceil(((x + 1) * window) / w)
-      if ((from < 0 || from >= n) && !track.demo) continue
-      let l = 0,
-        r = 0,
-        hi = 0
-      for (let j = from; j < to; j++) {
-        const index = 4 * (track.demo ? mod(j, n) : Math.min(j, n - 1))
-        l = Math.max(l, peaks[index])
-        r = Math.max(r, peaks[index + 1])
-        hi = Math.max(hi, peaks[index + 2])
+      n = peaks.length / 4
+    const beat = 60 / t.baseBpm
+    const loopEnd = Math.min(t.duration, track.loopStart + t.beats * beat)
+    const loopSpan = Math.max(0.00001, loopEnd - track.loopStart)
+    const tri = (px, py, sign, color, w = 14) => {
+      for (let i = 0; i < w; i++) {
+        const radius = (w - i) * 0.68
+        box(px + i * sign, py - radius, 1.1, 2 * radius, color)
       }
-      const h1 = l * 41,
-        h2 = r * 41
-      if (track.demo && (from < 0 || from >= n)) c.globalAlpha = 0.55
-      box(left + x, y - h1, 1.2, h1 + h2, hi > 0.39 ? '#6fa8ff' : hi > 0.24 ? '#ee77fa' : '#fa425c')
-      box(left + x, y - h1 * 0.65, 1.2, (h1 + h2) * 0.65, hi > 0.39 ? '#abf9ff' : '#ff922e')
-      box(left + x, y - h1 * 0.23, 1.2, (h1 + h2) * 0.23, '#ffeab4')
-      c.globalAlpha = 1
     }
-    line(180, y - 44, 180, y + 44, fg, 2)
-    const dx = 148 * Math.sin(t.angle),
-      dy = -148 * Math.cos(t.angle)
-    line(180, 242, 180 + dx, 242 + dy, '#0007', 14)
-    line(180, 242, 180 + dx, 242 + dy, '#fefefe', 9)
-    circle(180, 242, 12, '#030405')
-    circle(180, 242, 6.2, '#fff')
-    // Keep labels legible when the virtual needle passes the readouts.
-    const readout = (str, y, size, col, max) => {
-      c.font = '700 ' + size + 'px "Barlow Condensed", "Arial Narrow", sans-serif'
-      const width = Math.min(max, c.measureText(str).width) + 9
-      box(180 - width / 2, y - size * 0.53, width, size * 1.06, '#040609')
-      text(str, 180, y, size, col, max)
+    box(0, 0, 360, 480, '#05070c')
+    box(99, top, 162, height, '#111320')
+    box(x - 31, top, 62, height, '#111622')
+    // Resample at the fractional sample position so seeking remains continuous.
+    for (let row = 0; row < height; row += 2) {
+      const cursor = t.time + (row - height / 2) * secondsPerRow
+      const time = t.loop ? track.loopStart + mod(cursor - track.loopStart, loopSpan) : cursor
+      if (!track.demo && (time < 0 || time >= t.duration)) continue
+      const u = clamp(((track.demo ? mod(time, t.duration) : time) * n) / t.duration, 0, n - 1)
+      const i = Math.floor(u),
+        k = 4 * i,
+        next = 4 * Math.min(i + 1, n - 1)
+      const f = u - i
+      const a = peaks[k] * (1 - f) + peaks[next] * f
+      const b = peaks[k + 1] * (1 - f) + peaks[next + 1] * f
+      const high = peaks[k + 2] * (1 - f) + peaks[next + 2] * f
+      const mid = peaks[k + 3] * (1 - f) + peaks[next + 3] * f
+      const color = spectrum(mid, high)
+      const yy = top + row
+      box(180 - 75 * a, yy, 75 * (a + b), 1.97, color)
+      box(180 - 75 * a, yy, 75 * (a + b), 0.7, '#19346177')
+      if (time < 0 || time >= t.duration) box(100, yy, 160, 2, '#00000058')
+      if (t.loop && time - track.loopStart < 2 * secondsPerRow) box(99, yy, 162, 1.6, '#81ffb4')
     }
-    readout(t.name, 136, 23, dim, 185)
-    readout(clock(t.time), 171, 34, fg, 195)
-    readout(t.loop ? 'LOOP' : 'DECK ' + (side === 'L' ? 1 : 2), 313, 28, t.loop ? '#82f8c3' : fg, 200)
-    readout(
-      t.hot ? 'CUE ' + t.hot : t.playing ? 'PLAY' : 'CUE',
-      347,
-      21,
-      t.playing ? '#59e7ac' : dim,
-      180,
-    )
+    for (let j = 0; j < 168; j++) {
+      const k = j * 4,
+        p = track.overview
+      box(x - 29 * p[k], top + 2 * j, 29 * (p[k] + p[k + 1]), 2.03, spectrum(p[k + 3], p[k + 2]))
+    }
+    box(97, top, 1.6, height, '#868ea3')
+    box(261, top, 1.6, height, '#868ea3')
+    for (let j = Math.ceil((t.time - 0.9) / beat); j * beat < t.time + 0.9; j++) {
+      const yy = detailY(j * beat)
+      box(99, yy, 161, 1, j % 4 ? '#ffffff49' : '#ffffffa9')
+      box(99, yy - 1, j % 4 ? 7 : 14, 2.5, fg)
+      box(260 - (j % 4 ? 7 : 14), yy - 1, j % 4 ? 7 : 14, 2.5, fg)
+    }
+    // Eight cue points match the trigger pads, including the loop and cue state.
+    for (let i = 0; i < 8; i++) {
+      const point = (i * t.duration) / 8
+      tri(x + (left ? 32 : -32), trackY(point), left ? -1 : 1, colors[i], 16)
+      if (t.loop && (point < track.loopStart || point >= loopEnd)) continue
+      const pos = detailY(point)
+      if (pos > top && pos < top + height) {
+        tri(100, pos, 1, colors[i], 17)
+        tri(259, pos, -1, colors[i], 17)
+      }
+    }
+    if (t.loop) {
+      const start = trackY(track.loopStart)
+      const end = trackY(loopEnd)
+      box(x + (left ? -35 : 31), start, 4, end - start, '#81ffb4')
+    }
+    if (t.cue) box(x - 29, trackY(t.cue), 58, 2, '#ff9f34')
+    tri(x + (left ? -37 : 37), trackY(t.time), left ? 1 : -1, fg, 17)
+    box(x - 30, trackY(t.time) - 1, 60, 2, fg)
+    box(left ? 99 : 0, y - 1, 261, 2, fg)
+    c.lineCap = 'butt'
+    const endX = 180 + 166 * Math.sin(t.angle),
+      endY = y - 166 * Math.cos(t.angle)
+    line(180, y, endX, endY, '#10182c70', 23)
+    line(180, y, endX, endY, '#c9f4ff', 18)
+    line(180, y, endX, endY, '#efffff', 6)
+    circle(180, y, 12, '#111629')
+    circle(180, y, 6, fg)
+
+    // Stepped decimal readouts, playback direction and loop length.
+    c.lineCap = 'round'
+    circle(31, 41, 14, fg, 5, Math.PI * 1.07, Math.PI * 1.94)
+    tri(40, 37, 1, fg, 12)
+    text(left ? '1' : '2', 72, 36, 32, t.playing ? pale : fg)
+    const readout = (whole, fraction, x, yy, size, width) => {
+      c.font = font(size)
+      const major = Math.min(c.measureText(whole).width, width)
+      const tiny = Math.round(size * 0.64)
+      c.font = font(tiny)
+      const minor = Math.min(c.measureText(fraction).width, 35)
+      text(whole, x - (minor + 3) * 0.5, yy, size, fg, major)
+      text(fraction, x + (major + 3) * 0.5, yy + (size - tiny) * 0.34, tiny, fg, minor)
+    }
+    const [whole, tenth] = t.bpm.toFixed(1).split('.')
+    readout((t.estimated ? '~' : '') + whole, '.' + tenth, 180, 35, 62, 106)
+    text('±' + Math.round(t.range * 100), 311, 21, 26, fg)
+    text((t.pitch >= 0 ? '+' : '') + (100 * t.pitch).toFixed(1) + '%', 311, 49, 27, pale, 82)
+    const loopColor = t.loop ? '#67f1ab' : fg
+    circle(27, 448, 10, loopColor, 4, Math.PI * 0.5, Math.PI * 1.5)
+    circle(42, 448, 10, loopColor, 4, -Math.PI * 0.5, Math.PI * 0.5)
+    box(27, 436, 15, 4, loopColor)
+    box(27, 456, 15, 4, loopColor)
+    tri(33, 458, -1, loopColor, 9)
+    text(t.beats < 1 ? '1/' + Math.round(1 / t.beats) : String(t.beats), 78, 448, 31, loopColor, 36)
+    const [time, decimal] = clock(t.duration - t.time).split('.')
+    readout('−' + time, '.' + decimal, 180, 447, 47, 129)
     text(
-      t.beats < 1 ? '1/' + Math.round(1 / t.beats) : String(t.beats),
-      42,
+      t.hot ? 'C' + t.hot : track.key || '––',
+      311,
       447,
-      34,
-      t.loop ? '#71f6b5' : fg,
-      62,
+      32,
+      t.hot ? colors[t.hot - 1] : '#9297ff',
+      56,
     )
-    text('−' + clock(t.duration - t.time), 186, 447, 42, fg, 206)
-    // Channel meter reads after EQ and trim, before the crossfader.
-    for (let i = 0; i < 7; i++)
-      box(
-        307,
-        463 - i * 6,
-        32,
-        4.5,
-        i < Math.round(t.level * 7) ? (i === 6 ? '#ff4747' : i >= 4 ? '#ffd262' : '#37f18b') : '#26313b',
-      )
     c.restore()
   }
   drawPads(side, canvas) {
@@ -676,11 +820,31 @@ export class DeckEngine {
     for (const s of SIDES) {
       this.requests[s]++
       this.tracks[s].playing = false
+      this.tracks[s].speed = 0
       this._stop(this.tracks[s])
     }
     if (this.ctx && this.ctx.state !== 'closed') return this.ctx.close()
   }
 }
+// Warm kick energy, violet melodic material and cyan transients. Quantizing
+// the palette keeps the display stable across zoom levels and screen sizes.
+const shades = [
+  '#ed5859',
+  '#ff8840',
+  '#ffce60',
+  '#ffe6a2',
+  '#ff98cd',
+  '#e36acb',
+  '#b973ff',
+  '#899aff',
+  '#53cdfc',
+  '#a8fbff',
+]
+function spectrum(mid, high) {
+  return shades[Math.round(9 * clamp(1.34 * mid + 2.45 * high - 0.06))]
+}
+
+const font = (size) => '700 ' + size + 'px "Barlow Condensed", "Arial Narrow", sans-serif'
 function surface(canvas, w, h) {
   const c = canvas.getContext('2d')
   c.save()
@@ -692,7 +856,7 @@ function surface(canvas, w, h) {
     c,
     text(str, x, y, size, color, max = w) {
       c.fillStyle = color
-      c.font = '700 ' + size + 'px "Barlow Condensed", "Arial Narrow", sans-serif'
+      c.font = font(size)
       c.fillText(str, x, y, max)
     },
     box(x, y, width, height, color) {

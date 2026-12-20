@@ -26,3 +26,30 @@ for q in top:
         q['slot'].update(x=q['x'],y0=264.5,y1=318.172)
     if q['type']=='crossfader':
         q['slot'].update(y=q['y'])
+# V2. Distinguish a plan-view footprint from usable travel or grip diameter.
+outlines=json.loads((here/'outlines.json').read_text())
+record=json.loads((here/'record.json').read_text())
+for q in top:
+    key=q['id']
+    x,y=outlines[key]
+    t=q['type']
+    if t in ('button','performance_pad','display'):
+        if key.endswith('pad_mode_1'):
+            x,y=outlines[key[:-1]+'2']  # First drawing shows a shorter inner edge.
+        q.update(w=x,d=y)
+    if t in ('knob','encoder','rotary_switch','joystick','jog_wheel'):
+        q.update(dia=x)
+        if t in ('knob','encoder'): q.update(h=16.5)
+    if t=='jog_wheel':
+        q.update(vinyl_dia=2*record['crown'],top_dia=2*record['crown'],h=17.44)
+    if t in ('pitch_fader','crossfader','channel_fader'):
+        q['cap'].update(w=x,d=y)
+        q['h']={'pitch_fader':12.3,'crossfader':15.5,'channel_fader':14.5}[t]
+    if t=='led_meter':
+        q.update(w=x,d=y)
+for q in data['front_panel']['controls']:
+    if q['type']=='knob':q['dia']=outlines[q['id']][0]
+for q in data['rear_panel']['controls']:
+    w,h=outlines[q['id']]
+    if 'w' in q:q.update(w=w,hgt=h)
+    elif 'dia' in q and 'rca' not in q['id']:q['dia']=w

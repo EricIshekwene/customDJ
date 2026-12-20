@@ -17,7 +17,7 @@ for key in ('PanelMixer','PanelFaders','PanelRight','PanelLeft'):layers[key]=46
 for obj in objects['mixer'].children:
     if obj.name.startswith('Cross recess screw'):layers[obj.name]=67
 for side in ('L','R'):
-    for k,z in [('Acrylic disc',93),('Grooved surface',93),('Cue sticker',109),('Slip ring',52),('Fixed bezel',26),('LCD',45)]:
+    for k,z in [('Acrylic disc',93),('Grooved surface',93),('Cue sticker',109),('Slip ring',52),('Fixed bezel',9),('Platter bed',0),('LCD',21),('Aperture',37),('Lens',61)]:
         layers[k+'.'+side]=z
 for k,z in layers.items():
     o=objects[k];base=o.location.z

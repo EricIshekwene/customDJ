@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1,viewport-fit=cover"
   />
-  <title>Performer Studio · CustomDJ</title
+  <title>Performer Studio V2 · CustomDJ</title
   ><link rel="stylesheet" href="studio.css" />
   <header>
     <a class="logo" href="./"
@@ -27,19 +27,38 @@
   <main>
     <section id="stage">
       <div id="label">
-        <h1>Performer</h1>
+        <h1>Performer <small>V2</small></h1>
         <p id="size">4 channels · 2 motorized decks</p>
       </div>
-      <button id="explode" aria-pressed="false" title="Separate the assembly">
+      <button id="explode" aria-pressed="false" aria-label="Explode" title="Separate the assembly">
         <i data-i="stack"></i><span>Explode</span></button
       ><button id="expand" title="Focus view"><i data-i="expand"></i></button>
+      <div id="navtools" class="bar">
+        <button id="returnView" title="Previous view (Esc)" hidden><i data-i="undo"></i> Back</button>
+        <button id="jump" title="Find a part (/)"><i data-i="search"></i>Find part</button>
+        <button id="navlock" aria-pressed="false" hidden>
+          <i data-i="eye"></i><span>Inspect</span>
+        </button>
+        <button id="navhelp" aria-label="Navigation settings" title="Trackpad & shortcuts (?)">?</button>
+      </div>
+      <div id="targetLabel" hidden></div>
+      <canvas
+        id="cube"
+        width="264"
+        height="264"
+        aria-label="Drag to orbit or select a face. All sides are available below."
+      ></canvas>
       <canvas id="viewport" aria-label="Interactive 3D controller"></canvas>
       <div id="message" role="status">Loading machined parts…</div>
       <div class="camera">
         <div class="bar" id="views">
-          <button data-view="angle" title="Angled view">Angled</button
-          ><button data-view="top">Top</button><button data-view="front">Front</button
-          ><button data-view="rear">Rear</button>
+          <button data-view="angle" id="angleSnap">Angle</button
+          ><button data-view="top" id="topSnap">Top</button
+          ><button data-view="front" id="frontSnap">Front</button
+          ><button data-view="rear" id="rearSnap">Rear</button
+          ><button data-view="left" id="leftSnap">Left</button
+          ><button data-view="right" id="rightSnap">Right</button
+          ><button data-view="bottom" id="bottomSnap">Base</button>
         </div>
         <div class="bar">
           <button id="minus" title="Zoom out"><i data-i="minus"></i></button
@@ -110,11 +129,67 @@
         </p>
       </div>
       <div class="bottom">
-        <button id="compare"><i data-i="split"></i>Compare with Claude<i data-i="right"></i></button
+        <button id="compare"><i data-i="split"></i>Compare versions<i data-i="right"></i></button
         ><button id="gallery"><i data-i="photo"></i>Blender renders<i data-i="right"></i></button>
       </div>
     </aside>
   </main>
+  <dialog id="finder" aria-labelledby="finderTitle">
+    <div class="title">
+      <h2 id="finderTitle">Find a part</h2>
+      <button class="close" title="Close"><i data-i="close"></i></button>
+    </div>
+    <input
+      type="search"
+      id="query"
+      aria-label="Part name"
+      placeholder="Try display, pads, USB or crossfader"
+      autofocus
+      autocomplete="off"
+    />
+    <div id="results"></div>
+  </dialog>
+  <dialog id="manual" aria-labelledby="manTitle">
+    <div class="title">
+      <h2 id="manTitle">Navigate in 3D</h2>
+      <button class="close" title="Close"><i data-i="close"></i></button>
+    </div>
+    <label
+      >Two-finger scroll
+      <select id="gesture">
+        <option value="orbit">Orbit</option>
+        <option value="pan">Pan</option>
+        <option value="zoom">Zoom</option>
+      </select></label
+    >
+    <label
+      >Trackpad speed <input type="range" id="speed" min="0.25" max="2" value="1" step="0.05"
+    /></label>
+    <p>
+      Pinch over a part to zoom in. Drag the cube to turn the controller or click a face to see it
+      straight on.
+    </p>
+    <p>
+      In Play, turn on <b>Inspect</b> to look around without moving a control. Playback continues. Turn
+      it off to scratch or mix.
+    </p>
+    <dl>
+      <dt>Orbit</dt>
+      <dd>Option + drag or arrows</dd>
+      <dt>Pan</dt>
+      <dd>Shift + drag or Shift + arrows</dd>
+      <dt>Zoom</dt>
+      <dd>Pinch or + / −</dd>
+      <dt>Find a part</dt>
+      <dd>/</dd>
+      <dt>Back</dt>
+      <dd>Esc</dd>
+      <dt>Fit controller</dt>
+      <dd>F</dd>
+      <dt>Inspect in Play</dt>
+      <dd>I</dd>
+    </dl>
+  </dialog>
   <dialog id="comparison">
     <div class="title">
       <h2>Performer comparison</h2>
@@ -122,19 +197,23 @@
     </div>
     <div id="pairs">
       <figure>
-        <figcaption>Codex <small>Blender Cycles · CAD</small></figcaption>
-        <img id="newest" alt="Codex render" />
+        <figcaption>Version 2 <small>Blender Cycles · CAD</small></figcaption>
+        <img id="newest" alt="Version 2 render" />
       </figure>
       <figure>
-        <figcaption>Claude <small>Original procedural model</small></figcaption>
-        <img id="earlier" alt="Claude render" />
+        <figcaption>
+          <select id="baseline" aria-label="Compare Version 2 with">
+            <option value="v1">Version 1</option>
+            <option value="claude">Claude’s original</option>
+          </select>
+        </figcaption>
+        <img id="earlier" alt="Version 1 render" />
       </figure>
     </div>
     <div id="comparebuttons"></div>
     <p class="help">
-      Both are original model renders. Each uses its own lighting and camera. The new build remeasures
-      control centers and retains part names, many dimensions and printed legends from the original
-      dossier. Select a render to enlarge.
+      Select a render to enlarge it. Lighting and camera angles vary between versions. Use the menu above
+      the second image to compare with Claude’s original.
     </p>
   </dialog>
   <dialog id="photos">

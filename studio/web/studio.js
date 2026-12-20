@@ -3,7 +3,11 @@ import templates from '../model/templates.json'
 import { DeckEngine } from './audio.js'
 import { decks } from './decks.js'
 const $ = (id) => document.getElementById(id)
+import outlines from '../model/outlines.json'
 const paths = {
+  search: 'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-2 5 6 6',
+  eye: 'M2 12Q12-3 22 12Q12 27 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+
   stack: 'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
   split: 'M3 4h18v16H3zM12 4v16',
   sliders: 'M3 6h6m4 0h8M3 17h10m4 0h4M9 3h4v6H9zM13 14h4v6h-4z',
@@ -64,7 +68,7 @@ function validate(v) {
     bare: [...v.bare],
   }
 }
-const key = 'customdj.studio.1',
+const key = 'customdj.studio.2',
   undo = [],
   redo = []
 let config = defaults(),
@@ -133,10 +137,13 @@ const labels = (id) =>
     .replaceAll('_', ' ')
     .replace(/^(\w)/, (s) => s.toUpperCase())
     .replace('Ch', 'Channel ')
-    .replace('fx', 'FX')
+    .replace(/\bfx\b/i, 'FX')
+    .replace(/\busb\b/i, 'USB')
+    .replace(/\brca\b/i, 'RCA')
+    .replace(/\b(l|r|a|b)$/, (c) => c.toUpperCase())
     .replace('xlr', 'XLR')
 const zone = (id) =>
-  ({ deck_left: 'Deck A', deck_right: 'Deck B', mixer: 'Mixer', front: 'Front', rear: 'Back' })[
+  ({ deck_left: 'Deck A', deck_right: 'Deck B', mixer: 'Mixer', front: 'Front', rear: 'Rear' })[
     id.split('.')[0]
   ]
 const enabled = (id) =>
@@ -146,12 +153,14 @@ function choose(id, context = false) {
   if (id) view.focus(id, context)
   else view.fit()
   drawSelection()
-  if (id && !document.body.classList.contains('focus'))
+  if (id && !live && !document.body.classList.contains('focus'))
     $('selection').scrollIntoView({ block: 'nearest', behavior: 'smooth' })
 }
 function drawSelection() {
   const host = $('selection'),
     t = parts.get(selected)
+  $('targetLabel').hidden = !t
+  if (t) $('targetLabel').textContent = zone(selected) + ' · ' + labels(selected)
   host.hidden = !t
   host.replaceChildren()
   if (!t) return
@@ -164,7 +173,12 @@ function drawSelection() {
     '</button></h3><p>' +
     zone(id) +
     ' · ' +
-    (parts.get(config.swap[id]) || t).name.replace('125.3 x 15.1', '132.4 × 15.1') +
+    t.name.split(',')[0] +
+    ' · ' +
+    outlines[config.swap[id] || id.replace(/pad_mode_1$/, 'pad_mode_2')]
+      .map((v) => v.toFixed(1))
+      .join(' × ') +
+    ' mm footprint' +
     '</p>'
   host.querySelector('button').onclick = () => choose()
   if (t.instances.filter(enabled).length > 1) {
@@ -181,7 +195,12 @@ function drawSelection() {
     s.id = 'swap'
     s.setAttribute('aria-label', 'Swap knob')
     for (const part of rotaries)
-      s.add(new Option(labels(part.instances[0]) + ' · Ø ' + part.dims.dia + ' mm', part.instances[0]))
+      s.add(
+        new Option(
+          labels(part.instances[0]) + ' · Ø ' + outlines[part.instances[0]][0].toFixed(1) + ' mm',
+          part.instances[0],
+        ),
+      )
     s.value = config.swap[id] || t.instances[0]
     s.onchange = () =>
       edit((c) => {
@@ -194,6 +213,12 @@ function drawSelection() {
     host.append(label)
   }
   if (t.type === 'jog_wheel') {
+    const detail = document.createElement('div')
+    detail.className = 'inspectrow'
+    detail.innerHTML = '<button>Jog display</button><button>Platter layers</button>'
+    detail.firstChild.onclick = () => choose(id, 'lcd')
+    detail.lastChild.onclick = () => choose(id, 'layers')
+    host.append(detail)
     const l = document.createElement('label')
     l.innerHTML = '<input type="checkbox">Cue sticker'
     const input = l.firstChild
@@ -315,7 +340,10 @@ function compare(pic = 'overhead') {
     group.append(b)
   }
   $('newest').src = 'renders/' + pic + '.jpg'
-  $('earlier').src = 'claude/' + photos[pic][1] + '.jpg'
+  const earlier = $('baseline')
+  $('earlier').src = (earlier.value === 'claude' ? 'claude/' + photos[pic][1] : 'v1/' + pic) + '.jpg'
+  $('earlier').alt = earlier.selectedOptions[0].textContent + ' render'
+  earlier.onchange = () => compare(pic)
   $('pairs').className = ''
   for (const img of [$('newest'), $('earlier')])
     img.onclick = () => ($('pairs').className = $('pairs').className ? '' : img.id)
@@ -328,6 +356,8 @@ function gallery(pic = 'hero') {
     hero: 'Angled',
     overhead: 'Overhead',
     jog: 'Platter',
+    lens: 'Lens',
+    dial: 'LCD',
     mixer: 'EQ',
     pads: 'Pads',
     faders: 'Faders',
@@ -335,10 +365,12 @@ function gallery(pic = 'hero') {
     back: 'Rear',
     side: 'Side',
     exploded: 'Exploded',
-    '01-platter': '01 · Rotor',
-    '02-controls': '02 · Controls',
-    '03-first-assembly': '03 · Assembly',
-    '04-check': '04 · Fit check',
+    '01-optics': '01 · Lens test',
+    '02-rotaries': '02 · Knobs',
+    '03-faders': '03 · Caps',
+    '04-waveforms': '04 · Audio',
+    '05-platter': '05 · Record',
+    '06-assembled': '06 · Assembly',
   })) {
     const b = document.createElement('button')
     b.textContent = label
@@ -346,7 +378,8 @@ function gallery(pic = 'hero') {
     press(b, p === pic)
     group.append(b)
   }
-  $('still').src = 'renders/' + pic + '.jpg'
+  $('still').src =
+    (pic.startsWith('0') ? 'progress/' : 'renders/') + pic + (pic === '04-waveforms' ? '.png' : '.jpg')
   if (!$('photos').open) $('photos').showModal()
 }
 function download(url, ext) {
@@ -373,18 +406,115 @@ async function init() {
   function mode(p) {
     if (!p) $('stopall').click()
     $('explode').hidden = p
-    if (p && $('explode').getAttribute('aria-pressed') === 'true') view.fit()
+    if (p && $('explode').getAttribute('aria-pressed') === 'true') choose()
     live = p
     view.mode(p)
     press($('play'), p)
     press($('design'), !p)
     $('playPanel').hidden = !p
     $('editPanel').hidden = p
-    $('hint').textContent = p
-      ? 'Drag a record to scratch · Slide the faders · Tap the pads'
-      : 'Drag to orbit · Scroll to zoom · Select a part to inspect'
+    $('navlock').hidden = !p
     document.querySelector('aside').scrollTop = 0
-    if (p && !selected) view.fit('top')
+  }
+  $('returnView').onclick = () => {
+    selected = null
+    view.nav.back()
+    drawSelection()
+  }
+  const query = $('query'),
+    results = $('results')
+  function search() {
+    const words = query.value
+      .toLowerCase()
+      .trim()
+      .replace(/headphone/g, 'phone')
+      .replace(/cross fader/g, 'crossfader')
+      .split(/\s+/)
+    results.replaceChildren()
+    function result(title, description, go, aliases = '') {
+      const haystack = [title, description, aliases].join(' ').toLowerCase()
+      if (!words.every((w) => haystack.includes(w))) return
+      const b = document.createElement('button'),
+        d = document.createElement('small')
+      b.textContent = title
+      d.textContent = description
+      b.append(d)
+      b.onclick = () => {
+        $('finder').close()
+        if (live && !view.nav.locked) $('navlock').click()
+        go()
+      }
+      results.append(b)
+    }
+    for (const [k, n] of [
+      ['L', 'Deck A'],
+      ['M', 'Mixer'],
+      ['R', 'Deck B'],
+    ])
+      if (config.layout.includes(k))
+        result(
+          n,
+          'Overview',
+          () => {
+            selected = null
+            drawSelection()
+            view.section(k)
+          },
+          names[k],
+        )
+    for (const deck of ['deck_left', 'deck_right']) {
+      const id = deck + '.platter'
+      if (!live && enabled(id))
+        result('Platter layers', zone(id), () => choose(id, 'layers'), deck + ' exploded assembly')
+      if (enabled(id))
+        result(
+          'Jog display',
+          zone(id),
+          () => choose(id, 'lcd'),
+          deck + ' LCD screen lens waveform wheel',
+        )
+    }
+    for (const [id, t] of parts)
+      if (enabled(id))
+        result(
+          labels(id),
+          zone(id),
+          () => choose(id),
+          id +
+            ' ' +
+            t.name.split(',')[0] +
+            ' ' +
+            (id.startsWith('rear') ? 'rear ' : '') +
+            (id.includes('.pad_') ? 'pads' : ''),
+        )
+    if (!results.childElementCount) results.textContent = 'No matching parts in this layout.'
+    results.scrollTop = 0
+  }
+  query.oninput = search
+  query.onkeydown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      results.firstElementChild?.click()
+    }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      results.firstElementChild?.focus()
+    }
+  }
+  results.onkeydown = (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      ;(e.key === 'ArrowDown'
+        ? e.target.nextElementSibling
+        : e.target.previousElementSibling || query
+      )?.focus()
+    }
+  }
+  $('jump').onclick = () => {
+    query.value = ''
+    search()
+    $('finder').showModal()
+    query.focus()
   }
   $('design').onclick = () => mode(false)
   $('play').onclick = () => mode(true)
@@ -455,7 +585,9 @@ async function init() {
   $('gallery').onclick = () => gallery()
   $('compare').onclick = () => compare()
   $('explode').onclick = () => {
-    if ($('explode').getAttribute('aria-pressed') === 'true') return view.fit()
+    if ($('explode').getAttribute('aria-pressed') === 'true')
+      return selected ? choose(selected) : choose()
+    if (parts.get(selected)?.type === 'jog_wheel') return choose(selected, 'layers')
     selected = null
     drawSelection()
     view.explode(true)
@@ -476,7 +608,8 @@ async function init() {
       $(e.shiftKey ? 'redo' : 'undo').click()
     }
     if (e.key === 'Escape') {
-      if (document.body.classList.contains('focus')) $('expand').click()
+      if (view.nav.detail) $('returnView').click()
+      else if (document.body.classList.contains('focus')) $('expand').click()
       else choose()
     }
     if (live && e.key === ' ' && e.target === document.body) {
@@ -488,8 +621,25 @@ async function init() {
   $('message').hidden = true
   function route() {
     document.querySelectorAll('dialog[open]').forEach((d) => d.close())
+    const [path, part] = location.hash.slice(1).split('/')
+    if (path === 'view' && Array.from($('views').children).some((b) => b.dataset.view === part))
+      $(part + 'Snap').click()
+    if (path === 'part' && parts.has(part) && enabled(part)) choose(part)
+    if (path === 'claude') {
+      $('baseline').value = 'claude'
+      compare()
+    }
+    if (path === 'layers' && !live) {
+      const id = (part === 'B' ? 'deck_right' : 'deck_left') + '.platter'
+      if (enabled(id)) choose(id, 'layers')
+    }
+    if (path === 'display') {
+      const id = (part === 'B' ? 'deck_right' : 'deck_left') + '.platter'
+      if (enabled(id)) choose(id, 'lcd')
+    }
+    if (path === 'navigation') $('navhelp').click()
     if (location.hash === '#compare') compare()
-    if (location.hash === '#build') gallery('01-platter')
+    if (location.hash === '#build') gallery('01-optics')
   }
   window.addEventListener('hashchange', route)
   route()

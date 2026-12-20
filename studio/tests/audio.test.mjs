@@ -152,9 +152,10 @@ test('new track rejects stale decodes, fallback BPM is editable and play stops a
   close(a.state('L').time, 1)
   a.destroy()
 })
-test('LCD waveform uses PCM data and moves with playback', async () => {
+test('LCD portrait waveform uses stereo PCM, scrolls and reflects the track spectrum', async () => {
   const a = new DeckEngine()
-  const bands = []
+  const bands = [],
+    shades = []
   const c = {
     setTransform() {},
     save() {},
@@ -170,13 +171,19 @@ test('LCD waveform uses PCM data and moves with playback', async () => {
       return { width: 95 }
     },
     fillRect(x, y, w, h) {
-      if (w === 1.2) bands.push(h)
+      // The detailed waveform straddles the central axis, running top to bottom.
+      if (y >= 72 && y < 408 && x <= 180 && x + w >= 180 && h > 1 && h < 2) {
+        bands.push(w)
+        shades.push(this.fillStyle)
+      }
     },
   }
   const display = { getContext: () => c, width: 360, height: 480 }
   a.draw('L', display)
   const initial = bands.splice(0)
-  assert.ok(initial.some((h) => h > 0))
+  assert.equal(initial.length, 168)
+  assert.ok(initial.some((w) => w > 0))
+  assert.ok(new Set(shades).size > 4)
   a.toggle('L')
   a.ctx.currentTime = 0.22
   a.draw('L', display)
@@ -184,7 +191,7 @@ test('LCD waveform uses PCM data and moves with playback', async () => {
   bands.length = 0
   await a.load('L', { name: 'Silence.wav', arrayBuffer: async () => new ArrayBuffer(1) })
   a.draw('L', display)
-  assert.ok(bands.length > 0 && bands.every((h) => h === 0))
+  assert.ok(bands.length > 0 && bands.every((w) => w === 0))
   a.destroy()
 })
 test('a sustained note is not a beat and a regular pulse is detected', async () => {
@@ -201,5 +208,68 @@ test('a sustained note is not a beat and a regular pulse is detected', async () 
   await a.load('R', file)
   assert.equal(a.state('R').estimated, 'estimate')
   assert.ok(Math.abs(a.state('R').bpm - 124) < 1)
+  a.destroy()
+})
+test('platter spin-up and coast are independent of render cadence and DSP clock', () => {
+  const a = new DeckEngine()
+  assert.equal(a.moving(), false)
+  a.toggle('L')
+  a.toggle('R')
+  a.ctx.currentTime = 0.075
+  close(a.state('L').rpm, 100 / 6)
+  close(a.state('L').time, 0.075)
+  a.ctx.currentTime = 0.3
+  const left = a.state('L')
+  close(left.rpm, 100 / 3)
+  close(left.angle, a.state('R').angle)
+  a.toggle('L')
+  a.toggle('R')
+  assert.equal(a.moving(), true)
+  a.ctx.currentTime = 0.42
+  close(a.state('L').rpm, 100 / 6)
+  close(a.state('L').time, 0.3)
+  a.ctx.currentTime = 0.55
+  assert.equal(a.moving(), false)
+  close(a.state('L').angle, a.state('R').angle)
+  close(a.state('L').angle - left.angle, (2 * Math.PI * 0.12) / 1.8)
+  a.toggle('L')
+  a.ctx.currentTime = 0.8
+  const angle = a.state('L').angle
+  a.pad('L', 6)
+  close(a.state('L').angle, angle)
+  close(a.state('L').time, (a.state('L').duration * 5) / 8)
+  a.destroy()
+})
+
+test('grabbing stops transport, plays reverse PCM and resumes only a playing deck', () => {
+  const a = new DeckEngine()
+  a.toggle('L')
+  a.ctx.currentTime = 2
+  a.grab('L')
+  assert.equal(a.state('L').held, true)
+  assert.equal(a.tracks.L.src, null)
+  a.ctx.currentTime = 2.6
+  close(a.state('L').time, 2)
+  const ctx = a.ctx
+  let grain
+  const create = ctx.createBufferSource.bind(ctx)
+  ctx.createBufferSource = () => (grain = create())
+  const track = a.tracks.L
+  for (let i = 0; i < track.channels[0].length; i++) track.channels[0][i] = i / track.sr / 20
+  a.turn('L', -Math.PI)
+  const samples = grain.buffer.getChannelData(0)
+  assert.ok(samples[samples.length / 4] > samples[(3 * samples.length) / 4])
+  close(samples[0], 0)
+  close(a.state('L').time, 1.1)
+  ctx.currentTime = 3.1
+  a.release('L')
+  assert.ok(a.tracks.L.src)
+  ctx.currentTime = 4.1
+  close(a.state('L').time, 2.1)
+  a.grab('R')
+  a.turn('R', Math.PI / 2)
+  a.release('R')
+  assert.equal(a.state('R').playing, false)
+  close(a.state('R').time, 0.45)
   a.destroy()
 })

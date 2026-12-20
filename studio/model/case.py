@@ -1,7 +1,22 @@
 """Parametric machined enclosure. Centre on the desk, +Y away from operator. mm."""
 from common import *
 import cadquery as cq,numpy as np
-from math import pi
+# Nominal design clearances (mm), estimated rather than measured tolerances.
+gap = .20
+rail_width = 6.6
+wall_depth = 3.6
+nose = 14.4  # foremost bumper surface relative to front wall
+key_x = W/2 - 12.25
+key_w, key_h, key_r = 7., 44., 1.5
+engagement = 1.6
+def bumper_key(k, socket=False):
+    # The integral tongue engages the front wall without reaching the pocket floor.
+    # Extend its root into the bumper, and the pocket tool into free air.
+    clearance = gap if socket else 0.
+    root = -D/2 - gap - .5
+    end = -D/2 + engagement + clearance
+    return block(k*key_x,(root+end)/2,55.75,key_w+2*clearance,
+                 end-root,key_h+2*clearance,key_r+clearance,'Y')
 asm=cq.Assembly(name='ControlSurface')
 arrays={}
 def block(x,y,z,w,d,h,r=0,axis='Z'):
@@ -46,21 +61,29 @@ for section,x0,x1,y0,y1 in [('Left',0,278.25,0,D),('Right',504.81,W,0,D),('Mixer
         for x,y in screws:tools.append(drill(x,y,2.98))
     s=a.val().cut(*tools)
     finish('Panel'+section,s)
-finish('Pan',block(0,0,25,W-6,D-6,3.4,3).edges('#Z').fillet(.5))
+# Inset the pan between the unmodified rail and wall inner faces.
+pan_w = W - 2*(rail_width + gap)
+pan_d = D - 2*(wall_depth + gap)
+finish('Pan',block(0,0,25,pan_w,pan_d,3.4,3).edges('#Z').fillet(.5))
 for side,k in [('Left',-1),('Right',1)]:
-    x=k*(W/2-3.3)
-    rail=block(x,0,55.7,6.6,D-1,64.6,1.3,'X').edges('|Y').fillet(.8)
+    x=k*(W/2-rail_width/2)
+    rail=block(x,0,55.7,rail_width,D-1,64.6,1.3,'X').edges('|Y').fillet(.8)
     for j in [-1,1]:
         for z in [39,52.6,66.2]:
             tool=block(k*W/2,j*118,z,3.6,117,4,1.95,'X')
             rail=rail.cut(tool)
     finish('Rail'+side,rail)
-    b=block(k*(W/2-11.4),-D/2-5.65,55.75,15,17.5,64,3.5).edges('>Z').chamfer(1.65).edges('<Z').fillet(1)
+    # Keep the nose and outer corner radii. The relieved back now stops short
+    # of both rail and front skin except for a keyed tongue in a blind pocket.
+    b=block(k*(W/2-11.4),-D/2-(nose+gap)/2,55.75,15,nose-gap,64,3.5)
+    b=b.edges('>Z').chamfer(1.65).edges('<Z').fillet(1).union(bumper_key(k))
     finish('Bumper'+side,b)
 for panel,k in [('front',-1),('rear',1)]:
-    for i,(u,v) in enumerate([(6.6,278.25),(278.25,504.81),(504.81,W-6.6)]):
-        a=block((u+v-W)/2,k*(D/2-1.8),55.75,v-u-.42,3.6,64.5,.66,'Y')
+    for i,(u,v) in enumerate([(rail_width,278.25),(278.25,504.81),(504.81,W-rail_width)]):
+        a=block((u+v-W)/2,k*(D/2-wall_depth/2),55.75,v-u-.42,wall_depth,64.5,.66,'Y')
         a=a.edges('|X').fillet(.3)
+        if panel=='front' and i!=1:
+            a=a.cut(bumper_key(i-1,socket=True))
         for c in data[panel+'_panel']['controls']:
             if not u<c['x']<v:continue
             x=c['x']-W/2

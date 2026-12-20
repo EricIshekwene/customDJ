@@ -875,3 +875,302 @@ figcaption small {
   color: #3154b8;
   border-radius: 3px;
 }
+#stage {
+  container-type: inline-size;
+}
+h1 small {
+  font-size: 11px;
+  vertical-align: middle;
+  letter-spacing: 0.03em;
+  color: #596373;
+  background: #e6eaf0;
+  border-radius: 5px;
+  padding: 3px 5px;
+}
+#navtools {
+  position: absolute;
+  z-index: 2;
+  top: 101px;
+  left: 32px;
+  padding: 3px;
+}
+#navtools button {
+  height: 30px;
+  padding: 0 9px;
+  gap: 6px;
+  font-size: 13px;
+}
+#navtools svg {
+  width: 16px;
+  height: 16px;
+}
+#navhelp {
+  color: #46556c;
+  font-weight: 700;
+  min-width: 30px;
+}
+#cube {
+  width: 86px;
+  height: 86px;
+  position: absolute;
+  right: 21px;
+  top: 80px;
+  cursor: grab;
+  touch-action: none;
+  z-index: 2;
+  filter: drop-shadow(1px 3px 3px #212c4e15);
+}
+#cube:active {
+  cursor: grabbing;
+}
+.detail #navtools {
+  top: 29px;
+}
+#manual,
+#finder {
+  width: min(94%, 490px);
+  padding: 24px;
+}
+#manual label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  margin: 20px 0;
+}
+#gesture,
+#query {
+  font: inherit;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 15px;
+}
+#manual p {
+  color: #505665;
+  line-height: 1.5;
+  margin: 12px 0;
+}
+#manual dl {
+  display: grid;
+  grid-template-columns: 37% 1fr;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  gap: 12px;
+  margin-bottom: 0;
+}
+#manual dd {
+  margin: 0;
+}
+#manual dt {
+  font-weight: 600;
+}
+#query {
+  margin: 18px 0 10px;
+  width: 100%;
+  padding: 13px;
+  cursor: text;
+}
+#results {
+  overflow: auto;
+  max-height: 46dvh;
+  display: grid;
+  gap: 1px;
+}
+#results button {
+  justify-content: space-between;
+  padding: 12px;
+  text-align: left;
+}
+#results small {
+  color: var(--sub);
+  font-size: 12px;
+}
+#results button:focus-visible {
+  background: #e4edff;
+  outline-offset: -2px;
+}
+#comparison a {
+  color: var(--accent);
+}
+@container (max-width: 650px) {
+  #label,
+  .detail #navtools,
+  #navtools {
+    left: 14px;
+  }
+  #navtools,
+  .detail #navtools {
+    top: 13px;
+  }
+  #label {
+    top: 63px;
+  }
+  #label p {
+    display: none;
+  }
+  #label h1 {
+    font-size: 19px;
+    letter-spacing: -0.6px;
+  }
+  #explode,
+  #expand {
+    top: 14px;
+    padding: 8px;
+  }
+  #explode {
+    right: 55px;
+  }
+  #expand {
+    right: 13px;
+  }
+  #cube {
+    width: 66px;
+    height: 66px;
+    top: 54px;
+    right: 9px;
+  }
+  .camera {
+    gap: 5px;
+  }
+  .bar button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .camera .bar {
+    padding: 3px;
+    gap: 0;
+  }
+  .camera .bar:last-child button {
+    padding: 5px;
+  }
+  #hint {
+    font-size: 11px;
+  }
+}
+@container (max-width: 490px) {
+  #explode span,
+  #hint,
+  #navtools #returnView svg {
+    display: none;
+  }
+  #navtools button {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  #label {
+    top: 59px;
+  }
+  #label h1 {
+    font-size: 16px;
+  }
+  #cube {
+    width: 56px;
+    height: 56px;
+  }
+  .camera {
+    bottom: 9px;
+  }
+  #views button {
+    padding: 6px 5px;
+    font-size: 11px;
+  }
+  .camera .bar:last-child button {
+    padding: 3px;
+  }
+  .camera .bar:last-child svg {
+    width: 16px;
+  }
+}
+@container (max-width: 380px) {
+  #views button {
+    padding: 6px 4px;
+  }
+  .camera .bar:last-child {
+    position: absolute;
+    right: -3px;
+    bottom: 48px;
+    flex-direction: column;
+  }
+  #navtools button svg {
+    display: none;
+  }
+}
+#targetLabel {
+  position: absolute;
+  top: 76px;
+  left: 32px;
+  font-size: 12px;
+  color: #404957;
+  pointer-events: none;
+  background: #fffffff0;
+  padding: 6px 10px;
+  border-radius: 7px;
+}
+#manual #speed {
+  width: 50%;
+  accent-color: var(--accent);
+}
+#viewport {
+  overscroll-behavior: contain;
+}
+@container (max-width:650px) {
+  #targetLabel {
+    left: 14px;
+    top: 59px;
+  }
+  #navtools,
+  .detail #navtools {
+    left: 14px;
+  }
+  #label {
+    left: 16px;
+  }
+}
+@container (min-width:440px) and (max-width:650px) {
+  #stage:not(.detail) #navtools {
+    left: 148px;
+  }
+  #label {
+    top: 22px;
+  }
+  #label h1 {
+    font-size: 19px;
+  }
+}
+@container (min-width:651px) and (max-width:850px) {
+  #navtools,
+  #targetLabel,
+  .detail #navtools {
+    left: 20px;
+  }
+}
+#baseline {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+#pairs figcaption {
+  min-height: 32px;
+}
+.inspectrow {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+}
+#selection .inspectrow button {
+  flex: 1;
+  white-space: nowrap;
+  color: #234eba;
+  background: #fff;
+  border: 1px solid #dce0e6;
+  font-size: 12px;
+  padding: 7px;
+}
+#selection .inspectrow button:hover {
+  border-color: #8baaff;
+}

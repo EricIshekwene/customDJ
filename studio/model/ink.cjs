@@ -215,7 +215,8 @@ for (let rear of [false, true]) {
         label(c, q.label, x, y - 17, 4.6)
         label(c, 'L   THRU   R', x, y - 7, 3.4)
       } else if (q.style.includes('rca')) label(c, q.id.slice(-1).toUpperCase(), x - 6, y, 3.5)
-      else if (q.style.startsWith('slide')) label(c, rear ? 'LINE' : q.label, x, y - 9, 3.4)
+      else if (q.style.startsWith('slide'))
+        label(c, rear ? (q.id.endsWith('mono') ? 'STEREO' : 'LINE') : q.label, x, y - 9, 3.4)
       else
         label(
           c,
@@ -229,6 +230,11 @@ for (let rear of [false, true]) {
     }
     if (rear) {
       label(c, '100–240V ~  50/60 Hz   150W', 73, 52, 3.25)
+      label(c, 'MONO', 388, 48, 3.1)
+      label(c, 'R', 330, 50, 3.6)
+      label(c, 'L', 357, 50, 3.6)
+      label(c, 'R', 433, 39, 3.4)
+      label(c, 'L', 433, 20, 3.4)
       label(c, 'CH 4', 465, 15)
       label(c, 'CH 3', 481, 15)
       label(c, 'BOOTH / ZONE', 422, 8, 3.3)
@@ -245,19 +251,6 @@ for (let q of data.top_panel.controls.filter((q) => q.section === 'deck_left')) 
   tile(q.id.split('.')[1], w, h, 12, (c) => {
     rect(c, 0, 0, w, h, 0, fr ? '#111216' : q.light)
     label(c, text, w / 2, h / 2, fr ? 4.7 : 3.2, fr ? ink : '#2c3248', w - 2)
-  })
-}
-for (let i = 0; i < 8; i++) {
-  const col = ['#f51a4c', '#ff7727', '#074fff', '#ead42e', '#00d662', '#ab20ea', '#00c2ef', '#6545f4'][i]
-  tile('pad' + i, 29, 22, 9, (c) => {
-    const g = c.createRadialGradient(14.5, 11, 0, 14.5, 11, 17)
-    g.addColorStop(0, '#ffffff6b')
-    g.addColorStop(0.31, '#ffffff31')
-    g.addColorStop(1, '#00000049')
-    c.fillStyle = col
-    c.fillRect(0, 0, 29, 22)
-    c.fillStyle = g
-    c.fillRect(0, 0, 29, 22)
   })
 }
 // Use a real offline sample of the live decks for the packed Blender texture.

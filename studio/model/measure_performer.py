@@ -50,7 +50,12 @@ def to_mm(p,x,y):
     return (x-f.x0 if p==22 else f.x1-x)*W/f.width,H-(y-f.y0)*W/f.width
 
 out={}
+widths={}
 def assign(p,label,sel):
+    r=outline(p,sel)
+    a=to_mm(p,r.x0,r.y0);b=to_mm(p,r.x1,r.y1)
+    for group in {6:['deck_left','deck_right'],19:['mixer'],22:['front'],23:['rear']}[p]:
+        widths[group+'.'+label]=[round(abs(i-j),3) for i,j in zip(a,b)]
     x,y=to_mm(p,cx(p,sel),cy(p,sel))
     if p==6:
         out['deck_left.'+label]=dict(x=round(x,3),y=round(y,3))
@@ -114,3 +119,11 @@ other={
   'crossfader_visible_slot_x': [round(to_mm(19,u,0)[0],3) for u in (paths[19][2701].x0,paths[19][2702].x1)],
 }
 save('measured_details.json',other)
+
+# Widths describe the selected outlines. Some are bezels or switches with
+# adjacent features. Only vetted profile classes are used by common.py.
+save('outlines.json',widths)
+save('record.json',dict(outer=other['platter_diameter']/2,
+    crown=round(A*paths[6][4049].width/2,3),
+    shoulder=round(A*paths[6][4084].width/2,3),
+    tracks=[round(A*paths[6][i].width/2,3) for i in range(4051,4078)]))

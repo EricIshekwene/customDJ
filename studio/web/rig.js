@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { navigation } from './navigation.js'
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
@@ -36,6 +37,7 @@ export async function rig(canvas, engine, update, toast) {
   })
   r.toneMapping = T.NeutralToneMapping
   r.toneMappingExposure = 0.95
+  r.transmissionResolutionScale = 1
   r.shadowMap.enabled = true
   r.shadowMap.type = T.PCFShadowMap
   r.shadowMap.autoUpdate = false
@@ -91,6 +93,20 @@ export async function rig(canvas, engine, update, toast) {
       if (!o.isMesh) return
       o.castShadow = true
       o.receiveShadow = true
+      if (n.startsWith('Lens.')) {
+        o.castShadow = false
+        o.material = new T.MeshPhysicalMaterial({
+          color: 0xfafbff,
+          transmission: 0.987,
+          roughness: 0.035,
+          thickness: 1.21,
+          ior: 1.49,
+          specularIntensity: 0.58,
+          envMapIntensity: 0.28,
+          side: T.FrontSide,
+        })
+      }
+      if (n.startsWith('Aperture.')) o.castShadow = false
       const m = o.material
       if (m.map) m.map.anisotropy = Math.min(12, r.capabilities.getMaxAnisotropy())
       if (m.name.startsWith('Silkscreen')) plates.push(m)
@@ -110,7 +126,14 @@ export async function rig(canvas, engine, update, toast) {
         map.colorSpace = T.SRGBColorSpace
         map.anisotropy = 6
         idle.set(n, o.material)
-        o.material = new T.MeshBasicMaterial({ map, toneMapped: false })
+        o.material = new T.MeshStandardMaterial({
+          color: 0x000000,
+          emissiveMap: map,
+          emissive: 0xffffff,
+          emissiveIntensity: 1.4,
+          roughness: 0.64,
+        })
+        o.receiveShadow = false
         screens.push(() => {
           fn()
           map.needsUpdate = true
@@ -142,8 +165,11 @@ export async function rig(canvas, engine, update, toast) {
       'Grooved surface': 93,
       'Cue sticker': 109,
       'Slip ring': 52,
-      'Fixed bezel': 26,
-      LCD: 45,
+      'Platter bed': 0,
+      'Fixed bezel': 9,
+      LCD: 21,
+      Aperture: 37,
+      Lens: 61,
     })) {
       const o = nodes.get(n + '.' + k)
       layers.push([o, o.position.y, h])
@@ -153,15 +179,13 @@ export async function rig(canvas, engine, update, toast) {
     .get('mixer')
     .children.filter((o) => name(o).startsWith('Cross recess screw'))
     .forEach((o) => layers.push([o, o.position.y, 67]))
-  function explode(on) {
+  function explode(on, local = false) {
     targetSplit = on ? 1 : 0
     document.querySelector('#explode').setAttribute('aria-pressed', String(on))
-    document.querySelector('#explode span').textContent = on ? 'Assemble' : 'Explode'
-    if (on) {
-      detail = false
-      currentView = ''
-      Object.assign(goal, { x: 0, y: 146, z: 0, a: -0.36, e: 0.395, w: span + 212, h: 545, zoom: 1 })
-    }
+    const label = on ? 'Assemble' : 'Explode'
+    document.querySelector('#explode span').textContent = label
+    document.querySelector('#explode').setAttribute('aria-label', label)
+    if (on && !local) nav.exploded()
     dirty = true
   }
   const shadowCanvas = document.createElement('canvas')
@@ -201,30 +225,18 @@ export async function rig(canvas, engine, update, toast) {
     dirty = true,
     last = 0,
     wide = canvas.clientWidth,
-    high = canvas.clientHeight,
-    currentView = 'angle',
-    detail = false
-  const pose = { x: 0, y: 40, z: 0, a: -0.46, e: 0.714, w: 940, h: 614, zoom: 1 },
-    goal = { ...pose }
-  function fit(view = 'angle', immediate = false) {
-    const a = view === 'angle',
-      top = view === 'top'
-    explode(false)
-    currentView = view
-    detail = false
-    Object.assign(goal, {
-      x: 0,
-      y: a ? 34 : 55,
-      z: 0,
-      a: a ? (wide / high > 1.52 ? -0.365 : -0.46) : view === 'rear' ? Math.PI : 0,
-      e: a ? (wide / high > 1.52 ? 0.62 : 0.714) : top ? 1.57075 : 0.068,
-      w: a ? 0.99 * span + 188 : span * 1.13,
-      h: a ? 346 + 0.235 * span : top ? 425 : 190,
-      zoom: 1,
-    })
-    if (immediate) Object.assign(pose, goal)
-    dirty = true
-  }
+    high = canvas.clientHeight
+  const nav = navigation(
+    canvas,
+    camera,
+    () => {
+      dirty = true
+    },
+    () => span,
+    () => explode(false),
+  )
+  const fit = nav.fit,
+    zoom = nav.zoom
   function focus(id, context = false) {
     explode(false)
     const o = items.get(id),
@@ -259,19 +271,25 @@ export async function rig(canvas, engine, update, toast) {
       p.z = 123
       w = 221
     }
-    currentView = ''
-    detail = true
-    Object.assign(goal, {
-      x: p.x,
-      y: p.y + (flat ? 0 : jog ? 11 : 6),
-      z: p.z,
-      a: back ? Math.PI : front ? 0 : -0.23,
-      e: flat ? 0.12 : jog ? 1.025 : 0.98,
+    if (context === 'layers') {
+      nav.focus(p.x, 209, p.z, -0.29, 0.31, 314, 252)
+      explode(true, true)
+      return
+    }
+    if (context === 'lcd') return nav.focus(p.x, 108, p.z, -0.08, 1.32, 135, 114)
+    nav.focus(
+      p.x,
+      p.y + (flat ? 0 : jog ? 11 : 6),
+      p.z,
+      back ? Math.PI : front ? 0 : -0.23,
+      flat ? 0.12 : jog ? 1.025 : 0.98,
       w,
-      h: w * (jog ? 0.86 : 0.73),
-      zoom: 1,
-    })
-    dirty = true
+      w * (jog ? 0.86 : 0.73),
+    )
+  }
+  function section(k) {
+    const x = centers[k] + nodes.get(names[k]).position.x
+    nav.focus(x, 73, 0, 0, 1.44, k === 'M' ? 276 : 326, 419)
   }
   function cameraFrame() {
     let changed = false
@@ -282,32 +300,9 @@ export async function rig(canvas, engine, update, toast) {
       changed = true
       r.shadowMap.needsUpdate = true
     }
-    for (const k in pose) {
-      const d = goal[k] - pose[k]
-      if (Math.abs(d) > 0.0002) {
-        pose[k] += d * 0.19
-        changed = true
-      } else pose[k] = goal[k]
-    }
-    const { x, y, z, a, e, w, h, zoom } = pose,
-      aspect = wide / high
-    const room = high < 470 ? Math.max(0.685, (high - 99) / high) : Math.min(0.92, (high - 143) / high)
-    const dist = (Math.max(w, (h * aspect) / (detail ? 0.88 : room)) * 1.92) / zoom
-    camera.aspect = aspect
-    camera.fov = (2 * Math.atan(1 / (3.84 * aspect)) * 180) / Math.PI
-    camera.position.set(
-      x + Math.sin(a) * Math.cos(e) * dist,
-      y + Math.sin(e) * dist,
-      z + Math.cos(a) * Math.cos(e) * dist,
-    )
-    camera.lookAt(x, y, z)
-    camera.updateProjectionMatrix()
-    camera.updateMatrixWorld()
-    canvas.parentNode.classList.toggle('detail', detail || zoom > 1.23)
-    document
-      .querySelectorAll('[data-view]')
-      .forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === currentView))
-    return changed
+    const moving = nav.update()
+    floor.visible = camera.position.y >= -1
+    return moving || changed
   }
   new ResizeObserver(() => {
     wide = canvas.clientWidth
@@ -315,6 +310,7 @@ export async function rig(canvas, engine, update, toast) {
     if (!wide || !high) return
     r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1))
     r.setSize(wide, high, false)
+    nav.resize()
     dirty = true
   }).observe(canvas)
   const custom = new Set()
@@ -378,13 +374,13 @@ export async function rig(canvas, engine, update, toast) {
         if (!m.isMesh) return
         const n = m.material.name
         if (
-          !/Thermoplastic grip|Fader mould|Cut acrylic|Diffuser|Key • pad|Brushed nickel|Anthracite ABS/.test(
+          !/Thermoplastic grip|Fader mould|Cut acrylic|Record edge|Diffuser|Diode |Key • (acapella|instrumental)|Brushed nickel|Anthracite ABS/.test(
             n,
           )
         )
           return
         if (
-          (t.type === 'jog_wheel' && !n.includes('Cut acrylic')) ||
+          (t.type === 'jog_wheel' && !/Cut acrylic|Record edge/.test(n)) ||
           (t.type === 'crossfader' && !n.includes('Fader mould')) ||
           (t.type === 'channel_fader' && !n.includes('Fader mould')) ||
           (t.type === 'pitch_fader' && !n.includes('Brushed nickel'))
@@ -394,12 +390,9 @@ export async function rig(canvas, engine, update, toast) {
         m.material = m.material.clone()
         custom.add(id)
         const mat = m.material
-        if (n.startsWith('Key • pad')) {
-          mat.map = null
-          mat.emissiveMap = null
-        }
+
         mat.color.set(col)
-        if (mat.emissiveIntensity && /Diffuser|Key • pad/.test(n)) mat.emissive.set(col)
+        if (mat.emissiveIntensity && /Diffuser|Diode /.test(n)) mat.emissive.set(col)
       })
     }
     scene.updateMatrixWorld(true)
@@ -441,7 +434,7 @@ export async function rig(canvas, engine, update, toast) {
   }
   function frame(now) {
     requestAnimationFrame(frame)
-    const running = engine.tracks.L.playing || engine.tracks.R.playing
+    const running = engine.moving()
     if (!dirty && !refresh && !running && !wasRunning) return
     dirty = cameraFrame()
     if (refresh || now - last >= 50 || running !== wasRunning) {
@@ -479,18 +472,6 @@ export async function rig(canvas, engine, update, toast) {
       center = items.get(id).getWorldPosition(new V())
     return hit ? Math.atan2(hit.z - center.z, hit.x - center.x) : 0
   }
-  function zoom(f) {
-    goal.zoom = tap(goal.zoom * f, 0.53, detail ? 2 : 6)
-    dirty = true
-  }
-  canvas.addEventListener(
-    'wheel',
-    (e) => {
-      e.preventDefault()
-      zoom(Math.exp(-e.deltaY * 0.0027))
-    },
-    { passive: false },
-  )
   let drag = null,
     pinch = null
   const touches = new Map()
@@ -503,6 +484,7 @@ export async function rig(canvas, engine, update, toast) {
     canvas.setPointerCapture(e.pointerId)
     touches.set(e.pointerId, [e.clientX, e.clientY])
     if (touches.size > 1) {
+      if (drag?.scratch) engine.release(drag.side)
       drag = null
       pinch = distance()
       return
@@ -510,9 +492,15 @@ export async function rig(canvas, engine, update, toast) {
     const id = pick(e),
       type = parts.get(id)?.type || '',
       pan = e.shiftKey || e.button === 2
-    const scratch = playing && !pan && type === 'jog_wheel'
+    const side = id?.startsWith('deck_left') ? 'L' : 'R'
+    const control = playing && !nav.locked && !e.altKey
+    const scratch = control && !pan && type === 'jog_wheel'
+    if (scratch) {
+      engine.grab(side)
+      refresh = true
+    }
     const adjust =
-      playing &&
+      control &&
       !pan &&
       /^(deck_(left|right)\.pitch_fader|mixer\.(ch[12]_(level|low|mid|high|fx)|main_level|crossfader|fader_ch[12]))$/.test(
         id,
@@ -528,10 +516,10 @@ export async function rig(canvas, engine, update, toast) {
       prev: scratch ? theta(e, id) : 0,
       start: engine.value(id),
       moved: false,
-      ox: goal.x,
-      oz: goal.z,
-      a: goal.a,
-      e: goal.e,
+      side,
+      control,
+      px: e.clientX,
+      py: e.clientY,
     }
   }
   canvas.onpointermove = (e) => {
@@ -569,14 +557,13 @@ export async function rig(canvas, engine, update, toast) {
       }
       engine.set(id, drag.start + delta)
       refresh = true
-    } else if (pan) {
-      const scale = pose.w / pose.zoom / wide
-      goal.x = drag.ox - scale * (dx * Math.cos(goal.a) + dy * Math.sin(goal.a))
-      goal.z = drag.oz - scale * (dy * Math.cos(goal.a) - dx * Math.sin(goal.a))
     } else {
-      goal.a = drag.a - dx * 0.009
-      goal.e = tap(drag.e + dy * 0.009, 0.012, 1.57075)
-      currentView = ''
+      const X = e.clientX - drag.px,
+        Y = e.clientY - drag.py
+      if (pan) nav.pan(X, Y)
+      else nav.rotate(-X * 0.008, Y * 0.008)
+      drag.px = e.clientX
+      drag.py = e.clientY
     }
     dirty = true
   }
@@ -584,15 +571,34 @@ export async function rig(canvas, engine, update, toast) {
     touches.delete(e.pointerId)
     const d = drag
     drag = null
+    if (d?.scratch) {
+      engine.release(d.side)
+      refresh = true
+    }
     if (!d || d.moved || d.pan) return
-    if (!playing) {
-      api.select?.(d.id)
+    if (!d.control) {
+      if (d.id) api.select?.(d.id)
+      else if (!nav.locked && nav.detail) document.getElementById('returnView').click()
       return
     }
     if (!d.id || d.adjust) return
     if (d.scratch) {
-      if (detail) fit('top')
+      if (nav.detail) fit('top')
       else focus(d.id)
+      return
+    }
+    if (d.type === 'paddle_lever') {
+      const rocker = items.get(d.id).children.find((o) => name(o).startsWith('FX rocker'))
+      if (rocker) {
+        rocker.rotation.x = 0.34
+        clearTimeout(rocker._timer)
+        rocker._timer = setTimeout(() => {
+          rocker.rotation.x = 0
+          dirty = true
+        }, 220)
+        dirty = true
+      }
+      toast('Paddle motion preview · FX audio unavailable')
       return
     }
     if (!engine.press(d.id)) {
@@ -610,6 +616,10 @@ export async function rig(canvas, engine, update, toast) {
   }
   canvas.onpointercancel = (e) => {
     touches.delete(e.pointerId)
+    if (drag?.scratch) {
+      engine.release(drag.side)
+      refresh = true
+    }
     drag = null
   }
   // Export visible meshes in metres. Use the stock LCDs to keep local track names private.
@@ -621,6 +631,10 @@ export async function rig(canvas, engine, update, toast) {
       g.scale.setScalar(1)
       g.traverseVisible((o) => {
         const n = name(o)
+        if (n.startsWith('Lens.') && o.isMesh) {
+          o.material = o.material.clone()
+          o.material.thickness /= 1000
+        }
         if (idle.has(n)) o.material = idle.get(n)
         if (!o.isMesh || !o.material.name.startsWith('Silkscreen')) return
         const m = o.material
@@ -664,6 +678,8 @@ export async function rig(canvas, engine, update, toast) {
     return new Blob([data], { type: 'model/gltf-binary' })
   }
   const api = {
+    section,
+    nav,
     exportModel,
     explode,
     fit,
@@ -671,6 +687,7 @@ export async function rig(canvas, engine, update, toast) {
     apply,
     zoom,
     mode(v) {
+      nav.mode(v)
       playing = v
       refresh = true
     },
