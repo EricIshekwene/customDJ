@@ -28,6 +28,14 @@ def pad(p, q, w, d, h):
         0.055,
         "Pad reveal",
     )
+    if q.get("light_bar"):
+        base = ink.color(q.get("cap_color"), "#232325")
+        a = S.mat("Soft touch " + base, base, 0.61, 0.01)
+        tw, td = v(top.get("w"),w-1), v(top.get("d"),d-1)
+        S.box(p, 0, 0, 0.04, w, d, h*.68, a, r, 0.32, "Pad shoulder")
+        S.box(p, 0, 0, h*.45, tw, td, h*.55, a, r*.78, 0.24, "Soft pad insert")
+        ink.marks.light_bar(S, p, q, h)
+        return
     if any(k in style for k in ("lit_edge", "edge_lit", "lit_rim", "ring_lit")):
         surface = ink.color(top.get("color"), "#414247" if "grey" in style else "#18191b")
         if S.dev.id in OTHER:
@@ -37,7 +45,14 @@ def pad(p, q, w, d, h):
         td = v(top.get("d"), d - 2.51)
         S.box(p, 0, 0, 0.085, w, d, h * 0.81, S.gel(clr), r, 0.31, "Pad light guide")
         elastomer = S.mat("Soft touch " + surface, surface, 0.61, 0.01)
-        S.box(p, 0, 0, 0.34 * h, tw, td, h * 0.66, elastomer, r * 0.68, 0.35, "Soft pad insert")
+        print_bottom = q.get("cap_legend_pos") == "bottom" and q.get("cap_icon")
+        if print_bottom:
+            def paint():
+                im = ink.cap(ink.marks.label(q), "#e0e1e5", surface, tw-.7, td-.7)
+                im = im.transform(im.size, Image.Transform.AFFINE, (1,0,0,0,1,-im.height*.25),fillcolor=surface)
+                return im
+            elastomer = S.mat(f"Pad icon {tw}x{td} {surface} {print_bottom}",r=.61,image=paint)
+        S.box(p, 0, 0, 0.34 * h, tw, td, h * 0.66, elastomer, r * 0.68, 0.35, "Soft pad insert", bool(print_bottom))
     else:
         a = S.mat("Diffuser • pad " + clr, r=0.46, glow=0.6, image=lambda: four.diffuser(clr))
         S.box(p, 0, 0, 0.04, w, d, h - 0.04, a, r, 0.7, "Silicone pad", True)

@@ -474,13 +474,11 @@ def keys(p, c, w, d, h):
     if dev.id == "rane-four" and key in ("play", "cue", "sync"):
         return r4.transport(p, c, w, d, h)
     glow = gel(clr) if clr != "#2c2c31" else black
-    txt = c.get("cap_text")
+    txt = ink.marks.label(c)
     if not txt and key in ("play", "play_pause", "start_stop"):
         txt = ">||"
     if not txt and key == "cue":
         txt = "CUE"
-    if not isinstance(txt, str):
-        txt = ""
     f = 1 if framed else 0.13
     dark = framed or "dark" in style or "text" in style or "transport" in style
     textcol = clr if clr != "#2c2c31" and dark else "#e3e4e8" if dark else "#16171b"
@@ -488,6 +486,9 @@ def keys(p, c, w, d, h):
     a = glow
     if txt:
         textcol, base = ink.cap_colors(dev.id, c, textcol, base)
+        if txt.startswith(ink.marks.PREFIX) and (not dark and clr == "#2c2c31" or "smoke" in style or c.get("cap_color")):
+            base = color(c.get("cap_color"), "#202127")
+            textcol = color(c.get("light"), "#e3e4e8")
         if rnd:
             tw = td = 2 * max(0.45, w / 2 - f)
         else:
@@ -592,6 +593,10 @@ def keys(p, c, w, d, h):
                 "Actuator insert",
                 bool(txt),
             )
+
+    if c.get("light_bar"):
+        import __main__ as scene
+        ink.marks.light_bar(scene, p, c, h)
 
 
 def socket(p, c, w, d, h):

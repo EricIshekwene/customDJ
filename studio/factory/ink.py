@@ -5,6 +5,7 @@ import re, os
 from functools import lru_cache
 from math import cos, sin, radians
 from datum import v, size, slot
+import letterfit, marks
 from legends import glyph, wall_label, mixed_legend
 
 
@@ -580,6 +581,10 @@ def cap(text, ink, base, width_mm, depth_mm):
     w = max(16, round(width_mm * ppm))
     d = max(16, round(depth_mm * ppm))
     im = Image.new("RGB", (w, d), base)
+    if marks.print_icon(im, text, ink, width_mm, depth_mm, font):
+        return im
+    if letterfit.paint(im, text, ink, base, width_mm, depth_mm):
+        return im
     dr = ImageDraw.Draw(im)
     cx, cy = w / 2, d / 2
     if text in (">||", "▶Ⅱ", "▶/Ⅱ", "▶❚❚", "▶ ||", "▶/II", "►/II", "▶/||"):
