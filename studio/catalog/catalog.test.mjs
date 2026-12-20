@@ -201,3 +201,15 @@ test('MK7 rear drawing measures the dial along X and retains photo Y', () => {
   assert.deepEqual([p.originalX, p.x, p.y], [420.4, 416.9, 92.9])
   assert.deepEqual([p.confidence.x, p.confidence.y], ['drw', 'photo'])
 })
+
+test('XDJ-AZ pad and transport heights follow the dimension drawing on both decks', () => {
+  const d = device('xdj-az')
+  const pads = d.parts.filter((p) => p.type === 'performance_pad')
+  assert.equal(pads.length, 16)
+  assert.ok(pads.every((p) => p.h === 2 && p.originalHeight === 3 && p.confidence.h === 'drw'))
+  for (const k of ['left', 'right'])
+    for (const key of ['cue', 'play']) {
+      const p = d.byId.get('deck_' + k + '.' + key)
+      assert.deepEqual([p.h, p.rimHeight, p.originalHeight, p.confidence.h], [1.5, 2, 4, 'drw'])
+    }
+})

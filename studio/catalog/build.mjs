@@ -188,6 +188,19 @@ function controls(device, face, q, template) {
     },
     estimated: [...estimated],
   }
+  if (
+    device.id === 'xdj-az' &&
+    face === 'top' &&
+    (type === 'performance_pad' || /^deck_(left|right)\.(cue|play)$/.test(id))
+  ) {
+    p.originalHeight = p.h
+    p.h = type === 'performance_pad' ? 2 : 1.5
+    if (type === 'button') p.rimHeight = 2
+    p.elevationPage = 1
+    p.confidence.h = 'drw'
+    delete p.confidence.tolerance.h
+    p.estimated = p.estimated.filter((key) => key !== 'h')
+  }
   const survey = tableSurvey[device.id]
   const override = face === 'top' ? survey?.overrides?.[id] : null
   if (override?.led && type === 'button') {

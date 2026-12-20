@@ -101,3 +101,5 @@ The enclosure is a rectangular design study. It excludes actual chassis bevels a
 The anti-skating dial heights for SL-1200MK7, SL-1200GR2 and AT-LP140XP follow the same rear elevation measurements as the factory model. Their tops are 20.05, 20.05 and 19.54 mm above the deck. Their plinths are 15.0, 15.5 and 14.44 mm. Subtract the plinth height for the exposed cap. The original estimates remain in `originalHeight`, with the source manual page in `elevationPage`. The MK7 dial X coordinate is 416.9 mm from the left edge using the rear drawing. Its photo-derived Y coordinate remains 92.9 mm.
 
 The same local survey in `inspection/turntable-measures.json` provides the 33 and 45 speed key centers, cap sizes and LEDs on both Technics decks. Cap dimensions and positions use photo evidence with a 0.7 mm uncertainty. The shared speed bezel study stays separate from cap measurements.
+
+The XDJ-AZ dimensions drawing addendum on page 1 gives 2 mm for all sixteen performance pads and 1.5 mm for the cue and play button faces, with a 2 mm outer ring. These heights are measured from the local top face. The separate ring height lives in `rimHeight`.
