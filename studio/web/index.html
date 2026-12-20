@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  />
+  <title>Performer Studio · CustomDJ</title
+  ><link rel="stylesheet" href="studio.css" />
+  <header>
+    <a class="logo" href="./"
+      ><svg viewBox="0 0 36 32"><path d="M3 13v6M9 7v18M15 3v26M21 11v10M27 6v20M33 13v6" /></svg
+      >CustomDJ</a
+    >
+    <nav>
+      <button id="design" aria-pressed="true"><i data-i="sliders"></i>Design</button
+      ><button id="play"><i data-i="triangle"></i>Play</button>
+    </nav>
+    <div class="actions">
+      <button id="undo" title="Undo"><i data-i="undo"></i></button
+      ><button id="redo" title="Redo"><i data-i="redo"></i></button>
+      <div class="sep"></div>
+      <button id="save" aria-label="Export" class="primary">
+        <i data-i="download"></i><span>Export</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section id="stage">
+      <div id="label">
+        <h1>Performer</h1>
+        <p id="size">4 channels · 2 motorized decks</p>
+      </div>
+      <button id="explode" aria-pressed="false" title="Separate the assembly">
+        <i data-i="stack"></i><span>Explode</span></button
+      ><button id="expand" title="Focus view"><i data-i="expand"></i></button>
+      <canvas id="viewport" aria-label="Interactive 3D controller"></canvas>
+      <div id="message" role="status">Loading machined parts…</div>
+      <div class="camera">
+        <div class="bar" id="views">
+          <button data-view="angle" title="Angled view">Angled</button
+          ><button data-view="top">Top</button><button data-view="front">Front</button
+          ><button data-view="rear">Rear</button>
+        </div>
+        <div class="bar">
+          <button id="minus" title="Zoom out"><i data-i="minus"></i></button
+          ><button id="fit" title="Fit model"><i data-i="fit"></i></button
+          ><button id="plus" title="Zoom in"><i data-i="plus"></i></button>
+        </div>
+      </div>
+      <div id="hint">
+        Drag to orbit &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Select a part to inspect
+      </div>
+    </section>
+    <aside>
+      <div id="editPanel">
+        <div class="title">
+          <h2>Build</h2>
+          <button id="reset">Reset</button>
+        </div>
+        <div class="block">
+          <h3>Layout</h3>
+          <div id="layouts"></div>
+          <div id="layoutname"></div>
+        </div>
+        <div class="block" id="finish">
+          <h3>Faceplate <span id="finishname"></span></h3>
+          <div id="colors"></div>
+        </div>
+        <div class="block" id="parts">
+          <h3>Components</h3>
+          <div id="selection" hidden></div>
+          <div id="components"></div>
+        </div>
+      </div>
+      <div id="playPanel" hidden>
+        <div class="title">
+          <h2>Decks</h2>
+          <button id="stopall">Pause all</button>
+        </div>
+        <div id="decks"></div>
+        <div class="block">
+          <h3>Crossfader</h3>
+          <div class="track">
+            <b>A</b
+            ><input
+              type="range"
+              id="xfade"
+              aria-label="Crossfade"
+              min="0"
+              max="1"
+              step=".005"
+              value=".5"
+            /><b>B</b>
+          </div>
+          <h3>Master <span id="level"></span></h3>
+          <input
+            type="range"
+            id="master"
+            aria-label="Master volume"
+            min="0"
+            max="1"
+            step=".01"
+            value=".75"
+          />
+        </div>
+        <p class="help">
+          Load a local audio file or play the demo loops. Drag the records to scratch. Pads jump to eight
+          track positions. Select the BPM to correct the original tempo. Shift-click Cue to store a
+          position. Audio stays on your device.
+        </p>
+      </div>
+      <div class="bottom">
+        <button id="compare"><i data-i="split"></i>Compare with Claude<i data-i="right"></i></button
+        ><button id="gallery"><i data-i="photo"></i>Blender renders<i data-i="right"></i></button>
+      </div>
+    </aside>
+  </main>
+  <dialog id="comparison">
+    <div class="title">
+      <h2>Performer comparison</h2>
+      <button class="close" title="Close"><i data-i="close"></i></button>
+    </div>
+    <div id="pairs">
+      <figure>
+        <figcaption>Codex <small>Blender Cycles · CAD</small></figcaption>
+        <img id="newest" alt="Codex render" />
+      </figure>
+      <figure>
+        <figcaption>Claude <small>Original procedural model</small></figcaption>
+        <img id="earlier" alt="Claude render" />
+      </figure>
+    </div>
+    <div id="comparebuttons"></div>
+    <p class="help">
+      Both are original model renders. Each uses its own lighting and camera. The new build remeasures
+      control centers and retains part names, many dimensions and printed legends from the original
+      dossier. Select a render to enlarge.
+    </p>
+  </dialog>
+  <dialog id="photos">
+    <div class="title">
+      <h2>Studio renders</h2>
+      <button class="close" title="Close"><i data-i="close"></i></button>
+    </div>
+    <img id="still" alt="Offline Blender render" />
+    <div id="gallerybuttons"></div>
+  </dialog>
+  <dialog id="export">
+    <div class="title">
+      <h2>Export</h2>
+      <button class="close" title="Close"><i data-i="close"></i></button>
+    </div>
+    <p>Current design</p>
+    <button id="picture">Save image · PNG</button><button id="mesh">Save assembled parts · GLB</button
+    ><button id="recipe">Save design · JSON</button
+    ><label class="file">Open design<input type="file" id="restore" accept=".json" /></label>
+    <p>Original full-size controller</p>
+    <a href="model/Twin.blend" download>Blender master · BLEND</a
+    ><a href="model/Twin.glb" download>Articulated model · GLB</a
+    ><a href="model/Enclosure.step" download>CAD enclosure · STEP</a
+    ><a href="model/Modules.step" download>Modular housings · STEP</a>
+    <small
+      >GLB saves the current pose with demo screens. Panel locations come from the guide. Materials,
+      relief, cuts and part heights are approximations. The CAD file is a visual reference.</small
+    >
+  </dialog>
+  <script type="module" src="studio.js"></script>
+</html>
