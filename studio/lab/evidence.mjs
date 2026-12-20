@@ -1,4 +1,4 @@
-import {indexSheets} from './sheet-index.mjs'
+import {indexSheets,portSheets} from './sheet-index.mjs'
 import {readFileSync,writeFileSync,existsSync,readdirSync,copyFileSync,renameSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {join} from 'node:path'
@@ -34,6 +34,7 @@ for(const folder of ['models','examples']){
      }
     }
    }
+   info.ports=portSheets(info,dir)
    rows.push(info)
  }
 }

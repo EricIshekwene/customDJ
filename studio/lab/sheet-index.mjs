@@ -45,3 +45,28 @@ export function indexSheets({id,hash:digest,parts},dir,visible){
  }
  return {pages,notes,count:reviewed.size}
 }
+
+// Dedicated side cameras can see into a port that projects to only a few
+// pixels in the full assembly. Keep these sheets independent of the set above.
+export function portSheets({id,hash:digest},dir){
+ const base=join(process.env.SCR,'io-replay/final')
+ const src=join(base,id),file=join(src,'index.json')
+ if(!existsSync(file))return
+ const log=read(file)
+ if(log.sha256!==digest||!log.views?.length)return
+ const names=[...new Set(log.views.map(v=>v.sheet))]
+ const key=digest.slice(0,12),prefix='angles/'+id+'/ports/'+key+'/'
+ const dest=join(dir,'ports',key)
+ mkdirSync(dest,{recursive:true})
+ for(const name of [...names,id+'.jpg']){
+   const from=name===id+'.jpg'?join(base,name):join(src,name)
+   if(!existsSync(from))return
+   const target=join(dest,name)
+   if(!existsSync(target)){
+     const tmp=target+'.'+process.pid
+     copyFileSync(from,tmp)
+     renameSync(tmp,target)
+   }
+ }
+ return {cover:prefix+id+'.jpg',pages:names.map(n=>({url:prefix+n,parts:log.views.filter(v=>v.sheet===n).map(v=>v.id)}))}
+}

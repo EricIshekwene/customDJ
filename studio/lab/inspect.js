@@ -16,6 +16,24 @@ function showText(id,s){$(id).textContent=s}
 const info=(k,s)=>{const el=document.createElement(k);el.textContent=s;return el}
 const partLabel=p=>p?.name||words(p?.id||'')
 function review(key){
+ const jacks=$('jacks'),ports=current.ports
+ jacks.replaceChildren()
+ if(ports){
+  const found=ports.pages.find(p=>p.parts.includes(key))
+  const total=ports.pages.reduce((v,p)=>v+p.parts.length,0)
+  const a=info('a',found?'View this control from three sides ↗':'View '+total+' mounted ports and controls ↗')
+  a.target='_blank';a.rel='noopener';a.href=found?.url||ports.cover
+  jacks.append(info('h3','Front and rear detail'),a)
+  const row=info('div','')
+  row.className='pages'
+  ports.pages.forEach((p,i)=>{
+    const b=info('a',String(i+1))
+    b.title=p.parts.join(' · ');b.target='_blank';b.rel='noopener';b.href=p.url
+    b.classList.toggle('selected',p===found)
+    row.append(b)
+  })
+  jacks.append(row)
+ }
  const box=$('audit'),s=current.sheets
  box.replaceChildren(info('h3','Visual review'))
  if(!s){box.append(info('p','Waiting for numbered close-ups for this build.'));return}
