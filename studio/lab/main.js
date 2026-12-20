@@ -1,3 +1,4 @@
+import {legacyTemplates,previewTemplate,previewLegacy} from '../legacy/index.js'
 import {editions} from './editions.js'
 import {reshell} from './reshell.js'
 import {planner} from './planner.js'
@@ -306,12 +307,52 @@ async function run(){
   on('runAdvice',()=>advice.open());on('plateReport',plateReport);on('routes',bindings);on('quality',quality)
   issues.slice(0,20).forEach((q,i)=>{if($('issue'+i))on('issue'+i,()=>select(q.ids[0],true))})
  }
- function presets(){
+ function originalPreview({recipe:next,stats:s,notes},back){
+  const build=compile(db,validate(db,next))
+  modal('Original builder · '+(next.name||'Imported layout'),
+    '<p>Review how this layout translates to measured parts. You can undo the import. Your original file stays unchanged.</p>'+
+    planPreview(build)+
+    '<dl><dt>Original modules</dt><dd>'+s.modules+'</dd><dt>Fitted parts</dt><dd>'+s.parts+'</dd><dt>Playback assignments</dt><dd>'+s.connected+'</dd><dt>Connectors</dt><dd>'+s.sockets+'</dd><dt>Positions adjusted</dt><dd>'+s.moved+'</dd><dt>Items omitted</dt><dd>'+s.omitted+'</dd></dl>'+
+    hint('Substitute parts keep their real dimensions. Controls, screens, colors and labels can differ from the original.')+
+    '<div class="two">'+btn('goBack','Back','left')+btn('applyOriginal','Open in builder','build','primary')+'</div>'+
+    ['omitted','change','fit','part'].map(k=>{
+      const rows=notes.filter(n=>n.kind===k)
+      if(!rows.length)return ''
+      return '<details class="conversion" '+(k==='omitted'?'open':'')+'><summary>'+({omitted:'Omitted items',change:'Changes',fit:'Clearance notes',part:'Donor parts'})[k]+' · '+rows.length+'</summary>'+rows.map(n=>'<p><strong>'+esc(n.path||'Design')+'</strong> '+esc(n.message)+'</p>').join('')+'</details>'
+    }).join(''),true)
+  on('goBack',()=>back())
+  on('applyOriginal',()=>replaceProject(next))
+ }
+ function originalImport(){
+  modal('Open an original design','<p>Choose a JSON file or paste a build code from the first CustomDJ builder.</p><label class="file outlined">Choose file<input type="file" hidden accept=".json" id="oldFile"></label><textarea id="oldText" aria-label="Original build code" maxlength="4000000" placeholder="Paste original build code"></textarea><p class="danger" id="oldError" role="alert"></p><div class="two">'+btn('oldBack','Back','left')+btn('oldCheck','Preview conversion','right','primary')+'</div>')
+  function readOriginal(text){
+   try{originalPreview(previewLegacy(db,text),originalImport)}catch(e){$('oldError').textContent=e.message}
+  }
+  on('oldBack',()=>presets('Original'))
+  on('oldCheck',()=>readOriginal($('oldText').value))
+  $('oldFile').onchange=async e=>{
+    const f=e.target.files[0]
+    if(!f)return
+    if(f.size>4000000){$('oldError').textContent='Choose a file under 4 MB.';return}
+    readOriginal(await f.text())
+  }
+ }
+ function presets(initial='All'){
+
   modal('Choose a preset',searchBox('Search 62 models by name or manufacturer')+'<div class="pills" id="categories"></div><div id="results" class="tiles"></div><p class="muted">Choose a starting point. All devices are independent models inspired by the original hardware. Open Checks to see measurement coverage.</p>',true)
-  let key='All'
-  const categories=['All','Saved','Hybrids','Controller','Mixer','Player','Standalone','Turntable']
+  let key=initial==='Original'?'Original':'All'
+  const categories=['All','Saved','Hybrids','Original','Controller','Mixer','Player','Standalone','Turntable']
   function draw(){
    const saved=key==='Saved',query=$('query').value
+   if(key==='Original'){
+    const list=legacyTemplates.filter(t=>has([t.name,t.base,t.blurb].join(' '),query))
+    $('results').innerHTML='<button class="choice" id="originalFile"><span><strong>Open build code</strong><small>Import an original design from a file or pasted text.</small></span><div class="meta">Preview first ↗</div></button>'+list.map((t,i)=>'<button class="choice" id="template'+i+'"><span><strong>'+esc(t.name)+'</strong><small>'+esc(t.blurb||'')+'</small></span><div class="meta">'+esc(words(t.base))+' · Original</div></button>').join('')
+    on('originalFile',originalImport)
+    list.forEach((t,i)=>on('template'+i,()=>{
+      try{originalPreview(previewTemplate(db,t.id),()=>presets('Original'))}catch(e){toast(e.message,5000,true)}
+    }))
+    return
+   }
    if(key==='Hybrids'){
     const cards=[['rig-io','Club rig','Two players, mixer and 26 ports'],['split-decks','Split decks','Performer, S11 and Four'],['motor-four','Motorized Four','Performer platters on a Four'],...editions].filter(a=>has(a.join(' '),query))
     $('results').innerHTML=cards.map(([id,name,detail],i)=>'<button id="mix'+i+'" class="choice"><div class="thumb"><img src="progress/'+id+'-hero.jpg" alt=""></div><span><strong>'+name+'</strong><small>'+detail+'</small></span></button>').join('')||hint('No matching hybrids.')
@@ -329,7 +370,7 @@ async function run(){
   }
   $('categories').innerHTML=categories.map(x=>btn('cat'+x,x,'','')).join('')
   categories.forEach(k=>on('cat'+k,()=>{key=k;categories.forEach(v=>press('cat'+v,k===v));draw()}))
-  press('catAll',true)
+  press('cat'+key,true)
   $('query').oninput=draw;draw()
  }
  function sections(initial){
@@ -638,9 +679,11 @@ async function run(){
    if(!f)return
    try{
     if(f.size>1048576)throw Error('This file is too large.')
-    const next=validate(db,JSON.parse(await f.text()))
+    const raw=JSON.parse(await f.text())
+    if(raw?.schema===1)return originalPreview(previewLegacy(db,raw),exports)
+    const next=validate(db,raw)
     await replaceProject(next)
-   }catch{status.textContent='Choose a valid CustomDJ V3 design file.'}
+   }catch{status.textContent='Choose a valid V3 or original CustomDJ design file.'}
   }
  }
  on('buildTab',()=>activateTab('build'));on('partsTab',()=>activateTab('parts'));on('checkTab',()=>activateTab('check'))
@@ -679,6 +722,7 @@ async function run(){
    if(path==='blank')config=recipe('custom')
    if(!await apply(config,{reset:true,save:!first&&path!=='built',history:!first,pick:null}))await apply(recipe(),{reset:true,history:false,save:false})
    if(path==='library')presets()
+   if(path==='original')presets('Original')
    if(path==='parts')browse()
    if(path==='quality')quality()
    if(path==='advice')advice.open()
