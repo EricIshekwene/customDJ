@@ -200,9 +200,45 @@ for (let rear of [false, true]) {
       }
       rect(c, 296, 0, 191, 26, 1, '#09090b')
     }
+    if (rear) {
+      // Registered to the back elevation using the two USB centres, the
+      // booth and the mic connectors. Keep channel letters in the gap.
+      for (const [x, y, text, h] of [
+        [30, 22.25, 'POWER', 4.1],
+        [72.45, 22.25, 'AC IN', 4.1],
+        [72.45, 52.7, 'AC INPUT  100–240V ~  50/60 Hz  150W', 2.95],
+        [249.84, 29.8, 'USB B', 4.2],
+        [267.83, 29.8, 'USB A', 4.2],
+        [342.9, 14, 'MAIN OUT', 4.25],
+        [339.4, 22.1, 'R', 3.45],
+        [366.8, 22.1, 'L', 3.45],
+        [387.85, 32, 'STEREO', 2.8],
+        [387.85, 45.9, 'MONO', 2.8],
+        [401.29, 14, 'MAIN OUT', 4.15],
+        [409.55, 22.1, 'L', 3.45],
+        [409.55, 42.9, 'R', 3.45],
+        [422.93, 7.95, 'BOOTH / ZONE', 3.28],
+        [432.1, 12.9, 'L', 3.38],
+        [432.1, 46.9, 'R', 3.38],
+        [464.8, 14, '4', 5.8],
+        [480.79, 14, '3', 5.8],
+        [472.8, 25.02, 'L', 3.45],
+        [472.8, 39.01, 'R', 3.45],
+        [496.07, 22.4, 'PHONO', 3.29],
+        [496.07, 25.8, 'GROUND', 3.29],
+        [526.41, 14, 'MIC 2', 4.1],
+        [553.9, 14, 'MIC 1', 4.1],
+      ]) label(c, text, x, y, h)
+      for (const x of [411.68, 434.8]) rect(c, x, 8.75, 0.47, 41.67, 0, ink)
+      for (const x of [449.11, 496.48]) {
+        label(c, 'LINE', x, 32, 2.85)
+        label(c, 'PHONO', x, 45.9, 2.85)
+      }
+      return
+    }
     for (const q of controls) {
-      let x = getX(q),
-        y = 88.3 - q.z
+      const x = getX(q)
+      const y = 88.3 - q.z
       if (q.type === 'knob') {
         if (q.id.includes('xf_tension')) continue
         label(c, q.label, x, y + 13, 3.5, ink, 36)
@@ -211,31 +247,8 @@ for (let rear of [false, true]) {
       } else if (q.id.includes('assign')) {
         label(c, q.label, x, y - 17, 4.6)
         label(c, 'L   THRU   R', x, y - 7, 3.4)
-      } else if (q.style.includes('rca')) label(c, q.id.slice(-1).toUpperCase(), x - 6, y, 3.5)
-      else if (q.style.startsWith('slide'))
-        label(c, rear ? (q.id.endsWith('mono') ? 'STEREO' : 'LINE') : q.label, x, y - 9, 3.4)
-      else
-        label(
-          c,
-          q.style.startsWith('jack') ? null : q.label,
-          x,
-          y - (q.dia || q.hgt) / 2 - 7,
-          4.1,
-          ink,
-          24,
-        )
-    }
-    if (rear) {
-      label(c, '100–240V ~  50/60 Hz   150W', 73, 52, 3.25)
-      label(c, 'MONO', 388, 48, 3.1)
-      label(c, 'R', 330, 50, 3.6)
-      label(c, 'L', 357, 50, 3.6)
-      label(c, 'R', 433, 39, 3.4)
-      label(c, 'L', 433, 20, 3.4)
-      label(c, 'CH 4', 465, 15)
-      label(c, 'CH 3', 481, 15)
-      label(c, 'BOOTH / ZONE', 422, 8, 3.3)
-      for (let x of [449, 496]) label(c, 'PHONO', x, 48, 3.1)
+      } else if (q.style.startsWith('slide')) label(c, q.label, x, y - 9, 3.4)
+      else if (!q.style.startsWith('jack')) label(c, q.label, x, y - (q.dia || q.hgt) / 2 - 7, 4.1, ink, 24)
     }
   })
 }

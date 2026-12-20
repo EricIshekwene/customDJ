@@ -140,6 +140,12 @@ def create_top(c):
     elif t in ('knob','encoder','rotary_switch'):
         k='eq' if 'white' in kind else 'gain' if 'grey' in kind else 'depth' if 'depth' in n else 'micfx' if 'mic1_fx' in n else 'fx' if 'fx_led' in kind else 'browse' if 'large' in kind else 'selector' if t=='rotary_switch' else 'encoder' if t=='encoder' else 'small'
         C.knob(p,k,c['dia'],h)
+        # PDF p6. Aperture paths 3223 and 3339 have a 0.297 mm stroke.
+        # The moulding is 0.16 mm deep (estimate) and concentric with the
+        # original encoder, preserving its height above the desk and axis.
+        if n.endswith(('.beat_jump_length', '.scroll_load')):
+            outer = 13.641 if n.endswith('.beat_jump_length') else 19.359
+            tube(p, 0, 0, 0.006, c['dia']/2, outer/2, 0.16, recess, 96, 'Opening liner')
         if k=='selector':p.rotation_euler.z=.28
     elif 'slot' in c:
         k='cross' if t=='crossfader' else 'pitch' if t=='pitch_fader' else 'channel'
