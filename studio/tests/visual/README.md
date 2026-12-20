@@ -26,7 +26,7 @@ The watcher runs once by default. Add `--minutes 60` to check every 20 seconds a
 "$PY" tests/visual/materials.py --site "$SITE" --out "$VIS" --before "$SCR/old-models" ddj-flx4
 "$PY" tests/visual/caps.py --site "$SITE" --out "$VIS/uv.json"
 "$PY" tests/visual/readouts.py --models "$SITE/models" --out "$VIS/readouts.png"
-node tests/visual/fitted.mjs --site "$SITE" --out "$VIS/fitted.json"
+node tests/visual/fitted.mjs --site "$SITE" --out "$VIS/fitted.json" --proof "$VIS/faces"
 node --test tests/instruments.test.mjs tests/legends.test.mjs lab/routing.test.mjs
 "$PY" -m unittest discover -s tests/visual -p 'test*.py'
 ```

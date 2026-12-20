@@ -96,3 +96,56 @@ test('both FLX10 key groups fit next to a real circular jog after assembly', asy
     [32.145, 499.035],
   )
 })
+
+test('cap text suppresses only its own duplicate caption on the panel', async () => {
+  const { panelCaption } = await import('../lab/legends.js')
+  const q = { capText: 'Beat\nSync', label: '– MASTER', src: { id: 'deck_left.beat_sync' } }
+  assert.equal(panelCaption(q), '– MASTER')
+  for (const caption of ['Beat Sync', 'beatSYNC', 'BEAT  \t SYNC', ' beAT  Sync  '])
+    assert.equal(panelCaption({ ...q, caption }), '')
+  assert.equal(panelCaption({ ...q, caption: 'SYNC B' }), 'SYNC B')
+  assert.equal(panelCaption({ ...q, caption: 'BEAT/SYNC' }), 'BEAT/SYNC')
+  assert.equal(panelCaption({ ...q, capText: ' ', caption: 'Cue' }), 'CUE')
+  const d = build().devices.find((d) => d.id === 'ddj-flx4')
+  const p = d.parts.find((p) => p.id === 'deck_left.cue')
+  assert.equal(panelCaption({ ...p, src: p, caption: '  c U e  ' }), '')
+})
+
+test('remounted legends use below and side positions only with clearance', async () => {
+  const { placeCaptions } = await import('../lab/legends.js')
+  const c = createCanvas(640, 640).getContext('2d')
+  c.font = 'bold 3.25px Arial'
+  const panel = { width: 70, depth: 70 }
+  const key = { x: 35, y: 35, w: 10, d: 10, type: 'button', caption: 'LOCK' }
+  const obstacle = (x, y) => ({ ...key, x, y })
+  const position = (others, existing = []) =>
+    placeCaptions(c, panel, [key, ...others], new Set(others), existing)[0]?.position
+  assert.equal(position([]), 'above')
+  assert.equal(position([], [[35, 26.85, 15]]), 'below')
+  const upper = obstacle(35, 23),
+    lower = obstacle(35, 47)
+  assert.equal(position([upper]), 'below')
+  assert.equal(position([upper, lower]), 'right')
+  assert.equal(position([upper, lower, obstacle(47, 35)]), 'left')
+  assert.equal(position([upper, lower, obstacle(47, 35), obstacle(23, 35)]), undefined)
+  // The stationary cap does not intersect, its travel does.
+  assert.equal(position([{ ...obstacle(35, 9), axis: 'y', travel: 30 }]), 'below')
+  assert.equal(position([{ ...obstacle(35, 9), cutout: { d: 38 } }]), 'below')
+  assert.equal(placeCaptions(c, panel, [{ ...key, y: 5 }], new Set(), [])[0].position, 'below')
+  assert.equal(
+    placeCaptions(c, { width: 11, depth: 11 }, [{ ...key, x: 5.5, y: 5.5 }], new Set(), []).length,
+    0,
+  )
+})
+
+test('a round platter leaves its corners clear for neighbouring captions', async () => {
+  const { placeCaptions } = await import('../lab/legends.js')
+  const c = createCanvas(120, 120).getContext('2d')
+  c.font = 'bold 3.25px Arial'
+  const key = { x: 15, y: 17, w: 8, d: 8, caption: 'POWER', type: 'knob' }
+  const platter = { x: 60, y: 60, w: 110, d: 110, type: 'turntable_platter' }
+  const position = (q) =>
+    placeCaptions(c, { width: 120, depth: 120 }, [key, q], new Set([q]), [])[0]?.position
+  assert.equal(position(platter), 'above')
+  assert.equal(position({ ...platter, type: 'display' }), undefined)
+})

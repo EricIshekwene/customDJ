@@ -1,6 +1,6 @@
 // Rebuilt walls use the same compact symbol vocabulary as factory/legends.py.
 // Never treat a user-entered inscription or part caption as a dossier note.
-import { words } from './project.js'
+import { words, roles, extent } from './project.js'
 
 export function wallLegend(p) {
   if (p.caption) return p.caption.toUpperCase()
@@ -171,4 +171,114 @@ export function paintBeatJump(c, d, top, texts, ink, light) {
   }
   c.restore()
   return labelled
+}
+
+// Match only a literal cap inscription. Punctuation can distinguish alternate
+// functions, while cap designers often break one phrase over two lines.
+export function sameCapText(a, b) {
+  const key = (s) =>
+    String(s ?? '')
+      .toUpperCase()
+      .replace(/\s+/gu, '')
+  return !!key(a) && key(a) === key(b)
+}
+
+export function panelCaption(p) {
+  const user = p.caption?.trim()
+  const cap = p.capText?.trim()
+  const text =
+    user ||
+    p.label?.trim() ||
+    cap ||
+    (p.role ? roles[p.role] : '')?.split(' · ').at(-1) ||
+    words(p.src.id.split('.').at(-1))
+  if (sameCapText(text, cap)) return ''
+  if (
+    !user &&
+    !p.label &&
+    !p.role &&
+    /^(tonearm|counterweight|stylus_pressure_ring|headshell|locking_nut|arm_|ep_adaptor|strobe_light|target_light|spindle|led$)/.test(
+      p.type,
+    )
+  )
+    return ''
+  return text.replace(/\s+/gu, ' ').trim().toUpperCase()
+}
+
+function clearance(p) {
+  const spread = extent(p)
+  const rotary = /knob|rotary_switch/.test(p.type)
+  // Reserve the full swept cap, slot, neighbouring radial ticks and fader scales.
+  const w = Math.max(spread.w, p.cutout?.w || 0)
+  const h = Math.max(spread.d, p.cutout?.d || 0)
+  const over = rotary ? 2.65 : 0
+  return {
+    p,
+    w,
+    h,
+    round:
+      !p.axis &&
+      !rotary &&
+      Math.abs(w - h) < 0.05 &&
+      (p.shape === 'round' || /jog|platter/.test(p.type)),
+    left: p.x - w / 2 - over - (p.axis === 'y' ? 2.5 : 0),
+    right: p.x + w / 2 + over,
+    top: p.y - h / 2 - over - (p.axis === 'x' ? 2.5 : 0),
+    // The lower arc is open. Its outermost tick is at 5 × .485 rad.
+    bottom: p.y + (rotary ? Math.max(h / 2, -(w / 2 + 1.9) * Math.cos(2.425) + 0.36) : h / 2),
+  }
+}
+
+export function placeCaptions(c, d, top, skip, texts) {
+  const boxes = top.map(clearance)
+  const pending = []
+  const result = []
+  for (const box of boxes) {
+    const p = box.p
+    if (skip.has(p)) continue
+    const text = panelCaption(p)
+    if (!text) continue
+    const width = Math.min(Math.max(12, box.w + 6), c.measureText(text).width, 52)
+    if (width > 0) pending.push({ box, text, width })
+  }
+  function put(item, x, y, position) {
+    const { box, text, width } = item
+    const hw = width / 2
+    if (x - hw < 1.5 || y < 2.65 || x + hw > d.width - 1.5 || y > d.depth - 2.65) return false
+    if (texts.some(([tx, ty, tw]) => Math.abs(ty - y) < 3.9 && Math.abs(tx - x) < hw + tw / 2 + 0.8))
+      return false
+    if (
+      boxes.some((b) =>
+        b.round
+          ? Math.hypot(
+              Math.max(0, Math.abs(x - b.p.x) - hw - 0.45),
+              Math.max(0, Math.abs(y - b.p.y) - 1.95),
+            ) <
+            b.w / 2
+          : x + hw + 0.45 > b.left && x - hw - 0.45 < b.right && y + 1.95 > b.top && y - 1.95 < b.bottom,
+      )
+    )
+      return false
+    texts.push([x, y, width])
+    result.push({ p: box.p, text, x, y, width, position })
+    return true
+  }
+  // Reserve the conventional top position for all controls first. A fallback
+  // for one control should never displace the normal label of its neighbour.
+  const retry = pending.filter((item) => {
+    const { box } = item
+    const y =
+      box.p.axis === 'x'
+        ? box.top - 2.75
+        : box.p.y - box.h / 2 - (/knob|rotary_switch/.test(box.p.type) ? 5 : 3.15)
+    return !put(item, box.p.x, y, 'above')
+  })
+  for (const item of retry) {
+    const { box, width } = item,
+      p = box.p
+    if (put(item, p.x, box.bottom + 2.75, 'below')) continue
+    if (put(item, box.right + width / 2 + 1.55, p.y, 'right')) continue
+    put(item, box.left - width / 2 - 1.55, p.y, 'left')
+  }
+  return result
 }

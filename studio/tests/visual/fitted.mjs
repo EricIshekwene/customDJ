@@ -1,7 +1,7 @@
 // Instrument the editor's real label painter with the local canvas implementation.
 // No browser is required. The shipped texture can differ when a design predates
 // the latest painter. Compare these candidates with the mounted photographs.
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { createCanvas, GlobalFonts } from '@napi-rs/canvas'
 import { fileURLToPath } from 'node:url'
@@ -10,7 +10,7 @@ import { compile, indexCatalog, mapping, validate, extent } from '../../lab/proj
 import { plate, chassis } from '../../lab/plate.js'
 import { wallFaces, wallFrame, wallPoint } from '../../catalog/walls.js'
 import { verticalPanels } from '../../catalog/panels.js'
-import { wallLegend } from '../../lab/legends.js'
+import { wallLegend, panelCaption, sameCapText } from '../../lab/legends.js'
 import { sectorKey } from '../../lab/sectors.js'
 
 const { values } = parseArgs({
@@ -18,6 +18,7 @@ const { values } = parseArgs({
     site: { type: 'string', default: 'dist/BuilderV3' },
     out: { type: 'string' },
     recipe: { type: 'string' },
+    proof: { type: 'string' },
   },
 })
 const read = (file) => JSON.parse(readFileSync(file))
@@ -76,7 +77,8 @@ function inspect(file) {
   const panels = verticalPanels(d)
   const sides = wallFaces.map((f) => panels.find((w) => w.face === f) ?? wallFrame(d, f))
   canvases = []
-  if (d.rebuilt) plate(d)
+  const printed = new Map()
+  if (d.rebuilt) plate(d, (entry) => printed.set(entry.p.id, entry))
   if (d.custom) chassis(d)
   for (const f of ['top', ...wallFaces]) {
     const panel = sides.find((w) => w.face === f)
@@ -87,30 +89,65 @@ function inspect(file) {
       continue
     }
     const page = canvases.shift()
+    if (values.proof && page) {
+      mkdirSync(values.proof, { recursive: true })
+      const name = file
+        .split('/')
+        .at(-1)
+        .replace(/\.json$/, '')
+      writeFileSync(join(values.proof, name + '-' + f + '.png'), page.cv.toBuffer('image/png'))
+    }
     const placed = page?.texts || []
     const boxes = parts.map((p) => {
       const { x, y } = top ? p : wallPoint(panel, p)
       const dim = top
         ? extent(p)
         : { w: Math.max(p.w, p.flange?.w || 0), d: Math.max(p.d, p.flange?.d || 0) }
-      return { id: p.id, x, y, w: dim.w, h: dim.d }
+      return {
+        id: p.id,
+        x,
+        y,
+        w: dim.w,
+        h: dim.d,
+        round:
+          top &&
+          !p.axis &&
+          Math.abs(dim.w - dim.d) < 0.05 &&
+          (p.shape === 'round' || /jog|platter/.test(p.type)),
+      }
     })
     for (const [i, p] of parts.entries()) {
       const q = boxes[i]
       const expectedY = top
         ? [q.y - Math.max(q.h, p.cutout?.d || 0) / 2 - (/knob/.test(p.type) ? 5 : 3.15)]
         : [q.y - q.h / 2 - 3.3, q.y + q.h / 2 + 3.3]
-      const label = placed.find(
-        (t) => Math.abs(t.x - q.x) < 0.01 && expectedY.some((y) => Math.abs(y - t.y) < 0.01),
+      const found = top && printed.get(p.id)
+      const label = placed.find((t) =>
+        top
+          ? found && Math.abs(t.x - found.x) < 0.01 && Math.abs(t.y - found.y) < 0.01
+          : Math.abs(t.x - q.x) < 0.01 && expectedY.some((y) => Math.abs(y - t.y) < 0.01),
       )
       if (label) {
         tag(p, 'printed')
+        if (found) label.position = found.position
+        if (top && sameCapText(label.text, p.capText))
+          risks.push({ id: p.id, issue: 'duplicate cap lettering', label: label.text })
         label.id = p.id
         label.face = f
         label.source = p.src.device + '/' + p.src.id
         placements.push(label)
         const overlaps = boxes
-          .filter((box) => box.id !== p.id && overlap(label, box))
+          .filter(
+            (box) =>
+              box.id !== p.id &&
+              (box.round
+                ? Math.hypot(
+                    Math.max(0, Math.abs(label.x - box.x) - label.w / 2),
+                    Math.max(0, Math.abs(label.y - box.y) - label.h / 2),
+                  ) <
+                  box.w / 2
+                : overlap(label, box)),
+          )
           .map((box) => box.id)
         if (overlaps.length)
           risks.push({
@@ -143,7 +180,9 @@ function inspect(file) {
         tag(p, 'pictogram')
       else if (top && (/jog|platter|performance_pad|led_meter/.test(p.type) || sectorKey(p)))
         tag(p, 'self-evident or integrated')
-      else if (top && p.capText && !p.caption) tag(p, 'cap marked')
+      else if (top && p.capText && (!p.caption || sameCapText(p.caption, p.capText)))
+        tag(p, 'cap marked')
+      else if (top && !panelCaption(p)) tag(p, 'no separate legend')
       else {
         tag(p, 'unplaced')
         unresolved.push({

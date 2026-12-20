@@ -1,11 +1,11 @@
-import {paintBeatJump} from './legends.js'
+import {paintBeatJump,placeCaptions} from './legends.js'
 import {sectorCut,sectorKey,sectorSVG} from './sectors.js'
 import {wallMaterial,stylePanel} from './surfaces.js'
 import {wallFaces,wallFrame} from '../catalog/walls.js'
 import {verticalPanels,planOpenings} from '../catalog/panels.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
-import {finishes,round,roles,words,extent} from './project.js'
+import {finishes,round,extent} from './project.js'
 const stock={roughness:.56,metalness:.18}
 function material(hex,metalness=.14,roughness=.5){return new T.MeshStandardMaterial({color:hex,roughness,metalness})}
 function add(parent,g,m,name,x,y,z){
@@ -66,7 +66,7 @@ export function chassis(d){
  }
  return body
 }
-function legend(d){
+function legend(d,record){
  const a=document.createElement('canvas'),s=Math.min(7,5100/d.width,3900/d.depth)
  a.width=Math.round(d.width*s);a.height=Math.round(d.depth*s)
  const c=a.getContext('2d');c.scale(s,s)
@@ -112,20 +112,27 @@ function legend(d){
       c.beginPath();c.arc(x+key.cx,y+key.cy,r,0,2*Math.PI);c.stroke()
     }
    }
-   if(!p.caption)continue
+   if(!p.caption)labelled.add(p)
   }
-  if(labelled.has(p)||/jog|platter|performance_pad|led_meter/.test(p.type))continue
-  if(!p.caption&&p.capText&&(!p.label||String(p.label).trim().toLowerCase()===String(p.capText).trim().toLowerCase()))continue
-  const text=String(p.caption||p.label||p.capText||(p.role?roles[p.role]:'')?.split(' · ').at(-1)||words(p.src.id.split('.').at(-1))).toUpperCase()
-  const ty=y-Math.max(h,p.cutout?.d||0)/2-(/knob/.test(p.type)?5:3.15),tw=Math.min(Math.max(12,w+6),c.measureText(text).width,52)
-  if(ty<2||texts.some(([bx,by,bw])=>Math.abs(ty-by)<3.6&&Math.abs(bx-x)<(tw+bw)/2+.8))continue
-  if(top.some(q=>q!==p&&Math.abs(q.x-x)<(q.w+tw)/2+.5&&Math.abs(q.y-ty)<q.d/2+1.9))continue
-  texts.push([x,ty,tw]);c.fillStyle=ink;c.fillText(text,x,ty,tw)
+  if(/jog|platter|performance_pad|led_meter/.test(p.type))labelled.add(p)
  }
+ c.fillStyle=ink
+ for(const entry of placeCaptions(c,d,top,labelled,texts)){
+  c.fillText(entry.text,entry.x,entry.y,entry.width)
+  record?.(entry)
+ }
+ // Keep the light section dividers out of the lettering, especially an
+ // alternate label position near either edge of a fitted group.
+ c.save()
+ c.beginPath()
+ c.rect(0,0,d.width,d.depth)
+ for(const [x,y,w] of texts)c.rect(x-w/2-.36,y-1.88,w+.72,3.76)
+ c.clip('evenodd')
  for(const r of regions.values()){
   c.strokeStyle=light?'#0002':'#fff2';c.lineWidth=.25
   c.beginPath();c.roundRect(r.x-5.5,r.y-7.5,r.x1-r.x+11,r.y1-r.y+13,4);c.stroke()
  }
+ c.restore()
  const map=new T.CanvasTexture(a);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
  return map
 }
@@ -145,14 +152,14 @@ function sheetOutline(w,h,holes,r){
  }
  return s
 }
-export function plate(d){
+export function plate(d,record){
  const w=d.width,h=d.depth,s=sheetOutline(w,h,openings(d).holes,3.4)
  const g=new T.ExtrudeGeometry(s,{depth:1.6,bevelEnabled:false,curveSegments:8})
  const uv=g.getAttribute('uv'),pos=g.getAttribute('position')
  for(let i=0;i<uv.count;i++)uv.setXY(i,pos.getX(i)/w+.5,pos.getY(i)/h+.5)
  g.rotateX(-Math.PI/2)
  const panel=new T.Group();panel.name='Machined panel'
- const sheet=new T.MeshStandardMaterial({...stock,map:legend(d)})
+ const sheet=new T.MeshStandardMaterial({...stock,map:legend(d,record)})
  stylePanel(sheet,{...d,finish:'Original'})
  add(panel,g,[sheet,material('#414248',.6)],'Faceplate',0,d.height-1.6,0)
  add(panel,new T.BoxGeometry(w-5,1,h-5),material('#050507'),'Well liner',0,d.height-5,0)
