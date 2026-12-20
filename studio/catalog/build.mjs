@@ -1,0 +1,287 @@
+// Whitelisted, deterministic data compiler. Keep private references out of the browser package.
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { alignPerformer } from './performer.mjs'
+const here = dirname(fileURLToPath(import.meta.url))
+const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
+const mm = (value) => Math.round(value * 10000) / 10000
+const val = (entry) => entry?.v ?? (Number.isFinite(entry) ? entry : undefined)
+const good = (n) => Number.isFinite(n) && n > 0
+const faces = ['top', 'front', 'rear', 'left', 'right']
+function category(category) {
+  if (/turntable/i.test(category)) return 'turntable'
+  if (/standalone|all-in-one/i.test(category)) return 'standalone'
+  if (/mixer/i.test(category)) return 'mixer'
+  if (/player/i.test(category)) return 'player'
+  if (/controller/i.test(category)) return 'controller'
+  throw Error('Unrecognized category ' + category)
+}
+const words = (s) =>
+  s
+    .split('.')
+    .pop()
+    .replaceAll('_', ' ')
+    .replace(/^./, (c) => c.toUpperCase())
+const color = (s) => (typeof s === 'string' && /^#[a-f\d]{6}$/i.test(s) ? s : undefined)
+function dimensions(q, face, estimated) {
+  const fader = /fader$/.test(q.type)
+  const shape = fader
+    ? q.cap
+    : (q.cover ?? (q.w || q.dia ? q : (q.surround ?? q.bezel ?? q.opening ?? q)))
+  let w = shape.w ?? shape.dia,
+    d = (face === 'top' ? shape.d : (shape.hgt ?? shape.d)) ?? shape.dia
+  if (q.type === 'led_meter' && !w) {
+    const { count, pitch, w: sw, d: sd, dia, columns } = q.leds
+    const strip = Math.max(0, count - 1) * Math.abs(pitch || 0)
+    const columnWidth = Array.isArray(columns) ? Math.max(...columns) - Math.min(...columns) : 0
+    w = (sw ?? dia) + (q.orientation === 'horizontal' ? strip : 0) + columnWidth
+    d = (sd ?? dia) + (q.orientation === 'horizontal' ? 0 : strip)
+  }
+  // PLX-CRSS12 records the joint centers only. Use the homologous PLX-1000
+  // footprints for layout previews. Never use those stand-ins for a fit verdict.
+  if ((!good(w) || !good(d)) && ['cue_lever', 'arm_rest', 'arm_clamp'].includes(q.type)) {
+    ;[w, d] = { cue_lever: [12, 19], arm_rest: [9, 9], arm_clamp: [16, 4] }[q.type]
+    estimated.add('w')
+    estimated.add('d')
+  }
+  let h = val(fader ? q.cap.h : face === 'top' ? (q.cover?.h ?? q.h ?? q.protrude) : q.protrude)
+  if (!Number.isFinite(h)) {
+    h = 0
+    estimated.add('h')
+  }
+  return { w: mm(w), d: mm(d), h: mm(h) }
+}
+function faderPose(q, estimated, device) {
+  const s = q.slot,
+    axis = 'x0' in s ? 'x' : 'y'
+  const a = s[axis + '0'],
+    b = s[axis + '1']
+  const center = (a + b) / 2
+  const corrected = device === 'ns4fx' && q.type === 'pitch_fader'
+  // The guide shows a shorter slot than the stroke. The 1200px maker view
+  // spans 902px across the 597 mm body and both slots cover rows 271..432.
+  const length = corrected ? Math.round(((162 * 597) / 902) * 100) / 100 : Math.abs(a - b)
+  const published = [q.travel_mm, q.travel_conf, q.travel].find((x) => good(val(x)))
+  const travel = val(published) ?? length
+  const travelSource =
+    published?.c ?? q.travel_conf?.c ?? q.travel?.c ?? (published ? 'untagged' : 'slot-bound')
+  if (!published || !['drw', 'photo', 'pub'].includes(travelSource)) estimated.add('travel')
+  const cap = Math.max(-travel / 2, Math.min(travel / 2, q[axis] - center))
+  return {
+    ...(corrected
+      ? { slotSource: 'photo', slotTolerance: 1.3, guideSlotLength: mm(Math.abs(a - b)) }
+      : {}),
+    homeDelta: mm(q[axis] - center - cap),
+    axis,
+    travel: mm(travel),
+    travelSource,
+    x: mm(axis === 'x' ? center : s.x),
+    y: mm(axis === 'y' ? center : s.y),
+    sourceX: q.x,
+    sourceY: q.y,
+    slotLength: mm(length),
+    slotWidth: s.w,
+    home: mm(Math.max(0, Math.min(1, 0.5 + (q[axis] - center) / travel))),
+  }
+}
+function controls(device, face, q, template) {
+  const { id, type } = q
+  const { pos, size, h, tol_mm: tol } = q.conf
+  const estimated = new Set()
+  if (pos === 'est') estimated.add('position')
+  if (size === 'est') {
+    estimated.add('w')
+    estimated.add('d')
+  }
+  if (!h || h === 'est') estimated.add('h')
+  const geometry = dimensions(q, face, estimated)
+  const mixed = q.surface !== face
+  const shape = q.shape ?? (q.dia ? 'round' : 'rect')
+  const p = {
+    device: device.id,
+    id,
+    type,
+    style: q.style || template.style || type,
+    name: q.name ?? q.label ?? words(q.id),
+    face,
+    section: q.section ?? (id.includes('.') ? id.split('.')[0] : face),
+    shape,
+    template: template.id,
+    x: face === 'left' ? 0 : face === 'right' ? device.width : q.x,
+    y: face === 'front' ? device.depth : face === 'rear' ? 0 : q.y,
+    z: face === 'top' ? 0 : mm(q.z - device.height),
+    ...geometry,
+    ...(/fader$/.test(type) ? faderPose(q, estimated, device.id) : {}),
+    ...(mixed ? { surface: q.surface } : {}),
+    ...(q.type === 'display' &&
+    good(q.screen?.w) &&
+    good(q.screen?.d) &&
+    [
+      'cdj-3000',
+      'opus-quad',
+      'prime-2',
+      'prime-4-plus',
+      'sc-live-2',
+      'sc-live-4',
+      'sc6000-prime',
+      'xdj-az',
+      'xdj-rx3',
+      'xdj-xz',
+      'rane-seventy-two-mkii',
+    ].includes(device.id)
+      ? { window: { dx: mm(q.screen.x - q.x), dy: mm(q.screen.y - q.y), w: q.screen.w, d: q.screen.d } }
+      : {}),
+    ...(q.type === 'led_meter' &&
+    Array.isArray(q.leds?.columns) &&
+    good(q.leds.pitch) &&
+    ['rane-one', 'rane-seventy', 'reloop-elite'].includes(device.id)
+      ? {
+          array: {
+            x: q.leds.columns.map((x) => mm(x - q.x)),
+            dy: mm(q.leds.y0 - q.y),
+            n: q.leds.count,
+            pitch: q.leds.pitch,
+            w: q.leds.w ?? q.leds.dia,
+            d: q.leds.d ?? q.leds.dia,
+            shape: q.leds.dia ? 'round' : 'rect',
+          },
+        }
+      : {}),
+    ...(q.type === 'led_meter' ? { segments: q.leds.count * (q.leds.columns?.length || 1) } : {}),
+    ...(/fader$/.test(type) &&
+    (q.magnetic === true || /magnetic|magvel|mag four|innofader/i.test([q.name, q.mechanism].join(' ')))
+      ? { contactless: true }
+      : {}),
+    ...(good(q.skirt_dia) ? { skirt: q.skirt_dia } : {}),
+    ...(good(q.hole_dia)
+      ? { cutout: { w: q.hole_dia, d: q.hole_dia, shape: 'round' } }
+      : good(q.hole?.w) && good(q.hole?.d)
+        ? { cutout: { w: q.hole.w, d: q.hole.d, shape: 'rect' } }
+        : {}),
+    ...(face !== 'top' && good(q.opening?.w) && good(q.opening?.hgt)
+      ? { mouth: { w: q.opening.w, d: q.opening.hgt, shape: 'rect' } }
+      : face !== 'top' && good(q.slot?.w) && good(q.slot?.h)
+        ? { mouth: { w: q.slot.w, d: q.slot.h, shape: 'rect' } }
+        : {}),
+    ...(face !== 'top' && (q.flange_w || q.flange_dia || q.flange?.w)
+      ? {
+          flange: {
+            w: q.flange_w ?? q.flange_dia ?? q.flange.w,
+            d: q.flange_dia ?? q.flange?.hgt ?? geometry.d,
+          },
+        }
+      : {}),
+    light: color(q.light),
+    color: color(q.photo_color) ?? color(q.cap_color) ?? color(q.cap?.color),
+    label: typeof q.label === 'string' ? q.label : undefined,
+    capText: typeof q.cap_text === 'string' ? q.cap_text : undefined,
+    confidence: {
+      pos,
+      size,
+      h: h ?? 'unknown',
+      tolerance: { pos: val(tol?.pos), size: val(tol?.size), h: val(tol?.h) },
+    },
+    estimated: [...estimated],
+  }
+  if (
+    ![p.x, p.y, p.z, p.h].every(Number.isFinite) ||
+    !good(p.w) ||
+    !good(p.d) ||
+    typeof p.name !== 'string' ||
+    typeof p.style !== 'string' ||
+    typeof p.section !== 'string' ||
+    (p.axis && (!good(p.travel) || !Number.isFinite(p.home)))
+  ) {
+    throw Error('Invalid part ' + JSON.stringify(p))
+  }
+  return p
+}
+function dimensionsRecord(source) {
+  const published = {},
+    alternatives = {},
+    confidence = {}
+  for (const [key, entry] of Object.entries({
+    width: source.width_mm,
+    depth: source.depth_mm,
+    height: source.height_mm,
+    weightKg: source.weight_kg,
+  })) {
+    const options = [entry].flat().filter((s) => good(val(s)))
+    const selected = options.find((s) => s.c === 'pub') ?? options[0]
+    if (!selected) continue
+    published[key] = val(selected)
+    confidence[key] = selected.c ?? 'untagged'
+    const others = [...new Set(options.map(val))].filter((n) => n !== published[key])
+    if (others.length) alternatives[key] = others
+  }
+  return { ...published, confidence, ...(Object.keys(alternatives).length ? { alternatives } : {}) }
+}
+function compile(dir, id) {
+  const data = read(join(dir, id, 'dossier.json'))
+  if (id === 'rane-performer') alignPerformer(data)
+  const { templates } = read(join(dir, id, 'components.json'))
+  const { measured, published } = data.body
+  const [width, depth] = data.top_panel.size_mm
+  const height = val(measured.top_face_above_desk_mm)
+  if (![width, depth, height].every(good)) throw Error('Invalid body for ' + id)
+  const { identity } = data
+  const device = {
+    id,
+    brand: identity.brand,
+    name: identity.model,
+    kind: category(identity.category),
+    width,
+    depth,
+    height,
+    published: dimensionsRecord(published),
+    source: id === 'rane-performer' ? 'performer-v2' : 'dossier',
+    confidence: {
+      width: measured.top_face_width_mm?.c,
+      depth: measured.top_face_depth_mm?.c,
+      height: measured.top_face_above_desk_mm?.c,
+    },
+    templateCount: templates.length,
+  }
+  const map = new Map()
+  for (const template of templates)
+    for (const part of template.instances) {
+      if (map.has(part)) throw Error('Duplicate template assignment ' + id + ' ' + part)
+      map.set(part, template)
+    }
+  device.parts = faces.flatMap((face) =>
+    (data[face + '_panel']?.controls ?? []).map((q) => {
+      const template = map.get(q.id)
+      if (!template || template.type !== q.type)
+        throw Error('Missing or incompatible template ' + id + ' ' + q.id)
+      map.delete(q.id)
+      return controls(device, face, q, template)
+    }),
+  )
+  if (map.size) throw Error('Missing controls in ' + id)
+  return device
+}
+export function build(dir = resolve(here, '../../device-dossiers')) {
+  const devices = readdirSync(dir)
+    .filter((id) => existsSync(join(dir, id, 'components.json')))
+    .sort()
+    .map((id) => compile(dir, id))
+  const templates = devices.reduce((n, d) => n + d.templateCount, 0)
+  const parts = devices.flatMap((d) => d.parts)
+  if (new Set(parts.map((p) => p.template)).size !== templates) throw Error('Nonunique template ID')
+  return {
+    schema: 1,
+    units: 'mm',
+    counts: { devices: devices.length, templates, parts: parts.length },
+    devices,
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const path = resolve(process.argv[2] ?? 'dist/catalog.json')
+  const catalog = build()
+  mkdirSync(dirname(path), { recursive: true })
+  writeFileSync(path, JSON.stringify(catalog) + '\n')
+  console.log('Component catalog', catalog.counts, path)
+}
