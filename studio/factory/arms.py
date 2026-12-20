@@ -491,11 +491,9 @@ def mechanism(p, q, w, d, h):
     elif (
         t == "button"
         and q["id"] == "deck.start_stop"
-        and S.dev.id in ("plx-1000", "audio-technica-at-lp140xp")
+        and S.dev.id in ("plx-1000", "plx-crss12", "audio-technica-at-lp140xp")
     ):
-        S.cyl(p, 0, 0, 0, w * 0.56, 0.5, S.recess)
-        S.tube(p, 0, 0, 0.35, w * 0.467, w * 0.525, h - 0.65, S.gel("#26aef4"), 72, "Start light")
-        S.cyl(p, 0, 0, 0.32, w * 0.463, h - 0.32, S.steel, 0.68, 88, "Start button")
+        start_key(p, q, w, h)
     elif (
         t == "target_light"
         and q["id"] == "deck.stylus_light"
@@ -681,3 +679,82 @@ def bearing_switch(p, q, w, h):
     for loop in mesh.polygons[-2].loop_indices:
         uv[loop].uv = (0.03, 0.03)
     S.holder("Anti-skate wheel", p, mesh=mesh)["printSurface"] = "integral"
+
+
+def start_key(p, q, w, h):
+    """Three distinct transport caps on the deck plane. Source top renders and p9/p15/p5."""
+    from PIL import ImageFont
+
+    k = S.dev.id
+    silver = k == "plx-1000"
+    dome = k == "audio-technica-at-lp140xp"
+    r = w / 2
+    hole = q["hole_dia"] / 2
+    bezel = hole if dome else q["bezel_dia"] / 2 if silver else q["lit_ring"]["outer_dia"] / 2
+    S.cyl(p, 0, 0, 0.007, bezel + 0.11, 0.204, S.recess, 0.069, 128, "Start reveal")
+    if dome:
+        S.tube(p, 0, 0, 0.182, bezel - 0.47, bezel, 0.43, S.black, 144, "Black bezel")
+    else:
+        color = q["ring"]["light"] if silver else q["lit_ring"]["color"]
+        g = M._Part()
+        g.turn(
+            [
+                (hole, 0.207),
+                (bezel, 0.207),
+                (bezel, 0.46),
+                (bezel - 0.25, 0.68),
+                (hole + 0.13, 0.69),
+                (hole, 0.52),
+            ],
+            S.gel(color),
+            144,
+            ring=True,
+        )
+        S.holder("Start light", p, mesh=g.mesh("Annular diffuser"))
+
+    def paint():
+        # Artwork never emits. Light comes from a separate annular insert.
+        side = 640
+        s = side / w
+        if silver:
+            y, x = np.mgrid[-320:320, -320:320]
+            angle = np.arctan2(y, x)
+            radius = np.hypot(x, y)
+            gray = (
+                187
+                + 13 * np.cos(6 * angle)
+                + 22 * np.cos(angle + 1.23) ** 28
+                + 4 * np.cos(1.54 * radius)
+            )
+            image = Image.fromarray(np.uint8(gray)).convert("RGB")
+        else:
+            image = Image.new("RGB", (side, side), q.get("cap_color", "#202125"))
+        draw = ImageDraw.Draw(image)
+        fg = "#131416" if silver else "#ededee"
+        size, offset = (3.45, 2.28) if silver else (3.0, 2.02) if dome else (2.87, 1.84)
+        face = ImageFont.truetype(
+            "/System/Library/Fonts/Supplemental/Arial Bold.ttf", round(size * s)
+        )
+        for label, y in (("START" if dome else "START/", -offset), ("STOP", offset)):
+            left, top, right, bottom = face.getbbox(label)
+            draw.text(
+                (320 - (right + left) / 2, 320 + y * s - (bottom + top) / 2), label, fg, font=face
+            )
+        if dome:
+            draw.line((320 - 5 * s, 320, 320 + 5 * s, 320), fg, round(0.35 * s))
+        return image
+
+    finish = S.mat(
+        "Transport legend", r=0.29 if silver else 0.46, m=0.67 if silver else 0.05, image=paint
+    )
+    g = M._Part()
+    edge = [(r - 0.19, 0.21), (r, 0.43)]
+    if dome:
+        edge.extend([(r, h - 2.3), (r - 0.17, h - 1.96), (r - 0.45, h - 1.74)])
+        edge.extend(((r - 0.45) * a / 30, h - 1.74 * (a / 30) ** 2) for a in range(29, 0, -1))
+        edge.append((0.21, h))
+    else:
+        edge.extend([(r, h - 0.89), (r - 0.19, h - 0.62), (r - 1.38, h - 0.043), (r - 1.49, h)])
+    g.turn(edge, finish, n=144, seal=True)
+    mesh = g.mesh("Start button", (w, w))
+    S.holder("Start button", p, mesh=mesh)["printSurface"] = "integral"

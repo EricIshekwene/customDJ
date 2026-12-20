@@ -23,6 +23,7 @@ parser.add_argument(
 parser.add_argument(
     "--dial", action="store_true", help="Inspect the installed anti-skate wheel in a separate folder"
 )
+parser.add_argument("--transport", action="store_true", help="Inspect a round turntable start button")
 args = parser.parse_args()
 source = args.source
 folder = args.folder
@@ -115,17 +116,24 @@ def tonearm_closeups():
     from datum import Device
 
     role = "tonearm_dial" if args.dial else "headshell_stand"
-    q = next(t for t in Device(id).deck if t["type"] == role)
+    q = next(
+        t
+        for t in Device(id).deck
+        if (t["id"] == "deck.start_stop" if args.transport else t["type"] == role)
+    )
     oref = bpy.data.objects[q["id"]]
     anchor = oref.matrix_world.translation.copy()
-    if args.dial:
+    if args.dial or args.transport:
         anchor.z += q["h"] - q.get("base_z", 0)
     hit, pt, _, _, obj, _ = s.ray_cast(
         bpy.context.evaluated_depsgraph_get(),
         anchor + Vector((q["dia"] * 0.30 if args.dial else 0, 0, 9)),
         Vector((0, 0, -1)),
     )
-    if args.dial:
+    if args.transport:
+        if not hit or obj.name != "Start button" or abs((pt - anchor).z) > 0.001:
+            raise ValueError(f"Incorrect transport face in {id}")
+    elif args.dial:
         if not hit or obj.name != "Anti-skate wheel" or abs((pt - anchor).z) > 0.001:
             raise ValueError(f"Raised or hidden dial in {id}")
     elif not hit or obj.name != "Key seat floor" or (pt - anchor).z > -8:
@@ -134,7 +142,7 @@ def tonearm_closeups():
     sheet = Image.new("RGB", (cw * 3 + 32, ch + 78), "#e9edf1")
     dr = ImageDraw.Draw(sheet)
     dr.text((12, 9), id.upper() + "   /   " + q["id"], font=font(21), fill="#152c3c")
-    diameter = q["dia"] if args.dial else q["hole_dia"]
+    diameter = q["dia"] if args.dial or args.transport else q["hole_dia"]
     dr.text(
         (sheet.width - 12, 12),
         f"Ø{diameter:g} mm   ·   {digest[:12]}",
@@ -165,14 +173,14 @@ def tonearm_closeups():
     sheet.save(folder / (id + ".jpg"), quality=96)
     print(
         id,
-        "cap deviation" if args.dial else "bore reaches",
+        "cap deviation" if args.dial or args.transport else "bore reaches",
         round((pt - anchor).z, 3),
         "mm",
         flush=True,
     )
 
 
-if args.storage or args.dial:
+if args.storage or args.dial or args.transport:
     tonearm_closeups()
     raise SystemExit(0)
 
