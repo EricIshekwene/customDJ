@@ -868,6 +868,9 @@ def component(face, c):
             box(p, 0, 0, 0.22, w * 0.57, d * 0.70, h, black, 0.34, 0.11, "Slide")
             for i in range(5):
                 box(p, 0, (i - 2) * d * 0.10, h + 0.19, w * 0.49, 0.23, 0.29, poly, 0.1, 0.07, "Rib")
+    elif dev.id == "ddj-rev5" and t == "indicator" and style == "lit_numerals":
+        import cap_print
+        cap_print.transition(p, c, w, d)
     elif t in ("led", "indicator"):
         cyl(p, 0, 0, 0, w * 0.5, 0.25, gel(color(c.get("light"), "#eb8967")))
     else:

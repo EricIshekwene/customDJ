@@ -88,6 +88,16 @@ def compact(p, c, w, d, h):
     Both 400 images show a black SYNC centre with red type inside a ring.
     """
     dev, key = S.dev.id, c["id"].split(".")[-1]
+    if dev == "ddj-rev1" and c.get("lit_bar"):
+        bar = dict(c["lit_bar"], dx=0, dy=0, color=c["light"])
+        strip_key(p, dict(c, style="framed", lit_strip=bar), w, d, h)
+        return True
+    if dev == "ddj-rev5" and key in ("stem_vocal", "stem_melody", "stem_bass", "stem_drums"):
+        # REV5 dossier, manual p. 7 and matching top view. The luminous
+        # section spans the width of a dark key and does not wrap its edges.
+        bar = dict(w=18.0, d=2.5, dx=0, dy=0, color=c["light"])
+        strip_key(p, dict(c, style="rubber", lit_strip=bar, corner_r=0.8), w, d, h, bevel=0.29)
+        return True
     if dev == "ddj-grv6" and c.get("lit_strip"):
         strip_key(p, c, w, d, h)
         return True
@@ -214,11 +224,11 @@ def strip_support(parent, dev, artwork):
     S.uvMap(obj.data, lambda p: ((p.x + tx) / dev.W + 0.5, (p.y + ty) / dev.D + 0.5))
 
 
-def strip_key(p, c, w, d, h):
+def strip_key(p, c, w, d, h, bevel=0.39):
     # Light window offsets are drawing coordinates. +dy points towards
     # the player, so the same sign applies in the downward image axis.
     spec = c["lit_strip"]
-    corner, bevel = c["corner_r"], 0.39
+    corner = c["corner_r"]
     framed = c["style"] == "framed"
     if framed:
         S.box(p, 0, 0, 0.04, w, d, h - 0.17, S.gel(c["light"]), corner, 0.28, "Guide")
@@ -262,3 +272,21 @@ def release(p, c, w, d, h):
              (12.2, 5.0, z)], face.material("Drum release", 0.92), 0.65, 7)
     obj = S.holder("Lever grip", arm, mesh=g.mesh("Lever cap", (12.2, 5.0)))
     obj["printSurface"] = "integral"
+
+
+def transition(p, c, w, d):
+    # Four cells with measured centres on a flush optical window. The
+    # 0.4 mm thickness is estimated. Only 0.06 mm sits above the panel.
+    face = Face(w - 0.08, d - 0.08, "#141519")
+    font = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 120)
+    _, top, _, bottom = font.getbbox("8")
+    font = font.font_variant(size=round(font.size * 2.6 * face.scale / (bottom - top)))
+    for cell in c["leds"]:
+        label = cell["text"]
+        x, y = face.point(cell["x"] - c["x"], 0)
+        left, top, right, bottom = font.getbbox(label)
+        for image in face.surface, face.mask:
+            ImageDraw.Draw(image).text(
+                (x - (left + right) / 2, y - (top + bottom) / 2), label, font=font, fill=c["light"]
+            )
+    button(p, "Beat length window", w, d, -0.34, 0.06, face.material(c["id"], 0.71), 0.18, 0.04)

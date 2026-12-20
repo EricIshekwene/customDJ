@@ -333,6 +333,9 @@ def plate(d):
     if d.id == "rane-seventy":
         import seventy
         marks = list(seventy.marks(marks))
+    if d.id == "ddj-rev5":
+        # Numerals are integral to the four-cell optical window.
+        marks = [m for m in marks if not m.get("id", "").endswith((".bpm_1", ".bpm_2", ".bpm_4", ".bpm_8"))]
     for mark in marks:
         if not isinstance(mark, dict):
             continue
@@ -444,6 +447,13 @@ def plate(d):
             c={**c,'sublabel':None}
         x, y = c["x"], c["y"]
         w, l = size(c)
+        if d.id == "ddj-rev1" and c["id"] in ("mixer.load_1", "mixer.load_2"):
+            # 46 source pixels inward at 3.02 px/mm. The keys themselves
+            # are plain rubber, with LOAD between each key and the encoder.
+            for sign, word in zip((-1, 1), c["side_label"]):
+                if word:
+                    text(x + sign * 15.15, y, word, 3.1, 10.1)
+            continue
         if d.id=="ddj-flx10" and c.get("lit_ring") and c.get("cap") and c["style"]=="transport":
             text(x,y-c["lit_ring"]["outer_dia"]/2-4.85,c.get("label"),3.45,31)
             continue
