@@ -1,5 +1,5 @@
 import {setupArms} from './arms.js'
-import {rotorAngle} from '../web/mechanics.js'
+import {actuator,rotorAngle} from '../web/mechanics.js'
 import {stylePanel,refineMaterial} from './surfaces.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
@@ -173,7 +173,7 @@ function wideDisplay(canvas,engine,side){
  ctx.fillStyle=blue;ctx.fillRect(16,h*.89,(w-32)*frac,5)
 }
 function decorate(o,p,s,engine){
- const part={o,p,angle:o.rotation.y,pose:o.quaternion.clone(),pos:o.position.clone(),cap:null,rotor:null,rocker:null,signals:[]}
+ const part={o,p,actuator:actuator(p,o),angle:o.rotation.y,pose:o.quaternion.clone(),pos:o.position.clone(),cap:null,rotor:null,rocker:null,signals:[]}
  o.userData.slot=p.id
  o.traverse(a=>{
   const n=label(a)
@@ -207,7 +207,18 @@ function decorate(o,p,s,engine){
    a.material=m;s.temp.add(m)
   }
  })
- if(p.role&&/pad|button|lever|switch/.test(p.type)){
+ const assignment=p.src.id.match(/^mixer\.beatfx_ind_ch([1-4])$/)
+ if(assignment&&p.src.device==='ddj-flx10'){
+   part.fxChannel=Number(assignment[1])-1
+   o.traverse(a=>{
+    if(!a.isMesh||!a.material?.emissive)return
+    const m=a.material,dim=m.clone(),glow=m.clone()
+    glow.emissive.set('#2a86ff');glow.emissiveIntensity=1.8
+    dim.emissiveIntensity=0;dim.color.multiplyScalar(.16)
+    part.signals.push([a,m,glow,dim]);s.temp.add(glow);s.temp.add(dim)
+   })
+ }
+ if(!part.actuator&&p.role&&/pad|button|lever|switch/.test(p.type)){
    o.traverse(a=>{
      if(!a.isMesh||!a.material?.emissive||Array.isArray(a.material))return
      const m=a.material
@@ -337,18 +348,23 @@ export function assembly(d,assets,engine){
     for(const [o,base,amount,axis='y'] of s.layers)o.position[axis]=base+amount*split
   }
   const active=Object.fromEntries(engine.sides.map(k=>[k,engine.state(k)])),master=engine.outputMeters()
-  for(const {o,p,cap,pose,rotor,rocker,signals} of s.parts.values()){
+  const fx=engine.fxState?.()
+  s.animating=false
+  for(const {o,p,cap,pose,rotor,rocker,signals,fxChannel,actuator} of s.parts.values()){
    const resolved=bankRole(p.role,engine.banks),side=active[sideOf(resolved)]||active.L
    if(rocker&&resolved.startsWith('mixer.fx_paddle_')&&!rocker.userData.gripped)rocker.rotation.x=play&&engine.lit?.(resolved)?-.21:0
-   if(signals.length){
+   if(fxChannel!=null&&fx){
+     for(const [a,stock,light,dim] of signals)a.material=!play?stock:fx.active[fxChannel]?light:fx.assigned[fxChannel]?stock:dim
+   }else if(signals.length){
      const bank=resolved.startsWith('bank.')?resolved.split('.'):null
      const pad=resolved.match(/\.pad_([1-8])$/)?.[1]
      const on=play&&(resolved.endsWith('.start_stop')?side.playing:resolved.endsWith('.loop_on')?side.loop:pad?side.hot===Number(pad):bank?engine.banks[bank[1]]===bank[2]:engine.lit?.(resolved))
-     const off=play&&((pad&&side.cues?.[Number(pad)-1]==null)||bank&&bank[2]!=='toggle'&&!on)
+     const off=play&&((pad&&side.padMode!=='jump'&&side.cues?.[Number(pad)-1]==null)||bank&&bank[2]!=='toggle'&&!on)
      for(const [a,stock,light,dim] of signals)a.material=on?light:off?dim:stock
    }
    if(rotor)rotor.rotation.y=p.role?-rotorAngle(p,side):0
    const val=engine.value(resolved)
+   if(actuator?.tick(play,val,engine.lit?.(resolved),side.brake,dt))s.animating=true
    if(cap&&p.axis){
     const v=play&&p.role?(p.role.includes('fader_ch')?1-val:val):p.home??.5
     cap.position[p.axis==='x'?'x':'z']=(v-.5)*(p.travel||0)
@@ -357,7 +373,6 @@ export function assembly(d,assets,engine){
      if(play)o.rotateY(resolved.endsWith('.motor')?(side.motor?-.67:0):(.5-val)*4.74)
    }
   }
-  s.animating=false
   if(play&&!split)for(const arm of s.arms)if(arm.update(play,active,dt??1/60))s.animating=true
   for(const [m,stock,[,,id,l,i]] of s.lights){
     const channel=sides[Number(id?.match(/^ch([1-4])_meter/)?.[1])-1]

@@ -10,17 +10,24 @@ export const prefix=k=>({L:'deck_left.',R:'deck_right.',C:'deck_c.',D:'deck_d.'}
 export const sideOf=role=>sides.find(k=>role?.startsWith(prefix(k)))||'L'
 export const tag=k=>'ABCD'[sides.indexOf(k)]
 export const bankRole=(r,banks)=>{
- if(banks?.linkMixer&&/^mixer\.(?:cue_ch|fader_ch|ch)[12](?:_|$)/.test(r)){
+ if(banks?.linkMixer&&/^mixer\.(?:cue_ch|fader_ch|xf_assign_ch|ch)[12](?:_|$)/.test(r)){
    return r.replace(/ch([12])/,(_,n)=>'ch'+(sides.indexOf(banks[n==='1'?'L':'R'])+1))
  }
  const side=sideOf(r)
  return banks?.[side]&&r.startsWith(prefix(side))?prefix(banks[side])+r.substring(prefix(side).length):r
 }
 const deckFunctions={speed_33:'33⅓ rpm',speed_45:'45 rpm',motor:'Motor power',motor_off:'Motor stop',brake:'Brake time',brake_step:'Change brake time',start_stop:'Play / pause',cue:'Cue',pitch_fader:'Tempo',jog:'Jog',sync:'Sync',loop_on:'Loop',loop_half:'Half loop',loop_double:'Double loop',beat_jump_back:'Beat back',beat_jump_fwd:'Beat forward',range:'Range',pitch_bend_minus:'Bend −',pitch_bend_plus:'Bend +',screen:'Track screen',pads:'Pad screen'}
+Object.assign(deckFunctions,{
+ loop_in:'Loop in / halve',loop_out:'Loop out / double',beat_loop_4:'4 beat loop',beat_loop_8:'8 beat loop',
+ slip:'Slip',slip_reverse:'Slip reverse',quantize:'Quantize',tempo_reset:'Tempo reset',jog_feel:'Jog weight',
+ call_back:'Previous cue / loop',call_fwd:'Next cue / loop',memory:'Store cue / loop',delete_memory:'Delete memory',
+ hot_cue:'Hot cue mode',beat_jump_mode:'Beat jump mode',page_back:'Previous pad page',page_fwd:'Next pad page',
+})
 for(let i=1;i<=8;i++)deckFunctions['pad_'+i]='Hot cue '+i
 export const roles={'':'Visual only','mixer.main_level':'Master level','mixer.crossfader':'Crossfader','mixer.screen':'Mixer display'}
 for(const [i,s] of sides.entries()){
  const deck=tag(s)
+ roles['mixer.xf_assign_ch'+(i+1)]=deck+' · Crossfader side'
  roles['mixer.cue_ch'+(i+1)]=deck+' · Headphone cue'
  for(const [k,v] of Object.entries(deckFunctions))roles[prefix(s)+k]=deck+' · '+v
  roles['mixer.fader_ch'+(i+1)]=deck+' · Channel level'
@@ -29,14 +36,17 @@ for(const [i,s] of sides.entries()){
 for(const side of ['L','R'])for(const next of [side,side==='L'?'C':'D','toggle']){
  roles['bank.'+side+'.'+next]=(side==='L'?'Left':'Right')+' layer · '+(next==='toggle'?'Switch decks':'Deck '+tag(next))
 }
-for(const [i,effect] of ['Echo','Recycler','Scale down','Reverb','Matrix','Echo out','Back spin','Flanger','Vinyl brake','Phaser','Riser'].entries())roles['mixer.main_fx_'+(i+1)]='Effect · '+effect
-for(const [i,effect] of ['Filter','Filter roll','Noise','Flanger'].entries()){
+for(const [i,effect] of ['Echo','Recycler','Scale down','Reverb','Matrix','Echo out','Back spin','Flanger','Vinyl brake','Phaser','Riser','Low Cut Echo','Multi Tap','Spiral','Trans','Enigma Jet','Stretch','Slip Roll','Roll','Mobius Saw','Mobius Tri'].entries())roles['mixer.main_fx_'+(i+1)]='Effect · '+effect
+for(const [i,effect] of ['Filter','Filter roll','Noise','Flanger','Space','Dub Echo','Crush','Pitch'].entries()){
  roles['mixer.chfx_sel_'+(i+1)]='Channel effect · '+effect
- roles['mixer.fx_assign_ch'+(i+1)]='FX assign · '+'ABCD'[i]
+ if(i<4)roles['mixer.fx_assign_ch'+(i+1)]='FX assign · '+'ABCD'[i]
 }
 for(const [id,label] of Object.entries({fx_on:'On / off',fx_select:'Next effect',beat_left:'Shorter beat',beat_right:'Longer beat',fx_depth:'Depth',fx_parameter:'Parameter',fx_beat:'Beat time',fx_paddle_left:'Left paddle',fx_paddle_right:'Right paddle'}))roles['mixer.'+id]='FX · '+label
 for(const [k,v] of Object.entries({cue_level:'Level',cue_mix:'Cue / master',cue_crossfader:'Channel blend',master_cue:'Master cue',split_cue:'Split cue'}))roles['mixer.'+k]='Headphones · '+v
-export const continuous=r=>/^mixer\.(?:cue_(?:level|mix|crossfader)$|main_level|ch[1-4]_|crossfader|fader_ch|fx_(?:depth|parameter|beat)$)|pitch_fader$|\.brake$/.test(r)
+roles['mixer.quantize']='Quantize all decks'
+roles['mixer.fx_rotary']='Beat FX selector'
+roles['mixer.fx_route']='Beat FX output'
+export const continuous=r=>/^mixer\.(?:cue_(?:level|mix|crossfader)$|main_level|ch[1-4]_|crossfader|fader_ch|fx_(?:depth|parameter|beat|rotary|route)$)|pitch_fader$|\.(?:brake|jog_feel)$/.test(r)
 // Push encoders keep the continuous roles for custom mappings. Only verified
 // press-to-loop models also offer the loop button action.
 function loopSwitch(p){
@@ -84,12 +94,36 @@ export function mapping(p,d,forced){
  if(/^(?:deck(?:_left|_right)?\.speed_|transport\.rpm_)(33|45)$/.test(k))return use+'speed_'+k.slice(-2)
  if(k==='deck.motor_off')return use+'motor_off'
  if(k==='transport.motor'||k==='deck.motor'||k==='deck.power'&&d.kind==='turntable')return use+'motor'
+ const xf=k.match(/^(?:(?:front|mixer)\.xf_assign_(?:ch)?([1-4])|(?:mixer\.)?ch([1-4])\.xf_assign)$/)
+ if(xf&&t==='switch')return 'mixer.xf_assign_ch'+(xf[1]||xf[2])
  const monitor=monitorRole(k,t,d)
  if(monitor)return monitor
  if(t==='knob'&&(/^(?:right\.master_vol|left\.master_level|deck_right\.master_gain)$/.test(k)||d.id==='reloop-mixon-8-pro'&&k==='mixer.volume'))return 'mixer.main_level'
  if(p.face!=='top'||/^(?:trs|bt|midi|link|vt)\.|^mixer\.trs_|hp_cue|headphone/.test(k))return ''
  if(/jog_wheel|^jog$|turntable_platter|^platter$/.test(t))return use+'jog'
  if(loopSwitch(p))return use+'loop_on'
+ if(d.id==='ddj-flx10'){
+   if(k==='fx.beat_fx_select')return 'mixer.fx_rotary'
+   if(k==='fx.beat_fx_ch')return 'mixer.fx_route'
+ }
+ if(t==='knob'&&tail==='jog_feel')return use+'jog_feel'
+ if(t==='button'){
+   if(k==='screen.deck_quantize')return 'mixer.quantize'
+   if(k==='loop.in'||k==='loop.out')return use+'loop_'+tail
+   if(k==='loop.beat4'||k==='loop.beat8')return use+'beat_loop_'+tail.at(-1)
+   if(k==='media.slip'||k==='media.quantize')return use+tail
+   if(/^deck(?:_left|_right)?\./.test(k)){
+     if(d.id==='rane-system-one'&&/^loop_(in|out)$/.test(tail))return use+(tail==='loop_in'?'loop_half':'loop_double')
+     if(tail==='slip_rev')return use+'slip_reverse'
+     if(tail==='in_cue')return use+'loop_in'
+     if(tail==='out')return use+'loop_out'
+     if(tail==='loop_cutter')return use+'beat_loop_4'
+     if(tail==='delete')return use+'delete_memory'
+     if(tail==='call_prev'||tail==='call_next')return use+(tail==='call_prev'?'call_back':'call_fwd')
+     if(tail==='beat_jump'&&d.id==='ddj-grv6')return use+'beat_jump_mode'
+     if(/^(?:loop_in|loop_out|beat_loop_[48]|slip|slip_reverse|quantize|tempo_reset|call_back|call_fwd|memory|hot_cue|beat_jump_mode|page_back|page_fwd)$/.test(tail))return use+tail
+   }
+ }
  if(/display|screen/.test(t)){
    if(/pad/.test(k))return use+'pads'
    if(/fx/.test(k)||d.id==='reloop-elite'&&tail==='oled'||d.id==='rane-seventy'&&k==='display')return 'mixer.screen'
@@ -135,6 +169,10 @@ export function mapping(p,d,forced){
    }
    if(/^(beat_fx|fx)\.on_off$/.test(k))return 'mixer.fx_on'
    if(/^(?:beat_fx\.)?beat_(left|right)$|^fx\.beat_(back|fwd)$/.test(k))return 'mixer.beat_'+(/back|left/.test(k)?'left':'right')
+   if(k==='mixer.scfx_space'||k==='scfx.space')return 'mixer.chfx_sel_5'
+   if(/^(?:mixer\.scfx_(?:decho|dub_echo)|scfx\.(?:dub|dub_echo))$/.test(k))return 'mixer.chfx_sel_6'
+   if(k==='mixer.scfx_crush'||k==='scfx.crush')return 'mixer.chfx_sel_7'
+   if(k==='mixer.scfx_pitch'||k==='scfx.pitch')return 'mixer.chfx_sel_8'
    if(k==='mixer.scfx_noise'||k==='scfx.noise')return 'mixer.chfx_sel_3'
    if(k==='mixer.scfx_filter'||k==='scfx.filter')return 'mixer.chfx_sel_1'
    if(/^beat_fx\.ch_select_[1-4]$/.test(k))return 'mixer.fx_assign_ch'+k.at(-1)
@@ -194,7 +232,6 @@ export function mapping(p,d,forced){
  if(/^cue(_button)?$/.test(tail))return use+'cue'
  if(/^(auto_loop|beat_loop|loop_on|loop_on_off|reloop|reloop_exit|four_beat|loop)$/.test(tail))return use+'loop_on'
  if(tail==='tempo_range'||k==='pitch.range_x2')return use+'range'
- if(d.id==='rane-system-one'&&/^loop_(in|out)$/.test(tail))return use+(tail==='loop_in'?'loop_half':'loop_double')
  if(d.id==='djcontrol-inpulse-200-mk2'&&/^(half|double)$/.test(tail))return use+'loop_'+tail
  if(tail==='pitch_bend_down'||tail==='bend_minus')return use+'pitch_bend_minus'
  if(tail==='pitch_bend_up'||tail==='bend_plus')return use+'pitch_bend_plus'

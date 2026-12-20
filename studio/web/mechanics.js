@@ -73,6 +73,7 @@ export class Wheel {
     this.angle = 0
     this.rpm = BASE_RPM
     this.brake = profile.brake
+    this.feel = 0.5
     this.jogAngle = 0
     this.jogSpeed = 0
   }
@@ -134,7 +135,7 @@ export class Wheel {
     this.angle = wrap(this.angle + m.distance * OMEGA)
     this.speed = m.next
     if (this.jogSpeed !== 0) {
-      const drag = ramp(this.jogSpeed, 0, 0.06, dt)
+      const drag = ramp(this.jogSpeed, 0, 0.09 - 0.06 * this.feel, dt)
       this.jogAngle = wrap(this.jogAngle + drag.distance * OMEGA)
       this.jogSpeed = drag.next
     }
@@ -183,7 +184,8 @@ export class Wheel {
     this.speed = 0
     this.jogSpeed = 0
     const dt = clamp(now - (this.lastMove ?? now), 0.008, 0.05)
-    this.releaseSpeed = clamp(radians / (dt * OMEGA), -3, 3)
+    const limit = Math.min(3, 0.18 / (0.09 - 0.06 * this.feel))
+    this.releaseSpeed = clamp(radians / (dt * OMEGA), -limit, limit)
     this.lastMove = now
   }
   release(now) {
@@ -198,4 +200,83 @@ export class Wheel {
     this.jogSpeed = this.speed = 0
     this.releaseSpeed = 0
   }
+}
+
+// Apply motion to the actuator children, keeping the recess, bezel and
+// mounting hardware stationary. Coordinates are local millimetres. A user
+// may put the same control on a different panel or rotate the assembly.
+export function actuator(part, root) {
+  const stick = part.type === 'joystick'
+  const slide = part.type === 'switch' && /slide/.test(part.style)
+  if (!part.role || (!stick && !slide)) return null
+  const meshes = root.children.filter((o) => o.isMesh)
+  const legacy = part.src?.device === 'rane-performer'
+  const moving = meshes.filter((o) =>
+    stick
+      ? o.position.y > (legacy ? 0.1 : part.h * 0.24)
+      : legacy
+        ? o.position.y >= 0
+        : /^(Slide|Rib)(\.|$)/.test(o.userData.name || o.name),
+  )
+  if (!moving.length) return null
+  const pose = moving.map((o) => ({ node: o, base: o.position.clone(), rotation: o.quaternion.clone() }))
+  const pivot = Math.min(...pose.map((p) => p.base.y))
+  let travel = 0
+  if (slide) {
+    // Derive travel from the actual cutout and cap rather than assuming the
+    // published width belongs to the opening.
+    const width = (o) => {
+      o.geometry.computeBoundingBox()
+      const b = o.geometry.boundingBox
+      return (b.max.x - b.min.x) * o.scale.x
+    }
+    const shell = meshes.filter((m) => !moving.includes(m))
+    const aperture = shell.length ? Math.max(...shell.map(width)) : part.w
+    travel = Math.max(0, (aperture - Math.max(...moving.map(width))) * 0.92)
+  }
+  const motion = {
+    type: stick ? 'stick' : 'switch',
+    moving,
+    travel,
+    amount: 0,
+    grip: null,
+    tick(play, value, lit, brake, dt = 1 / 60) {
+      if (!play) {
+        this.amount = 0
+        this.last = null
+        this.grip = null
+      } else if (slide) {
+        this.amount =
+          part.role === 'mixer.split_cue'
+            ? lit
+              ? 1
+              : -1
+            : part.role.endsWith('.brake_step')
+              ? brake < 0.75
+                ? -1
+                : brake > 2
+                  ? 1
+                  : 0
+              : 2 * value - 1
+      } else {
+        if (this.grip !== null) this.amount = clamp(this.grip, -1, 1)
+        else if (this.last != null && value !== this.last) this.amount = Math.sign(value - this.last)
+        else this.amount *= Math.exp(-dt * 17)
+        this.last = value
+        if (Math.abs(this.amount) < 0.005) this.amount = 0
+      }
+      for (const { node, base, rotation } of pose) {
+        node.position.copy(base)
+        node.quaternion.copy(rotation)
+        if (stick) {
+          const a = -this.amount * 0.23,
+            h = base.y - pivot
+          node.position.set(base.x - h * Math.sin(a), pivot + h * Math.cos(a), base.z)
+          node.rotateZ(a)
+        } else node.position.x += this.amount * travel * 0.5
+      }
+      return stick && this.grip == null && this.amount !== 0
+    },
+  }
+  return motion
 }

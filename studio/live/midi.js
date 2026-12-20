@@ -31,7 +31,7 @@ export function decodeMidi(bytes) {
 export function controlKind(p) {
   const r = p?.role
   if (!r || !Object.hasOwn(roles, r) || /(?:\.screen|\.pads)$/.test(r)) return null
-  if (/\.pitch_bend_(minus|plus)$/.test(r)) return 'nudge'
+  if (/\.(?:pitch_bend_(minus|plus)|slip_reverse)$/.test(r)) return 'nudge'
   if (/^mixer\.fx_paddle_(left|right)$/.test(r)) return 'paddle'
   return r.endsWith('.jog') ? 'jog' : continuous(r) ? 'value' : 'press'
 }
@@ -253,7 +253,13 @@ export function createMidi({
       motion.set(m.id, state)
     }
     let acted = false
-    if (m.mode === 'hold') {
+    if (
+      m.mode === 'hold' ||
+      (m.mode === 'button' &&
+        /\.pad_[1-8]$/.test(role) &&
+        engine.hold &&
+        (state.held || engine.state?.(sideOf(role))?.slip))
+    ) {
       const down = !!event.value
       if (down !== !!state.held) {
         state.held = down

@@ -44,19 +44,56 @@ function installStyles() {
 
 export function addCueControls(deck, side, label, engine, changed, toast) {
   installStyles()
-  const el = shell(deck, 'Hot cues')
+  const el = shell(deck, 'Cues and loops')
   const summary = el.querySelector('small')
   el.insertAdjacentHTML(
     'beforeend',
-    `<div class="djr"><select aria-label="${label} hot cue action"><option>Trigger</option><option>Store</option><option>Clear</option></select></div><div class="dj-pad"></div><div class="dj-help">An empty pad stores the current position. Shift-click to replace a cue. Option-Shift-click clears it.</div>`,
+    `<div class="djr"><button data-action="hot_cue">Hot cue</button><button data-action="beat_jump_mode">Beat jump</button></div>
+    <div class="djr"><button data-action="page_back" aria-label="Previous pad page">A–H</button><button data-action="page_fwd" aria-label="Next pad page">I–P</button><select aria-label="${label} hot cue action"><option>Trigger</option><option>Store</option><option>Clear</option></select></div>
+    <div class="dj-pad"></div>
+    <div class="dj-help" data-pad-help></div>
+    <div class="djr"><button data-action="loop_in">In</button><button data-action="loop_out">Out</button><button data-action="loop_on">Loop</button></div>
+    <div class="djr"><button data-action="slip">Slip</button><button data-action="quantize">Quantize</button></div>
+    <div class="dj-help" data-memory></div>
+    <div class="djr"><button data-action="call_back" aria-label="Previous memory">‹</button><button data-action="store">Save</button><button data-action="remove">Clear</button><button data-action="call_fwd" aria-label="Next memory">›</button></div>`,
   )
   const mode = el.querySelector('select')
+  const prefix = { L: 'deck_left.', R: 'deck_right.', C: 'deck_c.', D: 'deck_d.' }[side]
+  const memory = el.querySelector('[data-memory]')
+  const help = el.querySelector('[data-pad-help]')
+  const actions = [...el.querySelectorAll('[data-action]')]
+  for (const btn of actions) {
+    btn.type = 'button'
+    btn.onclick = () => {
+      const key = btn.dataset.action
+      if (key === 'store' || key === 'remove') {
+        const storing = key === 'store'
+        const ok = storing ? engine.storeMemory(side) : engine.deleteMemory(side)
+        toast(
+          ok
+            ? storing
+              ? 'Cue or loop saved'
+              : 'Memory cleared'
+            : storing
+              ? 'This track has 10 memories. Clear one to add another.'
+              : 'Recall a memory first.',
+        )
+      } else engine.press(prefix + key)
+      mode.selectedIndex = 0
+      changed()
+    }
+  }
   const pads = Array.from({ length: 8 }, (_, i) => {
     const n = i + 1
     const btn = document.createElement('button')
     btn.type = 'button'
     btn.innerHTML = '<b>' + n + '</b><span></span>'
     btn.onclick = (e) => {
+      if (engine.state(side).padMode === 'jump') {
+        engine.press(prefix + 'pad_' + n)
+        changed()
+        return
+      }
       const action = e.shiftKey ? (e.altKey ? 'Clear' : 'Store') : mode.value
       if (action === 'Clear') engine.clearHot(side, n)
       else if (action === 'Store') engine.setHot(side, n)
@@ -73,23 +110,64 @@ export function addCueControls(deck, side, label, engine, changed, toast) {
     active = -1,
     lastId = ''
   return (state) => {
-    const id = engine.tracks[side].cueId
+    const jump = state.padMode === 'jump'
+    const id = [
+      engine.tracks[side].cueId,
+      state.padMode,
+      state.padLabels?.join(','),
+      state.loop,
+      state.loopIn,
+      state.memoryIndex,
+      state.memoryCount,
+      state.slip,
+      state.quantize,
+    ].join('|')
     if (version === state.cueVersion && active === state.hot && id === lastId) return
     version = state.cueVersion
     active = state.hot
     lastId = id
-    text(summary, state.cues.filter(Number.isFinite).length + ' / 8')
+    mode.hidden = jump
+    const page = state.cuePage ? 'I–P' : 'A–H'
+    text(summary, jump ? 'Beat jump' : page + ' · ' + state.cues.filter(Number.isFinite).length + ' / 8')
+    text(
+      memory,
+      'Cue and loop memory · ' +
+        state.memoryCount +
+        ' / 10' +
+        (state.memoryIndex == null ? '' : ' · #' + (state.memoryIndex + 1)),
+    )
+    text(
+      help,
+      jump
+        ? 'Jump by the beat count on each pad. Change page to double or halve the steps.'
+        : 'An empty pad saves the current position or active loop. Shift-click to replace and Option-Shift-click to clear.',
+    )
+    for (const btn of actions) {
+      const key = btn.dataset.action
+      if (key === 'page_back') text(btn, jump ? 'Smaller' : 'A–H')
+      if (key === 'page_fwd') text(btn, jump ? 'Larger' : 'I–P')
+      if (key === 'loop_in') text(btn, state.loop ? 'Half' : 'In')
+      if (key === 'loop_out') text(btn, state.loop ? 'Double' : 'Out')
+      if (key === 'loop_on') text(btn, state.loop ? 'Exit' : 'Loop')
+      if (key === 'remove') btn.disabled = !state.memoryCount
+      if (!['store', 'remove', 'call_back', 'call_fwd'].includes(key))
+        pressed(btn, key === 'loop_on' ? state.loop : engine.lit(prefix + key))
+    }
     state.cues.forEach((point, i) => {
       const { btn, time } = pads[i]
       const set = Number.isFinite(point)
       const stamp = set
         ? Math.floor(point / 60) + ':' + String(Math.floor(point % 60)).padStart(2, '0')
         : 'Empty'
-      text(time, stamp)
-      btn.style.borderTopColor = set ? cues[i] : 'var(--border)'
-      btn.title = label + ' · Cue ' + (i + 1) + ' · ' + (set ? point.toFixed(2) + ' s' : 'Empty')
+      const pad = state.padLabels[i]
+      text(btn.querySelector('b'), pad)
+      text(time, jump ? 'Beat' : state.hotLoopSpans[i] ? '↻ ' + stamp : stamp)
+      btn.style.borderTopColor = jump || set ? cues[i] : 'var(--border)'
+      btn.title = jump
+        ? label + ' · Jump ' + pad + ' beats'
+        : label + ' · Cue ' + pad + ' · ' + (set ? point.toFixed(2) + ' s' : 'Empty')
       btn.setAttribute('aria-label', btn.title)
-      pressed(btn, i + 1 === state.hot)
+      pressed(btn, !jump && i + 1 === state.hot)
     })
   }
 }

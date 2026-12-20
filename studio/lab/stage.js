@@ -189,6 +189,7 @@ export function createStage(db,engine,api){
   if(drag?.timer)clearTimeout(drag.timer)
   if(drag?.kind==='jog')engine.release(drag.side)
   if(drag?.kind==='move')drag.target.o.position.copy(drag.target.pos)
+  if(drag?.target?.actuator)drag.target.actuator.grip=null
   if(drag?.target?.rocker){drag.target.rocker.rotation.x=0;delete drag.target.rocker.userData.gripped}
   drag=null;changed()
  }
@@ -229,9 +230,9 @@ export function createStage(db,engine,api){
    return
   }
   if(editCue){
-   const num=Number(role.slice(-1))
+   const num=Number(role.slice(-1)),page=engine.state(side).cuePage??0
    if(e.altKey)engine.clearHot(side,num);else engine.setHot(side,num)
-   changed();api.toast('Deck '+tag(side)+' · Cue '+num+(e.altKey?' cleared':' saved'));return
+   changed();api.toast('Deck '+tag(side)+' · Cue '+String.fromCharCode(64+num+8*page)+(e.altKey?' cleared':' saved'));return
   }
   const interact=playing&&!nav.locked&&!e.altKey&&p
   const kind=pan?'pan':moving&&p&&(p.face==='top'||d.custom)&&!e.altKey&&!splitGoal?'move':interact?(target.pickup&&!role?'arm':role.endsWith('.jog')?'jog':role&&continuous(role)?'adjust':'press'):'orbit'
@@ -242,6 +243,7 @@ export function createStage(db,engine,api){
   }
   if(kind==='press'&&engine.hold&&(/\.(pitch_bend_(minus|plus)|slip_reverse)$/.test(role)||(/\.pad_[1-8]$/.test(role)&&engine.state(side).playing&&engine.state(side).slip&&engine.state(side).padMode==='hot'))){
     drag.held=engine.hold(role,true)!==false
+    if(!drag.held)return
     drag.target.o.position.copy(drag.target.pos);drag.target.o.translateY(-Math.min(1,(p.h||2)*.36))
     changed()
   }
@@ -288,6 +290,11 @@ export function createStage(db,engine,api){
   }else if(kind==='adjust'){
     const {p,o}=target
     let delta=-dy/120
+    if(target.actuator?.type==='stick'){
+     const amount=Math.abs(dx)>Math.abs(dy)?dx:-dy
+     target.actuator.grip=clamp(amount/20,-1,1)
+     delta=amount/110
+    }
     if(p.axis){
      const a=o.getWorldPosition(new V()),u=p.axis==='x'?new V(p.travel,0,0):new V(0,0,p.travel)
      const b=a.clone().add(u).project(camera)
@@ -321,6 +328,10 @@ export function createStage(db,engine,api){
    else engine.press(arm.role())
    cancel();return
   }
+  if(kind==='adjust'&&!moved&&target.actuator?.type==='stick'){
+    const h=point(e,target.o.position.y+target.p.h)
+    engine.set(role,drag.start+(h&&h.x<target.o.position.x?-.2:.2))
+  }
   if(kind==='adjust'&&!moved&&target.p.axis&&target.p.travel){
     const {p,o}=target
     const h=point(e,o.position.y+(p.h||0))
@@ -333,8 +344,13 @@ export function createStage(db,engine,api){
   if(held||moved||kind==='jog'||kind==='pan'||kind==='adjust')return
   if(kind==='press'){
    if(target.toggleLamp&&!role){api.toast(target.toggleLamp()?'Stylus light raised':'Stylus light lowered');changed();return}
+   if(/(\.screen|\.pads)$/.test(role)){api.toast('Live display · Use the deck controls to change it');return}
    if(!role||!engine.press(role)){api.toast(target.rocker?'Paddle motion preview · Effects not routed':'No transport action assigned');return}
    if(role.startsWith('bank.'))api.toast('Deck '+tag(engine.banks[role.split('.')[1]])+' selected')
+   if(target.actuator){
+     if(role.startsWith('mixer.xf_assign_ch'))api.toast(roles[role]+' · '+['Left','Through','Right'][engine.value(role)*2])
+     changed();return
+   }
    const o=target.o
    o.position.copy(target.pos);o.translateY(-Math.min(.82,(target.p.h||2)*.32))
    clearTimeout(target.timer);target.timer=setTimeout(()=>{o.position.copy(target.pos);changed()},110)

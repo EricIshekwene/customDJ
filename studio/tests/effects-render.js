@@ -17,6 +17,11 @@ async function render(id, color) {
     engine.hold('mixer.fx_paddle_left', true)
   }
   engine._activate()
+  if (color) {
+    // Repeated live adjustments must be valid on a running processor.
+    engine.set('mixer.ch1_fx', 0.2)
+    engine.set('mixer.ch1_fx', 0.085)
+  }
   const input = ctx.createBuffer(2, n, rate)
   for (let c = 0; c < 2; c++) {
     const raw = input.getChannelData(c)

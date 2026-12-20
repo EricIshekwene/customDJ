@@ -1,6 +1,19 @@
+import { deckAction, deckLit, remember, triggerPad, startLoop } from './actions.js'
+import {
+  beginSlip,
+  resumeSlip,
+  slipClock,
+  gridOrigin,
+  loopUntil,
+  snapped,
+  padLabels,
+  reverseTime,
+  reverseOff,
+  reverseOn,
+} from './performance.js'
 import { Wheel, layoutProfiles, wheelProfile, OMEGA as RPM } from './mechanics.js'
 import { MonitorRack, trimGain } from './monitor.js'
-import { EffectsRack, effectsBus } from './effects.js'
+import { EffectsRack, effectsBus, beatOrder, routes } from './effects.js'
 import { restoreCues, storeCues } from './cues.js'
 // Two or four decks. The same sample data feeds the turntables, overview and OLEDs.
 // Decode happens on this device. No audio, metadata or filenames are sent anywhere.
@@ -211,6 +224,7 @@ function analyze(track) {
     const reliable = best > 0.11 && len > 550 && totalSq * len > 1.01 * total * total
     track.bpm = reliable ? Math.round(tempo * 10) / 10 : 120
     track.estimated = reliable ? 'estimate' : 'fallback'
+    track.grid = gridOrigin(onsets, sr / step, track.bpm)
   }
   return restoreCues(
     Object.assign(track, {
@@ -229,6 +243,15 @@ function analyze(track) {
       range: 0.1,
       cue: 0,
       beats: 4,
+      autoBeats: 4,
+      inPoint: null,
+      loopLength: null,
+      slip: false,
+      quantize: false,
+      tempoLock: false,
+      shadow: null,
+      padMode: 'hot',
+      jumpPage: 0,
       loop: false,
       loopStart: 0,
       hot: 0,
@@ -288,8 +311,13 @@ export class DeckEngine {
       this.tracks.C = analyze(pattern(false, true))
       this.tracks.D = analyze(pattern(true, true))
     }
+    for (const side of this.sides) this.tracks[side].pitchId = prefix(side) + 'pitch_fader'
     this.values = {
       'mixer.main_level': 0.75,
+      'mixer.xf_assign_ch1': 0,
+      'mixer.xf_assign_ch2': 1,
+      'mixer.xf_assign_ch3': 0,
+      'mixer.xf_assign_ch4': 1,
       'mixer.cue_mix': 0,
       'mixer.cue_level': 0.45,
       'mixer.cue_crossfader': 0.5,
@@ -345,6 +373,10 @@ export class DeckEngine {
     })
   }
   value(id) {
+    if (id === 'mixer.fx_rotary')
+      return Math.max(0, beatOrder.indexOf(this.effects.selection + 1)) / (beatOrder.length - 1)
+    if (id === 'mixer.fx_route')
+      return Math.max(0, routes.indexOf(this.effects.destination)) / (routes.length - 1)
     return this.values[id] ?? 0.5
   }
   _mix(initial = false) {
@@ -379,14 +411,22 @@ export class DeckEngine {
       adjust(b.lp.frequency, 20000 * Math.pow(0.004, Math.max(0, -f)))
       adjust(b.hp.frequency, 18 * Math.pow(500, Math.max(0, f)))
       adjust(b.fader.gain, v('fader_ch' + (i + 1)))
-      adjust(b.cross.gain, Math.cos(((i % 2 ? 1 - v('crossfader') : v('crossfader')) * Math.PI) / 2))
+      const route = v('xf_assign_ch' + (i + 1))
+      adjust(
+        b.cross.gain,
+        route === 0.5
+          ? 1
+          : Math.cos(((route === 1 ? 1 - v('crossfader') : v('crossfader')) * Math.PI) / 2),
+      )
     })
   }
   mechanicsLayout(parts) {
     const profiles = layoutProfiles(parts)
+    this.fxKnob = parts.some((p) => p.role === 'mixer.fx_rotary')
     for (const side of this.sides) {
       const t = this.tracks[side],
         profile = profiles[side] ?? wheelProfile()
+      t.flx = profile.device === 'ddj-flx10'
       if (t.wheel.profile.device === profile.device && t.wheel.profile.kind === profile.kind) continue
       this._clock(t)
       t.wheel = new Wheel(profile)
@@ -407,6 +447,8 @@ export class DeckEngine {
   _clock(t) {
     if (!this.ctx || t.held) return
     const now = this.ctx.currentTime
+    if (t.reverse && now >= t.reverse.end) reverseOff(t, now)
+    slipClock(t, now)
     if (t.nudge && now >= t.nudgeEnd) {
       if (t.stamp < t.nudgeEnd) this._advance(t, t.nudgeEnd)
       t.nudge = 0
@@ -434,7 +476,7 @@ export class DeckEngine {
       this._mix()
     }
     if (t.loop) {
-      const end = Math.min(t.duration, t.loopStart + (60 * t.beats) / t.bpm)
+      const end = loopUntil(t)
       if (t.time >= end)
         t.time = t.loopStart + mod(t.time - t.loopStart, Math.max(0.00001, end - t.loopStart))
     } else if (t.time >= t.duration) {
@@ -448,6 +490,7 @@ export class DeckEngine {
     }
   }
   _stop(t) {
+    if (t.reverse) reverseOff(t, this.ctx.currentTime)
     t.braking = false
     if (!t.src) return
     const now = this.ctx.currentTime
@@ -475,7 +518,7 @@ export class DeckEngine {
     src.loop = t.demo || t.loop
     if (t.loop) {
       src.loopStart = t.loopStart
-      src.loopEnd = Math.min(t.duration, t.loopStart + (60 * t.beats) / t.bpm)
+      src.loopEnd = loopUntil(t)
       t.time =
         src.loopStart + mod(t.time - src.loopStart, Math.max(0.00001, src.loopEnd - src.loopStart))
     }
@@ -504,6 +547,10 @@ export class DeckEngine {
     })
     const old = this.tracks[side]
     this._stop(old)
+    track.pitchId = old.pitchId
+    track.flx = old.flx
+    track.quantize = old.quantize
+    track.slip = old.slip
     track.wheel = old.wheel
     track.wheel.rest()
     track.stamp = ctx.currentTime
@@ -518,6 +565,7 @@ export class DeckEngine {
     const t = this.tracks[side]
     this._clock(t)
     if (!t.playing && t.wheel.analog && !t.wheel.enabled) return false
+    if (t.playing) t.shadow = null
     t.playing = !t.playing
     if (!t.playing && t.wheel.analog && t.src && t.wheel.speed > 0) {
       // Schedule the brake in the audio graph so that a hidden tab still stops.
@@ -546,6 +594,7 @@ export class DeckEngine {
       this._clock(t)
       this._stop(t)
       t.playing = t.held = t.bendPlus = t.bendMinus = false
+      t.shadow = null
       t.nudge = 0
       t.rate = t.nominal
       t.wheel.rest()
@@ -557,6 +606,8 @@ export class DeckEngine {
     this._clock(t)
     t.playing = false
     t.loop = false
+    t.loopLength = t.inPoint = t.shadow = null
+    t.beats = t.autoBeats
     t.wheel.rest()
     t.time = t.cue
     t.hot = 0
@@ -566,14 +617,23 @@ export class DeckEngine {
   setCue(side) {
     const t = this.tracks[side]
     this._clock(t)
-    t.cue = clamp(t.time, 0, t.duration - 0.001)
+    t.cue = snapped(t)
     storeCues(t, Object.values(this.tracks))
   }
-  seek(side, seconds) {
+  storeMemory(side) {
+    return remember(this, side)
+  }
+  deleteMemory(side) {
+    return remember(this, side, true)
+  }
+  seek(side, seconds, keepSlip = false) {
     if (!Number.isFinite(seconds)) return
     const t = this.tracks[side]
     this._clock(t)
+    if (!keepSlip) t.shadow = null
     t.time = clamp(seconds, 0, t.duration - 0.00001)
+    t.loopLength = null
+    t.beats = t.autoBeats
     // Hot cues move the digital playhead without snapping a spinning platter.
     if (!t.playing) t.wheel.rest()
     t.loop = false
@@ -591,7 +651,13 @@ export class DeckEngine {
     )
       return false
     this._clock(t)
-    t.cues[n - 1] = clamp(seconds ?? t.time, 0, t.duration - 0.001)
+    const loop = seconds === undefined && t.loop
+    t.cues[n - 1] = loop
+      ? t.loopStart
+      : seconds === undefined
+        ? snapped(t)
+        : clamp(seconds, 0, t.duration - 0.001)
+    t.hotLoops[t.cuePage * 8 + n - 1] = loop ? loopUntil(t) - t.loopStart : null
     t.hot = n
     storeCues(t, Object.values(this.tracks))
     return true
@@ -600,14 +666,17 @@ export class DeckEngine {
     const t = this.tracks[side]
     if (!t || !Number.isInteger(n) || n < 1 || n > 8) return false
     t.cues[n - 1] = null
+    t.hotLoops[t.cuePage * 8 + n - 1] = null
     storeCues(t, Object.values(this.tracks))
     return true
   }
-  pad(side, n) {
+  pad(side, n, keepSlip = false) {
     const t = this.tracks[side]
     if (!Number.isInteger(n) || n < 1 || n > 8) return
     if (t.cues[n - 1] === null) return this.setHot(side, n)
-    this.seek(side, t.cues[n - 1])
+    this.seek(side, t.cues[n - 1], keepSlip)
+    const span = t.hotLoops[t.cuePage * 8 + n - 1]
+    if (span) startLoop(this, side, t, t.cues[n - 1], span)
     t.hot = n
     if (!t.playing) this.toggle(side)
   }
@@ -616,6 +685,7 @@ export class DeckEngine {
   grab(side) {
     const t = this.tracks[side]
     this._clock(t)
+    beginSlip(t, 'scratch', this.ctx?.currentTime ?? 0)
     this._stop(t)
     t.held = true
     this._mix()
@@ -629,6 +699,7 @@ export class DeckEngine {
     t.held = false
     t.stamp = this.ctx?.currentTime ?? 0
     this._clock(t)
+    resumeSlip(t, 'scratch', t.stamp)
     t.wheel.release(t.stamp)
     this._restart(side)
     this._mix()
@@ -709,13 +780,22 @@ export class DeckEngine {
   set(id, v) {
     if (!Number.isFinite(v)) return false
     v = clamp(v)
+    if (this.effects.selector(id, v)) {
+      this._mix()
+      return true
+    }
     if (/^deck_(left|right|c|d)\.pitch_fader$/.test(id)) {
       const side = this.sides.find((s) => id.startsWith(names[s]))
       if (!side) return false
       const t = this.tracks[side]
       this._clock(t)
+      t.tempoLock = false
       t.nominal = (1 + (2 * v - 1) * t.range) * t.wheel.recordRatio
       this._bend(t)
+    } else if (/^deck_(left|right|c|d)\.jog_feel$/.test(id)) {
+      const side = this.sides.find((s) => id.startsWith(names[s]))
+      if (!side) return false
+      this.tracks[side].wheel.feel = v
     } else if (/^deck_(left|right|c|d)\.brake$/.test(id)) {
       const side = this.sides.find((s) => id.startsWith(names[s]))
       if (!side) return false
@@ -769,6 +849,26 @@ export class DeckEngine {
     this._schedule(t)
   }
   hold(id, down) {
+    if (/^deck_(left|right|c|d)\.(?:slip_reverse|pad_[1-8])$/.test(id)) {
+      const side = this.sides.find((s) => id.startsWith(names[s]))
+      if (!side) return false
+      const t = this.tracks[side]
+      this._clock(t)
+      const now = this.ctx?.currentTime ?? 0
+      if (id.endsWith('.slip_reverse')) {
+        if (down) return reverseOn(t, this.ctx, this.buses[side]?.input)
+        reverseOff(t, now)
+      } else if (down) {
+        const n = Number(id.at(-1))
+        if (!t.slip || t.padMode !== 'hot' || !t.playing || t.cues[n - 1] === null) return this.press(id)
+        if (t.shadow?.kind.startsWith('deck_')) t.shadow.kind = id
+        else beginSlip(t, id, now)
+        this.pad(side, n, true)
+      } else if (resumeSlip(t, id, now)) {
+        this._restart(side)
+      }
+      return true
+    }
     if (/^deck_(left|right|c|d)\.pitch_bend_(minus|plus)$/.test(id)) {
       const side = this.sides.find((s) => id.startsWith(names[s]))
       if (!side) return false
@@ -788,8 +888,9 @@ export class DeckEngine {
         k = id.split('.')[1]
       if (k === 'pitch_bend_plus') return t.bendPlus || t.nudge === 1
       if (k === 'pitch_bend_minus') return t.bendMinus || t.nudge === -1
-      return t.wheel.roleLit(k)
+      return deckLit(t, k) || t.wheel.roleLit(k)
     }
+    if (id === 'mixer.quantize') return this.sides.every((s) => this.tracks[s].quantize)
     return this.monitor.lit(id) || this.effects.lit(id)
   }
   resetFx() {
@@ -797,6 +898,16 @@ export class DeckEngine {
     this._mix()
   }
   press(id) {
+    if (id === 'mixer.quantize') {
+      const next = !this.lit(id)
+      for (const side of this.sides) this.tracks[side].quantize = next
+      return true
+    }
+    if (/^mixer\.xf_assign_ch[1-4]$/.test(id) && +id.at(-1) <= this.sides.length) {
+      this.values[id] = (this.values[id] + 0.5) % 1.5
+      this._mix()
+      return true
+    }
     if (id.startsWith('mixer.')) {
       if (!this.monitor.press(id) && !this.effects.press(id, this.values)) return false
       this._mix()
@@ -815,24 +926,21 @@ export class DeckEngine {
     const k = id.split('.')[1],
       t = this.tracks[side]
     this._clock(t)
-    if (/^pad_[1-8]$/.test(k)) this.pad(side, +k.slice(-1))
+    if (/^pad_[1-8]$/.test(k)) triggerPad(this, side, t, +k.slice(-1))
     else if (k === 'start_stop') this.toggle(side)
     else if (t.wheel.select(k)) {
       if (!t.wheel.enabled && t.wheel.analog && t.playing) this.toggle(side)
       this.set(prefix(side) + 'pitch_fader', this.value(prefix(side) + 'pitch_fader'))
-    } else if (k === 'cue') this.cue(side)
+    } else if (k === 'cue') t.flx && !t.playing ? this.setCue(side) : this.cue(side)
     else if (k === 'sync') this.sync(side)
-    else if (k === 'loop_on') {
-      t.loop = !t.loop
-      if (t.loop) t.loopStart = clamp(t.time, 0, t.duration - 0.01)
-      this._restart(side)
-    } else if (k === 'loop_half' || k === 'loop_double') {
-      t.beats = clamp(t.beats * (k === 'loop_half' ? 0.5 : 2), 1 / 16, 32)
-      if (t.loop) this._restart(side)
-    } else if (k === 'beat_jump_back' || k === 'beat_jump_fwd') {
+    else if (deckAction(this, side, t, k)) return true
+    else if (k === 'beat_jump_back' || k === 'beat_jump_fwd') {
       this.seek(
         side,
-        mod(t.time + ((k === 'beat_jump_back' ? -1 : 1) * t.beats * 60) / t.bpm, t.duration),
+        mod(
+          t.time + ((k === 'beat_jump_back' ? -1 : 1) * (t.flx ? 4 : t.beats) * 60) / t.bpm,
+          t.duration,
+        ),
       )
     } else if (k === 'range') {
       const ranges = t.wheel.ranges
@@ -863,7 +971,21 @@ export class DeckEngine {
       playing: t.playing,
       bpm: t.rate * t.bpm,
       baseBpm: t.bpm,
-      time: t.time,
+      time: reverseTime(t, this.ctx?.currentTime ?? 0),
+      slipTime: t.reverse ? t.time : (t.shadow?.time ?? null),
+      reverse: !!t.reverse,
+      slip: t.slip,
+      quantize: t.quantize,
+      grid: t.grid ?? 0,
+      tempoReset: t.tempoLock,
+      padMode: t.padMode,
+      padLabels: padLabels(t),
+      cuePage: t.cuePage,
+      loopIn: t.loop ? t.loopStart : t.inPoint,
+      loopEnd: t.loop ? loopUntil(t) : null,
+      memoryCount: t.memories.length,
+      memoryIndex: t.memoryIndex ?? null,
+      hotLoopSpans: t.hotLoops.slice(t.cuePage * 8, t.cuePage * 8 + 8),
       duration: t.duration,
       angle: t.wheel.enabled ? t.wheel.angle : mod(t.time * RPM, TAU),
       motorAngle: t.wheel.angle,
@@ -909,7 +1031,7 @@ export class DeckEngine {
     const peaks = track.peaks,
       n = peaks.length / 4
     const beat = 60 / t.baseBpm
-    const loopEnd = Math.min(t.duration, track.loopStart + t.beats * beat)
+    const loopEnd = loopUntil(track)
     const loopSpan = Math.max(0.00001, loopEnd - track.loopStart)
     const tri = (px, py, sign, color, w = 14) => {
       for (let i = 0; i < w; i++) {
@@ -1031,9 +1153,11 @@ export class DeckEngine {
       for (let j = 0; j < 2; j++) {
         const n = i + j * 4,
           y = 25 + j * 36
-        box(x - 78, y - 11, 7, 22, s.cues[n] === null ? '#394252' : colors[n])
+        box(x - 78, y - 11, 7, 22, s.padMode !== 'jump' && s.cues[n] === null ? '#394252' : colors[n])
         text(
-          n + 1 + '   ' + (s.cues[n] === null ? 'EMPTY' : clock(s.cues[n])),
+          s.padMode === 'jump'
+            ? s.padLabels[n] + ' BEAT'
+            : s.padLabels[n] + '   ' + (s.cues[n] === null ? 'EMPTY' : clock(s.cues[n])),
           x + 6,
           y,
           25,
@@ -1056,11 +1180,15 @@ export class DeckEngine {
     box(13, 49, 334, 5, '#233243')
     if (fx.depth > 0) box(13, 49, 334 * fx.depth, 5, lamp)
     text(fx.beat + ' BEAT    DEPTH ' + Math.round(fx.depth * 100) + '%', 180, 75, 25, '#d6e4ef', 334)
-    const note = live
-      ? fx.help
-      : !fx.assigned.some(Boolean)
-        ? 'Select a channel to route FX'
-        : 'Hold paddle down · Push up to latch'
+    const note = this.fxKnob
+      ? ['Mic', 'Sampler'].includes(fx.destination)
+        ? fx.help
+        : (typeof fx.destination === 'number' ? 'Channel ' : '') + fx.destination + ' · ' + fx.help
+      : live
+        ? fx.help
+        : !fx.assigned.some(Boolean)
+          ? 'Select a channel to route FX'
+          : 'Hold paddle down · Push up to latch'
     text(note, 180, 104, 18, '#8fb3d7', 336)
     c.restore()
   }

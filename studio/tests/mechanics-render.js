@@ -47,6 +47,32 @@ async function render(device, rpm, pitch) {
   const buffer = await ctx.startRendering()
   return buffer.getChannelData(0)
 }
+// Each second has its own tone. Rewinding from t=4.25 must play second 3,
+// then second 1. After eight beats, the original source reaches second 8.
+async function reverse() {
+  const ctx = new OfflineAudioContext(2, Math.round(4.3 * rate), rate)
+  const engine = new DeckEngine(4, () => ctx)
+  const samples = new Float32Array(9 * rate)
+  for (let i = 0; i < samples.length; i++) {
+    const hz = 200 + 100 * Math.floor(i / rate)
+    samples[i] = 0.08 * Math.sin((2 * Math.PI * hz * i) / rate)
+  }
+  Object.assign(engine.tracks.L, {
+    sr: rate,
+    duration: 9,
+    channels: [samples, samples],
+    buffer: null,
+    demo: false,
+    bpm: 120,
+  })
+  engine.seek('L', 4.25)
+  engine.toggle('L')
+  if (!engine.hold('deck_left.slip_reverse', true)) throw Error('Slip reverse unavailable')
+  const data = (await ctx.startRendering()).getChannelData(0)
+  const hz = [0.4, 2.7, 4.13].map((t) => frequency(data, t))
+  const ok = hz.every((value, i) => Math.abs(value - [500, 300, 1000][i]) < 0.5)
+  return { ok, text: 'Slip reverse ' + hz.map((n) => n.toFixed(1)).join(' → ') + ' Hz' }
+}
 const summary = document.getElementById('summary')
 let passed = 0
 try {
@@ -79,12 +105,15 @@ try {
     c.stroke()
     document.querySelector('main').append(row)
   }
-  summary.dataset.result = passed === cases.length ? 'pass' : 'fail'
+  const check = await reverse()
+  summary.dataset.result = check.ok && passed === cases.length ? 'pass' : 'fail'
   summary.textContent =
     passed +
     ' / ' +
     cases.length +
-    ' drives passed · 48 kHz · startup within 10 Hz and steady playback within 0.5 Hz'
+    ' drives passed · 48 kHz · startup within 10 Hz and steady playback within 0.5 Hz · ' +
+    check.text +
+    (check.ok ? ' ✓' : ' failed')
 } catch (error) {
   summary.dataset.result = 'fail'
   summary.textContent = 'Failed · ' + error.message

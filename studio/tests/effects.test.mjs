@@ -61,8 +61,8 @@ test('all main and color presets, parameter controls and beat selectors are boun
     a.press('mixer.beat_right')
   }
   assert.equal(a.fxState().beats, BEATS.at(-1))
-  assert.equal(a.press('mixer.main_fx_12'), false)
-  assert.equal(a.press('mixer.chfx_sel_5'), false)
+  assert.equal(a.press('mixer.main_fx_' + (MAIN_FX.length + 1)), false)
+  assert.equal(a.press('mixer.chfx_sel_' + (COLOR_FX.length + 1)), false)
 })
 function memory() {
   const old = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')

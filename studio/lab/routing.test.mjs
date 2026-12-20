@@ -162,3 +162,62 @@ test('MIDI bends release on disconnect and layer changes and accept earlier one-
   midi.load([{ id, type: 'note', number: 44, channel: 1, mode: 'button' }])
   assert.equal(midi.binding(id).mode, 'button')
 })
+test('FLX10 supports the physical deck selections, both layers and six named channel effects', () => {
+  const hardware = roundTrip(recipe('ddj-flx10'))
+  assert.equal(hardware.parts.filter((p) => p.face === 'top').length, 162)
+  for (const [wing, key, layer] of [
+    ['left', 'L', 'c'],
+    ['right', 'R', 'd'],
+  ]) {
+    for (const id of [
+      'loop_in',
+      'loop_out',
+      'slip',
+      'slip_reverse',
+      'tempo_reset',
+      'quantize',
+      'hot_cue',
+      'page_back',
+      'page_fwd',
+      'call_back',
+      'call_fwd',
+      'jog_feel',
+      'beat_jump_mode',
+    ]) {
+      const fn = 'deck_' + wing + '.' + id
+      assert.equal(role('ddj-flx10', fn), fn)
+      assert.equal(bankRole(fn, { [key]: layer.toUpperCase() }), 'deck_' + layer + '.' + id)
+    }
+    for (const id of ['drums', 'vocal', 'inst', 'key_sync', 'sampler_mode', 'pad_fx1'])
+      assert.equal(role('ddj-flx10', 'deck_' + wing + '.' + id), '')
+  }
+  assert.equal(role('ddj-flx10', 'fx.beat_fx_select'), 'mixer.fx_rotary')
+  assert.equal(role('ddj-flx10', 'fx.beat_fx_ch'), 'mixer.fx_route')
+  for (const [label, n] of Object.entries({
+    space: 5,
+    decho: 6,
+    crush: 7,
+    pitch: 8,
+    noise: 3,
+    filter: 1,
+  })) {
+    assert.equal(role('ddj-flx10', 'mixer.scfx_' + label), 'mixer.chfx_sel_' + n)
+  }
+})
+test('all crossfader assignments follow the printed channel and linked mixer bank', () => {
+  let buttons = 0
+  for (const d of db.devices.values())
+    for (const p of d.parts) {
+      if (!p.id.includes('xf_assign')) continue
+      const ch = p.name.match(/(?:channel|ch)\s*([1-4])/i)?.[1]
+      assert.ok(ch, p.id)
+      const r = mapping(p, d)
+      assert.equal(r, 'mixer.xf_assign_ch' + ch)
+      assert.equal(
+        bankRole(r, { linkMixer: true, L: 'C', R: 'D' }),
+        'mixer.xf_assign_ch' + (+ch <= 2 ? +ch + 2 : ch),
+      )
+      buttons++
+    }
+  assert.equal(buttons, 42)
+})

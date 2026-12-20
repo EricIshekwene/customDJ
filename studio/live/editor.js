@@ -253,7 +253,9 @@ export function createMidiEditor({
           ? 'Learn a relative encoder. Choose the response matching its step values.'
           : kind === 'press' || kind === 'paddle' || kind === 'nudge'
             ? kind === 'nudge'
-              ? 'Learn a note or CC. Hold to bend until release, or choose Button for a brief nudge.'
+              ? p.role.endsWith('.slip_reverse')
+                ? 'Hold for up to eight beats in reverse, or choose Button for a single beat.'
+                : 'Learn a note or CC. Hold to bend until release, or choose Button for a brief nudge.'
               : 'Learn a note or CC button. Paddles can latch or follow a held button.'
             : 'Learn a CC or pitch bend message. Relative and 14-bit modes are available after learning.'
     ui.config.hidden = !row

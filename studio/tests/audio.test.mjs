@@ -6,75 +6,7 @@ import { DeckEngine } from '../web/audio.js'
 
 const close = (actual, expected) =>
   assert.ok(Math.abs(actual - expected) < 1e-6, `${actual} ≠ ${expected}`)
-const param = () => ({
-  value: 0,
-  setValueAtTime(v) {
-    this.value = v
-  },
-  setTargetAtTime(v) {
-    this.value = v
-  },
-  cancelScheduledValues() {},
-  linearRampToValueAtTime(v) {
-    this.value = v
-  },
-})
-const connected = () => ({
-  connect(next) {
-    return next
-  },
-})
-class TestContext {
-  currentTime = 0
-  destination = {}
-  createAnalyser() {
-    return {
-      ...connected(),
-      getFloatTimeDomainData(a) {
-        a.fill(0.125)
-      },
-    }
-  }
-  createDynamicsCompressor() {
-    return {
-      ...connected(),
-      threshold: param(),
-      ratio: param(),
-      knee: param(),
-      attack: param(),
-      release: param(),
-    }
-  }
-  createBiquadFilter() {
-    return { ...connected(), frequency: param(), Q: param(), gain: param() }
-  }
-  createGain() {
-    return { ...connected(), gain: param() }
-  }
-  createBuffer(channels, length, sr) {
-    const audio = Array.from({ length: channels }, () => new Float32Array(length))
-    return {
-      duration: length / sr,
-      sampleRate: sr,
-      numberOfChannels: channels,
-      getChannelData(i) {
-        return audio[i]
-      },
-      copyToChannel(a, i) {
-        audio[i].set(a)
-      },
-    }
-  }
-  createBufferSource() {
-    return { ...connected(), playbackRate: param(), start() {}, stop() {} }
-  }
-  decodeAudioData() {
-    return this.createBuffer(1, 44100, 44100)
-  }
-  close() {
-    this.state = 'closed'
-  }
-}
+import { TestContext } from './audio-clock.mjs'
 globalThis.AudioContext = TestContext
 test('transport, cue, pitch and sync run off the audio clock', () => {
   const a = new DeckEngine()
@@ -273,32 +205,32 @@ test('grabbing stops transport, plays reverse PCM and resumes only a playing dec
   close(a.state('R').time, 0.45)
   a.destroy()
 })
-test('V3 has independent four-deck clocks, mixer buses and layer switching',()=>{
- const a=new DeckEngine(4)
- assert.equal(new Set(a.sides.map(s=>a.state(s).name)).size,4)
- for(const side of a.sides)a.toggle(side)
- a.ctx.currentTime=1
- for(const side of a.sides)close(a.state(side).time,1)
- a.set('deck_c.pitch_fader',1)
- a.set('mixer.fader_ch4',.45)
- a.set('mixer.ch3_high',.75)
- a.set('mixer.crossfader',1)
- a.ctx.currentTime=2
- close(a.state('C').time,2.1)
- close(a.state('L').time,2)
- close(a.buses.D.fader.gain.value,.45)
- close(a.buses.C.high.gain.value,6)
- for(const s of ['L','C'])close(a.buses[s].cross.gain.value,0)
- for(const s of ['R','D'])close(a.buses[s].cross.gain.value,1)
- assert.equal(a.press('bank.L.C'),true)
- assert.equal(a.banks.L,'C')
- assert.equal(a.press('bank.R.C'),false)
- a.press('bank.R.toggle')
- assert.equal(a.banks.R,'D')
- a.press('deck_d.start_stop')
- assert.equal(a.state('D').playing,false)
- assert.equal(a.state('R').playing,true)
- a.destroy()
+test('V3 has independent four-deck clocks, mixer buses and layer switching', () => {
+  const a = new DeckEngine(4)
+  assert.equal(new Set(a.sides.map((s) => a.state(s).name)).size, 4)
+  for (const side of a.sides) a.toggle(side)
+  a.ctx.currentTime = 1
+  for (const side of a.sides) close(a.state(side).time, 1)
+  a.set('deck_c.pitch_fader', 1)
+  a.set('mixer.fader_ch4', 0.45)
+  a.set('mixer.ch3_high', 0.75)
+  a.set('mixer.crossfader', 1)
+  a.ctx.currentTime = 2
+  close(a.state('C').time, 2.1)
+  close(a.state('L').time, 2)
+  close(a.buses.D.fader.gain.value, 0.45)
+  close(a.buses.C.high.gain.value, 6)
+  for (const s of ['L', 'C']) close(a.buses[s].cross.gain.value, 0)
+  for (const s of ['R', 'D']) close(a.buses[s].cross.gain.value, 1)
+  assert.equal(a.press('bank.L.C'), true)
+  assert.equal(a.banks.L, 'C')
+  assert.equal(a.press('bank.R.C'), false)
+  a.press('bank.R.toggle')
+  assert.equal(a.banks.R, 'D')
+  a.press('deck_d.start_stop')
+  assert.equal(a.state('D').playing, false)
+  assert.equal(a.state('R').playing, true)
+  a.destroy()
 })
 
 const disc = (device, style = 'platter', type = 'turntable_platter', role = 'deck_left.jog') => ({
