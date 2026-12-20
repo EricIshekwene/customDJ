@@ -8,7 +8,16 @@ from pathlib import Path
 import geometry
 import grade
 
-ROUND = ("button", "knob", "encoder", "jog_wheel", "jog", "performance_pad", "turntable_platter")
+ROUND = (
+    "button",
+    "knob",
+    "encoder",
+    "rotary_switch",
+    "jog_wheel",
+    "jog",
+    "performance_pad",
+    "turntable_platter",
+)
 PROFILES = {
     "ddj-flx10": (1.73, 0.35),
     "opus-quad": (1.61, 0.3),
@@ -67,7 +76,7 @@ def audit(model, dev, face, p):
         for axis, val in [("w", dia or number(p.get("w"))), ("d", dia or number(p.get("d")))]:
             if val and q[axis] + max(0.5, val * 0.04) < val:
                 review("footprint " + axis, val, q[axis])
-        if dia and t in ("knob", "encoder", "button", "jog", "jog_wheel"):
+        if dia and t in ("knob", "encoder", "rotary_switch", "button", "jog", "jog_wheel"):
             for field in ("knurl_dia", "skirt_dia", "ring_dia", "hole_dia", "recess_dia"):
                 val = number(p.get(field))
                 if val and val > dia and val > max(q["w"], q["d"]) + max(0.5, val * 0.03):
@@ -87,6 +96,14 @@ def audit(model, dev, face, p):
             mat = p.get("slipmat")
             if isinstance(mat, dict) and number(mat.get("top_h")):
                 h = max(h or 0, number(mat["top_h"]))
+        if dev == "ddj-flx10" and k.split(".")[-1] in (
+            "loop_in",
+            "loop_out",
+            "four_beat",
+            "deck_select",
+        ):
+            # Rear and front silhouette in TRANSPORT.md.
+            h = 1.9
         if dev == "xdj-az" and t == "performance_pad":
             # elevations.py measured both the front and side of the manufacturer drawing.
             h = 2.0
