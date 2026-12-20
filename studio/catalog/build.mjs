@@ -1,4 +1,5 @@
 // Whitelisted, deterministic data compiler. Keep private references out of the browser package.
+import {capArtwork} from '../lab/print-spec.js'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -184,6 +185,7 @@ function controls(device, face, q, template) {
     light: color(q.light),
     color: color(q.photo_color) ?? color(q.cap_color) ?? color(q.cap?.color),
     label: typeof q.label === 'string' ? q.label : undefined,
+    capArtwork: capArtwork(q),
     capText: typeof q.cap_text === 'string' ? q.cap_text : undefined,
     confidence: {
       pos,
