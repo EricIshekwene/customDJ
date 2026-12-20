@@ -1,0 +1,200 @@
+"""Shell profiles, tilted display pods and instrument-specific chassis details."""
+
+from math import tan, radians, pi
+from mathutils import Vector
+import mechanics as M
+from datum import v
+import __main__ as S
+
+# Top plane endpoints in y, plane at front z above main top, angle,
+# horizontal shell extents and overhanging rear foot.
+pods = {
+    "cdj-3000": (-21, 117.3, 1.36, 11.7, 49.4, 279.5, -29.2),
+    "opus-quad": (-67.31, 95.15, -8.3, 14, 290.84, 634.84, -75.53),
+    "prime-2": (-35.47, 77.06, 0.4, 19.8, 232.5, 412.2, -35.47),
+    "prime-4-plus": (-43.9, 90.7, 2.4, 32, 244.34, 484.14, -53.3),
+    "sc-live-2": (-48.4, 72, 1, 19.7, 195.59, 456.09, -57),
+    "sc-live-4": (-50.3, 70.2, 2, 19, 229.1, 489.6, -58.7),
+    "sc6000-prime": (0, 174.45, 5.09, 18.35, 0, 319.5, 0),
+    "xdj-az": (-54.5, 123.49, 1.95, 13.995, 302, 594, -60.07),
+    "xdj-rx3": (-88.45, 82.85, 1.5, 12.8, 237.87, 489.6, -88.45),
+    "xdj-xz": (-14.8, 109.99, 1.62, 13.26, 298.5, 579.5, -23.08),
+}
+
+
+def plane(d, c):
+    y = c["y"]
+    z = d.height(y) + v(c.get("base_z"))
+    tilt = d.tilt
+    if d.id in pods:
+        rear, front, z0, angle, x1, x2, foot = pods[d.id]
+        if (
+            c["type"] == "display"
+            and (c.get("d") or 0) > 75
+            or c.get("section") in ("hood", "wing", "screen", "screen_pod", "screen_panel")
+            or ((y < 0 or c.get("base_z")) and x1 < c["x"] < x2)
+        ) and y <= front + 2:
+            tilt = radians(angle)
+            z = z0 + (front - y) * tan(tilt)
+            if c.get("section") == "wing":
+                z -= 2
+            if c["type"] == "display":
+                z -= 0.11
+    return z, tilt
+
+
+def prism(p, name, pts, vec, material, uv=None):
+    g = M._Part()
+    pts = [Vector(v) for v in pts]
+    vector = Vector(vec)
+    if (pts[1] - pts[0]).cross(pts[-1] - pts[0]).dot(vector) < 0:
+        pts.reverse()
+    a = g.loop(pts)
+    b = g.loop(q + vector for q in pts)
+    g.face(a[::-1], material)
+    g.wall(a, b, material, False)
+    g.face(b, material)
+    mesh = g.mesh(name)
+    if uv:
+        S.uvMap(mesh, uv)
+    return S.holder(name, p, mesh=mesh)
+
+
+def pod(d, c):
+    W, D, H = d.W, d.D, d.H
+    if d.id in pods:
+        rear, front, z0, angle, x1, x2, foot = pods[d.id]
+        z1 = z0 + (front - rear) * tan(radians(angle))
+        pts = [
+            (front, z0 - 0.09),
+            (rear, z1 - 0.09),
+            (foot, z1 - 16.5),
+            (max(rear, 0), -3.5),
+            (front, z0 - 2.3),
+        ]
+        if d.id == "prime-4-plus":
+            pts = [(front, z0 - 0.09), (rear, z1 - 0.09), (foot, z1 - 13), (front - 8, -9)]
+        if d.id == "opus-quad":
+            pts = [(front, z0 - 0.09), (rear, z1 - 0.09), (foot, -0.8), (0, -42.4), (front, z0 - 2.9)]
+        prism(c, "Display hood", [(x1 - W / 2, D / 2 - y, z) for y, z in pts], (x2 - x1, 0, 0), S.poly)
+        if d.id == "cdj-3000":
+            pts = [(99, 2.97), (11, 21.19), (11, -1), (99, -1)]
+            prism(
+                c, "Browse wing", [(279.5 - W / 2, D / 2 - y, z) for y, z in pts], (32.1, 0, 0), S.black
+            )
+    if d.id == "djm-s11":
+        outline = d.body["upper_panel_outline"]["points"]
+        prism(
+            c,
+            "Raised controls",
+            [(x - W / 2, D / 2 - y, 0) for x, y in outline],
+            (0, 0, 2.3),
+            S.bpy.data.materials["Silkscreen • Plate"],
+            lambda q: (q.x / W + 0.5, q.y / D + 0.5),
+        )
+    if d.id == "djm-a9":
+        # Folded along the rear. The full upright height is a separate published state.
+        x = 25.65 - W / 2
+        pos = (x, D / 2, 57.5 - H)
+        hinge = S.holder("Antenna", c, pos)
+        S.box(hinge, 0, 7.1, -5.4, 10, 14.2, 10.8, S.black, 1, 0.4, "Mount")
+        S.cyl(hinge, -6, 9.2, 0, 3.62, 12, S.nickel, 0.2).rotation_euler.y = pi / 2
+        S.box(hinge, 0, 20, -4.48, 9.33, 20, 8.96, S.rubber, 1.8, 0.55, "Hinge")
+        S.cyl(hinge, -4.675, 29.81, 0, 4.67, 16.1, S.poly, 0.35).rotation_euler.y = pi / 2
+        S.cyl(hinge, 8.7, 29.81, 0, 3.95, 74.2, S.black, 0.57).rotation_euler.y = pi / 2
+    if d.id == "opus-quad":
+        bronze = S.mat("Satin bronze", "a77148", 0.34, 0.74)
+        S.box(c, 0, 28, -H + 2.72, 835, 351, 11.8, S.poly, 3, 0.42, "Lower tray")
+        S.box(c, 0, -D / 2, -H + 35, 243.25, 0.38, 3.1, bronze, 0.18, 0.06, "Bronze band")
+        for sign in (-1, 1):
+            S.box(
+                c, sign * 292.3, -D / 2 + 12.1, -H + 35, 339, 0.5, 3.1, bronze, 0.16, 0.06, "Band wing"
+            ).rotation_euler.z = sign * 0.0735
+            p = S.holder("Fluted cheek", c, (sign * (W / 2 - 17), 7, -7))
+            p.rotation_euler.z = sign * 0.075
+            for j in range(11):
+                rail = S.box(p, 0, 0, -12 - j * 3.87, 1, 384, 2.31, bronze, 0.46, 0.16, "Reed")
+                rail.rotation_euler.x = radians(5)
+
+
+def shell(d, c, finish):
+    W, D, H = d.W, d.D, d.H
+    bottom = -H + d.foot
+    r = d.radius
+    if d.id == "opus-quad":
+        pts = [
+            (30.15, 0),
+            (W - 30.15, 0),
+            (W - 1.5, 397.6),
+            (586.74, 422.4),
+            (338.94, 422.4),
+            (1.5, 397.6),
+        ]
+        g = M._Part()
+        prev = None
+        for z, scale in [
+            (-H + 16.26, 0.954),
+            (-H + 28, 0.993),
+            (-H + 35, 1),
+            (-H + 61, 1),
+            (None, 0.9985),
+        ]:
+            ring = g.loop(
+                reversed(
+                    [
+                        (
+                            (x - W / 2) * scale,
+                            (D / 2 - y) * scale,
+                            z if z is not None else d.height(y) - d.t - 0.08,
+                        )
+                        for x, y in pts
+                    ]
+                )
+            )
+            if prev:
+                g.wall(prev, ring, finish, False)
+            else:
+                g.face(ring[::-1], finish)
+            prev = ring
+        g.face(prev, finish)
+        S.holder("Splayed shell", c, mesh=g.mesh("Splayed shell"))
+        return
+    draft = d.m.get("base_chamfer_mm", {}).get("profile_z_inset")
+    if d.id == "ddj-flx4":
+        draft = [(6.7, 0), (3.2, 7.28), (1.71, 12.88)]
+    if d.id in ("ddj-rev7", "djm-s11"):
+        draft = [
+            (d.m["end_chamfer"]["vertical_to_z"], 0),
+            (d.foot, d.m["end_chamfer"]["bottom_inset_mm"]),
+        ]
+    if draft and d.id in ("ddj-flx4", "ddj-flx10", "djm-s11", "ddj-rev7"):
+        g = M._Part()
+        stations = [(W - 0.6 - 2 * x, D - 0.6 - 2 * x, z - H) for z, x in reversed(draft)] + [
+            (W - 0.6, D - 0.6, -d.t - 0.48),
+            (W - 0.93, D - 0.93, -d.t - 0.09),
+        ]
+        g.mould(stations, finish, r, 10)
+        S.holder("Chamfered pan", c, mesh=g.mesh("Pan"))
+    else:
+        S.box(c, 0, 0, bottom, W - 0.58, D - 0.52, H - d.foot - d.t - 0.15, finish, r, 0.64, "Unibody")
+    for sign in (-1, 1):
+        label = "Front" if sign < 0 else "Rear"
+        a1 = S.mat("Silkscreen • " + label, r=0.59, m=0.12, image=lambda: S.ink.face(d, label.lower()))
+        depth = H - d.foot - d.t - 2
+        if draft and d.id in ("ddj-flx4", "ddj-flx10", "djm-s11", "ddj-rev7"):
+            depth = H - draft[0][0] - d.t - 0.4
+        o = S.box(
+            c,
+            0,
+            sign * (D / 2 - 0.28),
+            -d.t - depth / 2 - 0.18,
+            W - r * 2 - 0.9,
+            depth,
+            0.27,
+            a1,
+            0.46,
+            0.08,
+            label,
+            True,
+        )
+        o.rotation_euler = (pi / 2, 0, pi if sign > 0 else 0)

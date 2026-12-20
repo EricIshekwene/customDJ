@@ -1,0 +1,531 @@
+"""Turntable mechanisms. Use each unit's own arm centerline and platter radii."""
+
+from math import sin, cos, atan2, tau, pi, radians
+from mathutils import Vector
+import mechanics as M
+from datum import v
+import __main__ as S
+import numpy as np
+from PIL import Image, ImageDraw
+import ink
+
+
+def rod(p, a, b, r, m, n=32, name="Tube"):
+    a, b = Vector(a), Vector(b)
+    o = S.cyl(p, *a, r, (b - a).length, m, 0.11, n, name)
+    o.rotation_euler = (b - a).to_track_quat("Z", "Y").to_euler()
+    return o
+
+
+def base(p, q, w, h):
+    r = w / 2
+    rim = q.get("rim") or {}
+    lip = v(rim.get("cone_top_r"), r * 0.907)
+    top = v(rim.get("top_h"), h - 0.25)
+    bottom = v(rim.get("cone_bottom_h"), v(rim.get("lip_top_h"), v(rim.get("chamfer_h"), 1.4)))
+    above = v(rim.get("cone_top_h"), top - 1.02)
+    p = S.holder("Rotor:" + q["id"], p)
+    rows = q.get("strobe", {}).get("rows") if isinstance(q.get("strobe"), dict) else None
+    if not isinstance(rows, list) or not all(isinstance(t, dict) for t in rows):
+        rows = [
+            {
+                "r_top_view": lip + 2.1 + i * 3.05,
+                "count": 168 + 6 * i,
+                "dot_mm": 3.4 if i == 2 else 2.28,
+            }
+            for i in range(4)
+        ]
+    g = M._Part()
+    g.turn(
+        [
+            (r - 0.9, 0.12),
+            (r, 0.39),
+            (r, bottom - 0.3),
+            (r - 0.4, bottom),
+            (r - 2, bottom + 0.07),
+            (lip, above),
+            (lip - 1.8, top),
+            (lip - 2.25, top + 0.01),
+        ],
+        S.black,
+        212,
+        seal=True,
+    )
+    for i, row in enumerate(rows):
+        radius = v(row.get("r_top_view"), lip + 2.1 + i * 3.05)
+        count = int(v(row.get("count"), 168 + 6 * i))
+        dot = v(row.get("dot_mm"), 2.5) / 2
+        level = above - (above - bottom) * (radius - lip) / (r - 2 - lip)
+        for j in range(count):
+            a = (j + i * 0.5) * tau / count
+            x, y = cos(a), sin(a)
+            studs = g.turn(
+                [(dot, -0.12), (dot, 0.1), (dot - 0.13, 0.25)],
+                S.nickel,
+                n=8,
+                axis=(0.53 * x, 0.53 * y, 0.84),
+                origin=(x * radius, y * radius, level),
+            )
+            g.face(studs[-1], S.steel)
+    g.turn(
+        [(r - 0.36, 0.79), (r + 0.035, 0.8), (r + 0.035, 1.19), (r - 0.4, 1.28)],
+        S.nickel,
+        176,
+        ring=True,
+    )
+    g.turn(
+        [
+            (lip - 0.45, above - 0.31),
+            (lip + 0.19, above),
+            (lip - 1.51, top + 0.05),
+            (lip - 2.25, top + 0.09),
+            (lip - 2.55, top - 0.55),
+        ],
+        S.steel,
+        176,
+        ring=True,
+    )
+    S.holder("Stroboscope platter", p, mesh=g.mesh("Die-cast platter"))
+    mat = q.get("slipmat") or q.get("mat") or {}
+    radius = v(mat.get("dia"), (lip - 3) * 2) / 2
+    z = max(top + 0.17, v(mat.get("top_h"), h))
+    S.cyl(p, 0, 0, top - 0.06, radius, z - top + 0.06, S.rubber, 0.15, 156, "Slipmat")
+
+    if "groove_r" in mat:
+        for r in mat["groove_r"]:
+            S.tube(
+                p,
+                0,
+                0,
+                z - 0.043,
+                r - mat["groove_w_mm"] / 2,
+                r + mat["groove_w_mm"] / 2,
+                0.09,
+                S.recess,
+                144,
+                "Mat channel",
+            )
+    elif S.dev.id == "plx-1000":
+        S.tube(p, 0, 0, z - 0.04, radius - 8.4, radius - 7.6, 0.07, S.steel, 144, "Mat pinstripe")
+    else:
+        for i in range(4):
+            S.tube(
+                p,
+                0,
+                0,
+                z - 0.04,
+                radius - 8 + i * 1.4,
+                radius - 7.6 + i * 1.4,
+                0.07,
+                S.black,
+                128,
+                "Mat detail",
+            )
+
+
+def coupling(p, point, u, h, metal, open=False):
+    # The nut follows the tube axis and has a clear bayonet aperture.
+    length = h.get("nut_len_mm", 13)
+    r = h.get("nut_dia_mm", 11.7) / 2
+    turn = S.holder("Bayonet coupling", p, point - u * (length / 2))
+    turn.rotation_euler = u.to_track_quat("Z", "Y").to_euler()
+    S.tube(turn, 0, 0, 0, r * 0.63, r, length, metal, 64, "Retaining collar")
+    S.tube(turn, 0, 0, length * 0.17, r - 0.44, r + 0.35, length * 0.66, S.black, 72, "Knurled collar")
+    for i in range(12):
+        z = length * (0.18 + i * 0.05)
+        S.tube(turn, 0, 0, z, r, r + 0.58, 0.27, metal, 52, "Groove")
+    if open:
+        S.cyl(turn, 0, 0, 1, r * 0.7, 1, S.recess, 0.08, 36)
+        for x in (-1.24, 1.24):
+            for y in (-1.24, 1.24):
+                S.cyl(turn, x, y, 2, 0.42, 5, S.brass, 0.09, 12, "Contact pin")
+
+
+def cartridge(p, c, q, spec, z, u, h):
+    hs = spec["headshell"]
+    root = hs["root_xy"]
+    # The shell root is the datum of the socket, not the center of the control.
+    deck = S.holder("Head shell", p, (root[0] - q["x"], q["y"] - root[1], h))
+    deck.rotation_euler.z = atan2(u.x, -u.y)
+    metal = S.steel if S.dev.id == "plx-1000" else S.black
+    geom = np.load(S.dev.home / "headshell.npz")
+    m = S.bpy.data.meshes.new("Slotted cartridge carrier")
+    m.from_pydata(geom["v"].tolist(), [], geom["f"].tolist())
+    m.update()
+    m.materials.append(metal)
+    S.holder("Slotted cartridge carrier", deck, mesh=m)
+    length = hs["plate_len_mm"]
+    w = hs["plate_w_mm"]
+    t = hs["plate_t_mm"]
+    rod(deck, (0, 6, z - h), (0, -7, z - h), 3.85, metal, 42, "Bayonet stem")
+    # Stepped wire lift with a short horizontal grip.
+    tip = hs["finger_lift_len_mm"]
+    a = (w * 0.33, -length * 0.6, -t / 2)
+    b = (w * 0.65, -length * 0.58, 3.8)
+    e = (tip + w * 0.23, -length * 0.56, 4.7)
+    rod(deck, a, b, 1.21, metal)
+    rod(deck, b, e, 1.23, metal)
+    rod(deck, Vector(e) - Vector((4, 0, 0.22)), e, 1.59, metal)
+    if S.dev.id in ("audio-technica-at-lp140xp", "plx-1000"):
+        S.box(deck, 0, -length + 9.1, -t - 9.2, 15.73, 18.4, 9.2, S.poly, 1.6, 0.52, "Cartridge")
+        for x in (-6.35, 6.35):
+            S.screw(deck, x, -length + 8.6, 0, 2.23)
+        # Pose at the stylus point from the original arm drawing.
+        end = spec["rest_stylus"]
+        dx = end["x"] - root[0]
+        dy = root[1] - end["y"]
+        local_tip = (dx * (-u.y) + dy * u.x, -dx * u.x - dy * u.y, -t - 14.4)
+        sty = S.mat("Stylus • blue", "3477a5", 0.36) if S.dev.id.startswith("audio") else S.poly
+        S.box(deck, 0, -length + 5, -t - 11.42, 11, 9.56, 3.68, sty, 1.1, 0.43, "Needle mount")
+        rod(deck, (0, -length + 4, -t - 11.38), local_tip, 0.37, S.nickel, 20, "Cantilever")
+        S.cyl(
+            deck,
+            local_tip[0],
+            local_tip[1],
+            local_tip[2] - 0.66,
+            0.22,
+            0.88,
+            S.ice,
+            0.06,
+            14,
+            "Diamond",
+        )
+        for j, col in enumerate(("da4c45", "e0e3e7", "4074d8", "23944e")):
+            wire = S.mat("Wire • " + col, col, 0.62)
+            d = j * 2 - 3
+            rod(deck, (0.51 * d, -7, z - h - 1), (d, -length + 18, -t - 5), 0.39, wire, 10)
+    else:
+        for i in range(4):
+            rod(
+                deck,
+                (i * 1.5 - 2.25, -7, z - h - 1),
+                (i * 1.5 - 2.25, -11, z - h - 2),
+                0.45,
+                S.brass,
+                10,
+                "Contact",
+            )
+
+
+def pivot(p, c, w, h, z, spec, rear, metal):
+    S.cyl(p, 0, 0, 0.02, w / 2, 0.32, S.recess, 0.12, 98, "Base well")
+    S.tube(p, 0, 0, 0.18, w * 0.471, w * 0.495, 0.42, S.black, 96, "Turned bezel")
+    for d in (spec.get("base_well") or {}).get("rings_dia_mm", []):
+        S.tube(p, 0, 0, 0.34, d / 2 - 0.74, d / 2, 0.78, S.poly, 96, "Well shoulder")
+    turret = spec.get("turret") or {}
+    r = v(turret.get("dia_mm"), 49) / 2
+    top = v(turret.get("h_mm"), 19)
+    S.cyl(p, 0, 0, 0.36, r, top - 0.36, S.black, 0.75, 88, "Turret")
+    S.tube(p, 0, 0, top - 2.75, r - 2, r + 0.12, 1.28, S.poly, 88, "Turret seat")
+    S.cyl(p, 0, 0, top - 1, 13.7, z - top + 1, S.poly, 0.65, 56, "Pivot")
+    g = spec.get("gimbal_yoke") or {}
+    length = v(g.get("len_mm"), 54.7)
+    width = v(g.get("w_mm"), 10)
+    yoke = S.holder("Pivot yoke", p)
+    yoke.rotation_euler.z = -radians(v(g.get("yaw_deg"), 34.2))
+    # Two curved half-rings form the stationary yoke around the bearing.
+    r = length * 0.5
+    arc = M._Part()
+    arc.turn(
+        [
+            (r - 2, -width / 2),
+            (r - 0.31, -width / 2),
+            (r, -width / 2 + 0.9),
+            (r, width / 2 - 0.91),
+            (r - 0.52, width / 2),
+            (r - 5.6, width / 2),
+            (r - 6.4, width / 2 - 0.72),
+            (r - 6.4, -width / 2 + 0.81),
+            (r - 5.53, -width / 2),
+        ],
+        S.black,
+        88,
+        ring=True,
+    )
+    hoop = S.holder("Gimbal ring", yoke, (0, 0, z), arc.mesh("Gimbal ring"))
+    hoop.rotation_euler.x = pi / 2
+    hoop.scale.y = (h - 0.91 - z) / r
+    S.box(yoke, 0, 0, z - 8.3, length - 14, width + 7, 16.6, S.poly, 3.34, 1.04, "Bearing block")
+    for sign in (-1, 1):
+        rod(yoke, (sign * (r - 11), 0, z), (sign * (r + 0.58), 0, z), 3.92, S.black)
+        rod(yoke, (sign * (r - 0.57), 0, z), (sign * (r + 0.94), 0, z), 2.46, S.nickel)
+        rod(yoke, (sign * (r - 1), 0, z), (sign * (r + 1.02), 0, z), 1.12, S.recess)
+    S.cyl(yoke, 0, 0, h - 1.8, 4, 0.99, S.poly)
+    S.screw(yoke, 0, 0, h - 0.51, 2.55)
+    stub = spec["rear_stub"]
+    rod(
+        p,
+        (0, 0, z),
+        Vector((0, 0, z)) + rear * v(stub["length_mm"], 62),
+        v(stub["dia_mm"], 10) / 2,
+        metal,
+    )
+
+
+def mechanism(p, q, w, d, h):
+    t = q["type"]
+    c = next((x for x in S.dev.deck if x["type"] == "tonearm"), None)
+    if not c:
+        return False
+    spec = c["tonearm"]
+    f = lambda k, default: v(spec.get(k), default)
+    z = f("arm_axis_h_mm", 32.5)
+    metal = S.steel if S.dev.id not in ("plx-crss12", "reloop-rp-8000-mk2") else S.black
+    path = spec["tube_path_rest_xy"]["points"]
+    u = Vector((path[-1][0] - path[-2][0], path[-2][1] - path[-1][1], 0)).normalized()
+    if "headshell_axis_deg" in spec:
+        a = radians(f("headshell_axis_deg", 0))
+        u = Vector((sin(a), -cos(a), 0))
+    names = [x for x in S.dev.deck if x["type"] == "counterweight"]
+    rear = Vector((names[0]["x"] - c["x"], c["y"] - names[0]["y"], 0)).normalized()
+    if t == "turntable_platter":
+        base(p, q, w, h)
+    elif t == "tonearm":
+        pivot(p, c, w, h, z, spec, rear, metal)
+        # Smooth Catmull-Rom interpolation between the drawing stations.
+        pts = [Vector((a - c["x"], c["y"] - b, z)) for a, b in path]
+        pts = [pts[0] * 2 - pts[1]] + pts + [pts[-1] * 2 - pts[-2]]
+        center = []
+        for a, b, cc, dd in zip(pts, pts[1:], pts[2:], pts[3:]):
+            for step in range(5):
+                t0 = step / 5
+                center.append(
+                    0.5
+                    * (
+                        (2 * b)
+                        + (-a + cc) * t0
+                        + (2 * a - 5 * b + 4 * cc - dd) * t0 * t0
+                        + (-a + 3 * b - 3 * cc + dd) * t0**3
+                    )
+                )
+        center.append(pts[-2])
+        g = M._Part()
+        radius = f("tube_dia_mm", 9.5) / 2
+        last = None
+        for i, vv in enumerate(center):
+            normal = Vector((0, 0, 1))
+            side = normal.cross(
+                (center[min(i + 1, len(center) - 1)] - center[max(i - 1, 0)]).normalized()
+            )
+            rim = g.loop(
+                vv + radius * (side * cos(j * tau / 32) + normal * sin(j * tau / 32)) for j in range(32)
+            )
+            if last:
+                g.wall(last, rim, metal)
+            else:
+                g.face(rim[::-1], metal)
+            last = rim
+        g.face(last, metal)
+        S.holder("Tonearm tube", p, mesh=g.mesh("S tube"))
+        sleeve = spec.get("headshell") or {}
+        if not any(e["type"] == "locking_nut" for e in S.dev.deck):
+            coupling(
+                p, center[-1] + u * (sleeve.get("nut_len_mm", 13) * 0.5), u, sleeve, metal, not sleeve
+            )
+    elif t == "locking_nut":
+        coupling(p, Vector((0, 0, z)), u, spec["headshell"], metal)
+    elif t == "arm_height_ring":
+        r = w / 2
+        inner = v((spec.get("height_ring") or {}).get("inner_dia_mm"), 2 * r - 16) / 2
+        S.tube(p, 0, 0, 0.14, inner, r, h, S.black, 96, "Adjustment dial")
+        S.tube(p, 0, 0, h - 0.33, r - 0.87, r + 0.1, 0.34, S.poly, 96, "Rim")
+        for i in range(74):
+            a = tau * i / 74
+            S.box(
+                p,
+                (r - 2.3) * cos(a),
+                (r - 2.3) * sin(a),
+                h,
+                0.36,
+                2 if i % 5 else 3,
+                0.1,
+                S.ice,
+                0.13,
+                0.03,
+                "Tick",
+            ).rotation_euler.z = a - pi / 2
+    elif t in ("counterweight", "stylus_pressure_ring", "aux_weight_mount"):
+        l = v(spec["counterweight"].get("length_mm"), 27) if t == "counterweight" else 6.5
+        carrier = S.holder("Balance bearing", p, (0, 0, z))
+        carrier.rotation_euler = rear.to_track_quat("Z", "Y").to_euler()
+        w *= 0.5
+        S.tube(
+            carrier, 0, 0, -l * 0.5, 4.4, w, l, metal if t == "counterweight" else S.poly, 72, "Balance"
+        )
+        for j in range(6):
+            S.tube(carrier, 0, 0, (j / 6 - 0.5) * l, w - 0.35, w + 0.1, 0.28, S.black, 52, "Groove")
+        if t == "stylus_pressure_ring":
+            g = M._Part()
+            for j in range(50):
+                a = tau * j / 50
+                g.mould(
+                    [(0.34, 0.17, 0), (0.34, 0.17, l * (0.44 if j % 5 else 0.75))],
+                    S.ice,
+                    0.06,
+                    2,
+                    offset=((w + 0.14) * cos(a), (w + 0.14) * sin(a), -l / 2 + 0.43),
+                )
+            S.holder("Tracking force scale", carrier, mesh=g.mesh("Tracking force ticks"))
+    elif t == "headshell":
+        cartridge(p, c, q, spec, z, u, h)
+    elif t == "arm_lift":
+        S.cyl(p, 0, 0, 0.006, 3.54, h, S.poly, 0.52)
+        S.box(p, 10, 0, h - 2.54, 32, 3.2, 2.5, S.black, 0.65, 0.36, "Cue platform")
+        S.box(p, 12, 0, h - 0.3, 26, 2.41, 0.74, S.rubber, 0.73, 0.25, "Cue strip")
+        S.screw(p, 0, 0, h, 1.62)
+    elif t == "arm_rest":
+        S.cyl(p, 0, 0, 0, 4.64, z - 6, S.poly, 0.46)
+        cradle = S.holder("Cradle", p)
+        if S.dev.id == "plx-crss12":
+            cradle.rotation_euler.z = pi / 2
+        S.box(cradle, 0, 0, z - 8.94, 15.2, 5, 4, S.black, 1.25, 0.47, "Bridge")
+        for sign in (-1, 1):
+            S.box(cradle, sign * 6.48, 0, z - 6.7, 2.66, 5.3, 8.95, S.black, 1.23, 0.55, "Fork")
+    elif t == "arm_clamp":
+        clamp = S.holder("Keeper", p)
+        if S.dev.id == "plx-crss12":
+            clamp.rotation_euler.z = pi / 2
+        S.box(clamp, -1.8, 0, z + 5.44, 17.4, 4, 2.52, S.black, 0.81, 0.34, "Latch")
+        S.box(clamp, 5.97, 0, z - 7, 2.6, 4, 14, S.black, 0.58, 0.28, "Hinge")
+    elif t in ("tonearm_lock", "cue_lever"):
+        S.cyl(p, 0, 0, 0, 4.3, h - 2, S.poly, 0.57)
+        if t == "cue_lever":
+            tip = Vector((0.5, -d * 0.59, 0)) if S.dev.id != "plx-crss12" else Vector((12, -3, 0))
+            end = Vector((0, 0, h - 1.4)) + tip
+            rod(p, (0, 0, h - 7), end, 1.24, metal)
+            rod(p, end - tip.normalized() * 7, end, 1.89, S.black)
+        else:
+            S.box(
+                p, 5.77, 4.5, h - 4.36, 18.7, 4.2, 4.2, S.black, 1.72, 0.8, "Height lock"
+            ).rotation_euler.z = 0.68
+    elif t == "strobe_light" and q.get("arc"):
+        g = M._Part()
+        arc = q["arc"]
+        col = S.gel(ink.color(q.get("light"), "#cfcfcf"))
+        r = arc["r"]
+        floor = 0.18
+        for i in range(25):
+            a = radians(arc["to_deg"] + (arc["from_deg"] - arc["to_deg"]) * i / 24)
+            x0, y0 = arc["centre"]
+            row = g.loop(
+                [
+                    (x0 - q["x"] + cos(a) * r0, q["y"] - y0 - sin(a) * r0, z0)
+                    for r0, z0 in (
+                        (r - w * 0.4, floor),
+                        (r + w * 0.4, floor),
+                        (r + w * 0.4, h - 0.27),
+                        (r + w * 0.4 - 0.27, h),
+                        (r - w * 0.4, h),
+                    )
+                ]
+            )
+            if i:
+                g.wall(row, last, col)
+            else:
+                g.face(row, col)
+            last = row
+        g.face(row[::-1], col)
+        S.holder("Strobe lens", p, mesh=g.mesh("Strobe lens"))
+    elif t == "led" and not q.get("dia"):
+        color = ink.color(q.get("light"), "#dadde3")
+        lit = q.get("lit", True)
+        mat = S.gel(color) if lit else S.poly
+        if q.get("window_text"):
+            mat = S.mat(
+                "Scale • " + q["window_text"],
+                r=0.41,
+                glow=0.36,
+                image=lambda: ink.cap(
+                    q["window_text"], "#132f53" if lit else "#aeb7bb", color if lit else "#26282a"
+                ),
+            )
+        S.box(p, 0, 0, 0.005, w, d, h, mat, 0.37, 0.08, "Indicator lens", bool(q.get("window_text")))
+    elif t == "button" and q.get("style") == "unlit" and not q.get("dia") and q.get("cap_text"):
+        led = q.get("led")
+
+        def legend():
+            text = q["cap_text"]
+            lines = text if isinstance(text, list) else [text]
+            bg = "#8d9096" if S.dev.id.startswith("technics-") else "#232427"
+            img = Image.new("RGB", (round(w * 8), round(d * 8)), bg)
+            fg = (
+                ink.color(q.get("light"), "#dedee1")
+                if q.get("lit")
+                else "#19191b"
+                if bg == "#8d9096"
+                else "#e8e8e8"
+            )
+            x = q.get("legend_x", q["x"]) - q["x"] + w / 2
+            if led:
+                x = w * 0.245
+            for i, line in enumerate(lines):
+                ink.lettering(
+                    ImageDraw.Draw(img),
+                    (x * 8, (d * 0.5 + (i - (len(lines) - 1) * 0.5) * 3) * 8),
+                    line,
+                    fg,
+                    min(d * 5, 25),
+                    min(x, w - x) * 15,
+                )
+            return img
+
+        a = S.mat("Key lens " + q["id"], r=0.41, glow=0.15, image=legend)
+        S.box(p, 0, 0, 0.015, w + 0.86, d + 0.86, 0.14, S.recess, 0.64, 0.06, "Key reveal")
+        S.box(p, 0, 0, 0.07, w, d, h - 0.07, a, 0.64, 0.32, "Actuator", True)
+        if led:
+            dx = (led["x1"] + led["x0"]) / 2 - q["x"]
+            dy = q["y"] - (led["y1"] + led["y0"]) / 2
+            S.box(
+                p,
+                dx,
+                dy,
+                h - 0.02,
+                led["x1"] - led["x0"],
+                led["y1"] - led["y0"],
+                0.11,
+                S.gel(q["light"]) if led["lit"] else S.recess,
+                0.29,
+                0.04,
+                "Diode",
+            )
+    elif t == "ep_adaptor":
+        S.cyl(p, 0, 0, 0.013, w * 0.59, 0.14, S.recess)
+        S.tube(p, 0, 0, 0.12, 3.6, w / 2, h, S.steel, 99, "EP adapter")
+    elif (
+        t == "button"
+        and q["id"] == "deck.start_stop"
+        and S.dev.id in ("plx-1000", "audio-technica-at-lp140xp")
+    ):
+        S.cyl(p, 0, 0, 0, w * 0.56, 0.5, S.recess)
+        S.tube(p, 0, 0, 0.35, w * 0.467, w * 0.525, h - 0.65, S.gel("#26aef4"), 72, "Start light")
+        S.cyl(p, 0, 0, 0.32, w * 0.463, h - 0.32, S.steel, 0.68, 88, "Start button")
+    elif t in (
+        "spindle",
+        "tonearm_dial",
+        "target_light",
+        "power_switch_knob",
+        "headshell_stand",
+        "record_clamp",
+        "clamp_storage",
+    ):
+        a = metal if t in ("spindle", "target_light", "locking_nut", "ep_adaptor") else S.black
+        S.cyl(p, 0, 0, 0.04, w / 2, h, a, 0.38, 60, "Precision spindle")
+        if t in ("tonearm_dial", "power_switch_knob"):
+            g = M._Part()
+            for j in range(50):
+                a = tau * j / 50
+                g.turn(
+                    [(0.33, 0), (0.33, h * 0.54), (0.26, h * 0.57)],
+                    S.poly,
+                    6,
+                    seal=True,
+                    origin=(w * 0.498 * cos(a), w * 0.498 * sin(a), h * 0.35),
+                )
+            S.holder("Grip ribs", p, mesh=g.mesh("Flutes"))
+            S.cyl(p, 0, 0, h - 0.25, w * 0.425, 0.32, S.poly, 0.08, 64)
+            S.box(p, 0, w * 0.28, h + 0.04, 1, w * 0.22, 0.11, S.ice, 0.33, 0.03, "Index")
+        if w > 14:
+            S.tube(p, 0, 0, h - 0.2, w * 0.385, w * 0.411, 0.28, S.steel, 64, "Scale")
+    else:
+        return False
+    return True
