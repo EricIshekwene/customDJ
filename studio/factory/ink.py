@@ -42,6 +42,105 @@ def lettering(draw, p, text, fill, sz, width):
     draw.text(p, text, anchor="mm", fill=fill, font=f)
 
 
+def _panel_lines(img, d, mark, ppm, printed, fill):
+    """Fit measured stacks, scales and edge legends into their plate rectangles."""
+    rows = mark["text"]
+    if (not rows or mark.get("on_cap") or mark.get("kind") != "printed_text"
+            or any(not isinstance(t, str) or not t.strip() for t in rows)):
+        return
+    # Treat a split wordmark as one string for the exclusion check.
+    joined = "".join("".join(rows).casefold().split())
+    if re.search(r"rane|pioneer|serato|technics|numark|denondj|traktor|alphatheta|rekordbox|reloop", joined):
+        return
+    x, y, a, b = mark["rect"]
+    if a <= x or b <= y:
+        return
+    cx, cy = (x + a) / 2, (y + b) / 2
+    if any(key == joined and abs(px - cx) < 3.1 and abs(py - cy) < 3.9 for key, px, py in printed):
+        return
+    # Plate artwork must not continue under a button. On AZ the lower
+    # half of the measured TALK OVER box intersects its own red key.
+    for c in d.deck:
+        if c["type"] != "button":
+            continue
+        w, h = size(c)
+        if abs(c["x"] - cx) >= w / 2 or abs(c["y"] - cy) >= (h + b - y) / 2:
+            continue
+        if abs(c["y"] - cy) < h / 2:
+            return
+        if c["y"] > cy:
+            b = min(b, c["y"] - h / 2 - 0.2)
+        else:
+            y = max(y, c["y"] + h / 2 + 0.2)
+
+    # The upper tick of the S7 sampler dial enters the measured caption.
+    if d.id == "djm-s7" and mark.get("id") == "mixer.sampler_volume_lab":
+        b -= 1.1
+    # Keep TALK OVER legible in the 2 mm of exposed panel above the AZ key.
+    if d.id == "xdj-az" and mark.get("id") == "mic.talk_over_text":
+        rows = [" ".join(rows)]
+    # A row of meter numbers belongs at the LED centres, including scales
+    # with reduced top and bottom margins (Traktor). A9 faders use equal cells.
+    n = len(rows)
+    step = (b - y) / n
+    if step <= 0:
+        return
+    centers = [y + (j + 0.5) * step for j in range(n)]
+    if n >= 5:
+        for c in d.deck:
+            led = c.get("leds") or {}
+            if led.get("count") == n and "y0" in led and abs(c["x"] - cx) < 13:
+                ticks = [led["y0"] + j * led["pitch"] for j in range(n)]
+                if y < ticks[0] < ticks[-1] < b:
+                    centers = ticks
+                    break
+    # The Ready marks its side ports on a narrow strip parallel to the edge.
+    ident = mark.get("id", "")
+    edge = d.id == "reloop-ready" and ident.startswith("edge_print_")
+    if edge:
+        centers = [41, 108] if ident.endswith("left") else [41, 62.5, 77, 91.5, 105.5]
+
+    align = mark.get("align", "center")
+    k = 4
+    em = round(v(mark.get("text_size"), 2.4) * ppm * k)
+    printed.append((joined, cx, cy))
+    for j, (t, center) in enumerate(zip(rows, centers)):
+        key = "".join(t.casefold().split())
+        if n > 1 and any(s == key and abs(px - cx) < 3.1 and abs(py - center) < 2 for s, px, py in printed):
+            continue
+        start = y if not j else (centers[j-1] + center) / 2
+        end = b if j + 1 == n else (center + centers[j+1]) / 2
+        left, top, right, bottom = [round(u * ppm) for u in (x, start, a, end)]
+        if min(right - left, bottom - top) < 1:
+            continue
+        # Rasterize on a transparent mask, then use the actual ink bounds.
+        # This keeps the small symbols and condensed labels inside the box.
+        span = round(font(em).getlength(t)) + em * 3
+        mask = Image.new("L", (span, em * 3))
+        pen = ImageDraw.Draw(mask)
+        # DJM-A9 press top shows laptops for the two computer buses. The
+        # separate USB input uses the source rectangle (portrait device).
+        if d.id == "djm-a9" and t in ("▯ A", "▯ B"):
+            glyph(pen, (0, 0, em, em * 0.78), "laptop", 255)
+            pen.text((em * 1.25, 0), t[-1], anchor="lt", fill=255, font=font(em))
+        elif t in ("▲", "▼"):
+            glyph(pen, (0, 0, em, em), "arrow_up" if t == "▲" else "arrow_down", 255)
+        else:
+            lettering(pen, (span / 2, em * 1.5), t.replace("●", "•"), 255, em, span)
+        bounds = mask.getbbox()
+        if not bounds:
+            continue
+        mask = mask.crop(bounds)
+        if edge:
+            mask = mask.transpose(Image.Transpose.ROTATE_90 if ident.endswith("left") else Image.Transpose.ROTATE_270)
+        factor = min(1 / k, (right - left) / mask.width, max(1, bottom - top - 1) / mask.height)
+        w, h = [max(1, round(u * factor)) for u in mask.size]
+        px = left if align == "left" else right - w if align == "right" else (left + right - w) // 2
+        py = max(top, min(bottom - h, round(center * ppm - h / 2)))
+        img.paste(fill, (px, py, px+w, py+h), mask.resize((w, h), Image.Resampling.LANCZOS))
+        printed.append((key, cx, center))
+
+
 def grille(draw, s, rect, fill="#303035", pitch=1.8, hole=1.1):
     # The staggered pattern on the grille is surface artwork.
     x, y, a, b = rect
@@ -336,6 +435,7 @@ def plate(d):
     if d.id == "ddj-rev5":
         # Numerals are integral to the four-cell optical window.
         marks = [m for m in marks if not m.get("id", "").endswith((".bpm_1", ".bpm_2", ".bpm_4", ".bpm_8"))]
+    stacks = []
     for mark in marks:
         if not isinstance(mark, dict):
             continue
@@ -381,6 +481,9 @@ def plate(d):
             if k in ("printed_icon", "printed_icon_x") and mark.get("icon"):
                 glyph(draw, P(*rect), mark["icon"], tone_at((x+a)/2, (y+b)/2, ink))
             if mark.get("text") and k in ("printed_text", "printed_box"):
+                if isinstance(mark["text"], list):
+                    stacks.append(mark)
+                    continue
                 text(
                     (x + a) / 2,
                     (y + b) / 2,
@@ -583,6 +686,8 @@ def plate(d):
         import four
 
         four.deck_print(text, segment, draw, P)
+    for mark in stacks:
+        _panel_lines(img, d, mark, s, printed, color(mark.get("color"), white))
     return img
 
 
