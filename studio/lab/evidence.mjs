@@ -1,3 +1,4 @@
+import {progress} from './progress.mjs'
 import {indexSheets,portSheets} from './sheet-index.mjs'
 import {readFileSync,writeFileSync,existsSync,readdirSync,mkdirSync,copyFileSync,renameSync} from 'node:fs'
 import {createHash} from 'node:crypto'
@@ -69,3 +70,4 @@ writeFileSync(join(root,'index.'+process.pid+'.part'),JSON.stringify(rows))
 renameSync(join(root,'index.'+process.pid+'.part'),join(root,'index.json'))
 console.log(rows.length,'models,',rows.filter(q=>q.coverage).length,'have completed ten angles,',rows.reduce((n,r)=>n+(r.views?.length||0),0),'renders,',rows.filter(q=>q.coverage).reduce((n,r)=>n+r.parts,0),'components tested')
 for(const name of ['inspect.html','inspect.js'])if(existsSync('lab/'+name))copyFileSync('lab/'+name,join(site,name))
+if(existsSync(join(site,'checks/index.json')))progress(site,rows)
