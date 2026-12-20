@@ -138,6 +138,14 @@ def video(name, root):
     )["streams"]
     assert len(probe) == 1 and probe[0]["codec_name"] == "h264" and probe[0]["pix_fmt"] == "yuv420p"
     info = probe[0]
+    assert (
+        info["color_range"] == "tv"
+        and info["color_space"] == "bt709"
+        and info["color_transfer"] == "bt709"
+        and info["color_primaries"] == "bt709"
+    )
+    data = filename.read_bytes()
+    assert 0 < data.find(b"moov") < data.find(b"mdat")
     assert int(info["nb_frames"]) == FRAMES and info["r_frame_rate"] == f"{FPS}/1"
     assert abs(float(info["duration"]) - FRAMES / FPS) < 1e-6
     assert info["width"] * 9 == info["height"] * 16 and info["width"] >= 1280
@@ -165,6 +173,9 @@ def video(name, root):
     assert delta.min() > 0.02
     return dict(
         codec=info["codec_name"],
+        pixelFormat=info["pix_fmt"],
+        colorSpace=info["color_space"],
+        fastStart=True,
         seconds=float(info["duration"]),
         width=info["width"],
         height=info["height"],

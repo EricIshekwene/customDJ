@@ -422,6 +422,10 @@ def render(variant, opt):
         bpy.ops.render.render(write_still=True)
         print("FRAME", variant, f, round(time.monotonic() - t, 3), flush=True)
     if opt.movie:
+        # Cycles JPEGs are full-range BT.601. ffmpeg 9 can preserve their
+        # full-range flag even with -pix_fmt yuv420p unless it is rescaled.
+        output = root / (variant + ".mp4")
+        temporary = root / (variant + ".next.mp4")
         subprocess.run(
             [
                 "ffmpeg",
@@ -437,6 +441,17 @@ def render(variant, opt):
                 "-frames:v",
                 str(END),
                 "-an",
+                "-vf",
+                "scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p,"
+                "setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
+                "-color_range",
+                "tv",
+                "-colorspace",
+                "bt709",
+                "-color_primaries",
+                "bt709",
+                "-color_trc",
+                "bt709",
                 "-pix_fmt",
                 "yuv420p",
                 "-c:v",
@@ -445,10 +460,11 @@ def render(variant, opt):
                 "16",
                 "-movflags",
                 "+faststart",
-                str(root / (variant + ".mp4")),
+                str(temporary),
             ],
             check=True,
         )
+        temporary.replace(output)
 
 
 if __name__ == "__main__":
