@@ -8,7 +8,7 @@ import ink
 
 def transport(p,c,h):
     profile=c.get("key_profile",{})
-    silver=S.dev.id=="xdj-rx3"
+    rx3=S.dev.id=="xdj-rx3"
     opus=S.dev.id=="opus-quad"
     center_light=S.dev.id=="ddj-grv6"
     narrow=S.dev.id=="xdj-xz"
@@ -40,19 +40,25 @@ def transport(p,c,h):
     # Retain a short, non-intersecting shoulder on narrow spun faces.
     lip=min(1.,(dark-top)/1.24)
     turned('Transport shoulder',[(dark,.003),(dark,.12),(dark-.12*lip,.24),(dark-.41*lip,.33),(top+.26*lip,.33),(top+.26*lip,.003)],S.recess)
-    turned('Turned bevel',[(dark-.49*lip,.34),(dark-.49*lip,.49),(dark-.56*lip,.63),(top+.51*lip,h-.17),(top+.25*lip,h-.059),(top,h-.034),(top,.34)],S.steel if silver else S.mat('Anthracite edge','202125' if center_light else '393a3e',.215,.82))
+    turned('Turned bevel',[(dark-.49*lip,.34),(dark-.49*lip,.49),(dark-.56*lip,.63),(top+.51*lip,h-.17),(top+.25*lip,h-.059),(top,h-.034),(top,.34)],S.mat('Graphite turned edge','525357',.225,.88) if rx3 else S.mat('Anthracite edge','202125' if center_light else '393a3e',.215,.82))
     def brushed():
         # Fine circular cuts in the dark insert. The lettering is ink on the
         # turned top face. It has no independent geometry above that face.
         y,x=np.mgrid[-256:256,-256:256]
         r=np.hypot(x,y)
         a=np.array([28,29,32])*(1+.105*np.sin(r*2.37)+.03*np.cos(.683*r))[:,:,None]
-        if narrow:a*=1.8
-        if silver:
-            a=np.array([143,143,146])*(1+.053*np.sin(r*2.37)+.16*np.cos(4*np.arctan2(y,x)))[:,:,None]
+        if rx3 or narrow:
+            # The RX3 has a graphite insert and the XZ a much darker one.
+            # Fine circular cuts and a restrained directional variation in
+            # the brushing. The specular response comes from the PBR metal.
+            base=np.array([62,63,65] if rx3 else [24,24,26])
+            cut=.053*np.sin(r*2.37)+.026*np.cos(.683*r)
+            direction=np.cos(4*np.arctan2(y,x)+1.5)
+            strength=.24 if rx3 else .34
+            a=base*(1+cut+strength*direction)[:,:,None]
         im=Image.fromarray(np.uint8(a))
         dr=ImageDraw.Draw(im)
-        fg=c['light'] if center_light else '#e0e2e4'
+        fg=c['light'] if center_light else ('#f2f2f4' if narrow else '#e0e2e4')
         if c['id'].endswith('play'):
             dr.polygon([(166,231),(166,281),(232,256)],fg)
             dr.line((244,284,273,228),fg,6)
