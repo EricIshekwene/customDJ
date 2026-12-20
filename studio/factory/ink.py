@@ -399,6 +399,13 @@ def plate(d):
         draw.ellipse(P(x-1.3,y-1.3,x+1.3,y+1.3),fill=white)
     for c in d.deck:
         typ = c["type"]
+        if d.id == "rane-four":
+            # Four prints one shared legend between the Beat Jump pair and
+            # larger numbers at individual channel datums in deck_print.
+            if c["id"].endswith(".beat_jump_back"):
+                c = {**c, "sublabel": None}
+            if c["id"].startswith("mixer.fader_ch"):
+                c = {**c, "label": None}
         if d.id == "plx-1000" and c["id"] == "pitch.reset":
             # The source already gives the printed legend's measured rectangle.
             continue

@@ -266,7 +266,7 @@ export function compile(db,c){
   if(!src)throw Error('Unknown component')
   const x=mod.x??basis.x,y=mod.y??basis.y,z=mod.z??basis.z??0
   const placement=original.face==='top'?{x,y,z:0}:wallPosition(d,original.face,isSide(original)?y:x,z)
-  if(!extra&&original.face==='rear')placement.y=original.y
+  if(!extra&&['front','rear'].includes(original.face))placement.y=original.y
   const role=mod.role??basis.role??mapping(original,db.devices.get(original.device))
   parts.push({...src,id:uid,...placement,face:original.face,section:basis.section||original.section,
     original,src,role,extra,caption:mod.caption||'',paint:mod.paint||'Original',moved:x!==basis.x||y!==basis.y||z!==(basis.z??0),swapped:original!==src,
