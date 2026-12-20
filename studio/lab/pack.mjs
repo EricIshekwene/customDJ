@@ -1,3 +1,4 @@
+import {compose,indexCatalog} from './project.js'
 import fs from 'node:fs'
 import path from 'node:path'
 import {createCanvas,loadImage} from '@napi-rs/canvas'
@@ -45,9 +46,26 @@ for(const name of ['rig-io.json','rig-io.report.json','rig-io.step','rig-io.disp
  const src=path.join(folder,'catalog/cad',name)
  if(exists(src))copy(src,'examples/'+name)
 }
-for(const name of ['summary.csv','REPORT.md','REVIEW.md','ranked.csv','residuals.csv',...shipped.map(id=>id+'.json')]){
+for(const name of ['summary.csv','REPORT.md','REVIEW.md','changes.csv','ranked.csv','residuals.csv',...shipped.map(id=>id+'.json')]){
  const src=path.join(folder,'inspection/dist',name)
  if(exists(src))copy(src,'checks/'+name)
+}
+// Regenerate top-panel functions as the live engine gains controls. Preserve
+// hand-placed jack locations and reject stale source geometry.
+const rigFile=path.join(site,'examples/rig-io.json')
+if(exists(rigFile)){
+ const rig=JSON.parse(fs.readFileSync(rigFile))
+ const club=compose(indexCatalog(cat),[{device:'cdj-3000',section:'Whole panel',side:'L'},{device:'djm-s11',section:'Whole panel'},{device:'cdj-3000',section:'Whole panel',side:'R'}])
+ for(const slot of club.extra){
+   const e=rig.extra.find(q=>q.uid===slot.uid)
+   if(!e||e.device!==slot.device||e.part!==slot.part||e.x!==slot.x||e.y!==slot.y)throw Error('Recheck the measured club rig before export')
+   e.role=slot.role
+ }
+ fs.writeFileSync(rigFile,JSON.stringify(rig,null,2)+'\n')
+}
+if(exists('tests/effects-render.html')){
+ copy('tests/effects-render.html','checks/effects-render.html')
+ await bundle({entryPoints:['tests/effects-render.js'],bundle:true,format:'esm',minify:true,outfile:path.join(site,'checks/effects-render.js')})
 }
 const report=path.join(folder,'inspection/dist/index.json')
 if(exists(report))copy(report,'checks/index.json')

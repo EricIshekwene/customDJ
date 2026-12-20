@@ -28,7 +28,7 @@ for(const [i,s] of sides.entries()){
 for(const side of ['L','R'])for(const next of [side,side==='L'?'C':'D','toggle']){
  roles['bank.'+side+'.'+next]=(side==='L'?'Left':'Right')+' layer · '+(next==='toggle'?'Switch decks':'Deck '+tag(next))
 }
-for(const [i,effect] of ['Echo','Recycler','Scale down','Reverb','Matrix','Echo out'].entries())roles['mixer.main_fx_'+(i+1)]='Effect · '+effect
+for(const [i,effect] of ['Echo','Recycler','Scale down','Reverb','Matrix','Echo out','Back spin','Flanger','Vinyl brake','Phaser','Riser'].entries())roles['mixer.main_fx_'+(i+1)]='Effect · '+effect
 for(const [i,effect] of ['Filter','Filter roll','Noise','Flanger'].entries()){
  roles['mixer.chfx_sel_'+(i+1)]='Channel effect · '+effect
  roles['mixer.fx_assign_ch'+(i+1)]='FX assign · '+'ABCD'[i]
@@ -51,7 +51,8 @@ export function mapping(p,d,forced){
  if(p.face!=='top'||/^(?:trs|bt|midi|link|vt)\.|^mixer\.trs_|hp_cue|headphone/.test(k))return ''
  if(/jog_wheel|^jog$|turntable_platter|^platter$/.test(t))return use+'jog'
  if(/display|screen/.test(t))return /pad/.test(k)?use+'pads':/fx/.test(k)?'mixer.screen':use+'screen'
- if(d.id==='rane-four'&&/^mixer\.main_fx_[34]$/.test(k))return ''
+ if(d.id==='rane-four'&&k==='mixer.main_fx_4')return 'mixer.main_fx_11'
+ if(d.id==='rane-four'&&k==='mixer.main_fx_3')return ''
  if(roles[k]&&validRoles(p).some(([r])=>r===k)&&k.startsWith('mixer.'))return k
  if(t==='paddle_lever'&&/fx|lever|lock_fx/.test(k)&&!/(3|4)$/.test(k)){
    const left=/_1$|left|^deck1\.|^channel_1\./.test(k)
@@ -70,6 +71,8 @@ export function mapping(p,d,forced){
    const fx=tail.match(/^fx_select_([1-6])$/)
    if(fx){
      if(/SOFTWARE FX/.test(p.name))return 'mixer.main_fx_'+fx[1]
+     const index=['BACK SPIN','FLANGER','VINYL BRAKE','PHASER','RISER'].findIndex(name=>p.name.includes('SELECT '+name))
+     if(index!==-1)return 'mixer.main_fx_'+(index+7)
      if(/SELECT ECHO/.test(p.name))return 'mixer.main_fx_1'
      if(/SELECT REVERB/.test(p.name))return 'mixer.main_fx_4'
      return ''
@@ -115,6 +118,9 @@ export function mapping(p,d,forced){
  if(['beat_jump_back','beat_jump_fwd','loop_half','loop_double','pitch_bend_minus','pitch_bend_plus','range'].includes(tail))return use+tail
  return ''
 }
+export const coats=['Original','Powder coat','Brushed alloy','Satin','Gloss']
+export const environments=['Studio','Daylight','Booth','Blackout']
+export const defaults={coat:'Original',light:'Studio',inscription:''}
 export const recipe=(base='rane-performer',name='')=>({version:3,base,name,finish:'Original',size:[780,390,70],edits:{},extra:[]})
 export const ref=p=>({device:p.device,part:p.id})
 export function indexCatalog(c){
@@ -141,12 +147,12 @@ export function compile(db,c){
   const placement=original.face==='top'?{x,y,z:0}:wallPosition(d,original.face,isSide(original)?y:x,z)
   const role=mod.role??basis.role??mapping(original,db.devices.get(original.device))
   parts.push({...src,id:uid,...placement,face:original.face,section:basis.section||original.section,
-    original,src,role,extra,paint:mod.paint||'Original',moved:x!==basis.x||y!==basis.y||z!==(basis.z??0),swapped:original!==src,
+    original,src,role,extra,caption:mod.caption||'',paint:mod.paint||'Original',moved:x!==basis.x||y!==basis.y||z!==(basis.z??0),swapped:original!==src,
     group:basis.group||'',groupName:basis.groupName||''})
  }
  for(const p of d.parts)place(p.id,p,p,false)
  for(const e of c.extra)place(e.uid,db.lookup(e),e,true)
- return {...d,parts,finish:c.finish,title:c.name||d.name,custom:d.id==='custom',rebuilt:d.id==='custom'||parts.some(p=>p.face==='top'&&(p.moved||p.extra||p.swapped&&(p.w!==p.original.w||p.d!==p.original.d||p.travel!==p.original.travel||p.shape!==p.original.shape)))||d.parts.some(p=>p.face==='top'&&c.edits[p.id]?.removed)}
+ return {...d,parts,look:c.look||defaults,finish:c.finish,title:c.name||d.name,custom:d.id==='custom',rebuilt:d.id==='custom'||parts.some(p=>p.face==='top'&&(p.moved||p.extra||p.swapped&&(p.w!==p.original.w||p.d!==p.original.d||p.travel!==p.original.travel||p.shape!==p.original.shape)))||d.parts.some(p=>p.face==='top'&&c.edits[p.id]?.removed)}
 }
 export function validate(db,c){
  const bad=()=>{throw Error('This file is not a supported CustomDJ V3 design.')}
@@ -154,6 +160,7 @@ export function validate(db,c){
  if(!c.size.every((v,i)=>Number.isFinite(v)&&v>=[180,160,28][i]&&v<=[1800,850,185][i]))bad()
  const d=db.devices.get(c.base)
  if(!d&&c.base!=='custom')bad()
+ if(c.look!==undefined&&(!c.look||!coats.includes(c.look.coat)||!environments.includes(c.look.light)||typeof c.look.inscription!=='string'||c.look.inscription.length>36||Object.keys(c.look).some(k=>!Object.hasOwn(defaults,k))))bad()
  const used=new Set(d?.byId.keys()||[])
  const pos=v=>Number.isFinite(v)&&Math.abs(v)<=2500
  for(const e of c.extra){
@@ -162,7 +169,8 @@ export function validate(db,c){
   used.add(e.uid)
  }
  for(const [id,v] of Object.entries(c.edits)){
-  if(!used.has(id)||!v||Object.keys(v).some(k=>!['x','y','z','device','part','paint','role','removed'].includes(k)))bad()
+  if(!used.has(id)||!v||Object.keys(v).some(k=>!['x','y','z','device','part','paint','role','removed','caption'].includes(k)))bad()
+  if(v.caption!==undefined&&(typeof v.caption!=='string'||v.caption.length>28))bad()
   if(v.role!==undefined&&!Object.hasOwn(roles,v.role)||v.paint!==undefined&&!Object.hasOwn(paints,v.paint)||v.x!==undefined&&!pos(v.x)||v.y!==undefined&&!pos(v.y)||v.z!==undefined&&!pos(v.z)||v.removed!==undefined&&typeof v.removed!=='boolean')bad()
   if(('device'in v||'part'in v)&&!db.lookup(v))bad()
  }
@@ -170,7 +178,7 @@ export function validate(db,c){
  for(const p of out.parts){
   if((p.face!=='top'&&!out.custom&&p.moved)||p.src.face!==p.original.face||p.src.type!==p.original.type||!validRoles(p.src).some(([r])=>r===p.role)&&p.role!==mapping(p.original,db.devices.get(p.original.device)))bad()
  }
- return structuredClone({version:3,base:c.base,name:c.name,finish:c.finish,size:c.size,edits:c.edits,extra:c.extra})
+ return structuredClone({version:3,base:c.base,name:c.name,finish:c.finish,size:c.size,edits:c.edits,extra:c.extra,...(c.look?{look:c.look}:{})})
 }
 export function editPart(c,id,patch){
  c.edits[id]={...c.edits[id],...patch}
@@ -214,6 +222,19 @@ export function groups(d){
  const pads=top.filter(p=>/performance_pad/.test(p.type))
  const faders=top.filter(p=>/^channel_fader$|^crossfader$/.test(p.type))
  const options={'Whole panel':top,'Left deck':left,'Mixer':left.length&&right.length?middle:[],'Right deck':right,'Pad bank':pads.filter(p=>p.x<d.width/2),'Fader bank':faders}
+ for(let i=1;i<=4;i++){
+   const strip=top.filter(p=>{
+     const r=mapping(p,d)
+     return r==='mixer.fader_ch'+i||r.startsWith('mixer.ch'+i+'_')||p.id.endsWith('ch'+i+'_meter')
+   })
+   if(strip.length>=3)options['Channel '+i]=strip
+ }
+ for(const [i,s] of ['L','R'].entries()){
+   const tests=top.map(p=>[p,mapping(p,d)]).filter(([,r])=>r.startsWith(prefix(s)))
+   const word=i?'Right ':'Left '
+   options[word+'transport']=tests.filter(([,r])=>/\.(?:start_stop|cue|sync)$/.test(r)).map(([p])=>p)
+   options[word+'hot cues']=tests.filter(([,r])=>/\.pad_/.test(r)).map(([p])=>p)
+ }
  return Object.entries(options).filter(([,a])=>a.length>=2)
 }
 export function compose(db,slots){
@@ -230,7 +251,11 @@ export function compose(db,slots){
  let x=6
  sections.forEach(({d,parts,section,side,bounds,width},i)=>{
   const top=(c.size[1]-bounds.d)/2
-  for(const p of parts)addPart(c,p,x+10+p.x-bounds.x,top+p.y-bounds.y,mapping(p,d,side),'s'+i,d.name+' · '+section)
+  for(const p of parts){
+    let role=mapping(p,d,side)
+    if(side&&section.startsWith('Channel '))role=role.replace(/ch[1-4]/,'ch'+(sides.indexOf(side)+1))
+    addPart(c,p,x+10+p.x-bounds.x,top+p.y-bounds.y,role,'s'+i,d.name+' · '+section)
+  }
   x+=width
  })
  if(c.extra.length>400)throw Error('Choose fewer than 401 controls.')

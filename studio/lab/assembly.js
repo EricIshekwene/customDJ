@@ -1,8 +1,9 @@
+import {stylePanel} from './surfaces.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {paints,finishes,bankRole,sideOf,sides} from './project.js'
-import {chassis,plate} from './plate.js'
+import {chassis,plate,openings} from './plate.js'
 export const label=o=>o.userData.name||o.name
 const std=new GLTFLoader()
 const v2='rane-performer'
@@ -77,6 +78,7 @@ export function library(db){
   async load(d){
    const need=new Set(d.parts.map(p=>p.src.device))
    if(!d.custom)need.add(d.id)
+   for(const p of d.parts)if(p.extra&&p.group&&p.original.type==='display')need.add(p.original.device)
    const found=new Map()
    // Limit peak decode pressure for recipes containing many different instruments.
    const queue=[...need]
@@ -110,13 +112,13 @@ function liveDisplay(o,p,engine,state){
    const side=sideOf(bankRole(role,engine.banks))
    if(isPads)engine.drawPads(side,c)
    else if(isFX)engine.drawFx(c)
-   else if(round)roundDisplay(c,engine,side)
+   else if(round)roundDisplay(c,engine,side,['ns4fx','mixtrack-platinum-fx'].includes(p.src.device))
    else if(landscape)wideDisplay(c,engine,side)
    else engine.draw(side,c)
    map.needsUpdate=true
  })
 }
-function roundDisplay(canvas,engine,side){
+function roundDisplay(canvas,engine,side,led){
  const c=canvas.getContext('2d'),t=engine.state(side),r=180
  c.fillStyle='#090c10';c.fillRect(0,0,360,360)
  c.save();c.translate(r,r)
@@ -124,9 +126,9 @@ function roundDisplay(canvas,engine,side){
    c.lineWidth=weight;c.strokeStyle=color;c.beginPath()
    c.arc(0,0,rad,-Math.PI/2,theta-Math.PI/2);c.stroke()
  }
- const color=side==='L'?'#69b3ff':'#68f0da',u=t.time/t.duration
+ const color=led?'#ff3a28':({L:'#69b3ff',R:'#68f0da',C:'#ffbf64',D:'#be92ff'})[side],u=t.time/t.duration
  arc(156,Math.PI*2,15,'#303641');arc(156,2*Math.PI*u,15,color)
- c.fillStyle='white';c.textAlign='center';c.font='600 51px Barlow Condensed,sans-serif'
+ c.fillStyle=led?color:'white';c.textAlign='center';c.font='600 51px Barlow Condensed,sans-serif'
  c.fillText(t.bpm.toFixed(1),0,-55)
  const sec=Math.max(0,t.duration-t.time)
  c.font='600 38px Barlow Condensed,sans-serif'
@@ -169,7 +171,19 @@ function decorate(o,p,s,engine){
  o.traverse(a=>{
   const n=label(a)
   if(/^Rotor[:.]/.test(n))part.rotor=a
-  if(n.startsWith('Cap:'))part.cap=a
+  if(n.startsWith('Cap:')){
+    part.cap=a
+    s.layers.push([a,a.position.y,18])
+  }
+  if(n.startsWith('Lamp:')&&a.userData.travelMm){
+    const lamp={node:a,travel:a.userData.travelMm,raised:a.userData.raised}
+    part.lamp=lamp
+    s.lamps.set([p.group,p.src.device,a.userData.switch].join('/'),lamp)
+  }
+  if(p.face==='top'&&p.src.device!==v2){
+    const distance=/^Rotor:/.test(n)?25:/^Pixels:/.test(n)?10:/^Annular glass|^Cover lip|^Lens gasket/.test(n)?17:/^Slipmat|^Mat pinstripe/.test(n)?16:0
+    if(distance)s.layers.push([a,a.position.y,distance])
+  }
   if(n.startsWith('FX rocker'))part.rocker=a
   if(layer[n.split('.')[0]])s.layers.push([a,a.position.y,layer[n.split('.')[0]]])
   if(!a.isMesh)return
@@ -211,10 +225,10 @@ function decorate(o,p,s,engine){
 // mount on the new face. Use donor datums in mm, including negative overhangs.
 function displayModules(d,assets,s){
  const groups=new Map()
- if(!d.custom)return groups
- for(const p of d.parts){
-  if(!p.group||p.moved||p.swapped||p.type!=='display'||p.d<75)continue
-  const donor=assets.get(p.src.device),host=donor.parts.get(p.src.id)
+ for(const mount of openings(d).auxiliary){
+  const p=d.parts.find(q=>q.id===mount.id)
+  if(!p?.extra||!p.group)continue
+  const donor=assets.get(mount.device),host=donor.parts.get(p.original.id)
   const supports=[]
   donor.body.traverse(o=>{if(['Display hood','Browse wing'].includes(label(o)))supports.push(o)})
   if(!supports.length||Math.abs(host.rotation.x)<.05)continue
@@ -229,12 +243,12 @@ function displayModules(d,assets,s){
   }
   s.root.add(group)
   s.layers.push([group,offset.y,45])
-  groups.set(p.group,{offset,dev:p.src.device,tilt:host.rotation.x})
+  groups.set(p.group,{offset,dev:mount.device,tilt:host.rotation.x})
  }
  return groups
 }
 export function assembly(d,assets,engine){
- const state={root:new T.Group(),parts:new Map(),temp:new Set(),layers:[],screens:[],lights:[],stockDisplays:new Map(),generated:[]}
+ const state={root:new T.Group(),parts:new Map(),temp:new Set(),layers:[],lamps:new Map(),screens:[],lights:[],stockDisplays:new Map(),generated:[]}
  const s=state
  s.root.name='CustomDJ'
  s.dispose=()=>{s.temp.forEach(x=>x.dispose());s.generated.forEach(release)}
@@ -243,14 +257,18 @@ export function assembly(d,assets,engine){
  base.traverse(o=>{
   const n=label(o)
   if(!o.isMesh)return
+  if(d.custom&&/^(Wall|Internal shadow) /.test(n)){
+    const side=n.split(' ').at(-1),axis=['front','rear'].includes(side)?'z':'x'
+    s.layers.push([o,o.position[axis],['front','right'].includes(side)?24:-24,axis])
+  }
   const m=o.material
   const top=/^(Panel(Mixer|Faders|Left|Right)|Plate)$/.test(n)||/^Silkscreen • (Plate|Panel)/.test(m.name)
   if(top){
     if(d.rebuilt){o.visible=false;return}
     s.layers.push([o,o.position.y,46])
-    if(finishes[d.finish]){
+    if(finishes[d.finish]||d.look.coat!=='Original'){
       o.material=m.clone()
-      o.material.color.set(finishes[d.finish]).multiplyScalar(1/.022)
+      stylePanel(o.material,d,s.temp)
       s.temp.add(o.material)
     }
   }
@@ -291,6 +309,15 @@ export function assembly(d,assets,engine){
   s.root.add(o)
   decorate(o,p,s,engine)
  }
+ for(const item of s.parts.values()){
+   const p=item.p
+   const light=item.lamp||s.lamps.get([p.group,p.src.device,p.src.id].join('/'))
+   if(light)item.toggleLamp=()=>{
+     light.raised=!light.raised
+     light.node.position.y=light.raised?light.travel:0
+     return light.raised
+   }
+ }
  const lamps=['#1e2127','#35ee86','#ffb712','#ff3535'].map(color=>new T.MeshBasicMaterial({color,toneMapped:false}))
  lamps.forEach(m=>s.temp.add(m))
  const counts=new Map()
@@ -303,7 +330,7 @@ export function assembly(d,assets,engine){
   const active=Object.fromEntries(engine.sides.map(k=>[k,engine.state(k)])),master=engine.outputMeters()
   for(const {o,p,cap,angle,rotor,rocker,signals} of s.parts.values()){
    const resolved=bankRole(p.role,engine.banks),side=active[sideOf(resolved)]||active.L
-   if(rocker&&resolved.startsWith('mixer.fx_paddle_')&&!rocker.userData.gripped)rocker.rotation.x=play&&engine.lit?.(resolved)?-.34:0
+   if(rocker&&resolved.startsWith('mixer.fx_paddle_')&&!rocker.userData.gripped)rocker.rotation.x=play&&engine.lit?.(resolved)?-.21:0
    if(signals.length){
      const bank=resolved.startsWith('bank.')?resolved.split('.'):null
      const pad=resolved.match(/\.pad_([1-8])$/)?.[1]
@@ -330,6 +357,20 @@ export function assembly(d,assets,engine){
   s.root.traverse(o=>a.push(o));clone.traverse(o=>b.push(o))
   for(let i=0;i<a.length;i++){
    const o=b[i]
+   if(o.isMesh&&o.geometry.attributes.normal){
+     const normal=o.geometry.attributes.normal,vec=new T.Vector3()
+     for(let j=0;j<normal.count;j++){
+       if(Math.abs(vec.fromBufferAttribute(normal,j).length()-1)<.0005)continue
+       o.geometry=o.geometry.clone()
+       const a=o.geometry.attributes.normal
+       for(let k=0;k<a.count;k++){
+         vec.fromBufferAttribute(a,k)
+         if(!vec.lengthSq())vec.set(0,1,0)
+         vec.normalize();a.setXYZ(k,vec.x,vec.y,vec.z)
+       }
+       break
+     }
+   }
    if(s.stockDisplays.has(a[i].uuid))o.material=s.stockDisplays.get(a[i].uuid)
    if(o.isMesh&&o.material.thickness){o.material=o.material.clone();o.material.thickness/=1000}
   }

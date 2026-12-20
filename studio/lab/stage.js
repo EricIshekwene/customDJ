@@ -1,3 +1,4 @@
+import {environments} from './surfaces.js'
 import * as T from 'three'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 import {navigation} from '../web/navigation.js'
@@ -17,7 +18,18 @@ export function createStage(db,engine,api){
  key.shadow.normalBias=.42;key.shadow.bias=-.00011;key.shadow.radius=3
  const rim=new T.DirectionalLight(0xe6efff,1.26)
  rim.position.set(440,260,-420)
- scene.add(key,rim)
+ const sideLight=new T.DirectionalLight(0xffffff,0)
+ sideLight.position.set(-700,180,-90)
+ scene.add(key,rim,sideLight)
+ function lighting(name){
+  const env=environments[name]||environments.Studio
+  $('stage').dataset.light=name
+  r.toneMappingExposure=env.exposure;scene.environmentIntensity=env.sky
+  key.color.setHex(env.keyColor);key.intensity=env.key
+  rim.color.setHex(env.rimColor);rim.intensity=env.rim
+  sideLight.color.setHex(env.fill);sideLight.intensity=env.power
+  changed()
+ }
  const floorMap=document.createElement('canvas')
  floorMap.width=1024;floorMap.height=768
  const floorTex=new T.CanvasTexture(floorMap)
@@ -92,7 +104,7 @@ export function createStage(db,engine,api){
    const candidate=assembly(next,assets,engine)
    const domainChanged=d.id!==next.id||d.width!==next.width||d.depth!==next.depth
    if(s){scene.remove(s.root);s.dispose()}
-   s=candidate;d=next
+   s=candidate;d=next;lighting(d.look.light)
    scene.add(s.root);s.root.updateMatrixWorld(true)
    lib.prune(assets);shadow(d)
    if(reset||domainChanged){split=0;nav.fit('angle',true)}
@@ -221,7 +233,7 @@ export function createStage(db,engine,api){
     const hold=drag
     drag.timer=setTimeout(()=>{if(drag===hold){hold.held=true;engine.hold(role,true);changed()}},185)
   }
-  if(kind==='press'&&target.rocker){target.rocker.userData.gripped=true;target.rocker.rotation.x=.36;changed()}
+  if(kind==='press'&&target.rocker){target.rocker.userData.gripped=true;target.rocker.rotation.x=.21;changed()}
  }
  canvas.onpointermove=e=>{
   if(!touches.has(e.pointerId)){
@@ -294,6 +306,7 @@ export function createStage(db,engine,api){
   cancel()
   if(held||moved||kind==='jog'||kind==='pan'||kind==='adjust')return
   if(kind==='press'){
+   if(target.toggleLamp&&!role){api.toast(target.toggleLamp()?'Stylus light raised':'Stylus light lowered');changed();return}
    if(!role||!engine.press(role)){api.toast(target.rocker?'Paddle motion preview · Effects not routed':'No transport action assigned');return}
    if(role.startsWith('bank.'))api.toast('Deck '+tag(engine.banks[role.split('.')[1]])+' selected')
    const o=target.o
@@ -304,7 +317,7 @@ export function createStage(db,engine,api){
  }
  canvas.addEventListener('dblclick',e=>{const part=pick(e);if(part&&(!playing||nav.locked)){e.stopImmediatePropagation();api.select(part.p.id,true)}},true)
  canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(touches.delete(e.pointerId))cancel()}
- return {load,nav,focus,changed,select(id){selected=id;invalidate()},setMove(v){moving=v;canvas.style.cursor=v?'move':'grab'},mode(v){playing=v;nav.mode(v);if(v&&splitGoal)nav.fit();changed()},
+ return {load,nav,focus,changed,lighting,select(id){selected=id;invalidate()},setMove(v){moving=v;canvas.style.cursor=v?'move':'grab'},mode(v){playing=v;nav.mode(v);if(v&&splitGoal)nav.fit();changed()},
   explode(){if(splitGoal)nav.fit();else{nav.exploded();separate(true)}},
   picture(){r.render(scene,camera);return canvas.toDataURL('image/png')},
   export(){return s.export()}}

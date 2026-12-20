@@ -65,7 +65,12 @@ async function show(){
    const v=g.views.find(a=>a.name===view)
    if(!v)return '<div class="metric"><div class="bar">'+view+'<small>Needs reference</small></div></div>'
    return '<div class="metric"><div class="bar"><strong>'+view+'</strong><b>'+value(v.rmsPx)+' / '+v.limitPx+' px</b></div><small>'+v.points+' landmarks'+(v.p90mm!=null?' · p90 '+v.p90mm+' mm':'')+' · '+esc(v.method)+'</small><div class="track"><i class="'+(v.passed?'':'warn')+'" style="width:'+Math.min(100,v.rmsPx/v.limitPx*100)+'%"></i></div></div>'
- }).join('')+'<div class="actions"><a class="btn action" href="./#preset/'+d.id+'">Open preset ↗</a><a href="checks/'+d.id+'.json" download>Measurements</a><a href="models/'+d.id+'.glb" download>GLB</a></div>'
+ }).join('')+'<div class="actions"><a class="btn action" href="./#preset/'+d.id+'">Open preset ↗</a><a href="checks/'+d.id+'.json" download>Measurements</a><a href="models/'+d.id+'.glb" download>GLB</a><a href="blender/'+d.id+'.blend" download>Blender</a></div><div id="cadLink"></div>'
+ fetch('cad/'+d.id+'.json').then(r=>r.ok?r.json():null).then(a=>{
+    if(!a||i!==serial)return
+    const count=a.omittedOffPanel.length+a.skippedTop.length
+    $('cadLink').innerHTML='<small>CAD shell study · '+count+' unresolved mounts</small><div class="actions"><a href="cad/'+d.id+'.step" download>Shell STEP</a>'+(a.wallStudy?'<a href="cad/'+d.id+'-walls.step" download>Walls STEP</a>':'')+(a.auxiliaryStudy?'<a href="cad/'+d.id+'-display.step" download>Displays STEP</a>':'')+'<a href="cad/'+d.id+'.json" download>Mount report</a></div>'
+ })
 }
 $('search').oninput=$('filter').onchange=draw
 draw();await show()

@@ -82,3 +82,26 @@ test('Invalid recipes are rejected before the scene is changed',()=>{
  const c=recipe('rane-four')
  for(const patch of [{base:'unknown'},{size:[NaN,50,700]},{edits:{bad:{x:0}}},{version:2},{extra:[null]},{edits:{'deck_left.jog':{role:'mixer.crossfader'}}},{edits:{'deck_left.jog':{device:'rane-four',part:'deck_left.pad_1'}}}])assert.throws(()=>prep({...c,...patch}))
 })
+import {appendSection,changeSection,groupsIn,planPreview} from './modules.js'
+test('A channel strip travels as a unit and does not rearrange unrelated donor sections',()=>{
+ const c=recipe('custom')
+ const {next,build:first}=appendSection(db,c,{device:'rane-four',section:'Channel 1',side:'D',placement:'inside'})
+ const strip=groupsIn(first)[0]
+ assert.ok(strip.parts.some(p=>p.role==='mixer.fader_ch4'))
+ assert.ok(!strip.parts.some(p=>p.role==='mixer.fader_ch1'))
+ const moved=changeSection(next,strip.parts,'move',[-10,15])
+ const b=prep(moved)
+ assert.ok(checkLayout(b).ok)
+ assert.equal(b.parts.length,first.parts.length)
+ assert.ok(Math.abs(b.parts[0].y-first.parts[0].y-15)<.001)
+ const both=appendSection(db,moved,{device:'ddj-flx4',section:'Left deck',placement:'left'})
+ assert.equal(groupsIn(both.build).length,2)
+ assert.ok(both.build.width>b.width)
+ assert.ok(!planPreview(both.build).includes('undefined'))
+ const smaller=changeSection(both.next,groupsIn(both.build)[1].parts,'remove')
+ assert.equal(prep(smaller).parts.length,strip.parts.length)
+})
+test('Changing deck layers reroutes a two-channel strip, keeping physical four-channel stages independent',()=>{
+ assert.equal(bankRole('mixer.fader_ch2',{L:'C',R:'D',linkMixer:true}),'mixer.fader_ch4')
+ assert.equal(bankRole('mixer.ch1_high',{L:'C',R:'D',linkMixer:false}),'mixer.ch1_high')
+})

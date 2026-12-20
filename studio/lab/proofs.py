@@ -57,6 +57,7 @@ def proof(slug,phase):
     scene.render.filepath=str(site/'progress'/(slug+'-'+phase+'.jpg'))
     if phase=='hero':
         bpy.ops.file.pack_all()
+        bpy.context.preferences.filepaths.save_version=0
         bpy.ops.wm.save_as_mainfile(filepath=str(site/'examples'/(slug+'.blend')),compress=True)
     bpy.ops.render.render(write_still=True)
 def parents(o):

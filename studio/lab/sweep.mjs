@@ -43,9 +43,18 @@ function inspect(b,s){
  }
  s.tick(false,0)
  const rest=new Map(Array.from(s.parts,([id,a])=>[id,a.o.position.clone()]))
+ const motion=s.layers.map(([o,base,amount,axis='y'])=>[o,axis,o.position[axis],amount])
+ for(const lamp of s.lamps.values()){
+   const parts=Array.from(s.parts.values()).filter(o=>o.toggleLamp)
+   assert.ok(parts.length>=2,'lamp should also have a switch')
+   parts[0].toggleLamp();assert.equal(lamp.node.position.y,0)
+   parts[1].toggleLamp();assert.equal(lamp.node.position.y,lamp.travel)
+ }
  s.tick(true,1)
+ for(const [o,axis,base,mm] of motion)assert.ok(Math.abs(o.position[axis]-base-mm)<.001,label(o)+' did not split')
  s.screens.forEach(draw=>draw())
  s.tick(false,0)
+ for(const [o,axis,base] of motion)assert.ok(Math.abs(o.position[axis]-base)<.001,label(o)+' did not return')
  s.root.updateMatrixWorld(true)
  for(const [id,a] of s.parts)assert.ok(a.o.position.equals(rest.get(id)))
  s.root.traverseVisible(o=>{

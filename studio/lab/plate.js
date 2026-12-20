@@ -1,3 +1,4 @@
+import {wallMaterial,stylePanel} from './surfaces.js'
 import {wallFaces,wallFrame} from '../catalog/walls.js'
 import {verticalPanels,planOpenings} from '../catalog/panels.js'
 import * as T from 'three'
@@ -46,7 +47,9 @@ export function chassis(d){
    const dy=h-wall.top-wall.depth/2
    const vector=new T.Vector3(Math.sin(phi),0,Math.cos(phi))
    const pos=vector.clone().multiplyScalar((wall.side?w:z)/2-wall.thickness)
-   const mesh=add(body,geom,wall.side?metal:abs,'Wall '+face,pos.x,dy,pos.z)
+   const attr=geom.getAttribute('position'),tex=geom.getAttribute('uv')
+   for(let i=0;i<tex.count;i++)tex.setXY(i,attr.getX(i)/wall.width+.5,attr.getY(i)/wall.depth+.5)
+   const mesh=add(body,geom,[wallMaterial(d,wall),wall.side?metal:abs],'Wall '+face,pos.x,dy,pos.z)
    mesh.rotation.y=phi
    const liner=add(body,new T.BoxGeometry(wall.width-.5,wall.depth-1,.45),material('#050608'),'Internal shadow '+face,pos.x-1.7*vector.x,dy,pos.z-1.7*vector.z)
    liner.rotation.y=phi
@@ -94,7 +97,7 @@ function legend(d){
    }
   }
   if(/jog|platter|performance_pad|led_meter/.test(p.type))continue
-  const text=String(p.label||p.capText||(p.role?roles[p.role]:'')?.split(' · ').at(-1)||words(p.src.id.split('.').at(-1))).toUpperCase()
+  const text=String(p.caption||p.label||p.capText||(p.role?roles[p.role]:'')?.split(' · ').at(-1)||words(p.src.id.split('.').at(-1))).toUpperCase()
   const ty=y-h/2-(/knob/.test(p.type)?5:3.15),tw=Math.min(Math.max(12,w+6),c.measureText(text).width,52)
   if(ty<2||texts.some(([bx,by,bw])=>Math.abs(ty-by)<3.6&&Math.abs(bx-x)<(tw+bw)/2+.8))continue
   if(top.some(q=>q!==p&&Math.abs(q.x-x)<(q.w+tw)/2+.5&&Math.abs(q.y-ty)<q.d/2+1.9))continue
@@ -124,7 +127,9 @@ export function plate(d){
  for(let i=0;i<uv.count;i++)uv.setXY(i,pos.getX(i)/w+.5,pos.getY(i)/h+.5)
  g.rotateX(-Math.PI/2)
  const panel=new T.Group();panel.name='Machined panel'
- add(panel,g,[new T.MeshStandardMaterial({...stock,map:legend(d)}),material('#414248',.6)],'Faceplate',0,d.height-1.6,0)
+ const sheet=new T.MeshStandardMaterial({...stock,map:legend(d)})
+ stylePanel(sheet,{...d,finish:'Original'})
+ add(panel,g,[sheet,material('#414248',.6)],'Faceplate',0,d.height-1.6,0)
  add(panel,new T.BoxGeometry(w-5,1,h-5),material('#050507'),'Well liner',0,d.height-5,0)
  return panel
 }
