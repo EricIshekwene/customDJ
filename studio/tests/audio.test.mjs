@@ -300,3 +300,174 @@ test('V3 has independent four-deck clocks, mixer buses and layer switching',()=>
  assert.equal(a.state('R').playing,true)
  a.destroy()
 })
+
+const disc = (device, style = 'platter', type = 'turntable_platter', role = 'deck_left.jog') => ({
+  device,
+  style,
+  type,
+  role,
+})
+test('passive wheel stays put during playback and decays to rest in either direction', () => {
+  const a = new DeckEngine(4)
+  const p = disc('cdj-3000', 'jog_scalloped_display', 'jog_wheel')
+  a.mechanicsLayout([p])
+  assert.equal(a.state('C').wheel, 'jog')
+  assert.equal(a.press('deck_left.speed_45'), false)
+  a.toggle('L')
+  a.ctx.currentTime = 1
+  let t = a.state('L')
+  close(t.time, 1)
+  close(t.rpm, 0)
+  close(t.jogAngle, 0)
+  assert.ok(t.angle > 0)
+  a.grab('L')
+  a.ctx.currentTime = 1.05
+  a.turn('L', -0.3)
+  a.release('L')
+  assert.ok(a.state('L').rpm < 0)
+  close(a.state('L').time, 1 - (0.3 * 1.8) / (2 * Math.PI))
+  a.ctx.currentTime = 1.1
+  assert.ok(a.state('L').jogAngle < 2 * Math.PI - 0.3)
+  a.ctx.currentTime = 2
+  const angle = a.state('L').jogAngle
+  close(a.state('L').rpm, 0)
+  a.seek('L', 1)
+  a.ctx.currentTime = 3
+  close(a.state('L').jogAngle, angle)
+  close(a.state('L').time, 2)
+  a.grab('L')
+  a.turn('L', 0.1)
+  a.ctx.currentTime = 3.15
+  a.release('L')
+  close(a.state('L').rpm, 0)
+  a.stopAll()
+  a.grab('L')
+  a.turn('L', 0.1)
+  a.release('L')
+  assert.ok(a.moving())
+  a.ctx.currentTime = 3.4
+  assert.equal(a.moving(), false)
+  close(a.state('L').rpm, 0)
+  a.destroy()
+})
+
+test('analog deck pitch, 45 rpm and transport follow the acceleration scheduled on the audio source', () => {
+  const a = new DeckEngine(4)
+  a.mechanicsLayout([disc('sl-1200mk7')])
+  assert.ok(a.lit('deck_left.speed_33'))
+  assert.equal(a.state('L').range, 0.08)
+  a.toggle('L')
+  a.ctx.currentTime = 0.35
+  close(a.state('L').rpm, 100 / 6)
+  close(a.state('L').time, 0.0875)
+  a.ctx.currentTime = 0.7
+  close(a.state('L').time, 0.35)
+  const rate = a.tracks.L.src.playbackRate
+  const events = []
+  rate.setValueAtTime = (...v) => events.push(v)
+  rate.linearRampToValueAtTime = (...v) => events.push(v)
+  assert.ok(a.press('deck_left.speed_45'))
+  assert.ok(a.lit('deck_left.speed_45'))
+  assert.ok(!a.lit('deck_left.speed_33'))
+  close(events[0][0], 1)
+  close(events[0][1], 0.7)
+  close(events[1][0], 1.35)
+  close(events[1][1], 0.945)
+  a.ctx.currentTime = 1.945
+  close(a.state('L').rpm, 45)
+  close(a.state('L').time, 0.35 + 0.245 * 1.175 + 1.35)
+  close(a.state('L').bpm, 124 * 1.35)
+  close(a.state('L').pitch, 0)
+  a.set('deck_left.pitch_fader', 1)
+  close(a.state('L').pitch, 0.08)
+  close(a.state('L').bpm, 124 * 1.35 * 1.08)
+  a.ctx.currentTime = 2.3
+  close(a.state('L').rpm, 45 * 1.08)
+  a.press('deck_left.range')
+  close(a.state('L').pitch, 0.16)
+  a.press('deck_left.range')
+  close(a.state('L').pitch, 0.08)
+  a.stopAll()
+  assert.equal(a.moving(), false)
+  close(a.state('L').rpm, 0)
+  a.destroy()
+})
+
+test('brake travels the same arc as the audible runout and stops without another frame', () => {
+  const a = new DeckEngine()
+  a.mechanicsLayout([disc('plx-crss12')])
+  a.toggle('L')
+  a.ctx.currentTime = 1
+  close(a.state('L').time, 0.85)
+  let end
+  a.tracks.L.src.stop = (x) => (end = x)
+  a.toggle('L')
+  close(end, 1.5)
+  assert.ok(a.state('L').braking)
+  a.ctx.currentTime = 1.25
+  close(a.state('L').rpm, 100 / 6)
+  close(a.state('L').time, 0.85 + 0.1875)
+  a.ctx.currentTime = 2
+  close(a.state('L').time, 1.1)
+  close(a.state('L').rpm, 0)
+  assert.equal(a.state('L').braking, false)
+  assert.equal(a.moving(), false)
+  a.press('deck_left.brake_step')
+  close(a.state('L').brake, 1)
+  a.toggle('L')
+  a.ctx.currentTime = 3
+  a.press('deck_left.motor_off')
+  assert.ok(a.lit('deck_left.motor_off'))
+  assert.equal(a.state('L').playing, false)
+  assert.equal(a.toggle('L'), false)
+  a.ctx.currentTime = 4
+  a.press('deck_left.motor')
+  assert.ok(a.toggle('L'))
+  a.stopAll()
+  assert.equal(a.tracks.L.src, null)
+  a.destroy()
+})
+
+test('control vinyl speed changes turn distance without transposing digital audio', () => {
+  const a = new DeckEngine()
+  a.mechanicsLayout([disc('rane-twelve-mkii', 'platter', 'jog_wheel')])
+  a.press('deck_left.speed_45')
+  a.toggle('L')
+  a.ctx.currentTime = 1.2
+  close(a.state('L').rpm, 45)
+  close(a.state('L').bpm, 124)
+  close(a.state('L').time, 1.2)
+  a.grab('L')
+  a.turn('L', Math.PI * 2)
+  close(a.state('L').time, 1.2 + 60 / 45)
+  a.release('L')
+  a.ctx.currentTime = 2.2
+  a.press('deck_left.motor')
+  a.ctx.currentTime = 3.2
+  close(a.state('L').rpm, 0)
+  close(a.state('L').time, 3.2 + 60 / 45)
+  a.destroy()
+})
+
+test('loaded media retains mechanical settings and stops at actual track end across a sleeping tab', async () => {
+  for (const split of [true, false]) {
+    const a = new DeckEngine()
+    a.mechanicsLayout([disc('sl-1200mk7')])
+    a.press('deck_left.speed_45')
+    await a.load('L', { name: 'Silent.wav', arrayBuffer: async () => new ArrayBuffer(1) })
+    close(a.state('L').rate, 1.35)
+    a.toggle('L')
+    if (split)
+      for (let i = 1; i < 210; i++) {
+        a.ctx.currentTime = i * 0.01
+        a.state('L')
+      }
+    a.ctx.currentTime = 3
+    const s = a.state('L')
+    close(s.time, 1)
+    close(s.rpm, 0)
+    assert.equal(s.playing, false)
+    close(s.motorAngle, ((1 + (1.35 ** 2 * 0.45) / 2) * Math.PI * 2) / 1.8)
+    a.destroy()
+  }
+})

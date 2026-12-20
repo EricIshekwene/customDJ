@@ -99,6 +99,28 @@ function drawDeck(panel, side, engine, changed, toast) {
       <input type="range" min="0" max="1" value=".5" step=".001" style="min-width:0" aria-label="${label} pitch">
       <button type="button" class="pitch" style="min-width:43px;font:11px ui-monospace,monospace;color:var(--sub);padding:4px 0" title="Reset pitch" aria-label="Reset ${label} pitch"></button>
     </div>`
+  // This row is part of the four-deck builder. The two-deck Performer view
+  // keeps its original panel height and motor defaults.
+  const motor = engine.sides.length === 4 ? document.createElement('div') : null
+  if (motor) {
+    motor.className = 'row'
+    motor.style.marginTop = '10px'
+    motor.hidden = true
+    motor.innerHTML =
+      '<button data-key="motor">Motor</button><button data-key="speed_33">33⅓</button><button data-key="speed_45">45</button><small style="min-width:63px;text-align:right;font-variant-numeric:tabular-nums"></small>'
+    for (const button of motor.querySelectorAll('button')) {
+      const key = button.dataset.key
+      button.setAttribute(
+        'aria-label',
+        label + ' ' + (key === 'motor' ? 'motor' : button.textContent + ' rpm'),
+      )
+      button.onclick = () => {
+        engine.press(prefix + key)
+        changed()
+      }
+    }
+    deck.append(motor)
+  }
   panel.appendChild(deck)
   const updateCues =
     engine.sides.length === 4 ? addCueControls(deck, side, label, engine, changed, toast) : null
@@ -278,7 +300,21 @@ function drawDeck(panel, side, engine, changed, toast) {
           ? 'Estimated tempo'
           : 'Current tempo'
     text(remaining, '−' + stamp(t.duration - t.time))
-    text(play, t.playing ? 'Pause' : 'Play')
+    if (motor) {
+      motor.hidden = t.wheel === 'jog'
+      if (!motor.hidden) {
+        for (const button of motor.querySelectorAll('button')) {
+          button.setAttribute('aria-pressed', String(engine.lit(prefix + button.dataset.key)))
+        }
+        text(motor.lastElementChild, t.rpm.toFixed(1) + ' rpm')
+        motor.title =
+          t.wheel === 'record'
+            ? 'Record speed changes playback pitch and tempo.'
+            : 'Motor speed changes the physical rotation. Track tempo follows pitch.'
+      }
+    }
+    play.disabled = t.wheel === 'record' && !t.motor
+    text(play, t.playing ? (t.wheel === 'record' ? 'Stop' : 'Pause') : 'Play')
     play.setAttribute('aria-pressed', String(t.playing))
     loop.title = (t.loop ? 'Exit ' : 'Start ') + t.beats + '-beat loop'
     loop.setAttribute('aria-pressed', String(t.loop))
@@ -287,7 +323,7 @@ function drawDeck(panel, side, engine, changed, toast) {
     pitch.title = 'Pitch range ±' + Math.round(100 * t.range) + '%'
     if (Math.abs(Number(pitch.value) - engine.value(pitchId)) >= 0.0005)
       pitch.value = engine.value(pitchId)
-    return t.playing
+    return t.playing || t.braking
   }
 }
 
@@ -330,8 +366,7 @@ export function decks(engine, refresh, toast) {
   }
   const updateFx = sides.length === 4 ? addFxControls(host, engine, changed) : null
   stop.onclick = () => {
-    engine.resetFx()
-    for (const s of sides) if (engine.state(s).playing) engine.toggle(s)
+    engine.stopAll()
     changed()
   }
   for (const [slider, id] of [

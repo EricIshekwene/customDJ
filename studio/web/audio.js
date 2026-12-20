@@ -1,10 +1,10 @@
+import { Wheel, layoutProfiles, wheelProfile, OMEGA as RPM } from './mechanics.js'
 import { MonitorRack, trimGain } from './monitor.js'
 import { EffectsRack, effectsBus } from './effects.js'
 import { restoreCues, storeCues } from './cues.js'
 // Two or four decks. The same sample data feeds the turntables, overview and OLEDs.
 // Decode happens on this device. No audio, metadata or filenames are sent anywhere.
-const TAU = 2 * Math.PI,
-  RPM = (TAU * 100) / 180
+const TAU = 2 * Math.PI
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
 const mod = (v, n) => ((v % n) + n) % n
 const names = { L: 'deck_left.', R: 'deck_right.', C: 'deck_c.', D: 'deck_d.' }
@@ -216,10 +216,9 @@ function analyze(track) {
     Object.assign(track, {
       playing: false,
       time: 0,
-      angle: 0,
+      wheel: new Wheel(),
       stamp: 0,
-      motorStamp: 0,
-      speed: 0,
+      braking: false,
       held: false,
       rate: 1,
       range: 0.1,
@@ -365,40 +364,61 @@ export class DeckEngine {
       const signed = v(ch + 'fx') * 2 - 1
       const f = effects.colorNumber <= 2 ? signed : 0
       const track = this.tracks[side]
-      b.effects?.apply(effects, i, track.bpm * track.rate, signed, track.playing || track.held)
+      b.effects?.apply(
+        effects,
+        i,
+        track.bpm * track.rate,
+        signed,
+        track.playing || track.held || track.braking,
+      )
       adjust(b.lp.frequency, 20000 * Math.pow(0.004, Math.max(0, -f)))
       adjust(b.hp.frequency, 18 * Math.pow(500, Math.max(0, f)))
       adjust(b.fader.gain, v('fader_ch' + (i + 1)))
       adjust(b.cross.gain, Math.cos(((i % 2 ? 1 - v('crossfader') : v('crossfader')) * Math.PI) / 2))
     })
   }
+  mechanicsLayout(parts) {
+    const profiles = layoutProfiles(parts)
+    for (const side of this.sides) {
+      const t = this.tracks[side],
+        profile = profiles[side] ?? wheelProfile()
+      if (t.wheel.profile.device === profile.device && t.wheel.profile.kind === profile.kind) continue
+      this._clock(t)
+      t.wheel = new Wheel(profile)
+      t.range = t.wheel.range
+      this.values[prefix(side) + 'brake'] = 0
+      this.set(prefix(side) + 'pitch_fader', this.value(prefix(side) + 'pitch_fader'))
+    }
+  }
   moving() {
-    return this.sides.some((side) => {
+    let any = false
+    for (const side of this.sides) {
       const t = this.tracks[side]
       this._clock(t)
-      return t.playing || t.speed > 0
-    })
+      any ||= t.playing || t.wheel.moving
+    }
+    return any
   }
   _clock(t) {
     if (!this.ctx || t.held) return
     const now = this.ctx.currentTime
-    // Integrate platter velocity independently of digital transport. Constant
-    // torque reaches 33 1/3 rpm in 150 ms, with a longer 240 ms coast to rest.
-    // Split the frame at the target velocity to keep rotation frame-rate independent.
-    const delta = Math.max(0, now - t.motorStamp)
-    const target = t.playing ? t.rate : 0
-    const change = target - t.speed
-    const ramp = Math.abs(change) * (t.playing ? 0.15 : 0.24)
-    const next = delta >= ramp ? target : t.speed + change * (delta / ramp)
-    const travel = (t.speed + next) * 0.5 * Math.min(delta, ramp) + target * Math.max(0, delta - ramp)
-    t.angle = mod(t.angle + RPM * travel, TAU)
-    t.speed = next
-    t.motorStamp = now
-    if (!t.playing) return
-    const dt = (now - t.stamp) * t.rate
-    const elapsed = t.loop || t.demo ? dt : Math.min(dt, t.duration - t.time)
+    const dt = Math.max(0, now - t.stamp)
     t.stamp = now
-    t.time += elapsed
+    const wheel = t.wheel
+    // Never integrate beyond the actual track end at the running velocity.
+    // The remainder of a long frame is coast, even when the tab was hidden.
+    const end = t.playing && !t.loop && !t.demo ? wheel.timeToEnd(t.rate, t.duration - t.time) : Infinity
+    const active = Math.min(dt, end)
+    const distance = wheel.advance(active, t.playing, t.rate)
+    if (dt > active) wheel.advance(dt - active, false, t.rate)
+    if (!t.playing && !t.braking) return
+    t.time += wheel.analog ? distance : active * t.rate
+    if (dt >= end) t.time = t.duration
+    if (t.braking && !wheel.moving) {
+      t.braking = false
+      t.src = null
+      this._mix()
+    }
     if (t.loop) {
       const end = Math.min(t.duration, t.loopStart + (60 * t.beats) / t.bpm)
       if (t.time >= end)
@@ -414,6 +434,7 @@ export class DeckEngine {
     }
   }
   _stop(t) {
+    t.braking = false
     if (!t.src) return
     const now = this.ctx.currentTime
     t.gain.gain.cancelScheduledValues(now)
@@ -445,12 +466,11 @@ export class DeckEngine {
         src.loopStart + mod(t.time - src.loopStart, Math.max(0.00001, src.loopEnd - src.loopStart))
     }
     if (t.time >= t.duration) t.time = 0
-    src.playbackRate.value = t.rate
+    t.wheel.schedule(src.playbackRate, now, true, t.rate)
     src.connect(gain).connect(this.buses[side].input)
     gain.gain.setValueAtTime(0, now)
     gain.gain.linearRampToValueAtTime(1, now + 0.004)
     t.stamp = now
-    t.motorStamp = now
     src.start(now, t.time)
   }
   async load(side, file) {
@@ -468,7 +488,13 @@ export class DeckEngine {
       sr: buf.sampleRate,
       name: file.name.replace(/\.[^.]+$/, ''),
     })
-    this._stop(this.tracks[side])
+    const old = this.tracks[side]
+    this._stop(old)
+    track.wheel = old.wheel
+    track.wheel.rest()
+    track.stamp = ctx.currentTime
+    track.range = old.range
+    track.rate = track.wheel.recordRatio
     this.tracks[side] = track
     this.values[prefix(side) + 'pitch_fader'] = 0.5
     this._mix()
@@ -477,19 +503,40 @@ export class DeckEngine {
   toggle(side) {
     const t = this.tracks[side]
     this._clock(t)
+    if (!t.playing && t.wheel.analog && !t.wheel.enabled) return false
     t.playing = !t.playing
-    this._restart(side)
+    if (!t.playing && t.wheel.analog && t.src && t.wheel.speed > 0) {
+      // Schedule the brake in the audio graph so that a hidden tab still stops.
+      t.braking = true
+      this._schedule(t)
+    } else this._restart(side)
     this._mix()
     return t.playing
+  }
+  _schedule(t) {
+    if (!t.src) return
+    const now = this.ctx.currentTime
+    const duration = t.wheel.schedule(t.src.playbackRate, now, t.playing, t.rate)
+    if (t.braking) t.src.stop(now + duration)
+  }
+  stopAll() {
+    this.effects.reset()
+    for (const side of this.sides) {
+      const t = this.tracks[side]
+      this._clock(t)
+      this._stop(t)
+      t.playing = t.held = false
+      t.wheel.rest()
+    }
+    this._mix()
   }
   cue(side) {
     const t = this.tracks[side]
     this._clock(t)
     t.playing = false
     t.loop = false
-    t.speed = 0
+    t.wheel.rest()
     t.time = t.cue
-    t.angle = mod(t.time * RPM, TAU)
     t.hot = 0
     this._stop(t)
     this._mix()
@@ -506,10 +553,7 @@ export class DeckEngine {
     this._clock(t)
     t.time = clamp(seconds, 0, t.duration - 0.00001)
     // Hot cues move the digital playhead without snapping a spinning platter.
-    if (!t.playing) {
-      t.speed = 0
-      t.angle = mod(t.time * RPM, TAU)
-    }
+    if (!t.playing) t.wheel.rest()
     t.loop = false
     t.hot = 0
     this._restart(side)
@@ -553,7 +597,7 @@ export class DeckEngine {
     this._stop(t)
     t.held = true
     this._mix()
-    t.speed = 0
+    t.wheel.grab(this.ctx?.currentTime ?? 0)
     t.grainAt = undefined
     t.sweep = 0
   }
@@ -561,6 +605,8 @@ export class DeckEngine {
     const t = this.tracks[side]
     if (!t.held) return
     t.held = false
+    t.stamp = this.ctx?.currentTime ?? 0
+    t.wheel.release(t.stamp)
     this._restart(side)
     this._mix()
   }
@@ -571,11 +617,10 @@ export class DeckEngine {
     const t = this.tracks[side]
     this._clock(t)
     const ctx = this._activate()
-    const distance = radians / RPM
+    const distance = radians * t.wheel.secondsPerRadian
     t.sweep = (t.sweep || 0) + distance
     t.time = mod(t.time + distance, t.duration)
-    t.angle = mod(t.angle + radians, TAU)
-    t.speed = 0
+    t.wheel.turn(radians, ctx.currentTime)
     t.hot = 0
     t.loop = false
     if (!t.held) this._restart(side)
@@ -628,8 +673,9 @@ export class DeckEngine {
       other = this.tracks[this.syncTo(side)]
     this._clock(t)
     this._clock(other)
-    const rate = clamp((other.bpm * other.rate) / t.bpm, 0.5, 1.5)
-    if (Math.abs(rate - 1) > t.range) t.range = 0.5
+    const rate = clamp((other.bpm * other.rate) / t.bpm / t.wheel.recordRatio, 0.5, 1.5)
+    if (Math.abs(rate - 1) > t.range)
+      t.range = t.wheel.ranges.find((r) => r >= Math.abs(rate - 1)) ?? t.wheel.ranges.at(-1)
     this.set(prefix(side) + 'pitch_fader', 0.5 + (rate - 1) / (2 * t.range))
     if (other.playing) {
       const phase = mod((other.time * other.bpm) / 60, 1)
@@ -645,8 +691,15 @@ export class DeckEngine {
       if (!side) return false
       const t = this.tracks[side]
       this._clock(t)
-      t.rate = 1 + (2 * v - 1) * t.range
-      if (t.src) t.src.playbackRate.setValueAtTime(t.rate, this.ctx.currentTime)
+      t.rate = (1 + (2 * v - 1) * t.range) * t.wheel.recordRatio
+      this._schedule(t)
+    } else if (/^deck_(left|right|c|d)\.brake$/.test(id)) {
+      const side = this.sides.find((s) => id.startsWith(names[s]))
+      if (!side) return false
+      const t = this.tracks[side]
+      this._clock(t)
+      t.wheel.brake = 0.2 + 5.8 * v
+      this._schedule(t)
     } else if (id === 'mixer.fx_beat') v = Math.round(v * 5) / 5
     else if (this.sides.length === 2 && /ch[34]/.test(id)) return false
     else if (
@@ -691,6 +744,8 @@ export class DeckEngine {
     return true
   }
   lit(id) {
+    const side = this.sides.find((s) => id.startsWith(names[s]))
+    if (side) return this.tracks[side].wheel.roleLit(id.split('.')[1])
     return this.monitor.lit(id) || this.effects.lit(id)
   }
   resetFx() {
@@ -718,7 +773,10 @@ export class DeckEngine {
     this._clock(t)
     if (/^pad_[1-8]$/.test(k)) this.pad(side, +k.slice(-1))
     else if (k === 'start_stop') this.toggle(side)
-    else if (k === 'cue') this.cue(side)
+    else if (t.wheel.select(k)) {
+      if (!t.wheel.enabled && t.wheel.analog && t.playing) this.toggle(side)
+      this.set(prefix(side) + 'pitch_fader', this.value(prefix(side) + 'pitch_fader'))
+    } else if (k === 'cue') this.cue(side)
     else if (k === 'sync') this.sync(side)
     else if (k === 'loop_on') {
       t.loop = !t.loop
@@ -733,8 +791,8 @@ export class DeckEngine {
         mod(t.time + ((k === 'beat_jump_back' ? -1 : 1) * t.beats * 60) / t.bpm, t.duration),
       )
     } else if (k === 'range') {
-      const ranges = [0.06, 0.1, 0.16, 0.5]
-      t.range = ranges[(ranges.indexOf(t.range) + 1) % 4]
+      const ranges = t.wheel.ranges
+      t.range = ranges[(ranges.indexOf(t.range) + 1) % ranges.length]
       this.set(prefix(side) + 'pitch_fader', this.value(prefix(side) + 'pitch_fader'))
     } else if (k === 'pitch_bend_minus' || k === 'pitch_bend_plus') {
       const key = prefix(side) + 'pitch_fader'
@@ -747,7 +805,7 @@ export class DeckEngine {
       b = this.buses[side]
     this._clock(t)
     let level = 0
-    if (b && (t.playing || t.held)) {
+    if (b && (t.playing || t.held || t.braking)) {
       b.analyser.getFloatTimeDomainData(b.samples)
       let sum = 0
       for (const x of b.samples) sum += x * x
@@ -759,8 +817,15 @@ export class DeckEngine {
       baseBpm: t.bpm,
       time: t.time,
       duration: t.duration,
-      angle: t.angle,
-      rpm: t.speed * (100 / 3),
+      angle: t.wheel.enabled ? t.wheel.angle : mod(t.time * RPM, TAU),
+      motorAngle: t.wheel.angle,
+      jogAngle: t.wheel.jogAngle,
+      wheel: t.wheel.profile.kind,
+      motor: t.wheel.enabled,
+      rpm: t.wheel.rpmNow,
+      rpmSetting: t.wheel.rpm,
+      braking: t.braking,
+      brake: t.wheel.brake,
       held: t.held,
       name: t.name,
       cue: t.cue,
@@ -772,7 +837,7 @@ export class DeckEngine {
       cues: t.cues.slice(),
       cueVersion: t.cueVersion,
       cuesSaved: t.cuesSaved,
-      pitch: t.rate - 1,
+      pitch: t.rate / t.wheel.recordRatio - 1,
       range: t.range,
       estimated: t.estimated || false,
     }
@@ -791,7 +856,7 @@ export class DeckEngine {
     const trackY = (seconds) => top + (height * seconds) / t.duration
     // One rotation of the record spans the central view. The other strip shows
     // the full file. Both read from this track's PCM channel envelopes.
-    const secondsPerRow = TAU / RPM / height
+    const secondsPerRow = (TAU * track.wheel.secondsPerRadian) / height
     const detailY = (seconds) => y + (seconds - t.time) / secondsPerRow
     const peaks = track.peaks,
       n = peaks.length / 4
@@ -956,7 +1021,7 @@ export class DeckEngine {
       this.buses[s]?.effects?.destroy()
       this.requests[s]++
       this.tracks[s].playing = false
-      this.tracks[s].speed = 0
+      this.tracks[s].wheel.rest()
       this._stop(this.tracks[s])
     }
     if (this.ctx && this.ctx.state !== 'closed') return this.ctx.close()
