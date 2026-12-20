@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {wallPoint} from '../catalog/walls.js'
-import {finishes,words} from './project.js'
+import {finishes} from './project.js'
+import {wallLegend,layoutLegend} from './legends.js'
 // Values are art-directed starting points in linear scene units, not material scans.
 const coats={
  'Original':null,
@@ -55,17 +56,20 @@ export function wallMaterial(d,w){
  const boxes=ports.map(p=>({x:p.x,y:p.y,w:Math.max(p.w,p.flange?.w||0),d:Math.max(p.d,p.flange?.d||0)}))
  const put=(text,x,y,width,size,engraved=false)=>{
    c.font='600 '+size+'px "Barlow Condensed", sans-serif'
-   width=Math.min(width,c.measureText(text).width)
+   const label=Array.isArray(text)?layoutLegend(c,text,size,width):null
+   width=label?label.width:Math.min(width,c.measureText(text).width)
+   if(!width)return false
    if(x<width/2+2||x+width/2>w.width-2||y<size/2+1||y+size/2>w.depth-1)return false
    if(boxes.some(q=>Math.abs(x-q.x)<(width+q.w)/2+1&&Math.abs(y-q.y)<(size+q.d)/2+.7))return false
    boxes.push({x,y,w:width,d:size})
    c.fillStyle=engraved?'#b9bfca':'#e0e3e9'
-   c.fillText(text,x,y,width)
+   if(label)label.draw(x,y)
+   else c.fillText(text,x,y,width)
    return true
  }
  c.textAlign='center';c.textBaseline='middle'
  ports.forEach((p,i)=>{
-   const text=String(p.caption||p.label||p.name||words(p.src.id.split('.').at(-1))).split(' (')[0].toUpperCase().replace(/ PORT$/,'').replace(/ STEREO.*/,'')
+   const text=wallLegend(p)
    const step=boxes[i].d/2+3.3
    for(const sign of [-1,1]){
      if(put(text,p.x,p.y+step*sign,Math.max(17,p.w*1.3),3.1))break
