@@ -8,7 +8,7 @@ import ink
 sys.path.insert(0, str(HERE.parent / "model"))
 import bpy, numpy as np
 import mechanics as M, controls as C, ports
-import club, surfaces
+import club, surfaces, flx_housing, dials
 import arms, housings, four as r4
 from ink import color
 
@@ -332,6 +332,8 @@ def jog(p, c, w):
 
 
 def dial(p, c, w, h):
+    if dials.custom(dev, p, c, w, h):
+        return
     style = str(c.get("style", ""))
     k = (
         "selector"
@@ -723,7 +725,9 @@ def component(face, c):
     p["surface"] = face
     p["section"] = c.get("section") or face
     if (
-        surfaces.controls(p, c, w, d, h)
+        dials.quadrant(dev, p, c, w, d, h)
+        or flx_housing.control(dev, p, c, w, d, h)
+        or surfaces.controls(p, c, w, d, h)
         or club.controls(p, c, w, d, h)
         or arms.mechanism(p, c, w, d, h)
     ):
@@ -858,7 +862,8 @@ def body():
     plate.rotation_euler.x = dev.tilt
     f = dev.foot
     a = mat("Enclosure", color((dev.body.get("engine") or {}).get("body_color"), "#191a1f"), 0.58, 0.22)
-    housings.shell(dev, c, a)
+    if not flx_housing.shell(dev, c, a):
+        housings.shell(dev, c, a)
     housings.pod(dev, c)
     feet = dev.body.get("feet", {})
     for foot in feet.get("centres_mm", []) or []:

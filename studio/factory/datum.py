@@ -75,6 +75,14 @@ class Device:
         corrections = CALIBRATION.get(id, {}).get("overrides", {})
         for c in self.deck:
             c.update(corrections.get(c["id"], {}))
+        if id == "ddj-flx10":
+            io = json.loads((HERE / "flx-measures.json").read_text())["overrides"]
+            for face, c in self.ctrls:
+                if face == "rear":
+                    c.update(io.get(c["id"], {}))
+            for c in self.deck:
+                if c.get('lit_ring') and c.get('cap') and c['style'] == 'transport':
+                    c['h'] = 1.7
         if id == "xdj-az":
             # Dimension addendum p1. The outer rim stands 0.5 mm
             # above the central transport key in both elevations.

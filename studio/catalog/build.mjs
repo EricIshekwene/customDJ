@@ -88,9 +88,12 @@ function faderPose(q, estimated, device) {
 }
 // Shared with the factory model. Only controlled dimensional fields enter
 // the browser catalog. Survey hashes and evidence stay in the source file.
+const flxSurvey = read(resolve(here, '../factory/flx-measures.json')).overrides
 const tableSurvey = read(resolve(here, '../inspection/turntable-measures.json')).instruments
 function controls(device, face, q, template) {
   const { id, type } = q
+  if (device.id === 'ddj-flx10' && face === 'rear' && flxSurvey[id])
+    q = { ...q, ...flxSurvey[id] }
   const { pos, size, h, tol_mm: tol } = q.conf
   const estimated = new Set()
   if (pos === 'est') estimated.add('position')
@@ -200,6 +203,13 @@ function controls(device, face, q, template) {
     p.confidence.h = 'drw'
     delete p.confidence.tolerance.h
     p.estimated = p.estimated.filter((key) => key !== 'h')
+  }
+  if (device.id === 'ddj-flx10' && q.lit_ring && q.cap && q.style === 'transport') {
+    p.originalHeight = p.h
+    p.h = 1.7
+    p.rimHeight = 0.055
+    p.confidence.h = 'photo'
+    p.confidence.tolerance.h = 0.35
   }
   const survey = tableSurvey[device.id]
   const override = face === 'top' ? survey?.overrides?.[id] : null

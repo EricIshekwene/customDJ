@@ -35,6 +35,15 @@ def inspect(dev, refs, args):
     calibrated = read(HERE / "turntable-measures.json")["instruments"].get(dev, {}).get("overrides", {})
     for label, values in calibrated.items():
         controls[label][1].update(values)
+    original_rear = {}
+    if dev == "ddj-flx10":
+        rear = read(HERE.parent / "factory" / "flx-measures.json")
+        for label, values in rear["overrides"].items():
+            if "z" not in values:
+                continue
+            part = controls[label][1]
+            original_rear[label] = [part["x"], part["z"]]
+            part.update(values)
     path = args.models / (dev + ".glb")
     revision = dev == "rane-performer" and getattr(args, "revised_performer", None)
     v2 = dev == "rane-performer" and (args.performer is not None or revision)
@@ -94,6 +103,29 @@ def inspect(dev, refs, args):
         problems.append(f"Invalid model data ({e})")
         report["status"] = "failed"
         return report
+    if original_rear:
+        # Report both baselines. The p58 screw and the port center are
+        # different vector elements. Grading uses the socket lip center.
+        checks = {"page": 58, "basis": rear["basis"], "positions": {}}
+        for key, original in original_rear.items():
+            if key not in model.origins:
+                continue
+            p = controls[key][1]
+            center = model.origins[key]
+            actual = [float(center[0] + width / 2), float(center[1] + height)]
+            target = [p["x"], p["z"]]
+
+            def distance(ref):
+                return round(sum((v - r) ** 2 for v, r in zip(actual, ref)) ** 0.5, 5)
+
+            checks["positions"][key] = dict(
+                originalXZmm=original,
+                calibratedXZmm=target,
+                actualXZmm=[round(v, 5) for v in actual],
+                originalErrorMm=distance(original),
+                calibratedErrorMm=distance(target),
+            )
+        stats["checks"]["rearSurvey"] = checks
     if calibrated:
         measurements = {}
         for key in calibrated:
