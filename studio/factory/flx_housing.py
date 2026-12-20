@@ -131,6 +131,10 @@ def frame(parent, name, sections, material):
 
 def subtract(target, tool):
     bpy.context.view_layer.update()
+    # A pair of female XLRs shares one uncut dielectric in the factory
+    # mesh cache. Apply each socket’s drilling to its own isolated copy.
+    if target.data.users > 1 or target.data in S.cache.values():
+        target.data = target.data.copy()
     modifier = target.modifiers.new("Openings", "BOOLEAN")
     modifier.object = tool
     modifier.operation = "DIFFERENCE"

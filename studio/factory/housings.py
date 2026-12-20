@@ -1,6 +1,6 @@
 """Shell profiles, tilted display pods and instrument-specific chassis details."""
 
-from math import tan, radians, pi
+from math import tan, radians, pi, sin, cos
 from mathutils import Vector
 import mechanics as M
 from datum import v
@@ -76,11 +76,17 @@ def pod(d, c):
             pts = [(front, z0 - 0.09), (rear, z1 - 0.09), (foot, z1 - 13), (front - 8, -9)]
         if d.id == "opus-quad":
             pts = [(front, z0 - 0.09), (rear, z1 - 0.09), (foot, -0.8), (0, -42.4), (front, z0 - 2.9)]
-        prism(c, "Display hood", [(x1 - W / 2, D / 2 - y, z) for y, z in pts], (x2 - x1, 0, 0), S.poly)
+        prism(
+            c, "Display hood", [(x1 - W / 2, D / 2 - y, z) for y, z in pts], (x2 - x1, 0, 0), S.poly
+        )
         if d.id == "cdj-3000":
             pts = [(99, 2.97), (11, 21.19), (11, -1), (99, -1)]
             prism(
-                c, "Browse wing", [(279.5 - W / 2, D / 2 - y, z) for y, z in pts], (32.1, 0, 0), S.black
+                c,
+                "Browse wing",
+                [(279.5 - W / 2, D / 2 - y, z) for y, z in pts],
+                (32.1, 0, 0),
+                S.black,
             )
     if d.id == "djm-s11":
         outline = d.body["upper_panel_outline"]["points"]
@@ -93,23 +99,38 @@ def pod(d, c):
             lambda q: (q.x / W + 0.5, q.y / D + 0.5),
         )
     if d.id == "djm-a9":
-        # Folded along the rear. The full upright height is a separate published state.
+        # Operational pose from DRH1701A and DRI1785B, 140.7 mm tip. A rod
+        # folded parallel to the rear wall would cut across the MIC 1 connection.
         x = 25.65 - W / 2
         pos = (x, D / 2, 57.5 - H)
         hinge = S.holder("Antenna", c, pos)
         S.box(hinge, 0, 7.1, -5.4, 10, 14.2, 10.8, S.black, 1, 0.4, "Mount")
         S.cyl(hinge, -6, 9.2, 0, 3.62, 12, S.nickel, 0.2).rotation_euler.y = pi / 2
         S.box(hinge, 0, 20, -4.48, 9.33, 20, 8.96, S.rubber, 1.8, 0.55, "Hinge")
-        S.cyl(hinge, -4.675, 29.81, 0, 4.67, 16.1, S.poly, 0.35).rotation_euler.y = pi / 2
-        S.cyl(hinge, 8.7, 29.81, 0, 3.95, 74.2, S.black, 0.57).rotation_euler.y = pi / 2
+        mast = S.holder("Aerial", hinge, (0, 29.81, 0))
+        S.cyl(mast, 0, 0, -4.5, 4.67, 16.1, S.poly, 0.35)
+        S.cyl(mast, 0, 0, 8.7, 3.95, 74.5, S.black, 0.57)
+        S.tube(mast, 0, 0, 73, 3.86, 4, 0.76, S.recess)
     if d.id == "opus-quad":
         bronze = S.mat("Satin bronze", "a77148", 0.34, 0.74)
         S.box(c, 0, 28, -H + 2.72, 835, 351, 11.8, S.poly, 3, 0.42, "Lower tray")
         S.box(c, 0, -D / 2, -H + 35, 243.25, 0.38, 3.1, bronze, 0.18, 0.06, "Bronze band")
         for sign in (-1, 1):
             S.box(
-                c, sign * 292.3, -D / 2 + 12.1, -H + 35, 339, 0.5, 3.1, bronze, 0.16, 0.06, "Band wing"
-            ).rotation_euler.z = sign * 0.0735
+                c,
+                sign * 292.3,
+                -D / 2 + 12.1,
+                -H + 35,
+                339,
+                0.5,
+                3.1,
+                bronze,
+                0.16,
+                0.06,
+                "Band wing",
+            ).rotation_euler.z = (
+                sign * 0.0735
+            )
             p = S.holder("Fluted cheek", c, (sign * (W / 2 - 17), 7, -7))
             p.rotation_euler.z = sign * 0.075
             for j in range(11):
@@ -158,6 +179,11 @@ def shell(d, c, finish):
             prev = ring
         g.face(prev, finish)
         S.holder("Splayed shell", c, mesh=g.mesh("Splayed shell"))
+        # Connector plate from the rear view. Return the mounting surface
+        # into the taper at the bottom, directly under the upper reveal.
+        face(d, c, "Rear", 795.5, 60.37, 66.62, 462.85, W - 462.85, 0, pi, 12.2)
+        face(d, c, "Front", 244, 25.1, 60.55, 462.84, 462.84, 422.44, 0, 0.63)
+        face(d, c, "Front wing", 331, 25.1, 60.55, 170.22, 170.22, 409.98, -0.0735, 0.63)
         return
     draft = d.m.get("base_chamfer_mm", {}).get("profile_z_inset")
     if d.id == "ddj-flx4":
@@ -176,25 +202,52 @@ def shell(d, c, finish):
         g.mould(stations, finish, r, 10)
         S.holder("Chamfered pan", c, mesh=g.mesh("Pan"))
     else:
-        S.box(c, 0, 0, bottom, W - 0.58, D - 0.52, H - d.foot - d.t - 0.15, finish, r, 0.64, "Unibody")
+        S.box(
+            c, 0, 0, bottom, W - 0.58, D - 0.52, H - d.foot - d.t - 0.15, finish, r, 0.64, "Unibody"
+        )
     for sign in (-1, 1):
         label = "Front" if sign < 0 else "Rear"
-        a1 = S.mat("Silkscreen • " + label, r=0.59, m=0.12, image=lambda: S.ink.face(d, label.lower()))
         depth = H - d.foot - d.t - 2
         if draft and d.id in ("ddj-flx4", "ddj-flx10", "djm-s11", "ddj-rev7"):
             depth = H - draft[0][0] - d.t - 0.4
-        o = S.box(
+        face(
+            d,
             c,
-            0,
-            sign * (D / 2 - 0.28),
-            -d.t - depth / 2 - 0.18,
+            label,
             W - r * 2 - 0.9,
             depth,
-            0.27,
-            a1,
-            0.46,
-            0.08,
-            label,
-            True,
+            H - d.t - 0.18,
+            W / 2,
+            W / 2,
+            0 if sign > 0 else D,
+            pi if sign > 0 else 0,
         )
-        o.rotation_euler = (pi / 2, 0, pi if sign > 0 else 0)
+    for name, x, angle in [("Left", 0, -pi / 2), ("Right", W, pi / 2)]:
+        if any(s == name.lower() for s, _ in d.ctrls):
+            face(d, c, name, D - r * 2 - 0.9, depth, H - d.t - 0.18, D / 2, x, D / 2, angle)
+
+
+def face(d, c, label, width, depth, top, mid, x, y, angle, t=0.27):
+    which = label.split()[0].lower()
+    a = S.mat(
+        "Silkscreen • " + label,
+        r=0.59,
+        m=0.12,
+        image=lambda: S.io_housing.wall(d, which, width - 0.16, depth - 0.16, top - 0.08, mid),
+    )
+    # The UV projection used by S.box leaves a 0.08 mm fillet on each edge.
+    o = S.box(
+        c,
+        x - d.W / 2 - (t + 0.01) * sin(angle),
+        d.D / 2 - y + (t + 0.01) * cos(angle),
+        top - depth / 2 - d.H,
+        width,
+        depth,
+        t,
+        a,
+        0.46,
+        0.08,
+        label,
+        True,
+    )
+    o.rotation_euler = (pi / 2, 0, angle)
