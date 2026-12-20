@@ -1,0 +1,164 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { build } from '../catalog/build.mjs'
+import { DeckEngine } from '../web/audio.js'
+import { createMidi } from '../live/midi.js'
+import {
+  addPart,
+  bankRole,
+  compile,
+  compose,
+  editPart,
+  indexCatalog,
+  mapping,
+  recipe,
+  ref,
+  validate,
+  validRoles,
+} from './project.js'
+
+const db = indexCatalog(build())
+const stock = (device, id) => db.devices.get(device).byId.get(id)
+const role = (device, id, side) => mapping(stock(device, id), db.devices.get(device), side)
+const roundTrip = (c) => compile(db, validate(db, JSON.parse(JSON.stringify(c))))
+test('stock channel numbers agree with independent printed control names', () => {
+  let labels = 0
+  for (const d of db.devices.values()) {
+    for (const p of compile(db, recipe(d.id)).parts) {
+      const routed = /^mixer\.(?:cue_|fader_|fx_assign_)?ch([1-4])/.exec(p.role)?.[1]
+      if (!routed) continue
+      const label = /\b(?:Channel|CH|Deck)\s*([1-4])\b/i.exec(p.name)?.[1]
+      if (!label) continue
+      assert.equal(routed, label, d.id + ' / ' + p.name)
+      labels++
+    }
+  }
+  assert.ok(labels > 380, 'Only ' + labels + ' channel numbers checked')
+})
+test('pre-fader cue and transport cue use different paths including banked switches', () => {
+  for (const [d, id, n] of [
+    ['djcontrol-inpulse-200-mk2', 'mixer.pfl_1', 1],
+    ['reloop-mixon-8-pro', 'mixer.pfl_4', 4],
+    ['reloop-mixtour-pro', 'fx_right.cfx', 2],
+    ['rane-seventy-two-mkii', 'deck1.cue', 1],
+    ['rane-seventy-two-mkii', 'deck2.cue', 2],
+  ]) {
+    assert.equal(role(d, id), 'mixer.cue_ch' + n)
+  }
+  assert.equal(
+    bankRole(role('reloop-mixtour-pro', 'fx_right.cfx'), { L: 'C', R: 'D', linkMixer: true }),
+    'mixer.cue_ch4',
+  )
+  assert.equal(role('rane-seventy-two-mkii', 'session_in.cue'), '')
+  assert.equal(role('prime-go-plus', 'deck1.cue'), 'deck_left.cue')
+  assert.equal(role('xone-96', 'monitor.level'), 'mixer.cue_level')
+  assert.equal(role('xone-96', 'phones2.level'), '')
+  for (const [d, id] of [
+    ['ddj-flx2', 'left.master_level'],
+    ['mixtrack-pro-fx', 'deck_right.master_gain'],
+    ['reloop-mixon-8-pro', 'mixer.volume'],
+    ['reloop-ready', 'right.master_vol'],
+    ['reloop-buddy', 'right.master_vol'],
+  ])
+    assert.equal(role(d, id), 'mixer.main_level')
+  assert.equal(role('mixtrack-pro-fx', 'deck_left.mic_gain'), '')
+})
+test('all pad positions bind to their intended source deck and cue number', () => {
+  for (const d of db.devices.values()) {
+    for (const p of d.parts.filter((p) => p.type === 'performance_pad')) {
+      assert.match(mapping(p, d), /^deck_(left|right)\.pad_[1-8]$/, d.id + ' ' + p.id)
+    }
+  }
+  for (const [i, letter] of [...'abcdefgh'].entries()) {
+    for (const wing of ['left', 'right'])
+      assert.equal(
+        role('omnis-duo', 'deck_' + wing + '.pad_' + letter),
+        'deck_' + wing + '.pad_' + (i + 1),
+      )
+    const key = 'pads.pad' + (i + 1)
+    assert.equal(
+      role('reloop-mixtour-pro', key),
+      'deck_' + (i % 2 ? 'right' : 'left') + '.pad_' + (Math.floor(i / 2) + 1),
+    )
+    assert.equal(role('reloop-mixtour-pro', key, 'C'), 'deck_c.pad_' + (i + 1))
+  }
+})
+test('loop actions use push controls and leave pad mode and library encoders alone', () => {
+  for (const [d, id] of [
+    ['prime-4-plus', 'deck_left.auto_loop'],
+    ['sc6000-prime', 'deck.auto_loop'],
+    ['traktor-s4-mk3', 'deck_left.loop'],
+    ['opus-quad', 'deck_left.beat_loop'],
+    ['numark-scratch', 'channel_1.loop'],
+    ['omnis-duo', 'beat_left.beat_loop'],
+  ]) {
+    assert.equal(role(d, id), 'deck_left.loop_on')
+    assert.ok(validRoles(stock(d, id)).some(([r]) => r === 'deck_left.loop_on'))
+  }
+  assert.equal(role('sc6000-prime', 'deck.loop'), '')
+  const p = stock('reloop-mixtour-pro', 'mixer.browse')
+  assert.ok(!validRoles(p).some(([r]) => r === 'deck_left.loop_on'))
+  assert.equal(role('djcontrol-inpulse-200-mk2', 'deck_left.half'), 'deck_left.loop_half')
+  assert.equal(role('rane-system-one', 'deck_right.loop_in'), 'deck_right.loop_half')
+  assert.equal(role('rane-system-one', 'deck_left.loop_out'), 'deck_left.loop_double')
+  assert.equal(role('ddj-flx10', 'deck_right.four_beat'), 'deck_right.loop_on')
+  assert.equal(role('prime-4-plus', 'deck_left.deck_lower'), 'bank.L.C')
+  assert.equal(role('prime-4-plus', 'deck_right.deck_upper'), 'bank.R.R')
+})
+test('FX select follows the named processor and preserves independent signal paths', () => {
+  assert.equal(role('rane-four', 'mixer.main_fx_3'), 'mixer.main_fx_3')
+  assert.equal(role('rane-four', 'mixer.main_fx_4'), 'mixer.main_fx_11')
+  assert.equal(role('rane-one', 'mixer.fx_1'), '')
+  assert.equal(role('rane-one-mkii', 'mixer.fx_1'), 'mixer.main_fx_1')
+  assert.equal(role('numark-scratch', 'fx.select_2'), '')
+  assert.equal(role('numark-scratch', 'fx.select_3'), 'mixer.main_fx_8')
+  assert.equal(role('ddj-rev7', 'mixer.fx_select_c_2'), 'mixer.main_fx_4')
+  assert.equal(role('djm-a9', 'mic.fx_echo'), '')
+  assert.equal(role('xdj-rx3', 'mixer.fx_level_depth'), 'mixer.fx_depth')
+  assert.equal(role('xdj-xz', 'mixer.fx_on_off'), 'mixer.fx_on')
+  assert.equal(role('rane-system-one', 'mixer.sweep_fx_1'), 'mixer.ch1_fx')
+  assert.equal(role('prime-4-plus', 'mixer.ch3.sweep_fx'), 'mixer.ch3_fx')
+  assert.equal(role('x1850-prime', 'ch3.sweep_fx'), '')
+  assert.equal(role('rane-seventy', 'display'), 'mixer.screen')
+})
+test('custom section, individual control and replaced slot keep their own routing', () => {
+  const c = compose(db, [{ device: 'sc6000-prime', section: 'Whole panel', side: 'D' }])
+  let b = roundTrip(c)
+  assert.equal(b.parts.find((p) => p.src.id === 'deck.auto_loop').role, 'deck_d.loop_on')
+  assert.equal(b.parts.find((p) => p.src.id === 'deck.pitch_bend_down').role, 'deck_d.pitch_bend_minus')
+  const donor = stock('omnis-duo', 'deck_left.pad_e')
+  const uid = addPart(c, donor, 10, 10, 'deck_c.pad_2')
+  editPart(c, uid, ref(stock('rane-four', 'deck_right.pad_8')))
+  b = roundTrip(c)
+  assert.equal(b.parts.find((p) => p.id === uid).role, 'deck_c.pad_2')
+  const slot = recipe('omnis-duo')
+  editPart(slot, 'deck_left.pad_a', ref(stock('rane-four', 'deck_right.pad_7')))
+  assert.equal(roundTrip(slot).parts.find((p) => p.id === 'deck_left.pad_a').role, 'deck_left.pad_1')
+})
+test('MIDI bends release on disconnect and layer changes and accept earlier one-shot maps', async () => {
+  const engine = new DeckEngine(4)
+  const id = 'deck_left.pitch_bend_minus'
+  const input = Object.assign(new EventTarget(), { id: 'local', state: 'connected' })
+  const access = Object.assign(new EventTarget(), { inputs: new Map([[input.id, input]]) })
+  const send = (bytes) =>
+    input.dispatchEvent(Object.assign(new Event('midimessage'), { data: Uint8Array.from(bytes) }))
+  const midi = createMidi({
+    engine,
+    navigator: { requestMIDIAccess: async () => access },
+    getParts: () => [{ id, role: id }],
+  })
+  await midi.connect()
+  midi.assign(id, { type: 'note', number: 44, channel: 1 })
+  assert.equal(midi.binding(id).mode, 'hold')
+  send([144, 44, 127])
+  assert.equal(engine.state('L').rate, 0.96)
+  engine.press('bank.L.C')
+  send([128, 44, 0])
+  assert.equal(engine.state('L').rate, 1)
+  send([144, 44, 127])
+  assert.equal(engine.state('C').rate, 0.96)
+  midi.disconnect()
+  assert.equal(engine.state('C').rate, 1)
+  midi.load([{ id, type: 'note', number: 44, channel: 1, mode: 'button' }])
+  assert.equal(midi.binding(id).mode, 'button')
+})

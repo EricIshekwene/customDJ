@@ -1,3 +1,4 @@
+import {editions} from './editions.js'
 import {reshell} from './reshell.js'
 import {planner} from './planner.js'
 import {createAdviceEditor} from '../advice/editor.js'
@@ -115,6 +116,7 @@ async function run(){
   if(v)engine._activate()
   if(!v){$('stopall').click();engine.resetFx?.()}
   playing=v;setMoving(false);stage.mode(v)
+  if(v&&d.parts.some(p=>p.type==='tonearm'))toast('Record preview · Click the arm to start or stop. Drag the stylus to seek.',4900)
   for(const key of ['navlock','playPanel'])$(key).hidden=!v
   for(const key of ['designPanel','explode','move'])$(key).hidden=v
   press('design',!v);press('play',v)
@@ -225,14 +227,17 @@ async function run(){
  function plan(){planner({db,c,selected,modal,close,apply,store,cache,toast})}
  function appearance(){
   const look={...d.look}
+  const tuned=d.parts.some(p=>device(p.src.device).refined)
   modal('Material & light','<label>Lighting<select id="rigLight">'+choices(environments.map(k=>[k,k]),look.light)+'</select></label>'+
   '<label>Panel finish<select id="coat">'+choices(coats.map(k=>[k,k]),look.coat)+'</select></label>'+
+  (tuned?'<label>Benchmark surfaces<select id="surfacePreset">'+choices([['base','Original'],['refined','Calibrated preview']],look.refined?'refined':'base')+'</select></label>'+hint('Adjusts the Four and Performer using measured pad, platter and panel brightness. Lighting affects the result.'):'')+
   (d.custom?'<label>Front inscription<input type="text" maxlength="36" placeholder="Your name or edition" id="signature" value="'+esc(look.inscription)+'"></label>'+hint('Lettering uses a clear area of the front panel. Check it in Front view.'):'')+
   '<p>Lighting applies to the 3D workspace and PNGs. The surface finish travels with the exported model.</p>'+btn('applyLook','Apply','check','primary full'))
   $('rigLight').onchange=e=>stage.lighting(e.target.value)
   const revert=()=>stage.lighting(d.look.light)
   $('popup').addEventListener('close',revert,{once:true})
   on('applyLook',()=>{
+    if(tuned)look.refined=$('surfacePreset').value==='refined'
     look.coat=$('coat').value;look.light=$('rigLight').value;look.inscription=$('signature')?.value.trim()||''
     $('popup').removeEventListener('close',revert);close()
     edit(z=>z.look=look).then(ok=>{if(!ok)revert()})
@@ -308,7 +313,7 @@ async function run(){
   function draw(){
    const saved=key==='Saved',query=$('query').value
    if(key==='Hybrids'){
-    const cards=[['rig-io','Club rig','Two players, mixer and 26 ports'],['split-decks','Split decks','Performer, S11 and Four'],['motor-four','Motorized Four','Performer platters on a Four']].filter(a=>has(a.join(' '),query))
+    const cards=[['rig-io','Club rig','Two players, mixer and 26 ports'],['split-decks','Split decks','Performer, S11 and Four'],['motor-four','Motorized Four','Performer platters on a Four'],...editions].filter(a=>has(a.join(' '),query))
     $('results').innerHTML=cards.map(([id,name,detail],i)=>'<button id="mix'+i+'" class="choice"><div class="thumb"><img src="progress/'+id+'-hero.jpg" alt=""></div><span><strong>'+name+'</strong><small>'+detail+'</small></span></button>').join('')||hint('No matching hybrids.')
     cards.forEach(([id],i)=>on('mix'+i,async()=>replaceProject(await read('examples/'+id+'.json'))))
     return
@@ -665,10 +670,11 @@ async function run(){
  async function launch(first){
    const [path,key,focusKey]=location.hash.slice(1).split('/')
    let config=first?cache('current',recipe()):c
-   if(['preset','adapt','locate'].includes(path)&&available(key))config=recipe(key)
+   if(['preset','adapt','locate','finish'].includes(path)&&available(key))config=recipe(key)
+   if(path==='finish'&&device(key)?.refined)config.look={...defaults,refined:true}
    if(path==='club')config=club()
    if(path==='rig')config=await read('examples/rig-io.json')
-   if(['split-decks','motor-four'].includes(path))config=await read('examples/'+path+'.json')
+   if(['split-decks','motor-four',...editions.map(a=>a[0])].includes(path))config=await read('examples/'+path+'.json')
    if(path==='blank')config=recipe('custom')
    if(!await apply(config,{reset:true,save:!first,history:!first,pick:null}))await apply(recipe(),{reset:true,history:false,save:false})
    if(path==='library')presets()

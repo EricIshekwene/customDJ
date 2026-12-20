@@ -1,5 +1,6 @@
+import {setupArms} from './arms.js'
 import {rotorAngle} from '../web/mechanics.js'
-import {stylePanel} from './surfaces.js'
+import {stylePanel,refineMaterial} from './surfaces.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
@@ -25,7 +26,8 @@ function setRootTransform(o,m){
  m.decompose(o.position,o.quaternion,o.scale)
  o.updateMatrix()
 }
-export function unpack(g,d){
+export function unpack(g,d,refined=false){
+ const textures={seen:new Set()}
  const src=g.scene
  src.scale.setScalar(1000)
  src.updateMatrixWorld(true)
@@ -40,6 +42,7 @@ export function unpack(g,d){
     o.material=new T.MeshPhysicalMaterial({color:0xfafbff,transmission:.985,roughness:.036,thickness:1.21,ior:1.49,specularIntensity:.56,envMapIntensity:.28})
   }
   if(id.startsWith('Aperture.'))o.castShadow=false
+  if(refined)refineMaterial(o,d.id,textures)
   if(o.material.map)o.material.map.anisotropy=6
  })
  // Three sanitizes dots in node names. Use the original glTF names for all joins.
@@ -67,13 +70,15 @@ export function unpack(g,d){
 }
 export function library(db){
  const cache=new Map()
- async function fetchDevice(id){
-  if(!cache.has(id)){
-   const job=std.loadAsync('models/'+id+'.glb').then(g=>unpack(g,db.devices.get(id)))
-   cache.set(id,job)
-   job.catch(()=>cache.delete(id))
+ function key(id,d){return (d.look.refined&&db.devices.get(id).refined?'finishes/':'models/')+id}
+ async function fetchDevice(id,d){
+  const path=key(id,d)
+  if(!cache.has(path)){
+   const job=std.loadAsync(path+'.glb').then(g=>unpack(g,db.devices.get(id),path.startsWith('finishes/')))
+   cache.set(path,job)
+   job.catch(()=>cache.delete(path))
   }
-  return cache.get(id)
+  return cache.get(path)
  }
  return {
   async load(d){
@@ -81,14 +86,15 @@ export function library(db){
    if(!d.custom)need.add(d.id)
    for(const p of d.parts)if(p.extra&&p.group&&p.original.type==='display')need.add(p.original.device)
    const found=new Map()
+   found.keep=new Set([...need].map(id=>key(id,d)))
    // Limit peak decode pressure for recipes containing many different instruments.
    const queue=[...need]
-   async function worker(){while(queue.length){const id=queue.shift();found.set(id,await fetchDevice(id))}}
+   async function worker(){while(queue.length){const id=queue.shift();found.set(id,await fetchDevice(id,d))}}
    await Promise.all([worker(),worker()])
    return found
   },
   prune(found){
-   for(const [id,item] of cache)if(!found.has(id)&&cache.size>Math.max(found.size,3)){
+   for(const [id,item] of cache)if(!found.keep.has(id)&&cache.size>Math.max(found.size,3)){
     cache.delete(id);item.then(x=>x.dispose()).catch(()=>{})
    }
   }
@@ -319,11 +325,13 @@ export function assembly(d,assets,engine){
      return light.raised
    }
  }
+ s.arms=setupArms(s,engine)
  const lamps=['#1e2127','#35ee86','#ffb712','#ff3535'].map(color=>new T.MeshBasicMaterial({color,toneMapped:false}))
  lamps.forEach(m=>s.temp.add(m))
  const counts=new Map()
  for(const [,,[,,id,l,i]] of s.lights)counts.set(id+'/'+l,Math.max(counts.get(id+'/'+l)||0,Number(i)+1))
  s.tick=(play,split,dt)=>{
+  if((!play||split)&&s.arms.some(a=>a.active))for(const a of s.arms)a.update(false,{[a.side()]:{}},0)
   if(s.lastSplit!==split){
     s.lastSplit=split
     for(const [o,base,amount,axis='y'] of s.layers)o.position[axis]=base+amount*split
@@ -349,6 +357,8 @@ export function assembly(d,assets,engine){
      if(play)o.rotateY(resolved.endsWith('.motor')?(side.motor?-.67:0):(.5-val)*4.74)
    }
   }
+  s.animating=false
+  if(play&&!split)for(const arm of s.arms)if(arm.update(play,active,dt??1/60))s.animating=true
   for(const [m,stock,[,,id,l,i]] of s.lights){
     const channel=sides[Number(id?.match(/^ch([1-4])_meter/)?.[1])-1]
     const v=id==='main_meter'?master[+l]||0:active[engine.banks.linkMixer?engine.banks[channel]||channel:channel]?.level||0

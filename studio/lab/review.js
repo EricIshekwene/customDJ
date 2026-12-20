@@ -20,12 +20,55 @@ function zoom(img){
 $('close').onclick=()=>modal.close()
 $('display').onclick=()=>zoom($('display'))
 $('display').style.cursor='zoom-in'
-for(const [id,name,desc] of [['motor-four','Motorized Four','Both platter assemblies come from the Performer. The Four keeps its mixer, hot cues and 187 controls.'],['split-decks','Split decks','A Performer left deck and Four right deck share one panel with an S11 mixer.'],['rig-io','Club rig','A 950 × 469 mm faceplate carries two tilted screens and 205 top controls. Its four walls hold another 26 controls.']]){
- $('hybrids').insertAdjacentHTML('beforeend','<article><a href="./#'+(id==='rig-io'?'rig':id)+'"><img src="progress/'+id+'-hero.jpg" alt="'+name+'"></a><h3>'+name+'</h3><p>'+desc+'</p><div class="actions"><a href="./#'+(id==='rig-io'?'rig':id)+'">Edit build ↗</a>'+['blend','glb','json'].map(ext=>'<a href="examples/'+id+'.'+ext+'" download>'+ext.toUpperCase()+'</a>').join('')+'</div></article>')
+const extraDesigns=await read('examples/editions.json').catch(()=>[])
+for(const [id,name,desc] of [['motor-four','Motorized Four','Both platter assemblies come from the Performer. The Four keeps its mixer, hot cues and 187 controls.'],['split-decks','Split decks','A Performer left deck and Four right deck share one panel with an S11 mixer.'],['rig-io','Club rig','A 950 × 469 mm faceplate carries two tilted screens and 205 top controls. Its four walls hold another 26 controls.'],...extraDesigns]){
+ $('hybrids').insertAdjacentHTML('beforeend','<article><a href="./#'+(id==='rig-io'?'rig':id)+'"><img src="progress/'+id+'-hero.jpg" alt="'+name+'"></a><h3>'+name+'</h3><p>'+desc+'</p><div class="actions"><a href="./#'+(id==='rig-io'?'rig':id)+'">Edit build ↗</a>'+['blend','glb','json'].map(ext=>'<a href="examples/'+id+'.'+ext+'" download>'+ext.toUpperCase()+'</a>').join('')+'<a href="cad/'+id+'.step" download>STEP</a></div></article>')
 }
 for(const [name,alt] of Object.entries({'stage1-rane-four-hero':'Four · First assembly','stage2-rane-four-hero':'Four · Second pass','rane-four-hero':'Four · Revised optics','rane-four-transport':'Four · Play and cue','rane-four-jog':'Four · Jog hub','jog':'Performer · Platter','lens':'Performer · Lens','pads':'Performer · Hot cues','cdj-3000-hood':'CDJ · Tilted screen','cdj-3000-cdj':'CDJ · Scalloped wheel','djm-s11-paddle':'S11 · Effect paddles','djm-s11-meter':'S11 · Meter bridge','plx-1000-headshell':'PLX · Cartridge','plx-1000-bearing':'PLX · Arm bearing','sl-1200mk7-headshell':'MK7 · Headshell','sl-1200mk7-bearing':'MK7 · Pivot'})){
  const b=document.createElement('button');b.innerHTML='<img loading="lazy" src="progress/'+name+'.jpg" alt="'+alt+'"><span>'+alt+'</span>'
  b.onclick=()=>zoom(b.querySelector('img'));$('museum').appendChild(b)
+}
+const films=await read('checks/motion.json').catch(()=>[])
+for(const film of films){
+ const base='motion/'+film.name
+ const motor=film.name==='performer'
+ const title=motor?'Performer · Motorized platter':'Four · Touch jog'
+ const desc=motor?'A motor ramps up to 33⅓ rpm. The pointer follows the cue stripe while the display stays under a 1.21 mm lens.':'The jog stays still during normal playback. A short manual nudge moves the outer ring around the fixed round display.'
+ if(!film.stills.length)continue
+ $('motion').hidden=false
+ const article=document.createElement('article')
+ article.innerHTML='<figure>'+(film.movie?'<video controls playsinline muted preload="metadata" src="'+base+'.mp4" poster="'+base+'-70.jpg" aria-label="'+title+'"></video>':'<img src="'+base+'-70.jpg" alt="'+title+'">')+'</figure><div class="dots"></div><h3>'+title+'</h3><p>'+desc+'</p><div class="actions">'+(film.movie?'<a href="'+base+'.mp4" download>MP4</a>':'')+'<a href="'+base+'.blend" download>Animated Blender file</a><a href="'+base+'.json" download>Motion checks</a><a href="./#preset/rane-'+film.name+'">Try in 3D ↗</a></div>'
+ const img=article.querySelector('img')
+ if(img)img.onclick=()=>zoom(img)
+ for(const [k,t] of [[1,'Full view'],[35,'Pads'],[70,'Jog'],[108,'Mixer'],[156,'End']]){
+    if(!film.stills.includes(k))continue
+    const b=document.createElement('button')
+    b.textContent=t
+    b.onclick=()=>{
+      const p=article.querySelector('video')
+      if(p){p.pause();p.currentTime=(k-.5)/film.fps}
+      else{img.src=base+'-'+k+'.jpg';img.alt=title+' · '+t}
+      article.querySelectorAll('.dots button').forEach(el=>el.setAttribute('aria-pressed',el===b))
+    }
+    article.querySelector('.dots').appendChild(b)
+ }
+ $('films').appendChild(article)
+}
+const movies=Array.from($('films').querySelectorAll('video'))
+if(movies.length===2){
+ $('syncFilms').hidden=false
+ $('syncFilms').onclick=async()=>{
+   const pause=movies.some(v=>!v.paused)
+   if(pause)movies.forEach(v=>v.pause())
+   else{
+      const at=movies.some(v=>v.ended)?0:movies[0].currentTime
+      await Promise.all(movies.map(v=>{v.currentTime=at;return v.play()}))
+   }
+ }
+ for(const v of movies){
+    v.onplay=()=>{$('syncFilms').textContent='Pause both'}
+    v.onpause=()=>{if(movies.every(m=>m.paused))$('syncFilms').textContent='Play together'}
+ }
 }
 const [cat,grades]=await Promise.all([read('catalog.json'),read('checks/index.json')])
 const items=cat.devices.filter(d=>cat.shipped.includes(d.id)).map(d=>({...d,g:grades[d.id]}))
@@ -103,6 +146,7 @@ async function show(){
    if(!v)return '<div class="metric"><div class="bar">'+view+'<small>Needs reference</small></div></div>'
    return '<div class="metric"><div class="bar"><strong>'+view+'</strong><b>'+value(v.rmsPx)+' / '+v.limitPx+' px</b></div><small>'+v.points+' landmarks'+(v.p90mm!=null?' · p90 '+v.p90mm+' mm':'')+' · '+esc(v.method)+'</small><div class="track"><i class="'+(v.passed?'':'warn')+'" style="width:'+Math.min(100,v.rmsPx/v.limitPx*100)+'%"></i></div></div>'
  }).join('')+'<div class="actions"><a class="btn action" href="./#preset/'+d.id+'">Open preset ↗</a><a href="checks/'+d.id+'.json" download>Measurements</a><a href="models/'+d.id+'.glb" download>GLB</a><a href="blender/'+d.id+'.blend" download>Blender</a></div><div id="cadLink"></div><div id="variantLink"></div>'
+ if(d.refined)$('gauge').insertAdjacentHTML('beforeend','<div class="actions"><a class="btn" href="./#finish/'+d.id+'">Try calibrated surfaces ↗</a><a href="finishes/'+d.id+'.glb" download>Material study GLB</a></div>')
  fetch('cad/'+d.id+'.json').then(r=>r.ok?r.json():null).then(a=>{
     if(!a||i!==serial)return
     const count=a.omittedOffPanel.length+a.skippedTop.length

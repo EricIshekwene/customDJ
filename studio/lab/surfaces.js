@@ -94,3 +94,54 @@ export const environments={
  Booth:{sky:.25,key:.85,keyColor:0xa3c6ff,rim:2.82,rimColor:0xa074ff,exposure:.94,fill:0xff4f86,power:1.6},
  Blackout:{sky:.088,key:.34,keyColor:0x94b9ff,rim:1.16,rimColor:0x5885ff,exposure:.8,fill:0x9e55ff,power:.53}
 }
+
+// A planar diffuser with pigment in the silicone and a recessed light source.
+// The design target is a broad center and a softer falloff near the perimeter.
+// Use exportable UVs and linear emission rather than a postprocessing glow.
+function spread(){
+ const c=document.createElement('canvas');c.width=256;c.height=192
+ const ctx=c.getContext('2d'),image=ctx.createImageData(c.width,c.height)
+ for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
+   const u=Math.abs(2*(x+.5)/c.width-1),v=Math.abs(2*(y+.5)/c.height-1)
+   const dist=Math.pow(u**5+v**5,.2)
+   const intensity=.275+.725*(1-T.MathUtils.smoothstep(dist,.125,1.15))
+   const i=4*(y*c.width+x)
+   image.data[i]=image.data[i+1]=image.data[i+2]=Math.round(255*intensity)
+   image.data[i+3]=255
+ }
+ ctx.putImageData(image,0,0)
+ const map=new T.CanvasTexture(c);map.anisotropy=4
+ return map
+}
+export function refineMaterial(o,device,textures){
+ const m=o.material
+ if(device==='rane-performer'&&m.name.startsWith('Diffuser pad ')){
+   const p=o.geometry.attributes.position,uv=new T.BufferAttribute(new Float32Array(p.count*2),2)
+   for(let i=0;i<p.count;i++)uv.setXY(i,.5+p.getX(i)/27.778,.5+p.getZ(i)/20.958)
+   o.geometry.setAttribute('uv',uv)
+   m.emissiveMap=textures.diffuser??=spread()
+   if(!textures.seen.has(m)){m.emissiveIntensity*=1.66;textures.seen.add(m)}
+ }
+ if(device==='rane-four'&&/^(Satin record|Concentric cut • face)$/.test(m.name)){
+   // The tangent of a spun metal surface runs radially across its grooves.
+   // Build an orthonormal frame in rotor-local space. The highlight follows
+   // the studio environment as the viewer turns the controller.
+   const p=o.geometry.attributes.position,n=o.geometry.attributes.normal
+   const t=new T.BufferAttribute(new Float32Array(p.count*4),4)
+   const vec=new T.Vector3(),normal=new T.Vector3()
+   for(let i=0;i<p.count;i++){
+     normal.fromBufferAttribute(n,i).normalize()
+     vec.set(p.getX(i),0,p.getZ(i)).projectOnPlane(normal)
+     if(vec.lengthSq()<.00001)vec.set(-p.getZ(i),0,p.getX(i)).projectOnPlane(normal)
+     vec.normalize()
+     t.setXYZW(i,vec.x,vec.y,vec.z,1)
+   }
+   o.geometry.setAttribute('tangent',t)
+   const alloy=new T.MeshPhysicalMaterial()
+   T.MeshStandardMaterial.prototype.copy.call(alloy,m)
+   alloy.defines={STANDARD:'',PHYSICAL:''}
+   alloy.anisotropy=.77
+   alloy.envMapIntensity=1.3
+   o.material=alloy
+ }
+}

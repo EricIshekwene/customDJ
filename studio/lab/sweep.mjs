@@ -1,3 +1,4 @@
+import {stylusPose,traceStylus} from './arms.js'
 // Offline inspection of the same Three scene graph used by the live editor.
 import fs from 'node:fs'
 import {resolve,join} from 'node:path'
@@ -43,6 +44,34 @@ function inspect(b,s){
     }
  }
  s.tick(false,0)
+ if(stock&&b.parts.some(p=>p.type==='tonearm')){
+   assert.equal(s.arms.length,1)
+   const rig=s.arms[0],{pivot,platter,rest,ground}=rig
+   for(let i=0;i<=100;i++){
+     const t=i/100
+     const pose=stylusPose(pivot,platter,rest,t,ground),q=traceStylus(pivot,rest,pose)
+     assert.ok(Math.abs(q.y-ground)<1e-6)
+     assert.ok(Math.abs(q.distanceTo(pivot)-rest.distanceTo(pivot))<1e-6)
+     assert.ok(Math.abs(Math.hypot(q.x-platter.x,q.z-platter.z)-(144-83*t))<1e-6)
+   }
+   const states={L:{time:42,duration:84,playing:true}}
+   rig.update(true,states,1)
+   assert.equal(rig.progress,1)
+   assert.equal(rig.preview.visible,true)
+   const head=Array.from(s.parts.values()).find(p=>p.p.type==='headshell')
+   if(head)assert.ok(head.o.position.distanceTo(head.pos)>31)
+   if(['plx-1000','audio-technica-at-lp140xp'].includes(b.id)){
+     s.root.updateMatrixWorld(true)
+     let point
+     head.o.traverse(o=>{if(label(o)==='Diamond')point=new T.Box3().setFromObject(o,true)})
+     const middle=point.getCenter(new T.Vector3())
+     assert.ok(Math.abs(middle.y-.44-ground)<.1,'check physical height '+(middle.y-ground))
+     assert.ok(Math.abs(Math.hypot(middle.x-platter.x,middle.z-platter.z)-102.5)<.2,'check projected radius')
+   }
+   s.tick(false,0)
+   assert.equal(rig.preview.visible,false)
+   if(head)assert.ok(head.o.position.equals(head.pos))
+ }
  const rest=new Map(Array.from(s.parts,([id,a])=>[id,a.o.position.clone()]))
  const motion=s.layers.map(([o,base,amount,axis='y'])=>[o,axis,o.position[axis],amount])
  for(const lamp of s.lamps.values()){

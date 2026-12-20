@@ -38,6 +38,16 @@ dialog{max-width:min(1040px,92vw);border:0;border-radius:15px;padding:16px}dialo
 #map .record select{min-width:0;width:100%;font-size:13px}
 #map .record a{font-size:13px}
 @media(max-width:580px){#legend{gap:4px}#legend button{padding:6px 8px;font-size:12px}}
+
+.filmstrip{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.filmstrip article{min-width:0}
+.filmstrip img,.filmstrip video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#15171b}
+.filmstrip h3{margin:12px 0 5px}
+.filmstrip p{font-size:14px;line-height:1.5}
+.filmstrip .actions{flex-wrap:wrap}
+.filmstrip figure img{cursor:zoom-in}
+.filmstrip .dots{padding-top:6px}
+@media(max-width:780px){.filmstrip{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -51,6 +61,7 @@ dialog{max-width:min(1040px,92vw);border:0;border-radius:15px;padding:16px}dialo
 <figure><img alt="Assembled concept controller" id="display" src="progress/rig-io-hero.jpg"><figcaption class="dots" id="steps"></figcaption></figure></div>
 <div class="meta" id="stats"></div></section>
 <section id="builds"><h4>Editable examples</h4><h2>Mix parts across devices</h2><div class="cards" id="hybrids"></div></section>
+<section hidden id="motion"><h4>Blender · Mechanisms</h4><div class="heading"><h2>Two ways to move a record</h2><button class="btn" hidden id="syncFilms">Play together</button></div><p>Watch the cue marker, platter and fixed display as the deck runs. The waveforms come from the demo audio. Each silent clip uses 156 frames at 24 frames per second.</p><div class="filmstrip" id="films"></div></section>
 <section id="compare">
 <h4>Model history</h4>
 <div class="heading"><h2>Compare the two builds</h2><select id="pair" aria-label="Model to compare"></select></div>
@@ -67,7 +78,7 @@ dialog{max-width:min(1040px,92vw);border:0;border-radius:15px;padding:16px}dialo
 <div class="resources"><a href="checks/REPORT.md">Inspection report</a><a href="checks/REVIEW.md">Discrepancies</a><a href="checks/assemblies.csv" download>Geometry totals</a><a href="checks/ranked.csv" download>Measured offsets</a><a href="checks/changes.csv" download>Corrections</a><a href="checks/wheel-audit.json" download>Rotor dimensions</a></div>
 </section>
 <section><h4>Blender studies</h4><h2>Details and earlier passes</h2><div id="museum" class="preview"></div></section>
-<footer><h3>Scope and source material</h3><p>These are original procedural models. The device layouts start from the existing measurement dossiers. Revisions use published dimensions and independent image checks. Private references stay outside this gallery. The STEP files are design studies. Many mounting openings are estimates. Check the individual parts before fabrication.</p><div class="resources"><a href="Plan.md">Build plan</a><a href="checks/effects-render.html">Effects check</a><a href="checks/monitor-render.html">Headphone check</a><a href="./#library">Browse all presets</a><a href="examples/rig-io.report.json">Club rig CAD report</a></div></footer>
+<footer><h3>Scope and source material</h3><p>These are original procedural models. The device layouts start from the existing measurement dossiers. Revisions use published dimensions and independent image checks. Private references stay outside this gallery. The STEP files are design studies. Many mounting openings are estimates. Check the individual parts before fabrication.</p><div class="resources"><a href="Plan.md">Build plan</a><a href="checks/effects-render.html">Effects check</a><a href="checks/monitor-render.html">Headphone check</a><a href="checks/mechanics-render.html">Speed check</a><a href="checks/native-files.json">Blender checks</a><a href="./#library">Browse all presets</a><a href="examples/rig-io.report.json">Club rig CAD report</a></div></footer>
 </main>
 <dialog><div class="heading"><h3></h3><button id="close">Close</button></div><img alt=""></dialog>
 <script type="module" src="review.js"></script>

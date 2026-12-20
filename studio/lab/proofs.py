@@ -64,5 +64,5 @@ def parents(o):
     while o.parent:
         yield o.parent
         o=o.parent
-for name in sys.argv[1:] or ['rig-io:hero','rig-io:shell','rig-io:surface','rig-layers:layers','rig-io:top','rig-io:back','rig-io:front','split-decks:hero','motor-four:hero']:
+for name in sys.argv[1:] or ['vinyl-pair:hero','ivory:hero','four-decks:hero','rig-io:hero','rig-io:shell','rig-io:surface','rig-layers:layers','rig-io:top','rig-io:back','rig-io:front','split-decks:hero','motor-four:hero']:
     proof(*name.split(':'))

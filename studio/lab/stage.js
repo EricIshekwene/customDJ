@@ -112,8 +112,10 @@ export function createStage(db,engine,api){
    return true
   }finally{if(index===request){busy=false;$('busy').hidden=true}}
  }
+ let prev=0
  function frame(time){
   requestAnimationFrame(frame)
+  const dt=clamp((time-prev)/1000,0,.08);prev=time
   const running=engine.moving()
   if(!dirty&&!refresh&&!running&&!wasRunning)return
   dirty=nav.update()
@@ -124,7 +126,8 @@ export function createStage(db,engine,api){
    if(Math.abs(splitGoal-split)<.002||matchMedia('(prefers-reduced-motion:reduce)').matches)split=splitGoal
    dirty=true;r.shadowMap.needsUpdate=true
   }
-  s.tick(playing,split)
+  s.tick(playing,split,dt)
+  if(s.animating){dirty=true;r.shadowMap.needsUpdate=true}
   if(refresh||time-last>48||running!==wasRunning){
    s.screens.forEach(draw=>draw());api.update();last=time;refresh=false
   }
@@ -181,7 +184,8 @@ export function createStage(db,engine,api){
  let drag=null,pinch=0
  const distance=()=>{const [x,y]=[...touches.values()];return x.distanceTo(y)}
  function cancel(){
-  if(drag?.held)engine.hold?.(drag.role,false)
+  if(drag?.kind==='arm')drag.target.pickup.manual=null
+  if(drag?.held){engine.hold?.(drag.role,false);drag.target.o.position.copy(drag.target.pos)}
   if(drag?.timer)clearTimeout(drag.timer)
   if(drag?.kind==='jog')engine.release(drag.side)
   if(drag?.kind==='move')drag.target.o.position.copy(drag.target.pos)
@@ -195,12 +199,12 @@ export function createStage(db,engine,api){
    clearTip()
    hoverTimer=setTimeout(()=>{
      if(busy||touches.size||!s)return
-     const p=pick(e)?.p
+     const target=pick(e),p=target?.p
      if(!p)return
      const b=canvas.getBoundingClientRect()
      tip.hidden=false
      const role=bankRole(p.role,engine.banks)
-     tip.textContent=playing&&role?roles[role]+(role.includes('paddle_')?' · Hold or click':''):p.original.name||words(p.original.id)
+     tip.textContent=playing&&target?.pickup?'Tonearm · Drag to seek, click to start or stop':playing&&role?roles[role]+(role.includes('paddle_')?' · Hold or click':''):p.original.name||words(p.original.id)
      tip.style.left=clamp(e.clientX-b.left+15,5,b.width-tip.offsetWidth-6)+'px'
      tip.style.top=clamp(e.clientY-b.top+15,5,b.height-tip.offsetHeight-6)+'px'
    },330)
@@ -223,11 +227,17 @@ export function createStage(db,engine,api){
    changed();api.toast('Deck '+tag(side)+' · Cue '+num+(e.altKey?' cleared':' saved'));return
   }
   const interact=playing&&!nav.locked&&!e.altKey&&p
-  const kind=pan?'pan':moving&&p&&(p.face==='top'||d.custom)&&!e.altKey&&!splitGoal?'move':interact?(role.endsWith('.jog')?'jog':role&&continuous(role)?'adjust':'press'):'orbit'
+  const kind=pan?'pan':moving&&p&&(p.face==='top'||d.custom)&&!e.altKey&&!splitGoal?'move':interact?(target.pickup&&!role?'arm':role.endsWith('.jog')?'jog':role&&continuous(role)?'adjust':'press'):'orbit'
   const pos=target?.pos,hit=pos&&(kind==='move'?mountPoint(e,target):point(e,pos.y+(kind==='jog'?p.h:0)))
   drag={target,kind,role,side,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,hit,moved:false,start:engine.value(role)}
   if(kind==='jog'){
     drag.angle=hit?Math.atan2(hit.z-pos.z,hit.x-pos.x):0;engine.grab(side);changed()
+  }
+  if(kind==='press'&&/\.pitch_bend_(minus|plus)$/.test(role)&&engine.hold){
+    drag.held=true
+    engine.hold(role,true)
+    drag.target.o.position.copy(drag.target.pos);drag.target.o.translateY(-1.3)
+    changed()
   }
   if(kind==='press'&&role.startsWith('mixer.fx_paddle_')&&engine.hold){
     const hold=drag
@@ -262,6 +272,9 @@ export function createStage(db,engine,api){
     selected=p.id;drag.pending=[round(x),round(y)]
     api.drag(...drag.pending)
     invalidate()
+  }else if(kind==='arm'){
+    const arm=target.pickup,h=point(e,arm.height)
+    if(h){arm.seek(h);changed()}
   }else if(kind==='jog'){
     const {pos,p}=target,h=point(e,pos.y+p.h);if(!h)return
     const angle=Math.atan2(h.z-pos.z,h.x-pos.x),da=angle-drag.angle
@@ -278,6 +291,7 @@ export function createStage(db,engine,api){
      if(role.includes('fader_ch'))delta*=-1
     }
     engine.set(role,drag.start+delta);changed()
+  }else if(kind==='press'&&drag.held){return
   }else if(kind==='press'&&role.startsWith('mixer.fx_paddle_')){
    if(!drag.held){drag.held=true;engine.hold?.(role,true);changed()}
   }else{
@@ -294,6 +308,12 @@ export function createStage(db,engine,api){
   if(kind==='move'&&moved){
    const pending=drag.pending
    cancel();if(pending)api.move(target.p.id,...pending);return
+  }
+  if(kind==='arm'){
+   const arm=target.pickup
+   if(moved){arm.drop();if(!engine.state(arm.side()).playing)engine.press(arm.role())}
+   else engine.press(arm.role())
+   cancel();return
   }
   if(kind==='adjust'&&!moved&&target.p.axis&&target.p.travel){
     const {p,o}=target

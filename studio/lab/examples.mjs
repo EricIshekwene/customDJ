@@ -1,3 +1,4 @@
+import {editions,edition} from './editions.js'
 // Exercise the same GLB writer as the Export menu, including texture handling.
 import fs from 'node:fs'
 import {resolve,join} from 'node:path'
@@ -27,7 +28,9 @@ async function exportDesign(name,design,split=false){
  for(const id of new Set([...b.parts.map(p=>p.src.device),...b.custom?[]:[b.id]])){
   assets.set(id,unpack(await parse(file('models/'+id+'.glb')),db.devices.get(id)))
  }
+ engine.mechanicsLayout(b.parts);engine.monitorLayout(b.parts)
  const s=assembly(b,assets,engine)
+ if(name==='vinyl-pair')assert.equal(s.arms.length,2)
  s.tick(false,split?1:0)
  const walls=verticalPanels(b)
  if(b.custom)assert.equal(walls.flatMap(a=>a.skipped).length,0)
@@ -54,5 +57,5 @@ for(const wing of ['left','right'])editPart(mixed,'deck_'+wing+'.jog',ref(db.dev
 const rig=JSON.parse(file('examples/rig-io.json'))
 const hybrid=compose(db,[{device:'rane-performer',section:'Left deck',side:'L'},{device:'djm-s11',section:'Whole panel'},{device:'rane-four',section:'Right deck',side:'R'}])
 hybrid.name='Split decks'
-const demos={'rig-io':rig,'rig-layers':rig,'motor-four':mixed,'split-decks':hybrid}
+const demos={...Object.fromEntries(editions.map(([id])=>[id,edition(db,id)])),'rig-io':rig,'rig-layers':rig,'motor-four':mixed,'split-decks':hybrid}
 for(const id of process.argv.slice(2).length?process.argv.slice(2):Object.keys(demos))await exportDesign(id,demos[id],id==='rig-layers')

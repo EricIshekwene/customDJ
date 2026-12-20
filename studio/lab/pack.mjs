@@ -1,3 +1,5 @@
+import {editions} from './editions.js'
+import {createHash} from 'node:crypto'
 import {compose,indexCatalog} from './project.js'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -9,9 +11,21 @@ const exists=fs.existsSync
 const copy=(src,to)=>fs.copyFileSync(src,path.join(site,to))
 for(const sub of ['models','thumbs','progress','checks','parts','examples'])fs.mkdirSync(path.join(site,sub),{recursive:true})
 const cat=build()
+const finish=path.join(folder,'inspection/finish/release')
+const manifest=exists(path.join(finish,'manifest.json'))?JSON.parse(fs.readFileSync(path.join(finish,'manifest.json'))):{}
+const sha=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+fs.mkdirSync(path.join(site,'finishes'),{recursive:true})
+for(const file of ['manifest.json','surface.json','comparison.json'])if(exists(path.join(finish,file)))copy(path.join(finish,file),'finishes/'+file)
 const shipped=[]
 const performer=path.join(folder,'inspection/performer/build')
 for(const d of cat.devices){
+ for(const part of d.parts.filter(p=>p.type==='tonearm')){
+    let spec
+    JSON.parse(fs.readFileSync('../device-dossiers/'+d.id+'/dossier.json','utf8'),(key,v)=>{if(key==='tonearm'&&v?.arm_axis_h_mm)spec=v;return v})
+    const tip=spec.rest_stylus||spec.stylus_if_fitted
+    const [endX,endY]=spec.tube_path_rest_xy.points.at(-1)
+    part.arm={axis:spec.arm_axis_h_mm.v,dx:tip.x-part.x,dy:tip.y-part.y,endX:endX-part.x,endY:endY-part.y,source:tip.c}
+ }
  const f=d.id+'.glb',target='models/'+f
  const file=d.id==='rane-performer'?path.join(performer,'Twin.glb'):path.join(folder,'factory/dist',f)
  if(exists(file)&&(!exists(path.join(site,target))||fs.statSync(file).mtimeMs>fs.statSync(path.join(site,target)).mtimeMs)){
@@ -19,6 +33,10 @@ for(const d of cat.devices){
   if(buf.length===buf.readUInt32LE(8)&&buf.toString('ascii',0,4)==='glTF')fs.writeFileSync(path.join(site,target),buf)
  }
  if(exists(path.join(site,target)))shipped.push(d.id)
+ if(manifest[d.id]&&manifest[d.id].sourceSha256===sha(path.join(site,target))&&manifest[d.id].variantSha256===sha(path.join(finish,f))){
+   copy(path.join(finish,f),'finishes/'+f)
+   d.refined=true
+ }
  const sheet=path.join(folder,'parts',d.id+'.png'),asset=path.join(site,'parts',d.id+'.webp')
  if(exists(sheet)&&(!exists(asset)||fs.statSync(sheet).mtimeMs>fs.statSync(asset).mtimeMs)){
     try{
@@ -63,10 +81,12 @@ if(exists(rigFile)){
  }
  fs.writeFileSync(rigFile,JSON.stringify(rig,null,2)+'\n')
 }
-for(const name of ['effects-render','monitor-render'])if(exists('tests/'+name+'.html')){
+for(const name of ['effects-render','monitor-render','mechanics-render'])if(exists('tests/'+name+'.html')){
  copy('tests/'+name+'.html','checks/'+name+'.html')
  await bundle({entryPoints:['tests/'+name+'.js'],bundle:true,format:'esm',minify:true,outfile:path.join(site,'checks/'+name+'.js')})
 }
+const ele=path.join(folder,'inspection/verify/elevations.json')
+if(exists(ele))copy(ele,'checks/elevations.json')
 const surface=path.join(folder,'inspection/verify/surface.json')
 if(exists(surface))copy(surface,'checks/surface.json')
 const wheels=path.join(folder,'factory/wheel-audit.json')
@@ -96,3 +116,34 @@ for(const shot of ['jog','mixer','faders','pads','lens']){
  const file=path.join(performer,shot+'.jpg')
  if(exists(file))copy(file,'progress/'+shot+'.jpg')
 }
+
+const launched=editions.filter(([id])=>exists(path.join(site,'progress',id+'-hero.jpg')))
+fs.writeFileSync(path.join(site,'examples/editions.json'),JSON.stringify(launched))
+const films=[]
+for(const name of ['four','performer']){
+ const dir=path.join(folder,'motion',name)
+ const ck=path.join(dir,'motion-check.json')
+ if(!exists(ck)||!exists(path.join(dir,name+'.blend')))continue
+ const data=JSON.parse(fs.readFileSync(ck))
+ fs.mkdirSync(path.join(site,'motion'),{recursive:true})
+ const target='motion/'+name
+ copy(ck,target+'.json')
+ copy(path.join(dir,name+'.blend'),target+'.blend')
+ const stills=[]
+ for(const frame of [1,35,70,108,156]){
+  const f=path.join(dir,'checks',String(frame).padStart(4,'0')+'.jpg')
+  if(!exists(f))continue
+  copy(f,target+'-'+frame+'.jpg');stills.push(frame)
+ }
+ const video=path.join(dir,name+'.mp4')
+ let movie=false
+ if(exists(video)){
+   const buf=fs.readFileSync(video)
+   if(buf.includes('moov')&&buf.includes('mdat')){
+    copy(video,target+'.mp4')
+    movie=true
+   }
+ }
+ films.push({name,movie,stills,...data})
+}
+fs.writeFileSync(path.join(site,'checks/motion.json'),JSON.stringify(films))

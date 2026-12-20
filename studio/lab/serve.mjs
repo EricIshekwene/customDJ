@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url'
 const folder=await realpath(process.argv[2]||'dist/BuilderV3')
 const port=Number(process.env.PORT||5393),host='127.0.0.1:'+port
 const exporter=fileURLToPath(new URL('../catalog/export.mjs',import.meta.url))
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.webp':'image/webp','.jpg':'image/jpeg','.json':'application/json','.glb':'model/gltf-binary','.zip':'application/zip','.md':'text/plain; charset=utf-8','.csv':'text/csv','.step':'application/step','.png':'image/png','.blend':'application/octet-stream'}
+const types={'.mp4':'video/mp4','.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.webp':'image/webp','.jpg':'image/jpeg','.json':'application/json','.glb':'model/gltf-binary','.zip':'application/zip','.md':'text/plain; charset=utf-8','.csv':'text/csv','.step':'application/step','.png':'image/png','.blend':'application/octet-stream'}
 let processing=false
 const server=createServer(async (req,res)=>{
  const send=(code,text,type='text/plain; charset=utf-8')=>{res.writeHead(code,{'Content-Type':type});res.end(text)}
@@ -57,9 +57,26 @@ const server=createServer(async (req,res)=>{
   const tag='"'+info.size+'-'+info.mtimeMs+'"'
   res.setHeader('ETag',tag)
   if(req.headers['if-none-match']===tag)return send(304,'')
-  res.writeHead(200,{'Content-Length':info.size,'Content-Type':type})
+  res.setHeader('Accept-Ranges','bytes')
+  let from=0,to=info.size-1
+  const range=req.headers.range
+  if(range){
+   const fields=/^bytes=(\d*)-(\d*)$/.exec(range)
+   if(fields&&(fields[1]||fields[2])){
+     from=fields[1]?Number(fields[1]):Math.max(0,info.size-Number(fields[2]))
+     if(fields[1]&&fields[2])to=Math.min(info.size-1,Number(fields[2]))
+   }else from=info.size
+   if(from>to){
+     res.setHeader('Content-Range','bytes */'+info.size)
+     return send(416,'Range unavailable')
+   }
+   res.setHeader('Content-Range','bytes '+from+'-'+to+'/'+info.size)
+  }
+  res.writeHead(range?206:200,{'Content-Length':Math.max(0,to-from+1),'Content-Type':type})
   if(req.method==='HEAD')return res.end()
-  const input=createReadStream(path)
+  if(!info.size)return res.end()
+  const input=createReadStream(path,{start:from,end:to})
+  res.on('close',()=>input.destroy())
   input.on('error',()=>res.destroy());input.pipe(res)
  }catch{return send(404,'Unavailable.')}
 })
