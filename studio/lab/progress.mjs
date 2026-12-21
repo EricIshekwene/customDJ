@@ -33,6 +33,7 @@ export function progress(site,rows){
  const fileLink=(path,title)=>has(path)?`<a download href="${path}">${title}</a>`:''
  function pair(m){
    const path='progress/'+m.id
+   if(has(path+'-change.jpg'))return `<figure><a href="${path}-change.jpg"><img style="width:100%" loading="lazy" alt="${esc(m.title)} comparison" src="${path}-change.jpg"></a></figure>`
    return has(path+'-before-crop.png')&&has(path+'-after-crop.png')?`<section class="pair">${['before','after'].map(k=>`<figure><figcaption>${k==='before'?'Earlier view':'Current view'}</figcaption><a href="${path}-${k}-crop.png"><img loading="lazy" alt="${esc(m.title)} ${k}" src="${path}-${k}-crop.png"></a></figure>`).join('')}</section>`:''
  }
  const batches=Object.groupBy(plan.devices,d=>d.batch)
@@ -101,7 +102,7 @@ export function progress(site,rows){
  <li>Resolve outstanding reference discrepancies and test browser navigation with a physical trackpad. Review saved designs on a second machine.</li>
  <li>Prepare a versioned public demo after performance and compatibility testing. Manufacturing requires independent engineering checks.</li></ul>
  <h2>Reference checks · ${misses.length} to investigate</h2>
- <p>${sum(rows.filter(m=>m.stock),m=>current(m)?.viewsPassed||0)} of ${3*byId.size} reference views passed. Camera calibration, top placement and test landmarks are checked separately. Expand a row for the failed criteria.</p>
+ <p>${sum(rows.filter(m=>m.stock),m=>current(m)?.viewsPassed||0)} of ${sum(rows.filter(m=>m.stock),m=>Math.max(3,current(m)?.views?.length||0))} reference views passed. Camera calibration, top placement and test landmarks are checked separately. Expand a row for the failed criteria.</p>
  ${misses.map(m=>`<details><summary>${esc(m.title)} <span>${current(m)?.viewsPassed||0} / 3</span></summary><p>${current(m)?.views.filter(v=>!v.passed).map(v=>esc(v.name)+' · '+v.rmsPx+' px against '+v.limitPx+' px · '+esc(v.failures.join(', '))).join('<br>')||'Check current reference evidence.'}</p><p>${link(m)} ↗</p></details>`).join('')}
  ${hidden.map(m=>'<p>Inspect under cover or in an exploded view on '+link(m)+' · '+m.hidden+' hidden.</p>').join('')}
  <h2>Awaiting inspection · ${pending.length}</h2><p>Expand a model to open its inspection page. The count shows installed parts reviewed on the current model.</p>

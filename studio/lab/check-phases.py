@@ -59,7 +59,11 @@ files={ext:sha('examples/studio-mix.'+ext) for ext in ('glb','json','blend','ste
 totals={key:sum(d[key] or 0 for d in report.values()) for key in ('parts','sheets','angles','routed','blockedRouted','referenceViews')}
 totals.update(assemblies=len(models),presets=len(stock),artwork=sum(d['required'] for d in ins.values()))
 check(totals['referenceViews']>=175+3*(len(stock)-62),'reference checks')
-check(all(report[k]['referenceViews']>=3 for k in inventory if k in {'djm-450','djm-250mk2','djm-750mk2','djm-a7','djm-v10','djm-v10-lf'}),'new references')
+# Only these legacy calibrations lacked three successful views at the last release.
+legacy={'audio-technica-at-lp140xp':1,'djm-900nxs2':2,'plx-1000':2,'plx-crss12':1,
+        'reloop-rp-8000-mk2':2,'sl-1200mk7':2,'technics-sl-1200gr2':2,'xdj-az':2,'xdj-xz':2}
+for key in inventory:
+    check(report[key]['referenceViews']>=legacy.get(key,3),key+' reference regression')
 check(report['afterhours']['parts']==120 and report['afterhours']['routed']>=62,'Afterhours')
 for key in ['studio-mix','afterhours']:
     for ext in ['html','step','wall.step','blend','glb','json']:

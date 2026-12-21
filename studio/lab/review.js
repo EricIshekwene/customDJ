@@ -75,7 +75,7 @@ const items=cat.devices.filter(d=>cat.shipped.includes(d.id)).map(d=>({...d,g:gr
 const good=items.filter(d=>d.g.status==='checked').length,views=items.flatMap(d=>d.g.views),scored=views.filter(v=>v.passed)
 $('stats').innerHTML=[[items.length,'3D presets'],[cat.counts.templates.toLocaleString(),'Part templates'],[cat.counts.parts.toLocaleString(),'Individual controls'],[good+' / '+items.length,'Passed three views']].map(([n,l])=>'<div><b>'+n+'</b><small>'+l+'</small></div>').join('')
 $('totals').textContent=scored.length+' of '+views.length+' measured views passed. '+(items.reduce((n,d)=>n+Math.max(0,3-d.g.views.length),0))+' views still need evidence. Pick a device below to inspect the top control positions and the image checks.'
-const state=g=>g.status==='checked'?'<span class="badge">'+d.g.viewsPassed+' views matched</span>':'<span class="badge amber">In review</span>'
+const state=g=>g.status==='checked'?'<span class="badge">'+g.viewsPassed+' views matched</span>':'<span class="badge amber">In review</span>'
 const value=(x,unit=' px')=>x==null?'—':x+unit
 const label=d=>[d.brand,d.name].filter(Boolean).join(' ')
 const pair=$('pair')
@@ -113,7 +113,7 @@ function draw(){
  const list=items.filter(d=>label(d).toLowerCase().includes($('search').value.trim().toLowerCase())&&(!$('filter').value||d.g.status===$('filter').value))
  $('found').textContent=list.length+' models'
  const metric=(d,name)=>value(d.g.views.find(v=>v.name===name)?.rmsPx)
- $('devices').innerHTML=list.map(d=>'<tr aria-current="'+(d.id===active)+'"><td><button><img loading="lazy" src="thumbs/'+d.id+'-hero.webp" alt="">'+esc(label(d))+'</button></td><td>'+d.parts.length+'</td><td>'+value(d.g.topP90mm,' mm')+'</td><td>'+metric(d,'Angle')+'</td><td>'+metric(d,'Photo')+'</td><td>'+d.g.viewsPassed+'/3</td><td>'+state(d.g)+'</td></tr>').join('')
+ $('devices').innerHTML=list.map(d=>'<tr aria-current="'+(d.id===active)+'"><td><button><img loading="lazy" src="thumbs/'+d.id+'-hero.webp" alt="">'+esc(label(d))+'</button></td><td>'+d.parts.length+'</td><td>'+value(d.g.topP90mm,' mm')+'</td><td>'+metric(d,'Angle')+'</td><td>'+metric(d,'Photo')+'</td><td>'+d.g.viewsPassed+'/'+Math.max(3,d.g.views.length)+'</td><td>'+state(d.g)+'</td></tr>').join('')
  Array.from($('devices').children).forEach((tr,i)=>tr.onclick=()=>{
   active=list[i].id;history.replaceState(null,'','#'+active)
   for(const row of $('devices').children)row.setAttribute('aria-current',row===tr)
