@@ -15,9 +15,11 @@ models=read('angles/index.json')
 native=read('checks/native-files.json')
 grades=read('checks/index.json')
 stock={r['summary']['id']:r for r in read('checks/interactions.json')}
-check(len(stock)==62 and set(stock)==set(ins)==set(native)==set(grades),'preset catalog')
-check(len(models)==69 and len(set(m['id'] for m in models))==69,'assembly list')
-check(sum(r['summary']['total'] for r in stock.values())==7402,'preset parts')
+inventory=json.loads((Path(__file__).resolve().parents[1]/'catalog/inventory.json').read_text())
+hybrids={'afterhours','studio-mix','ivory','rig-io','vinyl-pair','split-decks','motor-four','four-decks'}
+check(set(stock)==set(inventory)==set(ins)==set(native)==set(grades),'preset catalog')
+check(len(models)==len(stock)+len(hybrids) and {m['id'] for m in models}==set(stock)|hybrids,'assembly list')
+check(all(stock[k]['summary']['total']==v[1] for k,v in inventory.items()),'preset parts')
 report={}
 for m in models:
     k=m['id']
@@ -56,7 +58,12 @@ check(report['studio-mix']['parts']==227 and report['studio-mix']['routed']>=131
 files={ext:sha('examples/studio-mix.'+ext) for ext in ('glb','json','blend','step','wall.step','display.step')}
 totals={key:sum(d[key] or 0 for d in report.values()) for key in ('parts','sheets','angles','routed','blockedRouted','referenceViews')}
 totals.update(assemblies=len(models),presets=len(stock),artwork=sum(d['required'] for d in ins.values()))
-check(totals['referenceViews']>=175,'reference checks')
+check(totals['referenceViews']>=175+3*(len(stock)-62),'reference checks')
+check(all(report[k]['referenceViews']>=3 for k in inventory if k in {'djm-450','djm-250mk2','djm-750mk2','djm-a7','djm-v10','djm-v10-lf'}),'new references')
+check(report['afterhours']['parts']==120 and report['afterhours']['routed']>=62,'Afterhours')
+for key in ['studio-mix','afterhours']:
+    for ext in ['html','step','wall.step','blend','glb','json']:
+        check((site/'examples'/(key+'.'+ext)).stat().st_size>1000,key+' '+ext)
 data=dict(totals=totals,models=report,studioMixFiles=files)
 (site/'checks/phase-review.json').write_text(json.dumps(data,indent=2)+'\n')
 print(totals)

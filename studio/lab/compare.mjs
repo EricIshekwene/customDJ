@@ -28,11 +28,15 @@ function frame(img,d){
  const width=x1-x0,height=y1-y0,ratio=width/height/r
  return {x:(x0+x1)/2,y:(y0+y1)/2,width,height,ratio}
 }
-const summary={}
+const selected=process.argv.slice(2),summaryPath=join(folder,'index.json')
+const summary=selected.length&&existsSync(summaryPath)?JSON.parse(readFileSync(summaryPath)):{}
 const index=join(root,'angles/index.json')
 const captures=new Map((existsSync(index)?JSON.parse(readFileSync(index)):[]).map(o=>[o.id,o]))
 for(const d of ds){
+ if(selected.length&&!selected.includes(d.id))continue
  const sources=[['jpg','png'].map(ext=>'../device-dossiers/'+d.id+'/model/renders/top.'+ext).find(f=>existsSync(f)),join(temp,d.id==='rane-performer'?'inspection/performer/build/overhead.jpg':'factory/check/'+d.id+'-top.jpg')]
+ if(!sources[0])sources[0]=join(temp,'factory/check/stage1',d.id+'-top.jpg')
+ if(!existsSync(sources[0])){delete summary[d.id];continue}
  const latest=captures.get(d.id)
  if(latest?.coverage&&latest.hash===createHash('sha256').update(readFileSync(join(root,latest.model))).digest('hex')){
    sources[1]=join(root,latest.folder||'angles/'+d.id,'top.jpg')

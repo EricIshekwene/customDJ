@@ -1,3 +1,4 @@
+import {openingsExpected,unsupportedExpected} from '../catalog/inventory.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -190,8 +191,8 @@ test('donors with wall apertures fit a reasonable custom chassis or report missi
     assert.equal(plate.holes.length, 1, p.id)
     count++
   }
-  assert.equal(count, 1366)
-  assert.equal(unsupported, 3)
+  assert.equal(count, openingsExpected)
+  assert.equal(unsupported, unsupportedExpected)
 })
 
 test('wall positions persist in recipes, including a moved right side control', () => {
@@ -223,7 +224,7 @@ test('rejected or ambiguous layouts never produce a STEP', () => {
 })
 
 // Set CAD_PYTHON to exercise actual STEP creation. CAD_ALL=1 repeats this for
-// all 62 presets in isolated processes. The pure recipe tests always run.
+// all reviewed presets in isolated processes. The pure recipe tests always run.
 if (process.env.CAD_PYTHON) {
   const examples = process.env.CAD_ALL
     ? data.devices.map((d) => recipe(d.id))

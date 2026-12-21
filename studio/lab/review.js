@@ -74,8 +74,8 @@ const [cat,grades]=await Promise.all([read('catalog.json'),read('checks/index.js
 const items=cat.devices.filter(d=>cat.shipped.includes(d.id)).map(d=>({...d,g:grades[d.id]}))
 const good=items.filter(d=>d.g.status==='checked').length,views=items.flatMap(d=>d.g.views),scored=views.filter(v=>v.passed)
 $('stats').innerHTML=[[items.length,'3D presets'],[cat.counts.templates.toLocaleString(),'Part templates'],[cat.counts.parts.toLocaleString(),'Individual controls'],[good+' / '+items.length,'Passed three views']].map(([n,l])=>'<div><b>'+n+'</b><small>'+l+'</small></div>').join('')
-$('totals').textContent=scored.length+' of '+views.length+' measured views passed. '+(items.length*3-views.length)+' views still need evidence. Pick a device below to inspect the top control positions and the image checks.'
-const state=g=>g.status==='checked'?'<span class="badge">3 views matched</span>':'<span class="badge amber">In review</span>'
+$('totals').textContent=scored.length+' of '+views.length+' measured views passed. '+(items.reduce((n,d)=>n+Math.max(0,3-d.g.views.length),0))+' views still need evidence. Pick a device below to inspect the top control positions and the image checks.'
+const state=g=>g.status==='checked'?'<span class="badge">'+d.g.viewsPassed+' views matched</span>':'<span class="badge amber">In review</span>'
 const value=(x,unit=' px')=>x==null?'—':x+unit
 const label=d=>[d.brand,d.name].filter(Boolean).join(' ')
 const pair=$('pair')
@@ -91,10 +91,16 @@ for(const el of $('legend').querySelectorAll('button'))el.onclick=()=>wipe(el.da
 wipe(50)
 function compare(d){
  pair.value=d.id
+ const unavailable=d.earlier==='none'
+ $('versus').hidden=unavailable
+ for(const el of $('legend').querySelectorAll('button'))el.hidden=unavailable
+ $('legend').querySelector('button').textContent=d.earlier==='draft'?'First Blender pass':'Claude · original'
+ $('open3d').href='./#preset/'+d.id
+ if(unavailable)return
  $('versus').style.setProperty('--r',d.width/d.depth)
  for(const [key,edition] of [['latest','v3'],['earlier','original']]){
     $(key).src='compare/'+d.id+'-'+edition+'.webp'
-    $(key).alt=label(d)+' · '+(edition==='v3'?'Blender V3':'Original')
+    $(key).alt=label(d)+' · '+(edition==='v3'?'Blender V3':d.earlier==='draft'?'First Blender pass':'Original')
  }
  $('open3d').href='./#preset/'+d.id
 }

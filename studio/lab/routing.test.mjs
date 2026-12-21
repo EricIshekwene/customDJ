@@ -205,19 +205,23 @@ test('FLX10 supports the physical deck selections, both layers and six named cha
   }
 })
 test('all crossfader assignments follow the printed channel and linked mixer bank', () => {
-  let buttons = 0
+  const assignments = {}
   for (const d of db.devices.values())
     for (const p of d.parts) {
       if (!p.id.includes('xf_assign')) continue
-      const ch = p.name.match(/(?:channel|ch)\s*([1-4])/i)?.[1]
+      const ch = p.name.match(/(?:channel|ch|assignment)\s*([1-6])/i)?.[1]
       assert.ok(ch, p.id)
       const r = mapping(p, d)
+      assignments[d.id]=(assignments[d.id]||0)+1
+      if(+ch>4){assert.equal(r,'',p.id); continue}
       assert.equal(r, 'mixer.xf_assign_ch' + ch)
       assert.equal(
         bankRole(r, { linkMixer: true, L: 'C', R: 'D' }),
         'mixer.xf_assign_ch' + (+ch <= 2 ? +ch + 2 : ch),
       )
-      buttons++
     }
-  assert.equal(buttons, 42)
+  assert.deepEqual(assignments, {
+    'ddj-flx10':4, 'djm-900nxs2':4, 'djm-a7':4, 'djm-v10':6, 'djm-a9':4, 'prime-2':2, 'prime-4-plus':4,
+    'rane-four':4, 'rane-performer':4, 'reloop-mixon-8-pro':4, 'sc-live-4':4, 'x1850-prime':4, 'xdj-xz':4,
+  })
 })

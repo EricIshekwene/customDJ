@@ -1,3 +1,4 @@
+import {mountedPreview} from './mounted-preview.mjs'
 import {checkImages} from './print-pixels.mjs'
 import {requirePrintCheck} from './print-check.js'
 import {editions} from './editions.js'
@@ -12,7 +13,7 @@ const folder=process.env.SCR||'.build/v3',site=path.resolve(process.env.OUT||'di
 const exists=fs.existsSync
 const copy=(src,to)=>fs.copyFileSync(src,path.join(site,to))
 for(const sub of ['models','thumbs','progress','checks','parts','examples'])fs.mkdirSync(path.join(site,sub),{recursive:true})
-const cat=build()
+const cat=build(undefined,id=>id==='rane-performer'||exists(path.join(folder,'factory/dist',id+'.glb'))||exists(path.join(site,'models',id+'.glb')))
 const finish=path.join(folder,'inspection/finish/release')
 const manifest=exists(path.join(finish,'manifest.json'))?JSON.parse(fs.readFileSync(path.join(finish,'manifest.json'))):{}
 const sha=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex')
@@ -68,7 +69,10 @@ for(const d of cat.devices){
      fs.writeFileSync(asset,c.toBuffer('image/webp',91))
     }catch(e){console.log('Pending sheet',d.id,e.message)}
  }
+ const index=path.join(folder,'catalog/visual',d.id,'index.json')
+ if(!exists(sheet)&&exists(index))fs.writeFileSync(asset,await mountedPreview(site,index,d,inscriptions[d.id].sha256))
  d.sheet=exists(asset)
+ d.earlier=['jpg','png'].some(ext=>exists('../device-dossiers/'+d.id+'/model/renders/top.'+ext))?'original':exists(path.join(folder,'factory/check/stage1',d.id+'-top.jpg'))?'draft':'none'
  for(const shot of ['hero','top']){
    const out=path.join(site,'thumbs',d.id+'-'+shot+'.webp')
    if(exists(out)&&!process.env.FRESH)continue
@@ -128,6 +132,7 @@ for(const dependency of ['three','camera-controls'])copy('node_modules/'+depende
 copy('V3-PLAN.md','Plan.md')
 console.log('Published locally',shipped.length,'3D assemblies',cat.counts)
 if(exists('lab/main.js')){
+ await bundle({entryPoints:['lab/player.js'],bundle:true,format:'esm',minify:true,outfile:path.join(site,'player.js')})
  await bundle({entryPoints:['lab/main.js'],bundle:true,format:'esm',minify:true,outfile:path.join(site,'app.js')})
  for(const p of ['index.html','ui.css'])copy('lab/'+p,p)
 }

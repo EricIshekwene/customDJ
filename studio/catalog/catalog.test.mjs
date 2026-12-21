@@ -1,3 +1,4 @@
+import {inventory,inventoryRow,counts} from '../catalog/inventory.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { build } from './build.mjs'
@@ -20,8 +21,9 @@ const mixed = () =>
     })),
   )
 
-test('all 62 local devices and all templates survive normalization', () => {
-  assert.deepEqual(data.counts, { devices: 62, templates: 2574, parts: 7402 })
+test('all reviewed local devices and all templates survive normalization', () => {
+  assert.deepEqual(data.counts, counts)
+  assert.deepEqual(Object.fromEntries(data.devices.map(d=>[d.id,inventoryRow(d)])),inventory)
   for (const d of data.devices) {
     assert.ok(
       [d.width, d.depth, d.height, d.published.width, d.published.depth, d.published.height].every(

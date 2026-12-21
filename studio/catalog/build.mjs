@@ -377,9 +377,9 @@ function compile(dir, id) {
   if (map.size) throw Error('Missing controls in ' + id)
   return device
 }
-export function build(dir = resolve(here, '../../device-dossiers')) {
+export function build(dir = resolve(here, '../../device-dossiers'), include = () => true) {
   const devices = readdirSync(dir)
-    .filter((id) => existsSync(join(dir, id, 'components.json')))
+    .filter((id) => include(id) && existsSync(join(dir, id, 'components.json')))
     .sort()
     .map((id) => compile(dir, id))
   const templates = devices.reduce((n, d) => n + d.templateCount, 0)

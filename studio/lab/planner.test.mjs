@@ -1,3 +1,4 @@
+import {counts,openingsExpected,unsupportedExpected} from '../catalog/inventory.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {compile,recipe,indexCatalog,addPart,editPart,validate,compose,groups} from './project.js'
@@ -72,7 +73,7 @@ test('Every stock donor converts to an editable five-face design without droppin
    assert.equal(orig.base,id)
    count+=b.parts.length;holes+=wallCount;skipped+=missing.length
  }
- assert.equal(count,7402)
- assert.equal(holes,1366)
- assert.equal(skipped,3)
+ assert.equal(count,counts.parts)
+ assert.equal(holes,openingsExpected)
+ assert.equal(skipped,unsupportedExpected)
 })

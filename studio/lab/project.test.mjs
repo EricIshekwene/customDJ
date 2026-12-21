@@ -1,3 +1,4 @@
+import {counts} from '../catalog/inventory.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {build} from '../catalog/build.mjs'
@@ -7,7 +8,7 @@ import {openings,layoutSVG} from './plate.js'
 const db=indexCatalog(build())
 const prep=c=>compile(db,validate(db,c))
 const original=(id,part)=>db.devices.get(id).byId.get(part)
-test('Stock round trips preserve 7,402 usable controls, unique assignments and active footprints',()=>{
+test('Stock round trips preserve all usable controls, unique assignments and active footprints',()=>{
  let n=0
  for(const d of db.devices.values()){
    const b=prep(JSON.parse(JSON.stringify(recipe(d.id))))
@@ -26,7 +27,7 @@ test('Stock round trips preserve 7,402 usable controls, unique assignments and a
    if(d.kind==='controller')for(const wing of ['left','right'])assert.ok(assigned.has('deck_'+wing+'.start_stop'),d.id)
    if(d.kind==='mixer')assert.ok(!assigned.has('deck_left.start_stop')&&!assigned.has('deck_right.start_stop'),d.id)
  }
- assert.equal(n,7402)
+ assert.equal(n,counts.parts)
 })
 test('Four keeps 187 instances, 216.4 mm measured jog clearance, per-wing hot cues and four actual channel faders',()=>{
  const b=prep(recipe('rane-four'))

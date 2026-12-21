@@ -1,3 +1,4 @@
+import {matchRoadmap} from './roadmap.js'
 import {readFileSync, writeFileSync, existsSync} from 'node:fs'
 import {join} from 'node:path'
 const read=p=>JSON.parse(readFileSync(p,'utf8'))
@@ -9,17 +10,17 @@ export function progress(site,rows){
  const cat=read(join(site,'catalog.json'))
  const grades=read(join(site,'checks/index.json'))
  const byId=new Map(rows.filter(m=>m.stock).map(m=>[m.id,m]))
- const aliases={'native-instruments-traktor-kontrol-s4-mk3':'traktor-s4-mk3','hercules-djcontrol-inpulse-500':'inpulse-500'}
- const used=new Set()
- function match(id){
-  const k=aliases[id]||[...byId.keys()].filter(v=>id===v||id.endsWith('-'+v)).sort((a,b)=>b.length-a.length)[0]
-  if(!byId.has(k)||used.has(k))return
-  used.add(k)
-  return byId.get(k)
- }
- plan.done.forEach(match)
+ const used=matchRoadmap(plan,byId.keys())
+ const match=id=>byId.get(used.get(id))
+ const byVersion=new Map(cat.devices.map(d=>[d.id,d.earlier]))
+ const additions=Array.from(byId.values()).filter(m=>byVersion.has(m.id)&&byVersion.get(m.id)!=='original')
+ const late=rows.find(m=>m.id==='afterhours')
  const demo=rows.find(m=>m.id==='studio-mix')
  const has=p=>existsSync(join(site,p))
+ const archive=has('archive/index.json')?read(join(site,'archive/index.json')):[]
+ const editable=archive.filter(r=>r.parts)
+ const results=has('checks/studies.json')?new Map(read(join(site,'checks/studies.json')).map(r=>[r.id,r])):new Map()
+ const tested=editable.length>0&&editable.every(r=>results.get(r.id)?.components===r.parts&&results.get(r.id)?.layout)
  const dispatch='checks/studio-mix.interaction.json'
  const controls=has(dispatch)?read(join(site,dispatch))[0]:null
  const active=controls?.rows.filter(p=>p.role).length
@@ -62,7 +63,8 @@ export function progress(site,rows){
  section{margin:24px 0;gap:10px}div{background:white;padding:16px;border-radius:13px;flex:1 1 150px}small{font-size:14px;color:#445065}strong{display:block;font-size:26px;margin:6px 0 0}i{font-style:normal;font-size:18px;color:#5c6878}aside{margin-top:8px;background:#e9edf5;border-radius:8px;overflow:hidden}aside b{display:block;height:6px;background:#2752cd}
  li{margin:12px 0}ol{padding-left:1.3em}details{border-top:1px solid #d7dce5}summary{cursor:pointer;padding:12px 0;font-weight:550}span{float:right;color:#46546d;font-weight:400;font-variant-numeric:tabular-nums}details[open]{clear:both}details p{clear:both}summary:hover{color:#214ec3}
  figure{margin:0;flex:1 1 210px}figure img,.hero{display:block;width:100%;border-radius:10px}figcaption{color:#445065;font-size:14px;margin:4px 0}section.pair{margin:8px 0 20px}.demo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;padding:0;background:#151c27;color:#fff;overflow:hidden;border-radius:18px}.demo img{border-radius:0;object-fit:cover;height:100%}.demo div{background:none;padding:22px}.demo h2{margin:0}.demo p{font-size:15px;color:#d7dfef}.demo a{color:#eff4ff}.demo a.primary{background:#bdf9dd;color:#11291d;text-decoration:none;font-weight:600;padding:10px 16px;display:inline-block;border-radius:9px;margin-right:12px}summary{overflow:auto}details[open] summary{color:#163f9e}.downloads{gap:10px 20px;margin:14px 0;font-size:15px} @media(max-width:760px){.demo{grid-template-columns:1fr}.demo img{max-height:260px}span{float:none;display:block}}
- </style><body><main><article><nav><b>CustomDJ &nbsp; / &nbsp; V3</b><a href="./">Builder</a><a href="inspect.html">Inspect</a><a href="#catalog">Catalog</a></nav>
+ .rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(164px,100%),1fr))}.rack a{padding:10px;background:#fff;border-radius:14px;text-decoration:none}.rack img{width:100%;height:132px;object-fit:contain;display:block;margin-bottom:8px}.rack small{display:block}.rack a:hover{box-shadow:0 0 0 2px #6084eb} .rack b{font-size:15px}
+ </style><body><main><article><nav><b>CustomDJ &nbsp; / &nbsp; V3</b><a href="./">Builder</a><a href="inspect.html">Inspect</a><a href="#library">Library</a><a href="#editor">Editor</a><a href="#catalog">Catalog</a></nav>
  <h1>Build review</h1><p>Local build · ${num(cat.counts.templates)} part templates from ${byId.size} presets, plus ${hybrids.length} custom assemblies. Counts refresh when the inspection index is rebuilt.</p>
  ${demo&&demo.folder?`<div class="demo"><a href="./#studio-mix"><img class="hero" src="${demo.folder}/front-left.jpg" alt="Studio Mix from the front left"></a><div><h2>Studio Mix</h2><p>Performer decks, FLX4 transport keys and an S11 mixer on one panel, with two raised CDJ displays.</p><a class="primary" href="./#studio-mix">Open builder</a> ${link(demo)}</div></div>`:''}
  <section>${metric('Camera views captured',views,10*rows.length)}${metric('Parts inspected',count,parts)}${metric('Assemblies inspected',rows.length-pending.length,rows.length)}${metric('Roadmap entries built',matched,total)}</section>
@@ -81,10 +83,23 @@ export function progress(site,rows){
  <p>In the wider catalog, dark rear sockets and pale keys can be hard to read at an angle. The ONE lacks two switch headings. The Seventy-Two MKII echo knob is gray where the reference shows blue. The Xone lacks some slot screws and filter symbols. The Inpulse 200 cable ends at the case.</p>
  <p>On turntables, the clamp covers the spindle and the tonearm obscures its lock and rest from some angles. Use the parts list to select these fittings. All installed controls have inspection views. Only assigned controls drive playback.</p>
  <p>See the per-model notes below for details. ${has('checks/phase-review.json')?'<a href="checks/phase-review.json">Download inspection data</a>':''}</p></details>
- <h2>Remaining project work</h2><ol start="3">
- <li><b>Finish the editor.</b> Test trackpad navigation, linked edits, custom dimensions, finishes, skins, engraving and one-click repairs. Mark visual-only controls clearly. Check earlier saved designs and the handoff of a design to another DJ.</li>
- <li><b>Expand in batches.</b> Give every new donor the same placement, artwork, playback and mounted-part checks. Retest shared parts inside a mixed build. Keep private references local.</li>
- <li><b>Prepare a demo.</b> Test a clean browser session on Mac, including loading time and memory, and package a versioned rollback. Keep estimates separate from quotes. Physical manufacturing needs independent engineering checks.</li></ol>
+ <h2 id="library">Phase 3 · Measured library</h2>
+ <p>${matched} of ${total} entries have a 3D preset. Each new model supplies its actual mounted parts to the builder. Choose a model to see the changes and measurements.</p>
+ <section class="rack">${additions.map(m=>`<a href="./#preset/${m.id}"><img loading="lazy" src="thumbs/${m.id}-hero.webp" alt=""><b>${esc(m.title)}</b><small>${m.parts} parts</small></a>`).join('')}</section>
+ ${additions.map(m=>`<details><summary>${esc(m.title)} <span>${current(m)?.viewsPassed??0} reference views · ${current(m)?.topP90mm??'—'} mm</span></summary>${pair(m)}<p>${num(inspected(m))} of ${m.parts} mounted parts inspected in groups of twelve. The millimetre figure is the 90th percentile error in the top view.</p><nav class="downloads"><a href="./#preset/${m.id}">Edit</a>${link(m)}${byVersion.get(m.id)==='draft'?'<a href="review.html#compare/'+m.id+'">Compare Blender passes</a>':''}${fileLink('blender/'+m.id+'.blend','Blender')}${fileLink('cad/'+m.id+'.step','CAD study')}${fileLink('checks/'+m.id+'.json','Measurements')}</nav></details>`).join('')}
+ <h3>Original layout studies</h3>
+ <p>${editable.length} layouts use substitute parts. ${tested?'Each passed an assembly test in the editor engine. ':''}These layouts still need independent measurements and visual inspection. The other ${archive.length-editable.length} entries are reference only. Only the measured library supplies parts.</p>
+ <nav class="downloads"><a href="./#studies">Browse layout studies</a><a href="#catalog">See the full roadmap</a>${tested?fileLink('checks/studies.json','Assembly checks'):''}</nav>
+ <h2 id="editor">Phase 4 · Customize and share</h2>
+ ${late?`<div class="demo"><a href="./#afterhours"><img class="hero" src="progress/afterhours-hero.jpg" alt="Afterhours with two FLX4 decks and a DJM-450"></a><div><h2>Afterhours</h2><p>A compact two-deck design with the 450 mixer and 250MK2 ports. Its cable hook needs a separate bracket and is omitted. The panel has a custom contour pattern.</p><a class="primary" href="./#afterhours">Try Afterhours</a> ${link(late)}</div></div>`:''}
+ <nav class="downloads">${['html','json','glb','blend','step','wall.step'].map((ext,i)=>fileLink('examples/afterhours.'+ext,['Offline player','Editable design','3D model','Blender','Case STEP','Walls STEP'][i])).join('')}</nav>
+ <p>In Design, pick a deck key and link A + B to paint, swap or move both controls together. Use Advanced for assignments and positions. In Play, Option-click a part to focus on it, then press Escape to return. Inspect locks the controls while you look around.</p>
+ <p>Share saves a self-contained HTML player with demo tracks. Local music and MIDI settings stay on your Mac. The recipient can save an editable JSON file. Prices are estimates and playback supports four decks. Only assigned controls drive audio.</p>
+ <details><summary>Afterhours · Assembly views</summary><section class="pair">${[['surface','Panel'],['top','Assembled'],['back','Rear']].map(([k,label])=>`<figure><figcaption>${label}</figcaption><a href="progress/afterhours-${k}.jpg"><img loading="lazy" alt="${label}" src="progress/afterhours-${k}.jpg"></a></figure>`).join('')}</section></details>
+ <h2>Remaining project work</h2><ul>
+ <li>Measure and inspect the remaining ${total-matched} entries, including individual components. Check the new parts again in mixed designs.</li>
+ <li>Resolve outstanding reference discrepancies and test browser navigation with a physical trackpad. Review saved designs on a second machine.</li>
+ <li>Prepare a versioned public demo after performance and compatibility testing. Manufacturing requires independent engineering checks.</li></ul>
  <h2>Reference checks · ${misses.length} to investigate</h2>
  <p>${sum(rows.filter(m=>m.stock),m=>current(m)?.viewsPassed||0)} of ${3*byId.size} reference views passed. Camera calibration, top placement and test landmarks are checked separately. Expand a row for the failed criteria.</p>
  ${misses.map(m=>`<details><summary>${esc(m.title)} <span>${current(m)?.viewsPassed||0} / 3</span></summary><p>${current(m)?.views.filter(v=>!v.passed).map(v=>esc(v.name)+' · '+v.rmsPx+' px against '+v.limitPx+' px · '+esc(v.failures.join(', '))).join('<br>')||'Check current reference evidence.'}</p><p>${link(m)} ↗</p></details>`).join('')}

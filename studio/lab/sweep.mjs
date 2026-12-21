@@ -97,6 +97,40 @@ function inspect(b,s){
  }
  return row
 }
+if(process.argv.includes("--studies")){
+// Exercise every translated recipe in the editor's real assembly pipeline.
+// This checks geometry and behavior only. Visual review is separate.
+const studies=JSON.parse(file('archive/index.json')),pool=new Map(),results=[]
+let failed=0
+for(const row of studies.filter(d=>d.parts)){
+ try{
+ const design=validate(db,JSON.parse(file('archive/'+row.id+'.json')).recipe),b=compile(db,design)
+ const assets=new Map()
+ for(const id of new Set(b.parts.map(p=>p.src.device))){
+  if(!pool.has(id))pool.set(id,await device(id))
+  const model=pool.get(id)
+  pool.delete(id);pool.set(id,model);assets.set(id,model)
+ }
+ const s=assembly(b,assets,engine)
+ try{
+ const r=inspect(b,s)
+ assert.ok(r.layout&&r.triangles>0)
+ assert.equal(r.components,row.parts)
+ assert.equal(r.bindings,b.parts.filter(p=>p.role).length)
+ assert.ok(file('archive/'+row.id+'.webp').length>400)
+ results.push({...r,id:row.id})
+ }finally{s.dispose()}
+ while(pool.size>10){
+    const first=pool.keys().next().value;pool.get(first).dispose();pool.delete(first)
+ }
+ }catch(e){failed++;console.error(row.id,e.message,e.stack.split('\n')[1])}
+ if((failed+results.length)%10===0)console.log('Processed',results.length+failed,'failed',failed)
+}
+for(const m of pool.values())m.dispose()
+console.log('Compiled',results.length,'remaining',failed)
+if(failed||!results.length)process.exitCode=1
+else fs.writeFileSync(join(site,'checks/studies.json'),JSON.stringify(results))
+}else{
 let failures=0
 for(const id of cat.shipped){
  try{
@@ -136,5 +170,6 @@ for(const design of [club,mixed,studio]){
 }
 console.log('Assemblies',rows.length,'failures',failures)
 for(const key of Object.keys(rows[0]||{}).filter(k=>k!=='id'))console.log(key,rows.reduce((n,r)=>n+Number(r[key]),0))
-if(failures||rows.length!==62)process.exitCode=1
+if(failures||rows.length!==cat.shipped.length||cat.shipped.length!==cat.devices.length)process.exitCode=1
 else fs.writeFileSync(join(site,'checks/assemblies.csv'),[Object.keys(rows[0]),...rows.map(r=>Object.values(r))].map(a=>a.join(',')).join('\n')+'\n')
+}
