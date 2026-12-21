@@ -4,7 +4,7 @@ import sys, json, os, struct, traceback
 from math import pi, sin, cos, tau
 from datum import Device, OUT, HERE, ORDER, PRIMARY, v, size, slot
 import ink, idle_screen
-import review_fit, turntable_review, mk3_review
+import review_fit, turntable_review, mk3_review, mixer250
 
 sys.path.insert(0, str(HERE.parent / "model"))
 import bpy, numpy as np
@@ -755,7 +755,8 @@ def component(face, c):
     p["surface"] = face
     p["section"] = c.get("section") or face
     if (
-        mk3_review.component(dev, p, c, w, d, h)
+        mixer250.component(dev, p, c, w, d, h)
+        or mk3_review.component(dev, p, c, w, d, h)
         or turntable_review.component(dev, p, c, w, d, h)
         or review_fit.component(dev, p, c, w, d, h)
     ):
@@ -986,6 +987,7 @@ def body():
             )
     if dev.id == "rane-four":
         r4.shell(dev, c)
+    mixer250.deck(dev, c)
 
 
 def export(path):

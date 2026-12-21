@@ -362,7 +362,10 @@ def main():
     for dev in args.devices or inventory:
         if dev not in inventory:
             p.error("Device is not in inventory")
-        report = reports[dev] = inspect(dev, refs.get(dev, []), args)
+        # New donors keep camera measurements with their numeric dossier.
+        local = [args.catalog / dev / name for name in ('references.json', 'verification/references.json')]
+        measurements = refs.get(dev) or next((read(f) for f in local if f.exists()), [])
+        report = reports[dev] = inspect(dev, measurements, args)
         dump(args.out / (dev + ".json"), report)
         print(
             dev,

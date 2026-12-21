@@ -536,6 +536,9 @@ def wall(dev, face, width, depth, top, mid):
     def xy(u, z):
         return round((u - mid + width / 2) * scale), round((top - z) * scale)
 
+    if S.ink.mixer250.wall(dev, face, draw, scale, S.ink.lettering, xy):
+        return image
+
     def u(q):
         if face == "rear":
             return q.get("x_rear_view", dev.W - q.get("x", 0))

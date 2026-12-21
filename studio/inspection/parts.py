@@ -254,7 +254,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     result = {}
     counts = Counter()
-    for dev in args.ids or grade.read(grade.HERE / "references.json"):
+    for dev in args.ids or sorted(f.parent.name for f in grade.DATA.glob("*/components.json")):
         file = args.models / (dev + ".glb")
         if args.performer and dev == "rane-performer":
             file = args.performer

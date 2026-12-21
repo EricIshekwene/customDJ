@@ -5,7 +5,7 @@ import re, os
 from functools import lru_cache
 from math import cos, sin, radians
 from datum import v, size, slot
-import letterfit, marks, flx4
+import letterfit, marks, flx4, mixer250
 from legends import glyph, wall_label, mixed_legend
 
 
@@ -418,6 +418,7 @@ def plate(d):
         panel=next(p["rect"] for p in d.body["modules"] if p["id"]=="mixer")
         for x in panel[::2]:
             segment(x,panel[1]+1,x,panel[3]-1,"#0b0b0e",.61)
+    mixer250.pattern(d,draw,s)
     marks=d.data["top_panel"].get("panels_and_prints",[]) or []
     import review_fit, turntable_review, mk3_review
     marks = review_fit.panels(d, marks)
@@ -586,6 +587,8 @@ def plate(d):
         if typ.endswith("fader"):
             x, y, horiz, sw, length = slot(c)
             half = v(c.get("travel_mm"), length - 5) / 2
+            if d.id == "djm-a7":  # Plate paths 1912–1917 show only three crossfader marks.
+                continue
             if d.id=="ddj-flx4" and c["id"]=="mixer.crossfader":
                 continue
             if d.id == "ddj-flx10":
