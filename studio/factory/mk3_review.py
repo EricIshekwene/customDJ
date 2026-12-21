@@ -195,6 +195,21 @@ def wall(dev, face, mark, draw, xy, fg):
 
 
 def panels(d, marks):
+    if d.id == "xdj-xz":
+        # Keep the three detent captions off the slider. The bracket shares
+        # the 9.2 mm radius of the EQ scale and needs its own margin.
+        result = []
+        for m in marks:
+            key = m.get("id", "")
+            if key == "mixer.aux_off":
+                m = dict(m, rect=[309.5, 165.2, 317.5, 168.0])
+            elif key == "mixer.aux_portable":
+                m = dict(m, rect=[330.6, 165.2, 346.6, 168.0])
+            elif key.startswith("mixer.eq_bracket_"):
+                x, y, u, v = m["rect"]
+                m = dict(m, rect=[x + 1.8, y, u + 1.8, v])
+            result.append(m)
+        return result
     if d.id == "sc-live-4":
         return [m for m in marks if m.get("text") != "A — • — B"]
     if d.id == "xone-96":
