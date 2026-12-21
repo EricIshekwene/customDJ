@@ -39,6 +39,11 @@ def _marks(d, marks):
             u,v=(x+a)/2,(y+b)/2
             r,l=(b-y)/2,(a-x)/2
             q=dict(q,rect=[u-r,v-l,u+r,v+l],rot_deg=0)
+        if k=="mixstream-pro-plus" and n=="scale_text_1":
+            # 1920 px overhead, local MIX / VOLUME axis spacing ~86 px
+            # per 25 mm. The small left glyph is 23 px left and 25.5 px
+            # down from the MIX axis, not under the 11.7 mm skirt.
+            q=dict(q,rect=[10.2,23.8,12.8,26.0])
         if k=="ns4fx" and n in ("deck_right.booth_text","deck_right.main_text"):
             q=dict(q,text_color=q["color"])
         if k == I300 and ".mode_box" in n:
