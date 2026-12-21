@@ -117,7 +117,7 @@ def wall_label(draw, center, label, color, size, width, lettering):
 
 # The condensed panel font lacks these pictographs. Draw them to the same
 # cap height as the surrounding words so they remain legible on small keys.
-PANEL_MARKS = "⎓⏻↗↘▯▶◀◢◣↻▷⏏△▽◉◎★"
+PANEL_MARKS = "⎓⏻↗↘▯▶◀◢◣↻▷⏏△▽◉◎★🎧"
 _MARKS = re.compile("([" + PANEL_MARKS + "])")
 
 
@@ -136,7 +136,9 @@ def _mark(draw, symbol, x, y, size, fill):
     def line(*pts):
         draw.line([pt(*p) for p in pts], fill, pen, joint="curve")
 
-    if symbol in "▶◀⏻":
+    if symbol == "🎧":
+        glyph(draw, rect(-0.48, -0.48, 0.48, 0.48), "headphones", fill)
+    elif symbol in "▶◀⏻":
         kind = {"▶": "arrow_right", "◀": "arrow_left", "⏻": "power"}[symbol]
         glyph(draw, rect(-0.45, -0.5, 0.45, 0.5), kind, fill)
     elif symbol == "⎓":

@@ -367,6 +367,8 @@ def plate(d):
         # Measured artwork is emitted first. Skip a second label at the same
         # location from the control metadata, keeping labels on other keys.
         if isinstance(t,str):
+            if d.id in mk3_review.TRAKTOR:
+                t = t.replace("∩", "🎧")
             key=''.join(t.casefold().split())
             # Four repaints the blue strip after the underlying legends.
             repaint=d.id=="rane-four" and t=="S T E M S"
@@ -417,8 +419,9 @@ def plate(d):
         for x in panel[::2]:
             segment(x,panel[1]+1,x,panel[3]-1,"#0b0b0e",.61)
     marks=d.data["top_panel"].get("panels_and_prints",[]) or []
-    import review_fit, turntable_review
+    import review_fit, turntable_review, mk3_review
     marks = review_fit.panels(d, marks)
+    marks = mk3_review.panels(d, marks)
     if d.id=='ddj-flx10':
         # Multiple source tables can describe the very same box. Draw a single
         # complete rectangle and its text, never a second opaque blank over it.
@@ -536,6 +539,8 @@ def plate(d):
     if d.id == "rane-seventy":
         seventy.print_panel(d, draw, P, text, segment, white, dim)
     for c in review_fit.controls(d, d.deck):
+        if mk3_review.print_control(d, c, text, segment, white, dim):
+            continue
         if turntable_review.print_control(d, c, draw, P, text, segment, white, dim):
             continue
         typ = c["type"]
@@ -761,6 +766,8 @@ def cap(text, ink, base, width_mm, depth_mm):
     w = max(16, round(width_mm * ppm))
     d = max(16, round(depth_mm * ppm))
     im = Image.new("RGB", (w, d), base)
+    if text == "∩ CUE":
+        text = "🎧 CUE"
     if marks.print_icon(im, text, ink, width_mm, depth_mm, font):
         return im
     if letterfit.paint(im, text, ink, base, width_mm, depth_mm):

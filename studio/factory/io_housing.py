@@ -107,7 +107,11 @@ def iec(p, q):
         return
     plate = S.holder("Power inlet", p)
     vertical = q["w"] < q["hgt"]
-    if vertical:
+    if S.dev.id == "xone-96":
+        # 96-Rear-2800.jpg shows a horizontal inlet with earth above L and N.
+        # The registered cutter follows the same rotated socket transform.
+        plate.rotation_euler.z = pi
+    elif vertical:
         plate.rotation_euler.z = pi / 2
     flange = q.get("flange_w", 31)
     module = S.mat("Keyed blue AC", "204ba8", 0.51) if "blue" in k else S.poly
@@ -587,6 +591,8 @@ def wall(dev, face, width, depth, top, mid):
 
         service_bays.legend_backdrop(dev, draw, xy, scale)
     rows = [r for r in (dev.data.get(face + "_panel") or {}).get("prints", []) if isinstance(r, dict)]
+    import mk3_review
+    rows = mk3_review.wall_rows(dev, face, rows)
     if dev.id in ("sc-live-2", "sc-live-4") and face == "rear":
         import service_bays
 
@@ -863,6 +869,7 @@ def wall(dev, face, width, depth, top, mid):
 
         seventy.front(dev, mark, draw, xy, fg)
     import turntable_review, review_fit
+    mk3_review.wall(dev, face, mark, draw, xy, fg)
     turntable_review.wall(dev, face, mark, draw, xy, fg)
     review_fit.wall(dev, face, mark, draw, xy, fg)
     return image
