@@ -1,7 +1,136 @@
 """Corrections for mounted hardware, in local millimetres."""
 
+import __main__ as S
+from math import radians
+from PIL import Image, ImageDraw
+
+
+def stripe(color, width, length, pointer=False):
+    im = Image.new("RGB", (128, 256), "#16171a")
+    dr = ImageDraw.Draw(im)
+    dr.rectangle(
+        (64 - width * 64, 128 * (1 - length), 64 + width * 64, 128 if pointer else 128 * (1 + length)),
+        color,
+    )
+    return im
+
+
+def divisions(c):
+    """Touch-strip scales on the existing window, in measured panel coordinates."""
+    from ink import lettering
+
+    s = 18
+    W, H = round((c["w"] - 0.32) * s), round((c["d"] - 0.32) * s)
+    im = Image.new("RGB", (W, H), "#141519")
+    dr = ImageDraw.Draw(im)
+
+    def pos(x, y):
+        return (W / 2 + s * (x - c["x"]), H / 2 + s * (y - c["y"]))
+
+    if "pills" in c:
+        pills = c["pills"]
+        for i, y in enumerate(pills["y"]):
+            r = (pills["wide_w"] if i == pills["wide_row"] else pills["w"]) / 2
+            h = pills["d"] / 2
+            for x in pills["x"]:
+                dr.rounded_rectangle((*pos(x - r, y - h), *pos(x + r, y + h)), s * h, pills["color"])
+        labels = c["labels"]
+        for y, word in zip(labels["y"], labels["text"]):
+            x = labels["x"]
+            color = "#fcfdff" if word == labels["lit"] else "#95979e"
+            if "/" in word:
+                a, b = word.split("/")
+                lettering(dr, pos(x, y - 1.96), a, color, 3.85 * s, 4.65 * s)
+                lettering(dr, pos(x, y + 1.96), b, color, 3.85 * s, 4.65 * s)
+                dr.line((*pos(x - 2.12, y), *pos(x + 2.12, y)), color, 4)
+            else:
+                lettering(dr, pos(x, y), word, color, 4.7 * s, 4.7 * s)
+    else:
+        for i, word in enumerate(c["segments"]):
+            x, y = c["segment_cols"][i % 4], c["segment_rows"][i // 4]
+            dr.rectangle(
+                (*pos(x - 4.47, y - 4.15), *pos(x + 4.47, y + 4.15)), outline="#91939a", width=4
+            )
+            lettering(dr, pos(x, y), word, "#eceef0", 3.9 * s, 7.9 * s)
+        for side in (1, -1):
+            x = W / 2 + side * 21 * s
+            dr.polygon(
+                [(x, H / 2), (x - side * s * 2, H / 2 - s * 1.4), (x - side * s * 2, H / 2 + s * 1.4)],
+                "#edeef0",
+            )
+        dr.line((W / 2 - 19 * s, H / 2, W / 2 + 19 * s, H / 2), "#edeef0", 11)
+    return im
+
 
 def component(dev, p, c, w, d, h):
+    n = c["id"]
+    if dev.id == "xone-96":
+        if c.get("ring_light") and not c.get("cap_marks"):
+            ring = c["ring_light"]
+            light = (
+                S.gel(ring["color"])
+                if ring["lit"]
+                else S.mat("Unlit surround", ring["unlit_color"], 0.31)
+            )
+            S.tube(
+                p,
+                0,
+                0,
+                0.02,
+                ring["inner_dia"] / 2,
+                ring["outer_dia"] / 2,
+                0.74,
+                light,
+                84,
+                "Lit surround",
+            )
+            S.cyl(p, 0, 0, 0.03, w / 2, h - 0.03, S.poly, 0.66, 80, "Actuator")
+            return True
+        if c.get("bar") and c.get("shape") == "chicken_head":
+            bar = c["bar"]
+            S.cyl(p, 0, 0, 0.03, w / 2, h - bar["h"], S.poly, 0.41, 76, "Selector foot")
+            mat = S.mat(
+                "Selector index", r=0.41, image=lambda: stripe(bar["stripe_color"], 0.26, 0.94, True)
+            )
+            key = S.box(
+                p, 0, 0, h - bar["h"], bar["w"], bar["len"], bar["h"], mat, 1.9, 0.46, "Pointer", True
+            )
+            key.rotation_euler.z = -radians(c["angle_deg"])
+            return True
+        if n.endswith("_usb_ln_ph") or n == "rear.line_hiz":
+            S.box(p, 0, 0, 0.01, w, d, 0.2, S.recess, 0.51, 0.08, "Frame")
+            S.box(
+                p,
+                0,
+                0,
+                0.14,
+                w - 0.86,
+                d - 0.86,
+                h - 0.14,
+                S.mat("Hi Z actuator", c["cap_color"]),
+                0.46,
+                0.19,
+                "Actuator",
+            )
+            return True
+    if (dev.id == "sc-live-4" and n.endswith(".xf_assign")) or (
+        dev.id == "x1850-prime" and c.get("lever")
+    ):
+        frame = c["frame"]
+        lever = c.get("lever", {})
+        travel = lever.get("travel_mm", frame["w"] - w - 0.6)
+        offset = -travel / 2 if lever.get("pos") == "left" else 0
+        p["slideTravelMm"] = travel
+        p["slideOffsetMm"] = offset
+        S.box(p, 0, 0, 0.01, frame["w"], frame["d"], 0.24, S.recess, 0.54, 0.09, "Pivot")
+        width = min(4, frame["w"] - travel - 0.6)
+        mat = S.mat("Slide index", r=0.38, image=lambda: stripe("#f2f2f2", 0.34, 0.86))
+        S.box(p, offset, 0, 0.21, width, 6.3, h - 0.21, mat, 0.41, 0.16, "Slide", True)
+        return True
+    if (dev.id, n) in (("x1850-prime", "fx.touch_strip"), ("xdj-xz", "mixer.x_pad")):
+        mat = S.mat("Time division glass", r=0.32, m=0.06, image=lambda: divisions(c))
+        S.box(p, 0, 0, 0.012, w, d, c.get("h", 0.62) - 0.012, mat, 0.75, 0.16, "Touch strip", True)
+        return True
     return False
 
 
@@ -38,14 +167,14 @@ def wall(dev, face, mark, draw, xy, fg):
             mark(x + 6.3, z + 0.85, "USB", 1.92, fg, 5.1)
             mark(x + 6.3, z - 0.97, "CH" + n, 1.76, fg, 5.1)
             mark(x + 12.9, z + 0.85, "LN / PH", 1.73, fg, 7.1)
-            draw.rectangle((*xy(x-3.0,87.35), *xy(x+3.0,84.6)), fill=fg)
+            draw.rectangle((*xy(x - 3.0, 87.35), *xy(x + 3.0, 84.6)), fill=fg)
             mark(x, 85.95, "LINE", 2, "#151517", 5.8)
             mark(x + 6.8, 85.95, n, 3.25, fg, 3)
             mark(x + 14.0, 85.95, "PHONO", 2, fg, 7.5)
         if c["id"] == "rear.line_hiz":
-            mark(x, z+7.4, "HI Z", 1.83, fg, 6.5)
-            mark(x, z-5.14, "LINE / HI Z", 1.71, fg, 10.1)
-            mark(x, z-6.94, "RTN A / SND 1", 1.65, fg, 11.7)
+            mark(x, z + 7.4, "HI Z", 1.83, fg, 6.5)
+            mark(x, z - 5.14, "LINE / HI Z", 1.71, fg, 10.1)
+            mark(x, z - 6.94, "RTN A / SND 1", 1.65, fg, 11.7)
 
 
 def panels(d, marks):
@@ -53,12 +182,15 @@ def panels(d, marks):
         return [m for m in marks if m.get("text") != "A — • — B"]
     if d.id == "xone-96":
         # MUTE is outside the 14.48 mm circular switch well.
-        return [dict(m, rect=[316.2,192.38,323.65,195.14]) if m.get("text") == "MUTE" else m for m in marks]
+        return [
+            dict(m, rect=[316.2, 192.38, 323.65, 195.14]) if m.get("text") == "MUTE" else m
+            for m in marks
+        ]
     return marks
 
 
 def print_control(d, c, text, segment, white, dim):
-    x,y=c["x"],c["y"]
+    x, y = c["x"], c["y"]
     if d.id == "traktor-s4-mk3" and c.get("side_labels"):
         text(x + 5.2, y, c["side_labels"][1], 2.36, 7.8)
     if d.id == "sc-live-4" and c["id"].endswith(".xf_assign"):
@@ -67,8 +199,8 @@ def print_control(d, c, text, segment, white, dim):
         return True
     if d.id == "x1850-prime":
         if c.get("lever") and c.get("side_labels"):
-            for sign, label in zip((-1,1), c["side_labels"]):
-                text(x + sign*(c["w"]/2+5.4), y, label, 2.16, 9.3)
+            for sign, label in zip((-1, 1), c["side_labels"]):
+                text(x + sign * (c["w"] / 2 + 5.4), y, label, 2.16, 9.3)
         if c["id"] == "fx.touch_strip":
             text(x, y + 68, "TIME DIVISION", 2.2, 19)
     return False
