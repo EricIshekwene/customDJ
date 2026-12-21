@@ -6,3 +6,7 @@ def component(dev,p,c,w,d,h):
 
 def print_control(d,c,draw,P,text,segment,white,dim):
     return False
+
+
+def wall(dev,face,mark,draw,xy,fg):
+    pass
