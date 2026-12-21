@@ -25,6 +25,9 @@ pods = {
 
 def plane(d, c):
     y = c["y"]
+    if d.id == "xdj-rx3" and c.get("on_wing"):
+        import mk3_review
+        return mk3_review.wing_z(y), radians(d.m["browse_wing_z_mm"]["tilt_deg"])
     z = d.height(y) + v(c.get("base_z"))
     tilt = d.tilt
     if d.id in pods:
@@ -85,8 +88,24 @@ def pod(d, c):
             pts = [(front, z0 - 0.09), (rear, z1 - 0.09), (foot, z1 - 13), (front - 8, -9)]
         if d.id == "opus-quad":
             pts = [(front, z0 - 0.09), (rear, z1 - 0.09), (foot, -0.8), (0, -42.4), (front, z0 - 2.9)]
+        material, uv = S.poly, None
+        if d.id == "xdj-xz":
+            import mk3_review
+            material, uv = mk3_review.housing_print(d, rear, front, x1, x2)
+        if d.id == "xdj-rx3":
+            import mk3_review
+            # Sloping return from the edge of the glass to the browse wing.
+            # The top plane is measured, the lower bevel and return are estimated.
+            low, high = -51.0, 61.0
+            support = [(high, mk3_review.wing_z(high)-.06), (low, mk3_review.wing_z(low)-.06),
+                       (low, 16.1), (0, -1.2), (high, -1.2)]
+            prism(c, "Browse wing", [(x2-W/2, D/2-y, z) for y,z in support],
+                  (528.27-x2, 0, 0), *mk3_review.housing_print(d, low, high, x2, 528.27))
+        if d.id == "opus-quad":
+            import turntable_review
+            material, uv = turntable_review.opus_print(d, rear, front, x1, x2)
         prism(
-            c, "Display hood", [(x1 - W / 2, D / 2 - y, z) for y, z in pts], (x2 - x1, 0, 0), S.poly
+            c, "Display hood", [(x1 - W / 2, D / 2 - y, z) for y, z in pts], (x2 - x1, 0, 0), material, uv
         )
         if d.id == "cdj-3000":
             pts = [(99, 2.97), (11, 21.19), (11, -1), (99, -1)]

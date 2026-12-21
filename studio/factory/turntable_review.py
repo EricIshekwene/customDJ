@@ -126,7 +126,11 @@ def slide(dev, p, c, w, d, h):
         S.cyl(p, shift, 0, 0.12, 1.9, h - 0.12, S.steel, 0.24, 56, "Slide")
         travel = 12.2
     else:
-        if elite:
+        if dev.id == "prime-4-plus":
+            shift = 0
+            travel = w - c["lever_w"] - 1.0
+            lever = {"w": c["lever_w"], "hgt": c["lever_d"]}
+        elif elite:
             shift = lever["x"] - c["x"]
             travel = 2 * abs(shift) if shift else 6.2
         else:
@@ -232,8 +236,286 @@ def mixon_bar(name):
     return name + "_bar"
 
 
+def legend(name, w, d, cx, cy, items, base="#141416"):
+    """Absolute millimetre labels integral to the glass or tilted hood."""
+
+    def paint():
+        from PIL import Image, ImageDraw
+
+        ppm = 10
+        im = Image.new("RGB", (round(w * ppm), round(d * ppm)), base)
+        draw = ImageDraw.Draw(im)
+        for x, y, txt, sz, span in items:
+            S.ink.lettering(
+                draw,
+                ((x - cx + w / 2) * ppm, (y - cy + d / 2) * ppm),
+                txt,
+                "#edeeee",
+                sz * ppm,
+                span * ppm,
+            )
+        return im
+
+    return S.mat(name, r=0.255 if base == "#0a0b0e" else 0.42, m=0.12, image=paint)
+
+
+def opus_print(dev, rear, front, x1, x2):
+    w = x2 - x1
+    d = front - rear
+    m = legend(
+        "Selector panel",
+        w,
+        d,
+        (x1 + x2) / 2,
+        (rear + front) / 2,
+        [
+            (599.5, -11.7, "BACK", 2.65, 14),
+            (622.5, -11.7, "TAG TRACK", 2.65, 18),
+            (611, 61, "LOAD", 2.8, 14),
+            (611, 82, "••INST.DOUBLES", 2.55, 29),
+            (318.7, 7, "-UTILITY", 2.38, 20),
+            (319, 31.3, "SMOOTH ECHO", 2.55, 26),
+            (318.7, 82, "-SETTING", 2.38, 20),
+            (310.5, 55.9, "-∞", 2.23, 7),
+            (327.5, 55.9, "0", 2.23, 6),
+        ],
+    )
+    return m, lambda q: ((q.x + dev.W / 2 - x1) / w, 1 - (dev.D / 2 - q.y - rear) / d)
+
+
+def opus_key(p, c, w, d, h):
+    # Curve the two thumb keys around the selector. Keep their measured origins.
+    g = S.M._Part()
+    g.mould(
+        [
+            (w - 0.16, d - 0.16, 0.03),
+            (w, d, h - 0.5),
+            (w - 0.3, d - 0.3, h - 0.18),
+            (w - 0.94, d - 0.94, h),
+        ],
+        S.rubber,
+        1.14,
+        8,
+    )
+    off = c["x"] - 611
+    g.v = [(x, y - ((x + off) ** 2 - off**2) / 67, z) for x, y, z in g.v]
+    S.holder("Arced thumb key", p, mesh=g.mesh("Selector key"))
+
+
+def opus_dial(p, c, w, h):
+    def arrows():
+        from PIL import Image, ImageDraw
+
+        im = Image.new("RGB", (512, 512), "#141416")
+        draw = ImageDraw.Draw(im)
+        for a, b in [(1, 0), (0, 1), (-1, 0), (0, -1)]:
+            draw.polygon(
+                [
+                    (256 + a * r + b * t, 256 + b * r - a * t)
+                    for r, t in [(214, 0), (189, 16), (189, -16)]
+                ],
+                "#eeeef0",
+            )
+        return im
+
+    radius = c["ring_dia"] / 2
+    g = S.M._Part()
+    g.turn(
+        [
+            (radius - 0.15, 0.02),
+            (radius, 0.56),
+            (radius - 0.23, 0.86),
+            (radius - 1.3, 0.91),
+            (radius - 3.5, 0.43),
+            (13, 0.31),
+        ],
+        S.mat("Selector compass", r=0.4, image=arrows),
+        96,
+        seal=True,
+    )
+    S.holder("Selector well", p, mesh=g.mesh("Dished collar", (radius * 2, radius * 2)))
+    r = w / 2
+    g = S.M._Part()
+    g.turn(
+        [
+            (12.55, 0.27),
+            (12.49, 2.5),
+            (r, 3.3),
+            (r, h - 0.51),
+            (r - 0.4, h),
+            (r - 1.6, h),
+            (r - 1.87, h - 0.28),
+        ],
+        S.mat("Satin bronze", c["body_color"][1:], 0.34, 0.74),
+        128,
+        seal=True,
+    )
+    g.turn(
+        [(r - 1.9, h - 0.29), (r - 1.95, h - 0.22), (r - 2.25, h - 0.15)], S.black, 96, seal=True
+    )
+    S.holder("Copper jog selector", p, mesh=g.mesh("Turned collar"))
+
+
+def cable_clamp(p, w, h):
+    # Bracket dimensions below the screw are estimates from the straight rear render.
+    S.box(p, 0, -4.3, 0.01, w - 1, 13.4, 1.15, S.black, 1.5, 0.18, "Strain relief")
+    S.box(p, 0, -10.45, 0.94, w - 1, 1.1, h - 1.64, S.black, 0.32, 0.13, "Cable saddle")
+    S.box(p, 0, -8.45, h - 1.63, w - 1, 5.02, 0.95, S.black, 0.44, 0.16, "Retaining lip")
+    S.cyl(p, 0, 0, 1.1, 1.73, 3.12, S.nickel)
+    g = S.M._Part()
+    r = w / 2
+    g.turn(
+        [(r - 0.39, 4.03), (r, 4.34), (r, h - 0.43), (r - 0.33, h - 0.12), (1.6, h - 0.12)],
+        S.steel,
+        96,
+        seal=True,
+        warp=lambda i, j: -0.3 if i % 2 and j in (1, 2) else 0,
+    )
+    S.holder("Knurled thumbscrew", p, mesh=g.mesh("Power cord lock"))
+    S.cyl(p, 0, 0, h - 0.15, 1.55, 0.15, S.black, 0.035, 32, "Screw recess")
+
+
+def glass(p, c, w, d):
+    s = c["screen"]
+    x, y = s["x"] - c["x"], c["y"] - s["y"]
+    mat = legend(
+        "Touchscreen ceramic trim",
+        w,
+        d,
+        c["x"],
+        c["y"],
+        [
+            (130.48, 25.85, "MENU ↑", 2.85, 14),
+            (130.48, 38.4, "VIEW", 2.85, 14),
+            (154.62, 25.85, "TAP ↑", 2.85, 14),
+            (154.62, 38.4, "EFFECTS", 2.85, 14),
+        ],
+        "#0a0b0e",
+    )
+    S.box(p, 0, 0, 0.016, w, d, 0.52, mat, 1.77, 0.18, "Cover glass", True)
+    S.box(p, x, y, 0.516, s["w"] + 1, s["d"] + 1, 0.15, S.recess, 0.52, 0.055, "Optical mask")
+    S.club.pixels(p, c, s["w"], s["d"], (x, y, 0.688), "mixer")
+
+
+def touch(p, c, w, d, h):
+    # Pressure sensor PT1204406. Both sets of dividers and the eight colour windows
+    # share the actual membrane surface. No additional top decal geometry.
+    bezel = c["bezel"]
+    x, y, u, v = bezel["rect"]
+    g = S.M._Part()
+    g.mould(
+        [
+            (u - x - 0.3, v - y - 0.3, 0.01),
+            (u - x, v - y, 0.85),
+            (u - x - 0.76, v - y - 0.76, bezel["h"]),
+            (w + 0.85, d + 0.85, bezel["h"]),
+            (w - 0.08, d - 0.08, h - 0.06),
+        ],
+        S.poly,
+        bezel["r"],
+        10,
+    )
+    S.holder("Pressure strip frame", p, mesh=g.mesh("Rounded pocket"))
+
+    def paint():
+        from PIL import Image, ImageDraw
+
+        ppm = 11
+        im = Image.new("RGB", (round(ppm * w), round(ppm * d)), c["surface_color"])
+        draw = ImageDraw.Draw(im)
+        for group in ("ticks", "leds"):
+            k = c[group]
+            for i in range(k["count"]):
+                cx = (k["x0"] + i * k["pitch"] - c["x"] + w / 2) * ppm
+                a = k["w"] * ppm / 2
+                b = k["d"] * ppm / 2
+                color = k["color"] if group == "ticks" else k["colors"][i]
+                for yy in k["rows_y"] if group == "ticks" else [k["y"]]:
+                    cy = (yy - c["y"] + d / 2) * ppm
+                    draw.rounded_rectangle(
+                        (cx - a, cy - b, cx + a, cy + b), min(a, b) * 0.72, fill=color
+                    )
+        return im
+
+    S.box(
+        p,
+        0,
+        0,
+        0.1,
+        w,
+        d,
+        h - 0.1,
+        S.mat("Cue windows", r=0.61, glow=0.14, image=paint),
+        4.1,
+        0.036,
+        "Touch membrane",
+        True,
+    )
+
+
+def rane_stick(p, c, h):
+    S.cyl(p, 0, 0, 0.02, c["bezel_dia"] / 2, 0.48, S.recess)
+    S.cyl(p, 0, 0, 0.46, 1.31, h - 5.36, S.steel)
+    r = c["top_dia"] / 2
+    g = S.M._Part()
+    g.turn(
+        [(r - 0.43, h - 5.28), (r, h - 4.6), (r, h - 0.63), (r - 0.38, h - 0.12), (r - 1, h)],
+        S.rubber,
+        52,
+        seal=True,
+    )
+    S.holder("Joystick grip", p, mesh=g.mesh("Black FX lever"))
+
+
 def component(dev, p, c, w, d, h):
     name = c["id"]
+    if dev.id == "prime-4-plus" and name.endswith(".xf_assign"):
+        slide(dev, p, c, w, d, h)
+        return True
+    if dev.id == "prime-go-plus" and name == "rear.cable_clamp":
+        cable_clamp(p, w, h)
+        return True
+    if dev.id == "opus-quad":
+        if name.endswith((".loop_in", ".loop_out")) and c.get("dia"):
+            S.keys(p, {**c, "style": "round_framed"}, w, d, h)
+            return True
+        if name == "screen.selector":
+            opus_dial(p, c, w, h)
+            return True
+        if name in ("screen.tag_track", "screen.back"):
+            opus_key(p, c, w, d, h)
+            return True
+    if dev.id == "rane-twelve-mkii" and name == "strip.touch_strip":
+        touch(p, c, w, d, h)
+        return True
+    if dev.id == "rane-one-mkii" and name == "mixer.fx_joystick":
+        rane_stick(p, c, h)
+        return True
+    if dev.id == "rane-seventy-two-mkii" and name == "screen":
+        glass(p, c, w, d)
+        return True
+    if (
+        dev.id in ("rane-one", "rane-one-mkii", "rane-seventy-two-mkii")
+        and name.endswith(".cue")
+        and c.get("label") == "CUE"
+    ):
+        # The tray carries CUE. The diffuser itself is blank on these units.
+        hole = c["hole"]
+        S.box(
+            p,
+            0,
+            0,
+            0.02,
+            hole["w"],
+            hole["d"],
+            0.15,
+            S.recess,
+            c["corner_r"] + 0.1,
+            0.045,
+            "Button seat",
+        )
+        S.box(p, 0, 0, 0.13, w, d, h - 0.13, S.gel(c["light"]), c["corner_r"], 0.42, "Cue key")
+        return True
     if c["type"] == "switch":
         if (dev.id == "roland-dj-808" and (name == "vt.mic_switch" or c.get("positions_x"))) or (
             dev.id == "reloop-elite"
@@ -268,6 +550,49 @@ def component(dev, p, c, w, d, h):
 def print_control(d, c, draw, P, text, segment, white, dim):
     k = c["id"]
     x, y = c["x"], c["y"]
+    if d.id == "opus-quad" and c.get("section") == "screen":
+        return True
+    if d.id == "prime-4-plus" and k.endswith(".xf_assign"):
+        text(x, y + 8.54, c["sublabel"], 2.15, 9.75, white)
+        return True
+    if d.id == "rane-one-mkii":
+        if k == "mixer.fx_joystick":
+            for sign, word in zip((-1, 1), c["side_labels"]):
+                text(x + sign * 9.14, y, word, 2.05, 7.2)
+                text(x, y + sign * 7.6, "BEAT", 2.25, 10)
+            return True
+        if c.get("label") and c.get("label_color") and c.get("section", "").startswith("deck_"):
+            depth = c.get("d") or c.get("dia")
+            text(
+                x,
+                y - depth / 2 - 2.66,
+                c["label"],
+                2.48,
+                20 if ".scroll" in k else 17,
+                c["label_color"],
+            )
+            if c.get("sublabel"):
+                bar = next(
+                    (
+                        a
+                        for a in d.data["top_panel"]["panels_and_prints"]
+                        if a.get("id") == k + "_subbox"
+                    ),
+                    None,
+                )
+                if bar:
+                    x0, y0, x1, y1 = bar["rect"]
+                    text(
+                        (x0 + x1) / 2,
+                        (y0 + y1) / 2,
+                        c["sublabel"],
+                        2.25,
+                        x1 - x0 - 0.6,
+                        c["sublabel_color"],
+                    )
+                else:
+                    text(x, y + depth / 2 + 1.98, c["sublabel"], 2.16, 16.4, c["sublabel_color"])
+            return True
     if d.id == "reloop-buddy" and k.endswith(".loop"):
         text(x, y - 14.0, "LOOP", 2.55, 11, white)
         return True
@@ -325,11 +650,51 @@ def print_control(d, c, draw, P, text, segment, white, dim):
 
 
 def wall(dev, face, mark, draw, xy, fg):
-    pass
+    for f, c in dev.ctrls:
+        if f != face:
+            continue
+        k = c["id"]
+        z = c["z"]
+        if face == "rear":
+            x = c.get("x_rear_view", dev.W - c["x"])
+            if dev.id in ("rane-seventy", "rane-seventy-two-mkii") and k.endswith("_line_mic"):
+                mark(x, z + 5.9, c["label"], 2.25)
+                mark(x, z - 5.9, c["sublabel"], 2.25)
+            if dev.id == "rane-system-one" and k == "rear.usb_computer":
+                panel = c["panel"]
+                z0 = panel["z"]
+                draw.rounded_rectangle(
+                    (
+                        *xy(x - panel["w"] / 2, z0 + panel["h"] / 2),
+                        *xy(x + panel["w"] / 2, z0 - panel["h"] / 2),
+                    ),
+                    4,
+                    fill="#111216",
+                )
+                for r, color in [(1.52, "#53545a"), (1.2, "#060608")]:
+                    draw.ellipse((*xy(x - r, z + 5.9 + r), *xy(x + r, z + 5.9 - r)), fill=color)
+        if face != "front":
+            continue
+        x = c["x"]
+        if dev.id == "opus-quad" and k == "front.mic2_switch":
+            mark(x, z + 6.9, "OFF   ON   TALKOVER", 2.2, fg, 23.8)
+        if dev.id in ("rane-one", "rane-one-mkii") and c["type"] == "knob":
+            mark(x, z + 12.74, c["label"], 2.48, fg, 29 if "contour" in k else 20)
+            for j in range(-5, 6):
+                xx, zz = x + 9.55 * sin(j * 0.48), z + 9.55 * cos(j * 0.48)
+                draw.ellipse((*xy(xx - 0.35, zz + 0.35), *xy(xx + 0.35, zz - 0.35)), fill=fg)
+            if "contour" in k:
+                mark(x - 7, z - 10.2, "SLOW", 2.11, fg, 7)
+                mark(x + 7, z - 10.2, "FAST", 2.11, fg, 7)
+        if dev.id == "rane-seventy-two-mkii" and c.get("label"):
+            gap = {"front.tension": 6.82, "front.mic2_on": 8, "front.footswitch": 10}.get(
+                k, 12.91 if c["type"] == "knob" else 5.6
+            )
+            mark(x, z + gap, c["label"], 2.55, fg, 22)
 
 
 def panels(d, marks):
-    if d.id == "reloop-mixon-8-pro":
+    if d.id in ("reloop-mixon-8-pro", "opus-quad"):
         return [
             dict(a, text_color=a["color"])
             if a.get("kind") == "printed_text" and a.get("color")
