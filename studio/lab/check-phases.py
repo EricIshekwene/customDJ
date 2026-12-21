@@ -21,6 +21,23 @@ hybrids={'highline','afterhours','studio-mix','ivory','rig-io','vinyl-pair','spl
 check(set(stock)==set(picker['devices'])==set(inventory)==set(ins)==set(native)==set(grades),'preset catalog')
 check(len(models)==len(stock)+len(hybrids) and {m['id'] for m in models}==set(stock)|hybrids,'assembly list')
 check(all(stock[k]['summary']['total']==v[1] for k,v in inventory.items()),'preset parts')
+donors={d['id']+'/'+p['id'] for d in read('catalog.json')['devices'] for p in d['parts']}
+check(len(donors)==picker['totals']['parts'],'picker source count')
+studies={s['id']:s for s in read('archive/index.json')}
+swept={s['id']:s for s in read('checks/studies.json')}
+editable={k for k,s in studies.items() if s.get('parts')}
+check(set(swept)==editable and len(studies)+len(stock)==368,'roadmap coverage')
+for k in editable:
+    check(swept[k]['components']==studies[k]['parts'] and swept[k]['layout'],k+' study check')
+starts=json.loads((Path(__file__).resolve().parents[1]/'inspection/deck-starts.json').read_text())
+for k in editable & starts.keys():
+    r=read('archive/'+k+'.json')['recipe']
+    w,d=starts[k]['size']
+    check(studies[k].get('start')==starts[k] and r['size'][:2]==[w,d],k+' study case')
+    for side,(x,y) in zip(('left','right'),starts[k]['jogs']):
+        jogs=[p for p in r['extra'] if p['role']=='deck_'+side+'.jog']
+        check(len(jogs)==1 and abs(jogs[0]['x']-x)<0.01 and
+              abs(jogs[0]['y']-y)<0.01,k+' jog centers')
 report={}
 for m in models:
     k=m['id']
@@ -52,6 +69,7 @@ for m in models:
         result=stock[k]
     else:
         result=read('checks/'+k+'.interaction.json')[0]
+    check(all(r['source'] in donors for r in visibility['parts'].values()),k+' inspection links')
     summary=result['summary']
     check(summary['errors']==summary['blockedRouted']==0 and summary['layout'],k+' controls')
     check(m['sheets']['count']==m['parts']==summary['total'],k+' coverage')

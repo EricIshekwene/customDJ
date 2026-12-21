@@ -16,6 +16,7 @@ button,select{cursor:pointer}button:hover,button[aria-pressed=true]{background:#
 select{font-weight:550}#model{width:min(328px,100%)}#panel{margin-top:21px;display:grid;grid-template-columns:305px minmax(0,1fr);gap:23px;align-items:start}
 aside{background:white;padding:18px;border-radius:16px;border:1px solid #e0e5ee;position:sticky;top:12px;max-height:95dvh;overflow:auto}
 input,#part,#filter,#model3d,#reset{width:100%;margin-top:9px}
+#pickPart:not([hidden]){display:block;text-align:center;background:#e6edff;padding:10px;border-radius:10px;margin-top:8px}
 #model3d{display:block;text-align:center;background:#1c212c;color:white;padding:10px 8px;border-radius:10px}#facts{margin-top:9px}
 #facts h2{overflow-wrap:anywhere}#facts p{margin:10px 0}
 #issues{display:grid;gap:5px}#issues span{color:#854100;background:#fff2d9;padding:7px 10px;font-size:12px;border-radius:6px}
@@ -48,6 +49,7 @@ dialog .row{padding:8px 0 0}#step{flex-wrap:nowrap;margin:10px 0}#step span{font
 <div id="step" class="row"><button id="prev" title="Previous part" aria-label="Previous part">←</button><span></span><button id="next" title="Next part" aria-label="Next part">→</button></div>
 <div id="facts"></div><div id="issues"></div>
 <a id="model3d" href="./">Open in 3D ↗</a>
+<a id="pickPart" target="_blank" rel="noopener" hidden>Pick for a new design ↗</a>
 <button id="reset">Show full assembly</button>
 <section id="jacks" style="margin-top:16px"></section><section id="audit"></section><p id="tally"></p>
 <p>Pixel counts come from a depth test on the assembled meshes. Below five visible pixels, the view is marked obscured. Glass belongs to its parent control.</p>

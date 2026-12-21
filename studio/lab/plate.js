@@ -61,8 +61,11 @@ export function chassis(d){
  }
  for(const a of [-1,1]){
   for(const b of [-1,1]){
-   add(body,new T.CylinderGeometry(21,19,10,60),rubber,'Foot',a*(w/2-35),5,b*(z/2-32))
-   add(body,new T.CylinderGeometry(7,7,2,40),metal,'Foot washer',a*(w/2-35),1,b*(z/2-32))
+   // Use a smaller recessed foot for compact cases, matching enclosure.py.
+   const inset=z<108?22:32
+   const foot=z<108?new T.LatheGeometry([[0,5],[15,5],[13,-5],[7.25,-5],[7.25,-2.8],[0,-2.8]].reverse().map(([x,y])=>new T.Vector2(x,y)),60):new T.CylinderGeometry(21,19,10,60)
+   add(body,foot,rubber,'Foot',a*(w/2-35),5,b*(z/2-inset))
+   add(body,new T.CylinderGeometry(7,7,2,40),metal,'Foot washer',a*(w/2-35),z<108?1.2:1,b*(z/2-inset))
   }
  }
  return body

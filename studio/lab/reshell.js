@@ -1,6 +1,6 @@
 // A conversion makes a new instrument. Never alter the actual measured preset to
 // accommodate the standard floor, cheeks, lid and feet of our rectangular case.
-import {recipe,compile,addPart,editPart,round,validate} from './project.js'
+import {caseMin,recipe,compile,addPart,editPart,round,validate} from './project.js'
 import {checkLayout,footprint,nearestFree} from '../catalog/fit.js'
 import {verticalPanels} from '../catalog/panels.js'
 import {openings} from './plate.js'
@@ -18,7 +18,7 @@ export function reshell(db,c){
    const extent=Math.max(min,up(start+before+after))
    return [extent,round(before+(extent-start-before-after)/2)]
  }
- const [width,x]=span('x','w',d.width,180),[depth,y]=span('y','d',d.depth,160)
+ const [width,x]=span('x','w',d.width,180),[depth,y]=span('y','d',d.depth,caseMin[1])
  const height=up(Math.max(28,d.height,...walls.map(p=>-p.z+footprint(p).d/2+13)))
  next.size=[width,depth,height]
  for(const p of d.parts){

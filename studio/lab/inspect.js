@@ -68,6 +68,11 @@ function draw(){
  history.replaceState(null,'',location.pathname+hash)
  $('model3d').href='./#'+(current.stock?v?'locate/'+current.id+'/'+encodeURIComponent(key):'preset/'+current.id:current.id==='rig-io'?'rig':current.id)
  $('model3d').textContent=v&&current.stock?'Focus in 3D ↗':'Open in 3D ↗'
+ const [donor,part]=v?.source?.split('/')||[]
+ const src=catalog.get(donor)?.parts.find(p=>p.id===part)
+ $('pickPart').hidden=!src
+ if(src)$('pickPart').href='./#pick/'+donor+'/'+encodeURIComponent(src.id)
+ else $('pickPart').removeAttribute('href')
  $('step').querySelector('span').textContent=v?shortlist.indexOf(key)+1+' of '+shortlist.length:shortlist.length+' matching parts'
  for(const id of ['prev','next'])$(id).disabled=!shortlist.length
  $('reset').disabled=!key

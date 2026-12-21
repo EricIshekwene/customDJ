@@ -1,4 +1,4 @@
-import {recipe,box,compile,round,editPart,addPart,removePart,validate,paints,words} from './project.js'
+import {caseMin,recipe,box,compile,round,editPart,addPart,removePart,validate,paints,words} from './project.js'
 import {shift,remap,groupsIn} from './modules.js'
 import {footprint,checkLayout} from '../catalog/fit.js'
 import {openings} from './plate.js'
@@ -7,7 +7,7 @@ import {$,esc,on} from './icons.js'
 export function capture(name,items){
  if(!items.length||!name.trim())throw Error('Choose controls and give the section a name.')
  const c=recipe('custom',name.trim().slice(0,60)),b=box(items)
- c.size=[Math.max(180,Math.ceil(b.w+12)),Math.max(160,Math.ceil(b.d+12)),70]
+ c.size=[Math.max(180,Math.ceil(b.w+12)),Math.max(caseMin[1],Math.ceil(b.d+12)),70]
  for(const p of items){
   if(p.face!=='top')throw Error('Choose controls on the top panel.')
   const id=addPart(c,p.src,p.x-b.x+6,p.y-b.y+6,p.role,'s0',c.name)

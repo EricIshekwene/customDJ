@@ -1,5 +1,6 @@
 // Run the original editor's position resolver off the interactive path.
 // A successful translation is still a layout study, never a measured donor.
+import {alignDecks} from './deck-starts.js'
 import {audition} from './audition.js'
 import {build} from 'esbuild'
 import {createCanvas,loadImage} from '@napi-rs/canvas'
@@ -19,6 +20,7 @@ const plan=await read('../device-dossiers/roadmap/roadmap.json'),catalog=await r
 const db=indexCatalog({devices:catalog.devices.filter(d=>catalog.shipped.includes(d.id))})
 const list=new Map((await read('../app/src/core/library/data.json')).map(r=>[r.i,r]))
 const measured=matchRoadmap(plan,db.devices.keys())
+const starts=await read('inspection/deck-starts.json')
 const data=[],out=join(site,'archive')
 await mkdir(out,{recursive:true})
 for(const {id,model,brand,batch,category} of plan.devices){
@@ -30,7 +32,9 @@ for(const {id,model,brand,batch,category} of plan.devices){
  try{
   const {build:old,report}=buildRecord(source)
   if(report.remaining.length||report.unknown.length)throw Error('Original layout needs review.')
-  const preview=previewLegacy(db,old)
+  const start=starts[id]
+  const preview=previewLegacy(db,old,start?alignDecks(start,id):undefined)
+  if(start)row.start=start
   row.demo=audition(db,preview)
   preview.recipe.name=('Study · '+model).slice(0,80)
   const b=compile(db,validate(db,JSON.parse(JSON.stringify(preview.recipe))))

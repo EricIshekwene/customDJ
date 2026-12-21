@@ -193,7 +193,10 @@ def inspect_walls(plan,shapes):
 def create(plan, output):
     w,d,h = (plan[k] for k in ("width","depth","height"))
     t, rail, skin, foot, seam = 1.6, 4.5, 2., 10., .2
-    require(w>100 and d>100 and h>foot+t+skin, "Shell too small")
+    require(w>112 and d>=86 and h>foot+t+skin, "Shell too small")
+    # Match the compact feet in lab/plate.js. Keep clearance under shallow pans.
+    radius, inset = (15,22) if d<108 else (21,32)
+    require(d-2*inset>2*radius, "Foot interference")
     assembly = cq.Assembly(name="CustomDJStudy")
     volumes = {}
     def put(label, solid, color):
@@ -219,9 +222,9 @@ def create(plan, output):
             put(wall_name(key),outside_pose(solid,panel,plan),
                 (.19,.20,.22) if is_rail else (.16,.17,.19))
         for b, direction in ((-1,"Front"), (1,"Rear")):
-            x,y = a*(w/2-35),b*(d/2-32)
+            x,y = a*(w/2-35),b*(d/2-inset)
             # Recess the washer underneath the tapered rubber foot.
-            body = cq.Solid.makeCone(19,21,foot,(x,y,0))
+            body = cq.Solid.makeCone(radius-2,radius,foot,(x,y,0))
             recess = cq.Solid.makeCylinder(7.25,3.2,(x,y,-1))
             put(direction+side+"Foot",body.cut(recess),(.09,.09,.10))
             put(direction+side+"Washer",cq.Solid.makeCylinder(7,2,(x,y,.2)),(.53,.54,.55))

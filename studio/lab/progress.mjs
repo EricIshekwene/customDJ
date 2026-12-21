@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import {matchRoadmap} from './roadmap.js'
 import {readFileSync, writeFileSync, existsSync} from 'node:fs'
 import {join} from 'node:path'
@@ -39,10 +40,16 @@ export function progress(site,rows){
    return has(path+'-before-crop.png')&&has(path+'-after-crop.png')?`<section class="pair">${['before','after'].map(k=>`<figure><figcaption>${k==='before'?'Earlier view':'Current view'}</figcaption><a href="${path}-${k}-crop.png"><img loading="lazy" alt="${esc(m.title)} ${k}" src="${path}-${k}-crop.png"></a></figure>`).join('')}</section>`:''
  }
  const batches=Object.groupBy(plan.devices,d=>d.batch)
+ const studies=new Map(archive.map(d=>[d.id,d]))
+ const started=editable.filter(s=>s.start)
+ const studyChecks=has('checks/study-views.json')?read(join(site,'checks/study-views.json')):{}
+ const checkedStarts=started.filter(d=>studyChecks[d.id]&&studyChecks[d.id].recipe===createHash('sha256').update(readFileSync(join(site,'archive',d.id+'.json'))).digest('hex'))
+ const inventory=has('checks/sources.json')?read(join(site,'checks/sources.json')):null
+ const scan=inventory&&archive.length===inventory.totals.remaining&&archive.every(d=>inventory.entries[d.id])?inventory.totals:null
  const backlog=Object.entries(batches).map(([batch,list])=>{
   const entries=list.map(d=>({...d,row:match(d.id)}))
   const ready=entries.filter(d=>d.row).length
-  return `<details><summary>${batch} · ${esc(list[0].theme)} <span>${ready} / ${list.length}</span></summary><p>${entries.map(d=>d.row?link(d.row):esc(d.model)).join(' · ')}</p></details>`
+  return `<details><summary>${batch} · ${esc(list[0].theme)} <span>${ready} / ${list.length}</span></summary><p>${entries.map(d=>d.row?link(d.row):studies.get(d.id)?.parts?`<a href="./#study/${d.id}">${esc(d.model)} study</a>`:esc(d.model)+' (reference)').join(' · ')}</p></details>`
  })
  const matched=used.size,total=plan.devices.length+plan.done.length
  const inspected=m=>m.sheets?.count||0
@@ -94,9 +101,23 @@ export function progress(site,rows){
  <h3>Original layout studies</h3>
  <p>${editable.length} layouts use substitute parts. ${tested?'Each passed an assembly test in the editor engine. ':''}These layouts still need independent measurements and visual inspection. The other ${archive.length-editable.length} entries are reference only. Only the measured library supplies parts.</p>
  <nav class="downloads"><a href="./#studies">Browse layout studies</a><a href="#catalog">See the full roadmap</a>${fileLink('progress/denon-dj-prime-4-guides.jpg','PRIME 4 lettering changes')}${fileLink('Plan.md','Build plan')}${tested?fileLink('checks/studies.json','Assembly checks'):''}</nav>
+ ${started.length?`<h3 id="in-progress">First measurements · ${started.length} studies</h3>
+ <p>The case width, depth and jog centers have been updated using specifications and scaled top views. Other positions are approximate. The diagrams show the parts that fit now, including substitute jogs. Open a study to review the fitted parts before editing.</p>
+ <section class="rack">${started.map(d=>`<a href="./#study/${d.id}"><img loading="lazy" src="archive/${d.id}.webp" alt=""><b>${esc(d.model)}</b><small>${d.width} × ${d.depth} mm · ${d.start.tag==='pub'?'maker':'third party'}</small></a>`).join('')}</section>
+ <details><summary>How the positions were checked</summary><p>Each jog center was fitted independently to a circular edge. Dimensions below are millimetres from the upper left of the case. The T10 manual gives 950 × 353 mm, correcting an earlier 800 × 400 mm estimate. The Party Mix Live reserves space at the back for its speaker grille.</p>
+ ${started.map(d=>`<p><b>${esc(d.model)}</b> · ${d.start.jogs.map(([x,y],i)=>(i?'Right':'Left')+' ('+x+', '+y+')').join(' · ')}</p>`).join('')}</details>`:''}
+ ${checkedStarts.length?`<details id="study-shots"><summary>Mounted parts · ${sum(checkedStarts,d=>d.parts)} in ${checkedStarts.length} studies</summary>
+ <p>Open a numbered sheet to see each part from three directions. Each study has ten full views. The pictures show how substitute parts fit together. These studies remain outside the measured library.</p>
+ ${checkedStarts.map(d=>{
+   const r=studyChecks[d.id]
+   return `<details><summary>${esc(d.model)} <span>${d.parts} parts</span></summary><p>${esc(r.notes)}</p><section class="pair">${['top','rear'].map(k=>`<figure><a href="${r.folder}/${k}.jpg"><img loading="lazy" src="${r.folder}/${k}.jpg" alt="${esc(d.model)} ${k}"></a></figure>`).join('')}</section>
+   <nav class="downloads"><b>Parts</b>${r.pages.map((src,i)=>`<a href="${src}">${1+12*i}–${Math.min(12*i+12,d.parts)}</a>`).join('')}</nav>
+   <nav class="downloads"><b>Views</b>${r.views.map(k=>`<a href="${r.folder}/${k}.jpg">${k.replace('-',' ')}</a>`).join('')}</nav></details>`
+ }).join('')}</details>`:''}
+ ${scan?`<p>${scan.indexed} of the ${scan.remaining} remaining entries have indexed local sources, including ${scan.manuals} with manuals and ${scan.topAndAngle} with images tagged as top and angled views. Each image still needs a visual check for the correct model, variant and angle. <a href="checks/sources.json">Source counts</a></p>`:''}
  <h2 id="editor">Phase 4 · Customize and share</h2>
- ${picker?.models===byId.size?`<div class="demo"><a href="./#pick/ddj-flx4"><img class="hero" loading="lazy" src="thumbs/ddj-flx4-top.webp" alt="Pick controls directly on the FLX4"></a><div><h2>Pick on model</h2><p>Start with a blank case. Click a control to add the full-size part. Choose another source or camera to find rear connections and side switches.</p><a class="primary" href="./#pick/ddj-flx4">Pick your first part</a></div></div>
- <p>In an existing build, choose Add a part or Swap part, then Pick on model. Choose Save part to keep a control in Saved parts in this browser. A swap keeps the original assignment and checks the new footprint. All ${num(picker.parts)} installed parts across ${picker.models} source models are selectable. <a href="checks/picker.json">View checks</a>.</p>`:''}
+ ${picker?.models===byId.size?`<div class="demo"><a href="./#pick/ddj-flx4"><img class="hero" loading="lazy" src="thumbs/ddj-flx4-top.webp" alt="Pick controls directly on the FLX4"></a><div><h2>Pick on model</h2><p>Start with a blank case. Click a control to add the full-size part. Choose a control by name or double-click it to zoom in. Use Focus part after picking a control on the image. Fit returns to the whole panel.</p><a class="primary" href="./#pick/ddj-flx4">Pick your first part</a></div></div>
+ <p>In Inspect, select a component on any assembly and choose Pick for a new design. In an existing build, choose Add a part or Swap part, then Pick on model. Choose Save part to keep a control in Saved parts in this browser. A swap keeps the original assignment and checks the new footprint. All ${num(picker.parts)} installed parts across ${picker.models} source models are selectable. <a href="checks/picker.json">View checks</a>.</p>`:''}
  ${late?`<div class="demo"><a href="./#afterhours"><img class="hero" src="progress/afterhours-hero.jpg" alt="Afterhours with two FLX4 decks and a DJM-450"></a><div><h2>Afterhours</h2><p>A compact two-deck design with the 450 mixer and 250MK2 ports. Its cable hook needs a separate bracket and is omitted. The panel has a custom contour pattern.</p><a class="primary" href="./#afterhours">Try Afterhours</a> ${link(late)}</div></div>`:''}
  <nav class="downloads">${['html','json','glb','blend','step','wall.step'].map((ext,i)=>fileLink('examples/afterhours.'+ext,['Offline player','Editable design','3D model','Blender','Case STEP','Walls STEP'][i])).join('')}</nav>
  <p>In Design, pick a deck key and link A + B to paint, swap or move both controls together. Use Advanced for assignments and positions. In Play, Option-click a part to focus on it, then press Escape to return. Inspect locks the controls while you look around.</p>
@@ -117,6 +138,6 @@ export function progress(site,rows){
  ${queue(pending.sort((a,b)=>Number(a.stock)-Number(b.stock)))}
  <h2>Inspection notes · ${rows.length-pending.length}</h2>${queue(rows.filter(complete))}
  <h2 id="catalog">Original catalog · ${total-matched} remaining</h2>
- <p>The plan lists ${plan.done.length} original benchmarks and ${plan.devices.length} additional entries. The final batch includes individual parts. Linked entries have a current model.</p>
+ <p>The plan lists ${plan.done.length} original benchmarks and ${plan.devices.length} additional entries. The final batch includes individual parts. Preset links open inspection views. Study links open editable layouts with substitute parts.</p>
  ${backlog.join('')}</article></main></body></html>`)
 }

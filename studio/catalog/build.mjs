@@ -180,7 +180,13 @@ function controls(device, face, q, template) {
     (q.magnetic === true || /magnetic|magvel|mag four|innofader/i.test([q.name, q.mechanism].join(' ')))
       ? { contactless: true }
       : {}),
-    ...(good(q.skirt_dia) ? { skirt: q.skirt_dia } : {}),
+    // The translucent ring extends beyond the encoder shaft and cap.
+    ...(q.type==='encoder'&&(good(q.energy_ring?.outer_dia)||good(q.ring_dia))
+      ? { skirt: Math.max(q.energy_ring?.outer_dia||0,q.ring_dia||0,q.skirt_dia||0) }
+      : good(q.skirt_dia) ? { skirt: q.skirt_dia } : {}),
+    ...(q.type==='performance_pad' && (q.pad_number || q.corner_number)
+      ? { padNumber: Number(q.pad_number || q.corner_number) } : {}),
+    ...(q.cap_mark==='two white triangles pointing at each other' ? {guideSymbol:true} : {}),
     ...(good(q.hole_dia)
       ? { cutout: { w: q.hole_dia, d: q.hole_dia, shape: 'round' } }
       : good(q.hole?.w) && good(q.hole?.d)

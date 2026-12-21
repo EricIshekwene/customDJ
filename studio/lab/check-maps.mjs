@@ -1,9 +1,9 @@
 // Replay the picker against published views and independent per-part depth counts.
-import {readFileSync,writeFileSync,existsSync} from 'node:fs'
+import {readFileSync,writeFileSync,existsSync,renameSync} from 'node:fs'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
-import {ownerAt,validateMap} from './part-picker.js'
+import {ownerAt,validateMap,preferredAngle,visibleBox} from './part-picker.js'
 const root=join(process.env.OUT,'BuilderV3')
 const read=p=>JSON.parse(readFileSync(join(root,p)))
 const models=new Map(read('angles/index.json').map(m=>[m.id,m]))
@@ -17,6 +17,11 @@ for(const d of read('catalog.json').devices){
  const ref=read(folder+'/visibility.json')
  assert.equal(ref.sha256,m.hash)
  const found=new Set()
+ const preferred=d.parts.map(p=>{
+  const sizes=Object.fromEntries(Object.keys(data.views).map(k=>[k,ref.parts[p.id].view[k][4]]))
+  assert.ok(Object.hasOwn(sizes,p.face),p.id)
+  return preferredAngle(sizes,p.face)
+ })
  assert.equal(Object.keys(data.views).length,9)
  for(const [key,v] of Object.entries(data.views)){
   assert.equal(v.image,folder+'/'+key+'.jpg')
@@ -39,11 +44,20 @@ for(const d of read('catalog.json').devices){
   }
   data.ids.forEach((k,i)=>{
     assert.equal(area[i+1],ref.parts[k].view[key][4],d.id+'/'+k)
-    if(area[i+1]>=5)found.add(k)
+    if(preferred[i]===key){
+      const box=visibleBox(runs,v.width,i+1)
+      assert.ok(box&&box.pixels>=5,d.id+'/'+k+' focus')
+      assert.equal(box.pixels,area[i+1])
+      assert.ok(box.left>=0&&box.top>=0&&box.bottom<=v.height&&box.right<=v.width)
+      found.add(k)
+    }
   })
   views++
  }
  assert.equal(found.size,data.ids.length,d.id+' unreachable controls')
+ const path=join(root,base,'index.json')
+ writeFileSync(path+'.next',JSON.stringify({...data,preferred}))
+ renameSync(path+'.next',path)
  parts+=found.size
  out[d.id]={hash:m.hash,parts:found.size,views:9}
 }

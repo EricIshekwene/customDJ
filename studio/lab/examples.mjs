@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import {editions,edition} from './editions.js'
 // Exercise the same GLB writer as the Export menu, including texture handling.
 import fs from 'node:fs'
@@ -21,7 +22,7 @@ globalThis.document={createElement:type=>{assert.equal(type,'canvas');const c=cr
 const file=path=>fs.readFileSync(join(site,path))
 const db=indexCatalog(JSON.parse(file('catalog.json'))),engine=new DeckEngine(4)
 const parse=buf=>new GLTFLoader().parseAsync(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.length),'')
-async function exportDesign(name,design,split=false){
+async function exportDesign(name,design,split=false,folder=dest){
  const b=compile(db,validate(db,design)),assets=new Map()
  const fit=checkLayout(b)
  if(!fit.ok)throw Error(fit.issues.find(q=>q.severity==='error').message)
@@ -47,11 +48,27 @@ async function exportDesign(name,design,split=false){
  assert.equal(ids.size,b.parts.length)
  assert.ok(size.x>=b.width-2&&size.x<b.width+250)
  console.log(name,ids.size,'controls,',size.toArray().map(x=>x.toFixed(1)).join(' × '),'mm,',glb.length,'bytes')
- fs.writeFileSync(join(dest,name+'.glb'),glb)
- if(!split)fs.writeFileSync(join(dest,name+'.json'),JSON.stringify(design,null,2)+'\n')
+ fs.writeFileSync(join(folder,name+'.glb'),glb)
+ if(!split)fs.writeFileSync(join(folder,name+'.json'),JSON.stringify(design,null,2)+'\n')
  s.dispose()
  for(const a of assets.values())a.dispose()
 }
+if(process.argv[2]==='--studies'){
+ // Use a separate inspection index so layout studies cannot become donors.
+ const base=join(process.env.SCR,'studies','BuilderV3')
+ for(const name of ['examples','angles'])fs.mkdirSync(join(base,name),{recursive:true})
+ fs.copyFileSync(join(site,'catalog.json'),join(base,'catalog.json'))
+ const rows=[]
+ for(const s of JSON.parse(file('archive/index.json')).filter(d=>d.start)){
+   const id='study-'+s.id,model='examples/'+id+'.glb'
+   const spec=JSON.parse(file('archive/'+s.id+'.json'))
+   await exportDesign(id,spec.recipe,false,join(base,'examples'))
+   const hash=createHash('sha256').update(fs.readFileSync(join(base,model))).digest('hex')
+   rows.push({id,model,hash,title:s.model,parts:s.parts})
+ }
+ fs.writeFileSync(join(base,'angles/index.json'),JSON.stringify(rows))
+ process.exitCode=0
+}else{
 const mixed=recipe('rane-four','Four with motorized platters')
 for(const wing of ['left','right'])editPart(mixed,'deck_'+wing+'.jog',ref(db.devices.get('rane-performer').byId.get('deck_'+wing+'.platter')))
 const rig=JSON.parse(file('examples/rig-io.json'))
@@ -65,3 +82,4 @@ if(process.argv[2]==='--presets'){
   await exportDesign(id,recipe(id,id))
  }
 }else for(const id of process.argv.slice(2).length?process.argv.slice(2):Object.keys(demos))await exportDesign(id,demos[id],id==='rig-layers')
+}

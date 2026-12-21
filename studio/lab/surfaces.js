@@ -74,8 +74,15 @@ export function wallMaterial(d,w,onCaption){
    // Place input selectors below the full bank of projecting jack collars.
    // A clear spot by the recess can still be hidden by a neighbouring plug.
    const offsets=/^rear\.line_phono_/.test(p.src?.id)?[step+5,step+9,-step]:[-step,step]
+   // Each RCA channel needs its own caption. Budget the pair together so
+   // printing the first channel cannot consume the second one's space.
+   const twin=typeof text==='string'&&/^rca_/i.test(p.style)&&/ [LR]$/.test(text)
+     &&ports.find(q=>q!==p&&q.group===p.group&&q.group&&Math.abs(q.y-p.y)<1&&
+       wallLegend(q)===text.slice(0,-1)+(text.endsWith('L')?'R':'L'))
+   const limit=Math.max(17,p.w*1.3)
+   const width=twin?Math.min(limit,Math.max(6,Math.abs(twin.x-p.x)-1.5)):limit
    for(const dy of offsets){
-     if(put(text,p.x,p.y+dy,Math.max(17,p.w*1.3),3.1)){
+     if(put(text,p.x,p.y+dy,width,3.1)){
        onCaption?.(p,text,boxes.at(-1))
        break
      }

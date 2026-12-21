@@ -238,7 +238,11 @@ function extraCost({ w, d, p, role, m }, q) {
       if (word.test(id) && !/(mic|sampler|master|headphone|phones|booth)/.test(id)) return -0.18
     }
   }
-  if (p.kind === 'pad' && role.endsWith('_' + q.id.split('_').at(-1))) return -0.13
+  if (p.kind === 'pad') {
+    const target = /pad_(\d+)$/.exec(role)?.[1]
+    const number = /pad_?(\d+)$/.exec(q.id)?.[1]
+    if (target && number === target) return -0.13
+  }
 
   return 0
 }
@@ -247,6 +251,7 @@ export function candidates(row, { pool, preferred, reference, original }) {
   const result = []
   for (const type of types(row))
     for (const { src, b } of pool.get(row.face + '/' + type) || []) {
+      if (row.compactSelector && (src.id!=='mixer.browse'||Math.max(b.w,b.d)>16)) continue
       if (!capFits(src,row.caption,row.role)) continue
       let score = extraCost(row, src)
       if(src.capArtwork)score-=0.38

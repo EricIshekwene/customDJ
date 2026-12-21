@@ -118,10 +118,11 @@ function recordDeck(db, rows, device, note) {
   }))
 }
 
-export function previewLegacy(db, raw) {
+export function previewLegacy(db, raw, study) {
   const notes = [],
     note = (kind, path, message) => notes.push({ kind, path, message })
   const { design, build, rows } = expand(raw, note)
+  if (study) study(design,rows,notes)
   const device = compile(db, design),
     occupied = [],
     donors = donorPool(db, build)

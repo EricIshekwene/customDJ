@@ -20,7 +20,7 @@ import {checkLayout,nearestFree} from '../catalog/fit.js'
 import {createStage} from './stage.js'
 import {verticalPanels} from '../catalog/panels.js'
 import {openings,layoutSVG} from './plate.js'
-import {indexCatalog,recipe,compile,roles,coats,environments,defaults,isSide,uv,panelPosition,validRoles,words,finishes,paints,locationName,compose,groups,editPart,addPart,removePart,round,validate,ref,mapping} from './project.js'
+import {caseMin,indexCatalog,recipe,compile,roles,coats,environments,defaults,isSide,uv,panelPosition,validRoles,words,finishes,paints,locationName,compose,groups,editPart,addPart,removePart,round,validate,ref,mapping} from './project.js'
 import {$,esc,icon,on,press,money} from './icons.js'
 const read=async url=>{const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('Could not open '+url);return response.json()}
 const btn=(id,name,i='',style='outlined')=>'<button id="'+id+'" class="'+style+'">'+(i?icon(i):'')+esc(name)+'</button>'
@@ -574,7 +574,7 @@ async function run(){
  }
  function dimensions(resize){
   let z=resize?structuredClone(c):recipe('custom')
-  modal(resize?'Resize chassis':'Start with a blank panel','<p>Dimensions are in millimetres. Height is measured from the desk to the faceplate.</p>'+['Width','Depth','Height'].map((name,i)=>'<label>'+name+'<input id="dim'+i+'" type="number" value="'+z.size[i]+'" min="'+[180,160,28][i]+'" max="'+[1800,850,185][i]+'" step="0.01"></label>').join('')+'<p id="invalid" class="danger"></p>'+btn('confirmSize',resize?'Apply size':'Create panel','build','primary full'))
+  modal(resize?'Resize chassis':'Start with a blank panel','<p>Dimensions are in millimetres. Height is measured from the desk to the faceplate.</p>'+['Width','Depth','Height'].map((name,i)=>'<label>'+name+'<input id="dim'+i+'" type="number" value="'+z.size[i]+'" min="'+caseMin[i]+'" max="'+[1800,850,185][i]+'" step="0.01"></label>').join('')+'<p id="invalid" class="danger"></p>'+btn('confirmSize',resize?'Apply size':'Create panel','build','primary full'))
   on('confirmSize',()=>{
    z.size=z.size.map((_,i)=>Number($('dim'+i).value))
    const bad=z.size.findIndex((_,i)=>!$('dim'+i).checkValidity()||!$('dim'+i).value)
@@ -595,7 +595,7 @@ async function run(){
   close();tab='build'
   if(await apply(next,{pick:uid})){select(uid);setMoving(true)}
  }
- function browse(target,from='',startFace,show=false){
+ function browse(target,from='',startFace,show=false,startPart){
   const swap=!!target,pair=swap&&opposite(d,target)
   const options=devices.flatMap(d=>d.parts).filter(p=>available(p.device)&&(swap?p.type===target.type&&p.face===target.face:d.custom||p.face==='top')).sort((a,b)=>order(a.device)-order(b.device))
   const types=[...new Set(options.map(p=>p.type))].sort()
@@ -643,7 +643,7 @@ async function run(){
    if(!initial)return
    const both=!!$('pairDecks')?.checked
    modal(swap?'Replace '+label(target)+(both?' on both decks':''):'Pick a part','<div id="mapRoot"></div>',true)
-   partPicker({root:$('mapRoot'),devices:sources,initial,view:face,modelName:sourceLabel,
+   partPicker({root:$('mapRoot'),devices:sources,initial,startPart,view:face,modelName:sourceLabel,
      pins,hash:id=>grades[id]?.modelSha256,back:id=>browse(target,id,face),
      action:swap?(both?'Swap both':'Swap part'):'Add part',check:p=>swapReason(p,both),accept:p=>usePart(p,both)})
   })
@@ -891,7 +891,10 @@ async function run(){
    if(path==='library')presets()
    if(path==='original')presets('Original')
    if(path==='parts')browse()
-   if(path==='pick')browse(null,available(key)?key:'ddj-flx4','top',true)
+   if(path==='pick'){
+    const start=available(key)?device(key).parts.find(p=>encodeURIComponent(p.id)===focusKey):null
+    browse(null,available(key)?key:'ddj-flx4',start?.face||'top',true,start)
+   }
    if(path==='quality')quality()
    if(path==='advice')advice.open()
    if(path==='combine')sections()

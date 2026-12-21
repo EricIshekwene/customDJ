@@ -229,7 +229,8 @@ if (process.env.CAD_PYTHON) {
   const examples = process.env.CAD_ALL
     ? data.devices.map((d) => recipe(d.id))
     : [recipe('rane-four'), recipe('ddj-flx4'), recipe('rane-performer')]
-  for (const r of [...examples, modified, rig, panelRig]) {
+  const compact = { ...recipe('custom'), size: [314, 86, 35] }
+  for (const r of [compact, ...examples, modified, rig, panelRig]) {
     const title =
       r === modified
         ? 'altered Performer'

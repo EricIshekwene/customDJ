@@ -1,3 +1,4 @@
+export const caseMin=Object.freeze([180,86,28])
 export const patterns=['Plain','Contour','Diagonal','Orbit','Weave']
 import {wallPosition} from '../catalog/walls.js'
 // A recipe stores references to the actual donor and instance, never an averaged catalog mesh.
@@ -344,7 +345,7 @@ export function compile(db,c){
 export function validate(db,c){
  const bad=()=>{throw Error('This file is not a supported CustomDJ V3 design.')}
  if(!c||c.version!==3||typeof c.name!=='string'||c.name.length>80||!Object.hasOwn(finishes,c.finish)||!Array.isArray(c.size)||c.size.length!==3||!Array.isArray(c.extra)||c.extra.length>400||!c.edits||Object.getPrototypeOf(c.edits)!==Object.prototype)bad()
- if(!c.size.every((v,i)=>Number.isFinite(v)&&v>=[180,160,28][i]&&v<=[1800,850,185][i]))bad()
+ if(!c.size.every((v,i)=>Number.isFinite(v)&&v>=caseMin[i]&&v<=[1800,850,185][i]))bad()
  const d=db.devices.get(c.base)
  if(!d&&c.base!=='custom')bad()
  if(c.look!==undefined&&(!c.look||c.look.refined!==undefined&&typeof c.look.refined!=='boolean'||!coats.includes(c.look.coat)||!environments.includes(c.look.light)||typeof c.look.inscription!=='string'||c.look.inscription.length>36||(c.look.pattern!==undefined&&(!patterns.includes(c.look.pattern)||c.base!=='custom'&&c.look.pattern!=='Plain'))||
@@ -447,7 +448,7 @@ export function compose(db,slots){
   return {d,parts,section,side,bounds,width:Math.ceil(bounds.w+20)}
  })
  const c=recipe('custom','Custom build')
- c.size=[Math.max(180,sections.reduce((a,s)=>a+s.width,0)+12),Math.max(160,...sections.map(s=>Math.ceil(s.bounds.d+30))),78]
+ c.size=[Math.max(180,sections.reduce((a,s)=>a+s.width,0)+12),Math.max(caseMin[1],...sections.map(s=>Math.ceil(s.bounds.d+30))),78]
  if(c.size[0]>1800||c.size[1]>850)throw Error('Choose smaller sections to stay within 1,800 × 850 mm.')
  let x=6
  sections.forEach(({d,parts,section,side,bounds,width},i)=>{
