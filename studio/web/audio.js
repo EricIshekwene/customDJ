@@ -923,6 +923,7 @@ export class DeckEngine {
     }
     const side = this.sides.find((s) => id.startsWith(names[s]))
     if (!side) return false
+    if (id === prefix(side) + 'load') return this.requestTrack?.(side) === true
     const k = id.split('.')[1],
       t = this.tracks[side]
     this._clock(t)

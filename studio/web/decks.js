@@ -343,6 +343,13 @@ export function decks(engine, refresh, toast) {
   const monitor = sides.length === 4 ? createMonitorEditor({ engine, changed, notify: toast }) : null
   if (monitor) host.before(monitor.button)
   const views = sides.map((s) => drawDeck(host, s, engine, changed, toast))
+  // Use the same local file picker from the physical LOAD key and sidebar.
+  engine.requestTrack = (side) => {
+    const button = host.children[sides.indexOf(side)]?.querySelector('button.file')
+    if (!button || button.disabled || panel.hidden) return false
+    button.click()
+    return true
+  }
   const mixer = []
   if (sides.length === 4) {
     for (const [i, element] of [...host.children].entries()) {

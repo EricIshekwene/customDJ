@@ -6,7 +6,7 @@ let required=0,count=0,integral=0,errors=0
 for(const path of process.argv.slice(2)){
  const doc=new URL('../../device-dossiers/'+basename(path,'.glb')+'/dossier.json',import.meta.url)
  const dossier=existsSync(doc)?JSON.parse(readFileSync(doc)):null
- const spec=dossier&&['top','left','right','front','rear'].flatMap(k=>dossier[k+'_panel']?.controls||[]).map(q=>({id:q.id,capArtwork:capArtwork(q)}))
+ const spec=dossier&&['top','left','right','front','rear'].flatMap(k=>dossier[k+'_panel']?.controls||[]).map(q=>({id:q.id,capArtwork:capArtwork(q,basename(path,'.glb'))}))
  const data=readFileSync(path)
  const a=auditBytes(data,spec)
  required+=a.required

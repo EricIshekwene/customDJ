@@ -207,6 +207,7 @@ function operate(s, a, engine) {
       row.engaged = engine.state(side).reverse
       engine.hold(role, false)
     } else ok = engine.press(role)
+    if (role.endsWith('.load')) row.mode = 'local file picker'
     if (lit !== engine.lit(role)) row.toggled = true
     if (a.actuator) {
       s.tick(true, 0)
@@ -226,6 +227,8 @@ async function inspect(plan) {
   if (!board.custom) ids.add(board.id)
   for (const id of ids) assets.set(id, await device(id, board.look.refined))
   const engine = new DeckEngine(4, () => new TestContext())
+  const picker = []
+  engine.requestTrack = (side) => { picker.push(side); return true }
   engine.mechanicsLayout(board.parts)
   engine.monitorLayout(board.parts)
   const s = assembly(board, assets, engine)
@@ -253,7 +256,11 @@ async function inspect(plan) {
   }
   for (const row of rows) {
     try {
+      const previous = picker.length
       Object.assign(row, operate(s, s.parts.get(row.id), engine))
+      if (row.mode === 'local file picker' &&
+          (picker.length !== previous+1 || picker.at(-1)!==sideOf(bankRole(row.role,engine.banks))))
+        row.error = 'File picker dispatched to the wrong deck'
     } catch (e) {
       row.error = e.message
     }

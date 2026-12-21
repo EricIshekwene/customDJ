@@ -183,9 +183,33 @@ export function sameCapText(a, b) {
   return !!key(a) && key(a) === key(b)
 }
 
+// Use the compact hardware legends for panel space. Keep the expanded
+// action names in tooltips and the mapping list, including inactive layers.
+function compactCaption(p) {
+  const key = p.src?.id?.split('.').at(-1)
+  if (['rane-performer', 'rane-four'].includes(p.src?.device)) {
+    if (key === 'pad_mode_4') return 'STEMS'
+    if (key === 'mic1_echo_switch') return 'ECHO ON'
+    if (key === 'censor') return 'CENSOR'
+    if (key === 'deck_layer_a' || key === 'deck_layer_b') {
+      if (p.role?.startsWith('bank.')) return roles[p.role]?.split(' · ').at(-1)
+      const layer = p.src.name?.match(/layer ([1-4])/i)?.[1]
+      if (layer) return 'DECK ' + layer
+    }
+  }
+  if (['rane-performer', 'rane-four', 'djm-s11', 'rane-seventy'].includes(p.src?.device)) {
+    if (key === 'param_left') return '‹ PARAM'
+    if (key === 'param_right') return 'PARAM ›'
+  }
+  if (!p.label && !p.capText && p.capArtwork === 'play_pause') return ''
+  return undefined
+}
+
 export function panelCaption(p) {
   const user = p.caption?.trim()
   const cap = p.capText?.trim()
+  const compact = user ? undefined : compactCaption(p)
+  if (compact !== undefined) return sameCapText(compact, cap) ? '' : compact.toUpperCase()
   const text =
     user ||
     p.label?.trim() ||

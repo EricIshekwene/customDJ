@@ -18,7 +18,7 @@ export const bankRole=(r,banks)=>{
 }
 const deckFunctions={speed_33:'33⅓ rpm',speed_45:'45 rpm',motor:'Motor power',motor_off:'Motor stop',brake:'Brake time',brake_step:'Change brake time',start_stop:'Play / pause',cue:'Cue',pitch_fader:'Tempo',jog:'Jog',sync:'Sync',loop_on:'Loop',loop_half:'Half loop',loop_double:'Double loop',beat_jump_back:'Beat back',beat_jump_fwd:'Beat forward',range:'Range',pitch_bend_minus:'Bend −',pitch_bend_plus:'Bend +',screen:'Track screen',pads:'Pad screen'}
 Object.assign(deckFunctions,{
- loop_in:'Loop in / halve',loop_out:'Loop out / double',beat_loop_4:'4 beat loop',beat_loop_8:'8 beat loop',
+ load:'Load local track',loop_in:'Loop in / halve',loop_out:'Loop out / double',beat_loop_4:'4 beat loop',beat_loop_8:'8 beat loop',
  slip:'Slip',slip_reverse:'Slip reverse',quantize:'Quantize',tempo_reset:'Tempo reset',jog_feel:'Jog weight',
  call_back:'Previous cue / loop',call_fwd:'Next cue / loop',memory:'Store cue / loop',delete_memory:'Delete memory',
  hot_cue:'Hot cue mode',beat_jump_mode:'Beat jump mode',page_back:'Previous pad page',page_fwd:'Next pad page',
@@ -108,6 +108,12 @@ export function mapping(p,d,forced){
  }
  if(t==='knob'&&tail==='jog_feel')return use+'jog_feel'
  if(t==='button'){
+   if(['rane-performer','rane-four','djm-s11'].includes(d.id)&&explicit){
+     if(tail==='param_left'||tail==='param_right')return use+(tail==='param_left'?'page_back':'page_fwd')
+     if(tail==='mode_hot_cue'||tail==='pad_mode_1')return use+'hot_cue'
+     if(tail==='censor')return use+'slip_reverse'
+   }
+   if((explicit&&tail==='load')||(d.id==='cdj-3000'&&k==='hood.browse'))return use+'load'
    if(k==='screen.deck_quantize')return 'mixer.quantize'
    if(k==='loop.in'||k==='loop.out')return use+'loop_'+tail
    if(k==='loop.beat4'||k==='loop.beat8')return use+'beat_loop_'+tail.at(-1)

@@ -184,6 +184,21 @@ export function createStage(db,engine,api){
   cursor(e);hitPlane.constant=-y
   return ray.ray.intersectPlane(hitPlane,new V())
  }
+ function seekDisplay(e,target,side){
+   cursor(e)
+   // Intersect the actual UV-mapped display rather than using page-space X.
+   // This works with a raised screen viewed from either side of the case.
+   const hit=ray.intersectObject(target.o,true).find(h=>h.uv&&h.object.material?.emissiveMap?.isCanvasTexture)
+   if(!hit)return false
+   const t=engine.state(side),{x,y}=hit.uv
+   if(x<.02||x>.98||y<.18||y>.96)return false
+   const fraction=clamp((x*800-18)/764,0,1)
+   if(y>.76)engine.seek(side,fraction*t.duration)
+   else if(y<.61)engine.seek(side,t.time+(fraction-.5)*Math.min(8,t.duration))
+   else return false
+   changed()
+   return true
+ }
  function mountPoint(e,item){
    const {p,pos}=item
    if(p.face==='top')return point(e,pos.y)
@@ -355,6 +370,10 @@ export function createStage(db,engine,api){
   if(held||moved||kind==='jog'||kind==='pan'||kind==='adjust')return
   if(kind==='press'){
    if(target.toggleLamp&&!role){api.toast(target.toggleLamp()?'Stylus light raised':'Stylus light lowered');changed();return}
+   if(role.endsWith('.screen')&&role!=='mixer.screen'&&target.p.src.id==='hood.display'&&target.p.src.device==='cdj-3000'){
+     if(!seekDisplay(e,target,sideOf(role)))api.toast('Click a waveform to seek · Overview below')
+     return
+   }
    if(/(\.screen|\.pads)$/.test(role)){api.toast('Live display · Use the deck controls to change it');return}
    if(!role||!engine.press(role)){api.toast(target.rocker?'Paddle motion preview · Effects not routed':'No transport action assigned');return}
    if(role.startsWith('bank.'))api.toast('Deck '+tag(engine.banks[role.split('.')[1]])+' selected')
