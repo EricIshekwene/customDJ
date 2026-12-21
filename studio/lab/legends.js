@@ -17,6 +17,10 @@ export function wallLegend(p) {
     .replace(/ (PUSH )?BUTTON$/, '')
     .replace(/ PORT$/, '')
     .replace(/ STEREO.*/, '')
+    .replace(/^CROSSFADER CONTOUR$/, 'XF CURVE')
+    .replace(/^HEADPHONES (1\/[48]) IN$/, 'PHONES $1')
+    .replace(/^BOOTH \/ ZONE L$/, 'BOOTH L')
+    .replace(/^LINE \/ PHONO$/, 'LINE/PHONO')
     .replace(/CROSSFADER TENSION ADJUST/, 'XF TENSION')
 }
 

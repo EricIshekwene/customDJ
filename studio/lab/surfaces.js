@@ -46,7 +46,7 @@ export function inkTexture(canvas){
  map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
  return map
 }
-export function wallMaterial(d,w){
+export function wallMaterial(d,w,onCaption){
  const a=document.createElement('canvas'),s=Math.min(10,5900/w.width)
  a.width=Math.round(w.width*s);a.height=Math.round(w.depth*s)
  const c=a.getContext('2d')
@@ -71,8 +71,14 @@ export function wallMaterial(d,w){
  ports.forEach((p,i)=>{
    const text=wallLegend(p)
    const step=boxes[i].d/2+3.3
-   for(const sign of [-1,1]){
-     if(put(text,p.x,p.y+step*sign,Math.max(17,p.w*1.3),3.1))break
+   // Place input selectors below the full bank of projecting jack collars.
+   // A clear spot by the recess can still be hidden by a neighbouring plug.
+   const offsets=/^rear\.line_phono_/.test(p.src?.id)?[step+5,step+9,-step]:[-step,step]
+   for(const dy of offsets){
+     if(put(text,p.x,p.y+dy,Math.max(17,p.w*1.3),3.1)){
+       onCaption?.(p,text,boxes.at(-1))
+       break
+     }
    }
    if(/knob|encoder/.test(p.type)){
      for(let j=-4;j<=4;j++){

@@ -139,3 +139,26 @@ test('Stem key artwork travels with the donor and panel captions retain the corr
    }
  }
 })
+test('Both line/phono switches keep visible legends below the RCA bank and all wall fittings have captions',async t=>{
+ const {wallMaterial}=await import('./surfaces.js')
+ const {wallFrame}=await import('../catalog/walls.js')
+ const old=globalThis.document
+ globalThis.document={createElement:()=>createCanvas(10,10)}
+ t.after(()=>{globalThis.document=old})
+ for(const id of ['studio-mix','ivory']){
+   const b=load(edition(db,id))
+   for(const f of ['rear','front']){
+     const captions=new Map()
+     const m=wallMaterial(b,wallFrame(b,f),(p,text,box)=>captions.set(p.src.id,{text,box,p}))
+     const absent=b.parts.filter(p=>p.face===f&&!captions.has(p.src.id))
+     assert.deepEqual(absent.map(p=>p.src.id),[])
+     if(f==='rear')for(const ch of [3,4]){
+       const {p,text,box}=captions.get('rear.line_phono_'+ch)
+       assert.equal(text,'LINE/PHONO')
+       assert.ok(box.y>p.y+10)
+     }
+     else assert.equal(captions.get('front.xf_contour').text,'XF CURVE')
+     m.map.dispose();m.dispose()
+   }
+ }
+})
