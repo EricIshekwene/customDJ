@@ -422,6 +422,7 @@ def plate(d):
     import review_fit, turntable_review, mk3_review
     marks = review_fit.panels(d, marks)
     marks = mk3_review.panels(d, marks)
+    marks = turntable_review.panels(d, marks)
     if d.id=='ddj-flx10':
         # Multiple source tables can describe the very same box. Draw a single
         # complete rectangle and its text, never a second opaque blank over it.
