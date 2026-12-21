@@ -10,6 +10,11 @@ import service_bays
 # Top plane endpoints in y, plane at front z above main top, angle,
 # horizontal shell extents and overhanging rear foot.
 pods = {
+    "denon-dj-lc6000-prime": (0,63.58,.12,19.05,0,319.5,-7.44),
+    "xdj-700": (4.92,114.46,.44,9.04,0,238,0),
+    "djs-1000": (-8.08,98.72,.56,11.665418,39.73,280.53,-15.10),
+    "xdj-1000mk2": (-12.76,96.95,.52,11.34,20.05,284.91,-21.4),
+    "cdj-2000nxs2": (-9.9,120.88,.49,11.03,44.5,275.5,-17.68),
     "cdj-3000x": (-60.6, 120.2, 1.97, 12.6, 42.65, 301.95, -66.6),
     "cdj-3000": (-21, 117.3, 1.36, 11.7, 49.4, 279.5, -29.2),
     "opus-quad": (-67.31, 95.15, -8.3, 14, 290.84, 634.84, -75.53),
@@ -17,6 +22,8 @@ pods = {
     "prime-4-plus": (-43.9, 90.7, 2.4, 32, 244.34, 484.14, -53.3),
     "sc-live-2": (-48.4, 72, 1, 19.7, 195.59, 456.09, -57),
     "sc-live-4": (-50.3, 70.2, 2, 19, 229.1, 489.6, -58.7),
+    "sc5000-prime": (0, 129.59, 3.48, 18.67, 0, 320, 0),
+    "sc6000m-prime": (0, 174.47, 4.32, 18.76, 0, 319.5, 0),
     "sc6000-prime": (0, 174.45, 5.09, 18.35, 0, 319.5, 0),
     "xdj-az": (-54.5, 123.49, 1.95, 13.995, 302, 594, -60.07),
     "xdj-rx3": (-88.45, 82.85, 1.5, 12.8, 237.87, 489.6, -88.45),
@@ -42,7 +49,7 @@ def plane(d, c):
             tilt = radians(angle)
             z = z0 + (front - y) * tan(tilt)
             if c.get("section") == "wing":
-                z -= 2
+                z += .3 if d.id == "cdj-3000x" else 0 if d.id in ("djs-1000","cdj-2000nxs2","xdj-1000mk2") else -2
             if c["type"] == "display":
                 z -= 0.11
     return z, tilt
@@ -79,8 +86,9 @@ def pod(d, c):
         ]
         if d.id == "cdj-3000x":
             import cdjx
+            cdjx.chamfer(c,d)
             pts = cdjx.support(c, d, z1)
-        if d.id == "sc6000-prime":
+        if d.id in ("sc6000-prime", "sc6000m-prime", "sc5000-prime"):
             underside = d.m["lid_underside"]
             pts = [
                 (front, z0 - 0.09),
@@ -93,6 +101,28 @@ def pod(d, c):
         if d.id == "opus-quad":
             pts = [(front, z0 - 0.09), (rear, z1 - 0.09), (foot, -0.8), (0, -42.4), (front, z0 - 2.9)]
         material, uv = S.poly, None
+        if d.id == "denon-dj-lc6000-prime":
+            import lc6000
+            pts = [(front,z0-.07),(rear,z1-.07),(foot,z1-29.8),(front,-32.4)]
+            material,uv=lc6000.hood(d)
+
+        if d.id=="xdj-700":
+            import xdj700
+            pts=[(front,z0-.07),(rear,z1-.07),(foot,-.13),(front,-.1)]
+            material,uv=xdj700.hood(d)
+
+        if d.id == "djs-1000":
+            import djs
+            pts = [(front,z0-.09),(rear,z1),(foot,z1-.08),(foot,-8.21),(0,-10.22),(front,-.5)]
+            material, uv = djs.hood(d, rear, front, x1, x2)
+        if d.id == "xdj-1000mk2":
+            import xdj1000
+            pts = [(front,z0-.09),(rear,z1),(foot,z1-22.2),(foot,-12.7),(0,-13.4),(front,-.5)]
+            material, uv = xdj1000.hood(d, rear, front, x1, x2)
+        if d.id == "cdj-2000nxs2":
+            import nxs
+            pts = [(front,z0-.09), (rear,z1), (foot,z1-37), (0,-12), (front,-.6)]
+            material, uv = nxs.hood(d, rear, front, x1, x2)
         if d.id == "xdj-xz":
             import mk3_review
             material, uv = mk3_review.housing_print(d, rear, front, x1, x2)
@@ -108,9 +138,22 @@ def pod(d, c):
         if d.id == "opus-quad":
             import turntable_review
             material, uv = turntable_review.opus_print(d, rear, front, x1, x2)
-        prism(
+        hood = prism(
             c, "Display hood", [(x1 - W / 2, D / 2 - y, z) for y, z in pts], (x2 - x1, 0, 0), material, uv
         )
+        if d.id == "xdj-700":
+            xdj700.return_cut(d,c)
+        if d.id == "denon-dj-lc6000-prime":
+            hood.data.materials.append(S.poly)
+            for f in hood.data.polygons:
+                if f.normal.z < 0.9:
+                    f.material_index = 1
+        if d.id == "sc6000m-prime":
+            import sc6m
+            sc6m.hood(d, hood)
+        if d.id == "sc5000-prime":
+            import sc5
+            sc5.hood(d, hood)
         if d.id == "cdj-3000":
             pts = [(99, 2.97), (11, 21.19), (11, -1), (99, -1)]
             prism(
@@ -171,8 +214,27 @@ def pod(d, c):
 
 
 def shell(d, c, finish):
-    import turntable_io
+    if d.id == "denon-dj-lc6000-prime":
+        import lc6000
+        return lc6000.shell(d,c,finish)
 
+    if d.id == "numark-ndx500":
+        import ndx
+        return ndx.shell(d,c,finish,face)
+    import turntable_io
+    if d.id == "xdj-700":
+        import xdj700
+        return xdj700.shell(d,c,finish)
+
+    if d.id == "djs-1000":
+        import djs
+        return djs.shell(d,c,finish,face)
+    if d.id == "xdj-1000mk2":
+        import xdj1000
+        return xdj1000.shell(d,c,finish,face)
+    if d.id == "cdj-2000nxs2":
+        import nxs
+        return nxs.shell(d,c,finish,face)
     if d.id == "allen-heath-xone-23c":
         import mixer23
         return mixer23.shell(d, c, finish, face)

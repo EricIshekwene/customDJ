@@ -6,16 +6,18 @@ from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 
 
-def face(play, bright):
+def face(play, bright, silver=False):
     y, x = np.mgrid[-256:256, -256:256]
     r = np.hypot(x, y)
     # Restrained radial brushing. Highlights also reflect the environment.
     angle = np.arctan2(y, x)
     color = np.array([76, 77, 80]) if bright else np.array([63, 64, 66])
+    if silver:
+        color = np.array([195,196,198])
     texture = 1 + 0.11 * np.cos(4 * angle + 1.5) + 0.042 * np.sin(2.3 * r)
     art = Image.fromarray(np.uint8(texture[:, :, None] * color))
     dr = ImageDraw.Draw(art)
-    ink = "#f1f1f1"
+    ink = "#17171c" if silver else "#f1f1f1"
     if play:
         dr.polygon([(165, 231), (165, 281), (229, 256)], ink)
         dr.line((239, 282, 264, 230), ink, 6)
@@ -28,7 +30,7 @@ def face(play, bright):
 
 
 def build(p, q, w, h):
-    player = S.dev.id == "cdj-3000"
+    player = S.dev.id in ("cdj-3000", "cdj-3000x", "cdj-2000nxs2")
     # Concentric edge fits from the manufacturer's top images.
     # Preserve the independent XDJ-AZ elevation (2.0 rim vs 1.5 face).
     lip, outer, inner, shoulder, flat = (
@@ -67,7 +69,7 @@ def build(p, q, w, h):
         "Ink on disc " + q["id"].split(".")[-1],
         r=0.314,
         m=0.6,
-        image=lambda: face(q["id"].endswith("play"), player),
+        image=lambda: face(q["id"].endswith("play"), player, S.dev.id == "cdj-2000nxs2"),
     )
     g = M._Part()
     g.turn([(flat, 0.14), (flat, h - 0.02), (flat - 0.04, h)], art, 144, seal=True)

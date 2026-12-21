@@ -1,0 +1,187 @@
+// Runs store [exclusive pixel end, owner] in row-major camera order.
+// Zero is the body or background. The matching GLB supplies all other IDs.
+export function ownerAt(runs,offset){
+ if(!Number.isInteger(offset)||offset<0||offset>=runs[runs.length-2])return 0
+ let a=0,b=runs.length/2
+ while(a<b){
+  const i=(a+b)>>>1
+  if(offset<runs[2*i])b=i
+  else a=i+1
+ }
+ return runs[2*a+1]
+}
+export function validateMap(runs,pixels,count){
+ let previous=0
+ if(!runs.length||runs.length%2)return false
+ for(let i=0;i<runs.length;i+=2){
+  if(runs[i]<=previous||runs[i+1]>count)return false
+  previous=runs[i]
+ }
+ return previous===pixels
+}
+const names={top:'Top',front:'Front',rear:'Rear',left:'Left',right:'Right',
+ 'front-left':'Front left','front-right':'Front right','rear-left':'Rear left','rear-right':'Rear right'}
+export function partPicker({root,devices,initial,view,modelName,check,accept,back,action,hash}){
+ const $=s=>root.querySelector(s)
+ root.innerHTML=`<div class="row mapBar"><button class="outlined" id="backList">← List</button>
+ <select aria-label="Source model" id="pickSource"></select>
+ <select aria-label="Camera" id="pickAngle"></select></div>
+ <div class="mapStage"><canvas aria-label="Pick a mounted control" id="mapView"></canvas>
+ <div class="mapZoom"><button aria-label="Zoom out" id="mapMinus">−</button><button id="mapFit">Fit</button><button aria-label="Zoom in" id="mapPlus">+</button></div></div>
+ <div class="mapActions"><div><strong id="pointName"></strong><p id="pointDetail"></p></div><button id="take" class="primary" disabled></button></div>
+ <div class="row mapBar"><select id="mapPart" aria-label="Mounted control"></select><a target="_blank" rel="noopener" id="mapInspect">Inspect angles ↗</a></div>`
+ const area=$('#mapView'),ctx=area.getContext('2d'),box=$('.mapStage')
+ const source=$('#pickSource'),angle=$('#pickAngle'),list=$('#mapPart'),take=$('#take')
+ const title=$('#pointName'),detail=$('#pointDetail'),inspect=$('#mapInspect')
+ for(const d of devices)source.add(new Option(modelName(d),d.id))
+ for(const [id,name] of Object.entries(names))angle.add(new Option(name,id))
+ source.value=initial;angle.value=view
+ take.textContent=action
+ let sequence=0,current,points,selected,over,photo,runs,map,zoom=1,cx=0,cy=0,drag=null,scale,x0,y0
+ const clamp=(n,lo,hi)=>Math.min(hi,Math.max(lo,n))
+ function paint(){
+  if(!photo)return
+  const w=area.width,h=area.height
+  scale=zoom*Math.min(w/map.width,h/map.height)
+  const width=map.width*scale,height=map.height*scale
+  x0=width<w?(w-width)/2:clamp(w/2-cx*scale,w-width,0)
+  y0=height<h?(h-height)/2:clamp(h/2-cy*scale,h-height,0)
+  cx=(w/2-x0)/scale;cy=(h/2-y0)/scale
+  ctx.clearRect(0,0,w,h)
+  ctx.drawImage(photo,x0,y0,width,height)
+  if(!(over||selected))return
+  ctx.save();ctx.translate(x0,y0);ctx.scale(scale,scale)
+  for(const [which,fill] of [[over===selected?null:over,'#7ad7ff80'],[selected,'#1b8cffaa']]){
+   if(!which)continue
+   ctx.fillStyle=fill
+   const want=points.indexOf(which)
+   for(let i=0;i<runs.length;i+=2){
+    if(runs[i+1]!==want)continue
+    let p=i?runs[i-2]:0
+    while(p<runs[i]){
+      const x=p%map.width,n=Math.min(runs[i]-p,map.width-x)
+      ctx.fillRect(x,Math.floor(p/map.width),n,1);p+=n
+    }
+   }
+  }
+  ctx.restore()
+ }
+ const resize=()=>{area.width=Math.round(box.clientWidth*2);area.height=Math.round(box.clientHeight*2);paint()}
+ const observer=new ResizeObserver(resize);observer.observe(box)
+ const popup=root.closest('dialog')
+ popup?.addEventListener('close',()=>observer.disconnect(),{once:true})
+ $('#backList').onclick=()=>{observer.disconnect();back(source.value)}
+ function update(){
+  const p=selected||over
+  list.value=selected?.id||''
+  take.disabled=true
+  inspect.href='inspect.html#'+current.id+(p?'/'+encodeURIComponent(p.id):'')
+  if(!p){
+   title.textContent='Pick a control on the model'
+   detail.textContent='Click to select. Pinch or use + to zoom. Drag to pan.'
+  }else{
+   const reason=selected?check(p):''
+   title.textContent=p.name+' · '+p.w+' × '+p.d+' mm'
+   detail.textContent=reason||p.face+' · '+p.id+(p.travel?' · '+p.travel+' mm travel':'')
+   take.disabled=!selected||!!reason
+  }
+  paint()
+ }
+ function fit(){
+  if(!photo)return
+  zoom=1;cx=map.width/2;cy=map.height/2;resize()
+ }
+ async function load(same=false){
+  const seq=++sequence,id=source.value
+  current=devices.find(d=>d.id===id)
+  if(!same)selected=null
+  if(drag&&area.hasPointerCapture(drag.id))area.releasePointerCapture(drag.id)
+  drag=over=photo=null
+  ctx.clearRect(0,0,area.width,area.height)
+  title.textContent='Opening '+current.name+'…';detail.textContent=''
+  list.disabled=take.disabled=true;inspect.href='inspect.html#'+id
+  try{
+   const base='maps/'+id+'/'
+   const index=await fetch(base+'index.json',{cache:'no-store'}).then(r=>r.json())
+   if(seq!==sequence)return
+   if(index.model!==hash(id)||index.ids.length!==current.parts.length||index.ids.some((k,i)=>k!==current.parts[i].id))throw Error('Source changed')
+   const cam=index.views[angle.value],pic=new Image()
+   pic.src=cam.image+'?v='+index.model
+   const [data]=await Promise.all([fetch(base+cam.map).then(r=>r.json()),pic.decode()])
+   if(seq!==sequence||!area.isConnected)return
+   const code=new Uint32Array(data)
+   if(pic.naturalWidth!==cam.width||pic.naturalHeight!==cam.height||!validateMap(code,cam.width*cam.height,index.ids.length))throw Error('Invalid map')
+   points=[null,...current.parts]
+   list.replaceChildren(new Option('Choose by name…',''),...current.parts.map(p=>new Option(p.name+' · '+p.id,p.id)))
+   list.disabled=false
+   runs=code;photo=pic;map=cam
+   fit();update()
+  }catch(e){
+   if(seq!==sequence)return
+   title.textContent='Camera unavailable'
+   detail.textContent='Try another model or choose from the list.'
+  }
+ }
+ function coordinates(e){
+  const rect=area.getBoundingClientRect()
+  return [(e.clientX-rect.left)*area.width/rect.width,(e.clientY-rect.top)*area.height/rect.height]
+ }
+ function hit(e){
+  const [u,v]=coordinates(e),x=Math.floor((u-x0)/scale),y=Math.floor((v-y0)/scale)
+  if(x<0||x>=map.width||y<0||y>=map.height)return null
+  return points[ownerAt(runs,y*map.width+x)]
+ }
+ function magnify(f,u=area.width/2,v=area.height/2){
+  if(!photo)return
+  const value=clamp(zoom*f,1,8)
+  cx+=(u-area.width/2)*(1-zoom/value)/scale
+  cy+=(v-area.height/2)*(1-zoom/value)/scale
+  zoom=value;paint()
+ }
+ area.onwheel=e=>{
+  if(!photo||!e.ctrlKey&&!e.metaKey&&zoom===1)return
+  e.preventDefault()
+  if(e.ctrlKey||e.metaKey)magnify(Math.exp(-e.deltaY*.018),...coordinates(e))
+  else{cx+=2*e.deltaX/scale;cy+=2*e.deltaY/scale;paint()}
+ }
+ area.onpointerdown=e=>{
+  if(!photo||e.button!==0)return
+  area.setPointerCapture(e.pointerId)
+  const [x,y]=coordinates(e);drag={x,y,cx,cy,id:e.pointerId}
+ }
+ area.onpointermove=e=>{
+  if(!photo)return
+  if(drag){
+   if(drag.id!==e.pointerId)return
+   const [x,y]=coordinates(e)
+   if(Math.hypot(x-drag.x,y-drag.y)>8)drag.moved=true
+   if(drag.moved){cx=drag.cx+(drag.x-x)/scale;cy=drag.cy+(drag.y-y)/scale;paint()}
+  }else{
+   const p=hit(e)
+   if(p!==over){over=p;update()}
+  }
+ }
+ area.onpointerup=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  if(!drag.moved){selected=hit(e);over=null;update()}
+  drag=null
+ }
+ area.onpointercancel=()=>{drag=null}
+ area.onpointerleave=()=>{if(over){over=null;update()}}
+ $('#mapPlus').onclick=()=>magnify(1.65)
+ $('#mapMinus').onclick=()=>magnify(1/1.65)
+ $('#mapFit').onclick=fit
+ source.onchange=()=>load()
+ angle.onchange=()=>load(true)
+ list.onchange=()=>{
+  selected=current.parts.find(p=>p.id===list.value)
+  if(selected&&angle.value!==selected.face){angle.value=selected.face;load(true)}else update()
+ }
+ take.onclick=async()=>{
+  if(!selected||take.disabled||check(selected))return
+  take.disabled=true
+  try{await accept(selected)}catch(e){detail.textContent=e.message;take.disabled=false}
+  if(root.isConnected&&popup.open)take.disabled=false
+ }
+ load()
+}

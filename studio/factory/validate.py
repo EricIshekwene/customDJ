@@ -40,7 +40,7 @@ def verify(key):
             origin = model.origins[part["id"]]
             expected = [part["x"] - d.W / 2, part["z"], part["y"] - d.D / 2]
             assert np.linalg.norm(origin - expected) < 0.001
-    if "rear_bay_mm" in d.m or key in ("cdj-3000", "prime-2"):
+    if "rear_bay_mm" in d.m or key in ("cdj-3000", "cdj-3000x", "prime-2"):
         assert model.count["Rear apron"] == 1
         assert model.count["Lower tray"] == 1
     counts = Counter()
@@ -125,7 +125,7 @@ def verify(key):
         for n in (1, 2):
             key_name = f"mixer.fx_lever_{n}"
             assert "FX rocker " + key_name in model.children[key_name]
-    if key == "cdj-3000":
+    if key in ("cdj-3000", "cdj-3000x"):
         assert "FX rocker transport.direction" in model.children["transport.direction"]
         assert model.count["Rotor:jog.wheel"] == 1
         assert model.count["Pixels:jog.wheel"] == 1

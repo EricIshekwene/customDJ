@@ -14,6 +14,7 @@ export function progress(site,rows){
  const match=id=>byId.get(used.get(id))
  const byVersion=new Map(cat.devices.map(d=>[d.id,d.earlier]))
  const additions=Array.from(byId.values()).filter(m=>byVersion.has(m.id)&&byVersion.get(m.id)!=='original')
+ const rig=rows.find(m=>m.id==='highline')
  const late=rows.find(m=>m.id==='afterhours')
  const demo=rows.find(m=>m.id==='studio-mix')
  const has=p=>existsSync(join(site,p))
@@ -21,6 +22,7 @@ export function progress(site,rows){
  const editable=archive.filter(r=>r.parts)
  const results=has('checks/studies.json')?new Map(read(join(site,'checks/studies.json')).map(r=>[r.id,r])):new Map()
  const tested=editable.length>0&&editable.every(r=>results.get(r.id)?.components===r.parts&&results.get(r.id)?.layout)
+ const picker=has('checks/picker.json')?read(join(site,'checks/picker.json'))?.totals:null
  const dispatch='checks/studio-mix.interaction.json'
  const controls=has(dispatch)?read(join(site,dispatch))[0]:null
  const active=controls?.rows.filter(p=>p.role).length
@@ -84,19 +86,25 @@ export function progress(site,rows){
  <p>In the wider catalog, dark rear sockets and pale keys can be hard to read at an angle. The ONE lacks two switch headings. The Seventy-Two MKII echo knob is gray where the reference shows blue. The Xone lacks some slot screws and filter symbols. The Inpulse 200 cable ends at the case.</p>
  <p>On turntables, the clamp covers the spindle and the tonearm obscures its lock and rest from some angles. Use the parts list to select these fittings. All installed controls have inspection views. Only assigned controls drive playback.</p>
  <p>See the per-model notes below for details. ${has('checks/phase-review.json')?'<a href="checks/phase-review.json">Download inspection data</a>':''}</p></details>
+ ${rows.some(m=>m.alternate)?`<p>In <a href="inspect.html#${rows.find(m=>m.alternate&&m.id==='ddj-flx10')?.id||rows.find(m=>m.alternate).id}">Inspect</a>, ${rows.filter(m=>m.alternate).length} assemblies let you switch between the Blender render and the browser view of the same part. The numbered sheets identify the reviewed camera set.</p>`:''}
  <h2 id="library">Phase 3 · Measured library</h2>
- <p>${matched} of ${total} entries have a 3D preset. Each new model supplies its actual mounted parts to the builder. Choose a model to see the changes and measurements.</p>
+ <p>${matched} of ${total} entries have a 3D preset. The builder uses the modeled parts from each measured preset. Choose a model to see the changes and measurements.</p>
  <section class="rack">${additions.map(m=>`<a href="./#preset/${m.id}"><img loading="lazy" src="thumbs/${m.id}-hero.webp" alt=""><b>${esc(m.title)}</b><small>${m.parts} parts</small></a>`).join('')}</section>
  ${additions.map(m=>`<details><summary>${esc(m.title)} <span>${current(m)?.viewsPassed??0} reference views · ${current(m)?.topP90mm??'—'} mm</span></summary>${pair(m)}<p>${num(inspected(m))} of ${m.parts} mounted parts inspected in groups of twelve. The millimetre figure is the 90th percentile error in the top view.</p><nav class="downloads"><a href="./#preset/${m.id}">Edit</a>${link(m)}${byVersion.get(m.id)==='draft'?'<a href="review.html#compare/'+m.id+'">Compare Blender passes</a>':''}${fileLink('blender/'+m.id+'.blend','Blender')}${fileLink('cad/'+m.id+'.step','CAD study')}${fileLink('checks/'+m.id+'.json','Measurements')}</nav></details>`).join('')}
  <h3>Original layout studies</h3>
  <p>${editable.length} layouts use substitute parts. ${tested?'Each passed an assembly test in the editor engine. ':''}These layouts still need independent measurements and visual inspection. The other ${archive.length-editable.length} entries are reference only. Only the measured library supplies parts.</p>
  <nav class="downloads"><a href="./#studies">Browse layout studies</a><a href="#catalog">See the full roadmap</a>${tested?fileLink('checks/studies.json','Assembly checks'):''}</nav>
  <h2 id="editor">Phase 4 · Customize and share</h2>
+ ${picker?.models===byId.size?`<div class="demo"><a href="./#pick/ddj-flx4"><img class="hero" loading="lazy" src="thumbs/ddj-flx4-top.webp" alt="Pick controls directly on the FLX4"></a><div><h2>Pick on model</h2><p>Start with a blank case. Click a control to add the full-size part. Choose another source or camera to find rear connections and side switches.</p><a class="primary" href="./#pick/ddj-flx4">Pick your first part</a></div></div>
+ <p>In an existing build, choose Add a part or Swap part, then Pick on model. A swap keeps the original assignment and checks the new footprint. All ${num(picker.parts)} installed parts across ${picker.models} source models are selectable. <a href="checks/picker.json">View checks</a>.</p>`:''}
  ${late?`<div class="demo"><a href="./#afterhours"><img class="hero" src="progress/afterhours-hero.jpg" alt="Afterhours with two FLX4 decks and a DJM-450"></a><div><h2>Afterhours</h2><p>A compact two-deck design with the 450 mixer and 250MK2 ports. Its cable hook needs a separate bracket and is omitted. The panel has a custom contour pattern.</p><a class="primary" href="./#afterhours">Try Afterhours</a> ${link(late)}</div></div>`:''}
  <nav class="downloads">${['html','json','glb','blend','step','wall.step'].map((ext,i)=>fileLink('examples/afterhours.'+ext,['Offline player','Editable design','3D model','Blender','Case STEP','Walls STEP'][i])).join('')}</nav>
  <p>In Design, pick a deck key and link A + B to paint, swap or move both controls together. Use Advanced for assignments and positions. In Play, Option-click a part to focus on it, then press Escape to return. Inspect locks the controls while you look around.</p>
  <p>Share saves a self-contained HTML player with demo tracks. Local music and MIDI settings stay on your Mac. The recipient can save an editable JSON file. Prices are estimates and playback supports four decks. Only assigned controls drive audio.</p>
  <details><summary>Afterhours · Assembly views</summary><section class="pair">${[['surface','Panel'],['top','Assembled'],['back','Rear']].map(([k,label])=>`<figure><figcaption>${label}</figcaption><a href="progress/afterhours-${k}.jpg"><img loading="lazy" alt="${label}" src="progress/afterhours-${k}.jpg"></a></figure>`).join('')}</section></details>
+ ${rig?`<div class="demo"><a href="./#highline"><img class="hero" src="progress/highline-hero.jpg" alt="Highline assembly"></a><div><h2>Highline</h2><p>Two CDJ-3000 players and a DJM-A7 share a case. All 254 parts travel with their panels, including 46 front and rear fittings. In Combine, select Whole panel for each unit and check Include front and rear connections.</p><a class="primary" href="./#highline">Open Highline</a> ${link(rig)}</div></div>
+ <nav class="downloads">${['html','json','glb','blend','step','wall.step','display.step'].map((ext,i)=>fileLink('examples/highline.'+ext,['Offline player','Editable design','3D model','Blender','Case STEP','Walls STEP','Screens STEP'][i])).join('')}</nav>
+ <details><summary>Highline · Assembly views</summary><section class="pair">${[['first','Before label clearance'],['surface','Panel'],['top','Assembled'],['back','Rear']].map(([k,label])=>`<figure><figcaption>${label}</figcaption><a href="progress/highline-${k}.jpg"><img loading="lazy" alt="${label}" src="progress/highline-${k}.jpg"></a></figure>`).join('')}</section></details>`:''}
  <h2>Remaining project work</h2><ul>
  <li>Measure and inspect the remaining ${total-matched} entries, including individual components. Check the new parts again in mixed designs.</li>
  <li>Resolve outstanding reference discrepancies and test browser navigation with a physical trackpad. Review saved designs on a second machine.</li>

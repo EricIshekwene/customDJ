@@ -45,7 +45,15 @@ def framing(image, box, density):
     cw, ch = round((CELL - 8) / zoom), round((PHOTO - 4) / zoom)
     x = max(0, min(sw - cw, round((x0 + x1 - cw) * 0.5)))
     y = max(0, min(sh - ch, round((y0 + y1 - ch) * 0.5)))
-    return [x, y, min(sw, x + cw), min(sh, y + ch)]
+    # A wheel can fill the short axis of the original photograph. In that
+    # case keep the computed aspect and centre the image in a wider matte.
+    # Clamping the rectangle shrank the source but left a fixed target
+    # width, turning circular jogs into ovals.
+    if cw > sw:
+        x = (sw - cw) // 2
+    if ch > sh:
+        y = (sh - ch) // 2
+    return [x, y, x + cw, y + ch]
 
 
 def fraction(box):

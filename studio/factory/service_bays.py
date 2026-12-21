@@ -158,6 +158,7 @@ def twelve(dev, c):
 
 
 STEPPED = {
+    "cdj-3000x",
     "cdj-3000",
     "xdj-az",
     "xdj-xz",
@@ -177,7 +178,8 @@ def foot(d, c, x, y):
     if not layers:
         return False
     g = M._Part()
-    for row, stock in zip(layers, [S.rubber, S.mat("Satin alloy", "999b9f", 0.28, 0.78), S.poly]):
+    alloy = S.mat("Turned black alloy", "242426", .32, .72) if d.id == "cdj-3000x" else S.mat("Satin alloy", "999b9f", .28, .78)
+    for row, stock in zip(layers, [S.rubber, alloy, S.poly]):
         a, b = row["z0"], row["z1"]
         r = row.get("dia", row.get("dia0")) / 2
         t = row.get("dia", row.get("dia1")) / 2
@@ -343,7 +345,12 @@ def rear_panel(d, c):
     # A separate upper plate carries legends outside recessed connector bays.
     bay = d.m.get("rear_bay_mm")
     xy = None
-    if d.id == "cdj-3000":
+    if d.id == "cdj-3000x":
+        depth = S.v(d.m["rear_plate_mm"]["recess"])
+        xy = [(42.65,top),(42.65,61.65),(17.1,61.65),(17.1,40),(21.55,31.85),
+              (W-x1,31.85),(W-x1,z0),(W-x0,z0),(W-x0,31.85),(323.05,31.85),
+              (327.5,40),(327.5,61.65),(301.95,61.65),(301.95,top)]
+    elif d.id == "cdj-3000":
         depth = S.v(d.m["rear_plate_mm"]["recess"])
         xy = [
             (49.3, 78.3),

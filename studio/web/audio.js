@@ -1,3 +1,4 @@
+import { sampleBuffer, samplePress, sampleLit, stopSamples } from './sampler.js'
 import { deckAction, deckLit, remember, triggerPad, startLoop } from './actions.js'
 import {
   beginSlip,
@@ -422,6 +423,7 @@ export class DeckEngine {
   }
   mechanicsLayout(parts) {
     const profiles = layoutProfiles(parts)
+    this.trackSearch = parts.some(p => /\.(track_search_(back|fwd)|track_ten)$/.test(p.role))
     this.fxKnob = parts.some((p) => p.role === 'mixer.fx_rotary')
     for (const side of this.sides) {
       const t = this.tracks[side],
@@ -463,12 +465,14 @@ export class DeckEngine {
     const wheel = t.wheel
     // Never integrate beyond the actual track end at the running velocity.
     // The remainder of a long frame is coast, even when the tab was hidden.
-    const end = t.playing && !t.loop && !t.demo ? wheel.timeToEnd(t.rate, t.duration - t.time) : Infinity
+    const phrase = t.sampler?.audio && !t.loop && !t.sampler.muted && t.src?.buffer === t.sampler.audio
+    const end = t.playing && !t.loop && !t.demo && !phrase ? wheel.timeToEnd(t.rate, t.duration - t.time) : Infinity
     const active = Math.min(dt, end)
     const distance = wheel.advance(active, t.playing, t.rate)
     if (dt > active) wheel.advance(dt - active, false, t.rate)
     if (!t.playing && !t.braking) return
     t.time += wheel.analog ? distance : active * t.rate
+    if (phrase) t.time %= t.sampler.audio.duration
     if (dt >= end) t.time = t.duration
     if (t.braking && !wheel.moving) {
       t.braking = false
@@ -479,7 +483,7 @@ export class DeckEngine {
       const end = loopUntil(t)
       if (t.time >= end)
         t.time = t.loopStart + mod(t.time - t.loopStart, Math.max(0.00001, end - t.loopStart))
-    } else if (t.time >= t.duration) {
+    } else if (!phrase && t.time >= t.duration) {
       if (t.demo) t.time %= t.duration
       else {
         t.time = t.duration
@@ -490,6 +494,7 @@ export class DeckEngine {
     }
   }
   _stop(t) {
+    if (t.sampler) stopSamples(t)
     if (t.reverse) reverseOff(t, this.ctx.currentTime)
     t.braking = false
     if (!t.src) return
@@ -514,8 +519,9 @@ export class DeckEngine {
       now = ctx.currentTime
     const src = (t.src = ctx.createBufferSource()),
       gain = (t.gain = ctx.createGain())
-    src.buffer = this._buffer(t)
-    src.loop = t.demo || t.loop
+    const phrase = t.sampler && !t.loop ? sampleBuffer(ctx,t) : null
+    src.buffer = phrase || this._buffer(t)
+    src.loop = !!phrase || t.demo || t.loop
     if (t.loop) {
       src.loopStart = t.loopStart
       src.loopEnd = loopUntil(t)
@@ -528,7 +534,7 @@ export class DeckEngine {
     gain.gain.setValueAtTime(0, now)
     gain.gain.linearRampToValueAtTime(1, now + 0.004)
     t.stamp = now
-    src.start(now, t.time)
+    src.start(now, phrase ? t.time % phrase.duration : t.time)
   }
   async load(side, file) {
     const serial = ++this.requests[side],
@@ -886,6 +892,7 @@ export class DeckEngine {
     if (side) {
       const t = this.tracks[side],
         k = id.split('.')[1]
+      if (k.startsWith('sample_')) return sampleLit(t,k)
       if (k === 'pitch_bend_plus') return t.bendPlus || t.nudge === 1
       if (k === 'pitch_bend_minus') return t.bendMinus || t.nudge === -1
       return deckLit(t, k) || t.wheel.roleLit(k)
@@ -897,7 +904,7 @@ export class DeckEngine {
     this.effects.reset()
     this._mix()
   }
-  press(id) {
+  press(id, fraction = 0.5) {
     if (id === 'mixer.quantize') {
       const next = !this.lit(id)
       for (const side of this.sides) this.tracks[side].quantize = next
@@ -923,11 +930,34 @@ export class DeckEngine {
     }
     const side = this.sides.find((s) => id.startsWith(names[s]))
     if (!side) return false
+    if (id === prefix(side) + 'needle_drop') {
+      if (!Number.isFinite(fraction)) return false
+      this.seek(side, clamp(fraction, 0, 1) * this.tracks[side].duration)
+      return true
+    }
+    if (id === prefix(side) + 'track_ten') return this.requestTrack?.(side, 10) === true
     if (id === prefix(side) + 'load') return this.requestTrack?.(side) === true
+    if (/^deck_(left|right|c|d)\.track_search_(back|fwd)$/.test(id))
+      return this.requestTrack?.(side, id.endsWith('_back') ? -1 : 1) === true
     const k = id.split('.')[1],
       t = this.tracks[side]
     this._clock(t)
+    if (k.startsWith('sample_')) return samplePress(this,side,k)
     if (/^pad_[1-8]$/.test(k)) triggerPad(this, side, t, +k.slice(-1))
+    else if (k === 'time_mode') t.elapsedMode = !t.elapsedMode
+    else if (k === 'tap_bpm') {
+      const now = this.ctx?.currentTime ?? performance.now()/1000
+      const dt = now - (t.lastTap ?? -Infinity)
+      t.lastTap = now
+      if (dt > 2 || dt < .2) t.tapGaps = []
+      else {
+        t.tapGaps = [...(t.tapGaps || []),dt].slice(-7)
+        const average = t.tapGaps.reduce((n,g)=>n+g,0)/t.tapGaps.length
+        this.setBpm(side,60 / average / Math.max(.01,t.rate))
+      }
+    }
+    else if (k === 'search_back' || k === 'search_fwd')
+      this.seek(side, t.time + (k === 'search_back' ? -1 : 1))
     else if (k === 'start_stop') this.toggle(side)
     else if (t.wheel.select(k)) {
       if (!t.wheel.enabled && t.wheel.analog && t.playing) this.toggle(side)
@@ -972,6 +1002,9 @@ export class DeckEngine {
       playing: t.playing,
       bpm: t.rate * t.bpm,
       baseBpm: t.bpm,
+      elapsedMode: !!t.elapsedMode,
+      trackNumber: t.trackNumber || 1,
+      trackCount: t.trackCount || 1,
       time: reverseTime(t, this.ctx?.currentTime ?? 0),
       slipTime: t.reverse ? t.time : (t.shadow?.time ?? null),
       reverse: !!t.reverse,

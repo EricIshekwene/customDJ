@@ -14,9 +14,12 @@ def plate(k, drill=True):
 
         shell(d, arm)
     w, l, h = d.W, d.D, d.t
-    if k == "allen-heath-xone-23c":
+    if k in ("numark-ndx500","allen-heath-xone-23c","cdj-2000nxs2","djs-1000","xdj-1000mk2"):
         contour = d.body["silhouette_top"]
         outline = [(x - w/2, l/2 - y) for x, y in contour["points"]]
+        if k == "xdj-1000mk2":
+            # Bevel returns to the upper casting 8.3 mm behind the front edge.
+            outline = [*outline[:3], (w/2-2.2, 8.3-l/2), (-w/2+2.2, 8.3-l/2), outline[-1]]
         p = cq.Workplane("XY").polyline(outline).close().extrude(-h).edges("|Z").fillet(d.radius)
     elif k == "opus-quad":
         outline = [
@@ -41,7 +44,7 @@ def plate(k, drill=True):
     assert blank.isValid() and len(blank.Solids()) == 1
     # The exposed top headphone pair needs a through bore in both the
     # render stock and mounting study. io_housing clears the shell below it.
-    if k in ("djm-v10", "djm-v10-lf", "allen-heath-xone-92-mk2", "playdifferently-model-1"):
+    if k in ("djm-v10", "djm-v10-lf", "allen-heath-xone-92-mk2", "allen-heath-xone-px5", "playdifferently-model-1"):
         for jack in d.deck:
             if not jack["style"].startswith("jack_"):
                 continue
@@ -84,7 +87,9 @@ def plate(k, drill=True):
         if (
             not (0 < x < w and 0 < y < l)
             or c.get("base_z", 0)
-            or k == "cdj-3000x" and c.get("section") in ("hood", "wing")
+            or k=="denon-dj-lc6000-prime" and c.get("section")=="screen_panel"
+            or k=="xdj-700" and c.get("section")=="hood"
+            or k in ("cdj-3000x","cdj-2000nxs2","djs-1000","xdj-1000mk2") and c.get("section") in ("hood", "wing")
             or k == "cdj-3000"
             and y < 124.7
             or k == "opus-quad"

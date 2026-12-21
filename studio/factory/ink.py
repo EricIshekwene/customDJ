@@ -344,6 +344,12 @@ def _special_mark(d, mark, img, s, draw, P, ink):
 
 
 def plate(d):
+    if d.id == "denon-dj-lc6000-prime":
+        import lc6000
+        return lc6000.plate(d)
+    if d.id=="xdj-700":
+        import xdj700
+        return xdj700.plate(d)
     W, D = d.W, d.D
     hint = d.body.get("engine") or {}
     tone = color(hint.get("top_color"), "#26262a")
@@ -418,7 +424,19 @@ def plate(d):
         panel=next(p["rect"] for p in d.body["modules"] if p["id"]=="mixer")
         for x in panel[::2]:
             segment(x,panel[1]+1,x,panel[3]-1,"#0b0b0e",.61)
+    if d.id=='numark-ndx500':
+        import ndx
+        ndx.art(d,draw,s)
     mixer250.pattern(d,draw,s)
+    if d.id == "djs-1000":
+        import djs
+        djs.plate(draw,s)
+    if d.id == "xdj-1000mk2":
+        import xdj1000
+        xdj1000.plate(draw,s)
+    if d.id == "cdj-2000nxs2":
+        import nxs
+        nxs.plate(draw,s)
     marks=d.data["top_panel"].get("panels_and_prints",[]) or []
     import review_fit, turntable_review, mk3_review
     marks = review_fit.panels(d, marks)
@@ -546,8 +564,16 @@ def plate(d):
     if d.id == "cdj-3000x":
         import cdjx
         cdjx.plate(draw, s)
+    if d.id == "sc6000m-prime":
+        import sc6m
+        sc6m.graphics(draw, s)
+    if d.id == "sc5000-prime":
+        import sc5
+        sc5.graphics(draw,s)
     for c in review_fit.controls(d, d.deck):
-        if d.id == "cdj-3000x":
+        if d.id in ("sc6000m-prime", "sc5000-prime"):
+            continue
+        if d.id in ("cdj-3000x","cdj-2000nxs2","djs-1000","xdj-1000mk2"):
             continue
         if mk3_review.print_control(d, c, text, segment, white, dim):
             continue

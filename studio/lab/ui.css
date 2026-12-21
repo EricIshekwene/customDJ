@@ -311,3 +311,18 @@ svg.plan-preview{height:auto;stroke:none;aspect-ratio:auto}
 .archiveIntro{grid-column:1/-1;padding:12px 14px;border-radius:11px;background:#eef3fd;color:#214176}
 .archiveIntro p{margin:5px 0 0;color:#445575}
 #results.tiles .choice:disabled{opacity:.62}
+.mapLaunch,.mapBar,.mapActions{display:flex;gap:10px;align-items:center}
+.mapLaunch input,.mapBar select:first-of-type,.mapActions>div{flex:1;min-width:0}
+.mapLaunch .primary,.mapActions button,.mapBar a{white-space:nowrap;flex:none}
+.mapBar select{width:auto;min-width:0}
+.mapBar a{color:var(--blue);font-size:13px}
+.mapStage{position:relative;margin:12px 0;background:#e9edf2;overflow:hidden;border-radius:12px;height:clamp(210px,43dvh,540px)}
+#mapView{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#mapView:active{cursor:grabbing}
+.mapZoom{position:absolute;right:8px;bottom:8px;display:flex;border:1px solid #ccd2db;border-radius:9px;background:#fffffff2}
+.mapZoom button{font-size:17px;min-width:34px;padding:7px}
+#mapFit{font-size:12px}
+.mapActions{min-height:58px;margin:10px 0}
+.mapActions strong{font-size:15px}
+.mapActions p{font-size:13px;color:#555e70;margin:4px 0;overflow-wrap:anywhere}
+@media(max-width:550px){.mapLaunch{flex-direction:column;align-items:stretch}.mapBar{flex-wrap:wrap}.mapBar select:first-of-type{min-width:45%}.mapStage{height:34dvh}.mapActions{flex-wrap:wrap}}

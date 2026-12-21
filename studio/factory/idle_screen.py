@@ -6,6 +6,15 @@ import io, subprocess
 from PIL import Image
 
 SCREENS = {
+    "sc5000-prime": "screen_panel.touchscreen",
+    "denon-dj-lc6000-prime":"deck.jog",
+    "sc6000m-prime": "screen_panel.touchscreen",
+    "djs-1000": "hood.display",
+    "xdj-1000mk2": "hood.display",
+    "xdj-700":"hood.display",
+    "numark-ndx500":"deck.display",
+    "allen-heath-xone-px5": "mixer.fx_screen",
+    "cdj-3000x": "hood.display",
     "alphatheta-euphonia": "mixer.fx_meter",
     "djm-v10": "mixer.fx_screen",
     "djm-v10-lf": "mixer.fx_screen",
@@ -28,6 +37,8 @@ def _preview(device, key, w, d):
 
 
 def draw(device, q, width_mm, depth_mm):
+    if device == "sc5000-prime" and q["id"] == "deck.jog":
+        return _preview(device, q["id"], width_mm, depth_mm)
     if SCREENS.get(device) != q["id"]:
         return None
     return _preview(device, q["id"], width_mm, depth_mm)

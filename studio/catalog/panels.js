@@ -4,12 +4,20 @@ import { wallFaces, wallFrame, wallOpening, wallPoint } from './walls.js'
 // These are envelopes for independent, flat plate studies, not hinge designs.
 // [rear Y, front Y, tilt, left X, right X, source control group]
 const pods = {
+  'denon-dj-lc6000-prime': [0,63.58,19.05,0,319.5,/^screen_panel\./],
+  'xdj-700': [4.92, 114.46, 9.04, 0, 238, /^hood\./],
+  'djs-1000': [-8.08,98.72,11.665418,39.73,280.53,/^(hood|wing)\./],
+  'xdj-1000mk2': [-12.76,96.95,11.34,20.05,284.91,/^(hood|wing)\./],
+  'cdj-2000nxs2': [-9.9,120.88,11.03,44.5,275.5,/^(hood|wing)\./],
+  'cdj-3000x': [-60.6, 120.2, 12.6, 42.65, 301.95, /^(hood|wing)\./],
   'cdj-3000': [-21, 117.3, 11.7, 49.4, 279.5, /^(hood|wing)\./],
   'opus-quad': [-67.31, 95.15, 14, 290.84, 634.84, /^screen\./],
   'prime-2': [-35.47, 77.06, 19.8, 232.5, 412.2, /^screen\.touchscreen$/],
   'prime-4-plus': [-43.9, 90.7, 32, 244.34, 484.14, /^screen\.touchscreen$/],
   'sc-live-2': [-48.4, 72, 19.7, 195.59, 456.09, /^screen_pod\./],
   'sc-live-4': [-50.3, 70.2, 19, 229.1, 489.6, /^screen_pod\./],
+  'sc5000-prime': [0, 129.59, 18.67, 0, 320, /^screen_panel\./],
+  'sc6000m-prime': [0, 174.47, 18.76, 0, 319.5, /^screen_panel\./],
   'sc6000-prime': [0, 174.45, 18.35, 0, 319.5, /^screen_panel\./],
   'xdj-az': [-54.5, 123.49, 13.995, 302, 594, /^(screen|browse)\./],
   'xdj-rx3': [-88.45, 82.85, 12.8, 237.87, 489.6, /^(screen|browse)\./],
@@ -273,7 +281,7 @@ export function planOpenings(build, cut) {
           )
         : source.device === 'cdj-3000'
           ? 311.6
-          : right
+          : source.device === 'cdj-3000x' ? 332.3 : right
     const width = mm(edge - left)
     auxiliary.push({
       id: anchor.extra ? anchor.id : 'display',

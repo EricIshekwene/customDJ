@@ -1,3 +1,4 @@
+import {joinedCase} from './rack.js'
 // Reference designs use the same public composition and validation as the UI.
 import {compose,compile,validate,mapping,addPart,editPart,defaults} from './project.js'
 import {checkLayout} from '../catalog/fit.js'
@@ -6,6 +7,7 @@ import {openings} from './plate.js'
 const whole=(device,side='')=>({device,section:'Whole panel',side})
 const wing=(device,side)=>({device,section:['L','C'].includes(side)?'Left deck':'Right deck',side})
 export const editions=[
+ ['highline','Highline','Two full CDJ-3000 players surround a DJM-A7, with all three connector panels.'],
  ['afterhours','Afterhours','FLX4 decks, a DJM-450 mixer and DJM-250MK2 connections on a patterned panel.'],
  ['studio-mix','Studio Mix','Motorized Performer decks, FLX4 transport, S11 mixer and two CDJ-3000 displays.'],
  ['vinyl-pair','Vinyl pair','Two PLX-1000 turntables and the Seventy mixer. Switch to Play to put the records on.'],
@@ -15,6 +17,13 @@ export const editions=[
 export function edition(db,id){
  const [key,name]=editions.find(a=>a[0]===id)||[]
  if(!key)throw Error('Choose an edition')
+ if(id==='highline'){
+   const c=joinedCase(db,[whole('cdj-3000','L'),whole('djm-a7'),whole('cdj-3000','R')])
+   c.name=name
+   c.finish='Pine'
+   c.look={...defaults,coat:'Brushed alloy',pattern:'Diagonal',accent:'#c8f7db',scale:1.75,inscription:'HIGHLINE'}
+   return c
+ }
  const vinyl=id==='vinyl-pair',quad=id==='four-decks'
  const late=id==='afterhours'
  const parts=late?[wing('ddj-flx4','L'),whole('djm-450'),wing('ddj-flx4','R')]:vinyl?[whole('plx-1000','L'),whole('rane-seventy'),whole('plx-1000','R')]:

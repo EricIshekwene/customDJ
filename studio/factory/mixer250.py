@@ -9,7 +9,7 @@ V10 = ('djm-v10', 'djm-v10-lf')
 EUPHONIA = 'alphatheta-euphonia'
 MODEL1 = 'playdifferently-model-1'
 XONE23 = "allen-heath-xone-23c"
-XONE = ('allen-heath-xone-92-mk2',)
+XONE = ('allen-heath-xone-92-mk2', 'allen-heath-xone-px5')
 MODELS = {*XONE, XONE23, MODEL1, EUPHONIA, *V10, 'djm-250mk2', 'djm-450', 'djm-a7', 'djm-750mk2'}
 
 
@@ -20,9 +20,15 @@ def deck(dev, case):
     if dev.id == EUPHONIA:
         import euphonia
         euphonia.bridge(dev,case)
+    if dev.id == 'allen-heath-xone-px5':
+        import px5
+        px5.vents(dev, case)
     if dev.id in MODELS:
         for x, y in dev.data['top_panel'].get('screws', []):
-            S.screw(case, x - dev.W / 2, dev.D / 2 - y, 0, 3.15)
+            if dev.id == 'allen-heath-xone-px5':
+                px5.fastener(case,x-dev.W/2,dev.D/2-y)
+            else:
+                S.screw(case, x - dev.W / 2, dev.D / 2 - y, 0, 3.15)
         for face, angle in [('front',0),('rear',tau/2),('right',tau/4),('left',-tau/4)]:
             if dev.id not in (*XONE, MODEL1, EUPHONIA, *V10, 'djm-250mk2', 'djm-450', 'djm-a7', 'djm-750mk2'):
                 break
@@ -36,6 +42,9 @@ def deck(dev, case):
 
 
 def pattern(dev, draw, s):
+    if dev.id == 'allen-heath-xone-px5':
+        import px5
+        px5.art(draw,s)
     if dev.id == XONE23:
         import mixer23
         mixer23.art(dev, draw, s)
@@ -69,7 +78,7 @@ def pattern(dev, draw, s):
 
 
 def wall(dev, which, draw, s, lettering, xy):
-    if dev.id not in MODELS:
+    if dev.id not in MODELS and dev.id!="numark-ndx500":
         return False
     data = (dev.data.get(which+'_panel') or {}).get('wall_ink')
     if not data:

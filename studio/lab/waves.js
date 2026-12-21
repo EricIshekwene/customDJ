@@ -68,3 +68,32 @@ export function mixerDisplay(canvas,engine){
  c.fillStyle='#84ccfa';c.font='bold 26px sans-serif';c.fillText('CHANNEL FX',240,570)
  c.restore()
 }
+
+// The NXS2 hub is a segmented position display in a fixed circular window.
+// Its dark sector follows the playing position. The red index stays at the cue.
+export function nxsJog(canvas,engine,side){
+ const t=engine.state(side),c=canvas.getContext('2d'),tau=Math.PI*2
+ c.save();c.scale(canvas.width/360,canvas.height/360);c.translate(180,180)
+ c.fillStyle='#030407';c.fillRect(-180,-180,360,360)
+ const segments=(n,r,width,angle,span,ink)=>{
+   c.save();c.rotate(angle)
+   c.fillStyle=ink
+   for(let i=0;i<n;i++){
+     if(i>=span)c.fillRect(-width/2,-r,width,69)
+     c.rotate(tau/n)
+   }
+   c.restore()
+ }
+ segments(144,177,3.25,t.time*tau/1.8-tau*3/144,6,t.held?'#65beff':'#edeef0')
+ c.save();c.rotate(t.cue*tau/1.8);c.fillStyle='#ff3939'
+ for(const x of [-6,2])c.fillRect(x,-104,4,23)
+ c.restore()
+ c.lineWidth=7;c.strokeStyle=t.loop?'#ffe882':'#eceff4'
+ for(let i=0;i<12;i++)for(const r of [55,69]){
+   c.beginPath();c.arc(0,0,r,i*tau/12+.033,(i+1)*tau/12-.033);c.stroke()
+ }
+ c.beginPath();c.arc(0,0,44,0,tau);c.fillStyle=t.held?'#1787da':'#456d9b';c.fill()
+ c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff'
+ c.font='italic bold 21px sans-serif';c.fillText(t.reverse?'REV':t.slip?'SLIP':'Vinyl',0,2)
+ c.restore()
+}

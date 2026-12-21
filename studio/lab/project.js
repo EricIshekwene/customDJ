@@ -19,11 +19,20 @@ export const bankRole=(r,banks)=>{
 }
 const deckFunctions={speed_33:'33⅓ rpm',speed_45:'45 rpm',motor:'Motor power',motor_off:'Motor stop',brake:'Brake time',brake_step:'Change brake time',start_stop:'Play / pause',cue:'Cue',pitch_fader:'Tempo',jog:'Jog',sync:'Sync',loop_on:'Loop',loop_half:'Half loop',loop_double:'Double loop',beat_jump_back:'Beat back',beat_jump_fwd:'Beat forward',range:'Range',pitch_bend_minus:'Bend −',pitch_bend_plus:'Bend +',screen:'Track screen',pads:'Pad screen'}
 Object.assign(deckFunctions,{
+ needle_drop:'Needle drop',
+ search_back:'Seek back 1 second',search_fwd:'Seek forward 1 second',
+ track_ten:'Skip ten local tracks',time_mode:'Elapsed or remaining',tap_bpm:'Tap tempo',
+ track_search_back:'Previous local track',track_search_fwd:'Next local track',
  load:'Load local track',loop_in:'Loop in / halve',loop_out:'Loop out / double',beat_loop_4:'4 beat loop',beat_loop_8:'8 beat loop',
  slip:'Slip',slip_reverse:'Slip reverse',quantize:'Quantize',tempo_reset:'Tempo reset',jog_feel:'Jog weight',
  call_back:'Previous cue / loop',call_fwd:'Next cue / loop',memory:'Store cue / loop',delete_memory:'Delete memory',
  hot_cue:'Hot cue mode',beat_jump_mode:'Beat jump mode',page_back:'Previous pad page',page_fwd:'Next pad page',
 })
+Object.assign(deckFunctions,{sample_record:'Record step',sample_stop:'Stop pattern',sample_mute:'Mute pattern'})
+for(let i=1;i<=16;i++){
+ deckFunctions['sample_hit_'+i]='Trigger slice '+i
+ deckFunctions['sample_step_'+i]='Sequence step '+i
+}
 for(let i=1;i<=8;i++)deckFunctions['pad_'+i]='Hot cue '+i
 export const roles={'':'Visual only','mixer.main_level':'Master level','mixer.crossfader':'Crossfader','mixer.screen':'Mixer display'}
 for(const [i,s] of sides.entries()){
@@ -56,10 +65,12 @@ function loopSwitch(p){
    src.device==='opus-quad'&&src.type==='knob'&&src.id.endsWith('.beat_loop')
 }
 export function validRoles(p){
- const allowed=r=>!r||r.endsWith('.loop_on')&&loopSwitch(p)||r.endsWith('.motor')&&/knob|switch/.test(p.type)||(/jog_wheel|^jog$|turntable_platter|^platter$/.test(p.type)?r.endsWith('.jog'):
+ const src=p.src||p
+ const browse=src.device==='denon-dj-lc6000-prime'&&src.id==='screen_panel.browse'||src.device==='numark-ndx500'&&src.id==='media.track'||['sc6000m-prime','sc5000-prime'].includes(src.device)&&src.id==='screen_panel.browse'
+ const allowed=r=>!r||r.endsWith('.needle_drop')&&p.type==='touch_strip'||browse&&/\.(load|track_ten)$/.test(r)||r.endsWith('.loop_on')&&loopSwitch(p)||r.endsWith('.motor')&&/knob|switch/.test(p.type)||(/jog_wheel|^jog$|turntable_platter|^platter$/.test(p.type)?r.endsWith('.jog'):
  /display|screen/.test(p.type)?/screen$|\.pads$/.test(r):
  /fader|knob|encoder|rotary|touch_strip|joystick/.test(p.type)?continuous(r):
- /button|pad|switch|lever|key|paddle/.test(p.type)?!continuous(r)&&!/(jog|screen|\.pads)$/.test(r):false)
+ /button|pad|switch|lever|key|paddle/.test(p.type)?!continuous(r)&&!/(needle_drop|jog|screen|\.pads)$/.test(r):false)
  return Object.entries(roles).filter(([r])=>allowed(r))
 }
 // The first headphone bus is routable. Preserve secondary headphone
@@ -95,6 +106,34 @@ export function mapping(p,d,forced){
  const use=prefix(side)
  if((k==='front.brake'&&d.id==='plx-crss12')||k==='motor.brake')return prefix(forced||'L')+(k==='motor.brake'?'brake':'brake_step')
  if(/^(?:deck(?:_left|_right)?\.speed_|transport\.rpm_)(33|45)$/.test(k))return use+'speed_'+k.slice(-2)
+ if(d.id==='denon-dj-lc6000-prime'){
+   const role={'screen_panel.needle':'needle_drop','screen_panel.browse':'load',
+     'deck.censor':'slip_reverse','deck.param_left':'page_back','deck.param_right':'page_fwd',
+     'deck.track_skip_back':'track_search_back','deck.track_skip_fwd':'track_search_fwd'}[k]
+   if(role)return use+role
+ }
+ if(d.id==='numark-ndx500'){
+   const role={'media.track':'track_ten','mode.time':'time_mode','deck.tap':'tap_bpm','deck.reverse':'slip_reverse'}[k]
+   if(role)return use+role
+ }
+ if(d.id==='djs-1000'){
+   if(k.startsWith('pads.'))return use+'sample_hit_'+tail
+   if(k.startsWith('steps.'))return use+'sample_step_'+tail
+   const deck={'hood.display':'screen','hood.sampling':'load','transport.play':'start_stop',
+     'transport.stop':'sample_stop','transport.rec':'sample_record','mode.mute':'sample_mute',
+     'tempo.fader':'pitch_fader','tempo.range':'range','tempo.reset':'tempo_reset','tempo.sync':'sync',
+     'tempo.nudge_plus':'pitch_bend_plus','tempo.nudge_minus':'pitch_bend_minus'}[k]
+   if(deck)return use+deck
+   return {'fx.depth':'mixer.fx_depth','fx.on':'mixer.fx_on','hood.fx':'mixer.fx_select','front.level':'mixer.cue_level'}[k]||''
+ }
+ if(['sc6000m-prime','sc5000-prime'].includes(d.id)){
+   if(k==='screen_panel.browse')return use+'load'
+   if(k==='deck.track_skip_back'||k==='deck.track_skip_fwd')return use+tail.replace('skip','search')
+   if(k==='deck.stop_time'&&d.id==='sc6000m-prime')return use+'brake'
+   if(k==='deck.wheel_adjust'&&d.id==='sc5000-prime')return use+'jog_feel'
+   if(k==='deck.censor')return use+'slip_reverse'
+   if(/^deck\.param_(left|right)$/.test(k))return use+(tail==='param_left'?'page_back':'page_fwd')
+ }
  if(k==='deck.motor_off')return use+'motor_off'
  if(k==='transport.motor'||k==='deck.motor'||k==='deck.power'&&d.kind==='turntable')return use+'motor'
  const xf=k.match(/^(?:(?:front|mixer)\.xf_assign_(?:ch)?([1-4])|(?:mixer\.)?ch([1-4])\.xf_assign)$/)
@@ -109,6 +148,16 @@ export function mapping(p,d,forced){
    if(k==='fx.beat_fx_select')return 'mixer.fx_rotary'
    if(k==='fx.beat_fx_ch')return 'mixer.fx_route'
  }
+ if(['cdj-3000x','cdj-2000nxs2','xdj-1000mk2','xdj-700'].includes(d.id)&&/^transport\.(track_)?search_(back|fwd)$/.test(k))return use+tail
+ if(d.id==='cdj-3000x'||['cdj-2000nxs2','xdj-1000mk2'].includes(d.id)){
+   if(['cdj-2000nxs2','xdj-1000mk2'].includes(d.id)){
+     if(k==='hood.quantize')return use+'quantize'
+     if(k==='right.jog_adjust')return use+'jog_feel'
+   }
+   const action={'right.vinyl_speed':'brake','right.cue_loop_call_back':'call_back','right.cue_loop_call_fwd':'call_fwd',
+     'right.memory':'memory','right.delete':'delete_memory','right.tempo_reset':'tempo_reset','transport.direction':'slip_reverse'}[k]
+   if(action)return use+action
+ }
  if(t==='knob'&&tail==='jog_feel')return use+'jog_feel'
  if(t==='button'){
    if(['rane-performer','rane-four','djm-s11'].includes(d.id)&&explicit){
@@ -116,7 +165,7 @@ export function mapping(p,d,forced){
      if(tail==='mode_hot_cue'||tail==='pad_mode_1')return use+'hot_cue'
      if(tail==='censor')return use+'slip_reverse'
    }
-   if((explicit&&tail==='load')||(d.id==='cdj-3000'&&k==='hood.browse'))return use+'load'
+   if((explicit&&tail==='load')||(['cdj-3000','cdj-3000x','cdj-2000nxs2','xdj-1000mk2'].includes(d.id)&&k==='hood.browse'))return use+'load'
    if(k==='screen.deck_quantize')return 'mixer.quantize'
    if(k==='loop.in'||k==='loop.out')return use+'loop_'+tail
    if(k==='loop.beat4'||k==='loop.beat8')return use+'beat_loop_'+tail.at(-1)
@@ -356,7 +405,17 @@ export function groups(d){
  const pads=top.filter(p=>/performance_pad/.test(p.type))
  const faders=top.filter(p=>/^channel_fader$|^crossfader$/.test(p.type))
  const options={'Whole panel':top,'Left deck':left,'Mixer':left.length&&right.length?middle:[],'Right deck':right,'Pad bank':pads.filter(p=>p.x<d.width/2),'Fader bank':faders}
- if(d.id==='cdj-3000')options['Display and browse controls']=top.filter(p=>/^(hood|wing)\./.test(p.id))
+ if(['sc6000m-prime','sc5000-prime'].includes(d.id)){
+   options['Pad bank']=pads
+   options['Display and browse controls']=top.filter(p=>p.section==='screen_panel')
+   options[d.id==='sc6000m-prime'?'Motorized deck':'Jog deck']=top.filter(p=>p.section==='deck')
+ }
+ if(d.id==='denon-dj-lc6000-prime'){
+   options['Pad bank']=pads
+   options['Needle drop and browse']=top.filter(p=>p.section==='screen_panel')
+   options['Capacitive deck']=top.filter(p=>p.section==='deck')
+ }
+ if(['cdj-3000','cdj-3000x','cdj-2000nxs2','djs-1000','xdj-1000mk2','xdj-700'].includes(d.id))options['Display and browse controls']=top.filter(p=>/^(hood|wing)\./.test(p.id))
  for(let i=1;i<=4;i++){
    const strip=top.filter(p=>{
      const r=mapping(p,d)

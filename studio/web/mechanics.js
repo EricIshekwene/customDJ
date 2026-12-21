@@ -29,6 +29,7 @@ export function wheelProfile(part) {
   const powered = poweredPart(p)
   const [start, brake, source] = profileData[device] ?? [0.15, 0.24, 'est']
   const ranges =
+    device === 'numark-ndx500' ? [.04,.08,.16,1] :
     analog || device === 'rane-twelve-mkii' || device === 'ddj-rev7'
       ? device === 'audio-technica-at-lp140xp'
         ? [0.08, 0.16, 0.24]

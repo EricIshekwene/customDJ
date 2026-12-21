@@ -1,3 +1,6 @@
+import {motorTouch} from '../web/sc6m.js'
+import {sampleTouch} from '../web/sampler.js'
+import {compactTouch} from '../web/compact-player.js'
 import {softboxAngle} from './photo-light.js'
 import {photograph} from './contact.js'
 import {sectorKey} from './sectors.js'
@@ -206,10 +209,26 @@ export function createStage(db,engine,api){
    // This works with a raised screen viewed from either side of the case.
    const hit=ray.intersectObject(target.o,true).find(h=>h.uv&&h.object.material?.emissiveMap?.isCanvasTexture)
    if(!hit)return false
+   if(['sc6000m-prime','sc5000-prime'].includes(target.p.src.device)){
+     const acted=motorTouch(engine,side,hit.uv.x,hit.uv.y)
+     if(acted)changed()
+     return acted
+   }
+   if(target.p.src.device==='djs-1000'){
+     const acted=sampleTouch(engine,side,hit.uv.x,hit.uv.y)
+     if(acted)changed()
+     return acted
+   }
+   if(['xdj-700','xdj-1000mk2'].includes(target.p.src.device)){
+     const acted=compactTouch(engine,side,hit.uv.x,hit.uv.y)
+     if(acted)changed()
+     return acted
+   }
    const t=engine.state(side),{x,y}=hit.uv
    if(x<.02||x>.98||y<.18||y>.96)return false
    const fraction=clamp((x*800-18)/764,0,1)
-   if(y>.76)engine.seek(side,fraction*t.duration)
+   const overview=target.p.src.device==='cdj-3000x'?.812:.76
+   if(y>=overview)engine.seek(side,fraction*t.duration)
    else if(y<.61)engine.seek(side,t.time+(fraction-.5)*Math.min(8,t.duration))
    else return false
    changed()
@@ -386,9 +405,18 @@ export function createStage(db,engine,api){
   cancel()
   if(held||moved||kind==='jog'||kind==='pan'||kind==='adjust')return
   if(kind==='press'){
+   if(role.endsWith('.needle_drop')){
+     cursor(e)
+     const hit=ray.intersectObject(target.o,true)[0]
+     if(!hit)return
+     const x=target.o.worldToLocal(hit.point.clone()).x
+     const span=target.p.w*(target.p.src.device==='denon-dj-lc6000-prime'?114/135:1)
+     engine.press(role,.5+x/span)
+     changed();return
+   }
    if(target.toggleLamp&&!role){api.toast(target.toggleLamp()?'Stylus light raised':'Stylus light lowered');changed();return}
-   if(role.endsWith('.screen')&&role!=='mixer.screen'&&target.p.src.id==='hood.display'&&target.p.src.device==='cdj-3000'){
-     if(!seekDisplay(e,target,sideOf(role)))api.toast('Click a waveform to seek · Overview below')
+   if(role.endsWith('.screen')&&role!=='mixer.screen'&&((['sc6000m-prime','sc5000-prime'].includes(target.p.src.device)&&target.p.src.id==='screen_panel.touchscreen')||(target.p.src.id==='hood.display'&&['cdj-3000','cdj-3000x','cdj-2000nxs2','djs-1000','xdj-1000mk2','xdj-700'].includes(target.p.src.device)))){
+     if(!seekDisplay(e,target,sideOf(role)))api.toast(target.p.src.device==='djs-1000'?'Tap a slice in the sample grid':'Click a waveform to seek · Overview below')
      return
    }
    if(/(\.screen|\.pads)$/.test(role)){api.toast('Live display · Use the deck controls to change it');return}

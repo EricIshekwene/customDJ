@@ -1,0 +1,3 @@
+# Open measurements and behavior
+
+The switch travel, underside draft, drive depth, diffuser shape, panel thickness, rib profile, lens thickness, foot depth coordinates and pitch end stops remain estimates. This is an exterior assembly. Boards, internal drive transport, firmware, USB communication and electrical clearance were not reproduced. Artwork excludes maker marks. The idle lamps show representative states. The rotary press advances ten local tracks, and reverse uses the shared momentary slip behavior. CD programming, optical eject, key lock, firmware modes and unassigned switches are visual only.

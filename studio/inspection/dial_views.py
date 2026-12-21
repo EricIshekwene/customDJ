@@ -68,6 +68,9 @@ def stage(model, args):
 
 def groups(dev, items, mode):
     if mode == "transport":
+        single = [name for name in ("transport.cue", "transport.play", "deck.cue", "deck.play_pause") if name in items]
+        if single:
+            yield "transport", single, 53
         for side in ("left","right"):
             keys = [f"deck_{side}.{key}" for key in ("cue","play","play_pause") if f"deck_{side}.{key}" in items]
             if keys:

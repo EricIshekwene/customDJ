@@ -198,7 +198,7 @@ def step(p, q, w, d, h):
     framed = q["style"] == "framed"
     color = q.get("light", "#ececec")
     sign = -1 if q["cap_icon"] == "arrow_left" else 1
-    size = (3.17, 2.57) if S.dev.id == "cdj-3000" else (3.0, 2.25)
+    size = (3.17, 2.57) if S.dev.id in ("cdj-3000", "cdj-3000x") else (3.0, 2.25)
     base = "#19191c" if framed else q["cap_color"]
     guide = S.gel(color) if framed else S.poly
     tw, td = w - 1.3, d - 1.3

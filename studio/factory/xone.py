@@ -31,7 +31,7 @@ def scales(dev, draw, s):
             for i in range(3):
                 u=x-3.6+i*3.6
                 draw.line([(s*(u-1),s*(y+10)),(s*u,s*(y+9)),(s*(u+1),s*(y+8-i*.32))],color,3)
-        elif style != 'output':
+        elif style not in ('output','px_interval'):
             for j in range(9):
                 a = radians(j*33-132)
                 draw.line([((x+t*sin(a))*s,(y-t*cos(a))*s) for t in [r+.41,r+1.84]],
@@ -68,6 +68,10 @@ def part(dev,p,c,w,d,h):
         else:
             return False
         return True
+    if dev.id == 'allen-heath-xone-px5':
+        import px5
+        if px5.component(p,c,w,d,h):
+            return True
     if style.startswith('jack_'):
         S.io_housing.phone(p,c,w,h)
         return True
@@ -118,7 +122,7 @@ def part(dev,p,c,w,d,h):
             S.tube(p,0,0,.01,r-.35,r+.27,.25,S.recess,60,'Actuator seat')
         S.cyl(p,0,0,.01,r,h-.01,S.poly,.73,72,'Round actuator')
         return True
-    if c['type'] != 'knob':
+    if c['type'] not in ('knob','rotary_switch','encoder'):
         return False
     r = w/2
     grip = S.mat('Xone charcoal rubber','1e1e24',.51,.03)
@@ -130,10 +134,16 @@ def part(dev,p,c,w,d,h):
         g.turn([(r*.91,1.86),(r*.94,2.18),(r*.93,2.92),(r*.86,h-1.05),
                 (r*.84,h-.51),(r*.789,h-.15),(r*.75,h-.04)],
                grip,96,seal=True,warp=ripple)
+        if style == 'px_select':
+            return g
+        line = S.ice
+        if style in ('px_level','px_focus','px_decay','px_interval'):
+            color = dict(px_level='42e8de', px_focus='56e4a1', px_decay='fa2f44', px_interval='fafafa')
+            line = S.mat('Illuminated index '+style, color[style],.27,.06,.53)
         g.mould([(1.11,r*.915,h-.42),(1.12,r*.89,h-.064),(.93,r*.85,h)],
-                S.ice,.21,offset=(0,r*.421,0))
+                line,.21,offset=(0,r*.421,0))
         g.mould([(1.02,r*.18,1.84),(1,r*.165,h-.26)],
-                S.ice,.165,offset=(0,r*.833,0))
+                line,.165,offset=(0,r*.833,0))
         return g
     S.turn(p,'Rubber dial '+style,('Xone',style,r,h),shape)
     return True

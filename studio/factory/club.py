@@ -96,7 +96,15 @@ def idle(kind, channel=0):
 def pixels(p, q, w, d, loc, kind):
     n = "Pixels:" + q["id"]
     channel = int(S.dev.id == "traktor-s4-mk3" and q["id"] == "deck_right.display")
-    a = S.mat("Display • " + q["id"], r=0.21, m=0.02, glow=0.54, image=lambda: idle(kind, channel))
+    def artwork():
+        if S.dev.id in ("cdj-2000nxs2","djs-1000","xdj-1000mk2"):
+            import idle_screen
+            return idle_screen._preview(S.dev.id,q['id'],w,d)
+        if S.dev.id in ("cdj-3000x","xdj-700") and kind == "deck":
+            import idle_screen
+            return idle_screen.draw(S.dev.id, q, w, d)
+        return idle(kind, channel)
+    a = S.mat("Display • " + q["id"], r=0.21, m=0.02, glow=0.54, image=artwork)
     g = M._Part()
     xy = (
         [(w * 0.5 * cos(i * tau / 128), d * 0.5 * sin(i * tau / 128), 0) for i in range(128)]
@@ -133,6 +141,9 @@ def display(p, q, w, d, mixer):
         p, x, y, 0.45, scr["w"] + 1.88, scr["d"] + 1.88, 0.145, S.recess, 0.75, 0.055, "Display gasket"
     )
     pixels(p, q, scr["w"], scr["d"], (x, y, 0.61), "mixer" if mixer else "deck")
+    if S.dev.id in ("cdj-3000x","cdj-2000nxs2","djs-1000","xdj-1000mk2"):
+        import cdjx
+        cdjx.glass(p, q, w, d)
 
 
 def jog(p, q):
@@ -142,7 +153,11 @@ def jog(p, q):
     seat = q["recess_dia"] / 2
     hub = q["display_window"]["dark_disc_dia"] / 2
     dis = q["display_dia"] / 2
-    S.tube(p, 0, 0, 0.013, r - 0.32, seat, 0.36, S.steel, 176, "Jog recess")
+    if S.dev.id == "cdj-3000x":
+        import cdjx
+        cdjx.recess(p, r, seat)
+    else:
+        S.tube(p, 0, 0, 0.013, r - 0.32, seat, 0.36, S.black if S.dev.id=="xdj-1000mk2" else S.steel, 176, "Jog recess")
     S.tube(p, 0, 0, 0.32, r - 0.52, r + 0.98, 0.22, S.recess, 176, "Suspension")
     rotor = S.holder("Rotor:" + q["id"], p)
     # Twenty-four ellipsoidal finger cups milled into the frustum.
@@ -188,12 +203,17 @@ def jog(p, q):
     )
     acrylic = S.mat("Piano acrylic", "151619", 0.23, 0.35)
     stations = [(top - 1.21, h - 1.7), (top - 1.15, h - 0.49), (top - 1.61, h - 0.06)]
+    groove = .058 if S.dev.id == "cdj-3000x" else .016
     for i in range(60):
         a = top - 1.91 - (top - hub - 2.7) * i / 60
-        stations.extend([(a, h), (a - 0.18, h - 0.016), (a - 0.37, h)])
+        stations.extend([(a, h), (a - 0.18, h - groove), (a - 0.37, h)])
     stations.extend([(hub + 0.43, h - 0.02), (hub + 0.18, h - 0.26), (hub + 0.18, h - 1.88)])
     g.turn(stations, acrylic, 176, ring=True)
     S.holder("Finger ring and disc", rotor, mesh=g.mesh("Scalloped platter"))
+
+    if S.dev.id in ("cdj-2000nxs2","xdj-1000mk2"):
+        import nxs
+        return nxs.jog_display(p, q, hub, dis, h, pixels)
 
     def trim():
         im = Image.new("RGB", (600, 600), "#08090b")
@@ -356,8 +376,23 @@ def meter(p, q, w, d):
 def controls(p, q, w, d, h):
     t, n, style = q["type"], q["id"], q.get("style", "")
     s11 = S.dev.id == "djm-s11"
-    if S.dev.id not in ("djm-s11", "cdj-3000"):
+    if S.dev.id == "xdj-700":
+        import xdj700
+        return xdj700.control(p,q,w,d,h)
+    if S.dev.id not in ("djm-s11", "cdj-3000", "cdj-3000x", "cdj-2000nxs2","xdj-1000mk2"):
         return False
+    if S.dev.id == "xdj-1000mk2":
+        import xdj1000
+        if xdj1000.control(p,q,w,d,h):
+            return True
+    if S.dev.id == "cdj-2000nxs2":
+        import nxs
+        if nxs.control(p,q,w,d,h):
+            return True
+    if S.dev.id == "cdj-3000x":
+        import cdjx
+        if cdjx.control(p, q, w, d, h):
+            return True
     if t == "display":
         display(p, q, w, d, s11)
     elif n == "jog.wheel":

@@ -10,14 +10,15 @@ def sha(path):
 def check(condition, label):
     if not condition:
         raise ValueError(label)
+picker=read('checks/picker.json')
 ins=read('checks/inscriptions.json')
 models=read('angles/index.json')
 native=read('checks/native-files.json')
 grades=read('checks/index.json')
 stock={r['summary']['id']:r for r in read('checks/interactions.json')}
 inventory=json.loads((Path(__file__).resolve().parents[1]/'catalog/inventory.json').read_text())
-hybrids={'afterhours','studio-mix','ivory','rig-io','vinyl-pair','split-decks','motor-four','four-decks'}
-check(set(stock)==set(inventory)==set(ins)==set(native)==set(grades),'preset catalog')
+hybrids={'highline','afterhours','studio-mix','ivory','rig-io','vinyl-pair','split-decks','motor-four','four-decks'}
+check(set(stock)==set(picker['devices'])==set(inventory)==set(ins)==set(native)==set(grades),'preset catalog')
 check(len(models)==len(stock)+len(hybrids) and {m['id'] for m in models}==set(stock)|hybrids,'assembly list')
 check(all(stock[k]['summary']['total']==v[1] for k,v in inventory.items()),'preset parts')
 report={}
@@ -29,7 +30,15 @@ for m in models:
     check(read(folder+'/views.json')['source']['sha256']==h,k+' image source')
     visibility=read(folder+'/visibility.json')
     check(visibility['sha256']==h and not visibility['hidden'],k+' visibility')
+    if m.get('alternate'):
+        second=m['alternate']['folder']
+        other=read(second+'/visibility.json')
+        check(other['sha256']==h==read(second+'/views.json')['source']['sha256'],k+' alternate hash')
+        check(set(other['parts'])==set(visibility['parts']) and not other['hidden'],k+' alternate identities')
+        check(set(other['views'])==set(m['views']) and all((site/second/(v+'.jpg')).stat().st_size>1000 for v in m['views']),k+' alternate angles')
     if m['stock']:
+        picks=picker['devices'][k]
+        check(picks['hash']==h and picks['views']==9 and picks['parts']==m['parts'],k+' visual picker')
         check(h==ins[k]['sha256']==grades[k]['modelSha256'],k+' grades')
         check(sha('blender/'+k+'.blend')==native[k]['sha256'],k+' blender source')
         check(m['flagged']==0 and not ins[k]['errors'],k+' artwork')
@@ -57,7 +66,7 @@ for k in ['rane-four','rane-performer','reloop-ready']:
 check(report['studio-mix']['parts']==227 and report['studio-mix']['routed']>=131,'mixed build')
 files={ext:sha('examples/studio-mix.'+ext) for ext in ('glb','json','blend','step','wall.step','display.step')}
 totals={key:sum(d[key] or 0 for d in report.values()) for key in ('parts','sheets','angles','routed','blockedRouted','referenceViews')}
-totals.update(assemblies=len(models),presets=len(stock),artwork=sum(d['required'] for d in ins.values()))
+totals.update(selectable=picker['totals']['parts'],dualCameras=sum(1 for m in models if m.get('alternate')),assemblies=len(models),presets=len(stock),artwork=sum(d['required'] for d in ins.values()))
 check(totals['referenceViews']>=175+3*(len(stock)-62),'reference checks')
 # Only these legacy calibrations lacked three successful views at the last release.
 legacy={'audio-technica-at-lp140xp':1,'djm-900nxs2':2,'plx-1000':2,'plx-crss12':1,
@@ -65,7 +74,9 @@ legacy={'audio-technica-at-lp140xp':1,'djm-900nxs2':2,'plx-1000':2,'plx-crss12':
 for key in inventory:
     check(report[key]['referenceViews']>=legacy.get(key,3),key+' reference regression')
 check(report['afterhours']['parts']==120 and report['afterhours']['routed']>=62,'Afterhours')
-for key in ['studio-mix','afterhours']:
+check(report['highline']['parts']==254 and report['highline']['routed']>=103,'Highline')
+check((site/'examples/highline.display.step').stat().st_size>1000,'Highline screen mounts')
+for key in ['studio-mix','afterhours','highline']:
     for ext in ['html','step','wall.step','blend','glb','json']:
         check((site/'examples'/(key+'.'+ext)).stat().st_size>1000,key+' '+ext)
 data=dict(totals=totals,models=report,studioMixFiles=files)

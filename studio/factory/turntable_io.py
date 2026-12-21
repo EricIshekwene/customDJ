@@ -17,7 +17,7 @@ def cut_box(base, p, x, y, z, w, d, h, r=0.36):
 def shell(d, c, finish):
     import housings as H
 
-    if d.id == "sc6000-prime":
+    if d.id in ("sc6000-prime", "sc6000m-prime", "sc5000-prime"):
         player(d, c, finish)
         return True
     if d.id != "technics-sl-1200gr2":
@@ -126,16 +126,17 @@ def player(d, c, finish):
         0.42,
         "Unibody",
     )
+    back_z = io.get("wall_bottom_mm", b["z0"])
     xr = io["x_rear_view"]
     x0, x1 = W - xr[1], W - xr[0]
     S.box(
         c,
         (x0 + x1 - W) / 2,
         (D - rear - 196) / 2,
-        b["z0"] - dz,
+        back_z - dz,
         x1 - x0,
         196 - rear,
-        65.2 - b["z0"],
+        65.2 - back_z,
         finish,
         1.44,
         0.31,
@@ -151,20 +152,24 @@ def player(d, c, finish):
         (x1 - x0, 0, 0),
         finish,
     )
-    on_rear(d, c, "rear", "Rear", xr[0], xr[1], b["z0"], top, rear)
-    S.box(
-        c,
-        0,
-        (D - 156 - front) / 2,
-        b["z0"] - dz,
-        b["x1"] - b["x0"],
-        front - 156,
-        b["z1"] - b["z0"],
-        finish,
-        2.6,
-        0.45,
-        "Lower tray",
-    )
+    on_rear(d, c, "rear", "Rear", xr[0], xr[1], back_z, top, rear)
+    if d.id == "sc5000-prime":
+        import sc5
+        sc5.tray(d,c,front,finish)
+    else:
+        S.box(
+            c,
+            0,
+            (D - 156 - front) / 2,
+            b["z0"] - dz,
+            b["x1"] - b["x0"],
+            front - 156,
+            b["z1"] - b["z0"],
+            finish,
+            2.6,
+            0.45,
+            "Lower tray",
+        )
     ch = b["chin"]
     on_rear(d, c, "front", "Front", ch["top_x0"], ch["top_x1"], b["z0"], b["z1"], front)
     S.box(

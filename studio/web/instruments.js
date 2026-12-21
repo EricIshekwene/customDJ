@@ -1,8 +1,23 @@
+import { motorDisplay, primeJog } from './sc6m.js'
 // Small readouts share their painter and initial engine state with the GLB.
 // Sizes describe the visible window in mm, not the housing. The FLX10 field
 // list follows DRI1822D p54. PLX-CRSS12 follows DRI1842B p19.
 import { drawMixMeter } from './mix-meter.js'
+import { playerXDisplay } from './player-x.js'
+import { drawNDX } from './ndx.js'
+import { sampleGrid } from './sampler.js'
+import { compactDisplay } from './compact-player.js'
 const screens = [
+  ['sc5000-prime', 'screen_panel.touchscreen', 152, 91, 'motor-player'],
+  ['sc5000-prime', 'deck.jog', 56, 56, 'capacitive-jog'],
+  ['denon-dj-lc6000-prime','deck.jog',56,56,'capacitive-jog'],
+  ['sc6000m-prime', 'screen_panel.touchscreen', 217.67, 144.2, 'motor-player'],
+  ['djs-1000', 'hood.display', 153.4, 84.781, 'sampler'],
+  ['xdj-1000mk2', 'hood.display', 152.62, 83.928, 'compact'],
+  ['xdj-700','hood.display',150.12,80.57,'compact'],
+  ['numark-ndx500','deck.display',103,25.3,'ndx'],
+  ['allen-heath-xone-px5', 'mixer.fx_screen', 19.81, 19.94, 'fx'],
+  ['cdj-3000x', 'hood.display', 217.2, 135.58, 'player'],
   ['alphatheta-euphonia', 'mixer.fx_meter', 99, 56.6, 'fx'],
   ['djm-v10', 'mixer.fx_screen', 69, 51.4, 'fx'],
   ['djm-v10-lf', 'mixer.fx_screen', 69, 51.4, 'fx'],
@@ -22,7 +37,7 @@ export function instrument(src, role) {
       s.device === src.device &&
       s.id === src.id &&
       (role === undefined ||
-        (s.kind === 'fx' ? role === 'mixer.screen' : /^deck_\w+\.screen$/.test(role))),
+        (s.kind === 'capacitive-jog' ? /\.jog$/.test(role) : s.kind === 'fx' ? role === 'mixer.screen' : /^deck_\w+\.screen$/.test(role))),
   )
 }
 
@@ -67,6 +82,30 @@ function pitchDigits(c, pitch, ink) {
 }
 
 export function drawInstrument(canvas, screen, engine, side = 'L') {
+  if (screen.kind === 'sampler') return sampleGrid(canvas,engine,side)
+  if (screen.kind === 'ndx') return drawNDX(canvas,engine,side)
+  if (screen.kind === 'compact') return compactDisplay(canvas,engine,side)
+  if (screen.kind === 'capacitive-jog') {
+    primeJog(canvas,engine,side)
+    if (screen.device === 'denon-dj-lc6000-prime') {
+      // The outer cursor follows the rotor. The inner arc follows the needle drop strip.
+      const t = engine.state(side)
+      if (t.duration > 0 && t.time > 0) {
+        const c = canvas.getContext('2d')
+        c.save()
+        c.scale(canvas.width/360,canvas.height/360)
+        c.strokeStyle = '#68b8ff'
+        c.lineWidth = 5
+        c.beginPath()
+        c.arc(180,180,129,-Math.PI/2,2*Math.PI*t.time/t.duration-Math.PI/2)
+        c.stroke()
+        c.restore()
+      }
+    }
+    return
+  }
+  if (screen.kind === 'motor-player') return motorDisplay(canvas,engine,side)
+  if (screen.kind === 'player') return playerXDisplay(canvas,engine,side)
   const c = canvas.getContext('2d')
   const width = 600,
     height = (width * screen.depth) / screen.width
@@ -107,6 +146,20 @@ export function drawInstrument(canvas, screen, engine, side = 'L') {
     const source = dest || running || engine.banks?.L || side
     const tempo = engine.state(source).bpm
     const target = dest ? 'CH ' + fx.destination : String(fx.destination).toUpperCase()
+    if (screen.device === 'allen-heath-xone-px5') {
+      const amber = '#ff9b48'
+      c.fillStyle = amber
+      c.fillRect(8, 12, 584, 118)
+      label(fx.name.toUpperCase(), 300, 0.122, 82, 560, 'center', '#14100e')
+      label('AUTO', 24, 0.315, 68, 275, 'left', amber)
+      label(active ? 'ON' : 'OFF', 571, 0.315, 66, 200, 'right', amber)
+      label(tempo.toFixed(1), 22, 0.55, 122, 367, 'left', amber)
+      label('BPM', 569, 0.535, 70, 148, 'right', amber)
+      label(fx.beat, 28, 0.835, 115, 262)
+      label('BEAT', 567, 0.814, 83, 225, 'right')
+      c.restore()
+      return
+    }
     if (screen.device === 'alphatheta-euphonia') {
       drawMixMeter(c, engine, height, label, fx, tempo)
       c.restore()

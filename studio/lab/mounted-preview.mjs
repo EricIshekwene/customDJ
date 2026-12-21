@@ -15,8 +15,12 @@ export async function mountedPreview(site,file,d,hash){
    if(!pictures.has(view))pictures.set(view,await loadImage(join(site,'angles',d.id,view+'.jpg')))
    const img=pictures.get(view),w=x1-x,h=y1-y
    const k=Math.min(176/w,136/h)
-   if(!Number.isFinite(k)||k<=0||x1>img.width||y1>img.height)throw Error('Invalid crop '+p.id)
-   ctx.drawImage(img,x,y,w,h,176*(i%10)+(176-w*k)/2,136*Math.floor(i/10)+(136-h*k)/2,w*k,h*k)
+   // Some tall or wide parts have a centred matte outside the photo.
+   // Clip the source only and use the same scale on both destination axes.
+   const l=Math.max(x,0),t=Math.max(y,0),width=Math.min(x1,img.width)-l,height=Math.min(y1,img.height)-t
+   if(!Number.isFinite(k)||k<=0||!(width>0&&height>0))throw Error('Invalid crop '+p.id)
+   const tx=176*(i%10)+(176-w*k)/2+(l-x)*k,ty=136*Math.floor(i/10)+(136-h*k)/2+(t-y)*k
+   ctx.drawImage(img,l,t,width,height,tx,ty,width*k,height*k)
  }
  return c.toBuffer('image/webp',92)
 }

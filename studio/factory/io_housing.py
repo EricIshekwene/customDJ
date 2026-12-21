@@ -281,7 +281,9 @@ def data(p, q, w, d):
         shell = S.holder("Shield", p)
         if S.dev.id == "ddj-rev1":
             shell.scale.x, shell.scale.y = 0.90, 0.86
-        elif d > w and S.dev.id != "sc6000-prime":
+        elif S.dev.id == "xdj-700":
+            shell.rotation_euler.z = pi
+        elif d > w and S.dev.id not in ("sc6000-prime", "sc6000m-prime", "sc5000-prime"):
             shell.rotation_euler.z = pi / 2
         color = (
             S.mat("USB blue", "185a94", 0.46)
@@ -361,7 +363,7 @@ def data(p, q, w, d):
                 )
         open_well(p, 8.59, 2.62, 1.25, 7.1)
     elif k.startswith("rj45"):
-        if S.dev.id in ("cdj-3000", "sc6000-prime", "opus-quad"):
+        if S.dev.id in ("cdj-3000", "cdj-3000x", "xdj-700", "sc6000-prime", "sc6000m-prime", "sc5000-prime", "opus-quad"):
             p = S.holder("Link", p)
             p.rotation_euler.z = pi
         w = max(w, 14.25)
@@ -430,6 +432,9 @@ def control(dev, p, q, w, d, h):
             )
             return True
         return False
+    if dev.id == "cdj-2000nxs2" and p["surface"]=="front":
+        import nxs
+        return nxs.front(p,q,w,d)
     if dev.id == "ddj-flx10":
         return False
     if dev.id == "ddj-flx4" and q["id"] == "rear.android_switch":
@@ -439,14 +444,14 @@ def control(dev, p, q, w, d, h):
             S.box(p, (j - 1.5) * 0.45, 0, h - 0.09, 0.19, 2.89, 0.09, S.poly, 0.063, 0.038, "Rib")
         return True
     if (
-        dev.id in ("prime-4-plus", "sc-live-2", "sc-live-4", "sc6000-prime")
+        dev.id in ("prime-4-plus", "sc-live-2", "sc-live-4", "sc6000-prime", "sc6000m-prime", "sc5000-prime")
         and q["id"] == "rear.power"
     ):
         import service_bays
 
         service_bays.power_button(p, q, w, h)
         return True
-    if dev.id == "cdj-3000" and q["id"] == "rear.power":
+    if dev.id in ("cdj-3000","cdj-3000x","cdj-2000nxs2","djs-1000","xdj-1000mk2","xdj-700") and q["id"] == "rear.power":
         S.box(p, 0, 0, -3.21, 19.6, 15.3, 3.81, S.poly, 1.06, 0.3, "Key housing")
         S.box(p, 0, 0, 0.34, 15.9, 11.3, h - 0.3, S.black, 0.89, 0.36, "Power key")
         return True
@@ -536,6 +541,25 @@ def wall(dev, face, width, depth, top, mid):
     def xy(u, z):
         return round((u - mid + width / 2) * scale), round((top - z) * scale)
 
+    if dev.id == "djs-1000":
+        import djs
+        djs.wall(face,draw,xy,scale)
+        return image
+    if dev.id == "xdj-1000mk2":
+        import xdj1000
+        if face=="rear":
+            xdj1000.rear(draw,xy,scale)
+        return image
+    if dev.id == "cdj-2000nxs2":
+        import nxs
+        if face == "rear":
+            nxs.rear(draw, xy, scale)
+        return image
+    if dev.id == "cdj-3000x":
+        import cdjx
+        if face == "rear":
+            cdjx.rear(draw, xy, scale)
+        return image
     if S.ink.mixer250.wall(dev, face, draw, scale, S.ink.lettering, xy):
         return image
 
@@ -645,9 +669,12 @@ def wall(dev, face, width, depth, top, mid):
                         rect_xz_rear_view=[x0, z0, x1, z0 + 3.88],
                     )
                 )
-    if dev.id == "sc6000-prime":
+    if dev.id in ("sc6000-prime", "sc6000m-prime", "sc5000-prime"):
         for row in rows:
-            if row.get("kind") == "vent_holes":
+            if dev.id == "sc5000-prime" and row.get("kind") == "vent_slots":
+                import sc5
+                sc5.exhaust(draw,xy,scale,row)
+            elif row.get("kind") == "vent_holes":
                 for a, b in row["blocks_x_rear_view"]:
                     for j, z in enumerate(row["rows_z"]):
                         x = a + (j % 2) * row["pitch_mm"] / 2

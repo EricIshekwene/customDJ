@@ -192,7 +192,11 @@ export function sameCapText(a, b) {
 // action names in tooltips and the mapping list, including inactive layers.
 function compactCaption(p) {
   const key = p.src?.id?.split('.').at(-1)
-  if (p.src?.device === 'cdj-3000') {
+  if (p.src?.id === 'phones.3_5') return '3.5 mm'
+  if (p.src?.id === 'phones.6_35') return '6.35 mm'
+  if (p.src?.id === 'mixer.quantize') return 'QUANTIZE'
+  if (p.src?.id === 'transport.direction') return 'DIRECTION'
+  if (['cdj-3000', 'cdj-3000x', 'cdj-2000nxs2','xdj-1000mk2', 'xdj-700'].includes(p.src?.device)) {
     // The integral arrow glyph identifies the direction on each cap.
     if (/^cue_loop_call_(back|fwd)$/.test(key)) return 'CALL'
     if (/^track_search_(back|fwd)$/.test(key)) return 'TRACK'
@@ -240,12 +244,12 @@ export function panelCaption(p) {
   return text.replace(/\s+/gu, ' ').trim().toUpperCase()
 }
 
-function clearance(p) {
+function clearance(p, bounds) {
   const spread = extent(p)
   const rotary = /knob|rotary_switch/.test(p.type)
   // Reserve the full swept cap, slot, neighbouring radial ticks and fader scales.
-  const w = Math.max(spread.w, p.cutout?.w || 0)
-  const h = Math.max(spread.d, p.cutout?.d || 0)
+  const w = Math.max(spread.w, p.cutout?.w || 0, bounds?.w || 0)
+  const h = Math.max(spread.d, p.cutout?.d || 0, bounds?.h || 0)
   const over = rotary ? 2.65 : 0
   return {
     p,
@@ -265,7 +269,7 @@ function clearance(p) {
 }
 
 export function placeCaptions(c, d, top, skip, texts) {
-  const boxes = top.map(clearance)
+  const boxes = top.map(p=>clearance(p,d.inkBounds?.get(p.id)))
   const pending = []
   const result = []
   for (const box of boxes) {

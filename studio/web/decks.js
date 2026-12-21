@@ -174,18 +174,38 @@ function drawDeck(panel, side, engine, changed, toast) {
       changed()
     }
   }
-  load.onclick = () => file.click()
-  file.onchange = async () => {
-    const selected = file.files[0]
-    if (!selected || loading) return
+  // Store only File references in this deck view. Decode one song at a time,
+  // never serialize the local selection or include it in exported players.
+  let queue = [], index = 0
+  load.onclick = () => {
+    file.multiple = !!engine.trackSearch
+    file.click()
+  }
+  load.stepTrack = step => {
+    if (queue.length < 2) return load.click()
+    choose(queue, (index + queue.length + step) % queue.length)
+  }
+  file.onchange = () => {
+    const tracks = Array.from(file.files)
     file.value = ''
+    return choose(tracks, 0)
+  }
+  async function choose(tracks, next) {
+    const selected = tracks[next]
+    if (!selected || loading) return
     loading = load.disabled = true
     load.textContent = '…'
     changed()
     try {
       const track = await engine.load(side, selected)
-      if (track)
-        toast(track.estimated === 'fallback' ? label + ' loaded · Using 120 BPM' : label + ' loaded')
+      if (track) {
+        engine.tracks[side].trackNumber = next + 1
+        engine.tracks[side].trackCount = tracks.length
+        queue = tracks
+        index = next
+        const position = tracks.length > 1 ? ' · ' + (next + 1) + '/' + tracks.length : ''
+        toast(label + ' loaded' + position + (track.estimated === 'fallback' ? ' · Using 120 BPM' : ''))
+      }
     } catch {
       toast('Could not decode this track. Try MP3 or WAV.')
     } finally {
@@ -344,10 +364,11 @@ export function decks(engine, refresh, toast) {
   if (monitor) host.before(monitor.button)
   const views = sides.map((s) => drawDeck(host, s, engine, changed, toast))
   // Use the same local file picker from the physical LOAD key and sidebar.
-  engine.requestTrack = (side) => {
+  engine.requestTrack = (side, step = 0) => {
     const button = host.children[sides.indexOf(side)]?.querySelector('button.file')
     if (!button || button.disabled || panel.hidden) return false
-    button.click()
+    if (step) button.stepTrack(step)
+    else button.click()
     return true
   }
   const mixer = []

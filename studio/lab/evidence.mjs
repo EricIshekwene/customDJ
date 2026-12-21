@@ -38,6 +38,7 @@ for(const folder of ['models','examples']){
    }
    const web=join(process.env.SCR,'browser/BuilderV3/angles',slug)
    const proof=join(web,'visibility.json'),meta=join(web,'views.json')
+   const cycles=info.coverage?{folder:'angles/'+slug,renderer:'Blender Cycles',views:info.views,hidden:info.hidden}:null
    info.renderer='Blender Cycles'
    if(existsSync(proof)&&existsSync(meta)){
      const data=read(proof),snap=read(meta)
@@ -45,20 +46,28 @@ for(const folder of ['models','examples']){
        const parts=Object.keys(data.parts).length
        const webSheets=indexSheets({...info,parts},dir,data.parts,true)
        const useWeb=!info.coverage||!info.sheets||webSheets?.count>info.sheets.count
-       if(webSheets&&useWeb){
+       if(webSheets&&(useWeb||cycles)){
          const from='angles/'+slug+'/webgl/'+digest.slice(0,12)+'-'+snap.source.rig.replace(/[^a-z0-9]/gi,'')
          const dest=join(site,from)
          mkdirSync(dest,{recursive:true})
          for(const name of [...Object.keys(snap.views).map(k=>k+'.jpg'),'visibility.json','views.json']){
            const file=join(dest,name)
-           if(!existsSync(file)){
+           if(!existsSync(file)||sha(file)!==sha(join(web,name))){
              const tmp=file+'.'+process.pid
              copyFileSync(join(web,name),tmp)
              renameSync(tmp,file)
            }
          }
-         Object.assign(info,{parts,renderer:'WebGL',folder:from,views:data.views,hidden:data.hidden.length,
-           coverage:Object.values(data.parts).reduce((n,p)=>n+p.visible.length,0),sheets:webSheets})
+         const browser={renderer:'WebGL',folder:from,views:data.views,hidden:data.hidden.length}
+         if(useWeb)Object.assign(info,browser,{parts,coverage:Object.values(data.parts).reduce((n,p)=>n+p.visible.length,0),sheets:webSheets})
+         // Keep the reviewed proof as the default. A second camera set
+         // must describe the same GLB, components and ten orientations.
+         const alternate=useWeb?cycles:browser
+         if(alternate&&alternate.hidden===0&&info.hidden===0&&alternate.views.length===10&&
+            alternate.views.every(v=>info.views.includes(v))){
+           const a=read(visible).parts
+           if(Object.keys(a).length===parts&&Object.keys(a).every(k=>a[k].source===data.parts[k]?.source))info.alternate=alternate
+         }
        }
      }
    }

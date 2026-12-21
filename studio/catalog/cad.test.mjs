@@ -120,9 +120,9 @@ test('round openings clear diagonally while edge and overlap failures remain rep
   assert.deepEqual(out.skipped, ['c', 'd'])
   assert.equal(cut(db.devices.get('rane-seventy-two-mkii').byId.get('screen')).dy, 14.56)
 })
-test('all ten display pods keep their cut coordinates when grouped and a solo donor stays on the main plate', () => {
+test('all measured display pods keep their cut coordinates when grouped and a solo donor stays on the main plate', () => {
   const pods = data.devices.filter((d) => openings(d).auxiliary.length)
-  assert.equal(pods.length, 10)
+  assert.deepEqual(pods.map(d=>d.id).sort(), ['cdj-2000nxs2','cdj-3000','cdj-3000x','djs-1000','opus-quad','prime-2','prime-4-plus','sc-live-2','sc-live-4','sc5000-prime','sc6000-prime','sc6000m-prime','xdj-1000mk2','xdj-700','xdj-az','xdj-rx3','xdj-xz'])
   for (const d of pods) {
     const [a] = openings(d).auxiliary
     const plan = study(compose(db, [{ device: d.id, section: 'Whole panel' }]), db)

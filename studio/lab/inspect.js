@@ -142,11 +142,20 @@ function addShot(name,slug,n){
  }
  function rectShowing(){return !!entries[pick]?.view[name]}
 }
-async function select(slug,key){
+async function select(slug,key,alternate=false,keep=false){
  const n=++serial
  $('model').value=slug
- $('search').value='';$('filter').value='all'
- current=models.get(slug)
+ if(!keep){$('search').value='';$('filter').value='all'}
+ const primary=models.get(slug)
+ current=alternate&&primary.alternate?{...primary,...primary.alternate}:primary
+ $('switcher').hidden=!primary.alternate
+ if(primary.alternate){
+   showText('primary',primary.renderer)
+   showText('secondary',primary.alternate.renderer)
+   showText('proofSource','The numbered review sheets use '+primary.renderer+'.')
+   $('primary').setAttribute('aria-pressed',String(!alternate))
+   $('secondary').setAttribute('aria-pressed',String(alternate))
+ }
  $('shots').replaceChildren();$('part').replaceChildren()
  showText('title',current.title)
  showText('intro',index.reduce((n,m)=>n+(m.sheets?.count||0),0).toLocaleString()+' parts visually reviewed. '+ready.length+' of '+index.length+' assemblies have ten camera views and visibility results. This build has '+(current.views?.length||0)+' of 10 views.')
@@ -166,6 +175,8 @@ async function select(slug,key){
 }
 $('filter').onchange=$('search').oninput=()=>choose()
 $('part').onchange=draw
+$('primary').onclick=()=>select(current.id,pick,false,true)
+$('secondary').onclick=()=>select(current.id,pick,true,true)
 $('model').onchange=()=>select($('model').value)
 $('reset').onclick=()=>{$('search').value='';$('filter').value='all';choose()}
 function step(k){

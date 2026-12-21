@@ -70,7 +70,7 @@ class Device:
             for c in (data.get(face + "_panel", {}) or {}).get("controls", [])
         ]
         bay = m.get("rear_bay_mm", {}).get("depth") or m.get("rear_plate_mm", {}).get("recess")
-        if bay and id in ("cdj-3000", "xdj-az", "xdj-rx3", "xdj-xz"):
+        if bay and id in ("cdj-3000", "cdj-3000x", "xdj-az", "xdj-rx3", "xdj-xz"):
             for face, q in self.ctrls:
                 if face == "rear" and q.get("in_bay"):
                     q["face_y"] = v(bay)
@@ -87,7 +87,7 @@ class Device:
                 q["face_y"] = v((rear.get("recess") or rear["well"])["depth_mm"])
             elif face == "rear" and id == "technics-sl-1200gr2" and q["type"] != "hinge_block":
                 q["face_y"] = v(q.get("depth_mm"), 3)
-            elif id == "sc6000-prime":
+            elif id in ("sc6000-prime", "sc6000m-prime", "sc5000-prime"):
                 q["face_y"] = (
                     q["face_setback_mm"] if face == "rear" else self.D - q["face_setback_mm"]
                 )

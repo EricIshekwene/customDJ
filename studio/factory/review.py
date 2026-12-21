@@ -64,7 +64,7 @@ def stage(d, view):
     path = OUT / "check"
     path.mkdir(exist_ok=True, parents=True)
     w = int(os.getenv("PIXELS", "1000"))
-    y = 39 if d.id == "opus-quad" else 15 if d.id == "cdj-3000" else 0
+    y = 33.3 if d.id == "cdj-3000x" else 39 if d.id == "opus-quad" else 15 if d.id == "cdj-3000" else 0
     cam.type = "ORTHO"
     if view == "top":
         y = max(y, max((c.get("d", 0) * 0.5 - c["y"] for c in d.deck if c.get("d")), default=0) * 0.5)

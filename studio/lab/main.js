@@ -1,3 +1,5 @@
+import {partPicker} from './part-picker.js'
+import {joinedCase} from './rack.js'
 import {capFits} from './key-art.js'
 import {sharePage} from './handoff.js'
 import {patterns,pigment,linkedEdit,kindOf,statusOf} from './personalize.js'
@@ -436,8 +438,8 @@ async function run(){
  }
  function sections(initial){
   let slots=initial||[{device:'cdj-3000',section:'Whole panel',side:'L'},{device:'djm-s11',section:'Whole panel',side:''},{device:'cdj-3000',section:'Whole panel',side:'R'}]
-  const board=()=>compose(db,slots)
-  modal('Combine sections','<p>Choose the panels from left to right. Controls keep their original size on a new shared faceplate. Front and rear connectors stay with the source devices.</p><div id="slots"></div><div class="row between">'+btn('another','Add section','plus')+btn('demo','Club layout','','link')+'</div><div id="sectionResult"></div>'+btn('assemble','Create layout','build','primary full'),true)
+  const board=()=>$('mountPorts').checked?joinedCase(db,slots):compose(db,slots)
+  modal('Combine sections','<p>Choose the panels from left to right. Controls keep their original size on a new shared faceplate. Select whole panels to bring their ports into the new case.</p><label class="toggle"><input type="checkbox" id="mountPorts"> Include front and rear connections</label><div id="slots"></div><div class="row between">'+btn('another','Add section','plus')+btn('demo','Club layout','','link')+'</div><div id="sectionResult"></div>'+btn('assemble','Create layout','build','primary full'),true)
   const options=devices.map(x=>[x.id,sourceLabel(x)])
   function draw(){
    $('slots').innerHTML=slots.map((p,i)=>'<div class="slot"><div class="thumb"><img src="thumbs/'+p.device+'-hero.webp" alt=""></div><select id="dev'+i+'" aria-label="Source '+(i+1)+'">'+choices(options,p.device)+'</select><select id="sect'+i+'" aria-label="Section '+(i+1)+'">'+choices(groups(device(p.device)).map(([k,a])=>[k,k+' · '+a.length]),p.section)+'</select><select id="side'+i+'" aria-label="Deck '+(i+1)+'">'+choices([['','Auto'],['L','Deck A'],['R','Deck B'],['C','Deck C'],['D','Deck D']],p.side)+'</select>'+btn('drop'+i,'','close','')+'</div>').join('')
@@ -455,6 +457,7 @@ async function run(){
     $('assemble').disabled=!status.ok
    }catch(e){$('sectionResult').innerHTML=hint(e.message);$('assemble').disabled=true}
   }
+  $('mountPorts').onchange=draw
   on('another',()=>{slots.push({device:'ddj-flx4',section:'Left deck',side:''});draw()})
   on('demo',()=>sections());on('assemble',()=>replaceProject(board()))
   draw()
@@ -583,12 +586,12 @@ async function run(){
   close();tab='build'
   if(await apply(next,{pick:uid})){select(uid);setMoving(true)}
  }
- function browse(target){
+ function browse(target,from='',startFace,show=false){
   const swap=!!target,pair=swap&&opposite(d,target)
   const options=devices.flatMap(d=>d.parts).filter(p=>available(p.device)&&(swap?p.type===target.type&&p.face===target.face:d.custom||p.face==='top')).sort((a,b)=>order(a.device)-order(b.device))
   const types=[...new Set(options.map(p=>p.type))].sort()
   const sources=devices.filter(d=>options.some(p=>p.device===d.id))
-  modal(swap?'Swap '+kindTitle(target.type).toLowerCase():'Add a part',searchBox('Find a control, model or style')+'<div class="row filter"><select aria-label="Source model" id="source">'+choices([['','All models'],...sources.map(d=>[d.id,sourceLabel(d)])])+'</select>'+
+  modal(swap?'Swap '+kindTitle(target.type).toLowerCase():'Add a part','<div class="mapLaunch">'+searchBox('Find a control, model or style')+btn('showMap','Pick on model','target','primary')+'</div>'+'<div class="row filter"><select aria-label="Source model" id="source">'+choices([['','All models'],...sources.map(d=>[d.id,sourceLabel(d)])])+'</select>'+
    (swap?'<label><input type="checkbox" id="fitsOnly"> Fits only</label>':'<select aria-label="Category" id="category">'+choices([['','All part types'],...types.map(k=>[k,kindTitle(k)])])+'</select>')+
    '</div>'+(!swap&&d.custom?'<div id="faces" class="pills">'+['top','front','rear','left','right'].map(k=>btn('face-'+k,words(k),'','')).join('')+'</div>':'')+(pair?'<label class="toggle"><input type="checkbox" id="pairDecks"> Swap both decks · A + B</label><p id="pairWarning" role="alert" class="muted"></p>':'')+'<label class="toggle"><input type="checkbox" id="exact"> Show each individual control</label><p class="muted" id="listInfo"></p><div id="results"></div>',true)
   if(pair){
@@ -596,7 +599,45 @@ async function run(){
     $('pairDecks').onchange=e=>{linked=e.target.checked;if($('syncBoth'))$('syncBoth').checked=linked;$('pairWarning').textContent='';draw()}
   }
   if(swap)$('fitsOnly').checked=simple
-  let face=target?.face||'top'
+  let face=startFace||target?.face||'top'
+  if(from)$('source').value=from
+  const free=new WeakMap()
+  function swapReason(p,both){
+   if(!swap){
+    if(!d.custom&&p.face!=='top')return 'Use a custom case to add wall connections.'
+    if(!free.has(p))free.set(p,nearestFree(d,{...p,id:'__pending'},(isSide(p)?d.depth:d.width)/2,p.face==='top'?d.depth/2:-d.height*.45))
+    return free.get(p)?'':'No room on this face. Choose a smaller part or resize the case.'
+   }
+   if(p.type!==target.type||p.face!==target.face)return 'Select a '+kindTitle(target.type).toLowerCase()+' on the '+target.face+' face.'
+   try{
+    const t=swapFit(db,d,target,p,both)
+    if(!t.ok)return t.issues.find(x=>x.severity==='error')?.message||'Does not fit'
+    if(both)pairedSwap(db,c,d,target,p)
+    return ''
+   }catch(e){return e.message}
+  }
+  async function usePart(p,both){
+   if(!swap){close();await insert(p);return}
+   if(both){
+    const next=pairedSwap(db,c,d,target,p)
+    if(await apply(next)){close();stage.focus(target.id);toast('Both decks updated · '+modelName(p.device))}
+    return
+   }
+   const patch=p===target.original?{device:undefined,part:undefined}:ref(p)
+   if(await edit(z=>editPart(z,target.id,patch))){
+    close();stage.focus(target.id);toast('Swapped to '+modelName(p.device)+' · '+roles[target.role])
+   }
+  }
+  on('showMap',()=>{
+   const first=$('source').value||target?.src.device||d.id
+   const initial=sources.find(m=>m.id===first)?.id||sources[0]?.id
+   if(!initial)return
+   const both=!!$('pairDecks')?.checked
+   modal(swap?'Replace '+label(target)+(both?' on both decks':''):'Pick a part','<div id="mapRoot"></div>',true)
+   partPicker({root:$('mapRoot'),devices:sources,initial,view:face,modelName:sourceLabel,
+     hash:id=>grades[id]?.modelSha256,back:id=>browse(target,id,face),
+     action:swap?(both?'Swap both':'Swap part'):'Add part',check:p=>swapReason(p,both),accept:p=>usePart(p,both)})
+  })
   function draw(){
     if($('faces'))for(const k of ['top','front','rear','left','right']){
       press('face-'+k,k===face)
@@ -631,19 +672,8 @@ async function run(){
       b.setAttribute('aria-disabled',problem?'true':'false')
       b.onclick=async()=>{
        if(problem)return
-       if(!swap){close();insert(p);return}
-       if($('pairDecks')?.checked){
-         try{
-           const next=pairedSwap(db,c,d,target,p)
-           if(await apply(next)){close();stage.focus(target.id);toast('Both decks updated · '+modelName(p.device))}
-         }catch(e){$('pairWarning').textContent=e.message}
-         return
-       }
-       close()
-       const patch=p===target.original?{device:undefined,part:undefined}:ref(p)
-       if(await edit(z=>editPart(z,target.id,patch))){
-         stage.focus(target.id);toast('Swapped to '+modelName(p.device)+' · '+roles[target.role])
-       }
+       try{await usePart(p,!!$('pairDecks')?.checked)}
+       catch(e){if($('pairWarning'))$('pairWarning').textContent=e.message;else fail(e)}
       }
       host.append(b)
      }
@@ -653,6 +683,7 @@ async function run(){
     if(results.length)more();else host.innerHTML=hint('No matches. Try another model or filter.')
     host.scrollTop=0
   }
+  if(show){$('showMap').click();return}
   $('exact').onchange=draw;$('query').oninput=draw;$('source').onchange=draw;$(swap?'fitsOnly':'category').onchange=draw;draw()
  }
  function find(){
@@ -838,7 +869,7 @@ async function run(){
    if(path==='club')config=club()
    if(path==='rig')config=await read('examples/rig-io.json')
    if(['split-decks','motor-four',...editions.map(a=>a[0])].includes(path))config=await read('examples/'+path+'.json')
-   if(path==='blank')config=recipe('custom')
+   if(path==='blank'||path==='pick')config=recipe('custom')
    if(!await apply(config,{reset:true,save:!first&&path!=='built',history:!first,pick:null}))await apply(recipe(),{reset:true,history:false,save:false})
    if(path==='studies')presets('Studies')
    if(path==='study')await study(key)
@@ -846,6 +877,7 @@ async function run(){
    if(path==='library')presets()
    if(path==='original')presets('Original')
    if(path==='parts')browse()
+   if(path==='pick')browse(null,available(key)?key:'ddj-flx4','top',true)
    if(path==='quality')quality()
    if(path==='advice')advice.open()
    if(path==='combine')sections()

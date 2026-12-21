@@ -204,6 +204,14 @@ def check(model, controls, width, depth, height, v2, dev=""):
                     errors.append(f"Missing central transport face for {name}")
             up = model.axes[topnode][:, 1]
             peak = center + up * (model.local[topnode][1, 1] - center @ up)
+            # The NXS2 and XDJ-1000MK2 photographs mark the LED disk, recessed below the
+            # upper glass. Retain the complete jog envelope for fit checks.
+            if dev in ("cdj-2000nxs2","xdj-1000mk2") and name == "jog.wheel":
+                screen = "Pixels:jog.wheel"
+                if screen not in model.children[name] or model.count[screen] != 1:
+                    errors.append("Missing jog position display")
+                else:
+                    peak = model.origins[screen].copy()
             landmarks[name] = peak
             coords[name] = base
         else:

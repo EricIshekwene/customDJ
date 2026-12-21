@@ -3,7 +3,7 @@
 import sys, json, os, struct, traceback
 from math import pi, sin, cos, tau
 from datum import Device, OUT, HERE, ORDER, PRIMARY, v, size, slot
-import ink, idle_screen
+import ink, idle_screen, sc6m, sc5
 import review_fit, turntable_review, mk3_review, mixer250
 
 sys.path.insert(0, str(HERE.parent / "model"))
@@ -755,7 +755,12 @@ def component(face, c):
     p["surface"] = face
     p["section"] = c.get("section") or face
     if (
-        mixer250.component(dev, p, c, w, d, h)
+        (dev.id=="djs-1000" and __import__("djs").control(p,c,w,d,h))
+        or (dev.id=="numark-ndx500" and __import__("ndx").part(p,c,w,d,h))
+        or (dev.id == "denon-dj-lc6000-prime" and __import__("lc6000").component(p, c, w, d, h))
+        or (dev.id == "sc5000-prime" and sc5.component(p, c, w, d, h))
+        or (dev.id == "sc6000m-prime" and sc6m.component(p, c, w, d, h))
+        or mixer250.component(dev, p, c, w, d, h)
         or mk3_review.component(dev, p, c, w, d, h)
         or turntable_review.component(dev, p, c, w, d, h)
         or review_fit.component(dev, p, c, w, d, h)
@@ -906,7 +911,7 @@ def body():
     mesh.from_pydata(stock["v"].tolist(), [], stock["f"].tolist())
     mesh.update()
     uvMap(mesh, lambda p: (p.x / W + 0.5, p.y * cos(dev.tilt) / D + 0.5))
-    gloss = dev.id in ("ddj-flx10", "ddj-rev7")
+    gloss = dev.id in ("numark-ndx500", "ddj-flx10", "ddj-rev7")
     mesh.materials.append(
         mat(
             "Silkscreen • Plate",
@@ -927,11 +932,25 @@ def body():
     housings.pod(dev, c)
     feet = dev.body.get("feet", {})
     for foot in feet.get("centres_mm", []) or []:
+        if dev.id in ("xdj-700","denon-dj-lc6000-prime"):
+            break
         if isinstance(foot, dict):
             x, y = foot["x"], foot["y"]
         else:
             x, y = foot[:2]
         if dev.id in service_bays.STEPPED and service_bays.foot(dev, c, x, y):
+            continue
+        if dev.id == "djs-1000":
+            import djs
+            djs.foot(dev,c,x,y)
+            continue
+        if dev.id == "xdj-1000mk2":
+            import xdj1000
+            xdj1000.foot(dev,c,x,y)
+            continue
+        if dev.id == "cdj-2000nxs2":
+            import nxs
+            nxs.foot(dev,c,x,y)
             continue
         rr = v(feet.get("diameter_mm"))
         if rr:
@@ -946,7 +965,7 @@ def body():
                     0.93 * r1,
                     1.01 * r1,
                     0.23 * f,
-                    steel if dev.id == "cdj-3000" else black,
+                    steel if dev.id in ("cdj-3000", "sc5000-prime") else black,
                     72,
                     "Damper",
                 )

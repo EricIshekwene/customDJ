@@ -120,3 +120,19 @@ test('paint preserves contrasting glyphs, transparent edges and bevel shading',(
    assert.equal(bytes.at(-1),0)
  }
 })
+
+import {joinedCase} from './rack.js'
+test('Highline positions 46 fittings and both tilted hoods on the same frame as their sources',()=>{
+ const d=reload(edition(db,'highline'))
+ assert.deepEqual([d.width,d.depth,d.height],[1069,480,96])
+ assert.equal(d.parts.length,254)
+ const walls=d.parts.filter(p=>p.face!=='top')
+ assert.equal(walls.length,46)
+ assert.equal(walls.filter(p=>p.face==='front').length,1)
+ const mounts=openings(d)
+ assert.equal(mounts.auxiliary.length,2)
+ assert.ok(mounts.auxiliary.every(p=>p.rear>0&&p.front<d.depth))
+ assert.equal([mounts,...mounts.auxiliary,...verticalPanels(d)].flatMap(p=>p.skipped).length,0)
+ assert.ok(checkLayout(d).ok)
+ assert.throws(()=>joinedCase(db,[{device:'rane-four',section:'Left deck'}]),/Whole panel/)
+})

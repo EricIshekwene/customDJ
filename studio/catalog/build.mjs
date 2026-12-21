@@ -136,12 +136,20 @@ function controls(device, face, q, template) {
     good(q.screen?.w) &&
     good(q.screen?.d) &&
     [
+      'numark-ndx500',
+      'djs-1000',
+      'xdj-1000mk2',
+      'cdj-2000nxs2',
       'cdj-3000',
+      'cdj-3000x',
+      'xdj-700',
       'opus-quad',
       'prime-2',
       'prime-4-plus',
       'sc-live-2',
       'sc-live-4',
+      'sc5000-prime',
+      'sc6000m-prime',
       'sc6000-prime',
       'xdj-az',
       'xdj-rx3',
@@ -311,7 +319,7 @@ function compile(dir, id) {
   const height = val(measured.top_face_above_desk_mm)
   if (![width, depth, height].every(good)) throw Error('Invalid body for ' + id)
   const bay = measured.rear_bay_mm?.depth ?? measured.rear_plate_mm?.recess
-  if (bay && ['cdj-3000', 'xdj-az', 'xdj-rx3', 'xdj-xz'].includes(id))
+  if (bay && ['cdj-3000', 'cdj-3000x', 'cdj-2000nxs2', 'xdj-az', 'xdj-rx3', 'xdj-xz'].includes(id))
     for (const q of data.rear_panel.controls) {
       if (q.in_bay) {
         q.face_y = val(bay)
@@ -326,16 +334,16 @@ function compile(dir, id) {
         q.bay_source = panel.recess_mm.c
       }
   }
-  if (['plx-1000', 'plx-crss12', 'sc6000-prime', 'technics-sl-1200gr2'].includes(id)) {
+  if (['plx-1000', 'plx-crss12', 'sc5000-prime', 'sc6000m-prime', 'sc6000-prime', 'technics-sl-1200gr2'].includes(id)) {
     const rear = data.rear_panel
     for (const q of rear.controls) {
       if (q.type === 'hinge_block') continue
-      if (id === 'sc6000-prime') q.face_y = q.face_setback_mm
+      if (['sc6000-prime', 'sc6000m-prime', 'sc5000-prime'].includes(id)) q.face_y = q.face_setback_mm
       else if (id === 'technics-sl-1200gr2') q.face_y = q.depth_mm ?? 3
       else q.face_y = val((rear.recess ?? rear.well).depth_mm)
       q.bay_source = 'est'
     }
-    if (id === 'sc6000-prime')
+    if (['sc6000-prime', 'sc6000m-prime', 'sc5000-prime'].includes(id))
       for (const q of data.front_panel.controls) {
         q.face_y = mm(depth - q.face_setback_mm)
         q.bay_source = 'est'

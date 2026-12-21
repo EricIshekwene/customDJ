@@ -1,6 +1,6 @@
 import {paintedKey} from './key-finish.js'
 import {bridgePlan} from './euphonia.js'
-import {playerDisplay,mixerDisplay} from './waves.js'
+import {playerDisplay,mixerDisplay,nxsJog} from './waves.js'
 import {requirePrintCheck} from './print-check.js'
 import {instrument,drawInstrument} from '../web/instruments.js'
 import {flxDisplay} from './jog.js'
@@ -45,7 +45,7 @@ export function unpack(g,d,refined=false){
   o.castShadow=o.receiveShadow=true
   if(id.startsWith('Lens.')){
     o.castShadow=false
-    o.material=new T.MeshPhysicalMaterial({color:0xfafbff,transmission:.985,roughness:.036,thickness:d.id==='ddj-flx10'?.46:1.21,ior:1.49,specularIntensity:d.id==='ddj-flx10'?.23:.56,envMapIntensity:.28})
+    o.material=new T.MeshPhysicalMaterial({color:0xfafbff,transmission:.985,roughness:.036,thickness:['cdj-3000x','cdj-2000nxs2','djs-1000','xdj-1000mk2','xdj-700'].includes(d.id)?.31:d.id==='ddj-flx10'?.46:1.21,ior:1.49,specularIntensity:d.id==='ddj-flx10'?.23:.56,envMapIntensity:.28})
   }
   if(id.startsWith('Aperture.'))o.castShadow=false
   if(refined)refineMaterial(o,d.id,textures)
@@ -117,7 +117,7 @@ function liveDisplay(o,p,engine,state){
  const landscape=!isFX&&!isPads&&p.type==='display'&&p.w/p.d>1.12
  c.width=flx?520:isPads?800:landscape?800:360
  c.height=flx?520:round?360:isPads?86:isFX?120:landscape?Math.round(800/Math.min(5,p.w/p.d)):480
- const player=p.src.device==='cdj-3000'&&p.src.id==='hood.display'&&!isFX&&!isPads
+ const player=['cdj-3000','cdj-2000nxs2'].includes(p.src.device)&&p.src.id==='hood.display'&&!isFX&&!isPads
  const mixer=p.src.device==='djm-s11'&&p.src.id==='mixer.touch_screen'&&isFX
  if(player){c.width=800;c.height=448}
  if(mixer){c.width=480;c.height=600}
@@ -137,6 +137,7 @@ function liveDisplay(o,p,engine,state){
    else if(isPads)engine.drawPads(side,c)
    else if(isFX)engine.drawFx(c)
    else if(flx)flxDisplay(c,engine,side)
+   else if(round&&['cdj-2000nxs2','xdj-1000mk2'].includes(p.src.device))nxsJog(c,engine,side)
    else if(round)roundDisplay(c,engine,side,['ns4fx','mixtrack-platinum-fx'].includes(p.src.device))
    else if(landscape)wideDisplay(c,engine,side)
    else engine.draw(side,c)
@@ -295,6 +296,22 @@ function displayModules(d,assets,s){
  }
  return groups
 }
+// Read the fitted hardware, including the recessed seat, trim and switch skirt.
+// A dossier dimension can describe only the moving actuator or a panel cut.
+export function mountedBounds(parts,assets){
+ const bounds=new Map()
+ for(const p of parts){
+   if(p.face!=='top')continue
+   const host=assets.get(p.src.device).parts.get(p.src.id)
+   const box=new T.Box3().setFromObject(host)
+   if(box.isEmpty())continue
+   bounds.set(p.id,{
+     w:2*Math.max(host.position.x-box.min.x,box.max.x-host.position.x),
+     h:2*Math.max(host.position.z-box.min.z,box.max.z-host.position.z)
+   })
+ }
+ return bounds
+}
 export function assembly(d,assets,engine){
  const state={root:new T.Group(),parts:new Map(),temp:new Set(),layers:[],lamps:new Map(),screens:[],lights:[],stockDisplays:new Map(),generated:[]}
  const s=state
@@ -325,7 +342,7 @@ export function assembly(d,assets,engine){
  })
  s.root.add(base)
  if(d.rebuilt){
-  const sheet=plate(d)
+  const sheet=plate({...d,inkBounds:mountedBounds(d.parts,assets)})
   s.generated.push(sheet);sheet.position.y=d.custom?0:.25
   s.root.add(sheet);s.layers.push([sheet,sheet.position.y,45])
  }
@@ -385,6 +402,7 @@ export function assembly(d,assets,engine){
   s.animating=false
   for(const {o,p,cap,pose,rotor,rocker,signals,fxChannel,actuator} of s.parts.values()){
    const resolved=bankRole(p.role,engine.banks),side=active[sideOf(resolved)]||active.L
+   if(rocker&&['cdj-3000x','cdj-2000nxs2','xdj-1000mk2'].includes(p.src.device)&&resolved.endsWith('.slip_reverse'))rocker.rotation.x=play&&side.reverse?-.24:0
    if(rocker&&resolved.startsWith('mixer.fx_paddle_')&&!rocker.userData.gripped)rocker.rotation.x=play&&engine.lit?.(resolved)?-.21:0
    if(fxChannel!=null&&fx){
      for(const [a,stock,light,dim] of signals)a.material=!play?stock:fx.active[fxChannel]?light:fx.assigned[fxChannel]?stock:dim
