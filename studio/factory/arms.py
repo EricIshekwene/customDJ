@@ -17,6 +17,88 @@ def rod(p, a, b, r, m, n=32, name="Tube"):
     return o
 
 
+def force_ring(carrier, spec, radius):
+    """Scale on the tapered pressure collar facing the pivot. No decal mesh."""
+    k = S.dev.id
+    silver = k == "plx-1000"
+    length = spec["counterweight"]["pressure_ring"]["len_mm"]
+    # PLX-1000 p11 and RP-8000 p9. The parked readings are from product
+    # three-quarter views. Estimate the third static reading on the CRSS12.
+    zero = {"plx-1000": 3, "plx-crss12": 3, "reloop-rp-8000-mk2": 2.5}[k]
+    face = "#c6c8ce" if silver else "#1e2025"
+    print_color = "#15161b" if silver else "#eef2fa"
+
+    def artwork():
+        im = Image.new("RGB", (768, 768), face)
+        dr = ImageDraw.Draw(im)
+        for j in range(40):
+            a = (j - zero * 10) * tau / 40
+
+            def point(rad):
+                return round(384 + rad * sin(a)), round(384 - rad * cos(a))
+
+            dr.line([point(173), point(222 if j % 5 else 268)], print_color, 5)
+            if j % 5 == 0:
+                mask = Image.new("L", (126, 126))
+                ImageDraw.Draw(mask).text(
+                    (63, 63), f"{j / 10:g}", font=ink.font(65), anchor="mm", fill=255
+                )
+                x, y = point(312)
+                im.paste(
+                    print_color,
+                    (x - 63, y - 63, x + 63, y + 63),
+                    mask.rotate(-a * 360 / tau, resample=Image.Resampling.BICUBIC),
+                )
+        return im
+
+    grad = S.mat("Tracking force scale", r=0.4, m=0.55 if silver else 0.12, image=artwork)
+    g = M._Part()
+    # Profile reversed through the flange so the printed face normal points
+    # toward the pivot. Knurl the grip edge only.
+    half = length / 2
+    r = radius
+    g.turn(
+        [
+            (4.58, -half + 0.4),
+            (5.15, -half),
+            (r * 0.43, -half),
+            (r - 0.33, -half + 0.98),
+            (r, -half + 1.32),
+            (r, half - 0.3),
+            (r - 0.38, half),
+            (4.58, half),
+        ],
+        grad,
+        240,
+        ring=True,
+        warp=lambda i, j: -0.26 if j in (4, 5) and i % 2 else 0,
+    )
+    m = g.mesh("Pressure collar")
+    S.uvMap(m, lambda p: (0.5 - p.x / (2 * r), 0.5 + p.y / (2 * r)))
+    uv = m.uv_layers.active.data
+    for j in range(m.polygons[3 * 240].loop_start, len(m.loops)):
+        uv[j].uv = (0.03, 0.03)
+    S.holder("Graduated collar", carrier, mesh=m)["printSurface"] = "integral"
+
+
+def slipmat(parent, spec, r, bottom, top):
+    """Felt ring with actual spindle bore and integral pale edge print."""
+    inner = spec.get("ring_r0", spec.get("ring_r", 141) - spec.get("ring_w", 0.6) / 2)
+    outer = spec.get("ring_r1", spec.get("ring_r", 141) + spec.get("ring_w", 0.6) / 2)
+
+    def art():
+        im = Image.new("RGB", (1536, 1536), spec["color"])
+        dr = ImageDraw.Draw(im)
+        for rad, col in [(outer, spec["ring_color"]), (inner, spec["color"])]:
+            pix = round(rad * 768 / r)
+            dr.ellipse((768 - pix, 768 - pix, 768 + pix, 768 + pix), fill=col)
+        return im
+
+    felt = S.mat("Printed felt", r=0.85, image=art)
+    mat = S.tube(parent, 0, 0, bottom, 3.75, r, top - bottom, felt, 180, "Slipmat")
+    S.uvMap(mat.data, S.flat(2 * r, 2 * r))
+
+
 def base(p, q, w, h):
     r = w / 2
     rim = q.get("rim") or {}
@@ -35,9 +117,11 @@ def base(p, q, w, h):
             }
             for i in range(4)
         ]
+    bored = S.dev.id in ("plx-1000", "plx-crss12", "reloop-rp-8000-mk2")
     g = M._Part()
     g.turn(
-        [
+        ([(3.74, 0.12)] if bored else [])
+        + [
             (r - 0.9, 0.12),
             (r, 0.39),
             (r, bottom - 0.3),
@@ -46,10 +130,12 @@ def base(p, q, w, h):
             (lip, above),
             (lip - 1.8, top),
             (lip - 2.25, top + 0.01),
-        ],
+        ]
+        + ([(3.74, top + 0.01)] if bored else []),
         S.black,
         212,
-        seal=True,
+        seal=not bored,
+        ring=bored,
     )
     for i, row in enumerate(rows):
         radius = v(row.get("r_top_view"), lip + 2.1 + i * 3.05)
@@ -89,6 +175,8 @@ def base(p, q, w, h):
     mat = q.get("slipmat") or q.get("mat") or {}
     radius = v(mat.get("dia"), (lip - 3) * 2) / 2
     z = max(top + 0.17, v(mat.get("top_h"), h))
+    if bored:
+        return slipmat(p, mat, radius, top + 0.01, z)
     S.cyl(p, 0, 0, top - 0.06, radius, z - top + 0.06, S.rubber, 0.15, 156, "Slipmat")
 
     if "groove_r" in mat:
@@ -130,7 +218,9 @@ def coupling(p, point, u, h, metal, open=False):
     turn = S.holder("Bayonet coupling", p, point - u * (length / 2))
     turn.rotation_euler = u.to_track_quat("Z", "Y").to_euler()
     S.tube(turn, 0, 0, 0, r * 0.63, r, length, metal, 64, "Retaining collar")
-    S.tube(turn, 0, 0, length * 0.17, r - 0.44, r + 0.35, length * 0.66, S.black, 72, "Knurled collar")
+    S.tube(
+        turn, 0, 0, length * 0.17, r - 0.44, r + 0.35, length * 0.66, S.black, 72, "Knurled collar"
+    )
     for i in range(12):
         z = length * (0.18 + i * 0.05)
         S.tube(turn, 0, 0, z, r, r + 0.58, 0.27, metal, 52, "Groove")
@@ -308,7 +398,8 @@ def mechanism(p, q, w, d, h):
                 (center[min(i + 1, len(center) - 1)] - center[max(i - 1, 0)]).normalized()
             )
             rim = g.loop(
-                vv + radius * (side * cos(j * tau / 32) + normal * sin(j * tau / 32)) for j in range(32)
+                vv + radius * (side * cos(j * tau / 32) + normal * sin(j * tau / 32))
+                for j in range(32)
             )
             if last:
                 g.wall(last, rim, metal)
@@ -320,7 +411,12 @@ def mechanism(p, q, w, d, h):
         sleeve = spec.get("headshell") or {}
         if not any(e["type"] == "locking_nut" for e in S.dev.deck):
             coupling(
-                p, center[-1] + u * (sleeve.get("nut_len_mm", 13) * 0.5), u, sleeve, metal, not sleeve
+                p,
+                center[-1] + u * (sleeve.get("nut_len_mm", 13) * 0.5),
+                u,
+                sleeve,
+                metal,
+                not sleeve,
             )
     elif t == "locking_nut":
         coupling(p, Vector((0, 0, z)), u, spec["headshell"], metal)
@@ -349,8 +445,46 @@ def mechanism(p, q, w, d, h):
         carrier = S.holder("Balance bearing", p, (0, 0, z))
         carrier.rotation_euler = rear.to_track_quat("Z", "Y").to_euler()
         w *= 0.5
+        if S.dev.id in ("plx-1000", "plx-crss12", "reloop-rp-8000-mk2"):
+            if t == "stylus_pressure_ring":
+                force_ring(carrier, spec, w)
+                return True
+            if t == "counterweight":
+                # The published PLX assembly length includes the dial. End
+                # the weight at the rear shoulder of the measured collar.
+                ring = next(x for x in S.dev.deck if x["type"] == "stylus_pressure_ring")
+                dist = Vector((ring["x"] - q["x"], ring["y"] - q["y"], 0)).length
+                start = max(
+                    -l / 2, -dist + spec["counterweight"]["pressure_ring"]["len_mm"] / 2 + 0.06
+                )
+                S.tube(carrier, 0, 0, start, 4.4, w, l / 2 - start, metal, 96, "Balance")
+                g = M._Part()
+                for z0 in (start + 0.33, l / 2 - 2.92):
+                    g.turn(
+                        [
+                            (w - 0.15, z0),
+                            (w + 0.27, z0 + 0.24),
+                            (w + 0.27, z0 + 2.39),
+                            (w - 0.15, z0 + 2.53),
+                        ],
+                        metal,
+                        224,
+                        ring=True,
+                        warp=lambda i, j: -0.27 if i % 2 else 0,
+                    )
+                S.holder("End knurls", carrier, mesh=g.mesh("End knurls"))
+                return True
         S.tube(
-            carrier, 0, 0, -l * 0.5, 4.4, w, l, metal if t == "counterweight" else S.poly, 72, "Balance"
+            carrier,
+            0,
+            0,
+            -l * 0.5,
+            4.4,
+            w,
+            l,
+            metal if t == "counterweight" else S.poly,
+            72,
+            "Balance",
         )
         for j in range(6):
             S.tube(carrier, 0, 0, (j / 6 - 0.5) * l, w - 0.35, w + 0.1, 0.28, S.black, 52, "Groove")
@@ -433,10 +567,16 @@ def mechanism(p, q, w, d, h):
                 r=0.41,
                 glow=0.36,
                 image=lambda: ink.cap(
-                    q["window_text"], "#132f53" if lit else "#aeb7bb", color if lit else "#26282a", w-.16,d-.16
+                    q["window_text"],
+                    "#132f53" if lit else "#aeb7bb",
+                    color if lit else "#26282a",
+                    w - 0.16,
+                    d - 0.16,
                 ),
             )
-        S.box(p, 0, 0, 0.005, w, d, h, mat, 0.37, 0.08, "Indicator lens", bool(q.get("window_text")))
+        S.box(
+            p, 0, 0, 0.005, w, d, h, mat, 0.37, 0.08, "Indicator lens", bool(q.get("window_text"))
+        )
     elif t == "button" and q.get("style") == "unlit" and not q.get("dia") and q.get("cap_text"):
         led = q.get("led")
 
