@@ -100,6 +100,8 @@ function controls(device, face, q, template) {
     q = { ...q, w: q.frame.w, hgt: q.frame.hgt }
   if (device.id === 'roland-dj-808' && id === 'vt.mic_switch' && q.rotation_deg === -90)
     q = { ...q, w: q.d, d: q.w, rotation_deg: 0 }
+  if (device.id === 'prime-4-plus' && id.endsWith('.xf_assign'))
+    q = { ...q, ...q.frame, rotation_deg: 0 }
   if (device.id === 'ddj-flx10' && face === 'rear' && flxSurvey[id])
     q = { ...q, ...flxSurvey[id] }
   const { pos, size, h, tol_mm: tol } = q.conf

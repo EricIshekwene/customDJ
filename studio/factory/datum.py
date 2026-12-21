@@ -114,6 +114,9 @@ class Device:
                 and c.get("rotation_deg") == -90
             ):
                 c.update(w=c["d"], d=c["w"], rotation_deg=0)
+            elif id == "prime-4-plus" and c["id"].endswith(".xf_assign"):
+                # The nominal drawing gives the 4.3 x 5.3 mm tip and a separate 12.7 x 8.5 mm seat.
+                c.update(lever_w=c["w"], lever_d=c["d"], rotation_deg=0, **c["frame"])
         if id == "ddj-flx10":
             io = json.loads((HERE / "flx-measures.json").read_text())["overrides"]
             for face, c in self.ctrls:
