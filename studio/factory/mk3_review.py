@@ -64,6 +64,23 @@ def divisions(c):
 
 def component(dev, p, c, w, d, h):
     n = c["id"]
+    if dev.id in ("xdj-rx3", "xdj-xz") and browse(dev, p, c, w, d, h):
+        return True
+    if dev.id == "xdj-xz" and n == "mixer.fx_quantize":
+        S.cyl(p, 0, 0, 0.01, w / 2, h - 0.03, S.black, 0.38, 60, "Actuator")
+        S.cyl(
+            p,
+            0,
+            0,
+            h - 0.06,
+            c["led_dot"]["dia"] / 2,
+            0.065,
+            S.gel(c["led_dot"]["color"]),
+            0.02,
+            48,
+            "Status",
+        )
+        return True
     if dev.id == "xone-96":
         if c.get("ring_light") and not c.get("cap_marks"):
             ring = c["ring_light"]
@@ -191,6 +208,14 @@ def panels(d, marks):
 
 def print_control(d, c, text, segment, white, dim):
     x, y = c["x"], c["y"]
+    if d.id == "xdj-xz":
+        if c["id"] in ("deck_left.delete", "deck_right.delete", "mixer.fx_on_off"):
+            text(x, y - c["dia"] / 2 - c["label_gap_mm"], c["label"], c["legend_mm"], 16)
+            return True
+        if c["id"] in ("mixer.input_ch3", "mixer.input_ch4"):
+            text(x, y - 13.8, c["label"], 2.9, 21)
+            text(x, y - 7.85, "USB   LINE   PHONO", 2.64, 24)
+            return True
     if d.id == "traktor-s4-mk3" and c.get("side_labels"):
         text(x + 5.2, y, c["side_labels"][1], 2.36, 7.8)
     if d.id == "sc-live-4" and c["id"].endswith(".xf_assign"):
@@ -204,3 +229,115 @@ def print_control(d, c, text, segment, white, dim):
         if c["id"] == "fx.touch_strip":
             text(x, y + 68, "TIME DIVISION", 2.2, 19)
     return False
+
+
+def wing_z(y):
+    from math import tan
+
+    # 102.9 and 84.5 mm above the desk at the back and load keys.
+    return 18.89 + (-3.31 - y) * tan(radians(13))
+
+
+def housing_print(dev, rear, front, x1, x2):
+    """Printed directly on the inclined pod, including the RX3 extension."""
+    from ink import lettering
+
+    def art():
+        s = 14
+        img = Image.new("RGB", (round((x2 - x1) * s), round((front - rear) * s)), "#111217")
+        draw = ImageDraw.Draw(img)
+
+        def label(x, y, t, size, width):
+            lines = t.splitlines()
+            for i, line in enumerate(lines):
+                v = y + (i - (len(lines) - 1) * 0.5) * size
+                lettering(draw, ((x - x1) * s, (v - rear) * s), line, "#f0f1f4", size * s, width * s)
+
+        if dev.id == "xdj-xz":
+            for r in dev.m["screen_housing"]["prints"]:
+                width = (
+                    7.7
+                    if r["id"] in ("screen.time_mode_text", "screen.auto_cue_text")
+                    else 15
+                    if r["id"] in ("screen.track_filter_text", "screen.tag_track_text")
+                    else 24
+                )
+                label(r["x"], r["y"], r["text"], r["size"], width)
+        else:
+            label(503.42, 38.7, "LOAD", 3.24, 11.8)
+            label(503.42, 57, "•• INST.DOUBLES", 2.48, 25)
+        return img
+
+    return (
+        S.mat("Controller hood", r=0.39, image=art),
+        lambda q: ((q.x + dev.W / 2 - x1) / (x2 - x1), (q.y - dev.D / 2 + front) / (front - rear)),
+    )
+
+
+def browse(dev, p, c, w, d, h):
+    from math import cos
+    import dials
+    from ink import lettering
+
+    rx = dev.id == "xdj-rx3"
+    prefix = "browse." if rx else "screen."
+    key = c["id"].removeprefix(prefix)
+    if key not in ("encoder", "back", "tag_track", "track_filter", "shortcut", "short_cut") or not c[
+        "id"
+    ].startswith(prefix):
+        return False
+    center = next(q for q in dev.deck if q["id"] == prefix + "encoder")
+    cx, cy = center["ring"].get("centre", (center["x"], center["y"]))
+    radius = center["ring_dia"] / 2
+    if key == "encoder":
+        # The XZ dossier y refers to the projected top of the dial, not the spindle base.
+        S.tube(p, 0, 0, 0.02, 12.5, radius, 2.14 if rx else 0.82, S.poly, 128, "Dished rim")
+        S.tube(
+            p,
+            0,
+            0,
+            0.03,
+            w / 2 + 0.35,
+            12.5,
+            2.28 if rx else 0.95,
+            S.steel if rx else S.ice,
+            96,
+            "Trim",
+        )
+        S.dial(p, c, w, h)
+        for obj in p.children:
+            obj.location.y += (c["y"] - cy) / cos(p.rotation_euler.x)
+        return True
+    x, y = c["x"] - cx, (cy - c["y"]) / cos(p.rotation_euler.x)
+
+    def graphic():
+        W, H = round(w * 20), round(d * 20)
+        img = Image.new("RGB", (W, H), "#25262a")
+        draw = ImageDraw.Draw(img)
+        lines = c["cap_text"].splitlines()
+        if key == "track_filter":
+            lines.append("—EDIT")
+        mid = H - 3.81 * 20 if y < 0 else 6.77 * 20
+        for i, line in enumerate(lines):
+            lettering(
+                draw, (W / 2, mid + (i - (len(lines) - 1) * 0.5) * 43), line, "#eef1f3", 47, W - 32
+            )
+        return img
+
+    mat = S.mat("Curved switch", "25262a", 0.52)
+    cap = S.mat("Curved switch • " + key, r=0.52, image=graphic) if rx else mat
+    # Each inward edge follows the spindle. Adjacent caps have independent bevels.
+    g = S.M._Part()
+    last = None
+    for bevel, z in ((0.09, 0.025), (0, 0.17), (0, h - 0.23), (0.08, h - 0.07), (0.24, h)):
+        loop = g.loop(dials._quad_profile(w, d, 1.19, x, y, radius + 0.25, bevel, z))
+        if last is None:
+            dials._face(g, loop, mat, True)
+        else:
+            g.wall(last, loop, mat, False)
+        last = loop
+    dials._face(g, last, cap)
+    obj = S.holder("Curved key", p, mesh=g.mesh("Key " + key, (w, d)))
+    if rx:
+        obj["printSurface"] = "integral"
+    return True
