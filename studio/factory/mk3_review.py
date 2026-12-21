@@ -49,6 +49,8 @@ def wall(dev, face, mark, draw, xy, fg):
 
 
 def panels(d, marks):
+    if d.id == "sc-live-4":
+        return [m for m in marks if m.get("text") != "A — • — B"]
     if d.id == "xone-96":
         # MUTE is outside the 14.48 mm circular switch well.
         return [dict(m, rect=[316.2,192.38,323.65,195.14]) if m.get("text") == "MUTE" else m for m in marks]
@@ -56,4 +58,17 @@ def panels(d, marks):
 
 
 def print_control(d, c, text, segment, white, dim):
+    x,y=c["x"],c["y"]
+    if d.id == "traktor-s4-mk3" and c.get("side_labels"):
+        text(x + 5.2, y, c["side_labels"][1], 2.36, 7.8)
+    if d.id == "sc-live-4" and c["id"].endswith(".xf_assign"):
+        text(x, y - 9.0, "THRU", 2.28, 9)
+        text(x, y - 6.1, "A — • — B", 2.28, 19)
+        return True
+    if d.id == "x1850-prime":
+        if c.get("lever") and c.get("side_labels"):
+            for sign, label in zip((-1,1), c["side_labels"]):
+                text(x + sign*(c["w"]/2+5.4), y, label, 2.16, 9.3)
+        if c["id"] == "fx.touch_strip":
+            text(x, y + 68, "TIME DIVISION", 2.2, 19)
     return False

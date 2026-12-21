@@ -20,7 +20,7 @@ def audio():
     return tracks
 
 
-def idle(kind):
+def idle(kind, channel=0):
     left, right = audio()
     W, H = {"jog": (360, 360), "deck": (1280, 720), "mixer": (432, 768)}[kind]
     out = Image.new("RGB", (W, H), "#060910")
@@ -48,19 +48,20 @@ def idle(kind):
                 dr.line((x + i, y - v * 0.42, x + i, y + v * 0.42), white)
 
     if kind == "deck":
+        track = (left, right)[channel]
         dr.rectangle((0, 0, W, 125), "#161c24")
         dr.rounded_rectangle((22, 18, 114, 108), 8, fill="#144c85")
-        text(68, 62, "01", 54, 86)
-        text(329, 64, left["name"], 63, 380)
+        text(68, 62, f"{channel+1:02d}", 54, 86)
+        text(329, 64, track["name"], 63, 380)
         text(897, 64, "BEAT GRID", 37, 220, cyan)
-        text(1161, 64, "8A", 54, 133, orange)
+        text(1161, 64, track["key"], 54, 133, orange)
         for i in range(17):
             x = 32 + i * 76
             dr.line((x, 154, x, 431), "#404955", 2 if i % 4 == 0 else 1)
-        wave(left, 32, 296, 1216, 258, detail=True)
+        wave(track, 32, 296, 1216, 258, detail=True)
         dr.line((640, 147, 640, 447), white, 3)
         dr.rectangle((0, 451, W, 573), "#101722")
-        for x, msg in ((93, "CUE"), (359, "00:00.0"), (770, "+0.00%"), (1114, "124.0")):
+        for x, msg in ((93, "CUE"), (359, "00:00.0"), (770, "+0.00%"), (1114, f"{track['bpm']:.1f}")):
             text(
                 x,
                 510,
@@ -69,7 +70,7 @@ def idle(kind):
                 320 if x > 100 else 148,
                 white if x != 1114 else orange,
             )
-        wave(left, 32, 634, 1216, 78)
+        wave(track, 32, 634, 1216, 78)
         dr.line((32, 685, W - 32, 685), "#738194", 3)
     elif kind == "mixer":
         text(108, 51, "124.0", 48, 143)
@@ -94,7 +95,8 @@ def idle(kind):
 
 def pixels(p, q, w, d, loc, kind):
     n = "Pixels:" + q["id"]
-    a = S.mat("Display • " + q["id"], r=0.21, m=0.02, glow=0.54, image=lambda: idle(kind))
+    channel = int(S.dev.id == "traktor-s4-mk3" and q["id"] == "deck_right.display")
+    a = S.mat("Display • " + q["id"], r=0.21, m=0.02, glow=0.54, image=lambda: idle(kind, channel))
     g = M._Part()
     xy = (
         [(w * 0.5 * cos(i * tau / 128), d * 0.5 * sin(i * tau / 128), 0) for i in range(128)]
