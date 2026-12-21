@@ -19,6 +19,7 @@ pods = {
     "cdj-3000": (-21, 117.3, 1.36, 11.7, 49.4, 279.5, -29.2),
     "opus-quad": (-67.31, 95.15, -8.3, 14, 290.84, 634.84, -75.53),
     "prime-2": (-35.47, 77.06, 0.4, 19.8, 232.5, 412.2, -35.47),
+    "denon-dj-prime-4": (-43.9, 90.7, 2.4, 32, 244.34, 484.14, -53.3),
     "prime-4-plus": (-43.9, 90.7, 2.4, 32, 244.34, 484.14, -53.3),
     "sc-live-2": (-48.4, 72, 1, 19.7, 195.59, 456.09, -57),
     "sc-live-4": (-50.3, 70.2, 2, 19, 229.1, 489.6, -58.7),
@@ -96,7 +97,7 @@ def pod(d, c):
                 (rear, underside["z_at_y0"] - d.H),
                 (front, underside["z_at_y0"] + front * underside["slope"] - d.H),
             ]
-        if d.id == "prime-4-plus":
+        if d.id in ("prime-4-plus", "denon-dj-prime-4"):
             pts = [(front, z0 - 0.09), (rear, z1 - 0.09), (foot, z1 - 13), (front - 8, -9)]
         if d.id == "opus-quad":
             pts = [(front, z0 - 0.09), (rear, z1 - 0.09), (foot, -0.8), (0, -42.4), (front, z0 - 2.9)]
@@ -214,6 +215,9 @@ def pod(d, c):
 
 
 def shell(d, c, finish):
+    if d.id=="numark-dj2go2-touch":
+        import dj2go
+        return dj2go.shell(d,c,finish)
     if d.id == "denon-dj-lc6000-prime":
         import lc6000
         return lc6000.shell(d,c,finish)

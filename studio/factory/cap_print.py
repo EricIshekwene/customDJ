@@ -88,6 +88,10 @@ def compact(p, c, w, d, h):
     Both 400 images show a black SYNC centre with red type inside a ring.
     """
     dev, key = S.dev.id, c["id"].split(".")[-1]
+    if dev=="ddj-200" and c.get("style")=="framed":
+        import ddj200
+        ddj200.small(p,c,w,d,h)
+        return True
     if dev == "ddj-rev1" and key == "deck_select":
         # The manual gives separate actuator, rim and aperture diameters.
         # The top reference shows amber numerals about 12 px high at 3 px/mm.
@@ -119,7 +123,7 @@ def compact(p, c, w, d, h):
         S.box(p, 0, 0, 0, w + 0.72, d + 0.72, 0.11, S.recess, 1, 0.04, "Cap reveal")
         button(p, "Key lens", w, d, 0.04, h, face.material(key, 0), c["corner_r"], 0.35)
         return True
-    if dev not in ("ddj-400", "ddj-flx2", "ddj-grv6", "ddj-flx6") or c["type"] != "button":
+    if dev not in ("ddj-200", "ddj-400", "ddj-flx2", "ddj-grv6", "ddj-flx6") or c["type"] != "button":
         return False
     if dev == "ddj-flx2" and c.get("cap_frame"):
         # SHIFT is an unlit print within a frame on an opaque black key.
@@ -140,7 +144,7 @@ def compact(p, c, w, d, h):
         face = Face(w, w, "#242426")
         face.arrow(-1 if c["cap_icon"] == "arrow_left" else 1, 1.78, 1.84, c["light"])
         glow = 0
-    elif key in ("reloop_exit", "beat_sync", "smart_fader") and spec:
+    elif (key in ("reloop_exit", "beat_sync", "smart_fader") or (dev == "ddj-200" and key == "transition_fx")) and spec:
         radius = spec["dia"] / 2
         if spec.get("icon") == "ring_dot":
             face = Face(w, w, spec["bg"])

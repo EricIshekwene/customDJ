@@ -757,7 +757,9 @@ def component(face, c):
     if (
         (dev.id=="djs-1000" and __import__("djs").control(p,c,w,d,h))
         or (dev.id=="numark-ndx500" and __import__("ndx").part(p,c,w,d,h))
+        or (dev.id == "numark-dj2go2-touch" and __import__("dj2go").component(p,c,w,d,h))
         or (dev.id == "denon-dj-lc6000-prime" and __import__("lc6000").component(p, c, w, d, h))
+        or (dev.id == "denon-dj-prime-4" and __import__("prime4").component(p,c,w,d,h))
         or (dev.id == "sc5000-prime" and sc5.component(p, c, w, d, h))
         or (dev.id == "sc6000m-prime" and sc6m.component(p, c, w, d, h))
         or mixer250.component(dev, p, c, w, d, h)
@@ -1048,6 +1050,12 @@ def build(id):
     body()
     parts = [component(face, c) for face, c in dev.ctrls]
     io_housing.mill(dev, bpy.data.objects["Chassis"])
+    if id == "numark-dj2go2-touch":
+        # Do not interpolate a machined cheek into its round socket walls.
+        for name in ("Left", "Right"):
+            for face in bpy.data.objects[name].data.polygons:
+                if abs(face.normal.x) > 0.999:
+                    face.use_smooth = False
     bpy.context.view_layer.update()
     for part in parts:
         assert bpy.data.objects[part["id"]].parent == root, part

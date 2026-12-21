@@ -21,3 +21,19 @@ Build one instrument by combining geometry and working controls from several dev
 ## Scope
 
 Local work only. No production deployments, customer communications or changes to other projects. Stop work at 70% weekly usage so 30% remains. Save checkpoints with remaining gaps. No model receives a physical production sign-off from a visual test.
+
+## Phase 3 and 4 checkpoint
+
+The local release contains 85 measured presets with 9,673 installed parts across 3,303 templates. There are nine mixed builds. Of the remaining 283 roadmap entries, 271 open as studies with substitute parts and 12 are references. Only measured presets supply physical parts. The live counts and individual limitations are in progress.html. Nine older presets still need additional calibrated views.
+
+Open #pick/ddj-flx4 to start with a blank case. In Design, open Add a part or Swap part and choose Pick on model. Switch camera to see the front or rear. Choose Save part to keep a part in this browser. Link A + B to edit both sides. In Combine, choose Whole panel for each source to include the front and rear connections. Use Share for a standalone demo and save the editable JSON for later changes.
+
+### Adding another measured preset
+
+From studio, set SCR to the existing build scratch directory, OUT to the output directory, PY to the inspection Python and BP to the Blender Python. Use a separate scratch directory under $SCR/p34 for each slug. Keep originals outside source control. Follow AGENTS.md for assembly inspection, changes and before/after images.
+
+1. Prepare the dossier, factory files, native model, mounting study, ten angles and mounted part sheets. Open every sheet. Check the live editor and all opaque or occluded surfaces.
+2. Record only the pages inspected with a concrete finding. For example, for pages one through three, run `SCR="$SCR/p34/$id" "$PY" lab/record-review.py "$id" 1-3 "$observation"`. Repeat after any rebuild.
+3. Run `bash lab/import-reviewed.sh "$id"`. This checks the sheet hashes and part identities, grades the references, builds selection maps and checks wall fittings and printed surfaces.
+4. Verify counts against the source before adding the inventoryRow from catalog/inventory.mjs to catalog/inventory.json. Update the corresponding hardware expectations in catalog/cad.test.mjs and tests/mechanics.test.mjs.
+5. Run `bash lab/verify-release.sh`. Review checks/phase-review.json alongside progress.html and the individual part views. Calibrations and geometry checks do not prove manufacturing tolerances. Current playback uses four audio decks and only assigned functions respond.

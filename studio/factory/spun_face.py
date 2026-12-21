@@ -16,7 +16,7 @@ def finish(c, dia, device):
     y,x = np.mgrid[-side//2:side//2,-side//2:side//2]
     rho = np.hypot(x,y)
     theta = np.arctan2(y,x)
-    plastic = device in ("traktor-mx2","ddj-flx2")
+    plastic = device in ("traktor-mx2","ddj-flx2","ddj-200")
     tone = spec.get("bg", "#242427" if plastic else "#191a1d")
     # A soft anisotropic reflection and fine circular tool marks. The ridges
     # and bevel are still geometric, with the same UVs over the whole face.
@@ -67,7 +67,7 @@ def build(p,c,w,h):
     spec = c.get("cap_face",{})
     ring=spec.get("ring",{})
     outer=w/2
-    plain=dev in ("traktor-mx2","ddj-flx2")
+    plain=dev in ("traktor-mx2","ddj-flx2","ddj-200")
     radius=spec.get("dia", w-(.55 if plain else 3.4))/2
     hole=c.get("hole_dia",w+1.2)/2
     seat=max(outer+.06,hole-.05)

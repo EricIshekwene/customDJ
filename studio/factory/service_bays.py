@@ -164,6 +164,7 @@ STEPPED = {
     "xdj-xz",
     "xdj-rx3",
     "prime-2",
+    "denon-dj-prime-4",
     "prime-4-plus",
     "sc-live-2",
     "sc-live-4",
@@ -656,7 +657,7 @@ def power_button(p, q, w, h):
             (96, 96),
             "power icon",
             "#252628",
-            133 if S.dev.id == "prime-4-plus" else 102,
+            133 if S.dev.id in ("prime-4-plus", "denon-dj-prime-4") else 102,
             134,
             S.ink.lettering,
         )

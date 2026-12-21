@@ -79,7 +79,7 @@ def groups(dev, items, mode):
     if mode == "cluster":
         for k in items:
             if (
-                dev in ("prime-2", "prime-4-plus")
+                dev in ("prime-2", "prime-4-plus", "denon-dj-prime-4")
                 and k == "mixer.browse"
                 or dev == "prime-go-plus"
                 and k == "browse.encoder"

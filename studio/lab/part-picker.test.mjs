@@ -12,3 +12,19 @@ test('Invalid map extents, unknown owners and incomplete streams fail closed',()
  for(const data of [[],[4],[3,1],[5,0],[4,3],[1,1,1,2,4,0],[2,1,1,0,4,1]])
   assert.equal(validateMap(new Uint32Array(data),4,2),false)
 })
+
+import {savedParts} from './saved-parts.js'
+test('Saved parts follow exact donor and instance across designs and discard stale references',()=>{
+ const a={device:'left',id:'deck.cue'},b={device:'right',id:'deck.cue'}
+ let store=['missing/cue','left/deck.cue','left/deck.cue']
+ const tray=savedParts([{parts:[a,b]}],()=>store,v=>{store=v;return true})
+ assert.deepEqual(tray.get(),[a])
+ assert.ok(tray.toggle(b))
+ assert.deepEqual(tray.get(),[b,a])
+ assert.ok(tray.has({...a}))
+ assert.ok(tray.toggle(a))
+ assert.deepEqual(tray.get(),[b])
+ store='invalid'
+ assert.deepEqual(tray.get(),[])
+ assert.equal(tray.toggle({id:'missing'}),false)
+})

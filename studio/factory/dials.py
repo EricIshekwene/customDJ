@@ -201,6 +201,7 @@ def _flx(dev, p, c, w, h):
 
 _QUADRANTS = {
     "prime-2": "mixer.browse",
+    "denon-dj-prime-4": "mixer.browse",
     "prime-4-plus": "mixer.browse",
     "prime-go-plus": "browse.encoder",
     "sc-live-2": "screen_pod.browse",
@@ -287,6 +288,7 @@ def custom(dev, p, c, w, h):
 # diameter serving as a hard clearance limit.
 _CUT_RADIUS = {
     "prime-2": 14.2,
+    "denon-dj-prime-4": 16.6,
     "prime-4-plus": 16.6,
     "prime-go-plus": 17.5,
     "sc-live-2": 16.1,
@@ -300,7 +302,7 @@ def _browse(dev, p, c, h):
     # white light pipe and black lip continue past it. Prime 2 lists its
     # 27.4 mm outer bezel separately from the 24.97 mm inner section.
     go = dev.id == "prime-go-plus"
-    chrome = dev.id == "prime-2"
+    chrome = dev.id in ("prime-2","denon-dj-prime-4")
     outer = 13.05 if go else 13.7 if chrome else c["skirt_dia"] * 0.5
     band = c.get("lit_band") or c.get("lit_ring") or {}
     dial = (c["skirt_dia"] if go else c["dia"]) * 0.5
@@ -420,7 +422,7 @@ def _key(dev, p, c, w, d, h, center, key):
     base = c.get("cap_color") or "#1b1c21"
     dark = S.mat("Browse key " + base, base, 0.49)
     cap = dark
-    if dev.id.startswith("prime-"):
+    if dev.id.startswith(("prime-", "denon-dj-prime-")):
 
         def graphic():
             import ink
@@ -466,7 +468,7 @@ def _key(dev, p, c, w, d, h, center, key):
         last = inset
     _face(g, last, cap)
     obj=S.holder("Curved key", p, mesh=g.mesh("Key " + key, (w, d)))
-    if dev.id.startswith("prime-"):
+    if dev.id.startswith(("prime-", "denon-dj-prime-")):
         obj["printSurface"]="integral"
 
 
@@ -534,7 +536,7 @@ def quadrant(dev, p, c, w, d, h):
         return False
     pivot = next(v for v in dev.deck if v["id"] == center)
     _key(dev, p, c, w, d, h, pivot, key)
-    if not dev.id.startswith("prime-"):
+    if not dev.id.startswith(("prime-", "denon-dj-prime-")):
         if key in ("back", "fwd"):
             _legend(p, key.upper(), d * 0.5 + 3.26, w - 0.85)
         else:

@@ -1,3 +1,4 @@
+import {savedParts} from './saved-parts.js'
 import {partPicker} from './part-picker.js'
 import {joinedCase} from './rack.js'
 import {capFits} from './key-art.js'
@@ -74,6 +75,7 @@ async function run(){
  const [catalog,grades]=await Promise.all([read('catalog.json'),read('checks/index.json'),document.fonts.load('600 16px "Barlow Condensed"')])
  const db=indexCatalog(catalog)
  const devices=Array.from(db.devices.values()).filter(d=>catalog.shipped.includes(d.id)).sort((a,b)=>order(a.id)-order(b.id))
+ const pins=savedParts(devices,()=>cache('savedParts',[]),v=>store('savedParts',v))
  const engine=new DeckEngine(4),past=[],future=[]
  let c=recipe(),d,fit,cost,cut,playing=false,moving=false,selected=null,tab='build',loading=false,filter='',sectionFilter='',bookmarks=cache('saved',[])
  if(!Array.isArray(bookmarks))bookmarks=[]
@@ -279,6 +281,7 @@ async function run(){
   const changed=!!c.edits[p.id]
   const metadata=('<dl><dt>Footprint</dt><dd>'+size(p)+'</dd><dt>Face</dt><dd>'+esc(locationName(p))+'</dd>'+(p.travel?'<dt>Travel</dt><dd>'+round(p.travel)+' mm</dd>':'')+'</dl>')
   const built=section(kindTitle(p.type),'<div class="card outlined">'+preview(src)+'<span><strong>'+esc(modelName(src.device))+'</strong><small>'+esc(short(src))+'</small></span></div>'+metadata+btn('swap','Swap part','swap','accent full')+
+   btn('pinControl',pins.has(src)?'Remove from saved parts':'Save part','save','link')+
    (p.group?btn('groupLink','Edit section','build','link'):'')+
    (p.swapped?hint('Original part from '+modelName(orig.device)+'. Its assignment stays with this position.'):'')+
    (src.device==='rane-performer'&&p.type==='jog_wheel'?'<div class="two" style="margin-top:10px">'+btn('display','Jog display')+btn('layers','Layers')+'</div>':''),
@@ -296,6 +299,12 @@ async function run(){
   host.innerHTML='<div class="inspector"><div>'+built+'</div><div>'+customize+'</div></div>'
   on('overview',()=>{if(nav.detail)nav.back();activateTab('build')})
   on('swap',()=>browse(p))
+  on('pinControl',()=>{
+   if(pins.toggle(src)){
+     render()
+     toast(pins.has(src)?'Saved in Add a part → Saved parts':'Removed from saved parts')
+   }
+  })
   if(p.group)on('groupLink',()=>sectionEditor(p.group))
   if($('display')){on('display',()=>stage.focus(p.id,'display'));on('layers',()=>stage.focus(p.id,'layers'))}
   if(pair)$('syncBoth').onchange=e=>linked=e.target.checked
@@ -593,7 +602,7 @@ async function run(){
   const sources=devices.filter(d=>options.some(p=>p.device===d.id))
   modal(swap?'Swap '+kindTitle(target.type).toLowerCase():'Add a part','<div class="mapLaunch">'+searchBox('Find a control, model or style')+btn('showMap','Pick on model','target','primary')+'</div>'+'<div class="row filter"><select aria-label="Source model" id="source">'+choices([['','All models'],...sources.map(d=>[d.id,sourceLabel(d)])])+'</select>'+
    (swap?'<label><input type="checkbox" id="fitsOnly"> Fits only</label>':'<select aria-label="Category" id="category">'+choices([['','All part types'],...types.map(k=>[k,kindTitle(k)])])+'</select>')+
-   '</div>'+(!swap&&d.custom?'<div id="faces" class="pills">'+['top','front','rear','left','right'].map(k=>btn('face-'+k,words(k),'','')).join('')+'</div>':'')+(pair?'<label class="toggle"><input type="checkbox" id="pairDecks"> Swap both decks · A + B</label><p id="pairWarning" role="alert" class="muted"></p>':'')+'<label class="toggle"><input type="checkbox" id="exact"> Show each individual control</label><p class="muted" id="listInfo"></p><div id="results"></div>',true)
+   '</div>'+(!swap&&d.custom?'<div id="faces" class="pills">'+['top','front','rear','left','right'].map(k=>btn('face-'+k,words(k),'','')).join('')+'</div>':'')+(pair?'<label class="toggle"><input type="checkbox" id="pairDecks"> Swap both decks · A + B</label><p id="pairWarning" role="alert" class="muted"></p>':'')+'<div class="row pinOptions"><label class="toggle"><input type="checkbox" id="exact"> Show each individual control</label><label class="toggle"><input type="checkbox" id="pinsOnly"> Saved parts ('+pins.get().length+')</label></div><p class="muted" id="listInfo"></p><div id="results"></div>',true)
   if(pair){
     $('pairDecks').checked=linked
     $('pairDecks').onchange=e=>{linked=e.target.checked;if($('syncBoth'))$('syncBoth').checked=linked;$('pairWarning').textContent='';draw()}
@@ -635,7 +644,7 @@ async function run(){
    const both=!!$('pairDecks')?.checked
    modal(swap?'Replace '+label(target)+(both?' on both decks':''):'Pick a part','<div id="mapRoot"></div>',true)
    partPicker({root:$('mapRoot'),devices:sources,initial,view:face,modelName:sourceLabel,
-     hash:id=>grades[id]?.modelSha256,back:id=>browse(target,id,face),
+     pins,hash:id=>grades[id]?.modelSha256,back:id=>browse(target,id,face),
      action:swap?(both?'Swap both':'Swap part'):'Add part',check:p=>swapReason(p,both),accept:p=>usePart(p,both)})
   })
   function draw(){
@@ -644,8 +653,9 @@ async function run(){
       on('face-'+k,()=>{face=k;$('category').value='';$('source').value='';draw()})
     }
     const query=$('query').value,dev=$('source').value,type=$('category')?.value
-    const exact=$('exact').checked||!!dev||query.trim().length>1, used=new Set()
-    const matches=options.filter(p=>p.face===face&&(!dev||p.device===dev)&&(!type||p.type===type)&&has([p.name,kindTitle(p.type),short(p),p.style,sourceLabel(device(p.device)),p.label,p.id,locationName(p)].join(' '),query)).filter(p=>{
+    const pinned=$('pinsOnly').checked?new Set(pins.get()):null
+    const exact=!!pinned||$('exact').checked||!!dev||query.trim().length>1, used=new Set()
+    const matches=options.filter(p=>(!pinned||pinned.has(p))&&p.face===face&&(!dev||p.device===dev)&&(!type||p.type===type)&&has([p.name,kindTitle(p.type),short(p),p.style,sourceLabel(device(p.device)),p.label,p.id,locationName(p)].join(' '),query)).filter(p=>{
        const key=[p.device,p.template||p.id,p.face].join('/')
        if(exact)return true
        if(used.has(key))return false
@@ -659,7 +669,7 @@ async function run(){
       const score=p=>Math.abs(Math.log(p.w/target.w))+Math.abs(Math.log(p.d/target.d))+(p.id===target.src.id?0:.06)
       results.sort((a,b)=>Number(b.test.ok)-Number(a.test.ok)||score(a.p)-score(b.p))
     }
-    $('listInfo').textContent=results.length+' options'+(swap?' · Target '+size(target)+' · '+(roles[target.role]||'Visual only'):' · Place at full size, then drag to adjust')
+    $('listInfo').textContent=results.length+(results.length===1?' option':' options')+(swap?' · Target '+size(target)+' · '+(roles[target.role]||'Visual only'):' · Place at full size, then drag to adjust')
     const host=$('results');host.replaceChildren()
     let offset=0
     function more(){
@@ -680,10 +690,14 @@ async function run(){
      offset+=45
      if(offset<results.length){host.insertAdjacentHTML('beforeend',btn('loadmore','Show more','plus'));on('loadmore',more)}
     }
-    if(results.length)more();else host.innerHTML=hint('No matches. Try another model or filter.')
+    if(results.length)more();else host.innerHTML=hint(pinned?'No saved parts match this face and filter. Pick on model to save a part.':'No matches. Try another model or filter.')
     host.scrollTop=0
   }
   if(show){$('showMap').click();return}
+  $('pinsOnly').onchange=()=>{
+   if($('pinsOnly').checked){$('source').value='';$('query').value='';if($('category'))$('category').value=''}
+   draw()
+  }
   $('exact').onchange=draw;$('query').oninput=draw;$('source').onchange=draw;$(swap?'fitsOnly':'category').onchange=draw;draw()
  }
  function find(){

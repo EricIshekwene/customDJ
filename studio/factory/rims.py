@@ -16,6 +16,11 @@ def center(p, q, r, z):
     def face():
         im = Image.new("RGB", (640, 640), ink.color(q.get("hub_color"), "#0f1014"))
         dr = ImageDraw.Draw(im)
+        if S.dev.id=="ddj-200":
+            dr.arc((202,202,438,438),252,582,"#e6e6e8",21)
+            dr.polygon([(192,232),(245,196),(254,257)],"#e6e6e8")
+            dr.ellipse((275,275,365,365),"#e6e6e8")
+            dr.ellipse((310,310,330,330),"#131315")
         scale = 320 / r
         tick = data.get("tick_ring") or data.get("ticks") or {}
         n = int(v(tick.get("count"), 0)) if isinstance(tick, dict) else 0
@@ -118,6 +123,8 @@ def face(p, q, top, hub, h, rows):
     g = M._Part()
     g.turn(stations, a, 144, ring=True)
     S.holder("Capacitive face", p, mesh=g.mesh("Top laminate"))
+    if S.dev.id=="ddj-200":
+        S.tube(p,0,0,h-.082,42.12,44.29,.121,S.ice,192,"Silver ring")
 
 
 def mask(p, q, r, h, d):

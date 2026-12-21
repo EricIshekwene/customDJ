@@ -126,7 +126,7 @@ def slide(dev, p, c, w, d, h):
         S.cyl(p, shift, 0, 0.12, 1.9, h - 0.12, S.steel, 0.24, 56, "Slide")
         travel = 12.2
     else:
-        if dev.id == "prime-4-plus":
+        if dev.id in ("prime-4-plus", "denon-dj-prime-4"):
             shift = 0
             travel = w - c["lever_w"] - 1.0
             lever = {"w": c["lever_w"], "hgt": c["lever_d"]}
@@ -469,7 +469,7 @@ def rane_stick(p, c, h):
 
 def component(dev, p, c, w, d, h):
     name = c["id"]
-    if dev.id == "prime-4-plus" and name.endswith(".xf_assign"):
+    if dev.id in ("prime-4-plus", "denon-dj-prime-4") and name.endswith(".xf_assign"):
         slide(dev, p, c, w, d, h)
         return True
     if dev.id == "prime-go-plus" and name == "rear.cable_clamp":
@@ -552,7 +552,7 @@ def print_control(d, c, draw, P, text, segment, white, dim):
     x, y = c["x"], c["y"]
     if d.id == "opus-quad" and c.get("section") == "screen":
         return True
-    if d.id == "prime-4-plus" and k.endswith(".xf_assign"):
+    if d.id in ("prime-4-plus", "denon-dj-prime-4") and k.endswith(".xf_assign"):
         text(x, y + 8.54, c["sublabel"], 2.15, 9.75, white)
         return True
     if d.id == "rane-one-mkii":

@@ -78,7 +78,7 @@ for(const d of cat.devices){
    if(exists(out)&&!process.env.FRESH)continue
    const shotSet=captures.get(d.id)
    const current=shotSet?.hash===inscriptions[d.id]?.sha256&&shotSet?.coverage&&path.join(site,shotSet.folder||'angles/'+d.id,shot==='top'?'top.jpg':'front-left.jpg')
-   const src=[current,shot==='top'&&d.id!=='rane-performer'&&path.join(folder,'factory/check',d.id+'-top.jpg'),shot==='hero'&&d.id!=='rane-performer'&&path.join(folder,'factory/preview',d.id+'.jpg'),d.id==='rane-performer'&&path.join(performer,shot==='top'?'overhead.jpg':'hero.jpg'),...['jpg','png'].map(ext=>'../device-dossiers/'+d.id+'/model/renders/'+shot+'.'+ext)].find(f=>f&&exists(f))
+   const src=[current,shot==='top'&&d.id!=='rane-performer'&&path.join(folder,'factory/check',d.id+'-top.jpg'),shot==='hero'&&d.id!=='rane-performer'&&path.join(folder,'factory/preview',d.id+'.jpg'),shot==='hero'&&d.id!=='rane-performer'&&path.join(folder,'factory/check',d.id+'-hero.jpg'),d.id==='rane-performer'&&path.join(performer,shot==='top'?'overhead.jpg':'hero.jpg'),...['jpg','png'].map(ext=>'../device-dossiers/'+d.id+'/model/renders/'+shot+'.'+ext)].find(f=>f&&exists(f))
    if(!src){console.warn('Missing preview',d.id,shot);continue}
    const img=await loadImage(src),width=shot==='hero'?440:760,height=Math.round(width*img.height/img.width)
    const c=createCanvas(width,height),ctx=c.getContext('2d')

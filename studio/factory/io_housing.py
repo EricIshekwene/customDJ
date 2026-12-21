@@ -444,7 +444,7 @@ def control(dev, p, q, w, d, h):
             S.box(p, (j - 1.5) * 0.45, 0, h - 0.09, 0.19, 2.89, 0.09, S.poly, 0.063, 0.038, "Rib")
         return True
     if (
-        dev.id in ("prime-4-plus", "sc-live-2", "sc-live-4", "sc6000-prime", "sc6000m-prime", "sc5000-prime")
+        dev.id in ("prime-4-plus", "denon-dj-prime-4", "sc-live-2", "sc-live-4", "sc6000-prime", "sc6000m-prime", "sc5000-prime")
         and q["id"] == "rear.power"
     ):
         import service_bays
@@ -621,7 +621,7 @@ def wall(dev, face, width, depth, top, mid):
                 engine["grille_pitch_mm"],
                 engine["grille_hole_mm"],
             )
-    if dev.id in ("prime-4-plus", "prime-2") and face == "rear":
+    if dev.id in ("prime-4-plus", "denon-dj-prime-4", "prime-2") and face == "rear":
         import service_bays
 
         service_bays.legend_backdrop(dev, draw, xy, scale)
@@ -784,7 +784,7 @@ def wall(dev, face, width, depth, top, mid):
                         (xy(x, z[0]), xy(x, z[1])), fill=color, width=max(1, round(0.33 * scale))
                     )
         elif k in ("printed_text", "io_label", None):
-            if isinstance(row.get("text"), list) and dev.id == "prime-4-plus":
+            if isinstance(row.get("text"), list) and dev.id in ("prime-4-plus", "denon-dj-prime-4"):
                 for line, text in enumerate(row["text"]):
                     mark(u(row), z - line * 3.3, text, 2.98, color)
             else:

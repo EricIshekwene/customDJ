@@ -112,6 +112,13 @@ export function mapping(p,d,forced){
      'deck.track_skip_back':'track_search_back','deck.track_skip_fwd':'track_search_fwd'}[k]
    if(role)return use+role
  }
+ if(d.id==='denon-dj-prime-4'){
+   if(k==='mixer.load_left'||k==='mixer.load_right')return use+'load'
+   if(tail==='track_skip_back'||tail==='track_skip_fwd')return use+tail.replace('skip','search')
+   if(tail==='censor')return use+'slip_reverse'
+   if(tail==='param_left'||tail==='param_right')return use+(tail==='param_left'?'page_back':'page_fwd')
+   if(tail==='pad_mode_hot_cue')return use+'hot_cue'
+ }
  if(d.id==='numark-ndx500'){
    const role={'media.track':'track_ten','mode.time':'time_mode','deck.tap':'tap_bpm','deck.reverse':'slip_reverse'}[k]
    if(role)return use+role
@@ -262,7 +269,7 @@ export function mapping(p,d,forced){
  if(!/button|pad|switch|lever|key/.test(t))return ''
  if(tail==='cue'&&!/^(deck|transport)/.test(k))return ''
  if(d.id==='sc6000-prime'&&k==='deck.loop')return '' // pad mode
- if(d.id==='prime-4-plus'&&/^deck_(left|right)\.deck_(upper|lower)$/.test(k)&&['L','R'].includes(side)){
+ if(['prime-4-plus','denon-dj-prime-4'].includes(d.id)&&/^deck_(left|right)\.deck_(upper|lower)$/.test(k)&&['L','R'].includes(side)){
    const dest=tail==='deck_upper'?side:side==='L'?'C':'D'
    return 'bank.'+side+'.'+dest
  }

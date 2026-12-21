@@ -227,7 +227,7 @@ test('all crossfader assignments follow the printed channel and linked mixer ban
       )
     }
   assert.deepEqual(assignments, {
-    'allen-heath-xone-92-mk2':4, 'allen-heath-xone-px5':4, 'ddj-flx10':4, 'djm-900nxs2':4, 'djm-a7':4, 'djm-750mk2':4, 'djm-v10':6, 'djm-a9':4, 'prime-2':2, 'prime-4-plus':4,
+    'allen-heath-xone-92-mk2':4, 'allen-heath-xone-px5':4, 'ddj-flx10':4, 'djm-900nxs2':4, 'djm-a7':4, 'djm-750mk2':4, 'djm-v10':6, 'djm-a9':4, 'prime-2':2, 'prime-4-plus':4, 'denon-dj-prime-4':4,
     'rane-four':4, 'rane-performer':4, 'reloop-mixon-8-pro':4, 'sc-live-4':4, 'x1850-prime':4, 'xdj-xz':4,
   })
 })

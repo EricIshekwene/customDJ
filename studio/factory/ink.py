@@ -344,6 +344,9 @@ def _special_mark(d, mark, img, s, draw, P, ink):
 
 
 def plate(d):
+    if d.id=="numark-dj2go2-touch":
+        import dj2go
+        return dj2go.plate(d)
     if d.id == "denon-dj-lc6000-prime":
         import lc6000
         return lc6000.plate(d)
@@ -406,6 +409,7 @@ def plate(d):
         "rane-seventy-two-mkii",
         "x1850-prime",
         "djcontrol-inpulse-t7",
+        "denon-dj-prime-4",
         "prime-4-plus",
         "sc-live-2",
         "sc-live-4",
@@ -427,6 +431,9 @@ def plate(d):
     if d.id=='numark-ndx500':
         import ndx
         ndx.art(d,draw,s)
+    if d.id=="ddj-200":
+        import ddj200
+        ddj200.panel(draw,s,white)
     mixer250.pattern(d,draw,s)
     if d.id == "djs-1000":
         import djs
@@ -573,7 +580,7 @@ def plate(d):
     for c in review_fit.controls(d, d.deck):
         if d.id in ("sc6000m-prime", "sc5000-prime"):
             continue
-        if d.id in ("cdj-3000x","cdj-2000nxs2","djs-1000","xdj-1000mk2"):
+        if d.id in ("cdj-3000x","cdj-2000nxs2","djs-1000","ddj-200","xdj-1000mk2"):
             continue
         if mk3_review.print_control(d, c, text, segment, white, dim):
             continue

@@ -1,3 +1,4 @@
+import {primeTouch} from '../web/prime4.js'
 import {motorTouch} from '../web/sc6m.js'
 import {sampleTouch} from '../web/sampler.js'
 import {compactTouch} from '../web/compact-player.js'
@@ -209,6 +210,11 @@ export function createStage(db,engine,api){
    // This works with a raised screen viewed from either side of the case.
    const hit=ray.intersectObject(target.o,true).find(h=>h.uv&&h.object.material?.emissiveMap?.isCanvasTexture)
    if(!hit)return false
+   if(target.p.src.device==='denon-dj-prime-4'){
+     const acted=primeTouch(engine,hit.uv.x,hit.uv.y)
+     if(acted)changed()
+     return acted
+   }
    if(['sc6000m-prime','sc5000-prime'].includes(target.p.src.device)){
      const acted=motorTouch(engine,side,hit.uv.x,hit.uv.y)
      if(acted)changed()
@@ -415,7 +421,7 @@ export function createStage(db,engine,api){
      changed();return
    }
    if(target.toggleLamp&&!role){api.toast(target.toggleLamp()?'Stylus light raised':'Stylus light lowered');changed();return}
-   if(role.endsWith('.screen')&&role!=='mixer.screen'&&((['sc6000m-prime','sc5000-prime'].includes(target.p.src.device)&&target.p.src.id==='screen_panel.touchscreen')||(target.p.src.id==='hood.display'&&['cdj-3000','cdj-3000x','cdj-2000nxs2','djs-1000','xdj-1000mk2','xdj-700'].includes(target.p.src.device)))){
+   if(role.endsWith('.screen')&&role!=='mixer.screen'&&((target.p.src.device==='denon-dj-prime-4'&&target.p.src.id==='screen.touchscreen')||(['sc6000m-prime','sc5000-prime'].includes(target.p.src.device)&&target.p.src.id==='screen_panel.touchscreen')||(target.p.src.id==='hood.display'&&['cdj-3000','cdj-3000x','cdj-2000nxs2','djs-1000','xdj-1000mk2','xdj-700'].includes(target.p.src.device)))){
      if(!seekDisplay(e,target,sideOf(role)))api.toast(target.p.src.device==='djs-1000'?'Tap a slice in the sample grid':'Click a waveform to seek · Overview below')
      return
    }

@@ -37,6 +37,8 @@ def _preview(device, key, w, d):
 
 
 def draw(device, q, width_mm, depth_mm):
+    if device == "denon-dj-prime-4" and (q["id"].endswith(".jog") or q["id"]=="screen.touchscreen" or q["id"].endswith("_display")):
+        return _preview(device, q["id"], width_mm, depth_mm)
     if device == "sc5000-prime" and q["id"] == "deck.jog":
         return _preview(device, q["id"], width_mm, depth_mm)
     if SCREENS.get(device) != q["id"]:

@@ -14,6 +14,7 @@ from parts import extents
 
 BROWSE = {
     "prime-2": "mixer.browse",
+    "denon-dj-prime-4": "mixer.browse",
     "prime-4-plus": "mixer.browse",
     "prime-go-plus": "browse.encoder",
     "sc-live-2": "screen_pod.browse",

@@ -515,6 +515,9 @@ def family(p, q, w, d, h):
 
     t, n, k = q["type"], q["id"], S.dev.id
     style = q.get("style", "")
+    if k=="ddj-200" and n=="mixer.bt_midi":
+        S.box(p,0,0,.03,w,d,h,S.gel(q["light"]),.22,.08,"MIDI lamp")
+        return True
     if k not in DDJS:
         return other(p, q, w, d, h)
     if t == "jog_wheel":
@@ -552,9 +555,9 @@ def family(p, q, w, d, h):
     return True
 
 
-DDJS = "ddj-flx4 ddj-flx2 ddj-400 ddj-rev1 ddj-rev5 ddj-grv6 ddj-flx6 xdj-az xdj-rx3 xdj-xz opus-quad".split()
+DDJS = "ddj-200 ddj-flx4 ddj-flx2 ddj-400 ddj-rev1 ddj-rev5 ddj-grv6 ddj-flx6 xdj-az xdj-rx3 xdj-xz opus-quad".split()
 
-OTHER = "djm-a9 djcontrol-inpulse-200-mk2 djcontrol-inpulse-300-mk2 djcontrol-inpulse-500-silver-edition djcontrol-inpulse-t7 djm-900nxs2 djm-s5 djm-s7 inpulse-500 mixstream-pro-plus mixtrack-platinum-fx mixtrack-pro-fx ns4fx numark-scratch omnis-duo prime-2 prime-4-plus prime-go-plus rane-one rane-one-mkii rane-seventy rane-seventy-two-mkii rane-system-one rane-twelve-mkii reloop-buddy reloop-elite reloop-mixon-8-pro reloop-mixtour-pro reloop-ready roland-dj-808 sc-live-2 sc-live-4 sc6000-prime traktor-kontrol-s2-mk3 traktor-kontrol-s3 traktor-mx2 traktor-s4-mk3 x1850-prime xone-96".split()
+OTHER = "djm-a9 djcontrol-inpulse-200-mk2 djcontrol-inpulse-300-mk2 djcontrol-inpulse-500-silver-edition djcontrol-inpulse-t7 djm-900nxs2 djm-s5 djm-s7 inpulse-500 mixstream-pro-plus mixtrack-platinum-fx mixtrack-pro-fx ns4fx numark-scratch omnis-duo prime-2 prime-4-plus denon-dj-prime-4 prime-go-plus rane-one rane-one-mkii rane-seventy rane-seventy-two-mkii rane-system-one rane-twelve-mkii reloop-buddy reloop-elite reloop-mixon-8-pro reloop-mixtour-pro reloop-ready roland-dj-808 sc-live-2 sc-live-4 sc6000-prime traktor-kontrol-s2-mk3 traktor-kontrol-s3 traktor-mx2 traktor-s4-mk3 x1850-prime xone-96".split()
 
 
 def effect(p, q, w, d):

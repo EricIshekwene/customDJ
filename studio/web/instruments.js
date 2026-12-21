@@ -1,3 +1,4 @@
+import { primeDisplay } from './prime4.js'
 import { motorDisplay, primeJog } from './sc6m.js'
 // Small readouts share their painter and initial engine state with the GLB.
 // Sizes describe the visible window in mm, not the housing. The FLX10 field
@@ -8,6 +9,9 @@ import { drawNDX } from './ndx.js'
 import { sampleGrid } from './sampler.js'
 import { compactDisplay } from './compact-player.js'
 const screens = [
+  ['denon-dj-prime-4', 'screen.touchscreen', 216, 139, 'prime-main'],
+  ...['deck_left','deck_right'].map(k=>['denon-dj-prime-4',k+'.jog',56,56,'capacitive-jog']),
+  ...['mic_fx1.fx1_display','media_fx2.fx2_display'].map(k=>['denon-dj-prime-4',k,171,6.8,'fx']),
   ['sc5000-prime', 'screen_panel.touchscreen', 152, 91, 'motor-player'],
   ['sc5000-prime', 'deck.jog', 56, 56, 'capacitive-jog'],
   ['denon-dj-lc6000-prime','deck.jog',56,56,'capacitive-jog'],
@@ -82,6 +86,20 @@ function pitchDigits(c, pitch, ink) {
 }
 
 export function drawInstrument(canvas, screen, engine, side = 'L') {
+  if (screen.kind==='prime-main') return primeDisplay(canvas,engine)
+  if (screen.device==='denon-dj-prime-4' && screen.kind==='fx') {
+    const c=canvas.getContext('2d')
+    c.fillStyle='#060709'
+    c.fillRect(0,0,canvas.width,canvas.height)
+    c.textAlign='center'
+    c.font='500 '+canvas.height*.65+'px sans-serif'
+    c.fillStyle='#e5f1fa'
+    const s=screen.id.startsWith('mic')?'L':'R'
+    const fx=engine.fxState()
+    const labels=[fx.name.toUpperCase(),fx.beat+' BEAT',engine.state(s).bpm.toFixed(1),Math.round(fx.depth*100)+'%']
+    labels.forEach((label,i)=>c.fillText(label,(11.75+i*49.17)*canvas.width/171,canvas.height*.74,canvas.width*.127))
+    return
+  }
   if (screen.kind === 'sampler') return sampleGrid(canvas,engine,side)
   if (screen.kind === 'ndx') return drawNDX(canvas,engine,side)
   if (screen.kind === 'compact') return compactDisplay(canvas,engine,side)

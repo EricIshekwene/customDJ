@@ -21,17 +21,24 @@ export function validateMap(runs,pixels,count){
 }
 const names={top:'Top',front:'Front',rear:'Rear',left:'Left',right:'Right',
  'front-left':'Front left','front-right':'Front right','rear-left':'Rear left','rear-right':'Rear right'}
-export function partPicker({root,devices,initial,view,modelName,check,accept,back,action,hash}){
+export function partPicker({root,devices,initial,view,modelName,check,accept,back,action,hash,pins}){
  const $=s=>root.querySelector(s)
  root.innerHTML=`<div class="row mapBar"><button class="outlined" id="backList">← List</button>
  <select aria-label="Source model" id="pickSource"></select>
  <select aria-label="Camera" id="pickAngle"></select></div>
  <div class="mapStage"><canvas aria-label="Pick a mounted control" id="mapView"></canvas>
  <div class="mapZoom"><button aria-label="Zoom out" id="mapMinus">−</button><button id="mapFit">Fit</button><button aria-label="Zoom in" id="mapPlus">+</button></div></div>
- <div class="mapActions"><div><strong id="pointName"></strong><p id="pointDetail"></p></div><button id="take" class="primary" disabled></button></div>
- <div class="row mapBar"><select id="mapPart" aria-label="Mounted control"></select><a target="_blank" rel="noopener" id="mapInspect">Inspect angles ↗</a></div>`
+ <div class="mapActions"><div><strong id="pointName"></strong><p id="pointDetail"></p></div><button class="outlined" id="mapPin" disabled>Save part</button><button id="take" class="primary" disabled></button></div>
+ <div class="row mapBar"><select id="mapPins" aria-label="Saved parts"></select><select id="mapPart" aria-label="Mounted control"></select><a target="_blank" rel="noopener" id="mapInspect">Inspect angles ↗</a></div>`
  const area=$('#mapView'),ctx=area.getContext('2d'),box=$('.mapStage')
  const source=$('#pickSource'),angle=$('#pickAngle'),list=$('#mapPart'),take=$('#take')
+ const pin=$('#mapPin'),saved=$('#mapPins')
+ function populate(){
+  const choices=pins.get().filter(p=>devices.some(d=>d.id===p.device))
+  saved.replaceChildren(new Option('Saved parts ('+choices.length+')',''),...choices.map(p=>new Option(devices.find(d=>d.id===p.device).name+' · '+p.name+' · '+p.id,p.device+'/'+p.id)))
+  saved.hidden=!choices.length
+ }
+ populate()
  const title=$('#pointName'),detail=$('#pointDetail'),inspect=$('#mapInspect')
  for(const d of devices)source.add(new Option(modelName(d),d.id))
  for(const [id,name] of Object.entries(names))angle.add(new Option(name,id))
@@ -74,6 +81,9 @@ export function partPicker({root,devices,initial,view,modelName,check,accept,bac
  function update(){
   const p=selected||over
   list.value=selected?.id||''
+  pin.disabled=!selected
+  pin.textContent=pins.has(selected)?'Unsave part':'Save part'
+  saved.value=pins.has(selected)?selected.device+'/'+selected.id:''
   take.disabled=true
   inspect.href='inspect.html#'+current.id+(p?'/'+encodeURIComponent(p.id):'')
   if(!p){
@@ -99,7 +109,7 @@ export function partPicker({root,devices,initial,view,modelName,check,accept,bac
   drag=over=photo=null
   ctx.clearRect(0,0,area.width,area.height)
   title.textContent='Opening '+current.name+'…';detail.textContent=''
-  list.disabled=take.disabled=true;inspect.href='inspect.html#'+id
+  pin.disabled=list.disabled=take.disabled=true;inspect.href='inspect.html#'+id
   try{
    const base='maps/'+id+'/'
    const index=await fetch(base+'index.json',{cache:'no-store'}).then(r=>r.json())
@@ -171,6 +181,12 @@ export function partPicker({root,devices,initial,view,modelName,check,accept,bac
  $('#mapPlus').onclick=()=>magnify(1.65)
  $('#mapMinus').onclick=()=>magnify(1/1.65)
  $('#mapFit').onclick=fit
+ pin.onclick=()=>{if(selected&&pins.toggle(selected)){populate();update()}}
+ saved.onchange=()=>{
+  const p=pins.get().find(q=>q.device+'/'+q.id===saved.value)
+  if(!p)return
+  source.value=p.device;angle.value=p.face;selected=p;load(true)
+ }
  source.onchange=()=>load()
  angle.onchange=()=>load(true)
  list.onchange=()=>{

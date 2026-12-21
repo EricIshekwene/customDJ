@@ -37,6 +37,11 @@ for m in models:
         check(set(other['parts'])==set(visibility['parts']) and not other['hidden'],k+' alternate identities')
         check(set(other['views'])==set(m['views']) and all((site/second/(v+'.jpg')).stat().st_size>1000 for v in m['views']),k+' alternate angles')
     if m['stock']:
+        for preview in [f'thumbs/{k}-top.webp', f'thumbs/{k}-hero.webp', f'parts/{k}.webp']:
+            with (site/preview).open('rb') as image:
+                header=image.read(12)
+            check(header[:4]==b'RIFF' and header[8:]==b'WEBP' and
+                  int.from_bytes(header[4:8],'little')+8==(site/preview).stat().st_size,preview)
         picks=picker['devices'][k]
         check(picks['hash']==h and picks['views']==9 and picks['parts']==m['parts'],k+' visual picker')
         check(h==ins[k]['sha256']==grades[k]['modelSha256'],k+' grades')

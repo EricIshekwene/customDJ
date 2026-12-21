@@ -167,9 +167,9 @@ def jog(p, c):
     # The wall has 23 repeated cuts, traced at 15.65° intervals in plan.
     # Shift the tangential profile between the bottom and upper rings.
     g = S.M._Part()
-    base = S.mat("Cast magnesium", "acafb2", 0.31, 0.72)
-    facet = S.mat("Diamond facets", "ced0d2", 0.25, 0.83)
-    n = 23 * 8
+    base = S.mat("Cast magnesium", "acafb2", 0.31, 0.72) if not c.get("graphite") else S.mat("Graphite casting","27292d",.34,.4)
+    facet = S.mat("Diamond facets", "ced0d2", 0.25, 0.83) if not c.get("graphite") else S.mat("Graphite facets","36373b",.29,.5)
+    n = c.get("facets",23) * 8
     last = None
     for r, z, offset, amplitude in [
         (radius - 0.65, 0.68, 0, 0),
@@ -209,7 +209,7 @@ def jog(p, c):
         touch - 0.35,
         ring,
         3.72,
-        S.mat("Layer RGB ring", "43f053", 0.27, 0.05, 0.41),
+        S.mat("Layer RGB ring", c.get("ring_hex","43f053"), 0.27, 0.05, 0.41),
         192,
         "Layer lens",
     )

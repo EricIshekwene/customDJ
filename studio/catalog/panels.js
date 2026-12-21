@@ -13,6 +13,7 @@ const pods = {
   'cdj-3000': [-21, 117.3, 11.7, 49.4, 279.5, /^(hood|wing)\./],
   'opus-quad': [-67.31, 95.15, 14, 290.84, 634.84, /^screen\./],
   'prime-2': [-35.47, 77.06, 19.8, 232.5, 412.2, /^screen\.touchscreen$/],
+  'denon-dj-prime-4': [-43.9, 90.7, 32, 244.34, 484.14, /^screen\.touchscreen$/],
   'prime-4-plus': [-43.9, 90.7, 32, 244.34, 484.14, /^screen\.touchscreen$/],
   'sc-live-2': [-48.4, 72, 19.7, 195.59, 456.09, /^screen_pod\./],
   'sc-live-4': [-50.3, 70.2, 19, 229.1, 489.6, /^screen_pod\./],
@@ -77,6 +78,7 @@ function emitters(p) {
 }
 const browses = {
   'prime-2': 'mixer.browse',
+  'denon-dj-prime-4': 'mixer.browse',
   'prime-4-plus': 'mixer.browse',
   'prime-go-plus': 'browse.encoder',
   'sc-live-2': 'screen_pod.browse',
@@ -259,7 +261,7 @@ export function planOpenings(build, cut) {
     const cos = Math.cos((angle * Math.PI) / 180)
     // PRIME 4+ stores folded-flat glass coordinates. Its diagram specifies
     // a centered display in a 239.8 × 158.7 panel at the chosen tilt.
-    const folded = source.device === 'prime-4-plus'
+    const folded = ['prime-4-plus','denon-dj-prime-4'].includes(source.device)
     const depth = folded ? source.d : mm((front - rear) / cos)
     const project = (p) => ({
       ...p,

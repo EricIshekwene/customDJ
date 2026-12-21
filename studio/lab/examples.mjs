@@ -11,7 +11,7 @@ import {recipe,compile,indexCatalog,validate,compose,editPart,ref} from './proje
 import {DeckEngine} from '../web/audio.js'
 import {checkLayout} from '../catalog/fit.js'
 import {verticalPanels} from '../catalog/panels.js'
-const site=resolve(process.env.OUT||'dist','BuilderV3'),dest=join(site,'examples')
+const site=resolve(process.env.OUT||'dist','BuilderV3'),dest=process.argv[2]==='--presets'?join(process.env.SCR,'export-check'):join(site,'examples')
 globalThis.self=globalThis
 globalThis.HTMLImageElement=Image
 globalThis.HTMLCanvasElement=createCanvas(1,1).constructor
@@ -58,4 +58,10 @@ const rig=JSON.parse(file('examples/rig-io.json'))
 const hybrid=compose(db,[{device:'rane-performer',section:'Left deck',side:'L'},{device:'djm-s11',section:'Whole panel'},{device:'rane-four',section:'Right deck',side:'R'}])
 hybrid.name='Split decks'
 const demos={...Object.fromEntries(editions.map(([id])=>[id,edition(db,id)])),'rig-io':rig,'rig-layers':rig,'motor-four':mixed,'split-decks':hybrid}
-for(const id of process.argv.slice(2).length?process.argv.slice(2):Object.keys(demos))await exportDesign(id,demos[id],id==='rig-layers')
+if(process.argv[2]==='--presets'){
+ fs.mkdirSync(dest,{recursive:true})
+ for(const id of process.argv.slice(3)){
+  if(!db.devices.has(id))throw Error('Missing preset '+id)
+  await exportDesign(id,recipe(id,id))
+ }
+}else for(const id of process.argv.slice(2).length?process.argv.slice(2):Object.keys(demos))await exportDesign(id,demos[id],id==='rig-layers')

@@ -100,7 +100,7 @@ function controls(device, face, q, template) {
     q = { ...q, w: q.frame.w, hgt: q.frame.hgt }
   if (device.id === 'roland-dj-808' && id === 'vt.mic_switch' && q.rotation_deg === -90)
     q = { ...q, w: q.d, d: q.w, rotation_deg: 0 }
-  if (device.id === 'prime-4-plus' && id.endsWith('.xf_assign'))
+  if (['prime-4-plus','denon-dj-prime-4'].includes(device.id) && id.endsWith('.xf_assign'))
     q = { ...q, ...q.frame, rotation_deg: 0 }
   if (device.id === 'ddj-flx10' && face === 'rear' && flxSurvey[id])
     q = { ...q, ...flxSurvey[id] }
@@ -145,6 +145,7 @@ function controls(device, face, q, template) {
       'xdj-700',
       'opus-quad',
       'prime-2',
+      'denon-dj-prime-4',
       'prime-4-plus',
       'sc-live-2',
       'sc-live-4',
