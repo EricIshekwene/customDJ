@@ -71,16 +71,19 @@ export function appendSection(db,c,{device,section,side='',placement='right',ite
    ;[dx,dy]=openPlace(d,parts,bounds)
  }else{
    if(!d.custom)throw Error('This enclosure is fixed. Try placing within it or use Combine to rebuild the panel.')
-   const w=Math.ceil(bounds.w+24),h=Math.max(d.depth,Math.ceil(bounds.d+26))
-   const px=placement==='left'?w:0,py=round((h-d.depth)/2)
-   const dw=d.width+w
+   const stack=placement==='rear'||placement==='front'
+   const w=Math.ceil(bounds.w+24),z=Math.ceil(bounds.d+26)
+   const h=stack?d.depth+z:Math.max(d.depth,z)
+   const dw=stack?Math.max(d.width,w):d.width+w
+   const px=stack?round((dw-d.width)/2):placement==='left'?w:0
+   const py=stack?(placement==='rear'?z:0):round((h-d.depth)/2)
    if(dw>1800||h>850)throw Error('This would exceed 1,800 × 850 mm.')
    next.size=[dw,h,d.height]
    shift(next,d.parts.filter(p=>p.face==='top'),px,py)
    shift(next,d.parts.filter(p=>['front','rear'].includes(p.face)),px,0)
    shift(next,d.parts.filter(p=>['left','right'].includes(p.face)),0,py)
-   dx=round((placement==='left'?0:d.width)+12-bounds.x)
-   dy=round((h-bounds.d)/2-bounds.y)
+   dx=round((stack?(dw-bounds.w)/2:(placement==='left'?0:d.width)+12)-bounds.x)
+   dy=round((stack?(placement==='rear'?0:d.depth)+13:(h-bounds.d)/2)-bounds.y)
  }
  const group=newKey(next),groupName=name||donor.name+' · '+section
  for(const p of parts){

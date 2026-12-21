@@ -126,7 +126,7 @@ export function mapping(p,d,forced){
  }
  if(/display|screen/.test(t)){
    if(/pad/.test(k))return use+'pads'
-   if(/fx/.test(k)||d.id==='reloop-elite'&&tail==='oled'||d.id==='rane-seventy'&&k==='display')return 'mixer.screen'
+   if(/fx/.test(k)||d.id==='djm-s11'&&k==='mixer.touch_screen'||d.id==='reloop-elite'&&tail==='oled'||d.id==='rane-seventy'&&k==='display')return 'mixer.screen'
    // A central display has no left/right hardware assignment. Avoid letting
    // sub-mm measurement noise select the displayed software deck.
    return !forced&&!explicit&&Math.abs(p.x-d.width/2)<3?'deck_left.screen':use+'screen'
@@ -344,6 +344,7 @@ export function groups(d){
  const pads=top.filter(p=>/performance_pad/.test(p.type))
  const faders=top.filter(p=>/^channel_fader$|^crossfader$/.test(p.type))
  const options={'Whole panel':top,'Left deck':left,'Mixer':left.length&&right.length?middle:[],'Right deck':right,'Pad bank':pads.filter(p=>p.x<d.width/2),'Fader bank':faders}
+ if(d.id==='cdj-3000')options['Display and browse controls']=top.filter(p=>/^(hood|wing)\./.test(p.id))
  for(let i=1;i<=4;i++){
    const strip=top.filter(p=>{
      const r=mapping(p,d)

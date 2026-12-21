@@ -1,3 +1,4 @@
+import {softboxAngle} from './photo-light.js'
 // Local review worker. Render from the shipped files and keep the camera matrices
 // for visibility tests against the exact exported triangle data.
 import * as T from 'three'
@@ -28,7 +29,7 @@ async function take({id,hash,model}){
  const sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].map(n=>n.toString(16).padStart(2,'0')).join('')
  if(hash!==sha)throw Error('File changed during import')
  const obj=(await loader.parseAsync(raw,'')).scene,resources=new Set()
- scene.environmentRotation.x=['ddj-flx10','xdj-az'].includes(id) ? .55 : 0
+ scene.environmentRotation.x=softboxAngle(id)
  scene.add(obj)
  try{
   obj.traverse(o=>{

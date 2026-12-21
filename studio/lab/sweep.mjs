@@ -107,11 +107,18 @@ for(const id of cat.shipped){
 const club=compose(db,[{device:'cdj-3000',section:'Whole panel',side:'L'},{device:'djm-s11',section:'Whole panel',side:''},{device:'cdj-3000',section:'Whole panel',side:'R'}])
 const mixed=recipe('rane-four')
 editPart(mixed,'deck_left.jog',ref(db.devices.get('rane-performer').byId.get('deck_left.platter')))
-for(const design of [club,mixed]){
+const studio=JSON.parse(file('examples/studio-mix.json'))
+for(const design of [club,mixed,studio]){
  const b=compile(db,validate(db,design)),assets=new Map()
  for(const p of b.parts)if(!assets.has(p.src.device))assets.set(p.src.device,await device(p.src.device))
  const s=assembly(b,assets,engine)
  const report=inspect(b,s)
+ if(design===studio){
+   assert.ok(report.layout)
+   assert.equal(report.omitted,0)
+   assert.equal(report.screens,7)
+   assert.equal(report.rotors,2)
+ }
  if(b.custom){
    const glass=[...s.parts.values()].filter(a=>a.p.src.id==='hood.display')
    assert.equal(glass.length,2)

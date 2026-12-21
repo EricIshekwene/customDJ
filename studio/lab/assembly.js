@@ -1,3 +1,4 @@
+import {playerDisplay,mixerDisplay} from './waves.js'
 import {requirePrintCheck} from './print-check.js'
 import {instrument,drawInstrument} from '../web/instruments.js'
 import {flxDisplay} from './jog.js'
@@ -113,6 +114,10 @@ function liveDisplay(o,p,engine,state){
  const landscape=!isFX&&!isPads&&p.type==='display'&&p.w/p.d>1.12
  c.width=flx?520:isPads?800:landscape?800:360
  c.height=flx?520:round?360:isPads?86:isFX?120:landscape?Math.round(800/Math.min(5,p.w/p.d)):480
+ const player=p.src.device==='cdj-3000'&&p.src.id==='hood.display'&&!isFX&&!isPads
+ const mixer=p.src.device==='djm-s11'&&p.src.id==='mixer.touch_screen'&&isFX
+ if(player){c.width=800;c.height=448}
+ if(mixer){c.width=480;c.height=600}
  const readout=instrument(p.src,role)
  if(readout){c.width=720;c.height=Math.round(720*readout.depth/readout.width)}
  const map=new T.CanvasTexture(c)
@@ -123,7 +128,9 @@ function liveDisplay(o,p,engine,state){
  o.material=m;o.receiveShadow=false
  state.screens.push(()=>{
    const side=sideOf(bankRole(role,engine.banks))
-   if(readout)drawInstrument(c,readout,engine,side)
+   if(player)playerDisplay(c,engine,side)
+   else if(mixer)mixerDisplay(c,engine)
+   else if(readout)drawInstrument(c,readout,engine,side)
    else if(isPads)engine.drawPads(side,c)
    else if(isFX)engine.drawFx(c)
    else if(flx)flxDisplay(c,engine,side)
@@ -390,10 +397,16 @@ export function assembly(d,assets,engine){
     m.material=play?lamps[+i<Math.round(v*count)?(+i>=count-1?3:+i>=count*.62?2:1):0]:stock
   }
  }
- s.export=()=>saveGeometry(s.root,s.stockDisplays)
+ // Only original generated loops may be captured. Never embed local song
+ // titles, waveforms or file metadata when saving a portable design.
+ s.export=()=>{
+   const demo=engine.sides.every(k=>engine.tracks[k]?.demo===true)
+   if(demo)for(const paint of s.screens)paint()
+   return saveGeometry(s.root,s.stockDisplays,demo)
+ }
  return s
 }
-export async function saveGeometry(root,stockDisplays=new Map()){
+export async function saveGeometry(root,stockDisplays=new Map(),demo=false){
   const clone=root.clone(),a=[],b=[]
   root.traverse(o=>a.push(o));clone.traverse(o=>b.push(o))
   for(let i=0;i<a.length;i++){
@@ -412,7 +425,18 @@ export async function saveGeometry(root,stockDisplays=new Map()){
        break
      }
    }
-   if(stockDisplays.has(a[i].uuid))o.material=stockDisplays.get(a[i].uuid)
+   if(stockDisplays.has(a[i].uuid)){
+     const map=o.material.emissiveMap
+     if(demo&&map?.isCanvasTexture){
+       // Freeze at click time, before the asynchronous glTF encoder runs.
+       const copy=document.createElement('canvas'),frame=map.image
+       copy.width=frame.width;copy.height=frame.height
+       copy.getContext('2d').drawImage(frame,0,0)
+       const snapshot=new T.CanvasTexture(copy)
+       snapshot.flipY=map.flipY;snapshot.colorSpace=map.colorSpace
+       o.material=o.material.clone();o.material.emissiveMap=snapshot
+     }else o.material=stockDisplays.get(a[i].uuid)
+   }
    if(o.isMesh&&o.material.thickness){o.material=o.material.clone();o.material.thickness/=1000}
   }
   clone.scale.multiplyScalar(.001)

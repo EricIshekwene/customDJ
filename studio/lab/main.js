@@ -1,3 +1,4 @@
+import {opposite,pairedSwap} from './paired.js'
 import {collect} from './contact.js'
 import {legacyTemplates,previewTemplate,previewLegacy} from '../legacy/index.js'
 import {editions} from './editions.js'
@@ -355,7 +356,7 @@ async function run(){
     return
    }
    if(key==='Hybrids'){
-    const cards=[['rig-io','Club rig','Two players, mixer and 26 ports'],['split-decks','Split decks','Performer, S11 and Four'],['motor-four','Motorized Four','Performer platters on a Four'],...editions].filter(a=>has(a.join(' '),query))
+    const cards=[...editions,['rig-io','Club rig','Two players, mixer and 26 ports'],['split-decks','Split decks','Performer, S11 and Four'],['motor-four','Motorized Four','Performer platters on a Four']].filter(a=>has(a.join(' '),query))
     $('results').innerHTML=cards.map(([id,name,detail],i)=>'<button id="mix'+i+'" class="choice"><div class="thumb"><img src="progress/'+id+'-hero.jpg" alt=""></div><span><strong>'+name+'</strong><small>'+detail+'</small></span></button>').join('')||hint('No matching hybrids.')
     cards.forEach(([id],i)=>on('mix'+i,async()=>replaceProject(await read('examples/'+id+'.json'))))
     return
@@ -407,7 +408,7 @@ async function run(){
   }
   const targets=[...saved.map((v,i)=>['kit'+i,'Saved · '+v.name]),...devices.map(x=>[x.id,sourceLabel(x)])]
   const deckChoices=[['','Keep assignments'],['L','Deck A'],['R','Deck B'],['C','Deck C'],['D','Deck D']]
-  const place=[['inside','Find space on panel'],...(d.custom?[['left','Extend left edge'],['right','Extend right edge']]:[])]
+  const place=[['inside','Find space on panel'],...(d.custom?[['left','Extend left edge'],['right','Extend right edge'],['rear','Extend rear edge'],['front','Extend front edge']]:[])]
   const startPlace=d.custom&&d.parts.length?'right':'inside'
   modal(copy?'Duplicate section':'Add a section',
     (copy?'<h3>'+esc(copy.name)+'</h3>':'<label>Source<select id="sourceModule">'+choices(targets,defaults)+'</select></label><label>Section<select id="module"></select></label>')+
@@ -524,13 +525,13 @@ async function run(){
   if(await apply(next,{pick:uid})){select(uid);setMoving(true)}
  }
  function browse(target){
-  const swap=!!target
+  const swap=!!target,pair=swap&&opposite(d,target)
   const options=devices.flatMap(d=>d.parts).filter(p=>available(p.device)&&(swap?p.type===target.type&&p.face===target.face:d.custom||p.face==='top')).sort((a,b)=>order(a.device)-order(b.device))
   const types=[...new Set(options.map(p=>p.type))].sort()
   const sources=devices.filter(d=>options.some(p=>p.device===d.id))
   modal(swap?'Swap '+kindTitle(target.type).toLowerCase():'Add a part',searchBox('Find a control, model or style')+'<div class="row filter"><select aria-label="Source model" id="source">'+choices([['','All models'],...sources.map(d=>[d.id,sourceLabel(d)])])+'</select>'+
    (swap?'<label><input type="checkbox" id="fitsOnly"> Fits only</label>':'<select aria-label="Category" id="category">'+choices([['','All part types'],...types.map(k=>[k,kindTitle(k)])])+'</select>')+
-   '</div>'+(!swap&&d.custom?'<div id="faces" class="pills">'+['top','front','rear','left','right'].map(k=>btn('face-'+k,words(k),'','')).join('')+'</div>':'')+'<label class="toggle"><input type="checkbox" id="exact"> Show each individual control</label><p class="muted" id="listInfo"></p><div id="results"></div>',true)
+   '</div>'+(!swap&&d.custom?'<div id="faces" class="pills">'+['top','front','rear','left','right'].map(k=>btn('face-'+k,words(k),'','')).join('')+'</div>':'')+(pair?'<label class="toggle"><input type="checkbox" id="pairDecks"> Swap both decks · A + B</label><p id="pairWarning" role="alert" class="muted"></p>':'')+'<label class="toggle"><input type="checkbox" id="exact"> Show each individual control</label><p class="muted" id="listInfo"></p><div id="results"></div>',true)
   let face=target?.face||'top'
   function draw(){
     if($('faces'))for(const k of ['top','front','rear','left','right']){
@@ -564,6 +565,13 @@ async function run(){
       b.onclick=async()=>{
        if(problem)return
        if(!swap){close();insert(p);return}
+       if($('pairDecks')?.checked){
+         try{
+           const next=pairedSwap(db,c,d,target,p)
+           if(await apply(next)){close();stage.focus(target.id);toast('Both decks updated · '+modelName(p.device))}
+         }catch(e){$('pairWarning').textContent=e.message}
+         return
+       }
        close()
        const patch=p===target.original?{device:undefined,part:undefined}:ref(p)
        if(await edit(z=>editPart(z,target.id,patch))){
@@ -681,7 +689,7 @@ async function run(){
  function exports(){
   modal('Export design','<p>Current design</p><div class="stack">'+btn('json','Save editable design · JSON','save')+btn('mesh','Save assembled model · GLB','stack')+btn('shot','Save image · PNG','download')+btn('exportMounted','Photograph mounted parts · ZIP','grid')+
    '<label class="file outlined">Open a design<input type="file" hidden accept=".json" id="import"></label></div><p>Panel study</p><div class="stack">'+btn('plate','Inspect layout · SVG','grid')+btn('cad','Export chassis · STEP','download')+(cut.walls.some(w=>w.holes.length)?btn('walls','Export walls · STEP','download'):'')+(cut.auxiliary.length?btn('displays','Export raised panels · STEP','download'):'')+'</div>'+hint('The STEP study covers a concept shell and main panel. '+panelSummary()+'. '+[cut,...cut.auxiliary,...cut.walls].flatMap(q=>q.skipped).length+' unresolved. Verify all dimensions before fabrication.')+
-   '<p id="notice">GLB includes the current geometry with static demo screens. Audio and track names stay private.</p>')
+   '<p id="notice">GLB captures the current pose and demo displays. With local music loaded, it uses stock screens for privacy. Audio stays on this device.</p>')
   const name='CustomDJ-'+c.base
   on('json',()=>download(blob(JSON.stringify(c,null,2)),name+'.json'))
   on('exportMounted',contact);on('shot',()=>download(stage.picture(),name+'.png'))
