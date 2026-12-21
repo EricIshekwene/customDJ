@@ -199,6 +199,19 @@ export function previewLegacy(db, raw) {
       continue
     }
     put(row, src, x, y)
+    if (src.type === 'target_light' && src.id === 'deck.stylus_light') {
+      const key = db.devices.get(src.device).byId.get('deck.stylus_light_switch')
+      if (!key) continue
+      const sx = round(x + key.x - src.x), sy = round(y + key.y - src.y)
+      const pos = nearestFree(device, key, sx, sy)
+      if (!pos || Math.hypot(pos.x - sx, pos.y - sy) > 12 || design.extra.length >= 400) {
+        note('omitted', row.path, 'No adjacent space for the release switch. Press the lamp directly.')
+        continue
+      }
+      note('change', row.path, 'Added the matching pop-up light release from ' + src.device + '.')
+      put({ ...row, x:sx, y:sy, w:key.w, d:key.d, p:{kind:'lamp release'}, role:'', caption:'', paint:'' },
+        key, pos.x, pos.y)
+    }
   }
   stats.omitted = notes.filter((n) => n.kind === 'omitted').length
   const recipe = validate(db, design)

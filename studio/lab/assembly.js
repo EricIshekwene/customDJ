@@ -78,7 +78,8 @@ export function library(db){
  async function fetchDevice(id,d){
   const path=key(id,d)
   if(!cache.has(path)){
-   const job=std.loadAsync(path+'.glb').then(g=>unpack(g,db.devices.get(id),path.startsWith('finishes/')))
+   const source=db.modelBytes?std.parseAsync(db.modelBytes(path+'.glb').buffer,''):std.loadAsync(path+'.glb')
+   const job=source.then(g=>unpack(g,db.devices.get(id),path.startsWith('finishes/')))
    cache.set(path,job)
    job.catch(()=>cache.delete(path))
   }
@@ -210,7 +211,11 @@ function decorate(o,p,s,engine){
   if(layer[n.split('.')[0]])s.layers.push([a,a.position.y,layer[n.split('.')[0]]])
   if(!a.isMesh)return
   if(/^(LCD\.|OLED\.|Pixels:)/.test(n)&&p.role){liveDisplay(a,p,engine,s);return}
-  if(n.startsWith('LED.'))s.lights.push([a,a.material,n.split('.')])
+  if(n.startsWith('LED.')){
+    const channel=n.split('.')
+    if(p.src.id.endsWith('.main_meter_r'))channel[3]='1'
+    s.lights.push([a,a.material,channel])
+  }
   const color=paints[p.paint]
   if(color){
    const name=a.material.name

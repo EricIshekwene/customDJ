@@ -1,3 +1,6 @@
+import {capFits} from './key-art.js'
+import {sharePage} from './handoff.js'
+import {patterns,pigment,linkedEdit,kindOf,statusOf} from './personalize.js'
 import {opposite,pairedSwap} from './paired.js'
 import {collect} from './contact.js'
 import {legacyTemplates,previewTemplate,previewLegacy} from '../legacy/index.js'
@@ -72,6 +75,12 @@ async function run(){
  const engine=new DeckEngine(4),past=[],future=[]
  let c=recipe(),d,fit,cost,cut,playing=false,moving=false,selected=null,tab='build',loading=false,filter='',sectionFilter='',bookmarks=cache('saved',[])
  if(!Array.isArray(bookmarks))bookmarks=[]
+ let simple=cache('simple',true)===true,linked=false,usage=''
+ for(const key of ['simple','advanced'])on(key,()=>{
+   simple=key==='simple';store('simple',simple)
+   if(simple)setMoving(false)
+   render(true)
+ })
  const update=decks(engine,()=>stage.changed(),toast)
  const stage=createStage(db,engine,{update,toast,select,move,drag:(x,y)=>toast('X '+x+'    Y '+y+' mm',700)})
  for(const key of document.querySelectorAll('[data-layer]'))key.onclick=()=>{
@@ -99,7 +108,7 @@ async function run(){
  function setMoving(v){
    moving=v
    stage.setMove(v);press('move',v)
-   if(v){const view=selectedPart()?.face||'top';nav.fit(view);toast('Drag a part to reposition it · ⌘ for fine steps')}
+   if(v){if(simple){simple=false;store('simple',false);render()}const view=selectedPart()?.face||'top';nav.fit(view);toast('Drag a part to reposition it · ⌘ for fine steps')}
  }
  function select(id,focus=false){
    selected=id;stage.select(id)
@@ -140,7 +149,7 @@ async function run(){
     store('current',c)
     if(location.hash&&!reset)window.history.replaceState(null,'',location.pathname)
    }
-   if(reset){engine.banks={L:'L',R:'R'};tab='build';filter=sectionFilter='';setMoving(false)}
+   if(reset){engine.banks={L:'L',R:'R'};tab='build';filter=sectionFilter=usage='';linked=false;setMoving(false)}
    engine.banks.linkMixer=!d.parts.some(p=>/^mixer\.(?:ch|fader_ch)[34]/.test(p.role))
    engine.monitorLayout?.(d.parts)
    engine.mechanicsLayout?.(d.parts)
@@ -172,6 +181,9 @@ async function run(){
   if(!p||p.face!=='top'&&!d.custom)return
   if(![x,y].every(Number.isFinite))return toast('Enter both coordinates in mm.')
   const pos=panelPosition(d,p,x,y)
+  if(linked&&opposite(d,p)){
+    try{return apply(linkedEdit(db,c,d,p,pos,true),{pick:id})}catch(e){toast(e.message,4400,true);select(id);return}
+  }
   const adjusted={...p,...pos,moved:true}
   const test=checkLayout(d,d.parts.map(q=>q===p?adjusted:q))
   const issue=test.issues.find(i=>i.severity==='error'&&i.ids.includes(id))
@@ -191,6 +203,9 @@ async function run(){
   $('dot').className=fit.ok?(fit.issues.some(i=>i.severity==='warning')||grades[d.id]?.status!=='checked'?'warn':''):'error'
   for(const k of ['build','parts','check'])press(k+'Tab',k===tab)
   if(playing)return
+  $('complexity').hidden=tab!=='build'
+  press('simple',simple);press('advanced',!simple)
+  $('designPanel').classList.toggle('simple',simple)
   const host=$('editor'),prev=host.scrollTop
   if(tab==='parts')partsList(host)
   else if(tab==='check')checks(host)
@@ -215,8 +230,8 @@ async function run(){
   host.innerHTML='<div class="dashboard">'+section('Starting point',
    card('starter',title(),d.custom?sourceCount+' source models':(d.brand||'')+' · '+words(d.kind),'grid',d.custom?'':thumb(d.id)).replace('class="card"','class="card outlined"')+
    '<div class="two">'+btn('presets','Presets','grid')+btn('sections','Combine','build')+'</div>'+
-   '<div class="row between">'+btn('moduleAdd','Add section','plus','link')+(d.parts.some(p=>p.group)?btn('moduleEditBtn','Sections','edit','link'):'')+'</div>',btn('blank','Start blank','','link'))+
-  section('Faceplate',(d.parts.some(p=>p.face==='top')?btn('openPlan','Panel editor','edit','outlined full'):'')+swatches(finishes,c.finish)+'<div class="row between">'+btn('surface','Material & light','sliders','link')+(d.custom?btn('dimensions','Resize','edit','link'):btn('reshell','Custom case','build','link'))+'</div>','<small>'+esc(c.finish)+'</small>')+
+   '<div class="row between expert">'+btn('moduleAdd','Add section','plus','link')+(d.parts.some(p=>p.group)?btn('moduleEditBtn','Sections','edit','link'):'')+'</div>',btn('blank','Start blank','','link'))+
+  section('Faceplate',(!simple&&d.parts.some(p=>p.face==='top')?btn('openPlan','Panel editor','edit','outlined full'):'')+swatches(finishes,c.finish)+'<div class="row between">'+btn('surface',d.custom?'Skin & engraving':'Material & light','sliders','link')+(d.custom?btn('dimensions','Resize','edit','link'):btn('reshell','Custom case','build','link'))+'</div>','<small>'+esc(c.finish)+'</small>')+
   section('Components','<div class="shortcuts">'+hits.map(({name,pic,sub,p},i)=>card('quick'+i,name,sub,typeIcon(p.type),d.id==='rane-performer'&&!p.swapped?'<img alt="" src="progress/'+pic+'.jpg">':preview(p.src))).join('')+'</div>'+(!hits.length?hint('Add individual controls or combine a deck and mixer to get started.'):'')+btn('addMain','Add a part','plus','primary full'),btn('allparts','View all','','link'),'jumpSection')+'</div>'
   on('presets',presets);on('starter',presets);on('sections',()=>sections());on('blank',()=>dimensions(false));if(d.custom)on('dimensions',()=>dimensions(true));else on('reshell',adapt)
   if($('openPlan'))on('openPlan',plan)
@@ -234,8 +249,18 @@ async function run(){
   modal('Material & light','<label>Lighting<select id="rigLight">'+choices(environments.map(k=>[k,k]),look.light)+'</select></label>'+
   '<label>Panel finish<select id="coat">'+choices(coats.map(k=>[k,k]),look.coat)+'</select></label>'+
   (tuned?'<label>Benchmark surfaces<select id="surfacePreset">'+choices([['base','Original'],['refined','Calibrated preview']],look.refined?'refined':'base')+'</select></label>'+hint('Adjusts the Four and Performer using measured pad, platter and panel brightness. Lighting affects the result.'):'')+
-  (d.custom?'<label>Front inscription<input type="text" maxlength="36" placeholder="Your name or edition" id="signature" value="'+esc(look.inscription)+'"></label>'+hint('Lettering uses a clear area of the front panel. Check it in Front view.'):'')+
+  (d.custom?'<canvas id="skinPreview" width="780" height="146" aria-label="Panel skin preview"></canvas><div class="two"><label>Panel pattern<select id="pattern">'+choices(patterns.map(k=>[k,k]),look.pattern||'Plain')+'</select></label><label>Accent<input type="color" id="accent" value="'+esc(look.accent||'#66c9ef')+'"></label></div><label>Pattern scale<input type="range" id="scale" min=".5" max="3" step=".25" value="'+(look.scale||1)+'"></label><label>Front inscription<input type="text" maxlength="36" placeholder="Your name or edition" id="signature" value="'+esc(look.inscription)+'"></label>'+hint('Lettering uses a clear area of the front panel. Check it in Front view.'):'')+
   '<p>Lighting applies to the 3D workspace and PNGs. The surface finish travels with the exported model.</p>'+btn('applyLook','Apply','check','primary full'))
+  if(d.custom){
+    const preview=()=>{
+      const sheet=$('skinPreview'),ctx=sheet.getContext('2d')
+      Object.assign(look,{pattern:$('pattern').value,accent:$('accent').value,scale:Number($('scale').value)})
+      for(const key of ['accent','scale'])$(key).disabled=look.pattern==='Plain'
+      ctx.save();ctx.scale(2,2);pigment(ctx,390,73,{...d,look});ctx.restore()
+    }
+    for(const key of ['pattern','accent','scale'])$(key).oninput=preview
+    preview()
+  }
   $('rigLight').onchange=e=>stage.lighting(e.target.value)
   const revert=()=>stage.lighting(d.look.light)
   $('popup').addEventListener('close',revert,{once:true})
@@ -257,21 +282,26 @@ async function run(){
    (src.device==='rane-performer'&&p.type==='jog_wheel'?'<div class="two" style="margin-top:10px">'+btn('display','Jog display')+btn('layers','Layers')+'</div>':''),
    btn('overview','All controls','left','link'))
   const customText=d.custom||d.rebuilt&&top
-  const customize=section('Finish',swatches(paints,p.paint),'<small>'+esc(p.paint)+'</small>')+
-    (assign.length>1?section('Playback','<select id="editRole" class="full" aria-label="Assigned function">'+choices(assign,p.role)+'</select>',p.role?btn('midiEdit','MIDI','','link'):''):'')+
-    (customText?section('Panel label','<div class="row"><input aria-label="Panel label" placeholder="Auto" id="caption" type="text" maxlength="28" value="'+esc(p.caption)+'">'+btn('setCaption','Apply')+'</div>'+hint('Labels are printed where space allows.')):'')+
-    (canMove?section('Position','<div class="two">'+['x','y'].map((k,i)=>'<label>'+(top?k.toUpperCase():i?'Down':isSide(p)?'Depth':'Across')+' <input aria-label="'+k.toUpperCase()+' position" type="number" step=".1" id="'+k+'Pos" value="'+round(uv(p)[i])+'"></label>').join('')+'</div><div class="two" style="margin-top:10px">'+btn('applyPos','Apply')+btn('findSpace','Find space')+'</div><p class="muted" style="margin-top:8px">'+(top?'Millimetres from the top left.':(isSide(p)?'Depth from the rear edge.':'Across from the left edge as seen from above.')+' Down from the top, in mm.')+' Use Move parts to drag on the panel.</p>',btn('toMove',moving?'Finish moving':'Move parts','move','link')):'')+
-    '<div class="row between">'+(changed?btn('revert','Restore','undo','link'):'')+(canMove?btn('duplicate','Duplicate','copy','link'):'')+btn('delete','Remove','trash','danger')+'</div>'
+  const pair=opposite(d,p)
+  const paired=pair?'<label class="toggle"><input type="checkbox" id="syncBoth" '+(linked?'checked':'')+'> Link A + B · paint, swap and mirror moves</label>':''
+  const customize=paired+section('Finish',swatches(paints,p.paint),'<small>'+esc(p.paint)+'</small>')+
+    (simple||assign.length<=1?section('Playback',hint(roles[p.role]||'Visual only'),pill(kindOf(p),p.role?'':'neutral')):section('Playback','<select id="editRole" class="full" aria-label="Assigned function">'+choices(assign,p.role)+'</select>',p.role?btn('midiEdit','MIDI','','link'):'') )+
+    (!simple&&customText?section('Panel label','<div class="row"><input aria-label="Panel label" placeholder="Auto" id="caption" type="text" maxlength="28" value="'+esc(p.caption)+'">'+btn('setCaption','Apply')+'</div>'+hint('Labels are printed where space allows.')):'')+
+    (!simple&&canMove?section('Position','<div class="two">'+['x','y'].map((k,i)=>'<label>'+(top?k.toUpperCase():i?'Down':isSide(p)?'Depth':'Across')+' <input aria-label="'+k.toUpperCase()+' position" type="number" step=".1" id="'+k+'Pos" value="'+round(uv(p)[i])+'"></label>').join('')+'</div><div class="two" style="margin-top:10px">'+btn('applyPos','Apply')+btn('findSpace','Find space')+'</div><p class="muted" style="margin-top:8px">'+(top?'Millimetres from the top left.':(isSide(p)?'Depth from the rear edge.':'Across from the left edge as seen from above.')+' Down from the top, in mm.')+' Use Move parts to drag on the panel.</p>',btn('toMove',moving?'Finish moving':'Move parts','move','link')):'')+
+    '<div class="row between expert">'+(changed?btn('revert','Restore','undo','link'):'')+(canMove?btn('duplicate','Duplicate','copy','link'):'')+btn('delete','Remove','trash','danger')+'</div>'
   host.innerHTML='<div class="inspector"><div>'+built+'</div><div>'+customize+'</div></div>'
   on('overview',()=>{if(nav.detail)nav.back();activateTab('build')})
   on('swap',()=>browse(p))
   if(p.group)on('groupLink',()=>sectionEditor(p.group))
   if($('display')){on('display',()=>stage.focus(p.id,'display'));on('layers',()=>stage.focus(p.id,'layers'))}
-  colors(host,col=>edit(z=>editPart(z,p.id,{paint:col})))
+  if(pair)$('syncBoth').onchange=e=>linked=e.target.checked
+  colors(host,col=>{
+    try{apply(linkedEdit(db,c,d,p,{paint:col},!!pair&&linked))}catch(e){toast(e.message,4200,true)}
+  })
   if($('setCaption'))on('setCaption',()=>edit(z=>editPart(z,p.id,{caption:$('caption').value.trim()||undefined})))
   if($('midiEdit'))on('midiEdit',()=>midi.open(p.id))
   if($('editRole'))$('editRole').onchange=e=>edit(z=>editPart(z,p.id,{role:e.target.value}))
-  if(canMove){
+  if(!simple&&canMove){
     on('applyPos',()=>move(p.id,Number($('xPos').value),Number($('yPos').value)))
     on('findSpace',()=>{
       const pos=nearestFree(d,p,Number($('xPos').value),(top?1:-1)*Number($('yPos').value))
@@ -285,16 +315,18 @@ async function run(){
  }
  function matchPart(p,q){return has([p.id,p.name,p.label,p.capText,p.type,p.face,p.section,modelName(p.src.device),locationName(p),roles[p.role],short(p.src)].join(' ').replaceAll('_',' '),q)}
  function partsList(host){
-  host.innerHTML='<div class="section"><div class="row"><input type="search" id="partsSearch" placeholder="Filter parts" aria-label="Filter parts" value="'+esc(filter)+'">'+btn('add','Add','plus','primary')+'</div><select aria-label="Part type" id="partType" class="full">'+choices([['','All types'],...Array.from(new Set(d.parts.map(p=>p.type))).sort().map(k=>[k,kindTitle(k)])],sectionFilter)+'</select><div id="partList"></div></div>'
+  const counts=statusOf(d.parts)
+  host.innerHTML='<div class="section"><div class="row"><input type="search" id="partsSearch"  placeholder="Filter parts" aria-label="Filter parts" value="'+esc(filter)+'">'+btn('add','Add','plus','primary')+'</div><select aria-label="Part type" id="partType" class="full">'+choices([['','All types'],...Array.from(new Set(d.parts.map(p=>p.type))).sort().map(k=>[k,kindTitle(k)])],sectionFilter)+'</select><select id="partUsage" aria-label="Playback status" class="full">'+choices([['','All playback states'],...Object.entries(counts).map(([key,n])=>[key,key+' · '+n])],usage)+'</select><div id="partList"></div></div>'
   const draw=()=>{
-   const parts=d.parts.filter(p=>(!sectionFilter||p.type===sectionFilter)&&matchPart(p,filter))
-   $('partList').innerHTML=parts.map((p,i)=>card('instance'+i,label(p),locationName(p)+' · '+modelName(p.src.device),typeIcon(p.type),preview(p.src))).join('')||hint('No parts match this filter.')
+   const parts=d.parts.filter(p=>(!usage||kindOf(p)===usage)&&(!sectionFilter||p.type===sectionFilter)&&matchPart(p,filter))
+   $('partList').innerHTML=parts.map((p,i)=>card('instance'+i,label(p),(p.role?roles[p.role]:'Visual only')+' · '+locationName(p)+' · '+modelName(p.src.device),typeIcon(p.type),preview(p.src))).join('')||hint('No parts match this filter.')
    parts.forEach((p,i)=>on('instance'+i,()=>select(p.id,true)))
   }
+  $('partUsage').onchange=e=>{usage=e.target.value;draw()}
   on('add',()=>browse());$('partType').onchange=e=>{sectionFilter=e.target.value;draw()};$('partsSearch').oninput=e=>{filter=e.target.value;draw()};draw()
  }
  function checks(host){
-  const g=grades[d.id],issues=fit.issues,actions=new Set(d.parts.map(p=>p.role)),mapped=d.parts.filter(p=>p.role).length
+  const g=grades[d.id],issues=fit.issues,actions=new Set(d.parts.map(p=>p.role)),counts=statusOf(d.parts)
   const miss=['left','right'].filter(side=>actions.has('deck_'+side+'.jog')&&!actions.has('deck_'+side+'.start_stop'))
   const omitted=[cut,...cut.auxiliary,...cut.walls].flatMap(q=>q.skipped)
   const physical=!d.custom&&g?section('Source model','<p class="muted">'+esc(sourceLabel(d))+' · '+g.mapped+' / '+g.controls+' mapped</p>'+
@@ -304,8 +336,8 @@ async function run(){
   host.innerHTML=section('Design review',btn('runAdvice','Check my design','check','primary full')+hint('Find missing controls, repair assignments and plan audio ports.')+btn('mounted','Photograph mounted parts','grid','outlined full'))+section('Layout',hint('Checks use swept control footprints. Unchanged source overlaps are preserved.')+issues.slice(0,20).map((issue,i)=>'<div class="notice">'+esc(issue.message)+(issue.ids?.length?btn('issue'+i,'Inspect','','link'):'')+'</div>').join('')+(issues.length>20?'<small>'+ (issues.length-20)+' additional notes</small>':''),
    pill(fit.ok?'No new overlaps':'Needs attention',fit.ok?'':'red'))+
    section('Panel study','<p class="muted">'+panelSummary()+'</p>'+(omitted.length?hint(omitted.length+' openings omitted. '+omitted.slice(0,5).join(', ')+(omitted.length>5?'…':'')):'')+btn('plateReport','Open layout report','right','link'))+
-   section('Playback','<p class="muted">'+mapped+' controls assigned · '+(d.parts.length-mapped)+' visual</p>'+miss.map(k=>hint('Add a play button for deck '+(k==='left'?'A':'B')+'.')).join('')+btn('routes','View assignments','right','link'))+
-   physical+section('Library',btn('quality','Review all models','grid','outlined full')+(!d.custom?'<a class="reportlink" href="inspect.html#'+d.id+'">Inspect ten angles ↗</a><a class="reportlink" href="review.html#compare/'+d.id+'">Compare original and V3 ↗</a>':'')+'<a href="review.html" class="reportlink">Assembly gallery and inspection results ↗</a>')
+   section('Playback','<p class="muted">'+counts.Playable+' playable · '+counts.Display+' display slots · '+counts['Visual only']+' visual only</p>'+miss.map(k=>hint('Add a play button for deck '+(k==='left'?'A':'B')+'.')).join('')+btn('routes','View assignments','right','link'))+
+   physical+section('Library',btn('quality','Review all models','grid','outlined full')+(!d.custom?'<a class="reportlink" href="inspect.html#'+d.id+'">Inspect ten angles ↗</a><a class="reportlink" href="review.html#compare/'+d.id+'">Compare versions ↗</a>':'')+'<a href="review.html" class="reportlink">Assembly gallery and inspection results ↗</a>')
   on('mounted',contact);on('runAdvice',()=>advice.open());on('plateReport',plateReport);on('routes',bindings);on('quality',quality)
   issues.slice(0,20).forEach((q,i)=>{if($('issue'+i))on('issue'+i,()=>select(q.ids[0],true))})
  }
@@ -339,13 +371,38 @@ async function run(){
     readOriginal(await f.text())
   }
  }
+ async function study(id,query=''){
+  if(!/^[a-z0-9-]+$/.test(id))return
+  try{
+   const study=await read('archive/'+id+'.json')
+   originalPreview(study,()=>{
+     presets('Studies')
+     $('query').value=query;$('query').oninput()
+   })
+  }catch{toast('This study is unavailable. Check the measured presets.',4200,true)}
+ }
  function presets(initial='All'){
 
-  modal('Choose a preset',searchBox('Search 62 models by name or manufacturer')+'<div class="pills" id="categories"></div><div id="results" class="tiles"></div><p class="muted">Choose a starting point. All devices are independent models inspired by the original hardware. Open Checks to see measurement coverage.</p>',true)
-  let key=initial==='Original'?'Original':'All'
-  const categories=['All','Saved','Hybrids','Original','Controller','Mixer','Player','Standalone','Turntable']
+  modal('Choose a preset',searchBox('Search '+devices.length+' models by name or manufacturer')+'<div class="pills" id="categories"></div><div id="results" class="tiles"></div><p class="muted">Choose a starting point. All devices are independent models inspired by the original hardware. Open Checks to see measurement coverage.</p>',true)
+  let key=initial,studies
+  const results=$('results')
+  async function drafts(query){
+    if(!studies){
+      results.textContent='Opening the original library…'
+      try{studies=await read('archive/index.json')}catch{results.textContent='Layout studies are unavailable in this build.';return}
+      if(key!=='Studies'||results!==$('results'))return
+      query=$('query').value
+    }
+    const rows=studies.filter(s=>has([s.model,s.brand,s.category,s.id].join(' '),query))
+    results.innerHTML='<div class="archiveIntro"><strong>Original layout studies</strong> · '+rows.length+' results<p>These layouts use substitute parts and have no mounted review. Review the changes before opening. Only measured presets supply parts to the library.</p></div>'+rows.map((s,i)=>'<button id="study'+i+'" class="choice" '+(!s.parts?'disabled':'')+'>'+(s.parts?'<div class="thumb"><img alt="" loading="lazy" src="archive/'+esc(s.id)+'.webp"></div>':'')+'<span><strong>'+esc(s.model)+'</strong><small>'+esc(s.brand)+' · '+esc(words(s.category))+'</small></span><div class="meta">'+(s.parts?s.parts+' parts · '+(s.demo?'Demo mapping':s.assigned+' playable'):'Reference only')+'</div></button>').join('')
+    rows.forEach((s,i)=>on('study'+i,()=>study(s.id,query)))
+    results.scrollTop=0
+  }
+  const categories=['All','Saved','Hybrids','Original','Studies','Controller','Mixer','Player','Standalone','Turntable']
   function draw(){
    const saved=key==='Saved',query=$('query').value
+   $('query').placeholder=key==='Studies'?'Search original layout studies':'Search by model or maker'
+   if(key==='Studies')return drafts(query)
    if(key==='Original'){
     const list=legacyTemplates.filter(t=>has([t.name,t.base,t.blurb].join(' '),query))
     $('results').innerHTML='<button class="choice" id="originalFile"><span><strong>Open build code</strong><small>Import an original design from a file or pasted text.</small></span><div class="meta">Preview first ↗</div></button>'+list.map((t,i)=>'<button class="choice" id="template'+i+'"><span><strong>'+esc(t.name)+'</strong><small>'+esc(t.blurb||'')+'</small></span><div class="meta">'+esc(words(t.base))+' · Original</div></button>').join('')
@@ -532,6 +589,11 @@ async function run(){
   modal(swap?'Swap '+kindTitle(target.type).toLowerCase():'Add a part',searchBox('Find a control, model or style')+'<div class="row filter"><select aria-label="Source model" id="source">'+choices([['','All models'],...sources.map(d=>[d.id,sourceLabel(d)])])+'</select>'+
    (swap?'<label><input type="checkbox" id="fitsOnly"> Fits only</label>':'<select aria-label="Category" id="category">'+choices([['','All part types'],...types.map(k=>[k,kindTitle(k)])])+'</select>')+
    '</div>'+(!swap&&d.custom?'<div id="faces" class="pills">'+['top','front','rear','left','right'].map(k=>btn('face-'+k,words(k),'','')).join('')+'</div>':'')+(pair?'<label class="toggle"><input type="checkbox" id="pairDecks"> Swap both decks · A + B</label><p id="pairWarning" role="alert" class="muted"></p>':'')+'<label class="toggle"><input type="checkbox" id="exact"> Show each individual control</label><p class="muted" id="listInfo"></p><div id="results"></div>',true)
+  if(pair){
+    $('pairDecks').checked=linked
+    $('pairDecks').onchange=e=>{linked=e.target.checked;if($('syncBoth'))$('syncBoth').checked=linked}
+  }
+  if(swap)$('fitsOnly').checked=simple
   let face=target?.face||'top'
   function draw(){
     if($('faces'))for(const k of ['top','front','rear','left','right']){
@@ -546,7 +608,14 @@ async function run(){
        if(used.has(key))return false
        used.add(key);return true
     })
-    const results=matches.map(p=>({p,test:swap?checkSwap(d,target.id,p):null})).filter(({test})=>!$('fitsOnly')?.checked||test.ok)
+    const results=matches.map(p=>{
+      if(!swap)return {p}
+      const test=checkSwap(d,target.id,p)
+      if(p!==target.src&&(target.role||target.caption)&&!capFits(p,target.caption||target.src.capText||target.src.capArtwork||target.label||roles[target.role]?.split(' · ').at(-1),target.role)){
+        return {p,test:{ok:false,issues:[{severity:'error',message:'The fixed marking on this key conflicts with the current assignment.'}]}}
+      }
+      return {p,test}
+    }).filter(({test})=>!$('fitsOnly')?.checked||test.ok)
     if(swap){
       const score=p=>Math.abs(Math.log(p.w/target.w))+Math.abs(Math.log(p.d/target.d))+(p.id===target.src.id?0:.06)
       results.sort((a,b)=>Number(b.test.ok)-Number(a.test.ok)||score(a.p)-score(b.p))
@@ -686,6 +755,26 @@ async function run(){
    finally{button.disabled=mode.disabled=false;bar.hidden=true}
   })
  }
+ function share(){
+  modal('Share this design','<p>Send a playable copy of <strong>'+esc(title())+'</strong>. Open the HTML file in a desktop browser to explore the model and load music offline.</p>'+btn('offline','Save offline player · HTML','download','primary full')+
+    '<p id="packing" role="status">Includes this layout, its donor models and demo tracks. Your music, MIDI settings and other designs stay here.</p>'+
+    '<hr><p>Already using CustomDJ? Send the smaller design file. Open it with Export → Open a design.</p>'+btn('transfer','Save editable design · JSON','save','outlined full'))
+  const design=structuredClone(c),trigger=$('offline'),msg=$('packing')
+  on('transfer',()=>download(blob(JSON.stringify(design,null,2)),'CustomDJ-design.json'))
+  trigger.onclick=async()=>{
+    trigger.disabled=true
+    try{
+      const player=await sharePage(db,design,async path=>{
+        const res=await fetch(path)
+        if(!res.ok)throw Error('Missing asset. Refresh the builder and try again.')
+        return new Uint8Array(await res.arrayBuffer())
+      },(i,total)=>msg.textContent='Packing model '+i+' of '+total+'…')
+      download(player,'CustomDJ-player.html')
+      msg.textContent='Saved a '+(player.size/1048576).toFixed(1)+' MB player. No upload was made.'
+    }catch(e){msg.textContent=e.message}finally{trigger.disabled=false}
+  }
+ }
+ on('share',share)
  function exports(){
   modal('Export design','<p>Current design</p><div class="stack">'+btn('json','Save editable design · JSON','save')+btn('mesh','Save assembled model · GLB','stack')+btn('shot','Save image · PNG','download')+btn('exportMounted','Photograph mounted parts · ZIP','grid')+
    '<label class="file outlined">Open a design<input type="file" hidden accept=".json" id="import"></label></div><p>Panel study</p><div class="stack">'+btn('plate','Inspect layout · SVG','grid')+btn('cad','Export chassis · STEP','download')+(cut.walls.some(w=>w.holes.length)?btn('walls','Export walls · STEP','download'):'')+(cut.auxiliary.length?btn('displays','Export raised panels · STEP','download'):'')+'</div>'+hint('The STEP study covers a concept shell and main panel. '+panelSummary()+'. '+[cut,...cut.auxiliary,...cut.walls].flatMap(q=>q.skipped).length+' unresolved. Verify all dimensions before fabrication.')+
@@ -753,6 +842,9 @@ async function run(){
    if(['split-decks','motor-four',...editions.map(a=>a[0])].includes(path))config=await read('examples/'+path+'.json')
    if(path==='blank')config=recipe('custom')
    if(!await apply(config,{reset:true,save:!first&&path!=='built',history:!first,pick:null}))await apply(recipe(),{reset:true,history:false,save:false})
+   if(path==='studies')presets('Studies')
+   if(path==='study')await study(key)
+   if(path==='share')share()
    if(path==='library')presets()
    if(path==='original')presets('Original')
    if(path==='parts')browse()

@@ -1,3 +1,4 @@
+import {softboxAngle} from './photo-light.js'
 import {photograph} from './contact.js'
 import {sectorKey} from './sectors.js'
 import {environments} from './surfaces.js'
@@ -84,7 +85,7 @@ export function createStage(db,engine,api){
    outline.translateY(1)
    outline.rotateX(-Math.PI/2)
  }
- outline.material.depthTest=false;outline.material.transparent=true;outline.material.opacity=.85;outline.renderOrder=500
+ outline.material.depthTest=true;outline.material.transparent=true;outline.material.opacity=.85;outline.renderOrder=500
  outline.visible=false;scene.add(outline)
  const lib=library(db)
  let d={width:780,height:90,depth:377},s,dirty=true,refresh=true,playing=false,moving=false,busy=false,
@@ -117,7 +118,7 @@ export function createStage(db,engine,api){
    if(s){scene.remove(s.root);s.dispose()}
    s=candidate;d=next;lighting(d.look.light)
    // Keep the overhead softbox off the jog LCDs in the top camera.
-   scene.environmentRotation.x=assets.has('ddj-flx10')||assets.has('xdj-az') ? .55 : 0
+   scene.environmentRotation.x=Math.max(0,...Array.from(assets.keys(),softboxAngle))
    scene.add(s.root);s.root.updateMatrixWorld(true)
    // Cache the assembled envelope before the exploded view can move parts.
    bounds=new T.Box3().setFromObject(s.root)

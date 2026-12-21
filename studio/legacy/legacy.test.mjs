@@ -36,7 +36,7 @@ const counts = {
   'mix-club': 86,
   'mix-battle': 58,
   'mix-rotary': 56,
-  'tt-direct': 28,
+  'tt-direct': 29,
   'add-pads': 29,
 }
 assert.deepEqual(
@@ -49,6 +49,14 @@ for (const { id, name } of legacyTemplates)
     const { recipe, stats, notes } = report
     const b = compile(db, validate(db, JSON.parse(JSON.stringify(recipe))))
     assert.equal(b.title, name)
+    if(id==='tt-direct'){
+      const lamp=b.parts.find(p=>p.src.id==='deck.stylus_light')
+      const release=b.parts.find(p=>p.src.id==='deck.stylus_light_switch')
+      assert.ok(lamp && release)
+      assert.equal(lamp.group,release.group)
+      assert.equal(lamp.src.device,release.src.device)
+      assert.ok(Math.hypot(lamp.x-release.x,lamp.y-release.y)<26)
+    }
     assert.equal(b.parts.length, counts[id])
     assert.equal(b.parts.length, stats.parts)
     assert.equal(stats.connected, b.parts.filter((p) => p.role).length)

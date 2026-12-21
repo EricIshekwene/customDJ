@@ -6,6 +6,7 @@ import {openings} from './plate.js'
 const whole=(device,side='')=>({device,section:'Whole panel',side})
 const wing=(device,side)=>({device,section:['L','C'].includes(side)?'Left deck':'Right deck',side})
 export const editions=[
+ ['afterhours','Afterhours','FLX4 decks, a DJM-450 mixer and DJM-250MK2 connections on a patterned panel.'],
  ['studio-mix','Studio Mix','Motorized Performer decks, FLX4 transport, S11 mixer and two CDJ-3000 displays.'],
  ['vinyl-pair','Vinyl pair','Two PLX-1000 turntables and the Seventy mixer. Switch to Play to put the records on.'],
  ['ivory','Ivory','Two Performer decks, an S11 mixer and the front and rear hardware of the Four.'],
@@ -15,7 +16,8 @@ export function edition(db,id){
  const [key,name]=editions.find(a=>a[0]===id)||[]
  if(!key)throw Error('Choose an edition')
  const vinyl=id==='vinyl-pair',quad=id==='four-decks'
- const parts=vinyl?[whole('plx-1000','L'),whole('rane-seventy'),whole('plx-1000','R')]:
+ const late=id==='afterhours'
+ const parts=late?[wing('ddj-flx4','L'),whole('djm-450'),wing('ddj-flx4','R')]:vinyl?[whole('plx-1000','L'),whole('rane-seventy'),whole('plx-1000','R')]:
  [ ...quad?[wing('ddj-flx4','C')]:[],wing('rane-performer','L'),quad?{device:'rane-four',section:'Mixer'}:whole('djm-s11'),wing('rane-performer','R'),...quad?[wing('ddj-flx4','D')]:[] ]
  const c=compose(db,parts)
  c.name=name
@@ -25,12 +27,18 @@ export function edition(db,id){
  // A four-deck build uses independent controls instead of redirecting A/B by layer.
  if(quad)for(const p of c.extra)if(p.role.startsWith('bank.'))p.role=''
  // Fit the source connector rows together without altering jack spacing.
- const box=db.devices.get(vinyl?'rane-seventy':quad?'rane-performer':'rane-four')
+ if(late){
+   c.finish='Carbon'
+   c.look={...c.look,pattern:'Contour',accent:'#6cd1eb',scale:1.5,coat:'Satin'}
+ }
+ const box=db.devices.get(late?'djm-250mk2':vinyl?'rane-seventy':quad?'rane-performer':'rane-four')
  const dx=(c.size[0]-box.width)/2
  for(const p of box.parts.filter(p=>p.face!=='top')){
+   // Keep the mixer connectors. Its external cable hook would need a separate bracket.
+   if(late&&p.id==='rear.cord_hook')continue
    addPart(c,p,p.x+dx,p.y,mapping(p,box),'','',p.z)
  }
- if(!vinyl)for(const p of c.extra){
+ if(!vinyl&&!late)for(const p of c.extra){
    const q=db.lookup(p)
    if(q.type==='channel_fader'||q.type==='crossfader')editPart(c,p.uid,{paint:quad?'Ice':'Carbon'})
  }

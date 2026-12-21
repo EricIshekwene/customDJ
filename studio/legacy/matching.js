@@ -1,3 +1,4 @@
+import { capFits } from '../lab/key-art.js'
 import { prefix, sides, roles } from '../lab/project.js'
 import { footprint } from '../catalog/fit.js'
 
@@ -190,7 +191,7 @@ function extraCost({ w, d, p, role, m }, q) {
         : role === 'mixer.crossfader' || role.endsWith('pitch_fader')
           ? 0.23
           : 0.73) +
-      (2 * Math.abs(p.travel - q.travel)) / p.travel
+      (6 * Math.abs(p.travel - q.travel)) / p.travel
     )
   }
   if (p.kind === 'jog') {
@@ -246,7 +247,9 @@ export function candidates(row, { pool, preferred, reference, original }) {
   const result = []
   for (const type of types(row))
     for (const { src, b } of pool.get(row.face + '/' + type) || []) {
+      if (!capFits(src,row.caption,row.role)) continue
       let score = extraCost(row, src)
+      if(src.capArtwork)score-=0.38
       if (!Number.isFinite(score)) continue
       const dw = Math.abs(b.w / row.w - 1),
         dd = Math.abs(b.d / row.d - 1)

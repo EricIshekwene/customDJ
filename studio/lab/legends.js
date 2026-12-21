@@ -1,3 +1,4 @@
+import {capFits} from './key-art.js'
 // Rebuilt walls use the same compact symbol vocabulary as factory/legends.py.
 // Never treat a user-entered inscription or part caption as a dossier note.
 import { words, roles, extent } from './project.js'
@@ -226,7 +227,7 @@ export function panelCaption(p) {
     cap ||
     (p.role ? roles[p.role] : '')?.split(' · ').at(-1) ||
     words(p.src.id.split('.').at(-1))
-  if (sameCapText(text, cap)) return ''
+  if ((p.capArtwork && capFits(p,text,p.role)) || sameCapText(text, cap)) return ''
   if (
     !user &&
     !p.label &&

@@ -1,3 +1,4 @@
+export const patterns=['Plain','Contour','Diagonal','Orbit','Weave']
 import {wallPosition} from '../catalog/walls.js'
 // A recipe stores references to the actual donor and instance, never an averaged catalog mesh.
 export const finishes={Original:null,Carbon:'#272930',Silver:'#afb2b7',Ivory:'#e6e2db',Marine:'#194d77',Pine:'#23584e',Wine:'#7e2636'}
@@ -86,6 +87,8 @@ export function monitorRole(k,t,d){
 }
 export function mapping(p,d,forced){
  const k=p.id.toLowerCase().replace(/-/g,'_'),tail=k.split('.').at(-1),t=p.type
+ // The two outer channels still need their own audio buses.
+ if(/^(?:djm-v10(?:-lf)?|playdifferently-model-1)$/.test(d.id)&&/^(?:mixer\.)?(?:ch|xf_assign_ch|fader_ch|cue_ch|fx_assign_ch)[56](?:_|$)/.test(k))return ''
  const explicit=k.match(/(?:^|\.)(?:deck|channel|rear)[_.]?(right|left|[ab12])(?:\.|_|$)/)?.[1]
  const single=['player','turntable'].includes(d.kind)
  const side=forced||(single?'L':explicit?['right','b','2'].includes(explicit)?'R':'L':p.x>d.width*.5?'R':'L')
@@ -288,18 +291,21 @@ export function validate(db,c){
  if(!c.size.every((v,i)=>Number.isFinite(v)&&v>=[180,160,28][i]&&v<=[1800,850,185][i]))bad()
  const d=db.devices.get(c.base)
  if(!d&&c.base!=='custom')bad()
- if(c.look!==undefined&&(!c.look||c.look.refined!==undefined&&typeof c.look.refined!=='boolean'||!coats.includes(c.look.coat)||!environments.includes(c.look.light)||typeof c.look.inscription!=='string'||c.look.inscription.length>36||Object.keys(c.look).some(k=>!Object.hasOwn(defaults,k))))bad()
+ if(c.look!==undefined&&(!c.look||c.look.refined!==undefined&&typeof c.look.refined!=='boolean'||!coats.includes(c.look.coat)||!environments.includes(c.look.light)||typeof c.look.inscription!=='string'||c.look.inscription.length>36||(c.look.pattern!==undefined&&(!patterns.includes(c.look.pattern)||c.base!=='custom'&&c.look.pattern!=='Plain'))||
+   (c.look.accent!==undefined&&(typeof c.look.accent!=='string'||!/^#[0-9a-f]{6}$/i.test(c.look.accent)))||
+   (c.look.scale!==undefined&&(!Number.isFinite(c.look.scale)||c.look.scale<.5||c.look.scale>3))||
+   Object.keys(c.look).some(k=>!Object.hasOwn(defaults,k)&&!['pattern','accent','scale'].includes(k))))bad()
  const used=new Set(d?.byId.keys()||[])
  const pos=v=>Number.isFinite(v)&&Math.abs(v)<=2500
  for(const e of c.extra){
-  if(!e||!/^new[0-9]{1,7}$/.test(e.uid)||used.has(e.uid)||!db.lookup(e)||db.lookup(e).face!=='top'&&(c.base!=='custom'||!pos(e.z))||e.z!==undefined&&!pos(e.z)||!pos(e.x)||!pos(e.y)||!Object.hasOwn(roles,e.role)||!['group','groupName','section'].every(k=>e[k]==null||typeof e[k]==='string'&&e[k].length<=120))bad()
+  if(!e||typeof e.uid!=='string'||typeof e.device!=='string'||typeof e.part!=='string'||typeof e.role!=='string'||!/^new[0-9]{1,7}$/.test(e.uid)||used.has(e.uid)||!db.lookup(e)||db.lookup(e).face!=='top'&&(c.base!=='custom'||!pos(e.z))||e.z!==undefined&&!pos(e.z)||!pos(e.x)||!pos(e.y)||!Object.hasOwn(roles,e.role)||!['group','groupName','section'].every(k=>e[k]==null||typeof e[k]==='string'&&e[k].length<=120))bad()
   if(Object.keys(e).some(k=>!['uid','device','part','x','y','z','role','section','group','groupName'].includes(k)))bad()
   used.add(e.uid)
  }
  for(const [id,v] of Object.entries(c.edits)){
-  if(!used.has(id)||!v||Object.keys(v).some(k=>!['x','y','z','device','part','paint','role','removed','caption'].includes(k)))bad()
+  if(!used.has(id)||!v||Object.getPrototypeOf(v)!==Object.prototype||Object.keys(v).some(k=>!['x','y','z','device','part','paint','role','removed','caption'].includes(k)))bad()
   if(v.caption!==undefined&&(typeof v.caption!=='string'||v.caption.length>28))bad()
-  if(v.role!==undefined&&!Object.hasOwn(roles,v.role)||v.paint!==undefined&&!Object.hasOwn(paints,v.paint)||v.x!==undefined&&!pos(v.x)||v.y!==undefined&&!pos(v.y)||v.z!==undefined&&!pos(v.z)||v.removed!==undefined&&typeof v.removed!=='boolean')bad()
+  if(v.role!==undefined&&(typeof v.role!=='string'||!Object.hasOwn(roles,v.role))||v.paint!==undefined&&!Object.hasOwn(paints,v.paint)||v.x!==undefined&&!pos(v.x)||v.y!==undefined&&!pos(v.y)||v.z!==undefined&&!pos(v.z)||v.removed!==undefined&&typeof v.removed!=='boolean')bad()
   if(('device'in v||'part'in v)&&!db.lookup(v))bad()
  }
  const out=compile(db,c)

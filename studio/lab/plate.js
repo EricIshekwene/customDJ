@@ -1,3 +1,4 @@
+import {pigment} from './personalize.js'
 import {paintBeatJump,placeCaptions} from './legends.js'
 import {sectorCut,sectorKey,sectorSVG} from './sectors.js'
 import {wallMaterial,stylePanel} from './surfaces.js'
@@ -5,7 +6,7 @@ import {wallFaces,wallFrame} from '../catalog/walls.js'
 import {verticalPanels,planOpenings} from '../catalog/panels.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
-import {finishes,round,extent} from './project.js'
+import {round,extent} from './project.js'
 const stock={roughness:.56,metalness:.18}
 function material(hex,metalness=.14,roughness=.5){return new T.MeshStandardMaterial({color:hex,roughness,metalness})}
 function add(parent,g,m,name,x,y,z){
@@ -70,8 +71,7 @@ function legend(d,record){
  const a=document.createElement('canvas'),s=Math.min(7,5100/d.width,3900/d.depth)
  a.width=Math.round(d.width*s);a.height=Math.round(d.depth*s)
  const c=a.getContext('2d');c.scale(s,s)
- const tint=finishes[d.finish]||'#28292e'
- c.fillStyle=tint;c.fillRect(0,0,d.width,d.depth)
+ pigment(c,d.width,d.depth,d)
  const light=['Ivory','Silver'].includes(d.finish),ink=light?'#272934':'#ecedf0',dim=light?'#545767':'#a7aab5'
  c.textAlign='center';c.textBaseline='middle';c.font='600 3.25px "Barlow Condensed",Arial'
  const regions=new Map(),texts=[],top=d.parts.filter(p=>p.face==='top')
