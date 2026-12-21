@@ -15,3 +15,7 @@ def extras(d, img, s, draw, P, text, segment, white, dim):
 
 def component(dev, p, c, w, d, h):
     return False
+
+
+def wall(dev, face, mark, draw, xy, fg):
+    pass

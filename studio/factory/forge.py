@@ -4,6 +4,7 @@ import sys, json, os, struct, traceback
 from math import pi, sin, cos, tau
 from datum import Device, OUT, HERE, ORDER, PRIMARY, v, size, slot
 import ink, idle_screen
+import review_fit, turntable_review, mk3_review
 
 sys.path.insert(0, str(HERE.parent / "model"))
 import bpy, numpy as np
@@ -753,7 +754,13 @@ def component(face, c):
     p["role"] = t
     p["surface"] = face
     p["section"] = c.get("section") or face
-    if dev.id == "traktor-mx2" and (c.get("ring_light") or c.get("style") == "legend"):
+    if (
+        mk3_review.component(dev, p, c, w, d, h)
+        or turntable_review.component(dev, p, c, w, d, h)
+        or review_fit.component(dev, p, c, w, d, h)
+    ):
+        pass
+    elif dev.id == "traktor-mx2" and (c.get("ring_light") or c.get("style") == "legend"):
         import mx2
         mx2.key(p, c, w, d, h)
     elif (
