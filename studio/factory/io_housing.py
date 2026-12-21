@@ -862,6 +862,9 @@ def wall(dev, face, width, depth, top, mid):
         import seventy
 
         seventy.front(dev, mark, draw, xy, fg)
+    import turntable_review, review_fit
+    turntable_review.wall(dev, face, mark, draw, xy, fg)
+    review_fit.wall(dev, face, mark, draw, xy, fg)
     return image
 
 
