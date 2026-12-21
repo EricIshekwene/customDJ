@@ -225,7 +225,8 @@ def deck_print(text, segment, draw, P):
         segment(x - 18.5, 325.7, x - 13, 325.7, "#407dcc", 0.54)
         segment(x + 13, 325.7, x + 18.5, 325.7, "#407dcc", 0.54)
     for x, i in zip((338.5, 373.9, 409.4, 445.1), (3, 1, 2, 4)):
-        text(x - 12, 140.74, str(i), 4.2, 4)
+        text(x + 13.2, 160.6, str(i), 4.2, 4)
+        draw.arc(P(x-11.55,140.45,x+11.55,163.55),124,416,"#bfc2ca",width=4)
     for j, label in enumerate(("0", "-12", "-15", "-18", "-21", "-24", "-30", "-36")):
         text(472.25, 64.5 + 5 * j, label, 2.55, 4.44, "#bec0c8")
 
@@ -284,3 +285,16 @@ def deck_print(text, segment, draw, P):
     for dx, dy in ((-6.18, 0), (6.18, 0), (0, -6.18), (0, 6.18)):
         x, y = 480.3 + dx, 183.5 + dy
         draw.ellipse(P(x - 0.35, y - 0.35, x + 0.35, y + 0.35), fill=white)
+
+
+    # Mixer close-up, registered to the measured FX switches and joystick.
+    text(391.6,139.4,"CHANNEL FX",2.92,20)
+    text(391.6,169.05,"MAIN FX",2.86,15)
+    for x in (332.4,432.3):
+        text(x,185.85,"SAVE",2.68,8.4)
+        text(x+17.9,185.85,"RESET",2.62,9.5,gray)
+    for y in (174.88,192.12):
+        text(480.3,y,"BEAT",2.64,9.2)
+    for x in (248.7,753.1):
+        draw.rounded_rectangle(P(x-12.7,313.15,x+12.7,317.89),4,fill="#2258a2")
+        text(x,315.52,"S T E M S",3.22,22)

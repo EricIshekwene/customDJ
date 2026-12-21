@@ -99,6 +99,8 @@ def _panel_lines(img, d, mark, ppm, printed, fill):
     edge = d.id == "reloop-ready" and ident.startswith("edge_print_")
     if edge:
         centers = [41, 108] if ident.endswith("left") else [41, 62.5, 77, 91.5, 105.5]
+        if ident.endswith("right"):
+            rows=rows[:-1]  # Last marking is the headphones symbol in ready.panel
 
     align = mark.get("align", "center")
     k = 4
@@ -439,6 +441,8 @@ def plate(d):
     for mark in marks:
         if not isinstance(mark, dict):
             continue
+        if d.id=="reloop-ready" and mark.get("id","").endswith(".fx_rule"):
+            continue
         if d.id=="ddj-flx4" and flx4.mark(mark,img,s,draw,P):
             continue
         k = mark.get("kind", "")
@@ -533,7 +537,16 @@ def plate(d):
         typ = c["type"]
         if d.id == "rane-seventy" and (typ in ("knob","rotary_switch","joystick") or typ.endswith("fader")):
             continue
+        if d.id=="reloop-ready":
+            if c["id"].endswith((".param_left",".param_right",".fx1_on",".fx2_on",".fx3_on")):
+                continue
+            if c["id"].endswith(".loop"):
+                c={**c,"sublabel":None}
         if d.id == "rane-four":
+            if c["id"]=="mixer.fx_joystick" or (c["id"].startswith("mixer.ch") and c["id"].endswith("_fx")):
+                continue
+            if c["id"]=="mixer.mic1_echo_switch":
+                c={**c,"label":"ON"}
             # Four prints one shared legend between the Beat Jump pair and
             # larger numbers at individual channel datums in deck_print.
             if c["id"].endswith(".beat_jump_back"):
@@ -682,6 +695,9 @@ def plate(d):
                 max(w + 5, 14),
                 color(c.get("sublabel_color"), dim),
             )
+    if d.id=="reloop-ready":
+        import ready
+        ready.panel(d,draw,P,text,segment,white)
     if d.id == "rane-four":
         import four
 
