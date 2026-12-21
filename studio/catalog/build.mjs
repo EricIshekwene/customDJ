@@ -95,6 +95,11 @@ const opusSurvey = read(resolve(here, '../factory/opus-measures.json'))
 const tableSurvey = read(resolve(here, '../inspection/turntable-measures.json')).instruments
 function controls(device, face, q, template) {
   const { id, type } = q
+  // Match the assembled switch housing, including its orientation (factory/datum.py).
+  if (device.id === 'reloop-elite' && face === 'front' && q.orientation === 'horizontal' && q.frame)
+    q = { ...q, w: q.frame.w, hgt: q.frame.hgt }
+  if (device.id === 'roland-dj-808' && id === 'vt.mic_switch' && q.rotation_deg === -90)
+    q = { ...q, w: q.d, d: q.w, rotation_deg: 0 }
   if (device.id === 'ddj-flx10' && face === 'rear' && flxSurvey[id])
     q = { ...q, ...flxSurvey[id] }
   const { pos, size, h, tol_mm: tol } = q.conf

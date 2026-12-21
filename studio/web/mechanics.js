@@ -235,7 +235,9 @@ export function actuator(part, root) {
     }
     const shell = meshes.filter((m) => !moving.includes(m))
     const aperture = shell.length ? Math.max(...shell.map(width)) : part.w
-    travel = Math.max(0, (aperture - Math.max(...moving.map(width))) * 0.92)
+    // A marked front-panel switch can start in any detent and have a
+    // shorter mechanical throw than the decorative surround suggests.
+    travel = root.userData.slideTravelMm ?? Math.max(0, (aperture - Math.max(...moving.map(width))) * 0.92)
   }
   const motion = {
     type: stick ? 'stick' : 'switch',
@@ -276,7 +278,9 @@ export function actuator(part, root) {
             h = base.y - pivot
           node.position.set(base.x - h * Math.sin(a), pivot + h * Math.cos(a), base.z)
           node.rotateZ(a)
-        } else node.position.x += this.amount * travel * 0.5
+        } else if (play) {
+          node.position.x += this.amount * travel * 0.5 - (root.userData.slideOffsetMm ?? 0)
+        }
       }
       return stick && this.grip == null && this.amount !== 0
     },

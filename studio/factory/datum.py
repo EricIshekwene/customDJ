@@ -98,6 +98,22 @@ class Device:
         corrections = CALIBRATION.get(id, {}).get("overrides", {})
         for c in self.deck:
             c.update(corrections.get(c["id"], {}))
+        # Elite manual p15: horizontal cutouts have an explicit frame size.
+        # The DJ-808 stores its horizontal mic gate in local slide axes.
+        for face, c in self.ctrls:
+            if (
+                id == "reloop-elite"
+                and face == "front"
+                and c.get("orientation") == "horizontal"
+                and c.get("frame")
+            ):
+                c.update(w=c["frame"]["w"], hgt=c["frame"]["hgt"])
+            elif (
+                id == "roland-dj-808"
+                and c["id"] == "vt.mic_switch"
+                and c.get("rotation_deg") == -90
+            ):
+                c.update(w=c["d"], d=c["w"], rotation_deg=0)
         if id == "ddj-flx10":
             io = json.loads((HERE / "flx-measures.json").read_text())["overrides"]
             for face, c in self.ctrls:

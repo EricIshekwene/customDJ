@@ -117,3 +117,28 @@ test('turned joystick tilts its grip around the origin and leaves the collar fix
   stick.tick(false,0)
   close(lever.rotation.z,0)
 })
+
+test('measured switches use native detents in Play and restore the photographed pose in Design', () => {
+  const db = indexCatalog(build())
+  const control = (id, key) => db.devices.get(id).parts.find((q) => q.id === key)
+  const mic = control('roland-dj-808', 'vt.mic_switch')
+  const reverse = control('reloop-elite', 'front.line1_reverse')
+  const split = control('reloop-elite', 'front.hp_split')
+  assert.deepEqual([mic.w, mic.d], [17.4, 5])
+  assert.deepEqual([reverse.w, reverse.d], [10.4, 5.8])
+  assert.deepEqual([split.w, split.d], [12, 7])
+  const root = new Group(), stem = new Mesh(), index = new Mesh(), frame = new Mesh()
+  stem.name = 'Slide.003'
+  index.name = 'Rib'
+  frame.name = 'Pivot'
+  root.userData = { slideOffsetMm: -3, slideTravelMm: 6 }
+  stem.position.x = index.position.x = -3
+  root.add(stem, index, frame)
+  const slide = actuator({ ...mic, role: 'mixer.xf_assign_ch3' }, root)
+  for (const [play, value, expected] of [[true, 1, 3], [true, .5, 0], [true, 0, -3], [false, 1, -3]]) {
+    slide.tick(play, value)
+    close(stem.position.x, expected)
+    close(index.position.x, expected)
+    close(frame.position.x, 0)
+  }
+})
