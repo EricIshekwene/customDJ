@@ -6,6 +6,7 @@ import io, subprocess
 from PIL import Image
 
 SCREENS = {
+    "djm-450": "fx.screen",
     "ddj-flx10": "fx.display",
     "ddj-rev7": "mixer.fx_display",
     "rane-seventy": "display",

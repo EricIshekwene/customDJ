@@ -587,8 +587,6 @@ def plate(d):
         if typ.endswith("fader"):
             x, y, horiz, sw, length = slot(c)
             half = v(c.get("travel_mm"), length - 5) / 2
-            if d.id == "djm-a7":  # Plate paths 1912–1917 show only three crossfader marks.
-                continue
             if d.id=="ddj-flx4" and c["id"]=="mixer.crossfader":
                 continue
             if d.id == "ddj-flx10":

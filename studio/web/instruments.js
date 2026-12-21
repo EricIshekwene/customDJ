@@ -2,6 +2,7 @@
 // Sizes describe the visible window in mm, not the housing. The FLX10 field
 // list follows DRI1822D p54. PLX-CRSS12 follows DRI1842B p19.
 const screens = [
+  ['djm-450', 'fx.screen', 37.6, 14.45, 'fx'],
   ['ddj-flx10', 'fx.display', 29.94, 11.15, 'fx'],
   ['ddj-rev7', 'mixer.fx_display', 33.5, 11.5, 'fx'],
   ['rane-seventy', 'display', 36.5, 18.3, 'fx'],
