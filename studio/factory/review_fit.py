@@ -14,6 +14,8 @@ SILVER = "djcontrol-inpulse-500-silver-edition"
 I500 = (SILVER, "inpulse-500")
 T7 = "djcontrol-inpulse-t7"
 INPULSE = (I200, I300, T7, *I500)
+MIXTRACK = ("mixtrack-pro-fx", "mixtrack-platinum-fx")
+NUMARK = ("mixstream-pro-plus", "ns4fx", *MIXTRACK)
 
 
 def panels(d, marks):
@@ -30,6 +32,15 @@ def _marks(d, marks):
             yield q
             continue
         k, n = d.id, q.get("id", "")
+        if k=="numark-scratch" and n.startswith(("line.meter_div_","line.xf_end_")):
+            # Page 5 gives a horizontal rectangle plus a quarter turn.
+            # Transfer its centre and swap the extents before rasterizing.
+            x,y,a,b=q["rect"]
+            u,v=(x+a)/2,(y+b)/2
+            r,l=(b-y)/2,(a-x)/2
+            q=dict(q,rect=[u-r,v-l,u+r,v+l],rot_deg=0)
+        if k=="ns4fx" and n in ("deck_right.booth_text","deck_right.main_text"):
+            q=dict(q,text_color=q["color"])
         if k == I300 and ".mode_box" in n:
             # Dark numerals on the pale strips in the straight-on 300 view.
             q = dict(q, text_color="#26272b")
@@ -58,6 +69,15 @@ def controls(d, deck):
             continue
         if k in I500 and (n == "mixer.browse" or n.endswith(".loop_in")):
             c = dict(c, sublabel=None)
+        if k in NUMARK and _scaled(c):
+            # This family prints the name BELOW the endpoint values.
+            # Keep the measured endpoint rectangles, redraw only the title.
+            if c["scale"]["ticks"]==2:
+                continue
+            c=dict(c,sublabel=None)
+        if k=="omnis-duo" and c["type"]=="knob" and c.get("style","").startswith("knob_knurled_dot"):
+            # Dots and split arcs are already individual marks on this plate.
+            c=dict(c,skirt_dia=c["dia"],scale={"ticks":0})
         if _relabel(k, n) or (k,n) in (("djm-s7","mixer.hp_cue_fader"), ("djm-s5","headphones.cue_fader")):
             continue
         yield c
@@ -107,6 +127,8 @@ def _mixer_art(d, P, draw, text, segment, white):
 def extras(d, img, s, draw, P, text, segment, white, dim):
     import ink
     k = d.id
+    if k in NUMARK:
+        _scales(d,text,segment,white)
     if k in _MIXER_TITLES or k=="djm-s7":
         _mixer_art(d, P, draw, text, segment, white)
     if k == LP:
@@ -241,6 +263,17 @@ def _inpulse(S, p, c, w, d, h):
 
 def component(dev, p, c, w, d, h):
     import __main__ as S
+    if dev.id in (*MIXTRACK,"ns4fx") and c["id"].endswith(".pitch_bend_down"):
+        S.keys(p,dict(c,cap_text="−"),w,d,h)
+        return True
+    if dev.id=="omnis-duo" and c.get("style")=="pill_navy_framed":
+        _shift(S,p,c,w,d,h)
+        return True
+    if dev.id=="numark-scratch" and c["id"].endswith("_line_phono"):
+        frame=c["frame"]
+        S.box(p,0,0,.014,frame["w"],frame["hgt"],.32,S.recess,3.51,.11,"Slide frame")
+        S.cyl(p,0,2.1,.19,w/2,h-.19,S.poly,.52,52,"Source switch")
+        return True
     if dev.id in ("djm-a9","djm-900nxs2","djm-s5"):
         return _mixers(S,p,c,w,d,h)
     if dev.id == "djm-s11" and c["id"] == "front.mic_on_off":
@@ -263,6 +296,13 @@ def component(dev, p, c, w, d, h):
 def wall_rows(dev, face, rows):
     for r in rows:
         t = r.get("text")
+        if dev.id=="numark-scratch" and face=="rear" and t=="LINE":
+            r=dict(r,z=36.12,size=1.35)
+        if dev.id=="ns4fx" and face=="rear" and t=="LEFT":
+            r=dict(r,x_rear_view=164.75)
+        if dev.id=="mixstream-pro-plus" and face=="front" and r.get("rect_xz")==[223.6,36.0,228.0,38.8]:
+            yield dict(kind="printed_text",x=225.83,z=37.04,size=3.12,text="headphones icon")
+            r=dict(r,rect_xz=[222.63,35.15,229.0,39.0])
         if dev.id == "djm-s11":
             if face == "front" and t == "OFF" and r.get("x") == 37.5:
                 r = dict(r, z=42.4)
@@ -281,6 +321,12 @@ def wall_rows(dev, face, rows):
 
 
 def wall(dev, face, mark, draw, xy, fg):
+    if dev.id=="ns4fx" and face=="front":
+        mark(65.72,26.02,"headphones icon",3.81)
+    if dev.id=="omnis-duo" and face=="rear":
+        # Functional pictograms from DRI1882B, p.27.
+        for x,z,symbol in [(60,34.5,"plug"),(166.5,34,"laptop"),(254.9,16.5,"lock")]:
+            mark(x,z,symbol+" icon",4.4)
     if dev.id=="djm-s7" and face=="rear":
         import ink
         bg = ink.color(dev.body.get("engine",{}).get("face_color"), "#1a1b1f")
@@ -363,3 +409,51 @@ def _mixers(S,p,c,w,d,h):
     else:
         return False
     return True
+
+
+def _scaled(c):
+    return c["type"]=="knob" and (c.get("scale") or {}).get("ticks") in (2,41,45)
+
+
+def _scales(d,text,segment,fg):
+    for c in d.deck:
+        if not _scaled(c):
+            continue
+        x,y = c["x"],c["y"]
+        r = c["skirt_dia"]*.5
+        cfg=c["scale"]
+        if cfg["ticks"]==2:
+            # The little radial dashes stop well before MIN/MAX on the
+            # straight-on reference. The top mark is present only on EQ.
+            end=155 if c["id"] in ("mixer.cue_gain","mixer.cue_mix") and d.id in MIXTRACK else 145
+            for angle in (-end,end):
+                a=radians(angle)
+                segment(x+sin(a)*(r+.24),y-cos(a)*(r+.24),
+                        x+sin(a)*(r+1.25),y-cos(a)*(r+1.25),fg,.38)
+            if cfg.get("centre_mark"):
+                segment(x,y-r-.23,x,y-r-1.58,fg,.49)
+            gap=4.44 if d.id in MIXTRACK or d.id=="ns4fx" else 4.11
+        else:
+            gap=4.83 if d.id in MIXTRACK else 5.69 if d.id=="mixstream-pro-plus" else 4.58
+        if c.get("sublabel"):
+            text(x,y+r+gap,c["sublabel"],2.24,16.5,fg)
+
+
+def _shift(S,p,c,w,d,h):
+    """The small pill uses a physical millimetre aspect ratio for letterforms."""
+    import ink
+    b=.23*h
+    frame=c["inner_frame"]
+    def art():
+        ppm=27
+        a,t=round((w-2*b)*ppm),round((d-2*b)*ppm)
+        image=Image.new("RGB",(a,t),c["cap_color"])
+        pen=ImageDraw.Draw(image)
+        rx,ry=frame["w"]*ppm/2,frame["d"]*ppm/2
+        pen.rounded_rectangle((a/2-rx,t/2-ry,a/2+rx,t/2+ry),ry,outline=frame["color"],width=round(.29*ppm))
+        ink.lettering(pen,(a/2,t/2),c["cap_text"],"#dfe4ea",2.98*ppm,11.3*ppm)
+        return image
+    S.box(p,0,0,.018,c["hole"]["w"],c["hole"]["d"],.104,S.recess,c["corner_r"]+.4,.039,"Aperture")
+    a=S.mat("Inset • SHIFT",r=.49,glow=.14,image=art)
+    key=S.box(p,0,0,.046,w,d,h-.046,a,c["corner_r"],b,"Navy pad",True)
+    key["printSurface"]="integral"
