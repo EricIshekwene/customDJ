@@ -6,7 +6,12 @@ import io, subprocess
 from PIL import Image
 
 SCREENS = {
+    "alphatheta-euphonia": "mixer.fx_meter",
+    "djm-v10": "mixer.fx_screen",
+    "djm-v10-lf": "mixer.fx_screen",
+    "djm-750mk2": "fx.screen",
     "djm-450": "fx.screen",
+    "djm-a7": "mixer.fx_display",
     "ddj-flx10": "fx.display",
     "ddj-rev7": "mixer.fx_display",
     "rane-seventy": "display",

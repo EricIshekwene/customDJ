@@ -14,7 +14,11 @@ def plate(k, drill=True):
 
         shell(d, arm)
     w, l, h = d.W, d.D, d.t
-    if k == "opus-quad":
+    if k == "allen-heath-xone-23c":
+        contour = d.body["silhouette_top"]
+        outline = [(x - w/2, l/2 - y) for x, y in contour["points"]]
+        p = cq.Workplane("XY").polyline(outline).close().extrude(-h).edges("|Z").fillet(d.radius)
+    elif k == "opus-quad":
         outline = [
             (30.15, 0),
             (w - 30.15, 0),
@@ -35,6 +39,26 @@ def plate(k, drill=True):
         p = cq.Workplane("XY").rect(w, l).extrude(-h).edges("|Z").fillet(d.radius)
     blank = p.edges(">Z").fillet(min(d.radius * 0.48, 0.41)).val()
     assert blank.isValid() and len(blank.Solids()) == 1
+    # The exposed top headphone pair needs a through bore in both the
+    # render stock and mounting study. io_housing clears the shell below it.
+    if k in ("djm-v10", "djm-v10-lf", "allen-heath-xone-92-mk2", "playdifferently-model-1"):
+        for jack in d.deck:
+            if not jack["style"].startswith("jack_"):
+                continue
+            bore = 1.755 if "3_5" in jack["style"] else 3.175
+            hole = cq.Workplane("XY").circle(bore + .39).extrude(2*h).val()
+            blank = blank.cut(hole.translate((jack["x"]-w/2, l/2-jack["y"], -1.5*h)))
+        assert blank.isValid() and len(blank.Solids()) == 1
+    if k == "allen-heath-xone-23c":
+        # The rack holes are on the overhanging wings, clear of the 190 mm pan.
+        for x, y in contour["mounts"]:
+            bore = cq.Workplane("XY").circle(1.91).extrude(2*h).val()
+            blank = blank.cut(bore.translate((x-w/2, l/2-y, -1.5*h)))
+        for port in d.deck:
+            if port["style"] == "xlr_female":
+                bore = cq.Workplane("XY").circle(9.35).extrude(2*h).val()
+                blank = blank.cut(bore.translate((port["x"]-w/2, l/2-port["y"], -1.5*h)))
+        assert blank.isValid() and len(blank.Solids()) == 1
     verts, faces = blank.tessellate(0.015, 0.17)
     np.savez(d.home / "plate.npz", v=np.asarray([q.toTuple() for q in verts]), f=np.asarray(faces))
     if not drill:
@@ -60,6 +84,7 @@ def plate(k, drill=True):
         if (
             not (0 < x < w and 0 < y < l)
             or c.get("base_z", 0)
+            or k == "cdj-3000x" and c.get("section") in ("hood", "wing")
             or k == "cdj-3000"
             and y < 124.7
             or k == "opus-quad"

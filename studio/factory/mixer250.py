@@ -5,15 +5,26 @@ from math import cos, tau
 import __main__ as S
 
 
-MODELS = {'djm-250mk2', 'djm-450', 'djm-a7', 'djm-750mk2'}
+V10 = ('djm-v10', 'djm-v10-lf')
+EUPHONIA = 'alphatheta-euphonia'
+MODEL1 = 'playdifferently-model-1'
+XONE23 = "allen-heath-xone-23c"
+XONE = ('allen-heath-xone-92-mk2',)
+MODELS = {*XONE, XONE23, MODEL1, EUPHONIA, *V10, 'djm-250mk2', 'djm-450', 'djm-a7', 'djm-750mk2'}
 
 
 def deck(dev, case):
+    if dev.id == "djm-750mk2":
+        import mixer750
+        mixer750.lip(dev, case)
+    if dev.id == EUPHONIA:
+        import euphonia
+        euphonia.bridge(dev,case)
     if dev.id in MODELS:
         for x, y in dev.data['top_panel'].get('screws', []):
             S.screw(case, x - dev.W / 2, dev.D / 2 - y, 0, 3.15)
         for face, angle in [('front',0),('rear',tau/2),('right',tau/4),('left',-tau/4)]:
-            if dev.id not in ('djm-250mk2', 'djm-450', 'djm-a7'):
+            if dev.id not in (*XONE, MODEL1, EUPHONIA, *V10, 'djm-250mk2', 'djm-450', 'djm-a7', 'djm-750mk2'):
                 break
             panel = dev.data.get(face+'_panel') or {}
             for offset, z in panel.get('screws', []):
@@ -25,8 +36,20 @@ def deck(dev, case):
 
 
 def pattern(dev, draw, s):
+    if dev.id == XONE23:
+        import mixer23
+        mixer23.art(dev, draw, s)
+    if dev.id == MODEL1:
+        import model1
+        model1.art(dev, draw, s)
     if dev.id not in MODELS:
         return
+    if dev.id in V10:
+        import v10
+        v10.dots(dev, draw, s)
+    if dev.id == EUPHONIA:
+        import euphonia
+        euphonia.artwork(draw,s)
     for x0, y0, x1, y1 in dev.data['top_panel'].get('stipple', []):
         # Approximately one dot per mm in the top press views.
         for x in range(round(x0*s)+2, round(x1*s), round(s)):
@@ -60,6 +83,16 @@ def wall(dev, which, draw, s, lettering, xy):
     for x, z, caption, height, width in data.get('text', []):
         invert = any(x0<=x<=x1 and z0<=z<=z1 for x0,z0,x1,z1 in bars)
         lettering(draw,xy(x,z),caption,dark if invert else light,height*s,width*s)
+    for x, z, caption, height, width in data.get('vertical', []):
+        from PIL import Image, ImageDraw
+        mask=Image.new('L',(round(width*s),round(height*s*1.5)))
+        lettering(ImageDraw.Draw(mask),(mask.width/2, mask.height/2),caption,255,height*s,width*s)
+        mask=mask.transpose(Image.Transpose.ROTATE_90)
+        u,v=xy(x,z)
+        draw.bitmap((u-mask.width//2,v-mask.height//2),mask,fill=light)
+    if dev.id == XONE23:
+        import mixer23
+        mixer23.wall(which, draw, xy, light, s)
     if dev.id == 'djm-250mk2' and which == 'rear':
         x, y = xy(12.8,36)
         draw.arc([x-2.3*s,y-2.3*s,x+2.3*s,y+2.3*s],298,602,light,2)
@@ -73,11 +106,31 @@ def wall(dev, which, draw, s, lettering, xy):
 
 
 def component(dev, p, c, w, d, h):
+    if dev.id == XONE23:
+        import mixer23
+        return mixer23.part(p, c, w, d, h)
+    if dev.id == MODEL1:
+        import model1
+        return model1.component(p,c,w,d,h)
     if dev.id not in MODELS:
         return False
+    if dev.id in XONE:
+        import xone
+        return xone.part(dev,p,c,w,d,h)
+    if dev.id == EUPHONIA:
+        import euphonia
+        return euphonia.component(dev,p,c,w,d,h)
+    if dev.id == 'djm-750mk2':
+        import mixer750
+        if mixer750.part(p,c,w,d,h):
+            return True
     if dev.id == 'djm-a7':
         import mixer_a7
         if mixer_a7.part(p,c,w,d,h):
+            return True
+    if dev.id in V10:
+        import v10
+        if v10.component(dev, p, c, w, d, h):
             return True
     if dev.id == 'djm-250mk2' and c.get('style','').startswith('rca'):
         S.io_housing.phono(p,c,w)

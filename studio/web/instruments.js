@@ -1,8 +1,14 @@
 // Small readouts share their painter and initial engine state with the GLB.
 // Sizes describe the visible window in mm, not the housing. The FLX10 field
 // list follows DRI1822D p54. PLX-CRSS12 follows DRI1842B p19.
+import { drawMixMeter } from './mix-meter.js'
 const screens = [
+  ['alphatheta-euphonia', 'mixer.fx_meter', 99, 56.6, 'fx'],
+  ['djm-v10', 'mixer.fx_screen', 69, 51.4, 'fx'],
+  ['djm-v10-lf', 'mixer.fx_screen', 69, 51.4, 'fx'],
+  ['djm-750mk2', 'fx.screen', 37.26, 12.51, 'fx'],
   ['djm-450', 'fx.screen', 37.6, 14.45, 'fx'],
+  ['djm-a7', 'mixer.fx_display', 44.838, 20.145, 'fx'],
   ['ddj-flx10', 'fx.display', 29.94, 11.15, 'fx'],
   ['ddj-rev7', 'mixer.fx_display', 33.5, 11.5, 'fx'],
   ['rane-seventy', 'display', 36.5, 18.3, 'fx'],
@@ -101,6 +107,47 @@ export function drawInstrument(canvas, screen, engine, side = 'L') {
     const source = dest || running || engine.banks?.L || side
     const tempo = engine.state(source).bpm
     const target = dest ? 'CH ' + fx.destination : String(fx.destination).toUpperCase()
+    if (screen.device === 'alphatheta-euphonia') {
+      drawMixMeter(c, engine, height, label, fx, tempo)
+      c.restore()
+      return
+    }
+    if (screen.device === 'djm-v10' || screen.device === 'djm-v10-lf') {
+      // A live readout of the builder's effect, timing and depth. The cursor
+      // and the value track the same continuous control as the physical knob.
+      const accent = active ? '#ff7777' : '#c2cfdd'
+      c.fillStyle = '#252830'
+      c.fillRect(14, 13, 572, 56)
+      label(target, 28, 0.096, 28, 230)
+      label('BEAT FX', 300, 0.096, 29, 151, 'center')
+      label(active ? 'ON' : 'OFF', 564, 0.096, 31, 124, 'right', accent)
+      label(fx.name.toUpperCase(), 19, 0.25, 60, 346)
+      label(tempo.toFixed(1), 580, 0.25, 59, 187, 'right')
+      label('BPM', 578, 0.372, 30, 96, 'right')
+      label(fx.beat + ' BEAT', 22, 0.372, 36, 321)
+      c.fillStyle = '#666c79'
+      c.fillRect(17, height * 0.447, 566, 3)
+      label('MIN', 23, 0.52, 24, 84)
+      label('MAX', 577, 0.52, 24, 84, 'right')
+      label('DEPTH  ' + Math.round(fx.depth * 100) + '%', 300, 0.52, 29, 294, 'center')
+      const span = height * 0.34
+      for (let i = 0; i <= 4; i++) {
+        c.fillStyle = '#5c6371'
+        c.fillRect(36 + i * 132, height * 0.59, 2, span)
+      }
+      c.beginPath()
+      c.moveTo(37, height * 0.93)
+      c.lineTo(565, height * 0.59)
+      c.lineTo(565, height * 0.93)
+      c.closePath()
+      c.strokeStyle = ink
+      c.lineWidth = 3
+      c.stroke()
+      c.fillStyle = accent
+      c.fillRect(34 + 528 * fx.depth, height * 0.58, 6, span + 10)
+      c.restore()
+      return
+    }
     const tall = screen.device === 'rane-seventy'
     const mode = tall ? 'SW FX' : target
     label(fx.name.toUpperCase(), 19, tall ? 0.2 : 0.22, 70, 369)

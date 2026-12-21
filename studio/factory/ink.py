@@ -540,12 +540,22 @@ def plate(d):
         draw.ellipse(P(x-1.3,y-1.3,x+1.3,y+1.3),fill=white)
     if d.id == "rane-seventy":
         seventy.print_panel(d, draw, P, text, segment, white, dim)
+    if d.id in mixer250.XONE:
+        import xone
+        xone.scales(d,draw,s)
+    if d.id == "cdj-3000x":
+        import cdjx
+        cdjx.plate(draw, s)
     for c in review_fit.controls(d, d.deck):
+        if d.id == "cdj-3000x":
+            continue
         if mk3_review.print_control(d, c, text, segment, white, dim):
             continue
         if turntable_review.print_control(d, c, draw, P, text, segment, white, dim):
             continue
         typ = c["type"]
+        if d.id == mixer250.XONE23:  # The whole scale is printed by mixer23.art.
+            continue
         if d.id == "rane-seventy" and (typ in ("knob","rotary_switch","joystick") or typ.endswith("fader")):
             continue
         if d.id=="reloop-ready":
@@ -585,8 +595,14 @@ def plate(d):
             text(x,y-c["lit_ring"]["outer_dia"]/2-4.85,c.get("label"),3.45,31)
             continue
         if typ.endswith("fader"):
+            if d.id == "djm-750mk2":
+                continue  # Full scale marks are included in the device artwork.
+            if d.id in (*mixer250.XONE,*mixer250.V10,mixer250.MODEL1):
+                continue  # Separate scales for 45 and 60 mm line faders.
             x, y, horiz, sw, length = slot(c)
             half = v(c.get("travel_mm"), length - 5) / 2
+            if d.id == "djm-a7":  # Plate paths 1912–1917 show only three crossfader marks.
+                continue
             if d.id=="ddj-flx4" and c["id"]=="mixer.crossfader":
                 continue
             if d.id == "ddj-flx10":

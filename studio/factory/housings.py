@@ -10,6 +10,7 @@ import service_bays
 # Top plane endpoints in y, plane at front z above main top, angle,
 # horizontal shell extents and overhanging rear foot.
 pods = {
+    "cdj-3000x": (-60.6, 120.2, 1.97, 12.6, 42.65, 301.95, -66.6),
     "cdj-3000": (-21, 117.3, 1.36, 11.7, 49.4, 279.5, -29.2),
     "opus-quad": (-67.31, 95.15, -8.3, 14, 290.84, 634.84, -75.53),
     "prime-2": (-35.47, 77.06, 0.4, 19.8, 232.5, 412.2, -35.47),
@@ -76,6 +77,9 @@ def pod(d, c):
             (max(rear, 0), -3.5),
             (front, z0 - 2.3),
         ]
+        if d.id == "cdj-3000x":
+            import cdjx
+            pts = cdjx.support(c, d, z1)
         if d.id == "sc6000-prime":
             underside = d.m["lid_underside"]
             pts = [
@@ -169,6 +173,9 @@ def pod(d, c):
 def shell(d, c, finish):
     import turntable_io
 
+    if d.id == "allen-heath-xone-23c":
+        import mixer23
+        return mixer23.shell(d, c, finish, face)
     if turntable_io.shell(d, c, finish):
         return
     W, D, H = d.W, d.D, d.H

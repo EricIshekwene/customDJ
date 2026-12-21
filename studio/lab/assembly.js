@@ -1,3 +1,4 @@
+import {bridgePlan} from './euphonia.js'
 import {playerDisplay,mixerDisplay} from './waves.js'
 import {requirePrintCheck} from './print-check.js'
 import {instrument,drawInstrument} from '../web/instruments.js'
@@ -292,8 +293,10 @@ export function assembly(d,assets,engine){
  s.dispose=()=>{s.temp.forEach(x=>x.dispose());s.generated.forEach(release)}
  const base=d.custom?chassis(d):assets.get(d.id).body.clone()
  if(d.custom)s.generated.push(base)
+ const bridge=d.id==='alphatheta-euphonia'&&d.rebuilt?bridgePlan(d):null
  base.traverse(o=>{
   const n=label(o)
+  if(bridge&&o.parent)bridge.prepare(o,n,label(o.parent),s.layers)
   if(!o.isMesh)return
   if(d.custom&&/^(Wall|Internal shadow) /.test(n)){
     const side=n.split(' ').at(-1),axis=['front','rear'].includes(side)?'z':'x'
@@ -326,7 +329,7 @@ export function assembly(d,assets,engine){
     o.position.set(p.x-d.width/2,d.height+p.z,p.y-d.depth/2)
     const phi={front:0,rear:Math.PI,right:Math.PI/2,left:-Math.PI/2}[p.face]
     o.quaternion.setFromEuler(new T.Euler(Math.PI/2,phi,0,'YXZ'))
-  }else if(!p.extra&&!p.moved&&!d.rebuilt){
+  }else if(!p.extra&&!p.moved&&(!d.rebuilt||bridge?.preserve(p))){
     if(p.swapped){
       const stock=assets.get(d.id).parts.get(p.original.id)
       o.position.copy(stock.position);o.quaternion.copy(stock.quaternion)

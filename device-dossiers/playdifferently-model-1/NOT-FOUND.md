@@ -1,0 +1,1 @@
+The source collection lacks dimensioned cap sections, a bare front panel photograph, leg recess depth, board registration, contact pinouts and calibrated material samples. The overall-height conflict remains open. The CAD plate is a fit study.
