@@ -602,6 +602,18 @@ def print_control(d, c, draw, P, text, segment, white, dim):
             None,
         )
         if bar:
+            # Right-hand silk boxes were mirrored as a group, while the controls
+            # preserve left-to-right order. Select by the measured x within the row.
+            if k.startswith("deck_right."):
+                row = bar["rect"][1]
+                bar = next(
+                    a
+                    for a in d.data["top_panel"]["panels_and_prints"]
+                    if a.get("id", "").startswith("deck_right.")
+                    and "_bar" in a["id"]
+                    and a["rect"][1] == row
+                    and a["rect"][0] <= x <= a["rect"][2]
+                )
             x0, y0, x1, y1 = bar["rect"]
             text(
                 (x0 + x1) / 2,
