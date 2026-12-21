@@ -1,9 +1,8 @@
-# app
+# Original CustomDJ editor
 
-The Custom DJ Gear Builder web app: Vite, React, TypeScript, three.js through react-three-fiber, zustand and
-framer-motion. The project overview, repo map and design notes are in the [root README](../README.md).
+The current 3D builder is in [the V3 studio](https://github.com/EricIshekwene/customDJ/tree/customdj-v3/studio). See the [V3 screenshots and videos](../README.md) and [setup instructions](https://github.com/EricIshekwene/customDJ/blob/customdj-v3/README.md#build-one-preset-on-macos).
 
-![The builder running locally: 3D model on the left, guided editing on the right](../docs/media/03-guided-jogs.jpg)
+The commands below apply to this earlier React editor. Its [original guide and screenshots](https://github.com/EricIshekwene/customDJ/blob/da1caa49b42154589f4a233c6161c7d2c4c51046/README.md) are preserved in Git history.
 
 ## Run it
 
@@ -31,13 +30,3 @@ control. In dev mode the store and stage are on `window.__builder` and `window._
 | `src/core/pricing/` | The estimate: formulas, cost table, market reference prices. |
 | `src/three/` | The 3D stage. All geometry is procedural; no downloaded models. |
 | `src/ui/` | The panels, steps and chapters. |
-
-## Screens
-
-| | |
-|---|---|
-| ![Start step](../docs/media/01-start.jpg) | ![Review step](../docs/media/04-review.jpg) |
-| ![Starting from a real unit's layout](../docs/media/05-real-unit.jpg) | ![Dark mode](../docs/media/06-dark-mode.jpg) |
-
-A 36-second tour: [`../docs/media/builder-tour.gif`](../docs/media/builder-tour.gif)
-([MP4](../docs/media/builder-tour.mp4)).
