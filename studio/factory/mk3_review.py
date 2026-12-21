@@ -291,7 +291,32 @@ def browse(dev, p, c, w, d, h):
     radius = center["ring_dia"] / 2
     if key == "encoder":
         # The XZ dossier y refers to the projected top of the dial, not the spindle base.
-        S.tube(p, 0, 0, 0.02, 12.5, radius, 2.14 if rx else 0.82, S.poly, 128, "Dished rim")
+        if rx:
+            # Full-depth BACK and TAG keys extend underneath this overhanging
+            # bezel. Its stepped underside and retainer clearance are estimates.
+            def rim():
+                g = S.M._Part()
+                g.turn(
+                    [
+                        (12.5, 0.02),
+                        (16.6, 0.02),
+                        (16.6, 1.09),
+                        (radius - 0.18, 1.09),
+                        (radius, 1.27),
+                        (radius, 1.93),
+                        (radius - 0.21, 2.14),
+                        (12.68, 2.14),
+                        (12.5, 1.96),
+                    ],
+                    S.poly,
+                    n=128,
+                    ring=True,
+                )
+                return g
+
+            S.turn(p, "Dished rim", ("RX3 rim", radius), rim)
+        else:
+            S.tube(p, 0, 0, 0.02, 12.5, radius, 0.82, S.poly, 128, "Dished rim")
         S.tube(
             p,
             0,
@@ -329,8 +354,15 @@ def browse(dev, p, c, w, d, h):
     # Each inward edge follows the spindle. Adjacent caps have independent bevels.
     g = S.M._Part()
     last = None
-    for bevel, z in ((0.09, 0.025), (0, 0.17), (0, h - 0.23), (0.08, h - 0.07), (0.24, h)):
-        loop = g.loop(dials._quad_profile(w, d, 1.19, x, y, radius + 0.25, bevel, z))
+    cut = radius + 0.25
+    # The lower shoulder retains the measured 22.9 mm key depth. The head
+    # is relieved around the rim, with 0.3 mm between shoulder and underside.
+    levels = [(0.09, 0.025, cut), (0, 0.17, cut)]
+    if rx and y > 0:
+        levels = [(0.09, 0.025, 16.92), (0, 0.17, 16.92), (0, 0.72, 16.92), (0.04, 0.79, cut)]
+    levels.extend([(0, h - 0.23, cut), (0.08, h - 0.07, cut), (0.24, h, cut)])
+    for bevel, z, notch in levels:
+        loop = g.loop(dials._quad_profile(w, d, 1.19, x, y, notch, bevel, z))
         if last is None:
             dials._face(g, loop, mat, True)
         else:
