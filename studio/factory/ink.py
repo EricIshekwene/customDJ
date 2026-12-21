@@ -417,6 +417,8 @@ def plate(d):
         for x in panel[::2]:
             segment(x,panel[1]+1,x,panel[3]-1,"#0b0b0e",.61)
     marks=d.data["top_panel"].get("panels_and_prints",[]) or []
+    import review_fit, turntable_review
+    marks = review_fit.panels(d, marks)
     if d.id=='ddj-flx10':
         # Multiple source tables can describe the very same box. Draw a single
         # complete rectangle and its text, never a second opaque blank over it.
@@ -533,7 +535,9 @@ def plate(d):
         draw.ellipse(P(x-1.3,y-1.3,x+1.3,y+1.3),fill=white)
     if d.id == "rane-seventy":
         seventy.print_panel(d, draw, P, text, segment, white, dim)
-    for c in d.deck:
+    for c in review_fit.controls(d, d.deck):
+        if turntable_review.print_control(d, c, draw, P, text, segment, white, dim):
+            continue
         typ = c["type"]
         if d.id == "rane-seventy" and (typ in ("knob","rotary_switch","joystick") or typ.endswith("fader")):
             continue
@@ -704,6 +708,7 @@ def plate(d):
         four.deck_print(text, segment, draw, P)
     for mark in stacks:
         _panel_lines(img, d, mark, s, printed, color(mark.get("color"), white))
+    review_fit.extras(d, img, s, draw, P, text, segment, white, dim)
     return img
 
 
