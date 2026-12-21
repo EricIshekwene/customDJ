@@ -17,7 +17,11 @@ INPULSE = (I200, I300, T7, *I500)
 
 
 def panels(d, marks):
-    return list(_marks(d, marks))
+    batch = list(_marks(d, marks))
+    if d.id=="djm-a9":
+        # The glass field is a background, behind AUTO, TAP, BEAT and X-PAD.
+        batch.sort(key=lambda m: m.get("id") != "beat_fx.glass_panel")
+    return batch
 
 
 def _marks(d, marks):
@@ -32,6 +36,17 @@ def _marks(d, marks):
         if k in I500 and n in ("mixer.energy_arc", "mixer.energy_text",
                                 "mixer.xfader_curve_icons"):
             continue
+        if k=="djm-s7" and n=="deck_left.fx_sub_2":
+            q = dict(q, text="SW FX")  # neutral replacement for software name
+        if k=="djm-s5":
+            if n.startswith("mixer.sel_pc_"):
+                q = dict(q, icon="laptop")
+            if n in ("headphones.min","headphones.max","headphones.cue","headphones.master"):
+                x,y,a,b = q["rect"]
+                q = dict(q, rect=[x,y+1.45,a,b+1.45], text_color=q["color"])
+            if n in ("fx.depth_min","fx.depth_max"):
+                x,y,a,b = q["rect"]
+                q = dict(q,rect=[x,y+1.1,a,b+1.1])
         yield q
 
 
@@ -43,12 +58,57 @@ def controls(d, deck):
             continue
         if k in I500 and (n == "mixer.browse" or n.endswith(".loop_in")):
             c = dict(c, sublabel=None)
+        if _relabel(k, n) or (k,n) in (("djm-s7","mixer.hp_cue_fader"), ("djm-s5","headphones.cue_fader")):
+            continue
         yield c
+
+
+# The measured scales around these knobs are on the plate already. Include
+# the full scale in the clearance and never add a second generic set of ticks.
+_MIXER_TITLES = {
+    "djm-900nxs2": {"scfx.parameter":13.42, "fx.level_depth":13.43},
+    "djm-a9": {"mic.fx_parameter":13.24, "mic.reverb_parameter":13.24},
+    "djm-s5": {"mixer.filter_1":12.62, "mixer.filter_2":12.62,
+               "browse.browse":15.6, "fx.level_depth":12.37,
+               "headphones.mix":9.3,"headphones.level":9.3},
+}
+
+
+def _relabel(k,n):
+    return _MIXER_TITLES.get(k,{}).get(n)
+
+
+def _mixer_art(d, P, draw, text, segment, white):
+    for c in d.deck:
+        n = c["id"]
+        dy = _relabel(d.id,n)
+        if not dy:
+            continue
+        x,y = c["x"],c["y"]
+        fg = c.get("legend_color",white)
+        text(x, y-dy, c["label"], c.get("legend_mm",2.52), 22, fg)
+        cfg = c.get("scale",{})
+        if cfg.get("ticks"):
+            r = c["skirt_dia"]/2+.19
+            for angle in ([-149,149] if cfg["ticks"]==2 else [-149,0,149]):
+                a = radians(angle)
+                b = r + (.89 if r<7 else 1.35)
+                segment(x+sin(a)*r,y-cos(a)*r,x+sin(a)*b,y-cos(a)*b,fg,.4)
+    for q in d.data["top_panel"]["panels_and_prints"]:
+        if q.get("id") in ("headphones.cue_ticks", "headphones.cue_ticks_low"):
+            for x in q["x"]:
+                segment(x,q["y"][0],x,q["y"][1],q["color"],q["line_mm"])
+        if q.get("id")=="mixer.hp_cue_lines":
+            for x in q["x"]:
+                segment(x,q["y"][0],x,268.2,q["color"],q["line_mm"])
+                segment(x,271.5,x,q["y"][1],q["color"],q["line_mm"])
 
 
 def extras(d, img, s, draw, P, text, segment, white, dim):
     import ink
     k = d.id
+    if k in _MIXER_TITLES or k=="djm-s7":
+        _mixer_art(d, P, draw, text, segment, white)
     if k == LP:
         for c in d.deck:
             if c["id"] in ("pitch.reverse", "pitch.quartz"):
@@ -181,6 +241,8 @@ def _inpulse(S, p, c, w, d, h):
 
 def component(dev, p, c, w, d, h):
     import __main__ as S
+    if dev.id in ("djm-a9","djm-900nxs2","djm-s5"):
+        return _mixers(S,p,c,w,d,h)
     if dev.id == "djm-s11" and c["id"] == "front.mic_on_off":
         # Front photograph shows a cylindrical lever in a long slot.
         frame = c["frame"]
@@ -213,11 +275,91 @@ def wall_rows(dev, face, rows):
                     r = dict(r, x_rear_view=125.3 if t=="R" else 151.3, z=34.3)
             if face=="rear" and t=="MASTER 1":
                 r = dict(r,rect_xz_rear_view=[100,38.25,155,40.7])
+        if dev.id=="djm-s7" and face=="rear" and t in ("3 COLD","BALANCED"):
+            continue  # frame edge is broken behind both captions in rear view
         yield r
 
 
 def wall(dev, face, mark, draw, xy, fg):
+    if dev.id=="djm-s7" and face=="rear":
+        import ink
+        bg = ink.color(dev.body.get("engine",{}).get("face_color"), "#1a1b1f")
+        for x,z,t,half in [(147.12,9.94,"3 COLD",4.49),(177.74,10.28,"BALANCED",7.35)]:
+            draw.rectangle((*xy(x-half,z+.75),*xy(x+half,z-.75)), fill=bg)
+            mark(x,z,t,1.92,fg,2*half-.3)
     if dev.id=="djm-s11" and face=="rear":
         mark(136.9,12.3,"1 GND",1.77)
         mark(147.7,13.2,"2 HOT",1.77)
         mark(147.7,11.25,"3 COLD",1.7)
+
+
+def _touch(S,p,c,w,d):
+    """UV on the physical touch strip. NXS2 has two rows of eight targets
+    in total. A9 uses 40 blue indicators along its upper edge instead.
+    """
+    import ink
+    ppm = 21
+    a,b = w-.4,d-.4
+    def art():
+        image=Image.new("RGB",(round(ppm*a),round(ppm*b)),"#151519")
+        pen=ImageDraw.Draw(image)
+        def point(x,y):
+            return round(ppm*(x+a/2)),round(ppm*(y+b/2))
+        def dot(x,y,r,fill):
+            pen.ellipse((*point(x-r,y-r),*point(x+r,y+r)),fill)
+        if c.get("legends"):
+            f="#ededf1"
+            for item in c["legends"]:
+                x,y=item["x"]-c["x"],item["y"]-c["y"]
+                pen.text(point(x,y),item["text"],font=ink.font(round(item["size"]*ppm*1.23)),fill=f,anchor="mm")
+                for i in range(-7,8):
+                    for j in range(-6,7):
+                        if abs(i)>=6 or abs(j)>=5:
+                            dot(x+i*.74,y+j*.70,.18,"#c3c4c9")
+            pen.rounded_rectangle((*point(-22.7,-1),*point(22.7,1)),.85*ppm,f)
+            for sign in (-1,1):
+                pen.line([point(sign*x,y) for x,y in [(23,-1.15),(24.4,0),(23,1.15)]],f,round(.46*ppm))
+        else:
+            count=c["leds"]["count"]
+            for i in range(count):
+                dot((i-(count-1)*.5)*1.51,-3.12,.39,c["light"])
+            for i in range(-2,3):
+                x=12*i
+                pen.line((point(x,-2),point(x,-.09 if i else 1.34)),"#cfd0d5",round(ppm*.31))
+        return image
+    S.box(p,0,0,.005,w+.62,d+.62,.12,S.recess,.69,.034,"Touch recess")
+    coating=S.mat("Touch field • "+S.dev.id,r=.29,glow=.16,image=art)
+    key=S.box(p,0,0,.053,w,d,.62,coating,.62,.2,"Touch strip",True)
+    key["printSurface"]="integral"
+
+
+def _mixers(S,p,c,w,d,h):
+    n=c["id"]
+    if n in ("fx.x_pad","beat_fx.x_pad"):
+        _touch(S,p,c,w,d)
+    elif n in ("beat_fx.quantize","beat_fx.auto_tap") and S.dev.id=="djm-a9":
+        S.cyl(p,0,0,.021,c["ring"]["dia"]/2,.155,S.poly,.044,52,"Annulus")
+        S.cyl(p,0,0,.14,c["hole_dia"]/2,.125,S.recess,.043,52,"Opening")
+        dot=c.get("led_dot")
+        if dot:
+            r=dot["dia"]/2
+            S.tube(p,0,0,.16,r,w/2,h-.16,S.black,48,"Key")
+            S.cyl(p,0,0,.17,r,h-.18,S.gel(dot["color"]),.11,48,"Status lens")
+        else:
+            S.cyl(p,0,0,.16,w/2,h-.16,S.black,.31,48,"Key")
+    elif S.dev.id=="djm-s5" and n.startswith("mixer.input_select_"):
+        frame=c["housing"]
+        a,b=frame["window"]
+        S.box(p,0,0,.019,frame["w"],frame["d"],.39,S.poly,.48,.17,"Selector housing")
+        S.box(p,0,0,.34,a,b,.16,S.recess,.39,.044,"Selector recess")
+        x=-a/2+2.21
+        S.box(p,x,0,.48,4.04,b-.62,h-.75,S.black,.38,.2,"Selector slide")
+        for i in range(-2,3):
+            S.box(p,x+i*.71,0,h-.28,.42,b-.94,.28,S.poly,.18,.09,"Grip rib")
+    elif S.dev.id=="djm-s5" and n=="browse.browse":
+        S.dial(p,c,w,h)
+        q=c["bezel"]
+        S.tube(p,0,0,.02,q["inner_dia"]/2,q["outer_dia"]/2,.42,S.nickel,72,"Encoder trim")
+    else:
+        return False
+    return True
