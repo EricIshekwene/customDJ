@@ -1,7 +1,7 @@
 import {capFits} from './key-art.js'
 import {sharePage} from './handoff.js'
 import {patterns,pigment,linkedEdit,kindOf,statusOf} from './personalize.js'
-import {opposite,pairedSwap} from './paired.js'
+import {opposite,pairedSwap,swapFit} from './paired.js'
 import {collect} from './contact.js'
 import {legacyTemplates,previewTemplate,previewLegacy} from '../legacy/index.js'
 import {editions} from './editions.js'
@@ -13,7 +13,7 @@ import {createMidiEditor} from '../live/editor.js'
 import {DeckEngine} from '../web/audio.js'
 import {decks} from '../web/decks.js'
 import {estimate} from '../catalog/price.js'
-import {checkLayout,checkSwap,nearestFree} from '../catalog/fit.js'
+import {checkLayout,nearestFree} from '../catalog/fit.js'
 import {createStage} from './stage.js'
 import {verticalPanels} from '../catalog/panels.js'
 import {openings,layoutSVG} from './plate.js'
@@ -284,7 +284,9 @@ async function run(){
   const customText=d.custom||d.rebuilt&&top
   const pair=opposite(d,p)
   const paired=pair?'<label class="toggle"><input type="checkbox" id="syncBoth" '+(linked?'checked':'')+'> Link A + B · paint, swap and mirror moves</label>':''
-  const customize=paired+section('Finish',swatches(paints,p.paint),'<small>'+esc(p.paint)+'</small>')+
+  const marking=src.capText||src.capArtwork
+  const changedMark=marking&&((p.caption&&!capFits(src,p.caption,p.role))||c.edits[p.id]?.role!==undefined&&p.role!==mapping(src,device(src.device)))
+  const customize=paired+(changedMark?hint('The cap still reads “'+esc(marking)+'”. Change the part to replace that marking.'):'')+section('Finish',swatches(paints,p.paint),'<small>'+esc(p.paint)+'</small>')+
     (simple||assign.length<=1?section('Playback',hint(roles[p.role]||'Visual only'),pill(kindOf(p),p.role?'':'neutral')):section('Playback','<select id="editRole" class="full" aria-label="Assigned function">'+choices(assign,p.role)+'</select>',p.role?btn('midiEdit','MIDI','','link'):'') )+
     (!simple&&customText?section('Panel label','<div class="row"><input aria-label="Panel label" placeholder="Auto" id="caption" type="text" maxlength="28" value="'+esc(p.caption)+'">'+btn('setCaption','Apply')+'</div>'+hint('Labels are printed where space allows.')):'')+
     (!simple&&canMove?section('Position','<div class="two">'+['x','y'].map((k,i)=>'<label>'+(top?k.toUpperCase():i?'Down':isSide(p)?'Depth':'Across')+' <input aria-label="'+k.toUpperCase()+' position" type="number" step=".1" id="'+k+'Pos" value="'+round(uv(p)[i])+'"></label>').join('')+'</div><div class="two" style="margin-top:10px">'+btn('applyPos','Apply')+btn('findSpace','Find space')+'</div><p class="muted" style="margin-top:8px">'+(top?'Millimetres from the top left.':(isSide(p)?'Depth from the rear edge.':'Across from the left edge as seen from above.')+' Down from the top, in mm.')+' Use Move parts to drag on the panel.</p>',btn('toMove',moving?'Finish moving':'Move parts','move','link')):'')+
@@ -591,7 +593,7 @@ async function run(){
    '</div>'+(!swap&&d.custom?'<div id="faces" class="pills">'+['top','front','rear','left','right'].map(k=>btn('face-'+k,words(k),'','')).join('')+'</div>':'')+(pair?'<label class="toggle"><input type="checkbox" id="pairDecks"> Swap both decks · A + B</label><p id="pairWarning" role="alert" class="muted"></p>':'')+'<label class="toggle"><input type="checkbox" id="exact"> Show each individual control</label><p class="muted" id="listInfo"></p><div id="results"></div>',true)
   if(pair){
     $('pairDecks').checked=linked
-    $('pairDecks').onchange=e=>{linked=e.target.checked;if($('syncBoth'))$('syncBoth').checked=linked}
+    $('pairDecks').onchange=e=>{linked=e.target.checked;if($('syncBoth'))$('syncBoth').checked=linked;$('pairWarning').textContent='';draw()}
   }
   if(swap)$('fitsOnly').checked=simple
   let face=target?.face||'top'
@@ -610,11 +612,7 @@ async function run(){
     })
     const results=matches.map(p=>{
       if(!swap)return {p}
-      const test=checkSwap(d,target.id,p)
-      if(p!==target.src&&(target.role||target.caption)&&!capFits(p,target.caption||target.src.capText||target.src.capArtwork||target.label||roles[target.role]?.split(' · ').at(-1),target.role)){
-        return {p,test:{ok:false,issues:[{severity:'error',message:'The fixed marking on this key conflicts with the current assignment.'}]}}
-      }
-      return {p,test}
+      return {p,test:swapFit(db,d,target,p,!!$('pairDecks')?.checked)}
     }).filter(({test})=>!$('fitsOnly')?.checked||test.ok)
     if(swap){
       const score=p=>Math.abs(Math.log(p.w/target.w))+Math.abs(Math.log(p.d/target.d))+(p.id===target.src.id?0:.06)
@@ -683,7 +681,7 @@ async function run(){
    const list=devices.filter(m=>has(sourceLabel(m),$('query').value))
    $('results').innerHTML=list.map((m,i)=>{
     const g=grades[m.id]
-    return card('grade'+i,m.name,(g?.mapped||0)+' parts · '+(g?.viewsPassed||0)+'/3 views · '+(g?.status==='checked'?'Camera match':g?.status==='failed'?'Issues':'In review'),'grid',thumb(m.id))
+    return card('grade'+i,m.name,(g?.mapped||0)+' parts · '+(g?.viewsPassed||0)+'/'+Math.max(3,g?.views?.length||0)+' views · '+(g?.status==='checked'?'Camera match':g?.status==='failed'?'Issues':'In review'),'grid',thumb(m.id))
    }).join('')
    list.forEach((m,i)=>on('grade'+i,()=>grade(m)))
   }

@@ -97,3 +97,26 @@ test('the roadmap matches each available donor once, keeping variants independen
  assert.equal(measured.get('pioneer-dj-djm-v10-lf'),'djm-v10-lf')
  assert.equal(measured.get('pioneer-dj-djm-v10'),'djm-v10')
 })
+
+import {pairedSwap,swapFit} from './paired.js'
+import {recolorKey} from './key-finish.js'
+import {paints} from './project.js'
+
+test('both halves of a swap must agree with their own fixed markings',()=>{
+ const b=reload(panel),cue=b.parts.find(p=>p.role==='deck_left.cue')
+ const mate=opposite(b,cue),donor=db.devices.get('ddj-flx4').byId.get('deck_left.cue')
+ const bad={...b,parts:b.parts.map(p=>p===mate?{...p,src:{...p.src},caption:'SHIFT'}:p)}
+ assert.equal(swapFit(db,b,cue,donor,true).ok,true)
+ assert.equal(swapFit(db,bad,cue,donor).ok,true)
+ assert.equal(swapFit(db,bad,cue,donor,true).ok,false)
+ assert.throws(()=>pairedSwap(db,panel,bad,cue,donor),/fixed marking/)
+})
+test('paint preserves contrasting glyphs, transparent edges and bevel shading',()=>{
+ for(const color of Object.values(paints).filter(Boolean)){
+   const bytes=new Uint8ClampedArray(Array.from({length:100},(_,i)=>i<80?[22,23,26,255]:i<90?[36,37,40,255]:i<99?[220,232,243,255]:[0,0,0,0]).flat())
+   assert.ok(recolorKey(bytes,color))
+   assert.ok(Math.max(...[0,1,2].map(j=>Math.abs(bytes[j]-bytes[360+j])))>105)
+   assert.notDeepEqual(bytes.slice(0,3),bytes.slice(320,323))
+   assert.equal(bytes.at(-1),0)
+ }
+})

@@ -1,3 +1,4 @@
+import {paintedKey} from './key-finish.js'
 import {bridgePlan} from './euphonia.js'
 import {playerDisplay,mixerDisplay} from './waves.js'
 import {requirePrintCheck} from './print-check.js'
@@ -213,6 +214,8 @@ function decorate(o,p,s,engine){
   if(!a.isMesh)return
   if(/^(LCD\.|OLED\.|Pixels:)/.test(n)&&p.role){liveDisplay(a,p,engine,s);return}
   if(n.startsWith('LED.')){
+    // The physical mixer can have more channels than our four-deck engine.
+    if(/(?:^|\.)(?:ch|channel)_?[56]_meter/.test(p.src.id))return
     const channel=n.split('.')
     if(p.src.id.endsWith('.main_meter_r'))channel[3]='1'
     s.lights.push([a,a.material,channel])
@@ -220,6 +223,11 @@ function decorate(o,p,s,engine){
   const color=paints[p.paint]
   if(color){
    const name=a.material.name
+   if(a.material.map){
+     if((p.src.capArtwork||p.src.capText)&&/button|key|switch|pad/.test(p.type))
+       a.material=paintedKey(a.material,color,s)
+     return
+   }
    if(/gasket|diode|liner|spindle|well|chrom|index|strobe|screw|shadow|aperture|lens|letter|pointer|inlay|window|glass|pixel/i.test(name+' '+n))return
    if(/jog|platter/.test(p.type)&&!/acrylic|grip|record|groove|skirt/i.test(name))return
    const m=a.material.clone()
@@ -243,6 +251,7 @@ function decorate(o,p,s,engine){
    o.traverse(a=>{
      if(!a.isMesh||!a.material?.emissive||Array.isArray(a.material))return
      const m=a.material
+     if(m.map&&!m.emissiveMap)return
      if(!m.emissive.getHex()&&!/cap |diffuser|actuator|key|illumin|led|light|glow|lit |paddle|button/i.test(m.name+' '+label(a)))return
      if(/glass|lens|gasket|inlay|print|letter|body|screw|frame|mount|stud/i.test(m.name))return
      const glow=m.clone()
