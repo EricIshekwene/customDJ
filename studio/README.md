@@ -1,6 +1,8 @@
 # Performer Studio V2
 
-Run Open Studio V2.command on this Mac to launch the local editor. This branch is performer-v2. V1 stays on performer-studio at b2dc5d0. The earlier CustomDJ project and Claude models are separate. Browser designs use a new local storage key. The JSON recipe is still version 1 so old designs can be imported.
+> This guide covers the archived Performer V2 workflow. Start with [CustomDJ V3](../README.md) or the [V3 handoff](../docs/V3-HANDOFF.md) for the current builder.
+
+Run Open Studio V2.command on this Mac to launch the local editor. The V2 branch is `performer-v2`. V1 stays on performer-studio at b2dc5d0. The earlier CustomDJ project and Claude models are separate. Browser designs use a new local storage key. The JSON recipe is still version 1 so old designs can be imported.
 
 ## Navigation
 
