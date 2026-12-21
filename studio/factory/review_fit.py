@@ -181,6 +181,12 @@ def _inpulse(S, p, c, w, d, h):
 
 def component(dev, p, c, w, d, h):
     import __main__ as S
+    if dev.id == "djm-s11" and c["id"] == "front.mic_on_off":
+        # Front photograph shows a cylindrical lever in a long slot.
+        frame = c["frame"]
+        S.box(p,0,0,.01,frame["w"],frame["hgt"],.22,S.recess,3.2,.08,"Slide slot")
+        S.cyl(p,0,7.85,.17,w/2,h-.17,S.nickel,.19,56,"Microphone switch")
+        return True
     if dev.id in INPULSE:
         return _inpulse(S,p,c,w,d,h)
     if dev.id == LP and c["id"] == "deck.target_light_post":
@@ -192,5 +198,26 @@ def component(dev, p, c, w, d, h):
     return False
 
 
+def wall_rows(dev, face, rows):
+    for r in rows:
+        t = r.get("text")
+        if dev.id == "djm-s11":
+            if face == "front" and t == "OFF" and r.get("x") == 37.5:
+                r = dict(r, z=42.4)
+            if face == "rear" and t in ("L", "R"):
+                # The letters sit on the upper right of each XLR and upper
+                # left of each AUX jack in the outside view of the rear.
+                if r.get("x_rear_view")==239.5:
+                    r = dict(r, x_rear_view=239.14, z=r["z"]+5.08)
+                elif r.get("z")==33.5:
+                    r = dict(r, x_rear_view=125.3 if t=="R" else 151.3, z=34.3)
+            if face=="rear" and t=="MASTER 1":
+                r = dict(r,rect_xz_rear_view=[100,38.25,155,40.7])
+        yield r
+
+
 def wall(dev, face, mark, draw, xy, fg):
-    pass
+    if dev.id=="djm-s11" and face=="rear":
+        mark(136.9,12.3,"1 GND",1.77)
+        mark(147.7,13.2,"2 HOT",1.77)
+        mark(147.7,11.25,"3 COLD",1.7)

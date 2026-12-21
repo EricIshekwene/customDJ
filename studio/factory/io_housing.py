@@ -159,6 +159,14 @@ def microphone(p, q, w):
         ports._xlr(nest, male)
         ratio = w / (22.5 if male else 24.56)
         nest.scale.x = nest.scale.y = max(0.86, min(1.08, ratio))
+        if male and S.dev.id == "djm-s11":
+            # DRI1653B rear elevation and straight-on rear render. The ears
+            # flanking the shell sit under the title strip, on 5 mm screws.
+            for part in nest.children:
+                if part.name.startswith(("Flange ear", "Cross recess screw")):
+                    part.location.x = (9.96 if part.location.x > 0 else -9.96) / nest.scale.x
+                    part.location.y = (1 if part.location.y > 0 else -1) * q["flange"]["hgt"] / (2 * nest.scale.y)
+                    part.scale.x = part.scale.y = 0.798 if part.name.startswith("Flange") else 0.92
         if "nickel" in k:
             for ch in nest.children:
                 if ch.name.startswith(("XLR outlet", "Gold pin")):
@@ -593,6 +601,8 @@ def wall(dev, face, width, depth, top, mid):
     rows = [r for r in (dev.data.get(face + "_panel") or {}).get("prints", []) if isinstance(r, dict)]
     import mk3_review
     rows = mk3_review.wall_rows(dev, face, rows)
+    import review_fit
+    rows = list(review_fit.wall_rows(dev, face, rows))
     if dev.id in ("sc-live-2", "sc-live-4") and face == "rear":
         import service_bays
 
