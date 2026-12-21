@@ -191,6 +191,12 @@ export function sameCapText(a, b) {
 // action names in tooltips and the mapping list, including inactive layers.
 function compactCaption(p) {
   const key = p.src?.id?.split('.').at(-1)
+  if (p.src?.device === 'cdj-3000') {
+    // The integral arrow glyph identifies the direction on each cap.
+    if (/^cue_loop_call_(back|fwd)$/.test(key)) return 'CALL'
+    if (/^track_search_(back|fwd)$/.test(key)) return 'TRACK'
+    if (/^search_(back|fwd)$/.test(key)) return 'SEARCH'
+  }
   if (['rane-performer', 'rane-four'].includes(p.src?.device)) {
     if (key === 'pad_mode_4') return 'STEMS'
     if (key === 'mic1_echo_switch') return 'ECHO ON'

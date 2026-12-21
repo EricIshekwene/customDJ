@@ -1,0 +1,62 @@
+"""Verify the reviewed CustomDJ V3 release against the exact packaged assets."""
+from pathlib import Path
+import os,hashlib,json
+
+site=Path(os.environ['OUT'])/'BuilderV3'
+def read(path):
+    return json.loads((site/path).read_text())
+def sha(path):
+    return hashlib.sha256((site/path).read_bytes()).hexdigest()
+def check(condition, label):
+    if not condition:
+        raise ValueError(label)
+ins=read('checks/inscriptions.json')
+models=read('angles/index.json')
+native=read('checks/native-files.json')
+grades=read('checks/index.json')
+stock={r['summary']['id']:r for r in read('checks/interactions.json')}
+check(len(stock)==62 and set(stock)==set(ins)==set(native)==set(grades),'preset catalog')
+check(len(models)==69 and len(set(m['id'] for m in models))==69,'assembly list')
+check(sum(r['summary']['total'] for r in stock.values())==7402,'preset parts')
+report={}
+for m in models:
+    k=m['id']
+    h=sha(m['model'])
+    check(m['hash']==h and len(m['views'])==10,k+' model')
+    folder=m.get('folder') or 'angles/'+k
+    check(read(folder+'/views.json')['source']['sha256']==h,k+' image source')
+    visibility=read(folder+'/visibility.json')
+    check(visibility['sha256']==h and not visibility['hidden'],k+' visibility')
+    if m['stock']:
+        check(h==ins[k]['sha256']==grades[k]['modelSha256'],k+' grades')
+        check(sha('blender/'+k+'.blend')==native[k]['sha256'],k+' blender source')
+        check(m['flagged']==0 and not ins[k]['errors'],k+' artwork')
+        check(m['ports']['pages'] and all((site/p['url']).is_file() and h[:12] in p['url']
+            for p in m['ports']['pages']), k+' ports')
+        result=stock[k]
+    else:
+        result=read('checks/'+k+'.interaction.json')[0]
+    summary=result['summary']
+    check(summary['errors']==summary['blockedRouted']==0 and summary['layout'],k+' controls')
+    check(m['sheets']['count']==m['parts']==summary['total'],k+' coverage')
+    entries=[]
+    for p in m['sheets']['pages']:
+        check(sha(p['file'])==p['sha'] and p.get('notes'),k+' sheet')
+        entries.extend(p['parts'])
+    check(len(entries)==len(set(entries))==m['parts'] and
+          set(entries)==set(visibility['parts'])=={r['id'] for r in result['rows']},k+' part identities')
+    check(all((site/folder/(v+'.jpg')).stat().st_size>1000 for v in m['views']),k+' views')
+    report[k]=dict(sha256=h,parts=m['parts'],sheets=len(m['sheets']['pages']),angles=len(m['views']),
+                   routed=summary['routed'],blockedRouted=summary['blockedRouted'],
+                   unpicked=[r['id'] for r in result['rows'] if not r['pickable']],
+                   referenceViews=grades[k]['viewsPassed'] if m['stock'] else None)
+for k in ['rane-four','rane-performer','reloop-ready']:
+    check(report[k]['referenceViews']==3,k+' benchmark views')
+check(report['studio-mix']['parts']==227 and report['studio-mix']['routed']>=131,'mixed build')
+files={ext:sha('examples/studio-mix.'+ext) for ext in ('glb','json','blend','step','wall.step','display.step')}
+totals={key:sum(d[key] or 0 for d in report.values()) for key in ('parts','sheets','angles','routed','blockedRouted','referenceViews')}
+totals.update(assemblies=len(models),presets=len(stock),artwork=sum(d['required'] for d in ins.values()))
+check(totals['referenceViews']>=175,'reference checks')
+data=dict(totals=totals,models=report,studioMixFiles=files)
+(site/'checks/phase-review.json').write_text(json.dumps(data,indent=2)+'\n')
+print(totals)

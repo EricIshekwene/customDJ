@@ -149,3 +149,15 @@ test('a round platter leaves its corners clear for neighbouring captions', async
   assert.equal(position(platter), 'above')
   assert.equal(position({ ...platter, type: 'display' }), undefined)
 })
+test('CDJ directional keys retain the group title and use their molded arrow for direction', async () => {
+  const { panelCaption } = await import('../lab/legends.js')
+  const cdj = build().devices.find(d => d.id === 'cdj-3000')
+  for (const [key, title] of [['right.cue_loop_call_', 'CALL'], ['transport.track_search_', 'TRACK'], ['transport.search_', 'SEARCH']]) {
+    for (const suffix of ['back', 'fwd']) {
+      const src = cdj.parts.find(p => p.id === key + suffix)
+      assert.ok(src.capArtwork)
+      assert.equal(panelCaption({ ...src, src }), title)
+      assert.equal(panelCaption({ ...src, src, caption: 'marker' }), 'MARKER')
+    }
+  }
+})

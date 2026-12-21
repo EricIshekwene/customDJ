@@ -142,3 +142,24 @@ test('measured switches use native detents in Play and restore the photographed 
     close(frame.position.x, 0)
   }
 })
+
+test('ONE MKII grip and steel shaft pivot together while the bezel stays on the panel', () => {
+  const root = new Group(), grip = new Mesh(), shaft = new Mesh(), ring = new Mesh()
+  grip.name = 'Joystick_grip'
+  shaft.name = 'Ferrule.001'
+  ring.name = 'Ferrule'
+  shaft.position.y = .46
+  ring.position.y = .02
+  root.add(ring, shaft, grip)
+  const stick = actuator({type:'joystick',role:'mixer.fx_beat',h:11}, root)
+  stick.tick(true, 0)
+  stick.tick(true, 1)
+  close(grip.rotation.z, -.23)
+  close(shaft.rotation.z, grip.rotation.z)
+  close(shaft.position.x, .46*Math.sin(.23))
+  close(ring.rotation.z, 0)
+  stick.tick(false, 0)
+  close(grip.rotation.z, 0)
+  close(shaft.position.x, 0)
+  close(shaft.position.y, .46)
+})

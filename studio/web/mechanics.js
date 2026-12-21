@@ -211,11 +211,15 @@ export function actuator(part, root) {
   if (!part.role || (!stick && !slide)) return null
   const meshes = root.children.filter((o) => o.isMesh)
   const legacy = part.src?.device === 'rane-performer'
+  // The ONE MKII has a separate grip modeled around the pivot and a
+  // metal shaft starting above the stationary bezel at the panel datum.
+  const separateGrip = stick && meshes.some(o => /^Joystick[ _]grip(?:\.|$)/.test(o.userData.name || o.name))
   const moving = meshes.filter((o) =>
     stick
       // Turned thumb levers are drawn in pivot coordinates. Their object
       // origin sits on the panel even though the grip rises above it.
-      ? /^Thumb[ _]lever(?:\.|$)/.test(o.userData.name || o.name) ||
+      ? /^(Thumb[ _]lever|Joystick[ _]grip)(?:\.|$)/.test(o.userData.name || o.name) ||
+        (separateGrip && /^Ferrule(?:\.|$)/.test(o.userData.name || o.name) && o.position.y > 0.1) ||
         o.position.y > (legacy ? 0.1 : part.h * 0.24)
       : legacy
         ? o.position.y >= 0
