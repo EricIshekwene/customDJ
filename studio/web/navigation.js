@@ -117,7 +117,7 @@ function compass(canvas, visit, rotate) {
   }
   return draw
 }
-export function navigation(canvas, camera, invalidate, getSpan, closeSplit, getBounds=null) {
+export function navigation(canvas, camera, invalidate, getSpan, closeSplit, getBounds=null, surface=null) {
   camera.position.set(-728, 1134, 1422)
   const cam = new CameraControls(camera)
   cam.minDistance = 53
@@ -137,6 +137,7 @@ export function navigation(canvas, camera, invalidate, getSpan, closeSplit, getB
   try {
     wheel = localStorage.getItem('customdj.controls') || wheel
   } catch {}
+  let anchor = null
   const speed = $('speed')
   try {
     speed.value = localStorage.getItem('customdj.speed') || '1'
@@ -178,6 +179,7 @@ export function navigation(canvas, camera, invalidate, getSpan, closeSplit, getB
   const get = () => cam.getSpherical(new T.Spherical(), true)
   const center = () => cam.getTarget(new V(), true)
   function rotate(da, de) {
+    anchor = null
     const s = get()
     mode = ''
     cam.smoothTime = 0.085
@@ -185,6 +187,7 @@ export function navigation(canvas, camera, invalidate, getSpan, closeSplit, getB
     invalidate()
   }
   function direct(x, y, z, a, e, d, immediate = false) {
+    anchor = null
     cam.smoothTime = 0.17
     const s = get(),
       theta = s.theta + Math.atan2(Math.sin(a - s.theta), Math.cos(a - s.theta))
@@ -211,15 +214,27 @@ export function navigation(canvas, camera, invalidate, getSpan, closeSplit, getB
       angled = view === 'angle',
       span = getSpan()
     if(getBounds){
-      const {width,depth,height}=getBounds()
+      const {width,depth,height,bounds}=getBounds()
       const elevation=angled?(w/h>1.52?.64:.79):e
       const azimuth=angled?(width>depth*1.6?-.355:-.435):a
       const at=height*.57,ca=Math.cos(azimuth),sa=Math.sin(azimuth),ce=Math.cos(elevation),se=Math.sin(elevation)
       let distance=100
       const verticalSpace=Math.max(.55,1-(h<450?106:166)/h)
-      for(const x of [-width/2,width/2])for(const z of [-depth/2-10,depth/2+14])for(const y of [-at,height+18-at]){
+      // The rear hood on a media player can project beyond the faceplate.
+      // Enclose it and other overhangs without moving the orbit centre.
+      const box = new T.Box3(new V(-width/2, 0, -depth/2-10), new V(width/2, height+18, depth/2+14))
+      if (bounds) box.union(bounds)
+      const {min, max} = box
+      for(const x of [min.x,max.x])for(const z of [min.z,max.z])for(const y of [min.y-at,max.y-at]){
         const u=ca*x-sa*z,v=ce*y-se*(sa*x+ca*z),toward=se*y+ce*(sa*x+ca*z)
         distance=Math.max(distance,toward+3.84*Math.max(Math.abs(u)/.91,Math.abs(v)*w/h/verticalSpace))
+      }
+      // An extra-wide window can require more than the original 6.5 m
+      // to see the entire panel. Keep room for zooming out after Fit.
+      if (surface) {
+        cam.maxDistance = Math.max(6500, distance * 1.5)
+        camera.far = Math.max(18000, cam.maxDistance + 2400)
+        camera.updateProjectionMatrix()
       }
       direct(0,at,0,azimuth,elevation,distance,immediate)
       return
@@ -280,6 +295,7 @@ export function navigation(canvas, camera, invalidate, getSpan, closeSplit, getB
     ]
   }
   function pan(dx, dy) {
+    anchor = null
     mode = ''
     const [right, up] = axes(),
       scale = get().radius / (1.92 * w)
@@ -292,19 +308,34 @@ export function navigation(canvas, camera, invalidate, getSpan, closeSplit, getB
     invalidate()
   }
   function zoom(f, clientX, clientY) {
+    if (!Number.isFinite(f) || f <= 0 || !w || !h) return
     const d = get().radius
-    const next = clamp(d / f, 53, Math.max(1970, distance(getSpan() * 1.2, 565) * 1.42))
+    const limit = surface ? cam.maxDistance : Math.max(1970, distance(getSpan() * 1.2, 565) * 1.42)
+    const next = clamp(d / f, cam.minDistance, limit)
+    if (clientX == null) anchor = null
     if (clientX != null && next !== d) {
       const rect = canvas.getBoundingClientRect(),
         [right, up] = axes()
       const dx = clientX - rect.left - w / 2,
         dy = clientY - rect.top - h / 2
-      // Anchor zoom on the cursor's ray through the current focus plane.
+      // Move both eye and orbit centre towards the same point on the
+      // visible mesh. In perspective this leaves its projection unchanged,
+      // including on a raised display viewed obliquely. Reuse one ray hit
+      // through an uninterrupted pinch instead of tracing every wheel event.
+      if (surface) {
+        const now = performance.now()
+        if (!anchor || now-anchor.time > 160 || Math.hypot(clientX-anchor.x,clientY-anchor.y) > 3)
+          anchor = { x: clientX, y: clientY, point: surface(clientX,clientY) }
+        anchor.time = now
+      }
       const scale = (d - next) / (1.92 * w)
       const p = center()
-        .addScaledVector(right, dx * scale)
-        .addScaledVector(up, -dy * scale)
-      p.clamp(new V(-getSpan() / 2 - 20, 0, -(getBounds?getBounds().depth/2+20:210)), new V(getSpan() / 2 + 20, 275, getBounds?getBounds().depth/2+20:210))
+      if (anchor?.point) p.lerp(anchor.point, 1-next/d)
+      else p.addScaledVector(right, dx * scale).addScaledVector(up, -dy * scale)
+      // Bound extrapolation into empty space. An inward zoom on a visible
+      // part is already bounded, including the upper layers of an explosion.
+      if (!anchor?.point || next > d)
+        p.clamp(new V(-getSpan() / 2 - 20, 0, -(getBounds?getBounds().depth/2+20:210)), new V(getSpan() / 2 + 20, 275, getBounds?getBounds().depth/2+20:210))
       cam.moveTo(p.x, p.y, p.z, animate())
     }
     mode = ''
@@ -345,6 +376,7 @@ export function navigation(canvas, camera, invalidate, getSpan, closeSplit, getB
     (e) => {
       e.preventDefault()
       nativePinch = 0
+      anchor = null
     },
     { passive: false },
   )
@@ -387,6 +419,7 @@ export function navigation(canvas, camera, invalidate, getSpan, closeSplit, getB
     }
   })
   function resize() {
+    anchor = null
     w = canvas.clientWidth
     h = canvas.clientHeight
     if (!w || !h) return

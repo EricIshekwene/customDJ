@@ -97,7 +97,9 @@ export function createStage(db,engine,api){
   $('explode').querySelector('span').textContent=v?'Assemble':'Explode'
   changed()
  }
- const nav=navigation(canvas,camera,invalidate,()=>d.width,()=>separate(false),()=>d)
+ let cameraDirty=true,bounds=null
+ const nav=navigation(canvas,camera,()=>{cameraDirty=true;invalidate()},()=>d.width,()=>separate(false),()=>({width:d.width,height:d.height,depth:d.depth,bounds}),
+   (clientX,clientY)=>intersection({clientX,clientY})?.point)
  const resize=()=>{
    if(!canvas.clientWidth||!canvas.clientHeight)return
    r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setSize(canvas.clientWidth,canvas.clientHeight,false);nav.resize();changed()
@@ -111,12 +113,14 @@ export function createStage(db,engine,api){
    const assets=await lib.load(next)
    if(index!==request)return false
    const candidate=assembly(next,assets,engine)
-   const domainChanged=d.id!==next.id||d.width!==next.width||d.depth!==next.depth
+   const domainChanged=d.id!==next.id||d.width!==next.width||d.depth!==next.depth||d.height!==next.height
    if(s){scene.remove(s.root);s.dispose()}
    s=candidate;d=next;lighting(d.look.light)
    // Keep the overhead softbox off the jog LCDs in the top camera.
    scene.environmentRotation.x=assets.has('ddj-flx10')||assets.has('xdj-az') ? .55 : 0
    scene.add(s.root);s.root.updateMatrixWorld(true)
+   // Cache the assembled envelope before the exploded view can move parts.
+   bounds=new T.Box3().setFromObject(s.root)
    lib.prune(assets);shadow(d)
    if(reset||domainChanged){split=0;nav.fit('angle',true)}
    changed()
@@ -129,7 +133,10 @@ export function createStage(db,engine,api){
   const dt=clamp((time-prev)/1000,0,.08);prev=time
   const running=engine.moving()
   if(!dirty&&!refresh&&!running&&!wasRunning)return
-  dirty=nav.update()
+  // Audio frames do not need to redraw the orientation cube or update
+  // camera state. Conversely, a camera move alone never alters a deck.
+  if(cameraDirty)cameraDirty=nav.update()
+  dirty=cameraDirty
   floor.visible=camera.position.y>=0
   if(!s)return
   if(split!==splitGoal){
@@ -137,9 +144,9 @@ export function createStage(db,engine,api){
    if(Math.abs(splitGoal-split)<.002||matchMedia('(prefers-reduced-motion:reduce)').matches)split=splitGoal
    dirty=true;r.shadowMap.needsUpdate=true
   }
-  s.tick(playing,split,dt)
+  if(refresh||running||wasRunning||s.animating||split!==s.lastSplit)s.tick(playing,split,dt)
   if(s.animating){dirty=true;r.shadowMap.needsUpdate=true}
-  if(refresh||time-last>48||running!==wasRunning){
+  if(refresh||running&&time-last>48||running!==wasRunning){
    s.screens.forEach(draw=>draw());api.update();last=time;refresh=false
   }
   wasRunning=running
@@ -161,24 +168,32 @@ export function createStage(db,engine,api){
    separate(true);return
   }
   if(kind==='display')return nav.focus(pos.x,pos.y+16,pos.z,-.06,1.4,136,118)
-  nav.focus(pos.x,pos.y+(front?0:jog?12:6),pos.z,angle[p.face]??-.23,front?.11:jog?1.14:1.02,Math.max(106,w*1.35,depth*.96),Math.max(79,depth*1.23,w*.6))
+  // Aim at the installed part. Tonearms and raised screen groups can sit
+  // far from their mounting datum. Keep the complete fader travel in frame.
+  const box=new T.Box3().setFromObject(item.o,true)
+  const center=box.getCenter(new V()),size=box.getSize(new V())
+  if(split||box.isEmpty())center.copy(pos).y+=front?0:jog?12:6
+  if(p.axis==='x')center.x=pos.x
+  if(p.axis==='y')center.z=pos.z
+  const span=Math.max(w,isSide(p)?size.z:size.x)
+  const height=Math.max(depth,front?size.y:size.z)
+  nav.focus(center.x,center.y,center.z,angle[p.face]??-.23,front?.11:jog?1.14:1.02,Math.max(65,span*1.39,height*.96),Math.max(56,height*1.34,span*.7))
  }
  const ray=new T.Raycaster(),hitPlane=new T.Plane(new V(0,1,0),0)
  function cursor(e){
    const b=canvas.getBoundingClientRect()
    ray.setFromCamera({x:2*(e.clientX-b.left)/b.width-1,y:1-2*(e.clientY-b.top)/b.height},camera)
  }
- function pick(e){
+ function intersection(e){
   if(!s)return
   cursor(e)
-  for(const {object} of ray.intersectObject(s.root,true)){
-   let slot
-   for(let o=object;o;o=o.parent){
-     if(!o.visible){slot=null;break}
-     if(o.userData.slot)slot=o.userData.slot
-   }
-   if(slot!==null)return s.parts.get(slot)
-  }
+  return ray.intersectObject(s.root,true).find(({object})=>{
+    for(let o=object;o;o=o.parent)if(!o.visible)return false
+    return true
+  })
+ }
+ function pick(e){
+  for(let o=intersection(e)?.object;o;o=o.parent)if(o.userData.slot)return s.parts.get(o.userData.slot)
  }
  function point(e,y){
   cursor(e);hitPlane.constant=-y
@@ -231,12 +246,13 @@ export function createStage(db,engine,api){
      const b=canvas.getBoundingClientRect()
      tip.hidden=false
      const role=bankRole(p.role,engine.banks)
-     tip.textContent=playing&&target?.pickup?'Tonearm · Drag to seek, click to start or stop':playing&&role?roles[role]+(role.includes('paddle_')?' · Hold or click':''):p.original.name||words(p.original.id)
+     tip.textContent=playing&&target?.pickup?'Tonearm · Drag to seek, click to start or stop':playing&&role?roles[role]+(role.includes('paddle_')?' · Hold or click':''):(p.src.name||words(p.src.id))+(role?'':' · Visual only')
      tip.style.left=clamp(e.clientX-b.left+15,5,b.width-tip.offsetWidth-6)+'px'
      tip.style.top=clamp(e.clientY-b.top+15,5,b.height-tip.offsetHeight-6)+'px'
    },330)
  }
  canvas.onpointerleave=clearTip
+ for(const name of ['wheel','gesturestart'])canvas.addEventListener(name,clearTip,{passive:true})
  canvas.oncontextmenu=e=>e.preventDefault()
  canvas.onpointerdown=e=>{
   clearTip()
@@ -263,7 +279,7 @@ export function createStage(db,engine,api){
   const interact=playing&&!nav.locked&&!e.altKey&&p
   const kind=pan?'pan':moving&&p&&(p.face==='top'||d.custom)&&!e.altKey&&!splitGoal?'move':interact?(target.pickup&&!role?'arm':role.endsWith('.jog')?'jog':role&&continuous(role)?'adjust':'press'):'orbit'
   const pos=target?.pos,hit=pos&&(kind==='move'?mountPoint(e,target):point(e,pos.y+(kind==='jog'?p.h:0)))
-  drag={target,kind,role,side,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,hit,moved:false,start:engine.value(role)}
+  drag={target,kind,role,side,focus:e.altKey&&kind==='orbit',x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,hit,moved:false,start:engine.value(role)}
   if(kind==='jog'){
     drag.angle=hit?Math.atan2(hit.z-pos.z,hit.x-pos.x):0;engine.grab(side);changed()
   }
@@ -343,7 +359,7 @@ export function createStage(db,engine,api){
  canvas.onpointerup=e=>{
   touches.delete(e.pointerId)
   if(!drag)return
-  const {kind,target,moved,role,held}=drag
+  const {kind,target,moved,role,held,focus}=drag
   if(kind==='move'&&moved){
    const pending=drag.pending
    cancel();if(pending)api.move(target.p.id,...pending);return
@@ -384,7 +400,7 @@ export function createStage(db,engine,api){
    const o=target.o
    o.position.copy(target.pos);o.translateY(-Math.min(.82,(target.p.h||2)*.32))
    clearTimeout(target.timer);target.timer=setTimeout(()=>{o.position.copy(target.pos);changed()},110)
-  }else if(target)api.select(target.p.id,false)
+  }else if(target)api.select(target.p.id,focus)
   else api.select(null)
  }
  canvas.addEventListener('dblclick',e=>{const part=pick(e);if(part&&(!playing||nav.locked)){e.stopImmediatePropagation();api.select(part.p.id,true)}},true)
