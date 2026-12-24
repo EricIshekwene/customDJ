@@ -1,10 +1,13 @@
 """Measure from a straight-on picture, for devices that have no to-scale drawing.
 
-  pic.py straight <picture> <out.png> --corners x,y,x,y,x,y,x,y --size 482.6x267.3 [--ppmm 8]
+  pic.py sheet <out.jpg> <picture> [<picture> ...] [--px 400]
+        a contact sheet with names and sizes, to look at many pictures at once.
+  pic.py straight <picture> <out.png> --corners x,y,x,y,x,y,x,y --size 482.6x267.3 [--ppmm 8] [--pad 6]
         lay one face flat. Corners in picture px: rear-left, rear-right, front-right, front-left as seen from above;
         for a front or rear face: top-left, top-right, bottom-right, bottom-left. Size: the face in mm.
-        Clean straight-on render: camera.py box prints the box; its four corners are the corners.
-  pic.py wall <packet folder> <picture> <cam.json> <out.png> --face front|rear|left|right|top [--level mm] [--ppmm 8]
+        Clean straight-on render: camera.py box prints the box; its four corners are the corners. --pad: mm kept round it (more
+        on a rear picture of a unit with tall parts, such as a tonearm).
+  pic.py wall <packet folder> <picture> <cam.json> <out.png> --face front|rear|left|right|top [--level mm] [--ppmm 8] [--pad 6]
         the same from an angled picture whose camera is solved: lays any side of the unit flat, so its printing, sockets, slots
         and screws can be read. --level: a plane that lies so many mm outside the wall (minus = inside). Then use grid, snap and
         show on it as usual; height and mirroring are set by themselves.
@@ -35,11 +38,30 @@ def info(p):
     return json.load(open(p + ".json"))
 
 
+def sheet(a):
+    px, files = int(opt(a, "--px", 400)), [f for i, f in enumerate(a[1:], 1) if f != "--px" and a[i - 1] != "--px"]
+    tiles = []
+    for f in files:
+        im = read(f)
+        k = min(px / im.shape[1], px / im.shape[0])
+        t = np.full((px + 18, px, 3), 255, np.uint8)
+        small = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)[:px, :px]
+        t[18 : 18 + small.shape[0], : small.shape[1]] = small
+        words = f"{os.path.basename(f)[-int(px / 11) :]} {im.shape[1]}x{im.shape[0]}"
+        cv2.putText(t, words, (2, 13), 0, 0.42, (0, 0, 220), 1, cv2.LINE_AA)
+        tiles.append(t)
+    n = max(1, 1600 // px)
+    tiles += [np.full_like(tiles[0], 255)] * (-len(tiles) % n)
+    o = np.vstack([np.hstack(tiles[i : i + n]) for i in range(0, len(tiles), n)])
+    cv2.imwrite(a[0], o, [1, 88])
+    print(f"{a[0]}: {len(files)} pictures, {o.shape[1]} x {o.shape[0]}")
+
+
 def straight(a):
     im = read(a[0])
     C = np.array(list(map(float, opt(a, "--corners").split(","))), np.float32).reshape(4, 2)
     W, D = map(float, opt(a, "--size").lower().split("x"))
-    pad = 6
+    pad = float(opt(a, "--pad", 6))
     side = float(max(np.linalg.norm(C[1] - C[0]), np.linalg.norm(C[2] - C[3])))
     k = float(opt(a, "--ppmm", 0)) or min(12, max(4, 1.6 * side / W))
     T = np.array([[0, 0], [W, 0], [W, D], [0, D]], np.float32) * k + pad * k
@@ -92,7 +114,7 @@ def wall(a):
         right=lambda u, v: (W + level, D - u, H - v),
         top=lambda u, v: (u, v, H + level),
     )[face]
-    pad = 6
+    pad = float(opt(a, "--pad", 6))
     corners = [(-pad, -pad), (across + pad, -pad), (across + pad, tall + pad), (-pad, tall + pad)]
     there = np.array([px(*at(u, v)) for u, v in corners], np.float32)
     side = max(np.linalg.norm(there[1] - there[0]), np.linalg.norm(there[2] - there[3])) / (across + 2 * pad)
@@ -135,7 +157,8 @@ def grid(a):
         b = [cx - s / 2, cy - s / 3, cx + s / 2, cy + s / 3]
     else:
         b = [-4, lo - 4, W + 4, lo + D + 4]
-    b = [max(-5, b[0]), max(lo - 5, b[1]), min(W + 5, b[2]), min(lo + D + 5, b[3])]
+    m = d["pad_mm"] - 1
+    b = [max(-m, b[0]), max(lo - m, b[1]), min(W + m, b[2]), min(lo + D + m, b[3])]
     step = float(opt(a, "--step", 5 if b[2] - b[0] <= 130 else 10 if b[2] - b[0] <= 300 else 20))
     xs, ys = sorted((X(b[0]), X(b[2]))), sorted((Y(b[1]), Y(b[3])))
     c = im[max(0, int(ys[0])) : int(ys[1]), max(0, int(xs[0])) : int(xs[1])]
@@ -525,7 +548,7 @@ def snap(a):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    f = dict(straight=straight, wall=wall, grid=grid, snap=snap, show=show).get(a[0] if a else "")
+    f = dict(sheet=sheet, straight=straight, wall=wall, grid=grid, snap=snap, show=show).get(a[0] if a else "")
     if not f or len(a) < 3:
         raise SystemExit(__doc__)
     f(a[1:])

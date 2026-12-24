@@ -133,6 +133,33 @@ def views(pdf, page, gap=6):
             )
 
 
+def edge_lines(raw, bx):
+    """The outer edge is often drawn as loose lines round the largest closed outline. Take those when they are there on three sides."""
+    wide, deep = bx[2] - bx[0], bx[3] - bx[1]
+    out = list(bx)
+    for q in raw:
+        (x0, y0), (x1, y1) = q["lo"], q["hi"]
+        if x1 - x0 < 0.01 * wide and y1 - y0 > 0.45 * deep and y0 > bx[1] - 0.04 * deep and y1 < bx[3] + 0.04 * deep:
+            if bx[0] - 0.04 * wide < x0 < out[0]:
+                out[0] = x0
+            if bx[2] + 0.04 * wide > x1 > out[2]:
+                out[2] = x1
+        if y1 - y0 < 0.01 * deep and x1 - x0 > 0.45 * wide and x0 > bx[0] - 0.04 * wide and x1 < bx[2] + 0.04 * wide:
+            if bx[1] - 0.04 * deep < y0 < out[1]:
+                out[1] = y0
+            if bx[3] + 0.04 * deep > y1 > out[3]:
+                out[3] = y1
+    moved = [abs(a - b) > 0.002 * wide for a, b in zip(out, bx)]
+    if not any(moved):
+        return bx
+    text = ",".join(f"{v:.2f}" for v in out)
+    if sum(moved) >= 3:
+        print(f"the outer edge lines are the body: {text} pt (the largest closed outline lies inside them)")
+        return out
+    print(f"NOTE long lines lie outside the largest closed outline; if they are the real edge, give --body {text}")
+    return bx
+
+
 def read(a):
     pdf, page, out = a[0], int(a[1]), a[2]
     clip = nums(opt(a, "--clip"))
@@ -165,7 +192,7 @@ def read(a):
         bx = nums(opt(a, "--body"))
     else:
         big = max((q for q in raw if q["closed"]), key=lambda q: np.prod(q["hi"] - q["lo"]))
-        bx = [*big["lo"], *big["hi"]]
+        bx = edge_lines(raw, [*big["lo"], *big["hi"]])
     k = W / (bx[2] - bx[0])
     mirror = "--mirror" in a
     bottom = "--origin-bottom" in a

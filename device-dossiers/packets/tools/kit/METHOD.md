@@ -63,6 +63,8 @@ Take the place of a knob from its base ring, not from its cap.
 
 Copy `template_packet.py` to `<packet>/tools/packet.py` and fill it in (example with all details:
 `packets/pioneer-dj-ddj-sb3/tools/packet.py`). Run it with `python3 tools/packet.py`.
+- `SHAPES.md` lists every word for shapes, places and printing. A piece is only finished when its real shape is
+  described there: a headshell, an arm bracket or a hinge out of `solids`, never a plain box in its place.
 - Declare **every different physical piece once** with `P.part`: case halves, top plate, end cheeks, feet, visible screws, every kind of
   knob, key, pad, cap, jog parts (rim, plate, ring, display), lens, grille, socket, handle, tonearm parts. Each needs size, dims,
   material, colour (hex read off a picture), finish, light, motion, build steps, and at least two online references that show it.
@@ -100,12 +102,29 @@ Copy `template_packet.py` to `<packet>/tools/packet.py` and fill it in (example 
   $R/overlays/assembly.jpg` puts the unit together in Blender from your two files alone (10 seconds) and lays it over the maker's picture:
   our unit, the picture, both mixed. Look at it. Everything that floats, overlaps, is missing, has the wrong colour or height is an error
   in the packet. Fix it and run it again until the mixed picture is sharp.
+- **Two pictures at once.** With two solved cameras `$K/camera.py meet <packet> marks.json` turns the same mark in both pictures into x, y
+  and z, without any drawing: printed letters and dots to 0.05 mm (`"spot": 7`), corners read by eye to 0.1 to 0.2 mm. `$K/camera.py look
+  <packet> <camera.json> <picture> <x,y,z> out.jpg` enlarges a place with the picture's pixel numbers on it, to read the marks from. One
+  picture and one known number (`"z": 87.0`, `"y": 352`, `"round": [x, y, r]`) work too. This is the way to every piece that the manual draws
+  too simply or leaves out: hinges, brackets, arm rests, levers, raised marks. On the PLX-500 it also showed that the printed face lies
+  0.5 mm lower than the rim that the side drawing shows. Do it first with ten printed letters spread over the panel: if they do not come
+  out at the height of the top face, the camera or that height is wrong.
 - Compare totals with published sizes: `P.check`, at least three.
 
 ### 6. Finish
 
-`check_packet.py` must say OK. Fix each WARN or answer it in `P.gaps`. Stop when the check passes, the overlays fit and a further search brings nothing new;
+`check_packet.py` must say OK (it also wants a reason in `P.gaps` for every side without a picture). Fix each WARN or answer it in `P.gaps`. Stop when the check passes, the overlays fit and a further search brings nothing new;
 do not polish beyond the tolerance of the source.
+
+## Turntables
+
+Copy `packets/pioneer-dj-plx-500/tools/packet.py`. What was special there:
+- Strobe dots: count them per row, write them as `dots` in the platter's profile (radius, count, size, lean of the edge), then
+  `$K/camera.py dots` finds hundreds of them in any angled picture and solves its camera to 0.05 mm from six rough hand marks.
+- The tonearm is about 25 pieces: height ring, base, bearing seat, bracket, gimbal, body, tube, lock nut, headshell, cartridge, stylus, screws,
+  lead wires, rear shaft, weight, pressure ring, anti-skating dial, height lock, rest, clamp, lifter with its lever. Place each with `axis=` or
+  `rot=`; the arm lies in its rest. Then name the studio's controls with `P.control_of`.
+- Published numbers that must agree: effective length, overhang, platter diameter, total height with the cover closed.
 
 ## Where makers keep things
 
@@ -121,6 +140,8 @@ do not polish beyond the tolerance of the source.
 - **Behringer**: the product page has one picture per side (Top, Left, Right, Rear) on cdn-media.empowertribe.com. **Novation**: 2,400 px top,
   front, rear and bottom pictures on the product page (cdn11.bigcommerce.com). **Omnitronic**: `steinigke.de`, pictures up to 7,640 px. **Used
   units**: reverb.com (rvb-img.reverb.com) and ebay.com (i.ebayimg.com, `s-l1600.jpg` is the large size) show real wear, ends and bottoms.
+  auctions.yahoo.co.jp keeps closed auctions with about ten photos per unit: search the model name with the word 中古 and read the page with
+  WebFetch.
   Try `fetch.py get`; where a host is still closed the link is kept.
 - Refused from here (keep links only): support.alphatheta.com, support.pioneerdj.com, elektrotanya.com, www.native-instruments.com,
   www.hercules.com, www.manualslib.com, manualzz.com, www.thomann.de. The hosts that are open are listed in `HOSTS.md`.

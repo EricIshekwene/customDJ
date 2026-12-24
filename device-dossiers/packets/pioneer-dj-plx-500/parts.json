@@ -1,0 +1,4094 @@
+{
+ "schema": "parts/2.0",
+ "id": "pioneer-dj-plx-500",
+ "units": "mm",
+ "generated": "2026-12-24",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Case",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 450.0, "c": "pub", "src": "M16"},
+    "d": {"v": 352.0, "c": "drw", "src": "M8", "tol": 0.2, "how": "outline of the top view"},
+    "h": {"v": 48.0, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 39.5 to 87.5"}
+   },
+   "dims": {
+    "corner_r": {"v": 6.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "top_corner_r": {"v": 4.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "top_bevel_run": {"v": 2.05, "c": "drw", "src": "M9", "tol": 0.2},
+    "top_bevel_rise": {"v": 2.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "bottom_bevel_run": {"v": 3.2, "c": "drw", "src": "M9", "tol": 0.2},
+    "bottom_bevel_rise": {"v": 1.95, "c": "drw", "src": "M9", "tol": 0.2},
+    "pocket_w": {"v": 443.48, "c": "drw", "src": "M8", "tol": 0.2, "how": "groove line 3.26 inside the edge"},
+    "pocket_d": {"v": 345.48, "c": "drw", "src": "M8", "tol": 0.2, "how": "groove line 3.26 inside the edge"},
+    "pocket_depth": {"v": 2.5, "c": "est", "src": null, "tol": 0.7, "how": "the plate is about 2.0 thick and lies 0.5 below the rim"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[3.2, 0], [1.15, 1.95], [0, 2.1], [0, 46.0], [2.05, 48.0]], "w": 450, "d": 352, "r": 6},
+     {"box": [443.48, 345.48, 10], "r": 3.2, "at": [0, 0, 45.5], "cut": true},
+     {"box": [436.0, 338.0, 60], "r": 2, "at": [0, 0, -5], "cut": true},
+     {"box": [52.6, 6, 21.6], "r": 0.2, "at": [77.5, -175.0, 13.2], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.2
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#101011",
+   "finish": "fine satin paint; the bevel round the top is a little glossier",
+   "detail": [
+    "A straight box with 6 mm corners and a 2 mm bevel round the top edge and a softer one below.",
+    "The top plate is let in, a dark groove 0.74 mm wide runs round it.",
+    "The rear wall has an opening for the socket panel and carries the two hinge holders.",
+    "It is a frame: hollow inside, open at the top under the top plate and closed below by the lower chassis (walls of 7 mm are an estimate)."
+   ],
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline and groove",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "rear view with bevels",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "side view with bevels",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "front corner with the bright bevel",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "WHERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/0b8ad3a173d749f8b2a1ae00ad44106f/E4F9B377-3513-433B-A2AD-985DFD560087.png",
+     "shows": "the same in white",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Rounded box with the bevels of the profile.", "Cut the pocket for the top plate and the opening for the socket panel."],
+   "unknown": ["wall thickness and ribs inside"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 442.0, "c": "drw", "src": "M8", "tol": 0.2, "how": "inner groove line 4.0 inside the edge"},
+    "d": {"v": 344.0, "c": "drw", "src": "M8", "tol": 0.2, "how": "inner groove line 4.0 inside the edge"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded plate"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.0, "c": "drw", "src": "M8", "tol": 0.5},
+    "gap_w": {"v": 0.74, "c": "drw", "src": "M8", "tol": 0.2, "how": "groove lines 3.26 and 4.0 inside the edge"},
+    "top_below_rim": {"v": 0.5, "c": "photo", "src": "FRONT+HERO", "tol": 0.1, "how": "printed letters at 87.0, rim at 87.5"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#19191a",
+   "finish": "fine satin paint, printing light grey",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline and every opening",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1148/57096a50-3d4f-4e83-97d5-6cb77eeb4499/plx-500_1.png",
+     "shows": "printing and colours",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "the groove round it on the white unit",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Flat plate.", "Cut one opening for every control from assembly.json."],
+   "unknown": ["true thickness"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "lower_chassis",
+   "name": "Lower chassis",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 439.2, "c": "drw", "src": "M8", "tol": 0.2},
+    "d": {"v": 341.2, "c": "drw", "src": "M8", "tol": 0.2},
+    "h": {"v": 27.5, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 12.0 under the power inlet to 39.5"}
+   },
+   "dims": {
+    "boss_dia_bottom": {"v": 65.5, "c": "drw", "src": "M9", "tol": 0.2},
+    "boss_dia_low": {"v": 67.78, "c": "drw", "src": "M9", "tol": 0.2},
+    "boss_dia_top": {"v": 70.26, "c": "drw", "src": "M9", "tol": 0.2},
+    "boss_bottom_z": {"v": 19.7, "c": "drw", "src": "M9", "tol": 0.2},
+    "belly_z": {"v": 30.5, "c": "drw", "src": "M9", "tol": 0.2},
+    "tray_z": {"v": 19.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "tray_x0": {"v": 121.5, "c": "drw", "src": "M9", "tol": 0.2},
+    "tray_x1": {"v": 360.5, "c": "drw", "src": "M9", "tol": 0.2},
+    "tray_y0": {"v": 84.0, "c": "drw", "src": "M11", "tol": 1},
+    "tray_y1": {"v": 269.0, "c": "drw", "src": "M11", "tol": 1},
+    "cable_plate_z": {"v": 18.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "inlet_box_x0": {"v": 77.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "inlet_box_x1": {"v": 126.6, "c": "drw", "src": "M9", "tol": 0.2},
+    "inlet_box_z": {"v": 12.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "inlet_box_y1": {"v": 97.6, "c": "drw", "src": "M11", "tol": 0.2},
+    "inlet_box_y0": {"v": 38.0, "c": "est", "src": null, "tol": 12, "how": "its front lies behind the feet in the side view"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "12.0 above the desk",
+    "solids": [
+     {"inset": [[13.3, 0], [10.4, 0.55], [8.2, 1.9], [6.5, 4.0], [5.5, 6.6], [5.4, 7.44], [5.4, 9.0]], "w": 450, "d": 352, "r": 30, "at": [0, 0, 18.5]},
+     {"rz": [[0, 7.7], [32.75, 7.7], [33.89, 9.67], [35.13, 27.5], [0, 27.5]], "at": [-186.42, -137.42, 0]},
+     {"rz": [[0, 7.7], [32.75, 7.7], [33.89, 9.67], [35.13, 27.5], [0, 27.5]], "at": [-186.42, 137.42, 0]},
+     {"rz": [[0, 7.7], [32.75, 7.7], [33.89, 9.67], [35.13, 27.5], [0, 27.5]], "at": [186.42, -137.42, 0]},
+     {"rz": [[0, 7.7], [32.75, 7.7], [33.89, 9.67], [35.13, 27.5], [0, 27.5]], "at": [186.42, 137.42, 0]},
+     {"inset": [[7.6, 0], [6.4, 0.4], [5.6, 1.4], [0, 11.5]], "w": 251.8, "d": 197.8, "r": 10, "at": [20.5, 0.5, 7.0]},
+     {"box": [62, 153, 1.2], "r": 1.5, "at": [70.0, -1.5, 6.0]},
+     {"inset": [[2.2, 0], [0.9, 0.9], [0, 18.5]], "w": 51.8, "d": 61.4, "r": 4, "at": [-123.2, -108.2, 0]}
+    ],
+    "c": "drw",
+    "src": "M9+M11",
+    "tol": 0.3
+   },
+   "look": {"type": "chassis"},
+   "material": "moulded resin (est)",
+   "colour": "#1c1c1d",
+   "finish": "fine grain, matt",
+   "detail": [
+    "Four round blocks over the feet run into a flat belly with rounded lower edges.",
+    "Under the belly a shallow tray covers motor and electronics; the fixed audio cable leaves it at x 268.",
+    "The power inlet sits in a box of its own that hangs lowest of all."
+   ],
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "rear view: blocks, belly, tray, inlet box",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "side view: the same along the depth",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    },
+    {
+     "source": "WREAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/5b6d935e788f4157ba47d67cf2857e42/B7B2730A-52EF-463C-BEB6-8B1E0DCC7948.png",
+     "shows": "every step shaded",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "grain and round block over the foot",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Belly slab with a rounded lower edge.", "Four round blocks.", "Tray, cable plate and inlet box below."],
+   "unknown": ["plan of the underside: no picture from below was found", "screws, vents and rating label"],
+   "used_for": ["lower"]
+  },
+  {
+   "id": "foot_neck",
+   "name": "Foot, neck",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 49.6, "c": "drw", "src": "M9", "tol": 0.2}, "h": {"v": 6.0, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 13.7 to 19.7"}},
+   "dims": {"top_dia": {"v": 48.7, "c": "drw", "src": "M9", "tol": 0.2}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [24.8, 0], [24.35, 6.0], [0, 6.0]], "c": "drw", "src": "M9", "tol": 0.2},
+   "look": {"type": "foot"},
+   "material": "metal",
+   "colour": "#8a8a8c",
+   "finish": "turned metal",
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "neck",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "WREAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/5b6d935e788f4157ba47d67cf2857e42/B7B2730A-52EF-463C-BEB6-8B1E0DCC7948.png",
+     "shows": "neck between ring and block",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["foot_rl.neck", "foot_rr.neck", "foot_fl.neck", "foot_fr.neck"]
+  },
+  {
+   "id": "foot",
+   "name": "Foot ring",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 68.0, "c": "drw", "src": "M9", "tol": 0.2}, "h": {"v": 12.2, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 1.5 to 13.7"}},
+   "dims": {
+    "groove_z": {"v": 11.9, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "fine dark line under the upper bevel"},
+    "edge_dia": {"v": 65.3, "c": "drw", "src": "M9", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, 0], [32.65, 0], [33.5, 1.5], [34.0, 2.1], [34.0, 9.8], [33.75, 9.95], [33.75, 10.2], [34.0, 10.35], [33.5, 10.7], [32.65, 12.2], [0, 12.2]],
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.2
+   },
+   "look": {"type": "foot"},
+   "material": "aluminium",
+   "colour": "#c9c9cb",
+   "finish": "bright turned metal",
+   "detail": ["Bevelled at the top and bottom; one fine dark groove just under the upper bevel.", "The feet turn to level the unit."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline from the side",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "bright ring with its groove",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "WREAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/5b6d935e788f4157ba47d67cf2857e42/B7B2730A-52EF-463C-BEB6-8B1E0DCC7948.png",
+     "shows": "reflections",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "unknown": ["thread and travel"],
+   "used_for": ["foot_rl", "foot_rr", "foot_fl", "foot_fr"]
+  },
+  {
+   "id": "foot_pad",
+   "name": "Foot pad",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 39.5, "c": "drw", "src": "M9", "tol": 0.2}, "h": {"v": 1.5, "c": "drw", "src": "M9", "tol": 0.2}},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#4a4a4b",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "pad under the ring",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "WREAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/5b6d935e788f4157ba47d67cf2857e42/B7B2730A-52EF-463C-BEB6-8B1E0DCC7948.png",
+     "shows": "grey edge under the ring",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Flat disc."],
+   "used_for": ["foot_rl.pad", "foot_rr.pad", "foot_fl.pad", "foot_fr.pad"]
+  },
+  {
+   "id": "hinge_holder",
+   "name": "Hinge holder",
+   "kind": "hinge",
+   "count": 2,
+   "size": {
+    "w": {"v": 53.6, "c": "drw", "src": "M9", "tol": 0.2},
+    "hgt": {"v": 41.5, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 44.0 to 85.5"},
+    "protrude": {"v": 15.2, "c": "drw", "src": "M8", "tol": 0.2, "how": "the socket stands out furthest"}
+   },
+   "dims": {
+    "pad_thick": {"v": 1.6, "c": "drw", "src": "M8", "tol": 0.2},
+    "pad_w_bottom": {"v": 49.4, "c": "drw", "src": "M9", "tol": 0.2},
+    "holder_w": {"v": 47.6, "c": "drw", "src": "M9", "tol": 0.2},
+    "holder_z0": {"v": 46.5, "c": "drw", "src": "M9", "tol": 0.2},
+    "holder_z1": {"v": 74.5, "c": "drw", "src": "M9", "tol": 0.2},
+    "holder_protrude": {"v": 8.6, "c": "drw", "src": "M8", "tol": 0.2},
+    "socket_w": {"v": 19.5, "c": "drw", "src": "M9", "tol": 0.2},
+    "socket_open_w": {"v": 15.5, "c": "drw", "src": "M9", "tol": 0.2},
+    "socket_floor_z": {"v": 51.4, "c": "drw", "src": "M9", "tol": 0.2},
+    "seat_dia": {"v": 6.0, "c": "drw", "src": "M9", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall; the point is x and z 65.0",
+    "solids": [
+     {"xy": [[-26.8, -20.5], [26.8, -20.5], [24.7, 21.0], [-24.7, 21.0]], "h": 1.6},
+     {"xy": [[-23.8, -9.5], [23.8, -9.5], [23.8, 18.5], [-23.8, 18.5]], "h": 5.5, "at": [0, 0, 1.6]},
+     {"xy": [[-19.4, -9.5], [19.4, -9.5], [19.4, 18.5], [-19.4, 18.5]], "h": 1.5, "at": [0, 0, 7.1]},
+     {"xy": [[-9.75, -9.5], [9.75, -9.5], [9.75, 18.5], [-9.75, 18.5]], "h": 6.6, "at": [0, 0, 8.6]},
+     {"box": [15.5, 30, 5.5], "at": [0, -1.4, 8.5], "cut": true},
+     {"cyl": [6.0, 3], "at": [-16.5, -3.4, 5.6], "cut": true},
+     {"cyl": [6.0, 3], "at": [-16.5, 9.0, 5.6], "cut": true},
+     {"cyl": [6.0, 3], "at": [16.5, -3.4, 5.6], "cut": true},
+     {"cyl": [6.0, 3], "at": [16.5, 9.0, 5.6], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M9+M8",
+    "tol": 0.3
+   },
+   "look": {"type": "hinge"},
+   "material": "plastic",
+   "colour": "#0f0f10",
+   "finish": "satin black",
+   "detail": ["A flat pad on the wall, a holder with four screws, and in the middle a deep socket open at the top; the hinge arm of the dust cover drops into it."],
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "front of it with four screws",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "how far it stands out",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "WREAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/5b6d935e788f4157ba47d67cf2857e42/B7B2730A-52EF-463C-BEB6-8B1E0DCC7948.png",
+     "shows": "black holder on the white unit",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    },
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "the hinge is pushed in from above",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Pad, holder and socket from the solids of the profile.", "Cut the socket from above and the four screw seats."],
+   "unknown": ["depth of the socket below the visible floor"],
+   "used_for": ["hinge_l", "hinge_r"]
+  },
+  {
+   "id": "hinge_screw",
+   "name": "Screw of the hinge holder",
+   "kind": "screw",
+   "count": 8,
+   "size": {"dia": {"v": 5.0, "c": "drw", "src": "M9", "tol": 0.2}, "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}},
+   "dims": {"cross_w": {"v": 2.9, "c": "photo", "src": "WREAR", "tol": 0.3, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1a1a1b",
+   "finish": "black",
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "eight heads",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "WREAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/5b6d935e788f4157ba47d67cf2857e42/B7B2730A-52EF-463C-BEB6-8B1E0DCC7948.png",
+     "shows": "cross recess",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Pan head with a cross recess in its 6.0 mm seat."],
+   "unknown": ["thread length"],
+   "used_for": ["hinge_l.screw_1", "hinge_l.screw_2", "hinge_l.screw_3", "hinge_l.screw_4", "hinge_r.screw_1", "hinge_r.screw_2", "hinge_r.screw_3", "hinge_r.screw_4"]
+  },
+  {
+   "id": "rear_panel",
+   "name": "Socket panel",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 52.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "d": {"v": 21.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "usual sheet"}
+   },
+   "dims": {"corner_r": {"v": 1.0, "c": "drw", "src": "M9", "tol": 0.2}, "sunk": {"v": 0.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "thin bright edge round it"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [[-26, -9.5], [-25, -10.5], [25, -10.5], [26, -9.5], [26, 9.5], [25, 10.5], [-25, 10.5], [-26, 9.5]],
+      "holes": [[[-15.0, -1.5], [-9.0, -1.5], [-9.0, 3.0], [-15.0, 3.0]], [[5.5, -4.3], [7.0, -4.3], [17.0, -4.3], [18.5, -2.5], [18.5, 7.69], [5.5, 7.69]]],
+      "h": 1.6
+     }
+    ],
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.2
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet (est)",
+   "colour": "#1d1d1e",
+   "finish": "black, fine grain, printing light grey",
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline and openings",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1151/ad81ab45-794c-4b89-ba05-9aceb94164f6/plx-500_4.png",
+     "shows": "black version",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "WREAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/5b6d935e788f4157ba47d67cf2857e42/B7B2730A-52EF-463C-BEB6-8B1E0DCC7948.png",
+     "shows": "on the white unit",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Sheet with two openings, let into the rear wall."],
+   "used_for": ["rear.panel"]
+  },
+  {
+   "id": "phono_switch",
+   "name": "PHONO/LINE switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 6.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "hgt": {"v": 4.5, "c": "drw", "src": "M9", "tol": 0.2},
+    "protrude": {"v": 0.9, "c": "est", "src": null, "tol": 0.6, "how": "knob stays inside or just outside the sheet"}
+   },
+   "dims": {
+    "knob_w": {"v": 2.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "knob_h": {"v": 3.5, "c": "drw", "src": "M9", "tol": 0.2},
+    "travel": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "usual slide switch"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [6.0, 4.5, 0.5], "colour": "#060606"},
+     {"box": [2.0, 3.5, 1.4], "at": [-1.0, 0, 0.4], "colour": "#2c2c2d"},
+     {"box": [0.25, 3.3, 0.1], "at": [-1.55, 0, 1.75], "colour": "#8f8f90"},
+     {"box": [0.25, 3.3, 0.1], "at": [-1.0, 0, 1.75], "colour": "#8f8f90"},
+     {"box": [0.25, 3.3, 0.1], "at": [-0.45, 0, 1.75], "colour": "#8f8f90"}
+    ],
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.2
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "plastic",
+   "colour": "#2c2c2d",
+   "finish": "black, ribbed knob",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "usual slide switch"}, "positions": ["PHONO", "LINE"]},
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "opening and knob",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1151/ad81ab45-794c-4b89-ba05-9aceb94164f6/plx-500_4.png",
+     "shows": "ribbed knob",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Dark opening, small ribbed knob."],
+   "used_for": ["rear.phono_line"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.9, "c": "drw", "src": "M9", "tol": 0.2},
+    "hgt": {"v": 8.2, "c": "drw", "src": "M9", "tol": 0.2},
+    "recess": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "shell ends just inside the sheet"}
+   },
+   "dims": {
+    "plate_w": {"v": 13.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "plate_h": {"v": 12.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "tongue_w": {"v": 5.6, "c": "drw", "src": "M9", "tol": 0.2},
+    "tongue_h": {"v": 3.1, "c": "drw", "src": "M9", "tol": 0.2}
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, light tongue",
+   "colour": "#b4b4b6",
+   "finish": "plated",
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "plate, shell and tongue",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1151/ad81ab45-794c-4b89-ba05-9aceb94164f6/plx-500_4.png",
+     "shows": "gold contacts and light tongue",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Use the shared USB-B socket."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "panel_screw",
+   "name": "Screw of the socket panel",
+   "kind": "screw",
+   "count": 1,
+   "size": {"dia": {"v": 4.5, "c": "drw", "src": "M9", "tol": 0.2}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}},
+   "dims": {"cross_w": {"v": 2.4, "c": "photo", "src": "WREAR", "tol": 0.3, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1a1a1b",
+   "finish": "black",
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "head",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "WREAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/5b6d935e788f4157ba47d67cf2857e42/B7B2730A-52EF-463C-BEB6-8B1E0DCC7948.png",
+     "shows": "cross recess",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "unknown": ["thread length"],
+   "used_for": ["rear.panel_screw"]
+  },
+  {
+   "id": "ac_inlet",
+   "name": "Power inlet, 2 pins",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "hgt": {"v": 8.5, "c": "drw", "src": "M9", "tol": 0.2},
+    "recess": {"v": 9.0, "c": "est", "src": null, "tol": 2, "how": "standard inlet"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.8, "c": "drw", "src": "M9", "tol": 0.2},
+    "opening_h": {"v": 13.1, "c": "drw", "src": "M9", "tol": 0.2},
+    "pin_dia": {"v": 2.4, "c": "drw", "src": "M9", "tol": 0.2},
+    "pin_pitch": {"v": 8.6, "c": "drw", "src": "M9", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [20.4, 12.8, 1.2], "r": 1.8, "colour": "#1b1b1c"},
+     {"cyl": [7.6, 3], "at": [-3.9, 0, 0.2], "cut": true},
+     {"cyl": [7.6, 3], "at": [3.9, 0, 0.2], "cut": true},
+     {"cyl": [2.4, 0.9], "at": [-4.3, 0, 0.2], "colour": "#d9d9da", "metal": true},
+     {"cyl": [2.4, 0.9], "at": [4.3, 0, 0.2], "colour": "#d9d9da", "metal": true}
+    ],
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.2
+   },
+   "look": {"type": "socket", "style": "iec_c8"},
+   "material": "black plastic, metal pins",
+   "colour": "#1b1b1c",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "opening, body and two pins",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "WREAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/5b6d935e788f4157ba47d67cf2857e42/B7B2730A-52EF-463C-BEB6-8B1E0DCC7948.png",
+     "shows": "figure-8 recess",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Use the shared IEC C8 inlet (figure 8 with two pins)."],
+   "standard_part": "iec-c8-inlet",
+   "used_for": ["rear.ac_in"]
+  },
+  {
+   "id": "audio_cable",
+   "name": "Fixed audio cable with two RCA plugs",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "dia": {"v": 4.4, "c": "photo", "src": "WREAR", "tol": 0.5, "how": "one of the two cores, laid beside the feet"},
+    "length": {"v": 1000.0, "c": "est", "src": null, "tol": 300, "how": "usual length; the manual does not give it"}
+   },
+   "dims": {
+    "plug_len": {"v": 33.0, "c": "photo", "src": "WREAR", "tol": 2, "how": "grip and barrel"},
+    "plug_dia": {"v": 9.3, "c": "photo", "src": "WREAR", "tol": 0.6, "how": "widest part of the grip"},
+    "pin_len": {"v": 8.6, "c": "photo", "src": "WREAR", "tol": 0.8, "how": "gold pin"},
+    "pin_dia": {"v": 3.2, "c": "photo", "src": "WREAR", "tol": 0.3, "how": "gold pin"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "desk; the point is where the cable leaves the tray",
+    "solids": [
+     {"path": [[0, 0, 18], [0, -3, 12], [-3, -14, 6], [-12, -34, 2.6], [-40, -60, 2.4], [-150, -62, 2.4]], "dia": 4.4},
+     {"path": [[0, 0, 18], [0, 3, 12], [-1, -10, 6], [-8, -30, 2.6], [-38, -55, 2.4], [-150, -57.4, 2.4]], "dia": 4.4},
+     {"rz": [[0, 0], [2.6, 0], [3.9, 3], [3.9, 14], [4.65, 18], [4.65, 26], [4.2, 27], [0, 27]], "at": [-150, -65.0, 4.7], "axis": [-1, 0, 0], "colour": "#b3203a"},
+     {"rz": [[0, 0], [2.6, 0], [3.9, 3], [3.9, 14], [4.65, 18], [4.65, 26], [4.2, 27], [0, 27]], "at": [-150, -54.4, 4.7], "axis": [-1, 0, 0], "colour": "#e4e4e4"},
+     {
+      "rz": [[0, 0], [4.15, 0], [4.15, 6.0], [1.6, 6.0], [1.6, 13.4], [0.8, 14.6], [0, 14.6]],
+      "at": [-177, -65.0, 4.7],
+      "axis": [-1, 0, 0],
+      "colour": "#d8b050",
+      "metal": true
+     },
+     {
+      "rz": [[0, 0], [4.15, 0], [4.15, 6.0], [1.6, 6.0], [1.6, 13.4], [0.8, 14.6], [0, 14.6]],
+      "at": [-177, -54.4, 4.7],
+      "axis": [-1, 0, 0],
+      "colour": "#d8b050",
+      "metal": true
+     }
+    ],
+    "c": "photo",
+    "src": "WREAR",
+    "tol": 3
+   },
+   "look": {"type": "cable"},
+   "material": "black twin cable, red and white grips, gilt plugs",
+   "colour": "#141415",
+   "finish": "satin",
+   "detail": ["It is fixed to the unit and leaves the tray below at x 268.", "Red and white grips with ribs, gilt barrels and pins."],
+   "references": [
+    {
+     "source": "WREAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/5b6d935e788f4157ba47d67cf2857e42/B7B2730A-52EF-463C-BEB6-8B1E0DCC7948.png",
+     "shows": "coil, both plugs",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1151/ad81ab45-794c-4b89-ba05-9aceb94164f6/plx-500_4.png",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "named in the list of parts",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Two round cores side by side; lay them behind the unit.", "Leave it out when the stand hides it."],
+   "unknown": ["length", "exact point where it leaves the tray along the depth"],
+   "used_for": ["audio_cable"]
+  },
+  {
+   "id": "platter",
+   "name": "Platter",
+   "kind": "platter",
+   "count": 1,
+   "size": {"dia": {"v": 332.0, "c": "pub", "src": "M16"}, "h": {"v": 11.9, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 88.0 to 99.9"}},
+   "dims": {
+    "lip_top_h": {"v": 2.05, "c": "drw", "src": "M9", "tol": 0.2},
+    "cone_angle_deg": {"v": 30.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "cone_top_dia": {"v": 300.64, "c": "drw", "src": "M9", "tol": 0.2},
+    "top_dia": {"v": 294.92, "c": "drw", "src": "M9", "tol": 0.2},
+    "dot_rows": 4,
+    "dot_rise": {"v": 0.4, "c": "drw", "src": "M9", "tol": 0.2},
+    "dot_small_dia_base": {"v": 2.56, "c": "drw", "src": "M8", "tol": 0.2},
+    "dot_small_dia_top": {"v": 2.1, "c": "drw", "src": "M8", "tol": 0.2},
+    "dot_big_dia_base": {"v": 3.36, "c": "drw", "src": "M8", "tol": 0.2},
+    "dot_big_dia_top": {"v": 2.9, "c": "drw", "src": "M8", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "0.5 above the top face",
+    "solids": [
+     {"rz": [[0, 0], [166.0, 0], [166.0, 1.2], [164.53, 2.05], [163.73, 2.05], [150.32, 9.79], [150.32, 10.25], [147.46, 11.9], [0, 11.9]]},
+     {"rz": [[150.4, 9.5], [163.6, 1.88], [163.6, 2.13], [150.4, 9.75]], "colour": "#0e0e0f"}
+    ],
+    "dots": [
+     {"r": 152.14, "z": 8.741, "count": 180, "first_deg": 0.0, "dia": 2.56, "top_dia": 2.1, "rise": 0.4, "lean_deg": 30},
+     {"r": 155.49, "z": 6.807, "count": 133, "first_deg": 1.338, "dia": 3.36, "top_dia": 2.9, "rise": 0.4, "lean_deg": 30},
+     {"r": 158.83, "z": 4.879, "count": 216, "first_deg": 0.0, "dia": 2.56, "top_dia": 2.1, "rise": 0.4, "lean_deg": 30},
+     {"r": 162.17, "z": 2.951, "count": 160, "first_deg": 0.0, "dia": 3.36, "top_dia": 2.9, "rise": 0.4, "lean_deg": 30}
+    ],
+    "c": "drw",
+    "src": "M9+M8",
+    "tol": 0.2
+   },
+   "look": {"type": "turntable_platter", "dot_color": "#dcdcde"},
+   "material": "die-cast aluminium",
+   "colour": "#b9b9bb",
+   "finish": "bright turned lip and shoulder; the 30 degree cone between them is satin black with raised bright dots",
+   "detail": [
+    "Four rows of dots. Counted from the spindle: 180 small, 133 big, 216 small, 160 big. Small dots stand for 33, big ones for 45; the two inner rows are for 50 Hz mains, the two outer ones for 60 Hz.",
+    "Each dot is a low round stud, 0.4 mm high.",
+    "first_deg counts from the rear edge, clockwise seen from above."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "rpm": [33.333, 45, 78]},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "689 dots from above",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline and raised dots",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "dots, lip and shoulder close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {"source": "PAGE", "url": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/", "shows": "die-cast aluminium, 332 mm"}
+   ],
+   "build": ["Revolve the profile.", "Paint the cone black (from cone_top_dia out to 327.5 mm).", "Add the 689 studs from dots."],
+   "unknown": ["underside"],
+   "used_for": ["deck.platter"]
+  },
+  {
+   "id": "slip_mat",
+   "name": "Slip mat",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 295.0, "c": "drw", "src": "M9", "tol": 0.2}, "h": {"v": 1.6, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 99.9 to 101.5"}},
+   "dims": {
+    "ring_dia": {"v": 284.2, "c": "photo", "src": "TOP", "tol": 0.5, "how": "grey printed ring"},
+    "ring_w": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.2, "how": "grey printed ring"},
+    "hole_dia": {"v": 7.3, "c": "drw", "src": "M8", "tol": 0.4}
+   },
+   "look": {"type": "platter"},
+   "material": "felt",
+   "colour": "#1c1c1d",
+   "finish": "woven felt, black; the white unit has a light grey one",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1148/57096a50-3d4f-4e83-97d5-6cb77eeb4499/plx-500_1.png",
+     "shows": "mat with its ring",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "thickness",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "light grey mat",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Flat disc.", "One thin printed ring; the maker logo stays blank."],
+   "used_for": ["deck.slip_mat"]
+  },
+  {
+   "id": "spindle",
+   "name": "Centre spindle",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 7.15, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 12.75, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 101.5 to 114.25"}},
+   "profile": {
+    "kind": "revolve",
+    "base": "top of the slip mat",
+    "rz": [[0, 0], [3.576, 0], [3.576, 8.25], [1.285, 12.03], [0.8, 12.5], [0, 12.75]],
+    "c": "drw",
+    "src": "M9",
+    "tol": 0.2
+   },
+   "look": {"type": "spindle"},
+   "material": "steel",
+   "colour": "#c8c8ca",
+   "finish": "polished",
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "two circles",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "cone and dome",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["deck.spindle"]
+  },
+  {
+   "id": "power_sleeve",
+   "name": "POWER knob, metal sleeve",
+   "kind": "knob",
+   "count": 1,
+   "size": {"dia": {"v": 30.4, "c": "drw", "src": "M9", "tol": 0.2}, "h": {"v": 21.7, "c": "drw", "src": "M9", "tol": 0.2, "how": "top at 108.7"}},
+   "dims": {
+    "top_dia": {"v": 29.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "inner_dia": {"v": 25.4, "c": "drw", "src": "M8", "tol": 0.2},
+    "opening_dia": {"v": 30.8, "c": "drw", "src": "M8", "tol": 0.2},
+    "notch_z": {"v": 104.7, "c": "drw", "src": "M9", "tol": 0.2},
+    "notch_x": {"v": 16.5, "c": "drw", "src": "M8", "tol": 0.4}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[12.7, 0], [15.2, 0], [15.0, 21.2], [14.5, 21.7], [14.05, 21.8], [12.7, 21.5], [12.7, 0]]},
+     {"box": [8, 40, 10], "at": [-13.9, 0, 17.7], "cut": true},
+     {
+      "xy": [
+       [8.242, -14.869], [9.863, -13.846], [11.359, -12.648], [12.711, -11.288], [13.901, -9.785], [14.915, -8.158], [15.738, -6.427], [16.362, -4.614], [16.777, -2.743],
+       [16.979, -0.837], [16.966, 1.08], [16.736, 2.983], [16.294, 4.849], [15.644, 6.652], [14.796, 8.371], [9.574, 5.417], [10.123, 4.304], [10.543, 3.137], [10.829, 1.93],
+       [10.978, 0.699], [10.987, -0.541], [10.856, -1.775], [10.587, -2.986], [10.184, -4.159], [9.651, -5.279], [8.995, -6.332], [8.225, -7.304], [7.35, -8.184],
+       [6.382, -8.959], [5.333, -9.621]
+      ],
+      "h": 16.25,
+      "at": [0, 0, -1],
+      "cut": true
+     }
+    ],
+    "c": "drw",
+    "src": "M9+M8",
+    "tol": 0.3
+   },
+   "look": {"type": "power_switch_knob", "style": "metal"},
+   "material": "metal or metallised plastic",
+   "colour": "#a9a9ab",
+   "finish": "satin silver, bright edge",
+   "detail": ["The far left of the sleeve is cut down 4 mm so that the ribbed edge of the black cap can be gripped.", "A red strobe window sits in its side toward the platter."],
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "sleeve with the cut and the window",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1148/57096a50-3d4f-4e83-97d5-6cb77eeb4499/plx-500_1.png",
+     "shows": "from above",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Revolve the profile, cut the notch on the left.", "Set strobe_window into the side."],
+   "used_for": ["deck.power"]
+  },
+  {
+   "id": "power_cap",
+   "name": "POWER knob, cap",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 25.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "h": {"v": 21.75, "c": "photo", "src": "FRONT+HERO", "tol": 0.1, "how": "letters OFF, ON and POWER at 108.75 above the desk"}
+   },
+   "dims": {
+    "face_dia": {"v": 23.0, "c": "drw", "src": "M8", "tol": 0.4},
+    "ribs": {"v": 90.0, "c": "est", "src": null, "tol": 6, "how": "teeth counted on a quarter of the top picture"}
+   },
+   "profile": {"kind": "revolve", "rz": [[0, 0], [12.5, 0], [12.5, 20.75], [11.6, 21.75], [0, 21.75]], "c": "photo", "src": "FRONT+HERO", "tol": 0.4},
+   "look": {"type": "power_switch_knob", "style": "fluted"},
+   "material": "plastic",
+   "colour": "#1a1a1b",
+   "finish": "satin black, fine ribs round the edge, light printing",
+   "printed": ["OFF", "ON", "POWER", "arc with two arrow heads from OFF to ON"],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 60.0, "c": "est", "src": null, "tol": 20, "how": "arc on the cap between OFF and ON"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1148/57096a50-3d4f-4e83-97d5-6cb77eeb4499/plx-500_1.png",
+     "shows": "printing and ribs",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "cap in the sleeve",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "circle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    }
+   ],
+   "build": ["Revolve the profile, rib the edge.", "Printing lies on the cap: see the prints with level 21.75."],
+   "used_for": ["deck.power.cap"]
+  },
+  {
+   "id": "strobe_window",
+   "name": "Strobe light window",
+   "kind": "lamp",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.2, "c": "drw", "src": "M8", "tol": 0.5},
+    "d": {"v": 21.4, "c": "drw", "src": "M8", "tol": 0.2, "how": "from y 266.8 to 288.2"},
+    "h": {"v": 15.25, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "top edge of the opening at 102.25"}
+   },
+   "dims": {
+    "cover_r": {"v": 15.0, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "red_r": {"v": 13.9, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "red face behind the clear cover"},
+    "red_z0": {"v": 1.4, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "red_z1": {"v": 13.9, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "front_edge_deg": {"v": 29.5, "c": "photo", "src": "FRONT+HERO", "tol": 1, "how": "from the right side toward the player"},
+    "rear_edge_deg": {"v": -61.0, "c": "drw", "src": "M8", "tol": 3}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "solids": [
+     {
+      "xy": [
+       [7.366, -11.788], [8.544, -10.964], [9.631, -10.023], [10.615, -8.975], [11.485, -7.83], [12.232, -6.602], [12.849, -5.303], [13.328, -3.948], [13.664, -2.55],
+       [13.854, -1.125], [13.897, 0.312], [13.79, 1.746], [13.536, 3.161], [13.137, 4.542], [12.598, 5.874], [11.51, 5.367], [12.003, 4.15], [12.367, 2.888], [12.599, 1.595],
+       [12.697, 0.285], [12.658, -1.028], [12.484, -2.33], [12.177, -3.607], [11.739, -4.845], [11.176, -6.032], [10.493, -7.154], [9.698, -8.2], [8.799, -9.158],
+       [7.806, -10.017], [6.73, -10.77]
+      ],
+      "h": 12.5,
+      "at": [0, 0, 1.4],
+      "colour": "#ff2a2a",
+      "glow": 1.0
+     },
+     {
+      "xy": [
+       [7.296, -13.163], [8.732, -12.258], [10.056, -11.197], [11.253, -9.993], [12.307, -8.663], [13.204, -7.222], [13.933, -5.69], [14.485, -4.085], [14.853, -2.428],
+       [15.032, -0.741], [15.02, 0.956], [14.816, 2.641], [14.425, 4.292], [13.85, 5.889], [13.099, 7.411], [12.141, 6.869], [12.838, 5.459], [13.371, 3.979],
+       [13.734, 2.448], [13.922, 0.886], [13.933, -0.687], [13.767, -2.251], [13.426, -3.787], [12.915, -5.274], [12.239, -6.695], [11.407, -8.03], [10.431, -9.263],
+       [9.321, -10.378], [8.094, -11.362], [6.763, -12.201]
+      ],
+      "h": 15.2,
+      "colour": "#f2b8b0",
+      "alpha": 0.3
+     }
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO",
+    "tol": 0.3
+   },
+   "look": {"type": "strobe_light"},
+   "material": "clear plastic over a red lamp",
+   "colour": "#e8281f",
+   "finish": "gloss",
+   "detail": ["A clear cover flush with the sleeve; 1.1 mm behind it a red glowing face that starts 1.4 mm above the plate."],
+   "light": {"colour": "#ff2a22", "where": "the red face behind the clear cover glows and lights the dots beside it"},
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "red face, clear cover and lower edge",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "left edge and the clear side",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "top edge",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1148/57096a50-3d4f-4e83-97d5-6cb77eeb4499/plx-500_1.png",
+     "shows": "red rim seen from above",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": [
+    "Cut the opening out of the sleeve, from 61 degrees behind to 29.5 degrees in front of the right side.",
+    "Clear cover flush in it, red face behind it.",
+    "Red light on the dots next to it."
+   ],
+   "used_for": ["deck.strobe_light"]
+  },
+  {
+   "id": "start_ring",
+   "name": "Ring round START/STOP",
+   "kind": "ring",
+   "count": 1,
+   "size": {"dia": {"v": 35.8, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "depth of the black ring"}},
+   "dims": {
+    "inner_dia": {"v": 31.4, "c": "drw", "src": "M8", "tol": 0.2},
+    "bright_edge_dia": {"v": 34.9, "c": "drw", "src": "M8", "tol": 0.4},
+    "opening_dia": {"v": 35.8, "c": "drw", "src": "M8", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "1.5 below the top face",
+    "rz": [[15.7, 0], [15.75, 0.5], [17.0, 1.0], [17.45, 1.45], [17.9, 1.5], [17.9, 0], [15.7, 0]],
+    "c": "est",
+    "src": "FRONT+HERO",
+    "tol": 0.5
+   },
+   "look": {"type": "ring"},
+   "material": "plastic",
+   "colour": "#0a0a0a",
+   "finish": "gloss black with a bright line near its outer edge; light grey on the white unit",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "three circles",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "dished ring",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "the same in light grey",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Dished ring let into the top plate."],
+   "unknown": ["depth"],
+   "used_for": ["deck.start_ring"]
+  },
+  {
+   "id": "start_cap",
+   "name": "START/STOP button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 29.95, "c": "photo", "src": "FRONT+HERO", "tol": 0.15, "how": "the bright outer edge, both pictures give 29.9 to 30.0"},
+    "h": {"v": 3.1, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "top edge at 90.1 above the desk; the letters lie at 89.9"}
+   },
+   "dims": {
+    "edge_h": {"v": 1.95, "c": "photo", "src": "FRONT+HERO", "tol": 0.15, "how": "outer edge of the bevel at 88.95"},
+    "top_dia": {"v": 27.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "side_below_face": {"v": 1.5, "c": "est", "src": null, "tol": 0.7, "how": "the side goes down into the ring"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "top face; the side goes on 1.5 below it",
+    "rz": [[0, -1.5], [14.975, -1.5], [14.975, 1.95], [13.5, 3.1], [0, 2.95]],
+    "c": "photo",
+    "src": "FRONT+HERO",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "metal_top round"},
+   "material": "metal cap",
+   "colour": "#b8b8ba",
+   "finish": "spun metal, bright bevel, black lettering",
+   "printed": ["START/", "STOP"],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "usual push button"}},
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "cap in its ring",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "bevel and side",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1148/57096a50-3d4f-4e83-97d5-6cb77eeb4499/plx-500_1.png",
+     "shows": "lettering",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "circles",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    }
+   ],
+   "build": ["Revolve the profile.", "Spun highlights round the centre.", "Black lettering 2.6 mm high."],
+   "used_for": ["deck.start_stop"]
+  },
+  {
+   "id": "key_frame",
+   "name": "Frame of the speed keys",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 48.4, "c": "drw", "src": "M8", "tol": 0.2},
+    "d": {"v": 9.1, "c": "drw", "src": "M8", "tol": 0.2},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "depth of the frame"}
+   },
+   "dims": {
+    "opening_w": {"v": 48.7, "c": "drw", "src": "M8", "tol": 0.2},
+    "opening_d": {"v": 9.4, "c": "drw", "src": "M8", "tol": 0.2},
+    "key_hole_w": {"v": 21.99, "c": "drw", "src": "M8", "tol": 0.2},
+    "key_hole_d": {"v": 6.5, "c": "drw", "src": "M8", "tol": 0.2},
+    "key_pitch": {"v": 23.8, "c": "drw", "src": "M8", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "1.4 below the top face",
+    "solids": [
+     {"xy": [[-24.2, -4.55], [24.2, -4.55], [24.2, 4.55], [-24.2, 4.55]], "holes": [[[-23.61, -3.96], [23.61, -3.96], [23.61, 3.96], [-23.61, 3.96]]], "h": 1.6},
+     {"box": [47.4, 8.1, 0.9]}
+    ],
+    "c": "drw",
+    "src": "M8",
+    "tol": 0.3
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic",
+   "colour": "#0c0c0d",
+   "finish": "gloss black with a bright inner edge; light grey on the white unit",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "frame and two openings",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1148/57096a50-3d4f-4e83-97d5-6cb77eeb4499/plx-500_1.png",
+     "shows": "black frame",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "light grey frame",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Flat frame let into the top plate, floor lower than the rim."],
+   "unknown": ["depth"],
+   "used_for": ["deck.key_frame"]
+  },
+  {
+   "id": "speed_key",
+   "name": "Speed key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.8, "c": "drw", "src": "M8", "tol": 0.2},
+    "d": {"v": 6.3, "c": "drw", "src": "M8", "tol": 0.2},
+    "h": {"v": 1.95, "c": "photo", "src": "FRONT+HERO", "tol": 0.05, "how": "printed numbers at 88.95 above the desk"}
+   },
+   "dims": {
+    "top_w": {"v": 20.95, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "top_d": {"v": 5.45, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "window_w": {"v": 3.9, "c": "drw", "src": "M8", "tol": 0.2},
+    "window_d": {"v": 1.4, "c": "drw", "src": "M8", "tol": 0.2},
+    "window_x": {"v": 7.25, "c": "drw", "src": "M8", "tol": 0.2, "how": "middle of the window from the middle of the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -0.9], [0, 1.55], [0.42, 1.95]], "w": 21.8, "d": 6.3, "r": 0.3}, {"box": [3.9, 1.4, 0.12], "at": [7.25, 0, 1.88], "colour": "#ff1a4d", "glow": 1.0}],
+    "c": "photo",
+    "src": "FRONT+HERO",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "slim"},
+   "material": "plastic",
+   "colour": "#2a2a2b",
+   "finish": "satin dark grey; silver on the white unit",
+   "light": {"colour": "#ff1a4d", "where": "small window at the right end; both light for 78. Only the window lights, the key stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "plan with the window",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1148/57096a50-3d4f-4e83-97d5-6cb77eeb4499/plx-500_1.png",
+     "shows": "lettering and red window",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "bevelled edge",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Bevelled bar with a red window 3.9 x 1.4 mm."],
+   "used_for": ["deck.speed_33", "deck.speed_45"]
+  },
+  {
+   "id": "light_pod",
+   "name": "Plate of the stylus light",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 29.2, "c": "drw", "src": "M8", "tol": 0.2},
+    "d": {"v": 15.2, "c": "drw", "src": "M8", "tol": 0.2},
+    "h": {"v": 2.2, "c": "est", "src": null, "tol": 0.6, "how": "as deep as the seat of the switch"}
+   },
+   "dims": {
+    "opening_w": {"v": 29.2, "c": "drw", "src": "M8", "tol": 0.2},
+    "opening_d": {"v": 15.2, "c": "drw", "src": "M8", "tol": 0.2},
+    "opening_corner_r": {"v": 7.6, "c": "drw", "src": "M8", "tol": 0.2},
+    "plate_r": {"v": 7.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "top_above_face": {"v": 0.2, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "seat_dia_top": {"v": 12.4, "c": "drw", "src": "M8", "tol": 0.2},
+    "seat_dia_floor": {"v": 10.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "seat_floor": {"v": -1.5, "c": "photo", "src": "FRONT+HERO", "tol": 0.4, "how": "floor at 85.5 above the desk"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "2.0 below the top face",
+    "solids": [
+     {
+      "xy": [
+       [7.0, -7.6], [8.967, -7.341], [10.8, -6.582], [12.374, -5.374], [13.582, -3.8], [14.341, -1.967], [14.6, 0.0], [14.341, 1.967], [13.582, 3.8], [12.374, 5.374],
+       [10.8, 6.582], [8.967, 7.341], [7.0, 7.6], [-7.0, 7.6], [-8.967, 7.341], [-10.8, 6.582], [-12.374, 5.374], [-13.582, 3.8], [-14.341, 1.967], [-14.6, -0.0],
+       [-14.341, -1.967], [-13.582, -3.8], [-12.374, -5.374], [-10.8, -6.582], [-8.967, -7.341], [-7.0, -7.6]
+      ],
+      "h": 1.4
+     },
+     {
+      "xy": [
+       [7.0, -7.0], [8.812, -6.761], [10.5, -6.062], [11.95, -4.95], [13.062, -3.5], [13.761, -1.812], [14.0, 0.0], [13.761, 1.812], [13.062, 3.5], [11.95, 4.95],
+       [10.5, 6.062], [8.812, 6.761], [7.0, 7.0], [-7.0, 7.0], [-8.812, 6.761], [-10.5, 6.062], [-11.95, 4.95], [-13.062, 3.5], [-13.761, 1.812], [-14.0, -0.0],
+       [-13.761, -1.812], [-13.062, -3.5], [-11.95, -4.95], [-10.5, -6.062], [-8.812, -6.761], [-7.0, -7.0]
+      ],
+      "h": 2.2
+     },
+     {"rz": [[0, 0.2], [5.0, 0.2], [6.2, 2.3], [0, 2.3]], "at": [7.0, 0, 0], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M8",
+    "tol": 0.3
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "as the top plate",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "two outlines, seat of the switch",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "plate with its groove and the dished seat",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "the same in white",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Pill-shaped plate with a groove round it.", "Cone seat for the switch."],
+   "used_for": ["deck.light_pod"]
+  },
+  {
+   "id": "stylus_light",
+   "name": "Stylus light",
+   "kind": "lamp",
+   "count": 1,
+   "size": {"dia": {"v": 10.5, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 28.7, "c": "drw", "src": "M9", "tol": 0.2, "how": "raised; top at 115.7"}},
+   "dims": {
+    "top_dia": {"v": 9.9, "c": "drw", "src": "M8", "tol": 0.2},
+    "collar_dia": {"v": 11.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "rib_pitch": {"v": 0.6, "c": "photo", "src": "HERO", "tol": 0.1, "how": "ribs counted over 20 mm"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "solids": [
+     {
+      "rz": [
+       [0, 0], [5.5, 0], [5.5, 0.6], [5.25, 0.8], [5.25, 1.2], [5.13, 1.5], [5.25, 1.8], [5.13, 2.1], [5.25, 2.4], [5.13, 2.7], [5.25, 3.0], [5.13, 3.3], [5.25, 3.6],
+       [5.13, 3.9], [5.25, 4.2], [5.13, 4.5], [5.25, 4.8], [5.13, 5.1], [5.25, 5.4], [5.13, 5.7], [5.25, 6.0], [5.13, 6.3], [5.25, 6.6], [5.13, 6.9], [5.25, 7.2],
+       [5.13, 7.5], [5.25, 7.8], [5.13, 8.1], [5.25, 8.4], [5.13, 8.7], [5.25, 9.0], [5.13, 9.3], [5.25, 9.6], [5.13, 9.9], [5.25, 10.2], [5.13, 10.5], [5.25, 10.8],
+       [5.13, 11.1], [5.25, 11.4], [5.13, 11.7], [5.25, 12.0], [5.13, 12.3], [5.25, 12.6], [5.13, 12.9], [5.25, 13.2], [5.13, 13.5], [5.25, 13.8], [5.13, 14.1], [5.25, 14.4],
+       [5.13, 14.7], [5.25, 15.0], [5.13, 15.3], [5.25, 15.6], [5.13, 15.9], [5.25, 16.2], [5.13, 16.5], [5.25, 16.8], [5.13, 17.1], [5.25, 17.4], [5.13, 17.7], [5.25, 18.0],
+       [5.13, 18.3], [5.25, 18.6], [5.13, 18.9], [5.25, 19.2], [5.13, 19.5], [5.25, 19.8], [5.13, 20.1], [5.25, 20.4], [5.13, 20.7], [5.25, 21.0], [5.13, 21.3], [5.25, 21.6],
+       [5.13, 21.9], [5.25, 22.2], [5.13, 22.5], [5.25, 22.8], [5.13, 23.1], [5.25, 23.4], [5.13, 23.7], [5.25, 24.0], [5.13, 24.3], [5.25, 24.6], [5.13, 24.9], [5.25, 25.2],
+       [5.13, 25.5], [5.25, 25.8], [5.13, 26.1], [5.25, 26.4], [5.13, 26.7], [5.25, 27.0], [5.13, 27.3], [5.25, 27.6], [5.13, 27.9], [5.25, 28.1], [4.95, 28.7]
+      ]
+     },
+     {"rz": [[0, 28.3], [4.95, 28.7], [0, 28.62]], "colour": "#9a9a9c", "metal": true}
+    ],
+    "c": "drw",
+    "src": "M9+M8",
+    "tol": 0.2
+   },
+   "look": {"type": "target_light"},
+   "material": "metal",
+   "colour": "#2b2b2d",
+   "finish": "black metal with fine turned ribs, spun top",
+   "light": {"colour": "#f4f6ff", "where": "white light from the side of the raised post toward the needle"},
+   "motion": {"kind": "pop up", "axis": "z", "travel_mm": {"v": 27.5, "c": "est", "src": null, "tol": 2, "how": "sinks until its top is level with the plate"}},
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "height",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "four circles",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "ribs and spun top",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Revolve the profile, ring grooves 0.6 mm apart on the side.", "Shown raised, as in every maker picture."],
+   "unknown": ["size of the light opening in its side"],
+   "used_for": ["deck.stylus_light"]
+  },
+  {
+   "id": "light_switch",
+   "name": "Switch of the stylus light",
+   "kind": "button",
+   "count": 1,
+   "size": {"dia": {"v": 5.55, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 5.5, "c": "drw", "src": "M9", "tol": 0.2, "how": "top at 92.5"}},
+   "dims": {"top_dia": {"v": 4.8, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "bright top edge"}},
+   "profile": {
+    "kind": "solids",
+    "base": "top face; it goes down to the floor of its seat",
+    "solids": [{"rz": [[0, -1.8], [2.775, -1.8], [2.775, 5.1], [2.4, 5.5]]}, {"rz": [[0, 5.2], [2.4, 5.5], [0, 5.45]], "colour": "#9a9a9c", "metal": true}],
+    "c": "drw",
+    "src": "M9+M8",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "metal round"},
+   "material": "metal",
+   "colour": "#2b2b2d",
+   "finish": "black metal, spun top",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.6, "how": "usual push button"}},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "circle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "height",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "in its seat",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["deck.stylus_light_switch"]
+  },
+  {
+   "id": "headshell_stand",
+   "name": "Headshell stand",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 13.45, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "flat rim"}},
+   "dims": {
+    "hole_dia": {"v": 12.54, "c": "drw", "src": "M8", "tol": 0.2},
+    "opening_dia": {"v": 12.54, "c": "drw", "src": "M8", "tol": 0.2},
+    "depth": {"v": 18.0, "c": "est", "src": null, "tol": 6, "how": "a headshell plug goes in"},
+    "slot_w": {"v": 1.7, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "groove at the front and rear of the hole"}
+   },
+   "profile": {"kind": "revolve", "base": "top face", "rz": [[6.27, 0], [6.725, 0], [6.5, 0.1], [6.27, -0.4], [6.27, 0]], "c": "est", "src": "FRONT", "tol": 0.4},
+   "look": {"type": "headshell_stand"},
+   "material": "opening in the top plate",
+   "colour": "#060606",
+   "finish": "dark, bevelled edge",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "two circles",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "hole with its groove",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "named headshell stand in the list",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    }
+   ],
+   "build": ["Hole with a small bevel; inside a narrower step and a groove front and rear for the pin of the shell."],
+   "unknown": ["depth"],
+   "used_for": ["deck.headshell_stand"]
+  },
+  {
+   "id": "ep_adaptor",
+   "name": "EP record adapter",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 38.0, "c": "photo", "src": "FRONT+HERO", "tol": 0.1, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "h": {"v": 6.0, "c": "est", "src": null, "tol": 2, "how": "usual height of a metal adapter"}
+   },
+   "dims": {
+    "hole_dia": {"v": 7.3, "c": "drw", "src": "M8", "tol": 0.2},
+    "hole_bevel_dia": {"v": 7.9, "c": "drw", "src": "M8", "tol": 0.2},
+    "seat_dia_top": {"v": 43.9, "c": "drw", "src": "M8", "tol": 0.2},
+    "seat_dia_floor": {"v": 40.45, "c": "drw", "src": "M8", "tol": 0.2},
+    "opening_dia": {"v": 43.9, "c": "drw", "src": "M8", "tol": 0.2},
+    "top_above_face": {"v": 0.2, "c": "photo", "src": "FRONT+HERO", "tol": 0.15, "how": "top face at 87.2 above the desk"},
+    "edge_bevel": {"v": 0.5, "c": "drw", "src": "M8", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "5.8 below the top face",
+    "rz": [[3.65, 0], [19.0, 0], [19.0, 5.5], [18.5, 6.0], [3.95, 6.0], [3.65, 5.7], [3.65, 0]],
+    "c": "photo",
+    "src": "FRONT+HERO",
+    "tol": 0.3
+   },
+   "look": {"type": "ep_adaptor"},
+   "material": "aluminium",
+   "colour": "#c4c4c6",
+   "finish": "spun metal",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "five circles",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "spun disc in its seat",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "the same",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Turned disc with a hole.", "It lies loose in a dished seat 43.9 mm wide at the top."],
+   "unknown": ["its full height"],
+   "used_for": ["deck.ep_adaptor"]
+  },
+  {
+   "id": "ep_seat",
+   "name": "Seat of the EP adapter",
+   "kind": "ring",
+   "count": 1,
+   "size": {"dia": {"v": 43.9, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 6.5, "c": "est", "src": null, "tol": 2, "how": "as deep as the adapter"}},
+   "dims": {"floor_dia": {"v": 40.45, "c": "drw", "src": "M8", "tol": 0.2}},
+   "profile": {
+    "kind": "revolve",
+    "base": "6.5 below the top face",
+    "rz": [[0, 0], [21.95, 0], [21.95, 6.5], [20.225, 4.4], [20.225, 0.2], [0, 0.2]],
+    "c": "est",
+    "src": "M8",
+    "tol": 1
+   },
+   "look": {"type": "ring"},
+   "material": "as the top plate",
+   "colour": "#131314",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "two circles",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "dark dished seat round the disc",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Dished well in the top plate."],
+   "unknown": ["depth"],
+   "used_for": ["deck.ep_seat"]
+  },
+  {
+   "id": "tempo_plate",
+   "name": "Tempo slider, sunk plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 19.2, "c": "drw", "src": "M8", "tol": 0.2},
+    "d": {"v": 124.1, "c": "drw", "src": "M8", "tol": 0.2},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "usual sheet"}
+   },
+   "dims": {
+    "opening_w": {"v": 19.6, "c": "drw", "src": "M8", "tol": 0.2},
+    "opening_d": {"v": 124.5, "c": "drw", "src": "M8", "tol": 0.2},
+    "floor_below_face": {"v": 1.8, "c": "photo", "src": "FRONT+HERO", "tol": 0.4, "how": "floor at 85.2 above the desk"},
+    "slot_w": {"v": 2.5, "c": "drw", "src": "M8", "tol": 0.2},
+    "slot_len": {"v": 110.0, "c": "drw", "src": "M8", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [[-9.6, -62.05], [9.6, -62.05], [9.6, 62.05], [-9.6, 62.05]],
+      "holes": [[[-1.25, -53.75], [-0.88, -54.65], [0, -55.0], [0.88, -54.65], [1.25, -53.75], [1.25, 53.75], [0.88, 54.65], [0, 55.0], [-0.88, 54.65], [-1.25, 53.75]]],
+      "h": 1.0
+     }
+    ],
+    "c": "drw",
+    "src": "M8",
+    "tol": 0.3
+   },
+   "look": {"type": "plate"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "fine grain; light grey on the white unit",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "plate and slot",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "sunk plate",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "light grey plate",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Sheet with a slot, sunk 1.8 mm."],
+   "used_for": ["pitch.plate"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo slider cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 16.5, "c": "drw", "src": "M8", "tol": 0.2},
+     "d": {"v": 20.0, "c": "drw", "src": "M8", "tol": 0.2},
+     "h": {"v": 8.6, "c": "drw", "src": "M11", "tol": 0.4, "how": "ridge at 95.8; two pictures give 95.3"},
+     "color": "#1b1b1c",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2"
+    }
+   },
+   "dims": {
+    "ridge_d": {"v": 7.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "flank_r": {"v": 6.0, "c": "drw", "src": "M11", "tol": 0.2, "how": "quarter round from 87.7 up to 93.7"},
+    "line_w": {"v": 16.2, "c": "drw", "src": "M8", "tol": 0.2},
+    "line_d": {"v": 1.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "base_below_face": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "its foot goes a little into the sunk plate"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "wide": [[-8.25, -1.4], [8.25, -1.4], [8.25, 8.8], [-8.25, 8.8]],
+    "narrow": [
+     [-10, -1.4], [-10, 0.5], [-9.5, 0.7], [-8.33, 0.81], [-7.37, 1.09], [-6.47, 1.52], [-5.65, 2.09], [-4.94, 2.79], [-4.23, 3.82], [-3.91, 4.5], [-3.58, 5.71], [-3.5, 6.7],
+     [-3.4, 8.5], [-2.9, 8.8], [2.9, 8.8], [3.4, 8.5], [3.5, 6.7], [3.58, 5.71], [3.91, 4.5], [4.23, 3.82], [4.94, 2.79], [5.65, 2.09], [6.47, 1.52], [7.37, 1.09],
+     [8.33, 0.81], [9.5, 0.7], [10, 0.5], [10, -1.4]
+    ],
+    "c": "drw",
+    "src": "M11+M8",
+    "tol": 0.3
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#1b1b1c",
+   "finish": "satin black, silver on the white unit; white line across the ridge",
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 100.0, "c": "drw", "src": "M8", "tol": 0.2, "how": "printed scale from -8 to +8"}},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline from the side",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "hollow flanks and ridge",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "ARMCU",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/bdcdf650f0a24f5ba26bfbb0e59e6041/411E07C2-8BE1-49FF-9903-9218BA79D71D.jpg",
+     "shows": "silver version",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Side outline pulled 16.5 mm wide.", "White line 1.0 mm wide over the ridge."],
+   "used_for": ["pitch.fader"]
+  },
+  {
+   "id": "zero_light",
+   "name": "Zero mark light",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 4.75, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "d": {"v": 1.8, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "flush lens"}
+   },
+   "look": {"type": "led", "style": "bar"},
+   "material": "plastic",
+   "colour": "#d8ff2a",
+   "finish": "yellow-green, glowing",
+   "light": {"colour": "#d8ff2a", "where": "lights at zero"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1148/57096a50-3d4f-4e83-97d5-6cb77eeb4499/plx-500_1.png",
+     "shows": "yellow-green bar beside 0",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "flush in the plate",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    }
+   ],
+   "build": ["Flush bar left of the middle of the scale."],
+   "used_for": ["pitch.zero_light"]
+  },
+  {
+   "id": "scale_plate",
+   "name": "Arm height scale plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {"dia": {"v": 115.0, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 2.2, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 87.0 at the edge to 89.2"}},
+   "dims": {
+    "inner_dia": {"v": 88.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "ring_edge_dia": {"v": 115.94, "c": "drw", "src": "M8", "tol": 0.2, "how": "groove in the top plate"},
+    "cut_radius": {"v": 167.5, "c": "photo", "src": "TOP", "tol": 0.5, "how": "cut off along the platter"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -0.5], [57.5, -0.5], [57.3, 0.15], [54.0, 0.6], [50.0, 1.3], [47.0, 1.6], [44.0, 1.7], [0, 1.7]]},
+     {"cyl": [335.0, 9], "at": [-199.0, 80.0, -3], "cut": true}
+    ],
+    "c": "drw",
+    "src": "M8+M9",
+    "tol": 0.3
+   },
+   "look": {"type": "plate"},
+   "material": "plastic",
+   "colour": "#0d0d0e",
+   "finish": "satin black with fine light specks, printing light grey",
+   "detail": [
+    "It falls away toward the edge.",
+    "Beside the platter it is cut off along an arc round the spindle.",
+    "Printed scale 0 to 6 mm, a long mark every millimetre and a short one half way; the numbers lie at 88.26 to 88.33 and a mark at 89.08 above the desk, read from two pictures, just as this profile says."
+   ],
+   "references": [
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "scale, specks and the cut along the platter",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "circles",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "specks and marks",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M10",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "what the scale is for",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 10
+    }
+   ],
+   "build": ["Revolve the profile, cut it round the spindle.", "Light specks 0.2 to 0.5 mm, about 6 per square centimetre."],
+   "used_for": ["tonearm.scale_plate"]
+  },
+  {
+   "id": "height_ring",
+   "name": "Arm height ring",
+   "kind": "dial",
+   "count": 1,
+   "size": {"dia": {"v": 88.0, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 10.8, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 89.2 to 100.0"}},
+   "dims": {
+    "rib_count": {"v": 120.0, "c": "photo", "src": "WTOP", "tol": 1, "how": "counted on three stretches of the edge"},
+    "rib_w_deg": {"v": 1.38, "c": "photo", "src": "FRONT+HERO", "tol": 0.1, "how": "at the outer edge"},
+    "rib_root_dia": {"v": 85.4, "c": "photo", "src": "WTOP", "tol": 0.4, "how": "bottom of the grooves"},
+    "chamfer": {"v": 1.0, "c": "drw", "src": "M9", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [0.875, -43.991], [1.935, -43.957], [1.997, -42.653], [2.964, -42.597], [3.177, -43.885], [4.233, -43.796], [4.226, -42.49], [5.189, -42.384], [5.469, -43.659],
+       [6.519, -43.514], [6.444, -42.211], [7.4, -42.054], [7.746, -43.313], [8.787, -43.114], [8.644, -41.816], [9.591, -41.609], [10.003, -42.848], [11.032, -42.595],
+       [10.821, -41.306], [11.755, -41.05], [12.231, -42.266], [13.246, -41.959], [12.968, -40.683], [13.888, -40.378], [14.427, -41.568], [15.424, -41.208],
+       [15.079, -39.949], [15.982, -39.596], [16.582, -40.756], [17.559, -40.345], [17.15, -39.105], [18.032, -38.706], [18.693, -39.832], [19.646, -39.37],
+       [19.173, -38.154], [20.033, -37.709], [20.752, -38.799], [21.68, -38.288], [21.143, -37.098], [21.979, -36.609], [22.754, -37.66], [23.654, -37.101],
+       [23.056, -35.941], [23.865, -35.408], [24.694, -36.417], [25.563, -35.812], [24.905, -34.685], [25.686, -34.111], [26.566, -35.075], [27.403, -34.425],
+       [26.686, -33.334], [27.436, -32.72], [28.365, -33.637], [29.167, -32.944], [28.394, -31.891], [29.11, -31.239], [30.086, -32.106], [30.851, -31.372],
+       [30.024, -30.362], [30.705, -29.673], [31.726, -30.488], [32.451, -29.715], [31.572, -28.749], [32.216, -28.025], [33.278, -28.785], [33.961, -27.976],
+       [33.034, -27.057], [33.639, -26.3], [34.739, -27.004], [35.379, -26.16], [34.404, -25.291], [34.969, -24.504], [36.104, -25.149], [36.699, -24.272], [35.681, -23.456],
+       [36.204, -22.64], [37.371, -23.225], [37.919, -22.318], [36.859, -21.556], [37.339, -20.714], [38.535, -21.238], [39.036, -20.303], [37.937, -19.598],
+       [38.372, -18.732], [39.594, -19.192], [40.045, -18.233], [38.911, -17.585], [39.3, -16.698], [40.544, -17.093], [40.944, -16.112], [39.778, -15.525], [40.12, -14.618],
+       [41.383, -14.948], [41.731, -13.947], [40.536, -13.422], [40.83, -12.499], [42.109, -12.762], [42.404, -11.744], [41.183, -11.282], [41.428, -10.345],
+       [42.719, -10.54], [42.96, -9.508], [41.717, -9.111], [41.913, -8.162], [43.212, -8.29], [43.399, -7.247], [42.136, -6.915], [42.282, -5.957], [43.587, -6.017],
+       [43.719, -4.966], [42.44, -4.7], [42.536, -3.736], [43.842, -3.728], [43.919, -2.671], [42.628, -2.473], [42.673, -1.505], [43.977, -1.428], [43.998, -0.369],
+       [42.699, -0.238], [42.694, 0.73], [43.991, 0.875], [43.957, 1.935], [42.653, 1.997], [42.597, 2.964], [43.885, 3.177], [43.796, 4.233], [42.49, 4.226],
+       [42.384, 5.189], [43.659, 5.469], [43.514, 6.519], [42.211, 6.444], [42.054, 7.4], [43.313, 7.746], [43.114, 8.787], [41.816, 8.644], [41.609, 9.591],
+       [42.848, 10.003], [42.595, 11.032], [41.306, 10.821], [41.05, 11.755], [42.266, 12.231], [41.959, 13.246], [40.683, 12.968], [40.378, 13.888], [41.568, 14.427],
+       [41.208, 15.424], [39.949, 15.079], [39.596, 15.982], [40.756, 16.582], [40.345, 17.559], [39.105, 17.15], [38.706, 18.032], [39.832, 18.693], [39.37, 19.646],
+       [38.154, 19.173], [37.709, 20.033], [38.799, 20.752], [38.288, 21.68], [37.098, 21.143], [36.609, 21.979], [37.66, 22.754], [37.101, 23.654], [35.941, 23.056],
+       [35.408, 23.865], [36.417, 24.694], [35.812, 25.563], [34.685, 24.905], [34.111, 25.686], [35.075, 26.566], [34.425, 27.403], [33.334, 26.686], [32.72, 27.436],
+       [33.637, 28.365], [32.944, 29.167], [31.891, 28.394], [31.239, 29.11], [32.106, 30.086], [31.372, 30.851], [30.362, 30.024], [29.673, 30.705], [30.488, 31.726],
+       [29.715, 32.451], [28.749, 31.572], [28.025, 32.216], [28.785, 33.278], [27.976, 33.961], [27.057, 33.034], [26.3, 33.639], [27.004, 34.739], [26.16, 35.379],
+       [25.291, 34.404], [24.504, 34.969], [25.149, 36.104], [24.272, 36.699], [23.456, 35.681], [22.64, 36.204], [23.225, 37.371], [22.318, 37.919], [21.556, 36.859],
+       [20.714, 37.339], [21.238, 38.535], [20.303, 39.036], [19.598, 37.937], [18.732, 38.372], [19.192, 39.594], [18.233, 40.045], [17.585, 38.911], [16.698, 39.3],
+       [17.093, 40.544], [16.112, 40.944], [15.525, 39.778], [14.618, 40.12], [14.948, 41.383], [13.947, 41.731], [13.422, 40.536], [12.499, 40.83], [12.762, 42.109],
+       [11.744, 42.404], [11.282, 41.183], [10.345, 41.428], [10.54, 42.719], [9.508, 42.96], [9.111, 41.717], [8.162, 41.913], [8.29, 43.212], [7.247, 43.399],
+       [6.915, 42.136], [5.957, 42.282], [6.017, 43.587], [4.966, 43.719], [4.7, 42.44], [3.736, 42.536], [3.728, 43.842], [2.671, 43.919], [2.473, 42.628], [1.505, 42.673],
+       [1.428, 43.977], [0.369, 43.998], [0.238, 42.699], [-0.73, 42.694], [-0.875, 43.991], [-1.935, 43.957], [-1.997, 42.653], [-2.964, 42.597], [-3.177, 43.885],
+       [-4.233, 43.796], [-4.226, 42.49], [-5.189, 42.384], [-5.469, 43.659], [-6.519, 43.514], [-6.444, 42.211], [-7.4, 42.054], [-7.746, 43.313], [-8.787, 43.114],
+       [-8.644, 41.816], [-9.591, 41.609], [-10.003, 42.848], [-11.032, 42.595], [-10.821, 41.306], [-11.755, 41.05], [-12.231, 42.266], [-13.246, 41.959], [-12.968, 40.683],
+       [-13.888, 40.378], [-14.427, 41.568], [-15.424, 41.208], [-15.079, 39.949], [-15.982, 39.596], [-16.582, 40.756], [-17.559, 40.345], [-17.15, 39.105],
+       [-18.032, 38.706], [-18.693, 39.832], [-19.646, 39.37], [-19.173, 38.154], [-20.033, 37.709], [-20.752, 38.799], [-21.68, 38.288], [-21.143, 37.098],
+       [-21.979, 36.609], [-22.754, 37.66], [-23.654, 37.101], [-23.056, 35.941], [-23.865, 35.408], [-24.694, 36.417], [-25.563, 35.812], [-24.905, 34.685],
+       [-25.686, 34.111], [-26.566, 35.075], [-27.403, 34.425], [-26.686, 33.334], [-27.436, 32.72], [-28.365, 33.637], [-29.167, 32.944], [-28.394, 31.891],
+       [-29.11, 31.239], [-30.086, 32.106], [-30.851, 31.372], [-30.024, 30.362], [-30.705, 29.673], [-31.726, 30.488], [-32.451, 29.715], [-31.572, 28.749],
+       [-32.216, 28.025], [-33.278, 28.785], [-33.961, 27.976], [-33.034, 27.057], [-33.639, 26.3], [-34.739, 27.004], [-35.379, 26.16], [-34.404, 25.291], [-34.969, 24.504],
+       [-36.104, 25.149], [-36.699, 24.272], [-35.681, 23.456], [-36.204, 22.64], [-37.371, 23.225], [-37.919, 22.318], [-36.859, 21.556], [-37.339, 20.714],
+       [-38.535, 21.238], [-39.036, 20.303], [-37.937, 19.598], [-38.372, 18.732], [-39.594, 19.192], [-40.045, 18.233], [-38.911, 17.585], [-39.3, 16.698],
+       [-40.544, 17.093], [-40.944, 16.112], [-39.778, 15.525], [-40.12, 14.618], [-41.383, 14.948], [-41.731, 13.947], [-40.536, 13.422], [-40.83, 12.499],
+       [-42.109, 12.762], [-42.404, 11.744], [-41.183, 11.282], [-41.428, 10.345], [-42.719, 10.54], [-42.96, 9.508], [-41.717, 9.111], [-41.913, 8.162], [-43.212, 8.29],
+       [-43.399, 7.247], [-42.136, 6.915], [-42.282, 5.957], [-43.587, 6.017], [-43.719, 4.966], [-42.44, 4.7], [-42.536, 3.736], [-43.842, 3.728], [-43.919, 2.671],
+       [-42.628, 2.473], [-42.673, 1.505], [-43.977, 1.428], [-43.998, 0.369], [-42.699, 0.238], [-42.694, -0.73], [-43.991, -0.875], [-43.957, -1.935], [-42.653, -1.997],
+       [-42.597, -2.964], [-43.885, -3.177], [-43.796, -4.233], [-42.49, -4.226], [-42.384, -5.189], [-43.659, -5.469], [-43.514, -6.519], [-42.211, -6.444], [-42.054, -7.4],
+       [-43.313, -7.746], [-43.114, -8.787], [-41.816, -8.644], [-41.609, -9.591], [-42.848, -10.003], [-42.595, -11.032], [-41.306, -10.821], [-41.05, -11.755],
+       [-42.266, -12.231], [-41.959, -13.246], [-40.683, -12.968], [-40.378, -13.888], [-41.568, -14.427], [-41.208, -15.424], [-39.949, -15.079], [-39.596, -15.982],
+       [-40.756, -16.582], [-40.345, -17.559], [-39.105, -17.15], [-38.706, -18.032], [-39.832, -18.693], [-39.37, -19.646], [-38.154, -19.173], [-37.709, -20.033],
+       [-38.799, -20.752], [-38.288, -21.68], [-37.098, -21.143], [-36.609, -21.979], [-37.66, -22.754], [-37.101, -23.654], [-35.941, -23.056], [-35.408, -23.865],
+       [-36.417, -24.694], [-35.812, -25.563], [-34.685, -24.905], [-34.111, -25.686], [-35.075, -26.566], [-34.425, -27.403], [-33.334, -26.686], [-32.72, -27.436],
+       [-33.637, -28.365], [-32.944, -29.167], [-31.891, -28.394], [-31.239, -29.11], [-32.106, -30.086], [-31.372, -30.851], [-30.362, -30.024], [-29.673, -30.705],
+       [-30.488, -31.726], [-29.715, -32.451], [-28.749, -31.572], [-28.025, -32.216], [-28.785, -33.278], [-27.976, -33.961], [-27.057, -33.034], [-26.3, -33.639],
+       [-27.004, -34.739], [-26.16, -35.379], [-25.291, -34.404], [-24.504, -34.969], [-25.149, -36.104], [-24.272, -36.699], [-23.456, -35.681], [-22.64, -36.204],
+       [-23.225, -37.371], [-22.318, -37.919], [-21.556, -36.859], [-20.714, -37.339], [-21.238, -38.535], [-20.303, -39.036], [-19.598, -37.937], [-18.732, -38.372],
+       [-19.192, -39.594], [-18.233, -40.045], [-17.585, -38.911], [-16.698, -39.3], [-17.093, -40.544], [-16.112, -40.944], [-15.525, -39.778], [-14.618, -40.12],
+       [-14.948, -41.383], [-13.947, -41.731], [-13.422, -40.536], [-12.499, -40.83], [-12.762, -42.109], [-11.744, -42.404], [-11.282, -41.183], [-10.345, -41.428],
+       [-10.54, -42.719], [-9.508, -42.96], [-9.111, -41.717], [-8.162, -41.913], [-8.29, -43.212], [-7.247, -43.399], [-6.915, -42.136], [-5.957, -42.282],
+       [-6.017, -43.587], [-4.966, -43.719], [-4.7, -42.44], [-3.736, -42.536], [-3.728, -43.842], [-2.671, -43.919], [-2.473, -42.628], [-1.505, -42.673], [-1.428, -43.977],
+       [-0.369, -43.998], [-0.238, -42.699], [0.73, -42.694]
+      ],
+      "h": 9.8
+     },
+     {"rz": [[0, 9.8], [43.0, 9.8], [42.3, 10.8], [0, 10.8]]},
+     {"box": [0.87, 0.4, 8.5], "at": [23.045, 36.244, 1.4], "turn": 147.55, "colour": "#e4e4e4"}
+    ],
+    "c": "drw",
+    "src": "M9+M8",
+    "tol": 0.3
+   },
+   "look": {"type": "arm_height_ring", "style": "ribbed"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black, one white line in a groove at the front right",
+   "detail": [
+    "120 upright ribs, 3 degrees apart.",
+    "One white line reads the scale. It fills one groove between two ribs at 147.55 degrees (from the rear edge, clockwise), .87 wide, from 90.6 to 99.1 above the desk."
+   ],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 180.0, "c": "photo", "src": "WTOP", "tol": 3, "how": "from 0 at the front right to 6 mm at the rear left, 30 degrees for each millimetre"},
+    "lifts_arm_mm": {"v": 6.0, "c": "pub", "src": "M16"}
+   },
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "height and outline",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "diameter",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "ribs and the white mark",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "ribs from above",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Ribbed outline pulled up, small chamfer on top."],
+   "used_for": ["tonearm.height_ring.ring"]
+  },
+  {
+   "id": "arm_base",
+   "name": "Arm base disc",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 79.0, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 1.54, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 100.0 to 101.54"}},
+   "dims": {
+    "slot_x0": {"v": 394.45, "c": "drw", "src": "M8", "tol": 0.2},
+    "slot_x1": {"v": 397.47, "c": "drw", "src": "M8", "tol": 0.2},
+    "slot_y0": {"v": 113.2, "c": "drw", "src": "M8", "tol": 0.2},
+    "slot_y1": {"v": 127.0, "c": "drw", "src": "M8", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, 0], [39.5, 0], [39.5, 1.04], [39.0, 1.54], [0, 1.54]]}, {"box": [3.0, 13.8, 6], "at": [17.96, 25.1, -1], "cut": true}],
+    "c": "drw",
+    "src": "M9+M8",
+    "tol": 0.2
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#111112",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "circle and lever slot",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "height",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "from above",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Flat disc with a slot for the lever.", "Two small raised marks beside the slot: arm up, arm down."],
+   "used_for": ["tonearm.base"]
+  },
+  {
+   "id": "turret",
+   "name": "Arm bearing seat",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 37.2, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 9.1, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 101.54 to 110.64"}},
+   "dims": {"step_dia": {"v": 30.0, "c": "drw", "src": "M8", "tol": 0.2}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [18.6, 0], [18.6, 8.1], [18.1, 8.6], [15.0, 8.6], [14.7, 9.1], [0, 9.1]], "c": "drw", "src": "M8+M9", "tol": 0.3},
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#131314",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "four circles about the pivot",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "round step under the bracket",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["tonearm.turret"]
+  },
+  {
+   "id": "height_lock",
+   "name": "Arm height lock",
+   "kind": "knob",
+   "count": 1,
+   "size": {"dia": {"v": 8.4, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 3.3, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 101.54 to 104.84"}},
+   "dims": {
+    "seat_dia": {"v": 11.5, "c": "drw", "src": "M8", "tol": 0.6},
+    "lever_to_x": {"v": 408.4, "c": "drw", "src": "M8", "tol": 0.2},
+    "lever_w": {"v": 5.4, "c": "photo", "src": "WTOP", "tol": 0.3, "how": "lever"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [11.5, 0.4], "bevel": 0.1},
+     {"cyl": [8.4, 3.3], "bevel": 0.3},
+     {"xy": [[0, -3.6], [4.6, -4.2], [12.6, -3.9], [12.4, 1.6], [4.3, 2.4], [0, 3.6]], "h": 2.2, "at": [0, 0, 0.3]}
+    ],
+    "c": "drw",
+    "src": "M8+M9",
+    "tol": 0.4
+   },
+   "look": {"type": "tonearm_lock"},
+   "material": "plastic",
+   "colour": "#0f0f10",
+   "finish": "satin black",
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 90.0, "c": "est", "src": null, "tol": 40, "how": "locked and open"}, "positions": ["LOCK", "open"]},
+   "references": [
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "knob with its lever",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "circle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M10",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "locks the arm height",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 10
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Round knob with a flat lever to the right."],
+   "used_for": ["tonearm.height_lock.knob"]
+  },
+  {
+   "id": "antiskate_housing",
+   "name": "Anti-skating housing",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 44.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "d": {"v": 20.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "h": {"v": 8.2, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 101.5 to 109.7"}
+   },
+   "dims": {
+    "end_radius": {"v": 10.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "mark_x": {"v": 405.5, "c": "drw", "src": "M8", "tol": 0.2},
+    "mark_size": {"v": 2.3, "c": "photo", "src": "WTOP", "tol": 0.3, "how": "raised triangle that points at the dial"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-34.0, -10], [0, -10], [1.736, -9.848], [3.42, -9.397], [5.0, -8.66], [6.428, -7.66], [7.66, -6.428], [8.66, -5.0], [9.397, -3.42], [9.848, -1.736], [10.0, -0.0],
+       [9.848, 1.736], [9.397, 3.42], [8.66, 5.0], [7.66, 6.428], [6.428, 7.66], [5.0, 8.66], [3.42, 9.397], [1.736, 9.848], [0, 10], [-34.0, 10]
+      ],
+      "h": 8.2
+     },
+     {"xy": [[-13.6, -1.1], [-11.1, 0], [-13.6, 1.1]], "h": 0.5, "at": [0, 0, 8.2]},
+     {
+      "xy": [
+       [0, -10], [1.736, -9.848], [3.42, -9.397], [5.0, -8.66], [6.428, -7.66], [7.66, -6.428], [8.66, -5.0], [9.397, -3.42], [9.848, -1.736], [10.0, -0.0], [9.848, 1.736],
+       [9.397, 3.42], [8.66, 5.0], [7.66, 6.428], [6.428, 7.66], [5.0, 8.66], [3.42, 9.397], [1.736, 9.848], [0, 10], [-6, 10], [-6, -10]
+      ],
+      "h": 1.5,
+      "at": [0, 0, -1.4]
+     }
+    ],
+    "c": "drw",
+    "src": "M8+M9",
+    "tol": 0.3
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#131314",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline with the round end",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "height",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "arm with the dial on it",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "triangle mark",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": ["Bar with a round end that runs from the bearing seat to the dial."],
+   "used_for": ["tonearm.anti_skating.housing"]
+  },
+  {
+   "id": "antiskate_dial",
+   "name": "ANTI-SKATING dial",
+   "kind": "dial",
+   "count": 1,
+   "size": {
+    "dia": {"v": 19.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "h": {"v": 4.92, "c": "photo", "src": "FRONT+HERO", "tol": 0.1, "how": "printed marks at 114.62 above the desk, from 109.7; 114.8 in the rear view"}
+   },
+   "dims": {"top_dia": {"v": 17.5, "c": "drw", "src": "M9", "tol": 0.2}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [9.5, 0], [9.25, 4.42], [8.75, 4.92], [0, 4.92]], "c": "drw", "src": "M9", "tol": 0.2},
+   "look": {"type": "tonearm_dial"},
+   "material": "plastic",
+   "colour": "#1b1b1c",
+   "finish": "grained black, light printing",
+   "printed": ["ANTI-SKATING", "0 1 2 3 4 5 6 7", "dot at 0, a long mark at 1 to 7 and three short marks between; none between 0 and 1"],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 180.0, "c": "photo", "src": "WTOP", "tol": 5, "how": "from 0 to 7 on its scale"}},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "circle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "scale",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    },
+    {
+     "source": "M10",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "how it is set",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 10
+    }
+   ],
+   "build": ["Revolve the profile.", "Printing lies on it: see the prints with level 27.62."],
+   "used_for": ["tonearm.anti_skating.dial"]
+  },
+  {
+   "id": "arm_bracket",
+   "name": "Arm bracket",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 40.6, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "leg to the end over the pivot; the rear view agrees"},
+    "d": {"v": 9.8, "c": "drw", "src": "M11", "tol": 0.2, "how": "width of the bar seen from the right"},
+    "h": {"v": 41.54, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 101.5 to 143.04"}
+   },
+   "dims": {
+    "foot_d": {"v": 13.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "gap_h": {"v": 26.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "top_bar_h": {"v": 5.0, "c": "drw", "src": "M9", "tol": 0.2},
+    "lean_of_leg": {"v": 3.6, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "leg_d_bottom": {"v": 12.8, "c": "drw", "src": "M9", "tol": 0.4},
+    "end_radius": {"v": 4.9, "c": "drw", "src": "M8", "tol": 0.2},
+    "edge_radius": {"v": 0.75, "c": "drw", "src": "M9", "tol": 0.2, "how": "two lines along every edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-35.7, 0], [-32.1, 36.8], [-31.5, 39.2], [-30.0, 40.9], [-27.6, 41.54], [0, 41.54], [0, 36.54], [-22.6, 36.54], [-24.6, 35.4], [-25.45, 32.5], [-25.45, 12.5],
+       [-23.4, 10.5], [8.0, 10.5], [8.0, 0]
+      ],
+      "d": 9.8,
+      "round": 0.75
+     },
+     {"cyl": [9.8, 5.0], "at": [0, 0, 36.54], "round": 0.75},
+     {"pts": [[-35.7, 0], [-35.2, 5.5], [-24, 5.5], [-24, 0]], "d": 13.0, "round": 0.5},
+     {"box": [17.0, 1.0, 31.5], "at": [-17.2, -4.2, 0], "colour": "#050505"}
+    ],
+    "c": "drw",
+    "src": "M9+M11",
+    "tol": 0.4
+   },
+   "look": {"type": "other"},
+   "material": "die-cast metal (est)",
+   "colour": "#1d1d1f",
+   "finish": "satin black",
+   "detail": [
+    "A C-shaped yoke seen from the front: a broad leaning leg on the left, a bar over the top that ends right over the pivot.",
+    "All edges are rounded 0.75 mm; the end over the pivot is a half circle."
+   ],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "the yoke almost from the front; both top edges read in two pictures",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "plan, turned 25 degrees",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline from the side",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    }
+   ],
+   "build": ["Pull the outline 9.8 mm deep, widen the foot to 13 mm.", "Round the edges, round the end over the pivot."],
+   "unknown": ["what closes the gap behind the gimbal: it is pure black in both angled pictures, so a black web up to 133.0 above the desk is put there (estimate)"],
+   "used_for": ["tonearm.bracket"]
+  },
+  {
+   "id": "gimbal",
+   "name": "Gimbal frame",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 39.8, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "from 22.2 left to 17.6 right of the pivot; the rear view gives 39.5"},
+    "d": {"v": 9.85, "c": "drw", "src": "M11", "tol": 0.2, "how": "side face 8.9 wide seen from the right, turned 25 degrees"},
+    "h": {"v": 24.73, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 112.0 to 136.73"}
+   },
+   "dims": {
+    "bar_left": {"v": 4.05, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "bar_right": {"v": 4.5, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "bar_top": {"v": 4.8, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "corner_r": {"v": 4.6, "c": "photo", "src": "FRONT+HERO", "tol": 0.5, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "cross_tube_dia": {"v": 12.0, "c": "drw", "src": "M11", "tol": 0.6, "how": "part of its circle beside the frame"},
+    "cross_tube_step_dia": {"v": 9.0, "c": "photo", "src": "FRONT", "tol": 0.8, "how": "thinner step at both ends"},
+    "edge_radius": {"v": 0.75, "c": "drw", "src": "M9", "tol": 0.2, "how": "two lines along every edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [17.6, 20.13], [17.375, 21.551], [16.721, 22.834], [15.704, 23.851], [14.421, 24.505], [13.0, 24.73], [-17.6, 24.73], [-19.021, 24.505], [-20.304, 23.851],
+       [-21.321, 22.834], [-21.975, 21.551], [-22.2, 20.13], [-22.2, 4.6], [-21.975, 3.179], [-21.321, 1.896], [-20.304, 0.879], [-19.021, 0.225], [-17.6, 0.0], [13.0, 0.0],
+       [14.421, 0.225], [15.704, 0.879], [16.721, 1.896], [17.375, 3.179], [17.6, 4.6]
+      ],
+      "d": 9.85,
+      "at": [0, -0.2, 0],
+      "round": 0.75
+     },
+     {
+      "pts": [
+       [13.1, 17.95], [13.002, 18.568], [12.718, 19.126], [12.276, 19.568], [11.718, 19.852], [11.1, 19.95], [-16.15, 19.95], [-16.768, 19.852], [-17.326, 19.568],
+       [-17.768, 19.126], [-18.052, 18.568], [-18.15, 17.95], [-18.15, 6.9], [-18.052, 6.282], [-17.768, 5.724], [-17.326, 5.282], [-16.768, 4.998], [-16.15, 4.9],
+       [11.1, 4.9], [11.718, 4.998], [12.276, 5.282], [12.718, 5.724], [13.002, 6.282], [13.1, 6.9]
+      ],
+      "d": 30,
+      "cut": true
+     },
+     {"cyl": [12.0, 27.8], "at": [-17.0, 0, 11.73], "axis": [1, 0, 0], "colour": "#7a7a7d", "metal": true},
+     {"cyl": [9.0, 31.2], "at": [-18.1, 0, 11.73], "axis": [1, 0, 0], "colour": "#2a2a2c"}
+    ],
+    "c": "drw",
+    "src": "M9+M11+FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "other"},
+   "material": "die-cast metal (est)",
+   "colour": "#1b1b1d",
+   "finish": "satin black, bright grey tube across",
+   "detail": ["A rounded frame that hangs in the bracket on the pivot screw and turns with the arm.", "The arm body tilts on a cross tube held by two side screws."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 65.0, "c": "est", "src": null, "tol": 10, "how": "from the rest to the end of a record"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "frame, cross tube and side screw",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "side face and tube",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    }
+   ],
+   "build": ["Rounded frame with 5 mm bars.", "Cross tube through it."],
+   "used_for": ["tonearm.gimbal"]
+  },
+  {
+   "id": "pivot_screw",
+   "name": "Pivot screw",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 6.1, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 0.5, "c": "drw", "src": "M9", "tol": 0.2}},
+   "dims": {
+    "inner_dia": {"v": 4.2, "c": "photo", "src": "WTOP", "tol": 0.3, "how": "inner screw"},
+    "slot_w": {"v": 0.6, "c": "drw", "src": "M8", "tol": 0.2},
+    "nut_ring": {"v": 1.0, "c": "photo", "src": "WTOP", "tol": 0.2, "how": "bright ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [6.1, 0.5], "bevel": 0.15}, {"cyl": [4.2, 0.7], "bevel": 0.1}, {"box": [8, 0.6, 1], "at": [0, 0, 0.3], "cut": true}],
+    "c": "photo",
+    "src": "WTOP",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#cfcfd1",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "slotted screw in a bright ring",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "circle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "top and side screw",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Bright ring with a slotted screw in it."],
+   "used_for": ["tonearm.pivot_screw_top", "tonearm.pivot_screw_side"]
+  },
+  {
+   "id": "arm_body",
+   "name": "Arm body",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 14.0, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 51.0, "c": "drw", "src": "M8", "tol": 0.2, "how": "length along the arm"}},
+   "dims": {"front_dia": {"v": 12.1, "c": "drw", "src": "M8", "tol": 0.2}, "rear_dia": {"v": 9.8, "c": "drw", "src": "M8", "tol": 0.2}},
+   "profile": {
+    "kind": "revolve",
+    "base": "rear end; runs along the arm",
+    "rz": [[0, 0], [4.9, 0], [7.0, 1.0], [7.0, 41.5], [6.05, 50.5], [5.45, 51.0], [4.75, 51.0], [0, 51.0]],
+    "c": "drw",
+    "src": "M8",
+    "tol": 0.2
+   },
+   "look": {"type": "other"},
+   "material": "metal",
+   "colour": "#8b8b8f",
+   "finish": "satin grey metallic",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline from above",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "grey body",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "taper toward the tube",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Revolve the profile and lay it along the arm."],
+   "used_for": ["tonearm.body"]
+  },
+  {
+   "id": "arm_tube",
+   "name": "Arm tube",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 9.5, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 9.5, "c": "drw", "src": "M8", "tol": 0.2}},
+   "dims": {
+    "bend_1_radius": {"v": 65.4, "c": "drw", "src": "M8", "tol": 0.2},
+    "bend_1_deg": {"v": 15.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "bend_2_radius": {"v": 50.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "bend_2_deg": {"v": 42.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "length": 147.1
+   },
+   "profile": {
+    "kind": "path",
+    "dia": 9.5,
+    "path": [
+     [-2.57, 28.886, 0], [-3.068, 34.925, 0], [-3.196, 36.824, 0], [-3.27, 38.727, 0], [-3.288, 40.63, 0], [-3.25, 42.533, 0], [-3.158, 44.435, 0], [-3.009, 46.333, 0],
+     [-2.806, 48.225, 0], [-2.548, 50.111, 0], [-2.235, 51.989, 0], [9.43, 116.175, 0], [9.83, 118.762, 0], [10.095, 121.366, 0], [10.223, 123.981, 0], [10.214, 126.598, 0],
+     [10.068, 129.212, 0], [9.785, 131.814, 0], [9.366, 134.398, 0], [8.813, 136.957, 0], [8.127, 139.483, 0], [7.309, 141.97, 0], [6.363, 144.41, 0], [5.29, 146.798, 0],
+     [4.093, 149.126, 0], [2.776, 151.389, 0], [-8.79, 170.1, 0]
+    ],
+    "base": "the pivot at the height of the tube axis",
+    "c": "drw",
+    "src": "M8",
+    "tol": 0.2
+   },
+   "look": {"type": "tonearm"},
+   "material": "steel or aluminium tube",
+   "colour": "#d4d4d6",
+   "finish": "polished chrome",
+   "detail": [
+    "The S: straight 6 mm, bend to the right (radius 65.4, 15 degrees), straight 65 mm, bend to the left (radius 50, 42 degrees), straight 22 mm.",
+    "It lies level at 123.73 above the desk."
+   ],
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "both edges of the tube",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "height and thickness",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "from above",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "reflections",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Sweep a 9.5 mm circle along the path."],
+   "used_for": ["tonearm.tube"]
+  },
+  {
+   "id": "locking_nut",
+   "name": "Headshell lock nut",
+   "kind": "ring",
+   "count": 1,
+   "size": {"dia": {"v": 14.0, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 14.4, "c": "drw", "src": "M8", "tol": 0.2, "how": "length along the arm"}},
+   "dims": {
+    "body_dia": {"v": 13.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "knurl_from": {"v": 2.5, "c": "drw", "src": "M8", "tol": 0.2},
+    "knurl_to": {"v": 6.5, "c": "drw", "src": "M8", "tol": 0.2},
+    "neck_dia": {"v": 10.4, "c": "drw", "src": "M8", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "end of the tube; runs toward the shell",
+    "rz": [[0, 0], [6.2, 0], [6.5, 0.3], [6.5, 2.4], [7.0, 2.7], [7.0, 6.3], [6.5, 6.6], [6.5, 13.5], [5.2, 13.6], [5.2, 14.4], [0, 14.4]],
+    "c": "drw",
+    "src": "M8",
+    "tol": 0.2
+   },
+   "look": {"type": "locking_nut"},
+   "material": "metal",
+   "colour": "#cfcfd1",
+   "finish": "polished, one band of diamond knurling",
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": {"v": 30.0, "c": "est", "src": null, "tol": 15, "how": "bayonet lock"}},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline with the knurled band",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "SHELLCU",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/6c79abc5fdd74e4a909f7348a9ae4e37/5C8B9867-E783-4404-9615-65E900F394C2.jpg",
+     "shows": "knurling close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "two rows of points",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Revolve the profile, diamond knurl on the 4 mm band."],
+   "used_for": ["tonearm.locking_nut.nut"]
+  },
+  {
+   "id": "headshell",
+   "name": "Headshell",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.4, "c": "drw", "src": "M8", "tol": 0.2},
+    "d": {"v": 52.25, "c": "drw", "src": "M8", "tol": 0.2, "how": "from the nut to the front edge; published 52"},
+    "h": {"v": 14.05, "c": "drw", "src": "M11", "tol": 0.3, "how": "from the lower end of the skirt at 117.67 to the top at 131.72"}
+   },
+   "dims": {
+    "plate_h": {"v": 3.99, "c": "drw", "src": "M11", "tol": 0.2, "how": "thickness of the front plate"},
+    "long_slot_w": {"v": 5.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "long_slot_len": {"v": 20.5, "c": "drw", "src": "M8", "tol": 0.2},
+    "screw_slot_w": {"v": 5.3, "c": "drw", "src": "M8", "tol": 0.2},
+    "screw_slot_through_w": {"v": 2.7, "c": "drw", "src": "M8", "tol": 0.2},
+    "screw_slot_len": {"v": 13.2, "c": "drw", "src": "M8", "tol": 0.2},
+    "screw_seat_above_underside": {"v": 1.1, "c": "photo", "src": "FRONT+HERO", "tol": 0.4, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "screw_pitch": {"v": 12.7, "c": "drw", "src": "M8", "tol": 0.2, "how": "the half inch of the standard"},
+    "hole_dia": {"v": 3.9, "c": "drw", "src": "M8", "tol": 0.2},
+    "top_z": {"v": 131.72, "c": "drw", "src": "M11", "tol": 0.2},
+    "front_top_z": {"v": 130.1, "c": "photo", "src": "FRONT+HERO", "tol": 0.1, "how": "both front corners"},
+    "underside_z": {"v": 127.73, "c": "drw", "src": "M11", "tol": 0.2, "how": "127.86 in the pictures"},
+    "slope_from": {"v": 54.25, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "the fold line from the end of the tube"},
+    "hood_w": {"v": 15.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "skirt_bottom_z": {"v": 117.67, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "rear corner and hook; 117.8 in the side view"},
+    "weight_g": {"v": 10.0, "c": "pub", "src": "M16"},
+    "finger_len": {"v": 21.0, "c": "pub", "src": "M16"},
+    "lift_top_z": {"v": 135.8, "c": "drw", "src": "M11", "tol": 0.2},
+    "lift_tip_z": {"v": 132.66, "c": "photo", "src": "FRONT+HERO", "tol": 0.1, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "lift_tip_out": {"v": 28.1, "c": "photo", "src": "FRONT+HERO", "tol": 0.1, "how": "from the middle of the shell"},
+    "lift_w_root": {"v": 3.1, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "lift_w_tip": {"v": 1.5, "c": "photo", "src": "FRONT+HERO", "tol": 0.1, "how": "both angled pictures, cameras solved on the strobe dots"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "underside of the plate, 127.73 above the desk; the point is the end of the arm tube",
+    "solids": [
+     {
+      "xy": [
+       [-7.5, 37.0], [-7.5, 43.0], [-8.4, 46.0], [-10.3, 50.0], [-10.7, 51.5], [-10.7, 66.0], [-9.95, 66.94], [-5.0, 67.85], [0, 68.15], [5.0, 67.85], [9.95, 66.94],
+       [10.7, 66.0], [10.7, 51.5], [10.3, 50.0], [8.4, 46.0], [7.5, 43.0], [7.5, 37.0]
+      ],
+      "h": 3.99
+     },
+     {
+      "pts": [[15.95, -4.0], [25.35, -4.0], [26.3, -3.0], [28.6, -1.43], [30.8, -0.7], [33.8, -0.2], [37.0, -0.1], [37.0, 3.99], [15.95, 3.99]],
+      "d": 15.0,
+      "turn": 90,
+      "within": {
+       "rz": [
+        [0, 0], [7.9, 0], [8.0, 3.0], [8.3, 4.0], [8.62, 5.5], [8.95, 7.2], [9.27, 9.0], [9.7, 12.3], [10.1, 15.5], [10.43, 18.6], [10.75, 21.7], [10.96, 24.8], [11.2, 25.6],
+        [0, 25.6]
+       ],
+       "at": [0, 15.0, -4.0],
+       "axis": [0, 1, 0]
+      }
+     },
+     {"pts": [[15.95, -9.94], [20.6, -10.06], [21.2, -9.8], [21.7, -9.2], [23.2, -6.9], [24.8, -4.7], [25.35, -4.0], [15.95, -4.0]], "d": 15.0, "turn": 90},
+     {"pts": [[17.6, -12], [38.5, -12], [38.5, 0], [36.0, 2.0], [17.6, 2.0]], "d": 11.8, "turn": 90, "cut": true},
+     {
+      "xy": [
+       [2.5, 42.1], [2.165, 43.35], [1.25, 44.265], [0.0, 44.6], [-1.25, 44.265], [-2.165, 43.35], [-2.5, 42.1], [-2.5, 26.6], [-2.165, 25.35], [-1.25, 24.435], [-0.0, 24.1],
+       [1.25, 24.435], [2.165, 25.35], [2.5, 26.6]
+      ],
+      "h": 9,
+      "at": [0, 0, -4],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-5.0, 61.15], [-5.181, 61.825], [-5.675, 62.319], [-6.35, 62.5], [-7.025, 62.319], [-7.519, 61.825], [-7.7, 61.15], [-7.7, 50.65], [-7.519, 49.975], [-7.025, 49.481],
+       [-6.35, 49.3], [-5.675, 49.481], [-5.181, 49.975], [-5.0, 50.65]
+      ],
+      "h": 6,
+      "at": [0, 0, -1],
+      "cut": true
+     },
+     {
+      "xy": [
+       [7.7, 61.15], [7.519, 61.825], [7.025, 62.319], [6.35, 62.5], [5.675, 62.319], [5.181, 61.825], [5.0, 61.15], [5.0, 50.65], [5.181, 49.975], [5.675, 49.481],
+       [6.35, 49.3], [7.025, 49.481], [7.519, 49.975], [7.7, 50.65]
+      ],
+      "h": 6,
+      "at": [0, 0, -1],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-3.7, 59.85], [-4.055, 61.175], [-5.025, 62.145], [-6.35, 62.5], [-7.675, 62.145], [-8.645, 61.175], [-9.0, 59.85], [-9.0, 51.95], [-8.645, 50.625], [-7.675, 49.655],
+       [-6.35, 49.3], [-5.025, 49.655], [-4.055, 50.625], [-3.7, 51.95]
+      ],
+      "h": 4,
+      "at": [0, 0, 1.1],
+      "cut": true
+     },
+     {
+      "xy": [
+       [9.0, 59.85], [8.645, 61.175], [7.675, 62.145], [6.35, 62.5], [5.025, 62.145], [4.055, 61.175], [3.7, 59.85], [3.7, 51.95], [4.055, 50.625], [5.025, 49.655],
+       [6.35, 49.3], [7.675, 49.655], [8.645, 50.625], [9.0, 51.95]
+      ],
+      "h": 4,
+      "at": [0, 0, 1.1],
+      "cut": true
+     },
+     {"cyl": [3.3, 6], "at": [0, 49.63, -1], "cut": true},
+     {"cyl": [3.9, 2], "at": [0, 49.63, 3.5], "cut": true},
+     {"pts": [[-12, 0], [12, 0], [12, 4], [-12, 4]], "d": 16, "at": [0, 62.25, 3.0], "axis": [0, 0.123, 0.992], "cut": true},
+     {"cyl": [11.7, 2.6], "at": [0, 14.4, -4.0], "axis": [0, 1, 0]},
+     {
+      "pts": [
+       [6.9, 3.97], [8.5, 4.4], [10.4, 5.5], [14.2, 6.8], [18.0, 7.55], [21.8, 8.0], [24.0, 8.05], [26.4, 7.5], [27.3, 6.5], [28.1, 4.93], [27.9, 4.75], [26.3, 4.85],
+       [25.6, 5.8], [24.4, 6.2], [22.0, 6.1], [18.5, 5.3], [15.0, 3.6], [12.0, 1.6], [9.9, 0.3], [9.3, 0], [6.9, 0]
+      ],
+      "d": 5,
+      "at": [0, 41.6, 0],
+      "within": {
+       "xy": [
+        [6.8, 43.3], [8.5, 42.8], [12.0, 42.45], [18.0, 42.3], [26.5, 42.17], [28.4, 42.2], [28.4, 40.7], [26.4, 40.72], [18.0, 40.6], [12.0, 40.45], [8.5, 40.1],
+        [6.8, 39.9]
+       ],
+       "h": 12,
+       "at": [0, 0, -1]
+      }
+     }
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO+M8+M11",
+    "tol": 0.2
+   },
+   "look": {"type": "headshell"},
+   "material": "aluminium die-cast",
+   "colour": "#a6a6a8",
+   "finish": "satin silver",
+   "detail": [
+    "A flat plate in front and a hood behind it. The top is one flat face; toward the rear it narrows to a rounded tongue, because the hood goes over into an arch round the plug.",
+    "The hood is open below; its two side walls go down in a soft curve and end in a hook just before the nut.",
+    "A long slot with a chamfered edge shows the four wires; one round hole; two screw slots with a seat round the heads.",
+    "The top folds down by 7 degrees over the last 13 mm.",
+    "The finger lift is a thin blade standing on edge: it grows out of the right side, rises 4 mm and turns down at its tip.",
+    "The front edge carries a maker logo: leave it blank."
+   ],
+   "references": [
+    {
+     "source": "SHELLCU",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/6c79abc5fdd74e4a909f7348a9ae4e37/5C8B9867-E783-4404-9615-65E900F394C2.jpg",
+     "shows": "every shape close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "hood, tongue and lift, 6 px per mm",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "side wall with its hook, slots and lift",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline, slots and hole",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "thickness, fold, skirt and lift from the side",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    }
+   ],
+   "build": [
+    "Pull the plate outline 4 mm, fold its front down.",
+    "Hood: side outline pulled 15 mm wide, upper half cut by the cone, hollow below.",
+    "Cut slots and hole, chamfer the long slot 0.6 mm.",
+    "Blade of the lift from its front outline and its plan."
+   ],
+   "unknown": ["walls inside the hood"],
+   "used_for": ["tonearm.headshell.shell"]
+  },
+  {
+   "id": "shell_screw",
+   "name": "Cartridge screw with nut",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 4.5, "c": "drw", "src": "M8", "tol": 0.2},
+    "h": {"v": 16.8, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "from the thread end at 113.7 to the head at 130.5"}
+   },
+   "dims": {
+    "head_h": {"v": 1.8, "c": "photo", "src": "SHELLCU", "tol": 0.3, "how": "head in its slot"},
+    "slot_w": {"v": 0.5, "c": "drw", "src": "M8", "tol": 0.2},
+    "thread_dia": {"v": 2.5, "c": "est", "src": null, "tol": 0.1, "how": "M2.5, the standard for cartridges"},
+    "nut_dia": {"v": 4.0, "c": "drw", "src": "M11", "tol": 0.3},
+    "nut_z": {"v": 123.2, "c": "drw", "src": "M11", "tol": 0.2, "how": "lower face of the nut"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "lower end of the thread",
+    "solids": [
+     {"cyl": [2.5, 15.2], "bevel": 0.2},
+     {"cyl": [4.5, 1.8], "at": [0, 0, 15.0], "bevel": 0.3},
+     {"box": [6, 0.5, 1], "at": [0, 0, 16.0], "cut": true},
+     {"rz": [[0, 9.5], [1.6, 9.5], [2.0, 10.2], [2.0, 11.0], [0, 11.0]]}
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#d2d2d4",
+   "finish": "bright",
+   "detail": ["The side view of the manual draws a shorter screw that ends at 119.5; every picture shows the long one."],
+   "references": [
+    {
+     "source": "SHELLCU",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/6c79abc5fdd74e4a909f7348a9ae4e37/5C8B9867-E783-4404-9615-65E900F394C2.jpg",
+     "shows": "slotted head and thread below",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "head, thread and nut",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "heads",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "nut",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    }
+   ],
+   "build": ["Cylinder head with a slot, thread and nut below."],
+   "used_for": ["tonearm.shell_screw_l", "tonearm.shell_screw_r"]
+  },
+  {
+   "id": "cartridge",
+   "name": "Cartridge body",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 16.8, "c": "drw", "src": "M8", "tol": 0.2, "how": "over the two ears"},
+    "d": {"v": 14.2, "c": "photo", "src": "FRONT+HERO", "tol": 0.4, "how": "rear face to stylus"},
+    "h": {"v": 12.7, "c": "drw", "src": "M11", "tol": 0.2, "how": "from 115.0 to 127.7"}
+   },
+   "dims": {
+    "body_w": {"v": 8.8, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "side plate 4.39 from the middle"},
+    "ear_d": {"v": 5.3, "c": "drw", "src": "M11", "tol": 0.4},
+    "ear_h": {"v": 3.0, "c": "drw", "src": "M11", "tol": 0.2, "how": "from 124.7 to 127.7"},
+    "rear_low_corner_z": {"v": 115.98, "c": "photo", "src": "FRONT+HERO", "tol": 0.1, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "lean_deg": {"v": 5.0, "c": "drw", "src": "M11", "tol": 1, "how": "the lower edge rises toward the rear"},
+    "pin_count": 4
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "115.0 above the desk; the point is the middle between the two screws",
+    "solids": [
+     {"pts": [[-11.85, 1.0], [2.3, 0], [2.3, 12.73], [-11.85, 12.73]], "d": 8.7, "turn": 90},
+     {"box": [16.8, 5.3, 3.0], "r": 1.0, "at": [0, -0.73, 9.73]},
+     {"pts": [[-10.75, 1.1], [0.8, 0.3], [0.8, 12.0], [-10.75, 12.0]], "d": 0.2, "at": [-4.35, 0, 0], "turn": 90, "colour": "#85858f"},
+     {"pts": [[-10.75, 1.1], [0.8, 0.3], [0.8, 12.0], [-10.75, 12.0]], "d": 0.2, "at": [4.35, 0, 0], "turn": 90, "colour": "#85858f"},
+     {"cyl": [1.2, 2.0], "at": [-2.5, -11.8, 2.6], "axis": [0, -1, 0], "colour": "#c9a24a", "metal": true},
+     {"cyl": [1.2, 2.0], "at": [-2.5, -11.8, 6.7], "axis": [0, -1, 0], "colour": "#c9a24a", "metal": true},
+     {"cyl": [1.2, 2.0], "at": [2.5, -11.8, 2.6], "axis": [0, -1, 0], "colour": "#c9a24a", "metal": true},
+     {"cyl": [1.2, 2.0], "at": [2.5, -11.8, 6.7], "axis": [0, -1, 0], "colour": "#c9a24a", "metal": true}
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO+M11",
+    "tol": 0.4
+   },
+   "look": {"type": "other"},
+   "material": "plastic with metal side plates",
+   "colour": "#141415",
+   "finish": "satin black, side plates satin grey",
+   "detail": ["Black body with a grey plate on each side and a black end plate 1 mm thick at the rear.", "Two ears take the screws; four gilt pins at the rear."],
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "side plate, black end and pins",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "SHELLCU",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/6c79abc5fdd74e4a909f7348a9ae4e37/5C8B9867-E783-4404-9615-65E900F394C2.jpg",
+     "shows": "black top behind the light stylus",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "ears, body and pins from the right",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    }
+   ],
+   "build": ["Black block, lower edge rising 5 degrees to the rear.", "Grey plate 0.1 mm proud on each side.", "Ears at the top, four pins at the rear."],
+   "used_for": ["tonearm.cartridge"]
+  },
+  {
+   "id": "stylus",
+   "name": "Stylus",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.4, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "over the two side ribs"},
+    "d": {"v": 10.0, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "h": {"v": 12.4, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "from the needle at 111.0 to 123.4"}
+   },
+   "dims": {
+    "front_plate_w": {"v": 9.9, "c": "photo", "src": "FRONT+HERO", "tol": 0.1, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "front_plate_h": {"v": 6.96, "c": "photo", "src": "FRONT+HERO", "tol": 0.1, "how": "from 115.44 to 122.40"},
+    "front_v": {"v": 67.9, "c": "photo", "src": "FRONT+HERO", "tol": 0.1, "how": "front face from the end of the tube"},
+    "block_low_z": {"v": 112.87, "c": "photo", "src": "FRONT+HERO", "tol": 0.1, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "needle_z": {"v": 111.0, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "needle on the middle line"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "tip of the needle, 111.0 above the desk; the point is the middle between the two screws",
+    "solids": [
+     {"pts": [[2.1, 2.6], [11.0, 1.87], [11.12, 11.3], [2.1, 12.3]], "d": 10.9, "at": [-0.25, 0, 0], "turn": 90},
+     {"box": [7.4, 8.4, 6], "at": [-0.25, 5.0, 8.8], "cut": true},
+     {"box": [7.4, 8.4, 0.3], "at": [-0.25, 5.0, 8.7], "colour": "#0b0b0b"},
+     {"box": [9.9, 1.1, 6.96], "r": 0.3, "bevel": 0.2, "at": [-0.3, 11.5, 4.44]},
+     {"box": [0.55, 4.86, 1.0], "at": [5.4, 4.55, 1.6]},
+     {"box": [0.55, 4.86, 1.0], "at": [-5.9, 4.55, 1.6]},
+     {"path": [[-0.3, 4.6, 2.3], [-0.3, 9.2, 0.45]], "dia": 0.5, "colour": "#c8c8ca", "metal": true},
+     {"rz": [[0, 0], [0.25, 0.5], [0, 0.5]], "at": [-0.3, 9.3, 0], "colour": "#303033"}
+    ],
+    "c": "photo",
+    "src": "FRONT+HERO",
+    "tol": 0.2
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#b9b0a7",
+   "finish": "satin light grey-beige",
+   "detail": [
+    "A light block pushed onto the front of the cartridge, with a flat plate on its face, an open top in which the black body shows, and a low rib on each side.",
+    "The side view of the manual also draws a guard over the needle; no picture shows it."
+   ],
+   "references": [
+    {
+     "source": "SHELLCU",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/6c79abc5fdd74e4a909f7348a9ae4e37/5C8B9867-E783-4404-9615-65E900F394C2.jpg",
+     "shows": "light block close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "front plate, open top, needle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "side with its rib",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "side view with the guard",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    }
+   ],
+   "build": ["Block with a slightly rising top, open above.", "Plate 1 mm thick on the front.", "Fine needle holder below."],
+   "unknown": ["needle and its holder"],
+   "used_for": ["tonearm.stylus"]
+  },
+  {
+   "id": "lead_wires",
+   "name": "Four lead wires with clips",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "dia": {"v": 1.2, "c": "photo", "src": "HERO", "tol": 0.2, "how": "blue wire"},
+    "h": {"v": 12.0, "c": "drw", "src": "M11", "tol": 1, "how": "from the lower clips up into the hood"}
+   },
+   "dims": {
+    "clip_dia": {"v": 2.2, "c": "drw", "src": "M11", "tol": 0.2},
+    "clip_len": {"v": 8.4, "c": "drw", "src": "M11", "tol": 0.5},
+    "clip_z_low": {"v": 117.6, "c": "drw", "src": "M11", "tol": 0.2},
+    "clip_z_high": {"v": 121.7, "c": "drw", "src": "M11", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "as the cartridge",
+    "solids": [
+     {"path": [[-2.5, -12.4, 6.7], [-2.5, -20.4, 7.65]], "dia": 2.2, "colour": "#c9a24a", "metal": true},
+     {
+      "path": [[-2.5, -20.2, 7.65], [-2.5, -22.0, 8.0], [-2.5, -23.4, 9.3], [-2.25, -24.3, 10.0], [-1.5, -28.0, 13.2], [-1.0, -36.0, 12.0], [-0.75, -40.0, 9.5]],
+      "dia": 1.2,
+      "colour": "#e8e8e8"
+     },
+     {"path": [[2.5, -12.4, 6.7], [2.5, -20.4, 7.65]], "dia": 2.2, "colour": "#c9a24a", "metal": true},
+     {
+      "path": [[2.5, -20.2, 7.65], [2.5, -22.0, 8.0], [2.5, -23.4, 9.3], [2.25, -24.3, 10.0], [1.5, -28.0, 13.2], [1.0, -36.0, 12.0], [0.75, -40.0, 9.5]],
+      "dia": 1.2,
+      "colour": "#c0252b"
+     },
+     {"path": [[-2.5, -12.4, 2.6], [-2.5, -20.4, 3.55]], "dia": 2.2, "colour": "#c9a24a", "metal": true},
+     {
+      "path": [[-2.5, -20.2, 3.55], [-2.5, -22.0, 3.9], [-2.5, -23.4, 5.2], [-2.25, -24.3, 10.0], [-1.5, -28.0, 13.2], [-1.0, -36.0, 12.0], [-0.75, -40.0, 9.5]],
+      "dia": 1.2,
+      "colour": "#2b8a3e"
+     },
+     {"path": [[2.5, -12.4, 2.6], [2.5, -20.4, 3.55]], "dia": 2.2, "colour": "#c9a24a", "metal": true},
+     {
+      "path": [[2.5, -20.2, 3.55], [2.5, -22.0, 3.9], [2.5, -23.4, 5.2], [2.25, -24.3, 10.0], [1.5, -28.0, 13.2], [1.0, -36.0, 12.0], [0.75, -40.0, 9.5]],
+      "dia": 1.2,
+      "colour": "#2356a8"
+     }
+    ],
+    "c": "drw",
+    "src": "M11+HERO",
+    "tol": 0.8
+   },
+   "look": {"type": "cable"},
+   "material": "wire, gilt clips",
+   "colour": "#c0252b",
+   "finish": "red, white, green and blue",
+   "detail": ["Gilt clips on the four pins, the wires go up into the hood and to the plug."],
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "clips and the blue wire at the lower right",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "red, green and white through the slot",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "clips and wires from the right",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    }
+   ],
+   "build": ["Four clips 2.2 mm thick on the pins.", "Four thin wires from the clips into the hood."],
+   "unknown": ["which colour sits on which of the other three pins"],
+   "used_for": ["tonearm.lead_wires"]
+  },
+  {
+   "id": "rear_shaft",
+   "name": "Weight shaft",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 8.8, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 43.0, "c": "drw", "src": "M8", "tol": 0.2, "how": "length behind the arm body"}},
+   "dims": {"line_w": {"v": 0.6, "c": "drw", "src": "M8", "tol": 0.2, "how": "black line along the top"}},
+   "profile": {
+    "kind": "revolve",
+    "base": "rear end of the arm body; runs to the rear",
+    "rz": [[0, 0], [4.4, 0], [4.4, 20.0], [4.05, 20.2], [4.05, 41.2], [3.6, 42.7], [0, 42.7]],
+    "c": "drw",
+    "src": "M8",
+    "tol": 0.2
+   },
+   "look": {"type": "other"},
+   "material": "steel",
+   "colour": "#cfcfd1",
+   "finish": "polished, black line along the top",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline and centre line",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "bright shaft",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "end behind the weight",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    }
+   ],
+   "build": ["Revolve the profile and lay it along the arm."],
+   "used_for": ["tonearm.rear_shaft"]
+  },
+  {
+   "id": "pressure_ring",
+   "name": "Stylus pressure ring",
+   "kind": "dial",
+   "count": 1,
+   "size": {"dia": {"v": 30.9, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 9.0, "c": "drw", "src": "M8", "tol": 0.2, "how": "length along the arm"}},
+   "dims": {
+    "cone_dia_front": {"v": 10.6, "c": "drw", "src": "M8", "tol": 0.2},
+    "cone_dia_rear": {"v": 29.3, "c": "drw", "src": "M8", "tol": 0.2},
+    "knurl_from": {"v": 4.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "knurl_to": {"v": 8.5, "c": "drw", "src": "M8", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "front end; runs to the rear",
+    "rz": [[0, 0], [5.3, 0], [14.65, 3.51], [15.45, 4.0], [15.45, 8.5], [14.4, 9.0], [0, 9.0]],
+    "c": "drw",
+    "src": "M8",
+    "tol": 0.2
+   },
+   "look": {"type": "stylus_pressure_ring"},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "satin black, light printing on the cone, knurled edge",
+   "printed": ["0", "0.5", "1", "1.5", "2", "2.5", "3", "3.5", "a mark every 0.1"],
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": null},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "scale on the cone",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "scale and knurl",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M10",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "how it is set",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 10
+    }
+   ],
+   "build": ["Revolve the profile, fine knurl on the edge.", "Print the scale on the cone: 0 on top, 0.5 every 45 degrees clockwise seen from the front."],
+   "used_for": ["tonearm.pressure_ring"]
+  },
+  {
+   "id": "counterweight",
+   "name": "Balance weight",
+   "kind": "other",
+   "count": 1,
+   "size": {"dia": {"v": 29.7, "c": "drw", "src": "M8", "tol": 0.2}, "h": {"v": 19.55, "c": "drw", "src": "M8", "tol": 0.2, "how": "length along the arm"}},
+   "dims": {
+    "knurl_from": {"v": 10.6, "c": "drw", "src": "M8", "tol": 0.2},
+    "knurl_mid": {"v": 14.1, "c": "drw", "src": "M8", "tol": 0.2},
+    "knurl_to": {"v": 17.6, "c": "drw", "src": "M8", "tol": 0.2},
+    "hole_dia": {"v": 10.05, "c": "drw", "src": "M8", "tol": 0.2},
+    "end_dish_dia": {"v": 22.4, "c": "drw", "src": "M8", "tol": 0.2},
+    "side_screw_dia": {"v": 4.0, "c": "drw", "src": "M11", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "revolve",
+    "base": "front end; runs to the rear",
+    "rz": [
+     [0, 0], [14.85, 0], [14.85, 10.4], [14.5, 10.6], [15.1, 10.8], [15.1, 13.8], [14.6, 14.1], [15.1, 14.4], [15.1, 17.4], [14.5, 17.6], [14.85, 17.8], [14.85, 18.35],
+     [13.65, 19.55], [11.2, 19.55], [10.9, 17.5], [0, 17.5]
+    ],
+    "c": "drw",
+    "src": "M8+M11",
+    "tol": 0.2
+   },
+   "look": {"type": "counterweight"},
+   "material": "metal",
+   "colour": "#c6c6c8",
+   "finish": "polished; two black knurled bands near the rear",
+   "detail": ["Two bands of coarse knurling, black, side by side.", "A slotted screw sits in the right side.", "The rear end is dished."],
+   "motion": {"kind": "rotate", "axis": "along the arm", "range_deg": null, "travel_mm": {"v": 10.0, "c": "est", "src": null, "tol": 4, "how": "moves on its thread"}},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline and both bands",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "chrome body, black bands, side screw",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "side screw",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    },
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "loose weight",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Revolve the profile, knurl both bands (about 44 teeth) and paint them black."],
+   "used_for": ["tonearm.counterweight"]
+  },
+  {
+   "id": "weight_band",
+   "name": "Knurled band of the weight",
+   "kind": "ring",
+   "count": 1,
+   "size": {"dia": {"v": 30.2, "c": "drw", "src": "M8", "tol": 0.3}, "h": {"v": 7.0, "c": "drw", "src": "M8", "tol": 0.2, "how": "both bands"}},
+   "dims": {"teeth": {"v": 44.0, "c": "photo", "src": "HERO", "tol": 4, "how": "counted on the visible half"}},
+   "profile": {
+    "kind": "solids",
+    "base": "front edge of the first band; runs to the rear",
+    "solids": [
+     {
+      "xy": [
+       [15.084, -0.685], [15.344, -0.429], [15.344, 0.429], [15.084, 0.685], [15.028, 1.469], [15.249, 1.759], [15.127, 2.608], [14.833, 2.825], [14.666, 3.593],
+       [14.843, 3.912], [14.602, 4.734], [14.28, 4.907], [14.006, 5.643], [14.135, 5.984], [13.779, 6.764], [13.437, 6.889], [13.06, 7.579], [13.14, 7.935], [12.676, 8.656],
+       [12.32, 8.732], [11.849, 9.361], [11.877, 9.724], [11.316, 10.372], [10.952, 10.396], [10.396, 10.952], [10.372, 11.316], [9.724, 11.877], [9.361, 11.849],
+       [8.732, 12.32], [8.656, 12.676], [7.935, 13.14], [7.579, 13.06], [6.889, 13.437], [6.764, 13.779], [5.984, 14.135], [5.643, 14.006], [4.907, 14.28], [4.734, 14.602],
+       [3.912, 14.843], [3.593, 14.666], [2.825, 14.833], [2.608, 15.127], [1.759, 15.249], [1.469, 15.028], [0.685, 15.084], [0.429, 15.344], [-0.429, 15.344],
+       [-0.685, 15.084], [-1.469, 15.028], [-1.759, 15.249], [-2.608, 15.127], [-2.825, 14.833], [-3.593, 14.666], [-3.912, 14.843], [-4.734, 14.602], [-4.907, 14.28],
+       [-5.643, 14.006], [-5.984, 14.135], [-6.764, 13.779], [-6.889, 13.437], [-7.579, 13.06], [-7.935, 13.14], [-8.656, 12.676], [-8.732, 12.32], [-9.361, 11.849],
+       [-9.724, 11.877], [-10.372, 11.316], [-10.396, 10.952], [-10.952, 10.396], [-11.316, 10.372], [-11.877, 9.724], [-11.849, 9.361], [-12.32, 8.732], [-12.676, 8.656],
+       [-13.14, 7.935], [-13.06, 7.579], [-13.437, 6.889], [-13.779, 6.764], [-14.135, 5.984], [-14.006, 5.643], [-14.28, 4.907], [-14.602, 4.734], [-14.843, 3.912],
+       [-14.666, 3.593], [-14.833, 2.825], [-15.127, 2.608], [-15.249, 1.759], [-15.028, 1.469], [-15.084, 0.685], [-15.344, 0.429], [-15.344, -0.429], [-15.084, -0.685],
+       [-15.028, -1.469], [-15.249, -1.759], [-15.127, -2.608], [-14.833, -2.825], [-14.666, -3.593], [-14.843, -3.912], [-14.602, -4.734], [-14.28, -4.907],
+       [-14.006, -5.643], [-14.135, -5.984], [-13.779, -6.764], [-13.437, -6.889], [-13.06, -7.579], [-13.14, -7.935], [-12.676, -8.656], [-12.32, -8.732], [-11.849, -9.361],
+       [-11.877, -9.724], [-11.316, -10.372], [-10.952, -10.396], [-10.396, -10.952], [-10.372, -11.316], [-9.724, -11.877], [-9.361, -11.849], [-8.732, -12.32],
+       [-8.656, -12.676], [-7.935, -13.14], [-7.579, -13.06], [-6.889, -13.437], [-6.764, -13.779], [-5.984, -14.135], [-5.643, -14.006], [-4.907, -14.28], [-4.734, -14.602],
+       [-3.912, -14.843], [-3.593, -14.666], [-2.825, -14.833], [-2.608, -15.127], [-1.759, -15.249], [-1.469, -15.028], [-0.685, -15.084], [-0.429, -15.344],
+       [0.429, -15.344], [0.685, -15.084], [1.469, -15.028], [1.759, -15.249], [2.608, -15.127], [2.825, -14.833], [3.593, -14.666], [3.912, -14.843], [4.734, -14.602],
+       [4.907, -14.28], [5.643, -14.006], [5.984, -14.135], [6.764, -13.779], [6.889, -13.437], [7.579, -13.06], [7.935, -13.14], [8.656, -12.676], [8.732, -12.32],
+       [9.361, -11.849], [9.724, -11.877], [10.372, -11.316], [10.396, -10.952], [10.952, -10.396], [11.316, -10.372], [11.877, -9.724], [11.849, -9.361], [12.32, -8.732],
+       [12.676, -8.656], [13.14, -7.935], [13.06, -7.579], [13.437, -6.889], [13.779, -6.764], [14.135, -5.984], [14.006, -5.643], [14.28, -4.907], [14.602, -4.734],
+       [14.843, -3.912], [14.666, -3.593], [14.833, -2.825], [15.127, -2.608], [15.249, -1.759], [15.028, -1.469]
+      ],
+      "h": 3.2,
+      "at": [0, 0, 0.1]
+     },
+     {
+      "xy": [
+       [15.084, -0.685], [15.344, -0.429], [15.344, 0.429], [15.084, 0.685], [15.028, 1.469], [15.249, 1.759], [15.127, 2.608], [14.833, 2.825], [14.666, 3.593],
+       [14.843, 3.912], [14.602, 4.734], [14.28, 4.907], [14.006, 5.643], [14.135, 5.984], [13.779, 6.764], [13.437, 6.889], [13.06, 7.579], [13.14, 7.935], [12.676, 8.656],
+       [12.32, 8.732], [11.849, 9.361], [11.877, 9.724], [11.316, 10.372], [10.952, 10.396], [10.396, 10.952], [10.372, 11.316], [9.724, 11.877], [9.361, 11.849],
+       [8.732, 12.32], [8.656, 12.676], [7.935, 13.14], [7.579, 13.06], [6.889, 13.437], [6.764, 13.779], [5.984, 14.135], [5.643, 14.006], [4.907, 14.28], [4.734, 14.602],
+       [3.912, 14.843], [3.593, 14.666], [2.825, 14.833], [2.608, 15.127], [1.759, 15.249], [1.469, 15.028], [0.685, 15.084], [0.429, 15.344], [-0.429, 15.344],
+       [-0.685, 15.084], [-1.469, 15.028], [-1.759, 15.249], [-2.608, 15.127], [-2.825, 14.833], [-3.593, 14.666], [-3.912, 14.843], [-4.734, 14.602], [-4.907, 14.28],
+       [-5.643, 14.006], [-5.984, 14.135], [-6.764, 13.779], [-6.889, 13.437], [-7.579, 13.06], [-7.935, 13.14], [-8.656, 12.676], [-8.732, 12.32], [-9.361, 11.849],
+       [-9.724, 11.877], [-10.372, 11.316], [-10.396, 10.952], [-10.952, 10.396], [-11.316, 10.372], [-11.877, 9.724], [-11.849, 9.361], [-12.32, 8.732], [-12.676, 8.656],
+       [-13.14, 7.935], [-13.06, 7.579], [-13.437, 6.889], [-13.779, 6.764], [-14.135, 5.984], [-14.006, 5.643], [-14.28, 4.907], [-14.602, 4.734], [-14.843, 3.912],
+       [-14.666, 3.593], [-14.833, 2.825], [-15.127, 2.608], [-15.249, 1.759], [-15.028, 1.469], [-15.084, 0.685], [-15.344, 0.429], [-15.344, -0.429], [-15.084, -0.685],
+       [-15.028, -1.469], [-15.249, -1.759], [-15.127, -2.608], [-14.833, -2.825], [-14.666, -3.593], [-14.843, -3.912], [-14.602, -4.734], [-14.28, -4.907],
+       [-14.006, -5.643], [-14.135, -5.984], [-13.779, -6.764], [-13.437, -6.889], [-13.06, -7.579], [-13.14, -7.935], [-12.676, -8.656], [-12.32, -8.732], [-11.849, -9.361],
+       [-11.877, -9.724], [-11.316, -10.372], [-10.952, -10.396], [-10.396, -10.952], [-10.372, -11.316], [-9.724, -11.877], [-9.361, -11.849], [-8.732, -12.32],
+       [-8.656, -12.676], [-7.935, -13.14], [-7.579, -13.06], [-6.889, -13.437], [-6.764, -13.779], [-5.984, -14.135], [-5.643, -14.006], [-4.907, -14.28], [-4.734, -14.602],
+       [-3.912, -14.843], [-3.593, -14.666], [-2.825, -14.833], [-2.608, -15.127], [-1.759, -15.249], [-1.469, -15.028], [-0.685, -15.084], [-0.429, -15.344],
+       [0.429, -15.344], [0.685, -15.084], [1.469, -15.028], [1.759, -15.249], [2.608, -15.127], [2.825, -14.833], [3.593, -14.666], [3.912, -14.843], [4.734, -14.602],
+       [4.907, -14.28], [5.643, -14.006], [5.984, -14.135], [6.764, -13.779], [6.889, -13.437], [7.579, -13.06], [7.935, -13.14], [8.656, -12.676], [8.732, -12.32],
+       [9.361, -11.849], [9.724, -11.877], [10.372, -11.316], [10.396, -10.952], [10.952, -10.396], [11.316, -10.372], [11.877, -9.724], [11.849, -9.361], [12.32, -8.732],
+       [12.676, -8.656], [13.14, -7.935], [13.06, -7.579], [13.437, -6.889], [13.779, -6.764], [14.135, -5.984], [14.006, -5.643], [14.28, -4.907], [14.602, -4.734],
+       [14.843, -3.912], [14.666, -3.593], [14.833, -2.825], [15.127, -2.608], [15.249, -1.759], [15.028, -1.469]
+      ],
+      "h": 3.2,
+      "at": [0, 0, 3.7]
+     }
+    ],
+    "c": "photo",
+    "src": "HERO+WTOP",
+    "tol": 0.4
+   },
+   "look": {"type": "ring"},
+   "material": "painted metal",
+   "colour": "#141415",
+   "finish": "black",
+   "references": [
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "two rows of teeth",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Two toothed bands painted black."],
+   "used_for": ["tonearm.weight_band"]
+  },
+  {
+   "id": "rest_housing",
+   "name": "Arm rest housing",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.3, "c": "drw", "src": "M8", "tol": 0.2},
+    "d": {"v": 41.8, "c": "drw", "src": "M8", "tol": 0.2},
+    "h": {"v": 7.6, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 100.09 to 107.69"}
+   },
+   "dims": {"boss_dia": {"v": 9.0, "c": "drw", "src": "M8", "tol": 0.2}, "boss_h": {"v": 2.0, "c": "drw", "src": "M9", "tol": 0.2}},
+   "profile": {
+    "kind": "solids",
+    "base": "100.09 above the desk; the point is x 378.0, y 111.0",
+    "solids": [
+     {"xy": [[-10.4, 0], [-10.4, 31.0], [-9.6, 35.4], [-7.4, 39.2], [-4.0, 41.4], [0, 41.8], [4.0, 41.0], [7.0, 37.8], [9.0, 31.0], [9.9, 20.0], [9.9, 0]], "h": 7.6},
+     {"cyl": [9.0, 2.0], "at": [0.7, 34.3, 7.6], "bevel": 0.3}
+    ],
+    "c": "drw",
+    "src": "M8+M9",
+    "tol": 0.4
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "nose with the clamp on it",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "from the front",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Rounded nose that carries rest, clamp and lifter."],
+   "used_for": ["tonearm.rest_housing"]
+  },
+  {
+   "id": "rest_post",
+   "name": "Post of the arm rest",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.0, "c": "drw", "src": "M11", "tol": 0.2},
+    "h": {"v": 23.5, "c": "drw", "src": "M11", "tol": 0.2, "how": "from 87.5 up through the housing to the rest at 111.0"}
+   },
+   "look": {"type": "other"},
+   "material": "steel",
+   "colour": "#c9c9cb",
+   "finish": "polished",
+   "references": [
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "post",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "bright pin below the housing",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "the same",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Plain pin from the scale plate through the housing; a bright sliver shows between the round boss and the rest."],
+   "used_for": ["tonearm.rest_post"]
+  },
+  {
+   "id": "arm_rest",
+   "name": "Arm rest",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 18.2, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "from the tip of the left arm to the outside of the prong"},
+    "d": {"v": 7.0, "c": "drw", "src": "M11", "tol": 0.2, "how": "prong and stem, from y 140.15 to 147.0"},
+    "h": {"v": 26.0, "c": "drw", "src": "M11", "tol": 0.3, "how": "from 111.0 to 137.0; 136.7 in the pictures"}
+   },
+   "dims": {
+    "prong_w": {"v": 2.8, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "the plan gives 3.05"},
+    "prong_top_z": {"v": 137.0, "c": "drw", "src": "M11", "tol": 0.2},
+    "left_arm_top_z": {"v": 120.0, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "corner in both pictures"},
+    "left_arm_h": {"v": 2.7, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "saddle_dia": {"v": 9.5, "c": "drw", "src": "M8", "tol": 0.2, "how": "the tube lies in it"},
+    "stem_w_bottom": {"v": 6.3, "c": "photo", "src": "FRONT+HERO", "tol": 0.6, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "stem_h": {"v": 8.0, "c": "drw", "src": "M11", "tol": 0.5, "how": "from 111.0 to the tube"},
+    "turned_deg": {"v": 8.5, "c": "photo", "src": "FRONT+HERO", "tol": 1.5, "how": "counterclockwise seen from above; 10.4 in the plan"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "111.0 above the desk; the point is x 377.0, y 144.6; pull the front outline 7.0 deep",
+    "solids": [
+     {
+      "pts": [
+       [-11.9, 7.8], [-11.6, 8.6], [-10.9, 9.0], [-4.5, 9.0], [-3.3, 8.3], [-1.5, 7.98], [0.3, 8.3], [1.5, 9.0], [2.6, 10.4], [3.3, 12.2], [3.5, 13.6], [3.5, 24.7],
+       [3.75, 25.4], [4.3, 25.9], [4.9, 26.0], [5.5, 25.85], [6.05, 25.3], [6.3, 24.6], [6.3, 8.2], [5.95, 7.0], [4.85, 4.1], [3.7, 1.5], [3.2, 0], [-3.1, 0], [-3.75, 2.65],
+       [-4.4, 4.9], [-5.7, 5.7], [-8.4, 6.25], [-10.75, 6.65], [-11.6, 7.0]
+      ],
+      "d": 7.0,
+      "at": [0, -0.4, 0],
+      "round": 0.3
+     }
+    ],
+    "c": "photo",
+    "src": "HERO+FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "arm_rest"},
+   "material": "plastic",
+   "colour": "#1c1c1d",
+   "finish": "satin black",
+   "detail": [
+    "One piece: a short flat arm on the left, a shallow saddle for the tube, a tall thin prong on the right with a rounded top.",
+    "Below the saddle it narrows to a stem on the round boss of the housing."
+   ],
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "prong, left arm and the tapered stem",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "left arm from the front, prong",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "from above",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline from the side",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    }
+   ],
+   "build": ["Pull the front outline 7 mm deep, round the edges .3 mm.", "The prong stands right against the tube."],
+   "used_for": ["tonearm.arm_rest.rest"]
+  },
+  {
+   "id": "arm_clamp",
+   "name": "Arm clamp",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 18.0, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "from the tip of the tab to the right side"},
+    "d": {"v": 2.05, "c": "drw", "src": "M8", "tol": 0.2, "how": "thickness along the tube"},
+    "h": {"v": 14.5, "c": "photo", "src": "FRONT+HERO", "tol": 0.4, "how": "from 118.2 to the tip of the tab at 132.7"}
+   },
+   "dims": {
+    "over_tube": {"v": 2.3, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "thickness above the tube"},
+    "top_z": {"v": 130.7, "c": "photo", "src": "FRONT+HERO", "tol": 0.15, "how": "130.85 in the side view"},
+    "tab_tip_z": {"v": 132.7, "c": "photo", "src": "FRONT+HERO", "tol": 0.2, "how": "both angled pictures, cameras solved on the strobe dots"},
+    "behind_rest": {"v": 0.1, "c": "drw", "src": "M8", "tol": 0.3, "how": "it lies against the rear side of the prong"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the middle of the tube in the rest: x 375.4, y 144.9 (the plate starts 3.3 behind it)",
+    "solids": [
+     {
+      "pts": [
+       [-8.95, 8.4], [-8.45, 8.95], [-7.6, 8.75], [-5.5, 7.25], [-4.0, 6.9], [-1.8, 6.95], [0.2, 6.98], [2.6, 6.45], [4.6, 5.55], [6.7, 4.3], [8.2, 2.4], [8.95, 0],
+       [8.7, -1.7], [7.2, -4.3], [5.8, -5.5], [4.6, -5.4], [4.8, -1.3], [4.9, 0.0], [4.733, 1.268], [4.244, 2.45], [3.465, 3.465], [2.45, 4.244], [1.268, 4.733], [0.0, 4.9],
+       [-1.268, 4.733], [-2.45, 4.244], [-3.465, 3.465], [-4.244, 2.45], [-4.733, 1.268], [-4.9, 0.0], [-4.6, -1.7], [-4.9, -1.2], [-6.0, 1.8], [-7.05, 3.4]
+      ],
+      "d": 2.05,
+      "at": [0, 0, 0],
+      "round": 0.3
+     }
+    ],
+    "c": "photo",
+    "src": "HERO+FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "arm_clamp"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "satin black",
+   "motion": {"kind": "swing", "axis": "along the arm", "range_deg": {"v": 100.0, "c": "est", "src": null, "tol": 30, "how": "swings off the tube to the right"}},
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "hook over the tube, round hub behind the prong",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "hook with its tab",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "hub from the side",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    }
+   ],
+   "build": ["Flat hook 2 mm thick behind the rest: over the tube, a tab that points up on the left, a round hub behind the prong."],
+   "unknown": ["the hinge pin behind the prong"],
+   "used_for": ["tonearm.arm_clamp.strap"]
+  },
+  {
+   "id": "lifter_bar",
+   "name": "Arm lifter",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 45.0, "c": "drw", "src": "M8", "tol": 0.5, "how": "from x 341.4 to 386.6"},
+    "d": {"v": 26.5, "c": "drw", "src": "M8", "tol": 0.6},
+    "h": {"v": 7.0, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 107.7 to 114.69"}
+   },
+   "dims": {
+    "radius": {"v": 38.0, "c": "drw", "src": "M8", "tol": 0.2},
+    "band_w": {"v": 4.2, "c": "drw", "src": "M8", "tol": 0.3, "how": "from 35.9 to 40.1 round the pivot; 36.2 to 40.5 in the pictures"},
+    "ridge_w": {"v": 2.2, "c": "drw", "src": "M8", "tol": 0.2},
+    "band_top_z": {"v": 112.9, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "right end; 113.1 in the side view"},
+    "ridge_top_z": {"v": 114.69, "c": "drw", "src": "M9", "tol": 0.2},
+    "end_right_deg": {"v": 166.4, "c": "photo", "src": "FRONT+HERO", "tol": 1, "how": "degrees from the rear edge, clockwise"},
+    "end_left_deg": {"v": 249.5, "c": "drw", "src": "M8", "tol": 1}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "107.7 above the desk; the point is the pivot",
+    "solids": [
+     {
+      "xy": [
+       [7.308, 39.429], [4.647, 39.83], [1.966, 40.052], [-0.724, 40.093], [-3.411, 39.955], [-6.083, 39.636], [-8.727, 39.139], [-11.332, 38.466], [-13.886, 37.619],
+       [-16.377, 36.603], [-18.795, 35.423], [-21.128, 34.083], [-23.366, 32.589], [-25.499, 30.949], [-27.517, 29.169], [-29.411, 27.258], [-31.172, 25.225],
+       [-32.794, 23.078], [-34.267, 20.827], [-35.587, 18.482], [-36.746, 16.054], [-36.921, 15.254], [-36.777, 14.447], [-36.335, 13.757], [-35.663, 13.289],
+       [-34.862, 13.114], [-34.056, 13.258], [-33.366, 13.7], [-32.897, 14.373], [-31.86, 16.546], [-30.678, 18.645], [-29.359, 20.661], [-27.907, 22.583], [-26.33, 24.403],
+       [-24.635, 26.114], [-22.828, 27.707], [-20.919, 29.176], [-18.915, 30.513], [-16.826, 31.713], [-14.662, 32.769], [-12.431, 33.679], [-10.145, 34.437],
+       [-7.813, 35.04], [-5.446, 35.485], [-3.054, 35.77], [-0.648, 35.894], [1.76, 35.857], [4.16, 35.658], [6.542, 35.299], [7.362, 35.31], [8.114, 35.633], [8.686, 36.22],
+       [8.99, 36.981], [8.979, 37.8], [8.656, 38.553], [8.069, 39.125]
+      ],
+      "h": 5.3
+     },
+     {
+      "xy": [
+       [1.365, 39.076], [-0.969, 39.088], [-3.299, 38.961], [-5.617, 38.694], [-7.916, 38.29], [-10.186, 37.75], [-12.42, 37.075], [-14.609, 36.268], [-16.747, 35.332],
+       [-18.825, 34.27], [-20.835, 33.086], [-22.772, 31.784], [-24.628, 30.369], [-26.395, 28.846], [-28.069, 27.22], [-29.643, 25.497], [-31.111, 23.683],
+       [-32.469, 21.785], [-33.71, 19.809], [-34.832, 17.763], [-35.83, 15.654], [-35.922, 15.234], [-35.846, 14.812], [-35.614, 14.451], [-35.262, 14.205],
+       [-34.843, 14.113], [-34.42, 14.189], [-34.059, 14.421], [-33.814, 14.773], [-32.872, 16.764], [-31.814, 18.695], [-30.642, 20.559], [-29.361, 22.351],
+       [-27.975, 24.062], [-26.49, 25.688], [-24.91, 27.223], [-23.242, 28.66], [-21.491, 29.996], [-19.663, 31.225], [-17.765, 32.342], [-15.804, 33.344], [-13.787, 34.228],
+       [-11.721, 34.989], [-9.613, 35.626], [-7.47, 36.136], [-5.301, 36.517], [-3.113, 36.768], [-0.914, 36.889], [1.288, 36.878], [1.711, 36.947], [2.076, 37.172],
+       [2.327, 37.521], [2.426, 37.938], [2.357, 38.362], [2.131, 38.727], [1.782, 38.978]
+      ],
+      "h": 7.0,
+      "colour": "#2f2f31"
+     },
+     {"cyl": [5.3, 6.8], "at": [-23.0, 23.1, -4.0]},
+     {"xy": [[-25.6, 21.0], [-21.0, 20.2], [-9.0, 31.0], [-9.0, 36.5], [-14.0, 35.5]], "h": 3.0, "at": [0, 0, -2.5]}
+    ],
+    "c": "drw",
+    "src": "M8+M9",
+    "tol": 0.5
+   },
+   "look": {"type": "arm_lift"},
+   "material": "plastic with a soft ridge",
+   "colour": "#121213",
+   "finish": "satin black",
+   "detail": ["A curved bar round the pivot with round ends; it runs on under the tube to the right of the rest.", "The tube lies on the soft ridge when the arm is lifted."],
+   "motion": {"kind": "lift", "axis": "z", "travel_mm": {"v": 8.0, "c": "est", "src": null, "tol": 3, "how": "arm up and down"}},
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "round right end beside the rest, ridge on the left",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "curved bar",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.pioneerdj.com/product-images/1149/ca245e4a-9c9d-4618-8fbb-0cce6bd4b816/plx-500_2.png",
+     "shows": "band with its ridge",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "heights",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "named elevation",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    }
+   ],
+   "build": ["Curved band with a narrow ridge on top, one post below."],
+   "unknown": ["where the ridge ends under the tube"],
+   "used_for": ["tonearm.arm_lifter.bar"]
+  },
+  {
+   "id": "lifter_block",
+   "name": "Block with the lifter screw",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.4, "c": "est", "src": null, "tol": 3, "how": "the left side is hidden under the tube"},
+    "d": {"v": 8.85, "c": "drw", "src": "M11", "tol": 0.2, "how": "from y 120.45 to 129.3"},
+    "h": {"v": 2.95, "c": "drw", "src": "M11", "tol": 0.2, "how": "from 107.7 to 110.65"}
+   },
+   "dims": {
+    "screw_hole_dia": {"v": 4.9, "c": "photo", "src": "FRONT+HERO", "tol": 0.4, "how": "dark ring round the screw"},
+    "step_h": {"v": 1.5, "c": "drw", "src": "M11", "tol": 0.2, "how": "lower step behind it, from y 112.8 to 120.4"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "107.7 above the desk; the point is the middle of the screw",
+    "solids": [
+     {"xy": [[-8.1, -4.35], [3.3, -4.35], [4.0, -1.8], [4.3, 3.5], [4.3, 4.5], [-8.1, 4.5]], "h": 2.95},
+     {"cyl": [4.9, 3], "at": [0, 0, 1.9], "cut": true},
+     {"box": [8.0, 7.6, 1.5], "at": [-4.1, -8.2, 0]}
+    ],
+    "c": "photo",
+    "src": "HERO+M11",
+    "tol": 0.6
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "block with the screw beside the prong",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "heights and depth",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    }
+   ],
+   "build": ["Small flat block on the housing with a seat for the screw."],
+   "unknown": ["how far it goes to the left under the tube"],
+   "used_for": ["tonearm.arm_lifter.block"]
+  },
+  {
+   "id": "lifter_screw",
+   "name": "Lifter height screw",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 3.75, "c": "photo", "src": "FRONT+HERO", "tol": 0.3, "how": "seen in one picture, height from the side view"},
+    "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#8d8d8f",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "cross-head screw in its round seat",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M10",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "lifter height",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 10
+    }
+   ],
+   "build": ["Pan head with a cross recess, sunk a little into the block."],
+   "unknown": ["thread"],
+   "used_for": ["tonearm.lifter_screw"]
+  },
+  {
+   "id": "lifter_lever",
+   "name": "Arm lifter lever",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.5, "c": "drw", "src": "M8", "tol": 0.3, "how": "thick end of the handle"},
+    "h": {"v": 20.4, "c": "drw", "src": "M11", "tol": 0.2, "how": "from 101.5 to 121.9"}
+   },
+   "dims": {
+    "handle_len": {"v": 20.0, "c": "drw", "src": "M11", "tol": 0.5},
+    "tip_dia": {"v": 3.0, "c": "drw", "src": "M11", "tol": 0.2},
+    "tip_z": {"v": 120.45, "c": "drw", "src": "M11", "tol": 0.4, "how": "middle of the round tip; 120.0 in the pictures"},
+    "rod_dia": {"v": 2.4, "c": "drw", "src": "M11", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "101.54 above the desk; the point is the middle of the slot",
+    "solids": [
+     {"path": [[0.1, 3.6, -1.5], [0.15, 4.6, 1.55], [0.3, 6.0, 3.8], [0.45, 7.4, 5.2], [0.7, 10.8, 7.8]], "dia": 2.4},
+     {"rz": [[0, 0], [2.25, 0], [2.75, 3.44], [1.5, 18.55], [1.3, 19.3], [0.75, 19.85], [0, 20.05]], "at": [0.7, 10.55, 7.66], "axis": [2.1, 14.6, 11.25]}
+    ],
+    "c": "drw",
+    "src": "M11+M8",
+    "tol": 0.4
+   },
+   "look": {"type": "cue_lever"},
+   "material": "plastic handle on a bent rod",
+   "colour": "#141415",
+   "finish": "satin black",
+   "motion": {"kind": "swing", "axis": "x", "range_deg": {"v": 50.0, "c": "est", "src": null, "tol": 15, "how": "from arm down to arm up"}, "positions": ["up", "down"]},
+   "references": [
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "outline: rod, thick end, round tip",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 11
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 8
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "from above",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "in its slot",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Bent rod out of the slot, on it a handle that is thickest near the rod and runs out to a small round tip."],
+   "used_for": ["tonearm.lifter_lever.lever"]
+  },
+  {
+   "id": "base_cover",
+   "name": "Cover plate beside the lever",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 29.0, "c": "drw", "src": "M8", "tol": 0.4},
+    "d": {"v": 22.3, "c": "drw", "src": "M8", "tol": 0.2},
+    "h": {"v": 1.55, "c": "drw", "src": "M9", "tol": 0.2, "how": "from 101.54 to 103.09"}
+   },
+   "dims": {
+    "outer_dia": {"v": 79.1, "c": "drw", "src": "M8", "tol": 0.2, "how": "glint of the edge at 39.6 in the picture"},
+    "slot_w": {"v": 3.02, "c": "drw", "src": "M8", "tol": 0.2},
+    "slot_y0": {"v": 113.2, "c": "drw", "src": "M8", "tol": 0.2},
+    "slot_y1": {"v": 127.0, "c": "drw", "src": "M8", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "101.54 above the desk; the point is the pivot",
+    "solids": [
+     {
+      "rz": [[0, 0], [36.0, 0], [36.0, -1.5], [39.55, -1.5], [39.55, 1.05], [39.4, 1.4], [39.05, 1.55], [0, 1.55]],
+      "within": {"box": [35.0, 43.8, 6], "at": [27.5, 38.1, -2]}
+     },
+     {"box": [3.02, 13.8, 6], "at": [17.96, 25.1, -2], "cut": true},
+     {"xy": [[21.1, 19.2], [23.2, 19.2], [22.15, 21.75]], "h": 0.5, "at": [0, 0, 1.55]},
+     {"xy": [[21.05, 22.7], [23.2, 22.7], [23.2, 23.3], [21.05, 23.3]], "h": 0.5, "at": [0, 0, 1.55]},
+     {"xy": [[21.1, 26.2], [23.2, 26.2], [22.15, 28.7]], "h": 0.5, "at": [0, 0, 1.55]},
+     {"xy": [[21.05, 28.65], [23.2, 28.65], [23.2, 29.25], [21.05, 29.25]], "h": 0.5, "at": [0, 0, 1.55]}
+    ],
+    "c": "drw",
+    "src": "M8+M9",
+    "tol": 0.5
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black",
+   "detail": ["Two raised marks right of the slot, .5 mm high: an arrow head with a gap to its bar means arm up, an arrow head that touches its bar means arm down."],
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1150/7b4b67d5-5e33-4bf7-bf3e-e7b58e50c2cb/plx-500_3.png",
+     "shows": "raised plate with the lever slot",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "height",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 9
+    },
+    {
+     "source": "WTOP",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/05c2eacfc3924a0ea3c9ac32fa7b91c8/74EA5906-94F1-439D-A2D3-CB88E0955B35.png",
+     "shows": "from above",
+     "found_on": "https://www.pioneerdj.com/en/news/2016/plx-500-direct-drive-turntable-for-djs/"
+    }
+   ],
+   "build": [
+    "Segment of a disc with the lever slot, the two raised marks beside it.",
+    "Its round side is flush with the arm base disc and goes down over it to 100.0; only that edge is rounded, .5 mm."
+   ],
+   "used_for": ["tonearm.base_cover"]
+  },
+  {
+   "id": "dust_cover",
+   "name": "Dust cover",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 439.1, "c": "photo", "src": "OPEN", "tol": 2.0, "how": "cover fitted through the solved camera of the open picture, centred on the case"},
+    "d": {"v": 344.9, "c": "photo", "src": "OPEN", "tol": 2.0, "how": "cover fitted through the solved camera of the open picture, centred on the case"},
+    "h": {"v": 67.3, "c": "photo", "src": "OPEN", "tol": 2.0, "how": "cover fitted through the solved camera of the open picture, centred on the case"}
+   },
+   "dims": {
+    "top_inset": {"v": 5.3, "c": "photo", "src": "OPEN", "tol": 1.0, "how": "the walls lean in toward the top"},
+    "wall": {"v": 3.0, "c": "photo", "src": "OPEN", "tol": 0.8, "how": "cover fitted through the solved camera of the open picture, centred on the case"},
+    "lip_w": {"v": 2.0, "c": "photo", "src": "OPEN", "tol": 0.7, "how": "thicker rim round the opening"},
+    "lip_h": {"v": 6.0, "c": "photo", "src": "OPEN", "tol": 1.0, "how": "thicker rim round the opening"},
+    "closed_rim_z": {"v": 91.7, "c": "photo", "src": "OPEN", "tol": 2.0, "how": "published height 159 less the height of the cover"},
+    "hinge_axis_y": {"v": -6.4, "c": "photo", "src": "OPEN", "tol": 3, "how": "turning point that carries it from the open to the closed place"},
+    "hinge_axis_z": {"v": 83.0, "c": "photo", "src": "OPEN", "tol": 3, "how": "turning point that carries it from the open to the closed place"},
+    "open_angle_deg": {"v": 99.6, "c": "photo", "src": "OPEN", "tol": 1.0, "how": "cover fitted through the solved camera of the open picture, centred on the case"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "its rim, closed",
+    "solids": [
+     {"inset": [[2.0, 0], [2.0, 0.01]], "w": 439.1, "d": 344.9, "r": 5},
+     {"inset": [[0, 0], [0, 6.0], [2.0, 6.0], [5.0, 65.3], [7.2, 67.3]], "w": 439.1, "d": 344.9, "r": 6},
+     {"inset": [[3.6, -1], [3.6, 6], [7.9, 64.3]], "w": 439.1, "d": 344.9, "r": 3, "cut": true}
+    ],
+    "c": "photo",
+    "src": "OPEN",
+    "tol": 2
+   },
+   "look": {"type": "other"},
+   "material": "clear acrylic, smoke tint",
+   "colour": "#8a8a96",
+   "finish": "clear, slightly grey",
+   "detail": [
+    "A clear box with a thicker rim; two moulded pockets at the rear take the hinge arms.",
+    "Two soft pads at the front corners, two black stops inside at the rear: a record sleeve can stand in the open cover."
+   ],
+   "motion": {
+    "kind": "swing",
+    "axis": "x",
+    "range_deg": {"v": 99.6, "c": "photo", "src": "OPEN", "tol": 1.0, "how": "cover fitted through the solved camera of the open picture, centred on the case"}
+   },
+   "references": [
+    {
+     "source": "OPEN",
+     "url": "https://www.pioneerdj.com/product-images/1155/78ea9d80-da2c-479c-a8f6-97ba9f131711/plx-500_8.png",
+     "shows": "open, from the left",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "OPENF",
+     "url": "https://www.pioneerdj.com/product-images/1152/35f9880d-05da-4298-a5fc-b0cfa3dfbaef/plx-500_5.png",
+     "shows": "open, from the front",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "LIDCU",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/e20e9f9882264bf19c3cdd957f54a75b/6344269C-19A8-46A9-B6DC-21CA5F5C5115.jpg",
+     "shows": "close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "how the hinges go in",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Hollow box, 3 mm walls that lean in.", "Leave it off for the normal view; placed closed here."],
+   "unknown": ["exact size: no drawing shows it"],
+   "used_for": ["dust_cover"]
+  },
+  {
+   "id": "cover_hinge",
+   "name": "Hinge of the dust cover",
+   "kind": "hinge",
+   "count": 2,
+   "size": {
+    "w": {"v": 46.0, "c": "photo", "src": "OPEN", "tol": 3, "how": "plate in the pocket of the cover"},
+    "d": {"v": 24.0, "c": "est", "src": null, "tol": 6, "how": "arm down into the holder"},
+    "h": {"v": 16.0, "c": "photo", "src": "OPEN", "tol": 2, "how": "barrel"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 15.5, "c": "photo", "src": "OPEN", "tol": 1.5, "how": "round barrel"},
+    "barrel_len": {"v": 24.0, "c": "photo", "src": "OPEN", "tol": 2, "how": "round barrel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "hinge axis",
+    "solids": [
+     {"cyl": [15.5, 24], "at": [-12, 0, 0], "axis": [1, 0, 0]},
+     {"box": [15.0, 5.0, 30.0], "at": [0, -4.0, -34.0]},
+     {"box": [46.0, 14.0, 3.0], "r": 1, "at": [0, 12.0, 6.5]},
+     {"box": [24.0, 10.0, 4.0], "at": [0, 5.0, 5.0]}
+    ],
+    "c": "photo",
+    "src": "OPEN",
+    "tol": 3
+   },
+   "look": {"type": "hinge"},
+   "material": "plastic",
+   "colour": "#0f0f10",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "OPEN",
+     "url": "https://www.pioneerdj.com/product-images/1155/78ea9d80-da2c-479c-a8f6-97ba9f131711/plx-500_8.png",
+     "shows": "both hinges",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "LIDCU",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/e20e9f9882264bf19c3cdd957f54a75b/6344269C-19A8-46A9-B6DC-21CA5F5C5115.jpg",
+     "shows": "close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/turntables/PLX-500/PLX-500_DRH1378E_manual.pdf",
+     "shows": "pushed into the holder",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Round barrel with an arm down into the holder and a plate into the cover."],
+   "unknown": ["hidden parts"],
+   "used_for": ["dust_cover.hinge_l", "dust_cover.hinge_r"]
+  },
+  {
+   "id": "cover_pad",
+   "name": "Soft pad of the dust cover",
+   "kind": "foot",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.0, "c": "photo", "src": "OPEN", "tol": 1, "how": "pad on the side wall"},
+    "d": {"v": 8.0, "c": "photo", "src": "OPEN", "tol": 1, "how": "pad on the side wall"},
+    "h": {"v": 8.0, "c": "est", "src": null, "tol": 2, "how": "it stands 4 mm below the rim"}
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0c0c0c",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "OPEN",
+     "url": "https://www.pioneerdj.com/product-images/1155/78ea9d80-da2c-479c-a8f6-97ba9f131711/plx-500_8.png",
+     "shows": "at both front corners",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "OPENF",
+     "url": "https://www.pioneerdj.com/product-images/1152/35f9880d-05da-4298-a5fc-b0cfa3dfbaef/plx-500_5.png",
+     "shows": "the same",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Small clip over the rim; the cover rests on it."],
+   "used_for": ["dust_cover.pad_l", "dust_cover.pad_r"]
+  },
+  {
+   "id": "sleeve_stop",
+   "name": "Stop for a record sleeve",
+   "kind": "other",
+   "count": 2,
+   "size": {
+    "w": {"v": 27.0, "c": "photo", "src": "OPEN", "tol": 3, "how": "black wedge"},
+    "d": {"v": 10.0, "c": "photo", "src": "OPEN", "tol": 2, "how": "black wedge"},
+    "h": {"v": 9.0, "c": "est", "src": null, "tol": 3, "how": "seen from the front only"}
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "OPEN",
+     "url": "https://www.pioneerdj.com/product-images/1155/78ea9d80-da2c-479c-a8f6-97ba9f131711/plx-500_8.png",
+     "shows": "two wedges near the hinges",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    },
+    {
+     "source": "OPENF",
+     "url": "https://www.pioneerdj.com/product-images/1152/35f9880d-05da-4298-a5fc-b0cfa3dfbaef/plx-500_5.png",
+     "shows": "the same from the front",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-players-turntables/plx-500/"
+    }
+   ],
+   "build": ["Low wedge with sloped ends on the inside of the rear wall."],
+   "used_for": ["dust_cover.stop_l", "dust_cover.stop_r"]
+  }
+ ]
+}

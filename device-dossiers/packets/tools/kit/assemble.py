@@ -21,6 +21,7 @@ import time
 from pathlib import Path
 
 import bpy
+import bmesh  # only there once bpy is loaded
 import numpy as np
 from mathutils import Matrix, Vector
 from PIL import Image, ImageDraw, ImageFont
@@ -77,9 +78,12 @@ def linear(code):
 
 
 # ---- shapes: each returns vertices and faces in mm, standing on z = 0, centred on x = y = 0 -----------------------------------
-def rounded(w, d, r, steps=6):
+def rounded(w, d, r, steps=6, full=False):
+    """full: always the same number of points, also where the corner has no radius left"""
     r = max(0.0, min(r, w / 2 - 1e-3, d / 2 - 1e-3))
-    if r < 0.02:
+    if full:
+        r = max(r, 0.004)
+    elif r < 0.02:
         return [(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)]
     corners = (
         (w / 2 - r, d / 2 - r, 0),
@@ -94,9 +98,17 @@ def rounded(w, d, r, steps=6):
     ]
 
 
-def stack(rings):
-    """rings: lists of (x, y, z) with the same count, from the bottom to the top, closed at both ends"""
+def stack(rings, loop=False):
+    """rings: lists of (x, y, z) with the same count, from the bottom to the top, closed at both ends; loop: the last one
+    joins the first again (a ring with a hole)"""
     n = len(rings[0])
+    if loop:
+        m = len(rings)
+        return [p for ring in rings for p in ring], [
+            (k * n + i, k * n + (i + 1) % n, (k + 1) % m * n + (i + 1) % n, (k + 1) % m * n + i)
+            for k in range(m)
+            for i in range(n)
+        ]
     faces = [tuple(range(n - 1, -1, -1))]
     for k in range(len(rings) - 1):
         faces += [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for i in range(n)]
@@ -106,7 +118,7 @@ def stack(rings):
 
 def box(w, d, h, r=0.0, bevel=0.0, z0=0.0):
     bevel = max(0.0, min(bevel, 0.45 * h, 0.2 * min(w, d)))
-    level = lambda inset, z: [(x, y, z) for x, y in rounded(w - 2 * inset, d - 2 * inset, max(0.01, r - inset))]
+    level = lambda inset, z: [(x, y, z) for x, y in rounded(w - 2 * inset, d - 2 * inset, r - inset, full=r >= 0.02)]
     rings = [level(0, z0), level(0, z0 + h - bevel)]
     if bevel:
         rings.append(level(bevel, z0 + h))
@@ -118,12 +130,18 @@ def shifted(shape, y):
 
 
 def lathe(outline, steps=96):
+    """turned shape; an outline that ends where it began is a ring with a hole"""
     outline = [(max(r, 1e-3), z) for r, z in outline]
+    loop = len(outline) > 3 and math.dist(outline[0], outline[-1]) < 1e-6
+    outline = outline[:-1] if loop else outline
+    if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(outline, outline[1:] + outline[:1])) < 0:
+        outline = outline[::-1]
     return stack(
         [
             [(r * math.cos(2 * math.pi * i / steps), r * math.sin(2 * math.pi * i / steps), z) for i in range(steps)]
             for r, z in outline
-        ]
+        ],
+        loop,
     )
 
 
@@ -142,6 +160,119 @@ def prism(points, depth, across):
         points = points[::-1]
     rings = [[(u, s * depth / 2, z) if across else (s * depth / 2, u, z) for u, z in points] for s in ((-1, 1))]
     return stack(rings)
+
+
+def flipped(shape):
+    """from the packet's plan (y toward the player) to Blender's (y to the rear)"""
+    return [(x, -y, z) for x, y, z in shape[0]], [f[::-1] for f in shape[1]]
+
+
+def aimed(shape, at, axis=None, turn=0.0):
+    """stand a shape on a point of the piece; axis = where its height points, turn = clockwise seen against it (packet axes)"""
+    m = aim(axis or (0, 0, 1), turn)
+    return [tuple(m @ Vector(v) + Vector((at[0], -at[1], at[2]))) for v in shape[0]], shape[1]
+
+
+def aim(axis, turn=0.0):
+    """rotation for a piece whose height runs along axis; seen from outside its up is up, as in FACES"""
+    out = Vector((axis[0], -axis[1], axis[2])).normalized()
+    up = Vector((0, 0, 1)) if abs(out.z) < 0.999 else Vector((0, 1 if out.z > 0 else -1, 0))
+    up = (up - up.dot(out) * out).normalized()
+    m = Matrix((up.cross(out), up, out)).transposed()
+    return m @ Matrix.Rotation(math.radians(-(turn or 0.0)), 3, "Z")
+
+
+def tube(path, dia, steps=20):
+    """a round tube along points; the ring is carried along without twisting"""
+    pts = [Vector(p) for p in path]
+    way = [(pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized() for i in range(len(pts))]
+    side = way[0].orthogonal().normalized()
+    rings = []
+    for p, w in zip(pts, way):
+        side = (side - side.dot(w) * w).normalized()
+        other = w.cross(side)
+        rings.append(
+            [
+                tuple(p + dia / 2 * (math.cos(2 * math.pi * i / steps) * side + math.sin(2 * math.pi * i / steps) * other))
+                for i in range(steps)
+            ]
+        )
+    return stack(rings)
+
+
+def stepped(w, d, r, inset):
+    """a rounded box whose sides move in by [inset, height]"""
+    return stack([[(x, y, z) for x, y in rounded(w - 2 * i, d - 2 * i, r - i, full=True)] for i, z in inset])
+
+
+def plan(outline, holes, h, z0=0.0):
+    """an outline seen from above (x right, y toward the player), pulled up, with holes"""
+    curve = bpy.data.curves.new("plan", "CURVE")
+    curve.dimensions, curve.fill_mode, curve.extrude = "2D", "BOTH", h / 2
+    for points in [outline] + list(holes or []):
+        points = points[:-1] if tuple(points[0]) == tuple(points[-1]) else points
+        line = curve.splines.new("POLY")
+        line.points.add(len(points) - 1)
+        for point, (x, y) in zip(line.points, points):
+            point.co = (x, -y, 0, 1)
+        line.use_cyclic_u = True
+    o = bpy.data.objects.new("plan", curve)
+    bpy.context.collection.objects.link(o)
+    bpy.context.view_layer.update()
+    data = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(o)
+    whole = bmesh.new()
+    whole.from_mesh(data)
+    bmesh.ops.remove_doubles(whole, verts=whole.verts, dist=1e-4)
+    whole.to_mesh(data)
+    whole.free()
+    shape = [(v.co.x, v.co.y, v.co.z + h / 2 + z0) for v in data.vertices], [tuple(q.vertices) for q in data.polygons]
+    bpy.data.meshes.remove(data)
+    return shape
+
+
+def solid(q):
+    """one entry of profile.solids as a shape in the piece's own place"""
+    at, turn = q.get("at") or (0, 0, 0), q.get("turn") or 0.0
+    if q.get("box"):
+        w, d, h = q["box"]
+        return aimed(box(w, d, h, q.get("r") or 0.0, q.get("bevel") or 0.0), at, q.get("axis"), turn)
+    if q.get("cyl"):
+        return aimed(cylinder(*q["cyl"], q.get("bevel") or 0.0), at, q.get("axis"), turn)
+    if q.get("rz"):
+        return aimed(lathe(q["rz"]), at, q.get("axis"), turn)
+    if q.get("inset"):
+        return aimed(stepped(q["w"], q["d"], q.get("r") or 0.0, q["inset"]), at, q.get("axis"), turn)
+    if q.get("xy"):
+        return aimed(plan(q["xy"], q.get("holes"), q["h"]), at, None, turn)
+    if q.get("pts"):
+        return aimed(prism([tuple(v) for v in q["pts"]], q["d"], True), at, q.get("axis"), turn)
+    if q.get("path"):
+        return aimed(tube([(x, -y, z) for x, y, z in q["path"]], q["dia"]), at)
+    r = q["ball"] / 2
+    return aimed(lathe([(r * math.cos(a * math.pi / 24), r + r * math.sin(a * math.pi / 24)) for a in range(-12, 13)]), at)
+
+
+def dots(rows):
+    """rows of raised round dots on a cone or a plate (the strobe dots of a platter)"""
+    points, faces = [], []
+    for row in rows:
+        lean = math.radians(row.get("lean_deg") or 0.0)
+        for k in range(int(row["count"])):
+            a = math.radians((row.get("first_deg") or 0.0) + 360 * k / row["count"])
+            out, along = Vector((math.sin(a), math.cos(a), 0)), Vector((math.cos(a), -math.sin(a), 0))
+            normal = out * math.sin(lean) + Vector((0, 0, 1)) * math.cos(lean)
+            down = normal.cross(along)
+            foot, n = len(points), 14
+            for rise, dia in ((-0.05, row["dia"]), (row.get("rise") or 0.1, row.get("top_dia") or row["dia"])):
+                mid = out * row["r"] + Vector((0, 0, row["z"])) + normal * rise
+                points += [
+                    tuple(mid + dia / 2 * (math.cos(2 * math.pi * i / n) * along + math.sin(2 * math.pi * i / n) * down))
+                    for i in range(n)
+                ]
+            faces += [(foot + i, foot + (i + 1) % n, foot + n + (i + 1) % n, foot + n + i) for i in range(n)]
+            faces.append(tuple(foot + n + i for i in range(n)))
+    return points, faces
 
 
 # ---- Blender helpers ----------------------------------------------------------------------------------------------------------
@@ -174,6 +305,17 @@ def mesh(name, shape, mat):
     m.validate()
     m.update()
     return m
+
+
+def softened(data, radius):
+    """the same piece with every sharp edge rounded"""
+    o = add("soft", data)
+    soft = o.modifiers.new("round", "BEVEL")
+    soft.width, soft.segments, soft.limit_method, soft.angle_limit = radius, 3, "ANGLE", math.radians(35)
+    bpy.context.view_layer.update()
+    result = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(o)
+    return result
 
 
 def add(name, data, matrix=None, parent=None):
@@ -224,6 +366,36 @@ class Artwork:
         mask = mask.resize((max(1, round(x1 - x0)), max(1, round(y1 - y0))), Image.LANCZOS)
         self.image.paste(Image.new("RGBA", mask.size, color), (round(x0), round(y0)), mask)
 
+    def round_text(self, f, color):
+        """letters that stand on a circle: their foot lies at r_mm; reads "from outside" turns their tops to the middle;
+        reads "upright at 270" is for the figures of a dial: middle at r_mm, each upright once it is turned to that place"""
+        words, tall, r = str(f["text"]), f["size_mm"], f["r_mm"]
+        path = next((q for q in FONTS if Path(q).exists()), None)
+        if not path or not words.strip():
+            return
+        font, out = ImageFont.truetype(path, 160), 0 if "outside" in str(f.get("reads")) else 1
+        upright = re.search(r"upright at (-?\d+)", str(f.get("reads")))
+        cap = font.getbbox("H")
+        wide = [font.getlength(c) * tall / (cap[3] - cap[1]) for c in words]
+        a0, a1, mid = f["from_deg"], f["to_deg"], r if upright else r + tall / 2 * (1 if out else -1)
+        room = math.radians(abs(a1 - a0)) * mid
+        squeeze, at = min(1.0, room / sum(wide)), 0.0
+        for c, w in zip(words, wide):
+            a = a0 + (a1 - a0) * (at + w / 2) / sum(wide)
+            at += w
+            box, size = font.getbbox(c), 160 / (cap[3] - cap[1]) * tall * PX / 160
+            if box[2] <= box[0]:
+                continue
+            glyph = Image.new("L", (box[2] - box[0] + 8, cap[3] - cap[1] + 80))
+            ImageDraw.Draw(glyph).text((4 - box[0], 40 - cap[1]), c, 255, font=font)
+            glyph = glyph.resize((max(1, round(glyph.width * size * squeeze)), max(1, round(glyph.height * size))), Image.LANCZOS)
+            turned = a - int(upright[1]) if upright else a if out else a + 180
+            glyph = glyph.rotate(-turned, expand=True, resample=Image.BICUBIC)
+            u, v = self.at(f["centre"][0] + mid * math.sin(math.radians(a)), f["centre"][1] - mid * math.cos(math.radians(a)))
+            self.image.paste(
+                Image.new("RGBA", glyph.size, color), (round(u - glyph.width / 2), round(v - glyph.height / 2)), glyph
+            )
+
     def ring(self, centre, r, a0, a1, w0, w1, color):
         for a in np.arange(a0, a1 + 0.25, 0.5):
             w = w0 + (w1 - w0) * (a - a0) / max(1e-6, a1 - a0)
@@ -256,6 +428,14 @@ class Artwork:
                     [mid - word / 2, q + 0.22 * hgt, mid + word / 2, r[3] - 0.22 * hgt],
                     f.get("text_color") or "#121212",
                 )
+        elif kind == "printed_arc_text" and f.get("centre"):
+            self.round_text(f, color)
+        elif kind == "printed_icon" and r:  # only the place and size of a small sign: a screen on its foot
+            x0, y0, x1, y1 = r
+            low, up = (y0, y1) if self.flip else (y1, y0)
+            foot = low + (up - low) * 0.25
+            self.line([(x0, foot), (x0, up), (x1, up), (x1, foot), (x0, foot)], 0.25, color)
+            self.line([(x0, low), (x1, low)], 0.25, color)
         elif kind == "printed_frame":
             wide = f.get("line_mm") or 0.4
             for a, b in f.get("lower_pieces") or [[r[0], r[2]]]:
@@ -296,6 +476,7 @@ class Artwork:
 
     def scale(self, c):
         s, slot = c.get("scale") or {}, c.get("slot") or {}
+        s = s if isinstance(s, dict) else {}
         if not s.get("ticks") or "x0" not in s or not slot:
             return
         count = s["ticks"]
@@ -329,8 +510,39 @@ def part_mesh(p, dossier):
     see_through = 0.35 if look.get("type") == "led_meter" else 1.0
     mat = material(colors[0], glow=glow, metal=metal, rough=0.34 if metal else 0.45, alpha=see_through)
     white = lambda *a, y=0.0: mesh("mark", shifted(box(*a), y), material("#efefef", rough=0.5))
+    if f.get("solids"):
+        made = []
+        for q in f["solids"]:
+            code = hexes(q.get("colour") or p.get("colour"))[0]
+            shiny = metal if not q.get("colour") else 0.8 if q.get("metal") else 0.0
+            paint = material(
+                code, glow=q.get("glow") or 0.0, metal=shiny, rough=0.34 if shiny else 0.45, alpha=q.get("alpha") or 1.0
+            )
+            if q.get("cut"):
+                made = [both(p["id"], None, solid(q), paint, m, "DIFFERENCE") for m in made]
+            else:
+                made.append(mesh(p["id"], solid(q), paint))
+                for other in [q["within"]] if isinstance(q.get("within"), dict) else q.get("within") or []:
+                    made[-1] = both(p["id"], None, solid(other), paint, made[-1], "INTERSECT")
+                if q.get("round"):
+                    made[-1] = softened(made[-1], q["round"])
+        if f.get("dots"):
+            made.append(mesh("dots", dots(f["dots"]), material(hexes(look.get("dot_color") or "#d8d8da")[0], rough=0.4)))
+        whole = made[0]
+        for m in made[1:]:
+            whole = join(p["id"], whole, m)
+        return whole
+    if f.get("inset"):
+        return mesh(p["id"], stepped(w, d, number(size.get("corner_r")) or dims("corner_r") or 0.0, f["inset"]), mat)
+    if f.get("xy"):
+        return mesh(p["id"], plan(f["xy"], f.get("holes"), h), mat)
+    if f.get("path"):
+        return mesh(p["id"], tube([(x, -y, z) for x, y, z in f["path"]], number(f.get("dia")) or dia), mat)
     if f.get("rz"):
         made = mesh(p["id"], lathe(f["rz"]), mat)
+        if f.get("dots"):
+            code = hexes(look.get("dot_color") or "#d8d8da")[0]
+            made = join(p["id"], made, mesh("dots", dots(f["dots"]), material(code, rough=0.4)))
         if dims("pointer_w") and dims("pointer_len"):
             long, top = dims("pointer_len"), max(z for _, z in f["rz"])
             edge = max(r for r, z in f["rz"] if z > top - 0.1)
@@ -385,10 +597,11 @@ def join(name, a, b):
         [],
         [tuple(p.vertices) for p in a.polygons] + [tuple(i + count for i in p.vertices) for p in b.polygons],
     )
-    for m in (a.materials[0], b.materials[0]):
+    for m in list(a.materials) + list(b.materials):
         data.materials.append(m)
-    for poly in data.polygons[len(a.polygons) :]:
-        poly.material_index = 1
+    kinds = [q.material_index for q in a.polygons] + [q.material_index + len(a.materials) for q in b.polygons]
+    for poly, kind in zip(data.polygons, kinds):
+        poly.material_index = kind
     data.update()
     return data
 
@@ -442,6 +655,8 @@ def hole(item, W, D):
     """outlines cut through the cover for one placed piece"""
     place = lambda pts, x, y: [(u + x - W / 2, v + D / 2 - y) for u, v in pts]
     s, o = item.get("slot"), item.get("opening")
+    if (item.get("face") or "top") != "top" or item.get("axis"):
+        return
     if s and "y0" in s:
         yield place(rounded(s["w"], s["y1"] - s["y0"], 0.3), s["x"], (s["y0"] + s["y1"]) / 2)
     elif s and "x0" in s:
@@ -572,7 +787,7 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.scene.unit_settings.scale_length = 0.001
     ground = hexes(((dossier["body"].get("engine") or {}).get("top_color")) or "#1b1b1d")[0]
-    art = {}
+    art, raised = {}, {}
     for face, across in (("top", (W, D)), ("rear", (W, H)), ("front", (W, H))):
         panel = dossier.get(face + "_panel") or {}
         prints = panel.get("panels_and_prints") or panel.get("prints") or []
@@ -582,7 +797,11 @@ def main():
                 sheet.draw.rectangle(sheet.rect([module["x"][0], 0, module["x"][1], D]), fill=module["color"])
         order = {"printed_box": 0, "printed_fill": 0, "recess": 1}
         for f in sorted(prints, key=lambda f: order.get(f["kind"], 2)):
-            sheet.add(f)
+            if face == "top" and f.get("level"):  # printed on a piece that stands above the top face
+                level = round(number(f["level"]), 2)
+                raised.setdefault(level, Artwork(W, D, None, False)).add(f)
+            else:
+                sheet.add(f)
         for c in panel.get("controls") or []:
             sheet.scale(c)
         art[face] = out / f"{name}-print-{face}.png"
@@ -617,6 +836,8 @@ def main():
             meshes[key] = part_mesh(p, dossier)
         if not meshes[key]:
             faults.append(f"{key}: no shape can be made from its sizes")
+    top = dossier.get("top_panel") or {}
+    on_pieces = [f for f in top.get("panels_and_prints") or top.get("prints") or [] if f.get("level") and f.get("rect")]
     root = add(name, None)
     controls = {
         c["id"]: c
@@ -625,10 +846,13 @@ def main():
     }
     for item in items["instances"]:
         data, face = meshes.get(item["part"]), item.get("face") or "top"
-        if not data:
+        if not data or item.get("shown") is False and "--all" not in sys.argv:
             continue
         x, y, z = item["x"] - W / 2, D / 2 - item["y"], item["z"]
-        o = add(item["id"], data, turned(face, (x, y, z)), root)
+        where = turned(face, (x, y, z))
+        if item.get("axis"):
+            where = Matrix.Translation((x, y, z)) @ aim(item["axis"]).to_4x4()
+        o = add(item["id"], data, where, root)
         o["part"], o["known"] = item["part"], item.get("c") or ""
         if item.get("rot_deg") is not None:
             o.matrix_basis = o.matrix_basis @ Matrix.Rotation(math.radians(-item["rot_deg"]), 4, "Z")
@@ -650,7 +874,13 @@ def main():
                     )
         if c.get("cap_icon") == "play_pause":
             c["cap_text"] = ">/II"
-        if c.get("cap_text") and face == "top":
+        printed = any(
+            f.get("text")
+            and abs(f["rect"][0] + f["rect"][2] - 2 * item["x"]) < 12
+            and abs(f["rect"][1] + f["rect"][3] - 2 * item["y"]) < 12
+            for f in on_pieces
+        )
+        if c.get("cap_text") and face == "top" and not printed:
             curve = bpy.data.curves.new(item["id"] + " text", "FONT")
             curve.body, curve.align_x, curve.align_y, curve.extrude = str(c["cap_text"]), "CENTER", "CENTER", 0.01
             curve.materials.append(material(hexes(c.get("light") or "#e6e6e6")[0], glow=1.0))
@@ -670,6 +900,19 @@ def main():
                 uv.data[loop.index].uv = (v.x / W + 0.5, v.z / H)
             sheet.materials.append(material("#121213", image=art[face], rough=0.5))
             add("print " + face, sheet, None, root).location = (0, y, 0)
+    for level, sheet in raised.items():
+        path = out / f"{name}-print-level-{level:g}.png"
+        sheet.image.save(path)
+        film = bpy.data.meshes.new(f"print {level:g}")
+        u0, v0, u1, v1 = [q / PX for q in sheet.image.getbbox() or (0, 0, 1, 1)]
+        x0, x1, y0, y1 = u0 - W / 2, u1 - W / 2, D / 2 - v1, D / 2 - v0
+        film.from_pydata([(x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0)], [], [(0, 1, 2, 3)])
+        uv = film.uv_layers.new(name="print")
+        for loop in film.loops:
+            v = film.vertices[loop.vertex_index].co
+            uv.data[loop.index].uv = (v.x / W + 0.5, v.y / D + 0.5)
+        film.materials.append(material("#121214", image=path, rough=0.5))
+        add(film.name, film, None, root).location = (0, 0, H + level + 0.05)
     size = max(W, D)
     lights(size)
     view = option("--camera")
@@ -677,7 +920,7 @@ def main():
     camera(cameras, view, size)
     scene = bpy.context.scene
     scene.render.engine, scene.cycles.samples, scene.cycles.use_denoising = "CYCLES", int(option("--samples", 24)), True
-    scene.render.film_transparent = True
+    scene.render.film_transparent, scene.cycles.transparent_max_bounces = True, 32
     scene.view_settings.view_transform = "Standard"
     scene.render.filepath = str(out / f"{name}-{(view or 'view').lower()}.png")
     bpy.ops.wm.save_as_mainfile(filepath=str(out / f"{name}.blend"))

@@ -16,7 +16,10 @@ packet up when you build it.
    picture that lies over the maker's own. Use it as the starting scene, and run the overlay again while you model.
 4. Move the packet: `git mv device-dossiers/packets/<id> device-dossiers/<id>`.
 5. From `studio/`, make the first automatic build: `bash factory/build.sh <id>`. The Blender factory reads `dossier.json` as it
-   is. All packets here have passed this step. The generic factory does not know the special shapes of a unit yet.
+   is and writes a GLB for every packet here. The generic factory does not know the special shapes of a unit yet, so its last check
+   may still stop the script after the GLB is written: on the label of a generic jog wheel ("thin overlay on Machined record"), and
+   on turntable shapes that are drawn only for units named in `turntable_io.py` and `arms.py`. Those messages go away as you model
+   the unit; they are not faults in the packet.
 6. Model the pieces in `parts.json` one by one. Use `profile` for the side outline and `build` for the order of the steps, then
    follow `../../studio/AGENTS.md` for lettering, views and review.
 7. Continue with "Adding another measured preset" in `../../studio/V3-PLAN.md`. `node device-dossiers/packets/tools/studio_check.mjs
@@ -58,6 +61,10 @@ packet up when you build it.
   over them (`pic.py wall` lays the front, the rear or an end flat from an angled picture), `camera.py` and `zoom.py` solve and use the
   camera of an angled picture, `assemble.py` puts the unit together in Blender, `fetch.py` keeps the record of sources, `kit.py`
   writes the packet, `check_packet.py` is the check that every packet passes. `METHOD.md` in the same folder explains the order.
+  `SHAPES.md` explains the shape words in `parts.json` (`rz`, `inset`, `xy`, `solids`, `dots` and the others) and how pieces and
+  printing are placed. Read it before you write your own importer for a packet.
+- One more look at a detail while you model: `camera.py look <packet> <camera.json> <picture> <x,y,z> <out.jpg>` shows the maker's
+  picture around any point in mm, and `camera.py meet` turns the same mark in two pictures into x, y and z.
 - `tools/fetch_refs.py`: downloads the pictures and manuals of a packet.
 - `tools/studio_check.mjs`: asks the studio's own import code whether a packet fits.
 - `parts/`: 138 bought-in parts (sockets, screws, switches, faders, lights) with sizes and sources, for all devices.

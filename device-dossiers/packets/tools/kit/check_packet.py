@@ -18,8 +18,10 @@ NEED = [
 TAGS = {"pub", "3p", "drw", "photo", "est", "mem"}
 VIEWS = ["top", "front", "rear", "left", "right", "bottom", "angle", "detail", "inside"]
 KNOWN = set(
-    "button performance_pad knob encoder rotary_switch switch joystick jog_wheel pitch_fader channel_fader crossfader paddle_lever display led_meter touch_strip socket terminal platter tonearm lamp led label grille wheel vent hinge".split()
+    "button performance_pad knob encoder rotary_switch switch joystick jog_wheel pitch_fader channel_fader crossfader paddle_lever display led_meter touch_strip socket terminal platter tonearm lamp led label grille wheel vent hinge "
+    "turntable_platter spindle ep_adaptor headshell_stand power_switch_knob strobe_light target_light counterweight stylus_pressure_ring headshell locking_nut arm_height_ring tonearm_lock tonearm_dial cue_lever arm_lift arm_rest arm_clamp".split()
 )
+ARM = "turntable_platter spindle ep_adaptor headshell_stand strobe_light tonearm counterweight stylus_pressure_ring headshell locking_nut arm_height_ring tonearm_lock tonearm_dial cue_lever arm_lift arm_rest arm_clamp".split()
 
 
 def values(o, path=""):
@@ -86,6 +88,12 @@ def outline_faults(p):
     ]
     h = val(z.get("h")) or val(z.get("protrude")) or val(z.get("hgt"))
     for k, L in f.items():
+        if k in ("path", "xy", "holes", "solids", "dots"):
+            continue
+        if k == "inset":  # [how far the sides move in, height]
+            if h and abs(max(q[1] for q in L) - h) > max(0.6, 0.06 * h):
+                out.append(f'the outline "inset" ends at {max(q[1] for q in L):.1f} mm, the piece is {h:.1f} high')
+            continue
         if not (isinstance(L, list) and L and all(isinstance(q, (list, tuple)) and len(q) >= 2 for q in L)):
             continue
         U = {(round(float(q[0]), 2), round(float(q[1]), 2)) for q in L}
@@ -179,7 +187,7 @@ def run(d):
     solid = [
         c
         for c in top
-        if c["type"] not in ("display", "led_meter", "touch_strip", "label", "platter", "tonearm", "lamp", "led")
+        if c["type"] not in ["display", "led_meter", "touch_strip", "label", "platter", "tonearm", "lamp", "led"] + ARM
         and not c.get("inside")
     ]
     for i, a in enumerate(solid):
@@ -209,11 +217,22 @@ def run(d):
             E.append(f"{i['id']} uses unknown piece {i['part']}")
         if any(i.get(k) is None for k in "xyz"):
             E.append(f"{i['id']} has no full position")
+    there = {q["id"] for q in A["instances"]}
+    made = {
+        c["id"]: c["made_of"]
+        for f in ("top", "front", "rear", "left", "right")
+        for c in (D.get(f + "_panel") or {}).get("controls", [])
+        if c.get("made_of")
+    }
     for i in ids:
-        if i not in {q["id"] for q in A["instances"]}:
+        if i not in there and not made.get(i):
             E.append(f"{i} is not in assembly.json")
+    for i, L in made.items():
+        for q in L:
+            if q not in there:
+                E.append(f"{i} is made of {q}, which is not in assembly.json")
     for i in A["instances"]:
-        if parts.get(i["part"], {}).get("kind") == "screw" and not i.get("face"):
+        if parts.get(i["part"], {}).get("kind") == "screw" and not i.get("face") and not i.get("axis"):
             W.append(f"{i['id']} does not say which side it points to (face= in P.place)")
     kinds = {p["kind"] for p in parts.values()}
     if "chassis" not in kinds:
@@ -283,6 +302,10 @@ def run(d):
                     E.append(f"{f}: contains an e-mail address")
                 if re.search(r"(token|secret|signature|X-Amz-[A-Za-z]+)=[A-Za-z0-9%/_-]{12,}", t):
                     E.append(f"{f}: contains a signed or secret link")
+    for p in parts.values():
+        for q in (p.get("profile") or {}).get("solids") or []:
+            if not set(q) & {"box", "cyl", "rz", "xy", "pts", "path", "ball", "inset"}:
+                E.append(f"piece {p['id']}: a solid without a shape: {str(q)[:80]}")
     h = [c["conf"].get("h") for c in top if c.get("conf", {}).get("h")]
     info = (
         f"{len(parts)} pieces, {len(A['instances'])} placements, {len(top)} top controls, {len(I['images'])} images ({real} real photos), {len(R)} cameras | numbers: "

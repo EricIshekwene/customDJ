@@ -9,7 +9,7 @@ kind: manual | service | drawing | photo | page.   V: top front rear left right 
 Files go to <raw_dir>/<kind>/, one record per file in sources.json. A host the network refuses, or a site that answers with a
 bot check, is written to blocked.json and skipped: never work around it."""
 
-import sys, os, re, json, time, hashlib, subprocess, urllib.parse, datetime
+import sys, os, re, json, time, hashlib, subprocess, urllib.parse, datetime, fcntl
 
 MAGIC = {
     b"%PDF": ".pdf",
@@ -37,6 +37,15 @@ def load(p, d):
 def save(p, v):
     json.dump(v, open(p + ".tmp", "w"), indent=1, ensure_ascii=False)
     os.replace(p + ".tmp", p)
+
+
+def note(p, change):
+    """read a record file, change it and write it back while nobody else does: several downloads may run at once"""
+    with open(p + ".lock", "w") as door:
+        fcntl.flock(door, fcntl.LOCK_EX)
+        L = change(load(p, []))
+        save(p, L)
+    return L
 
 
 def size(p):
@@ -79,17 +88,16 @@ def get(raw, kind, a):
     urls = [best(u) for i, u in enumerate(a) if re.match(r"https?://", u) and a[i - 1] != "--page"]
     os.makedirs(f"{raw}/{kind}", exist_ok=True)
     S = load(f"{raw}/sources.json", [])
-    B = load(f"{raw}/blocked.json", [])
     have = {s["url"] for s in S}
     for u in urls:
         if u in have:
             print("have", u)
             continue
-        tmp = f"{raw}/{kind}/.part"
+        tmp = f"{raw}/{kind}/.part{os.getpid()}"
         meta = dict(page=page, view=opt(a, "--view"), real=opt(a, "--real"), shows=opt(a, "--shows"))
         why = curl(u, tmp, tmp + ".h")
         if why:
-            B = [b for b in B if b["url"] != u] + [dict(url=u, kind=kind, why=why, **meta)]
+            note(f"{raw}/blocked.json", lambda B: [b for b in B if b["url"] != u] + [dict(url=u, kind=kind, why=why, **meta)])
             print("BLOCKED", why, u)
             continue
         blob = open(tmp, "rb").read()
@@ -105,7 +113,8 @@ def get(raw, kind, a):
             )
         )
         if kind != "page" and ext == ".html":
-            B.append(dict(url=u, kind=kind, why="answered with a web page, not a file", **meta))
+            wrong = dict(url=u, kind=kind, why="answered with a web page, not a file", **meta)
+            note(f"{raw}/blocked.json", lambda B: B + [wrong])
             print("NOT A FILE", u)
             continue
         base = (
@@ -126,16 +135,13 @@ def get(raw, kind, a):
             os.replace(tmp, f"{raw}/{kind}/{name}")
             rec["file"] = f"{kind}/{name}"
         rec["px"] = size(f"{raw}/{rec['file']}")
-        S.append(rec)
+        S = note(f"{raw}/sources.json", lambda S: S + [rec])
         have.add(u)
-        save(f"{raw}/sources.json", S)
         print("ok", rec["file"], rec["px"] or f"{len(blob)} bytes", "(same picture as before)" if dup else "")
         time.sleep(0.3)
-    for t in (".part", ".part.h"):
+    for t in (f".part{os.getpid()}", f".part{os.getpid()}.h"):
         if os.path.exists(f"{raw}/{kind}/{t}"):
             os.remove(f"{raw}/{kind}/{t}")
-    save(f"{raw}/sources.json", S)
-    save(f"{raw}/blocked.json", B)
 
 
 def pics(raw, u, match):

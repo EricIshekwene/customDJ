@@ -15,7 +15,7 @@ the top face."""
 import json, math, os, re, sys, hashlib, datetime, collections, subprocess
 
 RANK = {"pub": 0, "drw": 1, "3p": 2, "photo": 3, "est": 5, "mem": 6}
-KINDS = "chassis plate panel foot screw knob encoder button pad fader_cap fader_slot jog platter tonearm switch lever display lens led socket terminal grille light label wheel strip other".split()
+KINDS = "chassis plate panel foot screw knob encoder button pad fader_cap fader_slot jog platter tonearm switch lever display lens led socket terminal grille light label wheel strip hinge cable ring dial bezel lamp other".split()
 MM = 2
 
 
@@ -274,6 +274,7 @@ class Packet:
             [],
         )
         s.identity, s.bodyd, s.materials, s.specs, s.io, s.gaps, s.brief, s.extra, s.play = {}, {}, [], {}, [], [], {}, {}, []
+        s.groups = []
         s.W = s.D = s.H = s.flat = None
         s.saved = load(f"{s.raw}/sources.json", [])
         s.blocked = load(f"{s.raw}/blocked.json", [])
@@ -390,11 +391,43 @@ class Packet:
         s.items.append(dict(part=part, id=id, a=a, b=b, section=section, name=name, face=face, kw=kw))
         return id
 
-    def place(s, part, id, x, y, z=0.0, rot=None, parent=None, note=None, face=None):
-        """place a piece that is not a control (chassis, plate, foot, screw); face: the side it points to when that is not the top"""
+    def place(s, part, id, x, y, z=0.0, rot=None, parent=None, note=None, face=None, axis=None, shown=None):
+        """place a piece that is not a control (chassis, plate, foot, screw). face: the side it points to when that is not the top.
+        axis=(dx, dy, dz): for a piece that points anywhere else (a tonearm weight, a tilted post): the direction its own height
+        runs in, x right, y toward the player, z up. rot: then turned round that direction, degrees, clockwise seen against it.
+        shown=False: supplied with the unit but left off in the normal view (a dust cover)."""
         if part not in s.parts:
             raise SystemExit(f"{id}: unknown part {part}")
-        s.items.append(dict(part=part, id=id, x=x, y=y, z=z, rot=rot, parent=parent, note=note, face=None, points=face))
+        if axis is not None:
+            size = math.sqrt(sum(float(v) ** 2 for v in axis))
+            axis = [round(float(v) / size, 5) + 0.0 for v in axis]
+        s.items.append(
+            dict(
+                part=part, id=id, x=x, y=y, z=z, rot=rot, parent=parent, note=note, face=None, points=face, axis=axis, shown=shown
+            )
+        )
+
+    def control_of(s, pieces, id, at, section, name, type, face="top", c="drw", src=None, tol=0.3, **kw):
+        """a control the studio knows as one thing but that is made of several placed pieces (a tonearm, a weight on its shaft):
+        it goes into the dossier with made_of, the pieces themselves are placed with place()"""
+        x, y = (at.x, at.y) if isinstance(at, Shape) else at
+        known = max((q for q in (x, y) if isinstance(q, Num)), key=lambda n: RANK[n.c], default=Num(0, c, src, tol))
+        s.groups.append(
+            dict(
+                face=face,
+                control={
+                    **dict(id=id, section=section, type=type, name=name, x=plain(x), y=plain(y)),
+                    **plain(kw),
+                    **dict(
+                        made_of=list(pieces),
+                        conf=dict(pos=known.c, size=c, h=c, tol_mm=dict(pos=known.tol if known.tol is not None else tol)),
+                        src=src or known.src,
+                        surface=face,
+                    ),
+                },
+            )
+        )
+        return id
 
     def print(s, kind, rect, src, face="top", **kw):
         s.prints[face].append(dict(kind=kind, rect=plain(list(rect)), src=src, **plain(kw)))
@@ -513,6 +546,8 @@ class Packet:
         for it in s.items:
             if it["face"]:
                 faces[it["face"]].append(s.control(it))
+        for g in s.groups:
+            faces[g["face"]].append(g["control"])
         fit = [s.solve(c, faces) if "points" in c else s.from_file(c) for c in s.cams]
         fit = [f for f in fit if f]
         dossier = dict(
@@ -567,6 +602,7 @@ class Packet:
             )
         A = []
         for it in s.items:
+            op = {k[8:]: plain(v) for k, v in s.parts[it["part"]]["dims"].items() if k.startswith("opening_")}
             if it["face"] is None:
                 q = max((n for n in (it["x"], it["y"], it["z"]) if isinstance(n, Num)), key=lambda n: RANK[n.c], default=None)
                 A.append(
@@ -576,11 +612,14 @@ class Packet:
                             id=it["id"],
                             part=it["part"],
                             face=it.get("points"),
+                            axis=it.get("axis"),
                             x=plain(it["x"]),
                             y=plain(it["y"]),
                             z=plain(it["z"]),
                             rot_deg=plain(it["rot"]),
                             parent=it["parent"],
+                            shown=it.get("shown"),
+                            opening=op or None,
                             c=q.c if q is not None else None,
                             tol=q.tol if q is not None else None,
                             src=q.src if q is not None else None,
@@ -603,8 +642,6 @@ class Packet:
                 base["rot_deg"] = c["rot_deg"]
             if c.get("tilt_deg"):
                 base["tilt_deg"] = c["tilt_deg"]
-            dm = s.parts[it["part"]]["dims"]
-            op = {k[8:]: plain(v) for k, v in dm.items() if k.startswith("opening_")}
             base.update(c=c["conf"]["pos"], tol=c["conf"]["tol_mm"].get("pos"))
             base.update({k: v for k, v in (("slot", c.get("slot")), ("opening", op)) if v})
             A.append({k: v for k, v in base.items() if v is not None})
@@ -617,7 +654,7 @@ class Packet:
                 id=s.id,
                 units="mm",
                 generated=today,
-                how_to_read="one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; profile rz = [radius, height above the piece's own base]",
+                how_to_read="one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; solids = several of these put together, cut = taken away; dots = rows of raised dots",
                 parts=P,
             ),
         )
@@ -629,6 +666,7 @@ class Packet:
                 units="mm",
                 origin="rear-left corner of the top face in plan, desk level in height",
                 axes="x right, y toward the player, z up. Blender: X = x - W/2, Y = D/2 - y, Z = z",
+                direction="face = the wall a piece points out of (none: up). axis = the direction the piece's own height runs in, x right, y toward the player, z up; rot_deg turns it round that direction, clockwise seen against it. shown = false: supplied with the unit, left off in the normal view",
                 anchor="pieces on the top: x and y are the centre seen from above, z is the level they stand on. Pieces on the front, rear and ends: the point is their centre on that wall. Case pieces: x and y are the centre seen from above, z is their lowest point, or the point the note names",
                 openings="slot and opening are cut through the top cover at that place",
                 tags="c = how the place is known (drw drawing, photo, pub, est estimate), tol = +- mm",
@@ -766,7 +804,7 @@ class Packet:
                 source=cam["src"],
                 url=q["url"],
                 sha256=q.get("sha256"),
-                how="marks matched between a straight-on and an angled picture",
+                how=c.get("how") or "marks matched between a straight-on and an angled picture",
                 frame=c["frame"],
                 focal_px=c["focal_px"],
                 centre_px=c["centre_px"],

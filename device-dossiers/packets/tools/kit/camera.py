@@ -5,6 +5,27 @@
                                                                 lay the measured layout on the picture: is every control where we say?
   camera.py solve <packet folder> <straight-on picture> <x0,y0,x1,y1> <angled picture> <out.json> [--overlay out.jpg]
                                                                 match the two pictures, solve the camera, check every height
+  camera.py points <packet folder> <picture> <points.json> <out.json>
+                                                                solve from marks read by hand: a list of [[x, y, z], [px, py]],
+                                                                x and y as on the top face, z above the desk; 6 or more, not all
+                                                                at one height; good to about 0.5 mm
+  camera.py dots <packet folder> <picture> <points.json> <out.json>
+                                                                turntables: starts from the same hand marks, then finds the
+                                                                strobe dots of the platter by itself and solves on hundreds of
+                                                                them; good to about 0.05 mm. Works on any angled picture.
+  camera.py look <packet folder> <camera.json> <picture> <x,y,z> <out.jpg> [--span 120] [--zoom 8] [--bright 2]
+                                                                one place of the device enlarged, with the picture's own pixel
+                                                                numbers on a grid: to read marks from by eye
+  camera.py meet <packet folder> <marks.json>                   the same mark in two solved pictures gives its x, y and z, also
+                                                                for pieces no drawing shows; 0.05 mm on printed letters and dots,
+                                                                0.1 to 0.2 mm on corners read by eye. marks.json:
+                                                                {"pictures": {"A": ["cam-a.json", "a.png"], "B": [...]},
+                                                                 "marks": [{"name": "tip of the lever", "A": [2540, 1010], "B": [2480, 512]},
+                                                                           {"name": "edge of the plate", "A": [2811, 1144], "z": 87.0}]}
+                                                                One picture is enough where one number is known: "x", "y" or "z",
+                                                                or "round": [x, y, radius] for a mark on an upright round side.
+                                                                "spot": 7 moves a mark to the middle of the bright spot within
+                                                                7 px (-7: dark spot): use it for letters and dots.
 
 How: a straight-on picture gives x and y in mm for every mark on it. The same marks are found in the angled picture (SIFT), each
 one gets the height of the control it lies on (from dossier.json), and one camera is fitted to all of them. A fifth of the marks is
@@ -32,10 +53,12 @@ def read(p):
 
 
 def box(p):
-    im = read(p)
+    im, raw = read(p), cv2.imread(p, cv2.IMREAD_UNCHANGED)
     g = im.astype(int)
     bg = np.median(np.r_[g[:4].reshape(-1, 3), g[-4:].reshape(-1, 3)], 0)
     d = np.abs(g - bg).sum(2) > 40
+    if raw.ndim == 3 and raw.shape[2] == 4 and (raw[..., 3] < 250).mean() > 0.01:
+        d = raw[..., 3] > 250  # cut out by the maker: a half see-through shadow does not count
     h, w = d.shape
     c = np.where(d.mean(0) > 0.3 * d.mean(0).max())[0]
     r = np.where(d.mean(1) > 0.5 * d.mean(1).max())[0]
@@ -443,7 +466,255 @@ def solve(a):
         cv2.imwrite(opt(a, "--overlay"), o, [1, 88])
 
 
+def result(q, wh, pic, X, U, test, how):
+    """the camera in the form references.json takes"""
+    e = np.hypot(*(project(q, X, wh) - U).T)
+    R = cv2.Rodrigues(q[3:6])[0]
+    pos = -R.T @ q[6:9] * 1000
+    mmpx = np.linalg.norm(pos - X.mean(0)) / (q[0] * wh[0])
+    res = dict(
+        picture=os.path.basename(pic),
+        how=how,
+        frame=[int(v) for v in wh],
+        marks=int(len(X)),
+        focal_px=round(float(q[0] * wh[0]), 1),
+        centre_px=[round(float(wh[0] / 2 + q[1] * wh[0]), 1), round(float(wh[1] / 2 + q[2] * wh[0]), 1)],
+        camera_position_mm=[round(float(v), 1) for v in pos],
+        rotation=[[round(float(v), 6) for v in r] for r in R],
+        mm_per_px=round(float(mmpx), 4),
+        solve_px=round(float(e[~test].mean()), 2),
+        test_px=round(float(e[test].mean()), 2),
+        test_marks=int(test.sum()),
+    )
+    res["test_mm"] = round(res["test_px"] * res["mm_per_px"], 3)
+    return res
+
+
+def by_hand(a):
+    folder, pic, pts = a[:3]
+    d = json.load(open(f"{folder}/dossier.json"))
+    W, D = d["top_panel"]["size_mm"]
+    im = read(pic)
+    wh = (im.shape[1], im.shape[0])
+    L = json.load(open(pts))
+    X = np.array([[p[0] - W / 2, D / 2 - p[1], p[2]] for p, _ in L], float)
+    U = np.array([u for _, u in L], float)
+    if len(X) < 6:
+        raise SystemExit("mark 6 points or more")
+    q = fit(X, U, wh, False)
+    return folder, pic, im, wh, W, D, X, U, q
+
+
+def points(a):
+    folder, pic, im, wh, W, D, X, U, q = by_hand(a)
+    if len(X) >= 8:
+        q = fit(X, U, wh, True, q)
+    miss = np.hypot(*(project(q, X, wh) - U).T)
+    left = []
+    for i in range(len(X)):  # leave each mark out once: how far off would it have been?
+        keep = np.arange(len(X)) != i
+        r = fit(X[keep], U[keep], wh, False)
+        left.append(float(np.hypot(*(project(r, X[i : i + 1], wh) - U[i : i + 1]).T)[0]))
+    res = result(q, wh, pic, X, U, np.arange(len(X)) == int(np.argmax(miss)), "marks read by hand")
+    res.update(solve_px=round(float(miss.mean()), 2), test_px=round(float(np.median(left)), 2), test_marks=len(X))
+    res["test_mm"] = round(res["test_px"] * res["mm_per_px"], 3)
+    json.dump(res, open(a[3], "w"), indent=1)
+    print(
+        f"{res['picture']}: {len(X)} hand marks, off by {np.round(miss, 1).tolist()} px, each left out once: {res['test_mm']} mm"
+    )
+
+
+def strobe(folder, W, D):
+    """middle of the top of every strobe dot, in Blender axes, and its size"""
+    parts = {p["id"]: p for p in json.load(open(f"{folder}/parts.json"))["parts"]}
+    P, size = [], []
+    for i in json.load(open(f"{folder}/assembly.json"))["instances"]:
+        for r in (parts[i["part"]].get("profile") or {}).get("dots") or []:
+            t = math.radians(r.get("lean_deg") or 0)
+            w = np.radians((r.get("first_deg") or 0) + 360 * np.arange(r["count"]) / r["count"])
+            far = r["r"] + (r.get("rise") or 0) * math.sin(t)
+            z = i["z"] + r["z"] + (r.get("rise") or 0) * math.cos(t)
+            P.append(np.c_[i["x"] + far * np.sin(w) - W / 2, D / 2 - i["y"] + far * np.cos(w), 0 * w + z])
+            size += [r.get("top_dia") or r["dia"]] * r["count"]
+    if not P:
+        raise SystemExit("no piece of this packet has profile.dots")
+    return np.vstack(P), np.array(size)
+
+
+def dots(a):
+    from scipy.optimize import minimize
+
+    folder, pic, im, wh, W, D, X, U, q = by_hand(a)
+    P, size = strobe(folder, W, D)
+    g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    hp = cv2.GaussianBlur(g, (0, 0), 1.5) - cv2.GaussianBlur(g, (0, 0), 12)
+
+    def bright(v):
+        u = project(v, P, wh).astype(np.float32)
+        return float(np.clip(cv2.remap(hp, u[:, :1], u[:, 1:], 1), -40, 40).mean())
+
+    reach = np.linspace(-0.008, 0.008, 25)
+    q = max((q + np.r_[0, x, y, [0] * 6] for x in reach for y in reach), key=bright)
+    unit = np.r_[0.01, 0.003, 0.003, 0.003, 0.003, 0.003, 0.002, 0.002, 0.01]
+    o = minimize(lambda v: -bright(q + v * unit), np.zeros(9), method="Powell", options=dict(maxiter=6, xtol=0.02, ftol=0.001))
+    q = q + o.x * unit
+    for wide in (1.0, 0.8, 0.7, 0.7):
+        uv = project(q, P, wh)
+        a1, a2 = (np.hypot(*(project(q, P + s, wh) - uv).T) for s in ([1, 0, 0], [0, 1, 0]))
+        S, C = [], []
+        for i, (u, v) in enumerate(uv):
+            r = int(max(5, wide * size[i] * max(a1[i], a2[i])))
+            x0, y0 = int(u) - r, int(v) - r
+            if x0 < 0 or y0 < 0 or x0 + 2 * r + 1 > wh[0] or y0 + 2 * r + 1 > wh[1]:
+                continue
+            w = g[y0 : y0 + 2 * r + 1, x0 : x0 + 2 * r + 1]
+            lo, hi = np.percentile(w, 8), np.percentile(w, 96)
+            if hi - lo < 50:
+                continue
+            n, lab, st, _ = cv2.connectedComponentsWithStats((w > (lo + hi) / 2).astype(np.uint8), connectivity=4)
+            full, best = math.pi / 4 * size[i] ** 2 * a1[i] * a2[i], None
+            for j in range(1, n):
+                b, c, cw, ch, area = st[j]
+                if b == 0 or c == 0 or b + cw == w.shape[1] or c + ch == w.shape[0] or not 0.3 * full < area < 2 * full:
+                    continue
+                yy, xx = np.nonzero(lab == j)
+                k = w[yy, xx] - lo
+                m = ((xx * k).sum() / k.sum() + x0, (yy * k).sum() / k.sum() + y0)
+                off = math.hypot(m[0] - u, m[1] - v)
+                if best is None or off < best[0]:
+                    best = (off, m)
+            if best and best[0] < 0.8 * r:
+                S.append(i)
+                C.append(best[1])
+        if len(S) < 30:
+            raise SystemExit(f"only {len(S)} dots found: check the hand marks, or the platter is turned in this picture")
+        S, C = np.array(S), np.array(C)
+        off = np.hypot(*(uv[S] - C).T)
+        ok = off < max(3 * np.median(off), 1.5)
+        S, C = S[ok], C[ok]
+        test = np.arange(len(S)) % 5 == 0
+        q = fit(P[S[~test]], C[~test], wh, True, q)
+    res = result(q, wh, pic, P[S], C, test, "strobe dots of the platter found in the picture")
+    json.dump(res, open(a[3], "w"), indent=1)
+    print(
+        f"{res['picture']}: {res['marks']} strobe dots, solve {res['solve_px']} px, test {res['test_px']} px = {res['test_mm']} mm on {res['test_marks']} dots left out"
+    )
+    if res["solve_px"] > 1:
+        print("  more than 1 px: the platter may be turned in this picture, or the hand marks are off")
+
+
+class Seen:
+    """one solved picture: where does a point of the device lie on it, and which line of sight belongs to a pixel"""
+
+    def __init__(self, cam, pic, W, D):
+        c = json.load(open(cam))
+        self.im, self.W, self.D = read(pic), W, D
+        self.R, self.C = np.array(c["rotation"], float), np.array(c["camera_position_mm"], float)
+        self.f, self.c, self.k = c["focal_px"], np.array(c["centre_px"], float), self.im.shape[1] / c["frame"][0]
+
+    def at(self, x, y, z):
+        v = self.R @ (np.array([x - self.W / 2, self.D / 2 - y, z]) - self.C)
+        return (self.c + self.f * v[:2] / v[2]) * self.k
+
+    def ray(self, px):
+        u = (np.array(px, float) / self.k - self.c) / self.f
+        v = self.R.T @ np.array([u[0], u[1], 1.0])
+        v /= np.linalg.norm(v)
+        return np.array([self.C[0] + self.W / 2, self.D / 2 - self.C[1], self.C[2]]), np.array([v[0], -v[1], v[2]])
+
+    def spot(self, px, r):
+        """middle of the bright (r > 0) or dark (r < 0) spot that lies nearest to the pixel"""
+        n = abs(int(r))
+        x0, y0 = int(round(px[0])) - n, int(round(px[1])) - n
+        w = cv2.cvtColor(self.im, cv2.COLOR_BGR2GRAY)[y0 : y0 + 2 * n + 1, x0 : x0 + 2 * n + 1].astype(float)
+        w = 255 - w if r < 0 else w
+        lo, hi = np.percentile(w, 40), w.max()
+        m = np.clip((w - lo - 0.25 * (hi - lo)) / max(0.75 * (hi - lo), 1), 0, 1)
+        count, lab = cv2.connectedComponents((m > 0.02).astype(np.uint8), connectivity=4)
+        yy, xx = np.mgrid[0 : m.shape[0], 0 : m.shape[1]]
+        near = np.where(m > 0.6, np.hypot(xx - n, yy - n), 1e9)
+        keep = m * (lab == lab[np.unravel_index(np.argmin(near), m.shape)])
+        return [x0 + (keep * xx).sum() / keep.sum(), y0 + (keep * yy).sum() / keep.sum()]
+
+
+def size_of(folder):
+    return json.load(open(f"{folder}/dossier.json"))["top_panel"]["size_mm"]
+
+
+def look(a):
+    folder, cam, pic, place, out = a[:5]
+    s = Seen(cam, pic, *size_of(folder))
+    span, zoom, bright = int(opt(a, "--span", 120)), float(opt(a, "--zoom", 8)), float(opt(a, "--bright", 1))
+    u, v = s.at(*[float(q) for q in place.split(",")])
+    h, w = s.im.shape[:2]
+    x0, y0 = max(0, int(u - span / 2)), max(0, int(v - span * 0.36))
+    x1, y1 = min(w, x0 + span), min(h, y0 + int(span * 0.72))
+    if x1 - x0 < 8 or y1 - y0 < 8:
+        raise SystemExit(f"that place is not in this picture (px {u:.0f}, {v:.0f} of {w} x {h})")
+    im = cv2.resize(s.im[y0:y1, x0:x1], None, fx=zoom, fy=zoom, interpolation=cv2.INTER_CUBIC)
+    im = np.clip(im.astype(float) * bright, 0, 255).astype(np.uint8)
+    step = next(q for q in (5, 10, 20, 50, 100, 200, 500) if q * zoom >= 80)
+    for q in range((x0 // step + 1) * step, x1, step):
+        cv2.line(im, (int((q - x0) * zoom), 0), (int((q - x0) * zoom), im.shape[0]), (255, 160, 0), 1)
+        cv2.putText(im, str(q), (int((q - x0) * zoom) + 3, 14), 0, 0.45, (0, 220, 255), 1, cv2.LINE_AA)
+    for q in range((y0 // step + 1) * step, y1, step):
+        cv2.line(im, (0, int((q - y0) * zoom)), (im.shape[1], int((q - y0) * zoom)), (255, 160, 0), 1)
+        cv2.putText(im, str(q), (3, int((q - y0) * zoom) - 3), 0, 0.45, (0, 220, 255), 1, cv2.LINE_AA)
+    cv2.imwrite(out, im, [1, 90])
+    print(f"{out}: px {x0} to {x1} across, {y0} to {y1} down; the place asked for lies at {u:.1f}, {v:.1f}")
+
+
+def meet(a):
+    folder, marks = a[:2]
+    W, D = size_of(folder)
+    L = json.load(open(marks))
+    seen = {k: Seen(cam, pic, W, D) for k, (cam, pic) in L["pictures"].items()}
+    rows = []
+    for m in L["marks"]:
+        r = m.get("spot", L.get("spot"))
+        px = {k: seen[k].spot(m[k], r) if r else m[k] for k in seen if k in m}
+        rays = [seen[k].ray(q) for k, q in px.items()]
+        given = [k for k in ("x", "y", "z") if k in m]
+        if len(rays) >= 2:  # the point nearest to all lines of sight
+            M = [np.eye(3) - np.outer(d, d) for _, d in rays]
+            P = np.linalg.solve(sum(M), sum(q @ c for q, (c, _) in zip(M, rays)))
+            miss = max(float(np.linalg.norm(q @ (P - c))) for q, (c, _) in zip(M, rays))
+            apart = math.degrees(math.acos(min(1.0, abs(float(rays[0][1] @ rays[1][1])))))
+            note = f"miss {miss:.2f}" + ("  WEAK: both pictures look from nearly the same side" if apart < 8 else "")
+        elif rays and "round" in m:
+            (c, d), (cx, cy, rad) = rays[0], m["round"]
+            o = c[:2] - np.array([cx, cy])
+            q2, q1, q0 = d[:2] @ d[:2], 2 * o @ d[:2], o @ o - rad * rad
+            if q1 * q1 < 4 * q2 * q0:
+                print(f"  {m['name']}: this line of sight passes beside the round side")
+                continue
+            P = c + (-q1 - math.sqrt(q1 * q1 - 4 * q2 * q0)) / (2 * q2) * d
+            turn = math.degrees(math.atan2(P[0] - cx, cy - P[1])) % 360
+            note = f"on the round side, {turn:.2f} degrees from the rear edge, clockwise seen from above"
+        elif rays and given:
+            (c, d), i = rays[0], "xyz".index(given[0])
+            P, note = c + (m[given[0]] - c[i]) / d[i] * d, f"{given[0]} given"
+        else:
+            print(f"  {m['name']}: needs two pictures, or one picture and x, y, z or round")
+            continue
+        rows.append(dict(name=m["name"], x=round(float(P[0]), 2), y=round(float(P[1]), 2), z=round(float(P[2]), 2)))
+        print(f"  {m['name'][:40]:40s} x {P[0]:8.2f}  y {P[1]:8.2f}  z {P[2]:8.2f}   {note}")
+    if opt(a, "--out"):
+        json.dump(rows, open(opt(a, "--out"), "w"), indent=1)
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         raise SystemExit(__doc__)
-    {"box": lambda a: box(a[0]), "flat": flat, "solve": solve}[sys.argv[1]](sys.argv[2:])
+    commands = {
+        "box": lambda a: box(a[0]),
+        "flat": flat,
+        "solve": solve,
+        "points": points,
+        "dots": dots,
+        "look": look,
+        "meet": meet,
+    }
+    if sys.argv[1] not in commands:
+        raise SystemExit(__doc__)
+    commands[sys.argv[1]](sys.argv[2:])
