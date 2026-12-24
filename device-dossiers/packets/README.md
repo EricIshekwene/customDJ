@@ -1,0 +1,57 @@
+# Packets: measured devices that wait for their model
+
+A packet holds everything needed to build one unit at 1:1 in Blender: each different physical piece with its sizes, the place
+of each piece, and an online picture to check it against. `INDEX.md` lists them. They live in this folder, and not next to the
+finished dossiers, because the editor's catalog and its tests read every folder directly under `device-dossiers/`. Move a
+packet up when you build it.
+
+## Build a unit from its packet
+
+1. Read `<id>/MODEL-BRIEF.md`: what the unit looks like, which built unit to start from, the new shapes, the list of pieces.
+2. Fetch the private pictures and manuals, then open `gallery.html`:
+   `python3 -I device-dossiers/packets/tools/fetch_refs.py <id>`. They go to `$RAW_ROOT`, never into this repository.
+3. Move the packet: `git mv device-dossiers/packets/<id> device-dossiers/<id>`.
+4. From `studio/`, make the first automatic build: `bash factory/build.sh <id>`. The Blender factory reads `dossier.json` as it
+   is. All packets here have passed this step. The generic factory does not know the special shapes of a unit yet.
+5. Model the pieces in `parts.json` one by one. Use `profile` for the side outline and `build` for the order of the steps, then
+   follow `../../studio/AGENTS.md` for lettering, views and review.
+6. Continue with "Adding another measured preset" in `../../studio/V3-PLAN.md`. `node device-dossiers/packets/tools/studio_check.mjs
+   studio device-dossiers/<id>` prints the row for `studio/catalog/inventory.json`.
+
+## Files
+
+| File | What it holds |
+| --- | --- |
+| `MODEL-BRIEF.md` | the short version for the modeller: summary, pieces, places, what is not known |
+| `parts.json` | one entry for each different piece: size, detail dimensions, side outline, material, colour, finish, light, motion, build steps, online references |
+| `assembly.json` | one entry for each placed piece: `part`, `x`, `y`, `z`, turn, parent, slot or opening, how the place is known |
+| `dossier.json`, `components.json`, `layout-top.csv` | the format of all other dossiers (`../SCHEMA.md`), made from the same numbers |
+| `images.json` | every online picture that was found: link, page, side, real photo or render |
+| `references.json` | solved cameras of the maker's pictures, to lay a render over them |
+| `sources.json` | each source key used in the other files: document, page, link |
+| `REPORT.md` | checks against published sizes, camera errors, gaps |
+| `tools/packet.py` | the script that made the packet; it needs the private raw folder |
+
+## How to read the numbers
+
+- Millimetres. The origin is the rear-left corner of the top face. `x` runs right, `y` toward the DJ, `z` up from the desk.
+  In Blender: `X = x - W/2`, `Y = D/2 - y`, `Z = z`.
+- `h` is the height above the top face. `x` and `y` are the centre of a piece.
+- `z` of a piece on the top is the level it stands on. A piece on the front, rear or an end is given by its centre on that wall.
+  A case piece is given by its lowest point.
+- `slot` and `opening` are cut through the top cover at that place.
+- `profile.rz` is the side outline of a round piece: radius and height, from the bottom to the top. `pts`, `wide` and `narrow`
+  are front and side outlines in the same way.
+- Every number carries `c`, how it is known, and `src`, where to look it up. `pub` is published, `3p` a third party, `drw` measured
+  on the maker's true-to-scale drawing, `photo` measured on a picture, `est` an estimate with its reason in `how`. `tol` is the
+  expected error. Check an `est` number on a real unit before you rely on it.
+- `brand_mark` zones stay blank: never draw a maker logo.
+
+## Tools
+
+- `tools/kit/`: the measuring kit. `vec.py` reads vector drawings in manuals, `pic.py` measures straight pictures and draws a packet
+  over them, `camera.py` and `zoom.py` solve and use the camera of an angled picture, `fetch.py` keeps the record of sources, `kit.py`
+  writes the packet, `check_packet.py` is the check that every packet passes. `METHOD.md` in the same folder explains the order.
+- `tools/fetch_refs.py`: downloads the pictures and manuals of a packet.
+- `tools/studio_check.mjs`: asks the studio's own import code whether a packet fits.
+- `parts/`: 138 bought-in parts (sockets, screws, switches, faders, lights) with sizes and sources, for all devices.

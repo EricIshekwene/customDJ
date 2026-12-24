@@ -1,0 +1,1564 @@
+{
+ "schema": "parts/2.0",
+ "id": "pioneer-dj-ddj-sb3",
+ "units": "mm",
+ "generated": "2026-12-24",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; profile rz = [radius, height above the piece's own base]",
+ "parts": [
+  {
+   "id": "bottom_case",
+   "name": "Bottom case",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 482.6, "c": "pub", "src": "Q10"},
+    "d": {"v": 267.33, "c": "drw", "src": "M6", "tol": 0.4, "how": "F7.h"},
+    "h": {"v": 37.73, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F144.z1 - F145.h"}
+   },
+   "dims": {
+    "end_chamfer_run": {"v": 29.5, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F144"},
+    "end_chamfer_rise": {"v": 16.9, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F144"},
+    "wall_panel_inset_top": {"v": 4.3, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F149 top edge to the top face"},
+    "wall_panel_inset_bottom": {"v": 4.25, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F149"},
+    "wall_panel_inset_ends": {"v": 4.24, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F149"},
+    "wall_panel_step_width": {"v": 1.36, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F149 to F151"},
+    "wall_panel_step_depth": {"v": 0.8, "c": "est", "src": null, "tol": 1.5, "how": "read by eye on the rear render, not measured"}
+   },
+   "profile": {
+    "kind": "outline_xz",
+    "what": "front elevation of the body, extruded along the depth",
+    "pts": [
+     [452.29, 1.28], [453.11, 1.31], [454.32, 1.49], [455.49, 1.81], [456.62, 2.27], [480.76, 15.2], [481.28, 15.53], [481.91, 16.18], [482.35, 16.96], [482.53, 17.54],
+     [482.6, 18.15], [482.6, 38.09], [482.51, 38.46], [482.29, 38.75], [481.74, 39.02], [0.99, 39.03], [0.62, 38.95], [0.31, 38.75], [0.09, 38.46], [0.0, 38.09],
+     [0.0, 18.15], [0.07, 17.54], [0.25, 16.96], [0.69, 16.18], [1.32, 15.53], [1.84, 15.2], [25.98, 2.27], [27.89, 1.58], [29.49, 1.31], [452.29, 1.28]
+    ],
+    "c": "drw",
+    "src": "M9f",
+    "tol": 0.2
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#161617",
+   "finish": "fine matt texture on the walls, smooth raised panel on front and rear",
+   "detail": [
+    "Front and rear walls carry a flat panel that follows the body outline 4.2 to 4.3 mm in from the edge; a 1.36 mm wide step runs round it.",
+    "Both lower ends are cut away at 30 degrees, so the body seems to float at the sides."
+   ],
+   "references": [
+    {
+     "source": "M9f",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "front outline",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/d34316ebd9bc4fe5a8e276677674e43d/0DB14DA0-5BA8-426B-9953-C54EDA835CDF.png",
+     "shows": "wall panel, step and cut-away ends",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "front wall and right end",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Extrude the front outline along the full depth.", "Bevel the vertical edges 1 mm.", "Cut the panel step into the front and rear walls."],
+   "unknown": ["wall thickness", "draft of the front and rear walls", "underside ribs, vents and label"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 482.6, "c": "pub", "src": "Q10"},
+    "d": {"v": 267.33, "c": "drw", "src": "M6", "tol": 0.4, "how": "F7.h"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded cover"}
+   },
+   "dims": {
+    "mixer_panel_x0": {"v": 185.7, "c": "drw", "src": "M6", "tol": 0.3, "how": "seam line"},
+    "mixer_panel_x1": {"v": 296.9, "c": "drw", "src": "M6", "tol": 0.3, "how": "seam line"},
+    "edge_line_inset": {"v": 2.02, "c": "drw", "src": "M6", "tol": 0.4, "how": "F8.x0"},
+    "bevel_run": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "read by eye on the three-quarter render"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#1b1b1d decks, #0b0b0c mixer",
+   "finish": "decks brushed print, mixer gloss",
+   "detail": ["Two fine seams at x 185.7 and 296.9 split the plate into deck, mixer, deck.", "A line runs 2.0 mm inside the edge on all four sides (small edge bevel)."],
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "outline, seams and every opening",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/pioneer/ddj-sb3/gallery/top-down-flat/pioneer-sb3-top-down-flat-v2-xl.jpg",
+     "shows": "brushed decks and gloss mixer",
+     "found_on": "https://serato.com/dj/hardware/pioneer-ddj-sb3"
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "edge bevel and texture",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Flat plate with a small top bevel (bevel_run).", "Cut one opening for every control from assembly.json.", "Brushed texture runs along x."],
+   "unknown": ["true thickness"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 6,
+   "size": {"dia": {"v": 9.8, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F145.w"}, "h": {"v": 1.29, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F145.h"}},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0d0d0d",
+   "finish": "matt",
+   "detail": [
+    "Seen from behind it is 10.6 mm wide at the case, steps in to 9.25 mm, and ends in a dome with a 5 mm radius.",
+    "The middle foot ends 0.4 mm higher than the outer ones on the rear render."
+   ],
+   "references": [
+    {
+     "source": "M9f",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "three feet across, 9.8 mm wide",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/d34316ebd9bc4fe5a8e276677674e43d/0DB14DA0-5BA8-426B-9953-C54EDA835CDF.png",
+     "shows": "feet from behind",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    },
+    {"source": "SB2SM", "url": "https://pliki.elektroda.pl/1015002,pioneer_ddj-sb2_rrv4626_dj_controller.html", "shows": "predecessor uses rubber foot VEB1349"}
+   ],
+   "build": ["Short cylinder, 0.4 mm edge radius."],
+   "unknown": ["positions along the depth: no underside picture was found"],
+   "used_for": ["foot_lrear", "foot_lfront", "foot_crear", "foot_cfront", "foot_rrear", "foot_rfront"]
+  },
+  {
+   "id": "side_badge",
+   "name": "Raised lettering block on each end",
+   "kind": "label",
+   "count": 2,
+   "size": {
+    "w": {"v": 90.0, "c": "est", "src": null, "tol": 8, "how": "length read on the three-quarter render"},
+    "hgt": {"v": 11.99, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F148.h"},
+    "protrude": {"v": 0.81, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F148.w"}
+   },
+   "look": {"type": "label"},
+   "material": "moulded into the case",
+   "colour": "#161617",
+   "finish": "as the case",
+   "references": [
+    {
+     "source": "M9f",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "stands 0.8 mm proud, z 21.0 to 33.0",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/5d9c03e264d04b84a8cadb80fe244e01/A99535FE-E8F3-44A7-86F4-363066D5A6D8.jpg",
+     "shows": "right end",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb3/"
+    }
+   ],
+   "build": ["Leave as a blank zone: it is maker lettering."],
+   "unknown": ["left end lettering"],
+   "used_for": ["left.badge", "right.badge"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob",
+   "kind": "knob",
+   "count": 14,
+   "size": {
+    "dia": {"v": 11.83, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F4.w - 3.2"},
+    "skirt_dia": {"v": 15.03, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F4.w"},
+    "h": {"v": 18.85, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F4.z1 - F144.z1"},
+    "top_dia": {"v": 9.1, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F4 flat top"}
+   },
+   "dims": {
+    "collar_dia": {"v": 14.12, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F104.w"},
+    "collar_h": {"v": 1.49, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F104.z1 - F144.z1"},
+    "knob_underside_above_panel": {"v": 1.32, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F4.z0 - F144.z1"},
+    "skirt_h": {"v": 1.0, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F4 lower step"},
+    "body_dia_bottom": {"v": 11.95, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F4 at 4.3 mm"},
+    "body_dia_top": {"v": 10.4, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F4 at 18 mm"},
+    "body_top_above_panel": {"v": 18.85, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F4.z1 - F144.z1"},
+    "pointer_w": {"v": 1.23, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F11.w"},
+    "pointer_rises_above_cap": {"v": 0.54, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F11.z1 - F4.z1"},
+    "pointer_len": {"v": 5.6, "c": "drw", "src": "M6", "tol": 0.4, "how": "F1035.y1 - F1035.y0 + F1036.h"},
+    "flute_pitch_deg": {"v": 30.0, "c": "drw", "src": "M6", "tol": 1, "how": "F1067 to F1082"},
+    "flute_bottom_radius": {"v": 5.98, "c": "drw", "src": "M6", "tol": 0.3, "how": "F1148"},
+    "cap_flat_radius": {"v": 4.33, "c": "drw", "src": "M6", "tol": 0.3, "how": "F1067"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[7.52, 0.02], [7.52, 1.02], [6.16, 1.83], [6.07, 3.02], [5.92, 3.96], [5.61, 8.34], [5.2, 16.94], [4.56, 17.56]],
+    "base": "underside of the skirt, 1.3 mm above the panel",
+    "c": "drw",
+    "src": "M9f",
+    "tol": 0.2
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#101012", "body_color": "#0c0c0d", "ribs": 12},
+   "material": "plastic",
+   "colour": "#0c0c0d",
+   "finish": "satin black, top face spun, white pointer",
+   "detail": [
+    "12 shallow flutes from 4.3 mm up to the top chamfer.",
+    "White pointer rib 1.2 mm wide runs from the centre of the top, over the edge and down the side.",
+    "A fixed black collar 14.1 mm wide and 1.5 mm high stands on the panel under the knob."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M6", "tol": 3, "how": "end marks at 210 and 150 degrees"}},
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {
+     "source": "M9f",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "side profile, F4 and F11",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan with flutes and pointer",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "MIX",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/d0ea1cece83544a5b8933bc838462d32/F55A44BD-E349-4A45-B3C9-5F43C1049FCD.jpg",
+     "shows": "nine knobs close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb3/"
+    },
+    {
+     "source": "KNOBSHOP",
+     "url": "https://www.bax-shop.co.uk/dj-gear-replacement-parts/pioneer-spareparts-daa1324-rotary-knob-for-ddj-200-ddj-400-ddj-sb3-ddj-rb-ddj-sb2",
+     "shows": "the spare part itself"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut 12 round flutes at 30 degree steps.", "Add the pointer rib.", "Place the collar under it."],
+   "unknown": ["shaft bore"],
+   "maker_part_no": "DAA1324",
+   "used_for": [
+    "deck_left.fx_level",
+    "deck_right.fx_level",
+    "mixer.trim_1",
+    "mixer.hi_1",
+    "mixer.mid_1",
+    "mixer.low_1",
+    "mixer.filter_1",
+    "mixer.trim_2",
+    "mixer.hi_2",
+    "mixer.mid_2",
+    "mixer.low_2",
+    "mixer.filter_2",
+    "mixer.master_level",
+    "mixer.phones_level"
+   ]
+  },
+  {
+   "id": "browse_knob",
+   "name": "Browse encoder knob",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 11.56, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F103.w"},
+    "h": {"v": 12.07, "c": "drw", "src": "M9r+M9f", "tol": 0.2, "how": "F103.z1 - F144.z1"},
+    "ring_dia": {"v": 17.16, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2638.w"}
+   },
+   "dims": {
+    "top_dia": {"v": 10.4, "c": "drw", "src": "M9r", "tol": 0.3, "how": "F103 below the chamfer"},
+    "chamfer": {"v": 0.56, "c": "drw", "src": "M9r", "tol": 0.3, "how": "F103"},
+    "base_ring_dia": {"v": 14.2, "c": "drw", "src": "M9r", "tol": 0.3, "how": "F114 to F107"},
+    "base_ring_h": {"v": 1.27, "c": "drw", "src": "M9r+M9f", "tol": 0.2, "how": "F114.z1 - F144.z1"}
+   },
+   "profile": {"kind": "revolve", "rz": [[5.78, 0.09], [5.19, 11.51], [4.63, 12.07]], "base": "top face", "c": "drw", "src": "M9r", "tol": 0.2},
+   "look": {"type": "encoder", "style": "encoder_small fluted", "cap_color": "#101012", "ribs": 12},
+   "material": "plastic",
+   "colour": "#0c0c0d",
+   "finish": "satin black, spun top, no pointer",
+   "detail": ["12 flutes.", "Sits in a 17.2 mm recessed ring."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual tact travel"}},
+   "references": [
+    {
+     "source": "M9r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "side profile, F103",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "knob and its ring",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut 12 flutes.", "Add the recess ring."],
+   "unknown": ["detents per turn", "depth of the ring"],
+   "used_for": ["mixer.browse"]
+  },
+  {
+   "id": "key_fx",
+   "name": "Framed key (FX 1-3, KEY LOCK)",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 14.11, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2742.w"},
+    "d": {"v": 6.13, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2742.h"},
+    "h": {"v": 1.49, "c": "drw", "src": "M9r+M9f", "tol": 0.2, "how": "F13.z1 - F144.z1"},
+    "corner_r": {"v": 0.53, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2742.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.39, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2741.w"},
+    "opening_d": {"v": 7.41, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2741.h"},
+    "opening_corner_r": {"v": 1.15, "c": "drw", "src": "M6", "tol": 0.3, "how": "F2741.r"},
+    "top_bevel": {"v": 0.45, "c": "drw", "src": "M9r", "tol": 0.3, "how": "corner of the elevation"}
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 15.39, "d": 7.41}, "light": "#f0283c"},
+   "material": "translucent plastic with a printed top",
+   "colour": "red edge, black top",
+   "finish": "gloss print",
+   "detail": ["Off, the edge is neutral light grey (about #a6a6a6), the lettering dark grey; the colour comes only from the light."],
+   "light": {"colour": "#f0283c", "where": "edge band and lettering glow; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "M9r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "height, F13 F35 F38",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "red body and dark top",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover 0.6 to 0.9 mm larger all round."],
+   "used_for": ["deck_left.fx1", "deck_left.fx2", "deck_left.fx3", "deck_left.key_lock", "deck_right.fx1", "deck_right.fx2", "deck_right.fx3", "deck_right.key_lock"]
+  },
+  {
+   "id": "key_master",
+   "name": "Framed key (headphones MASTER)",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.2, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2370.w"},
+    "d": {"v": 6.08, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2370.h"},
+    "h": {"v": 0.8, "c": "photo", "src": "HERO", "tol": 0.3, "how": "the top edge matched at this height on the solved three-quarter render"},
+    "corner_r": {"v": 0.51, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2370.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.46, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2369.w"},
+    "opening_d": {"v": 7.36, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2369.h"},
+    "opening_corner_r": {"v": 1.15, "c": "drw", "src": "M6", "tol": 0.3, "how": "F2369.r"},
+    "top_bevel": {"v": 0.45, "c": "drw", "src": "M9r", "tol": 0.3, "how": "corner of the elevation"}
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 15.46, "d": 7.36}, "light": "#f59a1c"},
+   "material": "translucent plastic with a printed top",
+   "colour": "amber edge, black top",
+   "finish": "gloss print",
+   "detail": ["Off, the edge is neutral light grey (about #a6a6a6), the lettering dark grey; the colour comes only from the light."],
+   "light": {"colour": "#f59a1c", "where": "edge band and lettering glow; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "MIX",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/d0ea1cece83544a5b8933bc838462d32/F55A44BD-E349-4A45-B3C9-5F43C1049FCD.jpg",
+     "shows": "amber key",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb3/"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover 0.6 to 0.9 mm larger all round."],
+   "used_for": ["mixer.cue_master"]
+  },
+  {
+   "id": "key_cue_small",
+   "name": "Small square key (headphones CUE 1, 2)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 6.49, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2364.w"},
+    "d": {"v": 6.38, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2364.h"},
+    "h": {"v": 0.8, "c": "photo", "src": "HERO", "tol": 0.3, "how": "the top edge matched at this height on the solved three-quarter render"},
+    "corner_r": {"v": 0.51, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2364.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 7.75, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2363.w"},
+    "opening_d": {"v": 7.64, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2363.h"},
+    "opening_corner_r": {"v": 1.15, "c": "drw", "src": "M6", "tol": 0.3, "how": "F2363.r"},
+    "top_bevel": {"v": 0.45, "c": "drw", "src": "M9r", "tol": 0.3, "how": "corner of the elevation"}
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 7.75, "d": 7.64}, "light": "#f59a1c"},
+   "material": "translucent plastic with a printed top",
+   "colour": "amber edge, black top",
+   "finish": "gloss print",
+   "detail": ["Off, the edge is neutral light grey (about #a6a6a6), the lettering dark grey; the colour comes only from the light."],
+   "light": {"colour": "#f59a1c", "where": "edge band and lettering glow; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "MIX",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/d0ea1cece83544a5b8933bc838462d32/F55A44BD-E349-4A45-B3C9-5F43C1049FCD.jpg",
+     "shows": "amber keys",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb3/"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover 0.6 to 0.9 mm larger all round."],
+   "used_for": ["mixer.cue_1", "mixer.cue_2"]
+  },
+  {
+   "id": "key_mode",
+   "name": "Pad mode key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 20.8, "c": "drw", "src": "M6", "tol": 0.4, "how": "F628.w"},
+    "d": {"v": 5.48, "c": "drw", "src": "M6", "tol": 0.4, "how": "F628.h"},
+    "h": {"v": 1.58, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F14.z1 - F144.z1"},
+    "corner_r": {"v": 0.53, "c": "drw", "src": "M6", "tol": 0.4, "how": "F628.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.43, "c": "drw", "src": "M6", "tol": 0.4, "how": "F627.w"},
+    "opening_d": {"v": 7.21, "c": "drw", "src": "M6", "tol": 0.4, "how": "F627.h"},
+    "opening_corner_r": {"v": 1.15, "c": "drw", "src": "M6", "tol": 0.3, "how": "F627.r"},
+    "top_bevel": {"v": 0.45, "c": "drw", "src": "M9r", "tol": 0.3, "how": "corner of the elevation"}
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 22.43, "d": 7.21}, "light": "#f0283c"},
+   "material": "translucent plastic with a printed top",
+   "colour": "red edge, black top",
+   "finish": "gloss print",
+   "detail": ["Off, the edge is neutral light grey (about #a6a6a6), the lettering dark grey; the colour comes only from the light."],
+   "light": {"colour": "#f0283c", "where": "edge band and lettering glow; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "JOGEDGE",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/a3885794268849bbbaf676c087bbc01e/1526F523-D643-4412-8463-F67AAAAF857A.jpg",
+     "shows": "three mode keys straight on",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb3/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "side of the key",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover 0.6 to 0.9 mm larger all round."],
+   "used_for": [
+    "deck_left.mode_hot_cue",
+    "deck_left.mode_fx_fade",
+    "deck_left.mode_pad_scratch",
+    "deck_left.mode_sampler",
+    "deck_right.mode_hot_cue",
+    "deck_right.mode_fx_fade",
+    "deck_right.mode_pad_scratch",
+    "deck_right.mode_sampler"
+   ]
+  },
+  {
+   "id": "key_vinyl",
+   "name": "VINYL key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 13.78, "c": "drw", "src": "M6", "tol": 0.4, "how": "F646.w"},
+    "d": {"v": 5.56, "c": "drw", "src": "M6", "tol": 0.4, "how": "F646.h"},
+    "h": {"v": 1.58, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F14.z1 - F144.z1"},
+    "corner_r": {"v": 0.53, "c": "drw", "src": "M6", "tol": 0.4, "how": "F646.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.4, "c": "drw", "src": "M6", "tol": 0.4, "how": "F645.w"},
+    "opening_d": {"v": 7.3, "c": "drw", "src": "M6", "tol": 0.4, "how": "F645.h"},
+    "opening_corner_r": {"v": 1.15, "c": "drw", "src": "M6", "tol": 0.3, "how": "F645.r"},
+    "top_bevel": {"v": 0.45, "c": "drw", "src": "M9r", "tol": 0.3, "how": "corner of the elevation"}
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 15.4, "d": 7.3}, "light": "#f0283c"},
+   "material": "translucent plastic with a printed top",
+   "colour": "red edge, black top",
+   "finish": "gloss print",
+   "detail": ["Off, the edge is neutral light grey (about #a6a6a6), the lettering dark grey; the colour comes only from the light."],
+   "light": {"colour": "#f0283c", "where": "edge band and lettering glow; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "key at the right deck",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover 0.6 to 0.9 mm larger all round."],
+   "used_for": ["deck_left.vinyl", "deck_right.vinyl"]
+  },
+  {
+   "id": "key_autoloop",
+   "name": "AUTO LOOP key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 23.72, "c": "drw", "src": "M6", "tol": 0.4, "how": "F644.w"},
+    "d": {"v": 5.48, "c": "drw", "src": "M6", "tol": 0.4, "how": "F644.h"},
+    "h": {"v": 1.58, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F14.z1 - F144.z1"},
+    "corner_r": {"v": 0.53, "c": "drw", "src": "M6", "tol": 0.4, "how": "F644.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 25.35, "c": "drw", "src": "M6", "tol": 0.4, "how": "F643.w"},
+    "opening_d": {"v": 7.21, "c": "drw", "src": "M6", "tol": 0.4, "how": "F643.h"},
+    "opening_corner_r": {"v": 1.15, "c": "drw", "src": "M6", "tol": 0.3, "how": "F643.r"},
+    "top_bevel": {"v": 0.45, "c": "drw", "src": "M9r", "tol": 0.3, "how": "corner of the elevation"}
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 25.35, "d": 7.21}, "light": "#f0283c"},
+   "material": "translucent plastic with a printed top",
+   "colour": "red edge, black top",
+   "finish": "gloss print",
+   "detail": ["Off, the edge is neutral light grey (about #a6a6a6), the lettering dark grey; the colour comes only from the light."],
+   "light": {"colour": "#f0283c", "where": "edge band and lettering glow; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "M9f",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "height, F14",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "key at the right deck",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover 0.6 to 0.9 mm larger all round."],
+   "used_for": ["deck_left.auto_loop", "deck_right.auto_loop"]
+  },
+  {
+   "id": "key_loop",
+   "name": "Loop 1/2X and 2X key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 9.56, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3016.w"},
+    "d": {"v": 6.03, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3016.h"},
+    "h": {"v": 0.3, "c": "photo", "src": "HERO", "tol": 0.3, "how": "the top edge matched at this height on the solved three-quarter render"},
+    "corner_r": {"v": 0.52, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3016.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 10.82, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3015.w"},
+    "opening_d": {"v": 7.29, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3015.h"},
+    "opening_corner_r": {"v": 1.15, "c": "drw", "src": "M6", "tol": 0.3, "how": "F3015.r"},
+    "top_bevel": {"v": 0.45, "c": "drw", "src": "M9r", "tol": 0.3, "how": "corner of the elevation"}
+   },
+   "look": {"type": "button", "style": "rubber", "hole": {"w": 10.82, "d": 7.29}, "cap_color": "#101011"},
+   "material": "black plastic",
+   "colour": "#101011",
+   "finish": "satin black, unlit",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "two black keys in their wells",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover 0.6 to 0.9 mm larger all round."],
+   "used_for": ["deck_left.loop_half", "deck_left.loop_double", "deck_right.loop_half", "deck_right.loop_double"]
+  },
+  {
+   "id": "key_load",
+   "name": "LOAD key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 13.01, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2640.w"},
+    "d": {"v": 5.11, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2640.h"},
+    "h": {"v": 0.3, "c": "photo", "src": "HERO", "tol": 0.3, "how": "the top edge matched at this height on the solved three-quarter render"},
+    "corner_r": {"v": 0.41, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2640.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.36, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2639.w"},
+    "opening_d": {"v": 7.38, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2639.h"},
+    "opening_corner_r": {"v": 1.15, "c": "drw", "src": "M6", "tol": 0.3, "how": "F2639.r"},
+    "top_bevel": {"v": 0.45, "c": "drw", "src": "M9r", "tol": 0.3, "how": "corner of the elevation"}
+   },
+   "look": {"type": "button", "style": "rubber", "hole": {"w": 15.36, "d": 7.38}, "cap_color": "#101011"},
+   "material": "black plastic",
+   "colour": "#101011",
+   "finish": "satin black, unlit, sloped edges",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "key above TRIM",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover 0.6 to 0.9 mm larger all round."],
+   "used_for": ["mixer.load_1", "mixer.load_2"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 6.6, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "width of the black key"},
+    "d": {"v": 6.4, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "depth of the black key"},
+    "h": {"v": 0.6, "c": "photo", "src": "HERO", "tol": 0.4, "how": "the top edge matched at this height on the solved three-quarter render"},
+    "corner_r": {"v": 1.01, "c": "drw", "src": "M6", "tol": 0.4, "how": "F623.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.52, "c": "drw", "src": "M6", "tol": 0.4, "how": "F622.w"},
+    "opening_d": {"v": 9.81, "c": "drw", "src": "M6", "tol": 0.4, "how": "F622.h"},
+    "opening_corner_r": {"v": 1.15, "c": "drw", "src": "M6", "tol": 0.3, "how": "F622.r"},
+    "top_bevel": {"v": 0.45, "c": "drw", "src": "M9r", "tol": 0.3, "how": "corner of the elevation"}
+   },
+   "look": {"type": "button", "style": "rubber", "hole": {"w": 12.52, "d": 9.81}, "cap_color": "#101011"},
+   "material": "black plastic",
+   "colour": "#101011",
+   "finish": "satin black, unlit",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "raised key in a wide well",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": [
+    "Rounded box with a small top bevel.",
+    "Cut the opening in the cover 0.6 to 0.9 mm larger all round.",
+    "The drawn 7.8 mm square is the inner edge of the well; the key itself is smaller and tapers to a 6.2 mm top that is hollowed front to back."
+   ],
+   "unknown": ["depth of the well"],
+   "used_for": ["deck_left.shift", "deck_right.shift"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 20.72, "c": "drw", "src": "M6", "tol": 0.4, "how": "F630.w"},
+    "d": {"v": 17.79, "c": "drw", "src": "M6", "tol": 0.4, "how": "F630.h"},
+    "h": {"v": 2.02, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F51.z1 - F144.z1"},
+    "corner_r": {"v": 0.72, "c": "drw", "src": "M6", "tol": 0.4, "how": "F630.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.43, "c": "drw", "src": "M6", "tol": 0.4, "how": "F629.w"},
+    "opening_d": {"v": 19.43, "c": "drw", "src": "M6", "tol": 0.4, "how": "F629.h"},
+    "opening_corner_r": {"v": 1.15, "c": "drw", "src": "M6", "tol": 0.3, "how": "F629.r"},
+    "top_bevel": {"v": 0.55, "c": "drw", "src": "M9r", "tol": 0.3, "how": "corner of the elevation"}
+   },
+   "look": {"type": "performance_pad", "style": "framed pad_rgb", "hole": {"w": 22.43, "d": 19.43}, "light": "#f0283c", "photo_color": "#f0283c"},
+   "material": "translucent rubber with a printed top (est)",
+   "colour": "red edge, black top",
+   "finish": "soft matt top, red translucent sides",
+   "detail": ["Off, the edge is neutral light grey (about #a6a6a6), the lettering dark grey; the colour comes only from the light."],
+   "light": {"colour": "#f0283c", "where": "edge band and lettering glow; the printed top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "M9f",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "height, F51",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "JOGEDGE",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/a3885794268849bbbaf676c087bbc01e/1526F523-D643-4412-8463-F67AAAAF857A.jpg",
+     "shows": "three pads straight on",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb3/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "side of the pads",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover 0.6 to 0.9 mm larger all round."],
+   "used_for": [
+    "deck_left.pad1",
+    "deck_left.pad2",
+    "deck_left.pad3",
+    "deck_left.pad4",
+    "deck_left.pad5",
+    "deck_left.pad6",
+    "deck_left.pad7",
+    "deck_left.pad8",
+    "deck_right.pad1",
+    "deck_right.pad2",
+    "deck_right.pad3",
+    "deck_right.pad4",
+    "deck_right.pad5",
+    "deck_right.pad6",
+    "deck_right.pad7",
+    "deck_right.pad8"
+   ]
+  },
+  {
+   "id": "key_deck",
+   "name": "DECK 3 / DECK 4 key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.3, "c": "photo", "src": "HERO", "tol": 0.3, "how": "width of the amber body on the solved picture"},
+    "h": {"v": 0.9, "c": "photo", "src": "HERO", "tol": 0.4, "how": "the top edge matched at this height on the solved three-quarter render"}
+   },
+   "dims": {"opening_dia": {"v": 11.51, "c": "drw", "src": "M6", "tol": 0.4, "how": "F610.w"}, "top_print_dia": {"v": 9.01, "c": "drw", "src": "M6", "tol": 0.4, "how": "F612.w"}},
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 11.51, "light": "#f59a1c"},
+   "material": "translucent plastic with a printed top",
+   "colour": "amber ring, black top",
+   "finish": "gloss print",
+   "detail": ["Off, the edge is neutral light grey (about #a6a6a6), the lettering dark grey; the colour comes only from the light."],
+   "light": {"colour": "#f59a1c", "where": "edge band and lettering"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan with its plate",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "key on its framed plate",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Low cylinder in a round opening.", "Printed frame 16.0 x 20.8 mm round it."],
+   "used_for": ["deck_left.deck", "deck_right.deck"]
+  },
+  {
+   "id": "key_sync",
+   "name": "SYNC key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.4, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "width of the red body on the straight-on picture"},
+    "h": {"v": 1.0, "c": "photo", "src": "HERO", "tol": 0.4, "how": "the top edge matched at this height on the solved three-quarter render"}
+   },
+   "dims": {
+    "opening_dia": {"v": 14.33, "c": "drw", "src": "M6", "tol": 0.4, "how": "F609.w"},
+    "top_dia": {"v": 9.7, "c": "photo", "src": "HERO", "tol": 0.3, "how": "upper rim; the side leans in"},
+    "top_print_dia": {"v": 8.1, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "dark disc"},
+    "ring_inner_dia": {"v": 11.51, "c": "drw", "src": "M6", "tol": 0.4, "how": "F611.w"}
+   },
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 14.33, "light": "#f0283c"},
+   "material": "translucent plastic with a printed top",
+   "colour": "red edge, black top",
+   "finish": "gloss print",
+   "detail": ["Off, the edge is neutral light grey (about #a6a6a6), the lettering dark grey; the colour comes only from the light."],
+   "light": {"colour": "#f0283c", "where": "edge band and lettering"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "red key in a dished ring",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/pioneer/ddj-sb3/gallery/top-down-flat/pioneer-sb3-top-down-flat-v2-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/pioneer-ddj-sb3"
+    }
+   ],
+   "build": ["Low cylinder in a dished ring 14.3 mm wide."],
+   "used_for": ["deck_left.sync", "deck_right.sync"]
+  },
+  {
+   "id": "key_transport",
+   "name": "CUE and PLAY/PAUSE key",
+   "kind": "button",
+   "count": 4,
+   "size": {"dia": {"v": 19.96, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F15.w"}, "h": {"v": 1.66, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F15.z1 - F144.z1"}},
+   "dims": {
+    "opening_dia": {"v": 26.28, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3006.w"},
+    "face_dia": {"v": 18.5, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3007.w"},
+    "bezel_dia": {"v": 21.72, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3005.w"},
+    "ring_outer_dia": {"v": 26.28, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3006.w"},
+    "top_bevel": {"v": 0.86, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F15"}
+   },
+   "look": {"type": "button", "style": "transport metal_bezel", "hole_dia": 26.28},
+   "material": "plastic with a spun metal-look face",
+   "colour": "#1b1b1c",
+   "finish": "spun black metal look, slightly dished",
+   "detail": [
+    "A bright 0.5 mm ring lies in the panel at 26.3 mm.",
+    "Between that ring and the key the floor is black and dips down.",
+    "Only the lettering lights: amber CUE, green PLAY/PAUSE."
+   ],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan, three circles",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "M9f",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "height and width, F15",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "both keys close up",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Low cylinder with a 0.9 mm bevel and a shallow dish.", "Ring groove round it.", "Emissive lettering."],
+   "unknown": ["depth of the ring groove", "depth of the dish"],
+   "used_for": ["deck_left.cue", "deck_left.play", "deck_right.cue", "deck_right.play"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, scalloped rim",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 131.24, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3405.w"},
+    "top_dia": {"v": 111.49, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3407.w"},
+    "h": {"v": 13.74, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F13.z1 - F144.z1"},
+    "recess_dia": {"v": 141.87, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3404.w"},
+    "hub_dia": {"v": 59.12, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3057.w"}
+   },
+   "dims": {
+    "rim_top_edge_dia": {"v": 116.08, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3406.w"},
+    "scallop_count": {"v": 21.0, "c": "drw", "src": "M6", "tol": 0, "how": "F3383 to F3403"},
+    "scallop_pitch_deg": {"v": 17.14, "c": "drw", "src": "M6", "tol": 0.1, "how": "360 / 21"},
+    "first_scallop_deg": {"v": 0.0, "c": "drw", "src": "M6", "tol": 0.5, "how": "F3398, measured from +x toward the player"},
+    "scallop_inner_radius": {"v": 60.1, "c": "drw", "src": "M6", "tol": 0.3, "how": "mean of 21"},
+    "scallop_outer_radius": {"v": 65.6, "c": "drw", "src": "M6", "tol": 0.3, "how": "mean of 21"},
+    "scallop_width_bottom": {"v": 13.63, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F30.w"},
+    "scallop_width_top": {"v": 7.58, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F31.w"},
+    "scallop_z0": {"v": 1.93, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F30.z0 - F144.z1"},
+    "scallop_z1": {"v": 11.97, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F30.z1 - F144.z1"},
+    "gap_under_rim": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "dark line under the rim on the render"}
+   },
+   "profile": {"kind": "revolve", "rz": [[66.95, 0.0], [59.6, 13.12], [59.23, 13.57], [59.0, 13.69], [58.68, 13.75]], "base": "top face", "c": "drw", "src": "M9f", "tol": 0.2},
+   "look": {
+    "type": "jog_wheel",
+    "style": "jog_compact scalloped metal",
+    "top_finish": "metal",
+    "top_color": "#9a9a9a",
+    "rim_color": "#a8a8a8",
+    "hub_color": "#050505",
+    "scallops": 21,
+    "scallop_len_mm": 14.0
+   },
+   "material": "plastic",
+   "colour": "#a8a8a8",
+   "finish": "fine silver paint",
+   "detail": [
+    "Side wall leans in from 131.2 mm at the bottom to 117.6 mm at the top edge.",
+    "21 finger scoops; each is wide at the bottom, narrows to a soft arch at the top.",
+    "It stands in a 141.9 mm bevelled gloss ring."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "touch_press_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "touch top moves slightly"}},
+   "references": [
+    {
+     "source": "M9f",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "side view with scoops",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan with 21 scoops",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "JOG",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/397aa84c99614f649155ef92b16e4e9c/F90D263F-92A1-4745-93F1-07BD9E03DF91.jpg",
+     "shows": "from above",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb3/"
+    },
+    {
+     "source": "JOGEDGE",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/a3885794268849bbbaf676c087bbc01e/1526F523-D643-4412-8463-F67AAAAF857A.jpg",
+     "shows": "rim edge",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb3/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "rim at an angle",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut 21 scoops.", "Drop the plate into the top.", "Bevelled ring round it in the cover."],
+   "unknown": ["depth of the ring round the jog", "exact depth of a scoop"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, top plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 111.49, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3407.w"},
+    "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "thin sheet let into the rim"}
+   },
+   "dims": {
+    "hub_print_dia": {"v": 59.12, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3057.w"},
+    "hub_ring_outer": {"v": 57.45, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3058.w"},
+    "hub_ring_inner": {"v": 55.79, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3056.w"},
+    "tick_ring_radius": {"v": 13.0, "c": "drw", "src": "M6", "tol": 0.3, "how": "120 ticks"},
+    "tick_count": {"v": 120.0, "c": "drw", "src": "M6", "tol": 0, "how": "shapes counted"},
+    "bar_ring_inner_radius": {"v": 17.5, "c": "drw", "src": "M6", "tol": 0.3, "how": "36 bars"},
+    "bar_ring_outer_radius": {"v": 24.6, "c": "drw", "src": "M6", "tol": 0.3, "how": "36 bars"},
+    "bar_count": {"v": 36.0, "c": "drw", "src": "M6", "tol": 0, "how": "shapes counted"},
+    "arc_ring_radii_inner": {"v": 7.0, "c": "drw", "src": "M6", "tol": 0.3, "how": "12 arcs"},
+    "arc_ring_radii_outer": {"v": 10.0, "c": "drw", "src": "M6", "tol": 0.3, "how": "12 arcs"}
+   },
+   "look": {"type": "jog_plate"},
+   "material": "metal-look sheet",
+   "colour": "#8d8d8d",
+   "finish": "spun, bright fan highlights; black print in the middle",
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "centre print",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "JOG",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/397aa84c99614f649155ef92b16e4e9c/F90D263F-92A1-4745-93F1-07BD9E03DF91.jpg",
+     "shows": "plate from above",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb3/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "plate at an angle",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Flat disc with a radial anisotropic finish.", "Black disc 59.1 mm with a fine silver ring, 36 split bars, 120 ticks and two rings of 12 arcs."],
+   "unknown": ["thickness"],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo slider cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 16.04, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3812.w"},
+     "d": {"v": 18.0, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3812.h"},
+     "h": {"v": 10.67, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F0.z1 - F144.z1"},
+     "color": "#121213",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#e8e8e8"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.38, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F0.z0 - F144.z1"},
+    "top_w": {"v": 14.7, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F0 top edge"},
+    "top_corner_r": {"v": 1.0, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F0"},
+    "front_lip_h": {"v": 3.28, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F1.z0 - F144.z1"},
+    "saddle_line_low": {"v": 7.75, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F2.z0 - F144.z1"},
+    "saddle_line_high": {"v": 9.71, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F3.z0 - F144.z1"},
+    "ridge_y0": {"v": 5.62, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3814.y0 - F3812.y0"},
+    "ridge_y1": {"v": 12.48, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3815.y0 - F3812.y0"},
+    "line_w": {"v": 13.4, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "white line from end to end"},
+    "line_d": {"v": 0.81, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3821.h"},
+    "line_h": {"v": 0.45, "c": "photo", "src": "HERO", "tol": 0.15, "how": "the white line is a raised rib"}
+   },
+   "profile": {
+    "kind": "outline_xz",
+    "what": "cap seen from the front, x from its centre, z above the panel",
+    "pts": [[7.96, 1.38], [7.18, 9.98], [7.02, 10.41], [6.78, 10.62], [-6.57, 10.66], [-6.96, 10.55], [-7.22, 10.3], [-7.96, 1.38], [7.96, 1.38]],
+    "c": "drw",
+    "src": "M9f",
+    "tol": 0.2
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black, white line across the ridge",
+   "detail": ["Saddle shape: a ridge 6.9 mm wide in the middle, both sides scooped down to thin lips."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 45.1, "c": "drw", "src": "M6", "tol": 0.3, "how": "F355 to F379 scale"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "M9f",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "front profile, F0",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "cap in its slot",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    },
+    {
+     "source": "SB2SM",
+     "url": "https://pliki.elektroda.pl/1015002,pioneer_ddj-sb2_rrv4626_dj_controller.html",
+     "shows": "predecessor lists slider knobs DAC2684 and DAC2685"
+    }
+   ],
+   "build": ["Extrude the saddle side outline across the width.", "Taper the ends to the front outline.", "Round the edges 0.5 mm.", "White line on the ridge."],
+   "unknown": ["side outline of the saddle in mm: only the line heights are drawn"],
+   "used_for": ["deck_left.tempo", "deck_right.tempo"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Channel and crossfader cap",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 20.88, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3794.w"},
+     "d": {"v": 8.93, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3794.h"},
+     "h": {"v": 15.98, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F121.z1 - F144.z1"},
+     "color": "#0e0e0f",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f0f0f0"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.21, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F121.z0 - F144.z1"},
+    "base_w": {"v": 20.32, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F121.w"},
+    "top_w": {"v": 18.2, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F121 top"},
+    "top_corner_r": {"v": 1.7, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F121"},
+    "side_base_d": {"v": 8.9, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F179.w"},
+    "side_top_d": {"v": 4.97, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F179 top"},
+    "side_h": {"v": 16.27, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F179.z1 - F144.z1"},
+    "line_w": {"v": 1.61, "c": "drw", "src": "M6", "tol": 0.3, "how": "F3801 to F3802"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "wide": [
+     [7.03, 1.22], [10.16, 1.22], [9.63, 14.84], [9.51, 15.34], [9.25, 15.68], [8.94, 15.87], [8.49, 15.98], [-8.49, 15.98], [-8.93, 15.87], [-9.39, 15.54], [-9.58, 15.12],
+     [-9.65, 14.33], [-10.16, 1.22], [7.03, 1.22]
+    ],
+    "narrow": [[4.45, 1.65], [3.1, 15.77], [2.48, 16.27], [0.83, 16.27], [0.83, 15.82], [-0.84, 15.82], [-0.84, 16.27], [-2.49, 16.27], [-3.1, 15.77], [-4.46, 1.65]],
+    "c": "drw",
+    "src": "M9f",
+    "tol": 0.2
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#0e0e0f",
+   "finish": "satin black, white line over the top and down both faces",
+   "detail": ["Wedge: 8.9 mm deep at the base, 5.0 mm at the top.", "The white line sits in a 1.6 mm groove."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 39.05, "c": "drw", "src": "M6", "tol": 0.3, "how": "F332 to F334 scale"}},
+   "references": [
+    {
+     "source": "M9f",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "wide and narrow profile, F121 and F179",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "MIX",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/d0ea1cece83544a5b8933bc838462d32/F55A44BD-E349-4A45-B3C9-5F43C1049FCD.jpg",
+     "shows": "three caps close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb3/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "caps at an angle",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Loft from the base rectangle to the top rectangle.", "Bevel the long top edges.", "Cut the 1.6 mm groove and fill it white."],
+   "unknown": ["stem under the cap"],
+   "used_for": ["mixer.fader_1", "mixer.fader_2", "mixer.crossfader"]
+  },
+  {
+   "id": "meter_lens",
+   "name": "Channel level window",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 22.63, "c": "drw", "src": "M6", "tol": 0.4, "how": "F30.w"},
+    "d": {"v": 49.06, "c": "drw", "src": "M6", "tol": 0.4, "how": "F30.h"},
+    "h": {"v": 1.55, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F96.z0 x 0 + F96 step beside the knob"}
+   },
+   "dims": {
+    "leds_below_window_top": {"v": 2.1, "c": "photo", "src": "HERO+FRONT+TOPANGLE", "tol": 0.4, "how": "the lit bars sit 0.5 to 0.8 mm below the top cover on four solved pictures"},
+    "corner_r": {"v": 1.8, "c": "drw", "src": "M6", "tol": 0.3, "how": "F30.r"},
+    "led_w": {"v": 2.0, "c": "drw", "src": "M6", "tol": 0.4, "how": "F660.w"},
+    "led_d": {"v": 5.56, "c": "drw", "src": "M6", "tol": 0.4, "how": "F660.h"},
+    "led_pitch": {"v": 8.51, "c": "drw", "src": "M6", "tol": 0.4, "how": "F660.y - F662.y"},
+    "column_gap": {"v": 11.02, "c": "drw", "src": "M6", "tol": 0.4, "how": "F665.x - F664.x"}
+   },
+   "look": {"type": "led_meter", "style": "gloss window"},
+   "material": "smoked acrylic",
+   "colour": "#020202",
+   "finish": "gloss",
+   "light": {"colour": "red, amber, amber, green, green from the rear", "count": 10},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "window and ten segments",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "MIX",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/d0ea1cece83544a5b8933bc838462d32/F55A44BD-E349-4A45-B3C9-5F43C1049FCD.jpg",
+     "shows": "lit window",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb3/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
+     "shows": "window edge",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Rounded slab 1.55 mm high with a 0.4 mm bevel.", "Ten emissive bars behind the face."],
+   "used_for": ["mixer.level_meter"]
+  },
+  {
+   "id": "rca_pair",
+   "name": "RCA socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {"dia": {"v": 10.02, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F199.w"}, "protrude": {"v": 4.2, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2.y0"}},
+   "dims": {
+    "recess_dia": {"v": 14.14, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F198.w"},
+    "bush_dia": {"v": 10.02, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F199.w"},
+    "barrel_dia": {"v": 8.31, "c": "drw", "src": "M6", "tol": 0.4, "how": "F2.w"},
+    "insert_dia": {"v": 6.71, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F200.w"},
+    "pin_hole_dia": {"v": 4.01, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F202.w"},
+    "pitch": {"v": 14.14, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F198.x - F203.x"},
+    "bush_protrude": {"v": 3.4, "c": "drw", "src": "M6", "tol": 0.4, "how": "F5.y0 x -1"}
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel barrel, plastic insert",
+   "colour": "red R, white L",
+   "finish": "nickel",
+   "detail": [
+    "Round dished recess in the wall, 14.1 mm wide; the two recesses touch.",
+    "Black plastic bush 10 mm wide, in it the metal barrel 8.3 mm wide, in that the coloured ring, then the dark pin hole."
+   ],
+   "references": [
+    {
+     "source": "M9r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "four circles",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "stands 4.2 mm out of the rear wall",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    },
+    {
+     "source": "REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/d34316ebd9bc4fe5a8e276677674e43d/0DB14DA0-5BA8-426B-9953-C54EDA835CDF.png",
+     "shows": "red and white inserts",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Dish the wall 14.1 mm wide.", "Black bush, metal barrel 4.2 mm out of the wall, coloured ring insert.", "Both sockets and the screw sit on one black part."],
+   "unknown": ["depth of the dished recess"],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.master_r", "rear.master_l"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.41, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F207.w"},
+    "hgt": {"v": 8.82, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F207.h"},
+    "recess": {"v": 1.5, "c": "est", "src": null, "tol": 1, "how": "socket sits just inside the wall"}
+   },
+   "dims": {
+    "plate_w": {"v": 12.52, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F201.w"},
+    "plate_h": {"v": 11.52, "c": "drw", "src": "M9r", "tol": 0.3, "how": "F201 below the tab"},
+    "tab_w": {"v": 5.5, "c": "drw", "src": "M9r", "tol": 0.3, "how": "F201 arch"},
+    "tab_top_z": {"v": 25.64, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F201.z1"},
+    "tongue_w": {"v": 5.61, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F208.w"},
+    "tongue_h": {"v": 3.19, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F208.h"}
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, black tongue",
+   "colour": "#8a8a8a",
+   "finish": "plated",
+   "detail": ["A brushed metal plate 12.4 x 11.5 mm lies flush in the wall round the shell; its round tab goes 5 mm further up and holds a screw."],
+   "references": [
+    {
+     "source": "M9r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "plate, shell, tongue and the round tab above",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/d34316ebd9bc4fe5a8e276677674e43d/0DB14DA0-5BA8-426B-9953-C54EDA835CDF.png",
+     "shows": "plate and shell close up",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Use the shared USB-B socket.", "Flat metal plate round it with the round tab on top.", "Screw usb_screw through the tab."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "mic_jack",
+   "name": "6.35 mm microphone jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 12.83, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F195.w"}, "protrude": {"v": 2.4, "c": "drw", "src": "M6", "tol": 0.4, "how": "F1.h"}},
+   "dims": {
+    "nut_dia": {"v": 12.83, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F195.w"},
+    "bush_dia": {"v": 10.63, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F196.w"},
+    "hole_dia": {"v": 6.45, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F197.w"}
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "gold-coloured bush",
+   "colour": "#d8a93a bush, #0b0b0b ring",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "M9r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "three circles",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "MIC",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/58307e00f0bd4675a83c2353b2387e2f/0CAF515C-31BC-474E-8DBD-F3125D27F2B6.jpg",
+     "shows": "gold bush close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb3/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/d34316ebd9bc4fe5a8e276677674e43d/0DB14DA0-5BA8-426B-9953-C54EDA835CDF.png",
+     "shows": "position",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Black round nut, gold bush, dark hole."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["rear.mic"]
+  },
+  {
+   "id": "mic_knob",
+   "name": "MIC LEVEL knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {"dia": {"v": 8.02, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F182.w"}, "protrude": {"v": 5.2, "c": "drw", "src": "M6", "tol": 0.4, "how": "F0.y0"}},
+   "dims": {
+    "cap_dia": {"v": 5.01, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F194.w"},
+    "plan_w": {"v": 6.01, "c": "drw", "src": "M6", "tol": 0.4, "how": "F0.w"},
+    "notch_w": {"v": 0.35, "c": "photo", "src": "REAR", "tol": 0.1, "how": "pointer notch"},
+    "notch_len": {"v": 1.4, "c": "photo", "src": "REAR", "tol": 0.2, "how": "pointer notch"}
+   },
+   "look": {"type": "knob", "style": "smooth", "body_color": "#0c0c0d"},
+   "material": "plastic",
+   "colour": "#0c0c0d ring, #242425 cap",
+   "finish": "satin black; the pointer is a dark notch in the rim of the cap, not a white line",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "end marks as on the top knobs"}},
+   "references": [
+    {
+     "source": "M9r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "two circles",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "MIC",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/58307e00f0bd4675a83c2353b2387e2f/0CAF515C-31BC-474E-8DBD-F3125D27F2B6.jpg",
+     "shows": "knob close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb3/"
+    },
+    {
+     "source": "M6",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "stands 5.2 mm out",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 6
+    }
+   ],
+   "build": ["Black ring 7.9 mm wide with a 5.6 mm cap, together 5.2 mm out of the wall.", "Cut the pointer notch at the top of the cap rim."],
+   "used_for": ["rear.mic_level"]
+  },
+  {
+   "id": "kensington",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.11, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F209.w"},
+    "hgt": {"v": 7.12, "c": "drw", "src": "M9r", "tol": 0.2, "how": "F209.h"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth of the standard slot"}
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the case",
+   "colour": "#050505",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "M9r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "slot",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/d34316ebd9bc4fe5a8e276677674e43d/0DB14DA0-5BA8-426B-9953-C54EDA835CDF.png",
+     "shows": "slot under the lock mark",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Rounded slot cut into the wall."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "phones_jack",
+   "name": "3.5 mm headphone jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.32, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F193.w"},
+    "hole_dia": {"v": 3.9, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F195.w"},
+    "protrude": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "nearly flush on the render"}
+   },
+   "dims": {"ring_dia": {"v": 6.49, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F194.w"}},
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "black plastic bush",
+   "colour": "#101010",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "M9f",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "three circles",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    },
+    {
+     "source": "FRONT",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/1385eaeea8064fd592c2d70a811d2048/6DC2DD4B-F740-4C02-B8F1-51D9688E8C43.png",
+     "shows": "jack under the headphone mark",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Black ring, hole as wide as hole_dia, thread inside."],
+   "standard_part": "jack-3.5-panel",
+   "used_for": ["front.phones"]
+  },
+  {
+   "id": "usb_screw",
+   "name": "Screw of the USB socket",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.0, "c": "photo", "src": "REAR", "tol": 0.15, "how": "head width on the straight rear render"},
+    "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}
+   },
+   "dims": {"cross_w": {"v": 2.5, "c": "photo", "src": "REAR", "tol": 0.2, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1a1a1b",
+   "finish": "black, slightly glossy",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/d34316ebd9bc4fe5a8e276677674e43d/0DB14DA0-5BA8-426B-9953-C54EDA835CDF.png",
+     "shows": "black cross-head screw in the tab above the socket",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    },
+    {
+     "source": "M9r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB3/DDJ-SB3_DRI1533A_manual.pdf",
+     "shows": "the round tab it sits in, F201",
+     "found_on": "https://support.alphatheta.com/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Pan head with a cross recess."],
+   "unknown": ["thread length"],
+   "used_for": ["rear.usb_screw"]
+  },
+  {
+   "id": "rca_screw",
+   "name": "Screw of the RCA block",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.6, "c": "photo", "src": "REAR", "tol": 0.2, "how": "head width on the straight rear render"},
+    "h": {"v": 2.2, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}
+   },
+   "dims": {"cross_w": {"v": 3.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "cross recess"}},
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1a1a1b",
+   "finish": "black, slightly glossy",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/d34316ebd9bc4fe5a8e276677674e43d/0DB14DA0-5BA8-426B-9953-C54EDA835CDF.png",
+     "shows": "black cross-head screw between the two sockets",
+     "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    }
+   ],
+   "build": ["Pan head with a cross recess, standing in a round clearance hole 0.2 mm wider."],
+   "unknown": ["thread length"],
+   "used_for": ["rear.rca_screw"]
+  }
+ ]
+}

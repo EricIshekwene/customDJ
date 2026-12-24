@@ -1,0 +1,83 @@
+"""Write INDEX.md and index.json: one line per packet, read from the packets themselves.
+
+  python3 -I device-dossiers/packets/tools/index.py
+"""
+import json
+from collections import Counter
+from pathlib import Path
+
+PACKETS = Path(__file__).resolve().parents[1]
+MEASURED = ("pub", "3p", "drw", "photo")
+
+
+def read(folder, name):
+    return json.loads((folder / name).read_text(encoding="utf-8"))
+
+
+def tags(value):
+    """every tagged number in a piece"""
+    if isinstance(value, dict):
+        if "v" in value and "c" in value:
+            yield value["c"]
+            return
+        value = value.values()
+    elif not isinstance(value, list):
+        return
+    for item in value:
+        yield from tags(item)
+
+
+def row(folder):
+    dossier, images = read(folder, "dossier.json"), read(folder, "images.json")["images"]
+    parts, places = read(folder, "parts.json")["parts"], read(folder, "assembly.json")["instances"]
+    cameras = read(folder, "references.json")
+    count = Counter(t for p in parts for t in tags([p.get("size"), p.get("dims")]))
+    known = sum(count[t] for t in MEASURED)
+    faces = [dossier.get(f + "_panel") or {} for f in ("top", "front", "rear", "left", "right")]
+    tests = [c.get("test_mm") or c.get("solve_mm") for c in cameras if c.get("test_mm") or c.get("solve_mm")]
+    who = dossier["identity"]
+    return {
+        "id": folder.name,
+        "brand": who.get("brand"),
+        "model": who.get("model"),
+        "category": who.get("category"),
+        "status": who.get("status"),
+        "size_mm": dossier["top_panel"].get("size_mm"),
+        "pieces": len(parts),
+        "placed": len(places),
+        "controls": sum(len(f.get("controls") or []) for f in faces),
+        "numbers_measured": known,
+        "numbers_estimated": sum(count.values()) - known,
+        "pictures": len(images),
+        "real_photos": sum(i.get("real") == "yes" for i in images),
+        "cameras": len(cameras),
+        "camera_error_mm": max(tests) if tests else None,
+        "gaps": len(dossier.get("gaps") or []),
+    }
+
+
+def main():
+    rows = [row(p.parent) for p in sorted(PACKETS.glob("*/assembly.json"))]
+    (PACKETS / "index.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    head = "| Packet | Unit | Pieces / placed | Controls | Numbers measured / estimated | Pictures (real photos) | Camera check | Gaps |"
+    lines = [
+        "# Packets",
+        "",
+        f"{len(rows)} devices are measured and wait for their model. `tools/index.py` writes this file; do not edit it by hand.",
+        "Camera check: the largest error of the packet drawn over the maker's own angled pictures.",
+        "",
+        head,
+        "|" + " --- |" * (head.count("|") - 1),
+    ]
+    for r in rows:
+        error = f"{r['cameras']} pictures, {r['camera_error_mm']:.2f} mm" if r["camera_error_mm"] else "none"
+        lines.append(
+            f"| [{r['id']}]({r['id']}/MODEL-BRIEF.md) | {r['brand']} {r['model']} | {r['pieces']} / {r['placed']} | {r['controls']} "
+            f"| {r['numbers_measured']} / {r['numbers_estimated']} | {r['pictures']} ({r['real_photos']}) | {error} | {r['gaps']} |"
+        )
+    (PACKETS / "INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"{len(rows)} packets")
+
+
+if __name__ == "__main__":
+    main()

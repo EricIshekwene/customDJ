@@ -1,0 +1,8 @@
+# Packets
+
+1 devices are measured and wait for their model. `tools/index.py` writes this file; do not edit it by hand.
+Camera check: the largest error of the packet drawn over the maker's own angled pictures.
+
+| Packet | Unit | Pieces / placed | Controls | Numbers measured / estimated | Pictures (real photos) | Camera check | Gaps |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [pioneer-dj-ddj-sb3](pioneer-dj-ddj-sb3/MODEL-BRIEF.md) | Pioneer DJ DDJ-SB3 | 32 / 99 | 87 | 236 / 11 | 69 (4) | 4 pictures, 0.42 mm | 4 |
