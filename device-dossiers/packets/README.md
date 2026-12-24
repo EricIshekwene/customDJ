@@ -67,4 +67,7 @@ packet up when you build it.
   picture around any point in mm, and `camera.py meet` turns the same mark in two pictures into x, y and z.
 - `tools/fetch_refs.py`: downloads the pictures and manuals of a packet.
 - `tools/studio_check.mjs`: asks the studio's own import code whether a packet fits.
+- `tools/kit/SPARES.md`: spare part shops that show each knob, key, cap, pad, socket and screw on its own, device by device. A piece in
+  `parts.json` with `maker_part_no` has such a picture under `references` ("spare part"). The same part number in two units is the same
+  piece: `INDEX.md` lists those, so model them once.
 - `parts/`: 138 bought-in parts (sockets, screws, switches, faders, lights) with sizes and sources, for all devices.

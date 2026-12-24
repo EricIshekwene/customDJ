@@ -56,6 +56,16 @@ def row(folder):
     }
 
 
+def shared(folders):
+    """maker's part number -> the pieces that carry it; the same number in two units is the same piece, so model it once"""
+    found = {}
+    for folder in folders:
+        for part in read(folder, "parts.json")["parts"]:
+            for number in filter(None, (part.get("maker_part_no") or "").split(", ")):
+                found.setdefault(number, []).append((folder.name, part["id"], part["name"]))
+    return {n: uses for n, uses in sorted(found.items()) if len({u[0] for u in uses}) > 1}
+
+
 def main():
     rows = [row(p.parent) for p in sorted(PACKETS.glob("*/assembly.json"))]
     (PACKETS / "index.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -75,6 +85,11 @@ def main():
             f"| [{r['id']}]({r['id']}/MODEL-BRIEF.md) | {r['brand']} {r['model']} | {r['pieces']} / {r['placed']} | {r['controls']} "
             f"| {r['numbers_measured']} / {r['numbers_estimated']} | {r['pictures']} ({r['real_photos']}) | {error} | {r['gaps']} |"
         )
+    same = shared([PACKETS / r["id"] for r in rows])
+    if same:
+        lines += ["", "## Pieces that several units share", "", "The maker's part number is the same, so model the piece once.", ""]
+        lines += ["| Part number | Piece | Units |", "| --- | --- | --- |"]
+        lines += [f"| {n} | {u[0][2]} | {', '.join(f'{d} (`{p}`)' for d, p, _ in u)} |" for n, u in same.items()]
     (PACKETS / "INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"{len(rows)} packets")
 

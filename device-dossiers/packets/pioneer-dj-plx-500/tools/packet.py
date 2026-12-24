@@ -3310,6 +3310,13 @@ P.print("printed_icon", [292.7, 68.66, 296.2, 71.04], "M9", face="rear", icon="c
 P.camera_file("HERO", "work/cam-3.json", "HERO", None)
 P.camera_file("FRONT", "work/cam-2.json", "FRONT", None)
 P.camera_file("OPEN", "work/cam-8.json", "OPEN", "the arm is on the record and the cover is open here")
+P.spare(
+    "tempo_cap",
+    "418-3565-742",
+    "https://www.audiolights.gr/eshop/images/s5250s-1-0520s.jpg",
+    "https://www.audiolights.gr/eshop/proionta.php?products_id=10765",
+    "the tempo slider under the cap: body, lever and travel",
+)
 P.gaps = [
     "No picture of the bottom or straight from the right could be opened (the drawings in the manual show the right side; an auction with ten photos, a used listing with five and a review with eight are linked in images.json, their hosts are closed from here): the plan of the lower chassis, its screws, vents and the rating label are estimates.",
     "Depth of the start button ring, the key frame, the headshell stand and the seat of the EP adapter are estimates.",

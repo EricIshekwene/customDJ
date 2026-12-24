@@ -274,7 +274,7 @@ class Packet:
             [],
         )
         s.identity, s.bodyd, s.materials, s.specs, s.io, s.gaps, s.brief, s.extra, s.play = {}, {}, [], {}, [], [], {}, {}, []
-        s.groups = []
+        s.groups, s.spares = [], []
         s.W = s.D = s.H = s.flat = None
         s.saved = load(f"{s.raw}/sources.json", [])
         s.blocked = load(f"{s.raw}/blocked.json", [])
@@ -379,6 +379,23 @@ class Packet:
             same_as=same_as,
         )
         return id
+
+    def spare(s, parts, number, picture, page, shows, of=None):
+        """A spare part shop shows a piece on its own. parts: the piece or a list of pieces, number: the maker's part number ('DAC2684 + DNK6009'
+        for a set), picture and page: the links, shows: what the picture shows. of: the sister unit the spare belongs to, when it is not this
+        one; the picture is then only a hint and the number is not kept."""
+        shows = f"spare part {number}{f' of the {of}' if of else ''}: {shows}"
+        for id in [parts] if isinstance(parts, str) else parts:
+            if id not in s.parts:
+                raise SystemExit(f"spare part {number}: there is no piece {id}")
+            q = s.parts[id]
+            q["references"].append(dict(source="spare part", url=picture, found_on=page, shows=shows))
+            if not of:
+                have = [n for n in (q["maker_part_no"] or "").split(", ") if n]
+                q["maker_part_no"] = ", ".join(have + [n for n in number.split(" + ") if n not in have])
+        s.spares.append(
+            dict(url=picture, page=page, view="detail", real="yes", shows=shows, reached=False, why="host closed from here")
+        )
 
     def put(s, part, id, at, section, name, face="top", **kw):
         """place a control. at: a drawing Shape, or (x, y) on the top, (x, z) on the front and rear, (y, z) on the ends"""
@@ -789,6 +806,10 @@ class Packet:
                         if v is not None
                     }
                 )
+        for r in s.spares:
+            if r["url"] not in seen:
+                seen.add(r["url"])
+                L.append(r)
         return L
 
     def from_file(s, cam):

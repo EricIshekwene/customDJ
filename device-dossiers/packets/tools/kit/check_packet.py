@@ -21,6 +21,8 @@ KNOWN = set(
     "button performance_pad knob encoder rotary_switch switch joystick jog_wheel pitch_fader channel_fader crossfader paddle_lever display led_meter touch_strip socket terminal platter tonearm lamp led label grille wheel vent hinge "
     "turntable_platter spindle ep_adaptor headshell_stand power_switch_knob strobe_light target_light counterweight stylus_pressure_ring headshell locking_nut arm_height_ring tonearm_lock tonearm_dial cue_lever arm_lift arm_rest arm_clamp".split()
 )
+HERE = os.path.dirname(os.path.abspath(__file__))
+SPARES = json.load(open(f"{HERE}/spares.json"))["devices"] if os.path.exists(f"{HERE}/spares.json") else {}
 ARM = "turntable_platter spindle ep_adaptor headshell_stand strobe_light tonearm counterweight stylus_pressure_ring headshell locking_nut arm_height_ring tonearm_lock tonearm_dial cue_lever arm_lift arm_rest arm_clamp".split()
 
 
@@ -271,6 +273,13 @@ def run(d):
             E.append(f"piece {n}: {e}")
         if not p.get("build") and not p.get("same_as"):
             W.append(f"piece {n} has no build steps")
+    shops = [q["url"] for q in SPARES.get(P.get("id"), []) if "note" not in q]
+    if (
+        shops
+        and not any(x.get("source") == "spare part" for p in parts.values() for x in p.get("references", []))
+        and "spare" not in str(D.get("gaps")).lower()
+    ):
+        W.append(f"a parts shop shows single pieces of this unit: {shops[0]} (SPARES.md, P.spare)")
     # images, cameras, checks
     seen = collections.Counter(i.get("view") for i in I["images"])
     real = sum(i.get("real") == "yes" for i in I["images"])

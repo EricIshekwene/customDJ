@@ -20,7 +20,9 @@ teardown or repair, spare knob / fader cap / pads, used for sale, decksaver or s
   `thomann <model>`, read the `www.thomann.de/be/<name>.htm` page with WebFetch ("list every product picture URL exactly as written"),
   and give the links to `fetch.py get`: it takes the 800 px originals from images.static-thomann.de by itself.
 - **Real photos**: reviews, shops, teardown and repair threads, used listings (these show the bottom, the ends and wear), FCC
-  filings (fccid.io: inside and outside photos of anything with radio), spare part shops (single knobs, caps, pads, with part numbers).
+  filings (fccid.io: inside and outside photos of anything with radio).
+- **Every piece on its own**: `SPARES.md` links 127 of the devices to spare part shops that show single knobs, keys, caps,
+  pads, sockets and screws with the maker's part number. Read your device's pages with WebFetch and add each picture with `P.spare`.
 - A page that cannot be opened from here can often still be read with WebFetch: ask it for "every image URL with its caption". Save
   each link with `$K/fetch.py found $R <picture url> --page <page> --view <v> --real yes|no|unknown --shows "..."`.
 
@@ -68,6 +70,8 @@ Copy `template_packet.py` to `<packet>/tools/packet.py` and fill it in (example 
 - Declare **every different physical piece once** with `P.part`: case halves, top plate, end cheeks, feet, visible screws, every kind of
   knob, key, pad, cap, jog parts (rim, plate, ring, display), lens, grille, socket, handle, tonearm parts. Each needs size, dims,
   material, colour (hex read off a picture), finish, light, motion, build steps, and at least two online references that show it.
+- `P.spare(piece, number, picture, page, shows)` adds a spare part shop's picture and the maker's part number to a piece (`SPARES.md`). The same
+  number in two units is the same piece, so Codex models it once.
 - A round piece needs its side outline (`profile`), a cap or case its front outline. Give the depth of openings where it can be seen.
 - An outline must span the whole piece, bottom to top; the checker fails it otherwise. **Its heights count from the level the piece stands
   on** (0 = the top face for a knob, key, cap or jog). Only the case outline counts from the desk, with x from the left edge.
@@ -136,7 +140,7 @@ Copy `packets/pioneer-dj-plx-500/tools/packet.py`. What was special there:
   Old RANE units: `www.ranecommercial.com/legacy/olddj.html`.
 - **Native Instruments**: product pages and `docs.native-instruments.com`. **Hercules**: `ts.hercules.com` has manuals and pictures.
 - **Allen & Heath, Reloop, Roland, Technics, Korg, Behringer**: manuals on the maker's own site.
-- Exploded views by WebFetch: `instrumentalparts.com/content/pdf/`, `pliki.elektroda.pl`. Knobs: `bax-shop.co.uk` pioneer-spareparts, `avlgear.com`.
+- Exploded views by WebFetch: `instrumentalparts.com/content/pdf/`, `pliki.elektroda.pl`. Single pieces, device by device: `SPARES.md`.
 - **Behringer**: the product page has one picture per side (Top, Left, Right, Rear) on cdn-media.empowertribe.com. **Novation**: 2,400 px top,
   front, rear and bottom pictures on the product page (cdn11.bigcommerce.com). **Omnitronic**: `steinigke.de`, pictures up to 7,640 px. **Used
   units**: reverb.com (rvb-img.reverb.com) and ebay.com (i.ebayimg.com, `s-l1600.jpg` is the large size) show real wear, ends and bottoms.

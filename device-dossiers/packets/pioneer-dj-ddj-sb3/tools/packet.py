@@ -1538,8 +1538,67 @@ P.print("printed_icon", [172.6, 25.6, 175.9, 30.1], "REAR", face="rear", icon="p
 P.brand([447.5, 241.5, 472.5, 255.0], "FLAT", "product line and model name, right deck")
 
 # ---- cameras -------------------------------------------------------------------------------------------------------------
+# ---- each piece on its own: the spare part shop's pictures (the numbers are the maker's) ----
+AL, PAGE = "https://www.audiolights.gr/eshop/images/", "https://www.audiolights.gr/eshop/proionta.php?products_id="
+P.spare(
+    "knob",
+    "DAA1324",
+    AL + "pioneer-daa1324-16s.jpg",
+    PAGE + "9506",
+    "the knob of TRIM, EQ, FILTER, FX, MASTER and headphones level",
+)
+P.spare(
+    "browse_knob",
+    "DAA1273",
+    AL + "pioneer-daa11731174-14s.jpg",
+    PAGE + "9505",
+    "the browse dial, black, no line; the same knob is on the DDJ-400, FLX4, ERGO, RB, S1, SB, SB2 and XDJ-AERO",
+)
+P.spare("key_load", "DAC3151", AL + "pioneer-dac3151-1020s.jpg", PAGE + "11234", "LOAD keys")
+P.spare("key_loop", "DAC3221", AL + "pioneer-dac3221-18s.jpg", PAGE + "9389", "1/2X and 2X keys")
+P.spare("key_autoloop", "DAC3350", AL + "pioneer-dac3350-1020s.jpg", PAGE + "11733", "AUTO LOOP keys")
+P.spare("key_cue_small", "DAC2796", AL + "pioneer-dac2796-1020s.jpg", PAGE + "11237", "headphones CUE keys 1 and 2")
+P.spare("key_deck", "DAC3098", AL + "pioneer-dac3098-1020s.jpg", PAGE + "11729", "DECK 3 and DECK 4 keys")
+P.spare("key_fx", "DAC3373", AL + "pioneer-dac3373-1-1020s.jpg", PAGE + "11228", "FX 1, 2 and 3 keys")
+P.spare("key_transport", "DAC3379 + DAC3418", AL + "pioneer-dac3418-1020s.jpg", PAGE + "11224", "PLAY and CUE keys, a pair")
+P.spare("pad", "DEB2064", AL + "pioneer-deb2064-1020s.jpg", PAGE + "11223", "the pads as one rubber sheet")
+P.spare("key_sync", "DAC3230", AL + "pioneer-dac3230-1020s.jpg", PAGE + "11731", "SYNC keys")
+P.spare(
+    ["key_vinyl", "key_master"],
+    "DAC3375",
+    AL + "pioneer-dac3375-2-1020s.jpg",
+    PAGE + "11229",
+    "two VINYL keys and the MASTER key, one set",
+)
+P.spare(
+    "fader_cap",
+    "DAC2684 + DAC2685 + DNK6009",
+    AL + "pioneer-dac2684-2685-dnk6009-1-1019s.jpg",
+    PAGE + "9504",
+    "fader cap in three pieces: black cap, white line, clip",
+)
+P.spare(
+    "fader_cap",
+    "DAC2684 + DAC2685 + DNK6009",
+    AL + "pioneer-dac2684-2685-dnk6009-2-1019s.jpg",
+    PAGE + "9504",
+    "the same cap from another side",
+)
+P.spare(
+    "browse_knob",
+    "DSX1138",
+    AL + "pioneer-dsx1138-0721s.jpg",
+    PAGE + "11945",
+    "the encoder under the BROWSE knob: shaft and thread",
+)
+P.spare("rca_pair", "AKB7181", AL + "pioneer-akb7181-17s.jpg", PAGE + "9503", "MASTER OUT RCA block")
+P.spare("usb_b", "DKN1237", AL + "pioneer-dkn1237-18s.jpg", PAGE + "9239", "USB type B socket")
+P.spare("mic_jack", "DKN1669", AL + "pioneer-dkn1669-1121s.jpg", PAGE + "12322", "MIC jack")
+P.spare(
+    "tempo_cap", "DCV1034", AL + "pioneer-dcv1034-1-0424s.jpg", PAGE + "8864", "the slider under the tempo cap: lever and travel"
+)
 P.gaps = [
-    "No picture of the bottom was found, so foot rows, screws and vents are not known.",
+    "No picture of the bottom could be opened, so foot rows, screws and vents are not known. Three auctions with eight to ten photos each and three used listings are linked in images.json; their hosts are closed from here.",
     "No inside picture or service manual of this unit was found; the predecessor DDJ-SB2 manual (RRV4626) lists the same kind of pieces.",
     "No straight left or right end picture was found; the three-quarter renders show the right end.",
     "The pictures opened so far are maker renders; the real photos in images.json are links on shop and review sites that this network does not reach.",
