@@ -67,10 +67,16 @@ Copy `template_packet.py` to `<packet>/tools/packet.py` and fill it in (example 
   knob, key, pad, cap, jog parts (rim, plate, ring, display), lens, grille, socket, handle, tonearm parts. Each needs size, dims,
   material, colour (hex read off a picture), finish, light, motion, build steps, and at least two online references that show it.
 - A round piece needs its side outline (`profile`), a cap or case its front outline. Give the depth of openings where it can be seen.
-- An outline must span the whole piece, bottom to top; the checker fails it otherwise. Look at the points it prints once.
+- An outline must span the whole piece, bottom to top; the checker fails it otherwise. **Its heights count from the level the piece stands
+  on** (0 = the top face for a knob, key, cap or jog). Only the case outline counts from the desk, with x from the left edge.
+- The size of a socket is the socket itself; the hole, recess or ring round it goes in `recess_dia` or `dims`. Nothing on a wall may touch.
+- A screw, or any `P.place` piece that does not point up, needs `face='rear'` (front, left, right, bottom).
+- A top plate that is let into the case: give the plate its real size, and the case `pocket_w`, `pocket_d`, `pocket_depth` and the dark gap.
+- A jog that stands in a hole of the cover needs `opening_dia` in its `dims`. Say for every wall panel whether it is raised or sunk.
 - Say how a lit key looks when it is off (often light grey or clear) as well as its light.
 - Place all of them: `P.put` for controls and sockets, `P.place` for case pieces (z = their lowest point). Every fader needs its `slot`, every key and knob
-  hole its `opening_w`/`opening_d` or `opening_dia` in `dims`: the cover is cut from these. Then the printing (`P.text`, `P.print`), with letter height.
+  hole its `opening_w`/`opening_d` or `opening_dia` in `dims`: the cover is cut from these. Then the printing (`P.text`, `P.print`) with its
+  place and letter height, on **every side**: front and rear words too (the checker lists labels that have no place).
 - `look` words that Codex's factory understands: `device-dossiers/engine/README.md`. Good twins to copy from:
   the 85 measured devices in `device-dossiers/`.
 - A variant: copy the sibling's `packet.py`, change what differs, and prove on its own pictures that the rest is the same.
@@ -86,6 +92,14 @@ Copy `template_packet.py` to `<packet>/tools/packet.py` and fill it in (example 
 - Lay a straight front or rear picture flat (`pic.py straight`, then `grid --up <foot height> --mirror`) and **read every height again
   from it**: knobs, jog, caps, keys, feet. Then draw the packet on the flat pictures (`pic.py show`, top, front and rear, span 120, every part of
   the panel): each thing on the picture without a line round it is missing from the packet. This is how the last errors were found on the SB3. Look for pieces the drawing leaves out (screws, wells between keys, feet shape).
+- `$K/pic.py wall <packet> <angled> $R/work/cam-hero.json $R/work/wall-front.png --face front|rear|left|right` lays any side flat from an angled
+  picture with a solved camera (5 to 12 px per mm). Then `grid` and `show` as usual. Use it for the front, both ends and the rear of every
+  device: it finds front printing, end lettering, slots, sunk or raised panels, and sockets that the manual draws in the wrong place. Read
+  a thing in two pictures: if it moves sideways between them, it stands out of the wall or lies behind it.
+- **Build it.** `"$BP" <kit>/assemble.py <packet> $R/work/asm --camera auto --raw $R --overlay
+  $R/overlays/assembly.jpg` puts the unit together in Blender from your two files alone (10 seconds) and lays it over the maker's picture:
+  our unit, the picture, both mixed. Look at it. Everything that floats, overlaps, is missing, has the wrong colour or height is an error
+  in the packet. Fix it and run it again until the mixed picture is sharp.
 - Compare totals with published sizes: `P.check`, at least three.
 
 ### 6. Finish

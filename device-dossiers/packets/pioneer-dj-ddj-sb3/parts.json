@@ -16,13 +16,17 @@
     "h": {"v": 37.73, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F144.z1 - F145.h"}
    },
    "dims": {
+    "pocket_w": {"v": 478.55, "c": "drw", "src": "Q10+M6", "tol": 0.4},
+    "pocket_d": {"v": 263.28, "c": "drw", "src": "M6", "tol": 0.4, "how": "F7.h - F8.x0 x 2"},
+    "pocket_depth": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "as deep as the cover is thick"},
+    "rim_edge_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "read by eye on the three-quarter render"},
     "end_chamfer_run": {"v": 29.5, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F144"},
     "end_chamfer_rise": {"v": 16.9, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F144"},
     "wall_panel_inset_top": {"v": 4.3, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F149 top edge to the top face"},
     "wall_panel_inset_bottom": {"v": 4.25, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F149"},
     "wall_panel_inset_ends": {"v": 4.24, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F149"},
     "wall_panel_step_width": {"v": 1.36, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F149 to F151"},
-    "wall_panel_step_depth": {"v": 0.8, "c": "est", "src": null, "tol": 1.5, "how": "read by eye on the rear render, not measured"}
+    "wall_panel_step_depth": {"v": 0.3, "c": "photo", "src": "HERO+FRONT", "tol": 0.15, "how": "the step looks 1.5 mm wide at the far end and 1.0 at the near end, 1.0 at both from the middle"}
    },
    "profile": {
     "kind": "outline_xz",
@@ -39,7 +43,7 @@
    "look": {"type": "chassis"},
    "material": "ABS (est)",
    "colour": "#161617",
-   "finish": "fine matt texture on the walls, smooth raised panel on front and rear",
+   "finish": "fine matt texture on the walls, smooth panel sunk into the front and rear wall",
    "detail": [
     "Front and rear walls carry a flat panel that follows the body outline 4.2 to 4.3 mm in from the edge; a 1.36 mm wide step runs round it.",
     "Both lower ends are cut away at 30 degrees, so the body seems to float at the sides."
@@ -65,7 +69,12 @@
      "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
     }
    ],
-   "build": ["Extrude the front outline along the full depth.", "Bevel the vertical edges 1 mm.", "Cut the panel step into the front and rear walls."],
+   "build": [
+    "Extrude the front outline along the full depth.",
+    "Cut the pocket for the top cover (pocket_w, pocket_d, pocket_depth) and round the rim edge.",
+    "Bevel the vertical edges 1 mm.",
+    "Cut the panel step into the front and rear walls."
+   ],
    "unknown": ["wall thickness", "draft of the front and rear walls", "underside ribs, vents and label"],
    "used_for": ["body"]
   },
@@ -75,21 +84,25 @@
    "kind": "plate",
    "count": 1,
    "size": {
-    "w": {"v": 482.6, "c": "pub", "src": "Q10"},
-    "d": {"v": 267.33, "c": "drw", "src": "M6", "tol": 0.4, "how": "F7.h"},
+    "w": {"v": 476.6, "c": "photo", "src": "Q10+FLAT", "tol": 0.25},
+    "d": {"v": 261.33, "c": "photo", "src": "M6+FLAT", "tol": 0.4, "how": "F7.h - from the case edge to the plate, the same on all four sides x 2"},
     "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded cover"}
    },
    "dims": {
     "mixer_panel_x0": {"v": 185.7, "c": "drw", "src": "M6", "tol": 0.3, "how": "seam line"},
     "mixer_panel_x1": {"v": 296.9, "c": "drw", "src": "M6", "tol": 0.3, "how": "seam line"},
-    "edge_line_inset": {"v": 2.02, "c": "drw", "src": "M6", "tol": 0.4, "how": "F8.x0"},
+    "case_rim_w": {"v": 2.02, "c": "drw", "src": "M6", "tol": 0.4, "how": "F8.x0"},
+    "gap_w": {"v": 0.8, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "dark gap between the case rim and the plate"},
     "bevel_run": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "read by eye on the three-quarter render"}
    },
    "look": {"type": "plate"},
    "material": "ABS (est)",
    "colour": "#1b1b1d decks, #0b0b0c mixer",
    "finish": "decks brushed print, mixer gloss",
-   "detail": ["Two fine seams at x 185.7 and 296.9 split the plate into deck, mixer, deck.", "A line runs 2.0 mm inside the edge on all four sides (small edge bevel)."],
+   "detail": [
+    "Two fine seams at x 185.7 and 296.9 split the plate into deck, mixer, deck.",
+    "It is let into the case: the case shows a 2.1 mm wide rim all round, then a dark gap 0.8 mm wide, then the plate."
+   ],
    "references": [
     {
      "source": "M6",
@@ -107,7 +120,7 @@
     {
      "source": "HERO",
      "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
-     "shows": "edge bevel and texture",
+     "shows": "plate, gap and case rim at the right end",
      "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
     }
    ],
@@ -155,7 +168,7 @@
    "kind": "label",
    "count": 2,
    "size": {
-    "w": {"v": 90.0, "c": "est", "src": null, "tol": 8, "how": "length read on the three-quarter render"},
+    "w": {"v": 85.8, "c": "photo", "src": "HERO", "tol": 0.5, "how": "right end laid flat through the solved camera"},
     "hgt": {"v": 11.99, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F148.h"},
     "protrude": {"v": 0.81, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F148.w"}
    },
@@ -210,8 +223,8 @@
    },
    "profile": {
     "kind": "revolve",
-    "rz": [[7.52, 0.02], [7.52, 1.02], [6.16, 1.83], [6.07, 3.02], [5.92, 3.96], [5.61, 8.34], [5.2, 16.94], [4.56, 17.56]],
-    "base": "underside of the skirt, 1.3 mm above the panel",
+    "rz": [[7.52, 1.32], [7.52, 2.32], [6.16, 3.12], [6.07, 4.32], [5.92, 5.26], [5.61, 9.63], [5.2, 18.23], [4.56, 18.86]],
+    "base": "top face; the skirt starts 1.3 mm above it",
     "c": "drw",
     "src": "M9f",
     "tol": 0.2
@@ -944,6 +957,7 @@
     "hub_dia": {"v": 59.12, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3057.w"}
    },
    "dims": {
+    "opening_dia": {"v": 141.87, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3404.w"},
     "rim_top_edge_dia": {"v": 116.08, "c": "drw", "src": "M6", "tol": 0.4, "how": "F3406.w"},
     "scallop_count": {"v": 21.0, "c": "drw", "src": "M6", "tol": 0, "how": "F3383 to F3403"},
     "scallop_pitch_deg": {"v": 17.14, "c": "drw", "src": "M6", "tol": 0.1, "how": "360 / 21"},
@@ -1224,6 +1238,8 @@
     "h": {"v": 1.55, "c": "drw", "src": "M9f", "tol": 0.3, "how": "F96.z0 x 0 + F96 step beside the knob"}
    },
    "dims": {
+    "opening_w": {"v": 21.5, "c": "est", "src": null, "tol": 1, "how": "the window sits in an opening of the cover; its edge hides the size"},
+    "opening_d": {"v": 47.5, "c": "est", "src": null, "tol": 1, "how": "the window sits in an opening of the cover; its edge hides the size"},
     "leds_below_window_top": {"v": 2.1, "c": "photo", "src": "HERO+FRONT+TOPANGLE", "tol": 0.4, "how": "the lit bars sit 0.5 to 0.8 mm below the top cover on four solved pictures"},
     "corner_r": {"v": 1.8, "c": "drw", "src": "M6", "tol": 0.3, "how": "F30.r"},
     "led_w": {"v": 2.0, "c": "drw", "src": "M6", "tol": 0.4, "how": "F660.w"},
@@ -1473,11 +1489,16 @@
    "kind": "socket",
    "count": 1,
    "size": {
-    "dia": {"v": 8.32, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F193.w"},
+    "dia": {"v": 7.1, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "foot of the bush, front wall laid flat"},
+    "recess_dia": {"v": 8.32, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F193.w"},
     "hole_dia": {"v": 3.9, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F195.w"},
-    "protrude": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "nearly flush on the render"}
+    "protrude": {"v": 0.7, "c": "photo", "src": "HERO+FRONT", "tol": 0.2, "how": "the end of the bush is shifted 0.9 mm sideways in one view and not in the other"}
    },
-   "dims": {"ring_dia": {"v": 6.49, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F194.w"}},
+   "dims": {
+    "end_dia": {"v": 6.2, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "end face of the bush"},
+    "ring_dia": {"v": 6.49, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F194.w"},
+    "foot_above_wall": {"v": -0.3, "c": "photo", "src": "HERO+FRONT", "tol": 0.15, "how": "it stands on the sunk wall panel"}
+   },
    "look": {"type": "socket", "style": "jack_3_5 black"},
    "material": "black plastic bush",
    "colour": "#101010",
@@ -1497,7 +1518,11 @@
      "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
     }
    ],
-   "build": ["Black ring, hole as wide as hole_dia, thread inside."],
+   "build": [
+    "Hole of recess_dia in the wall panel.",
+    "Bush in it: dia at its foot, end_dia at its end, one straight taper; it stands 1.0 mm out of the panel.",
+    "Hole as wide as hole_dia in its end."
+   ],
    "standard_part": "jack-3.5-panel",
    "used_for": ["front.phones"]
   },

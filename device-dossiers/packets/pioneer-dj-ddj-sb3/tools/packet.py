@@ -141,13 +141,22 @@ P.part(
     "chassis",
     dict(w=W, d=D, h=H - FOOT),
     dims=dict(
+        pocket_w=W - T["F8"].x0 * 2,
+        pocket_d=D - T["F8"].x0 * 2,
+        pocket_depth=est(2.0, "as deep as the cover is thick", 0.7),
+        rim_edge_r=est(0.8, "read by eye on the three-quarter render", 0.4),
         end_chamfer_run=drw(29.5, "M9f", "F144"),
         end_chamfer_rise=drw(16.9, "M9f", "F144"),
         wall_panel_inset_top=UP,
         wall_panel_inset_bottom=drw(4.25, "M9f", "F149"),
         wall_panel_inset_ends=drw(4.24, "M9f", "F149"),
         wall_panel_step_width=drw(1.36, "M9f", "F149 to F151"),
-        wall_panel_step_depth=est(0.8, "read by eye on the rear render, not measured"),
+        wall_panel_step_depth=photo(
+            0.3,
+            "HERO+FRONT",
+            "the step looks 1.5 mm wide at the far end and 1.0 at the near end, 1.0 at both from the middle",
+            0.15,
+        ),
     ),
     profile=dict(
         kind="outline_xz",
@@ -160,7 +169,7 @@ P.part(
     look=dict(type="chassis"),
     material="ABS (est)",
     colour="#161617",
-    finish="fine matt texture on the walls, smooth raised panel on front and rear",
+    finish="fine matt texture on the walls, smooth panel sunk into the front and rear wall",
     detail=[
         "Front and rear walls carry a flat panel that follows the body outline 4.2 to 4.3 mm in from the edge; a 1.36 mm wide step runs round it.",
         "Both lower ends are cut away at 30 degrees, so the body seems to float at the sides.",
@@ -168,20 +177,25 @@ P.part(
     refs=[("M9f", "front outline"), ("REAR", "wall panel, step and cut-away ends"), ("HERO", "front wall and right end")],
     build=[
         "Extrude the front outline along the full depth.",
+        "Cut the pocket for the top cover (pocket_w, pocket_d, pocket_depth) and round the rim edge.",
         "Bevel the vertical edges 1 mm.",
         "Cut the panel step into the front and rear walls.",
     ],
     unknown=["wall thickness", "draft of the front and rear walls", "underside ribs, vents and label"],
 )
+PLX, PLY = photo(3.0, "FLAT", "from the case edge to the plate, the same on all four sides", 0.25), photo(
+    3.0, "FLAT", "from the case edge to the plate, the same on all four sides", 0.25
+)
 P.part(
     "top_cover",
     "Top cover",
     "plate",
-    dict(w=W, d=D, h=est(2.0, "usual wall of a moulded cover", 0.7)),
+    dict(w=W - PLX * 2, d=D - PLY * 2, h=est(2.0, "usual wall of a moulded cover", 0.7)),
     dims=dict(
         mixer_panel_x0=drw(185.7, "M6", "seam line"),
         mixer_panel_x1=drw(296.9, "M6", "seam line"),
-        edge_line_inset=T["F8"].x0,
+        case_rim_w=T["F8"].x0,
+        gap_w=photo(0.8, "FLAT", "dark gap between the case rim and the plate", 0.2),
         bevel_run=est(0.8, "read by eye on the three-quarter render", 0.4),
     ),
     look=dict(type="plate"),
@@ -190,12 +204,12 @@ P.part(
     finish="decks brushed print, mixer gloss",
     detail=[
         "Two fine seams at x 185.7 and 296.9 split the plate into deck, mixer, deck.",
-        "A line runs 2.0 mm inside the edge on all four sides (small edge bevel).",
+        "It is let into the case: the case shows a 2.1 mm wide rim all round, then a dark gap 0.8 mm wide, then the plate.",
     ],
     refs=[
         ("M6", "outline, seams and every opening"),
         ("FLAT", "brushed decks and gloss mixer"),
-        ("HERO", "edge bevel and texture"),
+        ("HERO", "plate, gap and case rim at the right end"),
     ],
     build=[
         "Flat plate with a small top bevel (bevel_run).",
@@ -230,7 +244,7 @@ P.part(
     "side_badge",
     "Raised lettering block on each end",
     "label",
-    dict(w=est(90, "length read on the three-quarter render", 8), hgt=F["F148"].h, protrude=F["F148"].w),
+    dict(w=photo(85.8, "HERO", "right end laid flat through the solved camera", 0.5), hgt=F["F148"].h, protrude=F["F148"].w),
     look=dict(type="label"),
     material="moulded into the case",
     colour="#161617",
@@ -241,7 +255,7 @@ P.part(
 )
 
 # ---- control pieces ------------------------------------------------------------------------------------------------------
-KN = F.revolve("F4", axis=102.85, base=H + 1.3)
+KN = F.revolve("F4", axis=102.85, base=H)
 LV = R["F6"].z1 - R["F6"].z0
 P.part(
     "knob",
@@ -264,7 +278,7 @@ P.part(
         flute_bottom_radius=drw(5.98, "M6", "F1148"),
         cap_flat_radius=drw(4.33, "M6", "F1067"),
     ),
-    profile=dict(kind="revolve", rz=KN, base="underside of the skirt, 1.3 mm above the panel", c="drw", src="M9f", tol=0.2),
+    profile=dict(kind="revolve", rz=KN, base="top face; the skirt starts 1.3 mm above it", c="drw", src="M9f", tol=0.2),
     material="plastic",
     colour="#0c0c0d",
     finish="satin black, top face spun, white pointer",
@@ -583,6 +597,7 @@ P.part(
         scallop_len_mm=14.0,
     ),
     dims=dict(
+        opening_dia=T["F3404"].w,
         rim_top_edge_dia=T["F3406"].w,
         scallop_count=drw(21, "M6", "F3383 to F3403", 0),
         scallop_pitch_deg=drw(17.14, "M6", "360 / 21", 0.1),
@@ -745,6 +760,8 @@ P.part(
     dict(w=T["F30"].w, d=T["F30"].h, h=F["F96"].z0 * 0 + drw(1.55, "M9f", "F96 step beside the knob")),
     look=dict(type="led_meter", style="gloss window"),
     dims=dict(
+        opening_w=est(21.5, "the window sits in an opening of the cover; its edge hides the size", 1),
+        opening_d=est(47.5, "the window sits in an opening of the cover; its edge hides the size", 1),
         leds_below_window_top=photo(
             2.1, "HERO+FRONT+TOPANGLE", "the lit bars sit 0.5 to 0.8 mm below the top cover on four solved pictures", 0.4
         ),
@@ -875,15 +892,28 @@ P.part(
     "phones_jack",
     "3.5 mm headphone jack",
     "socket",
-    dict(dia=F["F193"].w, hole_dia=F["F195"].w, protrude=est(0.3, "nearly flush on the render", 0.3)),
+    dict(
+        dia=photo(7.1, "FRONT", "foot of the bush, front wall laid flat", 0.2),
+        recess_dia=F["F193"].w,
+        hole_dia=F["F195"].w,
+        protrude=photo(0.7, "HERO+FRONT", "the end of the bush is shifted 0.9 mm sideways in one view and not in the other", 0.2),
+    ),
     look=dict(type="socket", style="jack_3_5 black"),
-    dims=dict(ring_dia=F["F194"].w),
+    dims=dict(
+        end_dia=photo(6.2, "FRONT", "end face of the bush", 0.2),
+        ring_dia=F["F194"].w,
+        foot_above_wall=photo(-0.3, "HERO+FRONT", "it stands on the sunk wall panel", 0.15),
+    ),
     material="black plastic bush",
     colour="#101010",
     finish="satin",
     standard="jack-3.5-panel",
     refs=[("M9f", "three circles"), ("FRONT", "jack under the headphone mark")],
-    build=["Black ring, hole as wide as hole_dia, thread inside."],
+    build=[
+        "Hole of recess_dia in the wall panel.",
+        "Bush in it: dia at its foot, end_dia at its end, one straight taper; it stands 1.0 mm out of the panel.",
+        "Hole as wide as hole_dia in its end.",
+    ],
 )
 
 P.part(
@@ -931,7 +961,7 @@ for i, a in enumerate(("F145", "F146", "F147")):
 P.put(
     "side_badge",
     "left.badge",
-    (est(133, "middle of the end", 12), F["F148"].z),
+    (est(130.6, "as on the right end", 3), F["F148"].z),
     "case",
     "Raised lettering, left end",
     face="left",
@@ -939,7 +969,7 @@ P.put(
 P.put(
     "side_badge",
     "right.badge",
-    (est(133, "middle of the end", 12), F["F152"].z),
+    (photo(130.6, "HERO", "right end laid flat through the solved camera", 0.5), F["F152"].z),
     "case",
     "Raised lettering, right end",
     face="right",
@@ -1151,7 +1181,16 @@ P.put(
 )
 P.put("mic_jack", "rear.mic", R["F195"], "rear", "Microphone in", face="rear", label="UNBALANCED", manual_ref="rear 4")
 P.put("mic_knob", "rear.mic_level", R["F182"], "rear", "Microphone level", face="rear", label="LEVEL", manual_ref="rear 5")
-P.put("phones_jack", "front.phones", F["F193"], "front", "Headphones", face="front", label="PHONES", manual_ref="front 1")
+P.put(
+    "phones_jack",
+    "front.phones",
+    (F["F193"].x, photo(17.1, "FRONT+HERO", "mean of two solved pictures; the manual drawing has it at 16.67", 0.3)),
+    "front",
+    "Headphones",
+    face="front",
+    label="PHONES",
+    manual_ref="front 1",
+)
 
 P.place(
     "usb_screw",
@@ -1159,6 +1198,7 @@ P.place(
     photo(147.8, "REAR", "straight rear render", 0.15),
     0,
     photo(22.35, "REAR", "straight rear render", 0.15),
+    face="rear",
 )
 P.place(
     "rca_screw",
@@ -1166,6 +1206,7 @@ P.place(
     photo(110.7, "REAR", "straight rear render", 0.2),
     0,
     photo(22.1, "REAR", "straight rear render", 0.2),
+    face="rear",
 )
 # ---- printing ------------------------------------------------------------------------------------------------------------
 W1 = [
@@ -1490,6 +1531,8 @@ for t, *b in (
     q = T.box(*b)
     CH = float(T["F3803"].x - T["F3794"].x)
     P.print("printed_text", [q.x0 + CH, q.y0, q.x1 + CH, q.y1], "M6", text=t, size_mm=q.h)
+say("PHONES", 201.9, 22.1, 216.0, 24.6, "FRONT", face="front")
+P.print("printed_icon", [198.1, 21.7, 201.0, 25.2], "FRONT", face="front", icon="headphones", color=WHITE)
 P.print("printed_icon", [149.7, 27.5, 153.8, 30.2], "REAR", face="rear", icon="laptop", color=WHITE)
 P.print("printed_icon", [172.6, 25.6, 175.9, 30.1], "REAR", face="rear", icon="padlock (draw a plain one)", color=WHITE)
 P.brand([447.5, 241.5, 472.5, 255.0], "FLAT", "product line and model name, right deck")

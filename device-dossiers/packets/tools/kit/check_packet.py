@@ -99,7 +99,29 @@ def outline_faults(p):
             out.append(f'the outline "{k}" is {wide:.1f} mm wide, the piece {max(sizes):.1f}')
         if h and high < 0.6 * h:
             out.append(f'the outline "{k}" covers only {high:.1f} of {h:.1f} mm height')
+        elif h and p.get("kind") != "chassis" and abs(max(y) - h) > max(0.6, 0.06 * h):
+            out.append(
+                f'the outline "{k}" ends at {max(y):.1f} mm, the piece is {h:.1f} high: count heights from the level it stands on'
+            )
     return out
+
+
+def unplaced_labels(D):
+    """words that are printed next to a control, but whose own place on the panel is not given"""
+    tokens = lambda t: set(re.findall(r"[^\W_]+", str(t or "").lower()))
+    for face in ("top", "front", "rear", "left", "right"):
+        panel = D.get(face + "_panel") or {}
+        words = set().union(*[tokens(f.get("text")) for f in panel.get("panels_and_prints") or panel.get("prints") or []])
+        lost = {
+            str(c[k])
+            for c in panel.get("controls", [])
+            for k in ("label", "sublabel", "group_label")
+            if c.get(k) and not tokens(c[k]) <= words
+        }
+        if lost:
+            yield f"{len(lost)} printed labels on the {face} have no place yet (P.text): " + ", ".join(sorted(lost)[:12]) + (
+                " ..." if len(lost) > 12 else ""
+            )
 
 
 def run(d):
@@ -178,6 +200,7 @@ def run(d):
                 W.append(f"{a['id']} and {c['id']} overlap")
     for f in ("front", "rear", "left", "right"):
         W += overlaps((D.get(f + "_panel") or {}).get("controls", []), f)
+    W += unplaced_labels(D)
     # pieces
     placed = collections.Counter(i["part"] for i in A["instances"])
     tally = collections.Counter()
@@ -189,6 +212,9 @@ def run(d):
     for i in ids:
         if i not in {q["id"] for q in A["instances"]}:
             E.append(f"{i} is not in assembly.json")
+    for i in A["instances"]:
+        if parts.get(i["part"], {}).get("kind") == "screw" and not i.get("face"):
+            W.append(f"{i['id']} does not say which side it points to (face= in P.place)")
     kinds = {p["kind"] for p in parts.values()}
     if "chassis" not in kinds:
         E.append("no chassis piece")

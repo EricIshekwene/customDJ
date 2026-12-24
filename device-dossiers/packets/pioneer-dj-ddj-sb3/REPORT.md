@@ -6,12 +6,12 @@
 
 | tag | piece numbers |
 | --- | --- |
-| pub | 2 |
-| drw | 212 |
-| photo | 22 |
-| est | 11 |
+| pub | 1 |
+| drw | 214 |
+| photo | 31 |
+| est | 12 |
 
-Heights by tag: drw 18, est 5, photo 7.
+Heights by tag: drw 18, est 4, photo 8.
 
 ## Checks against published sizes
 

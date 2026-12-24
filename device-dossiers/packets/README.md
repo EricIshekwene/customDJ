@@ -10,12 +10,16 @@ packet up when you build it.
 1. Read `<id>/MODEL-BRIEF.md`: what the unit looks like, which built unit to start from, the new shapes, the list of pieces.
 2. Fetch the private pictures and manuals, then open `gallery.html`:
    `python3 -I device-dossiers/packets/tools/fetch_refs.py <id>`. They go to `$RAW_ROOT`, never into this repository.
-3. Move the packet: `git mv device-dossiers/packets/<id> device-dossiers/<id>`.
-4. From `studio/`, make the first automatic build: `bash factory/build.sh <id>`. The Blender factory reads `dossier.json` as it
+3. Put the unit together from its piece list: `"$BP" device-dossiers/packets/tools/kit/assemble.py device-dossiers/packets/<id> <out>
+   --camera auto --raw $RAW_ROOT/<id> --overlay <out>/overlay.jpg` (`$BP` is the factory's Python with `bpy`). In ten seconds you
+   have a `.blend` with every piece at its place and its size, named by its id, with the holes cut and the printing on it, and a
+   picture that lies over the maker's own. Use it as the starting scene, and run the overlay again while you model.
+4. Move the packet: `git mv device-dossiers/packets/<id> device-dossiers/<id>`.
+5. From `studio/`, make the first automatic build: `bash factory/build.sh <id>`. The Blender factory reads `dossier.json` as it
    is. All packets here have passed this step. The generic factory does not know the special shapes of a unit yet.
-5. Model the pieces in `parts.json` one by one. Use `profile` for the side outline and `build` for the order of the steps, then
+6. Model the pieces in `parts.json` one by one. Use `profile` for the side outline and `build` for the order of the steps, then
    follow `../../studio/AGENTS.md` for lettering, views and review.
-6. Continue with "Adding another measured preset" in `../../studio/V3-PLAN.md`. `node device-dossiers/packets/tools/studio_check.mjs
+7. Continue with "Adding another measured preset" in `../../studio/V3-PLAN.md`. `node device-dossiers/packets/tools/studio_check.mjs
    studio device-dossiers/<id>` prints the row for `studio/catalog/inventory.json`.
 
 ## Files
@@ -41,7 +45,8 @@ packet up when you build it.
   A case piece is given by its lowest point.
 - `slot` and `opening` are cut through the top cover at that place.
 - `profile.rz` is the side outline of a round piece: radius and height, from the bottom to the top. `pts`, `wide` and `narrow`
-  are front and side outlines in the same way.
+  are front and side outlines in the same way. Their heights count from the level the piece stands on (0 is the top face for a
+  control). Only the outline of the case counts from the desk, with x from the left edge.
 - Every number carries `c`, how it is known, and `src`, where to look it up. `pub` is published, `3p` a third party, `drw` measured
   on the maker's true-to-scale drawing, `photo` measured on a picture, `est` an estimate with its reason in `how`. `tol` is the
   expected error. Check an `est` number on a real unit before you rely on it.
@@ -50,7 +55,8 @@ packet up when you build it.
 ## Tools
 
 - `tools/kit/`: the measuring kit. `vec.py` reads vector drawings in manuals, `pic.py` measures straight pictures and draws a packet
-  over them, `camera.py` and `zoom.py` solve and use the camera of an angled picture, `fetch.py` keeps the record of sources, `kit.py`
+  over them (`pic.py wall` lays the front, the rear or an end flat from an angled picture), `camera.py` and `zoom.py` solve and use the
+  camera of an angled picture, `assemble.py` puts the unit together in Blender, `fetch.py` keeps the record of sources, `kit.py`
   writes the packet, `check_packet.py` is the check that every packet passes. `METHOD.md` in the same folder explains the order.
 - `tools/fetch_refs.py`: downloads the pictures and manuals of a packet.
 - `tools/studio_check.mjs`: asks the studio's own import code whether a packet fits.

@@ -390,11 +390,11 @@ class Packet:
         s.items.append(dict(part=part, id=id, a=a, b=b, section=section, name=name, face=face, kw=kw))
         return id
 
-    def place(s, part, id, x, y, z=0.0, rot=None, parent=None, note=None):
-        """place a piece that is not a control (chassis, plate, foot, screw)"""
+    def place(s, part, id, x, y, z=0.0, rot=None, parent=None, note=None, face=None):
+        """place a piece that is not a control (chassis, plate, foot, screw); face: the side it points to when that is not the top"""
         if part not in s.parts:
             raise SystemExit(f"{id}: unknown part {part}")
-        s.items.append(dict(part=part, id=id, x=x, y=y, z=z, rot=rot, parent=parent, note=note, face=None))
+        s.items.append(dict(part=part, id=id, x=x, y=y, z=z, rot=rot, parent=parent, note=note, face=None, points=face))
 
     def print(s, kind, rect, src, face="top", **kw):
         s.prints[face].append(dict(kind=kind, rect=plain(list(rect)), src=src, **plain(kw)))
@@ -575,6 +575,7 @@ class Packet:
                         for k, v in dict(
                             id=it["id"],
                             part=it["part"],
+                            face=it.get("points"),
                             x=plain(it["x"]),
                             y=plain(it["y"]),
                             z=plain(it["z"]),

@@ -4,6 +4,10 @@
         lay one face flat. Corners in picture px: rear-left, rear-right, front-right, front-left as seen from above;
         for a front or rear face: top-left, top-right, bottom-right, bottom-left. Size: the face in mm.
         Clean straight-on render: camera.py box prints the box; its four corners are the corners.
+  pic.py wall <packet folder> <picture> <cam.json> <out.png> --face front|rear|left|right|top [--level mm] [--ppmm 8]
+        the same from an angled picture whose camera is solved: lays any side of the unit flat, so its printing, sockets, slots
+        and screws can be read. --level: a plane that lies so many mm outside the wall (minus = inside). Then use grid, snap and
+        show on it as usual; height and mirroring are set by themselves.
   pic.py grid <flat.png> <out.jpg> [--at x,y --span mm] [--step 5] [--up H] [--mirror]
         a close-up with a mm ruler. Read a rough x, y, width and depth of every piece off it (1 mm is good enough).
   pic.py snap <flat.png> <guesses.json> <out.json> [--overlay out.jpg] [--search 1.6] [--up H] [--mirror]
@@ -63,10 +67,58 @@ def straight(a):
     )
 
 
+def wall(a):
+    """A side of the unit laid flat from an angled picture, through the solved camera."""
+    dossier, cam, im = json.load(open(os.path.join(a[0], "dossier.json"))), json.load(open(a[2])), read(a[1])
+    face, level = opt(a, "--face", "front"), float(opt(a, "--level", 0))
+    W, D = dossier["top_panel"]["size_mm"]
+    shell = dossier["body"]["measured"]
+    foot, H = (float((shell.get(n) or {}).get("v") or 0) for n in ("body_bottom_above_desk_mm", "top_face_above_desk_mm"))
+    s = im.shape[1] / cam["frame"][0]
+    R, C = np.array(cam["rotation"]), np.array(cam["camera_position_mm"])
+
+    def px(x, y, z):
+        q = R @ (np.array([x - W / 2, D / 2 - y, z]) - C)
+        return [s * (cam["focal_px"] * q[i] / q[2] + cam["centre_px"][i]) for i in (0, 1)]
+
+    seen = dict(front=C[1] < -D / 2, rear=C[1] > D / 2, left=C[0] < -W / 2, right=C[0] > W / 2, top=C[2] > H)[face]
+    if not seen:
+        raise SystemExit(f"this camera does not see the {face}")
+    across, tall = (W if face in ("front", "rear", "top") else D), (D if face == "top" else H - foot)
+    at = dict(
+        front=lambda u, v: (u, D + level, H - v),
+        rear=lambda u, v: (W - u, -level, H - v),
+        left=lambda u, v: (-level, u, H - v),
+        right=lambda u, v: (W + level, D - u, H - v),
+        top=lambda u, v: (u, v, H + level),
+    )[face]
+    pad = 6
+    corners = [(-pad, -pad), (across + pad, -pad), (across + pad, tall + pad), (-pad, tall + pad)]
+    there = np.array([px(*at(u, v)) for u, v in corners], np.float32)
+    side = max(np.linalg.norm(there[1] - there[0]), np.linalg.norm(there[2] - there[3])) / (across + 2 * pad)
+    rise = max(np.linalg.norm(there[3] - there[0]), np.linalg.norm(there[2] - there[1])) / (tall + 2 * pad)
+    k = float(opt(a, "--ppmm", 0)) or min(12, max(4, 1.6 * float(max(side, rise))))
+    here = np.array([[(u + pad) * k, (v + pad) * k] for u, v in corners], np.float32)
+    M = cv2.getPerspectiveTransform(there, here)
+    if im.ndim == 3 and im.shape[2] == 4:
+        im = im[..., :3]
+    o = cv2.warpPerspective(
+        im, M, (round((across + 2 * pad) * k), round((tall + 2 * pad) * k)), flags=cv2.INTER_CUBIC, borderValue=(255, 255, 255)
+    )
+    cv2.imwrite(a[3], o)
+    facts = dict(picture=os.path.basename(a[1]), face=face, size_mm=[across, tall], px_per_mm=k, pad_mm=pad, to_flat=M.tolist())
+    if face != "top":
+        facts.update(up=foot, mirror=face in ("rear", "right"))
+    json.dump(facts, open(a[3] + ".json", "w"), indent=1)
+    print(
+        f"{a[3]}: the {face} laid flat, {o.shape[1]} x {o.shape[0]}, {k:.1f} px/mm; the picture itself has {side:.2f} px/mm across and {rise:.2f} up"
+    )
+
+
 def frame(a, d):
     k, pad, (W, D) = d["px_per_mm"], d["pad_mm"], d["size_mm"]
-    up = float(opt(a, "--up")) if "--up" in a else None
-    mir = "--mirror" in a
+    up = float(opt(a, "--up")) if "--up" in a else d.get("up")
+    mir = "--mirror" in a or bool(d.get("mirror"))
     X = lambda x: ((W - x if mir else x) + pad) * k
     Y = lambda y: ((D - (y - up) if up is not None else y) + pad) * k
     return k, W, D, up, mir, X, Y
@@ -110,7 +162,7 @@ def show(a):
     im = read(a[0])
     d = info(a[0])
     k, W, D, up, mir, X, Y = frame(a, d)
-    P = json.load(open(os.path.join(a[1], "dossier.json")))[opt(a, "--face", "top") + "_panel"]
+    P = json.load(open(os.path.join(a[1], "dossier.json")))[opt(a, "--face", d.get("face") or "top") + "_panel"]
     z = 2 if max(im.shape) < 5000 else 1
     im = cv2.resize(im, None, fx=z, fy=z, interpolation=cv2.INTER_CUBIC)
     pt = lambda x, y: (int(round(X(x) * z)), int(round(Y(y) * z)))
@@ -473,7 +525,7 @@ def snap(a):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    f = dict(straight=straight, grid=grid, snap=snap, show=show).get(a[0] if a else "")
+    f = dict(straight=straight, wall=wall, grid=grid, snap=snap, show=show).get(a[0] if a else "")
     if not f or len(a) < 3:
         raise SystemExit(__doc__)
     f(a[1:])
