@@ -12,6 +12,7 @@ import argparse
 import concurrent.futures
 import hashlib
 import html
+import http.client
 import json
 import os
 import re
@@ -61,16 +62,19 @@ class Host:
         self.guard, self.locks = threading.Lock(), {}
 
     def get(self, url):
+        url = urllib.parse.quote(url, safe="%/:=&?~#+!$,;'@()*[]")  # some links hold spaces or accents as they stand on the page
         host = urllib.parse.urlsplit(url).netloc
         with self.guard:
             lock = self.locks.setdefault(host, threading.Lock())
         with lock:
             request = urllib.request.Request(url, headers={"User-Agent": AGENT})
             with urllib.request.urlopen(request, timeout=40) as reply:
-                data = reply.read(LIMIT + 1)
+                data, length = reply.read(LIMIT + 1), reply.headers.get("Content-Length")
             time.sleep(0.4)
         if len(data) > LIMIT:
             raise ValueError("larger than 80 MB")
+        if length and length.isdigit() and len(data) < int(length):
+            raise ValueError("the download stopped half-way")
         return data
 
 
@@ -80,7 +84,7 @@ def fetch(web, entry, stem, folder):
         return found[0], "kept"
     try:
         data = web.get(entry["url"])
-    except (urllib.error.URLError, OSError, ValueError) as error:
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as error:
         return None, str(getattr(error, "code", "") or getattr(error, "reason", "") or error)
     kind = suffix(data)
     if not kind:
