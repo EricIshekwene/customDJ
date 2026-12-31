@@ -1,0 +1,2707 @@
+{
+ "schema": "parts/2.0",
+ "id": "native-instruments-traktor-x1-mk3",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "top_cover",
+   "name": "Top cover: the flat face",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 126.05, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "inner line of the outline: where the edge bevel ends"},
+    "d": {"v": 320.0, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "inner line"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "hidden: usual wall of a moulded cover; the wall is 1.45 mm at its lower edge"}
+   },
+   "material": "plastic",
+   "colour": "#1b1b1c",
+   "finish": "fine grain, satin",
+   "detail": [
+    "26 openings: 4 slots for keys 22.6 x 12.6 in the mode row, 16 more in the key field, 12 round ones, 8 for the knob dishes, 2 pockets for the glass panels",
+    "no screw, no seam and no printing on it except the vertical logo zone between the front key columns"
+   ],
+   "mount": "one moulding with the side walls (cover_walls); the split is only for the build",
+   "references": [
+    {
+     "source": "DRAW",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-specifications-page-02-drawing.png?v=1784835350",
+     "shows": "top view",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/image/uuid-0de6a36e-3e47-939b-d9b0-d18af8460d96.jpg",
+     "shows": "straight from above",
+     "found_on": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/hardware-overview"
+    },
+    {
+     "source": "PC2",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2023/08/Kontrol-X1-_MK3-2.jpg.optimal.jpg",
+     "shows": "front third, real unit, lights off",
+     "found_on": "https://djtechtools.com/2023/08/29/traktor-x1-mk3-a-first-look/"
+    },
+    {
+     "source": "UTOP2",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785984995044.jpg",
+     "shows": "rear half, real unit, lights off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    }
+   ],
+   "build": [
+    "Plate 126.05 x 320.0 mm, flush with the upper rim of cover_walls; join both.",
+    "Cut the openings from assembly.json; round every opening edge by about 0.15 mm.",
+    "Material: near black, roughness 0.55, very fine noise bump (grain about 0.1 mm)."
+   ],
+   "used_for": ["case.top_cover"]
+  },
+  {
+   "id": "cover_walls",
+   "name": "Top cover: side walls with bevel",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 129.37, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "widest line, the lower edge of the cover"},
+    "d": {"v": 323.32, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "widest line, the lower edge of the cover"},
+    "h": {"v": 18.02, "c": "photo", "src": "DRAW+REAR+LIGHTS", "tol": 0.08, "how": "top face to lower edge"}
+   },
+   "dims": {
+    "corner_r": {"v": 0.9, "c": "photo", "src": "TOP+K72", "tol": 0.2},
+    "bevel_run": {"v": 1.06, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "between the two inner lines of the top view"},
+    "bevel_drop": {"v": 1.0, "c": "photo", "src": "REAR+LIGHTS", "tol": 0.1, "how": "height of the bevel seen from behind and from the left"},
+    "wall_lean_mm": {"v": 0.6, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "the wall leans out by this much down to the lower edge"},
+    "edge_r": {"v": 0.5, "c": "photo", "src": "REAR+K110", "tol": 0.2},
+    "wall_thickness": {"v": 1.45, "c": "photo", "src": "Z1B", "tol": 0.15, "how": "lower edge seen from below on the sister unit"}
+   },
+   "profile": {
+    "what": "four walls round, leaning out downward, with a flat bevel at the top",
+    "c": "drw",
+    "src": "DRAW+REAR+LIGHTS",
+    "tol": 0.1,
+    "base": "lower edge of the cover, 20.06 mm above the desk",
+    "solids": [
+     {"inset": [[0.5, 0], [0.15, 0.15], [0, 0.5], [0.6, 17.02], [1.66, 18.02]], "w": 129.37, "d": 323.32, "r": 0.9},
+     {"inset": [[0, -0.5], [1.1, 16.02]], "w": 126.47, "d": 320.42, "r": 0.5, "cut": true},
+     {"box": [126.05, 320.0, 4], "r": 0.05, "at": [0, 0, 16.0], "cut": true}
+    ]
+   },
+   "material": "plastic",
+   "colour": "#1b1b1c",
+   "finish": "fine grain, satin; the walls look lighter than the top in light from the side",
+   "detail": ["bevel at 43 degrees, sharp to the eye (0.1 mm edges)", "the lower edge stands 8 mm out over the clear case all round: a deep shadow line"],
+   "mount": "screwed to the clear lower case from below with ten screws",
+   "references": [
+    {
+     "source": "DRAW",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-specifications-page-02-drawing.png?v=1784835350",
+     "shows": "outline and side view",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-specifications-page-01-hero.png?v=1784835345",
+     "shows": "rear wall and bevel",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [931.0, 540.0, 2886.0, 633.0]
+    },
+    {
+     "source": "LIGHTS",
+     "url": "https://www.native-instruments.com/cdn/shop/files/x1_lights_profile.png?v=1772645469",
+     "shows": "left wall",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [421.0, 605.0, 3410.0, 667.0]
+    },
+    {
+     "source": "UFRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985133473.jpg",
+     "shows": "front wall, real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "URIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985106469.jpg",
+     "shows": "right wall, real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    }
+   ],
+   "build": [
+    "Rounded box 129.37 x 323.32 at the lower edge, sides leaning in by 0.60 mm over 16.5 mm, then a bevel 1.06 wide and 1.0 high.",
+    "Hollow with 1.45 mm walls; same material as the top."
+   ],
+   "used_for": ["case.cover_walls"]
+  },
+  {
+   "id": "lower_case",
+   "name": "Clear lower case with rim, ribs and socket openings",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 113.6, "c": "photo", "src": "REAR+K111", "tol": 0.15, "how": "top end of the clear walls, without the hidden rim"},
+    "d": {"v": 307.92, "c": "photo", "src": "LIGHTS+DRAW", "tol": 0.2, "how": "top end of the clear walls"},
+    "h": {"v": 20.8, "c": "photo", "src": "REAR+LIGHTS", "tol": 0.8, "how": "bottom 2.06, rim 20.46 to about 22.9 above the desk; the rim thickness is hidden"}
+   },
+   "dims": {
+    "bottom_w": {"v": 111.85, "c": "photo", "src": "REAR+K111", "tol": 0.15, "how": "x 8.75 to 120.6"},
+    "bottom_d": {"v": 306.3, "c": "photo", "src": "LIGHTS", "tol": 0.2, "how": "y 8.5 to 314.8"},
+    "wall_lean_deg": {"v": 2.7, "c": "photo", "src": "REAR+LIGHTS", "tol": 0.4, "how": "walls lean in downward"},
+    "corner_r": {"v": 1.8, "c": "photo", "src": "UBOT+K78", "tol": 0.3, "how": "upright corners at the bottom"},
+    "bottom_edge_r": {"v": 0.3, "c": "photo", "src": "REAR+LIGHTS", "tol": 0.15},
+    "wall_thickness": {"v": 2.15, "c": "photo", "src": "DECKF+UFRONT", "tol": 0.25, "how": "dark frame of the side walls seen end-on from the front: 2.1 and 2.1 mm"},
+    "floor_thickness": {"v": 2.64, "c": "photo", "src": "REAR+CONN", "tol": 0.15, "how": "floor inside at 4.70 above the desk"},
+    "rim_w": {"v": 125.67, "c": "photo", "src": "UBOT+Z1B", "tol": 0.3, "how": "rim starts 1.85 mm inside the edge of the cover"},
+    "rim_d": {"v": 319.62, "c": "photo", "src": "UBOT+Z1B", "tol": 0.3},
+    "rim_recess": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "the rim lies a little higher than the edge of the cover; depth not readable"},
+    "rib_thickness": {"v": 1.16, "c": "photo", "src": "LIGHTS+K78", "tol": 0.1, "how": "cross ribs; 1.48 at the foot"},
+    "rib_top_above_desk": {"v": 8.5, "c": "photo", "src": "LIGHTS+K78", "tol": 0.8},
+    "rib_pitch": {"v": 33.75, "c": "photo", "src": "LIGHTS+K78+UBOT", "tol": 0.1, "how": "eight cross ribs at y 43.5 to 279.75"},
+    "long_ribs_x": [{"v": 46.8, "c": "photo", "src": "K78+REAR", "tol": 0.2}, {"v": 82.8, "c": "photo", "src": "K78+REAR", "tol": 0.2}],
+    "usb_b_opening": [{"v": 13.52, "c": "photo", "src": "REAR", "tol": 0.2, "how": "x 101.01 to 114.53"}, {"v": 12.16, "c": "photo", "src": "REAR", "tol": 0.2, "how": "z 6.52 to 18.68"}],
+    "usb_a_opening": [{"v": 15.45, "c": "photo", "src": "REAR", "tol": 0.2}, {"v": 7.91, "c": "photo", "src": "REAR", "tol": 0.2}],
+    "dc_opening": [{"v": 10.48, "c": "photo", "src": "REAR", "tol": 0.2, "how": "x 15.22 to 25.70"}, {"v": 12.28, "c": "photo", "src": "REAR", "tol": 0.2, "how": "z 6.38 to 18.66"}],
+    "gate_mark_dia": {"v": 7.2, "c": "photo", "src": "K78+UBOT", "tol": 0.4, "how": "round shallow mark in the middle of the underside at (64.9, 161.9)"},
+    "foot_well_dia": {"v": 21.0, "c": "est", "src": null, "tol": 0.5, "how": "dark line round the feet; the depth of the well is not visible"},
+    "screw_well_dia": {"v": 4.75, "c": "photo", "src": "Z1B+UBOT", "tol": 0.2}
+   },
+   "profile": {
+    "what": "tub with an outward rim, eight cross ribs, two long ribs, five openings in the rear wall",
+    "c": "photo",
+    "src": "REAR+LIGHTS+K78+UBOT",
+    "tol": 0.2,
+    "base": "underside, 2.06 mm above the desk",
+    "solids": [
+     {"inset": [[1.15, 0], [0.85, 0.3], [0, 18.3]], "w": 113.6, "d": 307.92, "r": 2.65, "alpha": 0.45},
+     {"inset": [[0.85, 2.64], [0, 18.5]], "w": 109.3, "d": 303.62, "r": 0.9, "cut": true},
+     {"box": [13.52, 12.16, 9], "r": 0.8, "at": [43.03, -149.59, 10.54], "axis": [0, -1, 0], "cut": true},
+     {"box": [15.45, 7.91, 9], "r": 1.4, "at": [17.17, -149.59, 12.04], "axis": [0, -1, 0], "cut": true},
+     {"box": [15.45, 7.91, 9], "r": 1.4, "at": [-4.01, -149.59, 12.04], "axis": [0, -1, 0], "cut": true},
+     {"box": [15.45, 7.91, 9], "r": 1.4, "at": [-25.18, -149.59, 12.04], "axis": [0, -1, 0], "cut": true},
+     {"box": [10.48, 12.28, 9], "r": 0.5, "at": [-44.28, -149.59, 10.46], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [21.0, 1.0], "at": [-45.26, -142.66, -0.5], "cut": true},
+     {"cyl": [21.0, 1.0], "at": [45.16, -142.66, -0.5], "cut": true},
+     {"cyl": [21.0, 1.0], "at": [-45.26, 142.64, -0.5], "cut": true},
+     {"cyl": [21.0, 1.0], "at": [45.16, 142.64, -0.5], "cut": true},
+     {"cyl": [7.2, 0.6], "at": [0.2, 0.2, -0.3], "cut": true},
+     {
+      "xy": [
+       [62.835, 159.21], [62.815, 159.365], [62.755, 159.51], [62.659, 159.634], [62.535, 159.73], [62.39, 159.79], [62.235, 159.81], [-62.235, 159.81], [-62.39, 159.79],
+       [-62.535, 159.73], [-62.659, 159.634], [-62.755, 159.51], [-62.815, 159.365], [-62.835, 159.21], [-62.835, -159.21], [-62.815, -159.365], [-62.755, -159.51],
+       [-62.659, -159.634], [-62.535, -159.73], [-62.39, -159.79], [-62.235, -159.81], [62.235, -159.81], [62.39, -159.79], [62.535, -159.73], [62.659, -159.634],
+       [62.755, -159.51], [62.815, -159.365], [62.835, -159.21]
+      ],
+      "holes": [
+       [
+        [54.65, 150.91], [54.619, 151.143], [54.529, 151.36], [54.386, 151.546], [54.2, 151.689], [53.983, 151.779], [53.75, 151.81], [-53.75, 151.81], [-53.983, 151.779],
+        [-54.2, 151.689], [-54.386, 151.546], [-54.529, 151.36], [-54.619, 151.143], [-54.65, 150.91], [-54.65, -150.91], [-54.619, -151.143], [-54.529, -151.36],
+        [-54.386, -151.546], [-54.2, -151.689], [-53.983, -151.779], [-53.75, -151.81], [53.75, -151.81], [53.983, -151.779], [54.2, -151.689], [54.386, -151.546],
+        [54.529, -151.36], [54.619, -151.143], [54.65, -150.91]
+       ],
+       [
+        [-57.265, -156.56], [-57.311, -156.097], [-57.446, -155.651], [-57.665, -155.241], [-57.961, -154.881], [-58.321, -154.585], [-58.731, -154.366], [-59.177, -154.231],
+        [-59.64, -154.185], [-60.103, -154.231], [-60.549, -154.366], [-60.959, -154.585], [-61.319, -154.881], [-61.615, -155.241], [-61.834, -155.651], [-61.969, -156.097],
+        [-62.015, -156.56], [-61.969, -157.023], [-61.834, -157.469], [-61.615, -157.879], [-61.319, -158.239], [-60.959, -158.535], [-60.549, -158.754], [-60.103, -158.889],
+        [-59.64, -158.935], [-59.177, -158.889], [-58.731, -158.754], [-58.321, -158.535], [-57.961, -158.239], [-57.665, -157.879], [-57.446, -157.469], [-57.311, -157.023]
+       ],
+       [
+        [61.905, -156.56], [61.859, -156.097], [61.724, -155.651], [61.505, -155.241], [61.209, -154.881], [60.849, -154.585], [60.439, -154.366], [59.993, -154.231],
+        [59.53, -154.185], [59.067, -154.231], [58.621, -154.366], [58.211, -154.585], [57.851, -154.881], [57.555, -155.241], [57.336, -155.651], [57.201, -156.097],
+        [57.155, -156.56], [57.201, -157.023], [57.336, -157.469], [57.555, -157.879], [57.851, -158.239], [58.211, -158.535], [58.621, -158.754], [59.067, -158.889],
+        [59.53, -158.935], [59.993, -158.889], [60.439, -158.754], [60.849, -158.535], [61.209, -158.239], [61.505, -157.879], [61.724, -157.469], [61.859, -157.023]
+       ],
+       [
+        [-57.265, -83.26], [-57.311, -82.797], [-57.446, -82.351], [-57.665, -81.941], [-57.961, -81.581], [-58.321, -81.285], [-58.731, -81.066], [-59.177, -80.931],
+        [-59.64, -80.885], [-60.103, -80.931], [-60.549, -81.066], [-60.959, -81.285], [-61.319, -81.581], [-61.615, -81.941], [-61.834, -82.351], [-61.969, -82.797],
+        [-62.015, -83.26], [-61.969, -83.723], [-61.834, -84.169], [-61.615, -84.579], [-61.319, -84.939], [-60.959, -85.235], [-60.549, -85.454], [-60.103, -85.589],
+        [-59.64, -85.635], [-59.177, -85.589], [-58.731, -85.454], [-58.321, -85.235], [-57.961, -84.939], [-57.665, -84.579], [-57.446, -84.169], [-57.311, -83.723]
+       ],
+       [
+        [61.905, -83.26], [61.859, -82.797], [61.724, -82.351], [61.505, -81.941], [61.209, -81.581], [60.849, -81.285], [60.439, -81.066], [59.993, -80.931],
+        [59.53, -80.885], [59.067, -80.931], [58.621, -81.066], [58.211, -81.285], [57.851, -81.581], [57.555, -81.941], [57.336, -82.351], [57.201, -82.797],
+        [57.155, -83.26], [57.201, -83.723], [57.336, -84.169], [57.555, -84.579], [57.851, -84.939], [58.211, -85.235], [58.621, -85.454], [59.067, -85.589],
+        [59.53, -85.635], [59.993, -85.589], [60.439, -85.454], [60.849, -85.235], [61.209, -84.939], [61.505, -84.579], [61.724, -84.169], [61.859, -83.723]
+       ],
+       [
+        [-57.265, 0.34], [-57.311, 0.803], [-57.446, 1.249], [-57.665, 1.659], [-57.961, 2.019], [-58.321, 2.315], [-58.731, 2.534], [-59.177, 2.669], [-59.64, 2.715],
+        [-60.103, 2.669], [-60.549, 2.534], [-60.959, 2.315], [-61.319, 2.019], [-61.615, 1.659], [-61.834, 1.249], [-61.969, 0.803], [-62.015, 0.34], [-61.969, -0.123],
+        [-61.834, -0.569], [-61.615, -0.979], [-61.319, -1.339], [-60.959, -1.635], [-60.549, -1.854], [-60.103, -1.989], [-59.64, -2.035], [-59.177, -1.989],
+        [-58.731, -1.854], [-58.321, -1.635], [-57.961, -1.339], [-57.665, -0.979], [-57.446, -0.569], [-57.311, -0.123]
+       ],
+       [
+        [61.905, 0.34], [61.859, 0.803], [61.724, 1.249], [61.505, 1.659], [61.209, 2.019], [60.849, 2.315], [60.439, 2.534], [59.993, 2.669], [59.53, 2.715],
+        [59.067, 2.669], [58.621, 2.534], [58.211, 2.315], [57.851, 2.019], [57.555, 1.659], [57.336, 1.249], [57.201, 0.803], [57.155, 0.34], [57.201, -0.123],
+        [57.336, -0.569], [57.555, -0.979], [57.851, -1.339], [58.211, -1.635], [58.621, -1.854], [59.067, -1.989], [59.53, -2.035], [59.993, -1.989], [60.439, -1.854],
+        [60.849, -1.635], [61.209, -1.339], [61.505, -0.979], [61.724, -0.569], [61.859, -0.123]
+       ],
+       [
+        [-57.265, 83.34], [-57.311, 83.803], [-57.446, 84.249], [-57.665, 84.659], [-57.961, 85.019], [-58.321, 85.315], [-58.731, 85.534], [-59.177, 85.669],
+        [-59.64, 85.715], [-60.103, 85.669], [-60.549, 85.534], [-60.959, 85.315], [-61.319, 85.019], [-61.615, 84.659], [-61.834, 84.249], [-61.969, 83.803],
+        [-62.015, 83.34], [-61.969, 82.877], [-61.834, 82.431], [-61.615, 82.021], [-61.319, 81.661], [-60.959, 81.365], [-60.549, 81.146], [-60.103, 81.011],
+        [-59.64, 80.965], [-59.177, 81.011], [-58.731, 81.146], [-58.321, 81.365], [-57.961, 81.661], [-57.665, 82.021], [-57.446, 82.431], [-57.311, 82.877]
+       ],
+       [
+        [61.905, 83.34], [61.859, 83.803], [61.724, 84.249], [61.505, 84.659], [61.209, 85.019], [60.849, 85.315], [60.439, 85.534], [59.993, 85.669], [59.53, 85.715],
+        [59.067, 85.669], [58.621, 85.534], [58.211, 85.315], [57.851, 85.019], [57.555, 84.659], [57.336, 84.249], [57.201, 83.803], [57.155, 83.34], [57.201, 82.877],
+        [57.336, 82.431], [57.555, 82.021], [57.851, 81.661], [58.211, 81.365], [58.621, 81.146], [59.067, 81.011], [59.53, 80.965], [59.993, 81.011], [60.439, 81.146],
+        [60.849, 81.365], [61.209, 81.661], [61.505, 82.021], [61.724, 82.431], [61.859, 82.877]
+       ],
+       [
+        [-57.265, 156.54], [-57.311, 157.003], [-57.446, 157.449], [-57.665, 157.859], [-57.961, 158.219], [-58.321, 158.515], [-58.731, 158.734], [-59.177, 158.869],
+        [-59.64, 158.915], [-60.103, 158.869], [-60.549, 158.734], [-60.959, 158.515], [-61.319, 158.219], [-61.615, 157.859], [-61.834, 157.449], [-61.969, 157.003],
+        [-62.015, 156.54], [-61.969, 156.077], [-61.834, 155.631], [-61.615, 155.221], [-61.319, 154.861], [-60.959, 154.565], [-60.549, 154.346], [-60.103, 154.211],
+        [-59.64, 154.165], [-59.177, 154.211], [-58.731, 154.346], [-58.321, 154.565], [-57.961, 154.861], [-57.665, 155.221], [-57.446, 155.631], [-57.311, 156.077]
+       ],
+       [
+        [61.905, 156.54], [61.859, 157.003], [61.724, 157.449], [61.505, 157.859], [61.209, 158.219], [60.849, 158.515], [60.439, 158.734], [59.993, 158.869],
+        [59.53, 158.915], [59.067, 158.869], [58.621, 158.734], [58.211, 158.515], [57.851, 158.219], [57.555, 157.859], [57.336, 157.449], [57.201, 157.003],
+        [57.155, 156.54], [57.201, 156.077], [57.336, 155.631], [57.555, 155.221], [57.851, 154.861], [58.211, 154.565], [58.621, 154.346], [59.067, 154.211],
+        [59.53, 154.165], [59.993, 154.211], [60.439, 154.346], [60.849, 154.565], [61.209, 154.861], [61.505, 155.221], [61.724, 155.631], [61.859, 156.077]
+       ]
+      ],
+      "h": 1.6,
+      "at": [0, 0, 18.4],
+      "alpha": 0.45
+     },
+     {
+      "xy": [
+       [62.835, 159.21], [62.815, 159.365], [62.755, 159.51], [62.659, 159.634], [62.535, 159.73], [62.39, 159.79], [62.235, 159.81], [-62.235, 159.81], [-62.39, 159.79],
+       [-62.535, 159.73], [-62.659, 159.634], [-62.755, 159.51], [-62.815, 159.365], [-62.835, 159.21], [-62.835, -159.21], [-62.815, -159.365], [-62.755, -159.51],
+       [-62.659, -159.634], [-62.535, -159.73], [-62.39, -159.79], [-62.235, -159.81], [62.235, -159.81], [62.39, -159.79], [62.535, -159.73], [62.659, -159.634],
+       [62.755, -159.51], [62.815, -159.365], [62.835, -159.21]
+      ],
+      "holes": [
+       [
+        [54.65, 150.91], [54.619, 151.143], [54.529, 151.36], [54.386, 151.546], [54.2, 151.689], [53.983, 151.779], [53.75, 151.81], [-53.75, 151.81], [-53.983, 151.779],
+        [-54.2, 151.689], [-54.386, 151.546], [-54.529, 151.36], [-54.619, 151.143], [-54.65, 150.91], [-54.65, -150.91], [-54.619, -151.143], [-54.529, -151.36],
+        [-54.386, -151.546], [-54.2, -151.689], [-53.983, -151.779], [-53.75, -151.81], [53.75, -151.81], [53.983, -151.779], [54.2, -151.689], [54.386, -151.546],
+        [54.529, -151.36], [54.619, -151.143], [54.65, -150.91]
+       ]
+      ],
+      "h": 0.8,
+      "at": [0, 0, 20.0],
+      "alpha": 0.45
+     },
+     {"pts": [[-0.74, 0], [0.74, 0], [0.58, 3.86], [-0.58, 3.86]], "d": 109.2, "turn": 90, "at": [0, -118.16, 2.62], "alpha": 0.45},
+     {"pts": [[-0.74, 0], [0.74, 0], [0.58, 3.86], [-0.58, 3.86]], "d": 109.2, "turn": 90, "at": [0, -84.41, 2.62], "alpha": 0.45},
+     {"pts": [[-0.74, 0], [0.74, 0], [0.58, 3.86], [-0.58, 3.86]], "d": 109.2, "turn": 90, "at": [0, -50.66, 2.62], "alpha": 0.45},
+     {"pts": [[-0.74, 0], [0.74, 0], [0.58, 3.86], [-0.58, 3.86]], "d": 109.2, "turn": 90, "at": [0, -16.91, 2.62], "alpha": 0.45},
+     {"pts": [[-0.74, 0], [0.74, 0], [0.58, 3.86], [-0.58, 3.86]], "d": 109.2, "turn": 90, "at": [0, 16.84, 2.62], "alpha": 0.45},
+     {"pts": [[-0.74, 0], [0.74, 0], [0.58, 3.86], [-0.58, 3.86]], "d": 109.2, "turn": 90, "at": [0, 50.59, 2.62], "alpha": 0.45},
+     {"pts": [[-0.74, 0], [0.74, 0], [0.58, 3.86], [-0.58, 3.86]], "d": 109.2, "turn": 90, "at": [0, 84.34, 2.62], "alpha": 0.45},
+     {"pts": [[-0.74, 0], [0.74, 0], [0.58, 3.86], [-0.58, 3.86]], "d": 109.2, "turn": 90, "at": [0, 118.09, 2.62], "alpha": 0.45},
+     {"pts": [[-0.65, 0], [0.65, 0], [0.375, 4.36], [-0.375, 4.36]], "d": 303.5, "at": [-17.94, 0, 2.62], "alpha": 0.45},
+     {"pts": [[-0.65, 0], [0.65, 0], [0.375, 4.36], [-0.375, 4.36]], "d": 303.5, "at": [18.06, 0, 2.62], "alpha": 0.45},
+     {"rz": [[1.1, 0], [2.4, 0], [2.4, 4.5], [1.1, 4.5], [1.1, 0]], "at": [-35.34, -148.86, 2.62], "alpha": 0.45},
+     {"rz": [[1.1, 0], [2.4, 0], [2.4, 4.5], [1.1, 4.5], [1.1, 0]], "at": [6.36, -148.86, 2.62], "alpha": 0.45}
+    ]
+   },
+   "material": "clear plastic, smoke grey",
+   "colour": "#2c2f32",
+   "finish": "walls smooth and glossy; the underside has a very fine matt skin: things that touch it look sharp, things deep behind it look soft",
+   "detail": [
+    "over a white ground the walls look #9e9d9b, over dark #353630, at the lower edge #2c2f32",
+    "walls and floor seen end-on make a darker frame 2.1 to 2.6 mm wide in front, side and rear views",
+    "the ribs show as fine dark lines from below and as short posts from the side"
+   ],
+   "light": {"colour": "#22d47e", "where": "glows from inside: twelve lights shine down through the floor and out through all four walls"},
+   "mount": "rim screwed up into the cover with ten screws",
+   "references": [
+    {
+     "source": "LIGHTS",
+     "url": "https://www.native-instruments.com/cdn/shop/files/x1_lights_profile.png?v=1772645469",
+     "shows": "left side with lights and ribs",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [493.0, 757.0, 3334.0, 821.0]
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-specifications-page-01-hero.png?v=1784835345",
+     "shows": "rear wall",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [1032.0, 801.0, 2788.0, 894.0]
+    },
+    {"source": "K111", "url": "https://cdm.link/app/uploads/2023/08/DSC00111.jpg", "shows": "front, unlit", "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/"},
+    {
+     "source": "UBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985051711.jpg",
+     "shows": "whole underside, real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "VBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/112001/20260126_171304.jpg",
+     "shows": "whole underside, second real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/5855456/"
+    },
+    {
+     "source": "DECKF",
+     "url": "https://www.energyson.fr/203758/traktor-x1-mk3-transparent.jpg",
+     "shows": "front wall with its dark frame",
+     "found_on": "https://www.energyson.fr/traktor-x1-mk3-transparent.html"
+    },
+    {
+     "source": "DECKL",
+     "url": "https://www.energyson.fr/203759/traktor-x1-mk3-transparent.jpg",
+     "shows": "left wall with all eight ribs",
+     "found_on": "https://www.energyson.fr/traktor-x1-mk3-transparent.html"
+    },
+    {
+     "source": "URIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985106469.jpg",
+     "shows": "right wall, socket seen through it",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    }
+   ],
+   "build": [
+    "Tub with walls 2.15 and floor 2.64 mm thick; rim 125.67 x 319.62 at 20.46 mm above the desk, hidden under the cover.",
+    "Glass shader: transmission 1, index 1.49, colour smoke grey with volume absorption so that 2.15 mm lets through about half of the light, roughness 0.05 on the walls and 0.25 on the underside.",
+    "Openings: rounded, with a polished edge."
+   ],
+   "unknown": ["thickness of the rim and its exact level under the cover", "depth of the wells under the feet"],
+   "used_for": ["case.lower"]
+  },
+  {
+   "id": "bottom_film",
+   "name": "Clear film on the underside",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {
+     "v": 98.35,
+     "c": "photo",
+     "src": "K78+UBOT",
+     "tol": 0.3,
+     "how": "x 15.1 to 113.45; both units agree within 0.2 mm when the edge lies on the bottom face, not when it lies on the board"
+    },
+    "d": {"v": 211.8, "c": "photo", "src": "K78+UBOT", "tol": 0.6, "how": "y 81.0 to 292.8"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "too thin to see"}
+   },
+   "dims": {
+    "corner_r": {
+     "v": 2.0,
+     "c": "photo",
+     "src": "K78+UBOT",
+     "tol": 0.7,
+     "how": "two photos of two units from below solved together with the solder points of knobs and encoders as proof (0.12 to 0.16 mm)"
+    }
+   },
+   "profile": {
+    "what": "thin rounded sheet",
+    "c": "photo",
+    "src": "K78+UBOT",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [
+       [49.175, 103.9], [49.107, 104.418], [48.907, 104.9], [48.589, 105.314], [48.175, 105.632], [47.693, 105.832], [47.175, 105.9], [-47.175, 105.9], [-47.693, 105.832],
+       [-48.175, 105.632], [-48.589, 105.314], [-48.907, 104.9], [-49.107, 104.418], [-49.175, 103.9], [-49.175, -103.9], [-49.107, -104.418], [-48.907, -104.9],
+       [-48.589, -105.314], [-48.175, -105.632], [-47.693, -105.832], [-47.175, -105.9], [47.175, -105.9], [47.693, -105.832], [48.175, -105.632], [48.589, -105.314],
+       [48.907, -104.9], [49.107, -104.418], [49.175, -103.9]
+      ],
+      "h": 0.1,
+      "colour": "#8a8d90",
+      "alpha": 0.1
+     }
+    ]
+   },
+   "material": "clear self-adhesive film (est, from what it does: inside its edge the board is sharp, outside it is blurred)",
+   "colour": "#8a8d90",
+   "finish": "glossy, almost invisible; its edge is a fine line",
+   "detail": ["found on two of three real units: the second used unit has none, and there the board letters look soft everywhere"],
+   "references": [
+    {
+     "source": "K78",
+     "url": "https://cdm.link/app/uploads/2023/08/DSC00078.jpeg",
+     "shows": "corner and edge of the film",
+     "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/",
+     "crop_px": [0.0, 77.0, 311.0, 383.0]
+    },
+    {
+     "source": "UBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985051711.jpg",
+     "shows": "whole film below the label, rear edge just in front of it",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "VBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/112001/20260126_171304.jpg",
+     "shows": "the unit without it",
+     "found_on": "https://netmall.hardoff.co.jp/product/5855456/"
+    }
+   ],
+   "build": ["Sheet 98.35 x 211.8 x 0.1, corner radius 2, roughness 0.03; leave it out for the look of a unit whose owner took it off."],
+   "unknown": ["whether it is a film or a polished field in the mould"],
+   "used_for": ["case.film"]
+  },
+  {
+   "id": "rating_label",
+   "name": "Rating label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 98.4, "c": "photo", "src": "UBOT+VBOT", "tol": 0.4, "how": "x 15.0 to 113.4; second unit 97.9"},
+    "d": {"v": 47.2, "c": "photo", "src": "UBOT", "tol": 0.5, "how": "y 31.0 to 78.2"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "printed film"}
+   },
+   "dims": {
+    "corner_r": {"v": 0.9, "c": "photo", "src": "UBOT", "tol": 0.3},
+    "white_strip_d": {"v": 4.6, "c": "photo", "src": "UBOT", "tol": 0.3, "how": "along the edge toward the player"},
+    "sticker_1": [{"v": 46.0, "c": "photo", "src": "UBOT", "tol": 0.2}, {"v": 16.8, "c": "photo", "src": "UBOT", "tol": 0.2}],
+    "sticker_2": [{"v": 46.0, "c": "photo", "src": "UBOT", "tol": 0.2}, {"v": 12.65, "c": "photo", "src": "UBOT", "tol": 0.2}]
+   },
+   "profile": {
+    "what": "black sheet, white strip, two white stickers on it",
+    "c": "photo",
+    "src": "UBOT",
+    "tol": 0.3,
+    "base": "outer side, below",
+    "solids": [
+     {
+      "xy": [
+       [49.2, 22.7], [49.169, 22.933], [49.079, 23.15], [48.936, 23.336], [48.75, 23.479], [48.533, 23.569], [48.3, 23.6], [-48.3, 23.6], [-48.533, 23.569], [-48.75, 23.479],
+       [-48.936, 23.336], [-49.079, 23.15], [-49.169, 22.933], [-49.2, 22.7], [-49.2, -22.7], [-49.169, -22.933], [-49.079, -23.15], [-48.936, -23.336], [-48.75, -23.479],
+       [-48.533, -23.569], [-48.3, -23.6], [48.3, -23.6], [48.533, -23.569], [48.75, -23.479], [48.936, -23.336], [49.079, -23.15], [49.169, -22.933], [49.2, -22.7]
+      ],
+      "h": 0.07,
+      "at": [0, 0, 0.03],
+      "colour": "#17171a"
+     },
+     {
+      "xy": [
+       [49.2, 1.9], [49.186, 2.004], [49.146, 2.1], [49.083, 2.183], [49.0, 2.246], [48.904, 2.286], [48.8, 2.3], [-48.8, 2.3], [-48.904, 2.286], [-49.0, 2.246],
+       [-49.083, 2.183], [-49.146, 2.1], [-49.186, 2.004], [-49.2, 1.9], [-49.2, -1.9], [-49.186, -2.004], [-49.146, -2.1], [-49.083, -2.183], [-49.0, -2.246],
+       [-48.904, -2.286], [-48.8, -2.3], [48.8, -2.3], [48.904, -2.286], [49.0, -2.246], [49.083, -2.183], [49.146, -2.1], [49.186, -2.004], [49.2, -1.9]
+      ],
+      "h": 0.03,
+      "at": [0, 21.3, 0],
+      "colour": "#f2f2f2"
+     },
+     {
+      "xy": [
+       [23.0, 7.4], [22.966, 7.659], [22.866, 7.9], [22.707, 8.107], [22.5, 8.266], [22.259, 8.366], [22.0, 8.4], [-22.0, 8.4], [-22.259, 8.366], [-22.5, 8.266],
+       [-22.707, 8.107], [-22.866, 7.9], [-22.966, 7.659], [-23.0, 7.4], [-23.0, -7.4], [-22.966, -7.659], [-22.866, -7.9], [-22.707, -8.107], [-22.5, -8.266],
+       [-22.259, -8.366], [-22.0, -8.4], [22.0, -8.4], [22.259, -8.366], [22.5, -8.266], [22.707, -8.107], [22.866, -7.9], [22.966, -7.659], [23.0, -7.4]
+      ],
+      "h": 0.03,
+      "at": [-24.85, -14.5, 0],
+      "colour": "#f4f4f4"
+     },
+     {
+      "xy": [
+       [23.0, 5.325], [22.966, 5.584], [22.866, 5.825], [22.707, 6.032], [22.5, 6.191], [22.259, 6.291], [22.0, 6.325], [-22.0, 6.325], [-22.259, 6.291], [-22.5, 6.191],
+       [-22.707, 6.032], [-22.866, 5.825], [-22.966, 5.584], [-23.0, 5.325], [-23.0, -5.325], [-22.966, -5.584], [-22.866, -5.825], [-22.707, -6.032], [-22.5, -6.191],
+       [-22.259, -6.291], [-22.0, -6.325], [22.0, -6.325], [22.259, -6.291], [22.5, -6.191], [22.707, -6.032], [22.866, -5.825], [22.966, -5.584], [23.0, -5.325]
+      ],
+      "h": 0.03,
+      "at": [-25.15, 0.67, 0],
+      "colour": "#f4f4f4"
+     }
+    ]
+   },
+   "material": "printed plastic film",
+   "colour": "#17171a",
+   "finish": "half gloss",
+   "detail": ["the words read with the rear end of the unit at the top: seen from below they run from high x to low x", "it sits by hand: turned by 0.3 degrees on unit A"],
+   "printed": "white text and marks on black; layout with every place in bottom_panel.prints",
+   "references": [
+    {
+     "source": "UBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985051711.jpg",
+     "shows": "label of unit A",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/",
+     "crop_px": [150.0, 445.0, 350.0, 830.0]
+    },
+    {
+     "source": "VBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/112001/20260126_171304.jpg",
+     "shows": "label of unit B",
+     "found_on": "https://netmall.hardoff.co.jp/product/5855456/",
+     "crop_px": [535.0, 225.0, 775.0, 330.0]
+    },
+    {
+     "source": "Z1B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19633769.jpg",
+     "shows": "the same label on the sister unit, sharp enough to read every word",
+     "found_on": "https://www.thomann.de/be/native_instruments_traktor_z1_mk2.htm",
+     "crop_px": [700.0, 470.0, 1720.0, 2570.0]
+    },
+    {
+     "source": "SETUP",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-setup-page-02-serial.png?v=1785924329&width=3840",
+     "shows": "maker drawing of the label (its width there is wrong)",
+     "found_on": "https://www.native-instruments.com/pages/setup-traktor"
+    }
+   ],
+   "build": ["Sheet 98.4 x 47.2; print from bottom_panel.prints; no serial numbers: use plain bars."],
+   "used_for": ["case.label"]
+  },
+  {
+   "id": "foot",
+   "name": "Foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 20.0, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "side view"},
+    "h": {"v": 2.56, "c": "photo", "src": "DRAW+LIGHTS", "tol": 0.3, "how": "2.06 mm stand out; about 0.5 mm in a shallow well (est)"}
+   },
+   "dims": {"dome_radius": {"v": 24.0, "c": "photo", "src": "LIGHTS+DRAW", "tol": 2, "how": "curve of the foot in the side view"}},
+   "profile": {
+    "what": "flat dome",
+    "c": "photo",
+    "src": "DRAW+LIGHTS",
+    "tol": 0.15,
+    "base": "desk",
+    "rz": [[0, 0], [2, 0.08], [4, 0.34], [6, 0.76], [8, 1.37], [9, 1.75], [9.7, 2.05], [10, 2.2], [10, 2.56], [0, 2.56]]
+   },
+   "material": "rubber or soft plastic",
+   "colour": "#1c1c1e",
+   "finish": "matt, dusty grey in light",
+   "detail": ["it touches the desk only with its middle"],
+   "mount": "glued into round shallow wells",
+   "references": [
+    {
+     "source": "LIGHTS",
+     "url": "https://www.native-instruments.com/cdn/shop/files/x1_lights_profile.png?v=1772645469",
+     "shows": "left feet from the side",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [468.0, 815.0, 3352.0, 889.0]
+    },
+    {
+     "source": "UBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985051711.jpg",
+     "shows": "all four from below",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/",
+     "crop_px": [70.0, 420.0, 160.0, 860.0]
+    },
+    {
+     "source": "URIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985106469.jpg",
+     "shows": "dome seen from the side",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/",
+     "crop_px": [1100.0, 730.0, 1210.0, 770.0]
+    },
+    {
+     "source": "DRAW",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-specifications-page-02-drawing.png?v=1784835350",
+     "shows": "side view",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    }
+   ],
+   "build": ["Turn the outline; roughness 0.8."],
+   "used_for": ["foot.1", "foot.2", "foot.3", "foot.4"]
+  },
+  {
+   "id": "rim_screw",
+   "name": "Case screw",
+   "kind": "screw",
+   "count": 10,
+   "size": {
+    "dia": {"v": 4.2, "c": "photo", "src": "Z1B+UBOT", "tol": 0.15, "how": "head"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.4, "how": "pan head sunk in a well; depth read as about flush with the rim"}
+   },
+   "dims": {"cross_w": {"v": 2.3, "c": "photo", "src": "Z1B", "tol": 0.2}, "cross_slot": {"v": 0.75, "c": "photo", "src": "Z1B", "tol": 0.15}},
+   "profile": {
+    "what": "low round head with cross slot",
+    "c": "photo",
+    "src": "Z1B+UBOT",
+    "tol": 0.3,
+    "base": "floor of its well, pointing down",
+    "solids": [
+     {"rz": [[0, 0], [2.1, 0], [2.1, 0.9], [1.9, 1.25], [1.3, 1.45], [0, 1.5]]},
+     {"box": [2.3, 0.75, 1.4], "at": [0, 0, 0.6], "cut": true},
+     {"box": [0.75, 2.3, 1.4], "at": [0, 0, 0.6], "cut": true}
+    ]
+   },
+   "material": "steel, black",
+   "colour": "#1a1a1b",
+   "finish": "satin black, bare metal glints in the cross",
+   "detail": [
+    "ten of them: four corners and three on each long side. The maker drawing SETUP shows one more in the middle of each short side; real unit B has none at the front and the sister unit has none at both ends"
+   ],
+   "references": [
+    {
+     "source": "UBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985051711.jpg",
+     "shows": "five of them along the right side",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/",
+     "crop_px": [40.0, 850.0, 1240.0, 890.0]
+    },
+    {
+     "source": "VBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/112001/20260126_171304.jpg",
+     "shows": "both long sides and the front corners",
+     "found_on": "https://netmall.hardoff.co.jp/product/5855456/",
+     "crop_px": [470.0, 180.0, 860.0, 960.0]
+    },
+    {
+     "source": "Z1B",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19633769.jpg",
+     "shows": "sharp, sister unit",
+     "found_on": "https://www.thomann.de/be/native_instruments_traktor_z1_mk2.htm",
+     "crop_px": [150.0, 130.0, 480.0, 400.0]
+    }
+   ],
+   "build": ["Head with cross slot in a round well."],
+   "used_for": ["screw.1", "screw.2", "screw.3", "screw.4", "screw.5", "screw.6", "screw.7", "screw.8", "screw.9", "screw.10"]
+  },
+  {
+   "id": "glass_fx",
+   "name": "Display panel over the effects",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 116.17, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "x 6.60 to 122.77"},
+    "d": {"v": 22.08, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "printed line of the panel"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "only the edge of the panel is visible: clear layer over a black print"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.2, "c": "drw", "src": "DRAW", "tol": 0.2},
+    "opening_w": {"v": 116.51, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "visible line of the opening, 0.17 mm outside the panel all round"},
+    "opening_d": {"v": 22.42, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "same"},
+    "opening_corner_r": {"v": 2.35, "c": "drw", "src": "DRAW", "tol": 0.2},
+    "level_above_top_face": {"v": 0.0, "c": "photo", "src": "GALB+DESIGN", "tol": 0.1, "how": "flush with the cover"},
+    "windows": [
+     {
+      "centre_mm": [23.39, 34.2],
+      "w": {"v": 23.5, "c": "photo", "src": "DESIGN+K72+EYES", "tol": 0.15, "how": "clear field over the screen"},
+      "d": {"v": 11.5, "c": "photo", "src": "DESIGN+K72+EYES", "tol": 0.15},
+      "corner_r": 0.5
+     },
+     {
+      "centre_mm": [64.69, 34.2],
+      "w": {"v": 22.95, "c": "photo", "src": "DESIGN+K72+EYES", "tol": 0.15, "how": "clear field over the screen"},
+      "d": {"v": 11.5, "c": "photo", "src": "DESIGN+K72+EYES", "tol": 0.15},
+      "corner_r": 0.5
+     },
+     {
+      "centre_mm": [105.99, 34.2],
+      "w": {"v": 23.5, "c": "photo", "src": "DESIGN+K72+EYES", "tol": 0.15, "how": "clear field over the screen"},
+      "d": {"v": 11.5, "c": "photo", "src": "DESIGN+K72+EYES", "tol": 0.15},
+      "corner_r": 0.5
+     }
+    ]
+   },
+   "profile": {
+    "what": "clear sheet with a black print behind it",
+    "c": "drw",
+    "src": "DRAW",
+    "tol": 0.1,
+    "base": "1.5 mm below the top face",
+    "solids": [
+     {
+      "xy": [
+       [58.085, 8.84], [58.01, 9.409], [57.79, 9.94], [57.441, 10.396], [56.985, 10.745], [56.454, 10.965], [55.885, 11.04], [-55.885, 11.04], [-56.454, 10.965],
+       [-56.985, 10.745], [-57.441, 10.396], [-57.79, 9.94], [-58.01, 9.409], [-58.085, 8.84], [-58.085, -8.84], [-58.01, -9.409], [-57.79, -9.94], [-57.441, -10.396],
+       [-56.985, -10.745], [-56.454, -10.965], [-55.885, -11.04], [55.885, -11.04], [56.454, -10.965], [56.985, -10.745], [57.441, -10.396], [57.79, -9.94], [58.01, -9.409],
+       [58.085, -8.84]
+      ],
+      "holes": [
+       [
+        [-29.545, 3.76], [-29.562, 3.889], [-29.612, 4.01], [-29.691, 4.114], [-29.795, 4.193], [-29.916, 4.243], [-30.045, 4.26], [-52.545, 4.26], [-52.674, 4.243],
+        [-52.795, 4.193], [-52.899, 4.114], [-52.978, 4.01], [-53.028, 3.889], [-53.045, 3.76], [-53.045, -6.74], [-53.028, -6.869], [-52.978, -6.99], [-52.899, -7.094],
+        [-52.795, -7.173], [-52.674, -7.223], [-52.545, -7.24], [-30.045, -7.24], [-29.916, -7.223], [-29.795, -7.173], [-29.691, -7.094], [-29.612, -6.99],
+        [-29.562, -6.869], [-29.545, -6.74]
+       ],
+       [
+        [11.48, 3.76], [11.463, 3.889], [11.413, 4.01], [11.334, 4.114], [11.23, 4.193], [11.109, 4.243], [10.98, 4.26], [-10.97, 4.26], [-11.099, 4.243], [-11.22, 4.193],
+        [-11.324, 4.114], [-11.403, 4.01], [-11.453, 3.889], [-11.47, 3.76], [-11.47, -6.74], [-11.453, -6.869], [-11.403, -6.99], [-11.324, -7.094], [-11.22, -7.173],
+        [-11.099, -7.223], [-10.97, -7.24], [10.98, -7.24], [11.109, -7.223], [11.23, -7.173], [11.334, -7.094], [11.413, -6.99], [11.463, -6.869], [11.48, -6.74]
+       ],
+       [
+        [53.055, 3.76], [53.038, 3.889], [52.988, 4.01], [52.909, 4.114], [52.805, 4.193], [52.684, 4.243], [52.555, 4.26], [30.055, 4.26], [29.926, 4.243], [29.805, 4.193],
+        [29.701, 4.114], [29.622, 4.01], [29.572, 3.889], [29.555, 3.76], [29.555, -6.74], [29.572, -6.869], [29.622, -6.99], [29.701, -7.094], [29.805, -7.173],
+        [29.926, -7.223], [30.055, -7.24], [52.555, -7.24], [52.684, -7.223], [52.805, -7.173], [52.909, -7.094], [52.988, -6.99], [53.038, -6.869], [53.055, -6.74]
+       ]
+      ],
+      "h": 0.7,
+      "colour": "#020203"
+     },
+     {
+      "xy": [
+       [58.085, 8.84], [58.01, 9.409], [57.79, 9.94], [57.441, 10.396], [56.985, 10.745], [56.454, 10.965], [55.885, 11.04], [-55.885, 11.04], [-56.454, 10.965],
+       [-56.985, 10.745], [-57.441, 10.396], [-57.79, 9.94], [-58.01, 9.409], [-58.085, 8.84], [-58.085, -8.84], [-58.01, -9.409], [-57.79, -9.94], [-57.441, -10.396],
+       [-56.985, -10.745], [-56.454, -10.965], [-55.885, -11.04], [55.885, -11.04], [56.454, -10.965], [56.985, -10.745], [57.441, -10.396], [57.79, -9.94], [58.01, -9.409],
+       [58.085, -8.84]
+      ],
+      "holes": [],
+      "h": 0.8,
+      "at": [0, 0, 0.7],
+      "colour": "#0a0a0c",
+      "alpha": 0.18
+     }
+    ]
+   },
+   "material": "clear plastic or glass sheet, black print on its back (\"gloss faceplate\", DDT)",
+   "colour": "#020203",
+   "finish": "high gloss, sharp mirror images of knobs and keys",
+   "detail": ["the screens sit about 0.95 mm deep behind clear windows; with the screens off the windows are a trace lighter (#0b0f18) than the black round them"],
+   "mount": "let into a pocket of the cover, flush",
+   "references": [
+    {
+     "source": "DESIGN",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-04-design.png?v=1772645465",
+     "shows": "panel, lit",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [481.0, 587.0, 1410.0, 813.0]
+    },
+    {
+     "source": "EYES",
+     "url": "https://www.native-instruments.com/cdn/shop/files/X1_Eyes_On_Gear_FB.png?v=1772645467",
+     "shows": "from above",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [247.0, 362.0, 1669.0, 688.0]
+    },
+    {
+     "source": "PC3",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2023/08/Kontrol-X1-_MK3-3.jpg.optimal.jpg",
+     "shows": "real unit, screens off",
+     "found_on": "https://djtechtools.com/2023/08/29/traktor-x1-mk3-a-first-look/"
+    },
+    {
+     "source": "UTOP2",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785984995044.jpg",
+     "shows": "real unit, screens off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    }
+   ],
+   "build": ["Clear sheet 0.8 thick with roughness 0.02 over a black layer; windows cut only in the black layer."],
+   "used_for": ["glass.fx"]
+  },
+  {
+   "id": "glass_deck",
+   "name": "Display panel of the browse and loop section",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 116.17, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "x 6.60 to 122.77"},
+    "d": {"v": 56.06, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "printed line of the panel"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "only the edge of the panel is visible: clear layer over a black print"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.2, "c": "drw", "src": "DRAW", "tol": 0.2},
+    "opening_w": {"v": 116.51, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "visible line of the opening, 0.17 mm outside the panel all round"},
+    "opening_d": {"v": 56.4, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "same"},
+    "opening_corner_r": {"v": 2.35, "c": "drw", "src": "DRAW", "tol": 0.2},
+    "level_above_top_face": {"v": 0.0, "c": "photo", "src": "GALB+DESIGN", "tol": 0.1, "how": "flush with the cover"},
+    "windows": [
+     {
+      "centre_mm": [45.69, 187.3],
+      "w": {"v": 23.05, "c": "photo", "src": "DESIGN+K72+EYES", "tol": 0.15, "how": "clear field over the screen"},
+      "d": {"v": 11.5, "c": "photo", "src": "DESIGN+K72+EYES", "tol": 0.15},
+      "corner_r": 0.5
+     },
+     {
+      "centre_mm": [83.69, 187.3],
+      "w": {"v": 23.05, "c": "photo", "src": "DESIGN+K72+EYES", "tol": 0.15, "how": "clear field over the screen"},
+      "d": {"v": 11.5, "c": "photo", "src": "DESIGN+K72+EYES", "tol": 0.15},
+      "corner_r": 0.5
+     }
+    ],
+    "glass_hole_dia": {"v": 21.0, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "round the encoder collars"},
+    "glass_hole_key": [{"v": 22.6, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "round SHIFT"}, {"v": 12.6, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "round SHIFT"}]
+   },
+   "profile": {
+    "what": "clear sheet with a black print behind it",
+    "c": "drw",
+    "src": "DRAW",
+    "tol": 0.1,
+    "base": "1.5 mm below the top face",
+    "solids": [
+     {
+      "xy": [
+       [58.085, 25.83], [58.01, 26.399], [57.79, 26.93], [57.441, 27.386], [56.985, 27.735], [56.454, 27.955], [55.885, 28.03], [-55.885, 28.03], [-56.454, 27.955],
+       [-56.985, 27.735], [-57.441, 27.386], [-57.79, 26.93], [-58.01, 26.399], [-58.085, 25.83], [-58.085, -25.83], [-58.01, -26.399], [-57.79, -26.93], [-57.441, -27.386],
+       [-56.985, -27.735], [-56.454, -27.955], [-55.885, -28.03], [55.885, -28.03], [56.454, -27.955], [56.985, -27.735], [57.441, -27.386], [57.79, -26.93],
+       [58.01, -26.399], [58.085, -25.83]
+      ],
+      "holes": [
+       [
+        [-7.47, -2.15], [-7.487, -2.021], [-7.537, -1.9], [-7.616, -1.796], [-7.72, -1.717], [-7.841, -1.667], [-7.97, -1.65], [-30.02, -1.65], [-30.149, -1.667],
+        [-30.27, -1.717], [-30.374, -1.796], [-30.453, -1.9], [-30.503, -2.021], [-30.52, -2.15], [-30.52, -12.65], [-30.503, -12.779], [-30.453, -12.9], [-30.374, -13.004],
+        [-30.27, -13.083], [-30.149, -13.133], [-30.02, -13.15], [-7.97, -13.15], [-7.841, -13.133], [-7.72, -13.083], [-7.616, -13.004], [-7.537, -12.9], [-7.487, -12.779],
+        [-7.47, -12.65]
+       ],
+       [
+        [30.53, -2.15], [30.513, -2.021], [30.463, -1.9], [30.384, -1.796], [30.28, -1.717], [30.159, -1.667], [30.03, -1.65], [7.98, -1.65], [7.851, -1.667], [7.73, -1.717],
+        [7.626, -1.796], [7.547, -1.9], [7.497, -2.021], [7.48, -2.15], [7.48, -12.65], [7.497, -12.779], [7.547, -12.9], [7.626, -13.004], [7.73, -13.083], [7.851, -13.133],
+        [7.98, -13.15], [30.03, -13.15], [30.159, -13.133], [30.28, -13.083], [30.384, -13.004], [30.463, -12.9], [30.513, -12.779], [30.53, -12.65]
+       ],
+       [
+        [-34.495, -14.86], [-34.585, -13.489], [-34.853, -12.142], [-35.294, -10.842], [-35.902, -9.61], [-36.665, -8.468], [-37.57, -7.435], [-38.603, -6.53],
+        [-39.745, -5.767], [-40.977, -5.159], [-42.277, -4.718], [-43.624, -4.45], [-44.995, -4.36], [-46.366, -4.45], [-47.713, -4.718], [-49.013, -5.159],
+        [-50.245, -5.767], [-51.387, -6.53], [-52.42, -7.435], [-53.325, -8.468], [-54.088, -9.61], [-54.696, -10.842], [-55.137, -12.142], [-55.405, -13.489],
+        [-55.495, -14.86], [-55.405, -16.231], [-55.137, -17.578], [-54.696, -18.878], [-54.088, -20.11], [-53.325, -21.252], [-52.42, -22.285], [-51.387, -23.19],
+        [-50.245, -23.953], [-49.013, -24.561], [-47.713, -25.002], [-46.366, -25.27], [-44.995, -25.36], [-43.624, -25.27], [-42.277, -25.002], [-40.977, -24.561],
+        [-39.745, -23.953], [-38.603, -23.19], [-37.57, -22.285], [-36.665, -21.252], [-35.902, -20.11], [-35.294, -18.878], [-34.853, -17.578], [-34.585, -16.231]
+       ],
+       [
+        [55.505, -14.86], [55.415, -13.489], [55.147, -12.142], [54.706, -10.842], [54.098, -9.61], [53.335, -8.468], [52.43, -7.435], [51.397, -6.53], [50.255, -5.767],
+        [49.023, -5.159], [47.723, -4.718], [46.376, -4.45], [45.005, -4.36], [43.634, -4.45], [42.287, -4.718], [40.987, -5.159], [39.755, -5.767], [38.613, -6.53],
+        [37.58, -7.435], [36.675, -8.468], [35.912, -9.61], [35.304, -10.842], [34.863, -12.142], [34.595, -13.489], [34.505, -14.86], [34.595, -16.231], [34.863, -17.578],
+        [35.304, -18.878], [35.912, -20.11], [36.675, -21.252], [37.58, -22.285], [38.613, -23.19], [39.755, -23.953], [40.987, -24.561], [42.287, -25.002], [43.634, -25.27],
+        [45.005, -25.36], [46.376, -25.27], [47.723, -25.002], [49.023, -24.561], [50.255, -23.953], [51.397, -23.19], [52.43, -22.285], [53.335, -21.252], [54.098, -20.11],
+        [54.706, -18.878], [55.147, -17.578], [55.415, -16.231]
+       ],
+       [
+        [-21.495, 15.16], [-21.585, 16.531], [-21.853, 17.878], [-22.294, 19.178], [-22.902, 20.41], [-23.665, 21.552], [-24.57, 22.585], [-25.603, 23.49], [-26.745, 24.253],
+        [-27.977, 24.861], [-29.277, 25.302], [-30.624, 25.57], [-31.995, 25.66], [-33.366, 25.57], [-34.713, 25.302], [-36.013, 24.861], [-37.245, 24.253], [-38.387, 23.49],
+        [-39.42, 22.585], [-40.325, 21.552], [-41.088, 20.41], [-41.696, 19.178], [-42.137, 17.878], [-42.405, 16.531], [-42.495, 15.16], [-42.405, 13.789],
+        [-42.137, 12.442], [-41.696, 11.142], [-41.088, 9.91], [-40.325, 8.768], [-39.42, 7.735], [-38.387, 6.83], [-37.245, 6.067], [-36.013, 5.459], [-34.713, 5.018],
+        [-33.366, 4.75], [-31.995, 4.66], [-30.624, 4.75], [-29.277, 5.018], [-27.977, 5.459], [-26.745, 6.067], [-25.603, 6.83], [-24.57, 7.735], [-23.665, 8.768],
+        [-22.902, 9.91], [-22.294, 11.142], [-21.853, 12.442], [-21.585, 13.789]
+       ],
+       [
+        [42.505, 15.16], [42.415, 16.531], [42.147, 17.878], [41.706, 19.178], [41.098, 20.41], [40.335, 21.552], [39.43, 22.585], [38.397, 23.49], [37.255, 24.253],
+        [36.023, 24.861], [34.723, 25.302], [33.376, 25.57], [32.005, 25.66], [30.634, 25.57], [29.287, 25.302], [27.987, 24.861], [26.755, 24.253], [25.613, 23.49],
+        [24.58, 22.585], [23.675, 21.552], [22.912, 20.41], [22.304, 19.178], [21.863, 17.878], [21.595, 16.531], [21.505, 15.16], [21.595, 13.789], [21.863, 12.442],
+        [22.304, 11.142], [22.912, 9.91], [23.675, 8.768], [24.58, 7.735], [25.613, 6.83], [26.755, 6.067], [27.987, 5.459], [29.287, 5.018], [30.634, 4.75], [32.005, 4.66],
+        [33.376, 4.75], [34.723, 5.018], [36.023, 5.459], [37.255, 6.067], [38.397, 6.83], [39.43, 7.735], [40.335, 8.768], [41.098, 9.91], [41.706, 11.142],
+        [42.147, 12.442], [42.415, 13.789]
+       ],
+       [
+        [11.305, 20.16], [11.261, 20.496], [11.131, 20.81], [10.924, 21.079], [10.655, 21.286], [10.341, 21.416], [10.005, 21.46], [-9.995, 21.46], [-10.331, 21.416],
+        [-10.645, 21.286], [-10.914, 21.079], [-11.121, 20.81], [-11.251, 20.496], [-11.295, 20.16], [-11.295, 10.16], [-11.251, 9.824], [-11.121, 9.51], [-10.914, 9.241],
+        [-10.645, 9.034], [-10.331, 8.904], [-9.995, 8.86], [10.005, 8.86], [10.341, 8.904], [10.655, 9.034], [10.924, 9.241], [11.131, 9.51], [11.261, 9.824],
+        [11.305, 10.16]
+       ]
+      ],
+      "h": 0.7,
+      "colour": "#020203"
+     },
+     {
+      "xy": [
+       [58.085, 25.83], [58.01, 26.399], [57.79, 26.93], [57.441, 27.386], [56.985, 27.735], [56.454, 27.955], [55.885, 28.03], [-55.885, 28.03], [-56.454, 27.955],
+       [-56.985, 27.735], [-57.441, 27.386], [-57.79, 26.93], [-58.01, 26.399], [-58.085, 25.83], [-58.085, -25.83], [-58.01, -26.399], [-57.79, -26.93], [-57.441, -27.386],
+       [-56.985, -27.735], [-56.454, -27.955], [-55.885, -28.03], [55.885, -28.03], [56.454, -27.955], [56.985, -27.735], [57.441, -27.386], [57.79, -26.93],
+       [58.01, -26.399], [58.085, -25.83]
+      ],
+      "holes": [
+       [
+        [-34.495, -14.86], [-34.585, -13.489], [-34.853, -12.142], [-35.294, -10.842], [-35.902, -9.61], [-36.665, -8.468], [-37.57, -7.435], [-38.603, -6.53],
+        [-39.745, -5.767], [-40.977, -5.159], [-42.277, -4.718], [-43.624, -4.45], [-44.995, -4.36], [-46.366, -4.45], [-47.713, -4.718], [-49.013, -5.159],
+        [-50.245, -5.767], [-51.387, -6.53], [-52.42, -7.435], [-53.325, -8.468], [-54.088, -9.61], [-54.696, -10.842], [-55.137, -12.142], [-55.405, -13.489],
+        [-55.495, -14.86], [-55.405, -16.231], [-55.137, -17.578], [-54.696, -18.878], [-54.088, -20.11], [-53.325, -21.252], [-52.42, -22.285], [-51.387, -23.19],
+        [-50.245, -23.953], [-49.013, -24.561], [-47.713, -25.002], [-46.366, -25.27], [-44.995, -25.36], [-43.624, -25.27], [-42.277, -25.002], [-40.977, -24.561],
+        [-39.745, -23.953], [-38.603, -23.19], [-37.57, -22.285], [-36.665, -21.252], [-35.902, -20.11], [-35.294, -18.878], [-34.853, -17.578], [-34.585, -16.231]
+       ],
+       [
+        [55.505, -14.86], [55.415, -13.489], [55.147, -12.142], [54.706, -10.842], [54.098, -9.61], [53.335, -8.468], [52.43, -7.435], [51.397, -6.53], [50.255, -5.767],
+        [49.023, -5.159], [47.723, -4.718], [46.376, -4.45], [45.005, -4.36], [43.634, -4.45], [42.287, -4.718], [40.987, -5.159], [39.755, -5.767], [38.613, -6.53],
+        [37.58, -7.435], [36.675, -8.468], [35.912, -9.61], [35.304, -10.842], [34.863, -12.142], [34.595, -13.489], [34.505, -14.86], [34.595, -16.231], [34.863, -17.578],
+        [35.304, -18.878], [35.912, -20.11], [36.675, -21.252], [37.58, -22.285], [38.613, -23.19], [39.755, -23.953], [40.987, -24.561], [42.287, -25.002], [43.634, -25.27],
+        [45.005, -25.36], [46.376, -25.27], [47.723, -25.002], [49.023, -24.561], [50.255, -23.953], [51.397, -23.19], [52.43, -22.285], [53.335, -21.252], [54.098, -20.11],
+        [54.706, -18.878], [55.147, -17.578], [55.415, -16.231]
+       ],
+       [
+        [-21.495, 15.16], [-21.585, 16.531], [-21.853, 17.878], [-22.294, 19.178], [-22.902, 20.41], [-23.665, 21.552], [-24.57, 22.585], [-25.603, 23.49], [-26.745, 24.253],
+        [-27.977, 24.861], [-29.277, 25.302], [-30.624, 25.57], [-31.995, 25.66], [-33.366, 25.57], [-34.713, 25.302], [-36.013, 24.861], [-37.245, 24.253], [-38.387, 23.49],
+        [-39.42, 22.585], [-40.325, 21.552], [-41.088, 20.41], [-41.696, 19.178], [-42.137, 17.878], [-42.405, 16.531], [-42.495, 15.16], [-42.405, 13.789],
+        [-42.137, 12.442], [-41.696, 11.142], [-41.088, 9.91], [-40.325, 8.768], [-39.42, 7.735], [-38.387, 6.83], [-37.245, 6.067], [-36.013, 5.459], [-34.713, 5.018],
+        [-33.366, 4.75], [-31.995, 4.66], [-30.624, 4.75], [-29.277, 5.018], [-27.977, 5.459], [-26.745, 6.067], [-25.603, 6.83], [-24.57, 7.735], [-23.665, 8.768],
+        [-22.902, 9.91], [-22.294, 11.142], [-21.853, 12.442], [-21.585, 13.789]
+       ],
+       [
+        [42.505, 15.16], [42.415, 16.531], [42.147, 17.878], [41.706, 19.178], [41.098, 20.41], [40.335, 21.552], [39.43, 22.585], [38.397, 23.49], [37.255, 24.253],
+        [36.023, 24.861], [34.723, 25.302], [33.376, 25.57], [32.005, 25.66], [30.634, 25.57], [29.287, 25.302], [27.987, 24.861], [26.755, 24.253], [25.613, 23.49],
+        [24.58, 22.585], [23.675, 21.552], [22.912, 20.41], [22.304, 19.178], [21.863, 17.878], [21.595, 16.531], [21.505, 15.16], [21.595, 13.789], [21.863, 12.442],
+        [22.304, 11.142], [22.912, 9.91], [23.675, 8.768], [24.58, 7.735], [25.613, 6.83], [26.755, 6.067], [27.987, 5.459], [29.287, 5.018], [30.634, 4.75], [32.005, 4.66],
+        [33.376, 4.75], [34.723, 5.018], [36.023, 5.459], [37.255, 6.067], [38.397, 6.83], [39.43, 7.735], [40.335, 8.768], [41.098, 9.91], [41.706, 11.142],
+        [42.147, 12.442], [42.415, 13.789]
+       ],
+       [
+        [11.305, 20.16], [11.261, 20.496], [11.131, 20.81], [10.924, 21.079], [10.655, 21.286], [10.341, 21.416], [10.005, 21.46], [-9.995, 21.46], [-10.331, 21.416],
+        [-10.645, 21.286], [-10.914, 21.079], [-11.121, 20.81], [-11.251, 20.496], [-11.295, 20.16], [-11.295, 10.16], [-11.251, 9.824], [-11.121, 9.51], [-10.914, 9.241],
+        [-10.645, 9.034], [-10.331, 8.904], [-9.995, 8.86], [10.005, 8.86], [10.341, 8.904], [10.655, 9.034], [10.924, 9.241], [11.131, 9.51], [11.261, 9.824],
+        [11.305, 10.16]
+       ]
+      ],
+      "h": 0.8,
+      "at": [0, 0, 0.7],
+      "colour": "#0a0a0c",
+      "alpha": 0.18
+     }
+    ]
+   },
+   "material": "clear plastic or glass sheet, black print on its back (\"gloss faceplate\", DDT)",
+   "colour": "#020203",
+   "finish": "high gloss, sharp mirror images of knobs and keys",
+   "detail": ["the screens sit about 0.95 mm deep behind clear windows; with the screens off the windows are a trace lighter (#0b0f18) than the black round them"],
+   "mount": "let into a pocket of the cover, flush",
+   "references": [
+    {
+     "source": "K72",
+     "url": "https://cdm.link/app/uploads/2023/08/DSC00072.jpg",
+     "shows": "real unit, lit",
+     "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/",
+     "crop_px": [405.0, 0.0, 2082.0, 64.0]
+    },
+    {
+     "source": "LOOP",
+     "url": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/image/uuid-4022bd31-6a24-21f5-1479-8f0e0ab14d77.jpg",
+     "shows": "from above, lit",
+     "found_on": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/mixer-control"
+    },
+    {
+     "source": "UTOP",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785984897782.jpg",
+     "shows": "real unit, off, shows wear and mirror gloss",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "POID",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-01-poi-mobile-D-Browser-and-loop-controls.png?v=1772645458",
+     "shows": "close-up at an angle",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    }
+   ],
+   "build": ["Clear sheet 0.8 thick with roughness 0.02 over a black layer; windows cut only in the black layer."],
+   "used_for": ["glass.deck"]
+  },
+  {
+   "id": "oled",
+   "name": "Small screen, 128 x 64 pixels",
+   "kind": "display",
+   "count": 5,
+   "size": {
+    "w": {"v": 21.74, "c": "photo", "src": "DESIGN+SCR", "tol": 0.1, "how": "128 pixels at 0.16985 mm"},
+    "d": {"v": 10.86, "c": "photo", "src": "DESIGN+SCR", "tol": 0.1, "how": "64 pixels"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.1, "how": "only its face shows"}
+   },
+   "dims": {"depth_below_top_face": {"v": 0.95, "c": "photo", "src": "DESIGN+GALB+K72", "tol": 0.2, "how": "how far the pixels shift against the edge of the window"}},
+   "profile": {"what": "flat panel", "c": "photo", "src": "DESIGN", "tol": 0.1, "solids": [{"box": [21.74, 10.86, 0.3], "colour": "#050507"}]},
+   "look": {"type": "display", "pixels": [128, 64], "pixel_pitch_mm": 0.17, "on": "#d5d8d8", "off": "#0b0f18"},
+   "material": "OLED panel",
+   "colour": "#050507",
+   "finish": "black, white pixels with fine dark lines between them",
+   "light": {"colour": "#d5d8d8", "where": "pixels"},
+   "references": [
+    {
+     "source": "DESIGN",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-04-design.png?v=1772645465",
+     "shows": "three upper screens",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [536.0, 610.0, 1354.0, 772.0]
+    },
+    {
+     "source": "SCR",
+     "url": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/image/uuid-0ae15a2e-5772-14c0-dcc7-e80ede68fe1a.png",
+     "shows": "one screen pixel for pixel",
+     "found_on": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/effect-control"
+    },
+    {
+     "source": "K72",
+     "url": "https://cdm.link/app/uploads/2023/08/DSC00072.jpg",
+     "shows": "two lower screens, real unit",
+     "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/"
+    },
+    {
+     "source": "M10",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/Traktor_X1_MK3_Manual_English_0923.pdf",
+     "shows": "what the screens show",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "pdf_page": 10
+    },
+    {
+     "source": "M16",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/Traktor_X1_MK3_Manual_English_0923.pdf",
+     "shows": "what the deck screens show",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "pdf_page": 16
+    }
+   ],
+   "build": [
+    "Emissive picture 128 x 64 pixels on a black field, closest sampling, thin dark grid between pixels; white, about 5 times as bright as the key legends.",
+    "Typical contents with their pixel places are in extra.screens."
+   ],
+   "used_for": ["screen.fx_left", "screen.mode", "screen.fx_right", "screen.deck_left", "screen.deck_right"]
+  },
+  {
+   "id": "loop_indicator",
+   "name": "Loop lamp: loop sign in the glass",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "w": {"v": 2.1, "c": "photo", "src": "K72+LOOP", "tol": 0.1, "how": "outside"},
+    "d": {"v": 11.8, "c": "photo", "src": "K72+LOOP", "tol": 0.15, "how": "outside"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "lit window in the black print"}
+   },
+   "dims": {"stroke": {"v": 0.55, "c": "photo", "src": "K72+LOOP", "tol": 0.1}, "depth_below_glass_face": {"v": 0.3, "c": "photo", "src": "K72", "tol": 0.2, "how": "apparent"}},
+   "profile": {
+    "what": "long loop with an arrow head on its left side, open there",
+    "c": "photo",
+    "src": "K72+LOOP",
+    "tol": 0.15,
+    "solids": [
+     {
+      "xy": [
+       [-1.05, -2.75], [-1.05, -5.32], [-0.47, -5.9], [0.47, -5.9], [1.05, -5.32], [1.05, 5.32], [0.47, 5.9], [-0.47, 5.9], [-1.05, 5.32], [-1.05, -2.2], [0.2, -0.9],
+       [-0.5, -0.9], [-0.5, 5.1], [-0.25, 5.35], [0.25, 5.35], [0.5, 5.1], [0.5, -5.1], [0.25, -5.35], [-0.25, -5.35], [-0.5, -5.1], [-0.5, -2.75]
+      ],
+      "h": 0.1,
+      "colour": "#b8a7c3",
+      "glow": 1.0
+     }
+    ]
+   },
+   "look": {"type": "led"},
+   "material": "window in the black print, light from behind",
+   "colour": "#444444",
+   "finish": "flush under the glass",
+   "light": {"colour": "#b8a7c3", "where": "the sign glows violet when a loop is active; dim when not"},
+   "references": [
+    {
+     "source": "K72",
+     "url": "https://cdm.link/app/uploads/2023/08/DSC00072.jpg",
+     "shows": "right one, real unit",
+     "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/"
+    },
+    {
+     "source": "LOOP",
+     "url": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/image/uuid-4022bd31-6a24-21f5-1479-8f0e0ab14d77.jpg",
+     "shows": "both, lit",
+     "found_on": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/mixer-control"
+    },
+    {
+     "source": "UTOP",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785984897782.jpg",
+     "shows": "both, off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "M16",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/Traktor_X1_MK3_Manual_English_0923.pdf",
+     "shows": "what it means",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "pdf_page": 16
+    }
+   ],
+   "build": ["Outline from profile.xy as an emissive window; the same way round on both sides."],
+   "used_for": ["left.loop_lamp", "right.loop_lamp"]
+  },
+  {
+   "id": "key_fx",
+   "name": "Effect key, round with light ring",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "dia": {"v": 20.0, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "circle in the top view; visible 19.7 to 19.85"},
+    "h": {"v": 2.0, "c": "photo", "src": "GALB+REAR+DJWAY", "tol": 0.15, "how": "middle of the crown above the top face"}
+   },
+   "dims": {
+    "opening_dia": {"v": 20.95, "c": "photo", "src": "TOP+K72+DESIGN", "tol": 0.15, "how": "visible edge of the opening; the drawing has 20.6"},
+    "edge_height": {"v": 0.1, "c": "photo", "src": "GALB", "tol": 0.1, "how": "rim of the key above the top face"},
+    "crown_radius": {"v": 26.5, "c": "photo", "src": "GALB+DJWAY", "tol": 3, "how": "one ball surface from rim to rim"},
+    "light_ring_od": {"v": 10.45, "c": "photo", "src": "TOP+EYES+DESIGN", "tol": 0.1},
+    "light_ring_line": {"v": 0.52, "c": "photo", "src": "EYES+DESIGN", "tol": 0.08}
+   },
+   "profile": {
+    "what": "flat ball cap",
+    "c": "photo",
+    "src": "GALB+DJWAY",
+    "tol": 0.1,
+    "base": "top face",
+    "solids": [
+     {"rz": [[0, -2], [10, -2], [10, 0.04], [9, 0.42], [8, 0.76], [7, 1.06], [6, 1.31], [5, 1.52], [4, 1.7], [3, 1.83], [2, 1.92], [1, 1.98], [0, 2.0]]},
+     {"rz": [[4.7, 1.56], [5.225, 1.46], [5.225, 1.5], [4.7, 1.6], [4.7, 1.56]], "colour": "#4eb0d5", "glow": 1.0}
+    ]
+   },
+   "look": {"type": "button", "shape": "round", "cap_color": "#222223", "ring": true},
+   "material": "plastic, ring lets light through",
+   "colour": "#222223",
+   "finish": "smooth satin",
+   "light": {"colour": "#4eb0d5", "where": "thin ring; blue in effect mode, orange, turquoise or green in others; off it is a grey line #505050"},
+   "motion": {"kind": "push", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "short tactile key, not measured"}},
+   "mount": "from below through a round opening",
+   "references": [
+    {
+     "source": "GALB",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-02-gallery-b.png?v=1772645464",
+     "shows": "close-up from the side",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [2830.0, 0.0, 3200.0, 330.0]
+    },
+    {
+     "source": "DESIGN",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-04-design.png?v=1772645465",
+     "shows": "left column",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [503.0, 907.0, 698.0, 1123.0]
+    },
+    {
+     "source": "EYES",
+     "url": "https://www.native-instruments.com/cdn/shop/files/X1_Eyes_On_Gear_FB.png?v=1772645467",
+     "shows": "from above",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [315.0, 1012.0, 601.0, 1080.0]
+    },
+    {
+     "source": "PC3",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2023/08/Kontrol-X1-_MK3-3.jpg.optimal.jpg",
+     "shows": "real unit, off",
+     "found_on": "https://djtechtools.com/2023/08/29/traktor-x1-mk3-a-first-look/"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985085908.jpg",
+     "shows": "crown seen from behind",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    }
+   ],
+   "build": ["Turn the dome outline, edge radius 0.3; add the ring as an emissive band flush with the surface."],
+   "used_for": ["left.fx1_key", "left.fx2_key", "left.fx4_key", "right.fx1_key", "right.fx2_key", "right.fx4_key"]
+  },
+  {
+   "id": "key_fx_dot",
+   "name": "Effect key of the third row, with a feel dot",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 20.0, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "circle in the top view; visible 19.7 to 19.85"},
+    "h": {"v": 2.35, "c": "photo", "src": "DESIGN+UTOP2", "tol": 0.2, "how": "crown 2.0 plus the dot"}
+   },
+   "dims": {
+    "opening_dia": {"v": 20.95, "c": "photo", "src": "TOP+K72+DESIGN", "tol": 0.15, "how": "visible edge of the opening; the drawing has 20.6"},
+    "edge_height": {"v": 0.1, "c": "photo", "src": "GALB", "tol": 0.1, "how": "rim of the key above the top face"},
+    "crown_radius": {"v": 26.5, "c": "photo", "src": "GALB+DJWAY", "tol": 3, "how": "one ball surface from rim to rim"},
+    "light_ring_od": {"v": 10.45, "c": "photo", "src": "TOP+EYES+DESIGN", "tol": 0.1},
+    "light_ring_line": {"v": 0.52, "c": "photo", "src": "EYES+DESIGN", "tol": 0.08},
+    "dot_dia": {"v": 0.9, "c": "photo", "src": "DESIGN+UTOP2+THA", "tol": 0.3},
+    "dot_height": {"v": 0.35, "c": "est", "src": null, "tol": 0.2, "how": "seen as a small bright point, height not readable"}
+   },
+   "profile": {
+    "what": "as key_fx with a small raised dot in the middle",
+    "c": "photo",
+    "src": "GALB+DESIGN",
+    "tol": 0.1,
+    "base": "top face",
+    "solids": [
+     {"rz": [[0, -2], [10, -2], [10, 0.04], [9, 0.42], [8, 0.76], [7, 1.06], [6, 1.31], [5, 1.52], [4, 1.7], [3, 1.83], [2, 1.92], [1, 1.98], [0, 2.0]]},
+     {"rz": [[4.7, 1.56], [5.225, 1.46], [5.225, 1.5], [4.7, 1.6], [4.7, 1.56]], "colour": "#4eb0d5", "glow": 1.0},
+     {"rz": [[0, 1.9], [0.45, 1.9], [0.42, 2.2], [0.25, 2.32], [0, 2.35]]}
+    ]
+   },
+   "look": {"type": "button", "shape": "round", "cap_color": "#222223", "ring": true},
+   "material": "plastic, ring lets light through",
+   "colour": "#222223",
+   "finish": "smooth satin",
+   "light": {"colour": "#4eb0d5", "where": "thin ring; blue in effect mode, orange, turquoise or green in others; off it is a grey line #505050"},
+   "motion": {"kind": "push", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "short tactile key, not measured"}},
+   "mount": "from below through a round opening",
+   "references": [
+    {
+     "source": "DESIGN",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-04-design.png?v=1772645465",
+     "shows": "third row, left",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [495.0, 1071.0, 694.0, 1293.0]
+    },
+    {
+     "source": "UTOP2",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785984995044.jpg",
+     "shows": "real unit, off: dots of the third row",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "EYES",
+     "url": "https://www.native-instruments.com/cdn/shop/files/X1_Eyes_On_Gear_FB.png?v=1772645467",
+     "shows": "from above",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    }
+   ],
+   "build": ["key_fx plus one dot, diameter 0.9, height 0.35, in the middle."],
+   "used_for": ["left.fx3_key", "right.fx3_key"]
+  },
+  {
+   "id": "key_transport",
+   "name": "PLAY and SYNC key, round",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 20.0, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "circle in the top view; visible 19.7 to 19.85"},
+    "h": {"v": 2.0, "c": "photo", "src": "GALB+REAR+DJWAY", "tol": 0.15, "how": "middle of the crown above the top face"}
+   },
+   "dims": {
+    "opening_dia": {"v": 20.95, "c": "photo", "src": "TOP+K72+DESIGN", "tol": 0.15, "how": "visible edge of the opening; the drawing has 20.6"},
+    "edge_height": {"v": 0.1, "c": "photo", "src": "GALB", "tol": 0.1, "how": "rim of the key above the top face"},
+    "crown_radius": {"v": 26.5, "c": "photo", "src": "GALB+DJWAY", "tol": 3, "how": "one ball surface from rim to rim"}
+   },
+   "profile": {
+    "what": "flat ball cap",
+    "c": "photo",
+    "src": "GALB+DJWAY",
+    "tol": 0.1,
+    "base": "top face",
+    "solids": [{"rz": [[0, -2], [10, -2], [10, 0.04], [9, 0.42], [8, 0.76], [7, 1.06], [6, 1.31], [5, 1.52], [4, 1.7], [3, 1.83], [2, 1.92], [1, 1.98], [0, 2.0]]}]
+   },
+   "look": {"type": "button", "shape": "round", "cap_color": "#222223"},
+   "material": "plastic, legend lets light through",
+   "colour": "#222223",
+   "finish": "smooth satin",
+   "light": {"colour": "#91c28b", "where": "only the word: PLAY green, SYNC blue (red when out of phase)"},
+   "motion": {"kind": "push", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "short tactile key, not measured"}},
+   "mount": "from below through a round opening",
+   "references": [
+    {
+     "source": "K72",
+     "url": "https://cdm.link/app/uploads/2023/08/DSC00072.jpg",
+     "shows": "PLAY and SYNC, real unit",
+     "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/",
+     "crop_px": [1357.0, 1000.0, 2062.0, 1313.0]
+    },
+    {
+     "source": "PC2",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2023/08/Kontrol-X1-_MK3-2.jpg.optimal.jpg",
+     "shows": "real unit, off",
+     "found_on": "https://djtechtools.com/2023/08/29/traktor-x1-mk3-a-first-look/"
+    },
+    {
+     "source": "TRANS",
+     "url": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/image/uuid-caf681df-b6c9-8338-6cef-fa7470fb9140.jpg",
+     "shows": "from above, lit",
+     "found_on": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/mixer-control"
+    },
+    {
+     "source": "POIB",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-01-poi-mobile-B-playback-and-performance-controls.png?v=1772645459",
+     "shows": "at an angle",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    }
+   ],
+   "build": ["Same dome as key_fx without the ring; the word is a flush emissive window."],
+   "used_for": ["left.play", "left.sync", "right.play", "right.sync"]
+  },
+  {
+   "id": "key_22x12",
+   "name": "Key 22 x 12: hotcue 1 and 2, arrows, CUE, REV",
+   "kind": "button",
+   "count": 12,
+   "size": {
+    "w": {"v": 21.95, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "line in the top view 22.0; key tops of two real units 21.95"},
+    "d": {"v": 11.93, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "line in the top view 12.0"},
+    "h": {"v": 2.0, "c": "photo", "src": "REAR+GALB+PC3", "tol": 0.1, "how": "flat top above the top face"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.6, "c": "photo", "src": "DRAW+K72", "tol": 0.1, "how": "line in the top view"},
+    "opening_d": {"v": 12.6, "c": "photo", "src": "DRAW+K72", "tol": 0.1},
+    "opening_corner_r": {"v": 1.3, "c": "photo", "src": "K72+PC2", "tol": 0.2},
+    "corner_r": {"v": 0.75, "c": "photo", "src": "K72+PC2", "tol": 0.1},
+    "flat_top_w": {"v": 21.6, "c": "photo", "src": "K72", "tol": 0.1},
+    "flat_top_d": {"v": 11.67, "c": "photo", "src": "K72", "tol": 0.1},
+    "edge_r": {"v": 0.18, "c": "photo", "src": "GALB+PC3", "tol": 0.08, "how": "narrow bright line round the top"}
+   },
+   "profile": {
+    "what": "flat key with upright sides",
+    "c": "photo",
+    "src": "REAR+GALB",
+    "tol": 0.1,
+    "base": "top face",
+    "solids": [{"inset": [[0, -1.5], [0, 1.8], [0.05, 1.92], [0.17, 2.0]], "w": 21.95, "d": 11.93, "r": 0.75}]
+   },
+   "look": {"type": "button", "shape": "rect", "corner_r": 0.75, "cap_color": "#1d1d1e"},
+   "material": "plastic, legend lets light through",
+   "colour": "#1d1d1e",
+   "finish": "smooth satin, a touch glossier than the cover",
+   "light": {"colour": "#4aadd6", "where": "only the legend"},
+   "motion": {"kind": "push", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short tactile key, not measured"}},
+   "mount": "from below through its opening",
+   "references": [
+    {
+     "source": "K72",
+     "url": "https://cdm.link/app/uploads/2023/08/DSC00072.jpg",
+     "shows": "key field, real unit",
+     "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/",
+     "crop_px": [437.0, 129.0, 1174.0, 1020.0]
+    },
+    {
+     "source": "PC2",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2023/08/Kontrol-X1-_MK3-2.jpg.optimal.jpg",
+     "shows": "real unit, off",
+     "found_on": "https://djtechtools.com/2023/08/29/traktor-x1-mk3-a-first-look/"
+    },
+    {
+     "source": "HOT",
+     "url": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/image/uuid-7cef1f04-3e23-4c2a-b518-08a42b4fd3ec.jpg",
+     "shows": "hotcue keys, lit",
+     "found_on": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/mixer-control"
+    },
+    {
+     "source": "TRANS",
+     "url": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/image/uuid-caf681df-b6c9-8338-6cef-fa7470fb9140.jpg",
+     "shows": "from above",
+     "found_on": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/mixer-control"
+    },
+    {
+     "source": "UTOP",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785984897782.jpg",
+     "shows": "used unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    }
+   ],
+   "build": ["Box 21.95 x 11.93, corner radius 0.75, 0.33 mm gap all round, upper edges rounded by about 0.18.", "Legend as a flush window: emissive when lit, grey when off."],
+   "used_for": [
+    "left.hotcue1",
+    "left.nudge_left",
+    "left.hotcue2",
+    "left.nudge_right",
+    "left.cue",
+    "left.rev",
+    "right.hotcue1",
+    "right.nudge_left",
+    "right.hotcue2",
+    "right.nudge_right",
+    "right.cue",
+    "right.rev"
+   ]
+  },
+  {
+   "id": "key_hotcue_3",
+   "name": "Hotcue 3 key, with a feel dot at its left end",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.95, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "line in the top view 22.0; key tops of two real units 21.95"},
+    "d": {"v": 11.93, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "line in the top view 12.0"},
+    "h": {"v": 2.4, "c": "photo", "src": "PC2+K72", "tol": 0.2, "how": "flat top 2.0 plus the dot"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.6, "c": "photo", "src": "DRAW+K72", "tol": 0.1, "how": "line in the top view"},
+    "opening_d": {"v": 12.6, "c": "photo", "src": "DRAW+K72", "tol": 0.1},
+    "opening_corner_r": {"v": 1.3, "c": "photo", "src": "K72+PC2", "tol": 0.2},
+    "corner_r": {"v": 0.75, "c": "photo", "src": "K72+PC2", "tol": 0.1},
+    "flat_top_w": {"v": 21.6, "c": "photo", "src": "K72", "tol": 0.1},
+    "flat_top_d": {"v": 11.67, "c": "photo", "src": "K72", "tol": 0.1},
+    "edge_r": {"v": 0.18, "c": "photo", "src": "GALB+PC3", "tol": 0.08, "how": "narrow bright line round the top"},
+    "dot_dia": {"v": 1.4, "c": "photo", "src": "PC2+K72", "tol": 0.15},
+    "dot_x": {"v": -6.45, "c": "photo", "src": "PC2+K72", "tol": 0.15, "how": "from the middle of the key"},
+    "dot_height": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "shadow of the dot, not readable"}
+   },
+   "profile": {
+    "what": "key_22x12 with one raised dot",
+    "c": "photo",
+    "src": "REAR+PC2",
+    "tol": 0.1,
+    "base": "top face",
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.8], [0.05, 1.92], [0.17, 2.0]], "w": 21.95, "d": 11.93, "r": 0.75},
+     {"rz": [[0, 1.9], [0.7, 1.9], [0.66, 2.2], [0.45, 2.36], [0, 2.4]], "at": [-6.45, 0, 0]}
+    ]
+   },
+   "look": {"type": "button", "shape": "rect", "corner_r": 0.75, "cap_color": "#1d1d1e"},
+   "material": "plastic, legend lets light through",
+   "colour": "#1d1d1e",
+   "finish": "smooth satin, a touch glossier than the cover",
+   "light": {"colour": "#4aadd6", "where": "only the legend"},
+   "motion": {"kind": "push", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short tactile key, not measured"}},
+   "mount": "from below through its opening",
+   "references": [
+    {
+     "source": "PC2",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2023/08/Kontrol-X1-_MK3-2.jpg.optimal.jpg",
+     "shows": "real unit, off: raised dots on hotcue 3 and 4",
+     "found_on": "https://djtechtools.com/2023/08/29/traktor-x1-mk3-a-first-look/"
+    },
+    {
+     "source": "K72",
+     "url": "https://cdm.link/app/uploads/2023/08/DSC00072.jpg",
+     "shows": "real unit, lit",
+     "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/",
+     "crop_px": [438.0, 333.0, 805.0, 557.0]
+    },
+    {
+     "source": "UTOP",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785984897782.jpg",
+     "shows": "used unit, dots visible on hotcue 3 and 4",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    }
+   ],
+   "build": [
+    "Box 21.95 x 11.93, corner radius 0.75, 0.33 mm gap all round, upper edges rounded by about 0.18.",
+    "Legend as a flush window: emissive when lit, grey when off.",
+    "One smooth dot, diameter 1.4, height 0.4, 6.45 mm left of the middle."
+   ],
+   "used_for": ["left.hotcue3", "right.hotcue3"]
+  },
+  {
+   "id": "key_hotcue_4",
+   "name": "Hotcue 4 key, with a feel dot at its right end",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 21.95, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "line in the top view 22.0; key tops of two real units 21.95"},
+    "d": {"v": 11.93, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "line in the top view 12.0"},
+    "h": {"v": 2.4, "c": "photo", "src": "PC2+K72", "tol": 0.2, "how": "flat top 2.0 plus the dot"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.6, "c": "photo", "src": "DRAW+K72", "tol": 0.1, "how": "line in the top view"},
+    "opening_d": {"v": 12.6, "c": "photo", "src": "DRAW+K72", "tol": 0.1},
+    "opening_corner_r": {"v": 1.3, "c": "photo", "src": "K72+PC2", "tol": 0.2},
+    "corner_r": {"v": 0.75, "c": "photo", "src": "K72+PC2", "tol": 0.1},
+    "flat_top_w": {"v": 21.6, "c": "photo", "src": "K72", "tol": 0.1},
+    "flat_top_d": {"v": 11.67, "c": "photo", "src": "K72", "tol": 0.1},
+    "edge_r": {"v": 0.18, "c": "photo", "src": "GALB+PC3", "tol": 0.08, "how": "narrow bright line round the top"},
+    "dot_dia": {"v": 1.4, "c": "photo", "src": "PC2+K72", "tol": 0.15},
+    "dot_x": {"v": 6.45, "c": "photo", "src": "PC2+K72", "tol": 0.15, "how": "from the middle of the key"},
+    "dot_height": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "shadow of the dot, not readable"}
+   },
+   "profile": {
+    "what": "key_22x12 with one raised dot",
+    "c": "photo",
+    "src": "REAR+PC2",
+    "tol": 0.1,
+    "base": "top face",
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.8], [0.05, 1.92], [0.17, 2.0]], "w": 21.95, "d": 11.93, "r": 0.75},
+     {"rz": [[0, 1.9], [0.7, 1.9], [0.66, 2.2], [0.45, 2.36], [0, 2.4]], "at": [6.45, 0, 0]}
+    ]
+   },
+   "look": {"type": "button", "shape": "rect", "corner_r": 0.75, "cap_color": "#1d1d1e"},
+   "material": "plastic, legend lets light through",
+   "colour": "#1d1d1e",
+   "finish": "smooth satin, a touch glossier than the cover",
+   "light": {"colour": "#4aadd6", "where": "only the legend"},
+   "motion": {"kind": "push", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short tactile key, not measured"}},
+   "mount": "from below through its opening",
+   "references": [
+    {
+     "source": "PC2",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2023/08/Kontrol-X1-_MK3-2.jpg.optimal.jpg",
+     "shows": "real unit, off: raised dots on hotcue 3 and 4",
+     "found_on": "https://djtechtools.com/2023/08/29/traktor-x1-mk3-a-first-look/"
+    },
+    {
+     "source": "K72",
+     "url": "https://cdm.link/app/uploads/2023/08/DSC00072.jpg",
+     "shows": "real unit, lit",
+     "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/",
+     "crop_px": [803.0, 331.0, 1169.0, 554.0]
+    },
+    {
+     "source": "UTOP",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785984897782.jpg",
+     "shows": "used unit, dots visible on hotcue 3 and 4",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    }
+   ],
+   "build": [
+    "Box 21.95 x 11.93, corner radius 0.75, 0.33 mm gap all round, upper edges rounded by about 0.18.",
+    "Legend as a flush window: emissive when lit, grey when off.",
+    "One smooth dot, diameter 1.4, height 0.4, 6.45 mm right of the middle."
+   ],
+   "used_for": ["left.hotcue4", "right.hotcue4"]
+  },
+  {
+   "id": "key_assign",
+   "name": "Deck Assign key: one bar with a V groove across",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 22.0, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "line in the top view"},
+    "d": {"v": 11.95, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "line in the top view"},
+    "h": {"v": 2.0, "c": "photo", "src": "REAR+PC3", "tol": 0.1}
+   },
+   "dims": {
+    "opening_w": {"v": 22.6, "c": "photo", "src": "DRAW+K72", "tol": 0.1, "how": "line in the top view"},
+    "opening_d": {"v": 12.6, "c": "photo", "src": "DRAW+K72", "tol": 0.1},
+    "opening_corner_r": {"v": 1.3, "c": "photo", "src": "K72+PC2", "tol": 0.2},
+    "corner_r": {"v": 0.75, "c": "photo", "src": "K72+PC2", "tol": 0.1},
+    "flat_top_w": {"v": 21.6, "c": "photo", "src": "K72", "tol": 0.1},
+    "flat_top_d": {"v": 11.67, "c": "photo", "src": "K72", "tol": 0.1},
+    "edge_r": {"v": 0.18, "c": "photo", "src": "GALB+PC3", "tol": 0.08, "how": "narrow bright line round the top"},
+    "groove_w": {"v": 4.05, "c": "photo", "src": "REAR+PC3+DESIGN", "tol": 0.15, "how": "at the top, across the whole depth of the key"},
+    "groove_depth": {"v": 1.95, "c": "photo", "src": "REAR+PC3", "tol": 0.15, "how": "down to the level of the cover"}
+   },
+   "profile": {
+    "what": "flat key with a V groove in the middle: reads as two keys",
+    "c": "photo",
+    "src": "REAR+PC3",
+    "tol": 0.1,
+    "base": "top face",
+    "solids": [
+     {
+      "pts": [[-11, -1.5], [11, -1.5], [11, 2.0], [2.025, 2.0], [0, 0.05], [-2.025, 2.0], [-11, 2.0]],
+      "d": 11.95,
+      "within": {"inset": [[0, -1.5], [0, 1.8], [0.05, 1.92], [0.17, 2.0]], "w": 22.0, "d": 11.95, "r": 0.75}
+     }
+    ]
+   },
+   "look": {"type": "button", "shape": "rect", "corner_r": 0.75, "cap_color": "#1d1d1e", "halves": 2},
+   "material": "plastic, legend lets light through",
+   "colour": "#1d1d1e",
+   "finish": "smooth satin, a touch glossier than the cover",
+   "light": {"colour": "#f6c18c", "where": "the arrow of the assigned side: bright orange"},
+   "motion": {"kind": "push", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short tactile key, not measured"}},
+   "mount": "from below through its opening",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-specifications-page-01-hero.png?v=1784835345",
+     "shows": "groove seen from behind",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [1061.0, 381.0, 1444.0, 469.0]
+    },
+    {
+     "source": "PC3",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2023/08/Kontrol-X1-_MK3-3.jpg.optimal.jpg",
+     "shows": "real unit, off: both keys at an angle",
+     "found_on": "https://djtechtools.com/2023/08/29/traktor-x1-mk3-a-first-look/"
+    },
+    {
+     "source": "DESIGN",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-04-design.png?v=1772645465",
+     "shows": "lit",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [511.0, 505.0, 721.0, 676.0]
+    },
+    {
+     "source": "UREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985085908.jpg",
+     "shows": "real unit from behind",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "M7",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/Traktor_X1_MK3_Manual_English_0923.pdf",
+     "shows": "number 1 of the overview",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "pdf_page": 7
+    }
+   ],
+   "build": [
+    "Key 22 x 11.95 like the others; cut a V 4.05 wide and 1.95 deep across the middle.",
+    "Left and right half are pressed on their own: rock the key about the groove by about 1 degree."
+   ],
+   "unknown": ["whether the two halves are one moulding"],
+   "used_for": ["left.assign", "right.assign"]
+  },
+  {
+   "id": "key_mode",
+   "name": "Mode Select key, square",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.95, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "line in the top view"},
+    "d": {"v": 11.95, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "line in the top view"},
+    "h": {"v": 2.0, "c": "photo", "src": "REAR+PC3", "tol": 0.1}
+   },
+   "dims": {
+    "opening_w": {"v": 12.6, "c": "photo", "src": "DRAW+DESIGN", "tol": 0.1},
+    "opening_d": {"v": 12.6, "c": "photo", "src": "DRAW+K72", "tol": 0.1},
+    "opening_corner_r": {"v": 1.3, "c": "photo", "src": "K72+PC2", "tol": 0.2},
+    "corner_r": {"v": 0.75, "c": "photo", "src": "K72+PC2", "tol": 0.1},
+    "flat_top_w": {"v": 21.6, "c": "photo", "src": "K72", "tol": 0.1},
+    "flat_top_d": {"v": 11.67, "c": "photo", "src": "K72", "tol": 0.1},
+    "edge_r": {"v": 0.18, "c": "photo", "src": "GALB+PC3", "tol": 0.08, "how": "narrow bright line round the top"}
+   },
+   "profile": {
+    "what": "flat square key",
+    "c": "photo",
+    "src": "REAR+PC3",
+    "tol": 0.1,
+    "base": "top face",
+    "solids": [{"inset": [[0, -1.5], [0, 1.8], [0.05, 1.92], [0.17, 2.0]], "w": 11.95, "d": 11.95, "r": 0.75}]
+   },
+   "look": {"type": "button", "shape": "rect", "corner_r": 0.75, "cap_color": "#1d1d1e"},
+   "material": "plastic, legend lets light through",
+   "colour": "#1d1d1e",
+   "finish": "smooth satin, a touch glossier than the cover",
+   "light": {"colour": "#f6c18c", "where": "the three bars"},
+   "motion": {"kind": "push", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short tactile key, not measured"}},
+   "mount": "from below through its opening",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-specifications-page-01-hero.png?v=1784835345",
+     "shows": "from behind",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [1777.0, 380.0, 2040.0, 468.0]
+    },
+    {
+     "source": "DESIGN",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-04-design.png?v=1772645465",
+     "shows": "lit",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [877.0, 505.0, 1010.0, 675.0]
+    },
+    {
+     "source": "PC3",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2023/08/Kontrol-X1-_MK3-3.jpg.optimal.jpg",
+     "shows": "real unit, off",
+     "found_on": "https://djtechtools.com/2023/08/29/traktor-x1-mk3-a-first-look/"
+    },
+    {
+     "source": "M7",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/Traktor_X1_MK3_Manual_English_0923.pdf",
+     "shows": "number 2 of the overview",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Square key 11.95, otherwise like key_22x12."],
+   "used_for": ["mode"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key in the glass",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.95, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "line in the top view 22.0; key tops of two real units 21.95"},
+    "d": {"v": 11.93, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "line in the top view 12.0"},
+    "h": {"v": 2.0, "c": "photo", "src": "REAR+GALB+PC3", "tol": 0.1, "how": "flat top above the top face"}
+   },
+   "dims": {
+    "glass_opening_w": {"v": 22.6, "c": "photo", "src": "DRAW+K72", "tol": 0.1, "how": "line in the top view"},
+    "glass_opening_d": {"v": 12.6, "c": "photo", "src": "DRAW+K72", "tol": 0.1},
+    "glass_opening_corner_r": {"v": 1.3, "c": "photo", "src": "K72+PC2", "tol": 0.2},
+    "corner_r": {"v": 0.75, "c": "photo", "src": "K72+PC2", "tol": 0.1},
+    "flat_top_w": {"v": 21.6, "c": "photo", "src": "K72", "tol": 0.1},
+    "flat_top_d": {"v": 11.67, "c": "photo", "src": "K72", "tol": 0.1},
+    "edge_r": {"v": 0.18, "c": "photo", "src": "GALB+PC3", "tol": 0.08, "how": "narrow bright line round the top"}
+   },
+   "profile": {
+    "what": "as key_22x12",
+    "c": "photo",
+    "src": "K72+GALB",
+    "tol": 0.1,
+    "base": "top face",
+    "solids": [{"inset": [[0, -1.5], [0, 1.8], [0.05, 1.92], [0.17, 2.0]], "w": 21.95, "d": 11.93, "r": 0.75}]
+   },
+   "look": {"type": "button", "shape": "rect", "corner_r": 0.75, "cap_color": "#1d1d1e"},
+   "material": "plastic, legend lets light through",
+   "colour": "#1d1d1e",
+   "finish": "smooth satin, a touch glossier than the cover",
+   "light": {"colour": "#b0acc5", "where": "only the word: pale violet"},
+   "motion": {"kind": "push", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short tactile key, not measured"}},
+   "mount": "from below through its opening",
+   "references": [
+    {"source": "K72", "url": "https://cdm.link/app/uploads/2023/08/DSC00072.jpg", "shows": "real unit, lit", "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/"},
+    {
+     "source": "LOOP",
+     "url": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/image/uuid-4022bd31-6a24-21f5-1479-8f0e0ab14d77.jpg",
+     "shows": "from above",
+     "found_on": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/mixer-control"
+    },
+    {
+     "source": "UTOP",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785984897782.jpg",
+     "shows": "used unit, off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "POID",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-01-poi-mobile-D-Browser-and-loop-controls.png?v=1772645458",
+     "shows": "at an angle",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    }
+   ],
+   "build": ["key_22x12; its opening is cut in the glass panel, not in the cover."],
+   "used_for": ["shift"]
+  },
+  {
+   "id": "knob",
+   "name": "Effect knob with raised pointer",
+   "kind": "knob",
+   "count": 8,
+   "size": {
+    "dia": {"v": 12.7, "c": "photo", "src": "GALB+DJWAY+DRAW", "tol": 0.12, "how": "foot of the body; 12.24 where the ribs start, 11.7 at the top"},
+    "h": {"v": 17.9, "c": "photo", "src": "GALB+DRAW+LIGHTS", "tol": 0.07, "how": "top of the pointer above the top face"}
+   },
+   "dims": {
+    "top_dia": {"v": 11.7, "c": "photo", "src": "GALB", "tol": 0.1, "how": "upper end of the ribs"},
+    "flat_top_height": {"v": 15.92, "c": "photo", "src": "GALB+DRAW", "tol": 0.06},
+    "ribs_from": {"v": 5.89, "c": "photo", "src": "GALB", "tol": 0.1, "how": "height above the top face"},
+    "ribs_to": {"v": 14.84, "c": "photo", "src": "GALB", "tol": 0.1},
+    "ribs_count": {"v": 48.0, "c": "photo", "src": "GALB+DESIGN", "tol": 1, "how": "counted over the visible part"},
+    "rib_depth": {"v": 0.22, "c": "photo", "src": "GALB", "tol": 0.06},
+    "dished_top_dia": {"v": 8.3, "c": "photo", "src": "GALB+DESIGN", "tol": 0.2},
+    "pointer_top_w": {"v": 1.95, "c": "photo", "src": "GALB+DESIGN", "tol": 0.08},
+    "pointer_foot_w": {"v": 2.65, "c": "photo", "src": "GALB+DESIGN", "tol": 0.1},
+    "pointer_from_r": {"v": 1.05, "c": "photo", "src": "DESIGN", "tol": 0.15, "how": "inner end, an upright step"},
+    "pointer_to_r": {"v": 7.3, "c": "photo", "src": "DESIGN+GALB", "tol": 0.1, "how": "outer end at the top; 7.7 at the foot"},
+    "strip_len": {"v": 5.8, "c": "photo", "src": "DESIGN+EYES", "tol": 0.15},
+    "strip_w": {"v": 1.1, "c": "photo", "src": "DESIGN+EYES", "tol": 0.1},
+    "strip_centre_r": {"v": 4.11, "c": "photo", "src": "DESIGN+EYES", "tol": 0.1}
+   },
+   "profile": {
+    "what": "slim body, smooth below and finely ribbed above, with a fin across the top that runs down the side",
+    "c": "photo",
+    "src": "GALB+DESIGN+DJWAY",
+    "tol": 0.1,
+    "base": "top face",
+    "solids": [
+     {
+      "rz": [
+       [0, -0.6], [6.35, -0.6], [6.35, 0], [6.12, 5.89], [5.9, 5.89], [5.63, 14.6], [5.85, 14.84], [5.8, 15.15], [5.55, 15.5], [5.25, 15.78], [5.0, 15.92], [4.9, 15.92],
+       [4.15, 15.86], [0, 15.74]
+      ]
+     },
+     {"path": [[0.386, -5.887, 5.89], [0.368, -5.618, 14.8]], "dia": 0.44},
+     {"path": [[1.151, -5.787, 5.89], [1.098, -5.522, 14.8]], "dia": 0.44},
+     {"path": [[1.896, -5.587, 5.89], [1.81, -5.331, 14.8]], "dia": 0.44},
+     {"path": [[2.61, -5.292, 5.89], [2.49, -5.049, 14.8]], "dia": 0.44},
+     {"path": [[3.278, -4.906, 5.89], [3.128, -4.681, 14.8]], "dia": 0.44},
+     {"path": [[3.89, -4.436, 5.89], [3.712, -4.233, 14.8]], "dia": 0.44},
+     {"path": [[4.436, -3.89, 5.89], [4.233, -3.712, 14.8]], "dia": 0.44},
+     {"path": [[4.906, -3.278, 5.89], [4.681, -3.128, 14.8]], "dia": 0.44},
+     {"path": [[5.292, -2.61, 5.89], [5.049, -2.49, 14.8]], "dia": 0.44},
+     {"path": [[5.587, -1.896, 5.89], [5.331, -1.81, 14.8]], "dia": 0.44},
+     {"path": [[5.787, -1.151, 5.89], [5.522, -1.098, 14.8]], "dia": 0.44},
+     {"path": [[5.887, -0.386, 5.89], [5.618, -0.368, 14.8]], "dia": 0.44},
+     {"path": [[5.887, 0.386, 5.89], [5.618, 0.368, 14.8]], "dia": 0.44},
+     {"path": [[5.787, 1.151, 5.89], [5.522, 1.098, 14.8]], "dia": 0.44},
+     {"path": [[5.587, 1.896, 5.89], [5.331, 1.81, 14.8]], "dia": 0.44},
+     {"path": [[5.292, 2.61, 5.89], [5.049, 2.49, 14.8]], "dia": 0.44},
+     {"path": [[4.906, 3.278, 5.89], [4.681, 3.128, 14.8]], "dia": 0.44},
+     {"path": [[4.436, 3.89, 5.89], [4.233, 3.712, 14.8]], "dia": 0.44},
+     {"path": [[3.89, 4.436, 5.89], [3.712, 4.233, 14.8]], "dia": 0.44},
+     {"path": [[3.278, 4.906, 5.89], [3.128, 4.681, 14.8]], "dia": 0.44},
+     {"path": [[2.61, 5.292, 5.89], [2.49, 5.049, 14.8]], "dia": 0.44},
+     {"path": [[1.896, 5.587, 5.89], [1.81, 5.331, 14.8]], "dia": 0.44},
+     {"path": [[1.151, 5.787, 5.89], [1.098, 5.522, 14.8]], "dia": 0.44},
+     {"path": [[0.386, 5.887, 5.89], [0.368, 5.618, 14.8]], "dia": 0.44},
+     {"path": [[-0.386, 5.887, 5.89], [-0.368, 5.618, 14.8]], "dia": 0.44},
+     {"path": [[-1.151, 5.787, 5.89], [-1.098, 5.522, 14.8]], "dia": 0.44},
+     {"path": [[-1.896, 5.587, 5.89], [-1.81, 5.331, 14.8]], "dia": 0.44},
+     {"path": [[-2.61, 5.292, 5.89], [-2.49, 5.049, 14.8]], "dia": 0.44},
+     {"path": [[-3.278, 4.906, 5.89], [-3.128, 4.681, 14.8]], "dia": 0.44},
+     {"path": [[-3.89, 4.436, 5.89], [-3.712, 4.233, 14.8]], "dia": 0.44},
+     {"path": [[-4.436, 3.89, 5.89], [-4.233, 3.712, 14.8]], "dia": 0.44},
+     {"path": [[-4.906, 3.278, 5.89], [-4.681, 3.128, 14.8]], "dia": 0.44},
+     {"path": [[-5.292, 2.61, 5.89], [-5.049, 2.49, 14.8]], "dia": 0.44},
+     {"path": [[-5.587, 1.896, 5.89], [-5.331, 1.81, 14.8]], "dia": 0.44},
+     {"path": [[-5.787, 1.151, 5.89], [-5.522, 1.098, 14.8]], "dia": 0.44},
+     {"path": [[-5.887, 0.386, 5.89], [-5.618, 0.368, 14.8]], "dia": 0.44},
+     {"path": [[-5.887, -0.386, 5.89], [-5.618, -0.368, 14.8]], "dia": 0.44},
+     {"path": [[-5.787, -1.151, 5.89], [-5.522, -1.098, 14.8]], "dia": 0.44},
+     {"path": [[-5.587, -1.896, 5.89], [-5.331, -1.81, 14.8]], "dia": 0.44},
+     {"path": [[-5.292, -2.61, 5.89], [-5.049, -2.49, 14.8]], "dia": 0.44},
+     {"path": [[-4.906, -3.278, 5.89], [-4.681, -3.128, 14.8]], "dia": 0.44},
+     {"path": [[-4.436, -3.89, 5.89], [-4.233, -3.712, 14.8]], "dia": 0.44},
+     {"path": [[-3.89, -4.436, 5.89], [-3.712, -4.233, 14.8]], "dia": 0.44},
+     {"path": [[-3.278, -4.906, 5.89], [-3.128, -4.681, 14.8]], "dia": 0.44},
+     {"path": [[-2.61, -5.292, 5.89], [-2.49, -5.049, 14.8]], "dia": 0.44},
+     {"path": [[-1.896, -5.587, 5.89], [-1.81, -5.331, 14.8]], "dia": 0.44},
+     {"path": [[-1.151, -5.787, 5.89], [-1.098, -5.522, 14.8]], "dia": 0.44},
+     {"path": [[-0.386, -5.887, 5.89], [-0.368, -5.618, 14.8]], "dia": 0.44},
+     {"pts": [[-1.325, 0], [1.325, 0], [0.975, 17.65], [0.8, 17.9], [-0.8, 17.9], [-0.975, 17.65]], "d": 5.3, "at": [0, -3.7, 0]},
+     {"rz": [[0, 0], [1.325, 0], [0.975, 17.65], [0.8, 17.9], [0, 17.9]], "at": [0, -6.35, 0]},
+     {
+      "xy": [
+       [0.55, -1.76], [0.531, -1.618], [0.476, -1.485], [0.389, -1.371], [0.275, -1.284], [0.142, -1.229], [0.0, -1.21], [-0.142, -1.229], [-0.275, -1.284], [-0.389, -1.371],
+       [-0.476, -1.485], [-0.531, -1.618], [-0.55, -1.76], [-0.55, -6.46], [-0.531, -6.602], [-0.476, -6.735], [-0.389, -6.849], [-0.275, -6.936], [-0.142, -6.991],
+       [-0.0, -7.01], [0.142, -6.991], [0.275, -6.936], [0.389, -6.849], [0.476, -6.735], [0.531, -6.602], [0.55, -6.46]
+      ],
+      "h": 0.05,
+      "at": [0, 0, 17.88],
+      "colour": "#e9e9e9"
+     }
+    ]
+   },
+   "look": {"type": "knob", "pointer": "raised fin with white strip", "cap_color": "#1f1f20", "pointer_color": "#e9e9e9"},
+   "material": "hard plastic",
+   "colour": "#1f1f20",
+   "finish": "satin; top smooth, ribs fine and even; white strip glossy",
+   "detail": ["a sharp step at 5.89 mm: the ribs stand out from the smooth foot", "the fin rises 2 mm over the flat top and ends as an upright rounded rib that touches the dish"],
+   "motion": {
+    "kind": "turn",
+    "axis": "z",
+    "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 15, "how": "the drawing shows one pointer at its lower stop at about 205 degrees"},
+    "detent": "click in the middle (DDT)"
+   },
+   "mount": "pushed on a potentiometer shaft",
+   "references": [
+    {
+     "source": "GALB",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-02-gallery-b.png?v=1772645464",
+     "shows": "close-up",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [2557.0, 0.0, 3020.0, 249.0]
+    },
+    {
+     "source": "DESIGN",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-04-design.png?v=1772645465",
+     "shows": "from the front",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [712.0, 1077.0, 889.0, 1286.0]
+    },
+    {
+     "source": "EYES",
+     "url": "https://www.native-instruments.com/cdn/shop/files/X1_Eyes_On_Gear_FB.png?v=1772645467",
+     "shows": "from above",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [622.0, 1022.0, 873.0, 1080.0]
+    },
+    {
+     "source": "UREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985085908.jpg",
+     "shows": "two of them from behind, real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "PC3",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2023/08/Kontrol-X1-_MK3-3.jpg.optimal.jpg",
+     "shows": "real unit, off",
+     "found_on": "https://djtechtools.com/2023/08/29/traktor-x1-mk3-a-first-look/"
+    },
+    {
+     "source": "VRIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/112001/20260126_171425.jpg",
+     "shows": "side view, real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/5855456/"
+    }
+   ],
+   "build": [
+    "Turn the body, add 48 half-round ribs, add the fin as a tapered prism with a half-round outer end.",
+    "White strip: 5.8 x 1.1 with round ends, 0.03 raised, roughness 0.15."
+   ],
+   "used_for": ["left.fx1_knob", "left.fx2_knob", "left.fx3_knob", "left.fx4_knob", "right.fx1_knob", "right.fx2_knob", "right.fx3_knob", "right.fx4_knob"]
+  },
+  {
+   "id": "knob_dish",
+   "name": "Dish round an effect knob",
+   "kind": "ring",
+   "count": 8,
+   "size": {
+    "dia": {"v": 20.0, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "circle in the top view; visible 19.9"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "only its upper side shows"}
+   },
+   "dims": {
+    "opening_dia": {"v": 21.0, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "outer circle"},
+    "rim_level": {"v": 0.0, "c": "photo", "src": "GALB", "tol": 0.1, "how": "flush with the cover"},
+    "dish_depth": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "shading of the inner side; not readable as a number"},
+    "rim_bevel": {"v": 0.35, "c": "photo", "src": "GALB+K93", "tol": 0.15, "how": "bright line"}
+   },
+   "profile": {
+    "what": "shallow dish with a bevelled bright rim, hole in the middle for the knob",
+    "c": "photo",
+    "src": "GALB+DESIGN",
+    "tol": 0.3,
+    "base": "1.5 mm below the top face",
+    "solids": [{"rz": [[6.5, 0], [10, 0], [10, 1.3], [9.65, 1.5], [9.4, 1.42], [8.4, 1.1], [7.4, 0.95], [6.5, 0.9], [6.5, 0]]}]
+   },
+   "material": "plastic",
+   "colour": "#18181a",
+   "finish": "smooth, a little glossier than the cover: the rim shows as a fine light circle",
+   "mount": "fixed, does not turn",
+   "references": [
+    {
+     "source": "GALB",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-02-gallery-b.png?v=1772645464",
+     "shows": "close-up",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [2331.0, 90.0, 2801.0, 508.0]
+    },
+    {
+     "source": "DESIGN",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-04-design.png?v=1772645465",
+     "shows": "from the front",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [709.0, 1248.0, 890.0, 1464.0]
+    },
+    {
+     "source": "UTOP2",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785984995044.jpg",
+     "shows": "real unit from above",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "K93",
+     "url": "https://cdm.link/app/uploads/2023/08/DSC00093.jpg",
+     "shows": "real unit at an angle",
+     "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/"
+    }
+   ],
+   "build": ["Turned ring, outer diameter 20.0 in a 21.0 opening; the 0.5 mm gap is dark."],
+   "used_for": ["left.fx1_dish", "left.fx2_dish", "left.fx3_dish", "left.fx4_dish", "right.fx1_dish", "right.fx2_dish", "right.fx3_dish", "right.fx4_dish"]
+  },
+  {
+   "id": "encoder",
+   "name": "Push encoder knob",
+   "kind": "encoder",
+   "count": 4,
+   "size": {
+    "dia": {"v": 16.7, "c": "photo", "src": "GALA+DJWAY+DRAW", "tol": 0.15, "how": "foot; 16.4 where the ribs start, 15.8 at the top"},
+    "h": {"v": 14.1, "c": "photo", "src": "GALA+DRAW+LIGHTS", "tol": 0.17, "how": "rim above the top face"}
+   },
+   "dims": {
+    "top_dia": {"v": 15.8, "c": "photo", "src": "GALA+DJWAY", "tol": 0.15},
+    "ribs_from": {"v": 6.15, "c": "photo", "src": "GALA+DJWAY", "tol": 0.15, "how": "height above the top face"},
+    "ribs_to": {"v": 13.35, "c": "photo", "src": "GALA+DJWAY", "tol": 0.15},
+    "ribs_count": {"v": 52.0, "c": "photo", "src": "K93+GALA", "tol": 1, "how": "counted over the visible part"},
+    "dished_top_dia": {"v": 12.7, "c": "photo", "src": "TOP+K72", "tol": 0.15},
+    "dish_depth": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "read from the mirror gloss in the dish"}
+   },
+   "profile": {
+    "what": "round cap with a hollow finger dish, ribbed upper part, smooth foot",
+    "c": "photo",
+    "src": "GALA+DJWAY+K72",
+    "tol": 0.15,
+    "base": "top face",
+    "solids": [
+     {
+      "rz": [
+       [0, -1], [8.35, -1], [8.24, 6.15], [7.98, 6.15], [7.68, 13.2], [7.9, 13.35], [7.75, 13.75], [7.45, 14.02], [7.2, 14.1], [6.35, 14.1], [5.6, 13.7], [4.2, 13.25],
+       [2.4, 12.98], [0, 12.9]
+      ]
+     },
+     {"path": [[0.482, -7.965, 6.15], [0.464, -7.666, 13.3]], "dia": 0.44},
+     {"path": [[1.438, -7.849, 6.15], [1.384, -7.554, 13.3]], "dia": 0.44},
+     {"path": [[2.374, -7.619, 6.15], [2.285, -7.332, 13.3]], "dia": 0.44},
+     {"path": [[3.275, -7.277, 6.15], [3.152, -7.003, 13.3]], "dia": 0.44},
+     {"path": [[4.128, -6.829, 6.15], [3.973, -6.572, 13.3]], "dia": 0.44},
+     {"path": [[4.921, -6.282, 6.15], [4.736, -6.046, 13.3]], "dia": 0.44},
+     {"path": [[5.643, -5.643, 6.15], [5.431, -5.431, 13.3]], "dia": 0.44},
+     {"path": [[6.282, -4.921, 6.15], [6.046, -4.736, 13.3]], "dia": 0.44},
+     {"path": [[6.829, -4.128, 6.15], [6.572, -3.973, 13.3]], "dia": 0.44},
+     {"path": [[7.277, -3.275, 6.15], [7.003, -3.152, 13.3]], "dia": 0.44},
+     {"path": [[7.619, -2.374, 6.15], [7.332, -2.285, 13.3]], "dia": 0.44},
+     {"path": [[7.849, -1.438, 6.15], [7.554, -1.384, 13.3]], "dia": 0.44},
+     {"path": [[7.965, -0.482, 6.15], [7.666, -0.464, 13.3]], "dia": 0.44},
+     {"path": [[7.965, 0.482, 6.15], [7.666, 0.464, 13.3]], "dia": 0.44},
+     {"path": [[7.849, 1.438, 6.15], [7.554, 1.384, 13.3]], "dia": 0.44},
+     {"path": [[7.619, 2.374, 6.15], [7.332, 2.285, 13.3]], "dia": 0.44},
+     {"path": [[7.277, 3.275, 6.15], [7.003, 3.152, 13.3]], "dia": 0.44},
+     {"path": [[6.829, 4.128, 6.15], [6.572, 3.973, 13.3]], "dia": 0.44},
+     {"path": [[6.282, 4.921, 6.15], [6.046, 4.736, 13.3]], "dia": 0.44},
+     {"path": [[5.643, 5.643, 6.15], [5.431, 5.431, 13.3]], "dia": 0.44},
+     {"path": [[4.921, 6.282, 6.15], [4.736, 6.046, 13.3]], "dia": 0.44},
+     {"path": [[4.128, 6.829, 6.15], [3.973, 6.572, 13.3]], "dia": 0.44},
+     {"path": [[3.275, 7.277, 6.15], [3.152, 7.003, 13.3]], "dia": 0.44},
+     {"path": [[2.374, 7.619, 6.15], [2.285, 7.332, 13.3]], "dia": 0.44},
+     {"path": [[1.438, 7.849, 6.15], [1.384, 7.554, 13.3]], "dia": 0.44},
+     {"path": [[0.482, 7.965, 6.15], [0.464, 7.666, 13.3]], "dia": 0.44},
+     {"path": [[-0.482, 7.965, 6.15], [-0.464, 7.666, 13.3]], "dia": 0.44},
+     {"path": [[-1.438, 7.849, 6.15], [-1.384, 7.554, 13.3]], "dia": 0.44},
+     {"path": [[-2.374, 7.619, 6.15], [-2.285, 7.332, 13.3]], "dia": 0.44},
+     {"path": [[-3.275, 7.277, 6.15], [-3.152, 7.003, 13.3]], "dia": 0.44},
+     {"path": [[-4.128, 6.829, 6.15], [-3.973, 6.572, 13.3]], "dia": 0.44},
+     {"path": [[-4.921, 6.282, 6.15], [-4.736, 6.046, 13.3]], "dia": 0.44},
+     {"path": [[-5.643, 5.643, 6.15], [-5.431, 5.431, 13.3]], "dia": 0.44},
+     {"path": [[-6.282, 4.921, 6.15], [-6.046, 4.736, 13.3]], "dia": 0.44},
+     {"path": [[-6.829, 4.128, 6.15], [-6.572, 3.973, 13.3]], "dia": 0.44},
+     {"path": [[-7.277, 3.275, 6.15], [-7.003, 3.152, 13.3]], "dia": 0.44},
+     {"path": [[-7.619, 2.374, 6.15], [-7.332, 2.285, 13.3]], "dia": 0.44},
+     {"path": [[-7.849, 1.438, 6.15], [-7.554, 1.384, 13.3]], "dia": 0.44},
+     {"path": [[-7.965, 0.482, 6.15], [-7.666, 0.464, 13.3]], "dia": 0.44},
+     {"path": [[-7.965, -0.482, 6.15], [-7.666, -0.464, 13.3]], "dia": 0.44},
+     {"path": [[-7.849, -1.438, 6.15], [-7.554, -1.384, 13.3]], "dia": 0.44},
+     {"path": [[-7.619, -2.374, 6.15], [-7.332, -2.285, 13.3]], "dia": 0.44},
+     {"path": [[-7.277, -3.275, 6.15], [-7.003, -3.152, 13.3]], "dia": 0.44},
+     {"path": [[-6.829, -4.128, 6.15], [-6.572, -3.973, 13.3]], "dia": 0.44},
+     {"path": [[-6.282, -4.921, 6.15], [-6.046, -4.736, 13.3]], "dia": 0.44},
+     {"path": [[-5.643, -5.643, 6.15], [-5.431, -5.431, 13.3]], "dia": 0.44},
+     {"path": [[-4.921, -6.282, 6.15], [-4.736, -6.046, 13.3]], "dia": 0.44},
+     {"path": [[-4.128, -6.829, 6.15], [-3.973, -6.572, 13.3]], "dia": 0.44},
+     {"path": [[-3.275, -7.277, 6.15], [-3.152, -7.003, 13.3]], "dia": 0.44},
+     {"path": [[-2.374, -7.619, 6.15], [-2.285, -7.332, 13.3]], "dia": 0.44},
+     {"path": [[-1.438, -7.849, 6.15], [-1.384, -7.554, 13.3]], "dia": 0.44},
+     {"path": [[-0.482, -7.965, 6.15], [-0.464, -7.666, 13.3]], "dia": 0.44}
+    ]
+   },
+   "look": {"type": "encoder", "cap_color": "#1f1f20", "pointer": null},
+   "material": "hard plastic",
+   "colour": "#1f1f20",
+   "finish": "satin, the dish smooth",
+   "detail": ["no pointer and no mark"],
+   "motion": {"kind": "turn and push", "axis": "z", "range_deg": "endless", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "push switch, not measured"}},
+   "mount": "pushed on an encoder shaft",
+   "references": [
+    {
+     "source": "K72",
+     "url": "https://cdm.link/app/uploads/2023/08/DSC00072.jpg",
+     "shows": "real unit from above",
+     "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/"
+    },
+    {
+     "source": "POID",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-01-poi-mobile-D-Browser-and-loop-controls.png?v=1772645458",
+     "shows": "close-up",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    },
+    {
+     "source": "GALA",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-02-gallery-a.png?v=1772645474",
+     "shows": "from the right",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [1299.0, 786.0, 1424.0, 923.0]
+    },
+    {
+     "source": "UTOP",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785984897782.jpg",
+     "shows": "used unit, off",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "UFRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985133473.jpg",
+     "shows": "side view, real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    }
+   ],
+   "build": ["Turn the outline with the hollow top; 52 half-round ribs from 6.15 to 13.35 mm; smooth foot."],
+   "used_for": ["left.browse", "left.loop", "right.browse", "right.loop"]
+  },
+  {
+   "id": "encoder_collar",
+   "name": "Collar round an encoder",
+   "kind": "ring",
+   "count": 4,
+   "size": {
+    "dia": {"v": 20.0, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "circle in the top view; visible 19.6"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "only its upper side shows"}
+   },
+   "dims": {
+    "glass_hole_dia": {"v": 21.0, "c": "drw", "src": "DRAW", "tol": 0.1, "how": "hole in the panel"},
+    "inner_dia": {"v": 17.0, "c": "photo", "src": "K72", "tol": 0.3},
+    "rim_level": {"v": 0.0, "c": "photo", "src": "GALA+K72", "tol": 0.15, "how": "flush with the glass"}
+   },
+   "profile": {
+    "what": "narrow dished ring",
+    "c": "photo",
+    "src": "K72+GALA",
+    "tol": 0.3,
+    "base": "1.5 mm below the top face",
+    "solids": [{"rz": [[8.5, 0], [10, 0], [10, 1.35], [9.85, 1.5], [9.6, 1.45], [8.9, 1.1], [8.5, 1.0], [8.5, 0]]}]
+   },
+   "material": "plastic",
+   "colour": "#19191b",
+   "finish": "satin, dull against the gloss panel",
+   "mount": "fixed in the panel",
+   "references": [
+    {
+     "source": "K72",
+     "url": "https://cdm.link/app/uploads/2023/08/DSC00072.jpg",
+     "shows": "real unit from above",
+     "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/"
+    },
+    {
+     "source": "POID",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-01-poi-mobile-D-Browser-and-loop-controls.png?v=1772645458",
+     "shows": "close-up",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    },
+    {
+     "source": "UTOP",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785984897782.jpg",
+     "shows": "used unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "PC1",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2023/08/Kontrol-X1-_MK3-1.jpg.optimal.jpg",
+     "shows": "real unit at an angle",
+     "found_on": "https://djtechtools.com/2023/08/29/traktor-x1-mk3-a-first-look/"
+    }
+   ],
+   "build": ["Turned ring in a 21.0 hole of the glass."],
+   "used_for": ["left.browse_collar", "left.loop_collar", "right.browse_collar", "right.loop_collar"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.03, "c": "photo", "src": "REAR", "tol": 0.2, "how": "nickel frame"},
+    "hgt": {"v": 10.03, "c": "photo", "src": "REAR", "tol": 0.2, "how": "nickel frame"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.3, "how": "sits behind the opening"}
+   },
+   "dims": {
+    "hole": [{"v": 9.38, "c": "photo", "src": "REAR", "tol": 0.2, "how": "x 102.68 to 112.06"}, {"v": 8.38, "c": "photo", "src": "REAR", "tol": 0.2, "how": "z 8.92 to 17.30"}],
+    "tongue": [{"v": 5.41, "c": "photo", "src": "REAR", "tol": 0.2}, {"v": 2.96, "c": "photo", "src": "REAR", "tol": 0.2}],
+    "housing": [{"v": 16.3, "c": "photo", "src": "REAR", "tol": 0.2, "how": "black frame behind the wall"}, {"v": 14.91, "c": "photo", "src": "REAR", "tol": 0.2}],
+    "shell_reaches_to_y": {"v": 30.4, "c": "photo", "src": "URIGHT+VRIGHT", "tol": 1.0, "how": "bright metal seen through the right wall from y 18 to 30"}
+   },
+   "profile": {
+    "what": "metal shell with a square hole, two upper corners cut, tongue inside",
+    "c": "photo",
+    "src": "REAR+CONN",
+    "tol": 0.2,
+    "base": "outside of the clear rear wall",
+    "solids": [
+     {
+      "xy": [
+       [7.71, 7.905], [7.696, 8.009], [7.656, 8.105], [7.593, 8.188], [7.51, 8.251], [7.414, 8.291], [7.31, 8.305], [-8.19, 8.305], [-8.294, 8.291], [-8.39, 8.251],
+       [-8.473, 8.188], [-8.536, 8.105], [-8.576, 8.009], [-8.59, 7.905], [-8.59, -6.205], [-8.576, -6.309], [-8.536, -6.405], [-8.473, -6.488], [-8.39, -6.551],
+       [-8.294, -6.591], [-8.19, -6.605], [7.31, -6.605], [7.414, -6.591], [7.51, -6.551], [7.593, -6.488], [7.656, -6.405], [7.696, -6.309], [7.71, -6.205]
+      ],
+      "holes": [
+       [
+        [5.55, 4.75], [5.54, 4.828], [5.51, 4.9], [5.462, 4.962], [5.4, 5.01], [5.328, 5.04], [5.25, 5.05], [-5.25, 5.05], [-5.328, 5.04], [-5.4, 5.01], [-5.462, 4.962],
+        [-5.51, 4.9], [-5.54, 4.828], [-5.55, 4.75], [-5.55, -4.75], [-5.54, -4.828], [-5.51, -4.9], [-5.462, -4.962], [-5.4, -5.01], [-5.328, -5.04], [-5.25, -5.05],
+        [5.25, -5.05], [5.328, -5.04], [5.4, -5.01], [5.462, -4.962], [5.51, -4.9], [5.54, -4.828], [5.55, -4.75]
+       ]
+      ],
+      "h": 8.0,
+      "at": [0, 0, -10.4],
+      "colour": "#0c0c0d"
+     },
+     {
+      "xy": [
+       [5.515, 4.615], [5.501, 4.719], [5.461, 4.815], [5.398, 4.898], [5.315, 4.961], [5.219, 5.001], [5.115, 5.015], [-5.115, 5.015], [-5.219, 5.001], [-5.315, 4.961],
+       [-5.398, 4.898], [-5.461, 4.815], [-5.501, 4.719], [-5.515, 4.615], [-5.515, -4.615], [-5.501, -4.719], [-5.461, -4.815], [-5.398, -4.898], [-5.315, -4.961],
+       [-5.219, -5.001], [-5.115, -5.015], [5.115, -5.015], [5.219, -5.001], [5.315, -4.961], [5.398, -4.898], [5.461, -4.815], [5.501, -4.719], [5.515, -4.615]
+      ],
+      "holes": [[[-4.69, 4.19], [4.69, 4.19], [4.69, -2.5], [3.0, -4.19], [-3.0, -4.19], [-4.69, -2.5]]],
+      "h": 16.0,
+      "at": [0, 0, -18.0],
+      "colour": "#a9abae",
+      "metal": true
+     },
+     {"box": [9.3, 8.3, 1.0], "at": [0, 0, -10.5], "colour": "#4a0d12"},
+     {"box": [5.41, 2.96, 7.0], "r": 0.2, "at": [0.08, 0.24, -9.6], "colour": "#9c1a24"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "nickel-plated steel, red plastic tongue",
+   "colour": "#a9abae",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-specifications-page-01-hero.png?v=1784835345",
+     "shows": "straight from behind",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [1154.0, 775.0, 1419.0, 864.0]
+    },
+    {
+     "source": "CONN",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-06-connections.png?v=1772645468",
+     "shows": "close-up",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985085908.jpg",
+     "shows": "real unit: red inside",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "THR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19769679.jpg",
+     "shows": "at an angle, 3,000 px",
+     "found_on": "https://www.thomann.de/be/decksaver_ni_traktor_z1_mk2_x1_mk3.htm"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/image/uuid-8c0e45ae-487e-e516-4103-a6619b1d4b2e.jpg",
+     "shows": "number 1",
+     "found_on": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/hardware-overview"
+    }
+   ],
+   "build": ["Socket behind a rounded opening of the clear wall; the shell goes 22 mm deep and shows through the right wall."],
+   "standard_part": "USB 2.0 type B receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "usb_a",
+   "name": "USB type A socket",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "w": {"v": 13.05, "c": "photo", "src": "REAR", "tol": 0.2, "how": "metal shell"},
+    "hgt": {"v": 6.88, "c": "photo", "src": "REAR", "tol": 0.2, "how": "metal shell"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.3, "how": "flush with the bottom of the opening"}
+   },
+   "dims": {
+    "tongue": [{"v": 11.0, "c": "photo", "src": "REAR", "tol": 0.2}, {"v": 1.81, "c": "photo", "src": "REAR", "tol": 0.2, "how": "z 12.30 to 14.11"}],
+    "shell_reaches_to_y": {"v": 19.8, "c": "photo", "src": "K78+UBOT", "tol": 0.8, "how": "underside of the shells seen through the floor"}
+   },
+   "profile": {
+    "what": "flat metal shell, tongue in the lower half with four contacts on top",
+    "c": "photo",
+    "src": "REAR+CONN",
+    "tol": 0.2,
+    "base": "outside of the clear rear wall",
+    "solids": [
+     {
+      "xy": [
+       [6.525, 2.94], [6.508, 3.069], [6.458, 3.19], [6.379, 3.294], [6.275, 3.373], [6.154, 3.423], [6.025, 3.44], [-6.025, 3.44], [-6.154, 3.423], [-6.275, 3.373],
+       [-6.379, 3.294], [-6.458, 3.19], [-6.508, 3.069], [-6.525, 2.94], [-6.525, -2.94], [-6.508, -3.069], [-6.458, -3.19], [-6.379, -3.294], [-6.275, -3.373],
+       [-6.154, -3.423], [-6.025, -3.44], [6.025, -3.44], [6.154, -3.423], [6.275, -3.373], [6.379, -3.294], [6.458, -3.19], [6.508, -3.069], [6.525, -2.94]
+      ],
+      "holes": [
+       [
+        [6.175, 2.8], [6.165, 2.878], [6.135, 2.95], [6.087, 3.012], [6.025, 3.06], [5.953, 3.09], [5.875, 3.1], [-5.875, 3.1], [-5.953, 3.09], [-6.025, 3.06],
+        [-6.087, 3.012], [-6.135, 2.95], [-6.165, 2.878], [-6.175, 2.8], [-6.175, -2.8], [-6.165, -2.878], [-6.135, -2.95], [-6.087, -3.012], [-6.025, -3.06],
+        [-5.953, -3.09], [-5.875, -3.1], [5.875, -3.1], [5.953, -3.09], [6.025, -3.06], [6.087, -3.012], [6.135, -2.95], [6.165, -2.878], [6.175, -2.8]
+       ]
+      ],
+      "h": 11.4,
+      "at": [0, 0, -11.7],
+      "colour": "#a9abae",
+      "metal": true
+     },
+     {"box": [12.4, 6.3, 0.5], "at": [0, 0, -11.5], "colour": "#0b0b0c"},
+     {"box": [11.0, 1.81, 9.5], "r": 0.15, "at": [0, 0.9, -11.0], "colour": "#5d6368"},
+     {"box": [1.0, 0.15, 7.0], "at": [-3.5, -0.06, -9.5], "colour": "#c9a14a", "metal": true},
+     {"box": [1.0, 0.15, 7.0], "at": [-1.0, -0.06, -9.5], "colour": "#c9a14a", "metal": true},
+     {"box": [1.0, 0.15, 7.0], "at": [1.0, -0.06, -9.5], "colour": "#c9a14a", "metal": true},
+     {"box": [1.0, 0.15, 7.0], "at": [3.5, -0.06, -9.5], "colour": "#c9a14a", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_a"},
+   "material": "nickel-plated steel, grey tongue, gold contacts",
+   "colour": "#a9abae",
+   "finish": "bright metal, black inside",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-specifications-page-01-hero.png?v=1784835345",
+     "shows": "middle one",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [1836.0, 759.0, 2099.0, 848.0]
+    },
+    {
+     "source": "CONN",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-06-connections.png?v=1772645468",
+     "shows": "close-up",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    },
+    {
+     "source": "POIG",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-01-poi-mobile-G-three-port-usb-hub.png?v=1772645457",
+     "shows": "close-up at an angle",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985085908.jpg",
+     "shows": "real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/image/uuid-8c0e45ae-487e-e516-4103-a6619b1d4b2e.jpg",
+     "shows": "numbers 2",
+     "found_on": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/hardware-overview"
+    }
+   ],
+   "build": ["Shell in a rounded opening 15.45 x 7.91 of the clear wall; the clear edge of the opening catches light."],
+   "standard_part": "USB 2.0 type A receptacle",
+   "used_for": ["rear.hub1", "rear.hub2", "rear.hub3"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "Power socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.61, "c": "photo", "src": "REAR", "tol": 0.2},
+    "hgt": {"v": 11.24, "c": "photo", "src": "REAR", "tol": 0.2},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.3, "how": "behind the opening"}
+   },
+   "dims": {"hole_dia": {"v": 6.85, "c": "photo", "src": "REAR", "tol": 0.2}, "pin_dia": {"v": 2.0, "c": "photo", "src": "REAR+CONN", "tol": 0.2}},
+   "profile": {
+    "what": "black block, round hole low in it, metal pin",
+    "c": "photo",
+    "src": "REAR+CONN",
+    "tol": 0.2,
+    "base": "outside of the clear rear wall",
+    "solids": [
+     {"box": [8.61, 11.24, 13.0], "r": 0.2, "at": [0, 0, -13.6]},
+     {"cyl": [6.85, 9.5], "at": [0.05, 1.15, -9.9], "cut": true},
+     {"cyl": [2.0, 8.5], "bevel": 0.4, "at": [0.05, 1.15, -9.8], "colour": "#b9b7ae", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic, metal pin",
+   "colour": "#0e0e0f",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-specifications-page-01-hero.png?v=1784835345",
+     "shows": "straight from behind",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [2424.0, 787.0, 2689.0, 876.0]
+    },
+    {
+     "source": "CONN",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-06-connections.png?v=1772645468",
+     "shows": "close-up",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985085908.jpg",
+     "shows": "real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/image/uuid-8c0e45ae-487e-e516-4103-a6619b1d4b2e.jpg",
+     "shows": "number 3",
+     "found_on": "https://docs.native-instruments.com/online-guides/traktor-x1-mk3-manual/en/hardware-overview"
+    }
+   ],
+   "build": ["Block behind the opening, hole 6.85 with a 2.0 pin."],
+   "unknown": ["depth of the hole"],
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "relief_text",
+   "name": "Raised lettering under the power socket",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 16.97, "c": "photo", "src": "REAR+CONN", "tol": 0.2, "how": "x 12.11 to 29.08"},
+    "d": {"v": 1.84, "c": "photo", "src": "REAR+CONN", "tol": 0.2, "how": "height of the letters, z 3.67 to 5.51"},
+    "h": {"v": 0.25, "c": "est", "src": null, "tol": 0.1, "how": "raised by a hair, seen as bright edges"}
+   },
+   "profile": {
+    "what": "strokes standing on the wall",
+    "c": "photo",
+    "src": "REAR+CONN",
+    "tol": 0.2,
+    "base": "outside of the clear rear wall",
+    "solids": [
+     {"box": [0.809, 0.3, 0.25], "at": [-8.186, -0.76, -0.02], "turn": -34.25, "alpha": 0.7},
+     {"box": [2.08, 0.3, 0.25], "at": [-7.951, 0.0, -0.02], "turn": 90.0, "alpha": 0.7},
+     {"box": [1.215, 0.3, 0.25], "at": [-6.876, -0.92, -0.02], "turn": 180.0, "alpha": 0.7},
+     {"box": [1.064, 0.3, 0.25], "at": [-7.405, -0.51, -0.02], "turn": 95.73, "alpha": 0.7},
+     {"box": [0.894, 0.3, 0.25], "at": [-7.123, -0.15, -0.02], "turn": -8.8, "alpha": 0.7},
+     {"box": [0.887, 0.3, 0.25], "at": [-6.594, 0.05, -0.02], "turn": 50.57, "alpha": 0.7},
+     {"box": [0.927, 0.3, 0.25], "at": [-6.594, 0.575, -0.02], "turn": 126.78, "alpha": 0.7},
+     {"box": [0.929, 0.3, 0.25], "at": [-7.141, 0.8, -0.02], "turn": -171.65, "alpha": 0.7},
+     {"box": [2.19, 0.3, 0.25], "at": [-5.678, 0.0, -0.02], "turn": 70.65, "alpha": 0.7},
+     {"box": [2.19, 0.3, 0.25], "at": [-5.032, 0.0, -0.02], "turn": -70.65, "alpha": 0.7},
+     {"box": [0.811, 0.3, 0.25], "at": [-3.534, -0.76, -0.02], "turn": -34.07, "alpha": 0.7},
+     {"box": [2.08, 0.3, 0.25], "at": [-3.298, 0.0, -0.02], "turn": 90.0, "alpha": 0.7},
+     {"box": [0.34, 0.3, 0.25], "at": [-2.695, 0.885, -0.02], "turn": 44.61, "alpha": 0.7},
+     {"box": [0.851, 0.3, 0.25], "at": [-1.837, -0.75, -0.02], "turn": -29.41, "alpha": 0.7},
+     {"box": [0.857, 0.3, 0.25], "at": [-1.317, -0.725, -0.02], "turn": 34.54, "alpha": 0.7},
+     {"box": [2.046, 0.3, 0.25], "at": [-1.601, 0.175, -0.02], "turn": 126.59, "alpha": 0.7},
+     {"box": [1.375, 0.3, 0.25], "at": [-1.571, 0.9, -0.02], "turn": 0.0, "alpha": 0.7},
+     {"box": [2.212, 0.3, 0.25], "at": [-0.294, 0.0, -0.02], "turn": -68.91, "alpha": 0.7},
+     {"box": [2.212, 0.3, 0.25], "at": [0.416, 0.0, -0.02], "turn": 68.91, "alpha": 0.7},
+     {"box": [1.068, 0.3, 0.25], "at": [0.061, 0.3, -0.02], "turn": 0.0, "alpha": 0.7},
+     {"rz": [[0.66, 0], [0.92, 0], [0.92, 0.23], [0.66, 0.23], [0.66, 0]], "at": [2.1, 0, 0], "alpha": 0.7},
+     {"box": [0.976, 0.22, 0.25], "at": [2.1, 0.0, -0.02], "turn": 0.0, "alpha": 0.7},
+     {"rz": [[0.66, 0], [0.92, 0], [0.92, 0.23], [0.66, 0.23], [0.66, 0]], "at": [7.56, 0, 0], "alpha": 0.7},
+     {"box": [0.976, 0.22, 0.25], "at": [7.56, 0.0, -0.02], "turn": 0.0, "alpha": 0.7},
+     {"box": [0.976, 0.22, 0.25], "at": [7.56, 0.0, -0.02], "turn": 90.0, "alpha": 0.7},
+     {"box": [1.176, 0.22, 0.25], "at": [3.6, 0.0, -0.02], "turn": 0.0, "alpha": 0.7},
+     {"box": [1.176, 0.22, 0.25], "at": [6.1, 0.0, -0.02], "turn": 0.0, "alpha": 0.7},
+     {"rz": [[0, 0], [0.3, 0], [0.3, 0.23], [0, 0.23]], "at": [4.83, 0, 0], "alpha": 0.7},
+     {"box": [0.723, 0.22, 0.25], "at": [4.961, -0.74, -0.02], "turn": -170.0, "alpha": 0.7},
+     {"box": [0.723, 0.22, 0.25], "at": [4.454, -0.651, -0.02], "turn": 150.0, "alpha": 0.7},
+     {"box": [0.723, 0.22, 0.25], "at": [4.124, -0.257, -0.02], "turn": 110.0, "alpha": 0.7},
+     {"box": [0.723, 0.22, 0.25], "at": [4.124, 0.257, -0.02], "turn": 70.0, "alpha": 0.7},
+     {"box": [0.723, 0.22, 0.25], "at": [4.454, 0.651, -0.02], "turn": 30.0, "alpha": 0.7},
+     {"box": [0.723, 0.22, 0.25], "at": [4.961, 0.74, -0.02], "turn": -10.0, "alpha": 0.7}
+    ]
+   },
+   "material": "same clear plastic as the lower case, moulded with it",
+   "colour": "#2c2f32",
+   "finish": "smooth; only its edges catch light",
+   "printed": "15V 1.2A, then minus in a circle, C round a dot, plus in a circle (plus on the inner pin)",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-specifications-page-01-hero.png?v=1784835345",
+     "shows": "straight from behind",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [2392.0, 889.0, 2715.0, 979.0]
+    },
+    {
+     "source": "CONN",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-product-page-06-connections.png?v=1772645468",
+     "shows": "close-up",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    },
+    {
+     "source": "VREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/112001/20260126_171329.jpg",
+     "shows": "real unit B: letters readable",
+     "found_on": "https://netmall.hardoff.co.jp/product/5855456/"
+    },
+    {
+     "source": "THR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19769679.jpg",
+     "shows": "3,000 px",
+     "found_on": "https://www.thomann.de/be/decksaver_ni_traktor_z1_mk2_x1_mk3.htm"
+    }
+   ],
+   "build": ["Emboss the text 0.25 mm on the clear wall, stroke 0.3 mm."],
+   "used_for": ["case.relief_text"]
+  },
+  {
+   "id": "main_board",
+   "name": "Circuit board as it shows through the floor",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 106.6, "c": "est", "src": null, "tol": 3, "how": "its edges are never visible: it must reach the outer solder points at x 14.2 and 115.2"},
+    "d": {"v": 300.0, "c": "est", "src": null, "tol": 6, "how": "must reach from the first knob row to the last keys"},
+    "h": {"v": 8.1, "c": "photo", "src": "K78+UBOT", "tol": 1.2, "how": "board 1.6 mm (est) and the tallest part, a capacitor"}
+   },
+   "dims": {
+    "underside_above_desk": {"v": 25.8, "c": "photo", "src": "K78+UBOT", "tol": 0.8, "how": "apparent 24.9 +- 0.6 through the 2.6 mm floor, plus 0.9 for the bending of light in it"},
+    "knob_lug_offset_x": {"v": 4.94, "c": "photo", "src": "K78+UBOT", "tol": 0.15, "how": "solder point left and right of each knob axis"},
+    "encoder_lug_offset_x": {
+     "v": 5.52,
+     "c": "photo",
+     "src": "K78+UBOT",
+     "tol": 0.15,
+     "how": "two photos of two units from below solved together with the solder points of knobs and encoders as proof (0.12 to 0.16 mm)"
+    },
+    "flex_w": {"v": 10.8, "c": "photo", "src": "K78+UBOT", "tol": 0.5, "how": "orange flat cable of each deck screen, comes through a slot at y 172.5"},
+    "flex_connector_w": {"v": 14.4, "c": "photo", "src": "K78+UBOT", "tol": 0.6, "how": "centres (45.4, 183) and (83.6, 183)"},
+    "capacitor_dia": {"v": 6.5, "c": "photo", "src": "K78+UBOT", "tol": 0.5, "how": "at (60.3, 271.5)"},
+    "screw_head_dia": {"v": 4.7, "c": "photo", "src": "K78+UBOT", "tol": 0.4, "how": "at (96.5, 297.5), (32.0, 297.3), (64.4, 262.0)"},
+    "chip_1": [{"v": 10.3, "c": "photo", "src": "K78+UBOT", "tol": 0.4, "how": "with leads, centre (66.2, 235.9)"}, {"v": 8.3, "c": "photo", "src": "K78+UBOT", "tol": 0.4}],
+    "chip_2": [{"v": 8.7, "c": "photo", "src": "K78+UBOT", "tol": 0.4, "how": "with leads, centre (71.3, 270.4)"}, {"v": 9.3, "c": "photo", "src": "K78+UBOT", "tol": 0.4}]
+   },
+   "profile": {
+    "what": "board with the parts that catch the eye",
+    "c": "photo",
+    "src": "K78+UBOT",
+    "tol": 0.5,
+    "base": "lowest point, the capacitor",
+    "solids": [
+     {"box": [106.6, 300.0, 1.6], "r": 1.0, "at": [0, 0, 6.5], "colour": "#121216"},
+     {"rz": [[0, 5.7], [1.2, 5.8], [1.9, 6.2], [1.95, 6.51], [0, 6.51]], "at": [-23.95, -68.79, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.2, 5.8], [1.9, 6.2], [1.95, 6.51], [0, 6.51]], "at": [-14.07, -68.79, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.2, 5.8], [1.9, 6.2], [1.95, 6.51], [0, 6.51]], "at": [-23.95, -40.81, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.2, 5.8], [1.9, 6.2], [1.95, 6.51], [0, 6.51]], "at": [-14.07, -40.81, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.2, 5.8], [1.9, 6.2], [1.95, 6.51], [0, 6.51]], "at": [-23.95, -12.79, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.2, 5.8], [1.9, 6.2], [1.95, 6.51], [0, 6.51]], "at": [-14.07, -12.79, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.2, 5.8], [1.9, 6.2], [1.95, 6.51], [0, 6.51]], "at": [14.05, -68.79, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.2, 5.8], [1.9, 6.2], [1.95, 6.51], [0, 6.51]], "at": [23.93, -68.79, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.2, 5.8], [1.9, 6.2], [1.95, 6.51], [0, 6.51]], "at": [14.05, -40.81, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.2, 5.8], [1.9, 6.2], [1.95, 6.51], [0, 6.51]], "at": [23.93, -40.81, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.2, 5.8], [1.9, 6.2], [1.95, 6.51], [0, 6.51]], "at": [14.05, -12.79, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.2, 5.8], [1.9, 6.2], [1.95, 6.51], [0, 6.51]], "at": [23.93, -12.79, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.6, 5.8], [2.4, 6.2], [2.5, 6.51], [0, 6.51]], "at": [-50.53, 18.45, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.6, 5.8], [2.4, 6.2], [2.5, 6.51], [0, 6.51]], "at": [-39.49, 18.45, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.6, 5.8], [2.4, 6.2], [2.5, 6.51], [0, 6.51]], "at": [39.47, 18.45, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.6, 5.8], [2.4, 6.2], [2.5, 6.51], [0, 6.51]], "at": [50.51, 18.45, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.6, 5.8], [2.4, 6.2], [2.5, 6.51], [0, 6.51]], "at": [-37.53, 48.47, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.6, 5.8], [2.4, 6.2], [2.5, 6.51], [0, 6.51]], "at": [-26.49, 48.47, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.6, 5.8], [2.4, 6.2], [2.5, 6.51], [0, 6.51]], "at": [26.47, 48.47, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0, 5.7], [1.6, 5.8], [2.4, 6.2], [2.5, 6.51], [0, 6.51]], "at": [37.51, 48.47, 0], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [-47.51, 26.14, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [-45.01, 26.14, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [-42.51, 26.14, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [-47.51, 11.34, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [-42.51, 11.34, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [42.49, 26.14, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [44.99, 26.14, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [47.49, 26.14, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [42.49, 11.34, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [47.49, 11.34, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [-34.51, 56.16, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [-32.01, 56.16, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [-29.51, 56.16, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [-34.51, 41.36, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [-29.51, 41.36, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [29.49, 56.16, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [31.99, 56.16, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [34.49, 56.16, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [29.49, 41.36, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [1.5, 0.75], "bevel": 0.35, "at": [34.49, 41.36, 5.76], "colour": "#c9cbcd", "metal": true},
+     {"box": [10.2, 4.4, 1.6], "at": [1.5, 74.2, 4.9], "colour": "#101012"},
+     {"box": [10.0, 8.3, 0.3], "at": [1.5, 74.1, 6.2], "colour": "#8d9092"},
+     {"box": [3.7, 9.8, 1.4], "at": [6.6, 108.7, 5.1], "colour": "#101012"},
+     {"box": [8.7, 9.3, 0.3], "at": [6.6, 108.7, 6.2], "colour": "#8d9092"},
+     {"cyl": [6.5, 6.5], "bevel": 0.5, "at": [-4.4, 109.8, 0], "colour": "#b9bbbd", "metal": true},
+     {"box": [5.9, 3.6, 1.6], "at": [7.4, -72.1, 4.9], "colour": "#d2d2cf"},
+     {
+      "pts": [[-4.4, 0], [-4.2, -0.9], [-2.6, -1.7], [0, -1.8], [4.6, -1.3], [4.6, -1.15], [0, -1.65], [-2.5, -1.55], [-4.05, -0.8], [-4.2, 0]],
+      "d": 10.8,
+      "turn": 90,
+      "at": [-19.3, 15.3, 6.5],
+      "colour": "#a8703f"
+     },
+     {"box": [14.4, 3.4, 2.2], "at": [-19.3, 21.3, 4.3], "colour": "#cbc6b4"},
+     {"box": [13.6, 1.2, 1.6], "at": [-19.3, 23.5, 4.9], "colour": "#17171a"},
+     {
+      "pts": [[-4.4, 0], [-4.2, -0.9], [-2.6, -1.7], [0, -1.8], [4.6, -1.3], [4.6, -1.15], [0, -1.65], [-2.5, -1.55], [-4.05, -0.8], [-4.2, 0]],
+      "d": 10.8,
+      "turn": 90,
+      "at": [18.85, 15.3, 6.5],
+      "colour": "#a8703f"
+     },
+     {"box": [14.4, 3.4, 2.2], "at": [18.85, 21.3, 4.3], "colour": "#cbc6b4"},
+     {"box": [13.6, 1.2, 1.6], "at": [18.85, 23.5, 4.9], "colour": "#17171a"},
+     {"rz": [[0, 4.8], [1.2, 4.9], [2.1, 5.4], [2.35, 6.1], [2.35, 6.5], [0, 6.5]], "at": [31.8, 135.8, 0], "colour": "#b7b9bb", "metal": true},
+     {"rz": [[0, 4.8], [1.2, 4.9], [2.1, 5.4], [2.35, 6.1], [2.35, 6.5], [0, 6.5]], "at": [-32.7, 135.6, 0], "colour": "#b7b9bb", "metal": true},
+     {"rz": [[0, 4.8], [1.2, 4.9], [2.1, 5.4], [2.35, 6.1], [2.35, 6.5], [0, 6.5]], "at": [-0.3, 100.3, 0], "colour": "#b7b9bb", "metal": true},
+     {"rz": [[0.45, 6.47], [1.15, 6.47], [1.15, 6.51], [0.45, 6.51], [0.45, 6.47]], "at": [1.6, 20.3, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0.45, 6.47], [1.15, 6.47], [1.15, 6.51], [0.45, 6.51], [0.45, 6.47]], "at": [1.7, 17.0, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0.45, 6.47], [1.15, 6.47], [1.15, 6.51], [0.45, 6.51], [0.45, 6.47]], "at": [-1.8, 19.4, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0.45, 6.47], [1.15, 6.47], [1.15, 6.51], [0.45, 6.51], [0.45, 6.47]], "at": [-1.8, 16.1, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0.45, 6.47], [1.15, 6.47], [1.15, 6.51], [0.45, 6.51], [0.45, 6.47]], "at": [-4.5, 21.4, 0], "colour": "#c9cbcd", "metal": true},
+     {"rz": [[0.45, 6.47], [1.15, 6.47], [1.15, 6.51], [0.45, 6.51], [0.45, 6.47]], "at": [-5.0, 18.3, 0], "colour": "#c9cbcd", "metal": true}
+    ]
+   },
+   "material": "circuit board, black solder mask, light grey print",
+   "colour": "#121216",
+   "finish": "glossy black",
+   "detail": [
+    "two large light grey words, 26.4 mm high letters, run along both sides, one turned by 180 degrees: brand zones, leave blank (bottom_panel.prints)",
+    "about 300 tiny parts and white part names: grey dots of 1 x 0.5 mm are enough"
+   ],
+   "mount": "three screws to the cover from below",
+   "references": [
+    {
+     "source": "K78",
+     "url": "https://cdm.link/app/uploads/2023/08/DSC00078.jpeg",
+     "shows": "the best view of the board",
+     "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/",
+     "crop_px": [305.0, 150.0, 2015.0, 1174.0]
+    },
+    {
+     "source": "UBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985051711.jpg",
+     "shows": "lights off, board sharp inside the film",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "VBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/112001/20260126_171304.jpg",
+     "shows": "as it looks without the film",
+     "found_on": "https://netmall.hardoff.co.jp/product/5855456/"
+    },
+    {"source": "CDMP", "url": "https://cdm.link/traktor-x1-mk3-hands-on/", "shows": "review with this photo in full size"}
+   ],
+   "build": [
+    "Black glossy sheet 25.8 mm above the desk with solder points, two orange flat cables with cream plugs, two chips, one capacitor and three screws; keep the two word zones blank."
+   ],
+   "unknown": ["outline of the board", "whether the sockets sit on a second board"],
+   "used_for": ["inside.board"]
+  },
+  {
+   "id": "led_down",
+   "name": "Bottom light",
+   "kind": "led",
+   "count": 12,
+   "size": {
+    "w": {"v": 2.4, "c": "photo", "src": "UBOT", "tol": 0.4, "how": "white body, blurred edges taken off"},
+    "d": {"v": 2.8, "c": "photo", "src": "UBOT", "tol": 0.4},
+    "h": {"v": 1.6, "c": "photo", "src": "K78+UBOT", "tol": 0.7, "how": "light source 2.1 mm nearer than the board, less 0.5 for blur"}
+   },
+   "profile": {
+    "what": "small square light",
+    "c": "photo",
+    "src": "UBOT+K78",
+    "tol": 0.4,
+    "base": "underside of the board, pointing down",
+    "solids": [{"box": [2.4, 2.8, 1.6], "r": 0.2, "colour": "#e9e6df", "glow": 2.0}]
+   },
+   "material": "RGB light diode",
+   "colour": "#e9e6df",
+   "finish": "white body",
+   "light": {
+    "colour": "#22d47e",
+    "where": "shines down through the floor onto the desk; left and right half have their own colour, 16 to choose from (M17); green = loop on, blinking red = end of track"
+   },
+   "references": [
+    {
+     "source": "LIGHTS",
+     "url": "https://www.native-instruments.com/cdn/shop/files/x1_lights_profile.png?v=1772645469",
+     "shows": "six on the left side, seen through the wall",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [1220.0, 661.0, 2924.0, 721.0]
+    },
+    {
+     "source": "K78",
+     "url": "https://cdm.link/app/uploads/2023/08/DSC00078.jpeg",
+     "shows": "all twelve, green",
+     "found_on": "https://cdm.link/traktor-x1-mk3-hands-on/",
+     "crop_px": [411.0, 149.0, 2339.0, 1174.0]
+    },
+    {
+     "source": "UBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985051711.jpg",
+     "shows": "off: small white squares",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    },
+    {
+     "source": "RED",
+     "url": "https://www.native-instruments.com/cdn/shop/files/X1_Red_Alert_FB.png?v=1772645464",
+     "shows": "red, glow on the desk",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/"
+    },
+    {
+     "source": "DDU",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2023/09/13222344/underneath.jpg",
+     "shows": "blue, through floor and wall",
+     "found_on": "https://www.digitaldjtips.com/reviews/native-instruments-traktor-x1-mk3/"
+    },
+    {
+     "source": "M8",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/Traktor_X1_MK3_Manual_English_0923.pdf",
+     "shows": "what they mean",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "pdf_page": 8
+    }
+   ],
+   "build": [
+    "Emissive square; give each a spot light of about 100 degrees that points down.",
+    "The glow on the desk is a row of soft round pools 33.75 mm apart, about 8 mm outside the case."
+   ],
+   "used_for": [
+    "light.left.1",
+    "light.right.1",
+    "light.left.2",
+    "light.right.2",
+    "light.left.3",
+    "light.right.3",
+    "light.left.4",
+    "light.right.4",
+    "light.left.5",
+    "light.right.5",
+    "light.left.6",
+    "light.right.6"
+   ]
+  },
+  {
+   "id": "inner_block",
+   "name": "Small light block behind the rear wall",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 5.13, "c": "photo", "src": "REAR", "tol": 0.2, "how": "x 91.78 to 96.91"},
+    "d": {"v": 4.94, "c": "photo", "src": "REAR", "tol": 0.2, "how": "z 8.84 to 13.78"},
+    "h": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "seen from behind and, blurred, from below"}
+   },
+   "dims": {"hole_dia": {"v": 1.72, "c": "photo", "src": "REAR", "tol": 0.2, "how": "at (94.41, 11.34)"}},
+   "profile": {
+    "what": "block with a small round hole",
+    "c": "photo",
+    "src": "REAR+VBOT",
+    "tol": 0.3,
+    "base": "rear side of the board parts, pointing to the rear",
+    "solids": [{"box": [5.13, 4.94, 4.0], "r": 0.2}, {"cyl": [1.72, 2.0], "at": [-0.07, -0.03, 3.0], "cut": true}]
+   },
+   "material": "pale plastic (plug of an inner cable, est)",
+   "colour": "#8f8f8c",
+   "finish": "dull, dim behind the smoke-grey wall",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.native-instruments.com/cdn/shop/files/Traktor-X1-specifications-page-01-hero.png?v=1784835345",
+     "shows": "between USB B and the first USB A",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-x1/",
+     "crop_px": [1388.0, 804.0, 1564.0, 893.0]
+    },
+    {
+     "source": "VBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/112001/20260126_171304.jpg",
+     "shows": "from below",
+     "found_on": "https://netmall.hardoff.co.jp/product/5855456/"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/108032/IMG_1785985085908.jpg",
+     "shows": "real unit, faint",
+     "found_on": "https://netmall.hardoff.co.jp/product/6409088/"
+    }
+   ],
+   "build": ["Block 6 mm behind the wall; low contrast."],
+   "unknown": ["what it is"],
+   "used_for": ["inside.block"]
+  }
+ ]
+}

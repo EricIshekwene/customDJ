@@ -2405,7 +2405,6 @@ P.put(
     T["F5100"],
     "crossfader",
     "Crossfader",
-    orientation="horizontal",
     slot=dict(y=347.0, x0=131.5, x1=188.5, w=3.0),
     label="A",
     sublabel="B",

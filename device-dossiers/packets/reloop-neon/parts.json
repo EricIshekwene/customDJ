@@ -1,0 +1,1074 @@
+{
+ "schema": "parts/2.0",
+ "id": "reloop-neon",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "bottom_case",
+   "name": "Lower shell: bottom and four leaning walls",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 223.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 123.0, "c": "pub", "src": "SPEC"},
+    "h": {
+     "v": 13.86,
+     "c": "drw",
+     "src": "QSG",
+     "tol": 0.1,
+     "how": "left end view: joint between lower shell and top cover, above the desk - left end view: height of the feet"
+    }
+   },
+   "dims": {
+    "corner_r": {"v": 9.81, "c": "drw", "src": "QSG", "tol": 0.15, "how": "corner of the outline seen from above; the photos show the same"},
+    "wall_top_inset": {"v": 0.23, "c": "drw", "src": "QSG", "tol": 0.08, "how": "the wall starts this far inside the edge of the cover"},
+    "wall_foot_inset": {"v": 3.84, "c": "drw", "src": "QSG", "tol": 0.12, "how": "where the straight wall ends, 4.70 above the desk"},
+    "wall_lean_deg": {"v": 16.2, "c": "drw", "src": "QSG", "tol": 0.5, "how": "from upright; photos 15.6 to 15.8"},
+    "bottom_inset": {"v": 5.76, "c": "drw", "src": "QSG", "tol": 0.2, "how": "where the flat underside begins, all round"},
+    "niche_depth": {"v": 3.2, "c": "photo", "src": "R03+T699", "tol": 0.2, "how": "upright face of the niche, in from the outer edge of the cover"},
+    "niche_y0": {"v": 13.45, "c": "photo", "src": "R03+QSG", "tol": 0.3, "how": "rear side of the niche: 13.2 at the top, 13.9 at its foot"},
+    "niche_y1": {"v": 41.55, "c": "photo", "src": "R03+QSG", "tol": 0.4, "how": "front side of the niche: 41.7 at the top, 41.3 at its foot; the drawing says 42.2"},
+    "niche_foot_z": {"v": 6.9, "c": "drw", "src": "QSG", "tol": 0.3, "how": "above the desk: where the upright face meets the leaning wall"},
+    "usb_hole_w": {"v": 7.8, "c": "drw", "src": "QSG", "tol": 0.2, "how": "opening for the USB shell, 0.05 mm of play each side"},
+    "link_hole_dia": {"v": 7.3, "c": "photo", "src": "R03+T699", "tol": 0.15, "how": "round hole of the LINK jack"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "QSG",
+    "tol": 0.15,
+    "base": "flat underside, 3.27 mm above the desk; x and y from the middle of the case",
+    "solids": [
+     {"inset": [[5.76, 0.0], [5.242, 0.068], [4.769, 0.261], [4.363, 0.564], [4.046, 0.959], [3.84, 1.43], [0.23, 13.86]], "w": 223, "d": 123, "r": 9.81},
+     {"box": [4.2, 28.1, 12.5], "at": [-110.4, -34.0, 2.5], "cut": true},
+     {"xy": [[-4, -3.9], [6, -3.9], [6, 3.9], [-4, 3.9]], "h": 4.0, "at": [-107.3, -40.06, 6.81], "cut": true},
+     {"cyl": [7.3, 9], "at": [-109.3, -27.6, 9.4], "axis": [1, 0, 0], "cut": true},
+     {"box": [6.95, 6.0, 3.3], "at": [-78.4, -58.9, 7.83], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "plastic",
+   "colour": "#1b1b1f",
+   "finish": "matt black, very fine grain on the walls",
+   "detail": [
+    "The outline is the same rounded rectangle at every height: all four walls lean in by the same amount from top to bottom (16 degrees), so the unit seems to float.",
+    "Below 4.70 mm above the desk the wall turns into the flat underside in one soft curve.",
+    "The joint to the top cover is a fine dark line round the whole unit, 17.13 mm above the desk; the cover stands 0.23 mm out over the wall.",
+    "Left wall: an upright niche for the two sockets. It is open at the top up to the cover, its side faces lean a little (wider at the top) and its foot runs out into the leaning wall.",
+    "Right wall: plain. Front and rear wall: only printing, and the lock slot in the rear wall.",
+    "Bottom: six countersunk screws, two stickers and four stuck-on rubber feet (words of the review; no picture of the underside exists)."
+   ],
+   "references": [
+    {
+     "source": "QSG",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Reloop_neon_quick_start_guide.pdf",
+     "shows": "left end: profile, niche, sockets, feet",
+     "found_on": "https://www.reloop.com/reloop-neon",
+     "pdf_page": 3
+    },
+    {
+     "source": "R03",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/03_Reloop_Neon.jpg",
+     "shows": "left wall, straight",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "T694",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330694.jpg",
+     "shows": "right wall and corner",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "R04",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/04_Reloop_Neon.jpg",
+     "shows": "rear wall",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "R02",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/02_Reloop_Neon.jpg",
+     "shows": "front wall",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "T699",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330699.jpg",
+     "shows": "niche from above",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    }
+   ],
+   "build": [
+    "Stack the rounded rectangle 223 x 123, corner radius 9.81, with the insets of the profile from the underside up.",
+    "Cut the niche (upright face 3.2 mm inside the outer edge), then the USB opening and the LINK hole into that face, and the lock slot into the rear wall.",
+    "Give the leaning walls the same fine grain as the top."
+   ],
+   "unknown": [
+    "wall thickness and everything inside",
+    "whether bottom and walls are one piece",
+    "places and size of the six screws, the two stickers and their text",
+    "how deep the lock slot goes"
+   ],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 223.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 123.0, "c": "pub", "src": "SPEC"},
+    "h": {"v": 1.98, "c": "drw", "src": "QSG", "tol": 0.15, "how": "left end view: desk to top face - left end view: joint between lower shell and top cover, above the desk"}
+   },
+   "dims": {
+    "corner_r": {"v": 9.81, "c": "drw", "src": "QSG", "tol": 0.15, "how": "corner of the outline seen from above; the photos show the same"},
+    "edge_round": {"v": 1.0, "c": "drw", "src": "QSG", "tol": 0.15, "how": "the top edge is rounded over the outer 1.0 mm; widest 0.99 mm above the joint"}
+   },
+   "profile": {
+    "kind": "inset",
+    "inset": [[0.25, 0], [0.04, 0.72], [0, 0.99], [0.13, 1.47], [0.45, 1.82], [1.0, 1.98]],
+    "base": "joint with the lower shell",
+    "c": "drw",
+    "src": "QSG",
+    "tol": 0.1
+   },
+   "look": {"type": "plate"},
+   "material": "plastic",
+   "colour": "#1b1c20",
+   "finish": "matt black, very fine grain; white and grey screen print",
+   "detail": [
+    "Flat face with a softly rounded edge all round, corners 9.81 mm.",
+    "Openings follow the caps closely: 0.1 to 0.15 mm gap round a pad, 0.25 to 0.4 mm round a key, 0.1 to 0.2 mm round a small light.",
+    "Printed lettering lies in the surface; three dotted fields are printed too, they are not holes."
+   ],
+   "references": [
+    {
+     "source": "QSG",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Reloop_neon_quick_start_guide.pdf",
+     "shows": "outline, openings and edge profile",
+     "found_on": "https://www.reloop.com/reloop-neon",
+     "pdf_page": 3
+    },
+    {
+     "source": "TH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330689.jpg",
+     "shows": "finish and all printing",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "R05",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/05_Reloop_Neon.jpg",
+     "shows": "the same, switched off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "T694",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330694.jpg",
+     "shows": "rounded edge and joint",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    }
+   ],
+   "build": [
+    "Outline 223 x 123, corner radius 9.81, 1.98 mm high with the edge profile.",
+    "Cut one opening for every pad, key and small light (opening_* of those pieces).",
+    "Print the artwork into the material of the face, never as separate planes."
+   ],
+   "unknown": ["thickness of the cover inside", "hole for the encoder shaft: hidden under the rim"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot, stuck on",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 12.62, "c": "drw", "src": "QSG", "tol": 0.15, "how": "width of the foot in the end view"},
+    "h": {"v": 3.27, "c": "drw", "src": "QSG", "tol": 0.1, "how": "left end view: height of the feet"}
+   },
+   "dims": {
+    "bottom_dia": {"v": 9.3, "c": "drw", "src": "QSG", "tol": 0.2, "how": "flat that stands on the desk"},
+    "lip_h": {"v": 0.3, "c": "drw", "src": "QSG", "tol": 0.1, "how": "straight rim at the case"}
+   },
+   "profile": {"kind": "revolve", "rz": [[4.65, 0], [6.31, 2.97], [6.31, 3.27]], "base": "desk", "c": "drw", "src": "QSG", "tol": 0.15},
+   "look": {"type": "foot"},
+   "material": "rubber or polyurethane, self-adhesive",
+   "colour": "#121214",
+   "finish": "matt",
+   "detail": [
+    "Drawn only from the end: 12.62 mm wide at the case, 9.30 mm at the desk. Round is taken because the size is that of the usual round stick-on foot (12.7 x 3.1 to 3.5 mm)."
+   ],
+   "references": [
+    {
+     "source": "QSG",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Reloop_neon_quick_start_guide.pdf",
+     "shows": "end view: width, height, distance from front and rear",
+     "found_on": "https://www.reloop.com/reloop-neon",
+     "pdf_page": 3
+    },
+    {"source": "BON", "url": "https://www.bonedo.de/artikel/reloop-neon-test/", "shows": "four stuck-on rubber feet"},
+    {
+     "source": "R03",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/03_Reloop_Neon.jpg",
+     "shows": "the feet stand in the shadow under the case",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    }
+   ],
+   "build": ["Turn the profile.", "Place four; y is measured, x is an estimate."],
+   "unknown": ["round or square seen from below", "distance from the left and right end", "colour: never seen in light"],
+   "standard_part": "rubber_feet_self_adhesive_3m",
+   "used_for": ["foot_left_rear", "foot_left_front", "foot_right_rear", "foot_right_front"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 8,
+   "size": {
+    "w": {"v": 30.37, "c": "photo", "src": "TH+T694", "tol": 0.1, "how": "cap, left to right; drawn 30.12"},
+    "d": {"v": 30.26, "c": "photo", "src": "TH+T694", "tol": 0.15, "how": "cap, rear to front; drawn 30.12"},
+    "h": {"v": 2.32, "c": "photo", "src": "T674+T679+T684", "tol": 0.1, "how": "top of the pad above the cover, three cameras"},
+    "corner_r": {"v": 1.36, "c": "drw", "src": "QSG", "tol": 0.1, "how": "corner seen from above"}
+   },
+   "dims": {
+    "opening_w": {"v": 30.62, "c": "photo", "src": "TH", "tol": 0.12, "how": "opening in the cover"},
+    "opening_d": {"v": 30.66, "c": "photo", "src": "TH", "tol": 0.15, "how": "opening in the cover"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "QSG", "tol": 0.2, "how": "as the pad"},
+    "top_bevel": {"v": 0.75, "c": "photo", "src": "T694", "tol": 0.15, "how": "rounded top edge"},
+    "side_lean": {"v": 0.15, "c": "photo", "src": "T694", "tol": 0.08, "how": "sides move in from foot to edge"},
+    "light_spot_dia": {"v": 12.0, "c": "photo", "src": "R11+R10", "tol": 3, "how": "bright middle when lit, fading to the edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, 0], [0.15, 1.57], [0.207, 1.857], [0.37, 2.1], [0.613, 2.263], [0.9, 2.32]], "w": 30.37, "d": 30.26, "r": 1.36}],
+    "base": "top face",
+    "c": "photo",
+    "src": "T694",
+    "tol": 0.12
+   },
+   "look": {"type": "performance_pad", "photo_color": "#ccd5dc", "lit_colors": ["#e8494a", "#fede52", "#4c7dbd", "#6cb762", "#c07cb3", "#71c8c5", "#ffffff"]},
+   "material": "translucent milky plastic or silicone, one piece",
+   "colour": "#ccd5dc",
+   "finish": "satin, no print, no texture",
+   "detail": ["Flat top, sharp corner radius 1.36 mm, softly rounded upper edge.", "Eight pads in two rows of four, pitch 36.0 mm both ways."],
+   "light": {
+    "kind": "RGB LED below the middle",
+    "where": "the whole pad; brightest in a spot about 12 mm wide in the middle, milky toward the edge; the side walls glow too",
+    "off": "#ccd5dc",
+    "modes": "sampler yellow, slicer blue with a green marker, looped slicer green with blue, hot cues eight free colours, pad FX light purple, flips pink"
+   },
+   "motion": {
+    "kind": "press",
+    "axis": "z",
+    "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "a pad that is felt by pressure and gives no click; travel not measured"}
+   },
+   "references": [
+    {
+     "source": "TH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330689.jpg",
+     "shows": "size and opening, lit",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "R05",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/05_Reloop_Neon.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "T694",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330694.jpg",
+     "shows": "edge, side wall and height",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "R11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/11_Reloop_Neon.jpg",
+     "shows": "how the light spreads",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "QSG",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Reloop_neon_quick_start_guide.pdf",
+     "shows": "places and corner",
+     "found_on": "https://www.reloop.com/reloop-neon",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Rounded box with the edge profile; translucent material with subsurface scattering.", "Light source below the middle, so that the middle is brightest."],
+   "unknown": ["what holds the pad below the cover", "exact travel"],
+   "used_for": ["pads.pad_1", "pads.pad_2", "pads.pad_3", "pads.pad_4", "pads.pad_5", "pads.pad_6", "pads.pad_7", "pads.pad_8"]
+  },
+  {
+   "id": "mode_key",
+   "name": "Mode key, wide (SAMPLER, SLICER, HOT CUE, HOT LOOP)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 30.05, "c": "photo", "src": "TH+T679", "tol": 0.1, "how": "cap; drawn 30.04"},
+    "d": {"v": 9.09, "c": "photo", "src": "TH+T679", "tol": 0.12, "how": "cap; drawn 9.17"},
+    "h": {"v": 1.78, "c": "photo", "src": "T674+T679+R03", "tol": 0.1, "how": "top of the key above the cover"},
+    "corner_r": {"v": 1.17, "c": "drw", "src": "QSG", "tol": 0.1, "how": "corner seen from above"}
+   },
+   "dims": {
+    "opening_w": {"v": 30.78, "c": "photo", "src": "TH", "tol": 0.15, "how": "opening in the cover"},
+    "opening_d": {"v": 9.89, "c": "photo", "src": "TH", "tol": 0.15, "how": "opening in the cover"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "QSG", "tol": 0.3, "how": "as the key"},
+    "window_w": {"v": 26.97, "c": "photo", "src": "TH+R05", "tol": 0.06, "how": "black window, flush with the top"},
+    "window_d": {"v": 5.94, "c": "photo", "src": "TH+R05", "tol": 0.06, "how": "black window"},
+    "window_corner_r": {"v": 0.25, "c": "drw", "src": "QSG", "tol": 0.1, "how": "corner of the window"},
+    "top_bevel": {"v": 1.0, "c": "photo", "src": "T679", "tol": 0.2, "how": "rounded upper edge"},
+    "side_lean": {"v": 0.16, "c": "photo", "src": "T679", "tol": 0.08, "how": "sides move in from foot to edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, 0], [0.16, 0.78], [0.236, 1.163], [0.453, 1.487], [0.777, 1.704], [1.16, 1.78]], "w": 30.05, "d": 9.09, "r": 1.17},
+     {"box": [26.97, 5.94, 0.06], "r": 0.25, "at": [0, 0, 1.73], "colour": "#0c0b10"}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "T679",
+    "tol": 0.12
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ffffff", "hole": {"w": 26.97, "d": 5.94}, "photo_color": "#8795a5"},
+   "material": "translucent milky plastic, black window printed or let in",
+   "colour": "#8795a5",
+   "finish": "satin frame, window slightly glossier",
+   "detail": ["The black window leaves a milky frame 1.55 mm wide all round.", "Letters are clear in the black window and light with the frame."],
+   "light": {"kind": "LED below", "where": "the whole milky frame with its sides, and the letters in the black window", "off": "#8795a5", "letters_off": "#8a949c"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "clear click of a tact switch in the review; travel not measured"}},
+   "references": [
+    {
+     "source": "TH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330689.jpg",
+     "shows": "size, window, words",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "KEYS",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/neon/detail_performance_mode.jpg",
+     "shows": "straight close-up",
+     "found_on": "https://www.reloop.com/reloop-neon"
+    },
+    {
+     "source": "R05",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/05_Reloop_Neon.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "T679",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330679.jpg",
+     "shows": "edge and height",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "QSG",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Reloop_neon_quick_start_guide.pdf",
+     "shows": "places and corners",
+     "found_on": "https://www.reloop.com/reloop-neon",
+     "pdf_page": 3
+    },
+    {
+     "source": "R09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/09_Reloop_Neon_Slicer.jpg",
+     "shows": "SLICER lit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    }
+   ],
+   "build": ["Rounded box with the edge profile, milky material.", "Black window flush with the top face; cut the letters free so that the light comes through."],
+   "unknown": ["switch below the key"],
+   "used_for": ["modes.sampler", "modes.slicer", "modes.hotcue", "modes.hotloop"]
+  },
+  {
+   "id": "small_key",
+   "name": "Small key (1 to 4, MODE/CENSOR, SLIP, SYNC, SHIFT)",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 14.23, "c": "photo", "src": "TH+T699", "tol": 0.1, "how": "cap; drawn 14.39"},
+    "d": {"v": 9.21, "c": "photo", "src": "TH+T699", "tol": 0.12, "how": "cap; drawn 9.42"},
+    "h": {"v": 1.7, "c": "photo", "src": "T699+R03", "tol": 0.1, "how": "top of the key above the cover (1.65 to 1.80)"},
+    "corner_r": {"v": 1.21, "c": "drw", "src": "QSG", "tol": 0.1, "how": "corner seen from above"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.75, "c": "photo", "src": "TH", "tol": 0.15, "how": "opening in the cover"},
+    "opening_d": {"v": 9.73, "c": "photo", "src": "TH", "tol": 0.15, "how": "opening in the cover"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "QSG", "tol": 0.3, "how": "as the key"},
+    "window_w": {"v": 10.97, "c": "photo", "src": "TH+R05", "tol": 0.06, "how": "black window, flush with the top"},
+    "window_d": {"v": 6.01, "c": "photo", "src": "TH+R05", "tol": 0.06, "how": "black window"},
+    "window_corner_r": {"v": 0.3, "c": "photo", "src": "R05", "tol": 0.1, "how": "corner of the window"},
+    "top_bevel": {"v": 1.0, "c": "photo", "src": "T699", "tol": 0.2, "how": "rounded upper edge"},
+    "side_lean": {"v": 0.16, "c": "photo", "src": "T699", "tol": 0.08, "how": "sides move in from foot to edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, 0], [0.16, 0.7], [0.236, 1.083], [0.453, 1.407], [0.777, 1.624], [1.16, 1.7]], "w": 14.23, "d": 9.21, "r": 1.21},
+     {"box": [10.97, 6.01, 0.06], "r": 0.3, "at": [0, 0, 1.65], "colour": "#0c0b10"}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "T699",
+    "tol": 0.12
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ffffff", "hole": {"w": 10.97, "d": 6.01}, "photo_color": "#8795a5"},
+   "material": "translucent milky plastic, black window printed or let in",
+   "colour": "#8795a5",
+   "finish": "satin frame, window slightly glossier",
+   "detail": ["The black window leaves a milky frame 1.6 mm wide all round.", "One cap shape for all eight keys, only the words differ."],
+   "light": {"kind": "LED below", "where": "the whole milky frame with its sides, and the letters in the black window", "off": "#8795a5", "letters_off": "#8a949c"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "clear click of a tact switch in the review; travel not measured"}},
+   "references": [
+    {
+     "source": "TH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330689.jpg",
+     "shows": "size, window, words",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "R05",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/05_Reloop_Neon.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "T699",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330699.jpg",
+     "shows": "edge and height, keys 1 to 4",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "R11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/11_Reloop_Neon.jpg",
+     "shows": "MODE, SLIP and SYNC lit",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "QSG",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Reloop_neon_quick_start_guide.pdf",
+     "shows": "places and corners",
+     "found_on": "https://www.reloop.com/reloop-neon",
+     "pdf_page": 3
+    },
+    {
+     "source": "T694",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330694.jpg",
+     "shows": "SHIFT key",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    }
+   ],
+   "build": ["Rounded box with the edge profile, milky material.", "Black window flush with the top face; cut the letters free so that the light comes through."],
+   "unknown": ["switch below the key"],
+   "used_for": ["left.key_1", "left.key_2", "left.key_3", "left.key_4", "right.mode", "right.slip", "right.sync", "right.shift"]
+  },
+  {
+   "id": "light_window",
+   "name": "Small light window above and below the pads",
+   "kind": "led",
+   "count": 40,
+   "size": {
+    "w": {"v": 4.64, "c": "photo", "src": "R05+TH", "tol": 0.1, "how": "window"},
+    "d": {"v": 1.98, "c": "photo", "src": "R05+TH", "tol": 0.1, "how": "window"},
+    "h": {"v": 0.4, "c": "photo", "src": "T694+T679", "tol": 0.12, "how": "stands proud of the cover"}
+   },
+   "dims": {
+    "opening_w": {"v": 4.87, "c": "drw", "src": "QSG", "tol": 0.1, "how": "opening in the cover"},
+    "opening_d": {"v": 2.33, "c": "drw", "src": "QSG", "tol": 0.15, "how": "opening in the cover"},
+    "opening_corner_r": {"v": 0.25, "c": "photo", "src": "R05", "tol": 0.1, "how": "opening"},
+    "corner_r": {"v": 0.2, "c": "photo", "src": "R05", "tol": 0.1, "how": "window"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [4.64, 1.98, 0.4], "r": 0.2, "bevel": 0.1}], "base": "top face", "c": "photo", "src": "R05", "tol": 0.12},
+   "look": {"type": "led", "shape": "rect", "color": "#454e5c", "lit_colors": ["#0cbad7", "#fbaf2a"]},
+   "material": "smoked translucent plastic",
+   "colour": "#454e5c",
+   "finish": "satin",
+   "detail": ["Five in a row for each pad, pitch 6.28 mm, centred on the pad; the rear row stands behind the rear pads, the front row in front of the front pads."],
+   "light": {
+    "kind": "LED below",
+    "where": "the whole window",
+    "off": "#454e5c",
+    "modes": "blue #0cbad7 for one shot, toggle and hold; amber #fbaf2a for repeat and sync; by the maker's pictures"
+   },
+   "references": [
+    {
+     "source": "QSG",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Reloop_neon_quick_start_guide.pdf",
+     "shows": "openings and places",
+     "found_on": "https://www.reloop.com/reloop-neon",
+     "pdf_page": 3
+    },
+    {
+     "source": "R05",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/05_Reloop_Neon.jpg",
+     "shows": "switched off, straight",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "T694",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330694.jpg",
+     "shows": "they stand proud",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "RGB",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/neon/detail_smart_colour.jpg",
+     "shows": "lit",
+     "found_on": "https://www.reloop.com/reloop-neon"
+    },
+    {
+     "source": "TRK",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-NEON_MIDI-Map_Traktor.pdf#page=1",
+     "shows": "lit blue and amber",
+     "found_on": "https://www.reloop.com/reloop-neon"
+    }
+   ],
+   "build": ["Small rounded box, 0.4 mm proud of the cover."],
+   "unknown": ["whether the five windows of a pad are one moulded strip below the cover"],
+   "used_for": [
+    "pads.pad_1_light_1",
+    "pads.pad_1_light_2",
+    "pads.pad_1_light_3",
+    "pads.pad_1_light_4",
+    "pads.pad_1_light_5",
+    "pads.pad_2_light_1",
+    "pads.pad_2_light_2",
+    "pads.pad_2_light_3",
+    "pads.pad_2_light_4",
+    "pads.pad_2_light_5",
+    "pads.pad_3_light_1",
+    "pads.pad_3_light_2",
+    "pads.pad_3_light_3",
+    "pads.pad_3_light_4",
+    "pads.pad_3_light_5",
+    "pads.pad_4_light_1",
+    "pads.pad_4_light_2",
+    "pads.pad_4_light_3",
+    "pads.pad_4_light_4",
+    "pads.pad_4_light_5",
+    "pads.pad_5_light_1",
+    "pads.pad_5_light_2",
+    "pads.pad_5_light_3",
+    "pads.pad_5_light_4",
+    "pads.pad_5_light_5",
+    "pads.pad_6_light_1",
+    "pads.pad_6_light_2",
+    "pads.pad_6_light_3",
+    "pads.pad_6_light_4",
+    "pads.pad_6_light_5",
+    "pads.pad_7_light_1",
+    "pads.pad_7_light_2",
+    "pads.pad_7_light_3",
+    "pads.pad_7_light_4",
+    "pads.pad_7_light_5",
+    "pads.pad_8_light_1",
+    "pads.pad_8_light_2",
+    "pads.pad_8_light_3",
+    "pads.pad_8_light_4",
+    "pads.pad_8_light_5"
+   ]
+  },
+  {
+   "id": "encoder_knob",
+   "name": "Encoder knob with 12 finger scoops",
+   "kind": "encoder",
+   "count": 2,
+   "size": {
+    "dia": {"v": 17.2, "c": "photo", "src": "T699+T704", "tol": 0.15, "how": "over the ridges just above the rim"},
+    "h": {"v": 13.27, "c": "photo", "src": "T704+T699+R03", "tol": 0.15, "how": "top ring above the cover"},
+    "top_dia": {"v": 14.5, "c": "photo", "src": "T704+TH", "tol": 0.2, "how": "over the ridges at the upper edge"}
+   },
+   "dims": {
+    "ridge_foot_h": {"v": 3.1, "c": "photo", "src": "T699+T704", "tol": 0.15, "how": "where the ridges leave the coloured rim"},
+    "top_ring_outer_dia": {"v": 13.9, "c": "photo", "src": "T704", "tol": 0.2, "how": "flat ring on the top"},
+    "top_ring_inner_dia": {"v": 10.6, "c": "photo", "src": "T704+TH", "tol": 0.2, "how": "flat ring on the top"},
+    "dish_dia": {"v": 9.3, "c": "photo", "src": "TH+T704", "tol": 0.2, "how": "flat floor of the sunk middle"},
+    "dish_depth": {"v": 0.45, "c": "photo", "src": "T704", "tol": 0.15, "how": "floor below the ring, with a bevel all round"},
+    "scoops": {"v": 12.0, "c": "photo", "src": "TH+R05", "tol": 0, "how": "counted, every 30 degrees"},
+    "scoop_dia": {"v": 3.1, "c": "photo", "src": "TH+T704", "tol": 0.25, "how": "round grooves"},
+    "scoop_foot_h": {"v": 4.4, "c": "photo", "src": "T699+T704", "tol": 0.3, "how": "each groove ends in a small flat ledge"},
+    "scoop_axis_r_top": {"v": 7.96, "c": "photo", "src": "TH", "tol": 0.15, "how": "axis of the groove at the top ring"},
+    "scoop_axis_r_foot": {"v": 9.31, "c": "photo", "src": "T704", "tol": 0.25, "how": "axis of the groove at its ledge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[8.0, 0.9], [8.0, 3.1], [8.6, 3.1], [7.25, 13.02], [7.16, 13.19], [6.93, 13.27], [5.29, 13.27], [4.64, 12.82], [0, 12.82]]},
+     {"cyl": [3.1, 11], "at": [9.31, 0.0, 4.4], "axis": [-1.35, -0.0, 8.9], "cut": true},
+     {"cyl": [3.1, 11], "at": [8.063, 4.655, 4.4], "axis": [-1.169, -0.675, 8.9], "cut": true},
+     {"cyl": [3.1, 11], "at": [4.655, 8.063, 4.4], "axis": [-0.675, -1.169, 8.9], "cut": true},
+     {"cyl": [3.1, 11], "at": [0.0, 9.31, 4.4], "axis": [-0.0, -1.35, 8.9], "cut": true},
+     {"cyl": [3.1, 11], "at": [-4.655, 8.063, 4.4], "axis": [0.675, -1.169, 8.9], "cut": true},
+     {"cyl": [3.1, 11], "at": [-8.063, 4.655, 4.4], "axis": [1.169, -0.675, 8.9], "cut": true},
+     {"cyl": [3.1, 11], "at": [-9.31, 0.0, 4.4], "axis": [1.35, -0.0, 8.9], "cut": true},
+     {"cyl": [3.1, 11], "at": [-8.063, -4.655, 4.4], "axis": [1.169, 0.675, 8.9], "cut": true},
+     {"cyl": [3.1, 11], "at": [-4.655, -8.063, 4.4], "axis": [0.675, 1.169, 8.9], "cut": true},
+     {"cyl": [3.1, 11], "at": [-0.0, -9.31, 4.4], "axis": [0.0, 1.35, 8.9], "cut": true},
+     {"cyl": [3.1, 11], "at": [4.655, -8.063, 4.4], "axis": [-0.675, 1.169, 8.9], "cut": true},
+     {"cyl": [3.1, 11], "at": [8.063, -4.655, 4.4], "axis": [-1.169, 0.675, 8.9], "cut": true}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "T704",
+    "tol": 0.15
+   },
+   "look": {"type": "encoder", "style": "fluted", "cap_color": "#1a1a1e", "body_color": "#1a1a1e"},
+   "material": "plastic",
+   "colour": "#1a1a1e",
+   "finish": "black, satin with a fine grain, no pointer, no print",
+   "detail": [
+    "The ridges between the scoops lie on one straight cone from radius 8.60 at the rim to 7.25 below the top edge.",
+    "Twelve round grooves, slightly leaning with the cone, open at the top and ending in a small ledge 4.4 mm above the cover.",
+    "The top is a flat ring with a shallow dish in it. There is no pointer: the turning position does not matter."
+   ],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "endless": true,
+    "press": true,
+    "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual push way of a small push encoder; not measured"}
+   },
+   "mount": "push fit on the encoder shaft (not seen)",
+   "references": [
+    {
+     "source": "T704",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330704.jpg",
+     "shows": "side and top of the right knob",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "T699",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330699.jpg",
+     "shows": "side of the left knob",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "TH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330689.jpg",
+     "shows": "plan with 12 scoops",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "R12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/12_Reloop_Neon.jpg",
+     "shows": "in the hand",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "R04",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/04_Reloop_Neon.jpg",
+     "shows": "both knobs from the rear",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "QSG",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Reloop_neon_quick_start_guide.pdf",
+     "shows": "places",
+     "found_on": "https://www.reloop.com/reloop-neon",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Turn the profile.", "Cut 12 cylinders of 3.1 mm along the leaning axis from the ledge upward.", "Round the ridge edges by about 0.2 mm."],
+   "unknown": ["shaft", "clicks for each turn", "whether knob and coloured rim are one two-colour moulding"],
+   "standard_part": "encoder_alps_ec11_vertical",
+   "used_for": ["left.trax", "right.loop"]
+  },
+  {
+   "id": "rim_orange",
+   "name": "Coloured rim of the left encoder, orange",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "dia": {"v": 19.74, "c": "photo", "src": "T699+T704", "tol": 0.12, "how": "outer edge; drawn 19.67"},
+    "h": {"v": 3.1, "c": "photo", "src": "T699+T704", "tol": 0.15, "how": "upper edge above the cover"}
+   },
+   "dims": {
+    "foot_h": {"v": 0.9, "c": "photo", "src": "T699+T704", "tol": 0.2, "how": "gap between cover and rim"},
+    "side_h": {"v": 1.7, "c": "photo", "src": "T699+T704", "tol": 0.15, "how": "end of the upright side, then a flat cone up to the ridges"},
+    "inner_dia": {"v": 16.0, "c": "est", "src": null, "tol": 2, "how": "hidden under the knob: only the visible outside is measured"}
+   },
+   "profile": {"kind": "revolve", "rz": [[8.0, 0.9], [9.87, 0.9], [9.87, 1.7], [8.6, 3.1], [8.0, 3.1], [8.0, 0.9]], "base": "top face", "c": "photo", "src": "T699", "tol": 0.15},
+   "look": {"type": "ring"},
+   "material": "solid coloured plastic",
+   "colour": "#d8601a",
+   "finish": "satin; NOT lit: it is just as bright on the unit that is switched off",
+   "detail": ["A flat collar below the knob: upright side 0.8 mm, then a cone that ends under the ridges.", "A dark gap of about 0.9 mm shows between rim and cover."],
+   "references": [
+    {
+     "source": "T699",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330699.jpg",
+     "shows": "side view",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "R04",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/04_Reloop_Neon.jpg",
+     "shows": "both rims, unit switched off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "TH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330689.jpg",
+     "shows": "seen from above",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "RGB",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/neon/detail_smart_colour.jpg",
+     "shows": "maker close-up",
+     "found_on": "https://www.reloop.com/reloop-neon"
+    }
+   ],
+   "build": ["Turn the ring.", "Plain coloured material, no light."],
+   "unknown": ["whether it turns with the knob (it looks like one piece with it)"],
+   "used_for": ["left.trax_rim"]
+  },
+  {
+   "id": "rim_blue",
+   "name": "Coloured rim of the right encoder, blue",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "dia": {"v": 19.74, "c": "photo", "src": "T699+T704", "tol": 0.12, "how": "outer edge; drawn 19.67"},
+    "h": {"v": 3.1, "c": "photo", "src": "T699+T704", "tol": 0.15, "how": "upper edge above the cover"}
+   },
+   "dims": {
+    "foot_h": {"v": 0.9, "c": "photo", "src": "T699+T704", "tol": 0.2, "how": "gap between cover and rim"},
+    "side_h": {"v": 1.7, "c": "photo", "src": "T699+T704", "tol": 0.15, "how": "end of the upright side, then a flat cone up to the ridges"},
+    "inner_dia": {"v": 16.0, "c": "est", "src": null, "tol": 2, "how": "hidden under the knob: only the visible outside is measured"}
+   },
+   "profile": {"kind": "revolve", "rz": [[8.0, 0.9], [9.87, 0.9], [9.87, 1.7], [8.6, 3.1], [8.0, 3.1], [8.0, 0.9]], "base": "top face", "c": "photo", "src": "T704", "tol": 0.15},
+   "look": {"type": "ring"},
+   "material": "solid coloured plastic",
+   "colour": "#0a9dc4",
+   "finish": "satin; NOT lit: it is just as bright on the unit that is switched off",
+   "detail": ["A flat collar below the knob: upright side 0.8 mm, then a cone that ends under the ridges.", "A dark gap of about 0.9 mm shows between rim and cover."],
+   "references": [
+    {
+     "source": "T704",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330704.jpg",
+     "shows": "side view",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "R04",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/04_Reloop_Neon.jpg",
+     "shows": "both rims, unit switched off",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "TH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330689.jpg",
+     "shows": "seen from above",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "RGB",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/neon/detail_smart_colour.jpg",
+     "shows": "maker close-up",
+     "found_on": "https://www.reloop.com/reloop-neon"
+    }
+   ],
+   "build": ["Turn the ring.", "Plain coloured material, no light."],
+   "unknown": ["whether it turns with the knob (it looks like one piece with it)"],
+   "same_as": "rim_orange",
+   "used_for": ["right.loop_rim"]
+  },
+  {
+   "id": "usb_mini_b",
+   "name": "USB socket, mini-B",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.71, "c": "drw", "src": "QSG", "tol": 0.1, "how": "metal shell, wide side up"},
+    "hgt": {"v": 3.86, "c": "drw", "src": "QSG", "tol": 0.1, "how": "metal shell"}
+   },
+   "dims": {
+    "inner_w": {"v": 6.91, "c": "drw", "src": "QSG", "tol": 0.1, "how": "opening"},
+    "inner_h": {"v": 3.07, "c": "drw", "src": "QSG", "tol": 0.1, "how": "opening"},
+    "tongue_w": {"v": 4.61, "c": "drw", "src": "QSG", "tol": 0.15, "how": "insert with the contacts"},
+    "tongue_h": {"v": 1.58, "c": "drw", "src": "QSG", "tol": 0.15, "how": "insert with the contacts"},
+    "narrow_w": {"v": 6.6, "c": "photo", "src": "R03", "tol": 0.2, "how": "lower part of the shell"},
+    "contacts": {"v": 5.0, "c": "photo", "src": "T699", "tol": 0, "how": "counted"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "upright face of the niche; x toward the player, y down, height outward",
+    "c": "drw",
+    "src": "QSG",
+    "tol": 0.15,
+    "solids": [
+     {
+      "xy": [[-3.855, -1.93], [3.855, -1.93], [3.855, -0.42], [3.3, 0.78], [3.3, 1.93], [-3.3, 1.93], [-3.3, 0.78], [-3.855, -0.42]],
+      "holes": [[[-3.455, -1.53], [3.455, -1.53], [3.455, -0.5], [2.9, 0.62], [2.9, 1.53], [-2.9, 1.53], [-2.9, 0.62], [-3.455, -0.5]]],
+      "h": 5.0,
+      "at": [0, 0, -5.0],
+      "colour": "#b4b7bb",
+      "metal": true
+     },
+     {
+      "xy": [[-3.855, -1.93], [3.855, -1.93], [3.855, -0.42], [3.3, 0.78], [3.3, 1.93], [-3.3, 1.93], [-3.3, 0.78], [-3.855, -0.42]],
+      "h": 0.3,
+      "at": [0, 0, -5.3],
+      "colour": "#0b0b0c"
+     },
+     {"box": [4.61, 1.58, 4.0], "r": 0.1, "at": [0, 0.1, -5.0], "colour": "#c9ccd0"},
+     {"box": [0.3, 0.12, 3.6], "at": [-1.6, 0.95, -5.0], "colour": "#c8a24a", "metal": true},
+     {"box": [0.3, 0.12, 3.6], "at": [-0.8, 0.95, -5.0], "colour": "#c8a24a", "metal": true},
+     {"box": [0.3, 0.12, 3.6], "at": [0.0, 0.95, -5.0], "colour": "#c8a24a", "metal": true},
+     {"box": [0.3, 0.12, 3.6], "at": [0.8, 0.95, -5.0], "colour": "#c8a24a", "metal": true},
+     {"box": [0.3, 0.12, 3.6], "at": [1.6, 0.95, -5.0], "colour": "#c8a24a", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_mini_b"},
+   "material": "metal shell, light plastic insert, five gilt contacts",
+   "colour": "#b4b7bb",
+   "finish": "bright shell",
+   "detail": [
+    "The shell is wide above and narrower below (the usual mini-B outline) and ends flush with the upright face of the niche.",
+    "On the shop's unit both sockets and their words sit about 0.6 mm nearer the rear; the review unit agrees with the drawing."
+   ],
+   "references": [
+    {
+     "source": "QSG",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Reloop_neon_quick_start_guide.pdf",
+     "shows": "shell, opening and insert",
+     "found_on": "https://www.reloop.com/reloop-neon",
+     "pdf_page": 3
+    },
+    {
+     "source": "R03",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/03_Reloop_Neon.jpg",
+     "shows": "straight view",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "T699",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330699.jpg",
+     "shows": "close-up from above",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "GCL",
+     "url": "https://media.guitarcenter.com/is/image/MMGS7/J26880000000000-04-2000x2000.jpg",
+     "shows": "with plug",
+     "found_on": "https://www.guitarcenter.com/Reloop/Neon-USB-Pad-Controller-1413211460751.gc"
+    }
+   ],
+   "build": ["Shell as a thin tube with the outline, insert in the middle, dark behind it."],
+   "unknown": ["how deep the socket is"],
+   "used_for": ["left_wall.usb"]
+  },
+  {
+   "id": "link_jack",
+   "name": "LINK socket, 3.5 mm jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.76, "c": "drw", "src": "QSG", "tol": 0.15, "how": "round nose; 5.8 to 6.0 on the photos"},
+    "protrude": {"v": 0.55, "c": "photo", "src": "T699+R03", "tol": 0.2, "how": "the nose stands out of the niche face"}
+   },
+   "dims": {
+    "bore_dia": {"v": 3.46, "c": "drw", "src": "QSG", "tol": 0.1, "how": "hole for the plug"},
+    "case_hole_dia": {"v": 7.3, "c": "photo", "src": "R03+T699", "tol": 0.15, "how": "dark ring gap round the nose"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "upright face of the niche",
+    "c": "drw",
+    "src": "QSG",
+    "tol": 0.15,
+    "solids": [
+     {"rz": [[1.73, -5.0], [2.88, -5.0], [2.88, 0.45], [2.78, 0.55], [1.85, 0.55], [1.73, 0.43], [1.73, -5.0]], "colour": "#17171a"},
+     {"cyl": [7.2, 0.3], "at": [0, 0, -5.4], "colour": "#060607"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "black plastic nose, metal springs inside",
+   "colour": "#17171a",
+   "finish": "satin",
+   "detail": ["Plain round nose without nut or thread in a hole of 7.3 mm, so a dark ring 0.7 mm wide shows round it."],
+   "references": [
+    {
+     "source": "QSG",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-Reloop_neon_quick_start_guide.pdf",
+     "shows": "nose and hole",
+     "found_on": "https://www.reloop.com/reloop-neon",
+     "pdf_page": 3
+    },
+    {
+     "source": "R03",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/03_Reloop_Neon.jpg",
+     "shows": "straight view",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "T699",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330699.jpg",
+     "shows": "close-up from above",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "GCL",
+     "url": "https://media.guitarcenter.com/is/image/MMGS7/J26880000000000-04-2000x2000.jpg",
+     "shows": "with plug",
+     "found_on": "https://www.guitarcenter.com/Reloop/Neon-USB-Pad-Controller-1413211460751.gc"
+    }
+   ],
+   "build": ["Turn the ring, dark behind it."],
+   "unknown": ["depth"],
+   "standard_part": "jack_3_5_plain_samesky_sj1_353",
+   "used_for": ["left_wall.link"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Lock slot (Kensington)",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 6.95, "c": "photo", "src": "R04+T684", "tol": 0.15, "how": "opening"},
+    "hgt": {"v": 3.3, "c": "photo", "src": "R04+T684", "tol": 0.15, "how": "opening"},
+    "recess": {"v": 3.0, "c": "est", "src": null, "tol": 2, "how": "dark inside on every photo; the depth of a lock slot is not visible"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [6.9, 3.2, 0.2], "at": [0, 0, -3.2], "colour": "#050506"}], "base": "leaning rear wall", "c": "photo", "src": "R04", "tol": 0.2},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the plastic wall",
+   "colour": "#050506",
+   "finish": "dark hole with sharp edges",
+   "detail": ["A plain slot straight in the wall, no metal plate to be seen."],
+   "references": [
+    {
+     "source": "R04",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/04_Reloop_Neon.jpg",
+     "shows": "opening and place",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "T684",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10330684.jpg",
+     "shows": "opening and place, second unit",
+     "found_on": "https://www.thomann.de/be/reloop_neon.htm"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232520_Reloop_BA.jpg",
+     "shows": "maker picture",
+     "found_on": "https://www.reloop.com/reloop-neon"
+    }
+   ],
+   "build": ["Cut it through the rear wall; leave it dark behind."],
+   "unknown": ["what is behind it"],
+   "standard_part": "kensington_slot",
+   "used_for": ["rear_wall.lock"]
+  },
+  {
+   "id": "link_cable",
+   "name": "Link cable with two 3.5 mm plugs (in the box)",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "dia": {"v": 2.9, "c": "photo", "src": "AB2+CABLES", "tol": 0.4, "how": "cable"},
+    "h": {"v": 60.0, "c": "est", "src": null, "tol": 60, "how": "only a short piece is shown here; the length is not published"}
+   },
+   "dims": {
+    "plug_body_len": {"v": 14.8, "c": "photo", "src": "AB2", "tol": 1.2, "how": "from the wall to the ribbed end"},
+    "plug_body_w": {"v": 6.5, "c": "photo", "src": "AB2", "tol": 0.8, "how": "6 to 7"},
+    "strain_relief_len": {"v": 11.5, "c": "photo", "src": "AB2", "tol": 1.2, "how": "ribbed end"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "lies on its side; x from the plug tip to the cable",
+    "c": "photo",
+    "src": "AB2",
+    "tol": 1.0,
+    "solids": [
+     {"cyl": [3.5, 14.0], "at": [-14, 0, 3.3], "axis": [1, 0, 0], "colour": "#c4c6c9", "metal": true},
+     {"cyl": [6.5, 14.8], "at": [0, 0, 3.3], "axis": [1, 0, 0]},
+     {"cyl": [4.4, 11.5], "at": [14.8, 0, 3.3], "axis": [1, 0, 0]},
+     {"path": [[26.3, 0, 3.3], [40, 0, 2.2], [60, 4, 1.5]], "dia": 2.9}
+    ]
+   },
+   "look": {"type": "other"},
+   "material": "black PVC, metal plug",
+   "colour": "#141416",
+   "finish": "matt, plug body with a diamond-shaped grip, ribbed strain relief",
+   "detail": ["Both ends are the same."],
+   "references": [
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232520_Reloop_AB2.jpg",
+     "shows": "both plugs and the cable",
+     "found_on": "https://www.reloop.com/reloop-neon"
+    },
+    {
+     "source": "CABLES",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/neon/highlight.jpg",
+     "shows": "both plugs",
+     "found_on": "https://www.reloop.com/reloop-neon"
+    },
+    {"source": "SPEC", "url": "https://www.reloop.com/reloop-neon", "shows": "3.5 mm link cable in the box"}
+   ],
+   "build": ["Plug, grip body, ribbed end, cable. Loose piece: left off in the normal view."],
+   "unknown": ["length"],
+   "used_for": ["box.link_cable"]
+  },
+  {
+   "id": "usb_cable",
+   "name": "USB cable, two A plugs to one mini-B plug (in the box)",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "dia": {"v": 3.5, "c": "photo", "src": "R09+R10", "tol": 0.8, "how": "cable at the plug"},
+    "h": {"v": 60.0, "c": "est", "src": null, "tol": 60, "how": "only a short piece is shown here; the length is not published"}
+   },
+   "dims": {
+    "plug_w": {"v": 6.8, "c": "drw", "src": "QSG", "tol": 0.2, "how": "fits the drawn opening of the socket (6.91)"},
+    "plug_h": {"v": 3.0, "c": "drw", "src": "QSG", "tol": 0.2, "how": "fits the drawn opening of the socket (3.07)"},
+    "body_len": {"v": 20.0, "c": "photo", "src": "R10", "tol": 4, "how": "moulded body behind the plug"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "lies on its side; x from the plug tip to the cable",
+    "c": "photo",
+    "src": "R10",
+    "tol": 3.0,
+    "solids": [
+     {"box": [6.0, 6.8, 3.0], "at": [-3.0, 0, 2.5], "colour": "#b4b7bb", "metal": true},
+     {"box": [20, 10.5, 7.5], "r": 1.5, "bevel": 1.0, "at": [10, 0, 0.3]},
+     {"path": [[20, 0, 4.0], [40, 0, 2.5], [60, -4, 1.8]], "dia": 3.5}
+    ]
+   },
+   "look": {"type": "other"},
+   "material": "black PVC, metal plugs",
+   "colour": "#141416",
+   "finish": "matt",
+   "detail": ["The other end splits into two USB-A plugs (review: a double-A to mini-B cable)."],
+   "references": [
+    {"source": "BON", "url": "https://www.bonedo.de/artikel/reloop-neon-test/", "shows": "double-A to mini-B cable"},
+    {
+     "source": "R10",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/10_Reloop_Neon_Hotcues.jpg",
+     "shows": "plugged in",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "R09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/09_Reloop_Neon_Slicer.jpg",
+     "shows": "plugged in",
+     "found_on": "https://www.bonedo.de/artikel/reloop-neon-test/"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232520_Reloop_AB2.jpg",
+     "shows": "maker picture",
+     "found_on": "https://www.reloop.com/reloop-neon"
+    }
+   ],
+   "build": ["Loose piece: left off in the normal view."],
+   "unknown": ["length", "shape of the plug bodies in detail"],
+   "used_for": ["box.usb_cable"]
+  }
+ ]
+}

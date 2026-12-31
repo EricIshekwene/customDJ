@@ -1,6 +1,6 @@
 """DJ TechTools Midi Fighter 3D packet. Run it from the packet folder:
-     python3 tools/packet.py
-It needs the private raw folder $RAW_ROOT/djtechtools-midi-fighter-3d/ (see fetch.py of the kit).
+     /home/user/envs/measure/bin/python tools/packet.py
+It needs the private raw folder /home/user/raw/djtechtools-midi-fighter-3d/ (see fetch.py of the kit).
 
 Directions: the 16 arcade buttons are up, the four long bank keys are at the REAR edge, the USB socket is in the FRONT wall (this is how
 the maker's top picture shows the unit). x = 0 at the left end, y = 0 at the rear wall, z = 0 on the desk, all in mm.
@@ -9,12 +9,12 @@ the circuit board gives, checked on the 27.2 mm Sanwa ring and the 12.0 x 10.9 m
 
 import math, os, sys
 
-KIT = os.environ.get("MEASURE_KIT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../tools/kit")
+KIT = os.environ.get("MEASURE_KIT", "/home/user/measure-kit")
 sys.path.insert(0, KIT)
 from kit import *
 
 ID = "djtechtools-midi-fighter-3d"
-P = Packet(ID, raw=os.environ.get("RAW") or os.path.join(os.environ.get("RAW_ROOT", "raw"), ID), kit=KIT)
+P = Packet(ID, raw=os.environ.get("RAW", f"/home/user/raw/{ID}"), kit=KIT)
 
 # ---- 1. sources ------------------------------------------------------------------------------------------------------------------
 P.source(

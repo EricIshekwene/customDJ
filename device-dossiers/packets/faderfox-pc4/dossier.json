@@ -1,0 +1,1883 @@
+{
+ "schema_version": "1.2",
+ "id": "faderfox-pc4",
+ "generated": "2026-12-31",
+ "identity": {
+  "brand": "Faderfox",
+  "model": "PC4",
+  "maker": "Faderfox (Germany)",
+  "category": "controller",
+  "decks": 0,
+  "mixer_channels": 0,
+  "year_released": null,
+  "status": "current",
+  "colours": ["black"]
+ },
+ "coordinate_system": {
+  "units": "mm",
+  "top": "origin at the rear-left corner of the top face seen from above; x right, y toward the player",
+  "heights": "the top face slopes: body.top_profile gives its height above the desk at every y. x and y of a control are its foot on that face in plan (seen from straight above); it leans with the face, and h counts square to it. z is above the desk",
+  "front": "x as on the top, z up from the desk",
+  "rear": "x as on the top (x_rear_view counts from the viewer's left)",
+  "ends": "y as on the top, z up from the desk"
+ },
+ "confidence_tags": {
+  "pub": "stated by the maker",
+  "drw": "measured on the maker's to-scale vector drawing",
+  "3p": "stated by a third party",
+  "photo": "measured on a photo or render scaled by a published size",
+  "est": "estimate",
+  "mem": "not checked"
+ },
+ "body": {
+  "published": {
+   "width_mm": {"v": 105.0, "c": "pub", "src": "MANUAL"},
+   "depth_mm": {"v": 180.0, "c": "pub", "src": "MANUAL"},
+   "height_mm": {"v": 70.0, "c": "pub", "src": "MANUAL", "how": "with knobs"},
+   "weight_kg": {"v": 0.35, "c": "pub", "src": "MANUAL"}
+  },
+  "measured": {
+   "top_face_width_mm": {"v": 106.0, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "over the seam, the widest place"},
+   "top_face_depth_mm": {"v": 177.74, "c": "drw", "src": "CASE_D", "tol": 0.3, "how": "in plan, rearmost point of the heel to the front of the nose"},
+   "top_face_above_desk_mm": {"v": 57.73, "c": "drw", "src": "CASE_D+TOP", "tol": 0.3, "how": "face of the metal plate drawn on to y = 0"},
+   "lean_deg": {"v": 10.94, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "line through the faces of the front and rear feet; the boss faces themselves are drawn at 11.0"},
+   "length_along_face_mm": {"v": 176.02, "c": "drw", "src": "CASE_D", "tol": 0.2},
+   "depth_square_to_face_mm": {"v": 54.4, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "rim to the lowest edge of the rear boss"},
+   "highest_point_above_desk_mm": {"v": 70.76, "c": "photo", "src": "SIDE+CASE_D", "tol": 0.4, "how": "top of the rear knobs"},
+   "width_at_the_rim_mm": {"v": 105.0, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "the two sides lean out by 2.5 degrees going down to the seam"}
+  },
+  "silhouette_top": {"shape": "rounded_rect", "corner_radius_mm": {"v": 2.0, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "corners of the case seen from above"}},
+  "feet": {
+   "height_mm": {"v": 1.1, "c": "photo", "src": "EC4_LEFT+EC4_RIGHT+EC4_REAR", "tol": 0.4, "how": "rubber foot below its boss"},
+   "count": 4,
+   "dia_mm": 8,
+   "centres_mm": null
+  },
+  "engine": {
+   "body_color": "#17181a",
+   "face_color": "#17181a",
+   "top_color": "#141517",
+   "legend_color": "#e6e8ea",
+   "top_roughness": 0.38,
+   "top_metalness": 0.5,
+   "top_tilt": {"rear_z": 57.73, "front_z": 23.37}
+  },
+  "top_profile": {
+   "points": [[0.0, 57.73], [177.74, 23.37]],
+   "lean_deg": [10.94],
+   "c": "drw",
+   "src": "CASE_D+TOP",
+   "tol": 0.3,
+   "note": "face of the metal plate, drawn on over the whole depth of the case: [y, z], y in plan from the rearmost point (the heel), z above the desk; the plate itself runs from y 10.9 to 167.8"
+  }
+ },
+ "materials": [
+  {"part": "case", "material": "ABS (enclosure maker's data)", "finish": "fine leather-like grain on all sides, satin", "color": "#17181a", "src": "CASE_C+TOP"},
+  {
+   "part": "top plate",
+   "material": "aluminium sheet, black (anodised or painted)",
+   "finish": "very fine brushed lines from front to back, satin, white print",
+   "color": "#141517",
+   "src": "TOP+FRONT"
+  },
+  {"part": "knobs", "material": "soft rubber", "finish": "matt, dust sticks to it", "color": "#1b1c1e", "src": "FRONT+KNOBS"}
+ ],
+ "specs": {
+  "power": "USB bus power, less than 500 mW, no switch",
+  "weight_kg": {"v": 0.35, "c": "pub", "src": "MANUAL"},
+  "pots": "24 pots with rubber knobs, 7 bit",
+  "keys": "2 shift keys",
+  "lamps": "red Data LED (blinks with the data), yellow Sys LED (system mode)",
+  "enclosure": "BOPLA BOPULT BP 810, order no. 45810000, 106 x 176 x 54.4"
+ },
+ "io": [
+  {"panel": "rear", "what": "3.5 mm jack: MIDI out", "count": 1},
+  {"panel": "rear", "what": "3.5 mm jack: MIDI in", "count": 1},
+  {"panel": "rear", "what": "USB type B, turned by 90 degrees", "count": 1}
+ ],
+ "top_panel": {
+  "size_mm": [106.0, 177.74],
+  "controls": [
+   {
+    "id": "pot.1",
+    "part": "knob",
+    "section": "row_1",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 1",
+    "x": 14.0,
+    "y": 26.88,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "1",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 1",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.2",
+    "part": "knob",
+    "section": "row_1",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 2",
+    "x": 40.0,
+    "y": 26.88,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "2",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 2",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.3",
+    "part": "knob",
+    "section": "row_1",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 3",
+    "x": 66.0,
+    "y": 26.88,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "3",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 3",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.4",
+    "part": "knob",
+    "section": "row_1",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 4",
+    "x": 92.0,
+    "y": 26.88,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "4",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 4",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.5",
+    "part": "knob",
+    "section": "row_2",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 5",
+    "x": 14.0,
+    "y": 51.67,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "5",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 5",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.6",
+    "part": "knob",
+    "section": "row_2",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 6",
+    "x": 40.0,
+    "y": 51.67,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "6",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 6",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.7",
+    "part": "knob",
+    "section": "row_2",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 7",
+    "x": 66.0,
+    "y": 51.67,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "7",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 7",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.8",
+    "part": "knob",
+    "section": "row_2",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 8",
+    "x": 92.0,
+    "y": 51.67,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "8",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 8",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.9",
+    "part": "knob",
+    "section": "row_3",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 9",
+    "x": 14.0,
+    "y": 76.46,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "9",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 9",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.10",
+    "part": "knob",
+    "section": "row_3",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 10",
+    "x": 40.0,
+    "y": 76.46,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "10",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 10",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.11",
+    "part": "knob",
+    "section": "row_3",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 11",
+    "x": 66.0,
+    "y": 76.46,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "11",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 11",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.12",
+    "part": "knob",
+    "section": "row_3",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 12",
+    "x": 92.0,
+    "y": 76.46,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "12",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 12",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.13",
+    "part": "knob",
+    "section": "row_4",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 13",
+    "x": 14.0,
+    "y": 101.25,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "13",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 13",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.14",
+    "part": "knob",
+    "section": "row_4",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 14",
+    "x": 40.0,
+    "y": 101.25,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "14",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 14",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.15",
+    "part": "knob",
+    "section": "row_4",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 15",
+    "x": 66.0,
+    "y": 101.25,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "15",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 15",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.16",
+    "part": "knob",
+    "section": "row_4",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 16",
+    "x": 92.0,
+    "y": 101.25,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "16",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 16",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.17",
+    "part": "knob",
+    "section": "row_5",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 17",
+    "x": 14.0,
+    "y": 126.04,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "17",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 17",
+    "sublabel": "USB→Midi",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.18",
+    "part": "knob",
+    "section": "row_5",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 18",
+    "x": 40.0,
+    "y": 126.04,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "18",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 18",
+    "sublabel": "Midi→Midi",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.19",
+    "part": "knob",
+    "section": "row_5",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 19",
+    "x": 66.0,
+    "y": 126.04,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "19",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 19",
+    "sublabel": "Midi→USB",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.20",
+    "part": "knob",
+    "section": "row_5",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 20",
+    "x": 92.0,
+    "y": 126.04,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "20",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 20",
+    "sublabel": "Pot mode",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.21",
+    "part": "knob",
+    "section": "row_6",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 21",
+    "x": 14.0,
+    "y": 150.84,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "21",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 21",
+    "sublabel": "Clear",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.22",
+    "part": "knob",
+    "section": "row_6",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 22",
+    "x": 40.0,
+    "y": 150.84,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "22",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 22",
+    "sublabel": "Reset",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.23",
+    "part": "knob",
+    "section": "row_6",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 23",
+    "x": 66.0,
+    "y": 150.84,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "23",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 23",
+    "sublabel": "Send curr.",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "pot.24",
+    "part": "knob",
+    "section": "row_6",
+    "surface": "top",
+    "type": "knob",
+    "name": "Pot 24",
+    "x": 92.0,
+    "y": 150.84,
+    "dia": 12.5,
+    "h": 18.18,
+    "style": "pointer",
+    "cap_color": "#1b1c1e",
+    "body_color": "#1b1c1e",
+    "pointer_color": "#f2f3f3",
+    "label": "24",
+    "scale": {"marks": 13, "from_deg": -135, "to_deg": 135, "note": "see the printed ticks"},
+    "manual_ref": "pot 24",
+    "sublabel": "Send all",
+    "motion": {"kind": "rotate", "axis": "z", "range_deg": 270.0},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.08, "size": 0.2, "h": 0.2}},
+    "src": "TOP+MAKER_TOP"
+   },
+   {
+    "id": "shift.left",
+    "part": "shift_key",
+    "section": "shift",
+    "surface": "top",
+    "type": "button",
+    "name": "Left shift key",
+    "x": 27.0,
+    "y": 161.12,
+    "dia": 9.2,
+    "h": 2.4,
+    "style": "round",
+    "cap_color": "#1c1d1f",
+    "label": "Setting",
+    "sublabel": "Shift",
+    "manual_ref": "left shift key",
+    "profile_rz": [[4.6, -1.5], [4.6, 2.0], [4.48, 2.28], [4.2, 2.4], [0.01, 2.4]],
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.4},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.15, "size": 0.15, "h": 0.4}},
+    "src": "TOP"
+   },
+   {
+    "id": "shift.right",
+    "part": "shift_key",
+    "section": "shift",
+    "surface": "top",
+    "type": "button",
+    "name": "Right shift key",
+    "x": 79.0,
+    "y": 161.12,
+    "dia": 9.2,
+    "h": 2.4,
+    "style": "round",
+    "cap_color": "#1c1d1f",
+    "label": "Assign",
+    "sublabel": "Shift",
+    "manual_ref": "right shift key",
+    "profile_rz": [[4.6, -1.5], [4.6, 2.0], [4.48, 2.28], [4.2, 2.4], [0.01, 2.4]],
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.4},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.15, "size": 0.15, "h": 0.4}},
+    "src": "TOP"
+   },
+   {
+    "id": "led.data",
+    "part": "led_data",
+    "section": "lamps",
+    "surface": "top",
+    "type": "led",
+    "name": "Data lamp",
+    "x": 53.0,
+    "y": 14.14,
+    "dia": 3.0,
+    "h": 1.62,
+    "light": "#ff2a1a",
+    "cap_color": "#5a1014",
+    "label": "Data",
+    "manual_ref": "Data-LED",
+    "profile_rz": [[1.5, -4.0], [1.5, 0.2], [1.42, 0.62], [1.2, 1.05], [0.85, 1.38], [0.45, 1.56], [0.01, 1.62]],
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.1, "size": 0.2, "h": 0.4}},
+    "src": "TOP"
+   },
+   {
+    "id": "led.sys",
+    "part": "led_sys",
+    "section": "lamps",
+    "surface": "top",
+    "type": "led",
+    "name": "Sys lamp",
+    "x": 53.0,
+    "y": 161.89,
+    "dia": 3.0,
+    "h": 1.62,
+    "light": "#ffd21a",
+    "cap_color": "#8f8a14",
+    "label": "Sys",
+    "manual_ref": "sys-LED",
+    "profile_rz": [[1.5, -4.0], [1.5, 0.2], [1.42, 0.62], [1.2, 1.05], [0.85, 1.38], [0.45, 1.56], [0.01, 1.62]],
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.1, "size": 0.2, "h": 0.4}},
+    "src": "TOP"
+   }
+  ],
+  "panels_and_prints": [
+   {
+    "kind": "printed_ticks",
+    "rect": [4.77, 17.651, 23.23, 33.481],
+    "src": "TOP",
+    "centre": [14.0, 26.881],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475], [90.0, 0.475],
+     [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_line",
+    "rect": [5.272, 26.643, 7.428, 27.119],
+    "src": "TOP",
+    "points": [[5.51, 26.881], [7.19, 26.881]],
+    "line_mm": 0.475,
+    "color": "#e6e8ea",
+    "what": "scale line, shorter because the frame stands there"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [12.12, 33.869, 15.88, 37.565],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [14.0, 33.989], [14.456, 34.048], [14.88, 34.221], [15.245, 34.495], [15.524, 34.853], [15.7, 35.27], [15.76, 35.717], [15.7, 36.165], [15.524, 36.581],
+     [15.245, 36.939], [14.88, 37.214], [14.456, 37.386], [14.0, 37.445], [13.544, 37.386], [13.12, 37.214], [12.755, 36.939], [12.476, 36.581], [12.3, 36.165],
+     [12.24, 35.717], [12.3, 35.27], [12.476, 34.853], [12.755, 34.495], [13.12, 34.221], [13.544, 34.048], [14.0, 33.989]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "1", "rect": [13.38, 34.883, 14.62, 36.552], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [30.77, 17.651, 49.23, 33.481],
+    "src": "TOP",
+    "centre": [40.0, 26.881],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [90.0, 0.475], [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [38.12, 33.869, 41.88, 37.565],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [40.0, 33.989], [40.456, 34.048], [40.88, 34.221], [41.245, 34.495], [41.524, 34.853], [41.7, 35.27], [41.76, 35.717], [41.7, 36.165], [41.524, 36.581],
+     [41.245, 36.939], [40.88, 37.214], [40.456, 37.386], [40.0, 37.445], [39.544, 37.386], [39.12, 37.214], [38.755, 36.939], [38.476, 36.581], [38.3, 36.165],
+     [38.24, 35.717], [38.3, 35.27], [38.476, 34.853], [38.755, 34.495], [39.12, 34.221], [39.544, 34.048], [40.0, 33.989]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "2", "rect": [39.38, 34.883, 40.62, 36.552], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [56.77, 17.651, 75.23, 33.481],
+    "src": "TOP",
+    "centre": [66.0, 26.881],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [90.0, 0.475], [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [64.12, 33.869, 67.88, 37.565],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [66.0, 33.989], [66.456, 34.048], [66.88, 34.221], [67.245, 34.495], [67.524, 34.853], [67.7, 35.27], [67.76, 35.717], [67.7, 36.165], [67.524, 36.581],
+     [67.245, 36.939], [66.88, 37.214], [66.456, 37.386], [66.0, 37.445], [65.544, 37.386], [65.12, 37.214], [64.755, 36.939], [64.476, 36.581], [64.3, 36.165],
+     [64.24, 35.717], [64.3, 35.27], [64.476, 34.853], [64.755, 34.495], [65.12, 34.221], [65.544, 34.048], [66.0, 33.989]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "3", "rect": [65.38, 34.883, 66.62, 36.552], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [82.77, 17.651, 101.23, 33.481],
+    "src": "TOP",
+    "centre": [92.0, 26.881],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_line",
+    "rect": [98.543, 26.643, 100.837, 27.119],
+    "src": "TOP",
+    "points": [[98.78, 26.881], [100.6, 26.881]],
+    "line_mm": 0.475,
+    "color": "#e6e8ea",
+    "what": "scale line, shorter because the frame stands there"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [90.12, 33.869, 93.88, 37.565],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [92.0, 33.989], [92.456, 34.048], [92.88, 34.221], [93.245, 34.495], [93.524, 34.853], [93.7, 35.27], [93.76, 35.717], [93.7, 36.165], [93.524, 36.581],
+     [93.245, 36.939], [92.88, 37.214], [92.456, 37.386], [92.0, 37.445], [91.544, 37.386], [91.12, 37.214], [90.755, 36.939], [90.476, 36.581], [90.3, 36.165],
+     [90.24, 35.717], [90.3, 35.27], [90.476, 34.853], [90.755, 34.495], [91.12, 34.221], [91.544, 34.048], [92.0, 33.989]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "4", "rect": [91.38, 34.883, 92.62, 36.552], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [4.77, 42.442, 23.23, 58.272],
+    "src": "TOP",
+    "centre": [14.0, 51.672],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475], [90.0, 0.475],
+     [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_line",
+    "rect": [5.272, 51.434, 7.428, 51.909],
+    "src": "TOP",
+    "points": [[5.51, 51.672], [7.19, 51.672]],
+    "line_mm": 0.475,
+    "color": "#e6e8ea",
+    "what": "scale line, shorter because the frame stands there"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [12.12, 58.66, 15.88, 62.356],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [14.0, 58.78], [14.456, 58.839], [14.88, 59.012], [15.245, 59.286], [15.524, 59.644], [15.7, 60.061], [15.76, 60.508], [15.7, 60.955], [15.524, 61.372], [15.245, 61.73],
+     [14.88, 62.005], [14.456, 62.177], [14.0, 62.236], [13.544, 62.177], [13.12, 62.005], [12.755, 61.73], [12.476, 61.372], [12.3, 60.955], [12.24, 60.508], [12.3, 60.061],
+     [12.476, 59.644], [12.755, 59.286], [13.12, 59.012], [13.544, 58.839], [14.0, 58.78]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "5", "rect": [13.38, 59.674, 14.62, 61.343], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [30.77, 42.442, 49.23, 58.272],
+    "src": "TOP",
+    "centre": [40.0, 51.672],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [90.0, 0.475], [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [38.12, 58.66, 41.88, 62.356],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [40.0, 58.78], [40.456, 58.839], [40.88, 59.012], [41.245, 59.286], [41.524, 59.644], [41.7, 60.061], [41.76, 60.508], [41.7, 60.955], [41.524, 61.372], [41.245, 61.73],
+     [40.88, 62.005], [40.456, 62.177], [40.0, 62.236], [39.544, 62.177], [39.12, 62.005], [38.755, 61.73], [38.476, 61.372], [38.3, 60.955], [38.24, 60.508], [38.3, 60.061],
+     [38.476, 59.644], [38.755, 59.286], [39.12, 59.012], [39.544, 58.839], [40.0, 58.78]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "6", "rect": [39.38, 59.674, 40.62, 61.343], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [56.77, 42.442, 75.23, 58.272],
+    "src": "TOP",
+    "centre": [66.0, 51.672],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [90.0, 0.475], [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [64.12, 58.66, 67.88, 62.356],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [66.0, 58.78], [66.456, 58.839], [66.88, 59.012], [67.245, 59.286], [67.524, 59.644], [67.7, 60.061], [67.76, 60.508], [67.7, 60.955], [67.524, 61.372], [67.245, 61.73],
+     [66.88, 62.005], [66.456, 62.177], [66.0, 62.236], [65.544, 62.177], [65.12, 62.005], [64.755, 61.73], [64.476, 61.372], [64.3, 60.955], [64.24, 60.508], [64.3, 60.061],
+     [64.476, 59.644], [64.755, 59.286], [65.12, 59.012], [65.544, 58.839], [66.0, 58.78]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "7", "rect": [65.38, 59.674, 66.62, 61.343], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [82.77, 42.442, 101.23, 58.272],
+    "src": "TOP",
+    "centre": [92.0, 51.672],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_line",
+    "rect": [98.543, 51.434, 100.837, 51.909],
+    "src": "TOP",
+    "points": [[98.78, 51.672], [100.6, 51.672]],
+    "line_mm": 0.475,
+    "color": "#e6e8ea",
+    "what": "scale line, shorter because the frame stands there"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [90.12, 58.66, 93.88, 62.356],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [92.0, 58.78], [92.456, 58.839], [92.88, 59.012], [93.245, 59.286], [93.524, 59.644], [93.7, 60.061], [93.76, 60.508], [93.7, 60.955], [93.524, 61.372], [93.245, 61.73],
+     [92.88, 62.005], [92.456, 62.177], [92.0, 62.236], [91.544, 62.177], [91.12, 62.005], [90.755, 61.73], [90.476, 61.372], [90.3, 60.955], [90.24, 60.508], [90.3, 60.061],
+     [90.476, 59.644], [90.755, 59.286], [91.12, 59.012], [91.544, 58.839], [92.0, 58.78]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "8", "rect": [91.38, 59.674, 92.62, 61.343], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [4.77, 67.233, 23.23, 83.063],
+    "src": "TOP",
+    "centre": [14.0, 76.463],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475], [90.0, 0.475],
+     [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_line",
+    "rect": [5.272, 76.225, 7.428, 76.7],
+    "src": "TOP",
+    "points": [[5.51, 76.463], [7.19, 76.463]],
+    "line_mm": 0.475,
+    "color": "#e6e8ea",
+    "what": "scale line, shorter because the frame stands there"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [12.12, 83.451, 15.88, 87.147],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [14.0, 83.571], [14.456, 83.63], [14.88, 83.803], [15.245, 84.077], [15.524, 84.435], [15.7, 84.852], [15.76, 85.299], [15.7, 85.746], [15.524, 86.163],
+     [15.245, 86.521], [14.88, 86.796], [14.456, 86.968], [14.0, 87.027], [13.544, 86.968], [13.12, 86.796], [12.755, 86.521], [12.476, 86.163], [12.3, 85.746],
+     [12.24, 85.299], [12.3, 84.852], [12.476, 84.435], [12.755, 84.077], [13.12, 83.803], [13.544, 83.63], [14.0, 83.571]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "9", "rect": [13.38, 84.465, 14.62, 86.134], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [30.77, 67.233, 49.23, 83.063],
+    "src": "TOP",
+    "centre": [40.0, 76.463],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [90.0, 0.475], [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [38.12, 83.451, 41.88, 87.147],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [40.0, 83.571], [40.456, 83.63], [40.88, 83.803], [41.245, 84.077], [41.524, 84.435], [41.7, 84.852], [41.76, 85.299], [41.7, 85.746], [41.524, 86.163],
+     [41.245, 86.521], [40.88, 86.796], [40.456, 86.968], [40.0, 87.027], [39.544, 86.968], [39.12, 86.796], [38.755, 86.521], [38.476, 86.163], [38.3, 85.746],
+     [38.24, 85.299], [38.3, 84.852], [38.476, 84.435], [38.755, 84.077], [39.12, 83.803], [39.544, 83.63], [40.0, 83.571]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "10", "rect": [38.95, 84.465, 41.05, 86.134], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [56.77, 67.233, 75.23, 83.063],
+    "src": "TOP",
+    "centre": [66.0, 76.463],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [90.0, 0.475], [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [64.12, 83.451, 67.88, 87.147],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [66.0, 83.571], [66.456, 83.63], [66.88, 83.803], [67.245, 84.077], [67.524, 84.435], [67.7, 84.852], [67.76, 85.299], [67.7, 85.746], [67.524, 86.163],
+     [67.245, 86.521], [66.88, 86.796], [66.456, 86.968], [66.0, 87.027], [65.544, 86.968], [65.12, 86.796], [64.755, 86.521], [64.476, 86.163], [64.3, 85.746],
+     [64.24, 85.299], [64.3, 84.852], [64.476, 84.435], [64.755, 84.077], [65.12, 83.803], [65.544, 83.63], [66.0, 83.571]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "11", "rect": [64.95, 84.465, 67.05, 86.134], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [82.77, 67.233, 101.23, 83.063],
+    "src": "TOP",
+    "centre": [92.0, 76.463],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_line",
+    "rect": [98.543, 76.225, 100.837, 76.7],
+    "src": "TOP",
+    "points": [[98.78, 76.463], [100.6, 76.463]],
+    "line_mm": 0.475,
+    "color": "#e6e8ea",
+    "what": "scale line, shorter because the frame stands there"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [90.12, 83.451, 93.88, 87.147],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [92.0, 83.571], [92.456, 83.63], [92.88, 83.803], [93.245, 84.077], [93.524, 84.435], [93.7, 84.852], [93.76, 85.299], [93.7, 85.746], [93.524, 86.163],
+     [93.245, 86.521], [92.88, 86.796], [92.456, 86.968], [92.0, 87.027], [91.544, 86.968], [91.12, 86.796], [90.755, 86.521], [90.476, 86.163], [90.3, 85.746],
+     [90.24, 85.299], [90.3, 84.852], [90.476, 84.435], [90.755, 84.077], [91.12, 83.803], [91.544, 83.63], [92.0, 83.571]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "12", "rect": [90.95, 84.465, 93.05, 86.134], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [4.77, 92.024, 23.23, 107.854],
+    "src": "TOP",
+    "centre": [14.0, 101.254],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475], [90.0, 0.475],
+     [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_line",
+    "rect": [5.272, 101.017, 7.428, 101.492],
+    "src": "TOP",
+    "points": [[5.51, 101.254], [7.19, 101.254]],
+    "line_mm": 0.475,
+    "color": "#e6e8ea",
+    "what": "scale line, shorter because the frame stands there"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [12.12, 108.242, 15.88, 111.938],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [14.0, 108.362], [14.456, 108.421], [14.88, 108.594], [15.245, 108.868], [15.524, 109.226], [15.7, 109.643], [15.76, 110.09], [15.7, 110.537], [15.524, 110.954],
+     [15.245, 111.312], [14.88, 111.586], [14.456, 111.759], [14.0, 111.818], [13.544, 111.759], [13.12, 111.586], [12.755, 111.312], [12.476, 110.954], [12.3, 110.537],
+     [12.24, 110.09], [12.3, 109.643], [12.476, 109.226], [12.755, 108.868], [13.12, 108.594], [13.544, 108.421], [14.0, 108.362]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "13", "rect": [12.95, 109.255, 15.05, 110.925], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [30.77, 92.024, 49.23, 107.854],
+    "src": "TOP",
+    "centre": [40.0, 101.254],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [90.0, 0.475], [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [38.12, 108.242, 41.88, 111.938],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [40.0, 108.362], [40.456, 108.421], [40.88, 108.594], [41.245, 108.868], [41.524, 109.226], [41.7, 109.643], [41.76, 110.09], [41.7, 110.537], [41.524, 110.954],
+     [41.245, 111.312], [40.88, 111.586], [40.456, 111.759], [40.0, 111.818], [39.544, 111.759], [39.12, 111.586], [38.755, 111.312], [38.476, 110.954], [38.3, 110.537],
+     [38.24, 110.09], [38.3, 109.643], [38.476, 109.226], [38.755, 108.868], [39.12, 108.594], [39.544, 108.421], [40.0, 108.362]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "14", "rect": [38.95, 109.255, 41.05, 110.925], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [56.77, 92.024, 75.23, 107.854],
+    "src": "TOP",
+    "centre": [66.0, 101.254],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [90.0, 0.475], [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [64.12, 108.242, 67.88, 111.938],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [66.0, 108.362], [66.456, 108.421], [66.88, 108.594], [67.245, 108.868], [67.524, 109.226], [67.7, 109.643], [67.76, 110.09], [67.7, 110.537], [67.524, 110.954],
+     [67.245, 111.312], [66.88, 111.586], [66.456, 111.759], [66.0, 111.818], [65.544, 111.759], [65.12, 111.586], [64.755, 111.312], [64.476, 110.954], [64.3, 110.537],
+     [64.24, 110.09], [64.3, 109.643], [64.476, 109.226], [64.755, 108.868], [65.12, 108.594], [65.544, 108.421], [66.0, 108.362]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "15", "rect": [64.95, 109.255, 67.05, 110.925], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [82.77, 92.024, 101.23, 107.854],
+    "src": "TOP",
+    "centre": [92.0, 101.254],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_line",
+    "rect": [98.543, 101.017, 100.837, 101.492],
+    "src": "TOP",
+    "points": [[98.78, 101.254], [100.6, 101.254]],
+    "line_mm": 0.475,
+    "color": "#e6e8ea",
+    "what": "scale line, shorter because the frame stands there"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [90.12, 108.242, 93.88, 111.938],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [92.0, 108.362], [92.456, 108.421], [92.88, 108.594], [93.245, 108.868], [93.524, 109.226], [93.7, 109.643], [93.76, 110.09], [93.7, 110.537], [93.524, 110.954],
+     [93.245, 111.312], [92.88, 111.586], [92.456, 111.759], [92.0, 111.818], [91.544, 111.759], [91.12, 111.586], [90.755, 111.312], [90.476, 110.954], [90.3, 110.537],
+     [90.24, 110.09], [90.3, 109.643], [90.476, 109.226], [90.755, 108.868], [91.12, 108.594], [91.544, 108.421], [92.0, 108.362]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "16", "rect": [90.95, 109.255, 93.05, 110.925], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [4.77, 116.815, 23.23, 132.645],
+    "src": "TOP",
+    "centre": [14.0, 126.045],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475], [90.0, 0.475],
+     [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_line",
+    "rect": [5.272, 125.808, 7.428, 126.282],
+    "src": "TOP",
+    "points": [[5.51, 126.045], [7.19, 126.045]],
+    "line_mm": 0.475,
+    "color": "#e6e8ea",
+    "what": "scale line, shorter because the frame stands there"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [12.12, 133.033, 15.88, 136.729],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [14.0, 133.153], [14.456, 133.212], [14.88, 133.384], [15.245, 133.659], [15.524, 134.017], [15.7, 134.434], [15.76, 134.881], [15.7, 135.328], [15.524, 135.745],
+     [15.245, 136.103], [14.88, 136.377], [14.456, 136.55], [14.0, 136.609], [13.544, 136.55], [13.12, 136.377], [12.755, 136.103], [12.476, 135.745], [12.3, 135.328],
+     [12.24, 134.881], [12.3, 134.434], [12.476, 134.017], [12.755, 133.659], [13.12, 133.384], [13.544, 133.212], [14.0, 133.153]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "17", "rect": [12.95, 134.046, 15.05, 135.715], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [30.77, 116.815, 49.23, 132.645],
+    "src": "TOP",
+    "centre": [40.0, 126.045],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [90.0, 0.475], [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [38.12, 133.033, 41.88, 136.729],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [40.0, 133.153], [40.456, 133.212], [40.88, 133.384], [41.245, 133.659], [41.524, 134.017], [41.7, 134.434], [41.76, 134.881], [41.7, 135.328], [41.524, 135.745],
+     [41.245, 136.103], [40.88, 136.377], [40.456, 136.55], [40.0, 136.609], [39.544, 136.55], [39.12, 136.377], [38.755, 136.103], [38.476, 135.745], [38.3, 135.328],
+     [38.24, 134.881], [38.3, 134.434], [38.476, 134.017], [38.755, 133.659], [39.12, 133.384], [39.544, 133.212], [40.0, 133.153]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "18", "rect": [38.95, 134.046, 41.05, 135.715], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [56.77, 116.815, 75.23, 132.645],
+    "src": "TOP",
+    "centre": [66.0, 126.045],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [90.0, 0.475], [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [64.12, 133.033, 67.88, 136.729],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [66.0, 133.153], [66.456, 133.212], [66.88, 133.384], [67.245, 133.659], [67.524, 134.017], [67.7, 134.434], [67.76, 134.881], [67.7, 135.328], [67.524, 135.745],
+     [67.245, 136.103], [66.88, 136.377], [66.456, 136.55], [66.0, 136.609], [65.544, 136.55], [65.12, 136.377], [64.755, 136.103], [64.476, 135.745], [64.3, 135.328],
+     [64.24, 134.881], [64.3, 134.434], [64.476, 134.017], [64.755, 133.659], [65.12, 133.384], [65.544, 133.212], [66.0, 133.153]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "19", "rect": [64.95, 134.046, 67.05, 135.715], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [82.77, 116.815, 101.23, 132.645],
+    "src": "TOP",
+    "centre": [92.0, 126.045],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_line",
+    "rect": [98.543, 125.808, 100.837, 126.282],
+    "src": "TOP",
+    "points": [[98.78, 126.045], [100.6, 126.045]],
+    "line_mm": 0.475,
+    "color": "#e6e8ea",
+    "what": "scale line, shorter because the frame stands there"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [90.12, 133.033, 93.88, 136.729],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [92.0, 133.153], [92.456, 133.212], [92.88, 133.384], [93.245, 133.659], [93.524, 134.017], [93.7, 134.434], [93.76, 134.881], [93.7, 135.328], [93.524, 135.745],
+     [93.245, 136.103], [92.88, 136.377], [92.456, 136.55], [92.0, 136.609], [91.544, 136.55], [91.12, 136.377], [90.755, 136.103], [90.476, 135.745], [90.3, 135.328],
+     [90.24, 134.881], [90.3, 134.434], [90.476, 134.017], [90.755, 133.659], [91.12, 133.384], [91.544, 133.212], [92.0, 133.153]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "20", "rect": [90.95, 134.046, 93.05, 135.715], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [4.77, 141.605, 23.23, 157.435],
+    "src": "TOP",
+    "centre": [14.0, 150.835],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475], [90.0, 0.475],
+     [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_line",
+    "rect": [5.272, 150.597, 7.428, 151.073],
+    "src": "TOP",
+    "points": [[5.51, 150.835], [7.19, 150.835]],
+    "line_mm": 0.475,
+    "color": "#e6e8ea",
+    "what": "scale line, shorter because the frame stands there"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [12.12, 157.824, 15.88, 161.52],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [14.0, 157.944], [14.456, 158.003], [14.88, 158.175], [15.245, 158.45], [15.524, 158.808], [15.7, 159.225], [15.76, 159.672], [15.7, 160.119], [15.524, 160.536],
+     [15.245, 160.894], [14.88, 161.168], [14.456, 161.341], [14.0, 161.4], [13.544, 161.341], [13.12, 161.168], [12.755, 160.894], [12.476, 160.536], [12.3, 160.119],
+     [12.24, 159.672], [12.3, 159.225], [12.476, 158.808], [12.755, 158.45], [13.12, 158.175], [13.544, 158.003], [14.0, 157.944]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "21", "rect": [12.95, 158.837, 15.05, 160.506], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [30.77, 141.605, 49.23, 157.435],
+    "src": "TOP",
+    "centre": [40.0, 150.835],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [90.0, 0.475], [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [38.12, 157.824, 41.88, 161.52],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [40.0, 157.944], [40.456, 158.003], [40.88, 158.175], [41.245, 158.45], [41.524, 158.808], [41.7, 159.225], [41.76, 159.672], [41.7, 160.119], [41.524, 160.536],
+     [41.245, 160.894], [40.88, 161.168], [40.456, 161.341], [40.0, 161.4], [39.544, 161.341], [39.12, 161.168], [38.755, 160.894], [38.476, 160.536], [38.3, 160.119],
+     [38.24, 159.672], [38.3, 159.225], [38.476, 158.808], [38.755, 158.45], [39.12, 158.175], [39.544, 158.003], [40.0, 157.944]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "22", "rect": [38.95, 158.837, 41.05, 160.506], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [56.77, 141.605, 75.23, 157.435],
+    "src": "TOP",
+    "centre": [66.0, 150.835],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [90.0, 0.475], [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [64.12, 157.824, 67.88, 161.52],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [66.0, 157.944], [66.456, 158.003], [66.88, 158.175], [67.245, 158.45], [67.524, 158.808], [67.7, 159.225], [67.76, 159.672], [67.7, 160.119], [67.524, 160.536],
+     [67.245, 160.894], [66.88, 161.168], [66.456, 161.341], [66.0, 161.4], [65.544, 161.341], [65.12, 161.168], [64.755, 160.894], [64.476, 160.536], [64.3, 160.119],
+     [64.24, 159.672], [64.3, 159.225], [64.476, 158.808], [64.755, 158.45], [65.12, 158.175], [65.544, 158.003], [66.0, 157.944]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "23", "rect": [64.95, 158.837, 67.05, 160.506], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_ticks",
+    "rect": [82.77, 141.605, 101.23, 157.435],
+    "src": "TOP",
+    "centre": [92.0, 150.835],
+    "r0": 6.85,
+    "r1": 9.23,
+    "marks": [
+     [-135.0, 0.475], [-112.5, 0.475], [-90.0, 0.475], [-67.5, 0.475], [-45.0, 0.475], [-22.5, 0.475], [0.0, 0.475], [22.5, 0.475], [45.0, 0.475], [67.5, 0.475],
+     [112.5, 0.475], [135.0, 0.475]
+    ],
+    "color": "#e6e8ea",
+    "round_ends": true
+   },
+   {
+    "kind": "printed_line",
+    "rect": [98.543, 150.597, 100.837, 151.073],
+    "src": "TOP",
+    "points": [[98.78, 150.835], [100.6, 150.835]],
+    "line_mm": 0.475,
+    "color": "#e6e8ea",
+    "what": "scale line, shorter because the frame stands there"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [90.12, 157.824, 93.88, 161.52],
+    "src": "TOP",
+    "icon": "circle round the number",
+    "outline": [
+     [92.0, 157.944], [92.456, 158.003], [92.88, 158.175], [93.245, 158.45], [93.524, 158.808], [93.7, 159.225], [93.76, 159.672], [93.7, 160.119], [93.524, 160.536],
+     [93.245, 160.894], [92.88, 161.168], [92.456, 161.341], [92.0, 161.4], [91.544, 161.341], [91.12, 161.168], [90.755, 160.894], [90.476, 160.536], [90.3, 160.119],
+     [90.24, 159.672], [90.3, 159.225], [90.476, 158.808], [90.755, 158.45], [91.12, 158.175], [91.544, 158.003], [92.0, 157.944]
+    ],
+    "line_mm": 0.24,
+    "color": "#e6e8ea"
+   },
+   {"kind": "printed_text", "text": "24", "rect": [90.95, 158.837, 93.05, 160.506], "size_mm": 1.7, "text_size": 2.37, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "Midi out", "rect": [23.15, 11.54, 31.2, 13.356], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "Midi in", "rect": [75.65, 11.54, 82.25, 13.356], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "Data", "rect": [50.65, 16.744, 55.2, 18.462], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "off", "rect": [8.15, 134.022, 11.1, 135.789], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "off", "rect": [34.15, 134.022, 37.1, 135.789], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "off", "rect": [60.15, 134.022, 63.1, 135.789], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "on", "rect": [17.15, 134.513, 19.5, 135.789], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "on", "rect": [43.15, 134.513, 45.5, 135.789], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "on", "rect": [69.15, 134.513, 71.5, 135.789], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "Jump", "rect": [83.65, 134.022, 89.2, 136.28], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "Snap", "rect": [94.9, 134.022, 99.9, 136.28], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "USB→Midi", "rect": [8.95, 137.164, 19.15, 138.98], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "Midi→Midi", "rect": [35.1, 137.115, 45.4, 138.98], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "Midi→USB", "rect": [61.15, 137.115, 71.5, 138.98], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "Pot mode", "rect": [87.15, 137.213, 97.4, 138.98], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "Setting", "rect": [23.65, 150.664, 30.65, 152.971], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "Shift", "rect": [24.65, 153.315, 29.4, 155.18], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "Assign", "rect": [75.7, 150.664, 82.3, 152.922], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "Shift", "rect": [76.65, 153.364, 81.4, 155.131], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "Clear", "rect": [16.4, 158.813, 21.55, 160.58], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "Reset", "rect": [42.4, 158.813, 48.1, 160.58], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "printed_text",
+    "text": ["Send", "curr."],
+    "rect": [68.15, 157.782, 73.05, 161.562],
+    "size_mm": 1.8,
+    "text_size": 2.51,
+    "src": "TOP",
+    "color": "#e6e8ea",
+    "line_rects": [[68.15, 157.782, 73.05, 159.598], [68.65, 160.236, 72.9, 161.562]]
+   },
+   {
+    "kind": "printed_text",
+    "text": ["Send", "all"],
+    "rect": [94.15, 157.831, 99.05, 161.562],
+    "size_mm": 1.8,
+    "text_size": 2.51,
+    "src": "TOP",
+    "color": "#e6e8ea",
+    "line_rects": [[94.15, 157.831, 99.05, 159.598], [95.4, 159.844, 97.45, 161.562]]
+   },
+   {"kind": "printed_text", "text": "Sys", "rect": [51.15, 157.536, 54.75, 159.795], "size_mm": 1.8, "text_size": 2.51, "src": "TOP", "color": "#e6e8ea"},
+   {"kind": "printed_text", "text": "PC4", "rect": [4.8, 164.115, 12.15, 167.109], "size_mm": 3.05, "text_size": 4.26, "src": "TOP", "color": "#e6e8ea"},
+   {
+    "kind": "brand_mark",
+    "rect": [87.0, 164.115, 101.25, 167.109],
+    "what": "maker's name in white, letters 3.05 high",
+    "note": "leave blank: never draw a maker logo",
+    "src": "TOP"
+   },
+   {
+    "kind": "brand_mark",
+    "rect": [47.7, 83.704, 58.35, 95.142],
+    "what": "maker's sign: a fox head in line work inside an open circle, white",
+    "note": "leave blank: never draw a maker logo",
+    "src": "TOP"
+   },
+   {
+    "kind": "printed_path",
+    "rect": [4.725, 11.452, 101.305, 167.069],
+    "src": "TOP",
+    "points": [
+     [4.96, 162.396], [4.96, 12.669], [5.26, 11.982], [5.96, 11.687], [21.31, 11.687], [21.91, 12.276], [21.91, 13.533], [22.51, 14.122], [31.3, 14.122], [31.9, 13.533],
+     [31.9, 12.276], [32.5, 11.687], [73.36, 11.687], [73.96, 12.276], [73.96, 13.533], [74.56, 14.122], [83.4, 14.122], [84.0, 13.533], [84.0, 12.276], [84.6, 11.687],
+     [100.07, 11.687], [100.77, 11.982], [101.07, 12.669], [101.07, 162.396], [100.77, 163.084], [100.07, 163.378], [84.323, 163.378], [83.873, 164.216], [83.287, 164.968],
+     [82.582, 165.614], [81.777, 166.137], [80.896, 166.521], [79.961, 166.755], [79.0, 166.834], [78.039, 166.755], [77.104, 166.521], [76.223, 166.137], [75.418, 165.614],
+     [74.713, 164.968], [74.127, 164.216], [73.677, 163.378], [54.96, 163.378], [54.746, 163.615], [54.502, 163.823], [54.234, 163.998], [53.944, 164.137], [53.638, 164.239],
+     [53.322, 164.3], [53.0, 164.321], [52.678, 164.3], [52.362, 164.239], [52.056, 164.137], [51.766, 163.998], [51.498, 163.823], [51.254, 163.615], [51.04, 163.378],
+     [32.323, 163.378], [31.873, 164.216], [31.287, 164.968], [30.582, 165.614], [29.777, 166.137], [28.896, 166.521], [27.961, 166.755], [27.0, 166.834], [26.039, 166.755],
+     [25.104, 166.521], [24.223, 166.137], [23.418, 165.614], [22.713, 164.968], [22.127, 164.216], [21.677, 163.378], [5.96, 163.378], [5.26, 163.084], [4.96, 162.396]
+    ],
+    "line_mm": 0.47,
+    "color": "#e6e8ea",
+    "what": "frame round the whole field"
+   },
+   {
+    "kind": "printed_line",
+    "rect": [5.26, 63.829, 100.69, 64.069],
+    "src": "TOP",
+    "points": [[5.38, 63.949], [100.57, 63.949]],
+    "line_mm": 0.24,
+    "color": "#e6e8ea",
+    "what": "divider behind knobs 9 to 12"
+   },
+   {
+    "kind": "printed_line",
+    "rect": [5.26, 113.411, 100.69, 113.651],
+    "src": "TOP",
+    "points": [[5.38, 113.531], [100.57, 113.531]],
+    "line_mm": 0.24,
+    "color": "#e6e8ea",
+    "what": "divider behind knobs 17 to 20"
+   },
+   {
+    "kind": "printed_line",
+    "rect": [32.52, 161.756, 50.97, 161.996],
+    "src": "TOP",
+    "points": [[32.64, 161.876], [50.85, 161.876]],
+    "line_mm": 0.24,
+    "color": "#e6e8ea",
+    "what": "thin line beside the Sys lamp"
+   },
+   {
+    "kind": "printed_line",
+    "rect": [55.03, 161.756, 73.46, 161.996],
+    "src": "TOP",
+    "points": [[55.15, 161.876], [73.34, 161.876]],
+    "line_mm": 0.24,
+    "color": "#e6e8ea",
+    "what": "thin line beside the Sys lamp"
+   },
+   {
+    "kind": "printed_icon",
+    "rect": [50.879, 12.046, 55.121, 16.238],
+    "src": "TOP",
+    "icon": "ring round the Data lamp",
+    "outline": [
+     [53.0, 12.166], [53.418, 12.209], [53.819, 12.337], [54.183, 12.543], [54.496, 12.82], [54.743, 13.154], [54.914, 13.531], [55.001, 13.935], [55.001, 14.348],
+     [54.914, 14.752], [54.743, 15.13], [54.496, 15.464], [54.183, 15.74], [53.819, 15.947], [53.418, 16.075], [53.0, 16.118], [52.582, 16.075], [52.181, 15.947],
+     [51.817, 15.74], [51.504, 15.464], [51.257, 15.13], [51.086, 14.752], [50.999, 14.348], [50.999, 13.935], [51.086, 13.531], [51.257, 13.154], [51.504, 12.82],
+     [51.817, 12.543], [52.181, 12.337], [52.582, 12.209], [53.0, 12.166]
+    ],
+    "line_mm": 0.245,
+    "color": "#e6e8ea"
+   }
+  ]
+ },
+ "rear_panel": {
+  "controls": [
+   {
+    "id": "rear.midi_out",
+    "part": "minijack",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "MIDI out",
+    "x": 27.04,
+    "z": 45.83,
+    "x_rear_view": 78.96,
+    "dia": 5.0,
+    "h": 12.0,
+    "style": "jack_35",
+    "face_y": 6.685,
+    "tilt_deg": -10.94,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.2, "size": 0.25, "h": 3.0}},
+    "src": "REAR+EC4_REAR"
+   },
+   {
+    "id": "rear.midi_in",
+    "part": "minijack",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "MIDI in",
+    "x": 78.96,
+    "z": 45.83,
+    "x_rear_view": 27.04,
+    "dia": 5.0,
+    "h": 12.0,
+    "style": "jack_35",
+    "face_y": 6.685,
+    "tilt_deg": -10.94,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.2, "size": 0.25, "h": 3.0}},
+    "src": "REAR+EC4_REAR"
+   },
+   {
+    "id": "rear.usb",
+    "part": "usb_b",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "USB, data and power",
+    "x": 53.0,
+    "z": 27.98,
+    "x_rear_view": 53.0,
+    "w": 10.8,
+    "hgt": 12.0,
+    "h": 16.0,
+    "style": "usb_b",
+    "face_y": 3.234,
+    "tilt_deg": -10.94,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.2, "size": 0.2, "h": 1.0}},
+    "src": "REAR+EC4_REAR"
+   }
+  ],
+  "prints": []
+ },
+ "checks": [
+  {"what": "width of the case", "measured": 106.0, "published": 105.0, "off_pct": 0.95, "ok": true, "src": "MANUAL"},
+  {"what": "depth in plan", "measured": 177.74, "published": 180.0, "off_pct": -1.26, "ok": true, "src": "MANUAL"},
+  {"what": "height with knobs", "measured": 70.76, "published": 70.0, "off_pct": 1.08, "ok": false, "src": "MANUAL"}
+ ],
+ "models_3d": {"exact": null, "note": "not used: every shape is built from the measurements"},
+ "reference_files": [
+  {
+   "key": "CASE_D",
+   "url": "https://www.bopla.de/fileadmin/product_data/Alle_Futura-Portas-Bopult/45810000_BP-810.pdf",
+   "title": "BOPLA drawing 2K 5190.006.05 of the enclosure BP 810, vector, true size",
+   "kind": "drawing",
+   "pdf_page": 1
+  },
+  {
+   "key": "CASE_P",
+   "url": "https://www.bopla.de/fileadmin/product_data/00_Einzelproduktbilder/Futura_Portas_Bopult/BP-810-1_B-45810000.jpg",
+   "title": "BOPLA render of the bare enclosure, closed (light grey)",
+   "kind": "photo"
+  },
+  {
+   "key": "CASE_O",
+   "url": "https://www.bopla.de/fileadmin/product_data/00_Einzelproduktbilder/Futura_Portas_Bopult/BP-810-2_B-45810000.jpg",
+   "title": "BOPLA render of the enclosure taken apart: lid, base, rear panel, 4 feet, 4 screws",
+   "kind": "photo"
+  },
+  {
+   "key": "CASE_U",
+   "url": "https://www.bopla.de/fileadmin/product_data/00_Einzelproduktbilder/Futura_Portas_Bopult/BP-810-3_B-45810000.jpg",
+   "title": "BOPLA render of the bare enclosure from below",
+   "kind": "photo"
+  },
+  {
+   "key": "CASE_C",
+   "url": "https://www.bopla.de/fileadmin/product_data/00_the_red_book/futura-bopult_en.pdf",
+   "title": "BOPLA catalogue pages Futura / Bopult",
+   "kind": "drawing"
+  },
+  {
+   "key": "MANUAL",
+   "url": "https://www.faderfox.de/PDF/PC4%20Manual%20V03.PDF",
+   "title": "PC4 user manual V03 (2 pages): sizes, weight, contents, functions",
+   "kind": "manual",
+   "pdf_page": 2
+  },
+  {"key": "MANUAL_D", "url": "https://www.faderfox.de/PDF/PC4%20Bedienungsanleitung%20V03.PDF", "title": "PC4 manual V03 in German", "kind": "manual", "pdf_page": 2},
+  {"key": "ADDENDUM", "url": "https://www.faderfox.de/PDF/PC4%20addendum%20V0200.PDF", "title": "PC4 addendum for firmware V02.00", "kind": "manual"},
+  {
+   "key": "TOP",
+   "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-04.jpg",
+   "title": "Shop studio photo straight from above, 2000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "FRONT",
+   "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-05.jpg",
+   "title": "Shop studio photo, front close-up, 2000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "KNOBS",
+   "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-06.jpg",
+   "title": "Shop studio photo, knobs from the right, 2000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "SIDE",
+   "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-07.jpg",
+   "title": "Shop studio photo, right side and rear, low angle, 2000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "MAKER_TOP",
+   "url": "https://www.faderfox.de/pictures/PC4%20pictures.zip#pc4%20top%20view%20white%20large.jpg",
+   "title": "Maker photo straight from above, 2000 x 3001",
+   "kind": "photo"
+  },
+  {
+   "key": "MAKER_ANGLE",
+   "url": "https://www.faderfox.de/pictures/PC4%20pictures.zip#pc4%20side%20view%20large.jpg",
+   "title": "Maker photo from the front left, 3541 x 2655",
+   "kind": "photo"
+  },
+  {
+   "key": "SHOP_TOP",
+   "url": "https://rubadub.co.uk/cdn/shop/products/Faderfox-PC4.png?v=1623325618",
+   "title": "Rubadub studio photo straight from above, 1600 px",
+   "kind": "photo"
+  },
+  {
+   "key": "REAR",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5745.jpg",
+   "title": "bonedo review photo: rear walls of PC4 (left) and SC4, straight on",
+   "kind": "photo"
+  },
+  {
+   "key": "REAR2",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5746.jpg",
+   "title": "bonedo review photo: rear corner of the PC4",
+   "kind": "photo"
+  },
+  {
+   "key": "UNDER2",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5755.jpg",
+   "title": "bonedo review photo: undersides of SC4 (left) and PC4 (right), nearly straight on, label readable",
+   "kind": "photo"
+  },
+  {
+   "key": "BOX",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5742.jpg",
+   "title": "bonedo review photo: PC4 with everything from its box",
+   "kind": "photo"
+  },
+  {
+   "key": "ADAPTOR",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5741.jpg",
+   "title": "bonedo review photo: the MIDI adaptor cable",
+   "kind": "photo"
+  },
+  {
+   "key": "STICKERS",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5757.jpg",
+   "title": "bonedo review photo: PC4 with its stickers",
+   "kind": "photo"
+  },
+  {
+   "key": "USED_REAR",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/a384f00d-7df1-4397-a1d0-f8efb7a420b5?rule=ecg_mp_eps$_87.jpg",
+   "title": "Used PC4 from the rear, 1594 px",
+   "kind": "photo"
+  },
+  {
+   "key": "USED_UNDER",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e2833995-8ca2-45e3-9563-4a826bf9113d?rule=ecg_mp_eps$_87.jpg",
+   "title": "Used PC4 from below, 1594 px: label, screws, feet",
+   "kind": "photo"
+  },
+  {
+   "key": "USED_FRONT",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ca871dd7-53a7-4a4d-9980-2e7c720d75d0?rule=ecg_mp_eps$_87.jpg",
+   "title": "Used PC4, front right corner close up, 1594 px",
+   "kind": "photo"
+  },
+  {
+   "key": "USED_KNOBS",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/fb57858e-d81d-423c-bbca-9674b1c1c1fa?rule=ecg_mp_eps$_87.jpg",
+   "title": "Used PC4, knobs and left side close up, 1594 px",
+   "kind": "photo"
+  },
+  {
+   "key": "USED_LABEL",
+   "url": "https://rvb-img.reverb.com/i/s--6X6MeX0O--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/gqcazdudvtrcb0syxmvg.jpg",
+   "title": "Used PC4, the label under it",
+   "kind": "photo"
+  },
+  {
+   "key": "EC4_UNDER",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/05_Faderfox-EC4-2048x1205.jpg",
+   "title": "Sister unit EC4 (same case) straight from below",
+   "kind": "photo"
+  },
+  {
+   "key": "EC4_REAR",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/06_Faderfox-EC4-2048x1205.jpg",
+   "title": "Sister unit EC4 (same case) straight from behind",
+   "kind": "photo"
+  },
+  {
+   "key": "EC4_RIGHT",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/07_Faderfox-EC4-2048x1205.jpg",
+   "title": "Sister unit EC4 (same case) from the right side",
+   "kind": "photo"
+  },
+  {
+   "key": "EC4_LEFT",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/08_Faderfox-EC4-2048x1205.jpg",
+   "title": "Sister unit EC4 (same case) from the left side",
+   "kind": "photo"
+  },
+  {
+   "key": "EC4_PLUG",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/16_Faderfox-EC4-2048x1205.jpg",
+   "title": "Sister unit EC4: rear corner with the MIDI plug in",
+   "kind": "photo"
+  },
+  {
+   "key": "EC4_USB",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/17_Faderfox-EC4-2048x1205.jpg",
+   "title": "Sister unit EC4: rear corner with the angled USB plug in",
+   "kind": "photo"
+  }
+ ],
+ "gaps": [
+  "Front: no picture straight from the front was found; the nose was measured on angled pictures and on the enclosure drawing.",
+  "Inside: no picture of an open PC4 was found; board, pots, switches and wiring are not described. The enclosure drawing gives room for a board of 100 x 165 with four 5.4 holes 91.4 x 101.2 apart.",
+  "Spare parts: no shop with single spare parts of this unit was found."
+ ]
+}

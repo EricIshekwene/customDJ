@@ -1,0 +1,1420 @@
+{
+ "schema": "parts/2.0",
+ "id": "faderfox-pc4",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_top",
+   "name": "Upper half of the case (lid of the BP 810 enclosure)",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 106.0, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "at the seam; 105.0 at the rim"},
+    "d": {"v": 173.04, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "in plan"},
+    "h": {"v": 44.27, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "lowest point of its front edge to the rear rim, as it stands on the desk"}
+   },
+   "dims": {
+    "length_along_face": {"v": 176.02, "c": "drw", "src": "CASE_D", "tol": 0.1},
+    "height_square_to_face": {"v": 11.5, "c": "drw", "src": "CASE_D", "tol": 0.1},
+    "recess_w": {"v": 98.1, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "dimensioned, +0.4 / -0.2"},
+    "recess_d": {"v": 160.1, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "dimensioned, along the face, +0.5 / -0.3"},
+    "recess_depth": {"v": 1.02, "c": "drw", "src": "CASE_D", "tol": 0.1},
+    "recess_starts_at": {"v": 4.02, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "from the rear edge, along the face"},
+    "edge_r": {"v": 2.0, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "all outer edges and the four corners"},
+    "nose_r": {"v": 11.0, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "round front, from the face to the seam"},
+    "wall": {"v": 2.5, "c": "drw", "src": "CASE_D", "tol": 0.1},
+    "top_wall": {"v": 3.52, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "rim to the inside of the lid"},
+    "side_lean_deg": {"v": 2.5, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "sides and rear lean outward going down to the seam"},
+    "seam_tongue_inset": {"v": 0.76, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "the lid's tongue seen in the seam, behind the outer face"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "side": [
+       [-88.304, -18.0], [-87.494, -0.0], [76.97, -0.0], [78.24, -0.06], [79.51, -0.3], [80.78, -0.66], [81.96, -1.19], [83.06, -1.85], [84.08, -2.61], [85.01, -3.52],
+       [85.86, -4.51], [86.53, -5.59], [87.13, -6.76], [87.55, -7.96], [87.8, -9.23], [87.97, -10.52], [88.01, -11.47], [87.99, -13.0], [87.59, -16.0], [86.89, -18.0]
+      ],
+      "w": 112,
+      "at": [0.0, 4.417, 27.968],
+      "axis": [0, 0.19, 0.982],
+      "within": {"pts": [[-53.29, -18.0], [-52.497, 0.0], [52.497, 0.0], [53.29, -18.0]], "d": 240, "at": [0.0, 4.417, 27.968], "axis": [0, 0.19, 0.982]},
+      "round": 2.0
+     },
+     {"box": [130, 200, 30], "at": [0.0, -3.455, -12.748], "axis": [0, 0.19, 0.982], "cut": true},
+     {
+      "side": [
+       [-83.99, -11.98], [-82.5, -11.98], [-82.5, -3.52], [77.01, -3.52], [78.19, -3.6], [79.38, -3.85], [80.52, -4.28], [81.58, -4.87], [82.55, -5.59], [83.4, -6.44],
+       [84.16, -7.41], [84.71, -8.47], [85.14, -9.61], [85.39, -10.8], [85.47, -11.98], [85.47, -16.0], [-83.99, -16.0]
+      ],
+      "w": 101.0,
+      "at": [0.0, 4.417, 27.968],
+      "axis": [0, 0.19, 0.982],
+      "cut": true
+     },
+     {"inset": [[1.27, -14.52], [0.89, -12.49], [0.76, -11.47], [0.76, -9.0]], "w": 106.0, "d": 176.02, "r": 2.0, "at": [0.0, 4.417, 27.968], "axis": [0, 0.19, 0.982]},
+     {
+      "inset": [[1.77, -15.0], [1.77, -14.52], [2.1, -12.49], [2.5, -11.9], [2.5, -8.5]],
+      "w": 106.0,
+      "d": 176.02,
+      "r": 0.5,
+      "at": [0.0, 4.417, 27.968],
+      "axis": [0, 0.19, 0.982],
+      "cut": true
+     },
+     {"box": [98.1, 160.1, 6], "at": [0.0, 0.296, 27.726], "axis": [0, 0.19, 0.982], "cut": true},
+     {"box": [98.3, 8.0, 20], "at": [0.0, -86.681, 20.423], "axis": [0, 0.19, 0.982], "cut": true}
+    ],
+    "c": "drw",
+    "src": "CASE_D",
+    "tol": 0.15,
+    "base": "11.73 above the desk",
+    "note": "made square to the leaning face (axis), 10.94 degrees down toward the player"
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (enclosure maker's data)",
+   "colour": "#17181a",
+   "finish": "satin black with a fine leather-like grain on every outer face",
+   "detail": [
+    "One moulding: flat rim 1.5 wide round the metal plate, 2 mm rounded edges, and the nose, a quarter of a cylinder over the whole width.",
+    "The nose is part of the case: the metal plate ends at it, level with the rim, with a gap of about 0.2.",
+    "A seam of 1 mm runs round all four sides, 11.5 below the rim; in it you see the tongue of the lid 0.8 behind the outer face.",
+    "24 holes for the pots, 2 for the keys and 2 for the lamps are drilled in it by the maker of the PC4; they are under the metal plate and can not be seen."
+   ],
+   "references": [
+    {
+     "source": "CASE_D",
+     "url": "https://www.bopla.de/fileadmin/product_data/Alle_Futura-Portas-Bopult/45810000_BP-810.pdf",
+     "shows": "side view, section, plan and rear view with sizes",
+     "found_on": "https://de.rs-online.com/web/p/pultgehause/6565799",
+     "pdf_page": 1
+    },
+    {
+     "source": "CASE_P",
+     "url": "https://www.bopla.de/fileadmin/product_data/00_Einzelproduktbilder/Futura_Portas_Bopult/BP-810-1_B-45810000.jpg",
+     "shows": "the bare lid and base",
+     "found_on": "https://www.bopla.de/en/enclosure-technology/futura-bopult/enclosure-10/console-enclosures/bp-810"
+    },
+    {
+     "source": "TOP",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-04.jpg",
+     "shows": "real case from above",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-07.jpg",
+     "shows": "real right side and rear",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-05.jpg",
+     "shows": "grain of the nose",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    }
+   ],
+   "build": [
+    "Draw the side outline of the lid (LID in this file, [s, t]), pull it over 106, lean the two ends by 2.5 degrees, round all outer edges with 2.0.",
+    "Cut the recess 98.1 x 160.1 x 1.02 for the metal plate and hollow it (wall 2.5).",
+    "Turn the whole by 10.94 degrees so that the front is low."
+   ],
+   "unknown": ["the holes drilled for pots, keys and lamps (hidden)"],
+   "used_for": ["case_top"]
+  },
+  {
+   "id": "case_bottom",
+   "name": "Lower half of the case with the rear leg (base of the BP 810 enclosure)",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 106.0, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "at the seam; 102.7 at the bottom of the leg"},
+    "d": {"v": 177.33, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "in plan"},
+    "h": {"v": 43.04, "c": "drw", "src": "CASE_D", "tol": 0.3, "how": "lowest point to its rear edge at the seam, as it stands on the desk"}
+   },
+   "dims": {
+    "length_along_face": {"v": 176.02, "c": "drw", "src": "CASE_D", "tol": 0.1},
+    "seam_gap": {"v": 1.02, "c": "drw", "src": "CASE_D", "tol": 0.1},
+    "underside_below_rim": {"v": 24.01, "c": "drw", "src": "CASE_D", "tol": 0.1},
+    "leg_bottom_below_rim": {"v": 53.43, "c": "drw", "src": "CASE_D", "tol": 0.1},
+    "leg_length_along_face": {"v": 24.94, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "rear edge to the front of the leg at the underside"},
+    "leg_bottom_r": {"v": 11.4, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "round bottom of the leg"},
+    "leg_inner_r": {"v": 1.98, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "hollow between the leg and the underside"},
+    "nose_r": {"v": 11.0, "c": "drw", "src": "CASE_D", "tol": 0.2},
+    "edge_r": {"v": 2.0, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "all outer edges"},
+    "wall": {"v": 2.5, "c": "drw", "src": "CASE_D", "tol": 0.1},
+    "rear_opening_w": {"v": 98.2, "c": "drw", "src": "CASE_D", "tol": 0.1},
+    "rear_opening_h": {"v": 37.8, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "together with the lid"},
+    "notch_w": {"v": 14.98, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "notch in the middle of the leg, for the tongue of the rear panel"},
+    "notch_d": {"v": 10.5, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "from the rear edge"},
+    "label_recess_w": {"v": 75.0, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "field for a label in the underside"},
+    "label_recess_d": {"v": 130.3, "c": "drw", "src": "CASE_D", "tol": 0.1},
+    "label_recess_depth": {"v": 0.3, "c": "drw", "src": "CASE_D", "tol": 0.05},
+    "screw_hole_dia": {"v": 7.3, "c": "drw", "src": "CASE_D", "tol": 0.15, "how": "four, 91.4 x 101.2 apart, the rear pair 31.0 from the rear edge"},
+    "foot_boss_dia": {"v": 10.0, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "four flat round bosses, 86 apart"},
+    "foot_boss_recess_dia": {"v": 8.0, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "0.5 deep, for the rubber foot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "side": [
+       [86.89, -6.0], [87.69, -9.0], [88.01, -12.49], [87.97, -13.46], [87.8, -14.76], [87.55, -16.03], [87.13, -17.23], [86.53, -18.4], [85.86, -19.48], [85.01, -20.47],
+       [84.08, -21.38], [83.06, -22.14], [81.96, -22.8], [80.78, -23.31], [79.51, -23.69], [78.24, -23.92], [76.97, -24.01], [-61.08, -24.01], [-61.59, -24.05],
+       [-62.06, -24.24], [-62.48, -24.56], [-62.78, -24.94], [-62.99, -25.4], [-63.07, -25.91], [-63.79, -42.49], [-63.96, -43.88], [-64.26, -45.24], [-64.77, -46.55],
+       [-65.4, -47.8], [-66.16, -48.96], [-67.09, -50.02], [-68.11, -50.95], [-69.25, -51.76], [-70.48, -52.41], [-71.79, -52.92], [-73.15, -53.26], [-74.55, -53.43],
+       [-75.94, -53.43], [-77.34, -53.26], [-78.69, -52.92], [-80.01, -52.41], [-81.23, -51.76], [-82.38, -50.95], [-83.44, -50.02], [-84.32, -48.96], [-85.13, -47.8],
+       [-85.76, -46.55], [-86.23, -45.24], [-86.53, -43.88], [-86.69, -42.49], [-88.01, -12.49], [-88.26, -6.0]
+      ],
+      "w": 112,
+      "at": [0.0, 4.417, 38.597],
+      "axis": [0, 0.19, 0.982],
+      "within": {"pts": [[-51.4, -53.6], [-53.28, -6.0], [53.28, -6.0], [51.4, -53.6]], "d": 240, "at": [0.0, 4.417, 38.597], "axis": [0, 0.19, 0.982]},
+      "round": 2.0
+     },
+     {"box": [130, 200, 30], "at": [0.0, 2.046, 26.334], "axis": [0, 0.19, 0.982], "cut": true},
+     {
+      "side": [
+       [-83.99, -5.0], [-83.99, -41.0], [-77.51, -42.76], [-75.73, -51.0], [-73.87, -50.8], [-72.39, -50.51], [-71.33, -50.04], [-70.27, -49.45], [-69.34, -48.73],
+       [-68.49, -47.88], [-67.77, -46.95], [-67.22, -45.93], [-66.76, -44.83], [-66.46, -43.69], [-66.33, -42.51], [-65.57, -25.83], [-65.44, -24.94], [-65.19, -24.13],
+       [-64.77, -23.41], [-64.22, -22.74], [-63.54, -22.23], [-62.78, -21.85], [-61.93, -21.59], [-61.08, -21.51], [-55.62, -21.51], [-55.28, -21.21], [79.0, -21.21],
+       [80.18, -20.87], [81.28, -20.32], [82.26, -19.65], [83.15, -18.84], [83.91, -17.91], [84.54, -16.85], [85.01, -15.75], [85.31, -14.57], [85.47, -13.38], [85.47, -5.0]
+      ],
+      "w": 101.0,
+      "at": [0.0, 4.417, 38.597],
+      "axis": [0, 0.19, 0.982],
+      "cut": true
+     },
+     {"box": [98.2, 8.0, 44.0], "at": [0.0, -90.06, 13.576], "axis": [0, 0.19, 0.982], "cut": true},
+     {"box": [14.98, 21.0, 14.0], "at": [0.0, -92.718, -0.17], "axis": [0, 0.19, 0.982], "cut": true},
+     {"box": [14.98, 1.2, 9.2], "at": [0.0, -80.965, 2.141], "axis": [0, 0.19, 0.982]},
+     {"box": [75.0, 130.3, 0.6], "at": [0.0, 11.447, 12.477], "axis": [0, 0.19, 0.982], "cut": true},
+     {"cyl": [10.0, 2.2], "at": [-43.0, -77.397, 0.0], "axis": [0, 0, 1]},
+     {"cyl": [10.0, 2.2], "at": [43.0, -77.397, 0.0], "axis": [0, 0, 1]},
+     {"cyl": [10.0, 2.2], "at": [-43.0, 77.8, 0.0], "axis": [0, 0, 1]},
+     {"cyl": [10.0, 2.2], "at": [43.0, 77.8, 0.0], "axis": [0, 0, 1]},
+     {"cyl": [8.0, 1.0], "at": [-43.0, -77.397, -0.48], "axis": [0, 0, 1], "cut": true},
+     {"cyl": [8.0, 1.0], "at": [43.0, -77.397, -0.48], "axis": [0, 0, 1], "cut": true},
+     {"cyl": [8.0, 1.0], "at": [-43.0, 77.8, -0.48], "axis": [0, 0, 1], "cut": true},
+     {"cyl": [8.0, 1.0], "at": [43.0, 77.8, -0.48], "axis": [0, 0, 1], "cut": true},
+     {"cyl": [7.3, 6.0], "at": [-45.7, -56.302, 24.873], "axis": [0, 0.19, 0.982], "cut": true},
+     {"cyl": [7.3, 6.0], "at": [45.7, -56.302, 24.873], "axis": [0, 0.19, 0.982], "cut": true},
+     {"cyl": [7.3, 6.0], "at": [-45.7, 43.058, 5.663], "axis": [0, 0.19, 0.982], "cut": true},
+     {"cyl": [7.3, 6.0], "at": [45.7, 43.058, 5.663], "axis": [0, 0.19, 0.982], "cut": true},
+     {"cyl": [11.4, 2.0], "at": [-45.7, -55.485, 29.095], "axis": [0, 0.19, 0.982]},
+     {"cyl": [11.4, 2.0], "at": [45.7, -55.485, 29.095], "axis": [0, 0.19, 0.982]},
+     {"cyl": [11.4, 2.0], "at": [-45.7, 43.875, 9.885], "axis": [0, 0.19, 0.982]},
+     {"cyl": [11.4, 2.0], "at": [45.7, 43.875, 9.885], "axis": [0, 0.19, 0.982]}
+    ],
+    "c": "drw",
+    "src": "CASE_D",
+    "tol": 0.15,
+    "base": "1.10 above the desk",
+    "note": "made square to the leaning face (axis)"
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (enclosure maker's data)",
+   "colour": "#17181a",
+   "finish": "satin black with the same fine grain as the lid",
+   "detail": [
+    "The leg is a hollow bar over the whole width at the rear: flat front, half round bottom; it lifts the rear by 10.94 degrees.",
+    "The rear panel stands 0.5 to 1.5 behind the rear edges of the case.",
+    "Four screws in deep round holes, a shallow field for the label, four bosses with rubber feet."
+   ],
+   "references": [
+    {
+     "source": "CASE_D",
+     "url": "https://www.bopla.de/fileadmin/product_data/Alle_Futura-Portas-Bopult/45810000_BP-810.pdf",
+     "shows": "side view, section, view from below with sizes",
+     "found_on": "https://de.rs-online.com/web/p/pultgehause/6565799",
+     "pdf_page": 1
+    },
+    {
+     "source": "CASE_U",
+     "url": "https://www.bopla.de/fileadmin/product_data/00_Einzelproduktbilder/Futura_Portas_Bopult/BP-810-3_B-45810000.jpg",
+     "shows": "bare base from below",
+     "found_on": "https://www.bopla.de/en/enclosure-technology/futura-bopult/enclosure-10/console-enclosures/bp-810"
+    },
+    {
+     "source": "USED_UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e2833995-8ca2-45e3-9563-4a826bf9113d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "real base from below",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2476241143-faderfox-pc4-midi-pot-knob-controller-24-knobs"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-07.jpg",
+     "shows": "real side outline",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "EC4_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/05_Faderfox-EC4-2048x1205.jpg",
+     "shows": "same base on the sister unit, straight from below",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/a384f00d-7df1-4397-a1d0-f8efb7a420b5?rule=ecg_mp_eps$_87.jpg",
+     "shows": "leg and notch from the rear",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2476241143-faderfox-pc4-midi-pot-knob-controller-24-knobs"
+    }
+   ],
+   "build": [
+    "Draw the side outline of the base (BASE in this file), pull it over 106, narrow it to 102.7 at the bottom of the leg, round all outer edges with 2.0.",
+    "Hollow it (wall 2.5), cut the rear opening, the notch, the label field 75 x 130.3 x 0.3 and the four screw holes.",
+    "Add the four foot bosses, then turn the whole by 10.94 degrees."
+   ],
+   "unknown": ["inside of the case: no picture of an open PC4 was found"],
+   "used_for": ["case_bottom"]
+  },
+  {
+   "id": "rear_plate",
+   "name": "Rear panel, a separate plate slid between lid and base",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 98.2, "c": "drw", "src": "CASE_D", "tol": 0.15, "how": "visible opening 98.2"},
+    "d": {"v": 37.8, "c": "drw", "src": "CASE_D", "tol": 0.15, "how": "visible opening 37.8"},
+    "h": {"v": 2.2, "c": "drw", "src": "CASE_D", "tol": 0.1, "how": "thickness"}
+   },
+   "dims": {
+    "jack_hole_dia": {"v": 5.3, "c": "photo", "src": "REAR+EC4_REAR", "tol": 0.25},
+    "usb_opening_w": {"v": 11.4, "c": "photo", "src": "USED_REAR+EC4_REAR", "tol": 0.3, "how": "a gap of about 0.3 round the socket"},
+    "usb_opening_h": {"v": 12.7, "c": "photo", "src": "USED_REAR+EC4_REAR", "tol": 0.3},
+    "tongue_w": {"v": 14.98, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "tongue at the bottom, in the notch of the base"},
+    "tongue_length": {"v": 6.5, "c": "drw", "src": "CASE_D", "tol": 0.2, "how": "runs into the case"},
+    "edge_step": {"v": 1.2, "c": "drw", "src": "CASE_D", "tol": 0.15, "how": "its edges are 1.0 thick and lie behind the edges of the case"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [[-49.1, -18.9], [49.1, -18.9], [49.1, 18.9], [-49.1, 18.9]],
+      "holes": [
+       [
+        [28.61, -13.18], [28.57, -12.72], [28.45, -12.274], [28.255, -11.855], [27.99, -11.477], [27.663, -11.15], [27.285, -10.885], [26.866, -10.69], [26.42, -10.57],
+        [25.96, -10.53], [25.5, -10.57], [25.054, -10.69], [24.635, -10.885], [24.257, -11.15], [23.93, -11.477], [23.665, -11.855], [23.47, -12.274], [23.35, -12.72],
+        [23.31, -13.18], [23.35, -13.64], [23.47, -14.086], [23.665, -14.505], [23.93, -14.883], [24.257, -15.21], [24.635, -15.475], [25.054, -15.67], [25.5, -15.79],
+        [25.96, -15.83], [26.42, -15.79], [26.866, -15.67], [27.285, -15.475], [27.663, -15.21], [27.99, -14.883], [28.255, -14.505], [28.45, -14.086], [28.57, -13.64]
+       ],
+       [
+        [-23.31, -13.18], [-23.35, -12.72], [-23.47, -12.274], [-23.665, -11.855], [-23.93, -11.477], [-24.257, -11.15], [-24.635, -10.885], [-25.054, -10.69],
+        [-25.5, -10.57], [-25.96, -10.53], [-26.42, -10.57], [-26.866, -10.69], [-27.285, -10.885], [-27.663, -11.15], [-27.99, -11.477], [-28.255, -11.855],
+        [-28.45, -12.274], [-28.57, -12.72], [-28.61, -13.18], [-28.57, -13.64], [-28.45, -14.086], [-28.255, -14.505], [-27.99, -14.883], [-27.663, -15.21],
+        [-27.285, -15.475], [-26.866, -15.67], [-26.42, -15.79], [-25.96, -15.83], [-25.5, -15.79], [-25.054, -15.67], [-24.635, -15.475], [-24.257, -15.21],
+        [-23.93, -14.883], [-23.665, -14.505], [-23.47, -14.086], [-23.35, -13.64]
+       ],
+       [
+        [25.3, 1.54], [25.274, 1.835], [25.197, 2.121], [25.072, 2.39], [24.902, 2.633], [24.693, 2.842], [24.45, 3.012], [24.181, 3.137], [23.895, 3.214], [23.6, 3.24],
+        [23.305, 3.214], [23.019, 3.137], [22.75, 3.012], [22.507, 2.842], [22.298, 2.633], [22.128, 2.39], [22.003, 2.121], [21.926, 1.835], [21.9, 1.54], [21.926, 1.245],
+        [22.003, 0.959], [22.128, 0.69], [22.298, 0.447], [22.507, 0.238], [22.75, 0.068], [23.019, -0.057], [23.305, -0.134], [23.6, -0.16], [23.895, -0.134],
+        [24.181, -0.057], [24.45, 0.068], [24.693, 0.238], [24.902, 0.447], [25.072, 0.69], [25.197, 0.959], [25.274, 1.245]
+       ],
+       [
+        [-21.9, 1.54], [-21.926, 1.835], [-22.003, 2.121], [-22.128, 2.39], [-22.298, 2.633], [-22.507, 2.842], [-22.75, 3.012], [-23.019, 3.137], [-23.305, 3.214],
+        [-23.6, 3.24], [-23.895, 3.214], [-24.181, 3.137], [-24.45, 3.012], [-24.693, 2.842], [-24.902, 2.633], [-25.072, 2.39], [-25.197, 2.121], [-25.274, 1.835],
+        [-25.3, 1.54], [-25.274, 1.245], [-25.197, 0.959], [-25.072, 0.69], [-24.902, 0.447], [-24.693, 0.238], [-24.45, 0.068], [-24.181, -0.057], [-23.895, -0.134],
+        [-23.6, -0.16], [-23.305, -0.134], [-23.019, -0.057], [-22.75, 0.068], [-22.507, 0.238], [-22.298, 0.447], [-22.128, 0.69], [-22.003, 0.959], [-21.926, 1.245]
+       ],
+       [[-5.7, -1.35], [5.7, -1.35], [5.7, 11.35], [-5.7, 11.35]]
+      ],
+      "h": 2.2,
+      "at": [0, 0, -2.2]
+     },
+     {"box": [14.9, 2.0, 1.0], "at": [0, 19.85, -2.2]}
+    ],
+    "c": "drw",
+    "src": "CASE_D+REAR",
+    "tol": 0.2,
+    "base": "outer face of the panel"
+   },
+   "look": {"type": "panel"},
+   "material": "ABS (enclosure maker's data)",
+   "colour": "#1a1b1d",
+   "finish": "fine even grain, a little finer than the case",
+   "detail": ["Holes for two jacks, two screws and the USB socket.", "No printing on it: the words Midi out and Midi in stand on the top plate above the jacks."],
+   "references": [
+    {
+     "source": "CASE_D",
+     "url": "https://www.bopla.de/fileadmin/product_data/Alle_Futura-Portas-Bopult/45810000_BP-810.pdf",
+     "shows": "size, step and tongue",
+     "found_on": "https://de.rs-online.com/web/p/pultgehause/6565799",
+     "pdf_page": 1
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5745.jpg",
+     "shows": "real panel straight on",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-micromodul-sc4-und-pc4-test/"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/a384f00d-7df1-4397-a1d0-f8efb7a420b5?rule=ecg_mp_eps$_87.jpg",
+     "shows": "real panel at an angle",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2476241143-faderfox-pc4-midi-pot-knob-controller-24-knobs"
+    },
+    {
+     "source": "CASE_O",
+     "url": "https://www.bopla.de/fileadmin/product_data/00_Einzelproduktbilder/Futura_Portas_Bopult/BP-810-2_B-45810000.jpg",
+     "shows": "the bare panel on its own",
+     "found_on": "https://www.bopla.de/en/enclosure-technology/futura-bopult/enclosure-10/console-enclosures/bp-810"
+    },
+    {
+     "source": "EC4_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/06_Faderfox-EC4-2048x1205.jpg",
+     "shows": "same panel on the sister unit",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    }
+   ],
+   "build": [
+    "Plate 98.2 x 37.8 x 2.2, square to the leaning top (it leans back by 10.94 degrees).",
+    "Cut the five openings.",
+    "Its face lies 1.8 inside the rear edge of the seam."
+   ],
+   "unknown": ["exact width of the gap round the USB socket"],
+   "used_for": ["rear_plate"]
+  },
+  {
+   "id": "panel_plate",
+   "name": "Printed metal plate of the panel (cover)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 97.77, "c": "photo", "src": "TOP", "tol": 0.15},
+    "d": {"v": 156.88, "c": "photo", "src": "TOP", "tol": 0.2, "how": "in plan; 159.8 along the face"},
+    "h": {"v": 1.0, "c": "photo", "src": "SIDE+CASE_D", "tol": 0.15, "how": "recess 1.02 deep on the drawing, and the plate is level with the rim"}
+   },
+   "dims": {
+    "length_along_face": {"v": 159.79, "c": "photo", "src": "TOP", "tol": 0.15},
+    "below_the_rim": {"v": 0.0, "c": "photo", "src": "SIDE", "tol": 0.1, "how": "level with the rim: the white frame 1 mm inside the rim is fully seen at a grazing angle"},
+    "gap_round_it": {"v": 0.2, "c": "photo", "src": "TOP+USED_FRONT", "tol": 0.1, "how": "dark line round the plate"}
+   },
+   "look": {"type": "plate"},
+   "material": "aluminium sheet, black",
+   "colour": "#141517",
+   "finish": "satin with very fine brushed lines from front to back (2 to 5 mm long), white print",
+   "detail": [
+    "Lies in the recess of the lid with a gap of about 0.2 all round.",
+    "Holes for 24 pot shafts, two keys and two lamps.",
+    "No screws or rivets can be seen: it is glued in (est).",
+    "The edges of its holes are bare bright metal; seen as a thin silver arc in the gap under the knobs.",
+    "Two editions of the lettering exist with the same places and sizes: slim letters of one stroke width with round ends (shop photos TOP, FRONT, KNOBS, SIDE and a unit sold as 2023: the newer one, used here) and bold Arial-like letters (maker photos and older used units)."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-04.jpg",
+     "shows": "outline, holes, printing",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "MAKER_TOP",
+     "url": "https://www.faderfox.de/pictures/PC4%20pictures.zip#pc4%20top%20view%20white%20large.jpg",
+     "shows": "the same, maker's photo",
+     "found_on": "https://www.faderfox.de/pc4.html"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-05.jpg",
+     "shows": "surface close up",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "USED_FRONT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ca871dd7-53a7-4a4d-9980-2e7c720d75d0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "edge of the plate on a real unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2476241143-faderfox-pc4-midi-pot-knob-controller-24-knobs"
+    }
+   ],
+   "build": [
+    "One sheet on the slope, openings from assembly.json, printing from dossier.json.",
+    "Brushed look: very fine lines in y (front to back), roughness about 0.4, black with a little metal.",
+    "Bevel the edges of the 28 holes by 0.1 and give them bare bright metal: a thin silver arc shows under the front of the knobs."
+   ],
+   "unknown": ["how it is fixed (glued, est)"],
+   "used_for": ["panel_plate"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw (one of 4 from below)",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 5.5, "c": "photo", "src": "USED_UNDER+EC4_UNDER", "tol": 0.4, "how": "head"},
+    "h": {"v": 16.0, "c": "est", "src": null, "tol": 4.0, "how": "BOPLA's render shows a screw about three times as long as its head is wide"}
+   },
+   "dims": {
+    "head_h": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"},
+    "thread_dia": {"v": 3.0, "c": "est", "src": null, "tol": 0.4, "how": "BOPLA posts have a hole of 2.8 to 3.6 in the drawing"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [3.0, 14.0]},
+     {"rz": [[0.01, 14.0], [2.75, 14.0], [2.75, 15.0], [2.2, 15.7], [0.01, 16.0]]},
+     {"box": [2.9, 0.8, 2.0], "at": [0, 0, 14.6], "cut": true},
+     {"box": [0.8, 2.9, 2.0], "at": [0, 0, 14.6], "cut": true}
+    ],
+    "c": "photo",
+    "src": "USED_UNDER",
+    "tol": 0.4,
+    "base": "end of the thread"
+   },
+   "look": {"type": "screw"},
+   "material": "steel, plated",
+   "colour": "#b9bcbf",
+   "finish": "bright, cross slot",
+   "references": [
+    {
+     "source": "USED_UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e2833995-8ca2-45e3-9563-4a826bf9113d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "four silver screws in their holes",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2476241143-faderfox-pc4-midi-pot-knob-controller-24-knobs"
+    },
+    {
+     "source": "CASE_O",
+     "url": "https://www.bopla.de/fileadmin/product_data/00_Einzelproduktbilder/Futura_Portas_Bopult/BP-810-2_B-45810000.jpg",
+     "shows": "the four screws of the enclosure",
+     "found_on": "https://www.bopla.de/en/enclosure-technology/futura-bopult/enclosure-10/console-enclosures/bp-810"
+    },
+    {
+     "source": "EC4_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/05_Faderfox-EC4-2048x1205.jpg",
+     "shows": "same screws on the sister unit",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "CASE_D",
+     "url": "https://www.bopla.de/fileadmin/product_data/Alle_Futura-Portas-Bopult/45810000_BP-810.pdf",
+     "shows": "places",
+     "found_on": "https://de.rs-online.com/web/p/pultgehause/6565799",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Pan head with a cross slot, sunk in the 7.3 holes of the base."],
+   "unknown": ["length of the thread"],
+   "used_for": ["case_screw.rear_left", "case_screw.rear_right", "case_screw.front_left", "case_screw.front_right"]
+  },
+  {
+   "id": "rear_screw",
+   "name": "Rear panel screw (one of 2)",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 5.5, "c": "photo", "src": "REAR+EC4_REAR", "tol": 0.25, "how": "head"},
+    "h": {"v": 9.0, "c": "est", "src": null, "tol": 3.0, "how": "length can not be seen"}
+   },
+   "dims": {
+    "head_h": {"v": 2.1, "c": "est", "src": null, "tol": 0.4, "how": "round head, seen at an angle on the used unit"},
+    "thread_dia": {"v": 3.0, "c": "est", "src": null, "tol": 0.3, "how": "usual thread for this head"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [3.0, 6.9]},
+     {"rz": [[0.01, 6.9], [2.75, 6.9], [2.72, 7.6], [2.45, 8.2], [1.9, 8.65], [1.0, 8.93], [0.01, 9.0]]},
+     {"box": [2.9, 0.75, 2.0], "at": [0, 0, 7.3], "cut": true},
+     {"box": [0.75, 2.9, 2.0], "at": [0, 0, 7.3], "cut": true}
+    ],
+    "c": "photo",
+    "src": "REAR+USED_REAR",
+    "tol": 0.3,
+    "base": "end of the thread"
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#1d1d1f",
+   "finish": "black, glossy round head, Pozidriv cross slot",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5745.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-micromodul-sc4-und-pc4-test/"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/a384f00d-7df1-4397-a1d0-f8efb7a420b5?rule=ecg_mp_eps$_87.jpg",
+     "shows": "round head at an angle",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2476241143-faderfox-pc4-midi-pot-knob-controller-24-knobs"
+    },
+    {
+     "source": "EC4_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/06_Faderfox-EC4-2048x1205.jpg",
+     "shows": "same screws on the sister unit",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    }
+   ],
+   "build": ["Round head 5.5 with a cross slot, standing on the rear panel."],
+   "unknown": ["what they hold inside (most likely the board with the sockets)"],
+   "used_for": ["rear_screw.left", "rear_screw.right"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 7.8, "c": "photo", "src": "USED_UNDER+EC4_UNDER+CASE_D", "tol": 0.4, "how": "fills the 8.0 recess of the boss"},
+    "h": {"v": 1.62, "c": "photo", "src": "EC4_LEFT+EC4_RIGHT+EC4_REAR+CASE_D", "tol": 0.4, "how": "1.1 seen below the boss and 0.52 in its recess"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0.01, 0.0], [0.9, 0.03], [1.7, 0.14], [2.4, 0.34], [3.0, 0.62], [3.45, 0.94], [3.75, 1.3], [3.9, 1.62], [0.01, 1.62]],
+    "base": "desk",
+    "c": "photo",
+    "src": "EC4_LEFT+EC4_RIGHT",
+    "tol": 0.3
+   },
+   "look": {"type": "foot"},
+   "material": "clear soft plastic (polyurethane, est), self-adhesive (est)",
+   "colour": "#3a3c3f",
+   "finish": "clear and glossy like a lens: on the black case it looks black with one bright spot of light",
+   "references": [
+    {
+     "source": "USED_UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e2833995-8ca2-45e3-9563-4a826bf9113d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "real feet on the used PC4",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2476241143-faderfox-pc4-midi-pot-knob-controller-24-knobs"
+    },
+    {
+     "source": "CASE_D",
+     "url": "https://www.bopla.de/fileadmin/product_data/Alle_Futura-Portas-Bopult/45810000_BP-810.pdf",
+     "shows": "place and size of the bosses",
+     "found_on": "https://de.rs-online.com/web/p/pultgehause/6565799",
+     "pdf_page": 1
+    },
+    {
+     "source": "EC4_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/08_Faderfox-EC4-2048x1205.jpg",
+     "shows": "feet on the desk, sister unit",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "CASE_U",
+     "url": "https://www.bopla.de/fileadmin/product_data/00_Einzelproduktbilder/Futura_Portas_Bopult/BP-810-3_B-45810000.jpg",
+     "shows": "the four feet on the bare case",
+     "found_on": "https://www.bopla.de/en/enclosure-technology/futura-bopult/enclosure-10/console-enclosures/bp-810"
+    }
+   ],
+   "build": ["Clear low dome 7.8 wide in the 8.0 recess of the boss, 1.1 of it below the boss."],
+   "unknown": ["maker and type", "its height to better than 0.4: the readings in three pictures lie between 0.7 and 1.7 below the boss"],
+   "used_for": ["foot.rear_left", "foot.rear_right", "foot.front_left", "foot.front_right"]
+  },
+  {
+   "id": "knob",
+   "name": "Rubber knob",
+   "kind": "knob",
+   "count": 24,
+   "size": {
+    "dia": {"v": 12.5, "c": "photo", "src": "KNOBS+FRONT+TOP", "tol": 0.2, "how": "ring at the foot"},
+    "h": {"v": 18.18, "c": "photo", "src": "KNOBS+FRONT+SIDE", "tol": 0.2, "how": "top above the metal plate"}
+   },
+   "dims": {
+    "body_dia_bottom": {"v": 10.5, "c": "photo", "src": "KNOBS+FRONT", "tol": 0.15, "how": "just above the ring"},
+    "body_dia_top": {"v": 9.8, "c": "photo", "src": "KNOBS+FRONT", "tol": 0.15, "how": "at 15.6 above the plate"},
+    "gap_to_plate": {"v": 1.5, "c": "photo", "src": "KNOBS+FRONT", "tol": 0.2, "how": "the shaft is seen in it"},
+    "grooves": 5,
+    "groove_w": {"v": 1.1, "c": "photo", "src": "KNOBS+FRONT", "tol": 0.25},
+    "groove_from_h": {"v": 5.4, "c": "photo", "src": "KNOBS+FRONT", "tol": 0.4},
+    "groove_to_h": {"v": 15.9, "c": "photo", "src": "KNOBS+FRONT", "tol": 0.4},
+    "line_w": {"v": 1.4, "c": "photo", "src": "KNOBS+FRONT+TOP", "tol": 0.15, "how": "white line over the top and down the side"},
+    "opening_dia": {"v": 6.9, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "hole in the metal plate, seen under the knobs of the front row, with a thin bright edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [
+       [4.7, 1.5], [6.2, 1.5], [6.25, 1.75], [6.2, 2.1], [6.0, 2.6], [5.75, 3.05], [5.4, 3.75], [5.3, 4.1], [5.23, 5.1], [5.19, 6.1], [5.11, 8.1], [5.06, 10.1], [5.02, 12.1],
+       [4.96, 14.1], [4.9, 15.6], [4.86, 16.2], [4.7, 16.7], [4.4, 17.2], [4.0, 17.6], [3.3, 17.92], [0.01, 18.18]
+      ]
+     },
+     {"cyl": [1.15, 10.6], "at": [4.607, -2.66, 5.3], "cut": true},
+     {"cyl": [1.15, 10.6], "at": [4.607, 2.66, 5.3], "cut": true},
+     {"cyl": [1.15, 10.6], "at": [0.0, 5.32, 5.3], "cut": true},
+     {"cyl": [1.15, 10.6], "at": [-4.607, 2.66, 5.3], "cut": true},
+     {"cyl": [1.15, 10.6], "at": [-4.607, -2.66, 5.3], "cut": true},
+     {"rz": [[0.01, 1.4], [3.3, 1.4], [3.3, 6.0], [0.01, 6.0]], "cut": true},
+     {
+      "side": [
+       [-0.6, 17.95], [-3.35, 17.8], [-4.45, 17.1], [-4.9, 16.2], [-5.0, 14.1], [-5.12, 10.1], [-5.23, 6.1], [-5.3, 4.2], [-5.0, 4.2], [-4.8, 8.0], [-4.6, 15.8],
+       [-3.2, 17.3], [-0.6, 17.6]
+      ],
+      "w": 1.4,
+      "colour": "#f2f3f3"
+     }
+    ],
+    "c": "photo",
+    "src": "KNOBS+FRONT+SIDE",
+    "tol": 0.15,
+    "base": "face of the metal plate",
+    "rz": [
+     [4.7, 1.5], [6.2, 1.5], [6.25, 1.75], [6.2, 2.1], [6.0, 2.6], [5.75, 3.05], [5.4, 3.75], [5.3, 4.1], [5.23, 5.1], [5.19, 6.1], [5.11, 8.1], [5.06, 10.1], [5.02, 12.1],
+     [4.96, 14.1], [4.9, 15.6], [4.86, 16.2], [4.7, 16.7], [4.4, 17.2], [4.0, 17.6], [3.3, 17.92], [0.01, 18.18]
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#1b1c1e", "body_color": "#1b1c1e", "pointer_color": "#f2f3f3"},
+   "material": "soft rubber with a white moulded line",
+   "colour": "#1b1c1e",
+   "finish": "dead matt, slightly dusty; the line is white and a little raised",
+   "detail": [
+    "Slightly conical body with a rounded top edge and a ring at the foot.",
+    "Five flutes at 60 degree steps, the sixth place is taken by the white line.",
+    "The white line starts near the middle of the top, bends over the edge and runs down to the ring.",
+    "The knob does not touch the plate: 1.5 of the shaft can be seen."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 270.0, "c": "photo", "src": "TOP", "tol": 5, "how": "printed scale from -135 to +135 degrees"}},
+   "mount": "push fit on the 6.1 shaft",
+   "references": [
+    {
+     "source": "KNOBS",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-06.jpg",
+     "shows": "side shape, flutes, ring, gap",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-05.jpg",
+     "shows": "side shape and white line",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-04.jpg",
+     "shows": "plan",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "USED_FRONT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ca871dd7-53a7-4a4d-9980-2e7c720d75d0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "real used knobs close up",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2476241143-faderfox-pc4-midi-pot-knob-controller-24-knobs"
+    },
+    {
+     "source": "USED_KNOBS",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/fb57858e-d81d-423c-bbca-9674b1c1c1fa?rule=ecg_mp_eps$_87.jpg",
+     "shows": "white line over the top edge",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2476241143-faderfox-pc4-midi-pot-knob-controller-24-knobs"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-07.jpg",
+     "shows": "outline against the light",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    }
+   ],
+   "build": ["Revolve the outline (radius, height above the plate).", "Cut five flutes 1.1 wide.", "Lay the white line 1.4 wide over the top and down the side."],
+   "unknown": ["shaft end inside the knob"],
+   "used_for": [
+    "pot.1",
+    "pot.2",
+    "pot.3",
+    "pot.4",
+    "pot.5",
+    "pot.6",
+    "pot.7",
+    "pot.8",
+    "pot.9",
+    "pot.10",
+    "pot.11",
+    "pot.12",
+    "pot.13",
+    "pot.14",
+    "pot.15",
+    "pot.16",
+    "pot.17",
+    "pot.18",
+    "pot.19",
+    "pot.20",
+    "pot.21",
+    "pot.22",
+    "pot.23",
+    "pot.24"
+   ]
+  },
+  {
+   "id": "pot_shaft",
+   "name": "Pot shaft, seen under the knob",
+   "kind": "other",
+   "count": 24,
+   "size": {
+    "dia": {"v": 6.1, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "seen against the light under the knobs"},
+    "h": {"v": 8.0, "c": "est", "src": null, "tol": 3.0, "how": "it ends inside the knob"}
+   },
+   "look": {"type": "shaft"},
+   "material": "plastic",
+   "colour": "#17181a",
+   "finish": "glossy black, round",
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-07.jpg",
+     "shows": "seen against the light under the knobs",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-06.jpg",
+     "shows": "seen in the gap under the knobs",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-05.jpg",
+     "shows": "seen in the gap under the knobs",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {"source": "MANUAL", "url": "https://www.faderfox.de/PDF/PC4%20Manual%20V03.PDF", "shows": "24 pots", "found_on": "https://www.faderfox.de/pc4.html", "pdf_page": 2}
+   ],
+   "build": ["Plain cylinder from below the plate into the knob."],
+   "unknown": ["maker and type of the pot", "shape of the shaft end inside the knob (round, D or splined)"],
+   "used_for": [
+    "shaft.1",
+    "shaft.2",
+    "shaft.3",
+    "shaft.4",
+    "shaft.5",
+    "shaft.6",
+    "shaft.7",
+    "shaft.8",
+    "shaft.9",
+    "shaft.10",
+    "shaft.11",
+    "shaft.12",
+    "shaft.13",
+    "shaft.14",
+    "shaft.15",
+    "shaft.16",
+    "shaft.17",
+    "shaft.18",
+    "shaft.19",
+    "shaft.20",
+    "shaft.21",
+    "shaft.22",
+    "shaft.23",
+    "shaft.24"
+   ]
+  },
+  {
+   "id": "shift_key",
+   "name": "Shift key cap",
+   "kind": "button",
+   "count": 2,
+   "size": {"dia": {"v": 9.2, "c": "photo", "src": "TOP", "tol": 0.15}, "h": {"v": 2.4, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "top above the metal plate"}},
+   "dims": {
+    "opening_dia": {"v": 9.6, "c": "photo", "src": "TOP+FRONT", "tol": 0.25, "how": "hole in the metal plate"},
+    "top_edge_r": {"v": 0.4, "c": "photo", "src": "FRONT+USED_FRONT", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[4.6, -1.5], [4.6, 2.0], [4.48, 2.28], [4.2, 2.4], [0.01, 2.4]],
+    "base": "face of the metal plate",
+    "c": "photo",
+    "src": "FRONT+TOP",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "round", "cap_color": "#1c1d1f"},
+   "material": "plastic",
+   "colour": "#1c1d1f",
+   "finish": "fine grain on the flat top, matt black, no print",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-05.jpg",
+     "shows": "side and grain",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-04.jpg",
+     "shows": "plan",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "USED_FRONT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ca871dd7-53a7-4a4d-9980-2e7c720d75d0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "real used key",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2476241143-faderfox-pc4-midi-pot-knob-controller-24-knobs"
+    },
+    {
+     "source": "MAKER_ANGLE",
+     "url": "https://www.faderfox.de/pictures/PC4%20pictures.zip#pc4%20side%20view%20large.jpg",
+     "shows": "both keys",
+     "found_on": "https://www.faderfox.de/pc4.html"
+    }
+   ],
+   "build": ["Flat round cap 9.2 with a small rounded edge.", "Same grain as the case on its top."],
+   "unknown": ["switch under it"],
+   "used_for": ["shift.left", "shift.right"]
+  },
+  {
+   "id": "led_data",
+   "name": "Data lamp, red 3 mm LED",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "dia": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "fits the usual 3 mm LED"},
+    "h": {"v": 1.62, "c": "photo", "src": "FRONT+USED_REAR", "tol": 0.4, "how": "dome above the plate"}
+   },
+   "dims": {"opening_dia": {"v": 3.2, "c": "est", "src": null, "tol": 0.2, "how": "hole for a 3 mm LED"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[1.5, -4.0], [1.5, 0.2], [1.42, 0.62], [1.2, 1.05], [0.85, 1.38], [0.45, 1.56], [0.01, 1.62]],
+    "base": "face of the metal plate",
+    "c": "photo",
+    "src": "USED_REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "led", "light": "#ff2a1a", "cap_color": "#5a1014"},
+   "material": "clear tinted epoxy",
+   "colour": "#5a1014",
+   "finish": "glossy dome, red, unlit: dark red",
+   "light": {"colour": "#ff2a1a", "where": "the whole dome", "unlit": "#5a1014"},
+   "references": [
+    {
+     "source": "USED_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/a384f00d-7df1-4397-a1d0-f8efb7a420b5?rule=ecg_mp_eps$_87.jpg",
+     "shows": "the lamp close up",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2476241143-faderfox-pc4-midi-pot-knob-controller-24-knobs"
+    },
+    {
+     "source": "TOP",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-04.jpg",
+     "shows": "place",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "MAKER_ANGLE",
+     "url": "https://www.faderfox.de/pictures/PC4%20pictures.zip#pc4%20side%20view%20large.jpg",
+     "shows": "both lamps unlit",
+     "found_on": "https://www.faderfox.de/pc4.html"
+    },
+    {
+     "source": "MANUAL",
+     "url": "https://www.faderfox.de/PDF/PC4%20Manual%20V03.PDF",
+     "shows": "what it shows",
+     "found_on": "https://www.faderfox.de/pc4.html",
+     "pdf_page": 2
+    }
+   ],
+   "build": ["Half ball of a 3 mm LED standing out of the plate."],
+   "unknown": ["exact height"],
+   "used_for": ["led.data"]
+  },
+  {
+   "id": "led_sys",
+   "name": "Sys lamp, yellow 3 mm LED",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "dia": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "fits the usual 3 mm LED"},
+    "h": {"v": 1.62, "c": "photo", "src": "FRONT+USED_REAR", "tol": 0.4, "how": "dome above the plate"}
+   },
+   "dims": {"opening_dia": {"v": 3.2, "c": "est", "src": null, "tol": 0.2, "how": "hole for a 3 mm LED"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[1.5, -4.0], [1.5, 0.2], [1.42, 0.62], [1.2, 1.05], [0.85, 1.38], [0.45, 1.56], [0.01, 1.62]],
+    "base": "face of the metal plate",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "led", "light": "#ffd21a", "cap_color": "#8f8a14"},
+   "material": "clear tinted epoxy",
+   "colour": "#8f8a14",
+   "finish": "glossy dome, yellow, unlit: olive yellow",
+   "light": {"colour": "#ffd21a", "where": "the whole dome", "unlit": "#8f8a14"},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-05.jpg",
+     "shows": "the lamp close up",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://djdeals.com/wp-content/uploads/2017/06/faderfox-pc4-universal-rotary-midi-controller-04.jpg",
+     "shows": "place",
+     "found_on": "https://djdeals.com/product/faderfox-pc4-rotary-dj-controller/"
+    },
+    {
+     "source": "MAKER_ANGLE",
+     "url": "https://www.faderfox.de/pictures/PC4%20pictures.zip#pc4%20side%20view%20large.jpg",
+     "shows": "both lamps unlit",
+     "found_on": "https://www.faderfox.de/pc4.html"
+    },
+    {
+     "source": "MANUAL",
+     "url": "https://www.faderfox.de/PDF/PC4%20Manual%20V03.PDF",
+     "shows": "what it shows",
+     "found_on": "https://www.faderfox.de/pc4.html",
+     "pdf_page": 2
+    }
+   ],
+   "build": ["Half ball of a 3 mm LED standing out of the plate."],
+   "unknown": ["exact height"],
+   "used_for": ["led.sys"]
+  },
+  {
+   "id": "minijack",
+   "name": "3.5 mm jack socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 5.0, "c": "photo", "src": "REAR+EC4_REAR", "tol": 0.25, "how": "outer edge of the black collar"},
+    "h": {"v": 12.0, "c": "est", "src": null, "tol": 3.0, "how": "depth can not be seen"}
+   },
+   "dims": {
+    "bore_dia": {"v": 3.7, "c": "photo", "src": "REAR+EC4_REAR", "tol": 0.15, "how": "for a 3.5 mm plug"},
+    "collar_out": {"v": 0.0, "c": "photo", "src": "USED_REAR", "tol": 0.3, "how": "level with the panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.85, -12.0], [2.5, -12.0], [2.5, -0.15], [2.4, 0.0], [1.95, 0.0], [1.85, -0.1], [1.85, -12.0]]},
+     {"cyl": [3.7, 0.5], "at": [0, 0, -12.0], "colour": "#060607"}
+    ],
+    "c": "photo",
+    "src": "REAR+EC4_REAR",
+    "tol": 0.25,
+    "base": "face of the rear panel"
+   },
+   "look": {"type": "socket", "style": "jack_35"},
+   "material": "black plastic, spring contact inside",
+   "colour": "#0d0d0e",
+   "finish": "glossy black ring in the matt panel",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5745.jpg",
+     "shows": "both jacks straight on",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-micromodul-sc4-und-pc4-test/"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/a384f00d-7df1-4397-a1d0-f8efb7a420b5?rule=ecg_mp_eps$_87.jpg",
+     "shows": "both jacks at an angle",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2476241143-faderfox-pc4-midi-pot-knob-controller-24-knobs"
+    },
+    {
+     "source": "EC4_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/06_Faderfox-EC4-2048x1205.jpg",
+     "shows": "same jacks on the sister unit",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "MANUAL",
+     "url": "https://www.faderfox.de/PDF/PC4%20Manual%20V03.PDF",
+     "shows": "MIDI in and out on 3.5 mm jacks",
+     "found_on": "https://www.faderfox.de/pc4.html",
+     "pdf_page": 2
+    }
+   ],
+   "build": ["Ring 5.0 outside, 3.7 inside, level with the panel, dark inside."],
+   "unknown": ["maker of the jack"],
+   "used_for": ["rear.midi_out", "rear.midi_in"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket, turned by 90 degrees",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.8, "c": "photo", "src": "REAR+EC4_REAR", "tol": 0.2, "how": "metal shell"},
+    "hgt": {"v": 12.0, "c": "photo", "src": "REAR+EC4_REAR", "tol": 0.2, "how": "metal shell"},
+    "h": {"v": 16.0, "c": "est", "src": null, "tol": 1.0, "how": "usual depth of this socket"}
+   },
+   "dims": {
+    "plug_opening_w": {"v": 7.9, "c": "photo", "src": "REAR+EC4_REAR", "tol": 0.3},
+    "plug_opening_h": {"v": 9.2, "c": "photo", "src": "REAR+EC4_REAR", "tol": 0.3},
+    "tongue_w": {"v": 3.2, "c": "photo", "src": "REAR+EC4_REAR", "tol": 0.3},
+    "tongue_h": {"v": 5.6, "c": "photo", "src": "REAR+EC4_REAR", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [10.8, 12.0, 16.0], "r": 0.3, "at": [0, 0, -16.0], "colour": "#c8c6c0", "metal": true},
+     {"xy": [[4.0, -4.6], [4.0, 4.6], [-2.3, 4.6], [-4.0, 2.9], [-4.0, -2.9], [-2.3, -4.6]], "h": 12.0, "at": [0, 0, -9.5], "cut": true},
+     {"box": [3.2, 5.6, 8.0], "r": 0.2, "at": [0.3, 0, -9.5], "colour": "#e9e9e6"}
+    ],
+    "c": "photo",
+    "src": "REAR+EC4_REAR",
+    "tol": 0.3,
+    "base": "face of the rear panel"
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "plated steel shell, white insulator",
+   "colour": "#c8c6c0",
+   "finish": "dull silver frame, white inside",
+   "detail": ["Turned so that the two cut corners of the plug opening are on the left, seen from behind; the tongue stands upright."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5745.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-micromodul-sc4-und-pc4-test/"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/a384f00d-7df1-4397-a1d0-f8efb7a420b5?rule=ecg_mp_eps$_87.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2476241143-faderfox-pc4-midi-pot-knob-controller-24-knobs"
+    },
+    {
+     "source": "EC4_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/06_Faderfox-EC4-2048x1205.jpg",
+     "shows": "same socket on the sister unit, 2048 px",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "EC4_USB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/17_Faderfox-EC4-2048x1205.jpg",
+     "shows": "with the angled plug in",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    }
+   ],
+   "build": ["Shell 10.8 x 12.0, level with the panel.", "White insulator with the opening of the B plug, two corners cut on the left.", "White tongue 3.2 x 5.6."],
+   "unknown": ["exact depth of the tongue"],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "bottom_label",
+   "name": "Paper label on the underside",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 65.1, "c": "photo", "src": "UNDER2", "tol": 0.4, "how": "65.4 on the EC4"},
+    "d": {"v": 90.4, "c": "photo", "src": "UNDER2", "tol": 0.4, "how": "90.3 on the EC4"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "usual paper label"}
+   },
+   "dims": {"corner_r": {"v": 1.6, "c": "photo", "src": "UNDER2", "tol": 0.4}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [65.1, 90.4, 0.1], "r": 1.6},
+     {"box": [61.0, 0.26, 0.02], "at": [-0.35, 3.3, 0.1], "colour": "#2a2a2b"},
+     {"box": [61.1, 0.26, 0.02], "at": [-0.5, 18.0, 0.1], "colour": "#2a2a2b"},
+     {"box": [22.6, 0.26, 0.02], "at": [-19.15, -38.75, 0.1], "colour": "#2a2a2b"},
+     {"box": [26.2, 0.24, 0.02], "at": [-16.05, 4.9, 0.1], "colour": "#2a2a2b"},
+     {"box": [26.2, 0.24, 0.02], "at": [-16.05, 16.3, 0.1], "colour": "#2a2a2b"},
+     {"box": [0.24, 11.4, 0.02], "at": [-29.15, 10.6, 0.1], "colour": "#2a2a2b"},
+     {"box": [0.24, 11.4, 0.02], "at": [-2.95, 10.6, 0.1], "colour": "#2a2a2b"},
+     {"box": [26.2, 0.24, 0.02], "at": [14.05, 4.9, 0.1], "colour": "#2a2a2b"},
+     {"box": [26.2, 0.24, 0.02], "at": [14.05, 16.4, 0.1], "colour": "#2a2a2b"},
+     {"box": [0.24, 11.5, 0.02], "at": [0.95, 10.65, 0.1], "colour": "#2a2a2b"},
+     {"box": [0.24, 11.5, 0.02], "at": [27.15, 10.65, 0.1], "colour": "#2a2a2b"}
+    ],
+    "c": "photo",
+    "src": "UNDER2",
+    "tol": 0.4,
+    "base": "floor of the label field"
+   },
+   "look": {"type": "label"},
+   "material": "white paper or film, black print",
+   "colour": "#e6e7e8",
+   "finish": "matt white; silvery sheen on some units",
+   "detail": [
+    "Narrow geometric letters (like Futura Condensed) for the lines, Arial for versions and serial number, a wide heavy face for the last line; the title is underlined.",
+    "You read it from below with the rear edge of the unit up.",
+    "Later units carry the maker's name and address in two more lines at the bottom."
+   ],
+   "printed": [
+    {"text": "Edit mode functions:", "x0": 2.1, "baseline": 5.9, "x1": 24.6, "size_mm": 2.6, "c": "photo", "src": "UNDER2", "tol": 0.3},
+    {
+     "text": "- start / leave edit mode by pressing both shift keys > Sys-LED lit",
+     "x0": 1.7,
+     "baseline": 10.1,
+     "x1": 58.8,
+     "size_mm": 2.1,
+     "c": "photo",
+     "src": "UNDER2",
+     "tol": 0.3
+    },
+    {
+     "text": "- left shift key + pot 1 to 16 to right end = selects setup 1 to 16",
+     "x0": 1.7,
+     "baseline": 13.4,
+     "x1": 56.2,
+     "size_mm": 2.1,
+     "c": "photo",
+     "src": "UNDER2",
+     "tol": 0.3
+    },
+    {
+     "text": "- left shift key + pot 17 to left/right end = routing USB>Midi off/on",
+     "x0": 1.7,
+     "baseline": 16.7,
+     "x1": 61.2,
+     "size_mm": 2.1,
+     "c": "photo",
+     "src": "UNDER2",
+     "tol": 0.3
+    },
+    {
+     "text": "- left shift key + pot 18 to left/right end = routing Midi>Midi off/on",
+     "x0": 1.7,
+     "baseline": 20.1,
+     "x1": 61.3,
+     "size_mm": 2.1,
+     "c": "photo",
+     "src": "UNDER2",
+     "tol": 0.3
+    },
+    {
+     "text": "- left shift key + pot 19 to left/right end = routing Midi>USB off/on",
+     "x0": 1.7,
+     "baseline": 23.4,
+     "x1": 61.1,
+     "size_mm": 2.1,
+     "c": "photo",
+     "src": "UNDER2",
+     "tol": 0.3
+    },
+    {"text": "- left shift key + pot 20 to left end = pot jump mode", "x0": 1.7, "baseline": 26.8, "x1": 46.9, "size_mm": 2.1, "c": "photo", "src": "UNDER2", "tol": 0.3},
+    {"text": "- left shift key + pot 20 to right end = pot snap mode", "x0": 1.7, "baseline": 30.1, "x1": 47.9, "size_mm": 2.1, "c": "photo", "src": "UNDER2", "tol": 0.3},
+    {
+     "text": "- left shift key + pot 22 to right and than to left end = factory reset",
+     "x0": 1.7,
+     "baseline": 33.5,
+     "x1": 59.5,
+     "size_mm": 2.1,
+     "c": "photo",
+     "src": "UNDER2",
+     "tol": 0.3
+    },
+    {
+     "text": "- left shift key + pot 23 to right end = send current setup",
+     "x0": 1.7,
+     "baseline": 36.8,
+     "x1": 50.9,
+     "size_mm": 2.1,
+     "c": "photo",
+     "src": "UNDER2",
+     "tol": 0.3
+    },
+    {
+     "text": "- left shift key + pot 24 to right end = send all setups",
+     "x0": 1.7,
+     "baseline": 40.2,
+     "x1": 47.8,
+     "size_mm": 2.1,
+     "c": "photo",
+     "src": "UNDER2",
+     "tol": 0.3
+    },
+    {
+     "text": "- device is ready to receive setup data while in sys-mode",
+     "x0": 1.7,
+     "baseline": 43.5,
+     "x1": 50.2,
+     "size_mm": 2.1,
+     "c": "photo",
+     "src": "UNDER2",
+     "tol": 0.3
+    },
+    {
+     "text": "- setup data will be stored automatically by leaving sys-mode",
+     "x0": 1.7,
+     "baseline": 46.9,
+     "x1": 54.8,
+     "size_mm": 2.1,
+     "c": "photo",
+     "src": "UNDER2",
+     "tol": 0.3
+    },
+    {"text": "HV:MMPC4D1A", "x0": 6.7, "baseline": 55.0, "x1": 26.3, "size_mm": 2.0, "c": "photo", "src": "UNDER2", "tol": 0.3},
+    {"text": "SV:MMPC4B01", "x0": 6.7, "baseline": 59.2, "x1": 25.8, "size_mm": 2.0, "c": "photo", "src": "UNDER2", "tol": 0.3},
+    {"text": "SN: and six digits (differs from unit to unit)", "x0": 38.2, "baseline": 57.3, "x1": 55.0, "size_mm": 2.4, "c": "photo", "src": "UNDER2", "tol": 0.3},
+    {"text": "This device complies with Part 15 of the FCC Rules.", "x0": 2.4, "baseline": 68.0, "x1": 45.7, "size_mm": 2.1, "c": "photo", "src": "UNDER2", "tol": 0.3},
+    {"text": "Operation is subject to the following two conditions:", "x0": 2.4, "baseline": 71.4, "x1": 46.6, "size_mm": 2.1, "c": "photo", "src": "UNDER2", "tol": 0.3},
+    {
+     "text": "(1) this device may not cause harmful interference, and",
+     "x0": 2.4,
+     "baseline": 74.7,
+     "x1": 49.8,
+     "size_mm": 2.1,
+     "c": "photo",
+     "src": "UNDER2",
+     "tol": 0.3
+    },
+    {"text": "(2) this device must accept any interference received,", "x0": 2.4, "baseline": 78.1, "x1": 47.6, "size_mm": 2.1, "c": "photo", "src": "UNDER2", "tol": 0.3},
+    {
+     "text": "including interference that may cause undesired Operations.",
+     "x0": 2.4,
+     "baseline": 81.5,
+     "x1": 54.1,
+     "size_mm": 2.1,
+     "c": "photo",
+     "src": "UNDER2",
+     "tol": 0.3
+    },
+    {"text": "For home or studio use", "x0": 2.3, "baseline": 84.9, "x1": 22.1, "size_mm": 2.1, "c": "photo", "src": "UNDER2", "tol": 0.3},
+    {"text": "Made in Germany by Faderfox", "x0": 7.1, "baseline": 89.3, "x1": 56.4, "size_mm": 1.8, "c": "photo", "src": "UNDER2", "tol": 0.3},
+    {"sign": "line under the title", "rect": [2.1, 6.3, 24.7, 6.6], "src": "UNDER2"},
+    {"sign": "two lines over the whole width, 0.26 thick", "lines": [[1.7, 48.5, 62.7, 48.5], [1.5, 63.2, 62.6, 63.2]], "src": "UNDER2"},
+    {
+     "sign": "two frames with round corners r 1.2, line 0.24: versions on the left, serial number on the right",
+     "rects": [[3.4, 50.1, 29.6, 61.5], [33.5, 50.1, 59.7, 61.6]],
+     "src": "UNDER2"
+    },
+    {"sign": "CE sign", "rect": [54.6, 65.9, 62.0, 71.2], "src": "UNDER2"},
+    {"sign": "crossed-out bin", "rect": [55.0, 73.1, 62.0, 80.7], "src": "UNDER2"}
+   ],
+   "references": [
+    {
+     "source": "UNDER2",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5755.jpg",
+     "shows": "the whole label, readable",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-micromodul-sc4-und-pc4-test/"
+    },
+    {
+     "source": "USED_UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e2833995-8ca2-45e3-9563-4a826bf9113d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "label of a later unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2476241143-faderfox-pc4-midi-pot-knob-controller-24-knobs"
+    },
+    {
+     "source": "USED_LABEL",
+     "url": "https://rvb-img.reverb.com/i/s--6X6MeX0O--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/gqcazdudvtrcb0syxmvg.jpg",
+     "shows": "the label close up",
+     "found_on": "https://reverb.com/item/38330444-faderfox-pc4-midi-controller"
+    },
+    {
+     "source": "EC4_UNDER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/05_Faderfox-EC4-2048x1205.jpg",
+     "shows": "same size of label on the sister unit",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    }
+   ],
+   "build": [
+    "Thin sheet with round corners in the shallow field of the underside, rear edge 1.6 in front of the edge of the field.",
+    "Its print: see printed (places from its upper left corner)."
+   ],
+   "unknown": ["exact typefaces"],
+   "used_for": ["bottom_label"]
+  },
+  {
+   "id": "usb_cable",
+   "name": "Supplied USB cable with an angled B plug",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "dia": {"v": 4.5, "c": "photo", "src": "BOX", "tol": 0.6, "how": "scaled by the unit beside it"},
+    "h": {"v": 10.0, "c": "est", "src": null, "tol": 3.0, "how": "height of the coil"}
+   },
+   "dims": {
+    "plug_a_w": {"v": 12.0, "c": "est", "src": null, "tol": 0.1, "how": "standard USB A plug"},
+    "plug_a_h": {"v": 4.5, "c": "est", "src": null, "tol": 0.1, "how": "standard USB A plug"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "path": [
+       [52.0, 0.0, 2.0], [48.701, 10.287, 2.09], [39.533, 19.327, 2.18], [25.641, 26.023, 2.27], [8.732, 29.563, 2.36], [-9.13, 29.52, 2.45], [-25.779, 25.896, 2.54],
+       [-39.211, 19.133, 2.63], [-47.82, 10.05, 2.72], [-50.594, -0.252, 2.81], [-47.235, -10.523, 2.9], [-38.186, -19.519, 2.99], [-24.576, -26.147, 3.08],
+       [-8.079, -29.605, 3.17], [9.291, -29.474, 3.26], [25.43, -25.768, 3.35], [38.394, -18.938, 3.44], [46.634, -9.812, 3.53], [49.185, 0.504, 3.62],
+       [45.774, 10.759, 3.71], [36.851, 19.71, 3.8], [23.53, 26.27, 3.89], [7.449, 29.645, 3.98], [-9.429, 29.425, 4.07], [-25.059, 25.638, 4.16], [-37.559, 18.742, 4.25],
+       [-45.438, 9.573, 4.34], [-47.773, -0.757, 4.43], [-44.318, -10.994, 4.52], [-35.529, -19.899, 4.61], [-22.502, -26.391, 4.7], [-6.842, -29.683, 4.79],
+       [9.543, -29.375, 4.88], [24.665, -25.506, 4.97], [36.706, -18.544, 5.06], [44.23, -9.334, 5.15], [46.358, 1.009, 5.24], [42.868, 11.229, 5.33], [34.22, 20.087, 5.42],
+       [21.494, 26.51, 5.51], [6.257, 29.718, 5.6], [-9.633, 29.323, 5.69], [-24.25, 25.372, 5.78], [-35.837, 18.345, 5.87], [-43.012, 9.094, 5.96], [-44.94, -1.261, 6.05],
+       [-41.423, -11.462, 6.14], [-32.925, -20.274, 6.23], [-20.506, -26.627, 6.32], [-5.695, -29.752, 6.41], [9.699, -29.269, 6.5], [23.814, -25.237, 6.59],
+       [34.95, -18.145, 6.68], [41.785, -8.853, 6.77], [43.521, 1.513, 6.86], [39.985, 11.695, 6.95], [31.643, 20.459, 7.04], [19.537, 26.742, 7.13], [5.157, 29.783, 7.22],
+       [-9.742, 29.212, 7.31], [-23.355, 25.1, 7.4], [-34.047, 17.943, 7.49], [-40.547, 8.612, 7.58], [-42.099, -1.765, 7.67], [-38.553, -11.927, 7.76],
+       [-30.375, -20.643, 7.85], [-18.587, -26.856, 7.94], [-4.641, -29.812, 8.03], [9.761, -29.154, 8.12], [22.875, -24.961, 8.21]
+      ],
+      "dia": 4.5
+     },
+     {"box": [20, 15, 9], "r": 2, "at": [62, 0, 0]},
+     {"box": [18.7, 12.0, 4.5], "r": 0.3, "at": [81, 0, 2.2], "colour": "#b9bbbd", "metal": true},
+     {"box": [16, 18, 11], "r": 2, "at": [-60, 6, 0]}
+    ],
+    "c": "photo",
+    "src": "BOX",
+    "tol": 3.0,
+    "base": "desk"
+   },
+   "look": {"type": "cable"},
+   "material": "PVC cable, moulded plugs",
+   "colour": "#17181a",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "BOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5742.jpg",
+     "shows": "the supplied cable",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-micromodul-sc4-und-pc4-test/"
+    },
+    {
+     "source": "EC4_USB",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/17_Faderfox-EC4-2048x1205.jpg",
+     "shows": "the angled plug in the socket of the sister unit",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "MANUAL",
+     "url": "https://www.faderfox.de/PDF/PC4%20Manual%20V03.PDF",
+     "shows": "package contents",
+     "found_on": "https://www.faderfox.de/pc4.html",
+     "pdf_page": 2
+    }
+   ],
+   "build": ["Loose accessory, not shown in the normal view."],
+   "unknown": ["length of the cable"],
+   "used_for": ["usb_cable"]
+  },
+  {
+   "id": "midi_adapter",
+   "name": "Supplied MIDI adaptor cable: angled 3.5 mm plug to 5-pin DIN socket",
+   "kind": "cable",
+   "count": 1,
+   "size": {"dia": {"v": 4.0, "c": "photo", "src": "ADAPTOR", "tol": 0.8}, "h": {"v": 16.0, "c": "est", "src": null, "tol": 2.0, "how": "outer width of the DIN socket"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"path": [[-60, 0, 8], [-30, 8, 5], [0, 0, 3], [30, -8, 5], [60, 0, 8]], "dia": 4.0},
+     {"cyl": [16.0, 38.0], "at": [60, 0, 8], "axis": [1, 0, 0]},
+     {"cyl": [8.0, 16.0], "at": [-60, 0, 0], "axis": [0, 0, 1]}
+    ],
+    "c": "photo",
+    "src": "ADAPTOR",
+    "tol": 3.0,
+    "base": "desk"
+   },
+   "look": {"type": "cable"},
+   "material": "PVC cable, moulded plugs",
+   "colour": "#17181a",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "ADAPTOR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5741.jpg",
+     "shows": "the adaptor",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-micromodul-sc4-und-pc4-test/"
+    },
+    {
+     "source": "EC4_PLUG",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/16_Faderfox-EC4-2048x1205.jpg",
+     "shows": "its angled plug in a jack of the sister unit",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "MANUAL",
+     "url": "https://www.faderfox.de/PDF/PC4%20Manual%20V03.PDF",
+     "shows": "package contents",
+     "found_on": "https://www.faderfox.de/pc4.html",
+     "pdf_page": 2
+    }
+   ],
+   "build": ["Loose accessory, not shown in the normal view."],
+   "unknown": ["length of the cable"],
+   "used_for": ["midi_adapter"]
+  }
+ ]
+}

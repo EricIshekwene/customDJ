@@ -1,0 +1,3758 @@
+{
+ "schema": "parts/2.0",
+ "id": "akai-mpc-one",
+ "units": "mm",
+ "generated": "2026-12-24",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "top_cover",
+   "name": "Top cover: flat top face",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 272.0, "c": "drw", "src": "M26", "tol": 0.15, "how": "between the rounded edges"},
+    "d": {"v": 271.21, "c": "drw", "src": "M26", "tol": 0.15, "how": "between the rounded edges"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 1.0, "how": "the top was not seen from below; taken as thick as the side walls"}
+   },
+   "look": {"type": "plate"},
+   "material": "plastic (est: no source names it) with a coat of paint",
+   "colour": "#1f1f1e",
+   "finish": "satin black paint, fine and even; front, sides and top share it",
+   "detail": [
+    "In the real unit this is one moulding with cover_walls: the line where both bodies meet, at the foot of the round edges, must not show.",
+    "The surface is painted: a parts shop warns that its \"sensitive paint coating\" can rub off at the edges of the side walls (WOOD).",
+    "Round the data dial it is dished: 39.8 mm wide outside, 29.8 at the hole."
+   ],
+   "references": [
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan with every opening",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "BKEYS",
+     "url": "https://images.static-thomann.de/pics/bdb/_49/497976/15325017_800.jpg",
+     "shows": "natural colour",
+     "found_on": "https://www.thomann.de/be/magma_ctrl_case_mpc_one.htm"
+    },
+    {
+     "source": "GTOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614900_800.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {"source": "WOOD", "url": "https://www.mpcstuff.com/akai-mpc-one-wood-side-panels-walnut-cheek-panels/", "shows": "words: the case has a sensitive paint coating"}
+   ],
+   "build": [
+    "Flat plate, set flush into the walls (cover_walls) and joined with them.",
+    "Cut one opening for every pad, key, lamp and knob (opening_ values of each piece) and for the screen.",
+    "Dish it round the data dial."
+   ],
+   "unknown": ["thickness", "depth of the dish"],
+   "used_for": ["case.cover"]
+  },
+  {
+   "id": "cover_walls",
+   "name": "Top cover: front wall, both side walls and the round edges",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 275.0, "c": "drw", "src": "M29", "tol": 0.3, "how": "outer width; the flat top between the rounded edges is 272.0 = the published width"},
+    "d": {"v": 274.97, "c": "drw", "src": "M26", "tol": 0.15, "how": "lower rim"},
+    "h": {"v": 46.81, "c": "drw", "src": "M29", "tol": 0.1, "how": "lower rim of the cover to the top face"}
+   },
+   "dims": {
+    "edge_round": {
+     "v": 1.5,
+     "c": "drw",
+     "src": "M29",
+     "tol": 0.1,
+     "how": "all outer edges and corners, the lower rim too; straight photos of the black unit from the side (BLEFT) and of the G2 from behind (GREAR) show the same round corners"
+    },
+    "wall_thickness": {"v": 2.0, "c": "photo", "src": "GBOT", "tol": 0.4, "how": "rim seen from below on both sides"},
+    "front_wall_thickness": {"v": 2.4, "c": "photo", "src": "GBOT", "tol": 0.4, "how": "rim seen from below"},
+    "flange_thickness": {"v": 1.9, "c": "photo", "src": "GBOT", "tol": 0.4, "how": "rim of the two flanges at the rear corners, seen from below"},
+    "flange_end_z": {
+     "v": 6.67,
+     "c": "photo",
+     "src": "GREAR",
+     "tol": 0.2,
+     "how": "sharp lower edge of both flanges above the desk: 1.04 and 1.12 mm above the underside of the sheet; the drawing lets them run down to the rim"
+    },
+    "rear_opening_x0": {"v": 9.96, "c": "drw", "src": "M29", "tol": 0.1, "how": "edge of the opening for the rear panel"},
+    "rear_opening_x1": {"v": 265.04, "c": "drw", "src": "M29", "tol": 0.1, "how": "edge of the opening for the rear panel"},
+    "rear_opening_top_z": {"v": 48.09, "c": "drw", "src": "M29", "tol": 0.1, "how": "rear view + 5.595"},
+    "lean_front_and_rear": {"v": 0.38, "c": "drw", "src": "M26", "tol": 0.1, "how": "the front and rear faces lean in by this over 43.8 mm"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "front_outline: the cover from the front, x from the left edge, z above its own lower rim (which is 5.39 mm above the desk)",
+    "front_outline": [
+     [1.5, 0.0], [1.04, 0.07], [0.62, 0.29], [0.29, 0.62], [0.07, 1.04], [0.0, 1.5], [0.0, 45.31], [0.07, 45.77], [0.29, 46.19], [0.62, 46.52], [1.04, 46.74], [1.5, 46.81],
+     [273.5, 46.81], [273.96, 46.74], [274.38, 46.52], [274.71, 46.19], [274.93, 45.77], [275.0, 45.31], [275.0, 1.5], [274.93, 1.04], [274.71, 0.62], [274.38, 0.29],
+     [273.96, 0.07], [273.5, 0.0]
+    ],
+    "c": "drw",
+    "src": "M29+M26+GBOT",
+    "tol": 0.4,
+    "solids": [
+     {
+      "pts": [
+       [-136.0, 0.0], [-136.46, 0.07], [-136.88, 0.29], [-137.21, 0.62], [-137.43, 1.04], [-137.5, 1.5], [-137.5, 45.31], [-137.43, 45.77], [-137.21, 46.19],
+       [-136.88, 46.52], [-136.46, 46.74], [-136.0, 46.81], [136.0, 46.81], [136.46, 46.74], [136.88, 46.52], [137.21, 46.19], [137.43, 45.77], [137.5, 45.31], [137.5, 1.5],
+       [137.43, 1.04], [137.21, 0.62], [136.88, 0.29], [136.46, 0.07], [136.0, 0.0]
+      ],
+      "d": 290,
+      "within": [
+       {
+        "pts": [
+         [-135.7, -0.5], [-135.96, 0.0], [-136.35, 0.05], [-136.71, 0.2], [-137.02, 0.44], [-137.26, 0.75], [-137.41, 1.11], [-137.46, 1.5], [-137.1, 43.8], [-137.05, 45.7],
+         [-136.9, 46.06], [-136.66, 46.37], [-136.35, 46.61], [-135.99, 46.76], [-135.6, 46.81], [-135.4, 47.2], [135.4, 47.2], [135.6, 46.81], [135.99, 46.76],
+         [136.35, 46.61], [136.66, 46.37], [136.9, 46.06], [137.05, 45.7], [137.1, 43.8], [137.49, 1.5], [137.44, 1.11], [137.29, 0.75], [137.05, 0.44], [136.74, 0.2],
+         [136.38, 0.05], [135.99, 0.0], [135.7, -0.5]
+        ],
+        "d": 290,
+        "turn": 90
+       },
+       {"box": [275.02, 274.97, 60], "r": 1.5, "at": [0, 0.03, -2]}
+      ]
+     },
+     {"box": [271.0, 270.7, 46.0], "r": 1, "at": [0, -0.25, -1], "cut": true},
+     {"box": [272.0, 271.21, 5], "r": 1.5, "at": [0, 0, 44.81], "cut": true},
+     {
+      "pts": [
+       [-127.54, -2], [127.54, -2], [127.54, 39.2], [127.42, 40.11], [127.07, 40.95], [126.51, 41.67], [125.79, 42.23], [124.95, 42.58], [124.04, 42.7], [-124.04, 42.7],
+       [-124.95, 42.58], [-125.79, 42.23], [-126.51, 41.67], [-127.07, 40.95], [-127.42, 40.11], [-127.54, 39.2]
+      ],
+      "d": 8,
+      "at": [0, -137.1, 0],
+      "cut": true
+     },
+     {"box": [8, 268.51, 39.95], "at": [-137.5, 0, 3.06], "cut": true},
+     {"box": [8.6, 6, 2.28], "at": [-131.2, -137.1, -1], "cut": true},
+     {"box": [8, 268.51, 39.95], "at": [137.5, 0, 3.06], "cut": true},
+     {"box": [8.6, 6, 2.28], "at": [131.2, -137.1, -1], "cut": true},
+     {"box": [25.1, 10, 3.2], "at": [92.63, 137.1, 17.3], "cut": true},
+     {
+      "pts": [
+       [0.0, -3.75], [1.19, -3.68], [2.33, -3.46], [3.39, -3.12], [4.31, -2.65], [5.07, -2.08], [5.64, -1.44], [5.98, -0.73], [6.1, -0.0], [5.98, 0.73], [5.64, 1.44],
+       [5.07, 2.08], [4.31, 2.65], [3.39, 3.12], [2.33, 3.46], [1.19, 3.68], [0.0, 3.75], [-1.19, 3.68], [-2.33, 3.46], [-3.39, 3.12], [-4.31, 2.65], [-5.07, 2.08],
+       [-5.64, 1.44], [-5.98, 0.73], [-6.1, 0.0], [-5.98, -0.73], [-5.64, -1.44], [-5.07, -2.08], [-4.31, -2.65], [-3.39, -3.12], [-2.33, -3.46], [-1.19, -3.68]
+      ],
+      "d": 1.2,
+      "at": [92.63, 137.3, 18.9],
+      "cut": true
+     },
+     {
+      "pts": [
+       [0.0, -3.19], [1.01, -3.13], [1.98, -2.94], [2.88, -2.65], [3.67, -2.25], [4.31, -1.77], [4.79, -1.22], [5.09, -0.62], [5.18, -0.0], [5.09, 0.62], [4.79, 1.22],
+       [4.31, 1.77], [3.67, 2.25], [2.88, 2.65], [1.98, 2.94], [1.01, 3.13], [0.0, 3.19], [-1.01, 3.13], [-1.98, 2.94], [-2.88, 2.65], [-3.67, 2.25], [-4.31, 1.77],
+       [-4.79, 1.22], [-5.09, 0.62], [-5.18, 0.0], [-5.09, -0.62], [-4.79, -1.22], [-4.31, -1.77], [-3.67, -2.25], [-2.88, -2.65], [-1.98, -2.94], [-1.01, -3.13]
+      ],
+      "d": 2.4,
+      "at": [92.63, 137.3, 18.9],
+      "cut": true
+     },
+     {
+      "pts": [
+       [0.0, -2.06], [0.65, -2.02], [1.28, -1.91], [1.86, -1.71], [2.37, -1.46], [2.79, -1.15], [3.1, -0.79], [3.29, -0.4], [3.35, -0.0], [3.29, 0.4], [3.1, 0.79],
+       [2.79, 1.15], [2.37, 1.46], [1.86, 1.71], [1.28, 1.91], [0.65, 2.02], [0.0, 2.06], [-0.65, 2.02], [-1.28, 1.91], [-1.86, 1.71], [-2.37, 1.46], [-2.79, 1.15],
+       [-3.1, 0.79], [-3.29, 0.4], [-3.35, 0.0], [-3.29, -0.4], [-3.1, -0.79], [-2.79, -1.15], [-2.37, -1.46], [-1.86, -1.71], [-1.28, -1.91], [-0.65, -2.02]
+      ],
+      "d": 3.6,
+      "at": [92.63, 137.3, 18.9],
+      "cut": true
+     },
+     {"cyl": [6.4, 10], "at": [115.0, 132, 23.91], "axis": [0, 1, 0], "cut": true}
+    ],
+    "assumed": ["thickness of the top 2.0", "depth of the finger scoop 1.8"]
+   },
+   "look": {"type": "chassis"},
+   "material": "plastic (est: no source names it) with a coat of paint",
+   "colour": "#1f1f1e",
+   "finish": "satin black paint, fine and even; front, sides and top share it",
+   "detail": [
+    "One moulding with top_cover, described as a second body because the flat top carries all openings and printing.",
+    "The top runs over 1.5 mm round edges into the front wall. Along each side wall a fine dark line, about 0.4 mm wide, runs where the round edges end: 50.5 mm above the desk and, at the front corner, at y 273: the side wall inside it is a separate panel or a step in the moulding (side_grille).",
+    "At the rear it turns 9.6 to 10 mm round both corners; between these flanges and under a 5 mm high upper lip lies the opening for the metal rear panel. Both flanges end 1.3 mm above the lower rim; under them one sees the dark edge of the bottom sheet (GREAR; the black unit shows the same small nick beside the rim).",
+    "The rear edge of the top is drawn at y 0; the lower rim reaches y -0.36."
+   ],
+   "references": [
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "front and rear outline",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "BKEYS",
+     "url": "https://images.static-thomann.de/pics/bdb/_49/497976/15325017_800.jpg",
+     "shows": "round front edge and corner, natural colour",
+     "found_on": "https://www.thomann.de/be/magma_ctrl_case_mpc_one.htm"
+    },
+    {
+     "source": "GBOT",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614899_800.jpg",
+     "shows": "walls and rear flanges from below",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GCORNER",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614870_800.jpg",
+     "shows": "front left corner close up",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    }
+   ],
+   "build": [
+    "Box 275.0 x 274.97 x 46.81 with 1.5 mm round edges at the top, at the four corners and along the lower rim, open at the bottom and at the rear, and with a window in each side wall for side_grille.",
+    "Front and rear wall lean in by 0.38 mm toward the top.",
+    "Card slot with its finger scoop and the hole for the phones jack in the front wall.",
+    "Fine dark line 0.4 mm wide along the upper edge and the front corner of both side walls (line_ values of side_grille)."
+   ],
+   "unknown": [
+    "whether each side wall is its own panel",
+    "ribs and screw posts inside",
+    "draft of the side walls: the front drawing shows them upright, the rear drawing leaning by 0.38 mm, the straight photos of the black unit by less than 0.1 mm"
+   ],
+   "used_for": ["case.walls"]
+  },
+  {
+   "id": "bottom_panel",
+   "name": "Bottom and rear panel, one bent metal sheet",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 270.6, "c": "drw", "src": "M29", "tol": 0.1, "how": "x 2.2 to 272.8"},
+    "d": {"v": 270.88, "c": "drw", "src": "M29", "tol": 0.3, "how": "y 1.42 to 272.3"},
+    "h": {"v": 42.2, "c": "drw", "src": "M29", "tol": 0.1, "how": "underside of the sheet to the upper edge of the rear panel"}
+   },
+   "dims": {
+    "sheet_thickness": {"v": 1.2, "c": "drw", "src": "M29", "tol": 0.1, "how": "edge of the sheet in the front view"},
+    "rear_panel_w": {"v": 254.02, "c": "drw", "src": "M29", "tol": 0.1, "how": "x 10.49 to 264.51"},
+    "rear_panel_x0": {"v": 10.49, "c": "drw", "src": "M29", "tol": 0.1, "how": "rear view"},
+    "rear_panel_x1": {"v": 264.51, "c": "drw", "src": "M29", "tol": 0.1, "how": "rear view"},
+    "rear_panel_top_z": {"v": 47.59, "c": "drw", "src": "M29", "tol": 0.1, "how": "rear view + 5.595"},
+    "rear_panel_corner_r": {"v": 3.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "upper corners"},
+    "rear_panel_set_back": {"v": 1.42, "c": "drw", "src": "M29", "tol": 0.15, "how": "the 1.94 mm screw heads of the rear panel stand 0.52 mm out of the rear edge of the cover in the top view"},
+    "gap_to_cover": {"v": 0.53, "c": "drw", "src": "M29", "tol": 0.1, "how": "all round the rear panel"},
+    "underside_above_desk": {"v": 5.59, "c": "drw", "src": "M29", "tol": 0.1, "how": "the sheet lies 0.2 mm above the rim of the cover + 5.39"},
+    "bend_relief_slot_w": {"v": 1.2, "c": "photo", "src": "GBOT", "tol": 0.3, "how": "slot at each end of the bend"},
+    "bend_relief_slot_l": {"v": 1.8, "c": "photo", "src": "GBOT", "tol": 0.5, "how": "from the rear edge of the sheet toward the player"},
+    "rear_edge_beside_the_bend": {"v": 1.65, "c": "photo", "src": "GBOT", "tol": 0.4, "how": "y of the sheet where it lies behind the two flanges of the cover"}
+   },
+   "profile": {
+    "kind": "section_yz",
+    "what": "cut through the middle: y from the rear edge of the top face, z above the desk",
+    "section_yz": [[1.42, 5.59], [272.3, 5.59], [272.3, 6.79], [2.62, 6.79], [2.62, 47.6], [1.42, 47.6]],
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.3,
+    "solids": [
+     {
+      "pts": [
+       [-127.01, 0], [127.01, 0], [127.01, 39.01], [126.91, 39.79], [126.61, 40.51], [126.13, 41.13], [125.51, 41.61], [124.79, 41.91], [124.01, 42.01], [-124.01, 42.01],
+       [-124.79, 41.91], [-125.51, 41.61], [-126.13, 41.13], [-126.61, 40.51], [-126.91, 39.79], [-127.01, 39.01]
+      ],
+      "d": 1.2,
+      "at": [0, -134.84, 0]
+     },
+     {"cyl": [11.5, 5], "at": [119.01, -131.0, 13.3], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 5], "at": [68.01, -131.0, 13.3], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.5, 5], "at": [60.01, -131.0, 36.4], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.5, 5], "at": [48.01, -131.0, 36.4], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.5, 5], "at": [36.0, -131.0, 36.4], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.5, 5], "at": [24.0, -131.0, 36.4], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [18.0, 5], "at": [45.9, -131.0, 17.05], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [18.0, 5], "at": [23.9, -131.0, 17.05], "axis": [0, -1, 0], "cut": true},
+     {"box": [11.05, 9.8, 5], "r": 0.5, "at": [-45.6, -131.0, 12.61], "axis": [0, -1, 0], "cut": true},
+     {"box": [13.55, 6.2, 5], "r": 0.5, "at": [-63.73, -131.0, 11.11], "axis": [0, -1, 0], "cut": true},
+     {"box": [15.14, 12.85, 5], "r": 0.5, "at": [-83.74, -131.0, 14.07], "axis": [0, -1, 0], "cut": true},
+     {"box": [9.4, 11.4, 5], "r": 0.7, "at": [-100.81, -131.0, 12.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [9.99, 5], "at": [-113.36, -131.0, 12.61], "axis": [0, -1, 0], "cut": true},
+     {"inset": [[0.76, -1.3], [0, 0], [0, 2]], "w": 8.33, "d": 12.33, "r": 4.16, "at": [-4.5, -135.44, 19.8], "axis": [0, -1, 0], "cut": true},
+     {"pts": [[-111.83, 31.4], [-107.21, 39.4], [-109.15, 39.4], [-111.83, 34.76]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-111.83, 27.4], [-109.89, 27.4], [-102.96, 39.4], [-104.9, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-107.58, 27.4], [-105.64, 27.4], [-98.71, 39.4], [-100.65, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-103.33, 27.4], [-101.39, 27.4], [-94.46, 39.4], [-96.4, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-99.08, 27.4], [-97.14, 27.4], [-90.21, 39.4], [-92.15, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-94.83, 27.4], [-92.89, 27.4], [-85.96, 39.4], [-87.9, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-90.58, 27.4], [-88.64, 27.4], [-81.71, 39.4], [-83.65, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-86.33, 27.4], [-84.39, 27.4], [-77.46, 39.4], [-79.4, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-82.08, 27.4], [-80.14, 27.4], [-73.21, 39.4], [-75.15, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-77.83, 27.4], [-75.89, 27.4], [-68.96, 39.4], [-70.9, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-73.58, 27.4], [-71.64, 27.4], [-64.71, 39.4], [-66.65, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-69.33, 27.4], [-67.39, 27.4], [-60.46, 39.4], [-62.4, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-65.08, 27.4], [-63.14, 27.4], [-56.21, 39.4], [-58.15, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-60.83, 27.4], [-58.89, 27.4], [-51.96, 39.4], [-53.9, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-56.58, 27.4], [-54.64, 27.4], [-47.71, 39.4], [-49.65, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-52.33, 27.4], [-50.39, 27.4], [-43.46, 39.4], [-45.4, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-48.08, 27.4], [-46.14, 27.4], [-39.21, 39.4], [-41.15, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-43.83, 27.4], [-41.89, 27.4], [-34.96, 39.4], [-36.9, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-39.58, 27.4], [-37.64, 27.4], [-30.71, 39.4], [-32.65, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-35.33, 27.4], [-33.39, 27.4], [-26.46, 39.4], [-28.4, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-31.08, 27.4], [-29.14, 27.4], [-22.21, 39.4], [-24.15, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-26.83, 27.4], [-24.89, 27.4], [-18.56, 38.37], [-18.56, 39.4], [-19.9, 39.4]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"pts": [[-22.58, 27.4], [-20.64, 27.4], [-18.56, 31.01], [-18.56, 34.37]], "d": 5, "at": [0, -134.84, 0], "cut": true},
+     {"box": [2.4, 5, 3.6], "at": [-127.01, -134.84, -1.8], "cut": true},
+     {"box": [2.4, 5, 3.6], "at": [127.01, -134.84, -1.8], "cut": true},
+     {
+      "xy": [
+       [125.81, -135.44], [125.81, -133.64], [127.75, -133.64], [127.75, -135.21], [135.3, -135.21], [135.3, 135.44], [-135.3, 135.44], [-135.3, -135.21], [-127.75, -135.21],
+       [-127.75, -133.64], [-125.81, -133.64], [-125.81, -135.44]
+      ],
+      "h": 1.2
+     }
+    ],
+    "assumed": ["screw holes, and the holes under the washers of the four jacks, are left out", "height 1.8 of the slot at each end of the bend"]
+   },
+   "look": {"type": "chassis"},
+   "material": "sheet steel or aluminium (est: the pictures show thin bent metal, not which one)",
+   "colour": "#232326",
+   "finish": "satin black paint",
+   "detail": [
+    "Flat plate under the whole unit and the rear panel are one sheet with a sharp bend at the rear lower edge.",
+    "It is set 0.2 mm inside the rim of the cover, so the rim makes a thin shadow line all round.",
+    "The rear panel lies 1.4 mm deeper than the rear edge of the cover."
+   ],
+   "references": [
+    {
+     "source": "GBOT",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614899_800.jpg",
+     "shows": "whole underside",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614910_800.jpg",
+     "shows": "rear panel straight on",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "rear panel of the black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear outline and sheet edge",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    }
+   ],
+   "build": [
+    "Bend the section_yz outline and pull it along x: 270.6 mm for the bottom, 254.0 mm for the rear panel.",
+    "Round the upper corners of the rear panel by 3 mm.",
+    "Cut the sockets, the vent and the screw holes."
+   ],
+   "unknown": ["which metal", "embossed ribs or threads inside"],
+   "used_for": ["case.bottom"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 20.0, "c": "photo", "src": "GBOT", "tol": 0.4, "how": "outline on the straight underside picture"},
+    "h": {"v": 5.59, "c": "drw", "src": "M29", "tol": 0.1, "how": "underside of the case to the soles of the feet + 0.2"}
+   },
+   "dims": {
+    "body_h": {"v": 4.39, "c": "drw", "src": "M29", "tol": 0.15, "how": "body without the soles"},
+    "lower_edge_r": {"v": 1.0, "c": "drw", "src": "M29", "tol": 0.2, "how": "round lower edge of the body"},
+    "sole_h": {"v": 1.2, "c": "drw", "src": "M29", "tol": 0.15, "how": "four soles under the body"},
+    "sole_count": {"v": 4.0, "c": "photo", "src": "GBOT", "tol": 0, "how": "counted"},
+    "sole_inner_r": {"v": 5.5, "c": "photo", "src": "GBOT", "tol": 0.3, "how": "fitted on all four feet: 5.4 to 5.6"},
+    "sole_outer_r": {"v": 8.5, "c": "photo", "src": "GBOT", "tol": 0.3, "how": "fitted on all four feet: 8.4 to 8.6"},
+    "sole_width_deg": {"v": 63.0, "c": "photo", "src": "GBOT", "tol": 4, "how": "angle that one sole covers, its ends are round"},
+    "sole_turn_deg": {
+     "v": 51.5,
+     "c": "photo",
+     "src": "GBOT",
+     "tol": 2,
+     "how": "middle of a sole, from the line to the left edge toward the player, seen from above; the others follow every 90 degrees; the same on all four feet"
+    },
+    "screw_well_dia": {"v": 8.2, "c": "photo", "src": "GBOT", "tol": 0.6, "how": "dark round well round the screw"},
+    "screw_head_dia": {"v": 4.3, "c": "photo", "src": "GBOT", "tol": 0.4, "how": "cross-head screw sunk in the middle"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[9.0, 1.2], [9.71, 1.49], [10.0, 2.2], [10.0, 5.59]],
+    "base": "desk; the soles fill the space from 0 to 1.2 mm",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[9.0, 1.2], [9.71, 1.49], [10.0, 2.2], [10.0, 5.59]]},
+     {"cyl": [8.2, 2.0], "at": [0, 0, 1.0], "cut": true},
+     {"cyl": [4.3, 0.6], "at": [0, 0, 2.4], "colour": "#18181a"},
+     {
+      "xy": [
+       [-2.78, -8.03], [-2.24, -8.2], [-1.69, -8.33], [-1.13, -8.42], [-0.57, -8.48], [0.0, -8.5], [0.57, -8.48], [1.13, -8.42], [1.69, -8.33], [2.24, -8.2], [2.78, -8.03],
+       [1.8, -5.2], [1.45, -5.31], [1.09, -5.39], [0.73, -5.45], [0.37, -5.49], [0.0, -5.5], [-0.37, -5.49], [-0.73, -5.45], [-1.09, -5.39], [-1.45, -5.31], [-1.8, -5.2]
+      ],
+      "h": 1.25,
+      "turn": 218.5
+     },
+     {
+      "xy": [
+       [-2.29, -8.11], [-1.54, -7.91], [-0.99, -7.36], [-0.79, -6.61], [-0.99, -5.86], [-1.54, -5.32], [-2.29, -5.11], [-3.04, -5.32], [-3.59, -5.86], [-3.79, -6.61],
+       [-3.59, -7.36], [-3.04, -7.91]
+      ],
+      "h": 1.25,
+      "turn": 218.5
+     },
+     {
+      "xy": [
+       [2.29, -8.11], [3.04, -7.91], [3.59, -7.36], [3.79, -6.61], [3.59, -5.86], [3.04, -5.32], [2.29, -5.11], [1.54, -5.32], [0.99, -5.86], [0.79, -6.61], [0.99, -7.36],
+       [1.54, -7.91]
+      ],
+      "h": 1.25,
+      "turn": 218.5
+     },
+     {
+      "xy": [
+       [-2.78, -8.03], [-2.24, -8.2], [-1.69, -8.33], [-1.13, -8.42], [-0.57, -8.48], [0.0, -8.5], [0.57, -8.48], [1.13, -8.42], [1.69, -8.33], [2.24, -8.2], [2.78, -8.03],
+       [1.8, -5.2], [1.45, -5.31], [1.09, -5.39], [0.73, -5.45], [0.37, -5.49], [0.0, -5.5], [-0.37, -5.49], [-0.73, -5.45], [-1.09, -5.39], [-1.45, -5.31], [-1.8, -5.2]
+      ],
+      "h": 1.25,
+      "turn": 308.5
+     },
+     {
+      "xy": [
+       [-2.29, -8.11], [-1.54, -7.91], [-0.99, -7.36], [-0.79, -6.61], [-0.99, -5.86], [-1.54, -5.32], [-2.29, -5.11], [-3.04, -5.32], [-3.59, -5.86], [-3.79, -6.61],
+       [-3.59, -7.36], [-3.04, -7.91]
+      ],
+      "h": 1.25,
+      "turn": 308.5
+     },
+     {
+      "xy": [
+       [2.29, -8.11], [3.04, -7.91], [3.59, -7.36], [3.79, -6.61], [3.59, -5.86], [3.04, -5.32], [2.29, -5.11], [1.54, -5.32], [0.99, -5.86], [0.79, -6.61], [0.99, -7.36],
+       [1.54, -7.91]
+      ],
+      "h": 1.25,
+      "turn": 308.5
+     },
+     {
+      "xy": [
+       [-2.78, -8.03], [-2.24, -8.2], [-1.69, -8.33], [-1.13, -8.42], [-0.57, -8.48], [0.0, -8.5], [0.57, -8.48], [1.13, -8.42], [1.69, -8.33], [2.24, -8.2], [2.78, -8.03],
+       [1.8, -5.2], [1.45, -5.31], [1.09, -5.39], [0.73, -5.45], [0.37, -5.49], [0.0, -5.5], [-0.37, -5.49], [-0.73, -5.45], [-1.09, -5.39], [-1.45, -5.31], [-1.8, -5.2]
+      ],
+      "h": 1.25,
+      "turn": 38.5
+     },
+     {
+      "xy": [
+       [-2.29, -8.11], [-1.54, -7.91], [-0.99, -7.36], [-0.79, -6.61], [-0.99, -5.86], [-1.54, -5.32], [-2.29, -5.11], [-3.04, -5.32], [-3.59, -5.86], [-3.79, -6.61],
+       [-3.59, -7.36], [-3.04, -7.91]
+      ],
+      "h": 1.25,
+      "turn": 38.5
+     },
+     {
+      "xy": [
+       [2.29, -8.11], [3.04, -7.91], [3.59, -7.36], [3.79, -6.61], [3.59, -5.86], [3.04, -5.32], [2.29, -5.11], [1.54, -5.32], [0.99, -5.86], [0.79, -6.61], [0.99, -7.36],
+       [1.54, -7.91]
+      ],
+      "h": 1.25,
+      "turn": 38.5
+     },
+     {
+      "xy": [
+       [-2.78, -8.03], [-2.24, -8.2], [-1.69, -8.33], [-1.13, -8.42], [-0.57, -8.48], [0.0, -8.5], [0.57, -8.48], [1.13, -8.42], [1.69, -8.33], [2.24, -8.2], [2.78, -8.03],
+       [1.8, -5.2], [1.45, -5.31], [1.09, -5.39], [0.73, -5.45], [0.37, -5.49], [0.0, -5.5], [-0.37, -5.49], [-0.73, -5.45], [-1.09, -5.39], [-1.45, -5.31], [-1.8, -5.2]
+      ],
+      "h": 1.25,
+      "turn": 128.5
+     },
+     {
+      "xy": [
+       [-2.29, -8.11], [-1.54, -7.91], [-0.99, -7.36], [-0.79, -6.61], [-0.99, -5.86], [-1.54, -5.32], [-2.29, -5.11], [-3.04, -5.32], [-3.59, -5.86], [-3.79, -6.61],
+       [-3.59, -7.36], [-3.04, -7.91]
+      ],
+      "h": 1.25,
+      "turn": 128.5
+     },
+     {
+      "xy": [
+       [2.29, -8.11], [3.04, -7.91], [3.59, -7.36], [3.79, -6.61], [3.59, -5.86], [3.04, -5.32], [2.29, -5.11], [1.54, -5.32], [0.99, -5.86], [0.79, -6.61], [0.99, -7.36],
+       [1.54, -7.91]
+      ],
+      "h": 1.25,
+      "turn": 128.5
+     }
+    ],
+    "assumed": ["depth of the screw well 1.8"]
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0e0e0f",
+   "finish": "matt",
+   "detail": [
+    "Round body with a soft lower edge and a sunk screw in the middle.",
+    "Four kidney-shaped soles stand 1.2 mm out of its underside, evenly round the screw; all four feet are turned alike."
+   ],
+   "references": [
+    {
+     "source": "GBOT",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614899_800.jpg",
+     "shows": "all four feet from below",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "feet in the front and rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "BLEFT",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606200_800.jpg",
+     "shows": "feet from the side",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/477/5789/photo-shot.png_-_2024-09-06T120836.987__94804.1725638939.png?c=2",
+     "found_on": "https://www.mpcstuff.com/foot-akai-1abacr-0012/",
+     "shows": "spare part 1ABACR-0012: foot on its own, picture 1 of 2 (link only, not opened)"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/500x659/products/477/5790/photo-shot.png_-_2024-09-06T120838.686__55767.1725638939.png?c=2",
+     "found_on": "https://www.mpcstuff.com/foot-akai-1abacr-0012/",
+     "shows": "spare part 1ABACR-0012: foot on its own, picture 2 of 2 (link only, not opened)"
+    }
+   ],
+   "build": [
+    "Revolve the profile.",
+    "Add four soles 1.2 mm high: arcs from r 5.5 to 8.5, 63 degrees long with round ends, 90 degrees apart.",
+    "Sink a 4.3 mm screw head into the middle."
+   ],
+   "maker_part_no": "1ABACR-0012",
+   "used_for": ["foot.1", "foot.2", "foot.3", "foot.4"]
+  },
+  {
+   "id": "screen",
+   "name": "Touch screen glass",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 175.58, "c": "drw", "src": "M26", "tol": 0.15, "how": "edge of the glass"},
+    "d": {"v": 110.35, "c": "drw", "src": "M26", "tol": 0.15, "how": "edge of the glass"},
+    "h": {"v": 0.0, "c": "est", "src": null, "tol": 0.3, "how": "the glass looks flush with the top face on every picture"}
+   },
+   "dims": {
+    "opening_w": {"v": 176.3, "c": "drw", "src": "M26", "tol": 0.15, "how": "F846.w"},
+    "opening_d": {"v": 111.0, "c": "drw", "src": "M26", "tol": 0.15, "how": "F846.h"},
+    "opening_corner_r": {"v": 1.05, "c": "drw", "src": "M26", "tol": 0.15, "how": "F846.r"},
+    "glass_corner_r": {"v": 1.0, "c": "drw", "src": "M26", "tol": 0.15, "how": "corner of the glass"},
+    "edge_bevel": {"v": 0.15, "c": "drw", "src": "M26", "tol": 0.15, "how": "fine line inside the edge"},
+    "window_w": {"v": 151.52, "c": "drw", "src": "M26", "tol": 0.15, "how": "window.w"},
+    "window_d": {"v": 95.0, "c": "drw", "src": "M26", "tol": 0.15, "how": "window.h"},
+    "window_x": {"v": 93.95, "c": "drw", "src": "M26", "tol": 0.15, "how": "window.x"},
+    "window_y": {"v": 75.63, "c": "drw", "src": "M26", "tol": 0.15, "how": "window.y"},
+    "published_window_w": {"v": 151.0, "c": "pub", "src": "M342", "how": "display 151 x 94 mm"},
+    "published_window_d": {"v": 94.0, "c": "pub", "src": "M342", "how": "display 151 x 94 mm"},
+    "diagonal": {"v": 177.8, "c": "pub", "src": "M342", "how": "7.0 inch"},
+    "glass_thickness": {"v": 1.1, "c": "est", "src": null, "tol": 0.5, "how": "usual cover glass of a 7 inch touch screen"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M26",
+    "tol": 0.15,
+    "solids": [{"inset": [[0, -1.1], [0, -0.15], [0.15, 0]], "w": 175.58, "d": 110.35, "r": 1.0}],
+    "assumed": ["thickness of the glass 1.1"]
+   },
+   "look": {"type": "display", "style": "lcd", "screen": {"x": 93.95, "y": 75.63, "w": 151.52, "d": 95.0}, "accent": "#d33a44"},
+   "material": "glass, printed black behind the border",
+   "colour": "#08090a",
+   "finish": "high gloss; off it is one black mirror, the picture area is not visible",
+   "light": {"where": "picture area only", "note": "show our own generic picture, never the maker's screen"},
+   "references": [
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "opening, glass and picture area",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "GTOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614900_800.jpg",
+     "shows": "straight on, switched on",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GGLASS",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614869_800.jpg",
+     "shows": "edge of the glass close up",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "BTOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606190_800.jpg",
+     "shows": "black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/2032/4016/1AOTUMOH9418MD-T__74689.1612928555.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/7-inch-ctptft-assembly-akai-1aotumoh9418md-t/",
+     "shows": "spare part 1AOTUMOH9418MD-T: touch glass and display as one block; the same in MPC One, One+ and Key 37 (link only, not opened)"
+    }
+   ],
+   "build": ["Cut the opening in the cover.", "Glass plate with a 0.15 mm bevel, 0.35 mm gap all round, flush with the top.", "Emissive picture area behind it."],
+   "unknown": ["thickness of the glass"],
+   "maker_part_no": "1AOTUMOH9418MD-T",
+   "used_for": ["screen"]
+  },
+  {
+   "id": "key_small",
+   "name": "Small key, light grey",
+   "kind": "button",
+   "count": 16,
+   "size": {
+    "w": {"v": 13.0, "c": "drw", "src": "M26", "tol": 0.15, "how": "full_level.base.w"},
+    "d": {"v": 6.0, "c": "drw", "src": "M26", "tol": 0.15, "how": "full_level.base.h"},
+    "h": {"v": 1.24, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, highest line"},
+    "corner_r": {"v": 0.7, "c": "drw", "src": "M26", "tol": 0.15, "how": "full_level.base.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.02, "c": "drw", "src": "M26", "tol": 0.15, "how": "full_level.opening.w"},
+    "opening_d": {"v": 7.02, "c": "drw", "src": "M26", "tol": 0.15, "how": "full_level.opening.h"},
+    "opening_corner_r": {"v": 1.21, "c": "drw", "src": "M26", "tol": 0.15, "how": "full_level.opening.r"},
+    "top_w": {"v": 11.98, "c": "drw", "src": "M26", "tol": 0.15, "how": "full_level.top.w"},
+    "top_d": {"v": 5.12, "c": "drw", "src": "M26", "tol": 0.15, "how": "full_level.top.h"},
+    "edge_h": {"v": 1.03, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, height of the front and rear edge of the top"},
+    "wall_h": {"v": 0.64, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, end of the upright wall"},
+    "top_bevel": {"v": 0.4, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, round upper edge"},
+    "crown": {"v": 0.21, "c": "drw", "src": "M29", "tol": 0.1, "how": "the top is higher in its middle line than at its front and rear edge"}
+   },
+   "profile": {
+    "kind": "outline_xz",
+    "what": "key seen from the front: x from its centre, z above the top face",
+    "pts": [[-6.5, 0], [-6.5, 0.64], [-5.989, 1.24], [5.989, 1.24], [6.5, 0.64], [6.5, 0]],
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.15,
+    "solids": [
+     {
+      "box": [13.0, 6.0, 1.74],
+      "r": 0.7,
+      "within": [
+       {"pts": [[-6.8, -1], [-6.8, 0.29], [-5.99, 1.24], [5.99, 1.24], [6.8, 0.29], [6.8, -1]], "d": 10.0},
+       {
+        "pts": [
+         [-3.3, -1], [-3.3, 0.37], [-2.56, 1.03], [-2.05, 1.11], [-1.54, 1.16], [-1.02, 1.21], [-0.51, 1.23], [0.0, 1.24], [0.51, 1.23], [1.02, 1.21], [1.54, 1.16],
+         [2.05, 1.11], [2.56, 1.03], [3.3, 0.37], [3.3, -1]
+        ],
+        "d": 17.0,
+        "turn": 90
+       }
+      ]
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#aeb2b8", "hole": {"w": 14.02, "d": 7.02}},
+   "material": "hard translucent plastic",
+   "colour": "#bfc2c8 in good light, #757e84 in the shade",
+   "finish": "smooth, half gloss",
+   "detail": [
+    "Tile with a barrel-shaped top: bent from front to rear, straight from left to right.",
+    "Off, the cap is milky light grey, a little darker toward its edges.",
+    "The parts shop calls it \"clear\": the plastic itself is not grey, the grey is most likely what shows through it.",
+    "Height tested on photos with a solved camera: five keys of the black unit (BKEYS) differ from the drawing by 0.01 mm on average, 0.15 mm at most."
+   ],
+   "light": {"where": "the whole cap glows", "states": ["red", "amber", "green"], "src": "M342"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click of a tact switch"}},
+   "references": [
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan, three outlines",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "height in the front view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "BKEYS",
+     "url": "https://images.static-thomann.de/pics/bdb/_49/497976/15325017_800.jpg",
+     "shows": "keys of the black unit, natural colour",
+     "found_on": "https://www.thomann.de/be/magma_ctrl_case_mpc_one.htm"
+    },
+    {
+     "source": "GKNOBS",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614871_800.jpg",
+     "shows": "small keys close up",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {"source": "PARTS", "url": "https://www.mpcstuff.com/mpc-one-stuff/", "shows": "listed as \"Button, Clear, Small Rectangle\", part number 1APT15106301"}
+   ],
+   "build": [
+    "Rounded box with the base size, upright to wall_h.",
+    "Round the upper edge (top_bevel) and bend the top by crown along the depth.",
+    "Opening in the cover 0.5 mm larger on every side."
+   ],
+   "maker_part_no": "1APT15106301",
+   "used_for": [
+    "key.full_level",
+    "key.levels_16",
+    "key.copy",
+    "key.main",
+    "key.browse",
+    "key.track_mix",
+    "key.track_mute",
+    "key.next_seq",
+    "key.menu",
+    "key.tap_tempo",
+    "key.shift",
+    "key.undo",
+    "key.bank_a",
+    "key.bank_b",
+    "key.bank_c",
+    "key.bank_d"
+   ]
+  },
+  {
+   "id": "key_small_dark",
+   "name": "Small key, blue-grey (Q-LINK)",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.0, "c": "drw", "src": "M26", "tol": 0.15, "how": "q_link.base.w"},
+    "d": {"v": 6.0, "c": "drw", "src": "M26", "tol": 0.15, "how": "q_link.base.h"},
+    "h": {"v": 1.24, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, highest line"},
+    "corner_r": {"v": 0.7, "c": "drw", "src": "M26", "tol": 0.15, "how": "q_link.base.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.01, "c": "drw", "src": "M26", "tol": 0.15, "how": "q_link.opening.w"},
+    "opening_d": {"v": 7.02, "c": "drw", "src": "M26", "tol": 0.15, "how": "q_link.opening.h"},
+    "opening_corner_r": {"v": 1.21, "c": "drw", "src": "M26", "tol": 0.15, "how": "q_link.opening.r"},
+    "top_w": {"v": 11.98, "c": "drw", "src": "M26", "tol": 0.15, "how": "q_link.top.w"},
+    "top_d": {"v": 5.12, "c": "drw", "src": "M26", "tol": 0.15, "how": "q_link.top.h"},
+    "edge_h": {"v": 1.03, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, height of the front and rear edge of the top"},
+    "wall_h": {"v": 0.64, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, end of the upright wall"},
+    "top_bevel": {"v": 0.4, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, round upper edge"},
+    "crown": {"v": 0.21, "c": "drw", "src": "M29", "tol": 0.1, "how": "the top is higher in its middle line than at its front and rear edge"}
+   },
+   "profile": {
+    "kind": "outline_xz",
+    "what": "key seen from the front: x from its centre, z above the top face",
+    "pts": [[-6.501, 0], [-6.501, 0.64], [-5.988, 1.24], [5.988, 1.24], [6.501, 0.64], [6.501, 0]],
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.15,
+    "solids": [
+     {
+      "box": [13.0, 6.0, 1.74],
+      "r": 0.7,
+      "within": [
+       {"pts": [[-6.8, -1], [-6.8, 0.29], [-5.99, 1.24], [5.99, 1.24], [6.8, 0.29], [6.8, -1]], "d": 10.0},
+       {
+        "pts": [
+         [-3.3, -1], [-3.3, 0.37], [-2.56, 1.03], [-2.05, 1.11], [-1.54, 1.16], [-1.02, 1.21], [-0.51, 1.23], [0.0, 1.24], [0.51, 1.23], [1.02, 1.21], [1.54, 1.16],
+         [2.05, 1.11], [2.56, 1.03], [3.3, 0.37], [3.3, -1]
+        ],
+        "d": 17.0,
+        "turn": 90
+       }
+      ]
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#606a70", "hole": {"w": 14.01, "d": 7.02}},
+   "material": "hard translucent plastic",
+   "colour": "#606a70",
+   "finish": "smooth, half gloss",
+   "detail": ["Tile with a barrel-shaped top: bent from front to rear, straight from left to right.", "Same shape as key_small, darker blue-grey plastic."],
+   "light": {"where": "the whole cap glows", "states": ["red", "amber", "green"], "src": "M342"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click of a tact switch"}},
+   "references": [
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "BTOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606190_800.jpg",
+     "shows": "darker than the other small keys",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "GKNOBS",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614871_800.jpg",
+     "shows": "the key under the first knob",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {"source": "PARTS", "url": "https://www.mpcstuff.com/mpc-one-stuff/", "shows": "listed as \"Button, Small, Q-Link, Grey\", part number 1APT15106344"}
+   ],
+   "build": [
+    "Rounded box with the base size, upright to wall_h.",
+    "Round the upper edge (top_bevel) and bend the top by crown along the depth.",
+    "Opening in the cover 0.5 mm larger on every side."
+   ],
+   "maker_part_no": "1APT15106344",
+   "same_as": "key_small",
+   "used_for": ["key.q_link"]
+  },
+  {
+   "id": "key_large",
+   "name": "Large key, light grey",
+   "kind": "button",
+   "count": 7,
+   "size": {
+    "w": {"v": 13.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "step_seq.base.w"},
+    "d": {"v": 10.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "step_seq.base.h"},
+    "h": {"v": 1.37, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, highest line"},
+    "corner_r": {"v": 0.8, "c": "drw", "src": "M26", "tol": 0.15, "how": "step_seq.base.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.52, "c": "drw", "src": "M26", "tol": 0.15, "how": "step_seq.opening.w"},
+    "opening_d": {"v": 11.52, "c": "drw", "src": "M26", "tol": 0.15, "how": "step_seq.opening.h"},
+    "opening_corner_r": {"v": 1.31, "c": "drw", "src": "M26", "tol": 0.15, "how": "step_seq.opening.r"},
+    "top_w": {"v": 12.28, "c": "drw", "src": "M26", "tol": 0.15, "how": "inner lines of the key"},
+    "top_d": {"v": 9.38, "c": "drw", "src": "M26", "tol": 0.15, "how": "inner lines of the key"},
+    "edge_h": {"v": 1.19, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, height of the front and rear edge of the top"},
+    "wall_h": {"v": 0.7, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, end of the upright wall"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, round upper edge"},
+    "crown": {"v": 0.18, "c": "drw", "src": "M29", "tol": 0.1, "how": "the top is higher in its middle line than at its front and rear edge"}
+   },
+   "profile": {
+    "kind": "outline_xz",
+    "what": "key seen from the front: x from its centre, z above the top face",
+    "pts": [[-6.75, 0], [-6.75, 0.7], [-6.14, 1.37], [6.14, 1.37], [6.75, 0.7], [6.75, 0]],
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.15,
+    "solids": [
+     {
+      "box": [13.5, 10.5, 1.87],
+      "r": 0.8,
+      "within": [
+       {"pts": [[-7.05, -1], [-7.05, 0.37], [-6.14, 1.37], [6.14, 1.37], [7.05, 0.37], [7.05, -1]], "d": 14.5},
+       {
+        "pts": [
+         [-5.55, -1], [-5.55, 0.44], [-4.69, 1.19], [-3.75, 1.25], [-2.81, 1.31], [-1.88, 1.34], [-0.94, 1.36], [0.0, 1.37], [0.94, 1.36], [1.88, 1.34], [2.81, 1.31],
+         [3.75, 1.25], [4.69, 1.19], [5.55, 0.44], [5.55, -1]
+        ],
+        "d": 17.5,
+        "turn": 90
+       }
+      ]
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#aeb2b8", "hole": {"w": 14.52, "d": 11.52}},
+   "material": "hard translucent plastic",
+   "colour": "#bfc2c8 in good light, #757e84 in the shade",
+   "finish": "smooth, half gloss",
+   "detail": [
+    "Tile with a barrel-shaped top: bent from front to rear, straight from left to right.",
+    "Off, the cap is milky light grey, a little darker toward its edges.",
+    "Height tested on photos with a solved camera: the drawn height fits within 0.15 mm."
+   ],
+   "light": {"where": "the whole cap glows", "states": ["red", "amber", "green"], "src": "M342"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click of a tact switch"}},
+   "references": [
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan, three outlines",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "height in the front view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "BKEYS",
+     "url": "https://images.static-thomann.de/pics/bdb/_49/497976/15325017_800.jpg",
+     "shows": "NOTE REPEAT and the mode keys, natural colour",
+     "found_on": "https://www.thomann.de/be/magma_ctrl_case_mpc_one.htm"
+    },
+    {
+     "source": "GDIAL",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614885_800.jpg",
+     "shows": "large keys close up",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    }
+   ],
+   "build": [
+    "Rounded box with the base size, upright to wall_h.",
+    "Round the upper edge (top_bevel) and bend the top by crown along the depth.",
+    "Opening in the cover 0.5 mm larger on every side."
+   ],
+   "used_for": ["key.erase", "key.note_repeat", "key.step_seq", "key.tc", "key.sampler", "key.sample_edit", "key.program_edit"]
+  },
+  {
+   "id": "key_large_red",
+   "name": "Large key, red (REC, OVER DUB)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 13.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "rec.base.w"},
+    "d": {"v": 10.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "rec.base.h"},
+    "h": {"v": 1.37, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, highest line"},
+    "corner_r": {"v": 0.8, "c": "drw", "src": "M26", "tol": 0.15, "how": "rec.base.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.52, "c": "drw", "src": "M26", "tol": 0.15, "how": "rec.opening.w"},
+    "opening_d": {"v": 11.52, "c": "drw", "src": "M26", "tol": 0.15, "how": "rec.opening.h"},
+    "opening_corner_r": {"v": 1.31, "c": "drw", "src": "M26", "tol": 0.15, "how": "rec.opening.r"},
+    "top_w": {"v": 12.28, "c": "drw", "src": "M26", "tol": 0.15, "how": "inner lines of the key"},
+    "top_d": {"v": 9.38, "c": "drw", "src": "M26", "tol": 0.15, "how": "inner lines of the key"},
+    "edge_h": {"v": 1.19, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, height of the front and rear edge of the top"},
+    "wall_h": {"v": 0.7, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, end of the upright wall"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, round upper edge"},
+    "crown": {"v": 0.18, "c": "drw", "src": "M29", "tol": 0.1, "how": "the top is higher in its middle line than at its front and rear edge"}
+   },
+   "profile": {
+    "kind": "outline_xz",
+    "what": "key seen from the front: x from its centre, z above the top face",
+    "pts": [[-6.75, 0], [-6.75, 0.7], [-6.14, 1.37], [6.14, 1.37], [6.75, 0.7], [6.75, 0]],
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.15,
+    "solids": [
+     {
+      "box": [13.5, 10.5, 1.87],
+      "r": 0.8,
+      "within": [
+       {"pts": [[-7.05, -1], [-7.05, 0.37], [-6.14, 1.37], [6.14, 1.37], [7.05, 0.37], [7.05, -1]], "d": 14.5},
+       {
+        "pts": [
+         [-5.55, -1], [-5.55, 0.44], [-4.69, 1.19], [-3.75, 1.25], [-2.81, 1.31], [-1.88, 1.34], [-0.94, 1.36], [0.0, 1.37], [0.94, 1.36], [1.88, 1.34], [2.81, 1.31],
+         [3.75, 1.25], [4.69, 1.19], [5.55, 0.44], [5.55, -1]
+        ],
+        "d": 17.5,
+        "turn": 90
+       }
+      ]
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#a92a31", "hole": {"w": 14.52, "d": 11.52}},
+   "material": "hard translucent plastic",
+   "colour": "#a92a31",
+   "finish": "smooth, half gloss",
+   "detail": ["Tile with a barrel-shaped top: bent from front to rear, straight from left to right.", "Same shape as key_large in red plastic."],
+   "light": {"where": "the whole cap glows", "states": ["red", "amber", "green"], "src": "M342"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click of a tact switch"}},
+   "references": [
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "BKEYS",
+     "url": "https://images.static-thomann.de/pics/bdb/_49/497976/15325017_800.jpg",
+     "shows": "both red keys, natural colour",
+     "found_on": "https://www.thomann.de/be/magma_ctrl_case_mpc_one.htm"
+    },
+    {
+     "source": "BEDGE",
+     "url": "https://images.static-thomann.de/pics/bdb/_49/497976/15324992_800.jpg",
+     "shows": "red keys from the front",
+     "found_on": "https://www.thomann.de/be/magma_ctrl_case_mpc_one.htm"
+    },
+    {"source": "PARTS", "url": "https://www.mpcstuff.com/mpc-one-stuff/", "shows": "listed as \"Button, Rec/Over-Dub, Red\", part number 1APT15106343"}
+   ],
+   "build": [
+    "Rounded box with the base size, upright to wall_h.",
+    "Round the upper edge (top_bevel) and bend the top by crown along the depth.",
+    "Opening in the cover 0.5 mm larger on every side."
+   ],
+   "maker_part_no": "1APT15106343",
+   "same_as": "key_large",
+   "used_for": ["key.rec", "key.over_dub"]
+  },
+  {
+   "id": "key_large_dark",
+   "name": "Large key, blue-grey (STOP, PLAY, PLAY START)",
+   "kind": "button",
+   "count": 3,
+   "size": {
+    "w": {"v": 13.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "stop.base.w"},
+    "d": {"v": 10.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "stop.base.h"},
+    "h": {"v": 1.37, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, highest line"},
+    "corner_r": {"v": 0.8, "c": "drw", "src": "M26", "tol": 0.15, "how": "stop.base.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.52, "c": "drw", "src": "M26", "tol": 0.15, "how": "stop.opening.w"},
+    "opening_d": {"v": 11.52, "c": "drw", "src": "M26", "tol": 0.15, "how": "stop.opening.h"},
+    "opening_corner_r": {"v": 1.31, "c": "drw", "src": "M26", "tol": 0.15, "how": "stop.opening.r"},
+    "top_w": {"v": 12.28, "c": "drw", "src": "M26", "tol": 0.15, "how": "inner lines of the key"},
+    "top_d": {"v": 9.38, "c": "drw", "src": "M26", "tol": 0.15, "how": "inner lines of the key"},
+    "edge_h": {"v": 1.19, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, height of the front and rear edge of the top"},
+    "wall_h": {"v": 0.7, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, end of the upright wall"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, round upper edge"},
+    "crown": {"v": 0.18, "c": "drw", "src": "M29", "tol": 0.1, "how": "the top is higher in its middle line than at its front and rear edge"}
+   },
+   "profile": {
+    "kind": "outline_xz",
+    "what": "key seen from the front: x from its centre, z above the top face",
+    "pts": [[-6.75, 0], [-6.75, 0.7], [-6.14, 1.37], [6.14, 1.37], [6.75, 0.7], [6.75, 0]],
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.15,
+    "solids": [
+     {
+      "box": [13.5, 10.5, 1.87],
+      "r": 0.8,
+      "within": [
+       {"pts": [[-7.05, -1], [-7.05, 0.37], [-6.14, 1.37], [6.14, 1.37], [7.05, 0.37], [7.05, -1]], "d": 14.5},
+       {
+        "pts": [
+         [-5.55, -1], [-5.55, 0.44], [-4.69, 1.19], [-3.75, 1.25], [-2.81, 1.31], [-1.88, 1.34], [-0.94, 1.36], [0.0, 1.37], [0.94, 1.36], [1.88, 1.34], [2.81, 1.31],
+         [3.75, 1.25], [4.69, 1.19], [5.55, 0.44], [5.55, -1]
+        ],
+        "d": 17.5,
+        "turn": 90
+       }
+      ]
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#606a70", "hole": {"w": 14.52, "d": 11.52}},
+   "material": "hard translucent plastic",
+   "colour": "#606a70",
+   "finish": "smooth, half gloss",
+   "detail": ["Tile with a barrel-shaped top: bent from front to rear, straight from left to right.", "Same shape as key_large, darker blue-grey plastic."],
+   "light": {"where": "the whole cap glows", "states": ["red", "amber", "green"], "src": "M342"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click of a tact switch"}},
+   "references": [
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "BKEYS",
+     "url": "https://images.static-thomann.de/pics/bdb/_49/497976/15325017_800.jpg",
+     "shows": "three dark keys, natural colour",
+     "found_on": "https://www.thomann.de/be/magma_ctrl_case_mpc_one.htm"
+    },
+    {
+     "source": "BEDGE",
+     "url": "https://images.static-thomann.de/pics/bdb/_49/497976/15324992_800.jpg",
+     "shows": "dark keys from the front",
+     "found_on": "https://www.thomann.de/be/magma_ctrl_case_mpc_one.htm"
+    },
+    {"source": "PARTS", "url": "https://www.mpcstuff.com/mpc-one-stuff/", "shows": "listed as \"Button, Transport, Grey\", part number 1APT15106346"}
+   ],
+   "build": [
+    "Rounded box with the base size, upright to wall_h.",
+    "Round the upper edge (top_bevel) and bend the top by crown along the depth.",
+    "Opening in the cover 0.5 mm larger on every side."
+   ],
+   "maker_part_no": "1APT15106346",
+   "same_as": "key_large",
+   "used_for": ["key.stop", "key.play", "key.play_start"]
+  },
+  {
+   "id": "key_step",
+   "name": "Narrow raised key (minus, plus)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 10.4, "c": "drw", "src": "M26", "tol": 0.15, "how": "minus.base.w"},
+    "d": {"v": 5.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "minus.base.h"},
+    "h": {"v": 1.98, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, highest line"},
+    "corner_r": {"v": 0.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "minus.base.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.42, "c": "drw", "src": "M26", "tol": 0.15, "how": "minus.opening.w"},
+    "opening_d": {"v": 6.52, "c": "drw", "src": "M26", "tol": 0.15, "how": "minus.opening.h"},
+    "opening_corner_r": {"v": 1.01, "c": "drw", "src": "M26", "tol": 0.15, "how": "minus.opening.r"},
+    "top_w": {"v": 9.66, "c": "drw", "src": "M26", "tol": 0.15, "how": "minus.top.w"},
+    "top_d": {"v": 4.91, "c": "drw", "src": "M26", "tol": 0.15, "how": "minus.top.h"},
+    "edge_h": {"v": 1.64, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, height of the front and rear edge of the top"},
+    "wall_h": {"v": 1.41, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, end of the upright wall"},
+    "top_bevel": {"v": 0.23, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, round upper edge"},
+    "crown": {"v": 0.34, "c": "drw", "src": "M29", "tol": 0.1, "how": "the top is higher in its middle line than at its front and rear edge"}
+   },
+   "profile": {
+    "kind": "outline_xz",
+    "what": "key seen from the front: x from its centre, z above the top face",
+    "pts": [[-5.2, 0], [-5.2, 1.41], [-4.83, 1.98], [4.83, 1.98], [5.2, 1.41], [5.2, 0]],
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.15,
+    "solids": [
+     {
+      "box": [10.4, 5.5, 2.48],
+      "r": 0.5,
+      "within": [
+       {"pts": [[-5.5, -1], [-5.5, 0.95], [-4.83, 1.98], [4.83, 1.98], [5.5, 0.95], [5.5, -1]], "d": 9.5},
+       {
+        "pts": [
+         [-3.05, -1], [-3.05, 1.18], [-2.46, 1.64], [-1.96, 1.76], [-1.47, 1.86], [-0.98, 1.93], [-0.49, 1.97], [0.0, 1.98], [0.49, 1.97], [0.98, 1.93], [1.47, 1.86],
+         [1.96, 1.76], [2.46, 1.64], [3.05, 1.18], [3.05, -1]
+        ],
+        "d": 14.4,
+        "turn": 90
+       }
+      ]
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#606a70", "hole": {"w": 11.42, "d": 6.52}},
+   "material": "hard translucent plastic",
+   "colour": "#606a70",
+   "finish": "smooth, half gloss",
+   "detail": [
+    "Tile with a barrel-shaped top: bent from front to rear, straight from left to right.",
+    "Narrower than the small keys and 0.7 mm higher.",
+    "Height tested on photos with a solved camera: the drawn height fits (GHIGH)."
+   ],
+   "light": {"where": "the whole cap glows", "states": ["red", "amber", "green"], "src": "M342"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "short click of a tact switch"}},
+   "references": [
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan, three outlines",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "height in the front view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "BKEYS",
+     "url": "https://images.static-thomann.de/pics/bdb/_49/497976/15325017_800.jpg",
+     "shows": "minus and plus beside the dial",
+     "found_on": "https://www.thomann.de/be/magma_ctrl_case_mpc_one.htm"
+    },
+    {
+     "source": "GDIAL",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614885_800.jpg",
+     "shows": "both keys close up",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {"source": "PARTS", "url": "https://www.mpcstuff.com/mpc-one-stuff/", "shows": "listed as \"Button, Small,+/-, Grey\", part number 1APT15106345"}
+   ],
+   "build": [
+    "Rounded box with the base size, upright to wall_h.",
+    "Round the upper edge (top_bevel) and bend the top by crown along the depth.",
+    "Opening in the cover 0.5 mm larger on every side."
+   ],
+   "maker_part_no": "1APT15106345",
+   "used_for": ["key.minus", "key.plus"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 24.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "pad_1.base.w"},
+    "d": {"v": 24.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "pad_1.base.h"},
+    "h": {
+     "v": 3.96,
+     "c": "drw",
+     "src": "S376",
+     "tol": 0.15,
+     "how": "top of a pad in the front drawing of the G2, which has the same pads (its 1 % vertical stretch taken out); photos of the black unit (BPADS) and of the G2 (GCORNER, GHIGH) agree within 0.15 mm; the older drawing on p.29 shows only 2.70"
+    },
+    "corner_r": {"v": 1.0, "c": "drw", "src": "M26", "tol": 0.15, "how": "pad_1.base.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 25.57, "c": "drw", "src": "M26", "tol": 0.15, "how": "pad_1.opening.w"},
+    "opening_d": {"v": 25.57, "c": "drw", "src": "M26", "tol": 0.15, "how": "pad_1.opening.h"},
+    "opening_corner_r": {"v": 1.54, "c": "drw", "src": "M26", "tol": 0.15, "how": "pad_1.opening.r"},
+    "top_w": {"v": 23.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "pad_1.top.w"},
+    "top_d": {"v": 23.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "pad_1.top.h"},
+    "top_corner_r": {"v": 0.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "pad_1.top.r"},
+    "clear_layer_h": {
+     "v": 1.95,
+     "c": "drw",
+     "src": "S376",
+     "tol": 0.15,
+     "how": "line in the front drawing: the clear lower layer ends and the black skin begins; the photos read 1.90 to 2.04"
+    },
+    "wall_h": {"v": 3.53, "c": "drw", "src": "S376", "tol": 0.15, "how": "end of the upright wall; the photos read 3.52 to 3.63"},
+    "top_bevel": {"v": 0.45, "c": "drw", "src": "S376", "tol": 0.15, "how": "round upper edge"},
+    "pitch": {"v": 30.0, "c": "drw", "src": "M26", "tol": 0.15, "how": "centre to centre, both ways"},
+    "gap_between_pads": {"v": 5.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "pitch minus pad"}
+   },
+   "profile": {
+    "kind": "outline_xz",
+    "what": "pad seen from the front: x from its centre, z above the top face; the same from the side",
+    "outline": [[-12.25, 0], [-12.25, 3.53], [-12.18, 3.74], [-12.0, 3.9], [-11.75, 3.96], [11.75, 3.96], [12.0, 3.9], [12.18, 3.74], [12.25, 3.53], [12.25, 0]],
+    "split_z": 1.95,
+    "c": "drw",
+    "src": "S376",
+    "tol": 0.15,
+    "solids": [
+     {"inset": [[0, 0], [0, 1.95]], "w": 24.5, "d": 24.5, "r": 1.0, "colour": "#606a70"},
+     {"inset": [[0, 1.95], [0, 3.53], [0.07, 3.74], [0.25, 3.9], [0.5, 3.96]], "w": 24.5, "d": 24.5, "r": 1.0, "colour": "#1a1a1b"}
+    ]
+   },
+   "look": {"type": "performance_pad", "style": "unlit rubber_grey", "cap_color": "#1a1a1b", "photo_color": "#606a70"},
+   "material": "rubber: a dark upper layer on a translucent lower layer",
+   "colour": "#1a1a1b upper layer, #606a70 lower layer",
+   "finish": "matt, fine grain; the lower layer is milky",
+   "detail": [
+    "Two layers: a black rubber skin lies on a translucent light-grey body; from the side the lower part of the wall is the clear body, the upper part the black skin.",
+    "Lit, only the clear band round the foot of the pad glows; the top stays dark.",
+    "All sixteen are the same. The set has the part number 1ARU1510686 and is also in the MPC Key 61; the shop does not list it for the MPC Live II or the Force.",
+    "The top is flat; the photos show no dish or bulge.",
+    "Height tested on photos with a solved camera: 3.96 fits on the black unit (BPADS) and on the G2 (GCORNER, GHIGH). The drawing of the MPC One itself (M29) shows a simplified pad of 2.70 mm: do not use that number."
+   ],
+   "light": {"where": "clear lower part of the wall, all round", "states": ["any RGB colour"], "src": "M342"},
+   "motion": {
+    "kind": "press",
+    "axis": "z",
+    "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "rubber over a pressure sensor, moves very little"},
+    "note": "sends how hard it is hit and pressed"
+   },
+   "references": [
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan, three outlines",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "S376",
+     "url": "https://cdn.inmusicbrands.com/Software/SM11PD26AMB/MPC%20Standalone%20OS%20-%20User%20Guide%20-%20v3.11.pdf",
+     "shows": "side outline with both layers",
+     "found_on": "https://www.akaipro.com/mpc-manuals",
+     "pdf_page": 376
+    },
+    {
+     "source": "BPADS",
+     "url": "https://images.static-thomann.de/pics/bdb/_49/497976/15325002_800.jpg",
+     "shows": "front walls of the pads of the black unit",
+     "found_on": "https://www.thomann.de/be/magma_ctrl_case_mpc_one.htm"
+    },
+    {
+     "source": "BEDGE",
+     "url": "https://images.static-thomann.de/pics/bdb/_49/497976/15324992_800.jpg",
+     "shows": "pads of the black unit from the front",
+     "found_on": "https://www.thomann.de/be/magma_ctrl_case_mpc_one.htm"
+    },
+    {
+     "source": "GCORNER",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614870_800.jpg",
+     "shows": "pads from the side, clear lower layer lit",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "SPARE",
+     "url": "https://www.mpcstuff.com/akai-mpc-one-mpc-key-61-mpk249-mpk261-mpk88-thick-fat-pads-custom-color",
+     "shows": "spare pad set: the same pads as the MPC One+, One G2, Key 61 and MPK249"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/2081/5520/1ARU1510686__88511.1677094215.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/mpc-one-mpc-key-61-standard-black-pad-set-oem-akai-1aru1510686/",
+     "shows": "spare part 1ARU1510686: original set of black pads (link only, not opened)"
+    }
+   ],
+   "build": [
+    "Rounded box with the base size, upright to wall_h, then the round edge of the outline.",
+    "Split the wall at clear_layer_h into two materials: clear below, black above.",
+    "Opening in the cover 0.5 mm larger on every side."
+   ],
+   "maker_part_no": "1ARU1510686",
+   "used_for": ["pad.1", "pad.2", "pad.3", "pad.4", "pad.5", "pad.6", "pad.7", "pad.8", "pad.9", "pad.10", "pad.11", "pad.12", "pad.13", "pad.14", "pad.15", "pad.16"]
+  },
+  {
+   "id": "qlink_knob",
+   "name": "Q-Link knob",
+   "kind": "encoder",
+   "count": 4,
+   "size": {
+    "dia": {"v": 18.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "widest at the foot"},
+    "h": {"v": 15.99, "c": "drw", "src": "M29", "tol": 0.3, "how": "front view, flat top"},
+    "top_dia": {"v": 10.16, "c": "drw", "src": "M29", "tol": 0.2, "how": "flat top inside the chamfer"}
+   },
+   "dims": {
+    "opening_dia": {"v": 19.5, "c": "drw", "src": "M26", "tol": 0.15, "how": "F1037"},
+    "opening_outer_edge_dia": {"v": 19.76, "c": "drw", "src": "M26", "tol": 0.15, "how": "F980"},
+    "upper_rim_dia": {"v": 12.06, "c": "drw", "src": "M29", "tol": 0.15, "how": "widest near the top, at 14.7 mm"},
+    "chamfer_h": {"v": 1.32, "c": "drw", "src": "M29", "tol": 0.15, "how": "from the rim to the flat top"},
+    "flute_count": {"v": 18.0, "c": "drw", "src": "M26", "tol": 0, "how": "counted in the plan"},
+    "flute_pitch_deg": {"v": 20.0, "c": "drw", "src": "M26", "tol": 0.5, "how": "360 / 18, the first one at the right"},
+    "flute_w_at_top": {"v": 0.66, "c": "drw", "src": "M26", "tol": 0.1, "how": "at 15.2 mm height"},
+    "flute_floor_r_at_top": {"v": 5.73, "c": "drw", "src": "M26", "tol": 0.1, "how": "at 15.2 mm height"},
+    "flute_end_r": {"v": 7.98, "c": "drw", "src": "M26", "tol": 0.15, "how": "the flute runs out to a point here, 3.6 mm above the top face"},
+    "flute_end_h": {"v": 3.59, "c": "drw", "src": "M29", "tol": 0.2, "how": "height of that point"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [
+     [9.0, 0], [8.94, 1.82], [8.82, 2.12], [8.69, 2.3], [8.33, 2.86], [7.98, 3.59], [7.61, 4.66], [7.28, 5.75], [6.99, 6.85], [6.75, 8.03], [6.52, 9.49], [6.42, 10.23],
+     [6.24, 11.69], [6.14, 12.8], [6.07, 14.05], [6.03, 14.67], [5.73, 15.17], [5.08, 15.99]
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.1,
+    "solids": [
+     {
+      "rz": [
+       [9.0, 0], [8.94, 1.82], [8.82, 2.12], [8.69, 2.3], [8.33, 2.86], [7.98, 3.59], [7.61, 4.66], [7.28, 5.75], [6.99, 6.85], [6.75, 8.03], [6.52, 9.49], [6.42, 10.23],
+       [6.24, 11.69], [6.14, 12.8], [6.07, 14.05], [6.03, 14.67], [5.73, 15.17], [5.08, 15.99]
+      ]
+     },
+     {
+      "path": [[6.1, 0.0, 17], [6.1, 0.0, 14.6], [6.27, 0.0, 12.8], [6.63, 0.0, 10.23], [7.02, 0.0, 8.03], [7.6, 0.0, 5.75], [7.95, 0.0, 4.66], [8.33, 0.0, 3.59]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[5.73, 2.09, 17], [5.73, 2.09, 14.6], [5.89, 2.14, 12.8], [6.23, 2.27, 10.23], [6.6, 2.4, 8.03], [7.14, 2.6, 5.75], [7.47, 2.72, 4.66], [7.82, 2.85, 3.59]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[4.67, 3.92, 17], [4.67, 3.92, 14.6], [4.8, 4.03, 12.8], [5.08, 4.26, 10.23], [5.38, 4.51, 8.03], [5.82, 4.89, 5.75], [6.09, 5.11, 4.66], [6.38, 5.35, 3.59]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[3.05, 5.28, 17], [3.05, 5.28, 14.6], [3.13, 5.43, 12.8], [3.32, 5.74, 10.23], [3.51, 6.08, 8.03], [3.8, 6.58, 5.75], [3.97, 6.88, 4.66], [4.16, 7.21, 3.59]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[1.06, 6.0, 17], [1.06, 6.0, 14.6], [1.09, 6.17, 12.8], [1.15, 6.53, 10.23], [1.22, 6.91, 8.03], [1.32, 7.49, 5.75], [1.38, 7.83, 4.66], [1.45, 8.2, 3.59]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[-1.06, 6.0, 17], [-1.06, 6.0, 14.6], [-1.09, 6.17, 12.8], [-1.15, 6.53, 10.23], [-1.22, 6.91, 8.03], [-1.32, 7.49, 5.75], [-1.38, 7.83, 4.66], [-1.45, 8.2, 3.59]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-3.05, 5.28, 17], [-3.05, 5.28, 14.6], [-3.13, 5.43, 12.8], [-3.32, 5.74, 10.23], [-3.51, 6.08, 8.03], [-3.8, 6.58, 5.75], [-3.97, 6.88, 4.66], [-4.16, 7.21, 3.59]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-4.67, 3.92, 17], [-4.67, 3.92, 14.6], [-4.8, 4.03, 12.8], [-5.08, 4.26, 10.23], [-5.38, 4.51, 8.03], [-5.82, 4.89, 5.75], [-6.09, 5.11, 4.66], [-6.38, 5.35, 3.59]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[-5.73, 2.09, 17], [-5.73, 2.09, 14.6], [-5.89, 2.14, 12.8], [-6.23, 2.27, 10.23], [-6.6, 2.4, 8.03], [-7.14, 2.6, 5.75], [-7.47, 2.72, 4.66], [-7.82, 2.85, 3.59]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[-6.1, 0.0, 17], [-6.1, 0.0, 14.6], [-6.27, 0.0, 12.8], [-6.63, 0.0, 10.23], [-7.02, 0.0, 8.03], [-7.6, 0.0, 5.75], [-7.95, 0.0, 4.66], [-8.33, 0.0, 3.59]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-5.73, -2.09, 17], [-5.73, -2.09, 14.6], [-5.89, -2.14, 12.8], [-6.23, -2.27, 10.23], [-6.6, -2.4, 8.03], [-7.14, -2.6, 5.75], [-7.47, -2.72, 4.66],
+       [-7.82, -2.85, 3.59]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-4.67, -3.92, 17], [-4.67, -3.92, 14.6], [-4.8, -4.03, 12.8], [-5.08, -4.26, 10.23], [-5.38, -4.51, 8.03], [-5.82, -4.89, 5.75], [-6.09, -5.11, 4.66],
+       [-6.38, -5.35, 3.59]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-3.05, -5.28, 17], [-3.05, -5.28, 14.6], [-3.13, -5.43, 12.8], [-3.32, -5.74, 10.23], [-3.51, -6.08, 8.03], [-3.8, -6.58, 5.75], [-3.97, -6.88, 4.66],
+       [-4.16, -7.21, 3.59]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [-1.06, -6.0, 17], [-1.06, -6.0, 14.6], [-1.09, -6.17, 12.8], [-1.15, -6.53, 10.23], [-1.22, -6.91, 8.03], [-1.32, -7.49, 5.75], [-1.38, -7.83, 4.66],
+       [-1.45, -8.2, 3.59]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[1.06, -6.0, 17], [1.06, -6.0, 14.6], [1.09, -6.17, 12.8], [1.15, -6.53, 10.23], [1.22, -6.91, 8.03], [1.32, -7.49, 5.75], [1.38, -7.83, 4.66], [1.45, -8.2, 3.59]],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [3.05, -5.28, 17], [3.05, -5.28, 14.6], [3.13, -5.43, 12.8], [3.32, -5.74, 10.23], [3.51, -6.08, 8.03], [3.8, -6.58, 5.75], [3.97, -6.88, 4.66], [4.16, -7.21, 3.59]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [
+       [4.67, -3.92, 17], [4.67, -3.92, 14.6], [4.8, -4.03, 12.8], [5.08, -4.26, 10.23], [5.38, -4.51, 8.03], [5.82, -4.89, 5.75], [6.09, -5.11, 4.66], [6.38, -5.35, 3.59]
+      ],
+      "dia": 0.69,
+      "cut": true
+     },
+     {
+      "path": [[5.73, -2.09, 17], [5.73, -2.09, 14.6], [5.89, -2.14, 12.8], [6.23, -2.27, 10.23], [6.6, -2.4, 8.03], [7.14, -2.6, 5.75], [7.47, -2.72, 4.66], [7.82, -2.85, 3.59]],
+      "dia": 0.69,
+      "cut": true
+     }
+    ],
+    "how": "grooves: a round cutter of 0.69 mm gives the drawn width (0.68 at the rim, 0 at the foot) and the drawn depth of 0.30 mm; the drawing has a V"
+   },
+   "look": {"type": "encoder", "style": "large fluted", "cap_color": "#1b1b1c", "body_color": "#121213", "ribs": 18},
+   "material": "plastic with a conductive skin (est: the guide only says that it feels the finger)",
+   "colour": "#141415",
+   "finish": "satin black; flat top spun in fine rings",
+   "detail": [
+    "Bell shape: wide foot, slim waist, almost upright upper part, 45 degree chamfer.",
+    "18 fine V-shaped grooves run from the chamfer down the side and fade out on the foot.",
+    "The foot stands in a dark gap ring: the hole is 19.5 mm wide, the foot 18.0.",
+    "Part number 1APT15106213: the parts shop lists the same knob for MPC Live, Live II, X, Touch, Key 61, Force and Fire.",
+    "No pointer line.",
+    "Height tested on photos with a solved camera: close-ups read 16.14 (GKNOBS) and 16.22 mm (GDIAL)."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "note": "turns without end, feels the finger"},
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan with 18 grooves",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "GKNOBS",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614871_800.jpg",
+     "shows": "three knobs close up",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "BTOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606190_800.jpg",
+     "shows": "black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/1760/5559/1APT15106213__97786.1712184103.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/rotary-knob-akai-1apt15106213/",
+     "shows": "spare part 1APT15106213: Q-Link knob on its own, picture 1 of 3 (link only, not opened)"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/500x659/products/1760/5561/MPCLIVEIIKnobs_2__59398.1712184103.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/rotary-knob-akai-1apt15106213/",
+     "shows": "spare part 1APT15106213: Q-Link knob on its own, picture 2 of 3 (link only, not opened)"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/500x659/products/1760/2632/1APT15106213__97447.1685476317.JPG?c=2",
+     "found_on": "https://www.mpcstuff.com/rotary-knob-akai-1apt15106213/",
+     "shows": "spare part 1APT15106213: Q-Link knob on its own, picture 3 of 3 (link only, not opened)"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut 18 V-shaped grooves that narrow from 0.66 mm at the top to a point.", "Round hole of opening_dia in the cover."],
+   "unknown": ["shaft", "height at which the knob starts below the top face"],
+   "maker_part_no": "1APT15106213",
+   "used_for": ["qlink.1", "qlink.2", "qlink.3", "qlink.4"]
+  },
+  {
+   "id": "data_dial",
+   "name": "Data dial",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 28.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "widest at the foot"},
+    "h": {"v": 15.99, "c": "drw", "src": "M29", "tol": 0.3, "how": "front view, flat top"},
+    "top_dia": {"v": 21.17, "c": "drw", "src": "M26", "tol": 0.15, "how": "F3906.w"}
+   },
+   "dims": {
+    "opening_dia": {"v": 29.8, "c": "drw", "src": "M26", "tol": 0.15, "how": "F1530.w"},
+    "dish_dia": {"v": 39.8, "c": "drw", "src": "M26", "tol": 0.15, "how": "F847.w"},
+    "upper_rim_dia": {"v": 23.72, "c": "drw", "src": "M29", "tol": 0.15, "how": "at 14.3 mm height"},
+    "chamfer_h": {"v": 1.72, "c": "drw", "src": "M29", "tol": 0.15, "how": "from the rim to the flat top"},
+    "flute_count": {"v": 15.0, "c": "drw", "src": "M26", "tol": 0, "how": "counted in the plan"},
+    "flute_pitch_deg": {"v": 24.0, "c": "drw", "src": "M26", "tol": 0.5, "how": "360 / 15, one groove points to the player"},
+    "flute_half_width": {"v": 1.23, "c": "drw", "src": "M26", "tol": 0.1, "how": "at the rim"},
+    "flute_half_width_low": {"v": 1.15, "c": "drw", "src": "M29", "tol": 0.1, "how": "front view, 3.6 mm above the top face"},
+    "flute_end_h": {"v": 1.39, "c": "drw", "src": "M29", "tol": 0.15, "how": "front view, round lower end of the groove"},
+    "flute_floor_r_at_top": {"v": 11.12, "c": "drw", "src": "M26", "tol": 0.1, "how": "at 15.3 mm height"},
+    "flute_end_r": {"v": 13.36, "c": "drw", "src": "M26", "tol": 0.2, "how": "runs out near the foot"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[14.0, 0], [13.05, 1.98], [12.88, 3.05], [12.72, 4.11], [12.58, 5.18], [12.46, 6.25], [12.26, 8.84], [12.06, 10.53], [11.93, 12.53], [11.86, 14.27], [10.59, 15.99]],
+    "base": "top face",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.1,
+    "solids": [
+     {
+      "rz": [
+       [14.0, 0], [13.05, 1.98], [12.88, 3.05], [12.72, 4.11], [12.58, 5.18], [12.46, 6.25], [12.26, 8.84], [12.06, 10.53], [11.93, 12.53], [11.86, 14.27], [10.59, 15.99]
+      ]
+     },
+     {"path": [[0.0, 12.51, 17], [0.0, 12.51, 14.27], [0.0, 12.75, 10.53], [0.0, 13.21, 6.25], [0.0, 13.74, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [0.0, 13.74, 1.21], "cut": true},
+     {"path": [[5.09, 11.43, 17], [5.09, 11.43, 14.27], [5.19, 11.65, 10.53], [5.37, 12.06, 6.25], [5.59, 12.55, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [5.59, 12.55, 1.21], "cut": true},
+     {"path": [[9.3, 8.37, 17], [9.3, 8.37, 14.27], [9.48, 8.53, 10.53], [9.81, 8.84, 6.25], [10.21, 9.19, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [10.21, 9.19, 1.21], "cut": true},
+     {"path": [[11.9, 3.87, 17], [11.9, 3.87, 14.27], [12.13, 3.94, 10.53], [12.56, 4.08, 6.25], [13.07, 4.25, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [13.07, 4.25, 1.21], "cut": true},
+     {"path": [[12.44, -1.31, 17], [12.44, -1.31, 14.27], [12.68, -1.33, 10.53], [13.13, -1.38, 6.25], [13.67, -1.44, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [13.67, -1.44, 1.21], "cut": true},
+     {"path": [[10.83, -6.25, 17], [10.83, -6.25, 14.27], [11.05, -6.38, 10.53], [11.44, -6.6, 6.25], [11.9, -6.87, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [11.9, -6.87, 1.21], "cut": true},
+     {"path": [[7.35, -10.12, 17], [7.35, -10.12, 14.27], [7.5, -10.32, 10.53], [7.76, -10.68, 6.25], [8.08, -11.12, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [8.08, -11.12, 1.21], "cut": true},
+     {"path": [[2.6, -12.24, 17], [2.6, -12.24, 14.27], [2.65, -12.48, 10.53], [2.75, -12.92, 6.25], [2.86, -13.44, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [2.86, -13.44, 1.21], "cut": true},
+     {"path": [[-2.6, -12.24, 17], [-2.6, -12.24, 14.27], [-2.65, -12.48, 10.53], [-2.75, -12.92, 6.25], [-2.86, -13.44, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [-2.86, -13.44, 1.21], "cut": true},
+     {"path": [[-7.35, -10.12, 17], [-7.35, -10.12, 14.27], [-7.5, -10.32, 10.53], [-7.76, -10.68, 6.25], [-8.08, -11.12, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [-8.08, -11.12, 1.21], "cut": true},
+     {"path": [[-10.83, -6.26, 17], [-10.83, -6.26, 14.27], [-11.05, -6.38, 10.53], [-11.44, -6.6, 6.25], [-11.9, -6.87, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [-11.9, -6.87, 1.21], "cut": true},
+     {"path": [[-12.44, -1.31, 17], [-12.44, -1.31, 14.27], [-12.68, -1.33, 10.53], [-13.13, -1.38, 6.25], [-13.67, -1.44, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [-13.67, -1.44, 1.21], "cut": true},
+     {"path": [[-11.9, 3.87, 17], [-11.9, 3.87, 14.27], [-12.13, 3.94, 10.53], [-12.56, 4.08, 6.25], [-13.07, 4.25, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [-13.07, 4.25, 1.21], "cut": true},
+     {"path": [[-9.3, 8.37, 17], [-9.3, 8.37, 14.27], [-9.48, 8.53, 10.53], [-9.81, 8.84, 6.25], [-10.21, 9.19, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [-10.21, 9.19, 1.21], "cut": true},
+     {"path": [[-5.09, 11.43, 17], [-5.09, 11.43, 14.27], [-5.19, 11.65, 10.53], [-5.37, 12.06, 6.25], [-5.59, 12.55, 2.6]], "dia": 2.78, "cut": true},
+     {"ball": 2.78, "at": [-5.59, 12.55, 1.21], "cut": true}
+    ],
+    "how": "grooves: a round cutter of 2.78 mm gives the drawn floor (r 11.12 at the top) and the drawn widths, 2.46 mm at the rim and 2.30 near the foot; its round end reaches down to 1.4 mm"
+   },
+   "look": {"type": "encoder", "style": "large fluted", "cap_color": "#1b1b1c", "body_color": "#121213", "ribs": 15},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black; flat top spun in fine rings",
+   "detail": [
+    "15 round finger grooves down the side.",
+    "It stands in a dished ring of the cover: 39.8 mm wide outside, 29.8 mm at the hole.",
+    "Part number 1APT15106214: the parts shop lists the same dial for MPC Live, Live II, Key 61, Key 37 and Force.",
+    "No pointer line.",
+    "Height tested on photos with a solved camera: close-ups read 15.67 (GKNOBS), 15.83 (GDIAL), 16.01 (GRIGHT) and 16.12 mm (GLEFT)."
+   ],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "usual push of an encoder"}},
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan with 15 grooves and the ring",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "GDIAL",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614885_800.jpg",
+     "shows": "dial and ring close up",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GKNOBS",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614871_800.jpg",
+     "shows": "dial from the left",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "BKEYS",
+     "url": "https://images.static-thomann.de/pics/bdb/_49/497976/15325017_800.jpg",
+     "shows": "dial of the black unit",
+     "found_on": "https://www.thomann.de/be/magma_ctrl_case_mpc_one.htm"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/1597/5558/1APT15106214__81604.1793375967.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/rotary-knob-akai-1apt15106214/",
+     "shows": "spare part 1APT15106214: data dial on its own; the shop now sells a 3D-printed copy under this number, picture 1 of 3 (link only, not opened)"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/500x659/products/1597/5560/MPCLIVEIIKnobs_1__60964.1793375967.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/rotary-knob-akai-1apt15106214/",
+     "shows": "spare part 1APT15106214: data dial on its own; the shop now sells a 3D-printed copy under this number, picture 2 of 3 (link only, not opened)"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/500x659/products/1597/2494/1APT15106214__48938.1685476146.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/rotary-knob-akai-1apt15106214/",
+     "shows": "spare part 1APT15106214: data dial on its own; the shop now sells a 3D-printed copy under this number, picture 3 of 3 (link only, not opened)"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut 15 round grooves.", "Dish the cover from dish_dia down to opening_dia."],
+   "unknown": ["steps per turn"],
+   "maker_part_no": "1APT15106214",
+   "used_for": ["dial"]
+  },
+  {
+   "id": "led_lens",
+   "name": "Lamp",
+   "kind": "led",
+   "count": 7,
+   "size": {"dia": {"v": 2.0, "c": "drw", "src": "M26", "tol": 0.15, "how": "lens"}, "h": {"v": 0.0, "c": "est", "src": null, "tol": 0.2, "how": "looks flush on the pictures"}},
+   "dims": {"opening_dia": {"v": 2.2, "c": "drw", "src": "M26", "tol": 0.15, "how": "hole in the cover"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M26",
+    "tol": 0.15,
+    "solids": [{"cyl": [2.0, 1.0], "at": [0, 0, -1.0], "colour": "#2b2b2c"}],
+    "assumed": ["length of the lens 1.0"]
+   },
+   "look": {"type": "led", "light": "#ff2a2a"},
+   "material": "clear plastic",
+   "colour": "#2b2b2c off, #ff2a2a on",
+   "finish": "smooth",
+   "light": {"colour": "#ff2a2a", "where": "whole lens", "note": "colour of the G2 lamps on the pictures; the black unit was only seen switched off"},
+   "references": [
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "four lamps beside the Q-LINK key, three above REC, OVER DUB and PLAY",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "GKNOBS",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614871_800.jpg",
+     "shows": "first lamp lit red",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "M27",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf#page=27",
+     "shows": "what the lamps show"
+    }
+   ],
+   "build": ["Round lens 2.0 mm in a 2.2 mm hole."],
+   "used_for": ["led.qlink_1", "led.qlink_2", "led.qlink_3", "led.qlink_4", "led.rec", "led.over_dub", "led.play"]
+  },
+  {
+   "id": "volume_knob",
+   "name": "Volume knob at the rear",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.55, "c": "drw", "src": "M29", "tol": 0.2, "how": "plan, the grip"},
+    "protrude": {
+     "v": 6.37,
+     "c": "drw",
+     "src": "M29",
+     "tol": 0.2,
+     "how": "plan, knob behind the rear edge + the 1.94 mm screw heads of the rear panel stand 0.52 mm out of the rear edge of the cover in the top view"
+    }
+   },
+   "dims": {
+    "hole_dia": {"v": 11.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "hole in the panel"},
+    "rim_dia": {
+     "v": 9.6,
+     "c": "photo",
+     "src": "GREAR+BREAR+GBACK",
+     "tol": 0.4,
+     "how": "front edge of the grip: 9.2 to 10.2 on six readings; the plan draws 10.5 over the whole length"
+    },
+    "face_dia": {"v": 7.6, "c": "photo", "src": "GREAR", "tol": 0.4, "how": "flat face inside the chamfer; the rear drawing has 8.5"},
+    "chamfer": {"v": 0.95, "c": "drw", "src": "M29", "tol": 0.1, "how": "edge of the face, 45 degrees"},
+    "knurl_count": {"v": 120.0, "c": "drw", "src": "M29", "tol": 0, "how": "plan: one tooth every 3 degrees"},
+    "pointer_slot_w": {"v": 1.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "slot from near the centre to the rim"},
+    "pointer_w": {"v": 1.1, "c": "photo", "src": "BREAR", "tol": 0.2, "how": "white line"},
+    "pointer_len": {"v": 3.6, "c": "photo", "src": "BREAR", "tol": 0.3, "how": "white line"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[5.28, 0], [4.8, 5.42], [3.8, 6.37]],
+    "base": "rear panel",
+    "c": "photo",
+    "src": "GREAR+GBACK+M29",
+    "tol": 0.4,
+    "how": "the white pointer line is pointer_w wide and pointer_len long and starts at the rim"
+   },
+   "look": {"type": "knob", "style": "smooth", "body_color": "#121213", "cap_color": "#1b1b1c"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black, fine knurl on the side, white pointer line on the face",
+   "detail": [
+    "On the photos the front edge is narrower than the drawn grip, so the knob tapers a little: 10.55 mm at the foot (drawn), 9.6 at the rim (photos).",
+    "Seen from above (GBACK) the rim stands 4.4 and 5.2 mm out of the panel; drawn are 5.4 at the rim and 6.4 at the face."
+   ],
+   "motion": {
+    "kind": "rotate",
+    "axis": "y",
+    "range_deg": {"v": 270.0, "c": "est", "src": null, "tol": 15, "how": "the MIN and MAX marks stand about 45 degrees left and right of the lower end"}
+   },
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "stands 5 mm behind the edge",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "GREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614910_800.jpg",
+     "shows": "both knobs straight on",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GBACK",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614859_800.jpg",
+     "shows": "both knobs from above",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/1561/4950/BART-K00701__09842.1793456073.jpg?c=2",
+     "found_on": "https://www.mpcstuff.com/knob-rotary-akai-1abart-k00701/",
+     "shows": "spare part 1ABART-K00701: listed as \"Knob, Rotary\"; it is the only knob of the unit without another number (link only, not opened)"
+    }
+   ],
+   "build": ["Revolve the profile.", "Fine straight knurl on the side, 120 teeth.", "White pointer line from r 1 mm to the rim."],
+   "maker_part_no": "1ABART-K00701",
+   "used_for": ["rear.master_vol", "rear.rec_vol"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 13.8, "c": "drw", "src": "M29", "tol": 0.1, "how": "hexagon nut, across the flats"},
+    "protrude": {
+     "v": 7.72,
+     "c": "drw",
+     "src": "M29",
+     "tol": 0.5,
+     "how": "plan, end of the nose + the 1.94 mm screw heads of the rear panel stand 0.52 mm out of the rear edge of the cover in the top view"
+    }
+   },
+   "dims": {
+    "washer_dia": {"v": 15.9, "c": "photo", "src": "BREAR+GREAR+GBACK", "tol": 0.2, "how": "round flat washer on the panel, 15.70 to 15.95; the drawing has a circle of 15.6"},
+    "washer_h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "the plan shows nothing of it behind the edge, so it is thinner than 1.4 mm"},
+    "nut_face_dia": {"v": 13.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "flat ring at the face of the nut; from there the corners slope down by 0.95 mm"},
+    "nut_corner_dia": {"v": 15.62, "c": "drw", "src": "M29", "tol": 0.1, "how": "across the cut-off corners"},
+    "collar_dia": {"v": 11.8, "c": "drw", "src": "M29", "tol": 0.1, "how": "outer edge of the funnel between nut and thread"},
+    "thread_dia": {"v": 10.75, "c": "drw", "src": "M29", "tol": 0.1, "how": "thread"},
+    "thread_depth": {"v": 0.77, "c": "drw", "src": "M29", "tol": 0.1, "how": "V of the thread"},
+    "thread_pitch": {"v": 1.15, "c": "drw", "src": "M29", "tol": 0.15, "how": "one turn and a half show in front of the nut"},
+    "nose_dia": {"v": 7.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "nose, 7.1 at its end"},
+    "bore_dia": {"v": 6.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "plug hole; the photos read 6.5 to 6.8"},
+    "notch_count": {"v": 6.0, "c": "drw", "src": "M29", "tol": 0, "how": "one in the middle of every flat"},
+    "notch_w": {"v": 2.4, "c": "drw", "src": "M29", "tol": 0.1, "how": "U-shaped notch in the flat"},
+    "notch_floor_r": {"v": 6.25, "c": "drw", "src": "M29", "tol": 0.1, "how": "from the middle of the jack to the floor of a notch: 0.65 mm behind the flat"},
+    "notch_end": {
+     "v": 1.27,
+     "c": "drw",
+     "src": "M29",
+     "tol": 0.3,
+     "how": "round lower end of the notch, from the panel + the 1.94 mm screw heads of the rear panel stand 0.52 mm out of the rear edge of the cover in the top view"
+    },
+    "nut_end": {
+     "v": 4.77,
+     "c": "drw",
+     "src": "M29",
+     "tol": 0.2,
+     "how": "plan, face of the nut + the 1.94 mm screw heads of the rear panel stand 0.52 mm out of the rear edge of the cover in the top view"
+    },
+    "thread_end": {
+     "v": 6.27,
+     "c": "drw",
+     "src": "M29",
+     "tol": 0.2,
+     "how": "plan, end of the thread + the 1.94 mm screw heads of the rear panel stand 0.52 mm out of the rear edge of the cover in the top view"
+    }
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[7.95, 0], [7.95, 1.0], [6.9, 1.0], [6.9, 4.77], [5.38, 4.77], [5.38, 6.27], [3.75, 6.27], [3.75, 7.52], [3.55, 7.72]],
+    "base": "rear panel; from 1.0 to 4.77 mm it is a hexagon, 6.9 mm from the middle to a flat",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.3,
+    "solids": [
+     {"cyl": [15.9, 1.0], "bevel": 0.2},
+     {
+      "xy": [
+       [6.9, -3.65], [6.9, 3.65], [6.61, 4.15], [0.29, 7.8], [-0.29, 7.8], [-6.61, 4.15], [-6.9, 3.65], [-6.9, -3.65], [-6.61, -4.15], [-0.29, -7.8], [0.29, -7.8],
+       [6.61, -4.15]
+      ],
+      "h": 4.5,
+      "at": [0, 0, 1.0],
+      "within": {"rz": [[7.81, 0.5], [7.81, 3.82], [6.75, 4.77]]}
+     },
+     {
+      "pts": [[-1.2, 5.3], [-1.2, 2.47], [-1.13, 2.06], [-0.92, 1.7], [-0.6, 1.43], [-0.21, 1.29], [0.21, 1.29], [0.6, 1.43], [0.92, 1.7], [1.13, 2.06], [1.2, 2.47], [1.2, 5.3]],
+      "d": 2.0,
+      "at": [3.62, -6.28, 0],
+      "turn": 30,
+      "cut": true
+     },
+     {
+      "pts": [[-1.2, 5.3], [-1.2, 2.47], [-1.13, 2.06], [-0.92, 1.7], [-0.6, 1.43], [-0.21, 1.29], [0.21, 1.29], [0.6, 1.43], [0.92, 1.7], [1.13, 2.06], [1.2, 2.47], [1.2, 5.3]],
+      "d": 2.0,
+      "at": [7.25, -0.0, 0],
+      "turn": 90,
+      "cut": true
+     },
+     {
+      "pts": [[-1.2, 5.3], [-1.2, 2.47], [-1.13, 2.06], [-0.92, 1.7], [-0.6, 1.43], [-0.21, 1.29], [0.21, 1.29], [0.6, 1.43], [0.92, 1.7], [1.13, 2.06], [1.2, 2.47], [1.2, 5.3]],
+      "d": 2.0,
+      "at": [3.62, 6.28, 0],
+      "turn": 150,
+      "cut": true
+     },
+     {
+      "pts": [[-1.2, 5.3], [-1.2, 2.47], [-1.13, 2.06], [-0.92, 1.7], [-0.6, 1.43], [-0.21, 1.29], [0.21, 1.29], [0.6, 1.43], [0.92, 1.7], [1.13, 2.06], [1.2, 2.47], [1.2, 5.3]],
+      "d": 2.0,
+      "at": [-3.63, 6.28, 0],
+      "turn": 210,
+      "cut": true
+     },
+     {
+      "pts": [[-1.2, 5.3], [-1.2, 2.47], [-1.13, 2.06], [-0.92, 1.7], [-0.6, 1.43], [-0.21, 1.29], [0.21, 1.29], [0.6, 1.43], [0.92, 1.7], [1.13, 2.06], [1.2, 2.47], [1.2, 5.3]],
+      "d": 2.0,
+      "at": [-7.25, 0.0, 0],
+      "turn": 270,
+      "cut": true
+     },
+     {
+      "pts": [[-1.2, 5.3], [-1.2, 2.47], [-1.13, 2.06], [-0.92, 1.7], [-0.6, 1.43], [-0.21, 1.29], [0.21, 1.29], [0.6, 1.43], [0.92, 1.7], [1.13, 2.06], [1.2, 2.47], [1.2, 5.3]],
+      "d": 2.0,
+      "at": [-3.63, -6.28, 0],
+      "turn": 330,
+      "cut": true
+     },
+     {"rz": [[5.2, 4.0], [5.2, 4.07], [5.9, 4.77], [6.1, 4.97]], "cut": true},
+     {"rz": [[5.38, 1.0], [5.38, 5.11], [4.61, 5.56], [5.38, 6.02], [5.38, 6.27]]},
+     {"rz": [[3.75, 6.0], [3.75, 7.52], [3.55, 7.72]]},
+     {"cyl": [6.5, 9.0], "at": [0, 0, -0.5], "cut": true}
+    ],
+    "assumed": ["thickness of the washer 1.0", "the one turn of the thread that shows is made as a ring"]
+   },
+   "look": {"type": "socket", "style": "jack_6_35 hex black"},
+   "material": "black plastic, metal contacts inside",
+   "colour": "#101011",
+   "finish": "satin",
+   "detail": [
+    "A round flat washer lies on the panel, on it the hexagon nut, then the thread and a narrower nose.",
+    "Each flat of the nut has a U-shaped notch in its middle, open toward the face; the dark notches show on the straight rear photos too (GREAR, input jacks).",
+    "Every nut is turned differently.",
+    "Seen from above (GBACK) the mouth of the plug hole lies 7.0 to 7.4 mm in front of the panel, a little inside the drawn end of the nose at 7.7."
+   ],
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan: nut, thread and nose behind the edge",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "GREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614910_800.jpg",
+     "shows": "four jacks straight on",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GBACK",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614859_800.jpg",
+     "shows": "washer, nut, thread and nose from above",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    }
+   ],
+   "build": [
+    "Washer 15.9 mm wide on the panel.",
+    "Hexagon nut 13.8 mm across the flats up to 4.8 mm, corners sloped toward the face, six U-shaped notches.",
+    "Thread and nose after the profile.",
+    "Plug hole 6.5 mm."
+   ],
+   "used_for": ["rear.main_l", "rear.main_r", "rear.in_l", "rear.in_r"]
+  },
+  {
+   "id": "cv_jack",
+   "name": "3.5 mm CV/gate jack",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 7.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "outer ring"},
+    "protrude": {
+     "v": 0.0,
+     "c": "photo",
+     "src": "GBACK",
+     "tol": 0.4,
+     "how": "seen from above, the edge of the bush of all four lies level with the edge of the hole, 0.2 mm apart at most"
+    }
+   },
+   "dims": {
+    "hole_dia": {"v": 7.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "hole in the panel"},
+    "ring_inner_dia": {"v": 6.6, "c": "drw", "src": "M29", "tol": 0.1, "how": "inner edge of the ring"},
+    "collar_dia": {"v": 5.1, "c": "drw", "src": "M29", "tol": 0.1, "how": "inner step"},
+    "bore_dia": {"v": 3.6, "c": "drw", "src": "M29", "tol": 0.1, "how": "plug hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.2,
+    "solids": [{"rz": [[3.5, -3.0], [3.5, -0.2], [3.3, 0]]}, {"rz": [[1.8, -4.0], [1.8, -0.75], [2.55, 0], [2.6, 0.05]], "cut": true}],
+    "assumed": ["the step from 5.1 to 3.6 mm is made as a 45 degree funnel"]
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "black plastic bush, metal contacts inside",
+   "colour": "#141415",
+   "finish": "satin black",
+   "detail": ["Black bush, level with the panel, with a dark gap round it.", "Two bright contact springs show in the lower half of the plug hole when it is seen from above."],
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view, four circles",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "GREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614910_800.jpg",
+     "shows": "four jacks straight on",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GBACK",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614859_800.jpg",
+     "shows": "four jacks from above, bright contacts inside",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    }
+   ],
+   "build": ["Hole 7.5 mm, bush 7.0 mm level with the panel, plug hole 3.6 mm."],
+   "used_for": ["rear.cv_4", "rear.cv_3", "rear.cv_2", "rear.cv_1"]
+  },
+  {
+   "id": "midi_din",
+   "name": "MIDI socket, 5-pin DIN",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 13.7, "c": "drw", "src": "M29", "tol": 0.1, "how": "round opening of the metal ring; the photos read 13.8 to 14.0"},
+    "recess": {"v": 1.8, "c": "photo", "src": "GBACK", "tol": 0.5, "how": "metal ring behind the face of the panel, seen from above: 1.4 to 2.1 on both sockets"}
+   },
+   "dims": {
+    "hole_dia": {"v": 18.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "round hole in the panel"},
+    "ring_dia": {"v": 16.8, "c": "photo", "src": "BREAR", "tol": 0.2, "how": "outer edge of the bright metal ring: 16.80 and 16.87"},
+    "insert_dia": {"v": 11.69, "c": "drw", "src": "M29", "tol": 0.1, "how": "black insert; the photos read 11.72 to 11.76"},
+    "insert_depth": {"v": 2.7, "c": "photo", "src": "GBACK", "tol": 0.6, "how": "face of the black insert behind the panel"},
+    "insert_drop": {"v": 0.25, "c": "drw", "src": "M29", "tol": 0.1, "how": "the insert and its contacts sit this much lower than the hole"},
+    "key_w": {"v": 2.6, "c": "drw", "src": "M29", "tol": 0.1, "how": "coding notch at the upper side"},
+    "key_h": {"v": 3.2, "c": "drw", "src": "M29", "tol": 0.2, "how": "coding notch at the upper side"},
+    "pin_count": {"v": 5.0, "c": "drw", "src": "M29", "tol": 0, "how": "counted"},
+    "pin_circle_dia": {"v": 7.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "middle of the five contacts"},
+    "pin_hole_dia": {"v": 1.7, "c": "drw", "src": "M29", "tol": 0.1, "how": "round middle of the lower three contact openings, 1.5 at the outer two"},
+    "pin_slot_w": {"v": 0.8, "c": "drw", "src": "M29", "tol": 0.1, "how": "slot through each contact opening"},
+    "pin_slot_l": {"v": 3.6, "c": "drw", "src": "M29", "tol": 0.1, "how": "slot of the lower three contacts"},
+    "pin_slot_l_outer": {"v": 4.16, "c": "drw", "src": "M29", "tol": 0.1, "how": "slot of the outer two contacts"},
+    "tab_w": {"v": 1.5, "c": "photo", "src": "GREAR", "tol": 0.4, "how": "four bright tabs on the inner edge of the ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[6.85, -4.0], [8.4, -4.0], [8.4, -1.8], [6.85, -1.8], [6.85, -4.0]], "colour": "#c4c6c9", "metal": true},
+     {"box": [1.5, 0.8, 0.4], "at": [4.63, -4.63, -2.2], "turn": 45, "colour": "#c4c6c9", "metal": true},
+     {"box": [1.5, 0.8, 0.4], "at": [4.63, 4.63, -2.2], "turn": 135, "colour": "#c4c6c9", "metal": true},
+     {"box": [1.5, 0.8, 0.4], "at": [-4.63, 4.63, -2.2], "turn": 225, "colour": "#c4c6c9", "metal": true},
+     {"box": [1.5, 0.8, 0.4], "at": [-4.63, -4.63, -2.2], "turn": 315, "colour": "#c4c6c9", "metal": true},
+     {"cyl": [11.69, 6.0], "at": [0, 0.25, -8.7], "colour": "#101011"},
+     {"box": [2.6, 3.0, 6.0], "at": [0, -5.0, -8.0], "cut": true},
+     {"cyl": [1.5, 5.0], "at": [3.5, 0.25, -7.5], "cut": true},
+     {"box": [0.8, 4.16, 5.0], "at": [3.5, 0.25, -7.5], "turn": 120, "cut": true},
+     {"cyl": [1.7, 5.0], "at": [2.47, 2.72, -7.5], "cut": true},
+     {"box": [0.8, 3.6, 5.0], "at": [2.47, 2.72, -7.5], "turn": 135, "cut": true},
+     {"cyl": [1.7, 5.0], "at": [-0.0, 3.75, -7.5], "cut": true},
+     {"box": [0.8, 3.6, 5.0], "at": [-0.0, 3.75, -7.5], "turn": 0, "cut": true},
+     {"cyl": [1.7, 5.0], "at": [-2.47, 2.72, -7.5], "cut": true},
+     {"box": [0.8, 3.6, 5.0], "at": [-2.47, 2.72, -7.5], "turn": 45, "cut": true},
+     {"cyl": [1.5, 5.0], "at": [-3.5, 0.25, -7.5], "cut": true},
+     {"box": [0.8, 4.16, 5.0], "at": [-3.5, 0.25, -7.5], "turn": 60, "cut": true}
+    ],
+    "assumed": ["length of the tabs 0.8", "depth of notch and contact holes 4.8"]
+   },
+   "look": {"type": "socket", "style": "din"},
+   "material": "bright metal ring, black plastic insert",
+   "colour": "#c4c6c9 metal ring, #101011 insert",
+   "finish": "bright metal round a dull black insert",
+   "detail": [
+    "Through the 18 mm hole one sees a bright metal ring; at 45, 135, 225 and 315 degrees a short flat tab stands from its inner edge into the black gap round the insert.",
+    "The coding notch is at the top. The five contacts lie in the lower half on a 7.0 mm circle at 0, 45, 90, 135 and 180 degrees, each a round hole with a slot through it: the slots of the outer two are drawn at 30 degrees to the level, those of the next two at 45, the lowest one upright."
+   ],
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "GREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614910_800.jpg",
+     "shows": "both sockets straight on, tabs and contacts",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GBACK",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614859_800.jpg",
+     "shows": "both sockets from above: depth of ring and insert",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "black unit, bright ring",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    }
+   ],
+   "build": [
+    "Hole 18 mm in the panel, bright ring 16.8 mm outside and 13.7 mm inside, 1.8 mm behind the panel face, with four tabs.",
+    "Black insert 11.7 mm, 0.9 mm deeper than the ring, with the notch at the top and five keyhole contacts."
+   ],
+   "standard_part": "din_5_pcb_lumberg_0105_05",
+   "used_for": ["rear.midi_out", "rear.midi_in"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.75, "c": "photo", "src": "BREAR", "tol": 0.3, "how": "bright metal frame from edge to edge"},
+    "hgt": {"v": 9.5, "c": "photo", "src": "BREAR", "tol": 0.3, "how": "bright metal frame from edge to edge"},
+    "recess": {"v": 1.7, "c": "photo", "src": "BREAR", "tol": 0.9, "how": "its frame looks moved up by 0.42 mm on the straight photo; the MIDI ring, 1.8 mm deep, by 0.50"}
+   },
+   "dims": {
+    "cutout_w": {"v": 11.05, "c": "drw", "src": "M29", "tol": 0.1, "how": "opening in the panel"},
+    "cutout_h": {"v": 9.8, "c": "drw", "src": "M29", "tol": 0.1, "how": "opening in the panel"},
+    "mouth_w": {"v": 9.25, "c": "drw", "src": "M29", "tol": 0.1, "how": "opening of the frame"},
+    "mouth_h": {"v": 8.65, "c": "drw", "src": "M29", "tol": 0.1, "how": "opening of the frame"},
+    "mouth_corner_cut": {"v": 1.0, "c": "drw", "src": "M29", "tol": 0.2, "how": "both upper corners are cut at 45 degrees"},
+    "corner_r": {"v": 0.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "opening in the panel"},
+    "tongue_w": {"v": 5.9, "c": "drw", "src": "M29", "tol": 0.1, "how": "plastic tongue in the middle of the mouth"},
+    "tongue_h": {"v": 3.7, "c": "drw", "src": "M29", "tol": 0.1, "how": "plastic tongue in the middle of the mouth"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.2,
+    "solids": [
+     {"box": [10.75, 9.5, 0.5], "r": 0.5, "at": [0, 0, -2.2], "colour": "#c4c6c9", "metal": true},
+     {"box": [10.7, 9.45, 8.0], "r": 0.5, "at": [0, 0, -10.2], "colour": "#e07a2c"},
+     {"xy": [[-4.62, -3.32], [-3.62, -4.32], [3.62, -4.32], [4.62, -3.32], [4.62, 4.32], [-4.62, 4.32]], "h": 8.5, "at": [0, 0, -9.7], "cut": true},
+     {"box": [5.9, 3.7, 6.5], "r": 0.2, "at": [0, 0, -9.7], "colour": "#e07a2c"}
+    ],
+    "assumed": ["metal front 0.5 thick", "depth of the mouth 8.0", "end of the tongue 1.5 behind the metal front"]
+   },
+   "look": {"type": "socket", "style": "usb_b orange"},
+   "material": "metal frame, orange plastic inside",
+   "colour": "#c4c6c9 frame, #e07a2c inside and tongue",
+   "finish": "bright metal",
+   "detail": ["The bright metal frame fills the opening of the panel up to a narrow gap; everything inside it is orange plastic."],
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "bright frame and orange inside of the black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "V30",
+     "url": "https://cdn.inmusicbrands.com/akai/MPC/MPC%20X%2C%20X%20SE%2C%20Live%2C%20Live%20II%2C%20One%2C%20One%2B%2C%20Key%2061%2C%20Key%2037%2C%20Studio%20mk2%2C%20Touch%20-%20User%20Guide%20-%20v2.15.pdf",
+     "shows": "same socket on the MPC One+",
+     "found_on": "https://www.akaipro.com/mpc-manuals",
+     "pdf_page": 30
+    }
+   ],
+   "build": ["Opening 11.05 x 9.8 mm in the panel.", "Metal frame with a mouth of 9.25 x 8.65 mm, both upper corners cut.", "Orange walls and tongue inside."],
+   "used_for": ["rear.usb_b"]
+  },
+  {
+   "id": "usb_a",
+   "name": "USB type A socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.55, "c": "drw", "src": "M29", "tol": 0.1, "how": "metal shell"},
+    "hgt": {"v": 6.2, "c": "drw", "src": "M29", "tol": 0.1, "how": "metal shell"},
+    "recess": {"v": 0.4, "c": "photo", "src": "BREAR", "tol": 0.8, "how": "its lower and left edge look moved by 0.1 mm on the straight photo; the MIDI ring, 1.8 mm deep, by 0.5"}
+   },
+   "dims": {
+    "corner_r": {"v": 0.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "shell"},
+    "inner_w": {"v": 12.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "opening of the shell"},
+    "inner_h": {"v": 5.12, "c": "drw", "src": "M29", "tol": 0.1, "how": "opening of the shell"},
+    "tongue_w": {"v": 10.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "plastic tongue"},
+    "tongue_h": {"v": 1.2, "c": "drw", "src": "M29", "tol": 0.1, "how": "plastic tongue"},
+    "tongue_up": {"v": 0.66, "c": "drw", "src": "M29", "tol": 0.1, "how": "middle of the tongue above the middle of the shell"},
+    "lip_w": {"v": 11.2, "c": "drw", "src": "M29", "tol": 0.1, "how": "bent lip at the upper and at the lower side"},
+    "lip_side_h": {"v": 4.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "bent lip at the left and at the right side"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.2,
+    "solids": [
+     {"box": [13.55, 6.2, 9.0], "r": 0.5, "at": [0, 0, -9.4], "colour": "#9b9da1", "metal": true},
+     {"box": [12.5, 5.12, 9.0], "r": 0.3, "at": [0, 0, -8.9], "cut": true},
+     {"inset": [[0.55, -1.1], [0.04, -0.39]], "w": 13.55, "d": 6.2, "r": 0.5, "cut": true},
+     {"box": [10.5, 1.2, 7.7], "r": 0.1, "at": [0, -0.66, -8.9], "colour": "#101011"}
+    ],
+    "assumed": ["depth of the shell 8.5", "end of the tongue 0.8 behind the lip", "the bent lips are made as one slope, 0.7 deep, without their cut corners"]
+   },
+   "look": {"type": "socket", "style": "usb_a"},
+   "material": "metal shell, black plastic tongue, gold contacts",
+   "colour": "#9b9da1 shell, #101011 tongue",
+   "finish": "bright metal",
+   "detail": ["The lips of the shell are bent outward on all four sides, with cut corners.", "The black tongue is in the upper half; its gold contacts look down."],
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "black tongue, gold contacts",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "V30",
+     "url": "https://cdn.inmusicbrands.com/akai/MPC/MPC%20X%2C%20X%20SE%2C%20Live%2C%20Live%20II%2C%20One%2C%20One%2B%2C%20Key%2061%2C%20Key%2037%2C%20Studio%20mk2%2C%20Touch%20-%20User%20Guide%20-%20v2.15.pdf",
+     "shows": "same socket on the MPC One+",
+     "found_on": "https://www.akaipro.com/mpc-manuals",
+     "pdf_page": 30
+    }
+   ],
+   "build": ["Shell in a tight opening, lips flared outward, black tongue at the upper side."],
+   "used_for": ["rear.usb_a"]
+  },
+  {
+   "id": "rj45",
+   "name": "Network socket (Link)",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.14, "c": "drw", "src": "M29", "tol": 0.1, "how": "metal frame; the photo reads 15.15"},
+    "hgt": {"v": 12.85, "c": "drw", "src": "M29", "tol": 0.1, "how": "metal frame; the photo reads 12.83"},
+    "recess": {"v": 1.0, "c": "photo", "src": "BREAR", "tol": 0.8, "how": "its frame looks moved up by 0.26 mm on the straight photo; the MIDI ring, 1.8 mm deep, by 0.50"}
+   },
+   "dims": {
+    "mouth_w": {"v": 11.94, "c": "drw", "src": "M29", "tol": 0.1, "how": "opening for the plug, its upper and widest part"},
+    "mouth_h": {"v": 10.35, "c": "drw", "src": "M29", "tol": 0.1, "how": "opening for the plug with both steps of the latch notch"},
+    "notch_w": {"v": 6.26, "c": "drw", "src": "M29", "tol": 0.1, "how": "first step of the latch notch, 1.64 mm high"},
+    "notch_end_w": {"v": 4.06, "c": "drw", "src": "M29", "tol": 0.1, "how": "second step of the latch notch, 1.85 mm high"},
+    "contact_slot_count": {"v": 10.0, "c": "drw", "src": "M29", "tol": 0, "how": "slots at the upper side of the plug opening, counted; how many of them carry a contact was not seen"},
+    "contact_pitch": {"v": 1.02, "c": "drw", "src": "M29", "tol": 0.1, "how": "centre to centre"},
+    "contact_slot_w": {"v": 0.6, "c": "drw", "src": "M29", "tol": 0.1, "how": "one slot"},
+    "contact_slot_h": {"v": 2.86, "c": "drw", "src": "M29", "tol": 0.1, "how": "one slot, from the upper edge of the plug opening down"},
+    "front_w": {"v": 13.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "opening of the metal frame round the plug, 14.46 at the lamps"},
+    "front_h": {"v": 11.06, "c": "drw", "src": "M29", "tol": 0.1, "how": "opening of the metal frame in the middle, 10.26 at the sides"},
+    "corner_r": {"v": 0.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "metal frame"},
+    "lamp_w": {"v": 3.07, "c": "drw", "src": "M29", "tol": 0.1, "how": "lamp in each lower corner"},
+    "lamp_h": {"v": 1.95, "c": "drw", "src": "M29", "tol": 0.1, "how": "lamp in each lower corner"},
+    "lamp_middle_x": {"v": 5.36, "c": "drw", "src": "M29", "tol": 0.1, "how": "from the middle of the socket to the middle of a lamp"},
+    "lamp_middle_down": {"v": 4.61, "c": "drw", "src": "M29", "tol": 0.1, "how": "middle of the lamps below the middle of the frame"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.2,
+    "solids": [
+     {"box": [15.14, 12.85, 0.4], "r": 0.5, "at": [0, 0, -1.4], "colour": "#c4c6c9", "metal": true},
+     {
+      "xy": [
+       [6.5, -4.64], [6.5, 3.42], [6.98, 3.42], [7.23, 3.67], [7.23, 5.37], [6.98, 5.62], [3.23, 5.62], [3.23, 4.92], [2.63, 4.92], [2.63, 6.42], [-2.63, 6.42],
+       [-2.63, 4.92], [-3.23, 4.92], [-3.23, 5.62], [-6.98, 5.62], [-7.23, 5.37], [-7.23, 3.67], [-6.98, 3.42], [-6.5, 3.42], [-6.5, -4.64]
+      ],
+      "h": 1,
+      "at": [0, 0, -1.7],
+      "cut": true
+     },
+     {"box": [15.0, 12.7, 8.6], "r": 0.4, "at": [0, 0, -10.0], "colour": "#1a1a1b"},
+     {
+      "xy": [
+       [-5.97, -4.13], [5.97, -4.13], [5.97, 2.74], [3.13, 2.74], [3.13, 4.38], [2.03, 4.38], [2.03, 6.23], [-2.03, 6.23], [-2.03, 4.38], [-3.13, 4.38], [-3.13, 2.74],
+       [-5.97, 2.74]
+      ],
+      "h": 9.0,
+      "at": [0, 0, -9.5],
+      "cut": true
+     },
+     {"box": [10.4, 2.86, 3.0], "at": [0, -2.7, -9.6], "colour": "#101011"},
+     {"box": [0.6, 3.0, 1.0], "at": [-4.59, -2.7, -7.0], "cut": true},
+     {"box": [0.6, 3.0, 1.0], "at": [-3.57, -2.7, -7.0], "cut": true},
+     {"box": [0.6, 3.0, 1.0], "at": [-2.55, -2.7, -7.0], "cut": true},
+     {"box": [0.6, 3.0, 1.0], "at": [-1.53, -2.7, -7.0], "cut": true},
+     {"box": [0.6, 3.0, 1.0], "at": [-0.51, -2.7, -7.0], "cut": true},
+     {"box": [0.6, 3.0, 1.0], "at": [0.51, -2.7, -7.0], "cut": true},
+     {"box": [0.6, 3.0, 1.0], "at": [1.53, -2.7, -7.0], "cut": true},
+     {"box": [0.6, 3.0, 1.0], "at": [2.55, -2.7, -7.0], "cut": true},
+     {"box": [0.6, 3.0, 1.0], "at": [3.57, -2.7, -7.0], "cut": true},
+     {"box": [0.6, 3.0, 1.0], "at": [4.59, -2.7, -7.0], "cut": true},
+     {"box": [3.07, 1.95, 0.3], "r": 0.2, "at": [-5.36, 4.61, -1.6], "colour": "#3fae49", "glow": 0.5},
+     {"box": [3.07, 1.95, 0.3], "r": 0.2, "at": [5.36, 4.61, -1.6], "colour": "#d9b23a", "glow": 0.5}
+    ],
+    "assumed": ["plastic front 0.4 behind the metal frame", "depth of the plug opening 8.1", "the contact slots are shown 5.6 mm behind the front"]
+   },
+   "look": {"type": "socket", "style": "rj45"},
+   "material": "bright metal shield, black plastic inside",
+   "colour": "#c4c6c9 rim, #1a1a1b inside",
+   "finish": "bright metal rim, satin black inside",
+   "detail": [
+    "Seen from behind, a green lamp sits in the lower left corner of the opening and a yellow one in the lower right corner.",
+    "The MPC One+ and the G2 have no such socket."
+   ],
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "black unit, two lamps",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "V30",
+     "url": "https://cdn.inmusicbrands.com/akai/MPC/MPC%20X%2C%20X%20SE%2C%20Live%2C%20Live%20II%2C%20One%2C%20One%2B%2C%20Key%2061%2C%20Key%2037%2C%20Studio%20mk2%2C%20Touch%20-%20User%20Guide%20-%20v2.15.pdf",
+     "shows": "drawn for both units; the words say that the MPC One+ has none",
+     "found_on": "https://www.akaipro.com/mpc-manuals",
+     "pdf_page": 30
+    }
+   ],
+   "build": [
+    "Housing in a tight cut-out, plug opening with the latch notch.",
+    "Ten narrow upright slots at the upper side of the plug opening, 1.02 mm apart, with gold contacts behind them (eight are used by this kind of plug: est); two small lamps in the lower corners."
+   ],
+   "standard_part": "rj45_jack_bare",
+   "used_for": ["rear.link"]
+  },
+  {
+   "id": "dc_in",
+   "name": "DC power socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.4, "c": "drw", "src": "M29", "tol": 0.1, "how": "opening in the panel; the housing is 9.0"},
+    "hgt": {"v": 11.4, "c": "drw", "src": "M29", "tol": 0.1, "how": "opening in the panel; the housing is 11.0"},
+    "recess": {"v": 0.9, "c": "photo", "src": "GBACK", "tol": 0.4, "how": "face of the housing behind the panel, seen from above: 0.7 to 1.2"}
+   },
+   "dims": {
+    "housing_w": {"v": 9.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "inner line of the drawing"},
+    "housing_h": {"v": 11.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "inner line of the drawing"},
+    "hole_dia": {"v": 6.3, "c": "drw", "src": "M29", "tol": 0.1, "how": "plug opening; the photos read 6.05 to 6.26"},
+    "pin_dia": {"v": 2.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "centre pin"},
+    "hole_up": {"v": 1.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "middle of the plug opening and of the pin above the middle of the housing"},
+    "corner_r": {"v": 0.7, "c": "drw", "src": "M29", "tol": 0.1, "how": "housing"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.2,
+    "solids": [
+     {"box": [9.0, 11.0, 9.0], "r": 0.7, "at": [0, 0, -9.9]},
+     {"cyl": [6.3, 9.5], "at": [0, -1.0, -9.4], "cut": true},
+     {"cyl": [2.0, 7.5], "at": [0, -1.0, -9.4], "bevel": 0.4, "colour": "#c4c6c9", "metal": true}
+    ],
+    "assumed": ["depth of the plug opening 8.5", "end of the pin 1.0 behind the housing"]
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic, metal pin",
+   "colour": "#121213",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "GREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614910_800.jpg",
+     "shows": "same socket on the G2",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GBACK",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614859_800.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/4429/5738/AK-MPC-PWRINPT__54469.1720548997.png?c=2",
+     "found_on": "https://www.mpcstuff.com/akai-mpc-live-mpc-x-live-ii-one-force-power-adapter-input-jack/",
+     "shows": "the socket on its own, for soldering in; the same one fits MPC Live, Live II, X, Key 37 and Force (shop number AK-MPC-PWRINPT, no maker number given; picture not opened)"
+    }
+   ],
+   "build": [
+    "Opening 9.4 x 11.4 mm in the panel, housing 9.0 x 11.0 mm 0.9 mm behind its face, round opening 6.3 mm with a pin of 2 mm, both 1.0 mm above the middle of the housing."
+   ],
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "power_button",
+   "name": "Power button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.24, "c": "drw", "src": "M29", "tol": 0.1, "how": "at the panel"},
+    "protrude": {
+     "v": 5.27,
+     "c": "drw",
+     "src": "M29",
+     "tol": 0.2,
+     "how": "plan, face of the button + the 1.94 mm screw heads of the rear panel stand 0.52 mm out of the rear edge of the cover in the top view"
+    }
+   },
+   "dims": {
+    "hole_dia": {"v": 9.99, "c": "drw", "src": "M29", "tol": 0.1, "how": "hole in the panel"},
+    "end_dia": {"v": 9.02, "c": "drw", "src": "M29", "tol": 0.1, "how": "just before the edge; the photos read 8.8 to 9.0"},
+    "face_dia": {"v": 8.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "flat face"},
+    "chamfer": {"v": 0.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "edge of the face"},
+    "icon_w": {"v": 4.8, "c": "drw", "src": "M29", "tol": 0.1, "how": "power sign on the face"},
+    "icon_line_w": {"v": 0.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "lines of the sign, round ends"},
+    "icon_gap_deg": {"v": 66.0, "c": "drw", "src": "M29", "tol": 3, "how": "opening of the ring at the top, between the middles of its round ends"},
+    "icon_bar_l": {"v": 2.69, "c": "drw", "src": "M29", "tol": 0.15, "how": "upright bar, from 0.17 mm above the middle to 2.86"},
+    "rim_when_on": {"v": 3.7, "c": "photo", "src": "GBACK", "tol": 0.4, "how": "edge of the face in front of the panel on a running G2; drawn are 4.8"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[4.62, 0], [4.51, 4.77], [4.0, 5.27]],
+    "base": "rear panel",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[4.62, 0], [4.51, 4.77]], "colour": "#1a1a1b"},
+     {"rz": [[4.51, 4.77], [4.0, 5.27]], "colour": "#c9cbce", "metal": true},
+     {
+      "path": [
+       [1.17, -1.86, 5.12], [1.57, -1.53, 5.12], [1.88, -1.1, 5.12], [2.08, -0.62, 5.12], [2.15, -0.1, 5.12], [2.09, 0.42, 5.12], [1.92, 0.92, 5.12], [1.62, 1.35, 5.12],
+       [1.23, 1.7, 5.12], [0.77, 1.95, 5.12], [0.26, 2.07, 5.12], [-0.26, 2.07, 5.12], [-0.77, 1.95, 5.12], [-1.23, 1.7, 5.12], [-1.62, 1.35, 5.12], [-1.92, 0.92, 5.12],
+       [-2.09, 0.42, 5.12], [-2.15, -0.1, 5.12], [-2.08, -0.62, 5.12], [-1.88, -1.1, 5.12], [-1.57, -1.53, 5.12], [-1.17, -1.86, 5.12]
+      ],
+      "dia": 0.5,
+      "colour": "#dcdee0",
+      "metal": true
+     },
+     {"path": [[0, -2.6, 5.12], [0, -0.42, 5.12]], "dia": 0.5, "colour": "#dcdee0", "metal": true}
+    ],
+    "assumed": ["the power sign stands out 0.1"]
+   },
+   "look": {"type": "button", "style": "round_icon", "cap_color": "#c9cbce", "cap_icon": "power", "body_color": "#1a1a1b"},
+   "material": "plastic",
+   "colour": "#c9cbce face, #1a1a1b side",
+   "finish": "face light silver with a bright edge, side satin black",
+   "detail": [
+    "Only the face with its chamfer is silver; the round side is black (GBACK, and a dark rim on BREAR).",
+    "The power sign is a fine relief in the same silver.",
+    "On the running G2 the button stands about 1 mm less far out than drawn: it may lock in when it is on."
+   ],
+   "motion": {"kind": "press", "axis": "y", "travel_mm": {"v": 2.0, "c": "est", "src": null, "tol": 1.0, "how": "usual push switch"}},
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "stands 3.9 mm behind the edge",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "bright face of the black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "GREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614910_800.jpg",
+     "shows": "face with the power sign",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GBACK",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614859_800.jpg",
+     "shows": "button from above, black side",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-dl6a9h3u/images/stencil/1280x1280/products/519/5580/1APT1510611001__94155.1689608160.png?c=2",
+     "found_on": "https://www.mpcstuff.com/button-power-akai-1apt1510611001/",
+     "shows": "spare part 1APT1510611001: power button on its own (link only, not opened)"
+    }
+   ],
+   "build": ["Revolve the profile: black up to the rim, silver from there.", "Power sign 4.8 mm wide on the face, silver on silver."],
+   "maker_part_no": "1APT1510611001",
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "cable_clamp",
+   "name": "Strain relief for the power cable",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.1, "c": "drw", "src": "M29", "tol": 0.1, "how": "rear view"},
+    "hgt": {"v": 18.35, "c": "drw", "src": "M29", "tol": 0.1, "how": "rear view"},
+    "protrude": {
+     "v": 4.99,
+     "c": "drw",
+     "src": "M29",
+     "tol": 0.2,
+     "how": "plan + the 1.94 mm screw heads of the rear panel stand 0.52 mm out of the rear edge of the cover in the top view"
+    }
+   },
+   "dims": {
+    "top_r": {"v": 4.55, "c": "drw", "src": "M29", "tol": 0.1, "how": "the upper end is a half circle"},
+    "plate_h": {
+     "v": 1.89,
+     "c": "drw",
+     "src": "M29",
+     "tol": 0.2,
+     "how": "plan, front of the plate + the 1.94 mm screw heads of the rear panel stand 0.52 mm out of the rear edge of the cover in the top view"
+    },
+    "block_h": {"v": 5.17, "c": "drw", "src": "M29", "tol": 0.1, "how": "height of the thick lower end"},
+    "fillet": {"v": 0.99, "c": "drw", "src": "M29", "tol": 0.2, "how": "slope between plate and block"}
+   },
+   "profile": {
+    "kind": "section_yz",
+    "what": "cut through the middle: y from the panel outward, z from the lower end; z 0 is 27.96 mm above the desk",
+    "section": {"points": [[0, 0], [4.99, 0], [4.99, 5.17], [2.75, 5.17], [1.89, 6.16], [1.89, 18.35], [0, 18.35]]},
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.3,
+    "solids": [
+     {
+      "pts": [[9.18, 0], [9.18, 4.99], [4.01, 4.99], [4.01, 2.75], [3.02, 1.89], [-10, 1.89], [-10, 0]],
+      "d": 12,
+      "turn": 90,
+      "within": {
+       "xy": [
+        [-4.55, 10.2], [-4.55, -4.62], [-4.39, -5.8], [-3.94, -6.89], [-3.22, -7.84], [-2.28, -8.56], [-1.18, -9.01], [-0.0, -9.17], [1.18, -9.01], [2.27, -8.56],
+        [3.22, -7.84], [3.94, -6.89], [4.39, -5.8], [4.55, -4.62], [4.55, 10.2]
+       ],
+       "h": 8,
+       "at": [0, 0, -1]
+      }
+     }
+    ]
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "black, half gloss",
+   "detail": [
+    "Upright plate with a half-round upper end; its lower end is a block that stands 5.0 mm out of the panel.",
+    "The thumb screw goes through the plate. The cable is held by it so that the plug can not slip out.",
+    "On the G2 a bright edge runs across the block 31.2 mm above the desk, so its front is not quite flat; its exact form and the way of the cable were not found."
+   ],
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "GREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614910_800.jpg",
+     "shows": "clamp straight on",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GBACK",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614859_800.jpg",
+     "shows": "clamp from above",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    }
+   ],
+   "build": ["Pull the section 9.1 mm wide and round its upper end with r 4.55.", "Hole for clamp_screw."],
+   "unknown": ["form of its rear side and the channel for the cable"],
+   "used_for": ["rear.clamp"]
+  },
+  {
+   "id": "clamp_screw",
+   "name": "Thumb screw of the clamp",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "plan and rear view, knurled head"},
+    "h": {
+     "v": 9.89,
+     "c": "drw",
+     "src": "M29",
+     "tol": 0.5,
+     "how": "plan, face of the head + the 1.94 mm screw heads of the rear panel stand 0.52 mm out of the rear edge of the cover in the top view"
+    }
+   },
+   "dims": {
+    "face_dia": {"v": 7.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "flat face"},
+    "chamfer": {"v": 0.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "edge of the face"},
+    "knurl_count": {"v": 40.0, "c": "drw", "src": "M29", "tol": 0, "how": "teeth counted in the rear view"},
+    "knurl_depth": {"v": 0.25, "c": "drw", "src": "M29", "tol": 0.1, "how": "tips at r 4.01, floors at 3.76"},
+    "collar_dia": {"v": 7.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "plan, neck between clamp and head"},
+    "head_starts": {
+     "v": 3.89,
+     "c": "drw",
+     "src": "M29",
+     "tol": 0.2,
+     "how": "plan, foot of the head + the 1.94 mm screw heads of the rear panel stand 0.52 mm out of the rear edge of the cover in the top view"
+    }
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[3.5, 1.89], [3.5, 3.89], [4.0, 3.89], [4.0, 9.39], [3.5, 9.89]],
+    "base": "rear panel; the neck starts on the plate of the clamp",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.4,
+    "solids": [
+     {"cyl": [7.0, 2.2], "at": [0, 0, 1.79]},
+     {
+      "xy": [
+       [0.0, -3.76], [0.31, -4.0], [0.59, -3.71], [0.94, -3.9], [1.16, -3.58], [1.53, -3.7], [1.71, -3.35], [2.1, -3.42], [2.21, -3.04], [2.6, -3.05], [2.66, -2.66],
+       [3.05, -2.6], [3.04, -2.21], [3.42, -2.1], [3.35, -1.71], [3.7, -1.53], [3.58, -1.16], [3.9, -0.94], [3.71, -0.59], [4.0, -0.31], [3.76, -0.0], [4.0, 0.31],
+       [3.71, 0.59], [3.9, 0.94], [3.58, 1.16], [3.7, 1.53], [3.35, 1.71], [3.42, 2.1], [3.04, 2.21], [3.05, 2.6], [2.66, 2.66], [2.6, 3.05], [2.21, 3.04], [2.1, 3.42],
+       [1.71, 3.35], [1.53, 3.7], [1.16, 3.58], [0.94, 3.9], [0.59, 3.71], [0.31, 4.0], [0.0, 3.76], [-0.31, 4.0], [-0.59, 3.71], [-0.94, 3.9], [-1.16, 3.58], [-1.53, 3.7],
+       [-1.71, 3.35], [-2.1, 3.42], [-2.21, 3.04], [-2.6, 3.05], [-2.66, 2.66], [-3.05, 2.6], [-3.04, 2.21], [-3.42, 2.1], [-3.35, 1.71], [-3.7, 1.53], [-3.58, 1.16],
+       [-3.9, 0.94], [-3.71, 0.59], [-4.0, 0.31], [-3.76, 0.0], [-4.0, -0.31], [-3.71, -0.59], [-3.9, -0.94], [-3.58, -1.16], [-3.7, -1.53], [-3.35, -1.71], [-3.42, -2.1],
+       [-3.04, -2.21], [-3.05, -2.6], [-2.66, -2.66], [-2.6, -3.05], [-2.21, -3.04], [-2.1, -3.42], [-1.71, -3.35], [-1.53, -3.7], [-1.16, -3.58], [-0.94, -3.9],
+       [-0.59, -3.71], [-0.31, -4.0]
+      ],
+      "h": 5.5,
+      "at": [0, 0, 3.89]
+     },
+     {"rz": [[3.76, 9.3], [3.76, 9.6], [3.5, 9.89]]}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "metal",
+   "colour": "#c9cbce",
+   "finish": "bright, spun face, knurled side",
+   "detail": ["Seen from above (GBACK) the face stands 9.4 mm out of the panel, 9.9 are drawn."],
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "M26",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 26
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "bright screw of the black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "GREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614910_800.jpg",
+     "shows": "spun face",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GBACK",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614859_800.jpg",
+     "shows": "knurled side from above",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    }
+   ],
+   "build": ["Revolve the profile, 40 straight teeth on the head, spun face.", "It stands on the clamp."],
+   "used_for": ["rear.clamp_screw"]
+  },
+  {
+   "id": "kensington",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.33, "c": "drw", "src": "M29", "tol": 0.1, "how": "edge of the pocket"},
+    "hgt": {"v": 12.33, "c": "drw", "src": "M29", "tol": 0.1, "how": "edge of the pocket"},
+    "recess": {"v": 1.8, "c": "photo", "src": "GBACK", "tol": 0.4, "how": "floor with the slot behind the face of the panel, seen from above"}
+   },
+   "dims": {
+    "floor_w": {"v": 6.21, "c": "drw", "src": "M29", "tol": 0.1, "how": "flat floor of the pocket"},
+    "floor_h": {"v": 10.2, "c": "drw", "src": "M29", "tol": 0.1, "how": "flat floor of the pocket"},
+    "slot_w": {"v": 3.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "the slot stands upright"},
+    "slot_h": {"v": 7.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "the slot stands upright"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M29+GBACK",
+    "tol": 0.4,
+    "solids": [
+     {"box": [10.4, 14.4, 2.0], "r": 1, "at": [0, 0, -3.2]},
+     {"inset": [[1.06, -1.8], [0.7, -1.19]], "w": 8.33, "d": 12.33, "r": 4.16, "cut": true},
+     {"box": [3.0, 7.0, 3.0], "r": 1.5, "at": [0, 0, -4.0], "cut": true}
+    ],
+    "assumed": ["the slope of the pocket is straight"]
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "the sheet itself, pressed in (est: the edge of the pocket is round and painted like the panel)",
+   "colour": "#1a1a1b",
+   "finish": "satin black as the panel",
+   "detail": ["A pocket with half-round ends, a soft round edge and a flat floor 1.8 mm deep; the upright slot is cut in the floor. All outlines have half-round ends."],
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view, nested outlines",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "GREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614910_800.jpg",
+     "shows": "slot straight on",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GBACK",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614859_800.jpg",
+     "shows": "pocket from above",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    }
+   ],
+   "build": ["Press the pocket 8.33 x 12.33 mm in, floor 6.21 x 10.2 mm, 1.8 mm deep, sides sloped with round edges.", "Upright slot 3 x 7 mm in its floor."],
+   "standard_part": "kensington_slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "rear_vent",
+   "name": "Vent field in the rear panel",
+   "kind": "grille",
+   "count": 1,
+   "size": {
+    "w": {"v": 93.27, "c": "drw", "src": "M29", "tol": 0.1, "how": "field from end to end"},
+    "hgt": {"v": 12.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "height of the slots"},
+    "recess": {"v": 1.2, "c": "drw", "src": "M29", "tol": 0.1, "how": "cut through the sheet"}
+   },
+   "dims": {
+    "slot_w": {"v": 1.94, "c": "drw", "src": "M29", "tol": 0.1, "how": "measured along x"},
+    "slot_pitch": {"v": 4.25, "c": "drw", "src": "M29", "tol": 0.1, "how": "along x"},
+    "slot_count": {"v": 23.0, "c": "drw", "src": "M29", "tol": 0, "how": "counted, the first is only a corner"},
+    "slant_deg": {"v": 30.0, "c": "drw", "src": "M29", "tol": 0.3, "how": "from upright; the upper end lies further to the left seen from behind"}
+   },
+   "profile": {
+    "kind": "openings",
+    "what": "each slot as x, z (above the desk)",
+    "slots": {
+     "slot_1": [[25.67, 36.99], [30.29, 44.99], [28.35, 44.99], [25.67, 40.35]],
+     "slot_2": [[25.67, 32.99], [27.61, 32.99], [34.54, 44.99], [32.6, 44.99]],
+     "slot_3": [[29.92, 32.99], [31.86, 32.99], [38.79, 44.99], [36.85, 44.99]],
+     "slot_4": [[34.17, 32.99], [36.11, 32.99], [43.04, 44.99], [41.1, 44.99]],
+     "slot_5": [[38.42, 32.99], [40.36, 32.99], [47.29, 44.99], [45.35, 44.99]],
+     "slot_6": [[42.67, 32.99], [44.61, 32.99], [51.54, 44.99], [49.6, 44.99]],
+     "slot_7": [[46.92, 32.99], [48.86, 32.99], [55.79, 44.99], [53.85, 44.99]],
+     "slot_8": [[51.17, 32.99], [53.11, 32.99], [60.04, 44.99], [58.1, 44.99]],
+     "slot_9": [[55.42, 32.99], [57.36, 32.99], [64.29, 44.99], [62.35, 44.99]],
+     "slot_10": [[59.67, 32.99], [61.61, 32.99], [68.54, 44.99], [66.6, 44.99]],
+     "slot_11": [[63.92, 32.99], [65.86, 32.99], [72.79, 44.99], [70.85, 44.99]],
+     "slot_12": [[68.17, 32.99], [70.11, 32.99], [77.04, 44.99], [75.1, 44.99]],
+     "slot_13": [[72.42, 32.99], [74.36, 32.99], [81.29, 44.99], [79.35, 44.99]],
+     "slot_14": [[76.67, 32.99], [78.61, 32.99], [85.54, 44.99], [83.6, 44.99]],
+     "slot_15": [[80.92, 32.99], [82.86, 32.99], [89.79, 44.99], [87.85, 44.99]],
+     "slot_16": [[85.17, 32.99], [87.11, 32.99], [94.04, 44.99], [92.1, 44.99]],
+     "slot_17": [[89.42, 32.99], [91.36, 32.99], [98.29, 44.99], [96.35, 44.99]],
+     "slot_18": [[93.67, 32.99], [95.61, 32.99], [102.54, 44.99], [100.6, 44.99]],
+     "slot_19": [[97.92, 32.99], [99.86, 32.99], [106.79, 44.99], [104.85, 44.99]],
+     "slot_20": [[102.17, 32.99], [104.11, 32.99], [111.04, 44.99], [109.1, 44.99]],
+     "slot_21": [[106.42, 32.99], [108.36, 32.99], [115.29, 44.99], [113.35, 44.99]],
+     "slot_22": [[110.67, 32.99], [112.61, 32.99], [118.94, 43.96], [118.94, 44.99], [117.6, 44.99]],
+     "slot_23": [[114.92, 32.99], [116.86, 32.99], [118.94, 36.6], [118.94, 39.96]]
+    },
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.1,
+    "solids": [{"box": [93.27, 12.0, 0.2], "at": [0, 0, -1.6]}],
+    "assumed": ["a dark sheet 0.2 mm behind the panel stands for what is seen in the slots"]
+   },
+   "look": {"type": "vent", "style": "slanted slots"},
+   "material": "opening in the sheet",
+   "colour": "#050505",
+   "finish": "dark; a black edge of the inside shows behind the slots",
+   "detail": ["The clamp covers a part of the slots at x 32 to 41."],
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "GREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614910_800.jpg",
+     "shows": "slots straight on",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    }
+   ],
+   "build": ["Cut every outline of profile.slots through the rear panel."],
+   "used_for": ["rear.vent"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw, pan head",
+   "kind": "screw",
+   "count": 18,
+   "size": {
+    "dia": {"v": 6.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "side view in the front and rear drawing"},
+    "h": {"v": 1.94, "c": "drw", "src": "M29", "tol": 0.1, "how": "head height"}
+   },
+   "dims": {
+    "wall_h": {"v": 0.46, "c": "drw", "src": "M29", "tol": 0.1, "how": "upright edge of the head"},
+    "edge_round": {"v": 0.87, "c": "drw", "src": "M29", "tol": 0.1, "how": "round shoulder"},
+    "cross_slot_w": {"v": 0.97, "c": "drw", "src": "M29", "tol": 0.2, "how": "cross recess"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[2.98, 0], [3.0, 0.46], [2.93, 0.9], [2.6, 1.4], [2.0, 1.78], [1.2, 1.94]],
+    "base": "metal sheet",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.15,
+    "solids": [
+     {"rz": [[2.98, 0], [3.0, 0.46], [2.93, 0.9], [2.6, 1.4], [2.0, 1.78], [1.2, 1.94]]},
+     {"box": [0.97, 3.0, 2], "r": 0.3, "at": [0, 0, 0.9], "cut": true},
+     {"box": [3.0, 0.97, 2], "r": 0.3, "at": [0, 0, 0.9], "cut": true}
+    ],
+    "assumed": ["length 3.0 and depth 1.0 of the cross recess"]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#18181a",
+   "finish": "black, half gloss",
+   "detail": ["On the photos only the dome, 4.3 to 5 mm wide, is bright; the round shoulder round it is as dark as the sheet."],
+   "references": [
+    {
+     "source": "GBOT",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614899_800.jpg",
+     "shows": "fourteen on the underside",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614910_800.jpg",
+     "shows": "four on the rear panel",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "heads from the side",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "BREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606195_800.jpg",
+     "shows": "four on the rear panel of the black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cross recess in the middle."],
+   "standard_part": "screw_pan_phillips_iso7045",
+   "used_for": [
+    "bottom.screw_1",
+    "bottom.screw_2",
+    "bottom.screw_3",
+    "bottom.screw_4",
+    "bottom.screw_5",
+    "bottom.screw_6",
+    "bottom.screw_7",
+    "bottom.screw_8",
+    "bottom.screw_9",
+    "bottom.screw_10",
+    "bottom.screw_11",
+    "bottom.screw_12",
+    "bottom.screw_13",
+    "bottom.screw_14",
+    "rear.screw_1",
+    "rear.screw_2",
+    "rear.screw_3",
+    "rear.screw_4"
+   ]
+  },
+  {
+   "id": "case_screw_wide",
+   "name": "Case screw, wide flat head",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 6.26, "c": "drw", "src": "M29", "tol": 0.15, "how": "side view"}, "h": {"v": 1.5, "c": "drw", "src": "M29", "tol": 0.15, "how": "head height"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.2,
+    "solids": [
+     {"cyl": [6.26, 1.5], "bevel": 0.4},
+     {"box": [0.97, 3.0, 2], "r": 0.3, "at": [0, 0, 0.6], "cut": true},
+     {"box": [3.0, 0.97, 2], "r": 0.3, "at": [0, 0, 0.6], "cut": true}
+    ],
+    "assumed": ["cross recess as on the other screw", "bevel 0.4"]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#18181a",
+   "finish": "black, half gloss",
+   "references": [
+    {
+     "source": "GBOT",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614899_800.jpg",
+     "shows": "two on the underside, at x 13.7 and 122.7",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "heads from the side",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    }
+   ],
+   "build": ["Flat round head 6.3 x 1.5 mm with a cross recess."],
+   "used_for": ["bottom.screw_wide_1", "bottom.screw_wide_2"]
+  },
+  {
+   "id": "side_grille",
+   "name": "Side wall with slanted bars, left",
+   "kind": "grille",
+   "count": 1,
+   "size": {
+    "w": {"v": 273.1, "c": "photo", "src": "GCORNER", "tol": 1.0, "how": "along the depth, from the rear edge to the fine line where the round front corner begins"},
+    "hgt": {"v": 45.1, "c": "photo", "src": "GCORNER", "tol": 0.5, "how": "from the lower rim to the fine line 50.5 mm above the desk, just under the round upper edge"},
+    "recess": {
+     "v": 1.4,
+     "c": "photo",
+     "src": "GCORNER+GDIAL+GKNOBS",
+     "tol": 0.3,
+     "how": "floor of the channels behind the flat frame: 1.40, 1.32 and 1.54 from the shift of the holes against the frame"
+    }
+   },
+   "dims": {
+    "window_y0": {"v": 2.84, "c": "photo", "src": "BLEFT", "tol": 0.3, "how": "inner edge of the flat frame at the rear"},
+    "window_y1": {
+     "v": 271.35,
+     "c": "photo",
+     "src": "BLEFT",
+     "tol": 0.5,
+     "how": "inner edge of the frame at the front, 3.2 mm from the end as at the rear; a slanting close-up of the G2 reads 270.0"
+    },
+    "window_z0": {"v": 8.45, "c": "photo", "src": "BLEFT", "tol": 0.3, "how": "lower inner edge above the desk, 3.1 mm from the rim"},
+    "window_z1": {"v": 48.4, "c": "photo", "src": "GCORNER", "tol": 0.4, "how": "upper inner edge above the desk; on the black unit it is hidden by the clear cover"},
+    "bars_below_frame": {"v": 0.5, "c": "photo", "src": "GCORNER+GDIAL+GKNOBS", "tol": 0.2, "how": "depth of the holes minus the next number"},
+    "floor_below_bars": {
+     "v": 0.9,
+     "c": "photo",
+     "src": "GCORNER+GDIAL+GKNOBS",
+     "tol": 0.2,
+     "how": "holes against bar edges, slanting close-ups against the straight picture: 0.90, 1.00 and 0.86"
+    },
+    "slant_deg": {"v": 30.0, "c": "photo", "src": "BLEFT", "tol": 0.3, "how": "from upright; the upper end lies further to the rear"},
+    "channel_pitch": {"v": 22.33, "c": "photo", "src": "BLEFT", "tol": 0.05, "how": "along the depth"},
+    "frame_w": {"v": 3.2, "c": "photo", "src": "BLEFT", "tol": 0.3, "how": "flat frame at the rear, the front and the bottom"},
+    "channel_w": {"v": 13.65, "c": "photo", "src": "GCORNER+BLEFT", "tol": 0.4, "how": "along the depth, at the face of the bars"},
+    "floor_w": {"v": 10.9, "c": "photo", "src": "GCORNER+BLEFT", "tol": 0.4, "how": "along the depth, flat floor"},
+    "bar_w": {"v": 8.7, "c": "photo", "src": "GCORNER+BLEFT", "tol": 0.4, "how": "along the depth, flat face between two channels"},
+    "hole_dia": {"v": 1.7, "c": "photo", "src": "GCORNER+GDIAL+GKNOBS", "tol": 0.2, "how": "1.59, 1.63 and 1.65 at half contrast, about 1.8 by eye"},
+    "hole_pitch": {"v": 2.98, "c": "photo", "src": "BLEFT", "tol": 0.02, "how": "three holes side by side, along the depth"},
+    "row_pitch": {"v": 2.58, "c": "photo", "src": "BLEFT", "tol": 0.02, "how": "upward; each row lies 1.489 mm further to the rear"},
+    "row_1_z": {"v": 10.8, "c": "photo", "src": "BLEFT", "tol": 0.3, "how": "lowest row above the desk"},
+    "hole_count": {"v": 495.0, "c": "photo", "src": "BLEFT", "tol": 6, "how": "whole holes of the pattern; cut ones at the frame are left out"},
+    "blank_z0": {"v": 20.2, "c": "photo", "src": "BLEFT+GCORNER", "tol": 0.5, "how": "lower edge of the blank field"},
+    "blank_z1": {"v": 36.2, "c": "photo", "src": "BLEFT+GCORNER", "tol": 0.5, "how": "upper edge of the blank field"},
+    "line_w": {"v": 0.4, "c": "photo", "src": "GCORNER", "tol": 0.2, "how": "fine dark line along the upper edge and the front corner"},
+    "line_z": {"v": 50.5, "c": "photo", "src": "GCORNER", "tol": 0.4, "how": "the fine line above the desk"},
+    "line_y": {"v": 273.1, "c": "photo", "src": "GCORNER", "tol": 0.7, "how": "the fine line at the front corner"}
+   },
+   "profile": {
+    "kind": "openings",
+    "what": "left side wall: y from the rear edge of the top face, z above the desk; the right one is its mirror image with the same y and z",
+    "frame": {"window": [[2.84, 8.45], [271.35, 8.45], [271.35, 48.4], [2.84, 48.4]]},
+    "channels": {
+     "channel_1": [[2.84, 8.45], [10.13, 8.45], [2.84, 21.08]],
+     "channel_2": [[18.81, 8.45], [32.46, 8.45], [9.4, 48.4], [2.84, 48.4], [2.84, 36.11]],
+     "channel_3": [[41.14, 8.45], [54.79, 8.45], [31.72, 48.4], [18.07, 48.4]],
+     "channel_4": [[63.47, 8.45], [77.12, 8.45], [54.05, 48.4], [40.4, 48.4]],
+     "channel_5": [[85.8, 8.45], [99.45, 8.45], [76.38, 48.4], [62.73, 48.4]],
+     "channel_6": [[108.13, 8.45], [121.78, 8.45], [98.71, 48.4], [85.06, 48.4]],
+     "channel_7_low": [[130.46, 8.45], [144.11, 8.45], [137.32, 20.2], [123.67, 20.2]],
+     "channel_7_high": [[114.43, 36.2], [128.08, 36.2], [121.04, 48.4], [107.39, 48.4]],
+     "channel_8_low": [[152.78, 8.45], [166.43, 8.45], [159.65, 20.2], [146.0, 20.2]],
+     "channel_8_high": [[136.76, 36.2], [150.41, 36.2], [143.37, 48.4], [129.72, 48.4]],
+     "channel_9": [[175.11, 8.45], [188.76, 8.45], [165.7, 48.4], [152.05, 48.4]],
+     "channel_10": [[197.44, 8.45], [211.09, 8.45], [188.03, 48.4], [174.38, 48.4]],
+     "channel_11": [[219.77, 8.45], [233.42, 8.45], [210.36, 48.4], [196.71, 48.4]],
+     "channel_12": [[242.1, 8.45], [255.75, 8.45], [232.69, 48.4], [219.04, 48.4]],
+     "channel_13": [[264.43, 8.45], [271.35, 8.45], [271.35, 20.11], [255.01, 48.4], [241.36, 48.4]],
+     "channel_14": [[271.35, 48.4], [263.69, 48.4], [271.35, 35.14]]
+    },
+    "holes": {
+     "row_1": [
+      [4.93, 10.8], [21.3, 10.8], [24.28, 10.8], [27.26, 10.8], [43.63, 10.8], [46.61, 10.8], [49.59, 10.8], [65.96, 10.8], [68.94, 10.8], [71.91, 10.8], [88.29, 10.8],
+      [91.27, 10.8], [94.24, 10.8], [110.62, 10.8], [113.6, 10.8], [116.57, 10.8], [132.95, 10.8], [135.92, 10.8], [138.9, 10.8], [155.28, 10.8], [158.25, 10.8],
+      [161.23, 10.8], [177.6, 10.8], [180.58, 10.8], [183.56, 10.8], [199.93, 10.8], [202.91, 10.8], [205.89, 10.8], [222.26, 10.8], [225.24, 10.8], [228.22, 10.8],
+      [244.59, 10.8], [247.57, 10.8], [250.55, 10.8], [266.92, 10.8], [269.9, 10.8]
+     ],
+     "row_2": [
+      [19.81, 13.38], [22.79, 13.38], [25.77, 13.38], [42.14, 13.38], [45.12, 13.38], [48.1, 13.38], [64.47, 13.38], [67.45, 13.38], [70.43, 13.38], [86.8, 13.38],
+      [89.78, 13.38], [92.75, 13.38], [109.13, 13.38], [112.11, 13.38], [115.08, 13.38], [131.46, 13.38], [134.44, 13.38], [137.41, 13.38], [153.79, 13.38], [156.76, 13.38],
+      [159.74, 13.38], [176.12, 13.38], [179.09, 13.38], [182.07, 13.38], [198.45, 13.38], [201.42, 13.38], [204.4, 13.38], [220.77, 13.38], [223.75, 13.38], [226.73, 13.38],
+      [243.1, 13.38], [246.08, 13.38], [249.06, 13.38], [265.43, 13.38], [268.41, 13.38]
+     ],
+     "row_3": [
+      [18.33, 15.96], [21.3, 15.96], [24.28, 15.96], [40.65, 15.96], [43.63, 15.96], [46.61, 15.96], [62.98, 15.96], [65.96, 15.96], [68.94, 15.96], [85.31, 15.96],
+      [88.29, 15.96], [91.27, 15.96], [107.64, 15.96], [110.62, 15.96], [113.6, 15.96], [129.97, 15.96], [132.95, 15.96], [135.92, 15.96], [152.3, 15.96], [155.28, 15.96],
+      [158.25, 15.96], [174.63, 15.96], [177.61, 15.96], [180.58, 15.96], [196.96, 15.96], [199.93, 15.96], [202.91, 15.96], [219.29, 15.96], [222.26, 15.96],
+      [225.24, 15.96], [241.62, 15.96], [244.59, 15.96], [247.57, 15.96], [263.94, 15.96], [266.92, 15.96], [269.9, 15.96]
+     ],
+     "row_4": [
+      [16.84, 18.53], [19.81, 18.53], [22.79, 18.53], [39.17, 18.53], [42.14, 18.53], [45.12, 18.53], [61.49, 18.53], [64.47, 18.53], [67.45, 18.53], [83.82, 18.53],
+      [86.8, 18.53], [89.78, 18.53], [106.15, 18.53], [109.13, 18.53], [112.11, 18.53], [128.48, 18.53], [131.46, 18.53], [134.44, 18.53], [150.81, 18.53], [153.79, 18.53],
+      [156.76, 18.53], [173.14, 18.53], [176.12, 18.53], [179.09, 18.53], [195.47, 18.53], [198.45, 18.53], [201.42, 18.53], [217.8, 18.53], [220.77, 18.53], [223.75, 18.53],
+      [240.13, 18.53], [243.1, 18.53], [246.08, 18.53], [262.46, 18.53], [265.43, 18.53], [268.41, 18.53]
+     ],
+     "row_5": [
+      [15.35, 21.11], [18.33, 21.11], [21.3, 21.11], [37.68, 21.11], [40.65, 21.11], [43.63, 21.11], [60.01, 21.11], [62.98, 21.11], [65.96, 21.11], [82.34, 21.11],
+      [85.31, 21.11], [88.29, 21.11], [104.66, 21.11], [107.64, 21.11], [110.62, 21.11], [171.65, 21.11], [174.63, 21.11], [177.61, 21.11], [193.98, 21.11], [196.96, 21.11],
+      [199.93, 21.11], [216.31, 21.11], [219.29, 21.11], [222.26, 21.11], [238.64, 21.11], [241.62, 21.11], [244.59, 21.11], [260.97, 21.11], [263.94, 21.11],
+      [266.92, 21.11]
+     ],
+     "row_6": [
+      [13.86, 23.69], [16.84, 23.69], [19.81, 23.69], [36.19, 23.69], [39.17, 23.69], [42.14, 23.69], [58.52, 23.69], [61.49, 23.69], [64.47, 23.69], [80.85, 23.69],
+      [83.82, 23.69], [86.8, 23.69], [103.18, 23.69], [106.15, 23.69], [109.13, 23.69], [170.16, 23.69], [173.14, 23.69], [176.12, 23.69], [192.49, 23.69], [195.47, 23.69],
+      [198.45, 23.69], [214.82, 23.69], [217.8, 23.69], [220.77, 23.69], [237.15, 23.69], [240.13, 23.69], [243.1, 23.69], [259.48, 23.69], [262.46, 23.69], [265.43, 23.69]
+     ],
+     "row_7": [
+      [12.37, 26.27], [15.35, 26.27], [18.33, 26.27], [34.7, 26.27], [37.68, 26.27], [40.65, 26.27], [57.03, 26.27], [60.01, 26.27], [62.98, 26.27], [79.36, 26.27],
+      [82.34, 26.27], [85.31, 26.27], [101.69, 26.27], [104.66, 26.27], [107.64, 26.27], [168.67, 26.27], [171.65, 26.27], [174.63, 26.27], [191.0, 26.27], [193.98, 26.27],
+      [196.96, 26.27], [213.33, 26.27], [216.31, 26.27], [219.29, 26.27], [235.66, 26.27], [238.64, 26.27], [241.62, 26.27], [257.99, 26.27], [260.97, 26.27],
+      [263.94, 26.27]
+     ],
+     "row_8": [
+      [10.88, 28.85], [13.86, 28.85], [16.84, 28.85], [33.21, 28.85], [36.19, 28.85], [39.17, 28.85], [55.54, 28.85], [58.52, 28.85], [61.5, 28.85], [77.87, 28.85],
+      [80.85, 28.85], [83.82, 28.85], [100.2, 28.85], [103.18, 28.85], [106.15, 28.85], [167.19, 28.85], [170.16, 28.85], [173.14, 28.85], [189.52, 28.85], [192.49, 28.85],
+      [195.47, 28.85], [211.84, 28.85], [214.82, 28.85], [217.8, 28.85], [234.17, 28.85], [237.15, 28.85], [240.13, 28.85], [256.5, 28.85], [259.48, 28.85], [262.46, 28.85]
+     ],
+     "row_9": [
+      [9.39, 31.42], [12.37, 31.42], [15.35, 31.42], [31.72, 31.42], [34.7, 31.42], [37.68, 31.42], [54.05, 31.42], [57.03, 31.42], [60.01, 31.42], [76.38, 31.42],
+      [79.36, 31.42], [82.34, 31.42], [98.71, 31.42], [101.69, 31.42], [104.66, 31.42], [165.7, 31.42], [168.67, 31.42], [171.65, 31.42], [188.03, 31.42], [191.0, 31.42],
+      [193.98, 31.42], [210.36, 31.42], [213.33, 31.42], [216.31, 31.42], [232.68, 31.42], [235.66, 31.42], [238.64, 31.42], [255.01, 31.42], [257.99, 31.42],
+      [260.97, 31.42]
+     ],
+     "row_10": [
+      [7.91, 34.0], [10.88, 34.0], [13.86, 34.0], [30.24, 34.0], [33.21, 34.0], [36.19, 34.0], [52.56, 34.0], [55.54, 34.0], [58.52, 34.0], [74.89, 34.0], [77.87, 34.0],
+      [80.85, 34.0], [97.22, 34.0], [100.2, 34.0], [103.18, 34.0], [164.21, 34.0], [167.19, 34.0], [170.16, 34.0], [186.54, 34.0], [189.52, 34.0], [192.49, 34.0],
+      [208.87, 34.0], [211.84, 34.0], [214.82, 34.0], [231.2, 34.0], [234.17, 34.0], [237.15, 34.0], [253.53, 34.0], [256.5, 34.0], [259.48, 34.0]
+     ],
+     "row_11": [
+      [6.42, 36.58], [9.39, 36.58], [12.37, 36.58], [28.75, 36.58], [31.72, 36.58], [34.7, 36.58], [51.08, 36.58], [54.05, 36.58], [57.03, 36.58], [73.4, 36.58],
+      [76.38, 36.58], [79.36, 36.58], [95.73, 36.58], [98.71, 36.58], [101.69, 36.58], [162.72, 36.58], [165.7, 36.58], [168.67, 36.58], [185.05, 36.58], [188.03, 36.58],
+      [191.0, 36.58], [207.38, 36.58], [210.36, 36.58], [213.33, 36.58], [229.71, 36.58], [232.68, 36.58], [235.66, 36.58], [252.04, 36.58], [255.01, 36.58], [257.99, 36.58]
+     ],
+     "row_12": [
+      [4.93, 39.16], [7.91, 39.16], [10.88, 39.16], [27.26, 39.16], [30.24, 39.16], [33.21, 39.16], [49.59, 39.16], [52.56, 39.16], [55.54, 39.16], [71.92, 39.16],
+      [74.89, 39.16], [77.87, 39.16], [94.25, 39.16], [97.22, 39.16], [100.2, 39.16], [116.57, 39.16], [119.55, 39.16], [122.53, 39.16], [138.9, 39.16], [141.88, 39.16],
+      [144.86, 39.16], [161.23, 39.16], [164.21, 39.16], [167.19, 39.16], [183.56, 39.16], [186.54, 39.16], [189.52, 39.16], [205.89, 39.16], [208.87, 39.16],
+      [211.84, 39.16], [228.22, 39.16], [231.2, 39.16], [234.17, 39.16], [250.55, 39.16], [253.53, 39.16], [256.5, 39.16]
+     ],
+     "row_13": [
+      [6.42, 41.74], [9.4, 41.74], [25.77, 41.74], [28.75, 41.74], [31.72, 41.74], [48.1, 41.74], [51.08, 41.74], [54.05, 41.74], [70.43, 41.74], [73.41, 41.74],
+      [76.38, 41.74], [92.76, 41.74], [95.73, 41.74], [98.71, 41.74], [115.09, 41.74], [118.06, 41.74], [121.04, 41.74], [137.42, 41.74], [140.39, 41.74], [143.37, 41.74],
+      [159.74, 41.74], [162.72, 41.74], [165.7, 41.74], [182.07, 41.74], [185.05, 41.74], [188.03, 41.74], [204.4, 41.74], [207.38, 41.74], [210.36, 41.74], [226.73, 41.74],
+      [229.71, 41.74], [232.69, 41.74], [249.06, 41.74], [252.04, 41.74], [255.01, 41.74]
+     ],
+     "row_14": [
+      [4.93, 44.31], [7.91, 44.31], [24.28, 44.31], [27.26, 44.31], [30.24, 44.31], [46.61, 44.31], [49.59, 44.31], [52.56, 44.31], [68.94, 44.31], [71.92, 44.31],
+      [74.89, 44.31], [91.27, 44.31], [94.25, 44.31], [97.22, 44.31], [113.6, 44.31], [116.57, 44.31], [119.55, 44.31], [135.93, 44.31], [138.9, 44.31], [141.88, 44.31],
+      [158.26, 44.31], [161.23, 44.31], [164.21, 44.31], [180.58, 44.31], [183.56, 44.31], [186.54, 44.31], [202.91, 44.31], [205.89, 44.31], [208.87, 44.31],
+      [225.24, 44.31], [228.22, 44.31], [231.2, 44.31], [247.57, 44.31], [250.55, 44.31], [253.53, 44.31], [269.9, 44.31]
+     ],
+     "row_15": [
+      [6.42, 46.89], [22.79, 46.89], [25.77, 46.89], [28.75, 46.89], [45.12, 46.89], [48.1, 46.89], [51.08, 46.89], [67.45, 46.89], [70.43, 46.89], [73.41, 46.89],
+      [89.78, 46.89], [92.76, 46.89], [95.73, 46.89], [112.11, 46.89], [115.09, 46.89], [118.06, 46.89], [134.44, 46.89], [137.42, 46.89], [140.39, 46.89], [156.77, 46.89],
+      [159.74, 46.89], [162.72, 46.89], [179.1, 46.89], [182.07, 46.89], [185.05, 46.89], [201.43, 46.89], [204.4, 46.89], [207.38, 46.89], [223.75, 46.89], [226.73, 46.89],
+      [229.71, 46.89], [246.08, 46.89], [249.06, 46.89], [252.04, 46.89], [268.41, 46.89]
+     ]
+    },
+    "c": "photo",
+    "src": "BLEFT+GCORNER+GDIAL",
+    "tol": 0.4,
+    "solids": [
+     {"box": [268.51, 39.95, 0.6], "at": [0.59, -0.47, -1.5]},
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-155.62, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-133.29, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-110.96, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-88.63, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-66.3, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-43.97, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-21.64, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [0.69, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [23.02, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [45.35, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [67.67, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [90.0, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [112.33, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [134.66, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [156.99, 0, -0.9],
+      "turn": -30,
+      "within": {"box": [268.51, 39.95, 4], "at": [0.59, -0.47, -2.5]}
+     },
+     {"xy": [[-12.83, 7.75], [23.15, 7.75], [13.91, -8.25], [-22.07, -8.25]], "h": 1.2, "at": [0, 0, -1.21]}
+    ],
+    "how": "the holes are not in the bodies: cut one of hole_dia at every point of profile.holes. The flat frame round the window is a part of cover_walls",
+    "assumed": ["0.6 mm of material under the floors"]
+   },
+   "look": {"type": "grille", "style": "slanted bars with holes"},
+   "material": "plastic (est: no source names it)",
+   "colour": "#1f1f1e",
+   "finish": "satin black as the cover",
+   "detail": [
+    "A flat frame runs all round, level with the full width of 275.0 mm: 3.2 mm wide at both ends and at the bottom, 2.1 mm between the window and the fine line at the top.",
+    "Inside it 14 channels slant by 30 degrees; the flat bars between them lie 0.5 mm behind the frame, the flat floors of the channels 0.9 mm deeper, with sloped sides between both.",
+    "Each floor carries small round holes, three side by side in 15 rows.",
+    "Channels 7 and 8, counted from the rear, stop at a blank field from 20.2 to 36.2 mm above the desk; it carries the maker emblem in relief, which stays blank here.",
+    "Both side walls are alike, as mirror images."
+   ],
+   "references": [
+    {
+     "source": "BLEFT",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606200_800.jpg",
+     "shows": "left side of the black unit straight on",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "GCORNER",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614870_800.jpg",
+     "shows": "left wall and front corner close up",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GDIAL",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614885_800.jpg",
+     "shows": "right wall close up",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GKNOBS",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614871_800.jpg",
+     "shows": "right wall from above",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GLEFT",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614911_800.jpg",
+     "shows": "whole left wall",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GRIGHT",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614925_800.jpg",
+     "shows": "whole right wall",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    }
+   ],
+   "build": [
+    "Flat wall, sunk by 0.5 mm inside profile.frame.window.",
+    "Cut every outline of profile.channels 0.9 mm deeper, with sides that slope from 13.65 mm at the bars to 10.9 mm at the floor.",
+    "Cut a round hole of hole_dia at every point of profile.holes.",
+    "Mirror it for the right side; leave the field in the middle blank.",
+    "Its x in the assembly is the face of the bars."
+   ],
+   "unknown": ["whether it is a panel of its own or a step in the cover", "whether the holes go through"],
+   "used_for": ["left.wall"]
+  },
+  {
+   "id": "side_grille_right",
+   "name": "Side wall with slanted bars, right",
+   "kind": "grille",
+   "count": 1,
+   "size": {
+    "w": {"v": 273.1, "c": "photo", "src": "GCORNER", "tol": 1.0, "how": "along the depth, from the rear edge to the fine line where the round front corner begins"},
+    "hgt": {"v": 45.1, "c": "photo", "src": "GCORNER", "tol": 0.5, "how": "from the lower rim to the fine line 50.5 mm above the desk, just under the round upper edge"},
+    "recess": {
+     "v": 1.4,
+     "c": "photo",
+     "src": "GCORNER+GDIAL+GKNOBS",
+     "tol": 0.3,
+     "how": "floor of the channels behind the flat frame: 1.40, 1.32 and 1.54 from the shift of the holes against the frame"
+    }
+   },
+   "dims": {
+    "window_y0": {"v": 2.84, "c": "photo", "src": "BLEFT", "tol": 0.3, "how": "inner edge of the flat frame at the rear"},
+    "window_y1": {
+     "v": 271.35,
+     "c": "photo",
+     "src": "BLEFT",
+     "tol": 0.5,
+     "how": "inner edge of the frame at the front, 3.2 mm from the end as at the rear; a slanting close-up of the G2 reads 270.0"
+    },
+    "window_z0": {"v": 8.45, "c": "photo", "src": "BLEFT", "tol": 0.3, "how": "lower inner edge above the desk, 3.1 mm from the rim"},
+    "window_z1": {"v": 48.4, "c": "photo", "src": "GCORNER", "tol": 0.4, "how": "upper inner edge above the desk; on the black unit it is hidden by the clear cover"},
+    "bars_below_frame": {"v": 0.5, "c": "photo", "src": "GCORNER+GDIAL+GKNOBS", "tol": 0.2, "how": "depth of the holes minus the next number"},
+    "floor_below_bars": {
+     "v": 0.9,
+     "c": "photo",
+     "src": "GCORNER+GDIAL+GKNOBS",
+     "tol": 0.2,
+     "how": "holes against bar edges, slanting close-ups against the straight picture: 0.90, 1.00 and 0.86"
+    },
+    "slant_deg": {"v": 30.0, "c": "photo", "src": "BLEFT", "tol": 0.3, "how": "from upright; the upper end lies further to the rear"},
+    "channel_pitch": {"v": 22.33, "c": "photo", "src": "BLEFT", "tol": 0.05, "how": "along the depth"},
+    "frame_w": {"v": 3.2, "c": "photo", "src": "BLEFT", "tol": 0.3, "how": "flat frame at the rear, the front and the bottom"},
+    "channel_w": {"v": 13.65, "c": "photo", "src": "GCORNER+BLEFT", "tol": 0.4, "how": "along the depth, at the face of the bars"},
+    "floor_w": {"v": 10.9, "c": "photo", "src": "GCORNER+BLEFT", "tol": 0.4, "how": "along the depth, flat floor"},
+    "bar_w": {"v": 8.7, "c": "photo", "src": "GCORNER+BLEFT", "tol": 0.4, "how": "along the depth, flat face between two channels"},
+    "hole_dia": {"v": 1.7, "c": "photo", "src": "GCORNER+GDIAL+GKNOBS", "tol": 0.2, "how": "1.59, 1.63 and 1.65 at half contrast, about 1.8 by eye"},
+    "hole_pitch": {"v": 2.98, "c": "photo", "src": "BLEFT", "tol": 0.02, "how": "three holes side by side, along the depth"},
+    "row_pitch": {"v": 2.58, "c": "photo", "src": "BLEFT", "tol": 0.02, "how": "upward; each row lies 1.489 mm further to the rear"},
+    "row_1_z": {"v": 10.8, "c": "photo", "src": "BLEFT", "tol": 0.3, "how": "lowest row above the desk"},
+    "hole_count": {"v": 495.0, "c": "photo", "src": "BLEFT", "tol": 6, "how": "whole holes of the pattern; cut ones at the frame are left out"},
+    "blank_z0": {"v": 20.2, "c": "photo", "src": "BLEFT+GCORNER", "tol": 0.5, "how": "lower edge of the blank field"},
+    "blank_z1": {"v": 36.2, "c": "photo", "src": "BLEFT+GCORNER", "tol": 0.5, "how": "upper edge of the blank field"},
+    "line_w": {"v": 0.4, "c": "photo", "src": "GCORNER", "tol": 0.2, "how": "fine dark line along the upper edge and the front corner"},
+    "line_z": {"v": 50.5, "c": "photo", "src": "GCORNER", "tol": 0.4, "how": "the fine line above the desk"},
+    "line_y": {"v": 273.1, "c": "photo", "src": "GCORNER", "tol": 0.7, "how": "the fine line at the front corner"}
+   },
+   "profile": {
+    "kind": "openings",
+    "what": "the same y and z as on the left wall; seen from its own side it is the mirror image",
+    "frame": {"window": [[2.84, 8.45], [271.35, 8.45], [271.35, 48.4], [2.84, 48.4]]},
+    "channels": {
+     "channel_1": [[2.84, 8.45], [10.13, 8.45], [2.84, 21.08]],
+     "channel_2": [[18.81, 8.45], [32.46, 8.45], [9.4, 48.4], [2.84, 48.4], [2.84, 36.11]],
+     "channel_3": [[41.14, 8.45], [54.79, 8.45], [31.72, 48.4], [18.07, 48.4]],
+     "channel_4": [[63.47, 8.45], [77.12, 8.45], [54.05, 48.4], [40.4, 48.4]],
+     "channel_5": [[85.8, 8.45], [99.45, 8.45], [76.38, 48.4], [62.73, 48.4]],
+     "channel_6": [[108.13, 8.45], [121.78, 8.45], [98.71, 48.4], [85.06, 48.4]],
+     "channel_7_low": [[130.46, 8.45], [144.11, 8.45], [137.32, 20.2], [123.67, 20.2]],
+     "channel_7_high": [[114.43, 36.2], [128.08, 36.2], [121.04, 48.4], [107.39, 48.4]],
+     "channel_8_low": [[152.78, 8.45], [166.43, 8.45], [159.65, 20.2], [146.0, 20.2]],
+     "channel_8_high": [[136.76, 36.2], [150.41, 36.2], [143.37, 48.4], [129.72, 48.4]],
+     "channel_9": [[175.11, 8.45], [188.76, 8.45], [165.7, 48.4], [152.05, 48.4]],
+     "channel_10": [[197.44, 8.45], [211.09, 8.45], [188.03, 48.4], [174.38, 48.4]],
+     "channel_11": [[219.77, 8.45], [233.42, 8.45], [210.36, 48.4], [196.71, 48.4]],
+     "channel_12": [[242.1, 8.45], [255.75, 8.45], [232.69, 48.4], [219.04, 48.4]],
+     "channel_13": [[264.43, 8.45], [271.35, 8.45], [271.35, 20.11], [255.01, 48.4], [241.36, 48.4]],
+     "channel_14": [[271.35, 48.4], [263.69, 48.4], [271.35, 35.14]]
+    },
+    "holes": {
+     "row_1": [
+      [4.93, 10.8], [21.3, 10.8], [24.28, 10.8], [27.26, 10.8], [43.63, 10.8], [46.61, 10.8], [49.59, 10.8], [65.96, 10.8], [68.94, 10.8], [71.91, 10.8], [88.29, 10.8],
+      [91.27, 10.8], [94.24, 10.8], [110.62, 10.8], [113.6, 10.8], [116.57, 10.8], [132.95, 10.8], [135.92, 10.8], [138.9, 10.8], [155.28, 10.8], [158.25, 10.8],
+      [161.23, 10.8], [177.6, 10.8], [180.58, 10.8], [183.56, 10.8], [199.93, 10.8], [202.91, 10.8], [205.89, 10.8], [222.26, 10.8], [225.24, 10.8], [228.22, 10.8],
+      [244.59, 10.8], [247.57, 10.8], [250.55, 10.8], [266.92, 10.8], [269.9, 10.8]
+     ],
+     "row_2": [
+      [19.81, 13.38], [22.79, 13.38], [25.77, 13.38], [42.14, 13.38], [45.12, 13.38], [48.1, 13.38], [64.47, 13.38], [67.45, 13.38], [70.43, 13.38], [86.8, 13.38],
+      [89.78, 13.38], [92.75, 13.38], [109.13, 13.38], [112.11, 13.38], [115.08, 13.38], [131.46, 13.38], [134.44, 13.38], [137.41, 13.38], [153.79, 13.38], [156.76, 13.38],
+      [159.74, 13.38], [176.12, 13.38], [179.09, 13.38], [182.07, 13.38], [198.45, 13.38], [201.42, 13.38], [204.4, 13.38], [220.77, 13.38], [223.75, 13.38], [226.73, 13.38],
+      [243.1, 13.38], [246.08, 13.38], [249.06, 13.38], [265.43, 13.38], [268.41, 13.38]
+     ],
+     "row_3": [
+      [18.33, 15.96], [21.3, 15.96], [24.28, 15.96], [40.65, 15.96], [43.63, 15.96], [46.61, 15.96], [62.98, 15.96], [65.96, 15.96], [68.94, 15.96], [85.31, 15.96],
+      [88.29, 15.96], [91.27, 15.96], [107.64, 15.96], [110.62, 15.96], [113.6, 15.96], [129.97, 15.96], [132.95, 15.96], [135.92, 15.96], [152.3, 15.96], [155.28, 15.96],
+      [158.25, 15.96], [174.63, 15.96], [177.61, 15.96], [180.58, 15.96], [196.96, 15.96], [199.93, 15.96], [202.91, 15.96], [219.29, 15.96], [222.26, 15.96],
+      [225.24, 15.96], [241.62, 15.96], [244.59, 15.96], [247.57, 15.96], [263.94, 15.96], [266.92, 15.96], [269.9, 15.96]
+     ],
+     "row_4": [
+      [16.84, 18.53], [19.81, 18.53], [22.79, 18.53], [39.17, 18.53], [42.14, 18.53], [45.12, 18.53], [61.49, 18.53], [64.47, 18.53], [67.45, 18.53], [83.82, 18.53],
+      [86.8, 18.53], [89.78, 18.53], [106.15, 18.53], [109.13, 18.53], [112.11, 18.53], [128.48, 18.53], [131.46, 18.53], [134.44, 18.53], [150.81, 18.53], [153.79, 18.53],
+      [156.76, 18.53], [173.14, 18.53], [176.12, 18.53], [179.09, 18.53], [195.47, 18.53], [198.45, 18.53], [201.42, 18.53], [217.8, 18.53], [220.77, 18.53], [223.75, 18.53],
+      [240.13, 18.53], [243.1, 18.53], [246.08, 18.53], [262.46, 18.53], [265.43, 18.53], [268.41, 18.53]
+     ],
+     "row_5": [
+      [15.35, 21.11], [18.33, 21.11], [21.3, 21.11], [37.68, 21.11], [40.65, 21.11], [43.63, 21.11], [60.01, 21.11], [62.98, 21.11], [65.96, 21.11], [82.34, 21.11],
+      [85.31, 21.11], [88.29, 21.11], [104.66, 21.11], [107.64, 21.11], [110.62, 21.11], [171.65, 21.11], [174.63, 21.11], [177.61, 21.11], [193.98, 21.11], [196.96, 21.11],
+      [199.93, 21.11], [216.31, 21.11], [219.29, 21.11], [222.26, 21.11], [238.64, 21.11], [241.62, 21.11], [244.59, 21.11], [260.97, 21.11], [263.94, 21.11],
+      [266.92, 21.11]
+     ],
+     "row_6": [
+      [13.86, 23.69], [16.84, 23.69], [19.81, 23.69], [36.19, 23.69], [39.17, 23.69], [42.14, 23.69], [58.52, 23.69], [61.49, 23.69], [64.47, 23.69], [80.85, 23.69],
+      [83.82, 23.69], [86.8, 23.69], [103.18, 23.69], [106.15, 23.69], [109.13, 23.69], [170.16, 23.69], [173.14, 23.69], [176.12, 23.69], [192.49, 23.69], [195.47, 23.69],
+      [198.45, 23.69], [214.82, 23.69], [217.8, 23.69], [220.77, 23.69], [237.15, 23.69], [240.13, 23.69], [243.1, 23.69], [259.48, 23.69], [262.46, 23.69], [265.43, 23.69]
+     ],
+     "row_7": [
+      [12.37, 26.27], [15.35, 26.27], [18.33, 26.27], [34.7, 26.27], [37.68, 26.27], [40.65, 26.27], [57.03, 26.27], [60.01, 26.27], [62.98, 26.27], [79.36, 26.27],
+      [82.34, 26.27], [85.31, 26.27], [101.69, 26.27], [104.66, 26.27], [107.64, 26.27], [168.67, 26.27], [171.65, 26.27], [174.63, 26.27], [191.0, 26.27], [193.98, 26.27],
+      [196.96, 26.27], [213.33, 26.27], [216.31, 26.27], [219.29, 26.27], [235.66, 26.27], [238.64, 26.27], [241.62, 26.27], [257.99, 26.27], [260.97, 26.27],
+      [263.94, 26.27]
+     ],
+     "row_8": [
+      [10.88, 28.85], [13.86, 28.85], [16.84, 28.85], [33.21, 28.85], [36.19, 28.85], [39.17, 28.85], [55.54, 28.85], [58.52, 28.85], [61.5, 28.85], [77.87, 28.85],
+      [80.85, 28.85], [83.82, 28.85], [100.2, 28.85], [103.18, 28.85], [106.15, 28.85], [167.19, 28.85], [170.16, 28.85], [173.14, 28.85], [189.52, 28.85], [192.49, 28.85],
+      [195.47, 28.85], [211.84, 28.85], [214.82, 28.85], [217.8, 28.85], [234.17, 28.85], [237.15, 28.85], [240.13, 28.85], [256.5, 28.85], [259.48, 28.85], [262.46, 28.85]
+     ],
+     "row_9": [
+      [9.39, 31.42], [12.37, 31.42], [15.35, 31.42], [31.72, 31.42], [34.7, 31.42], [37.68, 31.42], [54.05, 31.42], [57.03, 31.42], [60.01, 31.42], [76.38, 31.42],
+      [79.36, 31.42], [82.34, 31.42], [98.71, 31.42], [101.69, 31.42], [104.66, 31.42], [165.7, 31.42], [168.67, 31.42], [171.65, 31.42], [188.03, 31.42], [191.0, 31.42],
+      [193.98, 31.42], [210.36, 31.42], [213.33, 31.42], [216.31, 31.42], [232.68, 31.42], [235.66, 31.42], [238.64, 31.42], [255.01, 31.42], [257.99, 31.42],
+      [260.97, 31.42]
+     ],
+     "row_10": [
+      [7.91, 34.0], [10.88, 34.0], [13.86, 34.0], [30.24, 34.0], [33.21, 34.0], [36.19, 34.0], [52.56, 34.0], [55.54, 34.0], [58.52, 34.0], [74.89, 34.0], [77.87, 34.0],
+      [80.85, 34.0], [97.22, 34.0], [100.2, 34.0], [103.18, 34.0], [164.21, 34.0], [167.19, 34.0], [170.16, 34.0], [186.54, 34.0], [189.52, 34.0], [192.49, 34.0],
+      [208.87, 34.0], [211.84, 34.0], [214.82, 34.0], [231.2, 34.0], [234.17, 34.0], [237.15, 34.0], [253.53, 34.0], [256.5, 34.0], [259.48, 34.0]
+     ],
+     "row_11": [
+      [6.42, 36.58], [9.39, 36.58], [12.37, 36.58], [28.75, 36.58], [31.72, 36.58], [34.7, 36.58], [51.08, 36.58], [54.05, 36.58], [57.03, 36.58], [73.4, 36.58],
+      [76.38, 36.58], [79.36, 36.58], [95.73, 36.58], [98.71, 36.58], [101.69, 36.58], [162.72, 36.58], [165.7, 36.58], [168.67, 36.58], [185.05, 36.58], [188.03, 36.58],
+      [191.0, 36.58], [207.38, 36.58], [210.36, 36.58], [213.33, 36.58], [229.71, 36.58], [232.68, 36.58], [235.66, 36.58], [252.04, 36.58], [255.01, 36.58], [257.99, 36.58]
+     ],
+     "row_12": [
+      [4.93, 39.16], [7.91, 39.16], [10.88, 39.16], [27.26, 39.16], [30.24, 39.16], [33.21, 39.16], [49.59, 39.16], [52.56, 39.16], [55.54, 39.16], [71.92, 39.16],
+      [74.89, 39.16], [77.87, 39.16], [94.25, 39.16], [97.22, 39.16], [100.2, 39.16], [116.57, 39.16], [119.55, 39.16], [122.53, 39.16], [138.9, 39.16], [141.88, 39.16],
+      [144.86, 39.16], [161.23, 39.16], [164.21, 39.16], [167.19, 39.16], [183.56, 39.16], [186.54, 39.16], [189.52, 39.16], [205.89, 39.16], [208.87, 39.16],
+      [211.84, 39.16], [228.22, 39.16], [231.2, 39.16], [234.17, 39.16], [250.55, 39.16], [253.53, 39.16], [256.5, 39.16]
+     ],
+     "row_13": [
+      [6.42, 41.74], [9.4, 41.74], [25.77, 41.74], [28.75, 41.74], [31.72, 41.74], [48.1, 41.74], [51.08, 41.74], [54.05, 41.74], [70.43, 41.74], [73.41, 41.74],
+      [76.38, 41.74], [92.76, 41.74], [95.73, 41.74], [98.71, 41.74], [115.09, 41.74], [118.06, 41.74], [121.04, 41.74], [137.42, 41.74], [140.39, 41.74], [143.37, 41.74],
+      [159.74, 41.74], [162.72, 41.74], [165.7, 41.74], [182.07, 41.74], [185.05, 41.74], [188.03, 41.74], [204.4, 41.74], [207.38, 41.74], [210.36, 41.74], [226.73, 41.74],
+      [229.71, 41.74], [232.69, 41.74], [249.06, 41.74], [252.04, 41.74], [255.01, 41.74]
+     ],
+     "row_14": [
+      [4.93, 44.31], [7.91, 44.31], [24.28, 44.31], [27.26, 44.31], [30.24, 44.31], [46.61, 44.31], [49.59, 44.31], [52.56, 44.31], [68.94, 44.31], [71.92, 44.31],
+      [74.89, 44.31], [91.27, 44.31], [94.25, 44.31], [97.22, 44.31], [113.6, 44.31], [116.57, 44.31], [119.55, 44.31], [135.93, 44.31], [138.9, 44.31], [141.88, 44.31],
+      [158.26, 44.31], [161.23, 44.31], [164.21, 44.31], [180.58, 44.31], [183.56, 44.31], [186.54, 44.31], [202.91, 44.31], [205.89, 44.31], [208.87, 44.31],
+      [225.24, 44.31], [228.22, 44.31], [231.2, 44.31], [247.57, 44.31], [250.55, 44.31], [253.53, 44.31], [269.9, 44.31]
+     ],
+     "row_15": [
+      [6.42, 46.89], [22.79, 46.89], [25.77, 46.89], [28.75, 46.89], [45.12, 46.89], [48.1, 46.89], [51.08, 46.89], [67.45, 46.89], [70.43, 46.89], [73.41, 46.89],
+      [89.78, 46.89], [92.76, 46.89], [95.73, 46.89], [112.11, 46.89], [115.09, 46.89], [118.06, 46.89], [134.44, 46.89], [137.42, 46.89], [140.39, 46.89], [156.77, 46.89],
+      [159.74, 46.89], [162.72, 46.89], [179.1, 46.89], [182.07, 46.89], [185.05, 46.89], [201.43, 46.89], [204.4, 46.89], [207.38, 46.89], [223.75, 46.89], [226.73, 46.89],
+      [229.71, 46.89], [246.08, 46.89], [249.06, 46.89], [252.04, 46.89], [268.41, 46.89]
+     ]
+    },
+    "c": "photo",
+    "src": "BLEFT+GCORNER+GDIAL",
+    "tol": 0.4,
+    "solids": [
+     {"box": [268.51, 39.95, 0.6], "at": [-0.59, -0.47, -1.5]},
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [155.62, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [133.29, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [110.96, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [88.63, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [66.3, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [43.97, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [21.64, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-0.69, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-23.02, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-45.35, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-67.67, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-90.0, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-112.33, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-134.66, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {
+      "pts": [[-5.21, -0.2], [-3.77, 0.9], [3.77, 0.9], [5.21, -0.2]],
+      "d": 66,
+      "at": [-156.99, 0, -0.9],
+      "turn": 30,
+      "within": {"box": [268.51, 39.95, 4], "at": [-0.59, -0.47, -2.5]}
+     },
+     {"xy": [[12.83, 7.75], [-23.15, 7.75], [-13.91, -8.25], [22.07, -8.25]], "h": 1.2, "at": [0, 0, -1.21]}
+    ],
+    "how": "the holes are not in the bodies: cut one of hole_dia at every point of profile.holes. The flat frame round the window is a part of cover_walls",
+    "assumed": ["0.6 mm of material under the floors"]
+   },
+   "look": {"type": "grille", "style": "slanted bars with holes"},
+   "material": "plastic (est: no source names it)",
+   "colour": "#1f1f1e",
+   "finish": "satin black as the cover",
+   "detail": [
+    "Mirror image of side_grille.",
+    "A flat frame runs all round, level with the full width of 275.0 mm: 3.2 mm wide at both ends and at the bottom, 2.1 mm between the window and the fine line at the top.",
+    "Inside it 14 channels slant by 30 degrees; the flat bars between them lie 0.5 mm behind the frame, the flat floors of the channels 0.9 mm deeper, with sloped sides between both.",
+    "Each floor carries small round holes, three side by side in 15 rows.",
+    "Channels 7 and 8, counted from the rear, stop at a blank field from 20.2 to 36.2 mm above the desk; it carries the maker emblem in relief, which stays blank here.",
+    "Both side walls are alike, as mirror images."
+   ],
+   "references": [
+    {
+     "source": "BLEFT",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606200_800.jpg",
+     "shows": "left side of the black unit straight on",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "GCORNER",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614870_800.jpg",
+     "shows": "left wall and front corner close up",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GDIAL",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614885_800.jpg",
+     "shows": "right wall close up",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GKNOBS",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614871_800.jpg",
+     "shows": "right wall from above",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GLEFT",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614911_800.jpg",
+     "shows": "whole left wall",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "GRIGHT",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614925_800.jpg",
+     "shows": "whole right wall",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    }
+   ],
+   "build": [
+    "Flat wall, sunk by 0.5 mm inside profile.frame.window.",
+    "Cut every outline of profile.channels 0.9 mm deeper, with sides that slope from 13.65 mm at the bars to 10.9 mm at the floor.",
+    "Cut a round hole of hole_dia at every point of profile.holes.",
+    "Mirror it for the right side; leave the field in the middle blank.",
+    "Its x in the assembly is the face of the bars."
+   ],
+   "unknown": ["whether it is a panel of its own or a step in the cover", "whether the holes go through"],
+   "same_as": "side_grille",
+   "used_for": ["right.wall"]
+  },
+  {
+   "id": "sd_slot",
+   "name": "SD card slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 25.1, "c": "drw", "src": "M29", "tol": 0.1, "how": "slot"},
+    "hgt": {"v": 3.2, "c": "drw", "src": "M29", "tol": 0.1, "how": "slot"},
+    "recess": {"v": 24.0, "c": "est", "src": null, "tol": 6, "how": "depth of a full-size card slot"}
+   },
+   "dims": {
+    "scoop_w": {"v": 12.2, "c": "drw", "src": "M29", "tol": 0.1, "how": "finger scoop above and below the slot"},
+    "scoop_h": {"v": 7.5, "c": "drw", "src": "M29", "tol": 0.1, "how": "whole height of the scoop with the slot"},
+    "scoop_depth": {"v": 1.8, "c": "est", "src": null, "tol": 0.8, "how": "the drawn card stands out 1.8 mm and is gripped here"},
+    "card_w": {"v": 24.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "card drawn in the slot"},
+    "card_stands_out": {"v": 1.8, "c": "drw", "src": "M29", "tol": 0.2, "how": "top view: the card in front of the wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "M29",
+    "tol": 0.2,
+    "solids": [{"box": [25.1, 3.2, 0.2], "at": [0, 0, -8.0]}],
+    "assumed": ["a dark sheet 8 mm behind the wall stands for the inside of the slot; slot and scoop are cut in cover_walls"]
+   },
+   "look": {"type": "socket", "style": "sd"},
+   "material": "opening in the front wall, card guide behind it",
+   "colour": "#050505",
+   "finish": "dark; the scoop is an ellipse in the wall colour",
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "front view",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "GHIGH",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614924_800.jpg",
+     "shows": "slot in the front wall",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    },
+    {
+     "source": "BFRONT",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606205_800.jpg",
+     "shows": "black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    }
+   ],
+   "build": ["Slot 25.1 x 3.2 mm through the front wall.", "Elliptical finger scoop over its middle."],
+   "used_for": ["front.sd"]
+  },
+  {
+   "id": "phones_jack",
+   "name": "3.5 mm phones jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 6.0, "c": "drw", "src": "M29", "tol": 0.1, "how": "bush"}, "protrude": {"v": 0.31, "c": "drw", "src": "M29", "tol": 0.15, "how": "top view"}},
+   "dims": {
+    "hole_dia": {"v": 6.4, "c": "drw", "src": "M29", "tol": 0.1, "how": "hole in the front wall"},
+    "bore_dia": {"v": 3.6, "c": "drw", "src": "M29", "tol": 0.1, "how": "plug hole"}
+   },
+   "profile": {"kind": "solids", "c": "drw", "src": "M29", "tol": 0.15, "solids": [{"rz": [[1.8, -4.0], [3.0, -4.0], [3.0, 0.21], [2.9, 0.31], [1.8, 0.31], [1.8, -4.0]]}]},
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "metal bush",
+   "colour": "#b8babd",
+   "finish": "bright metal ring round a dark hole",
+   "references": [
+    {
+     "source": "M29",
+     "url": "https://cdn.inmusicbrands.com/akai/M2P10CUP/MPCX-MPCLive-MPCLiveII-MPCOne-MPC%20Touch-UserGuide-v2.10.pdf",
+     "shows": "front view, three circles",
+     "found_on": "https://www.akaipro.com/downloads",
+     "pdf_page": 29
+    },
+    {
+     "source": "BFRONT",
+     "url": "https://images.static-thomann.de/pics/bdb/_50/504703/15606205_800.jpg",
+     "shows": "black unit",
+     "found_on": "https://www.thomann.de/be/decksaver_akai_mpc_one.htm"
+    },
+    {
+     "source": "GHIGH",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651902/21614924_800.jpg",
+     "shows": "jack in the front wall",
+     "found_on": "https://www.thomann.de/be/akai_professional_mpc_one_g2_case_bundle.htm"
+    }
+   ],
+   "build": ["Hole 6.4 mm, bush 6.0 mm, plug hole 3.6 mm."],
+   "used_for": ["front.phones"]
+  }
+ ]
+}

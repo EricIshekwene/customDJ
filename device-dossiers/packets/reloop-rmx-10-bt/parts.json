@@ -2,8 +2,8 @@
  "schema": "parts/2.0",
  "id": "reloop-rmx-10-bt",
  "units": "mm",
- "generated": "2026-12-24",
- "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
  "parts": [
   {
    "id": "case",
@@ -102,7 +102,7 @@
    "colour": "#1e1e1e",
    "finish": "satin black powder coat",
    "detail": [
-    "The front and rear wall turn round the corner and end 12 mm along the side; then an open gap of 5.5 to 5.7 mm, then the side panel. Inside the gap it is dark.",
+    "The front and rear wall turn round the corner and end 12 mm along the side; then an open gap of 5.5 to 5.7 mm, then the side panel. Looking into the gap past the front or rear wall you see the turned-in end of the side panel, a grey face hardly darker than the panel; looking the other way it is dark.",
     "15 upright vent slots in the rear two thirds of each side, both sides the same.",
     "The front and rear wall stand 7.5 and 7.4 mm back from the edge of the plate, the sides 4.0 mm.",
     "Lower corners of the front and rear wall are cut out 1.0 x 1.3 mm for the fold."
@@ -163,14 +163,22 @@
    "dims": {
     "overhang_side": {"v": 4.0, "c": "photo", "src": "M5F", "tol": 0.05, "how": "case side"},
     "overhang_rear": {"v": 7.39, "c": "photo", "src": "AB1+BA", "tol": 0.05, "how": "rear wall, fitted together with the cameras"},
-    "overhang_front": {"v": 7.53, "c": "photo", "src": "M12+AB2+PP+FR", "tol": 0.05, "how": "the top plate; the case below it is shorter - front wall, fitted together with the cameras"}
+    "overhang_front": {"v": 7.53, "c": "photo", "src": "M12+AB2+PP+FR", "tol": 0.05, "how": "the top plate; the case below it is shorter - front wall, fitted together with the cameras"},
+    "opening_edge_break": {
+     "v": 0.17,
+     "c": "photo",
+     "src": "M4",
+     "tol": 0.05,
+     "how": "fine line round every opening, 1.5 to 2 px wide: bright where the edge faces right, rear or front, dark where it faces left"
+    },
+    "outer_edge_break": {"v": 0.1, "c": "photo", "src": "M5F", "tol": 0.06, "how": "one brighter row along the upper edge"}
    },
    "look": {"type": "plate"},
    "material": "sheet metal, 1.5 mm",
    "colour": "#1c1c1c",
    "finish": "fine matt black powder coat with white, grey and blue print",
    "detail": [
-    "Flat sheet with square edges, corner radius 3.7.",
+    "Flat sheet, corner radius 3.7, all edges broken by 0.1 to 0.2 mm: every opening is drawn by a fine bright or dark line.",
     "every hole is listed with the piece that stands in it (opening_* in dims) or as the slot of a fader",
     "Six flush cross-head screws, two of them on the lines beside the EQ."
    ],
@@ -201,7 +209,11 @@
      "found_on": "https://www.reloop.com/news/new-video-rmx-10-bt-introduction-435-article"
     }
    ],
-   "build": ["Flat plate 180 x 260 x 1.5, corners 3.7.", "Cut the openings and slots.", "Print the artwork (P.print entries of the dossier)."],
+   "build": [
+    "Flat plate 180 x 260 x 1.5, corners 3.7.",
+    "Cut the openings and slots; the sizes are between the walls. Break every edge by 0.17.",
+    "Print the artwork (P.print entries of the dossier)."
+   ],
    "used_for": ["cover"]
   },
   {
@@ -210,19 +222,26 @@
    "kind": "panel",
    "count": 1,
    "size": {
-    "w": {"v": 118.04, "c": "photo", "src": "M4", "tol": 0.8, "how": "plate edge, x 31.10 to 149.14"},
-    "d": {"v": 30.0, "c": "photo", "src": "M4", "tol": 0.8, "how": "plate edge, y 215.0 to 245.0"},
+    "w": {"v": 118.2, "c": "photo", "src": "M4", "tol": 0.8, "how": "outer side of its broken edge, x 30.92 to 149.12"},
+    "d": {"v": 30.08, "c": "photo", "src": "M4", "tol": 0.8, "how": "outer side of its broken edge, y 214.94 to 245.02"},
     "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "same sheet as the cover; only the flush top face is visible"}
    },
    "dims": {
     "corner_r": {"v": 1.7, "c": "photo", "src": "AB2+PP", "tol": 0.4, "how": "corner of the dark gap"},
-    "gap": {"v": 0.5, "c": "photo", "src": "M4", "tol": 0.06, "how": "dark line all round"},
-    "opening_w": {"v": 119.05, "c": "photo", "src": "M4", "tol": 0.1, "how": "x 30.60 to 149.65"},
-    "opening_d": {"v": 30.94, "c": "photo", "src": "M4", "tol": 0.1, "how": "y 214.51 to 245.45"},
+    "gap": {
+     "v": 0.42,
+     "c": "photo",
+     "src": "M4",
+     "tol": 0.12,
+     "how": "left and right .35, front and rear .46; from above the floor of the gap is almost as light as the plate, at an angle it is a dark line"
+    },
+    "edge_break": {"v": 0.17, "c": "photo", "src": "M4", "tol": 0.05, "how": "thin line along the edge: bright where the edge faces right, rear or front, dark where it faces left"},
+    "opening_w": {"v": 118.89, "c": "photo", "src": "M4", "tol": 0.1, "how": "between the walls, x 30.53 to 149.42"},
+    "opening_d": {"v": 31.0, "c": "photo", "src": "M4", "tol": 0.1, "how": "between the walls, y 214.50 to 245.50"},
     "opening_corner_r": {"v": 2.1, "c": "photo", "src": "AB2+PP", "tol": 0.4, "how": "corner of the dark gap"},
-    "slot_w": {"v": 3.2, "c": "photo", "src": "M4", "tol": 0.1, "how": "y 228.5 to 231.7"},
-    "slot_len": {"v": 52.09, "c": "photo", "src": "M4", "tol": 0.1, "how": "x 64.01 to 116.10"},
-    "slot_y": {"v": 230.1, "c": "photo", "src": "M4", "tol": 0.1, "how": "middle of the slot"},
+    "slot_w": {"v": 3.06, "c": "photo", "src": "M4", "tol": 0.1, "how": "between the walls, y 228.47 to 231.53; the broken edge makes it 3.4 at the surface"},
+    "slot_len": {"v": 51.97, "c": "photo", "src": "M4", "tol": 0.1, "how": "between the walls, x 64.02 to 115.99"},
+    "slot_y": {"v": 230.0, "c": "photo", "src": "M4", "tol": 0.1, "how": "middle of the slot"},
     "screw_hole_dia": {"v": 6.45, "c": "photo", "src": "M4", "tol": 0.1, "how": "ring round the screw"},
     "screw_spacing": {"v": 105.0, "c": "photo", "src": "M4", "tol": 0.1, "how": "x 37.5 and 142.5"},
     "below_top_face": {"v": 0.0, "c": "photo", "src": "AB2+PP+AB1", "tol": 0.1, "how": "flush with the cover on all three pictures"}
@@ -232,34 +251,36 @@
     "solids": [
      {
       "xy": [
-       [57.32, -15.0], [57.652, -14.967], [57.971, -14.871], [58.264, -14.713], [58.522, -14.502], [58.733, -14.244], [58.891, -13.951], [58.987, -13.632], [59.02, -13.3],
-       [59.02, 13.3], [58.987, 13.632], [58.891, 13.951], [58.733, 14.244], [58.522, 14.502], [58.264, 14.713], [57.971, 14.871], [57.652, 14.967], [57.32, 15.0],
-       [-57.32, 15.0], [-57.652, 14.967], [-57.971, 14.871], [-58.264, 14.713], [-58.522, 14.502], [-58.733, 14.244], [-58.891, 13.951], [-58.987, 13.632], [-59.02, 13.3],
-       [-59.02, -13.3], [-58.987, -13.632], [-58.891, -13.951], [-58.733, -14.244], [-58.522, -14.502], [-58.264, -14.713], [-57.971, -14.871], [-57.652, -14.967],
-       [-57.32, -15.0]
+       [57.4, -15.04], [57.732, -15.007], [58.051, -14.911], [58.344, -14.753], [58.602, -14.542], [58.813, -14.284], [58.971, -13.991], [59.067, -13.672], [59.1, -13.34],
+       [59.1, 13.34], [59.067, 13.672], [58.971, 13.991], [58.813, 14.284], [58.602, 14.542], [58.344, 14.753], [58.051, 14.911], [57.732, 15.007], [57.4, 15.04],
+       [-57.4, 15.04], [-57.732, 15.007], [-58.051, 14.911], [-58.344, 14.753], [-58.602, 14.542], [-58.813, 14.284], [-58.971, 13.991], [-59.067, 13.672], [-59.1, 13.34],
+       [-59.1, -13.34], [-59.067, -13.672], [-58.971, -13.991], [-58.813, -14.284], [-58.602, -14.542], [-58.344, -14.753], [-58.051, -14.911], [-57.732, -15.007],
+       [-57.4, -15.04]
       ],
       "h": 1.5,
+      "round": 0.17,
       "colour": "#1e1e1e",
       "holes": [
        [
-        [24.385, -1.5], [24.695, -1.469], [24.993, -1.379], [25.268, -1.232], [25.509, -1.034], [25.707, -0.793], [25.854, -0.518], [25.944, -0.22], [25.975, 0.09],
-        [25.975, 0.11], [25.944, 0.42], [25.854, 0.718], [25.707, 0.993], [25.509, 1.234], [25.268, 1.432], [24.993, 1.579], [24.695, 1.669], [24.385, 1.7], [-24.525, 1.7],
-        [-24.835, 1.669], [-25.133, 1.579], [-25.408, 1.432], [-25.649, 1.234], [-25.847, 0.993], [-25.994, 0.718], [-26.084, 0.42], [-26.115, 0.11], [-26.115, 0.09],
-        [-26.084, -0.22], [-25.994, -0.518], [-25.847, -0.793], [-25.649, -1.034], [-25.408, -1.232], [-25.133, -1.379], [-24.835, -1.469], [-24.525, -1.5]
+        [24.445, -1.55], [24.742, -1.521], [25.027, -1.434], [25.289, -1.294], [25.52, -1.105], [25.709, -0.874], [25.849, -0.612], [25.936, -0.327], [25.965, -0.03],
+        [25.965, -0.01], [25.936, 0.287], [25.849, 0.572], [25.709, 0.834], [25.52, 1.065], [25.289, 1.254], [25.027, 1.394], [24.742, 1.481], [24.445, 1.51],
+        [-24.485, 1.51], [-24.782, 1.481], [-25.067, 1.394], [-25.329, 1.254], [-25.56, 1.065], [-25.749, 0.834], [-25.889, 0.572], [-25.976, 0.287], [-26.005, -0.01],
+        [-26.005, -0.03], [-25.976, -0.327], [-25.889, -0.612], [-25.749, -0.874], [-25.56, -1.105], [-25.329, -1.294], [-25.067, -1.434], [-24.782, -1.521],
+        [-24.485, -1.55]
        ],
        [
-        [-49.395, 0.0], [-49.435, 0.505], [-49.553, 0.997], [-49.747, 1.464], [-50.011, 1.896], [-50.34, 2.28], [-50.724, 2.609], [-51.156, 2.873], [-51.623, 3.067],
-        [-52.115, 3.185], [-52.62, 3.225], [-53.125, 3.185], [-53.617, 3.067], [-54.084, 2.873], [-54.516, 2.609], [-54.9, 2.28], [-55.229, 1.896], [-55.493, 1.464],
-        [-55.687, 0.997], [-55.805, 0.505], [-55.845, 0.0], [-55.805, -0.505], [-55.687, -0.997], [-55.493, -1.464], [-55.229, -1.896], [-54.9, -2.28], [-54.516, -2.609],
-        [-54.084, -2.873], [-53.617, -3.067], [-53.125, -3.185], [-52.62, -3.225], [-52.115, -3.185], [-51.623, -3.067], [-51.156, -2.873], [-50.724, -2.609],
-        [-50.34, -2.28], [-50.011, -1.896], [-49.747, -1.464], [-49.553, -0.997], [-49.435, -0.505]
+        [-49.295, -0.02], [-49.335, 0.485], [-49.453, 0.977], [-49.647, 1.444], [-49.911, 1.876], [-50.24, 2.26], [-50.624, 2.589], [-51.056, 2.853], [-51.523, 3.047],
+        [-52.015, 3.165], [-52.52, 3.205], [-53.025, 3.165], [-53.517, 3.047], [-53.984, 2.853], [-54.416, 2.589], [-54.8, 2.26], [-55.129, 1.876], [-55.393, 1.444],
+        [-55.587, 0.977], [-55.705, 0.485], [-55.745, -0.02], [-55.705, -0.525], [-55.587, -1.017], [-55.393, -1.484], [-55.129, -1.916], [-54.8, -2.3], [-54.416, -2.629],
+        [-53.984, -2.893], [-53.517, -3.087], [-53.025, -3.205], [-52.52, -3.245], [-52.015, -3.205], [-51.523, -3.087], [-51.056, -2.893], [-50.624, -2.629], [-50.24, -2.3],
+        [-49.911, -1.916], [-49.647, -1.484], [-49.453, -1.017], [-49.335, -0.525]
        ],
        [
-        [55.605, 0.0], [55.565, 0.505], [55.447, 0.997], [55.253, 1.464], [54.989, 1.896], [54.66, 2.28], [54.276, 2.609], [53.844, 2.873], [53.377, 3.067], [52.885, 3.185],
-        [52.38, 3.225], [51.875, 3.185], [51.383, 3.067], [50.916, 2.873], [50.484, 2.609], [50.1, 2.28], [49.771, 1.896], [49.507, 1.464], [49.313, 0.997], [49.195, 0.505],
-        [49.155, 0.0], [49.195, -0.505], [49.313, -0.997], [49.507, -1.464], [49.771, -1.896], [50.1, -2.28], [50.484, -2.609], [50.916, -2.873], [51.383, -3.067],
-        [51.875, -3.185], [52.38, -3.225], [52.885, -3.185], [53.377, -3.067], [53.844, -2.873], [54.276, -2.609], [54.66, -2.28], [54.989, -1.896], [55.253, -1.464],
-        [55.447, -0.997], [55.565, -0.505]
+        [55.705, -0.02], [55.665, 0.485], [55.547, 0.977], [55.353, 1.444], [55.089, 1.876], [54.76, 2.26], [54.376, 2.589], [53.944, 2.853], [53.477, 3.047],
+        [52.985, 3.165], [52.48, 3.205], [51.975, 3.165], [51.483, 3.047], [51.016, 2.853], [50.584, 2.589], [50.2, 2.26], [49.871, 1.876], [49.607, 1.444], [49.413, 0.977],
+        [49.295, 0.485], [49.255, -0.02], [49.295, -0.525], [49.413, -1.017], [49.607, -1.484], [49.871, -1.916], [50.2, -2.3], [50.584, -2.629], [51.016, -2.893],
+        [51.483, -3.087], [51.975, -3.205], [52.48, -3.245], [52.985, -3.205], [53.477, -3.087], [53.944, -2.893], [54.376, -2.629], [54.76, -2.3], [55.089, -1.916],
+        [55.353, -1.484], [55.547, -1.017], [55.665, -0.525]
        ]
       ]
      }
@@ -274,7 +295,7 @@
    "colour": "#1e1e1e",
    "finish": "as the cover, a trace lighter",
    "detail": [
-    "Lies flush in its opening with a 0.5 mm dark gap all round.",
+    "Lies flush in its opening with a narrow gap all round, 0.35 mm at the ends and 0.46 mm at the long sides; both edges of the gap are broken, which draws two fine lines.",
     "Slot with round ends for the crossfader stem.",
     "At the left and right gap two short darker slits (y 218.1 to 219.8 and 241.1 to 242.9): probably the lugs that hold it."
    ],
@@ -306,7 +327,7 @@
      "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
     }
    ],
-   "build": ["Plate with rounded corners, slot and two countersunk holes.", "Set it flush in the opening of the cover."],
+   "build": ["Plate with rounded corners, slot and two countersunk holes, all edges broken by 0.17.", "Set it flush in the opening of the cover."],
    "unknown": ["what lies under it"],
    "used_for": ["crossfader_plate"]
   },
@@ -828,6 +849,18 @@
      "shows": "the same from behind",
      "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
      "pdf_page": 5
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_FR.jpg",
+     "shows": "bright rim under the front knobs",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_BA.jpg",
+     "shows": "bright rim under the rear knobs",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
     }
    ],
    "build": ["Flat ring or nut; only its edge shows."],
@@ -990,6 +1023,18 @@
      "shows": "the same from behind",
      "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
      "pdf_page": 5
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB1.jpg",
+     "shows": "blade between the panel and the cap of channel 1",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "light patch in the slot under the cap of channel 1",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
     }
    ],
    "build": ["Flat blade through the slot into the cap."],
@@ -1007,9 +1052,9 @@
    },
    "dims": {
     "floor_below_top_face": {"v": 2.0, "c": "photo", "src": "AB2", "tol": 0.4, "how": "far end wall of the slot"},
-    "opening_w": {"v": 3.27, "c": "photo", "src": "M4", "tol": 0.06, "how": "slot in the cover, 3.31 and 3.24"},
-    "opening_d": {"v": 51.94, "c": "photo", "src": "M4", "tol": 0.06, "how": "slot in the cover, y 150.03 to 201.97"},
-    "opening_corner_r": {"v": 1.63, "c": "photo", "src": "M4", "tol": 0.1, "how": "round ends"}
+    "opening_w": {"v": 2.97, "c": "photo", "src": "M4", "tol": 0.08, "how": "slot in the cover between the walls, x 49.50 to 52.47; the broken edge makes it 3.27 at the surface"},
+    "opening_d": {"v": 52.0, "c": "photo", "src": "M4", "tol": 0.06, "how": "slot in the cover between the walls, y 150.00 to 202.00"},
+    "opening_corner_r": {"v": 1.48, "c": "photo", "src": "M4", "tol": 0.1, "how": "round ends"}
    },
    "profile": {"kind": "solids", "solids": [{"box": [12, 62, 1], "at": [0, 0, -3.0], "colour": "#1b1b1b"}], "base": "top face", "c": "photo", "src": "AB2", "tol": 0.4},
    "look": {"type": "fader"},
@@ -1037,7 +1082,7 @@
      "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
     }
    ],
-   "build": ["Cut the slot 3.27 x 51.94 with round ends.", "Close it with a dark grey floor 2.0 mm below the top face."],
+   "build": ["Cut the slot 2.97 x 52.0 with round ends and break its edge by 0.15.", "Close it with a dark grey floor 2.0 mm below the top face."],
    "unknown": ["maker and size of the fader"],
    "used_for": ["fader_body_1", "fader_body_2"]
   },
@@ -1201,9 +1246,9 @@
     "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "hidden thickness"}
    },
    "dims": {
-    "opening_w": {"v": 17.44, "c": "photo", "src": "M4", "tol": 0.06, "how": "x 62.28 to 79.72"},
-    "opening_d": {"v": 8.26, "c": "photo", "src": "M4", "tol": 0.06, "how": "y 16.60 to 24.86"},
-    "opening_corner_r": {"v": 4.13, "c": "photo", "src": "M4", "tol": 0.05, "how": "full round ends"},
+    "opening_w": {"v": 17.43, "c": "photo", "src": "M4", "tol": 0.06, "how": "between the walls, x 62.25 to 79.67"},
+    "opening_d": {"v": 7.95, "c": "photo", "src": "M4", "tol": 0.08, "how": "between the walls, y 16.70 to 24.65; 8.3 at the surface over the broken edge"},
+    "opening_corner_r": {"v": 3.97, "c": "photo", "src": "M4", "tol": 0.06, "how": "full round ends"},
     "below_top_face": {"v": 1.3, "c": "photo", "src": "AB1+AB2", "tol": 0.3, "how": "far wall of the opening beside the lever"},
     "crescent_w": {"v": 0.9, "c": "photo", "src": "M4", "tol": 0.1, "how": "dark gap at both ends"},
     "crescent_len": {"v": 2.1, "c": "photo", "src": "M4", "tol": 0.15, "how": "dark gap at both ends"}
@@ -1339,8 +1384,8 @@
     "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "hidden thickness"}
    },
    "dims": {
-    "opening_w": {"v": 7.82, "c": "photo", "src": "M4", "tol": 0.06, "how": "x 27.10 to 34.92"},
-    "opening_d": {"v": 4.76, "c": "photo", "src": "M4", "tol": 0.06, "how": "y 142.70 to 147.46"},
+    "opening_w": {"v": 7.52, "c": "photo", "src": "M4", "tol": 0.08, "how": "between the walls, x 27.25 to 34.77; 7.9 at the surface over the broken edge"},
+    "opening_d": {"v": 4.66, "c": "photo", "src": "M4", "tol": 0.08, "how": "between the walls, y 142.65 to 147.31"},
     "opening_corner_r": {"v": 0.2, "c": "photo", "src": "M4", "tol": 0.1, "how": "nearly square"},
     "below_top_face": {"v": 1.3, "c": "photo", "src": "AB2", "tol": 0.4, "how": "far wall of the opening"}
    },

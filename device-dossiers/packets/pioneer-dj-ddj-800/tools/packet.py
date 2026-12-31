@@ -3822,7 +3822,6 @@ m(
     316.0,
     300.25,
     "Crossfader",
-    orientation="horizontal",
     slot=dict(y=300.3, x0=287.3, x1=344.8, w=3.4),
     scale=dict(x0=294.0, x1=338.0, y0=289.0, y1=311.6, ticks=11, major_every=10),
 )

@@ -1,0 +1,1244 @@
+{
+ "schema": "parts/2.0",
+ "id": "faderfox-ec4",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_top",
+   "name": "Upper half of the case",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 106.38, "c": "photo", "src": "B_REAR", "tol": 0.15, "how": "over its lower edge; 104.83 at the top face"},
+    "d": {"v": 175.37, "c": "photo", "src": "B_LEFT", "tol": 0.3, "how": "along the panel, rear wall to the tip of the nose"},
+    "h": {"v": 11.0, "c": "photo", "src": "B_RIGHT", "tol": 0.1, "how": "top face to its lower edge, square to the panel"}
+   },
+   "dims": {
+    "top_width": {"v": 104.83, "c": "photo", "src": "TOP", "tol": 0.15},
+    "walls_flare_out_each_side": {"v": 0.78, "c": "photo", "src": "B_REAR", "tol": 0.05, "how": "from the top face down to the joint, each end"},
+    "nose_r": {"v": 10.6, "c": "photo", "src": "B_LEFT", "tol": 0.3, "how": "seen from the end; its middle lies 10.6 below the top face and 99.8 in front of knob 1"},
+    "top_edge_r": {"v": 1.4, "c": "photo", "src": "B_LEFT", "tol": 0.15, "how": "edges of the top face along both ends and the rear"},
+    "corner_r": {"v": 1.63, "c": "photo", "src": "B_REAR", "tol": 0.2, "how": "upright rear corners"},
+    "nose_end_r": {"v": 1.51, "c": "photo", "src": "B_RIGHT", "tol": 0.2, "how": "where the nose meets the ends"},
+    "plate_opening_w": {"v": 98.2, "c": "photo", "src": "TOP", "tol": 0.15},
+    "plate_opening_len": {"v": 160.3, "c": "photo", "src": "TOP", "tol": 0.2},
+    "rear_opening_w": {"v": 98.79, "c": "photo", "src": "B_REAR", "tol": 0.15, "how": "at the upper edge; 98.61 at the lower edge"},
+    "rear_opening_h": {"v": 38.3, "c": "photo", "src": "B_REAR", "tol": 0.15, "how": "through both halves"},
+    "rear_wall_t": {"v": 1.58, "c": "photo", "src": "B_CORNER_R", "tol": 0.2, "how": "from the rear edge of the top face forward to the rear plate"},
+    "wall_t": {"v": 2.5, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded case this size; the inside is not on any picture"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B_RIGHT+B_LEFT+B_REAR+TOP",
+    "tol": 0.2,
+    "base": "the top face; heights below it are negative; y counts along the panel from a line 17.0 mm in front of the middle of the rear knob row",
+    "solids": [
+     {
+      "pts": [[-53.688, -18.0], [53.688, -18.0], [52.414, 0.0], [-52.414, 0.0]],
+      "d": 400,
+      "within": {
+       "side": [
+        [-81.971, -18.0], [93.4, -18.0], [93.4, -10.6], [93.349, -9.561], [93.196, -8.532], [92.944, -7.523], [92.593, -6.544], [92.148, -5.603], [91.614, -4.711],
+        [90.994, -3.875], [90.295, -3.105], [89.525, -2.406], [88.689, -1.786], [87.797, -1.252], [86.856, -0.807], [85.877, -0.456], [84.868, -0.204], [83.839, -0.051],
+        [82.8, 0.0], [-81.971, 0.0]
+       ],
+       "w": 200
+      },
+      "round": 1.4
+     },
+     {"box": [300, 400, 20], "at": [0, 0, -30.996], "cut": true},
+     {"pts": [[-51.188, -18.0], [51.188, -18.0], [49.914, 0.0], [-49.914, 0.0]], "d": 170.371, "at": [0, 5.714, -2.5], "cut": true},
+     {"box": [98.2, 160.3, 1.6], "r": 0.6, "at": [-0.145, 1.395, -1.5], "cut": true},
+     {"box": [94.2, 156.3, 6], "r": 0.6, "at": [-0.145, 1.395, -5], "cut": true},
+     {"box": [98.7, 12, 38.29], "r": 0.3, "at": [-0.065, -81.0, -42.37], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1d1e20",
+   "finish": "fine matt grain, a little shine on the rounded edges",
+   "detail": [
+    "The ends flare out by 0.78 mm on each side from the top face down to the joint, so the unit is 106.4 mm wide at the joint.",
+    "The rear wall is square to the panel. The front has no wall: the top face rolls over in one curve into the nose.",
+    "Its rear wall is only a frame round the opening for the rear plate: 4.1 mm high above it."
+   ],
+   "mount": "screwed to the lower half from below",
+   "references": [
+    {
+     "source": "B_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/07_Faderfox-EC4-2048x1205.jpg",
+     "shows": "end outline, joint",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "B_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/08_Faderfox-EC4-2048x1205.jpg",
+     "shows": "end outline",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/06_Faderfox-EC4-2048x1205.jpg",
+     "shows": "width, corners, opening",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20side%20view%20large.jpg",
+     "shows": "nose and edges",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    },
+    {
+     "source": "B_ANGLE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/02_Faderfox-EC4-2048x1205.jpg",
+     "shows": "nose from the front right",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    }
+   ],
+   "build": [
+    "Pull the end outline across the width and keep only what the front outline shares with it.",
+    "Round every edge by 1.4 mm (rear corners 1.6, nose ends 1.5), then cut it off flat at the joint.",
+    "Cut the seat for the metal plate and the opening for the rear plate."
+   ],
+   "unknown": ["wall thickness, ribs and screw posts inside", "how the metal plate is held"],
+   "used_for": ["case_top"]
+  },
+  {
+   "id": "case_bottom",
+   "name": "Lower half of the case with the rear leg",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 106.03, "c": "photo", "src": "B_REAR", "tol": 0.15, "how": "over its upper edge; 102.9 at the bottom of the leg"},
+    "d": {"v": 175.32, "c": "photo", "src": "B_LEFT", "tol": 0.3, "how": "along the panel, rear wall to nose"},
+    "h": {"v": 41.67, "c": "photo", "src": "B_RIGHT", "tol": 0.2, "how": "upper edge to the bottom of the leg, square to the panel"}
+   },
+   "dims": {
+    "ends_lean_in_total": {"v": 1.58, "c": "photo", "src": "B_REAR", "tol": 0.1, "how": "each end moves in by this much from the joint down to the bottom of the leg"},
+    "rear_wall_leans_in_deg": {"v": 2.66, "c": "photo", "src": "B_LEFT", "tol": 0.15, "how": "going down"},
+    "leg_end_r": {"v": 11.14, "c": "photo", "src": "B_LEFT", "tol": 0.1, "how": "round end of the leg seen from the end; middle 52.78 behind knob 1 and 42.23 below the top face"},
+    "leg_thickness": {"v": 22.46, "c": "photo", "src": "B_RIGHT", "tol": 0.2, "how": "outside of the rear wall to the inner wall"},
+    "leg_below_underside": {"v": 30.07, "c": "photo", "src": "B_RIGHT", "tol": 0.2, "how": "square to the panel"},
+    "inner_corner_r": {"v": 2.5, "c": "photo", "src": "B_RIGHT", "tol": 0.7, "how": "between the underside and the leg"},
+    "underside_below_top_face": {"v": 23.3, "c": "photo", "src": "B_RIGHT", "tol": 0.15},
+    "nose_r": {"v": 11.4, "c": "photo", "src": "B_LEFT", "tol": 0.3, "how": "lower half of the nose"},
+    "bottom_edge_r": {"v": 1.22, "c": "photo", "src": "B_RIGHT", "tol": 0.2, "how": "edges of the underside along both ends"},
+    "leg_side_edge_r": {"v": 2.05, "c": "photo", "src": "B_REAR", "tol": 0.3, "how": "edges between the leg and both ends"},
+    "front_lower_edge_r": {"v": 0.85, "c": "photo", "src": "B_RIGHT", "tol": 0.3},
+    "joint_gap": {"v": 0.71, "c": "photo", "src": "B_LEFT", "tol": 0.1, "how": "groove round the whole case between both halves"},
+    "joint_depth": {"v": 0.95, "c": "photo", "src": "B_RIGHT", "tol": 0.2, "how": "a thin lip closes it"},
+    "notch_w": {"v": 15.31, "c": "photo", "src": "B_REAR", "tol": 0.15, "how": "room for the USB plug, cut through the rear wall of the leg"},
+    "wall_t": {"v": 2.5, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded case this size; the inside is not on any picture"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B_RIGHT+B_LEFT+B_REAR+B_BOTTOM",
+    "tol": 0.25,
+    "base": "the top face; heights below it are negative; same axes as the upper half",
+    "solids": [
+     {
+      "pts": [[-51.078, -60.0], [51.078, -60.0], [53.286, -5.0], [-53.286, -5.0]],
+      "d": 400,
+      "within": {
+       "side": [
+        [-82.507, -5.0], [-80.908, -42.746], [-80.783, -43.97], [-80.524, -45.173], [-80.133, -46.34], [-79.617, -47.457], [-78.98, -48.51], [-78.231, -49.486],
+        [-77.379, -50.374], [-76.434, -51.162], [-75.408, -51.842], [-74.313, -52.404], [-73.163, -52.841], [-71.972, -53.15], [-70.753, -53.325], [-69.523, -53.364],
+        [-68.297, -53.268], [-67.088, -53.036], [-65.912, -52.673], [-64.784, -52.182], [-63.716, -51.57], [-62.723, -50.844], [-61.815, -50.013], [-61.005, -49.086],
+        [-60.302, -48.076], [-59.715, -46.995], [-59.251, -45.855], [-58.915, -44.671], [-58.712, -43.458], [-58.644, -42.229], [-58.463, -25.797], [-58.463, -25.797],
+        [-58.378, -25.15], [-58.128, -24.547], [-57.731, -24.029], [-57.213, -23.632], [-56.61, -23.382], [-55.963, -23.297], [81.72, -23.3], [82.996, -23.228],
+        [84.257, -23.014], [85.485, -22.66], [86.666, -22.171], [87.785, -21.553], [88.828, -20.813], [89.781, -19.961], [90.633, -19.008], [91.373, -17.965],
+        [91.991, -16.846], [92.48, -15.665], [92.834, -14.437], [93.048, -13.176], [93.12, -11.9], [93.12, -5.0]
+       ],
+       "w": 200
+      },
+      "round": 1.4
+     },
+     {"box": [300, 400, 20], "at": [0, 0, -11.701], "cut": true},
+     {"box": [100, 160, 30], "r": 3, "at": [0, 5.714, -20.797], "cut": true},
+     {"box": [98.7, 12, 38.29], "r": 0.3, "at": [-0.065, -81.0, -42.37], "cut": true},
+     {"box": [15.315, 10, 3.1], "at": [-0.24, -82.9, -45.0], "cut": true},
+     {"box": [15.315, 14, 14], "at": [-0.24, -78.7, -59.0], "cut": true},
+     {"box": [76.0, 134, 0.6], "r": 2.0, "at": [-0.235, 17.44, -23.597], "cut": true},
+     {"cyl": [7.2, 2.3], "at": [46.245, -53.2, -23.597], "cut": true},
+     {"cyl": [7.2, 2.3], "at": [46.245, 48.5, -23.597], "cut": true},
+     {"cyl": [7.2, 2.3], "at": [-46.155, -53.2, -23.597], "cut": true},
+     {"cyl": [7.2, 2.3], "at": [-46.155, 48.5, -23.597], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1d1e20",
+   "finish": "fine matt grain",
+   "detail": [
+    "The rear leg is part of this half: it lifts the rear edge so that the panel leans 11.1 degrees toward the player.",
+    "Shallow field with the paper label, four round pockets for the case screws, a notch in the leg right under the USB socket."
+   ],
+   "references": [
+    {
+     "source": "B_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/07_Faderfox-EC4-2048x1205.jpg",
+     "shows": "end outline with the leg",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "B_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/08_Faderfox-EC4-2048x1205.jpg",
+     "shows": "end outline",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "B_BOTTOM",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/05_Faderfox-EC4-2048x1205.jpg",
+     "shows": "underside",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/06_Faderfox-EC4-2048x1205.jpg",
+     "shows": "leg, notch, opening",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "B_CORNER_R",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/17_Faderfox-EC4-2048x1205.jpg",
+     "shows": "notch and leg",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "USED_BOTTOM",
+     "url": "https://rvb-img.reverb.com/i/s--NvcJfzvX--/quality=medium-low,height=800,width=800,fit=contain/14984206-addd-4372-8637-e3396ad9bdca.jpg",
+     "shows": "underside of another unit",
+     "found_on": "https://reverb.com/item/102151667-faderfox-ec4-2021-black"
+    }
+   ],
+   "build": [
+    "Pull the end outline across the width, keep what the front outline shares with it, round the edges, cut it flat at the joint.",
+    "Cut the label field, the four screw pockets, the opening for the rear plate and the notch.",
+    "Add the thin lip that closes the joint 0.95 mm behind the outside."
+   ],
+   "unknown": ["inside: ribs, posts, whether the leg is hollow", "depth of the screw pockets (2 mm est) and of the label field (0.3 mm est)"],
+   "used_for": ["case_bottom"]
+  },
+  {
+   "id": "joint_lip",
+   "name": "Thin lip that closes the joint",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "w": {"v": 104.31, "c": "photo", "src": "B_LEFT", "tol": 0.3, "how": "0.95 behind the outside of the case"},
+    "d": {"v": 173.47, "c": "photo", "src": "B_LEFT", "tol": 0.4},
+    "h": {"v": 1.5, "c": "photo", "src": "B_RIGHT", "tol": 0.4, "how": "0.705 of it shows in the joint"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B_RIGHT+B_LEFT",
+    "tol": 0.3,
+    "base": "1.1 mm below the lower edge of the upper half",
+    "solids": [
+     {"box": [104.308, 173.471, 1.5], "r": 1.5},
+     {"box": [101.308, 170.471, 4], "r": 1.0, "at": [0, 0, -1], "cut": true},
+     {"box": [98.6, 8, 4], "at": [-0.065, -86.685, -1], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est), part of the lower half (est)",
+   "colour": "#2b2c2e",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "B_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/07_Faderfox-EC4-2048x1205.jpg",
+     "shows": "grey line inside the joint",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "B_LEFT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/08_Faderfox-EC4-2048x1205.jpg",
+     "shows": "grey line inside the joint",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    }
+   ],
+   "build": ["A ring 0.95 mm behind the outside of the case; only 0.7 mm of its height shows."],
+   "unknown": ["which half it belongs to"],
+   "used_for": ["joint_lip"]
+  },
+  {
+   "id": "panel_plate",
+   "name": "Printed metal plate of the panel",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 97.9, "c": "photo", "src": "TOP", "tol": 0.15, "how": "between the middles of the gaps 98.02"},
+    "d": {"v": 157.02, "c": "photo", "src": "TOP", "tol": 0.2, "how": "in plan; 160.0 along the panel"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "aluminium sheet let in flush; its edge is not on any picture"},
+    "corner_r": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.3, "how": "corners look sharp"}
+   },
+   "dims": {
+    "length_along_panel": {"v": 160.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "between the middles of the gaps 160.09"},
+    "gap_round_it": {"v": 0.15, "c": "photo", "src": "TOP", "tol": 0.08, "how": "dark line round the plate"},
+    "dish": {"v": 0.4, "c": "photo", "src": "ANGLE", "tol": 0.2, "how": "the plate is not quite flat: its middle lies up to this much off its edges on the maker's unit"}
+   },
+   "look": {"type": "plate"},
+   "material": "aluminium, black (est: anodised)",
+   "colour": "#1f2126",
+   "finish": "satin with a very fine brushed grain along the width",
+   "detail": ["Holes: 16 for the knobs, 7 for the keys, 5 for the LEDs, one window for the display."],
+   "printed": "white screen print, all strokes with round ends",
+   "mount": "let into the upper half, flush with its rim; no screw to be seen",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20top%20view%20white%20large.jpg",
+     "shows": "outline and print",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    },
+    {
+     "source": "B_P13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/13_Faderfox-EC4-2048x1205.jpg",
+     "shows": "grain and print",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "USED_TOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3a7dd19f-878e-4741-89b3-e1e0136f1131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "colour in daylight",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2445370911-faderfox-ec4-zgan-inclusief-originele-doos-en-garantie"
+    },
+    {
+     "source": "B_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/24_Faderfox-EC4-2048x1205.jpg",
+     "shows": "holes",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    }
+   ],
+   "build": ["Lay it along the leaning top face. Cut one opening for every control (see opening_* in the pieces)."],
+   "unknown": ["thickness", "how it is fixed"],
+   "used_for": ["panel_plate"]
+  },
+  {
+   "id": "rear_plate",
+   "name": "Rear plate",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 98.0, "c": "photo", "src": "B_REAR", "tol": 0.12},
+    "d": {"v": 37.48, "c": "photo", "src": "B_REAR", "tol": 0.12, "how": "its height"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "same sheet as the top plate; its edge is not on any picture"}
+   },
+   "dims": {
+    "gap_round_it": {"v": 0.39, "c": "photo", "src": "B_REAR", "tol": 0.1, "how": "dark line round the plate; the opening is 98.7 x 38.3"},
+    "behind_rear_edge_of_top": {"v": 1.58, "c": "photo", "src": "B_CORNER_R", "tol": 0.2, "how": "let in by this much at the top, 0.4 at the bottom where the wall leans in"},
+    "jack_hole_dia": {"v": 5.1, "c": "photo", "src": "B_REAR", "tol": 0.15},
+    "usb_opening_w": {"v": 12.2, "c": "photo", "src": "B_REAR", "tol": 0.2},
+    "usb_opening_h": {"v": 13.0, "c": "photo", "src": "B_REAR", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B_REAR",
+    "tol": 0.15,
+    "base": "its inner face",
+    "solids": [
+     {
+      "xy": [[-49.0, -18.74], [49.0, -18.74], [49.0, 18.74], [-49.0, 18.74]],
+      "holes": [
+       [
+        [29.078, -12.856], [29.047, -12.457], [28.953, -12.068], [28.8, -11.698], [28.591, -11.357], [28.331, -11.053], [28.027, -10.793], [27.686, -10.584],
+        [27.316, -10.431], [26.927, -10.337], [26.528, -10.306], [26.129, -10.337], [25.74, -10.431], [25.37, -10.584], [25.029, -10.793], [24.725, -11.053],
+        [24.465, -11.357], [24.256, -11.698], [24.103, -12.068], [24.009, -12.457], [23.978, -12.856], [24.009, -13.255], [24.103, -13.644], [24.256, -14.014],
+        [24.465, -14.355], [24.725, -14.659], [25.029, -14.919], [25.37, -15.128], [25.74, -15.281], [26.129, -15.375], [26.528, -15.406], [26.927, -15.375],
+        [27.316, -15.281], [27.686, -15.128], [28.027, -14.919], [28.331, -14.659], [28.591, -14.355], [28.8, -14.014], [28.953, -13.644], [29.047, -13.255]
+       ],
+       [
+        [-23.959, -12.856], [-23.99, -12.457], [-24.084, -12.068], [-24.237, -11.698], [-24.446, -11.357], [-24.706, -11.053], [-25.01, -10.793], [-25.351, -10.584],
+        [-25.721, -10.431], [-26.11, -10.337], [-26.509, -10.306], [-26.908, -10.337], [-27.297, -10.431], [-27.667, -10.584], [-28.008, -10.793], [-28.312, -11.053],
+        [-28.572, -11.357], [-28.781, -11.698], [-28.934, -12.068], [-29.028, -12.457], [-29.059, -12.856], [-29.028, -13.255], [-28.934, -13.644], [-28.781, -14.014],
+        [-28.572, -14.355], [-28.312, -14.659], [-28.008, -14.919], [-27.667, -15.128], [-27.297, -15.281], [-26.908, -15.375], [-26.509, -15.406], [-26.11, -15.375],
+        [-25.721, -15.281], [-25.351, -15.128], [-25.01, -14.919], [-24.706, -14.659], [-24.446, -14.355], [-24.237, -14.014], [-24.084, -13.644], [-23.99, -13.255]
+       ],
+       [[-6.128, -1.006], [6.072, -1.006], [6.072, 11.994], [-6.128, 11.994]]
+      ],
+      "h": 1.5
+     }
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "aluminium, black (est: anodised)",
+   "colour": "#232428",
+   "finish": "satin, grainy, no print",
+   "detail": ["No words on it: Midi in and Midi out are printed on the panel above the sockets."],
+   "mount": "two screws",
+   "references": [
+    {
+     "source": "B_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/06_Faderfox-EC4-2048x1205.jpg",
+     "shows": "outline and openings",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "B_CORNER_R",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/17_Faderfox-EC4-2048x1205.jpg",
+     "shows": "how deep it sits",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/74883b89-46ab-494f-af8a-7a43c0f7f705?rule=ecg_mp_eps$_87.jpg",
+     "shows": "another unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2445370911-faderfox-ec4-zgan-inclusief-originele-doos-en-garantie"
+    },
+    {
+     "source": "SC4_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5745.jpg",
+     "shows": "same plate on the sister units",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-micromodul-sc4-und-pc4-test/"
+    }
+   ],
+   "build": ["Cut the plate with its three openings, let it in 1.58 mm behind the rear edge of the top."],
+   "unknown": ["thickness", "diameter of the two screw holes (hidden)"],
+   "used_for": ["rear_plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Clear rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 8.0, "c": "photo", "src": "B_BOTTOM", "tol": 0.4, "how": "round dome"},
+    "h": {"v": 2.2, "c": "photo", "src": "B_RIGHT", "tol": 0.4, "how": "1.8 to 2.1 stand out of the case"}
+   },
+   "dims": {"seat_dia": {"v": 9.0, "c": "photo", "src": "B_BOTTOM", "tol": 0.4, "how": "round seat in the case"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[1.6, 0.0], [2.6, 0.12], [3.3, 0.45], [3.75, 0.95], [3.95, 1.5], [4.0, 2.2]],
+    "c": "photo",
+    "src": "B_BOTTOM+B_RIGHT",
+    "tol": 0.4,
+    "base": "the desk"
+   },
+   "look": {"type": "foot"},
+   "material": "clear rubber (polyurethane, est), self-adhesive (est)",
+   "colour": "#b9bcc0",
+   "finish": "clear, glossy: the dark case shows through",
+   "mount": "stuck into a round seat",
+   "references": [
+    {
+     "source": "B_BOTTOM",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/05_Faderfox-EC4-2048x1205.jpg",
+     "shows": "all four",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "B_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/07_Faderfox-EC4-2048x1205.jpg",
+     "shows": "height",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "USED_FEET",
+     "url": "https://rvb-img.reverb.com/i/s--hS7Kb5Sb--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/645438de-c1cb-4dec-aa9a-49502405a5ef.jpeg",
+     "shows": "shape",
+     "found_on": "https://reverb.com/item/98465365-faderfox-ec4-2023-black"
+    },
+    {
+     "source": "USED_BOTTOM",
+     "url": "https://rvb-img.reverb.com/i/s--NvcJfzvX--/quality=medium-low,height=800,width=800,fit=contain/14984206-addd-4372-8637-e3396ad9bdca.jpg",
+     "shows": "places",
+     "found_on": "https://reverb.com/item/102151667-faderfox-ec4-2021-black"
+    }
+   ],
+   "build": ["A low dome of clear rubber (alpha about 0.4); it stands square to the desk."],
+   "unknown": ["maker and type"],
+   "used_for": ["foot.rear_left", "foot.rear_right", "foot.front_left", "foot.front_right"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw, underside",
+   "kind": "screw",
+   "count": 4,
+   "size": {"dia": {"v": 5.0, "c": "photo", "src": "B_BOTTOM", "tol": 0.3, "how": "head"}, "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "pan head of that width"}},
+   "dims": {
+    "pocket_dia": {"v": 7.2, "c": "photo", "src": "B_BOTTOM", "tol": 0.3, "how": "round pocket in the case"},
+    "cross_w": {"v": 2.8, "c": "est", "src": null, "tol": 0.4, "how": "cross recess for a head of 5 mm"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B_BOTTOM",
+    "tol": 0.4,
+    "base": "the floor of the pocket",
+    "solids": [
+     {"rz": [[2.5, 0], [2.5, 0.9], [2.2, 1.5], [1.5, 1.9], [0, 2.0]]},
+     {"box": [2.8, 0.7, 2], "at": [0, 0, 0.8], "cut": true},
+     {"box": [0.7, 2.8, 2], "at": [0, 0, 0.8], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, nickel plated (est)",
+   "colour": "#b9bbbd",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "B_BOTTOM",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/05_Faderfox-EC4-2048x1205.jpg",
+     "shows": "all four",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "USED_BOTTOM",
+     "url": "https://rvb-img.reverb.com/i/s--NvcJfzvX--/quality=medium-low,height=800,width=800,fit=contain/14984206-addd-4372-8637-e3396ad9bdca.jpg",
+     "shows": "another unit",
+     "found_on": "https://reverb.com/item/102151667-faderfox-ec4-2021-black"
+    },
+    {
+     "source": "SC4_BELOW",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5755.jpg",
+     "shows": "same screws on the sister units",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-micromodul-sc4-und-pc4-test/"
+    }
+   ],
+   "build": ["Pan head with a cross recess, sunk into its pocket."],
+   "unknown": ["thread and length"],
+   "used_for": ["case_screw.rear_right", "case_screw.rear_left", "case_screw.front_right", "case_screw.front_left"]
+  },
+  {
+   "id": "rear_screw",
+   "name": "Screw of the rear plate",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 5.4, "c": "photo", "src": "B_REAR", "tol": 0.2, "how": "head"},
+    "h": {"v": 2.4, "c": "photo", "src": "B_REAR", "tol": 0.4, "how": "head stands 2.68 out of the plate in the fit"}
+   },
+   "dims": {"cross_w": {"v": 3.0, "c": "photo", "src": "B_REAR", "tol": 0.2, "how": "cross recess"}},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B_REAR",
+    "tol": 0.3,
+    "base": "the plate",
+    "solids": [
+     {"rz": [[2.7, 0], [2.7, 0.9], [2.45, 1.5], [1.9, 2.05], [1.2, 2.35], [0, 2.4]]},
+     {"box": [3.0, 0.8, 2], "at": [0, 0, 0.9], "cut": true},
+     {"box": [0.8, 3.0, 2], "at": [0, 0, 0.9], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#2a2826",
+   "finish": "black, glossy",
+   "detail": ["The review unit has a pan head with a cross recess, the used unit of 2 other photos a socket head: the maker changed them."],
+   "references": [
+    {
+     "source": "B_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/06_Faderfox-EC4-2048x1205.jpg",
+     "shows": "both",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "B_CORNER_R",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/17_Faderfox-EC4-2048x1205.jpg",
+     "shows": "how far they stand out",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/74883b89-46ab-494f-af8a-7a43c0f7f705?rule=ecg_mp_eps$_87.jpg",
+     "shows": "other screws on another unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2445370911-faderfox-ec4-zgan-inclusief-originele-doos-en-garantie"
+    }
+   ],
+   "build": ["M3 pan head (est from the head), cross recess."],
+   "unknown": ["length"],
+   "standard_part": "screw_pan_phillips_iso7045",
+   "used_for": ["rear_screw.left", "rear_screw.right"]
+  },
+  {
+   "id": "minijack",
+   "name": "3.5 mm jack socket (MIDI)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 4.7, "c": "photo", "src": "B_REAR", "tol": 0.2, "how": "ring that shows in the hole"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.4, "how": "ends level with the plate"}
+   },
+   "dims": {"bore_dia": {"v": 3.65, "c": "photo", "src": "B_REAR", "tol": 0.12}, "plate_hole_dia": {"v": 5.1, "c": "photo", "src": "B_REAR", "tol": 0.15}},
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B_REAR",
+    "tol": 0.2,
+    "base": "10 mm behind the outside of the plate",
+    "solids": [{"cyl": [4.7, 10]}, {"cyl": [3.65, 9.5], "at": [0, 0, 0.6], "cut": true}]
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "black plastic (est)",
+   "colour": "#1a1a1b",
+   "finish": "glossy ring, black bore",
+   "detail": ["Midi out lies on the left (on the right when you look at the rear), Midi in on the right."],
+   "references": [
+    {
+     "source": "B_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/06_Faderfox-EC4-2048x1205.jpg",
+     "shows": "both",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "B_CORNER_L",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/16_Faderfox-EC4-2048x1205.jpg",
+     "shows": "with a plug in it",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/74883b89-46ab-494f-af8a-7a43c0f7f705?rule=ecg_mp_eps$_87.jpg",
+     "shows": "another unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2445370911-faderfox-ec4-zgan-inclusief-originele-doos-en-garantie"
+    }
+   ],
+   "build": ["Ring in the hole of the plate with a deep black bore."],
+   "unknown": ["maker and type of the socket"],
+   "standard_part": "jack_3_5_plain_samesky_sj1_353",
+   "used_for": ["rear.midi_out", "rear.midi_in"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.0, "c": "photo", "src": "B_REAR", "tol": 0.12, "how": "turned by 90 degrees: the short side lies across"},
+    "hgt": {"v": 12.1, "c": "photo", "src": "B_REAR", "tol": 0.12},
+    "protrude": {"v": -0.13, "c": "photo", "src": "B_REAR", "tol": 0.15, "how": "ends just behind the outside of the plate"}
+   },
+   "dims": {
+    "opening_long": {"v": 8.45, "c": "est", "src": null, "tol": 0.1, "how": "shared part usb_b_receptacle"},
+    "opening_short": {"v": 7.78, "c": "est", "src": null, "tol": 0.1, "how": "shared part usb_b_receptacle"},
+    "tongue": {"v": 3.2, "c": "photo", "src": "B_REAR", "tol": 0.2, "how": "width of the white tongue"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "B_REAR",
+    "tol": 0.2,
+    "base": "16 mm behind its open end",
+    "solids": [
+     {"box": [11.0, 12.1, 16], "r": 0.5, "metal": true, "colour": "#c9cbcd"},
+     {"xy": [[-3.89, -4.225], [3.89, -4.225], [3.89, 4.225], [-2.26, 4.225], [-3.89, 2.6]], "h": 9.5, "at": [0, 0, 7], "cut": true},
+     {"xy": [[-3.88, -4.215], [3.88, -4.215], [3.88, 4.215], [-2.26, 4.215], [-3.88, 2.6]], "h": 1.0, "at": [0, 0, 7], "colour": "#e9e7df"},
+     {"box": [3.18, 5.6, 8.5], "r": 0.2, "at": [0, 0.4, 7.0], "colour": "#f0eee6"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "nickel plated steel shell, white insert",
+   "colour": "#c9cbcd",
+   "finish": "bright metal, white plastic inside",
+   "references": [
+    {
+     "source": "B_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/06_Faderfox-EC4-2048x1205.jpg",
+     "shows": "socket",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "USED_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/74883b89-46ab-494f-af8a-7a43c0f7f705?rule=ecg_mp_eps$_87.jpg",
+     "shows": "socket of another unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2445370911-faderfox-ec4-zgan-inclusief-originele-doos-en-garantie"
+    },
+    {
+     "source": "B_CORNER_R",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/17_Faderfox-EC4-2048x1205.jpg",
+     "shows": "with its angled plug",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    }
+   ],
+   "build": ["Take the shared USB B socket and turn it by 90 degrees; the chamfered corners of the opening lie on the left as you look at the rear."],
+   "standard_part": "usb_b_receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "bottom_label",
+   "name": "Paper label on the underside",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 65.4, "c": "photo", "src": "B_BOTTOM", "tol": 0.4},
+    "d": {"v": 90.3, "c": "photo", "src": "B_BOTTOM", "tol": 0.4},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "paper sticker"}
+   },
+   "dims": {"corner_r": {"v": 1.5, "c": "photo", "src": "B_BOTTOM", "tol": 0.7}},
+   "look": {"type": "label"},
+   "material": "white paper or film, black print",
+   "colour": "#e6e7e8",
+   "finish": "matt",
+   "detail": [
+    "From top to bottom: 'Setup / Edit / Name / Learn functions:' (underlined); 'hold blue FUNC key and press one of the following encoders:'; 'encoder 4 to start setup mode', 8 edit, 12 name, 16 learn; 'MIDI Routings in setup mode:' with the lines no, UM, MM, MU, MUUM, MMMU; two framed boxes with hardware and software version and with the serial number (differs from unit to unit); the FCC part 15 text; 'For home or studio use'; CE and crossed-out bin; 'Made in Germany by Faderfox'; maker's name and address, two lines."
+   ],
+   "printed": "black",
+   "references": [
+    {
+     "source": "B_BOTTOM",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/05_Faderfox-EC4-2048x1205.jpg",
+     "shows": "whole label",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "USED_BOTTOM",
+     "url": "https://rvb-img.reverb.com/i/s--NvcJfzvX--/quality=medium-low,height=800,width=800,fit=contain/14984206-addd-4372-8637-e3396ad9bdca.jpg",
+     "shows": "label of another unit",
+     "found_on": "https://reverb.com/item/102151667-faderfox-ec4-2021-black"
+    }
+   ],
+   "build": ["A flat sheet; its small print can be a picture or lines of text."],
+   "unknown": ["exact places of its lines"],
+   "used_for": ["bottom_label"]
+  },
+  {
+   "id": "encoder_knob",
+   "name": "Encoder knob",
+   "kind": "encoder",
+   "count": 16,
+   "size": {
+    "dia": {"v": 12.6, "c": "photo", "src": "ANGLE", "tol": 0.1, "how": "at the panel; 12.07 at the top"},
+    "h": {"v": 16.07, "c": "photo", "src": "B_RIGHT", "tol": 0.08, "how": "above the panel"},
+    "top_dia": {"v": 12.07, "c": "photo", "src": "ANGLE", "tol": 0.08, "how": "over the ribs"}
+   },
+   "dims": {
+    "flutes": 12,
+    "flute_depth": {"v": 0.4, "c": "photo", "src": "B_KNOBS", "tol": 0.15},
+    "flute_w": {"v": 1.6, "c": "photo", "src": "B_KNOBS", "tol": 0.3},
+    "flutes_end_above_panel": {"v": 2.5, "c": "photo", "src": "B_KNOBS", "tol": 0.5, "how": "with a round end; smooth ring below"},
+    "opening_dia": {"v": 13.6, "c": "photo", "src": "B_KNOBS", "tol": 0.4, "how": "hole in the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "photo",
+    "src": "ANGLE+B_KNOBS+B_RIGHT",
+    "tol": 0.12,
+    "base": "2 mm below the panel",
+    "solids": [
+     {"rz": [[0.01, -2.0], [6.331, -2.0], [6.301, 0.0], [6.056, 15.765], [5.786, 16.065], [0.01, 16.065]]},
+     {"path": [[6.365, 1.706, 3.3], [6.24, 1.672, 17.065]], "dia": 1.6, "cut": true},
+     {"path": [[4.66, 4.66, 3.3], [4.568, 4.568, 17.065]], "dia": 1.6, "cut": true},
+     {"path": [[1.706, 6.365, 3.3], [1.672, 6.24, 17.065]], "dia": 1.6, "cut": true},
+     {"path": [[-1.706, 6.365, 3.3], [-1.672, 6.24, 17.065]], "dia": 1.6, "cut": true},
+     {"path": [[-4.66, 4.66, 3.3], [-4.568, 4.568, 17.065]], "dia": 1.6, "cut": true},
+     {"path": [[-6.365, 1.706, 3.3], [-6.24, 1.672, 17.065]], "dia": 1.6, "cut": true},
+     {"path": [[-6.365, -1.706, 3.3], [-6.24, -1.672, 17.065]], "dia": 1.6, "cut": true},
+     {"path": [[-4.66, -4.66, 3.3], [-4.568, -4.568, 17.065]], "dia": 1.6, "cut": true},
+     {"path": [[-1.706, -6.365, 3.3], [-1.672, -6.24, 17.065]], "dia": 1.6, "cut": true},
+     {"path": [[1.706, -6.365, 3.3], [1.672, -6.24, 17.065]], "dia": 1.6, "cut": true},
+     {"path": [[4.66, -4.66, 3.3], [4.568, -4.568, 17.065]], "dia": 1.6, "cut": true},
+     {"path": [[6.365, -1.706, 3.3], [6.24, -1.672, 17.065]], "dia": 1.6, "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "fluted", "cap_color": "#161617", "body_color": "#161617"},
+   "material": "plastic, black (est)",
+   "colour": "#161617",
+   "finish": "top flat, matt and grainy; ribs and flutes smooth and glossy",
+   "detail": [
+    "12 flutes with round lower ends; no pointer and no mark: the encoder is endless.",
+    "The knob goes down into a round hole of the panel; a thin dark gap shows round it."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "endless": true, "press_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "push switch of the encoder"}},
+   "mount": "pushed onto the shaft of the encoder",
+   "references": [
+    {
+     "source": "B_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/24_Faderfox-EC4-2048x1205.jpg",
+     "shows": "shape of the flutes",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20side%20view%20large.jpg",
+     "shows": "all 16",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    },
+    {
+     "source": "B_RIGHT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/07_Faderfox-EC4-2048x1205.jpg",
+     "shows": "height",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20top%20view%20white%20large.jpg",
+     "shows": "ribs from above",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    }
+   ],
+   "build": ["Turn the cone, cut 12 flutes with round ends, round the upper edge by 0.25 mm.", "Matt top, glossy side: two materials."],
+   "unknown": ["shaft"],
+   "used_for": [
+    "encoder.1",
+    "encoder.2",
+    "encoder.3",
+    "encoder.4",
+    "encoder.5",
+    "encoder.6",
+    "encoder.7",
+    "encoder.8",
+    "encoder.9",
+    "encoder.10",
+    "encoder.11",
+    "encoder.12",
+    "encoder.13",
+    "encoder.14",
+    "encoder.15",
+    "encoder.16"
+   ]
+  },
+  {
+   "id": "key_grey",
+   "name": "Function key, grey",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.0, "c": "photo", "src": "TOP", "tol": 0.08, "how": "all seven 9.00 to 9.12"},
+    "h": {"v": 1.57, "c": "photo", "src": "B_RIGHT", "tol": 0.12, "how": "above the panel"}
+   },
+   "dims": {
+    "opening_dia": {"v": 9.5, "c": "photo", "src": "B_KNOBS", "tol": 0.25, "how": "hole in the plate"},
+    "top_bevel": {"v": 0.2, "c": "photo", "src": "B_KNOBS", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0.01, -2.0], [4.5, -2.0], [4.5, 1.37], [4.3, 1.57], [0.01, 1.57]],
+    "c": "photo",
+    "src": "B_RIGHT+TOP",
+    "tol": 0.12,
+    "base": "2 mm below the panel"
+   },
+   "look": {"type": "button", "style": "round", "cap_color": "#8d8b87"},
+   "material": "plastic, dyed through (est)",
+   "colour": "#8d8b87",
+   "finish": "matt, fine grain, flat top",
+   "detail": ["Setup and Group."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small push switch"}},
+   "references": [
+    {
+     "source": "B_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/24_Faderfox-EC4-2048x1205.jpg",
+     "shows": "shape and colour",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20top%20view%20white%20large.jpg",
+     "shows": "place and width",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    },
+    {
+     "source": "USED_TOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3a7dd19f-878e-4741-89b3-e1e0136f1131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "colour in daylight",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2445370911-faderfox-ec4-zgan-inclusief-originele-doos-en-garantie"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20side%20view%20large.jpg",
+     "shows": "height",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    }
+   ],
+   "build": ["Flat disc with a small bevel, no print on it."],
+   "unknown": ["switch under it"],
+   "used_for": ["key.setup", "key.group"]
+  },
+  {
+   "id": "key_green",
+   "name": "Function key, green",
+   "kind": "button",
+   "count": 3,
+   "size": {
+    "dia": {"v": 9.0, "c": "photo", "src": "TOP", "tol": 0.08, "how": "all seven 9.00 to 9.12"},
+    "h": {"v": 1.57, "c": "photo", "src": "B_RIGHT", "tol": 0.12, "how": "above the panel"}
+   },
+   "dims": {
+    "opening_dia": {"v": 9.5, "c": "photo", "src": "B_KNOBS", "tol": 0.25, "how": "hole in the plate"},
+    "top_bevel": {"v": 0.2, "c": "photo", "src": "B_KNOBS", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0.01, -2.0], [4.5, -2.0], [4.5, 1.37], [4.3, 1.57], [0.01, 1.57]],
+    "c": "photo",
+    "src": "B_RIGHT+TOP",
+    "tol": 0.12,
+    "base": "2 mm below the panel"
+   },
+   "look": {"type": "button", "style": "round", "cap_color": "#35b07a"},
+   "material": "plastic, dyed through (est)",
+   "colour": "#35b07a",
+   "finish": "matt, fine grain, flat top",
+   "detail": ["Name, Bar and Num."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small push switch"}},
+   "references": [
+    {
+     "source": "B_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/24_Faderfox-EC4-2048x1205.jpg",
+     "shows": "shape and colour",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20top%20view%20white%20large.jpg",
+     "shows": "place and width",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    },
+    {
+     "source": "USED_TOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3a7dd19f-878e-4741-89b3-e1e0136f1131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "colour in daylight",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2445370911-faderfox-ec4-zgan-inclusief-originele-doos-en-garantie"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20side%20view%20large.jpg",
+     "shows": "height",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    }
+   ],
+   "build": ["Flat disc with a small bevel, no print on it."],
+   "unknown": ["switch under it"],
+   "used_for": ["key.name", "key.bar", "key.num"]
+  },
+  {
+   "id": "key_red",
+   "name": "Function key, red",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.0, "c": "photo", "src": "TOP", "tol": 0.08, "how": "all seven 9.00 to 9.12"},
+    "h": {"v": 1.57, "c": "photo", "src": "B_RIGHT", "tol": 0.12, "how": "above the panel"}
+   },
+   "dims": {
+    "opening_dia": {"v": 9.5, "c": "photo", "src": "B_KNOBS", "tol": 0.25, "how": "hole in the plate"},
+    "top_bevel": {"v": 0.2, "c": "photo", "src": "B_KNOBS", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0.01, -2.0], [4.5, -2.0], [4.5, 1.37], [4.3, 1.57], [0.01, 1.57]],
+    "c": "photo",
+    "src": "B_RIGHT+TOP",
+    "tol": 0.12,
+    "base": "2 mm below the panel"
+   },
+   "look": {"type": "button", "style": "round", "cap_color": "#d9432c"},
+   "material": "plastic, dyed through (est)",
+   "colour": "#d9432c",
+   "finish": "matt, fine grain, flat top",
+   "detail": ["Shift."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small push switch"}},
+   "references": [
+    {
+     "source": "B_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/24_Faderfox-EC4-2048x1205.jpg",
+     "shows": "shape and colour",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20top%20view%20white%20large.jpg",
+     "shows": "place and width",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    },
+    {
+     "source": "USED_TOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3a7dd19f-878e-4741-89b3-e1e0136f1131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "colour in daylight",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2445370911-faderfox-ec4-zgan-inclusief-originele-doos-en-garantie"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20side%20view%20large.jpg",
+     "shows": "height",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    }
+   ],
+   "build": ["Flat disc with a small bevel, no print on it."],
+   "unknown": ["switch under it"],
+   "used_for": ["key.shift"]
+  },
+  {
+   "id": "key_blue",
+   "name": "Function key, blue",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.0, "c": "photo", "src": "TOP", "tol": 0.08, "how": "all seven 9.00 to 9.12"},
+    "h": {"v": 1.57, "c": "photo", "src": "B_RIGHT", "tol": 0.12, "how": "above the panel"}
+   },
+   "dims": {
+    "opening_dia": {"v": 9.5, "c": "photo", "src": "B_KNOBS", "tol": 0.25, "how": "hole in the plate"},
+    "top_bevel": {"v": 0.2, "c": "photo", "src": "B_KNOBS", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0.01, -2.0], [4.5, -2.0], [4.5, 1.37], [4.3, 1.57], [0.01, 1.57]],
+    "c": "photo",
+    "src": "B_RIGHT+TOP",
+    "tol": 0.12,
+    "base": "2 mm below the panel"
+   },
+   "look": {"type": "button", "style": "round", "cap_color": "#2f86d6"},
+   "material": "plastic, dyed through (est)",
+   "colour": "#2f86d6",
+   "finish": "matt, fine grain, flat top",
+   "detail": ["Func."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small push switch"}},
+   "references": [
+    {
+     "source": "B_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/24_Faderfox-EC4-2048x1205.jpg",
+     "shows": "shape and colour",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20top%20view%20white%20large.jpg",
+     "shows": "place and width",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    },
+    {
+     "source": "USED_TOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3a7dd19f-878e-4741-89b3-e1e0136f1131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "colour in daylight",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2445370911-faderfox-ec4-zgan-inclusief-originele-doos-en-garantie"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20side%20view%20large.jpg",
+     "shows": "height",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    }
+   ],
+   "build": ["Flat disc with a small bevel, no print on it."],
+   "unknown": ["switch under it"],
+   "used_for": ["key.func"]
+  },
+  {
+   "id": "led_red",
+   "name": "LED, red",
+   "kind": "led",
+   "count": 2,
+   "size": {"dia": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0.2}, "h": {"v": 1.1, "c": "photo", "src": "ANGLE", "tol": 0.25, "how": "round top above the panel"}},
+   "dims": {"opening_dia": {"v": 3.1, "c": "photo", "src": "TOP", "tol": 0.2}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0.01, -1.0], [1.5, -1.0], [1.5, 0.0], [1.449, 0.285], [1.299, 0.55], [1.061, 0.778], [0.75, 0.953], [0.388, 1.063], [0.01, 1.1]],
+    "c": "photo",
+    "src": "TOP+ANGLE",
+    "tol": 0.25,
+    "base": "1 mm below the panel"
+   },
+   "look": {"type": "led", "color": "#ff2a1c"},
+   "material": "LED, 3 mm, tinted lens",
+   "colour": "#7d1415",
+   "finish": "clear and glossy when off",
+   "light": {"colour": "#ff2a1c", "where": "the whole dome"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20top%20view%20white%20large.jpg",
+     "shows": "place and width",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    },
+    {
+     "source": "B_SETUP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/10_Faderfox-EC4-2048x1205.jpg",
+     "shows": "one of them lit",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "USED_TOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3a7dd19f-878e-4741-89b3-e1e0136f1131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "off, in daylight",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2445370911-faderfox-ec4-zgan-inclusief-originele-doos-en-garantie"
+    }
+   ],
+   "build": ["A 3 mm LED that looks out of the plate with its dome."],
+   "used_for": ["led.setup", "led.group"]
+  },
+  {
+   "id": "led_green",
+   "name": "LED, green",
+   "kind": "led",
+   "count": 3,
+   "size": {"dia": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0.2}, "h": {"v": 1.1, "c": "photo", "src": "ANGLE", "tol": 0.25, "how": "round top above the panel"}},
+   "dims": {"opening_dia": {"v": 3.1, "c": "photo", "src": "TOP", "tol": 0.2}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0.01, -1.0], [1.5, -1.0], [1.5, 0.0], [1.449, 0.285], [1.299, 0.55], [1.061, 0.778], [0.75, 0.953], [0.388, 1.063], [0.01, 1.1]],
+    "c": "photo",
+    "src": "TOP+ANGLE",
+    "tol": 0.25,
+    "base": "1 mm below the panel"
+   },
+   "look": {"type": "led", "color": "#8dff1e"},
+   "material": "LED, 3 mm, tinted lens",
+   "colour": "#2f5a33",
+   "finish": "clear and glossy when off",
+   "light": {"colour": "#8dff1e", "where": "the whole dome"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20top%20view%20white%20large.jpg",
+     "shows": "place and width",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    },
+    {
+     "source": "B_SETUP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/10_Faderfox-EC4-2048x1205.jpg",
+     "shows": "one of them lit",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "USED_TOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3a7dd19f-878e-4741-89b3-e1e0136f1131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "off, in daylight",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2445370911-faderfox-ec4-zgan-inclusief-originele-doos-en-garantie"
+    }
+   ],
+   "build": ["A 3 mm LED that looks out of the plate with its dome."],
+   "used_for": ["led.name", "led.bar", "led.num"]
+  },
+  {
+   "id": "display",
+   "name": "OLED character display, 4 x 20",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 49.4, "c": "photo", "src": "TOP", "tol": 0.15, "how": "window in the plate"},
+    "d": {"v": 19.8, "c": "photo", "src": "TOP", "tol": 0.15, "how": "window in the plate, along the panel"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "the glass itself is not seen from the side"}
+   },
+   "dims": {
+    "opening_w": {"v": 49.4, "c": "photo", "src": "TOP", "tol": 0.15},
+    "opening_d": {"v": 19.8, "c": "photo", "src": "TOP", "tol": 0.15},
+    "corner_r": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.2},
+    "glass_below_panel": {"v": 1.5, "c": "est", "src": null, "tol": 0.8, "how": "the glass lies under the plate"},
+    "char_pitch_x": {"v": 2.37, "c": "photo", "src": "TOP", "tol": 0.02},
+    "char_pitch_y": {"v": 4.24, "c": "photo", "src": "TOP", "tol": 0.03},
+    "char_w": {"v": 2.19, "c": "photo", "src": "TOP", "tol": 0.05, "how": "5 dots"},
+    "char_h": {"v": 3.92, "c": "photo", "src": "TOP", "tol": 0.08, "how": "7 dots"},
+    "rows": 4,
+    "columns": 20
+   },
+   "look": {"type": "display", "style": "oled", "accent": "#ffd31a", "screen_color": "#0b0a08", "text_color": "#ffd31a"},
+   "material": "glass, black behind it",
+   "colour": "#0b0a08",
+   "finish": "glossy glass, a little darker field round the characters",
+   "detail": ["In normal use it shows 16 names or values in four rows of four, in the order of the 16 knobs."],
+   "light": {"colour": "#ffd31a", "where": "characters of 5 x 7 dots on black"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.faderfox.de/pictures/EC4%20pictures.zip#EC4%20top%20view%20white%20large.jpg",
+     "shows": "lit, values",
+     "found_on": "https://www.faderfox.de/ec4.html"
+    },
+    {
+     "source": "B_SETUP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/10_Faderfox-EC4-2048x1205.jpg",
+     "shows": "lit, setup page",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "B_BARS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/11_Faderfox-EC4-2048x1205.jpg",
+     "shows": "lit, bars",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "USED_TOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/3a7dd19f-878e-4741-89b3-e1e0136f1131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "off",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2445370911-faderfox-ec4-zgan-inclusief-originele-doos-en-garantie"
+    }
+   ],
+   "build": ["A black glass under the window with 4 x 20 characters of yellow light."],
+   "unknown": ["maker and type of the display", "exact depth of the glass below the panel"],
+   "used_for": ["display"]
+  },
+  {
+   "id": "usb_cable",
+   "name": "USB cable, type A to angled type B",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "dia": {"v": 4.0, "c": "est", "src": null, "tol": 0.7, "how": "usual USB cable"},
+    "h": {"v": 1500.0, "c": "est", "src": null, "tol": 700, "how": "length is not written anywhere"}
+   },
+   "profile": {"kind": "path", "path": [[0, 0, 0], [0, 0, 60]], "dia": 4.0, "c": "est", "src": "USED_CABLES", "tol": 1},
+   "look": {"type": "other"},
+   "material": "PVC",
+   "colour": "#161616",
+   "finish": "black, satin",
+   "detail": ["The B plug is angled, so that the cable leaves downward through the notch of the leg."],
+   "references": [
+    {
+     "source": "B_CORNER_R",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/17_Faderfox-EC4-2048x1205.jpg",
+     "shows": "its plug in the socket",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "USED_CABLES",
+     "url": "https://rvb-img.reverb.com/i/s--9VOi1oLY--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/95381e74-3b8b-493a-bdf3-67e874f4f327.jpg",
+     "shows": "whole cable",
+     "found_on": "https://reverb.com/item/102151667-faderfox-ec4-2021-black"
+    },
+    {"source": "MAN2", "url": "https://www.faderfox.de/PDF/EC4%20Manual%20V03.PDF", "shows": "supplied", "found_on": "https://www.faderfox.de/ec4.html", "pdf_page": 2}
+   ],
+   "build": ["Only needed for a picture of the box."],
+   "unknown": ["length"],
+   "used_for": ["usb_cable"]
+  },
+  {
+   "id": "midi_adapter",
+   "name": "MIDI adapter cable, angled 3.5 mm plug to 5-pin DIN socket",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "dia": {"v": 3.5, "c": "est", "src": null, "tol": 0.7, "how": "thin round cable"},
+    "h": {"v": 200.0, "c": "est", "src": null, "tol": 100, "how": "short adapter; length is not written anywhere"}
+   },
+   "profile": {"kind": "path", "path": [[0, 0, 0], [0, 0, 60]], "dia": 3.5, "c": "est", "src": "SC4_DIN", "tol": 1},
+   "look": {"type": "other"},
+   "material": "PVC",
+   "colour": "#151515",
+   "finish": "black, satin",
+   "references": [
+    {
+     "source": "SC4_DIN",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/01/faderfox_sc4_pc4_IMG_5741.jpg",
+     "shows": "whole adapter",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-micromodul-sc4-und-pc4-test/"
+    },
+    {
+     "source": "B_CORNER_L",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2020/04/16_Faderfox-EC4-2048x1205.jpg",
+     "shows": "plugged in",
+     "found_on": "https://www.bonedo.de/artikel/faderfox-ec4-test/"
+    },
+    {
+     "source": "MAN2",
+     "url": "https://www.faderfox.de/PDF/EC4%20Manual%20V03.PDF",
+     "shows": "supplied, TRS type B",
+     "found_on": "https://www.faderfox.de/ec4.html",
+     "pdf_page": 2
+    }
+   ],
+   "build": ["Only needed for a picture of the box."],
+   "unknown": ["length"],
+   "used_for": ["midi_adapter"]
+  }
+ ]
+}

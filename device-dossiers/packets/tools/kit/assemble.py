@@ -27,6 +27,7 @@ import bpy
 import bmesh  # only there once bpy is loaded
 import numpy as np
 from mathutils import Matrix, Vector
+from mathutils.geometry import delaunay_2d_cdt
 from PIL import Image, ImageDraw, ImageFile, ImageFont
 
 ImageFile.LOAD_TRUNCATED_IMAGES = True  # some shops send pictures whose last bytes are missing; they still show everything
@@ -218,6 +219,53 @@ def stepped(w, d, r, inset):
     return stack([[(x, y, z) for x, y in rounded(w - 2 * i, d - 2 * i, r - i, full=True)] for i, z in inset])
 
 
+def filled(name, outline, holes, h, data, islands=False):
+    """data, or when Blender's own filling of the outline lost or added a field, the same plate from a triangulation: what lies
+    inside the outline and in none of the holes, from -h / 2 to h / 2. islands: a ring outside of the outline, or inside of a
+    hole, is a field of its own, as in Blender"""
+    points, edges = [], []
+    for ring in [outline] + list(holes):
+        ring = [tuple(q[:2]) for q in ring]
+        ring = ring[:-1] if ring[0] == ring[-1] else ring
+        edges += [(len(points) + k, len(points) + (k + 1) % len(ring)) for k in range(len(ring))]
+        points += [Vector(q) for q in ring]
+    spots, _, faces = delaunay_2d_cdt(points, edges, [], 0, 1e-5)[:3]
+
+    def within(x, y, ring):
+        odd, (a, b) = False, ring[-1][:2]
+        for c, d in (q[:2] for q in ring):
+            if (b > y) != (d > y) and x < (c - a) * (y - b) / (d - b) + a:
+                odd = not odd
+            a, b = c, d
+        return odd
+
+    spans = [(min(q[0] for q in r), min(q[1] for q in r), max(q[0] for q in r), max(q[1] for q in r), r) for r in holes]
+    keep, area = [], 0.0
+    for face in faces:
+        a, b, c = (spots[k] for k in face)
+        x, y = (a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3
+        hits = sum(x0 < x < x1 and y0 < y < y1 and within(x, y, r) for x0, y0, x1, y1, r in spans)
+        if (within(x, y, outline) + hits) % 2 if islands else within(x, y, outline) and not hits:
+            twice = (b - a).cross(c - a)
+            keep.append(tuple(face) if twice > 0 else tuple(reversed(face)))
+            area += abs(twice) / 2
+    now = sum(q.area for q in data.polygons if q.normal.z > 0.9)
+    if abs(now - area) < 0.002 * area:
+        return data
+    print(f"filled again {name}: {now:.0f} instead of {area:.0f} mm2")
+    n, sides = len(spots), {(q[k], q[(k + 1) % 3]) for q in keep for k in range(3)}
+    solid_faces = [tuple(k + n for k in q) for q in keep] + [tuple(reversed(q)) for q in keep]
+    solid_faces += [(a, b, b + n, a + n) for a, b in sides if (b, a) not in sides]
+    plate = bpy.data.meshes.new(name)
+    plate.from_pydata([(q.x, q.y, z) for z in (-h / 2, h / 2) for q in spots], [], solid_faces)
+    form = bmesh.new()
+    form.from_mesh(plate)
+    bmesh.ops.delete(form, geom=[v for v in form.verts if not v.link_faces], context="VERTS")
+    form.to_mesh(plate)
+    form.free()
+    return plate
+
+
 def plan(outline, holes, h, z0=0.0):
     """an outline seen from above (x right, y toward the player), pulled up, with holes"""
     curve = bpy.data.curves.new("plan", "CURVE")
@@ -234,6 +282,7 @@ def plan(outline, holes, h, z0=0.0):
     bpy.context.view_layer.update()
     data = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     bpy.data.objects.remove(o)
+    data = filled("plan", [(x, -y) for x, y in outline], [[(q[0], -q[1]) for q in ring] for ring in holes or []], h, data, True)
     whole = bmesh.new()
     whole.from_mesh(data)
     bmesh.ops.remove_doubles(whole, verts=whole.verts, dist=1e-4)
@@ -344,15 +393,64 @@ def add(name, data, matrix=None, parent=None):
 
 
 def both(name, one, two, mat, base=None, how="INTERSECT"):
-    """INTERSECT: the body two outlines share, a cap seen from the front and the side. DIFFERENCE: base without two."""
-    a, b = add(name + " a", base or mesh(name, one, mat)), add(name + " b", mesh(name + " b", two, mat))
-    cut = a.modifiers.new("cut", "BOOLEAN")
-    cut.operation, cut.object, cut.solver = how, b, "EXACT"
-    bpy.context.view_layer.update()
-    result = bpy.data.meshes.new_from_object(a.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    """INTERSECT: the body two outlines share, a cap seen from the front and the side. DIFFERENCE: base without two.
+    Faces that lie exactly in each other can make Blender leave the cutter in the result: then it is bigger than the body, and
+    the cutter is moved by a few micrometres and used again. The same when more is gone than the cutter could take."""
+    base, reach = base or mesh(name, one, mat), lambda m: [f(v.co[k] for v in m.vertices) for k in range(3) for f in (min, max)]
+    whole = reach(base) if base.vertices else []
+
+    def volume(m):
+        form = bmesh.new()
+        form.from_mesh(m)
+        form.normal_update()
+        v = abs(form.calc_volume(signed=True))
+        form.free()
+        return v
+
+    body, most = (volume(base), volume(mesh(name + " size", two, mat))) if how == "DIFFERENCE" and whole else (0, 0)
+    best, least = None, None
+    for nudge, closed, solver in (
+        (0.0, False, 0),
+        (0.0, True, 0),
+        (0.002, True, 0),
+        (-0.003, True, 0),
+        (0.0, True, 1),
+        (0.0, True, 2),
+    ):
+        a, b = add(name + " a", base.copy()), add(name + " b", mesh(name + " b", two, mat))
+        b.location = (nudge, 0.7 * nudge, -0.4 * nudge)
+        if closed:  # points that lie on each other become one, so that the body has no open seam
+            for o in (a, b):
+                form = bmesh.new()
+                form.from_mesh(o.data)
+                bmesh.ops.remove_doubles(form, verts=form.verts, dist=0.0005)
+                bmesh.ops.recalc_face_normals(form, faces=form.faces)
+                form.to_mesh(o.data)
+                form.free()
+        cut = a.modifiers.new("cut", "BOOLEAN")
+        cut.operation, cut.object = how, b
+        kinds = [q.identifier for q in cut.bl_rna.properties["solver"].enum_items]
+        cut.solver = ["EXACT", *[q for q in ("MANIFOLD", "FLOAT", "FAST") if q in kinds], "EXACT"][solver]
+        bpy.context.view_layer.update()
+        result = bpy.data.meshes.new_from_object(a.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        for o in (a, b):
+            bpy.data.objects.remove(o)
+        gone = how == "DIFFERENCE" and whole and not result.vertices
+        grown = (
+            gone or result.vertices and whole and any((q - p) * s > 0.01 for p, q, s in zip(whole, reach(result), (-1, 1) * 3))
+        )
+        # a cut takes away no more than the cutter and adds nothing: how far the result is outside of that
+        now = volume(result) if body else 0
+        off = max(now - body, body - most - now, 0) if body else 0
+        score = (bool(grown), off if off > 0.002 * body + 0.01 else 0)
+        if best is None or score < least:
+            best, least = result, score
+        if score == (False, 0):
+            break
+    result = best
+    if least != (False, 0):
+        print(f"UNSURE CUT {name}: {least}")
     result.name = name
-    for o in (a, b):
-        bpy.data.objects.remove(o)
     return result
 
 
@@ -717,6 +815,7 @@ def cover(item, p, holes, dossier, art, W, D):
     bpy.context.view_layer.update()
     data = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     bpy.data.objects.remove(o)
+    data = filled(p["id"], [(x + cx, y + cy) for x, y in rounded(wide, deep, corner or 0.5)], inside, h, data)
     data.transform(Matrix.Translation((0, 0, h / 2)))
     while data.uv_layers:
         data.uv_layers.remove(data.uv_layers[0])

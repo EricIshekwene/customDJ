@@ -1,0 +1,3143 @@
+{
+ "schema": "parts/2.0",
+ "id": "behringer-djx900usb",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Case: folded sheet with rear, front, ends and floor",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 312.0, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "right end of the case - left end of the case"},
+    "d": {"v": 355.3, "c": "photo", "src": "T_FRONT+T_BACK", "tol": 0.3, "how": "front wall - rear wall, set back under the plate"},
+    "h": {
+     "v": 79.82,
+     "c": "photo",
+     "src": "T_FRONT+T_FX",
+     "tol": 0.4,
+     "how": "four real photos and three renders solved together: plate at this height - thickness of the raw plate edge - lower edge of the case on the solved front and angled photos"
+    }
+   },
+   "dims": {
+    "sheet": {"v": 1.2, "c": "est", "src": null, "tol": 0.3, "how": "usual steel sheet of a mixer this size; the edges seen are 1.0 to 1.2 mm"},
+    "bend_r": {"v": 0.8, "c": "photo", "src": "T_FX", "tol": 0.3, "how": "round of the lower front edge"},
+    "seam_w": {"v": 0.65, "c": "photo", "src": "T_REAR", "tol": 0.15, "how": "dark joint between end sheet and wall, front and rear"},
+    "seam_from_edge": {"v": 0.9, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "end sheet seen edge on"},
+    "seam_z0": {"v": 13.6, "c": "photo", "src": "T_REAR", "tol": 0.4, "how": "the joint starts here, above the desk"},
+    "seam_z1": {"v": 77.0, "c": "photo", "src": "T_REAR", "tol": 0.4, "how": "and ends here"},
+    "socket_hole_dia": {"v": 11.5, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "hole in the wall round a phono socket"},
+    "key_hole_w": {"v": 9.65, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "hole round a PHONO/LINE key"},
+    "key_hole_h": {"v": 5.9, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "same"},
+    "long_well_w": {"v": 228.0, "c": "photo", "src": "T_BOTTOM", "tol": 0.8, "how": "long recess in the floor, outer edge"},
+    "long_well_d": {"v": 26.4, "c": "photo", "src": "T_BOTTOM", "tol": 0.8, "how": "same"},
+    "square_well_w": {"v": 70.3, "c": "photo", "src": "T_BOTTOM", "tol": 0.8, "how": "second recess, outer edge"},
+    "square_well_d": {"v": 92.4, "c": "photo", "src": "T_BOTTOM", "tol": 0.8, "how": "same"},
+    "well_depth": {"v": 1.5, "c": "est", "src": null, "tol": 0.7, "how": "pressed into the sheet; the shadow shows the way but not the depth"},
+    "dimple_dia": {"v": 17.9, "c": "photo", "src": "T_BOTTOM", "tol": 0.8, "how": "round dimple, outer edge"},
+    "weld_mark_dia": {"v": 3.0, "c": "photo", "src": "T_ANGLE1", "tol": 0.8, "how": "round marks on the end walls, laid flat with the solved cameras"},
+    "rivet_hole_dia": {"v": 3.4, "c": "photo", "src": "T_BOTTOM", "tol": 0.5, "how": "three small round holes in the long recess"}
+   },
+   "profile": {
+    "what": "open box of sheet with rounded bends, seams, socket holes in the rear wall and pressed recesses in the floor; heights from the lower face of the floor",
+    "c": "photo",
+    "src": "T_REAR",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0.8, 0], [0.23, 0.23], [0, 0.8], [0, 79.82]], "w": 312.0, "d": 355.3, "r": 0.9},
+     {"box": [309.6, 352.9, 100], "at": [0, 0, 1.2], "r": 0.4, "cut": true},
+     {"inset": [[0, 0.6], [0, 3.0]], "w": 232.5, "d": 31.0, "r": 14, "at": [11.25, -138.25, 0]},
+     {"inset": [[0, 0.6], [0, 3.0]], "w": 74.5, "d": 97.0, "r": 10, "at": [108.25, -69.75, 0]},
+     {"cyl": [21, 3.0], "at": [55.1, -83.45, 0]},
+     {"inset": [[-0.02, -0.1], [0, 0], [2.7, 1.5]], "w": 228.0, "d": 26.4, "r": 13, "at": [11.3, -138.15, 0], "cut": true},
+     {"inset": [[-0.02, -0.1], [0, 0], [4.0, 1.5]], "w": 70.3, "d": 92.4, "r": 9.5, "at": [108.25, -69.75, 0], "cut": true},
+     {"rz": [[0, -0.1], [8.9, -0.1], [8.9, 0], [7.85, 1.0], [5.2, 1.5], [0, 1.5]], "at": [55.1, -83.45, 0], "cut": true},
+     {"cyl": [3.4, 6], "at": [86.7, -133.55, -1], "cut": true},
+     {"cyl": [3.4, 6], "at": [63.8, -133.55, -1], "cut": true},
+     {"cyl": [3.4, 6], "at": [40.8, -133.55, -1], "cut": true},
+     {"box": [0.65, 2.2, 63.4], "at": [-154.8, -177.65, 8.2], "cut": true},
+     {"box": [0.65, 2.2, 63.4], "at": [-154.8, 177.65, 8.2], "cut": true},
+     {"box": [0.65, 2.2, 63.4], "at": [154.85, -177.65, 8.2], "cut": true},
+     {"box": [0.65, 2.2, 63.4], "at": [154.85, 177.65, 8.2], "cut": true},
+     {"box": [2.55, 4, 1.2], "at": [146.6, -177.65, 79.12], "cut": true},
+     {"box": [2.55, 4, 1.2], "at": [-146.55, -177.65, 79.12], "cut": true},
+     {"ball": 8, "at": [-159.71, -165.75, 62.6], "cut": true},
+     {"ball": 8, "at": [-159.71, -166.25, 32.1], "cut": true},
+     {"ball": 8, "at": [-159.71, 167.75, 64.1], "cut": true},
+     {"ball": 8, "at": [-159.71, 167.25, 33.1], "cut": true},
+     {"ball": 8, "at": [159.71, -166.75, 60.1], "cut": true},
+     {"ball": 8, "at": [159.71, -167.25, 30.1], "cut": true},
+     {"ball": 8, "at": [159.71, 166.75, 34.6], "cut": true},
+     {"box": [9.4, 8.6, 8], "at": [-132.45, -174.65, 38.7], "axis": [0, -1, 0], "cut": true},
+     {"box": [27, 30, 8], "at": [124.5, -174.65, 25.1], "axis": [0, -1, 0], "cut": true},
+     {"box": [18.4, 12.4, 8], "at": [124.5, -174.65, 57.05], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [95.3, -174.65, 52.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [95.3, -174.65, 38.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [81.4, -174.65, 52.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [81.4, -174.65, 38.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [67.4, -174.65, 52.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [67.4, -174.65, 38.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [47.1, -174.65, 52.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [47.1, -174.65, 38.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [33.1, -174.65, 52.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [33.1, -174.65, 38.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [12.8, -174.65, 52.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [12.8, -174.65, 38.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [-1.3, -174.65, 52.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [-1.3, -174.65, 38.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [-21.6, -174.65, 52.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [-21.6, -174.65, 38.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [-35.5, -174.65, 52.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [-35.5, -174.65, 38.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [-55.9, -174.65, 52.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [-55.9, -174.65, 38.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [-69.8, -174.65, 52.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [-69.8, -174.65, 38.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [-90.2, -174.65, 52.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [-90.2, -174.65, 38.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [-104.03, -174.65, 52.0], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.5, 8], "at": [-104.03, -174.65, 38.0], "axis": [0, -1, 0], "cut": true},
+     {"box": [9.65, 5.9, 8], "at": [-1.18, -174.65, 24.05], "axis": [0, -1, 0], "cut": true},
+     {"box": [9.65, 5.9, 8], "at": [-35.48, -174.65, 24.05], "axis": [0, -1, 0], "cut": true},
+     {"box": [9.65, 5.9, 8], "at": [-69.76, -174.65, 24.05], "axis": [0, -1, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "sheet metal, painted",
+   "colour": "#1a1b1d",
+   "finish": "black, smooth satin coat",
+   "detail": [
+    "The plate stands over the case on all sides: 11.6 mm at the rear, 3.9 mm at the front, 4.0 mm at the ends.",
+    "End sheets and walls meet in an upright joint 0.65 mm wide, 0.9 mm in from each end, on the front and on the rear.",
+    "The floor has a long recess with round ends, a rounded square recess and a round dimple, all pressed inward.",
+    "Three small round holes lie in the long recess at x 200.8, 223.8 and 246.7; something bright is seen in them.",
+    "The front and both end walls carry no print and no controls.",
+    "Each end wall shows four shallow round marks of about 3 mm (spot welds under the paint): left at y/z 23.5/68, 23/37.5, 357/69.5 and 356.5/38.5; right at 22.5/65.5, 22/35.5 and 356/40, the fourth one is hidden by the plate on every picture."
+   ],
+   "references": [
+    {
+     "source": "T_FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819346.jpg",
+     "shows": "front wall, joints and the plate over it",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819396.jpg",
+     "shows": "rear wall with holes and joints",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_25/259424/13819376_800.jpg",
+     "shows": "floor with recesses, feet and screws",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "MK_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7d248859-da51-4de3-a5e8-9b81558b1b81?rule=ecg_mp_eps$_87.jpg",
+     "shows": "rear wall of a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://cdn-media.empowertribe.com/8606b1bb32964f6883c8f5233d283a88/Image_BE_0701-ABC_DJX900USB_Left_XL.png",
+     "shows": "left end wall",
+     "found_on": "https://www.behringer.com/en/products/0701-ABC"
+    }
+   ],
+   "build": [
+    "Box with 0.8 mm round bends, open on top.",
+    "Cut the upright joints into front and rear wall.",
+    "Cut 26 round holes for the phono sockets and three for the PHONO/LINE keys.",
+    "Press the three recesses into the floor."
+   ],
+   "unknown": ["sheet thickness", "depth of the recesses in the floor", "what sits behind the three small holes", "inside: boards and wiring, no open unit was found"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "face_plate",
+   "name": "Face plate (top cover)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 320.0, "c": "pub", "src": "Q15"},
+    "d": {"v": 370.8, "c": "drw", "src": "Q1", "tol": 0.15, "how": "F0.h"},
+    "h": {"v": 2.48, "c": "photo", "src": "T_FX", "tol": 0.2, "how": "thickness of the raw plate edge"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.25, "c": "drw", "src": "Q1", "tol": 0.2, "how": "F0.r"},
+    "overhang_rear": {"v": 11.6, "c": "photo", "src": "T_BACK", "tol": 0.3, "how": "rear wall, set back under the plate"},
+    "overhang_front": {"v": 3.9, "c": "photo", "src": "Q1+T_FRONT", "tol": 0.3, "how": "F0.h - front wall"},
+    "overhang_side": {"v": 4.0, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "left end of the case"}
+   },
+   "look": {"type": "plate"},
+   "material": "sheet metal",
+   "colour": "#1d1d21",
+   "finish": "black, hairlines run from rear to front, semi gloss; screen print in white, dark grey lines and blue-grey fields",
+   "detail": [
+    "The cut edge is raw: rough, lighter grey, with fine tear marks (close-up of the front right corner).",
+    "The hairlines run along the depth of the unit and give long soft highlights; they also shine through the printed grey fields.",
+    "Edge of the upper face only slightly broken, about 0.2 mm.",
+    "Both side edges stand out 0.15 to 0.2 mm over about 8 mm at y 174: two cuts meet there.",
+    "First units of 2011 have green-grey fields."
+   ],
+   "references": [
+    {
+     "source": "Q1",
+     "url": "https://cdn-media.empowertribe.com/5b8cd0c4813e4358ba8b7bd323d3ad1f/DJX900USB_DJX750_QSG_WW.pdf",
+     "shows": "outline and every opening, true to scale",
+     "found_on": "https://www.behringer.com/en/products/0701-ABC",
+     "pdf_page": 1
+    },
+    {
+     "source": "T_FX",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819371.jpg",
+     "shows": "brushing and raw edge close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "whole plate from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "MK_TOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/06c80c7b-7235-4970-af63-3ad736371701?rule=ecg_mp_eps$_87.jpg",
+     "shows": "brushing of a used unit in side light",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    }
+   ],
+   "build": ["Flat plate with 3.25 mm corners.", "Cut one opening for each control.", "Anisotropic roughness along the depth.", "Print as one layer."],
+   "unknown": ["steel or aluminium"],
+   "used_for": ["plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 13.15, "c": "photo", "src": "T_BOTTOM", "tol": 0.6, "how": "side of the square foot at its root"},
+    "d": {"v": 13.15, "c": "photo", "src": "T_BOTTOM", "tol": 0.6, "how": "as deep as wide"},
+    "h": {"v": 5.4, "c": "photo", "src": "T_FRONT", "tol": 0.4, "how": "lower edge of the case on the solved front and angled photos"}
+   },
+   "dims": {
+    "sole_w": {"v": 8.05, "c": "photo", "src": "T_BOTTOM", "tol": 0.6, "how": "side of the flat sole"},
+    "straight_h": {"v": 1.55, "c": "photo", "src": "T_FRONT", "tol": 0.4, "how": "upright part under the case"}
+   },
+   "profile": {
+    "what": "square block that tapers to the desk; heights from the desk",
+    "c": "photo",
+    "src": "T_BOTTOM",
+    "tol": 0.6,
+    "inset": [[2.55, 0], [0.9, 2.6], [0, 3.85], [0, 5.4]]
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0e0e0f",
+   "finish": "matt",
+   "detail": ["A dark square edge 16.4 mm wide surrounds each foot on the photo from below: a shadow or a shallow seat."],
+   "references": [
+    {
+     "source": "T_BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_25/259424/13819376_800.jpg",
+     "shows": "four feet from below",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819346.jpg",
+     "shows": "feet under the front edge",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "GC_REAR",
+     "url": "https://media.guitarcenter.com/is/image/MMGS7/H79227000000000-05-600x600.jpg",
+     "shows": "feet from behind",
+     "found_on": "https://www.guitarcenter.com/Behringer/DJX900USB-Pro-Mixer-1322503211517.gc"
+    }
+   ],
+   "build": ["Square block 13.15 mm.", "Taper it to 8 mm at the desk."],
+   "unknown": ["whether it is glued, screwed or pushed in"],
+   "used_for": ["case.foot_1", "case.foot_2", "case.foot_3", "case.foot_4"]
+  },
+  {
+   "id": "plate_screw",
+   "name": "Countersunk screw of the face plate",
+   "kind": "screw",
+   "count": 19,
+   "size": {
+    "dia": {"v": 5.86, "c": "photo", "src": "T_TOP", "tol": 0.1, "how": "mean of 19 heads"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.2, "how": "head of a 3 mm countersunk screw (ISO 7046: 1.65)"}
+   },
+   "dims": {
+    "opening_dia": {"v": 6.4, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "edge of the countersink"},
+    "recess_w": {"v": 3.3, "c": "photo", "src": "T_FX", "tol": 0.3, "how": "Phillips cross, tip to tip"}
+   },
+   "profile": {
+    "what": "flat head flush with the plate, in its cone; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "T_TOP",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, -2.4], [3.3, -2.4], [3.3, 0], [3.2, 0], [1.7, -1.5], [0, -1.5]], "colour": "#26272a"},
+     {"rz": [[0, -1.6], [1.5, -1.6], [2.86, -0.15], [2.93, -0.04], [2.8, 0], [0, 0]], "colour": "#17181a", "metal": true},
+     {"box": [3.3, 0.8, 2.1], "at": [0, 0, -1.1], "cut": true, "turn": 45},
+     {"box": [3.3, 0.8, 2.1], "at": [0, 0, -1.1], "cut": true, "turn": 135}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#17181a",
+   "finish": "black, glossy",
+   "references": [
+    {
+     "source": "T_FX",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819371.jpg",
+     "shows": "three screws close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "all 19 from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_FXON",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/FX_on-1024x617.jpg",
+     "shows": "screws in the front right corner",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    }
+   ],
+   "build": ["Cone and flat head flush with the plate.", "Phillips cross, turned at will."],
+   "unknown": ["thread (3 mm by its head)"],
+   "standard_part": "screw_countersunk_phillips_iso7046",
+   "used_for": [
+    "plate.screw_1",
+    "plate.screw_2",
+    "plate.screw_3",
+    "plate.screw_4",
+    "plate.screw_5",
+    "plate.screw_6",
+    "plate.screw_7",
+    "plate.screw_8",
+    "plate.screw_9",
+    "plate.screw_10",
+    "plate.screw_11",
+    "plate.screw_12",
+    "plate.screw_13",
+    "plate.screw_14",
+    "plate.screw_15",
+    "plate.screw_16",
+    "plate.screw_17",
+    "plate.screw_18",
+    "plate.screw_19"
+   ]
+  },
+  {
+   "id": "xlr_screw",
+   "name": "Screw of the microphone socket",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 5.3, "c": "photo", "src": "T_KNOBS", "tol": 0.2, "how": "round black head"},
+    "h": {"v": 2.05, "c": "photo", "src": "T_FRONT", "tol": 0.25, "how": "height above the plate, four photos"}
+   },
+   "dims": {"recess_w": {"v": 3.0, "c": "photo", "src": "T_ANGLE1", "tol": 0.3, "how": "Phillips cross"}},
+   "profile": {
+    "what": "pan head",
+    "c": "photo",
+    "src": "T_FRONT",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[0, 0], [2.62, 0], [2.65, 0.3], [2.6, 0.95], [2.35, 1.5], [1.8, 1.9], [1.0, 2.05], [0, 2.05]], "colour": "#121314", "metal": true},
+     {"box": [3.0, 0.75, 2.3], "at": [0, 0, 0.75], "cut": true, "turn": 45},
+     {"box": [3.0, 0.75, 2.3], "at": [0, 0, 0.75], "cut": true, "turn": 135}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#121314",
+   "finish": "black, glossy",
+   "references": [
+    {
+     "source": "T_ANGLE1",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819356.jpg",
+     "shows": "both heads beside the microphone socket",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_BACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819351.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Pan head on the plate.", "Phillips cross."],
+   "unknown": ["thread"],
+   "standard_part": "screw_pan_phillips_iso7045",
+   "used_for": ["mic.socket_screw_1", "mic.socket_screw_2"]
+  },
+  {
+   "id": "bottom_screw",
+   "name": "Black screw in the floor",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 7.7, "c": "photo", "src": "T_BOTTOM", "tol": 0.7, "how": "black Phillips head"},
+    "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.5, "how": "low head: it does not reach out of the 1.5 mm recess"}
+   },
+   "dims": {"recess_w": {"v": 4.2, "c": "photo", "src": "T_BOTTOM", "tol": 0.6, "how": "cross"}},
+   "profile": {
+    "what": "low round head",
+    "c": "photo",
+    "src": "T_BOTTOM",
+    "tol": 0.7,
+    "solids": [
+     {"rz": [[0, 0], [3.8, 0], [3.85, 0.4], [3.3, 1.05], [2.0, 1.4], [0, 1.4]], "colour": "#101112", "metal": true},
+     {"box": [4.2, 1.0, 1.9], "at": [0, 0, 0.5], "cut": true, "turn": 45},
+     {"box": [4.2, 1.0, 1.9], "at": [0, 0, 0.5], "cut": true, "turn": 135}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#101112",
+   "finish": "black",
+   "references": [
+    {
+     "source": "T_BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_25/259424/13819376_800.jpg",
+     "shows": "two heads in the square recess",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_FX",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819371.jpg",
+     "shows": "the same kind of cross recess close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Low round head with a cross."],
+   "unknown": ["what it holds (by its place the power supply)"],
+   "used_for": ["case.bottom_screw_1", "case.bottom_screw_2"]
+  },
+  {
+   "id": "bottom_screw_bright",
+   "name": "Bright screw in the dimple of the floor",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.3, "c": "photo", "src": "T_BOTTOM", "tol": 0.7, "how": "bright Phillips head at the bottom of the dimple"},
+    "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.5, "how": "it does not reach out of the dimple"}
+   },
+   "dims": {"recess_w": {"v": 4.4, "c": "photo", "src": "T_BOTTOM", "tol": 0.6, "how": "cross"}},
+   "profile": {
+    "what": "low round head",
+    "c": "photo",
+    "src": "T_BOTTOM",
+    "tol": 0.7,
+    "solids": [
+     {"rz": [[0, 0], [4.1, 0], [4.15, 0.4], [3.6, 1.05], [2.2, 1.4], [0, 1.4]], "colour": "#b9bcbf", "metal": true},
+     {"box": [4.4, 1.0, 1.9], "at": [0, 0, 0.5], "cut": true, "turn": 45},
+     {"box": [4.4, 1.0, 1.9], "at": [0, 0, 0.5], "cut": true, "turn": 135}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, zinc plated",
+   "colour": "#b9bcbf",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "T_BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_25/259424/13819376_800.jpg",
+     "shows": "bright head in the round dimple",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819396.jpg",
+     "shows": "other screws of the case for comparison",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Low round head with a cross."],
+   "unknown": ["what it holds (by its look the earth wire)"],
+   "used_for": ["case.bottom_screw_bright"]
+  },
+  {
+   "id": "knob_gain",
+   "name": "Gain knob, grey",
+   "kind": "knob",
+   "count": 6,
+   "size": {
+    "dia": {"v": 12.6, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "flared foot from above"},
+    "h": {"v": 17.9, "c": "photo", "src": "T_FRONT", "tol": 0.4, "how": "four real photos"},
+    "top_dia": {"v": 8.6, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "flat top"}
+   },
+   "dims": {
+    "foot_dia": {"v": 12.6, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "flared foot from above"},
+    "foot_h": {"v": 1.85, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "upright edge of the foot"},
+    "body_dia_bottom": {"v": 10.5, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "above the foot"},
+    "body_dia_top": {"v": 9.3, "c": "photo", "src": "T_FRONT", "tol": 0.2, "how": "below the top edge"},
+    "underside_above_plate": {"v": 1.1, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "gap under the knob"},
+    "groove_count": {"v": 12.0, "c": "photo", "src": "T_KNOBS", "tol": 0, "how": "grooves counted; one of the 12 places carries the pointer"},
+    "groove_w": {"v": 1.9, "c": "photo", "src": "T_KNOBS", "tol": 0.4, "how": "width at the surface"},
+    "pointer_w": {"v": 0.95, "c": "photo", "src": "T_KNOBS", "tol": 0.15, "how": "white line"}
+   },
+   "profile": {
+    "what": "fluted body on a flared foot; heights from the face of the plate",
+    "c": "photo",
+    "src": "T_FRONT",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 1.1], [6.2, 1.1], [6.3, 1.25], [6.3, 1.85], [6.05, 2.2], [5.3, 3.0], [0, 3.0]], "colour": "#8b9594"},
+     {"rz": [[0, 2.6], [5.3, 2.6], [5.22, 3.4], [4.66, 16.4], [4.52, 17.0], [4.2, 17.37], [2.4, 17.62], [0, 17.7]], "colour": "#8b9594"},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [2.9, -5.023, 3.9], "axis": [-0.09, 0.156, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [5.023, -2.9, 3.9], "axis": [-0.156, 0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [5.8, -0.0, 3.9], "axis": [-0.18, 0.0, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [5.023, 2.9, 3.9], "axis": [-0.156, -0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [2.9, 5.023, 3.9], "axis": [-0.09, -0.156, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [0.0, 5.8, 3.9], "axis": [-0.0, -0.18, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-2.9, 5.023, 3.9], "axis": [0.09, -0.156, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-5.023, 2.9, 3.9], "axis": [0.156, -0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-5.8, 0.0, 3.9], "axis": [0.18, -0.0, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-5.023, -2.9, 3.9], "axis": [0.156, 0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-2.9, -5.023, 3.9], "axis": [0.09, 0.156, 12.3], "cut": true},
+     {
+      "pts": [
+       [-0.7, 17.4], [-0.7, 18.1], [-4.1, 17.95], [-4.75, 17.4], [-4.95, 16.3], [-5.5, 3.2], [-6.42, 2.0], [-6.42, 1.4], [-5.8, 1.4], [-4.9, 3.2], [-4.4, 16.2], [-4.1, 17.2]
+      ],
+      "d": 0.95,
+      "turn": 90,
+      "colour": "#eef0f1"
+     },
+     {"cyl": [6.2, 8.0], "at": [0, 0, -5.6], "colour": "#1a1a1b"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted skirt", "cap_color": "#8b9594", "body_color": "#8b9594", "ribs": 12, "pointer_color": "#eef0f1"},
+   "material": "plastic",
+   "colour": "#8b9594",
+   "finish": "satin grey with a white line",
+   "detail": [
+    "The white line runs from near the middle over the edge and down the side to the foot; it stands a little proud, most of all at the top edge.",
+    "Used for GAIN of the microphone and channels 1 to 4 and for XPQ LEVEL."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "T_TOP", "tol": 4, "how": "printed end marks at -150 and +150 degrees"}},
+   "mount": "push fit on a 6 mm shaft (est); 1.1 mm of air over the plate",
+   "references": [
+    {
+     "source": "T_KNOBS",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819386.jpg",
+     "shows": "grey knobs close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_ANGLE2",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819361.jpg",
+     "shows": "knobs from the side",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/EQ-1024x617.jpg",
+     "shows": "first unit: the same knobs",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    }
+   ],
+   "build": [
+    "Turn the foot and the body.",
+    "Cut 11 round grooves at 30 degree steps, round at the lower end, running out at the top edge.",
+    "Lay the white line over top and side."
+   ],
+   "unknown": ["shaft bore"],
+   "used_for": ["mic.gain", "mixer.gain_1", "mixer.gain_2", "mixer.gain_3", "mixer.gain_4", "fx.xpq_level"]
+  },
+  {
+   "id": "knob_small",
+   "name": "Microphone EQ knob, black",
+   "kind": "knob",
+   "count": 3,
+   "size": {
+    "dia": {"v": 12.6, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "flared foot from above"},
+    "h": {"v": 17.9, "c": "photo", "src": "T_FRONT", "tol": 0.4, "how": "four real photos"},
+    "top_dia": {"v": 8.6, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "flat top"}
+   },
+   "dims": {
+    "foot_dia": {"v": 12.6, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "flared foot from above"},
+    "foot_h": {"v": 1.85, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "upright edge of the foot"},
+    "body_dia_bottom": {"v": 10.5, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "above the foot"},
+    "body_dia_top": {"v": 9.3, "c": "photo", "src": "T_FRONT", "tol": 0.2, "how": "below the top edge"},
+    "underside_above_plate": {"v": 1.1, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "gap under the knob"},
+    "groove_count": {"v": 12.0, "c": "photo", "src": "T_KNOBS", "tol": 0, "how": "grooves counted; one of the 12 places carries the pointer"},
+    "groove_w": {"v": 1.9, "c": "photo", "src": "T_KNOBS", "tol": 0.4, "how": "width at the surface"},
+    "pointer_w": {"v": 1.1, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "white top of the rib"}
+   },
+   "profile": {
+    "what": "fluted body on a flared foot; heights from the face of the plate",
+    "c": "photo",
+    "src": "T_FRONT",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 1.1], [6.2, 1.1], [6.3, 1.25], [6.3, 1.85], [6.05, 2.2], [5.3, 3.0], [0, 3.0]], "colour": "#131416"},
+     {"rz": [[0, 2.6], [5.3, 2.6], [5.22, 3.4], [4.66, 16.4], [4.52, 17.0], [4.2, 17.37], [2.4, 17.62], [0, 17.7]], "colour": "#131416"},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [2.9, -5.023, 3.9], "axis": [-0.09, 0.156, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [5.023, -2.9, 3.9], "axis": [-0.156, 0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [5.8, -0.0, 3.9], "axis": [-0.18, 0.0, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [5.023, 2.9, 3.9], "axis": [-0.156, -0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [2.9, 5.023, 3.9], "axis": [-0.09, -0.156, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [0.0, 5.8, 3.9], "axis": [-0.0, -0.18, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-2.9, 5.023, 3.9], "axis": [0.09, -0.156, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-5.023, 2.9, 3.9], "axis": [0.156, -0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-5.8, 0.0, 3.9], "axis": [0.18, -0.0, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-5.023, -2.9, 3.9], "axis": [0.156, 0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-2.9, -5.023, 3.9], "axis": [0.09, 0.156, 12.3], "cut": true},
+     {"pts": [[-0.4, 17.4], [-0.4, 18.1], [-3.5, 18.05], [-3.5, 17.2]], "d": 1.1, "turn": 90, "colour": "#eef0f1"},
+     {"pts": [[-3.5, 17.2], [-3.5, 18.05], [-4.35, 17.95], [-4.85, 17.45], [-4.95, 16.4], [-4.5, 16.0]], "d": 1.1, "turn": 90, "colour": "#131416"},
+     {"cyl": [6.2, 8.0], "at": [0, 0, -5.6], "colour": "#1a1a1b"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted skirt", "cap_color": "#131416", "body_color": "#131416", "ribs": 12, "pointer_color": "#eef0f1"},
+   "material": "plastic",
+   "colour": "#131416",
+   "finish": "satin black, semi gloss",
+   "detail": ["Same body as the grey gain knob.", "The rib lies on the top only: its upper face is white, its outer end and the side of the knob are black."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "T_TOP", "tol": 4, "how": "printed end marks at -150 and +150 degrees"}},
+   "mount": "push fit on a 6 mm shaft (est); 1.1 mm of air over the plate",
+   "references": [
+    {
+     "source": "T_KNOBS",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819386.jpg",
+     "shows": "three knobs in front, close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_ANGLE1",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819356.jpg",
+     "shows": "from the front left",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": [
+    "Turn the foot and the body.",
+    "Cut 11 round grooves at 30 degree steps, round at the lower end, running out at the top edge.",
+    "Add the rib on the top, white on its upper face only."
+   ],
+   "unknown": ["shaft bore"],
+   "used_for": ["mic.eq_high", "mic.eq_mid", "mic.eq_low"]
+  },
+  {
+   "id": "knob_select",
+   "name": "Selector knob (SOURCE, ASSIGN A, ASSIGN B)",
+   "kind": "knob",
+   "count": 3,
+   "size": {
+    "dia": {"v": 12.6, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "flared foot from above"},
+    "h": {"v": 17.9, "c": "photo", "src": "T_FRONT", "tol": 0.4, "how": "four real photos"},
+    "top_dia": {"v": 8.6, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "flat top"}
+   },
+   "dims": {
+    "foot_dia": {"v": 12.6, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "flared foot from above"},
+    "foot_h": {"v": 1.85, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "upright edge of the foot"},
+    "body_dia_bottom": {"v": 10.5, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "above the foot"},
+    "body_dia_top": {"v": 9.3, "c": "photo", "src": "T_FRONT", "tol": 0.2, "how": "below the top edge"},
+    "underside_above_plate": {"v": 1.1, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "gap under the knob"},
+    "groove_count": {"v": 12.0, "c": "photo", "src": "T_KNOBS", "tol": 0, "how": "grooves counted; one of the 12 places carries the pointer"},
+    "groove_w": {"v": 1.9, "c": "photo", "src": "T_KNOBS", "tol": 0.4, "how": "width at the surface"},
+    "pointer_w": {"v": 1.1, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "white top of the rib"}
+   },
+   "profile": {
+    "what": "fluted body on a flared foot; heights from the face of the plate",
+    "c": "photo",
+    "src": "T_FRONT",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 1.1], [6.2, 1.1], [6.3, 1.25], [6.3, 1.85], [6.05, 2.2], [5.3, 3.0], [0, 3.0]], "colour": "#131416"},
+     {"rz": [[0, 2.6], [5.3, 2.6], [5.22, 3.4], [4.66, 16.4], [4.52, 17.0], [4.2, 17.37], [2.4, 17.62], [0, 17.7]], "colour": "#131416"},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [2.9, -5.023, 3.9], "axis": [-0.09, 0.156, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [5.023, -2.9, 3.9], "axis": [-0.156, 0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [5.8, -0.0, 3.9], "axis": [-0.18, 0.0, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [5.023, 2.9, 3.9], "axis": [-0.156, -0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [2.9, 5.023, 3.9], "axis": [-0.09, -0.156, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [0.0, 5.8, 3.9], "axis": [-0.0, -0.18, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-2.9, 5.023, 3.9], "axis": [0.09, -0.156, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-5.023, 2.9, 3.9], "axis": [0.156, -0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-5.8, 0.0, 3.9], "axis": [0.18, -0.0, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-5.023, -2.9, 3.9], "axis": [0.156, 0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-2.9, -5.023, 3.9], "axis": [0.09, 0.156, 12.3], "cut": true},
+     {"pts": [[-0.4, 17.4], [-0.4, 18.1], [-3.5, 18.05], [-3.5, 17.2]], "d": 1.1, "turn": 90, "colour": "#eef0f1"},
+     {"pts": [[-3.5, 17.2], [-3.5, 18.05], [-4.35, 17.95], [-4.85, 17.45], [-4.95, 16.4], [-4.5, 16.0]], "d": 1.1, "turn": 90, "colour": "#131416"},
+     {"cyl": [6.2, 8.0], "at": [0, 0, -5.6], "colour": "#1a1a1b"}
+    ]
+   },
+   "look": {"type": "rotary_switch", "style": "knob_pointer fluted skirt", "cap_color": "#131416", "body_color": "#131416", "ribs": 12, "pointer_color": "#eef0f1"},
+   "material": "plastic",
+   "colour": "#131416",
+   "finish": "satin black, semi gloss",
+   "detail": ["The same knob as the microphone EQ knobs, on a switch with steps of 30 degrees."],
+   "motion": {
+    "kind": "rotate in steps",
+    "axis": "z",
+    "positions": "6 (SOURCE), 4 (ASSIGN)",
+    "step_deg": {"v": 30.0, "c": "photo", "src": "T_TOP", "tol": 1, "how": "printed marks at 15, 45, 75 degrees"}
+   },
+   "mount": "push fit on a 6 mm shaft (est); 1.1 mm of air over the plate",
+   "references": [
+    {
+     "source": "T_FX",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819371.jpg",
+     "shows": "SOURCE and ASSIGN B close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_FX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/FX-1024x617.jpg",
+     "shows": "first unit: SOURCE knob",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    }
+   ],
+   "build": ["Turn the foot and the body.", "Cut 11 round grooves at 30 degree steps, round at the lower end, running out at the top edge."],
+   "unknown": ["shaft bore"],
+   "same_as": "knob_small",
+   "used_for": ["fx.source", "mixer.xf_assign_a", "mixer.xf_assign_b"]
+  },
+  {
+   "id": "knob_fx",
+   "name": "FX SELECT knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 12.6, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "flared foot from above"},
+    "h": {"v": 17.9, "c": "photo", "src": "T_FRONT", "tol": 0.4, "how": "four real photos"},
+    "top_dia": {"v": 8.6, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "flat top"}
+   },
+   "dims": {
+    "foot_dia": {"v": 12.6, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "flared foot from above"},
+    "foot_h": {"v": 1.85, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "upright edge of the foot"},
+    "body_dia_bottom": {"v": 10.5, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "above the foot"},
+    "body_dia_top": {"v": 9.3, "c": "photo", "src": "T_FRONT", "tol": 0.2, "how": "below the top edge"},
+    "underside_above_plate": {"v": 1.1, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "gap under the knob"},
+    "groove_count": {"v": 12.0, "c": "photo", "src": "T_KNOBS", "tol": 0, "how": "grooves counted; one of the 12 places carries the pointer"},
+    "groove_w": {"v": 1.9, "c": "photo", "src": "T_KNOBS", "tol": 0.4, "how": "width at the surface"}
+   },
+   "profile": {
+    "what": "fluted body on a flared foot; heights from the face of the plate",
+    "c": "photo",
+    "src": "T_FRONT",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 1.1], [6.2, 1.1], [6.3, 1.25], [6.3, 1.85], [6.05, 2.2], [5.3, 3.0], [0, 3.0]], "colour": "#1c1d1f"},
+     {"rz": [[0, 2.6], [5.3, 2.6], [5.22, 3.4], [4.66, 16.4], [4.52, 17.0], [4.2, 17.37], [2.4, 17.62], [0, 17.7]], "colour": "#1c1d1f"},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [2.9, -5.023, 3.9], "axis": [-0.09, 0.156, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [5.023, -2.9, 3.9], "axis": [-0.156, 0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [5.8, -0.0, 3.9], "axis": [-0.18, 0.0, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [5.023, 2.9, 3.9], "axis": [-0.156, -0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [2.9, 5.023, 3.9], "axis": [-0.09, -0.156, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [0.0, 5.8, 3.9], "axis": [-0.0, -0.18, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-2.9, 5.023, 3.9], "axis": [0.09, -0.156, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-5.023, 2.9, 3.9], "axis": [0.156, -0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-5.8, 0.0, 3.9], "axis": [0.18, -0.0, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-5.023, -2.9, 3.9], "axis": [0.156, 0.09, 12.3], "cut": true},
+     {"rz": [[0, 0], [0.46, 0.1], [0.85, 0.35], [1.1, 0.74], [1.2, 1.2], [1.2, 16], [0, 16]], "at": [-2.9, -5.023, 3.9], "axis": [0.09, 0.156, 12.3], "cut": true},
+     {"cyl": [6.2, 8.0], "at": [0, 0, -5.6], "colour": "#1a1a1b"}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder fluted no_pointer", "cap_color": "#1c1d1f", "body_color": "#1c1d1f", "ribs": 12},
+   "material": "soft rubber coated plastic",
+   "colour": "#1c1d1f",
+   "finish": "dead matt black, no pointer",
+   "detail": [
+    "Same body as the slim knobs but coated with matt rubber: the grooves are shallow and soft, the edge of the foot is round.",
+    "It has no pointer.",
+    "Turn to scroll, hold for two seconds to select."
+   ],
+   "motion": {
+    "kind": "rotate and push",
+    "axis": "z",
+    "range_deg": null,
+    "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual travel of an encoder with a switch"}
+   },
+   "mount": "push fit on a 6 mm shaft (est); 1.1 mm of air over the plate",
+   "references": [
+    {
+     "source": "T_FX",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819371.jpg",
+     "shows": "knob close up, front right corner",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_FX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/FX-1024x617.jpg",
+     "shows": "first unit: knob under the display",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Turn the foot and the body.", "Cut 11 round grooves at 30 degree steps, round at the lower end, running out at the top edge."],
+   "unknown": ["shaft bore"],
+   "used_for": ["fx.select"]
+  },
+  {
+   "id": "knob_ring",
+   "name": "Knob with white ring",
+   "kind": "knob",
+   "count": 18,
+   "size": {
+    "dia": {"v": 16.02, "c": "photo", "src": "T_TOP", "tol": 0.1, "how": "white ring, mean of 18"},
+    "h": {"v": 20.0, "c": "photo", "src": "T_FRONT", "tol": 0.4, "how": "middle of the top, four real photos"},
+    "top_dia": {"v": 11.3, "c": "photo", "src": "T_FX", "tol": 0.4, "how": "top face inside its round edge"}
+   },
+   "dims": {
+    "ring_h": {"v": 2.65, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "white ring from its underside to its top"},
+    "ring_underside_above_plate": {"v": 1.15, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "gap"},
+    "body_dia_bottom": {"v": 13.6, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "above the ring"},
+    "body_dia_top": {"v": 11.6, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "below the round edge"},
+    "pointer_w": {"v": 1.2, "c": "photo", "src": "T_FX", "tol": 0.1, "how": "white rib"},
+    "pointer_top_above_plate": {"v": 20.4, "c": "photo", "src": "T_FRONT", "tol": 0.4, "how": "white rib"},
+    "groove_count": {"v": 12.0, "c": "photo", "src": "T_FX", "tol": 0, "how": "grooves counted; one of the 12 places carries the pointer"},
+    "groove_dia": {"v": 2.9, "c": "photo", "src": "T_FX", "tol": 0.4, "how": "round of a groove"}
+   },
+   "profile": {
+    "what": "fluted black body on a white ring; heights from the face of the plate",
+    "c": "photo",
+    "src": "T_FRONT",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 3.3], [6.8, 3.3], [6.78, 4.2], [5.86, 18.4], [5.75, 18.95], [5.45, 19.4], [4.9, 19.7], [3.0, 19.9], [0, 19.95]], "colour": "#131416"},
+     {"rz": [[0, 0], [0.55, 0.12], [1.03, 0.42], [1.33, 0.9], [1.45, 1.45], [1.45, 17], [0, 17]], "at": [3.775, -6.538, 5.2], "axis": [-0.36, 0.624, 13.4], "cut": true},
+     {"rz": [[0, 0], [0.55, 0.12], [1.03, 0.42], [1.33, 0.9], [1.45, 1.45], [1.45, 17], [0, 17]], "at": [6.538, -3.775, 5.2], "axis": [-0.624, 0.36, 13.4], "cut": true},
+     {"rz": [[0, 0], [0.55, 0.12], [1.03, 0.42], [1.33, 0.9], [1.45, 1.45], [1.45, 17], [0, 17]], "at": [7.55, -0.0, 5.2], "axis": [-0.72, 0.0, 13.4], "cut": true},
+     {"rz": [[0, 0], [0.55, 0.12], [1.03, 0.42], [1.33, 0.9], [1.45, 1.45], [1.45, 17], [0, 17]], "at": [6.538, 3.775, 5.2], "axis": [-0.624, -0.36, 13.4], "cut": true},
+     {"rz": [[0, 0], [0.55, 0.12], [1.03, 0.42], [1.33, 0.9], [1.45, 1.45], [1.45, 17], [0, 17]], "at": [3.775, 6.538, 5.2], "axis": [-0.36, -0.624, 13.4], "cut": true},
+     {"rz": [[0, 0], [0.55, 0.12], [1.03, 0.42], [1.33, 0.9], [1.45, 1.45], [1.45, 17], [0, 17]], "at": [0.0, 7.55, 5.2], "axis": [-0.0, -0.72, 13.4], "cut": true},
+     {"rz": [[0, 0], [0.55, 0.12], [1.03, 0.42], [1.33, 0.9], [1.45, 1.45], [1.45, 17], [0, 17]], "at": [-3.775, 6.538, 5.2], "axis": [0.36, -0.624, 13.4], "cut": true},
+     {"rz": [[0, 0], [0.55, 0.12], [1.03, 0.42], [1.33, 0.9], [1.45, 1.45], [1.45, 17], [0, 17]], "at": [-6.538, 3.775, 5.2], "axis": [0.624, -0.36, 13.4], "cut": true},
+     {"rz": [[0, 0], [0.55, 0.12], [1.03, 0.42], [1.33, 0.9], [1.45, 1.45], [1.45, 17], [0, 17]], "at": [-7.55, 0.0, 5.2], "axis": [0.72, -0.0, 13.4], "cut": true},
+     {"rz": [[0, 0], [0.55, 0.12], [1.03, 0.42], [1.33, 0.9], [1.45, 1.45], [1.45, 17], [0, 17]], "at": [-6.538, -3.775, 5.2], "axis": [0.624, 0.36, 13.4], "cut": true},
+     {"rz": [[0, 0], [0.55, 0.12], [1.03, 0.42], [1.33, 0.9], [1.45, 1.45], [1.45, 17], [0, 17]], "at": [-3.775, -6.538, 5.2], "axis": [0.36, 0.624, 13.4], "cut": true},
+     {"rz": [[0, 1.15], [7.5, 1.15], [7.85, 1.3], [8.0, 1.65], [8.0, 2.5], [7.85, 3.05], [7.4, 3.5], [6.6, 3.8], [0, 3.8]], "colour": "#eef0f1"},
+     {
+      "pts": [[-0.55, 19.5], [-0.55, 20.25], [-0.8, 20.35], [-4.9, 20.1], [-5.6, 19.8], [-6.0, 19.3], [-6.14, 18.4], [-7.05, 3.6], [-6.4, 3.6], [-5.5, 18.4], [-4.9, 19.3]],
+      "d": 1.2,
+      "turn": 90,
+      "colour": "#eef0f1"
+     },
+     {"cyl": [6.2, 8.0], "at": [0, 0, -5.6], "colour": "#1a1a1b"}
+    ]
+   },
+   "look": {
+    "type": "knob",
+    "style": "knob_pointer fluted ring",
+    "cap_color": "#131416",
+    "body_color": "#131416",
+    "pointer_color": "#eef0f1",
+    "ring_color": "#eef0f1",
+    "skirt_dia": 16.0,
+    "ribs": 12
+   },
+   "material": "plastic with a rubber coat; ring and rib white plastic",
+   "colour": "#131416",
+   "finish": "matt black, fine grain; ring and rib glossy white",
+   "detail": [
+    "12 places at 30 degree steps: 11 grooves and the white rib in the place of the twelfth.",
+    "The grooves end round, 1.4 mm above the ring, and run out in the round upper edge.",
+    "The rib starts just beside the middle, runs flat over the top, over the round edge and down the side into the ring.",
+    "The top is slightly domed."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "T_TOP", "tol": 4, "how": "printed end marks at -150 and +150 degrees"}},
+   "mount": "push fit on a 6 mm shaft (est); 1.15 mm of air over the plate",
+   "references": [
+    {
+     "source": "T_FX",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819371.jpg",
+     "shows": "four of them close up, two with the rib in front",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_KNOBS",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819386.jpg",
+     "shows": "twelve of them from the side",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "MK_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7d248859-da51-4de3-a5e8-9b81558b1b81?rule=ecg_mp_eps$_87.jpg",
+     "shows": "from behind at the height of the plate",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/EQ-1024x617.jpg",
+     "shows": "first unit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    }
+   ],
+   "build": ["Turn the body and the ring.", "Cut 11 grooves.", "Lay the rib over top and side."],
+   "unknown": ["shaft bore"],
+   "used_for": [
+    "mic.talk",
+    "mixer.eq_high_1",
+    "mixer.eq_mid_1",
+    "mixer.eq_low_1",
+    "mixer.eq_high_2",
+    "mixer.eq_mid_2",
+    "mixer.eq_low_2",
+    "mixer.eq_high_3",
+    "mixer.eq_mid_3",
+    "mixer.eq_low_3",
+    "mixer.eq_high_4",
+    "mixer.eq_mid_4",
+    "mixer.eq_low_4",
+    "mixer.balance",
+    "mixer.booth",
+    "fx.level",
+    "mixer.cue_mix",
+    "mixer.cue_level"
+   ]
+  },
+  {
+   "id": "knob_curve",
+   "name": "CF CURVE knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.7, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "fluted body from above"},
+    "h": {"v": 6.05, "c": "photo", "src": "T_ANGLE1", "tol": 0.4, "how": "white line met on three real photos"},
+    "top_dia": {"v": 8.4, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "smooth top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 11.9, "c": "photo", "src": "T_ANGLE2", "tol": 0.3, "how": "dark gap round the knob"},
+    "pointer_w": {"v": 0.95, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "white line"},
+    "groove_count": {"v": 12.0, "c": "photo", "src": "T_TOP", "tol": 0, "how": "edge unrolled: a groove every 30 degrees"}
+   },
+   "profile": {
+    "what": "short fluted knob that stands in a hole of the plate; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "T_ANGLE1",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, -2.6], [4.9, -2.6], [4.86, 5.2], [4.7, 5.7], [4.2, 5.98], [0, 6.05]], "colour": "#131416"},
+     {"rz": [[0, 0], [0.38, 0.08], [0.71, 0.29], [0.92, 0.62], [1.0, 1.0], [1.0, 10], [0, 10]], "at": [2.75, -4.763, -4], "axis": [-0.025, 0.043, 9.0], "cut": true},
+     {"rz": [[0, 0], [0.38, 0.08], [0.71, 0.29], [0.92, 0.62], [1.0, 1.0], [1.0, 10], [0, 10]], "at": [4.763, -2.75, -4], "axis": [-0.043, 0.025, 9.0], "cut": true},
+     {"rz": [[0, 0], [0.38, 0.08], [0.71, 0.29], [0.92, 0.62], [1.0, 1.0], [1.0, 10], [0, 10]], "at": [5.5, -0.0, -4], "axis": [-0.05, 0.0, 9.0], "cut": true},
+     {"rz": [[0, 0], [0.38, 0.08], [0.71, 0.29], [0.92, 0.62], [1.0, 1.0], [1.0, 10], [0, 10]], "at": [4.763, 2.75, -4], "axis": [-0.043, -0.025, 9.0], "cut": true},
+     {"rz": [[0, 0], [0.38, 0.08], [0.71, 0.29], [0.92, 0.62], [1.0, 1.0], [1.0, 10], [0, 10]], "at": [2.75, 4.763, -4], "axis": [-0.025, -0.043, 9.0], "cut": true},
+     {"rz": [[0, 0], [0.38, 0.08], [0.71, 0.29], [0.92, 0.62], [1.0, 1.0], [1.0, 10], [0, 10]], "at": [0.0, 5.5, -4], "axis": [-0.0, -0.05, 9.0], "cut": true},
+     {"rz": [[0, 0], [0.38, 0.08], [0.71, 0.29], [0.92, 0.62], [1.0, 1.0], [1.0, 10], [0, 10]], "at": [-2.75, 4.763, -4], "axis": [0.025, -0.043, 9.0], "cut": true},
+     {"rz": [[0, 0], [0.38, 0.08], [0.71, 0.29], [0.92, 0.62], [1.0, 1.0], [1.0, 10], [0, 10]], "at": [-4.763, 2.75, -4], "axis": [0.043, -0.025, 9.0], "cut": true},
+     {"rz": [[0, 0], [0.38, 0.08], [0.71, 0.29], [0.92, 0.62], [1.0, 1.0], [1.0, 10], [0, 10]], "at": [-5.5, 0.0, -4], "axis": [0.05, -0.0, 9.0], "cut": true},
+     {"rz": [[0, 0], [0.38, 0.08], [0.71, 0.29], [0.92, 0.62], [1.0, 1.0], [1.0, 10], [0, 10]], "at": [-4.763, -2.75, -4], "axis": [0.043, 0.025, 9.0], "cut": true},
+     {"rz": [[0, 0], [0.38, 0.08], [0.71, 0.29], [0.92, 0.62], [1.0, 1.0], [1.0, 10], [0, 10]], "at": [-2.75, -4.763, -4], "axis": [0.025, 0.043, 9.0], "cut": true},
+     {"pts": [[-0.8, 5.8], [-0.8, 6.2], [-4.3, 6.15], [-4.95, 5.6], [-5.02, -1.2], [-4.4, -1.2], [-4.3, 5.4]], "d": 0.95, "turn": 90, "colour": "#eef0f1"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted trim", "cap_color": "#131416", "body_color": "#131416", "pointer_color": "#eef0f1", "ribs": 12},
+   "material": "plastic",
+   "colour": "#131416",
+   "finish": "satin black, white line",
+   "detail": ["Low trimmer knob without a foot: it comes straight out of a hole in the plate.", "The white line runs from beside the middle over the edge and down the side."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "T_TOP", "tol": 8, "how": "the printed ring is open for 66 degrees at the front"}},
+   "references": [
+    {
+     "source": "T_FX",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819371.jpg",
+     "shows": "knob close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_ANGLE2",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819361.jpg",
+     "shows": "line in front",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Turn the body.", "Cut 11 grooves.", "Lay the white line."],
+   "unknown": ["how deep it goes"],
+   "used_for": ["mixer.xf_curve"]
+  },
+  {
+   "id": "key_frame",
+   "name": "Frame of a latching key",
+   "kind": "bezel",
+   "count": 14,
+   "size": {
+    "w": {"v": 17.4, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "outer edge, mean of 14"},
+    "d": {"v": 9.75, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "outer edge, mean of 14"},
+    "h": {"v": 1.0, "c": "photo", "src": "T_ANGLE1", "tol": 0.3, "how": "above the plate, four photos"},
+    "corner_r": {"v": 2.0, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "outer corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.9, "c": "photo", "src": "T_TOP", "tol": 1, "how": "hidden under the frame; not larger than its rim"},
+    "opening_d": {"v": 7.8, "c": "photo", "src": "T_TOP", "tol": 1, "how": "same"},
+    "inner_w": {"v": 14.2, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "edge of the sunk well"},
+    "inner_d": {"v": 7.1, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "same"},
+    "inner_r": {"v": 1.6, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "same"},
+    "rim_w": {"v": 1.05, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "flat rim"}
+   },
+   "profile": {
+    "what": "raised frame with a sunk well; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "T_ANGLE1",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, 0], [0, 0.45], [0.18, 0.8], [0.55, 1.0]], "w": 17.4, "d": 9.75, "r": 2.0},
+     {"inset": [[0.25, -0.5], [0.25, 0.6], [-0.1, 1.05]], "w": 14.2, "d": 7.1, "r": 1.6, "cut": true},
+     {"box": [15.6, 8.6, 0.5], "at": [0, 0, -3.2]},
+     {"xy": [[-7.4, -3.85], [7.4, -3.85], [7.4, 3.85], [-7.4, 3.85]], "holes": [[[-6.95, -3.4], [6.95, -3.4], [6.95, 3.4], [-6.95, 3.4]]], "h": 3.4, "at": [0, 0, -3.2]}
+    ]
+   },
+   "look": {"type": "label"},
+   "material": "plastic",
+   "colour": "#0f1011",
+   "finish": "black, semi gloss, soft edges",
+   "detail": [
+    "Its outer edge is round, the inner edge drops into a dark well round the key.",
+    "The long side toward the player waves a little and shows a flat mark in the middle (mould gate)."
+   ],
+   "references": [
+    {
+     "source": "T_KNOBS",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819386.jpg",
+     "shows": "four frames close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_FX",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819371.jpg",
+     "shows": "kill keys with their frames",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_KEYS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/Master-1024x617.jpg",
+     "shows": "first unit: cue keys close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    }
+   ],
+   "build": ["Rounded frame with a soft outer edge.", "Sink the well and close it with a black floor."],
+   "unknown": ["how it is fixed"],
+   "used_for": [
+    "mic.on_frame",
+    "mixer.cue_1_frame",
+    "mixer.cue_2_frame",
+    "mixer.cue_3_frame",
+    "mixer.cue_4_frame",
+    "mixer.cue_master_frame",
+    "fx.xpq_on_frame",
+    "mixer.cue_fx_frame",
+    "mixer.kill_high_a_frame",
+    "mixer.kill_mid_a_frame",
+    "mixer.kill_low_a_frame",
+    "mixer.kill_high_b_frame",
+    "mixer.kill_mid_b_frame",
+    "mixer.kill_low_b_frame"
+   ]
+  },
+  {
+   "id": "key",
+   "name": "Latching key",
+   "kind": "button",
+   "count": 14,
+   "size": {
+    "w": {"v": 12.5, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "body at the frame"},
+    "d": {"v": 5.6, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "body at the frame"},
+    "h": {"v": 4.7, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "XPQ ON standing out: edges met on three real photos"},
+    "corner_r": {"v": 0.8, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "corners"}
+   },
+   "dims": {
+    "top_w": {"v": 11.9, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "top face"},
+    "top_d": {"v": 4.8, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "top face"},
+    "pressed_h": {"v": 2.7, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "CH-1 pressed: edges met on three real photos"}
+   },
+   "profile": {
+    "what": "bar with bevelled edges; height 0 is the face of the plate when the key stands out",
+    "c": "photo",
+    "src": "T_FRONT",
+    "tol": 0.3,
+    "inset": [[0, -2.6], [0.02, 3.7], [0.1, 4.25], [0.32, 4.6], [0.6, 4.68], [1.6, 4.72]]
+   },
+   "look": {"type": "button", "style": "rubber", "cap_color": "#121314", "hole": {"w": 14.2, "d": 7.1}},
+   "material": "plastic",
+   "colour": "#121314",
+   "finish": "black, satin, bright line on the bevel",
+   "detail": ["The top is slightly arched and bevelled all round.", "Pressed keys stay 2 mm lower and their LED is lit."],
+   "motion": {"kind": "press and latch", "axis": "z", "travel_mm": {"v": 2.0, "c": "photo", "src": "T_FRONT", "tol": 0.4, "how": "standing out 4.7, pressed 2.7"}},
+   "references": [
+    {
+     "source": "T_KNOBS",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819386.jpg",
+     "shows": "cue keys close up, pressed",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_FX",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819371.jpg",
+     "shows": "kill keys close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_ANGLE2",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819361.jpg",
+     "shows": "XPQ ON standing out, the others pressed",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_KEYS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/Master-1024x617.jpg",
+     "shows": "first unit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    }
+   ],
+   "build": ["Rounded bar.", "Bevel the top edge 0.5 mm."],
+   "used_for": [
+    "mic.on",
+    "mixer.cue_1",
+    "mixer.cue_2",
+    "mixer.cue_3",
+    "mixer.cue_4",
+    "mixer.cue_master",
+    "fx.xpq_on",
+    "mixer.cue_fx",
+    "mixer.kill_high_a",
+    "mixer.kill_mid_a",
+    "mixer.kill_low_a",
+    "mixer.kill_high_b",
+    "mixer.kill_mid_b",
+    "mixer.kill_low_b"
+   ]
+  },
+  {
+   "id": "led_amber",
+   "name": "Amber LED",
+   "kind": "led",
+   "count": 32,
+   "size": {"dia": {"v": 2.97, "c": "photo", "src": "T_TOP", "tol": 0.1, "how": "dome"}, "h": {"v": 1.55, "c": "photo", "src": "T_ANGLE1", "tol": 0.25, "how": "above the plate"}},
+   "dims": {"opening_dia": {"v": 4.4, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "hole in the plate"}},
+   "profile": {
+    "what": "round-topped 3 mm LED in a wider hole; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "T_ANGLE1",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[0, -2.2], [1.485, -2.2], [1.485, 0.1], [1.4, 0.62], [1.13, 1.1], [0.65, 1.45], [0, 1.55]], "colour": "#9a4a18", "glow": 0.25},
+     {"cyl": [5.4, 0.5], "at": [0, 0, -2.9], "colour": "#0b0b0c"}
+    ]
+   },
+   "look": {"type": "lamp", "style": "dome", "light": "#ff7a1c", "off_color": "#9a4a18"},
+   "material": "coloured epoxy",
+   "colour": "#9a4a18",
+   "finish": "clear gloss",
+   "detail": ["Lit it is orange (#ff7a1c), dark it is red-brown (#9a4a18).", "A dark gap 0.7 mm wide runs round it."],
+   "light": {"colour": "#ff7a1c", "where": "the whole dome", "off": "#9a4a18"},
+   "references": [
+    {
+     "source": "T_METER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819391.jpg",
+     "shows": "unlit and lit LEDs close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_FX",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819371.jpg",
+     "shows": "lit beside the kill keys, unlit in the two rows",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_KNOBS",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819386.jpg",
+     "shows": "lit above the cue keys",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["3 mm dome in a 4.4 mm hole.", "Black floor 2.4 mm below the face."],
+   "standard_part": "led_3mm",
+   "used_for": [
+    "mic.on_lamp",
+    "mixer.cue_1_lamp",
+    "mixer.cue_2_lamp",
+    "mixer.cue_3_lamp",
+    "mixer.cue_4_lamp",
+    "mixer.cue_master_lamp",
+    "fx.xpq_on_lamp",
+    "fx.assist_a_lamp",
+    "fx.assist_b_lamp",
+    "mixer.cue_fx_lamp",
+    "mixer.kill_high_a_lamp",
+    "mixer.kill_mid_a_lamp",
+    "mixer.kill_low_a_lamp",
+    "mixer.kill_high_b_lamp",
+    "mixer.kill_mid_b_lamp",
+    "mixer.kill_low_b_lamp",
+    "mixer.tempo_1",
+    "mixer.tempo_2",
+    "mixer.tempo_3",
+    "mixer.tempo_4",
+    "mixer.tempo_6",
+    "mixer.tempo_7",
+    "mixer.tempo_8",
+    "mixer.tempo_9",
+    "mixer.time_1",
+    "mixer.time_2",
+    "mixer.time_3",
+    "mixer.time_4",
+    "mixer.time_6",
+    "mixer.time_7",
+    "mixer.time_8",
+    "mixer.time_9"
+   ]
+  },
+  {
+   "id": "led_red",
+   "name": "Red LED",
+   "kind": "led",
+   "count": 12,
+   "size": {"dia": {"v": 2.97, "c": "photo", "src": "T_TOP", "tol": 0.1, "how": "dome"}, "h": {"v": 1.55, "c": "photo", "src": "T_ANGLE1", "tol": 0.25, "how": "above the plate"}},
+   "dims": {"opening_dia": {"v": 4.4, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "hole in the plate"}},
+   "profile": {
+    "what": "round-topped 3 mm LED in a wider hole; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "T_ANGLE1",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[0, -2.2], [1.485, -2.2], [1.485, 0.1], [1.4, 0.62], [1.13, 1.1], [0.65, 1.45], [0, 1.55]], "colour": "#5f1013", "glow": 0.25},
+     {"cyl": [5.4, 0.5], "at": [0, 0, -2.9], "colour": "#0b0b0c"}
+    ]
+   },
+   "look": {"type": "lamp", "style": "dome", "light": "#ff2a1a", "off_color": "#5f1013"},
+   "material": "coloured epoxy",
+   "colour": "#5f1013",
+   "finish": "clear gloss",
+   "detail": ["Lit it is red (#ff2a1a), dark it is deep red (#5f1013).", "A dark gap 0.7 mm wide runs round it."],
+   "light": {"colour": "#ff2a1a", "where": "the whole dome", "off": "#5f1013"},
+   "references": [
+    {
+     "source": "T_METER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819391.jpg",
+     "shows": "BPM row and SYNC LOCK close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_FX",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819371.jpg",
+     "shows": "middle of the two rows",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "MK_TOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/06c80c7b-7235-4970-af63-3ad736371701?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit, switched on",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    }
+   ],
+   "build": ["3 mm dome in a 4.4 mm hole.", "Black floor 2.4 mm below the face."],
+   "standard_part": "led_3mm",
+   "used_for": [
+    "fx.beat_a_1",
+    "fx.beat_a_2",
+    "fx.beat_a_3",
+    "fx.beat_a_4",
+    "fx.sync_a_lamp",
+    "fx.beat_b_1",
+    "fx.beat_b_2",
+    "fx.beat_b_3",
+    "fx.beat_b_4",
+    "fx.sync_b_lamp",
+    "mixer.tempo_5",
+    "mixer.time_5"
+   ]
+  },
+  {
+   "id": "round_key",
+   "name": "Round key (SYNC LOCK, BEAT ASSIST)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 5.5, "c": "photo", "src": "T_METER", "tol": 0.3, "how": "body in its hole"},
+    "h": {"v": 1.7, "c": "photo", "src": "T_ANGLE1", "tol": 0.3, "how": "top met on four real photos"}
+   },
+   "dims": {
+    "opening_dia": {"v": 6.36, "c": "photo", "src": "T_TOP", "tol": 0.12, "how": "hole in the plate"},
+    "top_dia": {"v": 4.28, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "flat top"}
+   },
+   "profile": {
+    "what": "round key with a wide round edge; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "T_ANGLE1",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, -2.6], [2.75, -2.6], [2.75, 0.35], [2.62, 0.95], [2.38, 1.4], [2.1, 1.64], [0, 1.7]], "colour": "#0f1011"},
+     {"cyl": [7.2, 0.5], "at": [0, 0, -3.1], "colour": "#0b0b0c"}
+    ]
+   },
+   "look": {"type": "button", "style": "round rubber", "cap_color": "#0f1011", "hole_dia": 6.36},
+   "material": "plastic",
+   "colour": "#0f1011",
+   "finish": "satin black",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "small tact switch"}},
+   "references": [
+    {
+     "source": "T_METER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819391.jpg",
+     "shows": "keys close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_ANGLE1",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819356.jpg",
+     "shows": "from the front left",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_BACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819351.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Turned pin with a round edge in a 6.4 mm hole."],
+   "used_for": ["fx.sync_a", "fx.assist_a", "fx.sync_b", "fx.assist_b"]
+  },
+  {
+   "id": "meter_bar",
+   "name": "Level meter bar with ten windows",
+   "kind": "lens",
+   "count": 6,
+   "size": {
+    "w": {"v": 4.4, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "bar"},
+    "d": {"v": 91.4, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "bar"},
+    "h": {"v": 1.0, "c": "photo", "src": "T_ANGLE1", "tol": 0.25, "how": "above the plate"},
+    "corner_r": {"v": 1.2, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "ends"}
+   },
+   "dims": {
+    "opening_w": {"v": 4.68, "c": "photo", "src": "T_TOP", "tol": 0.1, "how": "slot in the plate"},
+    "opening_d": {"v": 91.9, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "slot in the plate"},
+    "opening_corner_r": {"v": 1.3, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "slot ends"},
+    "window_w": {"v": 2.25, "c": "photo", "src": "T_TOP", "tol": 0.1, "how": "window"},
+    "window_d": {"v": 4.8, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "window"},
+    "window_pitch": {"v": 8.88, "c": "photo", "src": "T_TOP", "tol": 0.02, "how": "first to last window / 9"},
+    "leds_below_window_top": {"v": 0.66, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "lit cells met at 0.34 above the plate on four photos, bar top at 1.0"},
+    "bevel": {"v": 0.5, "c": "photo", "src": "T_METER", "tol": 0.15, "how": "bright bevel along both sides"}
+   },
+   "profile": {
+    "what": "bar with bevelled edges and ten windows; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "T_TOP",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0, -2.4], [0, 0.5], [0.5, 1.0]], "w": 4.4, "d": 91.4, "r": 1.2, "colour": "#1d1e20"},
+     {"box": [2.25, 4.8, 3], "at": [0, -39.98, -0.6], "cut": true},
+     {"box": [2.25, 4.8, 3], "at": [0, -31.1, -0.6], "cut": true},
+     {"box": [2.25, 4.8, 3], "at": [0, -22.21, -0.6], "cut": true},
+     {"box": [2.25, 4.8, 3], "at": [0, -13.33, -0.6], "cut": true},
+     {"box": [2.25, 4.8, 3], "at": [0, -4.44, -0.6], "cut": true},
+     {"box": [2.25, 4.8, 3], "at": [0, 4.44, -0.6], "cut": true},
+     {"box": [2.25, 4.8, 3], "at": [0, 13.33, -0.6], "cut": true},
+     {"box": [2.25, 4.8, 3], "at": [0, 22.21, -0.6], "cut": true},
+     {"box": [2.25, 4.8, 3], "at": [0, 31.1, -0.6], "cut": true},
+     {"box": [2.25, 4.8, 3], "at": [0, 39.98, -0.6], "cut": true},
+     {"box": [2.6, 5.2, 0.3], "at": [0, -39.98, -0.6], "colour": "#4a1010", "glow": 0.15},
+     {"box": [2.6, 5.2, 0.3], "at": [0, -31.1, -0.6], "colour": "#4a1010", "glow": 0.15},
+     {"box": [2.6, 5.2, 0.3], "at": [0, -22.21, -0.6], "colour": "#4a1010", "glow": 0.15},
+     {"box": [2.6, 5.2, 0.3], "at": [0, -13.33, -0.6], "colour": "#4a1010", "glow": 0.15},
+     {"box": [2.6, 5.2, 0.3], "at": [0, -4.44, -0.6], "colour": "#5a2a10", "glow": 0.15},
+     {"box": [2.6, 5.2, 0.3], "at": [0, 4.44, -0.6], "colour": "#5a2a10", "glow": 0.15},
+     {"box": [2.6, 5.2, 0.3], "at": [0, 13.33, -0.6], "colour": "#5a2a10", "glow": 0.15},
+     {"box": [2.6, 5.2, 0.3], "at": [0, 22.21, -0.6], "colour": "#5a2a10", "glow": 0.15},
+     {"box": [2.6, 5.2, 0.3], "at": [0, 31.1, -0.6], "colour": "#5a2a10", "glow": 0.15},
+     {"box": [2.6, 5.2, 0.3], "at": [0, 39.98, -0.6], "colour": "#5a2a10", "glow": 0.15}
+    ]
+   },
+   "look": {"type": "led_meter", "style": "segments", "cap_color": "#1d1e20"},
+   "material": "black plastic",
+   "colour": "#1d1e20",
+   "finish": "fine grained, bright bevels",
+   "detail": ["Ten sunk windows: +7, +4, +2, 0 red; -2, -4, -7, -10, -20, -30 orange.", "Each lit window shows a brighter core in the middle."],
+   "light": {"colour": "#ff2a1a", "where": "four windows from the top (+7, +4, +2, 0) red, the six below (-2 to -30) orange #ff7a1c with a yellow core"},
+   "references": [
+    {
+     "source": "T_METER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819391.jpg",
+     "shows": "master meters close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_KNOBS",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819386.jpg",
+     "shows": "channel meters close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "all six from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/EQ-1024x617.jpg",
+     "shows": "first unit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    }
+   ],
+   "build": ["Bar with bevels in the slot of the plate.", "Cut ten windows and lay glowing cells under them."],
+   "used_for": ["mixer.level_meter_1", "mixer.level_meter_2", "mixer.level_meter_3", "mixer.level_meter_4", "mixer.master_meter_l", "mixer.master_meter_r"]
+  },
+  {
+   "id": "display_window",
+   "name": "Display window (BPM A, BPM B, effect)",
+   "kind": "display",
+   "count": 3,
+   "size": {
+    "w": {"v": 40.4, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "window inside its joint"},
+    "d": {"v": 15.1, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "window inside its joint"},
+    "h": {"v": 0.3, "c": "photo", "src": "T_METER", "tol": 0.2, "how": "lies a little below the plate x -1"}
+   },
+   "dims": {
+    "opening_w": {"v": 40.68, "c": "photo", "src": "T_TOP", "tol": 0.1, "how": "opening in the plate"},
+    "opening_d": {"v": 15.38, "c": "photo", "src": "T_TOP", "tol": 0.1, "how": "opening in the plate"},
+    "opening_corner_r": {"v": 1.3, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "corners"},
+    "digits_x0": {"v": 278.4, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "red field of the digits"},
+    "digits_x1": {"v": 300.0, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "same"},
+    "digits_h": {"v": 9.7, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "same"},
+    "digit_h": {"v": 7.9, "c": "photo", "src": "T_METER", "tol": 0.2, "how": "height of a digit"},
+    "digit_pitch": {"v": 7.5, "c": "photo", "src": "T_METER", "tol": 0.15, "how": "digit to digit"},
+    "segment_w": {"v": 0.85, "c": "photo", "src": "T_METER", "tol": 0.15, "how": "stroke"},
+    "slant_deg": {"v": 11.0, "c": "photo", "src": "T_METER", "tol": 2, "how": "lean of the digits"}
+   },
+   "profile": {
+    "what": "smoked window, its face 0.3 mm below the plate; height 0 is 0.6 mm below the plate",
+    "c": "photo",
+    "src": "T_METER",
+    "tol": 0.2,
+    "solids": [{"inset": [[0, -1.6], [0, 0.2], [0.1, 0.3]], "w": 40.4, "d": 15.1, "r": 1.2, "colour": "#202023", "alpha": 0.45}]
+   },
+   "look": {"type": "display", "segment": "7", "digits": 3, "color": "#ff4a1c", "off_color": "#2a1213", "style": "gloss window"},
+   "material": "smoked acrylic",
+   "colour": "#202023",
+   "finish": "gloss, dark; the digits glow through",
+   "detail": [
+    "Dark window as wide as the grey field, with a 0.15 mm dark joint round it.",
+    "Only the middle holds digits: three slanted 7-segment figures with points in a red field 21.6 x 9.7 mm."
+   ],
+   "light": {"colour": "#ff4a1c", "where": "segments orange-red with a yellow core; the field behind the three digits is dull red"},
+   "references": [
+    {
+     "source": "T_METER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819391.jpg",
+     "shows": "both BPM displays close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_FX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/FX-1024x617.jpg",
+     "shows": "first unit: effect display close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    },
+    {
+     "source": "T_ANGLE1",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819356.jpg",
+     "shows": "from the front left, lit",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Dark window in the opening, 0.3 mm below the face.", "The digit module stands 3.7 mm below the face of the plate and glows through it."],
+   "used_for": ["fx.bpm_a", "fx.bpm_b", "fx.display"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap",
+   "kind": "fader_cap",
+   "count": 5,
+   "size": {
+    "cap": {
+     "w": {"v": 20.0, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "widest edge, five caps"},
+     "d": {"v": 9.7, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "widest edge, five caps"},
+     "h": {"v": 15.8, "c": "photo", "src": "T_FRONT", "tol": 0.4, "how": "top above the plate, four real photos"},
+     "color": "#1a1b1d",
+     "line": true,
+     "line_color": "#eef0f1"
+    }
+   },
+   "dims": {
+    "top_w": {"v": 17.3, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "narrow top face"},
+    "top_d": {"v": 4.6, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "narrow top face"},
+    "underside_above_plate": {"v": 1.3, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "gap"},
+    "line_w": {"v": 1.6, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "white line"}
+   },
+   "profile": {
+    "what": "wedge seen from the front and from the end, with a white line over the ridge and down both ends; heights from the plate",
+    "c": "photo",
+    "src": "T_FRONT",
+    "tol": 0.3,
+    "solids": [
+     {
+      "pts": [[-10, 1.3], [10, 1.3], [8.9, 15.2], [8.55, 15.8], [-8.55, 15.8], [-8.9, 15.2]],
+      "d": 9.8,
+      "within": {"pts": [[-4.85, 1.3], [4.85, 1.3], [2.5, 15.3], [2.05, 15.8], [-2.05, 15.8], [-2.5, 15.3]], "d": 22, "turn": 90},
+      "colour": "#1a1b1d"
+     },
+     {"pts": [[-10.06, 1.25], [10.06, 1.25], [8.97, 15.2], [8.6, 15.86], [-8.6, 15.86], [-8.97, 15.2]], "d": 1.6, "colour": "#eef0f1"},
+     {"box": [1.2, 4.2, 12], "at": [0, 0, -9], "colour": "#b89a4a", "metal": true}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#1a1b1d",
+   "finish": "satin black, white line",
+   "detail": ["Two sloping faces with sharp edges and a narrow flat ridge.", "Below the cap a yellow metal lever shows in the slot."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 44.7, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "first to last printed line"}},
+   "mount": "pushed on a flat metal lever",
+   "references": [
+    {
+     "source": "T_FX",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819371.jpg",
+     "shows": "four caps close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_FADER",
+     "url": "https://images.static-thomann.de/pics/bdb/_25/259424/13819381_800.jpg",
+     "shows": "caps and slots close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_FADER",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/Fader-1024x617.jpg",
+     "shows": "first unit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    },
+    {
+     "source": "CFM2",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/11590794.jpg",
+     "shows": "channel fader of the sister mixers on its own: metal body and lever",
+     "found_on": "https://www.thomann.de/"
+    }
+   ],
+   "build": ["Body shared by the front and the end outline.", "White band 1.6 mm wide over the ridge and down both end faces.", "Yellow metal lever down into the slot."],
+   "unknown": ["width of the lever tip under the cap"],
+   "used_for": ["mixer.channel_fader_1", "mixer.channel_fader_2", "mixer.channel_fader_3", "mixer.channel_fader_4", "mixer.master_fader"]
+  },
+  {
+   "id": "xfader_cap",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 20.0, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "widest edge, five caps"},
+     "d": {"v": 9.7, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "widest edge, five caps"},
+     "h": {"v": 15.8, "c": "photo", "src": "T_FRONT", "tol": 0.4, "how": "top above the plate, four real photos"},
+     "color": "#1a1b1d",
+     "line": true,
+     "line_color": "#eef0f1"
+    }
+   },
+   "dims": {
+    "top_w": {"v": 17.3, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "narrow top face"},
+    "top_d": {"v": 4.6, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "narrow top face"},
+    "underside_above_plate": {"v": 1.3, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "gap"},
+    "line_w": {"v": 1.6, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "white line"}
+   },
+   "profile": {
+    "what": "wedge seen from the front and from the end, with a white line over the ridge and down both ends; heights from the plate",
+    "c": "photo",
+    "src": "T_FRONT",
+    "tol": 0.3,
+    "solids": [
+     {
+      "pts": [[-10, 1.3], [10, 1.3], [8.9, 15.2], [8.55, 15.8], [-8.55, 15.8], [-8.9, 15.2]],
+      "d": 9.8,
+      "within": {"pts": [[-4.85, 1.3], [4.85, 1.3], [2.5, 15.3], [2.05, 15.8], [-2.05, 15.8], [-2.5, 15.3]], "d": 22, "turn": 90},
+      "colour": "#1a1b1d"
+     },
+     {"pts": [[-10.06, 1.25], [10.06, 1.25], [8.97, 15.2], [8.6, 15.86], [-8.6, 15.86], [-8.97, 15.2]], "d": 1.6, "colour": "#eef0f1"},
+     {"box": [1.2, 4.2, 12], "at": [0, 0, -9], "colour": "#b89a4a", "metal": true}
+    ]
+   },
+   "look": {"type": "crossfader"},
+   "material": "plastic",
+   "colour": "#1a1b1d",
+   "finish": "satin black, white line",
+   "detail": [
+    "The same cap as on the channel faders, turned by 90 degrees.",
+    "Only the newest maker picture (Top-Front) shows a longer cap, 10.0 x 21.7 mm; every photo of a real unit shows this one."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 44.7, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "first to last printed line"}},
+   "mount": "pushed on a flat metal lever",
+   "references": [
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "crossfader from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_XF",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/Crossfader-1024x617.jpg",
+     "shows": "first unit: crossfader close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    },
+    {
+     "source": "T_FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819346.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "CFM1",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/10550428.jpg",
+     "shows": "crossfader of the sister mixers on its own",
+     "found_on": "https://www.thomann.de/"
+    }
+   ],
+   "build": ["Body shared by the front and the end outline.", "White band 1.6 mm wide over the ridge and down both end faces.", "Yellow metal lever down into the slot."],
+   "unknown": ["width of the lever tip under the cap"],
+   "same_as": "fader_cap",
+   "used_for": ["mixer.crossfader"]
+  },
+  {
+   "id": "tension_hole",
+   "name": "Hole for the crossfader tension screw",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.25, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "hole in the plate"},
+    "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "the screw lies deep in the dark; only the hole counts"}
+   },
+   "dims": {"opening_dia": {"v": 5.25, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "hole in the plate"}},
+   "profile": {
+    "what": "dark floor under the hole; height 0 is 6 mm below the face of the plate",
+    "c": "est",
+    "src": null,
+    "tol": 2,
+    "solids": [{"rz": [[0, 0], [3.4, 0], [3.4, 0.4], [0, 0.4]]}]
+   },
+   "look": {"type": "label"},
+   "material": "opening in the plate",
+   "colour": "#0a0a0b",
+   "finish": "dark",
+   "detail": ["Plain round hole left of the crossfader: the tension of the crossfader is set through it."],
+   "references": [
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "hole from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "Q1",
+     "url": "https://cdn-media.empowertribe.com/5b8cd0c4813e4358ba8b7bd323d3ad1f/DJX900USB_DJX750_QSG_WW.pdf",
+     "shows": "drawn as a circle of 4.95 mm",
+     "found_on": "https://www.behringer.com/en/products/0701-ABC",
+     "pdf_page": 1
+    },
+    {
+     "source": "DS1",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/specs/259424_datasheet.pdf",
+     "shows": "adjustable tension",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Round hole.", "Black floor below."],
+   "unknown": ["the screw below it was not seen on any picture"],
+   "used_for": ["plate.tension_hole"]
+  },
+  {
+   "id": "fx_rim",
+   "name": "Pressed edge of the FX ON opening",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "dia": {"v": 22.2, "c": "photo", "src": "T_FX", "tol": 0.4, "how": "edge of the hollow at the face of the plate"},
+    "h": {"v": 2.48, "c": "photo", "src": "T_FX", "tol": 0.2, "how": "thickness of the raw plate edge"}
+   },
+   "dims": {
+    "opening_dia": {"v": 22.2, "c": "photo", "src": "T_FX", "tol": 0.4, "how": "edge of the hollow"},
+    "inner_dia": {"v": 20.0, "c": "photo", "src": "T_FX", "tol": 0.4, "how": "clear hole below"},
+    "edge_depth": {"v": 1.4, "c": "photo", "src": "T_FX", "tol": 0.4, "how": "dark hole begins here"}
+   },
+   "profile": {
+    "what": "edge of the plate that bends down round the FX ON key; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "T_FX",
+    "tol": 0.4,
+    "solids": [{"rz": [[11.1, 0], [10.68, -0.2], [10.28, -0.63], [10.0, -1.4], [10.0, -2.48], [11.15, -2.48], [11.15, 0], [11.1, 0]], "colour": "#1d1d21"}]
+   },
+   "look": {"type": "label"},
+   "material": "sheet metal, the plate itself",
+   "colour": "#1d1d21",
+   "finish": "as the plate, smooth bright line on the bend",
+   "detail": [
+    "The hole is punched so that its edge bends inward: a soft bright ring from 22.2 mm at the face to 20 mm.",
+    "Part of the plate: model it as one piece with the plate if you can."
+   ],
+   "references": [
+    {
+     "source": "T_FX",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819371.jpg",
+     "shows": "soft edge close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_FXON",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/FX_on-1024x617.jpg",
+     "shows": "first unit, unlit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    },
+    {
+     "source": "T_ANGLE2",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819361.jpg",
+     "shows": "from the front right",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Bend the edge of the 22.2 mm hole down by 1.4 mm to 20 mm."],
+   "used_for": ["fx.on_rim"]
+  },
+  {
+   "id": "fx_key",
+   "name": "FX ON key, lit from inside",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 17.8, "c": "photo", "src": "T_FX", "tol": 0.3, "how": "flat top"},
+    "h": {"v": 0.95, "c": "photo", "src": "T_FX", "tol": 0.4, "how": "top above the plate; 1.2 on the first unit"}
+   },
+   "dims": {
+    "collar_dia": {"v": 19.3, "c": "photo", "src": "B_FXON", "tol": 0.4, "how": "collar below the edge, unlit key"},
+    "collar_below_plate": {"v": 1.4, "c": "photo", "src": "B_FXON", "tol": 0.4, "how": "upper face of the collar"},
+    "edge_r": {"v": 0.4, "c": "photo", "src": "T_FX", "tol": 0.2, "how": "round of the upper edge"}
+   },
+   "profile": {
+    "what": "flat translucent key on a wider collar; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "T_FX",
+    "tol": 0.4,
+    "solids": [{"rz": [[0, -7], [9.65, -7], [9.65, -1.6], [9.0, -1.4], [8.95, 0.45], [8.8, 0.75], [8.45, 0.9], [0, 0.95]], "colour": "#f5907c", "glow": 0.75}]
+   },
+   "look": {"type": "button", "style": "round illuminated", "cap_color": "#b7b7ab", "light": "#f5907c", "hole_dia": 20.0},
+   "material": "translucent plastic",
+   "colour": "#b7b7ab",
+   "finish": "satin, slightly see-through",
+   "detail": [
+    "Lit it is salmon pink with a yellow spot in the middle, where the LED stands 5.4 mm below the plate.",
+    "Dark it is milky grey-white; the round LED shows through the middle."
+   ],
+   "light": {
+    "colour": "#f5907c",
+    "where": "the whole top: salmon with an orange-red edge (#f0502c) and a yellow core (#ffd9a0) in the middle",
+    "off": "#b7b7ab, milky grey-white with a yellowish side"
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "usual travel of a key of this size"}},
+   "references": [
+    {
+     "source": "T_FX",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819371.jpg",
+     "shows": "lit, close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_FXON",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/FX_on-1024x617.jpg",
+     "shows": "first unit, dark, close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    },
+    {
+     "source": "MK_LIT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/49ddf0a5-e406-4fb2-8a6d-b99372d8e355?rule=ecg_mp_eps$_87.jpg",
+     "shows": "lit in a dark room",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Turn the key with its collar.", "Salmon emission, brighter in the middle."],
+   "unknown": ["how it is fixed"],
+   "used_for": ["fx.on"]
+  },
+  {
+   "id": "phones_rim",
+   "name": "Pressed edge of the headphone opening",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "dia": {"v": 11.1, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "edge of the hollow at the face of the plate"},
+    "h": {"v": 2.48, "c": "photo", "src": "T_FX", "tol": 0.2, "how": "thickness of the raw plate edge"}
+   },
+   "dims": {
+    "opening_dia": {"v": 11.1, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "edge of the hollow"},
+    "inner_dia": {"v": 9.9, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "clear hole below"}
+   },
+   "profile": {
+    "what": "edge of the plate that bends down round the socket; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "T_FRONT",
+    "tol": 0.3,
+    "solids": [{"rz": [[5.55, 0], [5.32, -0.18], [5.1, -0.59], [4.95, -1.3], [4.95, -2.48], [5.6, -2.48], [5.6, 0], [5.55, 0]], "colour": "#1d1d21"}]
+   },
+   "look": {"type": "label"},
+   "material": "sheet metal, the plate itself",
+   "colour": "#1d1d21",
+   "finish": "as the plate",
+   "detail": ["Part of the plate: the edge of the hole bends inward."],
+   "references": [
+    {
+     "source": "T_FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819346.jpg",
+     "shows": "socket from the front",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_ANGLE1",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819356.jpg",
+     "shows": "from the front left",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Bend the edge of the 11.1 mm hole down by 1.3 mm to 9.9 mm."],
+   "used_for": ["phones.rim"]
+  },
+  {
+   "id": "phones_jack",
+   "name": "Headphone socket 6.35 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.2, "c": "photo", "src": "T_FRONT", "tol": 0.2, "how": "dark grey barrel, four photos"},
+    "h": {"v": 0.42, "c": "photo", "src": "T_FRONT", "tol": 0.2, "how": "face above the plate, four photos"}
+   },
+   "dims": {
+    "ring_dia": {"v": 7.2, "c": "photo", "src": "T_TOP", "tol": 0.1, "how": "bright ring, outside"},
+    "hole_dia": {"v": 6.4, "c": "photo", "src": "T_TOP", "tol": 0.1, "how": "hole"},
+    "flat_from_middle": {"v": 4.2, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "flat on the right side of the barrel"}
+   },
+   "profile": {
+    "what": "plastic barrel with a flat on the right and a thin metal ring round the hole; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "T_FRONT",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [
+       [4.2, -1.876], [3.961, -2.339], [3.671, -2.772], [3.333, -3.17], [2.953, -3.527], [2.535, -3.838], [2.085, -4.101], [1.607, -4.31], [1.109, -4.464], [0.597, -4.561],
+       [0.077, -4.599], [-0.444, -4.579], [-0.959, -4.499], [-1.462, -4.361], [-1.946, -4.168], [-2.405, -3.921], [-2.834, -3.624], [-3.225, -3.28], [-3.576, -2.894],
+       [-3.88, -2.471], [-4.135, -2.016], [-4.336, -1.535], [-4.482, -1.034], [-4.57, -0.521], [-4.6, -0.0], [-4.57, 0.521], [-4.482, 1.034], [-4.336, 1.535],
+       [-4.135, 2.016], [-3.88, 2.471], [-3.576, 2.894], [-3.225, 3.28], [-2.834, 3.624], [-2.405, 3.921], [-1.946, 4.168], [-1.462, 4.361], [-0.959, 4.499], [-0.444, 4.579],
+       [0.077, 4.599], [0.597, 4.561], [1.109, 4.464], [1.607, 4.31], [2.085, 4.101], [2.535, 3.838], [2.953, 3.527], [3.333, 3.17], [3.671, 2.772], [3.961, 2.339],
+       [4.2, 1.876]
+      ],
+      "h": 10.36,
+      "at": [0, 0, -10]
+     },
+     {"cyl": [7.2, 12], "at": [0, 0, -9.4], "cut": true},
+     {"rz": [[3.2, -9.0], [3.6, -9.0], [3.6, 0.32], [3.5, 0.42], [3.3, 0.42], [3.2, 0.32], [3.2, -9.0]], "colour": "#c9cacb", "metal": true},
+     {"cyl": [7.0, 0.4], "at": [0, 0, -9.4], "colour": "#08080a"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35 metal ring"},
+   "material": "plastic barrel, nickel plated ring",
+   "colour": "#2b2c2f",
+   "finish": "satin dark grey, bright ring",
+   "detail": ["No nut: the socket is fixed below the plate and stands loose in a dished hole.", "The barrel has a flat on its right side.", "Inside the ring it is black."],
+   "mount": "soldered to the board below the plate (no nut or screw to be seen)",
+   "references": [
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819346.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_ANGLE1",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819356.jpg",
+     "shows": "from the front left",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/Vorne.jpg",
+     "shows": "first unit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    }
+   ],
+   "build": ["Barrel 9.2 mm with a flat.", "Bright ring 7.2 / 6.4 mm, 0.4 mm above the plate.", "Black inside."],
+   "unknown": ["maker of the socket"],
+   "used_for": ["phones.jack"]
+  },
+  {
+   "id": "xlr_socket",
+   "name": "Microphone socket, XLR female",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 23.2, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "ring, outside"},
+    "h": {"v": 0.1, "c": "photo", "src": "T_ANGLE1", "tol": 0.2, "how": "ring and insert level with the plate within 0.2, four photos"}
+   },
+   "dims": {
+    "opening_dia": {"v": 23.6, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "hole in the plate"},
+    "ring_inner_dia": {"v": 20.7, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "inner edge of the ring"},
+    "insert_dia": {"v": 15.0, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "round insert"},
+    "pin_hole_dia": {"v": 2.65, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "three holes"},
+    "pin_spread": {"v": 8.2, "c": "photo", "src": "T_TOP", "tol": 0.1, "how": "hole 1 to hole 2"},
+    "pin_row": {"v": 4.0, "c": "photo", "src": "T_TOP", "tol": 0.1, "how": "third hole in front of the two others"},
+    "latch_w": {"v": 4.0, "c": "photo", "src": "T_BACK", "tol": 0.5, "how": "small bright latch in the rear of the gap"},
+    "gap_depth": {"v": 12.0, "c": "est", "src": null, "tol": 3, "how": "the ground of the gap stays black on every photo; XLR contacts need 12 mm"}
+   },
+   "profile": {
+    "what": "ring, deep gap and round insert with three holes; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "T_TOP",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[10.35, -14], [11.6, -14], [11.6, -0.7], [11.48, -0.2], [11.15, 0.1], [10.75, 0.1], [10.45, -0.12], [10.35, -0.6], [10.35, -14]], "colour": "#1c1d20"},
+     {"rz": [[0, -13], [7.5, -13], [7.5, -0.35], [7.3, -0.12], [7.1, -0.08], [0, -0.08]], "colour": "#1c1d20"},
+     {"box": [1.3, 1.5, 13], "r": 0.5, "at": [-5.1, -5.55, -13.12], "turn": -45, "colour": "#1c1d20"},
+     {"cyl": [2.65, 9], "at": [-4.1, 0, -8], "cut": true},
+     {"cyl": [2.65, 9], "at": [4.1, 0, -8], "cut": true},
+     {"cyl": [2.65, 9], "at": [0, 4.0, -8], "cut": true},
+     {"cyl": [22.4, 0.5], "at": [0, 0, -13.2], "colour": "#070708"},
+     {"box": [4.0, 0.9, 3], "at": [0, -9.75, -3.0], "colour": "#9a9c9e", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_female"},
+   "material": "black plastic, bright latch",
+   "colour": "#1c1d20",
+   "finish": "satin black, bright line on the round edges",
+   "detail": [
+    "Order of the holes as you look at them: 2 left, 1 right, 3 in front; the figures stand beside the holes in relief.",
+    "A small key bump sits on the insert at the rear left.",
+    "A relief of the socket maker lies between the two rear holes (4.9 x 3.1 mm): leave it blank.",
+    "The latch shows as a small bright bar in the rear of the gap; there is no PUSH tab."
+   ],
+   "mount": "from below; two black pan head screws in the usual 19 x 24 mm pattern",
+   "references": [
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_BACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819351.jpg",
+     "shows": "from behind with the latch",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_ANGLE1",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819356.jpg",
+     "shows": "from the front left",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/Vorne.jpg",
+     "shows": "first unit",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    }
+   ],
+   "build": ["Ring 23.2 / 20.7 mm level with the plate.", "Insert 15 mm with three holes 2.65 mm.", "Black gap between them, latch at the rear."],
+   "unknown": ["maker of the socket"],
+   "standard_part": "xlr_female_d_neutrik_nc3fd_s",
+   "used_for": ["mic.input"]
+  },
+  {
+   "id": "toggle_well_wide",
+   "name": "Slot of an input switch (channel 1, three places)",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.76, "c": "drw", "src": "Q1", "tol": 0.3, "how": "F2598"},
+    "d": {"v": 6.16, "c": "drw", "src": "Q1", "tol": 0.3, "how": "F2598"},
+    "h": {"v": 5.0, "c": "est", "src": null, "tol": 2, "how": "the ground under the lever is black and lies clearly deeper than the plate is thick"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.76, "c": "drw", "src": "Q1", "tol": 0.3, "how": "F2598"},
+    "opening_d": {"v": 6.16, "c": "drw", "src": "Q1", "tol": 0.3, "how": "F2598"},
+    "opening_corner_r": {"v": 3.05, "c": "drw", "src": "Q1", "tol": 0.1, "how": "F2598"}
+   },
+   "profile": {
+    "what": "dark ground and the bush of the switch under the slot; height 0 is the face of the plate",
+    "c": "est",
+    "src": null,
+    "tol": 2,
+    "solids": [
+     {"box": [15.76, 9, 0.6], "at": [0, 0, -5.6], "colour": "#101113"},
+     {"rz": [[0, -5.2], [2.9, -5.2], [2.9, -3.9], [2.6, -3.6], [1.9, -3.6], [1.7, -4.2], [0, -4.2]], "colour": "#8d8f91", "metal": true}
+    ]
+   },
+   "look": {"type": "label"},
+   "material": "opening in the plate, black below",
+   "colour": "#101113",
+   "finish": "dark, textured",
+   "detail": ["Slot with round ends.", "Under the lever a bright rim of its bush can be guessed."],
+   "references": [
+    {
+     "source": "T_KNOBS",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819386.jpg",
+     "shows": "slots and levers close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "Q1",
+     "url": "https://cdn-media.empowertribe.com/5b8cd0c4813e4358ba8b7bd323d3ad1f/DJX900USB_DJX750_QSG_WW.pdf",
+     "shows": "outline of the slots",
+     "found_on": "https://www.behringer.com/en/products/0701-ABC",
+     "pdf_page": 1
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Slot with round ends in the plate.", "Black ground 5 mm below, bush of the lever on it."],
+   "unknown": ["the switch below the slot"],
+   "used_for": ["mixer.source_1_slot"]
+  },
+  {
+   "id": "toggle_well",
+   "name": "Slot of an input switch (channels 2 to 4, two places)",
+   "kind": "other",
+   "count": 3,
+   "size": {
+    "w": {"v": 9.98, "c": "drw", "src": "Q1", "tol": 0.3, "how": "F2600"},
+    "d": {"v": 6.16, "c": "drw", "src": "Q1", "tol": 0.3, "how": "F2600"},
+    "h": {"v": 5.0, "c": "est", "src": null, "tol": 2, "how": "the ground under the lever is black and lies clearly deeper than the plate is thick"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.98, "c": "drw", "src": "Q1", "tol": 0.3, "how": "F2600"},
+    "opening_d": {"v": 6.16, "c": "drw", "src": "Q1", "tol": 0.3, "how": "F2600"},
+    "opening_corner_r": {"v": 3.05, "c": "drw", "src": "Q1", "tol": 0.1, "how": "F2600"}
+   },
+   "profile": {
+    "what": "dark ground and the bush of the switch under the slot; height 0 is the face of the plate",
+    "c": "est",
+    "src": null,
+    "tol": 2,
+    "solids": [
+     {"box": [12.98, 9, 0.6], "at": [0, 0, -5.6], "colour": "#101113"},
+     {"rz": [[0, -5.2], [2.9, -5.2], [2.9, -3.9], [2.6, -3.6], [1.9, -3.6], [1.7, -4.2], [0, -4.2]], "colour": "#8d8f91", "metal": true}
+    ]
+   },
+   "look": {"type": "label"},
+   "material": "opening in the plate, black below",
+   "colour": "#101113",
+   "finish": "dark, textured",
+   "detail": ["Slot with round ends.", "Under the lever a bright rim of its bush can be guessed."],
+   "references": [
+    {
+     "source": "T_KNOBS",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819386.jpg",
+     "shows": "slots and levers close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "Q1",
+     "url": "https://cdn-media.empowertribe.com/5b8cd0c4813e4358ba8b7bd323d3ad1f/DJX900USB_DJX750_QSG_WW.pdf",
+     "shows": "outline of the slots",
+     "found_on": "https://www.behringer.com/en/products/0701-ABC",
+     "pdf_page": 1
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Slot with round ends in the plate.", "Black ground 5 mm below, bush of the lever on it."],
+   "unknown": ["the switch below the slot"],
+   "used_for": ["mixer.source_2_slot", "mixer.source_3_slot", "mixer.source_4_slot"]
+  },
+  {
+   "id": "toggle_lever",
+   "name": "Lever of an input switch",
+   "kind": "lever",
+   "count": 4,
+   "size": {
+    "dia": {"v": 4.95, "c": "photo", "src": "T_KNOBS", "tol": 0.2, "how": "thickest part of the lever, four photos"},
+    "h": {"v": 16.47, "c": "photo", "src": "T_FRONT", "tol": 0.4, "how": "pivot to tip; the solved photos of both leaning ways agree"}
+   },
+   "dims": {
+    "tip_dia": {"v": 4.15, "c": "photo", "src": "T_KNOBS", "tol": 0.2, "how": "flat round tip"},
+    "neck_dia": {"v": 3.0, "c": "photo", "src": "T_KNOBS", "tol": 0.4, "how": "thin lower part"},
+    "pivot_below_plate": {"v": 5.3, "c": "photo", "src": "T_FRONT", "tol": 0.5, "how": "axes of a lever leaning 28.7 and of one leaning 12.3 degrees meet here"}
+   },
+   "profile": {
+    "what": "round lever that grows a little from the tip down, then a neck; height 0 is the pivot",
+    "c": "photo",
+    "src": "T_FRONT",
+    "tol": 0.3,
+    "solids": [{"rz": [[0, 0], [1.3, 0], [1.5, 1.97], [2.2, 3.97], [2.475, 5.97], [2.3, 16.17], [2.2, 16.37], [2.075, 16.47], [0, 16.47]], "colour": "#c9cbcd", "metal": true}]
+   },
+   "look": {"type": "switch", "style": "toggle", "cap_color": "#c9cbcd"},
+   "material": "metal, chrome plated",
+   "colour": "#c9cbcd",
+   "finish": "bright chrome, mirror",
+   "detail": ["Flat round tip, long body that gets thicker toward the plate by 0.35 mm, then a short thin neck."],
+   "motion": {
+    "kind": "toggle",
+    "axis": "y",
+    "tilt_deg": [
+     {"v": -28.7, "c": "photo", "src": "T_FRONT", "tol": 1, "how": "channel 1 on LINE"},
+     0,
+     {"v": 28.7, "c": "photo", "src": "T_FRONT", "tol": 3, "how": "mirror of the other end place"}
+    ],
+    "note": "channels 2 to 4 have two places, 12.3 degrees to the left and to the right"
+   },
+   "references": [
+    {
+     "source": "T_KNOBS",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819386.jpg",
+     "shows": "levers close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819346.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_LOGO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/Logo-1024x617.jpg",
+     "shows": "first unit: lever close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    },
+    {
+     "source": "MK_TOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/06c80c7b-7235-4970-af63-3ad736371701?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    }
+   ],
+   "build": ["Turn the lever.", "Lean it round the pivot 5.3 mm below the plate."],
+   "unknown": ["how the neck enters the switch"],
+   "standard_part": "toggle_mini_6mm",
+   "used_for": ["mixer.source_1_lever", "mixer.source_2_lever", "mixer.source_3_lever", "mixer.source_4_lever"]
+  },
+  {
+   "id": "slide_well",
+   "name": "Window of the MODE switch",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.78, "c": "drw", "src": "Q1", "tol": 0.2, "how": "F2376"},
+    "d": {"v": 4.88, "c": "drw", "src": "Q1", "tol": 0.2, "how": "F2376"},
+    "h": {"v": 2.6, "c": "est", "src": null, "tol": 1, "how": "black ground just below the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.78, "c": "drw", "src": "Q1", "tol": 0.2, "how": "F2376"},
+    "opening_d": {"v": 4.88, "c": "drw", "src": "Q1", "tol": 0.2, "how": "F2376"},
+    "opening_corner_r": {"v": 0.3, "c": "photo", "src": "T_TOP", "tol": 0.2, "how": "corners"}
+   },
+   "profile": {
+    "what": "black ground under the window; height 0 is the face of the plate",
+    "c": "est",
+    "src": null,
+    "tol": 1,
+    "solids": [{"box": [13.8, 6.9, 0.5], "at": [0, 0, -3.1], "colour": "#101113"}]
+   },
+   "look": {"type": "label"},
+   "material": "opening in the plate, black below",
+   "colour": "#101113",
+   "finish": "dark, textured",
+   "detail": ["Rectangular window in the plate, black ground."],
+   "references": [
+    {
+     "source": "Q1",
+     "url": "https://cdn-media.empowertribe.com/5b8cd0c4813e4358ba8b7bd323d3ad1f/DJX900USB_DJX750_QSG_WW.pdf",
+     "shows": "outline of the window",
+     "found_on": "https://www.behringer.com/en/products/0701-ABC",
+     "pdf_page": 1
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_ANGLE1",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819356.jpg",
+     "shows": "from the front left",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Rectangular window.", "Black ground 2.6 mm below."],
+   "unknown": ["the switch below the window"],
+   "used_for": ["mixer.monitor_mode_window"]
+  },
+  {
+   "id": "slide_knob",
+   "name": "Knob of the MODE switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 5.45, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "along its travel"},
+    "d": {"v": 3.95, "c": "photo", "src": "T_TOP", "tol": 0.15, "how": "across"},
+    "h": {"v": 2.0, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "above the plate, four photos"}
+   },
+   "dims": {
+    "rib_count": {"v": 7.0, "c": "photo", "src": "T_TOP", "tol": 0, "how": "ridges counted"},
+    "rib_pitch": {"v": 0.84, "c": "photo", "src": "T_TOP", "tol": 0.06, "how": "ridge to ridge"}
+   },
+   "profile": {
+    "what": "small block with ridges across its travel; height 0 is the face of the plate",
+    "c": "photo",
+    "src": "T_FRONT",
+    "tol": 0.3,
+    "solids": [
+     {"box": [5.45, 3.95, 4.05], "r": 0.2, "at": [0, 0, -2.6], "colour": "#141517"},
+     {"pts": [[-0.3, 1.4], [0.3, 1.4], [0.14, 1.89], [-0.14, 1.89]], "d": 3.8, "at": [-2.52, 0, 0], "colour": "#1b1c1f"},
+     {"pts": [[-0.3, 1.4], [0.3, 1.4], [0.14, 1.95], [-0.14, 1.95]], "d": 3.8, "at": [-1.68, 0, 0], "colour": "#1b1c1f"},
+     {"pts": [[-0.3, 1.4], [0.3, 1.4], [0.14, 1.99], [-0.14, 1.99]], "d": 3.8, "at": [-0.84, 0, 0], "colour": "#1b1c1f"},
+     {"pts": [[-0.3, 1.4], [0.3, 1.4], [0.14, 2.0], [-0.14, 2.0]], "d": 3.8, "at": [0.0, 0, 0], "colour": "#1b1c1f"},
+     {"pts": [[-0.3, 1.4], [0.3, 1.4], [0.14, 1.99], [-0.14, 1.99]], "d": 3.8, "at": [0.84, 0, 0], "colour": "#1b1c1f"},
+     {"pts": [[-0.3, 1.4], [0.3, 1.4], [0.14, 1.95], [-0.14, 1.95]], "d": 3.8, "at": [1.68, 0, 0], "colour": "#1b1c1f"},
+     {"pts": [[-0.3, 1.4], [0.3, 1.4], [0.14, 1.89], [-0.14, 1.89]], "d": 3.8, "at": [2.52, 0, 0], "colour": "#1b1c1f"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "cap_color": "#141517"},
+   "material": "plastic",
+   "colour": "#141517",
+   "finish": "satin black",
+   "detail": ["Seven ridges across the travel, the middle ones a trace higher."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 4.3, "c": "photo", "src": "T_TOP", "tol": 0.4, "how": "the same gap on the other side of the window"}},
+   "references": [
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_ANGLE1",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819356.jpg",
+     "shows": "from the front left",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819346.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Small block in the window.", "Seven ridges on top."],
+   "standard_part": "slide_switch_small",
+   "used_for": ["mixer.monitor_mode_knob"]
+  },
+  {
+   "id": "digit_module",
+   "name": "LED digits behind a display window",
+   "kind": "display",
+   "count": 3,
+   "size": {
+    "w": {"v": 21.4, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "red field behind the window"},
+    "d": {"v": 9.4, "c": "photo", "src": "T_TOP", "tol": 0.3, "how": "same"},
+    "h": {"v": 6.0, "c": "est", "src": null, "tol": 2, "how": "usual height of a 0.3 inch digit; stands on the board below"}
+   },
+   "dims": {
+    "face_below_plate": {"v": 3.7, "c": "photo", "src": "T_FRONT", "tol": 0.3, "how": "digits met on four real photos through the window"},
+    "digit_h": {"v": 7.9, "c": "photo", "src": "T_METER", "tol": 0.2, "how": "height of a digit"},
+    "digit_w": {"v": 4.9, "c": "photo", "src": "T_METER", "tol": 0.2, "how": "width of a digit"},
+    "digit_pitch": {"v": 7.6, "c": "photo", "src": "T_METER", "tol": 0.15, "how": "digit to digit"},
+    "segment_w": {"v": 0.9, "c": "photo", "src": "T_METER", "tol": 0.15, "how": "stroke"},
+    "point_dia": {"v": 0.9, "c": "photo", "src": "T_METER", "tol": 0.2, "how": "point at the lower right of each digit"},
+    "slant_deg": {"v": 11.0, "c": "photo", "src": "T_METER", "tol": 2, "how": "lean of the digits"}
+   },
+   "profile": {
+    "what": "block with a dull red face that carries three slanted digits; height 0 is its underside",
+    "c": "photo",
+    "src": "T_METER",
+    "tol": 0.4,
+    "solids": [{"box": [21.4, 9.4, 6.0], "r": 0.2, "colour": "#4a1a16"}]
+   },
+   "look": {"type": "display", "segment": "7", "digits": 3, "color": "#ff4a1c", "off_color": "#4a1a16"},
+   "material": "red epoxy face",
+   "colour": "#4a1a16",
+   "finish": "dull",
+   "detail": ["Three figures with a point each; dark segments stay visible as slightly lighter red.", "On the photos and on the maker's newest picture they show 160, 160 and 15."],
+   "light": {"colour": "#ff4a1c", "where": "segments orange-red with a yellow core", "off": "#5a2a26"},
+   "references": [
+    {
+     "source": "T_METER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819391.jpg",
+     "shows": "both BPM displays close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_FX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/FX-1024x617.jpg",
+     "shows": "first unit: effect display close up",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    },
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "all three from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Dull red block 3.7 mm below the face of the plate, behind the window.", "Three slanted 7-segment figures."],
+   "unknown": ["one module or three single digits"],
+   "standard_part": "seg7_0_30_single",
+   "used_for": ["fx.bpm_a_digits", "fx.bpm_b_digits", "fx.display_digits"]
+  },
+  {
+   "id": "inner_board",
+   "name": "Dark ground below the plate",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 308.0, "c": "photo", "src": "T_TOP", "tol": 4, "how": "black behind every slot and gap up to the case walls"},
+    "d": {"v": 351.0, "c": "photo", "src": "T_TOP", "tol": 4, "how": "same"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.4, "how": "usual board thickness"}
+   },
+   "profile": {
+    "what": "plain sheet that closes the view through the openings",
+    "c": "est",
+    "src": null,
+    "tol": 5,
+    "solids": [{"box": [308, 351, 1.6], "r": 0.5, "colour": "#0a0b0a"}]
+   },
+   "look": {"type": "label"},
+   "material": "stands for the circuit boards",
+   "colour": "#0a0b0a",
+   "finish": "matt",
+   "detail": ["Stands for the boards of the unit: no picture of an open unit was found. Only its darkness is seen through slots and holes."],
+   "references": [
+    {
+     "source": "T_TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819366.jpg",
+     "shows": "black behind the slots",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_KNOBS",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819386.jpg",
+     "shows": "black behind the fader slots close up",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    }
+   ],
+   "build": ["Dark sheet 16 mm below the plate."],
+   "unknown": ["the boards themselves: no open unit was found"],
+   "used_for": ["case.inner_board"]
+  },
+  {
+   "id": "rca_white",
+   "name": "Phono socket, white (left)",
+   "kind": "socket",
+   "count": 13,
+   "size": {
+    "dia": {"v": 10.4, "c": "photo", "src": "T_REAR", "tol": 0.1, "how": "flange"},
+    "protrude": {"v": 6.2, "c": "photo", "src": "T_BACK", "tol": 0.3, "how": "out of the wall"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.2, "c": "photo", "src": "T_REAR", "tol": 0.1, "how": "barrel"},
+    "insert_dia": {"v": 6.0, "c": "photo", "src": "T_REAR", "tol": 0.1, "how": "coloured insert"},
+    "hole_dia": {"v": 3.2, "c": "photo", "src": "T_REAR", "tol": 0.1, "how": "middle hole"},
+    "notch_dia": {"v": 0.85, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "four dark notches at 45 degrees on a radius of 4.6"}
+   },
+   "profile": {
+    "what": "flange that runs into a barrel with a slight lip, coloured insert inside; height 0 is the wall",
+    "c": "photo",
+    "src": "T_REAR",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, 0], [2.98, 0], [2.98, 5.9], [2.8, 6.1], [1.75, 6.1], [1.6, 5.9], [1.6, 2], [0, 2]], "colour": "#e8e8e4"},
+     {
+      "rz": [[3.05, -1], [5.2, -1], [5.2, 0.35], [5.05, 0.6], [4.75, 1.3], [4.45, 1.9], [4.1, 2.35], [4.1, 5.9], [3.85, 6.2], [3.15, 6.2], [3.05, 6.05], [3.05, -1]],
+      "colour": "#c9c9c6",
+      "metal": true
+     },
+     {"cyl": [0.85, 3], "at": [-3.25, -3.25, 0.9], "cut": true},
+     {"cyl": [0.85, 3], "at": [-3.25, 3.25, 0.9], "cut": true},
+     {"cyl": [0.85, 3], "at": [3.25, -3.25, 0.9], "cut": true},
+     {"cyl": [0.85, 3], "at": [3.25, 3.25, 0.9], "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel plated metal, plastic insert",
+   "colour": "#c9c9c6",
+   "finish": "polished nickel, insert satin",
+   "detail": [
+    "The flange stands in an 11.5 mm hole of the wall and flares into the barrel.",
+    "Four small dark notches at 45 degrees where the flange meets the barrel.",
+    "White on top (left), red below (right)."
+   ],
+   "references": [
+    {
+     "source": "T_REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819396.jpg",
+     "shows": "all 26 straight on",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_BACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819351.jpg",
+     "shows": "from above and behind",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "MK_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7d248859-da51-4de3-a5e8-9b81558b1b81?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    }
+   ],
+   "build": ["Turn flange and barrel as one polished shell.", "Coloured insert with a 3.2 mm hole."],
+   "standard_part": "rca_jack_pcb_stacked_pair_rcj22",
+   "used_for": [
+    "io.main_l",
+    "io.booth_l",
+    "io.tape_l",
+    "io.fx_send_l",
+    "io.fx_return_l",
+    "io.ch4_line_l",
+    "io.ch4_phono_l",
+    "io.ch3_line_l",
+    "io.ch3_phono_l",
+    "io.ch2_cd_l",
+    "io.ch2_phono_l",
+    "io.ch1_cd_l",
+    "io.ch1_line_l"
+   ]
+  },
+  {
+   "id": "rca_red",
+   "name": "Phono socket, red (right)",
+   "kind": "socket",
+   "count": 13,
+   "size": {
+    "dia": {"v": 10.4, "c": "photo", "src": "T_REAR", "tol": 0.1, "how": "flange"},
+    "protrude": {"v": 6.2, "c": "photo", "src": "T_BACK", "tol": 0.3, "how": "out of the wall"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.2, "c": "photo", "src": "T_REAR", "tol": 0.1, "how": "barrel"},
+    "insert_dia": {"v": 6.0, "c": "photo", "src": "T_REAR", "tol": 0.1, "how": "coloured insert"},
+    "hole_dia": {"v": 3.2, "c": "photo", "src": "T_REAR", "tol": 0.1, "how": "middle hole"},
+    "notch_dia": {"v": 0.85, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "four dark notches at 45 degrees on a radius of 4.6"}
+   },
+   "profile": {
+    "what": "flange that runs into a barrel with a slight lip, coloured insert inside; height 0 is the wall",
+    "c": "photo",
+    "src": "T_REAR",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, 0], [2.98, 0], [2.98, 5.9], [2.8, 6.1], [1.75, 6.1], [1.6, 5.9], [1.6, 2], [0, 2]], "colour": "#c4202a"},
+     {
+      "rz": [[3.05, -1], [5.2, -1], [5.2, 0.35], [5.05, 0.6], [4.75, 1.3], [4.45, 1.9], [4.1, 2.35], [4.1, 5.9], [3.85, 6.2], [3.15, 6.2], [3.05, 6.05], [3.05, -1]],
+      "colour": "#c9c9c6",
+      "metal": true
+     },
+     {"cyl": [0.85, 3], "at": [-3.25, -3.25, 0.9], "cut": true},
+     {"cyl": [0.85, 3], "at": [-3.25, 3.25, 0.9], "cut": true},
+     {"cyl": [0.85, 3], "at": [3.25, -3.25, 0.9], "cut": true},
+     {"cyl": [0.85, 3], "at": [3.25, 3.25, 0.9], "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "nickel plated metal, plastic insert",
+   "colour": "#c9c9c6",
+   "finish": "polished nickel, insert satin",
+   "detail": [
+    "The flange stands in an 11.5 mm hole of the wall and flares into the barrel.",
+    "Four small dark notches at 45 degrees where the flange meets the barrel.",
+    "White on top (left), red below (right)."
+   ],
+   "references": [
+    {
+     "source": "T_REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819396.jpg",
+     "shows": "all 26 straight on",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_BACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819351.jpg",
+     "shows": "from above and behind",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "MK_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7d248859-da51-4de3-a5e8-9b81558b1b81?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    }
+   ],
+   "build": ["Turn flange and barrel as one polished shell.", "Coloured insert with a 3.2 mm hole."],
+   "standard_part": "rca_jack_pcb_stacked_pair_rcj22",
+   "same_as": "rca_white",
+   "used_for": [
+    "io.main_r",
+    "io.booth_r",
+    "io.tape_r",
+    "io.fx_send_r",
+    "io.fx_return_r",
+    "io.ch4_line_r",
+    "io.ch4_phono_r",
+    "io.ch3_line_r",
+    "io.ch3_phono_r",
+    "io.ch2_cd_r",
+    "io.ch2_phono_r",
+    "io.ch1_cd_r",
+    "io.ch1_line_r"
+   ]
+  },
+  {
+   "id": "ground_nut",
+   "name": "Ground nut for a turntable",
+   "kind": "terminal",
+   "count": 3,
+   "size": {
+    "dia": {"v": 8.16, "c": "photo", "src": "T_REAR", "tol": 0.1, "how": "tip to tip of the ribs"},
+    "protrude": {"v": 7.75, "c": "photo", "src": "T_BACK", "tol": 0.3, "how": "out of the wall"}
+   },
+   "dims": {
+    "rib_count": {"v": 24.0, "c": "photo", "src": "T_REAR", "tol": 0, "how": "ribs counted on two nuts"},
+    "root_dia": {"v": 7.56, "c": "photo", "src": "T_REAR", "tol": 0.1, "how": "between the ribs"},
+    "face_dia": {"v": 7.4, "c": "photo", "src": "T_REAR", "tol": 0.15, "how": "flat face"}
+   },
+   "profile": {
+    "what": "nut with 24 triangular ribs over its whole length; height 0 is the wall",
+    "c": "photo",
+    "src": "T_REAR",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [4.08, 0.0], [3.748, 0.493], [3.941, 1.056], [3.492, 1.447], [3.533, 2.04], [2.999, 2.301], [2.885, 2.885], [2.301, 2.999], [2.04, 3.533], [1.447, 3.492],
+       [1.056, 3.941], [0.493, 3.748], [0.0, 4.08], [-0.493, 3.748], [-1.056, 3.941], [-1.447, 3.492], [-2.04, 3.533], [-2.301, 2.999], [-2.885, 2.885], [-2.999, 2.301],
+       [-3.533, 2.04], [-3.492, 1.447], [-3.941, 1.056], [-3.748, 0.493], [-4.08, 0.0], [-3.748, -0.493], [-3.941, -1.056], [-3.492, -1.447], [-3.533, -2.04],
+       [-2.999, -2.301], [-2.885, -2.885], [-2.301, -2.999], [-2.04, -3.533], [-1.447, -3.492], [-1.056, -3.941], [-0.493, -3.748], [-0.0, -4.08], [0.493, -3.748],
+       [1.056, -3.941], [1.447, -3.492], [2.04, -3.533], [2.301, -2.999], [2.885, -2.885], [2.999, -2.301], [3.533, -2.04], [3.492, -1.447], [3.941, -1.056], [3.748, -0.493]
+      ],
+      "h": 7.35,
+      "colour": "#c79a4b",
+      "metal": true
+     },
+     {"rz": [[0, 7.3], [3.78, 7.3], [3.7, 7.6], [3.5, 7.75], [0, 7.75]], "colour": "#c79a4b", "metal": true}
+    ]
+   },
+   "look": {"type": "terminal", "style": "knurled brass"},
+   "material": "brass",
+   "colour": "#c79a4b",
+   "finish": "bare brass, fine turning marks and scratches on the face",
+   "detail": ["No head and no washer: the ribs run down to the wall.", "The thread does not show through the face."],
+   "motion": {"kind": "rotate", "axis": "out of the wall", "note": "unscrews to clamp the earth wire"},
+   "references": [
+    {
+     "source": "T_REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819396.jpg",
+     "shows": "three nuts straight on",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_BACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819351.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "MK_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7d248859-da51-4de3-a5e8-9b81558b1b81?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    }
+   ],
+   "build": ["Star outline with 24 ribs, 7.35 mm long.", "Slightly smaller flat face with a soft edge."],
+   "unknown": ["thread"],
+   "standard_part": "ground_terminal_knurled_din464_m4",
+   "used_for": ["io.ground_4", "io.ground_3", "io.ground_2"]
+  },
+  {
+   "id": "push_key",
+   "name": "PHONO/LINE key",
+   "kind": "button",
+   "count": 3,
+   "size": {
+    "w": {"v": 9.0, "c": "photo", "src": "T_REAR", "tol": 0.1, "how": "key"},
+    "d": {"v": 4.9, "c": "photo", "src": "T_REAR", "tol": 0.1, "how": "height on the wall"},
+    "h": {"v": 3.8, "c": "photo", "src": "T_BACK", "tol": 0.3, "how": "input 3 standing out (PHONO)"}
+   },
+   "dims": {
+    "pressed_protrude": {"v": 2.0, "c": "photo", "src": "T_BACK", "tol": 0.3, "how": "input 4 pushed in (LINE); input 2 stands at 2.2"},
+    "mark_w": {"v": 3.8, "c": "photo", "src": "T_REAR", "tol": 0.3, "how": "raised triangle, foot"},
+    "mark_h": {"v": 3.3, "c": "photo", "src": "T_REAR", "tol": 0.3, "how": "raised triangle, height"},
+    "hole_w": {"v": 9.65, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "hole in the wall"},
+    "hole_h": {"v": 5.9, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "hole in the wall"}
+   },
+   "profile": {
+    "what": "plain block with a raised triangle; height 0 is the wall when the key stands out",
+    "c": "photo",
+    "src": "T_REAR",
+    "tol": 0.2,
+    "solids": [
+     {"box": [9.0, 4.9, 9.8], "r": 0.25, "bevel": 0.2, "at": [0, 0, -6]},
+     {"xy": [[0, -1.75], [1.95, 1.6], [-1.95, 1.6]], "holes": [[[0, -1.05], [1.4, 1.25], [-1.4, 1.25]]], "h": 0.12, "at": [0, 0, 3.78]}
+    ]
+   },
+   "look": {"type": "button", "style": "push latch", "cap_color": "#141517"},
+   "material": "plastic",
+   "colour": "#141517",
+   "finish": "satin black",
+   "detail": ["The face carries an outlined triangle in relief that points up.", "Out = PHONO, in = LINE, as the arrows beside it say."],
+   "motion": {
+    "kind": "press and latch",
+    "axis": "out of the wall",
+    "travel_mm": {"v": 1.8, "c": "photo", "src": "T_BACK", "tol": 0.4, "how": "difference of a key that stands out and one that is pushed in"}
+   },
+   "references": [
+    {
+     "source": "T_REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819396.jpg",
+     "shows": "three keys straight on",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_BACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819351.jpg",
+     "shows": "from above and behind",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "MK_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7d248859-da51-4de3-a5e8-9b81558b1b81?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    }
+   ],
+   "build": ["Block 9.0 x 4.9 mm in a 9.65 x 5.9 mm hole.", "Outlined triangle on the face."],
+   "used_for": ["io.phono_line_4", "io.phono_line_3", "io.phono_line_2"]
+  },
+  {
+   "id": "rear_screw",
+   "name": "Screw of the rear wall",
+   "kind": "screw",
+   "count": 9,
+   "size": {
+    "dia": {"v": 5.01, "c": "photo", "src": "T_REAR", "tol": 0.1, "how": "nine heads"},
+    "h": {"v": 2.1, "c": "photo", "src": "T_BACK", "tol": 0.2, "how": "out of the wall"}
+   },
+   "dims": {"recess_w": {"v": 3.0, "c": "photo", "src": "T_REAR", "tol": 0.3, "how": "Phillips cross"}},
+   "profile": {
+    "what": "pan head; height 0 is the wall",
+    "c": "photo",
+    "src": "T_REAR",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, 0], [2.45, 0], [2.5, 0.3], [2.45, 0.95], [2.2, 1.55], [1.7, 1.95], [1.0, 2.1], [0, 2.1]], "colour": "#131416", "metal": true},
+     {"box": [3.0, 0.75, 2.3], "at": [0, 0, 0.8], "cut": true, "turn": 45},
+     {"box": [3.0, 0.75, 2.3], "at": [0, 0, 0.8], "cut": true, "turn": 135}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#131416",
+   "finish": "black, glossy",
+   "references": [
+    {
+     "source": "T_REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819396.jpg",
+     "shows": "all nine straight on",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_BACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819351.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "MK_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7d248859-da51-4de3-a5e8-9b81558b1b81?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    }
+   ],
+   "build": ["Pan head on the wall.", "Phillips cross."],
+   "unknown": ["thread"],
+   "standard_part": "screw_pan_phillips_iso7045",
+   "used_for": [
+    "case.rear_screw_1",
+    "case.rear_screw_2",
+    "case.rear_screw_3",
+    "case.rear_screw_4",
+    "case.rear_screw_5",
+    "case.rear_screw_6",
+    "case.rear_screw_7",
+    "case.usb_screw_1",
+    "case.usb_screw_2"
+   ]
+  },
+  {
+   "id": "usb_socket",
+   "name": "USB socket, type B",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.9, "c": "photo", "src": "T_REAR", "tol": 0.15, "how": "metal frame"},
+    "hgt": {"v": 10.6, "c": "photo", "src": "T_REAR", "tol": 0.15, "how": "metal frame"},
+    "protrude": {"v": 0.25, "c": "photo", "src": "T_BACK", "tol": 0.2, "how": "frame nearly level with the wall"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.1, "c": "photo", "src": "T_REAR", "tol": 0.15, "how": "opening"},
+    "opening_h": {"v": 8.3, "c": "photo", "src": "T_REAR", "tol": 0.15, "how": "opening, upper corners cut"},
+    "tongue_w": {"v": 5.6, "c": "photo", "src": "T_REAR", "tol": 0.15, "how": "black tongue"},
+    "tongue_h": {"v": 2.8, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "black tongue"}
+   },
+   "profile": {
+    "what": "bright metal frame with the opening for the plug and a black tongue; height 0 is the wall",
+    "c": "photo",
+    "src": "T_REAR",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [[-5.95, -5.3], [5.95, -5.3], [5.95, 5.3], [-5.95, 5.3]],
+      "holes": [[[-4.55, 4.15], [4.55, 4.15], [4.55, -2.15], [2.65, -4.15], [-2.65, -4.15], [-4.55, -2.15]]],
+      "h": 1.25,
+      "at": [0, 0, -1.0],
+      "colour": "#c8c4ba",
+      "metal": true
+     },
+     {
+      "xy": [[-4.9, -4.6], [4.9, -4.6], [4.9, 4.5], [-4.9, 4.5]],
+      "holes": [[[-4.55, 4.15], [4.55, 4.15], [4.55, -2.15], [2.65, -4.15], [-2.65, -4.15], [-4.55, -2.15]]],
+      "h": 8,
+      "at": [0, 0, -9.0],
+      "colour": "#0c0c0d"
+     },
+     {"box": [10, 9.4, 0.4], "at": [0, 0, -9.4], "colour": "#060607"},
+     {"inset": [[0, 0], [0, 7.6], [0.45, 8.1]], "w": 5.6, "d": 2.8, "r": 0.2, "at": [0, -0.35, -9.0], "colour": "#17181b"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "nickel plated steel, black plastic",
+   "colour": "#c8c4ba",
+   "finish": "bright nickel, slightly brushed",
+   "references": [
+    {
+     "source": "T_REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819396.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_BACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819351.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "MK_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7d248859-da51-4de3-a5e8-9b81558b1b81?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    }
+   ],
+   "build": ["Frame 11.9 x 10.6 mm, opening with two cut corners on top.", "Black tongue in the middle."],
+   "unknown": ["maker of the socket"],
+   "standard_part": "usb_b_receptacle",
+   "used_for": ["io.usb"]
+  },
+  {
+   "id": "mains_inlet",
+   "name": "Mains inlet IEC C14 with fuse drawer",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 29.75, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "flange"},
+    "hgt": {"v": 33.0, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "flange"},
+    "protrude": {"v": 5.0, "c": "photo", "src": "T_BACK", "tol": 0.3, "how": "face out of the wall"}
+   },
+   "dims": {
+    "flange_t": {"v": 2.5, "c": "photo", "src": "T_BACK", "tol": 0.3, "how": "step round the face"},
+    "face_w": {"v": 28.2, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "raised face"},
+    "face_h": {"v": 31.1, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "raised face"},
+    "socket_w": {"v": 24.8, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "hollow for the plug"},
+    "socket_h": {"v": 16.75, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "hollow for the plug"},
+    "corner_cut": {"v": 4.9, "c": "photo", "src": "T_REAR", "tol": 0.3, "how": "two lower corners"},
+    "drawer_w": {"v": 24.2, "c": "photo", "src": "T_REAR", "tol": 0.3, "how": "fuse drawer"},
+    "drawer_h": {"v": 8.3, "c": "photo", "src": "T_REAR", "tol": 0.3, "how": "fuse drawer without its tab"},
+    "pin_spread": {"v": 14.0, "c": "photo", "src": "T_REAR", "tol": 0.3, "how": "outer pins; IEC 60320 C14"},
+    "hollow_depth": {"v": 16.0, "c": "est", "src": null, "tol": 1, "how": "IEC 60320 C14"}
+   },
+   "profile": {
+    "what": "flange, raised face with the hollow of a C14 inlet below and the fuse drawer above; height 0 is the wall",
+    "c": "photo",
+    "src": "T_REAR",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, 0], [0, 2.1], [0.4, 2.5]], "w": 29.75, "d": 33.0, "r": 3.0},
+     {"inset": [[0, 2.4], [0, 4.7], [0.3, 5.0]], "w": 28.2, "d": 31.1, "r": 2.2},
+     {"xy": [[-12.4, -3.0], [12.4, -3.0], [12.4, 8.85], [7.5, 13.75], [-7.5, 13.75], [-12.4, 8.85]], "h": 8, "at": [0, 0, -1.0], "cut": true},
+     {
+      "xy": [[-14, -16], [14, -16], [14, 16], [-14, 16]],
+      "holes": [[[-12.4, -3.0], [12.4, -3.0], [12.4, 8.85], [7.5, 13.75], [-7.5, 13.75], [-12.4, 8.85]]],
+      "h": 15,
+      "at": [0, 0, -15.0]
+     },
+     {"box": [26, 18, 0.5], "at": [0, 5.4, -15.5], "colour": "#0a0a0b"},
+     {"box": [2.0, 4.0, 14.5], "bevel": 0.4, "at": [-7.0, 3.0, -15.0], "colour": "#c4c5c6", "metal": true},
+     {"box": [2.0, 4.0, 14.5], "bevel": 0.4, "at": [7.0, 3.0, -15.0], "colour": "#c4c5c6", "metal": true},
+     {"box": [2.0, 4.0, 14.5], "bevel": 0.4, "at": [0, 7.5, -15.0], "colour": "#c4c5c6", "metal": true},
+     {
+      "xy": [[-12.7, -13.3], [11.5, -13.3], [11.5, -5.0], [1.6, -5.0], [1.6, -3.1], [-2.8, -3.1], [-2.8, -5.0], [-12.7, -5.0]],
+      "holes": [[[-12.45, -13.05], [11.25, -13.05], [11.25, -5.25], [1.35, -5.25], [1.35, -3.1], [-2.55, -3.1], [-2.55, -5.25], [-12.45, -5.25]]],
+      "h": 0.06,
+      "at": [0, 0, 4.98],
+      "colour": "#050506"
+     },
+     {
+      "xy": [
+       [-7.9, -10.7], [-7.2, -11.4], [-4.7, -11.4], [-4.7, -10.8], [3.0, -10.8], [3.0, -11.4], [5.5, -11.4], [6.2, -10.7], [6.2, -7.8], [5.5, -7.1], [3.0, -7.1], [3.0, -7.7],
+       [-4.7, -7.7], [-4.7, -7.1], [-7.2, -7.1], [-7.9, -7.8]
+      ],
+      "holes": [
+       [
+        [-7.65, -10.6], [-7.1, -11.15], [-4.95, -11.15], [-4.95, -10.55], [3.25, -10.55], [3.25, -11.15], [5.4, -11.15], [5.95, -10.6], [5.95, -7.9], [5.4, -7.35],
+        [3.25, -7.35], [3.25, -7.95], [-4.95, -7.95], [-4.95, -7.35], [-7.1, -7.35], [-7.65, -7.9]
+       ]
+      ],
+      "h": 0.12,
+      "at": [0, 0, 4.98]
+     }
+    ]
+   },
+   "look": {"type": "socket", "style": "iec_c14 fuse"},
+   "material": "black plastic, tin plated pins",
+   "colour": "#17181a",
+   "finish": "satin, fine grain",
+   "detail": [
+    "The fuse drawer sits above the hollow, with a tab down into it.",
+    "On the drawer in relief, upside down as you look at the unit: USE ONLY WITH A 250V FUSE and the sign of a fuse.",
+    "First units of 2011 have the hollow on top and the drawer below."
+   ],
+   "references": [
+    {
+     "source": "T_REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819396.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_BACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819351.jpg",
+     "shows": "from above and behind",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "MK_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7d248859-da51-4de3-a5e8-9b81558b1b81?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    },
+    {
+     "source": "GC_REAR",
+     "url": "https://media.guitarcenter.com/is/image/MMGS7/H79227000000000-05-600x600.jpg",
+     "shows": "older kind with the hollow on top",
+     "found_on": "https://www.guitarcenter.com/Behringer/DJX900USB-Pro-Mixer-1322503211517.gc"
+    }
+   ],
+   "build": ["Flange, then the raised face.", "Hollow with two cut corners below, three pins.", "Fuse drawer with its joint line and relief above."],
+   "unknown": ["maker of the inlet"],
+   "standard_part": "iec_c14_fused_jr101",
+   "used_for": ["io.mains"]
+  },
+  {
+   "id": "power_rocker",
+   "name": "Power switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.8, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "frame"},
+    "hgt": {"v": 14.7, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "frame"},
+    "protrude": {"v": 7.25, "c": "photo", "src": "T_BACK", "tol": 0.4, "how": "ridge of the rocker out of the wall"}
+   },
+   "dims": {
+    "frame_t": {"v": 2.0, "c": "photo", "src": "T_BACK", "tol": 0.3, "how": "frame out of the wall"},
+    "opening_in_frame_w": {"v": 16.3, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "window for the rocker"},
+    "opening_in_frame_h": {"v": 11.5, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "same"},
+    "end_height": {"v": 2.75, "c": "photo", "src": "T_BACK", "tol": 0.4, "how": "both ends of the rocker"},
+    "ridge_from_middle": {"v": 3.1, "c": "photo", "src": "T_REAR", "tol": 0.3, "how": "upright ridge"},
+    "mark_w": {"v": 1.3, "c": "photo", "src": "T_REAR", "tol": 0.1, "how": "white I"},
+    "mark_h": {"v": 3.7, "c": "photo", "src": "T_REAR", "tol": 0.15, "how": "white I"}
+   },
+   "profile": {
+    "what": "frame and a rocker that is hollow on the side marked I and flat and steep on the other; height 0 is the wall",
+    "c": "photo",
+    "src": "T_REAR",
+    "tol": 0.4,
+    "solids": [
+     {"xy": [[-10.4, -7.35], [10.4, -7.35], [10.4, 7.35], [-10.4, 7.35]], "holes": [[[-8.15, -5.75], [8.15, -5.75], [8.15, 5.75], [-8.15, 5.75]]], "h": 2.0},
+     {"box": [16.6, 11.8, 0.5], "at": [0, 0, -3.4], "colour": "#08080a"},
+     {
+      "pts": [[-8.05, -3], [8.05, -3], [8.05, 2.75], [3.55, 7.1], [3.1, 7.25], [2.6, 6.95], [0.4, 5.45], [-2.0, 4.2], [-4.5, 3.3], [-6.6, 2.85], [-8.05, 2.75]],
+      "d": 11.1,
+      "colour": "#161719"
+     },
+     {"box": [1.3, 3.7, 0.08], "at": [-5.85, 0.1, 2.98], "colour": "#e8ecee"}
+    ]
+   },
+   "look": {"type": "switch", "style": "rocker", "cap_color": "#141517"},
+   "material": "black plastic",
+   "colour": "#141517",
+   "finish": "frame satin, rocker finely grained",
+   "detail": ["Turned on: the side with the white I is pressed in.", "The other half, which carries the 0, faces away and is seen from the side only."],
+   "motion": {"kind": "rocker", "axis": "upright", "positions": 2},
+   "references": [
+    {
+     "source": "T_REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819396.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "T_BACK",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819351.jpg",
+     "shows": "from above and behind",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "MK_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7d248859-da51-4de3-a5e8-9b81558b1b81?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    }
+   ],
+   "build": ["Frame 20.8 x 14.7 mm, 2 mm high.", "Rocker with a hollow and a flat half.", "White I on the hollow half."],
+   "unknown": ["mark on the half that faces away"],
+   "standard_part": "rocker_13x19",
+   "used_for": ["io.power"]
+  },
+  {
+   "id": "rating_sticker",
+   "name": "Rating label below the inlet",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 30.1, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "label"},
+    "hgt": {"v": 4.55, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "label"},
+    "protrude": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "thin label"}
+   },
+   "profile": {"what": "thin label on the wall", "c": "photo", "src": "T_REAR", "tol": 0.2, "solids": [{"box": [30.1, 4.55, 0.05], "r": 0.15, "colour": "#e3ebef"}]},
+   "look": {"type": "label"},
+   "material": "plastic film",
+   "colour": "#e3ebef",
+   "finish": "satin white, black print",
+   "detail": ["The print names the one voltage this unit is made for."],
+   "printed": "220-230V ~ 50/60Hz 32W / FUSE: T 500mA H 250 V",
+   "references": [
+    {
+     "source": "T_REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819396.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "MK_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7d248859-da51-4de3-a5e8-9b81558b1b81?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    }
+   ],
+   "build": ["Thin white label with two lines of black print."],
+   "used_for": ["case.rating_label"]
+  },
+  {
+   "id": "serial_sticker",
+   "name": "Serial number label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 44.9, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "label"},
+    "hgt": {"v": 9.0, "c": "photo", "src": "T_REAR", "tol": 0.2, "how": "label"},
+    "protrude": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "thin label"}
+   },
+   "profile": {"what": "thin label on the wall", "c": "photo", "src": "T_REAR", "tol": 0.2, "solids": [{"box": [44.9, 9.0, 0.05], "r": 0.6, "colour": "#e3ebef"}]},
+   "look": {"type": "label"},
+   "material": "plastic film",
+   "colour": "#e3ebef",
+   "finish": "white, black print",
+   "detail": ["Bar code with a line of figures below it. Show no real number: write S/N."],
+   "references": [
+    {
+     "source": "T_REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/13819396.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "MK_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/7d248859-da51-4de3-a5e8-9b81558b1b81?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2478337830-dj-set-2xgemini-mdj-900-behringer-djx900usb-mixer"
+    }
+   ],
+   "build": ["Thin white label.", "Plain bars and the letters S/N."],
+   "used_for": ["case.serial_label"]
+  },
+  {
+   "id": "power_cord",
+   "name": "Mains cord (loose)",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "w": {"v": 170.0, "c": "photo", "src": "T_CORD", "tol": 30, "how": "width of the coil, scaled by the plugs"},
+    "d": {"v": 120.0, "c": "photo", "src": "T_CORD", "tol": 30, "how": "same"},
+    "h": {"v": 24.0, "c": "photo", "src": "T_CORD", "tol": 6, "how": "thickness of the plug"}
+   },
+   "dims": {"cable_dia": {"v": 6.5, "c": "photo", "src": "T_CORD", "tol": 1.5, "how": "scaled by the plugs"}},
+   "profile": {
+    "what": "coil of round cable; only for a picture of the whole set",
+    "c": "photo",
+    "src": "T_CORD",
+    "tol": 30,
+    "solids": [
+     {
+      "path": [
+       [70.0, 0.0, 4.0], [65.78, 15.39, 4.38], [53.62, 28.93, 4.76], [35.0, 38.97, 5.13], [12.16, 44.32, 5.51], [-12.16, 44.32, 5.89], [-35.0, 38.97, 6.27],
+       [-53.62, 28.93, 6.64], [-65.78, 15.39, 7.02], [-70.0, 0.0, 7.4], [-65.78, -15.39, 7.78], [-53.62, -28.93, 8.16], [-35.0, -38.97, 8.53], [-12.16, -44.32, 8.91],
+       [12.16, -44.32, 9.29], [35.0, -38.97, 9.67], [53.62, -28.93, 10.04], [65.78, -15.39, 10.42], [70.0, -0.0, 10.8], [65.78, 15.39, 11.18], [53.62, 28.93, 11.56],
+       [35.0, 38.97, 11.93], [12.16, 44.32, 12.31], [-12.16, 44.32, 12.69], [-35.0, 38.97, 13.07], [-53.62, 28.93, 13.44], [-65.78, 15.39, 13.82], [-70.0, 0.0, 14.2],
+       [-65.78, -15.39, 14.58], [-53.62, -28.93, 14.96], [-35.0, -38.97, 15.33], [-12.16, -44.32, 15.71], [12.16, -44.32, 16.09], [35.0, -38.97, 16.47],
+       [53.62, -28.93, 16.84], [65.78, -15.39, 17.22], [70.0, -0.0, 17.6]
+      ],
+      "dia": 6.5,
+      "colour": "#141414"
+     }
+    ]
+   },
+   "look": {"type": "label"},
+   "material": "black PVC",
+   "colour": "#141414",
+   "finish": "satin",
+   "detail": ["Comes in the box: IEC C13 at one end, the plug of the country at the other (Schuko on the photo)."],
+   "references": [
+    {
+     "source": "T_CORD",
+     "url": "https://images.static-thomann.de/pics/bdb/_25/259424/13819341_800.jpg",
+     "shows": "both cables",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_BOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/lieferumfang-1024x617.jpg",
+     "shows": "everything in the carton",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    }
+   ],
+   "build": ["Only needed for a picture of the whole set."],
+   "unknown": ["length"],
+   "used_for": ["box.power_cord"]
+  },
+  {
+   "id": "usb_cable",
+   "name": "USB cable A to B (loose)",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "w": {"v": 120.0, "c": "photo", "src": "T_CORD", "tol": 30, "how": "width of the coil, scaled by the plugs"},
+    "d": {"v": 90.0, "c": "photo", "src": "T_CORD", "tol": 30, "how": "same"},
+    "h": {"v": 12.0, "c": "photo", "src": "T_CORD", "tol": 3, "how": "thickness of a plug"}
+   },
+   "dims": {"cable_dia": {"v": 4.5, "c": "photo", "src": "T_CORD", "tol": 1, "how": "scaled by the plugs"}},
+   "profile": {
+    "what": "coil of round cable; only for a picture of the whole set",
+    "c": "photo",
+    "src": "T_CORD",
+    "tol": 30,
+    "solids": [
+     {
+      "path": [
+       [50.0, 0.0, 3.0], [46.98, 11.63, 3.26], [38.3, 21.85, 3.52], [25.0, 29.44, 3.78], [8.68, 33.48, 4.04], [-8.68, 33.48, 4.31], [-25.0, 29.44, 4.57],
+       [-38.3, 21.85, 4.83], [-46.98, 11.63, 5.09], [-50.0, 0.0, 5.35], [-46.98, -11.63, 5.61], [-38.3, -21.85, 5.87], [-25.0, -29.44, 6.13], [-8.68, -33.48, 6.39],
+       [8.68, -33.48, 6.66], [25.0, -29.44, 6.92], [38.3, -21.85, 7.18], [46.98, -11.63, 7.44], [50.0, -0.0, 7.7], [46.98, 11.63, 7.96], [38.3, 21.85, 8.22],
+       [25.0, 29.44, 8.48], [8.68, 33.48, 8.74], [-8.68, 33.48, 9.01], [-25.0, 29.44, 9.27], [-38.3, 21.85, 9.53], [-46.98, 11.63, 9.79], [-50.0, 0.0, 10.05],
+       [-46.98, -11.63, 10.31], [-38.3, -21.85, 10.57], [-25.0, -29.44, 10.83], [-8.68, -33.48, 11.09], [8.68, -33.48, 11.36], [25.0, -29.44, 11.62], [38.3, -21.85, 11.88],
+       [46.98, -11.63, 12.14], [50.0, -0.0, 12.4]
+      ],
+      "dia": 4.5,
+      "colour": "#1a1a1a"
+     }
+    ]
+   },
+   "look": {"type": "label"},
+   "material": "black PVC",
+   "colour": "#1a1a1a",
+   "finish": "satin",
+   "detail": ["Comes in the box."],
+   "references": [
+    {
+     "source": "T_CORD",
+     "url": "https://images.static-thomann.de/pics/bdb/_25/259424/13819341_800.jpg",
+     "shows": "both cables",
+     "found_on": "https://www.thomann.de/be/behringer_djx900_usb.htm?type=category"
+    },
+    {
+     "source": "B_BOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/10/lieferumfang-1024x617.jpg",
+     "shows": "everything in the carton",
+     "found_on": "https://www.bonedo.de/artikel/behringer-djx900-usb/"
+    }
+   ],
+   "build": ["Only needed for a picture of the whole set."],
+   "unknown": ["length"],
+   "used_for": ["box.usb_cable"]
+  }
+ ]
+}

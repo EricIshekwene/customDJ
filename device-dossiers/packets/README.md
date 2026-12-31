@@ -20,6 +20,7 @@ packet up when you build it.
    column of `INDEX.md` says what to expect: most stops are the label check on a generic jog wheel ("thin overlay on Machined
    record"), after the GLB is written. A turntable stops at pieces that are drawn only for units named in `turntable_io.py` and
    `arms.py`. Those messages go away as you model the unit; they are not faults in the packet.
+   `assemble.py` prints `UNSURE CUT <piece>` when Blender may have cut a piece wrongly: look at that piece in the `.blend`.
 6. Model the pieces in `parts.json` one by one. Use `profile` for the side outline and `build` for the order of the steps, then
    follow `../../studio/AGENTS.md` for lettering, views and review.
 7. Continue with "Adding another measured preset" in `../../studio/V3-PLAN.md`. `node device-dossiers/packets/tools/studio_check.mjs
@@ -64,6 +65,9 @@ these, so compare with its picture, and copy its drawing code when you add one o
 - `h` is the height above the top face. `x` and `y` are the centre of a piece.
 - `z` of a piece on the top is the level it stands on. A piece on the front, rear or an end is given by its centre on that wall.
   A case piece is given by its lowest point.
+- `orientation: "horizontal"` on a control turns its piece by 90 degrees when the unit is put together. Such a cap is drawn like a channel
+  fader cap, long side along `x`. A crossfader without `orientation` has its cap drawn as it stands on the mixer.
+- A control on an end wall gives its size on the wall as `w` and `hgt`, and how far it stands out as `protrude`.
 - `slot` and `opening` are cut through the top cover at that place.
 - `profile.rz` is the side outline of a round piece: radius and height, from the bottom to the top. `pts`, `wide` and `narrow`
   are front and side outlines in the same way. Their heights count from the level the piece stands on (0 is the top face for a

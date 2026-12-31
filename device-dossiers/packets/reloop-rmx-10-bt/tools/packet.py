@@ -5,13 +5,11 @@ the maker's three-quarter renders through five solved cameras; tolerances are wh
 
 import os, sys
 
-KIT = os.environ.get("MEASURE_KIT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../tools/kit")
+KIT = os.environ.get("MEASURE_KIT", "/home/user/measure-kit")
 sys.path.insert(0, KIT)
 from kit import *
 
-P = Packet(
-    "reloop-rmx-10-bt", raw=os.environ.get("RAW") or os.path.join(os.environ.get("RAW_ROOT", "raw"), "reloop-rmx-10-bt"), kit=KIT
-)
+P = Packet("reloop-rmx-10-bt", raw=os.environ.get("RAW", "/home/user/raw/reloop-rmx-10-bt"), kit=KIT)
 M = "manual/Reloop-rmx-10_bt_instruction_manual_20191219.pdf"
 P.source("M4", M, page=4, title="Instruction manual p.4: top view render with numbers", tag="photo", tol=0.1)
 P.source("M5F", M, page=5, title="Instruction manual p.5: front view render", tag="photo", tol=0.1)
@@ -269,7 +267,7 @@ P.part(
     colour="#1e1e1e",
     finish="satin black powder coat",
     detail=[
-        "The front and rear wall turn round the corner and end 12 mm along the side; then an open gap of 5.5 to 5.7 mm, then the side panel. Inside the gap it is dark.",
+        "The front and rear wall turn round the corner and end 12 mm along the side; then an open gap of 5.5 to 5.7 mm, then the side panel. Looking into the gap past the front or rear wall you see the turned-in end of the side panel, a grey face hardly darker than the panel; looking the other way it is dark.",
         "15 upright vent slots in the rear two thirds of each side, both sides the same.",
         "The front and rear wall stand 7.5 and 7.4 mm back from the edge of the plate, the sides 4.0 mm.",
         "Lower corners of the front and rear wall are cut out 1.0 x 1.3 mm for the fold.",
@@ -300,13 +298,23 @@ P.part(
     "Top cover plate",
     "plate",
     dict(w=W, d=D, h=T),
-    dims=dict(overhang_side=CX0, overhang_rear=CY0, overhang_front=D - CY1),
+    dims=dict(
+        overhang_side=CX0,
+        overhang_rear=CY0,
+        overhang_front=D - CY1,
+        opening_edge_break=m(
+            0.17,
+            "fine line round every opening, 1.5 to 2 px wide: bright where the edge faces right, rear or front, dark where it faces left",
+            0.05,
+        ),
+        outer_edge_break=f(0.1, "one brighter row along the upper edge", 0.06),
+    ),
     look=dict(type="plate"),
     material="sheet metal, 1.5 mm",
     colour=BLACK,
     finish="fine matt black powder coat with white, grey and blue print",
     detail=[
-        "Flat sheet with square edges, corner radius 3.7.",
+        "Flat sheet, corner radius 3.7, all edges broken by 0.1 to 0.2 mm: every opening is drawn by a fine bright or dark line.",
         COVER_HOLES,
         "Six flush cross-head screws, two of them on the lines beside the EQ.",
     ],
@@ -318,11 +326,13 @@ P.part(
     ],
     build=[
         "Flat plate 180 x 260 x 1.5, corners 3.7.",
-        "Cut the openings and slots.",
+        "Cut the openings and slots; the sizes are between the walls. Break every edge by 0.17.",
         "Print the artwork (P.print entries of the dossier).",
     ],
 )
-XP = photo(118.04, "M4", "plate edge, x 31.10 to 149.14"), photo(30.0, "M4", "plate edge, y 215.0 to 245.0")
+XP = photo(118.2, "M4", "outer side of its broken edge, x 30.92 to 149.12"), photo(
+    30.08, "M4", "outer side of its broken edge, y 214.94 to 245.02"
+)
 P.part(
     "crossfader_plate",
     "Crossfader plate",
@@ -330,13 +340,20 @@ P.part(
     dict(w=XP[0], d=XP[1], h=est(1.5, "same sheet as the cover; only the flush top face is visible", 0.5)),
     dims=dict(
         corner_r=v(1.7, "AB2+PP", "corner of the dark gap", 0.4),
-        gap=m(0.5, "dark line all round", 0.06),
-        opening_w=m(119.05, "x 30.60 to 149.65"),
-        opening_d=m(30.94, "y 214.51 to 245.45"),
+        gap=m(
+            0.42,
+            "left and right .35, front and rear .46; from above the floor of the gap is almost as light as the plate, at an angle it is a dark line",
+            0.12,
+        ),
+        edge_break=m(
+            0.17, "thin line along the edge: bright where the edge faces right, rear or front, dark where it faces left", 0.05
+        ),
+        opening_w=m(118.89, "between the walls, x 30.53 to 149.42"),
+        opening_d=m(31.0, "between the walls, y 214.50 to 245.50"),
         opening_corner_r=v(2.1, "AB2+PP", "corner of the dark gap", 0.4),
-        slot_w=m(3.2, "y 228.5 to 231.7", 0.1),
-        slot_len=m(52.09, "x 64.01 to 116.10"),
-        slot_y=m(230.1, "middle of the slot"),
+        slot_w=m(3.06, "between the walls, y 228.47 to 231.53; the broken edge makes it 3.4 at the surface", 0.1),
+        slot_len=m(51.97, "between the walls, x 64.02 to 115.99"),
+        slot_y=m(230.0, "middle of the slot"),
         screw_hole_dia=m(6.45, "ring round the screw"),
         screw_spacing=m(105.0, "x 37.5 and 142.5"),
         below_top_face=v(0.0, "AB2+PP+AB1", "flush with the cover on all three pictures", 0.1),
@@ -345,10 +362,11 @@ P.part(
         kind="solids",
         solids=[
             dict(
-                xy=rrect(0, 0, 118.04, 30.0, 1.7),
+                xy=rrect(0, 0, 118.2, 30.08, 1.7),
                 h=1.5,
+                round=0.17,
                 colour="#1e1e1e",
-                holes=[rrect(-0.07, 0.1, 52.09, 3.2, 1.59), circ(-52.62, 0, 6.45), circ(52.38, 0, 6.45)],
+                holes=[rrect(-0.02, -0.02, 51.97, 3.06, 1.52), circ(-52.52, -0.02, 6.45), circ(52.48, -0.02, 6.45)],
             )
         ],
         c="photo",
@@ -361,12 +379,15 @@ P.part(
     colour="#1e1e1e",
     finish="as the cover, a trace lighter",
     detail=[
-        "Lies flush in its opening with a 0.5 mm dark gap all round.",
+        "Lies flush in its opening with a narrow gap all round, 0.35 mm at the ends and 0.46 mm at the long sides; both edges of the gap are broken, which draws two fine lines.",
         "Slot with round ends for the crossfader stem.",
         "At the left and right gap two short darker slits (y 218.1 to 219.8 and 241.1 to 242.9): probably the lugs that hold it.",
     ],
     refs=[("M4", "straight from above"), ("AB2", "corners and gap"), ("PP", "gap and screws"), ("TP", "straight from above")],
-    build=["Plate with rounded corners, slot and two countersunk holes.", "Set it flush in the opening of the cover."],
+    build=[
+        "Plate with rounded corners, slot and two countersunk holes, all edges broken by 0.17.",
+        "Set it flush in the opening of the cover.",
+    ],
     mount="two flush screws; take them out to change the crossfader (page: replaceable)",
     unknown=["what lies under it"],
 )
@@ -664,7 +685,12 @@ P.part(
     material="nickel-plated steel",
     colour="#c4c4c2",
     finish="bright metal",
-    refs=[("M5F", "bright strip under each knob"), ("M5R", "the same from behind")],
+    refs=[
+        ("M5F", "bright strip under each knob"),
+        ("M5R", "the same from behind"),
+        ("FR", "bright rim under the front knobs"),
+        ("BA", "bright rim under the rear knobs"),
+    ],
     build=["Flat ring or nut; only its edge shows."],
     unknown=["round washer or hexagon nut"],
 )
@@ -790,7 +816,12 @@ P.part(
     material="steel",
     colour="#8d8d8b",
     finish="bare metal",
-    refs=[("M5F", "blade under the three caps"), ("M5R", "the same from behind")],
+    refs=[
+        ("M5F", "blade under the three caps"),
+        ("M5R", "the same from behind"),
+        ("AB1", "blade between the panel and the cap of channel 1"),
+        ("AB2", "light patch in the slot under the cap of channel 1"),
+    ],
     build=["Flat blade through the slot into the cap."],
 )
 P.part(
@@ -800,9 +831,11 @@ P.part(
     dict(w=est(12, "hidden under the plate", 4), d=est(62, "hidden under the plate", 6), h=est(1, "hidden thickness", 0.5)),
     dims=dict(
         floor_below_top_face=v(2.0, "AB2", "far end wall of the slot", 0.4),
-        opening_w=m(3.27, "slot in the cover, 3.31 and 3.24", 0.06),
-        opening_d=m(51.94, "slot in the cover, y 150.03 to 201.97", 0.06),
-        opening_corner_r=m(1.63, "round ends", 0.1),
+        opening_w=m(
+            2.97, "slot in the cover between the walls, x 49.50 to 52.47; the broken edge makes it 3.27 at the surface", 0.08
+        ),
+        opening_d=m(52.0, "slot in the cover between the walls, y 150.00 to 202.00", 0.06),
+        opening_corner_r=m(1.48, "round ends", 0.1),
     ),
     profile=dict(
         kind="solids",
@@ -817,7 +850,10 @@ P.part(
     colour="#1b1b1b",
     finish="matt; a dark grey floor shows through the slot",
     refs=[("M4", "slot with round ends"), ("PP", "slot at an angle"), ("AB2", "floor and end wall of the slot")],
-    build=["Cut the slot 3.27 x 51.94 with round ends.", "Close it with a dark grey floor 2.0 mm below the top face."],
+    build=[
+        "Cut the slot 2.97 x 52.0 with round ends and break its edge by 0.15.",
+        "Close it with a dark grey floor 2.0 mm below the top face.",
+    ],
     unknown=["maker and size of the fader"],
 )
 
@@ -952,9 +988,9 @@ P.part(
         h=est(1.6, "hidden thickness", 0.6),
     ),
     dims=dict(
-        opening_w=m(17.44, "x 62.28 to 79.72", 0.06),
-        opening_d=m(8.26, "y 16.60 to 24.86", 0.06),
-        opening_corner_r=m(4.13, "full round ends", 0.05),
+        opening_w=m(17.43, "between the walls, x 62.25 to 79.67", 0.06),
+        opening_d=m(7.95, "between the walls, y 16.70 to 24.65; 8.3 at the surface over the broken edge", 0.08),
+        opening_corner_r=m(3.97, "full round ends", 0.06),
         below_top_face=v(1.3, "AB1+AB2", "far wall of the opening beside the lever", 0.3),
         crescent_w=m(0.9, "dark gap at both ends", 0.1),
         crescent_len=m(2.1, "dark gap at both ends", 0.15),
@@ -1021,8 +1057,8 @@ P.part(
     "panel",
     dict(w=est(9.4, "hidden edge", 1), d=est(6.2, "hidden edge", 1), h=est(1.0, "hidden thickness", 0.5)),
     dims=dict(
-        opening_w=m(7.82, "x 27.10 to 34.92", 0.06),
-        opening_d=m(4.76, "y 142.70 to 147.46", 0.06),
+        opening_w=m(7.52, "between the walls, x 27.25 to 34.77; 7.9 at the surface over the broken edge", 0.08),
+        opening_d=m(4.66, "between the walls, y 142.65 to 147.31", 0.08),
         opening_corner_r=m(0.2, "nearly square", 0.1),
         below_top_face=v(1.3, "AB2", "far wall of the opening", 0.4),
     ),
@@ -1328,8 +1364,8 @@ P.place("top_cover", "cover", MX, MY, H - T, parent="case")
 P.place(
     "crossfader_plate",
     "crossfader_plate",
-    m(90.12, "middle of the plate"),
-    m(230.0, "middle of the plate"),
+    m(90.02, "middle of the plate"),
+    m(229.98, "middle of the plate"),
     H - 1.5,
     parent="cover",
 )
@@ -1434,7 +1470,7 @@ for n, x, cx in ((1, 71.0, 51.0), (2, 110.0, 129.0)):
         "selector_bed",
         f"selector_bed_{n}",
         m(x, "middle of the opening", 0.06),
-        m(20.73, "middle of the opening", 0.06),
+        m(20.68, "middle of the opening", 0.06),
         H,
         parent="cover",
     )
@@ -1461,7 +1497,7 @@ for n, x, cx in ((1, 71.0, 51.0), (2, 110.0, 129.0)):
         "fader_stem",
         f"fader_stem_{n}",
         m(cx, "middle of the slot", 0.06),
-        m(176.0, "as the cap", 0.1),
+        m(176.08, "as the cap", 0.1),
         H + 1.734 - 4,
         parent=f"fader_body_{n}",
     )
@@ -1469,14 +1505,14 @@ for n, x, cx in ((1, 71.0, 51.0), (2, 110.0, 129.0)):
         "fader_cap",
         f"fader_cap_{n}",
         m(cx, "middle of the cap", 0.08),
-        m(176.0, "middle of the cap: the fader stands in the middle on the straight view", 0.1),
+        m(176.08, "white line of the cap, corrected for its height: exactly on the middle line of the scale", 0.06),
         H + 1.734,
         parent=f"fader_stem_{n}",
     )
     P.control_of(
         [f"fader_cap_{n}", f"fader_stem_{n}", f"fader_body_{n}"],
         f"mixer.fader_{n}",
-        (m(cx, "middle of the cap", 0.08), m(176.0, "middle of the scale", 0.1)),
+        (m(cx, "middle of the cap", 0.08), m(176.08, "middle of the cap and of the scale", 0.06)),
         "mixer",
         f"Line fader channel {n}",
         "channel_fader",
@@ -1484,7 +1520,7 @@ for n, x, cx in ((1, 71.0, 51.0), (2, 110.0, 129.0)):
         src="M4",
         tol=0.1,
         cap=dict(w=19.96, d=9.82, h=17.07, color="#141414", line=True, line_color="#f2f2f2"),
-        slot=dict(x=cx, y0=150.03, y1=201.97, w=3.27),
+        slot=dict(x=cx, y0=150.0, y1=202.0, w=2.97),
         manual_ref="4",
     )
 P.place(
@@ -1517,12 +1553,12 @@ P.control_of(
     tol=0.1,
     orientation="horizontal",
     cap=dict(w=9.82, d=19.96, h=16.38, color="#141414", line=True, line_color="#f2f2f2"),
-    slot=dict(y=230.1, x0=64.01, x1=116.1, w=3.2),
+    slot=dict(y=230.0, x0=64.02, x1=115.99, w=3.06),
     travel_mm=45,
     manual_ref="5",
 )
 P.place(
-    "cue_bed", "cue_bed", m(31.01, "middle of the opening", 0.06), m(145.08, "middle of the opening", 0.06), H, parent="cover"
+    "cue_bed", "cue_bed", m(31.01, "middle of the opening", 0.06), m(144.98, "middle of the opening", 0.06), H, parent="cover"
 )
 P.put(
     "cue_slider",
@@ -2168,7 +2204,7 @@ for (a, b), (c, d) in (((37.00, 49.33), (52.65, 65.21)), ((114.94, 127.35), (130
 for x0, x1, (a, b), (c, d) in (
     (66.66, 67.79, (217.95, 227.01), (232.52, 241.59)),
     (78.17, 78.77, (220.76, 227.0), (232.53, 238.76)),
-    (89.47, 90.51, (217.94, 227.01), (232.52, 241.6)),
+    (89.42, 90.03, (217.95, 227.01), (232.52, 241.6)),
     (100.67, 101.27, (220.76, 227.0), (232.53, 238.76)),
     (111.65, 112.77, (217.95, 227.01), (232.52, 241.59)),
 ):
@@ -2340,8 +2376,8 @@ P.gaps = [
     "No bottom picture and no inside picture was found: the place of the feet along the depth (10 mm either way), bottom screws, vents and the type label are not known.",
     "No straight left or right view exists; both sides were laid flat from three-quarter pictures (PP and AB1 for the left, AB2 for the right).",
     "No service manual, no spare part shop page and no spare part numbers were found for this unit.",
-    "All maker pictures are renders. The one real photo shows the top only; on it the pairing light is a deeper blue.",
-    "The three-quarter renders show the two channel faders at other places than the straight view; the packet keeps the middle position of the straight view.",
+    "All maker pictures are renders. The one real photo shows the top only; on it the pairing light is a deeper blue. No detail picture (close-up) of a single part was found; the details were read on the 1,800 px renders and on the manual renders (10 px per mm).",
+    "fader_body, selector_bed and cue_bed lie behind their openings: only the opening, the depth and the colour could be measured, so their own width and depth are estimates a little larger than the opening.",
     "The task text says 2018; the maker announced the unit on 6 November 2019.",
     "Twelve small labels on the rear (POWER, ON, OFF, AC IN, MASTER, REC, CD, PHONO, GND) stand 0.3 to 1.6 mm away from their place in the manual picture; the packet follows the two product pictures and each label carries the manual place in its note.",
     "The rear print says 29 W, the manual 3.5 W, the product page 4.5 W.",
@@ -2372,7 +2408,7 @@ P.play = [
 ]
 if os.path.exists(f"{P.raw}/work/flat.json"):
     P.flat_file("TP", "work/flat.json", note="seen by eye on the overlay all outlines sit on their edges.")
-for k, q in (("AB2", "hero"), ("PP", "pp"), ("AB1", "ab1"), ("FR", "fr"), ("BA", "ba")):
+for k, q in (("AB2", "hero"), ("PP", "pp"), ("AB1", "ab1"), ("FR", "fr"), ("BA", "ba"), ("TP", "tp")):
     P.camera_file(k, f"work/cam-{q}.json")
 if __name__ == "__main__":
     sys.exit(

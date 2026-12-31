@@ -1,0 +1,2549 @@
+{
+ "schema": "parts/2.0",
+ "id": "omnitronic-trm-422",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Case: folded steel sheet, bottom and four walls",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 410.0, "c": "pub", "src": "SPEC", "how": "case width; the drawing is 410.0 wide as well"},
+    "d": {"v": 270.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "front wall to rear wall, without sockets; written in the drawing"},
+    "h": {"v": 80.0, "c": "drw", "src": "DIM", "tol": 0.2, "how": "case bottom to the underside of the top plate"}
+   },
+   "dims": {
+    "sheet": {"v": 1.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "edge of the end walls, seen at both ends of the front and rear wall"},
+    "bend_r_low": {"v": 1.8, "c": "drw", "src": "DIM", "tol": 0.2, "how": "lower edges"},
+    "bend_r_top": {"v": 1.8, "c": "drw", "src": "DIM", "tol": 0.2, "how": "upper edges"},
+    "notch_w": {"v": 10.0, "c": "drw", "src": "DIM", "tol": 0.2, "how": "dark notch under the top plate at each end of the front and rear wall, x 0 to 10"},
+    "notch_h": {"v": 1.8, "c": "drw", "src": "DIM", "tol": 0.2, "how": "z 84.2 to 86.0"},
+    "slit_h": {"v": 54.4, "c": "drw", "src": "DIM", "tol": 0.3, "how": "slit between the end wall and the front or rear wall, z 18.8 to 73.2"},
+    "slit_w": {"v": 0.9, "c": "photo", "src": "FRONT+ANGLE_L+ANGLE_R", "tol": 0.3, "how": "x 1.0 to 1.9; the drawing opens it to 3.0"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [406.4, 266.4, 1.0], "at": [0, 0, 6.0]},
+     {
+      "pts": [
+       [-133.2, 7.0], [-133.2, 7.0], [-133.447, 7.039], [-133.67, 7.153], [-133.847, 7.33], [-133.961, 7.553], [-134.0, 7.8], [-134.0, 84.2], [-133.961, 84.447],
+       [-133.847, 84.67], [-133.67, 84.847], [-133.447, 84.961], [-133.2, 85.0], [-125.0, 85.0], [-125.0, 86.0], [-133.2, 86.0], [-133.756, 85.912], [-134.258, 85.656],
+       [-134.656, 85.258], [-134.912, 84.756], [-135.0, 84.2], [-135.0, 7.8], [-134.912, 7.244], [-134.656, 6.742], [-134.258, 6.344], [-133.756, 6.088], [-133.2, 6.0],
+       [-133.2, 6.0]
+      ],
+      "d": 408.0,
+      "turn": 90
+     },
+     {"cyl": [11.4, 4], "at": [-133.5, -136.0, 64.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-133.5, -136.0, 50.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-133.5, -136.0, 36.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-119.5, -136.0, 64.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-119.5, -136.0, 50.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-119.5, -136.0, 36.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-88.5, -136.0, 64.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-88.5, -136.0, 50.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-88.5, -136.0, 36.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-74.5, -136.0, 64.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-74.5, -136.0, 50.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-74.5, -136.0, 36.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-43.5, -136.0, 64.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-43.5, -136.0, 50.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-43.5, -136.0, 36.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-29.5, -136.0, 64.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-29.5, -136.0, 50.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [-29.5, -136.0, 36.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [1.5, -136.0, 64.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [1.5, -136.0, 50.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [1.5, -136.0, 36.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [15.5, -136.0, 64.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [15.5, -136.0, 50.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.4, 4], "at": [15.5, -136.0, 36.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [10.0, 4], "at": [35.5, -136.0, 70.5], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [10.0, 4], "at": [49.5, -136.0, 70.5], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [10.0, 4], "at": [35.5, -136.0, 50.5], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [10.0, 4], "at": [49.5, -136.0, 50.5], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [10.0, 4], "at": [35.5, -136.0, 30.5], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [10.0, 4], "at": [49.5, -136.0, 30.5], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [10.0, 4], "at": [92.0, -136.0, 72], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [10.0, 4], "at": [92.0, -136.0, 58], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [10.0, 4], "at": [92.0, -136.0, 43], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [10.0, 4], "at": [92.0, -136.0, 29], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [21.0, 4], "at": [130.0, -136.0, 65], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [21.0, 4], "at": [130.0, -136.0, 40], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [21.0, 4], "at": [71.0, -136.0, 65], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [21.0, 4], "at": [71.0, -136.0, 36], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [22.4, 4], "at": [-175.0, -136.0, 61.2], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [22.4, 4], "at": [-175.0, -136.0, 36.2], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [7.5, 4], "at": [-134.2, -136.0, 75.8], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [7.5, 4], "at": [-89.2, -136.0, 75.8], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [7.5, 4], "at": [-44.2, -136.0, 75.8], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [7.5, 4], "at": [0.8, -136.0, 75.8], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [4.0, 4], "at": [-126.5, -136.0, 19.5], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [4.0, 4], "at": [-81.5, -136.0, 19.5], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [4.0, 4], "at": [-36.5, -136.0, 19.5], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [4.0, 4], "at": [8.5, -136.0, 19.5], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [9.6, 4], "at": [165.5, -136.0, 72], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [9.6, 4], "at": [165.5, -136.0, 55], "axis": [0, 1, 0], "cut": true},
+     {"box": [13.0, 19.0, 4], "r": 0.5, "at": [156.0, -136.0, 23.9], "axis": [0, 1, 0], "cut": true},
+     {"box": [27.0, 31.0, 4], "r": 1.0, "at": [185.0, -136.0, 27.9], "axis": [0, 1, 0], "cut": true},
+     {"box": [9.0, 14, 1.8], "at": [-199.5, -131.0, 84.2], "cut": true},
+     {"pts": [[-204.1, 18.2], [-204.0, 18.2], [-203.1, 19.2], [-203.1, 72.8], [-204.0, 73.8], [-204.1, 73.8]], "d": 4, "at": [0, -135.0, 0], "cut": true},
+     {"box": [9.0, 14, 1.8], "at": [199.5, -131.0, 84.2], "cut": true},
+     {"pts": [[204.1, 18.2], [204.0, 18.2], [203.1, 19.2], [203.1, 72.8], [204.0, 73.8], [204.1, 73.8]], "d": 4, "at": [0, -135.0, 0], "cut": true},
+     {
+      "pts": [
+       [133.2, 6.0], [133.2, 6.0], [133.756, 6.088], [134.258, 6.344], [134.656, 6.742], [134.912, 7.244], [135.0, 7.8], [135.0, 84.2], [134.912, 84.756], [134.656, 85.258],
+       [134.258, 85.656], [133.756, 85.912], [133.2, 86.0], [125.0, 86.0], [125.0, 85.0], [133.2, 85.0], [133.447, 84.961], [133.67, 84.847], [133.847, 84.67],
+       [133.961, 84.447], [134.0, 84.2], [134.0, 7.8], [133.961, 7.553], [133.847, 7.33], [133.67, 7.153], [133.447, 7.039], [133.2, 7.0], [133.2, 7.0]
+      ],
+      "d": 408.0,
+      "turn": 90
+     },
+     {"cyl": [6.6, 4], "at": [-159.6, 136.0, 26], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [9.5, 4], "at": [-143.0, 136.0, 26], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 4], "at": [111.0, 136.0, 51], "axis": [0, -1, 0], "cut": true},
+     {"box": [9.0, 14, 1.8], "at": [-199.5, 131.0, 84.2], "cut": true},
+     {"pts": [[-204.1, 18.2], [-204.0, 18.2], [-203.1, 19.2], [-203.1, 72.8], [-204.0, 73.8], [-204.1, 73.8]], "d": 4, "at": [0, 135.0, 0], "cut": true},
+     {"box": [9.0, 14, 1.8], "at": [199.5, 131.0, 84.2], "cut": true},
+     {"pts": [[204.1, 18.2], [204.0, 18.2], [203.1, 19.2], [203.1, 72.8], [204.0, 73.8], [204.1, 73.8]], "d": 4, "at": [0, 135.0, 0], "cut": true},
+     {
+      "pts": [
+       [203.2, 6.0], [203.2, 6.0], [203.756, 6.088], [204.258, 6.344], [204.656, 6.742], [204.912, 7.244], [205.0, 7.8], [205.0, 84.2], [204.912, 84.756], [204.656, 85.258],
+       [204.258, 85.656], [203.756, 85.912], [203.2, 86.0], [195.0, 86.0], [195.0, 85.0], [203.2, 85.0], [203.447, 84.961], [203.67, 84.847], [203.847, 84.67],
+       [203.961, 84.447], [204.0, 84.2], [204.0, 7.8], [203.961, 7.553], [203.847, 7.33], [203.67, 7.153], [203.447, 7.039], [203.2, 7.0], [203.2, 7.0]
+      ],
+      "d": 270.0
+     },
+     {
+      "pts": [
+       [-203.2, 7.0], [-203.2, 7.0], [-203.447, 7.039], [-203.67, 7.153], [-203.847, 7.33], [-203.961, 7.553], [-204.0, 7.8], [-204.0, 84.2], [-203.961, 84.447],
+       [-203.847, 84.67], [-203.67, 84.847], [-203.447, 84.961], [-203.2, 85.0], [-195.0, 85.0], [-195.0, 86.0], [-203.2, 86.0], [-203.756, 85.912], [-204.258, 85.656],
+       [-204.656, 85.258], [-204.912, 84.756], [-205.0, 84.2], [-205.0, 7.8], [-204.912, 7.244], [-204.656, 6.742], [-204.258, 6.344], [-203.756, 6.088], [-203.2, 6.0],
+       [-203.2, 6.0]
+      ],
+      "d": 270.0
+     }
+    ],
+    "front_outline": [
+     [0.0, 7.8], [0.088, 7.244], [0.344, 6.742], [0.742, 6.344], [1.244, 6.088], [1.8, 6.0], [408.2, 6.0], [408.756, 6.088], [409.258, 6.344], [409.656, 6.742],
+     [409.912, 7.244], [410.0, 7.8], [410.0, 84.2], [409.912, 84.756], [409.656, 85.258], [409.258, 85.656], [408.756, 85.912], [408.2, 86.0], [1.8, 86.0], [1.244, 85.912],
+     [0.742, 85.656], [0.344, 85.258], [0.088, 84.756], [0.0, 84.2]
+    ],
+    "end_outline": [
+     [0.0, 7.8], [0.088, 7.244], [0.344, 6.742], [0.742, 6.344], [1.244, 6.088], [1.8, 6.0], [268.2, 6.0], [268.756, 6.088], [269.258, 6.344], [269.656, 6.742],
+     [269.912, 7.244], [270.0, 7.8], [270.0, 84.2], [269.912, 84.756], [269.656, 85.258], [269.258, 85.656], [268.756, 85.912], [268.2, 86.0], [1.8, 86.0], [1.244, 85.912],
+     [0.742, 85.656], [0.344, 85.258], [0.088, 84.756], [0.0, 84.2]
+    ],
+    "base": "desk",
+    "c": "drw",
+    "src": "DIM",
+    "tol": 0.2
+   },
+   "look": {"type": "chassis"},
+   "material": "steel sheet, 1 mm",
+   "colour": "#17181a",
+   "finish": "black powder coat, fine grain, half matt",
+   "detail": [
+    "The end walls run over the whole depth and turn round the corner by about 1 mm; front and rear wall stand between them, so a joint line shows 1.0 mm from each end.",
+    "The middle of that joint is an open dark slit from z 18.8 to 73.2.",
+    "Below the top plate a dark notch of 10 x 1.8 mm shows at each upper corner of the front and the rear.",
+    "Five threaded holes in each end wall: see end_hole."
+   ],
+   "references": [
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "outline from the front and the rear",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "ANGLE_L",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056543.jpg",
+     "shows": "front and left end, joint and notch",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "ANGLE_R",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056548.jpg",
+     "shows": "front and right end",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056503.jpg",
+     "shows": "rear wall",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "BOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056508.jpg",
+     "shows": "underside",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    }
+   ],
+   "build": [
+    "Bend the bottom and four walls out of 1 mm sheet with the radii given; leave the slits open at the corners.",
+    "Cut the openings of the front and the rear wall.",
+    "Add the grain of the paint as a fine bump map (grain about 0.5 mm, very low)."
+   ],
+   "unknown": ["inside of the case"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover: printed steel plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 410.0, "c": "pub", "src": "SPEC", "how": "case width; the drawing is 410.0 wide as well"},
+    "d": {"v": 270.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "front wall to rear wall, without sockets; written in the drawing"},
+    "h": {"v": 2.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "thickness of the top plate"}
+   },
+   "dims": {"corner_r": {"v": 3.0, "c": "drw", "src": "DIM", "tol": 0.3}},
+   "look": {"type": "plate"},
+   "material": "steel plate",
+   "colour": "#161718",
+   "finish": "black, satin with a very fine grain; white screen print",
+   "detail": [
+    "The ten plate screws and the two crossfader screws sit in pressed dimples about 8 mm wide.",
+    "On the photographed unit the whole print sits 0.12 mm left of the holes and is turned by 0.12 degrees; this packet uses the intended place."
+   ],
+   "references": [
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "outline and every opening",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056513.jpg",
+     "shows": "outline and printing",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "FRONT_HIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056533.jpg",
+     "shows": "edge and corners",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "B_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedoapp/uploads/2022/03/01_Omnitronic_TRM-422.jpg",
+     "shows": "surface in room light",
+     "found_on": "https://www.bonedo.de/artikel/omnitronic-trm-422-4-kanal-rotary-dj-mixer-test/"
+    }
+   ],
+   "build": [
+    "Cut one opening for every control, light, socket and screw.",
+    "Press the dimples of the screws.",
+    "Print the white artwork on it.",
+    "Break the upper edge by 0.3 mm."
+   ],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 20.0, "c": "drw", "src": "DIM", "tol": 0.2, "how": "at the case"}, "h": {"v": 6.0, "c": "drw", "src": "DIM", "tol": 0.2, "how": "case bottom to desk"}},
+   "dims": {"ground_dia": {"v": 19.2, "c": "photo", "src": "BOTTOM+FRONT", "tol": 0.6, "how": "at the desk"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [
+       [4.5, 6.0], [10.0, 6.0], [9.6, 0.25], [9.35, 0], [8.0, 0], [8.0, 0.4], [7.6, 0.4], [7.6, 0], [6.2, 0], [6.2, 0.4], [5.8, 0.4], [5.8, 0], [4.65, 0], [4.5, 0.15],
+       [4.5, 6.0]
+      ]
+     },
+     {"cyl": [9.2, 1.0], "at": [0, 0, 5.0], "colour": "#050506"},
+     {"rz": [[0, 6.0], [3.2, 6.0], [3.1, 1.4], [2.7, 0.95], [1.6, 1.05], [0, 1.15]]}
+    ],
+    "base": "desk",
+    "c": "photo",
+    "src": "BOTTOM+DIM",
+    "tol": 0.4
+   },
+   "look": {"type": "foot"},
+   "material": "rubber with a plastic push-in pin",
+   "colour": "#101011",
+   "finish": "matt; the pin half gloss",
+   "detail": ["Two ring grooves in the underside.", "The foot is held by a push-in pin with a dished end."],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056508.jpg",
+     "shows": "four feet from below",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056528.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    }
+   ],
+   "build": ["Turn the cone with its two grooves and the hole.", "Stand the pin in the hole."],
+   "unknown": ["depth of the grooves"],
+   "used_for": ["foot_rear_left", "foot_rear_right", "foot_front_left", "foot_front_right"]
+  },
+  {
+   "id": "knob_large",
+   "name": "Large knob (BASS, MID, HIGH)",
+   "kind": "knob",
+   "count": 3,
+   "size": {
+    "dia": {"v": 33.5, "c": "pub", "src": "S_KNOB_L", "how": "listed diameter of the spare part = the skirt; the drawing has the same"},
+    "h": {"v": 16.75, "c": "photo", "src": "NEAR_CH+NEAR_MIC+ANGLE_L", "tol": 0.3, "how": "upper face above the plate"},
+    "top_dia": {"v": 22.6, "c": "photo", "src": "TOP+NEAR_CH", "tol": 0.15, "how": "aluminium disc"}
+   },
+   "dims": {
+    "body_dia": {"v": 31.2, "c": "photo", "src": "NEAR_CH+DIM", "tol": 0.3, "how": "over two ridges, at the foot"},
+    "body_dia_top": {"v": 30.5, "c": "photo", "src": "NEAR_CH+DIM", "tol": 0.3, "how": "over two ridges, at the top"},
+    "flute_bottom_r": {"v": 13.2, "c": "photo", "src": "TOP+NEAR_CH", "tol": 0.3, "how": "from the axis to the bottom of a flute"},
+    "flute_r": {"v": 4.5, "c": "photo", "src": "TOP+NEAR_CH", "tol": 0.5, "how": "round of a flute"},
+    "skirt_low": {"v": 1.1, "c": "photo", "src": "NEAR_CH", "tol": 0.4, "how": "lower edge of the skirt above the plate"},
+    "skirt_up": {"v": 3.0, "c": "photo", "src": "NEAR_CH", "tol": 0.4, "how": "upper edge of the skirt"},
+    "body_foot": {"v": 3.75, "c": "photo", "src": "NEAR_CH", "tol": 0.4, "how": "where the fluted body meets the skirt"},
+    "disc_below_rim": {"v": 0.25, "c": "photo", "src": "NEAR_CH", "tol": 0.2, "how": "the disc lies a little lower than the black rim"},
+    "pointer_w": {"v": 1.05, "c": "photo", "src": "TOP+NEAR_CH", "tol": 0.15, "how": "white line"},
+    "set_screw_z": {"v": 8.7, "c": "photo", "src": "NEAR_CH", "tol": 0.4, "how": "middle of the set screw above the plate"},
+    "opening_dia": {"v": 8.0, "c": "est", "src": null, "tol": 0.5, "how": "hole for the shaft, hidden by the knob; 8.0 in the sister TRM-402"},
+    "drawn_height": {"v": 18.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "upper face above the plate in the drawing: the real knob is pushed on further"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 1.1], [16.6, 1.1], [16.75, 1.25], [16.72, 2.8], [16.5, 3.0], [15.8, 3.75], [0, 3.75]]},
+     {
+      "xy": [
+       [-3.324, -15.242], [-2.226, -15.44], [-1.116, -15.56], [0.0, -15.6], [1.116, -15.56], [2.226, -15.44], [3.324, -15.242], [3.673, -14.165], [4.066, -13.49],
+       [4.475, -12.99], [4.897, -12.598], [5.335, -12.282], [5.792, -12.028], [6.276, -11.829], [6.796, -11.684], [7.366, -11.598], [8.012, -11.59], [8.785, -11.704],
+       [9.844, -12.102], [10.684, -11.367], [11.47, -10.574], [12.197, -9.726], [12.861, -8.829], [13.459, -7.887], [13.989, -6.904], [13.365, -5.96], [13.083, -5.232],
+       [12.947, -4.601], [12.903, -4.026], [12.929, -3.487], [13.015, -2.971], [13.161, -2.468], [13.372, -1.971], [13.661, -1.472], [14.057, -0.962], [14.628, -0.429],
+       [15.599, 0.151], [15.549, 1.266], [15.418, 2.375], [15.209, 3.471], [14.922, 4.55], [14.558, 5.606], [14.12, 6.632], [12.993, 6.733], [12.247, 6.966], [11.669, 7.254],
+       [11.192, 7.578], [10.787, 7.934], [10.437, 8.324], [10.136, 8.751], [9.878, 9.225], [9.668, 9.762], [9.517, 10.39], [9.456, 11.169], [9.608, 12.29], [8.704, 12.946],
+       [7.756, 13.535], [6.769, 14.055], [5.746, 14.503], [4.694, 14.877], [3.618, 15.175], [2.836, 14.357], [2.19, 13.919], [1.604, 13.646], [1.054, 13.475], [0.522, 13.38],
+       [0.0, 13.35], [-0.522, 13.38], [-1.054, 13.475], [-1.604, 13.646], [-2.19, 13.919], [-2.836, 14.357], [-3.618, 15.175], [-4.694, 14.877], [-5.746, 14.503],
+       [-6.769, 14.055], [-7.756, 13.535], [-8.704, 12.946], [-9.608, 12.29], [-9.456, 11.169], [-9.517, 10.39], [-9.668, 9.762], [-9.878, 9.225], [-10.136, 8.751],
+       [-10.437, 8.324], [-10.787, 7.934], [-11.192, 7.578], [-11.669, 7.254], [-12.247, 6.966], [-12.993, 6.733], [-14.12, 6.632], [-14.558, 5.606], [-14.922, 4.55],
+       [-15.209, 3.471], [-15.418, 2.375], [-15.549, 1.266], [-15.599, 0.151], [-14.628, -0.429], [-14.057, -0.962], [-13.661, -1.472], [-13.372, -1.971], [-13.161, -2.468],
+       [-13.015, -2.971], [-12.929, -3.487], [-12.903, -4.026], [-12.947, -4.601], [-13.083, -5.232], [-13.365, -5.96], [-13.989, -6.904], [-13.459, -7.887],
+       [-12.861, -8.829], [-12.197, -9.726], [-11.47, -10.574], [-10.684, -11.367], [-9.844, -12.102], [-8.785, -11.704], [-8.012, -11.59], [-7.366, -11.598],
+       [-6.796, -11.684], [-6.276, -11.829], [-5.792, -12.028], [-5.335, -12.282], [-4.897, -12.598], [-4.475, -12.99], [-4.066, -13.49], [-3.673, -14.165]
+      ],
+      "h": 13.3,
+      "at": [0, 0, 3.45],
+      "round": 0.35
+     },
+     {"cyl": [22.9, 1.25], "at": [0, 0, 16.5], "cut": true},
+     {"cyl": [22.6, 0.4], "at": [0, 0, 16.12], "colour": "#d9dadb", "metal": true},
+     {"box": [1.05, 4.42, 0.3], "at": [0, -13.51, 16.47], "colour": "#eceded"},
+     {"box": [1.05, 0.5, 13.0], "at": [0, -15.44, 3.75], "colour": "#eceded"},
+     {"box": [1.05, 1.15, 0.3], "at": [0, -16.18, 3.43], "colour": "#eceded"},
+     {"cyl": [3.6, 3.0], "at": [0, 12.0, 8.7], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [3.3, 1.2], "at": [0, 10.6, 8.7], "axis": [0, 1, 0], "colour": "#a98d55", "metal": true},
+     {"cyl": [6.0, 1.3], "at": [0, 0, 0], "colour": "#8d9094", "metal": true}
+    ],
+    "base": "face of the top plate",
+    "c": "photo",
+    "src": "NEAR_CH+TOP+DIM",
+    "tol": 0.3
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#d9dadb", "body_color": "#0d0d0f", "ribs": 7},
+   "material": "hard plastic with a spun aluminium disc",
+   "colour": "#0d0d0f",
+   "finish": "body high gloss black; disc bright aluminium with fine turned rings",
+   "detail": [
+    "7 ridges and 7 round flutes, 51.4 degrees apart; a ridge at the pointer, a flute opposite.",
+    "A white line runs from the disc over one ridge, down its side and over the skirt.",
+    "The slotted brass set screw sits in the flute opposite the line."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 3, "how": "from the first to the last printed dot"}},
+   "mount": "round 6 mm shaft, held by the set screw",
+   "references": [
+    {
+     "source": "S_KNOB_L",
+     "url": "https://media.steinigke.de/images/71600/09/e6509489a.jpg",
+     "shows": "the piece on its own",
+     "found_on": "https://www.steinigke.de/mpne6509489-knopf-poti-trm-202mk3-schwarz-innen-silber-335mm-gross.html"
+    },
+    {
+     "source": "NEAR_CH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056518.jpg",
+     "shows": "ridges, disc, skirt and line close up",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056513.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "outline from above, front and rear",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "spare part",
+     "url": "https://media.steinigke.de/images/71600/09/e6509489a.jpg",
+     "found_on": "https://www.steinigke.de/mpne6509489-knopf-poti-trm-202mk3-schwarz-innen-silber-335mm-gross.html",
+     "shows": "spare part E6509489: large knob, 33.5 mm"
+    }
+   ],
+   "build": [
+    "Turn the skirt.",
+    "Pull the fluted outline up and round its upper edges.",
+    "Sink the disc into the top and give it a circular brushed normal map.",
+    "Lay the white line into the ridge and over the rim.",
+    "Cut the hole for the set screw."
+   ],
+   "unknown": ["underside"],
+   "maker_part_no": "E6509489",
+   "used_for": ["isolator.bass", "isolator.mid", "isolator.high"]
+  },
+  {
+   "id": "knob_medium",
+   "name": "Medium knob (channel LEVEL)",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 26.5, "c": "pub", "src": "S_KNOB_M", "how": "listed diameter of the spare part = the skirt; the drawing has the same"},
+    "h": {"v": 16.7, "c": "photo", "src": "NEAR_CH+NEAR_MIC+ANGLE_L", "tol": 0.3, "how": "upper face above the plate"},
+    "top_dia": {"v": 15.54, "c": "photo", "src": "TOP+NEAR_CH", "tol": 0.15, "how": "aluminium disc"}
+   },
+   "dims": {
+    "body_dia": {"v": 24.3, "c": "photo", "src": "NEAR_CH+DIM", "tol": 0.3, "how": "over two ridges, at the foot"},
+    "body_dia_top": {"v": 23.7, "c": "photo", "src": "NEAR_CH+DIM", "tol": 0.3, "how": "over two ridges, at the top"},
+    "flute_bottom_r": {"v": 10.4, "c": "photo", "src": "TOP+NEAR_CH", "tol": 0.3, "how": "from the axis to the bottom of a flute"},
+    "flute_r": {"v": 4.3, "c": "photo", "src": "TOP+NEAR_CH", "tol": 0.5, "how": "round of a flute"},
+    "skirt_low": {"v": 1.45, "c": "photo", "src": "NEAR_CH", "tol": 0.4, "how": "lower edge of the skirt above the plate"},
+    "skirt_up": {"v": 2.8, "c": "photo", "src": "NEAR_CH", "tol": 0.4, "how": "upper edge of the skirt"},
+    "body_foot": {"v": 3.6, "c": "photo", "src": "NEAR_CH", "tol": 0.4, "how": "where the fluted body meets the skirt"},
+    "disc_below_rim": {"v": 0.4, "c": "photo", "src": "NEAR_CH", "tol": 0.2, "how": "the disc lies a little lower than the black rim"},
+    "pointer_w": {"v": 1.05, "c": "photo", "src": "TOP+NEAR_CH", "tol": 0.15, "how": "white line"},
+    "set_screw_z": {"v": 7.3, "c": "photo", "src": "NEAR_CH", "tol": 0.4, "how": "middle of the set screw above the plate"},
+    "opening_dia": {"v": 8.0, "c": "est", "src": null, "tol": 0.5, "how": "hole for the shaft, hidden by the knob; 8.0 in the sister TRM-402"},
+    "drawn_height": {"v": 17.3, "c": "drw", "src": "DIM", "tol": 0.1, "how": "upper face above the plate in the drawing: the real knob is pushed on further"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 1.45], [13.1, 1.45], [13.25, 1.6], [13.22, 2.6], [13.0, 2.8], [12.35, 3.6], [0, 3.6]]},
+     {
+      "xy": [
+       [-2.402, -11.91], [-1.607, -12.043], [-0.805, -12.123], [0.0, -12.15], [0.805, -12.123], [1.607, -12.043], [2.402, -11.91], [2.745, -11.186], [3.097, -10.679],
+       [3.454, -10.288], [3.817, -9.974], [4.19, -9.717], [4.577, -9.505], [4.984, -9.335], [5.418, -9.203], [5.89, -9.115], [6.418, -9.079], [7.034, -9.12], [7.814, -9.304],
+       [8.414, -8.765], [8.976, -8.188], [9.499, -7.575], [9.98, -6.929], [10.418, -6.252], [10.809, -5.548], [10.457, -4.828], [10.28, -4.237], [10.197, -3.714],
+       [10.178, -3.234], [10.21, -2.782], [10.285, -2.348], [10.406, -1.923], [10.574, -1.502], [10.799, -1.078], [11.1, -0.643], [11.516, -0.187], [12.146, 0.309],
+       [12.099, 1.113], [11.999, 1.913], [11.845, 2.704], [11.64, 3.483], [11.384, 4.247], [11.077, 4.992], [10.294, 5.165], [9.722, 5.396], [9.262, 5.657], [8.875, 5.941],
+       [8.541, 6.248], [8.248, 6.578], [7.991, 6.936], [7.767, 7.33], [7.576, 7.771], [7.424, 8.278], [7.326, 8.887], [7.332, 9.689], [6.673, 10.153], [5.986, 10.573],
+       [5.272, 10.947], [4.534, 11.272], [3.777, 11.548], [3.004, 11.773], [2.38, 11.269], [1.843, 10.965], [1.352, 10.768], [0.888, 10.643], [0.44, 10.573], [0.0, 10.55],
+       [-0.44, 10.573], [-0.888, 10.643], [-1.352, 10.768], [-1.843, 10.965], [-2.38, 11.269], [-3.004, 11.773], [-3.777, 11.548], [-4.534, 11.272], [-5.272, 10.947],
+       [-5.986, 10.573], [-6.673, 10.153], [-7.332, 9.689], [-7.326, 8.887], [-7.424, 8.278], [-7.576, 7.771], [-7.767, 7.33], [-7.991, 6.936], [-8.248, 6.578],
+       [-8.541, 6.248], [-8.875, 5.941], [-9.262, 5.657], [-9.722, 5.396], [-10.294, 5.165], [-11.077, 4.992], [-11.384, 4.247], [-11.64, 3.483], [-11.845, 2.704],
+       [-11.999, 1.913], [-12.099, 1.113], [-12.146, 0.309], [-11.516, -0.187], [-11.1, -0.643], [-10.799, -1.078], [-10.574, -1.502], [-10.406, -1.923], [-10.285, -2.348],
+       [-10.21, -2.782], [-10.178, -3.234], [-10.197, -3.714], [-10.28, -4.237], [-10.457, -4.828], [-10.809, -5.548], [-10.418, -6.252], [-9.98, -6.929], [-9.499, -7.575],
+       [-8.976, -8.188], [-8.414, -8.765], [-7.814, -9.304], [-7.034, -9.12], [-6.418, -9.079], [-5.89, -9.115], [-5.418, -9.203], [-4.984, -9.335], [-4.577, -9.505],
+       [-4.19, -9.717], [-3.817, -9.974], [-3.454, -10.288], [-3.097, -10.679], [-2.745, -11.186]
+      ],
+      "h": 13.4,
+      "at": [0, 0, 3.3],
+      "round": 0.6
+     },
+     {"cyl": [15.84, 1.4], "at": [0, 0, 16.3], "cut": true},
+     {"cyl": [15.54, 0.4], "at": [0, 0, 15.92], "colour": "#d9dadb", "metal": true},
+     {"box": [1.05, 4.5, 0.3], "at": [0, -10.02, 16.42], "colour": "#eceded"},
+     {"box": [1.05, 0.5, 13.1], "at": [0, -11.99, 3.6], "colour": "#eceded"},
+     {"box": [1.05, 1.1, 0.3], "at": [0, -12.7, 3.28], "colour": "#eceded"},
+     {"cyl": [3.6, 3.0], "at": [0, 9.2, 7.3], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [3.3, 1.2], "at": [0, 7.8, 7.3], "axis": [0, 1, 0], "colour": "#a98d55", "metal": true},
+     {"cyl": [6.0, 1.65], "at": [0, 0, 0], "colour": "#8d9094", "metal": true}
+    ],
+    "base": "face of the top plate",
+    "c": "photo",
+    "src": "NEAR_CH+TOP+DIM",
+    "tol": 0.3
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#d9dadb", "body_color": "#0d0d0f", "ribs": 7},
+   "material": "hard plastic with a spun aluminium disc",
+   "colour": "#0d0d0f",
+   "finish": "body high gloss black; disc bright aluminium with fine turned rings",
+   "detail": [
+    "7 ridges and 7 round flutes, 51.4 degrees apart; a ridge at the pointer, a flute opposite.",
+    "A white line runs from the disc over one ridge, down its side and over the skirt.",
+    "The slotted brass set screw sits in the flute opposite the line."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 3, "how": "from the first to the last printed dot"}},
+   "mount": "round 6 mm shaft, held by the set screw",
+   "references": [
+    {
+     "source": "S_KNOB_M",
+     "url": "https://media.steinigke.de/images/71600/09/e6509078a.jpg",
+     "shows": "the piece on its own",
+     "found_on": "https://www.steinigke.de/mpne6509078-knopf-poti-iso-23d-dj-isolator-schwarz-innen-silber-265mm-mittel.html"
+    },
+    {
+     "source": "NEAR_CH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056518.jpg",
+     "shows": "ridges, disc, skirt and line close up",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056513.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "outline from above, front and rear",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "spare part",
+     "url": "https://media.steinigke.de/images/71600/09/e6509078a.jpg",
+     "found_on": "https://www.steinigke.de/mpne6509078-knopf-poti-iso-23d-dj-isolator-schwarz-innen-silber-265mm-mittel.html",
+     "shows": "spare part E6509078: medium knob, 26.5 mm"
+    }
+   ],
+   "build": [
+    "Turn the skirt.",
+    "Pull the fluted outline up and round its upper edges.",
+    "Sink the disc into the top and give it a circular brushed normal map.",
+    "Lay the white line into the ridge and over the rim.",
+    "Cut the hole for the set screw."
+   ],
+   "unknown": ["underside"],
+   "maker_part_no": "E6509078",
+   "used_for": ["channel_1.level", "channel_2.level", "channel_3.level", "channel_4.level"]
+  },
+  {
+   "id": "knob_small",
+   "name": "Small knob (GAIN, HIGH, MID, LOW, VOL, MIX, MASTER, BOOTH, RES, FQ)",
+   "kind": "knob",
+   "count": 28,
+   "size": {
+    "dia": {"v": 22.5, "c": "pub", "src": "S_KNOB_S", "how": "listed diameter of the spare part = the skirt; the drawing has the same"},
+    "h": {"v": 15.9, "c": "photo", "src": "NEAR_CH+NEAR_MIC+ANGLE_L", "tol": 0.3, "how": "upper face above the plate"},
+    "top_dia": {"v": 12.14, "c": "photo", "src": "TOP+NEAR_CH", "tol": 0.15, "how": "aluminium disc"}
+   },
+   "dims": {
+    "body_dia": {"v": 18.8, "c": "photo", "src": "NEAR_CH+DIM", "tol": 0.3, "how": "over two ridges, at the foot"},
+    "body_dia_top": {"v": 18.5, "c": "photo", "src": "NEAR_CH+DIM", "tol": 0.3, "how": "over two ridges, at the top"},
+    "flute_bottom_r": {"v": 8.0, "c": "photo", "src": "TOP+NEAR_CH", "tol": 0.3, "how": "from the axis to the bottom of a flute"},
+    "flute_r": {"v": 3.5, "c": "photo", "src": "TOP+NEAR_CH", "tol": 0.5, "how": "round of a flute"},
+    "skirt_low": {"v": 3.2, "c": "photo", "src": "NEAR_CH", "tol": 0.4, "how": "lower edge of the skirt above the plate"},
+    "skirt_up": {"v": 5.1, "c": "photo", "src": "NEAR_CH", "tol": 0.4, "how": "upper edge of the skirt"},
+    "body_foot": {"v": 5.5, "c": "photo", "src": "NEAR_CH", "tol": 0.4, "how": "where the fluted body meets the skirt"},
+    "disc_below_rim": {"v": 0.3, "c": "photo", "src": "NEAR_CH", "tol": 0.2, "how": "the disc lies a little lower than the black rim"},
+    "pointer_w": {"v": 1.05, "c": "photo", "src": "TOP+NEAR_CH", "tol": 0.15, "how": "white line"},
+    "set_screw_z": {"v": 9.2, "c": "photo", "src": "NEAR_CH", "tol": 0.4, "how": "middle of the set screw above the plate"},
+    "opening_dia": {"v": 8.0, "c": "est", "src": null, "tol": 0.5, "how": "hole for the shaft, hidden by the knob; 8.0 in the sister TRM-402"},
+    "drawn_height": {"v": 15.5, "c": "drw", "src": "DIM", "tol": 0.1, "how": "upper face above the plate in the drawing: the real knob is pushed on further"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 3.2], [11.1, 3.2], [11.25, 3.35], [11.22, 4.9], [11.0, 5.1], [9.6, 5.5], [0, 5.5]]},
+     {
+      "xy": [
+       [-1.793, -9.227], [-1.199, -9.323], [-0.601, -9.381], [0.0, -9.4], [0.601, -9.381], [1.199, -9.323], [1.793, -9.227], [2.072, -8.665], [2.356, -8.268],
+       [2.641, -7.961], [2.931, -7.714], [3.228, -7.511], [3.536, -7.343], [3.859, -7.207], [4.203, -7.101], [4.578, -7.029], [4.996, -6.997], [5.483, -7.023],
+       [6.096, -7.155], [6.541, -6.751], [6.96, -6.319], [7.349, -5.861], [7.709, -5.379], [8.037, -4.875], [8.332, -4.352], [8.066, -3.783], [7.933, -3.314],
+       [7.871, -2.899], [7.859, -2.518], [7.885, -2.159], [7.946, -1.814], [8.041, -1.476], [8.173, -1.141], [8.35, -0.804], [8.585, -0.457], [8.909, -0.092], [9.395, 0.305],
+       [9.356, 0.905], [9.279, 1.502], [9.164, 2.092], [9.012, 2.673], [8.823, 3.244], [8.597, 3.801], [7.987, 3.948], [7.537, 4.136], [7.174, 4.347], [6.868, 4.574],
+       [6.604, 4.819], [6.372, 5.081], [6.167, 5.366], [5.988, 5.678], [5.834, 6.027], [5.71, 6.427], [5.626, 6.908], [5.619, 7.536], [5.126, 7.88], [4.612, 8.191],
+       [4.079, 8.469], [3.529, 8.713], [2.965, 8.92], [2.388, 9.092], [1.893, 8.706], [1.465, 8.471], [1.074, 8.319], [0.706, 8.222], [0.35, 8.168], [0.0, 8.15],
+       [-0.35, 8.168], [-0.706, 8.222], [-1.074, 8.319], [-1.465, 8.471], [-1.893, 8.706], [-2.388, 9.092], [-2.965, 8.92], [-3.529, 8.713], [-4.079, 8.469], [-4.612, 8.191],
+       [-5.126, 7.88], [-5.619, 7.536], [-5.626, 6.908], [-5.71, 6.427], [-5.834, 6.027], [-5.988, 5.678], [-6.167, 5.366], [-6.372, 5.081], [-6.604, 4.819], [-6.868, 4.574],
+       [-7.174, 4.347], [-7.537, 4.136], [-7.987, 3.948], [-8.597, 3.801], [-8.823, 3.244], [-9.012, 2.673], [-9.164, 2.092], [-9.279, 1.502], [-9.356, 0.905],
+       [-9.395, 0.305], [-8.909, -0.092], [-8.585, -0.457], [-8.35, -0.804], [-8.173, -1.141], [-8.041, -1.476], [-7.946, -1.814], [-7.885, -2.159], [-7.859, -2.518],
+       [-7.871, -2.899], [-7.933, -3.314], [-8.066, -3.783], [-8.332, -4.352], [-8.037, -4.875], [-7.709, -5.379], [-7.349, -5.861], [-6.96, -6.319], [-6.541, -6.751],
+       [-6.096, -7.155], [-5.483, -7.023], [-4.996, -6.997], [-4.578, -7.029], [-4.203, -7.101], [-3.859, -7.207], [-3.536, -7.343], [-3.228, -7.511], [-2.931, -7.714],
+       [-2.641, -7.961], [-2.356, -8.268], [-2.072, -8.665]
+      ],
+      "h": 10.7,
+      "at": [0, 0, 5.2],
+      "round": 0.35
+     },
+     {"cyl": [12.44, 1.3], "at": [0, 0, 15.6], "cut": true},
+     {"cyl": [12.14, 0.4], "at": [0, 0, 15.22], "colour": "#d9dadb", "metal": true},
+     {"box": [1.05, 3.45, 0.3], "at": [0, -7.79, 15.62], "colour": "#eceded"},
+     {"box": [1.05, 0.5, 10.4], "at": [0, -9.24, 5.5], "colour": "#eceded"},
+     {"box": [1.05, 1.85, 0.3], "at": [0, -10.32, 5.18], "colour": "#eceded"},
+     {"cyl": [3.6, 3.0], "at": [0, 6.8, 9.2], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [3.3, 1.2], "at": [0, 5.4, 9.2], "axis": [0, 1, 0], "colour": "#a98d55", "metal": true},
+     {"cyl": [6.0, 3.4], "at": [0, 0, 0], "colour": "#8d9094", "metal": true}
+    ],
+    "base": "face of the top plate",
+    "c": "photo",
+    "src": "NEAR_CH+TOP+DIM",
+    "tol": 0.3
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#d9dadb", "body_color": "#0d0d0f", "ribs": 7},
+   "material": "hard plastic with a spun aluminium disc",
+   "colour": "#0d0d0f",
+   "finish": "body high gloss black; disc bright aluminium with fine turned rings",
+   "detail": [
+    "7 ridges and 7 round flutes, 51.4 degrees apart; a ridge at the pointer, a flute opposite.",
+    "A white line runs from the disc over one ridge, down its side and over the skirt.",
+    "The slotted brass set screw sits in the flute opposite the line."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 3, "how": "from the first to the last printed dot"}},
+   "mount": "round 6 mm shaft, held by the set screw",
+   "references": [
+    {
+     "source": "S_KNOB_S",
+     "url": "https://media.steinigke.de/images/71600/09/e6509488a.jpg",
+     "shows": "the piece on its own",
+     "found_on": "https://www.steinigke.de/mpne6509488-knopf-poti-trm-202mk3-schwarz-innen-silber-225mm-klein.html"
+    },
+    {
+     "source": "NEAR_CH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056518.jpg",
+     "shows": "ridges, disc, skirt and line close up",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056513.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "outline from above, front and rear",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "spare part",
+     "url": "https://media.steinigke.de/images/71600/09/e6509488a.jpg",
+     "found_on": "https://www.steinigke.de/mpne6509488-knopf-poti-trm-202mk3-schwarz-innen-silber-225mm-klein.html",
+     "shows": "spare part E6509488: small knob, 22.5 mm"
+    }
+   ],
+   "build": [
+    "Turn the skirt.",
+    "Pull the fluted outline up and round its upper edges.",
+    "Sink the disc into the top and give it a circular brushed normal map.",
+    "Lay the white line into the ridge and over the rim.",
+    "Cut the hole for the set screw."
+   ],
+   "unknown": ["underside"],
+   "maker_part_no": "E6509488",
+   "used_for": [
+    "mic_1.high",
+    "mic_1.low",
+    "mic_1.vol",
+    "mic_2.vol",
+    "phones.mix",
+    "phones.vol",
+    "channel_1.gain",
+    "channel_1.high",
+    "channel_1.mid",
+    "channel_1.low",
+    "channel_2.gain",
+    "channel_2.high",
+    "channel_2.mid",
+    "channel_2.low",
+    "channel_3.gain",
+    "channel_3.high",
+    "channel_3.mid",
+    "channel_3.low",
+    "channel_4.gain",
+    "channel_4.high",
+    "channel_4.mid",
+    "channel_4.low",
+    "master.level",
+    "master.booth",
+    "master.booth_high",
+    "master.booth_low",
+    "filter.resonance",
+    "filter.frequency"
+   ]
+  },
+  {
+   "id": "cap_small",
+   "name": "Small push cap (FILTER, CUE, SPLIT, MAIN BUS INSERT)",
+   "kind": "button",
+   "count": 11,
+   "size": {
+    "dia": {"v": 6.2, "c": "drw", "src": "DIM", "tol": 0.1, "how": "widest"},
+    "h": {"v": 5.4, "c": "photo", "src": "NEAR_CH+FRONT_HIGH", "tol": 0.4, "how": "above the plate, not pressed"}
+   },
+   "dims": {
+    "top_dia": {"v": 5.67, "c": "drw", "src": "DIM", "tol": 0.1, "how": "flat end inside the rounded edge"},
+    "h_pressed": {"v": 3.9, "c": "photo", "src": "NEAR_CH", "tol": 0.5, "how": "locked position"},
+    "opening_dia": {"v": 6.5, "c": "drw", "src": "DIM", "tol": 0.1, "how": "hole in the plate"}
+   },
+   "profile": {
+    "kind": "turned",
+    "rz": [[0, -1.5], [3.0, -1.5], [3.0, 0], [3.0, 1.2], [3.1, 1.6], [3.1, 4.6], [3.0, 5.0], [2.8, 5.25], [2.4, 5.4], [0, 5.4]],
+    "base": "face of the top plate",
+    "c": "photo",
+    "src": "NEAR_CH+DIM",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "round cap", "cap_color": "#111113"},
+   "material": "plastic",
+   "colour": "#111113",
+   "finish": "gloss, flat end with a rounded edge",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.5, "c": "est", "src": null, "tol": 0.8, "how": "usual stroke of a locking push switch"}},
+   "mount": "pushed on the post of the switch",
+   "references": [
+    {
+     "source": "NEAR_CH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056518.jpg",
+     "shows": "caps in place",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_CAP",
+     "url": "https://media.steinigke.de/images/71600/19/e6519788a.jpg",
+     "shows": "the cap on its own",
+     "found_on": "https://www.steinigke.de/mpne6519788-knopf-filter-cue-trm-422-sw.html"
+    },
+    {
+     "source": "FRONT_HIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056533.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "diameters",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "spare part",
+     "url": "https://media.steinigke.de/images/71600/19/e6519788a.jpg",
+     "found_on": "https://www.steinigke.de/mpne6519788-knopf-filter-cue-trm-422-sw.html",
+     "shows": "spare part E6519788: cap of the FILTER and CUE push switches"
+    }
+   ],
+   "build": ["Turn the outline."],
+   "maker_part_no": "E6519788",
+   "used_for": [
+    "mic.cue",
+    "phones.split",
+    "channel_1.filter",
+    "channel_1.cue",
+    "channel_2.filter",
+    "channel_2.cue",
+    "channel_3.filter",
+    "channel_3.cue",
+    "channel_4.filter",
+    "channel_4.cue",
+    "master.insert"
+   ]
+  },
+  {
+   "id": "cap_large",
+   "name": "Large push cap (AUX ENABLE, METER SELECT)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 7.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "widest"},
+    "h": {"v": 3.1, "c": "photo", "src": "NEAR_CH+FRONT_HIGH", "tol": 0.4, "how": "above the plate, not pressed"}
+   },
+   "dims": {
+    "top_dia": {"v": 6.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "flat end inside the rounded edge"},
+    "h_pressed": {"v": 1.6, "c": "photo", "src": "NEAR_CH", "tol": 0.5, "how": "locked position"},
+    "opening_dia": {"v": 7.5, "c": "drw", "src": "DIM", "tol": 0.1, "how": "hole in the plate"}
+   },
+   "profile": {
+    "kind": "turned",
+    "rz": [[0, -1.5], [3.5, -1.5], [3.5, 2.6], [3.35, 2.9], [3.0, 3.1], [0, 3.1]],
+    "base": "face of the top plate",
+    "c": "photo",
+    "src": "NEAR_CH+DIM",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "round cap", "cap_color": "#111113"},
+   "material": "plastic",
+   "colour": "#111113",
+   "finish": "satin, flat end with a small chamfer",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.5, "c": "est", "src": null, "tol": 0.8, "how": "usual stroke of a locking push switch"}},
+   "mount": "pushed on the post of the switch",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056513.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "ANGLE_L",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056543.jpg",
+     "shows": "in place",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "diameters and height",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Turn the outline."],
+   "used_for": ["aux.enable", "meter.select"]
+  },
+  {
+   "id": "toggle",
+   "name": "Toggle switch: nickel bat lever in a threaded bush",
+   "kind": "lever",
+   "count": 12,
+   "size": {
+    "dia": {"v": 6.0, "c": "drw", "src": "DIM", "tol": 0.2, "how": "bush"},
+    "h": {"v": 7.6, "c": "photo", "src": "ANGLE_R+NEAR_CH+FRONT_HIGH", "tol": 0.6, "how": "end of the leaning lever above the plate; 7.0 in the drawing"}
+   },
+   "dims": {
+    "opening_dia": {"v": 6.5, "c": "drw", "src": "DIM", "tol": 0.2, "how": "hole in the plate"},
+    "lever_dia_tip": {"v": 2.67, "c": "drw", "src": "DIM", "tol": 0.2, "how": "ball end in the drawing; the real lever ends flat, 2.5 wide"},
+    "lever_dia_foot": {"v": 1.6, "c": "drw", "src": "DIM", "tol": 0.2},
+    "lever_lean_deg": {"v": 28.0, "c": "drw", "src": "DIM", "tol": 3, "how": "to each side of upright"},
+    "bush_above_plate": {"v": 0.5, "c": "drw", "src": "DIM", "tol": 0.3, "how": "bush stands this much over the face"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[2.35, -1.5], [3.0, -1.5], [3.0, 0.3], [2.85, 0.5], [2.5, 0.5], [2.35, 0.3], [2.35, -1.5]], "colour": "#c4bfb4", "metal": true},
+     {"cyl": [4.7, 0.4], "at": [0, 0, -1.2], "colour": "#3b3732", "metal": true},
+     {"ball": 3.0, "at": [0, 0, -0.9], "colour": "#8f897d", "metal": true},
+     {
+      "rz": [[0, 0], [0.8, 0], [0.85, 0.6], [1.0, 2.2], [1.22, 6.2], [1.25, 7.1], [1.1, 7.45], [0.8, 7.6], [0, 7.6]],
+      "at": [0, 0, 0.0],
+      "axis": [-0.407, 0, 0.913],
+      "colour": "#bdb7ab",
+      "metal": true
+     }
+    ],
+    "base": "face of the top plate",
+    "c": "photo",
+    "src": "NEAR_CH+ANGLE_R+DIM",
+    "tol": 0.4
+   },
+   "look": {"type": "switch", "style": "toggle"},
+   "material": "nickel-plated brass",
+   "colour": "#bdb7ab",
+   "finish": "bright nickel",
+   "detail": [
+    "The lever is thin at its foot and widest at its end, which is cut flat with a small chamfer.",
+    "2 positions at the inputs, ON AIR and ENGAGE, 3 positions at A / THRU / B and HP / BP / LP; the switches look the same."
+   ],
+   "motion": {"kind": "tilt", "axis": "y", "angle_deg": {"v": 28.0, "c": "drw", "src": "DIM", "tol": 4, "how": "to each side; upright in the middle position"}},
+   "references": [
+    {
+     "source": "S_TOGGLE3",
+     "url": "https://media.steinigke.de/images/71600/19/e6519786a.jpg",
+     "shows": "3-position switch on its own",
+     "found_on": "https://www.steinigke.de/mpne6519786-schalter-crossfader-trm-422-6-pin-3-stellungen-horizontal.html"
+    },
+    {
+     "source": "S_TOGGLE2",
+     "url": "https://media.steinigke.de/images/71600/19/e6519787a.jpg",
+     "shows": "2-position switch on its own",
+     "found_on": "https://www.steinigke.de/mpne6519787-schalter-eingang-trm-422-6-pin-2-stellungen-horizontal.html"
+    },
+    {
+     "source": "NEAR_CH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056518.jpg",
+     "shows": "levers from the side",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "ANGLE_R",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056548.jpg",
+     "shows": "lever and bush close up",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "outline from above and from the rear",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "spare part",
+     "url": "https://media.steinigke.de/images/71600/19/e6519786a.jpg",
+     "found_on": "https://www.steinigke.de/mpne6519786-schalter-crossfader-trm-422-6-pin-3-stellungen.html",
+     "shows": "spare part E6519786: toggle switch crossfader assign"
+    },
+    {
+     "source": "spare part",
+     "url": "https://media.steinigke.de/images/71600/19/e6519787a.jpg",
+     "found_on": "https://www.steinigke.de/mpne6519787-schalter-eingang-trm-422-6-pin-2-stellungen.html",
+     "shows": "spare part E6519787: toggle switch input"
+    }
+   ],
+   "build": ["Turn the bush ring and set it into the hole.", "Turn the bat lever, let it lean 24 to 28 degrees to the chosen side, its foot in the ball."],
+   "maker_part_no": "E6519786, E6519787",
+   "used_for": [
+    "mic_1.on_air",
+    "mic_2.on_air",
+    "channel_1.input",
+    "channel_1.crossfader",
+    "channel_2.input",
+    "channel_2.crossfader",
+    "channel_3.input",
+    "channel_3.crossfader",
+    "channel_4.input",
+    "channel_4.crossfader",
+    "filter.type",
+    "filter.engage"
+   ]
+  },
+  {
+   "id": "led_yellow",
+   "name": "Yellow LED, 3 mm",
+   "kind": "led",
+   "count": 28,
+   "size": {
+    "dia": {"v": 3.0, "c": "drw", "src": "DIM", "tol": 0.1},
+    "h": {"v": 2.4, "c": "photo", "src": "NEAR_CH+NEAR_MIC+FRONT_HIGH", "tol": 0.6, "how": "top of the dome; it differs a little from light to light; 1.0 in the drawing"}
+   },
+   "dims": {"opening_dia": {"v": 3.2, "c": "drw", "src": "DIM", "tol": 0.3, "how": "hole in the plate; 3.7 seen on the photos"}},
+   "profile": {
+    "kind": "turned",
+    "rz": [[0, -2.5], [1.5, -2.5], [1.5, 0.9], [1.44, 1.3], [1.29, 1.67], [1.06, 1.98], [0.75, 2.22], [0.39, 2.36], [0, 2.4]],
+    "base": "face of the top plate",
+    "c": "photo",
+    "src": "NEAR_CH",
+    "tol": 0.4
+   },
+   "look": {"type": "led", "light": "#ffb21e"},
+   "material": "tinted clear epoxy",
+   "colour": "#a8a02c",
+   "finish": "clear gloss dome",
+   "light": {"colour": "#ffb21e", "where": "whole dome, brightest at its foot; a soft glow lies on the plate round it", "off": "tinted #a8a02c"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056513.jpg",
+     "shows": "lit and unlit from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "NEAR_CH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056518.jpg",
+     "shows": "domes close up",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_MASTER",
+     "url": "https://media.steinigke.de/images/71600/19/e6519772a.jpg",
+     "shows": "the LEDs on their board",
+     "found_on": "https://www.steinigke.de/mpne6519772-platine-master-trm-422-9e16-3602-0001-00-revd.html"
+    }
+   ],
+   "build": ["Turn the cylinder with its half-ball end.", "Glow inside when lit."],
+   "standard_part": "led_3mm",
+   "used_for": [
+    "mic.cue_led",
+    "channel_1.filter_led",
+    "channel_1.cue_led",
+    "channel_2.filter_led",
+    "channel_2.cue_led",
+    "channel_3.filter_led",
+    "channel_3.cue_led",
+    "channel_4.filter_led",
+    "channel_4.cue_led",
+    "aux.enable_led",
+    "meter.booth_led",
+    "meter_cue_left.04",
+    "meter_cue_left.05",
+    "meter_cue_left.06",
+    "meter_cue_left.07",
+    "meter_cue_right.04",
+    "meter_cue_right.05",
+    "meter_cue_right.06",
+    "meter_cue_right.07",
+    "meter_master_left.04",
+    "meter_master_left.05",
+    "meter_master_left.06",
+    "meter_master_left.07",
+    "meter_master_right.04",
+    "meter_master_right.05",
+    "meter_master_right.06",
+    "meter_master_right.07",
+    "master.insert_led"
+   ]
+  },
+  {
+   "id": "led_green",
+   "name": "Green LED, 3 mm",
+   "kind": "led",
+   "count": 37,
+   "size": {
+    "dia": {"v": 3.0, "c": "drw", "src": "DIM", "tol": 0.1},
+    "h": {"v": 2.4, "c": "photo", "src": "NEAR_CH+NEAR_MIC+FRONT_HIGH", "tol": 0.6, "how": "top of the dome; it differs a little from light to light; 1.0 in the drawing"}
+   },
+   "dims": {"opening_dia": {"v": 3.2, "c": "drw", "src": "DIM", "tol": 0.3, "how": "hole in the plate; 3.7 seen on the photos"}},
+   "profile": {
+    "kind": "turned",
+    "rz": [[0, -2.5], [1.5, -2.5], [1.5, 0.9], [1.44, 1.3], [1.29, 1.67], [1.06, 1.98], [0.75, 2.22], [0.39, 2.36], [0, 2.4]],
+    "base": "face of the top plate",
+    "c": "photo",
+    "src": "NEAR_CH",
+    "tol": 0.4
+   },
+   "look": {"type": "led", "light": "#a6f032"},
+   "material": "tinted clear epoxy",
+   "colour": "#3f8a4c",
+   "finish": "clear gloss dome",
+   "light": {"colour": "#a6f032", "where": "whole dome, brightest at its foot; a soft glow lies on the plate round it", "off": "tinted #3f8a4c"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056513.jpg",
+     "shows": "lit and unlit from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "ANGLE_L",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056543.jpg",
+     "shows": "meters lit",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_MASTER",
+     "url": "https://media.steinigke.de/images/71600/19/e6519772a.jpg",
+     "shows": "the LEDs on their board",
+     "found_on": "https://www.steinigke.de/mpne6519772-platine-master-trm-422-9e16-3602-0001-00-revd.html"
+    }
+   ],
+   "build": ["Turn the cylinder with its half-ball end.", "Glow inside when lit."],
+   "standard_part": "led_3mm",
+   "used_for": [
+    "meter_cue_left.08",
+    "meter_cue_left.09",
+    "meter_cue_left.10",
+    "meter_cue_left.11",
+    "meter_cue_left.12",
+    "meter_cue_left.13",
+    "meter_cue_left.14",
+    "meter_cue_left.15",
+    "meter_cue_left.16",
+    "meter_cue_right.08",
+    "meter_cue_right.09",
+    "meter_cue_right.10",
+    "meter_cue_right.11",
+    "meter_cue_right.12",
+    "meter_cue_right.13",
+    "meter_cue_right.14",
+    "meter_cue_right.15",
+    "meter_cue_right.16",
+    "meter_master_left.08",
+    "meter_master_left.09",
+    "meter_master_left.10",
+    "meter_master_left.11",
+    "meter_master_left.12",
+    "meter_master_left.13",
+    "meter_master_left.14",
+    "meter_master_left.15",
+    "meter_master_left.16",
+    "meter_master_right.08",
+    "meter_master_right.09",
+    "meter_master_right.10",
+    "meter_master_right.11",
+    "meter_master_right.12",
+    "meter_master_right.13",
+    "meter_master_right.14",
+    "meter_master_right.15",
+    "meter_master_right.16",
+    "power_led"
+   ]
+  },
+  {
+   "id": "led_red",
+   "name": "Red LED, 3 mm",
+   "kind": "led",
+   "count": 16,
+   "size": {
+    "dia": {"v": 3.0, "c": "drw", "src": "DIM", "tol": 0.1},
+    "h": {"v": 2.4, "c": "photo", "src": "NEAR_CH+NEAR_MIC+FRONT_HIGH", "tol": 0.6, "how": "top of the dome; it differs a little from light to light; 1.0 in the drawing"}
+   },
+   "dims": {"opening_dia": {"v": 3.2, "c": "drw", "src": "DIM", "tol": 0.3, "how": "hole in the plate; 3.7 seen on the photos"}},
+   "profile": {
+    "kind": "turned",
+    "rz": [[0, -2.5], [1.5, -2.5], [1.5, 0.9], [1.44, 1.3], [1.29, 1.67], [1.06, 1.98], [0.75, 2.22], [0.39, 2.36], [0, 2.4]],
+    "base": "face of the top plate",
+    "c": "photo",
+    "src": "NEAR_CH",
+    "tol": 0.4
+   },
+   "look": {"type": "led", "light": "#ff2a20"},
+   "material": "tinted clear epoxy",
+   "colour": "#8a1518",
+   "finish": "clear gloss dome",
+   "light": {"colour": "#ff2a20", "where": "whole dome, brightest at its foot; a soft glow lies on the plate round it", "off": "tinted #8a1518"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056513.jpg",
+     "shows": "unlit from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "ANGLE_L",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056543.jpg",
+     "shows": "meters",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_CHANNEL",
+     "url": "https://media.steinigke.de/images/71600/19/e6519770a.jpg",
+     "shows": "the LEDs on their board",
+     "found_on": "https://www.steinigke.de/mpne6519770-platine-kanal-trm-422-9e16-3602-5201-00-revd.html"
+    }
+   ],
+   "build": ["Turn the cylinder with its half-ball end.", "Glow inside when lit."],
+   "standard_part": "led_3mm",
+   "used_for": [
+    "channel_1.clip_led",
+    "channel_2.clip_led",
+    "channel_3.clip_led",
+    "channel_4.clip_led",
+    "meter_cue_left.01",
+    "meter_cue_left.02",
+    "meter_cue_left.03",
+    "meter_cue_right.01",
+    "meter_cue_right.02",
+    "meter_cue_right.03",
+    "meter_master_left.01",
+    "meter_master_left.02",
+    "meter_master_left.03",
+    "meter_master_right.01",
+    "meter_master_right.02",
+    "meter_master_right.03"
+   ]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 11.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "at its foot"},
+     "d": {"v": 21.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "at its foot"},
+     "h": {"v": 15.4, "c": "drw", "src": "DIM", "tol": 0.2, "how": "top above the plate"},
+     "color": "#141416",
+     "line": true,
+     "line_color": "#f1f2f2"
+    }
+   },
+   "dims": {
+    "foot_z": {"v": 3.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "lower edge above the plate"},
+    "top_w": {"v": 8.8, "c": "drw", "src": "DIM", "tol": 0.2},
+    "top_d": {"v": 17.7, "c": "drw", "src": "DIM", "tol": 0.2},
+    "stem_w": {"v": 6.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "neck between the cap and the slot"},
+    "scoop_d": {"v": 11.3, "c": "drw", "src": "DIM", "tol": 0.3, "how": "length of the hollow on each long side"},
+    "scoop_deep": {"v": 1.45, "c": "drw", "src": "DIM", "tol": 0.2, "how": "depth of the hollow at the top edge"},
+    "line_w": {"v": 1.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "white line in a groove 0.4 deep"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[-5.5, 3.0], [5.5, 3.0], [4.45, 15.2], [4.3, 15.4], [-4.3, 15.4], [-4.45, 15.2]],
+      "d": 21.0,
+      "within": {"side": [[-10.5, 3.0], [10.5, 3.0], [8.85, 15.2], [8.7, 15.4], [-8.7, 15.4], [-8.85, 15.2]], "w": 11.0}
+     },
+     {"cyl": [23.6, 20], "at": [-14.1, 0, 0], "axis": [-0.09, 0, 1], "cut": true},
+     {"cyl": [23.6, 20], "at": [14.1, 0, 0], "axis": [0.09, 0, 1], "cut": true},
+     {"box": [1.0, 17.6, 0.4], "at": [0, 0, 15.02], "colour": "#f1f2f2"},
+     {"box": [6.0, 3.0, 5.0], "at": [0, 0, -1.0]}
+    ],
+    "base": "face of the top plate",
+    "c": "drw",
+    "src": "DIM",
+    "tol": 0.3
+   },
+   "look": {"type": "crossfader"},
+   "material": "plastic",
+   "colour": "#141416",
+   "finish": "satin; white line across the top",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 45.0, "c": "pub", "src": "S_FADER", "how": "listed travel of the spare fader"}},
+   "references": [
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "outline from above and from the front",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056513.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "ANGLE_L",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056543.jpg",
+     "shows": "side with its hollow",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_FADER",
+     "url": "https://media.steinigke.de/images/71600/19/e6519784a.jpg",
+     "shows": "the fader on its own, without the cap",
+     "found_on": "https://www.steinigke.de/mpne6519784-crossfader-b103-2x10kohm-45mm-trm-422.html"
+    },
+    {
+     "source": "spare part",
+     "url": "https://media.steinigke.de/images/71600/19/e6519784a.jpg",
+     "found_on": "https://www.steinigke.de/mpne6519784-crossfader-b103-2x10kohm-45mm-trm-422.html",
+     "shows": "spare part E6519784: crossfader without its cap"
+    }
+   ],
+   "build": ["Build the block with sloping sides.", "Scoop out both long sides with a leaning cylinder.", "Lay the white line into the top."],
+   "maker_part_no": "E6519784",
+   "used_for": ["crossfader"]
+  },
+  {
+   "id": "fader_slot",
+   "name": "Crossfader slot with the metal channel below",
+   "kind": "fader_slot",
+   "count": 1,
+   "size": {
+    "w": {"v": 56.4, "c": "drw", "src": "DIM", "tol": 0.1, "how": "slot length"},
+    "d": {"v": 3.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "slot width"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "lies below the face"}
+   },
+   "dims": {
+    "opening_w": {"v": 56.4, "c": "drw", "src": "DIM", "tol": 0.1},
+    "opening_d": {"v": 3.0, "c": "drw", "src": "DIM", "tol": 0.1},
+    "channel_w": {"v": 52.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "bright metal strip seen in the slot, x 289.2 to 342.1"},
+    "channel_below": {"v": 2.5, "c": "est", "src": null, "tol": 1.0, "how": "face of the metal strip under the face of the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [56.4, 3.0, 0.2], "at": [0, 0, -3.2], "colour": "#0a0a0a"}, {"box": [52.9, 2.2, 0.5], "at": [-0.35, -0.2, -3.0], "colour": "#c9c8c0", "metal": true}],
+    "base": "face of the top plate",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.4
+   },
+   "look": {"type": "slot"},
+   "material": "steel strip of the fader",
+   "colour": "#c9c8c0",
+   "finish": "bright metal, slightly dull",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056513.jpg",
+     "shows": "slot from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_FADER",
+     "url": "https://media.steinigke.de/images/71600/19/e6519784a.jpg",
+     "shows": "the fader on its own",
+     "found_on": "https://www.steinigke.de/mpne6519784-crossfader-b103-2x10kohm-45mm-trm-422.html"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "slot length and width",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Cut the slot with round ends.", "Lay the bright strip 2.5 mm below the face."],
+   "used_for": ["crossfader_slot"]
+  },
+  {
+   "id": "aux_jack",
+   "name": "AUX socket 3.5 mm on the top",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.5, "c": "drw", "src": "DIM", "tol": 0.1, "how": "hole in the plate"},
+    "h": {"v": 0.7, "c": "drw", "src": "DIM", "tol": 0.2, "how": "collar over the plate"},
+    "protrude": {"v": 0.7, "c": "drw", "src": "DIM", "tol": 0.2, "how": "collar over the plate"}
+   },
+   "dims": {
+    "collar_dia": {"v": 8.0, "c": "drw", "src": "DIM", "tol": 0.1},
+    "collar_inner_dia": {"v": 7.0, "c": "drw", "src": "DIM", "tol": 0.1},
+    "mouth_dia": {"v": 4.6, "c": "drw", "src": "DIM", "tol": 0.1},
+    "hole_dia": {"v": 3.6, "c": "drw", "src": "DIM", "tol": 0.1},
+    "opening_dia": {"v": 8.5, "c": "drw", "src": "DIM", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[2.3, -2.0], [4.0, -2.0], [4.0, 0.35], [3.65, 0.7], [2.65, 0.7], [2.3, 0.35], [2.3, -2.0]]},
+     {"cyl": [4.7, 0.4], "at": [0, 0, -1.6], "colour": "#0a0a0b"},
+     {"cyl": [3.6, 0.1], "at": [0, 0, -1.2], "colour": "#050506"}
+    ],
+    "base": "face of the top plate",
+    "c": "drw",
+    "src": "DIM+TOP",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "black plastic",
+   "colour": "#0f0f11",
+   "finish": "gloss",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056513.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "circles and height",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "ANGLE_L",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056543.jpg",
+     "shows": "in place",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_MASTER",
+     "url": "https://media.steinigke.de/images/71600/19/e6519772a.jpg",
+     "shows": "the board",
+     "found_on": "https://www.steinigke.de/mpne6519772-platine-master-trm-422-9e16-3602-0001-00-revd.html"
+    }
+   ],
+   "build": ["Turn the collar and bore it."],
+   "standard_part": "jack_3_5_pcb_black",
+   "used_for": ["aux.input"]
+  },
+  {
+   "id": "plate_screw",
+   "name": "Screw of the top plate",
+   "kind": "screw",
+   "count": 10,
+   "size": {
+    "dia": {"v": 6.2, "c": "drw", "src": "DIM", "tol": 0.3, "how": "head"},
+    "h": {"v": 0.3, "c": "photo", "src": "ANGLE_L+NEAR_CH", "tol": 0.4, "how": "head sits in its dimple, about level with the plate"}
+   },
+   "dims": {
+    "dimple_dia": {"v": 8.4, "c": "photo", "src": "TOP+ANGLE_L", "tol": 0.6, "how": "pressed dimple round the head"},
+    "inner_dia": {"v": 5.7, "c": "drw", "src": "DIM", "tol": 0.2, "how": "flat of the head"},
+    "recess": {"v": 3.1, "c": "drw", "src": "DIM", "tol": 0.3, "how": "drawn as a hexagon; the photos show a Torx recess"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [8.4, 0.03], "colour": "#0b0b0c"},
+     {"rz": [[0, 0], [3.1, 0], [3.1, 0.1], [2.85, 0.3], [0, 0.3]]},
+     {
+      "xy": [
+       [1.35, 0.0], [0.866, 0.5], [0.675, 1.169], [0.0, 1.0], [-0.675, 1.169], [-0.866, 0.5], [-1.35, 0.0], [-0.866, -0.5], [-0.675, -1.169], [-0.0, -1.0], [0.675, -1.169],
+       [0.866, -0.5]
+      ],
+      "h": 0.1,
+      "at": [0, 0, 0.23],
+      "colour": "#040404"
+     }
+    ],
+    "base": "face of the plate",
+    "c": "photo",
+    "src": "ANGLE_L+TOP",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1c1c1f",
+   "finish": "black zinc, half gloss",
+   "detail": ["Star recess (Torx)."],
+   "references": [
+    {
+     "source": "ANGLE_L",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056543.jpg",
+     "shows": "front left corner close up",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "ANGLE_R",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056548.jpg",
+     "shows": "front right corner close up",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056513.jpg",
+     "shows": "all ten",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "places",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Press the dimple into the plate and set the head into it.", "Cut the star recess."],
+   "standard_part": "screw_countersunk_torx_iso14581",
+   "used_for": [
+    "plate_screw_1",
+    "plate_screw_2",
+    "plate_screw_3",
+    "plate_screw_4",
+    "plate_screw_5",
+    "plate_screw_6",
+    "plate_screw_7",
+    "plate_screw_8",
+    "plate_screw_9",
+    "plate_screw_10"
+   ]
+  },
+  {
+   "id": "cross_screw",
+   "name": "Cross-recess screw (crossfader, headphone board, slope pot)",
+   "kind": "screw",
+   "count": 6,
+   "size": {
+    "dia": {"v": 5.7, "c": "drw", "src": "DIM", "tol": 0.3, "how": "head"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.3, "how": "countersunk, about level with the face"}
+   },
+   "dims": {"inner_dia": {"v": 5.2, "c": "drw", "src": "DIM", "tol": 0.2}, "dimple_dia": {"v": 7.6, "c": "photo", "src": "TOP+FRONT", "tol": 0.6, "how": "ring of the dimple"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [7.6, 0.03], "colour": "#0b0b0c"},
+     {"rz": [[0, 0], [2.85, 0], [2.85, 0.1], [2.6, 0.2], [0, 0.2]]},
+     {"box": [2.9, 0.6, 0.1], "at": [0, 0, 0.13], "colour": "#040404"},
+     {"box": [0.6, 2.9, 0.1], "at": [0, 0, 0.13], "colour": "#040404"}
+    ],
+    "base": "face of the plate",
+    "c": "photo",
+    "src": "TOP+FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141416",
+   "finish": "black",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056513.jpg",
+     "shows": "beside the crossfader",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056528.jpg",
+     "shows": "beside the headphone sockets and the slope knob",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "places and heads",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["A flat disc about level with the plate with a cross recess, turned at random."],
+   "standard_part": "screw_countersunk_phillips_iso7046",
+   "used_for": ["crossfader_screw_1", "crossfader_screw_2", "front_screw_1", "front_screw_2", "front_screw_3", "front_screw_4"]
+  },
+  {
+   "id": "slope_knob",
+   "name": "CROSSFADER SLOPE knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.0, "c": "drw", "src": "DIM", "tol": 0.1},
+    "h": {"v": 6.5, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end in front of the wall"},
+    "protrude": {"v": 6.5, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end in front of the wall"}
+   },
+   "dims": {
+    "wall_hole_dia": {"v": 11.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "hole in the front wall"},
+    "grip_notches": 9,
+    "notch_w": {"v": 1.3, "c": "drw", "src": "DIM", "tol": 0.2},
+    "pointer_w": {"v": 1.2, "c": "drw", "src": "DIM", "tol": 0.2, "how": "raised pointer from near the middle to the edge"},
+    "face_dia": {"v": 8.4, "c": "drw", "src": "DIM", "tol": 0.2, "how": "flat end"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -1.0], [5.0, -1.0], [5.0, 5.9], [4.6, 6.4], [4.2, 6.5], [0, 6.5]]},
+     {"cyl": [1.3, 7.0], "at": [0.0, -5.0, 0.5], "cut": true},
+     {"cyl": [1.3, 7.0], "at": [2.939, -4.045, 0.5], "cut": true},
+     {"cyl": [1.3, 7.0], "at": [4.755, -1.545, 0.5], "cut": true},
+     {"cyl": [1.3, 7.0], "at": [4.755, 1.545, 0.5], "cut": true},
+     {"cyl": [1.3, 7.0], "at": [2.939, 4.045, 0.5], "cut": true},
+     {"cyl": [1.3, 7.0], "at": [-2.939, 4.045, 0.5], "cut": true},
+     {"cyl": [1.3, 7.0], "at": [-4.755, 1.545, 0.5], "cut": true},
+     {"cyl": [1.3, 7.0], "at": [-4.755, -1.545, 0.5], "cut": true},
+     {"cyl": [1.3, 7.0], "at": [-2.939, -4.045, 0.5], "cut": true},
+     {"box": [1.2, 4.0, 0.3], "at": [0, 2.8, 6.4], "colour": "#1b1b1d"}
+    ],
+    "base": "front wall",
+    "c": "drw",
+    "src": "DIM+FRONT",
+    "tol": 0.3
+   },
+   "look": {"type": "knob", "style": "small knurled", "cap_color": "#111113"},
+   "material": "plastic",
+   "colour": "#111113",
+   "finish": "satin black",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual pot"}},
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056528.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "outline from the front and from above",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "ANGLE_L",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056543.jpg",
+     "shows": "in place",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_SLOPE",
+     "url": "https://media.steinigke.de/images/71600/19/e6519783a.jpg",
+     "shows": "the pot on its own",
+     "found_on": "https://www.steinigke.de/mpne6519783-poti-b103-2x10kohm-6-pin-trm-422-slope-vertikal.html"
+    }
+   ],
+   "build": ["Turn the cap, cut nine notches into its rim, lay the raised pointer on it."],
+   "used_for": ["front.slope"]
+  },
+  {
+   "id": "jack_35",
+   "name": "Headphone socket 3.5 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.0, "c": "drw", "src": "DIM", "tol": 0.2, "how": "metal bush"},
+    "protrude": {"v": 0.3, "c": "drw", "src": "DIM", "tol": 0.3, "how": "in front of the wall"},
+    "h": {"v": 0.3, "c": "drw", "src": "DIM", "tol": 0.3, "how": "in front of the wall"}
+   },
+   "dims": {"hole_dia": {"v": 3.6, "c": "drw", "src": "DIM", "tol": 0.2}, "wall_hole_dia": {"v": 6.5, "c": "drw", "src": "DIM", "tol": 0.2}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.8, -4.0], [3.0, -4.0], [3.0, -0.1], [2.6, 0.3], [2.2, 0.3], [1.8, -0.1], [1.8, -4.0]], "colour": "#c4c1ba", "metal": true},
+     {"cyl": [3.8, 0.5], "at": [0, 0, -4.0], "colour": "#050506"}
+    ],
+    "base": "front wall",
+    "c": "drw",
+    "src": "DIM+FRONT",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "nickel-plated bush",
+   "colour": "#c4c1ba",
+   "finish": "bright nickel",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056528.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_PHONES",
+     "url": "https://media.steinigke.de/images/71600/10/e6510228a.jpg",
+     "shows": "the sockets on their board",
+     "found_on": "https://www.steinigke.de/mpne6510228-platine-kopfhoerer-trm-402-049-0026-01001revb.html"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "circles",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Set the bush into the hole and bore it."],
+   "standard_part": "jack_3_5_thread_lumberg_1503_09",
+   "used_for": ["front.phones_35"]
+  },
+  {
+   "id": "jack_63",
+   "name": "Headphone socket 6.3 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.0, "c": "drw", "src": "DIM", "tol": 0.2, "how": "metal bush"},
+    "protrude": {"v": 0.3, "c": "drw", "src": "DIM", "tol": 0.3, "how": "in front of the wall"},
+    "h": {"v": 0.3, "c": "drw", "src": "DIM", "tol": 0.3, "how": "in front of the wall"}
+   },
+   "dims": {"hole_dia": {"v": 6.4, "c": "drw", "src": "DIM", "tol": 0.2}, "wall_hole_dia": {"v": 9.5, "c": "drw", "src": "DIM", "tol": 0.2}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[3.2, -4.0], [4.5, -4.0], [4.5, -0.2], [4.0, 0.3], [3.7, 0.3], [3.2, -0.2], [3.2, -4.0]], "colour": "#c4c1ba", "metal": true},
+     {"cyl": [6.6, 0.5], "at": [0, 0, -4.0], "colour": "#050506"}
+    ],
+    "base": "front wall",
+    "c": "drw",
+    "src": "DIM+FRONT",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "nickel-plated bush",
+   "colour": "#c4c1ba",
+   "finish": "bright nickel",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056528.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_PHONES",
+     "url": "https://media.steinigke.de/images/71600/10/e6510228a.jpg",
+     "shows": "the sockets on their board",
+     "found_on": "https://www.steinigke.de/mpne6510228-platine-kopfhoerer-trm-402-049-0026-01001revb.html"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "circles",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Set the bush into the hole and bore it."],
+   "standard_part": "jack_6_35_thread_neutrik_nmj6hfd2",
+   "used_for": ["front.phones_63"]
+  },
+  {
+   "id": "jack_nut",
+   "name": "External effect jack 6.3 mm with hexagon nut",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 14.5, "c": "drw", "src": "DIM", "tol": 0.2, "how": "across the corners of the nut"},
+    "protrude": {"v": 6.7, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end of the bush behind the wall"},
+    "h": {"v": 6.7, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end of the bush behind the wall"}
+   },
+   "dims": {
+    "nut_across_flats": {"v": 12.6, "c": "drw", "src": "DIM", "tol": 0.1},
+    "nut_h": {"v": 2.6, "c": "drw", "src": "DIM", "tol": 0.2},
+    "bush_dia": {"v": 9.7, "c": "drw", "src": "DIM", "tol": 0.1},
+    "bush_inner_dia": {"v": 8.4, "c": "drw", "src": "DIM", "tol": 0.1},
+    "hole_dia": {"v": 6.43, "c": "drw", "src": "DIM", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"xy": [[7.275, 0.0], [3.637, 6.3], [-3.637, 6.3], [-7.275, 0.0], [-3.637, -6.3], [3.637, -6.3]], "h": 2.6, "bevel": 0.3, "colour": "#c9c7c1", "metal": true},
+     {
+      "rz": [
+       [3.2, 2.4], [4.4, 2.4], [4.4, 2.9], [4.85, 3.1], [4.4, 3.4], [4.85, 3.7], [4.4, 4.0], [4.85, 4.3], [4.4, 4.6], [4.4, 6.4], [4.1, 6.7], [3.5, 6.7], [3.2, 6.3],
+       [3.2, 2.4]
+      ],
+      "colour": "#c9c7c1",
+      "metal": true
+     },
+     {"cyl": [6.5, 0.3], "at": [0, 0, 2.5], "colour": "#050506"}
+    ],
+    "base": "rear wall",
+    "c": "drw",
+    "src": "DIM+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "nickel-plated brass",
+   "colour": "#c9c7c1",
+   "finish": "bright nickel",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056503.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "REAR_HIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056538.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "nut, thread and height",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Hexagon nut with chamfered corners.", "Threaded bush with a smooth end in front, bored 6.4 mm."],
+   "standard_part": "jack_6_35_nut",
+   "used_for": ["rear.fx_out", "rear.fx_in"]
+  },
+  {
+   "id": "rca_ch_red",
+   "name": "RCA socket of a channel, red (right)",
+   "kind": "socket",
+   "count": 12,
+   "size": {
+    "dia": {"v": 9.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "nickel ring in the hole"},
+    "protrude": {"v": 7.3, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end of the barrel behind the wall"},
+    "h": {"v": 7.3, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end of the barrel behind the wall"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.3, "c": "drw", "src": "DIM", "tol": 0.1},
+    "insert_dia": {"v": 6.1, "c": "photo", "src": "REAR", "tol": 0.3},
+    "hole_dia": {"v": 3.4, "c": "drw", "src": "DIM", "tol": 0.1},
+    "wall_hole_dia": {"v": 11.0, "c": "drw", "src": "DIM", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.1, -0.5], [4.85, -0.5], [4.85, 1.3], [4.55, 1.6], [4.4, 1.6], [4.1, 1.3], [4.1, -0.5]], "colour": "#c9cbce", "metal": true},
+     {"box": [1.2, 11, 3], "at": [0, 0, -0.4], "cut": true},
+     {"rz": [[3.0, -0.5], [4.15, -0.5], [4.15, 6.7], [3.55, 7.3], [3.6, 7.3], [3.0, 6.7], [3.0, -0.5]], "colour": "#c9a24a", "metal": true},
+     {"cyl": [6.1, 6.7], "at": [0, 0, -0.5], "colour": "#b3121b"},
+     {"cyl": [3.4, 0.2], "at": [0, 0, 6.1], "colour": "#050506"}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR+DIM",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "gold-plated barrel, nickel-plated ring, plastic insert",
+   "colour": "#b3121b",
+   "finish": "bright metal, half matt insert",
+   "detail": ["The nickel ring round the barrel has two open notches; it stands in a slightly larger dark hole."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056503.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "REAR_HIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056538.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_CHANNEL",
+     "url": "https://media.steinigke.de/images/71600/19/e6519770a.jpg",
+     "shows": "the sockets on their board",
+     "found_on": "https://www.steinigke.de/mpne6519770-platine-kanal-trm-422-9e16-3602-5201-00-revd.html"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "circles and height",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Turn the barrel and its ring.", "Set the coloured insert into the mouth and bore the hole."],
+   "standard_part": "rca_jack_pcb_gold",
+   "used_for": [
+    "rear.channel_1_phono_r",
+    "rear.channel_1_timecode_r",
+    "rear.channel_1_line_r",
+    "rear.channel_2_phono_r",
+    "rear.channel_2_timecode_r",
+    "rear.channel_2_line_r",
+    "rear.channel_3_phono_r",
+    "rear.channel_3_timecode_r",
+    "rear.channel_3_line_r",
+    "rear.channel_4_phono_r",
+    "rear.channel_4_timecode_r",
+    "rear.channel_4_line_r"
+   ]
+  },
+  {
+   "id": "rca_ch_white",
+   "name": "RCA socket of a channel, white (left)",
+   "kind": "socket",
+   "count": 12,
+   "size": {
+    "dia": {"v": 9.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "nickel ring in the hole"},
+    "protrude": {"v": 7.3, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end of the barrel behind the wall"},
+    "h": {"v": 7.3, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end of the barrel behind the wall"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.3, "c": "drw", "src": "DIM", "tol": 0.1},
+    "insert_dia": {"v": 6.1, "c": "photo", "src": "REAR", "tol": 0.3},
+    "hole_dia": {"v": 3.4, "c": "drw", "src": "DIM", "tol": 0.1},
+    "wall_hole_dia": {"v": 11.0, "c": "drw", "src": "DIM", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.1, -0.5], [4.85, -0.5], [4.85, 1.3], [4.55, 1.6], [4.4, 1.6], [4.1, 1.3], [4.1, -0.5]], "colour": "#c9cbce", "metal": true},
+     {"box": [1.2, 11, 3], "at": [0, 0, -0.4], "cut": true},
+     {"rz": [[3.0, -0.5], [4.15, -0.5], [4.15, 6.7], [3.55, 7.3], [3.6, 7.3], [3.0, 6.7], [3.0, -0.5]], "colour": "#c9a24a", "metal": true},
+     {"cyl": [6.1, 6.7], "at": [0, 0, -0.5], "colour": "#efeeea"},
+     {"cyl": [3.4, 0.2], "at": [0, 0, 6.1], "colour": "#050506"}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR+DIM",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold-plated barrel, nickel-plated ring, plastic insert",
+   "colour": "#efeeea",
+   "finish": "bright metal, half matt insert",
+   "detail": ["The nickel ring round the barrel has two open notches; it stands in a slightly larger dark hole."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056503.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "REAR_HIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056538.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_CHANNEL",
+     "url": "https://media.steinigke.de/images/71600/19/e6519770a.jpg",
+     "shows": "the sockets on their board",
+     "found_on": "https://www.steinigke.de/mpne6519770-platine-kanal-trm-422-9e16-3602-5201-00-revd.html"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "circles and height",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Turn the barrel and its ring.", "Set the coloured insert into the mouth and bore the hole."],
+   "standard_part": "rca_jack_pcb_gold",
+   "used_for": [
+    "rear.channel_1_phono_l",
+    "rear.channel_1_timecode_l",
+    "rear.channel_1_line_l",
+    "rear.channel_2_phono_l",
+    "rear.channel_2_timecode_l",
+    "rear.channel_2_line_l",
+    "rear.channel_3_phono_l",
+    "rear.channel_3_timecode_l",
+    "rear.channel_3_line_l",
+    "rear.channel_4_phono_l",
+    "rear.channel_4_timecode_l",
+    "rear.channel_4_line_l"
+   ]
+  },
+  {
+   "id": "rca_out_red",
+   "name": "RCA socket with flange, red (right)",
+   "kind": "socket",
+   "count": 5,
+   "size": {
+    "dia": {"v": 11.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "metal flange"},
+    "protrude": {"v": 7.0, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end of the barrel behind the wall"},
+    "h": {"v": 7.0, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end of the barrel behind the wall"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.3, "c": "drw", "src": "DIM", "tol": 0.1},
+    "insert_dia": {"v": 6.3, "c": "photo", "src": "REAR", "tol": 0.3},
+    "hole_dia": {"v": 3.4, "c": "drw", "src": "DIM", "tol": 0.1},
+    "wall_hole_dia": {"v": 10.5, "c": "drw", "src": "DIM", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.1, 0], [5.5, 0], [5.5, 0.6], [5.1, 1.0], [4.5, 1.0], [4.1, 0.6], [4.1, 0]], "colour": "#c9cbce", "metal": true},
+     {"rz": [[3.1, 0], [4.15, 0], [4.15, 6.3], [3.45, 7.0], [3.8, 7.0], [3.1, 6.3], [3.1, 0]], "colour": "#c9a24a", "metal": true},
+     {"cyl": [6.3, 6.4], "colour": "#b3121b"},
+     {"cyl": [3.5, 0.2], "at": [0, 0, 6.3], "colour": "#050506"}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR+DIM",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "gold-plated barrel, nickel-plated ring, plastic insert",
+   "colour": "#b3121b",
+   "finish": "bright metal, half matt insert",
+   "detail": ["The bright flange lies on the wall and has one small pressed mark."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056503.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "REAR_HIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056538.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_MASTER",
+     "url": "https://media.steinigke.de/images/71600/19/e6519772a.jpg",
+     "shows": "the sockets on their board",
+     "found_on": "https://www.steinigke.de/mpne6519772-platine-master-trm-422-9e16-3602-0001-00-revd.html"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "circles and height",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Turn the barrel and its ring.", "Set the coloured insert into the mouth and bore the hole."],
+   "standard_part": "rca_jack_pcb_nickel_flange",
+   "used_for": ["rear.record_r", "rear.send_r", "rear.return_r", "rear.master_r_rca", "rear.booth_r_rca"]
+  },
+  {
+   "id": "rca_out_white",
+   "name": "RCA socket with flange, white (left)",
+   "kind": "socket",
+   "count": 5,
+   "size": {
+    "dia": {"v": 11.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "metal flange"},
+    "protrude": {"v": 7.0, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end of the barrel behind the wall"},
+    "h": {"v": 7.0, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end of the barrel behind the wall"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.3, "c": "drw", "src": "DIM", "tol": 0.1},
+    "insert_dia": {"v": 6.3, "c": "photo", "src": "REAR", "tol": 0.3},
+    "hole_dia": {"v": 3.4, "c": "drw", "src": "DIM", "tol": 0.1},
+    "wall_hole_dia": {"v": 10.5, "c": "drw", "src": "DIM", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.1, 0], [5.5, 0], [5.5, 0.6], [5.1, 1.0], [4.5, 1.0], [4.1, 0.6], [4.1, 0]], "colour": "#c9cbce", "metal": true},
+     {"rz": [[3.1, 0], [4.15, 0], [4.15, 6.3], [3.45, 7.0], [3.8, 7.0], [3.1, 6.3], [3.1, 0]], "colour": "#c9a24a", "metal": true},
+     {"cyl": [6.3, 6.4], "colour": "#efeeea"},
+     {"cyl": [3.5, 0.2], "at": [0, 0, 6.3], "colour": "#050506"}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR+DIM",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold-plated barrel, nickel-plated ring, plastic insert",
+   "colour": "#efeeea",
+   "finish": "bright metal, half matt insert",
+   "detail": ["The bright flange lies on the wall and has one small pressed mark."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056503.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "REAR_HIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056538.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_MASTER",
+     "url": "https://media.steinigke.de/images/71600/19/e6519772a.jpg",
+     "shows": "the sockets on their board",
+     "found_on": "https://www.steinigke.de/mpne6519772-platine-master-trm-422-9e16-3602-0001-00-revd.html"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "circles and height",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Turn the barrel and its ring.", "Set the coloured insert into the mouth and bore the hole."],
+   "standard_part": "rca_jack_pcb_nickel_flange",
+   "used_for": ["rear.record_l", "rear.send_l", "rear.return_l", "rear.master_l_rca", "rear.booth_l_rca"]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR output socket",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 22.5, "c": "drw", "src": "DIM", "tol": 0.1, "how": "ring on the wall"},
+    "protrude": {"v": 1.8, "c": "drw", "src": "DIM", "tol": 0.2, "how": "ring in front of the wall"},
+    "h": {"v": 1.8, "c": "drw", "src": "DIM", "tol": 0.2, "how": "ring in front of the wall"}
+   },
+   "dims": {
+    "mouth_dia": {"v": 16.8, "c": "drw", "src": "DIM", "tol": 0.2},
+    "pin_dia": {"v": 2.0, "c": "drw", "src": "DIM", "tol": 0.4},
+    "pins_from_centre": {"v": 4.0, "c": "drw", "src": "DIM", "tol": 0.1},
+    "depth": {"v": 11.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth of a male XLR"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[8.4, -1.0], [10.4, -1.0], [10.4, 0], [11.25, 0], [11.25, 1.2], [10.8, 1.8], [8.8, 1.8], [8.4, 1.4], [8.4, -1.0]]},
+     {"cyl": [1.6, 4], "at": [6.1, -6.1, -0.5], "cut": true},
+     {"rz": [[8.3, -11], [8.6, -11], [8.6, -0.9], [8.3, -0.9], [8.3, -11]], "colour": "#08080a"},
+     {"cyl": [17.0, 0.4], "at": [0, 0, -11.4], "colour": "#050506"},
+     {"rz": [[0, -11.2], [1.15, -11.2], [1.15, -2.0], [0.7, -1.4], [0, -1.2]], "at": [-4, 0, 0], "colour": "#d8c9a0", "metal": true},
+     {"rz": [[0, -11.2], [1.15, -11.2], [1.15, -2.0], [0.7, -1.4], [0, -1.2]], "at": [4, 0, 0], "colour": "#d8c9a0", "metal": true},
+     {"rz": [[0, -11.2], [1.15, -11.2], [1.15, -2.0], [0.7, -1.4], [0, -1.2]], "at": [0, 4, 0], "colour": "#d8c9a0", "metal": true},
+     {"box": [5.3, 0.6, 0.8], "at": [0, -8.0, 0.6], "colour": "#a9a7a2", "metal": true}
+    ],
+    "base": "rear wall",
+    "c": "drw",
+    "src": "DIM+REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, gold-plated pins",
+   "colour": "#121214",
+   "finish": "satin",
+   "detail": [
+    "Key groove at the upper right, a thin metal spring at the top of the mouth.",
+    "The two MASTER sockets are turned a quarter: the middle pin points to the viewer's right."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056503.jpg",
+     "shows": "four sockets straight on",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_MASTER",
+     "url": "https://media.steinigke.de/images/71600/19/e6519772a.jpg",
+     "shows": "the sockets on their board",
+     "found_on": "https://www.steinigke.de/mpne6519772-platine-master-trm-422-9e16-3602-0001-00-revd.html"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "circles and pins",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Turn the ring.", "Sink the mouth 11 mm and stand three pins in it."],
+   "standard_part": "xlr_male_pcb_neutrik_b",
+   "used_for": ["rear.master_r_xlr", "rear.master_l_xlr", "rear.booth_r_xlr", "rear.booth_l_xlr"]
+  },
+  {
+   "id": "xlr_female",
+   "name": "XLR microphone socket with PUSH latch",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 22.3, "c": "drw", "src": "DIM", "tol": 0.1, "how": "ring on the wall"},
+    "protrude": {"v": 5.8, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end of the latch behind the wall; the ring stands 1.7 out"},
+    "h": {"v": 1.7, "c": "drw", "src": "DIM", "tol": 0.2, "how": "ring in front of the wall"}
+   },
+   "dims": {
+    "insert_dia": {"v": 15.7, "c": "drw", "src": "DIM", "tol": 0.1},
+    "gap_dia": {"v": 19.3, "c": "drw", "src": "DIM", "tol": 0.1},
+    "holes_dia": {"v": 3.0, "c": "drw", "src": "DIM", "tol": 0.3},
+    "latch_w": {"v": 8.5, "c": "drw", "src": "DIM", "tol": 0.3, "how": "from 9.0 to 17.5 left of the middle"},
+    "latch_h": {"v": 11.6, "c": "drw", "src": "DIM", "tol": 0.1},
+    "latch_t": {"v": 0.7, "c": "drw", "src": "DIM", "tol": 0.1, "how": "sheet"},
+    "depth": {"v": 12.0, "c": "est", "src": null, "tol": 2, "how": "usual depth of a female XLR"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[9.65, -1.0], [11.15, -1.0], [11.15, 1.2], [10.8, 1.7], [10.0, 1.7], [9.65, 1.3], [9.65, -1.0]]},
+     {"cyl": [19.6, 0.4], "at": [0, 0, -8.0], "colour": "#050506"},
+     {"rz": [[0, -8.0], [7.85, -8.0], [7.85, 0.6], [7.5, 1.0], [0, 1.0]]},
+     {"cyl": [3.0, 6], "at": [0, -4, -4.0], "cut": true},
+     {"cyl": [3.0, 6], "at": [0, 4, -4.0], "cut": true},
+     {"cyl": [3.0, 6], "at": [4, 0, -4.0], "cut": true},
+     {"cyl": [2.9, 0.3], "at": [0, -4, -4.0], "colour": "#1a1712"},
+     {"cyl": [2.9, 0.3], "at": [0, 4, -4.0], "colour": "#1a1712"},
+     {"cyl": [2.9, 0.3], "at": [4, 0, -4.0], "colour": "#1a1712"},
+     {"box": [1.0, 6.4, 5.8], "at": [-10.6, 0, 0], "colour": "#c9c6be", "metal": true},
+     {
+      "xy": [[-9.0, -5.8], [-15.5, -5.8], [-16.9, -5.2], [-17.5, -3.6], [-17.5, 3.6], [-16.9, 5.2], [-15.5, 5.8], [-9.0, 5.8]],
+      "h": 0.7,
+      "at": [0, 0, 5.1],
+      "colour": "#d5d2ca",
+      "metal": true
+     }
+    ],
+    "base": "rear wall",
+    "c": "drw",
+    "src": "DIM+REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "xlr_female"},
+   "material": "black plastic, nickel latch",
+   "colour": "#121214",
+   "finish": "satin; latch bright nickel with PUSH pressed in, reading upward",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056503.jpg",
+     "shows": "both sockets straight on",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_MIC",
+     "url": "https://media.steinigke.de/images/71600/19/e6519773a.jpg",
+     "shows": "the sockets on their board",
+     "found_on": "https://www.steinigke.de/mpne6519773-platine-mic-trm-422-9e16-3602-6401-00-revd.html"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "circles, latch and height",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "REAR_HIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056538.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    }
+   ],
+   "build": [
+    "Turn the ring and the insert, leave the ring-shaped gap between them.",
+    "Bore three contact holes.",
+    "Bend the PUSH latch out of 0.7 mm sheet and press the letters into it."
+   ],
+   "standard_part": "xlr_female_pcb_neutrik_b",
+   "used_for": ["rear.mic_1", "rear.mic_2"]
+  },
+  {
+   "id": "socket_screw",
+   "name": "Cross-recess screw beside the sockets",
+   "kind": "screw",
+   "count": 25,
+   "size": {
+    "dia": {"v": 5.45, "c": "drw", "src": "DIM", "tol": 0.1, "how": "head"},
+    "h": {"v": 2.5, "c": "drw", "src": "DIM", "tol": 0.2, "how": "head height"},
+    "protrude": {"v": 2.5, "c": "drw", "src": "DIM", "tol": 0.2, "how": "head height"}
+   },
+   "dims": {"head_top_dia": {"v": 5.1, "c": "drw", "src": "DIM", "tol": 0.1}, "recess_dia": {"v": 4.15, "c": "drw", "src": "DIM", "tol": 0.2}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.72, 0], [2.6, 1.9], [2.4, 2.35], [2.1, 2.5], [0, 2.5]]},
+     {"box": [3.5, 0.75, 1.5], "at": [0, 0, 1.3], "cut": true},
+     {"box": [0.75, 3.5, 1.5], "at": [0, 0, 1.3], "cut": true}
+    ],
+    "base": "wall",
+    "c": "drw",
+    "src": "DIM+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1b1b1d",
+   "finish": "black zinc, gloss",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056503.jpg",
+     "shows": "cross recess, black heads",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "heads from the rear and from above",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "REAR_HIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056538.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    }
+   ],
+   "build": ["Turn the pan head and cut the cross recess; turn every screw at random."],
+   "standard_part": "screw_pan_phillips_iso7045",
+   "used_for": [
+    "rear_channel_1_screw_1",
+    "rear_channel_1_screw_2",
+    "rear_channel_2_screw_1",
+    "rear_channel_2_screw_2",
+    "rear_channel_3_screw_1",
+    "rear_channel_3_screw_2",
+    "rear_channel_4_screw_1",
+    "rear_channel_4_screw_2",
+    "rear_insert_screw_1",
+    "rear_insert_screw_2",
+    "rear_insert_screw_3",
+    "rear_out_screw_1",
+    "rear_out_screw_2",
+    "rear_master_r_screw_1",
+    "rear_master_r_screw_2",
+    "rear_master_l_screw_1",
+    "rear_master_l_screw_2",
+    "rear_booth_r_screw_1",
+    "rear_booth_r_screw_2",
+    "rear_booth_l_screw_1",
+    "rear_booth_l_screw_2",
+    "rear_mic_1_screw_1",
+    "rear_mic_1_screw_2",
+    "rear_mic_2_screw_1",
+    "rear_mic_2_screw_2"
+   ]
+  },
+  {
+   "id": "phono_switch",
+   "name": "PHONO / LINE push switch",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 7.0, "c": "drw", "src": "DIM", "tol": 0.1},
+    "protrude": {"v": 3.8, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end behind the wall"},
+    "h": {"v": 3.8, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end behind the wall"}
+   },
+   "dims": {"hole_dia": {"v": 7.5, "c": "drw", "src": "DIM", "tol": 0.1}, "end_dia": {"v": 6.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "flat end inside the chamfer"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [7.5, 0.05], "colour": "#040404"}, {"rz": [[0, 0], [3.5, 0], [3.5, 3.3], [3.0, 3.8], [0, 3.8]]}],
+    "base": "rear wall",
+    "c": "drw",
+    "src": "DIM+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "switch", "style": "push round"},
+   "material": "plastic",
+   "colour": "#141416",
+   "finish": "satin black",
+   "motion": {"kind": "press", "axis": "y", "travel_mm": {"v": 1.5, "c": "est", "src": null, "tol": 0.8, "how": "usual stroke of a locking push switch"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056503.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "S_SWITCH",
+     "url": "https://media.steinigke.de/images/71600/54/e0054062a.jpg",
+     "shows": "the switch on its own",
+     "found_on": "https://www.steinigke.de/mpne0054062-schalter-phono-line-eingang-12-pin.html"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "circles and height",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "spare part",
+     "url": "https://media.steinigke.de/images/71600/54/e0054062a.jpg",
+     "found_on": "https://www.steinigke.de/mpne0054062-schalter-phono-line-eingang-12-pin.html",
+     "shows": "spare part E0054062: phono / line push switch"
+    }
+   ],
+   "build": ["Turn the round cap with its chamfer."],
+   "maker_part_no": "E0054062",
+   "used_for": ["rear.channel_1_phono_line", "rear.channel_2_phono_line", "rear.channel_3_phono_line", "rear.channel_4_phono_line"]
+  },
+  {
+   "id": "ground_post",
+   "name": "Ground terminal",
+   "kind": "terminal",
+   "count": 4,
+   "size": {
+    "dia": {"v": 8.0, "c": "drw", "src": "DIM", "tol": 0.2, "how": "over the teeth"},
+    "protrude": {"v": 7.0, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end behind the wall"},
+    "h": {"v": 7.0, "c": "drw", "src": "DIM", "tol": 0.2, "how": "end behind the wall"}
+   },
+   "dims": {"face_dia": {"v": 7.0, "c": "drw", "src": "DIM", "tol": 0.1}, "teeth": {"v": 40.0, "c": "drw", "src": "DIM", "tol": 2, "how": "counted in the drawing"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [3.0, 3.0], "colour": "#b9954a", "metal": true},
+     {
+      "xy": [
+       [0.0, -4.0], [0.294, -3.738], [0.626, -3.951], [0.875, -3.646], [1.236, -3.804], [1.435, -3.465], [1.816, -3.564], [1.959, -3.197], [2.351, -3.236], [2.435, -2.852],
+       [2.828, -2.828], [2.852, -2.435], [3.236, -2.351], [3.197, -1.959], [3.564, -1.816], [3.465, -1.435], [3.804, -1.236], [3.646, -0.875], [3.951, -0.626],
+       [3.738, -0.294], [4.0, -0.0], [3.738, 0.294], [3.951, 0.626], [3.646, 0.875], [3.804, 1.236], [3.465, 1.435], [3.564, 1.816], [3.197, 1.959], [3.236, 2.351],
+       [2.852, 2.435], [2.828, 2.828], [2.435, 2.852], [2.351, 3.236], [1.959, 3.197], [1.816, 3.564], [1.435, 3.465], [1.236, 3.804], [0.875, 3.646], [0.626, 3.951],
+       [0.294, 3.738], [0.0, 4.0], [-0.294, 3.738], [-0.626, 3.951], [-0.875, 3.646], [-1.236, 3.804], [-1.435, 3.465], [-1.816, 3.564], [-1.959, 3.197], [-2.351, 3.236],
+       [-2.435, 2.852], [-2.828, 2.828], [-2.852, 2.435], [-3.236, 2.351], [-3.197, 1.959], [-3.564, 1.816], [-3.465, 1.435], [-3.804, 1.236], [-3.646, 0.875],
+       [-3.951, 0.626], [-3.738, 0.294], [-4.0, 0.0], [-3.738, -0.294], [-3.951, -0.626], [-3.646, -0.875], [-3.804, -1.236], [-3.465, -1.435], [-3.564, -1.816],
+       [-3.197, -1.959], [-3.236, -2.351], [-2.852, -2.435], [-2.828, -2.828], [-2.435, -2.852], [-2.351, -3.236], [-1.959, -3.197], [-1.816, -3.564], [-1.435, -3.465],
+       [-1.236, -3.804], [-0.875, -3.646], [-0.626, -3.951], [-0.294, -3.738]
+      ],
+      "h": 4.4,
+      "at": [0, 0, 2.4]
+     },
+     {"cyl": [7.0, 0.3], "at": [0, 0, 6.7]}
+    ],
+    "base": "rear wall",
+    "c": "drw",
+    "src": "DIM+REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "terminal", "style": "ground"},
+   "material": "brass",
+   "colour": "#b08a3e",
+   "finish": "brass, turned end with fine rings, straight knurl",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056503.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "REAR_HIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056538.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "teeth and height",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Turn the head and give it 40 fine teeth.", "The thread stands on the wall."],
+   "used_for": ["rear.channel_1_ground", "rear.channel_2_ground", "rear.channel_3_ground", "rear.channel_4_ground"]
+  },
+  {
+   "id": "rocker",
+   "name": "Mains switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "frame"},
+    "hgt": {"v": 21.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "frame"},
+    "protrude": {"v": 6.1, "c": "drw", "src": "DIM", "tol": 0.3, "how": "high end of the rocker behind the wall"},
+    "h": {"v": 6.1, "c": "drw", "src": "DIM", "tol": 0.3, "how": "high end of the rocker behind the wall"}
+   },
+   "dims": {
+    "frame_h": {"v": 2.0, "c": "drw", "src": "DIM", "tol": 0.2},
+    "rocker_w": {"v": 10.6, "c": "drw", "src": "DIM", "tol": 0.1},
+    "rocker_h": {"v": 16.0, "c": "drw", "src": "DIM", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [15.0, 21.0, 2.0], "r": 1.0, "bevel": 0.5},
+     {"box": [11.4, 16.6, 3], "at": [0, 0.1, 0.6], "cut": true},
+     {"pts": [[-8.0, 0.3], [8.0, 0.3], [8.0, 6.1], [1.0, 3.6], [-6.0, 2.6], [-8.0, 1.2]], "d": 10.6, "turn": 90},
+     {"box": [0.6, 2.7, 0.1], "at": [0, 1.3, 3.6], "colour": "#eceded"}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR+DIM",
+    "tol": 0.6
+   },
+   "look": {"type": "switch", "style": "rocker"},
+   "material": "black plastic",
+   "colour": "#1d1d1f",
+   "finish": "fine grain, half matt; white I",
+   "motion": {"kind": "rock", "axis": "x", "angle_deg": {"v": 14.0, "c": "est", "src": null, "tol": 5, "how": "usual rocker"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056503.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "REAR_HIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056538.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "frame, rocker and height",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Frame with the tilted rocker in it; the upper end is pressed in on the photo."],
+   "standard_part": "rocker_13x19",
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "inlet",
+   "name": "Mains inlet with fuse drawer",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 31.6, "c": "drw", "src": "DIM", "tol": 0.1, "how": "front frame"},
+    "hgt": {"v": 35.0, "c": "drw", "src": "DIM", "tol": 0.1, "how": "front frame"},
+    "protrude": {"v": 4.1, "c": "drw", "src": "DIM", "tol": 0.2, "how": "raised middle behind the wall"},
+    "h": {"v": 4.1, "c": "drw", "src": "DIM", "tol": 0.2, "how": "raised middle behind the wall"}
+   },
+   "dims": {
+    "frame_h": {"v": 2.0, "c": "drw", "src": "DIM", "tol": 0.2},
+    "raised_w": {"v": 27.0, "c": "drw", "src": "DIM", "tol": 0.1},
+    "raised_h": {"v": 31.0, "c": "drw", "src": "DIM", "tol": 0.1},
+    "mouth_w": {"v": 24.4, "c": "drw", "src": "DIM", "tol": 0.1},
+    "mouth_h": {"v": 16.4, "c": "drw", "src": "DIM", "tol": 0.1},
+    "drawer_w": {"v": 24.4, "c": "drw", "src": "DIM", "tol": 0.1},
+    "drawer_h": {"v": 9.7, "c": "drw", "src": "DIM", "tol": 0.1},
+    "depth": {"v": 16.0, "c": "est", "src": null, "tol": 2, "how": "usual depth of a C14 inlet"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [31.6, 35.0, 2.0], "r": 2.0, "bevel": 0.5},
+     {"box": [27.0, 31.0, 2.1], "at": [0, 0, 2.0], "r": 2.0, "bevel": 0.5},
+     {
+      "xy": [[-12.2, -9.3], [-7.0, -14.4], [7.0, -14.4], [12.2, -9.3], [12.2, 2.0], [4.1, 2.0], [4.1, 3.0], [-4.1, 3.0], [-4.1, 2.0], [-12.2, 2.0]],
+      "h": 8,
+      "at": [0, 0, 0.6],
+      "cut": true
+     },
+     {
+      "xy": [[-12.2, -9.3], [-7.0, -14.4], [7.0, -14.4], [12.2, -9.3], [12.2, 2.0], [4.1, 2.0], [4.1, 3.0], [-4.1, 3.0], [-4.1, 2.0], [-12.2, 2.0]],
+      "h": 0.1,
+      "at": [0, 0, 0.55],
+      "colour": "#0a0a0b"
+     },
+     {"box": [24.4, 9.7, 0.2], "at": [0, 8.25, 4.0], "colour": "#1f2022"},
+     {"box": [12.3, 2.7, 0.2], "at": [0, 8.4, 4.1], "colour": "#232427"},
+     {"box": [2.0, 4.0, 2.4], "at": [-8, -5.1, 0.6], "colour": "#c9c7c2", "metal": true},
+     {"box": [2.0, 4.0, 2.4], "at": [8, -5.1, 0.6], "colour": "#c9c7c2", "metal": true},
+     {"box": [2.0, 4.0, 2.4], "at": [0, -10.1, 0.6], "colour": "#c9c7c2", "metal": true}
+    ],
+    "base": "rear wall",
+    "c": "drw",
+    "src": "DIM+REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "iec"},
+   "material": "black plastic, nickel blades",
+   "colour": "#1a1b1d",
+   "finish": "fine grain, half matt",
+   "detail": ["Raised letters on the fuse drawer: USE ONLY WITH A 250V FUSE, with a fuse sign above them."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056503.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "DIM",
+     "url": "https://www.steinigke.de/download/10355931-Anleitung-138197-1.0000-omnitronic-trm-422-4-kanal-rotary-mixer-Masse---Dimensions-de_en.pdf",
+     "shows": "outlines and height",
+     "found_on": "https://www.steinigke.de/en/mpn10355931-omnitronic-trm-422-4-channel-rotary-mixer.html",
+     "pdf_page": 1
+    },
+    {
+     "source": "REAR_HIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056538.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    }
+   ],
+   "build": [
+    "Frame with rounded corners and the raised middle.",
+    "Sink the mouth 16 mm and stand three blades in it.",
+    "Add the fuse drawer below with its raised fuse sign and lettering."
+   ],
+   "standard_part": "iec_c14_snap_in",
+   "used_for": ["rear.ac_in"]
+  },
+  {
+   "id": "end_hole",
+   "name": "Threaded hole in the end wall for the mounting bracket",
+   "kind": "other",
+   "count": 10,
+   "size": {
+    "dia": {"v": 4.4, "c": "photo", "src": "ANGLE_L+ANGLE_R", "tol": 0.6, "how": "rim of the pressed thread"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "a hole"}
+   },
+   "dims": {"hole_dia": {"v": 3.2, "c": "photo", "src": "ANGLE_L+ANGLE_R", "tol": 0.5}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [4.4, 0.03], "colour": "#0a0a0b"}, {"cyl": [3.2, 0.05], "colour": "#000000"}],
+    "base": "end wall",
+    "c": "photo",
+    "src": "ANGLE_L",
+    "tol": 0.6
+   },
+   "look": {"type": "other"},
+   "material": "hole in the steel sheet",
+   "colour": "#0a0a0b",
+   "finish": "painted",
+   "references": [
+    {
+     "source": "ANGLE_L",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056543.jpg",
+     "shows": "left end",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    },
+    {
+     "source": "ANGLE_R",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/17056548.jpg",
+     "shows": "right end",
+     "found_on": "https://www.thomann.de/be/omnitronic_trm_422.htm"
+    }
+   ],
+   "build": ["Cut a threaded hole with a sunk rim into the end wall."],
+   "used_for": [
+    "end_hole_left_1",
+    "end_hole_left_2",
+    "end_hole_left_3",
+    "end_hole_left_4",
+    "end_hole_left_5",
+    "end_hole_right_1",
+    "end_hole_right_2",
+    "end_hole_right_3",
+    "end_hole_right_4",
+    "end_hole_right_5"
+   ]
+  }
+ ]
+}

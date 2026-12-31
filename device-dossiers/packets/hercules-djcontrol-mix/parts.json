@@ -1,0 +1,2978 @@
+{
+ "schema": "parts/2.0",
+ "id": "hercules-djcontrol-mix",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "bottom_case",
+   "name": "Bottom case, orange tray",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 340.0, "c": "pub", "src": "MK", "how": "the widest edge of the case: the rim of the orange tray"},
+    "d": {"v": 100.0, "c": "pub", "src": "MK", "how": "the widest edge of the case: the rim of the orange tray"},
+    "h": {"v": 3.2, "c": "photo", "src": "T379+T394+T429", "tol": 0.2, "how": "line between the white shell and the orange tray - desk to the lower edge of the orange tray"}
+   },
+   "dims": {
+    "corner_r": {"v": 9.8, "c": "photo", "src": "SIDE2+T434+T384", "tol": 0.3, "how": "at the rim"},
+    "widest_line_above_desk": {"v": 4.65, "c": "photo", "src": "T379+T394", "tol": 0.2},
+    "lower_edge_r": {"v": 0.7, "c": "photo", "src": "T379", "tol": 0.3, "how": "soft lower edge"},
+    "front_step_back": {"v": 2.9, "c": "photo", "src": "HD12+T384", "tol": 0.15, "how": "the middle of the front stands back by this much"},
+    "screw_hole_dia": {"v": 5.75, "c": "photo", "src": "T384", "tol": 0.25, "how": "six round holes"},
+    "wall": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "the inside is not visible; like the white shell, whose cut edge shows at the slots"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "1.85 above the desk",
+    "what": "the outline seen from above with a soft edge, and the six screw holes",
+    "solids": [
+     {
+      "xy": [
+       [-170.0, -40.2], [-169.92, -41.48], [-169.67, -42.74], [-169.25, -43.95], [-168.69, -45.1], [-167.97, -46.17], [-167.13, -47.13], [-166.17, -47.97], [-165.1, -48.69],
+       [-163.95, -49.25], [-162.74, -49.67], [-161.48, -49.92], [-160.2, -50.0], [160.2, -50.0], [161.48, -49.92], [162.74, -49.67], [163.95, -49.25], [165.1, -48.69],
+       [166.17, -47.97], [167.13, -47.13], [167.97, -46.17], [168.69, -45.1], [169.25, -43.95], [169.67, -42.74], [169.92, -41.48], [170.0, -40.2], [170.0, 40.2],
+       [169.92, 41.48], [169.67, 42.74], [169.25, 43.95], [168.69, 45.1], [167.97, 46.17], [167.13, 47.13], [166.17, 47.97], [165.1, 48.69], [163.95, 49.25], [162.74, 49.67],
+       [161.48, 49.92], [160.2, 50.0], [91.05, 50.0], [89.05, 49.74], [87.05, 49.42], [85.05, 49.04], [82.05, 48.55], [79.05, 48.06], [77.05, 47.68], [75.05, 47.36],
+       [73.05, 47.1], [-73.05, 47.1], [-75.05, 47.36], [-77.05, 47.68], [-79.05, 48.06], [-82.05, 48.55], [-85.05, 49.04], [-87.05, 49.42], [-89.05, 49.74], [-91.05, 50.0],
+       [-160.2, 50.0], [-161.48, 49.92], [-162.74, 49.67], [-163.95, 49.25], [-165.1, 48.69], [-166.17, 47.97], [-167.13, 47.13], [-167.97, 46.17], [-168.69, 45.1],
+       [-169.25, 43.95], [-169.67, 42.74], [-169.92, 41.48], [-170.0, 40.2]
+      ],
+      "h": 3.2,
+      "round": 0.35
+     },
+     {"cyl": [5.75, 6], "at": [-83.3, -38.55, -1], "cut": true},
+     {"cyl": [5.75, 6], "at": [-12.1, -38.55, -1], "cut": true},
+     {"cyl": [5.75, 6], "at": [83.3, -38.55, -1], "cut": true},
+     {"cyl": [5.75, 6], "at": [-86.25, 38.75, -1], "cut": true},
+     {"cyl": [5.75, 6], "at": [0.0, 38.75, -1], "cut": true},
+     {"cyl": [5.75, 6], "at": [86.1, 38.75, -1], "cut": true}
+    ],
+    "section": [[-49.3, 1.85], [-49.8, 2.1], [-50, 2.6], [-50, 4.65], [-49.8, 5.05], [49.8, 5.05], [50, 4.65], [50, 2.6], [49.8, 2.1], [49.3, 1.85]],
+    "section_is": "cut across the depth: y from the middle, z above the desk",
+    "c": "photo",
+    "src": "HD12+T384+T379+SIDE2",
+    "tol": 0.3
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#f7a001 rim, #ffb401 flat underside",
+   "finish": "satin, smooth",
+   "detail": [
+    "Only the lowest 3.2 mm of the walls are orange; the seam to the white shell runs level all round.",
+    "Three tabs of the same moulding stand in cut-outs of the white end walls: a rectangle under the USB-C port and an arch at the left end, one arch at the right end.",
+    "The underside is flat: four foot collars, six deep screw holes, two labels, one small sticker.",
+    "The front follows the soft step of the white shell."
+   ],
+   "references": [
+    {
+     "source": "T384",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748384_800.jpg",
+     "shows": "whole underside",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "T394",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748394_800.jpg",
+     "shows": "rim, seam, tabs and foot collars",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "T379",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748379_800.jpg",
+     "shows": "left end straight on",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "T424",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748424_800.jpg",
+     "shows": "plain rear",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    }
+   ],
+   "build": [
+    "Pull the outline up from z 1.85 to 5.05 and shape the edge like the section.",
+    "Shell it, floor and walls 1.5 mm.",
+    "Join the three tabs and the four foot collars.",
+    "Sink six round holes 5.75 mm wide for the screws."
+   ],
+   "unknown": ["wall thickness", "ribs, posts and the board inside", "depth of the screw holes"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover, white shell with its four walls",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 339.5, "c": "photo", "src": "T434+T429+T394+SIDE2", "tol": 0.3, "how": "top face, edge to edge; the walls lean out to 340 at the rim"},
+    "d": {"v": 98.2, "c": "photo", "src": "T434+T429+T419+T424+SIDE2", "tol": 0.3, "how": "top face, edge to edge; the walls lean out to 100 at the rim"},
+    "h": {
+     "v": 20.2,
+     "c": "photo",
+     "src": "T379+T394+T434+T429",
+     "tol": 0.35,
+     "how": "desk to top face on the straight left-end photo; the USB-C shell in the same photo is 3.17 high (3.16 by its standard) - line between the white shell and the orange tray"
+    }
+   },
+   "dims": {
+    "corner_r": {"v": 9.6, "c": "photo", "src": "SIDE2+T434+T429", "tol": 0.3, "how": "at the top face"},
+    "wall": {"v": 1.4, "c": "photo", "src": "SIDE2", "tol": 0.3, "how": "cut edge of the shell seen in the crossfader slot"},
+    "top_edge_r": {"v": 1.0, "c": "photo", "src": "T379+SIDE2", "tol": 0.3},
+    "width_at_seam": {"v": 340.0, "c": "photo", "src": "T434+T429", "tol": 0.3},
+    "depth_at_seam": {"v": 99.56, "c": "photo", "src": "T379", "tol": 0.3},
+    "front_step_back": {"v": 2.9, "c": "photo", "src": "HD12+T384", "tol": 0.15, "how": "the middle of the front stands back by this much"},
+    "gap_round_tabs": {"v": 0.06, "c": "photo", "src": "T379", "tol": 0.06, "how": "a hairline"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the seam, 5.05 above the desk",
+    "what": "a rounded block with leaning walls, less the step in the front, the hollow inside, one opening for every key, slot and jog, and the notches in the end walls",
+    "solids": [
+     {
+      "inset": [[0, 0], [0.41, 10.14], [0.74, 18.25], [0.88, 19.4], [1.18, 19.95], [1.68, 20.2]],
+      "w": 341.2,
+      "d": 99.56,
+      "r": 9.8,
+      "within": {"inset": [[0, 0], [0.13, 10.14], [0.23, 18.25], [0.37, 19.4], [0.67, 19.95], [1.17, 20.2]], "w": 340, "d": 100.8, "r": 9.8}
+     },
+     {
+      "pts": [
+       [-93.35, 3.197], [-91.05, 2.898], [-89.05, 2.637], [-87.05, 2.318], [-85.05, 1.941], [-82.05, 1.449], [-79.05, 0.956], [-77.05, 0.58], [-75.05, 0.261], [-73.05, 0.0],
+       [73.05, 0.0], [75.05, 0.261], [77.05, 0.58], [79.05, 0.956], [82.05, 1.449], [85.05, 1.941], [87.05, 2.318], [89.05, 2.637], [91.05, 2.898], [93.35, 3.197],
+       [93.35, 14], [-93.35, 14]
+      ],
+      "d": 60,
+      "at": [0, 46.51, 9.125],
+      "axis": [0, 0.999, 0.04],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-93.35, 3.177], [-91.05, 2.879], [-89.05, 2.62], [-87.05, 2.303], [-85.05, 1.929], [-82.05, 1.439], [-79.05, 0.95], [-77.05, 0.576], [-75.05, 0.259], [-73.05, 0.0],
+       [73.05, 0.0], [75.05, 0.259], [77.05, 0.576], [79.05, 0.95], [82.05, 1.439], [85.05, 1.929], [87.05, 2.303], [89.05, 2.62], [91.05, 2.879], [93.35, 3.177],
+       [93.35, 14], [-93.35, 14]
+      ],
+      "d": 60,
+      "at": [0, 46.07, 18.825],
+      "axis": [0, 0.993, 0.121],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-93.35, 2.81], [-91.05, 2.546], [-89.05, 2.317], [-87.05, 2.037], [-85.05, 1.706], [-82.05, 1.273], [-79.05, 0.84], [-77.05, 0.509], [-75.05, 0.229], [-73.05, 0.0],
+       [73.05, 0.0], [75.05, 0.229], [77.05, 0.509], [79.05, 0.84], [82.05, 1.273], [85.05, 1.706], [87.05, 2.037], [89.05, 2.317], [91.05, 2.546], [93.35, 2.81],
+       [93.35, 14], [-93.35, 14]
+      ],
+      "d": 60,
+      "at": [0, 45.85, 19.675],
+      "axis": [0, 0.878, 0.479],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-93.35, 1.433], [-91.05, 1.299], [-89.05, 1.182], [-87.05, 1.039], [-85.05, 0.87], [-82.05, 0.649], [-79.05, 0.429], [-77.05, 0.26], [-75.05, 0.117], [-73.05, 0.0],
+       [73.05, 0.0], [75.05, 0.117], [77.05, 0.26], [79.05, 0.429], [82.05, 0.649], [85.05, 0.87], [87.05, 1.039], [89.05, 1.182], [91.05, 1.299], [93.35, 1.433],
+       [93.35, 14], [-93.35, 14]
+      ],
+      "d": 60,
+      "at": [0, 45.45, 20.075],
+      "axis": [0, 0.448, 0.894],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-168.35, -39.5], [-168.28, -40.57], [-168.07, -41.62], [-167.73, -42.64], [-167.25, -43.6], [-166.66, -44.49], [-165.95, -45.3], [-165.14, -46.01], [-164.25, -46.6],
+       [-163.29, -47.08], [-162.27, -47.42], [-161.22, -47.63], [-160.15, -47.7], [160.15, -47.7], [161.22, -47.63], [162.27, -47.42], [163.29, -47.08], [164.25, -46.6],
+       [165.14, -46.01], [165.95, -45.3], [166.66, -44.49], [167.25, -43.6], [167.73, -42.64], [168.07, -41.62], [168.28, -40.57], [168.35, -39.5], [168.35, 39.5],
+       [168.28, 40.57], [168.07, 41.62], [167.73, 42.64], [167.25, 43.6], [166.66, 44.49], [165.95, 45.3], [165.14, 46.01], [164.25, 46.6], [163.29, 47.08], [162.27, 47.42],
+       [161.22, 47.63], [160.15, 47.7], [91.05, 47.7], [89.05, 47.44], [87.05, 47.12], [85.05, 46.74], [82.05, 46.25], [79.05, 45.76], [77.05, 45.38], [75.05, 45.06],
+       [73.05, 44.8], [-73.05, 44.8], [-75.05, 45.06], [-77.05, 45.38], [-79.05, 45.76], [-82.05, 46.25], [-85.05, 46.74], [-87.05, 47.12], [-89.05, 47.44], [-91.05, 47.7],
+       [-160.15, 47.7], [-161.22, 47.63], [-162.27, 47.42], [-163.29, 47.08], [-164.25, 46.6], [-165.14, 46.01], [-165.95, 45.3], [-166.66, 44.49], [-167.25, 43.6],
+       [-167.73, 42.64], [-168.07, 41.62], [-168.28, 40.57], [-168.35, 39.5]
+      ],
+      "h": 19.8,
+      "at": [0, 0, -1],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-9.1, -0.0], [-8.95, -1.15], [-8.51, -2.22], [-7.81, -3.13], [-6.89, -3.83], [-5.82, -4.27], [-4.68, -4.42], [8.2, -4.42], [8.43, -4.39], [8.65, -4.3], [8.84, -4.16],
+       [8.98, -3.98], [9.07, -3.76], [9.1, -3.52], [9.1, 3.52], [9.07, 3.76], [8.98, 3.97], [8.84, 4.16], [8.65, 4.3], [8.43, 4.39], [8.2, 4.42], [-4.68, 4.42],
+       [-5.82, 4.27], [-6.89, 3.83], [-7.81, 3.13], [-8.51, 2.21], [-8.95, 1.15], [-9.1, 0.01]
+      ],
+      "h": 5,
+      "at": [-67.5, -39.3, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-9.1, -0.0], [-8.95, -1.15], [-8.51, -2.22], [-7.81, -3.13], [-6.89, -3.83], [-5.82, -4.27], [-4.68, -4.42], [8.2, -4.42], [8.43, -4.39], [8.65, -4.3], [8.84, -4.16],
+       [8.98, -3.98], [9.07, -3.76], [9.1, -3.52], [9.1, 3.52], [9.07, 3.76], [8.98, 3.97], [8.84, 4.16], [8.65, 4.3], [8.43, 4.39], [8.2, 4.42], [-4.68, 4.42],
+       [-5.82, 4.27], [-6.89, 3.83], [-7.81, 3.13], [-8.51, 2.21], [-8.95, 1.15], [-9.1, 0.01]
+      ],
+      "h": 5,
+      "at": [-67.5, -25.9, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-9.1, -3.52], [-9.07, -3.76], [-8.98, -3.98], [-8.84, -4.16], [-8.65, -4.3], [-8.43, -4.39], [-8.2, -4.42], [4.68, -4.42], [5.82, -4.27], [6.89, -3.83],
+       [7.81, -3.13], [8.51, -2.22], [8.95, -1.15], [9.1, -0.01], [9.1, 0.0], [8.95, 1.15], [8.51, 2.21], [7.81, 3.13], [6.89, 3.83], [5.82, 4.27], [4.68, 4.42],
+       [-8.2, 4.42], [-8.43, 4.39], [-8.65, 4.3], [-8.84, 4.16], [-8.98, 3.97], [-9.07, 3.76], [-9.1, 3.52]
+      ],
+      "h": 5,
+      "at": [67.5, -39.3, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-9.1, -3.52], [-9.07, -3.76], [-8.98, -3.98], [-8.84, -4.16], [-8.65, -4.3], [-8.43, -4.39], [-8.2, -4.42], [4.68, -4.42], [5.82, -4.27], [6.89, -3.83],
+       [7.81, -3.13], [8.51, -2.22], [8.95, -1.15], [9.1, -0.01], [9.1, 0.0], [8.95, 1.15], [8.51, 2.21], [7.81, 3.13], [6.89, 3.83], [5.82, 4.27], [4.68, 4.42],
+       [-8.2, 4.42], [-8.43, 4.39], [-8.65, 4.3], [-8.84, 4.16], [-8.98, 3.97], [-9.07, 3.76], [-9.1, 3.52]
+      ],
+      "h": 5,
+      "at": [67.5, -25.9, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.15, 0.0], [-9.96, -1.48], [-9.39, -2.85], [-8.48, -4.03], [-7.3, -4.94], [-5.93, -5.51], [-4.45, -5.7], [9.25, -5.7], [9.48, -5.67], [9.7, -5.58], [9.89, -5.44],
+       [10.03, -5.25], [10.12, -5.03], [10.15, -4.8], [10.15, 4.8], [10.12, 5.03], [10.03, 5.25], [9.89, 5.44], [9.7, 5.58], [9.48, 5.67], [9.25, 5.7], [-4.45, 5.7],
+       [-5.93, 5.51], [-7.3, 4.94], [-8.48, 4.03], [-9.39, 2.85], [-9.96, 1.48], [-10.15, 0.0]
+      ],
+      "h": 5,
+      "at": [-149.3, 37.95, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.15, -4.8], [-10.12, -5.03], [-10.03, -5.25], [-9.89, -5.44], [-9.7, -5.58], [-9.48, -5.67], [-9.25, -5.7], [9.25, -5.7], [9.48, -5.67], [9.7, -5.58],
+       [9.89, -5.44], [10.03, -5.25], [10.12, -5.03], [10.15, -4.8], [10.15, 4.8], [10.12, 5.03], [10.03, 5.25], [9.89, 5.44], [9.7, 5.58], [9.48, 5.67], [9.25, 5.7],
+       [-9.25, 5.7], [-9.48, 5.67], [-9.7, 5.58], [-9.89, 5.44], [-10.03, 5.25], [-10.12, 5.03], [-10.15, 4.8]
+      ],
+      "h": 5,
+      "at": [-125.4, 37.95, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.15, -4.8], [-10.12, -5.03], [-10.03, -5.25], [-9.89, -5.44], [-9.7, -5.58], [-9.48, -5.67], [-9.25, -5.7], [4.45, -5.7], [5.93, -5.51], [7.3, -4.94],
+       [8.48, -4.03], [9.39, -2.85], [9.96, -1.48], [10.15, -0.0], [10.15, 0.0], [9.96, 1.48], [9.39, 2.85], [8.48, 4.03], [7.3, 4.94], [5.93, 5.51], [4.45, 5.7],
+       [-9.25, 5.7], [-9.48, 5.67], [-9.7, 5.58], [-9.89, 5.44], [-10.03, 5.25], [-10.12, 5.03], [-10.15, 4.8]
+      ],
+      "h": 5,
+      "at": [-101.5, 37.95, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.18, -2.77], [-10.14, -3.01], [-10.05, -3.23], [-9.91, -3.41], [-9.73, -3.55], [-9.51, -3.64], [-9.28, -3.67], [9.28, -3.67], [9.51, -3.64], [9.72, -3.55],
+       [9.91, -3.41], [10.05, -3.23], [10.14, -3.01], [10.18, -2.77], [10.18, 2.77], [10.14, 3.01], [10.05, 3.22], [9.91, 3.41], [9.72, 3.55], [9.51, 3.64], [9.28, 3.67],
+       [-9.28, 3.67], [-9.51, 3.64], [-9.72, 3.55], [-9.91, 3.41], [-10.05, 3.22], [-10.14, 3.01], [-10.18, 2.77]
+      ],
+      "h": 5,
+      "at": [-68.5, -10.6, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.18, -2.77], [-10.14, -3.01], [-10.05, -3.23], [-9.91, -3.41], [-9.73, -3.55], [-9.51, -3.64], [-9.28, -3.67], [9.28, -3.67], [9.51, -3.64], [9.72, -3.55],
+       [9.91, -3.41], [10.05, -3.23], [10.14, -3.01], [10.18, -2.77], [10.18, 2.77], [10.14, 3.01], [10.05, 3.22], [9.91, 3.41], [9.72, 3.55], [9.51, 3.64], [9.28, 3.67],
+       [-9.28, 3.67], [-9.51, 3.64], [-9.72, 3.55], [-9.91, 3.41], [-10.05, 3.22], [-10.14, 3.01], [-10.18, 2.77]
+      ],
+      "h": 5,
+      "at": [-44.5, -10.6, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.2, -9.3], [-10.17, -9.53], [-10.08, -9.75], [-9.94, -9.94], [-9.75, -10.08], [-9.53, -10.17], [-9.3, -10.2], [9.3, -10.2], [9.53, -10.17], [9.75, -10.08],
+       [9.94, -9.94], [10.08, -9.75], [10.17, -9.53], [10.2, -9.3], [10.2, 9.3], [10.17, 9.53], [10.08, 9.75], [9.94, 9.94], [9.75, 10.08], [9.53, 10.17], [9.3, 10.2],
+       [-9.3, 10.2], [-9.53, 10.17], [-9.75, 10.08], [-9.94, 9.94], [-10.08, 9.75], [-10.17, 9.53], [-10.2, 9.3]
+      ],
+      "h": 5,
+      "at": [-68.5, 7.1, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.2, -9.3], [-10.17, -9.53], [-10.08, -9.75], [-9.94, -9.94], [-9.75, -10.08], [-9.53, -10.17], [-9.3, -10.2], [9.3, -10.2], [9.53, -10.17], [9.75, -10.08],
+       [9.94, -9.94], [10.08, -9.75], [10.17, -9.53], [10.2, -9.3], [10.2, 9.3], [10.17, 9.53], [10.08, 9.75], [9.94, 9.94], [9.75, 10.08], [9.53, 10.17], [9.3, 10.2],
+       [-9.3, 10.2], [-9.53, 10.17], [-9.75, 10.08], [-9.94, 9.94], [-10.08, 9.75], [-10.17, 9.53], [-10.2, 9.3]
+      ],
+      "h": 5,
+      "at": [-44.5, 7.1, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.2, -9.3], [-10.17, -9.53], [-10.08, -9.75], [-9.94, -9.94], [-9.75, -10.08], [-9.53, -10.17], [-9.3, -10.2], [9.3, -10.2], [9.53, -10.17], [9.75, -10.08],
+       [9.94, -9.94], [10.08, -9.75], [10.17, -9.53], [10.2, -9.3], [10.2, 9.3], [10.17, 9.53], [10.08, 9.75], [9.94, 9.94], [9.75, 10.08], [9.53, 10.17], [9.3, 10.2],
+       [-9.3, 10.2], [-9.53, 10.17], [-9.75, 10.08], [-9.94, 9.94], [-10.08, 9.75], [-10.17, 9.53], [-10.2, 9.3]
+      ],
+      "h": 5,
+      "at": [-68.5, 31.0, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.2, -9.3], [-10.17, -9.53], [-10.08, -9.75], [-9.94, -9.94], [-9.75, -10.08], [-9.53, -10.17], [-9.3, -10.2], [9.3, -10.2], [9.53, -10.17], [9.75, -10.08],
+       [9.94, -9.94], [10.08, -9.75], [10.17, -9.53], [10.2, -9.3], [10.2, 9.3], [10.17, 9.53], [10.08, 9.75], [9.94, 9.94], [9.75, 10.08], [9.53, 10.17], [9.3, 10.2],
+       [-9.3, 10.2], [-9.53, 10.17], [-9.75, 10.08], [-9.94, 9.94], [-10.08, 9.75], [-10.17, 9.53], [-10.2, 9.3]
+      ],
+      "h": 5,
+      "at": [-44.5, 31.0, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.15, 0.0], [-9.96, -1.48], [-9.39, -2.85], [-8.48, -4.03], [-7.3, -4.94], [-5.93, -5.51], [-4.45, -5.7], [9.25, -5.7], [9.48, -5.67], [9.7, -5.58], [9.89, -5.44],
+       [10.03, -5.25], [10.12, -5.03], [10.15, -4.8], [10.15, 4.8], [10.12, 5.03], [10.03, 5.25], [9.89, 5.44], [9.7, 5.58], [9.48, 5.67], [9.25, 5.7], [-4.45, 5.7],
+       [-5.93, 5.51], [-7.3, 4.94], [-8.48, 4.03], [-9.39, 2.85], [-9.96, 1.48], [-10.15, 0.0]
+      ],
+      "h": 5,
+      "at": [101.5, 37.95, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.15, -4.8], [-10.12, -5.03], [-10.03, -5.25], [-9.89, -5.44], [-9.7, -5.58], [-9.48, -5.67], [-9.25, -5.7], [9.25, -5.7], [9.48, -5.67], [9.7, -5.58],
+       [9.89, -5.44], [10.03, -5.25], [10.12, -5.03], [10.15, -4.8], [10.15, 4.8], [10.12, 5.03], [10.03, 5.25], [9.89, 5.44], [9.7, 5.58], [9.48, 5.67], [9.25, 5.7],
+       [-9.25, 5.7], [-9.48, 5.67], [-9.7, 5.58], [-9.89, 5.44], [-10.03, 5.25], [-10.12, 5.03], [-10.15, 4.8]
+      ],
+      "h": 5,
+      "at": [125.4, 37.95, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.15, -4.8], [-10.12, -5.03], [-10.03, -5.25], [-9.89, -5.44], [-9.7, -5.58], [-9.48, -5.67], [-9.25, -5.7], [4.45, -5.7], [5.93, -5.51], [7.3, -4.94],
+       [8.48, -4.03], [9.39, -2.85], [9.96, -1.48], [10.15, -0.0], [10.15, 0.0], [9.96, 1.48], [9.39, 2.85], [8.48, 4.03], [7.3, 4.94], [5.93, 5.51], [4.45, 5.7],
+       [-9.25, 5.7], [-9.48, 5.67], [-9.7, 5.58], [-9.89, 5.44], [-10.03, 5.25], [-10.12, 5.03], [-10.15, 4.8]
+      ],
+      "h": 5,
+      "at": [149.3, 37.95, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.18, -2.77], [-10.14, -3.01], [-10.05, -3.23], [-9.91, -3.41], [-9.73, -3.55], [-9.51, -3.64], [-9.28, -3.67], [9.28, -3.67], [9.51, -3.64], [9.72, -3.55],
+       [9.91, -3.41], [10.05, -3.23], [10.14, -3.01], [10.18, -2.77], [10.18, 2.77], [10.14, 3.01], [10.05, 3.22], [9.91, 3.41], [9.72, 3.55], [9.51, 3.64], [9.28, 3.67],
+       [-9.28, 3.67], [-9.51, 3.64], [-9.72, 3.55], [-9.91, 3.41], [-10.05, 3.22], [-10.14, 3.01], [-10.18, 2.77]
+      ],
+      "h": 5,
+      "at": [44.5, -10.6, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.18, -2.77], [-10.14, -3.01], [-10.05, -3.23], [-9.91, -3.41], [-9.73, -3.55], [-9.51, -3.64], [-9.28, -3.67], [9.28, -3.67], [9.51, -3.64], [9.72, -3.55],
+       [9.91, -3.41], [10.05, -3.23], [10.14, -3.01], [10.18, -2.77], [10.18, 2.77], [10.14, 3.01], [10.05, 3.22], [9.91, 3.41], [9.72, 3.55], [9.51, 3.64], [9.28, 3.67],
+       [-9.28, 3.67], [-9.51, 3.64], [-9.72, 3.55], [-9.91, 3.41], [-10.05, 3.22], [-10.14, 3.01], [-10.18, 2.77]
+      ],
+      "h": 5,
+      "at": [68.5, -10.6, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.2, -9.3], [-10.17, -9.53], [-10.08, -9.75], [-9.94, -9.94], [-9.75, -10.08], [-9.53, -10.17], [-9.3, -10.2], [9.3, -10.2], [9.53, -10.17], [9.75, -10.08],
+       [9.94, -9.94], [10.08, -9.75], [10.17, -9.53], [10.2, -9.3], [10.2, 9.3], [10.17, 9.53], [10.08, 9.75], [9.94, 9.94], [9.75, 10.08], [9.53, 10.17], [9.3, 10.2],
+       [-9.3, 10.2], [-9.53, 10.17], [-9.75, 10.08], [-9.94, 9.94], [-10.08, 9.75], [-10.17, 9.53], [-10.2, 9.3]
+      ],
+      "h": 5,
+      "at": [44.5, 7.1, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.2, -9.3], [-10.17, -9.53], [-10.08, -9.75], [-9.94, -9.94], [-9.75, -10.08], [-9.53, -10.17], [-9.3, -10.2], [9.3, -10.2], [9.53, -10.17], [9.75, -10.08],
+       [9.94, -9.94], [10.08, -9.75], [10.17, -9.53], [10.2, -9.3], [10.2, 9.3], [10.17, 9.53], [10.08, 9.75], [9.94, 9.94], [9.75, 10.08], [9.53, 10.17], [9.3, 10.2],
+       [-9.3, 10.2], [-9.53, 10.17], [-9.75, 10.08], [-9.94, 9.94], [-10.08, 9.75], [-10.17, 9.53], [-10.2, 9.3]
+      ],
+      "h": 5,
+      "at": [68.5, 7.1, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.2, -9.3], [-10.17, -9.53], [-10.08, -9.75], [-9.94, -9.94], [-9.75, -10.08], [-9.53, -10.17], [-9.3, -10.2], [9.3, -10.2], [9.53, -10.17], [9.75, -10.08],
+       [9.94, -9.94], [10.08, -9.75], [10.17, -9.53], [10.2, -9.3], [10.2, 9.3], [10.17, 9.53], [10.08, 9.75], [9.94, 9.94], [9.75, 10.08], [9.53, 10.17], [9.3, 10.2],
+       [-9.3, 10.2], [-9.53, 10.17], [-9.75, 10.08], [-9.94, 9.94], [-10.08, 9.75], [-10.17, 9.53], [-10.2, 9.3]
+      ],
+      "h": 5,
+      "at": [44.5, 31.0, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-10.2, -9.3], [-10.17, -9.53], [-10.08, -9.75], [-9.94, -9.94], [-9.75, -10.08], [-9.53, -10.17], [-9.3, -10.2], [9.3, -10.2], [9.53, -10.17], [9.75, -10.08],
+       [9.94, -9.94], [10.08, -9.75], [10.17, -9.53], [10.2, -9.3], [10.2, 9.3], [10.17, 9.53], [10.08, 9.75], [9.94, 9.94], [9.75, 10.08], [9.53, 10.17], [9.3, 10.2],
+       [-9.3, 10.2], [-9.53, 10.17], [-9.75, 10.08], [-9.94, 9.94], [-10.08, 9.75], [-10.17, 9.53], [-10.2, 9.3]
+      ],
+      "h": 5,
+      "at": [68.5, 31.0, 17],
+      "cut": true
+     },
+     {"cyl": [8.3, 5], "at": [0.0, -40.3, 17], "cut": true},
+     {"cyl": [60, 5], "at": [-115.3, -8.15, 17], "cut": true},
+     {"cyl": [60, 5], "at": [115.3, -8.15, 17], "cut": true},
+     {
+      "xy": [
+       [-1.18, -21.07], [-1.09, -21.29], [-0.88, -21.38], [0.88, -21.38], [1.09, -21.29], [1.18, -21.07], [1.18, 21.07], [1.09, 21.29], [0.88, 21.38], [-0.88, 21.38],
+       [-1.09, 21.29], [-1.18, 21.07]
+      ],
+      "h": 5,
+      "at": [-155.35, -13.83, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-1.18, -21.07], [-1.09, -21.29], [-0.88, -21.38], [0.88, -21.38], [1.09, -21.29], [1.18, -21.07], [1.18, 21.07], [1.09, 21.29], [0.88, 21.38], [-0.88, 21.38],
+       [-1.09, 21.29], [-1.18, 21.07]
+      ],
+      "h": 5,
+      "at": [155.35, -13.83, 17],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-21.35, -0.88], [-21.26, -1.09], [-21.05, -1.18], [21.05, -1.18], [21.26, -1.09], [21.35, -0.88], [21.35, 0.88], [21.26, 1.09], [21.05, 1.18], [-21.05, 1.18],
+       [-21.26, 1.09], [-21.35, 0.88]
+      ],
+      "h": 5,
+      "at": [0.0, 30.5, 17],
+      "cut": true
+     },
+     {"pts": [[-6.44, -1], [6.44, -1], [6.23, 8.66], [-6.23, 8.66]], "d": 6, "at": [-170, -30.1, 0], "turn": 90, "cut": true},
+     {"inset": [[0, 0], [0, 6]], "w": 9.7, "d": 3.8, "r": 1.9, "at": [-173, -29.92, 8.82], "axis": [1, 0, 0], "cut": true},
+     {
+      "pts": [
+       [-4.85, -1], [4.85, -1], [4.55, 12.06], [3.28, 12.06], [3.23, 12.56], [3.08, 13.1], [2.84, 13.61], [2.51, 14.07], [2.11, 14.47], [1.64, 14.79], [1.12, 15.03],
+       [0.57, 15.17], [0.0, 15.22], [-0.57, 15.17], [-1.12, 15.03], [-1.64, 14.79], [-2.11, 14.47], [-2.51, 14.07], [-2.84, 13.61], [-3.08, 13.1], [-3.23, 12.56],
+       [-3.28, 12.06], [-4.55, 12.06]
+      ],
+      "d": 6,
+      "at": [-170, 22.5, 0],
+      "turn": 90,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-4.85, -1], [4.85, -1], [4.55, 12.06], [3.28, 12.06], [3.23, 12.56], [3.08, 13.1], [2.84, 13.61], [2.51, 14.07], [2.11, 14.47], [1.64, 14.79], [1.12, 15.03],
+       [0.57, 15.17], [0.0, 15.22], [-0.57, 15.17], [-1.12, 15.03], [-1.64, 14.79], [-2.11, 14.47], [-2.51, 14.07], [-2.84, 13.61], [-3.08, 13.1], [-3.23, 12.56],
+       [-3.28, 12.06], [-4.55, 12.06]
+      ],
+      "d": 6,
+      "at": [170, 22.5, 0],
+      "turn": 90,
+      "cut": true
+     }
+    ],
+    "section": [
+     [-49.78, 0], [-49.37, 10.14], [-49.04, 18.25], [-48.9, 19.4], [-48.6, 19.95], [-48.1, 20.2], [48.1, 20.2], [48.6, 19.95], [48.9, 19.4], [49.04, 18.25], [49.37, 10.14],
+     [49.78, 0]
+    ],
+    "section_is": "cut across the depth: y from the middle, height above the seam",
+    "c": "photo",
+    "src": "T379+HD12+SIDE2+T434",
+    "tol": 0.3
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#edebf1 top, #e7e6ec walls",
+   "finish": "satin white",
+   "detail": [
+    "One moulding: top face and four walls down to the seam at z 5.05. The walls lean out a little toward the desk: 2.3 degrees at the front and rear, 0.7 degrees at the ends.",
+    "The front edge steps back 2.9 mm between the decks; each step is a soft S 18 mm long, centred 82 mm from the middle, over the whole height.",
+    "A raised collar of the same moulding runs round each jog wheel (piece jog_collar).",
+    "All openings are plain cuts with sharp upper edges; keys stand in them with a 0.3 mm dark gap.",
+    "The rear wall is empty, no socket and no print."
+   ],
+   "references": [
+    {
+     "source": "T389",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748389_800.jpg",
+     "shows": "whole top face",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "HD12",
+     "url": "https://www.hercules.com/wp-content/uploads/2021/11/DJControlMix_HD_12.jpg",
+     "shows": "front step, openings and printing in daylight",
+     "found_on": "https://www.hercules.com/en/product/djcontrol-mix/"
+    },
+    {
+     "source": "SIDE2",
+     "url": "https://www.hercules.com/wp-content/uploads/2022/12/DJControlMixOrangeEdition_Side2-low.jpg",
+     "shows": "edges, corner and cut edge of the shell",
+     "found_on": "https://www.hercules.com/en-us/hercules-celebrates-the-success-of-djcontrol-mix-by-launching-a-collection-of-new-colors/"
+    },
+    {
+     "source": "T419",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748419_800.jpg",
+     "shows": "front wall",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "T424",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748424_800.jpg",
+     "shows": "rear wall",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    }
+   ],
+   "build": [
+    "Make the rounded block: 340 x 99.56 at the seam, 339.5 x 98.2 at the top, top edge rounded 1 mm.",
+    "Cut the step into the front.",
+    "Shell it, 1.4 mm.",
+    "Cut one opening for every piece from assembly.json (slot, opening), the two notches in the left wall and the one in the right wall.",
+    "Print the artwork."
+   ],
+   "unknown": ["how it is held to the bottom case: six screws from below are the only visible fixings"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "case_tab_usb",
+   "name": "Orange tab under the USB-C port (left end)",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.55, "c": "photo", "src": "T394+T379", "tol": 0.25, "how": "12.33 at the top, 12.76 at the seam"},
+    "hgt": {"v": 8.6, "c": "photo", "src": "T394+T379", "tol": 0.25, "how": "seam to its straight top edge"},
+    "protrude": {"v": 0.1, "c": "photo", "src": "T394+T379", "tol": 0.15, "how": "flush: no step to the white wall can be seen; 0.1 keeps the two faces apart"}
+   },
+   "dims": {
+    "corner_r": {"v": 0.1, "c": "photo", "src": "T379", "tol": 0.1, "how": "upper corners look sharp"},
+    "port_hole_w": {"v": 9.7, "c": "photo", "src": "T379", "tol": 0.2, "how": "dark hole round the shell of the port"},
+    "port_hole_h": {"v": 3.8, "c": "photo", "src": "T379", "tol": 0.2, "how": "dark hole round the shell of the port"},
+    "gap_line": {"v": 0.06, "c": "photo", "src": "T379", "tol": 0.06, "how": "a hairline at the right side of the arch, none at the other sides"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "1.4 behind the face of the wall",
+    "what": "seen from outside: x along the wall, y down",
+    "solids": [
+     {"xy": [[-6.17, -4.2], [-6.07, -4.3], [6.07, -4.3], [6.17, -4.2], [6.38, 4.3], [-6.38, 4.3]], "h": 1.42, "at": [0, 0, -1.4]},
+     {
+      "xy": [
+       [-4.85, 0.0], [-4.79, -0.49], [-4.6, -0.95], [-4.29, -1.34], [-3.9, -1.65], [-3.44, -1.84], [-2.95, -1.9], [2.95, -1.9], [3.44, -1.84], [3.9, -1.65], [4.29, -1.34],
+       [4.6, -0.95], [4.79, -0.49], [4.85, -0.0], [4.85, 0.0], [4.79, 0.49], [4.6, 0.95], [4.29, 1.34], [3.9, 1.65], [3.44, 1.84], [2.95, 1.9], [-2.95, 1.9], [-3.44, 1.84],
+       [-3.9, 1.65], [-4.29, 1.34], [-4.6, 0.95], [-4.79, 0.49], [-4.85, 0.0]
+      ],
+      "h": 5,
+      "at": [0.18, -4.51, -3],
+      "cut": true
+     }
+    ],
+    "c": "photo",
+    "src": "T379+T394",
+    "tol": 0.25
+   },
+   "look": {"type": "label"},
+   "material": "ABS (est), one moulding with the bottom case",
+   "colour": "#f19e00",
+   "finish": "satin, smooth",
+   "detail": ["Its upper edge ends beside the middle of the port: the lower half of the round port hole is cut into the orange tab, the upper half into the white wall."],
+   "references": [
+    {
+     "source": "T379",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748379_800.jpg",
+     "shows": "straight on: port, tab and seam",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "T394",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748394_800.jpg",
+     "shows": "tab with the port",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "M17",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf",
+     "shows": "port of the left end",
+     "pdf_page": 17
+    }
+   ],
+   "build": ["Part of the bottom case: a flat tongue that fills a notch in the white left wall.", "Cut the port hole through tab and wall together."],
+   "used_for": ["left.tab_usb"]
+  },
+  {
+   "id": "case_tab_arch",
+   "name": "Orange tab with an arched top (one at each end)",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 9.3, "c": "photo", "src": "T394+T379", "tol": 0.25, "how": "8.97 at the shoulders, 9.58 at the seam"},
+    "hgt": {"v": 15.16, "c": "photo", "src": "T394+T379", "tol": 0.25, "how": "seam to the top of the arch"},
+    "protrude": {"v": 0.1, "c": "photo", "src": "T394+T379+T434", "tol": 0.15, "how": "flush: no step to the white wall can be seen; 0.1 keeps the two faces apart"}
+   },
+   "dims": {
+    "shoulder_above_seam": {"v": 12.0, "c": "photo", "src": "T394+T379", "tol": 0.25, "how": "the tab is 9 mm wide up to here"},
+    "arch_r": {"v": 3.22, "c": "photo", "src": "T394+T379", "tol": 0.2, "how": "half round on top of the shoulders"},
+    "gap_line": {"v": 0.06, "c": "photo", "src": "T379", "tol": 0.06, "how": "a hairline at the right side of the arch, none at the other sides"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "1.4 behind the face of the wall",
+    "what": "seen from outside: x along the wall, y down",
+    "solids": [
+     {
+      "xy": [
+       [4.79, 7.58], [4.49, -4.42], [3.22, -4.42], [3.17, -4.97], [3.03, -5.5], [2.79, -6.0], [2.47, -6.45], [2.07, -6.84], [1.61, -7.16], [1.1, -7.39], [0.56, -7.53],
+       [-0.0, -7.58], [-0.56, -7.53], [-1.1, -7.39], [-1.61, -7.16], [-2.07, -6.84], [-2.47, -6.45], [-2.79, -6.0], [-3.03, -5.5], [-3.17, -4.97], [-3.22, -4.42],
+       [-4.49, -4.42], [-4.79, 7.58]
+      ],
+      "h": 1.42,
+      "at": [0, 0, -1.4]
+     }
+    ],
+    "c": "photo",
+    "src": "T394+T379",
+    "tol": 0.25
+   },
+   "look": {"type": "label"},
+   "material": "ABS (est), one moulding with the bottom case",
+   "colour": "#f19e00",
+   "finish": "satin, smooth",
+   "references": [
+    {
+     "source": "T394",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748394_800.jpg",
+     "shows": "tab at the left end",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "T379",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748379_800.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "T404",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748404_800.jpg",
+     "shows": "tab at the right end",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "T434",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748434_800.jpg",
+     "shows": "right end",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    }
+   ],
+   "build": ["Part of the bottom case: a flat tongue with a half-round head that fills a notch in the white wall."],
+   "unknown": ["what it is for: probably a catch or a cable rest, nothing is printed on it"],
+   "used_for": ["left.tab_arch", "right.tab_arch"]
+  },
+  {
+   "id": "foot_collar",
+   "name": "Orange collar above each foot",
+   "kind": "other",
+   "count": 4,
+   "size": {
+    "dia": {"v": 11.8, "c": "photo", "src": "T384+T379", "tol": 0.2, "how": "where it meets the tray"},
+    "h": {"v": 1.0, "c": "photo", "src": "T379", "tol": 0.15, "how": "tray to rubber"}
+   },
+   "dims": {"lower_dia": {"v": 11.1, "c": "photo", "src": "T379", "tol": 0.2, "how": "it narrows a little toward the rubber"}},
+   "profile": {
+    "kind": "revolve",
+    "base": "the upper face of the rubber",
+    "rz": [[0, 0], [5.15, 0], [5.42, 0.12], [5.55, 0.35], [5.9, 1.0], [0, 1.0]],
+    "c": "photo",
+    "src": "T379",
+    "tol": 0.15
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est), one moulding with the bottom case",
+   "colour": "#f7a001 (looks #ca7802 in its own shadow)",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "T379",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748379_800.jpg",
+     "shows": "two collars from the side",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "T384",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748384_800.jpg",
+     "shows": "four collars from below",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "T394",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748394_800.jpg",
+     "shows": "collar at the left end",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    }
+   ],
+   "build": ["Low cone under the tray with a soft lower edge, part of the bottom case."],
+   "used_for": ["foot_collar_1", "foot_collar_2", "foot_collar_3", "foot_collar_4"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 10.1, "c": "photo", "src": "T379+T384", "tol": 0.25, "how": "10.0 on the end photo, 10.26 on the photo from below"},
+    "h": {"v": 0.85, "c": "photo", "src": "T379", "tol": 0.15, "how": "what stands out of the collar"}
+   },
+   "profile": {"kind": "revolve", "rz": [[0, 0], [4.75, 0], [5.05, 0.3], [5.05, 0.85], [0, 0.85]], "c": "photo", "src": "T379+T384", "tol": 0.15},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#18120f",
+   "finish": "matt black",
+   "references": [
+    {
+     "source": "T384",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748384_800.jpg",
+     "shows": "four feet from below",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "T379",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748379_800.jpg",
+     "shows": "two feet from the side",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    }
+   ],
+   "build": ["Flat disc with a 0.3 mm edge radius, let into the collar."],
+   "unknown": ["full thickness inside the collar"],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw",
+   "kind": "screw",
+   "count": 6,
+   "size": {
+    "dia": {"v": 4.0, "c": "photo", "src": "T384", "tol": 0.4, "how": "bright head inside the hole, 3.9 to 4.2"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "a pan head of this width is that high (screw_pan_phillips_iso7045 in the parts library: 2.1 at 5.0 wide)"}
+   },
+   "dims": {
+    "hole_dia": {"v": 5.75, "c": "photo", "src": "T384", "tol": 0.25, "how": "round hole in the tray"},
+    "head_below_underside": {"v": 3.0, "c": "est", "src": null, "tol": 2.0, "how": "the head lies in the dark at the bottom of the hole; no picture shows how deep"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the outer face of the head; the screw lies behind it",
+    "solids": [
+     {"rz": [[0, -1.6], [2.0, -1.6], [2.0, -0.9], [1.6, -0.3], [0.9, 0], [0, 0]]},
+     {"box": [2.3, 0.5, 2], "at": [0, 0, -0.8], "cut": true},
+     {"box": [0.5, 2.3, 2], "at": [0, 0, -0.8], "cut": true}
+    ],
+    "c": "est",
+    "src": "T384",
+    "tol": 0.5
+   },
+   "look": {"type": "screw", "head": "pan", "drive": "cross"},
+   "material": "steel",
+   "colour": "#b9b6ae",
+   "finish": "bright metal, cross recess",
+   "references": [
+    {
+     "source": "T384",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748384_800.jpg",
+     "shows": "six screws in deep holes",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {"source": "TH", "url": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm", "shows": "shop page with the photo from below"}
+   ],
+   "build": ["Six holes 5.75 mm wide in the underside, a pan head with a cross recess at the bottom of each."],
+   "unknown": ["thread and length", "depth of the hole"],
+   "used_for": ["case_screw_1", "case_screw_2", "case_screw_3", "case_screw_4", "case_screw_5", "case_screw_6"]
+  },
+  {
+   "id": "label_type",
+   "name": "Type label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 45.2, "c": "photo", "src": "T384", "tol": 0.3},
+    "d": {"v": 20.2, "c": "photo", "src": "T384", "tol": 0.3},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "printed film"}
+   },
+   "dims": {"corner_r": {"v": 1.5, "c": "photo", "src": "T384", "tol": 0.4}},
+   "look": {"type": "label"},
+   "material": "printed film",
+   "colour": "#f1efe9",
+   "finish": "satin white, black print",
+   "printed": "maker logo zone (leave blank); GUILLEMOT CORPORATION; Model No.: DJControl MIX; the name in Chinese; Made in China; approval marks FCC, CE, EAC, KC, UKCA and the crossed bin (leave blank)",
+   "references": [
+    {
+     "source": "T384",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748384_800.jpg",
+     "shows": "middle of the underside, the lower of the two labels",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {"source": "TH", "url": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm", "shows": "shop page with the photo"}
+   ],
+   "build": ["Thin rounded sheet, stuck to the flat underside."],
+   "unknown": ["the small print cannot be read at this size"],
+   "used_for": ["bottom.label_type"]
+  },
+  {
+   "id": "label_barcode",
+   "name": "Bar code label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 45.3, "c": "photo", "src": "T384", "tol": 0.3},
+    "d": {"v": 20.1, "c": "photo", "src": "T384", "tol": 0.3},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "printed film"}
+   },
+   "dims": {"corner_r": {"v": 1.5, "c": "photo", "src": "T384", "tol": 0.4}},
+   "look": {"type": "label"},
+   "material": "printed film",
+   "colour": "#f1efe9",
+   "finish": "satin white, black bars",
+   "printed": "a bar code and a serial number: use a made-up pattern, never the one on the photo",
+   "references": [
+    {
+     "source": "T384",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748384_800.jpg",
+     "shows": "middle of the underside, the rear label",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {"source": "TH", "url": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm", "shows": "shop page with the photo"}
+   ],
+   "build": ["Thin rounded sheet, stuck to the flat underside."],
+   "used_for": ["bottom.label_barcode"]
+  },
+  {
+   "id": "label_qc",
+   "name": "Inspection sticker",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.8, "c": "photo", "src": "T384", "tol": 0.4},
+    "d": {"v": 7.7, "c": "photo", "src": "T384", "tol": 0.4},
+    "h": {"v": 0.08, "c": "est", "src": null, "tol": 0.05, "how": "thin sticker"}
+   },
+   "dims": {"corner_r": {"v": 3.8, "c": "photo", "src": "T384", "tol": 0.4, "how": "oval"}},
+   "look": {"type": "label"},
+   "material": "printed film",
+   "colour": "#e9e6d8",
+   "finish": "satin",
+   "printed": "Q.C. PASSED",
+   "references": [
+    {
+     "source": "T384",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748384_800.jpg",
+     "shows": "small oval in front of the type label",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {"source": "TH", "url": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm", "shows": "shop page with the photo"}
+   ],
+   "build": ["Thin oval sheet."],
+   "used_for": ["bottom.label_qc"]
+  },
+  {
+   "id": "fader_body",
+   "name": "Black fader under a slot",
+   "kind": "other",
+   "count": 3,
+   "size": {
+    "w": {
+     "v": 2.35,
+     "c": "photo",
+     "src": "T399+T404+SIDE2+HD12",
+     "tol": 0.2,
+     "how": "black over the whole width of the slot; how far it goes on under the cover is not visible"
+    },
+    "d": {
+     "v": 42.75,
+     "c": "photo",
+     "src": "T399+T404+SIDE2+HD12",
+     "tol": 0.4,
+     "how": "black over the whole length of the slot; how far it goes on under the cover is not visible"
+    },
+    "h": {"v": 5.0, "c": "est", "src": null, "tol": 3, "how": "hidden; as deep as fits between the top face and the tray"}
+   },
+   "dims": {
+    "margin_under_cover": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "so that no light shows past the edge"},
+    "top_below_cover": {"v": 1.6, "c": "photo", "src": "T399+T409+SIDE2", "tol": 0.5, "how": "black begins under the 1.4 mm white cut edge"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [4.35, 44.75, 5]}], "c": "est", "src": "T399", "tol": 1},
+   "look": {"type": "other"},
+   "material": "not visible",
+   "colour": "#08070b",
+   "finish": "matt black",
+   "detail": ["Stands for the slide fader or dust strip under each slot: through the slot one sees only black."],
+   "references": [
+    {
+     "source": "T399",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748399_800.jpg",
+     "shows": "black slot of the left tempo fader",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [13.7, 327.6, 221.1, 489.0]
+    },
+    {
+     "source": "T404",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748404_800.jpg",
+     "shows": "black slot of the right tempo fader",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [619.3, 299.7, 758.0, 456.1]
+    },
+    {
+     "source": "SIDE2",
+     "url": "https://www.hercules.com/wp-content/uploads/2022/12/DJControlMixOrangeEdition_Side2-low.jpg",
+     "shows": "crossfader slot",
+     "found_on": "https://www.hercules.com/en-us/hercules-celebrates-the-success-of-djcontrol-mix-by-launching-a-collection-of-new-colors/",
+     "crop_px": [1646.4, 869.9, 1802.3, 999.3]
+    }
+   ],
+   "build": ["A black strip 1.6 mm under the top face, 1 mm larger than the slot on every side."],
+   "unknown": ["kind and size of the fader"],
+   "used_for": ["deck_left.tempo_body", "deck_right.tempo_body", "mixer.crossfader_body"]
+  },
+  {
+   "id": "jog_collar",
+   "name": "White collar round the jog wheel",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "dia": {"v": 60.4, "c": "photo", "src": "T399+T404+SIDE2+HD12", "tol": 0.4, "how": "foot of the slope"},
+    "h": {"v": 1.3, "c": "photo", "src": "T399+T404+SIDE2", "tol": 0.25, "how": "inner edge above the top face"}
+   },
+   "dims": {
+    "inner_dia": {"v": 57.2, "c": "photo", "src": "T399+T404+SIDE2+HD12", "tol": 0.3, "how": "edge of the opening"},
+    "floor_below_face": {"v": 1.0, "c": "est", "src": null, "tol": 0.8, "how": "under the wheel the gap is light grey, not black: a white floor in the shade; its depth is not visible"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "what": "ring: closed outline, radius and height above the top face; below 0 the white floor under the wheel",
+    "rz": [[30.2, 0], [28.6, 1.3], [28.6, -1.0], [25.5, -1.0], [25.5, -1.4], [30.2, -1.4], [30.2, 0]],
+    "c": "photo",
+    "src": "T399+T404+SIDE2",
+    "tol": 0.25
+   },
+   "look": {"type": "panel"},
+   "material": "ABS (est), one moulding with the top cover",
+   "colour": "#edebf1",
+   "finish": "satin white",
+   "detail": ["The gap round the wheel is no black ring: it looks mauve grey, #a6a4ae on the left close-up and #8a8ca8 in daylight."],
+   "references": [
+    {
+     "source": "T399",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748399_800.jpg",
+     "shows": "slope round the left jog",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [83.2, 159.5, 512.7, 484.8]
+    },
+    {
+     "source": "HD12",
+     "url": "https://www.hercules.com/wp-content/uploads/2021/11/DJControlMix_HD_12.jpg",
+     "shows": "the collar from above in daylight",
+     "found_on": "https://www.hercules.com/en/product/djcontrol-mix/",
+     "crop_px": [2837.4, 2431.9, 3146.8, 2733.7]
+    },
+    {
+     "source": "SIDE2",
+     "url": "https://www.hercules.com/wp-content/uploads/2022/12/DJControlMixOrangeEdition_Side2-low.jpg",
+     "shows": "collar of the left jog",
+     "found_on": "https://www.hercules.com/en-us/hercules-celebrates-the-success-of-djcontrol-mix-by-launching-a-collection-of-new-colors/",
+     "crop_px": [532.9, 907.4, 1150.0, 1441.0]
+    }
+   ],
+   "build": ["Part of the top cover: a ring that slopes up from the top face to the edge of the opening, and a floor under the wheel."],
+   "used_for": ["deck_left.jog_collar", "deck_right.jog_collar"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, rim with twisted facets",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 55.5, "c": "photo", "src": "T399+T404+T394+SIDE2", "tol": 0.3, "how": "largest width, up to 3.5 mm above the top face"},
+    "top_dia": {"v": 48.2, "c": "photo", "src": "T399+T404+T394+T379", "tol": 0.3, "how": "upper lip"},
+    "h": {"v": 9.2, "c": "photo", "src": "T379+T399+T404+T394", "tol": 0.2, "how": "lip above the top face"}
+   },
+   "dims": {
+    "opening_dia": {"v": 57.2, "c": "photo", "src": "T399+T404+SIDE2+HD12", "tol": 0.3, "how": "hole in the cover"},
+    "gap": {"v": 0.85, "c": "photo", "src": "T399+T404", "tol": 0.3, "how": "between wheel and collar"},
+    "lower_edge_h": {
+     "v": 1.72,
+     "c": "photo",
+     "src": "T399+T434+T429+T419+SIDE2",
+     "tol": 0.12,
+     "how": "the black band ends here above the top face, a light gap is seen below it; same height in five pictures taken from 50 to 63 degrees"
+    },
+    "band_top_h": {"v": 4.25, "c": "photo", "src": "T399+T404", "tol": 0.2, "how": "line between the satin band and the glossy slope"},
+    "facet_count": {"v": 13.0, "c": "photo", "src": "HD12+T399+T404", "tol": 0, "how": "counted"},
+    "facet_pitch_deg": {"v": 27.7, "c": "photo", "src": "HD12+T399+T404", "tol": 0.2, "how": "360 / 13"},
+    "blade_tip": {"v": 27.3, "c": "photo", "src": "T399+T404+T379+SIDE2", "tol": 0.3, "how": "radius; the blade line of each facet ends on the band 4.4 above the top face"},
+    "blade_top": {"v": 24.3, "c": "photo", "src": "T399+T404", "tol": 0.3, "how": "radius; the blade line starts at the lip, 9.0 above the top face"},
+    "blade_turn_deg": {"v": 18.9, "c": "photo", "src": "T399+SIDE2+T404", "tol": 1.5, "how": "the upper end lies this much further anticlockwise than the tip"},
+    "leaf_w": {"v": 1.3, "c": "photo", "src": "T399+HD12", "tol": 0.3, "how": "narrow leaf-shaped flank behind the blade line, widest half way up, closed at the tip"},
+    "facet_foot_deg": {"v": 14.0, "c": "photo", "src": "HD12+T399", "tol": 2, "how": "the flat facet meets the band over this angle, anticlockwise of the tip"},
+    "edge_step": {
+     "v": 0.26,
+     "c": "photo",
+     "src": "HD12+T399",
+     "tol": 0.08,
+     "how": "at each tip the edge of the wheel steps by this much: from above the slope moves out, at the foot of the band it moves in, both going clockwise"
+    },
+    "chip_deg": {
+     "v": 13.5,
+     "c": "photo",
+     "src": "T379+SIDE2+T399+HD12",
+     "tol": 1.5,
+     "how": "three-cornered chip in the band: from the step at the tip it runs out clockwise over this angle"
+    },
+    "groove_w": {"v": 0.6, "c": "photo", "src": "HD12", "tol": 0.2, "how": "dark ring between lip and disc, thin bright line on the lip"},
+    "groove_depth": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "only its darkness is seen"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "what": "turned outline (radius, height above the top face), then 13 flat facets on the slope and 13 three-cornered chips in the band; the tip of the first blade points to the rear",
+    "rz": [
+     [0, 1.72], [27.6, 1.72], [27.75, 1.9], [27.75, 3.5], [27.4, 4.6], [27.0, 5.25], [25.6, 7.25], [24.7, 8.6], [24.1, 9.05], [23.8, 9.2], [23.55, 9.05], [23.45, 8.8],
+     [23.1, 8.8], [23.08, 9.2], [0, 9.2]
+    ],
+    "solids": [
+     {
+      "rz": [
+       [0, 1.72], [27.6, 1.72], [27.75, 1.9], [27.75, 3.5], [27.4, 4.6], [27.0, 5.25], [25.6, 7.25], [24.7, 8.6], [24.1, 9.05], [23.8, 9.2], [23.55, 9.05], [23.45, 8.8],
+       [23.1, 8.8], [23.08, 9.2], [0, 9.2]
+      ]
+     },
+     {"pts": [[0, 0], [14, 0], [14, 7], [-7, 7], [-7, 1.7]], "d": 13, "cut": true, "at": [-3.936, -25.145, 6.7], "axis": [-0.092, -0.8, 0.592], "turn": 55.52},
+     {"pts": [[0, 0], [14, 0], [14, 7], [-7, 7], [-7, 1.7]], "d": 13, "cut": true, "at": [8.201, -24.094, 6.7], "axis": [0.29, -0.752, 0.592], "turn": 55.52},
+     {"pts": [[0, 0], [14, 0], [14, 7], [-7, 7], [-7, 1.7]], "d": 13, "cut": true, "at": [18.458, -17.523, 6.7], "axis": [0.606, -0.531, 0.592], "turn": 55.52},
+     {"pts": [[0, 0], [14, 0], [14, 7], [-7, 7], [-7, 1.7]], "d": 13, "cut": true, "at": [24.487, -6.938, 6.7], "axis": [0.784, -0.188, 0.592], "turn": 55.52},
+     {"pts": [[0, 0], [14, 0], [14, 7], [-7, 7], [-7, 1.7]], "d": 13, "cut": true, "at": [24.907, 5.237, 6.7], "axis": [0.781, 0.198, 0.592], "turn": 55.52},
+     {"pts": [[0, 0], [14, 0], [14, 7], [-7, 7], [-7, 1.7]], "d": 13, "cut": true, "at": [19.62, 16.211, 6.7], "axis": [0.6, 0.538, 0.592], "turn": 55.52},
+     {"pts": [[0, 0], [14, 0], [14, 7], [-7, 7], [-7, 1.7]], "d": 13, "cut": true, "at": [9.839, 23.472, 6.7], "axis": [0.281, 0.755, 0.592], "turn": 55.52},
+     {"pts": [[0, 0], [14, 0], [14, 7], [-7, 7], [-7, 1.7]], "d": 13, "cut": true, "at": [-2.196, 25.356, 6.7], "axis": [-0.102, 0.799, 0.592], "turn": 55.52},
+     {"pts": [[0, 0], [14, 0], [14, 7], [-7, 7], [-7, 1.7]], "d": 13, "cut": true, "at": [-13.728, 21.431, 6.7], "axis": [-0.462, 0.66, 0.592], "turn": 55.52},
+     {"pts": [[0, 0], [14, 0], [14, 7], [-7, 7], [-7, 1.7]], "d": 13, "cut": true, "at": [-22.115, 12.596, 6.7], "axis": [-0.716, 0.37, 0.592], "turn": 55.52},
+     {"pts": [[0, 0], [14, 0], [14, 7], [-7, 7], [-7, 1.7]], "d": 13, "cut": true, "at": [-25.436, 0.876, 6.7], "axis": [-0.806, -0.005, 0.592], "turn": 55.52},
+     {"pts": [[0, 0], [14, 0], [14, 7], [-7, 7], [-7, 1.7]], "d": 13, "cut": true, "at": [-22.93, -11.045, 6.7], "axis": [-0.711, -0.379, 0.592], "turn": 55.52},
+     {"pts": [[0, 0], [14, 0], [14, 7], [-7, 7], [-7, 1.7]], "d": 13, "cut": true, "at": [-15.17, -20.436, 6.7], "axis": [-0.454, -0.666, 0.592], "turn": 55.52},
+     {"pts": [[0, 0], [9, 0], [9, 5], [0, 5]], "d": 9, "cut": true, "at": [0.0, -27.555, 2.81], "axis": [0.078, -0.995, -0.059], "turn": -179.73},
+     {"pts": [[0, 0], [9, 0], [9, 5], [0, 5]], "d": 9, "cut": true, "at": [12.805, -24.399, 2.81], "axis": [0.531, -0.845, -0.059], "turn": -179.73},
+     {"pts": [[0, 0], [9, 0], [9, 5], [0, 5]], "d": 9, "cut": true, "at": [22.677, -15.653, 2.81], "axis": [0.863, -0.501, -0.059], "turn": -179.73},
+     {"pts": [[0, 0], [9, 0], [9, 5], [0, 5]], "d": 9, "cut": true, "at": [27.354, -3.321, 2.81], "axis": [0.997, -0.043, -0.059], "turn": -179.73},
+     {"pts": [[0, 0], [9, 0], [9, 5], [0, 5]], "d": 9, "cut": true, "at": [25.764, 9.771, 2.81], "axis": [0.903, 0.426, -0.059], "turn": -179.73},
+     {"pts": [[0, 0], [9, 0], [9, 5], [0, 5]], "d": 9, "cut": true, "at": [18.272, 20.625, 2.81], "axis": [0.602, 0.797, -0.059], "turn": -179.73},
+     {"pts": [[0, 0], [9, 0], [9, 5], [0, 5]], "d": 9, "cut": true, "at": [6.594, 26.754, 2.81], "axis": [0.163, 0.985, -0.059], "turn": -179.73},
+     {"pts": [[0, 0], [9, 0], [9, 5], [0, 5]], "d": 9, "cut": true, "at": [-6.594, 26.754, 2.81], "axis": [-0.314, 0.948, -0.059], "turn": -179.73},
+     {"pts": [[0, 0], [9, 0], [9, 5], [0, 5]], "d": 9, "cut": true, "at": [-18.272, 20.625, 2.81], "axis": [-0.718, 0.693, -0.059], "turn": -179.73},
+     {"pts": [[0, 0], [9, 0], [9, 5], [0, 5]], "d": 9, "cut": true, "at": [-25.764, 9.771, 2.81], "axis": [-0.958, 0.28, -0.059], "turn": -179.73},
+     {"pts": [[0, 0], [9, 0], [9, 5], [0, 5]], "d": 9, "cut": true, "at": [-27.354, -3.321, 2.81], "axis": [-0.979, -0.197, -0.059], "turn": -179.73},
+     {"pts": [[0, 0], [9, 0], [9, 5], [0, 5]], "d": 9, "cut": true, "at": [-22.677, -15.653, 2.81], "axis": [-0.775, -0.629, -0.059], "turn": -179.73},
+     {"pts": [[0, 0], [9, 0], [9, 5], [0, 5]], "d": 9, "cut": true, "at": [-12.805, -24.399, 2.81], "axis": [-0.394, -0.917, -0.059], "turn": -179.73}
+    ],
+    "c": "photo",
+    "src": "T379+T399+T404+T394+HD12",
+    "tol": 0.2
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "jog_compact cone_twisted gloss",
+    "facets": 13,
+    "facet_twist_deg": 19,
+    "rim_color": "#101014",
+    "top_color": "#2a2931",
+    "top_finish": "satin",
+    "hub_dia": 17.1,
+    "hub_color": "#f1a903",
+    "centre_dot_dia": 2.7,
+    "centre_dot_color": "#e1e9ee"
+   },
+   "material": "plastic",
+   "colour": "#101014 slope, #191b27 where it mirrors the light",
+   "finish": "gloss black slope, satin upright band below it",
+   "detail": [
+    "The same piece on both decks: the facets turn the same way, they are not mirrored.",
+    "Thirteen flat facets run round the slope like a slow screw. Between two of them stands a narrow leaf-shaped flank: a sharp bright line on its lower side, a soft curve on its upper side, both meet in the tip.",
+    "Below the facets stands an upright satin band, from 1.7 to about 4 above the top face.",
+    "Under each tip the band has a fine upright step; clockwise of it a flat three-cornered chip runs out along a slanted line.",
+    "From above the edge of the wheel is a very flat ratchet with 13 teeth, 0.26 mm deep."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "note": "turns without end; top and ring are touch-sensitive"},
+   "mount": "stands in the round opening of the cover, light grey gap all round",
+   "references": [
+    {
+     "source": "T399",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748399_800.jpg",
+     "shows": "facets of the left wheel",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [76.8, 135.7, 513.9, 484.8]
+    },
+    {
+     "source": "T404",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748404_800.jpg",
+     "shows": "facets of the right wheel",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [305.4, 128.4, 753.8, 472.5]
+    },
+    {
+     "source": "HD12",
+     "url": "https://www.hercules.com/wp-content/uploads/2021/11/DJControlMix_HD_12.jpg",
+     "shows": "the 13 facets from above",
+     "found_on": "https://www.hercules.com/en/product/djcontrol-mix/",
+     "crop_px": [2833.3, 1286.9, 3155.8, 1612.6]
+    },
+    {
+     "source": "SIDE2",
+     "url": "https://www.hercules.com/wp-content/uploads/2022/12/DJControlMixOrangeEdition_Side2-low.jpg",
+     "shows": "blades, band and chips, the largest picture of them",
+     "found_on": "https://www.hercules.com/en-us/hercules-celebrates-the-success-of-djcontrol-mix-by-launching-a-collection-of-new-colors/",
+     "crop_px": [530.8, 873.3, 1150.0, 1441.0]
+    },
+    {
+     "source": "T379",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748379_800.jpg",
+     "shows": "side view",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "M7",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf",
+     "shows": "top and ring",
+     "pdf_page": 7
+    }
+   ],
+   "build": [
+    "Revolve the profile.",
+    "Cut 13 flat facets: each plane holds the blade line (tip to lip) and meets the top of the band 14 degrees anticlockwise of the tip; the short flank on the other side of the line is the leaf.",
+    "Cut 13 three-cornered chips into the band, 0.26 deep at the step under the tip, running out 13.5 degrees clockwise.",
+    "Lay the disc on top."
+   ],
+   "unknown": ["what is under the wheel", "the shaft"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_disc",
+   "name": "Jog wheel, touch disc",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 46.1, "c": "photo", "src": "T399+T404+HD12", "tol": 0.3},
+    "h": {"v": 0.37, "c": "photo", "src": "T399+T404+T394", "tol": 0.15, "how": "stands above the lip of the rim"}
+   },
+   "dims": {
+    "top_above_cover": {"v": 9.57, "c": "photo", "src": "T399+T404+T434+T429", "tol": 0.12, "how": "level of the orange print, fitted on both wheels: 9.61 and 9.56"},
+    "centre_print_dia": {"v": 17.1, "c": "photo", "src": "T399+T404+T434+T429", "tol": 0.15, "how": "17.09 and 17.16"},
+    "centre_dot_dia": {"v": 2.7, "c": "photo", "src": "T399+T404+HD12", "tol": 0.2}
+   },
+   "profile": {"kind": "revolve", "rz": [[0, 0], [23.05, 0], [23.05, 0.2], [22.85, 0.37], [0, 0.37]], "c": "photo", "src": "T399+T404", "tol": 0.15},
+   "look": {"type": "jog_plate"},
+   "material": "plastic",
+   "colour": "#2a2931",
+   "finish": "satin black, fine grain, thin bright line at the edge",
+   "detail": ["Orange #f1a903, dot #e1e9ee."],
+   "printed": "orange disc 17.1 mm wide in the middle with a white dot 2.7 mm wide; nothing else",
+   "references": [
+    {
+     "source": "HD12",
+     "url": "https://www.hercules.com/wp-content/uploads/2021/11/DJControlMix_HD_12.jpg",
+     "shows": "disc and centre print in daylight",
+     "found_on": "https://www.hercules.com/en/product/djcontrol-mix/",
+     "crop_px": [2871.2, 2478.5, 3111.6, 2711.5]
+    },
+    {
+     "source": "T399",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748399_800.jpg",
+     "shows": "left disc",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [127.6, 165.7, 465.9, 413.3]
+    },
+    {
+     "source": "T404",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748404_800.jpg",
+     "shows": "right disc",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [355.2, 157.2, 702.3, 398.2]
+    }
+   ],
+   "build": ["Flat disc with a 0.2 mm edge radius.", "Print the orange disc and the white dot."],
+   "unknown": ["thickness below the lip"],
+   "used_for": ["deck_left.jog_disc", "deck_right.jog_disc"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob",
+   "kind": "knob",
+   "count": 6,
+   "size": {
+    "dia": {"v": 11.6, "c": "photo", "src": "T409+T404+T424+T434+T429+T419", "tol": 0.2, "how": "body just above the skirt"},
+    "skirt_dia": {"v": 15.9, "c": "photo", "src": "T409+T404+T424+T434+T429+T419", "tol": 0.2},
+    "h": {
+     "v": 18.35,
+     "c": "photo",
+     "src": "T409+T404+T424+T434+T429+T419+T379",
+     "tol": 0.15,
+     "how": "flat black top above the top face, silhouettes of four knobs in six pictures; the orange rib stands 0.65 higher"
+    },
+    "top_dia": {"v": 9.75, "c": "photo", "src": "T409+T404+HD12", "tol": 0.2, "how": "flat top"}
+   },
+   "dims": {
+    "gap_under_skirt": {"v": 0.55, "c": "photo", "src": "T379+T409", "tol": 0.2},
+    "skirt_h": {"v": 2.0, "c": "photo", "src": "T409+T404", "tol": 0.3, "how": "upright part of the skirt"},
+    "rib_w": {"v": 1.77, "c": "photo", "src": "T399+T404+T409+T434", "tol": 0.15, "how": "orange rib, a round bar; fitted on 19 views"},
+    "rib_above_top": {"v": 0.65, "c": "photo", "src": "T399+T404+T409+T434+T379", "tol": 0.15, "how": "fit 0.78, straight end photo 0.57"},
+    "rib_out_of_side": {"v": 0.35, "c": "photo", "src": "T399+T404+T409+T434", "tol": 0.1, "how": "the same from top to foot"},
+    "rib_top_h": {"v": 19.0, "c": "photo", "src": "T399+T404+T409+T434", "tol": 0.2, "how": "top of the orange rib above the top face, fitted on 19 views of six knobs"},
+    "rib_start_r": {"v": 1.33, "c": "photo", "src": "T399+T404+T409+T434", "tol": 0.2, "how": "it begins this far from the middle of the top, with a half-round end"},
+    "rib_corner_r": {"v": 1.7, "c": "photo", "src": "T399+T404+T409+T434", "tol": 0.4, "how": "over the edge"},
+    "rib_foot_h": {"v": 3.4, "c": "photo", "src": "T399+T404+T409+T434", "tol": 0.4, "how": "it runs down the side and ends half round in the skirt"},
+    "groove_count": {"v": 11.0, "c": "photo", "src": "T409+HD12", "tol": 0, "how": "counted; with the rib 12 places at 30 degrees"},
+    "groove_pitch_deg": {"v": 30.0, "c": "photo", "src": "T409+HD12", "tol": 1},
+    "groove_w": {"v": 0.8, "c": "photo", "src": "T409", "tol": 0.25},
+    "groove_z0": {"v": 6.1, "c": "photo", "src": "T409", "tol": 0.5},
+    "groove_z1": {"v": 17.5, "c": "photo", "src": "T409", "tol": 0.4},
+    "groove_depth": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "fine lines, too small to measure"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "what": "turned body (radius, height above the top face; the lower edge floats 0.55 mm), 11 upright grooves cut into it, and the orange rib; the rib points to the rear",
+    "rz": [
+     [7.95, 0.55], [7.95, 1.5], [7.8, 2.5], [7.72, 3], [7.5, 3.5], [6.9, 4], [6.3, 4.5], [6.0, 5], [5.8, 6], [5.75, 7], [5.7, 8], [5.65, 9], [5.6, 10], [5.5, 11], [5.45, 12],
+     [5.38, 13], [5.33, 14], [5.23, 15], [5.18, 16], [5.09, 17], [5.0, 17.95], [4.87, 18.25], [4.55, 18.35]
+    ],
+    "solids": [
+     {
+      "rz": [
+       [7.95, 0.55], [7.95, 1.5], [7.8, 2.5], [7.72, 3], [7.5, 3.5], [6.9, 4], [6.3, 4.5], [6.0, 5], [5.8, 6], [5.75, 7], [5.7, 8], [5.65, 9], [5.6, 10], [5.5, 11],
+       [5.45, 12], [5.38, 13], [5.33, 14], [5.23, 15], [5.18, 16], [5.09, 17], [5.0, 17.95], [4.87, 18.25], [4.55, 18.35]
+      ]
+     },
+     {"path": [[2.95, -5.11, 6.1], [2.775, -4.806, 12], [2.575, -4.46, 17.5]], "dia": 0.8, "cut": true},
+     {"path": [[5.11, -2.95, 6.1], [4.806, -2.775, 12], [4.46, -2.575, 17.5]], "dia": 0.8, "cut": true},
+     {"path": [[5.9, -0.0, 6.1], [5.55, -0.0, 12], [5.15, -0.0, 17.5]], "dia": 0.8, "cut": true},
+     {"path": [[5.11, 2.95, 6.1], [4.806, 2.775, 12], [4.46, 2.575, 17.5]], "dia": 0.8, "cut": true},
+     {"path": [[2.95, 5.11, 6.1], [2.775, 4.806, 12], [2.575, 4.46, 17.5]], "dia": 0.8, "cut": true},
+     {"path": [[0.0, 5.9, 6.1], [0.0, 5.55, 12], [0.0, 5.15, 17.5]], "dia": 0.8, "cut": true},
+     {"path": [[-2.95, 5.11, 6.1], [-2.775, 4.806, 12], [-2.575, 4.46, 17.5]], "dia": 0.8, "cut": true},
+     {"path": [[-5.11, 2.95, 6.1], [-4.806, 2.775, 12], [-4.46, 2.575, 17.5]], "dia": 0.8, "cut": true},
+     {"path": [[-5.9, 0.0, 6.1], [-5.55, 0.0, 12], [-5.15, 0.0, 17.5]], "dia": 0.8, "cut": true},
+     {"path": [[-5.11, -2.95, 6.1], [-4.806, -2.775, 12], [-4.46, -2.575, 17.5]], "dia": 0.8, "cut": true},
+     {"path": [[-2.95, -5.11, 6.1], [-2.775, -4.806, 12], [-2.575, -4.46, 17.5]], "dia": 0.8, "cut": true},
+     {
+      "path": [
+       [0, -5.3, 4.3], [0, -5.2, 7], [0, -4.92, 12], [0, -4.53, 17.3], [0, -4.463, 17.612], [0, -4.286, 17.876], [0, -4.022, 18.053], [0, -3.71, 18.115], [0, -2.215, 18.115]
+      ],
+      "dia": 1.77,
+      "colour": "#f1a903"
+     },
+     {"ball": 1.77, "at": [0, -2.215, 17.23], "colour": "#f1a903"},
+     {"ball": 1.77, "at": [0, -5.3, 3.415], "colour": "#f1a903"}
+    ],
+    "c": "photo",
+    "src": "T409+T404+T424+T434+T429+T419",
+    "tol": 0.15
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted ring", "cap_color": "#343440", "body_color": "#2d2b33", "pointer_color": "#f1a903", "ribs": 12},
+   "material": "plastic, soft touch (est)",
+   "colour": "#2d2b33 body, #343440 top, rib #f1a903",
+   "finish": "satin black, orange rib",
+   "detail": [
+    "The six knobs are alike.",
+    "A round skirt sweeps up in a soft curve into a slightly tapered body.",
+    "The orange rib is a raised round bar: it starts 1.3 mm off the centre of the top, bends over the edge and runs down the side into the skirt. It is the highest point of the whole unit.",
+    "Eleven fine upright grooves stand at the other 30 degree steps."
+   ],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {
+     "v": 280.0,
+     "c": "photo",
+     "src": "T389+HD12",
+     "tol": 3,
+     "how": "end dots of the printed scale at 140 degrees left and right of the rear; on the shop photos the ribs stand a few degrees past the lower dot"
+    }
+   },
+   "mount": "push fit on the shaft (est)",
+   "references": [
+    {
+     "source": "T409",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748409_800.jpg",
+     "shows": "the six knobs close up",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [311.9, 47.1, 742.4, 350.0]
+    },
+    {
+     "source": "HD12",
+     "url": "https://www.hercules.com/wp-content/uploads/2021/11/DJControlMix_HD_12.jpg",
+     "shows": "knob from above",
+     "found_on": "https://www.hercules.com/en/product/djcontrol-mix/",
+     "crop_px": [3005.2, 1891.3, 3128.9, 2032.0]
+    },
+    {
+     "source": "T404",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748404_800.jpg",
+     "shows": "headphones knob",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [306.4, 0.0, 457.6, 144.3]
+    },
+    {"source": "CAPS", "url": "https://shop.hercules.com/en_eu/hercules-djc-mix-caps.html", "shows": "the knob cap on its own"}
+   ],
+   "build": ["Revolve the profile.", "Cut 11 grooves.", "Add the orange rib: a round bar over the top, round the edge, down to the skirt."],
+   "unknown": ["shaft and bore", "depth of the grooves"],
+   "maker_part_no": "in the spare set \"HERCULES DJC Mix Caps\" (six knob caps, no number of their own)",
+   "used_for": ["mixer.master", "mixer.phones", "mixer.volume_1", "mixer.volume_2", "mixer.filter_1", "mixer.filter_2"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 17.9, "c": "photo", "src": "T399+T404+T394+HD12", "tol": 0.3, "how": "across the slot, at the foot"},
+     "d": {"v": 18.0, "c": "photo", "src": "T379+T399+T394+HD12", "tol": 0.3, "how": "along the slot, at the foot"},
+     "h": {"v": 13.6, "c": "photo", "src": "T379+T399+T404+T394", "tol": 0.15, "how": "ridge above the top face"},
+     "color": "#1c2027",
+     "finish": "satin black",
+     "line": true,
+     "line_color": "#e9a604"
+    }
+   },
+   "dims": {
+    "foot_above_cover": {"v": 1.15, "c": "photo", "src": "T379+T399+T394+T404", "tol": 0.2, "how": "its lower edge does not touch the cover"},
+    "ridge_d": {"v": 5.5, "c": "photo", "src": "T379+T399+T404", "tol": 0.2},
+    "ridge_w": {"v": 15.5, "c": "photo", "src": "T399+T404+T394", "tol": 0.3},
+    "line_w": {"v": 15.5, "c": "photo", "src": "T399+T404", "tol": 0.3, "how": "the line runs over the whole ridge"},
+    "line_d": {"v": 1.0, "c": "photo", "src": "T399+T404", "tol": 0.15},
+    "line_h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "filled groove, flush"},
+    "stem_w": {"v": 1.4, "c": "est", "src": null, "tol": 0.5, "how": "as the stem of the crossfader, which is visible"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "narrow = seen from the left end (along the slot), wide = seen from the front; heights above the top face",
+    "narrow": [
+     [-8.94, 1.15], [-8.89, 2.32], [-8.71, 3.41], [-7.97, 3.7], [-7.13, 4.03], [-6.31, 4.51], [-5.53, 5.27], [-4.88, 6.1], [-4.31, 7.03], [-3.87, 8.04], [-3.52, 9.05],
+     [-3.25, 10.23], [-3.07, 11.41], [-2.92, 12.42], [-2.84, 13.26], [-2.67, 13.6], [2.67, 13.6], [2.84, 13.26], [2.92, 12.42], [3.07, 11.41], [3.25, 10.23], [3.52, 9.05],
+     [3.87, 8.04], [4.31, 7.03], [4.88, 6.1], [5.53, 5.27], [6.31, 4.51], [7.13, 4.03], [7.97, 3.7], [8.71, 3.41], [8.89, 2.32], [8.94, 1.15]
+    ],
+    "wide": [[-8.95, 1.15], [-8.9, 2.4], [-7.8, 13.2], [-7.5, 13.6], [7.5, 13.6], [7.8, 13.2], [8.9, 2.4], [8.95, 1.15]],
+    "solids": [
+     {
+      "pts": [[-8.95, 1.15], [-8.9, 2.4], [-7.8, 13.2], [-7.5, 13.6], [7.5, 13.6], [7.8, 13.2], [8.9, 2.4], [8.95, 1.15]],
+      "d": 30,
+      "within": {
+       "pts": [
+        [-8.94, 1.15], [-8.89, 2.32], [-8.71, 3.41], [-7.97, 3.7], [-7.13, 4.03], [-6.31, 4.51], [-5.53, 5.27], [-4.88, 6.1], [-4.31, 7.03], [-3.87, 8.04], [-3.52, 9.05],
+        [-3.25, 10.23], [-3.07, 11.41], [-2.92, 12.42], [-2.84, 13.26], [-2.67, 13.6], [2.67, 13.6], [2.84, 13.26], [2.92, 12.42], [3.07, 11.41], [3.25, 10.23], [3.52, 9.05],
+        [3.87, 8.04], [4.31, 7.03], [4.88, 6.1], [5.53, 5.27], [6.31, 4.51], [7.13, 4.03], [7.97, 3.7], [8.71, 3.41], [8.89, 2.32], [8.94, 1.15]
+       ],
+       "d": 30,
+       "turn": 90
+      }
+     },
+     {"pts": [[-8.98, 1.15], [-8.93, 2.4], [-7.83, 13.22], [-7.51, 13.64], [7.51, 13.64], [7.83, 13.22], [8.93, 2.4], [8.98, 1.15]], "d": 1.0, "colour": "#e9a604"},
+     {"box": [1.4, 4, 4], "at": [0, 0, -2.4], "colour": "#c9bba6"}
+    ],
+    "c": "photo",
+    "src": "T379+T399+T404+T394",
+    "tol": 0.2
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#1c2027",
+   "finish": "satin black, orange line",
+   "detail": [
+    "A saddle: an upright ridge in the middle, both sides sweep out to thin lips.",
+    "The orange line runs along the ridge and straight down both ends to the foot.",
+    "The ends lean in evenly from foot to ridge."
+   ],
+   "motion": {
+    "kind": "slide",
+    "axis": "y",
+    "travel_mm": {"v": 36.8, "c": "photo", "src": "T389+T434", "tol": 0.4, "how": "first to last mark of the scale; at the end stop the line stands on the last mark"}
+   },
+   "references": [
+    {
+     "source": "T399",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748399_800.jpg",
+     "shows": "left cap close up",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [107.2, 348.1, 316.9, 552.8]
+    },
+    {
+     "source": "T404",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748404_800.jpg",
+     "shows": "right cap close up",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [531.3, 321.9, 743.8, 528.4]
+    },
+    {
+     "source": "T379",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748379_800.jpg",
+     "shows": "side outline, straight on",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "HD12",
+     "url": "https://www.hercules.com/wp-content/uploads/2021/11/DJControlMix_HD_12.jpg",
+     "shows": "cap from above",
+     "found_on": "https://www.hercules.com/en/product/djcontrol-mix/",
+     "crop_px": [2858.1, 1173.1, 2995.3, 1316.3]
+    },
+    {"source": "CAPS", "url": "https://shop.hercules.com/en_eu/hercules-djc-mix-caps.html", "shows": "the fader caps on their own"}
+   ],
+   "build": [
+    "Pull the narrow outline across the width and cut it with the wide outline.",
+    "Round the edges 0.4 mm.",
+    "Lay the orange line 1 mm wide along the ridge and down both ends."
+   ],
+   "unknown": ["stem and underside"],
+   "maker_part_no": "in the spare set \"HERCULES DJC Mix Caps\" (three fader caps)",
+   "used_for": ["deck_left.tempo", "deck_right.tempo"]
+  },
+  {
+   "id": "xfader_cap",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 18.0, "c": "photo", "src": "T409+T419+T434+T429+HD12", "tol": 0.3, "how": "across the slot, at the foot"},
+     "d": {"v": 7.95, "c": "photo", "src": "T409+T434+T429+SIDE2", "tol": 0.3, "how": "along the slot, at the foot"},
+     "h": {"v": 14.2, "c": "photo", "src": "T434+T429+T419+T424+T409+T404", "tol": 0.2, "how": "top above the top face"},
+     "color": "#1c2027",
+     "finish": "satin black",
+     "line": true,
+     "line_color": "#e9a604"
+    }
+   },
+   "dims": {
+    "foot_above_cover": {"v": 2.1, "c": "photo", "src": "T409+T434+T404+T394+T399", "tol": 0.3, "how": "its lower edge floats above the cover"},
+    "top_d": {"v": 4.6, "c": "photo", "src": "T434+T409+SIDE2", "tol": 0.2},
+    "top_w": {"v": 15.5, "c": "photo", "src": "T434+T409+SIDE2", "tol": 0.3},
+    "line_w": {"v": 15.5, "c": "photo", "src": "T409+T434", "tol": 0.3, "how": "the line runs over the whole top"},
+    "line_d": {"v": 0.9, "c": "photo", "src": "T409+T434", "tol": 0.15},
+    "groove": {"v": 0.3, "c": "photo", "src": "SIDE2+T409", "tol": 0.2, "how": "the line lies this deep in a groove that parts the cap in two halves"},
+    "stem_w": {"v": 1.4, "c": "photo", "src": "T409+T404", "tol": 0.4, "how": "pale flat tongue under the crossfader cap"},
+    "stem_d": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "hidden by the cap"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "wide = seen along the slot (18 mm side), narrow = seen from the front (8 mm side); heights above the top face; x runs across the slot",
+    "wide": [[-9.0, 2.1], [-7.9, 13.4], [-7.6, 13.95], [-7.0, 14.2], [7.0, 14.2], [7.6, 13.95], [7.9, 13.4], [9.0, 2.1]],
+    "narrow": [
+     [-3.97, 2.1], [-3.97, 4], [-3.88, 5], [-3.71, 6], [-3.42, 7], [-3.12, 8], [-2.88, 9], [-2.66, 10], [-2.5, 11], [-2.43, 12], [-2.35, 13.5], [-2.3, 13.9], [-2.05, 14.2],
+     [2.05, 14.2], [2.3, 13.9], [2.35, 13.5], [2.43, 12], [2.5, 11], [2.66, 10], [2.88, 9], [3.12, 8], [3.42, 7], [3.71, 6], [3.88, 5], [3.97, 4], [3.97, 2.1]
+    ],
+    "solids": [
+     {
+      "pts": [[-9.0, 2.1], [-7.9, 13.4], [-7.6, 13.95], [-7.0, 14.2], [7.0, 14.2], [7.6, 13.95], [7.9, 13.4], [9.0, 2.1]],
+      "d": 30,
+      "within": {
+       "pts": [
+        [-3.97, 2.1], [-3.97, 4], [-3.88, 5], [-3.71, 6], [-3.42, 7], [-3.12, 8], [-2.88, 9], [-2.66, 10], [-2.5, 11], [-2.43, 12], [-2.35, 13.5], [-2.3, 13.9],
+        [-2.05, 14.2], [2.05, 14.2], [2.3, 13.9], [2.35, 13.5], [2.43, 12], [2.5, 11], [2.66, 10], [2.88, 9], [3.12, 8], [3.42, 7], [3.71, 6], [3.88, 5], [3.97, 4],
+        [3.97, 2.1]
+       ],
+       "d": 30,
+       "turn": 90
+      }
+     },
+     {"box": [30, 0.9, 30], "at": [0, 0, 0], "cut": true},
+     {"pts": [[-8.7, 2.1], [-7.6, 13.3], [-7.35, 13.7], [-6.9, 13.9], [6.9, 13.9], [7.35, 13.7], [7.6, 13.3], [8.7, 2.1]], "d": 0.92, "colour": "#e9a604"},
+     {"box": [1.4, 4, 5], "at": [0, 0, -2.4], "colour": "#c9bba6"}
+    ],
+    "c": "photo",
+    "src": "SIDE2+T434+T429+T409",
+    "tol": 0.2
+   },
+   "look": {"type": "crossfader"},
+   "material": "plastic",
+   "colour": "#1c2027",
+   "finish": "satin black, orange line",
+   "detail": [
+    "Slim wedge with hollow flanks: straight at the top, flaring out between 11 and 5 mm.",
+    "The orange line runs over the top and down both ends in a groove between two equal halves.",
+    "A flat pale stem shows under the cap on the close-up."
+   ],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 37.15, "c": "photo", "src": "T389+T434", "tol": 0.4, "how": "first to last mark of the scale"}},
+   "references": [
+    {
+     "source": "T409",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748409_800.jpg",
+     "shows": "cap close up",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [180.1, 175.9, 388.0, 367.7]
+    },
+    {
+     "source": "SIDE2",
+     "url": "https://www.hercules.com/wp-content/uploads/2022/12/DJControlMixOrangeEdition_Side2-low.jpg",
+     "shows": "end face, groove and flank, white cap of the Orange Edition",
+     "found_on": "https://www.hercules.com/en-us/hercules-celebrates-the-success-of-djcontrol-mix-by-launching-a-collection-of-new-colors/",
+     "crop_px": [1495.2, 836.3, 1734.5, 1099.9]
+    },
+    {
+     "source": "T434",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748434_800.jpg",
+     "shows": "cap from the front right",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [312.6, 233.0, 390.3, 316.9]
+    },
+    {"source": "CAPS", "url": "https://shop.hercules.com/en_eu/hercules-djc-mix-caps.html", "shows": "the fader caps on their own"}
+   ],
+   "build": [
+    "Pull the narrow outline along the 18 mm side and cut it with the wide outline.",
+    "Round the edges 0.3 mm.",
+    "Groove and orange line over the top and down both ends."
+   ],
+   "unknown": ["stem below the cover"],
+   "maker_part_no": "in the spare set \"HERCULES DJC Mix Caps\" (three fader caps)",
+   "used_for": ["mixer.crossfader"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 8,
+   "size": {
+    "w": {"v": 19.8, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover, unlit"},
+    "d": {"v": 19.8, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover, unlit"},
+    "h": {"v": 1.85, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.08, "how": "level of the printed top, fitted on 22 keys in 4 to 9 pictures each: 1.70 to 1.90"},
+    "corner_r": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "plain corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.4, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_d": {"v": 20.4, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_corner_radii": [0.9, 0.9, 0.9, 0.9],
+    "corner_radii": [0.6, 0.6, 0.6, 0.6],
+    "print_w": {"v": 17.8, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.1, "how": "black print on the top"},
+    "print_d": {"v": 17.8, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.1, "how": "black print on the top"},
+    "print_corner_radii": [0.3, 0.3, 0.3, 0.3],
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "the sides lean in; the milky rim round the print is 0.7 to 0.9 wide from above"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the top face; below 0 the part inside the opening",
+    "what": "milky block (drawn lit), black print on its top; the letters are printed at level 1.85",
+    "solids": [
+     {"inset": [[0, -2.0], [0, 1.25], [0.2, 1.65], [0.6, 1.85]], "w": 19.8, "d": 19.8, "r": 0.6, "colour": "#559eff", "glow": 0.55},
+     {"inset": [[0, 1.6], [0, 1.87]], "w": 17.8, "d": 17.8, "r": 0.3, "colour": "#2a282d"}
+    ],
+    "c": "photo",
+    "src": "HD12+T434+T429+T419+SIDE2",
+    "tol": 0.2
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb framed", "light": "#559eff", "cap_color": "#2a282d", "hole": {"w": 20.4, "d": 20.4}, "photo_color": "#559eff"},
+   "material": "milky translucent plastic with a printed top",
+   "colour": "#82868d milky block, #2a282d print",
+   "finish": "satin",
+   "detail": ["Off, the block is light grey and the letters mid grey; colour comes only from the light.", "Four on each deck, two by two."],
+   "light": {"colour": "#559eff", "where": "rim and letters glow, the black print stays dark", "off": "rim #82868d, letters #6b696f to #848186"},
+   "printed": "its number, 1 to 4, in the rear left corner",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber or tact switch under the key; not visible"}},
+   "references": [
+    {
+     "source": "HD12",
+     "url": "https://www.hercules.com/wp-content/uploads/2021/11/DJControlMix_HD_12.jpg",
+     "shows": "pads in daylight, off",
+     "found_on": "https://www.hercules.com/en/product/djcontrol-mix/",
+     "crop_px": [2727.7, 1616.7, 2983.4, 1870.1]
+    },
+    {
+     "source": "SIDE2",
+     "url": "https://www.hercules.com/wp-content/uploads/2022/12/DJControlMixOrangeEdition_Side2-low.jpg",
+     "shows": "pads, sides and edges",
+     "found_on": "https://www.hercules.com/en-us/hercules-celebrates-the-success-of-djcontrol-mix-by-launching-a-collection-of-new-colors/",
+     "crop_px": [1052.3, 894.2, 1548.0, 1313.4]
+    },
+    {
+     "source": "T404",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748404_800.jpg",
+     "shows": "pads lit",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [76.4, 116.9, 406.0, 344.2]
+    },
+    {"source": "M12", "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf", "shows": "number 17", "pdf_page": 12}
+   ],
+   "build": [
+    "Block with the corner radii of corner_radii, sides leaning in to a 0.6 mm bevel.",
+    "Black print 0.02 mm thick on the top, letters cut out so that the light shines through.",
+    "Opening in the cover 0.3 mm larger all round."
+   ],
+   "unknown": ["travel", "depth below the cover"],
+   "used_for": ["deck_left.pad_1", "deck_left.pad_2", "deck_left.pad_3", "deck_left.pad_4", "deck_right.pad_1", "deck_right.pad_2", "deck_right.pad_3", "deck_right.pad_4"]
+  },
+  {
+   "id": "key_mode",
+   "name": "Mode key (HOT CUE, SAMPLER)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 19.75, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover, unlit"},
+    "d": {"v": 6.75, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover, unlit"},
+    "h": {"v": 1.85, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.08, "how": "level of the printed top, fitted on 22 keys in 4 to 9 pictures each: 1.70 to 1.90"},
+    "corner_r": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "plain corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.35, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_d": {"v": 7.35, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_corner_radii": [0.9, 0.9, 0.9, 0.9],
+    "corner_radii": [0.6, 0.6, 0.6, 0.6],
+    "print_w": {"v": 17.8, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.1, "how": "black print on the top"},
+    "print_d": {"v": 4.85, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.1, "how": "black print on the top"},
+    "print_corner_radii": [0.3, 0.3, 0.3, 0.3],
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "the sides lean in; the milky rim round the print is 0.7 to 0.9 wide from above"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the top face; below 0 the part inside the opening",
+    "what": "milky block (drawn lit), black print on its top; the letters are printed at level 1.85",
+    "solids": [
+     {"inset": [[0, -2.0], [0, 1.25], [0.2, 1.65], [0.6, 1.85]], "w": 19.75, "d": 6.75, "r": 0.6, "colour": "#e1e8ec", "glow": 0.55},
+     {"inset": [[0, 1.6], [0, 1.87]], "w": 17.8, "d": 4.85, "r": 0.3, "colour": "#2a282d"}
+    ],
+    "c": "photo",
+    "src": "HD12+T434+T429+T419+SIDE2",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "framed", "light": "#e1e8ec", "cap_color": "#2a282d", "hole": {"w": 20.35, "d": 7.35}},
+   "material": "milky translucent plastic with a printed top",
+   "colour": "#9fa0a6 milky block, #2a282d print",
+   "finish": "satin",
+   "detail": ["Off, the block is light grey and the letters mid grey; colour comes only from the light."],
+   "light": {"colour": "#e1e8ec", "where": "rim and letters glow, the black print stays dark", "off": "rim #9fa0a6, letters #6b696f to #848186"},
+   "printed": "HOT CUE or SAMPLER",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber or tact switch under the key; not visible"}},
+   "references": [
+    {
+     "source": "HD12",
+     "url": "https://www.hercules.com/wp-content/uploads/2021/11/DJControlMix_HD_12.jpg",
+     "shows": "mode keys in daylight, off",
+     "found_on": "https://www.hercules.com/en/product/djcontrol-mix/",
+     "crop_px": [2884.0, 1622.4, 3129.6, 1865.9]
+    },
+    {
+     "source": "T404",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748404_800.jpg",
+     "shows": "mode keys lit",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [194.6, 67.3, 499.3, 268.3]
+    },
+    {"source": "M12", "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf", "shows": "number 15", "pdf_page": 12}
+   ],
+   "build": [
+    "Block with the corner radii of corner_radii, sides leaning in to a 0.6 mm bevel.",
+    "Black print 0.02 mm thick on the top, letters cut out so that the light shines through.",
+    "Opening in the cover 0.3 mm larger all round."
+   ],
+   "unknown": ["travel", "depth below the cover"],
+   "used_for": ["deck_left.mode_hotcue", "deck_left.mode_sampler", "deck_right.mode_hotcue", "deck_right.mode_sampler"]
+  },
+  {
+   "id": "key_sync",
+   "name": "SYNC key, left end half round",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 19.7, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover, unlit"},
+    "d": {"v": 10.8, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover, unlit"},
+    "h": {"v": 1.85, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.08, "how": "level of the printed top, fitted on 22 keys in 4 to 9 pictures each: 1.70 to 1.90"},
+    "corner_r": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "plain corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.3, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_d": {"v": 11.4, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_corner_radii": [5.7, 0.9, 0.9, 5.7],
+    "corner_radii": [5.4, 0.6, 0.6, 5.4],
+    "print_w": {"v": 17.8, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.1, "how": "black print on the top"},
+    "print_d": {"v": 8.8, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.1, "how": "black print on the top"},
+    "print_corner_radii": [4.4, 0.3, 0.3, 4.4],
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "the sides lean in; the milky rim round the print is 0.7 to 0.9 wide from above"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the top face; below 0 the part inside the opening",
+    "what": "milky block (drawn lit), black print on its top; the letters are printed at level 1.85",
+    "solids": [
+     {
+      "inset": [[0, -2.0], [0, 1.25], [0.2, 1.65], [0.6, 1.85]],
+      "w": 30.5,
+      "d": 10.8,
+      "r": 5.4,
+      "at": [5.4, 0, 0],
+      "within": {"inset": [[0, -2.0], [0, 1.25], [0.2, 1.65], [0.6, 1.85]], "w": 19.7, "d": 10.8, "r": 0.6},
+      "colour": "#ff6979",
+      "glow": 0.55
+     },
+     {
+      "inset": [[0, 1.6], [0, 1.87]],
+      "w": 26.6,
+      "d": 8.8,
+      "r": 4.4,
+      "at": [4.4, 0, 0],
+      "within": {"inset": [[0, 1.6], [0, 1.87]], "w": 17.8, "d": 8.8, "r": 0.3},
+      "colour": "#2a282d"
+     }
+    ],
+    "c": "photo",
+    "src": "HD12+T434+T429+T419+SIDE2",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff6979", "cap_color": "#2a282d", "hole": {"w": 20.3, "d": 11.4}},
+   "material": "milky translucent plastic with a printed top",
+   "colour": "#94979d milky block, #2a282d print",
+   "finish": "satin",
+   "detail": ["Off, the block is light grey and the letters mid grey; colour comes only from the light."],
+   "light": {"colour": "#ff6979", "where": "rim and letters glow, the black print stays dark", "off": "rim #94979d, letters #6b696f to #848186"},
+   "printed": "SYNC",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber or tact switch under the key; not visible"}},
+   "references": [
+    {
+     "source": "T399",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748399_800.jpg",
+     "shows": "transport keys lit",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [183.9, 253.4, 717.4, 600.0]
+    },
+    {
+     "source": "SIDE2",
+     "url": "https://www.hercules.com/wp-content/uploads/2022/12/DJControlMixOrangeEdition_Side2-low.jpg",
+     "shows": "the three keys",
+     "found_on": "https://www.hercules.com/en-us/hercules-celebrates-the-success-of-djcontrol-mix-by-launching-a-collection-of-new-colors/",
+     "crop_px": [587.5, 1122.3, 1332.8, 1782.8]
+    },
+    {"source": "M6", "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf", "shows": "number 3", "pdf_page": 6}
+   ],
+   "build": [
+    "Block with the corner radii of corner_radii, sides leaning in to a 0.6 mm bevel.",
+    "Black print 0.02 mm thick on the top, letters cut out so that the light shines through.",
+    "Opening in the cover 0.3 mm larger all round."
+   ],
+   "unknown": ["travel", "depth below the cover"],
+   "used_for": ["deck_left.sync", "deck_right.sync"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 19.7, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover, unlit"},
+    "d": {"v": 10.8, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover, unlit"},
+    "h": {"v": 1.85, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.08, "how": "level of the printed top, fitted on 22 keys in 4 to 9 pictures each: 1.70 to 1.90"},
+    "corner_r": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "plain corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.3, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_d": {"v": 11.4, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_corner_radii": [0.9, 0.9, 0.9, 0.9],
+    "corner_radii": [0.6, 0.6, 0.6, 0.6],
+    "print_w": {"v": 17.8, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.1, "how": "black print on the top"},
+    "print_d": {"v": 8.8, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.1, "how": "black print on the top"},
+    "print_corner_radii": [0.3, 0.3, 0.3, 0.3],
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "the sides lean in; the milky rim round the print is 0.7 to 0.9 wide from above"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the top face; below 0 the part inside the opening",
+    "what": "milky block (drawn lit), black print on its top; the letters are printed at level 1.85",
+    "solids": [
+     {"inset": [[0, -2.0], [0, 1.25], [0.2, 1.65], [0.6, 1.85]], "w": 19.7, "d": 10.8, "r": 0.6, "colour": "#f08851", "glow": 0.55},
+     {"inset": [[0, 1.6], [0, 1.87]], "w": 17.8, "d": 8.8, "r": 0.3, "colour": "#2a282d"}
+    ],
+    "c": "photo",
+    "src": "HD12+T434+T429+T419+SIDE2",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "framed", "light": "#f08851", "cap_color": "#2a282d", "hole": {"w": 20.3, "d": 11.4}},
+   "material": "milky translucent plastic with a printed top",
+   "colour": "#94979d milky block, #2a282d print",
+   "finish": "satin",
+   "detail": ["Off, the block is light grey and the letters mid grey; colour comes only from the light."],
+   "light": {"colour": "#f08851", "where": "rim and letters glow, the black print stays dark", "off": "rim #94979d, letters #6b696f to #848186"},
+   "printed": "CUE",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber or tact switch under the key; not visible"}},
+   "references": [
+    {
+     "source": "HD12",
+     "url": "https://www.hercules.com/wp-content/uploads/2021/11/DJControlMix_HD_12.jpg",
+     "shows": "CUE and PLAY in daylight, off",
+     "found_on": "https://www.hercules.com/en/product/djcontrol-mix/",
+     "crop_px": [2633.7, 1331.9, 2881.5, 1578.8]
+    },
+    {
+     "source": "T399",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748399_800.jpg",
+     "shows": "transport keys lit",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [183.9, 253.4, 717.4, 600.0]
+    },
+    {"source": "M6", "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf", "shows": "number 4", "pdf_page": 6}
+   ],
+   "build": [
+    "Block with the corner radii of corner_radii, sides leaning in to a 0.6 mm bevel.",
+    "Black print 0.02 mm thick on the top, letters cut out so that the light shines through.",
+    "Opening in the cover 0.3 mm larger all round."
+   ],
+   "unknown": ["travel", "depth below the cover"],
+   "used_for": ["deck_left.cue", "deck_right.cue"]
+  },
+  {
+   "id": "key_play",
+   "name": "Play / pause key, right end half round",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 19.7, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover, unlit"},
+    "d": {"v": 10.8, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover, unlit"},
+    "h": {"v": 1.85, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.08, "how": "level of the printed top, fitted on 22 keys in 4 to 9 pictures each: 1.70 to 1.90"},
+    "corner_r": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "plain corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.3, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_d": {"v": 11.4, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_corner_radii": [0.9, 5.7, 5.7, 0.9],
+    "corner_radii": [0.6, 5.4, 5.4, 0.6],
+    "print_w": {"v": 17.8, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.1, "how": "black print on the top"},
+    "print_d": {"v": 8.8, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.1, "how": "black print on the top"},
+    "print_corner_radii": [0.3, 4.4, 4.4, 0.3],
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "the sides lean in; the milky rim round the print is 0.7 to 0.9 wide from above"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the top face; below 0 the part inside the opening",
+    "what": "milky block (drawn lit), black print on its top; the letters are printed at level 1.85",
+    "solids": [
+     {
+      "inset": [[0, -2.0], [0, 1.25], [0.2, 1.65], [0.6, 1.85]],
+      "w": 30.5,
+      "d": 10.8,
+      "r": 5.4,
+      "at": [-5.4, 0, 0],
+      "within": {"inset": [[0, -2.0], [0, 1.25], [0.2, 1.65], [0.6, 1.85]], "w": 19.7, "d": 10.8, "r": 0.6},
+      "colour": "#00fd8d",
+      "glow": 0.55
+     },
+     {
+      "inset": [[0, 1.6], [0, 1.87]],
+      "w": 26.6,
+      "d": 8.8,
+      "r": 4.4,
+      "at": [-4.4, 0, 0],
+      "within": {"inset": [[0, 1.6], [0, 1.87]], "w": 17.8, "d": 8.8, "r": 0.3},
+      "colour": "#2a282d"
+     }
+    ],
+    "c": "photo",
+    "src": "HD12+T434+T429+T419+SIDE2",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "framed", "light": "#00fd8d", "cap_color": "#2a282d", "hole": {"w": 20.3, "d": 11.4}},
+   "material": "milky translucent plastic with a printed top",
+   "colour": "#94979d milky block, #2a282d print",
+   "finish": "satin",
+   "detail": ["Off, the block is light grey and the letters mid grey; colour comes only from the light."],
+   "light": {"colour": "#00fd8d", "where": "rim and letters glow, the black print stays dark", "off": "rim #94979d, letters #6b696f to #848186"},
+   "printed": "play / pause icon",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber or tact switch under the key; not visible"}},
+   "references": [
+    {
+     "source": "HD12",
+     "url": "https://www.hercules.com/wp-content/uploads/2021/11/DJControlMix_HD_12.jpg",
+     "shows": "CUE and PLAY in daylight, off",
+     "found_on": "https://www.hercules.com/en/product/djcontrol-mix/",
+     "crop_px": [2633.7, 1331.9, 2881.5, 1578.8]
+    },
+    {
+     "source": "T404",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748404_800.jpg",
+     "shows": "transport keys lit",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [111.7, 256.2, 668.6, 600.0]
+    },
+    {"source": "M6", "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf", "shows": "number 5", "pdf_page": 6}
+   ],
+   "build": [
+    "Block with the corner radii of corner_radii, sides leaning in to a 0.6 mm bevel.",
+    "Black print 0.02 mm thick on the top, letters cut out so that the light shines through.",
+    "Opening in the cover 0.3 mm larger all round."
+   ],
+   "unknown": ["travel", "depth below the cover"],
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "key_phones_1",
+   "name": "Headphones key of deck 1, left end half round",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover, unlit"},
+    "d": {"v": 8.25, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover, unlit"},
+    "h": {"v": 1.85, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.08, "how": "level of the printed top, fitted on 22 keys in 4 to 9 pictures each: 1.70 to 1.90"},
+    "corner_r": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "plain corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.2, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_d": {"v": 8.85, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_corner_radii": [4.42, 0.9, 0.9, 4.42],
+    "corner_radii": [4.12, 0.6, 0.6, 4.12],
+    "print_w": {"v": 15.7, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.1, "how": "black print on the top"},
+    "print_d": {"v": 6.35, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.1, "how": "black print on the top"},
+    "print_corner_radii": [3.17, 0.3, 0.3, 3.17],
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "the sides lean in; the milky rim round the print is 0.7 to 0.9 wide from above"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the top face; below 0 the part inside the opening",
+    "what": "milky block (drawn lit), black print on its top; the letters are printed at level 1.85",
+    "solids": [
+     {
+      "inset": [[0, -2.0], [0, 1.25], [0.2, 1.65], [0.6, 1.85]],
+      "w": 25.85,
+      "d": 8.25,
+      "r": 4.125,
+      "at": [4.125, 0, 0],
+      "within": {"inset": [[0, -2.0], [0, 1.25], [0.2, 1.65], [0.6, 1.85]], "w": 17.6, "d": 8.25, "r": 0.6},
+      "colour": "#2fbcff",
+      "glow": 0.55
+     },
+     {
+      "inset": [[0, 1.6], [0, 1.87]],
+      "w": 22.05,
+      "d": 6.35,
+      "r": 3.175,
+      "at": [3.175, 0, 0],
+      "within": {"inset": [[0, 1.6], [0, 1.87]], "w": 15.7, "d": 6.35, "r": 0.3},
+      "colour": "#2a282d"
+     }
+    ],
+    "c": "photo",
+    "src": "HD12+T434+T429+T419+SIDE2",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "framed", "light": "#2fbcff", "cap_color": "#2a282d", "hole": {"w": 18.2, "d": 8.85}},
+   "material": "milky translucent plastic with a printed top",
+   "colour": "#90929a milky block, #2a282d print",
+   "finish": "satin",
+   "detail": ["Off, the block is light grey and the letters mid grey; colour comes only from the light."],
+   "light": {"colour": "#2fbcff", "where": "rim and letters glow, the black print stays dark", "off": "rim #90929a, letters #6b696f to #848186"},
+   "printed": "headphones icon",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber or tact switch under the key; not visible"}},
+   "references": [
+    {
+     "source": "HD12",
+     "url": "https://www.hercules.com/wp-content/uploads/2021/11/DJControlMix_HD_12.jpg",
+     "shows": "headphones and SHIFT keys, off",
+     "found_on": "https://www.hercules.com/en/product/djcontrol-mix/",
+     "crop_px": [3047.1, 1618.0, 3191.1, 1761.3]
+    },
+    {
+     "source": "SIDE2",
+     "url": "https://www.hercules.com/wp-content/uploads/2022/12/DJControlMixOrangeEdition_Side2-low.jpg",
+     "shows": "both keys",
+     "found_on": "https://www.hercules.com/en-us/hercules-celebrates-the-success-of-djcontrol-mix-by-launching-a-collection-of-new-colors/",
+     "crop_px": [898.6, 782.2, 1167.0, 1007.8]
+    },
+    {"source": "M12", "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf", "shows": "number 7", "pdf_page": 12}
+   ],
+   "build": [
+    "Block with the corner radii of corner_radii, sides leaning in to a 0.6 mm bevel.",
+    "Black print 0.02 mm thick on the top, letters cut out so that the light shines through.",
+    "Opening in the cover 0.3 mm larger all round."
+   ],
+   "unknown": ["travel", "depth below the cover"],
+   "used_for": ["mixer.phones_1"]
+  },
+  {
+   "id": "key_right_round",
+   "name": "Headphones key of deck 2 and VINYL key, right end half round",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 17.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover, unlit"},
+    "d": {"v": 8.25, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover, unlit"},
+    "h": {"v": 1.85, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.08, "how": "level of the printed top, fitted on 22 keys in 4 to 9 pictures each: 1.70 to 1.90"},
+    "corner_r": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "plain corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.2, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_d": {"v": 8.85, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_corner_radii": [0.9, 4.42, 4.42, 0.9],
+    "corner_radii": [0.6, 4.12, 4.12, 0.6],
+    "print_w": {"v": 15.7, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.1, "how": "black print on the top"},
+    "print_d": {"v": 6.35, "c": "photo", "src": "T434+T429+T419+SIDE2", "tol": 0.1, "how": "black print on the top"},
+    "print_corner_radii": [0.3, 3.17, 3.17, 0.3],
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "the sides lean in; the milky rim round the print is 0.7 to 0.9 wide from above"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the top face; below 0 the part inside the opening",
+    "what": "milky block (drawn lit), black print on its top; the letters are printed at level 1.85",
+    "solids": [
+     {
+      "inset": [[0, -2.0], [0, 1.25], [0.2, 1.65], [0.6, 1.85]],
+      "w": 25.85,
+      "d": 8.25,
+      "r": 4.125,
+      "at": [-4.125, 0, 0],
+      "within": {"inset": [[0, -2.0], [0, 1.25], [0.2, 1.65], [0.6, 1.85]], "w": 17.6, "d": 8.25, "r": 0.6},
+      "colour": "#2fbcff",
+      "glow": 0.55
+     },
+     {
+      "inset": [[0, 1.6], [0, 1.87]],
+      "w": 22.05,
+      "d": 6.35,
+      "r": 3.175,
+      "at": [-3.175, 0, 0],
+      "within": {"inset": [[0, 1.6], [0, 1.87]], "w": 15.7, "d": 6.35, "r": 0.3},
+      "colour": "#2a282d"
+     }
+    ],
+    "c": "photo",
+    "src": "HD12+T434+T429+T419+SIDE2",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "framed", "light": "#2fbcff", "cap_color": "#2a282d", "hole": {"w": 18.2, "d": 8.85}},
+   "material": "milky translucent plastic with a printed top",
+   "colour": "#90929a milky block, #2a282d print",
+   "finish": "satin",
+   "detail": ["Off, the block is light grey and the letters mid grey; colour comes only from the light."],
+   "light": {"colour": "#2fbcff", "where": "rim and letters glow, the black print stays dark", "off": "rim #90929a, letters #6b696f to #848186"},
+   "printed": "headphones icon, or VINYL",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber or tact switch under the key; not visible"}},
+   "references": [
+    {
+     "source": "HD12",
+     "url": "https://www.hercules.com/wp-content/uploads/2021/11/DJControlMix_HD_12.jpg",
+     "shows": "headphones and VINYL keys, off",
+     "found_on": "https://www.hercules.com/en/product/djcontrol-mix/",
+     "crop_px": [3044.2, 2285.2, 3185.2, 2424.0]
+    },
+    {
+     "source": "T404",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748404_800.jpg",
+     "shows": "both keys lit",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [364.4, 83.8, 540.9, 200.5]
+    },
+    {
+     "source": "M12",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf",
+     "shows": "numbers 8 and 9",
+     "pdf_page": 12
+    }
+   ],
+   "build": [
+    "Block with the corner radii of corner_radii, sides leaning in to a 0.6 mm bevel.",
+    "Black print 0.02 mm thick on the top, letters cut out so that the light shines through.",
+    "Opening in the cover 0.3 mm larger all round."
+   ],
+   "unknown": ["travel", "depth below the cover"],
+   "used_for": ["mixer.phones_2", "mixer.vinyl"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key, left end half round",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover"},
+    "d": {"v": 8.25, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "block at the level of the cover"},
+    "h": {"v": 1.85, "c": "photo", "src": "T434+T429+T419+SIDE2+HD12", "tol": 0.15, "how": "level of its letters, as the key behind it"},
+    "corner_r": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "plain corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.2, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_d": {"v": 8.85, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "opening_corner_radii": [4.42, 0.9, 0.9, 4.42],
+    "corner_radii": [4.12, 0.6, 0.6, 4.12],
+    "top_bevel": {"v": 0.6, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25, "how": "the sides lean in"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the top face; below 0 the part inside the opening",
+    "solids": [
+     {
+      "inset": [[0, -2.0], [0, 1.25], [0.2, 1.65], [0.6, 1.85]],
+      "w": 25.85,
+      "d": 8.25,
+      "r": 4.125,
+      "at": [4.125, 0, 0],
+      "within": {"inset": [[0, -2.0], [0, 1.25], [0.2, 1.65], [0.6, 1.85]], "w": 17.6, "d": 8.25, "r": 0.6}
+     }
+    ],
+    "c": "photo",
+    "src": "HD12+SIDE2",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "grey", "cap_color": "#cacdd2", "photo_color": "#cacdd2", "hole": {"w": 18.2, "d": 8.85}},
+   "material": "plastic",
+   "colour": "#cacdd2",
+   "finish": "satin light grey, dark letters",
+   "detail": ["The only key without a black print. No picture shows it clearly lit."],
+   "printed": "SHIFT in dark letters #1b1a20; no black field",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber or tact switch under the key; not visible"}},
+   "references": [
+    {
+     "source": "HD12",
+     "url": "https://www.hercules.com/wp-content/uploads/2021/11/DJControlMix_HD_12.jpg",
+     "shows": "headphones and SHIFT keys",
+     "found_on": "https://www.hercules.com/en/product/djcontrol-mix/",
+     "crop_px": [3047.1, 1618.0, 3191.1, 1761.3]
+    },
+    {
+     "source": "T399",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748399_800.jpg",
+     "shows": "SHIFT key",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [301.5, 98.2, 450.3, 203.5]
+    },
+    {"source": "M12", "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf", "shows": "number 6", "pdf_page": 12}
+   ],
+   "build": ["Block with one half-round end and a 0.6 mm bevel.", "Print SHIFT on the top.", "Opening in the cover 0.3 mm larger all round."],
+   "unknown": ["travel", "depth below the cover", "whether it has a light"],
+   "used_for": ["mixer.shift"]
+  },
+  {
+   "id": "key_pair",
+   "name": "Round FILTER / BASS key with the Bluetooth light",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.7, "c": "photo", "src": "HD12+SIDE2", "tol": 0.25},
+    "h": {"v": 1.7, "c": "photo", "src": "SIDE2+T409+T434", "tol": 0.3, "how": "edge fitted between 1.5 and 1.85"}
+   },
+   "dims": {
+    "opening_dia": {"v": 8.3, "c": "photo", "src": "HD12+SIDE2", "tol": 0.2, "how": "cut in the cover"},
+    "top_bevel": {"v": 0.5, "c": "photo", "src": "SIDE2", "tol": 0.25, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the top face; below 0 the part inside the opening",
+    "solids": [{"rz": [[0, -2], [3.85, -2], [3.85, 1.2], [3.7, 1.55], [3.35, 1.7], [0, 1.7]], "colour": "#f4f6fa", "glow": 0.4}],
+    "c": "photo",
+    "src": "SIDE2+HD12",
+    "tol": 0.25
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#f4f6fa", "cap_color": "#c4c5cd", "hole_dia": 8.3},
+   "material": "milky translucent plastic",
+   "colour": "#c4c5cd",
+   "finish": "satin, no print",
+   "light": {"colour": "#f4f6fa", "where": "the whole key", "off": "light grey #c4c5cd"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber or tact switch under the key; not visible"}},
+   "references": [
+    {
+     "source": "HD12",
+     "url": "https://www.hercules.com/wp-content/uploads/2021/11/DJControlMix_HD_12.jpg",
+     "shows": "the key in daylight, off",
+     "found_on": "https://www.hercules.com/en/product/djcontrol-mix/",
+     "crop_px": [3109.8, 1980.2, 3201.6, 2071.7]
+    },
+    {
+     "source": "T409",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748409_800.jpg",
+     "shows": "the key behind the knobs",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [559.6, 151.4, 699.9, 227.8]
+    },
+    {
+     "source": "SIDE2",
+     "url": "https://www.hercules.com/wp-content/uploads/2022/12/DJControlMixOrangeEdition_Side2-low.jpg",
+     "shows": "the key",
+     "found_on": "https://www.hercules.com/en-us/hercules-celebrates-the-success-of-djcontrol-mix-by-launching-a-collection-of-new-colors/",
+     "crop_px": [1298.0, 584.2, 1465.3, 722.6]
+    },
+    {"source": "M12", "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf", "shows": "number 11", "pdf_page": 12}
+   ],
+   "build": ["Low cylinder with a soft edge in a round opening."],
+   "unknown": ["travel"],
+   "used_for": ["mixer.filter_bass"]
+  },
+  {
+   "id": "usb_c",
+   "name": "USB type C port",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.0, "c": "photo", "src": "T379+T394", "tol": 0.15, "how": "metal shell; 8.94 by its standard"},
+    "hgt": {"v": 3.17, "c": "photo", "src": "T379+T394", "tol": 0.15, "how": "metal shell; 3.16 by its standard"},
+    "recess": {"v": 0.4, "c": "photo", "src": "T394", "tol": 0.4, "how": "the shell ends just inside the wall"}
+   },
+   "dims": {
+    "recess_w": {"v": 9.7, "c": "photo", "src": "T379+T394", "tol": 0.2, "how": "dark hole, half in the orange tab, half in the white wall"},
+    "recess_h": {"v": 3.8, "c": "photo", "src": "T379+T394", "tol": 0.2, "how": "dark hole, half in the orange tab, half in the white wall"},
+    "inner_w": {"v": 8.34, "c": "3p", "src": "std:usb_c_receptacle", "tol": 0.02, "how": "8.33 on the photo"},
+    "inner_h": {"v": 2.56, "c": "3p", "src": "std:usb_c_receptacle", "tol": 0.02, "how": "2.61 on the photo"},
+    "tongue_w": {"v": 6.7, "c": "3p", "src": "std:usb_c_receptacle", "tol": 0.05, "how": "5.9 at its tip; 6.07 on the photo"},
+    "tongue_h": {"v": 0.7, "c": "3p", "src": "std:usb_c_receptacle", "tol": 0.05},
+    "tongue_behind_front": {"v": 0.35, "c": "3p", "src": "std:usb_c_receptacle", "tol": 0.05},
+    "floor_behind_front": {"v": 4.8, "c": "3p", "src": "std:usb_c_receptacle", "tol": 0.1}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the face of the wall; the port lies behind it",
+    "what": "seen from outside: x along the wall, y down",
+    "solids": [
+     {
+      "xy": [
+       [-4.47, 0.0], [-4.42, -0.41], [-4.26, -0.79], [-4.01, -1.12], [-3.68, -1.37], [-3.3, -1.53], [-2.89, -1.58], [2.89, -1.58], [3.3, -1.53], [3.68, -1.37], [4.01, -1.12],
+       [4.26, -0.79], [4.42, -0.41], [4.47, -0.0], [4.47, 0.0], [4.42, 0.41], [4.26, 0.79], [4.01, 1.12], [3.68, 1.37], [3.3, 1.53], [2.89, 1.58], [-2.89, 1.58],
+       [-3.3, 1.53], [-3.68, 1.37], [-4.01, 1.12], [-4.26, 0.79], [-4.42, 0.41], [-4.47, 0.0]
+      ],
+      "holes": [
+       [
+        [-4.17, 0.0], [-4.13, -0.33], [-4.0, -0.64], [-3.8, -0.91], [-3.53, -1.11], [-3.22, -1.24], [-2.89, -1.28], [2.89, -1.28], [3.22, -1.24], [3.53, -1.11], [3.8, -0.91],
+        [4.0, -0.64], [4.13, -0.33], [4.17, -0.0], [4.17, 0.0], [4.13, 0.33], [4.0, 0.64], [3.8, 0.91], [3.53, 1.11], [3.22, 1.24], [2.89, 1.28], [-2.89, 1.28],
+        [-3.22, 1.24], [-3.53, 1.11], [-3.8, 0.91], [-4.0, 0.64], [-4.13, 0.33], [-4.17, 0.0]
+       ]
+      ],
+      "h": 6.6,
+      "at": [0, 0, -7.0],
+      "metal": true,
+      "colour": "#a9abae"
+     },
+     {
+      "xy": [
+       [-4.2, 0.0], [-4.16, -0.34], [-4.03, -0.65], [-3.82, -0.92], [-3.55, -1.13], [-3.24, -1.26], [-2.9, -1.3], [2.9, -1.3], [3.24, -1.26], [3.55, -1.13], [3.82, -0.92],
+       [4.03, -0.65], [4.16, -0.34], [4.2, -0.0], [4.2, 0.0], [4.16, 0.34], [4.03, 0.65], [3.82, 0.92], [3.55, 1.13], [3.24, 1.26], [2.9, 1.3], [-2.9, 1.3], [-3.24, 1.26],
+       [-3.55, 1.13], [-3.82, 0.92], [-4.03, 0.65], [-4.16, 0.34], [-4.2, 0.0]
+      ],
+      "h": 1.6,
+      "at": [0, 0, -6.8],
+      "colour": "#101012"
+     },
+     {"box": [6.7, 0.7, 4.45], "at": [0, 0, -5.2], "r": 0.2, "colour": "#1a1a1c"},
+     {
+      "xy": [
+       [-6.5, -2.5], [-6.47, -2.76], [-6.37, -3.0], [-6.21, -3.21], [-6.0, -3.37], [-5.76, -3.47], [-5.5, -3.5], [5.5, -3.5], [5.76, -3.47], [6.0, -3.37], [6.21, -3.21],
+       [6.37, -3.0], [6.47, -2.76], [6.5, -2.5], [6.5, 2.5], [6.47, 2.76], [6.37, 3.0], [6.21, 3.21], [6.0, 3.37], [5.76, 3.47], [5.5, 3.5], [-5.5, 3.5], [-5.76, 3.47],
+       [-6.0, 3.37], [-6.21, 3.21], [-6.37, 3.0], [-6.47, 2.76], [-6.5, 2.5]
+      ],
+      "holes": [
+       [
+        [-4.47, 0.0], [-4.42, -0.41], [-4.26, -0.79], [-4.01, -1.12], [-3.68, -1.37], [-3.3, -1.53], [-2.89, -1.58], [2.89, -1.58], [3.3, -1.53], [3.68, -1.37],
+        [4.01, -1.12], [4.26, -0.79], [4.42, -0.41], [4.47, -0.0], [4.47, 0.0], [4.42, 0.41], [4.26, 0.79], [4.01, 1.12], [3.68, 1.37], [3.3, 1.53], [2.89, 1.58],
+        [-2.89, 1.58], [-3.3, 1.53], [-3.68, 1.37], [-4.01, 1.12], [-4.26, 0.79], [-4.42, 0.41], [-4.47, 0.0]
+       ]
+      ],
+      "h": 1,
+      "at": [0, 0, -4],
+      "colour": "#0c0b0d"
+     }
+    ],
+    "c": "photo",
+    "src": "T379+T394+std:usb_c_receptacle",
+    "tol": 0.15
+   },
+   "look": {"type": "socket", "style": "usb_c"},
+   "material": "steel shell, black tongue",
+   "colour": "#a9abae shell, #101012 tongue",
+   "finish": "plated",
+   "detail": ["Only for power: the sound and the control data go over Bluetooth.", "The dark hole round it is 0.35 mm wider than the shell on every side."],
+   "references": [
+    {
+     "source": "T379",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748379_800.jpg",
+     "shows": "port straight on",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "T394",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748394_800.jpg",
+     "shows": "port and orange tab",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "M17",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf",
+     "shows": "drawing of the left end",
+     "pdf_page": 17
+    }
+   ],
+   "build": ["Use the shared USB-C receptacle.", "Dark hole 9.7 x 3.8 mm with half-round ends round it."],
+   "standard_part": "usb_c_receptacle",
+   "used_for": ["left.usb_c"]
+  },
+  {
+   "id": "stand_arm",
+   "name": "Folding stand, white arm",
+   "kind": "other",
+   "count": 2,
+   "size": {
+    "w": {"v": 68.8, "c": "photo", "src": "T374", "tol": 2, "how": "from the pin of the hinge, laid on the desk through the solved camera"},
+    "d": {"v": 3.2, "c": "photo", "src": "T374", "tol": 0.4, "how": "thickness, fitted with the outline of the black end"},
+    "h": {"v": 29.4, "c": "photo", "src": "T374", "tol": 1.5, "how": "end that joins the black part"}
+   },
+   "dims": {"low_end_h": {"v": 18.1, "c": "photo", "src": "T374", "tol": 1.5, "how": "height at the hinge"}},
+   "profile": {
+    "kind": "solids",
+    "what": "arm standing on the desk seen from the side: x from the hinge, height above the desk; the middle of its thickness is 0",
+    "solids": [{"pts": [[0, 0], [64.6, 0], [68.8, 29.4], [0, 18.1]], "d": 3.2, "round": 0.4}],
+    "c": "photo",
+    "src": "T374",
+    "tol": 1.5
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#eceaf0",
+   "finish": "satin white",
+   "detail": [
+    "Two arms hinged at one end; opened to a V they carry a phone or a tablet, folded they lie together with their inner faces: the pin stands in the plane of these faces.",
+    "Limit 1 kg."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 48.7, "c": "photo", "src": "T374", "tol": 2, "how": "angle between the arms as opened in the photo"}},
+   "references": [
+    {
+     "source": "T374",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748374_800.jpg",
+     "shows": "open stand beside the unit",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [0.0, 145.4, 288.1, 437.0]
+    },
+    {
+     "source": "M4",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf",
+     "shows": "drawing of the stand",
+     "pdf_page": 4
+    },
+    {
+     "source": "STAND",
+     "url": "https://cdn.shopify.com/s/files/1/0681/5229/5535/files/1821667.jpg",
+     "shows": "in use and folded",
+     "found_on": "https://digitaldjgear.com/product/hercules-djcontrol-mix-dj-controller-for-smartphones-tablets/"
+    },
+    {
+     "source": "BOX",
+     "url": "https://cdn.shopify.com/s/files/1/0681/5229/5535/files/1821670.jpg",
+     "shows": "the open stand from its other side",
+     "found_on": "https://digitaldjgear.com/product/hercules-djcontrol-mix-dj-controller-for-smartphones-tablets/"
+    }
+   ],
+   "build": ["Pull the outline 3.2 mm across.", "Both arms meet in the hinge barrel (piece stand_hinge)."],
+   "unknown": ["how the two arms interlock in the hinge"],
+   "used_for": ["box.stand_arm_1", "box.stand_arm_2"]
+  },
+  {
+   "id": "stand_hinge",
+   "name": "Folding stand, hinge",
+   "kind": "hinge",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.3, "c": "photo", "src": "T374+T414", "tol": 0.8, "how": "white barrel at the corner"},
+    "h": {"v": 18.1, "c": "photo", "src": "T374", "tol": 1.5, "how": "as high as the low end of the arms"}
+   },
+   "dims": {"pin_dia": {"v": 3.2, "c": "photo", "src": "T374+T414", "tol": 0.6, "how": "round end of the pin seen on the top"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [7.3, 18.1], "bevel": 0.4}, {"rz": [[1.45, 18], [1.65, 18], [1.65, 18.17], [1.45, 18.17], [1.45, 18]], "colour": "#c9c6d0"}],
+    "c": "photo",
+    "src": "T374+T414",
+    "tol": 0.8
+   },
+   "look": {"type": "other"},
+   "material": "plastic",
+   "colour": "#eceaf0",
+   "finish": "satin white",
+   "references": [
+    {
+     "source": "T374",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748374_800.jpg",
+     "shows": "top of the hinge",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [149.0, 202.9, 211.1, 274.0]
+    },
+    {
+     "source": "T414",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748414_800.jpg",
+     "shows": "hinge from the front right",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    }
+   ],
+   "build": ["Upright barrel at the point where the two arms meet, a pin through its middle."],
+   "unknown": ["how the two arms interlock"],
+   "used_for": ["box.stand_hinge"]
+  },
+  {
+   "id": "stand_end",
+   "name": "Folding stand, black end with the hook",
+   "kind": "other",
+   "count": 2,
+   "size": {
+    "w": {"v": 42.4, "c": "photo", "src": "T374", "tol": 1.5, "how": "laid on the desk through the solved camera"},
+    "d": {"v": 3.2, "c": "photo", "src": "T374", "tol": 0.4, "how": "thickness, fitted with the outline"},
+    "h": {"v": 30.2, "c": "photo", "src": "T374", "tol": 1.5, "how": "peak beside the arm"}
+   },
+   "dims": {
+    "notch_w": {"v": 18.0, "c": "photo", "src": "T374", "tol": 2, "how": "gap that holds the edge of the phone"},
+    "notch_floor_h": {"v": 12.0, "c": "photo", "src": "T374", "tol": 1.5},
+    "corner_r": {"v": 9.0, "c": "photo", "src": "T374", "tol": 3, "how": "outer end; the foot corner has 9 to 14, the peak 14"},
+    "small_hole_xz": [87.7, 5.9],
+    "rivet_dia": {"v": 5.0, "c": "photo", "src": "T374", "tol": 0.8, "how": "four white rivets"},
+    "rivets_xz": [[76.5, 17.3], [74.2, 5.5], [98.8, 17.6], [100.1, 6.2]]
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "seen from the side: x from the pin of the hinge, height above the desk; the middle of its thickness is 0",
+    "pts": [
+     [64.6, 0.2], [102.6, -0.0], [104.8, 0.5], [106.6, 1.9], [107.6, 3.9], [107.8, 6.1], [106.9, 11.2], [106.8, 11.8], [106.6, 12.4], [106.4, 13.1], [106.1, 13.7],
+     [102.6, 20.9], [101.6, 22.5], [100.3, 23.8], [98.7, 24.8], [97.0, 25.5], [95.6, 25.9], [94.3, 25.8], [93.2, 25.1], [92.7, 23.8], [92.9, 22.5], [96.8, 14.8],
+     [96.9, 13.9], [96.1, 13.3], [86.8, 11.6], [85.7, 11.6], [84.7, 11.9], [83.7, 12.5], [83.1, 13.4], [74.5, 29.4], [73.9, 30.1], [73.0, 30.6], [72.0, 30.7], [71.1, 30.5],
+     [69.3, 29.6], [68.8, 29.1]
+    ],
+    "solids": [
+     {
+      "pts": [
+       [64.6, 0.2], [102.6, -0.0], [104.8, 0.5], [106.6, 1.9], [107.6, 3.9], [107.8, 6.1], [106.9, 11.2], [106.8, 11.8], [106.6, 12.4], [106.4, 13.1], [106.1, 13.7],
+       [102.6, 20.9], [101.6, 22.5], [100.3, 23.8], [98.7, 24.8], [97.0, 25.5], [95.6, 25.9], [94.3, 25.8], [93.2, 25.1], [92.7, 23.8], [92.9, 22.5], [96.8, 14.8],
+       [96.9, 13.9], [96.1, 13.3], [86.8, 11.6], [85.7, 11.6], [84.7, 11.9], [83.7, 12.5], [83.1, 13.4], [74.5, 29.4], [73.9, 30.1], [73.0, 30.6], [72.0, 30.7], [71.1, 30.5],
+       [69.3, 29.6], [68.8, 29.1]
+      ],
+      "d": 3.2,
+      "round": 0.4
+     },
+     {"cyl": [2.0, 8], "at": [87.7, -4, 5.9], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [5, 4.0], "at": [76.5, -2.0, 17.3], "axis": [0, 1, 0], "bevel": 0.3, "colour": "#eceaf0"},
+     {"cyl": [5, 4.0], "at": [74.2, -2.0, 5.5], "axis": [0, 1, 0], "bevel": 0.3, "colour": "#eceaf0"},
+     {"cyl": [5, 4.0], "at": [98.8, -2.0, 17.6], "axis": [0, 1, 0], "bevel": 0.3, "colour": "#eceaf0"},
+     {"cyl": [5, 4.0], "at": [100.1, -2.0, 6.2], "axis": [0, 1, 0], "bevel": 0.3, "colour": "#eceaf0"}
+    ],
+    "c": "photo",
+    "src": "T374",
+    "tol": 1
+   },
+   "look": {"type": "other"},
+   "material": "plastic with rubber (est)",
+   "colour": "#1d1c20",
+   "finish": "matt black",
+   "detail": ["The outline was fitted on the dark area of the photo: 1866 pixels, 84 off."],
+   "references": [
+    {
+     "source": "T374",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748374_800.jpg",
+     "shows": "black ends of the open stand",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [0.0, 145.4, 288.1, 437.0]
+    },
+    {
+     "source": "T414",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748414_800.jpg",
+     "shows": "phone resting in the hooks",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm"
+    },
+    {
+     "source": "M4",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf",
+     "shows": "drawing of the stand",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Pull the outline 3.2 mm across.", "Four white rivets join it to the arm."],
+   "unknown": ["whether the notch is lined with rubber"],
+   "used_for": ["box.stand_end_1", "box.stand_end_2"]
+  },
+  {
+   "id": "usb_c_plug",
+   "name": "Power cable, USB-C plug",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 23.2, "c": "photo", "src": "SIDE2", "tol": 0.4, "how": "fitted on its front and rear outline where it is plugged in; 24.0 on T374"},
+    "d": {"v": 11.9, "c": "photo", "src": "SIDE2", "tol": 0.4, "how": "the same fit"},
+    "h": {"v": 5.3, "c": "photo", "src": "SIDE2", "tol": 0.3, "how": "the same fit"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.8, "c": "photo", "src": "SIDE2", "tol": 0.3, "how": "the same fit"},
+    "relief_len": {"v": 9.0, "c": "photo", "src": "SIDE2+T374", "tol": 0.6, "how": "8.6 and 9.4"},
+    "relief_dia": {"v": 6.0, "c": "photo", "src": "SIDE2+T374", "tol": 0.3, "how": "over the rings"},
+    "gap_when_plugged_in": {"v": 2.0, "c": "photo", "src": "SIDE2", "tol": 0.3, "how": "between its front and the wall"},
+    "shell_len": {"v": 6.15, "c": "photo", "src": "T374", "tol": 0.8, "how": "laid on the desk through the solved camera"},
+    "shell_w": {"v": 8.25, "c": "est", "src": null, "tol": 0.1, "how": "has to fit the standard opening of 8.34 x 2.56 mm (usb_c_receptacle in the parts library)"},
+    "shell_h": {"v": 2.4, "c": "est", "src": null, "tol": 0.1, "how": "the same"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "contacts toward +x, cord toward -x",
+    "solids": [
+     {"rz": [[0, 0], [2.4, 0], [2.4, 9.1], [3.0, 9.2], [3.0, 9.0], [0, 9.0]], "at": [-20.6, 0, 2.65], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [3.0, 0], [3.0, 1.4], [0, 1.4]], "at": [-20.6, 0, 2.65], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [3.0, 0], [3.0, 1.4], [0, 1.4]], "at": [-18.3, 0, 2.65], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [3.0, 0], [3.0, 1.4], [0, 1.4]], "at": [-16.0, 0, 2.65], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [3.0, 0], [3.0, 1.4], [0, 1.4]], "at": [-13.7, 0, 2.65], "axis": [1, 0, 0]},
+     {"inset": [[0.4, 0], [0, 0.4], [0, 22.7], [0.5, 23.2]], "w": 11.9, "d": 5.3, "r": 1.8, "at": [-11.6, 0, 2.65], "axis": [1, 0, 0]},
+     {"inset": [[0, 0], [0, 6.15]], "w": 8.25, "d": 2.4, "r": 1.2, "at": [11.6, 0, 2.65], "axis": [1, 0, 0], "metal": true, "colour": "#b8babd"},
+     {"inset": [[0, 0], [0, 6]], "w": 7.0, "d": 1.2, "r": 0.4, "at": [11.9, 0, 2.65], "axis": [1, 0, 0], "colour": "#0b0b0d"}
+    ],
+    "c": "photo",
+    "src": "T374",
+    "tol": 1.5
+   },
+   "look": {"type": "other"},
+   "material": "moulded plastic",
+   "colour": "#17161a",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "SIDE2",
+     "url": "https://www.hercules.com/wp-content/uploads/2022/12/DJControlMixOrangeEdition_Side2-low.jpg",
+     "shows": "the same plug in the port, large: body, rings and shell",
+     "found_on": "https://www.hercules.com/en-us/hercules-celebrates-the-success-of-djcontrol-mix-by-launching-a-collection-of-new-colors/",
+     "crop_px": [80.6, 1185.0, 504.4, 1587.8]
+    },
+    {
+     "source": "T374",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748374_800.jpg",
+     "shows": "cables beside the unit",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [173.0, 244.8, 585.3, 600.0]
+    },
+    {
+     "source": "BOX",
+     "url": "https://cdn.shopify.com/s/files/1/0681/5229/5535/files/1821670.jpg",
+     "shows": "plugs and cords",
+     "found_on": "https://digitaldjgear.com/product/hercules-djcontrol-mix-dj-controller-for-smartphones-tablets/"
+    },
+    {
+     "source": "M4",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf",
+     "shows": "list of what is in the box",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Rounded block 23.2 mm long, bend relief with four rings, metal shell at the front.", "Plugged in, the block stands 2.0 mm off the wall of the unit."],
+   "used_for": ["box.usb_c_plug"]
+  },
+  {
+   "id": "usb_a_plug",
+   "name": "Power cable, USB-A plug",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 32.8, "c": "photo", "src": "T374", "tol": 1.5, "how": "length of the body without bend relief and contacts, laid on the desk through the solved camera"},
+    "d": {"v": 14.0, "c": "photo", "src": "T374", "tol": 1.0, "how": "width, laid on the desk through the solved camera"},
+    "h": {"v": 8.0, "c": "est", "src": null, "tol": 1.5, "how": "usual thickness of such a plug; the lit side face on the photo is about that high"}
+   },
+   "dims": {
+    "neck_w": {"v": 10.9, "c": "photo", "src": "T374", "tol": 1.0, "how": "laid on the desk through the solved camera"},
+    "shoulder_x": [-9.4, -7.2],
+    "relief_len": {"v": 6.2, "c": "photo", "src": "T374", "tol": 1.0, "how": "laid on the desk through the solved camera"},
+    "relief_dia": {"v": 6.6, "c": "photo", "src": "T374", "tol": 0.8, "how": "laid on the desk through the solved camera"},
+    "shell_len": {"v": 12.3, "c": "photo", "src": "T374", "tol": 1.0, "how": "laid on the desk through the solved camera"},
+    "shell_w": {"v": 11.5, "c": "photo", "src": "T374", "tol": 0.6, "how": "the standard shell is 12.0: the photo is right within 4 %; 12.0 is used"},
+    "shell_h": {"v": 4.5, "c": "est", "src": null, "tol": 0.2, "how": "has to fit the standard opening of 5.12 mm (usb_a_receptacle in the parts library)"},
+    "shell_holes": {"v": 2.3, "c": "photo", "src": "T374", "tol": 0.5, "how": "laid on the desk through the solved camera"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "contacts toward +x, cord toward -x",
+    "solids": [
+     {"rz": [[0, 0], [2.7, 0], [2.7, 5.1], [3.3, 5.2], [3.3, 6.2], [0, 6.2]], "at": [-22.8, 0, 4], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [3.3, 0], [3.3, 1.8], [0, 1.8]], "at": [-22.8, 0, 4], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [3.3, 0], [3.3, 1.8], [0, 1.8]], "at": [-20.2, 0, 4], "axis": [1, 0, 0]},
+     {"xy": [[-16.6, -5.45], [-9.4, -5.45], [-7.2, -7], [16, -7], [16, 7], [-7.2, 7], [-9.4, 5.45], [-16.6, 5.45]], "h": 8, "round": 0.8},
+     {"inset": [[0, 0], [0, 12.3]], "w": 12.0, "d": 4.5, "r": 0.4, "at": [16, 0, 4], "axis": [1, 0, 0], "metal": true, "colour": "#b8babd"},
+     {"inset": [[0, 0], [0, 12]], "w": 11.0, "d": 1.9, "r": 0.2, "at": [17.5, 0, 4.8], "axis": [1, 0, 0], "cut": true},
+     {"box": [2.3, 2.3, 3], "at": [21.2, -3, 5.8], "cut": true},
+     {"box": [2.3, 2.3, 3], "at": [21.2, 3, 5.8], "cut": true},
+     {"inset": [[0, 0], [0, 11.8]], "w": 11.0, "d": 1.8, "r": 0.2, "at": [16, 0, 3.0], "axis": [1, 0, 0], "colour": "#e4e2dc"}
+    ],
+    "c": "photo",
+    "src": "T374",
+    "tol": 1.5
+   },
+   "look": {"type": "other"},
+   "material": "moulded plastic",
+   "colour": "#17161a",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "T374",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748374_800.jpg",
+     "shows": "cables beside the unit",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [173.0, 244.8, 585.3, 600.0]
+    },
+    {
+     "source": "BOX",
+     "url": "https://cdn.shopify.com/s/files/1/0681/5229/5535/files/1821670.jpg",
+     "shows": "plugs and cords",
+     "found_on": "https://digitaldjgear.com/product/hercules-djcontrol-mix-dj-controller-for-smartphones-tablets/"
+    },
+    {
+     "source": "M4",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf",
+     "shows": "list of what is in the box",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Rounded block with a narrower neck, sloped shoulders between them, metal shell with two square holes at the front."],
+   "used_for": ["box.usb_a_plug"]
+  },
+  {
+   "id": "mini_plug",
+   "name": "Splitter cable, 3.5 mm stereo plug",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.7, "c": "photo", "src": "T374", "tol": 1.5, "how": "length of the body without bend relief and contacts, laid on the desk through the solved camera"},
+    "d": {"v": 9.8, "c": "photo", "src": "T374", "tol": 1.0, "how": "width, laid on the desk through the solved camera"},
+    "h": {"v": 7.8, "c": "est", "src": null, "tol": 1.5, "how": "flat grip, as high as its front collar is wide"}
+   },
+   "dims": {
+    "relief_len": {"v": 14.0, "c": "photo", "src": "T374", "tol": 1.0, "how": "laid on the desk through the solved camera"},
+    "relief_dia": [4.2, 6.2],
+    "collar_dia": {"v": 7.5, "c": "photo", "src": "T374", "tol": 0.6, "how": "laid on the desk through the solved camera"},
+    "pin_len": {"v": 14.7, "c": "photo", "src": "T374", "tol": 1.0, "how": "laid on the desk through the solved camera"},
+    "pin_dia": {"v": 3.5, "c": "est", "src": null, "tol": 0.1, "how": "has to fit the 3.5 mm sockets of phones and headphones"},
+    "pin_rings": {"v": 2.0, "c": "photo", "src": "T374", "tol": 0, "how": "two dark rings, 8.8 and 5.6 mm behind the tip"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "contacts toward +x, cord toward -x",
+    "solids": [
+     {"rz": [[0, 0], [1.5, 0], [2.25, 10.4], [2.85, 10.5], [3.1, 14], [0, 14]], "at": [-22.9, 0, 3.9], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [2.1, 0], [2.2, 1.4], [0, 1.4]], "at": [-22.9, 0, 3.9], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [2.25, 0], [2.35, 1.4], [0, 1.4]], "at": [-20.8, 0, 3.9], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [2.4, 0], [2.5, 1.4], [0, 1.4]], "at": [-18.7, 0, 3.9], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [2.55, 0], [2.65, 1.4], [0, 1.4]], "at": [-16.6, 0, 3.9], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [2.7, 0], [2.8, 1.4], [0, 1.4]], "at": [-14.5, 0, 3.9], "axis": [1, 0, 0]},
+     {"xy": [[-11.6, -3], [-6.9, -4.9], [4.7, -4.9], [4.7, 4.9], [-6.9, 4.9], [-11.6, 3]], "h": 7.6, "at": [0, 0, 0.1], "round": 1.2},
+     {"cyl": [7.5, 4.9], "bevel": 0.3, "at": [4.5, 0, 3.9], "axis": [1, 0, 0]},
+     {
+      "rz": [[0, 0], [1.95, 0], [1.95, 0.9], [1.75, 0.9], [1.75, 12.0], [1.25, 12.9], [1.25, 13.4], [1.65, 13.9], [0.9, 14.5], [0, 14.7]],
+      "at": [9.4, 0, 3.9],
+      "axis": [1, 0, 0],
+      "metal": true,
+      "colour": "#c4c1ba"
+     },
+     {"cyl": [3.56, 0.6], "at": [15.0, 0, 3.9], "axis": [1, 0, 0], "colour": "#101012"},
+     {"cyl": [3.56, 0.6], "at": [18.1, 0, 3.9], "axis": [1, 0, 0], "colour": "#101012"}
+    ],
+    "c": "photo",
+    "src": "T374",
+    "tol": 1.5
+   },
+   "look": {"type": "other"},
+   "material": "moulded plastic",
+   "colour": "#17161a",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "T374",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748374_800.jpg",
+     "shows": "splitter cable",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [388.8, 355.6, 647.6, 599.9]
+    },
+    {
+     "source": "M22",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf",
+     "shows": "drawing: which plug goes where",
+     "pdf_page": 22
+    },
+    {
+     "source": "BOX",
+     "url": "https://cdn.shopify.com/s/files/1/0681/5229/5535/files/1821670.jpg",
+     "shows": "plugs and cords",
+     "found_on": "https://digitaldjgear.com/product/hercules-djcontrol-mix-dj-controller-for-smartphones-tablets/"
+    }
+   ],
+   "build": ["Flat grip with sloped shoulders and a round collar in front of it.", "Plug pin with two dark rings: three contacts.", "Two cords leave the ribbed relief."],
+   "used_for": ["box.mini_plug"]
+  },
+  {
+   "id": "split_socket_green",
+   "name": "Splitter cable, green headphones socket",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 25.4, "c": "photo", "src": "T374", "tol": 1.5, "how": "length of the body without bend relief and contacts, laid on the desk through the solved camera"},
+    "d": {"v": 11.6, "c": "photo", "src": "T374", "tol": 0.6, "how": "width, laid on the desk through the solved camera"},
+    "h": {"v": 11.6, "c": "est", "src": null, "tol": 1.5, "how": "round body, as high as it is wide"}
+   },
+   "dims": {
+    "relief_len": {"v": 14.6, "c": "photo", "src": "T374", "tol": 1.0, "how": "laid on the desk through the solved camera"},
+    "relief_dia": [5.0, 7.7],
+    "nose_dia": {"v": 8.1, "c": "photo", "src": "T374", "tol": 0.6, "how": "laid on the desk through the solved camera"},
+    "nose_len": {"v": 3.2, "c": "photo", "src": "T374", "tol": 1.0, "how": "laid on the desk through the solved camera"},
+    "hole_dia": {"v": 3.6, "c": "photo", "src": "T374", "tol": 0.3, "how": "dark hole; takes a 3.5 mm plug"},
+    "ring_line": {"v": 2.4, "c": "photo", "src": "T374", "tol": 0.6, "how": "laid on the desk through the solved camera"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "contacts toward +x, cord toward -x",
+    "solids": [
+     {"rz": [[0, 0], [1.9, 0], [2.871, 10.4], [3.471, 10.5], [3.85, 14.6], [0, 14.6]], "at": [-28.2, 0, 5.8], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [2.5, 0], [2.629, 1.4], [0, 1.4]], "at": [-28.2, 0, 5.8], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [2.694, 0], [2.824, 1.4], [0, 1.4]], "at": [-26.1, 0, 5.8], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [2.888, 0], [3.018, 1.4], [0, 1.4]], "at": [-24.0, 0, 5.8], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [3.083, 0], [3.212, 1.4], [0, 1.4]], "at": [-21.9, 0, 5.8], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [3.277, 0], [3.406, 1.4], [0, 1.4]], "at": [-19.8, 0, 5.8], "axis": [1, 0, 0]},
+     {
+      "rz": [[0, 0], [3.85, 0], [5.8, 1.6], [5.8, 21.8], [5.6, 21.9], [5.6, 22.2], [5.8, 22.3], [5.8, 24.7], [5.1, 25.4], [0, 25.4]],
+      "at": [-13.6, 0, 5.8],
+      "axis": [1, 0, 0]
+     },
+     {"rz": [[0, 0], [4.05, 0], [4.05, 2.9], [3.7, 3.2], [0, 3.2]], "at": [11.8, 0, 5.8], "axis": [1, 0, 0], "metal": true, "colour": "#c4c1ba"},
+     {"cyl": [3.6, 8], "at": [7.2, 0, 5.8], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [3.6, 0.5], "at": [7.2, 0, 5.8], "axis": [1, 0, 0], "colour": "#0b0b0d"}
+    ],
+    "c": "photo",
+    "src": "T374",
+    "tol": 1.5
+   },
+   "look": {"type": "other"},
+   "material": "moulded plastic",
+   "colour": "#056c58",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "T374",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748374_800.jpg",
+     "shows": "splitter cable",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [388.8, 355.6, 647.6, 599.9]
+    },
+    {
+     "source": "M22",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf",
+     "shows": "drawing: which plug goes where",
+     "pdf_page": 22
+    },
+    {
+     "source": "BOX",
+     "url": "https://cdn.shopify.com/s/files/1/0681/5229/5535/files/1821670.jpg",
+     "shows": "plugs and cords",
+     "found_on": "https://digitaldjgear.com/product/hercules-djcontrol-mix-dj-controller-for-smartphones-tablets/"
+    }
+   ],
+   "build": ["Round body, a metal nose with a 3.5 mm hole at the front, ribbed relief at the cord."],
+   "used_for": ["box.split_socket_green"]
+  },
+  {
+   "id": "split_socket_black",
+   "name": "Splitter cable, black speaker socket",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 25.4, "c": "photo", "src": "T374", "tol": 1.5, "how": "length of the body without bend relief and contacts, laid on the desk through the solved camera"},
+    "d": {"v": 11.6, "c": "photo", "src": "T374", "tol": 0.6, "how": "width, laid on the desk through the solved camera"},
+    "h": {"v": 11.6, "c": "est", "src": null, "tol": 1.5, "how": "round body, as high as it is wide"}
+   },
+   "dims": {
+    "relief_len": {"v": 14.6, "c": "photo", "src": "T374", "tol": 1.0, "how": "laid on the desk through the solved camera"},
+    "relief_dia": [5.0, 7.7],
+    "nose_dia": {"v": 8.1, "c": "photo", "src": "T374", "tol": 0.6, "how": "laid on the desk through the solved camera"},
+    "nose_len": {"v": 3.2, "c": "photo", "src": "T374", "tol": 1.0, "how": "laid on the desk through the solved camera"},
+    "hole_dia": {"v": 3.6, "c": "photo", "src": "T374", "tol": 0.3, "how": "dark hole; takes a 3.5 mm plug"},
+    "ring_line": {"v": 2.4, "c": "photo", "src": "T374", "tol": 0.6, "how": "laid on the desk through the solved camera"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "contacts toward +x, cord toward -x",
+    "solids": [
+     {"rz": [[0, 0], [1.9, 0], [2.871, 10.4], [3.471, 10.5], [3.85, 14.6], [0, 14.6]], "at": [-28.2, 0, 5.8], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [2.5, 0], [2.629, 1.4], [0, 1.4]], "at": [-28.2, 0, 5.8], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [2.694, 0], [2.824, 1.4], [0, 1.4]], "at": [-26.1, 0, 5.8], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [2.888, 0], [3.018, 1.4], [0, 1.4]], "at": [-24.0, 0, 5.8], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [3.083, 0], [3.212, 1.4], [0, 1.4]], "at": [-21.9, 0, 5.8], "axis": [1, 0, 0]},
+     {"rz": [[0, 0], [3.277, 0], [3.406, 1.4], [0, 1.4]], "at": [-19.8, 0, 5.8], "axis": [1, 0, 0]},
+     {
+      "rz": [[0, 0], [3.85, 0], [5.8, 1.6], [5.8, 21.8], [5.6, 21.9], [5.6, 22.2], [5.8, 22.3], [5.8, 24.7], [5.1, 25.4], [0, 25.4]],
+      "at": [-13.6, 0, 5.8],
+      "axis": [1, 0, 0]
+     },
+     {"rz": [[0, 0], [4.05, 0], [4.05, 2.9], [3.7, 3.2], [0, 3.2]], "at": [11.8, 0, 5.8], "axis": [1, 0, 0], "metal": true, "colour": "#c4c1ba"},
+     {"cyl": [3.6, 8], "at": [7.2, 0, 5.8], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [3.6, 0.5], "at": [7.2, 0, 5.8], "axis": [1, 0, 0], "colour": "#0b0b0d"}
+    ],
+    "c": "photo",
+    "src": "T374",
+    "tol": 1.5
+   },
+   "look": {"type": "other"},
+   "material": "moulded plastic",
+   "colour": "#17161a",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "T374",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748374_800.jpg",
+     "shows": "splitter cable",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [388.8, 355.6, 647.6, 599.9]
+    },
+    {
+     "source": "M22",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf",
+     "shows": "drawing: which plug goes where",
+     "pdf_page": 22
+    },
+    {
+     "source": "BOX",
+     "url": "https://cdn.shopify.com/s/files/1/0681/5229/5535/files/1821670.jpg",
+     "shows": "plugs and cords",
+     "found_on": "https://digitaldjgear.com/product/hercules-djcontrol-mix-dj-controller-for-smartphones-tablets/"
+    }
+   ],
+   "build": ["The same body in black."],
+   "used_for": ["box.split_socket_black"]
+  },
+  {
+   "id": "usb_cord",
+   "name": "Power cable, cord",
+   "kind": "cable",
+   "count": 1,
+   "size": {"dia": {"v": 3.25, "c": "photo", "src": "SIDE2", "tol": 0.2, "how": "thickness of the cord beside the plugged-in unit; 3.6 on the smaller T374"}},
+   "dims": {
+    "length": {"v": 1130.0, "c": "photo", "src": "T374", "tol": 60, "how": "followed through its three and a half turns; not stated by the maker"},
+    "coil_dia": {"v": 105.0, "c": "photo", "src": "T374", "tol": 6, "how": "outside of the coil as it lies in the photo"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "the desk; the point is x 200, y 160 of the top view",
+    "solids": [
+     {
+      "path": [
+       [-50.1, 48.4, 2.6], [-50.0, 47.8, 2.3], [-49.9, 46.8, 1.9], [-50.0, 44.5, 1.6], [-50.6, 40.2, 1.6], [-51.4, 34.6, 1.6], [-52.2, 28.9, 1.6], [-52.8, 23.3, 1.6],
+       [-53.3, 17.6, 1.6], [-53.6, 12.1, 1.6], [-53.8, 6.8, 1.6], [-53.8, 1.7, 1.6], [-53.5, -3.4, 1.6], [-52.8, -8.4, 1.6], [-51.7, -13.3, 1.6], [-50.2, -18.1, 1.6],
+       [-48.3, -23.0, 1.6], [-46.1, -27.8, 1.6], [-43.6, -32.2, 1.6], [-40.9, -35.9, 1.6], [-37.9, -39.2, 1.6], [-34.7, -42.1, 1.6], [-31.3, -44.7, 1.6], [-27.7, -46.9, 1.6],
+       [-24.1, -48.9, 1.6], [-20.6, -50.9, 1.6], [-17.1, -52.8, 1.6], [-13.7, -54.2, 1.6], [-10.4, -55.1, 1.6], [-7.1, -55.6, 1.6], [-3.6, -55.8, 1.6], [0.1, -55.7, 1.6],
+       [4.0, -55.2, 1.6], [7.9, -54.5, 1.6], [11.9, -53.5, 1.6], [16.0, -52.2, 1.6], [20.0, -50.6, 1.6], [23.9, -48.5, 1.6], [27.7, -46.1, 1.6], [31.3, -43.3, 1.6],
+       [34.6, -40.1, 1.6], [37.6, -36.6, 1.6], [40.2, -33.0, 1.6], [42.5, -29.3, 1.6], [44.4, -25.5, 1.6], [46.0, -21.4, 1.6], [47.3, -17.0, 1.6], [48.3, -12.3, 1.6],
+       [48.8, -7.5, 1.6], [48.8, -2.6, 1.6], [48.3, 2.5, 1.6], [47.5, 7.3, 1.6], [46.3, 11.7, 1.6], [44.8, 15.8, 1.6], [42.9, 19.9, 1.6], [40.5, 24.1, 1.6],
+       [37.8, 28.3, 1.6], [34.9, 32.3, 1.6], [32.0, 36.0, 1.6], [29.0, 39.5, 1.6], [26.0, 42.5, 1.6], [23.1, 44.8, 1.6], [20.3, 46.5, 1.6], [17.2, 47.9, 1.6],
+       [13.8, 49.1, 1.6], [10.1, 50.0, 1.6], [6.3, 50.7, 1.6], [2.4, 51.2, 1.6], [-1.7, 51.5, 1.6], [-5.8, 51.4, 1.6], [-9.9, 50.7, 1.6], [-14.0, 49.6, 1.6],
+       [-17.9, 48.2, 1.6], [-21.5, 46.4, 1.6], [-25.0, 44.3, 1.6], [-28.3, 41.9, 1.6], [-31.4, 39.1, 1.6], [-34.4, 36.1, 1.6], [-37.2, 32.7, 1.6], [-39.8, 29.0, 1.6],
+       [-42.2, 25.1, 1.6], [-44.4, 21.0, 1.6], [-46.3, 16.7, 1.6], [-48.0, 12.2, 1.6], [-49.2, 7.8, 1.6], [-49.9, 3.8, 1.6], [-50.3, -0.2, 1.6], [-50.2, -4.1, 1.6],
+       [-49.7, -8.2, 1.6], [-48.8, -12.4, 1.6], [-47.6, -16.4, 1.6], [-46.1, -20.3, 1.6], [-44.3, -24.1, 1.6], [-42.1, -27.7, 1.6], [-39.5, -31.3, 1.6], [-36.6, -34.7, 1.6],
+       [-33.4, -37.9, 1.6], [-30.0, -40.9, 1.6], [-26.4, -43.7, 1.5], [-22.7, -46.0, 1.6], [-19.1, -47.8, 2.1], [-15.5, -49.1, 2.8], [-11.8, -50.2, 3.3], [-8.1, -51.1, 3.4],
+       [-4.4, -51.6, 3.4], [-0.3, -51.7, 3.3], [4.3, -51.2, 3.3], [9.1, -50.3, 3.3], [13.9, -48.9, 3.3], [18.6, -47.0, 3.3], [23.2, -44.6, 3.3], [27.5, -41.8, 3.3],
+       [31.5, -38.5, 3.3], [35.2, -34.8, 3.3], [38.3, -31.0, 3.3], [40.7, -27.3, 3.3], [42.6, -23.4, 3.3], [44.0, -19.4, 3.3], [45.1, -15.0, 3.3], [45.9, -10.5, 3.3],
+       [46.1, -6.1, 3.3], [45.7, -2.1, 3.3], [44.7, 1.7, 3.3], [43.4, 5.7, 3.3], [41.7, 10.1, 3.3], [39.7, 14.6, 3.3], [37.4, 19.0, 3.3], [34.7, 23.3, 3.3],
+       [31.7, 27.5, 3.3], [28.7, 31.3, 3.3], [25.8, 34.5, 3.3], [22.8, 37.4, 3.3], [19.8, 40.0, 3.3], [16.9, 42.5, 3.3], [13.9, 44.8, 3.3], [10.8, 46.6, 3.3],
+       [7.5, 47.9, 3.3], [4.1, 48.8, 3.3], [0.6, 49.3, 3.3], [-2.8, 49.5, 3.3], [-6.3, 49.3, 3.3], [-9.7, 48.7, 3.3], [-13.2, 47.7, 3.3], [-16.6, 46.3, 3.3],
+       [-19.8, 44.6, 3.3], [-22.6, 42.8, 3.3], [-25.2, 40.7, 3.3], [-27.7, 38.3, 3.3], [-30.2, 35.4, 3.3], [-32.6, 32.1, 3.3], [-34.9, 28.7, 3.3], [-37.0, 25.4, 3.3],
+       [-39.1, 21.9, 3.3], [-40.9, 18.3, 3.3], [-42.6, 14.3, 3.3], [-44.2, 10.1, 3.3], [-45.4, 5.9, 3.3], [-46.2, 1.8, 3.3], [-46.6, -2.2, 3.3], [-46.5, -6.3, 3.3],
+       [-46.0, -10.5, 3.3], [-45.0, -14.8, 3.3], [-43.6, -18.9, 3.3], [-41.7, -22.8, 3.3], [-39.3, -26.6, 3.3], [-36.4, -30.2, 3.3], [-33.0, -33.7, 3.2], [-29.0, -37.0, 3.2],
+       [-24.8, -39.9, 3.3], [-20.2, -42.4, 3.8], [-15.3, -44.5, 4.4], [-10.6, -46.1, 4.9], [-6.5, -47.2, 5.0], [-2.6, -47.9, 5.0], [1.4, -47.9, 4.9], [5.9, -47.3, 4.9],
+       [10.6, -46.1, 4.9], [15.1, -44.4, 4.9], [19.4, -42.2, 4.9], [23.5, -39.6, 4.9], [27.3, -36.7, 4.9], [30.8, -33.4, 4.9], [33.9, -29.7, 4.9], [36.5, -26.2, 4.9],
+       [38.4, -23.0, 4.9], [39.7, -19.9, 4.9], [40.6, -16.6, 4.9], [41.3, -12.9, 4.9], [41.7, -8.9, 4.9], [41.6, -4.8, 4.9], [41.0, -0.7, 4.9], [40.0, 3.5, 4.9],
+       [38.5, 7.7, 4.9], [36.6, 12.0, 4.9], [34.3, 16.4, 4.9], [31.6, 20.6, 4.9], [28.5, 24.8, 4.9], [25.2, 28.8, 4.9], [21.8, 32.5, 4.9], [18.5, 35.7, 4.9],
+       [15.3, 38.5, 4.9], [12.0, 40.9, 4.9], [8.6, 42.8, 4.9], [5.3, 44.3, 4.9], [1.9, 45.3, 4.9], [-1.4, 45.8, 4.9], [-4.7, 45.9, 4.9], [-8.0, 45.5, 4.9],
+       [-11.2, 44.7, 4.9], [-14.4, 43.5, 4.9], [-17.4, 41.9, 4.9], [-20.3, 40.1, 4.9], [-23.1, 37.9, 4.9], [-25.8, 35.4, 4.9], [-28.6, 32.3, 4.9], [-31.3, 28.9, 4.9],
+       [-33.7, 25.3, 4.9], [-35.7, 21.8, 4.9], [-37.5, 18.2, 4.9], [-39.0, 14.5, 4.9], [-40.4, 10.7, 4.9], [-41.5, 6.9, 4.9], [-42.3, 2.9, 4.9], [-42.7, -1.3, 4.9],
+       [-42.6, -5.7, 4.9], [-42.2, -10.0, 4.9], [-41.3, -14.1, 4.9], [-40.0, -18.2, 4.9], [-38.3, -22.0, 4.9], [-36.0, -25.6, 4.9], [-33.3, -28.9, 4.9], [-30.3, -31.9, 4.9],
+       [-27.0, -34.5, 4.9], [-23.4, -36.6, 4.9], [-19.8, -38.6, 4.9], [-16.3, -40.4, 4.9], [-12.7, -41.9, 4.9], [-9.1, -43.1, 4.9], [-5.5, -44.0, 4.9], [-1.9, -44.5, 4.9],
+       [1.8, -44.6, 4.9], [5.7, -44.2, 4.9], [9.7, -43.3, 4.9], [13.7, -42.1, 4.9], [17.8, -40.4, 5.0], [22.0, -38.4, 5.0], [26.0, -36.0, 4.9], [29.9, -33.4, 4.4],
+       [33.6, -30.6, 3.8], [36.9, -27.4, 3.3], [39.8, -23.8, 3.2], [42.4, -19.8, 3.2], [44.6, -15.8, 3.3], [46.4, -11.8, 3.4], [47.8, -7.7, 3.4], [49.0, -3.8, 3.3],
+       [49.8, -0.2, 2.8], [50.4, 3.2, 2.1], [50.8, 7.0, 1.6], [51.1, 11.6, 1.5], [51.3, 16.5, 1.6], [51.4, 21.0, 1.6], [51.5, 25.0, 1.6], [51.6, 28.6, 1.5],
+       [51.6, 31.5, 1.6], [51.5, 33.3, 2.2], [51.4, 34.4, 3.0], [51.3, 35, 3.6]
+      ],
+      "dia": 3.25
+     }
+    ],
+    "c": "photo",
+    "src": "T374",
+    "tol": 3
+   },
+   "look": {"type": "other"},
+   "material": "soft plastic",
+   "colour": "#17161a",
+   "finish": "matt black",
+   "detail": ["On the photo a thin black tie holds the coil together; it is packing and was left out."],
+   "references": [
+    {
+     "source": "SIDE2",
+     "url": "https://www.hercules.com/wp-content/uploads/2022/12/DJControlMixOrangeEdition_Side2-low.jpg",
+     "shows": "the same plug in the port, large: body, rings and shell",
+     "found_on": "https://www.hercules.com/en-us/hercules-celebrates-the-success-of-djcontrol-mix-by-launching-a-collection-of-new-colors/",
+     "crop_px": [80.6, 1185.0, 504.4, 1587.8]
+    },
+    {
+     "source": "T374",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748374_800.jpg",
+     "shows": "cables beside the unit",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [173.0, 244.8, 585.3, 600.0]
+    },
+    {
+     "source": "BOX",
+     "url": "https://cdn.shopify.com/s/files/1/0681/5229/5535/files/1821670.jpg",
+     "shows": "plugs and cords",
+     "found_on": "https://digitaldjgear.com/product/hercules-djcontrol-mix-dj-controller-for-smartphones-tablets/"
+    },
+    {
+     "source": "M4",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf",
+     "shows": "list of what is in the box",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Round cord along the path, from the USB-C plug to the USB-A plug. It can lie in any shape."],
+   "used_for": ["box.usb_cord"]
+  },
+  {
+   "id": "splitter_cord",
+   "name": "Splitter cable, two cords",
+   "kind": "cable",
+   "count": 1,
+   "size": {"dia": {"v": 1.7, "c": "photo", "src": "T374", "tol": 0.4, "how": "thickness of one cord, laid on the desk through the solved camera"}},
+   "dims": {"length": {"v": 120.0, "c": "photo", "src": "T374", "tol": 12, "how": "from the plug to a socket: 128 to the green one, 109 to the black one"}},
+   "profile": {
+    "kind": "solids",
+    "base": "the desk; the point is x 305, y 150 of the top view",
+    "solids": [
+     {
+      "path": [
+       [-24.0, -5.6, 3.4], [-24.6, -6.5, 2.7], [-25.4, -7.8, 1.9], [-25.6, -9.3, 1.2], [-24.8, -11.1, 1.0], [-23.3, -13.1, 1.1], [-21.5, -15.4, 1.2], [-19.5, -18.0, 1.2],
+       [-17.3, -20.9, 1.2], [-14.7, -23.5, 1.2], [-11.6, -25.9, 1.2], [-8.2, -28.0, 1.2], [-4.8, -29.9, 1.2], [-1.5, -31.5, 1.2], [1.8, -32.8, 1.2], [5.0, -33.6, 1.2],
+       [8.1, -33.8, 1.2], [11.1, -33.6, 1.2], [13.9, -32.8, 1.2], [16.4, -31.5, 1.2], [18.6, -29.7, 1.2], [20.5, -27.6, 1.2], [22.2, -25.4, 1.2], [23.6, -22.9, 1.2],
+       [24.8, -20.0, 1.2], [25.9, -16.6, 1.2], [26.8, -12.9, 1.2], [27.6, -9.1, 1.2], [28.2, -5.5, 1.2], [28.6, -1.9, 1.2], [28.8, 1.8, 1.2], [28.7, 5.5, 1.2],
+       [28.5, 9.3, 1.2], [27.9, 13.0, 1.2], [27.1, 16.7, 1.2], [25.9, 20.3, 1.2], [24.6, 23.5, 1.2], [22.9, 26.1, 1.2], [21.0, 28.3, 1.2], [19.3, 30.5, 1.2],
+       [17.8, 33.2, 1.1], [16.5, 35.9, 0.9], [15.4, 38.1, 1.2], [14.6, 39.4, 2.3], [14.0, 40.1, 3.9], [13.6, 40.6, 5]
+      ],
+      "dia": 1.7
+     },
+     {
+      "path": [
+       [-23.6, -5.4, 3.4], [-24.2, -6.0, 2.7], [-25.0, -7.0, 1.9], [-25.1, -8.2, 1.2], [-24.2, -9.8, 1.0], [-22.7, -11.6, 1.1], [-20.7, -13.7, 1.2], [-18.3, -16.2, 1.2],
+       [-15.5, -18.9, 1.2], [-12.6, -21.3, 1.2], [-9.6, -23.2, 1.2], [-6.4, -24.8, 1.2], [-3.2, -26.1, 1.2], [0.0, -27.0, 1.2], [3.3, -27.5, 1.2], [6.4, -27.6, 1.2],
+       [9.4, -27.1, 1.2], [12.3, -26.1, 1.2], [15.0, -24.7, 1.2], [17.6, -23.0, 1.2], [19.9, -20.8, 1.2], [22.0, -18.5, 1.2], [23.7, -16.0, 1.2], [25.0, -13.3, 1.2],
+       [26.0, -10.2, 1.2], [26.6, -6.7, 1.2], [26.8, -2.9, 1.2], [26.8, 1.0, 1.2], [26.6, 5.0, 1.2], [26.1, 9.0, 1.2], [25.6, 12.9, 1.2], [25.1, 16.5, 1.2],
+       [24.5, 19.9, 1.2], [23.9, 23.2, 1.2], [23.3, 26.5, 1.1], [22.7, 29.6, 0.9], [22.2, 32.1, 1.2], [21.7, 33.7, 2.3], [21.3, 34.7, 3.9], [21.0, 35.3, 5]
+      ],
+      "dia": 1.7
+     }
+    ],
+    "c": "photo",
+    "src": "T374",
+    "tol": 3
+   },
+   "look": {"type": "other"},
+   "material": "soft plastic",
+   "colour": "#17161a",
+   "finish": "matt black",
+   "references": [
+    {
+     "source": "T374",
+     "url": "https://images.static-thomann.de/pics/bdb/_53/530491/16748374_800.jpg",
+     "shows": "splitter cable",
+     "found_on": "https://www.thomannmusic.com/hercules_djcontrol_mix.htm",
+     "crop_px": [388.8, 355.6, 647.6, 599.9]
+    },
+    {
+     "source": "M22",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Mix/User_Manuals/DJControl_Mix_user_manual_EN.pdf",
+     "shows": "drawing: which plug goes where",
+     "pdf_page": 22
+    },
+    {
+     "source": "BOX",
+     "url": "https://cdn.shopify.com/s/files/1/0681/5229/5535/files/1821670.jpg",
+     "shows": "plugs and cords",
+     "found_on": "https://digitaldjgear.com/product/hercules-djcontrol-mix-dj-controller-for-smartphones-tablets/"
+    }
+   ],
+   "build": ["Two thin round cords from the 3.5 mm plug to the two sockets. They can lie in any shape."],
+   "used_for": ["box.splitter_cord"]
+  }
+ ]
+}

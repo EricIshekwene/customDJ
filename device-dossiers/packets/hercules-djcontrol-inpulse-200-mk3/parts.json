@@ -1,0 +1,3514 @@
+{
+ "schema": "parts/2.0",
+ "id": "hercules-djcontrol-inpulse-200-mk3",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "shell",
+   "name": "Shell: walls and deck face, one moulding",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 320.0, "c": "pub", "src": "SHOP", "how": "320.3 +-0.3 measured on four pictures"},
+    "d": {"v": 194.9, "c": "photo", "src": "FLAT+HIGH+RIGHT+LEFT", "tol": 0.4, "how": "base, rear to front"},
+    "h": {"v": 24.6, "c": "photo", "src": "FRONT+REAR", "tol": 0.3, "how": "desk to the top face - gap between desk and base"}
+   },
+   "dims": {
+    "lean_ends": {
+     "v": 1.2,
+     "c": "photo",
+     "src": "HIGH+RIGHT+LEFT",
+     "tol": 0.6,
+     "how": "each end leans out by this much from the top edge to the base; the pictures scatter by 0.8 to either side"
+    },
+    "lean_rear": {"v": 1.3, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.3, "how": "3.25 degrees"},
+    "lean_front": {"v": 3.9, "c": "photo", "src": "FLAT+HIGH+RIGHT+LEFT", "tol": 0.4, "how": "about 9.7 degrees"},
+    "chamfer_front_run": {"v": 1.2, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "chamfer_front_drop": {"v": 0.8, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "0.57 at the middle"},
+    "chamfer_rear_run": {"v": 1.65, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "chamfer_rear_drop": {"v": 1.73, "c": "photo", "src": "REAR", "tol": 0.35},
+    "chamfer_end_run": {"v": 1.75, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "chamfer_end_drop": {"v": 1.2, "c": "photo", "src": "FRONT", "tol": 0.3},
+    "corner_bevel_rear": {"v": 2.7, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "45 degree bevel"},
+    "corner_bevel_front": {"v": 1.5, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "45 degree bevel"},
+    "bottom_edge_r": {"v": 0.4, "c": "photo", "src": "FRONT+REAR+B_ANGLE", "tol": 0.3, "how": "nearly sharp lower edge"},
+    "front_middle_x0": {"v": 104.0, "c": "photo", "src": "FRONT", "tol": 1, "how": "the middle of the front wall starts; the step runs from 101.3 to 106.9"},
+    "front_middle_x1": {"v": 215.0, "c": "photo", "src": "FRONT", "tol": 1, "how": "it ends; the step runs from 212.5 to 217.8"},
+    "front_middle_set_back": {
+     "v": 0.55,
+     "c": "photo",
+     "src": "FLAT+HIGH+RIGHT+LEFT",
+     "tol": 0.2,
+     "how": "the same from top to bottom: .5 at the upper edge, .56 at the printing, .55 at the lower edge"
+    },
+    "front_hollow_depth": {"v": 1.0, "c": "est", "src": null, "tol": 0.7, "how": "the sweep under the crease only shows as a shade"},
+    "rim_width_front_rear": {"v": 1.4, "c": "photo", "src": "U_BOTTOM", "tol": 0.4, "how": "edge of the shell round the bottom plate"},
+    "rim_width_ends": {"v": 2.0, "c": "photo", "src": "U_BOTTOM", "tol": 0.4, "how": "edge of the shell round the bottom plate"},
+    "floor_opening_w": {"v": 316.5, "c": "photo", "src": "U_BOTTOM", "tol": 0.6, "how": "opening for the bottom plate"},
+    "floor_opening_d": {"v": 192.6, "c": "photo", "src": "U_BOTTOM", "tol": 0.6, "how": "opening for the bottom plate"},
+    "pocket_w": {"v": 314.07, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "modelling cut only: the deck face is built as its own plate"},
+    "pocket_d": {"v": 186.4, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "modelling cut only, the same"},
+    "pocket_depth": {"v": 22.6, "c": "est", "src": null, "tol": 1, "how": "modelling cut only: the shell is hollow down to the bottom plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "front_outline": [[0.4, 2.1], [0.1, 2.2], [0, 2.5], [1.2, 25.5], [2.95, 26.7], [317.05, 26.7], [318.8, 25.5], [320.0, 2.5], [319.9, 2.2], [319.6, 2.1]],
+    "side_outline": [[0.4, 2.1], [0.1, 2.2], [0, 2.5], [1.3, 24.97], [2.95, 26.7], [189.78, 26.7], [190.98, 25.9], [194.9, 2.5], [194.8, 2.2], [194.5, 2.1]],
+    "what": "front_outline: [x from the left end of the base, height above the desk]; side_outline: [y from the rear edge of the base (1.3 behind the top face), height]. solids: the body is what both outlines and the two diagonal outlines (45 degree corners) share; then the set-back middle of the front wall, the room inside and the openings are cut out. x and y count from the middle of the base, z from the desk",
+    "solids": [
+     {
+      "pts": [[-159.6, 2.1], [-159.9, 2.2], [-160, 2.5], [-158.8, 25.5], [-157.05, 26.7], [157.05, 26.7], [158.8, 25.5], [160.0, 2.5], [159.9, 2.2], [159.6, 2.1]],
+      "d": 240,
+      "within": [
+       {
+        "pts": [[-97.05, 2.1], [-97.35, 2.2], [-97.45, 2.5], [-96.15, 24.97], [-94.5, 26.7], [92.33, 26.7], [93.53, 25.9], [97.45, 2.5], [97.35, 2.2], [97.05, 2.1]],
+        "d": 360,
+        "turn": 90
+       },
+       {"pts": [[-180.14, 2], [-178.37, 25.3], [-176.67, 26.8], [175.68, 26.8], [177.38, 25.3], [180.98, 2]], "d": 500, "turn": 45},
+       {"pts": [[-180.98, 2], [-177.38, 25.3], [-175.68, 26.8], [176.67, 26.8], [178.37, 25.3], [180.14, 2]], "d": 500, "turn": -45}
+      ]
+     },
+     {"inset": [[2.75, 0], [0, 0.55], [0, 6]], "w": 116.5, "d": 60, "r": 0, "at": [0.77, 94.95, 14.4], "axis": [0, 0.986, 0.169], "cut": true},
+     {"inset": [[2.75, 0], [0, 0.305], [0, 3]], "w": 116.5, "d": 60, "r": 0, "at": [0.77, 92.18, 26.04], "axis": [0, 0.555, 0.832], "cut": true},
+     {"inset": [[0, 0], [0, 40]], "w": 314.07, "d": 186.4, "r": 3.2, "at": [0, -1.31, 4.1], "cut": true},
+     {
+      "xy": [
+       [-156.25, -96.3], [156.25, -96.3], [158.25, -94.3], [158.25, 94.8], [156.75, 96.3], [56.1, 96.3], [56.1, 95.65], [-54.9, 95.65], [-54.9, 96.3], [-156.75, 96.3],
+       [-158.25, 94.8], [-158.25, -94.3]
+      ],
+      "h": 3,
+      "at": [0.115, 0.1, 1.1],
+      "cut": true
+     },
+     {"pts": [[-4.88, 1], [-4.32, 16.4], [6.41, 16.4], [6.41, 13.3], [11.72, 13.3], [11.72, 16.4], [22.6, 16.4], [23.22, 1]], "d": 12, "at": [0, -97.45, 0], "cut": true},
+     {"cyl": [9.0, 12], "at": [16.72, -91.45, 16.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [9.0, 12], "at": [1.81, -91.45, 16.7], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [6.5, 14], "at": [47.12, 85, 15.3], "axis": [0, 1, 0], "cut": true}
+    ],
+    "c": "photo",
+    "src": "FRONT+REAR+HIGH+RIGHT+LEFT",
+    "tol": 0.3
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1c1c1e",
+   "finish": "matt black with a fine, dense grain",
+   "detail": [
+    "Walls and deck face are one moulding: there is no joint round the top. Only the underside is a separate plate.",
+    "All four walls lean outward to the desk; the top edge carries a chamfer on every side, widest at the rear and the ends.",
+    "The front wall has a set-back middle section between x 104 and 215 with a soft step on both sides (103 to 107 and 212 to 218).",
+    "A crease sweeps from each front corner down to the middle section; below it the wall is slightly hollow. See front_wall in dossier.json for its points.",
+    "Vertical corners are cut at 45 degrees (2.7 mm at the rear, 1.5 mm at the front) and softly rounded."
+   ],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/front/front-xl.jpg",
+     "shows": "front wall, crease and middle section",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/back/back-xl.jpg",
+     "shows": "rear wall and both ends of it",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-left-angle/top-left-angle-xl.jpg",
+     "shows": "right end",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-right-angle/top-right-angle-xl.jpg",
+     "shows": "left end",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "U_LOW",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994486_800.jpg",
+     "shows": "crease under a low camera",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "L1",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_Instruction_Manual.pdf",
+     "shows": "front and rear line drawings",
+     "pdf_page": 1
+    }
+   ],
+   "build": [
+    "Intersect the front outline and the side outline.",
+    "Bevel the four vertical edges at 45 degrees, then round the bevels 0.5 mm.",
+    "Set the middle of the front wall back and blend it in over about 5 mm on both sides.",
+    "Model the crease from its points and hollow the wall below it.",
+    "Open the underside for the bottom plate and leave the rim standing.",
+    "Cut the opening of the socket panel, two holes of 9 mm for the RCA sockets and one of 6.5 mm for the headphone socket."
+   ],
+   "unknown": ["wall thickness", "ribs and screw posts inside"],
+   "used_for": ["shell"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Deck face (part of the shell moulding, built as its own plate)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 314.07, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "flat area between the end chamfers"},
+    "d": {"v": 186.4, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "flat area between the front and rear chamfers: 186.8, taken 0.4 smaller so that it is centred"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded cover"}
+   },
+   "dims": {
+    "flat_y0": {"v": 1.65, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "flat_y1": {"v": 188.48, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "groove_outer_left_x0": {"v": 107.2, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "groove_outer_left_x1": {"v": 108.2, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "groove_outer_right_x0": {"v": 209.3, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "groove_outer_right_x1": {"v": 210.4, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "groove_outer_y0": {"v": 1.4, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "from the rear chamfer"},
+    "groove_outer_y1": {"v": 183.6, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "ends in a small round point"},
+    "groove_inner_left_x0": {"v": 136.4, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "groove_inner_left_x1": {"v": 137.5, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "groove_inner_right_x0": {"v": 179.5, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "groove_inner_right_x1": {"v": 181.0, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "groove_inner_y1": {"v": 84.0, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "ends at the lower lip of the gloss inlay"},
+    "groove_depth": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "dark line with one bright flank; about half as deep as wide"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#1d1d1f",
+   "finish": "matt black, fine grain; the two inlays beside the browser are gloss",
+   "detail": [
+    "Four grooves run from the rear chamfer to the front: two long ones divide deck, mixer, deck; two short ones frame the gloss inlays.",
+    "Lettering: small letters in a plain grotesque of the Arial / Helvetica kind, medium weight, white ink. Set each word and stretch it to its measured box (Arial needs 0.82 to 1.08 of its width, 0.96 in the middle). The two deck numbers are bold. Letters on lit keys only look bold because they glow.",
+    "The studio light makes the rear half look grey (#5d5d5d); the paint is the same black everywhere."
+   ],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "every opening, groove and word",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "BLACK",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/hero/hero-xl.jpg",
+     "shows": "grain and gloss",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "U_TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994516_800.jpg",
+     "shows": "a real unit from above",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "L2",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_Instruction_Manual.pdf",
+     "shows": "line drawing of the top",
+     "pdf_page": 2
+    }
+   ],
+   "build": [
+    "In the real unit this plate and the shell are one piece: join them after cutting.",
+    "Cut one opening for every control from assembly.json.",
+    "Cut the four grooves.",
+    "Add the grain as a fine bump map."
+   ],
+   "unknown": ["true thickness"],
+   "used_for": ["deck_face"]
+  },
+  {
+   "id": "gloss_inlay",
+   "name": "Gloss inlay beside the browser",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 28.4, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "groove to groove"},
+    "d": {"v": 82.1, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "rear chamfer to the lower lip"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "thin inlay or a polished field of the moulding; the edge does not show it"}
+   },
+   "dims": {
+    "lower_lip_d": {"v": 0.8, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "bright bevelled strip at the front end, y 83.8 to 84.6"},
+    "below_face": {"v": 0.05, "c": "est", "src": null, "tol": 0.1, "how": "flush: no step shows on the angled pictures"}
+   },
+   "look": {"type": "plate"},
+   "material": "gloss plastic (est)",
+   "colour": "#0c0c0d",
+   "finish": "mirror gloss",
+   "detail": ["Carries LOAD, HIGH, MID and LOW of one channel.", "A bright bevelled strip closes it at the front."],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "both inlays with their grooves",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "U_MIXER",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994511_800.jpg",
+     "shows": "reflections on the gloss",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "flush with the deck",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    }
+   ],
+   "build": ["Flat plate, flush with the deck.", "Cut the openings of the LOAD key and the three knobs through it.", "Bevel the front edge and make it bright."],
+   "unknown": ["whether it is a separate piece or a polished field"],
+   "used_for": ["gloss_inlay_1", "gloss_inlay_2"]
+  },
+  {
+   "id": "bottom_plate",
+   "name": "Bottom plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 315.5, "c": "photo", "src": "U_BOTTOM", "tol": 0.6},
+    "d": {"v": 191.6, "c": "photo", "src": "U_BOTTOM", "tol": 0.6},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded cover"}
+   },
+   "dims": {
+    "joint_gap": {"v": 0.5, "c": "photo", "src": "U_BOTTOM", "tol": 0.3, "how": "dark line all round"},
+    "front_middle_set_back": {"v": 0.65, "c": "photo", "src": "U_BOTTOM", "tol": 0.3, "how": "its front edge follows the middle section of the shell"}
+   },
+   "profile": {
+    "kind": "plan",
+    "what": "outline and screw holes seen from above, from the middle of the plate",
+    "xy": [
+     [-155.75, -95.8], [155.75, -95.8], [157.75, -93.8], [157.75, 94.3], [156.25, 95.8], [56.1, 95.8], [56.1, 95.15], [-54.9, 95.15], [-54.9, 95.8], [-156.25, 95.8],
+     [-157.75, 94.3], [-157.75, -93.8]
+    ],
+    "holes": [
+     [
+      [-46.8, -80.475], [-46.288, -80.425], [-45.795, -80.275], [-45.342, -80.033], [-44.944, -79.706], [-44.617, -79.308], [-44.375, -78.855], [-44.225, -78.362],
+      [-44.175, -77.85], [-44.225, -77.338], [-44.375, -76.845], [-44.617, -76.392], [-44.944, -75.994], [-45.342, -75.667], [-45.795, -75.425], [-46.288, -75.275],
+      [-46.8, -75.225], [-47.312, -75.275], [-47.805, -75.425], [-48.258, -75.667], [-48.656, -75.994], [-48.983, -76.392], [-49.225, -76.845], [-49.375, -77.338],
+      [-49.425, -77.85], [-49.375, -78.362], [-49.225, -78.855], [-48.983, -79.308], [-48.656, -79.706], [-48.258, -80.033], [-47.805, -80.275], [-47.312, -80.425]
+     ],
+     [
+      [46.1, -80.475], [46.612, -80.425], [47.105, -80.275], [47.558, -80.033], [47.956, -79.706], [48.283, -79.308], [48.525, -78.855], [48.675, -78.362], [48.725, -77.85],
+      [48.675, -77.338], [48.525, -76.845], [48.283, -76.392], [47.956, -75.994], [47.558, -75.667], [47.105, -75.425], [46.612, -75.275], [46.1, -75.225], [45.588, -75.275],
+      [45.095, -75.425], [44.642, -75.667], [44.244, -75.994], [43.917, -76.392], [43.675, -76.845], [43.525, -77.338], [43.475, -77.85], [43.525, -78.362],
+      [43.675, -78.855], [43.917, -79.308], [44.244, -79.706], [44.642, -80.033], [45.095, -80.275], [45.588, -80.425]
+     ],
+     [
+      [-149.0, -5.425], [-148.488, -5.375], [-147.995, -5.225], [-147.542, -4.983], [-147.144, -4.656], [-146.817, -4.258], [-146.575, -3.805], [-146.425, -3.312],
+      [-146.375, -2.8], [-146.425, -2.288], [-146.575, -1.795], [-146.817, -1.342], [-147.144, -0.944], [-147.542, -0.617], [-147.995, -0.375], [-148.488, -0.225],
+      [-149.0, -0.175], [-149.512, -0.225], [-150.005, -0.375], [-150.458, -0.617], [-150.856, -0.944], [-151.183, -1.342], [-151.425, -1.795], [-151.575, -2.288],
+      [-151.625, -2.8], [-151.575, -3.312], [-151.425, -3.805], [-151.183, -4.258], [-150.856, -4.656], [-150.458, -4.983], [-150.005, -5.225], [-149.512, -5.375]
+     ],
+     [
+      [-46.75, -5.425], [-46.238, -5.375], [-45.745, -5.225], [-45.292, -4.983], [-44.894, -4.656], [-44.567, -4.258], [-44.325, -3.805], [-44.175, -3.312], [-44.125, -2.8],
+      [-44.175, -2.288], [-44.325, -1.795], [-44.567, -1.342], [-44.894, -0.944], [-45.292, -0.617], [-45.745, -0.375], [-46.238, -0.225], [-46.75, -0.175],
+      [-47.262, -0.225], [-47.755, -0.375], [-48.208, -0.617], [-48.606, -0.944], [-48.933, -1.342], [-49.175, -1.795], [-49.325, -2.288], [-49.375, -2.8], [-49.325, -3.312],
+      [-49.175, -3.805], [-48.933, -4.258], [-48.606, -4.656], [-48.208, -4.983], [-47.755, -5.225], [-47.262, -5.375]
+     ],
+     [
+      [46.15, -5.475], [46.662, -5.425], [47.155, -5.275], [47.608, -5.033], [48.006, -4.706], [48.333, -4.308], [48.575, -3.855], [48.725, -3.362], [48.775, -2.85],
+      [48.725, -2.338], [48.575, -1.845], [48.333, -1.392], [48.006, -0.994], [47.608, -0.667], [47.155, -0.425], [46.662, -0.275], [46.15, -0.225], [45.638, -0.275],
+      [45.145, -0.425], [44.692, -0.667], [44.294, -0.994], [43.967, -1.392], [43.725, -1.845], [43.575, -2.338], [43.525, -2.85], [43.575, -3.362], [43.725, -3.855],
+      [43.967, -4.308], [44.294, -4.706], [44.692, -5.033], [45.145, -5.275], [45.638, -5.425]
+     ],
+     [
+      [148.6, -5.525], [149.112, -5.475], [149.605, -5.325], [150.058, -5.083], [150.456, -4.756], [150.783, -4.358], [151.025, -3.905], [151.175, -3.412], [151.225, -2.9],
+      [151.175, -2.388], [151.025, -1.895], [150.783, -1.442], [150.456, -1.044], [150.058, -0.717], [149.605, -0.475], [149.112, -0.325], [148.6, -0.275], [148.088, -0.325],
+      [147.595, -0.475], [147.142, -0.717], [146.744, -1.044], [146.417, -1.442], [146.175, -1.895], [146.025, -2.388], [145.975, -2.9], [146.025, -3.412], [146.175, -3.905],
+      [146.417, -4.358], [146.744, -4.756], [147.142, -5.083], [147.595, -5.325], [148.088, -5.475]
+     ],
+     [
+      [-106.25, 64.125], [-105.738, 64.175], [-105.245, 64.325], [-104.792, 64.567], [-104.394, 64.894], [-104.067, 65.292], [-103.825, 65.745], [-103.675, 66.238],
+      [-103.625, 66.75], [-103.675, 67.262], [-103.825, 67.755], [-104.067, 68.208], [-104.394, 68.606], [-104.792, 68.933], [-105.245, 69.175], [-105.738, 69.325],
+      [-106.25, 69.375], [-106.762, 69.325], [-107.255, 69.175], [-107.708, 68.933], [-108.106, 68.606], [-108.433, 68.208], [-108.675, 67.755], [-108.825, 67.262],
+      [-108.875, 66.75], [-108.825, 66.238], [-108.675, 65.745], [-108.433, 65.292], [-108.106, 64.894], [-107.708, 64.567], [-107.255, 64.325], [-106.762, 64.175]
+     ],
+     [
+      [105.7, 64.075], [106.212, 64.125], [106.705, 64.275], [107.158, 64.517], [107.556, 64.844], [107.883, 65.242], [108.125, 65.695], [108.275, 66.188], [108.325, 66.7],
+      [108.275, 67.212], [108.125, 67.705], [107.883, 68.158], [107.556, 68.556], [107.158, 68.883], [106.705, 69.125], [106.212, 69.275], [105.7, 69.325], [105.188, 69.275],
+      [104.695, 69.125], [104.242, 68.883], [103.844, 68.556], [103.517, 68.158], [103.275, 67.705], [103.125, 67.212], [103.075, 66.7], [103.125, 66.188], [103.275, 65.695],
+      [103.517, 65.242], [103.844, 64.844], [104.242, 64.517], [104.695, 64.275], [105.188, 64.125]
+     ],
+     [
+      [-29.95, 72.725], [-29.438, 72.775], [-28.945, 72.925], [-28.492, 73.167], [-28.094, 73.494], [-27.767, 73.892], [-27.525, 74.345], [-27.375, 74.838], [-27.325, 75.35],
+      [-27.375, 75.862], [-27.525, 76.355], [-27.767, 76.808], [-28.094, 77.206], [-28.492, 77.533], [-28.945, 77.775], [-29.438, 77.925], [-29.95, 77.975],
+      [-30.462, 77.925], [-30.955, 77.775], [-31.408, 77.533], [-31.806, 77.206], [-32.133, 76.808], [-32.375, 76.355], [-32.525, 75.862], [-32.575, 75.35],
+      [-32.525, 74.838], [-32.375, 74.345], [-32.133, 73.892], [-31.806, 73.494], [-31.408, 73.167], [-30.955, 72.925], [-30.462, 72.775]
+     ],
+     [
+      [29.45, 72.675], [29.962, 72.725], [30.455, 72.875], [30.908, 73.117], [31.306, 73.444], [31.633, 73.842], [31.875, 74.295], [32.025, 74.788], [32.075, 75.3],
+      [32.025, 75.812], [31.875, 76.305], [31.633, 76.758], [31.306, 77.156], [30.908, 77.483], [30.455, 77.725], [29.962, 77.875], [29.45, 77.925], [28.938, 77.875],
+      [28.445, 77.725], [27.992, 77.483], [27.594, 77.156], [27.267, 76.758], [27.025, 76.305], [26.875, 75.812], [26.825, 75.3], [26.875, 74.788], [27.025, 74.295],
+      [27.267, 73.842], [27.594, 73.444], [27.992, 73.117], [28.445, 72.875], [28.938, 72.725]
+     ]
+    ],
+    "h": 2.0,
+    "base": "2.1 above the desk",
+    "c": "photo",
+    "src": "U_BOTTOM",
+    "tol": 0.6
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#232326",
+   "finish": "fine texture, dark grey",
+   "detail": ["Lies flush inside the rim of the shell and is held by ten screws."],
+   "references": [
+    {
+     "source": "U_BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994521_800.jpg",
+     "shows": "whole underside with joint, feet, screws and label",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "U_LOW",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994486_800.jpg",
+     "shows": "lower edge of the shell",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    }
+   ],
+   "build": ["Flat plate that follows the opening of the shell with a 0.5 mm joint.", "Ten round recesses for the screws, four feet, one label."],
+   "unknown": ["thickness", "ribs inside"],
+   "used_for": ["bottom_plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 12.3, "c": "photo", "src": "U_BOTTOM", "tol": 0.4, "how": "at the base"},
+    "h": {"v": 2.1, "c": "photo", "src": "FRONT+REAR", "tol": 0.2, "how": "gap between desk and base"}
+   },
+   "dims": {"bottom_dia": {"v": 10.9, "c": "photo", "src": "U_BOTTOM", "tol": 0.4, "how": "flat face on the desk"}},
+   "profile": {"kind": "revolve", "rz": [[5.45, 0], [5.95, 0.2], [6.15, 0.7], [6.15, 2.1]], "base": "desk", "c": "photo", "src": "U_BOTTOM+FRONT", "tol": 0.3},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#101011",
+   "finish": "matt",
+   "detail": ["Round pad with a soft lower edge."],
+   "references": [
+    {
+     "source": "U_BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994521_800.jpg",
+     "shows": "four feet",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/front/front-xl.jpg",
+     "shows": "height of the feet",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    }
+   ],
+   "build": ["Lathe the outline."],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw",
+   "kind": "screw",
+   "count": 10,
+   "size": {
+    "dia": {
+     "v": 5.0,
+     "c": "photo",
+     "src": "U_BOTTOM",
+     "tol": 0.4,
+     "how": "the head fills the hole of 5.25; an M2.5 pan head has 4.7 to 5.0 (standard-parts screw_pan_phillips_iso7045)"
+    },
+    "h": {"v": 2.1, "c": "est", "src": null, "tol": 0.2, "how": "M2.5 pan head, the same standard"}
+   },
+   "dims": {"recess_dia": {"v": 5.25, "c": "photo", "src": "U_BOTTOM", "tol": 0.4, "how": "round hole in the plate with the head in it"}},
+   "profile": {
+    "kind": "solids",
+    "base": "seat of the head",
+    "c": "est",
+    "src": "U_BOTTOM",
+    "tol": 0.3,
+    "rz": [[2.4, 0], [2.5, 0.63], [2.15, 1.512], [1.25, 1.974], [0, 2.1]],
+    "solids": [
+     {"rz": [[2.4, 0], [2.5, 0.63], [2.15, 1.512], [1.25, 1.974], [0, 2.1]]},
+     {"box": [2.6, 0.8, 2.1], "at": [0, 0, 0.945], "cut": true},
+     {"box": [0.8, 2.6, 2.1], "at": [0, 0, 0.945], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#3a3b3e",
+   "finish": "black or dark zinc",
+   "detail": ["Cross recess, sunk in a round hole of the bottom plate."],
+   "references": [
+    {
+     "source": "U_BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994521_800.jpg",
+     "shows": "ten screws",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "SIB",
+     "url": "https://www.hercules.com/wp-content/uploads/2023/03/img1.jpg",
+     "shows": "same shell family",
+     "found_on": "https://www.hercules.com/en-us/product/djcontrol-inpulse-200-mk2/"
+    }
+   ],
+   "build": ["Use the shared pan head screw, sunk below the plate."],
+   "unknown": ["how deep the holes are", "thread size"],
+   "standard_part": "screw_pan_phillips_iso7045",
+   "used_for": ["case_screw_1", "case_screw_2", "case_screw_3", "case_screw_4", "case_screw_5", "case_screw_6", "case_screw_7", "case_screw_8", "case_screw_9", "case_screw_10"]
+  },
+  {
+   "id": "underside_label",
+   "name": "Underside label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 78.4, "c": "photo", "src": "U_BOTTOM", "tol": 0.6},
+    "d": {"v": 49.3, "c": "photo", "src": "U_BOTTOM", "tol": 0.6},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "paper or foil sticker"}
+   },
+   "look": {"type": "label"},
+   "material": "foil sticker",
+   "colour": "#e9e9e6",
+   "finish": "matt white",
+   "detail": ["Maker, legal text and bar code: leave it blank."],
+   "references": [
+    {
+     "source": "U_BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994521_800.jpg",
+     "shows": "label between the feet",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "M7",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "the specifications it repeats",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Plain white sticker, no text."],
+   "used_for": ["underside_label"]
+  },
+  {
+   "id": "jog_cone",
+   "name": "Jog wheel, faceted cone with its flat rim",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 88.7, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.3, "how": "foot of the cone"},
+    "top_dia": {"v": 77.2, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.3, "how": "rim edge"},
+    "h": {"v": 12.95, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "rim edge at 12.9; 12.8 left, 13.1 right"},
+    "recess_dia": {"v": 96.1, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "outer edge of the dark well"},
+    "hub_dia": {"v": 41.6, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "smooth black centre"}
+   },
+   "dims": {
+    "opening_dia": {"v": 96.1, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "rim_inner_dia": {"v": 72.4, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "the grey band runs from the rim edge to the plate"},
+    "plate_recess": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "the plate lies level with the band"},
+    "facet_repeats": {"v": 12.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0, "how": "every 30 degrees"},
+    "facet_base_angle_deg": {"v": 17.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 1.5, "how": "a tip at the foot, from the right, clockwise from above"},
+    "facet_steep_edge_deg": {"v": 6.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 2, "how": "from the tip this edge climbs nearly straight, 4 to 8 degrees on"},
+    "facet_slant_edge_deg": {"v": 26.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 2, "how": "from the tip this edge slants to the rim, 25 to 28 degrees on"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "facets": {
+     "what": "foot and rim are true circles joined by straight lines. In each 30 degree repeat the lines first fan out from one foot point to the rim between steep_deg and slant_deg: a flat triangle on its tip. Then the foot runs on to the next foot point while the rim runs to its next steep point: a twisted four-sided face. Angles from the right, clockwise from above",
+     "repeats": 12,
+     "foot_deg": 17.5,
+     "steep_deg": 6,
+     "slant_deg": 26.5,
+     "foot_r": 44.35,
+     "foot_z": 0,
+     "rim_r": 38.6,
+     "rim_z": 12.75
+    },
+    "rz": [[44.35, 0], [38.6, 12.75], [38.45, 12.95], [36.3, 12.95], [36.3, 12.45], [0, 12.45]],
+    "base": "top face",
+    "c": "photo",
+    "src": "HIGH+RIGHT+LEFT+FRONT",
+    "tol": 0.3
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "cone jog_cone_twisted",
+    "top_finish": "grooved",
+    "top_color": "#1a1a1b",
+    "rim_color": "#3b3b3b",
+    "hub_color": "#161617",
+    "top_ring": {"inner_dia": 70.0, "outer_dia": 72.4, "color": "#f2f2f2", "lit": false},
+    "facets": {"count": 24, "repeat_deg": 30}
+   },
+   "material": "plastic, satin metallic paint",
+   "colour": "#2b2b2d",
+   "finish": "satin graphite, metallic: facets run from #151515 in the shade to #999999 in the light",
+   "detail": [
+    "The cone shows 24 faces, 12 repeats of 30 degrees. In each repeat a triangle stands on its tip: tip at the foot of the cone, its two other corners on the rim 6 and 26.5 degrees further on.",
+    "Between two triangles lies a twisted four-sided face: a full 30 degrees wide at the foot, about 9.5 degrees at the rim.",
+    "Foot and rim stay true circles: the radius of the foot is the same within 0.1 mm at every angle.",
+    "Flat grey band (#3b3b3b) between the rim edge and the white ring; a thin bright line marks the edge."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "touch": "the top plate senses the hand"},
+   "references": [
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "facets of both jogs",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "facets close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-left-angle/top-left-angle-xl.jpg",
+     "shows": "cone from the side",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/front/front-xl.jpg",
+     "shows": "side outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M15",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what it does",
+     "pdf_page": 15
+    },
+    {"source": "BONEDO", "url": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/", "shows": "tested: 90 mm"}
+   ],
+   "build": [
+    "Lathe the outline as a guide.",
+    "Join foot circle and rim circle by straight lines as profile.facets tells: fan of lines for a triangle, then twisted face, 12 times. Keep the edges between them sharp.",
+    "Drop the plate into the top.",
+    "Bevel the rim edge 0.15 mm."
+   ],
+   "unknown": ["what lies under the wheel"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, top plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 72.4, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "outer edge of the white ring"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "thin sheet, level with the band"}
+   },
+   "dims": {
+    "ring_above_deck": {"v": 13.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "white ring: 12.9 left, 13.2 right"},
+    "middle_below_ring": {"v": 0.25, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.1, "how": "the centre mark lies lower than the white ring on both decks"},
+    "ring_outer_dia": {"v": 72.4, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "ring_inner_dia": {"v": 70.0, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "groove_field_outer_dia": {"v": 70.0, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "groove_field_inner_dia": {"v": 41.6, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "centre_ring_outer_dia": {"v": 9.6, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "centre_ring_inner_dia": {"v": 5.5, "c": "photo", "src": "FLAT", "tol": 0.15},
+    "mark_notch_deg": {"v": 166.0, "c": "photo", "src": "FLAT", "tol": 2, "how": "where the notch points, from the right, clockwise from above, wheel turned by 0"},
+    "mark_notch_tip_r": {"v": 4.1, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "the notch starts at the hole, 24 degrees wide, and ends in a point"},
+    "groove_pitch": {"v": 0.55, "c": "est", "src": null, "tol": 0.2, "how": "fine grooves in bands, like a record; the sibling measured 0.59"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[36.2, 0], [36.2, 0.5], [35.0, 0.5], [34.8, 0.25], [0, 0.25]],
+    "base": "12.5 above the top face",
+    "c": "photo",
+    "src": "HIGH+RIGHT+LEFT",
+    "tol": 0.2
+   },
+   "look": {"type": "jog_plate"},
+   "material": "printed plastic sheet (est)",
+   "colour": "#1a1a1b",
+   "finish": "fine record grooves in uneven bands, smooth in the middle",
+   "detail": [
+    "White ring 1.2 mm wide at the edge, not lit: the manual names no lamp there. The field inside it lies 0.25 mm lower.",
+    "Groove field like a record, then a smooth black centre 41.6 mm wide.",
+    "In the centre a white ring mark; its hole has a pointed notch, 148 degrees after a tip of the facets. It may be a maker emblem: draw a plain ring."
+   ],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "plate from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "BLACK",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/hero/hero-xl.jpg",
+     "shows": "grooves in the light",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "U_TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994516_800.jpg",
+     "shows": "the same on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    }
+   ],
+   "build": ["Flat disc with a normal map of concentric grooves.", "White ring, smooth black centre, plain white centre ring."],
+   "unknown": ["thickness"],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "jog_well",
+   "name": "Dark well round the jog wheel",
+   "kind": "strip",
+   "count": 2,
+   "size": {
+    "dia": {"v": 96.06, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "inside the edge of the hole"},
+    "h": {"v": 2.05, "c": "est", "src": null, "tol": 0.7, "how": "the ring slopes down 1.5 to 2 mm toward the cone"}
+   },
+   "dims": {
+    "slope_inner_dia": {"v": 90.0, "c": "photo", "src": "FLAT", "tol": 0.6, "how": "where the slope ends in the dark gap under the cone"},
+    "lip_width": {"v": 0.5, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "thin bright lip at the outer edge"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[48.03, 0], [48.03, 2.05], [47.5, 2.0], [45.0, 0.3], [0, 0.3]],
+    "base": "its own lowest point, 2.05 below the top face",
+    "c": "est",
+    "how": "diameters measured, depth estimated",
+    "tol": 0.7
+   },
+   "look": {"type": "recess"},
+   "material": "part of the shell moulding (built as its own dish)",
+   "colour": "#0f0f0f",
+   "finish": "satin black, thin bright lip",
+   "detail": ["The ring between the hole edge and the cone slopes inward and down; it is sunk, not raised."],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "dark ring and bright lip",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "slope seen at an angle",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "front half of the well",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    }
+   ],
+   "build": ["Lathe the dish and join it to the deck face."],
+   "unknown": ["exact depth"],
+   "used_for": ["deck_left.jog_well", "deck_right.jog_well"]
+  },
+  {
+   "id": "knob_eq",
+   "name": "EQ knob (HIGH/GAIN, MID, LOW)",
+   "kind": "knob",
+   "count": 6,
+   "size": {
+    "dia": {"v": 10.9, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "body just above the skirt"},
+    "h": {"v": 16.4, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "flat top"},
+    "top_dia": {"v": 7.4, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "flat top"},
+    "skirt_dia": {"v": 12.9, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "white skirt under it"}
+   },
+   "dims": {
+    "opening_dia": {"v": 8.0, "c": "est", "src": null, "tol": 1.5, "how": "hidden under the knob; usual clearance round a 6 mm shaft"},
+    "body_dia_top": {"v": 10.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "under the shoulder"},
+    "shoulder_z": {"v": 15.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25},
+    "pointer_w": {"v": 0.95, "c": "photo", "src": "FLAT", "tol": 0.1},
+    "pointer_len": {"v": 4.1, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "from the centre over the edge"},
+    "pointer_foot_z": {"v": 3.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "it runs on down the side to the white skirt"},
+    "flutes": {"v": 12.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0, "how": "30 degrees apart, one rib under the pointer"},
+    "flute_width_deg": {"v": 17.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 2, "how": "ribs 13 degrees"},
+    "flute_depth": {"v": 0.2, "c": "photo", "src": "FLAT", "tol": 0.1, "how": "the border of the white skirt follows them"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[5.3, 2.0], [5.45, 3.0], [5.0, 15.4], [4.95, 15.5], [3.7, 16.4]],
+    "base": "top face; the body starts inside the skirt",
+    "c": "photo",
+    "src": "HIGH+RIGHT+LEFT+FRONT",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[5.3, 2.0], [5.45, 3.0], [5.0, 15.4], [4.95, 15.5], [3.7, 16.4]]},
+     {"cyl": [4.36, 13.51], "at": [1.934, -7.217, 2.0], "axis": [-0.127, 0.473, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [5.283, -5.283, 2.0], "axis": [-0.346, 0.346, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [7.217, -1.934, 2.0], "axis": [-0.473, 0.127, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [7.217, 1.934, 2.0], "axis": [-0.473, -0.127, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [5.283, 5.283, 2.0], "axis": [-0.346, -0.346, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [1.934, 7.217, 2.0], "axis": [-0.127, -0.473, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [-1.934, 7.217, 2.0], "axis": [0.127, -0.473, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [-5.283, 5.283, 2.0], "axis": [0.346, -0.346, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [-7.217, 1.934, 2.0], "axis": [0.473, -0.127, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [-7.217, -1.934, 2.0], "axis": [0.473, 0.127, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [-5.283, -5.283, 2.0], "axis": [0.346, 0.346, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [-1.934, -7.217, 2.0], "axis": [0.127, 0.473, 13.5], "cut": true},
+     {"cyl": [7.4, 0.03], "at": [0, 0, 16.39], "colour": "#313332"},
+     {
+      "pts": [[0.0, 16.45], [3.709, 16.449], [5.0, 15.506], [5.5, 3.002], [5.05, 2.984], [4.553, 15.448], [3.628, 16.006], [0.0, 16.0]],
+      "d": 0.95,
+      "turn": -90,
+      "colour": "#ebebeb"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer fluted white skirt", "cap_color": "#313332", "body_color": "#141415", "skirt_color": "#ebebeb", "ribs": 12},
+   "material": "plastic, two-shot with the white core (est)",
+   "colour": "#141415",
+   "finish": "matt, fine grain on the top",
+   "detail": [
+    "12 shallow flutes, softened at the shoulder.",
+    "Body and white core pull off as one cap: on B_TITLE a grey one sits on MID and a black one on MASTER.",
+    "White pointer line from the centre over the edge and down the side to the skirt."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 280.0, "c": "photo", "src": "FLAT", "tol": 4, "how": "first to last scale dot"}},
+   "mount": "push fit on a pot shaft",
+   "references": [
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "side outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/13_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "close up, lights off",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_MIXER",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994511_800.jpg",
+     "shows": "six knobs close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/front/front-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M22",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what they do",
+     "pdf_page": 22
+    }
+   ],
+   "build": ["Lathe the outline.", "Cut 12 flutes 17 degrees wide and 0.2 mm deep, a rib under the pointer.", "Set in the white pointer and place the white core under it."],
+   "unknown": ["shaft bore"],
+   "used_for": ["mixer.high_1", "mixer.mid_1", "mixer.low_1", "mixer.high_2", "mixer.mid_2", "mixer.low_2"]
+  },
+  {
+   "id": "knob_level",
+   "name": "Level knob (MASTER, HEADPHONES)",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.9, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "body just above the skirt"},
+    "h": {"v": 16.4, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "flat top"},
+    "top_dia": {"v": 7.4, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "flat top"},
+    "skirt_dia": {"v": 12.9, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "white skirt under it"}
+   },
+   "dims": {
+    "opening_dia": {"v": 8.0, "c": "est", "src": null, "tol": 1.5, "how": "hidden under the knob; usual clearance round a 6 mm shaft"},
+    "body_dia_top": {"v": 10.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "under the shoulder"},
+    "shoulder_z": {"v": 15.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25},
+    "pointer_w": {"v": 0.95, "c": "photo", "src": "FLAT", "tol": 0.1},
+    "pointer_len": {"v": 4.1, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "from the centre over the edge"},
+    "pointer_foot_z": {"v": 3.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "it runs on down the side to the white skirt"},
+    "flutes": {"v": 12.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0, "how": "30 degrees apart, one rib under the pointer"},
+    "flute_width_deg": {"v": 17.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 2, "how": "ribs 13 degrees"},
+    "flute_depth": {"v": 0.2, "c": "photo", "src": "FLAT", "tol": 0.1, "how": "the border of the white skirt follows them"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[5.3, 2.0], [5.45, 3.0], [5.0, 15.4], [4.95, 15.5], [3.7, 16.4]],
+    "base": "top face; the body starts inside the skirt",
+    "c": "photo",
+    "src": "HIGH+RIGHT+LEFT+FRONT",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[5.3, 2.0], [5.45, 3.0], [5.0, 15.4], [4.95, 15.5], [3.7, 16.4]]},
+     {"cyl": [4.36, 13.51], "at": [1.934, -7.217, 2.0], "axis": [-0.127, 0.473, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [5.283, -5.283, 2.0], "axis": [-0.346, 0.346, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [7.217, -1.934, 2.0], "axis": [-0.473, 0.127, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [7.217, 1.934, 2.0], "axis": [-0.473, -0.127, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [5.283, 5.283, 2.0], "axis": [-0.346, -0.346, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [1.934, 7.217, 2.0], "axis": [-0.127, -0.473, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [-1.934, 7.217, 2.0], "axis": [0.127, -0.473, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [-5.283, 5.283, 2.0], "axis": [0.346, -0.346, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [-7.217, 1.934, 2.0], "axis": [0.473, -0.127, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [-7.217, -1.934, 2.0], "axis": [0.473, 0.127, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [-5.283, -5.283, 2.0], "axis": [0.346, 0.346, 13.5], "cut": true},
+     {"cyl": [4.36, 13.51], "at": [-1.934, -7.217, 2.0], "axis": [0.127, 0.473, 13.5], "cut": true},
+     {"cyl": [7.4, 0.03], "at": [0, 0, 16.39], "colour": "#74818b"},
+     {
+      "pts": [[0.0, 16.45], [3.709, 16.449], [5.0, 15.506], [5.5, 3.002], [5.05, 2.984], [4.553, 15.448], [3.628, 16.006], [0.0, 16.0]],
+      "d": 0.95,
+      "turn": -90,
+      "colour": "#ebebeb"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer fluted white skirt", "cap_color": "#74818b", "body_color": "#68757f", "skirt_color": "#ebebeb", "ribs": 12},
+   "material": "plastic, two-shot with the white core (est)",
+   "colour": "#68757f",
+   "finish": "matt, fine grain on the top",
+   "detail": [
+    "12 shallow flutes, softened at the shoulder.",
+    "Body and white core pull off as one cap: on B_TITLE a grey one sits on MID and a black one on MASTER.",
+    "White pointer line from the centre over the edge and down the side to the skirt."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 280.0, "c": "photo", "src": "FLAT", "tol": 4, "how": "first to last scale dot"}},
+   "mount": "push fit on a pot shaft",
+   "references": [
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "side outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/13_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_MIXER",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994511_800.jpg",
+     "shows": "grey knobs close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M23",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what they do",
+     "pdf_page": 23
+    }
+   ],
+   "build": ["Lathe the outline.", "Cut 12 flutes 17 degrees wide and 0.2 mm deep, a rib under the pointer.", "Set in the white pointer and place the white core under it."],
+   "unknown": ["shaft bore"],
+   "used_for": ["mixer.master", "mixer.headphones"]
+  },
+  {
+   "id": "knob_core",
+   "name": "White core of the small knobs: skirt and pointer",
+   "kind": "knob",
+   "count": 8,
+   "size": {
+    "dia": {"v": 12.9, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "white skirt"},
+    "h": {"v": 3.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "where the cone meets the body"}
+   },
+   "dims": {
+    "gap_under": {"v": 0.3, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "shadow under the skirt"},
+    "edge_top_z": {"v": 1.05, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25},
+    "cone_top_dia": {"v": 11.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25},
+    "pointer_w": {"v": 0.95, "c": "photo", "src": "FLAT", "tol": 0.1}
+   },
+   "profile": {"kind": "revolve", "rz": [[6.45, 0.3], [6.45, 1.05], [5.5, 3.0]], "base": "top face", "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25},
+   "look": {"type": "knob_skirt"},
+   "material": "white plastic",
+   "colour": "#ebebeb",
+   "finish": "satin",
+   "detail": ["Flat ring, then a cone up to the knob body; the inner border shows the 12 flutes.", "The pointer line belongs to it."],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "white rings from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/13_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "white cores close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_MIXER",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994511_800.jpg",
+     "shows": "skirts close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "height of the skirt",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    }
+   ],
+   "build": ["Lathe the outline and join the pointer to it."],
+   "used_for": [
+    "mixer.high_1_core",
+    "mixer.mid_1_core",
+    "mixer.low_1_core",
+    "mixer.high_2_core",
+    "mixer.mid_2_core",
+    "mixer.low_2_core",
+    "mixer.master_core",
+    "mixer.headphones_core"
+   ]
+  },
+  {
+   "id": "knob_filter",
+   "name": "FILTER knob body",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 15.6, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "at the foot"},
+    "h": {"v": 16.8, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "highest edge of the metal ring"},
+    "top_dia": {"v": 10.46, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "dark disc inside the ring"}
+   },
+   "dims": {
+    "opening_dia": {"v": 8.0, "c": "est", "src": null, "tol": 1.5, "how": "hidden under the knob; usual clearance round a 6 mm shaft"},
+    "body_dia_top": {"v": 15.2, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "where the ribs end"},
+    "rib_end_z": {"v": 13.25, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "the tops of the ribs show there as light dots; a plain neck follows"},
+    "neck_dia": {"v": 14.7, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "right under the metal ring"},
+    "body_top_z": {"v": 14.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.15},
+    "flutes": {"v": 20.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0, "how": "18 degrees apart"},
+    "edge_width": {"v": 0.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "narrow edge between two flutes"},
+    "flute_depth": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "the foot still looks round on three pictures, so under 0.2; flat faces alone would give 0.1"},
+    "pointer_w": {"v": 0.5, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "thin chrome line"},
+    "pointer_len": {"v": 7.0, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "from the centre over the ring"},
+    "pointer_rises_above_cap": {"v": 0.3, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.15, "how": "it climbs over the metal ring, which stands 0.25 higher than the disc"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[7.5, 0.4], [7.8, 1.0], [7.8, 2.0], [7.6, 13.25], [7.35, 14.3], [7.35, 14.5], [6.0, 14.5], [5.3, 16.55], [0, 16.5]],
+    "base": "top face",
+    "c": "photo",
+    "src": "HIGH+RIGHT+LEFT+FRONT",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[7.5, 0.4], [7.8, 1.0], [7.8, 2.0], [7.6, 13.25], [7.35, 14.3], [7.35, 14.5], [6.0, 14.5], [5.3, 16.55], [0, 16.5]]},
+     {"cyl": [10.35, 12.85], "at": [2.013, -12.708, 0.4], "axis": [-0.037, 0.237, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [5.841, -11.464, 0.4], "axis": [-0.109, 0.214, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [9.098, -9.098, 0.4], "axis": [-0.17, 0.17, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [11.464, -5.841, 0.4], "axis": [-0.214, 0.109, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [12.708, -2.013, 0.4], "axis": [-0.237, 0.037, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [12.708, 2.013, 0.4], "axis": [-0.237, -0.037, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [11.464, 5.841, 0.4], "axis": [-0.214, -0.109, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [9.098, 9.098, 0.4], "axis": [-0.17, -0.17, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [5.841, 11.464, 0.4], "axis": [-0.109, -0.214, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [2.013, 12.708, 0.4], "axis": [-0.037, -0.237, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [-2.013, 12.708, 0.4], "axis": [0.037, -0.237, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [-5.841, 11.464, 0.4], "axis": [0.109, -0.214, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [-9.098, 9.098, 0.4], "axis": [0.17, -0.17, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [-11.464, 5.841, 0.4], "axis": [0.214, -0.109, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [-12.708, 2.013, 0.4], "axis": [0.237, -0.037, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [-12.708, -2.013, 0.4], "axis": [0.237, 0.037, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [-11.464, -5.841, 0.4], "axis": [0.214, 0.109, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [-9.098, -9.098, 0.4], "axis": [0.17, 0.17, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [-5.841, -11.464, 0.4], "axis": [0.109, 0.214, 12.85], "cut": true},
+     {"cyl": [10.35, 12.85], "at": [-2.013, -12.708, 0.4], "axis": [0.037, 0.237, 12.85], "cut": true},
+     {"cyl": [10.4, 0.04], "at": [0, 0, 16.52], "colour": "#2d2d2d"},
+     {
+      "pts": [[0.0, 16.64], [4.897, 16.64], [5.385, 16.859], [6.322, 16.897], [7.046, 16.385], [6.768, 15.995], [6.189, 16.436], [5.473, 16.387], [4.916, 16.16], [0.0, 16.16]],
+      "d": 0.5,
+      "turn": -90,
+      "colour": "#d9d2d0",
+      "metal": true
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "chrome cap ring fluted top_pointer_only", "cap_color": "#2d2d2d", "body_color": "#141415", "ribs": 20},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black side, dark spun top",
+   "detail": [
+    "20 wide shallow flutes; they end 1.2 mm under the metal ring, where a plain neck slopes in.",
+    "The top is a dark disc with fine rings like a spun plate; a thin chrome pointer runs from its centre over the metal ring.",
+    "No white skirt."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "FLAT", "tol": 4, "how": "first to last scale dot"}},
+   "mount": "push fit on a pot shaft",
+   "references": [
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "side outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/13_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "ring, neck and pointer close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_MIXER",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994511_800.jpg",
+     "shows": "close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "spun top and pointer",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/front/front-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M22",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what it does",
+     "pdf_page": 22
+    }
+   ],
+   "build": ["Lathe the outline.", "Cut 20 flutes.", "Spun normal map on the disc.", "Add the metal ring and the chrome pointer."],
+   "unknown": ["shaft bore"],
+   "used_for": ["mixer.filter_1", "mixer.filter_2"]
+  },
+  {
+   "id": "filter_ring",
+   "name": "Metal ring on the FILTER knob",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 15.1, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "widest just below the top"},
+    "h": {"v": 2.3, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "from 14.5 to 16.8"}
+   },
+   "dims": {
+    "inner_dia": {"v": 10.46, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "edge to the dark disc"},
+    "lower_edge_z": {"v": 14.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.15}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[7.5, 0], [7.55, 1.0], [7.1, 1.7], [6.3, 2.3], [5.5, 2.2], [5.23, 2.0], [5.23, 0], [7.5, 0]],
+    "base": "14.5 above the top face",
+    "c": "photo",
+    "src": "HIGH+RIGHT+LEFT+FRONT",
+    "tol": 0.25
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic with copper-coloured chrome",
+   "colour": "#b98b82",
+   "finish": "polished metal, rosy copper tone (highlights #aa7a76)",
+   "detail": ["Rounded over the top edge."],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "ring from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/13_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "reflections in the ring",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_MIXER",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994511_800.jpg",
+     "shows": "colour on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "ring from the front",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    }
+   ],
+   "build": ["Lathe the ring round the dark disc."],
+   "used_for": ["mixer.filter_1_ring", "mixer.filter_2_ring"]
+  },
+  {
+   "id": "knob_browse",
+   "name": "Browser encoder knob body",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 21.4, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "at the foot"},
+    "h": {"v": 16.75, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "highest edge of the metal ring"},
+    "top_dia": {"v": 15.72, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "dark disc inside the ring"},
+    "ring_dia": {"v": 26.6, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "lit ring in the deck round it"}
+   },
+   "dims": {
+    "opening_dia": {"v": 26.7, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "round opening of the deck, holds the lit ring"},
+    "body_dia_top": {"v": 20.6, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "where the ribs end"},
+    "rib_end_z": {"v": 12.7, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "a plain neck follows"},
+    "neck_dia": {"v": 20.2, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "right under the metal ring"},
+    "body_top_z": {"v": 13.75, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25},
+    "flutes": {"v": 20.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0, "how": "18 degrees apart"},
+    "edge_width": {"v": 0.7, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "narrow edge between two flutes"},
+    "flute_depth": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "the foot still looks round on three pictures, so under 0.2; flat faces alone would give 0.13"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[10.5, 0], [10.7, 0.3], [10.3, 12.7], [10.1, 13.1], [10.1, 13.75], [8.4, 13.75], [7.9, 16.45], [0, 16.4]],
+    "base": "top face",
+    "c": "photo",
+    "src": "HIGH+RIGHT+LEFT+FRONT",
+    "tol": 0.25,
+    "solids": [
+     {"rz": [[10.5, 0], [10.7, 0.3], [10.3, 12.7], [10.1, 13.1], [10.1, 13.75], [8.4, 13.75], [7.9, 16.45], [0, 16.4]]},
+     {"cyl": [24.35, 12.71], "at": [3.556, -22.453, 0], "axis": [-0.064, 0.405, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [10.321, -20.255, 0], "axis": [-0.186, 0.365, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [16.075, -16.075, 0], "axis": [-0.29, 0.29, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [20.255, -10.321, 0], "axis": [-0.365, 0.186, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [22.453, -3.556, 0], "axis": [-0.405, 0.064, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [22.453, 3.556, 0], "axis": [-0.405, -0.064, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [20.255, 10.321, 0], "axis": [-0.365, -0.186, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [16.075, 16.075, 0], "axis": [-0.29, -0.29, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [10.321, 20.255, 0], "axis": [-0.186, -0.365, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [3.556, 22.453, 0], "axis": [-0.064, -0.405, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [-3.556, 22.453, 0], "axis": [0.064, -0.405, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [-10.321, 20.255, 0], "axis": [0.186, -0.365, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [-16.075, 16.075, 0], "axis": [0.29, -0.29, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [-20.255, 10.321, 0], "axis": [0.365, -0.186, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [-22.453, 3.556, 0], "axis": [0.405, -0.064, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [-22.453, -3.556, 0], "axis": [0.405, 0.064, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [-20.255, -10.321, 0], "axis": [0.365, 0.186, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [-16.075, -16.075, 0], "axis": [0.29, 0.29, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [-10.321, -20.255, 0], "axis": [0.186, 0.365, 12.7], "cut": true},
+     {"cyl": [24.35, 12.71], "at": [-3.556, -22.453, 0], "axis": [0.064, 0.405, 12.7], "cut": true},
+     {"cyl": [15.7, 0.04], "at": [0, 0, 16.42], "colour": "#2d2d2d"}
+    ]
+   },
+   "look": {
+    "type": "encoder",
+    "style": "large lit_ring fluted",
+    "light": "#eeeeee",
+    "cap_color": "#2d2d2d",
+    "body_color": "#141415",
+    "ribs": 20,
+    "lit_ring": {"inner_dia": 21.4, "outer_dia": 26.6}
+   },
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black side, dark spun top",
+   "detail": ["20 wide shallow flutes, no pointer; they end 1 mm under the metal ring.", "The top is a dark disc with fine rings like a spun plate."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual tact travel of an encoder"}},
+   "references": [
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "side outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_BROWSE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/Encoder_Hercules-DJControl-Inpulse-200-MK3-DJ-Controller-Test-1024x614.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_SOCKETS",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994496_800.jpg",
+     "shows": "browse knob close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "spun top",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/front/front-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M20",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what it does",
+     "pdf_page": 20
+    }
+   ],
+   "build": ["Lathe the outline.", "Cut 20 flutes.", "Spun normal map on the disc.", "Add the metal ring; it stands in the lit ring."],
+   "unknown": ["detents for each turn", "shaft bore"],
+   "used_for": ["mixer.browse"]
+  },
+  {
+   "id": "browse_metal_ring",
+   "name": "Metal ring on the browser knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 20.4, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "widest just above its lower edge"},
+    "h": {"v": 2.9, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "from 13.75 to 16.65"}
+   },
+   "dims": {
+    "inner_dia": {"v": 15.72, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "edge to the dark disc"},
+    "lower_edge_z": {"v": 13.75, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25},
+    "outer_dia_at_1_15": {"v": 20.26, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "z 14.9"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[10.2, 0], [10.13, 1.15], [9.7, 2.1], [8.7, 2.85], [8.2, 2.9], [7.86, 2.7], [7.86, 0], [10.2, 0]],
+    "base": "13.75 above the top face",
+    "c": "photo",
+    "src": "HIGH+RIGHT+LEFT+FRONT",
+    "tol": 0.25
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic with copper-coloured chrome",
+   "colour": "#b98b82",
+   "finish": "polished metal, rosy copper tone",
+   "detail": ["Rounded over the top edge."],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "ring from above",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_BROWSE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/Encoder_Hercules-DJControl-Inpulse-200-MK3-DJ-Controller-Test-1024x614.jpg",
+     "shows": "reflections in the ring",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_SOCKETS",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994496_800.jpg",
+     "shows": "colour on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "ring from the front",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    }
+   ],
+   "build": ["Lathe the ring round the dark disc."],
+   "used_for": ["mixer.browse_metal_ring"]
+  },
+  {
+   "id": "browse_light_ring",
+   "name": "Lit ring round the browser knob",
+   "kind": "light",
+   "count": 1,
+   "size": {
+    "dia": {"v": 26.6, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "outer edge"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.7, "how": "clear ring let into the deck"}
+   },
+   "dims": {
+    "inner_dia": {"v": 21.4, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "it goes on under the knob"},
+    "above_deck": {"v": 0.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "flush"}
+   },
+   "profile": {"kind": "revolve", "rz": [[10.7, 0], [13.3, 0], [13.3, 1.5], [10.7, 1.5], [10.7, 0]], "base": "1.5 below the top face", "c": "photo", "src": "FLAT", "tol": 0.3},
+   "look": {"type": "lamp", "light": "#eeeeee"},
+   "material": "milky clear plastic",
+   "colour": "#a9a9ab",
+   "finish": "satin",
+   "detail": ["Flush with the deck; shows energy or beat in any colour."],
+   "light": {"colour": "#eeeeee", "where": "whole ring, any colour: white, cyan #00fdfe, magenta #fd8df9 and blue on the pictures", "off": "milky light grey, about #a6a6a6"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "ring in white",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_BROWSE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/Encoder_Hercules-DJControl-Inpulse-200-MK3-DJ-Controller-Test-1024x614.jpg",
+     "shows": "ring in red",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "B_TITLE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedoapp/uploads/2026/05/Hercules-DJControl-Inpulse-200-MK3-DJ-Controller-Test.jpg",
+     "shows": "ring in yellow",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994516_800.jpg",
+     "shows": "ring on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "U_SOCKETS",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994496_800.jpg",
+     "shows": "ring from the rear",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "M21",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what it shows",
+     "pdf_page": 21
+    }
+   ],
+   "build": ["Flat ring in the opening, emissive."],
+   "unknown": ["thickness"],
+   "used_for": ["mixer.browse_light_ring"]
+  },
+  {
+   "id": "key_stem",
+   "name": "Stem key (instrumental, vocals)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 11.5, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "clear block"},
+    "d": {"v": 6.55, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "clear block"},
+    "h": {"v": 2.12, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.1, "how": "the printed top, found by its letters in three pictures"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "seen from above"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.9, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "a dark line 0.1 to 0.2 mm wide runs round the key"},
+    "opening_d": {"v": 6.95, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "the same"},
+    "top_print_w": {"v": 8.85, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "black field, the same on eight photos of two units"},
+    "top_print_d": {"v": 3.9, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "black field"},
+    "rim_w": {"v": 1.33, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "clear rim"},
+    "top_edge_r": {"v": 0.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "FLAT+HIGH+RIGHT+LEFT",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0, 0], [0.0, 1.62], [0.067, 1.87], [0.25, 2.053], [0.5, 2.12]], "w": 11.5, "d": 6.55, "r": 0.9, "colour": "#12a8ff", "glow": 0.5},
+     {"box": [8.85, 3.9, 0.08], "r": 0.25, "at": [0, 0, 2.06], "colour": "#050409"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#12a8ff", "cap_color": "#050409", "hole": {"w": 11.9, "d": 6.95}},
+   "material": "clear plastic with a black printed top",
+   "colour": "#12a8ff rim when lit, #999ea6 when off, #050409 top",
+   "finish": "satin, slightly milky sides and rim, satin top",
+   "detail": [
+    "Walls are nearly upright.",
+    "The rim is 1.3 mm wide on both photographed units; the studio pictures show only 0.5 to 0.8 mm and 1.2 times larger signs. The packet follows the real units."
+   ],
+   "light": {
+    "colour": "#12a8ff",
+    "where": "the clear block glows: the rim round the black top, the side walls and the letters",
+    "off": "Off, the block is a light blue-grey, #999ea6 on a photo whose white plates read #f7f7f6, and the letters are the same grey (#aeb5bd)."
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "size and icons",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/05_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "switched off, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "C_KEYS",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651730/21625858_800.jpg",
+     "shows": "close up",
+     "found_on": "https://www.thomann.de/be/hercules_dj_learning_kit_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M14",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what they do",
+     "pdf_page": 14
+    }
+   ],
+   "build": [
+    "Rounded block with a 0.5 mm soft top edge, clear material.",
+    "Black printed field on the top, the letters left open so that they glow.",
+    "Opening in the deck 0.2 mm larger all round."
+   ],
+   "used_for": ["deck_left.instrumental", "deck_left.vocals", "deck_right.instrumental", "deck_right.vocals"]
+  },
+  {
+   "id": "key_mode",
+   "name": "Pad mode key (hot cue, fx)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 20.4, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "clear block"},
+    "d": {"v": 6.5, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "clear block"},
+    "h": {"v": 2.15, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.1, "how": "the printed top, found by its letters in three pictures"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "seen from above"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.8, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "a dark line 0.1 to 0.2 mm wide runs round the key"},
+    "opening_d": {"v": 6.9, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "the same"},
+    "top_print_w": {"v": 17.8, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "black field, the same on eight photos of two units"},
+    "top_print_d": {"v": 3.95, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "black field"},
+    "rim_w": {"v": 1.3, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "clear rim"},
+    "top_edge_r": {"v": 0.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "FLAT+HIGH+RIGHT+LEFT",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0, 0], [0.0, 1.65], [0.067, 1.9], [0.25, 2.083], [0.5, 2.15]], "w": 20.4, "d": 6.5, "r": 0.9, "colour": "#f2fafc", "glow": 0.5},
+     {"box": [17.8, 3.95, 0.08], "r": 0.25, "at": [0, 0, 2.09], "colour": "#050409"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#f2fafc", "cap_color": "#050409", "hole": {"w": 20.8, "d": 6.9}},
+   "material": "clear plastic with a black printed top",
+   "colour": "#f2fafc rim when lit, #999ea6 when off, #050409 top",
+   "finish": "satin, slightly milky sides and rim, satin top",
+   "detail": [
+    "Walls are nearly upright.",
+    "The rim is 1.3 mm wide on both photographed units; the studio pictures show only 0.5 to 0.8 mm and 1.2 times larger signs. The packet follows the real units."
+   ],
+   "light": {
+    "colour": "#f2fafc",
+    "where": "the clear block glows: the rim round the black top, the side walls and the letters",
+    "off": "Off, the block is a light blue-grey, #999ea6 on a photo whose white plates read #f7f7f6, and the letters are the same grey (#aeb5bd)."
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "size and letters",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_PADS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/Effektpads__Hercules-DJControl-Inpulse-200-MK3-DJ-Controller-Test-1024x614.jpg",
+     "shows": "both lit, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "lit on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M19",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what they do",
+     "pdf_page": 19
+    }
+   ],
+   "build": [
+    "Rounded block with a 0.5 mm soft top edge, clear material.",
+    "Black printed field on the top, the letters left open so that they glow.",
+    "Opening in the deck 0.2 mm larger all round."
+   ],
+   "used_for": ["deck_left.hot_cue", "deck_left.fx", "deck_right.hot_cue", "deck_right.fx"]
+  },
+  {
+   "id": "key_sync",
+   "name": "SYNC key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 20.2, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "clear block"},
+    "d": {"v": 10.4, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "clear block"},
+    "h": {"v": 2.15, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.1, "how": "the printed top, found by its letters in three pictures"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "seen from above"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.6, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "a dark line 0.1 to 0.2 mm wide runs round the key"},
+    "opening_d": {"v": 10.8, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "the same"},
+    "top_print_w": {"v": 17.7, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "black field, the same on eight photos of two units"},
+    "top_print_d": {"v": 7.95, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "black field"},
+    "rim_w": {"v": 1.25, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "clear rim"},
+    "top_edge_r": {"v": 0.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "FLAT+HIGH+RIGHT+LEFT",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0, 0], [0.0, 1.65], [0.067, 1.9], [0.25, 2.083], [0.5, 2.15]], "w": 20.2, "d": 10.4, "r": 0.9, "colour": "#fb065d", "glow": 0.5},
+     {"box": [17.7, 7.95, 0.08], "r": 0.25, "at": [0, 0, 2.09], "colour": "#050409"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#fb065d", "cap_color": "#050409", "hole": {"w": 20.6, "d": 10.8}},
+   "material": "clear plastic with a black printed top",
+   "colour": "#fb065d rim when lit, #999ea6 when off, #050409 top",
+   "finish": "satin, slightly milky sides and rim, satin top",
+   "detail": [
+    "Walls are nearly upright.",
+    "The rim is 1.3 mm wide on both photographed units; the studio pictures show only 0.5 to 0.8 mm and 1.2 times larger signs. The packet follows the real units.",
+    "Weakly lit on some pictures: then the letters are dull red."
+   ],
+   "light": {
+    "colour": "#fb065d",
+    "where": "the clear block glows: the rim round the black top, the side walls and the letters",
+    "off": "Off, the block is a light blue-grey, #999ea6 on a photo whose white plates read #f7f7f6, and the letters are the same grey (#aeb5bd)."
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "size and letters",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/05_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "switched off, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "B_PADS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/Effektpads__Hercules-DJControl-Inpulse-200-MK3-DJ-Controller-Test-1024x614.jpg",
+     "shows": "lit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M9",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what it does",
+     "pdf_page": 9
+    }
+   ],
+   "build": [
+    "Rounded block with a 0.5 mm soft top edge, clear material.",
+    "Black printed field on the top, the letters left open so that they glow.",
+    "Opening in the deck 0.2 mm larger all round."
+   ],
+   "used_for": ["deck_left.sync", "deck_right.sync"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 20.3, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "clear block"},
+    "d": {"v": 13.0, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "clear block"},
+    "h": {"v": 2.15, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.1, "how": "the printed top, found by its letters in three pictures"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "seen from above"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.7, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "a dark line 0.1 to 0.2 mm wide runs round the key"},
+    "opening_d": {"v": 13.4, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "the same"},
+    "top_print_w": {"v": 17.75, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "black field, the same on eight photos of two units"},
+    "top_print_d": {"v": 10.4, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "black field"},
+    "rim_w": {"v": 1.28, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "clear rim"},
+    "top_edge_r": {"v": 0.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "FLAT+HIGH+RIGHT+LEFT",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0, 0], [0.0, 1.65], [0.067, 1.9], [0.25, 2.083], [0.5, 2.15]], "w": 20.3, "d": 13.0, "r": 0.9, "colour": "#fd7d4d", "glow": 0.5},
+     {"box": [17.75, 10.4, 0.08], "r": 0.25, "at": [0, 0, 2.09], "colour": "#050409"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#fd7d4d", "cap_color": "#050409", "hole": {"w": 20.7, "d": 13.4}},
+   "material": "clear plastic with a black printed top",
+   "colour": "#fd7d4d rim when lit, #999ea6 when off, #050409 top",
+   "finish": "satin, slightly milky sides and rim, satin top",
+   "detail": [
+    "Walls are nearly upright.",
+    "The rim is 1.3 mm wide on both photographed units; the studio pictures show only 0.5 to 0.8 mm and 1.2 times larger signs. The packet follows the real units."
+   ],
+   "light": {
+    "colour": "#fd7d4d",
+    "where": "the clear block glows: the rim round the black top, the side walls and the letters",
+    "off": "Off, the block is a light blue-grey, #999ea6 on a photo whose white plates read #f7f7f6, and the letters are the same grey (#aeb5bd)."
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "size and letters",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/05_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "switched off, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "B_PADS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/Effektpads__Hercules-DJControl-Inpulse-200-MK3-DJ-Controller-Test-1024x614.jpg",
+     "shows": "lit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M10",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what it does",
+     "pdf_page": 10
+    }
+   ],
+   "build": [
+    "Rounded block with a 0.5 mm soft top edge, clear material.",
+    "Black printed field on the top, the letters left open so that they glow.",
+    "Opening in the deck 0.2 mm larger all round."
+   ],
+   "used_for": ["deck_left.cue", "deck_right.cue"]
+  },
+  {
+   "id": "key_play",
+   "name": "PLAY / PAUSE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 20.45, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "clear block"},
+    "d": {"v": 13.15, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "clear block"},
+    "h": {"v": 2.17, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.1, "how": "the printed top, found by its letters in three pictures"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "seen from above"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.85, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "a dark line 0.1 to 0.2 mm wide runs round the key"},
+    "opening_d": {"v": 13.55, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "the same"},
+    "top_print_w": {"v": 17.65, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "black field, the same on eight photos of two units"},
+    "top_print_d": {"v": 10.3, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "black field"},
+    "rim_w": {"v": 1.4, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "clear rim"},
+    "top_edge_r": {"v": 0.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "FLAT+HIGH+RIGHT+LEFT",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0, 0], [0.0, 1.67], [0.067, 1.92], [0.25, 2.103], [0.5, 2.17]], "w": 20.45, "d": 13.15, "r": 0.9, "colour": "#02e08f", "glow": 0.5},
+     {"box": [17.65, 10.3, 0.08], "r": 0.25, "at": [0, 0, 2.11], "colour": "#050409"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#02e08f", "cap_color": "#050409", "hole": {"w": 20.85, "d": 13.55}},
+   "material": "clear plastic with a black printed top",
+   "colour": "#02e08f rim when lit, #999ea6 when off, #050409 top",
+   "finish": "satin, slightly milky sides and rim, satin top",
+   "detail": [
+    "Walls are nearly upright.",
+    "The rim is 1.3 mm wide on both photographed units; the studio pictures show only 0.5 to 0.8 mm and 1.2 times larger signs. The packet follows the real units."
+   ],
+   "light": {
+    "colour": "#02e08f",
+    "where": "the clear block glows: the rim round the black top, the side walls and the letters",
+    "off": "Off, the block is a light blue-grey, #999ea6 on a photo whose white plates read #f7f7f6, and the letters are the same grey (#aeb5bd)."
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "size and icon",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/12_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "lit, both decks",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M11",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what it does",
+     "pdf_page": 11
+    }
+   ],
+   "build": [
+    "Rounded block with a 0.5 mm soft top edge, clear material.",
+    "Black printed field on the top, the letters left open so that they glow.",
+    "Opening in the deck 0.2 mm larger all round."
+   ],
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "key_mixer",
+   "name": "Mixer key (headphone cue 1 and 2, master, beatmatch guide)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 18.5, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "clear block"},
+    "d": {"v": 7.57, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "clear block"},
+    "h": {"v": 2.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.1, "how": "the printed top, found by its letters in three pictures"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "seen from above"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.9, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "a dark line 0.1 to 0.2 mm wide runs round the key"},
+    "opening_d": {"v": 7.97, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "the same"},
+    "top_print_w": {"v": 15.8, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "black field, the same on eight photos of two units"},
+    "top_print_d": {"v": 5.05, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "black field"},
+    "rim_w": {"v": 1.35, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "clear rim"},
+    "top_edge_r": {"v": 0.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "FLAT+HIGH+RIGHT+LEFT",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0, 0], [0.0, 1.5], [0.067, 1.75], [0.25, 1.933], [0.5, 2.0]], "w": 18.5, "d": 7.57, "r": 0.9, "colour": "#f2fafc", "glow": 0.5},
+     {"box": [15.8, 5.05, 0.08], "r": 0.25, "at": [0, 0, 1.94], "colour": "#050409"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#f2fafc", "cap_color": "#050409", "hole": {"w": 18.9, "d": 7.97}},
+   "material": "clear plastic with a black printed top",
+   "colour": "#f2fafc rim when lit, #999ea6 when off, #050409 top",
+   "finish": "satin, slightly milky sides and rim, satin top",
+   "detail": [
+    "Walls are nearly upright.",
+    "The rim is 1.3 mm wide on both photographed units; the studio pictures show only 0.5 to 0.8 mm and 1.2 times larger signs. The packet follows the real units.",
+    "One moulding with three different prints: headphones (twice), the word master, two arrow heads."
+   ],
+   "light": {
+    "colour": "#f2fafc",
+    "where": "the clear block glows: the rim round the black top, the side walls and the letters",
+    "off": "Off, the block is a light blue-grey, #999ea6 on a photo whose white plates read #f7f7f6, and the letters are the same grey (#aeb5bd)."
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "four keys, size and print",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/05_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "three of them switched off",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "C_GUIDE",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651730/21625863_800.jpg",
+     "shows": "guide key close up",
+     "found_on": "https://www.thomann.de/be/hercules_dj_learning_kit_mk3.htm"
+    },
+    {
+     "source": "U_MIXER",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994511_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M23",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what they do",
+     "pdf_page": 23
+    }
+   ],
+   "build": [
+    "Rounded block with a 0.5 mm soft top edge, clear material.",
+    "Black printed field on the top, the letters left open so that they glow.",
+    "Opening in the deck 0.2 mm larger all round."
+   ],
+   "used_for": ["mixer.cue_1", "mixer.cue_2", "mixer.cue_master", "mixer.guide"]
+  },
+  {
+   "id": "key_loop",
+   "name": "LOOP key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.04, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "clear body"},
+    "h": {"v": 2.1, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.1, "how": "the printed top, found by its letters in three pictures"}
+   },
+   "dims": {
+    "opening_dia": {"v": 10.44, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "thin dark line round it"},
+    "top_print_dia": {"v": 7.4, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.2, "how": "black disc"},
+    "rim_w": {"v": 1.32, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "clear rim"},
+    "top_edge_r": {"v": 0.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "FLAT+HIGH+RIGHT+LEFT",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[5.02, 0], [5.02, 1.6], [4.953, 1.85], [4.77, 2.033], [4.52, 2.1]], "colour": "#12a8ff", "glow": 0.5},
+     {"cyl": [7.4, 0.08], "at": [0, 0, 2.04], "colour": "#050409"}
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#12a8ff", "cap_color": "#050409", "hole_dia": 10.44},
+   "material": "clear plastic with a black printed top",
+   "colour": "#12a8ff rim when lit, #999ea6 when off, #050409 top",
+   "finish": "satin, slightly milky side and rim, satin top",
+   "detail": ["The rim is 1.3 mm wide on both photographed units; the studio pictures show only 0.5 to 0.8 mm and 1.2 times larger signs. The packet follows the real units."],
+   "light": {
+    "colour": "#12a8ff",
+    "where": "the clear block glows: the rim round the black top, the side walls and the letters",
+    "off": "Off, the block is a light blue-grey, #999ea6 on a photo whose white plates read #f7f7f6, and the letters are the same grey (#aeb5bd)."
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "size and letters",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/05_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "switched off, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "C_KEYS",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651730/21625858_800.jpg",
+     "shows": "close up",
+     "found_on": "https://www.thomann.de/be/hercules_dj_learning_kit_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M14",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what it does",
+     "pdf_page": 14
+    }
+   ],
+   "build": ["Low cylinder with a 0.5 mm soft top edge, clear material.", "Black printed disc on the top, the letters or lines left open."],
+   "used_for": ["deck_left.loop", "deck_right.loop"]
+  },
+  {
+   "id": "key_assist",
+   "name": "ASSIST. / PREP. key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.72, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "clear body"},
+    "h": {"v": 1.9, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.1, "how": "the printed top, found by its letters in three pictures"}
+   },
+   "dims": {
+    "opening_dia": {"v": 10.12, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "thin dark line round it"},
+    "top_print_dia": {"v": 8.3, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.2, "how": "black disc"},
+    "rim_w": {"v": 0.71, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.15, "how": "clear rim"},
+    "top_edge_r": {"v": 0.5, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "soft edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "top face",
+    "c": "photo",
+    "src": "FLAT+HIGH+RIGHT+LEFT",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[4.86, 0], [4.86, 1.4], [4.793, 1.65], [4.61, 1.833], [4.36, 1.9]], "colour": "#f2fafc", "glow": 0.5},
+     {"cyl": [8.3, 0.08], "at": [0, 0, 1.84], "colour": "#050409"}
+    ]
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#f2fafc", "cap_color": "#050409", "hole_dia": 10.12},
+   "material": "clear plastic with a black printed top",
+   "colour": "#f2fafc rim when lit, #999ea6 when off, #050409 top",
+   "finish": "satin, slightly milky side and rim, satin top",
+   "detail": ["Its rim is narrower than on the other lit keys: 0.7 mm."],
+   "light": {
+    "colour": "#f2fafc",
+    "where": "the clear block glows: the rim round the black top, the side walls and the letters",
+    "off": "Off, the block is a light blue-grey, #999ea6 on a photo whose white plates read #f7f7f6, and the letters are the same grey (#aeb5bd)."
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "size and list icon",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_KNOBS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/13_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "switched off, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_MIXER",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994511_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M21",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what it does",
+     "pdf_page": 21
+    }
+   ],
+   "build": ["Low cylinder with a 0.5 mm soft top edge, clear material.", "Black printed disc on the top, the letters or lines left open."],
+   "used_for": ["mixer.assist"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key, black body",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 20.2, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "body"},
+    "d": {"v": 6.4, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "body"},
+    "h": {"v": 1.85, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "edge of the bevelled frame"},
+    "corner_r": {"v": 0.6, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "seen from above"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.6, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "opening_d": {"v": 6.8, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "frame_bevel": {"v": 0.6, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.3, "how": "the frame slopes up to the white plate"}
+   },
+   "profile": {"kind": "solids", "inset": [[0, 0], [0, 1.25], [0.6, 1.85]], "base": "top face", "c": "photo", "src": "FLAT+HIGH", "tol": 0.3},
+   "look": {"type": "button", "style": "rubber unlit", "cap_color": "#1c1d20", "hole": {"w": 20.6, "d": 6.8}},
+   "material": "black plastic",
+   "colour": "#1c1d20",
+   "finish": "satin black",
+   "detail": [
+    "Not lit. The black frame is bevelled; a white plate with the word stands out of it.",
+    "Both photographed units print shift in small letters; the studio pictures print SHIFT."
+   ],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "size",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/05_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "C_KEYS",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651730/21625858_800.jpg",
+     "shows": "close up",
+     "found_on": "https://www.thomann.de/be/hercules_dj_learning_kit_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M9",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what it does",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Low block with a bevelled frame.", "Set the white plate into it."],
+   "used_for": ["deck_left.shift", "deck_right.shift"]
+  },
+  {
+   "id": "shift_plate",
+   "name": "SHIFT key, white plate",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 17.85, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "d": {"v": 4.3, "c": "photo", "src": "B_ANGLE+B_TOP+B_TITLE+B_FADERS+B_KNOBS", "tol": 0.2, "how": "4.1 on the studio picture"},
+    "h": {"v": 0.32, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.1, "how": "from 1.85 to 2.17"},
+    "corner_r": {"v": 0.3, "c": "photo", "src": "FLAT", "tol": 0.2}
+   },
+   "profile": {"kind": "solids", "inset": [[0, 0], [0, 0.17], [0.15, 0.32]], "base": "1.85 above the top face", "c": "photo", "src": "FLAT+HIGH", "tol": 0.2},
+   "look": {"type": "button_cap"},
+   "material": "white plastic or printed plate",
+   "colour": "#fafdfe",
+   "finish": "satin white",
+   "detail": ["Dark grey word shift, 1.9 mm high over all."],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "plate",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/05_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "plate and word",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "C_KEYS",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651730/21625858_800.jpg",
+     "shows": "plate stands out of the frame",
+     "found_on": "https://www.thomann.de/be/hercules_dj_learning_kit_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    }
+   ],
+   "build": ["Thin plate with a 0.15 mm edge radius, word printed dark."],
+   "used_for": ["deck_left.shift_plate", "deck_right.shift_plate"]
+  },
+  {
+   "id": "key_load",
+   "name": "LOAD key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 17.8, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "black key"},
+    "d": {"v": 6.9, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "black key"},
+    "h": {"v": 1.65, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "middle; its edge is at 1.45"},
+    "corner_r": {"v": 0.8, "c": "photo", "src": "FLAT", "tol": 0.3}
+   },
+   "dims": {
+    "opening_w": {"v": 18.9, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "dark hole round the key"},
+    "opening_d": {"v": 7.8, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "dark hole round the key"},
+    "edge_h": {"v": 1.45, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2}
+   },
+   "profile": {"kind": "solids", "inset": [[0, 0], [0, 1.2], [0.25, 1.45], [1.6, 1.6], [3.0, 1.65]], "base": "top face", "c": "photo", "src": "FLAT+HIGH", "tol": 0.3},
+   "look": {"type": "button", "style": "rubber unlit", "cap_color": "#3b3d3c", "hole": {"w": 18.9, "d": 7.8}},
+   "material": "black plastic",
+   "colour": "#2c2d2d",
+   "finish": "satin, slightly domed",
+   "detail": ["Not lit; white printed word.", "Stands in a hole that is 0.5 mm wider all round, unlike the lit keys."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "key and hole",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_JOG",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/06_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_MIXER",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994511_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M20",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what it does",
+     "pdf_page": 20
+    }
+   ],
+   "build": ["Low block, top domed by 0.2 mm, soft edges.", "White word on the top."],
+   "used_for": ["mixer.load_1", "mixer.load_2"]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 8,
+   "size": {
+    "w": {"v": 20.4, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "d": {"v": 20.3, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "h": {"v": 2.07, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.1, "how": "flat top: the printed numbers of eight pads in three pictures"},
+    "corner_r": {"v": 0.9, "c": "photo", "src": "FLAT", "tol": 0.3}
+   },
+   "dims": {
+    "opening_w": {"v": 20.8, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "opening_d": {"v": 20.7, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "side_h": {"v": 1.3, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "upright side wall up to the rounding"},
+    "top_edge_r": {"v": 0.75, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "round top edge, from the far edges in three pictures"}
+   },
+   "profile": {
+    "kind": "solids",
+    "inset": [[0, 0], [0.0, 1.32], [0.1, 1.695], [0.375, 1.97], [0.75, 2.07]],
+    "base": "top face",
+    "c": "photo",
+    "src": "FLAT+HIGH+RIGHT+LEFT",
+    "tol": 0.2
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "photo_color": "#22ccfe"},
+   "material": "milky translucent rubber or plastic",
+   "colour": "#22ccfe lit in the pictures, light grey-white #d8dee2 when off",
+   "finish": "satin",
+   "detail": ["Small dark number 1 to 4 in the lower right corner."],
+   "light": {
+    "colour": "#22ccfe",
+    "where": "whole pad, any colour; a soft brighter spot in the middle",
+    "off": "milky grey-white, #d8dee2 on a photo whose white plates read #f7f7f6"
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber pad over a contact"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "eight pads",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_ANGLE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/09_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "B_PADS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/Effektpads__Hercules-DJControl-Inpulse-200-MK3-DJ-Controller-Test-1024x614.jpg",
+     "shows": "lit in two colours, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "height",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-left-angle/top-left-angle-xl.jpg",
+     "shows": "side walls",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M19",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what they do",
+     "pdf_page": 19
+    }
+   ],
+   "build": ["Block 2.07 mm high with a round top edge, radius 0.75 mm.", "Emissive milky material with a soft hot spot.", "Number printed dark in the corner."],
+   "used_for": ["deck_left.pad_1", "deck_left.pad_2", "deck_left.pad_3", "deck_left.pad_4", "deck_right.pad_1", "deck_right.pad_2", "deck_right.pad_3", "deck_right.pad_4"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 14.8, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "left to right at the foot"},
+     "d": {"v": 11.7, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "rear to front at the foot"},
+     "h": {"v": 13.65, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.3, "how": "top above the deck face: 13.4 left, 13.9 right"},
+     "color": "#2a2a2c",
+     "finish": "matt",
+     "line": "over the ridge and down both ends",
+     "line_color": "#f4f5f4"
+    }
+   },
+   "dims": {
+    "opening_w": {"v": 19.35, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "opening of the sunk tray"},
+    "opening_d": {"v": 62.55, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "opening of the sunk tray"},
+    "base_above_deck": {"v": 1.4, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "foot of the cap above the deck face"},
+    "line_w": {"v": 12.0, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "white line across the ridge"},
+    "line_d": {"v": 1.0, "c": "photo", "src": "FLAT", "tol": 0.2},
+    "line_h": {"v": 0.05, "c": "est", "src": null, "tol": 0.1, "how": "level with the cap"},
+    "ridge_d": {"v": 4.9, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "flat ridge, rear to front"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "what": "wide = seen from the front, narrow = seen from the end; heights from the deck face",
+    "wide": [[-7.4, 1.4], [-7.0, 4.65], [-6.5, 12.75], [-6.2, 13.3], [-5.6, 13.65], [5.6, 13.65], [6.2, 13.3], [6.5, 12.75], [7.0, 4.65], [7.4, 1.4]],
+    "narrow": [
+     [-5.85, 1.4], [-5.3, 4.65], [-4.7, 5.5], [-4.15, 6.5], [-3.65, 8.0], [-3.15, 10.0], [-2.8, 12.0], [-2.65, 13.3], [-2.45, 13.65], [2.45, 13.65], [2.65, 13.3],
+     [2.8, 12.0], [3.15, 10.0], [3.65, 8.0], [4.15, 6.5], [4.7, 5.5], [5.3, 4.65], [5.85, 1.4]
+    ],
+    "solids": [
+     {
+      "pts": [[-7.4, 1.4], [-7.0, 4.65], [-6.5, 12.75], [-6.2, 13.3], [-5.6, 13.65], [5.6, 13.65], [6.2, 13.3], [6.5, 12.75], [7.0, 4.65], [7.4, 1.4]],
+      "d": 20,
+      "within": {
+       "pts": [
+        [-5.85, 1.4], [-5.3, 4.65], [-4.7, 5.5], [-4.15, 6.5], [-3.65, 8.0], [-3.15, 10.0], [-2.8, 12.0], [-2.65, 13.3], [-2.45, 13.65], [2.45, 13.65], [2.65, 13.3],
+        [2.8, 12.0], [3.15, 10.0], [3.65, 8.0], [4.15, 6.5], [4.7, 5.5], [5.3, 4.65], [5.85, 1.4]
+       ],
+       "d": 20,
+       "turn": 90
+      }
+     },
+     {
+      "pts": [
+       [-7.43, 1.404], [-7.03, 4.652], [-6.53, 12.753], [-6.221, 13.321], [-5.601, 13.68], [5.601, 13.68], [6.221, 13.321], [6.53, 12.753], [7.03, 4.652], [7.43, 1.404],
+       [7.003, 1.351], [6.601, 4.618], [6.102, 12.713], [5.917, 13.017], [5.588, 13.25], [-5.588, 13.25], [-5.917, 13.017], [-6.102, 12.713], [-6.601, 4.618],
+       [-7.003, 1.351]
+      ],
+      "d": 1.0,
+      "turn": 0,
+      "colour": "#f4f5f4"
+     }
+    ],
+    "c": "photo",
+    "src": "HIGH+RIGHT+LEFT+FRONT",
+    "tol": 0.3
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#2a2a2c",
+   "finish": "matt black with a fine grain",
+   "detail": ["A ridge runs left to right; front and rear are scooped down to low lips.", "White line 1 mm wide along the ridge and down both ends."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 36.5, "c": "photo", "src": "FLAT", "tol": 1, "how": "first to last scale line"}},
+   "references": [
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "scooped front",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-left-angle/top-left-angle-xl.jpg",
+     "shows": "end outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_TEMPO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/Pitch_Hercules-DJControl-Inpulse-200-MK3-DJ-Controller-Test-1024x614.jpg",
+     "shows": "in its tray",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/front/front-xl.jpg",
+     "shows": "wide outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M12",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what it does",
+     "pdf_page": 12
+    }
+   ],
+   "build": ["Pull the narrow outline along x, taper the ends to the wide outline.", "Round the edges 0.4 mm.", "White line over the ridge and both ends."],
+   "unknown": ["how the cap grips its stem"],
+   "used_for": ["deck_left.tempo", "deck_right.tempo"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Volume fader and crossfader cap",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 15.1, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "long side at the foot"},
+     "d": {"v": 7.9, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "short side at the foot"},
+     "h": {"v": 16.05, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.3, "how": "top above the deck face on the volume faders: 16.35 on channel 1, 15.8 on channel 2"},
+     "color": "#2a2a2c",
+     "finish": "satin",
+     "line": "over the top and down both ends",
+     "line_color": "#f4f5f4"
+    }
+   },
+   "dims": {
+    "base_above_deck": {"v": 3.75, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "foot of a volume cap above the deck face"},
+    "body_h": {"v": 12.3, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "foot to top"},
+    "line_w": {"v": 12.7, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "white line along the long side"},
+    "line_d": {"v": 1.15, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "white line"},
+    "line_h": {"v": 0.05, "c": "est", "src": null, "tol": 0.1, "how": "level with the cap"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "what": "wide = seen across the long side, narrow = seen across the short side; heights from the deck face at a volume fader",
+    "wide": [[-7.55, 3.75], [-6.6, 15.5], [-5.9, 16.05], [5.9, 16.05], [6.6, 15.5], [7.55, 3.75]],
+    "narrow": [[-3.95, 3.75], [-3.43, 15.5], [-2.72, 16.05], [2.72, 16.05], [3.43, 15.5], [3.95, 3.75]],
+    "solids": [
+     {
+      "pts": [[-7.55, 3.75], [-6.6, 15.5], [-5.9, 16.05], [5.9, 16.05], [6.6, 15.5], [7.55, 3.75]],
+      "d": 20,
+      "within": {"pts": [[-3.95, 3.75], [-3.43, 15.5], [-2.72, 16.05], [2.72, 16.05], [3.43, 15.5], [3.95, 3.75]], "d": 20, "turn": 90}
+     },
+     {
+      "pts": [
+       [-7.58, 3.752], [-6.63, 15.504], [-5.901, 16.08], [5.901, 16.08], [6.63, 15.504], [7.58, 3.752], [7.151, 3.718], [6.204, 15.447], [5.882, 15.65], [-5.882, 15.65],
+       [-6.204, 15.447], [-7.151, 3.718]
+      ],
+      "d": 1.15,
+      "turn": 0,
+      "colour": "#f4f5f4"
+     }
+    ],
+    "c": "photo",
+    "src": "HIGH+RIGHT+LEFT+FRONT",
+    "tol": 0.3
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#2a2a2c",
+   "finish": "satin black",
+   "detail": [
+    "One moulding for three faders: on the crossfader it is turned by 90 degrees and sits 1.85 mm lower.",
+    "White line 1.15 mm wide over the top and down both short ends."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 36.5, "c": "photo", "src": "FLAT", "tol": 1, "how": "first to last scale line"}},
+   "references": [
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "outlines",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/05_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "three caps close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "C_FADER",
+     "url": "https://images.static-thomann.de/pics/bdb/_65/651730/21625853_800.jpg",
+     "shows": "crossfader cap close up",
+     "found_on": "https://www.thomann.de/be/hercules_dj_learning_kit_mk3.htm"
+    },
+    {
+     "source": "U_MIXER",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994511_800.jpg",
+     "shows": "three caps on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/front/front-xl.jpg",
+     "shows": "crossfader cap outline",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "M27",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what they do",
+     "pdf_page": 27
+    }
+   ],
+   "build": ["Loft from the foot rectangle to the top rectangle.", "Bevel the top edges.", "White line over the top and both ends."],
+   "unknown": ["how the cap grips its stem"],
+   "used_for": ["mixer.fader_1", "mixer.fader_2", "mixer.crossfader"]
+  },
+  {
+   "id": "fader_stem",
+   "name": "Stem of a volume fader or the crossfader",
+   "kind": "lever",
+   "count": 3,
+   "size": {
+    "w": {"v": 1.05, "c": "photo", "src": "FLAT", "tol": 0.15, "how": "thin side"},
+    "d": {"v": 3.6, "c": "photo", "src": "FLAT", "tol": 0.3, "how": "along the slot"},
+    "h": {"v": 7.0, "c": "est", "src": null, "tol": 2, "how": "from below the deck into the cap"}
+   },
+   "look": {"type": "stem"},
+   "material": "steel or grey plastic",
+   "colour": "#8f9092",
+   "finish": "plain metal look",
+   "detail": ["Shows as a light grey tongue between cap and slot."],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "stem behind the volume caps",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_TEMPO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/Pitch_Hercules-DJControl-Inpulse-200-MK3-DJ-Controller-Test-1024x614.jpg",
+     "shows": "in the slot of a volume fader",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "HIGH",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-angle/top-down-angle-xl.jpg",
+     "shows": "gap between cap and deck",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "U_MIXER",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994511_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    }
+   ],
+   "build": ["Flat tongue standing in the slot, long side along the slot."],
+   "unknown": ["full length"],
+   "used_for": ["mixer.fader_1_stem", "mixer.fader_2_stem", "mixer.crossfader_stem"]
+  },
+  {
+   "id": "tempo_stem",
+   "name": "Stem of a tempo fader",
+   "kind": "lever",
+   "count": 2,
+   "size": {
+    "w": {"v": 1.25, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.3, "how": "thin side"},
+    "d": {"v": 3.6, "c": "est", "src": null, "tol": 0.8, "how": "as on the other faders; it is not in sight"},
+    "h": {"v": 7.0, "c": "est", "src": null, "tol": 2, "how": "from below the tray into the cap"}
+   },
+   "look": {"type": "stem"},
+   "material": "steel or grey plastic",
+   "colour": "#8f9092",
+   "finish": "plain metal look",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/front/front-xl.jpg",
+     "shows": "gap under the cap",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-left-angle/top-left-angle-xl.jpg",
+     "shows": "gap under the cap",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    }
+   ],
+   "build": ["Flat tongue standing in the slot, long side along the slot."],
+   "unknown": ["full length"],
+   "used_for": ["deck_left.tempo_stem", "deck_right.tempo_stem"]
+  },
+  {
+   "id": "tempo_tray",
+   "name": "Sunk tray of the tempo fader",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 19.35, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "opening"},
+    "d": {"v": 62.55, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "opening"},
+    "h": {"v": 4.05, "c": "est", "src": null, "tol": 0.5, "how": "2.55 deep, and a floor of about 1.5"}
+   },
+   "dims": {
+    "depth": {"v": 2.55, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.2, "how": "floor below the deck face: 2.70 left, 2.36 right"},
+    "wall_lean": {"v": 0.4, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "the walls lean in by this much"},
+    "corner_r": {"v": 0.6, "c": "photo", "src": "FLAT", "tol": 0.3},
+    "floor": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "4.05 below the top face",
+    "c": "photo",
+    "src": "FLAT+HIGH+RIGHT+LEFT",
+    "tol": 0.3,
+    "solids": [
+     {"box": [19.33, 62.53, 4.05], "r": 0.6},
+     {"inset": [[0.4, 0], [0.02, 2.55], [0.02, 4]], "w": 19.33, "d": 62.53, "r": 0.6, "at": [0, 0, 1.5], "cut": true},
+     {"box": [2.86, 41.49, 4], "r": 0.3, "at": [0, 0.2, -1], "cut": true}
+    ]
+   },
+   "look": {"type": "recess"},
+   "material": "part of the shell moulding (built as its own piece)",
+   "colour": "#1a1a1b",
+   "finish": "matt black, smooth",
+   "detail": ["Sunk, not raised; its upper edge catches the light. The scale lines and the word tempo are printed on its floor."],
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "tray",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/12_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "scale on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "depth on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-left-angle/top-left-angle-xl.jpg",
+     "shows": "walls of the tray",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    }
+   ],
+   "build": ["Cut the opening, add walls that lean in 0.4 mm and a floor 2.55 mm down.", "Cut the slot through the floor."],
+   "used_for": ["deck_left.tempo_tray", "deck_right.tempo_tray"]
+  },
+  {
+   "id": "led_beat_left",
+   "name": "Beat align arrow, left",
+   "kind": "led",
+   "count": 2,
+   "size": {"w": {"v": 7.4, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "over all"}, "d": {"v": 7.05, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "over all"}},
+   "dims": {"depth_of_insert": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "clear insert in the deck"}},
+   "profile": {"kind": "plan", "xy": [[-3.7, -3.525], [2.75, -1.075], [3.7, 3.525]], "h": 0.6, "base": ".6 below the top face", "c": "photo", "src": "FLAT", "tol": 0.2},
+   "look": {"type": "led_meter", "style": "indicator_triangle", "light": "#f8021c"},
+   "material": "frosted clear plastic",
+   "colour": "#8a8a8a",
+   "finish": "satin, bright edge",
+   "detail": ["Long pointed triangle; the tip points to the rear left.", "Flush with the deck."],
+   "light": {"colour": "#f8021c", "where": "whole window", "off": "#8a8a8a"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "both arrows of a deck",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_ANGLE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/09_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "B_TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/12_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "lit red",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "M26",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what they show",
+     "pdf_page": 26
+    }
+   ],
+   "build": ["Clear insert with this outline, flush with the deck, emissive when lit."],
+   "unknown": ["depth of the insert"],
+   "used_for": ["deck_left.align_left", "deck_right.align_left"]
+  },
+  {
+   "id": "led_beat_right",
+   "name": "Beat align arrow, right",
+   "kind": "led",
+   "count": 2,
+   "size": {"w": {"v": 7.2, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "over all"}, "d": {"v": 7.0, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "over all"}},
+   "dims": {"depth_of_insert": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "clear insert in the deck"}},
+   "profile": {"kind": "plan", "xy": [[3.6, -3.5], [-2.75, -0.9], [-3.6, 3.5]], "h": 0.6, "base": ".6 below the top face", "c": "photo", "src": "FLAT", "tol": 0.2},
+   "look": {"type": "led_meter", "style": "indicator_triangle", "light": "#f8021c"},
+   "material": "frosted clear plastic",
+   "colour": "#8a8a8a",
+   "finish": "satin, bright edge",
+   "detail": ["Long pointed triangle; the tip points to the rear right.", "Flush with the deck."],
+   "light": {"colour": "#f8021c", "where": "whole window", "off": "#8a8a8a"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "both arrows of a deck",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_ANGLE",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/09_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "B_TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/12_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "lit red",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "M26",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what they show",
+     "pdf_page": 26
+    }
+   ],
+   "build": ["Clear insert with this outline, flush with the deck, emissive when lit."],
+   "unknown": ["depth of the insert"],
+   "used_for": ["deck_left.align_right", "deck_right.align_right"]
+  },
+  {
+   "id": "led_tempo_up",
+   "name": "Tempo arrow, up",
+   "kind": "led",
+   "count": 2,
+   "size": {"w": {"v": 2.25, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "over all"}, "d": {"v": 4.6, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "over all"}},
+   "dims": {"depth_of_insert": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "clear insert in the deck"}},
+   "profile": {"kind": "plan", "xy": [[-1.125, -2.3], [1.125, 2.3], [-1.125, 1.05]], "h": 0.6, "base": ".6 below the top face", "c": "photo", "src": "FLAT", "tol": 0.2},
+   "look": {"type": "led_meter", "style": "indicator_triangle", "light": "#f8021c"},
+   "material": "frosted clear plastic",
+   "colour": "#576e74",
+   "finish": "satin, bright edge",
+   "detail": ["Small pointed triangle; the tip points to the rear.", "Flush with the deck."],
+   "light": {"colour": "#f8021c", "where": "whole window", "off": "#576e74"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "arrows beside the tray",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_TEMPO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/Pitch_Hercules-DJControl-Inpulse-200-MK3-DJ-Controller-Test-1024x614.jpg",
+     "shows": "dark beside the green lamp",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "B_TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/12_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "lit red",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "M25",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what they show",
+     "pdf_page": 25
+    }
+   ],
+   "build": ["Clear insert with this outline, flush with the deck, emissive when lit."],
+   "unknown": ["depth of the insert"],
+   "used_for": ["deck_left.tempo_up", "deck_right.tempo_up"]
+  },
+  {
+   "id": "led_tempo_down",
+   "name": "Tempo arrow, down",
+   "kind": "led",
+   "count": 2,
+   "size": {"w": {"v": 2.1, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "over all"}, "d": {"v": 4.65, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "over all"}},
+   "dims": {"depth_of_insert": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "clear insert in the deck"}},
+   "profile": {"kind": "plan", "xy": [[1.05, -2.325], [-1.05, -1.025], [-0.75, 2.325]], "h": 0.6, "base": ".6 below the top face", "c": "photo", "src": "FLAT", "tol": 0.2},
+   "look": {"type": "led_meter", "style": "indicator_triangle", "light": "#f8021c"},
+   "material": "frosted clear plastic",
+   "colour": "#576e74",
+   "finish": "satin, bright edge",
+   "detail": ["Small pointed triangle; the tip points to the player.", "Flush with the deck."],
+   "light": {"colour": "#f8021c", "where": "whole window", "off": "#576e74"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "arrows beside the tray",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_TEMPO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/Pitch_Hercules-DJControl-Inpulse-200-MK3-DJ-Controller-Test-1024x614.jpg",
+     "shows": "dark beside the green lamp",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "B_TOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/12_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "lit red",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "M25",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what they show",
+     "pdf_page": 25
+    }
+   ],
+   "build": ["Clear insert with this outline, flush with the deck, emissive when lit."],
+   "unknown": ["depth of the insert"],
+   "used_for": ["deck_left.tempo_down", "deck_right.tempo_down"]
+  },
+  {
+   "id": "led_tempo_centre",
+   "name": "Tempo centre lamp",
+   "kind": "led",
+   "count": 2,
+   "size": {"w": {"v": 2.85, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "over all"}, "d": {"v": 1.15, "c": "photo", "src": "FLAT", "tol": 0.2, "how": "over all"}},
+   "dims": {
+    "depth_of_insert": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "clear insert in the deck"},
+    "corner_r": {"v": 0.57, "c": "photo", "src": "FLAT", "tol": 0.1, "how": "round ends"}
+   },
+   "profile": {"kind": "solids", "inset": [[0, 0], [0, 0.6]], "base": ".6 below the top face", "c": "photo", "src": "FLAT", "tol": 0.2},
+   "look": {"type": "led_meter", "style": "indicator", "light": "#05fc73"},
+   "material": "frosted clear plastic",
+   "colour": "#8a8a8a",
+   "finish": "satin, bright edge",
+   "detail": ["Small pill with round ends.", "Flush with the deck."],
+   "light": {"colour": "#05fc73", "where": "whole window", "off": "#8a8a8a"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "green lamp",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_TEMPO",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/Pitch_Hercules-DJControl-Inpulse-200-MK3-DJ-Controller-Test-1024x614.jpg",
+     "shows": "lit, close up",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "M12",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "lit when the fader is in the middle",
+     "pdf_page": 12
+    }
+   ],
+   "build": ["Clear insert with this outline, flush with the deck, emissive when lit."],
+   "unknown": ["depth of the insert"],
+   "used_for": ["deck_left.tempo_centre", "deck_right.tempo_centre"]
+  },
+  {
+   "id": "led_dot",
+   "name": "Round lamp beside the tempo tray",
+   "kind": "led",
+   "count": 2,
+   "size": {"dia": {"v": 1.45, "c": "photo", "src": "FLAT", "tol": 0.15}},
+   "dims": {"depth_of_insert": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "clear insert in the deck"}},
+   "look": {"type": "lamp", "style": "round", "light": "#f0f0f0"},
+   "material": "frosted clear plastic",
+   "colour": "#e6e6e6",
+   "finish": "satin",
+   "detail": ["On the line of the tempo centre. The manual does not name it."],
+   "light": {"colour": "#f0f0f0", "where": "whole dot", "off": "dark blue-black, #06084c next to lit pads"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/top-down-flat/top-down-flat-xl.jpg",
+     "shows": "white dot between pad 2 and the tray",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_PADS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/Effektpads__Hercules-DJControl-Inpulse-200-MK3-DJ-Controller-Test-1024x614.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_DECK",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994506_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "L2",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_Instruction_Manual.pdf",
+     "shows": "in the line drawing",
+     "pdf_page": 2
+    }
+   ],
+   "build": ["Round clear insert, flush with the deck."],
+   "unknown": ["what it shows"],
+   "used_for": ["deck_left.lamp_dot", "deck_right.lamp_dot"]
+  },
+  {
+   "id": "rca_socket",
+   "name": "RCA socket, metal barrel",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "metal barrel"},
+    "protrude": {"v": 6.8, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.5, "how": "stands out of the rear wall"}
+   },
+   "dims": {
+    "insert_dia": {"v": 5.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "coloured ring"},
+    "hole_dia": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "pin hole"},
+    "front_edge_r": {"v": 1.25, "c": "pub", "src": "std:rca_jack_pcb_single_kycon_klpx", "how": "full round front edge of this class of socket"},
+    "pitch": {"v": 14.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "centre to centre"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall; it goes on 3 mm inside",
+    "c": "photo",
+    "src": "REAR+U_SOCKETS",
+    "tol": 0.3,
+    "solids": [{"rz": [[2.95, -3], [4.2, -3], [4.2, 6.2], [4.05, 6.55], [3.7, 6.8], [3.4, 6.8], [3.05, 6.55], [2.95, 6.2], [2.95, -3]]}]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel-plated brass",
+   "colour": "#717274",
+   "finish": "polished nickel",
+   "detail": ["Barrel, coloured ring and hole agree with the shared Kycon KLPX socket (8.3 / 5.8 / 3.3).", "Each barrel stands in a half-round cut-out of the socket panel."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/back/back-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/01_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_SOCKETS",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994496_800.jpg",
+     "shows": "pair close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "U_HIGHREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994541_800.jpg",
+     "shows": "how far they stand out",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "L1",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_Instruction_Manual.pdf",
+     "shows": "rear line drawing",
+     "pdf_page": 1
+    },
+    {
+     "source": "M28",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what they are for",
+     "pdf_page": 28
+    }
+   ],
+   "build": ["Shared RCA socket, 6.8 mm out of the wall.", "Coloured insert inside the barrel."],
+   "standard_part": "rca_jack_pcb_single_kycon_klpx",
+   "used_for": ["rear.master_r", "rear.master_l"]
+  },
+  {
+   "id": "rca_insert_red",
+   "name": "Red insert of the right RCA socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "coloured ring"},
+    "protrude": {"v": 6.4, "c": "est", "src": null, "tol": 0.3, "how": "its face lies a little behind the rounded edge of the barrel"}
+   },
+   "dims": {"hole_dia": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "pin hole"}},
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR+U_SOCKETS",
+    "tol": 0.3,
+    "solids": [{"rz": [[1.65, -3], [2.95, -3], [2.95, 6.4], [1.95, 6.4], [1.65, 6.0], [1.65, -3]]}, {"cyl": [3.3, 0.5], "colour": "#050506"}]
+   },
+   "look": {"type": "socket_insert"},
+   "material": "plastic",
+   "colour": "#aa0207",
+   "finish": "gloss",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/back/back-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "U_SOCKETS",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994496_800.jpg",
+     "shows": "close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    }
+   ],
+   "build": ["Ring with a 3.3 mm hole inside the barrel, its mouth opened to 3.9 mm."],
+   "used_for": ["rear.insert_r"]
+  },
+  {
+   "id": "rca_insert_white",
+   "name": "White insert of the left RCA socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "coloured ring"},
+    "protrude": {"v": 6.4, "c": "est", "src": null, "tol": 0.3, "how": "its face lies a little behind the rounded edge of the barrel"}
+   },
+   "dims": {"hole_dia": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "pin hole"}},
+   "profile": {
+    "kind": "solids",
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR+U_SOCKETS",
+    "tol": 0.3,
+    "solids": [{"rz": [[1.65, -3], [2.95, -3], [2.95, 6.4], [1.95, 6.4], [1.65, 6.0], [1.65, -3]]}, {"cyl": [3.3, 0.5], "colour": "#050506"}]
+   },
+   "look": {"type": "socket_insert"},
+   "material": "plastic",
+   "colour": "#e8e8e6",
+   "finish": "gloss",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/back/back-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "U_SOCKETS",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994496_800.jpg",
+     "shows": "close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    }
+   ],
+   "build": ["Ring with a 3.3 mm hole inside the barrel, its mouth opened to 3.9 mm."],
+   "used_for": ["rear.insert_l"]
+  },
+  {
+   "id": "socket_panel",
+   "name": "Separate wall panel under the RCA sockets",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 26.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "at the base, x 154.7 to 181.1; 25.0 at its upper edge"},
+    "hgt": {"v": 13.85, "c": "photo", "src": "REAR", "tol": 0.3, "how": "from the base up to z 15.95"},
+    "protrude": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "wall thickness; its face is flush with the wall"}
+   },
+   "dims": {
+    "joint_width": {"v": 0.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "dark line at both sides; .5 along the upper edge"},
+    "notch_dia": {"v": 9.5, "c": "photo", "src": "REAR", "tol": 0.3, "how": "half-round notch under each socket, z 11.96 at its lowest"},
+    "step_w": {"v": 6.1, "c": "photo", "src": "REAR", "tol": 0.4, "how": "square step between the sockets, x 164.9 to 171"},
+    "step_z": {"v": 12.87, "c": "photo", "src": "REAR", "tol": 0.2, "how": "floor of that step above the desk; the tongue of the shell with the screw ends .4 above it"}
+   },
+   "profile": {
+    "kind": "plan",
+    "what": "seen from outside: x right, y down, from its middle",
+    "xy": [
+     [-13.2, 6.93], [13.2, 6.93], [12.5, -6.92], [11.99, -6.92], [11.73, -5.95], [11.27, -5.06], [10.63, -4.28], [9.84, -3.66], [8.94, -3.21], [7.97, -2.97], [6.96, -2.93],
+     [5.97, -3.11], [5.04, -3.49], [4.21, -4.06], [3.52, -4.79], [3.0, -5.65], [3.0, -3.84], [-3.1, -3.84], [-3.1, -6.15], [-3.54, -5.2], [-4.19, -4.37], [-5.0, -3.7],
+     [-5.93, -3.22], [-6.95, -2.96], [-8.0, -2.94], [-9.03, -3.14], [-9.99, -3.56], [-10.83, -4.19], [-11.52, -4.98], [-12.01, -5.91], [-12.29, -6.92], [-12.5, -6.92]
+    ],
+    "h": 2.0,
+    "base": "2 mm inside the wall",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "panel"},
+   "material": "ABS (est)",
+   "colour": "#1a1b1d",
+   "finish": "as the shell",
+   "detail": [
+    "Flush with the wall: neither raised nor sunk, only a dark joint shows it.",
+    "Its sides spread toward the base by 0.7 mm each.",
+    "Upper edge: a half-round notch under each socket and a square step between them, into which a tongue of the shell with the screw reaches down."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/back/back-xl.jpg",
+     "shows": "joint lines",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "U_SOCKETS",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994496_800.jpg",
+     "shows": "panel close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "U_REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994526_800.jpg",
+     "shows": "whole rear wall",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "L1",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_Instruction_Manual.pdf",
+     "shows": "rear line drawing",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Cut the wall along the joint and set the panel in flush, leaning with the wall.", "Keep the dark joint open: 0.9 mm at the sides, 0.5 mm above."],
+   "unknown": ["whether it is moulded on the bottom plate"],
+   "used_for": ["rear.socket_panel"]
+  },
+  {
+   "id": "rca_screw",
+   "name": "Screw between the RCA sockets",
+   "kind": "screw",
+   "count": 1,
+   "size": {"dia": {"v": 4.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "head"}, "h": {"v": 2.3, "c": "photo", "src": "REAR", "tol": 0.4, "how": "seen from above"}},
+   "profile": {
+    "kind": "solids",
+    "base": "seat of the head",
+    "c": "est",
+    "src": "U_BOTTOM",
+    "tol": 0.3,
+    "rz": [[2.1, 0], [2.2, 0.69], [1.892, 1.656], [1.1, 2.162], [0, 2.3]],
+    "solids": [
+     {"rz": [[2.1, 0], [2.2, 0.69], [1.892, 1.656], [1.1, 2.162], [0, 2.3]]},
+     {"box": [2.288, 0.704, 2.3], "at": [0, 0, 1.035], "cut": true},
+     {"box": [0.704, 2.288, 2.3], "at": [0, 0, 1.035], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#17171a",
+   "finish": "black",
+   "detail": ["Pan head with a cross recess; holds the socket block."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/back/back-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "U_SOCKETS",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994496_800.jpg",
+     "shows": "close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    }
+   ],
+   "build": ["Shared pan head screw, 4.4 mm head."],
+   "unknown": ["thread size"],
+   "standard_part": "screw_pan_phillips_iso7045",
+   "used_for": ["rear.rca_screw"]
+  },
+  {
+   "id": "cable_boot",
+   "name": "Cable boot",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.8, "c": "photo", "src": "REAR", "tol": 0.4, "how": "at the wall"},
+    "protrude": {"v": 12.0, "c": "photo", "src": "U_HIGHREAR+U_SOCKETS", "tol": 0.8, "how": "from the wall to the end"}
+   },
+   "dims": {
+    "end_dia": {"v": 9.2, "c": "photo", "src": "REAR", "tol": 0.4, "how": "free end"},
+    "slot_rows": {"v": 4.0, "c": "photo", "src": "U_SOCKETS", "tol": 0, "how": "counted on the brightened picture"},
+    "slot_width": {"v": 1.2, "c": "photo", "src": "U_SOCKETS", "tol": 0.4, "how": "along the boot; the rows start 2.7, 4.75, 7.45 and 9.5 from the wall"},
+    "bridge_width": {"v": 3.0, "c": "photo", "src": "U_SOCKETS", "tol": 1, "how": "between the two slots of a row, about 35 degrees"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[5.4, 0], [5.0, 6.0], [4.65, 11.5], [4.4, 12.0], [0, 12.0]],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR+U_SOCKETS+U_HIGHREAR",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[5.4, 0], [5.0, 6.0], [4.65, 11.5], [4.4, 12.0], [0, 12.0]]},
+     {"box": [14, 9, 1.2], "at": [0, -6, 2.7], "cut": true},
+     {"box": [14, 9, 1.2], "at": [0, 6, 2.7], "cut": true},
+     {"box": [9, 14, 1.2], "at": [-6, 0, 4.75], "cut": true},
+     {"box": [9, 14, 1.2], "at": [6, 0, 4.75], "cut": true},
+     {"box": [14, 9, 1.2], "at": [0, -6, 7.45], "cut": true},
+     {"box": [14, 9, 1.2], "at": [0, 6, 7.45], "cut": true},
+     {"box": [9, 14, 1.2], "at": [-6, 0, 9.5], "cut": true},
+     {"box": [9, 14, 1.2], "at": [6, 0, 9.5], "cut": true},
+     {"cyl": [4.4, 12], "colour": "#0a0a0b"}
+    ]
+   },
+   "look": {"type": "cable_boot"},
+   "material": "soft rubber",
+   "colour": "#1c1d1f",
+   "finish": "matt",
+   "detail": [
+    "Strain relief: a cone with four rows of slots, two slots in each row with a bridge between them.",
+    "Rows 1 and 3 from the wall have their bridges left and right, rows 2 and 4 above and below.",
+    "The cable leaves through the middle of the flat end."
+   ],
+   "references": [
+    {
+     "source": "U_SOCKETS",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994496_800.jpg",
+     "shows": "boot close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/01_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/back/back-xl.jpg",
+     "shows": "place and diameter",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "U_HIGHREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994541_800.jpg",
+     "shows": "length",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    }
+   ],
+   "build": [
+    "Lathe the cone.",
+    "Cut each row of slots from two sides, 1.2 mm wide, so that a 3 mm bridge stands in the middle; turn every row by 90 degrees against the one before."
+   ],
+   "used_for": ["rear.cable_boot"]
+  },
+  {
+   "id": "usb_cable",
+   "name": "Fixed USB cable (short piece)",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 4.75, "c": "photo", "src": "U_PLUG+U_SOCKETS", "tol": 0.3, "how": "4.5 to 5.0"},
+    "protrude": {"v": 130.0, "c": "est", "src": null, "tol": 40, "how": "only a stub for the model, see total_length"}
+   },
+   "dims": {
+    "total_length": {"v": 1200.0, "c": "est", "src": null, "tol": 300, "how": "4 to 5 turns of about 67 mm in the coil on B_BOX, plus the straight ends; no text states it"},
+    "boot_to_core": {"v": 83.0, "c": "photo", "src": "B_REAR", "tol": 10, "how": "along the cable, which lies on the desk there; solved camera"},
+    "fleck_pitch": {"v": 2.75, "c": "photo", "src": "U_PLUG", "tol": 0.3, "how": "along the cable, 0.58 of its diameter at five places"}
+   },
+   "look": {"type": "cable"},
+   "material": "braided sleeve",
+   "colour": "#1a1a1c",
+   "finish": "black braid with white flecks on all photos of real units (the studio picture of the rear shows a light grey braid)",
+   "detail": [
+    "Black fabric braid with a regular pattern of white flecks in rows along the cable.",
+    "In a row one fleck follows the other every 2.75 mm (0.58 of the diameter); a fleck is about 1 mm wide along the cable, 2 mm long across it and leans about 20 degrees. Two rows show at a time.",
+    "Not detachable."
+   ],
+   "references": [
+    {
+     "source": "U_PLUG",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994531_800.jpg",
+     "shows": "braid close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "B_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/01_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "from the boot to the coil",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "B_BOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/08_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "whole cable",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "U_HIGHREAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994541_800.jpg",
+     "shows": "cable at the boot",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "M28",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "USB-C 2.0 cable",
+     "pdf_page": 28
+    }
+   ],
+   "build": ["Sweep a 4.75 mm tube along any curve from the boot, through the ferrite core, to the plug.", "Braid as a normal and colour map."],
+   "unknown": ["exact length"],
+   "used_for": ["rear.usb_cable"]
+  },
+  {
+   "id": "cable_ferrite",
+   "name": "Ferrite core on the USB cable",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "dia": {"v": 13.5, "c": "photo", "src": "B_REAR+B_BOX", "tol": 1.0, "how": "barrel; 14.7 over the two raised ribs"},
+    "protrude": {"v": 27.5, "c": "photo", "src": "B_REAR+B_BOX", "tol": 2.5, "how": "along the cable: 26 with the solved camera of B_REAR, up to 30 on B_BOX"}
+   },
+   "dims": {
+    "rib_h": {"v": 0.65, "c": "photo", "src": "B_REAR", "tol": 0.3, "how": "raised ribs along both sides, broken by the grooves"},
+    "rib_w": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "seen only from the side"},
+    "groove_count": {"v": 4.0, "c": "photo", "src": "B_REAR", "tol": 0, "how": "round the middle"},
+    "groove_w": {"v": 1.0, "c": "photo", "src": "B_REAR", "tol": 0.3},
+    "groove_pitch": {"v": 2.1, "c": "photo", "src": "B_REAR", "tol": 0.3},
+    "hole_dia": {"v": 1.4, "c": "photo", "src": "B_REAR", "tol": 0.4, "how": "two small dark holes in a line along the barrel"},
+    "hole_spacing": {"v": 11.5, "c": "photo", "src": "B_REAR", "tol": 1.0},
+    "collar_dia": {"v": 10.0, "c": "photo", "src": "B_REAR", "tol": 1.0, "how": "short step at both ends"},
+    "collar_len": {"v": 1.2, "c": "photo", "src": "B_REAR", "tol": 0.5},
+    "boot_to_core": {"v": 83.0, "c": "photo", "src": "B_REAR", "tol": 10, "how": "along the cable"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "end toward the boot, along the cable",
+    "c": "photo",
+    "src": "B_REAR+B_BOX",
+    "tol": 1.0,
+    "solids": [
+     {
+      "rz": [
+       [2.4, 0], [5.0, 0], [5.0, 1.2], [6.35, 1.2], [6.75, 1.6], [6.75, 10.1], [6.15, 10.25], [6.15, 10.95], [6.75, 11.1], [6.75, 12.2], [6.15, 12.35], [6.15, 13.05],
+       [6.75, 13.2], [6.75, 14.3], [6.15, 14.45], [6.15, 15.15], [6.75, 15.3], [6.75, 16.4], [6.15, 16.55], [6.15, 17.25], [6.75, 17.4], [6.75, 25.9], [6.35, 26.3],
+       [5.0, 26.3], [5.0, 27.5], [2.4, 27.5], [2.4, 0]
+      ]
+     },
+     {"inset": [[0.7, 0], [0, 1.1], [0, 6.4], [0.7, 7.5]], "w": 2.4, "d": 4.0, "r": 0.3, "at": [-6.2, 0, 2.0]},
+     {"inset": [[0.7, 0], [0, 1.1], [0, 6.4], [0.7, 7.5]], "w": 2.4, "d": 4.0, "r": 0.3, "at": [-6.2, 0, 18.0]},
+     {"inset": [[0.7, 0], [0, 1.1], [0, 6.4], [0.7, 7.5]], "w": 2.4, "d": 4.0, "r": 0.3, "at": [6.2, 0, 2.0]},
+     {"inset": [[0.7, 0], [0, 1.1], [0, 6.4], [0.7, 7.5]], "w": 2.4, "d": 4.0, "r": 0.3, "at": [6.2, 0, 18.0]},
+     {"cyl": [1.4, 3], "at": [2.94, -4.53, 8.0], "axis": [0.545, -0.839, 0], "cut": true},
+     {"cyl": [1.4, 3], "at": [2.94, -4.53, 19.5], "axis": [0.545, -0.839, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "cable_core"},
+   "material": "black plastic housing round a ferrite sleeve",
+   "colour": "#1b1b1d",
+   "finish": "satin black",
+   "detail": [
+    "Snap-on type: two half shells, their joint runs along the raised ribs.",
+    "Four fine grooves round the middle, a short collar at both ends, two small holes in a line."
+   ],
+   "references": [
+    {
+     "source": "B_REAR",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/01_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "close to the boot, best view",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "B_BOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/08_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "whole cable",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    },
+    {
+     "source": "B_SET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/05/04_Hercules_DJControl_200_MK3_Test_Review-1024x614.jpg",
+     "shows": "cable from above",
+     "found_on": "https://www.bonedo.de/artikel/hercules-djcontrol-inpulse-200-mk3-dj-controller-test-2/"
+    }
+   ],
+   "build": ["Lathe the barrel with its grooves and collars.", "Add two ribs along the barrel, broken by the grooves.", "Two small round holes."],
+   "unknown": ["maker and type of the core"],
+   "used_for": ["rear.cable_ferrite"]
+  },
+  {
+   "id": "usb_c_plug",
+   "name": "USB-C plug of the cable",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.1, "c": "photo", "src": "U_PLUG", "tol": 0.5, "how": "body, scaled by the metal shell"},
+    "hgt": {"v": 6.0, "c": "photo", "src": "U_PLUG", "tol": 0.8, "how": "read from the round side at both ends of the body, scaled by the metal shell"},
+    "protrude": {"v": 32.3, "c": "photo", "src": "U_PLUG", "tol": 1.5, "how": "neck 7.0, body 16.8, collar 2.0, metal shell 6.5"}
+   },
+   "dims": {
+    "body_len": {"v": 16.8, "c": "photo", "src": "U_PLUG", "tol": 0.6},
+    "body_edge_r": {"v": 2.4, "c": "photo", "src": "U_PLUG", "tol": 0.5, "how": "nearly full round sides"},
+    "collar_len": {"v": 2.0, "c": "photo", "src": "U_PLUG", "tol": 0.3, "how": "same outline as the body, 0.1 to 0.2 smaller, behind a fine dark joint"},
+    "neck_dia": {"v": 6.4, "c": "photo", "src": "U_PLUG", "tol": 0.4, "how": "smooth neck"},
+    "neck_len": {"v": 7.0, "c": "photo", "src": "U_PLUG", "tol": 0.5, "how": "smooth neck"},
+    "shell_w": {"v": 8.25, "c": "est", "src": null, "tol": 0.05, "how": "slides into the standard opening of 8.34 x 2.56, standard-parts usb_c_receptacle"},
+    "shell_h": {"v": 2.45, "c": "est", "src": null, "tol": 0.05, "how": "the same"},
+    "shell_len": {"v": 6.5, "c": "photo", "src": "U_PLUG", "tol": 0.5, "how": "metal in sight"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "where the cable enters the neck",
+    "c": "photo",
+    "src": "U_PLUG",
+    "tol": 0.6,
+    "solids": [
+     {"cyl": [6.4, 7.5]},
+     {"inset": [[0.3, 0], [0, 0.3], [0, 16.5], [0.2, 16.8]], "w": 13.1, "d": 6.0, "r": 2.4, "at": [0, 0, 7.0]},
+     {"inset": [[0.15, 0], [0.15, 1.2], [0.9, 2.0]], "w": 13.1, "d": 6.0, "r": 2.4, "at": [0, 0, 23.8]},
+     {"inset": [[0, 0], [0, 6.3], [0.2, 6.5]], "w": 8.25, "d": 2.45, "r": 1.2, "at": [0, 0, 25.8], "colour": "#a9abae", "metal": true},
+     {"inset": [[0, 0], [0, 9]], "w": 7.65, "d": 1.85, "r": 0.92, "at": [0, 0, 27.2], "cut": true}
+    ]
+   },
+   "look": {"type": "usb_c_plug"},
+   "material": "soft plastic, steel shell",
+   "colour": "#1b1b1d body, #a9abae shell",
+   "finish": "matt",
+   "detail": ["Flat body with nearly full round sides, a fine dark joint, a short collar toward the metal shell and a smooth round neck toward the cable."],
+   "references": [
+    {
+     "source": "U_PLUG",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994531_800.jpg",
+     "shows": "plug close up",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "M28",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "USB-C 2.0 cable",
+     "pdf_page": 28
+    }
+   ],
+   "build": ["Rounded slab with collar and neck.", "Standard USB-C plug shell, hollow."],
+   "used_for": ["rear.usb_plug"]
+  },
+  {
+   "id": "phones_jack",
+   "name": "3.5 mm headphone socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.0, "c": "pub", "src": "std:jack_3_5_plain_low_kycon_stx3000", "how": "nose of the plain socket; the wall hole shows 6.5"},
+    "protrude": {"v": 0.55, "c": "photo", "src": "HIGH+RIGHT+LEFT", "tol": 0.25, "how": "its face stands upright while the wall leans: level with the lower lip of the hole"}
+   },
+   "dims": {
+    "recess_dia": {"v": 6.5, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "dark round hole in the wall"},
+    "metal_ring_dia": {"v": 4.6, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "lead-in; 4.8 on the shared socket"},
+    "hole_dia": {"v": 3.3, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "bore; 3.6 on the shared socket"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "front wall; it goes on 4 mm inside",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[2.3, -4], [3.0, -4], [3.0, 0.55], [2.3, 0.55], [2.3, -4]]},
+     {"rz": [[1.65, -4], [2.3, -4], [2.3, 0.35], [1.65, 0.35], [1.65, -4]], "colour": "#8d8e92", "metal": true},
+     {"cyl": [3.3, 0.5], "at": [0, 0, -3.5], "colour": "#050506"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "black plastic nose, metal contact ring",
+   "colour": "#0c0c0d",
+   "finish": "satin",
+   "detail": ["No nut: a plain upright nose in a round hole of the leaning wall."],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/hercules/djcontrol-inpulse-200-mk3/gallery/front/front-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/hercules-djcontrol-inpulse-200-mk3"
+    },
+    {
+     "source": "U_LOW",
+     "url": "https://images.static-thomann.de/pics/bdb/_63/633234/20994486_800.jpg",
+     "shows": "on a real unit",
+     "found_on": "https://www.thomann.gr/hercules_dj_control_inpulse_200_mk3.htm"
+    },
+    {
+     "source": "L1",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_Instruction_Manual.pdf",
+     "shows": "front line drawing",
+     "pdf_page": 1
+    },
+    {
+     "source": "M28",
+     "url": "https://ts.hercules.com/download/sound/manuals/DJC_Inpulse_200_MK3/DJControl_Inpulse_200_MK3_User_Manual_-_21_Languages.pdf",
+     "shows": "what it is for",
+     "pdf_page": 28
+    }
+   ],
+   "build": ["Hole 6.5 mm in the front wall, shared 3.5 mm socket behind it."],
+   "standard_part": "jack_3_5_plain_low_kycon_stx3000",
+   "used_for": ["front.phones"]
+  }
+ ]
+}

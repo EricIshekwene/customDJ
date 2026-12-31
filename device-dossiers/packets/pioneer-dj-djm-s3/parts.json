@@ -1,0 +1,3065 @@
+{
+ "schema": "parts/2.0",
+ "id": "pioneer-dj-djm-s3",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "chassis",
+   "name": "Chassis sheet: rear panel and bottom plate",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 223.7, "c": "drw", "src": "M7", "tol": 0.1, "how": "rear wall behind the flanges, x 3.15 to 226.85"},
+    "d": {"v": 301.9, "c": "est", "src": null, "tol": 1.0, "how": "from the rear panel to the front wall; the bottom is not pictured"},
+    "h": {"v": 82.2, "c": "drw", "src": "M7", "tol": 0.1, "how": "z 3.0 to 85.2"}
+   },
+   "dims": {
+    "thickness": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "not seen; the rear wall must carry the sockets, thicker than the 0.5 mm side sheets"},
+    "lower_bend_r": {"v": 0.7, "c": "photo", "src": "REAR", "tol": 0.2, "how": "dark band along the lower edge, z 3.0 to 3.7"},
+    "shoulder_z": {"v": 78.15, "c": "photo", "src": "REAR", "tol": 0.1, "how": "step of the panel below the corner flanges"},
+    "top_strip_x": {"v": 212.5, "c": "photo", "src": "REAR", "tol": 0.1, "how": "the upper strip runs from x 17.5 to 212.5 with round corners r 1"},
+    "usb_opening_w": {"v": 9.6, "c": "drw", "src": "M7", "tol": 0.2, "how": "hole round the USB shell"},
+    "power_opening_dia": {"v": 10.0, "c": "drw", "src": "M7", "tol": 0.1, "how": "hole round the power button"},
+    "dc_opening_dia": {"v": 8.0, "c": "drw", "src": "M7", "tol": 0.1, "how": "hole round the DC socket"},
+    "tab_opening_w": {"v": 7.2, "c": "photo", "src": "REAR", "tol": 0.1, "how": "punched opening with a tongue, x 111.4 to 118.6, z 5.5 to 10.3"},
+    "tab_tongue_w": {"v": 4.0, "c": "photo", "src": "REAR", "tol": 0.1, "how": "tongue between the two arms, down to z 8.3"}
+   },
+   "profile": {
+    "kind": "sheet",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.15,
+    "base": "lower edge of the case, 3.0 above the desk; x and y from the middle of the body",
+    "solids": [
+     {
+      "pts": [
+       [-96.5, 82.2], [96.5, 82.2], [96.883, 82.124], [97.207, 81.907], [97.424, 81.583], [97.5, 81.2], [97.5, 74.75], [104.4, 74.75], [104.75, 75.15], [107.9, 75.15],
+       [111.2, 75.15], [111.85, 74.4], [111.85, 1.57], [108.5, 1.57], [108.5, 0.7], [-108.5, 0.7], [-108.5, 1.57], [-111.85, 1.57], [-111.85, 74.4], [-111.2, 75.15],
+       [-107.9, 75.15], [-104.75, 75.15], [-104.4, 74.75], [-97.5, 74.75], [-97.5, 81.2], [-97.424, 81.583], [-97.207, 81.907], [-96.883, 82.124], [-96.5, 82.2]
+      ],
+      "d": 1.0,
+      "at": [0, -150.43, 0]
+     },
+     {
+      "pts": [[-150.93, 0.75], [-150.88, 0.43], [-150.73, 0.2], [-150.51, 0.05], [-150.23, 0.0], [150.9, 0.0], [150.9, 1.0], [-149.93, 1.0], [-149.93, 0.75]],
+      "d": 217.0,
+      "turn": 90
+     },
+     {"pts": [[-96.05, 18.0], [-96.05, 23.6], [-99.05, 27.0], [-102.65, 27.0], [-105.65, 23.6], [-105.65, 18.0]], "d": 6, "at": [0, -150.43, 0], "cut": true},
+     {"cyl": [10.0, 6], "at": [102.2, -147.93, 22.3], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [8.05, 6], "at": [89.3, -147.93, 23.3], "axis": [0, -1, 0], "cut": true},
+     {
+      "pts": [
+       [-97.45, 57.75], [-97.499, 58.059], [-97.641, 58.338], [-97.862, 58.559], [-98.141, 58.701], [-98.45, 58.75], [-99.55, 58.75], [-99.859, 58.701], [-100.138, 58.559],
+       [-100.359, 58.338], [-100.501, 58.059], [-100.55, 57.75], [-100.55, 52.65], [-100.501, 52.341], [-100.359, 52.062], [-100.138, 51.841], [-99.859, 51.699],
+       [-99.55, 51.65], [-98.45, 51.65], [-98.141, 51.699], [-97.862, 51.841], [-97.641, 52.062], [-97.499, 52.341], [-97.45, 52.65]
+      ],
+      "d": 6,
+      "at": [0, -150.43, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-3.6, 3.1], [-3.6, 6.5], [-3.493, 6.9], [-3.2, 7.193], [-2.8, 7.3], [-2.4, 7.193], [-2.107, 6.9], [-2.0, 6.5], [-2.0, 5.3], [-1.1, 5.3], [-0.8, 5.5], [0.8, 5.5],
+       [1.1, 5.3], [2.0, 5.3], [2.0, 6.5], [2.107, 6.9], [2.4, 7.193], [2.8, 7.3], [3.2, 7.193], [3.493, 6.9], [3.6, 6.5], [3.6, 3.1], [3.52, 2.8], [3.3, 2.58], [3.0, 2.5],
+       [-3.0, 2.5], [-3.3, 2.58], [-3.52, 2.8]
+      ],
+      "d": 6,
+      "at": [0, -150.43, 0],
+      "cut": true
+     },
+     {"box": [9.0, 0.3, 7.0], "at": [0, -147.73, 1.4], "colour": "#b4b4b4", "metal": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "steel sheet (est), painted on the outside",
+   "colour": "#1f1f20",
+   "finish": "black satin, light grey print",
+   "detail": [
+    "Behind the punched opening at the lower middle a bright bare sheet shows.",
+    "The lock slot, the power button, DC IN and USB stand in holes of this wall; the other sockets cover their holes.",
+    "The upper corners step down to z 78.15, where the flanges of the side sheets come round."
+   ],
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "outline, all holes and print",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "the same in the final artwork, bends and gaps",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b94237936cd46e489e282b9736848d4/D0848710-480E-4F87-861A-37EE9793FE78.jpg",
+     "shows": "the panel at 500 px",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/pioneer/djm-s3/gallery/reverse/pioneer-djm-s3-reverse-xl.jpg",
+     "shows": "the panel at 1,800 px",
+     "found_on": "https://serato.com/dj/hardware/pioneer-djm-s3"
+    }
+   ],
+   "build": [
+    "Pull the wall outline up as a 1.0 mm sheet, join it to the bottom with a 0.7 mm bend.",
+    "Cut the holes, then the punched opening with its tongue.",
+    "Put a bright sheet 3 mm behind the punched opening."
+   ],
+   "unknown": ["everything on the bottom: screws, vents, label (no picture from below was found)", "sheet thickness"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "side_sheet",
+   "name": "Side sheet with rear flange",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 14.9, "c": "photo", "src": "REAR", "tol": 0.1, "how": "from the outside to the end of the upper rear flange, x 213.6 to 228.5"},
+    "d": {"v": 297.1, "c": "photo", "src": "HERO", "tol": 0.3, "how": "y 1.07 to 298.2"},
+    "h": {"v": 81.9, "c": "drw", "src": "M7", "tol": 0.1, "how": "z 3.3 to 85.2"}
+   },
+   "dims": {
+    "thickness": {
+     "v": 0.5,
+     "c": "photo",
+     "src": "REAR",
+     "tol": 0.2,
+     "how": "cut edge of the side sheet at the notch in the lower rear corner; the rims of the screw holes are as deep"
+    },
+    "bend_r": {"v": 1.0, "c": "photo", "src": "HERO", "tol": 0.3, "how": "round lower and rear edge"},
+    "rear_flange_w": {"v": 3.6, "c": "photo", "src": "REAR", "tol": 0.1, "how": "x 224.9 to 228.5"},
+    "upper_flange_w": {"v": 14.9, "c": "photo", "src": "REAR", "tol": 0.1, "how": "above z 78.15"},
+    "lower_lip_w": {"v": 3.65, "c": "photo", "src": "REAR", "tol": 0.2, "how": "x 224.85 to 228.5, z 3.3 to 3.8"},
+    "dish_dia": {"v": 10.2, "c": "photo", "src": "HERO", "tol": 0.2, "how": "bright cone at the surface, six dishes fitted"},
+    "dish_floor_dia": {"v": 7.5, "c": "photo", "src": "HERO", "tol": 0.2, "how": "at 0.55 deep"},
+    "dish_depth": {"v": 0.55, "c": "photo", "src": "HERO", "tol": 0.15, "how": "best fit of six dishes"},
+    "hole_dia": {"v": 6.8, "c": "photo", "src": "HERO", "tol": 0.3, "how": "black hole round the screw"},
+    "front_corner_cut": {"v": 1.8, "c": "photo", "src": "HERO", "tol": 0.3, "how": "45 degree cut of the lower front corner"},
+    "seam_gap": {"v": 0.4, "c": "photo", "src": "HERO", "tol": 0.15, "how": "between this sheet and the front sheet, y 298.2 to 298.6"}
+   },
+   "profile": {
+    "kind": "sheet",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.2,
+    "base": "lower edge of the side sheet, 3.3 above the desk; x and y from the middle of the body; the right sheet",
+    "solids": [
+     {
+      "pts": [
+       [113.5, 81.9], [113.5, 1.0], [113.424, 0.617], [113.207, 0.293], [112.883, 0.076], [112.5, 0.0], [109.85, 0.0], [109.85, 0.5], [112.5, 0.5], [112.75, 0.567],
+       [112.933, 0.75], [113.0, 1.0], [113.0, 81.9]
+      ],
+      "d": 296.13,
+      "at": [0, -2.365, 0]
+     },
+     {
+      "pts": [
+       [113.5, 81.9], [98.6, 81.9], [98.6, 74.85], [107.9, 74.85], [108.518, 74.752], [109.076, 74.468], [109.518, 74.026], [109.802, 73.468], [109.9, 72.85], [109.9, 65.7],
+       [110.4, 64.6], [111.1, 63.4], [111.5, 61.6], [111.1, 59.8], [110.4, 58.6], [109.9, 57.5], [109.9, 2.9], [109.969, 2.556], [110.164, 2.264], [110.456, 2.069],
+       [110.8, 2.0], [113.5, 2.0]
+      ],
+      "d": 0.5,
+      "at": [0, -151.18, 0]
+     },
+     {
+      "xy": [
+       [113.5, -150.43], [113.451, -150.739], [113.309, -151.018], [113.088, -151.239], [112.809, -151.381], [112.5, -151.43], [112.5, -150.93], [112.691, -150.892],
+       [112.854, -150.784], [112.962, -150.621], [113.0, -150.43]
+      ],
+      "h": 79.9,
+      "at": [0, 0, 2.0]
+     },
+     {"pts": [[143.9, -0.3], [146.1, -0.3], [146.1, 2.65], [145.7, 2.65]], "d": 12, "at": [113.0, 0, 0], "turn": 90, "cut": true},
+     {"box": [8, 1.4, 1.6], "at": [113.0, -149.9, 0.5], "cut": true},
+     {"rz": [[0, -4.0], [3.4, -4.0], [3.4, -0.49], [3.75, -0.49], [5.1, 0], [5.1, 1.0], [0, 1.0]], "at": [113.5, -134.4, 61.9], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0, -4.0], [3.4, -4.0], [3.4, -0.49], [3.75, -0.49], [5.1, 0], [5.1, 1.0], [0, 1.0]], "at": [113.5, -134.4, 10.3], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0, -4.0], [3.4, -4.0], [3.4, -0.49], [3.75, -0.49], [5.1, 0], [5.1, 1.0], [0, 1.0]], "at": [113.5, -2.4, 61.9], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0, -4.0], [3.4, -4.0], [3.4, -0.49], [3.75, -0.49], [5.1, 0], [5.1, 1.0], [0, 1.0]], "at": [113.5, -2.4, 10.3], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0, -4.0], [3.4, -4.0], [3.4, -0.49], [3.75, -0.49], [5.1, 0], [5.1, 1.0], [0, 1.0]], "at": [113.5, 129.6, 61.9], "axis": [1, 0, 0], "cut": true},
+     {"rz": [[0, -4.0], [3.4, -4.0], [3.4, -0.49], [3.75, -0.49], [5.1, 0], [5.1, 1.0], [0, 1.0]], "at": [113.5, 129.6, 10.3], "axis": [1, 0, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "steel sheet (est), painted",
+   "colour": "#171718",
+   "finish": "black, fine satin texture; the cones of the six dishes catch the light",
+   "detail": [
+    "Six round dishes for the side screws in two rows, 132.0 mm apart.",
+    "At the rear the sheet turns inward: a narrow flange, wider above z 78.15.",
+    "Only the right sheet has the small round notch in the flange at z 64.9; leave it out on the left one."
+   ],
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "the whole right side with its six screws",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "flanges, bends and cut edges from behind",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "outline of the flanges",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "C_34",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/7137cef006d040399b99e630dcea2ecd/8698B52F-41F3-4628-B905-D3ECA8F9A714.jpg",
+     "shows": "the right side again",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    }
+   ],
+   "build": ["Bend the lower and the rear edge with r 1, sheet 0.5.", "Press the six dishes: cone 10.2 to 7.5, 0.55 deep, hole 6.8.", "Mirror it for the left side."],
+   "unknown": ["the left end is not pictured: its screws are taken as the mirror image"],
+   "used_for": ["side_right", "side_left"]
+  },
+  {
+   "id": "front_sheet",
+   "name": "Front sheet, bent round both corners",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 227.0, "c": "drw", "src": "M7", "tol": 0.1, "how": "x 1.5 to 228.5"},
+    "d": {"v": 5.33, "c": "photo", "src": "HERO", "tol": 0.15, "how": "it runs back along both ends to y 298.6"},
+    "h": {"v": 82.1, "c": "photo", "src": "HERO", "tol": 0.3, "how": "z 3.1 to 85.2"}
+   },
+   "dims": {
+    "thickness": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "as the side sheets; its own cut edge is not seen"},
+    "corner_r": {"v": 2.3, "c": "photo", "src": "HERO", "tol": 0.3, "how": "both front corners, outside"},
+    "lower_bend_r": {"v": 1.0, "c": "photo", "src": "HERO", "tol": 0.3, "how": "round lower edge"},
+    "dish_dia": {"v": 9.3, "c": "photo", "src": "HERO", "tol": 0.2, "how": "light cone round each of the six screws"},
+    "dish_floor_dia": {"v": 7.8, "c": "photo", "src": "HERO", "tol": 0.2, "how": "at 0.4 deep"},
+    "dish_depth": {"v": 0.4, "c": "photo", "src": "HERO", "tol": 0.15, "how": "fitted on the lower left rims"},
+    "phones_635_hole_dia": {"v": 12.75, "c": "photo", "src": "HERO", "tol": 0.2, "how": "light rim round the large socket"},
+    "phones_35_hole_dia": {"v": 9.2, "c": "photo", "src": "HERO", "tol": 0.2, "how": "hole round the small socket"}
+   },
+   "profile": {
+    "kind": "sheet",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.2,
+    "base": "lower edge of the front, 3.1 above the desk; x and y from the middle of the body",
+    "solids": [
+     {
+      "inset": [[1.0, 0], [0.62, 0.08], [0.29, 0.29], [0.08, 0.62], [0, 1.0]],
+      "w": 227.0,
+      "d": 20.0,
+      "r": 2.3,
+      "at": [0, 141.43, 0],
+      "within": {"box": [240, 5.33, 4], "at": [0, 148.765, -1]}
+     },
+     {
+      "xy": [
+       [-113.5, 146.1], [-113.5, 149.13], [-113.422, 149.725], [-113.192, 150.28], [-112.826, 150.756], [-112.35, 151.122], [-111.795, 151.352], [-111.2, 151.43],
+       [111.2, 151.43], [111.795, 151.352], [112.35, 151.122], [112.826, 150.756], [113.192, 150.28], [113.422, 149.725], [113.5, 149.13], [113.5, 146.1], [113.0, 146.1],
+       [113.0, 149.13], [112.939, 149.596], [112.759, 150.03], [112.473, 150.403], [112.1, 150.689], [111.666, 150.869], [111.2, 150.93], [-111.2, 150.93],
+       [-111.666, 150.869], [-112.1, 150.689], [-112.473, 150.403], [-112.759, 150.03], [-112.939, 149.596], [-113.0, 149.13], [-113.0, 146.1]
+      ],
+      "h": 81.1,
+      "at": [0, 0, 1.0]
+     },
+     {"rz": [[0, -4.0], [3.9, -4.0], [3.9, -0.4], [3.9, -0.4], [4.65, 0], [4.65, 1.0], [0, 1.0]], "at": [-104.5, 151.43, 72.4], "axis": [0, 1, 0], "cut": true},
+     {"rz": [[0, -4.0], [3.9, -4.0], [3.9, -0.4], [3.9, -0.4], [4.65, 0], [4.65, 1.0], [0, 1.0]], "at": [-57.5, 151.43, 72.4], "axis": [0, 1, 0], "cut": true},
+     {"rz": [[0, -4.0], [3.9, -4.0], [3.9, -0.4], [3.9, -0.4], [4.65, 0], [4.65, 1.0], [0, 1.0]], "at": [57.5, 151.43, 72.4], "axis": [0, 1, 0], "cut": true},
+     {"rz": [[0, -4.0], [3.9, -4.0], [3.9, -0.4], [3.9, -0.4], [4.65, 0], [4.65, 1.0], [0, 1.0]], "at": [104.5, 151.43, 72.4], "axis": [0, 1, 0], "cut": true},
+     {"rz": [[0, -4.0], [3.9, -4.0], [3.9, -0.4], [3.9, -0.4], [4.65, 0], [4.65, 1.0], [0, 1.0]], "at": [-104.5, 151.43, 7.9], "axis": [0, 1, 0], "cut": true},
+     {"rz": [[0, -4.0], [3.9, -4.0], [3.9, -0.4], [3.9, -0.4], [4.65, 0], [4.65, 1.0], [0, 1.0]], "at": [104.5, 151.43, 7.9], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [12.75, 6], "at": [-86.02, 147.43, 50.5], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [9.2, 6], "at": [-64.02, 147.43, 50.5], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [9.6, 0.6], "at": [-104.5, 147.53, 72.4], "axis": [0, 1, 0], "colour": "#0a0a0a"},
+     {"cyl": [9.6, 0.6], "at": [-57.5, 147.53, 72.4], "axis": [0, 1, 0], "colour": "#0a0a0a"},
+     {"cyl": [9.6, 0.6], "at": [57.5, 147.53, 72.4], "axis": [0, 1, 0], "colour": "#0a0a0a"},
+     {"cyl": [9.6, 0.6], "at": [104.5, 147.53, 72.4], "axis": [0, 1, 0], "colour": "#0a0a0a"},
+     {"cyl": [9.6, 0.6], "at": [-104.5, 147.53, 7.9], "axis": [0, 1, 0], "colour": "#0a0a0a"},
+     {"cyl": [9.6, 0.6], "at": [104.5, 147.53, 7.9], "axis": [0, 1, 0], "colour": "#0a0a0a"}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "steel sheet (est), painted",
+   "colour": "#2c2c2d",
+   "finish": "black, fine satin texture",
+   "detail": ["Two logos are printed on it (left blank here).", "Six round holes with a light, coned rim; the screws sit 1.9 mm behind the wall."],
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "the whole front with its holes and sockets",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_FRONT",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/90921d3e42f44de6bd613995f900401c/1F6A264F-BAC1-4105-9DD6-33D28F13DB7F.jpg",
+     "shows": "left corner with both sockets",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "SET",
+     "url": "https://www.pioneerdj.com/product-images/1167/fdb3ee6b-edb4-49b4-8c2b-5d4aab02d81c/djm-s3_4.png",
+     "shows": "straight front view between two turntables",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "drawing with both sockets",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 11
+    }
+   ],
+   "build": [
+    "Bend one 0.5 mm sheet round both ends with r 2.3 and round the lower edge with r 1.",
+    "Cut six coned holes and the two socket holes.",
+    "Leave a 0.4 mm seam to the side sheets."
+   ],
+   "used_for": ["front"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 230.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "F11.w"},
+    "d": {"v": 305.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "F11.h"},
+    "h": {"v": 2.0, "c": "photo", "src": "HERO", "tol": 0.1, "how": "thickness seen in the fader slots (1.92, 2.0, 2.04) and in the rear drawing (85.5 to 87.5)"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.01, "c": "drw", "src": "M8", "tol": 0.12, "how": "F11.r"},
+    "lower_chamfer": {"v": 0.3, "c": "photo", "src": "REAR", "tol": 0.1, "how": "bright line along the lower edge"},
+    "screw_dish_dia": {"v": 7.3, "c": "photo", "src": "TOP", "tol": 0.12, "how": "painted dish round each of the ten screws, at the surface"},
+    "screw_dish_floor_dia": {"v": 6.2, "c": "photo", "src": "HERO", "tol": 0.2, "how": "at 0.75 deep"},
+    "screw_dish_depth": {"v": 0.75, "c": "photo", "src": "HERO", "tol": 0.2, "how": "read on the solved picture"},
+    "knob_hole_dia": {"v": 9.0, "c": "est", "src": null, "tol": 2.0, "how": "hidden below the skirts of the knobs; wide enough for the bush of the control"},
+    "gloss_edge_y_sides": {"v": 159.17, "c": "photo", "src": "TOP", "tol": 0.12, "how": "lower end of the gloss black field left and right"},
+    "gloss_edge_y_middle": {"v": 164.65, "c": "photo", "src": "TOP", "tol": 0.12, "how": "the same between x 57.3 and 172.6"}
+   },
+   "profile": {"kind": "plate", "c": "drw", "src": "M8", "tol": 0.12, "base": "underside of the plate, 85.5 above the desk", "inset": [[0.3, 0], [0, 0.3], [0, 2.0]]},
+   "look": {"type": "plate"},
+   "material": "sheet metal, painted",
+   "colour": "#242425",
+   "finish": "gloss black with fine multicoloured glitter down to y 159 to 165, satin black in front of it",
+   "detail": [
+    "All glitter grains are 0.1 to 0.3 mm, sparse, in white, blue, green, orange and red.",
+    "Ten screw dishes are pressed into it and painted with it: 7.3 mm wide at the surface, 6.2 mm at 0.75 mm depth.",
+    "The two sunk frames of the CROSS F. switches are pressed 0.7 mm into it."
+   ],
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "outline, openings and print",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 8
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "final artwork and glitter",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "thickness, gloss and satin fields",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/pioneer/djm-s3/gallery/top-down-flat/pioneer-djm-s3-top-down-flat-xl.jpg",
+     "shows": "the same from the partner's page",
+     "found_on": "https://serato.com/dj/hardware/pioneer-djm-s3"
+    }
+   ],
+   "build": [
+    "Cut the outline with r 3 corners, 2.0 thick, 0.3 chamfer below.",
+    "Press ten screw dishes and the two sunk frames, cut slots, key holes and the window.",
+    "Two paint fields: gloss behind, satin in front of the edge in extra.fields, both with glitter.",
+    "Then print."
+   ],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 9.41, "c": "drw", "src": "M7", "tol": 0.1, "how": "F0.w"},
+    "h": {"v": 3.0, "c": "drw", "src": "M7", "tol": 0.1, "how": "lower edge of the case (the feet F0 and F1 stand 3.0 out)"}
+   },
+   "profile": {"kind": "revolve", "c": "drw", "src": "M7", "tol": 0.1, "base": "the desk", "rz": [[0.23, 0.0], [0.82, 0.07], [1.38, 0.22], [2.57, 0.78], [4.0, 0.8], [4.71, 3.0]]},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#060606",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "side outline",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "both rear feet between case and desk",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "front right foot",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    }
+   ],
+   "build": ["Turn the outline; the domed sole is 5.6 wide."],
+   "unknown": ["depth of the feet under the unit: seen only as a shadow line, y 29 and y 275"],
+   "used_for": ["foot_front_right", "foot_rear_right", "foot_front_left", "foot_rear_left"]
+  },
+  {
+   "id": "screw_top",
+   "name": "Screw of the top plate",
+   "kind": "screw",
+   "count": 10,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "head at its foot; the flat face is 4.9 wide"},
+    "h": {"v": 0.65, "c": "photo", "src": "HERO", "tol": 0.15, "how": "face 0.1 below the plate, seat 0.75 below it"}
+   },
+   "dims": {
+    "cross_w": {"v": 2.2, "c": "photo", "src": "TOP", "tol": 0.2, "how": "length of the cross"},
+    "cross_arm_w": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.1, "how": "width of its arms"},
+    "face_dia": {"v": 4.9, "c": "photo", "src": "TOP", "tol": 0.12, "how": "flat face"},
+    "opening_dia": {"v": 7.3, "c": "photo", "src": "TOP", "tol": 0.12, "how": "dish at the surface"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.2,
+    "base": "the seat of the head",
+    "rz": [[0, 0], [3.0, 0], [3.0, 0.15], [2.45, 0.65], [0, 0.65]],
+    "solids": [
+     {"rz": [[0, 0], [3.0, 0], [3.0, 0.15], [2.45, 0.65], [0, 0.65]]},
+     {"box": [2.2, 0.5, 1.9], "at": [0, 0, -0.25], "cut": true},
+     {"box": [0.5, 2.2, 1.9], "at": [0, 0, -0.25], "cut": true}
+    ]
+   },
+   "look": {"type": "screw", "style": "cross"},
+   "material": "steel, black coated",
+   "colour": "#141415",
+   "finish": "black, half gloss",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "all ten",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "sunk in the painted dishes",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_CUE",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/c0757dcf469141e39ec54365fe3ac5e6/B3136E52-5EF8-4B99-AB2F-B60ED32A9846.jpg",
+     "shows": "one beside CUE",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    }
+   ],
+   "build": ["Turn the head, cut the cross 0.9 deep."],
+   "unknown": ["thread size and length (hidden)"],
+   "used_for": ["screw_top_1", "screw_top_2", "screw_top_3", "screw_top_4", "screw_top_5", "screw_top_6", "screw_top_7", "screw_top_8", "screw_top_9", "screw_top_10"]
+  },
+  {
+   "id": "screw_side",
+   "name": "Screw of the side sheet",
+   "kind": "screw",
+   "count": 12,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "HERO", "tol": 0.2, "how": "slightly domed head"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.4, "how": "head height not seen, face 0.5 below the surface"}
+   },
+   "dims": {
+    "cross_w": {"v": 2.6, "c": "photo", "src": "HERO", "tol": 0.2, "how": "length of the cross"},
+    "cross_arm_w": {"v": 0.6, "c": "photo", "src": "HERO", "tol": 0.1, "how": "width of its arms"},
+    "face_below_surface": {"v": 0.5, "c": "photo", "src": "HERO", "tol": 0.15, "how": "face of the head"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.2,
+    "base": "the seat of the head",
+    "rz": [[0, 0], [3.0, 0], [3.0, 1.15], [2.7, 1.45], [1.6, 1.58], [0, 1.6]],
+    "solids": [
+     {"rz": [[0, 0], [3.0, 0], [3.0, 1.15], [2.7, 1.45], [1.6, 1.58], [0, 1.6]]},
+     {"box": [2.6, 0.6, 1.9], "at": [0, 0, 0.7], "cut": true},
+     {"box": [0.6, 2.6, 1.9], "at": [0, 0, 0.7], "cut": true}
+    ]
+   },
+   "look": {"type": "screw", "style": "cross"},
+   "material": "steel, black coated",
+   "colour": "#141415",
+   "finish": "black, half gloss",
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "six on the right side",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_34",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/7137cef006d040399b99e630dcea2ecd/8698B52F-41F3-4628-B905-D3ECA8F9A714.jpg",
+     "shows": "the right side again",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    }
+   ],
+   "build": ["Turn the head, cut the cross 0.9 deep."],
+   "unknown": ["thread size and length (hidden)"],
+   "used_for": [
+    "screw_right_1",
+    "screw_left_1",
+    "screw_right_2",
+    "screw_left_2",
+    "screw_right_3",
+    "screw_left_3",
+    "screw_right_4",
+    "screw_left_4",
+    "screw_right_5",
+    "screw_left_5",
+    "screw_right_6",
+    "screw_left_6"
+   ]
+  },
+  {
+   "id": "screw_front",
+   "name": "Screw behind the front wall",
+   "kind": "screw",
+   "count": 6,
+   "size": {
+    "dia": {"v": 4.9, "c": "photo", "src": "HERO", "tol": 0.2, "how": "black head inside the hole"},
+    "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.4, "how": "head height not seen; its face is 1.9 behind the wall"}
+   },
+   "dims": {
+    "cross_w": {"v": 3.2, "c": "photo", "src": "HERO", "tol": 0.2, "how": "length of the cross"},
+    "cross_arm_w": {"v": 0.5, "c": "photo", "src": "HERO", "tol": 0.1, "how": "width of its arms"},
+    "face_below_surface": {"v": 1.9, "c": "photo", "src": "HERO", "tol": 0.3, "how": "face of the head"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.2,
+    "base": "the seat of the head",
+    "rz": [[0, 0], [2.45, 0], [2.45, 0.95], [2.1, 1.3], [0, 1.4]],
+    "solids": [
+     {"rz": [[0, 0], [2.45, 0], [2.45, 0.95], [2.1, 1.3], [0, 1.4]]},
+     {"box": [3.2, 0.5, 1.9], "at": [0, 0, 0.5], "cut": true},
+     {"box": [0.5, 3.2, 1.9], "at": [0, 0, 0.5], "cut": true}
+    ]
+   },
+   "look": {"type": "screw", "style": "cross"},
+   "material": "steel, black coated",
+   "colour": "#141415",
+   "finish": "black, half gloss",
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "six holes in the front",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_FRONT",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/90921d3e42f44de6bd613995f900401c/1F6A264F-BAC1-4105-9DD6-33D28F13DB7F.jpg",
+     "shows": "two of them beside the sockets",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    }
+   ],
+   "build": ["Turn the head, cut the cross 0.9 deep."],
+   "unknown": ["thread size and length (hidden)"],
+   "used_for": ["screw_front_1", "screw_front_2", "screw_front_3", "screw_front_4", "screw_front_5", "screw_front_6"]
+  },
+  {
+   "id": "screw_panel",
+   "name": "Screw of the rear panel",
+   "kind": "screw",
+   "count": 10,
+   "size": {
+    "dia": {"v": 6.2, "c": "photo", "src": "REAR", "tol": 0.2, "how": "domed head"},
+    "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.3, "how": "domed head; from above it does not reach the plate edge, so less than 1.57"}
+   },
+   "dims": {
+    "cross_w": {"v": 3.7, "c": "photo", "src": "REAR", "tol": 0.2, "how": "length of the cross"},
+    "cross_arm_w": {"v": 0.75, "c": "photo", "src": "REAR", "tol": 0.1, "how": "width of its arms"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "base": "the seat of the head",
+    "rz": [[0, 0], [3.1, 0], [3.1, 0.35], [2.8, 0.85], [2.1, 1.2], [1.1, 1.37], [0, 1.4]],
+    "solids": [
+     {"rz": [[0, 0], [3.1, 0], [3.1, 0.35], [2.8, 0.85], [2.1, 1.2], [1.1, 1.37], [0, 1.4]]},
+     {"box": [3.7, 0.75, 1.9], "at": [0, 0, 0.5], "cut": true},
+     {"box": [0.75, 3.7, 1.9], "at": [0, 0, 0.5], "cut": true}
+    ]
+   },
+   "look": {"type": "screw", "style": "cross"},
+   "material": "steel, black coated",
+   "colour": "#141415",
+   "finish": "black, half gloss",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "six on the panel, four beside the RCA sockets",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "places in the drawing",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b94237936cd46e489e282b9736848d4/D0848710-480E-4F87-861A-37EE9793FE78.jpg",
+     "shows": "the same at 500 px",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    }
+   ],
+   "build": ["Turn the head, cut the cross 0.9 deep."],
+   "unknown": ["thread size and length (hidden)"],
+   "used_for": ["screw_rear_1", "screw_rear_2", "screw_rear_3", "screw_rear_4", "screw_rear_5", "screw_rear_6", "screw_rear_7", "screw_rear_8", "screw_rear_9", "screw_rear_10"]
+  },
+  {
+   "id": "screw_usb",
+   "name": "Screw above the USB socket",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "domed head"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "domed head, not seen from the side"}
+   },
+   "dims": {
+    "cross_w": {"v": 2.7, "c": "photo", "src": "REAR", "tol": 0.2, "how": "length of the cross"},
+    "cross_arm_w": {"v": 0.55, "c": "photo", "src": "REAR", "tol": 0.1, "how": "width of its arms"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "base": "the seat of the head",
+    "rz": [[0, 0], [2.5, 0], [2.5, 0.3], [2.2, 0.75], [1.3, 1.1], [0, 1.2]],
+    "solids": [
+     {"rz": [[0, 0], [2.5, 0], [2.5, 0.3], [2.2, 0.75], [1.3, 1.1], [0, 1.2]]},
+     {"box": [2.7, 0.55, 1.9], "at": [0, 0, 0.3], "cut": true},
+     {"box": [0.55, 2.7, 1.9], "at": [0, 0, 0.3], "cut": true}
+    ]
+   },
+   "look": {"type": "screw", "style": "cross"},
+   "material": "steel, black coated",
+   "colour": "#141415",
+   "finish": "black, half gloss",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "above the USB socket",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "place in the drawing",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Turn the head, cut the cross 0.9 deep."],
+   "unknown": ["thread size and length (hidden)"],
+   "used_for": ["screw_usb"]
+  },
+  {
+   "id": "screw_xlr",
+   "name": "Screw of the XLR socket",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 5.5, "c": "photo", "src": "REAR", "tol": 0.2, "how": "head with a rounded rim"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "round rim, not seen from the side"}
+   },
+   "dims": {
+    "cross_w": {"v": 3.6, "c": "photo", "src": "REAR", "tol": 0.2, "how": "length of the cross"},
+    "cross_arm_w": {"v": 0.8, "c": "photo", "src": "REAR", "tol": 0.1, "how": "width of its arms"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "base": "the seat of the head",
+    "rz": [[0, 0], [2.75, 0], [2.75, 0.45], [2.45, 0.9], [1.6, 1.15], [0, 1.2]],
+    "solids": [
+     {"rz": [[0, 0], [2.75, 0], [2.75, 0.45], [2.45, 0.9], [1.6, 1.15], [0, 1.2]]},
+     {"box": [3.6, 0.8, 1.9], "at": [0, 0, 0.3], "cut": true},
+     {"box": [0.8, 3.6, 1.9], "at": [0, 0, 0.3], "cut": true}
+    ]
+   },
+   "look": {"type": "screw", "style": "cross"},
+   "material": "steel, black coated",
+   "colour": "#141415",
+   "finish": "black, half gloss",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "two at each XLR socket",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "places in the drawing",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "SP_XLR",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/372396/114183/jack-master-out-1-l-r-ja3101-ja3102-3__81606.1556868594.jpg?c=2",
+     "shows": "the screw lobes of the socket",
+     "found_on": "https://instrumentalparts.com/jack-master-out-1-l-r-ja3101-ja3102/"
+    }
+   ],
+   "build": ["Turn the head, cut the cross 0.9 deep."],
+   "unknown": ["thread size and length (hidden)"],
+   "used_for": ["screw_xlr_1", "screw_xlr_2", "screw_xlr_3", "screw_xlr_4"]
+  },
+  {
+   "id": "screw_hook",
+   "name": "Screw of the cord hook",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.2, "c": "photo", "src": "REAR", "tol": 0.2, "how": "domed head"},
+    "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "domed head at the bottom of the hook's round recess"}
+   },
+   "dims": {
+    "cross_w": {"v": 3.7, "c": "photo", "src": "REAR", "tol": 0.2, "how": "length of the cross"},
+    "cross_arm_w": {"v": 0.75, "c": "photo", "src": "REAR", "tol": 0.1, "how": "width of its arms"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "base": "the seat of the head",
+    "rz": [[0, 0], [3.1, 0], [3.1, 0.6], [2.75, 1.15], [2.0, 1.55], [1.0, 1.77], [0, 1.8]],
+    "solids": [
+     {"rz": [[0, 0], [3.1, 0], [3.1, 0.6], [2.75, 1.15], [2.0, 1.55], [1.0, 1.77], [0, 1.8]]},
+     {"box": [3.7, 0.75, 1.9], "at": [0, 0, 0.9], "cut": true},
+     {"box": [0.75, 3.7, 1.9], "at": [0, 0, 0.9], "cut": true}
+    ]
+   },
+   "look": {"type": "screw", "style": "cross"},
+   "material": "steel, black coated",
+   "colour": "#141415",
+   "finish": "black, half gloss",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "in the middle of the cord hook",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "place in the drawing",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Turn the head, cut the cross 0.9 deep."],
+   "unknown": ["thread size and length (hidden)"],
+   "used_for": ["screw_hook"]
+  },
+  {
+   "id": "knob_black",
+   "name": "Black knob: TONE, PARAMETER, MASTER LEVEL, MIXING, LEVEL",
+   "kind": "knob",
+   "count": 5,
+   "size": {
+    "dia": {"v": 16.5, "c": "drw", "src": "M8", "tol": 0.12, "how": "F914.w"},
+    "h": {"v": 19.14, "c": "photo", "src": "REAR", "tol": 0.15, "how": "top of the pointer, rear camera"}
+   },
+   "dims": {
+    "skirt_dia": {"v": 16.5, "c": "drw", "src": "M8", "tol": 0.12, "how": "F914.w"},
+    "cap_h": {"v": 18.66, "c": "photo", "src": "REAR", "tol": 0.15, "how": "flat top"},
+    "cap_dia": {"v": 10.5, "c": "photo", "src": "REAR", "tol": 0.2, "how": "flat top inside its 0.45 chamfer"},
+    "stem_foot_dia": {"v": 13.38, "c": "photo", "src": "REAR", "tol": 0.15, "how": "above the skirt"},
+    "skirt_h": {"v": 3.66, "c": "photo", "src": "REAR", "tol": 0.15, "how": "upper end of the skirt's slope"},
+    "pointer_w": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.12, "how": "white rib"},
+    "pointer_rises": {"v": 0.48, "c": "photo", "src": "REAR", "tol": 0.15, "how": "above the flat top"},
+    "flute_count": 11,
+    "flute_w": {"v": 1.9, "c": "photo", "src": "HERO", "tol": 0.2, "how": "round grooves, every 30 degrees, none under the pointer"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.15,
+    "base": "the top face",
+    "rz": [
+     [6.3, 0], [6.3, 1.1], [8.25, 1.1], [8.17, 2.05], [8.07, 2.9], [7.61, 3.26], [7.17, 3.46], [6.74, 3.66], [6.69, 3.86], [6.57, 4.87], [6.43, 6.89], [6.3, 8.9],
+     [6.17, 10.92], [6.03, 12.94], [5.9, 14.95], [5.77, 16.97], [5.69, 18.2], [5.25, 18.66]
+    ],
+    "solids": [
+     {
+      "rz": [
+       [0, 3.5], [6.72, 3.5], [6.69, 3.86], [6.57, 4.87], [6.43, 6.89], [6.3, 8.9], [6.17, 10.92], [6.03, 12.94], [5.9, 14.95], [5.77, 16.97], [5.69, 18.2], [5.25, 18.66],
+       [0, 18.66]
+      ]
+     },
+     {"ball": 1.9, "at": [3.541, -6.133, 4.0], "cut": true},
+     {"cyl": [1.9, 15.774], "at": [3.541, -6.133, 4.95], "axis": [-0.047, 0.081, 1.0], "cut": true},
+     {"ball": 1.9, "at": [6.133, -3.541, 4.0], "cut": true},
+     {"cyl": [1.9, 15.774], "at": [6.133, -3.541, 4.95], "axis": [-0.081, 0.047, 1.0], "cut": true},
+     {"ball": 1.9, "at": [7.082, -0.0, 4.0], "cut": true},
+     {"cyl": [1.9, 15.774], "at": [7.082, -0.0, 4.95], "axis": [-0.094, 0.0, 1.0], "cut": true},
+     {"ball": 1.9, "at": [6.133, 3.541, 4.0], "cut": true},
+     {"cyl": [1.9, 15.774], "at": [6.133, 3.541, 4.95], "axis": [-0.081, -0.047, 1.0], "cut": true},
+     {"ball": 1.9, "at": [3.541, 6.133, 4.0], "cut": true},
+     {"cyl": [1.9, 15.774], "at": [3.541, 6.133, 4.95], "axis": [-0.047, -0.081, 1.0], "cut": true},
+     {"ball": 1.9, "at": [0.0, 7.082, 4.0], "cut": true},
+     {"cyl": [1.9, 15.774], "at": [0.0, 7.082, 4.95], "axis": [-0.0, -0.094, 1.0], "cut": true},
+     {"ball": 1.9, "at": [-3.541, 6.133, 4.0], "cut": true},
+     {"cyl": [1.9, 15.774], "at": [-3.541, 6.133, 4.95], "axis": [0.047, -0.081, 1.0], "cut": true},
+     {"ball": 1.9, "at": [-6.133, 3.541, 4.0], "cut": true},
+     {"cyl": [1.9, 15.774], "at": [-6.133, 3.541, 4.95], "axis": [0.081, -0.047, 1.0], "cut": true},
+     {"ball": 1.9, "at": [-7.082, 0.0, 4.0], "cut": true},
+     {"cyl": [1.9, 15.774], "at": [-7.082, 0.0, 4.95], "axis": [0.094, -0.0, 1.0], "cut": true},
+     {"ball": 1.9, "at": [-6.133, -3.541, 4.0], "cut": true},
+     {"cyl": [1.9, 15.774], "at": [-6.133, -3.541, 4.95], "axis": [0.081, 0.047, 1.0], "cut": true},
+     {"ball": 1.9, "at": [-3.541, -6.133, 4.0], "cut": true},
+     {"cyl": [1.9, 15.774], "at": [-3.541, -6.133, 4.95], "axis": [0.047, 0.081, 1.0], "cut": true},
+     {"rz": [[0, 1.1], [8.25, 1.1], [8.17, 2.05], [8.07, 2.9], [7.61, 3.26], [7.17, 3.46], [6.74, 3.66], [0, 3.66]], "colour": "#141415"},
+     {"rz": [[0, 0], [6.3, 0], [6.3, 1.1], [0, 1.1]], "colour": "#0b0b0c"},
+     {
+      "pts": [[0.6, 18.06], [0.6, 18.96], [0.42, 19.14], [-6.0, 19.14], [-6.3, 18.86], [-7.3, 3.45], [-5.6, 3.45], [-5.0, 18.06]],
+      "d": 1.2,
+      "turn": 90,
+      "colour": "#e9e9e9",
+      "round": 0.15
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer", "cap_color": "#2a2a2b", "body_color": "#141415"},
+   "material": "plastic",
+   "colour": "#1a1a1b",
+   "finish": "satin black, fine-grained flat top, white raised pointer",
+   "detail": ["11 round grooves with a round lower end, 0.3 deep at the foot and 0.8 at the top.", "The pointer is a white rib that runs over the edge and down to the skirt."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M8", "tol": 2, "how": "end ticks at 150 degrees left and right of the rear edge"}},
+   "mount": "pushed on the shaft of the rotary control DCS1116 or DCS1117",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "side outline of the front row",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "height, flutes and pointer",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "plan",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "side outline drawn",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "SP_POT",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371927/114099/control-ch1-hi-mid-low-vr1-vr3-vr5-3__21526.1556868553.jpg?c=2",
+     "shows": "the control under it",
+     "found_on": "https://instrumentalparts.com/control-ch1-hi-mid-low-vr1-vr3-vr5/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-daa1382-0725s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=14261",
+     "shows": "spare part DAA1382: knob of MASTER LEVEL and HEADPHONES"
+    }
+   ],
+   "build": ["Turn the stem, mill 11 grooves (cutter 1.9, axis leaning with the side).", "Add skirt and collar.", "Add the white pointer rib."],
+   "unknown": ["bore for the shaft"],
+   "maker_part_no": "DAA1382",
+   "used_for": ["mic.tone", "mixer.fx_parameter", "mixer.master_level", "mixer.hp_mixing", "mixer.hp_level"]
+  },
+  {
+   "id": "knob_eq",
+   "name": "EQ knob with white skirt: HI, MID, LOW",
+   "kind": "knob",
+   "count": 6,
+   "size": {
+    "dia": {"v": 16.5, "c": "drw", "src": "M8", "tol": 0.12, "how": "F738.w"},
+    "h": {"v": 20.31, "c": "photo", "src": "REAR", "tol": 0.15, "how": "top of the pointer, rear camera"}
+   },
+   "dims": {
+    "skirt_dia": {"v": 16.5, "c": "drw", "src": "M8", "tol": 0.12, "how": "F738.w"},
+    "cap_h": {"v": 19.88, "c": "photo", "src": "REAR", "tol": 0.15, "how": "flat top"},
+    "cap_dia": {"v": 10.4, "c": "photo", "src": "REAR", "tol": 0.2, "how": "flat top inside its chamfer"},
+    "skirt_h": {"v": 3.66, "c": "photo", "src": "HERO", "tol": 0.2, "how": "rings of the black knob's skirt lie on the white skirt"},
+    "pointer_w": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.12, "how": "white rib"},
+    "pointer_rises": {"v": 0.43, "c": "photo", "src": "REAR", "tol": 0.15, "how": "above the flat top"},
+    "flute_count": 11,
+    "flute_w": {"v": 1.9, "c": "photo", "src": "HERO", "tol": 0.2, "how": "as the black knob"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "base": "the top face",
+    "rz": [
+     [6.3, 0], [6.3, 1.1], [8.25, 1.1], [8.17, 2.05], [8.07, 2.9], [7.61, 3.26], [7.17, 3.46], [6.74, 3.66], [6.69, 3.86], [6.57, 4.87], [6.43, 6.89], [6.3, 8.9],
+     [6.17, 10.92], [6.03, 12.94], [5.9, 14.95], [5.689, 18.19], [5.629, 19.42], [5.189, 19.88]
+    ],
+    "solids": [
+     {
+      "rz": [
+       [0, 3.5], [6.72, 3.5], [6.69, 3.86], [6.57, 4.87], [6.43, 6.89], [6.3, 8.9], [6.17, 10.92], [6.03, 12.94], [5.9, 14.95], [5.689, 18.19], [5.629, 19.42],
+       [5.189, 19.88], [0, 19.88]
+      ]
+     },
+     {"ball": 1.9, "at": [3.541, -6.133, 4.0], "cut": true},
+     {"cyl": [1.9, 17.0], "at": [3.541, -6.133, 4.95], "axis": [-0.047, 0.081, 1.0], "cut": true},
+     {"ball": 1.9, "at": [6.133, -3.541, 4.0], "cut": true},
+     {"cyl": [1.9, 17.0], "at": [6.133, -3.541, 4.95], "axis": [-0.081, 0.047, 1.0], "cut": true},
+     {"ball": 1.9, "at": [7.082, -0.0, 4.0], "cut": true},
+     {"cyl": [1.9, 17.0], "at": [7.082, -0.0, 4.95], "axis": [-0.094, 0.0, 1.0], "cut": true},
+     {"ball": 1.9, "at": [6.133, 3.541, 4.0], "cut": true},
+     {"cyl": [1.9, 17.0], "at": [6.133, 3.541, 4.95], "axis": [-0.081, -0.047, 1.0], "cut": true},
+     {"ball": 1.9, "at": [3.541, 6.133, 4.0], "cut": true},
+     {"cyl": [1.9, 17.0], "at": [3.541, 6.133, 4.95], "axis": [-0.047, -0.081, 1.0], "cut": true},
+     {"ball": 1.9, "at": [0.0, 7.082, 4.0], "cut": true},
+     {"cyl": [1.9, 17.0], "at": [0.0, 7.082, 4.95], "axis": [-0.0, -0.094, 1.0], "cut": true},
+     {"ball": 1.9, "at": [-3.541, 6.133, 4.0], "cut": true},
+     {"cyl": [1.9, 17.0], "at": [-3.541, 6.133, 4.95], "axis": [0.047, -0.081, 1.0], "cut": true},
+     {"ball": 1.9, "at": [-6.133, 3.541, 4.0], "cut": true},
+     {"cyl": [1.9, 17.0], "at": [-6.133, 3.541, 4.95], "axis": [0.081, -0.047, 1.0], "cut": true},
+     {"ball": 1.9, "at": [-7.082, 0.0, 4.0], "cut": true},
+     {"cyl": [1.9, 17.0], "at": [-7.082, 0.0, 4.95], "axis": [0.094, -0.0, 1.0], "cut": true},
+     {"ball": 1.9, "at": [-6.133, -3.541, 4.0], "cut": true},
+     {"cyl": [1.9, 17.0], "at": [-6.133, -3.541, 4.95], "axis": [0.081, 0.047, 1.0], "cut": true},
+     {"ball": 1.9, "at": [-3.541, -6.133, 4.0], "cut": true},
+     {"cyl": [1.9, 17.0], "at": [-3.541, -6.133, 4.95], "axis": [0.047, 0.081, 1.0], "cut": true},
+     {"rz": [[0, 1.1], [8.25, 1.1], [8.17, 2.05], [8.07, 2.9], [7.61, 3.26], [7.17, 3.46], [6.74, 3.66], [0, 3.66]], "colour": "#f1f1f1"},
+     {"rz": [[0, 0], [6.3, 0], [6.3, 1.1], [0, 1.1]], "colour": "#0b0b0c"},
+     {
+      "pts": [[0.6, 19.28], [0.6, 20.18], [0.42, 20.36], [-6.0, 20.36], [-6.3, 20.08], [-7.3, 3.45], [-5.6, 3.45], [-5.0, 19.28]],
+      "d": 1.2,
+      "turn": 90,
+      "colour": "#e9e9e9",
+      "round": 0.15
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_white_skirt", "cap_color": "#2a2a2b", "body_color": "#141415", "skirt_color": "#f1f1f1"},
+   "material": "plastic, two colours",
+   "colour": "#1a1a1b; skirt #f1f1f1",
+   "finish": "satin black, the whole skirt white and slightly glossy",
+   "detail": ["The same turning as the black knob, only the stem is 1.2 taller."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M8", "tol": 2, "how": "end ticks at 150 degrees left and right of the rear edge"}},
+   "mount": "pushed on the shaft of the rotary control DCS1116",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "side outline of the front row",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "height, flutes and pointer",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "plan",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "side outline drawn",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "SP_POT",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371927/114099/control-ch1-hi-mid-low-vr1-vr3-vr5-3__21526.1556868553.jpg?c=2",
+     "shows": "the control under it: CH 1 HI, MID and LOW",
+     "found_on": "https://instrumentalparts.com/control-ch1-hi-mid-low-vr1-vr3-vr5/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-daa1438-0725s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=14253",
+     "shows": "spare part DAA1438: EQ knob"
+    }
+   ],
+   "build": ["As knob_black with a stem that is 1.22 taller.", "White skirt."],
+   "unknown": ["bore for the shaft"],
+   "maker_part_no": "DAA1438",
+   "used_for": ["mixer.hi_1", "mixer.mid_1", "mixer.low_1", "mixer.hi_2", "mixer.mid_2", "mixer.low_2"]
+  },
+  {
+   "id": "knob_grey",
+   "name": "Grey knob: TRIM and MIC LEVEL",
+   "kind": "knob",
+   "count": 4,
+   "size": {"dia": {"v": 16.5, "c": "drw", "src": "M8", "tol": 0.12, "how": "F50.w"}, "h": {"v": 18.18, "c": "photo", "src": "REAR", "tol": 0.2, "how": "top of the pointer"}},
+   "dims": {
+    "skirt_dia": {"v": 16.5, "c": "drw", "src": "M8", "tol": 0.12, "how": "F50.w"},
+    "cap_h": {"v": 17.69, "c": "photo", "src": "REAR", "tol": 0.15, "how": "flat top"},
+    "cap_dia": {"v": 8.6, "c": "photo", "src": "TOP", "tol": 0.15, "how": "flat top inside its chamfer"},
+    "stem_foot_dia": {"v": 11.26, "c": "photo", "src": "REAR", "tol": 0.15, "how": "above the skirt"},
+    "pointer_w": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.12, "how": "white rib"},
+    "pointer_rises": {"v": 0.45, "c": "photo", "src": "REAR", "tol": 0.2, "how": "above the flat top"},
+    "nose_w": {"v": 3.84, "c": "drw", "src": "M8", "tol": 0.12, "how": "flat front of the stem that carries the pointer, F733"},
+    "flute_count": 11,
+    "flute_w": {"v": 1.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "upright grooves in outline F733"},
+    "flute_floor_r": {"v": 4.44, "c": "drw", "src": "M8", "tol": 0.12, "how": "bottom of the grooves in outline F733"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.15,
+    "base": "the top face",
+    "rz": [
+     [6.3, 0], [6.3, 1.34], [8.24, 1.34], [8.12, 2.65], [8.05, 2.86], [7.45, 3.26], [6.81, 3.66], [5.63, 3.86], [5.54, 4.87], [5.41, 6.89], [5.28, 8.9], [5.14, 10.92],
+     [5.01, 12.94], [4.87, 14.95], [4.76, 16.97], [4.72, 17.35], [4.3, 17.69]
+    ],
+    "solids": [
+     {
+      "rz": [
+       [0, 3.5], [5.66, 3.5], [5.63, 3.86], [5.54, 4.87], [5.41, 6.89], [5.28, 8.9], [5.14, 10.92], [5.01, 12.94], [4.87, 14.95], [4.76, 16.97], [4.72, 17.35], [4.3, 17.69],
+       [0, 17.69]
+      ]
+     },
+     {"pts": [[-3.0, 3.6], [-5.85, 3.6], [-5.44, 4.9], [-4.4, 17.35], [-4.2, 17.69], [-3.0, 17.69]], "d": 3.84, "turn": 90},
+     {"cyl": [1.0, 16], "at": [2.47, -4.278, 4.2], "cut": true},
+     {"box": [1.0, 2.0, 16], "at": [2.97, -5.144, 4.2], "turn": 30, "cut": true},
+     {"cyl": [1.0, 16], "at": [4.278, -2.47, 4.2], "cut": true},
+     {"box": [1.0, 2.0, 16], "at": [5.144, -2.97, 4.2], "turn": 60, "cut": true},
+     {"cyl": [1.0, 16], "at": [4.94, -0.0, 4.2], "cut": true},
+     {"box": [1.0, 2.0, 16], "at": [5.94, -0.0, 4.2], "turn": 90, "cut": true},
+     {"cyl": [1.0, 16], "at": [4.278, 2.47, 4.2], "cut": true},
+     {"box": [1.0, 2.0, 16], "at": [5.144, 2.97, 4.2], "turn": 120, "cut": true},
+     {"cyl": [1.0, 16], "at": [2.47, 4.278, 4.2], "cut": true},
+     {"box": [1.0, 2.0, 16], "at": [2.97, 5.144, 4.2], "turn": 150, "cut": true},
+     {"cyl": [1.0, 16], "at": [0.0, 4.94, 4.2], "cut": true},
+     {"box": [1.0, 2.0, 16], "at": [0.0, 5.94, 4.2], "turn": 180, "cut": true},
+     {"cyl": [1.0, 16], "at": [-2.47, 4.278, 4.2], "cut": true},
+     {"box": [1.0, 2.0, 16], "at": [-2.97, 5.144, 4.2], "turn": 210, "cut": true},
+     {"cyl": [1.0, 16], "at": [-4.278, 2.47, 4.2], "cut": true},
+     {"box": [1.0, 2.0, 16], "at": [-5.144, 2.97, 4.2], "turn": 240, "cut": true},
+     {"cyl": [1.0, 16], "at": [-4.94, 0.0, 4.2], "cut": true},
+     {"box": [1.0, 2.0, 16], "at": [-5.94, 0.0, 4.2], "turn": 270, "cut": true},
+     {"cyl": [1.0, 16], "at": [-4.278, -2.47, 4.2], "cut": true},
+     {"box": [1.0, 2.0, 16], "at": [-5.144, -2.97, 4.2], "turn": 300, "cut": true},
+     {"cyl": [1.0, 16], "at": [-2.47, -4.278, 4.2], "cut": true},
+     {"box": [1.0, 2.0, 16], "at": [-2.97, -5.144, 4.2], "turn": 330, "cut": true},
+     {"rz": [[0, 1.34], [8.24, 1.34], [8.12, 2.65], [8.05, 2.86], [7.45, 3.26], [6.81, 3.66], [0, 3.7]]},
+     {"rz": [[0, 0], [6.3, 0], [6.3, 1.34], [0, 1.34]], "colour": "#0b0b0c"},
+     {
+      "pts": [[0.3, 17.2], [0.3, 18.0], [0.15, 18.18], [-5.0, 18.18], [-5.35, 17.9], [-6.35, 3.65], [-4.6, 3.65], [-4.0, 17.2]],
+      "d": 1.0,
+      "turn": 90,
+      "colour": "#eeeeee",
+      "round": 0.12
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_silver", "cap_color": "#a6a6a7", "body_color": "#969697"},
+   "material": "plastic",
+   "colour": "#9d9d9e",
+   "finish": "satin mid grey, white pointer",
+   "detail": ["11 narrow upright grooves, 1.1 deep at the foot and 0.3 at the top.", "Under the pointer the stem has a flat nose, 3.84 wide."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M8", "tol": 2, "how": "end ticks at 150 degrees left and right of the rear edge"}},
+   "mount": "pushed on the shaft of the rotary control DCS1117 (TRIM) or DCS1136 (MIC LEVEL)",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "plan with grooves and nose",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "side outline of the front row",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "both AUX and channel knobs",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_TRIM",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/92790374662245fd984313d4a56af895/4193ACD6-F292-49CA-8EE2-1FB94344446E.jpg",
+     "shows": "two of them close up",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-daa1381-0725s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=14254",
+     "shows": "spare part DAA1381: knob of TRIM and MIC LEVEL"
+    }
+   ],
+   "build": ["Turn the stem, add the flat nose, cut 11 upright grooves.", "Add skirt and dark collar, then the white rib."],
+   "unknown": ["bore for the shaft"],
+   "maker_part_no": "DAA1381",
+   "used_for": ["aux.trim", "mic.level", "mixer.trim_1", "mixer.trim_2"]
+  },
+  {
+   "id": "knob_color",
+   "name": "COLOR knob, silver",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 18.0, "c": "drw", "src": "M8", "tol": 0.2, "how": "outline F47 across the ribs"},
+    "h": {"v": 18.2, "c": "photo", "src": "HERO", "tol": 0.2, "how": "top of the pointer, five heights tried on the solved picture"}
+   },
+   "dims": {
+    "cap_h": {"v": 17.72, "c": "photo", "src": "HERO", "tol": 0.15, "how": "spun disc"},
+    "cap_dia": {"v": 13.68, "c": "photo", "src": "HERO", "tol": 0.15, "how": "spun disc"},
+    "top_edge_dia": {"v": 16.0, "c": "photo", "src": "HERO", "tol": 0.2, "how": "upper end of the ribs, 16.7 high"},
+    "foot_h": {"v": 1.25, "c": "photo", "src": "HERO", "tol": 0.2, "how": "lower edge above the plate; best fit on both knobs"},
+    "flute_count": 12,
+    "flute_w": {"v": 2.8, "c": "drw", "src": "M8", "tol": 0.2, "how": "round scallops in outline F47"},
+    "flute_depth": {"v": 0.55, "c": "photo", "src": "HERO", "tol": 0.1, "how": "best fit on both knobs"},
+    "pointer_w": {"v": 1.4, "c": "photo", "src": "TOP", "tol": 0.12, "how": "white rib"},
+    "pointer_base_w": {"v": 2.4, "c": "photo", "src": "TOP", "tol": 0.12, "how": "with its sloping flanks"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.2,
+    "base": "the top face",
+    "rz": [[6.5, 0], [6.5, 1.25], [9.0, 1.25], [8.5, 9.0], [8.0, 16.7], [6.84, 17.72]],
+    "solids": [
+     {"rz": [[0, 1.25], [9.0, 1.25], [8.5, 9.0], [8.0, 16.7], [6.84, 17.72], [0, 17.72]], "metal": true, "colour": "#c6c6c7"},
+     {"cyl": [3.8, 19], "at": [0.0, -10.415, 0.25], "axis": [-0.0, 0.065, 1.0], "cut": true},
+     {"cyl": [3.8, 19], "at": [5.207, -9.019, 0.25], "axis": [-0.032, 0.056, 1.0], "cut": true},
+     {"cyl": [3.8, 19], "at": [9.019, -5.207, 0.25], "axis": [-0.056, 0.032, 1.0], "cut": true},
+     {"cyl": [3.8, 19], "at": [10.415, -0.0, 0.25], "axis": [-0.065, 0.0, 1.0], "cut": true},
+     {"cyl": [3.8, 19], "at": [9.019, 5.207, 0.25], "axis": [-0.056, -0.032, 1.0], "cut": true},
+     {"cyl": [3.8, 19], "at": [5.207, 9.019, 0.25], "axis": [-0.032, -0.056, 1.0], "cut": true},
+     {"cyl": [3.8, 19], "at": [0.0, 10.415, 0.25], "axis": [-0.0, -0.065, 1.0], "cut": true},
+     {"cyl": [3.8, 19], "at": [-5.207, 9.019, 0.25], "axis": [0.032, -0.056, 1.0], "cut": true},
+     {"cyl": [3.8, 19], "at": [-9.019, 5.207, 0.25], "axis": [0.056, -0.032, 1.0], "cut": true},
+     {"cyl": [3.8, 19], "at": [-10.415, 0.0, 0.25], "axis": [0.065, -0.0, 1.0], "cut": true},
+     {"cyl": [3.8, 19], "at": [-9.019, -5.207, 0.25], "axis": [0.056, 0.032, 1.0], "cut": true},
+     {"cyl": [3.8, 19], "at": [-5.207, -9.019, 0.25], "axis": [0.032, 0.056, 1.0], "cut": true},
+     {"rz": [[0, 0], [6.5, 0], [6.5, 1.4], [0, 1.4]], "colour": "#0b0b0c"},
+     {"cyl": [13.5, 0.06], "at": [0, 0, 17.7], "metal": true, "colour": "#dededf"},
+     {
+      "pts": [[0.3, 17.4], [0.3, 18.0], [0.12, 18.2], [-7.7, 18.2], [-8.7, 17.2], [-9.76, 1.4], [-8.1, 1.4], [-7.0, 16.5], [-6.0, 17.4]],
+      "d": 1.4,
+      "turn": 90,
+      "colour": "#efefef",
+      "round": 0.2
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_silver_fluted", "cap_color": "#d8d8da", "body_color": "#bcbcbe"},
+   "material": "plastic with a metal look; spun disc on top",
+   "colour": "#cacacb",
+   "finish": "bright silver, polished chamfer, radially spun disc",
+   "detail": ["12 round scallops, one of them under the pointer.", "The pointer rib runs over the chamfer and down the rear side to the foot (r 9.76)."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M8", "tol": 2, "how": "end ticks at 150 degrees left and right of the rear edge"}},
+   "mount": "pushed on the shaft of the rotary control DCS1116",
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "both knobs",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_CUE",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/c0757dcf469141e39ec54365fe3ac5e6/B3136E52-5EF8-4B99-AB2F-B60ED32A9846.jpg",
+     "shows": "close-up",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "plan with the spun disc",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "outline F47",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 8
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-daa1373-18s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=9523",
+     "shows": "spare part DAA1373: COLOR knob"
+    }
+   ],
+   "build": ["Turn the leaning body, cut 12 round scallops (cutter 3.8).", "Chamfer to the spun disc, use an anisotropic metal for it.", "Add the white rib."],
+   "unknown": ["bore for the shaft"],
+   "maker_part_no": "DAA1373",
+   "used_for": ["mixer.color_1", "mixer.color_2"]
+  },
+  {
+   "id": "selector_2pos",
+   "name": "AUX input selector, two positions",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.9, "c": "drw", "src": "M8", "tol": 0.12, "how": "F51.w"},
+    "d": {"v": 7.7, "c": "drw", "src": "M8", "tol": 0.12, "how": "F51.h"},
+    "h": {"v": 4.1, "c": "photo", "src": "HERO", "tol": 0.3, "how": "top of the lever"}
+   },
+   "dims": {
+    "opening_w": {"v": 13.9, "c": "drw", "src": "M8", "tol": 0.12, "how": "F51.w"},
+    "opening_d": {"v": 7.7, "c": "drw", "src": "M8", "tol": 0.12, "how": "F51.h"},
+    "opening_corner_r": {"v": 1.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "F51.r"},
+    "lever_w": {"v": 9.6, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1119.w"},
+    "lever_d": {"v": 6.2, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1119.h"},
+    "lever_ridge_w": {"v": 3.3, "c": "photo", "src": "TOP", "tol": 0.12, "how": "flat top between the two scooped ends"},
+    "slot_w": {"v": 0.9, "c": "photo", "src": "TOP", "tol": 0.12, "how": "black slot in the ridge"},
+    "slot_d": {"v": 3.6, "c": "photo", "src": "TOP", "tol": 0.12, "how": "length of that slot"},
+    "step": {"v": 3.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "distance of the dots"},
+    "shutter_below_top": {"v": 2.15, "c": "photo", "src": "HERO", "tol": 0.3, "how": "grey sliding plate in the opening"}
+   },
+   "profile": {
+    "kind": "lever",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.3,
+    "base": "the top face; the lever stands at its right-hand dot",
+    "solids": [
+     {
+      "xy": [
+       [10.95, 4.6], [10.921, 4.785], [10.835, 4.953], [10.703, 5.085], [10.535, 5.171], [10.35, 5.2], [-10.35, 5.2], [-10.535, 5.171], [-10.703, 5.085], [-10.835, 4.953],
+       [-10.921, 4.785], [-10.95, 4.6], [-10.95, -4.6], [-10.921, -4.785], [-10.835, -4.953], [-10.703, -5.085], [-10.535, -5.171], [-10.35, -5.2], [10.35, -5.2],
+       [10.535, -5.171], [10.703, -5.085], [10.835, -4.953], [10.921, -4.785], [10.95, -4.6]
+      ],
+      "holes": [
+       [
+        [6.7, 2.25], [6.641, 2.621], [6.471, 2.955], [6.205, 3.221], [5.871, 3.391], [5.5, 3.45], [-2.4, 3.45], [-2.771, 3.391], [-3.105, 3.221], [-3.371, 2.955],
+        [-3.541, 2.621], [-3.6, 2.25], [-3.6, -2.25], [-3.541, -2.621], [-3.371, -2.955], [-3.105, -3.221], [-2.771, -3.391], [-2.4, -3.45], [5.5, -3.45], [5.871, -3.391],
+        [6.205, -3.221], [6.471, -2.955], [6.641, -2.621], [6.7, -2.25]
+       ]
+      ],
+      "h": 0.6,
+      "at": [0, 0, -2.75],
+      "colour": "#39393b"
+     },
+     {"box": [21.9, 10.4, 0.4], "at": [0, 0, -4.0], "colour": "#050505"},
+     {
+      "pts": [
+       [-3.25, -2.3], [-3.25, -1.2], [-2.9, -0.6], [-2.45, 0.0], [-2.4, 0.7], [-1.8, 1.7], [-1.13, 2.6], [-0.5, 3.4], [-0.1, 4.0], [3.2, 4.0], [3.6, 3.4], [4.23, 2.6],
+       [4.9, 1.7], [5.5, 0.7], [5.55, 0.0], [6.0, -0.6], [6.35, -1.2], [6.35, -2.3]
+      ],
+      "d": 8,
+      "within": {"pts": [[-3.1, -2.3], [-3.0, 0.0], [-2.75, 3.2], [-2.3, 4.0], [2.3, 4.0], [2.75, 3.2], [3.0, 0.0], [3.1, -2.3]], "d": 60, "turn": 90}
+     },
+     {"box": [0.9, 3.6, 2.0], "at": [1.55, 0, 3.0], "cut": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide", "positions": 2, "slider": {"w": 9.6, "d": 6.2, "x": 31.5}, "frame": {"w": 13.9, "d": 7.7}},
+   "material": "plastic",
+   "colour": "#2b2b2d",
+   "finish": "satin black, light edges on the ridge",
+   "detail": [
+    "Both ends of the lever are scooped for the finger.",
+    "A dark grey plate moves with the lever and closes the opening.",
+    "The opening is 3.1 shorter than that of the channel selectors."
+   ],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 3.0, "c": "drw", "src": "M8", "tol": 0.1, "how": "2 dots, 3.0 apart"}},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "opening, lever and dots",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 8
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "plan",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_TRIM",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/92790374662245fd984313d4a56af895/4193ACD6-F292-49CA-8EE2-1FB94344446E.jpg",
+     "shows": "close-up from the side",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "height and scoops",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-dac2773-16s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=9524",
+     "shows": "spare part DAC2773: lever of the input selector"
+    }
+   ],
+   "build": [
+    "Cut the opening with r 1 corners.",
+    "Grey sliding plate 2.15 below the top.",
+    "Lever: pull the front outline, keep what the side outline shares, cut the slot.",
+    "Scoop both ends."
+   ],
+   "unknown": ["depth of the scoops across the lever"],
+   "maker_part_no": "DAC2773",
+   "used_for": ["aux.input_select"]
+  },
+  {
+   "id": "selector_3pos",
+   "name": "Channel input selector, three positions",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 17.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1118.w"},
+    "d": {"v": 7.7, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1118.h"},
+    "h": {"v": 4.1, "c": "photo", "src": "HERO", "tol": 0.3, "how": "top of the lever"}
+   },
+   "dims": {
+    "opening_w": {"v": 17.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1118.w"},
+    "opening_d": {"v": 7.7, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1118.h"},
+    "opening_corner_r": {"v": 1.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1118.r"},
+    "lever_w": {"v": 9.6, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1119.w"},
+    "lever_d": {"v": 6.2, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1119.h"},
+    "lever_ridge_w": {"v": 3.3, "c": "photo", "src": "TOP", "tol": 0.12, "how": "flat top between the two scooped ends"},
+    "slot_w": {"v": 0.9, "c": "photo", "src": "TOP", "tol": 0.12, "how": "black slot in the ridge"},
+    "slot_d": {"v": 3.6, "c": "photo", "src": "TOP", "tol": 0.12, "how": "length of that slot"},
+    "step": {"v": 3.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "distance of the dots"},
+    "shutter_below_top": {"v": 2.15, "c": "photo", "src": "HERO", "tol": 0.3, "how": "grey sliding plate in the opening"}
+   },
+   "profile": {
+    "kind": "lever",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.3,
+    "base": "the top face; the lever stands at its right-hand dot",
+    "solids": [
+     {
+      "xy": [
+       [12.5, 4.6], [12.471, 4.785], [12.385, 4.953], [12.253, 5.085], [12.085, 5.171], [11.9, 5.2], [-11.9, 5.2], [-12.085, 5.171], [-12.253, 5.085], [-12.385, 4.953],
+       [-12.471, 4.785], [-12.5, 4.6], [-12.5, -4.6], [-12.471, -4.785], [-12.385, -4.953], [-12.253, -5.085], [-12.085, -5.171], [-11.9, -5.2], [11.9, -5.2],
+       [12.085, -5.171], [12.253, -5.085], [12.385, -4.953], [12.471, -4.785], [12.5, -4.6]
+      ],
+      "holes": [
+       [
+        [8.15, 2.25], [8.091, 2.621], [7.921, 2.955], [7.655, 3.221], [7.321, 3.391], [6.95, 3.45], [-0.95, 3.45], [-1.321, 3.391], [-1.655, 3.221], [-1.921, 2.955],
+        [-2.091, 2.621], [-2.15, 2.25], [-2.15, -2.25], [-2.091, -2.621], [-1.921, -2.955], [-1.655, -3.221], [-1.321, -3.391], [-0.95, -3.45], [6.95, -3.45],
+        [7.321, -3.391], [7.655, -3.221], [7.921, -2.955], [8.091, -2.621], [8.15, -2.25]
+       ]
+      ],
+      "h": 0.6,
+      "at": [0, 0, -2.75],
+      "colour": "#39393b"
+     },
+     {"box": [25.0, 10.4, 0.4], "at": [0, 0, -4.0], "colour": "#050505"},
+     {
+      "pts": [
+       [-1.8, -2.3], [-1.8, -1.2], [-1.45, -0.6], [-1.0, 0.0], [-0.95, 0.7], [-0.35, 1.7], [0.32, 2.6], [0.95, 3.4], [1.35, 4.0], [4.65, 4.0], [5.05, 3.4], [5.68, 2.6],
+       [6.35, 1.7], [6.95, 0.7], [7.0, 0.0], [7.45, -0.6], [7.8, -1.2], [7.8, -2.3]
+      ],
+      "d": 8,
+      "within": {"pts": [[-3.1, -2.3], [-3.0, 0.0], [-2.75, 3.2], [-2.3, 4.0], [2.3, 4.0], [2.75, 3.2], [3.0, 0.0], [3.1, -2.3]], "d": 60, "turn": 90}
+     },
+     {"box": [0.9, 3.6, 2.0], "at": [3.0, 0, 3.0], "cut": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide", "positions": 3, "slider": {"w": 9.6, "d": 6.2, "x": 83.0}, "frame": {"w": 17.0, "d": 7.7}},
+   "material": "plastic",
+   "colour": "#2b2b2d",
+   "finish": "satin black, light edges on the ridge",
+   "detail": ["Both ends of the lever are scooped for the finger.", "A dark grey plate moves with the lever and closes the opening.", "The same lever as in the AUX selector."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 6.0, "c": "drw", "src": "M8", "tol": 0.1, "how": "3 dots, 3.0 apart"}},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "opening, lever and dots",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 8
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "plan",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_TRIM",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/92790374662245fd984313d4a56af895/4193ACD6-F292-49CA-8EE2-1FB94344446E.jpg",
+     "shows": "close-up from the side",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "height and scoops",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-dac2773-16s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=9524",
+     "shows": "spare part DAC2773: lever of the input selector"
+    }
+   ],
+   "build": [
+    "Cut the opening with r 1 corners.",
+    "Grey sliding plate 2.15 below the top.",
+    "Lever: pull the front outline, keep what the side outline shares, cut the slot.",
+    "Scoop both ends."
+   ],
+   "unknown": ["depth of the scoops across the lever"],
+   "maker_part_no": "DAC2773",
+   "used_for": ["mixer.input_select_1", "mixer.input_select_2"]
+  },
+  {
+   "id": "switch_curve",
+   "name": "CROSS F. CURVE switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.63, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1531.w"},
+    "d": {"v": 10.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1531.h"},
+    "h": {"v": 0.0, "c": "photo", "src": "HERO", "tol": 0.2, "how": "the slider ends 0.1 to 0.2 below the top face"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.63, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1531.w"},
+    "opening_d": {"v": 10.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1531.h"},
+    "opening_corner_r": {"v": 1.72, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1531.r"},
+    "inner_w": {"v": 12.21, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1534.w"},
+    "inner_d": {"v": 7.99, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1534.h"},
+    "inner_r": {"v": 1.37, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1534.r"},
+    "sunk": {"v": 0.7, "c": "photo", "src": "HERO", "tol": 0.3, "how": "painted floor of the pressed frame"},
+    "slider_w": {"v": 5.72, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1532.w"},
+    "slider_d": {"v": 7.33, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1532.h"},
+    "slider_r": {"v": 0.86, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1532.r"},
+    "slot_w": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.12, "how": "slot in the slider"},
+    "slot_d": {"v": 5.0, "c": "photo", "src": "TOP", "tol": 0.12, "how": "length of that slot"},
+    "slider_below_top": {"v": 0.15, "c": "photo", "src": "HERO", "tol": 0.2, "how": "between 0.1 and 0.2"}
+   },
+   "profile": {
+    "kind": "slider",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.3,
+    "base": "the top face",
+    "solids": [
+     {
+      "xy": [
+       [7.325, 3.29], [7.241, 3.822], [6.997, 4.301], [6.616, 4.682], [6.137, 4.926], [5.605, 5.01], [-5.605, 5.01], [-6.137, 4.926], [-6.616, 4.682], [-6.997, 4.301],
+       [-7.241, 3.822], [-7.325, 3.29], [-7.325, -3.29], [-7.241, -3.822], [-6.997, -4.301], [-6.616, -4.682], [-6.137, -4.926], [-5.605, -5.01], [5.605, -5.01],
+       [6.137, -4.926], [6.616, -4.682], [6.997, -4.301], [7.241, -3.822], [7.325, -3.29]
+      ],
+      "holes": [
+       [
+        [6.105, 2.625], [6.038, 3.048], [5.843, 3.43], [5.54, 3.733], [5.158, 3.928], [4.735, 3.995], [-4.735, 3.995], [-5.158, 3.928], [-5.54, 3.733], [-5.843, 3.43],
+        [-6.038, 3.048], [-6.105, 2.625], [-6.105, -2.625], [-6.038, -3.048], [-5.843, -3.43], [-5.54, -3.733], [-5.158, -3.928], [-4.735, -3.995], [4.735, -3.995],
+        [5.158, -3.928], [5.54, -3.733], [5.843, -3.43], [6.038, -3.048], [6.105, -2.625]
+       ]
+      ],
+      "h": 0.9,
+      "at": [0, 0, -1.6],
+      "colour": "#242425"
+     },
+     {"box": [14.6, 10.0, 0.4], "at": [0, 0, -4.4], "colour": "#060606"},
+     {"inset": [[0, 0], [0, 3.35], [0.35, 3.75], [0.5, 3.85]], "w": 5.72, "d": 7.33, "r": 0.86, "at": [0.32, 0, -4.0], "colour": "#303031"},
+     {"box": [1.0, 5.0, 2.0], "at": [0.32, 0, -1.4], "cut": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide", "positions": 3, "slider": {"w": 5.7, "d": 7.3, "x": 115.3}, "frame": {"w": 14.63, "d": 10.0}},
+   "material": "plastic slider in the painted plate",
+   "colour": "#303031",
+   "finish": "satin black slider, dark inside; the sunk frame is painted like the plate, with glitter",
+   "detail": ["Three positions; shown in the middle.", "The frame is pressed into the top plate with a round edge."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 5.1, "c": "est", "src": null, "tol": 0.5, "how": "drawn at one end, shown at the other or in the middle"}},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "sunk frame, opening and slider",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 8
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "plan and paint",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "depth",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/pioneer/djm-s3/gallery/top-down-flat/pioneer-djm-s3-top-down-flat-xl.jpg",
+     "shows": "the same from the partner's page",
+     "found_on": "https://serato.com/dj/hardware/pioneer-djm-s3"
+    }
+   ],
+   "build": ["Press the frame 0.7 into the plate, cut the inner opening.", "Rounded slider with a slot, just below the surface."],
+   "used_for": ["mixer.xf_curve"]
+  },
+  {
+   "id": "switch_reverse",
+   "name": "CROSS F. REVERSE switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.63, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1535.w"},
+    "d": {"v": 10.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1535.h"},
+    "h": {"v": 0.0, "c": "photo", "src": "HERO", "tol": 0.2, "how": "the slider ends 0.1 to 0.2 below the top face"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.63, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1535.w"},
+    "opening_d": {"v": 10.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1535.h"},
+    "opening_corner_r": {"v": 1.72, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1535.r"},
+    "inner_w": {"v": 10.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1538.w"},
+    "inner_d": {"v": 7.99, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1538.h"},
+    "inner_r": {"v": 1.37, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1538.r"},
+    "sunk": {"v": 0.7, "c": "photo", "src": "HERO", "tol": 0.3, "how": "painted floor of the pressed frame"},
+    "slider_w": {"v": 5.72, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1532.w"},
+    "slider_d": {"v": 7.33, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1532.h"},
+    "slider_r": {"v": 0.86, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1532.r"},
+    "slot_w": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.12, "how": "slot in the slider"},
+    "slot_d": {"v": 5.0, "c": "photo", "src": "TOP", "tol": 0.12, "how": "length of that slot"},
+    "slider_below_top": {"v": 0.15, "c": "photo", "src": "HERO", "tol": 0.2, "how": "between 0.1 and 0.2"}
+   },
+   "profile": {
+    "kind": "slider",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.3,
+    "base": "the top face",
+    "solids": [
+     {
+      "xy": [
+       [7.325, 3.29], [7.241, 3.822], [6.997, 4.301], [6.616, 4.682], [6.137, 4.926], [5.605, 5.01], [-5.605, 5.01], [-6.137, 4.926], [-6.616, 4.682], [-6.997, 4.301],
+       [-7.241, 3.822], [-7.325, 3.29], [-7.325, -3.29], [-7.241, -3.822], [-6.997, -4.301], [-6.616, -4.682], [-6.137, -4.926], [-5.605, -5.01], [5.605, -5.01],
+       [6.137, -4.926], [6.616, -4.682], [6.997, -4.301], [7.241, -3.822], [7.325, -3.29]
+      ],
+      "holes": [
+       [
+        [5.04, 2.625], [4.973, 3.048], [4.778, 3.43], [4.475, 3.733], [4.093, 3.928], [3.67, 3.995], [-3.59, 3.995], [-4.013, 3.928], [-4.395, 3.733], [-4.698, 3.43],
+        [-4.893, 3.048], [-4.96, 2.625], [-4.96, -2.625], [-4.893, -3.048], [-4.698, -3.43], [-4.395, -3.733], [-4.013, -3.928], [-3.59, -3.995], [3.67, -3.995],
+        [4.093, -3.928], [4.475, -3.733], [4.778, -3.43], [4.973, -3.048], [5.04, -2.625]
+       ]
+      ],
+      "h": 0.9,
+      "at": [0, 0, -1.6],
+      "colour": "#242425"
+     },
+     {"box": [14.6, 10.0, 0.4], "at": [0, 0, -4.4], "colour": "#060606"},
+     {"inset": [[0, 0], [0, 3.35], [0.35, 3.75], [0.5, 3.85]], "w": 5.72, "d": 7.33, "r": 0.86, "at": [1.62, 0, -4.0], "colour": "#303031"},
+     {"box": [1.0, 5.0, 2.0], "at": [1.62, 0, -1.4], "cut": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide", "positions": 2, "slider": {"w": 5.7, "d": 7.3, "x": 116.6}, "frame": {"w": 14.63, "d": 10.0}},
+   "material": "plastic slider in the painted plate",
+   "colour": "#303031",
+   "finish": "satin black slider, dark inside; the sunk frame is painted like the plate, with glitter",
+   "detail": ["Two positions; shown at ON.", "The frame is pressed into the top plate with a round edge."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "drawn at one end, shown at the other or in the middle"}},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "sunk frame, opening and slider",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 8
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "plan and paint",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "depth",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/pioneer/djm-s3/gallery/top-down-flat/pioneer-djm-s3-top-down-flat-xl.jpg",
+     "shows": "the same from the partner's page",
+     "found_on": "https://serato.com/dj/hardware/pioneer-djm-s3"
+    }
+   ],
+   "build": ["Press the frame 0.7 into the plate, cut the inner opening.", "Rounded slider with a slot, just below the surface."],
+   "used_for": ["mixer.xf_reverse"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 19.6, "c": "photo", "src": "TOP", "tol": 0.12, "how": "key inside its hole"},
+    "d": {"v": 8.5, "c": "photo", "src": "TOP", "tol": 0.12, "how": "key inside its hole"},
+    "h": {"v": 2.35, "c": "photo", "src": "HERO", "tol": 0.2, "how": "top of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.6, "c": "drw", "src": "M8", "tol": 0.12, "how": "F43.w"},
+    "opening_d": {"v": 9.6, "c": "drw", "src": "M8", "tol": 0.12, "how": "F43.h"},
+    "opening_corner_r": {"v": 1.61, "c": "drw", "src": "M8", "tol": 0.12, "how": "F43.r"},
+    "corner_r": {"v": 1.2, "c": "est", "src": null, "tol": 0.3, "how": "0.4 less than the hole"},
+    "top_bevel": {"v": 0.25, "c": "photo", "src": "HERO", "tol": 0.1, "how": "upper edge at 2.1"},
+    "printed_field_w": {"v": 18.12, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1498.w"},
+    "printed_field_d": {"v": 7.11, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1498.h"}
+   },
+   "profile": {"kind": "key", "c": "photo", "src": "HERO", "tol": 0.2, "base": "the top face", "inset": [[0, -2.0], [0, 2.1], [0.08, 2.25], [0.25, 2.35]]},
+   "look": {"type": "button", "style": "rect", "light": "#3976ff", "cap_color": "#3976ff"},
+   "material": "translucent plastic",
+   "colour": "#3976ff",
+   "finish": "lit through: the whole key shines blue, its edges darker (#2568ff)",
+   "light": {
+    "colour": "#3976ff",
+    "where": "the whole key",
+    "off": {"v": 0.0, "c": "est", "src": null, "tol": 0, "how": "every picture shows it lit; the maker does not say how it looks when it is off"}
+   },
+   "printed": "CUE in black, letters 2.6 high",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under it (DSG1079)"}},
+   "mount": "stands on a tact switch, spare number DSG1079",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "hole and printed field",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "height and light",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_CUE",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/c0757dcf469141e39ec54365fe3ac5e6/B3136E52-5EF8-4B99-AB2F-B60ED32A9846.jpg",
+     "shows": "close-up",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "plan",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-dsg1079-1-0421s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=4589",
+     "shows": "spare part DSG1079: tact switch under the keys"
+    }
+   ],
+   "build": ["Rounded box with upright sides and a 0.25 edge.", "Glow blue through, print black letters on the top."],
+   "unknown": ["colour of the key when it is off"],
+   "maker_part_no": "DSG1079",
+   "used_for": ["mixer.cue_1", "mixer.cue_2"]
+  },
+  {
+   "id": "key_filter",
+   "name": "FILTER / WAKE UP key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 19.6, "c": "photo", "src": "TOP", "tol": 0.12, "how": "key inside its hole"},
+    "d": {"v": 8.7, "c": "photo", "src": "TOP", "tol": 0.12, "how": "key inside its hole"},
+    "h": {"v": 2.3, "c": "photo", "src": "HERO", "tol": 0.2, "how": "top of the key"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.59, "c": "drw", "src": "M8", "tol": 0.12, "how": "F48.w"},
+    "opening_d": {"v": 9.66, "c": "drw", "src": "M8", "tol": 0.12, "how": "F48.h"},
+    "opening_corner_r": {"v": 1.21, "c": "drw", "src": "M8", "tol": 0.12, "how": "F48.r"},
+    "corner_r": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "0.2 less than the hole"},
+    "top_bevel": {"v": 0.25, "c": "photo", "src": "HERO", "tol": 0.1, "how": "upper edge"},
+    "printed_field_w": {"v": 16.92, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1595.w"},
+    "printed_field_d": {"v": 5.99, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1595.h"}
+   },
+   "profile": {"kind": "key", "c": "photo", "src": "HERO", "tol": 0.2, "base": "the top face", "inset": [[0, -2.0], [0, 2.05], [0.08, 2.2], [0.25, 2.3]]},
+   "look": {"type": "button", "style": "framed", "light": "#ebebeb", "cap_color": "#050505"},
+   "material": "translucent white plastic",
+   "colour": "#ebebeb",
+   "finish": "white frame and white letters shine, black printed field",
+   "light": {"colour": "#ebebeb", "where": "frame, sides and letters"},
+   "printed": "black field 16.92 x 5.99 with FILTER in white",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under it (DSG1079)"}},
+   "mount": "stands on a tact switch, spare number DSG1079",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "hole and printed field",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "height and light",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_CUE",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/c0757dcf469141e39ec54365fe3ac5e6/B3136E52-5EF8-4B99-AB2F-B60ED32A9846.jpg",
+     "shows": "close-up",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "plan",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-dsg1079-1-0421s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=4589",
+     "shows": "spare part DSG1079: tact switch under the keys"
+    }
+   ],
+   "build": ["Rounded box with upright sides and a 0.25 edge, white and lit.", "Black field on the top, letters left open."],
+   "unknown": ["colour of the key when it is off"],
+   "maker_part_no": "DSG1079",
+   "used_for": ["mixer.filter"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap, the same on channel faders and crossfader",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 20.82, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1500.w"},
+     "d": {"v": 9.07, "c": "drw", "src": "M8", "tol": 0.12, "how": "F1500.h"},
+     "h": {"v": 16.25, "c": "photo", "src": "HERO", "tol": 0.2, "how": "top of the cap, 1.45 gap below it included"},
+     "color": "#c4c4c5",
+     "finish": "satin silver",
+     "shape": "flat",
+     "line": true,
+     "line_color": "#d7d7d7"
+    }
+   },
+   "dims": {
+    "foot_h": {"v": 1.45, "c": "photo", "src": "HERO", "tol": 0.2, "how": "lower edge above the plate"},
+    "top_flat_w": {"v": 16.9, "c": "photo", "src": "HERO", "tol": 0.2, "how": "flat top, long way"},
+    "top_flat_d": {"v": 5.05, "c": "photo", "src": "HERO", "tol": 0.2, "how": "flat top, short way"},
+    "groove_w": {"v": 1.7, "c": "photo", "src": "TOP", "tol": 0.12, "how": "between the two silver halves (1.6 to 1.74)"},
+    "core_below_top": {"v": 0.35, "c": "photo", "src": "HERO", "tol": 0.15, "how": "white core"},
+    "core_w": {"v": 20.0, "c": "photo", "src": "HERO", "tol": 0.2, "how": "white core seen on the short sides"},
+    "line_w": {"v": 1.7, "c": "photo", "src": "TOP", "tol": 0.12, "how": "white line"}
+   },
+   "profile": {
+    "kind": "cap",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.2,
+    "base": "the top face",
+    "wide": [[-10.41, 1.45], [-10.39, 2.1], [-9.85, 14.5], [-9.6, 15.15], [-8.45, 16.25], [8.45, 16.25], [9.6, 15.15], [9.85, 14.5], [10.39, 2.1], [10.41, 1.45]],
+    "narrow": [
+     [-4.53, 1.45], [-4.28, 3.37], [-3.94, 6.72], [-3.64, 9.87], [-3.365, 13.0], [-3.185, 15.1], [-2.525, 16.25], [2.525, 16.25], [3.185, 15.1], [3.365, 13.0], [3.64, 9.87],
+     [3.94, 6.72], [4.28, 3.37], [4.53, 1.45]
+    ],
+    "solids": [
+     {
+      "pts": [[-10.41, 1.45], [-10.39, 2.1], [-9.85, 14.5], [-9.6, 15.15], [-8.45, 16.25], [8.45, 16.25], [9.6, 15.15], [9.85, 14.5], [10.39, 2.1], [10.41, 1.45]],
+      "d": 12,
+      "within": {
+       "pts": [
+        [-4.53, 1.45], [-4.28, 3.37], [-3.94, 6.72], [-3.64, 9.87], [-3.365, 13.0], [-3.185, 15.1], [-2.525, 16.25], [2.525, 16.25], [3.185, 15.1], [3.365, 13.0],
+        [3.64, 9.87], [3.94, 6.72], [4.28, 3.37], [4.53, 1.45]
+       ],
+       "d": 30,
+       "turn": 90
+      },
+      "round": 0.3
+     },
+     {"box": [24, 1.7, 20], "at": [0, 0, 0.5], "cut": true},
+     {
+      "pts": [[-10.0, 1.6], [-9.95, 2.1], [-9.5, 14.4], [-9.2, 14.95], [-8.2, 15.9], [8.2, 15.9], [9.2, 14.95], [9.5, 14.4], [9.95, 2.1], [10.0, 1.6]],
+      "d": 1.72,
+      "colour": "#d7d7d7"
+     },
+     {"box": [4.0, 1.2, 14.0], "at": [0, 0, -8.0], "colour": "#8d8f92", "metal": true}
+    ]
+   },
+   "look": {"type": "channel_fader", "style": "channel_fader", "shape": "slot"},
+   "material": "plastic, painted silver, white core",
+   "colour": "#c4c4c5",
+   "finish": "satin silver with very fine grain, white core line",
+   "detail": [
+    "Two silver halves with a white core between them that runs over the top and down both short sides.",
+    "All sides lean inward.",
+    "A black foam or plastic lever stands in the slot below it."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "11 scale lines, 4.5 apart"}},
+   "mount": "pushed on the lever of the fader DCV1010, held by the stopper DNK5888",
+   "references": [
+    {
+     "source": "SP_CAP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371523/114003/knob-sld-7__26351.1556868514.png?c=2",
+     "shows": "the cap as a spare part (photo)",
+     "found_on": "https://instrumentalparts.com/knob-fader-dac2935/"
+    },
+    {
+     "source": "C_XF",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/1966b1f4b4a24adea818cad84733a2f0/96449695-F545-46CD-8CBC-B6F903184B70.jpg",
+     "shows": "close-up of the crossfader",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "all three caps, heights",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "plan",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 8
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "plan and colour",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "SP_STOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/372949/116170/DNK5888__58669__73714.1642780356.jpg?c=2",
+     "shows": "the stopper that holds it",
+     "found_on": "https://instrumentalparts.com/knob-fader-stopper/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-dac2935-set-1-18s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=9303",
+     "shows": "spare part DAC2935: fader cap set"
+    }
+   ],
+   "build": [
+    "Pull the front outline, keep what the side outline shares: a leaning silver block.",
+    "Cut the 1.7 groove right through and set the white core 0.35 lower in it.",
+    "Round all edges 0.2."
+   ],
+   "unknown": ["width of the fader lever inside"],
+   "maker_part_no": "DAC2935",
+   "used_for": ["mixer.channel_fader_1", "mixer.channel_fader_2", "mixer.crossfader"]
+  },
+  {
+   "id": "slot_strip",
+   "name": "Black strip under a fader slot",
+   "kind": "strip",
+   "count": 3,
+   "size": {
+    "w": {"v": 9.0, "c": "est", "src": null, "tol": 3, "how": "wider than the slot; its ends are hidden"},
+    "d": {"v": 60.0, "c": "est", "src": null, "tol": 5, "how": "longer than the slot; its ends are hidden"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "not seen"}
+   },
+   "dims": {
+    "slit_w": {"v": 0.4, "c": "photo", "src": "HERO", "tol": 0.2, "how": "fine slit in the middle for the lever"},
+    "below_top": {"v": 2.0, "c": "photo", "src": "HERO", "tol": 0.2, "how": "right under the plate"}
+   },
+   "profile": {
+    "kind": "strip",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.3,
+    "base": "its underside",
+    "solids": [
+     {
+      "xy": [
+       [4.5, 29.5], [4.476, 29.655], [4.405, 29.794], [4.294, 29.905], [4.155, 29.976], [4.0, 30.0], [-4.0, 30.0], [-4.155, 29.976], [-4.294, 29.905], [-4.405, 29.794],
+       [-4.476, 29.655], [-4.5, 29.5], [-4.5, -29.5], [-4.476, -29.655], [-4.405, -29.794], [-4.294, -29.905], [-4.155, -29.976], [-4.0, -30.0], [4.0, -30.0],
+       [4.155, -29.976], [4.294, -29.905], [4.405, -29.794], [4.476, -29.655], [4.5, -29.5]
+      ],
+      "holes": [
+       [
+        [0.2, 24.85], [0.193, 24.896], [0.171, 24.938], [0.138, 24.971], [0.096, 24.993], [0.05, 25.0], [-0.05, 25.0], [-0.096, 24.993], [-0.138, 24.971], [-0.171, 24.938],
+        [-0.193, 24.896], [-0.2, 24.85], [-0.2, -24.85], [-0.193, -24.896], [-0.171, -24.938], [-0.138, -24.971], [-0.096, -24.993], [-0.05, -25.0], [0.05, -25.0],
+        [0.096, -24.993], [0.138, -24.971], [0.171, -24.938], [0.193, -24.896], [0.2, -24.85]
+       ]
+      ],
+      "h": 0.8
+     },
+     {"box": [2.0, 52, 0.2], "at": [0, 0, -0.4], "colour": "#010101"}
+    ]
+   },
+   "look": {"type": "strip"},
+   "material": "dust cover, foil or felt (est)",
+   "colour": "#0c0c0c",
+   "finish": "matt black",
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "seen in all three slots",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_XF",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/1966b1f4b4a24adea818cad84733a2f0/96449695-F545-46CD-8CBC-B6F903184B70.jpg",
+     "shows": "crossfader slot",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "SP_BOARD",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/693561/115284/DWX4145__13254.1569333817.jpg?c=2",
+     "shows": "the fader below it",
+     "found_on": "https://instrumentalparts.com/pioneer-djm-s3-channel-fader-pcb-assy-child-assy-dwx4145/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-dcv1010-1-0123s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=9211",
+     "shows": "spare part DCV1010: channel fader under the strip"
+    }
+   ],
+   "build": ["Flat black strip with a fine slit, directly under the plate."],
+   "unknown": ["material and outer size"],
+   "maker_part_no": "DCV1010",
+   "used_for": ["slot_strip_1", "slot_strip_2", "slot_strip_x"]
+  },
+  {
+   "id": "meter_window",
+   "name": "Window of the level indicator",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 34.4, "c": "drw", "src": "M8", "tol": 0.12, "how": "F33.w"},
+    "d": {"v": 86.2, "c": "drw", "src": "M8", "tol": 0.12, "how": "F33.h"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.2, "how": "print and lights are seen 0.95 to 1.05 below the surface, so the window is about 1 thick"}
+   },
+   "dims": {
+    "opening_w": {"v": 34.4, "c": "drw", "src": "M8", "tol": 0.12, "how": "F33.w"},
+    "opening_d": {"v": 86.2, "c": "drw", "src": "M8", "tol": 0.12, "how": "F33.h"},
+    "opening_corner_r": {"v": 1.0, "c": "drw", "src": "M8", "tol": 0.12, "how": "F33.r"},
+    "leds_below_window_top": {"v": 1.05, "c": "photo", "src": "HERO", "tol": 0.2, "how": "lights and words behind the window"}
+   },
+   "profile": {
+    "kind": "window",
+    "c": "drw",
+    "src": "M8",
+    "tol": 0.12,
+    "base": "1.0 below the top face",
+    "solids": [{"box": [34.3, 86.1, 0.98], "r": 0.95, "bevel": 0.1, "colour": "#c8ccd0", "alpha": 0.1}]
+   },
+   "look": {"type": "led_meter", "style": "led_meter", "orientation": "vertical", "window": {"rect": [97.8, 30.93, 132.2, 117.13], "color": "#050505"}},
+   "material": "clear plastic, print on its back",
+   "colour": "#050505",
+   "finish": "high gloss, flush with the plate, a thin light edge all round",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "window and all lights",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "depth and gloss",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "colours and words",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/pioneer/djm-s3/gallery/top-down-flat/pioneer-djm-s3-top-down-flat-xl.jpg",
+     "shows": "the same from the partner's page",
+     "found_on": "https://serato.com/dj/hardware/pioneer-djm-s3"
+    }
+   ],
+   "build": ["Clear sheet flush with the plate.", "Black print on the back with open words and lights (meter_board)."],
+   "used_for": ["mixer.level_meter"]
+  },
+  {
+   "id": "meter_board",
+   "name": "Lights and black print behind the window",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 36.0, "c": "est", "src": null, "tol": 2, "how": "a little wider than the window"},
+    "d": {"v": 88.0, "c": "est", "src": null, "tol": 2, "how": "a little longer than the window"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.2, "how": "print layer; the real light guides reach down to the board"}
+   },
+   "dims": {
+    "light_w": {"v": 1.3, "c": "drw", "src": "M8", "tol": 0.12, "how": "F59.w"},
+    "light_d": {"v": 4.3, "c": "drw", "src": "M8", "tol": 0.12, "how": "F59.h"},
+    "pitch": {"v": 6.5, "c": "drw", "src": "M8", "tol": 0.12, "how": "F61.y - F59.y"},
+    "master_cell_w": {"v": 1.3, "c": "drw", "src": "M8", "tol": 0.12, "how": "F97.w"},
+    "master_cell_d": {"v": 1.92, "c": "drw", "src": "M8", "tol": 0.12, "how": "F97.h"},
+    "master_cell_gap_x": {"v": 1.8, "c": "drw", "src": "M8", "tol": 0.12, "how": "F99.x - F97.x"},
+    "master_cell_gap_y": {"v": 2.34, "c": "drw", "src": "M8", "tol": 0.12, "how": "F101.y - F97.y"},
+    "rows": 9
+   },
+   "profile": {
+    "kind": "lights",
+    "c": "drw",
+    "src": "M8",
+    "tol": 0.12,
+    "base": "1.2 below the top face; x and y from the middle of the window",
+    "solids": [
+     {"box": [36.0, 88.0, 0.2], "r": 1.0, "colour": "#050505"},
+     {"box": [1.3, 4.3, 0.05], "at": [-12.0, -28.85, 0.18], "colour": "#ff6666", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [12.0, -28.85, 0.18], "colour": "#ff6666", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, -30.04, 0.18], "colour": "#ff6666", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, -30.04, 0.18], "colour": "#ff6666", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, -27.7, 0.18], "colour": "#ff6666", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, -27.7, 0.18], "colour": "#ff6666", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [-12.0, -22.35, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [12.0, -22.35, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, -23.55, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, -23.55, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, -21.21, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, -21.21, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [-12.0, -15.85, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [12.0, -15.85, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, -17.06, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, -17.06, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, -14.72, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, -14.72, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [-12.0, -9.35, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [12.0, -9.35, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, -10.57, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, -10.57, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, -8.23, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, -8.23, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [-12.0, -2.85, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [12.0, -2.85, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, -4.08, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, -4.08, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, -1.74, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, -1.74, 0.18], "colour": "#fec359", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [-12.0, 3.65, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [12.0, 3.65, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, 2.41, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, 2.41, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, 4.75, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, 4.75, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [-12.0, 10.15, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [12.0, 10.15, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, 8.9, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, 8.9, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, 11.24, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, 11.24, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [-12.0, 16.65, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [12.0, 16.65, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, 15.39, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, 15.39, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, 17.73, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, 17.73, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [-12.0, 23.15, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 4.3, 0.05], "at": [12.0, 23.15, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, 21.88, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, 21.88, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [-0.9, 24.22, 0.18], "colour": "#b8ff23", "glow": 1.0},
+     {"box": [1.3, 1.92, 0.05], "at": [0.9, 24.22, 0.18], "colour": "#b8ff23", "glow": 1.0}
+    ]
+   },
+   "look": {"type": "led_board"},
+   "material": "black print, light guides over LEDs",
+   "colour": "#050505",
+   "finish": "black; lights 1 red, 4 amber, 4 green in each column",
+   "detail": ["Rows from the top: +12 red, +9, +6, +3, 0 amber, -6, -12, -18, -24 green.", "MASTER has two columns, each row split in two halves."],
+   "light": {"colour": "#b8ff23", "where": "CH1 and CH2: 9 bars each; MASTER: 9 rows of four small fields"},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "places and sizes of all 54 fields",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 8
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "colours, all lit",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "colours, all lit",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "what they show",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Black sheet with 18 bars and 36 small fields that shine.", "The words stand on the same level."],
+   "unknown": ["how the fields look when they are off"],
+   "used_for": ["meter_board"]
+  },
+  {
+   "id": "led_standby",
+   "name": "STANDBY light",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.6, "c": "drw", "src": "M8", "tol": 0.12, "how": "F77.w"},
+    "d": {"v": 1.3, "c": "drw", "src": "M8", "tol": 0.12, "how": "F77.h"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "a lit field in the print, no body of its own"}
+   },
+   "profile": {"kind": "light", "c": "drw", "src": "M8", "tol": 0.12, "base": "1.02 below the top face", "solids": [{"box": [3.6, 1.3, 0.05], "colour": "#e80000", "glow": 1.0}]},
+   "look": {"type": "led", "style": "rect", "light": "#e80000"},
+   "material": "light field behind the window",
+   "colour": "#e80000",
+   "finish": "red, lit",
+   "light": {"colour": "#e80000", "where": "the whole field"},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "place and size",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 8
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "colour",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "lit in standby",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Red field in the print behind the window."],
+   "used_for": ["mixer.standby"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white (left)",
+   "kind": "socket",
+   "count": 6,
+   "size": {
+    "dia": {"v": 11.5, "c": "drw", "src": "M7", "tol": 0.1, "how": "metal flange"},
+    "protrude": {"v": 6.32, "c": "photo", "src": "TOP", "tol": 0.8, "how": "it ends 4.75 behind the plate edge, seen from above; the panel lies 1.57 in front of that edge"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.3, "c": "drw", "src": "M7", "tol": 0.1, "how": "barrel"},
+    "step_dia": {"v": 10.0, "c": "drw", "src": "M7", "tol": 0.1, "how": "ring at the foot of the barrel"},
+    "mouth_dia": {"v": 7.3, "c": "drw", "src": "M7", "tol": 0.1, "how": "inner edge of the barrel"},
+    "insert_dia": {"v": 6.2, "c": "drw", "src": "M7", "tol": 0.1, "how": "coloured insert"},
+    "hole_dia": {"v": 3.2, "c": "drw", "src": "M7", "tol": 0.1, "how": "centre hole"},
+    "flange_h": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "it does not reach the plate edge seen from above"},
+    "edge_r": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.12, "how": "round end of the barrel"}
+   },
+   "profile": {
+    "kind": "socket",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.12,
+    "base": "the rear panel",
+    "solids": [
+     {
+      "rz": [
+       [0, 0], [5.75, 0], [5.75, 0.75], [5.6, 0.9], [5.0, 0.9], [5.0, 1.5], [4.5, 1.7], [4.15, 2.1], [4.15, 5.85], [4.0, 6.18], [3.65, 6.32], [3.1, 5.75], [3.1, 1.0],
+       [0, 1.0]
+      ],
+      "metal": true,
+      "colour": "#b9babc"
+     },
+     {"rz": [[1.6, 1.0], [3.1, 1.0], [3.1, 5.6], [1.6, 5.6], [1.6, 1.0]], "colour": "#eae4db"},
+     {"cyl": [3.2, 0.3], "at": [0, 0, 1.0], "colour": "#4a4a46"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel plated steel, plastic insert",
+   "colour": "#eae4db; metal #b9babc",
+   "finish": "bright metal, gloss insert",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "all twelve in the drawing",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "colours and rings",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b94237936cd46e489e282b9736848d4/D0848710-480E-4F87-861A-37EE9793FE78.jpg",
+     "shows": "the panel at 500 px",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/pioneer/djm-s3/gallery/reverse/pioneer-djm-s3-reverse-xl.jpg",
+     "shows": "the panel at 1,800 px",
+     "found_on": "https://serato.com/dj/hardware/pioneer-djm-s3"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-akb7172-1023s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=13178",
+     "shows": "spare part AKB7172: block of four RCA sockets"
+    }
+   ],
+   "build": ["Turn flange, foot ring and barrel in one.", "Coloured ring insert, 0.7 inside the mouth."],
+   "unknown": ["depth of the insert face"],
+   "maker_part_no": "AKB7172",
+   "used_for": ["rear.master_2_l", "rear.ch2_phono_l", "rear.ch2_line_l", "rear.ch1_phono_l", "rear.ch1_line_l", "rear.aux_l"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red (right)",
+   "kind": "socket",
+   "count": 6,
+   "size": {
+    "dia": {"v": 11.5, "c": "drw", "src": "M7", "tol": 0.1, "how": "metal flange"},
+    "protrude": {"v": 6.32, "c": "photo", "src": "TOP", "tol": 0.8, "how": "it ends 4.75 behind the plate edge, seen from above; the panel lies 1.57 in front of that edge"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.3, "c": "drw", "src": "M7", "tol": 0.1, "how": "barrel"},
+    "step_dia": {"v": 10.0, "c": "drw", "src": "M7", "tol": 0.1, "how": "ring at the foot of the barrel"},
+    "mouth_dia": {"v": 7.3, "c": "drw", "src": "M7", "tol": 0.1, "how": "inner edge of the barrel"},
+    "insert_dia": {"v": 6.2, "c": "drw", "src": "M7", "tol": 0.1, "how": "coloured insert"},
+    "hole_dia": {"v": 3.2, "c": "drw", "src": "M7", "tol": 0.1, "how": "centre hole"},
+    "flange_h": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "it does not reach the plate edge seen from above"},
+    "edge_r": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.12, "how": "round end of the barrel"}
+   },
+   "profile": {
+    "kind": "socket",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.12,
+    "base": "the rear panel",
+    "solids": [
+     {
+      "rz": [
+       [0, 0], [5.75, 0], [5.75, 0.75], [5.6, 0.9], [5.0, 0.9], [5.0, 1.5], [4.5, 1.7], [4.15, 2.1], [4.15, 5.85], [4.0, 6.18], [3.65, 6.32], [3.1, 5.75], [3.1, 1.0],
+       [0, 1.0]
+      ],
+      "metal": true,
+      "colour": "#b9babc"
+     },
+     {"rz": [[1.6, 1.0], [3.1, 1.0], [3.1, 5.6], [1.6, 5.6], [1.6, 1.0]], "colour": "#fb1a1a"},
+     {"cyl": [3.2, 0.3], "at": [0, 0, 1.0], "colour": "#4a4a46"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "nickel plated steel, plastic insert",
+   "colour": "#fb1a1a; metal #b9babc",
+   "finish": "bright metal, gloss insert",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "all twelve in the drawing",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "colours and rings",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b94237936cd46e489e282b9736848d4/D0848710-480E-4F87-861A-37EE9793FE78.jpg",
+     "shows": "the panel at 500 px",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/pioneer/djm-s3/gallery/reverse/pioneer-djm-s3-reverse-xl.jpg",
+     "shows": "the panel at 1,800 px",
+     "found_on": "https://serato.com/dj/hardware/pioneer-djm-s3"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-akb7172-1023s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=13178",
+     "shows": "spare part AKB7172: block of four RCA sockets"
+    }
+   ],
+   "build": ["Turn flange, foot ring and barrel in one.", "Coloured ring insert, 0.7 inside the mouth."],
+   "unknown": ["depth of the insert face"],
+   "maker_part_no": "AKB7172",
+   "used_for": ["rear.master_2_r", "rear.ch2_phono_r", "rear.ch2_line_r", "rear.ch1_phono_r", "rear.ch1_line_r", "rear.aux_r"]
+  },
+  {
+   "id": "xlr",
+   "name": "XLR male socket, MASTER 1",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 21.95, "c": "drw", "src": "M7", "tol": 0.1, "how": "round flange"},
+    "protrude": {"v": 1.5, "c": "est", "src": null, "tol": 0.4, "how": "from above it does not reach the plate edge"}
+   },
+   "dims": {
+    "face_ring_dia": {"v": 21.0, "c": "drw", "src": "M7", "tol": 0.1, "how": "flat ring"},
+    "mouth_dia": {"v": 14.96, "c": "drw", "src": "M7", "tol": 0.1, "how": "opening"},
+    "pin_dia": {"v": 1.9, "c": "photo", "src": "REAR", "tol": 0.1, "how": "gold pins"},
+    "pin_offset": {"v": 3.7, "c": "photo", "src": "REAR", "tol": 0.1, "how": "two pins left and right, one below"},
+    "lobe_r": {"v": 3.85, "c": "drw", "src": "M7", "tol": 0.1, "how": "round lobes under the two screws"},
+    "screw_dx": {"v": 9.93, "c": "drw", "src": "M7", "tol": 0.1, "how": "screws upper left and lower right of the middle"},
+    "depth": {"v": 14.0, "c": "est", "src": null, "tol": 4, "how": "dark floor behind the pins, not measured"}
+   },
+   "profile": {
+    "kind": "socket",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.12,
+    "base": "the rear panel",
+    "solids": [
+     {"rz": [[0, -16], [11.0, -16], [10.975, 0], [10.975, 1.2], [10.5, 1.5], [0, 1.5]], "colour": "#202021"},
+     {"cyl": [7.7, 0.9], "at": [-9.93, -9.98, 0], "colour": "#202021"},
+     {"cyl": [7.7, 0.9], "at": [9.87, 9.82, 0], "colour": "#202021"},
+     {"xy": [[6.8, 8.7], [8.7, 6.8], [12.6, 7.1], [7.2, 12.6]], "h": 0.7, "colour": "#202021"},
+     {"xy": [[-6.8, -8.8], [-8.8, -6.8], [-12.6, -7.2], [-7.2, -12.6]], "h": 0.7, "colour": "#202021"},
+     {"cyl": [14.96, 20], "at": [0, 0, -13.5], "cut": true},
+     {"cyl": [14.9, 0.4], "at": [0, 0, -13.9], "colour": "#0c0c0c"},
+     {"rz": [[0, -13.6], [0.95, -13.6], [0.95, -1.6], [0.6, -1.0], [0, -0.75]], "at": [-3.7, 0, 0], "colour": "#e2b200", "metal": true},
+     {"rz": [[0, -13.6], [0.95, -13.6], [0.95, -1.6], [0.6, -1.0], [0, -0.75]], "at": [3.7, 0, 0], "colour": "#e2b200", "metal": true},
+     {"rz": [[0, -13.6], [0.95, -13.6], [0.95, -1.6], [0.6, -1.0], [0, -0.75]], "at": [0, 3.7, 0], "colour": "#e2b200", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, gold plated pins",
+   "colour": "#202021",
+   "finish": "satin black",
+   "detail": ["Beside the lower screw two light wedges show: bare metal of the panel hole."],
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "flange, pins and screws",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "both, from behind",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "SP_XLR",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/372396/114183/jack-master-out-1-l-r-ja3101-ja3102-3__81606.1556868594.jpg?c=2",
+     "shows": "the socket as a spare part",
+     "found_on": "https://instrumentalparts.com/jack-master-out-1-l-r-ja3101-ja3102/"
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b94237936cd46e489e282b9736848d4/D0848710-480E-4F87-861A-37EE9793FE78.jpg",
+     "shows": "the panel at 500 px",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-dkb1093-0521s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=11685",
+     "shows": "spare part DKB1093: XLR male socket"
+    }
+   ],
+   "build": ["Round flange with two screw lobes.", "Opening 14.96, dark inside, three gold pins with round tips."],
+   "unknown": ["depth of the floor and length of the pins"],
+   "maker_part_no": "DKB1093",
+   "used_for": ["rear.master_1_r", "rear.master_1_l"]
+  },
+  {
+   "id": "mic_jack",
+   "name": "MIC socket, 6.35 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 17.0, "c": "photo", "src": "REAR", "tol": 0.1, "how": "round washer"},
+    "protrude": {"v": 7.07, "c": "photo", "src": "TOP", "tol": 0.8, "how": "it ends 5.5 behind the plate edge, seen from above; the panel lies 1.57 in front of that edge"}
+   },
+   "dims": {
+    "nut_corners": {"v": 16.17, "c": "drw", "src": "M7", "tol": 0.1, "how": "corners left and right"},
+    "nut_flats": {"v": 14.0, "c": "drw", "src": "M7", "tol": 0.1, "how": "flats above and below"},
+    "body_dia": {"v": 12.0, "c": "photo", "src": "REAR", "tol": 0.1, "how": "black threaded body"},
+    "body_end_dia": {"v": 10.6, "c": "photo", "src": "REAR", "tol": 0.1, "how": "its end"},
+    "ring_dia": {"v": 9.2, "c": "photo", "src": "REAR", "tol": 0.1, "how": "gold ring"},
+    "hole_dia": {"v": 6.4, "c": "photo", "src": "REAR", "tol": 0.1, "how": "opening"},
+    "washer_h": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "flat washer, not seen from the side"},
+    "nut_h": {"v": 2.2, "c": "est", "src": null, "tol": 0.6, "how": "usual height of such a nut, not seen"}
+   },
+   "profile": {
+    "kind": "socket",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.12,
+    "base": "the rear panel",
+    "solids": [
+     {"cyl": [17.0, 0.8], "bevel": 0.1, "colour": "#3c3c3d"},
+     {
+      "xy": [[8.085, 0.0], [4.043, 7.002], [-4.042, 7.002], [-8.085, 0.0], [-4.043, -7.002], [4.043, -7.002]],
+      "h": 2.2,
+      "at": [0, 0, 0.8],
+      "colour": "#d8d8d8",
+      "metal": true,
+      "within": {"rz": [[0, 0.7], [8.2, 0.7], [8.2, 2.4], [7.0, 3.1], [0, 3.1]]}
+     },
+     {"rz": [[0, 3.0], [6.0, 3.0], [6.0, 5.6], [5.3, 6.6], [4.65, 6.6], [4.65, 1.0], [0, 1.0]], "colour": "#141415"},
+     {"rz": [[3.2, -10], [4.6, -10], [4.6, 7.0], [4.4, 7.07], [3.9, 6.8], [3.2, 5.9], [3.2, -10]], "colour": "#d9b440", "metal": true},
+     {"cyl": [6.4, 0.3], "at": [0, 0, -9.8], "colour": "#1d1d1d"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35_gold_hex"},
+   "material": "plastic body, gold plated mouth, nickel nut",
+   "colour": "#141415; ring #d9b440; nut #d8d8d8",
+   "finish": "gloss black, bright metal",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "nut and opening",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "washer, nut and gold ring",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b94237936cd46e489e282b9736848d4/D0848710-480E-4F87-861A-37EE9793FE78.jpg",
+     "shows": "the panel at 500 px",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-dkn1653-0719s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=10162",
+     "shows": "spare part DKN1653: 6.35 mm socket, the same for PHONES and MIC"
+    }
+   ],
+   "build": ["Dark washer, hexagon nut with chamfered corners, black body, gold ring."],
+   "unknown": ["heights of washer and nut"],
+   "maker_part_no": "DKN1653",
+   "used_for": ["rear.mic"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.4, "c": "drw", "src": "M7", "tol": 0.1, "how": "metal shell"},
+    "hgt": {"v": 8.8, "c": "drw", "src": "M7", "tol": 0.1, "how": "metal shell"},
+    "protrude": {"v": 0.3, "c": "est", "src": null, "tol": 0.4, "how": "the shell ends about flush with the panel"}
+   },
+   "dims": {
+    "inner_w": {"v": 8.4, "c": "drw", "src": "M7", "tol": 0.1, "how": "opening"},
+    "inner_hgt": {"v": 7.78, "c": "drw", "src": "M7", "tol": 0.1, "how": "opening"},
+    "tongue_w": {"v": 5.65, "c": "drw", "src": "M7", "tol": 0.1, "how": "tongue with four contacts"},
+    "tongue_hgt": {"v": 3.18, "c": "drw", "src": "M7", "tol": 0.1, "how": "tongue"},
+    "side_notch": {"v": 2.7, "c": "photo", "src": "REAR", "tol": 0.2, "how": "gap in both side walls of the shell, z 23.2 to 25.9"}
+   },
+   "profile": {
+    "kind": "socket",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.12,
+    "base": "the rear panel",
+    "solids": [
+     {"xy": [[-4.7, 4.4], [-4.7, -2.3], [-3.3, -4.4], [3.3, -4.4], [4.7, -2.3], [4.7, 4.4]], "h": 9.0, "at": [0, 0, -8.7], "colour": "#9d9fa5", "metal": true},
+     {"xy": [[-4.2, 3.9], [-4.2, -2.05], [-3.0, -3.88], [3.0, -3.88], [4.2, -2.05], [4.2, 3.9]], "h": 20.0, "at": [0, 0, -8.2], "cut": true},
+     {"box": [5.65, 3.18, 7.3], "at": [0, 0.05, -8.0], "r": 0.2, "colour": "#2b2b2c"},
+     {"box": [8.6, 8.0, 0.3], "at": [0, 0, -8.4], "colour": "#030303"},
+     {"box": [1.2, 0.45, 0.2], "at": [-1.32, -0.5, -0.8], "colour": "#060606"},
+     {"box": [1.2, 0.45, 0.2], "at": [-1.32, 0.55, -0.8], "colour": "#060606"},
+     {"box": [1.2, 0.45, 0.2], "at": [1.32, -0.5, -0.8], "colour": "#060606"},
+     {"box": [1.2, 0.45, 0.2], "at": [1.32, 0.55, -0.8], "colour": "#060606"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, black plastic tongue",
+   "colour": "#9d9fa5",
+   "finish": "bright metal, black inside",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "shell and tongue",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "from behind",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "SP_USB",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/372412/114187/usb-b-port-jack-connector-pioneer-ddj-cdj-djm-xdj-8__02917.1556868595.jpg?c=2",
+     "shows": "the socket as a spare part",
+     "found_on": "https://instrumentalparts.com/usb-b-port-jack-connector-pioneer-ddj-cdj-djm-xdj/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-dkn1237-18s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=9255",
+     "shows": "spare part DKN1237: USB type B socket"
+    }
+   ],
+   "build": ["Shell with two cut upper corners and 0.5 walls.", "Black tongue with four contacts in a black room."],
+   "maker_part_no": "DKN1237",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "dc_in",
+   "name": "DC IN socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.0, "c": "drw", "src": "M7", "tol": 0.1, "how": "plastic face"},
+    "protrude": {"v": 0.2, "c": "est", "src": null, "tol": 0.4, "how": "about flush with the panel"}
+   },
+   "dims": {
+    "mouth_dia": {"v": 5.04, "c": "drw", "src": "M7", "tol": 0.1, "how": "opening"},
+    "pin_dia": {"v": 2.84, "c": "drw", "src": "M7", "tol": 0.1, "how": "centre pin"},
+    "pin_hole_dia": {"v": 1.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "hole in the pin"},
+    "depth": {"v": 9.0, "c": "est", "src": null, "tol": 3, "how": "not seen"}
+   },
+   "profile": {
+    "kind": "socket",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.12,
+    "base": "the rear panel",
+    "solids": [
+     {"rz": [[0, -9.5], [4.0, -9.5], [4.0, 0.05], [3.85, 0.2], [2.62, 0.2], [2.52, 0.1], [2.52, -9.0], [0, -9.0]], "colour": "#29292a"},
+     {"rz": [[0, -9.1], [1.42, -9.1], [1.42, -0.8], [1.2, -0.6], [0.5, -0.6], [0.5, -3], [0, -3]], "colour": "#3a3a3b"}
+    ]
+   },
+   "look": {"type": "socket", "style": "dc_in"},
+   "material": "plastic",
+   "colour": "#29292a",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "rings of the socket",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "from behind",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "SP_DC",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/372419/116810/DKN1649__60070.1677597417.png?c=2",
+     "shows": "the socket as a spare part",
+     "found_on": "https://instrumentalparts.com/jack-dc-ja2001/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-dkn1649-1219s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=10393",
+     "shows": "spare part DKN1649: DC IN socket"
+    }
+   ],
+   "build": ["Round black face with a thin light edge, opening and centre pin."],
+   "unknown": ["depth"],
+   "maker_part_no": "DKN1649",
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "power_button",
+   "name": "Power button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.0, "c": "drw", "src": "M7", "tol": 0.1, "how": "cap inside its 10.0 hole"},
+    "protrude": {"v": 2.67, "c": "photo", "src": "TOP", "tol": 0.8, "how": "it ends 1.1 behind the plate edge, seen from above; the panel lies 1.57 in front of that edge"}
+   },
+   "dims": {
+    "hole_dia": {"v": 10.0, "c": "drw", "src": "M7", "tol": 0.1, "how": "hole in the panel"},
+    "face_dia": {"v": 7.22, "c": "drw", "src": "M7", "tol": 0.1, "how": "flat face inside its slope"}
+   },
+   "profile": {"kind": "revolve", "c": "photo", "src": "REAR", "tol": 0.12, "base": "the rear panel", "rz": [[4.5, -4.0], [4.5, 1.55], [4.35, 1.85], [3.61, 2.6], [0, 2.67]]},
+   "look": {"type": "button", "style": "round_dark"},
+   "material": "plastic",
+   "colour": "#29292a",
+   "finish": "satin black",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.5, "c": "est", "src": null, "tol": 1.0, "how": "latching push switch ASG1102; lies deeper when on"}},
+   "mount": "on the push switch ASG1102",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "three rings",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "from behind",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "it shows behind the plate edge",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b94237936cd46e489e282b9736848d4/D0848710-480E-4F87-861A-37EE9793FE78.jpg",
+     "shows": "the panel at 500 px",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/s6760s-asg1102-1222s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=12814",
+     "shows": "spare part ASG1102: push switch under the power button"
+    }
+   ],
+   "build": ["Turn the cap with a sloping edge."],
+   "unknown": ["how deep it lies when it is on"],
+   "maker_part_no": "ASG1102",
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security lock slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.1, "c": "drw", "src": "M7", "tol": 0.1, "how": "slot in the panel"},
+    "hgt": {"v": 7.1, "c": "drw", "src": "M7", "tol": 0.1, "how": "slot in the panel"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.1, "how": "a hole in the panel"}
+   },
+   "dims": {"corner_r": {"v": 1.0, "c": "drw", "src": "M7", "tol": 0.1, "how": "round ends"}},
+   "profile": {"kind": "slot", "c": "drw", "src": "M7", "tol": 0.1, "base": "the rear panel", "solids": [{"box": [5.0, 9.0, 0.3], "at": [0, 0, -3.0], "colour": "#020202"}]},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening, dark inside",
+   "colour": "#020202",
+   "finish": "black",
+   "references": [
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "place and size",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "from behind",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    }
+   ],
+   "build": ["Cut 3.1 x 7.1 with r 1 through the panel, dark behind it."],
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "gnd_terminal",
+   "name": "SIGNAL GND terminal",
+   "kind": "terminal",
+   "count": 1,
+   "size": {
+    "dia": {"v": 12.0, "c": "drw", "src": "M7", "tol": 0.1, "how": "knurled nut"},
+    "protrude": {"v": 15.17, "c": "photo", "src": "TOP", "tol": 0.8, "how": "it ends 13.6 behind the plate edge, seen from above; the panel lies 1.57 in front of that edge"}
+   },
+   "dims": {
+    "face_dia": {"v": 10.6, "c": "photo", "src": "REAR", "tol": 0.1, "how": "spun flat face"},
+    "chamfer": {"v": 0.7, "c": "photo", "src": "TOP", "tol": 0.12, "how": "polished edge"},
+    "groove_at": {"v": 4.6, "c": "photo", "src": "TOP", "tol": 0.12, "how": "groove, counted from the plate edge outward"},
+    "shank_dia": {"v": 5.0, "c": "est", "src": null, "tol": 1.5, "how": "threaded post behind the nut, hidden"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.2,
+    "base": "the rear panel",
+    "rz": [[3.0, 0], [3.0, 2.4], [5.3, 2.4], [5.6, 2.7], [5.6, 5.6], [5.2, 5.9], [5.2, 6.4], [5.95, 6.7], [5.95, 14.47], [5.3, 15.17]],
+    "solids": [
+     {"rz": [[0, 0], [3.0, 0], [3.0, 2.4], [5.3, 2.4], [5.6, 2.7], [5.6, 5.6], [5.2, 5.9], [5.2, 6.4], [0, 6.4]], "metal": true},
+     {
+      "xy": [
+       [5.78, 0.0], [5.992, 0.314], [5.748, 0.604], [5.926, 0.939], [5.654, 1.202], [5.796, 1.553], [5.497, 1.786], [5.601, 2.15], [5.28, 2.351], [5.346, 2.724],
+       [5.006, 2.89], [5.032, 3.268], [4.676, 3.397], [4.663, 3.776], [4.295, 3.868], [4.243, 4.243], [3.868, 4.295], [3.776, 4.663], [3.397, 4.676], [3.268, 5.032],
+       [2.89, 5.006], [2.724, 5.346], [2.351, 5.28], [2.15, 5.601], [1.786, 5.497], [1.553, 5.796], [1.202, 5.654], [0.939, 5.926], [0.604, 5.748], [0.314, 5.992],
+       [0.0, 5.78], [-0.314, 5.992], [-0.604, 5.748], [-0.939, 5.926], [-1.202, 5.654], [-1.553, 5.796], [-1.786, 5.497], [-2.15, 5.601], [-2.351, 5.28], [-2.724, 5.346],
+       [-2.89, 5.006], [-3.268, 5.032], [-3.397, 4.676], [-3.776, 4.663], [-3.868, 4.295], [-4.243, 4.243], [-4.295, 3.868], [-4.663, 3.776], [-4.676, 3.397],
+       [-5.032, 3.268], [-5.006, 2.89], [-5.346, 2.724], [-5.28, 2.351], [-5.601, 2.15], [-5.497, 1.786], [-5.796, 1.553], [-5.654, 1.202], [-5.926, 0.939], [-5.748, 0.604],
+       [-5.992, 0.314], [-5.78, 0.0], [-5.992, -0.314], [-5.748, -0.604], [-5.926, -0.939], [-5.654, -1.202], [-5.796, -1.553], [-5.497, -1.786], [-5.601, -2.15],
+       [-5.28, -2.351], [-5.346, -2.724], [-5.006, -2.89], [-5.032, -3.268], [-4.676, -3.397], [-4.663, -3.776], [-4.295, -3.868], [-4.243, -4.243], [-3.868, -4.295],
+       [-3.776, -4.663], [-3.397, -4.676], [-3.268, -5.032], [-2.89, -5.006], [-2.724, -5.346], [-2.351, -5.28], [-2.15, -5.601], [-1.786, -5.497], [-1.553, -5.796],
+       [-1.202, -5.654], [-0.939, -5.926], [-0.604, -5.748], [-0.314, -5.992], [-0.0, -5.78], [0.314, -5.992], [0.604, -5.748], [0.939, -5.926], [1.202, -5.654],
+       [1.553, -5.796], [1.786, -5.497], [2.15, -5.601], [2.351, -5.28], [2.724, -5.346], [2.89, -5.006], [3.268, -5.032], [3.397, -4.676], [3.776, -4.663], [3.868, -4.295],
+       [4.243, -4.243], [4.295, -3.868], [4.663, -3.776], [4.676, -3.397], [5.032, -3.268], [5.006, -2.89], [5.346, -2.724], [5.28, -2.351], [5.601, -2.15], [5.497, -1.786],
+       [5.796, -1.553], [5.654, -1.202], [5.926, -0.939], [5.748, -0.604], [5.992, -0.314]
+      ],
+      "h": 8.07,
+      "at": [0, 0, 6.4],
+      "metal": true
+     },
+     {"rz": [[0, 14.4], [5.95, 14.4], [5.3, 15.17], [0, 15.17]], "metal": true, "colour": "#d9d9da"}
+    ]
+   },
+   "look": {"type": "terminal", "style": "ground"},
+   "material": "nickel plated metal",
+   "colour": "#b5b5b6",
+   "finish": "fine straight knurl, polished chamfer, radially spun face",
+   "motion": {"kind": "rotate", "axis": "out", "range_deg": {"v": 720.0, "c": "est", "src": null, "tol": 360, "how": "a nut on a thread"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "it stands out behind the plate",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "spun face",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_TRIM",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/92790374662245fd984313d4a56af895/4193ACD6-F292-49CA-8EE2-1FB94344446E.jpg",
+     "shows": "close-up from the side",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "place and size",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Turn the nut, knurl the side, polish the chamfer.", "Post behind it."],
+   "unknown": ["count of the knurls (60 taken)"],
+   "used_for": ["rear.gnd"]
+  },
+  {
+   "id": "cord_hook",
+   "name": "Cord hook for the adaptor cable",
+   "kind": "hinge",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.2, "c": "photo", "src": "REAR", "tol": 0.1, "how": "between its bright edges"},
+    "hgt": {"v": 21.8, "c": "photo", "src": "REAR", "tol": 0.1, "how": "z 56.4 to 78.4"},
+    "protrude": {"v": 12.46, "c": "photo", "src": "TOP", "tol": 0.8, "how": "it ends 10.89 behind the plate edge, seen from above; the panel lies 1.57 in front of that edge"}
+   },
+   "dims": {
+    "slot_w": {"v": 5.42, "c": "photo", "src": "REAR", "tol": 0.1, "how": "slots above and below"},
+    "slot_hgt": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.1, "how": "slots"},
+    "recess_dia": {"v": 8.3, "c": "photo", "src": "REAR", "tol": 0.1, "how": "round recess with the screw"},
+    "ears_w": {"v": 13.2, "c": "drw", "src": "M7", "tol": 0.1, "how": "both ears of the foot, x 171.9 to 185.1"},
+    "lip_len": {"v": 6.5, "c": "photo", "src": "TOP", "tol": 0.3, "how": "end lip seen from above, 3.9 to 10.4 behind the plate edge"},
+    "plate_h": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "thickness of the arched plate, not seen"}
+   },
+   "profile": {
+    "kind": "hook",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "base": "the rear panel",
+    "solids": [
+     {
+      "pts": [
+       [-5.1, 8.3], [-5.1, -8.3], [-4.926, -8.999], [-4.417, -9.65], [-3.606, -10.209], [-2.55, -10.638], [-1.32, -10.908], [0.0, -11.0], [1.32, -10.908], [2.55, -10.638],
+       [3.606, -10.209], [4.417, -9.65], [4.926, -8.999], [5.1, -8.3], [5.1, 8.3], [4.926, 8.999], [4.417, 9.65], [3.606, 10.209], [2.55, 10.638], [1.32, 10.908],
+       [0.0, 11.0], [-1.32, 10.908], [-2.55, 10.638], [-3.606, 10.209], [-4.417, 9.65], [-4.926, 8.999]
+      ],
+      "d": 6.5,
+      "axis": [0, 1, 0],
+      "at": [0, 0, 9.21]
+     },
+     {"box": [24, 13.0, 5.0], "at": [0, 0, 5.76], "cut": true},
+     {
+      "xy": [
+       [2.71, -7.39], [2.666, -7.112], [2.538, -6.861], [2.339, -6.662], [2.088, -6.534], [1.81, -6.49], [-1.81, -6.49], [-2.088, -6.534], [-2.339, -6.662], [-2.538, -6.861],
+       [-2.666, -7.112], [-2.71, -7.39], [-2.71, -8.89], [-2.666, -9.168], [-2.538, -9.419], [-2.339, -9.618], [-2.088, -9.746], [-1.81, -9.79], [1.81, -9.79],
+       [2.088, -9.746], [2.339, -9.618], [2.538, -9.419], [2.666, -9.168], [2.71, -8.89]
+      ],
+      "h": 20,
+      "at": [0, 0, 2.46],
+      "cut": true
+     },
+     {
+      "xy": [
+       [2.71, 8.89], [2.666, 9.168], [2.538, 9.419], [2.339, 9.618], [2.088, 9.746], [1.81, 9.79], [-1.81, 9.79], [-2.088, 9.746], [-2.339, 9.618], [-2.538, 9.419],
+       [-2.666, 9.168], [-2.71, 8.89], [-2.71, 7.39], [-2.666, 7.112], [-2.538, 6.861], [-2.339, 6.662], [-2.088, 6.534], [-1.81, 6.49], [1.81, 6.49], [2.088, 6.534],
+       [2.339, 6.662], [2.538, 6.861], [2.666, 7.112], [2.71, 7.39]
+      ],
+      "h": 20,
+      "at": [0, 0, 2.46],
+      "cut": true
+     },
+     {"cyl": [8.6, 11.46], "at": [0, 0, 0]},
+     {"cyl": [8.3, 30], "at": [0, 0, 1.6], "cut": true},
+     {"rz": [[4.05, 1.2], [4.9, 1.2], [4.9, 12.46], [4.15, 12.46], [4.05, 1.2]]},
+     {"xy": [[-6.6, -1.35], [-5.9, -1.65], [5.9, -1.65], [6.6, -1.35], [6.6, 1.35], [5.9, 1.65], [-5.9, 1.65], [-6.6, 1.35]], "h": 0.6}
+    ]
+   },
+   "look": {"type": "cord_hook", "style": "hook"},
+   "material": "plastic",
+   "colour": "#2c2c2d",
+   "finish": "satin black, bright long edges",
+   "detail": [
+    "An arched plate stands on a round post; the cable goes round the post and under the two end lips.",
+    "Two slots with a small inner tongue.",
+    "The screw sits deep in the post."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1165/6e0d30b2-b632-465e-8a5a-127957d6434b/djm-s3_2.png",
+     "shows": "from behind",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1164/c94bb0b2-c9c7-4501-ae17-ddc5b628ee48/djm-s3_1.png",
+     "shows": "from above, behind the plate edge",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M7",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "outline with ears",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 7
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "manual: names (p.7 explains the hook)",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 9
+    }
+   ],
+   "build": ["Arched plate with two slots, end lips bent back.", "Round post with a deep screw hole and two small ears at its foot."],
+   "unknown": ["shape between plate and panel, seen only from behind and above"],
+   "used_for": ["rear.cord_hook"]
+  },
+  {
+   "id": "phones_635",
+   "name": "PHONES socket, 6.35 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 11.5, "c": "photo", "src": "HERO", "tol": 0.3, "how": "black body"},
+    "protrude": {"v": 1.98, "c": "photo", "src": "HERO", "tol": 0.15, "how": "face in front of the wall (1.9 to 2.05); 0.98 in front of the plate edge in the drawing"}
+   },
+   "dims": {
+    "recess_dia": {"v": 12.75, "c": "photo", "src": "HERO", "tol": 0.2, "how": "hole in the wall"},
+    "ring_dia": {"v": 10.6, "c": "photo", "src": "HERO", "tol": 0.2, "how": "gold ring"},
+    "hole_dia": {"v": 7.03, "c": "photo", "src": "HERO", "tol": 0.2, "how": "opening"}
+   },
+   "profile": {
+    "kind": "socket",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.2,
+    "base": "the front wall",
+    "solids": [
+     {"rz": [[0, -12], [5.75, -12], [5.75, 1.6], [5.3, 1.9], [5.3, -11], [0, -11]], "colour": "#121213"},
+     {"rz": [[3.515, -11], [5.3, -11], [5.3, 1.98], [4.9, 1.98], [3.515, 0.7], [3.515, -11]], "colour": "#e2c05a", "metal": true},
+     {"cyl": [7.0, 0.3], "at": [0, 0, -10.8], "colour": "#0a0a0a"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35_gold"},
+   "material": "plastic body, gold plated mouth",
+   "colour": "#121213; ring #e2c05a",
+   "finish": "gloss black, bright gold cone",
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "in the front wall",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_FRONT",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/90921d3e42f44de6bd613995f900401c/1F6A264F-BAC1-4105-9DD6-33D28F13DB7F.jpg",
+     "shows": "close-up",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "drawing",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 11
+    },
+    {
+     "source": "SET",
+     "url": "https://www.pioneerdj.com/product-images/1167/fdb3ee6b-edb4-49b4-8c2b-5d4aab02d81c/djm-s3_4.png",
+     "shows": "straight front view",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.audiolights.gr/eshop/images/pioneer-dkn1653-0719s.jpg",
+     "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=10162",
+     "shows": "spare part DKN1653: 6.35 mm socket, the same for PHONES and MIC"
+    }
+   ],
+   "build": ["Black body in a 12.75 hole, gold cone from 10.6 to 7.03."],
+   "maker_part_no": "DKN1653",
+   "used_for": ["front.phones_6_35"]
+  },
+  {
+   "id": "phones_35",
+   "name": "PHONES socket, 3.5 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.0, "c": "photo", "src": "HERO", "tol": 0.3, "how": "face with its bevel"},
+    "protrude": {"v": 0.87, "c": "photo", "src": "HERO", "tol": 0.15, "how": "face in front of the wall"}
+   },
+   "dims": {
+    "recess_dia": {"v": 9.2, "c": "photo", "src": "HERO", "tol": 0.2, "how": "hole in the wall"},
+    "face_dia": {"v": 6.0, "c": "photo", "src": "HERO", "tol": 0.2, "how": "flat face"},
+    "hole_dia": {"v": 3.6, "c": "photo", "src": "HERO", "tol": 0.1, "how": "opening"}
+   },
+   "profile": {
+    "kind": "socket",
+    "c": "photo",
+    "src": "HERO",
+    "tol": 0.2,
+    "base": "the front wall",
+    "solids": [
+     {"rz": [[0, -9], [3.5, -9], [3.5, 0.4], [3.0, 0.87], [1.8, 0.87], [1.8, -8.8], [0, -8.8]], "colour": "#1b1b1c"},
+     {"cyl": [13, 0.5], "at": [0, 0, -2.6], "colour": "#080808"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_3_5_black"},
+   "material": "plastic",
+   "colour": "#1b1b1c",
+   "finish": "gloss black",
+   "references": [
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1166/9bd63c40-5807-47a1-a569-3bcc6dab0d22/djm-s3_3.png",
+     "shows": "in the front wall",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "C_FRONT",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/90921d3e42f44de6bd613995f900401c/1F6A264F-BAC1-4105-9DD6-33D28F13DB7F.jpg",
+     "shows": "close-up",
+     "found_on": "https://www.pioneerdj.com/en/product/mixer/archive/djm-s3/black/overview/"
+    },
+    {
+     "source": "SP_MINI",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/374400/116663/XKN3017__95031.1673029514.png?c=2",
+     "shows": "the socket as a spare part",
+     "found_on": "https://instrumentalparts.com/jack-headphone-3-5mm-ja4002/"
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-mixers/DJM-S3/DJM-S3_DRI1525A_manual.pdf",
+     "shows": "drawing",
+     "found_on": "https://docs.pioneerdj.com/Manuals/DJM_S3_DRI1525A_manual/",
+     "pdf_page": 11
+    }
+   ],
+   "build": ["Black face with a bevel in the middle of a 9.2 hole."],
+   "used_for": ["front.phones_3_5"]
+  }
+ ]
+}

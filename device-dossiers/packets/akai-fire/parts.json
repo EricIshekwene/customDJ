@@ -1,0 +1,1883 @@
+{
+ "schema": "parts/2.0",
+ "id": "akai-fire",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "lower_case",
+   "name": "Lower half of the case, red",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 315.4, "c": "photo", "src": "S_FRONT+S_END", "tol": 0.3, "how": "red band, 0.3 mm inside the black wall on every side; drawn 316.0"},
+    "d": {"v": 165.4, "c": "photo", "src": "S_END", "tol": 0.3, "how": "red band, 0.3 mm inside the black wall"},
+    "h": {
+     "v": 6.01,
+     "c": "photo",
+     "src": "G5+S_END+S_FRONT+UNDER",
+     "tol": 0.3,
+     "how": "upper edge of the red lower half; drawn at 9.81, 0.60 mm lower here because the feet are lower than drawn - sole to flat underside: 3.1 to 3.2 on the end picture, 3.0 to 3.3 on the front picture, 3.2 fits the photo from below; the drawing shows other feet, 3.80 mm high"
+    }
+   },
+   "dims": {
+    "band_h": {"v": 1.8, "c": "drw", "src": "G5", "tol": 0.1, "how": "upright red band under the joint, z 8.01 to 9.81"},
+    "slope_deg": {"v": 45.0, "c": "drw", "src": "G5", "tol": 1, "how": "the sides turn in to the flat underside at 45 degrees"},
+    "slope_run": {"v": 3.71, "c": "drw", "src": "G5", "tol": 0.1, "how": "from the band to the flat underside"},
+    "slope_rise": {"v": 3.71, "c": "drw", "src": "G5", "tol": 0.1, "how": "from the band to the flat underside"},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "G4", "tol": 0.1, "how": "plan corner"},
+    "lip_inset": {"v": 0.89, "c": "drw", "src": "G5", "tol": 0.1, "how": "red rim seen in the joint, this far inside the band"},
+    "joint_gap": {"v": 0.5, "c": "drw", "src": "G5", "tol": 0.1, "how": "dark line between both halves, z 9.81 to 10.31"},
+    "foot_recess_dia": {"v": 13.4, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "round seat of a foot"},
+    "foot_recess_rim_dia": {"v": 14.8, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "light rim round the seat"},
+    "foot_recess_depth": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "the rim throws a thin shadow only"},
+    "screw_well_dia": {"v": 5.2, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "14 round wells"},
+    "screw_well_depth": {"v": 6.0, "c": "est", "src": null, "tol": 3, "how": "dark wells, the screw heads are hardly seen"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "G4+G5",
+    "tol": 0.15,
+    "solids": [
+     {"inset": [[4.5, 3.2], [4.15, 3.35], [0.44, 7.06], [0.3, 7.4], [0.3, 9.21]], "w": 316, "d": 166, "r": 2.0},
+     {"inset": [[0.89, 9.11], [0.89, 9.76]], "w": 316, "d": 166, "r": 2.0},
+     {"rz": [[0.0, 2.7], [7.4, 2.7], [7.4, 3.2], [6.7, 3.6], [6.7, 4.0], [0.0, 4.0]], "at": [-133.0, -58.0, 0], "cut": true},
+     {"rz": [[0.0, 2.7], [7.4, 2.7], [7.4, 3.2], [6.7, 3.6], [6.7, 4.0], [0.0, 4.0]], "at": [133.0, -58.0, 0], "cut": true},
+     {"rz": [[0.0, 2.7], [7.4, 2.7], [7.4, 3.2], [6.7, 3.6], [6.7, 4.0], [0.0, 4.0]], "at": [-133.0, 58.0, 0], "cut": true},
+     {"rz": [[0.0, 2.7], [7.4, 2.7], [7.4, 3.2], [6.7, 3.6], [6.7, 4.0], [0.0, 4.0]], "at": [133.0, 58.0, 0], "cut": true},
+     {"cyl": [5.2, 7.0], "at": [-140.9, -74.9, 2.2], "cut": true},
+     {"cyl": [5.2, 7.0], "at": [-40.8, -74.9, 2.2], "cut": true},
+     {"cyl": [5.2, 7.0], "at": [42.8, -74.9, 2.2], "cut": true},
+     {"cyl": [5.2, 7.0], "at": [150.7, -74.8, 2.2], "cut": true},
+     {"cyl": [5.2, 7.0], "at": [-76.5, -40.0, 2.2], "cut": true},
+     {"cyl": [5.2, 7.0], "at": [77.3, -40.0, 2.2], "cut": true},
+     {"cyl": [5.2, 7.0], "at": [-150.5, 9.3, 2.2], "cut": true},
+     {"cyl": [5.2, 7.0], "at": [150.8, 8.7, 2.2], "cut": true},
+     {"cyl": [5.2, 7.0], "at": [-76.1, 51.5, 2.2], "cut": true},
+     {"cyl": [5.2, 7.0], "at": [77.6, 51.5, 2.2], "cut": true},
+     {"cyl": [5.2, 7.0], "at": [-150.4, 76.9, 2.2], "cut": true},
+     {"cyl": [5.2, 7.0], "at": [-40.4, 76.2, 2.2], "cut": true},
+     {"cyl": [5.2, 7.0], "at": [51.1, 76.2, 2.2], "cut": true},
+     {"cyl": [5.2, 7.0], "at": [151.1, 77.0, 2.2], "cut": true}
+    ],
+    "what": "heights from the desk, x and y from the middle of the unit: the case, the rim in the joint, then four seats and 14 wells cut from below",
+    "section_xz": [[4.5, 3.2], [4.15, 3.35], [0.44, 7.06], [0.3, 7.4], [0.3, 9.21], [0.89, 9.21], [0.89, 9.71]],
+    "assumed": ["depth of the seats 0.8", "depth of the screw wells 6"]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#c5161d",
+   "finish": "satin, coloured through",
+   "detail": [
+    "Seen from the side only a thin red line shows under the black half: a band 1.8 mm high, then the case turns in at 45 degrees to the flat underside.",
+    "The flat underside carries four feet in round seats, 14 screw wells and three labels. It has no vents and no handle.",
+    "Between both halves runs a 0.5 mm shadow line; in it one sees the red rim that locates the halves.",
+    "The maker's early press pictures show red rings round thinner feet; every photo of a real unit shows them without rings."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_3_fe31953ffe86cae9c493c572f7981f51_PXL_20261221_161815537~2.webp",
+     "shows": "the whole underside",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1202282/"
+    },
+    {
+     "source": "G5",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "rear view: band, slope and flat underside",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 5
+    },
+    {
+     "source": "S_END",
+     "url": "https://static.sonovente.com/img/library/zoom/69/optim/69853_5.jpg",
+     "shows": "right end",
+     "found_on": "https://www.sonovente.com/en-gb/akai-fire-ns-p69853.html"
+    },
+    {
+     "source": "CORNER_L",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/09e08a5b-4b37-4379-8e55-065842bb5745?rule=ecg_mp_eps$_87.jpg",
+     "shows": "red band and slope at the front left corner",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2457267042-akai-professional-fire-hardwarecontroller-voor-fl-studio"
+    },
+    {
+     "source": "TEST_B",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_04_Back-2048x1229.jpg",
+     "shows": "slope at the rear",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    }
+   ],
+   "build": [
+    "Rounded rectangle 315.4 x 165.4 mm, corner radius 2, from z 7.4 to 9.2.",
+    "Turn the sides in at 45 degrees down to the flat underside at z 3.2.",
+    "Rim 0.9 mm further inside, up into the upper half.",
+    "Four round seats for the feet, 14 screw wells, three label beds."
+   ],
+   "unknown": ["wall thickness", "ribs and posts inside", "depth of the screw wells"],
+   "used_for": ["case.lower"]
+  },
+  {
+   "id": "upper_walls",
+   "name": "Upper half of the case, black: the four walls and the round top edge",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 316.0, "c": "pub", "src": "G18", "how": "12.44 in; the outline of the drawing without the knobs"},
+    "d": {"v": 166.0, "c": "pub", "src": "G18", "how": "6.55 in; the outline of the drawing without the knobs"},
+    "h": {
+     "v": 16.51,
+     "c": "photo",
+     "src": "S_END+S_FRONT+UNDER+G5",
+     "tol": 0.3,
+     "how": "sole to flat underside: 3.1 to 3.2 on the end picture, 3.0 to 3.3 on the front picture, 3.2 fits the photo from below; the drawing shows other feet, 3.80 mm high + flat underside z 3.80 to top face z 26.82; the end picture confirms pads, keys and knobs over it within 0.1 mm - lower edge of the black upper half; drawn at 10.31, 0.60 mm lower here because the feet are lower than drawn"
+    }
+   },
+   "dims": {
+    "corner_r": {"v": 2.0, "c": "drw", "src": "G4", "tol": 0.1, "how": "plan corner"},
+    "edge_r": {"v": 2.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "round between wall and top face; drawn 2.0 in both views"},
+    "taper": {"v": 0.25, "c": "drw", "src": "G5", "tol": 0.05, "how": "the walls lean in by this much from the joint to the edge round, 1 degree"},
+    "wall_thickness": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded case"},
+    "usb_cutout_w": {"v": 12.86, "c": "drw", "src": "G5", "tol": 0.1, "how": "at the joint; 12.67 at its upper edge"},
+    "usb_cutout_top_z": {"v": 20.92, "c": "drw", "src": "G5+S_END", "tol": 0.3, "how": "upper edge of the opening; drawn at 21.52, 0.60 mm lower here because the feet are lower than drawn"},
+    "usb_cutout_corner_r": {"v": 0.5, "c": "drw", "src": "G5", "tol": 0.1, "how": "upper corners"},
+    "lock_slot_w": {"v": 7.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening"},
+    "lock_slot_h": {"v": 3.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening"},
+    "lock_slot_r": {"v": 0.7, "c": "drw", "src": "G5", "tol": 0.1, "how": "corners"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "G4+G5",
+    "tol": 0.15,
+    "solids": [
+     {"inset": [[0.0, 9.71], [0.25, 24.22], [0.32, 24.74], [0.52, 25.22], [0.84, 25.63], [1.25, 25.95], [1.73, 26.15], [2.25, 26.22]], "w": 316, "d": 166, "r": 2.0},
+     {"box": [312, 162, 30], "r": 2.0, "at": [0, 0, 8.71], "cut": true},
+     {
+      "pts": [[-6.43, 8.71], [-6.43, 9.71], [-6.34, 20.41], [-5.84, 20.91], [5.84, 20.91], [6.34, 20.41], [6.43, 9.71], [6.43, 8.71]],
+      "d": 8,
+      "at": [129.37, -83, 0],
+      "cut": true
+     },
+     {"box": [7.0, 3.0, 8], "r": 0.7, "at": [-98.92, -79, 16.98], "axis": [0, -1, 0], "cut": true}
+    ],
+    "what": "heights from the desk, x and y from the middle of the unit: the walls with their round edge, hollowed; then the USB opening and the lock slot",
+    "assumed": ["wall thickness 2.0"]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#161617",
+   "finish": "satin black, very fine even grain",
+   "detail": [
+    "In the real unit one moulding with top_cover: the line where both bodies meet, at the foot of the round edge, must not show.",
+    "No screw, vent or seam is visible on the top, front or ends.",
+    "The front wall carries two groups of silver-white lettering: maker name at the left, partner name at the right (leave both blank).",
+    "The rear wall has only the USB socket and the lock slot."
+   ],
+   "references": [
+    {
+     "source": "G5",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "rear wall, taper and edge round",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 5
+    },
+    {
+     "source": "G4",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 4
+    },
+    {
+     "source": "S_END",
+     "url": "https://static.sonovente.com/img/library/zoom/69/optim/69853_5.jpg",
+     "shows": "right end wall",
+     "found_on": "https://www.sonovente.com/en-gb/akai-fire-ns-p69853.html"
+    },
+    {
+     "source": "S_FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/69/optim/69853_3.jpg",
+     "shows": "front wall",
+     "found_on": "https://www.sonovente.com/en-gb/akai-fire-ns-p69853.html"
+    },
+    {
+     "source": "CORNER_L",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/09e08a5b-4b37-4379-8e55-065842bb5745?rule=ecg_mp_eps$_87.jpg",
+     "shows": "front left corner, grain and gloss",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2457267042-akai-professional-fire-hardwarecontroller-voor-fl-studio"
+    },
+    {
+     "source": "CORNER_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/a9a56810-ade4-49bb-9bee-16f3bd418361?rule=ecg_mp_eps$_87.jpg",
+     "shows": "front right corner",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2457267042-akai-professional-fire-hardwarecontroller-voor-fl-studio"
+    },
+    {
+     "source": "TEST_B",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_04_Back-2048x1229.jpg",
+     "shows": "rear wall",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    }
+   ],
+   "build": [
+    "Rounded rectangle 316 x 166 mm, corner radius 2, from the joint up; lean the walls in by 0.25 mm.",
+    "Round the upper edge with radius 2.",
+    "Open below; hollow with 2 mm walls.",
+    "Cut the USB opening (open to the joint) and the lock slot in the rear wall."
+   ],
+   "unknown": ["wall thickness", "ribs and screw posts inside"],
+   "used_for": ["case.upper"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top face of the upper case (flat part, one moulding with upper_walls)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 312.0, "c": "drw", "src": "G4", "tol": 0.1, "how": "flat part between the round edges"},
+    "d": {"v": 162.0, "c": "drw", "src": "G4", "tol": 0.1, "how": "flat part between the round edges"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded case"}
+   },
+   "dims": {
+    "groove_w": {"v": 1.0, "c": "drw", "src": "G4", "tol": 0.1, "how": "five decorative V grooves with round ends"},
+    "groove_floor_w": {"v": 0.08, "c": "drw", "src": "G4", "tol": 0.05, "how": "flat strip at the bottom of the V"},
+    "groove_depth": {"v": 0.45, "c": "est", "src": null, "tol": 0.25, "how": "a V of about 90 degrees; the drawing shows only its width"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#19191b",
+   "finish": "satin black, very fine even grain; white silk-screen print",
+   "detail": [
+    "One opening for each pad, key, lamp and knob and for the display window.",
+    "Five shallow V grooves, 1.0 mm wide with round ends: one through the knob labels (y 10.75, x 12.3 to 155.5), one left of the mute keys in two pieces (x 6.0), three upright ones that part the pads into groups of four (x 98.2, 167.0 and 235.8, y 50.6 to 131.0).",
+    "In the real unit it runs over the 2 mm round edge into the walls without a line."
+   ],
+   "references": [
+    {
+     "source": "G4",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "outline, openings, grooves and print",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 4
+    },
+    {
+     "source": "TEST",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_01_Test2.jpg",
+     "shows": "natural finish",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://djworx.com/wp-content/uploads/2018/09/Akai-Fire-Alpha-Render-Top-V1-Post-6000px-w.jpg",
+     "shows": "straight on",
+     "found_on": "https://djworx.com/fl-studio-fuelled-akai-fire/"
+    },
+    {
+     "source": "PADS",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/9dda8a71-7719-4508-b0b6-ce951dd34abc?rule=ecg_mp_eps$_87.jpg",
+     "shows": "print and grain close up",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2457267042-akai-professional-fire-hardwarecontroller-voor-fl-studio"
+    },
+    {
+     "source": "TEST_K",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_06_Step_Sequencer-2048x1229.jpg",
+     "shows": "grooves and print close up",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    }
+   ],
+   "build": [
+    "Flat plate, flush in upper_walls and joined with them.",
+    "Cut one opening per control from assembly.json.",
+    "Cut the five V grooves (recess entries of the printed layer).",
+    "Print the white lettering."
+   ],
+   "unknown": ["thickness", "depth of the grooves"],
+   "used_for": ["case.top"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 11.35, "c": "photo", "src": "S_END", "tol": 0.3, "how": "widest at the case; the photo from below reads 11.3"},
+    "h": {
+     "v": 3.2,
+     "c": "photo",
+     "src": "S_END+S_FRONT+UNDER",
+     "tol": 0.3,
+     "how": "sole to flat underside: 3.1 to 3.2 on the end picture, 3.0 to 3.3 on the front picture, 3.2 fits the photo from below; the drawing shows other feet, 3.80 mm high"
+    }
+   },
+   "dims": {
+    "low_dia": {"v": 10.2, "c": "photo", "src": "S_END", "tol": 0.2, "how": "near the desk"},
+    "sole_dia": {"v": 8.75, "c": "photo", "src": "S_END", "tol": 0.3, "how": "flat sole"},
+    "edge_r": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "round lower edge, judged from the difference between sole and side"}
+   },
+   "profile": {
+    "kind": "turned",
+    "what": "heights from the desk; the root sits in the seat of the lower half",
+    "rz": [[0, 0], [4.38, 0], [4.85, 0.2], [5.1, 0.65], [5.65, 3.2], [0, 3.2]],
+    "solids": [{"rz": [[0, 0], [4.38, 0], [4.85, 0.2], [5.1, 0.65], [5.65, 3.2], [5.65, 3.9], [0, 3.9]]}],
+    "assumed": ["the root reaches 0.7 into its seat"],
+    "c": "photo",
+    "src": "S_END",
+    "tol": 0.3
+   },
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#121213",
+   "finish": "matt black",
+   "detail": [
+    "A short cone with a round lower edge, 11.3 mm at the case and 8.8 mm on the desk.",
+    "Sits in a round seat; no screw is visible in it.",
+    "The drawing in the guide shows another, 3.8 mm high foot with a red ring: it belongs to the early model."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_3_fe31953ffe86cae9c493c572f7981f51_PXL_20261221_161815537~2.webp",
+     "shows": "all four feet from below",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1202282/"
+    },
+    {
+     "source": "S_END",
+     "url": "https://static.sonovente.com/img/library/zoom/69/optim/69853_5.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.sonovente.com/en-gb/akai-fire-ns-p69853.html"
+    },
+    {
+     "source": "S_FRONT",
+     "url": "https://static.sonovente.com/img/library/zoom/69/optim/69853_3.jpg",
+     "shows": "side outline from the front",
+     "found_on": "https://www.sonovente.com/en-gb/akai-fire-ns-p69853.html"
+    }
+   ],
+   "build": ["Revolve the profile.", "Place it in the seats of the lower half."],
+   "unknown": ["depth of the seat", "how it is fixed"],
+   "used_for": ["foot.rear_left", "foot.rear_right", "foot.front_left", "foot.front_right"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw in its well",
+   "kind": "screw",
+   "count": 14,
+   "size": {
+    "dia": {"v": 4.8, "c": "est", "src": null, "tol": 1.0, "how": "as the case screws of the APC40 MKII of the same maker; here only the dark wells are seen"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.6, "how": "as on the APC40 MKII"}
+   },
+   "dims": {"well_dia": {"v": 5.2, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "round wells in the underside"}},
+   "profile": {
+    "kind": "solids",
+    "c": "est",
+    "src": null,
+    "tol": 0.15,
+    "solids": [
+     {"rz": [[0, 0], [2.4, 0], [2.4, 1.2], [1.8, 1.8], [0, 2.0]]},
+     {"box": [0.9, 2.8, 2], "r": 0.3, "at": [0, 0, 1.0], "cut": true},
+     {"box": [2.8, 0.9, 2], "r": 0.3, "at": [0, 0, 1.0], "cut": true}
+    ],
+    "assumed": ["every number: only the wells are seen"]
+   },
+   "look": {"type": "screw"},
+   "material": "black steel (est)",
+   "colour": "#17171a",
+   "finish": "black",
+   "detail": ["14 of them hold both halves together. Their heads lie deep in the wells and are hardly seen."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_3_fe31953ffe86cae9c493c572f7981f51_PXL_20261221_161815537~2.webp",
+     "shows": "all 14 wells",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1202282/"
+    },
+    {"source": "MAKER", "url": "https://www.akaipro.com/fire/", "shows": "product page"}
+   ],
+   "build": ["Pan head with a cross recess, 6 mm deep in its well."],
+   "unknown": ["head size", "length", "kind of cross recess"],
+   "used_for": [
+    "bottom.screw_01",
+    "bottom.screw_02",
+    "bottom.screw_03",
+    "bottom.screw_04",
+    "bottom.screw_05",
+    "bottom.screw_06",
+    "bottom.screw_07",
+    "bottom.screw_08",
+    "bottom.screw_09",
+    "bottom.screw_10",
+    "bottom.screw_11",
+    "bottom.screw_12",
+    "bottom.screw_13",
+    "bottom.screw_14"
+   ]
+  },
+  {
+   "id": "label_barcode",
+   "name": "Bar code and serial number label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 70.1, "c": "photo", "src": "UNDER", "tol": 0.7, "how": "label laid flat"},
+    "d": {"v": 15.3, "c": "photo", "src": "UNDER", "tol": 0.7, "how": "label laid flat"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "thin foil or paper"}
+   },
+   "dims": {"corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.6, "how": "small round corners, too soft on the photo to read"}},
+   "look": {"type": "label"},
+   "material": "printed foil or paper (est)",
+   "colour": "#e9e9e6",
+   "finish": "white, black print",
+   "detail": ["White label, 70 x 15 mm, with a bar code and small black print. Use a made-up bar pattern."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_3_fe31953ffe86cae9c493c572f7981f51_PXL_20261221_161815537~2.webp",
+     "shows": "the only photo that shows it",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1202282/"
+    },
+    {
+     "source": "G3",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "the guide says the serial number is on the bottom panel",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Flat label with small round corners. Print only neutral text blocks: no maker mark, no approval marks, no serial number."],
+   "used_for": ["bottom.label_barcode"]
+  },
+  {
+   "id": "label_caution",
+   "name": "Maker and caution label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 75.3, "c": "photo", "src": "UNDER", "tol": 0.7, "how": "label laid flat"},
+    "d": {"v": 49.9, "c": "photo", "src": "UNDER", "tol": 0.7, "how": "label laid flat"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "thin foil or paper"}
+   },
+   "dims": {"corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.6, "how": "small round corners, too soft on the photo to read"}},
+   "look": {"type": "label"},
+   "material": "printed foil or paper (est)",
+   "colour": "#aab4bf",
+   "finish": "silver-grey foil, dark print",
+   "detail": ["Silver-grey foil, 75 x 50 mm, with fine print and approval marks. Leave maker mark and approval marks blank."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_3_fe31953ffe86cae9c493c572f7981f51_PXL_20261221_161815537~2.webp",
+     "shows": "the only photo that shows it",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1202282/"
+    },
+    {
+     "source": "G3",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "the guide says the serial number is on the bottom panel",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Flat label with small round corners. Print only neutral text blocks: no maker mark, no approval marks, no serial number."],
+   "used_for": ["bottom.label_caution"]
+  },
+  {
+   "id": "label_small",
+   "name": "Small white label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 29.9, "c": "photo", "src": "UNDER", "tol": 0.7, "how": "label laid flat"},
+    "d": {"v": 7.9, "c": "photo", "src": "UNDER", "tol": 0.7, "how": "label laid flat"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "thin foil or paper"}
+   },
+   "dims": {"corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.6, "how": "small round corners, too soft on the photo to read"}},
+   "look": {"type": "label"},
+   "material": "printed foil or paper (est)",
+   "colour": "#ecece8",
+   "finish": "white, black print",
+   "detail": ["Small white label, 30 x 8 mm, one line of small print."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://cdn.long-mcquade.com/files/clearance/lg_3_fe31953ffe86cae9c493c572f7981f51_PXL_20261221_161815537~2.webp",
+     "shows": "the only photo that shows it",
+     "found_on": "https://www.long-mcquade.com/GearHunter/1202282/"
+    },
+    {
+     "source": "G3",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "the guide says the serial number is on the bottom panel",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Flat label with small round corners. Print only neutral text blocks: no maker mark, no approval marks, no serial number."],
+   "used_for": ["bottom.label_small"]
+  },
+  {
+   "id": "pad",
+   "name": "Pad",
+   "kind": "pad",
+   "count": 64,
+   "size": {
+    "w": {"v": 11.0, "c": "drw", "src": "G4", "tol": 0.1, "how": "foot of the pad"},
+    "d": {"v": 15.5, "c": "drw", "src": "G4", "tol": 0.1, "how": "foot of the pad"},
+    "h": {"v": 2.2, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat top above the top face; the end picture reads 2.18 to 2.23 on four rows"},
+    "corner_r": {"v": 1.08, "c": "drw", "src": "G4", "tol": 0.1, "how": "foot"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.0, "c": "drw", "src": "G4", "tol": 0.1, "how": "opening in the top"},
+    "opening_d": {"v": 16.5, "c": "drw", "src": "G4", "tol": 0.1, "how": "opening in the top"},
+    "opening_corner_r": {"v": 1.2, "c": "drw", "src": "G4", "tol": 0.1, "how": "opening in the top"},
+    "foot_h": {"v": 0.3, "c": "drw", "src": "G5", "tol": 0.1, "how": "upright foot"},
+    "wall_h": {"v": 1.8, "c": "drw", "src": "G5", "tol": 0.1, "how": "end of the leaning wall, start of the round edge"},
+    "top_w_rear": {"v": 9.46, "c": "drw", "src": "G4", "tol": 0.1, "how": "flat top at its rear edge"},
+    "top_w_front": {"v": 8.71, "c": "drw", "src": "G4", "tol": 0.1, "how": "flat top at its front edge"},
+    "top_d": {"v": 13.53, "c": "drw", "src": "G4", "tol": 0.1, "how": "flat top"},
+    "wall_top_w_rear": {"v": 10.44, "c": "drw", "src": "G4", "tol": 0.1, "how": "upper end of the wall, rear"},
+    "wall_top_w_front": {"v": 9.62, "c": "drw", "src": "G4", "tol": 0.1, "how": "upper end of the wall, front"},
+    "pitch_x": {"v": 17.2, "c": "drw", "src": "G4", "tol": 0.1, "how": "centre to centre"},
+    "pitch_y": {"v": 22.0, "c": "drw", "src": "G4", "tol": 0.1, "how": "centre to centre"},
+    "front_lean": {"v": 0.73, "c": "drw", "src": "G4", "tol": 0.1, "how": "the front wall leans in by this much, the rear wall by 0.30"},
+    "mark_w": {"v": 4.68, "c": "drw", "src": "G4", "tol": 0.1, "how": "black mark"},
+    "mark_h": {"v": 1.49, "c": "drw", "src": "G4", "tol": 0.1, "how": "black mark"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "G4+G5",
+    "tol": 0.15,
+    "solids": [
+     {
+      "box": [11.0, 15.5, 5],
+      "r": 1.08,
+      "at": [0, 0, -2.0],
+      "within": [
+       {"pts": [[-5.5, -2.0], [-5.5, 0.3], [-5.1, 1.8], [-4.95, 2.07], [-4.6, 2.2], [4.6, 2.2], [4.95, 2.07], [5.1, 1.8], [5.5, 0.3], [5.5, -2.0]], "d": 20},
+       {"side": [[-7.75, -2.0], [-7.75, 0.3], [-7.46, 1.8], [-7.31, 2.07], [-6.96, 2.2], [6.56, 2.2], [6.88, 2.07], [7.02, 1.8], [7.75, 0.3], [7.75, -2.0]], "w": 20}
+      ]
+     },
+     {
+      "xy": [
+       [0.03, -3.21], [0.74, -3.2], [0.87, -3.11], [0.93, -2.93], [0.98, -2.89], [2.07, -2.89], [2.18, -2.92], [2.3, -3.01], [2.36, -3.15], [2.37, -3.88], [2.33, -4.08],
+       [2.22, -4.24], [2.12, -4.31], [1.87, -4.38], [-1.82, -4.38], [-2.01, -4.34], [-2.21, -4.19], [-2.31, -3.95], [-2.31, -3.15], [-2.27, -3.04], [-2.17, -2.93],
+       [-2.02, -2.89], [-0.92, -2.89], [-0.88, -2.93], [-0.82, -3.11], [-0.69, -3.2]
+      ],
+      "h": 0.04,
+      "at": [0, 0, 2.19],
+      "colour": "#111214"
+     }
+    ],
+    "mark": {
+     "outline": [
+      [0.03, -3.21], [0.74, -3.2], [0.87, -3.11], [0.93, -2.93], [0.98, -2.89], [2.07, -2.89], [2.18, -2.92], [2.3, -3.01], [2.36, -3.15], [2.37, -3.88], [2.33, -4.08],
+      [2.22, -4.24], [2.12, -4.31], [1.87, -4.38], [-1.82, -4.38], [-2.01, -4.34], [-2.21, -4.19], [-2.31, -3.95], [-2.31, -3.15], [-2.27, -3.04], [-2.17, -2.93],
+      [-2.02, -2.89], [-0.92, -2.89], [-0.88, -2.93], [-0.82, -3.11], [-0.69, -3.2]
+     ],
+     "note": "x, y from the middle of the pad, y toward the player; the lower edge has a notch between the two feet"
+    },
+    "sections": [
+     {"h": 0, "w": 11.0, "y0": -7.75, "y1": 7.75, "corner_r": 1.08},
+     {"h": 0.3, "w": 11.0, "y0": -7.75, "y1": 7.75, "corner_r": 1.08},
+     {"h": 1.8, "w_rear": 10.44, "w_middle": 10.25, "w_front": 9.62, "y0": -7.46, "y1": 7.02, "corner_r": 0.6},
+     {"h": 2.2, "w_rear": 9.46, "w_middle": 9.28, "w_front": 8.71, "y0": -6.96, "y1": 6.56, "corner_r": 0.4}
+    ],
+    "note": "sections: plan outlines at four heights, y from the middle of the pad toward the player; the solids are a simpler body with the mean widths",
+    "assumed": ["reaches 2.0 below the top face"]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "photo_color": "#d9dde1", "hole": {"w": 12.0, "d": 16.5}},
+   "material": "translucent silicone rubber (est)",
+   "colour": "#d9dde1 off, any colour lit",
+   "finish": "matt milky white, soft edges",
+   "detail": [
+    "Off, the pad is milky white. Dim lights look pale blue-grey, pink or green, full light nearly white with a coloured rim.",
+    "The top is flat and level. It is a little narrower at the front than at the rear, and the front wall leans more than the rear wall.",
+    "Every pad carries the same black mark near its rear edge: a flat bar with two short feet, 4.7 x 1.5 mm, printed on.",
+    "Rows and columns are evenly spaced; the grooves of the cover part them into groups of four."
+   ],
+   "light": {"colour": "RGB", "where": "the whole pad glows evenly, a little brighter in the middle", "source": "TEST"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "soft pad, not measured"}},
+   "references": [
+    {
+     "source": "G4",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "plan with three outlines and the mark",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 4
+    },
+    {
+     "source": "PADS",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/9dda8a71-7719-4508-b0b6-ce951dd34abc?rule=ecg_mp_eps$_87.jpg",
+     "shows": "five pads off, very close",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2457267042-akai-professional-fire-hardwarecontroller-voor-fl-studio"
+    },
+    {
+     "source": "S_END",
+     "url": "https://static.sonovente.com/img/library/zoom/69/optim/69853_5.jpg",
+     "shows": "height and front slope",
+     "found_on": "https://www.sonovente.com/en-gb/akai-fire-ns-p69853.html"
+    },
+    {
+     "source": "CORNER_L",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/09e08a5b-4b37-4379-8e55-065842bb5745?rule=ecg_mp_eps$_87.jpg",
+     "shows": "off, at an angle",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2457267042-akai-professional-fire-hardwarecontroller-voor-fl-studio"
+    },
+    {
+     "source": "TEST",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_01_Test2.jpg",
+     "shows": "lit in several colours",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    },
+    {
+     "source": "LIT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ffc1d8d8-6763-46bd-bffa-3fa3046071fb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "lit white and red",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2470745177-akai-professional-fire-fl-studio-controller"
+    }
+   ],
+   "build": [
+    "Loft the plan outlines in profile.sections, foot to top.",
+    "Round the upper edge by about 0.45 mm.",
+    "Add the black mark (profile.mark) 0.02 mm above the top.",
+    "Translucent white with an area light under it."
+   ],
+   "unknown": ["whether all 64 pads are one mat (likely)", "shape below the cover"],
+   "used_for": [
+    "pad.1_01",
+    "pad.1_02",
+    "pad.1_03",
+    "pad.1_04",
+    "pad.1_05",
+    "pad.1_06",
+    "pad.1_07",
+    "pad.1_08",
+    "pad.1_09",
+    "pad.1_10",
+    "pad.1_11",
+    "pad.1_12",
+    "pad.1_13",
+    "pad.1_14",
+    "pad.1_15",
+    "pad.1_16",
+    "pad.2_01",
+    "pad.2_02",
+    "pad.2_03",
+    "pad.2_04",
+    "pad.2_05",
+    "pad.2_06",
+    "pad.2_07",
+    "pad.2_08",
+    "pad.2_09",
+    "pad.2_10",
+    "pad.2_11",
+    "pad.2_12",
+    "pad.2_13",
+    "pad.2_14",
+    "pad.2_15",
+    "pad.2_16",
+    "pad.3_01",
+    "pad.3_02",
+    "pad.3_03",
+    "pad.3_04",
+    "pad.3_05",
+    "pad.3_06",
+    "pad.3_07",
+    "pad.3_08",
+    "pad.3_09",
+    "pad.3_10",
+    "pad.3_11",
+    "pad.3_12",
+    "pad.3_13",
+    "pad.3_14",
+    "pad.3_15",
+    "pad.3_16",
+    "pad.4_01",
+    "pad.4_02",
+    "pad.4_03",
+    "pad.4_04",
+    "pad.4_05",
+    "pad.4_06",
+    "pad.4_07",
+    "pad.4_08",
+    "pad.4_09",
+    "pad.4_10",
+    "pad.4_11",
+    "pad.4_12",
+    "pad.4_13",
+    "pad.4_14",
+    "pad.4_15",
+    "pad.4_16"
+   ]
+  },
+  {
+   "id": "key_small",
+   "name": "Small key (MODE, PATTERN up and down, GRID left and right)",
+   "kind": "button",
+   "count": 5,
+   "size": {
+    "w": {"v": 13.07, "c": "drw", "src": "G4", "tol": 0.1, "how": "foot of the key, below the cover"},
+    "d": {"v": 6.07, "c": "drw", "src": "G4", "tol": 0.1, "how": "foot of the key, below the cover"},
+    "h": {"v": 1.47, "c": "drw", "src": "G5", "tol": 0.1, "how": "crown, the highest line; confirmed on the end picture within 0.1 mm"},
+    "corner_r": {"v": 0.7, "c": "drw", "src": "G4", "tol": 0.1, "how": "foot"}
+   },
+   "dims": {
+    "opening_w": {"v": 13.7, "c": "drw", "src": "G4", "tol": 0.1, "how": "opening in the top"},
+    "opening_d": {"v": 6.7, "c": "drw", "src": "G4", "tol": 0.1, "how": "opening in the top"},
+    "opening_corner_r": {"v": 1.2, "c": "drw", "src": "G4", "tol": 0.1, "how": "opening in the top"},
+    "face_w": {"v": 12.78, "c": "drw", "src": "G5", "tol": 0.1, "how": "width where it leaves the cover"},
+    "top_w": {"v": 11.82, "c": "drw", "src": "G4", "tol": 0.1, "how": "inner line"},
+    "top_d": {"v": 4.97, "c": "drw", "src": "G4", "tol": 0.1, "how": "inner line"},
+    "wall_h": {"v": 0.94, "c": "drw", "src": "G5", "tol": 0.1, "how": "end of the upright wall at the front and rear"},
+    "edge_h": {"v": 1.26, "c": "drw", "src": "G5", "tol": 0.1, "how": "front and rear edge of the top"},
+    "end_edge_r": {"v": 0.4, "c": "drw", "src": "G5", "tol": 0.1, "how": "round edge at both ends"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "G4+G5",
+    "tol": 0.15,
+    "solids": [
+     {
+      "box": [13.07, 6.07, 6.3],
+      "r": 0.7,
+      "at": [0, 0, -3.3],
+      "within": [
+       {
+        "pts": [[-6.54, -3.3], [-6.39, 0.0], [-6.31, 1.07], [-6.03, 1.35], [-5.91, 1.47], [5.91, 1.47], [6.03, 1.35], [6.31, 1.07], [6.39, 0.0], [6.54, -3.3]],
+        "d": 12.07
+       },
+       {
+        "side": [
+         [-3.04, -3.3], [-2.87, 0.0], [-2.82, 0.94], [-2.62, 1.15], [-2.48, 1.26], [-1.86, 1.35], [-1.24, 1.42], [-0.62, 1.46], [0.0, 1.47], [0.62, 1.46], [1.24, 1.42],
+         [1.86, 1.35], [2.48, 1.26], [2.62, 1.15], [2.82, 0.94], [2.87, 0.0], [3.04, -3.3]
+        ],
+        "w": 19.07
+       }
+      ]
+     }
+    ],
+    "crown_r": 14.8
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#c3c8cb", "hole": {"w": 13.7, "d": 6.7}},
+   "material": "translucent plastic (est)",
+   "colour": "#c3c8cb off",
+   "finish": "satin, light grey, a brighter line along the edges",
+   "detail": [
+    "Tile with a barrel-shaped top: bent from rear to front, straight from left to right.",
+    "Off, it is an even milky light grey.",
+    "The upper edges are round, the corners tight."
+   ],
+   "light": {"where": "the whole cap glows", "states": {"PATTERN": "red", "GRID": "red", "MODE": "no light seen"}, "source": "LIT"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short click of a tact switch"}},
+   "references": [
+    {
+     "source": "G4",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "plan with four outlines",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 4
+    },
+    {
+     "source": "G5",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "height and crown",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 5
+    },
+    {
+     "source": "TEST",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_01_Test2.jpg",
+     "shows": "both PATTERN keys and MODE",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    },
+    {
+     "source": "SCREEN",
+     "url": "https://forum.renoise.com/uploads/default/original/3X/1/a/1a2963fc397d6e9ea60bc9d4348ba2692ef42f98.jpeg",
+     "shows": "PATTERN keys lit red",
+     "found_on": "https://forum.renoise.com/t/akai-fire-reverse-engineering/79000"
+    },
+    {
+     "source": "CORNER_R",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/a9a56810-ade4-49bb-9bee-16f3bd418361?rule=ecg_mp_eps$_87.jpg",
+     "shows": "GRID keys off",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2457267042-akai-professional-fire-hardwarecontroller-voor-fl-studio"
+    },
+    {
+     "source": "S_END",
+     "url": "https://static.sonovente.com/img/library/zoom/69/optim/69853_5.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.sonovente.com/en-gb/akai-fire-ns-p69853.html"
+    }
+   ],
+   "build": [
+    "Rounded box with the foot size, sides leaning in slightly (draft).",
+    "Bend the top: highest in its middle line.",
+    "Round the upper edges.",
+    "Opening in the cover 0.3 to 0.4 mm larger on every side."
+   ],
+   "unknown": ["switch under it", "shape below the cover"],
+   "used_for": ["key.mode", "key.pattern_up", "key.pattern_down", "key.grid_left", "key.grid_right"]
+  },
+  {
+   "id": "key_large",
+   "name": "Large key (BROWSER and the ten keys along the front)",
+   "kind": "button",
+   "count": 11,
+   "size": {
+    "w": {"v": 13.5, "c": "drw", "src": "G4", "tol": 0.1, "how": "foot of the key, below the cover"},
+    "d": {"v": 10.5, "c": "drw", "src": "G4", "tol": 0.1, "how": "foot of the key, below the cover"},
+    "h": {"v": 1.59, "c": "drw", "src": "G5", "tol": 0.1, "how": "crown, the highest line; confirmed on the end picture within 0.1 mm"},
+    "corner_r": {"v": 0.8, "c": "drw", "src": "G4", "tol": 0.1, "how": "foot"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.3, "c": "drw", "src": "G4", "tol": 0.1, "how": "opening in the top"},
+    "opening_d": {"v": 11.3, "c": "drw", "src": "G4", "tol": 0.1, "how": "opening in the top"},
+    "opening_corner_r": {"v": 1.3, "c": "drw", "src": "G4", "tol": 0.1, "how": "opening in the top"},
+    "face_w": {"v": 13.33, "c": "drw", "src": "G5", "tol": 0.1, "how": "width where it leaves the cover"},
+    "top_w": {"v": 12.28, "c": "drw", "src": "G4", "tol": 0.1, "how": "inner line"},
+    "top_d": {"v": 9.38, "c": "drw", "src": "G4", "tol": 0.1, "how": "inner line"},
+    "wall_h": {"v": 0.91, "c": "drw", "src": "G5", "tol": 0.1, "how": "end of the upright wall at the front and rear"},
+    "edge_h": {"v": 1.39, "c": "drw", "src": "G5", "tol": 0.1, "how": "front and rear edge of the top"},
+    "end_edge_r": {"v": 0.5, "c": "drw", "src": "G5", "tol": 0.1, "how": "round edge at both ends"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "G4+G5",
+    "tol": 0.15,
+    "solids": [
+     {
+      "box": [13.5, 10.5, 6.3],
+      "r": 0.8,
+      "at": [0, 0, -3.3],
+      "within": [
+       {"pts": [[-6.75, -3.3], [-6.67, 0.0], [-6.64, 1.09], [-6.29, 1.44], [-6.14, 1.59], [6.14, 1.59], [6.29, 1.44], [6.64, 1.09], [6.67, 0.0], [6.75, -3.3]], "d": 16.5},
+       {
+        "side": [
+         [-5.25, -3.3], [-5.17, 0.0], [-5.11, 0.91], [-4.86, 1.23], [-4.69, 1.39], [-3.52, 1.48], [-2.35, 1.54], [-1.17, 1.58], [0.0, 1.59], [1.17, 1.58], [2.35, 1.54],
+         [3.52, 1.48], [4.69, 1.39], [4.86, 1.23], [5.11, 0.91], [5.17, 0.0], [5.25, -3.3]
+        ],
+        "w": 19.5
+       }
+      ]
+     }
+    ],
+    "crown_r": 55.1
+   },
+   "look": {"type": "button", "style": "rect", "cap_color": "#c3c8cb", "hole": {"w": 14.3, "d": 11.3}},
+   "material": "translucent plastic (est)",
+   "colour": "#c3c8cb off",
+   "finish": "satin, light grey, a brighter line along the edges",
+   "detail": [
+    "Tile with a barrel-shaped top: bent from rear to front, straight from left to right.",
+    "Off, it is an even milky light grey.",
+    "A thin bright line runs along the upper edges and the corners."
+   ],
+   "light": {
+    "where": "the whole cap glows",
+    "states": {"BROWSER": "red", "STEP_to_ALT": "yellow or amber", "PATTERN_SONG": "yellow or green", "PLAY": "green or amber", "STOP": "amber", "REC": "red or orange"},
+    "source": "LIT"
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short click of a tact switch"}},
+   "references": [
+    {
+     "source": "G4",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "plan with four outlines",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 4
+    },
+    {
+     "source": "G5",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "BROWSER in the rear view: height and crown",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 5
+    },
+    {
+     "source": "CORNER_L",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/09e08a5b-4b37-4379-8e55-065842bb5745?rule=ecg_mp_eps$_87.jpg",
+     "shows": "STEP, NOTE and DRUM off, very close",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2457267042-akai-professional-fire-hardwarecontroller-voor-fl-studio"
+    },
+    {
+     "source": "S_END",
+     "url": "https://static.sonovente.com/img/library/zoom/69/optim/69853_5.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.sonovente.com/en-gb/akai-fire-ns-p69853.html"
+    },
+    {
+     "source": "TEST",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_01_Test2.jpg",
+     "shows": "lower keys, three of them lit",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    },
+    {
+     "source": "LIT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ffc1d8d8-6763-46bd-bffa-3fa3046071fb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "every key lit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2470745177-akai-professional-fire-fl-studio-controller"
+    }
+   ],
+   "build": [
+    "Rounded box with the foot size, sides leaning in slightly (draft).",
+    "Bend the top: highest in its middle line.",
+    "Round the upper edges.",
+    "Opening in the cover 0.3 to 0.4 mm larger on every side."
+   ],
+   "unknown": ["switch under it", "shape below the cover"],
+   "used_for": ["key.browser", "key.step", "key.note", "key.drum", "key.perform", "key.shift", "key.alt", "key.pattern_song", "key.play", "key.stop", "key.rec"]
+  },
+  {
+   "id": "mute_key",
+   "name": "Mute / solo key, round",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 8.21, "c": "drw", "src": "G4", "tol": 0.1, "how": "foot of the key"},
+    "h": {"v": 2.2, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat top above the top face"}
+   },
+   "dims": {
+    "opening_dia": {"v": 9.1, "c": "drw", "src": "G4", "tol": 0.1, "how": "opening in the top"},
+    "wall_h": {"v": 1.71, "c": "drw", "src": "G5", "tol": 0.1, "how": "end of the wall, start of the round edge"},
+    "wall_top_dia": {"v": 8.04, "c": "drw", "src": "G4", "tol": 0.1, "how": "upper end of the wall"},
+    "top_dia": {"v": 7.04, "c": "drw", "src": "G4", "tol": 0.1, "how": "flat top"},
+    "disc_dia": {"v": 6.2, "c": "drw", "src": "G4", "tol": 0.1, "how": "black printed disc"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "G4+G5",
+    "tol": 0.15,
+    "solids": [{"rz": [[4.1, -2.0], [4.1, 0], [4.02, 1.71], [3.88, 2.05], [3.52, 2.2]]}, {"cyl": [6.2, 0.04], "at": [0, 0, 2.19], "colour": "#1a1a1b"}],
+    "assumed": ["reaches 2.0 below the top face"]
+   },
+   "look": {"type": "button", "style": "round", "cap_color": "#9da1a2", "hole_dia": 9.1},
+   "material": "translucent plastic (est), black print",
+   "colour": "#9da1a2 ring off, #1f1f20 disc",
+   "finish": "satin ring, flat black disc",
+   "detail": ["A round cap with a flat top. A black disc 6.2 mm wide covers the middle, so the light shows as a thin ring.", "Off, the ring is clear grey."],
+   "light": {"colour": "#6fbf3f", "where": "only the ring round the black disc and the side wall glow", "states": ["green", "off"], "source": "TEST"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short click of a tact switch"}},
+   "references": [
+    {
+     "source": "G4",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 4
+    },
+    {
+     "source": "G5",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "height",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 5
+    },
+    {
+     "source": "CORNER_L",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/09e08a5b-4b37-4379-8e55-065842bb5745?rule=ecg_mp_eps$_87.jpg",
+     "shows": "off, very close",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2457267042-akai-professional-fire-hardwarecontroller-voor-fl-studio"
+    },
+    {
+     "source": "TEST",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_01_Test2.jpg",
+     "shows": "lit green",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    },
+    {
+     "source": "LIT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ffc1d8d8-6763-46bd-bffa-3fa3046071fb?rule=ecg_mp_eps$_87.jpg",
+     "shows": "lit green, from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2470745177-akai-professional-fire-fl-studio-controller"
+    }
+   ],
+   "build": ["Revolve the profile.", "Black disc on the flat top.", "Opening 9.1 mm."],
+   "unknown": ["switch under it"],
+   "used_for": ["mute.1", "mute.2", "mute.3", "mute.4"]
+  },
+  {
+   "id": "track_lamp",
+   "name": "Track lamp, upright bar",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "w": {"v": 3.0, "c": "drw", "src": "G4", "tol": 0.1, "how": "lens"},
+    "d": {"v": 8.4, "c": "drw", "src": "G4", "tol": 0.1, "how": "lens"},
+    "h": {"v": 0.02, "c": "est", "src": null, "tol": 0.15, "how": "looks flush with the top face on every picture"},
+    "corner_r": {"v": 0.5, "c": "drw", "src": "G4", "tol": 0.1, "how": "lens"}
+   },
+   "dims": {
+    "opening_w": {"v": 3.4, "c": "drw", "src": "G4", "tol": 0.1, "how": "hole in the cover"},
+    "opening_d": {"v": 8.8, "c": "drw", "src": "G4", "tol": 0.1, "how": "hole in the cover"},
+    "opening_corner_r": {"v": 0.7, "c": "drw", "src": "G4", "tol": 0.1, "how": "hole in the cover"}
+   },
+   "profile": {"kind": "solids", "c": "drw", "src": "G4+G5", "tol": 0.15, "solids": [{"box": [3.0, 8.4, 1.5], "r": 0.5, "at": [0, 0, -1.48]}], "assumed": ["thickness 1.5"]},
+   "look": {"type": "led", "light": "#6fbf3f"},
+   "material": "translucent plastic (est)",
+   "colour": "#5a5d68 off",
+   "finish": "smooth, flush",
+   "detail": ["Off, it is a dark smoky grey bar, lighter than the cover."],
+   "light": {"colour": "#6fbf3f", "where": "the whole bar", "states": ["green", "orange-red", "off"], "source": "TEST"},
+   "references": [
+    {
+     "source": "G4",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 4
+    },
+    {
+     "source": "CORNER_L",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/09e08a5b-4b37-4379-8e55-065842bb5745?rule=ecg_mp_eps$_87.jpg",
+     "shows": "off, very close",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2457267042-akai-professional-fire-hardwarecontroller-voor-fl-studio"
+    },
+    {
+     "source": "TEST_N",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_07_Note_Mode-2048x1229.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    },
+    {
+     "source": "TEST",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_01_Test2.jpg",
+     "shows": "lamp of row 4 lit green",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    }
+   ],
+   "build": ["Rounded bar 3.0 x 8.4 mm, flush in an opening 3.4 x 8.8 mm."],
+   "unknown": ["thickness"],
+   "used_for": ["lamp.track_1", "lamp.track_2", "lamp.track_3", "lamp.track_4"]
+  },
+  {
+   "id": "mode_lamp",
+   "name": "Mode lamp, round",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "dia": {"v": 3.0, "c": "drw", "src": "G4", "tol": 0.1, "how": "lens"},
+    "h": {"v": 0.02, "c": "est", "src": null, "tol": 0.15, "how": "looks flush with the top face on every picture"}
+   },
+   "dims": {"opening_dia": {"v": 3.2, "c": "drw", "src": "G4", "tol": 0.1, "how": "hole in the cover"}},
+   "profile": {"kind": "solids", "c": "drw", "src": "G4+G5", "tol": 0.15, "solids": [{"cyl": [3.0, 1.5], "at": [0, 0, -1.48]}], "assumed": ["thickness 1.5"]},
+   "look": {"type": "led", "light": "#ff2a48"},
+   "material": "translucent plastic (est)",
+   "colour": "#57585a off",
+   "finish": "smooth, flush",
+   "detail": ["Off, it is a dull grey disc.", "One or two of the four are lit, they show the knob mode."],
+   "light": {"colour": "#ff2a48", "where": "the whole lens", "states": ["red", "off"], "source": "TEST"},
+   "references": [
+    {
+     "source": "G4",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 4
+    },
+    {
+     "source": "TEST",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_01_Test2.jpg",
+     "shows": "CHANNEL lit red, three lamps off",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    },
+    {
+     "source": "TEST_K",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_06_Step_Sequencer-2048x1229.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    }
+   ],
+   "build": ["Round lens 3.0 mm, flush in a hole 3.2 mm."],
+   "unknown": ["thickness"],
+   "used_for": ["lamp.channel", "lamp.mixer", "lamp.user_1", "lamp.user_2"]
+  },
+  {
+   "id": "knob",
+   "name": "Knob",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 18.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "skirt, lower edge; 17.9 where it starts to narrow"},
+    "h": {"v": 16.21, "c": "drw", "src": "G5", "tol": 0.1, "how": "top face to the flat top of a knob"},
+    "top_dia": {"v": 10.12, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat top"}
+   },
+   "dims": {
+    "skirt_h": {"v": 1.82, "c": "drw", "src": "G5", "tol": 0.1, "how": "upright skirt, h 0.20 to 2.02"},
+    "gap_below": {"v": 0.2, "c": "drw", "src": "G5", "tol": 0.1, "how": "lower edge above the top face"},
+    "grip_dia_low": {"v": 13.9, "c": "drw", "src": "G5", "tol": 0.1, "how": "at h 7.4"},
+    "grip_dia_high": {"v": 12.14, "c": "drw", "src": "G5", "tol": 0.1, "how": "at h 14.8"},
+    "top_chamfer_h": {"v": 1.08, "c": "drw", "src": "G5", "tol": 0.1, "how": "chamfer round the flat top"},
+    "groove_count": {"v": 18.0, "c": "drw", "src": "G4", "tol": 0, "how": "counted, every 20 degrees, the first toward the rear"},
+    "groove_w": {"v": 0.66, "c": "drw", "src": "G4", "tol": 0.1, "how": "width in the plan"},
+    "groove_depth": {
+     "v": 0.33,
+     "c": "est",
+     "src": null,
+     "tol": 0.15,
+     "how": "half the drawn width, as for a round cutter; the plan shows the groove floor at radius 5.66 at the top, where the grip has about 5.95"
+    },
+    "spin_groove_pitch": {"v": 0.14, "c": "drw", "src": "G4", "tol": 0.02, "how": "36 fine rings on the flat top"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "what": "height over the top face",
+    "rz": [
+     [0, 0.2], [9.0, 0.2], [8.94, 2.02], [8.85, 2.33], [8.55, 2.79], [8.27, 3.26], [8.02, 3.75], [7.75, 4.4], [7.53, 5.07], [7.34, 5.76], [7.13, 6.57], [6.95, 7.38],
+     [6.79, 8.2], [6.61, 9.27], [6.46, 10.35], [6.33, 11.44], [6.23, 12.57], [6.15, 13.7], [6.07, 14.83], [5.93, 15.12], [5.06, 16.2], [0, 16.21]
+    ],
+    "c": "drw",
+    "src": "G5",
+    "tol": 0.1,
+    "solids": [
+     {
+      "rz": [
+       [0, 0.2], [9.0, 0.2], [8.94, 2.02], [8.85, 2.33], [8.55, 2.79], [8.27, 3.26], [8.02, 3.75], [7.75, 4.4], [7.53, 5.07], [7.34, 5.76], [7.13, 6.57], [6.95, 7.38],
+       [6.79, 8.2], [6.61, 9.27], [6.46, 10.35], [6.33, 11.44], [6.23, 12.57], [6.15, 13.7], [6.07, 14.83], [5.93, 15.12], [5.06, 16.2], [0, 16.21]
+      ]
+     },
+     {
+      "path": [
+       [0.0, -8.35, 3.75], [0.0, -7.95, 4.2], [0.0, -7.62, 4.8], [0.0, -7.28, 6.0], [0.0, -6.83, 8.0], [0.0, -6.51, 10.0], [0.0, -6.28, 12.0], [0.0, -6.13, 14.0],
+       [0.0, -6.07, 15.1], [0.0, -5.95, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [2.86, -7.85, 3.75], [2.72, -7.47, 4.2], [2.61, -7.16, 4.8], [2.49, -6.84, 6.0], [2.34, -6.42, 8.0], [2.23, -6.12, 10.0], [2.15, -5.9, 12.0], [2.1, -5.76, 14.0],
+       [2.08, -5.7, 15.1], [2.04, -5.59, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [5.37, -6.4, 3.75], [5.11, -6.09, 4.2], [4.9, -5.84, 4.8], [4.68, -5.58, 6.0], [4.39, -5.23, 8.0], [4.18, -4.99, 10.0], [4.04, -4.81, 12.0], [3.94, -4.69, 14.0],
+       [3.9, -4.65, 15.1], [3.82, -4.56, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [7.23, -4.18, 3.75], [6.89, -3.98, 4.2], [6.6, -3.81, 4.8], [6.3, -3.64, 6.0], [5.91, -3.41, 8.0], [5.64, -3.25, 10.0], [5.44, -3.14, 12.0], [5.31, -3.06, 14.0],
+       [5.26, -3.04, 15.1], [5.15, -2.98, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [8.22, -1.45, 3.75], [7.83, -1.38, 4.2], [7.5, -1.32, 4.8], [7.17, -1.26, 6.0], [6.73, -1.19, 8.0], [6.41, -1.13, 10.0], [6.19, -1.09, 12.0], [6.04, -1.06, 14.0],
+       [5.98, -1.05, 15.1], [5.86, -1.03, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [8.22, 1.45, 3.75], [7.83, 1.38, 4.2], [7.5, 1.32, 4.8], [7.17, 1.26, 6.0], [6.73, 1.19, 8.0], [6.41, 1.13, 10.0], [6.19, 1.09, 12.0], [6.04, 1.06, 14.0],
+       [5.98, 1.05, 15.1], [5.86, 1.03, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [7.23, 4.17, 3.75], [6.89, 3.98, 4.2], [6.6, 3.81, 4.8], [6.3, 3.64, 6.0], [5.91, 3.41, 8.0], [5.64, 3.25, 10.0], [5.44, 3.14, 12.0], [5.31, 3.06, 14.0],
+       [5.26, 3.03, 15.1], [5.15, 2.97, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [5.37, 6.4, 3.75], [5.11, 6.09, 4.2], [4.9, 5.84, 4.8], [4.68, 5.58, 6.0], [4.39, 5.23, 8.0], [4.18, 4.99, 10.0], [4.04, 4.81, 12.0], [3.94, 4.69, 14.0],
+       [3.9, 4.65, 15.1], [3.82, 4.56, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [2.86, 7.85, 3.75], [2.72, 7.47, 4.2], [2.61, 7.16, 4.8], [2.49, 6.84, 6.0], [2.34, 6.42, 8.0], [2.23, 6.12, 10.0], [2.15, 5.9, 12.0], [2.1, 5.76, 14.0],
+       [2.08, 5.7, 15.1], [2.04, 5.59, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [0.0, 8.35, 3.75], [0.0, 7.95, 4.2], [0.0, 7.62, 4.8], [0.0, 7.28, 6.0], [0.0, 6.83, 8.0], [0.0, 6.51, 10.0], [0.0, 6.28, 12.0], [0.0, 6.13, 14.0], [0.0, 6.07, 15.1],
+       [0.0, 5.95, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-2.86, 7.85, 3.75], [-2.72, 7.47, 4.2], [-2.61, 7.16, 4.8], [-2.49, 6.84, 6.0], [-2.34, 6.42, 8.0], [-2.23, 6.12, 10.0], [-2.15, 5.9, 12.0], [-2.1, 5.76, 14.0],
+       [-2.08, 5.7, 15.1], [-2.04, 5.59, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-5.37, 6.4, 3.75], [-5.11, 6.09, 4.2], [-4.9, 5.84, 4.8], [-4.68, 5.58, 6.0], [-4.39, 5.23, 8.0], [-4.18, 4.99, 10.0], [-4.04, 4.81, 12.0], [-3.94, 4.69, 14.0],
+       [-3.9, 4.65, 15.1], [-3.82, 4.56, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-7.23, 4.18, 3.75], [-6.89, 3.98, 4.2], [-6.6, 3.81, 4.8], [-6.3, 3.64, 6.0], [-5.91, 3.41, 8.0], [-5.64, 3.25, 10.0], [-5.44, 3.14, 12.0], [-5.31, 3.06, 14.0],
+       [-5.26, 3.04, 15.1], [-5.15, 2.98, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-8.22, 1.45, 3.75], [-7.83, 1.38, 4.2], [-7.5, 1.32, 4.8], [-7.17, 1.26, 6.0], [-6.73, 1.19, 8.0], [-6.41, 1.13, 10.0], [-6.19, 1.09, 12.0], [-6.04, 1.06, 14.0],
+       [-5.98, 1.05, 15.1], [-5.86, 1.03, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-8.22, -1.45, 3.75], [-7.83, -1.38, 4.2], [-7.5, -1.32, 4.8], [-7.17, -1.26, 6.0], [-6.73, -1.19, 8.0], [-6.41, -1.13, 10.0], [-6.19, -1.09, 12.0],
+       [-6.04, -1.06, 14.0], [-5.98, -1.05, 15.1], [-5.86, -1.03, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-7.23, -4.18, 3.75], [-6.89, -3.98, 4.2], [-6.6, -3.81, 4.8], [-6.3, -3.64, 6.0], [-5.91, -3.41, 8.0], [-5.64, -3.25, 10.0], [-5.44, -3.14, 12.0],
+       [-5.31, -3.06, 14.0], [-5.26, -3.04, 15.1], [-5.15, -2.98, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-5.37, -6.4, 3.75], [-5.11, -6.09, 4.2], [-4.9, -5.84, 4.8], [-4.68, -5.58, 6.0], [-4.39, -5.23, 8.0], [-4.18, -4.99, 10.0], [-4.04, -4.81, 12.0],
+       [-3.94, -4.69, 14.0], [-3.9, -4.65, 15.1], [-3.82, -4.56, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-2.86, -7.85, 3.75], [-2.72, -7.47, 4.2], [-2.61, -7.16, 4.8], [-2.49, -6.84, 6.0], [-2.34, -6.42, 8.0], [-2.23, -6.12, 10.0], [-2.15, -5.9, 12.0],
+       [-2.1, -5.76, 14.0], [-2.08, -5.7, 15.1], [-2.04, -5.59, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {"cyl": [10.0, 0.03], "at": [0, 0, 16.2], "colour": "#3d3f42", "metal": true}
+    ],
+    "grooves": {
+     "middle_line_radius_height": [[8.35, 3.75], [7.95, 4.2], [7.62, 4.8], [7.28, 6.0], [6.83, 8.0], [6.51, 10.0], [6.28, 12.0], [6.13, 14.0], [6.07, 15.1], [5.95, 16.6]],
+     "count": 18,
+     "first_deg": 0,
+     "cutter_dia": 0.66
+    }
+   },
+   "look": {"type": "knob", "style": "no_pointer", "cap_color": "#3d3f42", "body_color": "#141416"},
+   "material": "plastic (est)",
+   "colour": "#141416 body, #3d3f42 top",
+   "finish": "satin black; the flat top has a fine spun sheen, dark grey",
+   "detail": [
+    "A wide skirt narrows in a soft curve to a slender grip with 18 upright grooves that fade out above the skirt.",
+    "The top is flat with a chamfer; the grooves notch the chamfer. It is covered by a grey face with fine rings that shine like a fan. No pointer and no dots.",
+    "It stands in a round recess of the cover, see knob_well."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 360.0, "c": "est", "src": null, "tol": 0, "how": "turns without end: it has no pointer and no end marks"}},
+   "mount": "push fit on a shaft (est)",
+   "references": [
+    {
+     "source": "G5",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 5
+    },
+    {
+     "source": "G4",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "plan with 18 grooves and the rings of the top",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 4
+    },
+    {
+     "source": "TEST",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_01_Test2.jpg",
+     "shows": "natural look",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    },
+    {
+     "source": "CORNER_L",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/09e08a5b-4b37-4379-8e55-065842bb5745?rule=ecg_mp_eps$_87.jpg",
+     "shows": "four knobs from the front",
+     "found_on": "https://www.marktplaats.nl/v/audio-tv-en-foto/professionele-audio-tv-en-video-apparatuur/m2457267042-akai-professional-fire-hardwarecontroller-voor-fl-studio"
+    },
+    {
+     "source": "S_END",
+     "url": "https://static.sonovente.com/img/library/zoom/69/optim/69853_5.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.sonovente.com/en-gb/akai-fire-ns-p69853.html"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut 18 grooves with a round cutter of 0.66 mm along profile.grooves.", "Grey spun face on the flat top."],
+   "unknown": ["shaft", "underside"],
+   "used_for": ["knob.volume", "knob.pan", "knob.filter", "knob.resonance"]
+  },
+  {
+   "id": "select_knob",
+   "name": "Select knob, turn and press",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 18.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "skirt, lower edge; 17.9 where it starts to narrow"},
+    "h": {"v": 16.21, "c": "drw", "src": "G5", "tol": 0.1, "how": "top face to the flat top of a knob"},
+    "top_dia": {"v": 10.12, "c": "drw", "src": "G5", "tol": 0.1, "how": "flat top"}
+   },
+   "dims": {
+    "skirt_h": {"v": 1.82, "c": "drw", "src": "G5", "tol": 0.1, "how": "upright skirt, h 0.20 to 2.02"},
+    "gap_below": {"v": 0.2, "c": "drw", "src": "G5", "tol": 0.1, "how": "lower edge above the top face"},
+    "grip_dia_low": {"v": 13.9, "c": "drw", "src": "G5", "tol": 0.1, "how": "at h 7.4"},
+    "grip_dia_high": {"v": 12.14, "c": "drw", "src": "G5", "tol": 0.1, "how": "at h 14.8"},
+    "top_chamfer_h": {"v": 1.08, "c": "drw", "src": "G5", "tol": 0.1, "how": "chamfer round the flat top"},
+    "groove_count": {"v": 18.0, "c": "drw", "src": "G4", "tol": 0, "how": "counted, every 20 degrees, the first toward the rear"},
+    "groove_w": {"v": 0.66, "c": "drw", "src": "G4", "tol": 0.1, "how": "width in the plan"},
+    "groove_depth": {
+     "v": 0.33,
+     "c": "est",
+     "src": null,
+     "tol": 0.15,
+     "how": "half the drawn width, as for a round cutter; the plan shows the groove floor at radius 5.66 at the top, where the grip has about 5.95"
+    },
+    "spin_groove_pitch": {"v": 0.14, "c": "drw", "src": "G4", "tol": 0.02, "how": "36 fine rings on the flat top"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "what": "height over the top face",
+    "rz": [
+     [0, 0.2], [9.0, 0.2], [8.94, 2.02], [8.85, 2.33], [8.55, 2.79], [8.27, 3.26], [8.02, 3.75], [7.75, 4.4], [7.53, 5.07], [7.34, 5.76], [7.13, 6.57], [6.95, 7.38],
+     [6.79, 8.2], [6.61, 9.27], [6.46, 10.35], [6.33, 11.44], [6.23, 12.57], [6.15, 13.7], [6.07, 14.83], [5.93, 15.12], [5.06, 16.2], [0, 16.21]
+    ],
+    "c": "drw",
+    "src": "G5",
+    "tol": 0.1,
+    "solids": [
+     {
+      "rz": [
+       [0, 0.2], [9.0, 0.2], [8.94, 2.02], [8.85, 2.33], [8.55, 2.79], [8.27, 3.26], [8.02, 3.75], [7.75, 4.4], [7.53, 5.07], [7.34, 5.76], [7.13, 6.57], [6.95, 7.38],
+       [6.79, 8.2], [6.61, 9.27], [6.46, 10.35], [6.33, 11.44], [6.23, 12.57], [6.15, 13.7], [6.07, 14.83], [5.93, 15.12], [5.06, 16.2], [0, 16.21]
+      ]
+     },
+     {
+      "path": [
+       [0.0, -8.35, 3.75], [0.0, -7.95, 4.2], [0.0, -7.62, 4.8], [0.0, -7.28, 6.0], [0.0, -6.83, 8.0], [0.0, -6.51, 10.0], [0.0, -6.28, 12.0], [0.0, -6.13, 14.0],
+       [0.0, -6.07, 15.1], [0.0, -5.95, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [2.86, -7.85, 3.75], [2.72, -7.47, 4.2], [2.61, -7.16, 4.8], [2.49, -6.84, 6.0], [2.34, -6.42, 8.0], [2.23, -6.12, 10.0], [2.15, -5.9, 12.0], [2.1, -5.76, 14.0],
+       [2.08, -5.7, 15.1], [2.04, -5.59, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [5.37, -6.4, 3.75], [5.11, -6.09, 4.2], [4.9, -5.84, 4.8], [4.68, -5.58, 6.0], [4.39, -5.23, 8.0], [4.18, -4.99, 10.0], [4.04, -4.81, 12.0], [3.94, -4.69, 14.0],
+       [3.9, -4.65, 15.1], [3.82, -4.56, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [7.23, -4.18, 3.75], [6.89, -3.98, 4.2], [6.6, -3.81, 4.8], [6.3, -3.64, 6.0], [5.91, -3.41, 8.0], [5.64, -3.25, 10.0], [5.44, -3.14, 12.0], [5.31, -3.06, 14.0],
+       [5.26, -3.04, 15.1], [5.15, -2.98, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [8.22, -1.45, 3.75], [7.83, -1.38, 4.2], [7.5, -1.32, 4.8], [7.17, -1.26, 6.0], [6.73, -1.19, 8.0], [6.41, -1.13, 10.0], [6.19, -1.09, 12.0], [6.04, -1.06, 14.0],
+       [5.98, -1.05, 15.1], [5.86, -1.03, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [8.22, 1.45, 3.75], [7.83, 1.38, 4.2], [7.5, 1.32, 4.8], [7.17, 1.26, 6.0], [6.73, 1.19, 8.0], [6.41, 1.13, 10.0], [6.19, 1.09, 12.0], [6.04, 1.06, 14.0],
+       [5.98, 1.05, 15.1], [5.86, 1.03, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [7.23, 4.17, 3.75], [6.89, 3.98, 4.2], [6.6, 3.81, 4.8], [6.3, 3.64, 6.0], [5.91, 3.41, 8.0], [5.64, 3.25, 10.0], [5.44, 3.14, 12.0], [5.31, 3.06, 14.0],
+       [5.26, 3.03, 15.1], [5.15, 2.97, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [5.37, 6.4, 3.75], [5.11, 6.09, 4.2], [4.9, 5.84, 4.8], [4.68, 5.58, 6.0], [4.39, 5.23, 8.0], [4.18, 4.99, 10.0], [4.04, 4.81, 12.0], [3.94, 4.69, 14.0],
+       [3.9, 4.65, 15.1], [3.82, 4.56, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [2.86, 7.85, 3.75], [2.72, 7.47, 4.2], [2.61, 7.16, 4.8], [2.49, 6.84, 6.0], [2.34, 6.42, 8.0], [2.23, 6.12, 10.0], [2.15, 5.9, 12.0], [2.1, 5.76, 14.0],
+       [2.08, 5.7, 15.1], [2.04, 5.59, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [0.0, 8.35, 3.75], [0.0, 7.95, 4.2], [0.0, 7.62, 4.8], [0.0, 7.28, 6.0], [0.0, 6.83, 8.0], [0.0, 6.51, 10.0], [0.0, 6.28, 12.0], [0.0, 6.13, 14.0], [0.0, 6.07, 15.1],
+       [0.0, 5.95, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-2.86, 7.85, 3.75], [-2.72, 7.47, 4.2], [-2.61, 7.16, 4.8], [-2.49, 6.84, 6.0], [-2.34, 6.42, 8.0], [-2.23, 6.12, 10.0], [-2.15, 5.9, 12.0], [-2.1, 5.76, 14.0],
+       [-2.08, 5.7, 15.1], [-2.04, 5.59, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-5.37, 6.4, 3.75], [-5.11, 6.09, 4.2], [-4.9, 5.84, 4.8], [-4.68, 5.58, 6.0], [-4.39, 5.23, 8.0], [-4.18, 4.99, 10.0], [-4.04, 4.81, 12.0], [-3.94, 4.69, 14.0],
+       [-3.9, 4.65, 15.1], [-3.82, 4.56, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-7.23, 4.18, 3.75], [-6.89, 3.98, 4.2], [-6.6, 3.81, 4.8], [-6.3, 3.64, 6.0], [-5.91, 3.41, 8.0], [-5.64, 3.25, 10.0], [-5.44, 3.14, 12.0], [-5.31, 3.06, 14.0],
+       [-5.26, 3.04, 15.1], [-5.15, 2.98, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-8.22, 1.45, 3.75], [-7.83, 1.38, 4.2], [-7.5, 1.32, 4.8], [-7.17, 1.26, 6.0], [-6.73, 1.19, 8.0], [-6.41, 1.13, 10.0], [-6.19, 1.09, 12.0], [-6.04, 1.06, 14.0],
+       [-5.98, 1.05, 15.1], [-5.86, 1.03, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-8.22, -1.45, 3.75], [-7.83, -1.38, 4.2], [-7.5, -1.32, 4.8], [-7.17, -1.26, 6.0], [-6.73, -1.19, 8.0], [-6.41, -1.13, 10.0], [-6.19, -1.09, 12.0],
+       [-6.04, -1.06, 14.0], [-5.98, -1.05, 15.1], [-5.86, -1.03, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-7.23, -4.18, 3.75], [-6.89, -3.98, 4.2], [-6.6, -3.81, 4.8], [-6.3, -3.64, 6.0], [-5.91, -3.41, 8.0], [-5.64, -3.25, 10.0], [-5.44, -3.14, 12.0],
+       [-5.31, -3.06, 14.0], [-5.26, -3.04, 15.1], [-5.15, -2.98, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-5.37, -6.4, 3.75], [-5.11, -6.09, 4.2], [-4.9, -5.84, 4.8], [-4.68, -5.58, 6.0], [-4.39, -5.23, 8.0], [-4.18, -4.99, 10.0], [-4.04, -4.81, 12.0],
+       [-3.94, -4.69, 14.0], [-3.9, -4.65, 15.1], [-3.82, -4.56, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {
+      "path": [
+       [-2.86, -7.85, 3.75], [-2.72, -7.47, 4.2], [-2.61, -7.16, 4.8], [-2.49, -6.84, 6.0], [-2.34, -6.42, 8.0], [-2.23, -6.12, 10.0], [-2.15, -5.9, 12.0],
+       [-2.1, -5.76, 14.0], [-2.08, -5.7, 15.1], [-2.04, -5.59, 16.6]
+      ],
+      "dia": 0.66,
+      "cut": true
+     },
+     {"cyl": [10.0, 0.03], "at": [0, 0, 16.2], "colour": "#3d3f42", "metal": true}
+    ],
+    "grooves": {
+     "middle_line_radius_height": [[8.35, 3.75], [7.95, 4.2], [7.62, 4.8], [7.28, 6.0], [6.83, 8.0], [6.51, 10.0], [6.28, 12.0], [6.13, 14.0], [6.07, 15.1], [5.95, 16.6]],
+     "count": 18,
+     "first_deg": 0,
+     "cutter_dia": 0.66
+    }
+   },
+   "look": {"type": "knob", "style": "no_pointer", "cap_color": "#3d3f42", "body_color": "#141416"},
+   "material": "plastic (est)",
+   "colour": "#141416 body, #3d3f42 top",
+   "finish": "satin black; the flat top has a fine spun sheen, dark grey",
+   "detail": [
+    "A wide skirt narrows in a soft curve to a slender grip with 18 upright grooves that fade out above the skirt.",
+    "The top is flat with a chamfer; the grooves notch the chamfer. It is covered by a grey face with fine rings that shine like a fan. No pointer and no dots.",
+    "It stands in a round recess of the cover, see knob_well.",
+    "The same cap as the other four; this one can be pressed."
+   ],
+   "motion": {
+    "kind": "rotate and press",
+    "axis": "z",
+    "range_deg": {"v": 360.0, "c": "est", "src": null, "tol": 0, "how": "endless: it scrolls through lists"},
+    "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual push encoder"}
+   },
+   "mount": "push fit on a shaft (est)",
+   "references": [
+    {
+     "source": "G5",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 5
+    },
+    {
+     "source": "G4",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "plan",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 4
+    },
+    {
+     "source": "SCREEN",
+     "url": "https://forum.renoise.com/uploads/default/original/3X/1/a/1a2963fc397d6e9ea60bc9d4348ba2692ef42f98.jpeg",
+     "shows": "close up",
+     "found_on": "https://forum.renoise.com/t/akai-fire-reverse-engineering/79000"
+    },
+    {
+     "source": "TEST",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_01_Test2.jpg",
+     "shows": "natural look",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut 18 grooves with a round cutter of 0.66 mm along profile.grooves.", "Grey spun face on the flat top."],
+   "unknown": ["shaft", "underside"],
+   "same_as": "knob",
+   "used_for": ["knob.select"]
+  },
+  {
+   "id": "knob_well",
+   "name": "Round recess in the cover for a knob (part of the top moulding)",
+   "kind": "ring",
+   "count": 5,
+   "size": {
+    "dia": {"v": 20.07, "c": "drw", "src": "G4", "tol": 0.1, "how": "outer line round the knob"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.7, "how": "only a dark ring shows"}
+   },
+   "dims": {
+    "opening_dia": {"v": 20.07, "c": "drw", "src": "G4", "tol": 0.1, "how": "outer line round the knob"},
+    "inner_dia": {"v": 19.05, "c": "drw", "src": "G4", "tol": 0.1, "how": "second line round the knob"},
+    "bevel_w": {"v": 0.51, "c": "drw", "src": "G4", "tol": 0.1, "how": "between both lines"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "G4+G5",
+    "tol": 0.15,
+    "solids": [{"cyl": [20.07, 0.2]}, {"rz": [[9.52, 0.2], [9.52, 0.69], [10.03, 1.2], [10.03, 0.2], [9.52, 0.2]]}],
+    "assumed": ["depth 1.0", "the bevel is taken as 45 degrees"]
+   },
+   "look": {"type": "ring"},
+   "material": "part of the upper case",
+   "colour": "#101011",
+   "finish": "as the cover; reads as a dark ring 1 mm wide round the skirt",
+   "detail": ["Two lines round every knob: a bevel 0.5 mm wide, then a gap of 0.5 mm to the skirt.", "Listed by itself only so that it is not forgotten: there is no joint."],
+   "references": [
+    {
+     "source": "G4",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "both rings round every knob",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 4
+    },
+    {
+     "source": "TEST",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_01_Test2.jpg",
+     "shows": "dark ring round the skirts",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    }
+   ],
+   "build": ["Bevel 0.5 mm wide from 20.07 to 19.05 mm, then a flat floor below the skirt."],
+   "unknown": ["depth", "hole for the shaft"],
+   "used_for": ["well.volume", "well.pan", "well.filter", "well.resonance", "well.select"]
+  },
+  {
+   "id": "display_window",
+   "name": "Display window: black plate with a bevelled opening",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 32.5, "c": "drw", "src": "G4", "tol": 0.1, "how": "plate"},
+    "d": {"v": 24.0, "c": "drw", "src": "G4", "tol": 0.1, "how": "plate"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.7, "how": "only its face is seen"},
+    "corner_r": {"v": 1.75, "c": "drw", "src": "G4", "tol": 0.1, "how": "plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 33.12, "c": "drw", "src": "G4", "tol": 0.1, "how": "opening in the top"},
+    "opening_d": {"v": 24.62, "c": "drw", "src": "G4", "tol": 0.1, "how": "opening in the top"},
+    "opening_corner_r": {"v": 2.02, "c": "drw", "src": "G4", "tol": 0.1, "how": "opening in the top"},
+    "gap": {"v": 0.31, "c": "drw", "src": "G4", "tol": 0.1, "how": "dark line all round"},
+    "bevel_outer_w": {"v": 24.89, "c": "drw", "src": "G4", "tol": 0.1, "how": "upper edge of the bevel"},
+    "bevel_outer_d": {"v": 13.53, "c": "drw", "src": "G4", "tol": 0.1, "how": "upper edge of the bevel"},
+    "bevel_inner_w": {"v": 22.85, "c": "drw", "src": "G4", "tol": 0.1, "how": "lower edge of the bevel"},
+    "bevel_inner_d": {"v": 11.48, "c": "drw", "src": "G4", "tol": 0.1, "how": "lower edge of the bevel"},
+    "bevel_depth": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "taken as 45 degrees"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "G4+G5",
+    "tol": 0.15,
+    "solids": [
+     {"inset": [[0, 0], [0, 1.5], [0.1, 1.6]], "w": 32.5, "d": 24.0, "r": 1.75},
+     {"inset": [[1.12, 0.5], [1.02, 0.6], [0, 1.62]], "w": 24.89, "d": 13.53, "r": 0.1, "cut": true},
+     {"box": [22.85, 11.48, 1.0], "at": [0, 0, -0.2], "cut": true}
+    ],
+    "assumed": ["thickness 1.6", "bevel 1.0 deep"]
+   },
+   "look": {"type": "bezel"},
+   "material": "black plastic (est)",
+   "colour": "#1b1b1d",
+   "finish": "satin black like the cover, set off by a thin dark line",
+   "detail": ["Flush with the cover; only the fine gap round it shows.", "The opening has a bevel 1.0 mm wide on all four sides that catches the light at the rear and right."],
+   "references": [
+    {
+     "source": "G4",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "plate, bevel and picture area",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 4
+    },
+    {
+     "source": "TEST",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_01_Test2.jpg",
+     "shows": "natural look",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    },
+    {
+     "source": "SCREEN",
+     "url": "https://forum.renoise.com/uploads/default/original/3X/1/a/1a2963fc397d6e9ea60bc9d4348ba2692ef42f98.jpeg",
+     "shows": "close up, switched on",
+     "found_on": "https://forum.renoise.com/t/akai-fire-reverse-engineering/79000"
+    }
+   ],
+   "build": ["Plate 32.5 x 24.0 mm, corner radius 1.75, flush in an opening 0.3 mm larger on every side.", "Bevelled opening 24.9 x 13.5 mm narrowing to 22.9 x 11.5 mm."],
+   "unknown": ["depth of the bevel", "thickness"],
+   "used_for": ["display.window"]
+  },
+  {
+   "id": "display",
+   "name": "Display",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 22.85, "c": "drw", "src": "G4", "tol": 0.1, "how": "glass seen in the window"},
+    "d": {"v": 11.48, "c": "drw", "src": "G4", "tol": 0.1, "how": "glass seen in the window"},
+    "h": {"v": -1.0, "c": "est", "src": null, "tol": 0.5, "how": "lies at the lower edge of the bevel"}
+   },
+   "dims": {
+    "picture_w": {"v": 21.74, "c": "drw", "src": "G4", "tol": 0.1, "how": "picture area"},
+    "picture_d": {"v": 10.86, "c": "drw", "src": "G4", "tol": 0.1, "how": "picture area"},
+    "glass_below_top_face": {"v": 1.1, "c": "est", "src": null, "tol": 0.5, "how": "at the lower edge of the bevel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "G4+G5",
+    "tol": 0.15,
+    "solids": [
+     {"box": [22.85, 11.48, 0.1], "at": [0, 0, 0]},
+     {"box": [21.74, 10.86, 0.02], "at": [0, 0, 0.1], "colour": "#171a2a"},
+     {"box": [12.0, 1.7, 0.02], "at": [-4.0, -3.6, 0.12], "colour": "#e8f0ff", "glow": 1.0},
+     {"box": [19.0, 0.5, 0.02], "at": [0, 1.0, 0.12], "colour": "#e8f0ff", "glow": 1.0},
+     {"box": [11.0, 1.4, 0.02], "at": [-4.0, 3.2, 0.12], "colour": "#e8f0ff", "glow": 1.0}
+    ],
+    "assumed": ["the bright bars stand for our own picture"]
+   },
+   "look": {"type": "display", "style": "oled", "screen": {"x": 200.6, "y": 27.0, "w": 21.74, "d": 10.86}, "accent": "#e8f0ff"},
+   "material": "glass",
+   "colour": "#0c0c12",
+   "finish": "gloss; off it is black, lit it shows white dots on black that look slightly blue",
+   "detail": ["One colour, white on black.", "Shows the value that is being changed, the name of the pattern, bars and small graphs."],
+   "light": {"colour": "#e8f0ff", "where": "picture area only", "note": "show our own generic lines, never the maker's start picture"},
+   "references": [
+    {
+     "source": "G4",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "picture area",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 4
+    },
+    {
+     "source": "SCREEN",
+     "url": "https://forum.renoise.com/uploads/default/original/3X/1/a/1a2963fc397d6e9ea60bc9d4348ba2692ef42f98.jpeg",
+     "shows": "switched on, close up",
+     "found_on": "https://forum.renoise.com/t/akai-fire-reverse-engineering/79000"
+    },
+    {
+     "source": "TEST",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_01_Test2.jpg",
+     "shows": "switched on",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    }
+   ],
+   "build": ["Glass sheet below the bevelled opening.", "Emissive picture area 21.7 x 10.9 mm with our own picture."],
+   "unknown": ["how deep the glass lies"],
+   "used_for": ["display"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "metal shell"},
+    "hgt": {"v": 10.7, "c": "drw", "src": "G5", "tol": 0.1, "how": "metal shell"},
+    "recess": {"v": 0.6, "c": "est", "src": null, "tol": 0.5, "how": "its frame looks a little behind the wall"}
+   },
+   "dims": {
+    "cutout_w": {"v": 12.86, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening in the case at the joint"},
+    "mouth_w": {"v": 9.25, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening for the plug"},
+    "mouth_h": {"v": 7.7, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening for the plug"},
+    "tongue_w": {"v": 5.5, "c": "drw", "src": "G5", "tol": 0.1, "how": "black tongue"},
+    "tongue_h": {"v": 3.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "black tongue"}
+   },
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "G4+G5",
+    "tol": 0.15,
+    "solids": [
+     {"box": [12.0, 10.7, 0.4], "r": 0.4, "at": [0, 0, -1.0], "colour": "#b9bcc0", "metal": true},
+     {"box": [11.9, 10.6, 9.0], "r": 0.4, "at": [0, 0, -10.0], "colour": "#0f0f10"},
+     {"xy": [[-4.62, 3.85], [-4.62, -2.2], [-3.0, -3.85], [3.0, -3.85], [4.62, -2.2], [4.62, 3.85]], "h": 9.0, "at": [0, 0, -9.5], "cut": true},
+     {"box": [5.5, 3.0, 7.0], "r": 0.2, "at": [0, 0, -9.6], "colour": "#0f0f10"}
+    ],
+    "assumed": ["depth of the mouth 8.9", "frame 0.6 behind the wall"]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "metal shell, black plastic inside",
+   "colour": "#b9bcc0 shell, #0f0f10 inside",
+   "finish": "bright metal frame, black mouth",
+   "detail": [
+    "The plug opening has its two upper corners cut at 45 degrees; the tongue stands in its middle.",
+    "The opening in the case is open at the bottom: the lower half closes it."
+   ],
+   "references": [
+    {
+     "source": "G5",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "front face of the socket",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 5
+    },
+    {
+     "source": "BACK_R",
+     "url": "https://djworx.com/wp-content/uploads/2018/09/Akai-Fire-Alpha-Render-Back-V1-Post.jpg",
+     "shows": "straight on",
+     "found_on": "https://djworx.com/fl-studio-fuelled-akai-fire/"
+    },
+    {
+     "source": "TEST_B",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_04_Back-2048x1229.jpg",
+     "shows": "with a plug in it",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    },
+    {
+     "source": "REAR_C",
+     "url": "https://static.sonovente.com/img/library/zoom/66/optim/66489_5.jpg",
+     "shows": "photo of a real unit",
+     "found_on": "https://www.sonovente.com/en-gb/decksaver-ds-fire-cover-p66489.html"
+    }
+   ],
+   "build": ["Metal frame 12.0 x 10.7 mm, black insert, plug opening 9.25 x 7.7 mm with cut upper corners, tongue 5.5 x 3.0 mm."],
+   "unknown": ["how deep it lies"],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security lock slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening"},
+    "hgt": {"v": 3.0, "c": "drw", "src": "G5", "tol": 0.1, "how": "opening"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth behind such a slot"}
+   },
+   "dims": {"corner_r": {"v": 0.7, "c": "drw", "src": "G5", "tol": 0.1, "how": "corners"}},
+   "profile": {
+    "kind": "solids",
+    "c": "drw",
+    "src": "G4+G5",
+    "tol": 0.15,
+    "solids": [{"box": [7.0, 3.0, 0.2], "r": 0.7, "at": [0, 0, -4.0]}],
+    "assumed": ["a dark sheet 4 mm behind the wall stands for the inside"]
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the upper half",
+   "colour": "#050505",
+   "finish": "dark opening",
+   "detail": ["A plain lying slot with round corners. The small lock sign to its left is moulded or printed black on black and can hardly be seen: leave it blank."],
+   "references": [
+    {
+     "source": "G5",
+     "url": "https://cdn.inmusicbrands.com/akai/fire/Fire-UserGuide-v1.0.pdf",
+     "shows": "place and size",
+     "found_on": "https://www.akaipro.com/fire/",
+     "pdf_page": 5
+    },
+    {
+     "source": "BACK_R",
+     "url": "https://djworx.com/wp-content/uploads/2018/09/Akai-Fire-Alpha-Render-Back-V1-Post.jpg",
+     "shows": "straight on",
+     "found_on": "https://djworx.com/fl-studio-fuelled-akai-fire/"
+    },
+    {
+     "source": "TEST_B",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2018/10/AKAI_Fire_Bild_04_Back-2048x1229.jpg",
+     "shows": "photo of a real unit",
+     "found_on": "https://www.bonedo.de/artikel/akai-professional-fire-test/"
+    }
+   ],
+   "build": ["Slot 7.0 x 3.0 mm, corner radius 0.7, cut in the rear wall."],
+   "unknown": ["what lies behind it"],
+   "standard_part": "kensington_slot",
+   "used_for": ["rear.lock"]
+  }
+ ]
+}

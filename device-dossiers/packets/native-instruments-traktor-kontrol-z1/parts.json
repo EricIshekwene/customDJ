@@ -1,0 +1,2395 @@
+{
+ "schema": "parts/2.0",
+ "id": "native-instruments-traktor-kontrol-z1",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "lower_tub",
+   "name": "Lower tub: floor, end walls and side walls",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 120.0, "c": "photo", "src": "TOPR", "tol": 0.3, "how": "it sets the scale; the published width"},
+    "d": {"v": 294.0, "c": "photo", "src": "TOPR+UA+BIG", "tol": 0.6, "how": "293.2 to 294.4 measured at the scale of the width"},
+    "h": {"v": 27.5, "c": "photo", "src": "BIG+X1END", "tol": 0.4, "how": "from the two cross ridges underneath to the joint line on the end walls"}
+   },
+   "dims": {
+    "end_wall_lean_deg": {"v": 1.8, "c": "photo", "src": "BIG+X1END", "tol": 0.4, "how": "leans in on its way down: 0.7 mm over 20"},
+    "lower_corner_y": {"v": 0.85, "c": "photo", "src": "BIG+X1END", "tol": 0.4, "how": "sharp lower corner of the end wall, from the outer edge"},
+    "lower_corner_below_panel": {"v": 21.4, "c": "photo", "src": "BIG+RFRONT", "tol": 0.4},
+    "end_slope_deg": {"v": 16.4, "c": "photo", "src": "BIG+X1END", "tol": 0.6, "how": "slope under each end, from the corner to the first ridge"},
+    "ridge_1_y": {"v": 19.2, "c": "photo", "src": "BIG+BBOT", "tol": 0.5, "how": "first cross ridge underneath, from the outer edge"},
+    "ridge_2_y": {"v": 46.5, "c": "photo", "src": "BBOT+KBOT", "tol": 1.5, "how": "second cross ridge underneath, from the outer edge"},
+    "floor_below_panel": {"v": 25.9, "c": "photo", "src": "BIG+BSIDE", "tol": 0.3, "how": "flat field between the ridges"},
+    "channel_depth": {"v": 3.4, "c": "photo", "src": "BIG+X1END", "tol": 0.7, "how": "both side walls are sunk by so much: 2.75 on the render, 3.6 on the sister unit's photo"},
+    "channel_lower_edge_below_panel": {"v": 22.9, "c": "photo", "src": "BIG+BSIDE", "tol": 0.4},
+    "channel_end_y": {"v": 3.7, "c": "photo", "src": "BIG", "tol": 0.4, "how": "end arm between the outer edge and the channel"},
+    "dc_opening_w": {"v": 9.9, "c": "photo", "src": "RREAR+HREAR", "tol": 0.5},
+    "dc_opening_h": {"v": 11.8, "c": "photo", "src": "RREAR+HREAR", "tol": 0.4},
+    "usb_opening_w": {"v": 13.5, "c": "photo", "src": "RREAR+HREAR", "tol": 0.3},
+    "usb_opening_h": {"v": 11.6, "c": "photo", "src": "RREAR+HREAR", "tol": 0.3},
+    "rca_opening_dia": {"v": 13.4, "c": "photo", "src": "RREAR+HREAR", "tol": 0.4, "how": "13.1 to 13.9"},
+    "rca_opening_pitch": {"v": 15.0, "c": "photo", "src": "RREAR+HREAR", "tol": 0.2},
+    "lock_opening_w": {"v": 8.1, "c": "photo", "src": "RREAR+HREAR", "tol": 0.3},
+    "lock_opening_h": {"v": 3.6, "c": "photo", "src": "RREAR+HREAR", "tol": 0.2},
+    "phones_opening_dia": {"v": 11.0, "c": "photo", "src": "RFRONT+HFRONT", "tol": 0.3},
+    "screw_well_dia": {"v": 8.5, "c": "photo", "src": "X1UNDER+KBOT", "tol": 0.5, "how": "same tub as the sister unit"},
+    "screw_well_depth": {"v": 5.5, "c": "photo", "src": "X1UNDER", "tol": 1.5, "how": "sister unit, to the screw heads"},
+    "inside_w": {"v": 109.4, "c": "photo", "src": "X1IN", "tol": 1.2, "how": "sister unit: the board fills the room between the side walls"},
+    "floor": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "usual wall of a moulded tub"},
+    "lower_side_edge_r": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "as on the sister unit"},
+    "lower_corner_r": {"v": 2.2, "c": "est", "src": null, "tol": 0.6, "how": "as on the sister unit, seen from the rear"}
+   },
+   "profile": {
+    "what": "seen from its end [y, height above the lowest ridge], pulled across the width; side channels, room, screw wells and sockets cut out",
+    "base": "the two cross ridges underneath, 3.0 mm above the desk",
+    "c": "photo",
+    "src": "BIG+X1END+BBOT",
+    "tol": 0.4,
+    "solids": [
+     {
+      "pts": [
+       [-146.9, 27.5], [-146.221, 6.881], [-146.152, 6.468], [-145.979, 6.087], [-145.713, 5.763], [-145.372, 5.52], [-144.98, 5.374], [-142.92, 4.9], [-136.53, 3.0],
+       [-130.0, 1.1], [-128.8, 0.2], [-127.6, 0.05], [-126.8, 1.0], [-103.7, 1.0], [-103.0, 0.0], [-101.0, 0.0], [-97.2, 1.1], [97.2, 1.1], [101.0, 0.0], [103.0, 0.0],
+       [103.7, 1.0], [126.8, 1.0], [127.6, 0.05], [128.8, 0.2], [130.0, 1.1], [136.53, 3.0], [142.92, 4.9], [144.98, 5.374], [145.372, 5.52], [145.713, 5.763],
+       [145.979, 6.087], [146.152, 6.468], [146.221, 6.881], [146.9, 27.5], [146.9, 27.5], [132.75, 27.25], [130.25, 24.15], [-130.25, 24.15], [-132.75, 27.25],
+       [-146.9, 27.5]
+      ],
+      "d": 120,
+      "turn": 90
+     },
+     {
+      "pts": [
+       [-143.7, 28.2], [-143.6, 8.8], [-143.0, 8.0], [-140.0, 6.9], [-132.4, 4.7], [-129.5, 4.05], [-127.5, 3.9], [127.5, 3.9], [129.5, 4.05], [132.4, 4.7], [140.0, 6.9],
+       [143.0, 8.0], [143.6, 8.8], [143.7, 28.2]
+      ],
+      "d": 4.4,
+      "turn": 90,
+      "at": [-58.8, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-143.7, 28.2], [-143.6, 8.8], [-143.0, 8.0], [-140.0, 6.9], [-132.4, 4.7], [-129.5, 4.05], [-127.5, 3.9], [127.5, 3.9], [129.5, 4.05], [132.4, 4.7], [140.0, 6.9],
+       [143.0, 8.0], [143.6, 8.8], [143.7, 28.2]
+      ],
+      "d": 4.4,
+      "turn": 90,
+      "at": [58.8, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-144.1, 28.5], [-143.7, 8.1], [-141.8, 6.8], [-136.1, 5.1], [-129.6, 3.2], [-127.0, 2.6], [127.0, 2.6], [129.6, 3.2], [136.1, 5.1], [141.8, 6.8], [143.7, 8.1],
+       [144.1, 28.5]
+      ],
+      "d": 109.6,
+      "turn": 90,
+      "cut": true
+     },
+     {"cyl": [11.4, 9.0], "at": [-20.4, 40.5, 2.0]},
+     {"cyl": [11.4, 9.0], "at": [19.95, 40.4, 2.0]},
+     {"cyl": [11.4, 9.0], "at": [19.9, -47.0, 2.0]},
+     {"cyl": [11.4, 9.0], "at": [-20.0, -49.0, 2.0]},
+     {"cyl": [11.4, 7.6], "at": [-46.4, -134.0, 4.2]},
+     {"cyl": [11.4, 7.6], "at": [46.4, -134.0, 4.2]},
+     {"cyl": [11.4, 7.6], "at": [-46.5, 134.0, 4.2]},
+     {"cyl": [11.4, 7.6], "at": [46.5, 134.0, 4.2]},
+     {"cyl": [8.5, 6.9], "at": [-20.4, 40.5, -0.4], "cut": true},
+     {"cyl": [8.5, 6.9], "at": [19.95, 40.4, -0.4], "cut": true},
+     {"cyl": [8.5, 6.9], "at": [19.9, -47.0, -0.4], "cut": true},
+     {"cyl": [8.5, 6.9], "at": [-20.0, -49.0, -0.4], "cut": true},
+     {"cyl": [8.5, 7.5], "at": [-46.4, -134.0, 0.4], "cut": true},
+     {"cyl": [8.5, 7.5], "at": [46.4, -134.0, 0.4], "cut": true},
+     {"cyl": [8.5, 7.5], "at": [-46.5, 134.0, 0.4], "cut": true},
+     {"cyl": [8.5, 7.5], "at": [46.5, 134.0, 0.4], "cut": true},
+     {"box": [9.9, 9, 11.8], "r": 0.4, "at": [19.25, -145.5, 11.85], "cut": true},
+     {"box": [13.5, 9, 11.6], "r": 0.4, "at": [0.05, -145.5, 12.2], "cut": true},
+     {"cyl": [13.4, 9], "at": [-16.35, -150.0, 19.1], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [13.4, 9], "at": [-31.35, -150.0, 19.1], "axis": [0, 1, 0], "cut": true},
+     {"box": [8.1, 9, 3.6], "r": 0.2, "at": [-48.0, -145.5, 15.4], "cut": true},
+     {"cyl": [11.0, 9], "at": [38.95, 141.0, 15.1], "axis": [0, 1, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1c1c1d",
+   "finish": "fine matt grain",
+   "detail": [
+    "Rear and front end are the same shape, mirrored. The rear wall has the power input, USB, two RCA sockets and the lock slot, the front wall only the headphone socket.",
+    "Both long sides are sunk between an arm at each end and a lower rim about 3 mm high; the upper edge of the channel is the upper shell.",
+    "Underneath: a slope at each end, a ridge, a field for the rubber pads, a second ridge, then the flat bottom.",
+    "Eight screw wells: four in the slopes under the ends, four in the flat bottom. One of these (x 40, y 98) is covered by a round seal.",
+    "A raised outline of the maker's sign lies at x 25 to 95, y 129 to 181.5 underneath: maker lettering, leave the field plain."
+   ],
+   "references": [
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "front end, left side and outline of the case",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "BBOT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040389wc7lxp238.jpg",
+     "shows": "whole underside",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    },
+    {
+     "source": "KBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/355e562a8adfbdff6d611f622486cb45.jpg",
+     "shows": "underside straight from below",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    },
+    {
+     "source": "BSIDE",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040282xrtzxx238.jpg",
+     "shows": "right side with the channel",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    },
+    {
+     "source": "HREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201255/20250808_120149.jpg",
+     "shows": "rear wall with its openings",
+     "found_on": "https://netmall.hardoff.co.jp/product/5393593/"
+    },
+    {
+     "source": "HFRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201255/20250808_120138.jpg",
+     "shows": "front wall",
+     "found_on": "https://netmall.hardoff.co.jp/product/5393593/"
+    },
+    {"source": "X1END", "url": "https://cdn.mos.cms.futurecdn.net/8c1a895684bc96bd6842b8e5577456b3.jpg", "shows": "same case: outline of the end"},
+    {"source": "X1IN", "url": "https://s11234.pcdn.co/wp-content/uploads/2013/10/open-the-controller.jpg", "shows": "same tub from inside"}
+   ],
+   "build": [
+    "Pull the end outline across the 120 mm width.",
+    "Cut the two side channels.",
+    "Hollow it from above (109.6 mm wide).",
+    "Set the screw posts on the floor and drill the wells from below.",
+    "Cut the five openings of the rear wall and the round one of the front wall.",
+    "Round the lower side edges by about 1 mm and the lower corners of the end walls by about 2 mm."
+   ],
+   "unknown": ["ribs on the floor", "exact wall thickness"],
+   "used_for": ["case.tub"]
+  },
+  {
+   "id": "upper_shell",
+   "name": "Upper shell: frame under the glossy panel with a box rib at each end",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 120.0, "c": "photo", "src": "TOPR", "tol": 0.3, "how": "it sets the scale; the published width"},
+    "d": {"v": 294.0, "c": "photo", "src": "TOPR+UA+BIG", "tol": 0.6, "how": "293.2 to 294.4 measured at the scale of the width"},
+    "h": {"v": 5.6, "c": "photo", "src": "BIG+X1END", "tol": 0.4, "how": "from its lower edge along the sides to its top under the end strips"}
+   },
+   "dims": {
+    "lower_edge_below_panel": {"v": 2.8, "c": "photo", "src": "BIG", "tol": 0.3, "how": "along the side channel"},
+    "end_step_y": {"v": 14.0, "c": "photo", "src": "BIG", "tol": 0.4, "how": "the lower edge steps down between y 14.0 and 16.8 from each end"},
+    "slab": {"v": 1.75, "c": "est", "src": null, "tol": 0.4, "how": "what is left between the panel and the lower edge"},
+    "key_hole_w": {"v": 17.6, "c": "est", "src": null, "tol": 0.5, "how": "a little wider than the slot in the panel, it is not seen from above"},
+    "key_hole_d": {"v": 9.4, "c": "est", "src": null, "tol": 0.5, "how": "a little deeper than the slot in the panel"},
+    "rib_w": {"v": 1.1, "c": "est", "src": null, "tol": 0.4, "how": "ribs underneath as on the sister unit"}
+   },
+   "profile": {
+    "what": "a slab with an opening for every key, shaft and fader [x, y from its middle], and a rib at each end [y from the middle, height]",
+    "base": "lower edge along the sides, 27.05 mm above the desk",
+    "c": "photo",
+    "src": "BIG+X1END",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [[-60.0, -128.7], [60.0, -128.7], [60.0, 128.7], [-60.0, 128.7]],
+      "holes": [
+       [
+        [-39.25, -120.18], [-38.236, -120.08], [-37.26, -119.784], [-36.361, -119.304], [-35.573, -118.657], [-34.926, -117.869], [-34.446, -116.97], [-34.15, -115.994],
+        [-34.05, -114.98], [-34.15, -113.966], [-34.446, -112.99], [-34.926, -112.091], [-35.573, -111.303], [-36.361, -110.656], [-37.26, -110.176], [-38.236, -109.88],
+        [-39.25, -109.78], [-40.264, -109.88], [-41.24, -110.176], [-42.139, -110.656], [-42.927, -111.303], [-43.574, -112.091], [-44.054, -112.99], [-44.35, -113.966],
+        [-44.45, -114.98], [-44.35, -115.994], [-44.054, -116.97], [-43.574, -117.869], [-42.927, -118.657], [-42.139, -119.304], [-41.24, -119.784], [-40.264, -120.08]
+       ],
+       [
+        [39.19, -120.18], [40.204, -120.08], [41.18, -119.784], [42.079, -119.304], [42.867, -118.657], [43.514, -117.869], [43.994, -116.97], [44.29, -115.994],
+        [44.39, -114.98], [44.29, -113.966], [43.994, -112.99], [43.514, -112.091], [42.867, -111.303], [42.079, -110.656], [41.18, -110.176], [40.204, -109.88],
+        [39.19, -109.78], [38.176, -109.88], [37.2, -110.176], [36.301, -110.656], [35.513, -111.303], [34.866, -112.091], [34.386, -112.99], [34.09, -113.966],
+        [33.99, -114.98], [34.09, -115.994], [34.386, -116.97], [34.866, -117.869], [35.513, -118.657], [36.301, -119.304], [37.2, -119.784], [38.176, -120.08]
+       ],
+       [
+        [0.01, -79.42], [1.024, -79.32], [2.0, -79.024], [2.899, -78.544], [3.687, -77.897], [4.334, -77.109], [4.814, -76.21], [5.11, -75.234], [5.21, -74.22],
+        [5.11, -73.206], [4.814, -72.23], [4.334, -71.331], [3.687, -70.543], [2.899, -69.896], [2.0, -69.416], [1.024, -69.12], [0.01, -69.02], [-1.004, -69.12],
+        [-1.98, -69.416], [-2.879, -69.896], [-3.667, -70.543], [-4.314, -71.331], [-4.794, -72.23], [-5.09, -73.206], [-5.19, -74.22], [-5.09, -75.234], [-4.794, -76.21],
+        [-4.314, -77.109], [-3.667, -77.897], [-2.879, -78.544], [-1.98, -79.024], [-1.004, -79.32]
+       ],
+       [
+        [0.01, -52.33], [1.024, -52.23], [2.0, -51.934], [2.899, -51.454], [3.687, -50.807], [4.334, -50.019], [4.814, -49.12], [5.11, -48.144], [5.21, -47.13],
+        [5.11, -46.116], [4.814, -45.14], [4.334, -44.241], [3.687, -43.453], [2.899, -42.806], [2.0, -42.326], [1.024, -42.03], [0.01, -41.93], [-1.004, -42.03],
+        [-1.98, -42.326], [-2.879, -42.806], [-3.667, -43.453], [-4.314, -44.241], [-4.794, -45.14], [-5.09, -46.116], [-5.19, -47.13], [-5.09, -48.144], [-4.794, -49.12],
+        [-4.314, -50.019], [-3.667, -50.807], [-2.879, -51.454], [-1.98, -51.934], [-1.004, -52.23]
+       ],
+       [
+        [-39.25, -93.1], [-38.236, -93.0], [-37.26, -92.704], [-36.361, -92.224], [-35.573, -91.577], [-34.926, -90.789], [-34.446, -89.89], [-34.15, -88.914],
+        [-34.05, -87.9], [-34.15, -86.886], [-34.446, -85.91], [-34.926, -85.011], [-35.573, -84.223], [-36.361, -83.576], [-37.26, -83.096], [-38.236, -82.8],
+        [-39.25, -82.7], [-40.264, -82.8], [-41.24, -83.096], [-42.139, -83.576], [-42.927, -84.223], [-43.574, -85.011], [-44.054, -85.91], [-44.35, -86.886],
+        [-44.45, -87.9], [-44.35, -88.914], [-44.054, -89.89], [-43.574, -90.789], [-42.927, -91.577], [-42.139, -92.224], [-41.24, -92.704], [-40.264, -93.0]
+       ],
+       [
+        [-39.26, -65.81], [-38.246, -65.71], [-37.27, -65.414], [-36.371, -64.934], [-35.583, -64.287], [-34.936, -63.499], [-34.456, -62.6], [-34.16, -61.624],
+        [-34.06, -60.61], [-34.16, -59.596], [-34.456, -58.62], [-34.936, -57.721], [-35.583, -56.933], [-36.371, -56.286], [-37.27, -55.806], [-38.246, -55.51],
+        [-39.26, -55.41], [-40.274, -55.51], [-41.25, -55.806], [-42.149, -56.286], [-42.937, -56.933], [-43.584, -57.721], [-44.064, -58.62], [-44.36, -59.596],
+        [-44.46, -60.61], [-44.36, -61.624], [-44.064, -62.6], [-43.584, -63.499], [-42.937, -64.287], [-42.149, -64.934], [-41.25, -65.414], [-40.274, -65.71]
+       ],
+       [
+        [-39.24, -38.77], [-38.226, -38.67], [-37.25, -38.374], [-36.351, -37.894], [-35.563, -37.247], [-34.916, -36.459], [-34.436, -35.56], [-34.14, -34.584],
+        [-34.04, -33.57], [-34.14, -32.556], [-34.436, -31.58], [-34.916, -30.681], [-35.563, -29.893], [-36.351, -29.246], [-37.25, -28.766], [-38.226, -28.47],
+        [-39.24, -28.37], [-40.254, -28.47], [-41.23, -28.766], [-42.129, -29.246], [-42.917, -29.893], [-43.564, -30.681], [-44.044, -31.58], [-44.34, -32.556],
+        [-44.44, -33.57], [-44.34, -34.584], [-44.044, -35.56], [-43.564, -36.459], [-42.917, -37.247], [-42.129, -37.894], [-41.23, -38.374], [-40.254, -38.67]
+       ],
+       [
+        [0.02, -120.08], [1.034, -119.98], [2.01, -119.684], [2.909, -119.204], [3.697, -118.557], [4.344, -117.769], [4.824, -116.87], [5.12, -115.894], [5.22, -114.88],
+        [5.12, -113.866], [4.824, -112.89], [4.344, -111.991], [3.697, -111.203], [2.909, -110.556], [2.01, -110.076], [1.034, -109.78], [0.02, -109.68], [-0.994, -109.78],
+        [-1.97, -110.076], [-2.869, -110.556], [-3.657, -111.203], [-4.304, -111.991], [-4.784, -112.89], [-5.08, -113.866], [-5.18, -114.88], [-5.08, -115.894],
+        [-4.784, -116.87], [-4.304, -117.769], [-3.657, -118.557], [-2.869, -119.204], [-1.97, -119.684], [-0.994, -119.98]
+       ],
+       [
+        [39.19, -93.1], [40.204, -93.0], [41.18, -92.704], [42.079, -92.224], [42.867, -91.577], [43.514, -90.789], [43.994, -89.89], [44.29, -88.914], [44.39, -87.9],
+        [44.29, -86.886], [43.994, -85.91], [43.514, -85.011], [42.867, -84.223], [42.079, -83.576], [41.18, -83.096], [40.204, -82.8], [39.19, -82.7], [38.176, -82.8],
+        [37.2, -83.096], [36.301, -83.576], [35.513, -84.223], [34.866, -85.011], [34.386, -85.91], [34.09, -86.886], [33.99, -87.9], [34.09, -88.914], [34.386, -89.89],
+        [34.866, -90.789], [35.513, -91.577], [36.301, -92.224], [37.2, -92.704], [38.176, -93.0]
+       ],
+       [
+        [39.19, -65.81], [40.204, -65.71], [41.18, -65.414], [42.079, -64.934], [42.867, -64.287], [43.514, -63.499], [43.994, -62.6], [44.29, -61.624], [44.39, -60.61],
+        [44.29, -59.596], [43.994, -58.62], [43.514, -57.721], [42.867, -56.933], [42.079, -56.286], [41.18, -55.806], [40.204, -55.51], [39.19, -55.41], [38.176, -55.51],
+        [37.2, -55.806], [36.301, -56.286], [35.513, -56.933], [34.866, -57.721], [34.386, -58.62], [34.09, -59.596], [33.99, -60.61], [34.09, -61.624], [34.386, -62.6],
+        [34.866, -63.499], [35.513, -64.287], [36.301, -64.934], [37.2, -65.414], [38.176, -65.71]
+       ],
+       [
+        [39.19, -38.77], [40.204, -38.67], [41.18, -38.374], [42.079, -37.894], [42.867, -37.247], [43.514, -36.459], [43.994, -35.56], [44.29, -34.584], [44.39, -33.57],
+        [44.29, -32.556], [43.994, -31.58], [43.514, -30.681], [42.867, -29.893], [42.079, -29.246], [41.18, -28.766], [40.204, -28.47], [39.19, -28.37], [38.176, -28.47],
+        [37.2, -28.766], [36.301, -29.246], [35.513, -29.893], [34.866, -30.681], [34.386, -31.58], [34.09, -32.556], [33.99, -33.57], [34.09, -34.584], [34.386, -35.56],
+        [34.866, -36.459], [35.513, -37.247], [36.301, -37.894], [37.2, -38.374], [38.176, -38.67]
+       ],
+       [
+        [-39.17, -7.78], [-38.156, -7.68], [-37.18, -7.384], [-36.281, -6.904], [-35.493, -6.257], [-34.846, -5.469], [-34.366, -4.57], [-34.07, -3.594], [-33.97, -2.58],
+        [-34.07, -1.566], [-34.366, -0.59], [-34.846, 0.309], [-35.493, 1.097], [-36.281, 1.744], [-37.18, 2.224], [-38.156, 2.52], [-39.17, 2.62], [-40.184, 2.52],
+        [-41.16, 2.224], [-42.059, 1.744], [-42.847, 1.097], [-43.494, 0.309], [-43.974, -0.59], [-44.27, -1.566], [-44.37, -2.58], [-44.27, -3.594], [-43.974, -4.57],
+        [-43.494, -5.469], [-42.847, -6.257], [-42.059, -6.904], [-41.16, -7.384], [-40.184, -7.68]
+       ],
+       [
+        [39.2, -7.78], [40.214, -7.68], [41.19, -7.384], [42.089, -6.904], [42.877, -6.257], [43.524, -5.469], [44.004, -4.57], [44.3, -3.594], [44.4, -2.58], [44.3, -1.566],
+        [44.004, -0.59], [43.524, 0.309], [42.877, 1.097], [42.089, 1.744], [41.19, 2.224], [40.214, 2.52], [39.2, 2.62], [38.186, 2.52], [37.21, 2.224], [36.311, 1.744],
+        [35.523, 1.097], [34.876, 0.309], [34.396, -0.59], [34.1, -1.566], [34.0, -2.58], [34.1, -3.594], [34.396, -4.57], [34.876, -5.469], [35.523, -6.257],
+        [36.311, -6.904], [37.21, -7.384], [38.186, -7.68]
+       ],
+       [[-48.1, 15.8], [-30.5, 15.8], [-30.5, 25.2], [-48.1, 25.2]],
+       [[30.3, 15.8], [47.9, 15.8], [47.9, 25.2], [30.3, 25.2]],
+       [[-8.7, 15.8], [8.9, 15.8], [8.9, 25.2], [-8.7, 25.2]],
+       [
+        [-11.63, -27.48], [-10.674, -27.386], [-9.755, -27.107], [-8.908, -26.654], [-8.165, -26.045], [-7.556, -25.302], [-7.103, -24.455], [-6.824, -23.536],
+        [-6.73, -22.58], [-6.824, -21.624], [-7.103, -20.705], [-7.556, -19.858], [-8.165, -19.115], [-8.908, -18.506], [-9.755, -18.053], [-10.674, -17.774],
+        [-11.63, -17.68], [-12.586, -17.774], [-13.505, -18.053], [-14.352, -18.506], [-15.095, -19.115], [-15.704, -19.858], [-16.157, -20.705], [-16.436, -21.624],
+        [-16.53, -22.58], [-16.436, -23.536], [-16.157, -24.455], [-15.704, -25.302], [-15.095, -26.045], [-14.352, -26.654], [-13.505, -27.107], [-12.586, -27.386]
+       ],
+       [
+        [11.5, -27.5], [12.456, -27.406], [13.375, -27.127], [14.222, -26.674], [14.965, -26.065], [15.574, -25.322], [16.027, -24.475], [16.306, -23.556], [16.4, -22.6],
+        [16.306, -21.644], [16.027, -20.725], [15.574, -19.878], [14.965, -19.135], [14.222, -18.526], [13.375, -18.073], [12.456, -17.794], [11.5, -17.7], [10.544, -17.794],
+        [9.625, -18.073], [8.778, -18.526], [8.035, -19.135], [7.426, -19.878], [6.973, -20.725], [6.694, -21.644], [6.6, -22.6], [6.694, -23.556], [6.973, -24.475],
+        [7.426, -25.322], [8.035, -26.065], [8.778, -26.674], [9.625, -27.127], [10.544, -27.406]
+       ],
+       [[-41.42, 39.3], [-37.02, 39.3], [-37.02, 92.7], [-41.42, 92.7]],
+       [[36.98, 39.3], [41.38, 39.3], [41.38, 92.7], [36.98, 92.7]],
+       [[-25.2, 110.32], [24.6, 110.32], [24.6, 114.72], [-25.2, 114.72]]
+      ],
+      "h": 1.75
+     },
+     {
+      "pts": [
+       [-146.55, 3.45], [-146.5, 3.95], [-145.9, 5.1], [-144.75, 5.6], [-132.1, 5.6], [-129.95, 3.45], [-128.9, 3.0], [-128.4, 1.7], [-128.4, 0.0], [-130.25, 0.0],
+       [-132.75, 3.2]
+      ],
+      "d": 120,
+      "turn": 90
+     },
+     {
+      "pts": [[146.55, 3.45], [146.5, 3.95], [145.9, 5.1], [144.75, 5.6], [132.1, 5.6], [129.95, 3.45], [128.9, 3.0], [128.4, 1.7], [128.4, 0.0], [130.25, 0.0], [132.75, 3.2]],
+      "d": 120,
+      "turn": 90
+     }
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#1f1f21",
+   "finish": "fine matt grain",
+   "detail": [
+    "It is seen as a dark band about 2 mm high under the panel along both sides and as the cheek below each end strip.",
+    "Underneath it will have ribs and screw posts as the sister unit has; no picture of the Z1 shows them."
+   ],
+   "references": [
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "band along the left side, step and cheek at the front end",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "UC",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166601677as1nk8407.jpg",
+     "shows": "cheek at the front left corner",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "BSIDE",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040282xrtzxx238.jpg",
+     "shows": "right side",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    },
+    {"source": "X1END", "url": "https://cdn.mos.cms.futurecdn.net/8c1a895684bc96bd6842b8e5577456b3.jpg", "shows": "same shell: band, step and cheek"},
+    {"source": "X1IN", "url": "https://s11234.pcdn.co/wp-content/uploads/2013/10/open-the-controller.jpg", "shows": "same shell from below"}
+   ],
+   "build": ["Slab 120 x 257.4 with the openings.", "Box rib at each end that carries the end strip.", "Ribs and posts underneath if the inside is to be shown."],
+   "unknown": ["thickness of the slab", "ribs and posts underneath"],
+   "used_for": ["case.shell"]
+  },
+  {
+   "id": "end_strip",
+   "name": "Raised end strip, brushed aluminium",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 120.0, "c": "photo", "src": "TOPR", "tol": 0.3, "how": "it sets the scale; the published width"},
+    "d": {"v": 18.2, "c": "photo", "src": "BIG+X1END", "tol": 0.2, "how": "from the outer edge to the dark slit before the panel"},
+    "h": {"v": 3.15, "c": "photo", "src": "BIG+X1SIDE", "tol": 0.2}
+   },
+   "dims": {
+    "flat_y0": {"v": 1.9, "c": "photo", "src": "BIG+X1END", "tol": 0.3, "how": "end of the rounded outer edge"},
+    "flat_y1": {"v": 14.6, "c": "photo", "src": "BIG+X1END", "tol": 0.5, "how": "start of the slope down to the panel: 14.1 on the render, 15.1 on the sister unit"},
+    "foot_of_slope_y": {"v": 17.7, "c": "photo", "src": "BIG+X1END", "tol": 0.4},
+    "lip_h_at_foot": {"v": 0.55, "c": "photo", "src": "BIG+X1END", "tol": 0.2, "how": "edge at the slit, above the panel"},
+    "sheet": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "the edge is not seen anywhere"},
+    "slit_to_panel": {"v": 0.4, "c": "photo", "src": "UC+BIG", "tol": 0.2, "how": "dark slit"}
+   },
+   "profile": {
+    "what": "seen from its end [y from its middle, height], pulled along the width; the outer edge is on the left (rear strip)",
+    "base": "0.05 mm above the glossy panel",
+    "c": "photo",
+    "src": "BIG+X1END",
+    "tol": 0.25,
+    "solids": [
+     {
+      "pts": [
+       [-9.1, 0.45], [-9.1, 1.05], [-8.9, 1.7], [-8.45, 2.5], [-7.85, 2.95], [-7.0, 3.15], [6.0, 3.15], [8.2, 0.95], [9.1, 0.5], [9.1, 0.0], [7.9, 0.45], [5.8, 2.65],
+       [-6.85, 2.65], [-7.9, 2.25], [-8.5, 1.45], [-8.6, 1.0], [-8.6, 0.45]
+      ],
+      "d": 120,
+      "turn": 90
+     }
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "aluminium, black anodised",
+   "colour": "#27282c",
+   "finish": "very fine brushing along the width, satin; the outer edge is polished smooth",
+   "detail": [
+    "The same piece at the rear and, turned round, at the front.",
+    "Rounded outer edge, flat top, 45 degree slope down to a narrow foot, then a dark slit before the glossy panel.",
+    "Printed in light grey: maker sign and product name; leave these zones blank."
+   ],
+   "references": [
+    {
+     "source": "UC",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166601677as1nk8407.jpg",
+     "shows": "front strip and its corner at 13 px per mm",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "outline of the front strip",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {"source": "X1END", "url": "https://cdn.mos.cms.futurecdn.net/8c1a895684bc96bd6842b8e5577456b3.jpg", "shows": "same strip: outline from the rear left corner"},
+    {
+     "source": "UB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166599632rnahtq407.jpg",
+     "shows": "rear strip",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    }
+   ],
+   "build": ["Pull the outline along the width.", "Place it at the rear, and once more turned by 180 degrees at the front."],
+   "unknown": ["thickness of the metal"],
+   "used_for": ["case.strip_rear", "case.strip_front"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover: flat glossy panel",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 120.0, "c": "photo", "src": "TOPR", "tol": 0.3, "how": "it sets the scale; the published width"},
+    "d": {"v": 257.2, "c": "photo", "src": "TOPR+BIG", "tol": 0.4, "how": "between the two dark slits"},
+    "h": {"v": 1.2, "c": "photo", "src": "BIG", "tol": 0.2, "how": "light edge along the left side"},
+    "corner_r": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "looks sharp"}
+   },
+   "dims": {
+    "rear_edge_y": {"v": 18.4, "c": "photo", "src": "TOPR+BIG", "tol": 0.3},
+    "front_edge_y": {"v": 275.6, "c": "photo", "src": "TOPR+BIG", "tol": 0.3},
+    "shaft_hole_dia": {"v": 10.4, "c": "est", "src": null, "tol": 0.8, "how": "covered by the skirt of the knob; dark collar in the gap"}
+   },
+   "look": {"type": "plate"},
+   "material": "clear plastic with black print behind it (est)",
+   "colour": "#0b0c0e",
+   "finish": "piano black, high gloss: it mirrors the knobs",
+   "detail": [
+    "One flat sheet from side to side; the level meters shine through it and cannot be seen when they are off.",
+    "All words, rings and scales are printed white, FX in orange; a dark blue-grey field lies behind the headphone controls.",
+    "On used units it is full of fine scratches."
+   ],
+   "references": [
+    {
+     "source": "TOPR",
+     "url": "https://rvb-img.reverb.com/i/s--Wm21igD1--/quality=medium-high,height=1600,width=1600,fit=contain/hs2cuym7hppbeqacfv2k.jpg",
+     "shows": "outline, openings and print",
+     "found_on": "https://reverb.com/uk/item/97915000-native-instruments-traktor-kontrol-z1-2010s-black"
+    },
+    {
+     "source": "UB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166599632rnahtq407.jpg",
+     "shows": "gloss, print and openings on a real unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "UC",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166601677as1nk8407.jpg",
+     "shows": "its front edge and the crossfader slot enlarged",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "light edge along the left side",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "MPTOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/0a67f14e-2742-40e3-83bb-d28c91c17d7f?rule=ecg_mp_eps$_85.jpg",
+     "shows": "whole panel of a real unit straight from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/mengpanelen/m2478764739-complete-set-native-instruments-traktor"
+    }
+   ],
+   "build": [
+    "Flat sheet 120 x 257.2 x 1.2 mm.",
+    "Cut the three key slots, two round key holes, three fader slots and 13 shaft holes from assembly.json.",
+    "Print on its face; mirror finish."
+   ],
+   "unknown": ["whether the print lies on its face or behind it"],
+   "used_for": ["case.panel"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber pad",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 30.0, "c": "photo", "src": "KBOT+BBOT", "tol": 0.6, "how": "where it meets the floor"},
+    "d": {"v": 22.4, "c": "photo", "src": "KBOT+BBOT", "tol": 0.4, "how": "where it meets the floor"},
+    "h": {"v": 3.5, "c": "photo", "src": "RREAR+X1SIDE", "tol": 0.4, "how": "sole of the pads below the floor they are glued to"}
+   },
+   "dims": {
+    "sole_w": {"v": 29.0, "c": "photo", "src": "KBOT", "tol": 0.4},
+    "sole_d": {"v": 21.6, "c": "photo", "src": "KBOT", "tol": 0.4},
+    "sole_edge_r": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "as on the sister unit"}
+   },
+   "profile": {
+    "what": "rounded block, heights from the desk up",
+    "base": "sole",
+    "c": "photo",
+    "src": "KBOT",
+    "tol": 0.4,
+    "inset": [[1.1, 0], [0.7, 0.2], [0.5, 0.6], [0.4, 1.2], [0, 3.5]]
+   },
+   "look": {"type": "foot"},
+   "material": "foam-like rubber",
+   "colour": "#161617",
+   "finish": "matt with a fine pressed texture",
+   "references": [
+    {
+     "source": "KBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/355e562a8adfbdff6d611f622486cb45.jpg",
+     "shows": "all four from below",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    },
+    {
+     "source": "BBOT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040389wc7lxp238.jpg",
+     "shows": "all four at an angle",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/06/TK_Z1_Rueckseite_L.jpg",
+     "shows": "both rear pads from the rear",
+     "found_on": "https://djtechtools.com/2013/06/10/the-kontrol-z1-a-portable-mixer-for-traktor-dj-pro/"
+    },
+    {
+     "source": "HFRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201255/20250808_120138.jpg",
+     "shows": "both front pads",
+     "found_on": "https://netmall.hardoff.co.jp/product/5393593/"
+    }
+   ],
+   "build": ["Rounded block, lower edges rounded by about 1.2 mm."],
+   "used_for": ["foot.rear_left", "foot.rear_right", "foot.front_left", "foot.front_right"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw, black, cross recess",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 4.9, "c": "photo", "src": "X1UNDER+BBOT", "tol": 0.5, "how": "head in its well, sister unit 4.7 to 5.2"},
+    "h": {"v": 1.9, "c": "est", "src": null, "tol": 0.4, "how": "low round head"}
+   },
+   "dims": {
+    "length": {"v": 10.5, "c": "photo", "src": "X1IN", "tol": 1.5, "how": "sister unit, scaled by the board beside it"},
+    "thread_dia": {"v": 2.6, "c": "est", "src": null, "tol": 0.4, "how": "half the head"}
+   },
+   "profile": {
+    "what": "round head with a cross recess, shank behind it",
+    "c": "photo",
+    "src": "X1IN",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[0, 0], [2.45, 0], [2.45, 0.7], [1.9, 1.5], [1.0, 1.85], [0, 1.9]]},
+     {"box": [2.6, 0.7, 2], "at": [0, 0, 0.9], "cut": true},
+     {"box": [0.7, 2.6, 2], "at": [0, 0, 0.9], "cut": true},
+     {"cyl": [2.6, 10], "at": [0, 0, -10]}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#0f0f10",
+   "finish": "black, cross recess",
+   "references": [
+    {
+     "source": "BBOT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040389wc7lxp238.jpg",
+     "shows": "front pair of heads in their wells",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    },
+    {
+     "source": "KBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/355e562a8adfbdff6d611f622486cb45.jpg",
+     "shows": "all wells",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    },
+    {"source": "X1IN", "url": "https://s11234.pcdn.co/wp-content/uploads/2013/10/open-the-controller.jpg", "shows": "same screws taken out of the sister unit"}
+   ],
+   "build": ["Low round head with a cross recess, deep in its well."],
+   "unknown": ["thread"],
+   "used_for": ["screw.bottom_5", "screw.bottom_6", "screw.bottom_7", "screw.bottom_8"]
+  },
+  {
+   "id": "case_screw_lobe",
+   "name": "Case screw, black, six-lobe recess",
+   "kind": "screw",
+   "count": 4,
+   "size": {"dia": {"v": 4.9, "c": "photo", "src": "ULAB", "tol": 0.6, "how": "head in its well"}, "h": {"v": 1.9, "c": "est", "src": null, "tol": 0.4, "how": "low round head"}},
+   "dims": {
+    "length": {"v": 10.5, "c": "est", "src": null, "tol": 2.0, "how": "as the other case screws"},
+    "thread_dia": {"v": 2.6, "c": "est", "src": null, "tol": 0.4, "how": "half the head"},
+    "recess_dia": {"v": 2.8, "c": "photo", "src": "ULAB", "tol": 0.4, "how": "points of the star"}
+   },
+   "profile": {
+    "what": "round head with a six-lobe recess, shank behind it",
+    "c": "photo",
+    "src": "ULAB",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[0, 0], [2.45, 0], [2.45, 0.7], [1.9, 1.5], [1.0, 1.85], [0, 1.9]]},
+     {"cyl": [0.8, 2], "at": [0.0, 1.0, 0.9], "cut": true},
+     {"cyl": [0.8, 2], "at": [0.866, 0.5, 0.9], "cut": true},
+     {"cyl": [0.8, 2], "at": [0.866, -0.5, 0.9], "cut": true},
+     {"cyl": [0.8, 2], "at": [0.0, -1.0, 0.9], "cut": true},
+     {"cyl": [0.8, 2], "at": [-0.866, -0.5, 0.9], "cut": true},
+     {"cyl": [0.8, 2], "at": [-0.866, 0.5, 0.9], "cut": true},
+     {"cyl": [2.0, 2], "at": [0, 0, 0.9], "cut": true},
+     {"cyl": [2.6, 10], "at": [0, 0, -10]}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#0f0f10",
+   "finish": "black, six-lobe recess",
+   "references": [
+    {
+     "source": "ULAB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166603860ammo2f407.jpg",
+     "shows": "two heads enlarged",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "BBOT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040389wc7lxp238.jpg",
+     "shows": "their wells",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    },
+    {
+     "source": "KBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/355e562a8adfbdff6d611f622486cb45.jpg",
+     "shows": "their wells, second unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    }
+   ],
+   "build": ["Low round head with a six-lobe recess, deep in its well."],
+   "unknown": ["thread", "size of the recess"],
+   "used_for": ["screw.bottom_1", "screw.bottom_2", "screw.bottom_3", "screw.bottom_4"]
+  },
+  {
+   "id": "knob_small",
+   "name": "Small knob cap (GAIN, CUE VOL, CUE MIX)",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 9.7, "c": "photo", "src": "BIG+UB", "tol": 0.2, "how": "body above the skirt"},
+    "skirt_dia": {"v": 13.3, "c": "photo", "src": "BIG+UB+TOPR", "tol": 0.25},
+    "h": {"v": 18.15, "c": "photo", "src": "BIG+UB", "tol": 0.3, "how": "top of the white pointer above the panel; the cap itself 17.7"},
+    "top_dia": {"v": 6.9, "c": "photo", "src": "BIG+TOPR", "tol": 0.3, "how": "flat inside the bevel"}
+   },
+   "dims": {
+    "body_dia_top": {"v": 9.1, "c": "photo", "src": "BIG+TOPR", "tol": 0.2, "how": "at 16.9 mm"},
+    "gap_under_skirt": {"v": 1.3, "c": "photo", "src": "BIG", "tol": 0.3, "how": "dark gap"},
+    "skirt_top": {"v": 3.4, "c": "photo", "src": "BIG", "tol": 0.2, "how": "end of the upright part of the skirt"},
+    "flutes": {"v": 10.0, "c": "photo", "src": "BIG+TOPR", "tol": 0, "how": "counted on the unrolled side"},
+    "flute_w": {"v": 1.35, "c": "photo", "src": "BIG+X1KNOB", "tol": 0.3},
+    "flute_depth": {"v": 0.3, "c": "photo", "src": "BIG+X1KNOB", "tol": 0.15},
+    "pointer_w": {"v": 1.3, "c": "photo", "src": "TOPR+BIG", "tol": 0.15},
+    "pointer_from_centre": {"v": 1.0, "c": "photo", "src": "TOPR+BIG", "tol": 0.3, "how": "rounded inner end"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, 1.3], [6.25, 1.3], [6.5, 1.6], [6.65, 2.4], [6.65, 3.4], [6.4, 3.75], [5.15, 5.1], [4.9, 5.4], [4.85, 6.0], [4.55, 16.9], [4.4, 17.3], [3.45, 17.7], [0, 17.7]],
+    "what": "turned cap with 10 flutes and a pointer rib that points to the rear at the middle position",
+    "base": "glossy panel; the skirt starts 1.3 mm above it",
+    "c": "photo",
+    "src": "BIG+UB+TOPR",
+    "tol": 0.2,
+    "solids": [
+     {
+      "rz": [[0, 1.3], [6.25, 1.3], [6.5, 1.6], [6.65, 2.4], [6.65, 3.4], [6.4, 3.75], [5.15, 5.1], [4.9, 5.4], [4.85, 6.0], [4.55, 16.9], [4.4, 17.3], [3.45, 17.7], [0, 17.7]]
+     },
+     {"cyl": [1.82, 17.7], "at": [0.0, -5.459, 6.2], "axis": [-0.0, 0.028, 1], "cut": true},
+     {"cyl": [1.82, 17.7], "at": [3.209, -4.416, 6.2], "axis": [-0.016, 0.022, 1], "cut": true},
+     {"cyl": [1.82, 17.7], "at": [5.192, -1.687, 6.2], "axis": [-0.026, 0.009, 1], "cut": true},
+     {"cyl": [1.82, 17.7], "at": [5.192, 1.687, 6.2], "axis": [-0.026, -0.009, 1], "cut": true},
+     {"cyl": [1.82, 17.7], "at": [3.209, 4.416, 6.2], "axis": [-0.016, -0.022, 1], "cut": true},
+     {"cyl": [1.82, 17.7], "at": [0.0, 5.459, 6.2], "axis": [-0.0, -0.028, 1], "cut": true},
+     {"cyl": [1.82, 17.7], "at": [-3.209, 4.416, 6.2], "axis": [0.016, -0.022, 1], "cut": true},
+     {"cyl": [1.82, 17.7], "at": [-5.192, 1.687, 6.2], "axis": [0.026, -0.009, 1], "cut": true},
+     {"cyl": [1.82, 17.7], "at": [-5.192, -1.687, 6.2], "axis": [0.026, 0.009, 1], "cut": true},
+     {"cyl": [1.82, 17.7], "at": [-3.209, -4.416, 6.2], "axis": [0.016, 0.022, 1], "cut": true},
+     {
+      "pts": [
+       [-1.0, 17.35], [-1.0, 18.05], [-1.25, 18.15], [-3.45, 18.15], [-4.45, 17.68], [-4.75, 16.95], [-5.07, 6.1], [-5.1, 5.2], [-4.4, 5.2], [-4.15, 16.3], [-3.45, 17.35]
+      ],
+      "d": 1.3,
+      "turn": 90,
+      "colour": "#eceeee"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer fluted rubber", "cap_color": "#26282b", "body_color": "#26282b", "ribs": 10},
+   "material": "plastic with a rubber skin",
+   "colour": "#26282b",
+   "finish": "matt, a little rough; flat top",
+   "detail": [
+    "White pointer: a rib 1.3 mm wide from 1 mm off the centre over the edge and down the side to the skirt.",
+    "The 10 flutes start above the skirt, with round lower ends, and cut into the bevel at the top.",
+    "The skirt is a separate looking band: upright at the bottom, then sloping in."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "the gap of the printed ring allows at most 314"}},
+   "mount": "push fit on the shaft of a potentiometer that stands on the board (as on the sister unit)",
+   "references": [
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "all 13 caps at 8 px per mm",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "UB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166599632rnahtq407.jpg",
+     "shows": "all 13 caps on a real unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "BKNOB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040557ssavis238.jpg",
+     "shows": "caps from the right rear",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    },
+    {
+     "source": "TOPR",
+     "url": "https://rvb-img.reverb.com/i/s--Wm21igD1--/quality=medium-high,height=1600,width=1600,fit=contain/hs2cuym7hppbeqacfv2k.jpg",
+     "shows": "from above",
+     "found_on": "https://reverb.com/uk/item/97915000-native-instruments-traktor-kontrol-z1-2010s-black"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 10 flutes at 36 degree steps.", "Add the white pointer rib."],
+   "unknown": ["bore of the cap"],
+   "used_for": ["channel_a.gain", "channel_b.gain", "headphones.cue_vol", "headphones.cue_mix"]
+  },
+  {
+   "id": "knob_medium",
+   "name": "Medium knob cap (HI, MID, LOW, MAIN)",
+   "kind": "knob",
+   "count": 7,
+   "size": {
+    "dia": {"v": 11.8, "c": "photo", "src": "BIG+UB", "tol": 0.2, "how": "body above the skirt"},
+    "skirt_dia": {"v": 15.4, "c": "photo", "src": "BIG+UB+TOPR", "tol": 0.25},
+    "h": {"v": 21.25, "c": "photo", "src": "BIG+UB", "tol": 0.3, "how": "top of the white pointer above the panel; the cap itself 20.8"},
+    "top_dia": {"v": 8.8, "c": "photo", "src": "BIG+TOPR", "tol": 0.3, "how": "flat inside the bevel"}
+   },
+   "dims": {
+    "body_dia_top": {"v": 11.2, "c": "photo", "src": "BIG+TOPR", "tol": 0.2, "how": "at 20 mm"},
+    "gap_under_skirt": {"v": 1.3, "c": "photo", "src": "BIG", "tol": 0.3, "how": "dark gap"},
+    "skirt_top": {"v": 3.4, "c": "photo", "src": "BIG", "tol": 0.2, "how": "end of the upright part of the skirt"},
+    "flutes": {"v": 12.0, "c": "photo", "src": "BIG+TOPR", "tol": 0, "how": "counted on the unrolled side"},
+    "flute_w": {"v": 1.35, "c": "photo", "src": "BIG+X1KNOB", "tol": 0.3},
+    "flute_depth": {"v": 0.3, "c": "photo", "src": "BIG+X1KNOB", "tol": 0.15},
+    "pointer_w": {"v": 1.3, "c": "photo", "src": "TOPR+BIG", "tol": 0.15},
+    "pointer_from_centre": {"v": 1.0, "c": "photo", "src": "TOPR+BIG", "tol": 0.3, "how": "rounded inner end"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, 1.3], [7.3, 1.3], [7.55, 1.6], [7.7, 2.4], [7.7, 3.4], [7.45, 3.75], [6.2, 5.1], [5.95, 5.4], [5.9, 6.0], [5.6, 20.0], [5.45, 20.4], [4.4, 20.8], [0, 20.8]],
+    "what": "turned cap with 12 flutes and a pointer rib that points to the rear at the middle position",
+    "base": "glossy panel; the skirt starts 1.3 mm above it",
+    "c": "photo",
+    "src": "BIG+UB+TOPR",
+    "tol": 0.2,
+    "solids": [
+     {
+      "rz": [[0, 1.3], [7.3, 1.3], [7.55, 1.6], [7.7, 2.4], [7.7, 3.4], [7.45, 3.75], [6.2, 5.1], [5.95, 5.4], [5.9, 6.0], [5.6, 20.0], [5.45, 20.4], [4.4, 20.8], [0, 20.8]]
+     },
+     {"cyl": [1.82, 20.8], "at": [0.0, -6.509, 6.2], "axis": [-0.0, 0.021, 1], "cut": true},
+     {"cyl": [1.82, 20.8], "at": [3.254, -5.637, 6.2], "axis": [-0.011, 0.019, 1], "cut": true},
+     {"cyl": [1.82, 20.8], "at": [5.637, -3.255, 6.2], "axis": [-0.019, 0.011, 1], "cut": true},
+     {"cyl": [1.82, 20.8], "at": [6.509, -0.0, 6.2], "axis": [-0.021, 0.0, 1], "cut": true},
+     {"cyl": [1.82, 20.8], "at": [5.637, 3.254, 6.2], "axis": [-0.019, -0.011, 1], "cut": true},
+     {"cyl": [1.82, 20.8], "at": [3.254, 5.637, 6.2], "axis": [-0.011, -0.019, 1], "cut": true},
+     {"cyl": [1.82, 20.8], "at": [0.0, 6.509, 6.2], "axis": [-0.0, -0.021, 1], "cut": true},
+     {"cyl": [1.82, 20.8], "at": [-3.255, 5.637, 6.2], "axis": [0.011, -0.019, 1], "cut": true},
+     {"cyl": [1.82, 20.8], "at": [-5.637, 3.255, 6.2], "axis": [0.019, -0.011, 1], "cut": true},
+     {"cyl": [1.82, 20.8], "at": [-6.509, 0.0, 6.2], "axis": [0.021, -0.0, 1], "cut": true},
+     {"cyl": [1.82, 20.8], "at": [-5.637, -3.255, 6.2], "axis": [0.019, 0.011, 1], "cut": true},
+     {"cyl": [1.82, 20.8], "at": [-3.255, -5.637, 6.2], "axis": [0.011, 0.019, 1], "cut": true},
+     {
+      "pts": [[-1.0, 20.45], [-1.0, 21.15], [-1.25, 21.25], [-4.4, 21.25], [-5.5, 20.78], [-5.8, 20.05], [-6.12, 6.1], [-6.15, 5.2], [-5.45, 5.2], [-5.2, 19.4], [-4.4, 20.45]],
+      "d": 1.3,
+      "turn": 90,
+      "colour": "#eceeee"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer fluted rubber", "cap_color": "#26282b", "body_color": "#26282b", "ribs": 12},
+   "material": "plastic with a rubber skin",
+   "colour": "#26282b",
+   "finish": "matt, a little rough; flat top",
+   "detail": [
+    "White pointer: a rib 1.3 mm wide from 1 mm off the centre over the edge and down the side to the skirt.",
+    "The 12 flutes start above the skirt, with round lower ends, and cut into the bevel at the top.",
+    "The skirt is a separate looking band: upright at the bottom, then sloping in.",
+    "All caps but MAIN and the two headphone knobs turn through a click in the middle position (the ring has a gap there)."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "the gap of the printed ring allows at most 314"}},
+   "mount": "push fit on the shaft of a potentiometer that stands on the board (as on the sister unit)",
+   "references": [
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "all 13 caps at 8 px per mm",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "UB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166599632rnahtq407.jpg",
+     "shows": "all 13 caps on a real unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "BKNOB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040557ssavis238.jpg",
+     "shows": "caps from the right rear",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    },
+    {
+     "source": "TOPR",
+     "url": "https://rvb-img.reverb.com/i/s--Wm21igD1--/quality=medium-high,height=1600,width=1600,fit=contain/hs2cuym7hppbeqacfv2k.jpg",
+     "shows": "from above",
+     "found_on": "https://reverb.com/uk/item/97915000-native-instruments-traktor-kontrol-z1-2010s-black"
+    },
+    {
+     "source": "X1KNOB",
+     "url": "https://djworx.com/wp-content/uploads/2020/05/native-instruments-kontrol-x1_5161345122_o-scaled.jpg",
+     "shows": "the like cap of the sister unit enlarged"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 12 flutes at 30 degree steps.", "Add the white pointer rib."],
+   "unknown": ["bore of the cap"],
+   "used_for": ["channel_a.hi", "channel_a.mid", "channel_a.low", "mixer.main", "channel_b.hi", "channel_b.mid", "channel_b.low"]
+  },
+  {
+   "id": "knob_large",
+   "name": "Large knob cap (FILTER)",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 15.7, "c": "photo", "src": "BIG+UB", "tol": 0.2, "how": "body above the skirt"},
+    "skirt_dia": {"v": 19.3, "c": "photo", "src": "BIG+UB+TOPR", "tol": 0.25},
+    "h": {"v": 16.15, "c": "photo", "src": "BIG+UB", "tol": 0.3, "how": "top of the white pointer above the panel; the cap itself 15.7"},
+    "top_dia": {"v": 13.0, "c": "photo", "src": "BIG+TOPR", "tol": 0.3, "how": "flat inside the bevel"}
+   },
+   "dims": {
+    "body_dia_top": {"v": 15.3, "c": "photo", "src": "BIG+TOPR", "tol": 0.2, "how": "at 14.9 mm"},
+    "gap_under_skirt": {"v": 1.3, "c": "photo", "src": "BIG", "tol": 0.3, "how": "dark gap"},
+    "skirt_top": {"v": 3.4, "c": "photo", "src": "BIG", "tol": 0.2, "how": "end of the upright part of the skirt"},
+    "flutes": {"v": 16.0, "c": "photo", "src": "BIG+TOPR", "tol": 0, "how": "counted on the unrolled side"},
+    "flute_w": {"v": 1.35, "c": "photo", "src": "BIG+X1KNOB", "tol": 0.3},
+    "flute_depth": {"v": 0.3, "c": "photo", "src": "BIG+X1KNOB", "tol": 0.15},
+    "pointer_w": {"v": 1.3, "c": "photo", "src": "TOPR+BIG", "tol": 0.15},
+    "pointer_from_centre": {"v": 3.1, "c": "photo", "src": "TOPR+BIG", "tol": 0.3, "how": "rounded inner end"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, 1.3], [9.25, 1.3], [9.5, 1.6], [9.65, 2.4], [9.65, 3.4], [9.4, 3.75], [8.15, 5.1], [7.9, 5.4], [7.85, 6.0], [7.65, 14.9], [7.5, 15.3], [6.5, 15.7], [0, 15.7]],
+    "what": "turned cap with 16 flutes and a pointer rib that points to the rear at the middle position",
+    "base": "glossy panel; the skirt starts 1.3 mm above it",
+    "c": "photo",
+    "src": "BIG+UB+TOPR",
+    "tol": 0.2,
+    "solids": [
+     {
+      "rz": [[0, 1.3], [9.25, 1.3], [9.5, 1.6], [9.65, 2.4], [9.65, 3.4], [9.4, 3.75], [8.15, 5.1], [7.9, 5.4], [7.85, 6.0], [7.65, 14.9], [7.5, 15.3], [6.5, 15.7], [0, 15.7]]
+     },
+     {"cyl": [1.82, 15.7], "at": [0.0, -8.459, 6.2], "axis": [-0.0, 0.022, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [3.237, -7.815, 6.2], "axis": [-0.009, 0.021, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [5.981, -5.981, 6.2], "axis": [-0.016, 0.016, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [7.815, -3.237, 6.2], "axis": [-0.021, 0.009, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [8.459, -0.0, 6.2], "axis": [-0.022, 0.0, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [7.815, 3.237, 6.2], "axis": [-0.021, -0.009, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [5.981, 5.981, 6.2], "axis": [-0.016, -0.016, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [3.237, 7.815, 6.2], "axis": [-0.009, -0.021, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [0.0, 8.459, 6.2], "axis": [-0.0, -0.022, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [-3.237, 7.815, 6.2], "axis": [0.009, -0.021, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [-5.981, 5.981, 6.2], "axis": [0.016, -0.016, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [-7.815, 3.237, 6.2], "axis": [0.021, -0.009, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [-8.459, 0.0, 6.2], "axis": [0.022, -0.0, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [-7.815, -3.237, 6.2], "axis": [0.021, 0.009, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [-5.981, -5.981, 6.2], "axis": [0.016, 0.016, 1], "cut": true},
+     {"cyl": [1.82, 15.7], "at": [-3.237, -7.815, 6.2], "axis": [0.009, 0.021, 1], "cut": true},
+     {
+      "pts": [[-3.1, 15.35], [-3.1, 16.05], [-3.35, 16.15], [-6.5, 16.15], [-7.55, 15.68], [-7.85, 14.95], [-8.07, 6.1], [-8.1, 5.2], [-7.4, 5.2], [-7.25, 14.3], [-6.5, 15.35]],
+      "d": 1.3,
+      "turn": 90,
+      "colour": "#eceeee"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer fluted rubber", "cap_color": "#26282b", "body_color": "#26282b", "ribs": 16},
+   "material": "plastic with a rubber skin",
+   "colour": "#26282b",
+   "finish": "matt, a little rough; flat top",
+   "detail": [
+    "White pointer: a rib 1.3 mm wide from 3.1 mm off the centre over the edge and down the side to the skirt.",
+    "The 16 flutes start above the skirt, with round lower ends, and cut into the bevel at the top.",
+    "The skirt is a separate looking band: upright at the bottom, then sloping in."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "the gap of the printed ring allows at most 314"}},
+   "mount": "push fit on the shaft of a potentiometer that stands on the board (as on the sister unit)",
+   "references": [
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "all 13 caps at 8 px per mm",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "UB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166599632rnahtq407.jpg",
+     "shows": "all 13 caps on a real unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "BKNOB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040557ssavis238.jpg",
+     "shows": "caps from the right rear",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    },
+    {
+     "source": "TOPR",
+     "url": "https://rvb-img.reverb.com/i/s--Wm21igD1--/quality=medium-high,height=1600,width=1600,fit=contain/hs2cuym7hppbeqacfv2k.jpg",
+     "shows": "from above",
+     "found_on": "https://reverb.com/uk/item/97915000-native-instruments-traktor-kontrol-z1-2010s-black"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 16 flutes at 22.5 degree steps.", "Add the white pointer rib."],
+   "unknown": ["bore of the cap"],
+   "used_for": ["channel_a.filter", "channel_b.filter"]
+  },
+  {
+   "id": "knob_collar",
+   "name": "Dark collar under each knob",
+   "kind": "ring",
+   "count": 13,
+   "size": {
+    "dia": {"v": 9.8, "c": "est", "src": null, "tol": 1.0, "how": "only its edge is seen in the gap under the skirt"},
+    "h": {"v": 1.2, "c": "photo", "src": "BIG", "tol": 0.3, "how": "fills the gap under the skirt"}
+   },
+   "dims": {
+    "opening_dia": {"v": 9.2, "c": "est", "src": null, "tol": 0.8, "how": "hole in the panel that it covers"},
+    "bore": {"v": 7.0, "c": "est", "src": null, "tol": 0.6, "how": "round the shaft bearing"}
+   },
+   "profile": {"what": "flat ring", "c": "est", "src": "BIG+X1END", "tol": 0.6, "solids": [{"rz": [[3.5, 0], [4.9, 0], [4.9, 1.05], [4.75, 1.2], [3.5, 1.2], [3.5, 0]]}]},
+   "look": {"type": "ring"},
+   "material": "black plastic or black nut (not to be told from the photos)",
+   "colour": "#0f0f10",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "gap under the caps",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {"source": "X1END", "url": "https://cdn.mos.cms.futurecdn.net/8c1a895684bc96bd6842b8e5577456b3.jpg", "shows": "sister unit: collar in the gap under the first knobs"}
+   ],
+   "build": ["Flat ring on the panel round every shaft."],
+   "unknown": ["true diameter", "what it is made of"],
+   "used_for": [
+    "channel_a.gain_collar",
+    "channel_b.gain_collar",
+    "headphones.cue_vol_collar",
+    "headphones.cue_mix_collar",
+    "channel_a.hi_collar",
+    "channel_a.mid_collar",
+    "channel_a.low_collar",
+    "mixer.main_collar",
+    "channel_b.hi_collar",
+    "channel_b.mid_collar",
+    "channel_b.low_collar",
+    "channel_a.filter_collar",
+    "channel_b.filter_collar"
+   ]
+  },
+  {
+   "id": "key_on",
+   "name": "ON key of the filters",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 16.34, "c": "photo", "src": "TOPR+UB", "tol": 0.15},
+    "d": {"v": 8.06, "c": "photo", "src": "TOPR+UB", "tol": 0.15},
+    "h": {"v": 2.2, "c": "photo", "src": "BIG+UB", "tol": 0.5, "how": "top above the panel"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "TOPR+UB", "tol": 0.3}
+   },
+   "dims": {
+    "opening_w": {"v": 16.9, "c": "photo", "src": "TOPR+UB", "tol": 0.25, "how": "slot in the panel"},
+    "opening_d": {"v": 8.65, "c": "photo", "src": "TOPR+UB", "tol": 0.25, "how": "slot in the panel"},
+    "opening_corner_r": {"v": 1.2, "c": "photo", "src": "UB", "tol": 0.3},
+    "top_edge_r": {"v": 0.45, "c": "photo", "src": "UB", "tol": 0.2},
+    "print_h": {"v": 2.4, "c": "photo", "src": "TOPR+UB", "tol": 0.2, "how": "capital letters"}
+   },
+   "profile": {
+    "what": "rounded cap, its walls go down through the slot",
+    "base": "glossy panel",
+    "c": "photo",
+    "src": "BIG+UB",
+    "tol": 0.4,
+    "inset": [[0, -3.0], [0, 1.75], [0.08, 1.97], [0.24, 2.13], [0.45, 2.2]]
+   },
+   "look": {"type": "button", "style": "lit_full rect", "light": "#1b6dff", "hole": {"w": 16.9, "d": 8.65}, "photo_color": "#e6e2d2", "text_color": "#2e2f31"},
+   "material": "milky translucent plastic",
+   "colour": "#e6e2d2",
+   "finish": "satin; dark letters on top",
+   "detail": ["Off, the key is ivory white; older units turn yellow.", "Dark gap of about 0.3 mm all round."],
+   "light": {"colour": "#1b6dff", "where": "the whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "UB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166599632rnahtq407.jpg",
+     "shows": "both keys, off",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "TOPR",
+     "url": "https://rvb-img.reverb.com/i/s--Wm21igD1--/quality=medium-high,height=1600,width=1600,fit=contain/hs2cuym7hppbeqacfv2k.jpg",
+     "shows": "from above, lit",
+     "found_on": "https://reverb.com/uk/item/97915000-native-instruments-traktor-kontrol-z1-2010s-black"
+    },
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "at an angle, lit",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "LIT",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/06/traktor-kontrol-x1-and-z1.jpg",
+     "shows": "lit in the dark",
+     "found_on": "https://djtechtools.com/2013/06/10/the-kontrol-z1-a-portable-mixer-for-traktor-dj-pro/"
+    }
+   ],
+   "build": ["Rounded box with a soft upper edge.", "Print the word on top.", "Light it from below; the letters stay dark."],
+   "used_for": ["channel_a.filter_on", "channel_b.filter_on"]
+  },
+  {
+   "id": "key_mode",
+   "name": "MODE key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 16.26, "c": "photo", "src": "TOPR+UB", "tol": 0.15},
+    "d": {"v": 8.44, "c": "photo", "src": "TOPR+UB", "tol": 0.2},
+    "h": {"v": 2.2, "c": "photo", "src": "UB+BIG", "tol": 0.6, "how": "1.7 on the real photo, 2.5 on the render"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "UB", "tol": 0.3}
+   },
+   "dims": {
+    "opening_w": {"v": 16.9, "c": "photo", "src": "TOPR+UB", "tol": 0.25, "how": "slot in the panel"},
+    "opening_d": {"v": 9.0, "c": "photo", "src": "TOPR+UB", "tol": 0.25, "how": "slot in the panel"},
+    "opening_corner_r": {"v": 1.2, "c": "photo", "src": "UB", "tol": 0.3},
+    "black_top_w": {"v": 15.0, "c": "photo", "src": "UB", "tol": 0.3, "how": "dark print on the top, a light frame stays round it"},
+    "black_top_d": {"v": 7.0, "c": "photo", "src": "UB", "tol": 0.3},
+    "print_h": {"v": 2.9, "c": "photo", "src": "TOPR", "tol": 0.2, "how": "capital letters"}
+   },
+   "profile": {
+    "what": "rounded cap with a dark print on its top that leaves a light frame and light letters",
+    "base": "glossy panel",
+    "c": "photo",
+    "src": "UB+BIG",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -3.0], [0, 1.75], [0.08, 1.97], [0.24, 2.13], [0.45, 2.2]], "w": 16.26, "d": 8.44, "r": 1.0},
+     {"box": [15.0, 7.0, 0.03], "r": 0.6, "at": [0, 0, 2.2], "colour": "#2f3236"}
+    ]
+   },
+   "look": {"type": "button", "style": "lit_legend rect", "light": "#e8f0f4", "hole": {"w": 16.9, "d": 9.0}, "text_color": "#d7dadb"},
+   "material": "milky translucent plastic, dark grey print on top",
+   "colour": "#cfd2cd",
+   "finish": "satin",
+   "detail": ["Its upright sides are the same milky plastic as the ON keys and show as a light edge."],
+   "light": {"colour": "#e8f0f4", "where": "letters and the thin frame round the dark top"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "UB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166599632rnahtq407.jpg",
+     "shows": "real key, off",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "TOPR",
+     "url": "https://rvb-img.reverb.com/i/s--Wm21igD1--/quality=medium-high,height=1600,width=1600,fit=contain/hs2cuym7hppbeqacfv2k.jpg",
+     "shows": "from above",
+     "found_on": "https://reverb.com/uk/item/97915000-native-instruments-traktor-kontrol-z1-2010s-black"
+    },
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "at an angle",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "KTOP",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/6d66e32f12758e81a14002849ca0f674.jpg",
+     "shows": "real unit from above",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    }
+   ],
+   "build": ["Rounded box with a soft upper edge.", "Dark field on its top, a light frame of about 0.6 mm stays.", "Light letters."],
+   "used_for": ["mixer.mode"]
+  },
+  {
+   "id": "key_cue",
+   "name": "Round headphone cue key (A, B)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 7.86, "c": "photo", "src": "UB+TOPR", "tol": 0.1, "how": "outer rim"},
+    "h": {"v": 1.4, "c": "photo", "src": "UB", "tol": 0.4, "how": "three real photos solved together"}
+   },
+   "dims": {
+    "top_dia": {"v": 6.24, "c": "photo", "src": "UB+TOPR", "tol": 0.1, "how": "light field on top"},
+    "rim_h": {"v": 1.03, "c": "photo", "src": "UB+BIG", "tol": 0.2, "how": "edge of the rim above the panel"},
+    "opening_dia": {"v": 8.8, "c": "photo", "src": "UB+TOPR", "tol": 0.15, "how": "hole in the panel"},
+    "print_h": {"v": 2.6, "c": "photo", "src": "TOPR", "tol": 0.2, "how": "capital letter"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, -3.0], [3.93, -3.0], [3.93, 0.8], [3.8, 1.03], [3.2, 1.2], [3.05, 1.4], [0, 1.4]],
+    "what": "low round cap with a slightly raised light field",
+    "base": "glossy panel",
+    "c": "photo",
+    "src": "UB+TOPR",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "lit_full round", "light": "#1b6dff", "hole_dia": 8.8, "photo_color": "#c9cdd2", "text_color": "#2e2f31"},
+   "material": "milky translucent plastic",
+   "colour": "#c9cdd2",
+   "finish": "satin; dark letter on top; grey ring round the light field",
+   "light": {"colour": "#1b6dff", "where": "the light field on top"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "UB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166599632rnahtq407.jpg",
+     "shows": "both keys, off",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "TOPR",
+     "url": "https://rvb-img.reverb.com/i/s--Wm21igD1--/quality=medium-high,height=1600,width=1600,fit=contain/hs2cuym7hppbeqacfv2k.jpg",
+     "shows": "from above, lit",
+     "found_on": "https://reverb.com/uk/item/97915000-native-instruments-traktor-kontrol-z1-2010s-black"
+    },
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "at an angle, lit",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "BKNOB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040557ssavis238.jpg",
+     "shows": "from the right rear",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    }
+   ],
+   "build": ["Revolve the outline.", "Dark letter on the light field.", "Light it from below."],
+   "used_for": ["headphones.cue_a", "headphones.cue_b"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap, the same on both channel faders and the crossfader",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 20.2, "c": "photo", "src": "TOPR+BIG", "tol": 0.2, "how": "at its foot"},
+     "d": {"v": 11.5, "c": "photo", "src": "TOPR+BIG", "tol": 0.4, "how": "at its foot"},
+     "h": {"v": 16.0, "c": "photo", "src": "BIG", "tol": 0.3, "how": "top above the panel"},
+     "color": "#1b1c1f",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#e9ecec"
+    }
+   },
+   "dims": {
+    "gap_under_cap": {"v": 1.3, "c": "photo", "src": "BIG", "tol": 0.3},
+    "top_w": {"v": 19.4, "c": "photo", "src": "BIG+TOPR", "tol": 0.2},
+    "shoulder_d": {"v": 9.0, "c": "photo", "src": "BIG+TOPR", "tol": 0.5, "how": "between the upper edges"},
+    "top_flat_d": {"v": 6.4, "c": "photo", "src": "BIG", "tol": 0.6, "how": "flat between the round edges"},
+    "line_w": {"v": 1.38, "c": "photo", "src": "TOPR+BIG", "tol": 0.1, "how": "white line over the top and down both ends"}
+   },
+   "profile": {
+    "what": "cap seen from the front and from the side; own x = its long side",
+    "base": "glossy panel; it hangs 1.3 mm above it",
+    "c": "photo",
+    "src": "BIG+TOPR",
+    "tol": 0.3,
+    "solids": [
+     {
+      "pts": [[-10.1, 1.3], [-10.1, 3.0], [-9.72, 15.3], [-9.45, 15.85], [-9.2, 16.0], [9.2, 16.0], [9.45, 15.85], [9.72, 15.3], [10.1, 3.0], [10.1, 1.3]],
+      "d": 12,
+      "within": {
+       "side": [
+        [-5.6, 1.3], [-5.85, 3.2], [-5.6, 7.3], [-4.8, 11.0], [-4.5, 14.2], [-4.25, 15.3], [-3.2, 16.0], [3.2, 16.0], [4.25, 15.3], [4.5, 14.2], [4.8, 11.0], [5.6, 7.3],
+        [5.85, 3.2], [5.6, 1.3]
+       ],
+       "w": 21
+      }
+     },
+     {
+      "pts": [[-10.135, 1.3], [-10.135, 3.0], [-9.754, 15.33], [-9.483, 15.88], [-9.232, 16.03], [9.232, 16.03], [9.483, 15.88], [9.754, 15.33], [10.135, 3.0], [10.135, 1.3]],
+      "d": 1.38,
+      "colour": "#e9ecec"
+     }
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic with a satin skin (est), white inlay or print",
+   "colour": "#1b1c1f",
+   "finish": "satin black, sides brighter at a low angle; white line",
+   "detail": ["Its long sides curve in toward the top.", "The white line runs over the top and down both short ends."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "photo", "src": "TOPR", "tol": 1.0, "how": "between the end bars of the scale"}},
+   "mount": "pushed on the lever of the slide potentiometer",
+   "references": [
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "three caps at 8 px per mm",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "BFAD",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040338gjeiro238.jpg",
+     "shows": "real caps close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    },
+    {
+     "source": "TOPR",
+     "url": "https://rvb-img.reverb.com/i/s--Wm21igD1--/quality=medium-high,height=1600,width=1600,fit=contain/hs2cuym7hppbeqacfv2k.jpg",
+     "shows": "from above",
+     "found_on": "https://reverb.com/uk/item/97915000-native-instruments-traktor-kontrol-z1-2010s-black"
+    },
+    {
+     "source": "MFADER",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/traktor_kontrol_z1_manual_english_1119.pdf",
+     "shows": "all three faders",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-kontrol-z1/",
+     "pdf_page": 29
+    },
+    {
+     "source": "KTOP",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/6d66e32f12758e81a14002849ca0f674.jpg",
+     "shows": "real unit from above",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    }
+   ],
+   "build": ["Block from the two outlines.", "Round the upper edges.", "White line over the top and both ends.", "It hangs 1.3 mm above the panel."],
+   "unknown": ["whether it is hollow below"],
+   "used_for": ["channel_a.fader", "channel_b.fader", "mixer.crossfader"]
+  },
+  {
+   "id": "fader_dust_strip",
+   "name": "Dark strip seen in a fader slot",
+   "kind": "fader_slot",
+   "count": 3,
+   "size": {
+    "w": {"v": 4.2, "c": "est", "src": null, "tol": 0.8, "how": "a little wider than the slot"},
+    "d": {"v": 53.0, "c": "est", "src": null, "tol": 2.0, "how": "a little longer than the slot"},
+    "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "thin strip"}
+   },
+   "dims": {"slit_w": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "dark middle line"}},
+   "profile": {
+    "what": "flat strip with a dark slit in the middle",
+    "c": "est",
+    "src": "BIG+UC",
+    "tol": 0.8,
+    "solids": [{"box": [4.2, 53.0, 0.4], "colour": "#17181a"}, {"box": [0.9, 52.0, 0.02], "at": [0, 0, 0.4], "colour": "#050506"}]
+   },
+   "look": {"type": "fader_slot"},
+   "material": "felt, foil or the top of the slide potentiometer (est)",
+   "colour": "#17181a",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "seen in all three slots",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "UC",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166601677as1nk8407.jpg",
+     "shows": "left end of the crossfader slot enlarged",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "TOPR",
+     "url": "https://rvb-img.reverb.com/i/s--Wm21igD1--/quality=medium-high,height=1600,width=1600,fit=contain/hs2cuym7hppbeqacfv2k.jpg",
+     "shows": "slots from above",
+     "found_on": "https://reverb.com/uk/item/97915000-native-instruments-traktor-kontrol-z1-2010s-black"
+    }
+   ],
+   "build": ["Flat dark strip under the panel in every slot."],
+   "unknown": ["what it is and its outer size"],
+   "used_for": ["channel_a.fader_strip", "channel_b.fader_strip", "mixer.crossfader_strip"]
+  },
+  {
+   "id": "meter_light_blue",
+   "name": "Level meter light, blue",
+   "kind": "light",
+   "count": 10,
+   "size": {
+    "w": {"v": 1.15, "c": "photo", "src": "TOPR+BIG", "tol": 0.08},
+    "d": {"v": 4.97, "c": "photo", "src": "TOPR+BIG", "tol": 0.08},
+    "h": {"v": 0.02, "c": "est", "src": null, "tol": 0.02, "how": "a window in the print; the panel is flat there"}
+   },
+   "dims": {"pitch": {"v": 6.52, "c": "photo", "src": "TOPR", "tol": 0.03, "how": "mean of 12 steps"}},
+   "profile": {
+    "what": "small upright bar that shines through the panel",
+    "c": "photo",
+    "src": "TOPR+BIG",
+    "tol": 0.1,
+    "solids": [{"box": [1.15, 4.97, 0.02], "colour": "#00b4ff", "glow": 1.0}]
+   },
+   "look": {"type": "lamp", "style": "rect"},
+   "material": "window in the black print, lamp below it",
+   "colour": "#00b4ff",
+   "finish": "flat, part of the glossy panel; black when off",
+   "light": {"colour": "#00b4ff", "where": "whole bar"},
+   "references": [
+    {
+     "source": "TOPR",
+     "url": "https://rvb-img.reverb.com/i/s--Wm21igD1--/quality=medium-high,height=1600,width=1600,fit=contain/hs2cuym7hppbeqacfv2k.jpg",
+     "shows": "both columns lit",
+     "found_on": "https://reverb.com/uk/item/97915000-native-instruments-traktor-kontrol-z1-2010s-black"
+    },
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "at an angle, lit",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "LIT",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/06/traktor-kontrol-x1-and-z1.jpg",
+     "shows": "real unit lit in the dark",
+     "found_on": "https://djtechtools.com/2013/06/10/the-kontrol-z1-a-portable-mixer-for-traktor-dj-pro/"
+    },
+    {
+     "source": "MFADER",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/traktor_kontrol_z1_manual_english_1119.pdf",
+     "shows": "numbers beside them",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-kontrol-z1/",
+     "pdf_page": 29
+    }
+   ],
+   "build": ["Flat bar level with the panel, emissive.", "Black like the panel when it is off."],
+   "used_for": [
+    "channel_a.level_3",
+    "channel_a.level_4",
+    "channel_a.level_5",
+    "channel_a.level_6",
+    "channel_a.level_7",
+    "channel_b.level_3",
+    "channel_b.level_4",
+    "channel_b.level_5",
+    "channel_b.level_6",
+    "channel_b.level_7"
+   ]
+  },
+  {
+   "id": "meter_light_amber",
+   "name": "Level meter light, amber",
+   "kind": "light",
+   "count": 4,
+   "size": {
+    "w": {"v": 1.15, "c": "photo", "src": "TOPR+BIG", "tol": 0.08},
+    "d": {"v": 4.97, "c": "photo", "src": "TOPR+BIG", "tol": 0.08},
+    "h": {"v": 0.02, "c": "est", "src": null, "tol": 0.02, "how": "a window in the print; the panel is flat there"}
+   },
+   "dims": {"pitch": {"v": 6.52, "c": "photo", "src": "TOPR", "tol": 0.03, "how": "mean of 12 steps"}},
+   "profile": {
+    "what": "small upright bar that shines through the panel",
+    "c": "photo",
+    "src": "TOPR+BIG",
+    "tol": 0.1,
+    "solids": [{"box": [1.15, 4.97, 0.02], "colour": "#ffb000", "glow": 1.0}]
+   },
+   "look": {"type": "lamp", "style": "rect"},
+   "material": "window in the black print, lamp below it",
+   "colour": "#ffb000",
+   "finish": "flat, part of the glossy panel; black when off",
+   "light": {"colour": "#ffb000", "where": "whole bar"},
+   "references": [
+    {
+     "source": "TOPR",
+     "url": "https://rvb-img.reverb.com/i/s--Wm21igD1--/quality=medium-high,height=1600,width=1600,fit=contain/hs2cuym7hppbeqacfv2k.jpg",
+     "shows": "both columns lit",
+     "found_on": "https://reverb.com/uk/item/97915000-native-instruments-traktor-kontrol-z1-2010s-black"
+    },
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "at an angle, lit",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "LIT",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/06/traktor-kontrol-x1-and-z1.jpg",
+     "shows": "real unit lit in the dark",
+     "found_on": "https://djtechtools.com/2013/06/10/the-kontrol-z1-a-portable-mixer-for-traktor-dj-pro/"
+    },
+    {
+     "source": "MFADER",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/traktor_kontrol_z1_manual_english_1119.pdf",
+     "shows": "numbers beside them",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-kontrol-z1/",
+     "pdf_page": 29
+    }
+   ],
+   "build": ["Flat bar level with the panel, emissive.", "Black like the panel when it is off."],
+   "used_for": ["channel_a.level_1", "channel_a.level_2", "channel_b.level_1", "channel_b.level_2"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "Power input, 15 V",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.0, "c": "photo", "src": "RREAR+HREAR", "tol": 0.2, "how": "face of the black block"},
+    "hgt": {"v": 10.9, "c": "photo", "src": "RREAR+HREAR", "tol": 0.2, "how": "face of the black block"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.3, "c": "photo", "src": "RREAR+HREAR", "tol": 0.2},
+    "pin_dia": {"v": 2.1, "c": "photo", "src": "RREAR", "tol": 0.2},
+    "hole_above_middle": {"v": 1.25, "c": "photo", "src": "RREAR", "tol": 0.3, "how": "the hole sits in the upper half"},
+    "behind_wall": {"v": 0.8, "c": "est", "src": null, "tol": 0.6, "how": "its face lies a little inside the opening on the real photos"},
+    "body_depth": {"v": 13.7, "c": "est", "src": null, "tol": 0.8, "how": "standard part dc_jack_pcb_5_5x2_1"}
+   },
+   "profile": {
+    "what": "black block with a round hole and a centre pin",
+    "c": "photo",
+    "src": "RREAR+HREAR",
+    "tol": 0.3,
+    "solids": [
+     {"box": [9.0, 10.9, 13.7], "r": 0.4, "at": [0, 0, -13.7]},
+     {"cyl": [6.3, 11.7], "at": [-0.3, -1.25, -11.7], "cut": true},
+     {"cyl": [2.1, 10.9], "at": [-0.3, -1.25, -11.7], "colour": "#c4c6c9", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic housing, metal pin",
+   "colour": "#131314",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "HREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201255/20250808_120149.jpg",
+     "shows": "real rear wall",
+     "found_on": "https://netmall.hardoff.co.jp/product/5393593/"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/06/TK_Z1_Rueckseite_L.jpg",
+     "shows": "straight on",
+     "found_on": "https://djtechtools.com/2013/06/10/the-kontrol-z1-a-portable-mixer-for-traktor-dj-pro/"
+    },
+    {
+     "source": "MPOWER",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/traktor_kontrol_z1_manual_english_1119.pdf",
+     "shows": "manual: the socket and its supply",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-kontrol-z1/",
+     "pdf_page": 21
+    },
+    {
+     "source": "KREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/45fc9ab37f2d69137e3cf553f11bde51.jpg",
+     "shows": "second real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    },
+    {
+     "source": "EREAR",
+     "url": "https://rvb-img.reverb.com/i/s--JPSr1Zo2--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/0c57e027-aa02-433c-8843-c0c6c69e6224.jpeg",
+     "shows": "third real unit",
+     "found_on": "https://reverb.com/uk/item/96395641-native-instruments-traktor-kontrol-z1-2010s-black"
+    }
+   ],
+   "build": ["Block with a round hole and a pin.", "Stand it just behind the wall."],
+   "unknown": ["how far it lies behind the wall"],
+   "standard_part": "dc_jack_pcb_5_5x2_1",
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.05, "c": "photo", "src": "RREAR+HREAR", "tol": 0.2, "how": "metal front"},
+    "hgt": {"v": 10.8, "c": "photo", "src": "RREAR+HREAR", "tol": 0.2, "how": "metal front"}
+   },
+   "dims": {
+    "behind_wall": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "as on the sister unit"},
+    "body_depth": {"v": 16.4, "c": "est", "src": null, "tol": 0.4, "how": "standard part usb_b_receptacle"},
+    "mouth_w": {"v": 8.45, "c": "est", "src": null, "tol": 0.1, "how": "USB standard"},
+    "mouth_h": {"v": 7.78, "c": "est", "src": null, "tol": 0.1, "how": "USB standard"}
+   },
+   "profile": {
+    "what": "metal clad block with the usual mouth and tongue",
+    "c": "photo",
+    "src": "RREAR+HREAR",
+    "tol": 0.3,
+    "solids": [
+     {"box": [12.05, 10.8, 16.4], "r": 0.4, "at": [0, 0, -16.4]},
+     {"xy": [[-4.2, 3.89], [4.2, 3.89], [4.2, -2.26], [2.6, -3.89], [-2.6, -3.89], [-4.2, -2.26]], "h": 9, "at": [0, 0, -8.88], "cut": true},
+     {"box": [8.4, 7.7, 0.3], "at": [0, 0, -8.88], "colour": "#d9480f"},
+     {"box": [5.6, 3.2, 8.4], "at": [0, -0.8, -8.88], "colour": "#ff6a1e"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b orange"},
+   "material": "tinned steel shell, orange plastic inside",
+   "colour": "#b9b6ae",
+   "finish": "dull metal frame round an orange mouth; upper corners of the mouth cut at 45 degrees",
+   "references": [
+    {
+     "source": "HREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201255/20250808_120149.jpg",
+     "shows": "real rear wall",
+     "found_on": "https://netmall.hardoff.co.jp/product/5393593/"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/06/TK_Z1_Rueckseite_L.jpg",
+     "shows": "straight on",
+     "found_on": "https://djtechtools.com/2013/06/10/the-kontrol-z1-a-portable-mixer-for-traktor-dj-pro/"
+    },
+    {
+     "source": "KREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/45fc9ab37f2d69137e3cf553f11bde51.jpg",
+     "shows": "second real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    },
+    {
+     "source": "MREAR",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/traktor_kontrol_z1_manual_english_1119.pdf",
+     "shows": "manual",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-kontrol-z1/",
+     "pdf_page": 20
+    }
+   ],
+   "build": ["Block with the mouth cut in, orange tongue set back.", "Stand it 0.8 mm behind the wall."],
+   "standard_part": "usb_b_receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red (output 2, right)",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 8.3, "c": "photo", "src": "HREAR+KREAR", "tol": 0.3, "how": "nickel barrel"}},
+   "dims": {
+    "insert_dia": {"v": 6.9, "c": "photo", "src": "HREAR+RREAR", "tol": 0.3, "how": "coloured plastic"},
+    "pin_hole_dia": {"v": 3.2, "c": "photo", "src": "RREAR+HREAR", "tol": 0.2},
+    "recess_dia": {"v": 13.4, "c": "photo", "src": "RREAR+HREAR", "tol": 0.4, "how": "round opening in the wall"},
+    "barrel_end": {"v": -0.7, "c": "photo", "src": "HREAR", "tol": 0.4, "how": "behind the outer face of the wall: its middle is seen higher than the middle of the opening from above"},
+    "barrel_length": {"v": 9.0, "c": "est", "src": null, "tol": 1.0, "how": "usual length of the barrel"}
+   },
+   "profile": {
+    "what": "metal barrel with a coloured insert and a dark hole, sunk in a round opening",
+    "c": "photo",
+    "src": "HREAR+RREAR",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[1.6, -9.0], [3.45, -9.0], [3.45, -1.1], [2.6, -1.4], [1.6, -1.8], [1.6, -9.0]], "colour": "#c4202c"},
+     {"rz": [[3.45, -9.0], [4.15, -9.0], [4.15, -1.0], [3.9, -0.7], [3.45, -0.7], [3.45, -9.0]], "metal": true, "colour": "#b9bbbe"},
+     {"cyl": [3.2, 0.3], "at": [0, 0, -8.5], "colour": "#070708"},
+     {"rz": [[4.15, -9.4], [7.6, -9.4], [7.6, -3.1], [6.7, -3.1], [6.7, -9.0], [4.15, -9.0], [4.15, -9.4]], "colour": "#0c0c0d"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "nickel plated barrel, red plastic insert",
+   "colour": "#b9bbbe",
+   "finish": "bright metal ring round a coloured insert",
+   "references": [
+    {
+     "source": "HREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201255/20250808_120149.jpg",
+     "shows": "real rear wall, both sockets",
+     "found_on": "https://netmall.hardoff.co.jp/product/5393593/"
+    },
+    {
+     "source": "KREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/45fc9ab37f2d69137e3cf553f11bde51.jpg",
+     "shows": "second real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    },
+    {
+     "source": "EREAR",
+     "url": "https://rvb-img.reverb.com/i/s--JPSr1Zo2--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/0c57e027-aa02-433c-8843-c0c6c69e6224.jpeg",
+     "shows": "third real unit",
+     "found_on": "https://reverb.com/uk/item/96395641-native-instruments-traktor-kontrol-z1-2010s-black"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/06/TK_Z1_Rueckseite_L.jpg",
+     "shows": "straight on; this render has red and white swapped",
+     "found_on": "https://djtechtools.com/2013/06/10/the-kontrol-z1-a-portable-mixer-for-traktor-dj-pro/"
+    },
+    {
+     "source": "MMAIN",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/traktor_kontrol_z1_manual_english_1119.pdf",
+     "shows": "manual: both outputs enlarged",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-kontrol-z1/",
+     "pdf_page": 22
+    }
+   ],
+   "build": ["Barrel, insert and hole.", "Sink it in the round opening of the wall, its end 0.7 mm inside; the opening is a black well."],
+   "standard_part": "rca_jack_pcb_single_kycon_klpx",
+   "used_for": ["rear.main_out_2"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white (output 1, left)",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 8.3, "c": "photo", "src": "HREAR+KREAR", "tol": 0.3, "how": "nickel barrel"}},
+   "dims": {
+    "insert_dia": {"v": 6.9, "c": "photo", "src": "HREAR+RREAR", "tol": 0.3, "how": "coloured plastic"},
+    "pin_hole_dia": {"v": 3.2, "c": "photo", "src": "RREAR+HREAR", "tol": 0.2},
+    "recess_dia": {"v": 13.4, "c": "photo", "src": "RREAR+HREAR", "tol": 0.4, "how": "round opening in the wall"},
+    "barrel_end": {"v": -0.7, "c": "photo", "src": "HREAR", "tol": 0.4, "how": "behind the outer face of the wall: its middle is seen higher than the middle of the opening from above"},
+    "barrel_length": {"v": 9.0, "c": "est", "src": null, "tol": 1.0, "how": "usual length of the barrel"}
+   },
+   "profile": {
+    "what": "metal barrel with a coloured insert and a dark hole, sunk in a round opening",
+    "c": "photo",
+    "src": "HREAR+RREAR",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[1.6, -9.0], [3.45, -9.0], [3.45, -1.1], [2.6, -1.4], [1.6, -1.8], [1.6, -9.0]], "colour": "#e8e9ea"},
+     {"rz": [[3.45, -9.0], [4.15, -9.0], [4.15, -1.0], [3.9, -0.7], [3.45, -0.7], [3.45, -9.0]], "metal": true, "colour": "#b9bbbe"},
+     {"cyl": [3.2, 0.3], "at": [0, 0, -8.5], "colour": "#070708"},
+     {"rz": [[4.15, -9.4], [7.6, -9.4], [7.6, -3.1], [6.7, -3.1], [6.7, -9.0], [4.15, -9.0], [4.15, -9.4]], "colour": "#0c0c0d"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel plated barrel, white plastic insert",
+   "colour": "#b9bbbe",
+   "finish": "bright metal ring round a coloured insert",
+   "references": [
+    {
+     "source": "HREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201255/20250808_120149.jpg",
+     "shows": "real rear wall, both sockets",
+     "found_on": "https://netmall.hardoff.co.jp/product/5393593/"
+    },
+    {
+     "source": "KREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/45fc9ab37f2d69137e3cf553f11bde51.jpg",
+     "shows": "second real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    },
+    {
+     "source": "EREAR",
+     "url": "https://rvb-img.reverb.com/i/s--JPSr1Zo2--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/0c57e027-aa02-433c-8843-c0c6c69e6224.jpeg",
+     "shows": "third real unit",
+     "found_on": "https://reverb.com/uk/item/96395641-native-instruments-traktor-kontrol-z1-2010s-black"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/06/TK_Z1_Rueckseite_L.jpg",
+     "shows": "straight on; this render has red and white swapped",
+     "found_on": "https://djtechtools.com/2013/06/10/the-kontrol-z1-a-portable-mixer-for-traktor-dj-pro/"
+    },
+    {
+     "source": "MMAIN",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/traktor_kontrol_z1_manual_english_1119.pdf",
+     "shows": "manual: both outputs enlarged",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-kontrol-z1/",
+     "pdf_page": 22
+    }
+   ],
+   "build": ["Barrel, insert and hole.", "Sink it in the round opening of the wall, its end 0.7 mm inside; the opening is a black well."],
+   "standard_part": "rca_jack_pcb_single_kycon_klpx",
+   "used_for": ["rear.main_out_1"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Lock slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {"w": {"v": 8.1, "c": "photo", "src": "RREAR+HREAR", "tol": 0.3}, "hgt": {"v": 3.6, "c": "photo", "src": "RREAR+HREAR", "tol": 0.2}},
+   "dims": {"depth_seen": {"v": 3.0, "c": "est", "src": null, "tol": 1.0, "how": "black inside"}},
+   "profile": {
+    "what": "dark floor inside the opening of the rear wall",
+    "c": "photo",
+    "src": "RREAR+HREAR",
+    "tol": 0.3,
+    "solids": [{"box": [8.1, 3.6, 0.4], "r": 0.2, "at": [0, 0, -3.4]}]
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the plastic wall",
+   "colour": "#050506",
+   "finish": "black inside",
+   "references": [
+    {
+     "source": "HREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201255/20250808_120149.jpg",
+     "shows": "real rear wall",
+     "found_on": "https://netmall.hardoff.co.jp/product/5393593/"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/06/TK_Z1_Rueckseite_L.jpg",
+     "shows": "straight on",
+     "found_on": "https://djtechtools.com/2013/06/10/the-kontrol-z1-a-portable-mixer-for-traktor-dj-pro/"
+    },
+    {
+     "source": "KREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/45fc9ab37f2d69137e3cf553f11bde51.jpg",
+     "shows": "second real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    }
+   ],
+   "build": ["Cut the opening into the rear wall (lower_tub), close it 3 mm inside with a black floor."],
+   "unknown": ["whether a metal plate lies behind it"],
+   "standard_part": "kensington_slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "phones_jack",
+   "name": "Headphone socket, 3.5 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 6.3, "c": "photo", "src": "RFRONT+HFRONT", "tol": 0.2, "how": "ring"}},
+   "dims": {
+    "bore": {"v": 3.6, "c": "photo", "src": "RFRONT+HFRONT", "tol": 0.3, "how": "3.8 to 3.9 on the render, 3.5 mm plug (manual)"},
+    "recess_dia": {"v": 11.0, "c": "photo", "src": "RFRONT+HFRONT", "tol": 0.3, "how": "round opening in the wall"},
+    "ring_end": {"v": -2.05, "c": "photo", "src": "BIG+HFRONT+FCOR", "tol": 0.25, "how": "end of the ring behind the outer face of the wall: three pictures give 2.05, 2.05 and 2.06"}
+   },
+   "profile": {
+    "what": "bright ring with a bore, sunk in a round opening",
+    "c": "photo",
+    "src": "HFRONT+RFRONT+BIG",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[1.8, -9.0], [3.15, -9.0], [3.15, -2.25], [2.95, -2.05], [1.95, -2.05], [1.8, -2.25], [1.8, -9.0]], "metal": true, "colour": "#c4c6c9"},
+     {"cyl": [3.6, 0.3], "at": [0, 0, -8.8], "colour": "#050506"},
+     {"rz": [[3.15, -4.4], [6.4, -4.4], [6.4, -3.1], [5.5, -3.1], [5.5, -2.6], [3.15, -2.6], [3.15, -4.4]], "colour": "#0c0c0d"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "nickel plated ring, black plastic round it",
+   "colour": "#c4c6c9",
+   "finish": "bright metal ring; the maker's renders show it black",
+   "references": [
+    {
+     "source": "HFRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201255/20250808_120138.jpg",
+     "shows": "real front wall: bright ring",
+     "found_on": "https://netmall.hardoff.co.jp/product/5393593/"
+    },
+    {
+     "source": "KFRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/97ef6f58d2a3679bf09921cf7dc1383f.jpg",
+     "shows": "second real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    },
+    {
+     "source": "FCOR",
+     "url": "https://rvb-img.reverb.com/i/s--lXwXeNFw--/quality=medium-low,height=400,width=400,fit=cover,gravity=bottom/d9f292ad-4205-4a3e-945e-521223364973.jpeg",
+     "shows": "third real unit",
+     "found_on": "https://reverb.com/item/97100489-native-instruments-traktor-kontrol-z1-complete-w-box-accessories"
+    },
+    {
+     "source": "RFRONT",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/06/TK_Z1_Vorderseite_L.jpg",
+     "shows": "straight on",
+     "found_on": "https://djtechtools.com/2013/06/10/the-kontrol-z1-a-portable-mixer-for-traktor-dj-pro/"
+    },
+    {
+     "source": "MFRONT",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/traktor_kontrol_z1_manual_english_1119.pdf",
+     "shows": "manual",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-kontrol-z1/",
+     "pdf_page": 23
+    },
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "at an angle, 8 px per mm",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    }
+   ],
+   "build": ["Ring with a bore, 2 mm inside the wall.", "Sink it in the round opening of the front wall."],
+   "standard_part": "jack_3_5_plain_samesky_sj1_353",
+   "used_for": ["front.phones"]
+  },
+  {
+   "id": "type_label",
+   "name": "Black type label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 96.7, "c": "photo", "src": "ULAB+KBOT", "tol": 0.8},
+    "d": {"v": 45.7, "c": "photo", "src": "ULAB+KBOT", "tol": 0.8},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "film label"}
+   },
+   "dims": {"corner_r": {"v": 0.8, "c": "photo", "src": "ULAB", "tol": 0.3}},
+   "look": {"type": "label"},
+   "material": "black film label, white print",
+   "colour": "#0d0d0e",
+   "finish": "satin, bright cut edge",
+   "printed": {
+    "read": "upright with the rear edge of the unit up; places are x to the right and y down from the label's upper left corner, mm, +- 0.3",
+    "brand_zones": [[9.8, 2.8, 43.3, 8.0], [8.8, 27.8, 15.1, 32.8]],
+    "words": [
+     {"text": "Model: Traktor Kontrol Z1", "at": [14.0, 10.0, 40.4, 12.3]},
+     {"text": "Designed and engineered by", "at": [12.2, 15.0, 40.4, 17.3]},
+     {"text": "NATIVE INSTRUMENTS in Germany.", "at": [9.6, 18.1, 43.1, 20.3]},
+     {"text": "Manufactured in China.", "at": [15.1, 21.4, 38.2, 23.6]},
+     {"text": "This device complies with Part 15 of the FCC rules. Operation is subject to the following two conditions:", "at": [2.8, 37.2, 71.2, 38.7]},
+     {"text": "(1) This device may not cause harmful interference, and (2) this device must accept any interference received,", "at": [2.8, 39.5, 75.9, 41.0]},
+     {"text": "including interference that may cause undesired operation.", "at": [2.8, 41.8, 41.9, 43.4]}
+    ],
+    "lines": [{"what": "upright line", "at": [18.0, 26.7, 18.5, 33.8]}],
+    "signs": [
+     {"sign": "CE", "at": [21.2, 27.8, 28.0, 32.7]},
+     {"sign": "FCC", "at": [30.2, 27.8, 37.0, 32.6]},
+     {"sign": "crossed out bin with a bar below", "at": [38.9, 27.0, 43.9, 34.3]}
+    ]
+   },
+   "references": [
+    {
+     "source": "ULAB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166603860ammo2f407.jpg",
+     "shows": "enlarged, all words",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "KBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/355e562a8adfbdff6d611f622486cb45.jpg",
+     "shows": "place and size",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    },
+    {
+     "source": "BLAB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040445cflyvw238.jpg",
+     "shows": "second real unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    }
+   ],
+   "build": ["Flat black label with white print; leave the maker's sign and lettering blank."],
+   "used_for": ["label.type"]
+  },
+  {
+   "id": "serial_label",
+   "name": "White label with the hardware serial number",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 42.2, "c": "photo", "src": "ULAB", "tol": 0.5},
+    "d": {"v": 16.7, "c": "photo", "src": "ULAB", "tol": 0.5},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "paper label"}
+   },
+   "dims": {"corner_r": {"v": 1.0, "c": "photo", "src": "ULAB", "tol": 0.3}},
+   "profile": {
+    "what": "flat label",
+    "c": "photo",
+    "src": "ULAB",
+    "tol": 0.5,
+    "solids": [
+     {"box": [42.2, 16.7, 0.1], "r": 1.0},
+     {"box": [0.25, 3.6, 0.03], "at": [-18.6, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.85, 3.6, 0.03], "at": [-17.61, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.65, 3.6, 0.03], "at": [-16.62, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.45, 3.6, 0.03], "at": [-15.63, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.25, 3.6, 0.03], "at": [-14.64, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.85, 3.6, 0.03], "at": [-13.65, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.65, 3.6, 0.03], "at": [-12.66, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.45, 3.6, 0.03], "at": [-11.67, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.25, 3.6, 0.03], "at": [-10.68, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.85, 3.6, 0.03], "at": [-9.69, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.65, 3.6, 0.03], "at": [-8.7, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.45, 3.6, 0.03], "at": [-7.71, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.25, 3.6, 0.03], "at": [-6.72, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.85, 3.6, 0.03], "at": [-5.73, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.65, 3.6, 0.03], "at": [-4.74, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.45, 3.6, 0.03], "at": [-3.75, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.25, 3.6, 0.03], "at": [-2.76, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.85, 3.6, 0.03], "at": [-1.77, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.65, 3.6, 0.03], "at": [-0.78, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.45, 3.6, 0.03], "at": [0.21, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.25, 3.6, 0.03], "at": [1.2, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.85, 3.6, 0.03], "at": [2.19, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.65, 3.6, 0.03], "at": [3.18, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.45, 3.6, 0.03], "at": [4.17, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.25, 3.6, 0.03], "at": [5.16, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.85, 3.6, 0.03], "at": [6.15, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.65, 3.6, 0.03], "at": [7.14, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.45, 3.6, 0.03], "at": [8.13, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.25, 3.6, 0.03], "at": [9.12, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.85, 3.6, 0.03], "at": [10.11, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.65, 3.6, 0.03], "at": [11.1, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.45, 3.6, 0.03], "at": [12.09, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.25, 3.6, 0.03], "at": [13.08, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.85, 3.6, 0.03], "at": [14.07, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.65, 3.6, 0.03], "at": [15.06, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.45, 3.6, 0.03], "at": [16.05, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.25, 3.6, 0.03], "at": [17.04, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.85, 3.6, 0.03], "at": [18.03, 5.35, 0.1], "colour": "#141414"},
+     {"box": [0.65, 3.6, 0.03], "at": [19.02, 5.35, 0.1], "colour": "#141414"}
+    ]
+   },
+   "look": {"type": "label"},
+   "material": "white paper label",
+   "colour": "#efefec",
+   "finish": "satin",
+   "printed": {
+    "read": "as the type label",
+    "words": [
+     {"text": "TRAKTOR KONTROL Z1 HW", "at": [1.9, 1.5, 30.4, 3.8]},
+     {"text": "Hardware Serial:", "at": [1.8, 5.0, 19.7, 7.3]},
+     {"text": "five groups of five figures", "at": [1.2, 9.6, 37.5, 11.3]}
+    ],
+    "what": "bar code at [1.1, 12.2, 40.3, 15.8]; every unit has its own number, use a made-up one"
+   },
+   "references": [
+    {
+     "source": "ULAB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166603860ammo2f407.jpg",
+     "shows": "enlarged",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "BLAB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040445cflyvw238.jpg",
+     "shows": "second real unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    },
+    {
+     "source": "KBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/355e562a8adfbdff6d611f622486cb45.jpg",
+     "shows": "place",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    }
+   ],
+   "build": ["Flat label with a bar code and a made-up number."],
+   "used_for": ["label.serial"]
+  },
+  {
+   "id": "device_id_label",
+   "name": "White label with the device ID",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 42.4, "c": "photo", "src": "ULAB", "tol": 0.5},
+    "d": {"v": 12.8, "c": "photo", "src": "ULAB", "tol": 0.5},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "paper label"}
+   },
+   "dims": {"corner_r": {"v": 1.0, "c": "photo", "src": "ULAB", "tol": 0.3}},
+   "profile": {
+    "what": "flat label",
+    "c": "photo",
+    "src": "ULAB",
+    "tol": 0.5,
+    "solids": [
+     {"box": [42.4, 12.8, 0.1], "r": 1.0},
+     {"box": [0.25, 5.9, 0.03], "at": [-19.0, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.45, 5.9, 0.03], "at": [-18.06, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.65, 5.9, 0.03], "at": [-17.12, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.85, 5.9, 0.03], "at": [-16.18, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.25, 5.9, 0.03], "at": [-15.24, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.45, 5.9, 0.03], "at": [-14.3, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.65, 5.9, 0.03], "at": [-13.36, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.85, 5.9, 0.03], "at": [-12.42, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.25, 5.9, 0.03], "at": [-11.48, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.45, 5.9, 0.03], "at": [-10.54, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.65, 5.9, 0.03], "at": [-9.6, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.85, 5.9, 0.03], "at": [-8.66, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.25, 5.9, 0.03], "at": [-7.72, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.45, 5.9, 0.03], "at": [-6.78, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.65, 5.9, 0.03], "at": [-5.84, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.85, 5.9, 0.03], "at": [-4.9, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.25, 5.9, 0.03], "at": [-3.96, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.45, 5.9, 0.03], "at": [-3.02, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.65, 5.9, 0.03], "at": [-2.08, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.85, 5.9, 0.03], "at": [-1.14, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.25, 5.9, 0.03], "at": [-0.2, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.45, 5.9, 0.03], "at": [0.74, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.65, 5.9, 0.03], "at": [1.68, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.85, 5.9, 0.03], "at": [2.62, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.25, 5.9, 0.03], "at": [3.56, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.45, 5.9, 0.03], "at": [4.5, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.65, 5.9, 0.03], "at": [5.44, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.85, 5.9, 0.03], "at": [6.38, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.25, 5.9, 0.03], "at": [7.32, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.45, 5.9, 0.03], "at": [8.26, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.65, 5.9, 0.03], "at": [9.2, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.85, 5.9, 0.03], "at": [10.14, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.25, 5.9, 0.03], "at": [11.08, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.45, 5.9, 0.03], "at": [12.02, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.65, 5.9, 0.03], "at": [12.96, 1.75, 0.1], "colour": "#141414"},
+     {"box": [0.85, 5.9, 0.03], "at": [13.9, 1.75, 0.1], "colour": "#141414"}
+    ]
+   },
+   "look": {"type": "label"},
+   "material": "white paper label",
+   "colour": "#efefec",
+   "finish": "satin",
+   "printed": {
+    "read": "as the type label",
+    "words": [{"text": "Device ID", "at": [31.6, 2.0, 39.7, 3.8]}],
+    "what": "a line of letters and figures at [2.0, 2.1, 21.9, 3.7], bar code at [1.8, 5.2, 35.6, 11.1]; every unit has its own number, use a made-up one"
+   },
+   "references": [
+    {
+     "source": "ULAB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166603860ammo2f407.jpg",
+     "shows": "enlarged",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "BLAB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040445cflyvw238.jpg",
+     "shows": "second real unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    },
+    {
+     "source": "KBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/355e562a8adfbdff6d611f622486cb45.jpg",
+     "shows": "place",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    }
+   ],
+   "build": ["Flat label with a bar code and a made-up number."],
+   "used_for": ["label.device_id"]
+  },
+  {
+   "id": "seal",
+   "name": "Round seal over one screw",
+   "kind": "label",
+   "count": 1,
+   "size": {"dia": {"v": 18.0, "c": "photo", "src": "BBOT+KBOT", "tol": 1.5}, "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "film seal"}},
+   "profile": {"what": "flat round label", "c": "photo", "src": "KBOT", "tol": 1.0, "solids": [{"cyl": [18.0, 0.1]}]},
+   "look": {"type": "label"},
+   "material": "black film seal, white print and a thin white edge line",
+   "colour": "#101011",
+   "finish": "satin",
+   "printed": {"what": "three lines in white: WARRANTY VOID / IF SEAL IS / BROKEN", "words": ["WARRANTY VOID", "IF SEAL IS", "BROKEN"]},
+   "references": [
+    {
+     "source": "KBOT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/355e562a8adfbdff6d611f622486cb45.jpg",
+     "shows": "place, size, print",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    },
+    {
+     "source": "BBOT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040389wc7lxp238.jpg",
+     "shows": "second real unit, pierced: the screw well under it shows",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    }
+   ],
+   "build": ["Flat round label over the screw well at x 40, y 98."],
+   "used_for": ["label.seal"]
+  },
+  {
+   "id": "main_board",
+   "name": "Main board",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 109.2, "c": "est", "src": null, "tol": 2.0, "how": "sister unit X1: the board fills the same tub"},
+    "d": {"v": 280.0, "c": "est", "src": null, "tol": 4, "how": "sister unit X1, same tub"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.1, "how": "usual board"}
+   },
+   "dims": {"top_below_panel": {"v": 14.8, "c": "est", "src": null, "tol": 0.8, "how": "the USB socket stands on it, its middle lies 9.0 below the panel"}},
+   "look": {"type": "other"},
+   "material": "circuit board",
+   "colour": "#1f6b3a",
+   "finish": "satin lacquer (colour as on the sister unit)",
+   "references": [
+    {"source": "X1IN", "url": "https://s11234.pcdn.co/wp-content/uploads/2013/10/open-the-controller.jpg", "shows": "sister unit opened: same tub, its board"},
+    {
+     "source": "HREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201255/20250808_120149.jpg",
+     "shows": "the sockets that stand on it",
+     "found_on": "https://netmall.hardoff.co.jp/product/5393593/"
+    }
+   ],
+   "build": ["Flat plate, only needed when the unit is shown open."],
+   "unknown": ["everything: no picture of an opened Z1 was found"],
+   "used_for": ["inside.board"]
+  },
+  {
+   "id": "knob_pot",
+   "name": "Potentiometer under each knob",
+   "kind": "other",
+   "count": 13,
+   "size": {
+    "w": {"v": 11.7, "c": "est", "src": null, "tol": 1.0, "how": "sister unit X1"},
+    "d": {"v": 12.0, "c": "est", "src": null, "tol": 1.0, "how": "standard part pot_alps_rk09k"},
+    "h": {"v": 28.0, "c": "est", "src": null, "tol": 3, "how": "from the board to the end of the shaft inside the cap"}
+   },
+   "dims": {
+    "shaft_dia": {"v": 6.0, "c": "est", "src": null, "tol": 0.1, "how": "standard part pot_alps_rk09k"},
+    "housing_h": {"v": 6.8, "c": "est", "src": null, "tol": 0.8, "how": "standard part pot_alps_rk09k"}
+   },
+   "profile": {
+    "what": "housing, bearing and D shaft",
+    "c": "est",
+    "src": "X1IN",
+    "tol": 1.5,
+    "solids": [
+     {"box": [11.7, 12.0, 6.8], "r": 0.6, "colour": "#d8d79a"},
+     {"cyl": [9.2, 1.4], "at": [0, 0, 6.8], "colour": "#a9abae", "metal": true},
+     {"cyl": [6.0, 17.0], "at": [0, 0, 8.2], "colour": "#151516"},
+     {"box": [6.4, 2, 6], "at": [0, 2.5, 19.5], "cut": true}
+    ]
+   },
+   "look": {"type": "other"},
+   "material": "metal and plastic housing, plastic shaft",
+   "colour": "#d8d79a",
+   "finish": "as made",
+   "references": [
+    {"source": "X1IN", "url": "https://s11234.pcdn.co/wp-content/uploads/2013/10/open-the-controller.jpg", "shows": "eight of them in the sister unit"},
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "the caps they carry",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    }
+   ],
+   "build": ["Hidden under the cap; only for an open view."],
+   "unknown": ["maker and exact height"],
+   "standard_part": "pot_alps_rk09k",
+   "used_for": [
+    "inside.pot_gain_a",
+    "inside.pot_gain_b",
+    "inside.pot_cue_vol",
+    "inside.pot_cue_mix",
+    "inside.pot_hi_a",
+    "inside.pot_mid_a",
+    "inside.pot_low_a",
+    "inside.pot_main",
+    "inside.pot_hi_b",
+    "inside.pot_mid_b",
+    "inside.pot_low_b",
+    "inside.pot_filter_a",
+    "inside.pot_filter_b"
+   ]
+  },
+  {
+   "id": "slide_pot",
+   "name": "Slide potentiometer under each fader",
+   "kind": "other",
+   "count": 3,
+   "size": {
+    "w": {"v": 9.0, "c": "est", "src": null, "tol": 1.0, "how": "standard part, 45 mm travel (Bourns PTA45 class)"},
+    "d": {"v": 60.0, "c": "est", "src": null, "tol": 1.5, "how": "standard part, 45 mm travel (Bourns PTA45 class)"},
+    "h": {"v": 6.5, "c": "est", "src": null, "tol": 1.0, "how": "usual height of the housing"}
+   },
+   "dims": {"travel": {"v": 45.0, "c": "photo", "src": "TOPR", "tol": 1.0, "how": "between the end bars of the scale"}},
+   "profile": {
+    "what": "metal housing with a slot",
+    "c": "est",
+    "src": "TOPR",
+    "tol": 3,
+    "solids": [{"box": [9.0, 60.0, 6.5], "r": 0.4, "colour": "#a9abae", "metal": true}, {"box": [1.6, 48.0, 1.0], "at": [0, 0, 5.6], "cut": true}]
+   },
+   "look": {"type": "other"},
+   "material": "steel housing",
+   "colour": "#a9abae",
+   "finish": "as made",
+   "references": [
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "slots and caps it belongs to",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "BFAD",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040338gjeiro238.jpg",
+     "shows": "real faders",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    }
+   ],
+   "build": ["Hidden under the panel."],
+   "unknown": ["maker and exact size"],
+   "standard_part": "fader_bourns_pta",
+   "used_for": ["inside.slide_a", "inside.slide_b", "inside.slide_x"]
+  },
+  {
+   "id": "fader_lever",
+   "name": "Lever between slide potentiometer and cap",
+   "kind": "lever",
+   "count": 3,
+   "size": {
+    "w": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "usual flat lever"},
+    "d": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual flat lever"},
+    "h": {"v": 14.0, "c": "est", "src": null, "tol": 4, "how": "from the slide potentiometer up into the cap"}
+   },
+   "profile": {"what": "flat metal strip", "c": "est", "src": "BIG", "tol": 1.5, "solids": [{"box": [1.2, 4.0, 14.0]}]},
+   "look": {"type": "lever"},
+   "material": "steel",
+   "colour": "#8d9094",
+   "finish": "bare metal",
+   "references": [
+    {
+     "source": "BIG",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2013/06/09150444/NI_Traktor_Kontrol_Z1.png",
+     "shows": "dark gap under the caps where it runs",
+     "found_on": "https://www.digitaldjtips.com/traktor-kontrol-z1/"
+    },
+    {
+     "source": "BFAD",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040338gjeiro238.jpg",
+     "shows": "real faders",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    }
+   ],
+   "build": ["Hidden by the cap; it moves with it."],
+   "unknown": ["size: the cap hides it"],
+   "used_for": ["channel_a.fader_lever", "channel_b.fader_lever", "mixer.crossfader_lever"]
+  },
+  {
+   "id": "key_switch",
+   "name": "Tact switch under each key",
+   "kind": "other",
+   "count": 5,
+   "size": {
+    "w": {"v": 6.0, "c": "est", "src": null, "tol": 0.5, "how": "standard part tact_alps_skhh_6mm"},
+    "d": {"v": 6.0, "c": "est", "src": null, "tol": 0.5, "how": "standard part tact_alps_skhh_6mm"},
+    "h": {"v": 9.5, "c": "est", "src": null, "tol": 2.5, "how": "it must reach the hollow of the key"}
+   },
+   "profile": {
+    "what": "housing and round stem",
+    "c": "est",
+    "src": "X1IN",
+    "tol": 2.5,
+    "solids": [{"box": [6.0, 6.0, 3.5], "r": 0.2, "colour": "#c9cbce", "metal": true}, {"cyl": [3.5, 6.0], "at": [0, 0, 3.5], "colour": "#141415"}]
+   },
+   "look": {"type": "other"},
+   "material": "steel cover, black plastic stem",
+   "colour": "#c9cbce",
+   "finish": "as made",
+   "references": [
+    {"source": "X1IN", "url": "https://s11234.pcdn.co/wp-content/uploads/2013/10/open-the-controller.jpg", "shows": "switches of the sister unit"},
+    {
+     "source": "UB",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166599632rnahtq407.jpg",
+     "shows": "the keys they belong to",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    }
+   ],
+   "build": ["Hidden; only for an open view."],
+   "unknown": ["maker, exact height"],
+   "standard_part": "tact_alps_skhh_6mm",
+   "used_for": ["inside.switch_on_a", "inside.switch_cue_a", "inside.switch_on_b", "inside.switch_cue_b", "inside.switch_mode"]
+  },
+  {
+   "id": "power_supply",
+   "name": "Power supply 15 V, 1.2 A with changeable plug",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 45.0, "c": "est", "src": null, "tol": 10, "how": "beside the plugs of known size"},
+    "d": {"v": 78.0, "c": "est", "src": null, "tol": 12, "how": "beside the plugs of known size"},
+    "h": {"v": 32.0, "c": "est", "src": null, "tol": 10, "how": "beside the plugs of known size"}
+   },
+   "profile": {"what": "plug-in block", "c": "est", "src": "KPSU+HPSU", "tol": 10, "solids": [{"box": [45, 78, 32], "r": 6, "bevel": 3}]},
+   "look": {"type": "other"},
+   "material": "black plastic",
+   "colour": "#161617",
+   "finish": "satin",
+   "detail": ["Several plug adapters for different countries lie in the box."],
+   "references": [
+    {
+     "source": "KPSU",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/aea77b0095a269a2302982c61a63b835.jpg",
+     "shows": "power supply, plug adapters, cable",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    },
+    {
+     "source": "HPSU",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201255/20250808_131737.jpg",
+     "shows": "second real unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/5393593/"
+    },
+    {
+     "source": "UACC",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17979166607981js3mt4407.jpg",
+     "shows": "third real unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/b1257256908"
+    },
+    {
+     "source": "MPOWER",
+     "url": "https://docs.native-instruments.com/pdf-guides/traktor/traktor_kontrol_z1_manual_english_1119.pdf",
+     "shows": "manual: 15 V, 1.2 A",
+     "found_on": "https://www.native-instruments.com/en/products/traktor/dj-controllers/traktor-kontrol-z1/",
+     "pdf_page": 21
+    }
+   ],
+   "build": ["Loose accessory: left off in the normal view."],
+   "unknown": ["exact size"],
+   "used_for": ["loose.power_supply"]
+  },
+  {
+   "id": "usb_cable",
+   "name": "USB cable, type A to type B",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "dia": {"v": 4.6, "c": "est", "src": null, "tol": 0.6, "how": "as the cable of the sister unit"},
+    "h": {"v": 1500.0, "c": "est", "src": null, "tol": 400, "how": "usual length; not stated"}
+   },
+   "dims": {
+    "plug_a_w": {"v": 12.0, "c": "est", "src": null, "tol": 0.1, "how": "USB standard, metal part"},
+    "plug_b_w": {"v": 8.0, "c": "est", "src": null, "tol": 0.1, "how": "USB standard, metal part"}
+   },
+   "profile": {
+    "what": "short piece of the cable with the plug that goes into the unit",
+    "c": "est",
+    "src": "HPAPER",
+    "tol": 2,
+    "solids": [{"cyl": [4.6, 60]}, {"box": [11.5, 10.5, 27], "r": 1.5, "at": [0, 0, 60]}, {"box": [8.0, 7.3, 11.5], "r": 0.6, "at": [0, 0, 87], "colour": "#c4c6c9", "metal": true}]
+   },
+   "look": {"type": "cable"},
+   "material": "black PVC",
+   "colour": "#141415",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "HPAPER",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201255/20250808_131632.jpg",
+     "shows": "cable with the papers",
+     "found_on": "https://netmall.hardoff.co.jp/product/5393593/"
+    },
+    {
+     "source": "KPSU",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/aea77b0095a269a2302982c61a63b835.jpg",
+     "shows": "cable beside the power supply",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    }
+   ],
+   "build": ["Loose accessory: left off in the normal view."],
+   "unknown": ["length"],
+   "used_for": ["loose.usb_cable"]
+  },
+  {
+   "id": "bag",
+   "name": "Bag that also serves as a stand",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 152.0, "c": "est", "src": null, "tol": 8, "how": "same bag as for the sister unit X1"},
+    "d": {"v": 325.0, "c": "est", "src": null, "tol": 10, "how": "same bag as for the sister unit X1"},
+    "h": {"v": 62.0, "c": "est", "src": null, "tol": 12, "how": "two halves together"}
+   },
+   "look": {"type": "other"},
+   "material": "black woven nylon over a stiff shell, felt lining",
+   "colour": "#141415",
+   "finish": "woven",
+   "detail": ["The unit stands on its hard half at the height of a DJ mixer.", "Maker's sign and product name are printed on it: leave them blank."],
+   "references": [
+    {
+     "source": "BSET",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040231dzhoub238.jpg",
+     "shows": "unit with stand and bag",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    },
+    {
+     "source": "KBAG",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101085/2156c714a56d04e048956c468cf9773b.jpg",
+     "shows": "bag",
+     "found_on": "https://netmall.hardoff.co.jp/product/5239611/"
+    },
+    {
+     "source": "BSET2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/7de6382445c8cadbafff19b8883f389af7a51da0aa3ada61fc787b9ce4c3e8ff/i-img640x480-17946391040503c9kj43238.jpg",
+     "shows": "stand and bag, second view",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1252306272"
+    }
+   ],
+   "build": ["Sold separately: left off in the normal view."],
+   "unknown": ["exact size"],
+   "used_for": ["loose.bag"]
+  }
+ ]
+}

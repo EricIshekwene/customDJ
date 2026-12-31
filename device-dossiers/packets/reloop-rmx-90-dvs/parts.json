@@ -1,0 +1,3966 @@
+{
+ "schema": "parts/2.0",
+ "id": "reloop-rmx-90-dvs",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "top_cover",
+   "name": "Top plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 322.0, "c": "drw", "src": "TOP+TOP80", "tol": 0.2, "how": "top plate, left to right edge"},
+    "d": {"v": 372.2, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "top plate, rear to front edge"},
+    "h": {"v": 3.05, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "edge of the top plate"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.5, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "corner"},
+    "edge_round": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "a thin light line runs along the upper edge in FR and DSPP"},
+    "overhang": {"v": 1.0, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "left end of the case"}
+   },
+   "look": {"type": "plate"},
+   "material": "metal plate, painted",
+   "colour": "#161617",
+   "finish": "deep black, faintly metallic, very fine grain, silk-screened",
+   "detail": [
+    "Stands out 1.0 to 1.1 mm over the case on all four sides.",
+    "All openings have plain square edges that catch the light as thin bright lines (levers, meters, AUX sockets, crossfader plate).",
+    "The effect section at the right is printed mid grey, from y 187 to 368."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "outline, openings, printing",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "a real unit, switched off",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_FR.jpg",
+     "shows": "front edge",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_PP.jpg",
+     "shows": "edge and overhang at the front right",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": [
+    "Cut the plate, corner radius 3.5 mm, break the edges by 0.3 mm.",
+    "Cut one opening for every control (see opening and slot in assembly.json).",
+    "Print the grey field first, then white, light grey and light blue."
+   ],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "knob_white",
+   "name": "Small knob, white ring",
+   "kind": "knob",
+   "count": 17,
+   "size": {
+    "dia": {"v": 13.9, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "body at the bottom"},
+    "skirt_dia": {"v": 15.9, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "ring at the foot"},
+    "h": {"v": 18.1, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "to the top of the pointer rib"}
+   },
+   "dims": {
+    "top_dia": {"v": 10.88, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "body just under the upper edge"},
+    "flat_top_dia": {"v": 9.8, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "flat top"},
+    "top_h": {"v": 17.65, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "flat top above the panel"},
+    "flute_count": 11,
+    "flute_w": {"v": 1.83, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "groove at the surface"},
+    "flute_deep": {"v": 0.5, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "groove"},
+    "flute_from": {"v": 1.2, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "round lower end of the grooves"},
+    "pointer_w": {"v": 1.65, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "rib"},
+    "pointer_from_r": {"v": 2.7, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "inner end on the top"},
+    "pointer_rises": {"v": 0.45, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "above the flat top"},
+    "ring_top": {"v": 0.6, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "upper edge of the ring"},
+    "collar_dia": {"v": 13.8, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "under the ring"},
+    "collar_h": {"v": 0.05, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "free height under the ring"},
+    "opening_dia": {"v": 17.0, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "hole in the plate"},
+    "shaft_hole_dia": {"v": 6.0, "c": "est", "src": null, "tol": 0.3, "how": "D-shaped hole of the caps in KNOBS, usual 6 mm shaft"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [[0.0, 0.5], [6.95, 0.5], [6.85, 2.0], [6.41, 6.0], [6.09, 10.0], [5.72, 14.0], [5.44, 17.14], [5.29, 17.45], [4.9, 17.65], [0.0, 17.65]],
+      "colour": "#141415"
+     },
+     {"cyl": [2.174, 19.0], "at": [3.714, -6.433, 1.2], "axis": [-0.045, 0.079, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [6.433, -3.714, 1.2], "axis": [-0.079, 0.045, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [7.428, -0.0, 1.2], "axis": [-0.091, 0.0, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [6.433, 3.714, 1.2], "axis": [-0.079, -0.045, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [3.714, 6.433, 1.2], "axis": [-0.045, -0.079, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [0.0, 7.428, 1.2], "axis": [-0.0, -0.091, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [-3.714, 6.433, 1.2], "axis": [0.045, -0.079, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [-6.433, 3.714, 1.2], "axis": [0.079, -0.045, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [-7.428, 0.0, 1.2], "axis": [0.091, -0.0, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [-6.433, -3.714, 1.2], "axis": [0.079, 0.045, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [-3.714, -6.433, 1.2], "axis": [0.045, 0.079, 1.0], "cut": true},
+     {"rz": [[6.4, 0.05], [7.95, 0.05], [7.95, 0.2], [6.95, 0.6], [6.4, 0.6], [6.4, 0.05]], "colour": "#ededee"},
+     {
+      "pts": [[-7.45, 0.3], [-7.3, 0.65], [-5.86, 17.2], [-5.5, 17.85], [-5.0, 18.1], [-2.9, 18.1], [-2.7, 17.9], [-2.7, 17.2], [-5.0, 17.2], [-6.5, 0.3]],
+      "d": 1.65,
+      "turn": 90,
+      "colour": "#ededee"
+     }
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "FRONT_D+WALL80+CAD44",
+    "tol": 0.1
+   },
+   "look": {"type": "knob", "style": "pointer ring white", "body_color": "#141415", "cap_color": "#141415", "ring_color": "#ededee", "pointer_color": "#ededee"},
+   "material": "plastic, soft-touch black; ring and pointer white",
+   "colour": "#141415",
+   "finish": "matt",
+   "detail": [
+    "11 round flutes, 30 degrees apart, none under the pointer; their lower ends are round.",
+    "Pointer rib 1.65 wide, runs from the top over the edge down to the ring.",
+    "Used for HIGH, MID and LOW of channels and microphones, CUE EQ, CUE MIX and MST BAL."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP+TOP80", "tol": 2, "how": "scale dots from -150 to +150 degrees"}},
+   "mount": "push fit on the potentiometer shaft (D-shaped)",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "plan at double resolution",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    },
+    {
+     "source": "CAD44",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/4/3/243591_Reloop_IM.pdf",
+     "shows": "the same knob in the maker's CAD, true outline",
+     "pdf_page": 2
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/1/231175_Reloop_PP.jpg",
+     "shows": "the knob on its own: side, flutes, underside",
+     "found_on": "https://www.reloop.com/reloop-knob-cap-set-white"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_PP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "EQPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_extensive_options.jpg",
+     "shows": "from above, close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 11 leaning flutes with round lower ends.", "Add the ring and the pointer rib, round their edges by 0.3 mm."],
+   "unknown": ["length of the shaft"],
+   "used_for": [
+    "channel_1.high",
+    "channel_1.mid",
+    "channel_1.low",
+    "channel_2.high",
+    "channel_2.mid",
+    "channel_2.low",
+    "channel_3.high",
+    "channel_3.mid",
+    "channel_3.low",
+    "channel_4.high",
+    "channel_4.mid",
+    "channel_4.low",
+    "mic.high",
+    "mic.low",
+    "headphones.cue_eq",
+    "headphones.cue_mix",
+    "master.balance"
+   ]
+  },
+  {
+   "id": "knob_grey",
+   "name": "Small knob, grey ring",
+   "kind": "knob",
+   "count": 9,
+   "size": {
+    "dia": {"v": 13.9, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "body at the bottom"},
+    "skirt_dia": {"v": 15.9, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "ring at the foot"},
+    "h": {"v": 18.1, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "to the top of the pointer rib"}
+   },
+   "dims": {
+    "top_dia": {"v": 10.88, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "body just under the upper edge"},
+    "flat_top_dia": {"v": 9.8, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "flat top"},
+    "top_h": {"v": 17.65, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "flat top above the panel"},
+    "flute_count": 11,
+    "flute_w": {"v": 1.83, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "groove at the surface"},
+    "flute_deep": {"v": 0.5, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "groove"},
+    "flute_from": {"v": 1.2, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "round lower end of the grooves"},
+    "pointer_w": {"v": 1.65, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "rib"},
+    "pointer_from_r": {"v": 2.7, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "inner end on the top"},
+    "pointer_rises": {"v": 0.45, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "above the flat top"},
+    "ring_top": {"v": 0.6, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "upper edge of the ring"},
+    "collar_dia": {"v": 13.8, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "under the ring"},
+    "collar_h": {"v": 0.05, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "free height under the ring"},
+    "opening_dia": {"v": 17.0, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "hole in the plate"},
+    "shaft_hole_dia": {"v": 6.0, "c": "est", "src": null, "tol": 0.3, "how": "D-shaped hole of the caps in KNOBS, usual 6 mm shaft"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [[0.0, 0.5], [6.95, 0.5], [6.85, 2.0], [6.41, 6.0], [6.09, 10.0], [5.72, 14.0], [5.44, 17.14], [5.29, 17.45], [4.9, 17.65], [0.0, 17.65]],
+      "colour": "#141415"
+     },
+     {"cyl": [2.174, 19.0], "at": [3.714, -6.433, 1.2], "axis": [-0.045, 0.079, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [6.433, -3.714, 1.2], "axis": [-0.079, 0.045, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [7.428, -0.0, 1.2], "axis": [-0.091, 0.0, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [6.433, 3.714, 1.2], "axis": [-0.079, -0.045, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [3.714, 6.433, 1.2], "axis": [-0.045, -0.079, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [0.0, 7.428, 1.2], "axis": [-0.0, -0.091, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [-3.714, 6.433, 1.2], "axis": [0.045, -0.079, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [-6.433, 3.714, 1.2], "axis": [0.079, -0.045, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [-7.428, 0.0, 1.2], "axis": [0.091, -0.0, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [-6.433, -3.714, 1.2], "axis": [0.079, 0.045, 1.0], "cut": true},
+     {"cyl": [2.174, 19.0], "at": [-3.714, -6.433, 1.2], "axis": [0.045, 0.079, 1.0], "cut": true},
+     {"rz": [[6.4, 0.05], [7.95, 0.05], [7.95, 0.2], [6.95, 0.6], [6.4, 0.6], [6.4, 0.05]], "colour": "#8c8d90"},
+     {
+      "pts": [[-7.45, 0.3], [-7.3, 0.65], [-5.86, 17.2], [-5.5, 17.85], [-5.0, 18.1], [-2.9, 18.1], [-2.7, 17.9], [-2.7, 17.2], [-5.0, 17.2], [-6.5, 0.3]],
+      "d": 1.65,
+      "turn": 90,
+      "colour": "#8c8d90"
+     }
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "FRONT_D+WALL80+CAD44",
+    "tol": 0.1
+   },
+   "look": {"type": "knob", "style": "pointer ring grey", "body_color": "#141415", "cap_color": "#141415", "ring_color": "#8c8d90", "pointer_color": "#8c8d90"},
+   "material": "plastic, soft-touch black; ring and pointer grey",
+   "colour": "#141415",
+   "finish": "matt",
+   "detail": [
+    "11 round flutes, 30 degrees apart, none under the pointer; their lower ends are round.",
+    "Pointer rib 1.65 wide, runs from the top over the edge down to the ring.",
+    "Used for GAIN, the two microphone levels, CUE VOL, BOOTH and FX ROUTING; the last one clicks."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP+TOP80", "tol": 2, "how": "scale dots from -150 to +150 degrees"}},
+   "mount": "push fit on the potentiometer shaft (D-shaped)",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "plan at double resolution",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    },
+    {
+     "source": "CAD44",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/4/3/243591_Reloop_IM.pdf",
+     "shows": "the same knob in the maker's CAD, true outline",
+     "pdf_page": 2
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/1/231175_Reloop_PP.jpg",
+     "shows": "the knob on its own: side, flutes, underside",
+     "found_on": "https://www.reloop.com/reloop-knob-cap-set-white"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_PP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "EQPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_extensive_options.jpg",
+     "shows": "from above, close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 11 leaning flutes with round lower ends.", "Add the ring and the pointer rib, round their edges by 0.3 mm."],
+   "unknown": ["length of the shaft"],
+   "used_for": ["channel_1.gain", "channel_2.gain", "channel_3.gain", "channel_4.gain", "mic.level_1", "mic.level_2", "headphones.cue_level", "master.booth", "effects.channel"]
+  },
+  {
+   "id": "knob_big_grey",
+   "name": "Large knob, grey ring",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 17.06, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "body at the bottom"},
+    "skirt_dia": {"v": 19.1, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "ring at the foot"},
+    "h": {"v": 18.05, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "to the top of the pointer rib"}
+   },
+   "dims": {
+    "top_dia": {"v": 15.02, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "body just under the upper edge"},
+    "flat_top_dia": {"v": 14.1, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "flat top"},
+    "top_h": {"v": 17.65, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "flat top above the panel"},
+    "flute_count": 11,
+    "flute_w": {"v": 2.2, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "groove at the surface"},
+    "flute_deep": {"v": 1.0, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "groove"},
+    "flute_from": {"v": 5.1, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "round lower end of the grooves"},
+    "pointer_w": {"v": 1.6, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "rib"},
+    "pointer_from_r": {"v": 4.7, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "inner end on the top"},
+    "pointer_rises": {"v": 0.4, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "above the flat top"},
+    "ring_top": {"v": 3.8, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "upper edge of the ring"},
+    "collar_dia": {"v": 16.2, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "under the ring"},
+    "collar_h": {"v": 1.05, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "free height under the ring"},
+    "opening_dia": {"v": 17.0, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "hole in the plate"},
+    "shaft_hole_dia": {"v": 6.0, "c": "est", "src": null, "tol": 0.3, "how": "D-shaped hole of the caps in KNOBS, usual 6 mm shaft"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [[0.0, 1.05], [8.5, 1.05], [8.53, 3.8], [8.45, 5.0], [8.18, 8.0], [7.87, 12.0], [7.58, 16.0], [7.51, 17.0], [7.36, 17.45], [7.05, 17.65], [0.0, 17.65]],
+      "colour": "#141415"
+     },
+     {"cyl": [2.21, 19.0], "at": [4.168, -7.219, 5.1], "axis": [-0.031, 0.054, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [7.219, -4.168, 5.1], "axis": [-0.054, 0.031, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [8.336, -0.0, 5.1], "axis": [-0.062, 0.0, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [7.219, 4.168, 5.1], "axis": [-0.054, -0.031, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [4.168, 7.219, 5.1], "axis": [-0.031, -0.054, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [0.0, 8.336, 5.1], "axis": [-0.0, -0.062, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-4.168, 7.219, 5.1], "axis": [0.031, -0.054, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-7.219, 4.168, 5.1], "axis": [0.054, -0.031, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-8.336, 0.0, 5.1], "axis": [0.062, -0.0, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-7.219, -4.168, 5.1], "axis": [0.054, 0.031, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-4.168, -7.219, 5.1], "axis": [0.031, 0.054, 1.0], "cut": true},
+     {"rz": [[0.0, 0.0], [8.1, 0.0], [8.1, 1.05], [0.0, 1.05]], "colour": "#0a0a0b"},
+     {"rz": [[8.0, 1.05], [9.55, 1.05], [9.55, 2.7], [8.53, 3.8], [8.0, 3.8], [8.0, 1.05]], "colour": "#8c8d90"},
+     {
+      "pts": [[-9.45, 2.7], [-8.75, 3.9], [-7.98, 17.2], [-7.6, 17.8], [-7.1, 18.05], [-4.95, 18.05], [-4.7, 17.85], [-4.7, 17.2], [-7.0, 17.2], [-8.0, 2.7]],
+      "d": 1.6,
+      "turn": 90,
+      "colour": "#8c8d90"
+     }
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "FRONT_D+WALL80+CAD44",
+    "tol": 0.1
+   },
+   "look": {"type": "knob", "style": "pointer ring grey", "body_color": "#141415", "cap_color": "#141415", "ring_color": "#8c8d90", "pointer_color": "#8c8d90"},
+   "material": "plastic, soft-touch black; ring and pointer grey",
+   "colour": "#141415",
+   "finish": "matt",
+   "detail": [
+    "11 round flutes, 30 degrees apart, none under the pointer; their lower ends are round.",
+    "Pointer rib 1.6 wide, runs from the top over the edge down to the ring.",
+    "Used for MASTER and LEVEL / DEPTH."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP+TOP80", "tol": 2, "how": "scale dots from -150 to +150 degrees"}},
+   "mount": "push fit on the potentiometer shaft (D-shaped)",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "plan at double resolution",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    },
+    {
+     "source": "CAD44",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/4/3/243591_Reloop_IM.pdf",
+     "shows": "the same knob in the maker's CAD, true outline",
+     "pdf_page": 2
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/1/231175_Reloop_PP.jpg",
+     "shows": "the knob on its own: side, flutes, underside",
+     "found_on": "https://www.reloop.com/reloop-knob-cap-set-white"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_PP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "EQPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_extensive_options.jpg",
+     "shows": "from above, close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 11 leaning flutes with round lower ends.", "Add the ring and the pointer rib, round their edges by 0.3 mm."],
+   "unknown": ["length of the shaft"],
+   "used_for": ["master.level", "effects.level_depth"]
+  },
+  {
+   "id": "knob_filter",
+   "name": "Large silver knob, white ring",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 17.06, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "body at the bottom"},
+    "skirt_dia": {"v": 19.1, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "ring at the foot"},
+    "h": {"v": 18.05, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "to the top of the pointer rib"}
+   },
+   "dims": {
+    "top_dia": {"v": 15.02, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "body just under the upper edge"},
+    "flat_top_dia": {"v": 14.1, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "flat top"},
+    "top_h": {"v": 17.65, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "flat top above the panel"},
+    "flute_count": 11,
+    "flute_w": {"v": 2.2, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "groove at the surface"},
+    "flute_deep": {"v": 1.0, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "groove"},
+    "flute_from": {"v": 5.1, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "round lower end of the grooves"},
+    "pointer_w": {"v": 1.6, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "rib"},
+    "pointer_from_r": {"v": 4.7, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "inner end on the top"},
+    "pointer_rises": {"v": 0.4, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "above the flat top"},
+    "ring_top": {"v": 3.8, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "upper edge of the ring"},
+    "collar_dia": {"v": 16.2, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "under the ring"},
+    "collar_h": {"v": 1.05, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "free height under the ring"},
+    "opening_dia": {"v": 17.0, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "hole in the plate"},
+    "shaft_hole_dia": {"v": 6.0, "c": "est", "src": null, "tol": 0.3, "how": "D-shaped hole of the caps in KNOBS, usual 6 mm shaft"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [[0.0, 1.05], [8.5, 1.05], [8.53, 3.8], [8.45, 5.0], [8.18, 8.0], [7.87, 12.0], [7.58, 16.0], [7.51, 17.0], [7.36, 17.45], [7.05, 17.65], [0.0, 17.65]],
+      "colour": "#b4b2b5",
+      "metal": true
+     },
+     {"cyl": [2.21, 19.0], "at": [4.168, -7.219, 5.1], "axis": [-0.031, 0.054, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [7.219, -4.168, 5.1], "axis": [-0.054, 0.031, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [8.336, -0.0, 5.1], "axis": [-0.062, 0.0, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [7.219, 4.168, 5.1], "axis": [-0.054, -0.031, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [4.168, 7.219, 5.1], "axis": [-0.031, -0.054, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [0.0, 8.336, 5.1], "axis": [-0.0, -0.062, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-4.168, 7.219, 5.1], "axis": [0.031, -0.054, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-7.219, 4.168, 5.1], "axis": [0.054, -0.031, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-8.336, 0.0, 5.1], "axis": [0.062, -0.0, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-7.219, -4.168, 5.1], "axis": [0.054, 0.031, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-4.168, -7.219, 5.1], "axis": [0.031, 0.054, 1.0], "cut": true},
+     {"rz": [[0.0, 17.6], [6.35, 17.6], [6.35, 17.68], [0.0, 17.68]], "colour": "#a9a5a6"},
+     {"rz": [[0.0, 0.0], [8.1, 0.0], [8.1, 1.05], [0.0, 1.05]], "colour": "#0a0a0b"},
+     {"rz": [[8.0, 1.05], [9.55, 1.05], [9.55, 2.7], [8.53, 3.8], [8.0, 3.8], [8.0, 1.05]], "colour": "#ededee"},
+     {
+      "pts": [[-9.45, 2.7], [-8.75, 3.9], [-7.98, 17.2], [-7.6, 17.8], [-7.1, 18.05], [-4.95, 18.05], [-4.7, 17.85], [-4.7, 17.2], [-7.0, 17.2], [-8.0, 2.7]],
+      "d": 1.6,
+      "turn": 90,
+      "colour": "#ededee"
+     }
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "FRONT_D+WALL80+CAD44",
+    "tol": 0.1
+   },
+   "look": {"type": "knob", "style": "pointer ring white silver", "body_color": "#b4b2b5", "cap_color": "#b4b2b5", "ring_color": "#ededee", "pointer_color": "#ededee"},
+   "material": "plastic, silver plated, matt top; ring and pointer white",
+   "colour": "#b4b2b5",
+   "finish": "mirror flutes, brushed matt top",
+   "detail": [
+    "11 round flutes, 30 degrees apart, none under the pointer; their lower ends are round.",
+    "Pointer rib 1.6 wide, runs from the top over the edge down to the ring.",
+    "Used for SOUND FILTER on the four channels; the light blue ring round it is printed on the panel."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP+TOP80", "tol": 2, "how": "scale dots from -150 to +150 degrees"}},
+   "mount": "push fit on the potentiometer shaft (D-shaped)",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "plan at double resolution",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    },
+    {
+     "source": "CAD44",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/4/3/243591_Reloop_IM.pdf",
+     "shows": "the same knob in the maker's CAD, true outline",
+     "pdf_page": 2
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/1/231175_Reloop_PP.jpg",
+     "shows": "the knob on its own: side, flutes, underside",
+     "found_on": "https://www.reloop.com/reloop-knob-cap-set-white"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_PP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "EQPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_extensive_options.jpg",
+     "shows": "from above, close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": [
+    "Revolve the outline.",
+    "Cut 11 leaning flutes with round lower ends.",
+    "Add the ring and the pointer rib, round their edges by 0.3 mm.",
+    "Silver body: mirror finish in the flutes, matt disc on the top."
+   ],
+   "unknown": ["length of the shaft"],
+   "used_for": ["channel_1.filter", "channel_2.filter", "channel_3.filter", "channel_4.filter"]
+  },
+  {
+   "id": "encoder",
+   "name": "Push encoder knob (CHOOSE FX, TIME)",
+   "kind": "encoder",
+   "count": 2,
+   "size": {
+    "dia": {"v": 17.06, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "body at the bottom"},
+    "skirt_dia": {"v": 19.08, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "black skirt"},
+    "h": {"v": 17.65, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "rim above the panel"}
+   },
+   "dims": {
+    "rim_dia": {"v": 13.2, "c": "drw", "src": "TOP+TOP80", "tol": 0.2, "how": "wavy rim round the hollow, 12.9 to 13.5"},
+    "hollow_dia": {"v": 11.2, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "mouth of the hollow, 10.8 to 11.6"},
+    "hollow_floor_dia": {"v": 7.54, "c": "drw", "src": "TOP+TOP80", "tol": 0.2, "how": "flat floor of the hollow"},
+    "hollow_deep": {"v": 1.5, "c": "est", "src": null, "tol": 0.6, "how": "shading of the hollow in TP and FXPIC, compared with the RMX-95"},
+    "flute_count": 12,
+    "flute_w": {"v": 2.2, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "groove at the surface"},
+    "opening_dia": {"v": 17.0, "c": "drw", "src": "CAD44", "tol": 0.5, "how": "hole in the plate, as for the other knobs"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [
+       [0.0, 1.05], [9.54, 1.05], [9.5, 2.7], [8.53, 3.8], [8.45, 5.0], [8.18, 8.0], [7.87, 12.0], [7.58, 16.0], [7.51, 17.0], [7.2, 17.5], [6.76, 17.65], [6.1, 17.65],
+       [5.8, 17.5], [5.4, 17.1], [3.77, 16.15], [0.0, 16.15]
+      ],
+      "colour": "#141415"
+     },
+     {"cyl": [2.21, 19.0], "at": [0.0, -8.336, 5.1], "axis": [-0.0, 0.062, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [4.168, -7.219, 5.1], "axis": [-0.031, 0.054, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [7.219, -4.168, 5.1], "axis": [-0.054, 0.031, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [8.336, -0.0, 5.1], "axis": [-0.062, 0.0, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [7.219, 4.168, 5.1], "axis": [-0.054, -0.031, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [4.168, 7.219, 5.1], "axis": [-0.031, -0.054, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [0.0, 8.336, 5.1], "axis": [-0.0, -0.062, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-4.168, 7.219, 5.1], "axis": [0.031, -0.054, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-7.219, 4.168, 5.1], "axis": [0.054, -0.031, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-8.336, 0.0, 5.1], "axis": [0.062, -0.0, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-7.219, -4.168, 5.1], "axis": [0.054, 0.031, 1.0], "cut": true},
+     {"cyl": [2.21, 19.0], "at": [-4.168, -7.219, 5.1], "axis": [0.031, 0.054, 1.0], "cut": true},
+     {"rz": [[0.0, 0.0], [8.1, 0.0], [8.1, 1.05], [0.0, 1.05]], "colour": "#0a0a0b"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP+FRONT_D",
+    "tol": 0.15
+   },
+   "look": {"type": "encoder", "style": "large no_pointer", "body_color": "#141415", "cap_color": "#141415"},
+   "material": "plastic, soft-touch black",
+   "colour": "#141415",
+   "finish": "matt",
+   "detail": [
+    "No pointer: it turns without end and can be pressed (PUSH2SELECT, BPM TAP).",
+    "Twelve flutes at the multiples of 30 degrees; they make the rim round the hollow wavy."
+   ],
+   "motion": {
+    "kind": "rotate and press",
+    "axis": "z",
+    "range_deg": null,
+    "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual travel of a tact switch under a key"}
+   },
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan, all rings",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "plan at double resolution",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "lit from above: flutes, rim, hollow",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "FXPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_fx.jpg",
+     "shows": "close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "from the front left",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Revolve the outline with the hollow.", "Cut 12 flutes through the rim.", "Black skirt and collar."],
+   "used_for": ["effects.select", "effects.time"]
+  },
+  {
+   "id": "trimmer",
+   "name": "Fader curve trimmer",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 7.85, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "knob"},
+    "h": {"v": 5.2, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "top above the panel"}
+   },
+   "dims": {
+    "collar_dia": {"v": 10.0, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "collar at the foot"},
+    "collar_top_dia": {"v": 9.3, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "collar, upper edge"},
+    "collar_h": {"v": 1.55, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "collar"},
+    "dot_dia": {"v": 1.18, "c": "photo", "src": "TP", "tol": 0.1, "how": "white dot, four readings on TP and DSTP"},
+    "dot_r": {"v": 2.9, "c": "photo", "src": "TP", "tol": 0.3, "how": "dot from the middle, 2.7 and 3.1 on the two trimmers"},
+    "top_edge": {"v": 0.4, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "bevel of the upper edge, a bright line in AB1"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [5.0, 0], [5.0, 1.0], [4.65, 1.55], [0, 1.55]], "colour": "#0a0a0b"},
+     {"rz": [[0, 1.5], [3.92, 1.5], [3.92, 4.8], [3.55, 5.2], [0, 5.2]], "colour": "#161618"},
+     {"cyl": [1.18, 0.06], "at": [0, -2.9, 5.2], "colour": "#f4f4f4"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "FRONT_D+TOP",
+    "tol": 0.15
+   },
+   "look": {"type": "knob", "style": "smooth no_pointer", "body_color": "#0a0a0b", "cap_color": "#1b1b1d"},
+   "material": "plastic",
+   "colour": "#0a0a0b",
+   "finish": "glossy; the turned top face mirrors light in two sectors",
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 270.0, "c": "est", "src": null, "tol": 40, "how": "usual trimmer; the two printed signs stand at its ends"}},
+   "references": [
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "smooth side, bright upper edge, white dot",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "turned top",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "plan at double resolution",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Revolve knob and collar.", "Add the white dot."],
+   "used_for": ["start.channel_curve", "start.crossfader_curve"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Channel fader cap",
+   "kind": "fader_cap",
+   "count": 4,
+   "size": {
+    "cap": {
+     "w": {"v": 22.3, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "long side at the foot"},
+     "d": {"v": 10.0, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "short side at the foot"},
+     "h": {"v": 16.75, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "top above the panel"},
+     "color": "#141415",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.25, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "underside above the panel"},
+    "top_w": {"v": 17.2, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "flat top, long side"},
+    "top_d": {"v": 4.6, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "flat top, short side"},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "upper corners seen along the slot"},
+    "line_w": {"v": 1.0, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "white line"},
+    "line_deep": {"v": 0.6, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "the line lies in a groove"},
+    "relief_w": {"v": 11.4, "c": "photo", "src": "CAPS", "tol": 0.4, "how": "maker's sign on both broad faces, across"},
+    "relief_h": {"v": 9.0, "c": "photo", "src": "CAPS", "tol": 0.4, "how": "maker's sign, height"},
+    "stem_w": {"v": 4.0, "c": "photo", "src": "XFCAP", "tol": 0.3, "how": "metal lever of the fader"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[11.15, 1.25], [10.53, 14.68], [10.28, 15.75], [9.6, 16.5], [8.6, 16.75], [-8.6, 16.75], [-9.6, 16.5], [-10.28, 15.75], [-10.53, 14.68], [-11.15, 1.25]],
+      "d": 10.0,
+      "within": {"pts": [[5.0, 1.25], [3.3, 15.85], [2.95, 16.5], [2.3, 16.75], [-2.3, 16.75], [-2.95, 16.5], [-3.3, 15.85], [-5.0, 1.25]], "d": 22.5, "turn": 90},
+      "colour": "#141415"
+     },
+     {"box": [30, 1.1, 2.0], "at": [0, 0, 16.15], "cut": true},
+     {
+      "pts": [[11.18, 1.25], [10.56, 14.68], [10.31, 15.75], [9.63, 16.25], [8.63, 16.25], [-8.63, 16.25], [-9.63, 16.25], [-10.31, 15.75], [-10.56, 14.68], [-11.18, 1.25]],
+      "d": 1.0,
+      "colour": "#f2f2f2"
+     },
+     {"box": [4.0, 1.2, 6.5], "at": [0, 0, -4.0], "colour": "#c9c9cb", "metal": true}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "CAD44+FRONT_D",
+    "tol": 0.15
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic, soft-touch black, white insert",
+   "colour": "#141415",
+   "finish": "satin",
+   "detail": [
+    "The white line runs over the top and down both narrow ends in a shallow groove.",
+    "Both broad faces carry the maker's sign as a relief of a few tenths of a millimetre: leave them plain."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 60.3, "c": "drw", "src": "TOP+TOP80", "tol": 1.5, "how": "length of the scale"}},
+   "mount": "push fit on the lever",
+   "references": [
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "seen along the slot, height, line",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "plan at double resolution",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    },
+    {
+     "source": "CAD44",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/4/3/243591_Reloop_IM.pdf",
+     "shows": "the same cap in the maker's CAD, true outline",
+     "pdf_page": 2
+    },
+    {
+     "source": "CAPS",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/1/231170_Reloop_PP.jpg",
+     "shows": "the cap on its own: both sides and underside",
+     "found_on": "https://www.reloop.com/reloop-fader-cap-set-white"
+    },
+    {
+     "source": "XFCAP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234052_Reloop_PP.jpg",
+     "shows": "the cap beside its fader",
+     "found_on": "https://www.reloop.com/reloop-rmx-innofader"
+    },
+    {
+     "source": "XFCAP2",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234052_Reloop_AB1.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-rmx-innofader"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Take the body that both outlines share.", "Round the edges by 0.5 mm.", "Cut the groove and lay in the white strip."],
+   "unknown": ["travel of the fader itself"],
+   "used_for": ["channel_1.fader", "channel_2.fader", "channel_3.fader", "channel_4.fader"]
+  },
+  {
+   "id": "crossfader_cap",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 10.0, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "short side at the foot"},
+     "d": {"v": 22.3, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "long side at the foot"},
+     "h": {"v": 16.9, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "top above the panel"},
+     "color": "#141415",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.4, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "underside above the panel"},
+    "top_w": {"v": 17.2, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "flat top, long side"},
+    "top_d": {"v": 4.6, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "flat top, short side"},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "CAD44", "tol": 0.1, "how": "upper corners seen along the slot"},
+    "line_w": {"v": 1.0, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "white line"},
+    "line_deep": {"v": 0.6, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "the line lies in a groove"},
+    "relief_w": {"v": 11.4, "c": "photo", "src": "CAPS", "tol": 0.4, "how": "maker's sign on both broad faces, across"},
+    "relief_h": {"v": 9.0, "c": "photo", "src": "CAPS", "tol": 0.4, "how": "maker's sign, height"},
+    "stem_w": {"v": 4.0, "c": "photo", "src": "XFCAP", "tol": 0.3, "how": "metal lever of the fader"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[5.0, 1.4], [3.3, 16.0], [2.95, 16.65], [2.3, 16.9], [-2.3, 16.9], [-2.95, 16.65], [-3.3, 16.0], [-5.0, 1.4]],
+      "d": 22.5,
+      "within": {
+       "pts": [[11.15, 1.4], [10.53, 14.83], [10.28, 15.9], [9.6, 16.65], [8.6, 16.9], [-8.6, 16.9], [-9.6, 16.65], [-10.28, 15.9], [-10.53, 14.83], [-11.15, 1.4]],
+       "d": 10.0,
+       "turn": 90
+      },
+      "colour": "#141415"
+     },
+     {"box": [1.1, 30, 2.0], "at": [0, 0, 16.3], "cut": true},
+     {
+      "pts": [[11.18, 1.4], [10.56, 14.83], [10.31, 15.9], [9.63, 16.4], [8.63, 16.4], [-8.63, 16.4], [-9.63, 16.4], [-10.31, 15.9], [-10.56, 14.83], [-11.18, 1.4]],
+      "d": 1.0,
+      "colour": "#f2f2f2",
+      "turn": 90
+     },
+     {"box": [1.2, 4.0, 6.5], "at": [0, 0, -4.0], "colour": "#c9c9cb", "metal": true}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "CAD44+FRONT_D",
+    "tol": 0.15
+   },
+   "look": {"type": "crossfader"},
+   "material": "plastic, soft-touch black, white insert",
+   "colour": "#141415",
+   "finish": "satin",
+   "detail": [
+    "The white line runs over the top and down both narrow ends in a shallow groove. This cap stands across its slot: long side and line run from the player to the rear.",
+    "Both broad faces carry the maker's sign as a relief of a few tenths of a millimetre: leave them plain."
+   ],
+   "motion": {
+    "kind": "slide",
+    "axis": "x",
+    "travel_mm": {"v": 45.0, "c": "drw", "src": "TOP+TOP80", "tol": 5, "how": "slot less the lever; the outer scale lines stand 43 mm apart"}
+   },
+   "mount": "push fit on the lever",
+   "references": [
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "seen along the slot, height, line",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "plan at double resolution",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    },
+    {
+     "source": "CAD44",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/4/3/243591_Reloop_IM.pdf",
+     "shows": "the same cap in the maker's CAD, true outline",
+     "pdf_page": 2
+    },
+    {
+     "source": "CAPS",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/1/231170_Reloop_PP.jpg",
+     "shows": "the cap on its own: both sides and underside",
+     "found_on": "https://www.reloop.com/reloop-fader-cap-set-white"
+    },
+    {
+     "source": "XFCAP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234052_Reloop_PP.jpg",
+     "shows": "the cap beside its fader",
+     "found_on": "https://www.reloop.com/reloop-rmx-innofader"
+    },
+    {
+     "source": "XFCAP2",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/4/234052_Reloop_AB1.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-rmx-innofader"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Take the body that both outlines share.", "Round the edges by 0.5 mm.", "Cut the groove and lay in the white strip."],
+   "unknown": ["travel of the fader itself"],
+   "same_as": "fader_cap",
+   "used_for": ["crossfader.fader"]
+  },
+  {
+   "id": "crossfader_plate",
+   "name": "Crossfader plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 118.0, "c": "drw", "src": "TOP+TOP80", "tol": 0.2, "how": "plate, edge to edge"},
+    "d": {"v": 29.6, "c": "drw", "src": "TOP+TOP80", "tol": 0.2, "how": "plate, edge to edge"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 1, "how": "thinner than the top plate; the opened unit in the guide shows a bent sheet"}
+   },
+   "dims": {
+    "opening_w": {"v": 118.95, "c": "photo", "src": "TP", "tol": 0.2, "how": "cut-out in the top plate"},
+    "opening_d": {"v": 30.5, "c": "photo", "src": "TP", "tol": 0.2, "how": "cut-out in the top plate"},
+    "corner_r": {"v": 1.5, "c": "photo", "src": "TP", "tol": 0.4, "how": "corner"},
+    "slot_w": {"v": 3.02, "c": "photo", "src": "TP", "tol": 0.15, "how": "slot across"},
+    "slot_len": {"v": 57.3, "c": "photo", "src": "TP", "tol": 0.2, "how": "slot"},
+    "gap": {"v": 0.45, "c": "photo", "src": "TP", "tol": 0.15, "how": "dark line round the plate, thin light edge at the rear and the front"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [118.0, 29.6, 2.0], "r": 1.5, "bevel": 0.2, "colour": "#161617"}, {"box": [57.3, 3.02, 9.0], "r": 1.45, "at": [-0.03, 0, -3.0], "cut": true}],
+    "base": "its own underside",
+    "c": "drw",
+    "src": "TOP+TP",
+    "tol": 0.2
+   },
+   "look": {"type": "plate"},
+   "material": "metal plate, painted",
+   "colour": "#161617",
+   "finish": "as the top plate, white scale lines",
+   "detail": ["Lies flush in the top plate and carries the crossfader; two screws hold it, so that the fader can be changed."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "outline, slot, scale",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "XFPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_innofader.jpg",
+     "shows": "close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "XFGUIDE",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/4/234052_Reloop_IM.pdf",
+     "shows": "the plate taken out, with the fader under it",
+     "found_on": "https://www.reloop.com/reloop-rmx-innofader",
+     "pdf_page": 1
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "edge and gap",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Cut the plate and its slot.", "Place it flush with the top face."],
+   "unknown": ["its bent edge under the plate"],
+   "used_for": ["crossfader.plate"]
+  },
+  {
+   "id": "slide_frame",
+   "name": "Slide switch body in its window",
+   "kind": "bezel",
+   "count": 9,
+   "size": {
+    "w": {"v": 11.35, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "window across"},
+    "d": {"v": 7.0, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "window along"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "black body under the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.35, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "window"},
+    "opening_d": {"v": 7.0, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "window"},
+    "opening_corner_r": {"v": 1.0, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "window"},
+    "floor_below_panel": {"v": 2.5, "c": "est", "src": null, "tol": 1, "how": "black floor seen beside the knob in TP"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [11.3, 6.95, 0.8], "r": 1.0, "colour": "#060607"}], "base": "floor of the window", "c": "est", "src": "TP", "tol": 1},
+   "look": {"type": "bezel"},
+   "material": "black plastic",
+   "colour": "#060607",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "window",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {"source": "CAD44", "url": "https://www.reloop.com/media/catalog/product/pdf/2/4/3/243591_Reloop_IM.pdf", "shows": "the same window", "pdf_page": 2},
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "depth",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Cut the window, put a black floor 2.5 mm below the panel."],
+   "used_for": [
+    "mic.source_frame",
+    "mic.on_frame",
+    "headphones.split_frame",
+    "master.booth_mode_frame",
+    "master.eq_curve_frame",
+    "channel_1.assign_frame",
+    "channel_2.assign_frame",
+    "channel_3.assign_frame",
+    "channel_4.assign_frame"
+   ]
+  },
+  {
+   "id": "slide_knob",
+   "name": "Slide switch knob",
+   "kind": "switch",
+   "count": 9,
+   "size": {
+    "w": {"v": 5.3, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "foot, along the travel"},
+    "d": {"v": 6.4, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "foot, across"},
+    "h": {"v": 2.95, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "top above the panel"}
+   },
+   "dims": {
+    "top_w": {"v": 4.6, "c": "drw", "src": "TOP+TOP80", "tol": 0.2, "how": "flat top along the travel"},
+    "top_d": {"v": 5.75, "c": "drw", "src": "TOP+TOP80", "tol": 0.2, "how": "flat top across"},
+    "mark_w": {"v": 1.35, "c": "photo", "src": "TP", "tol": 0.1, "how": "white mark; the drawing has 1.1"},
+    "mark_d": {"v": 5.2, "c": "photo", "src": "TP", "tol": 0.15, "how": "white mark; the drawing has 4.75"},
+    "shoulder_h": {"v": 2.3, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "where the sides begin to slope"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[-2.65, -2.0], [2.65, -2.0], [2.65, 2.3], [2.3, 2.95], [-2.3, 2.95], [-2.65, 2.3]],
+      "d": 6.4,
+      "within": {"pts": [[-3.2, -2.0], [3.2, -2.0], [3.2, 2.3], [2.87, 2.95], [-2.87, 2.95], [-3.2, 2.3]], "d": 6.0, "turn": 90},
+      "colour": "#141415"
+     },
+     {"box": [1.35, 5.2, 0.05], "at": [0, 0, 2.95], "colour": "#f4f4f4"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP+FRONT_D",
+    "tol": 0.15
+   },
+   "look": {"type": "switch", "style": "slide", "cap_color": "#141415"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, white mark",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 4.0, "c": "drw", "src": "CAD44", "tol": 0.6, "how": "two or three places"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "outline seen from the front",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {"source": "CAD44", "url": "https://www.reloop.com/media/catalog/product/pdf/2/4/3/243591_Reloop_IM.pdf", "shows": "the same knob, true plan", "pdf_page": 2},
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "facets and white mark",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Extrude the outline, slope the four upper edges.", "Add the white mark."],
+   "used_for": [
+    "mic.source_knob",
+    "mic.on_knob",
+    "headphones.split_knob",
+    "master.booth_mode_knob",
+    "master.eq_curve_knob",
+    "channel_1.assign_knob",
+    "channel_2.assign_knob",
+    "channel_3.assign_knob",
+    "channel_4.assign_knob"
+   ]
+  },
+  {
+   "id": "lever_well",
+   "name": "Black well of an input lever",
+   "kind": "bezel",
+   "count": 4,
+   "size": {
+    "w": {"v": 20.8, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "slot"},
+    "d": {"v": 7.0, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "slot"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "black floor"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.8, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "slot"},
+    "opening_d": {"v": 7.0, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "slot"},
+    "opening_corner_r": {"v": 3.45, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "round ends"},
+    "floor_below_panel": {"v": 5.0, "c": "est", "src": null, "tol": 2, "how": "no floor can be seen in the pictures"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [20.7, 6.9, 1.0], "r": 3.4, "colour": "#050506"}], "base": "floor of the well", "c": "est", "src": "TP", "tol": 1},
+   "look": {"type": "bezel"},
+   "material": "black plastic",
+   "colour": "#050506",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "slot",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "bright cut edge of the plate",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "the lever in its slot",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "the same slot at double resolution",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Cut the slot with round ends; its edge shows as a light line 0.3 mm wide."],
+   "used_for": ["channel_1.input_well", "channel_2.input_well", "channel_3.input_well", "channel_4.input_well"]
+  },
+  {
+   "id": "lever",
+   "name": "Input select lever",
+   "kind": "lever",
+   "count": 4,
+   "size": {
+    "dia": {"v": 4.7, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "across the lever, the same in BA and AB1"},
+    "h": {"v": 14.0, "c": "photo", "src": "BA+AB1+PP", "tol": 0.4, "how": "from 3 mm under the panel to the end, which stands 11.0 above the panel"}
+   },
+   "dims": {
+    "above_panel": {"v": 11.0, "c": "photo", "src": "BA+AB1+PP", "tol": 0.3, "how": "upright lever, three photos with solved cameras agree within 0.3"},
+    "lean_deg": {"v": 29.0, "c": "photo", "src": "AB1", "tol": 2, "how": "to each side, lever of channel 2"},
+    "pivot_below_panel": {"v": 10.0, "c": "photo", "src": "AB1", "tol": 1.5, "how": "turning point, from the place of the leaning tip"},
+    "end_round": {"v": 0.4, "c": "photo", "src": "AB1", "tol": 0.15, "how": "bright round edge of the flat end"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [4.7, 14.0], "bevel": 0.4, "colour": "#161618"}],
+    "base": "3 mm under the top face",
+    "c": "photo",
+    "src": "BA+AB1+PP",
+    "tol": 0.3
+   },
+   "look": {"type": "switch", "style": "toggle", "cap_color": "#161618"},
+   "material": "black plastic or black anodised metal",
+   "colour": "#161618",
+   "finish": "satin, smooth, one bright streak along it",
+   "detail": ["A plain round pin with a flat end and a small round edge."],
+   "motion": {"kind": "flip", "axis": "x", "range_deg": {"v": 58.0, "c": "photo", "src": "AB1", "tol": 4, "how": "three places"}},
+   "references": [
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "three levers upright, one leaning",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_PP.jpg",
+     "shows": "against the light",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "round end from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "leaning, drawn shorter",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    }
+   ],
+   "build": ["Cylinder with a flat end, edge rounded by 0.4 mm.", "Three places: 29 degrees to the left, upright, 29 degrees to the right."],
+   "used_for": ["channel_1.input_lever", "channel_2.input_lever", "channel_3.input_lever", "channel_4.input_lever"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 7,
+   "size": {
+    "w": {"v": 14.15, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "key"},
+    "d": {"v": 9.2, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.1, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "top above the panel"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.9, "c": "drw", "src": "TOP+TOP80", "tol": 0.2, "how": "key"},
+    "top_edge": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "soft bright edge in PP"},
+    "opening_w": {"v": 15.0, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "hole in the plate"},
+    "opening_d": {"v": 10.2, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "hole in the plate"},
+    "opening_corner_r": {"v": 2.4, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "hole in the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -2.0], [0, 1.7], [0.12, 1.98], [0.4, 2.1]], "w": 14.15, "d": 9.2, "r": 1.9, "colour": "#5db4e6", "glow": 0.45}],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP+FRONT_D",
+    "tol": 0.12
+   },
+   "look": {"type": "button", "style": "lit", "light": "#5db4e6", "cap_color": "#5db4e6"},
+   "material": "translucent plastic",
+   "colour": "#5db4e6",
+   "finish": "satin, lit from inside",
+   "light": {"colour": "#5db4e6", "where": "the whole key, brighter in the middle", "off": "light grey-lilac, #a9b4c8"},
+   "printed": "the word CUE in black",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual travel of a tact switch under a key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "height",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_PP.jpg",
+     "shows": "lit, sides",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "FXPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_fx.jpg",
+     "shows": "lit, close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Rounded box with soft edges.", "Print the word CUE on it."],
+   "used_for": ["channel_1.cue", "channel_2.cue", "channel_3.cue", "channel_4.cue", "mic.cue", "master.cue", "effects.cue"]
+  },
+  {
+   "id": "key_round_green",
+   "name": "Round key, green ring (BEATS up and down, FADER START)",
+   "kind": "button",
+   "count": 3,
+   "size": {
+    "dia": {"v": 10.1, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.1, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "middle of the top above the panel"}
+   },
+   "dims": {
+    "edge_h": {"v": 1.7, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "outer edge above the panel"},
+    "top_print_dia": {"v": 8.04, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "black disc"},
+    "opening_dia": {"v": 11.0, "c": "photo", "src": "TP", "tol": 0.3, "how": "hole in the plate, 10.8 to 11.4"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -2.0], [5.05, -2.0], [5.05, 1.35], [4.75, 1.75], [4.02, 1.95], [2.0, 2.04], [0, 2.06]], "colour": "#5ed28e", "glow": 0.4},
+     {"rz": [[0, 1.8], [4.02, 1.8], [4.02, 1.98], [2.0, 2.08], [0, 2.1]], "colour": "#0e1412"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP+FRONT_D",
+    "tol": 0.12
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#5ed28e"},
+   "material": "clear plastic, top printed black",
+   "colour": "#5ed28e",
+   "finish": "satin ring, glossy black disc",
+   "light": {"colour": "#5ed28e", "where": "the ring and the arrow", "off": "light grey-lilac ring"},
+   "printed": "black disc; an arrow left clear on each key",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual travel of a tact switch under a key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "height and slightly domed top",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Revolve the outline.", "Add the black disc."],
+   "used_for": ["start.channel", "effects.beat_up", "effects.beat_down"]
+  },
+  {
+   "id": "key_round_blue",
+   "name": "Round key, light blue ring (XF START)",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.1, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "key"},
+    "h": {"v": 2.1, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "middle of the top above the panel"}
+   },
+   "dims": {
+    "edge_h": {"v": 1.7, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "outer edge above the panel"},
+    "top_print_dia": {"v": 8.04, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "black disc"},
+    "opening_dia": {"v": 11.0, "c": "photo", "src": "TP", "tol": 0.3, "how": "hole in the plate, 10.8 to 11.4"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -2.0], [5.05, -2.0], [5.05, 1.35], [4.75, 1.75], [4.02, 1.95], [2.0, 2.04], [0, 2.06]], "colour": "#6da8ee", "glow": 0.4},
+     {"rz": [[0, 1.8], [4.02, 1.8], [4.02, 1.98], [2.0, 2.08], [0, 2.1]], "colour": "#0e1412"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP+FRONT_D",
+    "tol": 0.12
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#6da8ee"},
+   "material": "clear plastic, top printed black",
+   "colour": "#6da8ee",
+   "finish": "satin ring, glossy black disc",
+   "light": {"colour": "#6da8ee", "where": "the ring", "off": "light grey-lilac ring"},
+   "printed": "black disc; no word on the key",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual travel of a tact switch under a key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "height and slightly domed top",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Revolve the outline.", "Add the black disc."],
+   "used_for": ["start.crossfader"]
+  },
+  {
+   "id": "fx_dish",
+   "name": "Ring round the effect ON key",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "dia": {"v": 23.64, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "outer edge"},
+    "h": {"v": 1.75, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "inner edge above the panel"}
+   },
+   "dims": {
+    "edge_h": {"v": 0.9, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "outer edge above the panel"},
+    "inner_dia": {"v": 17.28, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "round the key"},
+    "slope_dia": {"v": 18.4, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "where the slope ends at the top"},
+    "opening_dia": {"v": 20.0, "c": "est", "src": null, "tol": 2, "how": "hidden under the ring"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[8.64, -1.0], [11.82, 0.0], [11.82, 0.9], [9.2, 1.75], [8.75, 1.75], [8.64, 1.6], [8.64, -1.0]],
+    "base": "top face",
+    "c": "drw",
+    "src": "FRONT_D+TOP",
+    "tol": 0.15
+   },
+   "look": {"type": "ring"},
+   "material": "plastic",
+   "colour": "#0a0a0b",
+   "finish": "glossy black",
+   "references": [
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "FXPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_fx.jpg",
+     "shows": "close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "slope and edge",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Revolve the outline."],
+   "used_for": ["effects.on_ring"]
+  },
+  {
+   "id": "key_fx_on",
+   "name": "Effect ON key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 16.4, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "lit ring, outer edge"},
+    "h": {"v": 3.0, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "middle of the top above the panel"}
+   },
+   "dims": {
+    "edge_h": {"v": 2.05, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "outer edge of the top, 1.9 to 2.2"},
+    "top_print_dia": {"v": 12.04, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "black disc"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -2.0], [8.2, -2.0], [8.2, 1.4], [7.7, 2.1], [6.0, 2.62], [3.0, 2.9], [0, 2.95]], "colour": "#5ed28e", "glow": 0.5},
+     {"rz": [[0, 2.5], [6.02, 2.5], [6.02, 2.66], [3.0, 2.95], [0, 3.0]], "colour": "#04150f"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "FRONT_D+TOP",
+    "tol": 0.15
+   },
+   "look": {"type": "button", "style": "transport", "light": "#5ed28e"},
+   "material": "clear plastic, top printed black",
+   "colour": "#5ed28e",
+   "finish": "satin ring, glossy disc",
+   "light": {"colour": "#5ed28e", "where": "ring and the word ON", "off": "light grey-lilac ring"},
+   "printed": "black disc with the word ON left clear",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "usual for a large key"}},
+   "references": [
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "side outline",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "switched off; the cap sits turned round there",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    },
+    {
+     "source": "FXPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_fx.jpg",
+     "shows": "lit, close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_PP.jpg",
+     "shows": "lit, side",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Revolve the outline.", "Add the black disc with the word left open."],
+   "used_for": ["effects.on"]
+  },
+  {
+   "id": "led_peak",
+   "name": "PEAK lamp",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "dia": {"v": 3.4, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "lens"},
+    "h": {"v": 0.45, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "above the panel"}
+   },
+   "dims": {"opening_dia": {"v": 3.45, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "hole"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -1.5], [1.7, -1.5], [1.7, 0.1], [1.31, 0.34], [0.68, 0.45], [0, 0.45]], "colour": "#ff3b3f", "glow": 0.8}],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP+FRONT_D",
+    "tol": 0.15
+   },
+   "look": {"type": "lamp", "style": "led", "light": "#ff3b3f"},
+   "material": "clear plastic lens",
+   "colour": "#4a1416",
+   "finish": "glossy",
+   "light": {"colour": "#ff3b3f", "where": "whole lens, brightest in the middle", "off": "dark, clear"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "height",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "lit red",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "off",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    }
+   ],
+   "build": ["Revolve the outline."],
+   "used_for": ["mic.peak_1", "mic.peak_2"]
+  },
+  {
+   "id": "led_filter",
+   "name": "SOUND FILTER lamp",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "dia": {"v": 3.06, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "lens"},
+    "h": {"v": 0.45, "c": "est", "src": null, "tol": 0.2, "how": "as the PEAK lamp; hidden behind the knobs in the drawings"}
+   },
+   "dims": {"opening_dia": {"v": 3.11, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "hole"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -1.5], [1.53, -1.5], [1.53, 0.1], [1.18, 0.34], [0.61, 0.45], [0, 0.45]], "colour": "#8fe36a", "glow": 0.8}],
+    "base": "top face",
+    "c": "est",
+    "src": "TOP",
+    "tol": 0.15
+   },
+   "look": {"type": "lamp", "style": "led", "light": "#8fe36a"},
+   "material": "clear plastic lens",
+   "colour": "#2c3a26",
+   "finish": "glossy",
+   "light": {"colour": "#8fe36a", "where": "whole lens, brightest in the middle", "off": "dark, clear"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "lit light green",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "EQPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_extensive_options.jpg",
+     "shows": "lit, close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "off",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    }
+   ],
+   "build": ["Revolve the outline."],
+   "used_for": ["channel_1.filter_lamp", "channel_2.filter_lamp", "channel_3.filter_lamp", "channel_4.filter_lamp"]
+  },
+  {
+   "id": "meter_lens",
+   "name": "Level meter window",
+   "kind": "lens",
+   "count": 6,
+   "size": {
+    "w": {"v": 5.2, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "window"},
+    "d": {"v": 75.6, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "window"},
+    "h": {"v": 0.8, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "above the panel"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.6, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "round ends"},
+    "opening_w": {"v": 6.35, "c": "photo", "src": "TP", "tol": 0.15, "how": "slot in the plate"},
+    "opening_d": {"v": 76.2, "c": "photo", "src": "TP", "tol": 0.15, "how": "slot in the plate"},
+    "opening_corner_r": {"v": 3.15, "c": "photo", "src": "TP", "tol": 0.2, "how": "slot in the plate"},
+    "top_edge": {"v": 0.7, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "round shoulders"},
+    "leds_below_window_top": {"v": 1.2, "c": "est", "src": null, "tol": 0.8, "how": "the fields lie behind the smoky window"},
+    "led_w": {"v": 2.0, "c": "photo", "src": "TP", "tol": 0.1, "how": "lit field"},
+    "led_d": {"v": 5.0, "c": "photo", "src": "TP", "tol": 0.15, "how": "lit field"},
+    "led_pitch": {"v": 6.02, "c": "photo", "src": "TP", "tol": 0.02, "how": "field to field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -2.0], [0, 0.2], [0.25, 0.55], [0.7, 0.8]], "w": 5.2, "d": 75.6, "r": 2.6, "colour": "#15100e", "alpha": 0.35}],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP+FRONT_D",
+    "tol": 0.12
+   },
+   "look": {"type": "led_meter", "style": "dark window"},
+   "material": "smoky clear plastic",
+   "colour": "#15100e",
+   "finish": "glossy",
+   "light": {"colour": "#a5d62a, #ffd24a, #e8231c", "where": "twelve fields behind the window: 2 red at the rear, 2 amber, 8 yellow-green", "off": "grey-brown fields"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "plan, twelve fields",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "height",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "ten fields lit, the two red ones off",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "all off",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    },
+    {
+     "source": "EQPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_extensive_options.jpg",
+     "shows": "close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DYK",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/news/previews/dyk_rmx_90_club_setup.jpg",
+     "shows": "close, tilted",
+     "found_on": "https://www.reloop.com/news/new-video-rmx-90-club-setup-did-you-know-369-article"
+    }
+   ],
+   "build": ["Long window with round ends in a slot with a bright cut edge.", "Twelve lamps behind it."],
+   "used_for": ["channel_1.meter", "channel_2.meter", "channel_3.meter", "channel_4.meter", "master.meter_left", "master.meter_right"]
+  },
+  {
+   "id": "display_window",
+   "name": "Display window",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 47.4, "c": "drw", "src": "TOP+TOP80", "tol": 0.2, "how": "window"},
+    "d": {"v": 129.2, "c": "drw", "src": "TOP+TOP80", "tol": 0.2, "how": "window"},
+    "h": {"v": 0.3, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "above the panel"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.5, "c": "drw", "src": "TOP+TOP80", "tol": 0.4, "how": "corner"},
+    "screen_below_top": {"v": 1.0, "c": "est", "src": null, "tol": 0.8, "how": "the text display and the segment glass look close under the surface in FXPIC"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [47.4, 129.2, 0.3], "r": 3.5, "bevel": 0.08, "colour": "#060607"}],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP+FRONT_D",
+    "tol": 0.15
+   },
+   "look": {"type": "bezel", "style": "glass"},
+   "material": "clear plastic, printed black from behind",
+   "colour": "#060607",
+   "finish": "high gloss, mirrors the light (grey field at the upper right in TP is a reflection)",
+   "detail": ["White frame, the field EFFECTS / PARAM and a partner's word are printed behind the surface."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "DISP_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "close, every field lit",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "FXPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_fx.jpg",
+     "shows": "close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_PP.jpg",
+     "shows": "gloss",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    }
+   ],
+   "build": ["Glossy black plate with two clear fields for the displays."],
+   "used_for": ["display.window"]
+  },
+  {
+   "id": "lcd_text",
+   "name": "Text display, 2 lines of 8 characters",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 34.78, "c": "photo", "src": "TP", "tol": 0.2, "how": "dark field"},
+    "d": {"v": 16.6, "c": "photo", "src": "TP", "tol": 0.2, "how": "dark field"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "only its surface shows"}
+   },
+   "dims": {
+    "cell_w": {"v": 3.1, "c": "photo", "src": "TP", "tol": 0.1, "how": "one character"},
+    "cell_h": {"v": 5.7, "c": "photo", "src": "TP", "tol": 0.1, "how": "one character"},
+    "cell_pitch": {"v": 3.58, "c": "photo", "src": "TP", "tol": 0.05, "how": "character to character"},
+    "line_pitch": {"v": 5.95, "c": "photo", "src": "TP", "tol": 0.1, "how": "line to line"},
+    "dots_across": 5,
+    "dots_down": 8
+   },
+   "look": {"type": "display", "style": "lcd"},
+   "material": "dot matrix LCD, white dots on grey cells",
+   "colour": "#1d2122",
+   "finish": "glossy",
+   "light": {"colour": "#eef0ef", "where": "dots of the letters; the 16 cells show as grey fields", "off": "black field"},
+   "references": [
+    {
+     "source": "DISP_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "16 cells",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "lit: LOOP ROLL",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "FXPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_fx.jpg",
+     "shows": "lit, close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Dark plane, 16 grey cells, letters as light."],
+   "used_for": ["display.text"]
+  },
+  {
+   "id": "lcd_fx",
+   "name": "Segment display",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 26.1, "c": "photo", "src": "TP", "tol": 0.2, "how": "glass"},
+    "d": {"v": 74.9, "c": "photo", "src": "TP", "tol": 0.2, "how": "glass"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "only its surface shows"}
+   },
+   "dims": {
+    "digit_h": {"v": 7.0, "c": "drw", "src": "DISP_D", "tol": 0.1, "how": "figures"},
+    "digit_h_photo": {"v": 7.09, "c": "photo", "src": "TP", "tol": 0.1, "how": "figures 128.0"},
+    "corner_r": {"v": 1.5, "c": "photo", "src": "TP", "tol": 0.4, "how": "glass"}
+   },
+   "look": {"type": "display", "style": "lcd"},
+   "material": "LCD, light signs on a black ground",
+   "colour": "#131214",
+   "finish": "glossy",
+   "light": {"colour": "#f4f5fb, #d46e5a", "where": "bars, figures and signs: white; tempo figures, channel fields and beat fields orange", "off": "black field"},
+   "references": [
+    {
+     "source": "DISP_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "every field lit",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "lit",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "FXPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_fx.jpg",
+     "shows": "lit, close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "off",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    }
+   ],
+   "build": ["Dark plane with the drawn fields as light."],
+   "used_for": ["display.screen"]
+  },
+  {
+   "id": "rca_top_white",
+   "name": "AUX socket on the top, RCA, white",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.25, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "barrel"},
+    "h": {"v": 5.3, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "end above the panel"}
+   },
+   "dims": {
+    "hole_dia": {"v": 3.36, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "hole"},
+    "insert_dia": {"v": 6.4, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "coloured insert, 6.2 to 6.8"},
+    "opening_dia": {"v": 10.7, "c": "photo", "src": "TP", "tol": 0.2, "how": "round opening in the plate, bright edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.68, 0.6], [3.2, 0.6], [3.2, 5.95], [1.74, 5.95], [1.68, 0.6]], "colour": "#eceae6"},
+     {"rz": [[0, 0], [5.2, 0], [5.2, 0.8], [4.475, 1.0], [0, 1.0]], "colour": "#0c0c0d"},
+     {"rz": [[3.2, 0.6], [4.125, 0.6], [4.125, 5.75], [3.875, 6.2], [3.525, 6.3], [3.2, 6.1], [3.2, 0.6]], "colour": "#c9a35a", "metal": true},
+     {"cyl": [3.46, 0.2], "at": [0, 0, 0.92], "colour": "#040404"}
+    ],
+    "base": "1.0 under the top face",
+    "c": "drw",
+    "src": "TOP+FRONT_D",
+    "tol": 0.15
+   },
+   "look": {"type": "socket", "style": "rca_white", "ring_color": "#c9a35a", "insert_color": "#eceae6"},
+   "material": "gold-plated barrel, plastic insert",
+   "colour": "#c9a35a",
+   "finish": "polished, rolled front edge",
+   "detail": ["The black foot of the socket lies in a round opening of the plate."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "rings",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "height",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "gold, white and light blue",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Revolve barrel, insert and foot."],
+   "standard_part": "rca-jack",
+   "used_for": ["mic.aux_left"]
+  },
+  {
+   "id": "rca_top_blue",
+   "name": "AUX socket on the top, RCA, light blue",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.25, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "barrel"},
+    "h": {"v": 5.3, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "end above the panel"}
+   },
+   "dims": {
+    "hole_dia": {"v": 3.36, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "hole"},
+    "insert_dia": {"v": 6.4, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "coloured insert, 6.2 to 6.8"},
+    "opening_dia": {"v": 10.7, "c": "photo", "src": "TP", "tol": 0.2, "how": "round opening in the plate, bright edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.68, 0.6], [3.2, 0.6], [3.2, 5.95], [1.74, 5.95], [1.68, 0.6]], "colour": "#8fcdf2"},
+     {"rz": [[0, 0], [5.2, 0], [5.2, 0.8], [4.475, 1.0], [0, 1.0]], "colour": "#0c0c0d"},
+     {"rz": [[3.2, 0.6], [4.125, 0.6], [4.125, 5.75], [3.875, 6.2], [3.525, 6.3], [3.2, 6.1], [3.2, 0.6]], "colour": "#c9a35a", "metal": true},
+     {"cyl": [3.46, 0.2], "at": [0, 0, 0.92], "colour": "#040404"}
+    ],
+    "base": "1.0 under the top face",
+    "c": "drw",
+    "src": "TOP+FRONT_D",
+    "tol": 0.15
+   },
+   "look": {"type": "socket", "style": "rca", "ring_color": "#c9a35a", "insert_color": "#8fcdf2"},
+   "material": "gold-plated barrel, plastic insert",
+   "colour": "#c9a35a",
+   "finish": "polished, rolled front edge",
+   "detail": ["The black foot of the socket lies in a round opening of the plate."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "rings",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "height",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "gold, white and light blue",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Revolve barrel, insert and foot."],
+   "standard_part": "rca-jack",
+   "used_for": ["mic.aux_right"]
+  },
+  {
+   "id": "combo_mic",
+   "name": "MIC 1 combo socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 23.5, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "ring, outer edge"},
+    "h": {"v": 1.15, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "ring above the panel"}
+   },
+   "dims": {
+    "ring_in_dia": {"v": 20.4, "c": "drw", "src": "TOP+TOP80", "tol": 0.2, "how": "inner edge of the ring"},
+    "insert_dia": {"v": 16.0, "c": "photo", "src": "TP", "tol": 0.15, "how": "disc with the opening"},
+    "middle_dia": {"v": 7.8, "c": "photo", "src": "TP", "tol": 0.3, "how": "middle part of the opening"},
+    "lobe_dia": {"v": 2.8, "c": "photo", "src": "TP", "tol": 0.2, "how": "three round lobes for the pins"},
+    "lobe_r": {"v": 4.12, "c": "photo", "src": "TP", "tol": 0.15, "how": "lobes from the middle"},
+    "gap_w": {"v": 6.0, "c": "photo", "src": "TP", "tol": 0.3, "how": "the ring is open at the rear for the release tab"},
+    "opening_dia": {"v": 23.0, "c": "est", "src": null, "tol": 1.0, "how": "the ring hides the edge of the hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[10.2, -0.5], [11.75, 0.0], [11.75, 0.85], [11.45, 1.15], [10.45, 1.15], [10.2, 0.9], [10.2, -0.5]], "colour": "#3a3a3d"},
+     {"box": [6.0, 4.0, 4.0], "at": [-0.1, -11.0, -1.0], "cut": true},
+     {"cyl": [16.0, 3.0], "at": [0, 0, -2.4], "colour": "#39393c"},
+     {"cyl": [7.8, 4.0], "at": [0, 0, -1.4], "cut": true},
+     {"cyl": [2.8, 6.0], "at": [-4.1, -0.05, -1.6], "cut": true},
+     {"cyl": [2.8, 6.0], "at": [4.1, -0.05, -1.6], "cut": true},
+     {"cyl": [2.8, 6.0], "at": [0.0, 4.15, -1.6], "cut": true},
+     {"cyl": [23.0, 0.4], "at": [0, 0, -2.8], "colour": "#08080a"},
+     {"rz": [[0, -1.9], [1.6, -1.9], [3.85, -1.35], [3.85, -1.5], [0, -2.1]], "colour": "#55555a"},
+     {"box": [5.2, 3.0, 1.2], "at": [0, -10.6, -1.0], "r": 0.4, "colour": "#0b0b0d"}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP+TP",
+    "tol": 0.25
+   },
+   "look": {"type": "socket", "style": "combo"},
+   "material": "black plastic, looks dark grey in light",
+   "colour": "#39393c",
+   "finish": "satin",
+   "detail": [
+    "Dark round gap between ring and disc; release tab in the open part of the ring at the rear.",
+    "Raised figures 2 (rear), 1 (right), 3 (front) beside the holes and a maker's word on the disc: leave the word out.",
+    "The real unit under the dust cover (DSTP) has another combo socket: one round hole of 7.4 mm, contacts in three square windows, four small round holes; same ring and same place."
+   ],
+   "references": [
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "ring, gap, disc and three-lobed opening",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "rings",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "rings at double resolution",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "a real unit with another type of socket",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_PP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Ring with its gap at the rear.", "Sunk disc with the three-lobed opening.", "Release tab."],
+   "standard_part": "xlr-combo",
+   "used_for": ["mic.input_1"]
+  },
+  {
+   "id": "jack_635",
+   "name": "Headphone jack on the top",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.52, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "black rim"},
+    "h": {"v": 0.75, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.25, "how": "rim above the panel; hidden by keys in this drawing, read on the sister's"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.46, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "hole"},
+    "ring_out_dia": {"v": 8.8, "c": "photo", "src": "TP", "tol": 0.2, "how": "gold ring, outer edge"},
+    "ring_in_dia": {"v": 7.0, "c": "photo", "src": "TP", "tol": 0.2, "how": "gold ring, inner edge"},
+    "opening_dia": {"v": 11.6, "c": "photo", "src": "TP", "tol": 0.3, "how": "hole in the plate, light arc round the rim"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[3.5, -5.0], [5.26, -5.0], [5.26, 0.45], [4.95, 0.75], [4.4, 0.75], [4.4, -1.0], [3.5, -1.0], [3.5, -5.0]], "colour": "#1a1a1b"},
+     {"rz": [[3.23, -6.0], [4.4, -6.0], [4.4, 0.6], [4.1, 0.8], [3.5, 0.55], [3.23, -0.4], [3.23, -6.0]], "colour": "#c5a262", "metal": true},
+     {"cyl": [6.46, 0.2], "at": [0, 0, -6.0], "colour": "#030303"},
+     {"box": [2.8, 0.5, 2.0], "at": [0, 2.75, -3.2], "colour": "#d9b98a", "metal": true}
+    ],
+    "base": "top face",
+    "c": "drw",
+    "src": "TOP+TP",
+    "tol": 0.2
+   },
+   "look": {"type": "socket", "style": "jack_6_35 black"},
+   "material": "black plastic rim, gold-plated ring and contact",
+   "colour": "#1a1a1b",
+   "finish": "satin rim, bright ring",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "rings",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "gold ring and contact",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSTP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_TP.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Revolve rim and ring.", "Small contact inside at the front."],
+   "standard_part": "jack-6-35",
+   "used_for": ["headphones.jack"]
+  },
+  {
+   "id": "screw_top",
+   "name": "Screw of the top plate",
+   "kind": "screw",
+   "count": 12,
+   "size": {
+    "dia": {"v": 5.0, "c": "drw", "src": "TOP+TOP80", "tol": 0.2, "how": "head, 4.8 to 5.2"},
+    "h": {"v": 0.65, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "domed head above the panel"}
+   },
+   "dims": {"cross_w": {"v": 2.5, "c": "est", "src": null, "tol": 0.5, "how": "cross recess, about half the head"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.5, 0], [2.5, 0.227], [2.1, 0.468], [1.4, 0.605], [0, 0.65]], "colour": "#1c1c1d", "metal": false},
+     {"box": [2.5, 0.65, 1.5], "at": [0, 0, 0.162], "turn": 20, "cut": true},
+     {"box": [0.65, 2.5, 1.5], "at": [0, 0, 0.162], "turn": 20, "cut": true}
+    ],
+    "base": "surface it sits on",
+    "c": "drw",
+    "src": "TOP+FRONT_D",
+    "tol": 0.15
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1c1c1d",
+   "finish": "black",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "place and size",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "at double resolution",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "domed head from the side",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Head by its outline, cross recess (Phillips)."],
+   "used_for": [
+    "screw_top_1",
+    "screw_top_2",
+    "screw_top_3",
+    "screw_top_4",
+    "screw_top_5",
+    "screw_top_6",
+    "screw_top_7",
+    "screw_top_8",
+    "screw_top_9",
+    "screw_top_10",
+    "screw_top_11",
+    "screw_aux"
+   ]
+  },
+  {
+   "id": "screw_xf",
+   "name": "Screw of the crossfader plate",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 5.46, "c": "drw", "src": "TOP+TOP80", "tol": 0.1, "how": "head"},
+    "h": {"v": 0.7, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "domed head above the plate"}
+   },
+   "dims": {"cross_w": {"v": 2.7, "c": "est", "src": null, "tol": 0.5, "how": "cross recess, about half the head"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.73, 0], [2.73, 0.245], [2.293, 0.504], [1.529, 0.651], [0, 0.7]], "colour": "#1c1c1d", "metal": false},
+     {"box": [2.73, 0.71, 1.5], "at": [0, 0, 0.175], "turn": 20, "cut": true},
+     {"box": [0.71, 2.73, 1.5], "at": [0, 0, 0.175], "turn": 20, "cut": true}
+    ],
+    "base": "surface it sits on",
+    "c": "drw",
+    "src": "TOP+FRONT_D",
+    "tol": 0.15
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1c1c1d",
+   "finish": "black",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "place and size",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 4
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "at double resolution",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    },
+    {
+     "source": "XFPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_innofader.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_TP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Head by its outline, cross recess (Phillips)."],
+   "used_for": ["crossfader.screw_1", "crossfader.screw_2"]
+  },
+  {
+   "id": "case_shell",
+   "name": "Case: front, rear, ends and bottom, bent sheet steel",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 320.0, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "right end of the case - left end of the case"},
+    "d": {
+     "v": 370.0,
+     "c": "photo",
+     "src": "FR+PP+DSPP+BA",
+     "tol": 0.3,
+     "how": "front wall, 1.1 behind the front edge of the plate - rear wall behind the rear edge of the plate"
+    },
+    "h": {
+     "v": 80.45,
+     "c": "photo",
+     "src": "FR+BA+PP+FRONT_D+WALL80",
+     "tol": 0.15,
+     "how": "upper face of the top plate above the desk, from three solved cameras; the drawing gives 89.9 - edge of the top plate - underside of the case above the desk"
+    }
+   },
+   "dims": {
+    "sheet": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "usual sheet of a mixer case; no picture shows a cut edge"},
+    "lower_edge_r": {"v": 1.6, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.3, "how": "round lower edge at both ends"},
+    "corner_r": {"v": 1.8, "c": "photo", "src": "BA+PP", "tol": 0.5, "how": "bend at the four upright corners"},
+    "front_turn": {"v": 13.5, "c": "photo", "src": "PP+DSPP+AB1", "tol": 0.5, "how": "the front wall turns round both corners by this much"},
+    "groove_w": {"v": 6.1, "c": "photo", "src": "PP+DSPP+AB1", "tol": 0.4, "how": "dark groove between the front wall's flange and the end wall, y 351.5 to 357.6"},
+    "groove_deep": {"v": 1.5, "c": "est", "src": null, "tol": 0.8, "how": "dark in every picture, no floor can be seen"},
+    "front_step_h": {"v": 0.9, "c": "photo", "src": "FR", "tol": 0.2, "how": "the flange ends above the bottom"},
+    "front_step_w": {"v": 1.1, "c": "photo", "src": "FR", "tol": 0.2, "how": "step at both lower corners"},
+    "rear_seam": {"v": 3.2, "c": "photo", "src": "BA", "tol": 0.3, "how": "seam of the end wall's folded edge, from each end"},
+    "rear_relief_w": {"v": 3.4, "c": "photo", "src": "BA", "tol": 0.4, "how": "dark notch at both lower corners, x 1.6 to 5.0"},
+    "rear_relief_h": {"v": 4.4, "c": "photo", "src": "BA", "tol": 0.4, "how": "dark notch, z 6.6 to 11.0"},
+    "dish_dia": {"v": 10.08, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.05, "how": "dish at the surface"},
+    "dish_floor_dia": {"v": 8.04, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.05, "how": "flat floor"},
+    "dish_deep": {"v": 1.0, "c": "photo", "src": "BA+FR+DSPP", "tol": 0.3, "how": "floor under the wall's surface, from the shift of the floor against the rim"},
+    "side_hole_dia": {"v": 3.9, "c": "photo", "src": "PP+AB1", "tol": 0.3, "how": "two empty holes in each end wall"},
+    "notch_w": {"v": 17.4, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "notch under the edge of the plate"},
+    "notch_lobe_dia": {"v": 2.1, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.2, "how": "round ends of the notch"},
+    "notch_deep": {"v": 0.95, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "floor under the plate's underside"},
+    "notch_lobe_deep": {"v": 2.0, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "round ends under the plate's underside"},
+    "xlr_opening_dia": {"v": 21.6, "c": "est", "src": null, "tol": 1.0, "how": "hidden under the flange"},
+    "iec_opening_w": {"v": 28.0, "c": "est", "src": null, "tol": 1.0, "how": "hidden under the inlet"},
+    "rocker_opening_w": {"v": 17.5, "c": "est", "src": null, "tol": 1.0, "how": "hidden under the frame"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-160.0, 8.1], [-159.945, 7.686], [-159.786, 7.3], [-159.531, 6.969], [-159.2, 6.714], [-158.814, 6.555], [-158.4, 6.5], [158.4, 6.5], [158.814, 6.555],
+       [159.2, 6.714], [159.531, 6.969], [159.786, 7.3], [159.945, 7.686], [160.0, 8.1], [160.0, 86.95], [-160.0, 86.95]
+      ],
+      "d": 370.0,
+      "within": {"box": [320.0, 370.0, 200.0], "r": 1.8, "at": [0, 0, -20.0]},
+      "colour": "#1a1a1b"
+     },
+     {"box": [314.0, 364.0, 100.0], "at": [0, 0, 7.7], "cut": true},
+     {"box": [3.0, 6.1, 100.0], "at": [-160.0, 168.45, 0], "cut": true},
+     {"box": [0.3, 0.6, 100.0], "at": [-156.8, -185.0, 0], "cut": true},
+     {"box": [3.4, 3.0, 4.4], "at": [-157.7, -185.0, 6.6], "cut": true},
+     {"box": [2.2, 27.0, 1.8], "at": [-160.0, 185.0, 5.6], "cut": true},
+     {"rz": [[0, -1.0], [4.02, -1.0], [4.4, -0.72], [4.75, -0.28], [5.04, 0.0], [5.3, 1.0], [0, 1.0]], "axis": [-1, 0, 0], "at": [-160.0, -138.5, 76.75], "cut": true},
+     {"rz": [[0, -1.0], [4.02, -1.0], [4.4, -0.72], [4.75, -0.28], [5.04, 0.0], [5.3, 1.0], [0, 1.0]], "axis": [-1, 0, 0], "at": [-160.0, 0.0, 76.75], "cut": true},
+     {"rz": [[0, -1.0], [4.02, -1.0], [4.4, -0.72], [4.75, -0.28], [5.04, 0.0], [5.3, 1.0], [0, 1.0]], "axis": [-1, 0, 0], "at": [-160.0, 138.6, 76.75], "cut": true},
+     {"cyl": [3.9, 6.0], "axis": [-1, 0, 0], "at": [-156.5, -70.0, 76.8], "cut": true},
+     {"cyl": [3.9, 6.0], "axis": [-1, 0, 0], "at": [-156.5, 70.2, 76.8], "cut": true},
+     {"box": [3.0, 6.1, 100.0], "at": [160.0, 168.45, 0], "cut": true},
+     {"box": [0.3, 0.6, 100.0], "at": [156.8, -185.0, 0], "cut": true},
+     {"box": [3.4, 3.0, 4.4], "at": [157.7, -185.0, 6.6], "cut": true},
+     {"box": [2.2, 27.0, 1.8], "at": [160.0, 185.0, 5.6], "cut": true},
+     {"rz": [[0, -1.0], [4.02, -1.0], [4.4, -0.72], [4.75, -0.28], [5.04, 0.0], [5.3, 1.0], [0, 1.0]], "axis": [1, 0, 0], "at": [160.0, -138.5, 76.75], "cut": true},
+     {"rz": [[0, -1.0], [4.02, -1.0], [4.4, -0.72], [4.75, -0.28], [5.04, 0.0], [5.3, 1.0], [0, 1.0]], "axis": [1, 0, 0], "at": [160.0, 0.0, 76.75], "cut": true},
+     {"rz": [[0, -1.0], [4.02, -1.0], [4.4, -0.72], [4.75, -0.28], [5.04, 0.0], [5.3, 1.0], [0, 1.0]], "axis": [1, 0, 0], "at": [160.0, 138.6, 76.75], "cut": true},
+     {"cyl": [3.9, 6.0], "axis": [1, 0, 0], "at": [156.5, -70.0, 76.8], "cut": true},
+     {"cyl": [3.9, 6.0], "axis": [1, 0, 0], "at": [156.5, 70.2, 76.8], "cut": true},
+     {"rz": [[0, -1.0], [4.02, -1.0], [4.4, -0.72], [4.75, -0.28], [5.04, 0.0], [5.3, 1.0], [0, 1.0]], "axis": [0, 1, 0], "at": [-115.72, 185.0, 77.0], "cut": true},
+     {"rz": [[0, -1.0], [4.02, -1.0], [4.4, -0.72], [4.75, -0.28], [5.04, 0.0], [5.3, 1.0], [0, 1.0]], "axis": [0, 1, 0], "at": [0.0, 185.0, 77.0], "cut": true},
+     {"rz": [[0, -1.0], [4.02, -1.0], [4.4, -0.72], [4.75, -0.28], [5.04, 0.0], [5.3, 1.0], [0, 1.0]], "axis": [0, 1, 0], "at": [115.72, 185.0, 77.0], "cut": true},
+     {"rz": [[0, -1.0], [4.02, -1.0], [4.4, -0.72], [4.75, -0.28], [5.04, 0.0], [5.3, 1.0], [0, 1.0]], "axis": [0, -1, 0], "at": [102.6, -185.0, 76.73], "cut": true},
+     {"rz": [[0, -1.0], [4.02, -1.0], [4.4, -0.72], [4.75, -0.28], [5.04, 0.0], [5.3, 1.0], [0, 1.0]], "axis": [0, -1, 0], "at": [0.0, -185.0, 76.73], "cut": true},
+     {"rz": [[0, -1.0], [4.02, -1.0], [4.4, -0.72], [4.75, -0.28], [5.04, 0.0], [5.3, 1.0], [0, 1.0]], "axis": [0, -1, 0], "at": [-102.6, -185.0, 76.73], "cut": true},
+     {"box": [15.1, 8.0, 4.0], "at": [-88.55, 185.0, 86.0], "cut": true},
+     {"cyl": [2.1, 8.0], "axis": [0, 1, 0], "at": [-96.1, 181.0, 85.95], "cut": true},
+     {"box": [2.1, 8.0, 4.0], "at": [-96.1, 185.0, 85.95], "cut": true},
+     {"cyl": [2.1, 8.0], "axis": [0, 1, 0], "at": [-81.0, 181.0, 85.95], "cut": true},
+     {"box": [2.1, 8.0, 4.0], "at": [-81.0, 185.0, 85.95], "cut": true},
+     {"box": [15.1, 8.0, 4.0], "at": [88.35, 185.0, 86.0], "cut": true},
+     {"cyl": [2.1, 8.0], "axis": [0, 1, 0], "at": [80.8, 181.0, 85.95], "cut": true},
+     {"box": [2.1, 8.0, 4.0], "at": [80.8, 185.0, 85.95], "cut": true},
+     {"cyl": [2.1, 8.0], "axis": [0, 1, 0], "at": [95.9, 181.0, 85.95], "cut": true},
+     {"box": [2.1, 8.0, 4.0], "at": [95.9, 185.0, 85.95], "cut": true},
+     {"box": [15.1, 8.0, 4.0], "at": [75.3, -185.0, 86.0], "cut": true},
+     {"cyl": [2.1, 8.0], "axis": [0, 1, 0], "at": [67.75, -189.0, 85.95], "cut": true},
+     {"box": [2.1, 8.0, 4.0], "at": [67.75, -185.0, 85.95], "cut": true},
+     {"cyl": [2.1, 8.0], "axis": [0, 1, 0], "at": [82.85, -189.0, 85.95], "cut": true},
+     {"box": [2.1, 8.0, 4.0], "at": [82.85, -185.0, 85.95], "cut": true},
+     {"box": [15.1, 8.0, 4.0], "at": [-75.3, -185.0, 86.0], "cut": true},
+     {"cyl": [2.1, 8.0], "axis": [0, 1, 0], "at": [-82.85, -189.0, 85.95], "cut": true},
+     {"box": [2.1, 8.0, 4.0], "at": [-82.85, -185.0, 85.95], "cut": true},
+     {"cyl": [2.1, 8.0], "axis": [0, 1, 0], "at": [-67.75, -189.0, 85.95], "cut": true},
+     {"box": [2.1, 8.0, 4.0], "at": [-67.75, -185.0, 85.95], "cut": true},
+     {"cyl": [21.6, 8.0], "axis": [0, 1, 0], "at": [17.1, -189.0, 22.89], "cut": true},
+     {"cyl": [21.6, 8.0], "axis": [0, 1, 0], "at": [-17.1, -189.0, 22.89], "cut": true},
+     {"cyl": [7.8, 8.0], "axis": [0, 1, 0], "at": [25.65, -189.0, 47.84], "cut": true},
+     {"cyl": [7.8, 8.0], "axis": [0, 1, 0], "at": [-17.6, -189.0, 47.84], "cut": true},
+     {"cyl": [7.8, 8.0], "axis": [0, 1, 0], "at": [-60.86, -189.0, 47.84], "cut": true},
+     {"cyl": [7.8, 8.0], "axis": [0, 1, 0], "at": [-104.11, -189.0, 47.84], "cut": true},
+     {"box": [28.0, 8.0, 19.8], "r": 3.0, "at": [128.6, -185.0, 18.4], "cut": true},
+     {"box": [17.5, 8.0, 12.6], "r": 0.3, "at": [128.75, -185.0, 46.35], "cut": true},
+     {"box": [11.9, 8.0, 10.8], "r": 0.3, "at": [93.6, -185.0, 13.3], "cut": true},
+     {"box": [2.95, 8.0, 7.2], "r": 0.3, "at": [-146.05, -185.0, 40.45], "cut": true},
+     {"box": [13.4, 8.0, 5.5], "r": 0.3, "at": [75.35, -185.0, 14.75], "cut": true},
+     {"box": [13.4, 8.0, 5.5], "r": 0.3, "at": [56.25, -185.0, 14.8], "cut": true},
+     {"box": [13.4, 8.0, 5.5], "r": 0.3, "at": [56.25, -185.0, 23.45], "cut": true},
+     {"cyl": [2.2, 0.6], "axis": [0, 1, 0], "at": [-141.3, -185.3, 35.85], "cut": true},
+     {"cyl": [2.2, 0.6], "axis": [0, 1, 0], "at": [-149.0, -185.3, 35.85], "cut": true}
+    ],
+    "base": "desk; its lowest point is 6.5 above it",
+    "c": "drw",
+    "src": "FRONT_D+REAR_D+PP",
+    "tol": 0.2
+   },
+   "look": {"type": "chassis"},
+   "material": "sheet steel, painted",
+   "colour": "#1a1a1b",
+   "finish": "black, fine grain, matt sheen",
+   "detail": [
+    "The walls are modelled 3 mm thick so that the dishes can be cut into them; the real sheet is pressed.",
+    "Front wall and its flanges are one bent sheet; a dark groove 6 mm wide stands between it and the end walls.",
+    "Twelve dishes: three in the front, three in the rear, three in each end; a black screw lies in each.",
+    "Two small pressed points right below the security slot.",
+    "No vents, no rack ears."
+   ],
+   "references": [
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "front outline, dishes, notches",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "rear outline, dishes, notches",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_PP.jpg",
+     "shows": "right end: dishes, holes, groove, flange",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "left end",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "DSPP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_PP.jpg",
+     "shows": "real unit, front right corner",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "rear corners, seam, notch",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_FR.jpg",
+     "shows": "front, stepped lower corners",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": [
+    "Box 320 x 370, 1.6 mm round lower edges, 1.8 mm bends at the corners, hollow.",
+    "Cut the groove behind the front flange on both ends, the seams and the small corner notches.",
+    "Press the twelve dishes; cut the four notches at the upper edge and the socket openings.",
+    "Print front, rear and ends."
+   ],
+   "unknown": ["thickness of the sheet", "inside", "slots or labels in the bottom"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 19.0, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "width"},
+    "h": {"v": 6.45, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.15, "how": "desk to the case"}
+   },
+   "profile": {"kind": "revolve", "rz": [[0.0, 0.0], [7.6, 0.0], [8.9, 0.35], [9.5, 1.85], [9.5, 6.45], [0.0, 6.45]], "base": "desk", "c": "drw", "src": "FRONT_D", "tol": 0.15},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0d0d0e",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "width, height, round lower edge",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "the same from behind",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {"source": "CAD44", "url": "https://www.reloop.com/media/catalog/product/pdf/2/4/3/243591_Reloop_IM.pdf", "shows": "the same foot, true outline", "pdf_page": 2},
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_PP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Revolve the outline."],
+   "unknown": ["the screw or pin in the middle"],
+   "used_for": ["foot_left_rear", "foot_left_front", "foot_right_rear", "foot_right_front"]
+  },
+  {
+   "id": "dish_screw",
+   "name": "Black screw in a dish",
+   "kind": "screw",
+   "count": 12,
+   "size": {
+    "dia": {"v": 5.9, "c": "photo", "src": "BA+FR", "tol": 0.3, "how": "head"},
+    "h": {"v": 1.5, "c": "photo", "src": "BA+FR+DSPP", "tol": 0.4, "how": "head above the floor of the dish; its face stands 0.5 out of the wall"}
+   },
+   "dims": {"cross_w": {"v": 2.4, "c": "photo", "src": "BA", "tol": 0.4, "how": "cross recess"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.95, 0], [2.95, 0.9], [2.6, 1.3], [1.7, 1.48], [0, 1.5]], "colour": "#141415", "metal": false},
+     {"box": [2.42, 0.77, 1.5], "at": [0, 0, 0.6], "turn": 20, "cut": true},
+     {"box": [0.77, 2.42, 1.5], "at": [0, 0, 0.6], "turn": 20, "cut": true}
+    ],
+    "base": "surface it sits on",
+    "c": "photo",
+    "src": "BA+FR",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141415",
+   "finish": "black, satin",
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "head and cross recess",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_FR.jpg",
+     "shows": "head",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "rings",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "DSPP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_PP.jpg",
+     "shows": "in its dish on the real unit",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_PP.jpg",
+     "shows": "right end",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Head by its outline, cross recess (Phillips)."],
+   "used_for": [
+    "front.dish_screw_1",
+    "front.dish_screw_2",
+    "front.dish_screw_3",
+    "rear.dish_screw_1",
+    "rear.dish_screw_2",
+    "rear.dish_screw_3",
+    "left.dish_screw_1",
+    "left.dish_screw_2",
+    "left.dish_screw_3",
+    "right.dish_screw_1",
+    "right.dish_screw_2",
+    "right.dish_screw_3"
+   ]
+  },
+  {
+   "id": "screw_side",
+   "name": "Domed screw in the end walls",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 6.2, "c": "photo", "src": "PP+AB1+DSPP", "tol": 0.3, "how": "head"},
+    "h": {"v": 0.75, "c": "photo", "src": "FRONT_D+BA", "tol": 0.2, "how": "it stands out of the end wall; also drawn in the rear view"}
+   },
+   "dims": {"cross_w": {"v": 3.1, "c": "est", "src": null, "tol": 0.5, "how": "cross recess, about half the head"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [3.1, 0], [3.1, 0.262], [2.604, 0.54], [1.736, 0.698], [0, 0.75]], "colour": "#141415", "metal": false},
+     {"box": [3.1, 0.81, 1.5], "at": [0, 0, 0.188], "turn": 20, "cut": true},
+     {"box": [0.81, 3.1, 1.5], "at": [0, 0, 0.188], "turn": 20, "cut": true}
+    ],
+    "base": "surface it sits on",
+    "c": "photo",
+    "src": "PP+AB1",
+    "tol": 0.25
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141415",
+   "finish": "black, satin",
+   "references": [
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_PP.jpg",
+     "shows": "right end",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_AB1.jpg",
+     "shows": "left end",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "outline at the right end",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "DSPP",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/9/239067_Reloop_PP.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-60-80-90-cover-by-decksaver"
+    }
+   ],
+   "build": ["Head by its outline, cross recess (Phillips)."],
+   "used_for": ["left.screw_1", "left.screw_2", "right.screw_1", "right.screw_2"]
+  },
+  {
+   "id": "notch_tab",
+   "name": "Bare tab in the notch under the edge of the top plate",
+   "kind": "bezel",
+   "count": 4,
+   "size": {
+    "w": {"v": 10.1, "c": "photo", "src": "BA+FR", "tol": 0.4, "how": "tab"},
+    "hgt": {"v": 0.95, "c": "photo", "src": "BA+FR", "tol": 0.15, "how": "tab, z 86.0 to 86.95"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "it lies about level with the wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [10.1, 0.95, 2.0], "at": [0, 0, -1.8], "colour": "#b9b7b4", "metal": true}],
+    "base": "wall",
+    "c": "photo",
+    "src": "BA+FR",
+    "tol": 0.3
+   },
+   "look": {"type": "bezel"},
+   "material": "bare sheet steel",
+   "colour": "#b9b7b4",
+   "finish": "bright cut edge",
+   "detail": ["Edge of the bracket that holds the top plate; it shines in the middle of each of the four notches."],
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "bright tab",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_FR.jpg",
+     "shows": "bright tab",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "notch with round ends",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "the same notches",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Small box in the notch."],
+   "used_for": ["front.notch_tab_1", "front.notch_tab_2", "rear.notch_tab_1", "rear.notch_tab_2"]
+  },
+  {
+   "id": "jack_635_nut",
+   "name": "6.35 mm jack with washer and nut",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 18.14, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "washer"},
+    "protrude": {"v": 8.1, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "end 7.0 behind the edge of the plate, the wall stands 1.1 in front of it"}
+   },
+   "dims": {
+    "washer_h": {"v": 0.9, "c": "est", "src": null, "tol": 0.2, "how": "it does not reach the edge of the plate, which stands 1.1 out"},
+    "nut_af": {"v": 14.0, "c": "photo", "src": "BA", "tol": 0.3, "how": "hexagon nut, across the flats"},
+    "nut_top": {"v": 2.46, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "nut above the wall"},
+    "lock_ring_dia": {"v": 11.2, "c": "drw", "src": "TOP+TOP80", "tol": 0.2, "how": "ring on the nut"},
+    "lock_ring_top": {"v": 3.18, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "ring above the wall"},
+    "barrel_dia": {"v": 10.4, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "threaded sleeve"},
+    "barrel_top": {"v": 7.75, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "sleeve above the wall"},
+    "end_dia": {"v": 9.1, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "bright ring at the end"},
+    "hole_dia": {"v": 6.44, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.05, "how": "hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [18.14, 0.9], "bevel": 0.15, "colour": "#cfc8c5", "metal": true},
+     {
+      "xy": [[0.0, 8.083], [7.0, 4.041], [7.0, -4.041], [0.0, -8.083], [-7.0, -4.041], [-7.0, 4.041]],
+      "h": 1.56,
+      "at": [0, 0, 0.9],
+      "within": {"rz": [[0, 0], [8.1, 0], [8.1, 2.01], [7.0, 2.46], [0, 2.46]]},
+      "colour": "#c6bfbd",
+      "metal": true
+     },
+     {"rz": [[5.2, 2.26], [5.6, 2.26], [5.6, 3.18], [5.2, 3.18], [5.2, 2.26]], "colour": "#2c2b2e"},
+     {"rz": [[3.22, 0.5], [5.2, 0.5], [5.2, 7.5], [4.95, 7.75], [3.22, 7.75], [3.22, 0.5]], "colour": "#242326"},
+     {"rz": [[3.22, 2.0], [4.55, 2.0], [4.55, 7.8], [4.2, 8.1], [3.47, 8.1], [3.22, 7.8], [3.22, 2.0]], "colour": "#d8d3d0", "metal": true},
+     {"cyl": [6.44, 0.2], "at": [0, 0, 0.6], "colour": "#030303"},
+     {"box": [2.6, 0.5, 1.5], "at": [0, 2.6, 1.2], "colour": "#b98a6a", "metal": true}
+    ],
+    "base": "wall",
+    "c": "drw",
+    "src": "TOP+TOP80+REAR_D",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "jack_6_35 hex"},
+   "material": "nickel-plated steel, black threaded sleeve",
+   "colour": "#cfc8c5",
+   "finish": "polished washer, nut and front ring; sleeve black, satin",
+   "detail": ["The nut stands at another angle on every jack: see rot_deg.", "A copper-coloured contact can be seen at the bottom of the hole."],
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "rings",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "side outline from above: washer, nut, ring, sleeve",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "BOOTH, close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_FR.jpg",
+     "shows": "MIC 2",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "CASEPIC",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/2/242077_Reloop_AB2.jpg",
+     "shows": "MIC 2 in the case",
+     "found_on": "https://www.reloop.com/reloop-premium-club-mixer-case-mk2"
+    }
+   ],
+   "build": ["Washer, hexagon nut with bevelled corners, thin ring, black sleeve with thread, bright front ring."],
+   "standard_part": "jack-6-35",
+   "used_for": ["front.mic_2", "rear.booth_right", "rear.booth_left"]
+  },
+  {
+   "id": "jack_35_front",
+   "name": "HEADPHONES 2, 3.5 mm jack with slotted ring",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.1, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "slotted ring"},
+    "protrude": {"v": 2.65, "c": "photo", "src": "FR+PP", "tol": 0.4, "how": "end of the black sleeve out of the wall"}
+   },
+   "dims": {
+    "ring_h": {"v": 1.75, "c": "photo", "src": "FR+PP", "tol": 0.4, "how": "slotted ring out of the wall"},
+    "sleeve_dia": {"v": 8.06, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.05, "how": "black sleeve"},
+    "hole_dia": {"v": 3.54, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.05, "how": "hole"},
+    "slot_w": {"v": 1.0, "c": "photo", "src": "FR", "tol": 0.3, "how": "two slots in the ring, left and right"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.03, 0], [5.05, 0], [5.05, 1.35], [4.7, 1.75], [4.03, 1.75], [4.03, 0]], "colour": "#c9c6c8", "metal": true},
+     {"box": [14.0, 1.0, 2.0], "at": [0, 0, 0.75], "cut": true},
+     {"rz": [[1.77, 0.3], [4.02, 0.3], [4.02, 1.9], [3.4, 2.45], [2.6, 2.65], [2.1, 2.6], [1.77, 2.3], [1.77, 0.3]], "colour": "#232225"},
+     {"cyl": [3.54, 0.2], "at": [0, 0, 0.3], "colour": "#030303"}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "FR+FRONT_D",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "nickel-plated ring, black plastic sleeve",
+   "colour": "#c9c6c8",
+   "finish": "bright ring with two slots, satin black sleeve with a round end",
+   "references": [
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "rings",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_FR.jpg",
+     "shows": "slotted ring, sleeve",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "REN_F",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/general_2.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "CASEPIC",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/2/242077_Reloop_AB2.jpg",
+     "shows": "in the transport case",
+     "found_on": "https://www.reloop.com/reloop-premium-club-mixer-case-mk2"
+    }
+   ],
+   "build": ["Revolve ring and sleeve.", "Cut two slots 1 mm wide at the left and at the right."],
+   "standard_part": "jack-3-5",
+   "used_for": ["front.phones_2"]
+  },
+  {
+   "id": "rca_rear_white",
+   "name": "RCA socket on the rear, white",
+   "kind": "socket",
+   "count": 10,
+   "size": {
+    "dia": {"v": 8.05, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.05, "how": "barrel"},
+    "h": {"v": 6.65, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "end 5.55 behind the edge of the plate, the wall stands 1.1 in front of it"}
+   },
+   "dims": {
+    "hole_dia": {"v": 3.0, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.05, "how": "hole"},
+    "insert_dia": {"v": 5.95, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.1, "how": "coloured insert"},
+    "collar_dia": {"v": 9.4, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.15, "how": "black collar at the wall"},
+    "foot_dia": {"v": 10.3, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.3, "how": "foot of the collar"},
+    "round_end": {"v": 1.0, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "rolled front edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.5, 0.6], [2.975, 0.6], [2.975, 6.3], [1.56, 6.3], [1.5, 0.6]], "colour": "#ece8e4"},
+     {"rz": [[0, 0], [5.15, 0], [5.15, 0.8], [4.375, 1.0], [0, 1.0]], "colour": "#0c0c0d"},
+     {"rz": [[2.975, 0.6], [4.025, 0.6], [4.025, 6.1], [3.775, 6.55], [3.425, 6.65], [2.975, 6.45], [2.975, 0.6]], "colour": "#c9a35a", "metal": true},
+     {"cyl": [3.1, 0.2], "at": [0, 0, 0.92], "colour": "#040404"}
+    ],
+    "base": "wall",
+    "c": "drw",
+    "src": "REAR_D+TOP",
+    "tol": 0.2
+   },
+   "look": {"type": "socket", "style": "rca_white", "ring_color": "#c9a35a", "insert_color": "#ece8e4"},
+   "material": "gold-plated barrel, plastic insert, black collar",
+   "colour": "#c9a35a",
+   "finish": "polished gold, rolled front edge",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "rings",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "side outline from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "REN_R",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/highlight.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "BA80",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/4/224791_Reloop_BA.jpg",
+     "shows": "the same sockets",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital"
+    }
+   ],
+   "build": ["Revolve barrel, insert and collar."],
+   "standard_part": "rca-jack",
+   "used_for": [
+    "rear.ch1_line_left",
+    "rear.ch1_cd_left",
+    "rear.ch2_phono_left",
+    "rear.ch2_cd_left",
+    "rear.ch3_phono_left",
+    "rear.ch3_cd_left",
+    "rear.ch4_line_left",
+    "rear.ch4_cd_left",
+    "rear.master_left",
+    "rear.rec_left"
+   ]
+  },
+  {
+   "id": "rca_rear_red",
+   "name": "RCA socket on the rear, red",
+   "kind": "socket",
+   "count": 10,
+   "size": {
+    "dia": {"v": 8.05, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.05, "how": "barrel"},
+    "h": {"v": 6.65, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "end 5.55 behind the edge of the plate, the wall stands 1.1 in front of it"}
+   },
+   "dims": {
+    "hole_dia": {"v": 3.0, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.05, "how": "hole"},
+    "insert_dia": {"v": 5.95, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.1, "how": "coloured insert"},
+    "collar_dia": {"v": 9.4, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.15, "how": "black collar at the wall"},
+    "foot_dia": {"v": 10.3, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.3, "how": "foot of the collar"},
+    "round_end": {"v": 1.0, "c": "drw", "src": "TOP+TOP80", "tol": 0.15, "how": "rolled front edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.5, 0.6], [2.975, 0.6], [2.975, 6.3], [1.56, 6.3], [1.5, 0.6]], "colour": "#823336"},
+     {"rz": [[0, 0], [5.15, 0], [5.15, 0.8], [4.375, 1.0], [0, 1.0]], "colour": "#0c0c0d"},
+     {"rz": [[2.975, 0.6], [4.025, 0.6], [4.025, 6.1], [3.775, 6.55], [3.425, 6.65], [2.975, 6.45], [2.975, 0.6]], "colour": "#c9a35a", "metal": true},
+     {"cyl": [3.1, 0.2], "at": [0, 0, 0.92], "colour": "#040404"}
+    ],
+    "base": "wall",
+    "c": "drw",
+    "src": "REAR_D+TOP",
+    "tol": 0.2
+   },
+   "look": {"type": "socket", "style": "rca_red", "ring_color": "#c9a35a", "insert_color": "#823336"},
+   "material": "gold-plated barrel, plastic insert, black collar",
+   "colour": "#c9a35a",
+   "finish": "polished gold, rolled front edge",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "rings",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "side outline from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "REN_R",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/highlight.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "BA80",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/4/224791_Reloop_BA.jpg",
+     "shows": "the same sockets",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital"
+    }
+   ],
+   "build": ["Revolve barrel, insert and collar."],
+   "standard_part": "rca-jack",
+   "used_for": [
+    "rear.ch1_line_right",
+    "rear.ch1_cd_right",
+    "rear.ch2_phono_right",
+    "rear.ch2_cd_right",
+    "rear.ch3_phono_right",
+    "rear.ch3_cd_right",
+    "rear.ch4_line_right",
+    "rear.ch4_cd_right",
+    "rear.master_right",
+    "rear.rec_right"
+   ]
+  },
+  {
+   "id": "gnd_post",
+   "name": "GND post",
+   "kind": "terminal",
+   "count": 2,
+   "size": {
+    "dia": {"v": 7.47, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.05, "how": "knurled head"},
+    "protrude": {"v": 8.8, "c": "photo", "src": "BA+REN_R", "tol": 0.5, "how": "end out of the wall"}
+   },
+   "dims": {
+    "teeth": {"v": 26.0, "c": "photo", "src": "BA", "tol": 3, "how": "straight knurl, counted on the visible half"},
+    "end_dia": {"v": 6.8, "c": "photo", "src": "BA", "tol": 0.2, "how": "flat end face"},
+    "slot_w": {"v": 1.6, "c": "photo", "src": "BA", "tol": 0.2, "how": "slot across the whole end"},
+    "slot_deep": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "shaded slot in BA"},
+    "base_dia": {"v": 8.0, "c": "photo", "src": "BA", "tol": 0.4, "how": "thin flange at the wall"},
+    "long_in_drawing": {"v": 10.8, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "the drawing shows a longer post with a domed end, 9.7 behind the edge of the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [4.0, 0], [4.0, 0.6], [3.73, 0.8], [3.73, 8.35], [3.4, 8.8], [0, 8.8]], "colour": "#c3bfc0", "metal": true},
+     {"box": [0.42, 0.7, 8.4], "at": [0.0, -3.78, 0.8], "turn": 0.0, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [0.905, -3.67, 0.8], "turn": 13.85, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [1.757, -3.347, 0.8], "turn": 27.69, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [2.507, -2.829, 0.8], "turn": 41.54, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [3.111, -2.147, 0.8], "turn": 55.38, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [3.534, -1.34, 0.8], "turn": 69.23, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [3.752, -0.456, 0.8], "turn": 83.08, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [3.752, 0.456, 0.8], "turn": 96.92, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [3.534, 1.34, 0.8], "turn": 110.77, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [3.111, 2.147, 0.8], "turn": 124.62, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [2.507, 2.829, 0.8], "turn": 138.46, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [1.757, 3.347, 0.8], "turn": 152.31, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [0.905, 3.67, 0.8], "turn": 166.15, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [-0.0, 3.78, 0.8], "turn": 180.0, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [-0.905, 3.67, 0.8], "turn": 193.85, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [-1.757, 3.347, 0.8], "turn": 207.69, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [-2.507, 2.829, 0.8], "turn": 221.54, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [-3.111, 2.147, 0.8], "turn": 235.38, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [-3.534, 1.34, 0.8], "turn": 249.23, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [-3.752, 0.456, 0.8], "turn": 263.08, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [-3.752, -0.456, 0.8], "turn": 276.92, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [-3.534, -1.34, 0.8], "turn": 290.77, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [-3.111, -2.147, 0.8], "turn": 304.62, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [-2.507, -2.829, 0.8], "turn": 318.46, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [-1.757, -3.347, 0.8], "turn": 332.31, "cut": true},
+     {"box": [0.42, 0.7, 8.4], "at": [-0.905, -3.67, 0.8], "turn": 346.15, "cut": true},
+     {"box": [1.6, 9.0, 3.0], "at": [0, 0, 7.6], "cut": true}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "BA+REAR_D",
+    "tol": 0.4
+   },
+   "look": {"type": "terminal", "style": "ground"},
+   "material": "nickel-plated steel",
+   "colour": "#c3bfc0",
+   "finish": "bright, straight knurl round the head, flat end with a screwdriver slot",
+   "detail": [
+    "The slot stands as the post was left: upright at CH-3, leaning at CH-2 (see rot_deg).",
+    "Only CH-3 and CH-2 have a post; the drawing from above shows one at all four channels."
+   ],
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "end with slot",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "knurl, slot, length",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "REN_R",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/highlight.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "BA80",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/4/224791_Reloop_BA.jpg",
+     "shows": "the same post",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital"
+    }
+   ],
+   "build": ["Turned post, straight knurl of 26 teeth, slot across the end."],
+   "unknown": ["exact count of the teeth"],
+   "used_for": ["rear.ch3_ground", "rear.ch2_ground"]
+  },
+  {
+   "id": "jack_control",
+   "name": "CONTROL, 3.5 mm jack",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 8.04, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.05, "how": "ring"},
+    "protrude": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "nearly flush black ring in BA"}
+   },
+   "dims": {
+    "hole_dia": {"v": 3.4, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.05, "how": "hole"},
+    "funnel_dia": {"v": 4.6, "c": "photo", "src": "BA", "tol": 0.4, "how": "bevel round the hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.7, -6.0], [3.85, -6.0], [3.85, 0.0], [4.02, 0.0], [4.02, 0.3], [3.8, 0.5], [2.6, 0.5], [2.3, 0.35], [1.7, -0.5], [1.7, -6.0]], "colour": "#111112"},
+     {"cyl": [3.4, 0.2], "at": [0, 0, -6.0], "colour": "#020202"}
+    ],
+    "base": "wall",
+    "c": "drw",
+    "src": "REAR_D+BA",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "black plastic",
+   "colour": "#111112",
+   "finish": "satin, soft light on the funnel",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "rings",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "REN_R",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/highlight.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "BA80",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/4/224791_Reloop_BA.jpg",
+     "shows": "the same socket",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital"
+    }
+   ],
+   "build": ["Revolve the ring with its funnel."],
+   "standard_part": "jack-3-5",
+   "used_for": ["rear.ch1_control", "rear.ch2_control", "rear.ch3_control", "rear.ch4_control"]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR socket, male, sunk",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 24.36, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.1, "how": "flange"},
+    "protrude": {"v": 1.0, "c": "est", "src": null, "tol": 0.6, "how": "flange with two steps, hardly out of the wall in BA"}
+   },
+   "dims": {
+    "step_dia": {"v": 23.74, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.1, "how": "inner edge of the flange's rim"},
+    "mouth_dia": {"v": 20.8, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.2, "how": "mouth of the sunk part"},
+    "cup_dia": {"v": 16.9, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.15, "how": "cup"},
+    "cup_edge_deep": {"v": 5.4, "c": "photo", "src": "BA", "tol": 1.0, "how": "the edge of the cup lies this deep: it stands 1.5 higher than its mouth in the photo from above"},
+    "pin_dia": {"v": 2.33, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.1, "how": "pins"},
+    "pin_circle_r": {"v": 4.0, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.05, "how": "pins from the middle"},
+    "pin_tip_deep": {"v": 6.9, "c": "photo", "src": "BA", "tol": 1.0, "how": "ends of the pins under the wall's surface, from their shift in the photo"},
+    "cup_deep": {"v": 16.0, "c": "est", "src": null, "tol": 3, "how": "usual depth of a chassis plug"},
+    "guide_w": {"v": 5.5, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.4, "how": "guide slot at the left, z 20 to 25.5"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [
+       [8.45, -16.0], [10.6, -16.0], [10.7, 0.0], [12.18, 0.0], [12.18, 0.75], [11.87, 1.0], [10.65, 1.0], [10.4, 0.7], [10.0, -5.0], [9.7, -5.4], [8.65, -5.4], [8.45, -5.7],
+       [8.45, -16.0]
+      ],
+      "colour": "#151516"
+     },
+     {"box": [2.4, 5.5, 3.0], "at": [-10.6, 0, 0.2], "cut": true},
+     {"cyl": [16.9, 0.4], "at": [0, 0, -16.0], "colour": "#070708"},
+     {"rz": [[0, -15.8], [1.165, -15.8], [1.165, -7.6], [0.8, -7.05], [0, -6.9]], "at": [0, -4.0, 0], "colour": "#d8d3cf", "metal": true},
+     {"rz": [[0, -15.8], [1.165, -15.8], [1.165, -7.6], [0.8, -7.05], [0, -6.9]], "at": [0, 4.0, 0], "colour": "#d8d3cf", "metal": true},
+     {"rz": [[0, -15.8], [1.165, -15.8], [1.165, -7.6], [0.8, -7.05], [0, -6.9]], "at": [4.0, 0, 0], "colour": "#d8d3cf", "metal": true}
+    ],
+    "base": "wall",
+    "c": "drw",
+    "src": "REAR_D+BA",
+    "tol": 0.5
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic shell, silver-plated pins",
+   "colour": "#151516",
+   "finish": "satin",
+   "detail": ["Pins at the top, right and bottom; a guide slot at the left.", "The round mouth narrows to the cup 5 mm behind the wall: its lower half is lit in the photo."],
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "rings, pins, guide slot",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "depth, look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "REN_R",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/highlight.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "BA80",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/4/224791_Reloop_BA.jpg",
+     "shows": "the same sockets",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital"
+    }
+   ],
+   "build": ["Revolve the flange with the sunk mouth and the cup.", "Three pins with round ends deep in the cup."],
+   "standard_part": "xlr-male",
+   "used_for": ["rear.master_xlr_right", "rear.master_xlr_left"]
+  },
+  {
+   "id": "power_switch",
+   "name": "POWER rocker switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.8, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.3, "how": "frame"},
+    "hgt": {"v": 14.8, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.3, "how": "frame"},
+    "protrude": {"v": 6.25, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "ridge 5.15 behind the edge of the plate, the wall stands 1.1 in front of it"}
+   },
+   "dims": {
+    "frame_h": {"v": 2.05, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "frame above the wall"},
+    "rocker_w": {"v": 15.5, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.15, "how": "opening of the frame"},
+    "rocker_h": {"v": 10.9, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.15, "how": "opening of the frame"},
+    "dot_dia": {"v": 1.75, "c": "photo", "src": "BA", "tol": 0.15, "how": "white dot"},
+    "dot_right": {"v": 1.95, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.3, "how": "white dot, right of the middle"},
+    "ridge_x": {"v": 3.8, "c": "drw", "src": "TOP+TOP80", "tol": 0.2, "how": "ridge, right of the middle seen from behind"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [20.8, 14.8, 2.05], "r": 0.6, "bevel": 0.35, "colour": "#19191a"},
+     {"box": [15.5, 10.9, 6.0], "at": [0, 0, 0.4], "cut": true},
+     {"box": [15.4, 10.8, 0.1], "at": [0, 0, 0.4], "colour": "#040404"},
+     {
+      "pts": [
+       [7.645, 2.0], [6.945, 2.97], [5.945, 4.03], [4.945, 5.16], [4.445, 5.71], [3.945, 6.22], [3.445, 6.23], [2.945, 5.96], [1.945, 5.23], [0.945, 4.6], [-0.055, 4.02],
+       [-2.055, 3.26], [-4.055, 2.66], [-6.055, 2.05], [-7.655, 1.8], [-7.6, 0.5], [7.6, 0.5]
+      ],
+      "d": 10.6,
+      "colour": "#1b1b1d"
+     },
+     {"cyl": [1.75, 0.08], "at": [1.95, 0, 5.42], "axis": [-0.57, 0, 0.82], "colour": "#f0eff2"}
+    ],
+    "base": "wall",
+    "c": "drw",
+    "src": "REAR_D+TOP80",
+    "tol": 0.3
+   },
+   "look": {"type": "switch", "style": "rocker", "cap_color": "#161617"},
+   "material": "black plastic",
+   "colour": "#19191a",
+   "finish": "fine texture, soft light on the ridge",
+   "detail": ["The high ridge at the right belongs to the place shown in all photos."],
+   "motion": {"kind": "rocker", "axis": "z", "range_deg": {"v": 16.0, "c": "est", "src": null, "tol": 6, "how": "usual rocker"}},
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "frame, opening, dot",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "outline of the rocker from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "BA80",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/4/224791_Reloop_BA.jpg",
+     "shows": "the same switch",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital"
+    }
+   ],
+   "build": ["Frame, opening, rocker with its ridge, white dot on the long slope."],
+   "standard_part": "rocker-switch",
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "iec_inlet",
+   "name": "Mains inlet IEC C14",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 31.0, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.2, "how": "outer body"},
+    "hgt": {"v": 22.8, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.2, "how": "outer body"},
+    "protrude": {"v": 1.8, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "0.7 behind the edge of the plate, the wall stands 1.1 in front of it"}
+   },
+   "dims": {
+    "corner_r": {"v": 4.4, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.5, "how": "outer corners"},
+    "inner_w": {"v": 24.6, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.2, "how": "opening"},
+    "inner_h": {"v": 16.4, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.2, "how": "opening"},
+    "cut_w": {"v": 4.2, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.3, "how": "two upper corners cut, across"},
+    "cut_h": {"v": 4.8, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.3, "how": "two upper corners cut, down"},
+    "pin_w": {"v": 2.1, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.1, "how": "pin"},
+    "pin_h": {"v": 4.1, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.15, "how": "pin"},
+    "pin_pitch": {"v": 14.1, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.1, "how": "outer pins"},
+    "earth_offset": {"v": 4.0, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.15, "how": "middle pin above the others"},
+    "pin_tip_deep": {"v": 4.1, "c": "photo", "src": "BA", "tol": 1.5, "how": "ends of the pins under the wall's surface, from their shift in the photo"},
+    "recess": {"v": 16.0, "c": "est", "src": null, "tol": 3, "how": "usual depth of a C14 inlet"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [27.6, 19.4, 17.0], "r": 3.0, "at": [0, 0, -17.0], "colour": "#1c1b20"},
+     {"box": [31.0, 22.8, 1.8], "r": 4.4, "bevel": 0.4, "colour": "#242329"},
+     {
+      "xy": [[-12.3, -3.4], [-8.1, -8.2], [8.1, -8.2], [12.3, -3.4], [12.3, 5.9], [11.5, 7.6], [10.0, 8.2], [-10.0, 8.2], [-11.5, 7.6], [-12.3, 5.9]],
+      "h": 30.0,
+      "at": [0, 0, -15.0],
+      "cut": true
+     },
+     {
+      "xy": [[-12.3, -3.4], [-8.1, -8.2], [8.1, -8.2], [12.3, -3.4], [12.3, 5.9], [11.5, 7.6], [10.0, 8.2], [-10.0, 8.2], [-11.5, 7.6], [-12.3, 5.9]],
+      "h": 0.2,
+      "at": [0, 0, -15.0],
+      "colour": "#060709"
+     },
+     {"box": [2.1, 4.1, 10.9], "at": [-0.1, -2.0, -15.0], "r": 0.3, "bevel": 0.4, "colour": "#cfc8c3", "metal": true},
+     {"box": [2.1, 4.1, 10.9], "at": [-7.1, 2.0, -15.0], "r": 0.3, "bevel": 0.4, "colour": "#cfc8c3", "metal": true},
+     {"box": [2.1, 4.1, 10.9], "at": [7.0, 2.0, -15.0], "r": 0.3, "bevel": 0.4, "colour": "#cfc8c3", "metal": true}
+    ],
+    "base": "wall",
+    "c": "drw",
+    "src": "REAR_D+BA",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "iec"},
+   "material": "black plastic, metal pins",
+   "colour": "#242329",
+   "finish": "satin, slightly violet dark grey in light",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "outline, opening, pins",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "BA80",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/4/224791_Reloop_BA.jpg",
+     "shows": "the same inlet",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital"
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "height above the wall",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Body with 4.4 mm corners, deep opening with two cut corners at the top, three flat pins."],
+   "standard_part": "iec-c14",
+   "used_for": ["rear.mains"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.9, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.3, "how": "shell"},
+    "hgt": {"v": 10.8, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.3, "how": "shell"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "the shell stands just out of the wall"}
+   },
+   "dims": {
+    "opening_w": {"v": 8.7, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.3, "how": "opening"},
+    "opening_h": {"v": 8.1, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.3, "how": "opening"},
+    "tongue_w": {"v": 5.6, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.3, "how": "tongue"},
+    "tongue_h": {"v": 3.1, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.3, "how": "tongue"},
+    "tongue_deep": {"v": 1.0, "c": "est", "src": null, "tol": 0.7, "how": "face of the tongue behind the rim"},
+    "recess": {"v": 9.0, "c": "est", "src": null, "tol": 3, "how": "usual depth"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [11.9, 10.8, 10.4], "r": 0.4, "at": [0, 0, -10.0], "colour": "#cfc7c4", "metal": true},
+     {"xy": [[-4.35, -1.6], [-2.45, -4.05], [2.45, -4.05], [4.35, -1.6], [4.35, 4.05], [-4.35, 4.05]], "h": 20.0, "at": [0, 0, -9.0], "cut": true},
+     {
+      "xy": [[-4.35, -1.6], [-2.45, -4.05], [2.45, -4.05], [4.35, -1.6], [4.35, 4.05], [-4.35, 4.05]],
+      "holes": [[[-4.05, -1.47], [-2.28, -3.73], [2.28, -3.73], [4.05, -1.47], [4.05, 3.73], [-4.05, 3.73]]],
+      "h": 8.3,
+      "at": [0, 0, -9.0],
+      "colour": "#c8482f"
+     },
+     {"xy": [[-4.35, -1.6], [-2.45, -4.05], [2.45, -4.05], [4.35, -1.6], [4.35, 4.05], [-4.35, 4.05]], "h": 0.3, "at": [0, 0, -9.0], "colour": "#7c2419"},
+     {"box": [5.6, 3.1, 8.2], "at": [-0.1, 0.4, -8.8], "bevel": 0.3, "colour": "#dd7a66"}
+    ],
+    "base": "wall",
+    "c": "drw",
+    "src": "REAR_D+BA",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "nickel-plated shell, orange-red translucent plastic inside",
+   "colour": "#cfc7c4",
+   "finish": "bright shell, glossy red inside",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "shell, opening, tongue",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "USBPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_usb.jpg",
+     "shows": "close, colours",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "colours: shell silver, inside orange-red",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "REN_R",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/highlight.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Shell, opening with two cut corners at the top, orange-red lining, tongue."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "usb_a",
+   "name": "USB type A socket of the hub",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "w": {"v": 13.6, "c": "photo", "src": "BA", "tol": 0.3, "how": "shell with its bent lips"},
+    "hgt": {"v": 5.7, "c": "photo", "src": "BA", "tol": 0.3, "how": "shell with its bent lips"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.5, "how": "bright lips stand just out of the wall"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.5, "c": "est", "src": null, "tol": 0.2, "how": "standard type A opening"},
+    "opening_h": {"v": 5.12, "c": "est", "src": null, "tol": 0.2, "how": "standard type A opening"},
+    "tongue_h": {"v": 1.84, "c": "est", "src": null, "tol": 0.2, "how": "standard tongue"},
+    "tongue_w": {"v": 11.1, "c": "est", "src": null, "tol": 0.2, "how": "standard tongue"},
+    "recess": {"v": 9.0, "c": "est", "src": null, "tol": 3, "how": "usual depth"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [13.2, 5.4, 9.4], "r": 0.3, "at": [0, 0, -9.0], "colour": "#b7b1ae", "metal": true},
+     {"box": [13.6, 5.7, 0.3], "r": 0.4, "at": [0, 0, 0.3], "colour": "#d9d4d0", "metal": true},
+     {"box": [12.5, 5.12, 20.0], "r": 0.2, "at": [0, 0, -8.6], "cut": true},
+     {"box": [12.5, 5.12, 0.2], "at": [0, 0, -8.6], "colour": "#050506"},
+     {"box": [11.1, 1.84, 8.3], "at": [0, -0.95, -8.4], "colour": "#17171a"},
+     {"box": [1.0, 0.08, 6.0], "at": [-3.5, 0.02, -7.0], "colour": "#c9a15a", "metal": true},
+     {"box": [1.0, 0.08, 6.0], "at": [-1.0, 0.02, -7.0], "colour": "#c9a15a", "metal": true},
+     {"box": [1.0, 0.08, 6.0], "at": [1.0, 0.02, -7.0], "colour": "#c9a15a", "metal": true},
+     {"box": [1.0, 0.08, 6.0], "at": [3.5, 0.02, -7.0], "colour": "#c9a15a", "metal": true},
+     {"box": [1.5, 0.5, 2.0], "at": [-3.0, 2.2, -3.0], "colour": "#a59c98", "metal": true},
+     {"box": [1.5, 0.5, 2.0], "at": [3.0, 2.2, -3.0], "colour": "#a59c98", "metal": true}
+    ],
+    "base": "wall",
+    "c": "photo",
+    "src": "BA+REAR_D",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "usb_a"},
+   "material": "nickel-plated shell, black plastic tongue, gold contacts",
+   "colour": "#b7b1ae",
+   "finish": "bright lips, dark inside",
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "lips, tongue, contacts",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "USBPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_usb.jpg",
+     "shows": "close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "place and size",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "REN_R",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/highlight.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Thin shell with bent lips, black tongue in the upper half with four gold contacts, two springs at the bottom."],
+   "standard_part": "usb-a-receptacle",
+   "used_for": ["rear.usb_hub_1", "rear.usb_hub_2", "rear.usb_hub_3"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 2.95, "c": "photo", "src": "BA", "tol": 0.15, "how": "slot"},
+    "hgt": {"v": 7.2, "c": "photo", "src": "BA", "tol": 0.2, "how": "slot"},
+    "recess": {"v": 3.5, "c": "est", "src": null, "tol": 1.5, "how": "the slot goes through the sheet; dark behind"}
+   },
+   "dims": {
+    "corner_r": {"v": 0.7, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.3, "how": "corner"},
+    "lower_than_drawing": {"v": 2.6, "c": "photo", "src": "BA", "tol": 0.3, "how": "the drawing shows the slot higher: z 43.0 to 50.2"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [5.0, 9.0, 0.3], "at": [0, 0, -3.5], "colour": "#020202"}], "base": "wall", "c": "photo", "src": "BA+REAR_D", "tol": 0.3},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the rear wall",
+   "colour": "#020202",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "place and size",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "size, corner",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "BA80",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/4/224791_Reloop_BA.jpg",
+     "shows": "the same slot",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital"
+    }
+   ],
+   "build": ["Cut the slot; a dark plate stands behind it."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "screw_wall",
+   "name": "Screw of the sockets in the rear wall",
+   "kind": "screw",
+   "count": 14,
+   "size": {
+    "dia": {"v": 5.7, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.15, "how": "head"},
+    "h": {"v": 1.85, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "0.6 to 0.9 behind the edge of the plate, the wall stands 1.1 in front of it"}
+   },
+   "dims": {"cross_w": {"v": 2.9, "c": "est", "src": null, "tol": 0.5, "how": "cross recess, about half the head"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.85, 0], [2.85, 0.7], [2.5, 1.35], [1.7, 1.72], [0, 1.85]], "colour": "#161617", "metal": false},
+     {"box": [2.85, 0.74, 1.5], "at": [0, 0, 0.95], "turn": 20, "cut": true},
+     {"box": [0.74, 2.85, 1.5], "at": [0, 0, 0.95], "turn": 20, "cut": true}
+    ],
+    "base": "surface it sits on",
+    "c": "drw",
+    "src": "REAR_D+BA",
+    "tol": 0.15
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#161617",
+   "finish": "black, glossy edges",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "place and size",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "BA80",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/4/224791_Reloop_BA.jpg",
+     "shows": "the same screws",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital"
+    },
+    {
+     "source": "TOP80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "height",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 4
+    }
+   ],
+   "build": ["Head by its outline, cross recess (Phillips)."],
+   "used_for": [
+    "rear.screw_ch1",
+    "rear.screw_ch2",
+    "rear.screw_ch3",
+    "rear.screw_ch4",
+    "rear.screw_master",
+    "rear.screw_hub",
+    "rear.screw_xlr_right_upper",
+    "rear.screw_xlr_right_lower",
+    "rear.screw_xlr_left_upper",
+    "rear.screw_xlr_left_lower",
+    "rear.screw_board",
+    "rear.screw_corner",
+    "rear.screw_mains_1",
+    "rear.screw_mains_2"
+   ]
+  },
+  {
+   "id": "screw_usb",
+   "name": "Small screw over the USB socket",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 3.6, "c": "photo", "src": "BA", "tol": 0.3, "how": "head"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "as the other rear screws, smaller head"}
+   },
+   "dims": {"cross_w": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "cross recess, about half the head"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [1.8, 0], [1.8, 0.42], [1.512, 0.864], [1.008, 1.116], [0, 1.2]], "colour": "#161617", "metal": false},
+     {"box": [1.8, 0.47, 1.5], "at": [0, 0, 0.3], "turn": 20, "cut": true},
+     {"box": [0.47, 1.8, 1.5], "at": [0, 0, 0.3], "turn": 20, "cut": true}
+    ],
+    "base": "surface it sits on",
+    "c": "photo",
+    "src": "BA+REAR_D",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#161617",
+   "finish": "black",
+   "references": [
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "place",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "USBPIC",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/products/rmx90dvs/detail_usb.jpg",
+     "shows": "close",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    }
+   ],
+   "build": ["Head by its outline, cross recess (Phillips)."],
+   "used_for": ["rear.screw_usb"]
+  },
+  {
+   "id": "screw_bottom",
+   "name": "Screw under the case",
+   "kind": "screw",
+   "count": 2,
+   "size": {
+    "dia": {"v": 6.3, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "head"},
+    "h": {"v": 1.9, "c": "drw", "src": "FRONT_D+WALL80", "tol": 0.1, "how": "head below the case"}
+   },
+   "dims": {"cross_w": {"v": 3.1, "c": "est", "src": null, "tol": 0.5, "how": "cross recess, about half the head"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [3.15, 0], [3.15, 1.0], [2.9, 1.6], [2.2, 1.9], [0, 1.9]], "colour": "#19191a", "metal": false},
+     {"box": [3.15, 0.82, 1.5], "at": [0, 0, 1.0], "turn": 20, "cut": true},
+     {"box": [0.82, 3.15, 1.5], "at": [0, 0, 1.0], "turn": 20, "cut": true}
+    ],
+    "base": "surface it sits on",
+    "c": "drw",
+    "src": "FRONT_D+REAR_D",
+    "tol": 0.15
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#19191a",
+   "finish": "black",
+   "detail": ["Two heads are drawn below the case at the right half; other screws of the bottom are not known."],
+   "references": [
+    {
+     "source": "FRONT_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "WALL80",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/2/4/224791_Reloop_IM.pdf",
+     "shows": "outline at double resolution",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital",
+     "pdf_page": 5
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "outline",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    }
+   ],
+   "build": ["Head by its outline, cross recess (Phillips)."],
+   "used_for": ["bottom.screw_1", "bottom.screw_2"]
+  },
+  {
+   "id": "screw_earth",
+   "name": "Earth screw with toothed washer",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.9, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.2, "how": "head"},
+    "h": {"v": 2.3, "c": "drw", "src": "TOP+TOP80", "tol": 0.3, "how": "1.2 behind the edge of the plate, the wall stands 1.1 in front of it"}
+   },
+   "dims": {
+    "cross_w": {"v": 3.0, "c": "est", "src": null, "tol": 0.5, "how": "cross recess, about half the head"},
+    "washer_dia": {"v": 8.45, "c": "drw", "src": "REAR_D+WALL80", "tol": 0.2, "how": "tips of the teeth"},
+    "teeth": 9
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0.3], [2.95, 0.3], [2.95, 1.1], [2.6, 1.75], [1.8, 2.15], [0, 2.3]], "colour": "#1a1a1b", "metal": false},
+     {"box": [2.95, 0.77, 1.5], "at": [0, 0, 1.4], "turn": 20, "cut": true},
+     {"box": [0.77, 2.95, 1.5], "at": [0, 0, 1.4], "turn": 20, "cut": true},
+     {"box": [1.35, 1.5, 0.5], "at": [0.0, -3.5, 0.1], "turn": 0, "colour": "#d9d2cd", "metal": true, "r": 0.3},
+     {"box": [1.35, 1.5, 0.5], "at": [2.25, -2.681, 0.1], "turn": 40, "colour": "#d9d2cd", "metal": true, "r": 0.3},
+     {"box": [1.35, 1.5, 0.5], "at": [3.447, -0.608, 0.1], "turn": 80, "colour": "#d9d2cd", "metal": true, "r": 0.3},
+     {"box": [1.35, 1.5, 0.5], "at": [3.031, 1.75, 0.1], "turn": 120, "colour": "#d9d2cd", "metal": true, "r": 0.3},
+     {"box": [1.35, 1.5, 0.5], "at": [1.197, 3.289, 0.1], "turn": 160, "colour": "#d9d2cd", "metal": true, "r": 0.3},
+     {"box": [1.35, 1.5, 0.5], "at": [-1.197, 3.289, 0.1], "turn": 200, "colour": "#d9d2cd", "metal": true, "r": 0.3},
+     {"box": [1.35, 1.5, 0.5], "at": [-3.031, 1.75, 0.1], "turn": 240, "colour": "#d9d2cd", "metal": true, "r": 0.3},
+     {"box": [1.35, 1.5, 0.5], "at": [-3.447, -0.608, 0.1], "turn": 280, "colour": "#d9d2cd", "metal": true, "r": 0.3},
+     {"box": [1.35, 1.5, 0.5], "at": [-2.25, -2.681, 0.1], "turn": 320, "colour": "#d9d2cd", "metal": true, "r": 0.3}
+    ],
+    "base": "surface it sits on",
+    "c": "drw",
+    "src": "REAR_D+BA",
+    "tol": 0.15
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1a1a1b",
+   "finish": "black head on a bright washer",
+   "detail": ["Bright toothed washer, nine teeth, under a black screw."],
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.reloop.com/media/catalog/product/pdf/2/3/2/232554_Reloop_IM.pdf",
+     "shows": "head and teeth",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs",
+     "pdf_page": 5
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/3/2/232554_Reloop_BA.jpg",
+     "shows": "real look",
+     "found_on": "https://www.reloop.com/reloop-rmx-90-dvs"
+    },
+    {
+     "source": "BA80",
+     "url": "https://www.reloop.com/media/catalog/product/2/2/4/224791_Reloop_BA.jpg",
+     "shows": "the same screw",
+     "found_on": "https://www.reloop.com/reloop-rmx-80-digital"
+    }
+   ],
+   "build": ["Head by its outline, cross recess (Phillips)."],
+   "used_for": ["rear.screw_earth"]
+  }
+ ]
+}
