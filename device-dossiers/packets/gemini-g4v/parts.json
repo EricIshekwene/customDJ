@@ -1,0 +1,2060 @@
+{
+ "schema": "parts/2.0",
+ "id": "gemini-g4v",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "body_box",
+   "name": "Body box: rear wall, two end walls and bottom",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 524.4, "c": "pub", "src": "SPEC", "tol": 0.3, "how": "width; the vector drawing gives 534.0 - 9.6"},
+    "d": {"v": 315.2, "c": "photo", "src": "END", "tol": 0.8, "how": "from the rear wall to the inside of the skirt"},
+    "h": {
+     "v": 43.5,
+     "c": "photo",
+     "src": "SPEC+END",
+     "tol": 0.4,
+     "how": "body without feet: on the solved front photo the skirt ends 0.2 mm above the zero of a 45 mm high body - edge of the sheet at the rear right corner - 0.3"
+    }
+   },
+   "dims": {
+    "end_wall_inset": {"v": 4.8, "c": "photo", "src": "FRONT+REAR_L", "tol": 0.5, "how": "each end wall under the cover"},
+    "rear_wall_inset": {"v": 2.8, "c": "photo", "src": "END", "tol": 0.4, "how": "the cover stands out over the rear wall"},
+    "edge_r": {"v": 1.0, "c": "photo", "src": "END", "tol": 0.4, "how": "folded sheet edges"},
+    "sheet": {"v": 1.2, "c": "est", "src": null, "tol": 0.3, "how": "as the cover"},
+    "gap_under_cover": {"v": 0.5, "c": "photo", "src": "END", "tol": 0.3, "how": "black joint between cover and end wall"},
+    "end_wall_plug": {"y_mm": 313.5, "z_above_body_bottom_mm": 8, "dia_mm": 4, "note": "small dark round plug or hole near the front lower corner of the end wall, seen on END"}
+   },
+   "profile": {
+    "what": "folded box with the holes of the rear wall; it is hollow in reality",
+    "c": "photo",
+    "src": "END+REAR_L+REAR_M+REAR_R",
+    "tol": 0.8,
+    "solids": [
+     {"box": [524.4, 315.2, 43.5], "r": 1.0, "bevel": 1.0},
+     {"cyl": [17.4, 14], "at": [137.8, -158.1, 21], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [17.4, 14], "at": [106.2, -158.1, 21], "axis": [0, 1, 0], "cut": true},
+     {"box": [12.2, 10, 11.2], "at": [-76.1, -153.1, 8.3], "cut": true},
+     {"box": [9.5, 11, 11.5], "at": [-125.8, -152.6, 8.45], "cut": true},
+     {"box": [3.3, 3, 7.0], "at": [246.1, -156.6, 14.0], "cut": true},
+     {"cyl": [13.2, 4], "at": [-154.0, -158.1, 21.1], "axis": [0, 1, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "bent sheet steel",
+   "colour": "#38383b",
+   "finish": "dark grey metallic paint, fine grain",
+   "detail": ["The cover lies on it like a lid: it stands out 2.8 mm at the rear and 4.8 mm at both ends; a thin black joint shows between them."],
+   "references": [
+    {
+     "source": "END",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123829/Gemini-G4V-4-Channel-Virtual-DJ-Controller00016.jpg",
+     "shows": "right end wall",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "REAR_L",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_24.jpg",
+     "shows": "rear wall and its corner",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REAR_R",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_26.jpg",
+     "shows": "rear wall, left corner",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    }
+   ],
+   "build": ["Box with 1 mm rounded edges.", "Holes for the sockets come with each socket."],
+   "unknown": ["underside: screws, vents and label were never pictured"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover (flat part of the bent sheet)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 534.0, "c": "pub", "src": "SPEC", "tol": 0.3, "how": "width; the vector drawing gives 534.0"},
+    "d": {"v": 313.86, "c": "drw", "src": "TOP", "tol": 0.2, "how": "line where the bend begins"},
+    "h": {"v": 1.2, "c": "photo", "src": "END", "tol": 0.3, "how": "edge of the sheet at the rear right corner"}
+   },
+   "dims": {"bend_radius_outer": {"v": 6.1, "c": "photo", "src": "END", "tol": 0.6, "how": "front edge"}},
+   "look": {"type": "plate"},
+   "material": "sheet steel",
+   "colour": "#4b4b4f",
+   "finish": "dark grey metallic paint, fine grain; black gloss fields printed on it",
+   "detail": ["One sheet with the front skirt: model both without a seam."],
+   "references": [
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "outline, bend line and every opening", "pdf_page": 3},
+    {
+     "source": "FRONT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123825/Gemini-G4V-4-Channel-Virtual-DJ-Controller00015.jpg",
+     "shows": "colour and gloss",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "END",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123829/Gemini-G4V-4-Channel-Virtual-DJ-Controller00016.jpg",
+     "shows": "thickness",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    }
+   ],
+   "build": ["Plate with one opening for each control.", "Join it to the front skirt."],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "front_skirt",
+   "name": "Front skirt (the same sheet, bent down)",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 534.0, "c": "pub", "src": "SPEC", "tol": 0.3, "how": "width; the vector drawing gives 534.0"},
+    "d": {"v": 6.14, "c": "drw", "src": "TOP", "tol": 0.2, "how": "from the bend line to the front"},
+    "h": {
+     "v": 45.0,
+     "c": "photo",
+     "src": "SPEC+REARPRE",
+     "tol": 1.2,
+     "how": "body without feet: on the solved front photo the skirt ends 0.2 mm above the zero of a 45 mm high body + about 1.5 to 2 mm of the feet shows below the rear edge; they stand back from it - about 1.5 to 2 mm of the feet shows below the rear edge; they stand back from it"
+    }
+   },
+   "profile": {
+    "what": "bent sheet seen from its end",
+    "c": "photo",
+    "src": "END",
+    "tol": 0.6,
+    "solids": [
+     {
+      "side": [
+       [-3.07, 45.0], [-1.872, 44.882], [-0.72, 44.533], [0.341, 43.965], [1.272, 43.202], [2.035, 42.271], [2.603, 41.21], [2.952, 40.058], [3.07, 38.86], [3.07, 0.0],
+       [1.87, 0.0], [1.87, 38.86], [1.775, 39.824], [1.494, 40.75], [1.037, 41.605], [0.423, 42.353], [-0.325, 42.967], [-1.18, 43.424], [-2.106, 43.705], [-3.07, 43.8]
+      ],
+      "w": 534
+     }
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "sheet steel",
+   "colour": "#454548",
+   "finish": "as the cover",
+   "detail": ["Runs over the full width and covers the front ends of the end walls."],
+   "references": [
+    {
+     "source": "END",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123829/Gemini-G4V-4-Channel-Virtual-DJ-Controller00016.jpg",
+     "shows": "bend and skirt from the side",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123825/Gemini-G4V-4-Channel-Virtual-DJ-Controller00015.jpg",
+     "shows": "front wall",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_9.jpg",
+     "shows": "bend with its highlight",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    }
+   ],
+   "build": ["Sweep the bent section along the full width."],
+   "used_for": ["skirt"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 20.0, "c": "photo", "src": "REARPRE", "tol": 4, "how": "17 to 19 mm visible"},
+    "h": {"v": 2.5, "c": "photo", "src": "REARPRE", "tol": 1.2, "how": "about 1.5 to 2 mm of the feet shows below the rear edge; they stand back from it"}
+   },
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#0d0d0d",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "REARPRE",
+     "url": "https://www.digitaldjtips.com/app/uploads/2013/10/G4V-back.jpg",
+     "shows": "two feet below the rear edge",
+     "found_on": "https://www.digitaldjtips.com/reviews/gemini-g4v/"
+    },
+    {
+     "source": "REARPRE2",
+     "url": "https://cdn.mos.cms.futurecdn.net/1230a2ca8a72f8eef91b39c3d0d792be.jpg",
+     "shows": "the same pair on the uncut picture",
+     "found_on": "https://www.musicradar.com/news/tech/gemini-unveils-g4v-dj-controller-580451"
+    }
+   ],
+   "build": ["Low round disc with a softly rounded lower edge."],
+   "unknown": ["true height, how it is fixed"],
+   "used_for": ["foot_lrear", "foot_rrear", "foot_lfront", "foot_rfront"]
+  },
+  {
+   "id": "screw_top",
+   "name": "Top cover screw, countersunk",
+   "kind": "screw",
+   "count": 14,
+   "size": {"dia": {"v": 6.0, "c": "photo", "src": "SHIFTKEY", "tol": 0.5, "how": "head"}, "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.4, "how": "flat to low head"}},
+   "profile": {
+    "what": "head with a cross recess",
+    "c": "photo",
+    "src": "SHIFTKEY",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0.0], [3.0, 0.0], [3.0, 0.12], [2.4, 0.3], [0, 0.3]]},
+     {"box": [3.45, 0.9, 3], "r": 0.1, "at": [0, 0, 0.03], "cut": true},
+     {"box": [0.9, 3.45, 3], "r": 0.1, "at": [0, 0, 0.03], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#2a2a2c",
+   "finish": "metal",
+   "detail": ["Dark, with bright worn rings; sits in a round dimple."],
+   "references": [
+    {
+     "source": "SHIFTKEY",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_20.jpg",
+     "shows": "screw beside the SCRATCH key",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REAR_L",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_24.jpg",
+     "shows": "three screws along the rear edge",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "XF",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_10.jpg",
+     "shows": "screw at the end of the crossfader",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    }
+   ],
+   "build": ["Head flush to half a millimetre proud, cross recess turned at random."],
+   "used_for": [
+    "screw_top_1",
+    "screw_top_2",
+    "screw_top_3",
+    "screw_top_4",
+    "screw_top_5",
+    "screw_top_6",
+    "screw_top_7",
+    "screw_top_8",
+    "screw_top_9",
+    "screw_top_10",
+    "screw_top_11",
+    "screw_top_12",
+    "screw_top_13",
+    "screw_top_14"
+   ]
+  },
+  {
+   "id": "screw_wall",
+   "name": "Wall screw (front and ends)",
+   "kind": "screw",
+   "count": 18,
+   "size": {"dia": {"v": 5.5, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "head"}, "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "flat to low head"}},
+   "profile": {
+    "what": "head with a cross recess",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0.0], [2.75, 0.0], [2.75, 0.24], [2.2, 0.6], [0, 0.6]]},
+     {"box": [3.162, 0.825, 3], "r": 0.1, "at": [0, 0, 0.06], "cut": true},
+     {"box": [0.825, 3.162, 3], "r": 0.1, "at": [0, 0, 0.06], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1c1c1e",
+   "finish": "metal",
+   "detail": ["Black, low head with a cross recess."],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123825/Gemini-G4V-4-Channel-Virtual-DJ-Controller00015.jpg",
+     "shows": "eight screws on the front",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "END",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123829/Gemini-G4V-4-Channel-Virtual-DJ-Controller00016.jpg",
+     "shows": "five screws on the right end",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_7.jpg",
+     "shows": "two screws close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    }
+   ],
+   "build": ["Head flush to half a millimetre proud, cross recess turned at random."],
+   "used_for": [
+    "screw_front_1",
+    "screw_front_2",
+    "screw_front_3",
+    "screw_front_4",
+    "screw_front_5",
+    "screw_front_6",
+    "screw_front_7",
+    "screw_front_8",
+    "screw_right_1",
+    "screw_right_2",
+    "screw_right_3",
+    "screw_right_4",
+    "screw_right_5",
+    "screw_left_1",
+    "screw_left_2",
+    "screw_left_3",
+    "screw_left_4",
+    "screw_left_5"
+   ]
+  },
+  {
+   "id": "screw_rear",
+   "name": "Socket screw, pan head",
+   "kind": "screw",
+   "count": 8,
+   "size": {"dia": {"v": 5.2, "c": "photo", "src": "REAR_L", "tol": 0.5, "how": "head"}, "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.4, "how": "flat to low head"}},
+   "profile": {
+    "what": "head with a cross recess",
+    "c": "photo",
+    "src": "REAR_L",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0.0], [2.6, 0.0], [2.6, 0.8], [2.08, 2.0], [0, 2.0]]},
+     {"box": [2.99, 0.78, 3], "r": 0.1, "at": [0, 0, 0.2], "cut": true},
+     {"box": [0.78, 2.99, 3], "r": 0.1, "at": [0, 0, 0.2], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141415",
+   "finish": "metal",
+   "detail": ["Black pan head."],
+   "references": [
+    {
+     "source": "REAR_L",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_24.jpg",
+     "shows": "screws beside the XLR sockets",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REAR_M",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_25.jpg",
+     "shows": "screws above the RCA pairs",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    }
+   ],
+   "build": ["Head flush to half a millimetre proud, cross recess turned at random."],
+   "used_for": ["screw_rear_1", "screw_rear_2", "screw_rear_3", "screw_rear_4", "screw_rear_5", "screw_rear_6", "screw_rear_7", "screw_rear_8"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob",
+   "kind": "knob",
+   "count": 27,
+   "size": {
+    "dia": {"v": 15.3, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "skirt; the drawing has 15.0"},
+    "h": {"v": 20.3, "c": "photo", "src": "FRONT+END", "tol": 0.7, "how": "top above the panel; the knobs are pressed on unevenly"},
+    "top_dia": {"v": 12.0, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "skirt_h": {"v": 3.9, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "from 1.6 to 5.5 mm above the panel"},
+    "underside_above_panel": {"v": 1.6, "c": "photo", "src": "END", "tol": 0.4, "how": "washer shows below"},
+    "body_dia_at_foot": {"v": 14.0, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "at 5.7 mm"},
+    "pointer_w": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "drawn line"},
+    "pointer_len": {"v": 6.6, "c": "drw", "src": "TOP", "tol": 0.5, "how": "from the rim to near the centre"},
+    "flute_count": {"v": 12.0, "c": "drw", "src": "TOP", "tol": 0, "how": "counted"},
+    "flute_depth": {"v": 0.7, "c": "photo", "src": "KNOBS", "tol": 0.3, "how": "depth of a flute"}
+   },
+   "profile": {
+    "what": "turned body with 12 flutes and a white line on the top that runs down the side",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, 1.6], [7.65, 1.6], [7.65, 5.0], [7.3, 5.5], [7.0, 5.7], [6.9, 6.5], [6.25, 19.4], [6.0, 20.0], [5.5, 20.3], [0, 20.3]]},
+     {"cyl": [1.9, 16.4], "at": [1.902, -7.1, 6.6], "axis": [-0.013, 0.047, 0.999], "cut": true},
+     {"cyl": [1.9, 16.4], "at": [5.197, -5.197, 6.6], "axis": [-0.034, 0.034, 0.999], "cut": true},
+     {"cyl": [1.9, 16.4], "at": [7.1, -1.902, 6.6], "axis": [-0.047, 0.013, 0.999], "cut": true},
+     {"cyl": [1.9, 16.4], "at": [7.1, 1.902, 6.6], "axis": [-0.047, -0.013, 0.999], "cut": true},
+     {"cyl": [1.9, 16.4], "at": [5.197, 5.197, 6.6], "axis": [-0.034, -0.034, 0.999], "cut": true},
+     {"cyl": [1.9, 16.4], "at": [1.902, 7.1, 6.6], "axis": [-0.013, -0.047, 0.999], "cut": true},
+     {"cyl": [1.9, 16.4], "at": [-1.902, 7.1, 6.6], "axis": [0.013, -0.047, 0.999], "cut": true},
+     {"cyl": [1.9, 16.4], "at": [-5.197, 5.197, 6.6], "axis": [0.034, -0.034, 0.999], "cut": true},
+     {"cyl": [1.9, 16.4], "at": [-7.1, 1.902, 6.6], "axis": [0.047, -0.013, 0.999], "cut": true},
+     {"cyl": [1.9, 16.4], "at": [-7.1, -1.902, 6.6], "axis": [0.047, 0.013, 0.999], "cut": true},
+     {"cyl": [1.9, 16.4], "at": [-5.197, -5.197, 6.6], "axis": [0.034, 0.034, 0.999], "cut": true},
+     {"cyl": [1.9, 16.4], "at": [-1.902, -7.1, 6.6], "axis": [0.013, 0.047, 0.999], "cut": true},
+     {"box": [1.0, 6.2, 0.25], "at": [0, -3.0, 20.15], "colour": "#f4f4f4"},
+     {"box": [1.0, 0.3, 13.0], "at": [0, -6.72, 6.8], "axis": [0, 0.05, 1], "colour": "#f4f4f4"}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer fluted", "cap_color": "#1a1a1b", "body_color": "#101011", "ribs": 12},
+   "material": "plastic",
+   "colour": "#101011",
+   "finish": "satin black, white pointer",
+   "detail": [
+    "12 round flutes start above a smooth skirt ring.",
+    "The white line crosses the top from near the centre and goes down the side in one flute to the skirt.",
+    "Some knobs of the pictured units sit up to 1.5 mm higher than others; the PAR row of the FRONT photo is pressed down to 19.2 mm."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP", "tol": 3, "how": "end marks"}},
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123825/Gemini-G4V-4-Channel-Virtual-DJ-Controller00015.jpg",
+     "shows": "side profile",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_16.jpg",
+     "shows": "flutes and pointer close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "PAR",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_18.jpg",
+     "shows": "from above",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "plan", "pdf_page": 3}
+   ],
+   "build": ["Revolve the profile.", "Cut 12 round flutes.", "Inlay the white line."],
+   "unknown": ["shaft bore"],
+   "used_for": [
+    "deck_left.loop_move",
+    "deck_left.sample_vol",
+    "deck_left.par_1",
+    "deck_left.par_2",
+    "deck_right.loop_move",
+    "deck_right.sample_vol",
+    "deck_right.par_1",
+    "deck_right.par_2",
+    "mixer.gain_3",
+    "mixer.high_3",
+    "mixer.mid_3",
+    "mixer.low_3",
+    "mixer.gain_1",
+    "mixer.high_1",
+    "mixer.mid_1",
+    "mixer.low_1",
+    "mixer.gain_2",
+    "mixer.high_2",
+    "mixer.mid_2",
+    "mixer.low_2",
+    "mixer.gain_4",
+    "mixer.high_4",
+    "mixer.mid_4",
+    "mixer.low_4",
+    "mixer.master",
+    "mixer.booth",
+    "mixer.mix"
+   ]
+  },
+  {
+   "id": "knob_washer",
+   "name": "Bare metal washer and nut under a knob",
+   "kind": "ring",
+   "count": 27,
+   "size": {
+    "dia": {"v": 13.6, "c": "photo", "src": "END", "tol": 0.8, "how": "bright ring under the PAR knob"},
+    "h": {"v": 1.3, "c": "photo", "src": "END", "tol": 0.4, "how": "bright ring"}
+   },
+   "profile": {
+    "what": "washer with a smaller nut on it",
+    "c": "photo",
+    "src": "END",
+    "tol": 0.5,
+    "solids": [{"cyl": [13.6, 0.7], "bevel": 0.15, "metal": true, "colour": "#b9bbbe"}, {"cyl": [10.4, 1.4], "bevel": 0.2, "metal": true, "colour": "#a9abae"}]
+   },
+   "look": {"type": "ring"},
+   "material": "plated steel",
+   "colour": "#b9bbbe",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "END",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123829/Gemini-G4V-4-Channel-Virtual-DJ-Controller00016.jpg",
+     "shows": "under the PAR 2 knob",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "REAR_L",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_24.jpg",
+     "shows": "under all four PAR knobs",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    }
+   ],
+   "build": ["Thin washer, nut on top; both show as a bright line under the knob."],
+   "used_for": [
+    "deck_left.loop_move.washer",
+    "deck_left.sample_vol.washer",
+    "deck_left.par_1.washer",
+    "deck_left.par_2.washer",
+    "deck_right.loop_move.washer",
+    "deck_right.sample_vol.washer",
+    "deck_right.par_1.washer",
+    "deck_right.par_2.washer",
+    "mixer.gain_3.washer",
+    "mixer.high_3.washer",
+    "mixer.mid_3.washer",
+    "mixer.low_3.washer",
+    "mixer.gain_1.washer",
+    "mixer.high_1.washer",
+    "mixer.mid_1.washer",
+    "mixer.low_1.washer",
+    "mixer.gain_2.washer",
+    "mixer.high_2.washer",
+    "mixer.mid_2.washer",
+    "mixer.low_2.washer",
+    "mixer.gain_4.washer",
+    "mixer.high_4.washer",
+    "mixer.mid_4.washer",
+    "mixer.low_4.washer",
+    "mixer.master.washer",
+    "mixer.booth.washer",
+    "mixer.mix.washer"
+   ]
+  },
+  {
+   "id": "knob_filter",
+   "name": "Filter knob",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 19.45, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer circle; 19.2 on the front photo"},
+    "h": {"v": 16.7, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "top above the panel"},
+    "top_dia": {"v": 15.2, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "flat top inside the bevel"}
+   },
+   "dims": {
+    "pointer_w": {"v": 1.5, "c": "photo", "src": "MIXFRONT", "tol": 0.3, "how": "short white mark at the rear edge of the flat top"},
+    "pointer_len": {"v": 1.6, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "short white mark at the rear edge of the flat top"},
+    "groove_count": {"v": 12.0, "c": "drw", "src": "TOP", "tol": 0, "how": "counted"}
+   },
+   "profile": {
+    "what": "wide drum with 12 narrow grooves",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, 1.2], [9.6, 1.2], [9.7, 2.0], [9.55, 14.4], [9.3, 15.3], [7.6, 16.7], [0, 16.7]]},
+     {"cyl": [0.9, 13.5], "at": [0.0, -9.85, 3.0], "axis": [-0.0, 0.014, 1.0], "cut": true},
+     {"cyl": [0.9, 13.5], "at": [4.925, -8.53, 3.0], "axis": [-0.007, 0.012, 1.0], "cut": true},
+     {"cyl": [0.9, 13.5], "at": [8.53, -4.925, 3.0], "axis": [-0.012, 0.007, 1.0], "cut": true},
+     {"cyl": [0.9, 13.5], "at": [9.85, -0.0, 3.0], "axis": [-0.014, 0.0, 1.0], "cut": true},
+     {"cyl": [0.9, 13.5], "at": [8.53, 4.925, 3.0], "axis": [-0.012, -0.007, 1.0], "cut": true},
+     {"cyl": [0.9, 13.5], "at": [4.925, 8.53, 3.0], "axis": [-0.007, -0.012, 1.0], "cut": true},
+     {"cyl": [0.9, 13.5], "at": [0.0, 9.85, 3.0], "axis": [-0.0, -0.014, 1.0], "cut": true},
+     {"cyl": [0.9, 13.5], "at": [-4.925, 8.53, 3.0], "axis": [0.007, -0.012, 1.0], "cut": true},
+     {"cyl": [0.9, 13.5], "at": [-8.53, 4.925, 3.0], "axis": [0.012, -0.007, 1.0], "cut": true},
+     {"cyl": [0.9, 13.5], "at": [-9.85, 0.0, 3.0], "axis": [0.014, -0.0, 1.0], "cut": true},
+     {"cyl": [0.9, 13.5], "at": [-8.53, -4.925, 3.0], "axis": [0.012, 0.007, 1.0], "cut": true},
+     {"cyl": [0.9, 13.5], "at": [-4.925, -8.53, 3.0], "axis": [0.007, 0.012, 1.0], "cut": true},
+     {"box": [1.5, 1.6, 0.2], "at": [0, -6.9, 16.6], "colour": "#f4f4f4"}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer wide", "cap_color": "#1c1c1d", "body_color": "#111112"},
+   "material": "plastic",
+   "colour": "#111112",
+   "finish": "satin black, matt top",
+   "detail": ["Only a short white mark at the rear edge of the flat top, no long line.", "Narrow vertical grooves every 30 degrees."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "TOP", "tol": 3, "how": "arc ends"}, "detent": "centre (est)"},
+   "references": [
+    {
+     "source": "SHIFTKEY",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_20.jpg",
+     "shows": "close up from the side",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "MIXFRONT",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_13.jpg",
+     "shows": "four filter knobs from the front",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123825/Gemini-G4V-4-Channel-Virtual-DJ-Controller00015.jpg",
+     "shows": "side profile",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "plan", "pdf_page": 3}
+   ],
+   "build": ["Revolve the profile.", "Cut 12 narrow grooves.", "White mark at the edge of the top."],
+   "unknown": ["depth of the grooves"],
+   "used_for": ["mixer.filter_3", "mixer.filter_1", "mixer.filter_2", "mixer.filter_4"]
+  },
+  {
+   "id": "knob_browse",
+   "name": "Browse encoder knob",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 20.0, "c": "drw", "src": "TOP", "tol": 0.4, "how": "outer circle; 19.5 on the photo"},
+    "h": {"v": 19.0, "c": "photo", "src": "END", "tol": 0.8, "how": "top above the panel"},
+    "top_dia": {"v": 16.0, "c": "photo", "src": "END", "tol": 0.6, "how": "flat top"}
+   },
+   "profile": {
+    "what": "wide drum without a mark on a bare metal encoder neck",
+    "c": "photo",
+    "src": "END",
+    "tol": 0.8,
+    "solids": [{"cyl": [7.0, 3.4], "metal": true, "colour": "#b9bbbe"}, {"rz": [[0, 3.0], [9.6, 3.0], [9.75, 3.8], [9.6, 16.6], [9.3, 17.6], [8.0, 19.0], [0, 19.0]]}]
+   },
+   "look": {"type": "encoder", "style": "encoder wide", "cap_color": "#1c1c1d"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black, no mark",
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "usual for an encoder"}},
+   "references": [
+    {
+     "source": "MIXREAR",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_17.jpg",
+     "shows": "from above",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "END",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123829/Gemini-G4V-4-Channel-Virtual-DJ-Controller00016.jpg",
+     "shows": "side view with the metal neck",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_16.jpg",
+     "shows": "behind the EQ knobs",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "plan", "pdf_page": 3}
+   ],
+   "build": ["Revolve the profile, metal neck below it."],
+   "unknown": ["detents per turn", "whether it can be pressed"],
+   "used_for": ["mixer.browse"]
+  },
+  {
+   "id": "cap_channel",
+   "name": "Channel fader cap",
+   "kind": "fader_cap",
+   "count": 4,
+   "size": {
+    "cap": {
+     "w": {"v": 19.8, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "long side at the foot; the drawing has 20.0"},
+     "d": {"v": 10.4, "c": "photo", "src": "END", "tol": 0.4, "how": "at the foot; 7.7 at the top; the drawing has 10.0"},
+     "h": {"v": 20.1, "c": "photo", "src": "END+FRONT", "tol": 0.5, "how": "ridge above the panel"},
+     "color": "#141415",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.1, "c": "photo", "src": "END", "tol": 0.3, "how": "gap under the cap"},
+    "top_w": {"v": 17.8, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "long side at the top"},
+    "top_d": {"v": 7.7, "c": "photo", "src": "END", "tol": 0.3, "how": "shoulders"},
+    "ridge_rise": {"v": 1.0, "c": "photo", "src": "END", "tol": 0.3, "how": "ridge above the shoulders"},
+    "line_w": {"v": 1.0, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "white line"},
+    "stem_w": {"v": 4.8, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "lever below the cap"}
+   },
+   "profile": {
+    "what": "cap leaning in on all sides, low ridge along the long side with a white line that runs down both ends",
+    "c": "photo",
+    "src": "FRONT+END",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [[-9.9, 1.1], [-8.9, 19.4], [-8.4, 20.1], [8.4, 20.1], [8.9, 19.4], [9.9, 1.1]],
+      "d": 12,
+      "within": {"side": [[-5.2, 1.1], [-3.85, 18.9], [-3.4, 19.2], [-0.6, 20.1], [0.6, 20.1], [3.4, 19.2], [3.85, 18.9], [5.2, 1.1]], "w": 24},
+      "round": 0.35
+     },
+     {"box": [17.2, 1.0, 0.25], "at": [0, 0, 19.95], "colour": "#f2f2f2"},
+     {"box": [0.3, 1.0, 17.0], "at": [-9.72, 0, 2.7], "axis": [0.054, 0, 0.999], "colour": "#f2f2f2"},
+     {"box": [0.3, 1.0, 17.0], "at": [9.72, 0, 2.7], "axis": [-0.054, 0, 0.999], "colour": "#f2f2f2"},
+     {"box": [1.6, 4.8, 3.2], "at": [0, 0, -1.9], "colour": "#1a1a1b"}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, white line",
+   "detail": ["The white line goes over the ridge and down both short ends to 1.6 mm above the lower edge.", "Both long sides of the top are slightly hollowed in the middle."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 44.0, "c": "drw", "src": "TOP", "tol": 1, "how": "scale from 0 to 10; the maker calls it a 60 mm fader"}},
+   "references": [
+    {
+     "source": "VU",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_8.jpg",
+     "shows": "four caps from the front",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123838/Gemini-G4V-4-Channel-Virtual-DJ-Controller00018.jpg",
+     "shows": "cap close to the camera",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "END",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123829/Gemini-G4V-4-Channel-Virtual-DJ-Controller00016.jpg",
+     "shows": "short side",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123825/Gemini-G4V-4-Channel-Virtual-DJ-Controller00015.jpg",
+     "shows": "long side",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "plan", "pdf_page": 3}
+   ],
+   "build": ["Common body of the two outlines.", "White line over the ridge and both ends."],
+   "unknown": ["depth of the shallow hollow in the top"],
+   "used_for": ["mixer.fader_3", "mixer.fader_1", "mixer.fader_2", "mixer.fader_4"]
+  },
+  {
+   "id": "cap_tempo",
+   "name": "Tempo slider cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 19.8, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "long side at the foot; the drawing has 20.0"},
+     "d": {"v": 10.4, "c": "photo", "src": "END", "tol": 0.4, "how": "at the foot; 7.7 at the top; the drawing has 10.0"},
+     "h": {"v": 20.1, "c": "photo", "src": "END+FRONT", "tol": 0.5, "how": "ridge above the panel"},
+     "color": "#141415",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.1, "c": "photo", "src": "END", "tol": 0.3, "how": "gap under the cap"},
+    "top_w": {"v": 17.8, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "long side at the top"},
+    "top_d": {"v": 7.7, "c": "photo", "src": "END", "tol": 0.3, "how": "shoulders"},
+    "ridge_rise": {"v": 1.0, "c": "photo", "src": "END", "tol": 0.3, "how": "ridge above the shoulders"},
+    "line_w": {"v": 1.0, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "white line"},
+    "stem_w": {"v": 4.8, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "lever below the cap"}
+   },
+   "profile": {
+    "what": "cap leaning in on all sides, low ridge along the long side with a white line that runs down both ends",
+    "c": "photo",
+    "src": "FRONT+END",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [[-9.9, 1.1], [-8.9, 19.4], [-8.4, 20.1], [8.4, 20.1], [8.9, 19.4], [9.9, 1.1]],
+      "d": 12,
+      "within": {"side": [[-5.2, 1.1], [-3.85, 18.9], [-3.4, 19.2], [-0.6, 20.1], [0.6, 20.1], [3.4, 19.2], [3.85, 18.9], [5.2, 1.1]], "w": 24},
+      "round": 0.35
+     },
+     {"box": [17.2, 1.0, 0.25], "at": [0, 0, 19.95], "colour": "#f2f2f2"},
+     {"box": [0.3, 1.0, 17.0], "at": [-9.72, 0, 2.7], "axis": [0.054, 0, 0.999], "colour": "#f2f2f2"},
+     {"box": [0.3, 1.0, 17.0], "at": [9.72, 0, 2.7], "axis": [-0.054, 0, 0.999], "colour": "#f2f2f2"},
+     {"box": [1.6, 4.8, 3.2], "at": [0, 0, -1.9], "colour": "#1a1a1b"}
+    ]
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, white line",
+   "detail": ["The white line goes over the ridge and down both short ends to 1.6 mm above the lower edge.", "Both long sides of the top are slightly hollowed in the middle."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 100.0, "c": "3p", "src": "REVIEW", "tol": 5, "how": "100 mm pitch faders"}},
+   "references": [
+    {
+     "source": "PADS",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_14.jpg",
+     "shows": "cap beside the KEYLOCK key",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "END",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123829/Gemini-G4V-4-Channel-Virtual-DJ-Controller00016.jpg",
+     "shows": "short side",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123838/Gemini-G4V-4-Channel-Virtual-DJ-Controller00018.jpg",
+     "shows": "at the right end",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "plan of the slit and scale", "pdf_page": 3}
+   ],
+   "build": ["Common body of the two outlines.", "White line over the ridge and both ends."],
+   "unknown": ["depth of the shallow hollow in the top"],
+   "used_for": ["deck_left.tempo", "deck_right.tempo"]
+  },
+  {
+   "id": "cap_cross",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 19.8, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "long side at the foot; the drawing has 20.0"},
+     "d": {"v": 10.4, "c": "photo", "src": "END", "tol": 0.4, "how": "at the foot; 7.7 at the top; the drawing has 10.0"},
+     "h": {"v": 20.1, "c": "photo", "src": "END+FRONT", "tol": 0.5, "how": "ridge above the panel"},
+     "color": "#141415",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.1, "c": "photo", "src": "END", "tol": 0.3, "how": "gap under the cap"},
+    "top_w": {"v": 17.8, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "long side at the top"},
+    "top_d": {"v": 7.7, "c": "photo", "src": "END", "tol": 0.3, "how": "shoulders"},
+    "ridge_rise": {"v": 1.0, "c": "photo", "src": "END", "tol": 0.3, "how": "ridge above the shoulders"},
+    "line_w": {"v": 1.0, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "white line"},
+    "stem_w": {"v": 4.8, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "lever below the cap"}
+   },
+   "profile": {
+    "what": "cap leaning in on all sides, low ridge along the long side with a white line that runs down both ends",
+    "c": "photo",
+    "src": "FRONT+END",
+    "tol": 0.5,
+    "solids": [
+     {
+      "pts": [[-9.9, 1.1], [-8.9, 19.4], [-8.4, 20.1], [8.4, 20.1], [8.9, 19.4], [9.9, 1.1]],
+      "d": 12,
+      "within": {"side": [[-5.2, 1.1], [-3.85, 18.9], [-3.4, 19.2], [-0.6, 20.1], [0.6, 20.1], [3.4, 19.2], [3.85, 18.9], [5.2, 1.1]], "w": 24},
+      "round": 0.35
+     },
+     {"box": [17.2, 1.0, 0.25], "at": [0, 0, 19.95], "colour": "#f2f2f2"},
+     {"box": [0.3, 1.0, 17.0], "at": [-9.72, 0, 2.7], "axis": [0.054, 0, 0.999], "colour": "#f2f2f2"},
+     {"box": [0.3, 1.0, 17.0], "at": [9.72, 0, 2.7], "axis": [-0.054, 0, 0.999], "colour": "#f2f2f2"},
+     {"box": [1.6, 4.8, 3.2], "at": [0, 0, -1.9], "colour": "#1a1a1b"}
+    ]
+   },
+   "look": {"type": "crossfader"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, white line",
+   "detail": ["The white line goes over the ridge and down both short ends to 1.6 mm above the lower edge.", "Both long sides of the top are slightly hollowed in the middle."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 48.0, "c": "drw", "src": "TOP", "tol": 1, "how": "scale from end to end"}},
+   "references": [
+    {
+     "source": "XF",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_10.jpg",
+     "shows": "cap, slit and scale close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123825/Gemini-G4V-4-Channel-Virtual-DJ-Controller00015.jpg",
+     "shows": "seen on its short side",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "LOWFRONT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123841/Gemini-G4V-4-Channel-Virtual-DJ-Controller00019.jpg",
+     "shows": "short side",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "plan", "pdf_page": 3}
+   ],
+   "build": ["Common body of the two outlines.", "White line over the ridge and both ends."],
+   "unknown": ["depth of the shallow hollow in the top"],
+   "used_for": ["mixer.crossfader"]
+  },
+  {
+   "id": "key_window",
+   "name": "Small key with a lit window (KEYLOCK, BANK, SLIP, FX, SHIFT, SCRATCH, DECK SEL)",
+   "kind": "button",
+   "count": 14,
+   "size": {
+    "w": {"v": 15.0, "c": "photo", "src": "PAR+FRONT", "tol": 0.5, "how": "black frame at the panel; the drawing has only 13.8"},
+    "d": {"v": 10.8, "c": "photo", "src": "PAR+FRONT", "tol": 0.5, "how": "black frame at the panel; the drawing has only 9.6"},
+    "h": {"v": 2.3, "c": "photo", "src": "END", "tol": 0.4, "how": "top edge matched on the solved photo"},
+    "corner_r": {"v": 0.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.0, "c": "photo", "src": "PAR+FRONT", "tol": 0.5, "how": "black frame at the panel; the drawing has only 13.8 + 1"},
+    "opening_d": {"v": 11.8, "c": "photo", "src": "PAR+FRONT", "tol": 0.5, "how": "black frame at the panel; the drawing has only 9.6 + 1"},
+    "window_w": {"v": 11.9, "c": "photo", "src": "FRONT+HERO+HERO1", "tol": 0.3, "how": "mean of three solved pictures"},
+    "window_d": {"v": 8.0, "c": "photo", "src": "FRONT+HERO+HERO1", "tol": 0.3, "how": "mean of three solved pictures"}
+   },
+   "profile": {
+    "what": "key with its lit parts as separate bodies",
+    "c": "photo",
+    "src": "PAR",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.4], [0.35, 1.95], [0.7, 2.3]], "w": 15.0, "d": 10.8, "r": 0.9, "colour": "#151516"},
+     {"box": [11.9, 8.0, 0.3], "r": 0.9, "at": [0, 0, 2.06], "colour": "#a9c7bb", "glow": 0.6}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#1fe08a"},
+   "material": "black plastic frame, frosted translucent window",
+   "colour": "#151516",
+   "finish": "satin black frame, frosted window",
+   "detail": ["Unlit the window is a pale green-grey (#a9c7bb) on KEYLOCK, SLIP, FX ON/OFF and SCRATCH, and a pale blue-grey (#a3a7b3) on BANK and SHIFT.", "Lit: green."],
+   "light": {"colour": "#1fe08a", "where": "the frosted window"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "PAR",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_18.jpg",
+     "shows": "four keys straight on",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "PADS2",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_15.jpg",
+     "shows": "SLIP key close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "SHIFTKEY",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_20.jpg",
+     "shows": "two keys at an angle",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "END",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123829/Gemini-G4V-4-Channel-Virtual-DJ-Controller00016.jpg",
+     "shows": "height",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "outline", "pdf_page": 3}
+   ],
+   "build": ["Rounded box with a small top bevel.", "Lit field let into the top."],
+   "used_for": [
+    "deck_left.keylock",
+    "deck_left.bank",
+    "deck_left.slip",
+    "deck_left.fx_on",
+    "deck_left.shift",
+    "deck_left.scratch",
+    "deck_left.deck_sel",
+    "deck_right.keylock",
+    "deck_right.bank",
+    "deck_right.slip",
+    "deck_right.fx_on",
+    "deck_right.shift",
+    "deck_right.scratch",
+    "deck_right.deck_sel"
+   ]
+  },
+  {
+   "id": "key_frame",
+   "name": "Small key with a lit frame (load, headphone cue, crossfader assign)",
+   "kind": "button",
+   "count": 16,
+   "size": {
+    "w": {"v": 15.0, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "black body at the panel; the drawing shows only the lit frame, 13.74 x 9.61"},
+    "d": {"v": 10.9, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "black body at the panel"},
+    "h": {"v": 2.0, "c": "photo", "src": "END", "tol": 0.4, "how": "top edge matched on the solved photo"},
+    "corner_r": {"v": 0.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.0, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "black body at the panel; the drawing shows only the lit frame, 13.74 x 9.61 + 1"},
+    "opening_d": {"v": 11.9, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "black body at the panel + 1"},
+    "lit_frame_w": {"v": 0.85, "c": "photo", "src": "ASSIGN+HERO", "tol": 0.25, "how": "width of the lit line"},
+    "lit_frame_outer": [13.4, 9.5],
+    "insert": [11.7, 7.8]
+   },
+   "profile": {
+    "what": "key with its lit parts as separate bodies",
+    "c": "photo",
+    "src": "ASSIGN",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.4], [0.325, 1.7], [0.65, 2.0]], "w": 15.0, "d": 10.9, "r": 0.9, "colour": "#151516"},
+     {"box": [13.4, 9.5, 0.2], "r": 0.7, "at": [0, 0, 1.84], "colour": "#8fc9b0", "glow": 0.8},
+     {"box": [11.7, 7.8, 0.22], "r": 0.5, "at": [0, 0, 1.85], "colour": "#141416"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#1fe08a"},
+   "material": "plastic",
+   "colour": "#141416",
+   "finish": "dark insert, translucent frame, satin",
+   "detail": ["Unlit the frame and the figure are a pale blue-grey (#8b93a3).", "Lit: green frame and figure."],
+   "light": {"colour": "#1fe08a", "where": "frame and figure"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "ASSIGN",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_11.jpg",
+     "shows": "four keys close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "MIXREAR",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_17.jpg",
+     "shows": "load keys",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "PRINT",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_22.jpg",
+     "shows": "headphone key close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123838/Gemini-G4V-4-Channel-Virtual-DJ-Controller00018.jpg",
+     "shows": "lit",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "outline", "pdf_page": 3}
+   ],
+   "build": ["Rounded box with a small top bevel.", "Lit field let into the top."],
+   "used_for": [
+    "mixer.load_3",
+    "mixer.cue_3",
+    "mixer.load_1",
+    "mixer.cue_1",
+    "mixer.load_2",
+    "mixer.cue_2",
+    "mixer.load_4",
+    "mixer.cue_4",
+    "mixer.assign_left_1",
+    "mixer.assign_left_2",
+    "mixer.assign_left_3",
+    "mixer.assign_left_4",
+    "mixer.assign_right_1",
+    "mixer.assign_right_2",
+    "mixer.assign_right_3",
+    "mixer.assign_right_4"
+   ]
+  },
+  {
+   "id": "key_back",
+   "name": "BACK key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.0, "c": "photo", "src": "MIXREAR", "tol": 0.6, "how": "as wide as the load keys"},
+    "d": {"v": 10.9, "c": "photo", "src": "MIXREAR", "tol": 0.6, "how": "as deep as the load keys"},
+    "h": {"v": 2.0, "c": "photo", "src": "MIXREAR", "tol": 0.5, "how": "as high as the load keys"},
+    "corner_r": {"v": 0.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.0, "c": "photo", "src": "MIXREAR", "tol": 0.6, "how": "as wide as the load keys + 1"},
+    "opening_d": {"v": 11.9, "c": "photo", "src": "MIXREAR", "tol": 0.6, "how": "as deep as the load keys + 1"}
+   },
+   "profile": {
+    "what": "key with its lit parts as separate bodies",
+    "c": "photo",
+    "src": "MIXREAR",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.5], [0, 0.4], [0.3, 1.7], [0.65, 2.0]], "w": 15.0, "d": 10.9, "r": 0.9, "colour": "#141416"}]
+   },
+   "look": {"type": "button", "style": "rubber", "cap_color": "#141416"},
+   "material": "plastic",
+   "colour": "#141416",
+   "finish": "satin black, unlit",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "MIXREAR",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_17.jpg",
+     "shows": "key below the browse knob",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "outline", "pdf_page": 3}
+   ],
+   "build": ["Rounded box with a small top bevel.", "Lit field let into the top."],
+   "used_for": ["mixer.back"]
+  },
+  {
+   "id": "key_transport",
+   "name": "Transport key (CUE, CUP, PLAY/PAUSE, SYNC)",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 22.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outline"},
+    "d": {"v": 12.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outline"},
+    "h": {"v": 1.7, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "height sweep 1.4 / 2.0 / 2.6 on the solved photo"},
+    "corner_r": {"v": 0.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outline + 1"},
+    "opening_d": {"v": 13.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outline + 1"}
+   },
+   "profile": {
+    "what": "key with its lit parts as separate bodies",
+    "c": "photo",
+    "src": "KEYS",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 0.4], [0.3, 1.4], [0.6, 1.7]], "w": 22, "d": 12, "r": 0.9, "colour": "#151516"},
+     {"box": [20.2, 10.2, 0.2], "r": 0.7, "at": [0, 0, 1.54], "colour": "#8fc9b0", "glow": 0.8},
+     {"box": [18.4, 8.4, 0.22], "r": 0.5, "at": [0, 0, 1.55], "colour": "#141416"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed transport", "light": "#1fe08a"},
+   "material": "plastic",
+   "colour": "#141416",
+   "finish": "dark satin insert with fine lettering, translucent frame",
+   "detail": ["Unlit the frame and the figure are a pale blue-grey (#8b93a3).", "Lit: green frame and figure."],
+   "light": {"colour": "#1fe08a", "where": "frame and lettering"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_9.jpg",
+     "shows": "four keys unlit, close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123825/Gemini-G4V-4-Channel-Virtual-DJ-Controller00015.jpg",
+     "shows": "places: pitch 37.9 mm on both decks",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_7.jpg",
+     "shows": "four keys lit",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123838/Gemini-G4V-4-Channel-Virtual-DJ-Controller00018.jpg",
+     "shows": "lit green",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123825/Gemini-G4V-4-Channel-Virtual-DJ-Controller00015.jpg",
+     "shows": "seen from the front",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "outline", "pdf_page": 3}
+   ],
+   "build": ["Rounded box with a small top bevel.", "Lit field let into the top."],
+   "used_for": ["deck_left.cue", "deck_left.cup", "deck_left.play", "deck_left.sync", "deck_right.cue", "deck_right.cup", "deck_right.play", "deck_right.sync"]
+  },
+  {
+   "id": "key_mode",
+   "name": "Pad mode key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 25.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outline"},
+    "d": {"v": 8.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outline"},
+    "h": {"v": 3.0, "c": "photo", "src": "END", "tol": 0.4, "how": "top edge matched on the solved photo"},
+    "corner_r": {"v": 0.8, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 26.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outline + 1"},
+    "opening_d": {"v": 9.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outline + 1"},
+    "plate_w": {"v": 23.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "inner plate"},
+    "plate_d": {"v": 6.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "inner plate"}
+   },
+   "profile": {
+    "what": "key with its lit parts as separate bodies",
+    "c": "photo",
+    "src": "SHIFTKEY",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, -1.5], [0, 2.7], [0.3, 3.0]], "w": 25, "d": 8, "r": 0.8, "colour": "#a8c0c8", "glow": 0.5, "alpha": 0.95},
+     {"box": [23, 6, 0.3], "r": 0.2, "at": [0, 0, 2.78], "colour": "#17171a"}
+    ]
+   },
+   "look": {"type": "button", "style": "framed", "light": "#1fe08a"},
+   "material": "translucent plastic",
+   "colour": "#a8c0c8",
+   "finish": "glassy translucent body with a dark plate let into the top",
+   "detail": ["Body glows green when its mode is on, else pale blue-white.", "The dark plate is 23 x 6 mm and sits flush or a hair lower than the rim."],
+   "light": {"colour": "#1fe08a", "where": "body and lettering"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "SHIFTKEY",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_20.jpg",
+     "shows": "HOT CUE key at an angle",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "END",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123829/Gemini-G4V-4-Channel-Virtual-DJ-Controller00016.jpg",
+     "shows": "side view, height",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "PADS3",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123816/Gemini-G4V-4-Channel-Virtual-DJ-Controller00012.jpg",
+     "shows": "four keys lit",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123821/Gemini-G4V-4-Channel-Virtual-DJ-Controller00014.jpg",
+     "shows": "from above",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "outline", "pdf_page": 3}
+   ],
+   "build": ["Rounded box with a small top bevel.", "Lit field let into the top."],
+   "used_for": [
+    "deck_left.mode_hot_cue",
+    "deck_left.mode_auto_loop",
+    "deck_left.mode_sample",
+    "deck_left.mode_loop_roll",
+    "deck_right.mode_hot_cue",
+    "deck_right.mode_auto_loop",
+    "deck_right.mode_sample",
+    "deck_right.mode_loop_roll"
+   ]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 25.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outline"},
+    "d": {"v": 25.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outline"},
+    "h": {"v": 3.0, "c": "photo", "src": "HERO_S+END", "tol": 0.4, "how": "height sweep 2.4 / 3.0 / 3.6 on the straightened picture"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "drawn corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 26.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outline + 1"},
+    "opening_d": {"v": 26.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "outline + 1"}
+   },
+   "profile": {
+    "what": "key with its lit parts as separate bodies",
+    "c": "photo",
+    "src": "PADS",
+    "tol": 0.4,
+    "solids": [{"inset": [[0, -1.5], [0, 2.3], [0.25, 2.8], [0.8, 3.0]], "w": 25, "d": 25, "r": 1.3, "colour": "#dfe3ea", "glow": 0.5}]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "photo_color": "#dfe3ea", "light": "#7fd9ff"},
+   "material": "translucent silicone rubber",
+   "colour": "#dfe3ea",
+   "finish": "soft matt white rubber, lit through",
+   "detail": ["Unlit white, lit ice blue to violet white.", "Some corners are cut by a small 1.5 mm flat; the drawing shows square corners."],
+   "light": {"colour": "#7fd9ff", "where": "the whole pad"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "PADS",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_14.jpg",
+     "shows": "pads lit, close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "PADS2",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_15.jpg",
+     "shows": "pads lit, close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "END",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123829/Gemini-G4V-4-Channel-Virtual-DJ-Controller00016.jpg",
+     "shows": "unlit, side view",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123821/Gemini-G4V-4-Channel-Virtual-DJ-Controller00014.jpg",
+     "shows": "from above",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "outline", "pdf_page": 3}
+   ],
+   "build": ["Rounded box with a small top bevel.", "Lit field let into the top."],
+   "unknown": ["which corners carry the small flat on every pad"],
+   "used_for": [
+    "deck_left.pad1",
+    "deck_left.pad2",
+    "deck_left.pad3",
+    "deck_left.pad4",
+    "deck_left.pad5",
+    "deck_left.pad6",
+    "deck_left.pad7",
+    "deck_left.pad8",
+    "deck_right.pad1",
+    "deck_right.pad2",
+    "deck_right.pad3",
+    "deck_right.pad4",
+    "deck_right.pad5",
+    "deck_right.pad6",
+    "deck_right.pad7",
+    "deck_right.pad8"
+   ]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, rim with ten finger scoops",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 152.4, "c": "drw", "src": "TOP", "tol": 0.4, "how": "outer circle; the same on the front photo"},
+    "h": {"v": 13.5, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "top edge of the rim"},
+    "top_dia": {"v": 140.4, "c": "photo", "src": "FRONT", "tol": 0.8, "how": "seat of the plate"}
+   },
+   "dims": {
+    "scoop_count": {"v": 10.0, "c": "photo", "src": "FRONT+HERO", "tol": 0, "how": "counted on the unrolled rim: one every 35.9 degrees; the manual drawing shows 8"},
+    "scoop_pitch_deg": {"v": 36.0, "c": "photo", "src": "FRONT+HERO", "tol": 0.5, "how": "mean of 9 gaps"},
+    "scoop_width": {"v": 23.0, "c": "photo", "src": "FRONT", "tol": 1, "how": "18 degrees of the rim"},
+    "first_scoop_deg": {"v": 13.0, "c": "photo", "src": "HERO", "tol": 2, "how": "right jog as pictured; the wheel turns freely"},
+    "widest_at_h": {"v": 5.5, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "bright line"},
+    "gap_under_rim": {"v": 1.2, "c": "photo", "src": "END", "tol": 0.5, "how": "dark line under the rim"}
+   },
+   "profile": {
+    "what": "turned ring, leaning in towards the plate, with ten flat scoops that end on a small ledge",
+    "c": "photo",
+    "src": "FRONT+HERO",
+    "tol": 0.6,
+    "solids": [
+     {
+      "rz": [
+       [70.2, 1.2], [73.0, 1.2], [74.8, 2.6], [75.9, 4.2], [76.2, 5.5], [75.6, 6.3], [74.8, 7.2], [71.6, 12.4], [70.9, 13.2], [70.2, 13.5], [70.2, 12.5], [60, 12.5],
+       [60, 1.2], [70.2, 1.2]
+      ]
+     },
+     {"box": [23.0, 8, 12], "r": 0.6, "at": [17.305, -74.958, 7.44], "axis": [-0.081, 0.35, 0.934], "cut": true},
+     {"box": [23.0, 8, 12], "r": 0.6, "at": [58.06, -50.471, 7.44], "axis": [-0.271, 0.236, 0.934], "cut": true},
+     {"box": [23.0, 8, 12], "r": 0.6, "at": [76.637, -6.705, 7.44], "axis": [-0.358, 0.031, 0.934], "cut": true},
+     {"box": [23.0, 8, 12], "r": 0.6, "at": [65.942, 39.622, 7.44], "axis": [-0.308, -0.185, 0.934], "cut": true},
+     {"box": [23.0, 8, 12], "r": 0.6, "at": [30.059, 70.814, 7.44], "axis": [-0.14, -0.33, 0.934], "cut": true},
+     {"box": [23.0, 8, 12], "r": 0.6, "at": [-17.305, 74.958, 7.44], "axis": [0.081, -0.35, 0.934], "cut": true},
+     {"box": [23.0, 8, 12], "r": 0.6, "at": [-58.06, 50.471, 7.44], "axis": [0.271, -0.236, 0.934], "cut": true},
+     {"box": [23.0, 8, 12], "r": 0.6, "at": [-76.637, 6.705, 7.44], "axis": [0.358, -0.031, 0.934], "cut": true},
+     {"box": [23.0, 8, 12], "r": 0.6, "at": [-65.942, -39.622, 7.44], "axis": [0.308, 0.185, 0.934], "cut": true},
+     {"box": [23.0, 8, 12], "r": 0.6, "at": [-30.059, -70.814, 7.44], "axis": [0.14, 0.33, 0.934], "cut": true}
+    ]
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "jog_large scalloped gloss",
+    "top_finish": "grooved",
+    "top_color": "#18181a",
+    "rim_color": "#0b0b0c",
+    "hub_color": "#1c1c1e",
+    "scallops": 10,
+    "scallop_len_mm": 23.0
+   },
+   "material": "plastic",
+   "colour": "#0b0b0c",
+   "finish": "high-gloss black",
+   "detail": [
+    "Each scoop is a flat face cut through the upper edge; at its foot a crescent-shaped ledge about 1 mm wide catches the light.",
+    "Below the widest line the rim turns in towards the panel."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_9.jpg",
+     "shows": "rim close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_7.jpg",
+     "shows": "rim with its scoops",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123825/Gemini-G4V-4-Channel-Virtual-DJ-Controller00015.jpg",
+     "shows": "whole rim from the front",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {
+     "source": "END",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123829/Gemini-G4V-4-Channel-Virtual-DJ-Controller00016.jpg",
+     "shows": "underside of the rim",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "outer circle", "pdf_page": 3}
+   ],
+   "build": ["Revolve the ring.", "Cut ten scoops, 36 degrees apart."],
+   "unknown": ["depth of a scoop to better than 0.5 mm"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, grooved touch plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 139.8, "c": "photo", "src": "FRONT", "tol": 0.6, "how": "edge of the plate"},
+    "h": {"v": 1.6, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "its top is 14.1 mm above the panel"}
+   },
+   "dims": {
+    "label_dia": {"v": 43.1, "c": "drw", "src": "TOP", "tol": 0.4, "how": "smooth middle; 43.5 on the photo"},
+    "groove_pitch_radius": {"v": 0.26, "c": "drw", "src": "TOP", "tol": 0.1, "how": "drawn lines; too fine to count on the photos"},
+    "groove_field_outer_dia": {"v": 132.0, "c": "drw", "src": "TOP", "tol": 4, "how": "drawn field; it runs to the edge on the photos"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [
+     [0, 0], [69.9, 0], [69.9, 0.9], [69.0, 1.6], [68.02, 1.5], [67.04, 1.6], [66.06, 1.5], [65.08, 1.6], [64.1, 1.5], [63.12, 1.6], [62.14, 1.5], [61.16, 1.6], [60.18, 1.5],
+     [59.2, 1.6], [58.22, 1.5], [57.24, 1.6], [56.26, 1.5], [55.28, 1.6], [54.3, 1.5], [53.32, 1.6], [52.34, 1.5], [51.36, 1.6], [50.38, 1.5], [49.4, 1.6], [48.42, 1.5],
+     [47.44, 1.6], [46.46, 1.5], [45.48, 1.6], [44.5, 1.5], [43.52, 1.6], [42.54, 1.5], [41.56, 1.6], [40.58, 1.5], [39.6, 1.6], [38.62, 1.5], [37.64, 1.6], [36.66, 1.5],
+     [35.68, 1.6], [34.7, 1.5], [33.72, 1.6], [32.74, 1.5], [31.76, 1.6], [30.78, 1.5], [29.8, 1.6], [28.82, 1.5], [27.84, 1.6], [26.86, 1.5], [25.88, 1.6], [24.9, 1.5],
+     [23.92, 1.6], [22.94, 1.5], [21.6, 1.6], [21.5, 1.45], [0, 1.45]
+    ],
+    "what": "plate with fine circular grooves (drawn here 7 times too coarse: use a normal map for the real 0.26 mm pitch)",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "jog_plate"},
+   "material": "metal or plastic plate (est)",
+   "colour": "#18181a",
+   "finish": "matt black, fine record grooves, round highlights",
+   "detail": ["The smooth middle carries a white maker sign: leave it blank or put your own."],
+   "references": [
+    {
+     "source": "KEYS",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_9.jpg",
+     "shows": "grooves close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_7.jpg",
+     "shows": "plate and smooth middle",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123825/Gemini-G4V-4-Channel-Virtual-DJ-Controller00015.jpg",
+     "shows": "whole plate",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "grooves and middle", "pdf_page": 3}
+   ],
+   "build": ["Disc with a groove normal map between radius 21.6 and 69.5.", "Smooth label in the middle."],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "leds_channel",
+   "name": "Channel level LEDs, column of five",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "w": {"v": 4.3, "c": "drw", "src": "TOP", "tol": 0.2, "how": "drawn squares"},
+    "d": {"v": 30.7, "c": "drw", "src": "TOP", "tol": 0.2, "how": "drawn squares"},
+    "h": {"v": 0.5, "c": "photo", "src": "PRINT", "tol": 0.3, "how": "the lens stands just above the panel"}
+   },
+   "dims": {"led_w": {"v": 4.3, "c": "drw", "src": "TOP", "tol": 0.2, "how": "drawn square"}, "led_pitch": {"v": 6.6, "c": "drw", "src": "TOP", "tol": 0.05, "how": "drawn"}},
+   "profile": {
+    "what": "square lenses",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [0, -13.2, 0], "colour": "#ff4a42", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [0, -6.6, 0], "colour": "#ff4a42", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [0, 0.0, 0], "colour": "#35e07a", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [0, 6.6, 0], "colour": "#35e07a", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [0, 13.2, 0], "colour": "#35e07a", "glow": 0.7}
+    ]
+   },
+   "look": {"type": "led_meter", "style": "single square LEDs"},
+   "material": "clear plastic lens",
+   "colour": "#c9ced2",
+   "finish": "clear, unlit silver grey",
+   "light": {"colour": "green below, red above", "where": "each lens"},
+   "references": [
+    {
+     "source": "MIXREAR",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_17.jpg",
+     "shows": "columns lit and unlit",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "KNOBS",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_16.jpg",
+     "shows": "unlit lenses",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "five squares", "pdf_page": 3}
+   ],
+   "build": ["One small lens for each LED, rounded edges."],
+   "used_for": ["mixer.meter_3", "mixer.meter_1", "mixer.meter_2", "mixer.meter_4"]
+  },
+  {
+   "id": "leds_master",
+   "name": "Master level LEDs, two columns of ten",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.32, "c": "drw", "src": "TOP", "tol": 0.2, "how": "drawn squares"},
+    "d": {"v": 63.7, "c": "drw", "src": "TOP", "tol": 0.2, "how": "drawn squares"},
+    "h": {"v": 0.5, "c": "photo", "src": "PRINT", "tol": 0.3, "how": "the lens stands just above the panel"}
+   },
+   "dims": {"led_w": {"v": 4.3, "c": "drw", "src": "TOP", "tol": 0.2, "how": "drawn square"}, "led_pitch": {"v": 6.6, "c": "drw", "src": "TOP", "tol": 0.05, "how": "drawn"}},
+   "profile": {
+    "what": "square lenses",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [-8.01, -29.7, 0], "colour": "#ff4a42", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [-8.01, -23.1, 0], "colour": "#ff4a42", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [-8.01, -16.5, 0], "colour": "#ff4a42", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [-8.01, -9.9, 0], "colour": "#ff4a42", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [-8.01, -3.3, 0], "colour": "#35e07a", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [-8.01, 3.3, 0], "colour": "#35e07a", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [-8.01, 9.9, 0], "colour": "#35e07a", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [-8.01, 16.5, 0], "colour": "#35e07a", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [-8.01, 23.1, 0], "colour": "#35e07a", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [-8.01, 29.7, 0], "colour": "#35e07a", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [8.01, -29.7, 0], "colour": "#ff4a42", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [8.01, -23.1, 0], "colour": "#ff4a42", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [8.01, -16.5, 0], "colour": "#ff4a42", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [8.01, -9.9, 0], "colour": "#ff4a42", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [8.01, -3.3, 0], "colour": "#35e07a", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [8.01, 3.3, 0], "colour": "#35e07a", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [8.01, 9.9, 0], "colour": "#35e07a", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [8.01, 16.5, 0], "colour": "#35e07a", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [8.01, 23.1, 0], "colour": "#35e07a", "glow": 0.7},
+     {"inset": [[0, -1.0], [0, 0.25], [0.35, 0.5]], "w": 4.3, "d": 4.3, "r": 0.7, "at": [8.01, 29.7, 0], "colour": "#35e07a", "glow": 0.7}
+    ]
+   },
+   "look": {"type": "led_meter", "style": "single square LEDs"},
+   "material": "clear plastic lens",
+   "colour": "#c9ced2",
+   "finish": "clear, unlit silver grey",
+   "light": {"colour": "green below, red above", "where": "each lens"},
+   "references": [
+    {
+     "source": "PRINT",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_22.jpg",
+     "shows": "unlit lenses close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "VU",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_8.jpg",
+     "shows": "lit: four red, six green",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "XF",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_10.jpg",
+     "shows": "green lenses close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {"source": "TOP", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "twenty squares", "pdf_page": 3}
+   ],
+   "build": ["One small lens for each LED, rounded edges."],
+   "used_for": ["mixer.meter_master"]
+  },
+  {
+   "id": "xlr",
+   "name": "XLR output socket, 3-pin male",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 22.3, "c": "photo", "src": "REAR_L", "tol": 0.4, "how": "round flange"},
+    "protrude": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "flange thickness"}
+   },
+   "dims": {
+    "cup_dia": {"v": 17.0, "c": "photo", "src": "REAR_L", "tol": 0.5, "how": "inner edge"},
+    "pin_pitch": {"v": 7.8, "c": "photo", "src": "REAR_L", "tol": 0.4, "how": "two upper pins"}
+   },
+   "profile": {
+    "what": "round flange with a deep cup and three pins",
+    "c": "photo",
+    "src": "REAR_L",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[8.5, -2.8], [11.15, -2.8], [11.15, -2.3], [10.7, -1.9], [8.8, -1.9], [8.5, -2.3], [8.5, -2.8]]},
+     {"rz": [[0, -15.8], [8.5, -15.8], [8.5, -15.3], [0, -15.3]], "colour": "#060606"},
+     {"rz": [[0, -15.3], [1.15, -15.3], [1.15, -5.0], [0.7, -4.2], [0, -4.0]], "at": [-4.0, -0.9, 0], "colour": "#d9b45a", "metal": true},
+     {"rz": [[0, -15.3], [1.15, -15.3], [1.15, -5.0], [0.7, -4.2], [0, -4.0]], "at": [3.8, -0.6, 0], "colour": "#d9b45a", "metal": true},
+     {"rz": [[0, -15.3], [1.15, -15.3], [1.15, -5.0], [0.7, -4.2], [0, -4.0]], "at": [0.1, 3.1, 0], "colour": "#d9b45a", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, gold-plated pins",
+   "colour": "#101011",
+   "finish": "satin black",
+   "detail": ["Two screws, up left and down right seen from behind."],
+   "references": [
+    {
+     "source": "REAR_L",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_24.jpg",
+     "shows": "both sockets close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REAR_M",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_25.jpg",
+     "shows": "left socket",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REARPRE",
+     "url": "https://www.digitaldjtips.com/app/uploads/2013/10/G4V-back.jpg",
+     "shows": "order on the wall",
+     "found_on": "https://www.digitaldjtips.com/reviews/gemini-g4v/"
+    }
+   ],
+   "build": ["Flange ring, deep cup, three pins."],
+   "standard_part": "xlr-d-male",
+   "used_for": ["rear.xlr_r", "rear.xlr_l"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red, right channel",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 8.4, "c": "photo", "src": "REAR_M", "tol": 0.3, "how": "gold sleeve"},
+    "protrude": {"v": 10.0, "c": "photo", "src": "REAR_M", "tol": 1.0, "how": "the end is seen 4.3 mm lower than the foot by the solved camera"}
+   },
+   "dims": {
+    "foot_dia": {"v": 10.6, "c": "photo", "src": "REAR_M", "tol": 0.5, "how": "black foot ring"},
+    "insert_dia": {"v": 6.4, "c": "photo", "src": "REAR_M", "tol": 0.3, "how": "coloured insert"},
+    "pin_hole_dia": {"v": 3.4, "c": "photo", "src": "REAR_M", "tol": 0.3, "how": "dark hole"},
+    "pitch": {"v": 14.2, "c": "photo", "src": "REAR_M", "tol": 0.3, "how": "mean of three pairs"}
+   },
+   "profile": {
+    "what": "sleeve with a coloured insert",
+    "c": "photo",
+    "src": "REAR_M",
+    "tol": 0.5,
+    "solids": [
+     {"cyl": [10.6, 1.2], "at": [0, 0, -2.8], "colour": "#111112"},
+     {"rz": [[3.2, -1.8], [4.2, -1.8], [4.2, 6.8], [3.9, 7.2], [3.4, 7.2], [3.2, 6.8], [3.2, -1.8]], "colour": "#d8b45c", "metal": true},
+     {"rz": [[1.7, -1.8], [3.2, -1.8], [3.2, 6.7], [1.7, 6.7], [1.7, -1.8]], "colour": "#c5363a"},
+     {"cyl": [3.4, 0.3], "at": [0, 0, -1.6], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "gold-plated sleeve, plastic insert",
+   "colour": "#c5363a",
+   "finish": "polished gold",
+   "detail": ["Right is red, left is white; the pairs stand 14.2 mm apart with a screw above the middle."],
+   "references": [
+    {
+     "source": "REAR_M",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_25.jpg",
+     "shows": "three pairs close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REAR_L",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_24.jpg",
+     "shows": "one from the side",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REARPRE",
+     "url": "https://www.digitaldjtips.com/app/uploads/2013/10/G4V-back.jpg",
+     "shows": "order on the wall",
+     "found_on": "https://www.digitaldjtips.com/reviews/gemini-g4v/"
+    }
+   ],
+   "build": ["Foot ring, gold sleeve, coloured insert, dark hole."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.master_r", "rear.booth_r", "rear.aux_r"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white, left channel",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 8.4, "c": "photo", "src": "REAR_M", "tol": 0.3, "how": "gold sleeve"},
+    "protrude": {"v": 10.0, "c": "photo", "src": "REAR_M", "tol": 1.0, "how": "the end is seen 4.3 mm lower than the foot by the solved camera"}
+   },
+   "dims": {
+    "foot_dia": {"v": 10.6, "c": "photo", "src": "REAR_M", "tol": 0.5, "how": "black foot ring"},
+    "insert_dia": {"v": 6.4, "c": "photo", "src": "REAR_M", "tol": 0.3, "how": "coloured insert"},
+    "pin_hole_dia": {"v": 3.4, "c": "photo", "src": "REAR_M", "tol": 0.3, "how": "dark hole"},
+    "pitch": {"v": 14.2, "c": "photo", "src": "REAR_M", "tol": 0.3, "how": "mean of three pairs"}
+   },
+   "profile": {
+    "what": "sleeve with a coloured insert",
+    "c": "photo",
+    "src": "REAR_M",
+    "tol": 0.5,
+    "solids": [
+     {"cyl": [10.6, 1.2], "at": [0, 0, -2.8], "colour": "#111112"},
+     {"rz": [[3.2, -1.8], [4.2, -1.8], [4.2, 6.8], [3.9, 7.2], [3.4, 7.2], [3.2, 6.8], [3.2, -1.8]], "colour": "#d8b45c", "metal": true},
+     {"rz": [[1.7, -1.8], [3.2, -1.8], [3.2, 6.7], [1.7, 6.7], [1.7, -1.8]], "colour": "#e9e9e6"},
+     {"cyl": [3.4, 0.3], "at": [0, 0, -1.6], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold-plated sleeve, plastic insert",
+   "colour": "#e9e9e6",
+   "finish": "polished gold",
+   "detail": ["Right is red, left is white; the pairs stand 14.2 mm apart with a screw above the middle."],
+   "references": [
+    {
+     "source": "REAR_M",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_25.jpg",
+     "shows": "three pairs close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REAR_L",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_24.jpg",
+     "shows": "one from the side",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REARPRE",
+     "url": "https://www.digitaldjtips.com/app/uploads/2013/10/G4V-back.jpg",
+     "shows": "order on the wall",
+     "found_on": "https://www.digitaldjtips.com/reviews/gemini-g4v/"
+    }
+   ],
+   "build": ["Foot ring, gold sleeve, coloured insert, dark hole."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.master_l", "rear.booth_l", "rear.aux_l"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.0, "c": "photo", "src": "REAR_R+REAR_M", "tol": 0.4, "how": "metal shell"},
+    "hgt": {"v": 11.0, "c": "photo", "src": "REAR_R+REAR_M", "tol": 0.4, "how": "metal shell"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.5, "how": "edge of the shell"}
+   },
+   "profile": {
+    "what": "metal shell with a white tongue",
+    "c": "photo",
+    "src": "REAR_R",
+    "tol": 0.5,
+    "solids": [
+     {"box": [12, 11, 8.6], "r": 0.5, "at": [0, 0, -10.8], "colour": "#cfd1d2", "metal": true},
+     {"pts": [[-4.3, -3.9], [4.3, -3.9], [4.3, 1.6], [2.6, 3.6], [-2.6, 3.6], [-4.3, 1.6]], "d": 30, "at": [0, 0, 5.2], "axis": [0, 1, 0], "cut": true},
+     {"box": [8.6, 7.8, 0.5], "at": [0, 0, -10.3], "colour": "#101011"},
+     {"box": [5.6, 3.1, 7], "r": 0.2, "at": [0, -0.3, -10.3], "colour": "#e4e6e6"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "plated steel, white tongue",
+   "colour": "#cfd1d2",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "REAR_R",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_26.jpg",
+     "shows": "close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REAR_M",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_25.jpg",
+     "shows": "from the other side",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REARPRE",
+     "url": "https://www.digitaldjtips.com/app/uploads/2013/10/G4V-back.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/gemini-g4v/"
+    }
+   ],
+   "build": ["Shell, D-shaped opening, white tongue."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "DC power jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.3, "c": "photo", "src": "REAR_R", "tol": 0.4, "how": "black block"},
+    "hgt": {"v": 11.3, "c": "photo", "src": "REAR_R", "tol": 0.5, "how": "black block"},
+    "protrude": {"v": 0.3, "c": "est", "src": null, "tol": 0.4, "how": "nearly flush"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.2, "c": "photo", "src": "REAR_R", "tol": 0.3, "how": "round opening"},
+    "pin_dia": {"v": 2.0, "c": "est", "src": null, "tol": 0.3, "how": "usual 5.5 x 2.1 mm plug"}
+   },
+   "profile": {
+    "what": "black block with a round hole and a pin",
+    "c": "photo",
+    "src": "REAR_R",
+    "tol": 0.5,
+    "solids": [
+     {"box": [9.3, 11.3, 9.3], "r": 0.3, "at": [0, 0, -11.8]},
+     {"cyl": [6.2, 20], "at": [0, -0.2, -10.8], "cut": true},
+     {"cyl": [2.0, 7], "at": [0, -0.2, -10.8], "colour": "#c9cbcd", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "dc_barrel"},
+   "material": "plastic, metal pin",
+   "colour": "#101011",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REAR_R",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_26.jpg",
+     "shows": "close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REARPRE",
+     "url": "https://www.digitaldjtips.com/app/uploads/2013/10/G4V-back.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/gemini-g4v/"
+    }
+   ],
+   "build": ["Block in a square hole, round opening, centre pin."],
+   "standard_part": "dc-barrel-5.5x2.1",
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "power_button",
+   "name": "Power button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 15.0, "c": "photo", "src": "REAR_R", "tol": 0.4, "how": "collar"},
+    "protrude": {"v": 3.5, "c": "photo", "src": "REAR_R", "tol": 1.0, "how": "the cap end is seen lower than the collar"}
+   },
+   "dims": {"cap_dia": {"v": 12.6, "c": "photo", "src": "REAR_R", "tol": 0.4, "how": "cap"}},
+   "profile": {
+    "what": "collar with a round latching cap",
+    "c": "photo",
+    "src": "REAR_R",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[6.5, -2.8], [7.5, -2.8], [7.5, -1.6], [7.1, -1.1], [6.6, -1.1], [6.5, -1.6], [6.5, -2.8]]},
+     {"cyl": [12.7, 6.3], "bevel": 0.5, "at": [0, 0, -5.8]},
+     {"cyl": [5.2, 0.08], "at": [0, 0.1, 0.48], "colour": "#e9e9e9"},
+     {"cyl": [3.6, 0.12], "at": [0, 0.1, 0.48], "colour": "#141415"},
+     {"box": [1.6, 2.4, 0.13], "at": [0, -1.6, 0.48], "colour": "#141415"},
+     {"box": [0.8, 2.6, 0.16], "at": [0, -1.3, 0.48], "colour": "#e9e9e9"}
+    ]
+   },
+   "look": {"type": "button", "style": "power round"},
+   "material": "plastic",
+   "colour": "#141415",
+   "finish": "satin black, white power sign",
+   "motion": {"kind": "press, latching", "axis": "y", "travel_mm": {"v": 2.5, "c": "est", "src": null, "tol": 1, "how": "usual latching switch"}},
+   "references": [
+    {
+     "source": "REAR_R",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_26.jpg",
+     "shows": "close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REARPRE",
+     "url": "https://www.digitaldjtips.com/app/uploads/2013/10/G4V-back.jpg",
+     "shows": "straight on, without the sign",
+     "found_on": "https://www.digitaldjtips.com/reviews/gemini-g4v/"
+    }
+   ],
+   "build": ["Collar, cap, printed sign."],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "cord_clip",
+   "name": "Cord clip",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 6.7, "c": "photo", "src": "REAR_R", "tol": 0.4, "how": "width"},
+    "hgt": {"v": 13.8, "c": "photo", "src": "REAR_R", "tol": 0.8, "how": "height"},
+    "protrude": {"v": 5.0, "c": "est", "src": null, "tol": 2, "how": "hook for the adapter cable"}
+   },
+   "profile": {
+    "what": "plastic P-clip held by a screw",
+    "c": "photo",
+    "src": "REAR_R",
+    "tol": 1,
+    "solids": [
+     {"box": [6.7, 8.6, 1.4], "r": 3, "at": [0, -2.4, -2.8]},
+     {"side": [[1.2, -2.8], [1.9, -2.8], [1.9, 0.8], [5.6, 0.8], [5.6, -2.8], [6.8, -2.8], [6.8, 2.0], [1.2, 2.0]], "w": 6.7}
+    ]
+   },
+   "look": {"type": "label"},
+   "material": "plastic",
+   "colour": "#0f0f10",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REAR_R",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_26.jpg",
+     "shows": "only the real unit has it",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REARC",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_27.jpg",
+     "shows": "rear corner at an angle",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    }
+   ],
+   "build": ["Flat tab with a hook below it, one screw."],
+   "unknown": ["depth of the hook"],
+   "used_for": ["cord_clip"]
+  },
+  {
+   "id": "kensington",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.3, "c": "photo", "src": "REAR_L", "tol": 0.3, "how": "slot"},
+    "hgt": {"v": 7.0, "c": "photo", "src": "REAR_L", "tol": 0.3, "how": "slot"},
+    "recess": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "sheet and lock plate"}
+   },
+   "profile": {"what": "dark slot", "c": "photo", "src": "REAR_L", "tol": 0.4, "solids": [{"box": [3.3, 7.0, 0.1], "r": 1.0, "at": [0, 0, -5.2]}]},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the sheet",
+   "colour": "#040404",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "REAR_L",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_24.jpg",
+     "shows": "slot and lock sign",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "REARPRE",
+     "url": "https://www.digitaldjtips.com/app/uploads/2013/10/G4V-back.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.digitaldjtips.com/reviews/gemini-g4v/"
+    }
+   ],
+   "build": ["Cut a rounded slot through the wall."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 16.0, "c": "drw", "src": "MFRONT", "tol": 0.6, "how": "washer; hex nut 14 mm across"},
+    "protrude": {"v": 8.0, "c": "photo", "src": "FRONT+JACK", "tol": 1.5, "how": "black bush in front of the nut"}
+   },
+   "dims": {
+    "nut_across": {"v": 14.0, "c": "drw", "src": "MFRONT", "tol": 0.4, "how": "hex"},
+    "bush_dia": {"v": 11.0, "c": "photo", "src": "JACK", "tol": 0.5, "how": "black collar"},
+    "ring_dia": {"v": 9.6, "c": "photo", "src": "JACK", "tol": 0.5, "how": "gold ring"},
+    "hole_dia": {"v": 6.4, "c": "photo", "src": "JACK", "tol": 0.3, "how": "opening"}
+   },
+   "profile": {
+    "what": "washer, hex nut, black collar with a gold ring",
+    "c": "photo",
+    "src": "JACK",
+    "tol": 0.6,
+    "solids": [
+     {"cyl": [16, 0.8], "bevel": 0.2, "colour": "#c4c6c8", "metal": true},
+     {"xy": [[8.08, 0.0], [4.04, 6.997], [-4.04, 6.997], [-8.08, 0.0], [-4.04, -6.997], [4.04, -6.997]], "h": 2.2, "at": [0, 0, 0.8], "colour": "#b9bbbd", "metal": true},
+     {"rz": [[4.7, 0], [5.5, 0], [5.5, 7.4], [5.2, 7.8], [4.7, 7.8], [4.7, 0]]},
+     {"rz": [[3.2, 5.8], [4.7, 5.8], [4.7, 8.0], [4.3, 8.0], [3.2, 6.8], [3.2, 5.8]], "colour": "#d9b865", "metal": true},
+     {"cyl": [9.4, 0.4], "at": [0, 0, 0.1], "colour": "#040404"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "black plastic bush, gold ring, plated nut and washer",
+   "colour": "#0e0e0f",
+   "finish": "gloss black and bright metal",
+   "references": [
+    {
+     "source": "JACK",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_12.jpg",
+     "shows": "MIC jack close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "FRONTR",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_23.jpg",
+     "shows": "both jacks",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123825/Gemini-G4V-4-Channel-Virtual-DJ-Controller00015.jpg",
+     "shows": "places",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {"source": "MFRONT", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "hexagon and circles", "pdf_page": 3}
+   ],
+   "build": ["Washer, hex nut, collar, gold ring, dark hole."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["front.headphones", "front.mic"]
+  },
+  {
+   "id": "knob_front",
+   "name": "Front wall knob",
+   "kind": "knob",
+   "count": 3,
+   "size": {
+    "dia": {"v": 15.0, "c": "drw", "src": "MFRONT", "tol": 0.4, "how": "circle"},
+    "protrude": {"v": 15.5, "c": "photo", "src": "END", "tol": 0.8, "how": "as it stands out in the solved end view"}
+   },
+   "dims": {
+    "pointer_w": {"v": 1.2, "c": "photo", "src": "JACK", "tol": 0.2, "how": "white line"},
+    "pointer_len": {"v": 6.5, "c": "photo", "src": "JACK", "tol": 0.6, "how": "white line from the rim"}
+   },
+   "profile": {
+    "what": "smooth knob with narrow grooves, no skirt",
+    "c": "photo",
+    "src": "JACK",
+    "tol": 0.6,
+    "solids": [
+     {"rz": [[0, 0.8], [7.4, 0.8], [7.6, 1.6], [7.2, 14.7], [6.8, 15.5], [0, 15.5]]},
+     {"cyl": [1.0, 17.5], "at": [3.875, -6.712, 1.5], "axis": [-0.014, 0.024, 1.0], "cut": true},
+     {"cyl": [1.0, 17.5], "at": [7.75, -0.0, 1.5], "axis": [-0.028, 0.0, 1.0], "cut": true},
+     {"cyl": [1.0, 17.5], "at": [3.875, 6.712, 1.5], "axis": [-0.014, -0.024, 1.0], "cut": true},
+     {"cyl": [1.0, 17.5], "at": [-3.875, 6.712, 1.5], "axis": [0.014, -0.024, 1.0], "cut": true},
+     {"cyl": [1.0, 17.5], "at": [-7.75, 0.0, 1.5], "axis": [0.028, -0.0, 1.0], "cut": true},
+     {"cyl": [1.0, 17.5], "at": [-3.875, -6.712, 1.5], "axis": [0.014, 0.024, 1.0], "cut": true},
+     {"box": [1.2, 6.0, 0.2], "at": [0, -4.2, 15.38], "colour": "#f4f4f4"}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer fluted", "body_color": "#111112"},
+   "material": "plastic",
+   "colour": "#111112",
+   "finish": "satin black, matt grey-black face, white line",
+   "detail": ["A few narrow grooves run along the side, no skirt ring.", "The white line runs from near the middle over the edge."],
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "drw", "src": "MFRONT", "tol": 5, "how": "MIN and MAX marks"}},
+   "references": [
+    {
+     "source": "JACK",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_12.jpg",
+     "shows": "two knobs close up",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "FRONTR",
+     "url": "https://djworx.com/wp-content/uploads/2013/10/gemini-g4v_23.jpg",
+     "shows": "three knobs",
+     "found_on": "https://djworx.com/review-gemini-g4v-4-channel-dj-controller/"
+    },
+    {
+     "source": "END",
+     "url": "https://cdn.djcity.com.au/wp-content/uploads/2016/07/16123829/Gemini-G4V-4-Channel-Virtual-DJ-Controller00016.jpg",
+     "shows": "side view",
+     "found_on": "https://djcity.com.au/product/gemini-g4v-4-channel-dj-controller"
+    },
+    {"source": "MFRONT", "url": "https://cdn.korn.eu/documents/product/269122_m.pdf", "shows": "circles", "pdf_page": 3}
+   ],
+   "build": ["Revolve the profile.", "Cut narrow grooves.", "White line on the face."],
+   "unknown": ["number of grooves (about six seen on the visible half)"],
+   "used_for": ["front.cue_vol", "front.mic_vol", "front.aux_vol"]
+  }
+ ]
+}

@@ -37,6 +37,15 @@ MAGIC = {
 SECRET = re.compile(r"[?&](token|access_token|secret|signature|sig|key|X-Amz-[A-Za-z]+)=", re.I)
 
 
+def joined(page, link):
+    """the whole address of a link on a page; nothing for one that is no address (a page with a stray "[" in it)"""
+    try:
+        urllib.parse.urlsplit(whole := urllib.parse.urljoin(page, link))
+        return whole
+    except ValueError:
+        return ""
+
+
 def opt(a, k, d=None):
     return a[a.index(k) + 1] if k in a else d
 
@@ -321,8 +330,8 @@ def search(words, only=None, quiet=False):
                     found[f"https://archive.org/details/{d['identifier']}"] = str(d.get("title"))
         for link, inner in re.findall(r"""<a\b[^>]*?href=["']([^"'#]+)["'][^>]*>(.*?)</a>""", t, re.S | re.I):
             said = " ".join(re.findall(r"""(?:alt|title)=["']([^"']+)""", inner) + [re.sub(r"<[^>]+>", " ", inner)])
-            link = re.split(r"[?&](?:utm|_pos=)", urllib.parse.urljoin(u, html.unescape(link)))[0]
-            if all(w in flat(link + " " + said) for w in must) and not SKIP.search(link):
+            link = re.split(r"[?&](?:utm|_pos=)", joined(u, html.unescape(link)))[0]
+            if link and all(w in flat(link + " " + said) for w in must) and not SKIP.search(link):
                 said = re.sub(r"\s+", " ", html.unescape(said)).strip()[:90]
                 found[link] = max(found.get(link, ""), said, key=len)
         return kind, u, why, found
@@ -395,14 +404,14 @@ def pics(raw, u, match):
         for tag in re.findall(r"<img\b[^>]*>", t):  # the shop's own words for the picture
             said = re.search(r"""\b(?:alt|title)=(["'])(.+?)\1""", tag)
             for q in re.findall(r"""=["']([^"'\s,]+)""", tag) if said else []:
-                names.setdefault(urllib.parse.urljoin(u, q), html.unescape(said[2]).strip()[:90])
+                names.setdefault(joined(u, q), html.unescape(said[2]).strip()[:90])
         for m in re.findall(
             r"""(?:https?:)?//[^\s"'<>()\\]+?\.(?:jpe?g|png|webp|avif|pdf|zip)(?:\?[^\s"'<>()\\,]*)?|(?<=["'(])/[^\s"'<>()\\]+?\.(?:jpe?g|png|webp|avif|pdf|zip)(?:\?[^\s"'<>()\\,]*)?""",
             t,
             re.I,
         ):
-            q = urllib.parse.urljoin(u, m)
-            if q not in L and (not match or match.lower() in (q + names.get(q, "")).lower()):
+            q = joined(u, m)
+            if q and q not in L and (not match or match.lower() in (q + names.get(q, "")).lower()):
                 L.append(q)
         print(
             "\n".join(q + (f"   # {names[q]}" if names.get(q) else "") for q in L)

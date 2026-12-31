@@ -1,0 +1,2081 @@
+{
+ "schema": "parts/2.0",
+ "id": "novation-twitch",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "lower_case",
+   "name": "Lower case shell with four pods",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 350.0, "c": "pub", "src": "CDM"},
+    "d": {"v": 261.4, "c": "drw", "src": "TOP", "tol": 0.5, "how": "depth of the case"},
+    "h": {"v": 35.4, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.3, "how": "pods to the joint"}
+   },
+   "dims": {
+    "wall_h": {"v": 12.6, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.3, "how": "upright part"},
+    "chamfer_run": {"v": 4.55, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.3, "how": "cut-away lower edge, all round"},
+    "chamfer_rise": {"v": 4.6, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.3, "how": "cut-away lower edge"},
+    "pod_h": {"v": 18.2, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.3, "how": "pods below the flat underside"},
+    "pod_face_top": {"v": 22.2, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.3, "how": "the pods' outer faces lie in the wall and end there"},
+    "pod_corner_cut": {"v": 4.5, "c": "drw", "src": "REARD+REAR", "tol": 0.2, "how": "upright corners cut at 45 degrees"},
+    "pod_edge_cut": {"v": 4.8, "c": "drw", "src": "REARD+REAR", "tol": 0.2, "how": "lower edge cut away"},
+    "rear_pod_x": [{"v": 17.4, "c": "drw", "src": "REARD+REAR", "tol": 0.2, "how": "outer side"}, {"v": 128.07, "c": "drw", "src": "REARD+REAR", "tol": 0.2, "how": "inner side"}],
+    "front_pod_x": [
+     {"v": 17.4, "c": "drw", "src": "FRONTD+FRONT", "tol": 0.2, "how": "outer side"},
+     {"v": 69.8, "c": "photo", "src": "HERO+FRONTD", "tol": 0.9, "how": "inner side: drawn 70.6, HERO 69.1"}
+    ],
+    "rear_pod_depth": {"v": 39.5, "c": "photo", "src": "LOWREAR", "tol": 2.5, "how": "side face ends at 35 mm on both pods, then the corner cut"},
+    "front_pod_depth": {"v": 39.5, "c": "est", "src": null, "tol": 12, "how": "taken like the rear pods"}
+   },
+   "profile": {
+    "what": "shell and pods; height 0 = lowest edge of the pods",
+    "c": "drw",
+    "src": "REARD+FRONTD",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[4.55, 18.2], [0, 22.8], [0, 35.4]], "w": 350, "d": 261.4, "r": 1.4},
+     {
+      "xy": [[-153.1, -130.7], [-51.43, -130.7], [-46.93, -126.2], [-46.93, -95.7], [-51.43, -91.2], [-153.1, -91.2], [-157.6, -95.7], [-157.6, -126.2]],
+      "h": 22.2,
+      "within": {"inset": [[4.8, 0], [0, 4.9], [0, 22.2]], "w": 110.67, "d": 39.5, "r": 0.3, "at": [-102.265, -110.95, 0]}
+     },
+     {
+      "xy": [[51.44, -130.7], [153.1, -130.7], [157.6, -126.2], [157.6, -95.7], [153.1, -91.2], [51.44, -91.2], [46.94, -95.7], [46.94, -126.2]],
+      "h": 22.2,
+      "within": {"inset": [[4.8, 0], [0, 4.9], [0, 22.2]], "w": 110.66, "d": 39.5, "r": 0.3, "at": [102.27, -110.95, 0]}
+     },
+     {
+      "xy": [[-153.1, 91.2], [-109.7, 91.2], [-105.2, 95.7], [-105.2, 126.2], [-109.7, 130.7], [-153.1, 130.7], [-157.6, 126.2], [-157.6, 95.7]],
+      "h": 22.2,
+      "within": {"inset": [[4.8, 0], [0, 4.9], [0, 22.2]], "w": 52.4, "d": 39.5, "r": 0.3, "at": [-131.4, 110.95, 0]}
+     },
+     {
+      "xy": [[109.7, 91.2], [153.1, 91.2], [157.6, 95.7], [157.6, 126.2], [153.1, 130.7], [109.7, 130.7], [105.2, 126.2], [105.2, 95.7]],
+      "h": 22.2,
+      "within": {"inset": [[4.8, 0], [0, 4.9], [0, 22.2]], "w": 52.4, "d": 39.5, "r": 0.3, "at": [131.4, 110.95, 0]}
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "plastic",
+   "colour": "#2a2b2d",
+   "finish": "fine grain, matt",
+   "detail": [
+    "The outer face of each pod lies in one plane with the front or rear wall and carries the sockets.",
+    "A fine straight line marks the upper end of the pod face at 22.2 mm.",
+    "Between the pods the flat underside is 18.1 mm above their lowest edge."
+   ],
+   "references": [
+    {
+     "source": "REARD",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "outline, pods, chamfers",
+     "pdf_page": 11
+    },
+    {
+     "source": "FRONTD",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "outline and narrow front pods",
+     "pdf_page": 12
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/658/Twitch-DJ-Controller-product-image-rear-2400-2400__83229.1702975724.jpg",
+     "shows": "grain, joint and pods",
+     "found_on": "https://novationmusic.com/products/twitch"
+    },
+    {
+     "source": "LOWREAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/8ac67e4b1a2fb0f996929298801948ff.jpg",
+     "shows": "depth of the rear pods, underside, right end",
+     "found_on": "https://www.musicradar.com/reviews/dj/novation-twitch-522142"
+    },
+    {
+     "source": "U_LEFT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/287ab339-f9ee-4056-b37f-c8459f4e9673?rule=ecg_mp_eps$_87.jpg",
+     "shows": "front left pod",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2476006536-novation-twitch-controller-in-nette-staat-met-usb-kabel"
+    },
+    {
+     "source": "U_RIGHT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ff934025-e799-4727-83be-cb2aedb84cfa?rule=ecg_mp_eps$_87.jpg",
+     "shows": "front right pod",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2476006536-novation-twitch-controller-in-nette-staat-met-usb-kabel"
+    }
+   ],
+   "build": ["Box 350 x 261.4 with the lower edge cut away all round.", "Four chamfered pods, flush with the front and rear wall.", "Openings for sockets in the pod faces."],
+   "unknown": ["underside: screws, vents, label", "exact depth of the front pods", "inside"],
+   "used_for": ["lower_case"]
+  },
+  {
+   "id": "upper_case",
+   "name": "Upper case shell",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 350.0, "c": "pub", "src": "CDM"},
+    "d": {"v": 261.4, "c": "drw", "src": "TOP", "tol": 0.5, "how": "depth of the case"},
+    "h": {"v": 7.4, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.3, "how": "joint to the seat of the plate"}
+   },
+   "dims": {
+    "wall_h": {"v": 6.55, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.3, "how": "visible wall between the joint and the dark gap"},
+    "gap_under_plate": {"v": 0.85, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.3, "how": "dark gap between wall and metal plate, front and rear middle"},
+    "wall_lean": {"v": 0.3, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.2, "how": "the wall leans in toward the top"},
+    "seat_inset": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "the plate rests inside the edge"}
+   },
+   "profile": {
+    "what": "rim with a ledge for the plate; height 0 = the joint",
+    "c": "drw",
+    "src": "FRONTD+REARD",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, 0], [0.3, 6.55]], "w": 350, "d": 261.4, "r": 1.4},
+     {"xy": [[-171, -126.7], [171, -126.7], [171, 126.7], [-171, 126.7]], "h": 7.4},
+     {"box": [5, 72, 9], "at": [-28.14, 50.2, -0.1], "cut": true},
+     {"box": [5, 72, 9], "at": [28.161, 50.2, -0.1], "cut": true},
+     {"box": [58, 5, 9], "at": [-0.45, 109.99, -0.1], "cut": true},
+     {"box": [103.32, 20.04, 9], "at": [-115.665, 34.6, 3.2], "cut": true},
+     {"box": [103.32, 20.04, 9], "at": [115.685, 34.6, 3.2], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "plastic",
+   "colour": "#2a2b2d",
+   "finish": "fine grain, matt",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/660/Twitch-DJ-Controller-product-image-front-2400-2400__00298.1702975724.jpg",
+     "shows": "rim, joint and dark gap under the plate",
+     "found_on": "https://novationmusic.com/products/twitch"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/658/Twitch-DJ-Controller-product-image-rear-2400-2400__83229.1702975724.jpg",
+     "shows": "rim",
+     "found_on": "https://novationmusic.com/products/twitch"
+    },
+    {
+     "source": "LOWREAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/8ac67e4b1a2fb0f996929298801948ff.jpg",
+     "shows": "rear right corner and end",
+     "found_on": "https://www.musicradar.com/reviews/dj/novation-twitch-522142"
+    }
+   ],
+   "build": ["Rim 6.45 mm high above the joint, slightly leaning in.", "Ledge for the metal plate, dark gap all round.", "Wells for keys, strips and faders."],
+   "unknown": ["wall thickness", "depth of the wells"],
+   "used_for": ["upper_case"]
+  },
+  {
+   "id": "corner_field",
+   "name": "Rear corner field of the case",
+   "kind": "plate",
+   "count": 2,
+   "size": {
+    "w": {"v": 116.6, "c": "drw", "src": "TOP", "tol": 0.15, "how": "x 0.3 to 116.9; the right one is its mirror image"},
+    "d": {"v": 72.6, "c": "drw", "src": "TOP", "tol": 0.15, "how": "y 0.3 to 72.9"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "visible step"},
+    "corner_r": 1.2
+   },
+   "dims": {
+    "below_metal_plate": {"v": 0.2, "c": "photo", "src": "FLAT+HERO+ANGLE+OVER+PRESS34", "tol": 0.1, "how": "five cameras solved together: 0.20 and 0.25"},
+    "shift_of_print": {"v": 0.2, "c": "photo", "src": "FLAT+OVER", "tol": 0.1, "how": "its print stands up to 0.3 mm off the print of the plate"}
+   },
+   "look": {"type": "plate"},
+   "material": "plastic, one piece with the upper case",
+   "colour": "#2a2b2d",
+   "finish": "fine grain, matt",
+   "detail": ["This is the top of the upper case itself, not a loose piece; it is listed on its own because it has its own height, grain and print."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "edges",
+     "pdf_page": 10
+    },
+    {
+     "source": "OVER",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/659/Twitch-DJ-Controller-product-image-overhead-2400-2400__63640.1702975724.jpg",
+     "shows": "grain and edge of the metal plate",
+     "found_on": "https://novationmusic.com/products/twitch"
+    },
+    {
+     "source": "LOWREAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/8ac67e4b1a2fb0f996929298801948ff.jpg",
+     "shows": "grained corner and step to the plate",
+     "found_on": "https://www.musicradar.com/reviews/dj/novation-twitch-522142"
+    }
+   ],
+   "build": ["Field 0.2 mm lower than the metal plate, fine dark joint between them."],
+   "used_for": ["corner_left", "corner_right"]
+  },
+  {
+   "id": "metal_plate",
+   "name": "Metal top plate, field of the decks",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 349.5, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "edges on two straight photos: 348.0 drawing mm"},
+    "d": {"v": 188.05, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "y 73.05 to 261.1"},
+    "h": {"v": 1.0, "c": "3p", "src": "DDJT", "tol": 0.1, "how": "single sheet of 1 mm"},
+    "corner_r": 1.2
+   },
+   "dims": {
+    "sheet_outline": [[0.25, 73.05], [117.05, 73.05], [117.05, 0.5], [232.95, 0.5], [232.95, 73.05], [349.75, 73.05], [349.75, 261.1], [0.25, 261.1]],
+    "sheet_w": {"v": 349.5, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "edges on two straight photos"},
+    "sheet_d": {"v": 260.6, "c": "photo", "src": "FLAT+OVER", "tol": 0.5, "how": "the whole T-shaped sheet; edges on OVER"},
+    "crown": {
+     "v": 0.5,
+     "c": "est",
+     "src": null,
+     "tol": 0.4,
+     "how": "on HERO, ANGLE and PRESS34 the lines at the rear and front edge lie about 0.5 mm lower than the middle, on two different units: the top seems slightly arched from rear to front; built flat"
+    },
+    "overhang_ends": {"v": 0.4, "c": "photo", "src": "OVER+LOWREAR", "tol": 0.2, "how": "stands out over the corner fields at both ends"}
+   },
+   "look": {"type": "plate"},
+   "material": "metal, black, brushed",
+   "colour": "#202123",
+   "finish": "brushed, hairlines left to right, half gloss",
+   "detail": [
+    "One T-shaped sheet together with metal_plate_mixer: there is NO joint at y 73.05 between x 117.05 and 232.95. dims.sheet_outline is the true outline.",
+    "Its edge is visible all round as a 1 mm lip above a dark gap."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "outline and openings",
+     "pdf_page": 10
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/novation/twitch/gallery/top-down-flat/novation-twitch-top-down-flat-xl.jpg",
+     "shows": "print and openings of a real unit",
+     "found_on": "https://serato.com/dj/hardware/novation-twitch"
+    },
+    {
+     "source": "C_SLICER",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/slicer.jpg",
+     "shows": "brushed grain and front edge",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/660/Twitch-DJ-Controller-product-image-front-2400-2400__00298.1702975724.jpg",
+     "shows": "edge and gap",
+     "found_on": "https://novationmusic.com/products/twitch"
+    }
+   ],
+   "build": ["Cut the T outline (dims.sheet_outline) out of 1 mm sheet and all openings of assembly.json.", "Brushed texture along x.", "White print."],
+   "unknown": ["which metal"],
+   "used_for": ["metal_plate"]
+  },
+  {
+   "id": "metal_plate_mixer",
+   "name": "Metal top plate, stem of the T behind the mixer",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 115.9, "c": "drw", "src": "TOP", "tol": 0.15, "how": "x 117.05 to 232.95"},
+    "d": {"v": 72.55, "c": "drw", "src": "TOP", "tol": 0.15, "how": "y 0.5 to 73.05"},
+    "h": {"v": 1.0, "c": "3p", "src": "DDJT", "tol": 0.1, "how": "the same sheet"},
+    "corner_r": 0.6
+   },
+   "look": {"type": "plate"},
+   "material": "metal, black, brushed",
+   "colour": "#202123",
+   "finish": "as metal_plate",
+   "detail": ["The same sheet as metal_plate; join both."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "outline",
+     "pdf_page": 10
+    },
+    {
+     "source": "OVER",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/659/Twitch-DJ-Controller-product-image-overhead-2400-2400__63640.1702975724.jpg",
+     "shows": "edges beside the corner fields",
+     "found_on": "https://novationmusic.com/products/twitch"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/658/Twitch-DJ-Controller-product-image-rear-2400-2400__83229.1702975724.jpg",
+     "shows": "edge at the rear with dark gaps under it",
+     "found_on": "https://novationmusic.com/products/twitch"
+    }
+   ],
+   "build": ["Join with metal_plate to one sheet."],
+   "used_for": ["metal_plate_mixer"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 10.0, "c": "est", "src": null, "tol": 3, "how": "usual size"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 1.0, "how": "no picture shows the feet; with 2 mm the knobs end at 63.6 mm, published 65 mm"}
+   },
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#121212",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "LOWREAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/8ac67e4b1a2fb0f996929298801948ff.jpg",
+     "shows": "pods from low behind; the feet themselves are not seen",
+     "found_on": "https://www.musicradar.com/reviews/dj/novation-twitch-522142"
+    },
+    {
+     "source": "U_LEFT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/287ab339-f9ee-4056-b37f-c8459f4e9673?rule=ecg_mp_eps$_87.jpg",
+     "shows": "front pod stands a little above the desk",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2476006536-novation-twitch-controller-in-nette-staat-met-usb-kabel"
+    }
+   ],
+   "build": ["Flat round pad under each pod."],
+   "unknown": ["number, size and place: no picture of the underside was found"],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "pot_knob",
+   "name": "Rotary knob with white skirt and white line",
+   "kind": "knob",
+   "count": 14,
+   "size": {
+    "dia": {"v": 15.37, "c": "photo", "src": "FLAT+OVER", "tol": 0.15, "how": "white skirt"},
+    "h": {"v": 17.8, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.5, "how": "crest; drawn 17.25, photo 17.7 to 18.5"}
+   },
+   "dims": {
+    "opening_dia": {"v": 16.03, "c": "drw", "src": "TOP", "tol": 0.15, "how": "dark ring round the skirt"},
+    "skirt_h": {"v": 2.25, "c": "drw", "src": "REARD+REAR", "tol": 0.2, "how": "white skirt"},
+    "body_dia_bottom": {"v": 12.0, "c": "drw", "src": "REAR", "tol": 0.2, "how": "body above the skirt"},
+    "body_dia_top": {"v": 10.3, "c": "drw", "src": "REAR", "tol": 0.2, "how": "below the top edge"},
+    "top_crown": {"v": 0.5, "c": "drw", "src": "FRONT", "tol": 0.3, "how": "slightly domed top"},
+    "side_corner_h": {"v": 17.3, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.4, "how": "edge of the top"},
+    "line_w": {"v": 1.36, "c": "photo", "src": "FLAT+OVER", "tol": 0.1, "how": "white line"},
+    "line_len": {"v": 5.72, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "on the top, from the middle to the edge"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[7.65, 0], [7.3, 1.0], [6.2, 2.25], [6.0, 2.3], [5.15, 16.7], [5.0, 17.15], [4.4, 17.35], [2.5, 17.65], [0, 17.8]],
+    "base": "top face",
+    "c": "drw",
+    "src": "REARD+REAR",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[7.65, 0], [7.65, 0.3], [7.3, 1.0], [6.2, 2.25], [0, 2.3]], "colour": "#eef0f1"},
+     {"rz": [[6.0, 0], [5.15, 14.4], [5.0, 14.85], [4.4, 15.05], [2.5, 15.35], [0, 15.5]], "at": [0, 0, 2.3], "colour": "#25272a"},
+     {"side": [[-5.75, 2.3], [-5.0, 17.0], [-4.3, 17.5], [-2.4, 17.78], [0, 17.95], [0.6, 17.95], [0.6, 16.5], [-4.2, 16.5], [-5.2, 2.3]], "w": 1.35, "colour": "#f2f4f5"}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer smooth", "cap_color": "#25272a", "body_color": "#232528", "skirt_color": "#eef0f1"},
+   "material": "plastic with a rubber-like coat",
+   "colour": "#25272a",
+   "finish": "soft matt black, white skirt, white line",
+   "detail": [
+    "White conical skirt 15.3 mm wide at the plate; it stands in a round opening of 16.0 mm.",
+    "The white line starts at the middle of the top, bends over the edge and runs down to the skirt.",
+    "No ribs."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 270.0, "c": "est", "src": null, "tol": 30, "how": "usual pot; no end marks are printed"}},
+   "mount": "push fit on a shaft (est)",
+   "references": [
+    {
+     "source": "REARD",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "side outline",
+     "pdf_page": 11
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/658/Twitch-DJ-Controller-product-image-rear-2400-2400__83229.1702975724.jpg",
+     "shows": "white skirt, body and line close up",
+     "found_on": "https://novationmusic.com/products/twitch"
+    },
+    {
+     "source": "OVER",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/659/Twitch-DJ-Controller-product-image-overhead-2400-2400__63640.1702975724.jpg",
+     "shows": "plan",
+     "found_on": "https://novationmusic.com/products/twitch"
+    },
+    {
+     "source": "C_KNOBS",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152238/knobs-novation-twitch-review.jpg",
+     "shows": "finish",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152239/inputs-novation-twitch-review.jpg",
+     "shows": "profiles from behind",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    }
+   ],
+   "build": ["Revolve skirt and body.", "White line as a flat strip 1.35 mm wide."],
+   "unknown": ["shaft bore"],
+   "used_for": [
+    "fx.depth",
+    "mic.level",
+    "mixer.trim_1",
+    "mixer.hi_1",
+    "mixer.hi_2",
+    "mixer.trim_2",
+    "mixer.mid_1",
+    "mixer.mid_2",
+    "mixer.low_1",
+    "mixer.low_2",
+    "master.phones",
+    "master.mix",
+    "master.booth",
+    "master.level"
+   ]
+  },
+  {
+   "id": "small_encoder",
+   "name": "Endless encoder with white skirt",
+   "kind": "encoder",
+   "count": 4,
+   "size": {
+    "dia": {"v": 15.37, "c": "photo", "src": "FLAT+OVER", "tol": 0.15, "how": "white skirt"},
+    "h": {"v": 17.8, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.5, "how": "crest; photo about 0.3 higher than the line knobs"}
+   },
+   "dims": {
+    "opening_dia": {"v": 16.03, "c": "drw", "src": "TOP", "tol": 0.15, "how": "dark ring round the skirt"},
+    "skirt_h": {"v": 2.25, "c": "drw", "src": "REARD+REAR", "tol": 0.2, "how": "white skirt"},
+    "body_dia_bottom": {"v": 12.0, "c": "drw", "src": "REAR", "tol": 0.2, "how": "body above the skirt"},
+    "body_dia_top": {"v": 10.3, "c": "drw", "src": "REAR", "tol": 0.2, "how": "below the top edge"},
+    "top_crown": {"v": 0.5, "c": "drw", "src": "FRONT", "tol": 0.3, "how": "slightly domed top"},
+    "side_corner_h": {"v": 17.3, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.4, "how": "edge of the top"},
+    "groove_count": {"v": 7.0, "c": "drw", "src": "TOP", "tol": 0, "how": "drawn notches"},
+    "groove_w": {"v": 0.7, "c": "drw", "src": "TOP", "tol": 0.2, "how": "drawn notch"},
+    "groove_deep": {"v": 0.35, "c": "est", "src": null, "tol": 0.2, "how": "fine line on the photos"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[7.65, 0], [7.3, 1.0], [6.2, 2.25], [6.0, 2.3], [5.15, 16.7], [5.0, 17.15], [4.4, 17.35], [2.5, 17.65], [0, 17.8]],
+    "base": "top face",
+    "c": "drw",
+    "src": "REARD+REAR",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[6.0, 0], [5.15, 14.4], [5.0, 14.85], [4.4, 15.05], [2.5, 15.35], [0, 15.5]], "at": [0, 0, 2.3], "colour": "#25272a"},
+     {"cyl": [0.7, 15.6], "at": [0.0, -6.0, 3.4], "axis": [-0.0, 0.9, 13.6], "cut": true},
+     {"cyl": [0.7, 15.6], "at": [4.691, -3.741, 3.4], "axis": [-0.704, 0.561, 13.6], "cut": true},
+     {"cyl": [0.7, 15.6], "at": [5.85, 1.335, 3.4], "axis": [-0.877, -0.2, 13.6], "cut": true},
+     {"cyl": [0.7, 15.6], "at": [2.603, 5.406, 3.4], "axis": [-0.39, -0.811, 13.6], "cut": true},
+     {"cyl": [0.7, 15.6], "at": [-2.603, 5.406, 3.4], "axis": [0.39, -0.811, 13.6], "cut": true},
+     {"cyl": [0.7, 15.6], "at": [-5.85, 1.335, 3.4], "axis": [0.877, -0.2, 13.6], "cut": true},
+     {"cyl": [0.7, 15.6], "at": [-4.691, -3.741, 3.4], "axis": [0.704, 0.561, 13.6], "cut": true},
+     {"rz": [[7.65, 0], [7.65, 0.3], [7.3, 1.0], [6.2, 2.25], [0, 2.3]], "colour": "#eef0f1"}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder_small", "cap_color": "#25272a", "skirt_color": "#eef0f1"},
+   "material": "plastic with a rubber-like coat",
+   "colour": "#25272a",
+   "finish": "soft matt black, white skirt, no line",
+   "detail": ["The same outline as the line knob, but 7 fine upright grooves and no line.", "The grooves end about 1 mm above the skirt.", "All four can be pushed."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "plan with 7 notches",
+     "pdf_page": 10
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/660/Twitch-DJ-Controller-product-image-front-2400-2400__00298.1702975724.jpg",
+     "shows": "grooves",
+     "found_on": "https://novationmusic.com/products/twitch"
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152239/inputs-novation-twitch-review.jpg",
+     "shows": "grooves close up",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    },
+    {
+     "source": "C_FX",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152239/fader-fx-novation-twitch-review.jpg",
+     "shows": "fader FX encoders",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    }
+   ],
+   "build": ["Revolve skirt and body.", "Cut 7 grooves every 51.4 degrees."],
+   "unknown": ["detents"],
+   "used_for": ["fx.mod", "fx.beats", "mixer.fader_fx_1", "mixer.fader_fx_2"]
+  },
+  {
+   "id": "large_encoder",
+   "name": "Large endless encoder (PITCH, SCROLL)",
+   "kind": "encoder",
+   "count": 3,
+   "size": {
+    "dia": {"v": 18.16, "c": "drw", "src": "TOP", "tol": 0.2, "how": "body"},
+    "h": {"v": 11.8, "c": "drw", "src": "FRONTD+FRONT+REAR", "tol": 0.4, "how": "crest; drawn 12.0, photo 11.8; edge 10.8"}
+   },
+   "dims": {
+    "opening_dia": {"v": 20.24, "c": "drw", "src": "TOP", "tol": 0.15, "how": "round opening"},
+    "top_dia": {"v": 17.27, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "upper edge"},
+    "side_h": {"v": 10.8, "c": "drw", "src": "FRONT+REAR", "tol": 0.3, "how": "to the upper edge"},
+    "groove_count": {"v": 9.0, "c": "drw", "src": "TOP", "tol": 0, "how": "drawn notches"},
+    "groove_w": {"v": 0.8, "c": "drw", "src": "TOP", "tol": 0.2, "how": "drawn notch"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[9.1, 0], [9.0, 1.0], [8.6, 10.2], [8.45, 10.7], [7.9, 10.95], [4.5, 11.55], [0, 11.8]],
+    "base": "top face",
+    "c": "drw",
+    "src": "FRONTD+FRONT",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[9.1, 0], [9.0, 1.0], [8.6, 10.2], [8.45, 10.7], [7.9, 10.95], [4.5, 11.55], [0, 11.8]]},
+     {"cyl": [0.8, 11.8], "at": [0.0, -9.05, 0.8], "axis": [-0.0, 0.5, 9.8], "cut": true},
+     {"cyl": [0.8, 11.8], "at": [5.817, -6.933, 0.8], "axis": [-0.321, 0.383, 9.8], "cut": true},
+     {"cyl": [0.8, 11.8], "at": [8.913, -1.572, 0.8], "axis": [-0.492, 0.087, 9.8], "cut": true},
+     {"cyl": [0.8, 11.8], "at": [7.838, 4.525, 0.8], "axis": [-0.433, -0.25, 9.8], "cut": true},
+     {"cyl": [0.8, 11.8], "at": [3.095, 8.504, 0.8], "axis": [-0.171, -0.47, 9.8], "cut": true},
+     {"cyl": [0.8, 11.8], "at": [-3.095, 8.504, 0.8], "axis": [0.171, -0.47, 9.8], "cut": true},
+     {"cyl": [0.8, 11.8], "at": [-7.838, 4.525, 0.8], "axis": [0.433, -0.25, 9.8], "cut": true},
+     {"cyl": [0.8, 11.8], "at": [-8.913, -1.572, 0.8], "axis": [0.492, 0.087, 9.8], "cut": true},
+     {"cyl": [0.8, 11.8], "at": [-5.817, -6.933, 0.8], "axis": [0.321, 0.383, 9.8], "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "large", "cap_color": "#25272a"},
+   "material": "plastic with a rubber-like coat",
+   "colour": "#25272a",
+   "finish": "soft matt black, flat domed top",
+   "detail": ["9 fine grooves every 40 degrees; no line.", "Stands in a dark round opening 1 mm wider all round."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "plan with 9 notches",
+     "pdf_page": 10
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/660/Twitch-DJ-Controller-product-image-front-2400-2400__00298.1702975724.jpg",
+     "shows": "side view over the pads",
+     "found_on": "https://novationmusic.com/products/twitch"
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/658/Twitch-DJ-Controller-product-image-rear-2400-2400__83229.1702975724.jpg",
+     "shows": "side view",
+     "found_on": "https://novationmusic.com/products/twitch"
+    },
+    {
+     "source": "C_PITCH",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/pitch.jpg",
+     "shows": "close up",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    }
+   ],
+   "build": ["Revolve.", "Cut 9 grooves."],
+   "unknown": ["detents"],
+   "used_for": ["browse.scroll", "deck_left.pitch", "deck_right.pitch"]
+  },
+  {
+   "id": "round_button",
+   "name": "Small round button (BACK, FWD)",
+   "kind": "button",
+   "count": 2,
+   "size": {"dia": {"v": 5.02, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "button"}, "h": {"v": 1.5, "c": "drw", "src": "REAR", "tol": 0.3, "how": "above the field"}},
+   "dims": {"opening_dia": {"v": 5.62, "c": "drw", "src": "TOP", "tol": 0.15, "how": "outer drawn circle"}},
+   "profile": {"rz": [[2.5, 0], [2.5, 1.0], [2.2, 1.4], [0, 1.5]], "c": "photo", "src": "REAR+OVER", "tol": 0.3},
+   "look": {"type": "button", "style": "rubber", "cap_color": "#1f2022"},
+   "material": "rubber",
+   "colour": "#1f2022",
+   "finish": "matt, no light",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "plan",
+     "pdf_page": 10
+    },
+    {
+     "source": "REAR",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/658/Twitch-DJ-Controller-product-image-rear-2400-2400__83229.1702975724.jpg",
+     "shows": "seen above the corner field",
+     "found_on": "https://novationmusic.com/products/twitch"
+    },
+    {
+     "source": "C_TRANS",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152237/transport-novation-twitch-review.jpg",
+     "shows": "both buttons",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    }
+   ],
+   "build": ["Low round button, domed."],
+   "used_for": ["browse.back", "browse.fwd"]
+  },
+  {
+   "id": "white_key",
+   "name": "White key, 38 places (red light)",
+   "kind": "button",
+   "count": 30,
+   "size": {
+    "w": {"v": 15.12, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "widest visible outline, mean of 38 keys"},
+    "d": {"v": 8.54, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "widest visible outline, mean of 38 keys"},
+    "h": {"v": 1.0, "c": "photo", "src": "FLAT+ANGLE+HERO+OVER", "tol": 0.35, "how": "top laid over in pairs of solved photos: 0.8 to 1.2"},
+    "corner_r": 0.7
+   },
+   "dims": {
+    "opening_w": {"v": 17.27, "c": "photo", "src": "FLAT+OVER", "tol": 0.15, "how": "opening, mean of 26 keys"},
+    "opening_d": {"v": 10.95, "c": "photo", "src": "FLAT+OVER", "tol": 0.15, "how": "opening"},
+    "opening_corner_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small radius on the photos"},
+    "top_w": {"v": 14.56, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "flat top"},
+    "top_d": {"v": 7.98, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "flat top"},
+    "gap": {"v": 1.08, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "dark gap round the key"},
+    "draft_mm": 0.277,
+    "skirt_below_plate": {"v": 1.5, "c": "est", "src": null, "tol": 1.0, "how": "the leaning sides go on below the plate"}
+   },
+   "profile": {
+    "inset": [[0, 0], [0.208, 0.7], [0.277, 0.92], [0.527, 1.0]],
+    "w": 15.115,
+    "d": 8.537,
+    "r": 0.7,
+    "base": "top face",
+    "c": "photo",
+    "src": "FLAT+OVER+HERO",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "lit_full", "light": "#ff2a4d", "cap_color": "#eef3f6", "photo_color": "#eef3f6", "hole": {"w": 17.27, "d": 10.95}},
+   "material": "translucent rubber or plastic",
+   "colour": "#eef3f6",
+   "finish": "matt",
+   "detail": [
+    "Off, the key is plain white.",
+    "Print is on the plate below the key, never on the key.",
+    "In the plastic corner fields the edge of the opening has a small step, 17.8 mm wide outside."
+   ],
+   "light": {"colour": "#ff2a4d", "where": "the whole key glows, brightest in the middle; off = white"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "places",
+     "pdf_page": 10
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/novation/twitch/gallery/top-down-flat/novation-twitch-top-down-flat-xl.jpg",
+     "shows": "keys lit and unlit",
+     "found_on": "https://serato.com/dj/hardware/novation-twitch"
+    },
+    {
+     "source": "C_PITCH",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/pitch.jpg",
+     "shows": "leaning sides close up",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    },
+    {
+     "source": "C_PLAY",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/play.jpg",
+     "shows": "lit and unlit keys close up",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    }
+   ],
+   "build": ["Rounded block with leaning sides and a soft upper edge.", "Opening in the plate, dark gap all round."],
+   "unknown": ["depth below the plate"],
+   "used_for": [
+    "fx.aux",
+    "fx.deck_a",
+    "fx.deck_b",
+    "mic.phones",
+    "fx.prev",
+    "fx.next",
+    "fx.on",
+    "mic.on",
+    "mixer.cue_1",
+    "mixer.cue_2",
+    "mixer.fader_fx_on_1",
+    "mixer.fader_fx_on_2",
+    "browse.area",
+    "browse.view",
+    "browse.load_a",
+    "browse.load_b",
+    "deck_left.grid_set",
+    "deck_left.grid_adjust",
+    "deck_left.shift",
+    "deck_left.keylock",
+    "deck_left.sync",
+    "deck_left.swipe",
+    "deck_left.drop",
+    "deck_right.grid_set",
+    "deck_right.grid_adjust",
+    "deck_right.shift",
+    "deck_right.keylock",
+    "deck_right.sync",
+    "deck_right.swipe",
+    "deck_right.drop"
+   ]
+  },
+  {
+   "id": "mode_key",
+   "name": "White key, performance mode (red, amber or green light)",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 15.12, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "widest visible outline, mean of 38 keys"},
+    "d": {"v": 8.54, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "widest visible outline, mean of 38 keys"},
+    "h": {"v": 1.0, "c": "photo", "src": "FLAT+ANGLE+HERO+OVER", "tol": 0.35, "how": "top laid over in pairs of solved photos: 0.8 to 1.2"},
+    "corner_r": 0.7
+   },
+   "dims": {
+    "opening_w": {"v": 17.27, "c": "photo", "src": "FLAT+OVER", "tol": 0.15, "how": "opening, mean of 26 keys"},
+    "opening_d": {"v": 10.95, "c": "photo", "src": "FLAT+OVER", "tol": 0.15, "how": "opening"},
+    "opening_corner_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small radius on the photos"},
+    "top_w": {"v": 14.56, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "flat top"},
+    "top_d": {"v": 7.98, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "flat top"},
+    "gap": {"v": 1.08, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "dark gap round the key"},
+    "draft_mm": 0.277,
+    "skirt_below_plate": {"v": 1.5, "c": "est", "src": null, "tol": 1.0, "how": "the leaning sides go on below the plate"}
+   },
+   "profile": {
+    "inset": [[0, 0], [0.208, 0.7], [0.277, 0.92], [0.527, 1.0]],
+    "w": 15.115,
+    "d": 8.537,
+    "r": 0.7,
+    "base": "top face",
+    "c": "photo",
+    "src": "FLAT+OVER+HERO",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "lit_full", "light": "#ff9d2e", "cap_color": "#eef3f6", "photo_color": "#eef3f6", "hole": {"w": 17.27, "d": 10.95}},
+   "material": "translucent rubber or plastic",
+   "colour": "#eef3f6",
+   "finish": "matt",
+   "light": {
+    "colour": "#ff9d2e",
+    "where": "the whole key glows, brightest in the middle; off = white; HOT CUES amber on FLAT and OVER, AUTO LOOP green and SLICER red on the DJ TechTools photos"
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual"}},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/novation/twitch/gallery/top-down-flat/novation-twitch-top-down-flat-xl.jpg",
+     "shows": "HOT CUES lit amber",
+     "found_on": "https://serato.com/dj/hardware/novation-twitch"
+    },
+    {
+     "source": "C_SWIPE",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/swipe.jpg",
+     "shows": "AUTO LOOP lit green",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    },
+    {
+     "source": "C_SLICER",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/slicer.jpg",
+     "shows": "SLICER lit red",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    }
+   ],
+   "build": ["The same piece as white_key."],
+   "same_as": "white_key",
+   "used_for": [
+    "deck_left.mode_hot_cues",
+    "deck_left.mode_slicer",
+    "deck_left.mode_auto_loop",
+    "deck_left.mode_loop_roll",
+    "deck_right.mode_hot_cues",
+    "deck_right.mode_slicer",
+    "deck_right.mode_auto_loop",
+    "deck_right.mode_loop_roll"
+   ]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 19.08, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "widest visible outline, mean of 16 pads"},
+    "d": {"v": 17.57, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "widest visible outline"},
+    "h": {
+     "v": 1.6,
+     "c": "photo",
+     "src": "FLAT+ANGLE+HERO+FRONT+FRONTD",
+     "tol": 0.4,
+     "how": "figures and rear edges on solved photos of the Serato unit 1.2 to 1.8; straight front photo 1.8 to 2.2; drawn 2.0"
+    },
+    "corner_r": 0.9
+   },
+   "dims": {
+    "opening_w": {"v": 20.59, "c": "photo", "src": "FLAT+OVER", "tol": 0.15, "how": "opening, mean of 16 pads"},
+    "opening_d": {"v": 19.23, "c": "photo", "src": "FLAT+OVER", "tol": 0.15, "how": "opening"},
+    "opening_corner_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small radius on the photos"},
+    "top_w": {"v": 18.48, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "flat top"},
+    "top_d": {"v": 16.97, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "flat top"},
+    "gap": {"v": 0.75, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "dark gap round the key"},
+    "draft_mm": 0.301,
+    "skirt_below_plate": {"v": 1.5, "c": "est", "src": null, "tol": 1.0, "how": "the leaning sides go on below the plate"}
+   },
+   "profile": {
+    "inset": [[0, 0], [0.226, 1.3], [0.301, 1.52], [0.551, 1.6]],
+    "w": 19.082,
+    "d": 17.575,
+    "r": 0.9,
+    "base": "top face",
+    "c": "photo",
+    "src": "FLAT+OVER+HERO",
+    "tol": 0.3
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "light": "#ffb52e", "cap_color": "#a9b6be", "photo_color": "#a9b6be", "hole": {"w": 20.59, "d": 19.23}},
+   "material": "translucent rubber or plastic",
+   "colour": "#a9b6be",
+   "finish": "matt",
+   "detail": ["Black figure 1 to 8 in the rear left corner, 2.3 mm high.", "Colour off: #a9b6be on the launch unit, greyer (#a3adad) on the used one."],
+   "light": {"colour": "#ffb52e", "where": "the whole pad glows; amber, green or red by mode; off = blue-grey"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "places and figures",
+     "pdf_page": 10
+    },
+    {
+     "source": "C_SLICER",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/slicer.jpg",
+     "shows": "all pads of deck A, one lit",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/novation/twitch/gallery/top-down-flat/novation-twitch-top-down-flat-xl.jpg",
+     "shows": "lit amber",
+     "found_on": "https://serato.com/dj/hardware/novation-twitch"
+    },
+    {
+     "source": "HERO",
+     "url": "https://m.cdn.sera.to/v3/hardware/novation/twitch/hero-shot/novation-twitch-hero-shot-xl.jpg",
+     "shows": "pads green",
+     "found_on": "https://serato.com/dj/hardware/novation-twitch"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/660/Twitch-DJ-Controller-product-image-front-2400-2400__00298.1702975724.jpg",
+     "shows": "height",
+     "found_on": "https://novationmusic.com/products/twitch"
+    }
+   ],
+   "build": ["Rounded block with leaning sides and a soft upper edge.", "Opening in the plate, dark gap all round."],
+   "unknown": ["depth below the plate"],
+   "used_for": [
+    "deck_left.pad_1",
+    "deck_left.pad_2",
+    "deck_left.pad_3",
+    "deck_left.pad_4",
+    "deck_left.pad_5",
+    "deck_left.pad_6",
+    "deck_left.pad_7",
+    "deck_left.pad_8",
+    "deck_right.pad_1",
+    "deck_right.pad_2",
+    "deck_right.pad_3",
+    "deck_right.pad_4",
+    "deck_right.pad_5",
+    "deck_right.pad_6",
+    "deck_right.pad_7",
+    "deck_right.pad_8"
+   ]
+  },
+  {
+   "id": "cue_key",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 19.28, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "widest visible outline"},
+    "d": {"v": 17.88, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "widest visible outline"},
+    "h": {"v": 1.3, "c": "photo", "src": "FLAT+ANGLE+HERO", "tol": 0.4, "how": "word CUE, play sign and rear edges on solved photos: 1.0 to 1.8"},
+    "corner_r": 0.9
+   },
+   "dims": {
+    "opening_w": {"v": 20.59, "c": "photo", "src": "FLAT+OVER", "tol": 0.15, "how": "opening, mean of 16 pads"},
+    "opening_d": {"v": 19.23, "c": "photo", "src": "FLAT+OVER", "tol": 0.15, "how": "opening"},
+    "opening_corner_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small radius on the photos"},
+    "top_w": {"v": 18.68, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "flat top"},
+    "top_d": {"v": 17.27, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "flat top"},
+    "gap": {"v": 0.65, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "dark gap round the key"},
+    "draft_mm": 0.301,
+    "skirt_below_plate": {"v": 1.5, "c": "est", "src": null, "tol": 1.0, "how": "the leaning sides go on below the plate"}
+   },
+   "profile": {
+    "inset": [[0, 0], [0.226, 1.0], [0.301, 1.22], [0.551, 1.3]],
+    "w": 19.283,
+    "d": 17.877,
+    "r": 0.9,
+    "base": "top face",
+    "c": "photo",
+    "src": "FLAT+OVER+HERO",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "lit_full", "light": "#ff9a4a", "cap_color": "#a9b6be", "photo_color": "#a9b6be", "hole": {"w": 20.59, "d": 19.23}},
+   "material": "translucent rubber or plastic",
+   "colour": "#a9b6be",
+   "finish": "matt",
+   "detail": ["Black word CUE, letters 5 mm high."],
+   "light": {"colour": "#ff9a4a", "where": "the whole key glows amber; off = blue-grey"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "place and word",
+     "pdf_page": 10
+    },
+    {
+     "source": "C_PLAY",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/play.jpg",
+     "shows": "unlit, close up",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    },
+    {
+     "source": "C_SWIPE",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/swipe.jpg",
+     "shows": "lit amber",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    }
+   ],
+   "build": ["Rounded block with leaning sides and a soft upper edge.", "Opening in the plate, dark gap all round."],
+   "unknown": ["depth below the plate"],
+   "used_for": ["deck_left.cue", "deck_right.cue"]
+  },
+  {
+   "id": "play_key",
+   "name": "PLAY/PAUSE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 19.28, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "widest visible outline"},
+    "d": {"v": 17.88, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "widest visible outline"},
+    "h": {"v": 1.3, "c": "photo", "src": "FLAT+ANGLE+HERO", "tol": 0.4, "how": "word CUE, play sign and rear edges on solved photos: 1.0 to 1.8"},
+    "corner_r": 0.9
+   },
+   "dims": {
+    "opening_w": {"v": 20.59, "c": "photo", "src": "FLAT+OVER", "tol": 0.15, "how": "opening, mean of 16 pads"},
+    "opening_d": {"v": 19.23, "c": "photo", "src": "FLAT+OVER", "tol": 0.15, "how": "opening"},
+    "opening_corner_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small radius on the photos"},
+    "top_w": {"v": 18.68, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "flat top"},
+    "top_d": {"v": 17.27, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "flat top"},
+    "gap": {"v": 0.65, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "dark gap round the key"},
+    "draft_mm": 0.301,
+    "skirt_below_plate": {"v": 1.5, "c": "est", "src": null, "tol": 1.0, "how": "the leaning sides go on below the plate"}
+   },
+   "profile": {
+    "inset": [[0, 0], [0.226, 1.0], [0.301, 1.22], [0.551, 1.3]],
+    "w": 19.283,
+    "d": 17.877,
+    "r": 0.9,
+    "base": "top face",
+    "c": "photo",
+    "src": "FLAT+OVER+HERO",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "lit_full", "light": "#6ee23a", "cap_color": "#a9b6be", "photo_color": "#a9b6be", "hole": {"w": 20.59, "d": 19.23}},
+   "material": "translucent rubber or plastic",
+   "colour": "#a9b6be",
+   "finish": "matt",
+   "detail": ["Black sign: two bars and a triangle, 4.6 mm high."],
+   "light": {"colour": "#6ee23a", "where": "the whole key glows green; off = blue-grey"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "place and sign",
+     "pdf_page": 10
+    },
+    {
+     "source": "C_PLAY",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/play.jpg",
+     "shows": "lit green, close up",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    },
+    {
+     "source": "C_PITCH",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/pitch.jpg",
+     "shows": "lit green",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    }
+   ],
+   "build": ["Rounded block with leaning sides and a soft upper edge.", "Opening in the plate, dark gap all round."],
+   "unknown": ["depth below the plate"],
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "strip_lens",
+   "name": "Touch strip: clear sunk tray",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 103.42, "c": "drw", "src": "TOP", "tol": 0.2, "how": "let into the opening"},
+    "d": {"v": 20.14, "c": "drw", "src": "TOP", "tol": 0.2, "how": "let into the opening"},
+    "h": {"v": 2.9, "c": "est", "src": null, "tol": 1.0, "how": "floor plate of the tray 1.7 mm thick"}
+   },
+   "dims": {
+    "opening_w": {"v": 103.72, "c": "drw", "src": "TOP", "tol": 0.15, "how": "drawn opening"},
+    "opening_d": {"v": 20.44, "c": "drw", "src": "TOP", "tol": 0.15, "how": "drawn opening"},
+    "rim_w": {"v": 1.25, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "flat rim, level with the plate"},
+    "floor_below_plate": {"v": 1.2, "c": "photo", "src": "HERO+ANGLE+FLAT", "tol": 0.4, "how": "rear edge of the floor on solved photos"},
+    "floor_w": {"v": 97.12, "c": "photo", "src": "FLAT+OVER", "tol": 0.4, "how": "flat floor x 11.5 to 108.2"},
+    "floor_d": {"v": 14.46, "c": "photo", "src": "FLAT+OVER", "tol": 0.4, "how": "flat floor y 157.9 to 172.3"},
+    "wall_run_ends": {"v": 2.01, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "leaning end walls"},
+    "wall_run_long": {"v": 1.71, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "leaning long walls"}
+   },
+   "profile": {
+    "what": "clear tray with a rim, leaning walls and a flat floor; height 0 = its underside",
+    "c": "photo",
+    "src": "FLAT+OVER+HERO",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0, 0], [0, 2.9]], "w": 103.42, "d": 20.14, "r": 0.6, "alpha": 0.35},
+     {"inset": [[2.0, 1.7], [0, 2.9], [0, 4]], "w": 100.92, "d": 17.64, "r": 0.4, "cut": true}
+    ]
+   },
+   "look": {"type": "touch_strip", "style": "gloss window", "light": "#ff2438"},
+   "material": "clear plastic",
+   "colour": "#8d9197",
+   "finish": "gloss; the bevelled walls mirror the light bars",
+   "detail": ["The finger moves on the flat floor, 1.2 mm below the plate.", "The leaning long wall shows a zebra pattern: it mirrors the gaps between the light bars."],
+   "light": {"colour": "#ff2438", "where": "19 x 7 red bars behind the floor"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "opening",
+     "pdf_page": 10
+    },
+    {
+     "source": "C_PITCH",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/pitch.jpg",
+     "shows": "corner with bevelled walls",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    },
+    {
+     "source": "C_STRIP",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152238/touchstrip-novation-twitch-review.jpg",
+     "shows": "close up",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    },
+    {
+     "source": "C_PLAY",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/play.jpg",
+     "shows": "edge close up",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/novation/twitch/gallery/top-down-flat/novation-twitch-top-down-flat-xl.jpg",
+     "shows": "whole strip straight on",
+     "found_on": "https://serato.com/dj/hardware/novation-twitch"
+    }
+   ],
+   "build": ["Rounded block in the opening, level with the plate.", "Sink a flat floor with leaning walls.", "Clear material; dark board with light bars below."],
+   "unknown": ["thickness of the floor"],
+   "used_for": ["deck_left.touchstrip", "deck_right.touchstrip"]
+  },
+  {
+   "id": "strip_lights",
+   "name": "Light board of the touch strip",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "w": {"v": 101.72, "c": "est", "src": null, "tol": 2, "how": "fills the tray"},
+    "d": {"v": 18.44, "c": "est", "src": null, "tol": 2, "how": "fills the tray"},
+    "h": {"v": 0.62, "c": "est", "src": null, "tol": 0.4, "how": "board and bars"}
+   },
+   "dims": {
+    "columns": {"v": 19.0, "c": "photo", "src": "FLAT+OVER", "tol": 0, "how": "counted"},
+    "rows": {"v": 7.0, "c": "photo", "src": "FLAT+OVER", "tol": 0, "how": "counted"},
+    "pitch_x": {"v": 4.66, "c": "photo", "src": "FLAT+OVER", "tol": 0.03, "how": "first bar x 17.0, last 100.9; the drawing has 5.14"},
+    "pitch_y": {"v": 1.87, "c": "photo", "src": "FLAT+OVER", "tol": 0.03, "how": "seven rows"},
+    "bar_w": {"v": 2.58, "c": "drw", "src": "TOP", "tol": 0.15, "how": "drawn bar"},
+    "bar_d": {"v": 1.04, "c": "drw", "src": "TOP", "tol": 0.15, "how": "drawn bar"},
+    "below_plate": {"v": 1.9, "c": "photo", "src": "HERO+ANGLE+PRESS34", "tol": 0.8, "how": "looks 0.7 to 2.2 mm deep through the clear floor"}
+   },
+   "profile": {
+    "what": "dark board with 133 light bars",
+    "c": "photo",
+    "src": "FLAT+OVER",
+    "tol": 0.3,
+    "solids": [
+     {"box": [101.72, 18.44, 0.5], "colour": "#33363a"},
+     {"box": [2.57, 1.04, 0.12], "at": [-41.94, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-41.94, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-41.94, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-41.94, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-41.94, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-41.94, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-41.94, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-37.28, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-37.28, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-37.28, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-37.28, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-37.28, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-37.28, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-37.28, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-32.62, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-32.62, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-32.62, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-32.62, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-32.62, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-32.62, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-32.62, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-27.96, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-27.96, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-27.96, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-27.96, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-27.96, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-27.96, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-27.96, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-23.3, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-23.3, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-23.3, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-23.3, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-23.3, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-23.3, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-23.3, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-18.64, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-18.64, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-18.64, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-18.64, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-18.64, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-18.64, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-18.64, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-13.98, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-13.98, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-13.98, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-13.98, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-13.98, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-13.98, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-13.98, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-9.32, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-9.32, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-9.32, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-9.32, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-9.32, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-9.32, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-9.32, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-4.66, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-4.66, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-4.66, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-4.66, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-4.66, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-4.66, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [-4.66, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [0.0, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [0.0, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [0.0, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [0.0, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [0.0, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [0.0, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [0.0, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [4.66, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [4.66, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [4.66, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [4.66, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [4.66, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [4.66, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [4.66, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [9.32, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [9.32, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [9.32, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [9.32, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [9.32, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [9.32, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [9.32, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [13.98, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [13.98, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [13.98, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [13.98, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [13.98, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [13.98, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [13.98, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [18.64, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [18.64, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [18.64, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [18.64, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [18.64, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [18.64, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [18.64, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [23.3, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [23.3, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [23.3, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [23.3, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [23.3, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [23.3, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [23.3, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [27.96, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [27.96, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [27.96, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [27.96, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [27.96, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [27.96, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [27.96, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [32.62, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [32.62, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [32.62, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [32.62, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [32.62, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [32.62, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [32.62, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [37.28, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [37.28, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [37.28, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [37.28, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [37.28, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [37.28, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [37.28, 5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [41.94, -5.604, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [41.94, -3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [41.94, -1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [41.94, 0.0, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [41.94, 1.868, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [41.94, 3.736, 0.5], "colour": "#b9bdc4"},
+     {"box": [2.57, 1.04, 0.12], "at": [41.94, 5.604, 0.5], "colour": "#b9bdc4"}
+    ]
+   },
+   "look": {"type": "led"},
+   "material": "board with diffusers (est)",
+   "colour": "#33363a",
+   "finish": "matt; bars light grey when off",
+   "light": {"colour": "#ff2438", "where": "each bar on its own"},
+   "references": [
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/novation/twitch/gallery/top-down-flat/novation-twitch-top-down-flat-xl.jpg",
+     "shows": "bars lit and unlit",
+     "found_on": "https://serato.com/dj/hardware/novation-twitch"
+    },
+    {
+     "source": "OVER",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/659/Twitch-DJ-Controller-product-image-overhead-2400-2400__63640.1702975724.jpg",
+     "shows": "bars lit and unlit",
+     "found_on": "https://novationmusic.com/products/twitch"
+    },
+    {
+     "source": "C_SWIPE",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/swipe.jpg",
+     "shows": "two columns lit",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    }
+   ],
+   "build": ["Dark plate with 19 x 7 bars."],
+   "unknown": ["what the lights look like without the lens"],
+   "used_for": ["deck_left.strip_lights", "deck_right.strip_lights"]
+  },
+  {
+   "id": "level_window",
+   "name": "Level light",
+   "kind": "led",
+   "count": 30,
+   "size": {
+    "w": {"v": 2.96, "c": "drw", "src": "TOP", "tol": 0.2, "how": "window"},
+    "d": {"v": 1.41, "c": "drw", "src": "TOP", "tol": 0.2, "how": "window"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "light bar behind the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 2.96, "c": "drw", "src": "TOP", "tol": 0.2, "how": "window"},
+    "opening_d": {"v": 1.41, "c": "drw", "src": "TOP", "tol": 0.2, "how": "window"},
+    "opening_corner_r": {"v": 0.15, "c": "est", "src": null, "tol": 0.1, "how": "sharp corners"},
+    "below_plate": {"v": 0.2, "c": "photo", "src": "FLAT+ANGLE", "tol": 0.2, "how": "solved photos"}
+   },
+   "profile": {"inset": [[0, 0], [0, 0.6]], "w": 2.9, "d": 1.35, "r": 0.1, "c": "drw", "src": "TOP", "tol": 0.2},
+   "look": {"type": "led"},
+   "material": "clear or red plastic (est)",
+   "colour": "#7a2a2c",
+   "finish": "dark red-brown when off",
+   "light": {"colour": "#ff2438", "where": "whole window"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "two columns of 15",
+     "pdf_page": 10
+    },
+    {
+     "source": "C_MIX",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152237/mixer-2-novation-twitch-review.jpg",
+     "shows": "lit, close up",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/novation/twitch/gallery/top-down-flat/novation-twitch-top-down-flat-xl.jpg",
+     "shows": "lit",
+     "found_on": "https://serato.com/dj/hardware/novation-twitch"
+    }
+   ],
+   "build": ["Small window in the plate, light bar just below the surface."],
+   "used_for": [
+    "mixer.level_1_1",
+    "mixer.level_1_2",
+    "mixer.level_1_3",
+    "mixer.level_1_4",
+    "mixer.level_1_5",
+    "mixer.level_1_6",
+    "mixer.level_1_7",
+    "mixer.level_1_8",
+    "mixer.level_1_9",
+    "mixer.level_1_10",
+    "mixer.level_1_11",
+    "mixer.level_1_12",
+    "mixer.level_1_13",
+    "mixer.level_1_14",
+    "mixer.level_1_15",
+    "mixer.level_2_1",
+    "mixer.level_2_2",
+    "mixer.level_2_3",
+    "mixer.level_2_4",
+    "mixer.level_2_5",
+    "mixer.level_2_6",
+    "mixer.level_2_7",
+    "mixer.level_2_8",
+    "mixer.level_2_9",
+    "mixer.level_2_10",
+    "mixer.level_2_11",
+    "mixer.level_2_12",
+    "mixer.level_2_13",
+    "mixer.level_2_14",
+    "mixer.level_2_15"
+   ]
+  },
+  {
+   "id": "channel_cap",
+   "name": "Channel fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 18.98, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "foot"},
+     "d": {"v": 8.54, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "foot"},
+     "h": {"v": 15.4, "c": "photo", "src": "ANGLE+HERO+FRONT", "tol": 0.5, "how": "white line on solved photos 15.6 to 16.2, straight front photo 15.0 to 15.4"},
+     "color": "#1d1f22",
+     "finish": "satin",
+     "shape": "flat",
+     "line": true,
+     "line_color": "#f0f2f3"
+    }
+   },
+   "dims": {
+    "foot_above_plate": {"v": 0.6, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "gap under the cap"},
+    "top_w": {"v": 17.27, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "upper edge"},
+    "top_d": {"v": 6.9, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "upper edge"},
+    "corner_cut": {"v": 1.31, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "cut corners, drawn and seen from above"},
+    "line_w": {"v": 1.9, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "white line"}
+   },
+   "profile": {
+    "what": "wedge with cut corners and a white line over the top and both ends; heights from the panel; the foot of the cap hangs 0.6 mm above it",
+    "c": "photo",
+    "src": "FRONT+OVER",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [[-8.15, -4.25], [8.15, -4.25], [9.45, -2.95], [9.45, 2.95], [8.15, 4.25], [-8.15, 4.25], [-9.45, 2.95], [-9.45, -2.95]],
+      "at": [0, 0, 0.6],
+      "h": 14.8,
+      "within": {"inset": [[0, 0], [0.8, 14.55], [1.0, 14.8]], "w": 18.9, "d": 8.5, "r": 0.3}
+     },
+     {"pts": [[-9.51, 0.3], [9.51, 0.3], [8.66, 14.5], [8.3, 14.85], [-8.3, 14.85], [-8.66, 14.5]], "d": 1.9, "at": [0, 0, 0.6], "colour": "#f0f2f3"}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic with a rubber-like coat",
+   "colour": "#1d1f22",
+   "finish": "satin black, white line",
+   "motion": {"kind": "slide", "travel_mm": {"v": 60.0, "c": "3p", "src": "AMAZONA", "tol": 0.5, "how": "published in the test; the printed scale is as long"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "plan",
+     "pdf_page": 10
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/660/Twitch-DJ-Controller-product-image-front-2400-2400__00298.1702975724.jpg",
+     "shows": "both side views",
+     "found_on": "https://novationmusic.com/products/twitch"
+    },
+    {
+     "source": "C_MIX",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152237/mixer-2-novation-twitch-review.jpg",
+     "shows": "close up",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    },
+    {
+     "source": "PRESS34",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/04/twitch1.jpeg",
+     "shows": "at an angle",
+     "found_on": "https://djtechtools.com/2011/04/05/novation-twitch-brand-new-controller-with-a-twist/"
+    }
+   ],
+   "build": ["Wedge 18.9 x 8.5 mm at the foot, 17.2 x 6.9 mm at the top, corners cut.", "White line 1.9 mm wide."],
+   "unknown": ["fader make"],
+   "used_for": ["mixer.fader_1", "mixer.fader_2"]
+  },
+  {
+   "id": "cross_cap",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 18.98, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "foot"},
+     "d": {"v": 8.54, "c": "photo", "src": "FLAT+OVER", "tol": 0.2, "how": "foot"},
+     "h": {"v": 15.4, "c": "photo", "src": "ANGLE+HERO+FRONT", "tol": 0.5, "how": "white line on solved photos 15.6 to 16.2, straight front photo 15.0 to 15.4"},
+     "color": "#1d1f22",
+     "finish": "satin",
+     "shape": "flat",
+     "line": true,
+     "line_color": "#f0f2f3"
+    }
+   },
+   "dims": {
+    "foot_above_plate": {"v": 0.6, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "gap under the cap"},
+    "top_w": {"v": 17.27, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "upper edge"},
+    "top_d": {"v": 6.9, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "upper edge"},
+    "corner_cut": {"v": 1.31, "c": "photo", "src": "FLAT+OVER", "tol": 0.3, "how": "cut corners, drawn and seen from above"},
+    "line_w": {"v": 1.9, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "white line"}
+   },
+   "profile": {
+    "what": "wedge with cut corners and a white line over the top and both ends; heights from the panel; the foot of the cap hangs 0.6 mm above it",
+    "c": "photo",
+    "src": "FRONT+OVER",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [[-8.15, -4.25], [8.15, -4.25], [9.45, -2.95], [9.45, 2.95], [8.15, 4.25], [-8.15, 4.25], [-9.45, 2.95], [-9.45, -2.95]],
+      "at": [0, 0, 0.6],
+      "h": 14.8,
+      "within": {"inset": [[0, 0], [0.8, 14.55], [1.0, 14.8]], "w": 18.9, "d": 8.5, "r": 0.3}
+     },
+     {"pts": [[-9.51, 0.3], [9.51, 0.3], [8.66, 14.5], [8.3, 14.85], [-8.3, 14.85], [-8.66, 14.5]], "d": 1.9, "at": [0, 0, 0.6], "colour": "#f0f2f3"}
+    ]
+   },
+   "look": {"type": "crossfader"},
+   "material": "plastic with a rubber-like coat",
+   "colour": "#1d1f22",
+   "finish": "satin black, white line",
+   "detail": ["The same cap, turned by 90 degrees."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "3p", "src": "AMAZONA", "tol": 0.5, "how": "published in the test; the printed scale is as long"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "plan",
+     "pdf_page": 10
+    },
+    {
+     "source": "FRONT",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/660/Twitch-DJ-Controller-product-image-front-2400-2400__00298.1702975724.jpg",
+     "shows": "both side views",
+     "found_on": "https://novationmusic.com/products/twitch"
+    },
+    {
+     "source": "C_MIX",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152237/mixer-2-novation-twitch-review.jpg",
+     "shows": "close up",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    },
+    {
+     "source": "PRESS34",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/04/twitch1.jpeg",
+     "shows": "at an angle",
+     "found_on": "https://djtechtools.com/2011/04/05/novation-twitch-brand-new-controller-with-a-twist/"
+    }
+   ],
+   "build": ["Wedge 18.9 x 8.5 mm at the foot, 17.2 x 6.9 mm at the top, corners cut.", "White line 1.9 mm wide."],
+   "unknown": ["fader make"],
+   "same_as": "channel_cap",
+   "used_for": ["mixer.crossfader"]
+  },
+  {
+   "id": "fader_lever",
+   "name": "Fader lever",
+   "kind": "other",
+   "count": 3,
+   "size": {
+    "w": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "thin lever"},
+    "d": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "seen under the caps"},
+    "h": {"v": 7.0, "c": "est", "src": null, "tol": 2, "how": "from the slot up into the cap"}
+   },
+   "profile": {"what": "flat pin", "c": "est", "src": "C_MIX", "tol": 1, "solids": [{"box": [1.2, 4.0, 7.0]}]},
+   "look": {"type": "lever"},
+   "material": "steel (est)",
+   "colour": "#b7b9bb",
+   "finish": "bare metal",
+   "references": [
+    {
+     "source": "LOWREAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/8ac67e4b1a2fb0f996929298801948ff.jpg",
+     "shows": "light pin under the right cap",
+     "found_on": "https://www.musicradar.com/reviews/dj/novation-twitch-522142"
+    },
+    {
+     "source": "C_MIX",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152237/mixer-2-novation-twitch-review.jpg",
+     "shows": "pin in the slot",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    }
+   ],
+   "build": ["Flat pin in the slot."],
+   "unknown": ["true size"],
+   "used_for": ["lever_1", "lever_2", "lever_x"]
+  },
+  {
+   "id": "plate_screw",
+   "name": "Countersunk screw of the faders and the plate",
+   "kind": "screw",
+   "count": 6,
+   "size": {"dia": {"v": 6.61, "c": "drw", "src": "TOP", "tol": 0.1, "how": "head"}, "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "level with the plate"}},
+   "dims": {
+    "opening_dia": {"v": 6.73, "c": "drw", "src": "TOP", "tol": 0.15, "how": "countersink"},
+    "cross_w": {"v": 3.21, "c": "drw", "src": "TOP", "tol": 0.3, "how": "cross recess"}
+   },
+   "profile": {
+    "what": "flat head with a cross recess",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[3.0, 0], [3.29, 0.5], [3.29, 0.85], [3.1, 1.0], [0, 1.0]]},
+     {"box": [3.2, 0.8, 1], "at": [0, 0, 0.3], "turn": 20, "cut": true},
+     {"box": [0.8, 3.2, 1], "at": [0, 0, 0.3], "turn": 20, "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#26272a",
+   "finish": "black, half gloss",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "six heads",
+     "pdf_page": 10
+    },
+    {
+     "source": "C_MIX",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152237/mixer-2-novation-twitch-review.jpg",
+     "shows": "close up",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    },
+    {
+     "source": "OVER",
+     "url": "https://cdn11.bigcommerce.com/s-itgb7ssiy1/images/stencil/original/products/260/659/Twitch-DJ-Controller-product-image-overhead-2400-2400__63640.1702975724.jpg",
+     "shows": "cross recess",
+     "found_on": "https://novationmusic.com/products/twitch"
+    }
+   ],
+   "build": ["Flat head level with the plate, cross recess."],
+   "unknown": ["thread"],
+   "used_for": ["screw_1", "screw_2", "screw_3", "screw_4", "screw_5", "screw_6"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 11.0, "c": "drw", "src": "REARD+REAR", "tol": 0.2, "how": "outer ring"},
+    "protrude": {"v": 1.51, "c": "drw", "src": "TOP", "tol": 0.2, "how": "stands out of the wall"}
+   },
+   "dims": {
+    "ring_dia": {"v": 9.5, "c": "photo", "src": "C_OUT+C_REAR", "tol": 0.4, "how": "bright ring"},
+    "hole_dia": {"v": 6.5, "c": "est", "src": null, "tol": 0.2, "how": "standard 6.35 mm plug"}
+   },
+   "profile": {
+    "what": "black collar and bright ring",
+    "c": "drw",
+    "src": "REARD+C_OUT",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[3.25, 0], [5.5, 0], [5.5, 0.5], [4.75, 0.7], [3.25, 0.7], [3.25, 0]], "colour": "#141416"},
+     {"rz": [[3.25, 0.7], [4.75, 0.7], [4.6, 1.3], [4.2, 1.5], [3.25, 1.5], [3.25, 0.7]], "colour": "#c9cbcd", "metal": true},
+     {"cyl": [6.5, 0.1], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "metal ring in a black plastic body",
+   "colour": "#c9cbcd",
+   "finish": "bright nickel",
+   "references": [
+    {
+     "source": "REARD",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "two circles",
+     "pdf_page": 11
+    },
+    {
+     "source": "C_OUT",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/outputs.jpg",
+     "shows": "close up",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    },
+    {
+     "source": "U_REAR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d3fc0bf2-b253-456a-bd7d-ceff26c3366a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2476006536-novation-twitch-controller-in-nette-staat-met-usb-kabel"
+    },
+    {
+     "source": "U_LEFT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/287ab339-f9ee-4056-b37f-c8459f4e9673?rule=ecg_mp_eps$_87.jpg",
+     "shows": "mic jack in front",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2476006536-novation-twitch-controller-in-nette-staat-met-usb-kabel"
+    }
+   ],
+   "build": ["Black collar 11 mm, bright ring 9.5 mm, dark hole."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["rear.master_r", "rear.master_l", "front.mic", "front.phones_635"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm headphone jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.3, "c": "drw", "src": "FRONTD+FRONT", "tol": 0.3, "how": "outer ring; drawn 6.6, FRONT 6.2"},
+    "protrude": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "small ring"}
+   },
+   "dims": {"hole_dia": {"v": 3.6, "c": "est", "src": null, "tol": 0.1, "how": "standard 3.5 mm plug"}},
+   "profile": {
+    "what": "bright ring",
+    "c": "drw",
+    "src": "FRONTD",
+    "tol": 0.3,
+    "solids": [{"rz": [[1.8, 0], [3.15, 0], [3.1, 0.6], [2.9, 0.8], [1.8, 0.8], [1.8, 0]], "colour": "#c9cbcd", "metal": true}, {"cyl": [3.6, 0.1], "colour": "#050505"}]
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "metal ring",
+   "colour": "#c9cbcd",
+   "finish": "bright nickel",
+   "references": [
+    {
+     "source": "FRONTD",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "circles",
+     "pdf_page": 12
+    },
+    {
+     "source": "U_RIGHT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ff934025-e799-4727-83be-cb2aedb84cfa?rule=ecg_mp_eps$_87.jpg",
+     "shows": "close view on a used unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2476006536-novation-twitch-controller-in-nette-staat-met-usb-kabel"
+    }
+   ],
+   "build": ["Bright ring, dark hole."],
+   "standard_part": "jack-3.5-panel",
+   "used_for": ["front.phones_35"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 10.5, "c": "drw", "src": "REARD+REAR", "tol": 0.2, "how": "black collar"},
+    "protrude": {"v": 6.43, "c": "drw", "src": "TOP", "tol": 0.2, "how": "stands out of the rear wall"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.4, "c": "photo", "src": "C_REAR", "tol": 0.3, "how": "metal barrel"},
+    "insert_dia": {"v": 6.6, "c": "photo", "src": "C_REAR", "tol": 0.4, "how": "coloured ring"},
+    "pin_hole_dia": {"v": 3.0, "c": "photo", "src": "C_REAR", "tol": 0.4, "how": "hole in the middle"},
+    "pitch": {"v": 13.93, "c": "drw", "src": "REARD+REAR", "tol": 0.2, "how": "the two sockets of a pair"}
+   },
+   "profile": {
+    "what": "collar, barrel and coloured insert",
+    "c": "drw",
+    "src": "TOP+REARD+C_REAR",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 0], [5.25, 0], [5.25, 1.4], [4.3, 1.6], [0, 1.6]], "colour": "#141416"},
+     {"rz": [[3.3, 1.5], [4.2, 1.5], [4.2, 6.1], [4.0, 6.4], [3.3, 6.4], [3.3, 1.5]], "colour": "#d3d5d6", "metal": true},
+     {"rz": [[1.5, 1.5], [3.3, 1.5], [3.3, 5.7], [1.5, 5.7], [1.5, 1.5]]}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel barrel, plastic insert",
+   "colour": "#eceded",
+   "finish": "bright nickel",
+   "detail": ["Red insert = right, white insert = left."],
+   "references": [
+    {
+     "source": "REARD",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "circles",
+     "pdf_page": 11
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152239/inputs-novation-twitch-review.jpg",
+     "shows": "red and white, close up",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    },
+    {
+     "source": "SREAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/novation/twitch/gallery/reverse/novation-twitch-reverse-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/novation-twitch"
+    },
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "stands out behind the case",
+     "pdf_page": 10
+    }
+   ],
+   "build": ["Black collar, metal barrel, coloured insert with a dark hole."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.booth_r", "rear.booth_l", "rear.aux_r", "rear.aux_l"]
+  },
+  {
+   "id": "rca_screw",
+   "name": "Screw between the RCA sockets",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 5.1, "c": "photo", "src": "C_REAR+REARD", "tol": 0.3, "how": "head"}, "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "pan head"}},
+   "profile": {
+    "what": "pan head with a cross recess",
+    "c": "photo",
+    "src": "C_REAR",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[2.55, 0], [2.55, 0.8], [2.0, 1.5], [0, 1.8]]},
+     {"box": [2.6, 0.7, 1.5], "at": [0, 0, 0.9], "cut": true},
+     {"box": [0.7, 2.6, 1.5], "at": [0, 0, 0.9], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#17181a",
+   "finish": "black, half gloss",
+   "references": [
+    {
+     "source": "REARD",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "both screws",
+     "pdf_page": 11
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152239/inputs-novation-twitch-review.jpg",
+     "shows": "close up",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    },
+    {
+     "source": "LOWREAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/8ac67e4b1a2fb0f996929298801948ff.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.musicradar.com/reviews/dj/novation-twitch-522142"
+    }
+   ],
+   "build": ["Pan head, cross recess."],
+   "unknown": ["thread"],
+   "used_for": ["rear.rca_screw_1", "rear.rca_screw_2"]
+  },
+  {
+   "id": "slide_switch",
+   "name": "Small slide switch",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 9.6, "c": "drw", "src": "REARD+REAR", "tol": 0.15, "how": "opening"},
+    "hgt": {"v": 5.0, "c": "drw", "src": "REARD+REAR", "tol": 0.4, "how": "opening; photo 4.4 to 5.0"},
+    "protrude": {"v": 1.2, "c": "photo", "src": "LOWREAR+C_REAR", "tol": 0.6, "how": "slider stands out a little"}
+   },
+   "dims": {
+    "slider_w": {"v": 5.2, "c": "photo", "src": "C_REAR", "tol": 0.4, "how": "ribbed slider"},
+    "slider_h": {"v": 4.4, "c": "photo", "src": "C_REAR", "tol": 0.4, "how": "ribbed slider"},
+    "travel": {"v": 4.0, "c": "est", "src": null, "tol": 0.6, "how": "opening less slider"}
+   },
+   "profile": {
+    "what": "sunk black window with a ribbed slider",
+    "c": "photo",
+    "src": "C_REAR",
+    "tol": 0.4,
+    "solids": [
+     {"box": [9.6, 4.8, 0.1], "colour": "#060606"},
+     {"box": [5.2, 4.4, 1.2], "at": [2.1, 0, 0], "colour": "#1b1c1e"},
+     {"box": [0.35, 5, 1], "at": [0.1, 0, 0.8], "cut": true},
+     {"box": [0.35, 5, 1], "at": [1.05, 0, 0.8], "cut": true},
+     {"box": [0.35, 5, 1], "at": [2.0, 0, 0.8], "cut": true},
+     {"box": [0.35, 5, 1], "at": [2.95, 0, 0.8], "cut": true},
+     {"box": [0.35, 5, 1], "at": [3.9, 0, 0.8], "cut": true}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide", "position": 0},
+   "material": "plastic",
+   "colour": "#1b1c1e",
+   "finish": "black, ribbed",
+   "motion": {"kind": "slide", "travel_mm": {"v": 4.0, "c": "est", "src": null, "tol": 0.6, "how": "two places"}},
+   "references": [
+    {
+     "source": "REARD",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "both switches",
+     "pdf_page": 11
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152239/inputs-novation-twitch-review.jpg",
+     "shows": "monitoring switch",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    },
+    {
+     "source": "C_OUT",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/outputs.jpg",
+     "shows": "booth switch",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    }
+   ],
+   "build": ["Dark window, ribbed slider at one end."],
+   "used_for": ["rear.booth_switch", "rear.monitoring"]
+  },
+  {
+   "id": "gain_knob",
+   "name": "Small push-on gain knob",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 7.0, "c": "drw", "src": "REARD+REAR", "tol": 0.3, "how": "knob"},
+    "protrude": {"v": 8.64, "c": "drw", "src": "TOP", "tol": 0.6, "how": "aux gain 8.9 to 9.4, mic gain 8.1 to 8.2"}
+   },
+   "dims": {"flat_deep": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "small flat or step on the front"}},
+   "profile": {"rz": [[3.5, 0], [3.4, 8.1], [3.1, 8.5], [0, 8.6]], "c": "drw", "src": "TOP+REARD+C_REAR", "tol": 0.4},
+   "look": {"type": "knob", "style": "smooth no_pointer", "cap_color": "#17181a", "body_color": "#17181a"},
+   "material": "plastic",
+   "colour": "#17181a",
+   "finish": "matt black",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 270.0, "c": "est", "src": null, "tol": 30, "how": "usual pot"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "stands out in front and behind",
+     "pdf_page": 10
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152239/inputs-novation-twitch-review.jpg",
+     "shows": "aux gain close up",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    },
+    {
+     "source": "U_LEFT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/287ab339-f9ee-4056-b37f-c8459f4e9673?rule=ecg_mp_eps$_87.jpg",
+     "shows": "mic gain",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2476006536-novation-twitch-controller-in-nette-staat-met-usb-kabel"
+    }
+   ],
+   "build": ["Plain short cylinder."],
+   "unknown": ["mark on the knob"],
+   "used_for": ["rear.aux_gain", "front.mic_gain"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.1, "c": "drw", "src": "REARD+REAR", "tol": 0.2, "how": "metal frame"},
+    "hgt": {"v": 10.9, "c": "drw", "src": "REARD+REAR", "tol": 0.2, "how": "metal frame"}
+   },
+   "profile": {
+    "what": "metal frame with a white tongue",
+    "c": "drw",
+    "src": "REARD+C_REAR",
+    "tol": 0.3,
+    "solids": [
+     {"box": [12.1, 10.9, 0.3], "colour": "#c9c5bd", "metal": true},
+     {"xy": [[-4.2, 4.0], [4.2, 4.0], [4.2, -2.2], [2.6, -3.9], [-2.6, -3.9], [-4.2, -2.2]], "h": 1, "at": [0, 0, -0.6], "cut": true},
+     {"box": [8.6, 8.2, 0.1], "at": [0, 0, -0.7], "colour": "#4a4a48"},
+     {"box": [5.6, 3.2, 0.6], "at": [0, 0, -0.6], "colour": "#e8e6e0"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, white tongue",
+   "colour": "#c9c5bd",
+   "finish": "plated",
+   "references": [
+    {
+     "source": "REARD",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "frame",
+     "pdf_page": 11
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152239/inputs-novation-twitch-review.jpg",
+     "shows": "close up",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    },
+    {
+     "source": "LOWREAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/8ac67e4b1a2fb0f996929298801948ff.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.musicradar.com/reviews/dj/novation-twitch-522142"
+    }
+   ],
+   "build": ["Frame level with the wall, white tongue inside."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.85, "c": "drw", "src": "REARD+REAR", "tol": 0.2, "how": "slot"},
+    "hgt": {"v": 7.5, "c": "drw", "src": "REARD+REAR", "tol": 0.3, "how": "drawn 7.8, photo 7.3"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth"}
+   },
+   "profile": {"what": "dark opening", "c": "drw", "src": "REARD", "tol": 0.3, "solids": [{"box": [3.85, 7.5, 0.1], "r": 0.3}]},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the case",
+   "colour": "#050505",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "REARD",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "slot",
+     "pdf_page": 11
+    },
+    {
+     "source": "C_REAR",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152239/inputs-novation-twitch-review.jpg",
+     "shows": "close up",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    },
+    {
+     "source": "LOWREAR",
+     "url": "https://cdn.mos.cms.futurecdn.net/8ac67e4b1a2fb0f996929298801948ff.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.musicradar.com/reviews/dj/novation-twitch-522142"
+    }
+   ],
+   "build": ["Upright slot cut into the pod face."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "overlay",
+   "name": "ACCESSORY: plastic overlay for Traktor",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 350.0, "c": "est", "src": null, "tol": 1.5, "how": "covers the whole top, edge to edge on the photos"},
+    "d": {"v": 261.0, "c": "est", "src": null, "tol": 1.5, "how": "covers the whole top"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "thin sheet that bends in the hand"}
+   },
+   "dims": {
+    "window_x": [
+     {"v": 131.7, "c": "photo", "src": "GSG1", "tol": 1.5, "how": "left edge; the photo laid flat with 16 known places"},
+     {"v": 218.3, "c": "photo", "src": "GSG1", "tol": 2, "how": "right edge, mirrored"}
+    ],
+    "window_y": [{"v": 136.0, "c": "photo", "src": "GSG1", "tol": 1.5, "how": "rear edge"}, {"v": 252.5, "c": "photo", "src": "GSG1", "tol": 1.5, "how": "front edge"}],
+    "strip_in_front_of_window": {"v": 9.0, "c": "photo", "src": "GSG1", "tol": 1.5, "how": "closed strip to the front edge"}
+   },
+   "profile": {
+    "what": "thin sheet with one large window over faders and level lights; round and square holes for every knob, key and strip as in the openings of the unit",
+    "c": "photo",
+    "src": "GSG1",
+    "tol": 1.5,
+    "solids": [{"xy": [[-175, -130.7], [175, -130.7], [175, 130.3], [-175, 130.3]], "holes": [[[-43.3, 5.3], [43.3, 5.3], [43.3, 121.8], [-43.3, 121.8]]], "h": 0.5}]
+   },
+   "look": {"type": "plate"},
+   "material": "plastic sheet",
+   "colour": "#1c1d20",
+   "finish": "matt, fine speckle, white print",
+   "detail": [
+    "Loose piece from the box, laid over the unit for use with Traktor. Pictures WITH overlay: GSG1, OV_ON, OV_ON2, OV_USE, OV_HAND, OV_OFF. All other pictures show the bare unit.",
+    "Its print differs from the unit: FX 1 to 4 PARAMS and ON, FILTER, FILTER ON, BROWSER, 4 DECK, CLOSE, OPEN, TREE/LIST, LOAD A/C, LOAD B/D, DECK A/DECK C, DECK B/DECK D, SYNC, BACK, FWD, TEMPO, SWIPE, DROP, FX 1 SELECT/FX 3 SELECT, FX 2 SELECT/FX 4 SELECT, HOT CUES, FX, LOOP, BEAT GRID, TOUCHSTRIP.",
+    "The label of every hole is drawn on pages 3 to 7 of the overlay guide."
+   ],
+   "references": [
+    {
+     "source": "GSG1",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/prod/s3fs-public/novation/downloads/4004/twitchtraktorgsg2.pdf",
+     "shows": "overlay fitted, large photo",
+     "pdf_page": 1
+    },
+    {
+     "source": "OV_HAND",
+     "url": "https://cdn.digitaldjtips.com/app/uploads/2011/07/09152237/traktor-overlay-novation-twitch-review.jpg",
+     "shows": "bent up by hand",
+     "found_on": "https://www.digitaldjtips.com/novation-twitch-review-dj-controller/"
+    },
+    {
+     "source": "OV_OFF",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2011/07/overlay-off.jpg",
+     "shows": "lifted off",
+     "found_on": "https://djtechtools.com/2011/07/15/exclusive-review-novation-twitch-dj-controller-with-serato-itch/"
+    },
+    {
+     "source": "GSG3",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/prod/s3fs-public/novation/downloads/4004/twitchtraktorgsg2.pdf",
+     "shows": "drawing of a part",
+     "pdf_page": 3
+    },
+    {
+     "source": "G7",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "listed in the box",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Sheet with the outline of the top.", "Window for the faders, holes at every control 0.5 to 1 mm wider than the openings of the unit."],
+   "unknown": ["exact thickness", "holes one by one", "how it clips on"],
+   "used_for": ["overlay"]
+  },
+  {
+   "id": "usb_cable",
+   "name": "ACCESSORY: USB cable A to B",
+   "kind": "cable",
+   "count": 1,
+   "size": {"dia": {"v": 5.0, "c": "est", "src": null, "tol": 1, "how": "usual cable"}, "l": {"v": 1500.0, "c": "est", "src": null, "tol": 500, "how": "usual length"}},
+   "profile": {"path": [[-60, 0, 3], [0, 25, 3], [60, 0, 3]], "dia": 5, "c": "est", "src": "U_TOP", "tol": 2},
+   "look": {"type": "cable"},
+   "material": "clear jacket over silver braid",
+   "colour": "#b9b8b0",
+   "finish": "clear, silver shimmer",
+   "references": [
+    {
+     "source": "U_TOP",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/4dbc1856-0b1e-4f48-af6c-911882b925a3?rule=ecg_mp_eps$_87.jpg",
+     "shows": "silver cable beside the unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2476006536-novation-twitch-controller-in-nette-staat-met-usb-kabel"
+    },
+    {
+     "source": "G7",
+     "url": "https://fael-downloads-prod.focusrite.com/customer/dev/s3fs-public/novation/downloads/25326/novationtwitchmanualen.pdf",
+     "shows": "listed in the box",
+     "pdf_page": 7
+    }
+   ],
+   "build": ["Loose cable; leave it off in the normal view."],
+   "unknown": ["length"],
+   "used_for": ["usb_cable"]
+  }
+ ]
+}

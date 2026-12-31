@@ -83,6 +83,8 @@ def heights(d):
         r = (c.get("top_dia") or c.get("dia") or 0) / 2
         cap = c["cap"] if isinstance(c.get("cap"), dict) else {}
         w, e = (r, r) if r else (cap.get("w", c.get("w", 0)) / 2, cap.get("d", c.get("d", 0)) / 2)
+        if c.get("orientation") == "horizontal" and not r and cap:  # the piece of such a cap is turned by 90 degrees
+            w, e = e, w
         out.append(
             (
                 c["id"],

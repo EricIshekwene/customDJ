@@ -98,7 +98,8 @@ def wall(a):
     face, level = opt(a, "--face", "front"), float(opt(a, "--level", 0))
     W, D = dossier["top_panel"]["size_mm"]
     shell = dossier["body"]["measured"]
-    foot, H = (float((shell.get(n) or {}).get("v") or 0) for n in ("body_bottom_above_desk_mm", "top_face_above_desk_mm"))
+    plain = lambda q: float((q.get("v") if isinstance(q, dict) else q) or 0)
+    foot, H = (plain(shell.get(n)) for n in ("body_bottom_above_desk_mm", "top_face_above_desk_mm"))
     surface, lean = Top.of(dossier), math.tan(math.radians(float(opt(a, "--draft", 0))))
     H = dict(front=surface.z(D), rear=surface.z(0)).get(face, max(z for _, z in surface.line))
     out = lambda v: level - (H - v - foot) * lean  # how far outside the nominal wall, at v mm below its upper edge
@@ -209,7 +210,7 @@ def show(a):
     im = read(a[0])
     d = info(a[0])
     k, W, D, up, mir, X, Y = frame(a, d)
-    P = json.load(open(os.path.join(a[1], "dossier.json")))[opt(a, "--face", d.get("face") or "top") + "_panel"]
+    P = json.load(open(os.path.join(a[1], "dossier.json"))).get(opt(a, "--face", d.get("face") or "top") + "_panel") or {}
     z = 2 if max(im.shape) < 5000 else 1
     im = cv2.resize(im, None, fx=z, fy=z, interpolation=cv2.INTER_CUBIC)
     pt = lambda x, y: (int(round(X(x) * z)), int(round(Y(y) * z)))
