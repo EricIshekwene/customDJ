@@ -1,0 +1,1850 @@
+{
+ "schema": "parts/2.0",
+ "id": "djtechtools-midi-fighter-3d",
+ "units": "mm",
+ "generated": "2026-12-24",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "bottom_case",
+   "name": "Lower case",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 149.4, "c": "photo", "src": "WSIDE+GOLD+CORNER", "tol": 0.4, "how": "over the hard bands above and below the skin, which stands 0.3 proud"},
+    "d": {"v": 149.4, "c": "photo", "src": "WSIDE+GOLD+CORNER", "tol": 0.4, "how": "over the hard bands above and below the skin, which stands 0.3 proud"},
+    "h": {"v": 31.7, "c": "photo", "src": "WSIDE", "tol": 0.3, "how": "underside to the upper edge of the skin"}
+   },
+   "dims": {
+    "corner_r": {"v": 11.7, "c": "photo", "src": "GOLD+PRESS+TOP+CORNER", "tol": 0.4, "how": "hard band under the skin"},
+    "band_height": {"v": 1.6, "c": "photo", "src": "WSIDE+LOW", "tol": 0.3, "how": "upright hard band under the skin, 14.3 to 15.9 above the desk"},
+    "chamfer_height": {"v": 2.25, "c": "photo", "src": "WSIDE+LOW", "tol": 0.3, "how": "sloping edge between the band and the underside"},
+    "chamfer_inset": {"v": 2.3, "c": "photo", "src": "WSIDE+LOW", "tol": 0.4, "how": "how far the underside stands back on every side"},
+    "underside_w": {"v": 144.8, "c": "photo", "src": "LOW+WSIDE", "tol": 0.6, "how": "flat underside"},
+    "underside_corner_r": {"v": 14.0, "c": "photo", "src": "LOW+WSIDE", "tol": 2.0, "how": "corner of the underside, larger than the corner of the wall"},
+    "wall_mm": {"v": 2.5, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded case"},
+    "floor_mm": {"v": 2.5, "c": "est", "src": null, "tol": 0.7, "how": "usual floor of a moulded case"},
+    "usb_opening_w": {"v": 14.6, "c": "photo", "src": "GOLD+HEAD", "tol": 0.6, "how": "opening round the USB socket"},
+    "usb_opening_h": {"v": 14.0, "c": "photo", "src": "GOLD+HEAD", "tol": 0.6, "how": "opening round the USB socket"}
+   },
+   "profile": {
+    "kind": "case with a sloping lower edge and a wall that stands back behind the skin",
+    "base": "underside of the case, 12.05 mm above the desk",
+    "c": "photo",
+    "src": "WSIDE",
+    "tol": 0.4,
+    "solids": [
+     {
+      "inset": [[2.3, 0], [0, 2.25], [0, 3.85]],
+      "w": 149.4,
+      "d": 149.4,
+      "r": 11.7,
+      "within": {"inset": [[4.2, 0], [0, 2.25], [0, 60]], "w": 153.2, "d": 153.2, "r": 18.2}
+     },
+     {"box": [146.8, 146.8, 27.85], "r": 10.4, "at": [0, 0, 3.85]},
+     {"box": [141.8, 141.8, 40], "r": 7.9, "at": [0, 0, 2.5], "cut": true},
+     {"box": [14.6, 14.0, 12], "r": 1.0, "at": [0, 66, 18.05], "axis": [0, 1, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1c1c20",
+   "finish": "fine texture on the sloping edge, underside flat, smooth and glossy black",
+   "detail": [
+    "The sloping edge runs round all four sides at 45 degrees; in the corners it is flatter, because the radius grows from 11.7 at the wall to about 14 at the underside.",
+    "The four corner feet belong to this moulding (piece foot).",
+    "A large light grey maker graphic is printed on the underside: leave it blank."
+   ],
+   "mount": "holds the circuit board; the skin is stretched round its wall",
+   "references": [
+    {
+     "source": "WSIDE",
+     "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/Midi-Fighter-3D-White-Side_-DJ-TechTools.jpg?v=1691698586",
+     "shows": "level view of the left end: band, sloping edge, underside",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-3d"
+    },
+    {
+     "source": "LOW",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/02/Midi_Fighter_3D.jpg",
+     "shows": "from desk level: sloping edge and feet",
+     "found_on": "https://djtechtools.com/2012/02/27/introducing-the-midi-fighter-3d/"
+    },
+    {
+     "source": "STANDREAR",
+     "url": "https://cdn.shopify.com/s/files/1/0017/2972/products/3D_stand_rear.png?v=1663342951",
+     "shows": "glossy underside",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-stands"
+    },
+    {
+     "source": "GOLD1",
+     "url": "https://d16rm6ap8dyyo6.cloudfront.net/product_images/images/000/003/622/original/gold3d_1.jpg?1519244843",
+     "shows": "corner",
+     "found_on": "https://oldstore.djtechtools.com/products/midi-fighter-3d-gold"
+    }
+   ],
+   "build": [
+    "Rounded box 149.4 x 149.4, corner radius 11.7, from 12.05 to 15.9 above the desk; slope the lower 2.25 mm in by 2.3 mm on every side.",
+    "Trim the corners of the slope with the second body in within= so that the underside ends in a radius of 14.",
+    "Let the wall behind the skin stand back to 146.8 and run it up to 43.75 above the desk; hollow it out.",
+    "Cut the USB opening through the front wall and join the four feet to the underside."
+   ],
+   "unknown": [
+    "screws, label and openings of the underside (no straight picture from below was found)",
+    "wall and floor thickness",
+    "height at which the two case halves meet: hidden behind the skin"
+   ],
+   "used_for": ["bottom_case"]
+  },
+  {
+   "id": "foot",
+   "name": "Corner foot, moulded with the lower case",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 17.2, "c": "photo", "src": "LOW+GOLD2", "tol": 0.7, "how": "upright inner face to upright outer face"},
+    "d": {"v": 17.2, "c": "photo", "src": "LOW+GOLD1", "tol": 0.7, "how": "the same on the end"},
+    "h": {"v": 12.05, "c": "photo", "src": "LOW+WSIDE", "tol": 0.4, "how": "underside of the case above the desk"}
+   },
+   "dims": {
+    "contact_w": {"v": 4.1, "c": "photo", "src": "LOW", "tol": 0.7, "how": "flat patch that touches the desk, each way"},
+    "upright_outer_edge": {"v": 1.4, "c": "photo", "src": "LOW", "tol": 0.3, "how": "short upright step under the case before the slope starts"},
+    "slope_deg": {"v": 44.3, "c": "photo", "src": "LOW", "tol": 1.5, "how": "outer faces, from upright"},
+    "lower_edge_r": {"v": 6.4, "c": "photo", "src": "LOW", "tol": 1.0, "how": "rounding between slope and contact patch"},
+    "outer_corner_r_top": {"v": 8.1, "c": "photo", "src": "LOW", "tol": 1.0, "how": "outer corner seen from above, at the case"},
+    "outer_corner_r_bottom": {"v": 5.6, "c": "photo", "src": "LOW", "tol": 1.0, "how": "the same near the desk"},
+    "inner_fillet_r": {"v": 5.35, "c": "photo", "src": "LOW", "tol": 1.0, "how": "hollow rounding where the inner faces meet the underside"},
+    "inner_face_from_centre": {"v": 53.25, "c": "photo", "src": "LOW+GOLD2", "tol": 0.7, "how": "from the middle lines of the case to the two upright inner faces"}
+   },
+   "profile": {
+    "kind": "corner block: two crossed outlines, a rounded sloping corner, hollow fillets on the inside",
+    "base": "the desk",
+    "c": "photo",
+    "src": "LOW",
+    "tol": 0.6,
+    "solids": [
+     {
+      "pts": [
+       [-8.585, 0], [-4.506, 0.0], [-3.996, 0.02], [-3.489, 0.081], [-2.989, 0.182], [-2.499, 0.323], [-2.021, 0.502], [-1.559, 0.719], [-1.116, 0.972], [-0.694, 1.259],
+       [-0.297, 1.579], [0.074, 1.93], [8.585, 10.65], [8.585, 12.05], [-8.585, 12.05]
+      ],
+      "d": 17.17,
+      "within": [
+       {
+        "pts": [
+         [-8.585, 0], [-4.506, 0.0], [-3.996, 0.02], [-3.489, 0.081], [-2.989, 0.182], [-2.499, 0.323], [-2.021, 0.502], [-1.559, 0.719], [-1.116, 0.972], [-0.694, 1.259],
+         [-0.297, 1.579], [0.074, 1.93], [8.585, 10.65], [8.585, 12.05], [-8.585, 12.05]
+        ],
+        "d": 60,
+        "turn": 90
+       },
+       {
+        "pts": [
+         [-70, -41.069], [-5.313, -3.117], [-4.701, -2.785], [-4.069, -2.494], [-3.418, -2.246], [-2.753, -2.041], [-2.075, -1.881], [-1.389, -1.766], [-0.696, -1.697],
+         [0.0, -1.674], [0.696, -1.697], [1.389, -1.766], [2.075, -1.881], [2.753, -2.041], [3.418, -2.246], [4.069, -2.494], [4.701, -2.785], [5.313, -3.117], [70, -41.069],
+         [70, -120], [-70, -120]
+        ],
+        "d": 120,
+        "axis": [0.415, 0.415, -0.81],
+        "at": [8.585, 8.585, 10.65]
+       },
+       {"box": [40, 40, 12.05], "r": 8.1, "at": [-11.415, -11.415, 0]}
+      ]
+     },
+     {
+      "pts": [
+       [-8.385, 6.7], [-8.585, 6.7], [-8.688, 7.744], [-8.992, 8.747], [-9.487, 9.672], [-10.152, 10.483], [-10.963, 11.148], [-11.888, 11.643], [-12.891, 11.947],
+       [-13.935, 12.05], [-8.385, 12.05]
+      ],
+      "d": 17.17,
+      "within": {
+       "pts": [
+        [-8.585, 0], [-4.506, 0.0], [-3.996, 0.02], [-3.489, 0.081], [-2.989, 0.182], [-2.499, 0.323], [-2.021, 0.502], [-1.559, 0.719], [-1.116, 0.972], [-0.694, 1.259],
+        [-0.297, 1.579], [0.074, 1.93], [8.585, 10.65], [8.585, 12.05], [-8.585, 12.05]
+       ],
+       "d": 60,
+       "turn": 90
+      }
+     },
+     {
+      "pts": [
+       [-8.385, 6.7], [-8.585, 6.7], [-8.688, 7.744], [-8.992, 8.747], [-9.487, 9.672], [-10.152, 10.483], [-10.963, 11.148], [-11.888, 11.643], [-12.891, 11.947],
+       [-13.935, 12.05], [-8.385, 12.05]
+      ],
+      "d": 17.17,
+      "turn": 90,
+      "within": {
+       "pts": [
+        [-8.585, 0], [-4.506, 0.0], [-3.996, 0.02], [-3.489, 0.081], [-2.989, 0.182], [-2.499, 0.323], [-2.021, 0.502], [-1.559, 0.719], [-1.116, 0.972], [-0.694, 1.259],
+        [-0.297, 1.579], [0.074, 1.93], [8.585, 10.65], [8.585, 12.05], [-8.585, 12.05]
+       ],
+       "d": 60
+      }
+     },
+     {
+      "rz": [
+       [0.01, 6.7], [0.081, 7.629], [0.323, 8.53], [0.717, 9.375], [1.252, 10.139], [1.911, 10.798], [2.675, 11.333], [3.52, 11.727], [4.421, 11.969], [5.35, 12.05],
+       [0.01, 12.05]
+      ],
+      "at": [-8.585, -8.585, 0]
+     }
+    ]
+   },
+   "look": {"type": "foot"},
+   "material": "ABS (est), one piece with the lower case",
+   "colour": "#1a1a1d",
+   "finish": "fine texture, satin; no rubber pad was seen",
+   "detail": [
+    "A square block in each corner: the two faces toward the middle of the case are upright, the two outer faces run in at 44 degrees down to a small patch 4 x 4 mm at the inner corner.",
+    "The white edition reads 0.5 to 0.9 mm larger at the slope than the black one."
+   ],
+   "mount": "joined to the underside",
+   "references": [
+    {
+     "source": "LOW",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/02/Midi_Fighter_3D.jpg",
+     "shows": "all four feet from desk level",
+     "found_on": "https://djtechtools.com/2012/02/27/introducing-the-midi-fighter-3d/"
+    },
+    {
+     "source": "GOLD2",
+     "url": "https://d16rm6ap8dyyo6.cloudfront.net/product_images/images/000/003/623/original/gold3d_2.jpg?1519244847",
+     "shows": "front pair",
+     "found_on": "https://oldstore.djtechtools.com/products/midi-fighter-3d-gold"
+    },
+    {
+     "source": "GOLD1",
+     "url": "https://d16rm6ap8dyyo6.cloudfront.net/product_images/images/000/003/622/original/gold3d_1.jpg?1519244843",
+     "shows": "front right foot from the corner",
+     "found_on": "https://oldstore.djtechtools.com/products/midi-fighter-3d-gold"
+    },
+    {
+     "source": "WSIDE",
+     "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/Midi-Fighter-3D-White-Side_-DJ-TechTools.jpg?v=1691698586",
+     "shows": "slope seen from the end",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-3d"
+    }
+   ],
+   "build": [
+    "Pull the side outline along the depth, and the same outline turned by 90 degrees along the width; keep the body both share.",
+    "Round the sloping corner edge with radius 10.5 (the leaning outline in the list), the upright edge above it with 8.1.",
+    "Fill the two inner angles under the case with radius 5.35.",
+    "This drawing is the front right foot. Turn it by 90, 180 and 270 degrees for front left, rear left and rear right."
+   ],
+   "unknown": ["whether a thin rubber pad is glued under the contact patch"],
+   "used_for": ["foot_front_right", "foot_front_left", "foot_rear_left", "foot_rear_right"]
+  },
+  {
+   "id": "skin",
+   "name": "Silicone skin round the four sides",
+   "kind": "strip",
+   "count": 1,
+   "size": {
+    "w": {"v": 150.0, "c": "photo", "src": "GOLD+PRESS+TOP+CORNER", "tol": 0.4, "how": "over the silicone skin; scale from the 30.0 mm button pitch"},
+    "d": {"v": 150.0, "c": "photo", "src": "GOLD+PRESS+TOP+CORNER", "tol": 0.4, "how": "over the silicone skin; scale from the 30.0 mm button pitch"},
+    "h": {"v": 27.85, "c": "photo", "src": "WSIDE+CORNER", "tol": 0.3, "how": "lower seam 15.9 to upper seam 43.75 above the desk"}
+   },
+   "dims": {
+    "corner_r": {"v": 12.0, "c": "photo", "src": "GOLD+PRESS+TOP+CORNER", "tol": 0.4, "how": "corner radius over the skin"},
+    "stands_proud": {"v": 0.3, "c": "photo", "src": "WSIDE+CORNER", "tol": 0.15, "how": "over the hard bands above and below"},
+    "thickness": {"v": 1.5, "c": "est", "src": null, "tol": 0.7, "how": "usual thickness of a silicone sleeve; only its outside can be seen"},
+    "usb_cutout_w": {"v": 16.7, "c": "photo", "src": "HEAD+GOLD", "tol": 0.3, "how": "cut-out for the hard USB frame"},
+    "usb_cutout_h": {"v": 16.0, "c": "photo", "src": "HEAD+GOLD", "tol": 0.3, "how": "cut-out for the hard USB frame"},
+    "usb_cutout_r": {"v": 1.8, "c": "photo", "src": "HEAD", "tol": 0.4, "how": "its corners"},
+    "edge_r": {"v": 0.35, "c": "est", "src": null, "tol": 0.2, "how": "upper and lower edge look slightly rounded, too small to measure"}
+   },
+   "profile": {
+    "kind": "closed band, rounded square, with one cut-out",
+    "base": "lower seam, 15.9 mm above the desk",
+    "c": "photo",
+    "src": "WSIDE",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0.35, 0], [0.1, 0.1], [0, 0.35], [0, 27.5], [0.1, 27.75], [0.35, 27.85]], "w": 150, "d": 150, "r": 12},
+     {"box": [147, 147, 30], "r": 10.5, "at": [0, 0, -1], "cut": true},
+     {"box": [16.7, 16.0, 8], "r": 1.8, "at": [0, 70, 14.2], "axis": [0, 1, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "strip"},
+   "material": "silicone rubber",
+   "colour": "#17171a",
+   "finish": "matt, soft, a little dust shows on it",
+   "detail": [
+    "One seamless band. Its upper edge is a thin, slightly uneven moulding line right under the hard band of the upper case.",
+    "The six side buttons are domes of the same rubber (piece side_key).",
+    "Rear wall: the maker logo is moulded in the middle, 13 mm wide and 15 mm high. Leave that zone blank."
+   ],
+   "mount": "held between the edges of the upper and the lower case",
+   "references": [
+    {
+     "source": "WSIDE",
+     "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/Midi-Fighter-3D-White-Side_-DJ-TechTools.jpg?v=1691698586",
+     "shows": "band with three domes, seams",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-3d"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/02/MD_3D_Controller_DJ.jpg",
+     "shows": "front left corner",
+     "found_on": "https://djtechtools.com/2012/02/27/introducing-the-midi-fighter-3d/"
+    },
+    {
+     "source": "STANDREAR2",
+     "url": "https://cdn.shopify.com/s/files/1/0017/2972/products/3D_stand_product_rear.png?v=1663342951",
+     "shows": "rear wall and left end",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-stands"
+    },
+    {
+     "source": "PRESS",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/02/Midi_Fighter_3D_press_color_usb.jpg",
+     "shows": "front with the USB cut-out",
+     "found_on": "https://djtechtools.com/2012/02/27/introducing-the-midi-fighter-3d/"
+    }
+   ],
+   "build": [
+    "Band 150 x 150, corner radius 12, 27.85 high, edges rounded by 0.35.",
+    "Cut the window for the USB frame in the front wall: middle x 75, 30.1 above the desk.",
+    "Put the six domes on the ends."
+   ],
+   "unknown": ["thickness", "how it is held inside"],
+   "used_for": ["skin"]
+  },
+  {
+   "id": "top_case",
+   "name": "Upper case: frame with the sloping upper edge",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 149.4, "c": "photo", "src": "WSIDE+GOLD+CORNER", "tol": 0.4, "how": "over the hard bands above and below the skin, which stands 0.3 proud"},
+    "d": {"v": 149.4, "c": "photo", "src": "WSIDE+GOLD+CORNER", "tol": 0.4, "how": "over the hard bands above and below the skin, which stands 0.3 proud"},
+    "h": {"v": 4.25, "c": "photo", "src": "WSIDE+GOLD+CORNER", "tol": 0.3, "how": "upper seam of the skin to the flat rim"}
+   },
+   "dims": {
+    "corner_r": {"v": 11.7, "c": "photo", "src": "GOLD+PRESS+TOP+CORNER", "tol": 0.4, "how": "over the hard band"},
+    "band_height": {"v": 1.05, "c": "photo", "src": "WSIDE+CORNER", "tol": 0.2, "how": "smooth upright band over the skin, 43.75 to 44.8 above the desk"},
+    "chamfer": {"v": 3.25, "c": "photo", "src": "GOLD+PRESS+TOP+CORNER", "tol": 0.3, "how": "45 degree edge, as high as it is wide"},
+    "rim_width": {"v": 1.1, "c": "photo", "src": "GOLD+PRESS+TOP+CORNER", "tol": 0.3, "how": "flat rim between the sloping edge and the gap round the plate"},
+    "rim_below_plate": {"v": 0.6, "c": "photo", "src": "GOLD+CORNER+MACRO", "tol": 0.2, "how": "the plate stands over the rim"},
+    "opening_for_plate_w": {"v": 140.7, "c": "photo", "src": "GOLD+PRESS+TOP+CORNER", "tol": 0.4, "how": "inside of the rim"},
+    "opening_for_plate_r": {"v": 7.5, "c": "photo", "src": "GOLD+PRESS+TOP+CORNER", "tol": 0.5, "how": "inside of the rim"}
+   },
+   "profile": {
+    "kind": "square frame with a 45 degree edge and an opening for the plate",
+    "base": "upper seam of the skin, 43.75 mm above the desk",
+    "c": "photo",
+    "src": "GOLD",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, 0], [0, 1.05], [3.25, 4.25]], "w": 149.4, "d": 149.4, "r": 11.7},
+     {"box": [140.7, 140.7, 10], "r": 7.5, "at": [0, 0, -1], "cut": true},
+     {
+      "xy": [
+       [73.4, 63.0], [73.2, 65.029], [72.608, 66.98], [71.647, 68.778], [70.354, 70.354], [68.778, 71.647], [66.98, 72.608], [65.029, 73.2], [63.0, 73.4], [-63.0, 73.4],
+       [-65.029, 73.2], [-66.98, 72.608], [-68.778, 71.647], [-70.354, 70.354], [-71.647, 68.778], [-72.608, 66.98], [-73.2, 65.029], [-73.4, 63.0], [-73.4, -63.0],
+       [-73.2, -65.029], [-72.608, -66.98], [-71.647, -68.778], [-70.354, -70.354], [-68.778, -71.647], [-66.98, -72.608], [-65.029, -73.2], [-63.0, -73.4], [63.0, -73.4],
+       [65.029, -73.2], [66.98, -72.608], [68.778, -71.647], [70.354, -70.354], [71.647, -68.778], [72.608, -66.98], [73.2, -65.029], [73.4, -63.0]
+      ],
+      "holes": [
+       [
+        [67.0, 63.0], [66.923, 63.78], [66.696, 64.531], [66.326, 65.222], [65.828, 65.828], [65.222, 66.326], [64.531, 66.696], [63.78, 66.923], [63.0, 67.0], [-63.0, 67.0],
+        [-63.78, 66.923], [-64.531, 66.696], [-65.222, 66.326], [-65.828, 65.828], [-66.326, 65.222], [-66.696, 64.531], [-66.923, 63.78], [-67.0, 63.0], [-67.0, -63.0],
+        [-66.923, -63.78], [-66.696, -64.531], [-66.326, -65.222], [-65.828, -65.828], [-65.222, -66.326], [-64.531, -66.696], [-63.78, -66.923], [-63.0, -67.0],
+        [63.0, -67.0], [63.78, -66.923], [64.531, -66.696], [65.222, -66.326], [65.828, -65.828], [66.326, -65.222], [66.696, -64.531], [66.923, -63.78], [67.0, -63.0]
+       ]
+      ],
+      "h": 2.0,
+      "at": [0, 0, 0.85]
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1e1d21",
+   "finish": "fine texture on the sloping edge, smooth upright band",
+   "detail": ["The ledge under the plate is not to be seen: est.", "Dark gap of 0.35 mm all round between rim and plate."],
+   "mount": "closes the case from above and holds the skin",
+   "references": [
+    {
+     "source": "GOLD",
+     "url": "https://djtechtools.com/wp-content/uploads/2018/02/MF3d_Gold_wide_2000px-e1519329029859.jpg",
+     "shows": "front edge, rim and plate gap",
+     "found_on": "https://djtechtools.com/2018/02/22/win-limited-edition-gold-midi-fighter-3d/"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/02/MD_3D_Controller_DJ.jpg",
+     "shows": "corner over the front left",
+     "found_on": "https://djtechtools.com/2012/02/27/introducing-the-midi-fighter-3d/"
+    },
+    {
+     "source": "MACRO",
+     "url": "https://djtechtools.com/wp-content/uploads/2018/02/MF3d_Gold_Button_2000px.jpg",
+     "shows": "level of plate and rim",
+     "found_on": "https://djtechtools.com/2018/02/22/win-limited-edition-gold-midi-fighter-3d/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/3D_black_top.jpg?v=1691698572",
+     "shows": "rim and gap from above",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-3d"
+    }
+   ],
+   "build": [
+    "Rounded box 149.4 x 149.4, corner radius 11.7, 1.05 mm upright, then 45 degrees in by 3.25 mm.",
+    "Cut the square opening 140.7 with corner radius 7.5 through it.",
+    "Add a ledge 2 mm under the rim that carries the plate (est)."
+   ],
+   "unknown": ["ledge, wall and snap or screw points inside"],
+   "used_for": ["top_case"]
+  },
+  {
+   "id": "top_plate",
+   "name": "Top plate with the button holes",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 140.0, "c": "photo", "src": "GOLD+PRESS+TOP+CORNER", "tol": 0.3, "how": "edge to edge"},
+    "d": {"v": 140.0, "c": "photo", "src": "GOLD+PRESS+TOP+CORNER", "tol": 0.3, "how": "edge to edge"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 1.0, "how": "a Sanwa snap-in button takes 3.9 mm at most; the edge shows only 0.6 mm"}
+   },
+   "dims": {
+    "corner_r": {"v": 7.15, "c": "photo", "src": "GOLD+PRESS+TOP+CORNER", "tol": 0.5, "how": "corner of the plate"},
+    "gap_round_it": {"v": 0.35, "c": "photo", "src": "GOLD+CORNER", "tol": 0.15, "how": "dark line between plate and rim"},
+    "button_holes_dia": {"v": 24.0, "c": "photo", "src": "SANWA", "tol": 0.2, "how": "mounting hole of the 24 mm button; hidden under the ring"},
+    "bank_openings_w": {"v": 22.5, "c": "photo", "src": "TOP+GOLD", "tol": 0.4, "how": "four openings for the bank keys"},
+    "bank_openings_d": {"v": 6.8, "c": "photo", "src": "TOP+GOLD", "tol": 0.4, "how": "four openings for the bank keys"}
+   },
+   "profile": {
+    "kind": "flat plate with 16 round and 4 long holes",
+    "base": "its underside",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3,
+    "xy": [
+     [70.0, 62.85], [69.863, 64.245], [69.456, 65.586], [68.795, 66.822], [67.906, 67.906], [66.822, 68.795], [65.586, 69.456], [64.245, 69.863], [62.85, 70.0],
+     [-62.85, 70.0], [-64.245, 69.863], [-65.586, 69.456], [-66.822, 68.795], [-67.906, 67.906], [-68.795, 66.822], [-69.456, 65.586], [-69.863, 64.245], [-70.0, 62.85],
+     [-70.0, -62.85], [-69.863, -64.245], [-69.456, -65.586], [-68.795, -66.822], [-67.906, -67.906], [-66.822, -68.795], [-65.586, -69.456], [-64.245, -69.863],
+     [-62.85, -70.0], [62.85, -70.0], [64.245, -69.863], [65.586, -69.456], [66.822, -68.795], [67.906, -67.906], [68.795, -66.822], [69.456, -65.586], [69.863, -64.245],
+     [70.0, -62.85]
+    ],
+    "holes": [
+     [
+      [-33.0, -40.4], [-33.182, -38.316], [-33.724, -36.296], [-34.608, -34.4], [-35.807, -32.687], [-37.287, -31.207], [-39.0, -30.008], [-40.896, -29.124],
+      [-42.916, -28.582], [-45.0, -28.4], [-47.084, -28.582], [-49.104, -29.124], [-51.0, -30.008], [-52.713, -31.207], [-54.193, -32.687], [-55.392, -34.4],
+      [-56.276, -36.296], [-56.818, -38.316], [-57.0, -40.4], [-56.818, -42.484], [-56.276, -44.504], [-55.392, -46.4], [-54.193, -48.113], [-52.713, -49.593],
+      [-51.0, -50.792], [-49.104, -51.676], [-47.084, -52.218], [-45.0, -52.4], [-42.916, -52.218], [-40.896, -51.676], [-39.0, -50.792], [-37.287, -49.593],
+      [-35.807, -48.113], [-34.608, -46.4], [-33.724, -44.504], [-33.182, -42.484]
+     ],
+     [
+      [-3.0, -40.4], [-3.182, -38.316], [-3.724, -36.296], [-4.608, -34.4], [-5.807, -32.687], [-7.287, -31.207], [-9.0, -30.008], [-10.896, -29.124], [-12.916, -28.582],
+      [-15.0, -28.4], [-17.084, -28.582], [-19.104, -29.124], [-21.0, -30.008], [-22.713, -31.207], [-24.193, -32.687], [-25.392, -34.4], [-26.276, -36.296],
+      [-26.818, -38.316], [-27.0, -40.4], [-26.818, -42.484], [-26.276, -44.504], [-25.392, -46.4], [-24.193, -48.113], [-22.713, -49.593], [-21.0, -50.792],
+      [-19.104, -51.676], [-17.084, -52.218], [-15.0, -52.4], [-12.916, -52.218], [-10.896, -51.676], [-9.0, -50.792], [-7.287, -49.593], [-5.807, -48.113], [-4.608, -46.4],
+      [-3.724, -44.504], [-3.182, -42.484]
+     ],
+     [
+      [27.0, -40.4], [26.818, -38.316], [26.276, -36.296], [25.392, -34.4], [24.193, -32.687], [22.713, -31.207], [21.0, -30.008], [19.104, -29.124], [17.084, -28.582],
+      [15.0, -28.4], [12.916, -28.582], [10.896, -29.124], [9.0, -30.008], [7.287, -31.207], [5.807, -32.687], [4.608, -34.4], [3.724, -36.296], [3.182, -38.316],
+      [3.0, -40.4], [3.182, -42.484], [3.724, -44.504], [4.608, -46.4], [5.807, -48.113], [7.287, -49.593], [9.0, -50.792], [10.896, -51.676], [12.916, -52.218],
+      [15.0, -52.4], [17.084, -52.218], [19.104, -51.676], [21.0, -50.792], [22.713, -49.593], [24.193, -48.113], [25.392, -46.4], [26.276, -44.504], [26.818, -42.484]
+     ],
+     [
+      [57.0, -40.4], [56.818, -38.316], [56.276, -36.296], [55.392, -34.4], [54.193, -32.687], [52.713, -31.207], [51.0, -30.008], [49.104, -29.124], [47.084, -28.582],
+      [45.0, -28.4], [42.916, -28.582], [40.896, -29.124], [39.0, -30.008], [37.287, -31.207], [35.807, -32.687], [34.608, -34.4], [33.724, -36.296], [33.182, -38.316],
+      [33.0, -40.4], [33.182, -42.484], [33.724, -44.504], [34.608, -46.4], [35.807, -48.113], [37.287, -49.593], [39.0, -50.792], [40.896, -51.676], [42.916, -52.218],
+      [45.0, -52.4], [47.084, -52.218], [49.104, -51.676], [51.0, -50.792], [52.713, -49.593], [54.193, -48.113], [55.392, -46.4], [56.276, -44.504], [56.818, -42.484]
+     ],
+     [
+      [-33.0, -10.4], [-33.182, -8.316], [-33.724, -6.296], [-34.608, -4.4], [-35.807, -2.687], [-37.287, -1.207], [-39.0, -0.008], [-40.896, 0.876], [-42.916, 1.418],
+      [-45.0, 1.6], [-47.084, 1.418], [-49.104, 0.876], [-51.0, -0.008], [-52.713, -1.207], [-54.193, -2.687], [-55.392, -4.4], [-56.276, -6.296], [-56.818, -8.316],
+      [-57.0, -10.4], [-56.818, -12.484], [-56.276, -14.504], [-55.392, -16.4], [-54.193, -18.113], [-52.713, -19.593], [-51.0, -20.792], [-49.104, -21.676],
+      [-47.084, -22.218], [-45.0, -22.4], [-42.916, -22.218], [-40.896, -21.676], [-39.0, -20.792], [-37.287, -19.593], [-35.807, -18.113], [-34.608, -16.4],
+      [-33.724, -14.504], [-33.182, -12.484]
+     ],
+     [
+      [-3.0, -10.4], [-3.182, -8.316], [-3.724, -6.296], [-4.608, -4.4], [-5.807, -2.687], [-7.287, -1.207], [-9.0, -0.008], [-10.896, 0.876], [-12.916, 1.418], [-15.0, 1.6],
+      [-17.084, 1.418], [-19.104, 0.876], [-21.0, -0.008], [-22.713, -1.207], [-24.193, -2.687], [-25.392, -4.4], [-26.276, -6.296], [-26.818, -8.316], [-27.0, -10.4],
+      [-26.818, -12.484], [-26.276, -14.504], [-25.392, -16.4], [-24.193, -18.113], [-22.713, -19.593], [-21.0, -20.792], [-19.104, -21.676], [-17.084, -22.218],
+      [-15.0, -22.4], [-12.916, -22.218], [-10.896, -21.676], [-9.0, -20.792], [-7.287, -19.593], [-5.807, -18.113], [-4.608, -16.4], [-3.724, -14.504], [-3.182, -12.484]
+     ],
+     [
+      [27.0, -10.4], [26.818, -8.316], [26.276, -6.296], [25.392, -4.4], [24.193, -2.687], [22.713, -1.207], [21.0, -0.008], [19.104, 0.876], [17.084, 1.418], [15.0, 1.6],
+      [12.916, 1.418], [10.896, 0.876], [9.0, -0.008], [7.287, -1.207], [5.807, -2.687], [4.608, -4.4], [3.724, -6.296], [3.182, -8.316], [3.0, -10.4], [3.182, -12.484],
+      [3.724, -14.504], [4.608, -16.4], [5.807, -18.113], [7.287, -19.593], [9.0, -20.792], [10.896, -21.676], [12.916, -22.218], [15.0, -22.4], [17.084, -22.218],
+      [19.104, -21.676], [21.0, -20.792], [22.713, -19.593], [24.193, -18.113], [25.392, -16.4], [26.276, -14.504], [26.818, -12.484]
+     ],
+     [
+      [57.0, -10.4], [56.818, -8.316], [56.276, -6.296], [55.392, -4.4], [54.193, -2.687], [52.713, -1.207], [51.0, -0.008], [49.104, 0.876], [47.084, 1.418], [45.0, 1.6],
+      [42.916, 1.418], [40.896, 0.876], [39.0, -0.008], [37.287, -1.207], [35.807, -2.687], [34.608, -4.4], [33.724, -6.296], [33.182, -8.316], [33.0, -10.4],
+      [33.182, -12.484], [33.724, -14.504], [34.608, -16.4], [35.807, -18.113], [37.287, -19.593], [39.0, -20.792], [40.896, -21.676], [42.916, -22.218], [45.0, -22.4],
+      [47.084, -22.218], [49.104, -21.676], [51.0, -20.792], [52.713, -19.593], [54.193, -18.113], [55.392, -16.4], [56.276, -14.504], [56.818, -12.484]
+     ],
+     [
+      [-33.0, 19.6], [-33.182, 21.684], [-33.724, 23.704], [-34.608, 25.6], [-35.807, 27.313], [-37.287, 28.793], [-39.0, 29.992], [-40.896, 30.876], [-42.916, 31.418],
+      [-45.0, 31.6], [-47.084, 31.418], [-49.104, 30.876], [-51.0, 29.992], [-52.713, 28.793], [-54.193, 27.313], [-55.392, 25.6], [-56.276, 23.704], [-56.818, 21.684],
+      [-57.0, 19.6], [-56.818, 17.516], [-56.276, 15.496], [-55.392, 13.6], [-54.193, 11.887], [-52.713, 10.407], [-51.0, 9.208], [-49.104, 8.324], [-47.084, 7.782],
+      [-45.0, 7.6], [-42.916, 7.782], [-40.896, 8.324], [-39.0, 9.208], [-37.287, 10.407], [-35.807, 11.887], [-34.608, 13.6], [-33.724, 15.496], [-33.182, 17.516]
+     ],
+     [
+      [-3.0, 19.6], [-3.182, 21.684], [-3.724, 23.704], [-4.608, 25.6], [-5.807, 27.313], [-7.287, 28.793], [-9.0, 29.992], [-10.896, 30.876], [-12.916, 31.418],
+      [-15.0, 31.6], [-17.084, 31.418], [-19.104, 30.876], [-21.0, 29.992], [-22.713, 28.793], [-24.193, 27.313], [-25.392, 25.6], [-26.276, 23.704], [-26.818, 21.684],
+      [-27.0, 19.6], [-26.818, 17.516], [-26.276, 15.496], [-25.392, 13.6], [-24.193, 11.887], [-22.713, 10.407], [-21.0, 9.208], [-19.104, 8.324], [-17.084, 7.782],
+      [-15.0, 7.6], [-12.916, 7.782], [-10.896, 8.324], [-9.0, 9.208], [-7.287, 10.407], [-5.807, 11.887], [-4.608, 13.6], [-3.724, 15.496], [-3.182, 17.516]
+     ],
+     [
+      [27.0, 19.6], [26.818, 21.684], [26.276, 23.704], [25.392, 25.6], [24.193, 27.313], [22.713, 28.793], [21.0, 29.992], [19.104, 30.876], [17.084, 31.418], [15.0, 31.6],
+      [12.916, 31.418], [10.896, 30.876], [9.0, 29.992], [7.287, 28.793], [5.807, 27.313], [4.608, 25.6], [3.724, 23.704], [3.182, 21.684], [3.0, 19.6], [3.182, 17.516],
+      [3.724, 15.496], [4.608, 13.6], [5.807, 11.887], [7.287, 10.407], [9.0, 9.208], [10.896, 8.324], [12.916, 7.782], [15.0, 7.6], [17.084, 7.782], [19.104, 8.324],
+      [21.0, 9.208], [22.713, 10.407], [24.193, 11.887], [25.392, 13.6], [26.276, 15.496], [26.818, 17.516]
+     ],
+     [
+      [57.0, 19.6], [56.818, 21.684], [56.276, 23.704], [55.392, 25.6], [54.193, 27.313], [52.713, 28.793], [51.0, 29.992], [49.104, 30.876], [47.084, 31.418], [45.0, 31.6],
+      [42.916, 31.418], [40.896, 30.876], [39.0, 29.992], [37.287, 28.793], [35.807, 27.313], [34.608, 25.6], [33.724, 23.704], [33.182, 21.684], [33.0, 19.6],
+      [33.182, 17.516], [33.724, 15.496], [34.608, 13.6], [35.807, 11.887], [37.287, 10.407], [39.0, 9.208], [40.896, 8.324], [42.916, 7.782], [45.0, 7.6], [47.084, 7.782],
+      [49.104, 8.324], [51.0, 9.208], [52.713, 10.407], [54.193, 11.887], [55.392, 13.6], [56.276, 15.496], [56.818, 17.516]
+     ],
+     [
+      [-33.0, 49.6], [-33.182, 51.684], [-33.724, 53.704], [-34.608, 55.6], [-35.807, 57.313], [-37.287, 58.793], [-39.0, 59.992], [-40.896, 60.876], [-42.916, 61.418],
+      [-45.0, 61.6], [-47.084, 61.418], [-49.104, 60.876], [-51.0, 59.992], [-52.713, 58.793], [-54.193, 57.313], [-55.392, 55.6], [-56.276, 53.704], [-56.818, 51.684],
+      [-57.0, 49.6], [-56.818, 47.516], [-56.276, 45.496], [-55.392, 43.6], [-54.193, 41.887], [-52.713, 40.407], [-51.0, 39.208], [-49.104, 38.324], [-47.084, 37.782],
+      [-45.0, 37.6], [-42.916, 37.782], [-40.896, 38.324], [-39.0, 39.208], [-37.287, 40.407], [-35.807, 41.887], [-34.608, 43.6], [-33.724, 45.496], [-33.182, 47.516]
+     ],
+     [
+      [-3.0, 49.6], [-3.182, 51.684], [-3.724, 53.704], [-4.608, 55.6], [-5.807, 57.313], [-7.287, 58.793], [-9.0, 59.992], [-10.896, 60.876], [-12.916, 61.418],
+      [-15.0, 61.6], [-17.084, 61.418], [-19.104, 60.876], [-21.0, 59.992], [-22.713, 58.793], [-24.193, 57.313], [-25.392, 55.6], [-26.276, 53.704], [-26.818, 51.684],
+      [-27.0, 49.6], [-26.818, 47.516], [-26.276, 45.496], [-25.392, 43.6], [-24.193, 41.887], [-22.713, 40.407], [-21.0, 39.208], [-19.104, 38.324], [-17.084, 37.782],
+      [-15.0, 37.6], [-12.916, 37.782], [-10.896, 38.324], [-9.0, 39.208], [-7.287, 40.407], [-5.807, 41.887], [-4.608, 43.6], [-3.724, 45.496], [-3.182, 47.516]
+     ],
+     [
+      [27.0, 49.6], [26.818, 51.684], [26.276, 53.704], [25.392, 55.6], [24.193, 57.313], [22.713, 58.793], [21.0, 59.992], [19.104, 60.876], [17.084, 61.418], [15.0, 61.6],
+      [12.916, 61.418], [10.896, 60.876], [9.0, 59.992], [7.287, 58.793], [5.807, 57.313], [4.608, 55.6], [3.724, 53.704], [3.182, 51.684], [3.0, 49.6], [3.182, 47.516],
+      [3.724, 45.496], [4.608, 43.6], [5.807, 41.887], [7.287, 40.407], [9.0, 39.208], [10.896, 38.324], [12.916, 37.782], [15.0, 37.6], [17.084, 37.782], [19.104, 38.324],
+      [21.0, 39.208], [22.713, 40.407], [24.193, 41.887], [25.392, 43.6], [26.276, 45.496], [26.818, 47.516]
+     ],
+     [
+      [57.0, 49.6], [56.818, 51.684], [56.276, 53.704], [55.392, 55.6], [54.193, 57.313], [52.713, 58.793], [51.0, 59.992], [49.104, 60.876], [47.084, 61.418], [45.0, 61.6],
+      [42.916, 61.418], [40.896, 60.876], [39.0, 59.992], [37.287, 58.793], [35.807, 57.313], [34.608, 55.6], [33.724, 53.704], [33.182, 51.684], [33.0, 49.6],
+      [33.182, 47.516], [33.724, 45.496], [34.608, 43.6], [35.807, 41.887], [37.287, 40.407], [39.0, 39.208], [40.896, 38.324], [42.916, 37.782], [45.0, 37.6],
+      [47.084, 37.782], [49.104, 38.324], [51.0, 39.208], [52.713, 40.407], [54.193, 41.887], [55.392, 43.6], [56.276, 45.496], [56.818, 47.516]
+     ],
+     [
+      [-33.75, -59.45], [-33.841, -58.991], [-34.101, -58.601], [-34.491, -58.341], [-34.95, -58.25], [-55.05, -58.25], [-55.509, -58.341], [-55.899, -58.601],
+      [-56.159, -58.991], [-56.25, -59.45], [-56.25, -63.85], [-56.159, -64.309], [-55.899, -64.699], [-55.509, -64.959], [-55.05, -65.05], [-34.95, -65.05],
+      [-34.491, -64.959], [-34.101, -64.699], [-33.841, -64.309], [-33.75, -63.85]
+     ],
+     [
+      [-3.75, -59.45], [-3.841, -58.991], [-4.101, -58.601], [-4.491, -58.341], [-4.95, -58.25], [-25.05, -58.25], [-25.509, -58.341], [-25.899, -58.601], [-26.159, -58.991],
+      [-26.25, -59.45], [-26.25, -63.85], [-26.159, -64.309], [-25.899, -64.699], [-25.509, -64.959], [-25.05, -65.05], [-4.95, -65.05], [-4.491, -64.959], [-4.101, -64.699],
+      [-3.841, -64.309], [-3.75, -63.85]
+     ],
+     [
+      [26.25, -59.45], [26.159, -58.991], [25.899, -58.601], [25.509, -58.341], [25.05, -58.25], [4.95, -58.25], [4.491, -58.341], [4.101, -58.601], [3.841, -58.991],
+      [3.75, -59.45], [3.75, -63.85], [3.841, -64.309], [4.101, -64.699], [4.491, -64.959], [4.95, -65.05], [25.05, -65.05], [25.509, -64.959], [25.899, -64.699],
+      [26.159, -64.309], [26.25, -63.85]
+     ],
+     [
+      [56.25, -59.45], [56.159, -58.991], [55.899, -58.601], [55.509, -58.341], [55.05, -58.25], [34.95, -58.25], [34.491, -58.341], [34.101, -58.601], [33.841, -58.991],
+      [33.75, -59.45], [33.75, -63.85], [33.841, -64.309], [34.101, -64.699], [34.491, -64.959], [34.95, -65.05], [55.05, -65.05], [55.509, -64.959], [55.899, -64.699],
+      [56.159, -64.309], [56.25, -63.85]
+     ]
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "plastic (est)",
+   "colour": "#252528",
+   "finish": "matt, smooth, no printing at all",
+   "detail": ["Nothing is printed on it.", "Edges sharp, no bevel to be seen."],
+   "mount": "lies in the opening of the upper case; the arcade buttons snap into it",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/3D_black_top.jpg?v=1691698572",
+     "shows": "outline and holes from above",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-3d"
+    },
+    {
+     "source": "GOLD",
+     "url": "https://djtechtools.com/wp-content/uploads/2018/02/MF3d_Gold_wide_2000px-e1519329029859.jpg",
+     "shows": "edge and gap",
+     "found_on": "https://djtechtools.com/2018/02/22/win-limited-edition-gold-midi-fighter-3d/"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/02/MD_3D_Controller_DJ.jpg",
+     "shows": "corner",
+     "found_on": "https://djtechtools.com/2012/02/27/introducing-the-midi-fighter-3d/"
+    }
+   ],
+   "build": [
+    "Plate 140 x 140, corner radius 7.15; its top is the highest flat face, 48.6 above the desk.",
+    "Sixteen round holes of 24 mm, pitch 30.0 both ways, first one at x 30, y 34.6.",
+    "Four long openings 22.5 x 6.8 near the rear edge."
+   ],
+   "unknown": ["thickness", "material (plastic or painted metal)"],
+   "used_for": ["top_plate"]
+  },
+  {
+   "id": "arcade_ring",
+   "name": "Arcade button housing with the clear ring",
+   "kind": "ring",
+   "count": 16,
+   "size": {
+    "dia": {"v": 27.2, "c": "drw", "src": "SANWA", "tol": 0.1, "how": "flange; the pictures give 27.2 too"},
+    "h": {"v": 2.8, "c": "drw", "src": "SANWA", "tol": 0.1, "how": "flange over the panel; the pictures give 2.8 too"}
+   },
+   "dims": {
+    "opening_dia": {"v": 24.0, "c": "photo", "src": "SANWA", "tol": 0.2, "how": "mounting hole of the 24 mm button; hidden under the ring"},
+    "inner_dia": {"v": 19.8, "c": "photo", "src": "MACRO+TOP", "tol": 0.4, "how": "hole for the plunger"},
+    "outer_edge_height": {"v": 0.3, "c": "photo", "src": "MACRO", "tol": 0.15, "how": "upright edge on the plate before the curve starts"},
+    "blocks": 8,
+    "block_pitch_deg": {"v": 45.0, "c": "photo", "src": "TOP+MACRO", "tol": 1, "how": "eight blocks inside the ring"},
+    "block_wide_deg": {"v": 39.0, "c": "photo", "src": "MACRO", "tol": 3, "how": "one block; the slot between two is 6 degrees, 1.3 to 1.9 mm"},
+    "block_height": {"v": 1.2, "c": "photo", "src": "MACRO", "tol": 0.4, "how": "over the plate"},
+    "body_dia": {"v": 23.5, "c": "drw", "src": "SANWA", "tol": 0.1, "how": "body under the panel"},
+    "body_below_panel": {"v": 18.2, "c": "drw", "src": "SANWA", "tol": 0.1, "how": "body under the panel"},
+    "turned_deg": {"v": -15.0, "c": "3p", "src": "KICAD", "tol": 1, "how": "the whole button stands turned 15 degrees counter-clockwise seen from above"}
+   },
+   "profile": {
+    "kind": "turned clear ring, eight blocks inside it, body under the plate",
+    "base": "top of the plate; the body hangs below",
+    "c": "photo",
+    "src": "MACRO",
+    "tol": 0.15,
+    "solids": [
+     {
+      "rz": [[9.9, 0], [13.6, 0], [13.6, 0.3], [13.0, 1.57], [12.0, 2.37], [11.0, 2.75], [10.6, 2.8], [10.1, 2.8], [9.9, 2.6], [9.9, 0]],
+      "colour": "#dfe5ec",
+      "alpha": 0.32
+     },
+     {
+      "xy": [
+       [0.68, -12.982], [2.146, -12.822], [3.583, -12.496], [4.975, -12.01], [6.303, -11.37], [7.549, -10.584], [8.699, -9.661], [6.959, -7.729], [6.039, -8.467],
+       [5.042, -9.096], [3.98, -9.608], [2.867, -9.997], [1.716, -10.257], [0.544, -10.386]
+      ],
+      "h": 1.2,
+      "at": [0, 0, 0.02],
+      "colour": "#c9d2dc",
+      "alpha": 0.45
+     },
+     {
+      "xy": [
+       [9.661, -8.699], [10.584, -7.549], [11.37, -6.303], [12.01, -4.975], [12.496, -3.583], [12.822, -2.146], [12.982, -0.68], [10.386, -0.544], [10.257, -1.716],
+       [9.997, -2.867], [9.608, -3.98], [9.096, -5.042], [8.467, -6.039], [7.729, -6.959]
+      ],
+      "h": 1.2,
+      "at": [0, 0, 0.02],
+      "colour": "#c9d2dc",
+      "alpha": 0.45
+     },
+     {
+      "xy": [
+       [12.982, 0.68], [12.822, 2.146], [12.496, 3.583], [12.01, 4.975], [11.37, 6.303], [10.584, 7.549], [9.661, 8.699], [7.729, 6.959], [8.467, 6.039], [9.096, 5.042],
+       [9.608, 3.98], [9.997, 2.867], [10.257, 1.716], [10.386, 0.544]
+      ],
+      "h": 1.2,
+      "at": [0, 0, 0.02],
+      "colour": "#c9d2dc",
+      "alpha": 0.45
+     },
+     {
+      "xy": [
+       [8.699, 9.661], [7.549, 10.584], [6.303, 11.37], [4.975, 12.01], [3.583, 12.496], [2.146, 12.822], [0.68, 12.982], [0.544, 10.386], [1.716, 10.257], [2.867, 9.997],
+       [3.98, 9.608], [5.042, 9.096], [6.039, 8.467], [6.959, 7.729]
+      ],
+      "h": 1.2,
+      "at": [0, 0, 0.02],
+      "colour": "#c9d2dc",
+      "alpha": 0.45
+     },
+     {
+      "xy": [
+       [-0.68, 12.982], [-2.146, 12.822], [-3.583, 12.496], [-4.975, 12.01], [-6.303, 11.37], [-7.549, 10.584], [-8.699, 9.661], [-6.959, 7.729], [-6.039, 8.467],
+       [-5.042, 9.096], [-3.98, 9.608], [-2.867, 9.997], [-1.716, 10.257], [-0.544, 10.386]
+      ],
+      "h": 1.2,
+      "at": [0, 0, 0.02],
+      "colour": "#c9d2dc",
+      "alpha": 0.45
+     },
+     {
+      "xy": [
+       [-9.661, 8.699], [-10.584, 7.549], [-11.37, 6.303], [-12.01, 4.975], [-12.496, 3.583], [-12.822, 2.146], [-12.982, 0.68], [-10.386, 0.544], [-10.257, 1.716],
+       [-9.997, 2.867], [-9.608, 3.98], [-9.096, 5.042], [-8.467, 6.039], [-7.729, 6.959]
+      ],
+      "h": 1.2,
+      "at": [0, 0, 0.02],
+      "colour": "#c9d2dc",
+      "alpha": 0.45
+     },
+     {
+      "xy": [
+       [-12.982, -0.68], [-12.822, -2.146], [-12.496, -3.583], [-12.01, -4.975], [-11.37, -6.303], [-10.584, -7.549], [-9.661, -8.699], [-7.729, -6.959], [-8.467, -6.039],
+       [-9.096, -5.042], [-9.608, -3.98], [-9.997, -2.867], [-10.257, -1.716], [-10.386, -0.544]
+      ],
+      "h": 1.2,
+      "at": [0, 0, 0.02],
+      "colour": "#c9d2dc",
+      "alpha": 0.45
+     },
+     {
+      "xy": [
+       [-8.699, -9.661], [-7.549, -10.584], [-6.303, -11.37], [-4.975, -12.01], [-3.583, -12.496], [-2.146, -12.822], [-0.68, -12.982], [-0.544, -10.386], [-1.716, -10.257],
+       [-2.867, -9.997], [-3.98, -9.608], [-5.042, -9.096], [-6.039, -8.467], [-6.959, -7.729]
+      ],
+      "h": 1.2,
+      "at": [0, 0, 0.02],
+      "colour": "#c9d2dc",
+      "alpha": 0.45
+     },
+     {"rz": [[9.9, -18.2], [11.75, -18.2], [11.75, -0.02], [9.9, -0.02], [9.9, -18.2]], "colour": "#cfd6dd", "alpha": 0.45}
+    ]
+   },
+   "look": {"type": "ring"},
+   "material": "clear polycarbonate (est)",
+   "colour": "#dfe5ec",
+   "finish": "polished, fully see-through; light bends in its curved edge",
+   "detail": [
+    "Eight blocks with narrow slots stand inside the ring on the plate. One slot points along the button's own axis, which is turned 15 degrees counter-clockwise on the board.",
+    "The curved top has no edge: it runs from the foot at 13.6 mm radius to a small flat at 10.6 mm."
+   ],
+   "light": {
+    "colour": "#2f7bff",
+    "where": "the whole clear ring glows, brightest left and right where the two LEDs sit; any RGB colour, blue in the maker's pictures",
+    "off": "clear, light grey, the dark plate and the blocks inside show through"
+   },
+   "mount": "snaps into a 24 mm hole of the plate, two pins are soldered to the board",
+   "references": [
+    {
+     "source": "MACRO",
+     "url": "https://djtechtools.com/wp-content/uploads/2018/02/MF3d_Gold_Button_2000px.jpg",
+     "shows": "ring from close by with the blocks inside",
+     "found_on": "https://djtechtools.com/2018/02/22/win-limited-edition-gold-midi-fighter-3d/"
+    },
+    {
+     "source": "SANWA",
+     "url": "https://cdn.shopify.com/s/files/1/0399/1689/6418/products/OBSF-24_54f4b26d-fdb2-48d4-839c-6c7cfeba24bf.png?v=1774754108",
+     "shows": "maker's drawing with all sizes",
+     "found_on": "https://www.sanwa-d.shop/shopdetail/000000000110/"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/02/Midi_fighter_3D_Close-Up.jpg",
+     "shows": "ring lit",
+     "found_on": "https://djtechtools.com/2012/02/27/introducing-the-midi-fighter-3d/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/3D_black_top.jpg?v=1691698572",
+     "shows": "16 rings from above",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-3d"
+    }
+   ],
+   "build": [
+    "Turn the ring profile. Use glass with refraction 1.58, not a grey plastic.",
+    "Put the eight blocks inside it, 39 degrees wide, 45 degrees apart, the first 22.5 degrees off the axis.",
+    "Add the round body 23.5 x 18.2 under the plate.",
+    "Turn the finished button by 15 degrees counter-clockwise."
+   ],
+   "unknown": ["exact Sanwa type: the store says genuine Sanwa; the clear version OBSC-24 has the same outside, its own drawing was not found"],
+   "standard_part": "arcade_button_sanwa_obsf24",
+   "maker_part_no": "Sanwa 24 mm snap-in button (OBSF-24 size)",
+   "used_for": [
+    "ring_r1c1",
+    "ring_r1c2",
+    "ring_r1c3",
+    "ring_r1c4",
+    "ring_r2c1",
+    "ring_r2c2",
+    "ring_r2c3",
+    "ring_r2c4",
+    "ring_r3c1",
+    "ring_r3c2",
+    "ring_r3c3",
+    "ring_r3c4",
+    "ring_r4c1",
+    "ring_r4c2",
+    "ring_r4c3",
+    "ring_r4c4"
+   ]
+  },
+  {
+   "id": "arcade_plunger",
+   "name": "Arcade button plunger",
+   "kind": "button",
+   "count": 16,
+   "size": {
+    "dia": {"v": 19.5, "c": "drw", "src": "SANWA", "tol": 0.1, "how": "plunger; the pictures give 19.5 at the foot and 18.84 at the cap"},
+    "h": {"v": 5.8, "c": "drw", "src": "SANWA", "tol": 0.1, "how": "over the panel; the pictures give 5.8 too"}
+   },
+   "dims": {
+    "ring_top_above_plate": {"v": 2.8, "c": "drw", "src": "SANWA", "tol": 0.1, "how": "level at which it leaves the ring"},
+    "groove_z0": {"v": 3.5, "c": "photo", "src": "MACRO", "tol": 0.15, "how": "narrow groove round the cap, lower edge"},
+    "groove_z1": {"v": 3.95, "c": "photo", "src": "MACRO", "tol": 0.15, "how": "narrow groove round the cap, upper edge"},
+    "groove_depth": {"v": 0.3, "c": "photo", "src": "MACRO", "tol": 0.2, "how": "seen edge-on only"},
+    "cap_dia": {"v": 18.84, "c": "photo", "src": "MACRO+GOLD", "tol": 0.15, "how": "cap over the groove"},
+    "flat_top_dia": {"v": 17.0, "c": "photo", "src": "MACRO", "tol": 0.6, "how": "nearly flat top; it rises 0.2 mm to the middle"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, 0], [9.75, 0], [9.75, 3.25], [9.6, 3.4], [9.25, 3.5], [9.25, 3.95], [9.42, 4.05], [9.42, 5.0], [9.28, 5.3], [9.0, 5.5], [8.5, 5.6], [6, 5.72], [0, 5.8]],
+    "base": "top of the plate",
+    "c": "photo",
+    "src": "MACRO",
+    "tol": 0.12
+   },
+   "look": {"type": "button", "style": "transport", "light": "#2f7bff", "cap_color": "#151316", "ring_dia": 27.2, "hole_dia": 27.2},
+   "material": "plastic; metal-coated on the gold edition",
+   "colour": "#151316",
+   "finish": "glossy black, sharp reflections; gold mirror finish (#e0c27a) on the 2018 edition, white on the white edition",
+   "detail": ["Very slightly domed top.", "The plunger itself never lights up."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "pub", "src": "STORE", "how": "as the maker states it"}},
+   "mount": "slides in the clear housing on the switch SW-68",
+   "references": [
+    {
+     "source": "MACRO",
+     "url": "https://djtechtools.com/wp-content/uploads/2018/02/MF3d_Gold_Button_2000px.jpg",
+     "shows": "side outline with the groove",
+     "found_on": "https://djtechtools.com/2018/02/22/win-limited-edition-gold-midi-fighter-3d/"
+    },
+    {
+     "source": "SANWA",
+     "url": "https://cdn.shopify.com/s/files/1/0399/1689/6418/products/OBSF-24_54f4b26d-fdb2-48d4-839c-6c7cfeba24bf.png?v=1774754108",
+     "shows": "maker's drawing",
+     "found_on": "https://www.sanwa-d.shop/shopdetail/000000000110/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/3D_black_top.jpg?v=1691698572",
+     "shows": "black plungers from above",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-3d"
+    }
+   ],
+   "build": ["Turn the profile.", "Keep the groove sharp: it catches a thin line of light all round.", "Press travel 1 mm straight down."],
+   "unknown": ["shape of the hidden lower part"],
+   "standard_part": "arcade_button_sanwa_obsf24",
+   "used_for": [
+    "arcade_r1c1",
+    "arcade_r1c2",
+    "arcade_r1c3",
+    "arcade_r1c4",
+    "arcade_r2c1",
+    "arcade_r2c2",
+    "arcade_r2c3",
+    "arcade_r2c4",
+    "arcade_r3c1",
+    "arcade_r3c2",
+    "arcade_r3c3",
+    "arcade_r3c4",
+    "arcade_r4c1",
+    "arcade_r4c2",
+    "arcade_r4c3",
+    "arcade_r4c4"
+   ]
+  },
+  {
+   "id": "arcade_switch",
+   "name": "Switch block under the arcade button",
+   "kind": "switch",
+   "count": 16,
+   "size": {
+    "w": {"v": 15.0, "c": "drw", "src": "SANWA", "tol": 1.5, "how": "switch block between the tabs, read off the side view"},
+    "d": {"v": 8.0, "c": "est", "src": null, "tol": 2, "how": "short side of the block, not shown in the drawing"},
+    "h": {"v": 13.8, "c": "drw", "src": "SANWA", "tol": 0.3, "how": "end of the body 18.2 to the tips of the tabs 32 under the panel"}
+   },
+   "dims": {
+    "tab_w": {"v": 4.4, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "slots in the board for the two solder tabs"},
+    "tab_pitch": {"v": 8.5, "c": "3p", "src": "KICAD", "tol": 0.3, "how": "between the two tabs"},
+    "tab_t": {"v": 0.5, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "slots are 0.7 wide"}
+   },
+   "profile": {
+    "kind": "block with two flat tabs that go through the board",
+    "base": "tips of the tabs, 32 mm under the plate",
+    "c": "drw",
+    "src": "SANWA",
+    "tol": 1.0,
+    "solids": [
+     {"box": [15, 8, 5.4], "r": 0.5, "at": [0, 0, 8.4], "colour": "#1b1b1c"},
+     {"box": [0.5, 4.4, 8.6], "at": [-4.25, 1.1, 0], "colour": "#c8c8c4", "metal": true},
+     {"box": [0.5, 4.4, 8.6], "at": [4.25, -1.1, 0], "colour": "#c8c8c4", "metal": true}
+    ]
+   },
+   "look": {"type": "switch"},
+   "material": "plastic block, tinned brass tabs",
+   "colour": "#1b1b1c",
+   "finish": "matt, hidden inside the case",
+   "references": [
+    {
+     "source": "SANWA",
+     "url": "https://cdn.shopify.com/s/files/1/0399/1689/6418/products/OBSF-24_54f4b26d-fdb2-48d4-839c-6c7cfeba24bf.png?v=1774754108",
+     "shows": "side view with tabs",
+     "found_on": "https://www.sanwa-d.shop/shopdetail/000000000110/"
+    },
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "slots for the tabs, turned 15 degrees",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "BOARDBACK",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/img/back.png",
+     "shows": "solder points of the tabs",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    }
+   ],
+   "build": ["Hidden: a plain block with two tabs is enough.", "The tabs pass through the board."],
+   "unknown": ["exact outline of the switch"],
+   "used_for": [
+    "switch_r1c1",
+    "switch_r1c2",
+    "switch_r1c3",
+    "switch_r1c4",
+    "switch_r2c1",
+    "switch_r2c2",
+    "switch_r2c3",
+    "switch_r2c4",
+    "switch_r3c1",
+    "switch_r3c2",
+    "switch_r3c3",
+    "switch_r3c4",
+    "switch_r4c1",
+    "switch_r4c2",
+    "switch_r4c3",
+    "switch_r4c4"
+   ]
+  },
+  {
+   "id": "rgb_led",
+   "name": "RGB LED for the ring light",
+   "kind": "led",
+   "count": 32,
+   "size": {
+    "w": {"v": 3.5, "c": "3p", "src": "std:led_smd_3528", "tol": 0.2, "how": "usual body on these solder pads"},
+    "d": {"v": 2.8, "c": "3p", "src": "std:led_smd_3528", "tol": 0.2, "how": "usual body on these solder pads"},
+    "h": {"v": 1.9, "c": "est", "src": null, "tol": 0.3, "how": "usual height of this LED size"}
+   },
+   "dims": {
+    "outline_on_board_w": {"v": 4.0, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "with the solder ends"},
+    "outline_on_board_d": {"v": 3.0, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "outline on the board"}
+   },
+   "look": {"type": "led"},
+   "material": "white plastic with a clear window",
+   "colour": "#e9e9e4",
+   "finish": "hidden; only its light is seen through the ring",
+   "light": {"colour": "#2f7bff", "where": "two under every arcade ring, one toward the left and one toward the right"},
+   "references": [
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "32 places",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/img/front.png",
+     "shows": "photo of the real board",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "CLOSE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/02/Midi_fighter_3D_Close-Up.jpg",
+     "shows": "light in the rings",
+     "found_on": "https://djtechtools.com/2012/02/27/introducing-the-midi-fighter-3d/"
+    }
+   ],
+   "build": [
+    "Two for each arcade button, 9 mm to the left and 9.5 mm to the right of its middle, on the board.",
+    "In Blender let the ring itself glow, brighter at these two sides."
+   ],
+   "unknown": ["maker and type"],
+   "used_for": [
+    "led_r1c1_left",
+    "led_r1c1_right",
+    "led_r1c2_left",
+    "led_r1c2_right",
+    "led_r1c3_left",
+    "led_r1c3_right",
+    "led_r1c4_left",
+    "led_r1c4_right",
+    "led_r2c1_left",
+    "led_r2c1_right",
+    "led_r2c2_left",
+    "led_r2c2_right",
+    "led_r2c3_left",
+    "led_r2c3_right",
+    "led_r2c4_left",
+    "led_r2c4_right",
+    "led_r3c1_left",
+    "led_r3c1_right",
+    "led_r3c2_left",
+    "led_r3c2_right",
+    "led_r3c3_left",
+    "led_r3c3_right",
+    "led_r3c4_left",
+    "led_r3c4_right",
+    "led_r4c1_left",
+    "led_r4c1_right",
+    "led_r4c2_left",
+    "led_r4c2_right",
+    "led_r4c3_left",
+    "led_r4c3_right",
+    "led_r4c4_left",
+    "led_r4c4_right"
+   ]
+  },
+  {
+   "id": "bank_key",
+   "name": "Bank key, clear",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 22.0, "c": "photo", "src": "TOP+GOLD+STANDING", "tol": 0.3, "how": "clear cap"},
+    "d": {"v": 5.8, "c": "photo", "src": "TOP+GOLD+STANDING", "tol": 0.3, "how": "clear cap"},
+    "h": {"v": 1.2, "c": "photo", "src": "GOLD+STANDING+CORNER", "tol": 0.2, "how": "top of the clear key over the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 22.5, "c": "photo", "src": "TOP+GOLD", "tol": 0.4, "how": "opening in the plate"},
+    "opening_d": {"v": 6.8, "c": "photo", "src": "TOP+GOLD", "tol": 0.4, "how": "opening in the plate"},
+    "opening_corner_r": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.4, "how": "opening in the plate"},
+    "corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.4, "how": "cap"},
+    "dish_w": {"v": 19.4, "c": "photo", "src": "TOP+GOLD", "tol": 0.5, "how": "long hollow in its top"},
+    "dish_d": {"v": 3.8, "c": "photo", "src": "TOP+GOLD", "tol": 0.5, "how": "long hollow in its top"},
+    "dish_depth": {"v": 0.9, "c": "photo", "src": "GOLD+STANDING", "tol": 0.3, "how": "long hollow in its top"},
+    "lever_w": {"v": 28.0, "c": "3p", "src": "KICAD", "tol": 0.5, "how": "hidden plate of the key, drawn on the board plan"},
+    "lever_d": {"v": 18.0, "c": "3p", "src": "KICAD", "tol": 0.5, "how": "hidden plate of the key, drawn on the board plan"},
+    "peg_dia": {"v": 2.0, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "two pegs in the board on which it tips"},
+    "peg_pitch": {"v": 22.0, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "between the two pegs"}
+   },
+   "profile": {
+    "kind": "clear bar with a long hollow in its top, on a hidden lever plate",
+    "base": "top of the plate; the hidden part goes down to the board",
+    "c": "photo",
+    "src": "GOLD",
+    "tol": 0.3,
+    "solids": [
+     {"box": [22.0, 5.8, 20.2], "r": 0.8, "bevel": 0.2, "at": [0, 0, -19.0], "colour": "#d3d8dc", "alpha": 0.42},
+     {"box": [19.4, 3.8, 5], "r": 0.6, "at": [0, 0, 0.3], "cut": true},
+     {"box": [28, 18, 1.8], "r": 0.8, "at": [0, 2.75, -20.8], "colour": "#c3c9ce", "alpha": 0.42},
+     {"cyl": [2.0, 4.2], "at": [-11, 11.75, -24.9], "colour": "#c3c9ce", "alpha": 0.42},
+     {"cyl": [2.0, 4.2], "at": [11, 11.75, -24.9], "colour": "#c3c9ce", "alpha": 0.42}
+    ]
+   },
+   "look": {"type": "button", "style": "rect lit_full", "light": "#f4f6ff", "cap_color": "#c9ced2"},
+   "material": "clear plastic (est polycarbonate)",
+   "colour": "#c9ced2",
+   "finish": "see-through, a little frosted",
+   "detail": ["The long hollow leaves a rim of about 1.2 mm all round.", "In the pictures the first key from the left is lit."],
+   "light": {"colour": "#f4f6ff", "where": "the whole key of the chosen bank shines white, brightest in the hollow", "off": "clear grey, the dark inside shows through"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "usual travel of a small tact switch with a lever"}},
+   "mount": "tips on two pegs in the board and presses a tact switch",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/3D_black_top.jpg?v=1691698572",
+     "shows": "four keys from above, the first one lit",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-3d"
+    },
+    {
+     "source": "GOLD",
+     "url": "https://djtechtools.com/wp-content/uploads/2018/02/MF3d_Gold_wide_2000px-e1519329029859.jpg",
+     "shows": "height and hollow",
+     "found_on": "https://djtechtools.com/2018/02/22/win-limited-edition-gold-midi-fighter-3d/"
+    },
+    {
+     "source": "STANDING",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/04/Midi_Fighter_3D-4.jpg",
+     "shows": "keys from the rear, the fourth one lit",
+     "found_on": "https://djtechtools.com/2012/04/28/midi-fighter-3d-released-into-the-wild/"
+    },
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "lever, pegs, switch and LED on the board plan",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    }
+   ],
+   "build": [
+    "Clear bar 22.0 x 5.8 that stands 1.2 mm over the plate; sink the hollow 0.9 mm deep.",
+    "Lit key: white glow from inside; the other three: glass look.",
+    "The lever plate under it is hidden."
+   ],
+   "unknown": ["exact shape of the hidden lever"],
+   "used_for": ["bank_1", "bank_2", "bank_3", "bank_4"]
+  },
+  {
+   "id": "bank_led",
+   "name": "White LED under a bank key",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "w": {"v": 3.2, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "solder pads of a 1206 LED, 3.2 apart"},
+    "d": {"v": 1.6, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "1206 LED"},
+    "h": {"v": 1.1, "c": "est", "src": null, "tol": 0.3, "how": "usual height of a 1206 LED"}
+   },
+   "look": {"type": "led"},
+   "material": "white and clear plastic",
+   "colour": "#eceade",
+   "finish": "hidden under the clear key",
+   "light": {"colour": "#f4f6ff", "where": "shines up through the bank key"},
+   "references": [
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "four places",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/img/front.png",
+     "shows": "photo of the real board",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "STANDING",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/04/Midi_Fighter_3D-4.jpg",
+     "shows": "lit key",
+     "found_on": "https://djtechtools.com/2012/04/28/midi-fighter-3d-released-into-the-wild/"
+    }
+   ],
+   "build": ["One under each bank key; let the key glow instead of the LED."],
+   "unknown": ["type"],
+   "used_for": ["bank_led_1", "bank_led_2", "bank_led_3", "bank_led_4"]
+  },
+  {
+   "id": "tact_switch",
+   "name": "Tact switch under a bank key",
+   "kind": "switch",
+   "count": 4,
+   "size": {
+    "w": {"v": 6.0, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "PTS645 body"},
+    "d": {"v": 6.0, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "PTS645 body"},
+    "h": {"v": 4.3, "c": "est", "src": null, "tol": 1.0, "how": "lowest version of this 6 mm switch"}
+   },
+   "dims": {"plunger_dia": {"v": 3.5, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "round button on it"}},
+   "profile": {
+    "kind": "square body with a round button",
+    "base": "the board",
+    "c": "3p",
+    "src": "KICAD",
+    "tol": 0.3,
+    "solids": [
+     {"box": [6, 6, 3.5], "r": 0.2, "colour": "#1a1a1a"},
+     {"cyl": [3.5, 0.8], "at": [0, 0, 3.5], "colour": "#2a2a2a"},
+     {"box": [9.5, 0.7, 0.2], "at": [0, -2.25, 0], "colour": "#c8c8c4", "metal": true},
+     {"box": [9.5, 0.7, 0.2], "at": [0, 2.25, 0], "colour": "#c8c8c4", "metal": true}
+    ]
+   },
+   "look": {"type": "switch"},
+   "material": "plastic and tinned steel",
+   "colour": "#1a1a1a",
+   "finish": "matt, hidden",
+   "references": [
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "four places, type C&K PTS645",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/img/front.png",
+     "shows": "photo of the real board",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    }
+   ],
+   "build": ["Hidden: plain body with a round button."],
+   "unknown": ["height version"],
+   "used_for": ["bank_switch_1", "bank_switch_2", "bank_switch_3", "bank_switch_4"]
+  },
+  {
+   "id": "side_key",
+   "name": "Side button: dome of the skin",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "dia": {"v": 12.3, "c": "photo", "src": "WSIDE+CORNER+STANDREAR2", "tol": 0.6, "how": "edge of the dome"},
+    "protrude": {"v": 0.85, "c": "photo", "src": "CORNER+WREAR+STANDREAR2", "tol": 0.15, "how": "middle of the dome over the skin"}
+   },
+   "dims": {"dome_radius": {"v": 22.7, "c": "photo", "src": "WSIDE+CORNER", "tol": 3, "how": "ball radius of the dome, from its width and height"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [
+     [0, 0], [6.15, 0.0], [6.074, 0.021], [5.849, 0.083], [5.48, 0.178], [4.975, 0.297], [4.349, 0.429], [3.615, 0.56], [2.792, 0.677], [1.9, 0.77], [0.962, 0.83], [0, 0.85]
+    ],
+    "base": "outside of the skin",
+    "c": "photo",
+    "src": "WSIDE",
+    "tol": 0.15
+   },
+   "look": {"type": "button", "style": "rubber unlit", "cap_color": "#17171a"},
+   "material": "silicone rubber, one piece with the skin",
+   "colour": "#17171a",
+   "finish": "matt like the skin, no sign on it, no light",
+   "detail": ["The edge has no gap: the dome grows out of the band with a very slight kink."],
+   "motion": {"kind": "press", "axis": "toward the middle of the case", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber over a tact switch"}},
+   "mount": "part of the skin; a tact switch that lies on its side is behind it",
+   "references": [
+    {
+     "source": "WSIDE",
+     "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/Midi-Fighter-3D-White-Side_-DJ-TechTools.jpg?v=1691698586",
+     "shows": "three domes on the left end",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-3d"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/02/MD_3D_Controller_DJ.jpg",
+     "shows": "domes from the front left",
+     "found_on": "https://djtechtools.com/2012/02/27/introducing-the-midi-fighter-3d/"
+    },
+    {
+     "source": "STANDREAR2",
+     "url": "https://cdn.shopify.com/s/files/1/0017/2972/products/3D_stand_product_rear.png?v=1663342951",
+     "shows": "domes against the light",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-stands"
+    },
+    {
+     "source": "GOLD1",
+     "url": "https://d16rm6ap8dyyo6.cloudfront.net/product_images/images/000/003/622/original/gold3d_1.jpg?1519244843",
+     "shows": "right end",
+     "found_on": "https://oldstore.djtechtools.com/products/midi-fighter-3d-gold"
+    }
+   ],
+   "build": ["Ball cap 12.3 mm wide and 0.85 mm high, joined to the skin.", "Three on each end: middles 20 mm apart, 29.8 above the desk."],
+   "used_for": ["side_left_1", "side_left_2", "side_left_3", "side_right_1", "side_right_2", "side_right_3"]
+  },
+  {
+   "id": "side_switch",
+   "name": "Tact switch behind a side button",
+   "kind": "switch",
+   "count": 6,
+   "size": {
+    "w": {"v": 7.5, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "PTS645 lying type, along the wall"},
+    "d": {"v": 6.8, "c": "3p", "src": "KICAD", "tol": 0.3, "how": "PTS645 lying type, away from the wall"},
+    "h": {"v": 7.2, "c": "est", "src": null, "tol": 0.8, "how": "usual height of this lying switch"}
+   },
+   "dims": {"plunger_dia": {"v": 3.5, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "round button on it"}},
+   "profile": {
+    "kind": "switch in a bent steel holder",
+    "base": "the board",
+    "c": "3p",
+    "src": "KICAD",
+    "tol": 0.4,
+    "solids": [
+     {"box": [7.5, 3.45, 7.2], "r": 0.2, "at": [0, -0.86, 0], "colour": "#1a1a1a"},
+     {"box": [7.5, 0.3, 7.0], "at": [0, 1.1, 0], "colour": "#c8c8c4", "metal": true},
+     {"cyl": [3.5, 1.3], "at": [0, -2.59, 4.0], "axis": [0, -1, 0], "colour": "#2a2a2a"}
+    ]
+   },
+   "look": {"type": "switch"},
+   "material": "plastic and tinned steel",
+   "colour": "#1a1a1a",
+   "finish": "matt, hidden",
+   "references": [
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "six places, type C&K PTS645, lying",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/img/front.png",
+     "shows": "photo of the real board",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    }
+   ],
+   "build": ["Hidden: plain body; the round button points to the outside."],
+   "unknown": ["length version of the button"],
+   "used_for": ["side_switch_left_1", "side_switch_left_2", "side_switch_left_3", "side_switch_right_1", "side_switch_right_2", "side_switch_right_3"]
+  },
+  {
+   "id": "usb_frame",
+   "name": "Hard frame round the USB socket",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 16.4, "c": "photo", "src": "HEAD+GOLD", "tol": 0.3, "how": "outside, 0.15 less than the cut-out on every side"},
+    "d": {"v": 15.7, "c": "photo", "src": "HEAD+GOLD", "tol": 0.3, "how": "outside height"},
+    "h": {"v": 3.0, "c": "photo", "src": "PRESS+HEAD", "tol": 0.8, "how": "as deep as one can see into it, at least"}
+   },
+   "dims": {
+    "inner_w": {"v": 14.6, "c": "photo", "src": "HEAD+GOLD", "tol": 0.6, "how": "opening"},
+    "inner_h": {"v": 14.0, "c": "photo", "src": "HEAD+GOLD", "tol": 0.6, "how": "opening"},
+    "corner_r": {"v": 1.65, "c": "photo", "src": "HEAD", "tol": 0.4, "how": "outside corners"},
+    "gap_line": {"v": 0.15, "c": "photo", "src": "HEAD+PRESS", "tol": 0.1, "how": "fine dark line between frame and skin"}
+   },
+   "profile": {
+    "kind": "square frame with an opening",
+    "base": "3 mm behind the front wall; its face is level with the skin",
+    "c": "photo",
+    "src": "HEAD",
+    "tol": 0.3,
+    "xy": [
+     [8.2, 6.2], [8.168, 6.522], [8.074, 6.831], [7.922, 7.117], [7.717, 7.367], [7.467, 7.572], [7.181, 7.724], [6.872, 7.818], [6.55, 7.85], [-6.55, 7.85], [-6.872, 7.818],
+     [-7.181, 7.724], [-7.467, 7.572], [-7.717, 7.367], [-7.922, 7.117], [-8.074, 6.831], [-8.168, 6.522], [-8.2, 6.2], [-8.2, -6.2], [-8.168, -6.522], [-8.074, -6.831],
+     [-7.922, -7.117], [-7.717, -7.367], [-7.467, -7.572], [-7.181, -7.724], [-6.872, -7.818], [-6.55, -7.85], [6.55, -7.85], [6.872, -7.818], [7.181, -7.724],
+     [7.467, -7.572], [7.717, -7.367], [7.922, -7.117], [8.074, -6.831], [8.168, -6.522], [8.2, -6.2]
+    ],
+    "holes": [
+     [
+      [7.3, 6.2], [7.285, 6.356], [7.239, 6.506], [7.165, 6.644], [7.066, 6.766], [6.944, 6.865], [6.806, 6.939], [6.656, 6.985], [6.5, 7.0], [-6.5, 7.0], [-6.656, 6.985],
+      [-6.806, 6.939], [-6.944, 6.865], [-7.066, 6.766], [-7.165, 6.644], [-7.239, 6.506], [-7.285, 6.356], [-7.3, 6.2], [-7.3, -6.2], [-7.285, -6.356], [-7.239, -6.506],
+      [-7.165, -6.644], [-7.066, -6.766], [-6.944, -6.865], [-6.806, -6.939], [-6.656, -6.985], [-6.5, -7.0], [6.5, -7.0], [6.656, -6.985], [6.806, -6.939], [6.944, -6.865],
+      [7.066, -6.766], [7.165, -6.644], [7.239, -6.506], [7.285, -6.356], [7.3, -6.2]
+     ]
+    ]
+   },
+   "look": {"type": "bezel"},
+   "material": "ABS (est), part of the case",
+   "colour": "#1a1a1d",
+   "finish": "satin, a little smoother than the skin",
+   "detail": ["Its face is level with the skin; a fine dark line runs round it."],
+   "mount": "grows out of the front wall of the case through the window of the skin (which half it belongs to is not known)",
+   "references": [
+    {
+     "source": "HEAD",
+     "url": "https://djtechtools.com/wp-content/uploads/2018/02/mf3d_gold-header.jpg",
+     "shows": "frame and socket from the front corner",
+     "found_on": "https://djtechtools.com/2018/02/22/win-limited-edition-gold-midi-fighter-3d/"
+    },
+    {
+     "source": "PRESS",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/02/Midi_Fighter_3D_press_color_usb.jpg",
+     "shows": "frame with the plug in it",
+     "found_on": "https://djtechtools.com/2012/02/27/introducing-the-midi-fighter-3d/"
+    },
+    {
+     "source": "GOLD2",
+     "url": "https://d16rm6ap8dyyo6.cloudfront.net/product_images/images/000/003/623/original/gold3d_2.jpg?1519244847",
+     "shows": "straight from the front",
+     "found_on": "https://oldstore.djtechtools.com/products/midi-fighter-3d-gold"
+    }
+   ],
+   "build": ["Frame 16.4 x 15.7 with an opening 14.6 x 14.0, level with the skin.", "Leave 0.15 mm of dark gap to the skin."],
+   "unknown": ["how deep the opening goes"],
+   "used_for": ["usb_frame"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.0, "c": "photo", "src": "HEAD+GOLD", "tol": 0.15, "how": "metal front; standard size"},
+    "hgt": {"v": 10.9, "c": "photo", "src": "HEAD+GOLD", "tol": 0.2, "how": "metal front; standard size"}
+   },
+   "dims": {
+    "opening_in_metal_w": {"v": 8.45, "c": "3p", "src": "std:usb_b_receptacle", "tol": 0.1, "how": "USB 2.0 standard; the pictures give 8.5"},
+    "opening_in_metal_h": {"v": 7.78, "c": "3p", "src": "std:usb_b_receptacle", "tol": 0.1, "how": "USB 2.0 standard; the pictures give 8.0"},
+    "upper_corner_cut": {"v": 1.63, "c": "3p", "src": "std:usb_b_receptacle", "tol": 0.05, "how": "both upper corners, 45 degrees"},
+    "tongue_w": {"v": 5.6, "c": "3p", "src": "std:usb_b_receptacle", "tol": 0.1, "how": "USB 2.0 standard; the pictures give 5.8"},
+    "tongue_h": {"v": 3.18, "c": "3p", "src": "std:usb_b_receptacle", "tol": 0.05, "how": "USB 2.0 standard; the pictures give 3.3"},
+    "front_behind_wall": {"v": 1.4, "c": "photo", "src": "HEAD+GOLD", "tol": 0.5, "how": "metal front behind the face of the skin"},
+    "depth_on_board": {"v": 16.4, "c": "3p", "src": "KICAD", "tol": 0.3, "how": "Lumberg 2411 02 outline"},
+    "side_notches": {"v": 0.4, "c": "photo", "src": "HEAD", "tol": 0.2, "how": "two small notches on each side of the opening, 1.2 over and 2.4 under the middle"}
+   },
+   "profile": {
+    "kind": "metal box with the type B opening",
+    "base": "its metal front, 1.4 mm behind the wall",
+    "c": "3p",
+    "src": "std:usb_b_receptacle",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [6.0, 4.55], [5.983, 4.726], [5.931, 4.894], [5.848, 5.05], [5.736, 5.186], [5.6, 5.298], [5.444, 5.381], [5.276, 5.433], [5.1, 5.45], [-5.1, 5.45], [-5.276, 5.433],
+       [-5.444, 5.381], [-5.6, 5.298], [-5.736, 5.186], [-5.848, 5.05], [-5.931, 4.894], [-5.983, 4.726], [-6.0, 4.55], [-6.0, -4.55], [-5.983, -4.726], [-5.931, -4.894],
+       [-5.848, -5.05], [-5.736, -5.186], [-5.6, -5.298], [-5.444, -5.381], [-5.276, -5.433], [-5.1, -5.45], [5.1, -5.45], [5.276, -5.433], [5.444, -5.381], [5.6, -5.298],
+       [5.736, -5.186], [5.848, -5.05], [5.931, -4.894], [5.983, -4.726], [6.0, -4.55]
+      ],
+      "holes": [[[-4.225, 3.89], [4.225, 3.89], [4.225, -2.26], [2.595, -3.89], [-2.595, -3.89], [-4.225, -2.26]]],
+      "h": 0.4,
+      "at": [0, 0, -0.4],
+      "colour": "#d5d2c6",
+      "metal": true
+     },
+     {
+      "xy": [
+       [6.0, 4.55], [5.983, 4.726], [5.931, 4.894], [5.848, 5.05], [5.736, 5.186], [5.6, 5.298], [5.444, 5.381], [5.276, 5.433], [5.1, 5.45], [-5.1, 5.45], [-5.276, 5.433],
+       [-5.444, 5.381], [-5.6, 5.298], [-5.736, 5.186], [-5.848, 5.05], [-5.931, 4.894], [-5.983, 4.726], [-6.0, 4.55], [-6.0, -4.55], [-5.983, -4.726], [-5.931, -4.894],
+       [-5.848, -5.05], [-5.736, -5.186], [-5.6, -5.298], [-5.444, -5.381], [-5.276, -5.433], [-5.1, -5.45], [5.1, -5.45], [5.276, -5.433], [5.444, -5.381], [5.6, -5.298],
+       [5.736, -5.186], [5.848, -5.05], [5.931, -4.894], [5.983, -4.726], [6.0, -4.55]
+      ],
+      "holes": [
+       [
+        [5.65, 4.5], [5.638, 4.617], [5.604, 4.73], [5.549, 4.833], [5.474, 4.924], [5.383, 4.999], [5.28, 5.054], [5.167, 5.088], [5.05, 5.1], [-5.05, 5.1], [-5.167, 5.088],
+        [-5.28, 5.054], [-5.383, 4.999], [-5.474, 4.924], [-5.549, 4.833], [-5.604, 4.73], [-5.638, 4.617], [-5.65, 4.5], [-5.65, -4.5], [-5.638, -4.617], [-5.604, -4.73],
+        [-5.549, -4.833], [-5.474, -4.924], [-5.383, -4.999], [-5.28, -5.054], [-5.167, -5.088], [-5.05, -5.1], [5.05, -5.1], [5.167, -5.088], [5.28, -5.054],
+        [5.383, -4.999], [5.474, -4.924], [5.549, -4.833], [5.604, -4.73], [5.638, -4.617], [5.65, -4.5]
+       ]
+      ],
+      "h": 16.0,
+      "at": [0, 0, -16.4],
+      "colour": "#c9c7bd",
+      "metal": true
+     },
+     {
+      "xy": [
+       [5.6, 4.55], [5.59, 4.648], [5.562, 4.741], [5.516, 4.828], [5.454, 4.904], [5.378, 4.966], [5.291, 5.012], [5.198, 5.04], [5.1, 5.05], [-5.1, 5.05], [-5.198, 5.04],
+       [-5.291, 5.012], [-5.378, 4.966], [-5.454, 4.904], [-5.516, 4.828], [-5.562, 4.741], [-5.59, 4.648], [-5.6, 4.55], [-5.6, -4.55], [-5.59, -4.648], [-5.562, -4.741],
+       [-5.516, -4.828], [-5.454, -4.904], [-5.378, -4.966], [-5.291, -5.012], [-5.198, -5.04], [-5.1, -5.05], [5.1, -5.05], [5.198, -5.04], [5.291, -5.012], [5.378, -4.966],
+       [5.454, -4.904], [5.516, -4.828], [5.562, -4.741], [5.59, -4.648], [5.6, -4.55]
+      ],
+      "holes": [[[-4.225, 3.89], [4.225, 3.89], [4.225, -2.26], [2.595, -3.89], [-2.595, -3.89], [-4.225, -2.26]]],
+      "h": 8.5,
+      "at": [0, 0, -8.9],
+      "colour": "#0b0b0c"
+     },
+     {"box": [11.2, 10.1, 7.0], "at": [0, 0, -15.9], "colour": "#0b0b0c"},
+     {"box": [5.6, 3.18, 8.4], "r": 0.2, "at": [0, -0.8, -8.9], "colour": "#5a5a5e"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "nickel-plated steel, black plastic inside",
+   "colour": "#d5d2c6",
+   "finish": "bright metal front, dark inside, grey tongue; the shell looks pale gold on the gold edition",
+   "references": [
+    {
+     "source": "HEAD",
+     "url": "https://djtechtools.com/wp-content/uploads/2018/02/mf3d_gold-header.jpg",
+     "shows": "front of the socket",
+     "found_on": "https://djtechtools.com/2018/02/22/win-limited-edition-gold-midi-fighter-3d/"
+    },
+    {
+     "source": "GOLD2",
+     "url": "https://d16rm6ap8dyyo6.cloudfront.net/product_images/images/000/003/623/original/gold3d_2.jpg?1519244847",
+     "shows": "straight from the front",
+     "found_on": "https://oldstore.djtechtools.com/products/midi-fighter-3d-gold"
+    },
+    {
+     "source": "GOLD",
+     "url": "https://djtechtools.com/wp-content/uploads/2018/02/MF3d_Gold_wide_2000px-e1519329029859.jpg",
+     "shows": "colour of the metal",
+     "found_on": "https://djtechtools.com/2018/02/22/win-limited-edition-gold-midi-fighter-3d/"
+    },
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "type and place on the board",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    }
+   ],
+   "build": ["Metal front 12.0 x 10.9 with the type B opening, cut corners up.", "Black inside, grey tongue 5.6 x 3.18, its middle 0.8 over the middle of the opening."],
+   "unknown": ["maker of the socket"],
+   "standard_part": "usb_b_receptacle",
+   "used_for": ["front.usb"]
+  },
+  {
+   "id": "pcb",
+   "name": "Circuit board",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 136.0, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "board outline"},
+    "d": {"v": 135.0, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "board outline"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.1, "how": "usual board"}
+   },
+   "dims": {
+    "corner_notch_rear": {"v": 10.0, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "8 wide, 10 deep"},
+    "corner_notch_front": {"v": 11.0, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "8 wide, 11 deep"},
+    "mounting_hole_dia": {"v": 3.2, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "four holes for M3 screws, 60 mm square"},
+    "mounting_hole_pitch": {"v": 60.0, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "both ways"},
+    "rear_slots_w": {"v": 3.0, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "eight slots 3 x 1 in the rear edge"}
+   },
+   "profile": {
+    "kind": "flat board with cut corners",
+    "base": "its underside",
+    "c": "3p",
+    "src": "KICAD",
+    "tol": 0.2,
+    "xy": [
+     [-60, -67.5], [-54, -67.5], [-54, -66.5], [-51, -66.5], [-51, -67.5], [-39, -67.5], [-39, -66.5], [-36, -66.5], [-36, -67.5], [-24, -67.5], [-24, -66.5], [-21, -66.5],
+     [-21, -67.5], [-9, -67.5], [-9, -66.5], [-6, -66.5], [-6, -67.5], [6, -67.5], [6, -66.5], [9, -66.5], [9, -67.5], [21, -67.5], [21, -66.5], [24, -66.5], [24, -67.5],
+     [36, -67.5], [36, -66.5], [39, -66.5], [39, -67.5], [51, -67.5], [51, -66.5], [54, -66.5], [54, -67.5], [60, -67.5], [60, -57.5], [68, -57.5], [68, 56.5], [60, 56.5],
+     [60, 67.5], [-60, 67.5], [-60, 56.5], [-68, 56.5], [-68, -57.5], [-60, -57.5]
+    ],
+    "holes": [
+     [
+      [-28.4, -23.5], [-28.478, -23.006], [-28.706, -22.56], [-29.06, -22.206], [-29.506, -21.978], [-30.0, -21.9], [-30.494, -21.978], [-30.94, -22.206], [-31.294, -22.56],
+      [-31.522, -23.006], [-31.6, -23.5], [-31.522, -23.994], [-31.294, -24.44], [-30.94, -24.794], [-30.494, -25.022], [-30.0, -25.1], [-29.506, -25.022], [-29.06, -24.794],
+      [-28.706, -24.44], [-28.478, -23.994]
+     ],
+     [
+      [-28.4, 36.5], [-28.478, 36.994], [-28.706, 37.44], [-29.06, 37.794], [-29.506, 38.022], [-30.0, 38.1], [-30.494, 38.022], [-30.94, 37.794], [-31.294, 37.44],
+      [-31.522, 36.994], [-31.6, 36.5], [-31.522, 36.006], [-31.294, 35.56], [-30.94, 35.206], [-30.494, 34.978], [-30.0, 34.9], [-29.506, 34.978], [-29.06, 35.206],
+      [-28.706, 35.56], [-28.478, 36.006]
+     ],
+     [
+      [31.6, -23.5], [31.522, -23.006], [31.294, -22.56], [30.94, -22.206], [30.494, -21.978], [30.0, -21.9], [29.506, -21.978], [29.06, -22.206], [28.706, -22.56],
+      [28.478, -23.006], [28.4, -23.5], [28.478, -23.994], [28.706, -24.44], [29.06, -24.794], [29.506, -25.022], [30.0, -25.1], [30.494, -25.022], [30.94, -24.794],
+      [31.294, -24.44], [31.522, -23.994]
+     ],
+     [
+      [31.6, 36.5], [31.522, 36.994], [31.294, 37.44], [30.94, 37.794], [30.494, 38.022], [30.0, 38.1], [29.506, 38.022], [29.06, 37.794], [28.706, 37.44], [28.478, 36.994],
+      [28.4, 36.5], [28.478, 36.006], [28.706, 35.56], [29.06, 35.206], [29.506, 34.978], [30.0, 34.9], [30.494, 34.978], [30.94, 35.206], [31.294, 35.56], [31.522, 36.006]
+     ],
+     [[-46.5, -51.0], [-43.5, -51.0], [-43.5, -48.0], [-46.5, -48.0]],
+     [[-16.5, -51.0], [-13.5, -51.0], [-13.5, -48.0], [-16.5, -48.0]],
+     [[13.5, -51.0], [16.5, -51.0], [16.5, -48.0], [13.5, -48.0]],
+     [[43.5, -51.0], [46.5, -51.0], [46.5, -48.0], [43.5, -48.0]],
+     [
+      [-55.0, -49.5], [-55.049, -49.191], [-55.191, -48.912], [-55.412, -48.691], [-55.691, -48.549], [-56.0, -48.5], [-56.309, -48.549], [-56.588, -48.691],
+      [-56.809, -48.912], [-56.951, -49.191], [-57.0, -49.5], [-56.951, -49.809], [-56.809, -50.088], [-56.588, -50.309], [-56.309, -50.451], [-56.0, -50.5],
+      [-55.691, -50.451], [-55.412, -50.309], [-55.191, -50.088], [-55.049, -49.809]
+     ],
+     [
+      [-33.0, -49.5], [-33.049, -49.191], [-33.191, -48.912], [-33.412, -48.691], [-33.691, -48.549], [-34.0, -48.5], [-34.309, -48.549], [-34.588, -48.691],
+      [-34.809, -48.912], [-34.951, -49.191], [-35.0, -49.5], [-34.951, -49.809], [-34.809, -50.088], [-34.588, -50.309], [-34.309, -50.451], [-34.0, -50.5],
+      [-33.691, -50.451], [-33.412, -50.309], [-33.191, -50.088], [-33.049, -49.809]
+     ],
+     [
+      [-25.0, -49.5], [-25.049, -49.191], [-25.191, -48.912], [-25.412, -48.691], [-25.691, -48.549], [-26.0, -48.5], [-26.309, -48.549], [-26.588, -48.691],
+      [-26.809, -48.912], [-26.951, -49.191], [-27.0, -49.5], [-26.951, -49.809], [-26.809, -50.088], [-26.588, -50.309], [-26.309, -50.451], [-26.0, -50.5],
+      [-25.691, -50.451], [-25.412, -50.309], [-25.191, -50.088], [-25.049, -49.809]
+     ],
+     [
+      [-3.0, -49.5], [-3.049, -49.191], [-3.191, -48.912], [-3.412, -48.691], [-3.691, -48.549], [-4.0, -48.5], [-4.309, -48.549], [-4.588, -48.691], [-4.809, -48.912],
+      [-4.951, -49.191], [-5.0, -49.5], [-4.951, -49.809], [-4.809, -50.088], [-4.588, -50.309], [-4.309, -50.451], [-4.0, -50.5], [-3.691, -50.451], [-3.412, -50.309],
+      [-3.191, -50.088], [-3.049, -49.809]
+     ],
+     [
+      [5.0, -49.5], [4.951, -49.191], [4.809, -48.912], [4.588, -48.691], [4.309, -48.549], [4.0, -48.5], [3.691, -48.549], [3.412, -48.691], [3.191, -48.912],
+      [3.049, -49.191], [3.0, -49.5], [3.049, -49.809], [3.191, -50.088], [3.412, -50.309], [3.691, -50.451], [4.0, -50.5], [4.309, -50.451], [4.588, -50.309],
+      [4.809, -50.088], [4.951, -49.809]
+     ],
+     [
+      [27.0, -49.5], [26.951, -49.191], [26.809, -48.912], [26.588, -48.691], [26.309, -48.549], [26.0, -48.5], [25.691, -48.549], [25.412, -48.691], [25.191, -48.912],
+      [25.049, -49.191], [25.0, -49.5], [25.049, -49.809], [25.191, -50.088], [25.412, -50.309], [25.691, -50.451], [26.0, -50.5], [26.309, -50.451], [26.588, -50.309],
+      [26.809, -50.088], [26.951, -49.809]
+     ],
+     [
+      [35.0, -49.5], [34.951, -49.191], [34.809, -48.912], [34.588, -48.691], [34.309, -48.549], [34.0, -48.5], [33.691, -48.549], [33.412, -48.691], [33.191, -48.912],
+      [33.049, -49.191], [33.0, -49.5], [33.049, -49.809], [33.191, -50.088], [33.412, -50.309], [33.691, -50.451], [34.0, -50.5], [34.309, -50.451], [34.588, -50.309],
+      [34.809, -50.088], [34.951, -49.809]
+     ],
+     [
+      [57.0, -49.5], [56.951, -49.191], [56.809, -48.912], [56.588, -48.691], [56.309, -48.549], [56.0, -48.5], [55.691, -48.549], [55.412, -48.691], [55.191, -48.912],
+      [55.049, -49.191], [55.0, -49.5], [55.049, -49.809], [55.191, -50.088], [55.412, -50.309], [55.691, -50.451], [56.0, -50.5], [56.309, -50.451], [56.588, -50.309],
+      [56.809, -50.088], [56.951, -49.809]
+     ]
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "glass fibre board",
+   "colour": "#101418",
+   "finish": "solder lacquer, hidden inside the case",
+   "mount": "screwed to the case with four M3 screws",
+   "references": [
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "outline, holes and all places",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/img/front.png",
+     "shows": "photo of the upper side",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "BOARDBACK",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/img/back.png",
+     "shows": "photo of the lower side",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "SCHEMATIC",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/re-mf3d-schematic.pdf",
+     "shows": "circuit",
+     "found_on": "https://github.com/Zokhoi/mf3dre",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Outline from the list, 1.6 thick, all parts on the upper side.", "Hidden: only needed for an exploded or cut view."],
+   "unknown": ["colour under the case edge: the photos show one board only"],
+   "used_for": ["pcb"]
+  },
+  {
+   "id": "chip_main",
+   "name": "Main chip ATmega32U4",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.0, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "TQFP-44 body"},
+    "d": {"v": 10.0, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "TQFP-44 body"},
+    "h": {"v": 1.1, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "look": {"type": "chip"},
+   "material": "black epoxy, tinned legs",
+   "colour": "#18181a",
+   "finish": "matt, hidden inside the case",
+   "detail": ["Runs the unit and the USB port."],
+   "references": [
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "place, size and type",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/img/front.png",
+     "shows": "photo of the real board",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "SCHEMATIC",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/re-mf3d-schematic.pdf",
+     "shows": "what it does",
+     "found_on": "https://github.com/Zokhoi/mf3dre",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Plain block on the board, one. Only needed for an exploded view."],
+   "used_for": ["chip_main"]
+  },
+  {
+   "id": "chip_led_driver",
+   "name": "LED driver TLC59461",
+   "kind": "other",
+   "count": 3,
+   "size": {
+    "w": {"v": 9.7, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "HTSSOP-28 body"},
+    "d": {"v": 4.4, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "HTSSOP-28 body"},
+    "h": {"v": 1.1, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "look": {"type": "chip"},
+   "material": "black epoxy, tinned legs",
+   "colour": "#18181a",
+   "finish": "matt, hidden inside the case",
+   "detail": ["Drives the RGB LEDs."],
+   "references": [
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "place, size and type",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/img/front.png",
+     "shows": "photo of the real board",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "SCHEMATIC",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/re-mf3d-schematic.pdf",
+     "shows": "what it does",
+     "found_on": "https://github.com/Zokhoi/mf3dre",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Plain block on the board, three. Only needed for an exploded view."],
+   "used_for": ["chip_led_driver_1", "chip_led_driver_2", "chip_led_driver_3"]
+  },
+  {
+   "id": "chip_key_reader",
+   "name": "Key reader 74HC165",
+   "kind": "other",
+   "count": 3,
+   "size": {
+    "w": {"v": 5.0, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "TSSOP-16 body"},
+    "d": {"v": 4.4, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "TSSOP-16 body"},
+    "h": {"v": 1.1, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "look": {"type": "chip"},
+   "material": "black epoxy, tinned legs",
+   "colour": "#18181a",
+   "finish": "matt, hidden inside the case",
+   "detail": ["Reads the buttons."],
+   "references": [
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "place, size and type",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/img/front.png",
+     "shows": "photo of the real board",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "SCHEMATIC",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/re-mf3d-schematic.pdf",
+     "shows": "what it does",
+     "found_on": "https://github.com/Zokhoi/mf3dre",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Plain block on the board, three. Only needed for an exploded view."],
+   "used_for": ["chip_key_reader_1", "chip_key_reader_2", "chip_key_reader_3"]
+  },
+  {
+   "id": "chip_gyro",
+   "name": "Turn sensor ITG-3200",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 4.0, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "QFN-24 body"},
+    "d": {"v": 4.0, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "QFN-24 body"},
+    "h": {"v": 0.9, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "look": {"type": "chip"},
+   "material": "black epoxy, tinned legs",
+   "colour": "#18181a",
+   "finish": "matt, hidden inside the case",
+   "detail": ["Feels turning."],
+   "references": [
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "place, size and type",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/img/front.png",
+     "shows": "photo of the real board",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "SCHEMATIC",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/re-mf3d-schematic.pdf",
+     "shows": "what it does",
+     "found_on": "https://github.com/Zokhoi/mf3dre",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Plain block on the board, one. Only needed for an exploded view."],
+   "used_for": ["chip_gyro"]
+  },
+  {
+   "id": "chip_motion",
+   "name": "Tilt sensor MMA8453Q",
+   "kind": "other",
+   "count": 2,
+   "size": {
+    "w": {"v": 3.0, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "QFN-16 body; a second chip of the same size is the compass"},
+    "d": {"v": 3.0, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "QFN-16 body; a second chip of the same size is the compass"},
+    "h": {"v": 0.9, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "look": {"type": "chip"},
+   "material": "black epoxy, tinned legs",
+   "colour": "#18181a",
+   "finish": "matt, hidden inside the case",
+   "detail": ["Feels tilting."],
+   "references": [
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "place, size and type",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/img/front.png",
+     "shows": "photo of the real board",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "SCHEMATIC",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/re-mf3d-schematic.pdf",
+     "shows": "what it does",
+     "found_on": "https://github.com/Zokhoi/mf3dre",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Plain block on the board, two. Only needed for an exploded view."],
+   "used_for": ["chip_tilt", "chip_compass"]
+  },
+  {
+   "id": "chip_crystal",
+   "name": "16 MHz crystal",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.4, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "HC49 body"},
+    "d": {"v": 4.7, "c": "3p", "src": "KICAD", "tol": 0.1, "how": "HC49 body"},
+    "h": {"v": 4.0, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "look": {"type": "chip"},
+   "material": "black epoxy, tinned legs",
+   "colour": "#c8c8c4",
+   "finish": "matt, hidden inside the case",
+   "detail": ["Clock of the main chip."],
+   "references": [
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "place, size and type",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/img/front.png",
+     "shows": "photo of the real board",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "SCHEMATIC",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/re-mf3d-schematic.pdf",
+     "shows": "what it does",
+     "found_on": "https://github.com/Zokhoi/mf3dre",
+     "pdf_page": 1
+    }
+   ],
+   "build": ["Plain block on the board, one. Only needed for an exploded view."],
+   "used_for": ["chip_crystal"]
+  },
+  {
+   "id": "screw_m3",
+   "name": "Screw M3 for the circuit board",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 5.6, "c": "pub", "src": "std:screw_pan_phillips_iso7045", "tol": 0.3, "how": "pan head, largest"},
+    "h": {"v": 2.4, "c": "pub", "src": "std:screw_pan_phillips_iso7045", "tol": 0.2, "how": "pan head"}
+   },
+   "dims": {
+    "hole_in_board": {"v": 3.2, "c": "3p", "src": "KICAD", "tol": 0.2, "how": "clearance hole for M3"},
+    "length": {"v": 8.0, "c": "est", "src": null, "tol": 3, "how": "through a 1.6 mm board into the case"}
+   },
+   "profile": {
+    "kind": "pan head with a thread under it",
+    "base": "underside of the head",
+    "c": "est",
+    "src": "KICAD",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[0, 0], [2.8, 0], [2.8, 0.7], [2.45, 1.5], [1.5, 2.2], [0, 2.4]]},
+     {"box": [3.0, 0.5, 2], "at": [0, 0, 1.0], "cut": true},
+     {"box": [0.5, 3.0, 2], "at": [0, 0, 1.0], "cut": true},
+     {"cyl": [2.9, 8], "at": [0, 0, -8]}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, zinc plated (est)",
+   "colour": "#b9bbbd",
+   "finish": "bright, hidden",
+   "references": [
+    {
+     "source": "KICAD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/PCB/re-mf3d.kicad_pcb",
+     "shows": "four holes of 3.2 mm",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    },
+    {
+     "source": "BOARD",
+     "url": "https://raw.githubusercontent.com/Zokhoi/mf3dre/master/img/front.png",
+     "shows": "the holes on the real board",
+     "found_on": "https://github.com/Zokhoi/mf3dre"
+    }
+   ],
+   "build": ["Four in a 60 mm square through the board. Hidden."],
+   "unknown": ["head type and length; whether the case halves are screwed from below as well"],
+   "used_for": ["screw_board_1", "screw_board_2", "screw_board_3", "screw_board_4"]
+  }
+ ]
+}

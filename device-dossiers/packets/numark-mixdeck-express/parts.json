@@ -1,0 +1,3222 @@
+{
+ "schema": "parts/2.0",
+ "id": "numark-mixdeck-express",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "upper_shell",
+   "name": "Upper case half: four walls and the bevelled top edge",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 532.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "body"},
+    "d": {"v": 300.05, "c": "drw", "src": "M6", "tol": 0.2, "how": "body"},
+    "h": {"v": 31.67, "c": "drw", "src": "M5f", "tol": 0.1, "how": "case top line - seam, upper line"}
+   },
+   "dims": {
+    "corner_r": {"v": 10.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "body"},
+    "wall_lean_run": {"v": 0.76, "c": "drw", "src": "M5f", "tol": 0.2, "how": "z 50.76 to 78.43"},
+    "wall_lean_rise": {"v": 27.67, "c": "drw", "src": "M5f", "tol": 0.2, "how": "z 50.76 to 78.43"},
+    "bevel_run": {"v": 4.09, "c": "drw", "src": "M5f", "tol": 0.2, "how": "z 78.43 to 82.43"},
+    "bevel_rise": {"v": 4.0, "c": "drw", "src": "M5f", "tol": 0.2, "how": "z 78.43 to 82.43"},
+    "face_corner_r": {"v": 5.15, "c": "drw", "src": "M6", "tol": 0.2, "how": "face"},
+    "disc_bay_w": {"v": 170.21, "c": "drw", "src": "M5f", "tol": 0.2, "how": "L.disc.frame.w"},
+    "disc_bay_h": {"v": 32.97, "c": "drw", "src": "M5f", "tol": 0.2, "how": "L.disc.frame.h"},
+    "disc_bay_corner_r": {"v": 8.0, "c": "drw", "src": "M5f", "tol": 0.2, "how": "disc.frame"},
+    "wall_thickness": {"v": 2.5, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded case"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from the joint line; the walls lean in by .76 mm, then a 45 degree bevel leads to the top face",
+    "c": "drw",
+    "src": "M5f+M6",
+    "tol": 0.2,
+    "base": "joint line, 50.76 mm above the desk",
+    "solids": [
+     {"inset": [[0, 0], [0.76, 27.67], [4.85, 31.67]], "w": 532, "d": 300.05, "r": 10},
+     {"box": [522.3, 290.35, 4], "r": 5.15, "at": [0, 0, 29.67], "cut": true},
+     {"box": [170.21, 32.97, 17], "r": 8, "at": [-163.0, 134.0, -0.305], "axis": [0, 1, 0], "cut": true},
+     {"box": [170.21, 32.97, 17], "r": 8, "at": [163.03, 134.0, -0.305], "axis": [0, 1, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1a1a1c",
+   "finish": "satin black paint, fine grain; the bevel catches a bright line",
+   "detail": [
+    "One moulding with the black top face: no joint between bevel and face (top_cover is that face).",
+    "Vertical corners r 10; the bevel narrows to r 5.2 at the face.",
+    "The joint to the lower half is a dark line .3 mm high at z 50.46 to 50.76, all round; in the disc bays it runs into the bay frame.",
+    "Maker lettering stands on the middle of the front and the rear wall and on both ends: leave blank."
+   ],
+   "references": [
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "outline of the front",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "outline and bevel from above",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "TEASET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Teaset_Numark_Mixdeck_Express_14.jpg",
+     "shows": "left end and front corner",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express"
+    },
+    {
+     "source": "D2",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail2_3000x1875_web.jpg",
+     "shows": "front right corner, bevel and joint line, 3000 px",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    },
+    {
+     "source": "JOGW",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Jogwheel_Numark_Mixdeck_Express_25-2048x1204.jpg",
+     "shows": "right end",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    }
+   ],
+   "build": [
+    "Rounded box from the inset profile, walls leaning in, bevel on top.",
+    "Cut the two disc bays through the front wall.",
+    "Join the black top face without a visible line."
+   ],
+   "unknown": ["wall thickness and ribs inside"],
+   "used_for": ["case.upper"]
+  },
+  {
+   "id": "lower_shell",
+   "name": "Lower case half with the underside, both socket bays and the two hand grips",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 532.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "body"},
+    "d": {"v": 300.05, "c": "drw", "src": "M6", "tol": 0.2, "how": "body"},
+    "h": {"v": 47.95, "c": "drw", "src": "M5f", "tol": 0.2, "how": "z 2.5 to 50.455"}
+   },
+   "dims": {
+    "corner_r": {"v": 10.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "body"},
+    "bottom_flat_w": {"v": 516.0, "c": "drw", "src": "M5f", "tol": 0.2, "how": "case outline at z 2.5"},
+    "bottom_flat_d": {"v": 284.05, "c": "photo", "src": "UNDER", "tol": 1.2, "how": "same 8 mm bevel at front and rear as at the ends; checked with the solved photo"},
+    "edge_bevel_run": {"v": 7.06, "c": "drw", "src": "M5f", "tol": 0.2, "how": "case outline"},
+    "edge_bevel_rise": {"v": 12.36, "c": "drw", "src": "M5f", "tol": 0.2, "how": "case outline"},
+    "front_bay": {
+     "w_at_wall": {"v": 144.38, "c": "drw", "src": "M5f", "tol": 0.2, "how": "bay.edge.w"},
+     "w_at_back": {"v": 123.97, "c": "drw", "src": "M5f", "tol": 0.2, "how": "bay.back.w"},
+     "z_top_at_wall": {"v": 46.14, "c": "drw", "src": "M5f", "tol": 0.2, "how": "bay.edge"},
+     "z_top_at_back": {"v": 44.49, "c": "drw", "src": "M5f", "tol": 0.2, "how": "bay.back"},
+     "depth": {"v": 11.0, "c": "photo", "src": "D1", "tol": 0.4, "how": "front wall to the panel: jacks and knob marks meet the drawing at y 289.0"}
+    },
+    "finger_pocket": {
+     "w": {"v": 139.7, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "at the underside"},
+     "d": {"v": 32.6, "c": "photo", "src": "UNDER", "tol": 1.5, "how": "rear edge y 254.0 to the bay"},
+     "depth": {"v": 6.99, "c": "drw", "src": "M5f", "tol": 0.2, "how": "z 2.5 to 9.49"},
+     "corner_r": {"v": 3.5, "c": "photo", "src": "UNDER", "tol": 0.8}
+    },
+    "rear_bay": {
+     "w_at_wall": {"v": 353.55, "c": "drw", "src": "M5r", "tol": 0.2, "how": "bay.edge.w"},
+     "w_at_back": {"v": 331.21, "c": "drw", "src": "M5r", "tol": 0.2, "how": "bay.back.w"},
+     "z_top_at_wall": {"v": 44.27, "c": "drw", "src": "M5r", "tol": 0.2, "how": "bay.edge"},
+     "z_top_at_back": {"v": 42.5, "c": "drw", "src": "M5r", "tol": 0.3, "how": "line above the screws"},
+     "depth": {"v": 16.8, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "rear wall to the socket panel"}
+    },
+    "hand_grip": {
+     "y0_at_bottom": {"v": 69.0, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "outer corner, both ends alike"},
+     "y1_at_bottom": {"v": 231.7, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "outer corner, both ends alike"},
+     "inner_y0": {"v": 81.0, "c": "photo", "src": "UNDER", "tol": 1.0},
+     "inner_y1": {"v": 219.25, "c": "photo", "src": "UNDER", "tol": 1.0},
+     "reach_at_bottom": {"v": 24.0, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "from the end of the unit, 24.1 and 24.0"},
+     "z_top_at_wall": {"v": 33.3, "c": "photo", "src": "D2+REN", "tol": 0.5, "how": "upper edge on the right end wall laid flat through two solved cameras"},
+     "end_faces_deg": {"v": 45.0, "c": "photo", "src": "UNDER", "tol": 3, "how": "lean of the two end faces"},
+     "hole_dia": {"v": 5.0, "c": "photo", "src": "UNDER", "tol": 1.2, "how": "small dark hole in the slanting face"},
+     "hole_y": {"v": 159.9, "c": "photo", "src": "UNDER", "tol": 1.0}
+    },
+    "screw_well_dia": {"v": 10.7, "c": "photo", "src": "UNDER", "tol": 0.4, "how": "mean of four"},
+    "screw_well_depth": {"v": 20.0, "c": "est", "src": null, "tol": 8, "how": "black in the photo"},
+    "vent_slot_w": {"v": 1.7, "c": "photo", "src": "UNDER", "tol": 0.4},
+    "vent_slot_len": {"v": 26.9, "c": "photo", "src": "UNDER", "tol": 1.0},
+    "vent_slot_pitch": {"v": 6.96, "c": "photo", "src": "UNDER", "tol": 0.15, "how": "mean of six"},
+    "vent_slots": {"v": 12.0, "c": "photo", "src": "UNDER", "tol": 0, "how": "counted"},
+    "wall_thickness": {"v": 2.5, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded case"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from the flat underside, 2.5 mm above the desk; x from the middle, y toward the player",
+    "c": "photo",
+    "src": "UNDER+M5f+M5r",
+    "tol": 0.8,
+    "solids": [
+     {"inset": [[8.0, 0], [0.94, 12.36], [0, 47.955]], "w": 532, "d": 300.05, "r": 10},
+     {"box": [170.21, 32.97, 17], "r": 8, "at": [-163.0, 134.0, 47.955], "axis": [0, 1, 0], "cut": true},
+     {"box": [170.21, 32.97, 17], "r": 8, "at": [163.03, 134.0, 47.955], "axis": [0, 1, 0], "cut": true},
+     {
+      "side": [[137.875, -1], [137.875, 41.99], [151.475, 43.83], [151.475, -1]],
+      "w": 160,
+      "within": {"xy": [[-73.38, 151.475], [-61.97, 137.875], [62.0, 137.875], [73.4, 151.475]], "h": 60, "at": [0, 0, -2]},
+      "cut": true
+     },
+     {"box": [22, 26, 9], "at": [73.22, 141.375, 6.2], "axis": [-0.578, 0.568, -0.586], "cut": true},
+     {"box": [22, 26, 9], "at": [-73.18, 141.375, 6.2], "axis": [0.578, 0.568, -0.586], "cut": true},
+     {
+      "pts": [[-69.8, 0], [-63.4, 6.99], [63.5, 6.99], [69.9, 0], [70.4, -1], [-70.3, -1]],
+      "d": 42,
+      "at": [0, 125.175, 0],
+      "within": {"box": [139.8, 42, 20], "r": 3.5, "at": [0, 125.175, -2]},
+      "cut": true
+     },
+     {
+      "side": [[-151.525, -1], [-151.525, 41.77], [-132.225, 40.0], [-132.225, -1]],
+      "w": 370,
+      "within": {"xy": [[-177.72, -151.525], [-164.9, -132.225], [164.99, -132.225], [177.83, -151.525]], "h": 60, "at": [0, 0, -2]},
+      "cut": true
+     },
+     {"inset": [[11.95, 0], [0, 12.1], [0, 32]], "w": 162.1, "d": 93, "r": 3, "at": [-253.95, 0.12, 15.4], "axis": [-0.79, 0, -0.613], "cut": true},
+     {"inset": [[11.95, 0], [0, 12.1], [0, 32]], "w": 162.1, "d": 93, "r": 3, "at": [253.95, 0.12, 15.4], "axis": [0.79, 0, -0.613], "cut": true},
+     {"cyl": [10.7, 21], "at": [-246.2, -116.625, -1], "cut": true},
+     {"cyl": [10.7, 21], "at": [246.2, -116.625, -1], "cut": true},
+     {"cyl": [10.7, 21], "at": [-103.5, -74.925, -1], "cut": true},
+     {"cyl": [10.7, 21], "at": [186.4, -65.525, -1], "cut": true},
+     {"cyl": [10.7, 21], "at": [-19.6, 9.075, -1], "cut": true},
+     {"cyl": [10.7, 21], "at": [-248.9, 103.575, -1], "cut": true},
+     {"cyl": [10.7, 21], "at": [249.0, 103.575, -1], "cut": true},
+     {"box": [1.7, 6.8, 7], "r": 0.84, "at": [-180.3, 90.875, -1], "cut": true},
+     {"box": [1.7, 6.8, 7], "r": 0.84, "at": [180.34, 90.875, -1], "cut": true},
+     {"box": [1.7, 11.9, 7], "r": 0.84, "at": [-173.3, 93.425, -1], "cut": true},
+     {"box": [1.7, 11.9, 7], "r": 0.84, "at": [173.34, 93.425, -1], "cut": true},
+     {"box": [1.7, 26.9, 7], "r": 0.84, "at": [-166.4, 100.925, -1], "cut": true},
+     {"box": [1.7, 26.9, 7], "r": 0.84, "at": [166.44, 100.925, -1], "cut": true},
+     {"box": [1.7, 26.9, 7], "r": 0.84, "at": [-159.5, 100.925, -1], "cut": true},
+     {"box": [1.7, 26.9, 7], "r": 0.84, "at": [159.54, 100.925, -1], "cut": true},
+     {"box": [1.7, 26.9, 7], "r": 0.84, "at": [-152.5, 100.925, -1], "cut": true},
+     {"box": [1.7, 26.9, 7], "r": 0.84, "at": [152.54, 100.925, -1], "cut": true},
+     {"box": [1.7, 26.9, 7], "r": 0.84, "at": [-145.5, 100.925, -1], "cut": true},
+     {"box": [1.7, 26.9, 7], "r": 0.84, "at": [145.54, 100.925, -1], "cut": true},
+     {"cyl": [5.0, 9], "at": [-245.2, 9.875, 3.1], "axis": [0.79, 0, 0.613], "cut": true},
+     {"cyl": [5.0, 9], "at": [245.2, 9.875, 3.1], "axis": [-0.79, 0, 0.613], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1a1a1c",
+   "finish": "satin black on the walls, a little rougher below",
+   "detail": [
+    "One moulding: walls and underside have no joint between them.",
+    "Each end is cut away between the feet: a slanting face runs from the wall at z 33.3 down to the underside 24 mm further in, its two ends lean 45 degrees. A small round hole sits in that face near the underside at y 160.",
+    "Behind the front panel a shallow pocket in the underside makes room for fingers at the microphone knobs.",
+    "Below z 14.9 the flanks of the front bay flare out by 5.6 mm on each side.",
+    "Two groups of six slots stand beside the front feet; the two outer slots of each group are cut short by the foot.",
+    "White print in the middle of the underside: see the prints of face bottom."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/37ea42ac-bd48-4879-a2f5-4ee09a01f131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "whole underside",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "front bay, pocket, bevels",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "rear bay",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "TEASET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Teaset_Numark_Mixdeck_Express_14.jpg",
+     "shows": "left end with its cut-away",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express"
+    },
+    {
+     "source": "JOGW",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Jogwheel_Numark_Mixdeck_Express_25-2048x1204.jpg",
+     "shows": "right end with its cut-away",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "D2",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail2_3000x1875_web.jpg",
+     "shows": "cut-away of the right end, 3000 px",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    }
+   ],
+   "build": [
+    "Rounded box from the inset profile.",
+    "Cut the disc bays, the front bay, the finger pocket and the rear bay.",
+    "Cut the two hand grips with the 45 degree end faces.",
+    "Cut seven screw wells and twelve vent slots; close them with black."
+   ],
+   "unknown": ["ribs inside", "depth of the screw wells", "what the small hole in each hand grip is for"],
+   "used_for": ["case.lower"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top face, black (part of the upper case half)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 522.3, "c": "drw", "src": "M6", "tol": 0.2, "how": "face.w"},
+    "d": {"v": 290.35, "c": "drw", "src": "M6", "tol": 0.2, "how": "face.h"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded cover"}
+   },
+   "dims": {"corner_r": {"v": 5.15, "c": "drw", "src": "M6", "tol": 0.2, "how": "face"}},
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#151516",
+   "finish": "satin black, white and grey print",
+   "detail": [
+    "Same moulding as the upper case half: no joint at the bevel.",
+    "Openings: see dims of the pieces that stand in them.",
+    "Halftone patches of white dots fill the gaps between PROG, MODE, TIME and the folder key, between the loop keys and between CUE and PLAY (2011 version only; the 2016 version has thin lines there)."
+   ],
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "outline, openings and print",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "U_OFF",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/1d33a0ef-8b9c-4bc6-b192-25d72c120b08?rule=ecg_mp_eps$_87.jpg",
+     "shows": "real unit from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "JOGW",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Jogwheel_Numark_Mixdeck_Express_25-2048x1204.jpg",
+     "shows": "right deck",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "SERA",
+     "url": "https://m.cdn.sera.to/v3/hardware/numark/mixdeck-express/gallery/top-down-flat/numark-mixdeck-express-top-down-flat-xl.jpg",
+     "shows": "2011 version from straight above",
+     "found_on": "https://serato.com/dj/hardware/numark-mixdeck-express"
+    }
+   ],
+   "build": ["Flat plate, one opening for every control from assembly.json.", "White print from the list of prints."],
+   "unknown": ["true thickness"],
+   "used_for": ["top.cover"]
+  },
+  {
+   "id": "mixer_cover",
+   "name": "Mixer cover plate, silver",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 120.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "panel.w"},
+    "d": {"v": 285.1, "c": "drw", "src": "M6", "tol": 0.2, "how": "panel.h"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.7, "how": "edge not visible"}
+   },
+   "dims": {
+    "corner_r": {"v": 5.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "panel"},
+    "edge_bevel": {"v": 0.5, "c": "drw", "src": "M6", "tol": 0.2, "how": "panel to panel.in"},
+    "gap_w": {"v": 0.25, "c": "est", "src": null, "tol": 0.15, "how": "fine dark line round the plate"}
+   },
+   "look": {"type": "plate"},
+   "material": "painted sheet or moulding (est)",
+   "colour": "#a9aaab",
+   "finish": "silver metallic paint, fine sparkle, black print",
+   "detail": ["Lies flush in the black top face; its edge shows a fine bright bevel and a dark joint line.", "Black print; the 2016 version is black with white print."],
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "outline and openings",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "MIXS",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Mixersektion_Numark_Mixdeck_Express_24-2048x1204.jpg",
+     "shows": "whole mixer",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "POTS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Pots_Numark_Mixdeck_Express_31-2048x1204.jpg",
+     "shows": "upper left corner of the plate close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "U_MIX",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/692fe603-b69d-4992-9681-04ec55e2a3c4?rule=ecg_mp_eps$_87.jpg",
+     "shows": "from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Flat plate with .5 mm bevel, let flush into the top face.", "Openings for knobs, switches, faders and lamps."],
+   "unknown": ["true thickness and material"],
+   "used_for": ["mixer.cover"]
+  },
+  {
+   "id": "crossfader_cover",
+   "name": "Crossfader cover plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 105.0, "c": "photo", "src": "ORTHO", "tol": 0.5, "how": "outer edge"},
+    "d": {"v": 22.2, "c": "photo", "src": "ORTHO", "tol": 0.5, "how": "outer edge"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.7, "how": "edge not visible"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.0, "c": "photo", "src": "ORTHO", "tol": 0.5},
+    "gap_w": {"v": 0.6, "c": "photo", "src": "FADERS+U_MIX", "tol": 0.3, "how": "dark joint line round the plate"}
+   },
+   "look": {"type": "plate"},
+   "material": "as the mixer plate",
+   "colour": "#a9aaab",
+   "finish": "silver metallic paint, black print",
+   "detail": [
+    "Flush with the mixer plate, a dark joint line runs round it.",
+    "Four black screws with cross recess hold it: two on each side of the slot.",
+    "Take it off to change the crossfader (user guide p.6)."
+   ],
+   "references": [
+    {
+     "source": "ORTHO",
+     "url": "https://www.numark.com/images/product_large/MixdeckExpress_ortho-web.jpg",
+     "shows": "place and size",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    },
+    {
+     "source": "FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Faders-2048x1204.jpg",
+     "shows": "left half close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "U_MIX",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/692fe603-b69d-4992-9681-04ec55e2a3c4?rule=ecg_mp_eps$_87.jpg",
+     "shows": "whole plate with four screws",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Flat plate with its slot and four countersunk holes."],
+   "unknown": ["true thickness"],
+   "used_for": ["mixer.crossfader_cover"]
+  },
+  {
+   "id": "mic_panel",
+   "name": "Front panel with microphone knobs and jacks",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 120.26, "c": "drw", "src": "M5f", "tol": 0.2, "how": "micpanel.w"},
+    "hgt": {"v": 28.02, "c": "drw", "src": "M5f", "tol": 0.2, "how": "micpanel.h"},
+    "protrude": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "usual sheet"}
+   },
+   "dims": {
+    "sunk_behind_front_wall": {"v": 11.0, "c": "photo", "src": "D1", "tol": 0.4, "how": "front wall y 300.05 to y 289.0"},
+    "corner_r": {"v": 0.8, "c": "drw", "src": "M5f", "tol": 0.3, "how": "micpanel"}
+   },
+   "look": {"type": "panel"},
+   "material": "painted steel sheet (est)",
+   "colour": "#1c1c1e",
+   "finish": "satin black, fine grain, white print",
+   "detail": ["Lies back in the front bay.", "White print: GAIN, BASS, TREBLE, MIC joined by a line; headphone sign with a bracket over both headphone jacks."],
+   "references": [
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "outline and print",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "D1",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail1_3000x1875_web.jpg",
+     "shows": "close-up",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    },
+    {
+     "source": "U_FRONT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/be666336-83d3-4bd1-8445-862913e2118a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "real 2011 unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Flat sheet, 11 mm behind the front wall."],
+   "unknown": ["thickness"],
+   "used_for": ["front.panel"]
+  },
+  {
+   "id": "rear_panel",
+   "name": "Rear panel with all sockets",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 324.22, "c": "drw", "src": "M5r", "tol": 0.2, "how": "panel.w"},
+    "hgt": {"v": 37.51, "c": "drw", "src": "M5r", "tol": 0.2, "how": "panel.h"},
+    "protrude": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "usual steel sheet"}
+   },
+   "dims": {
+    "sunk_behind_rear_wall": {"v": 16.8, "c": "photo", "src": "UNDER", "tol": 1.0, "how": "step of the bay on the underside"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "M5r", "tol": 0.4, "how": "panel"}
+   },
+   "look": {"type": "panel"},
+   "material": "painted steel sheet (est)",
+   "colour": "#1b1b1d",
+   "finish": "black powder coat, fine grain, white print",
+   "detail": ["Lies back in the rear bay; the case overhangs it from above.", "Reaches down to the underside."],
+   "references": [
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "outline, sockets and print",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "U_REAR1",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e538fa25-50de-4cc9-8652-ccf1cb85f36d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "left half as seen from behind",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "U_REAR2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/8711b444-1e56-4a1c-9c22-9dfaca7e7b45?rule=ecg_mp_eps$_87.jpg",
+     "shows": "XLR half",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://www.numark.com/images/product_large/MixdeckExpress_black_rear_1200x750_web.jpg",
+     "shows": "straight rear view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    }
+   ],
+   "build": ["Flat sheet with the socket openings."],
+   "unknown": ["thickness"],
+   "used_for": ["rear.panel"]
+  },
+  {
+   "id": "disc_bezel",
+   "name": "Disc slot frame",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 170.21, "c": "drw", "src": "M5f", "tol": 0.2, "how": "L.disc.frame.w"},
+    "hgt": {"v": 32.97, "c": "drw", "src": "M5f", "tol": 0.2, "how": "L.disc.frame.h"},
+    "protrude": {"v": 15.75, "c": "photo", "src": "D2", "tol": 1.0, "how": "built depth; the visible floor lies 4 mm behind the wall"}
+   },
+   "dims": {
+    "rim_w": {"v": 1.7, "c": "drw", "src": "M5f", "tol": 0.2, "how": "frame to edge"},
+    "funnel_edge_w": {"v": 166.8, "c": "drw", "src": "M5f", "tol": 0.2, "how": "L.disc.edge.w"},
+    "funnel_edge_h": {"v": 29.45, "c": "drw", "src": "M5f", "tol": 0.2, "how": "L.disc.edge.h"},
+    "floor_w": {"v": 160.01, "c": "drw", "src": "M5f", "tol": 0.2, "how": "L.disc.panel.w"},
+    "floor_h": {"v": 22.97, "c": "drw", "src": "M5f", "tol": 0.2, "how": "L.disc.panel.h"},
+    "floor_depth": {"v": 4.0, "c": "photo", "src": "D2+REN", "tol": 0.4, "how": "the floor meets the drawing at y 296.0"},
+    "mouth_w": {"v": 130.0, "c": "drw", "src": "M5f", "tol": 0.2, "how": "L.disc.mouth.w"},
+    "mouth_h": {"v": 8.99, "c": "drw", "src": "M5f", "tol": 0.2, "how": "L.disc.mouth.h"},
+    "mouth_corner_r": {"v": 3.5, "c": "drw", "src": "M5f", "tol": 0.2, "how": "disc.mouth"},
+    "slit_w": {"v": 125.0, "c": "drw", "src": "M5f", "tol": 0.2, "how": "L.disc.slit.w"},
+    "slit_h": {"v": 3.99, "c": "drw", "src": "M5f", "tol": 0.2, "how": "L.disc.slit.h"},
+    "slit_depth": {"v": 5.2, "c": "photo", "src": "REN", "tol": 0.8, "how": "slit lies about 1.2 mm behind the floor"},
+    "corner_r": {"v": 8.0, "c": "drw", "src": "M5f", "tol": 0.2, "how": "disc.frame"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "x across, y down the wall, height out of the wall; base 15.75 mm behind the front wall",
+    "c": "drw",
+    "src": "M5f+D2",
+    "tol": 0.4,
+    "solids": [
+     {"inset": [[0.15, 0], [0.15, 15.3], [0.6, 15.75]], "w": 170.21, "d": 32.97, "r": 8},
+     {"inset": [[3.4, 12.0], [0, 15.6], [0, 18]], "w": 166.8, "d": 29.45, "r": 6.6, "cut": true},
+     {"box": [130.0, 8.99, 6], "r": 3.5, "at": [0, 0, 10.8], "cut": true},
+     {"box": [125.0, 3.99, 10], "r": 1.0, "at": [0, 0, 1.0], "cut": true}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "ABS (est)",
+   "colour": "#0b0b0c",
+   "finish": "gloss black",
+   "detail": [
+    "A shallow funnel leads to a flat floor 4 mm behind the wall; the long rounded mouth sits in the middle of it.",
+    "The joint line of the case meets the frame half way up on both sides.",
+    "Discs go in 50.45 mm above the desk."
+   ],
+   "references": [
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "frame, floor, mouth and slit",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "D2",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail2_3000x1875_web.jpg",
+     "shows": "right slot with a disc in it, 3000 px",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    },
+    {
+     "source": "U_FRONT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/be666336-83d3-4bd1-8445-862913e2118a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "both slots",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "JOGW",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Jogwheel_Numark_Mixdeck_Express_25-2048x1204.jpg",
+     "shows": "right slot, 2011 unit",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    }
+   ],
+   "build": ["Rounded frame with a sloping funnel.", "Cut the mouth and the slit; close the slit with the felt lips."],
+   "unknown": ["shape behind the slit"],
+   "used_for": ["L.disc_bezel", "R.disc_bezel"]
+  },
+  {
+   "id": "felt_lip",
+   "name": "Felt lips of the disc slot",
+   "kind": "strip",
+   "count": 2,
+   "size": {
+    "w": {"v": 124.9, "c": "drw", "src": "M5f", "tol": 0.2, "how": "L.disc.lip.w"},
+    "hgt": {"v": 3.9, "c": "drw", "src": "M5f", "tol": 0.2, "how": "slit"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "thin felt"}
+   },
+   "dims": {"gap_h": {"v": 0.1, "c": "drw", "src": "M5f", "tol": 0.05, "how": "disc.lip"}},
+   "profile": {
+    "kind": "solids",
+    "what": "an upper and a lower strip with a hairline between them",
+    "c": "drw",
+    "src": "M5f",
+    "tol": 0.2,
+    "solids": [{"box": [124.9, 1.6, 0.6], "at": [0, 0.85, 0]}, {"box": [124.9, 2.2, 0.6], "at": [0, -1.15, 0]}]
+   },
+   "look": {"type": "strip"},
+   "material": "felt",
+   "colour": "#050505",
+   "finish": "matt fibre",
+   "detail": ["Two strips of black felt meet in a line .35 mm above the middle; the disc pushes them apart."],
+   "references": [
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "line across the slit",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "D2",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail2_3000x1875_web.jpg",
+     "shows": "dark lips above and below the disc",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    },
+    {
+     "source": "U_FRONT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/be666336-83d3-4bd1-8445-862913e2118a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "both slots",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Two flat strips; displace the edge with fibre noise."],
+   "unknown": ["true thickness of the felt"],
+   "used_for": ["L.felt_lip", "R.felt_lip"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {"dia": {"v": 25.0, "c": "drw", "src": "M5f", "tol": 0.2, "how": "foot0.w"}, "h": {"v": 2.5, "c": "drw", "src": "M5f", "tol": 0.1, "how": "foot0"}},
+   "dims": {"edge_round": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "edge of the sole"}},
+   "profile": {"kind": "revolve", "rz": [[12.0, 0], [12.5, 0.4], [12.5, 2.5]], "base": "desk", "c": "drw", "src": "M5f", "tol": 0.2},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#26272a",
+   "finish": "matt dark grey",
+   "detail": ["Flat round pad, glued on."],
+   "references": [
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "width and height",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/37ea42ac-bd48-4879-a2f5-4ee09a01f131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "four feet from below",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Low disc with a small round edge."],
+   "used_for": ["foot.rear_left", "foot.rear_right", "foot.front_left", "foot.front_right"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw, deep in its well",
+   "kind": "screw",
+   "count": 7,
+   "size": {
+    "dia": {"v": 6.0, "c": "est", "src": null, "tol": 1.0, "how": "as the other black screws of the unit"},
+    "h": {"v": 2.1, "c": "est", "src": null, "tol": 0.5, "how": "as the other black screws"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "pan head with cross recess, height from its seat",
+    "c": "est",
+    "src": "POTS",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [3.0, 0], [3.0, 0.945], [2.16, 1.785], [0, 2.1]]},
+     {"box": [3.36, 0.78, 2.1], "at": [0, 0, 0.945], "cut": true},
+     {"box": [0.78, 3.36, 2.1], "at": [0, 0, 0.945], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#101011",
+   "finish": "black",
+   "detail": ["Seven screws from below join the two halves."],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/37ea42ac-bd48-4879-a2f5-4ee09a01f131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "seven wells",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "head of the same family above the front panel",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    }
+   ],
+   "build": ["Pan head with cross recess at the end of the well."],
+   "unknown": ["thread and length", "how deep the head sits"],
+   "used_for": [
+    "bottom.screw_rear_left",
+    "bottom.screw_rear_right",
+    "bottom.screw_inner_left",
+    "bottom.screw_inner_right",
+    "bottom.screw_middle",
+    "bottom.screw_front_left",
+    "bottom.screw_front_right"
+   ]
+  },
+  {
+   "id": "bay_screw",
+   "name": "Screw in the ceiling of the front and the rear bay",
+   "kind": "screw",
+   "count": 5,
+   "size": {"dia": {"v": 6.0, "c": "drw", "src": "M5f", "tol": 0.2, "how": "bayscrew0.w"}, "h": {"v": 2.15, "c": "drw", "src": "M5f", "tol": 0.2, "how": "bayscrew0.h"}},
+   "profile": {
+    "kind": "solids",
+    "what": "pan head with cross recess, height from its seat",
+    "c": "est",
+    "src": "POTS",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [3.0, 0], [3.0, 0.968], [2.16, 1.827], [0, 2.15]]},
+     {"box": [3.36, 0.78, 2.15], "at": [0, 0, 0.968], "cut": true},
+     {"box": [0.78, 3.36, 2.15], "at": [0, 0, 0.968], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#101011",
+   "finish": "black",
+   "detail": ["The head hangs down from the ceiling of the bay."],
+   "references": [
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "two above the front panel",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "three above the rear panel",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/37ea42ac-bd48-4879-a2f5-4ee09a01f131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "both front ones seen from below",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Pan head with cross recess, pointing down."],
+   "unknown": ["thread and length"],
+   "used_for": ["front.bay_screw_1", "front.bay_screw_2", "rear.bay_screw_1", "rear.bay_screw_2", "rear.bay_screw_3"]
+  },
+  {
+   "id": "panel_screw",
+   "name": "Screw on the rear panel",
+   "kind": "screw",
+   "count": 8,
+   "size": {
+    "dia": {"v": 5.6, "c": "photo", "src": "U_REAR2+U_REAR1", "tol": 0.5, "how": "against the 10.49 mm phono socket beside it"},
+    "h": {"v": 1.9, "c": "est", "src": null, "tol": 0.4, "how": "low round head"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "pan head with cross recess, height from its seat",
+    "c": "est",
+    "src": "POTS",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [2.8, 0], [2.8, 0.855], [2.016, 1.615], [0, 1.9]]},
+     {"box": [3.136, 0.728, 1.9], "at": [0, 0, 0.855], "cut": true},
+     {"box": [0.728, 3.136, 1.9], "at": [0, 0, 0.855], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#141415",
+   "finish": "black",
+   "detail": ["Two at each XLR socket on a slant, two between the phono sockets, two at the mains inlet."],
+   "references": [
+    {
+     "source": "U_REAR2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/8711b444-1e56-4a1c-9c22-9dfaca7e7b45?rule=ecg_mp_eps$_87.jpg",
+     "shows": "at the XLR and phono sockets",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "U_REAR1",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e538fa25-50de-4cc9-8652-ccf1cb85f36d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "at the mains inlet",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://www.numark.com/images/product_large/MixdeckExpress_black_rear_1200x750_web.jpg",
+     "shows": "places",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    }
+   ],
+   "build": ["Pan head with cross recess."],
+   "unknown": ["thread and length"],
+   "used_for": [
+    "rear.screw_xlr_right_upper",
+    "rear.screw_xlr_right_lower",
+    "rear.screw_xlr_left_upper",
+    "rear.screw_xlr_left_lower",
+    "rear.screw_master",
+    "rear.screw_aux",
+    "rear.screw_iec_left",
+    "rear.screw_iec_right"
+   ]
+  },
+  {
+   "id": "crossfader_screw",
+   "name": "Screw of the crossfader plate",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 5.0, "c": "photo", "src": "U_MIX+ORTHO", "tol": 0.5, "how": "against the 3.4 mm slot"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "nearly flush"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "countersunk head, nearly flush",
+    "c": "est",
+    "src": "U_MIX",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [2.5, 0], [2.4, 0.35], [1.6, 0.6], [0, 0.6]]},
+     {"box": [2.8, 0.65, 1], "at": [0, 0, 0.2], "cut": true},
+     {"box": [0.65, 2.8, 1], "at": [0, 0, 0.2], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#2a2a2b",
+   "finish": "black, worn heads show grey",
+   "references": [
+    {
+     "source": "U_MIX",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/692fe603-b69d-4992-9681-04ec55e2a3c4?rule=ecg_mp_eps$_87.jpg",
+     "shows": "four heads from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Faders-2048x1204.jpg",
+     "shows": "two heads close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    }
+   ],
+   "build": ["Low head with cross recess."],
+   "unknown": ["thread and length"],
+   "used_for": ["mixer.crossfader_screw_1", "mixer.crossfader_screw_2", "mixer.crossfader_screw_3", "mixer.crossfader_screw_4"]
+  },
+  {
+   "id": "key_small",
+   "name": "Small black key",
+   "kind": "button",
+   "count": 12,
+   "size": {
+    "w": {"v": 11.96, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.prog.skirt.w"},
+    "d": {"v": 7.96, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.prog.skirt.h"},
+    "h": {"v": 1.53, "c": "drw", "src": "M5r", "tol": 0.2, "how": "top of the PROG row"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.78, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.prog.hole.w"},
+    "opening_d": {"v": 8.78, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.prog.hole.h"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "M6", "tol": 0.3, "how": "L.prog.hole"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "M6", "tol": 0.3, "how": "L.prog.skirt"},
+    "edge_w": {"v": 11.56, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.prog.w"},
+    "edge_d": {"v": 7.56, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.prog.h"},
+    "top_w": {"v": 10.58, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.prog.flat.w"},
+    "top_d": {"v": 6.58, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.prog.flat.h"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M6", "tol": 0.2, "how": "skirt to flat"}
+   },
+   "profile": {
+    "kind": "inset",
+    "what": "rounded key with bevelled top edge, heights from the top face",
+    "c": "drw",
+    "src": "M6+M5f",
+    "tol": 0.2,
+    "inset": [[0, 0], [0, 1.03], [0.2, 1.38], [0.69, 1.53]],
+    "r": 1.0
+   },
+   "look": {"type": "button", "style": "rubber", "hole": {"w": 12.78, "d": 8.78}, "cap_color": "#121213", "legend_color": "#e6e6e4"},
+   "material": "plastic with a printed top",
+   "colour": "#121213",
+   "finish": "satin black, white print",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "PITCHP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Pitch_Numark_Mixdeck_Express_28-2048x1205.jpg",
+     "shows": "SOURCE and % keys very close",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "U_DECKR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/4ecea18f-9a24-4c47-8abb-544274a1756b?rule=ecg_mp_eps$_87.jpg",
+     "shows": "in place",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail3_3000x1875_web.jpg",
+     "shows": "side of the keys, 3000 px",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Opening in the cover .4 mm wider all round."],
+   "used_for": ["L.prog", "L.mode", "L.time", "L.source", "L.folder", "L.range", "R.prog", "R.mode", "R.time", "R.source", "R.folder", "R.range"]
+  },
+  {
+   "id": "key_bend",
+   "name": "PITCH BEND key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 11.96, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.bend_minus.skirt.w"},
+    "d": {"v": 7.95, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.bend_minus.skirt.h"},
+    "h": {"v": 2.03, "c": "drw", "src": "M5f", "tol": 0.15, "how": "left end of the front view"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.78, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.bend_minus.hole.w"},
+    "opening_d": {"v": 8.77, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.bend_minus.hole.h"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "M6", "tol": 0.3, "how": "L.bend_minus.hole"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "M6", "tol": 0.3, "how": "L.bend_minus.skirt"},
+    "edge_w": {"v": 11.56, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.bend_minus.w"},
+    "edge_d": {"v": 7.55, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.bend_minus.h"},
+    "top_w": {"v": 10.58, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.bend_minus.flat.w"},
+    "top_d": {"v": 6.57, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.bend_minus.flat.h"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M6", "tol": 0.2, "how": "skirt to flat"}
+   },
+   "profile": {
+    "kind": "inset",
+    "what": "rounded key with bevelled top edge, heights from the top face",
+    "c": "drw",
+    "src": "M6+M5f",
+    "tol": 0.2,
+    "inset": [[0, 0], [0, 1.53], [0.2, 1.88], [0.69, 2.03]],
+    "r": 1.0
+   },
+   "look": {"type": "button", "style": "rubber", "hole": {"w": 12.78, "d": 8.77}, "cap_color": "#121213", "legend_color": "#e6e6e4"},
+   "material": "plastic with a printed top",
+   "colour": "#121213",
+   "finish": "satin black, white print",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "side view, 2.03 mm high",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "JOGW",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Jogwheel_Numark_Mixdeck_Express_25-2048x1204.jpg",
+     "shows": "both keys close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "D2",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail2_3000x1875_web.jpg",
+     "shows": "both keys, 3000 px",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Opening in the cover .4 mm wider all round."],
+   "used_for": ["L.bend_minus", "L.bend_plus", "R.bend_minus", "R.bend_plus"]
+  },
+  {
+   "id": "key_loop",
+   "name": "Loop key (IN, OUT, RELOOP/STUTTER)",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "w": {"v": 17.48, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.loop_in.skirt.w"},
+    "d": {"v": 7.47, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.loop_in.skirt.h"},
+    "h": {"v": 1.53, "c": "drw", "src": "M5r", "tol": 0.3, "how": "row behind the jog wheel"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.48, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.loop_in.hole.w"},
+    "opening_d": {"v": 8.47, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.loop_in.hole.h"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "M6", "tol": 0.3, "how": "L.loop_in.hole"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "M6", "tol": 0.3, "how": "L.loop_in.skirt"},
+    "edge_w": {"v": 17.08, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.loop_in.w"},
+    "edge_d": {"v": 7.07, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.loop_in.h"},
+    "top_w": {"v": 16.08, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.loop_in.flat.w"},
+    "top_d": {"v": 6.07, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.loop_in.flat.h"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M6", "tol": 0.2, "how": "skirt to flat"}
+   },
+   "profile": {
+    "kind": "inset",
+    "what": "rounded key with bevelled top edge, heights from the top face",
+    "c": "drw",
+    "src": "M6+M5f",
+    "tol": 0.2,
+    "inset": [[0, 0], [0, 1.03], [0.2, 1.38], [0.7, 1.53]],
+    "r": 1.0
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 18.48, "d": 8.47}, "light": "#ff9a1e", "photo_color": "#ff9a1e"},
+   "material": "plastic with a printed top",
+   "colour": "#0e0e0f",
+   "finish": "gloss black print on a translucent body",
+   "detail": ["Unlit, the edge is translucent blue-grey (about #7d8b99) and the lettering dark grey; the colour comes only from the light."],
+   "light": {"colour": "#ff9a1e", "where": "translucent edge and the lettering glow; the printed top stays black"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "JOGW",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Jogwheel_Numark_Mixdeck_Express_25-2048x1204.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "U_DECKR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/4ecea18f-9a24-4c47-8abb-544274a1756b?rule=ecg_mp_eps$_87.jpg",
+     "shows": "lit amber",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail3_3000x1875_web.jpg",
+     "shows": "lit and unlit side by side",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Opening in the cover .4 mm wider all round."],
+   "used_for": ["L.loop_in", "L.loop_out", "L.reloop", "R.loop_in", "R.loop_out", "R.reloop"]
+  },
+  {
+   "id": "key_big",
+   "name": "CUE and PLAY/PAUSE key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 27.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.cue.skirt.w"},
+    "d": {"v": 17.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.cue.skirt.h"},
+    "h": {"v": 1.68, "c": "drw", "src": "M5f", "tol": 0.2, "how": "front view"}
+   },
+   "dims": {
+    "opening_w": {"v": 28.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.cue.hole.w"},
+    "opening_d": {"v": 18.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.cue.hole.h"},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "M6", "tol": 0.3, "how": "L.cue.hole"},
+    "corner_r": {"v": 1.6, "c": "drw", "src": "M6", "tol": 0.3, "how": "L.cue.skirt"},
+    "edge_w": {"v": 26.6, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.cue.w"},
+    "edge_d": {"v": 16.6, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.cue.h"},
+    "top_w": {"v": 25.6, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.cue.flat.w"},
+    "top_d": {"v": 15.6, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.cue.flat.h"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M6", "tol": 0.2, "how": "skirt to flat"}
+   },
+   "profile": {
+    "kind": "inset",
+    "what": "rounded key with bevelled top edge, heights from the top face",
+    "c": "drw",
+    "src": "M6+M5f",
+    "tol": 0.2,
+    "inset": [[0, 0], [0, 1.18], [0.2, 1.53], [0.7, 1.68]],
+    "r": 1.6
+   },
+   "look": {"type": "button", "style": "framed", "hole": {"w": 28.0, "d": 18.0}, "light": "#ff9a1e", "photo_color": "#ff9a1e"},
+   "material": "plastic with a printed top",
+   "colour": "#0e0e0f",
+   "finish": "gloss black print on a translucent body",
+   "detail": [
+    "CUE lights amber, PLAY/PAUSE lights blue (#2a55ff).",
+    "Unlit, the edge is translucent blue-grey (about #7d8b99) and the lettering dark grey; the colour comes only from the light."
+   ],
+   "light": {"colour": "#ff9a1e", "where": "translucent edge and the lettering glow; the printed top stays black"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "height",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "JOGW",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Jogwheel_Numark_Mixdeck_Express_25-2048x1204.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "U_DECKR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/4ecea18f-9a24-4c47-8abb-544274a1756b?rule=ecg_mp_eps$_87.jpg",
+     "shows": "CUE amber, PLAY blue",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Opening in the cover .4 mm wider all round."],
+   "used_for": ["L.cue", "L.play", "R.cue", "R.play"]
+  },
+  {
+   "id": "key_round",
+   "name": "Round lit key (REVERSE, BRAKE, SCRATCH, SEARCH)",
+   "kind": "button",
+   "count": 8,
+   "size": {"dia": {"v": 13.99, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.tap.skirt.dia"}, "h": {"v": 1.53, "c": "drw", "src": "M5r", "tol": 0.3, "how": "front view"}},
+   "dims": {
+    "opening_dia": {"v": 14.98, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.tap.hole.dia"},
+    "edge_dia": {"v": 13.59, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.tap.dia"},
+    "top_dia": {"v": 12.62, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.tap.flat.dia"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M6", "tol": 0.2, "how": "skirt to flat"},
+    "top_print_dia": {"v": 11.84, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.reverse.disc.dia"}
+   },
+   "profile": {"kind": "revolve", "rz": [[6.995, 0], [6.995, 1.03], [6.8, 1.38], [6.31, 1.53], [0, 1.55]], "base": "top face", "c": "drw", "src": "M6", "tol": 0.2},
+   "look": {"type": "button", "style": "round", "hole_dia": 14.98, "light": "#ff9a1e", "photo_color": "#ff9a1e"},
+   "material": "plastic with a printed top",
+   "colour": "#0e0e0f",
+   "finish": "gloss black disc on a translucent body",
+   "detail": ["Unlit, the edge is translucent blue-grey (about #7d8b99) and the lettering dark grey; the colour comes only from the light."],
+   "light": {"colour": "#ff9a1e", "where": "translucent edge and the lettering glow"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "JOGW",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Jogwheel_Numark_Mixdeck_Express_25-2048x1204.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "POTS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Pots_Numark_Mixdeck_Express_31-2048x1204.jpg",
+     "shows": "BRAKE unlit, close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail3_3000x1875_web.jpg",
+     "shows": "lit amber, 3000 px",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    }
+   ],
+   "build": ["Low disc with a small top bevel in a round opening."],
+   "used_for": ["L.reverse", "L.brake", "L.scratch", "L.search", "R.reverse", "R.brake", "R.scratch", "R.search"]
+  },
+  {
+   "id": "key_round_black",
+   "name": "Round black key (TAP, eject)",
+   "kind": "button",
+   "count": 4,
+   "size": {"dia": {"v": 13.99, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.tap.skirt.dia"}, "h": {"v": 1.53, "c": "drw", "src": "M5r", "tol": 0.3, "how": "front view"}},
+   "dims": {
+    "opening_dia": {"v": 14.98, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.tap.hole.dia"},
+    "edge_dia": {"v": 13.59, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.tap.dia"},
+    "top_dia": {"v": 12.62, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.tap.flat.dia"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M6", "tol": 0.2, "how": "skirt to flat"}
+   },
+   "profile": {"kind": "revolve", "rz": [[6.995, 0], [6.995, 1.03], [6.8, 1.38], [6.31, 1.53], [0, 1.55]], "base": "top face", "c": "drw", "src": "M6", "tol": 0.2},
+   "look": {"type": "button", "style": "round", "hole_dia": 14.98, "cap_color": "#121213"},
+   "material": "plastic with a printed top",
+   "colour": "#121213",
+   "finish": "satin black, white print",
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "PITCHP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Pitch_Numark_Mixdeck_Express_28-2048x1205.jpg",
+     "shows": "TAP very close",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "U_MIX",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/692fe603-b69d-4992-9681-04ec55e2a3c4?rule=ecg_mp_eps$_87.jpg",
+     "shows": "eject keys",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "JOGW",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Jogwheel_Numark_Mixdeck_Express_25-2048x1204.jpg",
+     "shows": "eject key",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    }
+   ],
+   "build": ["Low disc with a small top bevel in a round opening."],
+   "used_for": ["L.tap", "L.eject", "R.tap", "R.eject"]
+  },
+  {
+   "id": "key_mixer_cue",
+   "name": "Mixer CUE key",
+   "kind": "button",
+   "count": 3,
+   "size": {
+    "dia": {"v": 8.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "cue_ch1.dia"},
+    "h": {"v": 2.6, "c": "photo", "src": "FADERS+POTS", "tol": 0.5, "how": "against its 8.0 mm width on two close-ups"}
+   },
+   "dims": {
+    "opening_dia": {"v": 9.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "cue_ch1.hole.dia"},
+    "top_dia": {"v": 7.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "cue_ch1.flat.dia"},
+    "black_centre_dia": {"v": 4.9, "c": "photo", "src": "FADERS+U_MIX", "tol": 0.4, "how": "against the 8.0 mm ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "translucent ring with a black, slightly sunk centre",
+    "c": "photo",
+    "src": "FADERS",
+    "tol": 0.4,
+    "solids": [{"rz": [[0, 0], [4.0, 0], [4.0, 2.0], [3.5, 2.55], [2.6, 2.6], [2.45, 2.3], [0, 2.3]]}, {"cyl": [4.9, 0.12], "at": [0, 0, 2.27], "colour": "#0a0a0b"}]
+   },
+   "look": {"type": "button", "style": "round_ring", "light": "#ffc06a", "photo_color": "#ffb347"},
+   "material": "translucent plastic",
+   "colour": "#c9ccd0",
+   "finish": "frosted white, black centre",
+   "light": {"colour": "#ffb347", "where": "the frosted ring glows, the black centre stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Faders-2048x1204.jpg",
+     "shows": "three keys close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "U_MIX",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/692fe603-b69d-4992-9681-04ec55e2a3c4?rule=ecg_mp_eps$_87.jpg",
+     "shows": "from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Low cylinder with a rounded rim.", "Black disc in its middle."],
+   "unknown": ["exact height"],
+   "used_for": ["cue_ch1", "cue_ch3", "cue_ch2"]
+  },
+  {
+   "id": "led",
+   "name": "Indicator lamp",
+   "kind": "led",
+   "count": 16,
+   "size": {
+    "dia": {"v": 2.2, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.led.cd.dia"},
+    "h": {"v": 0.35, "c": "drw", "src": "M5f", "tol": 0.1, "how": "left end of the front view"}
+   },
+   "dims": {"opening_dia": {"v": 2.45, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.led.cd.hole.dia"}},
+   "profile": {"kind": "revolve", "rz": [[1.1, 0], [1.1, 0.1], [0.8, 0.27], [0, 0.35]], "base": "top face", "c": "drw", "src": "M6+M5f", "tol": 0.1},
+   "look": {"type": "lamp", "style": "round", "color": "#ffb020", "photo_color": "#ffb020"},
+   "material": "clear plastic",
+   "colour": "#6d7f90",
+   "finish": "blue-grey when off",
+   "light": {"colour": "#ffb020", "where": "the whole lens"},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "places",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "USBP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/USB-Numark_Mixdeck_Express_29-2048x1204.jpg",
+     "shows": "four source lamps close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "U_DECKR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/4ecea18f-9a24-4c47-8abb-544274a1756b?rule=ecg_mp_eps$_87.jpg",
+     "shows": "CD and pitch lamp lit amber",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Low dome in a round hole."],
+   "used_for": [
+    "L.led_cd",
+    "L.led_usba",
+    "L.led_usbb",
+    "L.led_midi",
+    "L.led_6",
+    "L.led_12",
+    "L.led_25",
+    "L.led_pitch",
+    "R.led_cd",
+    "R.led_usba",
+    "R.led_usbb",
+    "R.led_midi",
+    "R.led_6",
+    "R.led_12",
+    "R.led_25",
+    "R.led_pitch"
+   ]
+  },
+  {
+   "id": "meter_led",
+   "name": "Level meter lamp",
+   "kind": "led",
+   "count": 14,
+   "size": {
+    "dia": {"v": 2.2, "c": "drw", "src": "M6", "tol": 0.2, "how": "meter0.0.dia"},
+    "h": {"v": 0.35, "c": "drw", "src": "M5f", "tol": 0.1, "how": "same lens as the deck lamps"}
+   },
+   "dims": {"opening_dia": {"v": 2.45, "c": "drw", "src": "M6", "tol": 0.2, "how": "meter0.0.hole.dia"}},
+   "profile": {"kind": "revolve", "rz": [[1.1, 0], [1.1, 0.1], [0.8, 0.27], [0, 0.35]], "base": "top face", "c": "drw", "src": "M6", "tol": 0.1},
+   "look": {"type": "lamp", "style": "round", "color": "#35d04a"},
+   "material": "clear plastic",
+   "colour": "#6d7f90",
+   "finish": "blue-grey when off",
+   "detail": ["Two columns of seven; the third lamp from the top is marked 0dB.", "No picture shows them lit: the colours are a guess from the usual scheme."],
+   "light": {"colour": "#35d04a below 0dB, amber at 0dB, red above (est)", "where": "the whole lens"},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "places",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "POTS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Pots_Numark_Mixdeck_Express_31-2048x1204.jpg",
+     "shows": "both columns close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "U_MIX",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/692fe603-b69d-4992-9681-04ec55e2a3c4?rule=ecg_mp_eps$_87.jpg",
+     "shows": "from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Low dome in a round hole."],
+   "unknown": ["colours when lit"],
+   "used_for": [
+    "meter_left_1",
+    "meter_left_2",
+    "meter_left_3",
+    "meter_left_4",
+    "meter_left_5",
+    "meter_left_6",
+    "meter_left_7",
+    "meter_right_1",
+    "meter_right_2",
+    "meter_right_3",
+    "meter_right_4",
+    "meter_right_5",
+    "meter_right_6",
+    "meter_right_7"
+   ]
+  },
+  {
+   "id": "mixer_knob",
+   "name": "Mixer knob",
+   "kind": "knob",
+   "count": 14,
+   "size": {
+    "dia": {"v": 12.92, "c": "drw", "src": "M6", "tol": 0.2, "how": "cue_gain.dia"},
+    "h": {"v": 16.52, "c": "drw", "src": "M5r", "tol": 0.2, "how": "top of the dome"},
+    "top_dia": {"v": 8.99, "c": "drw", "src": "M6", "tol": 0.2, "how": "cue_gain.top.dia"}
+   },
+   "dims": {
+    "opening_dia": {"v": 14.36, "c": "drw", "src": "M6", "tol": 0.2, "how": "cue_gain.hole.dia"},
+    "skirt_h": {"v": 2.44, "c": "drw", "src": "M5r", "tol": 0.2, "how": "step at the foot"},
+    "body_dia_bottom": {"v": 11.92, "c": "drw", "src": "M5r", "tol": 0.2, "how": "at 5.5 mm"},
+    "body_dia_top": {"v": 10.56, "c": "drw", "src": "M5r", "tol": 0.2, "how": "at 14.9 mm"},
+    "rib_count": {"v": 8.0, "c": "drw", "src": "M6", "tol": 0, "how": "one every 45 degrees, the pointer is one of them"},
+    "rib_w": {"v": 0.95, "c": "drw", "src": "M5r", "tol": 0.15},
+    "rib_z0": {"v": 5.9, "c": "drw", "src": "M5r", "tol": 0.2},
+    "rib_z1": {"v": 14.9, "c": "drw", "src": "M5r", "tol": 0.2},
+    "rib_rise": {"v": 0.35, "c": "photo", "src": "POTS", "tol": 0.15, "how": "height of the ribs"},
+    "pointer_w": {"v": 1.0, "c": "drw", "src": "M5r", "tol": 0.2, "how": "x 225.54 to 226.54"},
+    "pointer_z0": {"v": 2.54, "c": "drw", "src": "M5r", "tol": 0.2},
+    "pointer_top": {"v": 16.87, "c": "drw", "src": "M5f", "tol": 0.2, "how": "rib on the dome"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned body with seven ribs and a pointer rib; height from the top face; the pointer looks to the rear",
+    "c": "drw",
+    "src": "M5r+M6",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, 0], [6.44, 0], [6.35, 2.43], [6.33, 2.54], [5.96, 5.51], [5.28, 14.9], [4.65, 15.79], [4.4, 16.11], [2.64, 16.37], [0, 16.52]]},
+     {"path": [[4.193, -4.193, 5.9], [3.734, -3.734, 14.9]], "dia": 0.95},
+     {"path": [[5.93, -0.0, 5.9], [5.28, -0.0, 14.9]], "dia": 0.95},
+     {"path": [[4.193, 4.193, 5.9], [3.734, 3.734, 14.9]], "dia": 0.95},
+     {"path": [[0.0, 5.93, 5.9], [0.0, 5.28, 14.9]], "dia": 0.95},
+     {"path": [[-4.193, 4.193, 5.9], [-3.734, 3.734, 14.9]], "dia": 0.95},
+     {"path": [[-5.93, 0.0, 5.9], [-5.28, 0.0, 14.9]], "dia": 0.95},
+     {"path": [[-4.193, -4.193, 5.9], [-3.734, -3.734, 14.9]], "dia": 0.95},
+     {"path": [[0, -6.28, 2.6], [0, -5.98, 5.5], [0, -5.3, 14.9], [0, -4.62, 15.85], [0, -4.3, 16.12], [0, -2.6, 16.4], [0, 0, 16.55]], "dia": 1.0}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer ribbed", "cap_color": "#b9babb", "body_color": "#b9babb", "pointer_color": "#c9cacb", "ribs": 8},
+   "material": "ABS (est)",
+   "colour": "#b9babb",
+   "finish": "satin silver paint; top face spun, bevel bright",
+   "detail": [
+    "Narrow raised ribs every 45 degrees from 5.9 up to 14.9 mm.",
+    "The pointer is a raised rib of the same silver: down the whole side, over the edge and along the top to the middle.",
+    "2016 version: black with a white pointer."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 301.0, "c": "drw", "src": "M6", "tol": 2, "how": "end marks 150.5 degrees to each side"}},
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "side view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "plan with ribs and pointer",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "POTS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Pots_Numark_Mixdeck_Express_31-2048x1204.jpg",
+     "shows": "twelve knobs close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Faders-2048x1204.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    }
+   ],
+   "build": ["Turn the body.", "Seven ribs and one pointer rib.", "Black round opening .7 mm wider than the foot."],
+   "unknown": ["shaft bore"],
+   "used_for": [
+    "cue_gain",
+    "master",
+    "gain_ch1",
+    "treble_ch1",
+    "mid_ch1",
+    "bass_ch1",
+    "gain_ch3",
+    "treble_ch3",
+    "mid_ch3",
+    "bass_ch3",
+    "gain_ch2",
+    "treble_ch2",
+    "mid_ch2",
+    "bass_ch2"
+   ]
+  },
+  {
+   "id": "track_knob",
+   "name": "TRACK knob (turn and push)",
+   "kind": "encoder",
+   "count": 2,
+   "size": {
+    "dia": {"v": 20.02, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.track.ring.dia"},
+    "h": {"v": 17.03, "c": "drw", "src": "M5r", "tol": 0.2, "how": "top of the dome"}
+   },
+   "dims": {
+    "opening_dia": {"v": 21.02, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.track.hole.dia"},
+    "body_dia": {"v": 18.24, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.track.dia"},
+    "foot_h": {"v": 1.04, "c": "drw", "src": "M5r", "tol": 0.2, "how": "F673"},
+    "top_dia": {"v": 13.55, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.track.top.dia"},
+    "rib_count": {"v": 12.0, "c": "drw", "src": "M6", "tol": 0, "how": "counted"},
+    "rib_z0": {"v": 6.4, "c": "drw", "src": "M5r", "tol": 0.2},
+    "rib_z1": {"v": 14.5, "c": "drw", "src": "M5r", "tol": 0.2},
+    "rib_rise": {"v": 0.4, "c": "photo", "src": "POTS", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned body with twelve ribs, height from the top face",
+    "c": "drw",
+    "src": "M5r+M6",
+    "tol": 0.2,
+    "solids": [
+     {
+      "rz": [[0, 0], [10.0, 0], [10.0, 1.04], [9.12, 9.48], [9.12, 14.52], [8.47, 15.15], [7.87, 15.15], [6.76, 16.09], [5.27, 16.5], [3.6, 16.79], [1.85, 16.97], [0, 17.03]]
+     },
+     {"path": [[2.402, -8.964, 6.4], [2.335, -8.713, 14.6]], "dia": 1.0},
+     {"path": [[6.562, -6.562, 6.4], [6.378, -6.378, 14.6]], "dia": 1.0},
+     {"path": [[8.964, -2.402, 6.4], [8.713, -2.335, 14.6]], "dia": 1.0},
+     {"path": [[8.964, 2.402, 6.4], [8.713, 2.335, 14.6]], "dia": 1.0},
+     {"path": [[6.562, 6.562, 6.4], [6.378, 6.378, 14.6]], "dia": 1.0},
+     {"path": [[2.402, 8.964, 6.4], [2.335, 8.713, 14.6]], "dia": 1.0},
+     {"path": [[-2.402, 8.964, 6.4], [-2.335, 8.713, 14.6]], "dia": 1.0},
+     {"path": [[-6.562, 6.562, 6.4], [-6.378, 6.378, 14.6]], "dia": 1.0},
+     {"path": [[-8.964, 2.402, 6.4], [-8.713, 2.335, 14.6]], "dia": 1.0},
+     {"path": [[-8.964, -2.402, 6.4], [-8.713, -2.335, 14.6]], "dia": 1.0},
+     {"path": [[-6.562, -6.562, 6.4], [-6.378, -6.378, 14.6]], "dia": 1.0},
+     {"path": [[-2.402, -8.964, 6.4], [-2.335, -8.713, 14.6]], "dia": 1.0}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder ribbed", "cap_color": "#c2c3c4", "ribs": 12},
+   "material": "ABS (est)",
+   "colour": "#bcbdbe",
+   "finish": "bright satin silver, domed top",
+   "detail": ["Twelve narrow ribs in the upper half, no pointer.", "The foot flares to 20 mm.", "2016 version: gloss black."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual push encoder travel"}},
+   "references": [
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "side view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "plan with twelve ribs",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "POTS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Pots_Numark_Mixdeck_Express_31-2048x1204.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "JOGW",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Jogwheel_Numark_Mixdeck_Express_25-2048x1204.jpg",
+     "shows": "on the right deck",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    }
+   ],
+   "build": ["Turn the body.", "Twelve ribs."],
+   "unknown": ["detents per turn"],
+   "used_for": ["L.track", "R.track"]
+  },
+  {
+   "id": "mic_knob",
+   "name": "Microphone knob on the front panel",
+   "kind": "knob",
+   "count": 3,
+   "size": {
+    "dia": {"v": 11.52, "c": "drw", "src": "M5f", "tol": 0.2, "how": "mic_gain.dia"},
+    "h": {"v": 9.1, "c": "photo", "src": "D1", "tol": 0.4, "how": "edge of the face fitted through the solved camera with the axis of the drawing: 9.19, rms .12"},
+    "top_dia": {"v": 7.5, "c": "photo", "src": "D1", "tol": 0.3, "how": "fitted circle, r 3.78"}
+   },
+   "dims": {
+    "opening_dia": {"v": 12.0, "c": "photo", "src": "D1", "tol": 0.5, "how": "dark line round the foot"},
+    "foot_h": {"v": 0.9, "c": "photo", "src": "D1", "tol": 0.4, "how": "dark foot ring"},
+    "body_dia_bottom": {"v": 10.4, "c": "photo", "src": "D1", "tol": 0.4, "how": "outline of the body above the foot ring"},
+    "body_dia_top": {"v": 9.8, "c": "photo", "src": "D1", "tol": 0.3, "how": "fitted circle, r 4.90 at 8.27"},
+    "rim_z": {"v": 8.25, "c": "photo", "src": "D1", "tol": 0.4, "how": "outer edge of the bright bevel, fitted, rms .16"},
+    "knurl_count": {"v": 90.0, "c": "est", "src": null, "tol": 25, "how": "fine knurl, about .35 mm apart in the close-up"},
+    "pointer_w": {"v": 1.0, "c": "drw", "src": "M5f", "tol": 0.2, "how": "mic knobs"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned body, height out of the panel; pointer looks up",
+    "c": "photo",
+    "src": "D1+M5f",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [5.76, 0], [5.76, 0.9], [5.2, 1.3], [5.05, 4.5], [4.9, 7.8], [4.88, 8.25], [3.76, 9.1], [0, 9.1]]},
+     {"box": [1.0, 3.15, 0.2], "at": [0, -2.17, 9.0], "colour": "#f0f0f0"},
+     {"path": [[0, -3.76, 9.1], [0, -4.8, 8.3]], "dia": 0.5, "colour": "#f0f0f0"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer knurled", "cap_color": "#1a1a1b", "body_color": "#121213"},
+   "material": "ABS (est)",
+   "colour": "#141415",
+   "finish": "satin black, bevel bright, white pointer on the cap",
+   "detail": [
+    "Slim knob with a very fine knurl; it ends 2 mm behind the front wall, so the wall protects it.",
+    "A wider black ring at the foot.",
+    "White pointer from .6 mm above the middle of the cap over the bevel to its edge."
+   ],
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "end marks as at the mixer knobs"}},
+   "references": [
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "face with pointer and knurl",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "D1",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail1_3000x1875_web.jpg",
+     "shows": "three knobs at an angle, 3000 px",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    },
+    {
+     "source": "U_FRONT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/be666336-83d3-4bd1-8445-862913e2118a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "2011 unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Turn the body.", "Fine knurl as a normal map on the side.", "White pointer line on cap and bevel."],
+   "unknown": ["count of the knurl"],
+   "used_for": ["front.mic_gain", "front.mic_bass", "front.mic_treble"]
+  },
+  {
+   "id": "toggle",
+   "name": "Input switch lever",
+   "kind": "switch",
+   "count": 3,
+   "size": {"dia": {"v": 4.8, "c": "drw", "src": "M6", "tol": 0.2, "how": "switch_ch1.dia"}, "h": {"v": 12.17, "c": "drw", "src": "M5r", "tol": 0.2, "how": "top of the lever"}},
+   "dims": {
+    "opening_w": {"v": 18.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "switch_ch1.hole.w"},
+    "opening_d": {"v": 6.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "switch_ch1.hole.h"},
+    "opening_corner_r": {"v": 3.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "switch.hole"},
+    "top_bevel": {"v": 0.3, "c": "drw", "src": "M5r", "tol": 0.1},
+    "lean_deg": {"v": 17.0, "c": "photo", "src": "POTS+U_MIX", "tol": 4, "how": "to either side of upright"},
+    "base_plate_depth": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "black floor under the slot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "round lever, drawn leaning to the left position",
+    "c": "drw",
+    "src": "M5r",
+    "tol": 0.3,
+    "solids": [{"cyl": [4.8, 14.2], "bevel": 0.3, "at": [0.3, 0, -1.8], "axis": [-0.27, 0, 0.963]}]
+   },
+   "look": {"type": "switch", "style": "toggle lever", "cap_color": "#c4c5c6"},
+   "material": "metal or silver plastic (est)",
+   "colour": "#bcbdbe",
+   "finish": "satin silver with turned rings on the end",
+   "detail": ["Two positions, left and right, in a black oval slot.", "Channels 1 and 2: CD or PC. Channel 3: AUX or MIC 2."],
+   "motion": {"kind": "flip", "axis": "x", "positions": 2, "lean_deg": 17},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "slot and lever from above",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "height",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "POTS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Pots_Numark_Mixdeck_Express_31-2048x1204.jpg",
+     "shows": "three levers close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    }
+   ],
+   "build": ["Round rod with a small bevel, leaning 17 degrees.", "Black oval slot 18 x 6 mm, r 3."],
+   "unknown": ["pivot depth"],
+   "used_for": ["switch_ch1", "switch_ch3", "switch_ch2"]
+  },
+  {
+   "id": "channel_cap",
+   "name": "Channel fader and crossfader cap",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 21.5, "c": "drw", "src": "M6", "tol": 0.2, "how": "fader_ch1.cap.w"},
+     "d": {"v": 10.01, "c": "drw", "src": "M6", "tol": 0.2, "how": "fader_ch1.cap.h"},
+     "h": {"v": 16.1, "c": "drw", "src": "M5f", "tol": 0.2, "how": "top of the cap"},
+     "color": "#b9babb",
+     "finish": "satin silver",
+     "line": false
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 2.23, "c": "drw", "src": "M5f", "tol": 0.2, "how": "gap under the cap"},
+    "shoulder_w": {"v": 19.58, "c": "drw", "src": "M6", "tol": 0.2, "how": "fader_ch1.cap.shoulder.w"},
+    "shoulder_d": {"v": 9.07, "c": "drw", "src": "M6", "tol": 0.2, "how": "fader_ch1.cap.shoulder.h"},
+    "top_w": {"v": 17.94, "c": "drw", "src": "M6", "tol": 0.2, "how": "fader_ch1.cap.top.w"},
+    "top_d": {"v": 7.93, "c": "drw", "src": "M6", "tol": 0.2, "how": "fader_ch1.cap.top.h"},
+    "end_rib_w": {"v": 0.95, "c": "drw", "src": "M5f", "tol": 0.1, "how": "x 243.05 to 244.0"},
+    "end_rib_z0": {"v": 7.4, "c": "drw", "src": "M5f", "tol": 0.2},
+    "end_panel_w": {"v": 7.0, "c": "drw", "src": "M5f", "tol": 0.2, "how": "sunk field on each end, 240.02 to 247.0"},
+    "top_line_len": {"v": 4.8, "c": "drw", "src": "M6", "tol": 0.3, "how": "from each end"},
+    "stem_w": {"v": 1.2, "c": "drw", "src": "M6", "tol": 0.2, "how": "fader_ch1.lever.w"},
+    "stem_d": {"v": 6.01, "c": "drw", "src": "M6", "tol": 0.2, "how": "fader_ch1.lever.h"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "height from the panel; both outlines from the drawing; long side across the slot",
+    "c": "drw",
+    "src": "M5f+M6",
+    "tol": 0.2,
+    "solids": [
+     {
+      "pts": [[-10.75, 2.23], [-9.8, 14.51], [-8.97, 15.79], [8.97, 15.79], [9.8, 14.51], [10.75, 2.23]],
+      "d": 11.0,
+      "within": {"side": [[-5.0, 2.23], [-4.53, 14.61], [-3.95, 15.62], [-2.5, 16.0], [0, 16.1], [2.5, 16.0], [3.95, 15.62], [4.53, 14.61], [5.0, 2.23]], "w": 22.5},
+      "round": 0.45
+     },
+     {"path": [[10.42, 0, 7.4], [9.92, 0, 14.4], [9.0, 0, 15.85], [6.0, 0, 16.1]], "dia": 0.95},
+     {"path": [[-10.42, 0, 7.4], [-9.92, 0, 14.4], [-9.0, 0, 15.85], [-6.0, 0, 16.1]], "dia": 0.95}
+    ]
+   },
+   "look": {"type": "channel_fader", "cap_color": "#b9babb", "line": false},
+   "material": "ABS (est)",
+   "colour": "#b9babb",
+   "finish": "satin silver paint",
+   "detail": [
+    "The two broad faces lean in and are very slightly hollow.",
+    "On each end a flat sunk field with a raised rib in the middle; the rib runs over the edge and 4.8 mm along the top.",
+    "2016 version: black, the rib and a line across the top are white."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 45.02, "c": "drw", "src": "M6", "tol": 0.2, "how": "first to last line"}, "stem": "1.2 x 6.0 mm"},
+   "references": [
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "front and end view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Faders-2048x1204.jpg",
+     "shows": "four caps close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "U_MIX",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/692fe603-b69d-4992-9681-04ec55e2a3c4?rule=ecg_mp_eps$_87.jpg",
+     "shows": "from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Body shared by the two outlines, edges rounded .45.", "Rib on both ends and on the top."],
+   "unknown": ["depth of the sunk end fields"],
+   "used_for": ["fader_ch1", "fader_ch3", "fader_ch2"]
+  },
+  {
+   "id": "crossfader_cap",
+   "name": "Crossfader cap (channel cap turned by 90 degrees)",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 10.01, "c": "drw", "src": "M6", "tol": 0.2, "how": "xf.cap.w"},
+     "d": {"v": 21.51, "c": "drw", "src": "M6", "tol": 0.2, "how": "xf.cap.h"},
+     "h": {"v": 16.1, "c": "drw", "src": "M5f", "tol": 0.2, "how": "top of the cap"},
+     "color": "#b9babb",
+     "finish": "satin silver",
+     "line": false
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 2.51, "c": "drw", "src": "M5f", "tol": 0.2, "how": "gap under the cap"},
+    "end_rib_w": {"v": 0.95, "c": "drw", "src": "M5f", "tol": 0.1, "how": "x 243.05 to 244.0"},
+    "stem_w": {"v": 6.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "xf.lever.w"},
+    "stem_d": {"v": 1.2, "c": "drw", "src": "M6", "tol": 0.2, "how": "xf.lever.h"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "as channel_cap, turned by 90 degrees",
+    "c": "drw",
+    "src": "M5f+M6",
+    "tol": 0.2,
+    "solids": [
+     {
+      "pts": [[-10.75, 2.23], [-9.8, 14.51], [-8.97, 15.79], [8.97, 15.79], [9.8, 14.51], [10.75, 2.23]],
+      "d": 11.0,
+      "within": {"side": [[-5.0, 2.23], [-4.53, 14.61], [-3.95, 15.62], [-2.5, 16.0], [0, 16.1], [2.5, 16.0], [3.95, 15.62], [4.53, 14.61], [5.0, 2.23]], "w": 22.5},
+      "round": 0.45,
+      "turn": 90
+     },
+     {"path": [[10.42, 0, 7.4], [9.92, 0, 14.4], [9.0, 0, 15.85], [6.0, 0, 16.1]], "dia": 0.95, "turn": 90},
+     {"path": [[-10.42, 0, 7.4], [-9.92, 0, 14.4], [-9.0, 0, 15.85], [-6.0, 0, 16.1]], "dia": 0.95, "turn": 90}
+    ]
+   },
+   "look": {"type": "crossfader", "cap_color": "#b9babb", "line": false},
+   "material": "ABS (est)",
+   "colour": "#b9babb",
+   "finish": "satin silver paint",
+   "detail": ["Same moulding as the channel cap."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 45.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "first to last line"}},
+   "references": [
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "end view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Faders-2048x1204.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "U_MIX",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/692fe603-b69d-4992-9681-04ec55e2a3c4?rule=ecg_mp_eps$_87.jpg",
+     "shows": "from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Channel cap turned by 90 degrees."],
+   "same_as": "channel_cap",
+   "used_for": ["crossfader"]
+  },
+  {
+   "id": "pitch_cap",
+   "name": "Pitch fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 17.27, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.pitch.cap.w"},
+     "d": {"v": 12.52, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.pitch.cap.h"},
+     "h": {"v": 16.3, "c": "drw", "src": "M5f", "tol": 0.2, "how": "top of the cap"},
+     "color": "#b9babb",
+     "finish": "satin silver",
+     "line": false
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 2.19, "c": "drw", "src": "M5f", "tol": 0.2, "how": "gap under the cap"},
+    "shoulder_w": {"v": 15.28, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.pitch.cap.shoulder.w"},
+    "shoulder_d": {"v": 9.08, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.pitch.cap.shoulder.h"},
+    "top_w": {"v": 13.23, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.pitch.cap.top.w"},
+    "top_d": {"v": 8.06, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.pitch.cap.top.h"},
+    "waist_z": {"v": 8.2, "c": "drw", "src": "M5f", "tol": 0.2, "how": "the flared skirt ends here"},
+    "end_rib_w": {"v": 1.0, "c": "drw", "src": "M5r", "tol": 0.1, "how": "x 255.5 to 256.5"},
+    "stem_w": {"v": 1.2, "c": "drw", "src": "M5f", "tol": 0.2, "how": "x 27.41 to 28.61"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "height from the panel; both outlines from the drawing (the side one from the CUE MIX cap, the same moulding)",
+    "c": "drw",
+    "src": "M5f+M5r+M6",
+    "tol": 0.2,
+    "solids": [
+     {
+      "pts": [
+       [-8.63, 2.19], [-8.51, 3.79], [-8.16, 8.26], [-7.64, 15.02], [-6.63, 16.04], [-6.0, 16.3], [6.0, 16.3], [6.63, 16.04], [7.64, 15.02], [8.16, 8.26], [8.51, 3.79],
+       [8.63, 2.19]
+      ],
+      "d": 13.5,
+      "within": {
+       "side": [
+        [-6.22, 1.99], [-6.23, 3.66], [-5.99, 4.39], [-5.5, 5.2], [-5.12, 6.07], [-4.88, 6.99], [-4.76, 7.98], [-4.52, 14.42], [-4.0, 15.52], [-2.54, 15.89], [0, 16.3],
+        [2.54, 15.89], [4.0, 15.52], [4.52, 14.42], [4.76, 7.98], [4.88, 6.99], [5.12, 6.07], [5.5, 5.2], [5.99, 4.39], [6.23, 3.66], [6.22, 1.99]
+       ],
+       "w": 18.3
+      },
+      "round": 0.45
+     },
+     {"path": [[8.25, 0, 7.0], [7.75, 0, 14.4], [6.75, 0, 16.0], [4.0, 0, 16.35]], "dia": 0.95},
+     {"path": [[-8.25, 0, 7.0], [-7.75, 0, 14.4], [-6.75, 0, 16.0], [-4.0, 0, 16.35]], "dia": 0.95}
+    ]
+   },
+   "look": {"type": "pitch_fader", "cap_color": "#b9babb", "line": false},
+   "material": "ABS (est)",
+   "colour": "#b9babb",
+   "finish": "satin silver paint",
+   "detail": [
+    "The foot flares out toward the front and the rear; both broad faces are hollow like a saddle.",
+    "A raised rib on each end runs over the edge onto the top.",
+    "2016 version: black with white ribs."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 100.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "first to last line"}},
+   "references": [
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "front view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "JOGW",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Jogwheel_Numark_Mixdeck_Express_25-2048x1204.jpg",
+     "shows": "cap close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "TEASET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Teaset_Numark_Mixdeck_Express_14.jpg",
+     "shows": "left cap",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express"
+    },
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail3_3000x1875_web.jpg",
+     "shows": "black version, 3000 px",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    }
+   ],
+   "build": ["Body shared by the two outlines, edges rounded.", "Rib on both ends."],
+   "unknown": ["depth of the hollow"],
+   "used_for": ["L.pitch", "R.pitch"]
+  },
+  {
+   "id": "cue_mix_cap",
+   "name": "CUE MIX fader cap (pitch cap turned by 90 degrees)",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 12.5, "c": "drw", "src": "M6", "tol": 0.2, "how": "cuemix.cap.w"},
+     "d": {"v": 17.26, "c": "drw", "src": "M6", "tol": 0.2, "how": "cuemix.cap.h"},
+     "h": {"v": 16.3, "c": "drw", "src": "M5f", "tol": 0.2, "how": "top of the cap"},
+     "color": "#b9babb",
+     "finish": "satin silver",
+     "line": false
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.99, "c": "drw", "src": "M5r", "tol": 0.2, "how": "gap under the cap"},
+    "stem_w": {"v": 6.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "cuemix.lever.w"},
+    "stem_d": {"v": 1.2, "c": "drw", "src": "M6", "tol": 0.2, "how": "cuemix.lever.h"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "as pitch_cap, turned by 90 degrees",
+    "c": "drw",
+    "src": "M5f+M5r+M6",
+    "tol": 0.2,
+    "solids": [
+     {
+      "pts": [
+       [-8.63, 2.19], [-8.51, 3.79], [-8.16, 8.26], [-7.64, 15.02], [-6.63, 16.04], [-6.0, 16.3], [6.0, 16.3], [6.63, 16.04], [7.64, 15.02], [8.16, 8.26], [8.51, 3.79],
+       [8.63, 2.19]
+      ],
+      "d": 13.5,
+      "within": {
+       "side": [
+        [-6.22, 1.99], [-6.23, 3.66], [-5.99, 4.39], [-5.5, 5.2], [-5.12, 6.07], [-4.88, 6.99], [-4.76, 7.98], [-4.52, 14.42], [-4.0, 15.52], [-2.54, 15.89], [0, 16.3],
+        [2.54, 15.89], [4.0, 15.52], [4.52, 14.42], [4.76, 7.98], [4.88, 6.99], [5.12, 6.07], [5.5, 5.2], [5.99, 4.39], [6.23, 3.66], [6.22, 1.99]
+       ],
+       "w": 18.3
+      },
+      "round": 0.45,
+      "turn": 90
+     },
+     {"path": [[8.25, 0, 7.0], [7.75, 0, 14.4], [6.75, 0, 16.0], [4.0, 0, 16.35]], "dia": 0.95, "turn": 90},
+     {"path": [[-8.25, 0, 7.0], [-7.75, 0, 14.4], [-6.75, 0, 16.0], [-4.0, 0, 16.35]], "dia": 0.95, "turn": 90}
+    ]
+   },
+   "look": {"type": "crossfader", "cap_color": "#b9babb", "line": false},
+   "material": "ABS (est)",
+   "colour": "#b9babb",
+   "finish": "satin silver paint",
+   "detail": ["Same moulding as the pitch cap."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 20.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "first to last line"}},
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "plan",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "seen from behind",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "POTS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Pots_Numark_Mixdeck_Express_31-2048x1204.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "U_REAR3",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/21c83f46-a6c2-47e7-8ec6-7fd1c53c1fe0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473858280-numark-mixdeck-express-dj-controller-in-nette-staat"
+    },
+    {"source": "XFSHOP", "url": "https://www.fullcompass.com/prod/586778-numark-vrs50302005-cue-mix-fader-for-mixdeck-express", "shows": "the fader is sold on its own"}
+   ],
+   "build": ["Pitch cap turned by 90 degrees."],
+   "same_as": "pitch_cap",
+   "used_for": ["cue_mix"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel, silver rim with finger grooves",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 147.7, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.jog.w"},
+    "h": {"v": 14.31, "c": "drw", "src": "M5f", "tol": 0.2, "how": "top of the rim"},
+    "top_dia": {"v": 124.14, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.jog.edge.w"}
+   },
+   "dims": {
+    "opening_dia": {"v": 149.05, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.jog.ring.w"},
+    "rim_top_dia": {"v": 129.58, "c": "drw", "src": "M5f", "tol": 0.2, "how": "cone at 14.06 mm"},
+    "groove_count": {"v": 32.0, "c": "drw", "src": "M6", "tol": 0, "how": "counted, one every 11.25 degrees"},
+    "first_groove_deg": {"v": 5.62, "c": "drw", "src": "M6", "tol": 0.3, "how": "from the rear edge"},
+    "groove_w": {"v": 4.2, "c": "drw", "src": "M6", "tol": 0.3, "how": "mean"},
+    "groove_r_outer": {"v": 71.8, "c": "drw", "src": "M6", "tol": 0.4, "how": "round outer end"},
+    "groove_z0": {"v": 3.0, "c": "drw", "src": "M5f", "tol": 0.2, "how": "round lower end"},
+    "groove_z1": {"v": 13.9, "c": "drw", "src": "M5f", "tol": 0.2, "how": "runs out into the top edge"},
+    "groove_depth": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "soft hollow; far edge of the rim shows small dips"},
+    "gap_ring_w": {"v": 0.68, "c": "drw", "src": "M6", "tol": 0.2, "how": "jog to jog.ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "ring turned from the front view, 32 round-ended grooves; height from the top face",
+    "c": "drw",
+    "src": "M5f+M6",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, 0.3], [73.6, 0.3], [73.96, 0.55], [64.79, 14.06], [64.3, 14.26], [63.6, 14.31], [0, 14.31]]},
+     {"path": [[7.013, -71.205, 5.05], [6.763, -68.668, 8.75], [6.518, -66.18, 12.45], [6.307, -64.04, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[20.77, -68.469, 5.05], [20.03, -66.029, 8.75], [19.304, -63.637, 12.45], [18.68, -61.579, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[33.728, -63.101, 5.05], [32.526, -60.853, 8.75], [31.348, -58.648, 12.45], [30.334, -56.752, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[45.391, -55.309, 5.05], [43.773, -53.338, 8.75], [42.187, -51.405, 12.45], [40.823, -49.743, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[55.309, -45.391, 5.05], [53.338, -43.773, 8.75], [51.405, -42.187, 12.45], [49.743, -40.823, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[63.101, -33.728, 5.05], [60.853, -32.526, 8.75], [58.648, -31.348, 12.45], [56.752, -30.334, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[68.469, -20.77, 5.05], [66.029, -20.03, 8.75], [63.637, -19.304, 12.45], [61.579, -18.68, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[71.205, -7.013, 5.05], [68.668, -6.763, 8.75], [66.18, -6.518, 12.45], [64.04, -6.307, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[71.205, 7.013, 5.05], [68.668, 6.763, 8.75], [66.18, 6.518, 12.45], [64.04, 6.307, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[68.469, 20.77, 5.05], [66.029, 20.03, 8.75], [63.637, 19.304, 12.45], [61.579, 18.68, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[63.101, 33.728, 5.05], [60.853, 32.526, 8.75], [58.648, 31.348, 12.45], [56.752, 30.334, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[55.309, 45.391, 5.05], [53.338, 43.773, 8.75], [51.405, 42.187, 12.45], [49.743, 40.823, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[45.391, 55.309, 5.05], [43.773, 53.338, 8.75], [42.187, 51.405, 12.45], [40.823, 49.743, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[33.728, 63.101, 5.05], [32.526, 60.853, 8.75], [31.348, 58.648, 12.45], [30.334, 56.752, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[20.77, 68.469, 5.05], [20.03, 66.029, 8.75], [19.304, 63.637, 12.45], [18.68, 61.579, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[7.013, 71.205, 5.05], [6.763, 68.668, 8.75], [6.518, 66.18, 12.45], [6.307, 64.04, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-7.013, 71.205, 5.05], [-6.763, 68.668, 8.75], [-6.518, 66.18, 12.45], [-6.307, 64.04, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-20.77, 68.469, 5.05], [-20.03, 66.029, 8.75], [-19.304, 63.637, 12.45], [-18.68, 61.579, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-33.728, 63.101, 5.05], [-32.526, 60.853, 8.75], [-31.348, 58.648, 12.45], [-30.334, 56.752, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-45.391, 55.309, 5.05], [-43.773, 53.338, 8.75], [-42.187, 51.405, 12.45], [-40.823, 49.743, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-55.309, 45.391, 5.05], [-53.338, 43.773, 8.75], [-51.405, 42.187, 12.45], [-49.743, 40.823, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-63.101, 33.728, 5.05], [-60.853, 32.526, 8.75], [-58.648, 31.348, 12.45], [-56.752, 30.334, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-68.469, 20.77, 5.05], [-66.029, 20.03, 8.75], [-63.637, 19.304, 12.45], [-61.579, 18.68, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-71.205, 7.013, 5.05], [-68.668, 6.763, 8.75], [-66.18, 6.518, 12.45], [-64.04, 6.307, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-71.205, -7.013, 5.05], [-68.668, -6.763, 8.75], [-66.18, -6.518, 12.45], [-64.04, -6.307, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-68.469, -20.77, 5.05], [-66.029, -20.03, 8.75], [-63.637, -19.304, 12.45], [-61.579, -18.68, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-63.101, -33.728, 5.05], [-60.853, -32.526, 8.75], [-58.648, -31.348, 12.45], [-56.752, -30.334, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-55.309, -45.391, 5.05], [-53.338, -43.773, 8.75], [-51.405, -42.187, 12.45], [-49.743, -40.823, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-45.391, -55.309, 5.05], [-43.773, -53.338, 8.75], [-42.187, -51.405, 12.45], [-40.823, -49.743, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-33.728, -63.101, 5.05], [-32.526, -60.853, 8.75], [-31.348, -58.648, 12.45], [-30.334, -56.752, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-20.77, -68.469, 5.05], [-20.03, -66.029, 8.75], [-19.304, -63.637, 12.45], [-18.68, -61.579, 15.6]], "dia": 4.2, "cut": true},
+     {"path": [[-7.013, -71.205, 5.05], [-6.763, -68.668, 8.75], [-6.518, -66.18, 12.45], [-6.307, -64.04, 15.6]], "dia": 4.2, "cut": true}
+    ]
+   },
+   "look": {"type": "jog_wheel", "style": "jog scalloped", "top_finish": "black", "top_color": "#19191a", "rim_color": "#b4b5b7", "hub_color": "#c9cacb", "scallops": 32},
+   "material": "ABS (est)",
+   "colour": "#b4b5b7",
+   "finish": "silver metallic paint, fine sparkle",
+   "detail": [
+    "The side leans in from 147.9 mm at the foot to 129.6 mm at the top edge.",
+    "32 grooves with a round lower end; at the top they notch the edge of the rim.",
+    "Lit keys mirror in the paint; the wheel itself has no lamps."
+   ],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": null,
+    "touch_press_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "the plate works as a touch switch in scratch mode"}
+   },
+   "references": [
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "side view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "plan with 32 grooves",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "JOGW",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Jogwheel_Numark_Mixdeck_Express_25-2048x1204.jpg",
+     "shows": "2011 unit close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "FADERS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Faders-2048x1204.jpg",
+     "shows": "grooves very close",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail3_3000x1875_web.jpg",
+     "shows": "3000 px",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    }
+   ],
+   "build": ["Turn the ring.", "Cut 32 round-ended grooves.", "Set the black plate in."],
+   "unknown": ["depth of a groove"],
+   "used_for": ["L.jog", "R.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, black top plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 124.14, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.jog.edge.w"},
+    "h": {"v": 0.47, "c": "drw", "src": "M5f", "tol": 0.2, "how": "rises above the rim"},
+    "top_dia": {"v": 120.73, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.jog.plate.w"}
+   },
+   "dims": {
+    "edge_bevel_w": {"v": 1.7, "c": "drw", "src": "M6", "tol": 0.2, "how": "jog.edge to jog.plate"},
+    "hub_dish_dia": {"v": 47.41, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.hub.ring.w"},
+    "hub_dish_floor_dia": {"v": 41.76, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.hub.w"},
+    "hub_dish_depth": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "dark dished ring round the metal disc"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "flat plate with bevelled edge and a dished ring round the middle; height from the top of the rim",
+    "c": "drw",
+    "src": "M5f+M6",
+    "tol": 0.2,
+    "solids": [{"rz": [[21.3, -1.3], [62.07, -1.3], [62.07, 0], [60.37, 0.47], [23.7, 0.47], [21.3, -0.75], [21.3, -1.3]]}]
+   },
+   "look": {"type": "jog_plate"},
+   "material": "plastic",
+   "colour": "#19191a",
+   "finish": "black with a leather-like grain; the edge and the dished ring are smooth and glossy",
+   "detail": ["Plate, dished ring and metal disc turn together."],
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "circles of the plate and the middle",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "U_DECKR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/4ecea18f-9a24-4c47-8abb-544274a1756b?rule=ecg_mp_eps$_87.jpg",
+     "shows": "grain and dished ring",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail3_3000x1875_web.jpg",
+     "shows": "grain, 3000 px",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    },
+    {
+     "source": "JOGW",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Jogwheel_Numark_Mixdeck_Express_25-2048x1204.jpg",
+     "shows": "whole wheel",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    }
+   ],
+   "build": ["Turned plate with bevel.", "Grain as a normal map.", "Smooth cone down to the metal disc."],
+   "unknown": ["depth of the dished ring"],
+   "used_for": ["L.jog_plate", "R.jog_plate"]
+  },
+  {
+   "id": "jog_hub",
+   "name": "Jog wheel, metal disc in the middle",
+   "kind": "jog",
+   "count": 2,
+   "size": {"dia": {"v": 41.76, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.hub.w"}, "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "thin metal disc"}},
+   "dims": {"edge_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "fine bright edge"}},
+   "profile": {"kind": "revolve", "rz": [[20.88, 0], [20.88, 0.4], [20.7, 0.6], [0, 0.6]], "base": "floor of the dished ring", "c": "drw", "src": "M6", "tol": 0.3},
+   "look": {"type": "jog_hub", "metal": true},
+   "material": "aluminium (est)",
+   "colour": "#c9cacb",
+   "finish": "turned face with fine circular lines: bow-tie highlight",
+   "detail": ["Plain disc without print on the 2011 version.", "2016 version: gloss black with a printed sign (a maker mark: leave blank)."],
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "size",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "JOGW",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Jogwheel_Numark_Mixdeck_Express_25-2048x1204.jpg",
+     "shows": "2011 unit, highlight",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "U_DECKR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/4ecea18f-9a24-4c47-8abb-544274a1756b?rule=ecg_mp_eps$_87.jpg",
+     "shows": "worn disc from above",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Flat disc, anisotropic metal."],
+   "unknown": ["thickness"],
+   "used_for": ["L.jog_hub", "R.jog_hub"]
+  },
+  {
+   "id": "display_window",
+   "name": "Display window: one gloss black panel per deck",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 129.1, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.window.w"},
+    "d": {"v": 45.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.window.h"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "flush"}
+   },
+   "dims": {
+    "opening_w": {"v": 129.1, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.window.w"},
+    "opening_d": {"v": 45.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.window.h"},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "M6", "tol": 0.2, "how": "window"},
+    "clear_w": {"v": 103.3, "c": "photo", "src": "ORTHO", "tol": 0.6, "how": "opening of the inner frame"},
+    "clear_d": {"v": 29.1, "c": "photo", "src": "ORTHO", "tol": 0.6, "how": "opening of the inner frame"},
+    "clear_centre_dx": {"v": 0.5, "c": "photo", "src": "ORTHO", "tol": 0.4, "how": "to the right of the middle"},
+    "clear_centre_dy": {"v": 0.3, "c": "photo", "src": "ORTHO", "tol": 0.4, "how": "toward the player"},
+    "lcd_depth": {"v": 4.0, "c": "photo", "src": "D3", "tol": 1.5, "how": "display lies below the window"},
+    "edge_line_w": {"v": 0.35, "c": "photo", "src": "D3", "tol": 0.15, "how": "light line round the panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black panel with a clear opening; height from the top face",
+    "c": "photo",
+    "src": "ORTHO+D3",
+    "tol": 0.6,
+    "solids": [
+     {
+      "xy": [[-64.55, -22.5], [64.55, -22.5], [64.55, 22.5], [-64.55, 22.5]],
+      "holes": [[[-51.15, -14.25], [52.15, -14.25], [52.15, 14.85], [-51.15, 14.85]]],
+      "h": 4.6,
+      "at": [0, 0, -4.5],
+      "colour": "#0a0b0d"
+     },
+     {"box": [104, 30, 0.4], "at": [0.5, 0.3, -4.9], "colour": "#15171b"}
+    ]
+   },
+   "look": {"type": "window"},
+   "material": "clear plastic, black print behind (est)",
+   "colour": "#0a0b0d",
+   "finish": "gloss",
+   "detail": [
+    "The whole field is one gloss panel, flush, with a fine light edge line.",
+    "The clear part shows a sunk frame with bevelled sides, bright on the right and the lower side, and the LCD in it."
+   ],
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "outline",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail3_3000x1875_web.jpg",
+     "shows": "left display at an angle, 3000 px",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    },
+    {
+     "source": "USBP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/USB-Numark_Mixdeck_Express_29-2048x1204.jpg",
+     "shows": "edge of the panel close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "U_DECKR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/4ecea18f-9a24-4c47-8abb-544274a1756b?rule=ecg_mp_eps$_87.jpg",
+     "shows": "lit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Black panel with a clear opening, clear sheet over it.", "Bevelled inner frame 4 mm deep, LCD at its bottom."],
+   "unknown": ["true depth of the LCD"],
+   "used_for": ["L.display_window", "R.display_window"]
+  },
+  {
+   "id": "lcd",
+   "name": "LCD, white on deep blue",
+   "kind": "display",
+   "count": 2,
+   "size": {
+    "w": {"v": 98.3, "c": "photo", "src": "ORTHO", "tol": 0.6, "how": "lit field"},
+    "d": {"v": 24.1, "c": "photo", "src": "ORTHO", "tol": 0.6, "how": "lit field"},
+    "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "face of the display"}
+   },
+   "look": {"type": "display", "style": "lcd segment", "screen_color": "#1236ff", "text_color": "#e8f0ff"},
+   "material": "glass",
+   "colour": "#1236ff",
+   "finish": "blue backlight; off: grey-blue #8fa3c4",
+   "detail": [
+    "Top row: TOTAL TRACK, Auto-CUE, REMAIN or ELAPSED, PITCH with a figure on the right.",
+    "Second row: a bar of 20 arrow heads (time bar) over the track number and the large time 0:00:00 (minutes, seconds, frames).",
+    "Third row: play or pause sign and a framed CUE on the left, a line of text in dot letters in the middle, AUTO BPM on the right.",
+    "Bottom left: CD, USB or PC."
+   ],
+   "light": {"colour": "#1236ff", "where": "the whole field; segments white"},
+   "references": [
+    {
+     "source": "ORTHO",
+     "url": "https://www.numark.com/images/product_large/MixdeckExpress_ortho-web.jpg",
+     "shows": "all signs readable",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    },
+    {
+     "source": "M8",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "what each sign means",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 8
+    },
+    {
+     "source": "U_DECKR",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/4ecea18f-9a24-4c47-8abb-544274a1756b?rule=ecg_mp_eps$_87.jpg",
+     "shows": "real display, right deck",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "D3",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail3_3000x1875_web.jpg",
+     "shows": "left display, 3000 px",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    }
+   ],
+   "build": ["Emissive plane with a texture drawn from the list in detail."],
+   "unknown": ["exact dot pitch of the text line"],
+   "used_for": ["L.display", "R.display"]
+  },
+  {
+   "id": "usb_a",
+   "name": "USB A socket in the top face",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "w": {"v": 17.82, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.usb.recess.w"},
+    "d": {"v": 10.44, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.usb.recess.h"},
+    "h": {"v": 0.15, "c": "est", "src": null, "tol": 0.15, "how": "mouth level with the top face"}
+   },
+   "dims": {
+    "opening_w": {"v": 17.82, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.usb.recess.w"},
+    "opening_d": {"v": 10.44, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.usb.recess.h"},
+    "opening_corner_r": {"v": 3.2, "c": "drw", "src": "M6", "tol": 0.4, "how": "usb.recess"},
+    "floor_w": {"v": 15.34, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.usb.floor.w"},
+    "floor_d": {"v": 7.93, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.usb.floor.h"},
+    "shell_w": {"v": 12.51, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.usb.shell.w"},
+    "shell_d": {"v": 5.13, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.usb.shell.h"},
+    "tongue_w": {"v": 10.51, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.usb.tongue.w"},
+    "tongue_d": {"v": 1.2, "c": "drw", "src": "M6", "tol": 0.2, "how": "L.usb.tongue.h"},
+    "recess_depth": {"v": 2.0, "c": "photo", "src": "USBP+JOGW", "tol": 0.7, "how": "metal shell lies below the face"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "sloping recess with the metal shell upright in it; height from the top face",
+    "c": "drw",
+    "src": "M6+USBP",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [[-9.6, -5.9], [9.6, -5.9], [9.6, 5.9], [-9.6, 5.9]],
+      "holes": [[[-6.4, -2.7], [6.4, -2.7], [6.4, 2.7], [-6.4, 2.7]]],
+      "h": 0.6,
+      "at": [0, 0, -2.6],
+      "colour": "#0b0b0c"
+     },
+     {"box": [12.51, 5.13, 2.3], "r": 0.6, "at": [0, 0, -2.4], "colour": "#b9bcc0", "metal": true},
+     {"box": [11.7, 4.35, 3], "r": 0.4, "at": [0, 0, -1.9], "cut": true},
+     {"box": [10.51, 1.2, 1.2], "at": [0, 0.67, -1.9], "colour": "#e4e0d8"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_a"},
+   "material": "steel shell, white tongue",
+   "colour": "#0b0b0c",
+   "finish": "black recess, bright shell",
+   "detail": ["The recess has rounded corners and sloping sides.", "The tongue lies toward the player."],
+   "references": [
+    {
+     "source": "M6",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "recess, shell and tongue",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 6
+    },
+    {
+     "source": "USBP",
+     "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/USB-Numark_Mixdeck_Express_29-2048x1204.jpg",
+     "shows": "close up",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "TEASET",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/Teaset_Numark_Mixdeck_Express_14.jpg",
+     "shows": "left deck",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express"
+    }
+   ],
+   "build": ["Rounded recess with sloping sides.", "Steel shell and tongue."],
+   "standard_part": "USB 2.0 type A, upright",
+   "used_for": ["L.usb", "R.usb"]
+  },
+  {
+   "id": "jack_635_front",
+   "name": "Jack 6.35 mm with a bright ring (front)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.49, "c": "drw", "src": "M5f", "tol": 0.2, "how": "mic.dia"},
+    "protrude": {"v": 1.6, "c": "photo", "src": "D1", "tol": 0.6, "how": "ring stands out of the panel"}
+   },
+   "dims": {
+    "bore_dia": {"v": 6.3, "c": "drw", "src": "M5f", "tol": 0.2, "how": "mic.bore.dia"},
+    "ring_dia": {"v": 9.19, "c": "drw", "src": "M5f", "tol": 0.2, "how": "mic.in.dia"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "ring round the jack, height out of the panel",
+    "c": "drw",
+    "src": "M5f+M5r",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[3.15, -4], [4.745, -4], [4.745, 1.1], [4.595, 1.6], [3.65, 1.6], [3.15, 1.0], [3.15, -4]], "colour": "#d2d3d4", "metal": true},
+     {"cyl": [6.3, 0.3], "at": [0, 0, -3.9], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_635"},
+   "material": "nickel-plated metal",
+   "colour": "#d2d3d4",
+   "finish": "bright ring",
+   "references": [
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "MIC and headphone jack",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "D1",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail1_3000x1875_web.jpg",
+     "shows": "close-up, 3000 px",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    },
+    {
+     "source": "U_FRONT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/be666336-83d3-4bd1-8445-862913e2118a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "2011 unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Metal ring with a black bore."],
+   "standard_part": "6.35 mm TRS jack",
+   "used_for": ["front.mic", "front.headphones_635"]
+  },
+  {
+   "id": "jack_35",
+   "name": "Headphone jack 3.5 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.49, "c": "drw", "src": "M5f", "tol": 0.2, "how": "hp35.dia"},
+    "protrude": {"v": 1.2, "c": "photo", "src": "D1", "tol": 0.5, "how": "ring stands out of the panel"}
+   },
+   "dims": {
+    "bore_dia": {"v": 3.6, "c": "drw", "src": "M5f", "tol": 0.2, "how": "hp35.bore.dia"},
+    "ring_dia": {"v": 6.99, "c": "drw", "src": "M5f", "tol": 0.2, "how": "hp35.in.dia"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "ring round the jack, height out of the panel",
+    "c": "drw",
+    "src": "M5f+M5r",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[1.8, -4], [3.745, -4], [3.745, 0.7], [3.495, 1.2], [2.3, 1.2], [1.8, 0.6], [1.8, -4]], "colour": "#141415"},
+     {"cyl": [3.6, 0.3], "at": [0, 0, -3.9], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_35"},
+   "material": "black plastic",
+   "colour": "#141415",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "M5f",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "front view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "D1",
+     "url": "https://www.numark.com/images/product_large/mixdeckexpress_detail1_3000x1875_web.jpg",
+     "shows": "close-up, 3000 px",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    },
+    {
+     "source": "U_FRONT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/be666336-83d3-4bd1-8445-862913e2118a?rule=ecg_mp_eps$_87.jpg",
+     "shows": "2011 unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Black ring with a metal-lined bore."],
+   "standard_part": "3.5 mm TRS jack",
+   "used_for": ["front.headphones_35"]
+  },
+  {
+   "id": "jack_635_rear",
+   "name": "MIC 2 jack 6.35 mm (rear)",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.99, "c": "drw", "src": "M5r", "tol": 0.2, "how": "mic2.dia"},
+    "protrude": {"v": 3.0, "c": "photo", "src": "U_REAR3+U_REAR1", "tol": 1.0, "how": "against its 10 mm width"}
+   },
+   "dims": {
+    "bore_dia": {"v": 6.29, "c": "drw", "src": "M5r", "tol": 0.2, "how": "mic2.bore.dia"},
+    "ring_dia": {"v": 9.19, "c": "drw", "src": "M5r", "tol": 0.2, "how": "mic2.in.dia"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "ring round the jack, height out of the panel",
+    "c": "drw",
+    "src": "M5f+M5r",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[3.145, -4], [4.995, -4], [4.995, 2.5], [4.595, 3.0], [3.645, 3.0], [3.145, 2.4], [3.145, -4]], "colour": "#c4c5c6", "metal": true},
+     {"cyl": [6.29, 0.3], "at": [0, 0, -3.9], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_635"},
+   "material": "nickel-plated metal",
+   "colour": "#c4c5c6",
+   "finish": "bright ring",
+   "references": [
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "U_REAR3",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/21c83f46-a6c2-47e7-8ec6-7fd1c53c1fe0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unit B",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473858280-numark-mixdeck-express-dj-controller-in-nette-staat"
+    },
+    {
+     "source": "U_REAR2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/8711b444-1e56-4a1c-9c22-9dfaca7e7b45?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unit A",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Metal ring with a black bore."],
+   "unknown": ["exact height of the ring"],
+   "standard_part": "6.35 mm TRS jack",
+   "used_for": ["rear.mic2"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white (left)",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 10.49, "c": "drw", "src": "M5r", "tol": 0.2, "how": "master_l.dia"},
+    "protrude": {"v": 9.0, "c": "photo", "src": "U_REAR3+U_REAR1", "tol": 1.5, "how": "against its 10.5 mm width"}
+   },
+   "dims": {
+    "shell_dia": {"v": 8.29, "c": "drw", "src": "M5r", "tol": 0.2, "how": "master_l.shell.dia"},
+    "insert_dia": {"v": 7.29, "c": "drw", "src": "M5r", "tol": 0.2, "how": "master_l.ins.dia"},
+    "bore_dia": {"v": 3.5, "c": "drw", "src": "M5r", "tol": 0.2, "how": "master_l.bore.dia"},
+    "collar_h": {"v": 1.5, "c": "photo", "src": "U_REAR3", "tol": 0.7, "how": "black collar"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "height out of the panel",
+    "c": "photo",
+    "src": "U_REAR3+M5r",
+    "tol": 1.0,
+    "solids": [
+     {"cyl": [10.49, 1.5], "bevel": 0.3, "colour": "#101011"},
+     {"rz": [[1.75, 0.5], [4.145, 0.5], [4.145, 9.0], [3.645, 9.0], [3.645, 8.4], [1.75, 8.4], [1.75, 0.5]], "colour": "#c9cacb", "metal": true},
+     {"rz": [[1.75, 1], [3.64, 1], [3.64, 8.7], [1.75, 8.7], [1.75, 1]], "colour": "#e6e6de"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca", "color": "#e6e6de"},
+   "material": "nickel-plated shell, coloured insert",
+   "colour": "#e6e6de",
+   "finish": "bright shell, white insert",
+   "references": [
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "U_REAR3",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/21c83f46-a6c2-47e7-8ec6-7fd1c53c1fe0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unit B close up",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473858280-numark-mixdeck-express-dj-controller-in-nette-staat"
+    },
+    {
+     "source": "REARP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/backpanel_Numark_Mixdeck_Express_20-2048x1205.jpg",
+     "shows": "review photo",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    }
+   ],
+   "build": ["Shell with a coloured insert and a dark bore.", "Black collar at the foot."],
+   "unknown": ["exact length"],
+   "standard_part": "RCA (phono) socket",
+   "used_for": ["rear.master_left", "rear.master2_left", "rear.aux_left"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red (right)",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 10.49, "c": "drw", "src": "M5r", "tol": 0.2, "how": "master_l.dia"},
+    "protrude": {"v": 9.0, "c": "photo", "src": "U_REAR3+U_REAR1", "tol": 1.5, "how": "against its 10.5 mm width"}
+   },
+   "dims": {
+    "shell_dia": {"v": 8.29, "c": "drw", "src": "M5r", "tol": 0.2, "how": "master_l.shell.dia"},
+    "insert_dia": {"v": 7.29, "c": "drw", "src": "M5r", "tol": 0.2, "how": "master_l.ins.dia"},
+    "bore_dia": {"v": 3.5, "c": "drw", "src": "M5r", "tol": 0.2, "how": "master_l.bore.dia"},
+    "collar_h": {"v": 1.5, "c": "photo", "src": "U_REAR3", "tol": 0.7, "how": "black collar"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "height out of the panel",
+    "c": "photo",
+    "src": "U_REAR3+M5r",
+    "tol": 1.0,
+    "solids": [
+     {"cyl": [10.49, 1.5], "bevel": 0.3, "colour": "#101011"},
+     {"rz": [[1.75, 0.5], [4.145, 0.5], [4.145, 9.0], [3.645, 9.0], [3.645, 8.4], [1.75, 8.4], [1.75, 0.5]], "colour": "#c9cacb", "metal": true},
+     {"rz": [[1.75, 1], [3.64, 1], [3.64, 8.7], [1.75, 8.7], [1.75, 1]], "colour": "#c01822"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca", "color": "#c01822"},
+   "material": "nickel-plated shell, coloured insert",
+   "colour": "#c01822",
+   "finish": "bright shell, red insert",
+   "references": [
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "U_REAR3",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/21c83f46-a6c2-47e7-8ec6-7fd1c53c1fe0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unit B close up",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473858280-numark-mixdeck-express-dj-controller-in-nette-staat"
+    },
+    {
+     "source": "REARP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/backpanel_Numark_Mixdeck_Express_20-2048x1205.jpg",
+     "shows": "review photo",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    }
+   ],
+   "build": ["Shell with a coloured insert and a dark bore.", "Black collar at the foot."],
+   "unknown": ["exact length"],
+   "standard_part": "RCA (phono) socket",
+   "used_for": ["rear.master_right", "rear.master2_right", "rear.aux_right"]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR output socket, three pins",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 22.19, "c": "drw", "src": "M5r", "tol": 0.2, "how": "xlr_r.dia"},
+    "protrude": {"v": 1.0, "c": "photo", "src": "U_REAR2+RREAR", "tol": 0.6, "how": "round rim nearly level with the panel"}
+   },
+   "dims": {
+    "rim_inner_dia": {"v": 21.83, "c": "drw", "src": "M5r", "tol": 0.2, "how": "xlr_r.in.dia"},
+    "bore_dia": {"v": 16.49, "c": "drw", "src": "M5r", "tol": 0.2, "how": "xlr_r.bore.dia"},
+    "pin_dia": {"v": 2.4, "c": "est", "src": null, "tol": 0.2, "how": "IEC 61076-2-103 contact"},
+    "pin_circle_dia": {"v": 8.0, "c": "est", "src": null, "tol": 0.6, "how": "usual contact circle"},
+    "key_w": {"v": 1.7, "c": "drw", "src": "M5r", "tol": 0.2, "how": "notch at the top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "rim, dark bore and three pins; height out of the panel",
+    "c": "drw",
+    "src": "M5r+U_REAR2",
+    "tol": 0.5,
+    "solids": [
+     {"rz": [[8.245, -9], [11.095, -9], [11.095, 0.7], [10.9, 1.0], [8.6, 1.0], [8.245, 0.6], [8.245, -9]], "colour": "#151516"},
+     {"cyl": [16.6, 0.5], "at": [0, 0, -9], "colour": "#0a0a0b"},
+     {"cyl": [2.4, 8], "at": [-4.0, 0, -8.8], "bevel": 0.6, "colour": "#c9a24a", "metal": true},
+     {"cyl": [2.4, 8], "at": [4.0, 0, -8.8], "bevel": 0.6, "colour": "#c9a24a", "metal": true},
+     {"cyl": [2.4, 8], "at": [0, 4.0, -8.8], "bevel": 0.6, "colour": "#c9a24a", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, gold-plated pins",
+   "colour": "#151516",
+   "finish": "satin black",
+   "detail": ["Mounted from behind, held by two black screws on a slant (upper left and lower right as seen from behind)."],
+   "references": [
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "U_REAR2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/8711b444-1e56-4a1c-9c22-9dfaca7e7b45?rule=ecg_mp_eps$_87.jpg",
+     "shows": "both sockets with pins",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "REARP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2011/12/backpanel_Numark_Mixdeck_Express_20-2048x1205.jpg",
+     "shows": "review photo",
+     "found_on": "https://www.bonedo.de/artikel/numark-mixdeck-express/"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://www.numark.com/images/product_large/MixdeckExpress_black_rear_1200x750_web.jpg",
+     "shows": "screw places",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016"
+    }
+   ],
+   "build": ["Round rim, dark bore, three pins."],
+   "unknown": ["exact pin places"],
+   "standard_part": "XLR 3-pin male",
+   "used_for": ["rear.xlr_right", "rear.xlr_left"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.65, "c": "drw", "src": "M5r", "tol": 0.2, "how": "usb.w"},
+    "hgt": {"v": 11.38, "c": "drw", "src": "M5r", "tol": 0.2, "how": "usb.h"},
+    "protrude": {"v": 0.8, "c": "photo", "src": "U_REAR3+U_REAR1", "tol": 0.5, "how": "steel shell just out of the panel"}
+   },
+   "dims": {
+    "face_w": {"v": 10.85, "c": "drw", "src": "M5r", "tol": 0.2, "how": "usb.face.w"},
+    "face_h": {"v": 9.59, "c": "drw", "src": "M5r", "tol": 0.2, "how": "usb.face.h"},
+    "mouth_w": {"v": 9.25, "c": "drw", "src": "M5r", "tol": 0.2, "how": "usb.mouth.w"},
+    "mouth_h": {"v": 8.64, "c": "drw", "src": "M5r", "tol": 0.2, "how": "usb.mouth.h"},
+    "tongue_w": {"v": 5.9, "c": "drw", "src": "M5r", "tol": 0.2, "how": "usb.tongue.w"},
+    "tongue_h": {"v": 3.7, "c": "drw", "src": "M5r", "tol": 0.2, "how": "usb.tongue.h"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "steel frame with a dark mouth, height out of the panel",
+    "c": "drw",
+    "src": "M5r",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [[-6.325, -5.69], [6.325, -5.69], [6.325, 5.69], [-6.325, 5.69]],
+      "holes": [[[-4.62, 4.32], [-4.62, -2.6], [-2.9, -4.32], [2.9, -4.32], [4.62, -2.6], [4.62, 4.32]]],
+      "h": 3.8,
+      "at": [0, 0, -3],
+      "colour": "#c4c5c6",
+      "metal": true
+     },
+     {"box": [11, 10, 0.4], "at": [0, 0, -3.4], "colour": "#0a0a0b"},
+     {"box": [5.9, 3.7, 3], "at": [0, 0, -3.2], "colour": "#1a1a1b"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell",
+   "colour": "#c4c5c6",
+   "finish": "bright steel, black inside",
+   "references": [
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "U_REAR3",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/21c83f46-a6c2-47e7-8ec6-7fd1c53c1fe0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unit B",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473858280-numark-mixdeck-express-dj-controller-in-nette-staat"
+    },
+    {
+     "source": "U_REAR1",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e538fa25-50de-4cc9-8652-ccf1cb85f36d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unit A",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Steel frame, mouth with two cut corners at the top, black tongue."],
+   "standard_part": "USB 2.0 type B",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "iec_inlet",
+   "name": "Mains inlet IEC C14",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 31.71, "c": "drw", "src": "M5r", "tol": 0.2, "how": "iec.w"},
+    "hgt": {"v": 22.98, "c": "drw", "src": "M5r", "tol": 0.2, "how": "iec.h"},
+    "protrude": {"v": 1.8, "c": "photo", "src": "U_REAR1+U_REAR3", "tol": 0.7, "how": "raised rim"}
+   },
+   "dims": {
+    "inner_w": {"v": 29.69, "c": "drw", "src": "M5r", "tol": 0.2, "how": "iec.in.w"},
+    "inner_h": {"v": 20.98, "c": "drw", "src": "M5r", "tol": 0.2, "how": "iec.in.h"},
+    "mouth_w": {"v": 25.0, "c": "drw", "src": "M5r", "tol": 0.2, "how": "iec.mouth.w"},
+    "mouth_h": {"v": 16.98, "c": "drw", "src": "M5r", "tol": 0.2, "how": "iec.mouth.h"},
+    "corner_r": {"v": 5.5, "c": "drw", "src": "M5r", "tol": 0.5, "how": "iec"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black rim with the six-sided mouth and three blades; height out of the panel",
+    "c": "drw",
+    "src": "M5r",
+    "tol": 0.3,
+    "solids": [
+     {"inset": [[0, 0], [0, 1.2], [1.0, 1.8]], "w": 31.71, "d": 22.98, "r": 5.5},
+     {"xy": [[-12.5, 2.9], [-12.5, -7.0], [-11.0, -8.49], [11.0, -8.49], [12.5, -7.0], [12.5, 2.9], [7.0, 8.49], [-7.0, 8.49]], "h": 30, "at": [0, 0, -20], "cut": true},
+     {"box": [27, 19, 0.5], "at": [0, 0, -12], "colour": "#070708"},
+     {"box": [2.0, 5.5, 11], "at": [-7.0, 0, -11.8], "colour": "#c4c5c6", "metal": true},
+     {"box": [2.0, 5.5, 11], "at": [7.0, 0, -11.8], "colour": "#c4c5c6", "metal": true},
+     {"box": [2.0, 5.5, 11], "at": [0, 2.0, -11.8], "colour": "#c4c5c6", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "iec_c14"},
+   "material": "black plastic",
+   "colour": "#0f0f10",
+   "finish": "satin black",
+   "detail": ["The slanting corners of the mouth lie at the bottom; the earth blade is the lower one in the drawing.", "One black screw on each side."],
+   "references": [
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "U_REAR1",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e538fa25-50de-4cc9-8652-ccf1cb85f36d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unit A",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "U_REAR3",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/21c83f46-a6c2-47e7-8ec6-7fd1c53c1fe0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unit B",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473858280-numark-mixdeck-express-dj-controller-in-nette-staat"
+    }
+   ],
+   "build": ["Rounded rim, six-sided mouth, three blades."],
+   "standard_part": "IEC 60320 C14",
+   "used_for": ["rear.mains"]
+  },
+  {
+   "id": "power_button",
+   "name": "POWER push button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 17.99, "c": "drw", "src": "M5r", "tol": 0.2, "how": "power.dia"},
+    "h": {"v": 4.5, "c": "photo", "src": "U_REAR3+U_REAR1", "tol": 1.5, "how": "against its 18 mm width"}
+   },
+   "dims": {
+    "ring_dia": {"v": 17.1, "c": "drw", "src": "M5r", "tol": 0.2, "how": "power.ring.dia"},
+    "cap_dia": {"v": 14.59, "c": "drw", "src": "M5r", "tol": 0.2, "how": "power.cap.dia"},
+    "face_dia": {"v": 13.29, "c": "drw", "src": "M5r", "tol": 0.2, "how": "power.face.dia"},
+    "ring_h": {"v": 1.5, "c": "photo", "src": "U_REAR1", "tol": 0.7, "how": "black ring"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black ring and metal cap, height out of the panel",
+    "c": "drw",
+    "src": "M5r+U_REAR1",
+    "tol": 0.8,
+    "solids": [
+     {"rz": [[0, 0], [8.995, 0], [8.995, 0.9], [8.55, 1.5], [7.6, 1.5], [0, 1.4]], "colour": "#101011"},
+     {"rz": [[0, 1], [7.295, 1], [7.295, 4.0], [6.645, 4.5], [0, 4.5]], "colour": "#b4b5b6", "metal": true}
+    ]
+   },
+   "look": {"type": "button", "style": "power", "cap_color": "#b4b5b6"},
+   "material": "metal or silver plastic (est)",
+   "colour": "#b4b5b6",
+   "finish": "satin silver cap in a black ring, dark on/off sign",
+   "detail": ["Printed on/off sign: open circle 8.7 mm wide with an upright bar.", "The maker's 2016 render shows a screw on each side; both 2011 units have none."],
+   "motion": {"kind": "push", "axis": "y", "travel_mm": {"v": 2.5, "c": "est", "src": null, "tol": 1, "how": "latching mains switch"}},
+   "references": [
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "rear view with the sign",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "U_REAR1",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e538fa25-50de-4cc9-8652-ccf1cb85f36d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unit A",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "U_REAR3",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/21c83f46-a6c2-47e7-8ec6-7fd1c53c1fe0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unit B",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473858280-numark-mixdeck-express-dj-controller-in-nette-staat"
+    }
+   ],
+   "build": ["Black ring, silver cap with a small bevel.", "Dark sign on the cap."],
+   "unknown": ["whether the cap lights up"],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "ground_terminal",
+   "name": "Ground terminal, thumb nut",
+   "kind": "terminal",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.1, "c": "drw", "src": "M5r", "tol": 0.2, "how": "gnd.dia"},
+    "protrude": {"v": 9.0, "c": "photo", "src": "U_REAR1+U_REAR3", "tol": 2.0, "how": "against its 8.1 mm width"}
+   },
+   "dims": {
+    "hole_dia": {"v": 2.7, "c": "drw", "src": "M5r", "tol": 0.2, "how": "gnd.hole.dia"},
+    "knurl_count": {"v": 36.0, "c": "drw", "src": "M5r", "tol": 6, "how": "counted on half the edge"},
+    "collar_dia": {"v": 9.5, "c": "photo", "src": "U_REAR2", "tol": 1.0, "how": "serrated washer under the nut"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "height out of the panel",
+    "c": "photo",
+    "src": "U_REAR1+M5r",
+    "tol": 1.0,
+    "solids": [
+     {"cyl": [9.4, 1.2], "colour": "#8f9091", "metal": true},
+     {"rz": [[1.35, 1.2], [4.05, 1.2], [4.05, 8.6], [3.7, 9.0], [1.35, 9.0], [1.35, 1.2]], "colour": "#b8b9ba", "metal": true},
+     {"cyl": [2.7, 8.4], "at": [0, 0, 0.4], "colour": "#6a6a6b", "metal": true}
+    ]
+   },
+   "look": {"type": "terminal", "style": "thumb_nut"},
+   "material": "nickel-plated metal",
+   "colour": "#b8b9ba",
+   "finish": "bright, knurled side",
+   "references": [
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "rear view, knurl",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "U_REAR1",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/e538fa25-50de-4cc9-8652-ccf1cb85f36d?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unit A, sticks out",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "U_REAR3",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/21c83f46-a6c2-47e7-8ec6-7fd1c53c1fe0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unit B",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473858280-numark-mixdeck-express-dj-controller-in-nette-staat"
+    }
+   ],
+   "build": ["Knurled cylinder on a screw stud.", "Toothed washer behind it."],
+   "unknown": ["thread"],
+   "standard_part": "M3 or M4 thumb nut (est)",
+   "used_for": ["rear.ground"]
+  },
+  {
+   "id": "slide_switch",
+   "name": "Slide switch (STEREO/MONO, LINE/PHONO)",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.0, "c": "drw", "src": "M5r", "tol": 0.2, "how": "sw_mono.w"},
+    "hgt": {"v": 8.49, "c": "drw", "src": "M5r", "tol": 0.2, "how": "sw_mono.h"},
+    "protrude": {"v": 1.6, "c": "photo", "src": "U_REAR3", "tol": 0.7, "how": "slider just out of the panel"}
+   },
+   "dims": {
+    "slider_w": {"v": 4.0, "c": "drw", "src": "M5r", "tol": 0.2, "how": "sw_mono.slider.w"},
+    "slider_h": {"v": 3.99, "c": "drw", "src": "M5r", "tol": 0.2, "how": "sw_mono.slider.h"},
+    "travel": {"v": 3.5, "c": "drw", "src": "M5r", "tol": 0.5, "how": "free length of the slot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "slot with the slider in its upper place; height out of the panel",
+    "c": "drw",
+    "src": "M5r",
+    "tol": 0.3,
+    "solids": [{"box": [5.0, 8.49, 0.15], "colour": "#050505"}, {"box": [4.0, 3.99, 1.6], "at": [0, -1.77, 0], "bevel": 0.3, "colour": "#1c1c1d"}]
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "black plastic",
+   "colour": "#1c1c1d",
+   "finish": "satin black, ribbed slider",
+   "motion": {"kind": "slide", "axis": "z", "positions": 2},
+   "references": [
+    {
+     "source": "M5r",
+     "url": "https://www.numark.com/images/product_downloads/MixdeckExpress-UserGuide-1.1.pdf",
+     "shows": "rear view",
+     "found_on": "https://www.numark.com/product/mixdeckexpress2016",
+     "pdf_page": 5
+    },
+    {
+     "source": "U_REAR2",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/8711b444-1e56-4a1c-9c22-9dfaca7e7b45?rule=ecg_mp_eps$_87.jpg",
+     "shows": "both switches",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    },
+    {
+     "source": "U_REAR3",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/21c83f46-a6c2-47e7-8ec6-7fd1c53c1fe0?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unit B",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2473858280-numark-mixdeck-express-dj-controller-in-nette-staat"
+    }
+   ],
+   "build": ["Dark slot, small ribbed slider in the upper half."],
+   "unknown": ["ribs on the slider"],
+   "used_for": ["rear.stereo_mono", "rear.line_phono"]
+  },
+  {
+   "id": "underside_print",
+   "name": "White print on the underside",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 126.6, "c": "photo", "src": "UNDER", "tol": 1.0},
+    "d": {"v": 100.6, "c": "photo", "src": "UNDER", "tol": 1.0},
+    "h": {"v": 0.03, "c": "est", "src": null, "tol": 0.02, "how": "ink"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "only the frames; seen from below with the rear edge up, x to the right and y down from the middle of the field",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 1.0,
+    "solids": [
+     {"xy": [[-63.3, -16.4], [0.2, -16.4], [0.2, 12.7], [-63.3, 12.7]], "holes": [[[-62.95, -16.05], [-0.15, -16.05], [-0.15, 12.35], [-62.95, 12.35]]], "h": 0.03},
+     {"xy": [[-62.8, 13.7], [63.3, 13.7], [63.3, 21.1], [-62.8, 21.1]], "holes": [[[-62.45, 14.05], [62.95, 14.05], [62.95, 20.75], [-62.45, 20.75]]], "h": 0.03},
+     {"xy": [[-62.8, 21.9], [63.3, 21.9], [63.3, 29.5], [-62.8, 29.5]], "holes": [[[-62.45, 22.25], [62.95, 22.25], [62.95, 29.15], [-62.45, 29.15]]], "h": 0.03},
+     {"xy": [[-62.8, 30.2], [63.3, 30.2], [63.3, 40.8], [-62.8, 40.8]], "holes": [[[-62.45, 30.55], [62.95, 30.55], [62.95, 40.45], [-62.45, 40.45]]], "h": 0.03},
+     {"xy": [[-62.3, 42.3], [-30.2, 42.3], [-30.2, 50.3], [-62.3, 50.3]], "holes": [[[-61.95, 42.65], [-30.55, 42.65], [-30.55, 49.95], [-61.95, 49.95]]], "h": 0.03}
+    ]
+   },
+   "look": {"type": "label"},
+   "material": "screen print",
+   "colour": "#d5d6d4",
+   "finish": "matt white",
+   "detail": ["The words read with the rear edge up; places are those of the unit (x from the left end, y from the rear edge)."],
+   "printed": [
+    "CAUTION: x 275.5 to 294.5, y 95.5 to 98.6",
+    "RISK OF ELECTRIC SHOCK / DO NOT OPEN: x 271.0 to 297.0, y 100.2 to 103.8",
+    "WARNING / AVIS: shock hazard, English and French, eight lines: x 253.0 to 314.5, y 104.5 to 122.8",
+    "THE APPARATUS SHALL NOT BE EXPOSED TO DRIPPING OR SPLASHING ... (two lines): x 189.9 to 314.2, y 125.3 to 131.2",
+    "THIS DIGITAL APPARATUS DOES NOT EXCEED THE CLASS B LIMITS ... (two lines): x 189.9 to 314.2, y 133.4 to 139.6",
+    "THIS DEVICE COMPLIES WITH PART 15 OF THE FCC RULES ... (three lines): x 189.9 to 314.2, y 141.8 to 150.9",
+    "CLASS 1 LASER PRODUCT: x 285.3 to 311.6, y 156.0 to 158.2",
+    "MADE IN TAIWAN: x 229.8 to 249.5, y 118.6 to 121.0",
+    "caution frame, line .3 mm: x 252.0 to 315.5, y 94.4 to 123.5",
+    "frame, liquids, line .3 mm: x 188.9 to 315.0, y 124.5 to 131.9",
+    "frame, radio noise, line .3 mm: x 188.9 to 315.0, y 132.7 to 140.3",
+    "frame, FCC part 15, line .3 mm: x 188.9 to 315.0, y 141.0 to 151.6",
+    "laser frame, line .3 mm: x 282.4 to 314.5, y 153.1 to 161.1",
+    "maker lettering and product name, two lines, x 205.5 to 304.5, y 60.5 to 91.0: leave blank",
+    "four approval marks in a row (FCC, C-Tick with a number, CE, crossed-out bin), x 189.4 to 250.2, y 105.0 to 115.5",
+    "electric shock and attention triangles left and right of the word CAUTION"
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/37ea42ac-bd48-4879-a2f5-4ee09a01f131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "whole print, readable",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Decal with the frames and words of the list."],
+   "unknown": ["exact letter shapes"],
+   "used_for": ["bottom.print"]
+  },
+  {
+   "id": "date_sticker",
+   "name": "White date sticker",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 30.0, "c": "photo", "src": "UNDER", "tol": 1.0},
+    "d": {"v": 7.1, "c": "photo", "src": "UNDER", "tol": 1.0},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "paper sticker"}
+   },
+   "dims": {"corner_r": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "read by eye"}},
+   "look": {"type": "label"},
+   "material": "paper or film (est)",
+   "colour": "#e9e9e4",
+   "finish": "matt white, black print",
+   "printed": ["month and year in capitals, one line 4 mm high"],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/37ea42ac-bd48-4879-a2f5-4ee09a01f131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "sticker under the laser frame",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Thin rectangle with one line of text."],
+   "used_for": ["bottom.date_sticker"]
+  },
+  {
+   "id": "serial_sticker",
+   "name": "White barcode sticker",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 70.0, "c": "photo", "src": "UNDER", "tol": 1.0},
+    "d": {"v": 14.6, "c": "photo", "src": "UNDER", "tol": 1.0},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "paper sticker"}
+   },
+   "dims": {"corner_r": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "read by eye"}},
+   "look": {"type": "label"},
+   "material": "paper or film (est)",
+   "colour": "#ecebe4",
+   "finish": "matt white, black print",
+   "printed": ["bar code across the upper two thirds", "one line with the serial number: use made-up characters"],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/37ea42ac-bd48-4879-a2f5-4ee09a01f131?rule=ecg_mp_eps$_87.jpg",
+     "shows": "sticker beside the middle screw well",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/dj-sets-en-draaitafels/m2479075063-numark-mixdeck-express"
+    }
+   ],
+   "build": ["Thin rectangle with a bar code and one line of text."],
+   "used_for": ["bottom.serial_sticker"]
+  }
+ ]
+}

@@ -1,0 +1,1592 @@
+{
+ "schema": "parts/2.0",
+ "id": "allen-heath-xone-k2",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Plastic case",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 135.0, "c": "pub", "src": "G29"},
+    "d": {"v": 358.0, "c": "pub", "src": "G29"},
+    "h": {"v": 33.05, "c": "drw", "src": "G10", "tol": 0.15, "how": "case wall: 33.03 on the rear drawing"}
+   },
+   "dims": {
+    "pocket_w": {"v": 131.0, "c": "drw", "src": "G9", "tol": 0.1, "how": "S332.w"},
+    "pocket_d": {"v": 353.99, "c": "drw", "src": "G9", "tol": 0.1, "how": "S332.h"},
+    "pocket_corner_r": {"v": 18.02, "c": "drw", "src": "G9", "tol": 0.1, "how": "S332.r"},
+    "pocket_depth": {"v": 1.1, "c": "est", "src": null, "tol": 0.5, "how": "panel 1.5 mm thick, 0.4 of it above the rim"},
+    "rim_w": {"v": 2.0, "c": "drw", "src": "G9", "tol": 0.1, "how": "S331 to S332"},
+    "lean_mm": {"v": 1.11, "c": "drw", "src": "G10", "tol": 0.1, "how": "each wall, from the rim to 1 mm above the underside"},
+    "bottom_edge_r": {"v": 1.0, "c": "drw", "src": "G10", "tol": 0.3, "how": "round between wall and underside"},
+    "rim_edge_r": {"v": 0.6, "c": "photo", "src": "REAR+HERO", "tol": 0.3, "how": "bright line along the rim"},
+    "inlay_recess_deep": {"v": 1.3, "c": "photo", "src": "U_BOTTOM+ENDUP", "tol": 0.4, "how": "step from the wall down to the metal; 1.65 at the lower edge of the used unit"},
+    "inlay_band_w": {"v": 1.6, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "dark sloping band round the metal"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "underside of the case, 5.0 mm above the desk",
+    "c": "drw",
+    "src": "G9+G10",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[2.1, 0], [1.42, 0.3], [1.12, 1.0], [0.03, 32.35], [0.2, 32.85], [0.7, 33.05]], "w": 135.0, "d": 358.0, "r": 20.0},
+     {"box": [131.0, 354.0, 5], "r": 18.0, "at": [0, 0, 31.95], "cut": true},
+     {
+      "pts": [
+       [152.38, -3], [152.38, 0], [137.57, 9.7], [135.74, 10.51], [133.84, 11.03], [131.2, 11.2], [-65.5, 11.1], [-66.84, 11.4], [-68.18, 11.95], [-69.6, 12.68],
+       [-79.55, 18.58], [-81.19, 19.49], [-82.94, 20.23], [-85.52, 20.79], [-88.79, 20.9], [-144.11, 21.02], [-146.98, 20.42], [-148.88, 19.54], [-150.73, 18.32],
+       [-152.46, 16.54], [-153.49, 15.02], [-154.7, 11.7], [-154.85, 8.02], [-154.88, 0], [-154.88, -3]
+      ],
+      "d": 0.26,
+      "turn": 90,
+      "axis": [0.035, 0, 0.999],
+      "at": [66.345, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [152.23, -3], [152.23, 0], [137.42, 9.42], [135.63, 10.2], [133.79, 10.72], [131.2, 10.88], [-65.5, 10.78], [-66.93, 11.1], [-68.31, 11.66], [-69.76, 12.41],
+       [-79.71, 18.3], [-81.33, 19.21], [-83.03, 19.93], [-85.56, 20.47], [-88.8, 20.58], [-144.11, 20.7], [-146.89, 20.12], [-148.73, 19.27], [-150.53, 18.08],
+       [-152.21, 16.33], [-153.2, 14.89], [-154.39, 11.64], [-154.53, 8.02], [-154.56, 0], [-154.56, -3]
+      ],
+      "d": 0.78,
+      "turn": 90,
+      "axis": [0.035, 0, 0.999],
+      "at": [66.345, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [152.07, -3], [152.07, 0], [137.26, 9.14], [135.52, 9.9], [133.74, 10.4], [131.2, 10.56], [-65.5, 10.46], [-67.03, 10.79], [-68.45, 11.37], [-69.92, 12.13],
+       [-79.87, 18.03], [-81.48, 18.92], [-83.12, 19.62], [-85.59, 20.15], [-88.8, 20.26], [-144.11, 20.38], [-146.79, 19.81], [-148.57, 18.99], [-150.32, 17.83],
+       [-151.97, 16.12], [-152.91, 14.75], [-154.07, 11.58], [-154.21, 8.01], [-154.24, 0], [-154.24, -3]
+      ],
+      "d": 1.3,
+      "turn": 90,
+      "axis": [0.035, 0, 0.999],
+      "at": [66.345, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [151.91, -3], [151.91, 0], [137.11, 8.86], [135.42, 9.6], [133.69, 10.08], [131.2, 10.24], [-65.5, 10.14], [-67.12, 10.48], [-68.58, 11.08], [-70.08, 11.85],
+       [-80.04, 17.75], [-81.62, 18.63], [-83.22, 19.31], [-85.63, 19.84], [-88.8, 19.94], [-144.1, 20.06], [-146.69, 19.51], [-148.41, 18.71], [-150.11, 17.59],
+       [-151.73, 15.91], [-152.62, 14.62], [-153.76, 11.52], [-153.89, 8.01], [-153.92, 0], [-153.92, -3]
+      ],
+      "d": 1.82,
+      "turn": 90,
+      "axis": [0.035, 0, 0.999],
+      "at": [66.345, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [151.76, -3], [151.76, 0], [136.95, 8.58], [135.31, 9.3], [133.65, 9.77], [131.2, 9.92], [-65.5, 9.82], [-67.21, 10.18], [-68.72, 10.79], [-70.24, 11.58],
+       [-80.2, 17.48], [-81.76, 18.35], [-83.31, 19.01], [-85.66, 19.52], [-88.8, 19.62], [-144.1, 19.74], [-146.6, 19.2], [-148.26, 18.43], [-149.91, 17.34],
+       [-151.48, 15.71], [-152.33, 14.48], [-153.44, 11.46], [-153.57, 8.0], [-153.6, 0], [-153.6, -3]
+      ],
+      "d": 2.34,
+      "turn": 90,
+      "axis": [0.035, 0, 0.999],
+      "at": [66.345, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [151.64, -3], [151.64, 0], [136.84, 8.37], [135.23, 9.08], [133.61, 9.53], [131.2, 9.68], [-65.5, 9.58], [-67.28, 9.95], [-68.82, 10.57], [-70.36, 11.37],
+       [-80.32, 17.27], [-81.86, 18.13], [-83.38, 18.78], [-85.69, 19.28], [-88.8, 19.38], [-144.1, 19.5], [-146.52, 18.98], [-148.14, 18.22], [-149.75, 17.16],
+       [-151.3, 15.55], [-152.11, 14.38], [-153.21, 11.41], [-153.33, 8.0], [-153.36, 0], [-153.36, -3]
+      ],
+      "d": 4.6,
+      "turn": 90,
+      "axis": [0.035, 0, 0.999],
+      "at": [66.345, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [152.38, -3], [152.38, 0], [137.57, 9.7], [135.74, 10.51], [133.84, 11.03], [131.2, 11.2], [-65.5, 11.1], [-66.84, 11.4], [-68.18, 11.95], [-69.6, 12.68],
+       [-79.55, 18.58], [-81.19, 19.49], [-82.94, 20.23], [-85.52, 20.79], [-88.79, 20.9], [-144.11, 21.02], [-146.98, 20.42], [-148.88, 19.54], [-150.73, 18.32],
+       [-152.46, 16.54], [-153.49, 15.02], [-154.7, 11.7], [-154.85, 8.02], [-154.88, 0], [-154.88, -3]
+      ],
+      "d": 0.26,
+      "turn": 90,
+      "axis": [-0.035, 0, 0.999],
+      "at": [-66.345, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [152.23, -3], [152.23, 0], [137.42, 9.42], [135.63, 10.2], [133.79, 10.72], [131.2, 10.88], [-65.5, 10.78], [-66.93, 11.1], [-68.31, 11.66], [-69.76, 12.41],
+       [-79.71, 18.3], [-81.33, 19.21], [-83.03, 19.93], [-85.56, 20.47], [-88.8, 20.58], [-144.11, 20.7], [-146.89, 20.12], [-148.73, 19.27], [-150.53, 18.08],
+       [-152.21, 16.33], [-153.2, 14.89], [-154.39, 11.64], [-154.53, 8.02], [-154.56, 0], [-154.56, -3]
+      ],
+      "d": 0.78,
+      "turn": 90,
+      "axis": [-0.035, 0, 0.999],
+      "at": [-66.345, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [152.07, -3], [152.07, 0], [137.26, 9.14], [135.52, 9.9], [133.74, 10.4], [131.2, 10.56], [-65.5, 10.46], [-67.03, 10.79], [-68.45, 11.37], [-69.92, 12.13],
+       [-79.87, 18.03], [-81.48, 18.92], [-83.12, 19.62], [-85.59, 20.15], [-88.8, 20.26], [-144.11, 20.38], [-146.79, 19.81], [-148.57, 18.99], [-150.32, 17.83],
+       [-151.97, 16.12], [-152.91, 14.75], [-154.07, 11.58], [-154.21, 8.01], [-154.24, 0], [-154.24, -3]
+      ],
+      "d": 1.3,
+      "turn": 90,
+      "axis": [-0.035, 0, 0.999],
+      "at": [-66.345, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [151.91, -3], [151.91, 0], [137.11, 8.86], [135.42, 9.6], [133.69, 10.08], [131.2, 10.24], [-65.5, 10.14], [-67.12, 10.48], [-68.58, 11.08], [-70.08, 11.85],
+       [-80.04, 17.75], [-81.62, 18.63], [-83.22, 19.31], [-85.63, 19.84], [-88.8, 19.94], [-144.1, 20.06], [-146.69, 19.51], [-148.41, 18.71], [-150.11, 17.59],
+       [-151.73, 15.91], [-152.62, 14.62], [-153.76, 11.52], [-153.89, 8.01], [-153.92, 0], [-153.92, -3]
+      ],
+      "d": 1.82,
+      "turn": 90,
+      "axis": [-0.035, 0, 0.999],
+      "at": [-66.345, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [151.76, -3], [151.76, 0], [136.95, 8.58], [135.31, 9.3], [133.65, 9.77], [131.2, 9.92], [-65.5, 9.82], [-67.21, 10.18], [-68.72, 10.79], [-70.24, 11.58],
+       [-80.2, 17.48], [-81.76, 18.35], [-83.31, 19.01], [-85.66, 19.52], [-88.8, 19.62], [-144.1, 19.74], [-146.6, 19.2], [-148.26, 18.43], [-149.91, 17.34],
+       [-151.48, 15.71], [-152.33, 14.48], [-153.44, 11.46], [-153.57, 8.0], [-153.6, 0], [-153.6, -3]
+      ],
+      "d": 2.34,
+      "turn": 90,
+      "axis": [-0.035, 0, 0.999],
+      "at": [-66.345, 0, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [151.64, -3], [151.64, 0], [136.84, 8.37], [135.23, 9.08], [133.61, 9.53], [131.2, 9.68], [-65.5, 9.58], [-67.28, 9.95], [-68.82, 10.57], [-70.36, 11.37],
+       [-80.32, 17.27], [-81.86, 18.13], [-83.38, 18.78], [-85.69, 19.28], [-88.8, 19.38], [-144.1, 19.5], [-146.52, 18.98], [-148.14, 18.22], [-149.75, 17.16],
+       [-151.3, 15.55], [-152.11, 14.38], [-153.21, 11.41], [-153.33, 8.0], [-153.36, 0], [-153.36, -3]
+      ],
+      "d": 4.6,
+      "turn": 90,
+      "axis": [-0.035, 0, 0.999],
+      "at": [-66.345, 0, 0],
+      "cut": true
+     },
+     {"cyl": [11.0, 8], "at": [38.5, -172.0, 16.21], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [11.0, 8], "at": [24.5, -172.0, 16.21], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [5.3, 8], "at": [31.5, -172.0, 9.21], "axis": [0, -1, 0], "cut": true},
+     {"box": [16.2, 12.21, 12], "at": [3.1, -168.0, 17.02], "axis": [0, -1, 0], "cut": true},
+     {"box": [16.2, 12.21, 12], "at": [-16.9, -168.0, 17.02], "axis": [0, -1, 0], "cut": true},
+     {"box": [12.6, 11.01, 12], "at": [-38.4, -168.0, 17.02], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [7.0, 8], "at": [0.0, 172.0, 20.12], "axis": [0, 1, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "plastic",
+   "colour": "#1f1f23",
+   "finish": "fine satin texture, the same on all walls and on the underside",
+   "detail": [
+    "One tub with leaning walls: 135.0 x 358.0 at the rim, 132.8 x 355.8 just above the desk side; plan corners 20 mm round at the rim, 18.9 at the bottom.",
+    "A flat rim 2 mm wide runs round the steel panel; between them is a dark gap of 0.5 mm.",
+    "Each end wall has a shallow recess along its lower edge for the brushed metal inlay; its border is a dark sloping band 1.6 mm wide. The recess is open at the underside.",
+    "All words and signs on the front and rear wall are sunk into the plastic (about 0.3 mm), same colour, no paint."
+   ],
+   "references": [
+    {"source": "G9", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "outline from above", "pdf_page": 9},
+    {
+     "source": "G10",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf",
+     "shows": "rear and front outline with the lean of the walls, every opening",
+     "pdf_page": 10
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Back_2800-scaled.jpg",
+     "shows": "rear wall, lower corners, feet",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Side_Profile_2800-scaled.jpg",
+     "shows": "right end with the recess",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_3Quarter_2800-scaled.jpg",
+     "shows": "front wall and front corners",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {
+     "source": "U_BOTTOM",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213606231yugwfc34.jpg",
+     "shows": "underside, rear half: flat, no screw heads in sight",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    }
+   ],
+   "build": [
+    "Build the leaning tub from the solids.",
+    "Cut the pocket for the steel panel.",
+    "Cut the two recesses with their sloping band.",
+    "Cut the openings of the rear wall and the headphone hole.",
+    "Press the words into the walls 0.3 mm deep."
+   ],
+   "unknown": ["wall thickness and the inside", "front half of the underside (no picture)", "depth of the sunk letters"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_panel",
+   "name": "Steel top panel (cover)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 130.0, "c": "drw", "src": "G9", "tol": 0.1, "how": "S330.w"},
+    "d": {"v": 353.0, "c": "drw", "src": "G9", "tol": 0.1, "how": "S330.h"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual sheet for a steel front panel; 0.4 of it stands above the rim"}
+   },
+   "dims": {
+    "corner_r": {"v": 17.5, "c": "drw", "src": "G9", "tol": 0.1, "how": "S330"},
+    "gap_to_case": {"v": 0.5, "c": "drw", "src": "G9", "tol": 0.1, "how": "S330 to S332"},
+    "proud_of_rim": {"v": 0.4, "c": "photo", "src": "REAR+SIDE+HERO", "tol": 0.1, "how": "steel panel stands proud of the plastic rim; three photos solved together"}
+   },
+   "look": {"type": "plate"},
+   "material": "steel",
+   "colour": "#131112",
+   "finish": "matt black coat with a fine grain; white print; pattern of gloss black dots",
+   "detail": [
+    "Held by eight black countersunk Torx screws.",
+    "The eight fader screws and four slots lie in the middle field, which has no dots.",
+    "The dots are gloss black on matt black: they look lighter or darker than the panel, depending on the light."
+   ],
+   "references": [
+    {"source": "G9", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "outline and every opening", "pdf_page": 9},
+    {
+     "source": "TOP",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/09/ProductDetails-31.jpeg",
+     "shows": "straight on, keys off",
+     "found_on": "https://djtechtools.com/2011/09/30/new-allen-and-heath-controller-the-k2/"
+    },
+    {
+     "source": "CAPS",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/05/k2-faders-buttons-closeup.jpg",
+     "shows": "grain, dots and print close up",
+     "found_on": "https://djtechtools.com/2012/05/15/review-allen-heath-xonek2"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Back_2800-scaled.jpg",
+     "shows": "edge of the plate above the rim",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {
+     "source": "U_TOP",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/d38cbfa3cc137c325c91fb811b431709922ea7caa4c0617f8e6c820fbd4fd19f/i-img675x1200-1785136348840722bjaybs8.jpg",
+     "shows": "used unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1238643282"
+    }
+   ],
+   "build": [
+    "Flat plate, 17.5 mm corners, edge broken 0.2 mm.",
+    "Cut one opening for every key, light window, knob nut and fader slot from assembly.json.",
+    "Print from dossier.json: the gloss black dots first, the white print over them."
+   ],
+   "unknown": ["true thickness"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 19.7, "c": "photo", "src": "REAR+SIDE+U_BOTTOM", "tol": 0.3, "how": "19.8 +- 0.4 on three photos; the K1 guide draws 19.71"},
+    "h": {"v": 5.0, "c": "photo", "src": "REAR+SIDE", "tol": 0.25, "how": "desk to the lower edge of the case, 5.1 to 5.3 read; the K1 guide draws 5.0"}
+   },
+   "dims": {"edge_r": {"v": 1.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "lower edge"}},
+   "profile": {"kind": "revolve", "rz": [[8.86, 0], [9.35, 0.15], [9.7, 0.5], [9.86, 0.96], [9.95, 5.0]], "base": "desk", "c": "photo", "src": "REAR", "tol": 0.3},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0c0c0d",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Back_2800-scaled.jpg",
+     "shows": "both rear feet",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {
+     "source": "U_BOTTOM",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213606231yugwfc34.jpg",
+     "shows": "two rear feet from below: flat round discs",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Side_Profile_2800-scaled.jpg",
+     "shows": "front and rear foot from the end",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {
+     "source": "U_FRONT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213606808kwmtxu34.jpg",
+     "shows": "two front feet",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    }
+   ],
+   "build": ["Turn the outline."],
+   "unknown": ["how it is fixed"],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "side_inlay",
+   "name": "Brushed metal inlay of the end wall",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 304.88, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "length along the lower edge"},
+    "hgt": {"v": 19.42, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "height at the rear end"},
+    "protrude": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "usual sheet for a trim piece"}
+   },
+   "dims": {
+    "low_part_height": {"v": 9.55, "c": "photo", "src": "SIDE", "tol": 0.15, "how": "front part"},
+    "slope_y0": {"v": 98.6, "c": "photo", "src": "SIDE", "tol": 0.5, "how": "top of the slope"},
+    "slope_y1": {"v": 108.6, "c": "photo", "src": "SIDE", "tol": 0.5, "how": "foot of the slope"},
+    "front_tip_y": {"v": 330.6, "c": "photo", "src": "SIDE", "tol": 0.5, "how": "pointed end at the lower edge"},
+    "rear_y": {"v": 25.72, "c": "photo", "src": "SIDE", "tol": 0.3, "how": "straight rear edge"},
+    "rear_corner_r": {"v": 9.0, "c": "photo", "src": "SIDE", "tol": 0.6, "how": "upper rear corner"},
+    "slope_deg": {"v": 30.0, "c": "photo", "src": "SIDE", "tol": 1.5, "how": "both slopes"}
+   },
+   "profile": {
+    "kind": "outline_xy",
+    "xy": [
+     [-152.44, 9.71], [-137.64, 1.41], [-136.04, 0.71], [-134.44, 0.26], [-132.04, 0.11], [64.66, 0.21], [66.46, -0.16], [68.01, -0.79], [69.56, -1.59], [79.52, -7.49],
+     [81.06, -8.35], [82.56, -8.99], [84.86, -9.49], [87.96, -9.59], [143.26, -9.71], [145.66, -9.19], [147.26, -8.44], [148.86, -7.39], [150.4, -5.79], [151.2, -4.64],
+     [152.29, -1.69], [152.41, 1.71], [152.44, 9.71]
+    ],
+    "base": "back of the sheet; x runs to the rear, y down",
+    "c": "photo",
+    "src": "SIDE",
+    "tol": 0.2
+   },
+   "look": {"type": "label", "style": "brushed metal"},
+   "material": "aluminium",
+   "colour": "#b4b4bc",
+   "finish": "brushed along its length, clear coat, black print",
+   "detail": [
+    "Low at the front (9.5 mm), high at the rear (19.4 mm), with a 30 degree slope between y 98.6 and 108.6.",
+    "The front end runs out to a point at the lower edge, 30 degrees.",
+    "Its lower edge is level with the underside of the case.",
+    "The left end wall has the mirror image: the high part is at the rear there too.",
+    "The black mark and name on the high part are the maker's: leave that zone blank."
+   ],
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Side_Profile_2800-scaled.jpg",
+     "shows": "right end straight on",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {
+     "source": "ENDUP",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/10/k2side.jpg",
+     "shows": "grain, band and recess close up",
+     "found_on": "https://djtechtools.com/2011/10/05/exclusive-look-allen-heath-xone-k2/"
+    },
+    {
+     "source": "U_LEFT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213604746luhzyr34.jpg",
+     "shows": "left end: mirror image",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    },
+    {
+     "source": "U_SIDE",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/d38cbfa3cc137c325c91fb811b431709922ea7caa4c0617f8e6c820fbd4fd19f/i-img675x1200-1785136348840758lrr4oq8.jpg",
+     "shows": "full length on a used unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1238643282"
+    }
+   ],
+   "build": [
+    "Sheet from the outline, edges broken 0.1 mm.",
+    "Fine lengthwise brush lines, anisotropic highlight.",
+    "Lay it into the recess, parallel to the leaning wall; mirror it for the left end."
+   ],
+   "unknown": ["true thickness", "how it is fixed (glued, most likely)"],
+   "used_for": ["inlay_right", "inlay_left"]
+  },
+  {
+   "id": "panel_screw",
+   "name": "Countersunk panel screw",
+   "kind": "screw",
+   "count": 8,
+   "size": {"dia": {"v": 5.29, "c": "drw", "src": "G9", "tol": 0.1, "how": "S103.dia"}, "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.15, "how": "flush with the panel"}},
+   "dims": {
+    "countersink_dia": {"v": 5.81, "c": "drw", "src": "G9", "tol": 0.1, "how": "S102.dia"},
+    "recess": "six-lobe (Torx)",
+    "recess_dia": {"v": 2.6, "c": "photo", "src": "TOP+U_LEVER", "tol": 0.4, "how": "star across its tips"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel face",
+    "c": "drw",
+    "src": "G9",
+    "tol": 0.1,
+    "solids": [
+     {"rz": [[1.5, -2.0], [2.65, -0.35], [2.65, 0.02], [2.5, 0.05]]},
+     {"box": [2.6, 0.75, 1.4], "at": [0, 0, -1.2], "turn": 0, "cut": true},
+     {"box": [2.6, 0.75, 1.4], "at": [0, 0, -1.2], "turn": 60, "cut": true},
+     {"box": [2.6, 0.75, 1.4], "at": [0, 0, -1.2], "turn": 120, "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#1a1a1c",
+   "finish": "black oxide, satin; grey where worn",
+   "references": [
+    {"source": "G9", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "eight heads with their countersinks", "pdf_page": 9},
+    {
+     "source": "TOP",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/09/ProductDetails-31.jpeg",
+     "shows": "eight black heads",
+     "found_on": "https://djtechtools.com/2011/09/30/new-allen-and-heath-controller-the-k2/"
+    },
+    {
+     "source": "U_LEVER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213605739iruyky34.jpg",
+     "shows": "six-lobe recess close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/09/ProductDetails.jpeg",
+     "shows": "one head beside the LAYER key",
+     "found_on": "https://djtechtools.com/2011/09/30/new-allen-and-heath-controller-the-k2/"
+    }
+   ],
+   "build": ["Countersunk head level with the panel, six-lobe recess 1.2 mm deep."],
+   "unknown": ["thread and length"],
+   "used_for": ["panel_screw_1", "panel_screw_2", "panel_screw_3", "panel_screw_4", "panel_screw_5", "panel_screw_6", "panel_screw_7", "panel_screw_8"]
+  },
+  {
+   "id": "encoder_knob",
+   "name": "Push encoder knob, flat top",
+   "kind": "encoder",
+   "count": 6,
+   "size": {
+    "dia": {"v": 12.0, "c": "photo", "src": "REAR", "tol": 0.1, "how": "cap at its foot; the drawing shows 11.99"},
+    "skirt_dia": {"v": 16.0, "c": "drw", "src": "G9", "tol": 0.1, "how": "S52.dia"},
+    "h": {"v": 16.2, "c": "photo", "src": "REAR+SIDE+HERO", "tol": 0.15, "how": "top of the encoder knobs above the panel, 16.22 +- 0.11 in the joint solution"}
+   },
+   "dims": {
+    "underside_above_panel": {"v": 2.05, "c": "photo", "src": "REAR+SIDE", "tol": 0.15, "how": "lower edge of the skirt"},
+    "cap_top_dia": {"v": 10.4, "c": "photo", "src": "REAR", "tol": 0.15, "how": "below the round edge"},
+    "flat_top_dia": {"v": 8.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "where the edge begins to round"},
+    "skirt_top_above_panel": {"v": 6.8, "c": "photo", "src": "REAR", "tol": 0.2, "how": "corner between cap and skirt"},
+    "groove_w": {"v": 1.0, "c": "photo", "src": "REAR+U_KNOBS", "tol": 0.25, "how": "six grooves"},
+    "groove_len": {"v": 6.9, "c": "photo", "src": "REAR", "tol": 0.4, "how": "from the top edge down, round lower end"},
+    "groove_deep": {"v": 0.4, "c": "photo", "src": "REAR", "tol": 0.2, "how": "shadow in the groove"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned outline [radius, height above the panel] and six grooves",
+    "rz": [
+     [7.2, 2.05], [8.0, 2.05], [7.98, 2.7], [7.93, 3.5], [7.88, 4.2], [7.8, 4.6], [7.63, 5.0], [7.29, 5.4], [6.88, 5.8], [6.56, 6.2], [6.25, 6.45], [5.99, 6.8], [5.87, 9.2],
+     [5.77, 11.2], [5.69, 13.2], [5.64, 14.4], [5.6, 15.03], [5.55, 15.24], [5.47, 15.44], [5.35, 15.64], [5.15, 15.85], [4.75, 16.06], [4.3, 16.2], [3.4, 16.05], [0, 16.0]
+    ],
+    "base": "panel face; the knob starts 2.05 above it",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.12,
+    "solids": [
+     {
+      "rz": [
+       [7.2, 2.05], [8.0, 2.05], [7.98, 2.7], [7.93, 3.5], [7.88, 4.2], [7.8, 4.6], [7.63, 5.0], [7.29, 5.4], [6.88, 5.8], [6.56, 6.2], [6.25, 6.45], [5.99, 6.8],
+       [5.87, 9.2], [5.77, 11.2], [5.69, 13.2], [5.64, 14.4], [5.6, 15.03], [5.55, 15.24], [5.47, 15.44], [5.35, 15.64], [5.15, 15.85], [4.75, 16.06], [4.3, 16.2],
+       [3.4, 16.05], [0, 16.0]
+      ]
+     },
+     {"cyl": [1.0, 8.9], "at": [2.92, -5.07, 9.3], "cut": true},
+     {"cyl": [1.0, 8.9], "at": [5.85, -0.0, 9.3], "cut": true},
+     {"cyl": [1.0, 8.9], "at": [2.92, 5.07, 9.3], "cut": true},
+     {"cyl": [1.0, 8.9], "at": [-2.93, 5.07, 9.3], "cut": true},
+     {"cyl": [1.0, 8.9], "at": [-5.85, 0.0, 9.3], "cut": true},
+     {"cyl": [1.0, 8.9], "at": [-2.93, -5.07, 9.3], "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder_small fluted", "cap_color": "#1f1f21", "body_color": "#1f1f21", "ribs": 6},
+   "material": "black plastic with a soft satin skin",
+   "colour": "#1f1f21",
+   "finish": "satin; the grooves and the lower edge catch the light",
+   "detail": [
+    "Flat top with a shallow dish, no line: that is how it differs from the pot knob.",
+    "Same skirt and same six grooves as the pot knob, 1.1 mm higher.",
+    "Stands higher than the pot knob above the panel: the silver nut can be seen below the skirt."
+   ],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual push switch of an encoder"}},
+   "mount": "pushed onto the shaft of the encoder",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Back_2800-scaled.jpg",
+     "shows": "four knobs from behind, side outline",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {"source": "G9", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "three circles: 16.0, 12.3, 12.0", "pdf_page": 9},
+    {
+     "source": "JACK",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/10/k2headphones.jpg",
+     "shows": "two knobs close up",
+     "found_on": "https://djtechtools.com/2011/10/05/exclusive-look-allen-heath-xone-k2/"
+    },
+    {
+     "source": "U_KNOBS",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213605504rrgjdb34.jpg",
+     "shows": "four knobs from above",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/09/ProductDetails.jpeg",
+     "shows": "two knobs at an angle",
+     "found_on": "https://djtechtools.com/2011/09/30/new-allen-and-heath-controller-the-k2/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Side_Profile_2800-scaled.jpg",
+     "shows": "height against the pots",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    }
+   ],
+   "build": ["Turn the outline.", "Cut six grooves, 60 degrees apart.", "Dish the top 0.2 mm."],
+   "unknown": ["maker part number", "depth of the dish"],
+   "used_for": ["encoder_1", "encoder_2", "encoder_3", "encoder_4", "encoder_5", "encoder_6"]
+  },
+  {
+   "id": "encoder_nut",
+   "name": "Hex nut of the encoder with its dark bush",
+   "kind": "other",
+   "count": 6,
+   "size": {
+    "w": {"v": 11.0, "c": "photo", "src": "REAR+G10", "tol": 0.15, "how": "across the flats; the rear drawing shows 11.0"},
+    "d": {"v": 11.0, "c": "photo", "src": "REAR+G10", "tol": 0.15, "how": "across the flats"},
+    "h": {"v": 1.45, "c": "photo", "src": "REAR", "tol": 0.1, "how": "top of the nut above the panel"}
+   },
+   "dims": {
+    "bush_dia": {"v": 8.2, "c": "photo", "src": "REAR", "tol": 0.4, "how": "dark neck between nut and knob"},
+    "across_corners": {"v": 12.7, "c": "photo", "src": "REAR", "tol": 0.2, "how": "11.0 / cos 30"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel face",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.15,
+    "solids": [
+     {"xy": [[6.35, 0.0], [3.18, 5.5], [-3.18, 5.5], [-6.35, 0.0], [-3.18, -5.5], [3.18, -5.5]], "h": 1.45, "metal": true, "colour": "#c9ccca"},
+     {"cyl": [8.2, 1.0], "at": [0, 0, 1.4], "colour": "#141416"}
+    ]
+   },
+   "look": {"type": "nut"},
+   "material": "steel, bright zinc",
+   "colour": "#c9ccca",
+   "finish": "bright, slightly rounded upper edges",
+   "detail": ["Seen from low angles below the encoder skirts; the skirt covers it from above."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Back_2800-scaled.jpg",
+     "shows": "four nuts from behind",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {
+     "source": "JACK",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/10/k2headphones.jpg",
+     "shows": "nut under a lower encoder",
+     "found_on": "https://djtechtools.com/2011/10/05/exclusive-look-allen-heath-xone-k2/"
+    },
+    {
+     "source": "ENDUP",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/10/k2side.jpg",
+     "shows": "nut close up",
+     "found_on": "https://djtechtools.com/2011/10/05/exclusive-look-allen-heath-xone-k2/"
+    },
+    {"source": "G10", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "four nuts, 11 mm wide", "pdf_page": 10}
+   ],
+   "build": ["Hexagon 11 mm across flats, 1.45 high, corners chamfered.", "Dark neck 8.2 mm on it."],
+   "unknown": ["thread (M7 or M9 bush is usual)"],
+   "used_for": ["encoder_nut_1", "encoder_nut_2", "encoder_nut_3", "encoder_nut_4", "encoder_nut_5", "encoder_nut_6"]
+  },
+  {
+   "id": "pot_knob",
+   "name": "Rotary knob with white line, domed top",
+   "kind": "knob",
+   "count": 12,
+   "size": {
+    "dia": {"v": 11.75, "c": "photo", "src": "SIDE+REAR", "tol": 0.15, "how": "cap in the middle; the drawing shows 12.0 at the foot"},
+    "skirt_dia": {"v": 16.0, "c": "drw", "src": "G9", "tol": 0.1, "how": "S130.dia"},
+    "h": {"v": 15.1, "c": "photo", "src": "SIDE", "tol": 0.25, "how": "top of the dome above the panel, 15.16 +- 0.26 in the joint solution"}
+   },
+   "dims": {
+    "underside_above_panel": {"v": 1.1, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "lower edge of the skirt"},
+    "skirt_top_above_panel": {"v": 5.4, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "corner between cap and skirt"},
+    "line_w": {"v": 1.0, "c": "photo", "src": "HERO+U_KNOBS", "tol": 0.15, "how": "white line"},
+    "line_len_in_plan": {"v": 6.84, "c": "drw", "src": "G9", "tol": 0.1, "how": "S123.h"},
+    "line_r0": {"v": 1.93, "c": "drw", "src": "G9", "tol": 0.1, "how": "S123: starts 1.9 from the middle and ends 8.8 out"},
+    "groove_w": {"v": 1.0, "c": "photo", "src": "U_KNOBS", "tol": 0.25, "how": "six grooves"},
+    "groove_len": {"v": 6.9, "c": "photo", "src": "SIDE", "tol": 0.5, "how": "as on the encoder knob"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned outline [radius, height above the panel], six grooves and the white line",
+    "rz": [
+     [7.2, 1.1], [8.0, 1.1], [7.95, 2.5], [7.8, 3.2], [7.57, 3.8], [6.95, 4.45], [6.2, 5.1], [6.02, 5.6], [5.75, 12.8], [5.72, 13.1], [5.65, 13.4], [5.55, 13.65],
+     [5.45, 13.9], [5.3, 14.15], [5.1, 14.4], [4.3, 14.7], [2.6, 14.95], [0, 15.1]
+    ],
+    "base": "panel face; the knob starts 1.1 above it",
+    "c": "photo",
+    "src": "SIDE",
+    "tol": 0.2,
+    "solids": [
+     {
+      "rz": [
+       [7.2, 1.1], [8.0, 1.1], [7.95, 2.5], [7.8, 3.2], [7.57, 3.8], [6.95, 4.45], [6.2, 5.1], [6.02, 5.6], [5.75, 12.8], [5.72, 13.1], [5.65, 13.4], [5.55, 13.65],
+       [5.45, 13.9], [5.3, 14.15], [5.1, 14.4], [4.3, 14.7], [2.6, 14.95], [0, 15.1]
+      ]
+     },
+     {"cyl": [1.0, 8.9], "at": [2.92, -5.07, 8.2], "cut": true},
+     {"cyl": [1.0, 8.9], "at": [5.85, -0.0, 8.2], "cut": true},
+     {"cyl": [1.0, 8.9], "at": [2.92, 5.07, 8.2], "cut": true},
+     {"cyl": [1.0, 8.9], "at": [-2.93, 5.07, 8.2], "cut": true},
+     {"cyl": [1.0, 8.9], "at": [-5.85, 0.0, 8.2], "cut": true},
+     {"cyl": [1.0, 8.9], "at": [-2.93, -5.07, 8.2], "cut": true},
+     {
+      "box": [1.0, 7.2, 12.0],
+      "at": [0, -4.4, 4.0],
+      "within": [
+       {
+        "rz": [
+         [7.24, 1.13], [8.04, 1.13], [7.99, 2.53], [7.84, 3.23], [7.61, 3.83], [6.99, 4.48], [6.24, 5.13], [6.06, 5.63], [5.79, 12.83], [5.76, 13.13], [5.69, 13.43],
+         [5.59, 13.68], [5.49, 13.93], [5.34, 14.18], [5.14, 14.43], [4.34, 14.73], [2.64, 14.98], [0.04, 15.13]
+        ]
+       }
+      ],
+      "colour": "#efefec"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#1f1f21", "body_color": "#1f1f21", "ribs": 6},
+   "material": "black plastic with a soft satin skin",
+   "colour": "#1f1f21",
+   "finish": "satin; the grooves and the lower edge catch the light",
+   "detail": [
+    "Low dome instead of the flat top of the encoder knob.",
+    "White line 1.0 mm wide: from near the middle of the dome over the edge, down the side and out over the shoulder of the skirt.",
+    "Six grooves like the encoder knob; the line lies in the middle between two of them.",
+    "End stops: turns from the mark at 210 degrees to the mark at 150 degrees."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "G9", "tol": 5, "how": "end marks at 210 and 150 degrees"}},
+   "mount": "pushed onto the shaft of the pot",
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Side_Profile_2800-scaled.jpg",
+     "shows": "twelve knobs from the end, outline",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_3Quarter_2800-scaled.jpg",
+     "shows": "white lines at many angles",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {"source": "G9", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "circles 16.0, 12.3, 12.0 and the line", "pdf_page": 9},
+    {
+     "source": "U_KNOBS",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213605504rrgjdb34.jpg",
+     "shows": "twelve knobs from above",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    },
+    {
+     "source": "ENDUP",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/10/k2side.jpg",
+     "shows": "three knobs close up",
+     "found_on": "https://djtechtools.com/2011/10/05/exclusive-look-allen-heath-xone-k2/"
+    }
+   ],
+   "build": ["Turn the outline.", "Cut six grooves at 30, 90, 150 ... degrees from the line.", "Lay the white line on the surface."],
+   "unknown": ["maker part number"],
+   "used_for": ["pot_1_1", "pot_2_1", "pot_3_1", "pot_1_2", "pot_2_2", "pot_3_2", "pot_1_3", "pot_2_3", "pot_3_3", "pot_1_4", "pot_2_4", "pot_3_4"]
+  },
+  {
+   "id": "pot_nut",
+   "name": "Black nut of the pot",
+   "kind": "other",
+   "count": 12,
+   "size": {
+    "dia": {"v": 11.5, "c": "photo", "src": "SIDE+REAR", "tol": 0.6, "how": "dark ring below the skirt"},
+    "h": {"v": 1.0, "c": "photo", "src": "SIDE", "tol": 0.3, "how": "fills the gap below the skirt"}
+   },
+   "look": {"type": "nut"},
+   "material": "steel or plastic, black",
+   "colour": "#121214",
+   "finish": "satin black",
+   "detail": [
+    "Hardly seen: the skirt of the pot knob covers it, only a dark line shows from the side.",
+    "The guide calls this way of building \"nutted pots\": every pot is held to the steel panel by its nut."
+   ],
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Side_Profile_2800-scaled.jpg",
+     "shows": "dark gap below the pot skirts",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {
+     "source": "ENDUP",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/10/k2side.jpg",
+     "shows": "pots at a low angle",
+     "found_on": "https://djtechtools.com/2011/10/05/exclusive-look-allen-heath-xone-k2/"
+    },
+    {
+     "source": "G5",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf",
+     "shows": "\"nutted pots\" in the list of features",
+     "pdf_page": 5
+    }
+   ],
+   "build": ["Black ring below the knob."],
+   "unknown": ["shape: a hexagon is likely, only its shadow can be seen"],
+   "used_for": [
+    "pot_nut_1_1",
+    "pot_nut_2_1",
+    "pot_nut_3_1",
+    "pot_nut_1_2",
+    "pot_nut_2_2",
+    "pot_nut_3_2",
+    "pot_nut_1_3",
+    "pot_nut_2_3",
+    "pot_nut_3_3",
+    "pot_nut_1_4",
+    "pot_nut_2_4",
+    "pot_nut_3_4"
+   ]
+  },
+  {
+   "id": "key",
+   "name": "Key, small (pot keys and matrix A to P)",
+   "kind": "button",
+   "count": 28,
+   "size": {
+    "w": {"v": 18.02, "c": "drw", "src": "G9", "tol": 0.1, "how": "S496.w"},
+    "d": {"v": 10.99, "c": "drw", "src": "G9", "tol": 0.1, "how": "S496.h"},
+    "h": {"v": 0.65, "c": "photo", "src": "SIDE+G10", "tol": 0.2, "how": "raised field above the panel; the rear drawing shows the key 1.05 above the rim"},
+    "corner_r": {"v": 1.84, "c": "drw", "src": "G9", "tol": 0.1, "how": "S496.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.39, "c": "drw", "src": "G9", "tol": 0.1, "how": "S497.w"},
+    "opening_d": {"v": 11.39, "c": "drw", "src": "G9", "tol": 0.1, "how": "S497.h"},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "G9", "tol": 0.1, "how": "S497.r"},
+    "flange_above_panel": {"v": 0.0, "c": "photo", "src": "U_KEYS+SIDE", "tol": 0.25, "how": "flat rim about level with the panel"},
+    "field_w": {"v": 16.0, "c": "drw", "src": "G9", "tol": 0.1, "how": "S499.w"},
+    "field_d": {"v": 9.01, "c": "drw", "src": "G9", "tol": 0.1, "how": "S499.h"},
+    "field_corner_r": {"v": 0.83, "c": "drw", "src": "G9", "tol": 0.1, "how": "S499.r"},
+    "field_edge": {"v": 0.1, "c": "drw", "src": "G9", "tol": 0.1, "how": "S499 to S498: small rounding of the upper edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel face",
+    "c": "drw",
+    "src": "G9",
+    "tol": 0.12,
+    "solids": [{"inset": [[0, -1.3], [0, -0.12], [0.12, 0]], "w": 18.02, "d": 10.99, "r": 1.84}, {"inset": [[0, -0.1], [0, 0.55], [0.1, 0.65]], "w": 16.0, "d": 9.01, "r": 0.83}]
+   },
+   "look": {"type": "button", "style": "rect lit_full", "light": "#ff0a1e", "cap_color": "#e6e6e4"},
+   "material": "milky white translucent plastic",
+   "colour": "#e6e6e4",
+   "finish": "satin",
+   "detail": [
+    "The same piece 28 times: 12 under the pots, 16 in the matrix.",
+    "No print on the key itself; the letters A to P are on the panel above it.",
+    "New keys are cool white; with the years they turn cream or yellow, each one differently (#c4c196 to #cbba71 on a used unit)."
+   ],
+   "light": {
+    "colour": "red #ff0a1e, amber #ff6a04 or green #7ee800",
+    "where": "the whole key glows, rim and raised field alike; two or three LEDs below it leave slightly brighter spots"
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {"source": "G9", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "opening, rim, raised field", "pdf_page": 9},
+    {
+     "source": "U_KEYS",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213605982metou034.jpg",
+     "shows": "sixteen keys close up: rim and field",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/09/ProductDetails.jpeg",
+     "shows": "keys A to P, off",
+     "found_on": "https://djtechtools.com/2011/09/30/new-allen-and-heath-controller-the-k2/"
+    },
+    {
+     "source": "AMBER",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/10/k2layers.jpg",
+     "shows": "keys lit amber",
+     "found_on": "https://djtechtools.com/2011/10/05/exclusive-look-allen-heath-xone-k2/"
+    },
+    {
+     "source": "U_GREEN",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213605000bi0r9l34.jpg",
+     "shows": "keys lit green and orange",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    },
+    {
+     "source": "U_RED",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213605256tadzjq34.jpg",
+     "shows": "keys lit red",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Side_Profile_2800-scaled.jpg",
+     "shows": "height above the panel",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    }
+   ],
+   "build": ["Flat milky rim 1 mm wide, level with the panel.", "Raised field on it with nearly upright sides.", "Even glow with slightly brighter spots over the LEDs."],
+   "unknown": ["how far it sinks when pressed"],
+   "used_for": [
+    "key_1_1",
+    "key_2_1",
+    "key_3_1",
+    "grid_1_1",
+    "grid_2_1",
+    "grid_3_1",
+    "grid_4_1",
+    "key_1_2",
+    "key_2_2",
+    "key_3_2",
+    "grid_1_2",
+    "grid_2_2",
+    "grid_3_2",
+    "grid_4_2",
+    "key_1_3",
+    "key_2_3",
+    "key_3_3",
+    "grid_1_3",
+    "grid_2_3",
+    "grid_3_3",
+    "grid_4_3",
+    "key_1_4",
+    "key_2_4",
+    "key_3_4",
+    "grid_1_4",
+    "grid_2_4",
+    "grid_3_4",
+    "grid_4_4"
+   ]
+  },
+  {
+   "id": "key_large",
+   "name": "Key, large (LAYER and SHIFT)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 18.02, "c": "drw", "src": "G9", "tol": 0.1, "how": "S566.w"},
+    "d": {"v": 17.98, "c": "drw", "src": "G9", "tol": 0.1, "how": "S566.h"},
+    "h": {"v": 0.65, "c": "photo", "src": "SIDE+G10", "tol": 0.2, "how": "raised field above the panel; the rear drawing shows the key 1.05 above the rim"},
+    "corner_r": {"v": 1.83, "c": "drw", "src": "G9", "tol": 0.1, "how": "S566.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.39, "c": "drw", "src": "G9", "tol": 0.1, "how": "S567.w"},
+    "opening_d": {"v": 18.42, "c": "drw", "src": "G9", "tol": 0.1, "how": "S567.h"},
+    "opening_corner_r": {"v": 2.02, "c": "drw", "src": "G9", "tol": 0.1, "how": "S567.r"},
+    "flange_above_panel": {"v": 0.0, "c": "photo", "src": "U_KEYS+SIDE", "tol": 0.25, "how": "flat rim about level with the panel"},
+    "field_w": {"v": 16.0, "c": "drw", "src": "G9", "tol": 0.1, "how": "S569.w"},
+    "field_d": {"v": 15.99, "c": "drw", "src": "G9", "tol": 0.1, "how": "S569.h"},
+    "field_corner_r": {"v": 0.81, "c": "drw", "src": "G9", "tol": 0.1, "how": "S569.r"},
+    "field_edge": {"v": 0.1, "c": "drw", "src": "G9", "tol": 0.1, "how": "S569 to S568: small rounding of the upper edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel face",
+    "c": "drw",
+    "src": "G9",
+    "tol": 0.12,
+    "solids": [{"inset": [[0, -1.3], [0, -0.12], [0.12, 0]], "w": 18.02, "d": 17.98, "r": 1.83}, {"inset": [[0, -0.1], [0, 0.55], [0.1, 0.65]], "w": 16.0, "d": 15.99, "r": 0.81}]
+   },
+   "look": {"type": "button", "style": "rect lit_full", "light": "#ff0a1e", "cap_color": "#e6e6e4"},
+   "material": "milky white translucent plastic",
+   "colour": "#e6e6e4",
+   "finish": "satin",
+   "detail": ["Same build as the small key, 18.0 mm square.", "The words LAYER and SHIFT stand on the panel, not on the key."],
+   "light": {
+    "colour": "red #ff0a1e, amber #ff6a04 or green #7ee800",
+    "where": "the whole key glows, rim and raised field alike; two or three LEDs below it leave slightly brighter spots"
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual tact switch"}},
+   "references": [
+    {"source": "G9", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "opening, rim, raised field", "pdf_page": 9},
+    {
+     "source": "U_KEYS",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213605982metou034.jpg",
+     "shows": "both keys close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    },
+    {
+     "source": "CORNER",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/09/ProductDetails.jpeg",
+     "shows": "both keys, off",
+     "found_on": "https://djtechtools.com/2011/09/30/new-allen-and-heath-controller-the-k2/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_3Quarter_2800-scaled.jpg",
+     "shows": "LAYER lit red, SHIFT off",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    }
+   ],
+   "build": ["Flat milky rim 1 mm wide, level with the panel.", "Raised field on it with nearly upright sides.", "Even glow with slightly brighter spots over the LEDs."],
+   "unknown": ["how far it sinks when pressed"],
+   "used_for": ["layer", "shift"]
+  },
+  {
+   "id": "encoder_window",
+   "name": "Light window below an encoder",
+   "kind": "light",
+   "count": 4,
+   "size": {
+    "w": {"v": 12.4, "c": "drw", "src": "G9", "tol": 0.1, "how": "S82.w"},
+    "d": {"v": 6.43, "c": "drw", "src": "G9", "tol": 0.1, "how": "S82.h"},
+    "h": {"v": 0.3, "c": "photo", "src": "SIDE", "tol": 0.4, "how": "field about flush to 0.6 above the panel"},
+    "corner_r": {"v": 2.07, "c": "drw", "src": "G9", "tol": 0.1, "how": "S82.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.8, "c": "drw", "src": "G9", "tol": 0.1, "how": "S79.w"},
+    "opening_d": {"v": 6.8, "c": "drw", "src": "G9", "tol": 0.1, "how": "S79.h"},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "G9", "tol": 0.1, "how": "S79.r"},
+    "field_w": {"v": 10.37, "c": "drw", "src": "G9", "tol": 0.1, "how": "S81.w"},
+    "field_d": {"v": 4.37, "c": "drw", "src": "G9", "tol": 0.1, "how": "S81.h"},
+    "field_corner_r": {"v": 0.96, "c": "drw", "src": "G9", "tol": 0.1, "how": "S81.r"},
+    "field_top_w": {"v": 10.01, "c": "drw", "src": "G9", "tol": 0.1, "how": "S80.w"},
+    "field_top_d": {"v": 4.01, "c": "drw", "src": "G9", "tol": 0.1, "how": "S80.h"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel face",
+    "c": "drw",
+    "src": "G9",
+    "tol": 0.12,
+    "solids": [{"inset": [[0, -1.3], [0, -0.12], [0.12, 0]], "w": 12.4, "d": 6.43, "r": 2.07}, {"inset": [[0, -0.1], [0, 0.1], [0.18, 0.3]], "w": 10.37, "d": 4.37, "r": 0.96}]
+   },
+   "look": {"type": "led", "style": "window", "light": "#ff0a1e", "cap_color": "#dcdcd8"},
+   "material": "milky white translucent plastic",
+   "colour": "#dcdcd8",
+   "finish": "satin",
+   "detail": ["Looks like a small key but can not be pressed: it shows the state of the switch in the encoder above it."],
+   "light": {
+    "colour": "red #ff0a1e, amber #ff6a04 or green #7ee800",
+    "where": "the whole key glows, rim and raised field alike; two or three LEDs below it leave slightly brighter spots"
+   },
+   "references": [
+    {
+     "source": "G9",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf",
+     "shows": "four outlines, the same steps as the keys",
+     "pdf_page": 9
+    },
+    {
+     "source": "U_KNOBS",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213605504rrgjdb34.jpg",
+     "shows": "four windows close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_3Quarter_2800-scaled.jpg",
+     "shows": "lit green, amber and off",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {
+     "source": "ENDUP",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/10/k2side.jpg",
+     "shows": "window at a low angle",
+     "found_on": "https://djtechtools.com/2011/10/05/exclusive-look-allen-heath-xone-k2/"
+    }
+   ],
+   "build": ["Same build as the keys, 12.4 x 6.4."],
+   "unknown": ["exact height"],
+   "used_for": ["window_1", "window_2", "window_3", "window_4"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap",
+   "kind": "fader_cap",
+   "count": 4,
+   "size": {
+    "cap": {
+     "w": {"v": 10.96, "c": "drw", "src": "G9", "tol": 0.1, "how": "S346.w"},
+     "d": {"v": 26.0, "c": "drw", "src": "G9", "tol": 0.1, "how": "S346 to S418"},
+     "h": {"v": 11.9, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "top of the two humps above the panel"},
+     "color": "#1b1a1e",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#efefec"
+    }
+   },
+   "dims": {
+    "underside_above_panel": {"v": 1.9, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "lower edge of the cap"},
+    "body_h": {"v": 10.0, "c": "photo", "src": "SIDE", "tol": 0.15, "how": "lower edge to the top of the humps"},
+    "valley_h": {"v": 6.1, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "finger dip in the middle, above the lower edge"},
+    "line_w": {"v": 0.9, "c": "photo", "src": "CAPS", "tol": 0.1, "how": "white line across the dip and down both sides; the drawing shows 0.99"},
+    "tip_h": {"v": 2.7, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "pointed ends, above the lower edge"},
+    "step_1": {"v": 2.9, "c": "drw", "src": "G9", "tol": 0.1, "how": "first ridge line from the middle"},
+    "step_2": {"v": 5.7, "c": "drw", "src": "G9", "tol": 0.1, "how": "second ridge line"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "side outline [along the travel, height above the panel] pulled across the width, plus the white line",
+    "side_outline": [
+     [-10.6, 1.9], [-11.13, 2.4], [-11.94, 3.15], [-12.7, 3.9], [-13.0, 4.6], [-12.88, 5.35], [-12.64, 6.1], [-12.36, 6.8], [-12.04, 7.55], [-11.76, 8.3], [-11.4, 9.05],
+     [-11.0, 9.8], [-10.5, 10.5], [-10.05, 11.2], [-9.5, 11.7], [-9.0, 11.9], [-8.4, 11.9], [-7.9, 11.85], [-7.3, 11.6], [-6.77, 11.0], [-6.2, 10.25], [-5.66, 10.0],
+     [-4.0, 8.75], [-3.46, 8.6], [-2.9, 8.45], [-2.4, 8.0], [0, 8.0], [2.4, 8.0], [2.9, 8.45], [3.46, 8.6], [4.0, 8.75], [5.66, 10.0], [6.2, 10.25], [6.77, 11.0],
+     [7.3, 11.6], [7.9, 11.85], [8.4, 11.9], [9.0, 11.9], [9.5, 11.7], [10.05, 11.2], [10.5, 10.5], [11.0, 9.8], [11.4, 9.05], [11.76, 8.3], [12.04, 7.55], [12.36, 6.8],
+     [12.64, 6.1], [12.88, 5.35], [13.0, 4.6], [12.7, 3.9], [11.94, 3.15], [11.13, 2.4], [10.6, 1.9]
+    ],
+    "base": "panel face; the cap starts 1.9 above it",
+    "c": "photo",
+    "src": "SIDE+CAPS",
+    "tol": 0.15,
+    "solids": [
+     {
+      "pts": [
+       [-10.6, 1.9], [-11.13, 2.4], [-11.94, 3.15], [-12.7, 3.9], [-13.0, 4.6], [-12.88, 5.35], [-12.64, 6.1], [-12.36, 6.8], [-12.04, 7.55], [-11.76, 8.3], [-11.4, 9.05],
+       [-11.0, 9.8], [-10.5, 10.5], [-10.05, 11.2], [-9.5, 11.7], [-9.0, 11.9], [-8.4, 11.9], [-7.9, 11.85], [-7.3, 11.6], [-6.77, 11.0], [-6.2, 10.25], [-5.66, 10.0],
+       [-4.0, 8.75], [-3.46, 8.6], [-2.9, 8.45], [-2.4, 8.0], [0, 8.0], [2.4, 8.0], [2.9, 8.45], [3.46, 8.6], [4.0, 8.75], [5.66, 10.0], [6.2, 10.25], [6.77, 11.0],
+       [7.3, 11.6], [7.9, 11.85], [8.4, 11.9], [9.0, 11.9], [9.5, 11.7], [10.05, 11.2], [10.5, 10.5], [11.0, 9.8], [11.4, 9.05], [11.76, 8.3], [12.04, 7.55], [12.36, 6.8],
+       [12.64, 6.1], [12.88, 5.35], [13.0, 4.6], [12.7, 3.9], [11.94, 3.15], [11.13, 2.4], [10.6, 1.9]
+      ],
+      "d": 10.96,
+      "turn": 90,
+      "round": 0.25
+     },
+     {"box": [11.02, 0.9, 6.13], "at": [0, 0, 1.9], "colour": "#efefec"}
+    ]
+   },
+   "look": {"type": "channel_fader"},
+   "material": "black plastic",
+   "colour": "#1b1a1e",
+   "finish": "satin, soft highlights on both humps",
+   "detail": [
+    "Saddle shape: a flat dip in the middle for the finger, two steps on each inner slope, a hump at each end, then a concave run down to a pointed tip.",
+    "Both ends are the same.",
+    "White line 0.9 mm wide across the dip; it runs down both long sides to the lower edge.",
+    "Early units were photographed with light grey caps too; the sold ones are black."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 60.0, "c": "drw", "src": "G9", "tol": 0.3, "how": "scale from 180.4 to 240.4"}},
+   "mount": "pushed onto the T-shaped steel lever",
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Side_Profile_2800-scaled.jpg",
+     "shows": "four caps from the end, outline",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {
+     "source": "CAPS",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/05/k2-faders-buttons-closeup.jpg",
+     "shows": "three caps close up",
+     "found_on": "https://djtechtools.com/2012/05/15/review-allen-heath-xonek2"
+    },
+    {"source": "G9", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "plan with all ridge lines", "pdf_page": 9},
+    {
+     "source": "HERO",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_3Quarter_2800-scaled.jpg",
+     "shows": "four caps at an angle",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {
+     "source": "U_LOWER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/d38cbfa3cc137c325c91fb811b431709922ea7caa4c0617f8e6c820fbd4fd19f/i-img675x1200-1785136348840742yshxja8.jpg",
+     "shows": "used unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1238643282"
+    },
+    {
+     "source": "BLACK",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/05/XoneK2_ThreeQ_on_black.jpg",
+     "shows": "light caps on an early unit",
+     "found_on": "https://djtechtools.com/2012/05/15/review-allen-heath-xonek2"
+    }
+   ],
+   "build": ["Pull the side outline 10.96 mm across.", "Break the edges 0.25 mm.", "Lay the white line over the dip and both sides."],
+   "unknown": ["maker part number", "inside of the cap"],
+   "used_for": ["fader_1", "fader_2", "fader_3", "fader_4"]
+  },
+  {
+   "id": "fader_lever",
+   "name": "Steel lever of the fader",
+   "kind": "lever",
+   "count": 4,
+   "size": {
+    "w": {"v": 1.2, "c": "photo", "src": "U_LEVER", "tol": 0.3, "how": "sheet thickness, across the travel"},
+    "d": {"v": 19.0, "c": "photo", "src": "U_LEVER", "tol": 1.0, "how": "upper bar, along the travel"},
+    "h": {"v": 5.5, "c": "est", "src": null, "tol": 1.0, "how": "ends inside the cap, just below its dip"}
+   },
+   "dims": {
+    "stem_d": {"v": 4.8, "c": "photo", "src": "SIDE", "tol": 0.3, "how": "neck between slot and cap"},
+    "bar_h": {"v": 2.0, "c": "photo", "src": "U_LEVER", "tol": 0.6, "how": "upper bar"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel face",
+    "c": "photo",
+    "src": "U_LEVER+SIDE",
+    "tol": 0.6,
+    "solids": [{"box": [1.2, 4.8, 6.5], "at": [0, 0, -3.0]}, {"box": [1.2, 19.0, 2.0], "at": [0, 0, 3.5]}]
+   },
+   "look": {"type": "lever"},
+   "material": "steel",
+   "colour": "#b9bcbc",
+   "finish": "bright, bare",
+   "detail": ["T-shaped flat lever; the cap hides the bar, only the 4.8 mm neck shows between cap and slot.", "Moves with the cap."],
+   "references": [
+    {
+     "source": "U_LEVER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213605739iruyky34.jpg",
+     "shows": "four levers without caps",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    },
+    {
+     "source": "U_RED",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213605256tadzjq34.jpg",
+     "shows": "the same from the side",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Side_Profile_2800-scaled.jpg",
+     "shows": "neck below each cap",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    }
+   ],
+   "build": ["Flat T, 1.2 mm thick."],
+   "unknown": ["depth below the panel"],
+   "used_for": ["fader_lever_1", "fader_lever_2", "fader_lever_3", "fader_lever_4"]
+  },
+  {
+   "id": "fader_screw",
+   "name": "Fader screw",
+   "kind": "screw",
+   "count": 8,
+   "size": {
+    "dia": {"v": 3.49, "c": "drw", "src": "G9", "tol": 0.1, "how": "S287.dia"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.3, "how": "sits level with the panel or a little below"}
+   },
+   "dims": {"hole_dia": {"v": 4.49, "c": "drw", "src": "G9", "tol": 0.1, "how": "S286.dia"}, "recess": "cross"},
+   "profile": {
+    "kind": "solids",
+    "base": "panel face",
+    "c": "drw",
+    "src": "G9",
+    "tol": 0.1,
+    "solids": [
+     {"cyl": [4.49, 0.05], "at": [0, 0, -0.35], "colour": "#050506"},
+     {"cyl": [3.5, 0.5], "at": [0, 0, -0.55], "bevel": 0.2},
+     {"box": [1.9, 0.5, 0.6], "at": [0, 0, -0.5], "cut": true},
+     {"box": [0.5, 1.9, 0.6], "at": [0, 0, -0.5], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#1a1a1c",
+   "finish": "black, satin",
+   "references": [
+    {"source": "G9", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "eight heads in their holes", "pdf_page": 9},
+    {
+     "source": "CAPS",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/05/k2-faders-buttons-closeup.jpg",
+     "shows": "cross recess close up",
+     "found_on": "https://djtechtools.com/2012/05/15/review-allen-heath-xonek2"
+    },
+    {
+     "source": "AMBER",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/10/k2layers.jpg",
+     "shows": "one screw beside a key",
+     "found_on": "https://djtechtools.com/2011/10/05/exclusive-look-allen-heath-xone-k2/"
+    },
+    {
+     "source": "U_LEVER",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213605739iruyky34.jpg",
+     "shows": "empty holes on a used unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    }
+   ],
+   "build": ["Small dark head with a cross recess in a 4.5 mm hole, at both ends of every slot."],
+   "unknown": ["thread (M3 is usual for slide faders)"],
+   "used_for": [
+    "fader_screw_1_rear",
+    "fader_screw_1_front",
+    "fader_screw_2_rear",
+    "fader_screw_2_front",
+    "fader_screw_3_rear",
+    "fader_screw_3_front",
+    "fader_screw_4_rear",
+    "fader_screw_4_front"
+   ]
+  },
+  {
+   "id": "rca",
+   "name": "Phono (RCA) socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.0, "c": "drw", "src": "G10", "tol": 0.1, "how": "S106.dia"},
+    "protrude": {"v": 5.1, "c": "photo", "src": "REAR+G9", "tol": 0.3, "how": "barrel stands 5.2 to 5.6 out of the rear edge; the wall lies 0.6 further in"}
+   },
+   "dims": {
+    "hole_dia": {"v": 11.0, "c": "drw", "src": "G10", "tol": 0.1, "how": "S109.dia"},
+    "collar_dia": {"v": 10.0, "c": "drw", "src": "G10", "tol": 0.1, "how": "S106.dia"},
+    "barrel_dia": {"v": 8.3, "c": "drw", "src": "G10", "tol": 0.1, "how": "S110.dia"},
+    "insert_dia": {"v": 5.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "coloured ring"},
+    "bore_dia": {"v": 3.2, "c": "photo", "src": "REAR+G10", "tol": 0.15, "how": "S107"},
+    "collar_out": {"v": 0.5, "c": "photo", "src": "XLINK", "tol": 0.4, "how": "black collar, about level with the wall"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "wall face",
+    "c": "drw",
+    "src": "G10+REAR",
+    "tol": 0.25,
+    "solids": [
+     {"cyl": [10.0, 3.5], "at": [0, 0, -3.0], "bevel": 0.3, "colour": "#101012"},
+     {"rz": [[3.0, 5.7], [4.15, 5.7], [4.15, -2], [3.0, -2], [3.0, 5.7]], "colour": "#c6c3bc", "metal": true},
+     {"rz": [[1.6, 5.2], [2.95, 5.2], [2.95, -2], [1.6, -2], [1.6, 5.2]], "colour": "#ca2c26"},
+     {"cyl": [3.2, 0.3], "at": [0, 0, -2], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca"},
+   "material": "nickel-plated barrel, plastic insert and collar",
+   "colour": "#c6c3bc",
+   "finish": "bright barrel; insert red #ca2c26 (R) or cream white #f7eed6 (L)",
+   "detail": [
+    "Black round collar 10 mm in an 11 mm hole of the wall.",
+    "Bright barrel 8.3 mm, coloured insert inside it.",
+    "R (red) is on the left as you look at the rear, L (white) beside it."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Back_2800-scaled.jpg",
+     "shows": "both sockets straight on",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {"source": "G10", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "all circles", "pdf_page": 10},
+    {
+     "source": "XLINK",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/10/k2xlink.jpg",
+     "shows": "close up from the side",
+     "found_on": "https://djtechtools.com/2011/10/05/exclusive-look-allen-heath-xone-k2/"
+    },
+    {
+     "source": "U_REAR2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/d38cbfa3cc137c325c91fb811b431709922ea7caa4c0617f8e6c820fbd4fd19f/i-img1074x1200-1785136348840750giqfir8.jpg",
+     "shows": "used unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1238643282"
+    }
+   ],
+   "build": ["Shared phono socket; one with red, one with cream insert."],
+   "unknown": ["how far the insert sits inside the barrel"],
+   "standard_part": "rca-phono-jack",
+   "used_for": ["rear.audio_out_r", "rear.audio_out_l"]
+  },
+  {
+   "id": "rj45",
+   "name": "X:LINK socket, RJ45",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "w": {"v": 15.2, "c": "drw", "src": "G10", "tol": 0.1, "how": "S121.w"},
+    "hgt": {"v": 11.61, "c": "drw", "src": "G10", "tol": 0.1, "how": "S121.h"},
+    "protrude": {"v": 0.3, "c": "photo", "src": "REAR+XLINK", "tol": 0.4, "how": "metal frame about level with the wall"}
+   },
+   "dims": {
+    "opening_mouth_w": {"v": 12.0, "c": "drw", "src": "G10", "tol": 0.1, "how": "S127.w"},
+    "mouth_h": {"v": 9.81, "c": "drw", "src": "G10", "tol": 0.1, "how": "S127.h"},
+    "latch_w": {"v": 6.4, "c": "drw", "src": "G10", "tol": 0.1, "how": "S156 to S157"},
+    "hole_w": {"v": 16.2, "c": "drw", "src": "G10", "tol": 0.1, "how": "S120.w"},
+    "hole_h": {"v": 12.21, "c": "drw", "src": "G10", "tol": 0.1, "how": "S120.h"},
+    "contacts": 8
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "wall face",
+    "c": "drw",
+    "src": "G10",
+    "tol": 0.2,
+    "solids": [
+     {"box": [15.2, 11.6, 6], "at": [0, 0, -5.7], "colour": "#c3c5c4", "metal": true},
+     {"box": [12.0, 7.0, 6], "at": [0, 0.5, -4.0], "cut": true},
+     {"box": [6.4, 3.2, 6], "at": [0, -4.2, -4.0], "cut": true},
+     {"box": [12.4, 10.2, 0.3], "at": [0, 0, -4.2], "colour": "#0b0b0c"},
+     {"box": [0.45, 1.8, 0.2], "at": [-3.57, 3.6, -3.9], "colour": "#c9a54a", "metal": true},
+     {"box": [0.45, 1.8, 0.2], "at": [-2.55, 3.6, -3.9], "colour": "#c9a54a", "metal": true},
+     {"box": [0.45, 1.8, 0.2], "at": [-1.53, 3.6, -3.9], "colour": "#c9a54a", "metal": true},
+     {"box": [0.45, 1.8, 0.2], "at": [-0.51, 3.6, -3.9], "colour": "#c9a54a", "metal": true},
+     {"box": [0.45, 1.8, 0.2], "at": [0.51, 3.6, -3.9], "colour": "#c9a54a", "metal": true},
+     {"box": [0.45, 1.8, 0.2], "at": [1.53, 3.6, -3.9], "colour": "#c9a54a", "metal": true},
+     {"box": [0.45, 1.8, 0.2], "at": [2.55, 3.6, -3.9], "colour": "#c9a54a", "metal": true},
+     {"box": [0.45, 1.8, 0.2], "at": [3.57, 3.6, -3.9], "colour": "#c9a54a", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "rj45"},
+   "material": "tinned steel shield, black plastic inside, gold contacts",
+   "colour": "#c3c5c4",
+   "finish": "bright shield",
+   "detail": ["Latch side up, eight contacts at the bottom.", "The shield fills the wall opening with a gap of 0.5 mm."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Back_2800-scaled.jpg",
+     "shows": "both sockets straight on",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {"source": "G10", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "shield, mouth and contacts", "pdf_page": 10},
+    {
+     "source": "U_REAR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213606517ixls7o34.jpg",
+     "shows": "contacts from above",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    },
+    {
+     "source": "XLINK",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/10/k2xlink.jpg",
+     "shows": "close up",
+     "found_on": "https://djtechtools.com/2011/10/05/exclusive-look-allen-heath-xone-k2/"
+    }
+   ],
+   "build": ["Shared RJ45 socket with metal shield."],
+   "unknown": ["depth"],
+   "standard_part": "rj45-receptacle",
+   "used_for": ["rear.xlink_in", "rear.xlink_out"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.4, "c": "drw", "src": "G10", "tol": 0.1, "how": "S114.w"},
+    "hgt": {"v": 10.81, "c": "drw", "src": "G10", "tol": 0.1, "how": "S114.h"},
+    "protrude": {"v": 0.3, "c": "photo", "src": "REAR+XLINK", "tol": 0.4, "how": "metal frame about level with the wall"}
+   },
+   "dims": {
+    "mouth_w": {"v": 8.51, "c": "drw", "src": "G10", "tol": 0.1, "how": "S115.w"},
+    "mouth_h": {"v": 8.01, "c": "drw", "src": "G10", "tol": 0.1, "how": "S115.h"},
+    "tongue_w": {"v": 5.6, "c": "drw", "src": "G10", "tol": 0.1, "how": "S117.w"},
+    "tongue_h": {"v": 3.0, "c": "drw", "src": "G10", "tol": 0.1, "how": "S117.h"},
+    "hole_w": {"v": 12.6, "c": "drw", "src": "G10", "tol": 0.1, "how": "S116.w"},
+    "hole_h": {"v": 11.0, "c": "drw", "src": "G10", "tol": 0.1, "how": "S116.h"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "wall face",
+    "c": "drw",
+    "src": "G10",
+    "tol": 0.2,
+    "solids": [
+     {"box": [12.0, 10.8, 6], "at": [0, 0, -5.7], "colour": "#c3c5c4", "metal": true},
+     {"box": [8.5, 8.0, 6], "r": 1.2, "at": [0, 0, -4.5], "cut": true},
+     {"box": [8.5, 8.0, 0.3], "at": [0, 0, -4.7], "colour": "#0b0b0c"},
+     {"box": [5.6, 3.0, 3.6], "at": [0, 0, -4.4], "colour": "#0e0e10"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "tinned steel shell, black tongue",
+   "colour": "#c3c5c4",
+   "finish": "bright shell",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Back_2800-scaled.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {"source": "G10", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "shell, mouth and tongue", "pdf_page": 10},
+    {
+     "source": "XLINK",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/10/k2xlink.jpg",
+     "shows": "close up",
+     "found_on": "https://djtechtools.com/2011/10/05/exclusive-look-allen-heath-xone-k2/"
+    },
+    {
+     "source": "U_REAR2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/d38cbfa3cc137c325c91fb811b431709922ea7caa4c0617f8e6c820fbd4fd19f/i-img1074x1200-1785136348840750giqfir8.jpg",
+     "shows": "used unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/m1238643282"
+    }
+   ],
+   "build": ["Shared USB type B socket, bevelled corners up."],
+   "unknown": ["depth"],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "rear_screw",
+   "name": "Screw between the phono sockets",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 4.3, "c": "photo", "src": "REAR", "tol": 0.2, "how": "pan head; the drawing shows its 5.3 mm washer face"},
+    "h": {"v": 1.0, "c": "photo", "src": "REAR+XLINK", "tol": 0.4, "how": "stands out of the wall"}
+   },
+   "dims": {
+    "washer_dia": {"v": 5.29, "c": "drw", "src": "G10", "tol": 0.1, "how": "S37.dia"},
+    "recess": "six-lobe (Torx)",
+    "recess_dia": {"v": 2.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "star across its tips"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "wall face",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3,
+    "solids": [
+     {"cyl": [5.3, 0.1], "at": [0, 0, -0.2], "colour": "#0e0e10"},
+     {"cyl": [4.3, 1.1], "at": [0, 0, -0.1], "bevel": 0.45},
+     {"box": [2.2, 0.65, 1.2], "at": [0, 0, 0.3], "turn": 0, "cut": true},
+     {"box": [2.2, 0.65, 1.2], "at": [0, 0, 0.3], "turn": 60, "cut": true},
+     {"box": [2.2, 0.65, 1.2], "at": [0, 0, 0.3], "turn": 120, "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#2a2a2c",
+   "finish": "dark, worn bright at the edges",
+   "detail": ["Holds the block of the two phono sockets; it is no ground post."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Back_2800-scaled.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {"source": "G10", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "place and circle", "pdf_page": 10},
+    {
+     "source": "XLINK",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/10/k2xlink.jpg",
+     "shows": "from the side",
+     "found_on": "https://djtechtools.com/2011/10/05/exclusive-look-allen-heath-xone-k2/"
+    },
+    {
+     "source": "U_REAR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213606517ixls7o34.jpg",
+     "shows": "used unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    }
+   ],
+   "build": ["Low pan head with a six-lobe recess."],
+   "unknown": ["thread and length"],
+   "used_for": ["rear_screw"]
+  },
+  {
+   "id": "phones_jack",
+   "name": "Headphone socket, 3.5 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.0, "c": "drw", "src": "G10", "tol": 0.1, "how": "S57.dia"},
+    "protrude": {"v": 0.2, "c": "photo", "src": "JACK+U_FRONT", "tol": 0.4, "how": "bright ring about level with the floor of the sunk mark"}
+   },
+   "dims": {
+    "ring_dia": {"v": 6.0, "c": "drw", "src": "G10", "tol": 0.1, "how": "S57.dia"},
+    "hole_in_wall_dia": {"v": 6.5, "c": "drw", "src": "G10", "tol": 0.1, "how": "S56.dia"},
+    "bore_dia": {"v": 3.51, "c": "drw", "src": "G10", "tol": 0.1, "how": "S58.dia"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "wall face",
+    "c": "drw",
+    "src": "G10",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[1.755, 0.2], [2.8, 0.2], [3.0, 0], [3.0, -5], [1.755, -5], [1.755, 0.2]], "colour": "#b9bbb9", "metal": true},
+     {"cyl": [3.6, 0.3], "at": [0, 0, -5], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "nickel-plated bush",
+   "colour": "#b9bbb9",
+   "finish": "bright ring, dark bore",
+   "detail": ["Lies in the middle of the sunk mark on the front wall."],
+   "references": [
+    {
+     "source": "JACK",
+     "url": "https://djtechtools.com/wp-content/uploads/2011/10/k2headphones.jpg",
+     "shows": "close up straight on",
+     "found_on": "https://djtechtools.com/2011/10/05/exclusive-look-allen-heath-xone-k2/"
+    },
+    {"source": "G10", "url": "https://www.allen-heath.com/content/uploads/2023/06/XoneK2_UG_AP8509_3.pdf", "shows": "three circles and the sunk mark", "pdf_page": 10},
+    {
+     "source": "HERO",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_3Quarter_2800-scaled.jpg",
+     "shows": "front wall at an angle",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    },
+    {
+     "source": "U_FRONT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213606808kwmtxu34.jpg",
+     "shows": "used unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    }
+   ],
+   "build": ["Shared 3.5 mm socket with a bright ring."],
+   "unknown": ["how deep it sits"],
+   "standard_part": "jack-3-5mm-receptacle",
+   "used_for": ["front.phones"]
+  },
+  {
+   "id": "serial_label",
+   "name": "Serial number label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 30.0, "c": "photo", "src": "U_BOTTOM", "tol": 2, "how": "white print on a dark label"},
+    "hgt": {"v": 9.0, "c": "photo", "src": "U_BOTTOM", "tol": 1.5},
+    "protrude": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "film"}
+   },
+   "look": {"type": "label"},
+   "material": "printed film",
+   "colour": "#d8d8d4",
+   "finish": "satin",
+   "detail": [
+    "Bar code and serial number: do not copy the number, use neutral text.",
+    "Small round and square factory stickers lie beside it on the unit that was photographed; other units may have none."
+   ],
+   "references": [
+    {
+     "source": "U_BOTTOM",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/8f442911b6d73d5114de4953521b7422a3aec86b993e9ef9b6823728e23538fc/i-img1200x1200-17974213606231yugwfc34.jpg",
+     "shows": "label and stickers",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/u1256509086"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone_K2_Back_2800-scaled.jpg",
+     "shows": "the underside is not seen here; nothing sticks out below",
+     "found_on": "https://www.allen-heath.com/hardware/legacy-products/xonek2/resources/"
+    }
+   ],
+   "build": ["Thin rectangle with neutral lines."],
+   "unknown": ["the front half of the underside"],
+   "used_for": ["serial_label"]
+  }
+ ]
+}

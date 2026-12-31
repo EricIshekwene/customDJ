@@ -1,0 +1,2139 @@
+{
+ "schema": "parts/2.0",
+ "id": "allen-heath-xone-24",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_pan",
+   "name": "Folded steel pan: bottom, front, rear and both sides in one piece",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 190.0, "c": "pub", "src": "GUIDE", "tol": 0.5, "how": "specifications: 190 x 314 x 108 mm"},
+    "d": {"v": 300.0, "c": "drw", "src": "U23", "tol": 0.2, "how": "depth of the pan, the same on both"},
+    "h": {"v": 82.0, "c": "drw", "src": "U23", "tol": 0.2, "how": "height of the pan"}
+   },
+   "dims": {
+    "wall_t": {"v": 1.2, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.2, "how": "edge of the front and rear wall seen from the side"},
+    "corner_seam_w": {"v": 0.8, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.15, "how": "dark gap between the end walls and the side walls"},
+    "bottom_bend_r": {"v": 1.8, "c": "photo", "src": "FRONT+REAR", "tol": 0.5, "how": "bright line of the bend"},
+    "field_step": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "to be proved: step of the pressed fields"},
+    "field_inset_sides": {"v": 14.0, "c": "photo", "src": "FRONT", "tol": 0.15, "how": "case edge to the sharp inner edge of the sunk field: x 14.04 to 175.96"},
+    "field_z0": {"v": 18.1, "c": "photo", "src": "FRONT+LEFT+RIGHT", "tol": 0.1, "how": "lower inner edge above the desk"},
+    "field_z1": {"v": 71.8, "c": "photo", "src": "FRONT+LEFT+RIGHT", "tol": 0.1, "how": "upper inner edge above the desk"},
+    "field_y0": {"v": 14.2, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.2, "how": "rear inner edge on the sides"},
+    "field_y1": {"v": 285.8, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.2, "how": "front inner edge on the sides"},
+    "field_corner_r": {"v": 9.0, "c": "photo", "src": "LEFT+RIGHT+FRONT", "tol": 0.4, "how": "arcs fitted to the traced inner edge: 8.2 to 9.2"},
+    "step_w": {"v": 1.35, "c": "photo", "src": "FRONT+LEFT+RIGHT", "tol": 0.15, "how": "from the soft outer bend to the sharp inner edge"},
+    "side_lift_z": {"v": 28.0, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.1, "how": "raised middle part of the lower edge"},
+    "side_lift_y0": {"v": 103.4, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.5, "how": "start of the raised part"},
+    "side_lift_y1": {"v": 196.6, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.5, "how": "end of the raised part"},
+    "front_slope_deg": {"v": 30.0, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "29.8 fitted on 14 points, rms 0.04 mm"},
+    "front_slope_z_at_x150": {"v": 31.7, "c": "photo", "src": "FRONT", "tol": 0.1, "how": "line above the headphone sockets"},
+    "relief_w": {"v": 2.0, "c": "photo", "src": "FRONT+REAR+LEFT+RIGHT", "tol": 0.15, "how": "small notch in the top edge"},
+    "relief_h": {"v": 3.0, "c": "photo", "src": "FRONT+REAR+LEFT+RIGHT", "tol": 0.2, "how": "small notch in the top edge"}
+   },
+   "profile": {
+    "kind": "folded sheet",
+    "solids": [
+     {"inset": [[1.8, 0], [0.9, 0.25], [0.25, 0.9], [0, 1.8], [0, 82]], "w": 190, "d": 300, "r": 0.4},
+     {"box": [187.6, 297.6, 81], "at": [0, 0, 1.2], "cut": true},
+     {
+      "pts": [
+       [-73.261, 12.55], [-75.026, 12.73], [-76.724, 13.261], [-78.288, 14.125], [-79.659, 15.288], [-80.784, 16.704], [-81.621, 18.32], [-82.135, 20.074], [-82.309, 21.897],
+       [-82.309, 59.603], [-82.135, 61.426], [-81.621, 63.18], [-80.784, 64.796], [-79.659, 66.212], [-78.288, 67.375], [-76.724, 68.239], [-75.026, 68.77], [-73.261, 68.95],
+       [73.261, 68.95], [75.026, 68.77], [76.724, 68.239], [78.288, 67.375], [79.659, 66.212], [80.784, 64.796], [81.621, 63.18], [82.135, 61.426], [82.309, 59.603],
+       [82.309, 47.972], [82.232, 46.752], [82.001, 45.553], [81.621, 44.396], [81.097, 43.298], [80.44, 42.281], [79.659, 41.362], [78.769, 40.557], [77.785, 39.877],
+       [34.067, 13.802], [33.546, 13.514], [33.006, 13.261], [32.452, 13.046], [31.886, 12.868], [31.309, 12.73], [30.725, 12.63], [30.135, 12.57], [29.543, 12.55]
+      ],
+      "d": 6,
+      "at": [0, 150, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-128.105, 12.5], [-129.879, 12.682], [-131.585, 13.221], [-133.157, 14.096], [-134.535, 15.273], [-135.665, 16.709], [-136.506, 18.346], [-137.023, 20.122],
+       [-137.198, 21.969], [-137.198, 59.531], [-137.023, 61.378], [-136.506, 63.154], [-135.665, 64.791], [-134.535, 66.227], [-133.157, 67.404], [-131.585, 68.279],
+       [-129.879, 68.818], [-128.105, 69.0], [128.105, 69.0], [129.879, 68.818], [131.585, 68.279], [133.157, 67.404], [134.535, 66.227], [135.665, 64.791],
+       [136.506, 63.154], [137.023, 61.378], [137.198, 59.531], [137.198, 21.969], [137.023, 20.122], [136.506, 18.346], [135.665, 16.709], [134.535, 15.273],
+       [133.157, 14.096], [131.585, 13.221], [129.879, 12.682], [128.105, 12.5], [65.004, 12.5], [63.73, 12.593], [62.328, 12.913], [60.991, 13.459], [59.753, 14.213],
+       [58.644, 15.158], [53.765, 20.258], [52.657, 21.203], [51.419, 21.958], [50.082, 22.503], [48.68, 22.824], [47.405, 22.916], [-47.405, 22.916], [-48.68, 22.824],
+       [-50.082, 22.503], [-51.419, 21.958], [-52.657, 21.203], [-53.765, 20.258], [-58.644, 15.158], [-59.753, 14.213], [-60.991, 13.459], [-62.328, 12.913],
+       [-63.73, 12.593], [-65.004, 12.5]
+      ],
+      "d": 6,
+      "at": [-95, 0, 0],
+      "turn": 90,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-128.105, 12.5], [-129.879, 12.682], [-131.585, 13.221], [-133.157, 14.096], [-134.535, 15.273], [-135.665, 16.709], [-136.506, 18.346], [-137.023, 20.122],
+       [-137.198, 21.969], [-137.198, 59.531], [-137.023, 61.378], [-136.506, 63.154], [-135.665, 64.791], [-134.535, 66.227], [-133.157, 67.404], [-131.585, 68.279],
+       [-129.879, 68.818], [-128.105, 69.0], [128.105, 69.0], [129.879, 68.818], [131.585, 68.279], [133.157, 67.404], [134.535, 66.227], [135.665, 64.791],
+       [136.506, 63.154], [137.023, 61.378], [137.198, 59.531], [137.198, 21.969], [137.023, 20.122], [136.506, 18.346], [135.665, 16.709], [134.535, 15.273],
+       [133.157, 14.096], [131.585, 13.221], [129.879, 12.682], [128.105, 12.5], [65.004, 12.5], [63.73, 12.593], [62.328, 12.913], [60.991, 13.459], [59.753, 14.213],
+       [58.644, 15.158], [53.765, 20.258], [52.657, 21.203], [51.419, 21.958], [50.082, 22.503], [48.68, 22.824], [47.405, 22.916], [-47.405, 22.916], [-48.68, 22.824],
+       [-50.082, 22.503], [-51.419, 21.958], [-52.657, 21.203], [-53.765, 20.258], [-58.644, 15.158], [-59.753, 14.213], [-60.991, 13.459], [-62.328, 12.913],
+       [-63.73, 12.593], [-65.004, 12.5]
+      ],
+      "d": 6,
+      "at": [95, 0, 0],
+      "turn": 90,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-72.06, 13.9], [-73.796, 14.071], [-75.466, 14.577], [-77.005, 15.4], [-78.353, 16.507], [-79.46, 17.855], [-80.283, 19.394], [-80.789, 21.064], [-80.96, 22.8],
+       [-80.96, 58.7], [-80.789, 60.436], [-80.283, 62.106], [-79.46, 63.645], [-78.353, 64.993], [-77.005, 66.1], [-75.466, 66.923], [-73.796, 67.429], [-72.06, 67.6],
+       [72.06, 67.6], [73.796, 67.429], [75.466, 66.923], [77.005, 66.1], [78.353, 64.993], [79.46, 63.645], [80.283, 62.106], [80.789, 60.436], [80.96, 58.7],
+       [80.96, 47.626], [80.884, 46.465], [80.657, 45.323], [80.283, 44.221], [79.768, 43.176], [79.121, 42.208], [78.353, 41.333], [77.478, 40.566], [76.51, 39.919],
+       [33.509, 15.092], [32.996, 14.818], [32.465, 14.577], [31.92, 14.372], [31.363, 14.203], [30.796, 14.071], [30.221, 13.976], [29.641, 13.919], [29.059, 13.9]
+      ],
+      "d": 1.2,
+      "at": [0, 148.4, 0]
+     },
+     {
+      "pts": [
+       [-126.8, 13.9], [-128.556, 14.073], [-130.244, 14.585], [-131.8, 15.417], [-133.164, 16.536], [-134.283, 17.9], [-135.115, 19.456], [-135.627, 21.144], [-135.8, 22.9],
+       [-135.8, 58.6], [-135.627, 60.356], [-135.115, 62.044], [-134.283, 63.6], [-133.164, 64.964], [-131.8, 66.083], [-130.244, 66.915], [-128.556, 67.427], [-126.8, 67.6],
+       [126.8, 67.6], [128.556, 67.427], [130.244, 66.915], [131.8, 66.083], [133.164, 64.964], [134.283, 63.6], [135.115, 62.044], [135.627, 60.356], [135.8, 58.6],
+       [135.8, 22.9], [135.627, 21.144], [135.115, 19.456], [134.283, 17.9], [133.164, 16.536], [131.8, 15.417], [130.244, 14.585], [128.556, 14.073], [126.8, 13.9],
+       [63.9, 13.9], [62.647, 13.988], [61.269, 14.293], [59.955, 14.811], [58.738, 15.528], [57.648, 16.426], [52.852, 21.274], [51.762, 22.172], [50.545, 22.889],
+       [49.231, 23.407], [47.853, 23.712], [46.6, 23.8], [-46.6, 23.8], [-47.853, 23.712], [-49.231, 23.407], [-50.545, 22.889], [-51.762, 22.172], [-52.852, 21.274],
+       [-57.648, 16.426], [-58.738, 15.528], [-59.955, 14.811], [-61.269, 14.293], [-62.647, 13.988], [-63.9, 13.9]
+      ],
+      "d": 1.2,
+      "at": [-93.4, 0, 0],
+      "turn": 90
+     },
+     {
+      "pts": [
+       [-126.8, 13.9], [-128.556, 14.073], [-130.244, 14.585], [-131.8, 15.417], [-133.164, 16.536], [-134.283, 17.9], [-135.115, 19.456], [-135.627, 21.144], [-135.8, 22.9],
+       [-135.8, 58.6], [-135.627, 60.356], [-135.115, 62.044], [-134.283, 63.6], [-133.164, 64.964], [-131.8, 66.083], [-130.244, 66.915], [-128.556, 67.427], [-126.8, 67.6],
+       [126.8, 67.6], [128.556, 67.427], [130.244, 66.915], [131.8, 66.083], [133.164, 64.964], [134.283, 63.6], [135.115, 62.044], [135.627, 60.356], [135.8, 58.6],
+       [135.8, 22.9], [135.627, 21.144], [135.115, 19.456], [134.283, 17.9], [133.164, 16.536], [131.8, 15.417], [130.244, 14.585], [128.556, 14.073], [126.8, 13.9],
+       [63.9, 13.9], [62.647, 13.988], [61.269, 14.293], [59.955, 14.811], [58.738, 15.528], [57.648, 16.426], [52.852, 21.274], [51.762, 22.172], [50.545, 22.889],
+       [49.231, 23.407], [47.853, 23.712], [46.6, 23.8], [-46.6, 23.8], [-47.853, 23.712], [-49.231, 23.407], [-50.545, 22.889], [-51.762, 22.172], [-52.852, 21.274],
+       [-57.648, 16.426], [-58.738, 15.528], [-59.955, 14.811], [-61.269, 14.293], [-62.647, 13.988], [-63.9, 13.9]
+      ],
+      "d": 1.2,
+      "at": [93.4, 0, 0],
+      "turn": 90
+     }
+    ],
+    "base": "bottom of the pan, 4.2 mm above the desk; x and y from the middle",
+    "c": "photo",
+    "src": "FRONT+REAR+LEFT+RIGHT",
+    "tol": 0.2
+   },
+   "look": {"type": "chassis"},
+   "material": "folded steel sheet, 1.2 mm",
+   "colour": "#1a1a1c",
+   "finish": "black powder coat with a fine leather-like texture, satin",
+   "detail": [
+    "The front and both sides carry a flat field that is pressed INWARD (sunk): the outer bend is soft, the inner edge sharp; from above you see the lower step and not the upper one.",
+    "Side field: rounded rectangle with 9 mm corners; in the middle its lower edge climbs 9.9 mm over two 45 degree slopes with 9 mm arcs.",
+    "Front field: the lower right corner is cut off by a 30 degree slope that leaves room for the headphone sockets.",
+    "The front and rear walls run over the full width; behind their 1.2 mm edge an open seam 0.8 mm wide separates them from the side walls.",
+    "The top edge is folded inward between two small notches on each wall; the short end pieces stay 0.5 mm lower, so a gap opens under the corners of the plate."
+   ],
+   "references": [
+    {
+     "source": "U23",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/AP9433_5_X23C_UG.pdf",
+     "shows": "case 190 x 300 x 82 with feet and plate",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone23c/resources/",
+     "pdf_page": 22
+    },
+    {
+     "source": "LEFT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Left-scaled.jpg",
+     "shows": "side field, seams, notches",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Right-scaled.jpg",
+     "shows": "the same, other side",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Front-scaled.jpg",
+     "shows": "front field and 30 degree slope",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH341",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783341_800.jpg",
+     "shows": "sunk field from above: the lower step shows",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "TH331",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783331_800.jpg",
+     "shows": "bottom with its own pressed field",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "GLEFT",
+     "url": "https://support.allen-heath.com/hc/article_attachments/39938510614673",
+     "shows": "side drawing",
+     "found_on": "https://support.allen-heath.com/hc/en-gb/articles/39799443772689-Xone-24-User-Guide"
+    }
+   ],
+   "build": [
+    "Fold the pan from 1.2 mm sheet: 190 x 300 x 82, outer bend radius 1.8 at the bottom.",
+    "Leave the 0.8 mm corner seams open, front and rear wall outside.",
+    "Press the four fields inward with a 1.35 mm wide sloping step.",
+    "Fold the top edge inward and cut the eight 2 x 3 mm notches.",
+    "Cut the socket holes of the rear and front wall (assembly.json gives the centres)."
+   ],
+   "unknown": ["sheet thickness of the bottom", "inner flanges and standoffs"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top plate (top cover)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 189.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "plate, 0.5 inside the pan on both sides"},
+    "d": {"v": 299.2, "c": "photo", "src": "TOP", "tol": 0.2, "how": "plate, 0.4 inside the pan front and rear"},
+    "h": {"v": 2.0, "c": "drw", "src": "U23", "tol": 0.2, "how": "84.00 less the 82 mm pan"}
+   },
+   "dims": {
+    "edge_r": {"v": 0.4, "c": "photo", "src": "FRONT+LEFT", "tol": 0.2, "how": "light line on the edge"},
+    "gap_under": {"v": 0.4, "c": "photo", "src": "FRONT+LEFT", "tol": 0.15, "how": "dark line between plate and pan"}
+   },
+   "look": {"type": "plate"},
+   "material": "steel sheet, 2 mm",
+   "colour": "#212123",
+   "finish": "black powder coat, very fine grain, satin; white screen print",
+   "detail": ["One flat plate, held by eight countersunk screws.", "On the photographed unit it sits 0.36 mm to the right of the pan at the front: assembly play."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "outline, openings and print",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "U23",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/AP9433_5_X23C_UG.pdf",
+     "shows": "plate 84.00 above the pan bottom",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone23c/resources/",
+     "pdf_page": 22
+    },
+    {
+     "source": "TH351",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783351_800.jpg",
+     "shows": "the sold unit from above",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "GLINE",
+     "url": "https://support.allen-heath.com/hc/article_attachments/39836345998353",
+     "shows": "line drawing",
+     "found_on": "https://support.allen-heath.com/hc/en-gb/articles/39799443772689-Xone-24-User-Guide"
+    }
+   ],
+   "build": ["Flat plate 189 x 299.2 x 2 with 1.6 mm corner radius.", "Cut every opening from assembly.json, countersink the screw holes.", "Screen print in warm white."],
+   "unknown": ["material"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot with a glossy fixing in the middle",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 19.9, "c": "photo", "src": "FRONT+LEFT+TH331", "tol": 0.3, "how": "19.7 to 20.0"},
+    "h": {"v": 4.2, "c": "drw", "src": "U23", "tol": 0.2, "how": "foot 4.20; 4.0 to 4.15 seen on the four straight photos"}
+   },
+   "dims": {"centre_fixing_dia": {"v": 7.0, "c": "photo", "src": "TH331", "tol": 0.8, "how": "glossy black disc in the middle"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, 0.5], [3.2, 0.5], [3.5, 0.2], [7.6, 0], [8.8, 0.35], [9.5, 1.2], [9.85, 2.4], [9.95, 4.2]],
+    "base": "desk",
+    "c": "photo",
+    "src": "FRONT+TH331",
+    "tol": 0.3
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0f0f10",
+   "finish": "matt, glossy fixing",
+   "detail": ["Three concentric steps on the underside, a glossy black push-in fixing in the middle."],
+   "references": [
+    {
+     "source": "U23",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/AP9433_5_X23C_UG.pdf",
+     "shows": "4.20 high, 130 apart",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone23c/resources/",
+     "pdf_page": 22
+    },
+    {
+     "source": "TH331",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783331_800.jpg",
+     "shows": "the four feet from below",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Front-scaled.jpg",
+     "shows": "side view",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {"source": "BUMPON", "url": "https://multimedia.3m.com/mws/media/1994157O/3m-bumpon-protective-products-brochure-english.pdf", "shows": "nearest standard foot"}
+   ],
+   "build": ["Turn the outline.", "Add two shallow rings on the underside."],
+   "unknown": ["exact step heights"],
+   "used_for": ["foot_lr", "foot_lf", "foot_rr", "foot_rf"]
+  },
+  {
+   "id": "plate_screw",
+   "name": "Countersunk Torx screw M3 of the top plate",
+   "kind": "screw",
+   "count": 10,
+   "size": {"dia": {"v": 5.38, "c": "photo", "src": "TOP", "tol": 0.2, "how": "s1.w"}, "h": {"v": 1.65, "c": "pub", "src": "ISO81", "tol": 0.1, "how": "head height M3"}},
+   "dims": {
+    "opening_dia": {
+     "v": 6.5,
+     "c": "photo",
+     "src": "TOP",
+     "tol": 0.2,
+     "how": "hole as cut in the build: 0.16 under the countersink edge, so the right crossfader hole stays clear of the slot end"
+    },
+    "countersink_dia": {"v": 6.66, "c": "photo", "src": "TOP", "tol": 0.1, "how": "edge of the countersink"},
+    "torx_point_to_point": {"v": 2.8, "c": "pub", "src": "ISO81", "tol": 0.1, "how": "T10"},
+    "sunk_below_plate": {"v": 0.6, "c": "photo", "src": "TOP", "tol": 0.2, "how": "from the 5.38 head in its 6.66 countersink"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[1.5, 0], [2.69, 1.3], [2.69, 1.65], [0, 1.65]],
+    "solids": [
+     {"rz": [[1.5, 0], [2.69, 1.3], [2.69, 1.65], [0, 1.65]]},
+     {
+      "xy": [
+       [1.4, 0.0], [1.368, 0.12], [1.28, 0.226], [1.159, 0.311], [1.034, 0.376], [0.931, 0.434], [0.866, 0.5], [0.841, 0.589], [0.843, 0.707], [0.849, 0.849], [0.836, 0.996],
+       [0.788, 1.125], [0.7, 1.212], [0.58, 1.245], [0.445, 1.222], [0.311, 1.159], [0.191, 1.083], [0.089, 1.023], [0.0, 1.0], [-0.089, 1.023], [-0.191, 1.083],
+       [-0.311, 1.159], [-0.445, 1.222], [-0.58, 1.245], [-0.7, 1.212], [-0.788, 1.125], [-0.836, 0.996], [-0.849, 0.849], [-0.843, 0.707], [-0.841, 0.589], [-0.866, 0.5],
+       [-0.931, 0.434], [-1.034, 0.376], [-1.159, 0.311], [-1.28, 0.226], [-1.368, 0.12], [-1.4, 0.0], [-1.368, -0.12], [-1.28, -0.226], [-1.159, -0.311], [-1.034, -0.376],
+       [-0.931, -0.434], [-0.866, -0.5], [-0.841, -0.589], [-0.843, -0.707], [-0.849, -0.849], [-0.836, -0.996], [-0.788, -1.125], [-0.7, -1.212], [-0.58, -1.245],
+       [-0.445, -1.222], [-0.311, -1.159], [-0.191, -1.083], [-0.089, -1.023], [-0.0, -1.0], [0.089, -1.023], [0.191, -1.083], [0.311, -1.159], [0.445, -1.222],
+       [0.58, -1.245], [0.7, -1.212], [0.788, -1.125], [0.836, -0.996], [0.849, -0.849], [0.843, -0.707], [0.841, -0.589], [0.866, -0.5], [0.931, -0.434], [1.034, -0.376],
+       [1.159, -0.311], [1.28, -0.226], [1.368, -0.12]
+      ],
+      "h": 2,
+      "at": [0, 0, 0.85],
+      "cut": true
+     }
+    ],
+    "base": "lowest point of the head",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.1
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#2a2a2c",
+   "finish": "black on the maker's photos; bright zinc on the sold unit at Thomann",
+   "detail": ["Use black (maker) or bright silver (shop unit): both exist."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "ten heads from above",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH336",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783336_800.jpg",
+     "shows": "bright heads close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "TH341",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783341_800.jpg",
+     "shows": "bright head close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {"source": "ISO81", "url": "https://cdn.standards.iteh.ai/samples/56219/1ae60f07e2a24bb691e8e71ff0a064f4/ISO-14581-2013.pdf", "shows": "head sizes"}
+   ],
+   "build": ["Turn the head, cut the six-lobed socket 0.8 deep."],
+   "standard_part": "screw_countersunk_torx_iso14581",
+   "used_for": [
+    "plate_screw_1",
+    "plate_screw_2",
+    "plate_screw_3",
+    "plate_screw_4",
+    "plate_screw_5",
+    "plate_screw_6",
+    "plate_screw_7",
+    "plate_screw_8",
+    "xfader_screw_l",
+    "xfader_screw_r"
+   ]
+  },
+  {
+   "id": "fader_screw",
+   "name": "Countersunk Torx screw M2 of the channel faders",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 3.61, "c": "photo", "src": "TOP", "tol": 0.2, "how": "sf1a.w"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.2, "how": "head height of an M2 countersunk screw"}
+   },
+   "dims": {
+    "opening_dia": {
+     "v": 3.9,
+     "c": "est",
+     "src": null,
+     "tol": 0.4,
+     "how": "hole as cut in the build: just wider than the head; the countersink edge itself (countersink_dia) reaches the end of the fader slot"
+    },
+    "countersink_dia": {"v": 4.84, "c": "photo", "src": "TOP", "tol": 0.1, "how": "edge of the countersink"},
+    "torx_point_to_point": {"v": 1.75, "c": "est", "src": null, "tol": 0.2, "how": "T6 fits an M2 head"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[1.0, 0], [1.8, 0.95], [1.8, 1.2], [0, 1.2]],
+    "solids": [
+     {"rz": [[1.0, 0], [1.8, 0.95], [1.8, 1.2], [0, 1.2]]},
+     {
+      "xy": [
+       [0.875, 0.0], [0.855, 0.075], [0.8, 0.141], [0.724, 0.194], [0.646, 0.235], [0.582, 0.271], [0.541, 0.312], [0.526, 0.368], [0.527, 0.442], [0.53, 0.53],
+       [0.522, 0.622], [0.492, 0.703], [0.438, 0.758], [0.363, 0.778], [0.278, 0.764], [0.194, 0.724], [0.119, 0.677], [0.056, 0.639], [0.0, 0.625], [-0.056, 0.639],
+       [-0.119, 0.677], [-0.194, 0.724], [-0.278, 0.764], [-0.363, 0.778], [-0.437, 0.758], [-0.492, 0.703], [-0.522, 0.622], [-0.53, 0.53], [-0.527, 0.442], [-0.526, 0.368],
+       [-0.541, 0.313], [-0.582, 0.271], [-0.646, 0.235], [-0.724, 0.194], [-0.8, 0.141], [-0.855, 0.075], [-0.875, 0.0], [-0.855, -0.075], [-0.8, -0.141], [-0.724, -0.194],
+       [-0.646, -0.235], [-0.582, -0.271], [-0.541, -0.313], [-0.526, -0.368], [-0.527, -0.442], [-0.53, -0.53], [-0.522, -0.622], [-0.492, -0.703], [-0.438, -0.758],
+       [-0.363, -0.778], [-0.278, -0.764], [-0.194, -0.724], [-0.119, -0.677], [-0.056, -0.639], [-0.0, -0.625], [0.056, -0.639], [0.119, -0.677], [0.194, -0.724],
+       [0.278, -0.764], [0.363, -0.778], [0.437, -0.758], [0.492, -0.703], [0.522, -0.622], [0.53, -0.53], [0.527, -0.442], [0.526, -0.368], [0.541, -0.312], [0.582, -0.271],
+       [0.646, -0.235], [0.724, -0.194], [0.8, -0.141], [0.855, -0.075]
+      ],
+      "h": 2,
+      "at": [0, 0, 0.6],
+      "cut": true
+     }
+    ],
+    "base": "lowest point of the head",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.1
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#2a2a2c",
+   "finish": "black",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "four heads from above",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH341",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783341_800.jpg",
+     "shows": "close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "TH351",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783351_800.jpg",
+     "shows": "black on the sold unit too",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    }
+   ],
+   "build": ["Turn the head, cut the socket."],
+   "used_for": ["fader_1_screw_rear", "fader_1_screw_front", "fader_2_screw_rear", "fader_2_screw_front"]
+  },
+  {
+   "id": "socket_screw",
+   "name": "Pan head Torx screw of the rear sockets",
+   "kind": "screw",
+   "count": 11,
+   "size": {
+    "dia": {"v": 5.5, "c": "photo", "src": "REAR", "tol": 0.2, "how": "5.3 to 5.5 on eleven heads"},
+    "h": {"v": 2.35, "c": "pub", "src": "ISO83", "tol": 0.1, "how": "M3 head 2.26 to 2.4"}
+   },
+   "dims": {"torx_point_to_point": {"v": 2.8, "c": "pub", "src": "ISO83", "tol": 0.1, "how": "T10"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[2.75, 0], [2.75, 1.45], [2.0, 1.95], [1.0, 2.25], [0, 2.35]],
+    "solids": [
+     {"rz": [[2.75, 0], [2.75, 1.45], [2.0, 1.95], [1.0, 2.25], [0, 2.35]]},
+     {
+      "xy": [
+       [1.4, 0.0], [1.368, 0.12], [1.28, 0.226], [1.159, 0.311], [1.034, 0.376], [0.931, 0.434], [0.866, 0.5], [0.841, 0.589], [0.843, 0.707], [0.849, 0.849], [0.836, 0.996],
+       [0.788, 1.125], [0.7, 1.212], [0.58, 1.245], [0.445, 1.222], [0.311, 1.159], [0.191, 1.083], [0.089, 1.023], [0.0, 1.0], [-0.089, 1.023], [-0.191, 1.083],
+       [-0.311, 1.159], [-0.445, 1.222], [-0.58, 1.245], [-0.7, 1.212], [-0.788, 1.125], [-0.836, 0.996], [-0.849, 0.849], [-0.843, 0.707], [-0.841, 0.589], [-0.866, 0.5],
+       [-0.931, 0.434], [-1.034, 0.376], [-1.159, 0.311], [-1.28, 0.226], [-1.368, 0.12], [-1.4, 0.0], [-1.368, -0.12], [-1.28, -0.226], [-1.159, -0.311], [-1.034, -0.376],
+       [-0.931, -0.434], [-0.866, -0.5], [-0.841, -0.589], [-0.843, -0.707], [-0.849, -0.849], [-0.836, -0.996], [-0.788, -1.125], [-0.7, -1.212], [-0.58, -1.245],
+       [-0.445, -1.222], [-0.311, -1.159], [-0.191, -1.083], [-0.089, -1.023], [-0.0, -1.0], [0.089, -1.023], [0.191, -1.083], [0.311, -1.159], [0.445, -1.222],
+       [0.58, -1.245], [0.7, -1.212], [0.788, -1.125], [0.836, -0.996], [0.849, -0.849], [0.843, -0.707], [0.841, -0.589], [0.866, -0.5], [0.931, -0.434], [1.034, -0.376],
+       [1.159, -0.311], [1.28, -0.226], [1.368, -0.12]
+      ],
+      "h": 3,
+      "at": [0, 0, 1.25],
+      "cut": true
+     }
+    ],
+    "base": "rear wall",
+    "c": "pub",
+    "src": "ISO83",
+    "tol": 0.2
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1c1c1e",
+   "finish": "black",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Rear-scaled.jpg",
+     "shows": "eleven heads",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH303",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783303_800.jpg",
+     "shows": "the same on the sold unit",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {"source": "ISO83", "url": "https://cdn.standards.iteh.ai/samples/56457/0bac81ddea0f4a65ac3ef4f2233e35e0/ISO-14583-2011.pdf", "shows": "head sizes"}
+   ],
+   "build": ["Turn the head, cut the socket."],
+   "standard_part": "screw_pan_torx_iso14583",
+   "used_for": [
+    "screw_rca_ch2",
+    "screw_rca_insert",
+    "screw_rca_ch1",
+    "screw_rca_booth",
+    "screw_rca_aux",
+    "screw_xlr_left_a",
+    "screw_xlr_left_b",
+    "screw_xlr_right_a",
+    "screw_xlr_right_b",
+    "screw_mic_a",
+    "screw_mic_b"
+   ]
+  },
+  {
+   "id": "hook_screw",
+   "name": "Pan head Torx screw of the cable clip",
+   "kind": "screw",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.26, "c": "photo", "src": "REAR", "tol": 0.2, "how": "hook_screw.w"},
+    "h": {"v": 2.9, "c": "est", "src": null, "tol": 0.2, "how": "M4 pan head 2.92 to 3.1"}
+   },
+   "dims": {"torx_point_to_point": {"v": 3.95, "c": "pub", "src": "ISO83", "tol": 0.1, "how": "T20"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[3.63, 0], [3.63, 1.8], [2.7, 2.45], [1.4, 2.8], [0, 2.9]],
+    "solids": [
+     {"rz": [[3.63, 0], [3.63, 1.8], [2.7, 2.45], [1.4, 2.8], [0, 2.9]]},
+     {
+      "xy": [
+       [1.975, 0.0], [1.931, 0.169], [1.81, 0.319], [1.642, 0.44], [1.468, 0.534], [1.325, 0.618], [1.234, 0.713], [1.197, 0.838], [1.197, 1.004], [1.202, 1.202],
+       [1.181, 1.408], [1.112, 1.588], [0.988, 1.71], [0.819, 1.757], [0.628, 1.727], [0.44, 1.642], [0.271, 1.539], [0.127, 1.456], [0.0, 1.425], [-0.127, 1.456],
+       [-0.271, 1.539], [-0.44, 1.642], [-0.628, 1.727], [-0.819, 1.757], [-0.987, 1.71], [-1.112, 1.588], [-1.181, 1.408], [-1.202, 1.202], [-1.197, 1.004], [-1.197, 0.838],
+       [-1.234, 0.713], [-1.325, 0.618], [-1.468, 0.534], [-1.642, 0.44], [-1.81, 0.319], [-1.931, 0.169], [-1.975, 0.0], [-1.931, -0.169], [-1.81, -0.319], [-1.642, -0.44],
+       [-1.468, -0.534], [-1.325, -0.618], [-1.234, -0.713], [-1.197, -0.838], [-1.197, -1.004], [-1.202, -1.202], [-1.181, -1.408], [-1.112, -1.588], [-0.988, -1.71],
+       [-0.819, -1.757], [-0.628, -1.727], [-0.44, -1.642], [-0.271, -1.539], [-0.127, -1.456], [-0.0, -1.425], [0.127, -1.456], [0.271, -1.539], [0.44, -1.642],
+       [0.628, -1.727], [0.819, -1.757], [0.987, -1.71], [1.112, -1.588], [1.181, -1.408], [1.202, -1.202], [1.197, -1.004], [1.197, -0.838], [1.234, -0.712],
+       [1.325, -0.618], [1.468, -0.534], [1.642, -0.44], [1.81, -0.319], [1.931, -0.169]
+      ],
+      "h": 3,
+      "at": [0, 0, 1.4],
+      "cut": true
+     }
+    ],
+    "base": "top of the clip",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1c1c1e",
+   "finish": "black on the maker's photo, bright on the sold unit",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Rear-scaled.jpg",
+     "shows": "head",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH303",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783303_800.jpg",
+     "shows": "bright head",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {"source": "ISO83", "url": "https://cdn.standards.iteh.ai/samples/56457/0bac81ddea0f4a65ac3ef4f2233e35e0/ISO-14583-2011.pdf", "shows": "head sizes"}
+   ],
+   "build": ["Turn the head, cut the socket."],
+   "standard_part": "screw_pan_torx_iso14583",
+   "used_for": ["screw_cable_clip"]
+  },
+  {
+   "id": "knob_small",
+   "name": "Tall knob: gains, aux EQ, MASTER, BOOTH, CUE/MST, LEVEL",
+   "kind": "knob",
+   "count": 9,
+   "size": {
+    "dia": {"v": 12.59, "c": "photo", "src": "TOP", "tol": 0.2, "how": "k_booth.w"},
+    "h": {"v": 18.5, "c": "photo", "src": "LEFT+RIGHT+FRONT+REAR", "tol": 0.2, "how": "top 18.38 to 18.58 above the plate on nine knobs + gap under the skirt"},
+    "top_dia": {"v": 9.0, "c": "photo", "src": "LEFT+RIGHT+FRONT+REAR", "tol": 0.3, "how": "flat of the top"}
+   },
+   "dims": {
+    "underside_above_plate": {"v": 2.0, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.2, "how": "gap under the skirt"},
+    "body_dia": {"v": 10.26, "c": "photo", "src": "LEFT+RIGHT+FRONT+REAR", "tol": 0.2, "how": "grip, middle"},
+    "pointer_w": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.15, "how": "white line"},
+    "pointer_len": {"v": 5.2, "c": "photo", "src": "TOP", "tol": 0.3, "how": "from near the centre to the rim"},
+    "flute_w": {"v": 1.6, "c": "est", "src": null, "tol": 0.4, "how": "seen on the close-ups"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [
+     [6.0, 2.0], [6.25, 2.3], [6.2, 2.7], [5.95, 3.3], [5.6, 3.9], [5.38, 4.5], [5.29, 5.1], [5.27, 6.0], [5.2, 8.0], [5.13, 10.0], [5.08, 12.0], [5.02, 14.0], [4.97, 15.5],
+     [4.95, 16.2], [4.9, 16.8], [4.7, 17.4], [4.0, 18.0], [3.1, 18.3], [0, 18.5]
+    ],
+    "solids": [
+     {
+      "rz": [
+       [6.0, 2.0], [6.25, 2.3], [6.2, 2.7], [5.95, 3.3], [5.6, 3.9], [5.38, 4.5], [5.29, 5.1], [5.27, 6.0], [5.2, 8.0], [5.13, 10.0], [5.08, 12.0], [5.02, 14.0],
+       [4.97, 15.5], [4.95, 16.2], [4.9, 16.8], [4.7, 17.4], [4.0, 18.0], [3.1, 18.3], [0, 18.5]
+      ]
+     },
+     {"cyl": [1.6, 16.5], "at": [4.746, -2.74, 6.6], "cut": true},
+     {"cyl": [1.6, 16.5], "at": [4.746, 2.74, 6.6], "cut": true},
+     {"cyl": [1.6, 16.5], "at": [0.0, 5.48, 6.6], "cut": true},
+     {"cyl": [1.6, 16.5], "at": [-4.746, 2.74, 6.6], "cut": true},
+     {"cyl": [1.6, 16.5], "at": [-4.746, -2.74, 6.6], "cut": true},
+     {"box": [1.2, 4.7, 0.25], "at": [0, -2.65, 18.05], "r": 0.5, "colour": "#f2f2f0"},
+     {"box": [1.2, 0.5, 12.9], "at": [0, -5.01, 5.2], "colour": "#f2f2f0"}
+    ],
+    "base": "top plate; the skirt hangs above it",
+    "c": "photo",
+    "src": "LEFT+RIGHT+FRONT+REAR",
+    "tol": 0.2
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted soft-touch", "body_color": "#151516", "cap_color": "#1b1b1c", "pointer_color": "#f2f2f0"},
+   "material": "plastic with a soft-touch skin",
+   "colour": "#151516",
+   "finish": "matt soft-touch black, slightly domed top, white pointer let in",
+   "detail": [
+    "Flared skirt 12.6 wide, grip narrows from 10.5 to 9.9.",
+    "Long round-ended flutes run from the top rim down to the skirt.",
+    "The white pointer is let in: over the top and down the side to the skirt."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 3, "how": "end marks at 150 degrees each side"}},
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Left-scaled.jpg",
+     "shows": "side outline of GAIN, HF, LF",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Right-scaled.jpg",
+     "shows": "side outline of MASTER, BOOTH, CUE/MST, LEVEL",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH336",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783336_800.jpg",
+     "shows": "flutes, skirt and pointer close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "nine from above",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut the flutes.", "Set the white pointer flush: over the top, round the rim, down the side."],
+   "unknown": ["shaft bore"],
+   "used_for": ["aux.gain", "aux.hf", "aux.lf", "ch1.gain", "ch2.gain", "master.level", "booth.level", "phones.mix", "phones.level"]
+  },
+  {
+   "id": "knob_large",
+   "name": "Wide knob: channel EQ, RES, FREQ",
+   "kind": "knob",
+   "count": 8,
+   "size": {
+    "dia": {"v": 15.95, "c": "photo", "src": "TOP", "tol": 0.2, "how": "k_freq.w"},
+    "h": {"v": 15.0, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.3, "how": "own height; top 14.8 to 15.3 above the plate when pushed home + lowest seated knobs: RES, FREQ"},
+    "top_dia": {"v": 9.8, "c": "photo", "src": "LEFT+RIGHT+FRONT+REAR", "tol": 0.3, "how": "flat of the top"}
+   },
+   "dims": {
+    "underside_above_plate": {"v": 0.5, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.3, "how": "lowest seated knobs: RES, FREQ"},
+    "body_dia": {"v": 11.6, "c": "photo", "src": "LEFT+RIGHT+FRONT+REAR", "tol": 0.2, "how": "grip, middle"},
+    "pointer_w": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.15, "how": "white line"},
+    "pointer_len": {"v": 5.2, "c": "photo", "src": "TOP", "tol": 0.3, "how": "from near the centre to the rim"},
+    "flute_w": {"v": 1.6, "c": "est", "src": null, "tol": 0.4, "how": "seen on the close-ups"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [
+     [7.95, 0.5], [7.9, 1.0], [7.75, 1.4], [7.71, 2.0], [7.66, 2.6], [7.6, 3.3], [7.28, 3.9], [6.57, 4.6], [6.11, 5.2], [6.0, 5.8], [5.97, 6.5], [5.81, 9.0], [5.64, 11.6],
+     [5.52, 12.9], [5.38, 13.5], [4.92, 14.2], [2.57, 14.8], [0, 15.0]
+    ],
+    "solids": [
+     {
+      "rz": [
+       [7.95, 0.5], [7.9, 1.0], [7.75, 1.4], [7.71, 2.0], [7.66, 2.6], [7.6, 3.3], [7.28, 3.9], [6.57, 4.6], [6.11, 5.2], [6.0, 5.8], [5.97, 6.5], [5.81, 9.0], [5.64, 11.6],
+       [5.52, 12.9], [5.38, 13.5], [4.92, 14.2], [2.57, 14.8], [0, 15.0]
+      ]
+     },
+     {"cyl": [1.6, 14.5], "at": [5.326, -3.075, 6.7], "cut": true},
+     {"cyl": [1.6, 14.5], "at": [5.326, 3.075, 6.7], "cut": true},
+     {"cyl": [1.6, 14.5], "at": [0.0, 6.15, 6.7], "cut": true},
+     {"cyl": [1.6, 14.5], "at": [-5.326, 3.075, 6.7], "cut": true},
+     {"cyl": [1.6, 14.5], "at": [-5.326, -3.075, 6.7], "cut": true},
+     {"box": [1.2, 5.1, 0.25], "at": [0, -2.85, 14.55], "r": 0.5, "colour": "#f2f2f0"},
+     {"box": [1.2, 0.5, 8.3], "at": [0, -5.68, 6.1], "colour": "#f2f2f0"}
+    ],
+    "base": "top plate; the skirt hangs above it",
+    "c": "photo",
+    "src": "LEFT+RIGHT+FRONT+REAR",
+    "tol": 0.2
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted soft-touch", "body_color": "#151516", "cap_color": "#1b1b1c", "pointer_color": "#f2f2f0"},
+   "material": "plastic with a soft-touch skin",
+   "colour": "#151516",
+   "finish": "matt soft-touch black, slightly domed top, white pointer let in",
+   "detail": [
+    "Wide collar 15.9 with a soft shoulder, grip 12 narrowing to 11.",
+    "Same flutes and pointer as the tall knob, only shorter.",
+    "On the maker's unit the three knobs of channel 2 sit 1.5 to 2 mm higher: not pushed home."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 3, "how": "end marks at 150 degrees each side"}},
+   "mount": "push fit on a 6 mm shaft (est)",
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Left-scaled.jpg",
+     "shows": "side outline of the channel knobs",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Right-scaled.jpg",
+     "shows": "side outline",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH336",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783336_800.jpg",
+     "shows": "flutes, wide collar and pointer close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "eight from above",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "HEAD",
+     "url": "https://www.allen-heath.com/content/uploads/2025/08/Xone-24-Header-1.jpg",
+     "shows": "FREQ knob in blue light",
+     "found_on": "https://www.allen-heath.com/new-xone24-and-24c-mixers-deliver-for-analogue-purists-and-hybrid-djs/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut the flutes.", "Set the white pointer."],
+   "unknown": ["shaft bore"],
+   "used_for": ["ch1.hf", "ch1.mf", "ch1.lf", "ch2.hf", "ch2.mf", "ch2.lf", "filter.res", "filter.freq"]
+  },
+  {
+   "id": "pot_nut",
+   "name": "Round nut of the potentiometer under the knob",
+   "kind": "ring",
+   "count": 17,
+   "size": {
+    "dia": {"v": 11.2, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.6, "how": "dark ring under the skirt, 10.6 to 11.6"},
+    "h": {"v": 1.8, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.3, "how": "from the plate to the skirt"}
+   },
+   "dims": {
+    "opening_dia": {"v": 7.2, "c": "est", "src": null, "tol": 0.3, "how": "clearance for an M7 bushing"},
+    "bore": {"v": 7.0, "c": "pub", "src": "POT", "tol": 0.1, "how": "M7 bushing"}
+   },
+   "profile": {"kind": "revolve", "rz": [[3.5, 0], [5.6, 0], [5.6, 1.8], [3.5, 1.8], [3.5, 0]], "base": "top plate", "c": "photo", "src": "LEFT", "tol": 0.4},
+   "look": {"type": "ring"},
+   "material": "nickel-plated steel",
+   "colour": "#8c8e90",
+   "finish": "bright, mostly in the shadow of the skirt",
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Left-scaled.jpg",
+     "shows": "seen under the knobs",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Right-scaled.jpg",
+     "shows": "seen under the knobs",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH302",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783302_800.jpg",
+     "shows": "bright spots under the skirts",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "POT",
+     "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Potentiometer_THT.pretty/Potentiometer_Alps_RK097_Single_Horizontal.kicad_mod",
+     "shows": "bushing size"
+    }
+   ],
+   "build": ["Flat ring on the plate."],
+   "unknown": ["nut or washer: only its edge is seen"],
+   "standard_part": "pot_9mm_m7",
+   "used_for": [
+    "aux.gain_nut",
+    "aux.hf_nut",
+    "aux.lf_nut",
+    "ch1.gain_nut",
+    "ch1.hf_nut",
+    "ch1.mf_nut",
+    "ch1.lf_nut",
+    "ch2.gain_nut",
+    "ch2.hf_nut",
+    "ch2.mf_nut",
+    "ch2.lf_nut",
+    "filter.res_nut",
+    "filter.freq_nut",
+    "master.level_nut",
+    "booth.level_nut",
+    "phones.mix_nut",
+    "phones.level_nut"
+   ]
+  },
+  {
+   "id": "key_green",
+   "name": "Lit key, green: ON and master insert IN",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 16.28, "c": "photo", "src": "TOP", "tol": 0.2, "how": "b_on.w"},
+    "d": {"v": 9.29, "c": "photo", "src": "TOP", "tol": 0.2, "how": "b_on.h"},
+    "h": {"v": 1.45, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.15, "how": "keys stand 1.4 to 1.5 above the plate"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "outer corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.9, "c": "est", "src": null, "tol": 0.3, "how": "a dark line all round the key"},
+    "opening_d": {"v": 9.9, "c": "est", "src": null, "tol": 0.3, "how": "a dark line all round the key"},
+    "field_w": {"v": 14.46, "c": "photo", "src": "TOP", "tol": 0.1, "how": "dark field"},
+    "field_d": {"v": 7.39, "c": "photo", "src": "TOP", "tol": 0.1, "how": "dark field"},
+    "frame_w": {"v": 0.92, "c": "photo", "src": "TOP", "tol": 0.1, "how": "light frame seen from above"},
+    "word_h": {"v": 2.3, "c": "photo", "src": "TOP", "tol": 0.1, "how": "letters"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0.35, -2.5], [0.05, 0.0], [0, 0.35], [0.2, 1.0], [0.42, 1.3], [0.75, 1.45]], "w": 16.28, "d": 9.29, "r": 1.0, "colour": "#3ee06a", "glow": 1.2},
+     {"box": [14.46, 7.39, 0.06], "at": [0, 0, 1.42], "r": 0.3, "colour": "#0b0b0c"}
+    ],
+    "base": "top plate",
+    "c": "photo",
+    "src": "TOP+LEFT+RIGHT",
+    "tol": 0.15
+   },
+   "look": {"type": "button", "style": "framed key_word", "light": "#3ee06a", "off_color": "#c9c6d2"},
+   "material": "milky translucent plastic, printed dark field",
+   "colour": "#c9c6d2",
+   "finish": "satin; dark field smooth",
+   "detail": ["Off: sides and frame are pale lavender grey, the word is the same grey, the field stays black."],
+   "light": {"colour": "#3ee06a", "where": "the frame, all four sides and the word glow; the field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "key on a tact switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "both lit",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH346",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783346_800.jpg",
+     "shows": "ON lit, from the side",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "TH351",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783351_800.jpg",
+     "shows": "IN off",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    }
+   ],
+   "build": ["Rounded box with sloping sides and a soft top edge.", "Dark field 14.46 x 7.39 on top, word cut out of it.", "Emissive frame, sides and word."],
+   "used_for": ["aux.on", "master.insert"]
+  },
+  {
+   "id": "key_blue",
+   "name": "Lit key, blue: FILTER",
+   "kind": "button",
+   "count": 3,
+   "size": {
+    "w": {"v": 16.28, "c": "photo", "src": "TOP", "tol": 0.2, "how": "b_on.w"},
+    "d": {"v": 9.29, "c": "photo", "src": "TOP", "tol": 0.2, "how": "b_on.h"},
+    "h": {"v": 1.45, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.15, "how": "keys stand 1.4 to 1.5 above the plate"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "outer corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.9, "c": "est", "src": null, "tol": 0.3, "how": "a dark line all round the key"},
+    "opening_d": {"v": 9.9, "c": "est", "src": null, "tol": 0.3, "how": "a dark line all round the key"},
+    "field_w": {"v": 14.46, "c": "photo", "src": "TOP", "tol": 0.1, "how": "dark field"},
+    "field_d": {"v": 7.39, "c": "photo", "src": "TOP", "tol": 0.1, "how": "dark field"},
+    "frame_w": {"v": 0.92, "c": "photo", "src": "TOP", "tol": 0.1, "how": "light frame seen from above"},
+    "word_h": {"v": 2.3, "c": "photo", "src": "TOP", "tol": 0.1, "how": "letters"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0.35, -2.5], [0.05, 0.0], [0, 0.35], [0.2, 1.0], [0.42, 1.3], [0.75, 1.45]], "w": 16.28, "d": 9.29, "r": 1.0, "colour": "#4aa3ff", "glow": 1.2},
+     {"box": [14.46, 7.39, 0.06], "at": [0, 0, 1.42], "r": 0.3, "colour": "#0b0b0c"}
+    ],
+    "base": "top plate",
+    "c": "photo",
+    "src": "TOP+LEFT+RIGHT",
+    "tol": 0.15
+   },
+   "look": {"type": "button", "style": "framed key_word", "light": "#4aa3ff", "off_color": "#c9c6d2"},
+   "material": "milky translucent plastic, printed dark field",
+   "colour": "#c9c6d2",
+   "finish": "satin; dark field smooth",
+   "detail": ["Off: sides and frame are pale lavender grey, the word is the same grey, the field stays black."],
+   "light": {"colour": "#4aa3ff", "where": "the frame, all four sides and the word glow; the field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "key on a tact switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "three lit",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH346",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783346_800.jpg",
+     "shows": "two lit, from the side",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "LANGLE",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone-24-LeftAngle-with-turntables-scaled.jpg",
+     "shows": "blue keys from the front left",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    }
+   ],
+   "build": ["Same key as key_green, blue light, word FILTER."],
+   "same_as": "key_green",
+   "used_for": ["aux.filter", "ch1.filter", "ch2.filter"]
+  },
+  {
+   "id": "key_red",
+   "name": "Lit key, red: CUE",
+   "kind": "button",
+   "count": 3,
+   "size": {
+    "w": {"v": 16.28, "c": "photo", "src": "TOP", "tol": 0.2, "how": "b_on.w"},
+    "d": {"v": 9.29, "c": "photo", "src": "TOP", "tol": 0.2, "how": "b_on.h"},
+    "h": {"v": 1.45, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.15, "how": "keys stand 1.4 to 1.5 above the plate"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "outer corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.9, "c": "est", "src": null, "tol": 0.3, "how": "a dark line all round the key"},
+    "opening_d": {"v": 9.9, "c": "est", "src": null, "tol": 0.3, "how": "a dark line all round the key"},
+    "field_w": {"v": 14.46, "c": "photo", "src": "TOP", "tol": 0.1, "how": "dark field"},
+    "field_d": {"v": 7.39, "c": "photo", "src": "TOP", "tol": 0.1, "how": "dark field"},
+    "frame_w": {"v": 0.92, "c": "photo", "src": "TOP", "tol": 0.1, "how": "light frame seen from above"},
+    "word_h": {"v": 2.3, "c": "photo", "src": "TOP", "tol": 0.1, "how": "letters"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0.35, -2.5], [0.05, 0.0], [0, 0.35], [0.2, 1.0], [0.42, 1.3], [0.75, 1.45]], "w": 16.28, "d": 9.29, "r": 1.0, "colour": "#ff3b46", "glow": 1.2},
+     {"box": [14.46, 7.39, 0.06], "at": [0, 0, 1.42], "r": 0.3, "colour": "#0b0b0c"}
+    ],
+    "base": "top plate",
+    "c": "photo",
+    "src": "TOP+LEFT+RIGHT",
+    "tol": 0.15
+   },
+   "look": {"type": "button", "style": "framed key_word", "light": "#ff3b46", "off_color": "#c9c6d2"},
+   "material": "milky translucent plastic, printed dark field",
+   "colour": "#c9c6d2",
+   "finish": "satin; dark field smooth",
+   "detail": ["Off: sides and frame are pale lavender grey, the word is the same grey, the field stays black."],
+   "light": {"colour": "#ff3b46", "where": "the frame, all four sides and the word glow; the field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "key on a tact switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "three lit",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH346",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783346_800.jpg",
+     "shows": "one off, from the side",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "TH341",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783341_800.jpg",
+     "shows": "lit in the background",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    }
+   ],
+   "build": ["Same key as key_green, red light, word CUE."],
+   "same_as": "key_green",
+   "used_for": ["aux.cue", "ch1.cue", "ch2.cue"]
+  },
+  {
+   "id": "key_orange",
+   "name": "Lit key, orange: HPF and LPF",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 16.28, "c": "photo", "src": "TOP", "tol": 0.2, "how": "b_on.w"},
+    "d": {"v": 9.29, "c": "photo", "src": "TOP", "tol": 0.2, "how": "b_on.h"},
+    "h": {"v": 1.45, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.15, "how": "keys stand 1.4 to 1.5 above the plate"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "outer corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 16.9, "c": "est", "src": null, "tol": 0.3, "how": "a dark line all round the key"},
+    "opening_d": {"v": 9.9, "c": "est", "src": null, "tol": 0.3, "how": "a dark line all round the key"},
+    "field_w": {"v": 14.46, "c": "photo", "src": "TOP", "tol": 0.1, "how": "dark field"},
+    "field_d": {"v": 7.39, "c": "photo", "src": "TOP", "tol": 0.1, "how": "dark field"},
+    "frame_w": {"v": 0.92, "c": "photo", "src": "TOP", "tol": 0.1, "how": "light frame seen from above"},
+    "word_h": {"v": 2.3, "c": "photo", "src": "TOP", "tol": 0.1, "how": "letters"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0.35, -2.5], [0.05, 0.0], [0, 0.35], [0.2, 1.0], [0.42, 1.3], [0.75, 1.45]], "w": 16.28, "d": 9.29, "r": 1.0, "colour": "#ff9a3c", "glow": 1.2},
+     {"box": [14.46, 7.39, 0.06], "at": [0, 0, 1.42], "r": 0.3, "colour": "#0b0b0c"}
+    ],
+    "base": "top plate",
+    "c": "photo",
+    "src": "TOP+LEFT+RIGHT",
+    "tol": 0.15
+   },
+   "look": {"type": "button", "style": "framed key_word", "light": "#ff9a3c", "off_color": "#c9c6d2"},
+   "material": "milky translucent plastic, printed dark field",
+   "colour": "#c9c6d2",
+   "finish": "satin; dark field smooth",
+   "detail": ["Off: sides and frame are pale lavender grey, the word is the same grey, the field stays black.", "Under the word a small filter curve in the same light."],
+   "light": {"colour": "#ff9a3c", "where": "the frame, all four sides and the word glow; the field stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "key on a tact switch"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "HPF lit, LPF off",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH336",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783336_800.jpg",
+     "shows": "HPF lit and LPF off, from the side",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "HEAD",
+     "url": "https://www.allen-heath.com/content/uploads/2025/08/Xone-24-Header-1.jpg",
+     "shows": "both keys in blue light",
+     "found_on": "https://www.allen-heath.com/new-xone24-and-24c-mixers-deliver-for-analogue-purists-and-hybrid-djs/"
+    }
+   ],
+   "build": ["Same key as key_green, orange light, word and curve."],
+   "same_as": "key_green",
+   "used_for": ["filter.hpf", "filter.lpf"]
+  },
+  {
+   "id": "slide_switch",
+   "name": "Slide switch, two places: MIC/AUX, PH/LN, SPLIT CUE, X FADER ON/OFF",
+   "kind": "switch",
+   "count": 5,
+   "size": {
+    "w": {"v": 13.4, "c": "photo", "src": "TOP", "tol": 0.2, "how": "opening"},
+    "d": {"v": 8.6, "c": "photo", "src": "TOP", "tol": 0.2, "how": "opening"},
+    "h": {"v": 2.5, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.25, "how": "levers stand 2.25 to 2.7 above the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 13.4, "c": "photo", "src": "TOP", "tol": 0.2, "how": "opening"},
+    "opening_d": {"v": 8.6, "c": "photo", "src": "TOP", "tol": 0.2, "how": "opening"},
+    "opening_corner_r": {"v": 1.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "rounded corners"},
+    "lever_w": {"v": 6.6, "c": "photo", "src": "TOP", "tol": 0.2, "how": "along the travel"},
+    "lever_d": {"v": 6.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "across the travel"},
+    "lever_off_centre": {"v": 2.4, "c": "photo", "src": "TOP", "tol": 0.3, "how": "mean of six levers"},
+    "line_w": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.1, "how": "white line"},
+    "line_len": {"v": 5.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "white line"},
+    "floor_below_plate": {"v": 3.0, "c": "est", "src": null, "tol": 1.0, "how": "the dark floor behind the lever"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [13.4, 8.6, 0.5], "at": [0, 0, -3.5], "r": 1.6, "colour": "#2c2c2e"},
+     {
+      "pts": [[-3.3, -3], [3.3, -3], [3.3, 1.2], [3.0, 1.9], [2.05, 2.5], [-2.05, 2.5], [-3.0, 1.9], [-3.3, 1.2]],
+      "d": 6.7,
+      "at": [2.4, 0, 0],
+      "round": 0.35,
+      "colour": "#1b1b1c"
+     },
+     {"box": [0.35, 6.2, 0.5], "at": [0.95, 0, 2.35], "colour": "#0a0a0b"},
+     {"box": [0.35, 6.2, 0.5], "at": [3.85, 0, 2.35], "colour": "#0a0a0b"},
+     {"box": [1.1, 5.7, 0.5], "at": [2.4, 0, 2.06], "colour": "#f2f2f0"}
+    ],
+    "base": "top plate",
+    "c": "photo",
+    "src": "TOP+LEFT+RIGHT",
+    "tol": 0.2
+   },
+   "look": {"type": "switch", "style": "slide", "lever_color": "#1b1b1c", "line_color": "#f2f2f0"},
+   "material": "plastic lever, dark grey carrier behind the opening",
+   "colour": "#1b1b1c",
+   "finish": "satin black, white line",
+   "detail": [
+    "The lever is a roof: flat ridge with a white line, two fine grooves, sloping flanks.",
+    "Behind the opening a smooth dark grey plate moves with the lever and closes the hole."
+   ],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 4.8, "c": "photo", "src": "TOP", "tol": 0.5, "how": "between the two seen places"}, "positions": 2},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "five from above",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH336",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783336_800.jpg",
+     "shows": "three close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "TH341",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783341_800.jpg",
+     "shows": "two close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "CKOS",
+     "url": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/master/Button_Switch_THT.3dshapes/SW_E-Switch_EG1224_SPDT_Angled.step",
+     "shows": "same class of switch"
+    }
+   ],
+   "build": ["Cut the opening with 1.6 mm corners.", "Lever as a roof-shaped bar, white line let in.", "Plate 3 mm below the panel."],
+   "unknown": ["depth of the plate behind the opening"],
+   "used_for": ["aux.source", "ch1.source", "ch2.source", "phones.split", "xfader.on"]
+  },
+  {
+   "id": "slide_switch_3",
+   "name": "Slide switch, three places: crossfader curve",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.4, "c": "photo", "src": "TOP", "tol": 0.2, "how": "opening"},
+    "d": {"v": 8.6, "c": "photo", "src": "TOP", "tol": 0.2, "how": "opening"},
+    "h": {"v": 2.5, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.25, "how": "levers stand 2.25 to 2.7 above the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 13.4, "c": "photo", "src": "TOP", "tol": 0.2, "how": "opening"},
+    "opening_d": {"v": 8.6, "c": "photo", "src": "TOP", "tol": 0.2, "how": "opening"},
+    "opening_corner_r": {"v": 1.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "rounded corners"},
+    "lever_w": {"v": 6.6, "c": "photo", "src": "TOP", "tol": 0.2, "how": "along the travel"},
+    "lever_d": {"v": 6.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "across the travel"},
+    "lever_off_centre": {"v": 2.4, "c": "photo", "src": "TOP", "tol": 0.3, "how": "mean of six levers"},
+    "line_w": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.1, "how": "white line"},
+    "line_len": {"v": 5.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "white line"},
+    "floor_below_plate": {"v": 3.0, "c": "est", "src": null, "tol": 1.0, "how": "the dark floor behind the lever"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [13.4, 8.6, 0.5], "at": [0, 0, -3.5], "r": 1.6, "colour": "#2c2c2e"},
+     {
+      "pts": [[-3.3, -3], [3.3, -3], [3.3, 1.2], [3.0, 1.9], [2.05, 2.5], [-2.05, 2.5], [-3.0, 1.9], [-3.3, 1.2]],
+      "d": 6.7,
+      "at": [2.4, 0, 0],
+      "round": 0.35,
+      "colour": "#1b1b1c"
+     },
+     {"box": [0.35, 6.2, 0.5], "at": [0.95, 0, 2.35], "colour": "#0a0a0b"},
+     {"box": [0.35, 6.2, 0.5], "at": [3.85, 0, 2.35], "colour": "#0a0a0b"},
+     {"box": [1.1, 5.7, 0.5], "at": [2.4, 0, 2.06], "colour": "#f2f2f0"}
+    ],
+    "base": "top plate",
+    "c": "photo",
+    "src": "TOP+LEFT+RIGHT",
+    "tol": 0.2
+   },
+   "look": {"type": "switch", "style": "slide", "lever_color": "#1b1b1c", "line_color": "#f2f2f0"},
+   "material": "plastic lever, dark grey carrier behind the opening",
+   "colour": "#1b1b1c",
+   "finish": "satin black, white line",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 4.8, "c": "photo", "src": "TOP", "tol": 0.8, "how": "as the two-place switch"}, "positions": 3},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "from above",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH341",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783341_800.jpg",
+     "shows": "close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "GTOPN",
+     "url": "https://support.allen-heath.com/hc/article_attachments/39945024000273",
+     "shows": "item 27",
+     "found_on": "https://support.allen-heath.com/hc/en-gb/articles/39799443772689-Xone-24-User-Guide"
+    }
+   ],
+   "build": ["Same switch as slide_switch with a third place in the middle."],
+   "same_as": "slide_switch",
+   "used_for": ["xfader.curve"]
+  },
+  {
+   "id": "meter_window",
+   "name": "Meter strip: smoked window with 12 LEDs",
+   "kind": "display",
+   "count": 2,
+   "size": {
+    "w": {"v": 8.56, "c": "photo", "src": "TOP", "tol": 0.2, "how": "mw1.w"},
+    "d": {"v": 49.5, "c": "photo", "src": "TOP", "tol": 0.2, "how": "mw1.h"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.2, "how": "flush with the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.45, "c": "photo", "src": "TOP", "tol": 0.15, "how": "dark gap line round the strip"},
+    "opening_d": {"v": 50.65, "c": "photo", "src": "TOP", "tol": 0.2, "how": "dark gap line round the strip"},
+    "opening_corner_r": {"v": 2.2, "c": "photo", "src": "TOP", "tol": 0.2, "how": "rounded ends"},
+    "corner_r": {"v": 1.8, "c": "photo", "src": "TOP", "tol": 0.2, "how": "strip"},
+    "led_w": {"v": 4.9, "c": "photo", "src": "TOP", "tol": 0.2, "how": "lit bar"},
+    "led_d": {"v": 2.0, "c": "photo", "src": "TOP", "tol": 0.15, "how": "lit bar"},
+    "led_pitch": {"v": 3.99, "c": "photo", "src": "TOP", "tol": 0.02, "how": "12 bars"},
+    "leds_below_window_top": {"v": 0.1, "c": "est", "src": null, "tol": 0.2, "how": "they glow at the surface"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [8.56, 49.5, 2.0], "at": [0, 0, -1.9], "r": 1.8, "bevel": 0.15, "colour": "#26262a"}],
+    "base": "top plate",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.1
+   },
+   "look": {"type": "led_meter", "style": "flush strip"},
+   "material": "smoked translucent plastic",
+   "colour": "#26262a",
+   "finish": "satin, nearly the colour of the plate",
+   "light": {"colour": "#58c43c", "count": 12, "where": "from the rear: 1 red, 4 blue, 7 green"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "both strips lit",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH336",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783336_800.jpg",
+     "shows": "close up, lit and unlit bars",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "TH304",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783304_800.jpg",
+     "shows": "from the rear edge",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    }
+   ],
+   "build": ["Rounded strip flush in its opening, 0.45 mm gap line all round.", "Twelve emissive bars 4.9 x 2.0, pitch 3.99.", "Unlit bars are pale grey-green."],
+   "unknown": ["which way the strip is held"],
+   "used_for": ["meter.left", "meter.right"]
+  },
+  {
+   "id": "sig_led",
+   "name": "Signal LED",
+   "kind": "led",
+   "count": 3,
+   "size": {
+    "dia": {"v": 2.19, "c": "photo", "src": "TOP", "tol": 0.2, "how": "l_aux.w"},
+    "h": {"v": 0.0, "c": "est", "src": null, "tol": 0.3, "how": "flush or just below the plate"}
+   },
+   "dims": {"opening_dia": {"v": 2.2, "c": "photo", "src": "TOP", "tol": 0.2, "how": "hole"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -1.5], [1.08, -1.5], [1.08, -0.5], [0.8, -0.2], [0, -0.1]], "colour": "#6fb8ff", "glow": 1.0}],
+    "base": "top plate",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.2
+   },
+   "look": {"type": "led", "light": "#6fb8ff"},
+   "material": "clear epoxy",
+   "colour": "#3a3f44",
+   "finish": "clear; dark hole when off",
+   "light": {"colour": "#6fb8ff", "where": "green, blue and red: three-colour LED"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "three lit blue",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH346",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783346_800.jpg",
+     "shows": "aux LED off, a dark hole with a clear dome",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {"source": "GUIDE", "url": "https://support.allen-heath.com/hc/en-gb/articles/39799443772689-Xone-24-User-Guide", "shows": "items 15 and 24: green, blue, red"}
+   ],
+   "build": ["2.2 mm hole with a clear dome just below the surface."],
+   "used_for": ["aux.sig", "ch1.sig", "ch2.sig"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap, the same on both channels and on the crossfader",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 19.6, "c": "photo", "src": "TOP+LEFT", "tol": 0.15, "how": "base length"},
+     "d": {"v": 9.7, "c": "photo", "src": "TOP+FRONT", "tol": 0.15, "how": "base width"},
+     "h": {"v": 17.6, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.2, "how": "top corners above the plate on the channels"},
+     "color": "#111112",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f0"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 2.9, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.2, "how": "underside of the channel caps above the plate"},
+    "own_height": {"v": 14.7, "c": "photo", "src": "LEFT+RIGHT+FRONT", "tol": 0.2, "how": "cap alone"},
+    "top_w": {"v": 18.9, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "near the top"},
+    "top_d": {"v": 6.5, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "near the top"},
+    "dish": {"v": 0.4, "c": "photo", "src": "LEFT+RIGHT", "tol": 0.15, "how": "the top sags in the middle"},
+    "line_w": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.1, "how": "white line"},
+    "line_h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "let in, just proud"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "wide": [
+     [-9.8, 2.9], [9.8, 2.9], [9.75, 4.4], [9.55, 11.9], [9.45, 16.1], [9.25, 17.0], [8.7, 17.5], [7.8, 17.55], [4.0, 17.25], [0, 17.15], [-4.0, 17.25], [-7.8, 17.55],
+     [-8.7, 17.5], [-9.25, 17.0], [-9.45, 16.1], [-9.55, 11.9], [-9.75, 4.4]
+    ],
+    "narrow": [
+     [-4.83, 2.9], [4.83, 2.9], [4.75, 3.5], [4.2, 7.4], [3.65, 10.9], [3.27, 14.1], [3.2, 15.5], [2.95, 16.4], [2.2, 17.2], [0.8, 17.6], [-0.8, 17.6], [-2.2, 17.2],
+     [-2.95, 16.4], [-3.2, 15.5], [-3.27, 14.1], [-3.65, 10.9], [-4.2, 7.4], [-4.75, 3.5]
+    ],
+    "base": "top plate; the cap hangs 2.9 above it on the channels, 2.0 on the crossfader",
+    "c": "photo",
+    "src": "LEFT+RIGHT+FRONT",
+    "tol": 0.2
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic with a soft-touch skin",
+   "colour": "#111112",
+   "finish": "satin black, white line over the top and down both short ends",
+   "detail": [
+    "Slim cap: both long faces are hollowed, the foot flares out.",
+    "The maker's sign is moulded into one long face only: front face on the channels, left face on the crossfader. Leave it blank."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "pub", "src": "GUIDE", "how": "items 25 and 26"}},
+   "references": [
+    {
+     "source": "LEFT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Left-scaled.jpg",
+     "shows": "crossfader cap in full width",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Front-scaled.jpg",
+     "shows": "crossfader cap from its narrow side",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "all three from above",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH341",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783341_800.jpg",
+     "shows": "crossfader cap close up",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "TH322",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783322_800.jpg",
+     "shows": "channel caps from the front",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    }
+   ],
+   "build": [
+    "Loft from the 19.6 x 9.7 foot to the 18.9 x 6.5 top, faces slightly hollow.",
+    "Dish the top 0.4 mm, round the corners.",
+    "White line 1.2 wide let in along the top and down both ends."
+   ],
+   "unknown": ["stem under the cap"],
+   "used_for": ["ch1.fader", "ch2.fader", "xfader.fader"]
+  },
+  {
+   "id": "channel_fader",
+   "name": "Channel fader below the plate, seen through its slot",
+   "kind": "other",
+   "count": 2,
+   "size": {
+    "w": {"v": 8.0, "c": "est", "src": null, "tol": 1.0, "how": "slim steel slide pot of this class"},
+    "d": {"v": 60.0, "c": "est", "src": null, "tol": 3, "how": "screws 55.75 apart plus the ends"},
+    "h": {"v": 10.0, "c": "est", "src": null, "tol": 2, "how": "body of a slim slide pot"}
+   },
+   "dims": {
+    "screw_spacing": {"v": 55.75, "c": "photo", "src": "TOP", "tol": 0.2, "how": "sf1b.y - sf1a.y"},
+    "travel": {"v": 45.0, "c": "pub", "src": "GUIDE", "how": "item 25"},
+    "track_w": {"v": 1.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "bright steel strip in the slot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [8, 60, 7], "at": [0, 0, -10.5], "colour": "#b9babd", "metal": true},
+     {"box": [1.7, 48, 0.4], "at": [0, 0, -3.5], "colour": "#d5d6d8", "metal": true},
+     {"box": [2.0, 5.0, 6.5], "at": [0, -4.6, -3.3], "colour": "#1a1a1b"}
+    ],
+    "base": "top plate",
+    "c": "est",
+    "src": "TOP",
+    "tol": 1.5
+   },
+   "look": {"type": "fader"},
+   "material": "steel cover",
+   "colour": "#b9babd",
+   "finish": "bright steel, a strip of it shines through the slot",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "two slots with the bright track",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH351",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783351_800.jpg",
+     "shows": "the sold unit",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {"source": "RS60", "url": "https://tech.alpsalpine.com/e/products/detail/RS6011YA9A07/", "shows": "same class of slide pot"}
+   ],
+   "build": ["Bright steel strip 3 mm below the slot.", "Black stem under the cap."],
+   "unknown": ["maker and type", "size of the hidden body"],
+   "standard_part": "fader_alps_rs6011_60",
+   "used_for": ["ch1.fader_body", "ch2.fader_body"]
+  },
+  {
+   "id": "innofader",
+   "name": "Crossfader below the plate (Innofader), seen through its slot",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 77.5, "c": "pub", "src": "INNO", "how": "body length"},
+    "d": {"v": 13.0, "c": "pub", "src": "INNO", "how": "body thickness"},
+    "h": {"v": 45.0, "c": "pub", "src": "INNO", "how": "body depth"}
+   },
+   "dims": {"screw_spacing": {"v": 65.0, "c": "pub", "src": "INNO", "how": "M3"}, "stem_w": {"v": 8.0, "c": "pub", "src": "INNO", "how": "stem"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [77.5, 13, 41], "at": [0, 0, -45], "colour": "#131314"},
+     {"box": [57.5, 2.6, 0.5], "at": [0, 0, -3.6], "colour": "#070708"},
+     {"box": [19.5, 2.4, 1.0], "at": [0.3, 0, -3.2], "colour": "#303032"},
+     {"box": [8.0, 1.6, 5.2], "at": [0.5, 0, -2.6], "colour": "#cfd0d2", "metal": true},
+     {"box": [1.1, 2.2, 0.8], "at": [-10.3, 0, -3.0], "colour": "#e6c53a"},
+     {"box": [1.1, 2.2, 0.8], "at": [10.5, 0, -3.0], "colour": "#e6c53a"},
+     {"rz": [[0.55, 0], [0.95, 0], [0.95, 0.25], [0.55, 0.25], [0.55, 0]], "at": [-7.8, -0.5, -2.3], "colour": "#c8743c", "metal": true},
+     {"rz": [[0.55, 0], [0.95, 0], [0.95, 0.25], [0.55, 0.25], [0.55, 0]], "at": [8.0, -0.5, -2.3], "colour": "#c8743c", "metal": true},
+     {"rz": [[0.45, 0], [0.8, 0], [0.8, 0.2], [0.45, 0.2], [0.45, 0]], "at": [-26.7, 0, -3.1], "colour": "#c9a14a", "metal": true},
+     {"rz": [[0.45, 0], [0.8, 0], [0.8, 0.2], [0.45, 0.2], [0.45, 0]], "at": [26.6, 0, -3.1], "colour": "#c9a14a", "metal": true},
+     {"box": [0.7, 2.2, 0.9], "at": [-28.6, 0, -3.0], "colour": "#d8d8d6"},
+     {"box": [0.7, 2.2, 0.9], "at": [-4.7, 0, -3.0], "colour": "#d8d8d6"},
+     {"box": [0.7, 2.2, 0.9], "at": [5.5, 0, -3.0], "colour": "#d8d8d6"},
+     {"box": [0.7, 2.2, 0.9], "at": [28.6, 0, -3.0], "colour": "#d8d8d6"}
+    ],
+    "base": "top plate",
+    "c": "pub",
+    "src": "INNO",
+    "tol": 1.0
+   },
+   "look": {"type": "fader"},
+   "material": "black plastic and circuit board, metal stem",
+   "colour": "#131314",
+   "finish": "satin black; small brass, copper and yellow parts show in the slot",
+   "detail": [
+    "In the slot: a dark channel, yellow buffers at x 84.8 and 105.6, copper rings at 87.3 and 103.1, brass eyelets at 68.4 and 121.7, pale posts at both ends and beside the cap."
+   ],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 45.0, "c": "pub", "src": "GUIDE", "how": "item 26"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "the slot from above",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {"source": "INNO", "url": "http://www.innofader.com/fitting.php", "shows": "body, screws and stem"},
+    {
+     "source": "TH341",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783341_800.jpg",
+     "shows": "slot at an angle",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    }
+   ],
+   "build": ["Black body 77.5 x 13 x 45 under the plate.", "Set the small coloured parts at the listed places."],
+   "unknown": ["heights inside the slot"],
+   "standard_part": "crossfader_innofader",
+   "used_for": ["xfader.fader_body"]
+  },
+  {
+   "id": "rca_socket",
+   "name": "RCA socket, gold-plated",
+   "kind": "socket",
+   "count": 18,
+   "size": {
+    "dia": {"v": 10.5, "c": "3p", "src": "PJRAS", "tol": 0.2, "how": "collar; 10.7 seen with its dark gap"},
+    "protrude": {"v": 6.5, "c": "photo", "src": "LEFT", "tol": 0.3, "how": "gold barrels in front of the rear wall"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.3, "c": "photo", "src": "REAR+LEFT", "tol": 0.15, "how": "gold sleeve"},
+    "rim_inner_dia": {"v": 5.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "front ring inside"},
+    "pin_hole_dia": {"v": 3.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "dark hole"},
+    "pitch": {"v": 14.0, "c": "3p", "src": "PJRAS", "tol": 0.1, "how": "both ways; the same measured"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.1, -1.5], [5.25, -1.5], [5.25, 0.05], [4.1, 0.05], [4.1, -1.5]], "colour": "#121213"},
+     {"rz": [[2.95, 6.1], [3.3, 6.5], [3.9, 6.5], [4.15, 6.2], [4.15, -1.5], [2.95, -1.5], [2.95, 6.1]], "colour": "#d9b45a", "metal": true},
+     {"rz": [[1.8, -1.5], [2.95, -1.5], [2.95, 5.2], [1.8, 5.2], [1.8, -1.5]], "colour": "#161617"},
+     {"cyl": [3.6, 0.3], "at": [0, 0, -1.8], "colour": "#060606"}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR+LEFT",
+    "tol": 0.2
+   },
+   "look": {"type": "socket", "style": "rca_gold"},
+   "material": "gold-plated sleeve, black insulator and collar",
+   "colour": "#d9b45a sleeve, #121213 insulator",
+   "finish": "polished gold",
+   "detail": ["The sockets come in blocks of four with one screw in the middle: insert, channel 1, channel 2 and booth/record; the aux pair is a half block."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Rear-scaled.jpg",
+     "shows": "all eighteen",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH304",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783304_800.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Left-scaled.jpg",
+     "shows": "how far they stand out",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {"source": "PJRAS", "url": "https://raw.githubusercontent.com/tbdtechpro/tbd-kicad/HEAD/tools/build_models.py", "shows": "block of four"}
+   ],
+   "build": ["Black collar flush with the wall.", "Gold sleeve 8.3 wide, 6.5 out of the wall, rounded front ring.", "Black insulator inside with a 3.6 mm hole."],
+   "standard_part": "rca_jack_pcb_2x2_switchcraft_pjras2x2s01",
+   "used_for": [
+    "rear.ch2_line_l",
+    "rear.ch2_line_r",
+    "rear.ch2_phono_l",
+    "rear.ch2_phono_r",
+    "rear.insert_send_l",
+    "rear.insert_send_r",
+    "rear.insert_return_l",
+    "rear.insert_return_r",
+    "rear.ch1_line_l",
+    "rear.ch1_line_r",
+    "rear.ch1_phono_l",
+    "rear.ch1_phono_r",
+    "rear.booth_l",
+    "rear.booth_r",
+    "rear.record_l",
+    "rear.record_r",
+    "rear.aux_l",
+    "rear.aux_r"
+   ]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR male output, black plastic flange type",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 22.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "collar; 22.7 seen with the dark cut-out line"},
+    "protrude": {"v": 1.5, "c": "est", "src": null, "tol": 0.4, "how": "2.7 collar on a flange behind the 1.2 mm wall"}
+   },
+   "dims": {
+    "bore_dia": {"v": 16.3, "c": "photo", "src": "REAR", "tol": 0.2, "how": "inside of the collar"},
+    "pin_dia": {"v": 2.4, "c": "pub", "src": "NTKM", "tol": 0.1, "how": "scaled on the drawing"},
+    "pin_radius": {"v": 4.05, "c": "photo", "src": "REAR", "tol": 0.1, "how": "4.0 seen"},
+    "screw_dx": {"v": 19.8, "c": "pub", "src": "NTKX", "tol": 0.1, "how": "9.45 and 10.05 seen each side"},
+    "floor_depth": {"v": 13.0, "c": "est", "src": null, "tol": 2, "how": "usual cup depth"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[8.15, 1.5], [10.7, 1.5], [11.0, 1.2], [11.0, -14], [8.15, -14], [8.15, 1.5]], "colour": "#1d1d1e"},
+     {"cyl": [17, 1.0], "at": [0, 0, -13], "colour": "#141415"},
+     {"cyl": [2.4, 11.5], "at": [-4.05, 0, -12.5], "bevel": 0.7, "colour": "#d9b45a", "metal": true},
+     {"cyl": [2.4, 11.5], "at": [4.05, 0, -12.5], "bevel": 0.7, "colour": "#d9b45a", "metal": true},
+     {"cyl": [2.4, 11.5], "at": [0, 4.05, -12.5], "bevel": 0.7, "colour": "#d9b45a", "metal": true},
+     {"cyl": [1.8, 4], "at": [6.3, -5.9, -1.0], "cut": true}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, gold pins",
+   "colour": "#1d1d1e",
+   "finish": "satin",
+   "detail": [
+    "Pin 1 right, 2 left, 3 below as seen from behind; a small key groove at the upper left and a notch at the bottom.",
+    "The connector maker's name on the floor of the cup is left out."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Rear-scaled.jpg",
+     "shows": "both close up",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {"source": "NTKM", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/manual/114029_neurik_connectors_guide.pdf#page=19", "shows": "A series drawing"},
+    {
+     "source": "TH303",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783303_800.jpg",
+     "shows": "the sold unit",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "GREARN",
+     "url": "https://support.allen-heath.com/hc/article_attachments/39939725830417",
+     "shows": "item 7",
+     "found_on": "https://support.allen-heath.com/hc/en-gb/articles/39799443772689-Xone-24-User-Guide"
+    }
+   ],
+   "build": ["Ring collar, cup, three gold pins."],
+   "unknown": ["cup depth"],
+   "standard_part": "xlr_male_pcb_neutrik_a",
+   "used_for": ["rear.master_l", "rear.master_r"]
+  },
+  {
+   "id": "mic_combo",
+   "name": "XLR / 6.35 mm combo socket for the microphone",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 21.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "collar 21.65 snapped"},
+    "protrude": {"v": 4.5, "c": "est", "src": null, "tol": 0.4, "how": "insert 5.7 in front of the flange, wall 1.2"}
+   },
+   "dims": {
+    "collar_protrude": {"v": 2.1, "c": "est", "src": null, "tol": 0.4, "how": "3.3 less the 1.2 mm wall"},
+    "bore_dia": {"v": 19.5, "c": "pub", "src": "NTKC", "tol": 0.2, "how": "scaled on the drawing"},
+    "insert_dia": {"v": 15.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "15.0 seen, flat at the bottom; 15.8 on the drawing"},
+    "jack_hole_dia": {"v": 6.4, "c": "photo", "src": "REAR", "tol": 0.2, "how": "middle hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[9.75, -12], [10.95, -12], [10.95, 2.1], [9.75, 2.1], [9.75, -12]], "colour": "#1c1c1d"},
+     {"rz": [[0, -10], [9.7, -10], [9.7, -9], [0, -9]], "colour": "#0c0c0d"},
+     {"rz": [[0, -9.5], [7.9, -9.5], [7.9, 3.9], [7.4, 4.5], [0, 4.5]], "colour": "#202022"},
+     {"cyl": [6.4, 20], "at": [0, 0, -8], "cut": true},
+     {"cyl": [2.6, 20], "at": [-4.05, 0, -8], "cut": true},
+     {"cyl": [2.6, 20], "at": [4.05, 0, -8], "cut": true},
+     {"cyl": [2.6, 20], "at": [0, -4.0, -8], "cut": true},
+     {"box": [16, 3, 30], "at": [0, 8.2, -9], "cut": true},
+     {"box": [7.0, 4.2, 9.5], "at": [0.5, 9.0, -8.5], "r": 0.6, "colour": "#101011"}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR+NTKC",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "combo"},
+   "material": "black plastic",
+   "colour": "#1c1c1d",
+   "finish": "satin",
+   "detail": ["Release tab at the bottom, insert with a flat lower side, three contact holes round the middle hole."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Rear-scaled.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "NTKC",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/manual/114029_neurik_connectors_guide.pdf#page=26",
+     "shows": "A series combo drawing"
+    },
+    {
+     "source": "TH304",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783304_800.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "GREARN",
+     "url": "https://support.allen-heath.com/hc/article_attachments/39939725830417",
+     "shows": "item 5",
+     "found_on": "https://support.allen-heath.com/hc/en-gb/articles/39799443772689-Xone-24-User-Guide"
+    }
+   ],
+   "build": ["Collar ring, insert, holes, release tab."],
+   "unknown": ["depth of the gap round the insert"],
+   "standard_part": "combo_neutrik_ncj6fa",
+   "used_for": ["rear.mic"]
+  },
+  {
+   "id": "power_switch",
+   "name": "Rocker power switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "15.5 with its shadow line"},
+    "hgt": {"v": 21.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "20.99 snapped"},
+    "protrude": {"v": 5.6, "c": "photo", "src": "RIGHT", "tol": 0.4, "how": "pressed-out end of the rocker, camera solved"}
+   },
+   "dims": {
+    "flange_t": {"v": 2.0, "c": "photo", "src": "RIGHT", "tol": 0.3, "how": "flange, camera solved"},
+    "rocker_w": {"v": 10.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "8.8 at the ends, 10.4 in the middle"},
+    "rocker_h": {"v": 15.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "z 48.6 to 63.9"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, 0], [0, 1.2], [0.6, 2.0]], "w": 15.0, "d": 21.0, "r": 1.0},
+     {"box": [10.6, 15.6, 4], "at": [0, 0, 0.6], "r": 1.5, "cut": true},
+     {"box": [10.6, 15.6, 0.4], "at": [0, 0, 0.3], "colour": "#060606"},
+     {
+      "pts": [[-7.4, 0.6], [7.4, 0.6], [7.4, 2.2], [3.0, 3.0], [-1.0, 3.7], [-4.0, 4.8], [-6.2, 5.6], [-7.4, 3.4]],
+      "d": 9.4,
+      "turn": 90,
+      "round": 0.5,
+      "colour": "#1f1f21"
+     }
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR+RIGHT",
+    "tol": 0.4
+   },
+   "look": {"type": "switch", "style": "rocker"},
+   "material": "black nylon",
+   "colour": "#1f1f21",
+   "finish": "fine texture",
+   "detail": ["The lower end stands out here: the unit is off. The marks are printed on the case, not on the rocker."],
+   "motion": {"kind": "rock", "axis": "x", "tilt_deg": {"v": 12.0, "c": "est", "src": null, "tol": 4, "how": "as drawn from the side"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Rear-scaled.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Right-scaled.jpg",
+     "shows": "outline of the rocker",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH303",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783303_800.jpg",
+     "shows": "the sold unit",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {"source": "WROCK", "url": "https://www.we-online.com/catalog/datasheet/471016264142.pdf", "shows": "size class 15 x 21"}
+   ],
+   "build": ["Bevelled frame, barrel-shaped rocker with one end pressed in."],
+   "standard_part": "rocker_13x19",
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "cable_clip",
+   "name": "Swivelling cable clip for the supply lead",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 19.7, "c": "photo", "src": "REAR", "tol": 0.5, "how": "end to end"},
+    "d": {"v": 8.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "across"},
+    "h": {"v": 6.5, "c": "est", "src": null, "tol": 2, "how": "loop round a 5 mm lead"}
+   },
+   "dims": {
+    "tab_len": {"v": 13.9, "c": "photo", "src": "REAR", "tol": 0.4, "how": "flat part with the screw"},
+    "loop_len": {"v": 5.8, "c": "photo", "src": "REAR", "tol": 0.5, "how": "loop seen from outside"},
+    "sheet_t": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "thickness of the strap"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [14.0, 8.6, 2.4], "at": [-2.8, 0, 0], "r": 0.4},
+     {"rz": [[2.3, -4.3], [3.4, -4.3], [3.4, 4.3], [2.3, 4.3], [2.3, -4.3]], "at": [6.6, 0, 3.4], "axis": [0, 1, 0]},
+     {"box": [1.3, 8.6, 3.0], "at": [-9.2, 0, 0], "r": 0.3}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.6
+   },
+   "look": {"type": "clip"},
+   "material": "black nylon",
+   "colour": "#19191a",
+   "finish": "satin",
+   "detail": [
+    "Turns freely round its screw: on the maker's photo the loop points to the edge of the case and hangs 7 degrees down, on the sold unit it points the other way.",
+    "It is missing on the maker's side photo."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Rear-scaled.jpg",
+     "shows": "loop toward the edge",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH303",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783303_800.jpg",
+     "shows": "loop toward the middle",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "TH304",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783304_800.jpg",
+     "shows": "from above",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    }
+   ],
+   "build": ["Folded strap: two layers under the screw, a round loop at one end."],
+   "unknown": ["how far the loop stands out"],
+   "used_for": ["rear.cable_clip"]
+  },
+  {
+   "id": "dc_socket",
+   "name": "DC input 5.5 x 2.1 mm in a square cut-out",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "front plate 166.8 to 175.9"},
+    "hgt": {"v": 8.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "front plate z 16.1 to 25.0"},
+    "recess": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "dark edge of the cut-out round it"}
+   },
+   "dims": {
+    "cutout_w": {"v": 10.5, "c": "photo", "src": "REAR", "tol": 0.2, "how": "square hole in the wall"},
+    "cutout_h": {"v": 10.3, "c": "photo", "src": "REAR", "tol": 0.2, "how": "square hole in the wall"},
+    "hole_dia": {"v": 6.28, "c": "photo", "src": "REAR", "tol": 0.2, "how": "dc_hole.w"},
+    "pin_dia": {"v": 2.0, "c": "3p", "src": "DCJ", "tol": 0.2, "how": "centre pin"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [9.0, 8.9, 11], "at": [0, 0, -11.6], "r": 0.2, "colour": "#d6d8da", "metal": true},
+     {"cyl": [6.28, 14], "at": [0, 0, -10], "cut": true},
+     {"cyl": [6.2, 0.4], "at": [0, 0, -9.8], "colour": "#0a0a0b"},
+     {"cyl": [2.0, 8.5], "at": [0, 0, -9.8], "bevel": 0.4, "colour": "#cfae5a", "metal": true}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "bright metal front, brass pin",
+   "colour": "#d6d8da",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Rear-scaled.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH303",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783303_800.jpg",
+     "shows": "the sold unit",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "DCJ",
+     "url": "https://gitlab.com/kicad/libraries/kicad-packages3D/-/raw/master/Connector_BarrelJack.3dshapes/BarrelJack_Horizontal.step",
+     "shows": "sizes of the type"
+    },
+    {
+     "source": "GREARN",
+     "url": "https://support.allen-heath.com/hc/article_attachments/39939725830417",
+     "shows": "item 6",
+     "found_on": "https://support.allen-heath.com/hc/en-gb/articles/39799443772689-Xone-24-User-Guide"
+    }
+   ],
+   "build": ["Square hole 10.5 x 10.3 in the wall.", "Metal front plate just behind it, hole 6.3, pin 2.0."],
+   "unknown": ["how deep the plate sits"],
+   "standard_part": "dc_jack_pcb_5_5x2_1",
+   "used_for": ["rear.dc_in"]
+  },
+  {
+   "id": "earth_post",
+   "name": "Earth post: knurled thumb screw M4",
+   "kind": "terminal",
+   "count": 1,
+   "size": {
+    "dia": {"v": 16.15, "c": "photo", "src": "REAR", "tol": 0.2, "how": "earth.w"},
+    "protrude": {"v": 9.6, "c": "drw", "src": "U23", "tol": 0.2, "how": "rear projection; 9.3 to 9.6 on the left photo, DIN 464 says 9.5"}
+   },
+   "dims": {
+    "collar_dia": {"v": 8.0, "c": "pub", "src": "DIN464", "tol": 0.2, "how": "7.7 seen"},
+    "collar_h": {"v": 3.5, "c": "pub", "src": "DIN464", "tol": 0.2, "how": "neck"},
+    "face_dia": {"v": 15.2, "c": "photo", "src": "REAR", "tol": 0.2, "how": "flat face inside the bevel"},
+    "knurl_pitch": {"v": 0.6, "c": "est", "src": null, "tol": 0.2, "how": "DIN knurl"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[4.0, 0], [4.0, 3.5], [7.6, 3.5], [8.05, 3.9], [8.05, 9.0], [7.6, 9.5], [0, 9.5]],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "LEFT+REAR",
+    "tol": 0.2
+   },
+   "look": {"type": "terminal", "style": "ground_post"},
+   "material": "steel, bright zinc or nickel plated",
+   "colour": "#d4d6d8",
+   "finish": "turned face with a fan highlight, straight knurl on the rim",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Rear-scaled.jpg",
+     "shows": "turned face",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Left-scaled.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {"source": "GNDP", "url": "https://support.allen-heath.com/hc/article_attachments/4403375000849", "shows": "the spare screw"},
+    {"source": "GNDA", "url": "https://support.allen-heath.com/hc/en-gb/articles/4403375023377-Xone-Replacement-Ground-Terminal-Screw-Nut", "shows": "part list"},
+    {"source": "DIN464", "url": "https://cdn.shopify.com/s/files/1/0585/4419/3741/files/DS_24790_0096__en.pdf", "shows": "sizes"}
+   ],
+   "build": ["Turn the outline.", "Straight knurl round the rim, about 84 teeth.", "Radial brushed face."],
+   "standard_part": "ground_terminal_knurled_din464_m4",
+   "maker_part_no": "AB8418",
+   "used_for": ["rear.earth"]
+  },
+  {
+   "id": "serial_label",
+   "name": "Serial number label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 23.3, "c": "photo", "src": "REAR", "tol": 0.2, "how": "x 1.0 to 24.3"},
+    "hgt": {"v": 6.4, "c": "photo", "src": "REAR", "tol": 0.2, "how": "z 6.7 to 13.1"},
+    "protrude": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "paper label"}
+   },
+   "dims": {"corner_r": {"v": 1.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "corner"}},
+   "look": {"type": "label"},
+   "material": "white paper or foil",
+   "colour": "#f4f4f2",
+   "finish": "matt, blank on the photos",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Rear-scaled.jpg",
+     "shows": "blank label",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH303",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783303_800.jpg",
+     "shows": "the same place on the sold unit",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    }
+   ],
+   "build": ["Thin white plate; leave it blank."],
+   "used_for": ["rear.serial_label"]
+  },
+  {
+   "id": "jack_6_35",
+   "name": "6.35 mm headphone socket with hexagon nut",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 15.23, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "jack635_washer.w"},
+    "protrude": {"v": 4.6, "c": "drw", "src": "U23", "tol": 0.3, "how": "front projection"}
+   },
+   "dims": {
+    "nut_af": {"v": 11.0, "c": "photo", "src": "FRONT", "tol": 0.15, "how": "across flats"},
+    "washer_dia": {"v": 15.23, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "jack635_washer.w"},
+    "washer_t": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "black washer under the nut"},
+    "bore_dia": {"v": 6.6, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "dark hole; its bright rim is 7.3 to 7.5"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [15.2, 1.0], "colour": "#1a1a1b", "bevel": 0.2},
+     {"xy": [[6.351, 0.0], [3.175, 5.5], [-3.175, 5.5], [-6.351, 0.0], [-3.175, -5.5], [3.175, -5.5]], "h": 3.6, "at": [0, 0, 1.0], "colour": "#d3d5d7", "metal": true},
+     {"cyl": [6.6, 12], "at": [0, 0, -2], "cut": true},
+     {"cyl": [6.6, 0.4], "at": [0, 0, -2], "colour": "#050505"}
+    ],
+    "base": "front wall",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.2
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "nickel-plated nut, black washer",
+   "colour": "#d3d5d7 nut, #1a1a1b washer",
+   "finish": "bright nickel",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Front-scaled.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {"source": "NMJ2", "url": "https://images.static-thomann.de/pics/atg/atgdata/file/diagram/248565_zeichnung.pdf", "shows": "nut of this class"},
+    {
+     "source": "TH301",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783301_800.jpg",
+     "shows": "the sold unit",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "GFRONT",
+     "url": "https://support.allen-heath.com/hc/article_attachments/39938535286289",
+     "shows": "front drawing",
+     "found_on": "https://support.allen-heath.com/hc/en-gb/articles/39799443772689-Xone-24-User-Guide"
+    }
+   ],
+   "build": ["Black washer 15.2 x 1.", "Hexagon nut 11 mm with a chamfered bore."],
+   "standard_part": "jack_6_35_nut_neutrik_nmj2hc_s",
+   "used_for": ["front.phones_6_35"]
+  },
+  {
+   "id": "jack_3_5",
+   "name": "3.5 mm headphone socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "jack35.w"},
+    "protrude": {"v": 0.8, "c": "photo", "src": "TH341+LEFT", "tol": 0.5, "how": "short nose"}
+   },
+   "dims": {"bore_dia": {"v": 3.7, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "3.6 to 4.3 with its bevel"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.85, -3], [3.0, -3], [3.0, 0.5], [2.7, 0.8], [2.2, 0.8], [1.85, 0.45], [1.85, -3]], "colour": "#d3d5d7", "metal": true},
+     {"cyl": [3.7, 0.3], "at": [0, 0, -3], "colour": "#050505"}
+    ],
+    "base": "front wall",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "nickel-plated bush",
+   "colour": "#d3d5d7",
+   "finish": "bright nickel",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://www.allen-heath.com/content/uploads/2025/10/Xone24-Front-scaled.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {"source": "LUMB", "url": "https://downloads.lumberg.com/datenblaetter/en/1503_09.pdf", "shows": "6 mm bush"},
+    {
+     "source": "TH301",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783301_800.jpg",
+     "shows": "the sold unit",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    },
+    {
+     "source": "GFRONT",
+     "url": "https://support.allen-heath.com/hc/article_attachments/39938535286289",
+     "shows": "front drawing",
+     "found_on": "https://support.allen-heath.com/hc/en-gb/articles/39799443772689-Xone-24-User-Guide"
+    }
+   ],
+   "build": ["Smooth ring 6 mm wide, no nut outside."],
+   "unknown": ["how far it stands out"],
+   "standard_part": "jack_3_5_thread_lumberg_1503_09",
+   "used_for": ["front.phones_3_5"]
+  },
+  {
+   "id": "shorting_plug",
+   "name": "Shorting plug: bridges a send and a return socket",
+   "kind": "other",
+   "count": 2,
+   "size": {
+    "w": {"v": 22.5, "c": "photo", "src": "TOP", "tol": 0.8, "how": "across the grip"},
+    "d": {"v": 12.0, "c": "est", "src": null, "tol": 3, "how": "seen on the shop photo"},
+    "h": {"v": 18.0, "c": "photo", "src": "TOP", "tol": 2, "how": "in front of the rear wall"}
+   },
+   "dims": {"pin_pitch": {"v": 14.0, "c": "3p", "src": "PJRAS", "tol": 0.1, "how": "bridges two sockets"}},
+   "profile": {"kind": "solids", "solids": [{"box": [22.5, 11.5, 11], "at": [0, 0, 7.0], "r": 2.0, "bevel": 1.0}], "base": "rear wall", "c": "photo", "src": "TOP", "tol": 1.5},
+   "look": {"type": "plug"},
+   "material": "black plastic",
+   "colour": "#1b1b1c",
+   "finish": "satin, ribbed grip",
+   "detail": ["Two are supplied: one for left, one for right. With them in place the insert loop is closed."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.allen-heath.com/content/uploads/2023/06/Xone24-Top-inc-Master-Insert-Shorting-Plugs-scaled.jpg",
+     "shows": "two plugs behind the rear edge",
+     "found_on": "https://www.allen-heath.com/hardware/xone-series/xone24/resources/"
+    },
+    {
+     "source": "TH321",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/626589/20783321_800.jpg",
+     "shows": "two loose plugs",
+     "found_on": "https://www.thomann.co.uk/allen_heath_xone_24.htm"
+    }
+   ],
+   "build": ["Ribbed grip block with two RCA pins 14 mm apart."],
+   "unknown": ["depth of the grip"],
+   "used_for": ["shorting_plug_l", "shorting_plug_r"]
+  }
+ ]
+}

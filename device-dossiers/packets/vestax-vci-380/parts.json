@@ -1,0 +1,2824 @@
+{
+ "schema": "parts/2.0",
+ "id": "vestax-vci-380",
+ "units": "mm",
+ "generated": "2026-12-24",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_frame",
+   "name": "Case, silver frame",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 427.0, "c": "pub", "src": "DJTT", "how": "published size 427 (W) x 304 (D) x 60 (H) mm, knobs included"},
+    "d": {"v": 290.4, "c": "photo", "src": "TOP", "tol": 0.5, "how": "rear face to front face of the case on the top picture, scaled by the width"},
+    "h": {"v": 37.6, "c": "photo", "src": "FRONT+REAR", "tol": 0.25, "how": "lowest point of the corner posts to the top face"},
+    "corner_r": {"v": 13.0, "c": "photo", "src": "TOP", "tol": 0.5, "how": "outer corner seen from above"}
+   },
+   "dims": {
+    "rim_w": {"v": 2.2, "c": "photo", "src": "TOP", "tol": 0.3, "how": "bright rim round the faceplate"},
+    "rim_chamfer": {"v": 0.9, "c": "photo", "src": "FRONT+REAR", "tol": 0.2, "how": "upper outer edge, z 38.3 to 39.2"},
+    "top_bar_face_h": {"v": 3.2, "c": "photo", "src": "FRONT+REAR", "tol": 0.2, "how": "upright face of the bar over the windows, z 35.1 to 38.3"},
+    "window_edge_from_end": {"v": 12.9, "c": "photo", "src": "FRONT+REAR", "tol": 0.3, "how": "outer edge of the window in the front and rear wall"},
+    "window_top_z": {"v": 35.1, "c": "photo", "src": "FRONT+REAR", "tol": 0.2, "how": "outer upper edge of the window"},
+    "window_inner_edge_from_end": {"v": 15.3, "c": "photo", "src": "FRONT+REAR", "tol": 0.3, "how": "where the bevel meets the black panel"},
+    "window_inner_top_z": {"v": 29.7, "c": "photo", "src": "FRONT+REAR", "tol": 0.2, "how": "where the bevel meets the black panel"},
+    "window_depth": {"v": 5.0, "c": "photo", "src": "ANGLE+FRONT", "tol": 0.8, "how": "from the outer face of the frame to the black wall panel"},
+    "post_lean": {"v": 0.57, "c": "photo", "src": "FRONT+REAR", "tol": 0.2, "how": "the ends lean in by this much from z 38.3 to z 7.5"},
+    "post_foot_chamfer_run": {"v": 4.2, "c": "photo", "src": "FRONT+REAR", "tol": 0.3, "how": "foot of the corner posts, from (0.57, 7.5) to (4.8, 1.6)"},
+    "pocket_w": {"v": 422.6, "c": "photo", "src": "TOP", "tol": 0.5, "how": "opening for the faceplate"},
+    "pocket_d": {"v": 286.0, "c": "photo", "src": "TOP", "tol": 0.5, "how": "opening for the faceplate"},
+    "pocket_corner_r": {"v": 10.8, "c": "photo", "src": "TOP", "tol": 0.5, "how": "corner of the faceplate"},
+    "pocket_depth": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "as deep as the faceplate is thick, both lie level"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[4.8, 0], [0.57, 5.9], [0, 36.7], [0.9, 37.6]], "w": 427.0, "d": 290.4, "r": 13.0},
+     {"box": [401.2, 13.0, 38.5], "at": [0, -145.2, -5], "cut": true},
+     {"box": [13.0, 264.6, 38.5], "at": [-213.5, 0, -5], "cut": true},
+     {"box": [401.2, 13.0, 38.5], "at": [0, 145.2, -5], "cut": true},
+     {"box": [13.0, 264.6, 38.5], "at": [213.5, 0, -5], "cut": true},
+     {"box": [422.6, 286.0, 12], "r": 10.8, "at": [0, 0, 36.1], "cut": true},
+     {"pts": [[-145.2, 33.55], [-145.2, 33.5], [-140.2, 28.1], [-138.7, 28.1], [-138.7, 33.55]], "d": 401.2, "turn": 90},
+     {"pts": [[-213.5, 33.55], [-213.5, 33.5], [-208.5, 28.1], [-207.0, 28.1], [-207.0, 33.55]], "d": 264.6, "turn": 0},
+     {"pts": [[145.2, 33.55], [145.2, 33.5], [140.2, 28.1], [138.7, 28.1], [138.7, 33.55]], "d": 401.2, "turn": 90},
+     {"pts": [[213.5, 33.55], [213.5, 33.5], [208.5, 28.1], [207.0, 28.1], [207.0, 33.55]], "d": 264.6, "turn": 0},
+     {"xy": [[-200.6, -145.2], [-198.2, -140.2], [-198.2, -138.7], [-200.6, -138.7]], "h": 33.5, "at": [0, 0, 0]},
+     {"xy": [[-213.5, -132.3], [-208.5, -129.9], [-207.0, -129.9], [-207.0, -132.3]], "h": 33.5, "at": [0, 0, 0]},
+     {"xy": [[-200.6, 145.2], [-198.2, 140.2], [-198.2, 138.7], [-200.6, 138.7]], "h": 33.5, "at": [0, 0, 0]},
+     {"xy": [[-213.5, 132.3], [-208.5, 129.9], [-207.0, 129.9], [-207.0, 132.3]], "h": 33.5, "at": [0, 0, 0]},
+     {"xy": [[200.6, -145.2], [198.2, -140.2], [198.2, -138.7], [200.6, -138.7]], "h": 33.5, "at": [0, 0, 0]},
+     {"xy": [[213.5, -132.3], [208.5, -129.9], [207.0, -129.9], [207.0, -132.3]], "h": 33.5, "at": [0, 0, 0]},
+     {"xy": [[200.6, 145.2], [198.2, 140.2], [198.2, 138.7], [200.6, 138.7]], "h": 33.5, "at": [0, 0, 0]},
+     {"xy": [[213.5, 132.3], [208.5, 129.9], [207.0, 129.9], [207.0, 132.3]], "h": 33.5, "at": [0, 0, 0]}
+    ],
+    "base": "lowest point of the corner posts, 1.6 mm above the desk",
+    "c": "photo",
+    "src": "FRONT+REAR+TOP",
+    "tol": 0.3
+   },
+   "look": {"type": "chassis"},
+   "material": "metal, one piece or a welded frame (maker: robust metal body)",
+   "colour": "#b4b5b8",
+   "finish": "silver, fine sand-blasted look, satin; the upper edge has a bright polished-looking chamfer",
+   "detail": [
+    "It is a frame: a 4 mm high bar runs round the top, four corner posts go down to the desk, and between the posts each wall has a wide window.",
+    "Each window has a bevel at the top and at the posts that leads 5 mm inward to a black wall panel; the bevels meet in mitred corners.",
+    "The lower end of each post is cut away at an angle, all the way round the corner.",
+    "At the rear the bevel over the window is cut away in round notches for the three XLR sockets and their upper screws (up to z 34.3).",
+    "The faceplate lies level in the frame, so from above you see a 2.2 mm bright rim."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "frame, bevel and post with its chamfered foot",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/front/vestax-vci-380-front-xl.jpg",
+     "shows": "frame from the front",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "corner post, bevel and right end",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "rim from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "COVER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/cover-shot_VCI-380.jpg",
+     "shows": "all of the frame",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": [
+    "Rounded box 427 x 290.4 mm, corner radius 13 mm, with the inset profile (chamfer at the top, lean of the ends, chamfered foot).",
+    "Cut the four windows and the pocket for the faceplate.",
+    "Add the bevel under the bar and at the posts, mitred in the corners.",
+    "Cut the six round notches in the rear bevel for the XLR sockets and their screws."
+   ],
+   "unknown": ["wall thickness and inner ribs: no inside picture", "both ends are seen only at a grazing angle"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "front_panel",
+   "name": "Front wall panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 396.4, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "between the bevels of the frame"},
+    "d": {"v": 27.7, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "height of the panel, z 2.0 to 29.7"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual sheet for a wall panel; its edge is not visible"}
+   },
+   "dims": {
+    "behind_frame_face": {"v": 5.0, "c": "photo", "src": "ANGLE+FRONT", "tol": 0.8, "how": "from the outer face of the frame to the black wall panel"},
+    "field_depth": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "two pressed fields round the controls; only a faint edge shows"},
+    "field_left_x0": {"v": 31.0, "c": "photo", "src": "FRONT", "tol": 0.8, "how": "left field, foot of its slanted end"},
+    "field_left_x1": {"v": 147.0, "c": "photo", "src": "FRONT", "tol": 0.8, "how": "left field, foot of its slanted end"},
+    "field_right_x0": {"v": 280.2, "c": "photo", "src": "FRONT", "tol": 0.8, "how": "right field, foot of its slanted end"},
+    "field_right_x1": {"v": 396.0, "c": "photo", "src": "FRONT", "tol": 0.8, "how": "right field, foot of its slanted end"},
+    "field_top_z": {"v": 24.5, "c": "photo", "src": "FRONT", "tol": 0.6, "how": "upper edge of both fields"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"xy": [[-198.2, -13.85], [198.2, -13.85], [198.2, 13.85], [-198.2, 13.85]], "h": 1.1},
+     {
+      "xy": [[-198.2, -13.85], [198.2, -13.85], [198.2, 13.85], [-198.2, 13.85]],
+      "holes": [
+       [[-182.5, 8.55], [-180.1, -0.15], [-177.0, -5.65], [-172.0, -8.65], [-78.5, -8.65], [-72.5, -2.65], [-66.5, 8.35]],
+       [[66.7, 8.55], [70.5, 0.85], [74.5, -4.65], [80.5, -8.65], [171.5, -8.65], [177.5, -4.15], [182.5, 7.85]]
+      ],
+      "h": 0.4,
+      "at": [0, 0, 1.1]
+     }
+    ],
+    "base": "back of the sheet",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.8
+   },
+   "look": {"type": "panel"},
+   "material": "metal sheet (est)",
+   "colour": "#17171a",
+   "finish": "black, satin, no printing: all names of the front controls are printed on the faceplate above them",
+   "detail": ["Two very shallow pressed fields lie round the four trimmers and round the headphone controls.", "A slightly lighter band runs along the lower edge, z 4 to 7.8."],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/front/vestax-vci-380-front-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "both fields at an angle",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "DFRONT",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_front.jpg",
+     "shows": "straight on, smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Flat sheet behind the window of the frame.", "Press the two fields in.", "Holes for four trimmers, two knobs and two jacks."],
+   "unknown": ["thickness", "exact depth of the two fields"],
+   "used_for": ["front_wall"]
+  },
+  {
+   "id": "rear_panel",
+   "name": "Rear wall panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 393.9, "c": "photo", "src": "REAR", "tol": 0.4, "how": "x 16.3 to 410.2"},
+    "d": {"v": 25.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "height, z 4.5 to 29.7"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual sheet for a wall panel; its edge is not visible"}
+   },
+   "dims": {
+    "behind_frame_face": {"v": 5.0, "c": "photo", "src": "ANGLE+FRONT", "tol": 0.8, "how": "from the outer face of the frame to the black wall panel"},
+    "gap_at_ends": {"v": 1.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "bright line between the panel and the frame at both ends"}
+   },
+   "look": {"type": "panel"},
+   "material": "metal sheet (est)",
+   "colour": "#24242a",
+   "finish": "black, satin, light grey print",
+   "detail": ["Three fine printed upright lines divide it: mic, inputs and booth, master and power."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DREAR",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_rear.jpg",
+     "shows": "straight on, smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Flat sheet behind the window of the frame.", "Holes for every socket, knob and key of assembly.json.", "Print in light grey."],
+   "unknown": ["thickness"],
+   "used_for": ["rear_wall"]
+  },
+  {
+   "id": "end_panel",
+   "name": "End wall panel",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 259.8, "c": "est", "src": null, "tol": 6, "how": "taken as at the front: the window of the ends is seen only from above"},
+    "d": {"v": 27.7, "c": "est", "src": null, "tol": 2, "how": "taken as at the front"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual sheet for a wall panel; its edge is not visible"}
+   },
+   "dims": {"behind_frame_face": {"v": 5.0, "c": "est", "src": null, "tol": 2, "how": "taken as at the front"}},
+   "look": {"type": "panel"},
+   "material": "metal sheet (est)",
+   "colour": "#17171a",
+   "finish": "black, satin (taken as at the front)",
+   "detail": ["The angled pictures show that each end is cut away between its two posts like the front; the panel behind it lies in the shade of the bar and cannot be seen."],
+   "references": [
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "right end: the post ends, then the wall is cut away under the bar",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "COVER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/cover-shot_VCI-380.jpg",
+     "shows": "the same on the lit picture",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Flat sheet behind the window of the end."],
+   "unknown": ["whether it has vents or a lock slot: no picture of an end was found"],
+   "used_for": ["left_wall", "right_wall"]
+  },
+  {
+   "id": "bottom_plate",
+   "name": "Bottom plate",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 393.9, "c": "photo", "src": "REAR", "tol": 0.5, "how": "dark strip under the rear panel"},
+    "d": {"v": 280.4, "c": "est", "src": null, "tol": 4, "how": "between the two wall panels"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "usual sheet"}
+   },
+   "dims": {
+    "edge_h": {"v": 2.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "its upturned edge under the rear panel, z 2.2 to 4.5"},
+    "above_desk": {"v": 2.0, "c": "photo", "src": "FRONT+REAR", "tol": 0.15, "how": "feet below the black panel, front and rear picture"}
+   },
+   "look": {"type": "panel"},
+   "material": "metal sheet (est)",
+   "colour": "#1b1817",
+   "finish": "black, matt",
+   "detail": ["Only its upturned edge can be seen, as a slightly darker strip under the rear panel."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "dark strip under the rear panel",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DREAR",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_rear.jpg",
+     "shows": "the same, smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Flat sheet with an edge turned up at the rear."],
+   "unknown": ["screws, vents and label: no picture of the bottom was found"],
+   "used_for": ["bottom"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Faceplate (top cover)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 422.6, "c": "photo", "src": "TOP", "tol": 0.5, "how": "between the bright rims"},
+    "d": {"v": 286.0, "c": "photo", "src": "TOP", "tol": 0.5, "how": "between the bright rims"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "usual metal faceplate"},
+    "corner_r": {"v": 10.8, "c": "photo", "src": "TOP", "tol": 0.5, "how": "corner inside the rim"}
+   },
+   "dims": {
+    "screw_count": {"v": 11.0, "c": "photo", "src": "TOP", "tol": 0, "how": "counted from above"},
+    "edge_line": {"v": 0.7, "c": "photo", "src": "TOP", "tol": 0.3, "how": "a slightly lighter band along its edge: small bevel or gap"}
+   },
+   "look": {"type": "plate"},
+   "material": "metal sheet (est); sold on its own in black, silver and red",
+   "colour": "#1d1d1f",
+   "finish": "matt black, white and red screen print",
+   "detail": [
+    "One flat plate over the whole top, held by 11 black pan-head screws.",
+    "It lies level with the rim of the frame.",
+    "The pad modules stand on it; what it looks like under them is not visible.",
+    "Sold on its own in three colours, so it can be lifted off once the knobs, caps and screws are removed."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "outline, screws and all printing",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "surface and rim",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "COLORS",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/colors.jpg",
+     "shows": "black, red and silver version",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "VDJ",
+     "url": "https://virtualdj.com/img/226047/74179/hwp_vestax_vesvci380.png",
+     "shows": "the same plate with the lights off",
+     "found_on": "https://virtualdj.com/products/hardware.html?model=VCI380"
+    },
+    {
+     "source": "spare part",
+     "url": "https://www.recordcase.de/media/54/22/82/1700635744/vestax-face-panel-schwarz58eae2dabbcc1599d9dd6b72b1.jpg?ts=1785299464",
+     "found_on": "https://www.recordcase.de/en/vestax-vci-380-faceplate",
+     "shows": "spare part recordcase 0020108343: the faceplate on its own in black, silver or red, with every opening (the number is the shop's; the site is closed from here, so the picture was not looked at)"
+    }
+   ],
+   "build": ["Flat plate with the corner radius.", "Cut one opening for every control from assembly.json.", "Screen print in white, grey, green and red."],
+   "unknown": ["thickness", "openings under the pad modules and the jogs"],
+   "maker_part_no": "recordcase 0020108343",
+   "used_for": ["faceplate"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 14.2, "c": "photo", "src": "FRONT+REAR", "tol": 0.3, "how": "mean of four sightings: 14.2, 14.1, 14.3, 14.4"},
+    "h": {"v": 2.0, "c": "photo", "src": "FRONT+REAR", "tol": 0.15, "how": "feet below the black panel, front and rear picture"}
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0d0c0c",
+   "finish": "matt",
+   "detail": ["Low flat discs with upright sides; only their lower 2 mm show under the wall panels."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "both rear feet under the wall",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/front/vestax-vci-380-front-xl.jpg",
+     "shows": "both front feet under the wall",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    }
+   ],
+   "build": ["Short cylinder with a 0.3 mm edge."],
+   "unknown": ["whether it is round or square: it is only seen from the side", "distance from the front and rear edge", "how it is fixed"],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "panel_screw",
+   "name": "Faceplate screw",
+   "kind": "screw",
+   "count": 11,
+   "size": {
+    "dia": {"v": 5.6, "c": "photo", "src": "TOP", "tol": 0.2, "how": "mean of 11 screws"},
+    "h": {"v": 1.9, "c": "est", "src": null, "tol": 0.6, "how": "usual height of a pan head of this width (ISO 7045)"}
+   },
+   "dims": {"cross_w": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "cross recess from end to end"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.8, 0], [2.8, 0.66], [2.41, 1.48], [1.54, 1.9], [0, 1.9]]},
+     {"box": [3.0, 0.9, 1.9], "r": 0.2, "at": [0, 0, 0.66], "turn": 45, "cut": true},
+     {"box": [0.9, 3.0, 1.9], "r": 0.2, "at": [0, 0, 0.66], "turn": 45, "cut": true}
+    ],
+    "base": "the surface it stands on",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1a1a1c",
+   "finish": "black zinc, slightly glossy",
+   "detail": ["Black, cross recess (Phillips)."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "eleven screws from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "screws in the faceplate",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "VDJ",
+     "url": "https://virtualdj.com/img/226047/74179/hwp_vestax_vesvci380.png",
+     "shows": "the same screws",
+     "found_on": "https://virtualdj.com/products/hardware.html?model=VCI380"
+    }
+   ],
+   "build": ["Pan head with a cross recess.", "Turn each one to another angle, as real screws are."],
+   "unknown": ["thread, length"],
+   "used_for": [
+    "panel_screw_1",
+    "panel_screw_2",
+    "panel_screw_3",
+    "panel_screw_4",
+    "panel_screw_5",
+    "panel_screw_6",
+    "panel_screw_7",
+    "panel_screw_8",
+    "panel_screw_9",
+    "panel_screw_10",
+    "panel_screw_11"
+   ]
+  },
+  {
+   "id": "socket_screw",
+   "name": "Screw of a rear socket",
+   "kind": "screw",
+   "count": 9,
+   "size": {
+    "dia": {"v": 6.55, "c": "photo", "src": "REAR", "tol": 0.25, "how": "mean of 9 screws"},
+    "h": {"v": 2.2, "c": "est", "src": null, "tol": 0.6, "how": "usual height of a pan head of this width (ISO 7045)"}
+   },
+   "dims": {"cross_w": {"v": 3.4, "c": "photo", "src": "REAR", "tol": 0.4, "how": "cross recess from end to end"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [3.275, 0], [3.275, 0.77], [2.82, 1.72], [1.8, 2.2], [0, 2.2]]},
+     {"box": [3.4, 0.9, 2.2], "r": 0.2, "at": [0, 0, 0.77], "turn": 45, "cut": true},
+     {"box": [0.9, 3.4, 2.2], "r": 0.2, "at": [0, 0, 0.77], "turn": 45, "cut": true}
+    ],
+    "base": "the surface it stands on",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1c1c1d",
+   "finish": "black zinc, slightly glossy",
+   "detail": ["Black, cross recess (Phillips)."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "nine screws: two at each XLR socket, one at each RCA pair",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DREAR",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_rear.jpg",
+     "shows": "the same, smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Pan head with a cross recess.", "Turn each one to another angle, as real screws are."],
+   "unknown": ["thread, length"],
+   "used_for": ["rear.screw_mic1", "rear.screw_mic2", "rear.screw_xL1", "rear.screw_xL2", "rear.screw_xR1", "rear.screw_xR2", "rear.screw_rB", "rear.screw_rA", "rear.screw_rBo"]
+  },
+  {
+   "id": "pad_module",
+   "name": "Pad module",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 121.1, "c": "photo", "src": "TOP", "tol": 0.4, "how": "width at its foot, x 31.5 to 152.6"},
+    "d": {"v": 105.1, "c": "photo", "src": "TOP", "tol": 0.4, "how": "y 2.0 to 107.1"},
+    "h": {"v": 8.1, "c": "photo", "src": "FRONT+REAR+TOP", "tol": 0.3, "how": "upper face of the module above the faceplate"}
+   },
+   "dims": {
+    "top_w": {"v": 117.9, "c": "photo", "src": "TOP", "tol": 0.4, "how": "width of the flat upper face, x 33.1 to 151.0"},
+    "side_lean": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "each side leans in by this much"},
+    "edge_r": {"v": 1.3, "c": "photo", "src": "TOP", "tol": 0.4, "how": "rounded edge between the side and the upper face"},
+    "rear_slope_run": {"v": 5.0, "c": "photo", "src": "TOP", "tol": 0.5, "how": "at the rear the upper face bends down, y 7.5 to 2.5"},
+    "rear_slope_drop": {"v": 1.9, "c": "photo", "src": "REAR", "tol": 0.4, "how": "from 8.1 down to 6.2 mm above the faceplate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[-52.55, 0], [-52.55, 5.6], [-52.05, 6.2], [-47.05, 8.1], [51.85, 8.1], [52.55, 7.4], [52.55, 0]],
+      "d": 121.1,
+      "turn": 90,
+      "within": {"inset": [[0, 0], [1.0, 6.4], [1.25, 7.3], [1.6, 8.1]], "w": 121.1, "d": 210.2, "r": 0.05}
+     }
+    ],
+    "base": "top face of the faceplate",
+    "c": "photo",
+    "src": "TOP+FRONT+REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "panel"},
+   "material": "moulded plastic (est)",
+   "colour": "#2b2b2d",
+   "finish": "black, fine matt texture, a little lighter than the faceplate; white and green print",
+   "detail": [
+    "A raised block that carries four mode keys, the touch strip and eight pads.",
+    "Along the rear edge its upper face bends down in a soft slope that catches the light."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "both modules from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "both modules at an angle, lights off",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "rear edge over the rim",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "COVER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/cover-shot_VCI-380.jpg",
+     "shows": "the same with the lights on",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": [
+    "Pull the side outline across the width.",
+    "Lean the sides in and round the edge.",
+    "Openings for four mode keys, the strip and eight pads.",
+    "Print on the upper face."
+   ],
+   "unknown": ["how it is fixed: no screw shows from above"],
+   "used_for": ["deck_left.module", "deck_right.module"]
+  },
+  {
+   "id": "key_small",
+   "name": "Small square key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 7.85, "c": "photo", "src": "TOP", "tol": 0.2, "how": "back.w, corrected for its height"},
+    "d": {"v": 7.9, "c": "photo", "src": "TOP", "tol": 0.2, "how": "back.h, corrected for its height"},
+    "h": {"v": 1.25, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "straight front and rear picture: top edge above the rim"},
+    "corner_r": {"v": 0.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "top_bevel": {"v": 0.4, "c": "photo", "src": "TOP", "tol": 0.2, "how": "bright edge round the top"},
+    "opening_w": {"v": 8.25, "c": "est", "src": null, "tol": 0.2, "how": "dark gap round the key"},
+    "opening_d": {"v": 8.3, "c": "est", "src": null, "tol": 0.2, "how": "dark gap round the key"}
+   },
+   "look": {"type": "button", "style": "rect lit_full"},
+   "material": "translucent white plastic",
+   "colour": "#e9ecf2",
+   "finish": "satin",
+   "detail": ["Unlit it is milky white (about #e4e8ee); the light glows through the whole key."],
+   "light": {"colour": "#f4f6ff", "where": "whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "eight keys from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "the same at an angle, lights off",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Rounded box with a small rounded top edge.", "Cut the opening 0.2 mm larger all round."],
+   "used_for": ["deck_left.range", "deck_left.fx_on", "deck_right.range", "deck_right.fx_on", "mixer.back", "mixer.fwd", "mixer.view", "mixer.jog_scroll"]
+  },
+  {
+   "id": "key_long",
+   "name": "Long key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 14.79, "c": "photo", "src": "TOP", "tol": 0.2, "how": "area.w, corrected for its height"},
+    "d": {"v": 7.91, "c": "photo", "src": "TOP", "tol": 0.2, "how": "area.h, corrected for its height"},
+    "h": {"v": 1.25, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "straight front and rear picture: top edge above the rim"},
+    "corner_r": {"v": 0.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "top_bevel": {"v": 0.4, "c": "photo", "src": "TOP", "tol": 0.2, "how": "bright edge round the top"},
+    "opening_w": {"v": 15.19, "c": "est", "src": null, "tol": 0.2, "how": "dark gap round the key"},
+    "opening_d": {"v": 8.31, "c": "est", "src": null, "tol": 0.2, "how": "dark gap round the key"}
+   },
+   "look": {"type": "button", "style": "rect lit_full"},
+   "material": "translucent white plastic",
+   "colour": "#e9ecf2",
+   "finish": "satin",
+   "detail": ["Unlit it is milky white (about #e4e8ee); the light glows through the whole key."],
+   "light": {"colour": "#f4f6ff", "where": "whole key; VINYL amber #ffc365"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "eight keys from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "the same at an angle, lights off",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Rounded box with a small rounded top edge.", "Cut the opening 0.2 mm larger all round."],
+   "used_for": ["deck_left.shift", "deck_left.vinyl", "deck_right.shift", "deck_right.vinyl", "mixer.area", "mixer.sort", "mixer.cue_1", "mixer.cue_2"]
+  },
+  {
+   "id": "key_transport",
+   "name": "SYNC, CUE and PLAY key",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "w": {"v": 23.51, "c": "photo", "src": "TOP", "tol": 0.2, "how": "A_sync.w, corrected for its height"},
+    "d": {"v": 15.36, "c": "photo", "src": "TOP", "tol": 0.2, "how": "A_sync.h, corrected for its height"},
+    "h": {"v": 1.7, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "straight front and rear picture: top edge above the rim"},
+    "corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "top_bevel": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.2, "how": "bright edge round the top"},
+    "field_w": {"v": 19.05, "c": "photo", "src": "TOP", "tol": 0.2, "how": "A_sync_in.w, corrected for its height"},
+    "field_d": {"v": 11.24, "c": "photo", "src": "TOP", "tol": 0.2, "how": "A_sync_in.h, corrected for its height"},
+    "frame_w": {"v": 2.1, "c": "photo", "src": "TOP", "tol": 0.2, "how": "frame round the dark field"},
+    "opening_w": {"v": 24.11, "c": "est", "src": null, "tol": 0.2, "how": "dark gap round the key"},
+    "opening_d": {"v": 15.96, "c": "est", "src": null, "tol": 0.2, "how": "dark gap round the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, 0], [0, 1.2], [0.5, 1.7]], "w": 23.51, "d": 15.36, "r": 0.8}, {"box": [19.05, 11.24, 0.06], "r": 0.4, "at": [0, 0, 1.68], "colour": "#66696a"}],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+FRONT+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "button", "style": "framed"},
+   "material": "translucent white plastic",
+   "colour": "#b0b8c0",
+   "finish": "satin frame, dark flat field with the word",
+   "detail": [
+    "A translucent block; its top carries a dark grey field 19.1 x 11.2 mm, so a 2.1 mm frame and the word glow.",
+    "Unlit the frame is pale blue-grey (#b0b8c0) and the field #6b7476."
+   ],
+   "light": {"colour": "#f1c79a", "where": "frame and word; PLAY green #aad5a1"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "six keys from above, lit",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "the same at an angle, lights off",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "COVER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/cover-shot_VCI-380.jpg",
+     "shows": "lit",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "VDJ",
+     "url": "https://virtualdj.com/img/226047/74179/hwp_vestax_vesvci380.png",
+     "shows": "unlit, from above",
+     "found_on": "https://virtualdj.com/products/hardware.html?model=VCI380"
+    }
+   ],
+   "build": ["Rounded box with a small rounded top edge.", "Cut the opening 0.2 mm larger all round."],
+   "used_for": ["deck_left.sync", "deck_left.cue", "deck_left.play", "deck_right.sync", "deck_right.cue", "deck_right.play"]
+  },
+  {
+   "id": "key_mode",
+   "name": "Pad mode key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 18.23, "c": "photo", "src": "TOP", "tol": 0.2, "how": "A_hotcue.w, corrected for its height"},
+    "d": {"v": 7.59, "c": "photo", "src": "TOP", "tol": 0.2, "how": "A_hotcue.h, corrected for its height"},
+    "h": {"v": 9.8, "c": "photo", "src": "FRONT+REAR", "tol": 0.3, "how": "top of the mode key above the faceplate: 1.7 mm above the module"},
+    "corner_r": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "corner"}
+   },
+   "dims": {
+    "top_bevel": {"v": 0.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "bright edge round the top"},
+    "rises_above_module": {"v": 1.7, "c": "photo", "src": "FRONT+REAR", "tol": 0.3, "how": "seen in the straight rear and front picture"},
+    "module_opening_w": {"v": 18.6, "c": "est", "src": null, "tol": 0.2, "how": "dark gap round the key"},
+    "module_opening_d": {"v": 8.0, "c": "est", "src": null, "tol": 0.2, "how": "dark gap round the key"}
+   },
+   "look": {"type": "button", "style": "rect lit_full"},
+   "material": "translucent white plastic",
+   "colour": "#e4eaee",
+   "finish": "satin, soft bevel all round",
+   "detail": [
+    "Unlit it is milky white (about #e4e8ee); the light glows through the whole key.",
+    "It stands in the pad module: 8.1 mm of its height are inside the module, 1.7 mm show."
+   ],
+   "light": {"colour": "#8cef83", "where": "whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "eight keys from above, HOT CUE lit green",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "the same at an angle, lights off",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "COVER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/cover-shot_VCI-380.jpg",
+     "shows": "HOT CUE lit",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Rounded box with a small rounded top edge.", "Cut the opening 0.2 mm larger all round."],
+   "used_for": [
+    "deck_left.mode_hot_cue",
+    "deck_left.mode_slicer",
+    "deck_left.mode_auto_loop",
+    "deck_left.mode_roll",
+    "deck_right.mode_hot_cue",
+    "deck_right.mode_slicer",
+    "deck_right.mode_auto_loop",
+    "deck_right.mode_roll"
+   ]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 22.34, "c": "photo", "src": "TOP", "tol": 0.2, "how": "A_pad1.w, corrected for its height"},
+    "d": {"v": 21.97, "c": "photo", "src": "TOP", "tol": 0.2, "how": "A_pad1.h, corrected for its height"},
+    "h": {"v": 9.0, "c": "photo", "src": "ANGLE", "tol": 0.5, "how": "top of the pad above the faceplate: about 0.9 mm above the module"},
+    "corner_r": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.4, "how": "corner"}
+   },
+   "dims": {
+    "top_bevel": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.2, "how": "bright edge round the top"},
+    "rises_above_module": {"v": 0.9, "c": "photo", "src": "ANGLE", "tol": 0.5, "how": "angled picture"},
+    "module_opening_w": {"v": 22.8, "c": "est", "src": null, "tol": 0.3, "how": "dark gap round the pad"},
+    "module_opening_d": {"v": 22.4, "c": "est", "src": null, "tol": 0.3, "how": "dark gap round the pad"}
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb", "photo_color": "#e6ecf1"},
+   "material": "translucent silicone rubber (est)",
+   "colour": "#e6ecf1",
+   "finish": "soft matt, slightly domed edge",
+   "detail": [
+    "Milky white when off; the light is brightest in the middle and paler toward the edge.",
+    "It stands in the pad module: 8.1 mm of its height are inside the module, about 0.9 mm show."
+   ],
+   "light": {"colour": "#fbea7e", "where": "whole pad, any colour (RGB); yellow #fbea7e and green #adf77e on the maker's picture"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "sixteen pads from above, lit yellow and green",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "the same at an angle, lights off",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "COVER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/cover-shot_VCI-380.jpg",
+     "shows": "lit",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "VDJ",
+     "url": "https://virtualdj.com/img/226047/74179/hwp_vestax_vesvci380.png",
+     "shows": "from above, lights off",
+     "found_on": "https://virtualdj.com/products/hardware.html?model=VCI380"
+    }
+   ],
+   "build": ["Rounded box with a small rounded top edge.", "Cut the opening 0.2 mm larger all round."],
+   "used_for": [
+    "deck_left.pad1",
+    "deck_left.pad2",
+    "deck_left.pad3",
+    "deck_left.pad4",
+    "deck_left.pad5",
+    "deck_left.pad6",
+    "deck_left.pad7",
+    "deck_left.pad8",
+    "deck_right.pad1",
+    "deck_right.pad2",
+    "deck_right.pad3",
+    "deck_right.pad4",
+    "deck_right.pad5",
+    "deck_right.pad6",
+    "deck_right.pad7",
+    "deck_right.pad8"
+   ]
+  },
+  {
+   "id": "touch_strip",
+   "name": "Touch strip",
+   "kind": "strip",
+   "count": 2,
+   "size": {
+    "w": {"v": 96.78, "c": "photo", "src": "TOP", "tol": 0.2, "how": "A_strip.w, corrected for its height"},
+    "d": {"v": 11.75, "c": "photo", "src": "TOP", "tol": 0.2, "how": "A_strip.h, corrected for its height"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "its face lies level with the module or a trace below"},
+    "corner_r": {"v": 5.87, "c": "photo", "src": "TOP", "tol": 0.2, "how": "both ends are half circles"}
+   },
+   "dims": {
+    "edge_line": {
+     "v": 0.5,
+     "c": "photo",
+     "src": "TOP",
+     "tol": 0.2,
+     "how": "bright line along the player's side and dark line at the rear: the strip lies a little deeper than the module"
+    }
+   },
+   "look": {"type": "touch_strip", "style": "flat"},
+   "material": "printed film (est)",
+   "colour": "#717479",
+   "finish": "matt grey",
+   "detail": ["Plain grey field without marks; names and arrows are printed above and below it."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "both strips from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "both strips at an angle",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "VDJ",
+     "url": "https://virtualdj.com/img/226047/74179/hwp_vestax_vesvci380.png",
+     "shows": "from above, lights off",
+     "found_on": "https://virtualdj.com/products/hardware.html?model=VCI380"
+    }
+   ],
+   "build": ["Flat field with half-round ends, 0.1 to 0.3 mm deep in the module."],
+   "unknown": ["exact depth", "position LEDs: none are seen"],
+   "used_for": ["deck_left.strip", "deck_right.strip"]
+  },
+  {
+   "id": "knob_encoder",
+   "name": "Knurled encoder knob (PAD FX, SCROLL)",
+   "kind": "encoder",
+   "count": 3,
+   "size": {
+    "dia": {"v": 15.6, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "width at its foot"},
+    "h": {"v": 15.1, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "top above the faceplate"},
+    "top_dia": {"v": 12.7, "c": "photo", "src": "TOP", "tol": 0.4, "how": "flat top inside the rounded edge"},
+    "ring_dia": {"v": 18.1, "c": "photo", "src": "TOP", "tol": 0.2, "how": "translucent ring round its foot"}
+   },
+   "dims": {
+    "flute_count": {"v": 66.0, "c": "est", "src": null, "tol": 8, "how": "counted on a part of the edge, front and rear picture"},
+    "flute_depth": {"v": 0.25, "c": "est", "src": null, "tol": 0.15, "how": "fine knurl"},
+    "top_edge": {"v": 1.1, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.4, "how": "rounded top edge"},
+    "opening_dia": {"v": 18.1, "c": "photo", "src": "TOP", "tol": 0.2, "how": "seat ring"}
+   },
+   "profile": {"kind": "revolve", "rz": [[0, 0], [7.8, 0], [7.45, 13.7], [7.0, 14.6], [6.35, 15.1], [0, 15.1]], "base": "top face", "c": "photo", "src": "FRONT+REAR", "tol": 0.3},
+   "look": {"type": "encoder", "style": "encoder_large fluted lit_ring", "cap_color": "#1b1b1d", "body_color": "#141416", "ribs": 66, "light": "#e8203a"},
+   "material": "plastic, soft-touch look",
+   "colour": "#161618",
+   "finish": "matt black, fine straight knurl on the side, plain slightly dished top",
+   "detail": ["No pointer line.", "Turns without end and can be pressed (printed: arrow = turn, sign with a small arrow = press)."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual travel"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "three knobs from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "side of all three",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "side outline over the rim",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut the fine knurl.", "Slight dish in the top."],
+   "unknown": ["exact number of flutes", "detents per turn"],
+   "used_for": ["deck_left.pad_fx", "deck_right.pad_fx", "mixer.scroll"]
+  },
+  {
+   "id": "encoder_ring",
+   "name": "Light ring under an encoder",
+   "kind": "led",
+   "count": 3,
+   "size": {
+    "dia": {"v": 18.1, "c": "photo", "src": "TOP", "tol": 0.2, "how": "outer edge, mean of three"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "low ring round the foot of the knob"}
+   },
+   "dims": {"inner_dia": {"v": 15.9, "c": "est", "src": null, "tol": 0.3, "how": "just wider than the knob"}},
+   "profile": {"rz": [[7.95, 0], [9.05, 0], [9.05, 0.6], [8.85, 0.8], [7.95, 0.8], [7.95, 0]], "base": "top face", "c": "est", "src": "ANGLE", "tol": 0.4},
+   "look": {"type": "led_ring"},
+   "material": "translucent plastic",
+   "colour": "#3c3c40",
+   "finish": "smoky grey when off",
+   "light": {"colour": "#e8203a", "where": "ring glows red at PAD FX, white at SCROLL"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "bright edge round three knobs",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "COVER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/cover-shot_VCI-380.jpg",
+     "shows": "ring lit red at PAD FX and white at SCROLL",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "ring unlit",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Low ring round the foot of the knob, its light comes from below."],
+   "unknown": ["exact height"],
+   "used_for": ["deck_left.pad_fx_ring", "deck_right.pad_fx_ring", "mixer.scroll_ring"]
+  },
+  {
+   "id": "knob_depth",
+   "name": "DEPTH knob",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 15.2, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "width at its foot"},
+    "h": {"v": 13.4, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "top above the faceplate"},
+    "top_dia": {"v": 12.8, "c": "photo", "src": "TOP", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "seat_dia": {"v": 17.47, "c": "photo", "src": "TOP", "tol": 0.2, "how": "dark round seat under the knob"},
+    "opening_dia": {"v": 17.47, "c": "photo", "src": "TOP", "tol": 0.2, "how": "seat"},
+    "line_w": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.2, "how": "red line"},
+    "line_len_top": {"v": 3.7, "c": "photo", "src": "TOP", "tol": 0.3, "how": "red line on the top"},
+    "line_len_side": {"v": 7.0, "c": "photo", "src": "REAR", "tol": 1.0, "how": "red line down the side"},
+    "flute_count": {"v": 60.0, "c": "est", "src": null, "tol": 10, "how": "fine knurl as on the encoder"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [7.6, 0], [7.35, 6], [7.25, 12.6], [6.9, 13.2], [6.4, 13.4], [0, 13.4]]},
+     {"box": [0.8, 3.7, 0.08], "at": [0, -4.65, 13.36], "colour": "#e0303c"},
+     {"box": [0.8, 0.08, 7.0], "at": [0, -7.3, 6.3], "colour": "#e0303c"}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "FRONT+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "knob", "style": "pointer fluted", "cap_color": "#1b1b1d", "body_color": "#141416", "ribs": 60, "pointer_color": "#e0303c"},
+   "material": "plastic",
+   "colour": "#161618",
+   "finish": "matt black, fine straight knurl, red line on the top and down the rear side",
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "ring and disc printed at the usual end stops"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "both knobs from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "side and red line",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "outline over the rim",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut the fine knurl.", "Inlay the red line."],
+   "unknown": ["exact number of flutes"],
+   "used_for": ["deck_left.fx_depth", "deck_right.fx_depth"]
+  },
+  {
+   "id": "knob_fxsel",
+   "name": "FX SELECT knob",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 13.0, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "width at its foot"},
+    "h": {"v": 13.0, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.4, "how": "top above the faceplate"},
+    "top_dia": {"v": 10.8, "c": "photo", "src": "TOP", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "seat_dia": {"v": 15.22, "c": "photo", "src": "TOP", "tol": 0.2, "how": "dark round seat under the knob"},
+    "opening_dia": {"v": 15.22, "c": "photo", "src": "TOP", "tol": 0.2, "how": "seat"},
+    "line_w": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.2, "how": "dark line"},
+    "line_len_top": {"v": 4.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "dark line on the top"},
+    "flute_count": {"v": 50.0, "c": "est", "src": null, "tol": 10, "how": "fine knurl as on the encoder"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, 0], [6.5, 0], [6.35, 6], [6.25, 12.2], [5.9, 12.8], [5.4, 13.0], [0, 13.0]]}, {"box": [0.8, 4.0, 0.08], "at": [0, -3.4, 12.96], "colour": "#050506"}],
+    "base": "top face",
+    "c": "photo",
+    "src": "FRONT+REAR+ANGLE",
+    "tol": 0.4
+   },
+   "look": {"type": "knob", "style": "pointer fluted", "cap_color": "#1b1b1d", "body_color": "#141416", "ribs": 50},
+   "material": "plastic",
+   "colour": "#161618",
+   "finish": "matt black, fine straight knurl, a dark cut line as pointer",
+   "detail": ["Steps through the effects; its second name is BEATS / P2."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 360.0, "c": "est", "src": null, "tol": 60, "how": "used to step through a list, so it may turn without end"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "both knobs from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "side",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut the fine knurl.", "Cut the pointer line."],
+   "unknown": ["exact number of flutes", "whether it has end stops"],
+   "used_for": ["deck_left.fx_select", "deck_right.fx_select"]
+  },
+  {
+   "id": "knob_eq",
+   "name": "HIGH, MID, LOW and MASTER knob",
+   "kind": "knob",
+   "count": 7,
+   "size": {
+    "dia": {"v": 13.7, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.2, "how": "base ring"},
+    "h": {"v": 18.8, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "flat top above the faceplate; the pointer stands 0.3 to 0.4 mm higher"},
+    "top_dia": {"v": 9.6, "c": "photo", "src": "TOP", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "ring_dia": {"v": 13.7, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.2, "how": "light ring at the foot"},
+    "ring_h": {"v": 3.0, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "light ring at the foot"},
+    "ring_top_dia": {"v": 13.3, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.2, "how": "light ring, upper edge"},
+    "body_dia_low": {"v": 11.6, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "body 7.6 mm above the faceplate"},
+    "body_dia_mid": {"v": 11.0, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "body at 11.7 mm"},
+    "body_dia_high": {"v": 10.6, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "body at 15.7 mm"},
+    "facet_count": {"v": 10.0, "c": "photo", "src": "TOP", "tol": 0, "how": "corners 36 degrees apart, one under the pointer; read on both TRIM knobs"},
+    "pointer_w_outer": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.2, "how": "pointer at the edge"},
+    "pointer_w_inner": {"v": 2.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "pointer at its inner end"},
+    "pointer_len_top": {"v": 7.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "pointer on the top face"},
+    "pointer_rise": {"v": 0.4, "c": "photo", "src": "FRONT+REAR", "tol": 0.2, "how": "white rib above the cap"},
+    "seat_dia": {"v": 14.94, "c": "photo", "src": "TOP", "tol": 0.2, "how": "dark round seat"},
+    "opening_dia": {"v": 14.94, "c": "photo", "src": "TOP", "tol": 0.2, "how": "seat"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [6.85, 0], [6.8, 2.3], [6.65, 3.0], [0, 3.0]], "colour": "#c9cbcc"},
+     {
+      "rz": [[0, 3.0], [6.65, 3.0], [6.6, 3.6], [6.1, 5.4], [5.8, 7.6], [5.5, 11.7], [5.3, 15.7], [5.15, 17.4], [4.6, 18.4], [3.6, 18.8], [0, 18.8]],
+      "within": {
+       "xy": [[0.0, -6.75], [3.968, -5.461], [6.42, -2.086], [6.42, 2.086], [3.968, 5.461], [0.0, 6.75], [-3.968, 5.461], [-6.42, 2.086], [-6.42, -2.086], [-3.968, -5.461]],
+       "h": 6.2
+      }
+     },
+     {
+      "rz": [[0, 3.0], [6.65, 3.0], [6.6, 3.6], [6.1, 5.4], [5.8, 7.6], [5.5, 11.7], [5.3, 15.7], [5.15, 17.4], [4.6, 18.4], [3.6, 18.8], [0, 18.8]],
+      "within": {
+       "xy": [[0.0, -5.75], [3.38, -4.652], [5.469, -1.777], [5.469, 1.777], [3.38, 4.652], [0.0, 5.75], [-3.38, 4.652], [-5.469, 1.777], [-5.469, -1.777], [-3.38, -4.652]],
+       "h": 20
+      }
+     },
+     {"xy": [[-0.55, -5.75], [0.55, -5.75], [1.0, 1.3], [-1.0, 1.3]], "h": 0.4, "at": [0, 0, 18.65], "colour": "#f4f4f2"},
+     {
+      "pts": [[-6.55, 3.4], [-5.95, 5.6], [-5.55, 11.7], [-5.35, 15.7], [-5.0, 17.9], [-4.4, 19.05], [-4.0, 19.05], [-4.0, 3.4]],
+      "d": 1.1,
+      "turn": 90,
+      "colour": "#f4f4f2"
+     }
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+FRONT+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "knob", "style": "pointer ring faceted", "cap_color": "#2a2a2c", "body_color": "#2a2a2c", "skirt_dia": 13.7},
+   "material": "plastic",
+   "colour": "#2a2a2c",
+   "finish": "satin, white raised pointer over the top and down the rear side",
+   "detail": ["Black body that flares toward its foot, on a light grey ring 3 mm high."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "ring and disc printed at the usual end stops"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "seven knobs from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "side with the light ring",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "outline over the rim",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/front/vestax-vci-380-front-xl.jpg",
+     "shows": "outline over the rim",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    }
+   ],
+   "build": [
+    "Revolve the light ring and the body.",
+    "Cut ten flat faces round the body, a corner under the pointer; they fade out below the top edge.",
+    "Add the white pointer rib, wider toward the middle."
+   ],
+   "unknown": ["shaft"],
+   "used_for": ["mixer.high_1", "mixer.mid_1", "mixer.low_1", "mixer.high_2", "mixer.mid_2", "mixer.low_2", "mixer.master"]
+  },
+  {
+   "id": "knob_trim",
+   "name": "TRIM knob",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 13.7, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.2, "how": "base ring"},
+    "h": {"v": 18.8, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "flat top above the faceplate; the pointer stands 0.3 to 0.4 mm higher"},
+    "top_dia": {"v": 9.6, "c": "photo", "src": "TOP", "tol": 0.4, "how": "flat top"}
+   },
+   "dims": {
+    "ring_dia": {"v": 13.7, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.2, "how": "light ring at the foot"},
+    "ring_h": {"v": 3.0, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "light ring at the foot"},
+    "ring_top_dia": {"v": 13.3, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.2, "how": "light ring, upper edge"},
+    "body_dia_low": {"v": 11.6, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "body 7.6 mm above the faceplate"},
+    "body_dia_mid": {"v": 11.0, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "body at 11.7 mm"},
+    "body_dia_high": {"v": 10.6, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "body at 15.7 mm"},
+    "facet_count": {"v": 10.0, "c": "photo", "src": "TOP", "tol": 0, "how": "corners 36 degrees apart, one under the pointer; read on both TRIM knobs"},
+    "pointer_w_outer": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.2, "how": "pointer at the edge"},
+    "pointer_w_inner": {"v": 2.0, "c": "photo", "src": "TOP", "tol": 0.2, "how": "pointer at its inner end"},
+    "pointer_len_top": {"v": 7.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "pointer on the top face"},
+    "pointer_rise": {"v": 0.4, "c": "photo", "src": "FRONT+REAR", "tol": 0.2, "how": "white rib above the cap"},
+    "seat_dia": {"v": 14.94, "c": "photo", "src": "TOP", "tol": 0.2, "how": "dark round seat"},
+    "opening_dia": {"v": 14.94, "c": "photo", "src": "TOP", "tol": 0.2, "how": "seat"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [6.85, 0], [6.8, 2.3], [6.65, 3.0], [0, 3.0]], "colour": "#c9cbcc"},
+     {
+      "rz": [[0, 3.0], [6.65, 3.0], [6.6, 3.6], [6.1, 5.4], [5.8, 7.6], [5.5, 11.7], [5.3, 15.7], [5.15, 17.4], [4.6, 18.4], [3.6, 18.8], [0, 18.8]],
+      "within": {
+       "xy": [[0.0, -6.75], [3.968, -5.461], [6.42, -2.086], [6.42, 2.086], [3.968, 5.461], [0.0, 6.75], [-3.968, 5.461], [-6.42, 2.086], [-6.42, -2.086], [-3.968, -5.461]],
+       "h": 6.2
+      }
+     },
+     {
+      "rz": [[0, 3.0], [6.65, 3.0], [6.6, 3.6], [6.1, 5.4], [5.8, 7.6], [5.5, 11.7], [5.3, 15.7], [5.15, 17.4], [4.6, 18.4], [3.6, 18.8], [0, 18.8]],
+      "within": {
+       "xy": [[0.0, -5.75], [3.38, -4.652], [5.469, -1.777], [5.469, 1.777], [3.38, 4.652], [0.0, 5.75], [-3.38, 4.652], [-5.469, 1.777], [-5.469, -1.777], [-3.38, -4.652]],
+       "h": 20
+      }
+     },
+     {"xy": [[-0.55, -5.75], [0.55, -5.75], [1.0, 1.3], [-1.0, 1.3]], "h": 0.4, "at": [0, 0, 18.65], "colour": "#f4f4f2"},
+     {
+      "pts": [[-6.55, 3.4], [-5.95, 5.6], [-5.55, 11.7], [-5.35, 15.7], [-5.0, 17.9], [-4.4, 19.05], [-4.0, 19.05], [-4.0, 3.4]],
+      "d": 1.1,
+      "turn": 90,
+      "colour": "#f4f4f2"
+     }
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+FRONT+REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "knob", "style": "pointer ring faceted", "cap_color": "#a9acac", "body_color": "#a9acac", "skirt_dia": 13.7},
+   "material": "plastic",
+   "colour": "#a9acac",
+   "finish": "satin, white raised pointer over the top and down the rear side",
+   "detail": ["The same shape as the black knobs, all in light grey."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "ring and disc printed at the usual end stops"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "both knobs from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "side",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "outline over the rim",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    }
+   ],
+   "build": [
+    "Revolve the light ring and the body.",
+    "Cut ten flat faces round the body, a corner under the pointer; they fade out below the top edge.",
+    "Add the white pointer rib, wider toward the middle."
+   ],
+   "unknown": ["shaft"],
+   "used_for": ["mixer.trim_1", "mixer.trim_2"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap (both channel faders and the crossfader)",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 20.2, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.25, "how": "long side at its foot"},
+     "d": {"v": 10.5, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.25, "how": "short side at its foot"},
+     "h": {"v": 14.2, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "top above the faceplate"},
+     "color": "#9fa4a8",
+     "finish": "metal",
+     "line": false
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 2.1, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "gap under the cap"},
+    "top_w": {"v": 19.5, "c": "photo", "src": "TOP", "tol": 0.2, "how": "long side at the top"},
+    "top_d": {"v": 8.05, "c": "photo", "src": "TOP", "tol": 0.2, "how": "short side at the top"},
+    "groove_w": {"v": 1.2, "c": "photo", "src": "TOP", "tol": 0.2, "how": "groove across the top and down both ends"},
+    "groove_depth": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "dark line, its floor is not visible"},
+    "corner_bevel": {"v": 0.9, "c": "photo", "src": "ANGLE", "tol": 0.3, "how": "bevelled upright corners"},
+    "stem_w": {"v": 4.0, "c": "est", "src": null, "tol": 1.0, "how": "black stem seen under the cap"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "wide": [[-10.1, 2.1], [10.1, 2.1], [9.95, 12.8], [9.75, 14.2], [-9.75, 14.2], [-9.95, 12.8]],
+    "narrow": [[-5.25, 2.1], [5.25, 2.1], [4.75, 8.6], [4.25, 13.4], [4.02, 14.2], [0.6, 14.2], [0.6, 13.3], [-0.6, 13.3], [-0.6, 14.2], [-4.02, 14.2], [-4.25, 13.4], [-4.75, 8.6]],
+    "c": "photo",
+    "src": "TOP+FRONT+REAR",
+    "tol": 0.3,
+    "base": "top face"
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic with a metal-look coat (est)",
+   "colour": "#9fa4a8",
+   "finish": "satin silver, bright bevelled edges",
+   "detail": [
+    "A wedge with slightly convex long faces.",
+    "One groove runs across the middle of the top and down both ends and splits the top into two bars.",
+    "The crossfader has the same cap turned by 90 degrees."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.1, "c": "photo", "src": "TOP", "tol": 0.5, "how": "outer lines of the printed scale"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "three caps from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "long and short side",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/front/vestax-vci-380-front-xl.jpg",
+     "shows": "outline over the rim",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "COVER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/cover-shot_VCI-380.jpg",
+     "shows": "all three",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Body that both outlines share.", "Bevel the edges 0.5 to 0.9 mm.", "Groove across the top and the ends.", "Black stem below."],
+   "unknown": ["stem size"],
+   "used_for": ["mixer.fader_1", "mixer.fader_2", "mixer.crossfader"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "Tempo slider cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 16.8, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "width at its foot"},
+     "d": {"v": 17.0, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "depth at its foot"},
+     "h": {"v": 12.2, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "ridge above the faceplate"},
+     "color": "#a6abaf",
+     "finish": "metal",
+     "line": false
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.65, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "gap under the cap"},
+    "ridge_w": {"v": 16.5, "c": "photo", "src": "TOP", "tol": 0.2, "how": "ridge from end to end"},
+    "ridge_d": {"v": 6.8, "c": "photo", "src": "TOP", "tol": 0.2, "how": "ridge front to rear"},
+    "groove_w": {"v": 0.7, "c": "photo", "src": "TOP", "tol": 0.2, "how": "dark groove in the middle of the ridge"},
+    "lip_h": {"v": 1.4, "c": "est", "src": null, "tol": 0.6, "how": "upright front and rear lip, seen at an angle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-8.5, 1.65], [8.5, 1.65], [8.5, 3.0], [7.2, 4.6], [5.6, 7.4], [4.4, 10.4], [3.4, 11.6], [3.4, 12.2], [0.35, 12.2], [0.35, 11.5], [-0.35, 11.5], [-0.35, 12.2],
+       [-3.4, 12.2], [-3.4, 11.6], [-4.4, 10.4], [-5.6, 7.4], [-7.2, 4.6], [-8.5, 3.0]
+      ],
+      "d": 16.8,
+      "turn": 90,
+      "within": {"inset": [[0, 0], [0, 1.65], [0.15, 12.2]], "w": 16.8, "d": 30, "r": 0.3},
+      "round": 0.25
+     }
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+FRONT+REAR+ANGLE",
+    "tol": 0.5
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic with a metal-look coat (est)",
+   "colour": "#a6abaf",
+   "finish": "satin silver",
+   "detail": ["Saddle shape: a high ridge in the middle, hollow ramps to the front and to the rear.", "A dark groove runs along the middle of the ridge."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 60.3, "c": "photo", "src": "TOP", "tol": 0.5, "how": "eleven lines of the printed scale"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "both caps from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "front ramp and ridge",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/front/vestax-vci-380-front-xl.jpg",
+     "shows": "outline over the rim",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "outline over the rim",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    }
+   ],
+   "build": ["Pull the saddle outline across the width.", "Groove along the ridge.", "Round the edges 0.25 mm."],
+   "unknown": ["exact curve of the ramps"],
+   "used_for": ["deck_left.tempo", "deck_right.tempo"]
+  },
+  {
+   "id": "meter_lens",
+   "name": "Level meter window",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 19.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "meter.w"},
+    "d": {"v": 88.64, "c": "photo", "src": "TOP", "tol": 0.3, "how": "meter.h"},
+    "h": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "it lies level with the faceplate, a fine edge line shows"},
+    "corner_r": {"v": 1.5, "c": "photo", "src": "TOP", "tol": 0.5, "how": "corner"}
+   },
+   "dims": {
+    "led_w": {"v": 1.64, "c": "photo", "src": "TOP", "tol": 0.3, "how": "mL1.w"},
+    "led_d": {"v": 4.09, "c": "photo", "src": "TOP", "tol": 0.3, "how": "mL1.h"},
+    "led_pitch": {"v": 6.41, "c": "photo", "src": "TOP", "tol": 0.03, "how": "mean of 24 lit bars"},
+    "column_gap": {"v": 8.03, "c": "photo", "src": "TOP", "tol": 0.1, "how": "between the two columns"},
+    "leds_below_window_top": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "printed windows behind the lens"},
+    "opening_w": {"v": 19.8, "c": "est", "src": null, "tol": 0.3, "how": "seat of the window"},
+    "opening_d": {"v": 88.9, "c": "est", "src": null, "tol": 0.3, "how": "seat of the window"}
+   },
+   "look": {"type": "led_meter", "style": "gloss window"},
+   "material": "smoked acrylic",
+   "colour": "#0c0c0d",
+   "finish": "gloss; with the lights off the bars show as light grey dashes on dark grey",
+   "light": {"colour": "red, red, amber, then nine green from the rear", "count": 24},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "window with all bars lit",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "window with the lights off",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "VDJ",
+     "url": "https://virtualdj.com/img/226047/74179/hwp_vestax_vesvci380.png",
+     "shows": "from above",
+     "found_on": "https://virtualdj.com/products/hardware.html?model=VCI380"
+    },
+    {
+     "source": "COVER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/cover-shot_VCI-380.jpg",
+     "shows": "lit",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Rounded slab level with the faceplate.", "Two columns of twelve bars behind it."],
+   "used_for": ["mixer.level_meter"]
+  },
+  {
+   "id": "source_switch",
+   "name": "PC / MIXER slide switch",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.37, "c": "photo", "src": "TOP", "tol": 0.3, "how": "A_src.w"},
+    "d": {"v": 11.56, "c": "photo", "src": "TOP", "tol": 0.3, "how": "A_src.h"},
+    "h": {"v": 2.2, "c": "photo", "src": "FRONT+REAR", "tol": 0.4, "how": "top of the slider above the faceplate"}
+   },
+   "dims": {
+    "opening_w": {"v": 5.37, "c": "photo", "src": "TOP", "tol": 0.3, "how": "A_src.w"},
+    "opening_d": {"v": 11.56, "c": "photo", "src": "TOP", "tol": 0.3, "how": "A_src.h"},
+    "slider_w": {"v": 5.05, "c": "photo", "src": "TOP", "tol": 0.2, "how": "ribbed slider"},
+    "slider_d": {"v": 6.7, "c": "photo", "src": "TOP", "tol": 0.3, "how": "ribbed slider"},
+    "travel": {"v": 4.8, "c": "photo", "src": "TOP", "tol": 0.5, "how": "from its place at A (rear) to its place at B (front)"},
+    "rib_count": {"v": 7.0, "c": "photo", "src": "TOP", "tol": 1, "how": "light lines across the slider"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [5.2, 11.4, 0.3], "at": [0, 0, -1.6], "colour": "#060607"},
+     {"box": [5.05, 6.7, 3.0], "at": [0, -2.4, -1.3], "r": 0.2, "bevel": 0.2},
+     {"box": [4.4, 0.35, 0.5], "at": [0, -5.0, 1.7]},
+     {"box": [4.4, 0.35, 0.5], "at": [0, -4.12, 1.7]},
+     {"box": [4.4, 0.35, 0.5], "at": [0, -3.24, 1.7]},
+     {"box": [4.4, 0.35, 0.5], "at": [0, -2.36, 1.7]},
+     {"box": [4.4, 0.35, 0.5], "at": [0, -1.48, 1.7]},
+     {"box": [4.4, 0.35, 0.5], "at": [0, -0.6, 1.7]},
+     {"box": [4.4, 0.35, 0.5], "at": [0, 0.28, 1.7]}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "black, ribbed across",
+   "detail": ["A black slider with seven cross ribs in a black slot.", "On the maker's picture A stands at PC (rear), B at MIXER (front)."],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 4.8, "c": "photo", "src": "TOP", "tol": 0.5, "how": "two positions"}, "positions": 2},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "both switches from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "both switches at an angle",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Slot in the faceplate.", "Ribbed slider, at the rear end for A, at the front end for B (turned by 180 degrees)."],
+   "used_for": ["mixer.source_1", "mixer.source_2"]
+  },
+  {
+   "id": "led_dot",
+   "name": "Round LED",
+   "kind": "led",
+   "count": 3,
+   "size": {
+    "dia": {"v": 2.7, "c": "photo", "src": "TOP", "tol": 0.3, "how": "led_A.dia"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "low dome just above the faceplate"}
+   },
+   "dims": {"opening_dia": {"v": 2.7, "c": "photo", "src": "TOP", "tol": 0.3, "how": "led_A.dia"}},
+   "profile": {"rz": [[0, -1.5], [1.33, -1.5], [1.33, 0], [1.05, 0.4], [0.55, 0.57], [0, 0.6]], "base": "top face", "c": "est", "src": "TOP", "tol": 0.4},
+   "look": {"type": "led", "style": "round"},
+   "material": "red plastic lens",
+   "colour": "#805153",
+   "finish": "dull rose when off, clear lens",
+   "light": {"colour": "#e0262e", "where": "whole lens"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "three LEDs from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "the same at an angle",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "COVER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/cover-shot_VCI-380.jpg",
+     "shows": "one lit red",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Small dome in a round hole."],
+   "standard_part": "led_3mm",
+   "used_for": ["mixer.source_led_1", "mixer.source_led_2", "mixer.data_send"]
+  },
+  {
+   "id": "jog_base",
+   "name": "Jog wheel, black base ring",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 119.8, "c": "photo", "src": "FRONT+REAR", "tol": 0.5, "how": "at the faceplate"},
+    "h": {"v": 1.98, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "up to the acrylic ring"}
+   },
+   "dims": {
+    "top_dia": {"v": 118.0, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "at its upper edge"},
+    "opening_dia": {"v": 116.0, "c": "est", "src": null, "tol": 4, "how": "the hole in the faceplate must be smaller than this ring, which covers its edge"}
+   },
+   "profile": {"rz": [[45, 0], [59.9, 0], [59.0, 1.98], [45, 1.98], [45, 0]], "base": "top face", "c": "photo", "src": "FRONT+REAR", "tol": 0.4},
+   "look": {"type": "jog_part"},
+   "material": "plastic (est)",
+   "colour": "#111113",
+   "finish": "matt black",
+   "detail": ["It stays still while the wheel turns (est).", "Seen as a dark step in the shade under the acrylic ring."],
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/front/vestax-vci-380-front-xl.jpg",
+     "shows": "dark step under the ring",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "dark step under the ring",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Low ring under the wheel."],
+   "unknown": ["what lies inside", "hole in the faceplate"],
+   "used_for": ["deck_left.jog_base", "deck_right.jog_base"]
+  },
+  {
+   "id": "jog_ring",
+   "name": "Jog wheel, clear acrylic ring",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 136.2, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.4, "how": "mean of the top, front and rear picture"},
+    "h": {"v": 8.53, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.25, "how": "upper edge above the faceplate"},
+    "top_dia": {"v": 134.6, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "inside the upper chamfer"},
+    "hub_dia": {"v": 62.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "middle plate"}
+   },
+   "dims": {
+    "z_bottom": {"v": 1.98, "c": "photo", "src": "FRONT", "tol": 0.25, "how": "lower edge above the faceplate"},
+    "chamfer": {"v": 0.8, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "upper edge"},
+    "inner_dia": {"v": 116.0, "c": "est", "src": null, "tol": 6, "how": "it goes on under the black plate; one screw shows through it at r 63"},
+    "first_turn_deg": {"v": -1.2, "c": "photo", "src": "TOP", "tol": 0.3, "how": "both wheels are turned by this much on the maker's picture"}
+   },
+   "profile": {
+    "rz": [[58, 1.98], [67.7, 1.98], [68.1, 2.4], [68.1, 7.73], [67.3, 8.53], [58, 8.53], [58, 1.98]],
+    "base": "top face",
+    "c": "photo",
+    "src": "TOP+FRONT+REAR",
+    "tol": 0.25
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "flat touch plate, clear rim",
+    "top_color": "#29292b",
+    "rim_color": "#5a6573",
+    "hub_color": "#232325",
+    "ring_count": 14,
+    "edge": "plain",
+    "top_surface": "vinyl-style grooved disc",
+    "touch": "capacitive",
+    "light_ring": "needle position",
+    "light": "#fdc047"
+   },
+   "material": "clear acrylic",
+   "colour": "#5a6573",
+   "finish": "polished, smoky blue-grey, shows bright lines along its edges",
+   "detail": ["A clear ring 6.5 mm thick round the wheel: you see the dark plate behind it and bright lines where light runs along its edges.", "Smooth, without finger scoops."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "touch": "the black plate senses the hand"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "ring from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "ring at an angle, clear edge",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/front/vestax-vci-380-front-xl.jpg",
+     "shows": "outline over the rim",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "COVER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/cover-shot_VCI-380.jpg",
+     "shows": "both wheels",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Clear ring with a 0.8 mm chamfer.", "Place it over the black base ring."],
+   "unknown": ["inner edge under the plate"],
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel, grooved black plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 124.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "outer edge"},
+    "h": {"v": 1.2, "c": "photo", "src": "FRONT+REAR", "tol": 0.3, "how": "from the acrylic ring (8.5) to its face (9.7 above the faceplate)"}
+   },
+   "dims": {
+    "inner_dia": {"v": 77.4, "c": "photo", "src": "TOP", "tol": 0.3, "how": "window of the light ring"},
+    "groove_count": {"v": 14.0, "c": "photo", "src": "TOP", "tol": 0, "how": "counted from above"},
+    "groove_pitch": {"v": 1.61, "c": "photo", "src": "TOP", "tol": 0.03, "how": "mean of 13 steps"},
+    "first_groove_r": {"v": 40.1, "c": "photo", "src": "TOP", "tol": 0.2, "how": "innermost groove"},
+    "last_groove_r": {"v": 61.1, "c": "photo", "src": "TOP", "tol": 0.2, "how": "outermost groove"},
+    "groove_depth": {"v": 0.25, "c": "est", "src": null, "tol": 0.15, "how": "fine turned groove"},
+    "groove_w": {"v": 0.6, "c": "est", "src": null, "tol": 0.2, "how": "dark and light line together"}
+   },
+   "profile": {
+    "rz": [
+     [38.7, 0], [62.05, 0], [62.05, 0.9], [61.75, 1.2], [61.39, 1.2], [61.09, 0.95], [60.8, 1.2], [59.78, 1.2], [59.48, 0.95], [59.18, 1.2], [58.16, 1.2], [57.87, 0.95],
+     [57.57, 1.2], [56.55, 1.2], [56.25, 0.95], [55.95, 1.2], [54.94, 1.2], [54.64, 0.95], [54.34, 1.2], [53.32, 1.2], [53.02, 0.95], [52.72, 1.2], [51.7, 1.2],
+     [51.41, 0.95], [51.11, 1.2], [50.09, 1.2], [49.79, 0.95], [49.49, 1.2], [48.47, 1.2], [48.17, 0.95], [47.88, 1.2], [46.86, 1.2], [46.56, 0.95], [46.26, 1.2],
+     [45.24, 1.2], [44.95, 0.95], [44.65, 1.2], [43.63, 1.2], [43.33, 0.95], [43.03, 1.2], [42.02, 1.2], [41.72, 0.95], [41.42, 1.2], [40.4, 1.2], [40.1, 0.95], [39.8, 1.2],
+     [38.7, 1.2], [38.7, 0]
+    ],
+    "base": "upper face of the acrylic ring",
+    "c": "photo",
+    "src": "TOP+FRONT",
+    "tol": 0.3
+   },
+   "look": {"type": "jog_part"},
+   "material": "plastic or metal, painted (est)",
+   "colour": "#29292b",
+   "finish": "matt black, 14 turned grooves",
+   "detail": ["Fourteen fine round grooves 1.6 mm apart, like the grooves of a record.", "Held by five small screws on a circle of r 57.7."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "plate from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "plate at an angle",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "COVER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/cover-shot_VCI-380.jpg",
+     "shows": "both plates",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Turn the ring with its grooves.", "Five screws."],
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "jog_window",
+   "name": "Jog wheel, light ring window",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "dia": {"v": 77.4, "c": "photo", "src": "TOP", "tol": 0.3, "how": "outer edge"},
+    "h": {"v": 1.1, "c": "est", "src": null, "tol": 0.3, "how": "a trace below the black plate"}
+   },
+   "dims": {
+    "inner_dia": {"v": 62.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "inner edge"},
+    "seam_count": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0, "how": "fine upright seams 120 degrees apart, at 30, 150 and 270 degrees"},
+    "lit_len": {"v": 5.1, "c": "photo", "src": "TOP", "tol": 0.4, "how": "lit field across the ring"},
+    "lit_w": {"v": 2.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "lit field along the ring"},
+    "lit_r": {"v": 35.2, "c": "photo", "src": "TOP", "tol": 0.4, "how": "middle of the lit field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[31.3, 0], [38.7, 0], [38.7, 1.1], [31.3, 1.1], [31.3, 0]]},
+     {"box": [0.3, 7.6, 0.06], "at": [17.5, -30.31, 1.1], "turn": 30, "colour": "#1b1b1c"},
+     {"box": [0.3, 7.6, 0.06], "at": [17.5, 30.31, 1.1], "turn": 150, "colour": "#1b1b1c"},
+     {"box": [0.3, 7.6, 0.06], "at": [-35.0, 0.0, 1.1], "turn": 270, "colour": "#1b1b1c"}
+    ],
+    "base": "upper face of the acrylic ring",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3
+   },
+   "look": {"type": "led_ring"},
+   "material": "translucent grey plastic, three pieces",
+   "colour": "#6e6f72",
+   "finish": "matt grey, clear when lit",
+   "light": {"colour": "#fdc047", "where": "one short field shows the playing position and moves round; the maker's picture has it at 318 degrees"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "ring with one lit field",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "COVER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/cover-shot_VCI-380.jpg",
+     "shows": "a longer orange field lit",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "ring unlit with its seams",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Flat ring let into the plate, split by three seams.", "One amber field in it."],
+   "unknown": ["number of LEDs"],
+   "used_for": ["deck_left.jog_window", "deck_right.jog_window"]
+  },
+  {
+   "id": "jog_centre",
+   "name": "Jog wheel, middle plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 62.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "outer edge"},
+    "h": {"v": 1.2, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "level with the grooved plate"}
+   },
+   "dims": {
+    "inner_dia": {"v": 38.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "hole for the dial"},
+    "print_r": {"v": 22.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "foot of the printed letters"}
+   },
+   "profile": {"rz": [[19.0, 0], [31.3, 0], [31.3, 1.0], [31.1, 1.2], [19.0, 1.2], [19.0, 0]], "base": "upper face of the acrylic ring", "c": "photo", "src": "TOP", "tol": 0.3},
+   "look": {"type": "jog_part"},
+   "material": "plastic (est)",
+   "colour": "#262628",
+   "finish": "matt black, very dark grey print that hardly shows",
+   "detail": ["The words round the dial are only a little lighter than the plate."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "plate and print from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "plate at an angle",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Flat ring.", "Print on a circle.", "Three larger screws at r 22.95."],
+   "used_for": ["deck_left.jog_centre", "deck_right.jog_centre"]
+  },
+  {
+   "id": "jog_dial",
+   "name": "Jog wheel, torque dial",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 36.9, "c": "photo", "src": "TOP", "tol": 0.3, "how": "outer edge"},
+    "h": {"v": 2.0, "c": "photo", "src": "FRONT+REAR", "tol": 0.5, "how": "from the acrylic ring to its face, about 10.5 above the faceplate"}
+   },
+   "dims": {
+    "gap": {"v": 0.55, "c": "photo", "src": "TOP", "tol": 0.2, "how": "dark gap round it"},
+    "scoop_count": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0, "how": "hollows at 60, 180 and 300 degrees"},
+    "scoop_outer_r": {"v": 16.15, "c": "photo", "src": "TOP", "tol": 0.4, "how": "outer edge of a hollow"},
+    "scoop_inner_r": {"v": 6.4, "c": "photo", "src": "TOP", "tol": 0.5, "how": "nearest point of the inner bow"},
+    "scoop_depth": {"v": 1.1, "c": "est", "src": null, "tol": 0.8, "how": "the shade inside suggests a shallow hollow"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [18.45, 0], [18.45, 1.6], [18.1, 2.0], [0, 2.0]]},
+     {
+      "xy": [
+       [2.25, -15.99], [4.45, -15.52], [6.57, -14.75], [8.56, -13.7], [10.38, -12.37], [12.0, -10.81], [13.39, -9.03], [14.52, -7.08], [15.36, -4.99], [15.9, -2.8],
+       [16.14, -0.56], [16.06, 1.69], [15.67, 3.91], [14.97, 6.05], [15.8, 4.39], [13.67, 3.74], [11.64, 2.79], [9.77, 1.58], [8.09, 0.11], [6.62, -1.57], [5.41, -3.44],
+       [4.46, -5.47], [3.81, -7.6], [3.46, -9.81], [3.42, -12.04], [3.69, -14.25]
+      ],
+      "h": 3,
+      "at": [0, 0, 0.9],
+      "cut": true
+     },
+     {
+      "xy": [
+       [12.73, 9.94], [11.22, 11.62], [9.49, 13.07], [7.58, 14.26], [5.52, 15.18], [3.36, 15.8], [1.13, 16.11], [-1.13, 16.11], [-3.36, 15.8], [-5.52, 15.18], [-7.58, 14.26],
+       [-9.49, 13.07], [-11.22, 11.62], [-12.73, 9.94], [-11.7, 11.49], [-10.07, 9.97], [-8.24, 8.69], [-6.25, 7.67], [-4.14, 6.95], [-1.95, 6.52], [0.28, 6.4], [2.5, 6.6],
+       [4.68, 7.1], [6.76, 7.9], [8.71, 8.98], [10.5, 10.32]
+      ],
+      "h": 3,
+      "at": [0, 0, 0.9],
+      "cut": true
+     },
+     {
+      "xy": [
+       [-14.97, 6.05], [-15.67, 3.91], [-16.06, 1.69], [-16.14, -0.56], [-15.9, -2.8], [-15.36, -4.99], [-14.52, -7.08], [-13.39, -9.03], [-12.0, -10.81], [-10.38, -12.37],
+       [-8.56, -13.7], [-6.57, -14.75], [-4.45, -15.52], [-2.25, -15.99], [-4.1, -15.88], [-3.6, -13.7], [-3.4, -11.48], [-3.52, -9.25], [-3.94, -7.06], [-4.67, -4.95],
+       [-5.68, -2.96], [-6.96, -1.13], [-8.49, 0.5], [-10.22, 1.91], [-12.14, 3.06], [-14.19, 3.93]
+      ],
+      "h": 3,
+      "at": [0, 0, 0.9],
+      "cut": true
+     }
+    ],
+    "base": "upper face of the acrylic ring",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.5
+   },
+   "look": {"type": "jog_part"},
+   "material": "plastic (est)",
+   "colour": "#2f2f31",
+   "finish": "matt black, hollows darker with soft floors",
+   "detail": [
+    "A round dial with three bow-shaped hollows for the fingers; between them stands a three-pointed web.",
+    "Turning it to LOOSEN or TIGHTEN changes how hard the wheel turns."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "dial from above",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "dial at an angle",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "COVER",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/cover-shot_VCI-380.jpg",
+     "shows": "both dials",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Low cylinder.", "Cut three bow-shaped hollows with a sloping floor."],
+   "unknown": ["depth of the hollows"],
+   "used_for": ["deck_left.jog_dial", "deck_right.jog_dial"]
+  },
+  {
+   "id": "jog_screw_small",
+   "name": "Jog wheel, small screw",
+   "kind": "screw",
+   "count": 10,
+   "size": {
+    "dia": {"v": 4.39, "c": "photo", "src": "TOP", "tol": 0.15, "how": "mean of 10 screws"},
+    "h": {"v": 0.7, "c": "est", "src": null, "tol": 0.4, "how": "usual height of a pan head of this width (ISO 7045)"}
+   },
+   "dims": {"cross_w": {"v": 2.4, "c": "photo", "src": "TOP", "tol": 0.4, "how": "cross recess from end to end"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.195, 0], [2.195, 0.24], [1.89, 0.55], [1.21, 0.7], [0, 0.7]]},
+     {"box": [2.4, 0.9, 0.7], "r": 0.2, "at": [0, 0, 0.24], "turn": 45, "cut": true},
+     {"box": [0.9, 2.4, 0.7], "r": 0.2, "at": [0, 0, 0.24], "turn": 45, "cut": true}
+    ],
+    "base": "the surface it stands on",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#4a4a4c",
+   "finish": "dark metal, satin",
+   "detail": ["Cross recess (Phillips); its head lies almost level in the plate."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "five on each wheel",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "five on each wheel",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Pan head with a cross recess.", "Turn each one to another angle, as real screws are."],
+   "unknown": ["thread, length"],
+   "used_for": [
+    "deck_left.jog_screw_1",
+    "deck_left.jog_screw_2",
+    "deck_left.jog_screw_3",
+    "deck_left.jog_screw_4",
+    "deck_left.jog_screw_5",
+    "deck_right.jog_screw_1",
+    "deck_right.jog_screw_2",
+    "deck_right.jog_screw_3",
+    "deck_right.jog_screw_4",
+    "deck_right.jog_screw_5"
+   ]
+  },
+  {
+   "id": "jog_screw_large",
+   "name": "Jog wheel, large screw",
+   "kind": "screw",
+   "count": 6,
+   "size": {
+    "dia": {"v": 5.84, "c": "photo", "src": "TOP", "tol": 0.15, "how": "mean of 6 screws"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "usual height of a pan head of this width (ISO 7045)"}
+   },
+   "dims": {"cross_w": {"v": 3.4, "c": "photo", "src": "TOP", "tol": 0.4, "how": "cross recess from end to end"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.92, 0], [2.92, 0.42], [2.51, 0.94], [1.61, 1.2], [0, 1.2]]},
+     {"box": [3.4, 0.9, 1.2], "r": 0.2, "at": [0, 0, 0.42], "turn": 45, "cut": true},
+     {"box": [0.9, 3.4, 1.2], "r": 0.2, "at": [0, 0, 0.42], "turn": 45, "cut": true}
+    ],
+    "base": "the surface it stands on",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#58585a",
+   "finish": "dark metal, satin",
+   "detail": ["Cross recess (Phillips)."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "three round each dial",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "three round each dial",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Pan head with a cross recess.", "Turn each one to another angle, as real screws are."],
+   "unknown": ["thread, length"],
+   "used_for": ["deck_left.jog_bolt_1", "deck_left.jog_bolt_2", "deck_left.jog_bolt_3", "deck_right.jog_bolt_1", "deck_right.jog_bolt_2", "deck_right.jog_bolt_3"]
+  },
+  {
+   "id": "panel_knob",
+   "name": "Small knob on the front and rear wall",
+   "kind": "knob",
+   "count": 7,
+   "size": {
+    "dia": {"v": 9.8, "c": "photo", "src": "TOP+FRONT+REAR", "tol": 0.3, "how": "width at its foot"},
+    "protrude": {"v": 17.1, "c": "photo", "src": "TOP", "tol": 0.8, "how": "tip from the black wall panel"},
+    "top_dia": {"v": 7.5, "c": "photo", "src": "TOP", "tol": 0.3, "how": "near its tip"}
+   },
+   "dims": {
+    "rib_w": {"v": 1.1, "c": "photo", "src": "REAR", "tol": 0.3, "how": "raised pointer rib"},
+    "rib_len": {"v": 5.0, "c": "photo", "src": "REAR", "tol": 0.6, "how": "pointer rib from the middle of the tip to its edge"},
+    "out_of_case": {"v": 12.0, "c": "photo", "src": "TOP", "tol": 0.6, "how": "tip from the outer face of the case"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [4.9, 0], [4.85, 2], [4.4, 5], [3.95, 11], [3.75, 14.3], [3.4, 15.6], [2.4, 16.2], [0, 16.3]]},
+     {"box": [1.1, 4.6, 0.8], "at": [0, -2.3, 15.6], "r": 0.3},
+     {"box": [1.1, 0.8, 14.5], "at": [0, -4.0, 1.5], "r": 0.2}
+    ],
+    "base": "black wall panel",
+    "c": "photo",
+    "src": "TOP+FRONT+REAR",
+    "tol": 0.5
+   },
+   "look": {"type": "knob", "style": "pointer smooth", "cap_color": "#1a1a1b", "body_color": "#151516"},
+   "material": "soft plastic (est)",
+   "colour": "#171718",
+   "finish": "matt black, black pointer rib on the tip and along the side; no white mark",
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "usual pot"}},
+   "references": [
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "two front knobs with nut and washer",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "five rear knobs from the tip",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "outline of all seven beyond the case",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/front/vestax-vci-380-front-xl.jpg",
+     "shows": "two front knobs from the tip",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    }
+   ],
+   "build": ["Revolve the outline.", "Add the pointer rib over the tip and down the side."],
+   "unknown": ["shaft"],
+   "used_for": ["front.cue_mix", "front.phones_level", "rear.mic2_level", "rear.mic1_level", "rear.trim_b", "rear.trim_a", "rear.booth_level"]
+  },
+  {
+   "id": "pot_nut",
+   "name": "Hexagon nut with washer",
+   "kind": "screw",
+   "count": 7,
+   "size": {
+    "dia": {"v": 14.12, "c": "photo", "src": "FRONT+REAR", "tol": 0.15, "how": "washer, mean of 7"},
+    "h": {"v": 2.6, "c": "est", "src": null, "tol": 0.7, "how": "washer 0.6 and nut 2.0"}
+   },
+   "dims": {
+    "nut_across_corners": {"v": 12.7, "c": "photo", "src": "REAR", "tol": 0.4, "how": "corners of the nut"},
+    "nut_across_flats": {"v": 11.0, "c": "photo", "src": "REAR", "tol": 0.4, "how": "flats of the nut"},
+    "washer_h": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "usual washer"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [14.12, 0.6], "bevel": 0.1}, {"xy": [[5.5, 3.17], [0.0, 6.35], [-5.5, 3.17], [-5.5, -3.18], [-0.0, -6.35], [5.5, -3.18]], "h": 2.0, "at": [0, 0, 0.6]}],
+    "base": "black wall panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "screw", "style": "hex_nut"},
+   "material": "nickel-plated steel",
+   "colour": "#b9bcbd",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "five nuts at the rear",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "two nuts at the front",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/front/vestax-vci-380-front-xl.jpg",
+     "shows": "two nuts at the front",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    }
+   ],
+   "build": ["Flat washer.", "Hexagon nut on it, each turned to another angle."],
+   "used_for": ["front.cue_mix_nut", "front.phones_level_nut", "rear.mic2_level_nut", "rear.mic1_level_nut", "rear.trim_b_nut", "rear.trim_a_nut", "rear.booth_level_nut"]
+  },
+  {
+   "id": "trimmer",
+   "name": "Small trimmer knob",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 5.3, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "cap"},
+    "protrude": {"v": 7.5, "c": "photo", "src": "ANGLE", "tol": 1.5, "how": "tip from the black wall panel"},
+    "top_dia": {"v": 4.6, "c": "photo", "src": "ANGLE", "tol": 0.5, "how": "tip"}
+   },
+   "dims": {
+    "opening_dia": {"v": 6.91, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "hole in the wall panel"},
+    "collar_dia": {"v": 6.6, "c": "photo", "src": "ANGLE", "tol": 0.5, "how": "wide foot in the hole"}
+   },
+   "profile": {
+    "rz": [[0, -2], [3.3, -2], [3.3, 0.8], [2.6, 2.6], [2.65, 5.8], [2.45, 7.2], [2.1, 7.5], [0, 7.5]],
+    "base": "black wall panel",
+    "c": "photo",
+    "src": "ANGLE+FRONT",
+    "tol": 1.0
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#19191a", "body_color": "#0f0f10"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "black, satin, a fine pointer line on the tip",
+   "detail": ["A bell-shaped foot fills the hole, a slim cap stands on it."],
+   "motion": {"kind": "rotate", "axis": "y", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual trimmer"}},
+   "references": [
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "four trimmers at an angle",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/front/vestax-vci-380-front-xl.jpg",
+     "shows": "four trimmers from the tip",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DFRONT",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_front.jpg",
+     "shows": "smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Fine line on the tip."],
+   "used_for": ["front.touch_left", "front.touch_right", "front.cf_curve", "front.if_curve"]
+  },
+  {
+   "id": "phones_35",
+   "name": "3.5 mm headphone jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.58, "c": "photo", "src": "FRONT", "tol": 0.2, "how": "bright ring"},
+    "protrude": {"v": 0.8, "c": "est", "src": null, "tol": 0.6, "how": "ring stands a little out of its black seat"}
+   },
+   "dims": {
+    "hole_dia": {"v": 3.61, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "j35_hole.dia"},
+    "seat_dia": {"v": 8.0, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "black seat round it"},
+    "opening_dia": {"v": 8.0, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "seat"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[2.79, 0], [4.0, 0], [4.0, 0.5], [3.7, 0.8], [2.79, 0.8], [2.79, 0]], "colour": "#0c0c0d"},
+     {"rz": [[1.8, -3], [2.79, -3], [2.79, 0.8], [1.8, 0.8], [1.8, -3]], "colour": "#b4b6b8", "metal": true}
+    ],
+    "base": "black wall panel",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "nickel ring in a black plastic seat",
+   "colour": "#b4b6b8",
+   "finish": "bright ring",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/front/vestax-vci-380-front-xl.jpg",
+     "shows": "ring and hole",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "at an angle",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Black round seat.", "Bright ring with a 3.6 mm hole."],
+   "standard_part": "jack-3.5-panel",
+   "used_for": ["front.phones_35"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack with nut",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 13.6, "c": "photo", "src": "FRONT+REAR", "tol": 0.5, "how": "washer"},
+    "protrude": {"v": 6.0, "c": "photo", "src": "ANGLE", "tol": 1.0, "how": "threaded bush beyond the wall panel"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.49, "c": "photo", "src": "FRONT", "tol": 0.3, "how": "j63_hole.dia"},
+    "nut_across_corners": {"v": 12.6, "c": "photo", "src": "FRONT", "tol": 0.5, "how": "corners of the nut"},
+    "bush_dia": {"v": 9.2, "c": "photo", "src": "FRONT", "tol": 0.4, "how": "threaded bush"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [13.6, 0.6], "bevel": 0.1},
+     {"xy": [[5.46, 3.15], [0.0, 6.3], [-5.46, 3.15], [-5.46, -3.15], [-0.0, -6.3], [5.46, -3.15]], "h": 2.0, "at": [0, 0, 0.6]},
+     {"rz": [[3.25, 0], [4.6, 0], [4.6, 5.6], [4.2, 6.0], [3.25, 6.0], [3.25, 0]]},
+     {"cyl": [6.45, 0.4], "at": [0, 0, 0], "colour": "#050505"}
+    ],
+    "base": "black wall panel",
+    "c": "photo",
+    "src": "FRONT+ANGLE",
+    "tol": 0.8
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "nickel-plated metal",
+   "colour": "#b9bcbd",
+   "finish": "bright metal, dark bore",
+   "references": [
+    {
+     "source": "ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_45R.jpg",
+     "shows": "headphone jack at an angle",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/front/vestax-vci-380-front-xl.jpg",
+     "shows": "headphone jack",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "MIC 2 jack",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    }
+   ],
+   "build": ["Washer, hexagon nut, threaded bush with a 6.35 mm bore."],
+   "unknown": ["thread pitch"],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["front.phones_635", "rear.mic2"]
+  },
+  {
+   "id": "xlr_female",
+   "name": "XLR socket, female (MIC 1)",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 23.91, "c": "photo", "src": "REAR", "tol": 0.3, "how": "micx_flange.dia"},
+    "protrude": {"v": 2.7, "c": "est", "src": null, "tol": 0.5, "how": "shared part xlr_female_pcb_neutrik_a, collar"}
+   },
+   "dims": {
+    "insert_dia": {"v": 14.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "micx_insert.dia"},
+    "pin_hole_dia": {"v": 2.95, "c": "photo", "src": "REAR", "tol": 0.3, "how": "micx_h1.dia"},
+    "pin_spacing": {"v": 8.2, "c": "photo", "src": "REAR", "tol": 0.15, "how": "between the two upper holes"},
+    "third_pin_below": {"v": 4.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "lower hole under the line of the upper two"},
+    "screw_offset": {"v": 10.1, "c": "photo", "src": "REAR", "tol": 0.3, "how": "both screws stand this far to the side and up or down of the middle"},
+    "bore_dia": {"v": 18.6, "c": "photo", "src": "REAR", "tol": 0.5, "how": "round opening in which the insert stands"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[9.3, -8], [11.9, -8], [11.9, 2.1], [11.4, 2.7], [9.9, 2.7], [9.3, 1.8], [9.3, -8]]},
+     {"cyl": [18.7, 0.5], "at": [0, 0, -8]},
+     {"rz": [[0, -8], [7.35, -8], [7.35, 0.6], [7.0, 0.9], [0, 0.9]], "colour": "#2a2a2e"},
+     {"box": [5.6, 3.0, 9.0], "at": [0, -8.4, -7.6], "colour": "#0a0a0b"},
+     {"cyl": [2.95, 6], "at": [-4.1, 0.05, -4], "cut": true},
+     {"cyl": [2.95, 6], "at": [4.1, 0.05, -4], "cut": true},
+     {"cyl": [2.95, 6], "at": [0, 4.0, -4], "cut": true}
+    ],
+    "base": "black wall panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.5
+   },
+   "look": {"type": "socket", "style": "xlr_female"},
+   "material": "black plastic",
+   "colour": "#1b1b20",
+   "finish": "satin black, insert a little lighter with the socket maker's mark (leave it out)",
+   "detail": ["Round collar 23.9 mm wide; it reaches up into the bevel of the frame, which is cut away round it.", "A latch opening lies at the top of the bore."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "socket with two screws",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DREAR",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_rear.jpg",
+     "shows": "smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Round collar with a stepped bore.", "Insert with three holes.", "Two screws, upper left and lower right as you look at the wall."],
+   "unknown": ["depth of the bore"],
+   "standard_part": "xlr_female_pcb_neutrik_a",
+   "used_for": ["rear.mic1"]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR socket, male (MASTER OUT)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 22.88, "c": "photo", "src": "REAR", "tol": 0.3, "how": "xL_flange.dia"},
+    "protrude": {"v": 2.7, "c": "est", "src": null, "tol": 0.5, "how": "shared part xlr_male_pcb_neutrik_a, collar"}
+   },
+   "dims": {
+    "bore_dia": {"v": 17.26, "c": "photo", "src": "REAR", "tol": 0.3, "how": "xL_bore.dia"},
+    "pin_dia": {"v": 2.35, "c": "photo", "src": "REAR", "tol": 0.3, "how": "gold pin"},
+    "pin_spacing": {"v": 8.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "between the two upper pins"},
+    "third_pin_below": {"v": 4.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "lower pin under the line of the upper two"},
+    "screw_offset": {"v": 10.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "both screws stand this far to the side and up or down of the middle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[8.63, -12], [11.44, -12], [11.44, 2.1], [11.0, 2.7], [9.1, 2.7], [8.63, 2.2], [8.63, -12]]},
+     {"cyl": [17.3, 0.5], "at": [0, 0, -12], "colour": "#141417"},
+     {"cyl": [2.35, 11.5], "at": [-4.0, 0.0, -12], "bevel": 0.6, "colour": "#d9a94e", "metal": true},
+     {"cyl": [2.35, 11.5], "at": [4.0, 0.0, -12], "bevel": 0.6, "colour": "#d9a94e", "metal": true},
+     {"cyl": [2.35, 11.5], "at": [0, 4.0, -12], "bevel": 0.6, "colour": "#d9a94e", "metal": true}
+    ],
+    "base": "black wall panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.5
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, gold-plated pins",
+   "colour": "#1b1b20",
+   "finish": "satin black collar, gold pins",
+   "detail": [
+    "Round collar 22.9 mm wide with a wide bore; three gold pins stand in it, the third one below the other two.",
+    "Small dark notches at the left, right and bottom of the bore."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "two sockets with two screws each",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DREAR",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_rear.jpg",
+     "shows": "smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Round collar with a deep bore.", "Three gold pins with round tips.", "Two screws, upper left and lower right as you look at the wall."],
+   "unknown": ["depth of the bore"],
+   "standard_part": "xlr_male_pcb_neutrik_a",
+   "used_for": ["rear.master_l", "rear.master_r"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red (left channel)",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 11.04, "c": "photo", "src": "REAR", "tol": 0.15, "how": "black surround, mean of 6"},
+    "protrude": {"v": 5.0, "c": "est", "src": null, "tol": 1.5, "how": "it ends about level with the case; it does not show beyond the rim from above"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.16, "c": "photo", "src": "REAR", "tol": 0.15, "how": "gold barrel, mean of 6"},
+    "hole_dia": {"v": 3.37, "c": "photo", "src": "REAR", "tol": 0.3, "how": "rAR_hole.dia"},
+    "insert_dia": {"v": 6.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "coloured ring"},
+    "pitch": {"v": 14.1, "c": "photo", "src": "REAR", "tol": 0.15, "how": "distance to the other socket of the pair"},
+    "opening_dia": {"v": 11.04, "c": "photo", "src": "REAR", "tol": 0.15, "how": "surround"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.1, 0], [5.52, 0], [5.4, 0.7], [4.1, 1.0], [4.1, 0]], "colour": "#1a1a1c"},
+     {"rz": [[3.2, 0], [4.08, 0], [4.08, 4.4], [3.8, 5.0], [3.2, 5.0], [3.2, 0]], "colour": "#cda766", "metal": true},
+     {"rz": [[1.69, 0], [3.2, 0], [3.2, 4.8], [1.69, 4.8], [1.69, 0]], "colour": "#b5353b"},
+     {"cyl": [3.4, 0.4], "colour": "#060606"}
+    ],
+    "base": "black wall panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.8
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "gold-plated barrel, plastic insert, black plastic surround",
+   "colour": "#b5353b insert, #cda766 barrel",
+   "finish": "bright gold barrel",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "six sockets straight on",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DREAR",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_rear.jpg",
+     "shows": "smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Black surround.", "Gold barrel.", "Coloured insert with a 3.4 mm hole."],
+   "unknown": ["how far it stands out of the wall panel"],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.input_b_l", "rear.input_a_l", "rear.booth_l"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white (right channel)",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 11.04, "c": "photo", "src": "REAR", "tol": 0.15, "how": "black surround, mean of 6"},
+    "protrude": {"v": 5.0, "c": "est", "src": null, "tol": 1.5, "how": "it ends about level with the case; it does not show beyond the rim from above"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.16, "c": "photo", "src": "REAR", "tol": 0.15, "how": "gold barrel, mean of 6"},
+    "hole_dia": {"v": 3.37, "c": "photo", "src": "REAR", "tol": 0.3, "how": "rAR_hole.dia"},
+    "insert_dia": {"v": 6.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "coloured ring"},
+    "pitch": {"v": 14.1, "c": "photo", "src": "REAR", "tol": 0.15, "how": "distance to the other socket of the pair"},
+    "opening_dia": {"v": 11.04, "c": "photo", "src": "REAR", "tol": 0.15, "how": "surround"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.1, 0], [5.52, 0], [5.4, 0.7], [4.1, 1.0], [4.1, 0]], "colour": "#1a1a1c"},
+     {"rz": [[3.2, 0], [4.08, 0], [4.08, 4.4], [3.8, 5.0], [3.2, 5.0], [3.2, 0]], "colour": "#cda766", "metal": true},
+     {"rz": [[1.69, 0], [3.2, 0], [3.2, 4.8], [1.69, 4.8], [1.69, 0]], "colour": "#dcdcd6"},
+     {"cyl": [3.4, 0.4], "colour": "#060606"}
+    ],
+    "base": "black wall panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.8
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold-plated barrel, plastic insert, black plastic surround",
+   "colour": "#dcdcd6 insert, #cda766 barrel",
+   "finish": "bright gold barrel",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "six sockets straight on",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DREAR",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_rear.jpg",
+     "shows": "smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Black surround.", "Gold barrel.", "Coloured insert with a 3.4 mm hole."],
+   "unknown": ["how far it stands out of the wall panel"],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.input_b_r", "rear.input_a_r", "rear.booth_r"]
+  },
+  {
+   "id": "phono_key",
+   "name": "PHONO / LINE push switch",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 6.7, "c": "photo", "src": "REAR", "tol": 0.3, "how": "mean of two"},
+    "d": {"v": 6.95, "c": "photo", "src": "REAR", "tol": 0.3, "how": "height on the wall, mean of two"},
+    "protrude": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "it is out at PHONO; how far is not visible"}
+   },
+   "dims": {
+    "cap_w": {"v": 5.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "key inside its black opening"},
+    "cap_h": {"v": 5.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "key inside its black opening"},
+    "dimple_dia": {"v": 2.6, "c": "photo", "src": "REAR", "tol": 0.4, "how": "round hollow in the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [6.7, 6.95, 0.3], "r": 0.5, "colour": "#08080a"}, {"box": [5.2, 5.2, 3.0], "r": 0.5, "bevel": 0.5}, {"ball": 3.4, "at": [0, 0, 2.55], "cut": true}],
+    "base": "black wall panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.5
+   },
+   "look": {"type": "button", "style": "push_lock", "cap_color": "#1a1a1c"},
+   "material": "black plastic",
+   "colour": "#1d1d20",
+   "finish": "satin black with a round hollow",
+   "motion": {"kind": "press, stays in", "axis": "y", "travel_mm": {"v": 2.0, "c": "est", "src": null, "tol": 1.0, "how": "usual push switch"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "two keys beside the PRE-TRIM knobs",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DREAR",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_rear.jpg",
+     "shows": "smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Square key with rounded edges in a black opening.", "Shallow round hollow."],
+   "used_for": ["rear.phono_b", "rear.phono_a"]
+  },
+  {
+   "id": "ground_post",
+   "name": "Ground post",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.85, "c": "photo", "src": "REAR", "tol": 0.3, "how": "gnd.dia"},
+    "protrude": {"v": 11.5, "c": "photo", "src": "TOP", "tol": 1.0, "how": "6.5 beyond the rear face of the case"}
+   },
+   "dims": {
+    "screw_dia": {"v": 2.8, "c": "photo", "src": "REAR", "tol": 0.3, "how": "gnd_in.dia"},
+    "out_of_case": {"v": 6.5, "c": "photo", "src": "TOP", "tol": 0.6, "how": "beyond the rear face of the case, seen from above"}
+   },
+   "profile": {
+    "rz": [[0, 0], [2.4, 0], [2.4, 2.5], [3.9, 2.5], [3.9, 9.6], [3.4, 10.2], [1.4, 10.2], [1.4, 11.5], [0, 11.5]],
+    "base": "black wall panel",
+    "c": "photo",
+    "src": "TOP+REAR",
+    "tol": 0.8
+   },
+   "look": {"type": "socket", "style": "ground"},
+   "material": "nickel-plated metal",
+   "colour": "#b7b9ba",
+   "finish": "bright metal, straight knurl",
+   "detail": ["Knurled thumb nut on a threaded pin; about 40 teeth."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/top-down-flat/vestax-vci-380-top-down-flat-xl.jpg",
+     "shows": "seen beyond the rear edge",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DREAR",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_rear.jpg",
+     "shows": "smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Threaded pin.", "Knurled nut with a small chamfer."],
+   "unknown": ["thread"],
+   "used_for": ["rear.ground"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "DC socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "face of the socket"},
+    "hgt": {"v": 11.1, "c": "photo", "src": "REAR", "tol": 0.3, "how": "face of the socket"},
+    "protrude": {"v": 0.3, "c": "est", "src": null, "tol": 0.4, "how": "its face lies almost level with the wall panel"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.23, "c": "photo", "src": "REAR", "tol": 0.3, "how": "dc_hole.dia"},
+    "pin_dia": {"v": 2.1, "c": "est", "src": null, "tol": 0.4, "how": "shared part dc_jack_pcb_5_5x2_1; the picture shows a bright pin about this wide"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [9.2, 11.1, 8.3], "at": [0, 0, -8], "r": 0.5, "bevel": 0.2},
+     {"cyl": [6.23, 9], "at": [0, -0.75, -7.2], "cut": true},
+     {"cyl": [2.1, 6.4], "at": [0, -0.75, -7.2], "bevel": 0.5, "colour": "#c9cbcd", "metal": true}
+    ],
+    "base": "black wall panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic, metal pin",
+   "colour": "#1c1c21",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "socket with its pin",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DREAR",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_rear.jpg",
+     "shows": "smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Black block with a 6.2 mm bore.", "Bright pin in it."],
+   "standard_part": "dc_jack_pcb_5_5x2_1",
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "power_switch",
+   "name": "POWER slide switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.87, "c": "photo", "src": "REAR", "tol": 0.3, "how": "power.w"},
+    "d": {"v": 5.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "power.h"},
+    "protrude": {"v": 0.8, "c": "est", "src": null, "tol": 0.6, "how": "small slider in a framed opening"}
+   },
+   "dims": {
+    "frame_w": {"v": 0.45, "c": "est", "src": null, "tol": 0.15, "how": "light grey line round the opening"},
+    "slider_w": {"v": 3.4, "c": "photo", "src": "REAR", "tol": 0.5, "how": "black slider"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [7.87, 5.0, 0.15], "r": 0.5, "colour": "#a9a6a4"},
+     {"box": [6.9, 4.1, 0.25], "r": 0.2, "colour": "#0b0b0c"},
+     {"box": [3.4, 3.7, 0.9], "at": [1.6, 0, 0], "r": 0.2, "colour": "#1b1b1d"}
+    ],
+    "base": "black wall panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.5
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "black plastic",
+   "colour": "#1b1b1d",
+   "finish": "satin black in a light grey printed frame",
+   "detail": ["A small black slider in an opening with a light grey frame; OFF is printed on the left, ON on the right as you look at the wall."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 2.5, "c": "est", "src": null, "tol": 1.0, "how": "usual small slide switch"}, "positions": 2},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "switch over the words OFF and ON",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DREAR",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_rear.jpg",
+     "shows": "smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Framed opening.", "Small slider."],
+   "unknown": ["how far the slider stands out"],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.52, "c": "photo", "src": "REAR", "tol": 0.3, "how": "usb.w"},
+    "hgt": {"v": 10.55, "c": "photo", "src": "REAR", "tol": 0.3, "how": "usb.h"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.6, "how": "its metal face stands a trace out of the wall panel"}
+   },
+   "dims": {
+    "ear_x0": {"v": 37.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "the opening in the wall has a wide middle: left end"},
+    "ear_x1": {"v": 55.5, "c": "photo", "src": "REAR", "tol": 0.3, "how": "right end"},
+    "ear_z0": {"v": 11.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "lower edge of the ears"},
+    "ear_z1": {"v": 16.5, "c": "photo", "src": "REAR", "tol": 0.3, "how": "upper edge of the ears"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [18.2, 5.3, 0.1], "at": [0.35, -0.2, 0], "r": 0.6, "colour": "#050506"},
+     {"box": [11.52, 10.55, 8.6], "at": [0, 0, -8], "r": 0.4, "bevel": 0.2},
+     {"box": [8.45, 7.78, 9], "at": [0, 0, -7.4], "r": 0.4, "cut": true},
+     {"box": [5.6, 3.18, 7.4], "at": [0, -0.8, -7.6], "colour": "#141416"}
+    ],
+    "base": "black wall panel",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, black tongue",
+   "colour": "#c9c8cc",
+   "finish": "light grey metal face",
+   "detail": ["The opening in the wall panel is wider in its middle, so a dark ear shows on both sides of the metal face."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "socket over the word USB",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DREAR",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_rear.jpg",
+     "shows": "smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Shared USB-B socket; the two upper corners of its opening are cut at an angle.", "Dark ears left and right."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security lock slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.4, "c": "photo", "src": "REAR", "tol": 0.2, "how": "slot stands upright"},
+    "hgt": {"v": 7.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "slot, z 10.0 to 17.3"},
+    "protrude": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "an opening in the wall"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "usual depth of such a slot"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [3.4, 7.3, 0.1], "r": 0.9}], "base": "black wall panel", "c": "photo", "src": "REAR", "tol": 0.3},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the wall panel",
+   "colour": "#050506",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "slot over the padlock sign",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DREAR",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_rear.jpg",
+     "shows": "smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Upright rounded slot cut through the wall panel."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "serial_label",
+   "name": "Serial number label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 30.09, "c": "photo", "src": "REAR", "tol": 0.3, "how": "serial.w"},
+    "hgt": {"v": 5.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "white sticker"},
+    "protrude": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "sticker"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [30.09, 5.9, 0.1], "r": 0.8}], "base": "black wall panel", "c": "photo", "src": "REAR", "tol": 0.3},
+   "look": {"type": "label"},
+   "material": "paper or film sticker",
+   "colour": "#d5d4de",
+   "finish": "matt white",
+   "detail": ["Leave it blank or use an invented number: never copy the number of the real unit."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/vestax/vci-380/gallery/reverse/vestax-vci-380-reverse-xl.jpg",
+     "shows": "white sticker in a printed frame",
+     "found_on": "https://serato.com/dj/hardware/vestax-vci-380"
+    },
+    {
+     "source": "DREAR",
+     "url": "https://djtechtools.com/wp-content/uploads/2012/03/VCI-380_rear.jpg",
+     "shows": "smaller copy",
+     "found_on": "https://djtechtools.com/2012/03/17/vestax-vci-380-new-controller-for-itch/"
+    }
+   ],
+   "build": ["Thin white label in the printed frame."],
+   "used_for": ["rear.serial"]
+  }
+ ]
+}

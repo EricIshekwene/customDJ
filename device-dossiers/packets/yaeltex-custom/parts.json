@@ -1,0 +1,1615 @@
+{
+ "schema": "parts/2.0",
+ "id": "yaeltex-custom",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "wood_case",
+   "name": "Wooden case (frame with recess for the connectors)",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 345.0, "c": "pub", "src": "PAGE", "how": "width"},
+    "d": {"v": 450.0, "c": "pub", "src": "PAGE", "how": "length"},
+    "h": {"v": 34.4, "c": "photo", "src": "SIDE0", "tol": 0.15, "how": "rim to underside, rows 98.07 to 155.33 at 1.6647 px/mm"}
+   },
+   "dims": {
+    "edge_r": {"v": 5.0, "c": "photo", "src": "SIDE0", "tol": 0.3, "how": "all outer edges, top and bottom"},
+    "rim_side": {"v": 6.95, "c": "photo", "src": "TOP", "tol": 0.2, "how": "wood beside the panel, left and right"},
+    "rim_rear": {"v": 6.6, "c": "photo", "src": "TOP", "tol": 0.2, "how": "wood behind the panel"},
+    "rim_front": {"v": 7.3, "c": "photo", "src": "TOP", "tol": 0.2, "how": "wood in front of the panel"},
+    "window_w": {"v": 109.6, "c": "photo", "src": "SIDE0", "tol": 0.3, "how": "opening in the right wall, y 30.3 to 139.9"},
+    "window_hgt": {"v": 21.9, "c": "photo", "src": "SIDE0", "tol": 0.2, "how": "opening in the right wall, 6.06 to 28.0 below the rim"},
+    "window_corner_r": {"v": 5.0, "c": "photo", "src": "SIDE0", "tol": 0.6, "how": "corners of the opening"},
+    "window_depth": {"v": 13.9, "c": "photo", "src": "CU200", "tol": 0.3, "how": "from the outer face to the black plate"},
+    "wall": {"v": 13.9, "c": "est", "src": null, "tol": 2, "how": "the connector plate sits behind the wall, so the wall is about as thick as the recess is deep"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "underside of the wood",
+    "c": "photo",
+    "src": "SIDE0+TOP",
+    "tol": 0.3,
+    "solids": [
+     {
+      "inset": [
+       [5.0, 0.0], [3.71, 0.17], [2.5, 0.67], [1.46, 1.46], [0.67, 2.5], [0.17, 3.71], [0.0, 5.0], [0.0, 29.4], [0.17, 30.69], [0.67, 31.9], [1.46, 32.94], [2.5, 33.73],
+       [3.71, 34.23], [5.0, 34.4]
+      ],
+      "w": 345,
+      "d": 450,
+      "r": 5.0
+     },
+     {"box": [331.7, 437.2, 2.1], "r": 1.0, "at": [0.02, -0.35, 32.35], "cut": true},
+     {"box": [317.2, 422.2, 40], "r": 3.0, "at": [0, 0, 3.0], "cut": true},
+     {"box": [331.7, 437.2, 3.1], "r": 1.0, "at": [0, 0, -0.1], "cut": true},
+     {
+      "pts": [
+       [-90.1, 6.42], [-89.125, 6.516], [-88.187, 6.801], [-87.322, 7.263], [-86.564, 7.884], [-85.943, 8.642], [-85.481, 9.507], [-85.196, 10.445], [-85.1, 11.42],
+       [-85.1, 23.32], [-85.196, 24.295], [-85.481, 25.233], [-85.943, 26.098], [-86.564, 26.856], [-87.322, 27.477], [-88.187, 27.939], [-89.125, 28.224], [-90.1, 28.32],
+       [-189.7, 28.32], [-190.675, 28.224], [-191.613, 27.939], [-192.478, 27.477], [-193.236, 26.856], [-193.857, 26.098], [-194.319, 25.233], [-194.604, 24.295],
+       [-194.7, 23.32], [-194.7, 11.42], [-194.604, 10.445], [-194.319, 9.507], [-193.857, 8.642], [-193.236, 7.884], [-192.478, 7.263], [-191.613, 6.801], [-190.675, 6.516],
+       [-189.7, 6.42]
+      ],
+      "d": 40,
+      "at": [172.5, 0, 0],
+      "turn": 90,
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "solid lenga wood",
+   "colour": "#cfae86",
+   "finish": "sanded, satin; fine straight grain along the long walls, end grain cut across at the short walls",
+   "detail": [
+    "A flat box: the top does not lean toward the player.",
+    "Front, rear and left wall are plain wood. The right wall has the connector recess near the rear and the maker's sign burnt in near the front.",
+    "The corner joints show as fine vertical lines on the rear face, 7 mm from the edge.",
+    "Every case is built to order: colour runs from pale honey (new maker pictures) to a warm brown (real units)."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayFlat_Top.webp",
+     "shows": "outline, rim and corners",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "SIDE0",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Live_15/Connector_Panel_Live15_LayFlatSide_Right%201-1.webp",
+     "shows": "height, edge rounding, opening",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "RR150",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_Lay_Low_RearRight_150.webp",
+     "shows": "rear and right wall",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "FL30",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_StaHMidBCH_FrontLeft_-30.webp",
+     "shows": "left wall",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "SUP1",
+     "url": "https://wincixhtfgeyqqjqstpg.supabase.co/storage/v1/object/public/cms-media/import/4lhSDtxIzJLdI2YTQy5sTE/a7c49f59bfc6b2a5f410660e/Yaeltex_TURN_MIDI_Controller__1___1_.jpg",
+     "shows": "wood of a real unit",
+     "found_on": "https://musictech.net/products/yaeltex-turn-midi-controller/"
+    }
+   ],
+   "build": [
+    "Box 345 x 450 x 34.4 mm, all outer edges rounded with 5 mm.",
+    "Sink the pocket for the 2 mm panel into the top: rim 6.95 mm left and right, 6.6 mm rear, 7.3 mm front.",
+    "Hollow it out: walls about 14 mm, open below for the base plate.",
+    "Mill the opening for the connector plate through the right wall, y 30.3 to 139.9, corners 5 mm.",
+    "Wood texture along the walls, sharp change of the grain at the four corner joints."
+   ],
+   "unknown": ["wall thickness inside", "how the corners are joined"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "front_panel",
+   "name": "Front panel (printed cover plate)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 331.1, "c": "photo", "src": "TOP", "tol": 0.2, "how": "x 6.97 to 338.07"},
+    "d": {"v": 436.6, "c": "photo", "src": "TOP", "tol": 0.2, "how": "y 6.34 to 442.96"},
+    "h": {"v": 2.0, "c": "pub", "src": "SYSTEM", "how": "2 mm aluminium"}
+   },
+   "dims": {
+    "corner_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.5, "how": "the corners look sharp on the close-up"},
+    "hole_edge_screw": {"v": 4.4, "c": "photo", "src": "BARE", "tol": 0.5, "how": "clear holes for the eight edge screws; 3.9 and 4.5 measured"},
+    "hole_fader_screw": {"v": 3.0, "c": "photo", "src": "BARE", "tol": 0.2, "how": "for the fader boards"},
+    "hole_button_screw": {"v": 2.1, "c": "photo", "src": "BARE", "tol": 0.2, "how": "for the button boards"},
+    "hole_encoder": {"v": 7.15, "c": "photo", "src": "BARE", "tol": 0.15, "how": "for the threaded neck"},
+    "light_slot_w": {"v": 2.02, "c": "photo", "src": "BARE", "tol": 0.1, "how": "13 slots round every encoder"},
+    "light_slot_len": {"v": 3.76, "c": "photo", "src": "BARE", "tol": 0.1, "how": "with round ends"}
+   },
+   "look": {"type": "plate"},
+   "material": "aluminium, 2 mm, laser cut, anodised",
+   "colour": "#8e1a20",
+   "finish": "satin, printed edge to edge",
+   "detail": [
+    "Lies level with the wooden rim (within 0.3 mm), with a hairline of shadow all round.",
+    "All boards hang on this panel; it lifts off as one piece after eight Torx T10 screws.",
+    "White lines, scales and words are printed; the light slots, screw holes and openings are cut."
+   ],
+   "printed": "whole face: picture of the surface of Mars, dark brown-red at the rear, bright red at the front; see extra.artwork for the colours",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayFlat_Top.webp",
+     "shows": "outline, print, places",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "CU120",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayCU_BCV_120mm_CAM_01_BC_V_CU_120mm.webp",
+     "shows": "surface and edge",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "BARE",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/03_System/3-SYS-400_Front_Panel/3-SYS-400_Front_Panels3.jpg",
+     "shows": "bare panels with their holes",
+     "found_on": "https://yaeltex.com/product/spare-front-panel-large/"
+    },
+    {
+     "source": "REAL5",
+     "url": "https://cdm.link/app/uploads/2020/05/Turn-5-hardware-example.jpg",
+     "shows": "print on a real unit",
+     "found_on": "https://cdm.link/2020/05/yaeltex-v2-the-music-and-visual-controller-hardware-you-wanted-in-your-head/"
+    },
+    {"source": "PARTS", "url": "https://yaeltex.com/product-category/parts/", "shows": "2 mm anodised aluminium, big size, YTX-PNL-BIG"}
+   ],
+   "build": [
+    "Sheet 331.1 x 436.6 x 2 mm.",
+    "Cut the holes and slots listed in extra.panel_holes and the openings of the buttons and faders.",
+    "Paint the red artwork, then the three coloured fields, the lines and the words."
+   ],
+   "unknown": ["exact corner radius"],
+   "maker_part_no": "YTX-PNL-BIG",
+   "used_for": ["panel"]
+  },
+  {
+   "id": "base_plate",
+   "name": "Base plate",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 331.0, "c": "est", "src": null, "tol": 6, "how": "let into the wood like the front panel; no picture from below was found"},
+    "d": {"v": 436.6, "c": "est", "src": null, "tol": 6, "how": "let into the wood like the front panel"},
+    "h": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "looks like a thin board in the film"}
+   },
+   "look": {"type": "panel"},
+   "material": "white or natural board (est)",
+   "colour": "#d9d4c8",
+   "finish": "matt",
+   "detail": ["A plate of its own that closes the wooden frame from below: it can be seen in the maker's film."],
+   "references": [
+    {
+     "source": "F_EXP",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/03_System/3-SYS-500_KilomuxY3/3-SYS-300_Exploded_KMXV3.webm",
+     "shows": "white plate below the wooden frame",
+     "found_on": "https://yaeltex.com/system/"
+    },
+    {"source": "SYSTEM", "url": "https://yaeltex.com/system/", "shows": "film on the page of the system"}
+   ],
+   "build": ["Plain sheet, level with the underside of the wood.", "Four rubber feet."],
+   "unknown": ["size, thickness, screws and label: no picture from below exists online"],
+   "used_for": ["case.base"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 16.1, "c": "photo", "src": "SIDE0", "tol": 0.3, "how": "upper edge, 16.96 to 33.13 mm from the end"},
+    "h": {"v": 2.83, "c": "photo", "src": "SIDE0", "tol": 0.2, "how": "underside of the wood to the desk, rows 155.33 to 160.05"}
+   },
+   "dims": {"bottom_dia": {"v": 14.4, "c": "photo", "src": "SIDE0", "tol": 0.3, "how": "at the desk"}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [7.15, 0], [7.75, 0.5], [7.95, 1.2], [8.05, 2.83], [0, 2.83]], "base": "desk", "c": "photo", "src": "SIDE0", "tol": 0.3},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0d0d0d",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "SIDE0",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Live_15/Connector_Panel_Live15_LayFlatSide_Right%201-1.webp",
+     "shows": "width and height",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_Lay_Persp_90_right.webp",
+     "shows": "both feet of the right side",
+     "found_on": "https://yaeltex.com/product/turn/"
+    }
+   ],
+   "build": ["Revolve the profile."],
+   "used_for": ["case.foot_rear_left", "case.foot_front_left", "case.foot_rear_right", "case.foot_front_right"]
+  },
+  {
+   "id": "screw_panel",
+   "name": "Torx screw T10, black, round head",
+   "kind": "screw",
+   "count": 18,
+   "size": {
+    "dia": {"v": 5.6, "c": "photo", "src": "REAL5", "tol": 0.2, "how": "head"},
+    "h": {"v": 1.55, "c": "photo", "src": "SIDE0", "tol": 0.15, "how": "top of the head above the panel"}
+   },
+   "dims": {
+    "recess_dia": {"v": 2.8, "c": "photo", "src": "REAL5", "tol": 0.3, "how": "six-pointed recess"},
+    "hole": {"v": 3.0, "c": "photo", "src": "BARE", "tol": 0.2, "how": "fader boards; 4.4 at the edge of the panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel",
+    "c": "photo",
+    "src": "REAL5+SIDE0",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, 0], [2.8, 0], [2.8, 0.55], [2.62, 1.0], [2.15, 1.38], [1.5, 1.55], [0, 1.55]]},
+     {
+      "xy": [
+       [0.0, -1.4], [0.525, -0.909], [1.212, -0.7], [1.05, -0.0], [1.212, 0.7], [0.525, 0.909], [0.0, 1.4], [-0.525, 0.909], [-1.212, 0.7], [-1.05, 0.0], [-1.212, -0.7],
+       [-0.525, -0.909]
+      ],
+      "h": 2,
+      "at": [0, 0, 0.75],
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#17171a",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REAL5",
+     "url": "https://cdm.link/app/uploads/2020/05/Turn-5-hardware-example.jpg",
+     "shows": "head with its recess at the fader",
+     "found_on": "https://cdm.link/2020/05/yaeltex-v2-the-music-and-visual-controller-hardware-you-wanted-in-your-head/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayFlat_Top.webp",
+     "shows": "places",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {"source": "PARTS", "url": "https://yaeltex.com/product-category/parts/", "shows": "eight perimeter screws, Torx T10"}
+   ],
+   "build": ["Revolve the head.", "Cut a six-pointed recess, 0.8 mm deep."],
+   "used_for": [
+    "panel.screw_edge_1",
+    "panel.screw_edge_2",
+    "panel.screw_edge_3",
+    "panel.screw_edge_4",
+    "panel.screw_edge_5",
+    "panel.screw_edge_6",
+    "panel.screw_edge_7",
+    "panel.screw_edge_8",
+    "panel.screw_fader_1",
+    "panel.screw_fader_2",
+    "panel.screw_fader_3",
+    "panel.screw_fader_4",
+    "panel.screw_fader_5",
+    "panel.screw_fader_6",
+    "panel.screw_fader_7",
+    "panel.screw_fader_8",
+    "panel.screw_fader_9",
+    "panel.screw_fader_10"
+   ]
+  },
+  {
+   "id": "screw_board",
+   "name": "Small screw of the button boards, black",
+   "kind": "screw",
+   "count": 29,
+   "size": {
+    "dia": {"v": 3.9, "c": "photo", "src": "REAL5", "tol": 0.2, "how": "head"},
+    "h": {"v": 0.9, "c": "photo", "src": "SIDE", "tol": 0.15, "how": "top of the head above the panel"}
+   },
+   "dims": {"recess_dia": {"v": 1.6, "c": "photo", "src": "REAL5", "tol": 0.3, "how": "recess"}, "hole": {"v": 2.1, "c": "photo", "src": "BARE", "tol": 0.2, "how": "clear hole"}},
+   "profile": {
+    "kind": "solids",
+    "base": "panel",
+    "c": "photo",
+    "src": "REAL5+SIDE",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, 0], [1.95, 0], [1.95, 0.6], [1.75, 0.82], [1.4, 0.9], [0, 0.9]]},
+     {
+      "xy": [
+       [0.0, -0.8], [0.3, -0.52], [0.693, -0.4], [0.6, -0.0], [0.693, 0.4], [0.3, 0.52], [0.0, 0.8], [-0.3, 0.52], [-0.693, 0.4], [-0.6, 0.0], [-0.693, -0.4], [-0.3, -0.52]
+      ],
+      "h": 2,
+      "at": [0, 0, 0.35],
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#17171a",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REAL5",
+     "url": "https://cdm.link/app/uploads/2020/05/Turn-5-hardware-example.jpg",
+     "shows": "between the buttons",
+     "found_on": "https://cdm.link/2020/05/yaeltex-v2-the-music-and-visual-controller-hardware-you-wanted-in-your-head/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayFlat_Top.webp",
+     "shows": "places",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "F_RB82",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/03_System/3-SYS-300_Elements/3-SYS-300_Hw_Element_RB82.webm",
+     "shows": "five screws of a button board",
+     "found_on": "https://yaeltex.com/system/"
+    }
+   ],
+   "build": ["Revolve the flat head.", "Cut a small six-pointed recess."],
+   "used_for": [
+    "panel.screw_small_1",
+    "panel.screw_small_2",
+    "panel.screw_small_3",
+    "panel.screw_small_4",
+    "panel.screw_small_5",
+    "panel.screw_small_6",
+    "panel.screw_small_7",
+    "panel.screw_small_8",
+    "panel.screw_small_9",
+    "panel.screw_small_10",
+    "panel.screw_small_11",
+    "panel.screw_small_12",
+    "panel.screw_small_13",
+    "panel.screw_small_14",
+    "panel.screw_small_15",
+    "panel.screw_small_16",
+    "panel.screw_small_17",
+    "panel.screw_small_18",
+    "panel.screw_small_19",
+    "panel.screw_small_20",
+    "panel.screw_small_21",
+    "panel.screw_small_22",
+    "panel.screw_small_23",
+    "panel.screw_small_24",
+    "panel.screw_small_25",
+    "panel.screw_small_26",
+    "panel.screw_small_27",
+    "panel.screw_small_28",
+    "panel.screw_small_29"
+   ]
+  },
+  {
+   "id": "encoder_cap",
+   "name": "Encoder knob, turn and push",
+   "kind": "encoder",
+   "count": 32,
+   "size": {
+    "dia": {"v": 12.25, "c": "photo", "src": "SIDE0+CU120", "tol": 0.2, "how": "outside of the ribs"},
+    "h": {"v": 19.8, "c": "photo", "src": "SIDE0", "tol": 0.1, "how": "top above the panel"}
+   },
+   "dims": {
+    "opening_dia": {"v": 7.15, "c": "photo", "src": "BARE", "tol": 0.15, "how": "hole for the threaded neck"},
+    "skirt_gap": {"v": 3.9, "c": "photo", "src": "SIDE0", "tol": 0.15, "how": "lower edge above the panel"},
+    "groove_count": {"v": 12.0, "c": "photo", "src": "CU120+CU200", "tol": 0, "how": "grooves at 15, 45, 75 ... degrees"},
+    "groove_w": {"v": 0.65, "c": "photo", "src": "CU120", "tol": 0.2, "how": "about 6 degrees"},
+    "groove_depth": {"v": 0.35, "c": "photo", "src": "CU120", "tol": 0.15, "how": "from the rim of the top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel",
+    "c": "photo",
+    "src": "SIDE0+CU120",
+    "tol": 0.15,
+    "solids": [
+     {
+      "xy": [
+       [1.268, -5.987], [1.345, -5.611], [1.641, -5.532], [1.896, -5.819], [2.374, -5.641], [2.836, -5.423], [3.278, -5.168], [3.698, -4.876], [4.092, -4.551],
+       [3.97, -4.187], [4.187, -3.97], [4.551, -4.092], [4.876, -3.698], [5.168, -3.278], [5.423, -2.836], [5.641, -2.374], [5.819, -1.896], [5.532, -1.641], [5.611, -1.345],
+       [5.987, -1.268], [6.072, -0.764], [6.115, -0.255], [6.115, 0.255], [6.072, 0.764], [5.987, 1.268], [5.611, 1.345], [5.532, 1.641], [5.819, 1.896], [5.641, 2.374],
+       [5.423, 2.836], [5.168, 3.278], [4.876, 3.698], [4.551, 4.092], [4.187, 3.97], [3.97, 4.187], [4.092, 4.551], [3.698, 4.876], [3.278, 5.168], [2.836, 5.423],
+       [2.374, 5.641], [1.896, 5.819], [1.641, 5.532], [1.345, 5.611], [1.268, 5.987], [0.764, 6.072], [0.255, 6.115], [-0.255, 6.115], [-0.764, 6.072], [-1.268, 5.987],
+       [-1.345, 5.611], [-1.641, 5.532], [-1.896, 5.819], [-2.374, 5.641], [-2.836, 5.423], [-3.278, 5.168], [-3.698, 4.876], [-4.092, 4.551], [-3.97, 4.187], [-4.187, 3.97],
+       [-4.551, 4.092], [-4.876, 3.698], [-5.168, 3.278], [-5.423, 2.836], [-5.641, 2.374], [-5.819, 1.896], [-5.532, 1.641], [-5.611, 1.345], [-5.987, 1.268],
+       [-6.072, 0.764], [-6.115, 0.255], [-6.115, -0.255], [-6.072, -0.764], [-5.987, -1.268], [-5.611, -1.345], [-5.532, -1.641], [-5.819, -1.896], [-5.641, -2.374],
+       [-5.423, -2.836], [-5.168, -3.278], [-4.876, -3.698], [-4.551, -4.092], [-4.187, -3.97], [-3.97, -4.187], [-4.092, -4.551], [-3.698, -4.876], [-3.278, -5.168],
+       [-2.836, -5.423], [-2.374, -5.641], [-1.896, -5.819], [-1.641, -5.532], [-1.345, -5.611], [-1.268, -5.987], [-0.764, -6.072], [-0.255, -6.115], [0.255, -6.115],
+       [0.764, -6.072]
+      ],
+      "h": 14.9,
+      "at": [0, 0, 3.9]
+     },
+     {"rz": [[0, 18.8], [6.1, 18.8], [6.0, 19.25], [5.65, 19.6], [5.0, 19.75], [2.5, 19.8], [0, 19.8]], "colour": "#46474a"}
+    ]
+   },
+   "look": {"type": "encoder", "style": "fluted rubber no_pointer", "cap_color": "#3b3b3d", "body_color": "#141416", "ribs": 12},
+   "material": "plastic with a soft-touch skin",
+   "colour": "#141416",
+   "finish": "side satin black with 12 fine grooves, top matt dark grey, slightly domed",
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": null,
+    "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual travel of an encoder with push"},
+    "detents": {"v": 24.0, "c": "est", "src": null, "tol": 6, "how": "usual for this kind of encoder; the maker only says it clicks"}
+   },
+   "mount": "push fit on a D-shaft of 6 mm",
+   "references": [
+    {
+     "source": "CU120",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayCU_BCV_120mm_CAM_01_BC_V_CU_120mm.webp",
+     "shows": "shape and grooves",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "SIDE0",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Live_15/Connector_Panel_Live15_LayFlatSide_Right%201-1.webp",
+     "shows": "side outline",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "MA2",
+     "url": "https://www.musicarms.net/wp-content/uploads/2026/02/Yaeltex-Turn_02.jpg",
+     "shows": "real knobs",
+     "found_on": "https://www.musicarms.net/?p=536836"
+    },
+    {
+     "source": "F_ENC",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/03_System/3-SYS-300_Elements/3-SYS-300_Hw_Element_ENC41V.webm",
+     "shows": "on its board",
+     "found_on": "https://yaeltex.com/system/"
+    }
+   ],
+   "build": ["Extrude the round outline with 12 grooves from 3.9 to 18.8 mm.", "Close it with the rounded top."],
+   "unknown": ["shaft bore"],
+   "used_for": [
+    "enc_1_1",
+    "enc_1_2",
+    "enc_1_3",
+    "enc_1_4",
+    "enc_1_5",
+    "enc_1_6",
+    "enc_1_7",
+    "enc_1_8",
+    "enc_2_1",
+    "enc_2_2",
+    "enc_2_3",
+    "enc_2_4",
+    "enc_2_5",
+    "enc_2_6",
+    "enc_2_7",
+    "enc_2_8",
+    "enc_3_1",
+    "enc_3_2",
+    "enc_3_3",
+    "enc_3_4",
+    "enc_3_5",
+    "enc_3_6",
+    "enc_3_7",
+    "enc_3_8",
+    "enc_4_1",
+    "enc_4_2",
+    "enc_4_3",
+    "enc_4_4",
+    "enc_4_5",
+    "enc_4_6",
+    "enc_4_7",
+    "enc_4_8"
+   ]
+  },
+  {
+   "id": "encoder_nut",
+   "name": "Nut, washer and shaft of the encoder",
+   "kind": "ring",
+   "count": 32,
+   "size": {
+    "dia": {"v": 11.4, "c": "photo", "src": "SIDE0+CU120", "tol": 0.5, "how": "across the washer"},
+    "h": {"v": 4.4, "c": "photo", "src": "SIDE0", "tol": 0.3, "how": "shaft up to the knob"}
+   },
+   "dims": {
+    "nut_across_flats": {"v": 10.0, "c": "photo", "src": "SIDE0", "tol": 0.3, "how": "5.0 to each side"},
+    "nut_h": {"v": 2.1, "c": "photo", "src": "SIDE0", "tol": 0.15, "how": "top above the panel"},
+    "neck_dia": {"v": 6.9, "c": "photo", "src": "SIDE0", "tol": 0.3, "how": "threaded neck above the nut"},
+    "shaft_dia": {"v": 4.4, "c": "photo", "src": "SIDE0", "tol": 0.4, "how": "seen between neck and knob"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel",
+    "c": "photo",
+    "src": "SIDE0+CU120",
+    "tol": 0.3,
+    "solids": [
+     {"cyl": [11.4, 0.4]},
+     {"xy": [[2.885, -4.997], [5.77, -0.0], [2.885, 4.997], [-2.885, 4.997], [-5.77, 0.0], [-2.885, -4.997]], "h": 1.7, "at": [0, 0, 0.4], "round": 0.25},
+     {"cyl": [6.9, 2.9]},
+     {"cyl": [4.4, 5.0]}
+    ]
+   },
+   "look": {"type": "ring"},
+   "material": "steel, nickel plated",
+   "colour": "#c9cbce",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "CU120",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayCU_BCV_120mm_CAM_01_BC_V_CU_120mm.webp",
+     "shows": "bright nut under every knob",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "SIDE0",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Live_15/Connector_Panel_Live15_LayFlatSide_Right%201-1.webp",
+     "shows": "outline between knob and panel",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {"source": "PARTS", "url": "https://yaeltex.com/product-category/parts/", "shows": "nuts and washers, undone with a printed hex key"}
+   ],
+   "build": ["Washer, hexagon nut, neck and shaft on one axis."],
+   "used_for": [
+    "enc_1_1.nut",
+    "enc_1_2.nut",
+    "enc_1_3.nut",
+    "enc_1_4.nut",
+    "enc_1_5.nut",
+    "enc_1_6.nut",
+    "enc_1_7.nut",
+    "enc_1_8.nut",
+    "enc_2_1.nut",
+    "enc_2_2.nut",
+    "enc_2_3.nut",
+    "enc_2_4.nut",
+    "enc_2_5.nut",
+    "enc_2_6.nut",
+    "enc_2_7.nut",
+    "enc_2_8.nut",
+    "enc_3_1.nut",
+    "enc_3_2.nut",
+    "enc_3_3.nut",
+    "enc_3_4.nut",
+    "enc_3_5.nut",
+    "enc_3_6.nut",
+    "enc_3_7.nut",
+    "enc_3_8.nut",
+    "enc_4_1.nut",
+    "enc_4_2.nut",
+    "enc_4_3.nut",
+    "enc_4_4.nut",
+    "enc_4_5.nut",
+    "enc_4_6.nut",
+    "enc_4_7.nut",
+    "enc_4_8.nut"
+   ]
+  },
+  {
+   "id": "encoder_light",
+   "name": "Light ring of the encoder (rubber light pipe: 13 dots and 1 bar)",
+   "kind": "light",
+   "count": 32,
+   "size": {
+    "dia": {"v": 28.2, "c": "photo", "src": "CU120", "tol": 0.2, "how": "outer edge of the dots"},
+    "h": {"v": 0.42, "c": "photo", "src": "SIDE0", "tol": 0.15, "how": "stands above the panel"}
+   },
+   "dims": {
+    "dot_count": {"v": 13.0, "c": "photo", "src": "TOP", "tol": 0, "how": "counted"},
+    "dot_pitch_deg": {"v": 22.5, "c": "photo", "src": "CU120", "tol": 0.2, "how": "from -135 to 135 degrees, 0 = toward the rear"},
+    "dot_r0": {"v": 9.95, "c": "photo", "src": "CU120", "tol": 0.1, "how": "inner end"},
+    "dot_r1": {"v": 14.1, "c": "photo", "src": "CU120", "tol": 0.1, "how": "outer end"},
+    "dot_w": {"v": 2.3, "c": "photo", "src": "CU120", "tol": 0.15, "how": "width, round ends; 2.02 in the bare panel"},
+    "bar_r0": {"v": 9.75, "c": "photo", "src": "CU120", "tol": 0.1, "how": "inner edge"},
+    "bar_r1": {"v": 14.15, "c": "photo", "src": "CU120", "tol": 0.1, "how": "outer edge"},
+    "bar_half_deg": {"v": 27.0, "c": "photo", "src": "CU120", "tol": 0.7, "how": "each side of the middle at the front"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel",
+    "c": "photo",
+    "src": "CU120",
+    "tol": 0.15,
+    "solids": [
+     {
+      "xy": [
+       [-9.97, 8.344], [-10.268, 8.859], [-10.268, 9.455], [-9.97, 9.97], [-9.455, 10.268], [-8.859, 10.268], [-8.344, 9.97], [-7.036, 8.662], [-6.738, 8.147],
+       [-6.738, 7.551], [-7.036, 7.036], [-7.551, 6.738], [-8.147, 6.738], [-8.662, 7.036]
+      ],
+      "h": 0.42
+     },
+     {
+      "xy": [
+       [-12.404, 3.893], [-12.877, 4.256], [-13.104, 4.806], [-13.027, 5.396], [-12.664, 5.868], [-12.114, 6.096], [-11.524, 6.018], [-9.815, 5.31], [-9.343, 4.948],
+       [-9.115, 4.398], [-9.193, 3.808], [-9.555, 3.335], [-10.105, 3.108], [-10.695, 3.185]
+      ],
+      "h": 0.42
+     },
+     {
+      "xy": [
+       [-12.95, -1.15], [-13.525, -0.996], [-13.946, -0.575], [-14.1, -0.0], [-13.946, 0.575], [-13.525, 0.996], [-12.95, 1.15], [-11.1, 1.15], [-10.525, 0.996],
+       [-10.104, 0.575], [-9.95, -0.0], [-10.104, -0.575], [-10.525, -0.996], [-11.1, -1.15]
+      ],
+      "h": 0.42
+     },
+     {
+      "xy": [
+       [-11.524, -6.018], [-12.114, -6.096], [-12.664, -5.868], [-13.027, -5.396], [-13.104, -4.806], [-12.877, -4.256], [-12.404, -3.893], [-10.695, -3.185],
+       [-10.105, -3.108], [-9.555, -3.335], [-9.193, -3.808], [-9.115, -4.398], [-9.343, -4.948], [-9.815, -5.31]
+      ],
+      "h": 0.42
+     },
+     {
+      "xy": [
+       [-8.344, -9.97], [-8.859, -10.268], [-9.455, -10.268], [-9.97, -9.97], [-10.268, -9.455], [-10.268, -8.859], [-9.97, -8.344], [-8.662, -7.036], [-8.147, -6.738],
+       [-7.551, -6.738], [-7.036, -7.036], [-6.738, -7.551], [-6.738, -8.147], [-7.036, -8.662]
+      ],
+      "h": 0.42
+     },
+     {
+      "xy": [
+       [-3.893, -12.404], [-4.256, -12.877], [-4.806, -13.104], [-5.396, -13.027], [-5.868, -12.664], [-6.096, -12.114], [-6.018, -11.524], [-5.31, -9.815], [-4.948, -9.343],
+       [-4.398, -9.115], [-3.808, -9.193], [-3.335, -9.555], [-3.108, -10.105], [-3.185, -10.695]
+      ],
+      "h": 0.42
+     },
+     {
+      "xy": [
+       [1.15, -12.95], [0.996, -13.525], [0.575, -13.946], [0.0, -14.1], [-0.575, -13.946], [-0.996, -13.525], [-1.15, -12.95], [-1.15, -11.1], [-0.996, -10.525],
+       [-0.575, -10.104], [-0.0, -9.95], [0.575, -10.104], [0.996, -10.525], [1.15, -11.1]
+      ],
+      "h": 0.42
+     },
+     {
+      "xy": [
+       [6.018, -11.524], [6.096, -12.114], [5.868, -12.664], [5.396, -13.027], [4.806, -13.104], [4.256, -12.877], [3.893, -12.404], [3.185, -10.695], [3.108, -10.105],
+       [3.335, -9.555], [3.808, -9.193], [4.398, -9.115], [4.948, -9.343], [5.31, -9.815]
+      ],
+      "h": 0.42
+     },
+     {
+      "xy": [
+       [9.97, -8.344], [10.268, -8.859], [10.268, -9.455], [9.97, -9.97], [9.455, -10.268], [8.859, -10.268], [8.344, -9.97], [7.036, -8.662], [6.738, -8.147],
+       [6.738, -7.551], [7.036, -7.036], [7.551, -6.738], [8.147, -6.738], [8.662, -7.036]
+      ],
+      "h": 0.42
+     },
+     {
+      "xy": [
+       [12.404, -3.893], [12.877, -4.256], [13.104, -4.806], [13.027, -5.396], [12.664, -5.868], [12.114, -6.096], [11.524, -6.018], [9.815, -5.31], [9.343, -4.948],
+       [9.115, -4.398], [9.193, -3.808], [9.555, -3.335], [10.105, -3.108], [10.695, -3.185]
+      ],
+      "h": 0.42
+     },
+     {
+      "xy": [
+       [12.95, 1.15], [13.525, 0.996], [13.946, 0.575], [14.1, -0.0], [13.946, -0.575], [13.525, -0.996], [12.95, -1.15], [11.1, -1.15], [10.525, -0.996], [10.104, -0.575],
+       [9.95, -0.0], [10.104, 0.575], [10.525, 0.996], [11.1, 1.15]
+      ],
+      "h": 0.42
+     },
+     {
+      "xy": [
+       [11.524, 6.018], [12.114, 6.096], [12.664, 5.868], [13.027, 5.396], [13.104, 4.806], [12.877, 4.256], [12.404, 3.893], [10.695, 3.185], [10.105, 3.108],
+       [9.555, 3.335], [9.193, 3.808], [9.115, 4.398], [9.343, 4.948], [9.815, 5.31]
+      ],
+      "h": 0.42
+     },
+     {
+      "xy": [
+       [8.344, 9.97], [8.859, 10.268], [9.455, 10.268], [9.97, 9.97], [10.268, 9.455], [10.268, 8.859], [9.97, 8.344], [8.662, 7.036], [8.147, 6.738], [7.551, 6.738],
+       [7.036, 7.036], [6.738, 7.551], [6.738, 8.147], [7.036, 8.662]
+      ],
+      "h": 0.42
+     },
+     {
+      "xy": [
+       [6.424, 12.608], [5.209, 13.156], [3.948, 13.588], [2.651, 13.899], [1.332, 14.087], [0.0, 14.15], [-1.332, 14.087], [-2.651, 13.899], [-3.948, 13.588],
+       [-5.209, 13.156], [-6.424, 12.608], [-4.426, 8.687], [-3.589, 9.065], [-2.72, 9.363], [-1.827, 9.577], [-0.918, 9.707], [0.0, 9.75], [0.918, 9.707], [1.827, 9.577],
+       [2.72, 9.363], [3.589, 9.065], [4.426, 8.687]
+      ],
+      "h": 0.42,
+      "round": 0.3
+     }
+    ]
+   },
+   "look": {"type": "led_ring", "style": "dots with a wide bar at the front"},
+   "material": "silicone rubber, milky",
+   "colour": "#ecedee",
+   "finish": "matt, glows evenly",
+   "light": {"colour": "#ecedee", "where": "each dot by itself and the bar, any RGB colour; the bar belongs to the push switch"},
+   "references": [
+    {
+     "source": "CU120",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayCU_BCV_120mm_CAM_01_BC_V_CU_120mm.webp",
+     "shows": "shape",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "BARE",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/03_System/3-SYS-400_Front_Panel/3-SYS-400_Front_Panels3.jpg",
+     "shows": "the slots without the rubber",
+     "found_on": "https://yaeltex.com/product/spare-front-panel-large/"
+    },
+    {
+     "source": "REAL4",
+     "url": "https://cdm.link/app/uploads/2020/05/Turn-4-hardware-example.jpg",
+     "shows": "lit",
+     "found_on": "https://cdm.link/2020/05/yaeltex-v2-the-music-and-visual-controller-hardware-you-wanted-in-your-head/"
+    },
+    {
+     "source": "MA2",
+     "url": "https://www.musicarms.net/wp-content/uploads/2026/02/Yaeltex-Turn_02.jpg",
+     "shows": "lit, real unit",
+     "found_on": "https://www.musicarms.net/?p=536836"
+    },
+    {"source": "PARTS", "url": "https://yaeltex.com/product-category/parts/", "shows": "rubber light pipe sits flat in its bezel"}
+   ],
+   "build": ["13 round-ended dots on a circle, one every 22.5 degrees, none at the front.", "One bar from 153 to 207 degrees at the front.", "Slight glow, colour by state."],
+   "used_for": [
+    "enc_1_1.light",
+    "enc_1_2.light",
+    "enc_1_3.light",
+    "enc_1_4.light",
+    "enc_1_5.light",
+    "enc_1_6.light",
+    "enc_1_7.light",
+    "enc_1_8.light",
+    "enc_2_1.light",
+    "enc_2_2.light",
+    "enc_2_3.light",
+    "enc_2_4.light",
+    "enc_2_5.light",
+    "enc_2_6.light",
+    "enc_2_7.light",
+    "enc_2_8.light",
+    "enc_3_1.light",
+    "enc_3_2.light",
+    "enc_3_3.light",
+    "enc_3_4.light",
+    "enc_3_5.light",
+    "enc_3_6.light",
+    "enc_3_7.light",
+    "enc_3_8.light",
+    "enc_4_1.light",
+    "enc_4_2.light",
+    "enc_4_3.light",
+    "enc_4_4.light",
+    "enc_4_5.light",
+    "enc_4_6.light",
+    "enc_4_7.light",
+    "enc_4_8.light"
+   ]
+  },
+  {
+   "id": "pot_knob",
+   "name": "Potentiometer knob, black aluminium",
+   "kind": "knob",
+   "count": 35,
+   "size": {
+    "dia": {"v": 15.2, "c": "photo", "src": "REAL5", "tol": 0.25, "how": "over the ribs"},
+    "h": {"v": 19.5, "c": "photo", "src": "REAL5+SIDE", "tol": 0.35, "how": "19.1 to 19.5 on the real unit, 19.77 in the maker's side view"},
+    "top_dia": {"v": 13.7, "c": "photo", "src": "REAL5", "tol": 0.25, "how": "dark top inside the bright line"}
+   },
+   "dims": {
+    "opening_dia": {"v": 7.15, "c": "est", "src": null, "tol": 0.5, "how": "same neck as the encoder"},
+    "lower_edge": {"v": 3.0, "c": "photo", "src": "REAL5+SIDE", "tol": 0.2, "how": "above the panel"},
+    "foot_dia": {"v": 14.4, "c": "photo", "src": "REAL5", "tol": 0.25, "how": "plain foot from 3.0 to 6.0"},
+    "ribs_from": {"v": 6.0, "c": "photo", "src": "REAL5", "tol": 0.3, "how": "ribs start"},
+    "ribs_to": {"v": 17.2, "c": "photo", "src": "REAL5", "tol": 0.3, "how": "ribs end"},
+    "groove_count": {"v": 16.0, "c": "photo", "src": "REAL5", "tol": 1, "how": "one every 22 degrees on the unrolled side"},
+    "groove_w": {"v": 0.6, "c": "photo", "src": "REAL5", "tol": 0.2, "how": "narrow dark grooves between broad ribs"},
+    "ring_h": {"v": 0.35, "c": "photo", "src": "REAL5", "tol": 0.15, "how": "bright cut line round the top"},
+    "pointer_w": {"v": 0.8, "c": "photo", "src": "REAL5", "tol": 0.15, "how": "white groove"},
+    "pointer_len": {"v": 3.6, "c": "photo", "src": "REAL5", "tol": 0.4, "how": "from the rim inward"},
+    "dia_in_maker_render": {"v": 14.64, "c": "photo", "src": "SIDE", "tol": 0.1, "how": "a little thinner than the real one"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel",
+    "c": "photo",
+    "src": "REAL5",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 3.0], [7.2, 3.0], [7.2, 6.0], [0, 6.0]]},
+     {"rz": [[7.15, 3.0], [7.23, 3.0], [7.23, 3.3], [7.15, 3.3], [7.15, 3.0]], "colour": "#d5d3d0", "metal": true},
+     {
+      "xy": [
+       [1.187, -7.507], [1.274, -7.137], [1.554, -7.081], [1.776, -7.39], [2.236, -7.264], [2.687, -7.109], [3.127, -6.927], [3.555, -6.717], [3.97, -6.481], [3.908, -6.106],
+       [4.146, -5.947], [4.468, -6.148], [4.845, -5.855], [5.203, -5.54], [5.54, -5.203], [5.855, -4.845], [6.148, -4.468], [5.947, -4.146], [6.106, -3.908], [6.481, -3.97],
+       [6.717, -3.555], [6.927, -3.127], [7.109, -2.687], [7.264, -2.236], [7.39, -1.776], [7.081, -1.554], [7.137, -1.274], [7.507, -1.187], [7.566, -0.714],
+       [7.596, -0.238], [7.596, 0.238], [7.566, 0.714], [7.507, 1.187], [7.137, 1.274], [7.081, 1.554], [7.39, 1.776], [7.264, 2.236], [7.109, 2.687], [6.927, 3.127],
+       [6.717, 3.555], [6.481, 3.97], [6.106, 3.908], [5.947, 4.146], [6.148, 4.468], [5.855, 4.845], [5.54, 5.203], [5.203, 5.54], [4.845, 5.855], [4.468, 6.148],
+       [4.146, 5.947], [3.908, 6.106], [3.97, 6.481], [3.555, 6.717], [3.127, 6.927], [2.687, 7.109], [2.236, 7.264], [1.776, 7.39], [1.554, 7.081], [1.274, 7.137],
+       [1.187, 7.507], [0.714, 7.566], [0.238, 7.596], [-0.238, 7.596], [-0.714, 7.566], [-1.187, 7.507], [-1.274, 7.137], [-1.554, 7.081], [-1.776, 7.39], [-2.236, 7.264],
+       [-2.687, 7.109], [-3.127, 6.927], [-3.555, 6.717], [-3.97, 6.481], [-3.908, 6.106], [-4.146, 5.947], [-4.468, 6.148], [-4.845, 5.855], [-5.203, 5.54], [-5.54, 5.203],
+       [-5.855, 4.845], [-6.148, 4.468], [-5.947, 4.146], [-6.106, 3.908], [-6.481, 3.97], [-6.717, 3.555], [-6.927, 3.127], [-7.109, 2.687], [-7.264, 2.236], [-7.39, 1.776],
+       [-7.081, 1.554], [-7.137, 1.274], [-7.507, 1.187], [-7.566, 0.714], [-7.596, 0.238], [-7.596, -0.238], [-7.566, -0.714], [-7.507, -1.187], [-7.137, -1.274],
+       [-7.081, -1.554], [-7.39, -1.776], [-7.264, -2.236], [-7.109, -2.687], [-6.927, -3.127], [-6.717, -3.555], [-6.481, -3.97], [-6.106, -3.908], [-5.947, -4.146],
+       [-6.148, -4.468], [-5.855, -4.845], [-5.54, -5.203], [-5.203, -5.54], [-4.845, -5.855], [-4.468, -6.148], [-4.146, -5.947], [-3.908, -6.106], [-3.97, -6.481],
+       [-3.555, -6.717], [-3.127, -6.927], [-2.687, -7.109], [-2.236, -7.264], [-1.776, -7.39], [-1.554, -7.081], [-1.274, -7.137], [-1.187, -7.507], [-0.714, -7.566],
+       [-0.238, -7.596], [0.238, -7.596], [0.714, -7.566]
+      ],
+      "h": 11.2,
+      "at": [0, 0, 6.0]
+     },
+     {"rz": [[0, 17.2], [7.4, 17.2], [7.4, 18.95], [0, 18.95]]},
+     {"rz": [[7.38, 17.2], [7.42, 17.2], [7.42, 17.35], [7.38, 17.35], [7.38, 17.2]], "colour": "#8c8a90", "metal": true},
+     {"rz": [[6.85, 19.2], [7.4, 18.95], [7.18, 19.25], [6.85, 19.5], [6.85, 19.2]], "colour": "#e2e0dc", "metal": true},
+     {"rz": [[0, 18.9], [6.85, 18.9], [6.85, 19.48], [0, 19.48]]},
+     {"box": [0.8, 3.6, 0.06], "at": [0, -5.25, 19.46], "r": 0.35, "colour": "#f2f2f0"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted metal", "cap_color": "#1b1b1f", "body_color": "#141418", "ring_color": "#d5d3d0", "ribs": 16},
+   "material": "aluminium, black anodised",
+   "colour": "#141418",
+   "finish": "satin black side, fine circular lathe marks on the top, bright line where the edge is cut",
+   "detail": ["The maker's current pictures show the same knob 14.6 mm thick.", "White pointer groove on the top, from the bright line inward; it does not run down the side."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 5, "how": "scale from -150 to 150 degrees"}},
+   "mount": "push fit on the shaft",
+   "references": [
+    {
+     "source": "REAL5",
+     "url": "https://cdm.link/app/uploads/2020/05/Turn-5-hardware-example.jpg",
+     "shows": "real knobs beside the buttons",
+     "found_on": "https://cdm.link/2020/05/yaeltex-v2-the-music-and-visual-controller-hardware-you-wanted-in-your-head/"
+    },
+    {
+     "source": "CU120",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayCU_BCV_120mm_CAM_01_BC_V_CU_120mm.webp",
+     "shows": "maker close-up",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "REAL4",
+     "url": "https://cdm.link/app/uploads/2020/05/Turn-4-hardware-example.jpg",
+     "shows": "rows of real knobs",
+     "found_on": "https://cdm.link/2020/05/yaeltex-v2-the-music-and-visual-controller-hardware-you-wanted-in-your-head/"
+    },
+    {
+     "source": "F_POT",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/03_System/3-SYS-300_Elements/3-SYS-300_Hw_Element_P41.webm",
+     "shows": "on its board",
+     "found_on": "https://yaeltex.com/system/"
+    }
+   ],
+   "build": [
+    "Revolve foot, band and top.",
+    "Extrude the ribbed part with 16 narrow grooves from 6.0 to 17.2 mm.",
+    "Add the bright line at the top edge and at the foot.",
+    "Add the white pointer."
+   ],
+   "unknown": ["shaft bore"],
+   "used_for": [
+    "pot_1_1",
+    "pot_1_2",
+    "pot_1_3",
+    "pot_1_4",
+    "pot_1_5",
+    "pot_1_6",
+    "pot_1_7",
+    "pot_1_8",
+    "pot_2_1",
+    "pot_2_2",
+    "pot_2_3",
+    "pot_2_4",
+    "pot_2_5",
+    "pot_2_6",
+    "pot_2_7",
+    "pot_2_8",
+    "pot_3_1",
+    "pot_3_2",
+    "pot_3_3",
+    "pot_3_4",
+    "pot_3_5",
+    "pot_3_6",
+    "pot_3_7",
+    "pot_3_8",
+    "pot_4_1",
+    "pot_4_2",
+    "pot_4_3",
+    "pot_4_4",
+    "pot_4_5",
+    "pot_4_6",
+    "pot_4_7",
+    "pot_4_8",
+    "tempo",
+    "crossfade",
+    "cue"
+   ]
+  },
+  {
+   "id": "pot_knob_master",
+   "name": "Master knob, black aluminium, large",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 20.7, "c": "photo", "src": "REAL5", "tol": 0.25, "how": "over the ribs"},
+    "h": {"v": 19.5, "c": "photo", "src": "REAL5+SIDE", "tol": 0.35, "how": "19.1 to 19.5 on the real unit, 19.77 in the maker's side view"},
+    "top_dia": {"v": 19.2, "c": "photo", "src": "REAL5", "tol": 0.25, "how": "dark top inside the bright line"}
+   },
+   "dims": {
+    "opening_dia": {"v": 7.15, "c": "est", "src": null, "tol": 0.5, "how": "same neck as the encoder"},
+    "lower_edge": {"v": 3.0, "c": "photo", "src": "REAL5+SIDE", "tol": 0.2, "how": "above the panel"},
+    "foot_dia": {"v": 19.9, "c": "photo", "src": "REAL5", "tol": 0.25, "how": "plain foot from 3.0 to 6.0"},
+    "ribs_from": {"v": 6.0, "c": "photo", "src": "REAL5", "tol": 0.3, "how": "ribs start"},
+    "ribs_to": {"v": 17.2, "c": "photo", "src": "REAL5", "tol": 0.3, "how": "ribs end"},
+    "groove_count": {"v": 22.0, "c": "photo", "src": "REAL5", "tol": 1, "how": "one every 16.5 degrees on the unrolled side"},
+    "groove_w": {"v": 0.6, "c": "photo", "src": "REAL5", "tol": 0.2, "how": "narrow dark grooves between broad ribs"},
+    "ring_h": {"v": 0.35, "c": "photo", "src": "REAL5", "tol": 0.15, "how": "bright cut line round the top"},
+    "pointer_w": {"v": 0.8, "c": "photo", "src": "REAL5", "tol": 0.15, "how": "white groove"},
+    "pointer_len": {"v": 4.8, "c": "photo", "src": "REAL5", "tol": 0.4, "how": "from the rim inward"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel",
+    "c": "photo",
+    "src": "REAL5",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 3.0], [9.95, 3.0], [9.95, 6.0], [0, 6.0]]},
+     {"rz": [[9.9, 3.0], [9.98, 3.0], [9.98, 3.3], [9.9, 3.3], [9.9, 3.0]], "colour": "#d5d3d0", "metal": true},
+     {
+      "xy": [
+       [1.175, -10.283], [1.28, -9.918], [1.566, -9.877], [1.769, -10.198], [2.232, -10.107], [2.689, -9.995], [3.141, -9.862], [3.587, -9.709], [4.025, -9.535],
+       [4.022, -9.156], [4.286, -9.035], [4.571, -9.286], [4.988, -9.069], [5.396, -8.832], [5.792, -8.577], [6.177, -8.305], [6.548, -8.015], [6.438, -7.652],
+       [6.657, -7.462], [7.002, -7.622], [7.341, -7.296], [7.666, -6.954], [7.974, -6.598], [8.266, -6.228], [8.541, -5.846], [8.333, -5.528], [8.49, -5.284],
+       [8.865, -5.341], [9.099, -4.932], [9.314, -4.513], [9.51, -4.084], [9.686, -3.647], [9.842, -3.203], [9.553, -2.956], [9.635, -2.678], [10.011, -2.627],
+       [10.12, -2.169], [10.208, -1.706], [10.276, -1.239], [10.321, -0.77], [10.346, -0.3], [9.999, -0.145], [9.999, 0.145], [10.346, 0.3], [10.321, 0.77], [10.276, 1.239],
+       [10.208, 1.706], [10.12, 2.169], [10.011, 2.627], [9.635, 2.678], [9.553, 2.956], [9.842, 3.203], [9.686, 3.647], [9.51, 4.084], [9.314, 4.513], [9.099, 4.932],
+       [8.865, 5.341], [8.49, 5.284], [8.333, 5.528], [8.541, 5.846], [8.266, 6.228], [7.974, 6.598], [7.666, 6.954], [7.341, 7.296], [7.002, 7.622], [6.657, 7.462],
+       [6.438, 7.652], [6.548, 8.015], [6.177, 8.305], [5.792, 8.577], [5.396, 8.832], [4.988, 9.069], [4.571, 9.286], [4.286, 9.035], [4.022, 9.156], [4.025, 9.535],
+       [3.587, 9.709], [3.141, 9.862], [2.689, 9.995], [2.232, 10.107], [1.769, 10.198], [1.566, 9.877], [1.28, 9.918], [1.175, 10.283], [0.706, 10.326], [0.236, 10.347],
+       [-0.236, 10.347], [-0.706, 10.326], [-1.175, 10.283], [-1.28, 9.918], [-1.566, 9.877], [-1.769, 10.198], [-2.232, 10.107], [-2.689, 9.995], [-3.141, 9.862],
+       [-3.587, 9.709], [-4.025, 9.535], [-4.022, 9.156], [-4.286, 9.035], [-4.571, 9.286], [-4.988, 9.069], [-5.396, 8.832], [-5.792, 8.577], [-6.177, 8.305],
+       [-6.548, 8.015], [-6.438, 7.652], [-6.657, 7.462], [-7.002, 7.622], [-7.341, 7.296], [-7.666, 6.954], [-7.974, 6.598], [-8.266, 6.228], [-8.541, 5.846],
+       [-8.333, 5.528], [-8.49, 5.284], [-8.865, 5.341], [-9.099, 4.932], [-9.314, 4.513], [-9.51, 4.084], [-9.686, 3.647], [-9.842, 3.203], [-9.553, 2.956], [-9.635, 2.678],
+       [-10.011, 2.627], [-10.12, 2.169], [-10.208, 1.706], [-10.276, 1.239], [-10.321, 0.77], [-10.346, 0.3], [-9.999, 0.145], [-9.999, -0.145], [-10.346, -0.3],
+       [-10.321, -0.77], [-10.276, -1.239], [-10.208, -1.706], [-10.12, -2.169], [-10.011, -2.627], [-9.635, -2.678], [-9.553, -2.956], [-9.842, -3.203], [-9.686, -3.647],
+       [-9.51, -4.084], [-9.314, -4.513], [-9.099, -4.932], [-8.865, -5.341], [-8.49, -5.284], [-8.333, -5.528], [-8.541, -5.846], [-8.266, -6.228], [-7.974, -6.598],
+       [-7.666, -6.954], [-7.341, -7.296], [-7.002, -7.622], [-6.657, -7.462], [-6.438, -7.652], [-6.548, -8.015], [-6.177, -8.305], [-5.792, -8.577], [-5.396, -8.832],
+       [-4.988, -9.069], [-4.571, -9.286], [-4.286, -9.035], [-4.022, -9.156], [-4.025, -9.535], [-3.587, -9.709], [-3.141, -9.862], [-2.689, -9.995], [-2.232, -10.107],
+       [-1.769, -10.198], [-1.566, -9.877], [-1.28, -9.918], [-1.175, -10.283], [-0.706, -10.326], [-0.236, -10.347], [0.236, -10.347], [0.706, -10.326]
+      ],
+      "h": 11.2,
+      "at": [0, 0, 6.0]
+     },
+     {"rz": [[0, 17.2], [10.15, 17.2], [10.15, 18.95], [0, 18.95]]},
+     {"rz": [[10.13, 17.2], [10.17, 17.2], [10.17, 17.35], [10.13, 17.35], [10.13, 17.2]], "colour": "#8c8a90", "metal": true},
+     {"rz": [[9.6, 19.2], [10.15, 18.95], [9.93, 19.25], [9.6, 19.5], [9.6, 19.2]], "colour": "#e2e0dc", "metal": true},
+     {"rz": [[0, 18.9], [9.6, 18.9], [9.6, 19.48], [0, 19.48]]},
+     {"box": [0.8, 4.8, 0.06], "at": [0, -7.42, 19.46], "r": 0.35, "colour": "#f2f2f0"}
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted metal", "cap_color": "#1b1b1f", "body_color": "#141418", "ring_color": "#d5d3d0", "ribs": 22},
+   "material": "aluminium, black anodised",
+   "colour": "#141418",
+   "finish": "satin black side, fine circular lathe marks on the top, bright line where the edge is cut",
+   "detail": [
+    "Real units carry this larger knob at MASTER, and the printed scale there is larger too (13.0 instead of 11.6 mm). The maker's newest pictures show the small knob.",
+    "White pointer groove on the top, from the bright line inward; it does not run down the side."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 5, "how": "scale from -150 to 150 degrees"}},
+   "mount": "push fit on the shaft",
+   "references": [
+    {
+     "source": "REAL5",
+     "url": "https://cdm.link/app/uploads/2020/05/Turn-5-hardware-example.jpg",
+     "shows": "real master knob",
+     "found_on": "https://cdm.link/2020/05/yaeltex-v2-the-music-and-visual-controller-hardware-you-wanted-in-your-head/"
+    },
+    {
+     "source": "SUP1",
+     "url": "https://wincixhtfgeyqqjqstpg.supabase.co/storage/v1/object/public/cms-media/import/4lhSDtxIzJLdI2YTQy5sTE/a7c49f59bfc6b2a5f410660e/Yaeltex_TURN_MIDI_Controller__1___1_.jpg",
+     "shows": "bigger than its neighbours",
+     "found_on": "https://musictech.net/products/yaeltex-turn-midi-controller/"
+    },
+    {
+     "source": "MA1",
+     "url": "https://www.musicarms.net/wp-content/uploads/2026/02/Yaeltex-Turn_01.jpg",
+     "shows": "from above",
+     "found_on": "https://www.musicarms.net/?p=536836"
+    },
+    {"source": "SYSTEM", "url": "https://yaeltex.com/system/", "shows": "two cap sizes to choose from"}
+   ],
+   "build": [
+    "Revolve foot, band and top.",
+    "Extrude the ribbed part with 22 narrow grooves from 6.0 to 17.2 mm.",
+    "Add the bright line at the top edge and at the foot.",
+    "Add the white pointer."
+   ],
+   "unknown": ["shaft bore"],
+   "used_for": ["master"]
+  },
+  {
+   "id": "pot_nut",
+   "name": "Nut and washer of the potentiometer",
+   "kind": "ring",
+   "count": 36,
+   "size": {
+    "dia": {"v": 12.0, "c": "photo", "src": "CU120+REAL5", "tol": 0.8, "how": "bright ring below the knob"},
+    "h": {"v": 3.2, "c": "est", "src": null, "tol": 0.5, "how": "neck up to the knob, hidden by it"}
+   },
+   "dims": {
+    "nut_h": {"v": 2.2, "c": "photo", "src": "SIDE", "tol": 0.3, "how": "top above the panel"},
+    "nut_across_flats": {"v": 10.0, "c": "est", "src": null, "tol": 1, "how": "same thread as the encoder"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel",
+    "c": "photo",
+    "src": "SIDE+REAL5",
+    "tol": 0.5,
+    "solids": [
+     {"cyl": [12.0, 0.5]},
+     {"xy": [[2.885, -4.997], [5.77, -0.0], [2.885, 4.997], [-2.885, 4.997], [-5.77, 0.0], [-2.885, -4.997]], "h": 1.7, "at": [0, 0, 0.5], "round": 0.25},
+     {"cyl": [6.9, 3.2]}
+    ]
+   },
+   "look": {"type": "ring"},
+   "material": "steel, nickel plated",
+   "colour": "#c9cbce",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "CU120",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayCU_BCV_120mm_CAM_01_BC_V_CU_120mm.webp",
+     "shows": "bright edge under the knobs",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "REAL5",
+     "url": "https://cdm.link/app/uploads/2020/05/Turn-5-hardware-example.jpg",
+     "shows": "under a real knob",
+     "found_on": "https://cdm.link/2020/05/yaeltex-v2-the-music-and-visual-controller-hardware-you-wanted-in-your-head/"
+    },
+    {"source": "PARTS", "url": "https://yaeltex.com/product-category/parts/", "shows": "nuts and washers are reused"}
+   ],
+   "build": ["Washer, hexagon nut and neck on one axis."],
+   "used_for": [
+    "pot_1_1.nut",
+    "pot_1_2.nut",
+    "pot_1_3.nut",
+    "pot_1_4.nut",
+    "pot_1_5.nut",
+    "pot_1_6.nut",
+    "pot_1_7.nut",
+    "pot_1_8.nut",
+    "pot_2_1.nut",
+    "pot_2_2.nut",
+    "pot_2_3.nut",
+    "pot_2_4.nut",
+    "pot_2_5.nut",
+    "pot_2_6.nut",
+    "pot_2_7.nut",
+    "pot_2_8.nut",
+    "pot_3_1.nut",
+    "pot_3_2.nut",
+    "pot_3_3.nut",
+    "pot_3_4.nut",
+    "pot_3_5.nut",
+    "pot_3_6.nut",
+    "pot_3_7.nut",
+    "pot_3_8.nut",
+    "pot_4_1.nut",
+    "pot_4_2.nut",
+    "pot_4_3.nut",
+    "pot_4_4.nut",
+    "pot_4_5.nut",
+    "pot_4_6.nut",
+    "pot_4_7.nut",
+    "pot_4_8.nut",
+    "tempo.nut",
+    "crossfade.nut",
+    "cue.nut",
+    "master.nut"
+   ]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap with white line",
+   "kind": "fader_cap",
+   "count": 8,
+   "size": {
+    "cap": {
+     "w": {"v": 12.8, "c": "photo", "src": "CU120+LFR30", "tol": 0.2, "how": "across"},
+     "d": {"v": 9.4, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "at the foot"},
+     "h": {"v": 15.2, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "top above the panel"},
+     "color": "#151517",
+     "line": true,
+     "line_color": "#f3f3f3"
+    }
+   },
+   "dims": {
+    "top_d": {"v": 4.5, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "flat top"},
+    "lower_edge": {"v": 2.8, "c": "photo", "src": "SIDE", "tol": 0.3, "how": "above the panel"},
+    "line_w": {"v": 1.1, "c": "photo", "src": "TOP", "tol": 0.2, "how": "white line across the top"},
+    "steep_from": {"v": 6.0, "c": "photo", "src": "SIDE", "tol": 0.3, "how": "straight foot, then the sides curve in"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel",
+    "c": "photo",
+    "src": "SIDE",
+    "tol": 0.25,
+    "solids": [
+     {
+      "side": [
+       [-4.7, 2.8], [4.7, 2.8], [4.7, 6.0], [4.42, 6.5], [3.84, 7.57], [3.4, 8.62], [3.09, 9.67], [2.8, 10.73], [2.58, 11.78], [2.36, 12.83], [2.26, 14.0], [2.25, 14.95],
+       [2.0, 15.2], [-2.0, 15.2], [-2.25, 14.95], [-2.26, 14.0], [-2.36, 12.83], [-2.58, 11.78], [-2.8, 10.73], [-3.09, 9.67], [-3.4, 8.62], [-3.84, 7.57], [-4.42, 6.5],
+       [-4.7, 6.0]
+      ],
+      "w": 12.8,
+      "round": 0.3
+     },
+     {"box": [12.4, 1.1, 0.05], "at": [0, 0, 15.19], "colour": "#f3f3f3"},
+     {"box": [1.2, 4.0, 5.0], "at": [0, 0, -2.0], "colour": "#8c8d90", "metal": true}
+    ]
+   },
+   "look": {"type": "channel_fader", "style": "narrow black cap with white line"},
+   "material": "plastic",
+   "colour": "#151517",
+   "finish": "satin black",
+   "detail": [
+    "Seen from the end it is a wedge with hollow flanks: straight foot, then both sides curve in to the narrow top.",
+    "The white line runs across the top and a little way down both ends."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 45.0, "c": "pub", "src": "PAGE"}},
+   "mount": "push fit on a flat metal lever",
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_Lay_Persp_90_right.webp",
+     "shows": "side outline",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "REAL5",
+     "url": "https://cdm.link/app/uploads/2020/05/Turn-5-hardware-example.jpg",
+     "shows": "real caps close up",
+     "found_on": "https://cdm.link/2020/05/yaeltex-v2-the-music-and-visual-controller-hardware-you-wanted-in-your-head/"
+    },
+    {
+     "source": "F_FAD",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/03_System/3-SYS-300_Elements/3-SYS-300_Hw_Element_F41.webm",
+     "shows": "on its board",
+     "found_on": "https://yaeltex.com/system/"
+    },
+    {
+     "source": "LFR30",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_Lay_Low_FrontRight_30.webp",
+     "shows": "at an angle",
+     "found_on": "https://yaeltex.com/product/turn/"
+    }
+   ],
+   "build": ["Extrude the side outline over 12.8 mm.", "Round the edges 0.3 mm.", "Add the white line."],
+   "unknown": ["shape of the hollow below"],
+   "used_for": ["ch1.fader", "ch2.fader", "ch3.fader", "ch4.fader", "ch5.fader", "ch6.fader", "ch7.fader", "ch8.fader"]
+  },
+  {
+   "id": "button_small",
+   "name": "Small RGB rubber button",
+   "kind": "button",
+   "count": 48,
+   "size": {
+    "w": {"v": 10.8, "c": "photo", "src": "TOP", "tol": 0.2, "how": "edge to edge"},
+    "d": {"v": 10.8, "c": "photo", "src": "TOP+REAL5", "tol": 0.2, "how": "edge to edge"},
+    "h": {"v": 2.22, "c": "photo", "src": "SIDE0", "tol": 0.15, "how": "top above the panel"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.2, "c": "photo", "src": "REAL5+TOP", "tol": 0.3, "how": "opening in the panel"},
+    "opening_d": {"v": 12.2, "c": "photo", "src": "REAL5+TOP", "tol": 0.3, "how": "opening in the panel"},
+    "opening_corner_r": {"v": 1.0, "c": "photo", "src": "REAL5", "tol": 0.4, "how": "corners of the opening"},
+    "corner_r": {"v": 1.5, "c": "photo", "src": "TOP", "tol": 0.3, "how": "from the area of the bright field"},
+    "edge_r": {"v": 0.9, "c": "photo", "src": "REAL5", "tol": 0.3, "how": "soft upper edge"},
+    "flange_seen": {"v": 0.7, "c": "photo", "src": "REAL5", "tol": 0.3, "how": "the wider foot of the rubber shows in the corners of the opening"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel",
+    "c": "photo",
+    "src": "TOP+REAL5",
+    "tol": 0.25,
+    "solids": [
+     {"inset": [[0, 0], [0, 1.25], [0.12, 1.65], [0.42, 1.98], [0.9, 2.15], [1.6, 2.22]], "w": 10.8, "d": 10.8, "r": 1.5},
+     {"inset": [[0, 0], [0, 0.4]], "w": 11.9, "d": 11.9, "r": 1.2, "at": [0, 0, -1.2]}
+    ]
+   },
+   "look": {"type": "button", "style": "rubber rgb", "shape": "rect", "corner_r": 1.5, "cap_color": "#dfe0e4"},
+   "material": "silicone rubber, milky",
+   "colour": "#dfe0e4",
+   "finish": "matt, slightly see-through; lights up as a whole, brightest in the middle",
+   "detail": ["Part of a rubber mat with 16 keys on the board RB-82M."],
+   "light": {"colour": "#dfe0e4", "where": "the whole key, any RGB colour"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "usual for rubber keys"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayFlat_Top.webp",
+     "shows": "plan",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "REAL5",
+     "url": "https://cdm.link/app/uploads/2020/05/Turn-5-hardware-example.jpg",
+     "shows": "real keys, lit and unlit",
+     "found_on": "https://cdm.link/2020/05/yaeltex-v2-the-music-and-visual-controller-hardware-you-wanted-in-your-head/"
+    },
+    {
+     "source": "F_RB82",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/03_System/3-SYS-300_Elements/3-SYS-300_Hw_Element_RB82.webm",
+     "shows": "on its board",
+     "found_on": "https://yaeltex.com/system/"
+    },
+    {
+     "source": "SUP1",
+     "url": "https://wincixhtfgeyqqjqstpg.supabase.co/storage/v1/object/public/cms-media/import/4lhSDtxIzJLdI2YTQy5sTE/a7c49f59bfc6b2a5f410660e/Yaeltex_TURN_MIDI_Controller__1___1_.jpg",
+     "shows": "real unit",
+     "found_on": "https://musictech.net/products/yaeltex-turn-midi-controller/"
+    }
+   ],
+   "build": ["Rounded box with a soft upper edge.", "A wider foot below the panel.", "Slight glow, colour by state."],
+   "used_for": [
+    "ch1.ab",
+    "ch1.stop",
+    "ch1.arm",
+    "ch1.solo",
+    "ch2.ab",
+    "ch2.stop",
+    "ch2.arm",
+    "ch2.solo",
+    "ch3.ab",
+    "ch3.stop",
+    "ch3.arm",
+    "ch3.solo",
+    "ch4.ab",
+    "ch4.stop",
+    "ch4.arm",
+    "ch4.solo",
+    "ch5.ab",
+    "ch5.stop",
+    "ch5.arm",
+    "ch5.solo",
+    "ch6.ab",
+    "ch6.stop",
+    "ch6.arm",
+    "ch6.solo",
+    "ch7.ab",
+    "ch7.stop",
+    "ch7.arm",
+    "ch7.solo",
+    "ch8.ab",
+    "ch8.stop",
+    "ch8.arm",
+    "ch8.solo",
+    "block.clips",
+    "block.session",
+    "block.usr",
+    "block.trk",
+    "block.play",
+    "block.stop",
+    "block.rec",
+    "block.overdub",
+    "block.loop",
+    "block.tap",
+    "block.nav_left",
+    "block.nav_right",
+    "block.free_1",
+    "block.nav_up",
+    "block.free_2",
+    "block.nav_down"
+   ]
+  },
+  {
+   "id": "button_long",
+   "name": "Long RGB rubber button",
+   "kind": "button",
+   "count": 16,
+   "size": {
+    "w": {"v": 28.4, "c": "photo", "src": "TOP", "tol": 0.2, "how": "edge to edge"},
+    "d": {"v": 10.9, "c": "photo", "src": "TOP+REAL5", "tol": 0.2, "how": "edge to edge"},
+    "h": {"v": 2.22, "c": "photo", "src": "SIDE0", "tol": 0.15, "how": "top above the panel"}
+   },
+   "dims": {
+    "opening_w": {"v": 30.2, "c": "photo", "src": "REAL5+TOP", "tol": 0.3, "how": "opening in the panel"},
+    "opening_d": {"v": 12.2, "c": "photo", "src": "REAL5+TOP", "tol": 0.3, "how": "opening in the panel"},
+    "opening_corner_r": {"v": 1.0, "c": "photo", "src": "REAL5", "tol": 0.4, "how": "corners of the opening"},
+    "corner_r": {"v": 1.95, "c": "photo", "src": "TOP", "tol": 0.3, "how": "from the area of the bright field"},
+    "edge_r": {"v": 0.9, "c": "photo", "src": "REAL5", "tol": 0.3, "how": "soft upper edge"},
+    "flange_seen": {"v": 0.7, "c": "photo", "src": "REAL5", "tol": 0.3, "how": "the wider foot of the rubber shows in the corners of the opening"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "panel",
+    "c": "photo",
+    "src": "TOP+REAL5",
+    "tol": 0.25,
+    "solids": [
+     {"inset": [[0, 0], [0, 1.25], [0.12, 1.65], [0.42, 1.98], [0.9, 2.15], [1.6, 2.22]], "w": 28.4, "d": 10.9, "r": 1.95},
+     {"inset": [[0, 0], [0, 0.4]], "w": 29.9, "d": 11.9, "r": 1.2, "at": [0, 0, -1.2]}
+    ]
+   },
+   "look": {"type": "button", "style": "rubber rgb", "shape": "rect", "corner_r": 1.95, "cap_color": "#dfe0e4"},
+   "material": "silicone rubber, milky",
+   "colour": "#dfe0e4",
+   "finish": "matt, slightly see-through; lights up as a whole, brightest in the middle",
+   "detail": ["Part of a rubber mat with 8 keys on the board RB-42."],
+   "light": {"colour": "#dfe0e4", "where": "the whole key, any RGB colour; two lights side by side"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "usual for rubber keys"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayFlat_Top.webp",
+     "shows": "plan",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "REAL5",
+     "url": "https://cdm.link/app/uploads/2020/05/Turn-5-hardware-example.jpg",
+     "shows": "real keys, lit and unlit",
+     "found_on": "https://cdm.link/2020/05/yaeltex-v2-the-music-and-visual-controller-hardware-you-wanted-in-your-head/"
+    },
+    {
+     "source": "F_RB42",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/03_System/3-SYS-300_Elements/3-SYS-300_Hw_Element_RB42_1.webm",
+     "shows": "on its board",
+     "found_on": "https://yaeltex.com/system/"
+    },
+    {
+     "source": "SUP1",
+     "url": "https://wincixhtfgeyqqjqstpg.supabase.co/storage/v1/object/public/cms-media/import/4lhSDtxIzJLdI2YTQy5sTE/a7c49f59bfc6b2a5f410660e/Yaeltex_TURN_MIDI_Controller__1___1_.jpg",
+     "shows": "real unit",
+     "found_on": "https://musictech.net/products/yaeltex-turn-midi-controller/"
+    }
+   ],
+   "build": ["Rounded box with a soft upper edge.", "A wider foot below the panel.", "Slight glow, colour by state."],
+   "used_for": [
+    "ch1.mute",
+    "ch1.select",
+    "ch2.mute",
+    "ch2.select",
+    "ch3.mute",
+    "ch3.select",
+    "ch4.mute",
+    "ch4.select",
+    "ch5.mute",
+    "ch5.select",
+    "ch6.mute",
+    "ch6.select",
+    "ch7.mute",
+    "ch7.select",
+    "ch8.mute",
+    "ch8.select"
+   ]
+  },
+  {
+   "id": "connector_plate",
+   "name": "Connector plate, black with white print",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 109.4, "c": "photo", "src": "SIDE0", "tol": 0.4, "how": "as wide as the opening"},
+    "hgt": {"v": 21.8, "c": "photo", "src": "SIDE0", "tol": 0.3, "how": "as high as the opening"},
+    "d": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "usual thickness of a printed board used as a plate"}
+   },
+   "dims": {
+    "corner_r": {"v": 5.0, "c": "photo", "src": "SIDE0", "tol": 0.6, "how": "corners"},
+    "behind_wall": {"v": 13.9, "c": "photo", "src": "CU200", "tol": 0.3, "how": "its face behind the outer face of the wood"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "back of the plate",
+    "c": "photo",
+    "src": "SIDE0",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [
+       [49.7, -10.9], [50.675, -10.804], [51.613, -10.519], [52.478, -10.057], [53.236, -9.436], [53.857, -8.678], [54.319, -7.813], [54.604, -6.875], [54.7, -5.9],
+       [54.7, 5.9], [54.604, 6.875], [54.319, 7.813], [53.857, 8.678], [53.236, 9.436], [52.478, 10.057], [51.613, 10.519], [50.675, 10.804], [49.7, 10.9], [-49.7, 10.9],
+       [-50.675, 10.804], [-51.613, 10.519], [-52.478, 10.057], [-53.236, 9.436], [-53.857, 8.678], [-54.319, 7.813], [-54.604, 6.875], [-54.7, 5.9], [-54.7, -5.9],
+       [-54.604, -6.875], [-54.319, -7.813], [-53.857, -8.678], [-53.236, -9.436], [-52.478, -10.057], [-51.613, -10.519], [-50.675, -10.804], [-49.7, -10.9]
+      ],
+      "h": 1.6
+     }
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "black sheet or board",
+   "colour": "#121213",
+   "finish": "matt black, white print",
+   "references": [
+    {
+     "source": "SIDE0",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Live_15/Connector_Panel_Live15_LayFlatSide_Right%201-1.webp",
+     "shows": "straight view",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "CU200",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayCU_BCV_200mm_CAM_01_BC_V_CU_200mm.webp",
+     "shows": "in its recess",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "SIDE",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_Lay_Persp_90_right.webp",
+     "shows": "on the Turn itself",
+     "found_on": "https://yaeltex.com/product/turn/"
+    }
+   ],
+   "build": ["Plate with 5 mm corners, 13.9 mm behind the wall.", "Three USB-C openings and three round holes.", "White words, bracket and hatched frame."],
+   "unknown": ["whether it reaches further behind the wood"],
+   "used_for": ["case.connector_plate"]
+  },
+  {
+   "id": "usb_c",
+   "name": "USB-C socket",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "w": {"v": 8.94, "c": "est", "src": null, "tol": 0.1, "how": "shared part: USB-C receptacle"},
+    "hgt": {"v": 3.26, "c": "est", "src": null, "tol": 0.1, "how": "shared part: USB-C receptacle"},
+    "protrude": {"v": 0.3, "c": "photo", "src": "CU200", "tol": 0.3, "how": "shell level with the plate"}
+   },
+   "dims": {
+    "seen_w": {"v": 9.6, "c": "photo", "src": "SIDE0", "tol": 0.5, "how": "bright rim"},
+    "seen_hgt": {"v": 4.0, "c": "photo", "src": "SIDE0", "tol": 0.5, "how": "bright rim"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "face of the plate",
+    "c": "est",
+    "src": "SIDE0",
+    "tol": 0.3,
+    "solids": [
+     {
+      "xy": [
+       [2.87, -1.63], [3.182, -1.599], [3.482, -1.508], [3.759, -1.36], [4.001, -1.161], [4.2, -0.919], [4.348, -0.642], [4.439, -0.342], [4.47, -0.03], [4.47, 0.03],
+       [4.439, 0.342], [4.348, 0.642], [4.2, 0.919], [4.001, 1.161], [3.759, 1.36], [3.482, 1.508], [3.182, 1.599], [2.87, 1.63], [-2.87, 1.63], [-3.182, 1.599],
+       [-3.482, 1.508], [-3.759, 1.36], [-4.001, 1.161], [-4.2, 0.919], [-4.348, 0.642], [-4.439, 0.342], [-4.47, 0.03], [-4.47, -0.03], [-4.439, -0.342], [-4.348, -0.642],
+       [-4.2, -0.919], [-4.001, -1.161], [-3.759, -1.36], [-3.482, -1.508], [-3.182, -1.599], [-2.87, -1.63]
+      ],
+      "holes": [
+       [
+        [2.92, -1.28], [3.164, -1.256], [3.398, -1.185], [3.614, -1.069], [3.804, -0.914], [3.959, -0.724], [4.075, -0.508], [4.146, -0.274], [4.17, -0.03], [4.17, 0.03],
+        [4.146, 0.274], [4.075, 0.508], [3.959, 0.724], [3.804, 0.914], [3.614, 1.069], [3.398, 1.185], [3.164, 1.256], [2.92, 1.28], [-2.92, 1.28], [-3.164, 1.256],
+        [-3.398, 1.185], [-3.614, 1.069], [-3.804, 0.914], [-3.959, 0.724], [-4.075, 0.508], [-4.146, 0.274], [-4.17, 0.03], [-4.17, -0.03], [-4.146, -0.274],
+        [-4.075, -0.508], [-3.959, -0.724], [-3.804, -0.914], [-3.614, -1.069], [-3.398, -1.185], [-3.164, -1.256], [-2.92, -1.28]
+       ]
+      ],
+      "h": 0.3
+     },
+     {
+      "xy": [
+       [2.95, -1.25], [3.184, -1.227], [3.409, -1.159], [3.617, -1.048], [3.799, -0.899], [3.948, -0.717], [4.059, -0.509], [4.127, -0.284], [4.15, -0.05], [4.15, 0.05],
+       [4.127, 0.284], [4.059, 0.509], [3.948, 0.717], [3.799, 0.899], [3.617, 1.048], [3.409, 1.159], [3.184, 1.227], [2.95, 1.25], [-2.95, 1.25], [-3.184, 1.227],
+       [-3.409, 1.159], [-3.617, 1.048], [-3.799, 0.899], [-3.948, 0.717], [-4.059, 0.509], [-4.127, 0.284], [-4.15, 0.05], [-4.15, -0.05], [-4.127, -0.284],
+       [-4.059, -0.509], [-3.948, -0.717], [-3.799, -0.899], [-3.617, -1.048], [-3.409, -1.159], [-3.184, -1.227], [-2.95, -1.25]
+      ],
+      "h": 0.05,
+      "colour": "#050506"
+     },
+     {"box": [6.6, 0.7, 0.2], "colour": "#1a1a1c"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_c"},
+   "material": "steel shell",
+   "colour": "#c5c7ca",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "SIDE0",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Live_15/Connector_Panel_Live15_LayFlatSide_Right%201-1.webp",
+     "shows": "three of them, straight view",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "CU200",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayCU_BCV_200mm_CAM_01_BC_V_CU_200mm.webp",
+     "shows": "at an angle",
+     "found_on": "https://yaeltex.com/product/turn/"
+    }
+   ],
+   "build": ["Take the shared part."],
+   "standard_part": "usb-c-receptacle",
+   "used_for": ["right.extra_power", "right.usb_2", "right.usb_1"]
+  },
+  {
+   "id": "jack_trs",
+   "name": "3.5 mm jack, MIDI",
+   "kind": "socket",
+   "count": 3,
+   "size": {
+    "dia": {"v": 8.0, "c": "photo", "src": "SIDE0+CU200", "tol": 0.4, "how": "round nut"},
+    "h": {"v": 2.3, "c": "photo", "src": "CU200", "tol": 0.5, "how": "nut and neck in front of the plate"}
+   },
+   "dims": {
+    "hole_dia": {"v": 3.6, "c": "est", "src": null, "tol": 0.1, "how": "shared part: 3.5 mm jack"},
+    "notch_count": {"v": 2.0, "c": "photo", "src": "CU200", "tol": 0, "how": "slots in the nut"}
+   },
+   "profile": {
+    "kind": "solids",
+    "base": "face of the plate",
+    "c": "photo",
+    "src": "SIDE0+CU200",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[1.8, 0], [4.0, 0], [4.0, 1.7], [3.75, 1.95], [2.9, 1.95], [2.9, 2.3], [1.8, 2.3], [1.8, 0]]},
+     {"cyl": [3.6, 0.1], "colour": "#060607"},
+     {"box": [9, 0.9, 1.4], "at": [0, 0, 1.2], "turn": 40, "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_35"},
+   "material": "metal, nickel plated",
+   "colour": "#d2d4d6",
+   "finish": "bright metal, nut with slots",
+   "references": [
+    {
+     "source": "SIDE0",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Live_15/Connector_Panel_Live15_LayFlatSide_Right%201-1.webp",
+     "shows": "straight view",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "CU200",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayCU_BCV_200mm_CAM_01_BC_V_CU_200mm.webp",
+     "shows": "at an angle, with the slots of the nut",
+     "found_on": "https://yaeltex.com/product/turn/"
+    }
+   ],
+   "build": ["Turned nut with a 3.6 mm hole.", "Two slots in the edge."],
+   "standard_part": "jack-3.5mm",
+   "used_for": ["right.midi_thru", "right.midi_out", "right.midi_in"]
+  },
+  {
+   "id": "status_light",
+   "name": "Status light in the maker's sign",
+   "kind": "light",
+   "count": 1,
+   "size": {
+    "dia": {"v": 3.7, "c": "photo", "src": "CU120", "tol": 0.4, "how": "glowing dot, x 314.0 to 317.9"},
+    "h": {"v": 0.4, "c": "photo", "src": "CU120", "tol": 0.2, "how": "as the light pipes"}
+   },
+   "dims": {"opening_dia": {"v": 3.8, "c": "est", "src": null, "tol": 0.4, "how": "the pipe fills its hole"}},
+   "look": {"type": "led", "style": "round", "light": "#ee7155"},
+   "material": "silicone rubber, milky",
+   "colour": "#ee7155",
+   "finish": "matt, glows orange-red",
+   "light": {"colour": "#ee7155", "where": "whole dot"},
+   "references": [
+    {
+     "source": "CU120",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayCU_BCV_120mm_CAM_01_BC_V_CU_120mm.webp",
+     "shows": "glowing dot in the sign",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "CU200",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayCU_BCV_200mm_CAM_01_BC_V_CU_200mm.webp",
+     "shows": "same dot",
+     "found_on": "https://yaeltex.com/product/turn/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://yaeltex.com/wp-content/uploads/01_Main_Site_Content/06_Product_Pages/YTX-Series-Turn/Turn_LayFlat_Top.webp",
+     "shows": "place",
+     "found_on": "https://yaeltex.com/product/turn/"
+    }
+   ],
+   "build": ["Small round dome."],
+   "used_for": ["status_light"]
+  }
+ ]
+}

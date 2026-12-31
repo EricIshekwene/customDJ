@@ -1,0 +1,96 @@
+# Traktor Kontrol F1: build brief
+
+Narrow black sixteen-pad controller, 120 x 294 mm, in the case of the X1: brushed aluminium top between two raised end strips, four fluted knobs with white pointers, four faders with white lines, eight milky mode keys, a smoked display window with an encoder in its round end, sixteen big milky pads lit in any colour and four stop keys.
+
+Body 120 x 294 mm, top face 30.3 mm above the desk. Read `parts.json` for every piece, `assembly.json` for where each goes, `images.json` for reference pictures.
+
+## Start from
+
+Case, knobs and rear wall as in the X1 (first version) packet; compare the notes of both before copying.
+
+## New shapes
+
+- raised end strip with a 45 degree slope
+- tub with sunk side channels and sloped underside at both ends
+- fader cap with a white insert over the top and both ends
+- D-shaped display window round an encoder
+
+## Pieces
+
+| piece | count | size (mm) | height | colour and finish | look at |
+| --- | --- | --- | --- | --- | --- |
+| Lower tub: floor, end walls and side walls (`lower_tub`) | 1 | 120 3p ±0.2 x 294 3p ±0.2 | 27.3 photo ±0.4 | #1b1b1c; fine matt grain | [SIDE](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_side.jpg), [REAR](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_back.jpg), [CORNER](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_11.jpg) |
+| Upper shell: frame under the top plate with a box rib at each end (`upper_shell`) | 1 | 120 3p ±0.2 x 294 3p ±0.2 | 5.5 photo ±0.4 | #1f1f20; fine matt grain | [CORNER](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_11.jpg), [SIDE](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_side.jpg), [ENDR](https://img.kleinanzeigen.de/api/v1/prod-ads/images/ac/ac063f61-ce6b-45a4-83d2-f53f273d31c3?rule=$_59.JPG) |
+| Raised end strip, brushed aluminium (`end_strip`) | 2 | 120 3p ±0.2 x 18.05 photo ±0.15 | 2.9 photo ±0.2 | #252525; fine brushing along the width, satin; the outer edge is smooth | [CORNER](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_11.jpg), [MIX](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Mixer-Sektion_Traktor_Kontrol_F1_22.jpg), [FRONTC](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_16.jpg) |
+| Top cover: flat brushed plate (`top_cover`) | 1 | 119.7 photo ±0.15 x 256.5 photo ±0.2 | 1.3 photo ±0.25 | #262627; strong straight brushing along the width, satin | [GLOB](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Global-Sektion_Traktor_Kontrol_F1_21.jpg), [MIX](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Mixer-Sektion_Traktor_Kontrol_F1_22.jpg), [PADS](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Pad-Sektion_Traktor_Kontrol_F1_20.jpg) |
+| Rubber pad (`foot`) | 4 | 29.8 photo ±0.4 x 22.5 photo ±0.4 | 3.9 photo ±0.5 | #161617; matt with a fine pressed texture | [UNDER1](https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/608a471e-f65f-4e86-8ef5-53cecf1720f7?rule=ecg_mp_eps$_85.jpg), [UNDER2](https://img.kleinanzeigen.de/api/v1/prod-ads/images/ca/ca78cd6a-1a25-466f-b726-0774a67ef66f?rule=$_59.JPG), [SIDE](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_side.jpg) |
+| Case screw, black tapping screw (`case_screw`) | 8 | 4.9 photo ±0.6 dia | 1.9 est ±0.4 | #0f0f10; black, cross recess | [UNDER1](https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/608a471e-f65f-4e86-8ef5-53cecf1720f7?rule=ecg_mp_eps$_85.jpg), [UNDER2](https://img.kleinanzeigen.de/api/v1/prod-ads/images/ca/ca78cd6a-1a25-466f-b726-0774a67ef66f?rule=$_59.JPG), [X1IN](https://djtechtools.com/2013/10/03/diy-how-to-add-colored-buttons-to-traktor-kontrol-x1/) |
+| Filter knob cap (`filter_knob`) | 4 | 11.7 photo ±0.2 dia | 20.1 photo ±0.2 | #2b2b2c; matt, a little rough; flat top | [MIX](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Mixer-Sektion_Traktor_Kontrol_F1_22.jpg), [TEASER](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Teaser_Traktor_Kontrol_F1_10.jpg), [BEHIND](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Schraeghinten_Traktor_Kontrol_F1_11.jpg) |
+| Black collar under the filter knob (`filter_collar`) | 4 | 11.2 est ±0.5 dia | 1 est ±0.3 | #111112; satin | [SIDE](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_side.jpg), [REAR](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_back.jpg), [X1IN](https://djtechtools.com/2013/10/03/diy-how-to-add-colored-buttons-to-traktor-kontrol-x1/) |
+| Push encoder cap (`encoder_cap`) | 1 | 11.7 photo ±0.2 dia | 15 photo ±0.2 | #2b2b2c; matt, no pointer | [BEHIND](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Schraeghinten_Traktor_Kontrol_F1_11.jpg), [LAST](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Last_Traktor_Kontrol_F1_12.jpg), [GLOB](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Global-Sektion_Traktor_Kontrol_F1_21.jpg) |
+| Black collar round the encoder shaft (`encoder_collar`) | 1 | 9.8 est ±0.6 dia | 1.4 est ±0.4 | #111112; satin | [BEHIND](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Schraeghinten_Traktor_Kontrol_F1_11.jpg), [LAST](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Last_Traktor_Kontrol_F1_12.jpg), [X1IN](https://djtechtools.com/2013/10/03/diy-how-to-add-colored-buttons-to-traktor-kontrol-x1/) |
+| Volume fader cap (`fader_cap`) | 4 | cap 19.17 photo ±0.15 x 11.45 photo ±0.15 | 15.1 photo ±0.3 | #1d1d1e; satin, faint sheen along the upper edges | [GLOB](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Global-Sektion_Traktor_Kontrol_F1_21.jpg), [TEASER](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Teaser_Traktor_Kontrol_F1_10.jpg), [BEHIND](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Schraeghinten_Traktor_Kontrol_F1_11.jpg) |
+| Fader under the plate (`fader_body`) | 4 | 7 est ±1.5 x 60 est ±4 | 6.5 est ±1.5 | #8f9194; as made | [GLOB](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Global-Sektion_Traktor_Kontrol_F1_21.jpg), [USERTOP](https://medias.audiofanzine.com/images/normal/native-instruments-traktor-kontrol-f1-6652255.jpeg), [X1IN](https://djtechtools.com/2013/10/03/diy-how-to-add-colored-buttons-to-traktor-kontrol-x1/) |
+| Flat stem of the fader (`fader_lever`) | 4 | 1.2 est ±0.3 x 4 est ±1 | 14 est ±3 | #1a1a1b; as made | [GLOB](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Global-Sektion_Traktor_Kontrol_F1_21.jpg), [BEHIND](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Schraeghinten_Traktor_Kontrol_F1_11.jpg), [SIDE](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_side.jpg) |
+| Dust strip under the fader slot, black felt with a slit (`dust_strip`) | 4 | 8 est ±3 x 60 est ±4 | 0.4 est ±0.2 | #141415; matt and slightly fibrous; dust makes it grey-brown on used units | [USERTOP](https://medias.audiofanzine.com/images/normal/native-instruments-traktor-kontrol-f1-6652255.jpeg), [GLOB](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Global-Sektion_Traktor_Kontrol_F1_21.jpg), [UPTOP](https://djtechtools.com/wp-content/uploads/2012/05/f1-topsection.jpg) |
+| Display window, one flush piece that also runs round the encoder (`display_window`) | 1 | 40.35 photo ±0.2 x 17.7 photo ±0.2 | 1.5 est ±0.5 | #161716; glossy, mirrors the encoder; dark, the figures are not seen while the display is off | [USERTOP](https://medias.audiofanzine.com/images/normal/native-instruments-traktor-kontrol-f1-6652255.jpeg), [GLOB](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Global-Sektion_Traktor_Kontrol_F1_21.jpg), [LAST](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Last_Traktor_Kontrol_F1_12.jpg) |
+| Two-digit seven-segment display under the window (`display_module`) | 1 | 15 est ±1 x 14.5 est ±1.5 | 6 est ±1.5 | #0c0b0b; matt black face behind the smoked window | [USERLIT](https://medias.audiofanzine.com/images/normal/native-instruments-traktor-kontrol-f1-6767942.jpg), [LITA](https://img.kleinanzeigen.de/api/v1/prod-ads/images/b9/b941cfeb-9119-4619-a7de-04e1ed7071cd?rule=$_59.JPG), [LITC](https://img.kleinanzeigen.de/api/v1/prod-ads/images/87/87047179-392a-47ee-bd33-126636426297?rule=$_59.JPG) |
+| Trigger pad (`pad`) | 16 | 21.76 photo ±0.06 x 18.82 photo ±0.06 | 1.83 photo ±0.1 | #d8e1e6; satin, plain | [PADS](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Pad-Sektion_Traktor_Kontrol_F1_20.jpg), [LAST](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Last_Traktor_Kontrol_F1_12.jpg), [CDMD](https://cdm.link/app/uploads/2012/03/NI_Traktor_Kontrol_F1_Detail.jpg) |
+| Stop key under a pad column (`stop_key`) | 4 | 21.73 photo ±0.06 x 8 photo ±0.06 | 1.72 photo ±0.12 | #c3cbd0; satin | [PADS](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Pad-Sektion_Traktor_Kontrol_F1_20.jpg), [LAST](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Last_Traktor_Kontrol_F1_12.jpg), [UPPAD](https://djtechtools.com/wp-content/uploads/2012/05/f1-pad-section.jpg) |
+| Mode key (SYNC, QUANT, CAPTURE, REVERSE, TYPE, SIZE) (`key_mode`) | 6 | 16.05 photo ±0.06 x 8.04 photo ±0.06 | 1.88 photo ±0.12 | #c3cbd0; satin | [GLOB](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Global-Sektion_Traktor_Kontrol_F1_21.jpg), [CDMD](https://cdm.link/app/uploads/2012/03/NI_Traktor_Kontrol_F1_Detail.jpg), [UPMID](https://djtechtools.com/wp-content/uploads/2012/05/f1-middlesection.jpg) |
+| SHIFT key (`key_shift`) | 1 | 16.05 photo ±0.06 x 8.04 photo ±0.06 | 1.88 photo ±0.12 | #c3cbd0; satin | [GLOB](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Global-Sektion_Traktor_Kontrol_F1_21.jpg), [CDMD](https://cdm.link/app/uploads/2012/03/NI_Traktor_Kontrol_F1_Detail.jpg), [UPMID](https://djtechtools.com/wp-content/uploads/2012/05/f1-middlesection.jpg) |
+| BROWSE key (`key_browse`) | 1 | 16.05 photo ±0.06 x 8.04 photo ±0.06 | 1.88 photo ±0.12 | #c3cbd0; satin | [GLOB](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Global-Sektion_Traktor_Kontrol_F1_21.jpg), [UPMID](https://djtechtools.com/wp-content/uploads/2012/05/f1-middlesection.jpg), [DARK](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_14.jpg) |
+| USB type B socket (`usb_b`) | 1 | 11.71 photo ±0.2 x 10.56 photo ±0.2 |  | #b9b6ae; dull metal frame round an orange mouth; upper corners of the mouth cut at 45 degrees | [REAR](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_back.jpg), [BEHIND](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Schraeghinten_Traktor_Kontrol_F1_11.jpg), [REARU](https://img.kleinanzeigen.de/api/v1/prod-ads/images/19/194c9f7c-79a3-42ee-8f65-755b051bd502?rule=$_59.JPG) |
+| Lock slot (`lock_slot`) | 1 | 7.43 photo ±0.2 x 3.43 photo ±0.2 |  | #050506; black inside | [REAR](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_back.jpg), [REARU](https://img.kleinanzeigen.de/api/v1/prod-ads/images/19/194c9f7c-79a3-42ee-8f65-755b051bd502?rule=$_59.JPG), [CORNER](https://djworx.com/wp-content/uploads/2012/07/kontrol_f2_11.jpg) |
+| Round warranty seal over a screw (`seal`) | 1 | 17.2 photo ±0.4 dia | 0.1 est ±0.05 | #17171a; satin; it shows as a dark disc, hardly lighter than the case | [UNDER1](https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/608a471e-f65f-4e86-8ef5-53cecf1720f7?rule=ecg_mp_eps$_85.jpg), [UNDER4](https://img.kleinanzeigen.de/api/v1/prod-ads/images/24/2499da71-f953-48d3-a6ad-fad16c029ce8?rule=$_59.JPG), [UNDER2](https://img.kleinanzeigen.de/api/v1/prod-ads/images/ca/ca78cd6a-1a25-466f-b726-0774a67ef66f?rule=$_59.JPG) |
+| White serial label (`serial_label`) | 1 | 50.2 photo ±0.4 x 15.2 photo ±0.3 | 0.1 est ±0.05 | #efefec; satin | [LABELS](https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/fec5e163-063e-4cc6-96eb-cfb6b4ed0087?rule=ecg_mp_eps$_85.jpg), [UNDER1](https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/608a471e-f65f-4e86-8ef5-53cecf1720f7?rule=ecg_mp_eps$_85.jpg), [UNDER2](https://img.kleinanzeigen.de/api/v1/prod-ads/images/ca/ca78cd6a-1a25-466f-b726-0774a67ef66f?rule=$_59.JPG) |
+| White bar code label (`code_label`) | 1 | 40.2 photo ±0.3 x 15.3 photo ±0.3 | 0.1 est ±0.05 | #ecebe0; satin | [LABELS](https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/fec5e163-063e-4cc6-96eb-cfb6b4ed0087?rule=ecg_mp_eps$_85.jpg), [UNDER1](https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/608a471e-f65f-4e86-8ef5-53cecf1720f7?rule=ecg_mp_eps$_85.jpg), [UNDER2](https://img.kleinanzeigen.de/api/v1/prod-ads/images/ca/ca78cd6a-1a25-466f-b726-0774a67ef66f?rule=$_59.JPG) |
+| Black type label (`type_label`) | 1 | 57.6 photo ±0.3 x 18.2 photo ±0.3 | 0.1 est ±0.05 | #0d0d0e; satin | [LABELS](https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/fec5e163-063e-4cc6-96eb-cfb6b4ed0087?rule=ecg_mp_eps$_85.jpg), [UNDER1](https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/608a471e-f65f-4e86-8ef5-53cecf1720f7?rule=ecg_mp_eps$_85.jpg), [UNDER2](https://img.kleinanzeigen.de/api/v1/prod-ads/images/ca/ca78cd6a-1a25-466f-b726-0774a67ef66f?rule=$_59.JPG) |
+| USB cable, type A to type B (`usb_cable`) | 1 | 4.6 est ±0.6 dia | 1500 est ±400 | #141415; satin | [CABLE](https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/8a8d4483-4283-4525-a3a1-b147ac2cada2?rule=ecg_mp_eps$_85.jpg), [BOX](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Lieferumfang2_Traktor_Kontrol_F1_08.jpg) |
+| Overlay sheet with another print, three in the box (`overlay_sheet`) | 3 | 119 est ±1.5 x 256 est ±2 | 0.5 est ±0.2 | #1b1b1c; matt black, printed | [SHEET1](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Overlay_1_Traktor_Kontrol_F1_18.jpg), [SHEET2](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Overlay_2_Traktor_Kontrol_F1_19.jpg), [SHEET3](https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2012/07/Overlay_3_Traktor_Kontrol_F1_17.jpg) |
+| Bag that also serves as a stand (`bag`) | 1 | 152 est ±8 x 325 est ±10 | 62 est ±10 | #141415; woven | [BAG](https://img.kleinanzeigen.de/api/v1/prod-ads/images/0f/0ff371e7-52ee-424b-ae04-a84ed62df287?rule=$_59.JPG), [BAG2](https://img.kleinanzeigen.de/api/v1/prod-ads/images/39/39edc2ab-2693-4739-89bb-0673b8f9f8c1?rule=$_59.JPG) |
+
+## How each piece is built
+
+- **Lower tub: floor, end walls and side walls**: Pull the end outline across the 120 mm width. Cut the two side channels. Hollow it from above. Set the screw posts on the floor and drill the wells from below. Cut the USB opening and the lock slot into the rear wall. Round the lower side edges by about 1 mm.
+- **Upper shell: frame under the top plate with a box rib at each end**: Slab 120 x 257.2 with the openings. Box rib at each end that carries the end strip.
+- **Raised end strip, brushed aluminium**: Pull the outline along the width. Place it at the rear, and once more turned by 180 degrees at the front.
+- **Top cover: flat brushed plate**: Flat plate 119.7 x 256.5 x 1.3 mm. Cut the openings from assembly.json: 16 pads, 4 stop keys, 8 keys, 4 slots, 4 round holes, the display window. Brushed texture along x, then the print.
+- **Rubber pad**: Rounded block, lower edges rounded by about 1.2 mm.
+- **Case screw, black tapping screw**: Low round head with a cross recess, about 5.5 mm deep in its well.
+- **Filter knob cap**: Revolve the outline. Cut 12 flutes at 30 degree steps. Add the white pointer rib.
+- **Black collar under the filter knob**: Flat ring.
+- **Push encoder cap**: Revolve the outline. Cut the flutes.
+- **Black collar round the encoder shaft**: Short tube round the shaft.
+- **Volume fader cap**: Intersect the end outline with the long outline. Lay the white insert over it.
+- **Fader under the plate**: Hidden by the plate and the dust strip.
+- **Flat stem of the fader**: It moves with the cap; only its foot can be seen, in the 0.55 mm gap under the cap.
+- **Dust strip under the fader slot, black felt with a slit**: Lay it under the plate, 1.4 mm below its face.
+- **Display window, one flush piece that also runs round the encoder**: Pull the outline up by 1.5 mm. Hole for the encoder shaft. Glossy, dark, see-through.
+- **Two-digit seven-segment display under the window**: Dark block under the window; the lit bars glow. Without a see-through window with real refraction keep the bars 3.4 mm below the plate.
+- **Trigger pad**: Rounded box with a soft upper edge. Light it from below in the middle.
+- **Stop key under a pad column**: Rounded box with a soft upper edge. Light it from below.
+- **Mode key (SYNC, QUANT, CAPTURE, REVERSE, TYPE, SIZE)**: Rounded box with a soft upper edge. Print the word on top. Light it from below; the letters stay dark.
+- **SHIFT key**: Rounded box with a soft upper edge. Print the word on top. Light it from below; the letters stay dark.
+- **BROWSE key**: Rounded box with a soft upper edge. Print the word on top. Light it from below; the letters stay dark.
+- **USB type B socket**: Block with the mouth cut in and the tongue set back. Stand it 0.8 mm behind the wall.
+- **Lock slot**: Cut the opening into the rear wall (lower_tub), close it 3 mm inside with a black floor.
+- **Round warranty seal over a screw**: Thin black disc over the eighth screw well. Print three lines.
+- **White serial label**: Flat label with the lines above and made-up numbers.
+- **White bar code label**: Flat label with a bar code and a made-up number.
+- **Black type label**: Flat black label with white print; leave the maker's sign and lettering blank.
+- **USB cable, type A to type B**: Loose accessory: left off in the normal view.
+- **Overlay sheet with another print, three in the box**: Loose accessory: left off in the normal view.
+- **Bag that also serves as a stand**: Sold separately: left off in the normal view.
+
+## What each control does
+
+- Each column is one sample slot: FILTER knob, volume fader, four pads, stop key.
+- Pads trigger samples and show their colour; the display shows the page (P1 to P4) and values.
+- SYNC, QUANT, CAPTURE, REVERSE, TYPE, SIZE and BROWSE switch modes; with SHIFT the word in the grey bar below counts.
+- With SHIFT held the pad rows work as KEYLOCK, FX, MONITOR and PUNCH switches, as the grey bars at both sides say.
+- Turn the encoder to browse or to change the value, push it to load or confirm.
+
+## Leave blank
+
+- Maker and partner logos (`brand_mark` zones).

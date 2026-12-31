@@ -1,0 +1,905 @@
+{
+ "schema_version": "1.2",
+ "id": "djtechtools-midi-fighter-twister",
+ "generated": "2026-12-31",
+ "identity": {
+  "brand": "DJ TechTools",
+  "model": "Midi Fighter Twister",
+  "maker": "DJ TechTools",
+  "category": "pad-controller",
+  "decks": 0,
+  "mixer_channels": 0,
+  "year_released": {"v": 2014.0, "c": "pub", "src": "LAUNCH"},
+  "status": "current",
+  "colours": ["black (measured here)", "white: same shapes, white caps, silver-grey print in the discs"]
+ },
+ "coordinate_system": {
+  "units": "mm",
+  "top": "origin at the rear-left corner of the top face seen from above; x right, y toward the player",
+  "heights": "h is above the top face; z is above the desk",
+  "front": "x as on the top, z up from the desk",
+  "rear": "x as on the top (x_rear_view counts from the viewer's left)",
+  "ends": "y as on the top, z up from the desk"
+ },
+ "confidence_tags": {
+  "pub": "stated by the maker",
+  "drw": "measured on the maker's to-scale vector drawing",
+  "3p": "stated by a third party",
+  "photo": "measured on a photo or render scaled by a published size",
+  "est": "estimate",
+  "mem": "not checked"
+ },
+ "body": {
+  "published": {
+   "width_mm": {"v": 154.0, "c": "3p", "src": "SHOP", "how": "the maker rounds to 6 in (152.4)"},
+   "depth_mm": {"v": 154.0, "c": "3p", "src": "SHOP", "how": "the maker rounds to 6 in (152.4)"},
+   "height_mm": {"v": 58.4, "c": "pub", "src": "STORE", "how": "2.3 in; the shop says 57"},
+   "weight_kg": {"v": 0.91, "c": "pub", "src": "STORE", "how": "2.0 lb; the shop says 0.55"}
+  },
+  "measured": {
+   "top_face_width_mm": {"v": 154.0, "c": "photo", "src": "FB+AB+FW+AW", "tol": 0.3, "how": "over the four walls; with the 34.0 mm pitch of the knobs as scale"},
+   "top_face_depth_mm": {"v": 154.0, "c": "photo", "src": "FB+AB+FW+AW", "tol": 0.3, "how": "over the four walls; with the 34.0 mm pitch of the knobs as scale"},
+   "top_face_above_desk_mm": {"v": 41.4, "c": "photo", "src": "WFRONT+FB+AB+FW+AW", "tol": 0.6, "how": "top of the flat plate above the desk"},
+   "height_to_knob_tops": {"v": 58.6, "c": "photo", "src": "WFRONT+FB+AB+FW+AW", "tol": 0.5, "how": "top of the caps above the desk"}
+  },
+  "silhouette_top": {"shape": "rounded_rect", "corner_radius_mm": {"v": 11.4, "c": "photo", "src": "UNDER+UNDERW+FB+AB+FW+AW", "tol": 0.3, "how": "corner radius over the walls"}},
+  "feet": {
+   "height_mm": {"v": 1.6, "c": "photo", "src": "WFRONT+SIGN", "tol": 0.25, "how": "lower rim of the case above the desk"},
+   "count": 4,
+   "size_mm": [26.8, 11.4],
+   "centres_mm": [[16.5, 16.5], [137.5, 16.5], [16.5, 137.5], [137.5, 137.5]]
+  },
+  "engine": {
+   "body_color": "#232327",
+   "face_color": "#232327",
+   "top_color": "#1c1c20",
+   "legend_color": "#f0f0f0",
+   "top_roughness": 0.5,
+   "body_roughness": 0.75,
+   "top_metalness": 0.0,
+   "edge_round_mm": 0.6,
+   "top_plate_inset_mm": 3.0,
+   "top_plate_color": "#1c1c20"
+  }
+ },
+ "materials": [
+  {"part": "top plate", "material": "plastic (est)", "finish": "matt, very fine grain", "color": "#1c1c20", "src": "RTOP"},
+  {"part": "case", "material": "plastic with a soft matt skin (est)", "finish": "matt, fine grain", "color": "#232327", "src": "CORNER"},
+  {"part": "lamp disc", "material": "clear plastic (est acrylic), printed on its lower face", "finish": "polished", "color": "#0b0a0d", "src": "KNOBS"},
+  {"part": "knob cap", "material": "rubber-like plastic", "finish": "matt, soft, catches dust", "color": "#1f1f22", "src": "RTOP"},
+  {"part": "bottom plate", "material": "plastic (est)", "finish": "matt, fine grain", "color": "#1f1f23", "src": "UNDER"},
+  {"part": "feet", "material": "rubber (est)", "finish": "matt", "color": "#1a1a1d", "src": "UNDER"}
+ ],
+ "specs": {
+  "power": "USB bus, rated 5 V 250 mA on the label",
+  "connection": "USB 2.0 type B, class compliant MIDI",
+  "weight_kg": {"v": 0.91, "c": "pub", "src": "STORE", "how": "2.0 lb; the shop says 0.55"},
+  "controls": "16 endless knobs that can be pressed, 6 side buttons",
+  "lights": "per knob 11 white lamps, one long RGB lamp at 6 o'clock, and a red/blue lamp in the 12 o'clock dot"
+ },
+ "io": [{"panel": "rear", "what": "USB type B", "count": 1}],
+ "top_panel": {
+  "size_mm": [154.0, 154.0],
+  "controls": [
+   {
+    "id": "knob_1",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 1: row 1 from the rear, column 1 from the left",
+    "x": 26.0,
+    "y": 26.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 1",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_2",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 2: row 1 from the rear, column 2 from the left",
+    "x": 60.0,
+    "y": 26.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 2",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_3",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 3: row 1 from the rear, column 3 from the left",
+    "x": 94.0,
+    "y": 26.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 3",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_4",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 4: row 1 from the rear, column 4 from the left",
+    "x": 128.0,
+    "y": 26.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 4",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_5",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 5: row 2 from the rear, column 1 from the left",
+    "x": 26.0,
+    "y": 60.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 5",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_6",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 6: row 2 from the rear, column 2 from the left",
+    "x": 60.0,
+    "y": 60.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 6",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_7",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 7: row 2 from the rear, column 3 from the left",
+    "x": 94.0,
+    "y": 60.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 7",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_8",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 8: row 2 from the rear, column 4 from the left",
+    "x": 128.0,
+    "y": 60.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 8",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_9",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 9: row 3 from the rear, column 1 from the left",
+    "x": 26.0,
+    "y": 94.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 9",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_10",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 10: row 3 from the rear, column 2 from the left",
+    "x": 60.0,
+    "y": 94.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 10",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_11",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 11: row 3 from the rear, column 3 from the left",
+    "x": 94.0,
+    "y": 94.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 11",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_12",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 12: row 3 from the rear, column 4 from the left",
+    "x": 128.0,
+    "y": 94.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 12",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_13",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 13: row 4 from the rear, column 1 from the left",
+    "x": 26.0,
+    "y": 128.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 13",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_14",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 14: row 4 from the rear, column 2 from the left",
+    "x": 60.0,
+    "y": 128.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 14",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_15",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 15: row 4 from the rear, column 3 from the left",
+    "x": 94.0,
+    "y": 128.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 15",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   },
+   {
+    "id": "knob_16",
+    "part": "knob",
+    "section": "knobs",
+    "surface": "top",
+    "type": "encoder",
+    "name": "Knob 16: row 4 from the rear, column 4 from the left",
+    "x": 128.0,
+    "y": 128.0,
+    "dia": 18.5,
+    "h": 17.2,
+    "top_dia": 13.4,
+    "style": "fluted",
+    "cap_color": "#1f1f22",
+    "body_color": "#1f1f22",
+    "ribs": 18,
+    "manual_ref": "Encoder 16",
+    "profile_rz": [
+     [0, 1.5], [8.95, 1.5], [9.2, 1.62], [9.25, 1.8], [9.17, 4.25], [7.85, 6.7], [7.36, 15.9], [7.31, 16.35], [7.15, 16.8], [6.95, 17.07], [6.7, 17.19], [6.45, 17.18],
+     [5.6, 17.0], [4.5, 16.81], [3.53, 16.73], [0, 16.72]
+    ],
+    "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": 0.5, "note": "turns without end"},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.2, "size": 0.15, "h": 0.4}},
+    "src": "FB+AB+FW+AW"
+   }
+  ],
+  "panels_and_prints": []
+ },
+ "front_panel": {
+  "controls": [],
+  "prints": [
+   {
+    "kind": "brand_mark",
+    "rect": [69.9, 13.7, 83.2, 29.6],
+    "what": "maker's sign as a relief in the front wall",
+    "note": "leave blank: never draw a maker logo",
+    "src": "WFRONT"
+   }
+  ]
+ },
+ "rear_panel": {
+  "controls": [
+   {
+    "id": "rear.usb",
+    "part": "usb_b",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "USB",
+    "x": 77.0,
+    "z": 21.0,
+    "x_rear_view": 77.0,
+    "w": 12.0,
+    "hgt": 10.9,
+    "style": "usb_b",
+    "face_y": 2.5,
+    "conf": {"pos": "photo", "size": "photo", "tol_mm": {"pos": 0.4, "size": 0.3}},
+    "src": "USB+REAR+REARW"
+   }
+  ],
+  "prints": []
+ },
+ "left_panel": {
+  "controls": [
+   {
+    "id": "side_left_1",
+    "part": "side_key",
+    "section": "side",
+    "surface": "left",
+    "type": "button",
+    "name": "Left side button 1, counted from the rear",
+    "y": 56.6,
+    "z": 22.75,
+    "dia": 11.7,
+    "protrude": 0.0,
+    "style": "rubber unlit",
+    "cap_color": "#232327",
+    "manual_ref": "Left Side 1",
+    "profile_rz": [
+     [0, -3.0], [5.85, -3.0], [5.85, -0.0], [5.119, -0.215], [4.387, -0.399], [3.656, -0.553], [2.925, -0.679], [2.194, -0.776], [1.462, -0.845], [0.731, -0.886],
+     [0.0, -0.9]
+    ],
+    "motion": {"kind": "press", "axis": "toward the middle of the case", "travel_mm": 0.5},
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.4, "size": 0.3, "h": 0.2}},
+    "src": "CORNER2+CORNER+SIDE"
+   },
+   {
+    "id": "side_left_2",
+    "part": "side_key",
+    "section": "side",
+    "surface": "left",
+    "type": "button",
+    "name": "Left side button 2, counted from the rear",
+    "y": 77.0,
+    "z": 22.75,
+    "dia": 11.7,
+    "protrude": 0.0,
+    "style": "rubber unlit",
+    "cap_color": "#232327",
+    "manual_ref": "Left Side 2",
+    "profile_rz": [
+     [0, -3.0], [5.85, -3.0], [5.85, -0.0], [5.119, -0.215], [4.387, -0.399], [3.656, -0.553], [2.925, -0.679], [2.194, -0.776], [1.462, -0.845], [0.731, -0.886],
+     [0.0, -0.9]
+    ],
+    "motion": {"kind": "press", "axis": "toward the middle of the case", "travel_mm": 0.5},
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.4, "size": 0.3, "h": 0.2}},
+    "src": "CORNER2+CORNER+SIDE"
+   },
+   {
+    "id": "side_left_3",
+    "part": "side_key",
+    "section": "side",
+    "surface": "left",
+    "type": "button",
+    "name": "Left side button 3, counted from the rear",
+    "y": 97.4,
+    "z": 22.75,
+    "dia": 11.7,
+    "protrude": 0.0,
+    "style": "rubber unlit",
+    "cap_color": "#232327",
+    "manual_ref": "Left Side 3",
+    "profile_rz": [
+     [0, -3.0], [5.85, -3.0], [5.85, -0.0], [5.119, -0.215], [4.387, -0.399], [3.656, -0.553], [2.925, -0.679], [2.194, -0.776], [1.462, -0.845], [0.731, -0.886],
+     [0.0, -0.9]
+    ],
+    "motion": {"kind": "press", "axis": "toward the middle of the case", "travel_mm": 0.5},
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.4, "size": 0.3, "h": 0.2}},
+    "src": "CORNER2+CORNER+SIDE"
+   }
+  ],
+  "prints": []
+ },
+ "right_panel": {
+  "controls": [
+   {
+    "id": "side_right_1",
+    "part": "side_key",
+    "section": "side",
+    "surface": "right",
+    "type": "button",
+    "name": "Right side button 1, counted from the rear",
+    "y": 56.6,
+    "z": 22.75,
+    "dia": 11.7,
+    "protrude": 0.0,
+    "style": "rubber unlit",
+    "cap_color": "#232327",
+    "manual_ref": "Right Side 1",
+    "profile_rz": [
+     [0, -3.0], [5.85, -3.0], [5.85, -0.0], [5.119, -0.215], [4.387, -0.399], [3.656, -0.553], [2.925, -0.679], [2.194, -0.776], [1.462, -0.845], [0.731, -0.886],
+     [0.0, -0.9]
+    ],
+    "motion": {"kind": "press", "axis": "toward the middle of the case", "travel_mm": 0.5},
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.4, "size": 0.3, "h": 0.2}},
+    "src": "CORNER2+CORNER+SIDE"
+   },
+   {
+    "id": "side_right_2",
+    "part": "side_key",
+    "section": "side",
+    "surface": "right",
+    "type": "button",
+    "name": "Right side button 2, counted from the rear",
+    "y": 77.0,
+    "z": 22.75,
+    "dia": 11.7,
+    "protrude": 0.0,
+    "style": "rubber unlit",
+    "cap_color": "#232327",
+    "manual_ref": "Right Side 2",
+    "profile_rz": [
+     [0, -3.0], [5.85, -3.0], [5.85, -0.0], [5.119, -0.215], [4.387, -0.399], [3.656, -0.553], [2.925, -0.679], [2.194, -0.776], [1.462, -0.845], [0.731, -0.886],
+     [0.0, -0.9]
+    ],
+    "motion": {"kind": "press", "axis": "toward the middle of the case", "travel_mm": 0.5},
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.4, "size": 0.3, "h": 0.2}},
+    "src": "CORNER2+CORNER+SIDE"
+   },
+   {
+    "id": "side_right_3",
+    "part": "side_key",
+    "section": "side",
+    "surface": "right",
+    "type": "button",
+    "name": "Right side button 3, counted from the rear",
+    "y": 97.4,
+    "z": 22.75,
+    "dia": 11.7,
+    "protrude": 0.0,
+    "style": "rubber unlit",
+    "cap_color": "#232327",
+    "manual_ref": "Right Side 3",
+    "profile_rz": [
+     [0, -3.0], [5.85, -3.0], [5.85, -0.0], [5.119, -0.215], [4.387, -0.399], [3.656, -0.553], [2.925, -0.679], [2.194, -0.776], [1.462, -0.845], [0.731, -0.886],
+     [0.0, -0.9]
+    ],
+    "motion": {"kind": "press", "axis": "toward the middle of the case", "travel_mm": 0.5},
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.4, "size": 0.3, "h": 0.2}},
+    "src": "CORNER2+CORNER+SIDE"
+   }
+  ],
+  "prints": []
+ },
+ "checks": [
+  {"what": "width with the 34.0 mm knob pitch as scale", "measured": 154.0, "published": 154.0, "off_pct": 0.0, "ok": true, "src": "SHOP"},
+  {"what": "height to the knob tops against 2.3 in", "measured": 58.6, "published": 58.4, "off_pct": 0.34, "ok": true, "src": "STORE"},
+  {"what": "USB socket front, width measured on the close photo", "measured": 11.7, "published": 12.0, "off_pct": -2.5, "ok": true, "src": "USB"}
+ ],
+ "models_3d": {"exact": null, "note": "not used: every shape is built from the measurements"},
+ "reference_files": [
+  {
+   "key": "TOP",
+   "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/Midi_Fighter_Twister_-_Hero.jpg?v=1748268126",
+   "title": "Maker's store: black unit from straight above, 1800 px",
+   "kind": "photo"
+  },
+  {
+   "key": "TOPW",
+   "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/Midi_Fighter_Twister_-_Top_White.jpg?v=1748268133",
+   "title": "Maker's store: white unit from straight above, 1800 px",
+   "kind": "photo"
+  },
+  {
+   "key": "RTOP",
+   "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/12577906.jpg",
+   "title": "Shop photo of a real black unit from above, lamps lit, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "FB",
+   "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/Midi_Fighter_Twister_Black_-_Front.jpg?v=1748268809",
+   "title": "Maker's store: black unit from the front, 3204 px",
+   "kind": "photo"
+  },
+  {
+   "key": "FW",
+   "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/Twister_White_Front_final.jpg?v=1748268745",
+   "title": "Maker's store: white unit from the front, 3204 px",
+   "kind": "photo"
+  },
+  {
+   "key": "AB",
+   "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/Twister_-_Black_34_zoomed.jpg?v=1763509561",
+   "title": "Maker's store: black unit over the front right corner, 3204 px",
+   "kind": "photo"
+  },
+  {
+   "key": "AW",
+   "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/Twister_white_3_4.jpg?v=1763509561",
+   "title": "Maker's store: white unit over the front right corner, 3204 px",
+   "kind": "photo"
+  },
+  {
+   "key": "GOLD",
+   "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/GoldTwister1.jpg?v=1751912921",
+   "title": "Maker's store: photo of a real black unit with gold caps, 3024 px",
+   "kind": "photo"
+  },
+  {
+   "key": "SILVER",
+   "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/SilverTwister.jpg?v=1751912921",
+   "title": "Maker's store: photo of a real black unit with silver caps",
+   "kind": "photo"
+  },
+  {
+   "key": "WFRONT",
+   "url": "https://djtechtools.com/wp-content/uploads/2014/04/White_Front_final.jpg",
+   "title": "Maker's launch page: white unit, level photo of the front",
+   "kind": "photo"
+  },
+  {
+   "key": "UNDER",
+   "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/12577911.jpg",
+   "title": "Shop photo of a real black unit from straight below, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "UNDERW",
+   "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/8693079.jpg",
+   "title": "Shop photo of a real white unit from straight below, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "UNDERM",
+   "url": "https://djtechtools.com/wp-content/uploads/2014/04/Black_Bottom.jpg",
+   "title": "Maker's launch page: black unit from straight below",
+   "kind": "photo"
+  },
+  {
+   "key": "DISH",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2014/10/midi_fighter_twister_rear.jpg",
+   "title": "Review: underside of a black unit from an angle",
+   "kind": "photo"
+  },
+  {
+   "key": "REAR",
+   "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/12577921.jpg",
+   "title": "Shop photo of a real black unit: rear wall with the USB socket, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "REARW",
+   "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/8693064.jpg",
+   "title": "Shop photo of a real white unit: rear wall with the USB socket, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "USB",
+   "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/8693094.jpg",
+   "title": "Shop photo, close by: USB socket in its funnel, white unit, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "FRONT",
+   "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/12577916.jpg",
+   "title": "Shop photo of a real black unit: front wall, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "SIGN",
+   "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/8693099.jpg",
+   "title": "Shop photo, close by: front wall, lower edge and foot of a white unit, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "KNOBS",
+   "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/8693084.jpg",
+   "title": "Shop photo, close by: knobs and lamp rings of a white unit, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "CORNER",
+   "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/12577901.jpg",
+   "title": "Shop photo of a real black unit over the rear left corner, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "CORNER2",
+   "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/12577891.jpg",
+   "title": "Shop photo of a real black unit over a front corner, 3000 px",
+   "kind": "photo"
+  },
+  {
+   "key": "SIDE",
+   "url": "https://djtechtools.com/wp-content/uploads/2016/07/Side-buttons_Midi-Fighter-TWister.jpg",
+   "title": "Maker's blog: right end with the three side buttons",
+   "kind": "photo"
+  },
+  {
+   "key": "LEFTEND",
+   "url": "https://djtechtools.com/wp-content/uploads/2014/04/Black_Perspective-1.jpg",
+   "title": "Maker's launch page: left end of the black unit",
+   "kind": "photo"
+  },
+  {
+   "key": "LAMPS",
+   "url": "https://djtechtools.com/wp-content/uploads/2014/04/LED_VIEW.jpg",
+   "title": "Maker's launch page: lamp rings from straight above, some lamps off",
+   "kind": "photo"
+  },
+  {
+   "key": "CIRCLES",
+   "url": "https://djtechtools.com/wp-content/uploads/2014/04/Circles-_Twister.jpg",
+   "title": "Maker's launch page: lamp rings close up from above",
+   "kind": "photo"
+  },
+  {
+   "key": "CAPS",
+   "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/14778949-c240-4ab1-a32f-73f815d4587e.jpg?v=1750353797",
+   "title": "Maker's store: the loose knob caps from the side",
+   "kind": "photo"
+  },
+  {
+   "key": "CAPGOLD",
+   "url": "https://cdn.shopify.com/s/files/1/0017/2972/files/ChromaCapsEncoder-ChromeGold.png?v=1751912921",
+   "title": "Maker's store: one loose gold cap from above and the side",
+   "kind": "photo"
+  },
+  {
+   "key": "USED",
+   "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/0c537992-aa66-4c39-8724-e2b9e6a6c5f6?rule=ecg_mp_eps$_87.jpg",
+   "title": "Used unit on sale",
+   "kind": "photo"
+  },
+  {"key": "CABLE", "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/12577931.jpg", "title": "Shop photo: black unit with the USB cable, 3000 px", "kind": "photo"},
+  {
+   "key": "MANUAL",
+   "url": "https://r2.gear4music.com/media/19/196749/download_196749.pdf",
+   "title": "Maker's user guide 1.01, page 3: numbers of the knobs and side buttons",
+   "kind": "manual",
+   "pdf_page": 3
+  },
+  {"key": "STORE", "url": "https://store.djtechtools.com/products/midi-fighter-twister", "title": "Maker's store page: size, weight, connection", "kind": "page"},
+  {"key": "SHOP", "url": "https://www.thomann.co.uk/dj_techtools_midi_fighter_twister_white.htm", "title": "Shop page: 154 x 154 x 57 mm, 550 g", "kind": "page"},
+  {
+   "key": "LAUNCH",
+   "url": "https://djtechtools.com/2014/04/06/the-midi-fighter-twister-officially-lifts-off/",
+   "title": "Maker's launch page, 6 April 2014",
+   "kind": "page"
+  }
+ ],
+ "gaps": [
+  "inside: no picture of an opened unit was found (maker, shops, reviews, forums and used listings were searched). Not known: board, encoders, lamps, switches, screws, wall thickness.",
+  "left and right end: no picture straight onto an end was found; both ends are measured on angled pictures with solved cameras.",
+  "Published size: the shop says 154 x 154 x 57 mm, the maker 6 x 6 x 2.3 in (152.4 x 152.4 x 58.4). The knob pitch of 34.0 mm follows from the 154.",
+  "Weight: 2.0 lb (0.907 kg) on the maker's page, 0.55 kg at the shop; the packed weight may be meant by the first.",
+  "Screws: none can be seen from below; they may sit under the label or the feet.",
+  "Shops: thomann.co.uk (black unit) and gear4music.ie showed a bot check to the tool and were left alone; their pictures came from the open image servers."
+ ],
+ "bottom_panel": {
+  "reads": "Seen from below with the rear edge (USB) on top, x runs to the left. x0 = left edge of the first letter, x1 = right edge of the last one, y0 = top of the capitals, y1 = their foot; unit coordinates in mm, on the label in the hollow.",
+  "c": "photo",
+  "src": "UNDER+UNDERM",
+  "tol_mm": 0.5,
+  "colour": "#e9e9ee",
+  "prints": [
+   {
+    "kind": "printed_arc_text",
+    "text": "Designed by DJ Tech Tools in San Francisco | Assembled in China | Rated 5V 250 mA | This device is RoHS compliant",
+    "centre": [77.5, 77.0],
+    "r_mm": 44.0,
+    "r_top_mm": 47.0,
+    "from_deg": -116.3,
+    "to_deg": 118.3,
+    "size_mm": 2.6,
+    "note": "degrees from the rear edge, clockwise as seen from below; the tops of the letters point outward"
+   },
+   {
+    "kind": "printed_text",
+    "text": "MIDI FIGHTER TWISTER",
+    "size_mm": 2.34,
+    "font": "plain sans serif capitals, light (Myriad kind)",
+    "x0": 98.15,
+    "x1": 56.84,
+    "y0": 102.71,
+    "y1": 105.05
+   },
+   {"kind": "printed_text", "text": "MF-0007", "size_mm": 2.18, "font": "plain sans serif (Myriad kind)", "x0": 85.1, "x1": 69.9, "y0": 110.15, "y1": 112.33},
+   {"kind": "approval_mark", "what": "FCC mark", "x0": 88.5, "x1": 82.7, "y0": 115.9, "y1": 119.4},
+   {"kind": "approval_mark", "what": "C-tick mark: tick in a disc", "x0": 81.5, "x1": 77.5, "y0": 115.9, "y1": 119.4},
+   {"kind": "approval_mark", "what": "CE mark", "x0": 76.0, "x1": 70.0, "y0": 115.9, "y1": 119.4},
+   {"kind": "approval_mark", "what": "crossed-out bin", "x0": 68.8, "x1": 64.9, "y0": 115.9, "y1": 119.4},
+   {"kind": "brand_mark", "what": "large maker's sign", "note": "leave blank", "x0": 99.0, "x1": 58.3, "y0": 46.3, "y1": 96.4}
+  ]
+ }
+}

@@ -1,0 +1,1563 @@
+{
+ "schema": "parts/2.0",
+ "id": "native-instruments-traktor-kontrol-s5",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "bottom_case",
+   "name": "Case with its front and rear bar",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 500.0, "c": "pub", "src": "SPEC", "how": "50 cm"},
+    "d": {"v": 321.7, "c": "drw", "src": "TOP", "tol": 0.4, "how": "case outline, 1,519.98 px at 4.72494 px per mm; the maker states 32.2 cm"},
+    "h": {"v": 42.0, "c": "drw", "src": "REAR_D", "tol": 0.2, "how": "case without feet: 41.98 on the rear artwork, 42.10 on the front artwork"}
+   },
+   "dims": {
+    "pocket_w": {"v": 500.0, "c": "est", "src": null, "tol": 1, "how": "the plate runs to both ends on the artwork"},
+    "pocket_d": {"v": 293.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "seam line in front of the transport keys - seam line behind the effect knobs"},
+    "pocket_depth": {"v": 1.5, "c": "est", "src": null, "tol": 0.7, "how": "usual thickness of a metal top plate"},
+    "rear_bar_d": {"v": 14.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "seam line behind the effect knobs"},
+    "front_bar_d": {
+     "v": 14.1,
+     "c": "drw",
+     "src": "TOP",
+     "tol": 0.4,
+     "how": "case outline, 1,519.98 px at 4.72494 px per mm; the maker states 32.2 cm - seam line in front of the transport keys"
+    }
+   },
+   "profile": {
+    "kind": "outline_xz",
+    "what": "front view of the case, x from the left edge, z above the desk",
+    "pts": [[6, 3.3], [0, 11], [0, 44.7], [0.6, 45.3], [499.4, 45.3], [500, 44.7], [500, 11], [494, 3.3]],
+    "c": "drw",
+    "src": "REAR_D",
+    "tol": 1.0
+   },
+   "look": {"type": "chassis"},
+   "material": "plastic (est)",
+   "colour": "#161617",
+   "finish": "fine matt",
+   "detail": ["The rear 14 mm and the front 14 mm of the top belong to the case; the metal plate lies between them."],
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "rear outline",
+     "pdf_page": 180
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "front outline",
+     "pdf_page": 186
+    },
+    {
+     "source": "VREAR",
+     "url": "https://virtualdj.com/img/437398/34924/Rear%20panel.png",
+     "shows": "rear wall",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/frontrear.html"
+    }
+   ],
+   "build": ["Extrude the outline along the depth.", "Cut the pocket for the top plate."],
+   "unknown": ["wall thickness", "screws of the underside"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "top_plate",
+   "name": "Top plate (cover)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 500.0, "c": "pub", "src": "SPEC", "how": "50 cm"},
+    "d": {"v": 293.6, "c": "drw", "src": "TOP", "tol": 0.3, "how": "seam line in front of the transport keys - seam line behind the effect knobs"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.7, "how": "usual thickness of a metal top plate"}
+   },
+   "dims": {
+    "deck_seam_x_left": {"v": 150.2, "c": "drw", "src": "TOP", "tol": 0.3, "how": "middle of the grey line"},
+    "deck_seam_x_right": {"v": 350.3, "c": "drw", "src": "TOP", "tol": 0.3, "how": "middle of the grey line"}
+   },
+   "look": {"type": "plate"},
+   "material": "brushed aluminium, black (est)",
+   "colour": "#1d1d1e",
+   "finish": "hairlines from left to right",
+   "detail": ["Two seams split it into deck, mixer, deck."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "outline and every opening",
+     "pdf_page": 141
+    },
+    {
+     "source": "VTOP",
+     "url": "https://virtualdj.com/img/437373/39188/Layout.png",
+     "shows": "brushed look",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout.html"
+    },
+    {
+     "source": "VMIX",
+     "url": "https://virtualdj.com/img/437375/53905/Mixer.png",
+     "shows": "middle panel",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/mixer.html"
+    }
+   ],
+   "build": ["Flat plate between the two bars of the case.", "Cut one opening for every control from assembly.json."],
+   "unknown": ["thickness"],
+   "used_for": ["plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot bar",
+   "kind": "foot",
+   "count": 5,
+   "size": {
+    "w": {"v": 54.1, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "three bars of the same width"},
+    "d": {"v": 12.0, "c": "est", "src": null, "tol": 6, "how": "the depth of the bars shows only from below"},
+    "h": {"v": 3.3, "c": "drw", "src": "REAR_D", "tol": 0.4, "how": "case to desk: 3.58 on the rear artwork, 2.82 on the front artwork"}
+   },
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#0d0d0d",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "three bars across the rear",
+     "pdf_page": 180
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "two bars across the front",
+     "pdf_page": 186
+    }
+   ],
+   "build": ["Flat bar."],
+   "unknown": ["depth"],
+   "used_for": ["foot_rear_1", "foot_rear_2", "foot_rear_3", "foot_front_1", "foot_front_2"]
+  },
+  {
+   "id": "display_glass",
+   "name": "Display glass",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 149.5, "c": "drw", "src": "TOP", "tol": 0.5, "how": "left edge to the deck seam"},
+    "d": {"v": 79.0, "c": "drw", "src": "TOP", "tol": 0.4, "how": "between the two lines, y 60.2 to 139.2"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.8, "how": "looks slightly raised on the render"}
+   },
+   "look": {"type": "panel"},
+   "material": "glossy black plastic or glass",
+   "colour": "#050506",
+   "finish": "high gloss",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VDECK",
+     "url": "https://virtualdj.com/img/437377/83231/Deck.png",
+     "shows": "gloss",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/deck.html"
+    }
+   ],
+   "build": ["Flat slab, printed black behind the border."],
+   "unknown": ["thickness"],
+   "used_for": ["deck_left.glass", "deck_right.glass"]
+  },
+  {
+   "id": "knob_small",
+   "name": "Small rotary knob (effects, HI, MID, LOW, MAIN, BOOTH, CUE MIX, CUE VOL)",
+   "kind": "knob",
+   "count": 24,
+   "size": {
+    "dia": {"v": 15.2, "c": "photo", "src": "VFX", "tol": 0.4, "how": "base of the knob; the artwork draws 14.67"},
+    "h": {
+     "v": 20.7,
+     "c": "photo",
+     "src": "VMIX",
+     "tol": 0.5,
+     "how": "the knob tops lie further apart than their printed rings on the straight-on render, because its camera stands about 1.08 m above the plate; pointer tops 1.0193 to 1.0196 times as far apart; this knob is the tallest piece, so it makes up the stated 66 mm"
+    },
+    "top_dia": {"v": 10.6, "c": "photo", "src": "VFX", "tol": 0.6, "how": "flat top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 9.0, "c": "est", "src": null, "tol": 2, "how": "hole for the shaft, hidden under the knob"},
+    "pointer_w": {"v": 1.2, "c": "drw", "src": "TOP", "tol": 0.2, "how": "white line"},
+    "pointer_len": {"v": 5.8, "c": "drw", "src": "TOP", "tol": 0.2, "how": "white line"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[7.6, 0], [7.6, 1.8], [6.8, 3.0], [6.2, 19.7], [5.3, 20.7], [0, 20.7]],
+    "base": "face of the top plate",
+    "c": "est",
+    "src": "GUIDE35",
+    "tol": 1.0
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#1c1c1d", "body_color": "#141415"},
+   "material": "plastic",
+   "colour": "#161617",
+   "finish": "satin black",
+   "detail": ["White pointer line over the top and down the side."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "ring print is open at the bottom"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan with pointer",
+     "pdf_page": 141
+    },
+    {
+     "source": "GUIDE35",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_setup_guide_english.pdf",
+     "shows": "side outline",
+     "pdf_page": 35
+    },
+    {
+     "source": "VFX",
+     "url": "https://virtualdj.com/img/437396/98310/Effects.png",
+     "shows": "four effect knobs enlarged",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/effects.html"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut the flutes.", "Add the white pointer."],
+   "unknown": ["shaft bore"],
+   "used_for": [
+    "deck_left.fx_knob_1",
+    "deck_left.fx_knob_2",
+    "deck_left.fx_knob_3",
+    "deck_left.fx_knob_4",
+    "deck_right.fx_knob_1",
+    "deck_right.fx_knob_2",
+    "deck_right.fx_knob_3",
+    "deck_right.fx_knob_4",
+    "mixer.hi_c",
+    "mixer.mid_c",
+    "mixer.low_c",
+    "mixer.hi_a",
+    "mixer.mid_a",
+    "mixer.low_a",
+    "mixer.hi_b",
+    "mixer.mid_b",
+    "mixer.low_b",
+    "mixer.hi_d",
+    "mixer.mid_d",
+    "mixer.low_d",
+    "mixer.main",
+    "mixer.booth",
+    "mixer.cuemix",
+    "mixer.cuevol"
+   ]
+  },
+  {
+   "id": "knob_gain",
+   "name": "GAIN knob",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 12.2, "c": "photo", "src": "VMIX", "tol": 0.4, "how": "base of the knob; the artwork draws 11.66"},
+    "h": {
+     "v": 17.0,
+     "c": "photo",
+     "src": "VMIX",
+     "tol": 0.5,
+     "how": "the knob tops lie further apart than their printed rings on the straight-on render, because its camera stands about 1.08 m above the plate; 1.0160 times"
+    },
+    "top_dia": {"v": 8.0, "c": "photo", "src": "VMIX", "tol": 0.6, "how": "flat top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 8.0, "c": "est", "src": null, "tol": 2, "how": "hole for the shaft, hidden under the knob"},
+    "pointer_w": {"v": 0.9, "c": "drw", "src": "TOP", "tol": 0.2, "how": "white line"},
+    "pointer_len": {"v": 4.7, "c": "drw", "src": "TOP", "tol": 0.2, "how": "white line"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[6.1, 0], [6.1, 1.8], [5.3, 3.0], [4.9, 16.0], [4.0, 17.0], [0, 17.0]],
+    "base": "face of the top plate",
+    "c": "est",
+    "src": "GUIDE35",
+    "tol": 1.0
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#1c1c1d", "body_color": "#141415"},
+   "material": "plastic",
+   "colour": "#161617",
+   "finish": "satin black",
+   "detail": ["A smaller sister of knob_small."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "ring print is open at the bottom"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VMIX",
+     "url": "https://virtualdj.com/img/437375/53905/Mixer.png",
+     "shows": "four knobs",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/mixer.html"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut the flutes.", "Add the white pointer."],
+   "unknown": ["shaft bore"],
+   "used_for": ["mixer.gain_c", "mixer.gain_a", "mixer.gain_b", "mixer.gain_d"]
+  },
+  {
+   "id": "knob_filter",
+   "name": "FILTER knob",
+   "kind": "knob",
+   "count": 4,
+   "size": {
+    "dia": {"v": 19.0, "c": "photo", "src": "VMIX", "tol": 0.4, "how": "base of the knob; the artwork draws 18.79"},
+    "h": {
+     "v": 15.3,
+     "c": "photo",
+     "src": "VMIX",
+     "tol": 0.5,
+     "how": "the knob tops lie further apart than their printed rings on the straight-on render, because its camera stands about 1.08 m above the plate; 1.0144 times"
+    },
+    "top_dia": {"v": 14.2, "c": "photo", "src": "VMIX", "tol": 0.8, "how": "flat top"}
+   },
+   "dims": {
+    "opening_dia": {"v": 9.0, "c": "est", "src": null, "tol": 2, "how": "hole for the shaft, hidden under the knob"},
+    "pointer_w": {"v": 1.2, "c": "drw", "src": "TOP", "tol": 0.2, "how": "white line"},
+    "pointer_len": {"v": 8.1, "c": "drw", "src": "TOP", "tol": 0.2, "how": "white line"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[9.5, 0], [9.5, 1.8], [8.7, 3.0], [8.0, 14.3], [7.1, 15.3], [0, 15.3]],
+    "base": "face of the top plate",
+    "c": "est",
+    "src": "GUIDE35",
+    "tol": 1.0
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#1c1c1d", "body_color": "#141415"},
+   "material": "plastic",
+   "colour": "#161617",
+   "finish": "satin black",
+   "detail": ["Large and flat."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "ring print is open at the bottom"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VMIX",
+     "url": "https://virtualdj.com/img/437375/53905/Mixer.png",
+     "shows": "four knobs",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/mixer.html"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut the flutes.", "Add the white pointer."],
+   "unknown": ["shaft bore"],
+   "used_for": ["mixer.filter_c", "mixer.filter_a", "mixer.filter_b", "mixer.filter_d"]
+  },
+  {
+   "id": "encoder_browse",
+   "name": "Push encoder knob (BROWSE, LOOP, TEMPO)",
+   "kind": "encoder",
+   "count": 5,
+   "size": {
+    "dia": {"v": 19.0, "c": "photo", "src": "VDECK", "tol": 0.4, "how": "base of the knob; the artwork draws 18.78"},
+    "h": {
+     "v": 16.2,
+     "c": "photo",
+     "src": "VDECK",
+     "tol": 1.0,
+     "how": "the knob tops lie further apart than their printed rings on the straight-on render, because its camera stands about 1.08 m above the plate; about 1.015 times"
+    },
+    "top_dia": {"v": 12.6, "c": "photo", "src": "VDECK", "tol": 0.8, "how": "flat top"}
+   },
+   "dims": {"opening_dia": {"v": 9.0, "c": "est", "src": null, "tol": 2, "how": "hole for the shaft, hidden under the knob"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[9.5, 0], [9.5, 1.8], [8.7, 3.0], [7.2, 15.2], [6.3, 16.2], [0, 16.2]],
+    "base": "face of the top plate",
+    "c": "est",
+    "src": "GUIDE35",
+    "tol": 1.0
+   },
+   "look": {"type": "encoder", "style": "encoder_small", "cap_color": "#1c1c1d", "body_color": "#141415"},
+   "material": "plastic",
+   "colour": "#161617",
+   "finish": "satin black",
+   "detail": ["No pointer; the top is dished in the middle."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VDECK",
+     "url": "https://virtualdj.com/img/437377/83231/Deck.png",
+     "shows": "BROWSE and LOOP knob",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/deck.html"
+    },
+    {
+     "source": "VMIX",
+     "url": "https://virtualdj.com/img/437375/53905/Mixer.png",
+     "shows": "TEMPO knob",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/mixer.html"
+    }
+   ],
+   "build": ["Revolve the profile.", "Cut the flutes."],
+   "unknown": ["shaft bore"],
+   "used_for": ["deck_left.browse", "deck_left.loop", "deck_right.browse", "deck_right.loop", "mixer.tempo"]
+  },
+  {
+   "id": "key_transport",
+   "name": "SYNC, CUE and PLAY key",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "w": {"v": 23.13, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Ltr2.w"},
+    "d": {"v": 14.12, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Ltr2.h"},
+    "h": {
+     "v": 0.85,
+     "c": "photo",
+     "src": "VTOP",
+     "tol": 0.3,
+     "how": "the knob tops lie further apart than their printed rings on the straight-on render, because its camera stands about 1.08 m above the plate; transport keys 1.00078 times"
+    },
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "corners drawn with a small round"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.83, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "Ltr2.w + dark line round the key x 2"},
+    "opening_d": {"v": 14.82, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "Ltr2.h + dark line round the key x 2"},
+    "opening_corner_r": {"v": 1.1, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {"v": 0.25, "c": "est", "src": null, "tol": 0.2, "how": "fine light edge"}
+   },
+   "look": {"type": "button", "style": "rect", "light": "#22d653", "hole": {"w": 23.83, "d": 14.82}},
+   "material": "translucent plastic (est)",
+   "colour": "#8f8f90",
+   "finish": "satin",
+   "light": {"colour": "#22d653", "where": "the whole key glows"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VDECK",
+     "url": "https://virtualdj.com/img/437377/83231/Deck.png",
+     "shows": "lit keys",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/deck.html"
+    },
+    {
+     "source": "DECK_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "keys with light off",
+     "pdf_page": 143
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover."],
+   "used_for": ["deck_left.sync", "deck_left.cue", "deck_left.play", "deck_right.sync", "deck_right.cue", "deck_right.play"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 23.13, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Ltr1.w"},
+    "d": {"v": 14.12, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Ltr1.h"},
+    "h": {
+     "v": 0.85,
+     "c": "photo",
+     "src": "VTOP",
+     "tol": 0.3,
+     "how": "the knob tops lie further apart than their printed rings on the straight-on render, because its camera stands about 1.08 m above the plate; transport keys 1.00078 times"
+    },
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "corners drawn with a small round"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.83, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "Ltr1.w + dark line round the key x 2"},
+    "opening_d": {"v": 14.82, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "Ltr1.h + dark line round the key x 2"},
+    "opening_corner_r": {"v": 1.1, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {"v": 0.25, "c": "est", "src": null, "tol": 0.2, "how": "fine light edge"},
+    "field_w": {"v": 13.69, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lshiftin.w"},
+    "field_d": {"v": 7.99, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lshiftin.h"}
+   },
+   "look": {"type": "button", "style": "rect", "light": "#ffffff", "hole": {"w": 23.83, "d": 14.82}},
+   "material": "translucent plastic (est)",
+   "colour": "#b9b9ba",
+   "finish": "satin",
+   "light": {"colour": "#ffffff", "where": "the whole key glows"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VDECK",
+     "url": "https://virtualdj.com/img/437377/83231/Deck.png",
+     "shows": "light grey key with a dark field",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/deck.html"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover."],
+   "used_for": ["deck_left.shift", "deck_right.shift"]
+  },
+  {
+   "id": "key_fx",
+   "name": "Effect key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 23.08, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lfxkey1.w"},
+    "d": {"v": 8.11, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lfxkey1.h"},
+    "h": {
+     "v": 0.6,
+     "c": "photo",
+     "src": "VTOP",
+     "tol": 0.3,
+     "how": "the knob tops lie further apart than their printed rings on the straight-on render, because its camera stands about 1.08 m above the plate; effect keys 1.00056 times"
+    },
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "corners drawn with a small round"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.78, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "Lfxkey1.w + dark line round the key x 2"},
+    "opening_d": {"v": 8.81, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "Lfxkey1.h + dark line round the key x 2"},
+    "opening_corner_r": {"v": 1.1, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {"v": 0.25, "c": "est", "src": null, "tol": 0.2, "how": "fine light edge"}
+   },
+   "look": {"type": "button", "style": "rect", "light": "#f59a1c", "hole": {"w": 23.78, "d": 8.81}},
+   "material": "translucent plastic (est)",
+   "colour": "#8f8f90",
+   "finish": "satin",
+   "light": {"colour": "#f59a1c", "where": "the whole key glows"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VFX",
+     "url": "https://virtualdj.com/img/437396/98310/Effects.png",
+     "shows": "lit keys",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/effects.html"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover."],
+   "used_for": [
+    "deck_left.fx_key_1",
+    "deck_left.fx_key_2",
+    "deck_left.fx_key_3",
+    "deck_left.fx_key_4",
+    "deck_right.fx_key_1",
+    "deck_right.fx_key_2",
+    "deck_right.fx_key_3",
+    "deck_right.fx_key_4"
+   ]
+  },
+  {
+   "id": "key_cue",
+   "name": "Mixer CUE key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 23.13, "c": "drw", "src": "TOP", "tol": 0.2, "how": "cueA.w"},
+    "d": {"v": 8.11, "c": "drw", "src": "TOP", "tol": 0.2, "how": "cueA.h"},
+    "h": {
+     "v": 0.6,
+     "c": "photo",
+     "src": "VTOP",
+     "tol": 0.3,
+     "how": "the knob tops lie further apart than their printed rings on the straight-on render, because its camera stands about 1.08 m above the plate; effect keys 1.00056 times"
+    },
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "corners drawn with a small round"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.83, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "cueA.w + dark line round the key x 2"},
+    "opening_d": {"v": 8.81, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "cueA.h + dark line round the key x 2"},
+    "opening_corner_r": {"v": 1.1, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {"v": 0.25, "c": "est", "src": null, "tol": 0.2, "how": "fine light edge"}
+   },
+   "look": {"type": "button", "style": "rect", "light": "#2a8cff", "hole": {"w": 23.83, "d": 8.81}},
+   "material": "translucent plastic (est)",
+   "colour": "#8f8f90",
+   "finish": "satin",
+   "light": {"colour": "#2a8cff", "where": "the whole key glows"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VMIX",
+     "url": "https://virtualdj.com/img/437375/53905/Mixer.png",
+     "shows": "lit keys",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/mixer.html"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover."],
+   "used_for": ["mixer.cue_c", "mixer.cue_a", "mixer.cue_b", "mixer.cue_d"]
+  },
+  {
+   "id": "key_mode",
+   "name": "Framed key (DECK, HOTCUE, FREEZE, REMIX, FLUX, AUX)",
+   "kind": "button",
+   "count": 11,
+   "size": {
+    "w": {"v": 23.11, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lmode1.w"},
+    "d": {"v": 8.13, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lmode1.h"},
+    "h": {
+     "v": 0.6,
+     "c": "photo",
+     "src": "VTOP",
+     "tol": 0.3,
+     "how": "the knob tops lie further apart than their printed rings on the straight-on render, because its camera stands about 1.08 m above the plate; effect keys 1.00056 times"
+    },
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "corners drawn with a small round"}
+   },
+   "dims": {
+    "opening_w": {"v": 23.81, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "Lmode1.w + dark line round the key x 2"},
+    "opening_d": {"v": 8.83, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "Lmode1.h + dark line round the key x 2"},
+    "opening_corner_r": {"v": 1.1, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {"v": 0.25, "c": "est", "src": null, "tol": 0.2, "how": "fine light edge"},
+    "inner_w": {"v": 21.59, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lmodein1.w"},
+    "inner_d": {"v": 6.56, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lmodein1.h"}
+   },
+   "look": {"type": "button", "style": "framed", "light": "#2a8cff", "hole": {"w": 23.81, "d": 8.83}},
+   "material": "translucent plastic (est)",
+   "colour": "#121213",
+   "finish": "satin",
+   "light": {"colour": "#2a8cff", "where": "frame round the edge and the lettering"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VDECK",
+     "url": "https://virtualdj.com/img/437377/83231/Deck.png",
+     "shows": "frames lit in four colours",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/deck.html"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover."],
+   "used_for": [
+    "deck_left.mode_1",
+    "deck_left.mode_2",
+    "deck_left.mode_3",
+    "deck_left.mode_4",
+    "deck_left.deck",
+    "deck_right.mode_1",
+    "deck_right.mode_2",
+    "deck_right.mode_3",
+    "deck_right.mode_4",
+    "deck_right.deck",
+    "mixer.aux"
+   ]
+  },
+  {
+   "id": "key_square",
+   "name": "Small square key (effect assign, S, Q, FILTER on)",
+   "kind": "button",
+   "count": 14,
+   "size": {
+    "w": {"v": 8.04, "c": "drw", "src": "TOP", "tol": 0.2, "how": "fxlA.w"},
+    "d": {"v": 8.04, "c": "drw", "src": "TOP", "tol": 0.2, "how": "fxlA.h"},
+    "h": {
+     "v": 1.1,
+     "c": "photo",
+     "src": "VTOP",
+     "tol": 0.4,
+     "how": "the knob tops lie further apart than their printed rings on the straight-on render, because its camera stands about 1.08 m above the plate; 1.00105 times"
+    },
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "corners drawn with a small round"}
+   },
+   "dims": {
+    "opening_w": {"v": 8.74, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "fxlA.w + dark line round the key x 2"},
+    "opening_d": {"v": 8.74, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "fxlA.h + dark line round the key x 2"},
+    "opening_corner_r": {"v": 1.1, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {"v": 0.25, "c": "est", "src": null, "tol": 0.2, "how": "fine light edge"}
+   },
+   "look": {"type": "button", "style": "rect", "light": "#f59a1c", "hole": {"w": 8.74, "d": 8.74}},
+   "material": "translucent plastic (est)",
+   "colour": "#8f8f90",
+   "finish": "satin",
+   "light": {"colour": "#f59a1c", "where": "the whole key glows"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VMIX",
+     "url": "https://virtualdj.com/img/437375/53905/Mixer.png",
+     "shows": "lit keys",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/mixer.html"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover."],
+   "used_for": [
+    "mixer.fx_left_c",
+    "mixer.fx_right_c",
+    "mixer.filter_on_c",
+    "mixer.fx_left_a",
+    "mixer.fx_right_a",
+    "mixer.filter_on_a",
+    "mixer.fx_left_b",
+    "mixer.fx_right_b",
+    "mixer.filter_on_b",
+    "mixer.fx_left_d",
+    "mixer.fx_right_d",
+    "mixer.filter_on_d",
+    "mixer.snap",
+    "mixer.quant"
+   ]
+  },
+  {
+   "id": "key_back",
+   "name": "BACK key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 8.22, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lback.w"},
+    "d": {"v": 8.12, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lback.h"},
+    "h": {
+     "v": 1.1,
+     "c": "photo",
+     "src": "VTOP",
+     "tol": 0.4,
+     "how": "the knob tops lie further apart than their printed rings on the straight-on render, because its camera stands about 1.08 m above the plate; 1.00105 times"
+    },
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "corners drawn with a small round"}
+   },
+   "dims": {
+    "opening_w": {"v": 8.92, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "Lback.w + dark line round the key x 2"},
+    "opening_d": {"v": 8.82, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "Lback.h + dark line round the key x 2"},
+    "opening_corner_r": {"v": 1.1, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {"v": 0.25, "c": "est", "src": null, "tol": 0.2, "how": "fine light edge"}
+   },
+   "look": {"type": "button", "style": "framed", "light": "#2a8cff", "hole": {"w": 8.92, "d": 8.82}},
+   "material": "translucent plastic (est)",
+   "colour": "#121213",
+   "finish": "satin",
+   "light": {"colour": "#2a8cff", "where": "the whole key glows"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VDECK",
+     "url": "https://virtualdj.com/img/437377/83231/Deck.png",
+     "shows": "dark key with an arrow",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/deck.html"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover."],
+   "used_for": ["deck_left.back", "deck_right.back"]
+  },
+  {
+   "id": "key_display",
+   "name": "Key beside the display",
+   "kind": "button",
+   "count": 16,
+   "size": {
+    "w": {"v": 5.91, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Ldl1.w"},
+    "d": {"v": 5.97, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Ldl1.h"},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.6, "how": "stands out of the display glass a little"},
+    "corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "corners drawn with a small round"}
+   },
+   "dims": {
+    "opening_w": {"v": 6.61, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "Ldl1.w + dark line round the key x 2"},
+    "opening_d": {"v": 6.67, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "Ldl1.h + dark line round the key x 2"},
+    "opening_corner_r": {"v": 1.1, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {"v": 0.25, "c": "est", "src": null, "tol": 0.2, "how": "fine light edge"}
+   },
+   "look": {"type": "button", "style": "rect", "light": "#ffffff", "hole": {"w": 6.61, "d": 6.67}},
+   "material": "translucent plastic (est)",
+   "colour": "#0c0c0d",
+   "finish": "satin",
+   "light": {"colour": "#ffffff", "where": "the whole key glows"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "DECK_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "four keys on each side",
+     "pdf_page": 143
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover."],
+   "used_for": [
+    "deck_left.display_left_1",
+    "deck_left.display_right_1",
+    "deck_left.display_left_2",
+    "deck_left.display_right_2",
+    "deck_left.display_left_3",
+    "deck_left.display_right_3",
+    "deck_left.display_left_4",
+    "deck_left.display_right_4",
+    "deck_right.display_left_1",
+    "deck_right.display_right_1",
+    "deck_right.display_left_2",
+    "deck_right.display_right_2",
+    "deck_right.display_left_3",
+    "deck_right.display_right_3",
+    "deck_right.display_left_4",
+    "deck_right.display_right_4"
+   ]
+  },
+  {
+   "id": "pad",
+   "name": "Pad",
+   "kind": "pad",
+   "count": 16,
+   "size": {
+    "w": {"v": 24.13, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lpad1.w"},
+    "d": {"v": 24.1, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lpad1.h"},
+    "h": {
+     "v": 0.8,
+     "c": "photo",
+     "src": "VTOP",
+     "tol": 0.3,
+     "how": "the knob tops lie further apart than their printed rings on the straight-on render, because its camera stands about 1.08 m above the plate; pads 1.00076 times"
+    },
+    "corner_r": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "corners drawn with a small round"}
+   },
+   "dims": {
+    "opening_w": {"v": 24.83, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "Lpad1.w + dark line round the key x 2"},
+    "opening_d": {"v": 24.8, "c": "photo", "src": "TOP+VDECK", "tol": 0.2, "how": "Lpad1.h + dark line round the key x 2"},
+    "opening_corner_r": {"v": 1.3, "c": "est", "src": null, "tol": 0.3, "how": "follows the key"},
+    "top_bevel": {"v": 0.25, "c": "est", "src": null, "tol": 0.2, "how": "fine light edge"}
+   },
+   "look": {"type": "performance_pad", "style": "rect", "light": "#2a8cff", "hole": {"w": 24.83, "d": 24.8}},
+   "material": "translucent rubber (est)",
+   "colour": "#8f8f90",
+   "finish": "satin",
+   "light": {"colour": "#2a8cff", "where": "the whole key glows"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VDECK",
+     "url": "https://virtualdj.com/img/437377/83231/Deck.png",
+     "shows": "eight lit pads",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/deck.html"
+    }
+   ],
+   "build": ["Rounded box with a small top bevel.", "Cut the opening in the cover."],
+   "used_for": [
+    "deck_left.pad_1",
+    "deck_left.pad_2",
+    "deck_left.pad_3",
+    "deck_left.pad_4",
+    "deck_left.pad_5",
+    "deck_left.pad_6",
+    "deck_left.pad_7",
+    "deck_left.pad_8",
+    "deck_right.pad_1",
+    "deck_right.pad_2",
+    "deck_right.pad_3",
+    "deck_right.pad_4",
+    "deck_right.pad_5",
+    "deck_right.pad_6",
+    "deck_right.pad_7",
+    "deck_right.pad_8"
+   ]
+  },
+  {
+   "id": "display",
+   "name": "Display, 4.3 inch",
+   "kind": "display",
+   "count": 2,
+   "size": {
+    "w": {"v": 95.37, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Llcd.w"},
+    "d": {"v": 54.61, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Llcd.h"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.05, "how": "lies under the glass"}
+   },
+   "look": {"type": "display", "style": "lcd"},
+   "material": "LCD",
+   "colour": "#0a0a0c",
+   "finish": "gloss",
+   "light": {"where": "picture area", "note": "show our own generic picture, never the maker's screen"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "picture area",
+     "pdf_page": 141
+    },
+    {
+     "source": "VDECK",
+     "url": "https://virtualdj.com/img/437377/83231/Deck.png",
+     "shows": "picture area",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/deck.html"
+    },
+    {"source": "CE196", "url": "https://docs.native-instruments.com/pdf-guides/Controller_Editor_Manual_English_2017_11.pdf", "shows": "deck", "pdf_page": 196}
+   ],
+   "build": ["Emissive picture on the glass slab."],
+   "standard_part": "lcd-4.3-480x272",
+   "used_for": ["deck_left.display", "deck_right.display"]
+  },
+  {
+   "id": "strip_window",
+   "name": "Touch strip window with 25 lights",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 122.19, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lglass.w"},
+    "d": {"v": 22.35, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lglass.h"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.3, "how": "nearly flush with the plate"}
+   },
+   "dims": {
+    "opening_w": {"v": 122.19, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lglass.w"},
+    "opening_d": {"v": 22.35, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lglass.h"},
+    "leds_below_window_top": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "close under the face"},
+    "led_w": {"v": 2.3, "c": "photo", "src": "VDECK", "tol": 0.15, "how": "lit field"},
+    "led_d": {"v": 1.4, "c": "photo", "src": "VDECK", "tol": 0.15, "how": "lit field"},
+    "led_pitch": {"v": 4.78, "c": "photo", "src": "VDECK", "tol": 0.03, "how": "25 lights, first to last 114.69 mm"},
+    "led_count": {"v": 25.0, "c": "photo", "src": "VDECK", "tol": 0, "how": "counted"}
+   },
+   "look": {"type": "led_meter", "style": "gloss window"},
+   "material": "black gloss plastic",
+   "colour": "#060607",
+   "finish": "gloss",
+   "light": {"colour": "#1d6f9a blue, #ffc24a and #d0743c for the play position", "count": 25},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "window",
+     "pdf_page": 141
+    },
+    {
+     "source": "STRIP_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "window and lights",
+     "pdf_page": 157
+    },
+    {
+     "source": "VDECK",
+     "url": "https://virtualdj.com/img/437377/83231/Deck.png",
+     "shows": "lit row",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/deck.html"
+    }
+   ],
+   "build": ["Flat window.", "25 lit fields behind it."],
+   "used_for": ["deck_left.strip_window", "deck_right.strip_window"]
+  },
+  {
+   "id": "touch_strip",
+   "name": "Touch strip",
+   "kind": "strip",
+   "count": 2,
+   "size": {
+    "w": {"v": 117.96, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lstrip.w"},
+    "d": {"v": 13.29, "c": "drw", "src": "TOP", "tol": 0.2, "how": "Lstrip.h"},
+    "h": {"v": 0.7, "c": "est", "src": null, "tol": 0.4, "how": "a raised bar with bevelled ends on the render"}
+   },
+   "look": {"type": "touch_strip"},
+   "material": "plastic",
+   "colour": "#2a2a2b",
+   "finish": "fine grain",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VDECK",
+     "url": "https://virtualdj.com/img/437377/83231/Deck.png",
+     "shows": "grain and bevel",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/deck.html"
+    },
+    {
+     "source": "STRIP_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "enlarged",
+     "pdf_page": 157
+    }
+   ],
+   "build": ["Flat bar with bevelled edges."],
+   "used_for": ["deck_left.strip", "deck_right.strip"]
+  },
+  {
+   "id": "loop_window",
+   "name": "Loop length window",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 17.3, "c": "photo", "src": "VDECK", "tol": 0.5, "how": "x 98.7 to the ring"},
+    "d": {"v": 8.3, "c": "photo", "src": "VDECK", "tol": 0.3, "how": "y 150.1 to 158.4"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.2, "how": "flush"}
+   },
+   "dims": {
+    "opening_w": {"v": 17.3, "c": "est", "src": null, "tol": 0.5, "how": "as the window"},
+    "opening_d": {"v": 8.3, "c": "est", "src": null, "tol": 0.3, "how": "as the window"}
+   },
+   "look": {"type": "label"},
+   "material": "black gloss plastic",
+   "colour": "#060607",
+   "finish": "gloss",
+   "light": {"colour": "#1ea6d8", "where": "figure for the loop length"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VDECK",
+     "url": "https://virtualdj.com/img/437377/83231/Deck.png",
+     "shows": "lit dash",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/deck.html"
+    }
+   ],
+   "build": ["Flat window left of the LOOP knob."],
+   "used_for": ["deck_left.loop_window", "deck_right.loop_window"]
+  },
+  {
+   "id": "meter_lens",
+   "name": "Channel level window",
+   "kind": "lens",
+   "count": 4,
+   "size": {
+    "w": {"v": 5.03, "c": "drw", "src": "TOP", "tol": 0.2, "how": "meterC.w"},
+    "d": {"v": 73.06, "c": "drw", "src": "TOP", "tol": 0.2, "how": "meterC.h"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.2, "how": "flush"}
+   },
+   "dims": {
+    "opening_w": {"v": 5.03, "c": "drw", "src": "TOP", "tol": 0.2, "how": "meterC.w"},
+    "opening_d": {"v": 73.06, "c": "drw", "src": "TOP", "tol": 0.2, "how": "meterC.h"},
+    "leds_below_window_top": {"v": 0.05, "c": "est", "src": null, "tol": 0.1, "how": "close under the face"},
+    "led_w": {"v": 1.3, "c": "drw", "src": "MIX_D", "tol": 0.15, "how": "light"},
+    "led_d": {"v": 4.75, "c": "drw", "src": "MIX_D", "tol": 0.15, "how": "light"},
+    "led_pitch": {"v": 6.49, "c": "drw", "src": "MIX_D", "tol": 0.03, "how": "11 lights"}
+   },
+   "look": {"type": "led_meter", "style": "gloss window"},
+   "material": "black gloss plastic",
+   "colour": "#060607",
+   "finish": "gloss",
+   "light": {"colour": "#2aa6e0 from below, #f08c28 on top", "count": 11},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "window",
+     "pdf_page": 141
+    },
+    {
+     "source": "MIX_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "11 lights",
+     "pdf_page": 166
+    },
+    {
+     "source": "VMIX",
+     "url": "https://virtualdj.com/img/437375/53905/Mixer.png",
+     "shows": "lit",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/mixer.html"
+    }
+   ],
+   "build": ["Flat window.", "11 lit fields."],
+   "used_for": ["mixer.level_c", "mixer.level_a", "mixer.level_b", "mixer.level_d"]
+  },
+  {
+   "id": "meter_main",
+   "name": "Main level window",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 5.06, "c": "drw", "src": "TOP", "tol": 0.2, "how": "mmL.w"},
+    "d": {"v": 19.84, "c": "drw", "src": "TOP", "tol": 0.2, "how": "mmL.h"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.2, "how": "flush"}
+   },
+   "dims": {
+    "opening_w": {"v": 5.06, "c": "drw", "src": "TOP", "tol": 0.2, "how": "mmL.w"},
+    "opening_d": {"v": 19.84, "c": "drw", "src": "TOP", "tol": 0.2, "how": "mmL.h"},
+    "leds_below_window_top": {"v": 0.05, "c": "est", "src": null, "tol": 0.1, "how": "close under the face"},
+    "led_w": {"v": 1.3, "c": "drw", "src": "MIX_D", "tol": 0.2, "how": "light"},
+    "led_d": {"v": 1.5, "c": "drw", "src": "MIX_D", "tol": 0.2, "how": "light"},
+    "led_pitch": {"v": 3.64, "c": "photo", "src": "VMIX", "tol": 0.2, "how": "five lights; the artwork has 3.44"}
+   },
+   "look": {"type": "led_meter", "style": "gloss window"},
+   "material": "black gloss plastic",
+   "colour": "#060607",
+   "finish": "gloss",
+   "light": {"colour": "#2aa6e0 from below, #f08c28 on top", "count": 5},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "window",
+     "pdf_page": 141
+    },
+    {
+     "source": "MIX_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "five lights",
+     "pdf_page": 166
+    },
+    {
+     "source": "VMIX",
+     "url": "https://virtualdj.com/img/437375/53905/Mixer.png",
+     "shows": "lit",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/mixer.html"
+    }
+   ],
+   "build": ["Flat window.", "Five lit fields."],
+   "used_for": ["mixer.main_level_l", "mixer.main_level_r"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Channel fader cap",
+   "kind": "fader_cap",
+   "count": 4,
+   "size": {
+    "cap": {
+     "w": {"v": 20.28, "c": "drw", "src": "TOP", "tol": 0.2, "how": "capC.w"},
+     "d": {"v": 6.81, "c": "drw", "src": "TOP", "tol": 0.2, "how": "capC.h"},
+     "h": {
+      "v": 9.0,
+      "c": "photo",
+      "src": "VMIX",
+      "tol": 0.8,
+      "how": "the knob tops lie further apart than their printed rings on the straight-on render, because its camera stands about 1.08 m above the plate; about 1.0084 times"
+     },
+     "color": "#1a1a1b",
+     "line": true,
+     "line_color": "#f0f0f0"
+    }
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#1a1a1b",
+   "finish": "satin black, white line",
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.3, "c": "drw", "src": "TOP", "tol": 0.3, "how": "scale, 15 marks"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VMIX",
+     "url": "https://virtualdj.com/img/437375/53905/Mixer.png",
+     "shows": "four caps",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/mixer.html"
+    }
+   ],
+   "build": ["Cap with a white line across."],
+   "unknown": ["stem under the cap"],
+   "used_for": ["mixer.fader_c", "mixer.fader_a", "mixer.fader_b", "mixer.fader_d"]
+  },
+  {
+   "id": "cross_cap",
+   "name": "Crossfader cap",
+   "kind": "fader_cap",
+   "count": 1,
+   "size": {
+    "cap": {
+     "w": {"v": 20.38, "c": "drw", "src": "TOP", "tol": 0.2, "how": "capX.h"},
+     "d": {"v": 6.62, "c": "drw", "src": "TOP", "tol": 0.2, "how": "capX.w"},
+     "h": {
+      "v": 9.0,
+      "c": "photo",
+      "src": "VMIX",
+      "tol": 0.8,
+      "how": "the knob tops lie further apart than their printed rings on the straight-on render, because its camera stands about 1.08 m above the plate; about 1.0084 times"
+     },
+     "color": "#1a1a1b",
+     "line": true,
+     "line_color": "#f0f0f0"
+    }
+   },
+   "look": {"type": "crossfader"},
+   "material": "plastic",
+   "colour": "#1a1a1b",
+   "finish": "satin black, white line",
+   "motion": {"kind": "slide", "travel_mm": {"v": 42.3, "c": "drw", "src": "TOP", "tol": 0.3, "how": "scale, 17 marks"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plan",
+     "pdf_page": 141
+    },
+    {
+     "source": "VMIX",
+     "url": "https://virtualdj.com/img/437375/53905/Mixer.png",
+     "shows": "cap",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/mixer.html"
+    }
+   ],
+   "build": ["As the channel cap, turned a quarter."],
+   "same_as": "fader_cap",
+   "used_for": ["mixer.crossfader"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red (right)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.43, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "main_r_barrel.w"},
+    "protrude": {"v": 7.5, "c": "est", "src": null, "tol": 2, "how": "length of the barrel of a usual panel socket (standard-parts)"}
+   },
+   "dims": {
+    "recess_dia": {"v": 12.36, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "main_r_ring.w"},
+    "insert_dia": {"v": 5.63, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "main_r_ins.w"},
+    "pin_hole_dia": {"v": 3.96, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "main_r_pin.w"},
+    "pitch": {"v": 16.98, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "centre to centre"}
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "nickel barrel, plastic insert",
+   "colour": "#c8202a",
+   "finish": "nickel",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "four circles",
+     "pdf_page": 180
+    },
+    {
+     "source": "VREAR",
+     "url": "https://virtualdj.com/img/437398/34924/Rear%20panel.png",
+     "shows": "rear",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/frontrear.html"
+    }
+   ],
+   "build": ["Dished recess, metal barrel, coloured insert."],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.main_r", "rear.line_r"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white (left)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.43, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "main_r_barrel.w"},
+    "protrude": {"v": 7.5, "c": "est", "src": null, "tol": 2, "how": "length of the barrel of a usual panel socket (standard-parts)"}
+   },
+   "dims": {
+    "recess_dia": {"v": 12.36, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "main_r_ring.w"},
+    "insert_dia": {"v": 5.63, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "main_r_ins.w"},
+    "pin_hole_dia": {"v": 3.96, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "main_r_pin.w"},
+    "pitch": {"v": 16.98, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "centre to centre"}
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel barrel, plastic insert",
+   "colour": "#e9e9e6",
+   "finish": "nickel",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "four circles",
+     "pdf_page": 180
+    },
+    {
+     "source": "VREAR",
+     "url": "https://virtualdj.com/img/437398/34924/Rear%20panel.png",
+     "shows": "rear",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/frontrear.html"
+    }
+   ],
+   "build": ["Dished recess, metal barrel, coloured insert."],
+   "standard_part": "rca-panel-jack",
+   "same_as": "rca_red",
+   "used_for": ["rear.main_l", "rear.line_l"]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR socket, male",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 18.03, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "xlr_r_in.w"},
+    "protrude": {"v": 0.5, "c": "est", "src": null, "tol": 0.5, "how": "collar nearly flush"}
+   },
+   "dims": {
+    "recess_dia": {"v": 19.63, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "xlr_r_outer.w"},
+    "pin_dia": {"v": 2.54, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "xr1.w"}
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "plastic",
+   "colour": "#0b0b0c",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "three pins",
+     "pdf_page": 180
+    },
+    {
+     "source": "VREAR",
+     "url": "https://virtualdj.com/img/437398/34924/Rear%20panel.png",
+     "shows": "both sockets",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/frontrear.html"
+    }
+   ],
+   "build": ["Round well with three pins."],
+   "standard_part": "xlr-male-panel",
+   "used_for": ["rear.xlr_r", "rear.xlr_l"]
+  },
+  {
+   "id": "jack_trs",
+   "name": "6.35 mm jack socket",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 10.06, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "booth_r_outer.w"},
+    "protrude": {"v": 0.6, "c": "est", "src": null, "tol": 0.5, "how": "low collar"}
+   },
+   "dims": {
+    "bush_dia": {"v": 7.4, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "booth_r_in.w"},
+    "hole_dia": {"v": 6.35, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "dark hole"}
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "metal ring",
+   "colour": "#8d8d90",
+   "finish": "satin metal",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "three circles",
+     "pdf_page": 180
+    },
+    {
+     "source": "VREAR",
+     "url": "https://virtualdj.com/img/437398/34924/Rear%20panel.png",
+     "shows": "three sockets",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/frontrear.html"
+    },
+    {
+     "source": "FRONT_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "phones",
+     "pdf_page": 186
+    }
+   ],
+   "build": ["Ring with a dark hole."],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["rear.booth_r", "rear.booth_l", "rear.mic", "front.phones"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.49, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "usb_plate.w"},
+    "hgt": {"v": 10.44, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "usb_plate.h"},
+    "recess": {"v": 1.0, "c": "est", "src": null, "tol": 0.8, "how": "just inside the wall"}
+   },
+   "dims": {
+    "hole_w": {"v": 12.4, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "usb_hole.w"},
+    "hole_h": {"v": 11.58, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "usb_hole.h"}
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, orange insert",
+   "colour": "#e88a1c",
+   "finish": "plated",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "plate, shell, tongue",
+     "pdf_page": 180
+    },
+    {
+     "source": "VREAR",
+     "url": "https://virtualdj.com/img/437398/34924/Rear%20panel.png",
+     "shows": "orange insert",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/frontrear.html"
+    }
+   ],
+   "build": ["Use the shared USB-B socket with an orange tongue."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "dc_jack",
+   "name": "Power socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.06, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "dc_plate.w"},
+    "hgt": {"v": 11.07, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "dc_plate.h"},
+    "recess": {"v": 1.0, "c": "est", "src": null, "tol": 0.8, "how": "just inside the wall"}
+   },
+   "dims": {
+    "bore_dia": {"v": 5.74, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "dc_bore.w"},
+    "pin_dia": {"v": 1.97, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "dc_pin.w"},
+    "bore_above_middle": {"v": 1.23, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "bore sits above the middle of the block"}
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "black plastic",
+   "colour": "#0c0c0d",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "block, bore and pin",
+     "pdf_page": 180
+    },
+    {
+     "source": "VREAR",
+     "url": "https://virtualdj.com/img/437398/34924/Rear%20panel.png",
+     "shows": "rear",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/frontrear.html"
+    }
+   ],
+   "build": ["Black block with a round bore and a pin."],
+   "standard_part": "dc-barrel-jack",
+   "used_for": ["rear.dc"]
+  },
+  {
+   "id": "power_button",
+   "name": "Power button",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.8, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "power_outer.w"},
+    "protrude": {"v": 2.5, "c": "est", "src": null, "tol": 1.5, "how": "stands out of the wall on the render"}
+   },
+   "look": {"type": "switch", "style": "push_round"},
+   "material": "plastic",
+   "colour": "#1b1b1c",
+   "finish": "satin black",
+   "motion": {"kind": "press", "axis": "y", "travel_mm": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "latching push switch"}},
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "round button",
+     "pdf_page": 180
+    },
+    {
+     "source": "VREAR",
+     "url": "https://virtualdj.com/img/437398/34924/Rear%20panel.png",
+     "shows": "round button",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/frontrear.html"
+    }
+   ],
+   "build": ["Round button."],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "kensington",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 6.7, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "inner edge"},
+    "hgt": {"v": 2.95, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "inner edge"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth of the slot"}
+   },
+   "dims": {"frame_w": {"v": 7.79, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "lock.w"}, "frame_h": {"v": 3.96, "c": "drw", "src": "REAR_D", "tol": 0.25, "how": "lock.h"}},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the case",
+   "colour": "#050505",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "slot",
+     "pdf_page": 180
+    },
+    {
+     "source": "VREAR",
+     "url": "https://virtualdj.com/img/437398/34924/Rear%20panel.png",
+     "shows": "slot under the lock sign",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/frontrear.html"
+    }
+   ],
+   "build": ["Rounded slot."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "jack_mini",
+   "name": "3.5 mm headphone socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.88, "c": "drw", "src": "FRONT_D", "tol": 0.25, "how": "mini_outer.w"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "low collar"}
+   },
+   "dims": {"hole_dia": {"v": 4.18, "c": "drw", "src": "FRONT_D", "tol": 0.25, "how": "mini_in.w"}},
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "metal ring",
+   "colour": "#a9a9ab",
+   "finish": "metal",
+   "references": [
+    {
+     "source": "FRONT_D",
+     "url": "https://www.native-instruments.com/fileadmin/ni_media/downloads/manuals/traktor/traktor_kontrol_s5_manual_english.pdf",
+     "shows": "two circles",
+     "pdf_page": 186
+    },
+    {
+     "source": "VFRONT",
+     "url": "https://virtualdj.com/img/437399/52330/Front%20panel.png",
+     "shows": "light ring",
+     "found_on": "https://virtualdj.com/manuals/hardware/ni/s5/layout/frontrear.html"
+    }
+   ],
+   "build": ["Ring with a dark hole."],
+   "standard_part": "jack-3.5-panel",
+   "used_for": ["front.phones_mini"]
+  }
+ ]
+}

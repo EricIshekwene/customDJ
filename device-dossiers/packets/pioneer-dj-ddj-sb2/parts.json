@@ -1,0 +1,2955 @@
+{
+ "schema": "parts/2.0",
+ "id": "pioneer-dj-ddj-sb2",
+ "units": "mm",
+ "generated": "2026-12-24",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "top_case",
+   "name": "Top case: rim and four walls",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 482.6, "c": "drw", "src": "M11+M7r", "tol": 0.3, "how": "outline between the ends; 487 published minus the 4.7 mm of the MIC LEVEL knob"},
+    "d": {"v": 267.33, "c": "drw", "src": "M11+M7l", "tol": 0.2, "how": "outline between the front and the rear wall; 271.2 published minus the 4.2 mm of the RCA sockets"},
+    "h": {
+     "v": 38.0,
+     "c": "drw",
+     "src": "M7r+M7l",
+     "tol": 0.1,
+     "how": "F281 at 39.43 on the rear view, F51 at 39.34 on the end view - lower edge of the front and rear wall above the desk"
+    }
+   },
+   "dims": {
+    "rim_w_ends": {"v": 2.71, "c": "drw", "src": "M11", "tol": 0.15, "how": "F82.x0"},
+    "rim_w_front_rear": {"v": 2.85, "c": "drw", "src": "M11", "tol": 0.15, "how": "F82.y0"},
+    "wall_edge_r": {"v": 1.0, "c": "drw", "src": "M7r+M7l", "tol": 0.2, "how": "F281 F51"},
+    "wall_thickness_low": {"v": 1.9, "c": "drw", "src": "M7l", "tol": 0.15, "how": "the front and rear wall seen on edge at the lower end"},
+    "wall_thickness_split": {"v": 2.13, "c": "drw", "src": "M7l", "tol": 0.15, "how": "the same wall at the split line"},
+    "end_wall_lower_edge_above_desk": {"v": 15.4, "c": "drw", "src": "M7l", "tol": 0.15, "how": "split line between the top case and the bottom pan"},
+    "wall_panel_inset_outer": {"v": 4.27, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F283 outer edge"},
+    "wall_panel_inset_inner": {"v": 5.6, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F283 inner edge"},
+    "wall_panel_step_width": {"v": 1.33, "c": "drw", "src": "M7r", "tol": 0.1, "how": "F283"},
+    "wall_panel_step_depth": {"v": 0.3, "c": "photo", "src": "UREAR", "tol": 0.15, "how": "the panel plane solved together with the camera"},
+    "wall_panel_groove_w": {"v": 0.7, "c": "photo", "src": "REAR", "tol": 0.15, "how": "dark outer half of the step"},
+    "pocket_w": {"v": 477.17, "c": "drw", "src": "M11", "tol": 0.15, "how": "F82.w"},
+    "pocket_d": {"v": 261.63, "c": "drw", "src": "M11", "tol": 0.15, "how": "F82.h"},
+    "pocket_depth": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "as deep as the printed plate is modelled thick"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "front outline pulled along the depth; hollow; cut open for the printed plate and, between the front and the rear wall, for the bottom pan; a sunk panel in the front and the rear wall; the openings of the sockets, the lock, the MIC LEVEL knob and the jacks cut through the walls. x and y from the middle of the case, heights from the lower edge of the walls",
+    "c": "drw",
+    "src": "M7r+M7l",
+    "tol": 0.15,
+    "base": "lower edge of the front and rear wall, 1.4 mm above the desk",
+    "solids": [
+     {
+      "pts": [
+       [-241.3, 38.0], [-241.3, 17.11], [-241.24, 16.48], [-241.07, 15.87], [-240.8, 15.31], [-240.43, 14.81], [-239.98, 14.38], [-239.45, 14.03], [-215.49, 1.19],
+       [-214.73, 0.82], [-213.97, 0.52], [-213.2, 0.29], [-212.41, 0.13], [-211.6, 0.03], [-210.76, 0], [210.76, 0], [211.6, 0.03], [212.41, 0.13], [213.2, 0.29],
+       [213.97, 0.52], [214.73, 0.82], [215.49, 1.19], [239.45, 14.03], [239.98, 14.38], [240.43, 14.81], [240.8, 15.31], [241.07, 15.87], [241.24, 16.48], [241.3, 17.11],
+       [241.3, 38.0]
+      ],
+      "d": 267.33,
+      "round": 1.0
+     },
+     {"box": [490, 262.9, 15], "at": [0, 0, -1], "cut": true},
+     {"box": [478.3, 263.0, 22.1], "at": [0, 0, 13.9], "cut": true},
+     {"box": [477.17, 261.63, 6], "at": [0, 0, 35.5], "r": 2.66, "cut": true},
+     {
+      "pts": [
+       [-234.51, 33.14], [-235.27, 32.99], [-235.72, 32.72], [-236.09, 32.36], [-236.35, 31.91], [-236.51, 31.14], [-236.51, 18.8], [-236.3, 18.11], [-235.88, 17.54],
+       [-235.44, 17.22], [-212.51, 4.89], [-212.13, 4.77], [-211.65, 4.7], [211.65, 4.7], [212.13, 4.77], [212.51, 4.89], [235.44, 17.22], [235.88, 17.54], [236.3, 18.11],
+       [236.51, 18.8], [236.51, 31.14], [236.35, 31.91], [236.09, 32.36], [235.72, 32.72], [235.27, 32.99], [234.51, 33.14]
+      ],
+      "d": 0.6,
+      "at": [0, -133.665, 0],
+      "cut": true
+     },
+     {
+      "pts": [
+       [-234.51, 33.14], [-235.27, 32.99], [-235.72, 32.72], [-236.09, 32.36], [-236.35, 31.91], [-236.51, 31.14], [-236.51, 18.8], [-236.3, 18.11], [-235.88, 17.54],
+       [-235.44, 17.22], [-212.51, 4.89], [-212.13, 4.77], [-211.65, 4.7], [211.65, 4.7], [212.13, 4.77], [212.51, 4.89], [235.44, 17.22], [235.88, 17.54], [236.3, 18.11],
+       [236.51, 18.8], [236.51, 31.14], [236.35, 31.91], [236.09, 32.36], [235.72, 32.72], [235.27, 32.99], [234.51, 33.14]
+      ],
+      "d": 0.6,
+      "at": [0, 133.665, 0],
+      "cut": true
+     },
+     {"cyl": [14.15, 3.2], "at": [-171.06, -134.27, 15.53], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [14.15, 3.2], "at": [-185.07, -134.27, 15.53], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [7.0, 3.2], "at": [-178.06, -134.27, 22.48], "axis": [0, 1, 0], "cut": true},
+     {"box": [5.3, 3.2, 6.6], "at": [-178.05, -132.67, 15.8], "r": 0, "cut": true},
+     {"box": [12.51, 3.2, 11.51], "at": [-41.96, -132.67, 8.96], "r": 0, "cut": true},
+     {"box": [5.5, 3.2, 2.62], "at": [-41.95, -132.67, 20.1], "r": 0, "cut": true},
+     {"cyl": [5.5, 3.2], "at": [-41.95, -134.27, 22.72], "axis": [0, 1, 0], "cut": true},
+     {"box": [3.1, 3.2, 7.1], "at": [-150.14, -132.67, 14.47], "r": 0, "cut": true},
+     {"cyl": [7.99, 3.2], "at": [-241.9, 41.44, 28.56], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [12.78, 3.2], "at": [-241.9, 64.41, 28.56], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [7.99, 3.2], "at": [-241.9, 86.38, 28.56], "axis": [1, 0, 0], "cut": true},
+     {"cyl": [12.78, 3.2], "at": [-241.9, 104.34, 28.56], "axis": [1, 0, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#151516",
+   "finish": "fine grain on the rim and the walls, smooth panel sunk into the front and rear wall",
+   "detail": [
+    "The real part is one moulding: the printed top face, the rim round it and the four walls (\"control panel\" in the parts list). The printed face is a piece of its own here (top_cover), so that the print can lie on it.",
+    "The front and rear wall reach down to 1.4 mm above the desk and carry the whole trapeze outline; the end walls stop at 15.4 mm, below them the sloped ends of the bottom pan show between the two walls.",
+    "Front and rear wall carry a flat smooth panel, sunk 0.3 mm, that follows the outline 4.3 to 5.6 mm in from the edge. The step round it is 1.33 mm wide: outside a dark groove 0.7 mm wide, then a slope up to the panel.",
+    "Rear wall: two round holes that touch, with a round lug for a screw between them (MASTER OUT), the lock slot, a square window with a round tab on top (USB). Left end: four round holes.",
+    "Both ends carry the maker's name in thin sunk outlines: leave that zone smooth."
+   ],
+   "references": [
+    {
+     "source": "M7r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "outline, sunk panel and its step, openings of the rear wall",
+     "pdf_page": 7
+    },
+    {
+     "source": "M7l",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "end wall, split line, thickness of the front and rear wall, holes of the left end",
+     "pdf_page": 7
+    },
+    {
+     "source": "SM28",
+     "url": "https://instrumentalparts.com/content/pdf/DDJ-SB2.pdf",
+     "shows": "number 35 on the exploded view",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/",
+     "pdf_page": 2
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "front wall, left end and rim",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "LOW",
+     "url": "https://www.pioneerdj.com/product-images/1424/8cd39d7b-7568-4a5f-a89a-4cd0b6907b8e/ddj-sb2_7.png",
+     "shows": "front wall and right end",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://www.pioneerdj.com/product-images/1421/efcebb2f-ead8-45e0-8445-7d2d51324032/ddj-sb2_4.png",
+     "shows": "left end straight on",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://i.ebayimg.com/images/g/vwsAAOSw2G5kOzVn/s-l1600.jpg",
+     "shows": "rear wall of a used unit close up: panel, step and openings",
+     "found_on": "https://www.ebay.com/itm/285204258367"
+    },
+    {
+     "source": "ULEFT",
+     "url": "https://i.ebayimg.com/images/g/P78AAOSwY6dkOzVq/s-l1600.jpg",
+     "shows": "left end of a used unit",
+     "found_on": "https://www.ebay.com/itm/285204258367"
+    },
+    {
+     "source": "URIGHT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/a7dc8ecee5a522f55b7afd823164dfd4c1dd65ef26fcb5e419af12e3be774701/i-img1200x1200-17979252357126q1piu037.jpg",
+     "shows": "right end of a used unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1257274858"
+    },
+    {
+     "source": "BFRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/08/02_Pioneer_DDJ-SB2_81-2048x1205.jpg",
+     "shows": "front straight on",
+     "found_on": "https://www.bonedo.de/artikel/pioneer-ddj-sb2-test"
+    }
+   ],
+   "build": [
+    "Extrude the front outline along the full depth and round every outer edge 1 mm.",
+    "Hollow it from below; leave 2 mm walls.",
+    "Between the front and the rear wall take everything below the split line away: the bottom pan goes there.",
+    "Cut the opening for the printed plate and leave the grained rim.",
+    "Sink the panels into the front and rear wall.",
+    "Cut the openings of the rear wall and of the left end."
+   ],
+   "unknown": ["ribs inside"],
+   "maker_part_no": "DNK6454",
+   "used_for": ["case"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover: the printed top face",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 477.17, "c": "drw", "src": "M11", "tol": 0.15, "how": "F82.w"},
+    "d": {"v": 261.63, "c": "drw", "src": "M11", "tol": 0.15, "how": "F82.h"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "usual wall of a moulded top"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.66, "c": "drw", "src": "M11", "tol": 0.15, "how": "F82.r"},
+    "mixer_x0": {"v": 185.36, "c": "drw", "src": "M11", "tol": 0.1, "how": "F1931: middle of the printed line left of the mixer"},
+    "mixer_x1": {"v": 297.24, "c": "drw", "src": "M11", "tol": 0.1, "how": "F1932: middle of the printed line right of the mixer"}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est), printed",
+   "colour": "#1a1a1c decks, #0c0c0d mixer",
+   "finish": "decks: dark print with fine hairlines from left to right; mixer: smooth gloss black",
+   "detail": ["One moulding with the top case; the printed field starts 2.7 to 2.9 mm in from the edge of the case."],
+   "references": [
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "outline F82, every opening",
+     "pdf_page": 11
+    },
+    {
+     "source": "FLAT",
+     "url": "https://m.cdn.sera.to/v3/hardware/pioneer/ddj-sb2/gallery/top-down-flat/pioneer-ddj-sb2-top-down-flat-xl.jpg",
+     "shows": "decks and mixer from above",
+     "found_on": "https://serato.com/dj/hardware/pioneer-ddj-sb2"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1418/29b0afae-bd1a-4274-a7ed-72b0fd2c259d/ddj-sb2_1.png",
+     "shows": "brushed decks and gloss mixer",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "edge of the printed field and the rim",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    }
+   ],
+   "build": ["Flat plate, corner radius as given.", "Cut one opening for every control from assembly.json.", "Hairlines run along x on the decks."],
+   "unknown": ["true thickness"],
+   "maker_part_no": "DNK6454",
+   "used_for": ["cover"]
+  },
+  {
+   "id": "bottom_pan",
+   "name": "Bottom pan with sloped ends and finger grips (chassis)",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 477.25, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "F561: x 2.69 to 479.94"},
+    "d": {"v": 262.1, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "F561: y 2.58 to 264.68"},
+    "h": {"v": 16.7, "c": "est", "src": null, "tol": 1, "how": "the upper ends of its slopes reach up behind the lower edge of the end walls"}
+   },
+   "dims": {
+    "floor_above_desk": {"v": 1.7, "c": "drw", "src": "M7l", "tol": 0.1, "how": "floor line"},
+    "gap_to_the_walls": {"v": 0.4, "c": "drw", "src": "RBSV+M7l", "tol": 0.2, "how": "dark gap between the walls and the pan; the end view shows .6"},
+    "floor_thickness": {"v": 2.5, "c": "est", "src": null, "tol": 0.5, "how": "usual wall of a moulded case"},
+    "end_slope_deg": {"v": 28.2, "c": "drw", "src": "M7r", "tol": 0.3, "how": "follows the walls"},
+    "grip_x0": {"v": 2.78, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "F294: outer edge of the grip at the left end; the right end is its mirror image"},
+    "grip_x1": {"v": 27.16, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "F294: inner edge, in the slope"},
+    "grip_y0": {"v": 84.16, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "F294; the end view shows 84.34"},
+    "grip_y1": {"v": 183.18, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "F294; the end view shows 182.98"},
+    "grip_corner_r": {"v": 6.6, "c": "drw", "src": "RBSV", "tol": 0.5, "how": "F294"},
+    "grip_floor_x1": {"v": 21.09, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "F112: the floor of the grip ends here, the inner wall leans from here to grip_x1"},
+    "grip_floor_y0": {"v": 86.53, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "F112 at x 16.5"},
+    "grip_floor_y1": {"v": 180.83, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "F112 at x 16.5"},
+    "grip_floor_above_desk": {"v": 14.9, "c": "photo", "src": "UBOT+UBOT2", "tol": 1.0, "how": "the floor is level: the drawn outlines laid on two photos with solved cameras"},
+    "grip_rib_w": {"v": 1.93, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "F131 to F133"},
+    "grip_rib_len": {"v": 70.04, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "F131 to F133"},
+    "grip_rib_count": {"v": 3.0, "c": "drw", "src": "RBSV", "tol": 0, "how": "in each grip"},
+    "grip_rib_pitch": {"v": 5.02, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "F131 to F133"},
+    "grip_rib_h": {"v": 0.9, "c": "est", "src": null, "tol": 0.3, "how": "half round bars"},
+    "screw_well_dia": {"v": 8.5, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "13 wells"},
+    "screw_well_dia_in_plate": {"v": 7.9, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "the two wells in the printed plate"},
+    "screw_head_depth": {"v": 20.0, "c": "photo", "src": "UFOOT", "tol": 3, "how": "glint of the head seen through the well, camera solved; the same as on the sister unit"},
+    "screw_head_depth_in_plate": {"v": 8.0, "c": "photo", "src": "UPLATE15", "tol": 1.5, "how": "both heads in the wells of the type plate, camera solved"},
+    "foot_pocket_w": {"v": 11.2, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "square pocket of each foot"},
+    "foot_pocket_depth": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "the plate of the foot looks out of it"},
+    "print_field_x0": {"v": 65.8, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.7, "how": "smooth field that carries the print"},
+    "print_field_x1": {"v": 276.5, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.7, "how": "smooth field"},
+    "print_field_y0": {"v": 17.0, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.7, "how": "smooth field"},
+    "print_field_y1": {"v": 118.0, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.7, "how": "smooth field"},
+    "type_plate_frame_x0": {"v": 209.8, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "white frame, line .45, dividers at y 52.3, 66.2 and 77.0; two units agree within .3"},
+    "type_plate_frame_y0": {"v": 23.8, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "white frame, line .45, dividers at y 52.3, 66.2 and 77.0; two units agree within .3"},
+    "type_plate_frame_x1": {"v": 272.7, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "white frame, line .45, dividers at y 52.3, 66.2 and 77.0; two units agree within .3"},
+    "type_plate_frame_y1": {"v": 92.7, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "white frame, line .45, dividers at y 52.3, 66.2 and 77.0; two units agree within .3"},
+    "serial_sticker_x0": {"v": 216.4, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "white sticker between printed corner marks; two units agree within .3"},
+    "serial_sticker_y0": {"v": 95.5, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "white sticker between printed corner marks; two units agree within .3"},
+    "serial_sticker_x1": {"v": 266.3, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "white sticker between printed corner marks; two units agree within .3"},
+    "serial_sticker_y1": {"v": 115.8, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "white sticker between printed corner marks; two units agree within .3"},
+    "fcc_frame_x0": {"v": 69.1, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "white frame, corner r 1, four lines of small print; two units agree within .3"},
+    "fcc_frame_y0": {"v": 23.6, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "white frame, corner r 1, four lines of small print; two units agree within .3"},
+    "fcc_frame_x1": {"v": 196.1, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "white frame, corner r 1, four lines of small print; two units agree within .3"},
+    "fcc_frame_y1": {"v": 47.7, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "white frame, corner r 1, four lines of small print; two units agree within .3"},
+    "ices_frame_x0": {"v": 69.1, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "small white frame; two units agree within .3"},
+    "ices_frame_y0": {"v": 50.0, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "small white frame; two units agree within .3"},
+    "ices_frame_x1": {"v": 111.3, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "small white frame; two units agree within .3"},
+    "ices_frame_y1": {"v": 58.9, "c": "photo", "src": "UBOT+UBOT2", "tol": 0.4, "how": "small white frame; two units agree within .3"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "shell with sloped ends; a finger grip with a level floor in each slope and three half round bars in it; 15 screw wells with their posts; five square pockets for the feet. x and y from the middle of the case, heights from the lower edge of the walls",
+    "c": "drw",
+    "src": "RBSV+M7r",
+    "tol": 0.2,
+    "base": "lower edge of the front and rear wall, 1.4 mm above the desk",
+    "solids": [
+     {
+      "pts": [
+       [-238.61, 17.0], [-238.61, 13.74], [-215.3, 1.42], [-213.9, 0.82], [-212.4, 0.43], [-210.7, 0.3], [210.7, 0.3], [212.4, 0.43], [213.9, 0.82], [215.3, 1.42],
+       [238.61, 13.74], [238.61, 17.0]
+      ],
+      "d": 262.1
+     },
+     {
+      "pts": [[-236.7, 25], [-236.7, 16.0], [-214.5, 3.9], [-212.4, 2.9], [-210.7, 2.8], [210.7, 2.8], [212.4, 2.9], [214.5, 3.9], [236.7, 16.0], [236.7, 25]],
+      "d": 257,
+      "cut": true
+     },
+     {"cyl": [11, 24], "at": [-206.28, -1.51, 0.5], "colour": "#131314"},
+     {"cyl": [11, 24], "at": [-204.25, -103.64, 0.5], "colour": "#131314"},
+     {"cyl": [11, 24], "at": [-208.24, 116.66, 0.5], "colour": "#131314"},
+     {"cyl": [11, 24], "at": [-134.15, -62.04, 0.5], "colour": "#131314"},
+     {"cyl": [11, 24], "at": [-134.15, 125.16, 0.5], "colour": "#131314"},
+     {"cyl": [11, 24], "at": [-63.09, 116.65, 0.5], "colour": "#131314"},
+     {"cyl": [11, 24], "at": [-60.04, -1.45, 0.5], "colour": "#131314"},
+     {"cyl": [11, 24], "at": [-21.01, -62.04, 0.5], "colour": "#131314"},
+     {"cyl": [11, 24], "at": [49.08, -108.61, 0.5], "colour": "#131314"},
+     {"cyl": [11, 24], "at": [63.04, -1.46, 0.5], "colour": "#131314"},
+     {"cyl": [11, 24], "at": [63.04, 116.65, 0.5], "colour": "#131314"},
+     {"cyl": [11, 24], "at": [134.15, 125.16, 0.5], "colour": "#131314"},
+     {"cyl": [11, 24], "at": [194.26, -103.58, 0.5], "colour": "#131314"},
+     {"cyl": [11, 24], "at": [205.27, 116.65, 0.5], "colour": "#131314"},
+     {"cyl": [11, 24], "at": [206.24, -1.46, 0.5], "colour": "#131314"},
+     {
+      "box": [26, 104, 8],
+      "at": [-225.1, 0, 9.0],
+      "within": {
+       "pts": [
+        [-238.61, 17.0], [-238.61, 13.74], [-215.3, 1.42], [-213.9, 0.82], [-212.4, 0.43], [-210.7, 0.3], [210.7, 0.3], [212.4, 0.43], [213.9, 0.82], [215.3, 1.42],
+        [238.61, 13.74], [238.61, 17.0]
+       ],
+       "d": 262
+      }
+     },
+     {
+      "box": [26, 104, 8],
+      "at": [225.1, 0, 9.0],
+      "within": {
+       "pts": [
+        [-238.61, 17.0], [-238.61, 13.74], [-215.3, 1.42], [-213.9, 0.82], [-212.4, 0.43], [-210.7, 0.3], [210.7, 0.3], [212.4, 0.43], [213.9, 0.82], [215.3, 1.42],
+        [238.61, 13.74], [238.61, 17.0]
+       ],
+       "d": 262
+      }
+     },
+     {
+      "xy": [
+       [-238.5, 49.45], [-238.44, 49.4], [-238.38, 49.34], [-238.32, 49.29], [-238.25, 49.24], [-238.18, 49.2], [-238.11, 49.16], [-238.04, 49.12], [-237.96, 49.09],
+       [-237.88, 49.06], [-237.8, 49.04], [-237.72, 49.03], [-237.64, 49.02], [-224.81, 47.2], [-224.23, 47.04], [-223.68, 46.83], [-223.15, 46.56], [-222.64, 46.24],
+       [-222.18, 45.88], [-221.75, 45.48], [-221.36, 45.04], [-221.03, 44.57], [-220.74, 44.06], [-220.5, 43.53], [-220.33, 42.97], [-220.21, 42.39], [-220.21, -42.31],
+       [-220.33, -42.88], [-220.5, -43.44], [-220.74, -43.97], [-221.03, -44.47], [-221.36, -44.95], [-221.75, -45.38], [-222.18, -45.78], [-222.64, -46.14],
+       [-223.15, -46.46], [-223.68, -46.73], [-224.23, -46.94], [-224.81, -47.1], [-237.64, -48.93], [-237.72, -48.95], [-237.8, -48.98], [-237.88, -49.01],
+       [-237.96, -49.04], [-238.04, -49.07], [-238.11, -49.1], [-238.18, -49.14], [-238.25, -49.17], [-238.32, -49.21], [-238.38, -49.26], [-238.44, -49.3], [-238.5, -49.35]
+      ],
+      "h": 15.5,
+      "at": [0, 0, -2],
+      "cut": true
+     },
+     {"pts": [[-220.4, 13.5], [-214.3, 0.6], [-214.3, -2], [-220.4, -2]], "d": 85.7, "cut": true},
+     {
+      "xy": [
+       [238.5, -49.35], [238.44, -49.3], [238.38, -49.26], [238.32, -49.21], [238.25, -49.17], [238.18, -49.14], [238.11, -49.1], [238.04, -49.07], [237.96, -49.04],
+       [237.88, -49.01], [237.8, -48.98], [237.72, -48.95], [237.64, -48.93], [224.81, -47.1], [224.23, -46.94], [223.68, -46.73], [223.15, -46.46], [222.64, -46.14],
+       [222.18, -45.78], [221.75, -45.38], [221.36, -44.95], [221.03, -44.47], [220.74, -43.97], [220.5, -43.44], [220.33, -42.88], [220.21, -42.31], [220.21, 42.39],
+       [220.33, 42.97], [220.5, 43.53], [220.74, 44.06], [221.03, 44.57], [221.36, 45.04], [221.75, 45.48], [222.18, 45.88], [222.64, 46.24], [223.15, 46.56],
+       [223.68, 46.83], [224.23, 47.04], [224.81, 47.2], [237.64, 49.02], [237.72, 49.03], [237.8, 49.04], [237.88, 49.06], [237.96, 49.09], [238.04, 49.12], [238.11, 49.16],
+       [238.18, 49.2], [238.25, 49.24], [238.32, 49.29], [238.38, 49.34], [238.44, 49.4], [238.5, 49.45]
+      ],
+      "h": 15.5,
+      "at": [0, 0, -2],
+      "cut": true
+     },
+     {"pts": [[220.4, 13.5], [214.3, 0.6], [214.3, -2], [220.4, -2]], "d": 85.7, "cut": true},
+     {"cyl": [8.5, 21.7], "at": [-206.28, -1.51, -1], "cut": true},
+     {"cyl": [8.5, 21.7], "at": [-204.25, -103.64, -1], "cut": true},
+     {"cyl": [8.5, 21.7], "at": [-208.24, 116.66, -1], "cut": true},
+     {"cyl": [7.9, 9.9], "at": [-134.15, -62.04, -1], "cut": true},
+     {"cyl": [7.9, 21.7], "at": [-134.15, 125.16, -1], "cut": true},
+     {"cyl": [8.5, 21.7], "at": [-63.09, 116.65, -1], "cut": true},
+     {"cyl": [8.5, 21.7], "at": [-60.04, -1.45, -1], "cut": true},
+     {"cyl": [7.9, 9.9], "at": [-21.01, -62.04, -1], "cut": true},
+     {"cyl": [8.5, 21.7], "at": [49.08, -108.61, -1], "cut": true},
+     {"cyl": [8.5, 21.7], "at": [63.04, -1.46, -1], "cut": true},
+     {"cyl": [8.5, 21.7], "at": [63.04, 116.65, -1], "cut": true},
+     {"cyl": [8.5, 21.7], "at": [134.15, 125.16, -1], "cut": true},
+     {"cyl": [8.5, 21.7], "at": [194.26, -103.58, -1], "cut": true},
+     {"cyl": [8.5, 21.7], "at": [205.27, 116.65, -1], "cut": true},
+     {"cyl": [8.5, 21.7], "at": [206.24, -1.46, -1], "cut": true},
+     {"box": [11.2, 11.2, 1.0], "at": [-194.24, -116.61, -0.2], "r": 0.3, "cut": true},
+     {"box": [11.2, 11.2, 1.0], "at": [194.21, -116.61, -0.2], "r": 0.3, "cut": true},
+     {"box": [11.2, 11.2, 1.0], "at": [0.01, -0.01, -0.2], "r": 0.3, "cut": true},
+     {"box": [11.2, 11.2, 1.0], "at": [-194.24, 116.67, -0.2], "r": 0.3, "cut": true},
+     {"box": [11.2, 11.2, 1.0], "at": [194.21, 116.67, -0.2], "r": 0.3, "cut": true},
+     {"cyl": [1.93, 68.1], "at": [-233.79, -34.05, 13.3], "axis": [0, 1, 0], "within": {"box": [482, 262, 16]}},
+     {"cyl": [1.93, 68.1], "at": [-228.76, -34.05, 13.3], "axis": [0, 1, 0], "within": {"box": [482, 262, 16]}},
+     {"cyl": [1.93, 68.1], "at": [-223.74, -34.05, 13.3], "axis": [0, 1, 0], "within": {"box": [482, 262, 16]}},
+     {"cyl": [1.93, 68.1], "at": [233.79, -34.05, 13.3], "axis": [0, 1, 0], "within": {"box": [482, 262, 16]}},
+     {"cyl": [1.93, 68.1], "at": [228.76, -34.05, 13.3], "axis": [0, 1, 0], "within": {"box": [482, 262, 16]}},
+     {"cyl": [1.93, 68.1], "at": [223.74, -34.05, 13.3], "axis": [0, 1, 0], "within": {"box": [482, 262, 16]}}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "ABS (est)",
+   "colour": "#131314",
+   "finish": "fine matt grain; the printed field is smooth",
+   "detail": [
+    "Both ends slope up at 28 degrees to the lower edge of the end walls.",
+    "Each slope has a finger grip 99 mm long. Its floor is level, so it is flush at the outer edge and about 11 mm deep on the inside; the inner wall leans.",
+    "Three half round bars 70 mm long run along the floor of each grip.",
+    "15 round screw wells: 13 are 8.5 mm wide with the head about 20 mm deep (they look black), the two in the printed field are 7.9 mm wide with the head 8 mm deep.",
+    "White print on the smooth field at the rear, read with the rear edge up as seen from below (x runs from right to left then). Type plate: frame 62.9 x 68.9 mm with a blank maker logo zone (x 215.5 to 267.1, y 28.4 to 35.9) and lines of capitals 2.4 mm high: DJ CONTROLLER MODEL DDJ-SB2 (y 40.4 to 42.8), CONTRÔLEUR POUR DJ MODÈLE DDJ-SB2 (44.6 to 47.0), the same in Chinese (48.4 to 51.0); MADE IN MALAYSIA (54.0 to 56.6), FABRIQUÉ EN MALAISIE (58.0 to 60.4), Chinese (62.0 to 65.0); 5 V ⎓ 500 mA (70.3 to 72.8); three lines with the maker's name (79.3 to 91.0): leave these blank.",
+    "Left of it, seen from below to the right: a framed block of four lines about the FCC rules, below it a small frame CAN ICES-3 (B)/NMB-3(B), two addresses under thin rules (y 55.0 and 77.3, x 141.3 to 196.4) and two rows of approval marks (y 66.5 to 76.6 and 84.0 to 98.5). Write neutral small print there or leave the marks out; never copy the serial number or the key of the sticker.",
+    "The print of 2015 differs: the 5 V line stands above the maker's name and the frame is taller."
+   ],
+   "references": [
+    {
+     "source": "RBSV",
+     "url": "https://instrumentalparts.com/content/pdf/DDJRB.pdf",
+     "shows": "bottom view to scale: outline, grips, ribs, wells, pockets of the feet",
+     "found_on": "https://instrumentalparts.com/",
+     "pdf_page": 2
+    },
+    {
+     "source": "UBOT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/af2cefe90168ad172fb1ea5c3ae3c67a6225ad54581953964051b46be2239893/i-img900x1200-1784144850349303vp7jdy31.jpg",
+     "shows": "whole bottom straight on",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1237223736"
+    },
+    {
+     "source": "UBOT2",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/a7dc8ecee5a522f55b7afd823164dfd4c1dd65ef26fcb5e419af12e3be774701/i-img1200x1200-17979252358588rlojyi37.jpg",
+     "shows": "whole bottom of a second unit, 1200 px",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1257274858"
+    },
+    {
+     "source": "UFOOT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/af2cefe90168ad172fb1ea5c3ae3c67a6225ad54581953964051b46be2239893/i-img900x1200-17841448503493127o25tp31.jpg",
+     "shows": "foot, wells and grain close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1237223736"
+    },
+    {
+     "source": "UPLATE",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/a7dc8ecee5a522f55b7afd823164dfd4c1dd65ef26fcb5e419af12e3be774701/i-img1200x1200-17979252358862ijsmej37.jpg",
+     "shows": "printed type plate",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1257274858"
+    },
+    {
+     "source": "UPLATE15",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1080x1080-17981006338435f67ndj36.jpg",
+     "shows": "the older print and two screws",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1257537015"
+    },
+    {
+     "source": "M7l",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "floor, gap to the walls and the grip in the slope",
+     "pdf_page": 7
+    },
+    {
+     "source": "SM28",
+     "url": "https://instrumentalparts.com/content/pdf/DDJ-SB2.pdf",
+     "shows": "number 36 on the exploded view: posts and ribs inside",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/",
+     "pdf_page": 2
+    },
+    {
+     "source": "LEFT",
+     "url": "https://www.pioneerdj.com/product-images/1421/efcebb2f-ead8-45e0-8445-7d2d51324032/ddj-sb2_4.png",
+     "shows": "slope and grip under the left end",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    }
+   ],
+   "build": [
+    "Shell with the outline of the lower case, 2.5 mm thick, 0.4 mm short of the front and rear wall.",
+    "Cut the two finger grips and set the bars in them.",
+    "Cut 15 screw wells with posts behind them.",
+    "Cut the five square pockets for the feet.",
+    "Smooth field for the print."
+   ],
+   "unknown": ["ribs inside"],
+   "maker_part_no": "DNK6471",
+   "used_for": ["pan"]
+  },
+  {
+   "id": "foot",
+   "name": "Square rubber foot",
+   "kind": "foot",
+   "count": 5,
+   "size": {
+    "w": {"v": 10.59, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "plate"},
+    "d": {"v": 10.59, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "plate"},
+    "h": {"v": 1.9, "c": "drw", "src": "RBSV", "tol": 0.3, "how": "lower face of the plate 1.5 mm above the desk, plus the part in the pocket"}
+   },
+   "dims": {
+    "pad_w": {"v": 9.38, "c": "drw", "src": "M7r+M7l", "tol": 0.15, "how": "F267 F363 at the plate"},
+    "pad_lower_w": {"v": 8.98, "c": "drw", "src": "M7r+M7l", "tol": 0.15, "how": "F267 F363 at its lower face"},
+    "plate_lower_face_z": {"v": 1.5, "c": "drw", "src": "M7r+M7l", "tol": 0.1, "how": "above the desk"},
+    "pad_lower_face_z": {"v": 0.5, "c": "drw", "src": "M7r+M7l", "tol": 0.1, "how": "above the desk"},
+    "dome_dia": {"v": 5.39, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F103"},
+    "dome_h": {"v": 0.5, "c": "drw", "src": "M7r", "tol": 0.1, "how": "F103"},
+    "pocket_w": {"v": 11.2, "c": "drw", "src": "RBSV", "tol": 0.15, "how": "square pocket in the pan"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "heights from the desk: dome, square pad with leaning sides, plate",
+    "c": "drw",
+    "src": "M7r+M7l+RBSV",
+    "tol": 0.1,
+    "base": "desk",
+    "solids": [
+     {"inset": [[0.2, 0.5], [0, 1.14], [0, 1.5]], "w": 9.38, "d": 9.38, "r": 0.5},
+     {"box": [10.59, 10.59, 0.4], "at": [0, 0, 1.5], "r": 0.4},
+     {"rz": [[0, 0], [0.9, 0.05], [1.57, 0.15], [2.14, 0.3], [2.33, 0.43], [2.695, 0.5], [2.695, 0.8], [0, 0.8]]}
+    ]
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0d0d0d",
+   "finish": "matt",
+   "detail": [
+    "A square plate, on it a square pad with leaning sides, on that a small round dome; only the dome touches the desk.",
+    "It sits in a shallow square pocket of the pan, with a gap of 0.3 mm round it."
+   ],
+   "references": [
+    {
+     "source": "UFOOT",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0207/user/af2cefe90168ad172fb1ea5c3ae3c67a6225ad54581953964051b46be2239893/i-img900x1200-17841448503493127o25tp31.jpg",
+     "shows": "foot in its pocket close up",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/j1237223736"
+    },
+    {
+     "source": "RBSV",
+     "url": "https://instrumentalparts.com/content/pdf/DDJRB.pdf",
+     "shows": "five feet to scale",
+     "found_on": "https://instrumentalparts.com/",
+     "pdf_page": 2
+    },
+    {
+     "source": "M7r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "three feet across",
+     "pdf_page": 7
+    },
+    {
+     "source": "M7l",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "three feet along the depth",
+     "pdf_page": 7
+    },
+    {
+     "source": "SM28",
+     "url": "https://instrumentalparts.com/content/pdf/DDJ-SB2.pdf",
+     "shows": "number 10 on the exploded view",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/",
+     "pdf_page": 2
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/374247/114748/foot-rubber-11__68547.1556868808.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/foot-rubber-stand-uses-veb1349/",
+     "shows": "spare part VEB1349: spare part VEB1349 rubber foot, seen from below; the shop's picture shows a square pad, compare with the bottom pictures (exploded view no. 10)"
+    }
+   ],
+   "build": ["Square plate, pad and dome as given.", "Set it into its pocket."],
+   "maker_part_no": "VEB1349",
+   "used_for": ["foot_rear_left", "foot_rear_right", "foot_middle", "foot_front_left", "foot_front_right"]
+  },
+  {
+   "id": "key_fx",
+   "name": "FX key 1, 2, 3",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "w": {"v": 14.02, "c": "drw", "src": "M8", "tol": 0.15, "how": "F56.w"},
+    "d": {"v": 6.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F56.h"},
+    "h": {"v": 1.5, "c": "drw", "src": "M7l+M7r", "tol": 0.1, "how": "F174 F106 on the end view, F74 on the rear view"},
+    "corner_r": {"v": 0.5, "c": "drw", "src": "M8", "tol": 0.15, "how": "F56.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.42, "c": "drw", "src": "M8", "tol": 0.15, "how": "F55.w"},
+    "opening_d": {"v": 7.41, "c": "drw", "src": "M8", "tol": 0.15, "how": "F55.h"},
+    "opening_corner_r": {"v": 1.21, "c": "drw", "src": "M8", "tol": 0.15, "how": "F55.r"},
+    "top_w": {"v": 13.02, "c": "drw", "src": "M8", "tol": 0.15, "how": "F58.w"},
+    "top_d": {"v": 5.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F58.h"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M7r+M7l", "tol": 0.1, "how": "corner of the elevation"},
+    "window_w": {"v": 12.42, "c": "drw", "src": "M8", "tol": 0.15, "how": "F60.w"},
+    "window_d": {"v": 4.43, "c": "drw", "src": "M8", "tol": 0.15, "how": "F60.h"},
+    "dash_w": {"v": 5.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F59.w"},
+    "dash_d": {"v": 1.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F59.h"}
+   },
+   "profile": {
+    "kind": "rounded box",
+    "inset": [[0, -2.0], [0, 1.0], [0.5, 1.5]],
+    "base": "top face; the body goes on down through the opening",
+    "c": "drw",
+    "src": "M7r+M7l+M8",
+    "tol": 0.1
+   },
+   "look": {"type": "button", "style": "framed", "light": "#f0283c"},
+   "material": "clear plastic body, black printed top",
+   "colour": "red edge, black top",
+   "finish": "gloss print on top, polished clear sides",
+   "detail": ["Black window on the top, in its middle a clear dash 5 x 1 mm that lights.", "Unlit, the clear body looks light grey; the colour comes only from the light inside."],
+   "light": {"colour": "#f0283c", "where": "the whole clear body and the dash; the black print on top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch DSG1079 under the key"}},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "three outlines and the dash",
+     "pdf_page": 8
+    },
+    {"source": "M7l", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "height", "pdf_page": 7},
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "keys at the left deck",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "C_LOAD",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/88ffb7b37b974341942354a602f63fd2/CC205F72-C9E3-42A8-86FC-88ECB71235DC.jpg",
+     "shows": "edge and print of a key of this size",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371536/116000/DAC2952__02113.1621626444.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/button-opl/",
+     "shows": "spare part DAC2952: three clear FX keys 1, 2, 3 with black window and dash (exploded view no. 22)"
+    }
+   ],
+   "build": ["Rounded box with a small bevel on the upper edge.", "Let the body go down through the opening in the cover; leave the narrow black gap round it."],
+   "maker_part_no": "DAC2952",
+   "used_for": ["deck_left.fx1", "deck_left.fx2", "deck_left.fx3", "deck_right.fx1", "deck_right.fx2", "deck_right.fx3"]
+  },
+  {
+   "id": "key_dash",
+   "name": "KEY LOCK and VINYL key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 14.02, "c": "drw", "src": "M8", "tol": 0.15, "how": "F38.w"},
+    "d": {"v": 6.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F38.h"},
+    "h": {"v": 1.5, "c": "drw", "src": "M7l+M7r", "tol": 0.1, "how": "F174 F106 on the end view, F74 on the rear view"},
+    "corner_r": {"v": 0.5, "c": "drw", "src": "M8", "tol": 0.15, "how": "F38.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.42, "c": "drw", "src": "M8", "tol": 0.15, "how": "F37.w"},
+    "opening_d": {"v": 7.41, "c": "drw", "src": "M8", "tol": 0.15, "how": "F37.h"},
+    "opening_corner_r": {"v": 1.21, "c": "drw", "src": "M8", "tol": 0.15, "how": "F37.r"},
+    "top_w": {"v": 13.02, "c": "drw", "src": "M8", "tol": 0.15, "how": "F40.w"},
+    "top_d": {"v": 5.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F40.h"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M7r+M7l", "tol": 0.1, "how": "corner of the elevation"},
+    "window_w": {"v": 12.41, "c": "drw", "src": "M8", "tol": 0.15, "how": "F42.w"},
+    "window_d": {"v": 4.43, "c": "drw", "src": "M8", "tol": 0.15, "how": "F42.h"},
+    "dash_w": {"v": 5.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F41.w"},
+    "dash_d": {"v": 1.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F41.h"}
+   },
+   "profile": {
+    "kind": "rounded box",
+    "inset": [[0, -2.0], [0, 1.0], [0.5, 1.5]],
+    "base": "top face; the body goes on down through the opening",
+    "c": "drw",
+    "src": "M7r+M7l+M8",
+    "tol": 0.1
+   },
+   "look": {"type": "button", "style": "framed", "light": "#f0283c"},
+   "material": "clear plastic body, black printed top",
+   "colour": "red edge, black top",
+   "finish": "gloss print on top, polished clear sides",
+   "detail": ["Looks the same as the FX keys; the mounting frame inside differs.", "Unlit, the clear body looks light grey; the colour comes only from the light inside."],
+   "light": {"colour": "#f0283c", "where": "the whole clear body and the dash; the black print on top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch DSG1079 under the key"}},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "three outlines and the dash",
+     "pdf_page": 8
+    },
+    {
+     "source": "C_TRANS",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/71372f69774a4b9eaf1cf871fafda6ff/23B168CB-19FF-4386-8282-1AF890C1D5D9.jpg",
+     "shows": "VINYL key close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "keys at the left deck",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://avlgear.com/cdn/shop/files/1-pioneer-dj-dac3152_5b44e1a8-e768-4d4f-afe6-6224dab40b39.jpg?v=1742949123",
+     "found_on": "https://avlgear.com/products/pioneer-dj-dac3152-replacement-button-for-ddjrev1-ddjrev1n-ddjrr-ddjrr-ddjsb2-ddjsr2",
+     "shows": "spare part DAC3152: one key straight from above, 2048 px: black face with a light dash, clear rim, hinge arms with fixing hole"
+    }
+   ],
+   "build": ["Rounded box with a small bevel on the upper edge.", "Let the body go down through the opening in the cover; leave the narrow black gap round it."],
+   "maker_part_no": "DAC3152",
+   "used_for": ["deck_left.key_lock", "deck_left.vinyl", "deck_right.key_lock", "deck_right.vinyl"]
+  },
+  {
+   "id": "key_load",
+   "name": "LOAD key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 14.12, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F5.w"},
+    "d": {"v": 6.13, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F5.h"},
+    "h": {"v": 1.5, "c": "drw", "src": "M7l+M7r", "tol": 0.1, "how": "F174 F106 on the end view, F74 on the rear view"},
+    "corner_r": {"v": 0.66, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F5.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 15.42, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F7.w"},
+    "opening_d": {"v": 7.41, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F7.h"},
+    "opening_corner_r": {"v": 1.21, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F7.r"},
+    "top_w": {"v": 13.05, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F8.w"},
+    "top_d": {"v": 5.13, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F8.h"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M7r+M7l", "tol": 0.1, "how": "corner of the elevation"},
+    "top_edge_h": {"v": 1.06, "c": "drw", "src": "M7l", "tol": 0.1, "how": "front and rear edge of the top"}
+   },
+   "profile": {
+    "kind": "rounded box",
+    "inset": [[0, -2.0], [0, 0.45], [0.08, 0.53], [0.53, 1.06], [1.1, 1.3], [1.7, 1.42], [2.5, 1.5]],
+    "base": "top face; the body goes on down through the opening",
+    "c": "drw",
+    "src": "M7r+M7l+M8",
+    "tol": 0.1
+   },
+   "look": {"type": "button", "style": "rubber", "cap_color": "#141415"},
+   "material": "black plastic",
+   "colour": "#141415",
+   "finish": "satin black",
+   "detail": ["Not lit. The top is domed from front to back: 1.06 mm high at its front and rear edge, 1.5 mm along the middle."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch DSG1079 under the key"}},
+   "references": [
+    {
+     "source": "M8b",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "plan with the lines of its curved top",
+     "pdf_page": 8
+    },
+    {"source": "M7r", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "height", "pdf_page": 7},
+    {
+     "source": "C_LOAD",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/88ffb7b37b974341942354a602f63fd2/CC205F72-C9E3-42A8-86FC-88ECB71235DC.jpg",
+     "shows": "left key close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    }
+   ],
+   "build": ["Rounded box with a small bevel on the upper edge.", "Let the body go down through the opening in the cover; leave the narrow black gap round it."],
+   "maker_part_no": "DAC3151",
+   "used_for": ["mixer.load_1", "mixer.load_2"]
+  },
+  {
+   "id": "key_cue_small",
+   "name": "Headphones CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 6.39, "c": "drw", "src": "M9", "tol": 0.15, "how": "F726.w"},
+    "d": {"v": 6.39, "c": "drw", "src": "M9", "tol": 0.15, "how": "F726.h"},
+    "h": {"v": 1.5, "c": "photo", "src": "HERO+LOW+RIGHTHI", "tol": 0.2, "how": "not in the elevations; solved cameras"},
+    "corner_r": {"v": 0.62, "c": "drw", "src": "M9", "tol": 0.15, "how": "F726.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 7.51, "c": "drw", "src": "M9", "tol": 0.15, "how": "F725.w"},
+    "opening_d": {"v": 7.51, "c": "drw", "src": "M9", "tol": 0.15, "how": "F725.h"},
+    "opening_corner_r": {"v": 1.01, "c": "drw", "src": "M9", "tol": 0.15, "how": "F725.r"},
+    "top_w": {"v": 5.79, "c": "drw", "src": "M9", "tol": 0.15, "how": "F728.w"},
+    "top_d": {"v": 5.94, "c": "drw", "src": "M9", "tol": 0.15, "how": "F728.h"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M7r+M7l", "tol": 0.1, "how": "corner of the elevation"}
+   },
+   "profile": {
+    "kind": "rounded box",
+    "inset": [[0, -2.0], [0, 1.0], [0.5, 1.5]],
+    "base": "top face; the body goes on down through the opening",
+    "c": "drw",
+    "src": "M7r+M7l+M8",
+    "tol": 0.1
+   },
+   "look": {"type": "button", "style": "clear", "light": "#f5a01c"},
+   "material": "clear plastic, no print",
+   "colour": "amber",
+   "finish": "polished",
+   "detail": ["The whole key is clear, without a print; its name stands on the panel.", "Unlit, the clear body looks light grey; the colour comes only from the light inside."],
+   "light": {"colour": "#f5a01c", "where": "the whole key"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch DSG1079 under the key"}},
+   "references": [
+    {"source": "M9", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "plan", "pdf_page": 9},
+    {
+     "source": "C_XF",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/785f3f5d21254751a5948c2bdcf470d4/D1B619AD-4BE8-48C8-A0F1-7A84A1F3AF32.jpg",
+     "shows": "keys beside the level window",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "both keys",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371416/113977/yhst-15436568105612_2268_3660510__42450.1556868503.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/button-s/",
+     "shows": "spare part DAC2662: pair of clear CUE keys of the mixer (exploded view no. 18)"
+    }
+   ],
+   "build": ["Rounded box with a small bevel on the upper edge.", "Let the body go down through the opening in the cover; leave the narrow black gap round it."],
+   "maker_part_no": "DAC2662",
+   "used_for": ["mixer.cue_1", "mixer.cue_2"]
+  },
+  {
+   "id": "key_mode",
+   "name": "Pad mode key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 25.03, "c": "drw", "src": "M8", "tol": 0.15, "how": "F651.w"},
+    "d": {"v": 6.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F651.h"},
+    "h": {"v": 2.0, "c": "drw", "src": "M7l+M7r", "tol": 0.1, "how": "pads and mode keys in both elevations"},
+    "corner_r": {"v": 0.5, "c": "drw", "src": "M8", "tol": 0.2, "how": "drawn corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 26.23, "c": "drw", "src": "M8", "tol": 0.15, "how": "F650.w"},
+    "opening_d": {"v": 7.21, "c": "drw", "src": "M8", "tol": 0.15, "how": "F650.h"},
+    "opening_corner_r": {"v": 1.11, "c": "drw", "src": "M8", "tol": 0.15, "how": "F650.r"},
+    "top_w": {"v": 24.03, "c": "drw", "src": "M8", "tol": 0.15, "how": "F653.w"},
+    "top_d": {"v": 5.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F653.h"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M7r+M7l", "tol": 0.1, "how": "corner of the elevation"},
+    "print_w": {"v": 23.23, "c": "drw", "src": "M8", "tol": 0.15, "how": "F660.w"},
+    "print_d": {"v": 4.2, "c": "drw", "src": "M8", "tol": 0.15, "how": "F660.h"}
+   },
+   "profile": {
+    "kind": "rounded box",
+    "inset": [[0, -2.0], [0, 1.5], [0.5, 2.0]],
+    "base": "top face; the body goes on down through the opening",
+    "c": "drw",
+    "src": "M7r+M7l+M8",
+    "tol": 0.1
+   },
+   "look": {"type": "button", "style": "framed", "light": "#f0283c"},
+   "material": "translucent rubber, black printed top",
+   "colour": "red edge, black top",
+   "finish": "satin print",
+   "detail": ["Part of one rubber sheet with the pads and the four big keys below them.", "Unlit, the clear body looks light grey; the colour comes only from the light inside."],
+   "light": {"colour": "#f0283c", "where": "the whole clear body and the dash; the black print on top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch DSG1079 under the key"}},
+   "references": [
+    {"source": "M8", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "plan", "pdf_page": 8},
+    {"source": "M7r", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "height", "pdf_page": 7},
+    {
+     "source": "C_PADS",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/95ee97250d0843b1a6372df4979c054d/98A7B08B-8447-4808-9437-3B979DBCBF98.jpg",
+     "shows": "mode keys close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "C_TRANS",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/71372f69774a4b9eaf1cf871fafda6ff/23B168CB-19FF-4386-8282-1AF890C1D5D9.jpg",
+     "shows": "HOT CUE key",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    }
+   ],
+   "build": ["Rounded box with a small bevel on the upper edge.", "Let the body go down through the opening in the cover; leave the narrow black gap round it."],
+   "maker_part_no": "DEB2016",
+   "used_for": [
+    "deck_left.mode_hot_cue",
+    "deck_left.mode_auto_loop",
+    "deck_left.mode_manual_loop",
+    "deck_left.mode_sampler",
+    "deck_right.mode_hot_cue",
+    "deck_right.mode_auto_loop",
+    "deck_right.mode_manual_loop",
+    "deck_right.mode_sampler"
+   ]
+  },
+  {
+   "id": "pad",
+   "name": "Performance pad",
+   "kind": "pad",
+   "count": 8,
+   "size": {
+    "w": {"v": 25.03, "c": "drw", "src": "M8", "tol": 0.15, "how": "F573.w"},
+    "d": {"v": 22.03, "c": "drw", "src": "M8", "tol": 0.15, "how": "F573.h"},
+    "h": {"v": 2.0, "c": "drw", "src": "M7l+M7r", "tol": 0.1, "how": "pads and mode keys in both elevations"},
+    "corner_r": {"v": 1.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F573.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 26.23, "c": "drw", "src": "M8", "tol": 0.15, "how": "F572.w"},
+    "opening_d": {"v": 23.23, "c": "drw", "src": "M8", "tol": 0.15, "how": "F572.h"},
+    "opening_corner_r": {"v": 1.61, "c": "drw", "src": "M8", "tol": 0.15, "how": "F572.r"},
+    "top_w": {"v": 24.03, "c": "drw", "src": "M8", "tol": 0.15, "how": "F575.w"},
+    "top_d": {"v": 21.03, "c": "drw", "src": "M8", "tol": 0.15, "how": "F575.h"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M7r+M7l", "tol": 0.1, "how": "corner of the elevation"},
+    "print_w": {"v": 23.64, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1858.w"},
+    "print_d": {"v": 20.64, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1858.h"}
+   },
+   "profile": {
+    "kind": "rounded box",
+    "inset": [[0, -2.0], [0, 1.5], [0.5, 2.0]],
+    "base": "top face; the body goes on down through the opening",
+    "c": "drw",
+    "src": "M7r+M7l+M8",
+    "tol": 0.1
+   },
+   "look": {"type": "performance_pad", "style": "framed", "light": "#f0283c", "photo_color": "#f0283c"},
+   "material": "translucent rubber, black printed top",
+   "colour": "red edge, black top",
+   "finish": "satin print",
+   "detail": ["Unlit, the clear body looks light grey; the colour comes only from the light inside."],
+   "light": {"colour": "#f0283c", "where": "the whole clear body and the dash; the black print on top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "rubber sheet with contacts"}},
+   "references": [
+    {"source": "M8", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "plan", "pdf_page": 8},
+    {"source": "M7r", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "height", "pdf_page": 7},
+    {
+     "source": "C_PADS",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/95ee97250d0843b1a6372df4979c054d/98A7B08B-8447-4808-9437-3B979DBCBF98.jpg",
+     "shows": "pads close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "pads at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    }
+   ],
+   "build": ["Rounded box with a small bevel on the upper edge.", "Let the body go down through the opening in the cover; leave the narrow black gap round it."],
+   "maker_part_no": "DEB2016",
+   "used_for": ["deck_left.pad1", "deck_left.pad2", "deck_left.pad3", "deck_left.pad4", "deck_right.pad1", "deck_right.pad2", "deck_right.pad3", "deck_right.pad4"]
+  },
+  {
+   "id": "key_play",
+   "name": "PLAY/PAUSE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 25.03, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1834.w"},
+    "d": {"v": 22.02, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1834.h"},
+    "h": {"v": 2.0, "c": "drw", "src": "M7l+M7r", "tol": 0.1, "how": "pads and mode keys in both elevations"},
+    "corner_r": {"v": 1.01, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1834.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 26.23, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1833.w"},
+    "opening_d": {"v": 23.23, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1833.h"},
+    "opening_corner_r": {"v": 1.61, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1833.r"},
+    "top_w": {"v": 24.03, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1835.w"},
+    "top_d": {"v": 21.02, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1835.h"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M7r+M7l", "tol": 0.1, "how": "corner of the elevation"},
+    "print_w": {"v": 23.63, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1836.w"},
+    "print_d": {"v": 20.64, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1836.h"}
+   },
+   "profile": {
+    "kind": "rounded box",
+    "inset": [[0, -2.0], [0, 1.5], [0.5, 2.0]],
+    "base": "top face; the body goes on down through the opening",
+    "c": "drw",
+    "src": "M7r+M7l+M8",
+    "tol": 0.1
+   },
+   "look": {"type": "button", "style": "framed", "light": "#7be31a"},
+   "material": "translucent rubber, black printed top",
+   "colour": "green edge, black top",
+   "finish": "satin print",
+   "detail": ["Unlit, the clear body looks light grey; the colour comes only from the light inside."],
+   "light": {"colour": "#7be31a", "where": "the whole clear body and the dash; the black print on top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "tact switch DSG1079 under the key"}},
+   "references": [
+    {"source": "M8", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "plan", "pdf_page": 8},
+    {"source": "M7r", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "height", "pdf_page": 7},
+    {
+     "source": "C_PADS",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/95ee97250d0843b1a6372df4979c054d/98A7B08B-8447-4808-9437-3B979DBCBF98.jpg",
+     "shows": "keys of the same sheet close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "lower row of keys",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    }
+   ],
+   "build": ["Rounded box with a small bevel on the upper edge.", "Let the body go down through the opening in the cover; leave the narrow black gap round it."],
+   "maker_part_no": "DEB2016",
+   "used_for": ["deck_left.play", "deck_right.play"]
+  },
+  {
+   "id": "key_cue",
+   "name": "CUE key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 25.03, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1838.w"},
+    "d": {"v": 22.02, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1838.h"},
+    "h": {"v": 2.0, "c": "drw", "src": "M7l+M7r", "tol": 0.1, "how": "pads and mode keys in both elevations"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1838.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 26.23, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1837.w"},
+    "opening_d": {"v": 23.23, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1837.h"},
+    "opening_corner_r": {"v": 1.61, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1837.r"},
+    "top_w": {"v": 24.03, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1839.w"},
+    "top_d": {"v": 21.02, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1839.h"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M7r+M7l", "tol": 0.1, "how": "corner of the elevation"},
+    "print_w": {"v": 23.64, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1841.w"},
+    "print_d": {"v": 20.64, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1841.h"}
+   },
+   "profile": {
+    "kind": "rounded box",
+    "inset": [[0, -2.0], [0, 1.5], [0.5, 2.0]],
+    "base": "top face; the body goes on down through the opening",
+    "c": "drw",
+    "src": "M7r+M7l+M8",
+    "tol": 0.1
+   },
+   "look": {"type": "button", "style": "framed", "light": "#f5a01c"},
+   "material": "translucent rubber, black printed top",
+   "colour": "amber edge, black top",
+   "finish": "satin print",
+   "detail": ["Unlit, the clear body looks light grey; the colour comes only from the light inside."],
+   "light": {"colour": "#f5a01c", "where": "the whole clear body and the dash; the black print on top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "tact switch DSG1079 under the key"}},
+   "references": [
+    {"source": "M8", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "plan", "pdf_page": 8},
+    {"source": "M7r", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "height", "pdf_page": 7},
+    {
+     "source": "C_PADS",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/95ee97250d0843b1a6372df4979c054d/98A7B08B-8447-4808-9437-3B979DBCBF98.jpg",
+     "shows": "keys of the same sheet close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "lower row of keys",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    }
+   ],
+   "build": ["Rounded box with a small bevel on the upper edge.", "Let the body go down through the opening in the cover; leave the narrow black gap round it."],
+   "maker_part_no": "DEB2016",
+   "used_for": ["deck_left.cue", "deck_right.cue"]
+  },
+  {
+   "id": "key_sync",
+   "name": "SYNC key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 25.03, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1843.w"},
+    "d": {"v": 22.02, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1843.h"},
+    "h": {"v": 2.0, "c": "drw", "src": "M7l+M7r", "tol": 0.1, "how": "pads and mode keys in both elevations"},
+    "corner_r": {"v": 1.01, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1843.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 26.23, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1842.w"},
+    "opening_d": {"v": 23.23, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1842.h"},
+    "opening_corner_r": {"v": 1.61, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1842.r"},
+    "top_w": {"v": 24.03, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1844.w"},
+    "top_d": {"v": 21.03, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1844.h"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M7r+M7l", "tol": 0.1, "how": "corner of the elevation"},
+    "print_w": {"v": 23.64, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1846.w"},
+    "print_d": {"v": 20.64, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1846.h"}
+   },
+   "profile": {
+    "kind": "rounded box",
+    "inset": [[0, -2.0], [0, 1.5], [0.5, 2.0]],
+    "base": "top face; the body goes on down through the opening",
+    "c": "drw",
+    "src": "M7r+M7l+M8",
+    "tol": 0.1
+   },
+   "look": {"type": "button", "style": "framed", "light": "#f5a01c"},
+   "material": "translucent rubber, black printed top",
+   "colour": "amber edge, black top",
+   "finish": "satin print",
+   "detail": ["Unlit, the clear body looks light grey; the colour comes only from the light inside."],
+   "light": {"colour": "#f5a01c", "where": "the whole clear body and the dash; the black print on top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "tact switch DSG1079 under the key"}},
+   "references": [
+    {"source": "M8", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "plan", "pdf_page": 8},
+    {"source": "M7r", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "height", "pdf_page": 7},
+    {
+     "source": "C_PADS",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/95ee97250d0843b1a6372df4979c054d/98A7B08B-8447-4808-9437-3B979DBCBF98.jpg",
+     "shows": "keys of the same sheet close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "lower row of keys",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    }
+   ],
+   "build": ["Rounded box with a small bevel on the upper edge.", "Let the body go down through the opening in the cover; leave the narrow black gap round it."],
+   "maker_part_no": "DEB2016",
+   "used_for": ["deck_left.sync", "deck_right.sync"]
+  },
+  {
+   "id": "key_shift",
+   "name": "SHIFT key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 25.03, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1848.w"},
+    "d": {"v": 22.02, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1848.h"},
+    "h": {"v": 2.0, "c": "drw", "src": "M7l+M7r", "tol": 0.1, "how": "pads and mode keys in both elevations"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1848.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 26.23, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1847.w"},
+    "opening_d": {"v": 23.22, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1847.h"},
+    "opening_corner_r": {"v": 1.61, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1847.r"},
+    "top_w": {"v": 24.03, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1849.w"},
+    "top_d": {"v": 21.03, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1849.h"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M7r+M7l", "tol": 0.1, "how": "corner of the elevation"},
+    "print_w": {"v": 23.64, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1851.w"},
+    "print_d": {"v": 20.63, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1851.h"}
+   },
+   "profile": {
+    "kind": "rounded box",
+    "inset": [[0, -2.0], [0, 1.5], [0.5, 2.0]],
+    "base": "top face; the body goes on down through the opening",
+    "c": "drw",
+    "src": "M7r+M7l+M8",
+    "tol": 0.1
+   },
+   "look": {"type": "button", "style": "framed", "light": "#f5a01c"},
+   "material": "translucent rubber, black printed top",
+   "colour": "amber edge, black top",
+   "finish": "satin print",
+   "detail": ["Unlit, the clear body looks light grey; the colour comes only from the light inside."],
+   "light": {"colour": "#f5a01c", "where": "the whole clear body and the dash; the black print on top stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.3, "how": "tact switch DSG1079 under the key"}},
+   "references": [
+    {"source": "M8", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "plan", "pdf_page": 8},
+    {"source": "M7r", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "height", "pdf_page": 7},
+    {
+     "source": "C_PADS",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/95ee97250d0843b1a6372df4979c054d/98A7B08B-8447-4808-9437-3B979DBCBF98.jpg",
+     "shows": "keys of the same sheet close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "lower row of keys",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    }
+   ],
+   "build": ["Rounded box with a small bevel on the upper edge.", "Let the body go down through the opening in the cover; leave the narrow black gap round it."],
+   "maker_part_no": "DEB2016",
+   "used_for": ["deck_left.shift", "deck_right.shift"]
+  },
+  {
+   "id": "key_deck",
+   "name": "DECK 3 / DECK 4 key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F52.w"},
+    "h": {"v": 1.4, "c": "photo", "src": "HERO+LOW+RIGHTHI", "tol": 0.2, "how": "solved cameras; the end drawing shows 1.0"}
+   },
+   "dims": {
+    "opening_dia": {"v": 11.41, "c": "drw", "src": "M8", "tol": 0.15, "how": "F49.w"},
+    "top_dia": {"v": 9.0, "c": "drw", "src": "M8", "tol": 0.1, "how": "flat top"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M8", "tol": 0.1, "how": "from the body to the flat top"},
+    "print_dia": {"v": 8.71, "c": "drw", "src": "M8", "tol": 0.15, "how": "F54.w"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, -2.0], [5.01, -2.0], [5.01, 0.9], [4.5, 1.4], [0, 1.4]],
+    "base": "top face; the body goes on down through the opening",
+    "c": "drw",
+    "src": "M8+M7l",
+    "tol": 0.15
+   },
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 11.41, "light": "#f5a01c"},
+   "material": "clear plastic body, black printed top",
+   "colour": "amber edge, black top",
+   "finish": "gloss print on top, polished clear sides",
+   "detail": ["Unlit, the clear body looks light grey; the colour comes only from the light inside."],
+   "light": {"colour": "#f5a01c", "where": "edge band and lettering; the black print stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch DSG1079 under the key"}},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "plan with the groove round its field",
+     "pdf_page": 8
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "left key",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "SM28",
+     "url": "https://instrumentalparts.com/content/pdf/DDJ-SB2.pdf",
+     "shows": "number 23 with its frame",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/",
+     "pdf_page": 2
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371653/116001/DAC3098__75316.1621626461.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/button-dac3098/",
+     "shows": "spare part DAC3098: round DECK 3 and DECK 4 keys, clear body, black print (exploded view no. 23)"
+    }
+   ],
+   "build": ["Turn the outline.", "It stands in a field 16.0 x 20.8 mm that a black groove cuts out of the panel."],
+   "maker_part_no": "DAC3098",
+   "used_for": ["deck_left.deck", "deck_right.deck"]
+  },
+  {
+   "id": "key_trans",
+   "name": "PAD TRANS key",
+   "kind": "button",
+   "count": 2,
+   "size": {"dia": {"v": 10.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F639.w"}, "h": {"v": 1.0, "c": "drw", "src": "M7r", "tol": 0.1, "how": "F70"}},
+   "dims": {
+    "opening_dia": {"v": 11.41, "c": "drw", "src": "M8", "tol": 0.15, "how": "F637.w"},
+    "top_dia": {"v": 9.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F640.w"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M8", "tol": 0.1, "how": "from the body to the flat top"},
+    "print_w": {"v": 8.11, "c": "drw", "src": "M8", "tol": 0.15, "how": "F644.w"},
+    "print_d": {"v": 6.29, "c": "drw", "src": "M8", "tol": 0.15, "how": "F644.h"},
+    "well_dia": {"v": 14.42, "c": "drw", "src": "M8", "tol": 0.15, "how": "F636.w"},
+    "ring_dia": {"v": 15.52, "c": "drw", "src": "M8", "tol": 0.15, "how": "F645.w"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, -2.0], [5.01, -2.0], [5.01, 0.5], [4.51, 1.0], [0, 1.0]],
+    "base": "top face; the body goes on down through the opening",
+    "c": "drw",
+    "src": "M8+M7l",
+    "tol": 0.15
+   },
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 11.41, "light": "#2a6cf0"},
+   "material": "clear plastic body, black printed top",
+   "colour": "blue edge, black top",
+   "finish": "gloss print on top, polished clear sides",
+   "detail": [
+    "Stands in a black dished well 14.4 mm wide with a red printed ring round it.",
+    "ON is left clear in the black print.",
+    "Unlit, the clear body looks light grey; the colour comes only from the light inside."
+   ],
+   "light": {"colour": "#2a6cf0", "where": "edge band and lettering; the black print stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch DSG1079 under the key"}},
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "plan with the ring and the well",
+     "pdf_page": 8
+    },
+    {
+     "source": "C_TRANS",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/71372f69774a4b9eaf1cf871fafda6ff/23B168CB-19FF-4386-8282-1AF890C1D5D9.jpg",
+     "shows": "key close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "SM28",
+     "url": "https://instrumentalparts.com/content/pdf/DDJ-SB2.pdf",
+     "shows": "number 21",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/",
+     "pdf_page": 2
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371535/115999/DAC2951__73920.1621626427.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/button-mix/",
+     "shows": "spare part DAC2951: round clear key with ON print, for FILTER FADE and PAD TRANS (exploded view no. 21)"
+    }
+   ],
+   "build": ["Turn the outline.", "Dish the panel from 14.4 mm down to the 11.4 mm opening."],
+   "maker_part_no": "DAC2951",
+   "used_for": ["deck_left.pad_trans", "deck_right.pad_trans"]
+  },
+  {
+   "id": "key_fade",
+   "name": "FILTER FADE key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.01, "c": "drw", "src": "M8", "tol": 0.15, "how": "F639.w"},
+    "h": {"v": 1.0, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F70: the same piece as PAD TRANS"}
+   },
+   "dims": {
+    "opening_dia": {"v": 11.41, "c": "drw", "src": "M11", "tol": 0.15, "how": "F3967.w"},
+    "top_dia": {"v": 9.01, "c": "drw", "src": "M11", "tol": 0.15, "how": "F3968.w"},
+    "top_bevel": {"v": 0.5, "c": "drw", "src": "M8", "tol": 0.1, "how": "from the body to the flat top"},
+    "print_w": {"v": 8.11, "c": "drw", "src": "M11", "tol": 0.15, "how": "F3969.w"},
+    "print_d": {"v": 6.29, "c": "drw", "src": "M11", "tol": 0.15, "how": "F3969.h"},
+    "well_w": {"v": 16.42, "c": "drw", "src": "M11", "tol": 0.15, "how": "F3966.w"},
+    "well_d": {"v": 13.41, "c": "drw", "src": "M11", "tol": 0.15, "how": "F3966.h"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[0, -2.0], [5.01, -2.0], [5.01, 0.5], [4.51, 1.0], [0, 1.0]],
+    "base": "top face; the body goes on down through the opening",
+    "c": "drw",
+    "src": "M8+M7l",
+    "tol": 0.15
+   },
+   "look": {"type": "button", "style": "round_icon", "hole_dia": 11.41, "light": "#f0283c"},
+   "material": "clear plastic body, black printed top",
+   "colour": "red edge, black top",
+   "finish": "gloss print on top, polished clear sides",
+   "detail": [
+    "The same piece as PAD TRANS with a red light. Its well is a circle 16.4 mm wide that is cut straight at the front and the rear (13.4 mm).",
+    "Unlit, the clear body looks light grey; the colour comes only from the light inside."
+   ],
+   "light": {"colour": "#f0283c", "where": "edge band and lettering; the black print stays dark"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "tact switch DSG1079 under the key"}},
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "plan with its well",
+     "pdf_page": 9
+    },
+    {
+     "source": "C_XF",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/785f3f5d21254751a5948c2bdcf470d4/D1B619AD-4BE8-48C8-A0F1-7A84A1F3AF32.jpg",
+     "shows": "key close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "SM28",
+     "url": "https://instrumentalparts.com/content/pdf/DDJ-SB2.pdf",
+     "shows": "number 21",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/",
+     "pdf_page": 2
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371535/115999/DAC2951__73920.1621626427.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/button-mix/",
+     "shows": "spare part DAC2951: round clear key with ON print, for FILTER FADE and PAD TRANS (exploded view no. 21)"
+    }
+   ],
+   "build": ["Turn the outline.", "Dish the panel from the edge of the well down to the opening."],
+   "maker_part_no": "DAC2951",
+   "same_as": "key_trans",
+   "used_for": ["mixer.filter_fade"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob",
+   "kind": "knob",
+   "count": 13,
+   "size": {
+    "dia": {"v": 12.32, "c": "drw", "src": "M9", "tol": 0.1, "how": "F4"},
+    "skirt_dia": {"v": 15.02, "c": "drw", "src": "M9", "tol": 0.15, "how": "F20.w"},
+    "h": {"v": 18.72, "c": "drw", "src": "M7r", "tol": 0.1, "how": "top of the cap above the panel"},
+    "top_dia": {"v": 9.32, "c": "drw", "src": "M9", "tol": 0.15, "how": "edge of the flat top"}
+   },
+   "dims": {
+    "hub_dia": {"v": 7.12, "c": "drw", "src": "M7r", "tol": 0.1, "how": "F332: the piece between the panel and the knob"},
+    "underside_above_panel": {"v": 1.2, "c": "drw", "src": "M7r", "tol": 0.1, "how": "F332"},
+    "skirt_h": {"v": 1.0, "c": "drw", "src": "M7r", "tol": 0.1, "how": "upright edge of the skirt"},
+    "pointer_w": {"v": 1.1, "c": "drw", "src": "M7r+M9", "tol": 0.05, "how": "F291 F28"},
+    "pointer_flat_w": {"v": 0.6, "c": "drw", "src": "M7r", "tol": 0.05, "how": "F287"},
+    "pointer_top_above_panel": {"v": 19.2, "c": "drw", "src": "M7r+M7l", "tol": 0.08, "how": "19.22 and 19.18"},
+    "pointer_proud_of_side": {"v": 0.7, "c": "drw", "src": "M7l", "tol": 0.1, "how": "F59 against F89"},
+    "pointer_starts_behind_axis": {"v": -0.3, "c": "drw", "src": "M7l", "tol": 0.1, "how": "F100: it starts 0.3 mm on the far side of the axis"},
+    "flute_pitch_deg": {"v": 30.0, "c": "drw", "src": "M9", "tol": 0.5, "how": "F11 F12 F21 F35 F43"},
+    "flute_w": {"v": 1.88, "c": "drw", "src": "M9", "tol": 0.05, "how": "F11: chord at the lower end"},
+    "flute_depth": {"v": 0.25, "c": "drw", "src": "M9", "tol": 0.05, "how": "F11: 5.905 to 5.66"},
+    "flute_z0": {"v": 4.7, "c": "drw", "src": "M7r", "tol": 0.4, "how": "they end round between 4.19 and 5.22"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned body with 12 flutes and a raised white pointer; the first point is the hub that carries it 1.2 mm above the panel",
+    "c": "drw",
+    "src": "M7r+M9+M7l",
+    "tol": 0.12,
+    "base": "top face",
+    "solids": [
+     {
+      "rz": [
+       [3.56, 0], [3.56, 1.2], [7.506, 1.2], [7.506, 2.2], [6.155, 3.0], [6.057, 4.19], [5.99, 5.22], [5.9, 6.3], [5.82, 7.37], [5.75, 8.44], [5.68, 9.51], [5.61, 10.59],
+       [5.55, 11.66], [5.5, 12.73], [5.445, 13.81], [5.395, 14.88], [5.355, 15.95], [5.315, 17.03], [5.28, 18.1], [4.66, 18.72], [0, 18.72]
+      ]
+     },
+     {"cyl": [3.68, 16.2], "at": [0.0, -7.5, 4.9], "axis": [-0.0, 0.054, 0.999], "cut": true},
+     {"cyl": [3.68, 16.2], "at": [3.75, -6.495, 4.9], "axis": [-0.027, 0.047, 0.999], "cut": true},
+     {"cyl": [3.68, 16.2], "at": [6.495, -3.75, 4.9], "axis": [-0.047, 0.027, 0.999], "cut": true},
+     {"cyl": [3.68, 16.2], "at": [7.5, -0.0, 4.9], "axis": [-0.054, 0.0, 0.999], "cut": true},
+     {"cyl": [3.68, 16.2], "at": [6.495, 3.75, 4.9], "axis": [-0.047, -0.027, 0.999], "cut": true},
+     {"cyl": [3.68, 16.2], "at": [3.75, 6.495, 4.9], "axis": [-0.027, -0.047, 0.999], "cut": true},
+     {"cyl": [3.68, 16.2], "at": [0.0, 7.5, 4.9], "axis": [-0.0, -0.054, 0.999], "cut": true},
+     {"cyl": [3.68, 16.2], "at": [-3.75, 6.495, 4.9], "axis": [0.027, -0.047, 0.999], "cut": true},
+     {"cyl": [3.68, 16.2], "at": [-6.495, 3.75, 4.9], "axis": [0.047, -0.027, 0.999], "cut": true},
+     {"cyl": [3.68, 16.2], "at": [-7.5, 0.0, 4.9], "axis": [0.054, -0.0, 0.999], "cut": true},
+     {"cyl": [3.68, 16.2], "at": [-6.495, -3.75, 4.9], "axis": [0.047, 0.027, 0.999], "cut": true},
+     {"cyl": [3.68, 16.2], "at": [-3.75, -6.495, 4.9], "axis": [0.027, 0.047, 0.999], "cut": true},
+     {
+      "pts": [[0.3, 18.3], [0.3, 19.18], [-4.3, 19.18], [-4.95, 19.04], [-5.5, 18.66], [-5.86, 18.1], [-6.0, 17.57], [-6.74, 2.7], [-5.6, 2.7], [-4.6, 17.5], [-4.2, 18.3]],
+      "d": 1.1,
+      "turn": 90,
+      "colour": "#ececec"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#101012", "body_color": "#0c0c0d", "ribs": 12},
+   "material": "plastic",
+   "colour": "#0c0c0d",
+   "finish": "satin black, white pointer",
+   "detail": [
+    "12 shallow flutes from 4.7 mm up to the top edge.",
+    "The white pointer is a raised rib: from just behind the axis over the top, round the edge with a 1.6 mm radius and down the side to the skirt.",
+    "The skirt floats 1.2 mm above the panel on a 7.1 mm hub."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M9", "tol": 3, "how": "end marks at 210 and 150 degrees"}},
+   "mount": "push fit on the 6 mm shaft of the control DCS1128 (est)",
+   "references": [
+    {
+     "source": "M7r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "side outline and pointer",
+     "pdf_page": 7
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "plan with 12 flutes and the pointer",
+     "pdf_page": 9
+    },
+    {
+     "source": "C_FILTER",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/beb8dbb4d4ca4e4b9bb688fe7dd2e1a0/910BF107-5FEF-43A8-AE14-A82B03CEB7A6.jpg",
+     "shows": "FILTER knob close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "knobs at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371158/116961/DAA1324__06099.1681758990.png?c=2",
+     "found_on": "https://instrumentalparts.com/knob-pls/",
+     "shows": "spare part DAA1324: black knob with white line for EQ, FILTER, MASTER LEVEL, HEADPHONES and FX LEVEL, whole side view (exploded view no. 16)"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/391016/115201/DCS1128__49836.1567706047.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/pioneer-ddj-djm-replacement-rotary-pot-dcs1128/",
+     "shows": "spare part DCS1128: rotary control under the knobs, shaft with flat side"
+    }
+   ],
+   "build": ["Turn the outline.", "Cut 12 round flutes at 30 degree steps.", "Add the pointer rib and bevel it to 0.6 mm on top."],
+   "unknown": ["shaft bore"],
+   "maker_part_no": "DAA1324, DCS1128",
+   "used_for": [
+    "deck_left.fx_level",
+    "deck_right.fx_level",
+    "mixer.hi_1",
+    "mixer.mid_1",
+    "mixer.low_1",
+    "mixer.filter_1",
+    "mixer.hi_2",
+    "mixer.mid_2",
+    "mixer.low_2",
+    "mixer.filter_2",
+    "mixer.master_level",
+    "mixer.phones_mix",
+    "mixer.phones_level"
+   ]
+  },
+  {
+   "id": "trim_knob",
+   "name": "TRIM knob",
+   "kind": "knob",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.21, "c": "drw", "src": "M9", "tol": 0.1, "how": "F531"},
+    "skirt_dia": {"v": 13.02, "c": "drw", "src": "M9", "tol": 0.15, "how": "F530.w"},
+    "h": {"v": 13.71, "c": "drw", "src": "M7r", "tol": 0.1, "how": "top of the cap above the panel"},
+    "top_dia": {"v": 6.52, "c": "drw", "src": "M9", "tol": 0.15, "how": "F595"}
+   },
+   "dims": {
+    "hub_dia": {"v": 7.12, "c": "drw", "src": "M7r", "tol": 0.1, "how": "F331"},
+    "underside_above_panel": {"v": 1.2, "c": "drw", "src": "M7r", "tol": 0.1, "how": "F331"},
+    "skirt_h": {"v": 1.2, "c": "drw", "src": "M7r", "tol": 0.1, "how": "upright edge of the skirt"},
+    "pointer_w": {"v": 0.8, "c": "drw", "src": "M7r", "tol": 0.05, "how": "F89 F90"},
+    "pointer_flat_w": {"v": 0.4, "c": "drw", "src": "M7r", "tol": 0.05, "how": "F284"},
+    "pointer_top_above_panel": {"v": 14.21, "c": "drw", "src": "M7r", "tol": 0.1, "how": "F88"},
+    "pointer_reach_r": {"v": 4.93, "c": "drw", "src": "M9", "tol": 0.05, "how": "F532"},
+    "flute_pitch_deg": {"v": 30.0, "c": "drw", "src": "M9", "tol": 0.5, "how": "F533 to F542"},
+    "flute_w": {"v": 1.24, "c": "drw", "src": "M9", "tol": 0.05, "how": "F537: chord at the lower end"},
+    "flute_depth": {"v": 0.15, "c": "drw", "src": "M9", "tol": 0.05, "how": "F537: 4.41 to 4.26"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned body with 12 flutes and a raised white pointer; the first point is the hub that carries it 1.2 mm above the panel",
+    "c": "drw",
+    "src": "M7r+M9+M7l",
+    "tol": 0.12,
+    "base": "top face",
+    "solids": [
+     {
+      "rz": [
+       [3.56, 0], [3.56, 1.2], [6.506, 1.2], [6.506, 2.4], [4.604, 3.1], [4.45, 4.77], [4.42, 5.08], [4.3, 6.43], [4.19, 7.78], [4.075, 9.13], [3.975, 10.48], [3.875, 11.83],
+       [3.79, 13.18], [3.26, 13.71], [0, 13.71]
+      ]
+     },
+     {"cyl": [2.72, 11.18], "at": [0.0, -5.62, 5.0], "axis": [-0.0, 0.077, 0.997], "cut": true},
+     {"cyl": [2.72, 11.18], "at": [2.81, -4.867, 5.0], "axis": [-0.038, 0.067, 0.997], "cut": true},
+     {"cyl": [2.72, 11.18], "at": [4.867, -2.81, 5.0], "axis": [-0.067, 0.038, 0.997], "cut": true},
+     {"cyl": [2.72, 11.18], "at": [5.62, -0.0, 5.0], "axis": [-0.077, 0.0, 0.997], "cut": true},
+     {"cyl": [2.72, 11.18], "at": [4.867, 2.81, 5.0], "axis": [-0.067, -0.038, 0.997], "cut": true},
+     {"cyl": [2.72, 11.18], "at": [2.81, 4.867, 5.0], "axis": [-0.038, -0.067, 0.997], "cut": true},
+     {"cyl": [2.72, 11.18], "at": [0.0, 5.62, 5.0], "axis": [-0.0, -0.077, 0.997], "cut": true},
+     {"cyl": [2.72, 11.18], "at": [-2.81, 4.867, 5.0], "axis": [0.038, -0.067, 0.997], "cut": true},
+     {"cyl": [2.72, 11.18], "at": [-4.867, 2.81, 5.0], "axis": [0.067, -0.038, 0.997], "cut": true},
+     {"cyl": [2.72, 11.18], "at": [-5.62, 0.0, 5.0], "axis": [0.077, -0.0, 0.997], "cut": true},
+     {"cyl": [2.72, 11.18], "at": [-4.867, -2.81, 5.0], "axis": [0.067, 0.038, 0.997], "cut": true},
+     {"cyl": [2.72, 11.18], "at": [-2.81, -4.867, 5.0], "axis": [0.038, 0.067, 0.997], "cut": true},
+     {
+      "pts": [[0.3, 13.3], [0.3, 14.21], [-3.2, 14.21], [-3.75, 14.0], [-4.08, 13.5], [-4.2, 13.0], [-4.93, 2.8], [-4.1, 2.8], [-3.2, 13.3]],
+      "d": 0.8,
+      "turn": 90,
+      "colour": "#ececec"
+     }
+    ]
+   },
+   "look": {"type": "knob", "style": "knob_pointer fluted", "cap_color": "#101012", "body_color": "#0c0c0d", "ribs": 12},
+   "material": "plastic",
+   "colour": "#0c0c0d",
+   "finish": "satin black, white pointer",
+   "detail": ["The same shape as the big knob, smaller and shorter."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "drw", "src": "M9", "tol": 3, "how": "end marks at 210 and 150 degrees"}},
+   "mount": "push fit on the 6 mm shaft of the control DCS1128 (est)",
+   "references": [
+    {
+     "source": "M7r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "side outline and pointer",
+     "pdf_page": 7
+    },
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "plan with flutes and pointer",
+     "pdf_page": 9
+    },
+    {
+     "source": "C_LOAD",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/88ffb7b37b974341942354a602f63fd2/CC205F72-C9E3-42A8-86FC-88ECB71235DC.jpg",
+     "shows": "left TRIM knob close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "both knobs at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371928/114100/control-headphone-level-vr15-3__23111.1556868554.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-wego4-spare-parts-1/",
+     "shows": "spare part DCS1117: rotary control of TRIM"
+    }
+   ],
+   "build": ["Turn the outline.", "Cut 12 round flutes.", "Add the pointer rib."],
+   "unknown": ["shaft bore"],
+   "maker_part_no": "DAA1351, DCS1117",
+   "used_for": ["mixer.trim_1", "mixer.trim_2"]
+  },
+  {
+   "id": "browse_knob",
+   "name": "BROWSE knob",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 12.32, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F51.w"},
+    "h": {"v": 12.1, "c": "est", "src": null, "tol": 0.4, "how": "height of the same maker's part DAA1273 in the DDJ-SB3 drawing; to be proved on the photos"},
+    "ring_dia": {"v": 17.22, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F16.w"}
+   },
+   "dims": {
+    "flange_dia": {"v": 13.62, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F52.w"},
+    "top_edge_dia": {"v": 10.64, "c": "drw", "src": "M8b", "tol": 0.1, "how": "F43 to F48"},
+    "top_flat_dia": {"v": 9.62, "c": "drw", "src": "M8b", "tol": 0.1, "how": "F58 F59"},
+    "flute_pitch_deg": {"v": 30.0, "c": "drw", "src": "M8b", "tol": 0.5, "how": "F28 to F73"},
+    "flute_w": {"v": 1.82, "c": "drw", "src": "M8b", "tol": 0.05, "how": "F65: chord at the lower end"},
+    "flute_depth": {"v": 0.21, "c": "drw", "src": "M8b", "tol": 0.05, "how": "F65"},
+    "well_outer_dia": {"v": 17.22, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F16.w"},
+    "well_floor_dia": {"v": 15.22, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F17.w"},
+    "ring_outer_dia": {"v": 19.12, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F85.w"},
+    "ring_inner_dia": {"v": 18.32, "c": "drw", "src": "M8b", "tol": 0.15, "how": "F84.w"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned body with 12 flutes",
+    "c": "drw",
+    "src": "M8b",
+    "tol": 0.4,
+    "base": "top face",
+    "solids": [
+     {"rz": [[6.81, 0], [6.81, 1.27], [6.06, 1.3], [5.32, 11.51], [4.81, 12.07], [0, 12.07]]},
+     {"cyl": [4.0, 13.1], "at": [0.0, -7.72, 1.4], "axis": [-0.0, 0.066, 0.998], "cut": true},
+     {"cyl": [4.0, 13.1], "at": [3.86, -6.686, 1.4], "axis": [-0.033, 0.057, 0.998], "cut": true},
+     {"cyl": [4.0, 13.1], "at": [6.686, -3.86, 1.4], "axis": [-0.057, 0.033, 0.998], "cut": true},
+     {"cyl": [4.0, 13.1], "at": [7.72, -0.0, 1.4], "axis": [-0.066, 0.0, 0.998], "cut": true},
+     {"cyl": [4.0, 13.1], "at": [6.686, 3.86, 1.4], "axis": [-0.057, -0.033, 0.998], "cut": true},
+     {"cyl": [4.0, 13.1], "at": [3.86, 6.686, 1.4], "axis": [-0.033, -0.057, 0.998], "cut": true},
+     {"cyl": [4.0, 13.1], "at": [0.0, 7.72, 1.4], "axis": [-0.0, -0.066, 0.998], "cut": true},
+     {"cyl": [4.0, 13.1], "at": [-3.86, 6.686, 1.4], "axis": [0.033, -0.057, 0.998], "cut": true},
+     {"cyl": [4.0, 13.1], "at": [-6.686, 3.86, 1.4], "axis": [0.057, -0.033, 0.998], "cut": true},
+     {"cyl": [4.0, 13.1], "at": [-7.72, 0.0, 1.4], "axis": [0.066, -0.0, 0.998], "cut": true},
+     {"cyl": [4.0, 13.1], "at": [-6.686, -3.86, 1.4], "axis": [0.057, 0.033, 0.998], "cut": true},
+     {"cyl": [4.0, 13.1], "at": [-3.86, -6.686, 1.4], "axis": [0.033, 0.057, 0.998], "cut": true}
+    ]
+   },
+   "look": {"type": "encoder", "style": "encoder_small fluted", "cap_color": "#101012", "ribs": 12},
+   "material": "plastic",
+   "colour": "#0c0c0d",
+   "finish": "satin black, no pointer",
+   "detail": ["12 flutes from the flange to the top edge.", "It stands in a deep black well 17.2 mm wide; a white ring 0.4 mm wide is printed round the well."],
+   "motion": {"kind": "rotate and push", "axis": "z", "range_deg": null, "push_mm": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "usual travel of a push encoder"}},
+   "references": [
+    {
+     "source": "M8b",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "plan with flutes, flange, well and ring",
+     "pdf_page": 8
+    },
+    {
+     "source": "C_XF",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/785f3f5d21254751a5948c2bdcf470d4/D1B619AD-4BE8-48C8-A0F1-7A84A1F3AF32.jpg",
+     "shows": "the middle of the mixer",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "knob in its well",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371134/113885/knob-s-1__66591.1556868470.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/knob-s/",
+     "shows": "spare part DAA1273: BROWSE knob, black, no line, whole side view (exploded view no. 15)"
+    }
+   ],
+   "build": ["Turn the outline.", "Cut 12 round flutes.", "Well in the cover, white ring on the panel."],
+   "unknown": ["depth of the well", "detents per turn"],
+   "maker_part_no": "DAA1273",
+   "used_for": ["mixer.browse"]
+  },
+  {
+   "id": "tempo_cap",
+   "name": "TEMPO slider cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 16.02, "c": "drw", "src": "M11", "tol": 0.15, "how": "F15.w"},
+     "d": {"v": 18.02, "c": "drw", "src": "M11", "tol": 0.15, "how": "F15.h"},
+     "h": {"v": 10.7, "c": "photo", "src": "REAR+LEFT", "tol": 0.2, "how": "10.74 and 10.82 on the two straight views; the drawings have 10.5"},
+     "color": "#121213",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#e8e8e8"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.2, "c": "drw", "src": "M7r+M7l", "tol": 0.1, "how": "F331 F413"},
+    "top_w": {"v": 13.47, "c": "drw", "src": "M7r", "tol": 0.1, "how": "flat top"},
+    "ridge_d": {"v": 7.38, "c": "drw", "src": "M7l", "tol": 0.1, "how": "F92 to F240 at 7.5 mm"},
+    "lip_h": {"v": 3.2, "c": "drw", "src": "M7l", "tol": 0.1, "how": "F56: front and rear lip"},
+    "line_w": {"v": 13.41, "c": "drw", "src": "M11", "tol": 0.15, "how": "F16.w"},
+    "line_d": {"v": 0.8, "c": "drw", "src": "M11", "tol": 0.15, "how": "F16.h"},
+    "stem_d": {"v": 4.59, "c": "drw", "src": "M7l", "tol": 0.1, "how": "F413: the stem between panel and cap"},
+    "stem_w": {"v": 1.2, "c": "est", "src": null, "tol": 0.4, "how": "steel lever of the slider"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "what": "seen from the front and from the end",
+    "wide": [[-8.01, 1.2], [-7.45, 7.69], [-7.28, 9.66], [-6.735, 10.71], [6.735, 10.71], [7.28, 9.66], [7.45, 7.69], [8.01, 1.2]],
+    "narrow": [
+     [-9.01, 1.2], [-8.85, 2.77], [-8.62, 3.19], [-8.18, 3.24], [-7.59, 3.28], [-7.02, 3.4], [-6.48, 3.59], [-5.97, 3.84], [-5.5, 4.15], [-5.07, 4.52], [-4.69, 4.95],
+     [-4.36, 5.41], [-4.1, 5.92], [-3.89, 6.47], [-3.75, 7.04], [-3.69, 7.65], [-3.52, 9.88], [-3.3, 10.24], [-2.97, 10.38], [-1.5, 10.62], [0, 10.7], [1.5, 10.62],
+     [2.97, 10.38], [3.3, 10.24], [3.52, 9.88], [3.69, 7.65], [3.75, 7.04], [3.89, 6.47], [4.1, 5.92], [4.36, 5.41], [4.69, 4.95], [5.07, 4.52], [5.5, 4.15], [5.97, 3.84],
+     [6.48, 3.59], [7.02, 3.4], [7.59, 3.28], [8.18, 3.24], [8.62, 3.19], [8.85, 2.77], [9.01, 1.2]
+    ],
+    "c": "drw",
+    "src": "M7r+M7l",
+    "tol": 0.12,
+    "base": "top face; the cap starts 1.2 mm above it"
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic",
+   "colour": "#121213",
+   "finish": "satin black, white line across the ridge",
+   "detail": [
+    "Saddle: a ridge 7.4 mm deep in the middle; both sides sweep down in a hollow curve to lips 3.2 mm high.",
+    "The white line 13.4 x 0.8 mm runs over the ridge and stops short of both ends."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 45.05, "c": "drw", "src": "M11", "tol": 0.2, "how": "first to last line of the scale"}},
+   "references": [
+    {
+     "source": "M7l",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "end outline with the hollow sides",
+     "pdf_page": 7
+    },
+    {
+     "source": "M7r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "outline from the rear",
+     "pdf_page": 7
+    },
+    {
+     "source": "M11",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "plan and line",
+     "pdf_page": 11
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "cap in its slot",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/373050/114340/knob-tempo-3__78933.1556868658.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/knob-tempo-dnk6530/",
+     "shows": "spare part DNK6530: TEMPO slider cap, black with white line, from above at an angle (exploded view no. 37)"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371953/114108/tempo-fader-vr1208-vr2201-2__70911.1556868557.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-rb-spare-parts-ddjrb/",
+     "shows": "spare part DCV1034: TEMPO slider unit on its own"
+    }
+   ],
+   "build": ["Cut the body that both outlines share.", "Round the edges 0.4 mm.", "White line on the ridge."],
+   "maker_part_no": "DNK6530, DCV1034",
+   "used_for": ["deck_left.tempo", "deck_right.tempo"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Cap of the channel faders and the crossfader",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 20.82, "c": "drw", "src": "M11", "tol": 0.15, "how": "F3929.w"},
+     "d": {"v": 9.01, "c": "drw", "src": "M11", "tol": 0.15, "how": "F3929.h"},
+     "h": {"v": 16.21, "c": "drw", "src": "M7r+M7l", "tol": 0.1, "how": "top above the panel"},
+     "color": "#0e0e0f",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f0f0f0"
+    }
+   },
+   "dims": {
+    "base_above_panel": {"v": 1.2, "c": "drw", "src": "M7r", "tol": 0.1, "how": "lower edge"},
+    "top_w": {"v": 16.63, "c": "drw", "src": "M7r", "tol": 0.1, "how": "flat top"},
+    "top_corner_r": {"v": 1.5, "c": "drw", "src": "M7r", "tol": 0.2, "how": "upper corners"},
+    "top_d": {"v": 5.03, "c": "drw", "src": "M7r", "tol": 0.1, "how": "flat top seen from the side"},
+    "shoulder_d": {"v": 6.45, "c": "drw", "src": "M7r", "tol": 0.1, "how": "at 13.95 mm"},
+    "line_w": {"v": 1.55, "c": "drw", "src": "M7r", "tol": 0.05, "how": "white insert"},
+    "line_top_h": {"v": 15.84, "c": "drw", "src": "M7r", "tol": 0.1, "how": "top of the white insert: 0.37 mm below the top of the cap"},
+    "line_w_bottom": {"v": 1.05, "c": "drw", "src": "M7r", "tol": 0.1, "how": "at the lower edge"}
+   },
+   "profile": {
+    "kind": "two outlines",
+    "what": "seen along its short side and along its long side",
+    "wide": [[-10.41, 1.2], [-9.815, 14.78], [-9.55, 15.6], [-9.0, 16.1], [-8.315, 16.21], [8.315, 16.21], [9.0, 16.1], [9.55, 15.6], [9.815, 14.78], [10.41, 1.2]],
+    "narrow": [[-4.505, 1.2], [-3.225, 13.95], [-2.515, 16.21], [2.515, 16.21], [3.225, 13.95], [4.505, 1.2]],
+    "c": "drw",
+    "src": "M7r+M7l",
+    "tol": 0.12,
+    "base": "top face; the cap starts 1.2 mm above it"
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic",
+   "colour": "#0e0e0f",
+   "finish": "satin black, white insert as the line",
+   "detail": [
+    "Wedge 9.0 mm deep at the base and 5.0 mm at the top.",
+    "The white line is a piece of its own (DAC2685) that lies in a groove over the top and down both faces, 0.4 mm below the top."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 39.04, "c": "drw", "src": "M11", "tol": 0.2, "how": "first to last line of the scale"}},
+   "references": [
+    {
+     "source": "M7r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "outline from both sides",
+     "pdf_page": 7
+    },
+    {"source": "M11", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "plan", "pdf_page": 11},
+    {
+     "source": "C_XF",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/785f3f5d21254751a5948c2bdcf470d4/D1B619AD-4BE8-48C8-A0F1-7A84A1F3AF32.jpg",
+     "shows": "crossfader close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "SM28",
+     "url": "https://instrumentalparts.com/content/pdf/DDJ-SB2.pdf",
+     "shows": "numbers 19, 20 and 34",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/",
+     "pdf_page": 2
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/390782/116693/DAC2684__83553.1673991803.png?c=2",
+     "found_on": "https://instrumentalparts.com/knob-fader-black---dac2684/",
+     "shows": "spare part DAC2684: black cap of the channel faders and the crossfader, 1080 px (exploded view no. 19)"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371432/117658/photo-shot.png_-_2026-04-27T140925.923__64366.1780601146.png?c=2",
+     "found_on": "https://instrumentalparts.com/knob-fader-insert/",
+     "shows": "spare part DAC2685: white insert that makes the line of the fader caps, straight on, 1080 px (exploded view no. 20)"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371432/113982/yhst-15436568105612_2272_2461368__85510.1780601146.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/knob-fader-insert/",
+     "shows": "spare part DAC2685: white insert of the fader caps, at an angle (exploded view no. 20)"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/372968/114317/knob-fader-stopper-3__29968.1556868648.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/knob-fader-stopper-dnk6009/",
+     "shows": "spare part DNK6009: small white clip inside the slider cap (exploded view no. 34)"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371947/116265/DCV1024_New__28454.1647961650.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-rb-spare-parts-ddjrb/",
+     "shows": "spare part DCV1024: channel fader unit on its own"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371946/114104/cross-fader-vr3801-1__82813.1556868555.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/cross-fader-vr3801/",
+     "shows": "spare part DCV1023: crossfader unit VR3801 on its own"
+    }
+   ],
+   "build": ["Cut the body that both outlines share.", "Cut the 1.55 mm groove over the top and down both faces and lay the white insert in it."],
+   "maker_part_no": "DAC2684, DAC2685, DNK6009, DCV1024, DCV1023",
+   "used_for": ["mixer.fader_1", "mixer.fader_2", "mixer.crossfader"]
+  },
+  {
+   "id": "jog_rim",
+   "name": "Jog wheel: rim",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 132.16, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1488.w"},
+    "top_dia": {"v": 117.2, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1490.w"},
+    "h": {"v": 13.61, "c": "drw", "src": "M7r", "tol": 0.1, "how": "top of the rim above the panel"},
+    "recess_dia": {"v": 142.37, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1377.w"},
+    "hub_dia": {"v": 59.11, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1495.w"}
+   },
+   "dims": {
+    "opening_dia": {"v": 134.37, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1378.w"},
+    "rim_top_edge_dia": {"v": 118.93, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1489.w"},
+    "scallop_count": {"v": 21.0, "c": "drw", "src": "M8", "tol": 0, "how": "counted"},
+    "scallop_pitch_deg": {"v": 17.14, "c": "drw", "src": "M8", "tol": 0.05, "how": "360 / 21"},
+    "first_scallop_deg": {"v": 90.0, "c": "drw", "src": "M8", "tol": 0.3, "how": "a scoop points straight to the right, clockwise from the rear edge"},
+    "scallop_width_bottom": {"v": 14.5, "c": "drw", "src": "M7r+M8", "tol": 0.2, "how": "at the lower edge, r 65.9"},
+    "scallop_width_top": {"v": 7.8, "c": "drw", "src": "M7r+M8", "tol": 0.5, "how": "7.3 to 8.4 at r 60.3"},
+    "scallop_h": {"v": 12.03, "c": "drw", "src": "M7r", "tol": 0.1, "how": "upper end above the panel"},
+    "scallop_back_r": {"v": 60.25, "c": "drw", "src": "M8", "tol": 0.2, "how": "back wall from the axis"},
+    "ring_outer_dia": {"v": 142.37, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1377.w"},
+    "ring_inner_dia": {"v": 134.37, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1378.w"},
+    "plate_seat_dia": {"v": 112.54, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1469.w"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "turned body with 21 finger scoops",
+    "c": "drw",
+    "src": "M7r+M8",
+    "tol": 0.15,
+    "base": "top face",
+    "solids": [
+     {
+      "rz": [
+       [65.92, 0], [65.92, 0.2], [65.68, 1.24], [65.5, 1.8], [59.95, 12.03], [59.44, 13.12], [58.57, 13.61], [56.3, 13.61], [56.27, 13.2], [55.97, 13.2], [55.97, 9.0],
+       [50, 9.0], [50, 0]
+      ]
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [64.25, -0.0, 0],
+      "turn": 90.0,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [61.396, 18.938, 0],
+      "turn": 107.143,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [53.086, 36.193, 0],
+      "turn": 124.286,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [40.059, 50.233, 0],
+      "turn": 141.429,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [23.473, 59.809, 0],
+      "turn": 158.571,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [4.801, 64.07, 0],
+      "turn": 175.714,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [-14.297, 62.639, 0],
+      "turn": 192.857,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [-32.125, 55.642, 0],
+      "turn": 210.0,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [-47.099, 43.701, 0],
+      "turn": 227.143,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [-57.887, 27.877, 0],
+      "turn": 244.286,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [-63.532, 9.576, 0],
+      "turn": 261.429,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [-63.532, -9.576, 0],
+      "turn": 278.571,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [-57.887, -27.877, 0],
+      "turn": 295.714,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [-47.099, -43.701, 0],
+      "turn": 312.857,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [-32.125, -55.642, 0],
+      "turn": 330.0,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [-14.297, -62.639, 0],
+      "turn": 347.143,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [4.801, -64.07, 0],
+      "turn": 364.286,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [23.473, -59.809, 0],
+      "turn": 381.429,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [40.059, -50.233, 0],
+      "turn": 398.571,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [53.086, -36.193, 0],
+      "turn": 415.714,
+      "cut": true
+     },
+     {
+      "pts": [
+       [-7.25, -0.5], [-7.25, 0.2], [-6.6, 4.0], [-5.6, 7.2], [-4.7, 9.4], [-3.9, 10.9], [-2.6, 11.75], [0, 12.03], [2.6, 11.75], [3.9, 10.9], [4.7, 9.4], [5.6, 7.2],
+       [6.6, 4.0], [7.25, 0.2], [7.25, -0.5]
+      ],
+      "d": 8.0,
+      "at": [61.396, -18.938, 0],
+      "turn": 432.857,
+      "cut": true
+     }
+    ]
+   },
+   "look": {
+    "type": "jog_wheel",
+    "style": "jog_compact scalloped metal",
+    "top_finish": "metal",
+    "top_color": "#9a9a9c",
+    "rim_color": "#a9a9ab",
+    "hub_color": "#0a0a0b",
+    "scallops": 21,
+    "scallop_len_mm": 13.0
+   },
+   "material": "plastic, painted",
+   "colour": "#a9a9ab",
+   "finish": "silver paint with a fine satin grain",
+   "detail": [
+    "The side leans in 28 degrees, from 131.8 mm at the foot to 119.9 mm at 12 mm height, then a rounded edge.",
+    "21 scoops, wide at the bottom, narrow at the top; each has an upright back wall and a half-moon ceiling.",
+    "It stands in a black dished ring: 142.4 mm outside, 134.4 mm inside."
+   ],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": null,
+    "touch_press_mm": {"v": 0.0, "c": "est", "src": null, "tol": 0.2, "how": "the touch plate is a sensor, it does not move"}
+   },
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "plan with 21 scoops",
+     "pdf_page": 8
+    },
+    {
+     "source": "M7r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "side view with the scoops",
+     "pdf_page": 7
+    },
+    {
+     "source": "C_JOG",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/ffe283d602b94497a6dd22deb0070a09/D03509F6-BC82-4AED-A100-BE575E711C31.jpg",
+     "shows": "right jog close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "rim and scoops at an angle",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/372639/115758/DNH3137__73419.1584652918.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/plate-cnd/",
+     "shows": "spare part DNH3137: sheet metal ring under the jog, inside (exploded view no. 31)"
+    }
+   ],
+   "build": ["Turn the outline.", "Cut 21 scoops.", "Lay the plate into the top.", "Black dished ring round it in the cover."],
+   "unknown": ["depth of the ring round the jog"],
+   "maker_part_no": "DNK6346, DNH3137",
+   "used_for": ["deck_left.jog", "deck_right.jog"]
+  },
+  {
+   "id": "jog_plate",
+   "name": "Jog wheel: metal plate",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 111.74, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1487.w"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "thin metal sheet on tape"}
+   },
+   "dims": {
+    "edge_outer_dia": {"v": 112.54, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1469.w"},
+    "print_outer_dia": {"v": 59.11, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1495.w"},
+    "print_ring_outer": {"v": 57.45, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1494.w"},
+    "print_ring_inner": {"v": 55.79, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1820.w"},
+    "print_middle_ring_outer": {"v": 28.43, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1493.w"},
+    "print_middle_ring_inner": {"v": 24.09, "c": "drw", "src": "M11", "tol": 0.15, "how": "F1492.w"},
+    "tick_r0": {"v": 12.35, "c": "drw", "src": "M8", "tol": 0.1, "how": "120 ticks"},
+    "tick_r1": {"v": 13.93, "c": "drw", "src": "M8", "tol": 0.1, "how": "120 ticks"},
+    "tick_count": {"v": 120.0, "c": "drw", "src": "M8", "tol": 0, "how": "counted"},
+    "block_r0": {"v": 20.7, "c": "drw", "src": "M8", "tol": 0.1, "how": "72 blocks, inner row"},
+    "block_r1": {"v": 24.3, "c": "drw", "src": "M8", "tol": 0.1, "how": "72 blocks, outer row"},
+    "block_count": {"v": 72.0, "c": "drw", "src": "M8", "tol": 0, "how": "counted, two rows"},
+    "bar_r0": {"v": 16.7, "c": "drw", "src": "M8", "tol": 0.1, "how": "36 bars"},
+    "bar_r1": {"v": 20.3, "c": "drw", "src": "M8", "tol": 0.1, "how": "36 bars"},
+    "bar_count": {"v": 36.0, "c": "drw", "src": "M8", "tol": 0, "how": "counted"},
+    "arc_outer_r0": {"v": 9.46, "c": "drw", "src": "M8", "tol": 0.1, "how": "12 arcs"},
+    "arc_outer_r1": {"v": 11.05, "c": "drw", "src": "M8", "tol": 0.1, "how": "12 arcs"},
+    "arc_inner_r0": {"v": 6.83, "c": "drw", "src": "M8", "tol": 0.1, "how": "12 arcs"},
+    "arc_inner_r1": {"v": 7.89, "c": "drw", "src": "M8", "tol": 0.1, "how": "12 arcs"}
+   },
+   "look": {"type": "jog_plate"},
+   "material": "metal sheet",
+   "colour": "#8f8f91",
+   "finish": "spun, bright fan shaped highlights; black and red print in the middle",
+   "references": [
+    {
+     "source": "M8",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "plan and centre print",
+     "pdf_page": 8
+    },
+    {
+     "source": "C_JOG",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/ffe283d602b94497a6dd22deb0070a09/D03509F6-BC82-4AED-A100-BE575E711C31.jpg",
+     "shows": "plate and print close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://www.pioneerdj.com/product-images/1418/29b0afae-bd1a-4274-a7ed-72b0fd2c259d/ddj-sb2_1.png",
+     "shows": "both plates from above",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "SM28",
+     "url": "https://instrumentalparts.com/content/pdf/DDJ-SB2.pdf",
+     "shows": "number 11",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/",
+     "pdf_page": 2
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371827/115510/DAH3038__75879.1576693821.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/jog-plate-dah3038/",
+     "shows": "spare part DAH3038: brushed metal disc with the printed centre, from above at an angle (exploded view no. 11)"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/372384/114180/ds-tape-jog-3__72540.1556868592.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/ds-tape-jog/",
+     "shows": "spare part DEH1042: ring of tape between jog plate and jog dial (exploded view no. 13)"
+    }
+   ],
+   "build": ["Flat disc with a radial anisotropic finish.", "Print in the middle: black disc 59.1 mm with a thin silver ring, then the rows of blocks, bars, ticks and arcs."],
+   "unknown": ["true thickness"],
+   "maker_part_no": "DAH3038, DEH1042",
+   "used_for": ["deck_left.jog_plate", "deck_right.jog_plate"]
+  },
+  {
+   "id": "meter_lens",
+   "name": "Channel level window",
+   "kind": "lens",
+   "count": 1,
+   "size": {
+    "w": {"v": 27.13, "c": "drw", "src": "M11", "tol": 0.15, "how": "F4017.w"},
+    "d": {"v": 44.06, "c": "drw", "src": "M11", "tol": 0.15, "how": "F4017.h"},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "nearly flush with the panel on the photos"}
+   },
+   "dims": {
+    "inner_w": {"v": 26.53, "c": "drw", "src": "M11", "tol": 0.15, "how": "F4189.w"},
+    "inner_d": {"v": 43.45, "c": "drw", "src": "M11", "tol": 0.15, "how": "F4189.h"},
+    "corner_r": {"v": 1.81, "c": "drw", "src": "M11", "tol": 0.1, "how": "F4017.r"},
+    "segment_w": {"v": 2.58, "c": "drw", "src": "M9", "tol": 0.05, "how": "two columns of dashes"},
+    "segment_d": {"v": 5.55, "c": "drw", "src": "M9", "tol": 0.05, "how": "eight dashes"},
+    "dash_w": {"v": 1.1, "c": "drw", "src": "M9", "tol": 0.05, "how": "160 dashes"},
+    "dash_d": {"v": 0.3, "c": "drw", "src": "M9", "tol": 0.03, "how": "160 dashes"},
+    "dash_pitch": {"v": 0.75, "c": "drw", "src": "M9", "tol": 0.01, "how": "eight dashes"},
+    "dash_column_gap": {"v": 1.48, "c": "drw", "src": "M9", "tol": 0.03, "how": "middle to middle"},
+    "segment_pitch": {"v": 8.51, "c": "drw", "src": "M9", "tol": 0.03, "how": "middle to middle"},
+    "column_pitch": {"v": 11.02, "c": "drw", "src": "M9", "tol": 0.05, "how": "channel 1 to channel 2"},
+    "leds_below_window_top": {"v": 1.0, "c": "est", "src": null, "tol": 1.0, "how": "to be read on the photos"}
+   },
+   "look": {"type": "led_meter", "style": "gloss window"},
+   "material": "smoked acrylic",
+   "colour": "#050506",
+   "finish": "gloss",
+   "light": {"colour": "from the rear: red, amber, green, green, green", "count": 10},
+   "references": [
+    {
+     "source": "M9",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "window with its ten segments of 2 x 8 dashes",
+     "pdf_page": 9
+    },
+    {
+     "source": "C_XF",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/785f3f5d21254751a5948c2bdcf470d4/D1B619AD-4BE8-48C8-A0F1-7A84A1F3AF32.jpg",
+     "shows": "lit window close up",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "SM28",
+     "url": "https://instrumentalparts.com/content/pdf/DDJ-SB2.pdf",
+     "shows": "number 26",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/",
+     "pdf_page": 2
+    }
+   ],
+   "build": ["Thin rounded plate.", "Ten segments, each two columns of eight small dashes, glow through it."],
+   "maker_part_no": "DAH3036",
+   "used_for": ["mixer.level_meter"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, left channel",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.01, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F302.w"},
+    "protrude": {"v": 4.2, "c": "drw", "src": "M7l", "tol": 0.1, "how": "F0 past the rear wall"}
+   },
+   "dims": {
+    "flange_dia": {"v": 10.01, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F302.w"},
+    "barrel_dia": {"v": 8.31, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F306.w"},
+    "insert_dia": {"v": 6.71, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F304.w"},
+    "hole_dia": {"v": 3.4, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F303.w"},
+    "wall_hole_dia": {"v": 14.15, "c": "drw", "src": "M7r", "tol": 0.1, "how": "F108: two round holes that touch"},
+    "pitch": {"v": 14.01, "c": "drw", "src": "M7r", "tol": 0.05, "how": "F302 to F305"},
+    "lug_hole_dia": {"v": 7.0, "c": "drw", "src": "M7r", "tol": 0.2, "how": "F259: round lug for the screw between the two holes"},
+    "block_behind_wall": {"v": 2.6, "c": "est", "src": null, "tol": 0.8, "how": "front face of the black block, seen through the holes on the photo of a used unit"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black block behind the wall, metal barrel, coloured insert with the hole for the pin",
+    "c": "drw",
+    "src": "M7r+M7l+UREAR",
+    "tol": 0.2,
+    "base": "rear wall; plus = out of the wall",
+    "solids": [
+     {"box": [14.0, 17.0, 7], "at": [0, 0, -9.6], "colour": "#0a0a0b"},
+     {"cyl": [11.3, 1.3], "at": [0, 0, -2.6], "colour": "#0a0a0b"},
+     {"cyl": [10.01, 1.8], "at": [0, 0, -2.6], "metal": true, "colour": "#b9b9bc"},
+     {"cyl": [8.31, 6.8], "at": [0, 0, -2.6], "bevel": 0.25, "metal": true, "colour": "#cfcfd2"},
+     {"cyl": [6.71, 3.0], "at": [0, 0, 1.25], "colour": "#ecebe4"},
+     {"cyl": [3.4, 6], "at": [0, 0, -1.0], "cut": true},
+     {"rz": [[0, 3.2], [1.7, 3.2], [2.3, 4.3], [0, 4.3]], "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel barrel, coloured plastic insert",
+   "colour": "#cfcfd2 barrel, #ecebe4 insert, #0a0a0b block",
+   "finish": "bright nickel",
+   "detail": [
+    "Through two round holes in the wall one sees a black block; out of it comes a bright metal barrel 8.3 mm wide that stands 4.2 mm out of the wall.",
+    "The coloured insert is flush with the end of the barrel; its hole opens like a funnel."
+   ],
+   "references": [
+    {
+     "source": "M7r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "four circles, the two holes and the lug",
+     "pdf_page": 7
+    },
+    {
+     "source": "UREAR",
+     "url": "https://i.ebayimg.com/images/g/vwsAAOSw2G5kOzVn/s-l1600.jpg",
+     "shows": "both sockets close up on a used unit: block, barrel, insert",
+     "found_on": "https://www.ebay.com/itm/285204258367"
+    },
+    {
+     "source": "C_RCA",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/b5c1f8ce5a82458eb93d7fe3d5aec8ac/300A02B5-03CF-4344-90C1-AABEB6E164E2.jpg",
+     "shows": "both sockets straight on",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1420/c4ac91e8-dbfe-47fd-b9a7-2f57464f71a2/ddj-sb2_3.png",
+     "shows": "position, red and white inserts",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/370976/113833/jack-master-out-ja702-3__14243.1556868451.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-wego4-spare-parts-1/",
+     "shows": "spare part AKB7181: double RCA socket of MASTER OUT"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/373751/114650/ifpwassy-2__76176.1556868762.png?c=2",
+     "found_on": "https://instrumentalparts.com/ifpw-assy-dwx3569/",
+     "shows": "spare part DWX3569: rear board with USB-B socket and RCA sockets (exploded view no. 1)"
+    }
+   ],
+   "build": ["Black block 2.6 mm behind the face of the wall.", "Metal barrel, coloured insert, dark hole."],
+   "unknown": ["true depth of the block"],
+   "standard_part": "rca-panel-jack",
+   "maker_part_no": "AKB7181 (the pair), AKB7181, DWX3569",
+   "used_for": ["rear.master_l"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, right channel",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.01, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F302.w"},
+    "protrude": {"v": 4.2, "c": "drw", "src": "M7l", "tol": 0.1, "how": "F0 past the rear wall"}
+   },
+   "dims": {
+    "flange_dia": {"v": 10.01, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F302.w"},
+    "barrel_dia": {"v": 8.31, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F306.w"},
+    "insert_dia": {"v": 6.71, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F304.w"},
+    "hole_dia": {"v": 3.4, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F303.w"},
+    "wall_hole_dia": {"v": 14.15, "c": "drw", "src": "M7r", "tol": 0.1, "how": "F108: two round holes that touch"},
+    "pitch": {"v": 14.01, "c": "drw", "src": "M7r", "tol": 0.05, "how": "F302 to F305"},
+    "lug_hole_dia": {"v": 7.0, "c": "drw", "src": "M7r", "tol": 0.2, "how": "F259: round lug for the screw between the two holes"},
+    "block_behind_wall": {"v": 2.6, "c": "est", "src": null, "tol": 0.8, "how": "front face of the black block, seen through the holes on the photo of a used unit"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black block behind the wall, metal barrel, coloured insert with the hole for the pin",
+    "c": "drw",
+    "src": "M7r+M7l+UREAR",
+    "tol": 0.2,
+    "base": "rear wall; plus = out of the wall",
+    "solids": [
+     {"box": [14.0, 17.0, 7], "at": [0, 0, -9.6], "colour": "#0a0a0b"},
+     {"cyl": [11.3, 1.3], "at": [0, 0, -2.6], "colour": "#0a0a0b"},
+     {"cyl": [10.01, 1.8], "at": [0, 0, -2.6], "metal": true, "colour": "#b9b9bc"},
+     {"cyl": [8.31, 6.8], "at": [0, 0, -2.6], "bevel": 0.25, "metal": true, "colour": "#cfcfd2"},
+     {"cyl": [6.71, 3.0], "at": [0, 0, 1.25], "colour": "#c8202c"},
+     {"cyl": [3.4, 6], "at": [0, 0, -1.0], "cut": true},
+     {"rz": [[0, 3.2], [1.7, 3.2], [2.3, 4.3], [0, 4.3]], "cut": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "nickel barrel, coloured plastic insert",
+   "colour": "#cfcfd2 barrel, #c8202c insert, #0a0a0b block",
+   "finish": "bright nickel",
+   "detail": [
+    "Through two round holes in the wall one sees a black block; out of it comes a bright metal barrel 8.3 mm wide that stands 4.2 mm out of the wall.",
+    "The coloured insert is flush with the end of the barrel; its hole opens like a funnel."
+   ],
+   "references": [
+    {
+     "source": "M7r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "four circles, the two holes and the lug",
+     "pdf_page": 7
+    },
+    {
+     "source": "UREAR",
+     "url": "https://i.ebayimg.com/images/g/vwsAAOSw2G5kOzVn/s-l1600.jpg",
+     "shows": "both sockets close up on a used unit: block, barrel, insert",
+     "found_on": "https://www.ebay.com/itm/285204258367"
+    },
+    {
+     "source": "C_RCA",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/b5c1f8ce5a82458eb93d7fe3d5aec8ac/300A02B5-03CF-4344-90C1-AABEB6E164E2.jpg",
+     "shows": "both sockets straight on",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1420/c4ac91e8-dbfe-47fd-b9a7-2f57464f71a2/ddj-sb2_3.png",
+     "shows": "position, red and white inserts",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/370976/113833/jack-master-out-ja702-3__14243.1556868451.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-wego4-spare-parts-1/",
+     "shows": "spare part AKB7181: double RCA socket of MASTER OUT"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/373751/114650/ifpwassy-2__76176.1556868762.png?c=2",
+     "found_on": "https://instrumentalparts.com/ifpw-assy-dwx3569/",
+     "shows": "spare part DWX3569: rear board with USB-B socket and RCA sockets (exploded view no. 1)"
+    }
+   ],
+   "build": ["Black block 2.6 mm behind the face of the wall.", "Metal barrel, coloured insert, dark hole."],
+   "unknown": ["true depth of the block"],
+   "standard_part": "rca-panel-jack",
+   "maker_part_no": "AKB7181 (the pair), AKB7181, DWX3569",
+   "same_as": "rca_white",
+   "used_for": ["rear.master_r"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket with its plate",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.06, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F56.w"},
+    "hgt": {"v": 8.39, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F56.h"},
+    "recess": {
+     "v": 2.1,
+     "c": "photo",
+     "src": "UREAR",
+     "tol": 0.4,
+     "how": "the plate lies as deep as the wall is thick: width of the dark reveal at the left and lower edge of the window"
+    }
+   },
+   "dims": {
+    "window_w": {"v": 12.51, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F29.w"},
+    "window_z0": {"v": 10.36, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F29.z0"},
+    "window_z1": {"v": 21.87, "c": "drw", "src": "M7r", "tol": 0.1, "how": "F59: straight part of the window"},
+    "tab_w": {"v": 5.5, "c": "drw", "src": "M7r", "tol": 0.2, "how": "F29: round tab of the window above the socket"},
+    "tab_top_z": {"v": 26.87, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F29.z1"},
+    "mouth_corner_w": {"v": 1.98, "c": "photo", "src": "REAR+C_USB", "tol": 0.2, "how": "both upper corners of the mouth are cut off"},
+    "mouth_corner_h": {"v": 2.1, "c": "photo", "src": "REAR+C_USB", "tol": 0.2, "how": "the same"},
+    "shell_wall": {"v": 0.45, "c": "photo", "src": "C_USB", "tol": 0.15, "how": "bright double line round the mouth"},
+    "tongue_w": {"v": 5.6, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F220.w"},
+    "tongue_h": {"v": 3.19, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F220.h"},
+    "tongue_behind_wall": {"v": 4.0, "c": "est", "src": null, "tol": 1.0, "how": "between 4 and 5 on the photo of a used unit"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "metal plate behind the window of the wall, mouth of the shell with two cut corners, black tongue with four contacts; own y runs down",
+    "c": "drw",
+    "src": "M7r+C_USB",
+    "tol": 0.2,
+    "base": "rear wall; minus = into the case",
+    "solids": [
+     {"box": [16.0, 21.0, 0.8], "at": [0, -2.4, -2.9], "metal": true, "colour": "#b4b5b8"},
+     {"xy": [[-5.0, 4.65], [-5.0, -2.3], [-2.75, -4.65], [2.75, -4.65], [5.0, -2.3], [5.0, 4.65]], "h": 9, "at": [0, 0, -11], "metal": true, "colour": "#d2d2d4"},
+     {"xy": [[-4.53, 4.2], [-4.53, -2.1], [-2.55, -4.19], [2.55, -4.19], [4.53, -2.1], [4.53, 4.2]], "h": 9, "at": [0, 0, -10.2], "cut": true},
+     {"box": [8.9, 8.2, 0.6], "at": [0, 0, -10.4], "colour": "#070708"},
+     {"box": [5.6, 3.19, 6.2], "at": [0, -0.1, -10.2], "colour": "#1c1c1e"},
+     {"box": [1.5, 0.9, 0.3], "at": [-1.35, -0.85, -4.2], "colour": "#050505"},
+     {"box": [1.5, 0.9, 0.3], "at": [-1.35, 0.65, -4.2], "colour": "#050505"},
+     {"box": [1.5, 0.9, 0.3], "at": [1.35, -0.85, -4.2], "colour": "#050505"},
+     {"box": [1.5, 0.9, 0.3], "at": [1.35, 0.65, -4.2], "colour": "#050505"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel plate and shell, black tongue",
+   "colour": "#b4b5b8 plate, #070708 inside",
+   "finish": "plated, slightly brushed",
+   "detail": [
+    "The wall has a square window 12.5 x 11.5 mm with a round tab on top; behind it lies a bright metal plate that carries the screw in the tab.",
+    "On two used units the socket sits up to 0.7 mm higher in its window than drawn, on the photo of the maker as drawn."
+   ],
+   "references": [
+    {
+     "source": "M7r",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "window, mouth and tongue",
+     "pdf_page": 7
+    },
+    {
+     "source": "C_USB",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/248bd02a19b54d8ea7012acc195ebb06/7174B092-3EC1-497F-8BDA-3BD2C95B4320.jpg",
+     "shows": "socket of a real unit straight on: plate, shell, screw",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://i.ebayimg.com/images/g/vwsAAOSw2G5kOzVn/s-l1600.jpg",
+     "shows": "socket of a used unit at an angle: depth of the plate",
+     "found_on": "https://www.ebay.com/itm/285204258367"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1420/c4ac91e8-dbfe-47fd-b9a7-2f57464f71a2/ddj-sb2_3.png",
+     "shows": "position",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/372412/114187/usb-b-port-jack-connector-pioneer-ddj-cdj-djm-xdj-8__02917.1556868595.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-rb-spare-parts-ddjrb/",
+     "shows": "spare part DKN1237: USB-B socket"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/373751/114650/ifpwassy-2__76176.1556868762.png?c=2",
+     "found_on": "https://instrumentalparts.com/ifpw-assy-dwx3569/",
+     "shows": "spare part DWX3569: rear board with USB-B socket and RCA sockets (exploded view no. 1)"
+    }
+   ],
+   "build": ["Window with the round tab through the wall.", "Bright plate behind it, then the shared USB-B socket in the plate.", "Screw case_screw in the tab."],
+   "standard_part": "usb-b-receptacle",
+   "maker_part_no": "DKN1237, DWX3569",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "kensington",
+   "name": "Security slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.1, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F288.w"},
+    "hgt": {"v": 7.11, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F288.h"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth of the standard slot"}
+   },
+   "dims": {"corner_r": {"v": 0.5, "c": "drw", "src": "M7r", "tol": 0.15, "how": "F288.r"}},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the case",
+   "colour": "#050505",
+   "finish": "dark",
+   "references": [
+    {"source": "M7r", "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf", "shows": "slot", "pdf_page": 7},
+    {
+     "source": "C_RCA",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/b5c1f8ce5a82458eb93d7fe3d5aec8ac/300A02B5-03CF-4344-90C1-AABEB6E164E2.jpg",
+     "shows": "slot beside the sockets",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://i.ebayimg.com/images/g/vwsAAOSw2G5kOzVn/s-l1600.jpg",
+     "shows": "slot on a used unit",
+     "found_on": "https://www.ebay.com/itm/285204258367"
+    },
+    {
+     "source": "REAR",
+     "url": "https://www.pioneerdj.com/product-images/1420/c4ac91e8-dbfe-47fd-b9a7-2f57464f71a2/ddj-sb2_3.png",
+     "shows": "slot over the lock mark",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    }
+   ],
+   "build": ["Rounded slot cut into the wall."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "mic_level_knob",
+   "name": "MIC LEVEL knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 5.99, "c": "drw", "src": "M7l", "tol": 0.15, "how": "F375.w"},
+    "protrude": {"v": 4.7, "c": "drw", "src": "M7r", "tol": 0.1, "how": "F0 past the left wall"}
+   },
+   "dims": {
+    "cap_dia": {"v": 5.0, "c": "drw", "src": "M7l", "tol": 0.15, "how": "F374.w"},
+    "wall_hole_dia": {"v": 7.99, "c": "drw", "src": "M7l", "tol": 0.15, "how": "F371.w"},
+    "edge_bevel": {"v": 0.5, "c": "drw", "src": "M7r", "tol": 0.1, "how": "F0"},
+    "teeth": {"v": 44.0, "c": "photo", "src": "LEFT", "tol": 6, "how": "fine teeth counted on a quarter of the edge"},
+    "teeth_h": {"v": 0.2, "c": "photo", "src": "LEFT", "tol": 0.1, "how": "fine teeth"},
+    "notch_w": {"v": 0.7, "c": "photo", "src": "LEFT", "tol": 0.15, "how": "pointer: a dark notch in the end face"},
+    "notch_len": {"v": 1.85, "c": "photo", "src": "LEFT", "tol": 0.2, "how": "from the edge inwards"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "short cylinder with fine teeth, bevelled end and a notch as its pointer",
+    "c": "drw",
+    "src": "M7l+M7r+LEFT",
+    "tol": 0.1,
+    "base": "left wall",
+    "solids": [
+     {
+      "xy": [
+       [0.0, -2.78], [0.213, -2.982], [0.396, -2.752], [0.636, -2.922], [0.783, -2.667], [1.045, -2.801], [1.155, -2.529], [1.433, -2.624], [1.503, -2.339], [1.792, -2.394],
+       [1.821, -2.101], [2.114, -2.114], [2.101, -1.821], [2.394, -1.792], [2.339, -1.503], [2.624, -1.433], [2.529, -1.155], [2.801, -1.045], [2.667, -0.783],
+       [2.922, -0.636], [2.752, -0.396], [2.982, -0.213], [2.78, -0.0], [2.982, 0.213], [2.752, 0.396], [2.922, 0.636], [2.667, 0.783], [2.801, 1.045], [2.529, 1.155],
+       [2.624, 1.433], [2.339, 1.503], [2.394, 1.792], [2.101, 1.821], [2.114, 2.114], [1.821, 2.101], [1.792, 2.394], [1.503, 2.339], [1.433, 2.624], [1.155, 2.529],
+       [1.045, 2.801], [0.783, 2.667], [0.636, 2.922], [0.396, 2.752], [0.213, 2.982], [0.0, 2.78], [-0.213, 2.982], [-0.396, 2.752], [-0.636, 2.922], [-0.783, 2.667],
+       [-1.045, 2.801], [-1.155, 2.529], [-1.433, 2.624], [-1.503, 2.339], [-1.792, 2.394], [-1.821, 2.101], [-2.114, 2.114], [-2.101, 1.821], [-2.394, 1.792],
+       [-2.339, 1.503], [-2.624, 1.433], [-2.529, 1.155], [-2.801, 1.045], [-2.667, 0.783], [-2.922, 0.636], [-2.752, 0.396], [-2.982, 0.213], [-2.78, 0.0], [-2.982, -0.213],
+       [-2.752, -0.396], [-2.922, -0.636], [-2.667, -0.783], [-2.801, -1.045], [-2.529, -1.155], [-2.624, -1.433], [-2.339, -1.503], [-2.394, -1.792], [-2.101, -1.821],
+       [-2.114, -2.114], [-1.821, -2.101], [-1.792, -2.394], [-1.503, -2.339], [-1.433, -2.624], [-1.155, -2.529], [-1.045, -2.801], [-0.783, -2.667], [-0.636, -2.922],
+       [-0.396, -2.752], [-0.213, -2.982]
+      ],
+      "h": 6.7,
+      "at": [0, 0, -2],
+      "within": {"rz": [[0, -2], [3.0, -2], [3.0, 4.2], [2.5, 4.7], [0, 4.7]]}
+     },
+     {"box": [0.7, 1.85, 1.2], "at": [0, -2.1, 4.2], "cut": true}
+    ]
+   },
+   "look": {"type": "knob", "style": "smooth", "body_color": "#0c0c0d"},
+   "material": "plastic",
+   "colour": "#0c0c0d",
+   "finish": "satin black",
+   "detail": ["The notch points straight up in the middle position (12 o'clock)."],
+   "motion": {"kind": "rotate", "axis": "x", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual range"}},
+   "references": [
+    {
+     "source": "M7l",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "three circles",
+     "pdf_page": 7
+    },
+    {
+     "source": "LEFT",
+     "url": "https://www.pioneerdj.com/product-images/1421/efcebb2f-ead8-45e0-8445-7d2d51324032/ddj-sb2_4.png",
+     "shows": "knob between its marks: teeth and notch",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "ULEFT",
+     "url": "https://i.ebayimg.com/images/g/P78AAOSwY6dkOzVq/s-l1600.jpg",
+     "shows": "knob on a used unit",
+     "found_on": "https://www.ebay.com/itm/285204258367"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "knob in the left wall",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371926/115572/DCS1111__50136.1578595318.jpg",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-rb-spare-parts-ddjrb/",
+     "shows": "spare part DCS1111: control of MIC LEVEL"
+    }
+   ],
+   "build": ["Short cylinder with fine teeth and a bevelled end in an 8 mm hole.", "Cut the notch."],
+   "maker_part_no": "on the control DCS1111, DCS1111",
+   "used_for": ["left.mic_level"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 12.78, "c": "drw", "src": "M7l", "tol": 0.15, "how": "F203.w"},
+    "protrude": {"v": 0.5, "c": "drw", "src": "M7r", "tol": 0.1, "how": "past the left wall"}
+   },
+   "dims": {
+    "wall_hole_dia": {"v": 12.78, "c": "drw", "src": "M7l", "tol": 0.15, "how": "F203.w"},
+    "body_dia": {"v": 11.78, "c": "drw", "src": "M7l", "tol": 0.15, "how": "F376.w"},
+    "body_across_flats": {"v": 10.59, "c": "drw", "src": "M7l", "tol": 0.15, "how": "F376.h"},
+    "ring_outer_dia": {"v": 8.72, "c": "photo", "src": "LEFT", "tol": 0.15, "how": "gold ring"},
+    "ring_inner_dia": {"v": 6.87, "c": "photo", "src": "LEFT", "tol": 0.3, "how": "gold ring; F377 and F378 of the drawing: 6.42 and 7.02"},
+    "hole_dia": {"v": 6.42, "c": "drw", "src": "M7l", "tol": 0.15, "how": "F377.w"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black body with a flat at the top and the bottom, gold ring with a leaning face, dark hole",
+    "c": "drw",
+    "src": "M7l+LEFT",
+    "tol": 0.15,
+    "base": "left wall",
+    "solids": [
+     {"cyl": [11.78, 2.6], "at": [0, 0, -2.2], "bevel": 0.3, "colour": "#0b0b0c", "within": {"box": [12, 10.59, 8], "at": [0, 0, -4]}},
+     {"rz": [[3.21, -3], [4.36, -3], [4.36, 0.5], [3.43, 0.1], [3.21, -0.4], [3.21, -3]], "metal": true, "colour": "#c9a24a"},
+     {"cyl": [6.42, 9], "at": [0, 0, -6], "cut": true},
+     {"cyl": [7.5, 0.5], "at": [0, 0, -9], "colour": "#030303"}
+    ]
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "black plastic body, gold plated ring",
+   "colour": "#0b0b0c body, #c9a24a ring",
+   "finish": "satin body, bright ring",
+   "detail": [
+    "No nut is seen from outside: the nut of the parts list holds the jack on the bracket inside.",
+    "A gap of 0.5 mm runs round the black body, wider above and below its two flats."
+   ],
+   "references": [
+    {
+     "source": "M7l",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "hole, body with two flats, ring, hole for the plug",
+     "pdf_page": 7
+    },
+    {
+     "source": "LEFT",
+     "url": "https://www.pioneerdj.com/product-images/1421/efcebb2f-ead8-45e0-8445-7d2d51324032/ddj-sb2_4.png",
+     "shows": "both jacks straight on",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "ULEFT",
+     "url": "https://i.ebayimg.com/images/g/P78AAOSwY6dkOzVq/s-l1600.jpg",
+     "shows": "both jacks on a used unit: gold rings",
+     "found_on": "https://www.ebay.com/itm/285204258367"
+    },
+    {
+     "source": "SM28",
+     "url": "https://instrumentalparts.com/content/pdf/DDJ-SB2.pdf",
+     "shows": "number 40: the nut M12 (NKX2FNI) sits inside on the bracket",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/",
+     "pdf_page": 2
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/374135/114732/nut-steel-9__37089.1556868800.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/nut-m12/",
+     "shows": "spare part NKX2FNI: hexagon nut M12 of the 6.3 mm sockets, inside (exploded view no. 40)"
+    }
+   ],
+   "build": ["Hole 12.8 mm wide in the wall.", "Black body with its two flats, gold ring, dark hole."],
+   "standard_part": "jack-6.35-panel",
+   "maker_part_no": "NKX2FNI",
+   "used_for": ["left.mic", "left.phones_635"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm jack",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 7.99, "c": "drw", "src": "M7l", "tol": 0.15, "how": "F373.w"},
+    "protrude": {"v": 0.2, "c": "drw", "src": "M7r", "tol": 0.1, "how": "bush past the left wall"}
+   },
+   "dims": {
+    "wall_hole_dia": {"v": 7.99, "c": "drw", "src": "M7l", "tol": 0.15, "how": "F373.w"},
+    "bush_dia": {"v": 6.99, "c": "drw", "src": "M7l", "tol": 0.15, "how": "F394.w"},
+    "bush_top_dia": {"v": 5.99, "c": "drw", "src": "M7l", "tol": 0.15, "how": "F392.w"},
+    "hole_dia": {"v": 3.6, "c": "drw", "src": "M7l", "tol": 0.15, "how": "F393.w"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "black bush with a small bevel in its hole",
+    "c": "drw",
+    "src": "M7l+M7r",
+    "tol": 0.1,
+    "base": "left wall",
+    "solids": [{"rz": [[0, -4], [3.5, -4], [3.5, -0.3], [3.0, 0.2], [0, 0.2]], "colour": "#101010"}, {"cyl": [3.6, 9], "at": [0, 0, -3.6], "cut": true}]
+   },
+   "look": {"type": "socket", "style": "jack_3_5 black"},
+   "material": "black plastic bush",
+   "colour": "#101010",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "M7l",
+     "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-SB2/DDJ-SB2_DRI1281A_manual.pdf",
+     "shows": "four circles",
+     "pdf_page": 7
+    },
+    {
+     "source": "LEFT",
+     "url": "https://www.pioneerdj.com/product-images/1421/efcebb2f-ead8-45e0-8445-7d2d51324032/ddj-sb2_4.png",
+     "shows": "jack between the two big ones",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "ULEFT",
+     "url": "https://i.ebayimg.com/images/g/P78AAOSwY6dkOzVq/s-l1600.jpg",
+     "shows": "jack on a used unit",
+     "found_on": "https://www.ebay.com/itm/285204258367"
+    },
+    {
+     "source": "HERO",
+     "url": "https://www.pioneerdj.com/product-images/1423/bbea7cae-b924-4af4-8cc7-eaf3e7291279/ddj-sb2_6.png",
+     "shows": "left end",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/374400/116663/XKN3017__95031.1673029514.png",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-rb-spare-parts-ddjrb/",
+     "shows": "spare part XKN3017 of the DDJ-RB: 3.5 mm headphone socket XKN3017 on its own"
+    }
+   ],
+   "build": ["Hole 8 mm in the wall, bush 7 mm in it, hole 3.6 mm."],
+   "standard_part": "jack-3.5-panel",
+   "used_for": ["left.phones_35"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Black tapping screw 3 x 10 mm",
+   "kind": "screw",
+   "count": 17,
+   "size": {
+    "dia": {"v": 5.1, "c": "photo", "src": "C_USB+UPLATE15", "tol": 0.4, "how": "4.95 on the straight close-up of the rear, 5.1 to 5.6 in the wells of the type plate"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.4, "how": "usual pan head"}
+   },
+   "dims": {
+    "cross_w": {"v": 3.4, "c": "photo", "src": "REAR+UPLATE15", "tol": 0.5, "how": "3.0 on the rear, 3.8 in the wells of the type plate"},
+    "cross_arm": {"v": 0.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "width of an arm"},
+    "thread_dia": {"v": 3.0, "c": "drw", "src": "SM29", "tol": 0.1, "how": "BPZ30P100: 3 mm"},
+    "thread_len": {"v": 10.0, "c": "drw", "src": "SM29", "tol": 0.3, "how": "BPZ30P100: 10 mm"}
+   },
+   "profile": {
+    "kind": "solids",
+    "what": "low round head with a cross recess",
+    "c": "photo",
+    "src": "C_USB+SCREWSHOP",
+    "tol": 0.3,
+    "base": "under the head",
+    "solids": [
+     {"rz": [[0, 0], [2.55, 0], [2.55, 0.7], [2.35, 1.3], [1.75, 1.75], [0.9, 1.97], [0, 2.0]]},
+     {"box": [3.4, 0.9, 1.6], "at": [0, 0, 1.0], "cut": true},
+     {"box": [0.9, 3.4, 1.6], "at": [0, 0, 1.0], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#1a1a1b",
+   "finish": "black, slightly glossy",
+   "references": [
+    {
+     "source": "SM28",
+     "url": "https://instrumentalparts.com/content/pdf/DDJ-SB2.pdf",
+     "shows": "number 45: 15 in the bottom, one drawn at the rear",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/",
+     "pdf_page": 2
+    },
+    {
+     "source": "SM29",
+     "url": "https://instrumentalparts.com/content/pdf/DDJ-SB2.pdf",
+     "shows": "number 45 of the parts list",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/",
+     "pdf_page": 3
+    },
+    {
+     "source": "SCREWSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371032/113842/screw-48__34059.1556868456.jpg?c=2",
+     "shows": "the screw on its own",
+     "found_on": "https://instrumentalparts.com/screw-bpz30p100ftb/"
+    },
+    {
+     "source": "C_USB",
+     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/248bd02a19b54d8ea7012acc195ebb06/7174B092-3EC1-497F-8BDA-3BD2C95B4320.jpg",
+     "shows": "screw above the USB socket straight on",
+     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb2/"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://i.ebayimg.com/images/g/vwsAAOSw2G5kOzVn/s-l1600.jpg",
+     "shows": "both screws of the rear wall",
+     "found_on": "https://www.ebay.com/itm/285204258367"
+    },
+    {
+     "source": "UPLATE15",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1080x1080-17981006338435f67ndj36.jpg",
+     "shows": "two screws in their wells",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/n1257537015"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371032/113842/screw-48__34059.1556868456.jpg?c=2",
+     "found_on": "https://instrumentalparts.com/screw-bpz30p100ftb/",
+     "shows": "spare part BPZ30P100FTB: black tapping screw 3 x 10 mm of the bottom and the rear (exploded view no. 45)"
+    }
+   ],
+   "build": ["Low round head with a cross recess."],
+   "maker_part_no": "BPZ30P100FTB",
+   "used_for": [
+    "case_screw_1",
+    "case_screw_2",
+    "case_screw_3",
+    "case_screw_4",
+    "case_screw_5",
+    "case_screw_6",
+    "case_screw_7",
+    "case_screw_8",
+    "case_screw_9",
+    "case_screw_10",
+    "case_screw_11",
+    "case_screw_12",
+    "case_screw_13",
+    "case_screw_14",
+    "case_screw_15",
+    "rear.usb_screw",
+    "rear.rca_screw"
+   ]
+  }
+ ]
+}

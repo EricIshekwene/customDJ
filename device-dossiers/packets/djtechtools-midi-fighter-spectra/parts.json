@@ -1,0 +1,2828 @@
+{
+ "schema": "parts/2.0",
+ "id": "djtechtools-midi-fighter-spectra",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Case: one silicone moulding with walls, sloping rim, bottom flange, ribs and side buttons",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 151.0, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH", "tol": 0.15, "how": "widest place, just under the seam line"},
+    "d": {"v": 151.0, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH", "tol": 0.15, "how": "deepest place, just under the seam line; 150.9 read"},
+    "h": {"v": 37.95, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH+REAR", "tol": 0.2, "how": "underside of the walls to the inner edge of the rim"}
+   },
+   "dims": {
+    "corner_r": {"v": 11.0, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH", "tol": 0.15, "how": "upright corners"},
+    "seam_above_desk": {"v": 36.85, "c": "photo", "src": "REAR+LEFT+RIGHT+FRONT", "tol": 0.15, "how": "thin dark mould line all round; rubber stands 0.05 proud just under it"},
+    "wall_draft_mm": {"v": 0.5, "c": "photo", "src": "REAR+LEFT+RIGHT", "tol": 0.15, "how": "how far the wall leans in between the seam and its foot, on each side"},
+    "wall_bulge": {"v": 0.2, "c": "photo", "src": "LEFT+RIGHT+FRONT", "tol": 0.1, "how": "the middle of each soft wall stands out a little against its ends"},
+    "rim_top_above_desk": {"v": 38.78, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH", "tol": 0.15, "how": "inner edge of the sloping rim"},
+    "rim_wide": {"v": 2.95, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH", "tol": 0.15, "how": "seam to inner edge, seen from above"},
+    "rim_opening_w": {"v": 144.9, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH", "tol": 0.15, "how": "inside of the rim"},
+    "rim_opening_d": {"v": 144.8, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH", "tol": 0.15, "how": "inside of the rim"},
+    "rim_opening_r": {"v": 7.95, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH", "tol": 0.15, "how": "inside of the rim"},
+    "foot_bevel_h": {"v": 2.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "rounded lower edge of the walls"},
+    "base_plate_pocket_w": {"v": 144.8, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.3, "how": "the clear plate lies in it with a joint of about 0.2 mm"},
+    "window_w": {"v": 132.2, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.5, "how": "opening of the bottom flange, seen through the clear plate, corrected for its depth"},
+    "window_r": {"v": 29.0, "c": "photo", "src": "UNDER+UNDERW", "tol": 1.0, "how": "corners of that opening"},
+    "flange_thickness": {"v": 2.5, "c": "est", "src": null, "tol": 1.0, "how": "only its edge is seen through the clear plate"},
+    "inner_wall": {"v": 5.0, "c": "est", "src": null, "tol": 1.5, "how": "usual wall of a soft case; the 2013 edition with a clear top shows walls of about this size"},
+    "usb_funnel_w": {"v": 18.0, "c": "photo", "src": "REAR+REARHIGH", "tol": 0.4, "how": "sunk field round the socket, at the wall"},
+    "usb_funnel_h": {"v": 17.9, "c": "photo", "src": "REAR+REARHIGH", "tol": 0.4, "how": "sunk field round the socket, at the wall"},
+    "usb_funnel_depth": {"v": 1.3, "c": "photo", "src": "REAR+REARHIGH", "tol": 0.25, "how": "sight lines of two pictures cross there"},
+    "usb_opening_w": {"v": 12.0, "c": "photo", "src": "REAR+REARHIGH", "tol": 0.2, "how": "opening at the bottom of the sunk field"},
+    "usb_opening_h": {"v": 11.4, "c": "photo", "src": "REAR+REARHIGH", "tol": 0.2, "how": "opening at the bottom of the sunk field"},
+    "sunk_sign_w": {"v": 13.3, "c": "photo", "src": "FRONT+WFRONT", "tol": 0.4, "how": "zone of the maker's sign in the front wall"},
+    "sunk_sign_h": {"v": 16.5, "c": "photo", "src": "FRONT+WFRONT", "tol": 0.4, "how": "zone of the maker's sign in the front wall"}
+   },
+   "profile": {
+    "kind": "rounded square box, walls leaning in downward, sloping rim, open top and bottom, funnel for the USB socket",
+    "base": "underside of the walls, 0.83 mm above the desk",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.15,
+    "solids": [
+     {
+      "inset": [
+       [2.5, 0.0], [2.2, 0.4], [0.85, 2.3], [0.65, 2.85], [0.6, 3.7], [0.1, 35.4], [0.0, 35.65], [0.0, 35.95], [0.07, 36.02], [0.16, 36.15], [0.25, 36.3], [1.5, 36.94],
+       [2.5, 37.67], [2.9, 37.83], [3.12, 37.95]
+      ],
+      "w": 151.0,
+      "d": 150.9,
+      "r": 11.0
+     },
+     {"box": [144.9, 144.8, 6], "r": 7.95, "at": [0, 0, 34.9], "cut": true},
+     {"box": [133, 133, 6], "r": 8, "at": [0, 0, 31.0], "cut": true},
+     {"box": [141, 141, 26.9], "r": 6, "at": [0, 0, 5.5], "cut": true},
+     {"box": [132.2, 132.2, 4], "r": 29, "at": [0, 0, 2.0], "cut": true},
+     {"box": [144.8, 144.8, 4.0], "r": 12.3, "at": [0, 0, -1.0], "cut": true},
+     {"inset": [[0, 0], [0, 0.4], [3.0, 1.7]], "w": 18.0, "d": 17.9, "r": 0.6, "at": [-0.2, -75.65, 18.99], "axis": [0, 1, 0], "cut": true},
+     {"box": [12.0, 11.4, 8], "r": 0.4, "at": [0.1, -75.2, 18.92], "axis": [0, 1, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "silicone rubber",
+   "colour": "#2a2a30",
+   "finish": "matt and soft, a little dust and lint shows on it; white edition #e9eaec, slightly see-through",
+   "detail": [
+    "It is ONE moulding: walls, sloping rim, bottom flange, eight ribs (piece foot_rib) and six side buttons (piece side_key) are the same rubber.",
+    "A thin dark mould line runs round all four sides 36.85 mm above the desk; the sloping rim starts right above it.",
+    "The rim falls 1.9 mm over its width of 3 mm: steep and rounded at the outside, nearly flat for the last 0.6 mm at the plate.",
+    "Front wall: the maker's sign is sunk in the middle. Leave that zone blank.",
+    "Nothing is printed on it."
+   ],
+   "mount": "the clear base plate is screwed on from below; the top plate lies in the opening of the rim",
+   "references": [
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064753.jpg",
+     "shows": "front wall, seam line, sloping rim",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "FL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064728.jpg",
+     "shows": "corner, left wall",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "REARHIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064734.jpg",
+     "shows": "rear wall with the sunk field round the USB socket",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064723.jpg",
+     "shows": "outline of the walls and their foot from desk level",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "underside of the white edition: flange, window and ribs",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "CLEARTOP",
+     "url": "https://cdm.link/files/2013/01/IMG_8722.jpg",
+     "shows": "2013 edition: the same case with a clear top",
+     "found_on": "https://cdm.link/midi-fighter-spectra-crazy-sexy-arcade-buttons-us175-99-liveseratotraktor/"
+    }
+   ],
+   "build": [
+    "Rounded box after the outline: 151.0 wide at the seam, 149.8 at the foot of the wall, corner radius 11, underside 0.83 above the desk.",
+    "Rim opening 144.9 x 144.8, corner radius 7.95, down to the plate; a ledge under it carries the plate (est).",
+    "Open it from below: pocket 144.8 for the clear plate, then the window 132.2 with corner radius 29 in the flange.",
+    "Rear wall: sink a four-sided funnel from 18.0 x 17.9 to 12.0 x 11.4, 1.3 deep, its middle 19.8 above the desk and x 75.3; go on straight through the wall.",
+    "Add a thin dark line 0.1 mm deep at 36.85 above the desk.",
+    "Give the faces a tiny bulge of 0.2 mm: rubber is never quite flat."
+   ],
+   "unknown": ["wall thickness and inner shape (no picture of a loose case was found)", "ledge that carries the top plate", "hardness and maker of the rubber"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "foot_rib",
+   "name": "Rib of the case that stands through the base plate: one of eight feet",
+   "kind": "foot",
+   "count": 8,
+   "size": {
+    "w": {"v": 25.0, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "read on both undersides, laid flat with solved cameras"},
+    "d": {"v": 2.45, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.12, "how": "read on both undersides, laid flat with solved cameras"},
+    "h": {"v": 3.83, "c": "photo", "src": "REAR+LEFT", "tol": 1.0, "how": "0.83 seen under the case; the rest is the thickness of the clear plate (est)"}
+   },
+   "dims": {
+    "stands_out_below": {"v": 0.83, "c": "photo", "src": "REAR+LEFT+RIGHT", "tol": 0.15, "how": "desk to the underside of the walls"},
+    "end_r": {"v": 1.2, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "half round ends"},
+    "lower_edge_r": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "the lower edge catches light, too small to measure"}
+   },
+   "profile": {
+    "kind": "long bar with round ends",
+    "base": "the desk",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.15,
+    "solids": [{"inset": [[0.3, 0], [0.09, 0.09], [0, 0.3], [0, 3.83]], "w": 25.0, "d": 2.45, "r": 1.22}]
+   },
+   "look": {"type": "foot"},
+   "material": "silicone rubber, one piece with the case",
+   "colour": "#26262b",
+   "finish": "matt, dusty where it touches the desk",
+   "detail": ["Two on each side, 50 mm apart, 7.2 mm from the wall. They are the only feet: the clear plate does not touch the desk."],
+   "mount": "grows out of the bottom flange and stands through a slot of the clear plate",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "all eight ribs in their slots",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "the same on the white edition",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064723.jpg",
+     "shows": "two ribs under the rear wall from desk level",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "ribs from close by",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    }
+   ],
+   "build": ["Bar 25.0 x 2.45 with round ends, from the desk up through the slot into the flange.", "Leave 0.28 mm of clear slot on every side."],
+   "used_for": ["rib_rear_left", "rib_rear_right", "rib_front_left", "rib_front_right", "rib_left_rear", "rib_left_front", "rib_right_rear", "rib_right_front"]
+  },
+  {
+   "id": "base_plate",
+   "name": "Clear base plate",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 144.4, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.2, "how": "edge to edge"},
+    "d": {"v": 144.5, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.2, "how": "edge to edge"},
+    "h": {
+     "v": 3.0,
+     "c": "est",
+     "src": null,
+     "tol": 1.0,
+     "how": "usual clear plate; its cut edge can be seen but not measured. Refraction tests gave no answer between 2 and 4"
+    }
+   },
+   "dims": {
+    "corner_r": {"v": 12.1, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "four corners of the black unit: 12.0 to 12.2"},
+    "slot_w": {"v": 25.55, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "eight slots for the ribs"},
+    "slot_d": {"v": 3.0, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "eight slots for the ribs, round ends"},
+    "screw_places": 4,
+    "countersink_dia": {"v": 6.82, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "cone round each screw"},
+    "screw_hole_dia": {"v": 3.4, "c": "est", "src": null, "tol": 0.3, "how": "usual clearance hole for M3, hidden by the screw"}
+   },
+   "profile": {
+    "kind": "flat clear plate with eight slots and four countersunk holes",
+    "base": "its underside",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [72.2, 60.15], [72.096, 61.729], [71.788, 63.282], [71.279, 64.78], [70.579, 66.2], [69.7, 67.516], [68.656, 68.706], [67.466, 69.75], [66.15, 70.629],
+       [64.73, 71.329], [63.232, 71.838], [61.679, 72.146], [60.1, 72.25], [-60.1, 72.25], [-61.679, 72.146], [-63.232, 71.838], [-64.73, 71.329], [-66.15, 70.629],
+       [-67.466, 69.75], [-68.656, 68.706], [-69.7, 67.516], [-70.579, 66.2], [-71.279, 64.78], [-71.788, 63.282], [-72.096, 61.729], [-72.2, 60.15], [-72.2, -60.15],
+       [-72.096, -61.729], [-71.788, -63.282], [-71.279, -64.78], [-70.579, -66.2], [-69.7, -67.516], [-68.656, -68.706], [-67.466, -69.75], [-66.15, -70.629],
+       [-64.73, -71.329], [-63.232, -71.838], [-61.679, -72.146], [-60.1, -72.25], [60.1, -72.25], [61.679, -72.146], [63.232, -71.838], [64.73, -71.329], [66.15, -70.629],
+       [67.466, -69.75], [68.656, -68.706], [69.7, -67.516], [70.579, -66.2], [71.279, -64.78], [71.788, -63.282], [72.096, -61.729], [72.2, -60.15]
+      ],
+      "holes": [
+       [
+        [-12.225, -68.34], [-12.254, -68.049], [-12.338, -67.77], [-12.476, -67.512], [-12.661, -67.286], [-12.887, -67.101], [-13.145, -66.963], [-13.424, -66.879],
+        [-13.715, -66.85], [-36.285, -66.85], [-36.576, -66.879], [-36.855, -66.963], [-37.113, -67.101], [-37.339, -67.286], [-37.524, -67.512], [-37.662, -67.77],
+        [-37.746, -68.049], [-37.775, -68.34], [-37.775, -68.36], [-37.746, -68.651], [-37.662, -68.93], [-37.524, -69.188], [-37.339, -69.414], [-37.113, -69.599],
+        [-36.855, -69.737], [-36.576, -69.821], [-36.285, -69.85], [-13.715, -69.85], [-13.424, -69.821], [-13.145, -69.737], [-12.887, -69.599], [-12.661, -69.414],
+        [-12.476, -69.188], [-12.338, -68.93], [-12.254, -68.651], [-12.225, -68.36]
+       ],
+       [
+        [37.675, -68.34], [37.646, -68.049], [37.562, -67.77], [37.424, -67.512], [37.239, -67.286], [37.013, -67.101], [36.755, -66.963], [36.476, -66.879],
+        [36.185, -66.85], [13.615, -66.85], [13.324, -66.879], [13.045, -66.963], [12.787, -67.101], [12.561, -67.286], [12.376, -67.512], [12.238, -67.77],
+        [12.154, -68.049], [12.125, -68.34], [12.125, -68.36], [12.154, -68.651], [12.238, -68.93], [12.376, -69.188], [12.561, -69.414], [12.787, -69.599],
+        [13.045, -69.737], [13.324, -69.821], [13.615, -69.85], [36.185, -69.85], [36.476, -69.821], [36.755, -69.737], [37.013, -69.599], [37.239, -69.414],
+        [37.424, -69.188], [37.562, -68.93], [37.646, -68.651], [37.675, -68.36]
+       ],
+       [
+        [-12.125, 68.36], [-12.154, 68.651], [-12.238, 68.93], [-12.376, 69.188], [-12.561, 69.414], [-12.787, 69.599], [-13.045, 69.737], [-13.324, 69.821],
+        [-13.615, 69.85], [-36.185, 69.85], [-36.476, 69.821], [-36.755, 69.737], [-37.013, 69.599], [-37.239, 69.414], [-37.424, 69.188], [-37.562, 68.93],
+        [-37.646, 68.651], [-37.675, 68.36], [-37.675, 68.34], [-37.646, 68.049], [-37.562, 67.77], [-37.424, 67.512], [-37.239, 67.286], [-37.013, 67.101],
+        [-36.755, 66.963], [-36.476, 66.879], [-36.185, 66.85], [-13.615, 66.85], [-13.324, 66.879], [-13.045, 66.963], [-12.787, 67.101], [-12.561, 67.286],
+        [-12.376, 67.512], [-12.238, 67.77], [-12.154, 68.049], [-12.125, 68.34]
+       ],
+       [
+        [37.775, 68.36], [37.746, 68.651], [37.662, 68.93], [37.524, 69.188], [37.339, 69.414], [37.113, 69.599], [36.855, 69.737], [36.576, 69.821], [36.285, 69.85],
+        [13.715, 69.85], [13.424, 69.821], [13.145, 69.737], [12.887, 69.599], [12.661, 69.414], [12.476, 69.188], [12.338, 68.93], [12.254, 68.651], [12.225, 68.36],
+        [12.225, 68.34], [12.254, 68.049], [12.338, 67.77], [12.476, 67.512], [12.661, 67.286], [12.887, 67.101], [13.145, 66.963], [13.424, 66.879], [13.715, 66.85],
+        [36.285, 66.85], [36.576, 66.879], [36.855, 66.963], [37.113, 67.101], [37.339, 67.286], [37.524, 67.512], [37.662, 67.77], [37.746, 68.049], [37.775, 68.34]
+       ],
+       [
+        [-66.68, -13.435], [-66.709, -13.144], [-66.793, -12.865], [-66.931, -12.607], [-67.116, -12.381], [-67.342, -12.196], [-67.6, -12.058], [-67.879, -11.974],
+        [-68.17, -11.945], [-68.19, -11.945], [-68.481, -11.974], [-68.76, -12.058], [-69.018, -12.196], [-69.244, -12.381], [-69.429, -12.607], [-69.567, -12.865],
+        [-69.651, -13.144], [-69.68, -13.435], [-69.68, -36.005], [-69.651, -36.296], [-69.567, -36.575], [-69.429, -36.833], [-69.244, -37.059], [-69.018, -37.244],
+        [-68.76, -37.382], [-68.481, -37.466], [-68.19, -37.495], [-68.17, -37.495], [-67.879, -37.466], [-67.6, -37.382], [-67.342, -37.244], [-67.116, -37.059],
+        [-66.931, -36.833], [-66.793, -36.575], [-66.709, -36.296], [-66.68, -36.005]
+       ],
+       [
+        [-66.68, 36.365], [-66.709, 36.656], [-66.793, 36.935], [-66.931, 37.193], [-67.116, 37.419], [-67.342, 37.604], [-67.6, 37.742], [-67.879, 37.826], [-68.17, 37.855],
+        [-68.19, 37.855], [-68.481, 37.826], [-68.76, 37.742], [-69.018, 37.604], [-69.244, 37.419], [-69.429, 37.193], [-69.567, 36.935], [-69.651, 36.656],
+        [-69.68, 36.365], [-69.68, 13.795], [-69.651, 13.504], [-69.567, 13.225], [-69.429, 12.967], [-69.244, 12.741], [-69.018, 12.556], [-68.76, 12.418],
+        [-68.481, 12.334], [-68.19, 12.305], [-68.17, 12.305], [-67.879, 12.334], [-67.6, 12.418], [-67.342, 12.556], [-67.116, 12.741], [-66.931, 12.967], [-66.793, 13.225],
+        [-66.709, 13.504], [-66.68, 13.795]
+       ],
+       [
+        [69.87, -13.735], [69.841, -13.444], [69.757, -13.165], [69.619, -12.907], [69.434, -12.681], [69.208, -12.496], [68.95, -12.358], [68.671, -12.274],
+        [68.38, -12.245], [68.36, -12.245], [68.069, -12.274], [67.79, -12.358], [67.532, -12.496], [67.306, -12.681], [67.121, -12.907], [66.983, -13.165],
+        [66.899, -13.444], [66.87, -13.735], [66.87, -36.305], [66.899, -36.596], [66.983, -36.875], [67.121, -37.133], [67.306, -37.359], [67.532, -37.544],
+        [67.79, -37.682], [68.069, -37.766], [68.36, -37.795], [68.38, -37.795], [68.671, -37.766], [68.95, -37.682], [69.208, -37.544], [69.434, -37.359], [69.619, -37.133],
+        [69.757, -36.875], [69.841, -36.596], [69.87, -36.305]
+       ],
+       [
+        [69.87, 36.215], [69.841, 36.506], [69.757, 36.785], [69.619, 37.043], [69.434, 37.269], [69.208, 37.454], [68.95, 37.592], [68.671, 37.676], [68.38, 37.705],
+        [68.36, 37.705], [68.069, 37.676], [67.79, 37.592], [67.532, 37.454], [67.306, 37.269], [67.121, 37.043], [66.983, 36.785], [66.899, 36.506], [66.87, 36.215],
+        [66.87, 13.645], [66.899, 13.354], [66.983, 13.075], [67.121, 12.817], [67.306, 12.591], [67.532, 12.406], [67.79, 12.268], [68.069, 12.184], [68.36, 12.155],
+        [68.38, 12.155], [68.671, 12.184], [68.95, 12.268], [69.208, 12.406], [69.434, 12.591], [69.619, 12.817], [69.757, 13.075], [69.841, 13.354], [69.87, 13.645]
+       ]
+      ],
+      "h": 3.0,
+      "colour": "#e9eef2",
+      "alpha": 0.14
+     },
+     {"rz": [[0, -0.1], [3.41, -0.1], [3.41, 0.0], [1.7, 1.71], [1.7, 3.2], [0, 3.2]], "at": [-63.8, -63.54, 0], "cut": true},
+     {"rz": [[0, -0.1], [3.41, -0.1], [3.41, 0.0], [1.7, 1.71], [1.7, 3.2], [0, 3.2]], "at": [63.47, -63.95, 0], "cut": true},
+     {"rz": [[0, -0.1], [3.41, -0.1], [3.41, 0.0], [1.7, 1.71], [1.7, 3.2], [0, 3.2]], "at": [-63.61, 63.88, 0], "cut": true},
+     {"rz": [[0, -0.1], [3.41, -0.1], [3.41, 0.0], [1.7, 1.71], [1.7, 3.2], [0, 3.2]], "at": [63.39, 63.68, 0], "cut": true}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "clear plastic, acrylic or polycarbonate (est)",
+   "colour": "#e9eef2",
+   "finish": "polished and fully clear; the cut edges of plate and slots shine as thin white lines; fine scratches and dust",
+   "detail": [
+    "The circuit board, the chips and the soldering are in full view through it.",
+    "Four white LEDs on the board shine through it on the desk.",
+    "Nothing is printed on it; the letters across the shop pictures are a watermark."
+   ],
+   "mount": "lies in a pocket of the case, four countersunk screws",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "black unit from below",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "white unit from below",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "from close by: board behind the clear plate, slots",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    }
+   ],
+   "build": [
+    "Plate 144.4 x 144.5 with corner radius 12.1, its underside level with the foot of the walls (about 0.85 above the desk).",
+    "Use real glass with refraction 1.49; let the cut edges catch light.",
+    "Cut the eight slots 25.55 x 3.0 with round ends and four 90 degree countersinks of 6.82 mm."
+   ],
+   "unknown": ["thickness", "exact height of its underside against the walls (within 0.4 mm)"],
+   "used_for": ["base_plate"]
+  },
+  {
+   "id": "screw_case",
+   "name": "Countersunk screw of the base plate",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 5.2, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "head; 5.1 on the black, 5.3 on the white unit"},
+    "h": {"v": 1.65, "c": "pub", "src": "std:screw_countersunk_phillips_iso7046", "tol": 0.1, "how": "head of an M3 screw"}
+   },
+   "dims": {
+    "recess_wide": {"v": 3.2, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.2, "how": "cross recess"},
+    "sunk": {"v": 0.8, "c": "est", "src": null, "tol": 0.2, "how": "a 5.2 mm head in a 6.82 mm cone of 90 degrees comes to rest this deep"},
+    "length": {"v": 10.0, "c": "est", "src": null, "tol": 4, "how": "only the head can be seen"}
+   },
+   "profile": {
+    "kind": "flat countersunk head with a cross recess, thread behind it",
+    "base": "flat face of the head",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, -10], [1.5, -10], [1.5, -1.65], [2.6, -0.35], [2.6, 0], [0, 0]]},
+     {"box": [3.2, 0.75, 1.3], "r": 0.1, "at": [0, 0, -1.2], "cut": true},
+     {"box": [0.75, 3.2, 1.3], "r": 0.1, "at": [0, 0, -1.2], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, nickel plated",
+   "colour": "#c9c9c6",
+   "finish": "bright, small scratches round the cross",
+   "detail": ["A head of 5.2 mm fits an M3 screw (5.5 at most by the standard)."],
+   "mount": "goes through the clear plate and the flange into a corner post",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "four screws of the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "four screws of the white unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "same kind of screw on the board beside it",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    }
+   ],
+   "build": ["Four in the corners, 63.6 mm from the middle both ways, cross recess turned at random.", "Sink the head 0.8 mm into the clear plate."],
+   "unknown": ["length and thread (M3 by the size of the head)"],
+   "used_for": ["screw_rear_left", "screw_rear_right", "screw_front_left", "screw_front_right"]
+  },
+  {
+   "id": "corner_post",
+   "name": "Corner post behind a case screw",
+   "kind": "other",
+   "count": 4,
+   "size": {
+    "dia": {"v": 8.0, "c": "photo", "src": "UNDER+UNDERW", "tol": 1.0, "how": "round shadow behind the clear plate and flange round each screw"},
+    "h": {"v": 29.6, "c": "est", "src": null, "tol": 3.0, "how": "from the flange to the top plate: nothing else can carry the screw in a rubber case"}
+   },
+   "look": {"type": "post"},
+   "material": "plastic (est)",
+   "colour": "#d9dadd",
+   "finish": "hidden; only a round shadow shows",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "round shadow at each screw",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "CLEARTOP",
+     "url": "https://cdm.link/files/2013/01/IMG_8722.jpg",
+     "shows": "2013 edition: posts in the corners under the clear top",
+     "found_on": "https://cdm.link/midi-fighter-spectra-crazy-sexy-arcade-buttons-us175-99-liveseratotraktor/"
+    },
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "white unit: the same shadow",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    }
+   ],
+   "build": ["Round post 8 mm from the flange up to the top plate, one behind each case screw. Hidden: only needed for a cut view."],
+   "unknown": ["shape, material and height"],
+   "used_for": ["post_rear_left", "post_rear_right", "post_front_left", "post_front_right"]
+  },
+  {
+   "id": "top_plate",
+   "name": "Top plate with the button holes",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 143.35, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH", "tol": 0.1, "how": "edge to edge"},
+    "d": {"v": 143.35, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH", "tol": 0.1, "how": "edge to edge"},
+    "h": {"v": 3.0, "c": "est", "src": null, "tol": 0.9, "how": "hidden; the wooden plate of 2013 is 3.6 mm and Sanwa allows 3.9 mm at most"}
+   },
+   "dims": {
+    "corner_r": {"v": 7.17, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH", "tol": 0.1, "how": "four corners: 7.1 to 7.2"},
+    "gap_round_it": {"v": 0.75, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH", "tol": 0.1, "how": "deep dark gap between plate and rim"},
+    "over_the_rim": {"v": 0.1, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH", "tol": 0.08, "how": "the plate stands this much over the inner edge of the rim"},
+    "button_holes_dia": {"v": 24.0, "c": "drw", "src": "OBSC", "tol": 0.1, "how": "mounting hole of the 24 mm button; hidden under the ring"},
+    "edge_seen": {"v": 0.9, "c": "photo", "src": "FRONT+FL+FR", "tol": 0.2, "how": "glossy cut edge that shows in the gap"}
+   },
+   "profile": {
+    "kind": "flat plate with 16 round holes",
+    "base": "its underside",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.1,
+    "xy": [
+     [71.675, 64.505], [71.537, 65.904], [71.129, 67.249], [70.467, 68.488], [69.575, 69.575], [68.488, 70.467], [67.249, 71.129], [65.904, 71.537], [64.505, 71.675],
+     [-64.505, 71.675], [-65.904, 71.537], [-67.249, 71.129], [-68.488, 70.467], [-69.575, 69.575], [-70.467, 68.488], [-71.129, 67.249], [-71.537, 65.904],
+     [-71.675, 64.505], [-71.675, -64.505], [-71.537, -65.904], [-71.129, -67.249], [-70.467, -68.488], [-69.575, -69.575], [-68.488, -70.467], [-67.249, -71.129],
+     [-65.904, -71.537], [-64.505, -71.675], [64.505, -71.675], [65.904, -71.537], [67.249, -71.129], [68.488, -70.467], [69.575, -69.575], [70.467, -68.488],
+     [71.129, -67.249], [71.537, -65.904], [71.675, -64.505]
+    ],
+    "holes": [
+     [
+      [-33.0, -45.0], [-33.182, -42.916], [-33.724, -40.896], [-34.608, -39.0], [-35.807, -37.287], [-37.287, -35.807], [-39.0, -34.608], [-40.896, -33.724],
+      [-42.916, -33.182], [-45.0, -33.0], [-47.084, -33.182], [-49.104, -33.724], [-51.0, -34.608], [-52.713, -35.807], [-54.193, -37.287], [-55.392, -39.0],
+      [-56.276, -40.896], [-56.818, -42.916], [-57.0, -45.0], [-56.818, -47.084], [-56.276, -49.104], [-55.392, -51.0], [-54.193, -52.713], [-52.713, -54.193],
+      [-51.0, -55.392], [-49.104, -56.276], [-47.084, -56.818], [-45.0, -57.0], [-42.916, -56.818], [-40.896, -56.276], [-39.0, -55.392], [-37.287, -54.193],
+      [-35.807, -52.713], [-34.608, -51.0], [-33.724, -49.104], [-33.182, -47.084]
+     ],
+     [
+      [-3.0, -45.0], [-3.182, -42.916], [-3.724, -40.896], [-4.608, -39.0], [-5.807, -37.287], [-7.287, -35.807], [-9.0, -34.608], [-10.896, -33.724], [-12.916, -33.182],
+      [-15.0, -33.0], [-17.084, -33.182], [-19.104, -33.724], [-21.0, -34.608], [-22.713, -35.807], [-24.193, -37.287], [-25.392, -39.0], [-26.276, -40.896],
+      [-26.818, -42.916], [-27.0, -45.0], [-26.818, -47.084], [-26.276, -49.104], [-25.392, -51.0], [-24.193, -52.713], [-22.713, -54.193], [-21.0, -55.392],
+      [-19.104, -56.276], [-17.084, -56.818], [-15.0, -57.0], [-12.916, -56.818], [-10.896, -56.276], [-9.0, -55.392], [-7.287, -54.193], [-5.807, -52.713], [-4.608, -51.0],
+      [-3.724, -49.104], [-3.182, -47.084]
+     ],
+     [
+      [27.0, -45.0], [26.818, -42.916], [26.276, -40.896], [25.392, -39.0], [24.193, -37.287], [22.713, -35.807], [21.0, -34.608], [19.104, -33.724], [17.084, -33.182],
+      [15.0, -33.0], [12.916, -33.182], [10.896, -33.724], [9.0, -34.608], [7.287, -35.807], [5.807, -37.287], [4.608, -39.0], [3.724, -40.896], [3.182, -42.916],
+      [3.0, -45.0], [3.182, -47.084], [3.724, -49.104], [4.608, -51.0], [5.807, -52.713], [7.287, -54.193], [9.0, -55.392], [10.896, -56.276], [12.916, -56.818],
+      [15.0, -57.0], [17.084, -56.818], [19.104, -56.276], [21.0, -55.392], [22.713, -54.193], [24.193, -52.713], [25.392, -51.0], [26.276, -49.104], [26.818, -47.084]
+     ],
+     [
+      [57.0, -45.0], [56.818, -42.916], [56.276, -40.896], [55.392, -39.0], [54.193, -37.287], [52.713, -35.807], [51.0, -34.608], [49.104, -33.724], [47.084, -33.182],
+      [45.0, -33.0], [42.916, -33.182], [40.896, -33.724], [39.0, -34.608], [37.287, -35.807], [35.807, -37.287], [34.608, -39.0], [33.724, -40.896], [33.182, -42.916],
+      [33.0, -45.0], [33.182, -47.084], [33.724, -49.104], [34.608, -51.0], [35.807, -52.713], [37.287, -54.193], [39.0, -55.392], [40.896, -56.276], [42.916, -56.818],
+      [45.0, -57.0], [47.084, -56.818], [49.104, -56.276], [51.0, -55.392], [52.713, -54.193], [54.193, -52.713], [55.392, -51.0], [56.276, -49.104], [56.818, -47.084]
+     ],
+     [
+      [-33.0, -15.0], [-33.182, -12.916], [-33.724, -10.896], [-34.608, -9.0], [-35.807, -7.287], [-37.287, -5.807], [-39.0, -4.608], [-40.896, -3.724], [-42.916, -3.182],
+      [-45.0, -3.0], [-47.084, -3.182], [-49.104, -3.724], [-51.0, -4.608], [-52.713, -5.807], [-54.193, -7.287], [-55.392, -9.0], [-56.276, -10.896], [-56.818, -12.916],
+      [-57.0, -15.0], [-56.818, -17.084], [-56.276, -19.104], [-55.392, -21.0], [-54.193, -22.713], [-52.713, -24.193], [-51.0, -25.392], [-49.104, -26.276],
+      [-47.084, -26.818], [-45.0, -27.0], [-42.916, -26.818], [-40.896, -26.276], [-39.0, -25.392], [-37.287, -24.193], [-35.807, -22.713], [-34.608, -21.0],
+      [-33.724, -19.104], [-33.182, -17.084]
+     ],
+     [
+      [-3.0, -15.0], [-3.182, -12.916], [-3.724, -10.896], [-4.608, -9.0], [-5.807, -7.287], [-7.287, -5.807], [-9.0, -4.608], [-10.896, -3.724], [-12.916, -3.182],
+      [-15.0, -3.0], [-17.084, -3.182], [-19.104, -3.724], [-21.0, -4.608], [-22.713, -5.807], [-24.193, -7.287], [-25.392, -9.0], [-26.276, -10.896], [-26.818, -12.916],
+      [-27.0, -15.0], [-26.818, -17.084], [-26.276, -19.104], [-25.392, -21.0], [-24.193, -22.713], [-22.713, -24.193], [-21.0, -25.392], [-19.104, -26.276],
+      [-17.084, -26.818], [-15.0, -27.0], [-12.916, -26.818], [-10.896, -26.276], [-9.0, -25.392], [-7.287, -24.193], [-5.807, -22.713], [-4.608, -21.0], [-3.724, -19.104],
+      [-3.182, -17.084]
+     ],
+     [
+      [27.0, -15.0], [26.818, -12.916], [26.276, -10.896], [25.392, -9.0], [24.193, -7.287], [22.713, -5.807], [21.0, -4.608], [19.104, -3.724], [17.084, -3.182],
+      [15.0, -3.0], [12.916, -3.182], [10.896, -3.724], [9.0, -4.608], [7.287, -5.807], [5.807, -7.287], [4.608, -9.0], [3.724, -10.896], [3.182, -12.916], [3.0, -15.0],
+      [3.182, -17.084], [3.724, -19.104], [4.608, -21.0], [5.807, -22.713], [7.287, -24.193], [9.0, -25.392], [10.896, -26.276], [12.916, -26.818], [15.0, -27.0],
+      [17.084, -26.818], [19.104, -26.276], [21.0, -25.392], [22.713, -24.193], [24.193, -22.713], [25.392, -21.0], [26.276, -19.104], [26.818, -17.084]
+     ],
+     [
+      [57.0, -15.0], [56.818, -12.916], [56.276, -10.896], [55.392, -9.0], [54.193, -7.287], [52.713, -5.807], [51.0, -4.608], [49.104, -3.724], [47.084, -3.182],
+      [45.0, -3.0], [42.916, -3.182], [40.896, -3.724], [39.0, -4.608], [37.287, -5.807], [35.807, -7.287], [34.608, -9.0], [33.724, -10.896], [33.182, -12.916],
+      [33.0, -15.0], [33.182, -17.084], [33.724, -19.104], [34.608, -21.0], [35.807, -22.713], [37.287, -24.193], [39.0, -25.392], [40.896, -26.276], [42.916, -26.818],
+      [45.0, -27.0], [47.084, -26.818], [49.104, -26.276], [51.0, -25.392], [52.713, -24.193], [54.193, -22.713], [55.392, -21.0], [56.276, -19.104], [56.818, -17.084]
+     ],
+     [
+      [-33.0, 15.0], [-33.182, 17.084], [-33.724, 19.104], [-34.608, 21.0], [-35.807, 22.713], [-37.287, 24.193], [-39.0, 25.392], [-40.896, 26.276], [-42.916, 26.818],
+      [-45.0, 27.0], [-47.084, 26.818], [-49.104, 26.276], [-51.0, 25.392], [-52.713, 24.193], [-54.193, 22.713], [-55.392, 21.0], [-56.276, 19.104], [-56.818, 17.084],
+      [-57.0, 15.0], [-56.818, 12.916], [-56.276, 10.896], [-55.392, 9.0], [-54.193, 7.287], [-52.713, 5.807], [-51.0, 4.608], [-49.104, 3.724], [-47.084, 3.182],
+      [-45.0, 3.0], [-42.916, 3.182], [-40.896, 3.724], [-39.0, 4.608], [-37.287, 5.807], [-35.807, 7.287], [-34.608, 9.0], [-33.724, 10.896], [-33.182, 12.916]
+     ],
+     [
+      [-3.0, 15.0], [-3.182, 17.084], [-3.724, 19.104], [-4.608, 21.0], [-5.807, 22.713], [-7.287, 24.193], [-9.0, 25.392], [-10.896, 26.276], [-12.916, 26.818],
+      [-15.0, 27.0], [-17.084, 26.818], [-19.104, 26.276], [-21.0, 25.392], [-22.713, 24.193], [-24.193, 22.713], [-25.392, 21.0], [-26.276, 19.104], [-26.818, 17.084],
+      [-27.0, 15.0], [-26.818, 12.916], [-26.276, 10.896], [-25.392, 9.0], [-24.193, 7.287], [-22.713, 5.807], [-21.0, 4.608], [-19.104, 3.724], [-17.084, 3.182],
+      [-15.0, 3.0], [-12.916, 3.182], [-10.896, 3.724], [-9.0, 4.608], [-7.287, 5.807], [-5.807, 7.287], [-4.608, 9.0], [-3.724, 10.896], [-3.182, 12.916]
+     ],
+     [
+      [27.0, 15.0], [26.818, 17.084], [26.276, 19.104], [25.392, 21.0], [24.193, 22.713], [22.713, 24.193], [21.0, 25.392], [19.104, 26.276], [17.084, 26.818], [15.0, 27.0],
+      [12.916, 26.818], [10.896, 26.276], [9.0, 25.392], [7.287, 24.193], [5.807, 22.713], [4.608, 21.0], [3.724, 19.104], [3.182, 17.084], [3.0, 15.0], [3.182, 12.916],
+      [3.724, 10.896], [4.608, 9.0], [5.807, 7.287], [7.287, 5.807], [9.0, 4.608], [10.896, 3.724], [12.916, 3.182], [15.0, 3.0], [17.084, 3.182], [19.104, 3.724],
+      [21.0, 4.608], [22.713, 5.807], [24.193, 7.287], [25.392, 9.0], [26.276, 10.896], [26.818, 12.916]
+     ],
+     [
+      [57.0, 15.0], [56.818, 17.084], [56.276, 19.104], [55.392, 21.0], [54.193, 22.713], [52.713, 24.193], [51.0, 25.392], [49.104, 26.276], [47.084, 26.818], [45.0, 27.0],
+      [42.916, 26.818], [40.896, 26.276], [39.0, 25.392], [37.287, 24.193], [35.807, 22.713], [34.608, 21.0], [33.724, 19.104], [33.182, 17.084], [33.0, 15.0],
+      [33.182, 12.916], [33.724, 10.896], [34.608, 9.0], [35.807, 7.287], [37.287, 5.807], [39.0, 4.608], [40.896, 3.724], [42.916, 3.182], [45.0, 3.0], [47.084, 3.182],
+      [49.104, 3.724], [51.0, 4.608], [52.713, 5.807], [54.193, 7.287], [55.392, 9.0], [56.276, 10.896], [56.818, 12.916]
+     ],
+     [
+      [-33.0, 45.0], [-33.182, 47.084], [-33.724, 49.104], [-34.608, 51.0], [-35.807, 52.713], [-37.287, 54.193], [-39.0, 55.392], [-40.896, 56.276], [-42.916, 56.818],
+      [-45.0, 57.0], [-47.084, 56.818], [-49.104, 56.276], [-51.0, 55.392], [-52.713, 54.193], [-54.193, 52.713], [-55.392, 51.0], [-56.276, 49.104], [-56.818, 47.084],
+      [-57.0, 45.0], [-56.818, 42.916], [-56.276, 40.896], [-55.392, 39.0], [-54.193, 37.287], [-52.713, 35.807], [-51.0, 34.608], [-49.104, 33.724], [-47.084, 33.182],
+      [-45.0, 33.0], [-42.916, 33.182], [-40.896, 33.724], [-39.0, 34.608], [-37.287, 35.807], [-35.807, 37.287], [-34.608, 39.0], [-33.724, 40.896], [-33.182, 42.916]
+     ],
+     [
+      [-3.0, 45.0], [-3.182, 47.084], [-3.724, 49.104], [-4.608, 51.0], [-5.807, 52.713], [-7.287, 54.193], [-9.0, 55.392], [-10.896, 56.276], [-12.916, 56.818],
+      [-15.0, 57.0], [-17.084, 56.818], [-19.104, 56.276], [-21.0, 55.392], [-22.713, 54.193], [-24.193, 52.713], [-25.392, 51.0], [-26.276, 49.104], [-26.818, 47.084],
+      [-27.0, 45.0], [-26.818, 42.916], [-26.276, 40.896], [-25.392, 39.0], [-24.193, 37.287], [-22.713, 35.807], [-21.0, 34.608], [-19.104, 33.724], [-17.084, 33.182],
+      [-15.0, 33.0], [-12.916, 33.182], [-10.896, 33.724], [-9.0, 34.608], [-7.287, 35.807], [-5.807, 37.287], [-4.608, 39.0], [-3.724, 40.896], [-3.182, 42.916]
+     ],
+     [
+      [27.0, 45.0], [26.818, 47.084], [26.276, 49.104], [25.392, 51.0], [24.193, 52.713], [22.713, 54.193], [21.0, 55.392], [19.104, 56.276], [17.084, 56.818], [15.0, 57.0],
+      [12.916, 56.818], [10.896, 56.276], [9.0, 55.392], [7.287, 54.193], [5.807, 52.713], [4.608, 51.0], [3.724, 49.104], [3.182, 47.084], [3.0, 45.0], [3.182, 42.916],
+      [3.724, 40.896], [4.608, 39.0], [5.807, 37.287], [7.287, 35.807], [9.0, 34.608], [10.896, 33.724], [12.916, 33.182], [15.0, 33.0], [17.084, 33.182], [19.104, 33.724],
+      [21.0, 34.608], [22.713, 35.807], [24.193, 37.287], [25.392, 39.0], [26.276, 40.896], [26.818, 42.916]
+     ],
+     [
+      [57.0, 45.0], [56.818, 47.084], [56.276, 49.104], [55.392, 51.0], [54.193, 52.713], [52.713, 54.193], [51.0, 55.392], [49.104, 56.276], [47.084, 56.818], [45.0, 57.0],
+      [42.916, 56.818], [40.896, 56.276], [39.0, 55.392], [37.287, 54.193], [35.807, 52.713], [34.608, 51.0], [33.724, 49.104], [33.182, 47.084], [33.0, 45.0],
+      [33.182, 42.916], [33.724, 40.896], [34.608, 39.0], [35.807, 37.287], [37.287, 35.807], [39.0, 34.608], [40.896, 33.724], [42.916, 33.182], [45.0, 33.0],
+      [47.084, 33.182], [49.104, 33.724], [51.0, 34.608], [52.713, 35.807], [54.193, 37.287], [55.392, 39.0], [56.276, 40.896], [56.818, 42.916]
+     ]
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "plastic (est)",
+   "colour": "#1b1d24",
+   "finish": "matt with a very fine grain, single dust specks; its cut edge is glossy; white edition #eceef0",
+   "detail": ["Nothing is printed on it.", "Its edge is sharp, no bevel to be seen.", "The gap round it is 0.75 mm wide and looks black."],
+   "mount": "lies in the opening of the rubber rim; the sixteen buttons snap into it",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064748.jpg",
+     "shows": "whole plate from above",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064753.jpg",
+     "shows": "front edge, gap and rim",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "USED3",
+     "url": "https://store.djtechtools.com/cdn/shop/files/SpectraB-Stock3.jpg?v=1748270772",
+     "shows": "corner, gap and rim from close by",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra-b-stock"
+    },
+    {
+     "source": "TEMPLATE",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/MF_Spectra_Contes_Blank_Template.jpg.optimal.jpg",
+     "shows": "maker's drawing of the 2013 plate (145.0 wide, holes at the same places)",
+     "found_on": "https://djtechtools.com/2013/03/28/midi-fighter-spectra-top-billin-design-contest/"
+    },
+    {
+     "source": "WOOD",
+     "url": "https://s11234.pcdn.co/wp-content/uploads/2013/03/Contest_Top_Solo.jpg.optimal.jpg",
+     "shows": "loose 2013 plate",
+     "found_on": "https://djtechtools.com/2013/03/28/midi-fighter-spectra-top-billin-design-contest/"
+    }
+   ],
+   "build": [
+    "Plate 143.35 x 143.35, corner radius 7.17; its top is the highest flat face, 38.87 above the desk.",
+    "Sixteen round holes of 24 mm, pitch 30.0 both ways, the first at x 30.5, y 30.5.",
+    "Keep the dark gap of 0.75 mm to the rim all round."
+   ],
+   "unknown": ["thickness", "exact material"],
+   "used_for": ["top_plate"]
+  },
+  {
+   "id": "arcade_ring",
+   "name": "Arcade button housing with the clear ring",
+   "kind": "ring",
+   "count": 16,
+   "size": {
+    "dia": {"v": 27.5, "c": "drw", "src": "OBSC", "tol": 0.1, "how": "flange; the pictures give 27.46"},
+    "h": {"v": 2.8, "c": "drw", "src": "OBSC", "tol": 0.1, "how": "flange over the panel; the pictures give 2.8 too"}
+   },
+   "dims": {
+    "opening_dia": {"v": 24.0, "c": "drw", "src": "OBSC", "tol": 0.1, "how": "mounting hole of the 24 mm button; hidden under the ring"},
+    "top_inner_dia": {"v": 20.3, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH", "tol": 0.1, "how": "inner edge of the ring's top"},
+    "inner_dia": {"v": 19.9, "c": "est", "src": null, "tol": 0.3, "how": "0.4 more than the plunger"},
+    "window_wide_deg": {"v": 31.0, "c": "photo", "src": "TOP", "tol": 2, "how": "four rough fields under the edge of the ring, 90 degrees apart, r 12.85 to 13.55"},
+    "crescent_radius": {"v": 6.0, "c": "photo", "src": "TOP", "tol": 0.6, "how": "four bright arcs between those fields, their centre 7.3 mm from the middle of the button"},
+    "lit_band_outer_dia": {"v": 25.7, "c": "photo", "src": "TOP", "tol": 0.3, "how": "light from inside reaches this far, bent by the curved ring"},
+    "body_dia": {"v": 23.5, "c": "drw", "src": "OBSC", "tol": 0.3, "how": "body under the panel; the hole is 24"},
+    "body_below_panel": {"v": 18.2, "c": "drw", "src": "OBSC", "tol": 0.1, "how": "body under the panel"},
+    "spring_clips_wide": {"v": 29.2, "c": "drw", "src": "OBSC", "tol": 0.5, "how": "two spring clips under the panel, read off the drawing"},
+    "turned_deg": {"v": -14.5, "c": "photo", "src": "TOP+UNDER+UNDERW", "tol": 1, "how": "every button stands turned counter-clockwise seen from above; the solder slots say 15.0"}
+   },
+   "profile": {
+    "kind": "turned clear ring, four rough fields and four bright arcs inside it, body under the plate",
+    "base": "top of the plate; the body hangs below",
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.15,
+    "solids": [
+     {
+      "rz": [[9.95, 0], [13.75, 0], [13.75, 0.3], [13.15, 1.57], [12.15, 2.37], [11.15, 2.75], [10.7, 2.8], [10.15, 2.8], [9.95, 2.6], [9.95, 0]],
+      "colour": "#e2e8ee",
+      "alpha": 0.28
+     },
+     {
+      "xy": [
+       [-3.621, -13.057], [-2.73, -13.272], [-1.827, -13.426], [-0.916, -13.519], [0.0, -13.55], [0.916, -13.519], [1.827, -13.426], [2.73, -13.272], [3.621, -13.057],
+       [3.434, -12.383], [2.589, -12.586], [1.733, -12.733], [0.868, -12.821], [0.0, -12.85], [-0.868, -12.821], [-1.733, -12.733], [-2.589, -12.586], [-3.434, -12.383]
+      ],
+      "h": 0.35,
+      "at": [0, 0, 0.02],
+      "colour": "#d5dbe2",
+      "alpha": 0.45
+     },
+     {
+      "xy": [
+       [13.057, -3.621], [13.272, -2.73], [13.426, -1.827], [13.519, -0.916], [13.55, -0.0], [13.519, 0.916], [13.426, 1.827], [13.272, 2.73], [13.057, 3.621],
+       [12.383, 3.434], [12.586, 2.589], [12.733, 1.733], [12.821, 0.868], [12.85, -0.0], [12.821, -0.868], [12.733, -1.733], [12.586, -2.589], [12.383, -3.434]
+      ],
+      "h": 0.35,
+      "at": [0, 0, 0.02],
+      "colour": "#d5dbe2",
+      "alpha": 0.45
+     },
+     {
+      "xy": [
+       [3.621, 13.057], [2.73, 13.272], [1.827, 13.426], [0.916, 13.519], [0.0, 13.55], [-0.916, 13.519], [-1.827, 13.426], [-2.73, 13.272], [-3.621, 13.057],
+       [-3.434, 12.383], [-2.589, 12.586], [-1.733, 12.733], [-0.868, 12.821], [0.0, 12.85], [0.868, 12.821], [1.733, 12.733], [2.589, 12.586], [3.434, 12.383]
+      ],
+      "h": 0.35,
+      "at": [0, 0, 0.02],
+      "colour": "#d5dbe2",
+      "alpha": 0.45
+     },
+     {
+      "xy": [
+       [-13.057, 3.621], [-13.272, 2.73], [-13.426, 1.827], [-13.519, 0.916], [-13.55, 0.0], [-13.519, -0.916], [-13.426, -1.827], [-13.272, -2.73], [-13.057, -3.621],
+       [-12.383, -3.434], [-12.586, -2.589], [-12.733, -1.733], [-12.821, -0.868], [-12.85, 0.0], [-12.821, 0.868], [-12.733, 1.733], [-12.586, 2.589], [-12.383, 3.434]
+      ],
+      "h": 0.35,
+      "at": [0, 0, 0.02],
+      "colour": "#d5dbe2",
+      "alpha": 0.45
+     },
+     {
+      "xy": [
+       [3.408, -10.9], [4.312, -11.101], [5.237, -11.161], [6.16, -11.078], [7.059, -10.854], [7.912, -10.494], [8.701, -10.007], [9.405, -9.405], [10.007, -8.701],
+       [10.494, -7.912], [10.854, -7.059], [11.078, -6.16], [11.161, -5.237], [11.101, -4.312], [10.9, -3.408], [10.565, -3.51], [10.755, -4.362], [10.811, -5.232],
+       [10.733, -6.101], [10.522, -6.948], [10.183, -7.752], [9.725, -8.494], [9.157, -9.157], [8.494, -9.725], [7.752, -10.183], [6.948, -10.522], [6.101, -10.733],
+       [5.232, -10.811], [4.362, -10.755], [3.51, -10.565]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 0.05],
+      "colour": "#f4f6f8",
+      "alpha": 0.7
+     },
+     {
+      "xy": [
+       [10.9, 3.408], [11.101, 4.312], [11.161, 5.237], [11.078, 6.16], [10.854, 7.059], [10.494, 7.912], [10.007, 8.701], [9.405, 9.405], [8.701, 10.007], [7.912, 10.494],
+       [7.059, 10.854], [6.16, 11.078], [5.237, 11.161], [4.312, 11.101], [3.408, 10.9], [3.51, 10.565], [4.362, 10.755], [5.232, 10.811], [6.101, 10.733], [6.948, 10.522],
+       [7.752, 10.183], [8.494, 9.725], [9.157, 9.157], [9.725, 8.494], [10.183, 7.752], [10.522, 6.948], [10.733, 6.101], [10.811, 5.232], [10.755, 4.362], [10.565, 3.51]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 0.05],
+      "colour": "#f4f6f8",
+      "alpha": 0.7
+     },
+     {
+      "xy": [
+       [-3.408, 10.9], [-4.312, 11.101], [-5.237, 11.161], [-6.16, 11.078], [-7.059, 10.854], [-7.912, 10.494], [-8.701, 10.007], [-9.405, 9.405], [-10.007, 8.701],
+       [-10.494, 7.912], [-10.854, 7.059], [-11.078, 6.16], [-11.161, 5.237], [-11.101, 4.312], [-10.9, 3.408], [-10.565, 3.51], [-10.755, 4.362], [-10.811, 5.232],
+       [-10.733, 6.101], [-10.522, 6.948], [-10.183, 7.752], [-9.725, 8.494], [-9.157, 9.157], [-8.494, 9.725], [-7.752, 10.183], [-6.948, 10.522], [-6.101, 10.733],
+       [-5.232, 10.811], [-4.362, 10.755], [-3.51, 10.565]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 0.05],
+      "colour": "#f4f6f8",
+      "alpha": 0.7
+     },
+     {
+      "xy": [
+       [-10.9, -3.408], [-11.101, -4.312], [-11.161, -5.237], [-11.078, -6.16], [-10.854, -7.059], [-10.494, -7.912], [-10.007, -8.701], [-9.405, -9.405], [-8.701, -10.007],
+       [-7.912, -10.494], [-7.059, -10.854], [-6.16, -11.078], [-5.237, -11.161], [-4.312, -11.101], [-3.408, -10.9], [-3.51, -10.565], [-4.362, -10.755], [-5.232, -10.811],
+       [-6.101, -10.733], [-6.948, -10.522], [-7.752, -10.183], [-8.494, -9.725], [-9.157, -9.157], [-9.725, -8.494], [-10.183, -7.752], [-10.522, -6.948], [-10.733, -6.101],
+       [-10.811, -5.232], [-10.755, -4.362], [-10.565, -3.51]
+      ],
+      "h": 0.9,
+      "at": [0, 0, 0.05],
+      "colour": "#f4f6f8",
+      "alpha": 0.7
+     },
+     {
+      "xy": [
+       [3.239, -11.295], [4.638, -10.796], [5.964, -10.124], [7.194, -9.291], [8.309, -8.309], [9.291, -7.194], [10.124, -5.964], [10.796, -4.638], [11.295, -3.239],
+       [9.805, -2.812], [9.372, -4.026], [8.789, -5.177], [8.065, -6.245], [7.212, -7.212], [6.245, -8.065], [5.177, -8.789], [4.026, -9.372], [2.812, -9.805]
+      ],
+      "h": 18.2,
+      "at": [0, 0, -18.2],
+      "colour": "#d3dae1",
+      "alpha": 0.42
+     },
+     {
+      "xy": [
+       [11.295, 3.239], [10.796, 4.638], [10.124, 5.964], [9.291, 7.194], [8.309, 8.309], [7.194, 9.291], [5.964, 10.124], [4.638, 10.796], [3.239, 11.295], [2.812, 9.805],
+       [4.026, 9.372], [5.177, 8.789], [6.245, 8.065], [7.212, 7.212], [8.065, 6.245], [8.789, 5.177], [9.372, 4.026], [9.805, 2.812]
+      ],
+      "h": 18.2,
+      "at": [0, 0, -18.2],
+      "colour": "#d3dae1",
+      "alpha": 0.42
+     },
+     {
+      "xy": [
+       [-3.239, 11.295], [-4.638, 10.796], [-5.964, 10.124], [-7.194, 9.291], [-8.309, 8.309], [-9.291, 7.194], [-10.124, 5.964], [-10.796, 4.638], [-11.295, 3.239],
+       [-9.805, 2.812], [-9.372, 4.026], [-8.789, 5.177], [-8.065, 6.245], [-7.212, 7.212], [-6.245, 8.065], [-5.177, 8.789], [-4.026, 9.372], [-2.812, 9.805]
+      ],
+      "h": 18.2,
+      "at": [0, 0, -18.2],
+      "colour": "#d3dae1",
+      "alpha": 0.42
+     },
+     {
+      "xy": [
+       [-11.295, -3.239], [-10.796, -4.638], [-10.124, -5.964], [-9.291, -7.194], [-8.309, -8.309], [-7.194, -9.291], [-5.964, -10.124], [-4.638, -10.796], [-3.239, -11.295],
+       [-2.812, -9.805], [-4.026, -9.372], [-5.177, -8.789], [-6.245, -8.065], [-7.212, -7.212], [-8.065, -6.245], [-8.789, -5.177], [-9.372, -4.026], [-9.805, -2.812]
+      ],
+      "h": 18.2,
+      "at": [0, 0, -18.2],
+      "colour": "#d3dae1",
+      "alpha": 0.42
+     },
+     {"rz": [[9.9, -18.2], [11.75, -18.2], [11.75, -13.5], [9.9, -13.5], [9.9, -18.2]], "colour": "#d3dae1", "alpha": 0.42},
+     {"side": [[-11.7, -13.2], [-14.6, -4.6], [-13.6, -1.9], [-12.6, -1.9], [-13.6, -4.7], [-11.7, -10.5]], "w": 5.0, "colour": "#d3dae1", "alpha": 0.42},
+     {"side": [[11.7, -13.2], [14.6, -4.6], [13.6, -1.9], [12.6, -1.9], [13.6, -4.7], [11.7, -10.5]], "w": 5.0, "colour": "#d3dae1", "alpha": 0.42}
+    ]
+   },
+   "look": {"type": "ring"},
+   "material": "clear polycarbonate (est)",
+   "colour": "#e2e8ee",
+   "finish": "polished, fully see-through; light bends in its curved edge; fine upright scratches on the inner faces",
+   "detail": [
+    "Under the edge lie four rough, milky fields 31 degrees wide, 90 degrees apart; between them four thin bright arcs.",
+    "The curved top has no edge: it runs from the foot at 13.75 mm radius to a small flat at 10.7 mm and ends in a sharp inner edge at 10.15 mm."
+   ],
+   "light": {
+    "colour": "#19e34a",
+    "where": "the whole clear ring glows, brightest right (93 degrees from the rear) and left rear (298 degrees), where the two LEDs sit; any RGB colour. In the shop pictures the rows are, from the rear: red, light blue, blue, green",
+    "off": "clear, light grey; the dark plate and the parts inside show through"
+   },
+   "mount": "snaps into a 24 mm hole of the plate, its two tabs are soldered to the board",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064748.jpg",
+     "shows": "sixteen rings from above, lit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064753.jpg",
+     "shows": "rings from the front, lit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "USED5",
+     "url": "https://store.djtechtools.com/cdn/shop/files/SpectraB-Stock5.jpg?v=1748270772",
+     "shows": "unlit rings from close by",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra-b-stock"
+    },
+    {
+     "source": "OBSC",
+     "url": "https://paradisearcadeshop.com/cdn/shop/products/OBSC-24_965824eb-df32-45b9-b5e8-532eecaa3bed.png?v=1774748961",
+     "shows": "maker's drawing with all sizes",
+     "found_on": "https://paradisearcadeshop.com/products/sanwa-obsc-24-snap-in-button-clear-white"
+    },
+    {
+     "source": "OBSCSIDE",
+     "url": "https://paradisearcadeshop.com/cdn/shop/products/sanwa-obsc-24-snap-in-button-clear-white_4cdea80d-143c-401b-9f8e-7997bfe28336.jpg?v=1774748960",
+     "shows": "the loose button from the side: body, clips, tabs",
+     "found_on": "https://paradisearcadeshop.com/products/sanwa-obsc-24-snap-in-button-clear-white"
+    },
+    {
+     "source": "GOLDSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-gold-side.jpg?v=1747151906",
+     "shows": "lit rings from close by",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    }
+   ],
+   "build": [
+    "Turn the ring profile. Use glass with refraction 1.58, not a grey plastic.",
+    "Put the four rough fields and the four arcs inside it, as listed.",
+    "Add the body under the plate: four wall pieces, a ring at the lower end, two clips.",
+    "Turn the finished button by 14.5 degrees counter-clockwise."
+   ],
+   "unknown": ["exact inner shape of the clear housing (seen only through its curved ring)"],
+   "standard_part": "arcade_button_sanwa_obsf24",
+   "maker_part_no": "Sanwa 24 mm snap-in button, clear housing (OBSC-24 size)",
+   "used_for": [
+    "ring_r1c1",
+    "ring_r1c2",
+    "ring_r1c3",
+    "ring_r1c4",
+    "ring_r2c1",
+    "ring_r2c2",
+    "ring_r2c3",
+    "ring_r2c4",
+    "ring_r3c1",
+    "ring_r3c2",
+    "ring_r3c3",
+    "ring_r3c4",
+    "ring_r4c1",
+    "ring_r4c2",
+    "ring_r4c3",
+    "ring_r4c4"
+   ]
+  },
+  {
+   "id": "arcade_plunger",
+   "name": "Arcade button plunger",
+   "kind": "button",
+   "count": 16,
+   "size": {
+    "dia": {"v": 19.3, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH+REAR", "tol": 0.1, "how": "upright part over the ring; Sanwa says 19.5"},
+    "h": {"v": 6.28, "c": "photo", "src": "TOP+FRONT+FL+FR+LEFT+RIGHT+REARHIGH+REAR", "tol": 0.1, "how": "middle of its top over the plate; Sanwa says 5.7"}
+   },
+   "dims": {
+    "ring_top_above_plate": {"v": 2.8, "c": "drw", "src": "OBSC", "tol": 0.1, "how": "level at which it leaves the ring"},
+    "upright_to": {"v": 3.98, "c": "photo", "src": "REAR", "tol": 0.15, "how": "upright side over the plate, then the rounding starts"},
+    "dome_drop_at_r6": {"v": 0.23, "c": "photo", "src": "REAR", "tol": 0.05, "how": "how far the top has fallen 6 mm from the middle"},
+    "dome_drop_at_r8": {"v": 0.62, "c": "photo", "src": "REAR", "tol": 0.05, "how": "how far the top has fallen 8 mm from the middle"},
+    "dome_drop_at_r9": {"v": 1.1, "c": "photo", "src": "REAR", "tol": 0.06, "how": "how far the top has fallen 9 mm from the middle"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [
+     [0, 0], [9.65, 0], [9.65, 3.98], [9.62, 4.38], [9.55, 4.63], [9.45, 4.81], [9.3, 4.96], [9.1, 5.125], [8.8, 5.315], [8.4, 5.51], [8, 5.656], [7.5, 5.797], [7, 5.904],
+     [6, 6.05], [5, 6.14], [4, 6.2], [2, 6.262], [0, 6.28]
+    ],
+    "base": "top of the plate",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.08
+   },
+   "look": {"type": "button", "style": "transport", "light": "#19e34a", "cap_color": "#101116", "ring_dia": 27.5, "hole_dia": 27.5},
+   "material": "plastic; metal-coated on the gold and silver editions",
+   "colour": "#101116",
+   "finish": "glossy black, sharp reflections; white (#f3f4f5) on the white edition, gold or silver mirror finish on the special editions",
+   "detail": [
+    "Soft dome with a large round shoulder, no groove (the button of the Midi Fighter 3D has one).",
+    "The white plunger is a little more rounded at the shoulder (about 0.2 mm lower at 9 mm).",
+    "The plunger itself never lights up."
+   ],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 2.0, "c": "pub", "src": "STORE", "how": "the maker writes: full 2 mm of travel"}},
+   "mount": "slides in the clear housing on the switch",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064723.jpg",
+     "shows": "side outline of the rear row from desk level",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064748.jpg",
+     "shows": "black plungers from above",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "OBSC",
+     "url": "https://paradisearcadeshop.com/cdn/shop/products/OBSC-24_965824eb-df32-45b9-b5e8-532eecaa3bed.png?v=1774748961",
+     "shows": "maker's drawing",
+     "found_on": "https://paradisearcadeshop.com/products/sanwa-obsc-24-snap-in-button-clear-white"
+    },
+    {
+     "source": "FL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064728.jpg",
+     "shows": "gloss and shoulder",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["Turn the profile; keep it smooth, no edge at the shoulder.", "Press travel 2 mm straight down."],
+   "unknown": ["shape of the hidden lower part"],
+   "standard_part": "arcade_button_sanwa_obsf24",
+   "used_for": [
+    "arcade_r1c1",
+    "arcade_r1c2",
+    "arcade_r1c3",
+    "arcade_r1c4",
+    "arcade_r2c1",
+    "arcade_r2c2",
+    "arcade_r2c3",
+    "arcade_r2c4",
+    "arcade_r3c1",
+    "arcade_r3c2",
+    "arcade_r3c3",
+    "arcade_r3c4",
+    "arcade_r4c1",
+    "arcade_r4c2",
+    "arcade_r4c3",
+    "arcade_r4c4"
+   ]
+  },
+  {
+   "id": "arcade_switch",
+   "name": "Switch block under the arcade button",
+   "kind": "switch",
+   "count": 16,
+   "size": {
+    "w": {"v": 12.2, "c": "drw", "src": "OBSC", "tol": 0.6, "how": "block between body and tabs, read off the drawing"},
+    "d": {"v": 8.0, "c": "est", "src": null, "tol": 2, "how": "short side, not shown in the drawing"},
+    "h": {"v": 13.4, "c": "drw", "src": "OBSC", "tol": 0.2, "how": "end of the body 18.2 to the tips of the tabs 31.6 under the panel"}
+   },
+   "dims": {
+    "tab_w": {"v": 2.8, "c": "pub", "src": "OBSC", "tol": 0.1, "how": "the drawing names tab size #110, which is 2.8 mm wide"},
+    "tab_t": {"v": 0.5, "c": "pub", "src": "OBSC", "tol": 0.05, "how": "the drawing names tab size #110"},
+    "tab_pitch": {"v": 8.5, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "between the two solder slots"},
+    "tabs_off_the_middle": {"v": 2.6, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.4, "how": "both tabs stand this far toward the player's side of the turned button"},
+    "tab_tips_below_plate": {"v": 31.6, "c": "drw", "src": "OBSC", "tol": 0.2, "how": "they pass through the board"}
+   },
+   "profile": {
+    "kind": "block with two flat tabs that go through the board",
+    "base": "tips of the tabs, 31.6 mm under the plate",
+    "c": "drw",
+    "src": "OBSC",
+    "tol": 0.6,
+    "solids": [
+     {"box": [12.2, 8, 4.2], "r": 0.5, "at": [0, 0, 9.2], "colour": "#1b1b1c"},
+     {"box": [11.0, 6.9, 2.4], "r": 0.4, "at": [0, 2.0, 6.8], "colour": "#1b1b1c"},
+     {"box": [0.5, 2.8, 6.8], "at": [-4.25, 2.6, 0], "colour": "#d9a850", "metal": true},
+     {"box": [0.5, 2.8, 6.8], "at": [4.25, 2.6, 0], "colour": "#d9a850", "metal": true}
+    ]
+   },
+   "look": {"type": "switch"},
+   "material": "plastic block, gold-coloured brass tabs",
+   "colour": "#1b1b1c",
+   "finish": "matt block, hidden; the bright yellow tabs stand out of the board and are seen from below",
+   "references": [
+    {
+     "source": "OBSC",
+     "url": "https://paradisearcadeshop.com/cdn/shop/products/OBSC-24_965824eb-df32-45b9-b5e8-532eecaa3bed.png?v=1774748961",
+     "shows": "side view with tabs",
+     "found_on": "https://paradisearcadeshop.com/products/sanwa-obsc-24-snap-in-button-clear-white"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "tabs through the board, from close by",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "OBSCSIDE",
+     "url": "https://paradisearcadeshop.com/cdn/shop/products/sanwa-obsc-24-snap-in-button-clear-white_4cdea80d-143c-401b-9f8e-7997bfe28336.jpg?v=1774748960",
+     "shows": "the loose button from the side",
+     "found_on": "https://paradisearcadeshop.com/products/sanwa-obsc-24-snap-in-button-clear-white"
+    },
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "32 tabs from below",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    }
+   ],
+   "build": ["Hidden: a plain block with two tabs is enough.", "The tab tips stand about 4 mm out of the underside of the board and are seen through the clear plate."],
+   "unknown": ["exact outline of the block"],
+   "used_for": [
+    "switch_r1c1",
+    "switch_r1c2",
+    "switch_r1c3",
+    "switch_r1c4",
+    "switch_r2c1",
+    "switch_r2c2",
+    "switch_r2c3",
+    "switch_r2c4",
+    "switch_r3c1",
+    "switch_r3c2",
+    "switch_r3c3",
+    "switch_r3c4",
+    "switch_r4c1",
+    "switch_r4c2",
+    "switch_r4c3",
+    "switch_r4c4"
+   ]
+  },
+  {
+   "id": "side_key",
+   "name": "Side button: dome of the case wall",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "dia": {"v": 11.5, "c": "photo", "src": "RIGHT+LEFT+FL+FR", "tol": 0.4, "how": "edge of the dome"},
+    "protrude": {"v": 1.15, "c": "photo", "src": "RIGHT+LEFT", "tol": 0.15, "how": "middle of the dome over the wall"}
+   },
+   "dims": {
+    "dome_radius": {"v": 14.9, "c": "photo", "src": "RIGHT+LEFT", "tol": 2, "how": "ball radius of the dome, from its width and height"},
+    "boss_inside": {"v": 6.6, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.3, "how": "round boss behind the dome that presses the switch, seen from below on the white unit"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [
+     [0, 0], [5.75, 0.0], [5.679, 0.029], [5.469, 0.114], [5.123, 0.245], [4.652, 0.408], [4.066, 0.586], [3.38, 0.763], [2.61, 0.92], [1.777, 1.044], [0.899, 1.123],
+     [0, 1.15]
+    ],
+    "base": "outside of the case wall",
+    "c": "photo",
+    "src": "RIGHT",
+    "tol": 0.15
+   },
+   "look": {"type": "button", "style": "rubber unlit", "cap_color": "#2a2a30"},
+   "material": "silicone rubber, one piece with the case",
+   "colour": "#2a2a30",
+   "finish": "matt like the wall, no sign on it, no light",
+   "detail": ["The edge has no gap: the dome grows out of the wall with a slight kink."],
+   "motion": {"kind": "press", "axis": "toward the middle of the case", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "rubber over a tact switch"}},
+   "mount": "part of the wall; a tact switch that lies on its side is behind it",
+   "references": [
+    {
+     "source": "RIGHT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064764.jpg",
+     "shows": "three domes on the right end",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "LEFT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064763.jpg",
+     "shows": "three domes on the left end",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "GOLDSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-gold-side.jpg?v=1747151906",
+     "shows": "domes on the left end from close by",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "GUIDE",
+     "url": "https://s3.amazonaws.com/MF_Support_Docs/Midi+Fighter+Spectra+User+Guide.pdf",
+     "shows": "names of the side buttons",
+     "found_on": "https://djtechtools.com/midi-fighter-setup/",
+     "pdf_page": 13
+    }
+   ],
+   "build": ["Ball cap 11.5 mm wide and 1.15 mm high, joined to the wall.", "Three on each end: middles 20 mm apart, 18.7 above the desk."],
+   "used_for": ["side_left_1", "side_left_2", "side_left_3", "side_right_1", "side_right_2", "side_right_3"]
+  },
+  {
+   "id": "side_switch",
+   "name": "Tact switch behind a side button",
+   "kind": "switch",
+   "count": 6,
+   "size": {
+    "w": {"v": 7.5, "c": "3p", "src": "std:tact_alps_skhh_6mm", "tol": 0.3, "how": "usual lying type on these solder points, along the wall"},
+    "d": {"v": 6.8, "c": "est", "src": null, "tol": 0.5, "how": "usual size of this type, away from the wall"},
+    "h": {"v": 7.1, "c": "3p", "src": "std:tact_alps_skhh_6mm", "tol": 0.4, "how": "usual height of this lying type"}
+   },
+   "dims": {
+    "leg_pitch_outer": {"v": 7.0, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "two legs of the steel holder, 14.8 mm from the end of the case"},
+    "pin_pitch_inner": {"v": 4.5, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "two switch pins, 12.3 mm from the end of the case"},
+    "plunger_dia": {"v": 3.5, "c": "3p", "src": "std:tact_omron_b3f_6mm", "tol": 0.2, "how": "usual round button of this class"}
+   },
+   "profile": {
+    "kind": "switch in a bent steel holder",
+    "base": "the board",
+    "c": "3p",
+    "src": "std:tact_alps_skhh_6mm",
+    "tol": 0.5,
+    "solids": [
+     {"box": [7.5, 3.45, 7.1], "r": 0.2, "at": [0, -0.86, 0], "colour": "#17181b"},
+     {"box": [7.5, 0.35, 7.0], "at": [0, 1.1, 0], "colour": "#c8c8c4", "metal": true},
+     {"cyl": [3.5, 1.3], "at": [0, -2.59, 4.0], "axis": [0, -1, 0], "colour": "#17181b"}
+    ]
+   },
+   "look": {"type": "switch"},
+   "material": "plastic and tinned steel",
+   "colour": "#17181b",
+   "finish": "matt black, steel holder; its edge can be seen from below beside the board",
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "edge and four solder points of each switch",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "solder points from close by",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["Plain body in a thin steel holder; the round button points to the outside.", "Its lower edge shows between board and case from below."],
+   "unknown": ["maker and type; body sizes are those of the usual type on these solder points"],
+   "used_for": ["side_switch_left_1", "side_switch_left_2", "side_switch_left_3", "side_switch_right_1", "side_switch_right_2", "side_switch_right_3"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.03, "c": "photo", "src": "REAR+REARHIGH", "tol": 0.15, "how": "bright metal front; 11.7 over the shell behind it, seen from below"},
+    "hgt": {"v": 10.35, "c": "photo", "src": "REAR+REARHIGH", "tol": 0.2, "how": "bright metal front as far as it can be seen over the rubber"}
+   },
+   "dims": {
+    "opening_in_metal_w": {"v": 9.0, "c": "photo", "src": "REAR+REARHIGH", "tol": 0.15, "how": "opening of the metal front"},
+    "opening_in_metal_h": {"v": 8.48, "c": "photo", "src": "REAR+REARHIGH", "tol": 0.15, "how": "opening of the metal front"},
+    "upper_corner_cut": {"v": 1.8, "c": "photo", "src": "REAR", "tol": 0.15, "how": "both upper corners, 45 degrees"},
+    "opening_in_plastic_w": {"v": 8.45, "c": "3p", "src": "std:usb_b_receptacle", "tol": 0.1, "how": "USB 2.0 standard"},
+    "opening_in_plastic_h": {"v": 7.78, "c": "3p", "src": "std:usb_b_receptacle", "tol": 0.1, "how": "USB 2.0 standard"},
+    "tongue_w": {"v": 5.6, "c": "3p", "src": "std:usb_b_receptacle", "tol": 0.1, "how": "USB 2.0 standard; its flat front face reads 4.75 = 5.6 less two bevels of 0.38"},
+    "tongue_h": {"v": 3.18, "c": "3p", "src": "std:usb_b_receptacle", "tol": 0.05, "how": "USB 2.0 standard; its flat front face reads 2.43"},
+    "front_behind_wall": {"v": 3.45, "c": "photo", "src": "REAR+REARHIGH", "tol": 0.25, "how": "sight lines of two pictures cross there"},
+    "shell_w": {"v": 11.7, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.2, "how": "seen from below between board and case"},
+    "leg_pitch": {"v": 12.03, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "two big solder points of the shell"},
+    "leg_behind_front": {"v": 10.0, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.3, "how": "solder points of the shell behind the metal front"},
+    "slits": {
+     "v": 0.35,
+     "c": "photo",
+     "src": "REAR",
+     "tol": 0.1,
+     "how": "six thin slits in the metal front: two in the upper bar 0.96 left and right of the middle, two in each side bar 0.85 over and 3.05 under the middle"
+    },
+    "depth_on_board": {"v": 16.4, "c": "3p", "src": "std:usb_b_receptacle", "tol": 0.5, "how": "usual depth"}
+   },
+   "profile": {
+    "kind": "metal box with the type B opening",
+    "base": "its metal front, 3.45 mm behind the wall",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.15,
+    "solids": [
+     {
+      "xy": [
+       [5.515, 4.825], [5.508, 4.893], [5.488, 4.959], [5.456, 5.019], [5.412, 5.072], [5.359, 5.116], [5.299, 5.148], [5.233, 5.168], [5.165, 5.175], [-5.165, 5.175],
+       [-5.233, 5.168], [-5.299, 5.148], [-5.359, 5.116], [-5.412, 5.072], [-5.456, 5.019], [-5.488, 4.959], [-5.508, 4.893], [-5.515, 4.825], [-5.515, -4.825],
+       [-5.508, -4.893], [-5.488, -4.959], [-5.456, -5.019], [-5.412, -5.072], [-5.359, -5.116], [-5.299, -5.148], [-5.233, -5.168], [-5.165, -5.175], [5.165, -5.175],
+       [5.233, -5.168], [5.299, -5.148], [5.359, -5.116], [5.412, -5.072], [5.456, -5.019], [5.488, -4.959], [5.508, -4.893], [5.515, -4.825]
+      ],
+      "holes": [[[-4.5, 4.24], [4.5, 4.24], [4.5, -2.44], [2.7, -4.24], [-2.7, -4.24], [-4.5, -2.44]]],
+      "h": 0.4,
+      "at": [0, 0, -0.4],
+      "colour": "#cfd0d2",
+      "metal": true
+     },
+     {"box": [0.35, 2.2, 1], "at": [-0.96, -4.9, -0.7], "cut": true},
+     {"box": [0.35, 2.2, 1], "at": [0.96, -4.9, -0.7], "cut": true},
+     {"box": [1.6, 0.35, 1], "at": [-5.2, -0.85, -0.7], "cut": true},
+     {"box": [1.6, 0.35, 1], "at": [-5.2, 3.05, -0.7], "cut": true},
+     {"box": [1.6, 0.35, 1], "at": [5.2, -0.85, -0.7], "cut": true},
+     {"box": [1.6, 0.35, 1], "at": [5.2, 3.05, -0.7], "cut": true},
+     {
+      "xy": [
+       [5.85, 4.85], [5.838, 4.967], [5.804, 5.08], [5.749, 5.183], [5.674, 5.274], [5.583, 5.349], [5.48, 5.404], [5.367, 5.438], [5.25, 5.45], [-5.25, 5.45],
+       [-5.367, 5.438], [-5.48, 5.404], [-5.583, 5.349], [-5.674, 5.274], [-5.749, 5.183], [-5.804, 5.08], [-5.838, 4.967], [-5.85, 4.85], [-5.85, -4.85], [-5.838, -4.967],
+       [-5.804, -5.08], [-5.749, -5.183], [-5.674, -5.274], [-5.583, -5.349], [-5.48, -5.404], [-5.367, -5.438], [-5.25, -5.45], [5.25, -5.45], [5.367, -5.438],
+       [5.48, -5.404], [5.583, -5.349], [5.674, -5.274], [5.749, -5.183], [5.804, -5.08], [5.838, -4.967], [5.85, -4.85]
+      ],
+      "holes": [
+       [
+        [5.5, 4.6], [5.49, 4.698], [5.462, 4.791], [5.416, 4.878], [5.354, 4.954], [5.278, 5.016], [5.191, 5.062], [5.098, 5.09], [5.0, 5.1], [-5.0, 5.1], [-5.098, 5.09],
+        [-5.191, 5.062], [-5.278, 5.016], [-5.354, 4.954], [-5.416, 4.878], [-5.462, 4.791], [-5.49, 4.698], [-5.5, 4.6], [-5.5, -4.6], [-5.49, -4.698], [-5.462, -4.791],
+        [-5.416, -4.878], [-5.354, -4.954], [-5.278, -5.016], [-5.191, -5.062], [-5.098, -5.09], [-5.0, -5.1], [5.0, -5.1], [5.098, -5.09], [5.191, -5.062], [5.278, -5.016],
+        [5.354, -4.954], [5.416, -4.878], [5.462, -4.791], [5.49, -4.698], [5.5, -4.6]
+       ]
+      ],
+      "h": 15.9,
+      "at": [0, 0, -16.4],
+      "colour": "#bfc0c2",
+      "metal": true
+     },
+     {
+      "xy": [
+       [5.45, 4.65], [5.442, 4.728], [5.42, 4.803], [5.383, 4.872], [5.333, 4.933], [5.272, 4.983], [5.203, 5.02], [5.128, 5.042], [5.05, 5.05], [-5.05, 5.05],
+       [-5.128, 5.042], [-5.203, 5.02], [-5.272, 4.983], [-5.333, 4.933], [-5.383, 4.872], [-5.42, 4.803], [-5.442, 4.728], [-5.45, 4.65], [-5.45, -4.65], [-5.442, -4.728],
+       [-5.42, -4.803], [-5.383, -4.872], [-5.333, -4.933], [-5.272, -4.983], [-5.203, -5.02], [-5.128, -5.042], [-5.05, -5.05], [5.05, -5.05], [5.128, -5.042],
+       [5.203, -5.02], [5.272, -4.983], [5.333, -4.933], [5.383, -4.872], [5.42, -4.803], [5.442, -4.728], [5.45, -4.65]
+      ],
+      "holes": [[[-4.225, 3.89], [4.225, 3.89], [4.225, -2.26], [2.595, -3.89], [-2.595, -3.89], [-4.225, -2.26]]],
+      "h": 8.4,
+      "at": [0, 0, -8.9],
+      "colour": "#0b0c0f"
+     },
+     {"box": [10.9, 10.1, 7.0], "at": [0, 0, -15.9], "colour": "#0b0c0f"},
+     {"inset": [[0, 0], [0, 7.9], [0.38, 8.28]], "w": 5.6, "d": 3.18, "r": 0.1, "at": [0, 0.1, -8.9], "colour": "#2b2d33"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "nickel-plated steel, black plastic inside",
+   "colour": "#cfd0d2",
+   "finish": "bright metal front with thin slits, black inside, dark grey tongue with the moulded figures 1 to 4",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064723.jpg",
+     "shows": "straight from the rear",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "REARHIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064734.jpg",
+     "shows": "from above: depth in the case",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "WREAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064043.jpg",
+     "shows": "the same on the white unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "its solder points and lower edge",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    }
+   ],
+   "build": [
+    "Metal front 11.03 x 10.35 with the type B opening, cut corners up, 3.45 mm behind the wall.",
+    "Black inside, tongue 5.6 x 3.18 with a bevelled front, in the middle of the opening.",
+    "Two gold contacts over and two under the tongue."
+   ],
+   "unknown": ["maker of the socket"],
+   "standard_part": "usb_b_receptacle",
+   "used_for": ["rear.usb"]
+  },
+  {
+   "id": "pcb",
+   "name": "Circuit board",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 129.05, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "over the two side tabs"},
+    "d": {"v": 129.92, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "over the USB tab and the front tab"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.1, "how": "usual board"}
+   },
+   "dims": {
+    "main_field_w": {"v": 116.58, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.08, "how": "without the tabs"},
+    "main_field_d": {"v": 116.5, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.08, "how": "without the tabs"},
+    "main_field_r": {"v": 13.0, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "four corners: 12.9 to 13.1 on both units"},
+    "side_tabs": {"v": 52.0, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.08, "how": "length of the two side tabs, which stand out by 6.2"},
+    "front_tab_w": {"v": 52.0, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.08, "how": "front tab, stands out by 6.25"},
+    "usb_tab_w": {"v": 18.7, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "rear tab with the USB socket, stands out by 7.2"},
+    "tab_corner_r": {"v": 1.9, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.2, "how": "small corners and fillets of the tabs"},
+    "usb_tab_corner_r": {"v": 3.1, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.3, "how": "corners and fillets of the USB tab"},
+    "button_hole_dia": {"v": 1.47, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.08, "how": "one hole under the middle of every arcade button"},
+    "screw_ring_dia": {"v": 9.8, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "black printed ring round each board screw, 0.4 wide"},
+    "screw_pad_dia": {"v": 8.8, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "tinned ring inside it, 0.65 wide"},
+    "maker_sign_dia": {"v": 12.8, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.2, "how": "round zone in the middle with the maker's sign: leave it blank"}
+   },
+   "profile": {
+    "kind": "flat board, rounded square with four tabs",
+    "base": "its underside",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.1,
+    "solids": [
+     {
+      "xy": [
+       [-58.28, -44.74], [-58.169, -46.437], [-57.837, -48.105], [-57.29, -49.715], [-56.538, -51.24], [-55.594, -52.654], [-54.472, -53.932], [-53.194, -55.054],
+       [-51.78, -55.998], [-50.255, -56.75], [-48.645, -57.297], [-46.977, -57.629], [-45.28, -57.74], [-12.5, -57.74], [-11.672, -57.849], [-10.9, -58.169],
+       [-10.237, -58.677], [-9.729, -59.34], [-9.409, -60.112], [-9.3, -60.94], [-9.27, -61.95], [-9.168, -62.726], [-8.868, -63.45], [-8.391, -64.071], [-7.77, -64.548],
+       [-7.046, -64.848], [-6.27, -64.95], [6.42, -64.95], [7.196, -64.848], [7.92, -64.548], [8.541, -64.071], [9.018, -63.45], [9.318, -62.726], [9.42, -61.95],
+       [9.4, -60.94], [9.509, -60.112], [9.829, -59.34], [10.337, -58.677], [11.0, -58.169], [11.772, -57.849], [12.6, -57.74], [45.3, -57.74], [46.997, -57.629],
+       [48.665, -57.297], [50.275, -56.75], [51.8, -55.998], [53.214, -55.054], [54.492, -53.932], [55.614, -52.654], [56.558, -51.24], [57.31, -49.715], [57.857, -48.105],
+       [58.189, -46.437], [58.3, -44.74], [58.3, -27.31], [58.393, -26.723], [58.663, -26.193], [59.083, -25.773], [59.613, -25.503], [60.2, -25.41], [62.6, -25.41],
+       [63.187, -25.317], [63.717, -25.047], [64.137, -24.627], [64.407, -24.097], [64.5, -23.51], [64.5, 24.65], [64.407, 25.237], [64.137, 25.767], [63.717, 26.187],
+       [63.187, 26.457], [62.6, 26.55], [60.2, 26.55], [59.613, 26.643], [59.083, 26.913], [58.663, 27.333], [58.393, 27.863], [58.3, 28.45], [58.3, 45.8], [58.189, 47.497],
+       [57.857, 49.165], [57.31, 50.775], [56.558, 52.3], [55.614, 53.714], [54.492, 54.992], [53.214, 56.114], [51.8, 57.058], [50.275, 57.81], [48.665, 58.357],
+       [46.997, 58.689], [45.3, 58.8], [27.72, 58.8], [27.133, 58.893], [26.603, 59.163], [26.183, 59.583], [25.913, 60.113], [25.82, 60.7], [25.82, 63.07], [25.727, 63.657],
+       [25.457, 64.187], [25.037, 64.607], [24.507, 64.877], [23.92, 64.97], [-24.27, 64.97], [-24.857, 64.877], [-25.387, 64.607], [-25.807, 64.187], [-26.077, 63.657],
+       [-26.17, 63.07], [-26.17, 60.57], [-26.263, 59.983], [-26.533, 59.453], [-26.953, 59.033], [-27.483, 58.763], [-28.07, 58.67], [-45.28, 58.67], [-46.977, 58.559],
+       [-48.645, 58.227], [-50.255, 57.68], [-51.78, 56.928], [-53.194, 55.984], [-54.472, 54.862], [-55.594, 53.584], [-56.538, 52.17], [-57.29, 50.645], [-57.837, 49.035],
+       [-58.169, 47.367], [-58.28, 45.67], [-58.28, 28.25], [-58.373, 27.663], [-58.643, 27.133], [-59.063, 26.713], [-59.593, 26.443], [-60.18, 26.35], [-62.63, 26.35],
+       [-63.217, 26.257], [-63.747, 25.987], [-64.167, 25.567], [-64.437, 25.037], [-64.53, 24.45], [-64.53, -23.68], [-64.437, -24.267], [-64.167, -24.797],
+       [-63.747, -25.217], [-63.217, -25.487], [-62.63, -25.58], [-60.18, -25.58], [-59.593, -25.673], [-59.063, -25.943], [-58.643, -26.363], [-58.373, -26.893],
+       [-58.28, -27.48]
+      ],
+      "holes": [
+       [
+        [-44.265, -44.55], [-44.321, -44.269], [-44.48, -44.03], [-44.719, -43.871], [-45.0, -43.815], [-45.281, -43.871], [-45.52, -44.03], [-45.679, -44.269],
+        [-45.735, -44.55], [-45.679, -44.831], [-45.52, -45.07], [-45.281, -45.229], [-45.0, -45.285], [-44.719, -45.229], [-44.48, -45.07], [-44.321, -44.831]
+       ],
+       [
+        [-14.265, -44.55], [-14.321, -44.269], [-14.48, -44.03], [-14.719, -43.871], [-15.0, -43.815], [-15.281, -43.871], [-15.52, -44.03], [-15.679, -44.269],
+        [-15.735, -44.55], [-15.679, -44.831], [-15.52, -45.07], [-15.281, -45.229], [-15.0, -45.285], [-14.719, -45.229], [-14.48, -45.07], [-14.321, -44.831]
+       ],
+       [
+        [15.735, -44.55], [15.679, -44.269], [15.52, -44.03], [15.281, -43.871], [15.0, -43.815], [14.719, -43.871], [14.48, -44.03], [14.321, -44.269], [14.265, -44.55],
+        [14.321, -44.831], [14.48, -45.07], [14.719, -45.229], [15.0, -45.285], [15.281, -45.229], [15.52, -45.07], [15.679, -44.831]
+       ],
+       [
+        [45.735, -44.55], [45.679, -44.269], [45.52, -44.03], [45.281, -43.871], [45.0, -43.815], [44.719, -43.871], [44.48, -44.03], [44.321, -44.269], [44.265, -44.55],
+        [44.321, -44.831], [44.48, -45.07], [44.719, -45.229], [45.0, -45.285], [45.281, -45.229], [45.52, -45.07], [45.679, -44.831]
+       ],
+       [
+        [-44.265, -14.55], [-44.321, -14.269], [-44.48, -14.03], [-44.719, -13.871], [-45.0, -13.815], [-45.281, -13.871], [-45.52, -14.03], [-45.679, -14.269],
+        [-45.735, -14.55], [-45.679, -14.831], [-45.52, -15.07], [-45.281, -15.229], [-45.0, -15.285], [-44.719, -15.229], [-44.48, -15.07], [-44.321, -14.831]
+       ],
+       [
+        [-14.265, -14.55], [-14.321, -14.269], [-14.48, -14.03], [-14.719, -13.871], [-15.0, -13.815], [-15.281, -13.871], [-15.52, -14.03], [-15.679, -14.269],
+        [-15.735, -14.55], [-15.679, -14.831], [-15.52, -15.07], [-15.281, -15.229], [-15.0, -15.285], [-14.719, -15.229], [-14.48, -15.07], [-14.321, -14.831]
+       ],
+       [
+        [15.735, -14.55], [15.679, -14.269], [15.52, -14.03], [15.281, -13.871], [15.0, -13.815], [14.719, -13.871], [14.48, -14.03], [14.321, -14.269], [14.265, -14.55],
+        [14.321, -14.831], [14.48, -15.07], [14.719, -15.229], [15.0, -15.285], [15.281, -15.229], [15.52, -15.07], [15.679, -14.831]
+       ],
+       [
+        [45.735, -14.55], [45.679, -14.269], [45.52, -14.03], [45.281, -13.871], [45.0, -13.815], [44.719, -13.871], [44.48, -14.03], [44.321, -14.269], [44.265, -14.55],
+        [44.321, -14.831], [44.48, -15.07], [44.719, -15.229], [45.0, -15.285], [45.281, -15.229], [45.52, -15.07], [45.679, -14.831]
+       ],
+       [
+        [-44.265, 15.45], [-44.321, 15.731], [-44.48, 15.97], [-44.719, 16.129], [-45.0, 16.185], [-45.281, 16.129], [-45.52, 15.97], [-45.679, 15.731], [-45.735, 15.45],
+        [-45.679, 15.169], [-45.52, 14.93], [-45.281, 14.771], [-45.0, 14.715], [-44.719, 14.771], [-44.48, 14.93], [-44.321, 15.169]
+       ],
+       [
+        [-14.265, 15.45], [-14.321, 15.731], [-14.48, 15.97], [-14.719, 16.129], [-15.0, 16.185], [-15.281, 16.129], [-15.52, 15.97], [-15.679, 15.731], [-15.735, 15.45],
+        [-15.679, 15.169], [-15.52, 14.93], [-15.281, 14.771], [-15.0, 14.715], [-14.719, 14.771], [-14.48, 14.93], [-14.321, 15.169]
+       ],
+       [
+        [15.735, 15.45], [15.679, 15.731], [15.52, 15.97], [15.281, 16.129], [15.0, 16.185], [14.719, 16.129], [14.48, 15.97], [14.321, 15.731], [14.265, 15.45],
+        [14.321, 15.169], [14.48, 14.93], [14.719, 14.771], [15.0, 14.715], [15.281, 14.771], [15.52, 14.93], [15.679, 15.169]
+       ],
+       [
+        [45.735, 15.45], [45.679, 15.731], [45.52, 15.97], [45.281, 16.129], [45.0, 16.185], [44.719, 16.129], [44.48, 15.97], [44.321, 15.731], [44.265, 15.45],
+        [44.321, 15.169], [44.48, 14.93], [44.719, 14.771], [45.0, 14.715], [45.281, 14.771], [45.52, 14.93], [45.679, 15.169]
+       ],
+       [
+        [-44.265, 45.45], [-44.321, 45.731], [-44.48, 45.97], [-44.719, 46.129], [-45.0, 46.185], [-45.281, 46.129], [-45.52, 45.97], [-45.679, 45.731], [-45.735, 45.45],
+        [-45.679, 45.169], [-45.52, 44.93], [-45.281, 44.771], [-45.0, 44.715], [-44.719, 44.771], [-44.48, 44.93], [-44.321, 45.169]
+       ],
+       [
+        [-14.265, 45.45], [-14.321, 45.731], [-14.48, 45.97], [-14.719, 46.129], [-15.0, 46.185], [-15.281, 46.129], [-15.52, 45.97], [-15.679, 45.731], [-15.735, 45.45],
+        [-15.679, 45.169], [-15.52, 44.93], [-15.281, 44.771], [-15.0, 44.715], [-14.719, 44.771], [-14.48, 44.93], [-14.321, 45.169]
+       ],
+       [
+        [15.735, 45.45], [15.679, 45.731], [15.52, 45.97], [15.281, 46.129], [15.0, 46.185], [14.719, 46.129], [14.48, 45.97], [14.321, 45.731], [14.265, 45.45],
+        [14.321, 45.169], [14.48, 44.93], [14.719, 44.771], [15.0, 44.715], [15.281, 44.771], [15.52, 44.93], [15.679, 45.169]
+       ],
+       [
+        [45.735, 45.45], [45.679, 45.731], [45.52, 45.97], [45.281, 46.129], [45.0, 46.185], [44.719, 46.129], [44.48, 45.97], [44.321, 45.731], [44.265, 45.45],
+        [44.321, 45.169], [44.48, 44.93], [44.719, 44.771], [45.0, 44.715], [45.281, 44.771], [45.52, 44.93], [45.679, 45.169]
+       ]
+      ],
+      "h": 1.6,
+      "colour": "#c6d4e8"
+     },
+     {
+      "xy": [
+       [-25.04, -29.6], [-25.1, -28.833], [-25.28, -28.086], [-25.574, -27.375], [-25.976, -26.72], [-26.475, -26.135], [-27.06, -25.636], [-27.715, -25.234],
+       [-28.426, -24.94], [-29.173, -24.76], [-29.94, -24.7], [-30.707, -24.76], [-31.454, -24.94], [-32.165, -25.234], [-32.82, -25.636], [-33.405, -26.135],
+       [-33.904, -26.72], [-34.306, -27.375], [-34.6, -28.086], [-34.78, -28.833], [-34.84, -29.6], [-34.78, -30.367], [-34.6, -31.114], [-34.306, -31.825],
+       [-33.904, -32.48], [-33.405, -33.065], [-32.82, -33.564], [-32.165, -33.966], [-31.454, -34.26], [-30.707, -34.44], [-29.94, -34.5], [-29.173, -34.44],
+       [-28.426, -34.26], [-27.715, -33.966], [-27.06, -33.564], [-26.475, -33.065], [-25.976, -32.48], [-25.574, -31.825], [-25.28, -31.114], [-25.1, -30.367]
+      ],
+      "holes": [
+       [
+        [-25.44, -29.6], [-25.495, -28.896], [-25.66, -28.209], [-25.93, -27.557], [-26.299, -26.955], [-26.758, -26.418], [-27.295, -25.959], [-27.897, -25.59],
+        [-28.549, -25.32], [-29.236, -25.155], [-29.94, -25.1], [-30.644, -25.155], [-31.331, -25.32], [-31.983, -25.59], [-32.585, -25.959], [-33.122, -26.418],
+        [-33.581, -26.955], [-33.95, -27.557], [-34.22, -28.209], [-34.385, -28.896], [-34.44, -29.6], [-34.385, -30.304], [-34.22, -30.991], [-33.95, -31.643],
+        [-33.581, -32.245], [-33.122, -32.782], [-32.585, -33.241], [-31.983, -33.61], [-31.331, -33.88], [-30.644, -34.045], [-29.94, -34.1], [-29.236, -34.045],
+        [-28.549, -33.88], [-27.897, -33.61], [-27.295, -33.241], [-26.758, -32.782], [-26.299, -32.245], [-25.93, -31.643], [-25.66, -30.991], [-25.495, -30.304]
+       ]
+      ],
+      "h": 0.03,
+      "at": [0, 0, -0.03],
+      "colour": "#14161b"
+     },
+     {
+      "xy": [
+       [34.95, -29.55], [34.89, -28.783], [34.71, -28.036], [34.416, -27.325], [34.014, -26.67], [33.515, -26.085], [32.93, -25.586], [32.275, -25.184], [31.564, -24.89],
+       [30.817, -24.71], [30.05, -24.65], [29.283, -24.71], [28.536, -24.89], [27.825, -25.184], [27.17, -25.586], [26.585, -26.085], [26.086, -26.67], [25.684, -27.325],
+       [25.39, -28.036], [25.21, -28.783], [25.15, -29.55], [25.21, -30.317], [25.39, -31.064], [25.684, -31.775], [26.086, -32.43], [26.585, -33.015], [27.17, -33.514],
+       [27.825, -33.916], [28.536, -34.21], [29.283, -34.39], [30.05, -34.45], [30.817, -34.39], [31.564, -34.21], [32.275, -33.916], [32.93, -33.514], [33.515, -33.015],
+       [34.014, -32.43], [34.416, -31.775], [34.71, -31.064], [34.89, -30.317]
+      ],
+      "holes": [
+       [
+        [34.55, -29.55], [34.495, -28.846], [34.33, -28.159], [34.06, -27.507], [33.691, -26.905], [33.232, -26.368], [32.695, -25.909], [32.093, -25.54], [31.441, -25.27],
+        [30.754, -25.105], [30.05, -25.05], [29.346, -25.105], [28.659, -25.27], [28.007, -25.54], [27.405, -25.909], [26.868, -26.368], [26.409, -26.905], [26.04, -27.507],
+        [25.77, -28.159], [25.605, -28.846], [25.55, -29.55], [25.605, -30.254], [25.77, -30.941], [26.04, -31.593], [26.409, -32.195], [26.868, -32.732], [27.405, -33.191],
+        [28.007, -33.56], [28.659, -33.83], [29.346, -33.995], [30.05, -34.05], [30.754, -33.995], [31.441, -33.83], [32.093, -33.56], [32.695, -33.191], [33.232, -32.732],
+        [33.691, -32.195], [34.06, -31.593], [34.33, -30.941], [34.495, -30.254]
+       ]
+      ],
+      "h": 0.03,
+      "at": [0, 0, -0.03],
+      "colour": "#14161b"
+     },
+     {
+      "xy": [
+       [-25.04, 30.45], [-25.1, 31.217], [-25.28, 31.964], [-25.574, 32.675], [-25.976, 33.33], [-26.475, 33.915], [-27.06, 34.414], [-27.715, 34.816], [-28.426, 35.11],
+       [-29.173, 35.29], [-29.94, 35.35], [-30.707, 35.29], [-31.454, 35.11], [-32.165, 34.816], [-32.82, 34.414], [-33.405, 33.915], [-33.904, 33.33], [-34.306, 32.675],
+       [-34.6, 31.964], [-34.78, 31.217], [-34.84, 30.45], [-34.78, 29.683], [-34.6, 28.936], [-34.306, 28.225], [-33.904, 27.57], [-33.405, 26.985], [-32.82, 26.486],
+       [-32.165, 26.084], [-31.454, 25.79], [-30.707, 25.61], [-29.94, 25.55], [-29.173, 25.61], [-28.426, 25.79], [-27.715, 26.084], [-27.06, 26.486], [-26.475, 26.985],
+       [-25.976, 27.57], [-25.574, 28.225], [-25.28, 28.936], [-25.1, 29.683]
+      ],
+      "holes": [
+       [
+        [-25.44, 30.45], [-25.495, 31.154], [-25.66, 31.841], [-25.93, 32.493], [-26.299, 33.095], [-26.758, 33.632], [-27.295, 34.091], [-27.897, 34.46], [-28.549, 34.73],
+        [-29.236, 34.895], [-29.94, 34.95], [-30.644, 34.895], [-31.331, 34.73], [-31.983, 34.46], [-32.585, 34.091], [-33.122, 33.632], [-33.581, 33.095], [-33.95, 32.493],
+        [-34.22, 31.841], [-34.385, 31.154], [-34.44, 30.45], [-34.385, 29.746], [-34.22, 29.059], [-33.95, 28.407], [-33.581, 27.805], [-33.122, 27.268], [-32.585, 26.809],
+        [-31.983, 26.44], [-31.331, 26.17], [-30.644, 26.005], [-29.94, 25.95], [-29.236, 26.005], [-28.549, 26.17], [-27.897, 26.44], [-27.295, 26.809], [-26.758, 27.268],
+        [-26.299, 27.805], [-25.93, 28.407], [-25.66, 29.059], [-25.495, 29.746]
+       ]
+      ],
+      "h": 0.03,
+      "at": [0, 0, -0.03],
+      "colour": "#14161b"
+     },
+     {
+      "xy": [
+       [34.9, 30.55], [34.84, 31.317], [34.66, 32.064], [34.366, 32.775], [33.964, 33.43], [33.465, 34.015], [32.88, 34.514], [32.225, 34.916], [31.514, 35.21],
+       [30.767, 35.39], [30.0, 35.45], [29.233, 35.39], [28.486, 35.21], [27.775, 34.916], [27.12, 34.514], [26.535, 34.015], [26.036, 33.43], [25.634, 32.775],
+       [25.34, 32.064], [25.16, 31.317], [25.1, 30.55], [25.16, 29.783], [25.34, 29.036], [25.634, 28.325], [26.036, 27.67], [26.535, 27.085], [27.12, 26.586],
+       [27.775, 26.184], [28.486, 25.89], [29.233, 25.71], [30.0, 25.65], [30.767, 25.71], [31.514, 25.89], [32.225, 26.184], [32.88, 26.586], [33.465, 27.085],
+       [33.964, 27.67], [34.366, 28.325], [34.66, 29.036], [34.84, 29.783]
+      ],
+      "holes": [
+       [
+        [34.5, 30.55], [34.445, 31.254], [34.28, 31.941], [34.01, 32.593], [33.641, 33.195], [33.182, 33.732], [32.645, 34.191], [32.043, 34.56], [31.391, 34.83],
+        [30.704, 34.995], [30.0, 35.05], [29.296, 34.995], [28.609, 34.83], [27.957, 34.56], [27.355, 34.191], [26.818, 33.732], [26.359, 33.195], [25.99, 32.593],
+        [25.72, 31.941], [25.555, 31.254], [25.5, 30.55], [25.555, 29.846], [25.72, 29.159], [25.99, 28.507], [26.359, 27.905], [26.818, 27.368], [27.355, 26.909],
+        [27.957, 26.54], [28.609, 26.27], [29.296, 26.105], [30.0, 26.05], [30.704, 26.105], [31.391, 26.27], [32.043, 26.54], [32.645, 26.909], [33.182, 27.368],
+        [33.641, 27.905], [34.01, 28.507], [34.28, 29.159], [34.445, 29.846]
+       ]
+      ],
+      "h": 0.03,
+      "at": [0, 0, -0.03],
+      "colour": "#14161b"
+     },
+     {
+      "xy": [
+       [-25.54, -29.6], [-25.594, -28.912], [-25.755, -28.24], [-26.02, -27.602], [-26.38, -27.014], [-26.829, -26.489], [-27.354, -26.04], [-27.942, -25.68],
+       [-28.58, -25.415], [-29.252, -25.254], [-29.94, -25.2], [-30.628, -25.254], [-31.3, -25.415], [-31.938, -25.68], [-32.526, -26.04], [-33.051, -26.489],
+       [-33.5, -27.014], [-33.86, -27.602], [-34.125, -28.24], [-34.286, -28.912], [-34.34, -29.6], [-34.286, -30.288], [-34.125, -30.96], [-33.86, -31.598],
+       [-33.5, -32.186], [-33.051, -32.711], [-32.526, -33.16], [-31.938, -33.52], [-31.3, -33.785], [-30.628, -33.946], [-29.94, -34.0], [-29.252, -33.946],
+       [-28.58, -33.785], [-27.942, -33.52], [-27.354, -33.16], [-26.829, -32.711], [-26.38, -32.186], [-26.02, -31.598], [-25.755, -30.96], [-25.594, -30.288]
+      ],
+      "holes": [
+       [
+        [-26.19, -29.6], [-26.236, -29.013], [-26.374, -28.441], [-26.599, -27.898], [-26.906, -27.396], [-27.288, -26.948], [-27.736, -26.566], [-28.238, -26.259],
+        [-28.781, -26.034], [-29.353, -25.896], [-29.94, -25.85], [-30.527, -25.896], [-31.099, -26.034], [-31.642, -26.259], [-32.144, -26.566], [-32.592, -26.948],
+        [-32.974, -27.396], [-33.281, -27.898], [-33.506, -28.441], [-33.644, -29.013], [-33.69, -29.6], [-33.644, -30.187], [-33.506, -30.759], [-33.281, -31.302],
+        [-32.974, -31.804], [-32.592, -32.252], [-32.144, -32.634], [-31.642, -32.941], [-31.099, -33.166], [-30.527, -33.304], [-29.94, -33.35], [-29.353, -33.304],
+        [-28.781, -33.166], [-28.238, -32.941], [-27.736, -32.634], [-27.288, -32.252], [-26.906, -31.804], [-26.599, -31.302], [-26.374, -30.759], [-26.236, -30.187]
+       ]
+      ],
+      "h": 0.05,
+      "at": [0, 0, -0.05],
+      "colour": "#d8dadb",
+      "metal": true
+     },
+     {
+      "xy": [
+       [34.45, -29.55], [34.396, -28.862], [34.235, -28.19], [33.97, -27.552], [33.61, -26.964], [33.161, -26.439], [32.636, -25.99], [32.048, -25.63], [31.41, -25.365],
+       [30.738, -25.204], [30.05, -25.15], [29.362, -25.204], [28.69, -25.365], [28.052, -25.63], [27.464, -25.99], [26.939, -26.439], [26.49, -26.964], [26.13, -27.552],
+       [25.865, -28.19], [25.704, -28.862], [25.65, -29.55], [25.704, -30.238], [25.865, -30.91], [26.13, -31.548], [26.49, -32.136], [26.939, -32.661], [27.464, -33.11],
+       [28.052, -33.47], [28.69, -33.735], [29.362, -33.896], [30.05, -33.95], [30.738, -33.896], [31.41, -33.735], [32.048, -33.47], [32.636, -33.11], [33.161, -32.661],
+       [33.61, -32.136], [33.97, -31.548], [34.235, -30.91], [34.396, -30.238]
+      ],
+      "holes": [
+       [
+        [33.8, -29.55], [33.754, -28.963], [33.616, -28.391], [33.391, -27.848], [33.084, -27.346], [32.702, -26.898], [32.254, -26.516], [31.752, -26.209],
+        [31.209, -25.984], [30.637, -25.846], [30.05, -25.8], [29.463, -25.846], [28.891, -25.984], [28.348, -26.209], [27.846, -26.516], [27.398, -26.898],
+        [27.016, -27.346], [26.709, -27.848], [26.484, -28.391], [26.346, -28.963], [26.3, -29.55], [26.346, -30.137], [26.484, -30.709], [26.709, -31.252],
+        [27.016, -31.754], [27.398, -32.202], [27.846, -32.584], [28.348, -32.891], [28.891, -33.116], [29.463, -33.254], [30.05, -33.3], [30.637, -33.254],
+        [31.209, -33.116], [31.752, -32.891], [32.254, -32.584], [32.702, -32.202], [33.084, -31.754], [33.391, -31.252], [33.616, -30.709], [33.754, -30.137]
+       ]
+      ],
+      "h": 0.05,
+      "at": [0, 0, -0.05],
+      "colour": "#d8dadb",
+      "metal": true
+     },
+     {
+      "xy": [
+       [-25.54, 30.45], [-25.594, 31.138], [-25.755, 31.81], [-26.02, 32.448], [-26.38, 33.036], [-26.829, 33.561], [-27.354, 34.01], [-27.942, 34.37], [-28.58, 34.635],
+       [-29.252, 34.796], [-29.94, 34.85], [-30.628, 34.796], [-31.3, 34.635], [-31.938, 34.37], [-32.526, 34.01], [-33.051, 33.561], [-33.5, 33.036], [-33.86, 32.448],
+       [-34.125, 31.81], [-34.286, 31.138], [-34.34, 30.45], [-34.286, 29.762], [-34.125, 29.09], [-33.86, 28.452], [-33.5, 27.864], [-33.051, 27.339], [-32.526, 26.89],
+       [-31.938, 26.53], [-31.3, 26.265], [-30.628, 26.104], [-29.94, 26.05], [-29.252, 26.104], [-28.58, 26.265], [-27.942, 26.53], [-27.354, 26.89], [-26.829, 27.339],
+       [-26.38, 27.864], [-26.02, 28.452], [-25.755, 29.09], [-25.594, 29.762]
+      ],
+      "holes": [
+       [
+        [-26.19, 30.45], [-26.236, 31.037], [-26.374, 31.609], [-26.599, 32.152], [-26.906, 32.654], [-27.288, 33.102], [-27.736, 33.484], [-28.238, 33.791],
+        [-28.781, 34.016], [-29.353, 34.154], [-29.94, 34.2], [-30.527, 34.154], [-31.099, 34.016], [-31.642, 33.791], [-32.144, 33.484], [-32.592, 33.102],
+        [-32.974, 32.654], [-33.281, 32.152], [-33.506, 31.609], [-33.644, 31.037], [-33.69, 30.45], [-33.644, 29.863], [-33.506, 29.291], [-33.281, 28.748],
+        [-32.974, 28.246], [-32.592, 27.798], [-32.144, 27.416], [-31.642, 27.109], [-31.099, 26.884], [-30.527, 26.746], [-29.94, 26.7], [-29.353, 26.746],
+        [-28.781, 26.884], [-28.238, 27.109], [-27.736, 27.416], [-27.288, 27.798], [-26.906, 28.246], [-26.599, 28.748], [-26.374, 29.291], [-26.236, 29.863]
+       ]
+      ],
+      "h": 0.05,
+      "at": [0, 0, -0.05],
+      "colour": "#d8dadb",
+      "metal": true
+     },
+     {
+      "xy": [
+       [34.4, 30.55], [34.346, 31.238], [34.185, 31.91], [33.92, 32.548], [33.56, 33.136], [33.111, 33.661], [32.586, 34.11], [31.998, 34.47], [31.36, 34.735],
+       [30.688, 34.896], [30.0, 34.95], [29.312, 34.896], [28.64, 34.735], [28.002, 34.47], [27.414, 34.11], [26.889, 33.661], [26.44, 33.136], [26.08, 32.548],
+       [25.815, 31.91], [25.654, 31.238], [25.6, 30.55], [25.654, 29.862], [25.815, 29.19], [26.08, 28.552], [26.44, 27.964], [26.889, 27.439], [27.414, 26.99],
+       [28.002, 26.63], [28.64, 26.365], [29.312, 26.204], [30.0, 26.15], [30.688, 26.204], [31.36, 26.365], [31.998, 26.63], [32.586, 26.99], [33.111, 27.439],
+       [33.56, 27.964], [33.92, 28.552], [34.185, 29.19], [34.346, 29.862]
+      ],
+      "holes": [
+       [
+        [33.75, 30.55], [33.704, 31.137], [33.566, 31.709], [33.341, 32.252], [33.034, 32.754], [32.652, 33.202], [32.204, 33.584], [31.702, 33.891], [31.159, 34.116],
+        [30.587, 34.254], [30.0, 34.3], [29.413, 34.254], [28.841, 34.116], [28.298, 33.891], [27.796, 33.584], [27.348, 33.202], [26.966, 32.754], [26.659, 32.252],
+        [26.434, 31.709], [26.296, 31.137], [26.25, 30.55], [26.296, 29.963], [26.434, 29.391], [26.659, 28.848], [26.966, 28.346], [27.348, 27.898], [27.796, 27.516],
+        [28.298, 27.209], [28.841, 26.984], [29.413, 26.846], [30.0, 26.8], [30.587, 26.846], [31.159, 26.984], [31.702, 27.209], [32.204, 27.516], [32.652, 27.898],
+        [33.034, 28.346], [33.341, 28.848], [33.566, 29.391], [33.704, 29.963]
+       ]
+      ],
+      "h": 0.05,
+      "at": [0, 0, -0.05],
+      "colour": "#d8dadb",
+      "metal": true
+     }
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "glass fibre board, white solder lacquer on the lower side",
+   "colour": "#c6d4e8",
+   "finish": "satin, white with a cool blue touch; the copper tracks show as fine raised lines under the lacquer",
+   "detail": [
+    "All chips are on its lower side and are seen through the clear base plate; the LEDs of the rings, the side switches and the USB socket are on the upper side.",
+    "Printed in pale letters on the front tab, read from below with the front edge up: MFC-MK2-6, capitals 1.6 mm high, x 68.5 to 82.4, y 136.",
+    "In the middle a round metal zone of 12.8 mm with the maker's sign: leave it blank.",
+    "Upper side: not to be seen in any picture."
+   ],
+   "mount": "four pan head screws",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "black unit from below",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "white unit from below",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "board from close by, 2000 px",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    }
+   ],
+   "build": [
+    "Outline from the list, 1.6 thick.",
+    "Put the parts on its lower side: they are in full view through the clear plate.",
+    "Four black rings of 9.8 mm and tinned rings of 8.8 mm round the screws."
+   ],
+   "unknown": ["upper side of the board", "thickness", "posts that hold it from above"],
+   "used_for": ["pcb"]
+  },
+  {
+   "id": "button_solder",
+   "name": "Solder points of one arcade button on the board",
+   "kind": "other",
+   "count": 16,
+   "size": {
+    "w": {"v": 11.8, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.2, "how": "over the two oval points"},
+    "d": {"v": 6.0, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.3, "how": "with the test point"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "low solder hills"}
+   },
+   "dims": {
+    "oval_w": {"v": 3.3, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "two oval solder points"},
+    "oval_l": {"v": 5.0, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "two oval solder points"},
+    "pitch": {"v": 8.49, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "between the two ovals"},
+    "off_the_middle": {"v": 2.38, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "both ovals lie toward the player's side"},
+    "test_point_dia": {"v": 1.55, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "round test point in front of the right oval"}
+   },
+   "profile": {
+    "kind": "two oval solder hills and a small round pad",
+    "base": "lower side of the board",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.15,
+    "solids": [
+     {
+      "xy": [
+       [-2.6, -1.52], [-2.632, -1.2], [-2.725, -0.892], [-2.876, -0.609], [-3.08, -0.36], [-3.329, -0.156], [-3.612, -0.005], [-3.92, 0.088], [-4.24, 0.12], [-4.26, 0.12],
+       [-4.58, 0.088], [-4.888, -0.005], [-5.171, -0.156], [-5.42, -0.36], [-5.624, -0.609], [-5.775, -0.892], [-5.868, -1.2], [-5.9, -1.52], [-5.9, -3.24], [-5.868, -3.56],
+       [-5.775, -3.868], [-5.624, -4.151], [-5.42, -4.4], [-5.171, -4.604], [-4.888, -4.755], [-4.58, -4.848], [-4.26, -4.88], [-4.24, -4.88], [-3.92, -4.848],
+       [-3.612, -4.755], [-3.329, -4.604], [-3.08, -4.4], [-2.876, -4.151], [-2.725, -3.868], [-2.632, -3.56], [-2.6, -3.24]
+      ],
+      "h": 0.06,
+      "colour": "#3a3d42"
+     },
+     {
+      "xy": [
+       [5.9, -1.52], [5.868, -1.2], [5.775, -0.892], [5.624, -0.609], [5.42, -0.36], [5.171, -0.156], [4.888, -0.005], [4.58, 0.088], [4.26, 0.12], [4.24, 0.12],
+       [3.92, 0.088], [3.612, -0.005], [3.329, -0.156], [3.08, -0.36], [2.876, -0.609], [2.725, -0.892], [2.632, -1.2], [2.6, -1.52], [2.6, -3.24], [2.632, -3.56],
+       [2.725, -3.868], [2.876, -4.151], [3.08, -4.4], [3.329, -4.604], [3.612, -4.755], [3.92, -4.848], [4.24, -4.88], [4.26, -4.88], [4.58, -4.848], [4.888, -4.755],
+       [5.171, -4.604], [5.42, -4.4], [5.624, -4.151], [5.775, -3.868], [5.868, -3.56], [5.9, -3.24]
+      ],
+      "h": 0.06,
+      "colour": "#3a3d42"
+     },
+     {"inset": [[0.15, 0.0], [0.35, 0.3], [0.9, 0.55]], "w": 3.3, "d": 5.0, "r": 1.64, "at": [-4.25, -2.38, 0], "colour": "#c9cdd0", "metal": true},
+     {"inset": [[0.15, 0.0], [0.35, 0.3], [0.9, 0.55]], "w": 3.3, "d": 5.0, "r": 1.64, "at": [4.25, -2.38, 0], "colour": "#c9cdd0", "metal": true},
+     {"cyl": [1.55, 0.05], "at": [4.26, -6.11, 0], "colour": "#cfd2d4", "metal": true}
+    ]
+   },
+   "look": {"type": "solder"},
+   "material": "solder",
+   "colour": "#c9cdd0",
+   "finish": "bright, uneven, wet look; a thin dark line round each oval",
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "all sixteen from below",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "solder and tabs from close by",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    }
+   ],
+   "build": ["Two oval solder hills 3.3 x 5.0, turned 15 degrees with the button; the yellow tab of the switch stands out of each."],
+   "used_for": [
+    "solder_r1c1",
+    "solder_r1c2",
+    "solder_r1c3",
+    "solder_r1c4",
+    "solder_r2c1",
+    "solder_r2c2",
+    "solder_r2c3",
+    "solder_r2c4",
+    "solder_r3c1",
+    "solder_r3c2",
+    "solder_r3c3",
+    "solder_r3c4",
+    "solder_r4c1",
+    "solder_r4c2",
+    "solder_r4c3",
+    "solder_r4c4"
+   ]
+  },
+  {
+   "id": "screw_m3",
+   "name": "Pan head screw of the circuit board",
+   "kind": "screw",
+   "count": 4,
+   "size": {
+    "dia": {"v": 6.35, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "head"},
+    "h": {"v": 2.4, "c": "est", "src": null, "tol": 0.3, "how": "usual pan head of this size"}
+   },
+   "dims": {
+    "recess_wide": {"v": 3.4, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "cross recess"},
+    "length": {"v": 8.0, "c": "est", "src": null, "tol": 3, "how": "hidden"}
+   },
+   "profile": {
+    "kind": "pan head with a cross recess, thread under it",
+    "base": "underside of the head",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.2,
+    "solids": [
+     {"rz": [[0, 0], [3.17, 0], [3.17, 0.6], [2.85, 1.35], [2.0, 2.05], [1.0, 2.35], [0, 2.4]]},
+     {"box": [3.4, 0.8, 2], "r": 0.1, "at": [0, 0, 0.9], "cut": true},
+     {"box": [0.8, 3.4, 2], "r": 0.1, "at": [0, 0, 0.9], "cut": true},
+     {"cyl": [2.9, 8], "at": [0, 0, -8]}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, nickel plated",
+   "colour": "#b9b7b3",
+   "finish": "bright, in full view through the clear plate",
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "four screws, straight from below",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "from close by",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["Four in a 60 mm square, in line with the gaps between the buttons."],
+   "unknown": ["thread and length"],
+   "used_for": ["screw_board_rear_left", "screw_board_rear_right", "screw_board_front_left", "screw_board_front_right"]
+  },
+  {
+   "id": "ground_led",
+   "name": "White LED for the light under the unit",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "w": {"v": 3.4, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.2, "how": "body with its metal ends"},
+    "d": {"v": 1.6, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "body"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.3, "how": "usual height of a 1206 LED"}
+   },
+   "profile": {
+    "kind": "yellow body between two metal ends, black printed frame round it",
+    "base": "lower side of the board",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.15,
+    "solids": [
+     {"box": [2.0, 1.6, 0.8], "at": [0, 0, 0], "colour": "#e9e27a", "glow": 0.6},
+     {"box": [1.1, 1.5, 0.35], "at": [-1.55, 0, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.1, 1.5, 0.35], "at": [1.55, 0, 0], "colour": "#c9cdd0", "metal": true},
+     {
+      "xy": [
+       [2.7, 1.1], [2.692, 1.178], [2.67, 1.253], [2.633, 1.322], [2.583, 1.383], [2.522, 1.433], [2.453, 1.47], [2.378, 1.492], [2.3, 1.5], [-2.3, 1.5], [-2.378, 1.492],
+       [-2.453, 1.47], [-2.522, 1.433], [-2.583, 1.383], [-2.633, 1.322], [-2.67, 1.253], [-2.692, 1.178], [-2.7, 1.1], [-2.7, -1.1], [-2.692, -1.178], [-2.67, -1.253],
+       [-2.633, -1.322], [-2.583, -1.383], [-2.522, -1.433], [-2.453, -1.47], [-2.378, -1.492], [-2.3, -1.5], [2.3, -1.5], [2.378, -1.492], [2.453, -1.47], [2.522, -1.433],
+       [2.583, -1.383], [2.633, -1.322], [2.67, -1.253], [2.692, -1.178], [2.7, -1.1]
+      ],
+      "holes": [
+       [
+        [2.575, 1.075], [2.569, 1.134], [2.552, 1.19], [2.524, 1.242], [2.487, 1.287], [2.442, 1.324], [2.39, 1.352], [2.334, 1.369], [2.275, 1.375], [-2.275, 1.375],
+        [-2.334, 1.369], [-2.39, 1.352], [-2.442, 1.324], [-2.487, 1.287], [-2.524, 1.242], [-2.552, 1.19], [-2.569, 1.134], [-2.575, 1.075], [-2.575, -1.075],
+        [-2.569, -1.134], [-2.552, -1.19], [-2.524, -1.242], [-2.487, -1.287], [-2.442, -1.324], [-2.39, -1.352], [-2.334, -1.369], [-2.275, -1.375], [2.275, -1.375],
+        [2.334, -1.369], [2.39, -1.352], [2.442, -1.324], [2.487, -1.287], [2.524, -1.242], [2.552, -1.19], [2.569, -1.134], [2.575, -1.075]
+       ]
+      ],
+      "h": 0.03,
+      "colour": "#14161b"
+     }
+    ]
+   },
+   "look": {"type": "led"},
+   "material": "white LED with yellow phosphor",
+   "colour": "#e9e27a",
+   "finish": "pale lemon yellow when off",
+   "detail": ["The user guide names them ground lighting LEDs; the light can be switched off."],
+   "light": {"colour": "#f5f7ff", "where": "four LEDs shine white through the clear plate on the desk (ground light)", "off": "lemon yellow"},
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "four LEDs from below",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "one from close by",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "GUIDE",
+     "url": "https://s3.amazonaws.com/MF_Support_Docs/Midi+Fighter+Spectra+User+Guide.pdf",
+     "shows": "name and use",
+     "found_on": "https://djtechtools.com/midi-fighter-setup/",
+     "pdf_page": 13
+    }
+   ],
+   "build": ["One beside each board screw, turned 45 degrees."],
+   "unknown": ["maker and type"],
+   "used_for": ["ground_led_front_left", "ground_led_front_right", "ground_led_rear_left", "ground_led_rear_right"]
+  },
+  {
+   "id": "rgb_led",
+   "name": "RGB LED for the ring light",
+   "kind": "led",
+   "count": 32,
+   "size": {
+    "w": {"v": 3.5, "c": "3p", "src": "std:led_smd_3528", "tol": 0.8, "how": "usual size, not seen in any picture"},
+    "d": {"v": 2.8, "c": "3p", "src": "std:led_smd_3528", "tol": 0.8, "how": "usual size, not seen in any picture"},
+    "h": {"v": 1.9, "c": "est", "src": null, "tol": 0.5, "how": "usual height of this LED size"}
+   },
+   "look": {"type": "led"},
+   "material": "white plastic with a clear window",
+   "colour": "#e9e9e4",
+   "finish": "hidden; only its light is seen through the ring",
+   "light": {"colour": "#19e34a", "where": "two under every arcade ring, one to the right, one to the left rear"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064748.jpg",
+     "shows": "two bright spots in every lit ring",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "USED5",
+     "url": "https://store.djtechtools.com/cdn/shop/files/SpectraB-Stock5.jpg?v=1748270772",
+     "shows": "unlit rings from close by: something light shows deep inside",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra-b-stock"
+    },
+    {
+     "source": "GUIDE",
+     "url": "https://s3.amazonaws.com/MF_Support_Docs/Midi+Fighter+Spectra+User+Guide.pdf",
+     "shows": "lights and colours",
+     "found_on": "https://djtechtools.com/midi-fighter-setup/",
+     "pdf_page": 13
+    }
+   ],
+   "build": ["Two for each arcade button on the upper side of the board.", "In Blender let the ring itself glow, brighter at these two places."],
+   "unknown": ["type and exact place: only their light is seen, through curved clear plastic"],
+   "used_for": [
+    "led_r1c1_right",
+    "led_r1c1_left",
+    "led_r1c2_right",
+    "led_r1c2_left",
+    "led_r1c3_right",
+    "led_r1c3_left",
+    "led_r1c4_right",
+    "led_r1c4_left",
+    "led_r2c1_right",
+    "led_r2c1_left",
+    "led_r2c2_right",
+    "led_r2c2_left",
+    "led_r2c3_right",
+    "led_r2c3_left",
+    "led_r2c4_right",
+    "led_r2c4_left",
+    "led_r3c1_right",
+    "led_r3c1_left",
+    "led_r3c2_right",
+    "led_r3c2_left",
+    "led_r3c3_right",
+    "led_r3c3_left",
+    "led_r3c4_right",
+    "led_r3c4_left",
+    "led_r4c1_right",
+    "led_r4c1_left",
+    "led_r4c2_right",
+    "led_r4c2_left",
+    "led_r4c3_right",
+    "led_r4c3_left",
+    "led_r4c4_right",
+    "led_r4c4_left"
+   ]
+  },
+  {
+   "id": "chip_main",
+   "name": "Main chip",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.0, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "body of a 44-leg square package"},
+    "d": {"v": 10.0, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "body of a 44-leg square package"},
+    "h": {"v": 1.1, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "profile": {
+    "kind": "square body with 44 legs",
+    "base": "lower side of the board",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0.1, 0.1], [0, 0.55], [0.1, 1.1]], "w": 9.95, "d": 9.95, "r": 0.3, "colour": "#1b1d22"},
+     {"box": [0.37, 1.3, 0.2], "at": [-4.0, -5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [-3.2, -5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [-2.4, -5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [-1.6, -5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [-0.8, -5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [0.0, -5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [0.8, -5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [1.6, -5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [2.4, -5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [3.2, -5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [4.0, -5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [-4.0, 5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [-3.2, 5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [-2.4, 5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [-1.6, 5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [-0.8, 5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [0.0, 5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [0.8, 5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [1.6, 5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [2.4, 5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [3.2, 5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.37, 1.3, 0.2], "at": [4.0, 5.35, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [-5.35, -4.0, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [-5.35, -3.2, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [-5.35, -2.4, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [-5.35, -1.6, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [-5.35, -0.8, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [-5.35, 0.0, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [-5.35, 0.8, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [-5.35, 1.6, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [-5.35, 2.4, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [-5.35, 3.2, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [-5.35, 4.0, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [5.35, -4.0, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [5.35, -3.2, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [5.35, -2.4, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [5.35, -1.6, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [5.35, -0.8, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [5.35, 0.0, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [5.35, 0.8, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [5.35, 1.6, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [5.35, 2.4, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [5.35, 3.2, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.3, 0.37, 0.2], "at": [5.35, 4.0, 0], "colour": "#c9cdd0", "metal": true}
+    ]
+   },
+   "look": {"type": "chip"},
+   "material": "black epoxy, tinned legs",
+   "colour": "#1b1d22",
+   "finish": "matt, faint grey lettering",
+   "detail": ["Square chip with 44 legs, turned 45 degrees; it runs the unit and the USB port."],
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "straight from below, 3000 px",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "from close by, 2000 px",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["Turn it by 45 degrees."],
+   "unknown": ["full type number (the lettering is too faint)"],
+   "used_for": ["chip_main"]
+  },
+  {
+   "id": "chip_led_driver",
+   "name": "LED driver chip",
+   "kind": "other",
+   "count": 3,
+   "size": {
+    "w": {"v": 9.75, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "body"},
+    "d": {"v": 4.4, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "body"},
+    "h": {"v": 1.1, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "profile": {
+    "kind": "flat body with 28 legs",
+    "base": "lower side of the board",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0.08, 0.1], [0, 0.55], [0.08, 1.1]], "w": 9.75, "d": 4.4, "r": 0.1, "colour": "#1b1d22"},
+     {"box": [0.22, 1.75, 0.2], "at": [-4.225, -2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [-3.575, -2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [-2.925, -2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [-2.275, -2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [-1.625, -2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [-0.975, -2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [-0.325, -2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [0.325, -2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [0.975, -2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [1.625, -2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [2.275, -2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [2.925, -2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [3.575, -2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [4.225, -2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [-4.225, 2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [-3.575, 2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [-2.925, 2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [-2.275, 2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [-1.625, 2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [-0.975, 2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [-0.325, 2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [0.325, 2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [0.975, 2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [1.625, 2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [2.275, 2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [2.925, 2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [3.575, 2.775, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.75, 0.2], "at": [4.225, 2.775, 0], "colour": "#c9cdd0", "metal": true}
+    ]
+   },
+   "look": {"type": "chip"},
+   "material": "black epoxy, tinned legs",
+   "colour": "#1b1d22",
+   "finish": "matt, grey lettering",
+   "detail": ["28 legs; drives the RGB LEDs. The lettering starts with TLC59."],
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "straight from below, 3000 px",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "from close by, 2000 px",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["Three in a column on the right side as seen from below with the front edge up."],
+   "used_for": ["chip_led_driver_1", "chip_led_driver_2", "chip_led_driver_3"]
+  },
+  {
+   "id": "chip_key_reader",
+   "name": "Key reader chip",
+   "kind": "other",
+   "count": 3,
+   "size": {
+    "w": {"v": 5.15, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "body"},
+    "d": {"v": 4.35, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "body"},
+    "h": {"v": 1.1, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "profile": {
+    "kind": "flat body with 16 legs",
+    "base": "lower side of the board",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0.08, 0.1], [0, 0.55], [0.08, 1.1]], "w": 5.15, "d": 4.35, "r": 0.1, "colour": "#1b1d22"},
+     {"box": [0.22, 1.975, 0.2], "at": [-2.275, -2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [-1.625, -2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [-0.975, -2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [-0.325, -2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [0.325, -2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [0.975, -2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [1.625, -2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [2.275, -2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [-2.275, 2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [-1.625, 2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [-0.975, 2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [-0.325, 2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [0.325, 2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [0.975, 2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [1.625, 2.862, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.22, 1.975, 0.2], "at": [2.275, 2.862, 0], "colour": "#c9cdd0", "metal": true}
+    ]
+   },
+   "look": {"type": "chip"},
+   "material": "black epoxy, tinned legs",
+   "colour": "#1b1d22",
+   "finish": "matt, grey lettering",
+   "detail": ["16 legs; reads the buttons. The lettering says HC165A."],
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "straight from below, 3000 px",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "from close by, 2000 px",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["Three in a column on the left side as seen from below with the front edge up."],
+   "used_for": ["chip_key_reader_1", "chip_key_reader_2", "chip_key_reader_3"]
+  },
+  {
+   "id": "chip_usb_guard",
+   "name": "Protection chip of the USB port",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.0, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "body"},
+    "d": {"v": 1.65, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "body"},
+    "h": {"v": 1.1, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "profile": {
+    "kind": "small body with six legs",
+    "base": "lower side of the board",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.2,
+    "solids": [
+     {"box": [3.0, 1.65, 1.1], "r": 0.1, "colour": "#1b1d22"},
+     {"box": [0.6, 1.325, 0.2], "at": [-0.95, -1.188, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.6, 1.325, 0.2], "at": [0.0, -1.188, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.6, 1.325, 0.2], "at": [0.95, -1.188, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.6, 1.325, 0.2], "at": [-0.95, 1.188, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.6, 1.325, 0.2], "at": [0.0, 1.188, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.6, 1.325, 0.2], "at": [0.95, 1.188, 0], "colour": "#c9cdd0", "metal": true}
+    ]
+   },
+   "look": {"type": "chip"},
+   "material": "black epoxy, tinned legs",
+   "colour": "#1b1d22",
+   "finish": "matt",
+   "detail": ["Six legs, right behind the USB socket."],
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "straight from below, 3000 px",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "from close by, 2000 px",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["One, legs toward the front and the rear."],
+   "unknown": ["type"],
+   "used_for": ["chip_usb_guard"]
+  },
+  {
+   "id": "chip_crystal",
+   "name": "Crystal",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.6, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "black foot; the can is 10.9 x 4.2"},
+    "d": {"v": 4.9, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "black foot; the can is 10.9 x 4.2"},
+    "h": {"v": 3.5, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "profile": {
+    "kind": "oval metal can on a black foot",
+    "base": "lower side of the board",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.25,
+    "solids": [
+     {"box": [11.6, 4.9, 0.8], "r": 0.1, "colour": "#15171c"},
+     {"inset": [[0, 0.8], [0, 1.2], [0.35, 1.3], [0.35, 3.2], [0.65, 3.5]], "w": 10.9, "d": 4.4, "r": 2.15, "colour": "#a9a49c", "metal": true},
+     {"box": [13.6, 1.4, 0.2], "colour": "#c9cdd0", "metal": true}
+    ]
+   },
+   "look": {"type": "chip"},
+   "material": "nickel plated can, black plastic foot",
+   "colour": "#a9a49c",
+   "finish": "satin metal with a bright round edge",
+   "detail": ["Bright metal can with round ends on a black foot; its lettering says 16M0."],
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "straight from below, 3000 px",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "from close by, 2000 px",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["Turn it by 45 degrees beside the main chip."],
+   "used_for": ["chip_crystal"]
+  },
+  {
+   "id": "reset_switch",
+   "name": "Small square switch on the board",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 5.55, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "steel cover"},
+    "d": {"v": 5.55, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "steel cover"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "profile": {
+    "kind": "flat square steel cover with an octagonal window and a white button",
+    "base": "lower side of the board",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [2.775, 2.275], [2.629, 2.629], [2.275, 2.775], [-2.275, 2.775], [-2.629, 2.629], [-2.775, 2.275], [-2.775, -2.275], [-2.629, -2.629], [-2.275, -2.775],
+       [2.275, -2.775], [2.629, -2.629], [2.775, -2.275]
+      ],
+      "h": 0.8,
+      "colour": "#b9b2a4",
+      "metal": true
+     },
+     {
+      "xy": [[2.258, 0.912], [0.952, 2.242], [-0.912, 2.258], [-2.242, 0.952], [-2.258, -0.912], [-0.952, -2.242], [0.912, -2.258], [2.242, -0.952]],
+      "h": 1.1,
+      "colour": "#dfe3e8"
+     },
+     {"box": [1.0, 0.5, 0.15], "at": [-3.0, -1.85, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.0, 0.5, 0.15], "at": [-3.0, 0.1, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.0, 0.5, 0.15], "at": [-3.0, 1.85, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.0, 0.5, 0.15], "at": [3.0, -1.85, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.0, 0.5, 0.15], "at": [3.0, 0.1, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.0, 0.5, 0.15], "at": [3.0, 1.85, 0], "colour": "#c9cdd0", "metal": true}
+    ]
+   },
+   "look": {"type": "chip"},
+   "material": "steel cover, white plastic button",
+   "colour": "#b9b2a4",
+   "finish": "satin steel",
+   "detail": ["Tact switch with an octagonal window of 4.5 mm and a white button; it can not be reached from outside."],
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "straight from below, 3000 px",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "from close by, 2000 px",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["Turn it by 45 degrees, in the middle line, 30.1 mm in front of the middle of the board."],
+   "unknown": ["what the user would need it for (the guide does not name it)"],
+   "used_for": ["reset_switch"]
+  },
+  {
+   "id": "resistor_net",
+   "name": "Block of four resistors",
+   "kind": "other",
+   "count": 3,
+   "size": {
+    "w": {"v": 3.2, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "body"},
+    "d": {"v": 1.6, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "body"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "profile": {
+    "kind": "flat black block with eight metal ends",
+    "base": "lower side of the board",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.2,
+    "solids": [
+     {"box": [3.2, 1.25, 0.5], "colour": "#17181b"},
+     {"box": [0.5, 0.925, 0.2], "at": [-1.2, -0.787, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.5, 0.925, 0.2], "at": [-0.4, -0.787, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.5, 0.925, 0.2], "at": [0.4, -0.787, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.5, 0.925, 0.2], "at": [1.2, -0.787, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.5, 0.925, 0.2], "at": [-1.2, 0.787, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.5, 0.925, 0.2], "at": [-0.4, 0.787, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.5, 0.925, 0.2], "at": [0.4, 0.787, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.5, 0.925, 0.2], "at": [1.2, 0.787, 0], "colour": "#c9cdd0", "metal": true}
+    ]
+   },
+   "look": {"type": "chip"},
+   "material": "ceramic, black lacquer",
+   "colour": "#17181b",
+   "finish": "matt with white figures",
+   "detail": ["Printed 103; one beside each key reader."],
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "straight from below, 3000 px",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "from close by, 2000 px",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["One beside each key reader."],
+   "used_for": ["resistor_net_1", "resistor_net_2", "resistor_net_3"]
+  },
+  {
+   "id": "smd_resistor",
+   "name": "Small resistor",
+   "kind": "other",
+   "count": 8,
+   "size": {
+    "w": {"v": 2.5, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "with its metal ends"},
+    "d": {"v": 0.95, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "with its metal ends"},
+    "h": {"v": 0.45, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "profile": {
+    "kind": "tiny block between two metal ends",
+    "base": "lower side of the board",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.2,
+    "solids": [
+     {"box": [1.25, 0.95, 0.45], "colour": "#17181b"},
+     {"box": [0.62, 1.0, 0.36], "at": [-0.93, 0, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.62, 1.0, 0.36], "at": [0.93, 0, 0], "colour": "#c9cdd0", "metal": true}
+    ]
+   },
+   "look": {"type": "chip"},
+   "material": "ceramic with tinned ends",
+   "colour": "#17181b",
+   "finish": "tiny, bright ends",
+   "detail": ["Black with white figures (220, 472, 104, 4701)."],
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "straight from below, 3000 px",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "from close by, 2000 px",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["Places in the list; the long side is turned as given."],
+   "used_for": ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8"]
+  },
+  {
+   "id": "smd_capacitor",
+   "name": "Small capacitor",
+   "kind": "other",
+   "count": 15,
+   "size": {
+    "w": {"v": 2.5, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "with its metal ends"},
+    "d": {"v": 0.95, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "with its metal ends"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "profile": {
+    "kind": "tiny block between two metal ends",
+    "base": "lower side of the board",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.2,
+    "solids": [
+     {"box": [1.25, 0.95, 0.8], "colour": "#a08a72"},
+     {"box": [0.62, 1.0, 0.64], "at": [-0.93, 0, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.62, 1.0, 0.64], "at": [0.93, 0, 0], "colour": "#c9cdd0", "metal": true}
+    ]
+   },
+   "look": {"type": "chip"},
+   "material": "ceramic with tinned ends",
+   "colour": "#a08a72",
+   "finish": "tiny, bright ends",
+   "detail": ["Brown grey, no lettering."],
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "straight from below, 3000 px",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "from close by, 2000 px",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["Places in the list; the long side is turned as given."],
+   "used_for": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12", "c13", "c14", "c15"]
+  },
+  {
+   "id": "smd_capacitor_big",
+   "name": "Large capacitor beside the USB socket",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 4.1, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "with its metal ends"},
+    "d": {"v": 1.7, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "with its metal ends"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "profile": {
+    "kind": "tiny block between two metal ends",
+    "base": "lower side of the board",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.2,
+    "solids": [
+     {"box": [2.05, 1.7, 1.6], "colour": "#a5694a"},
+     {"box": [1.02, 1.78, 1.28], "at": [-1.52, 0, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [1.02, 1.78, 1.28], "at": [1.52, 0, 0], "colour": "#c9cdd0", "metal": true}
+    ]
+   },
+   "look": {"type": "chip"},
+   "material": "ceramic with tinned ends",
+   "colour": "#a5694a",
+   "finish": "tiny, bright ends",
+   "detail": ["Red brown, no lettering."],
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "straight from below, 3000 px",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "from close by, 2000 px",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["Places in the list; the long side is turned as given."],
+   "used_for": ["c16"]
+  },
+  {
+   "id": "smd_filter",
+   "name": "Small filter beside the USB socket",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 2.8, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "with its metal ends"},
+    "d": {"v": 1.35, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "with its metal ends"},
+    "h": {"v": 0.9, "c": "est", "src": null, "tol": 0.2, "how": "usual height of this package"}
+   },
+   "profile": {
+    "kind": "tiny block between two metal ends",
+    "base": "lower side of the board",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.2,
+    "solids": [
+     {"box": [1.4, 1.35, 0.9], "colour": "#23262c"},
+     {"box": [0.7, 1.42, 0.72], "at": [-1.04, 0, 0], "colour": "#c9cdd0", "metal": true},
+     {"box": [0.7, 1.42, 0.72], "at": [1.04, 0, 0], "colour": "#c9cdd0", "metal": true}
+    ]
+   },
+   "look": {"type": "chip"},
+   "material": "ceramic with tinned ends",
+   "colour": "#23262c",
+   "finish": "tiny, bright ends",
+   "detail": ["Dark grey, no lettering."],
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "straight from below, 3000 px",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "from close by, 2000 px",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["Places in the list; the long side is turned as given."],
+   "used_for": ["l1"]
+  },
+  {
+   "id": "header_pads",
+   "name": "Ten open solder holes for a plug",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.7, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "2 x 5 holes, pitch 2.54"},
+    "d": {"v": 4.1, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "2 x 5 holes, pitch 2.54"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.03, "how": "flat pads"}
+   },
+   "dims": {
+    "pitch": {"v": 2.54, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.02, "how": "2.536 measured"},
+    "pad_dia": {"v": 1.55, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "nine round pads, the first one square"}
+   },
+   "profile": {
+    "kind": "ten flat metal pads with holes",
+    "base": "lower side of the board",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.1,
+    "solids": [
+     {
+      "xy": [
+       [-4.3, -1.27], [-4.338, -1.029], [-4.449, -0.812], [-4.622, -0.639], [-4.839, -0.528], [-5.08, -0.49], [-5.321, -0.528], [-5.538, -0.639], [-5.711, -0.812],
+       [-5.822, -1.029], [-5.86, -1.27], [-5.822, -1.511], [-5.711, -1.728], [-5.538, -1.901], [-5.321, -2.012], [-5.08, -2.05], [-4.839, -2.012], [-4.622, -1.901],
+       [-4.449, -1.728], [-4.338, -1.511]
+      ],
+      "holes": [
+       [
+        [-4.63, -1.27], [-4.675, -1.075], [-4.799, -0.918], [-4.98, -0.831], [-5.18, -0.831], [-5.361, -0.918], [-5.485, -1.075], [-5.53, -1.27], [-5.485, -1.465],
+        [-5.361, -1.622], [-5.18, -1.709], [-4.98, -1.709], [-4.799, -1.622], [-4.675, -1.465]
+       ]
+      ],
+      "h": 0.05,
+      "colour": "#cfd2d4",
+      "metal": true
+     },
+     {
+      "xy": [
+       [-4.305, 1.995], [-4.32, 2.03], [-4.355, 2.045], [-5.805, 2.045], [-5.84, 2.03], [-5.855, 1.995], [-5.855, 0.545], [-5.84, 0.51], [-5.805, 0.495], [-4.355, 0.495],
+       [-4.32, 0.51], [-4.305, 0.545]
+      ],
+      "holes": [
+       [
+        [-4.63, 1.27], [-4.675, 1.465], [-4.799, 1.622], [-4.98, 1.709], [-5.18, 1.709], [-5.361, 1.622], [-5.485, 1.465], [-5.53, 1.27], [-5.485, 1.075], [-5.361, 0.918],
+        [-5.18, 0.831], [-4.98, 0.831], [-4.799, 0.918], [-4.675, 1.075]
+       ]
+      ],
+      "h": 0.05,
+      "colour": "#cfd2d4",
+      "metal": true
+     },
+     {
+      "xy": [
+       [-1.76, -1.27], [-1.798, -1.029], [-1.909, -0.812], [-2.082, -0.639], [-2.299, -0.528], [-2.54, -0.49], [-2.781, -0.528], [-2.998, -0.639], [-3.171, -0.812],
+       [-3.282, -1.029], [-3.32, -1.27], [-3.282, -1.511], [-3.171, -1.728], [-2.998, -1.901], [-2.781, -2.012], [-2.54, -2.05], [-2.299, -2.012], [-2.082, -1.901],
+       [-1.909, -1.728], [-1.798, -1.511]
+      ],
+      "holes": [
+       [
+        [-2.09, -1.27], [-2.135, -1.075], [-2.259, -0.918], [-2.44, -0.831], [-2.64, -0.831], [-2.821, -0.918], [-2.945, -1.075], [-2.99, -1.27], [-2.945, -1.465],
+        [-2.821, -1.622], [-2.64, -1.709], [-2.44, -1.709], [-2.259, -1.622], [-2.135, -1.465]
+       ]
+      ],
+      "h": 0.05,
+      "colour": "#cfd2d4",
+      "metal": true
+     },
+     {
+      "xy": [
+       [-1.76, 1.27], [-1.798, 1.511], [-1.909, 1.728], [-2.082, 1.901], [-2.299, 2.012], [-2.54, 2.05], [-2.781, 2.012], [-2.998, 1.901], [-3.171, 1.728], [-3.282, 1.511],
+       [-3.32, 1.27], [-3.282, 1.029], [-3.171, 0.812], [-2.998, 0.639], [-2.781, 0.528], [-2.54, 0.49], [-2.299, 0.528], [-2.082, 0.639], [-1.909, 0.812], [-1.798, 1.029]
+      ],
+      "holes": [
+       [
+        [-2.09, 1.27], [-2.135, 1.465], [-2.259, 1.622], [-2.44, 1.709], [-2.64, 1.709], [-2.821, 1.622], [-2.945, 1.465], [-2.99, 1.27], [-2.945, 1.075], [-2.821, 0.918],
+        [-2.64, 0.831], [-2.44, 0.831], [-2.259, 0.918], [-2.135, 1.075]
+       ]
+      ],
+      "h": 0.05,
+      "colour": "#cfd2d4",
+      "metal": true
+     },
+     {
+      "xy": [
+       [0.78, -1.27], [0.742, -1.029], [0.631, -0.812], [0.458, -0.639], [0.241, -0.528], [0.0, -0.49], [-0.241, -0.528], [-0.458, -0.639], [-0.631, -0.812],
+       [-0.742, -1.029], [-0.78, -1.27], [-0.742, -1.511], [-0.631, -1.728], [-0.458, -1.901], [-0.241, -2.012], [-0.0, -2.05], [0.241, -2.012], [0.458, -1.901],
+       [0.631, -1.728], [0.742, -1.511]
+      ],
+      "holes": [
+       [
+        [0.45, -1.27], [0.405, -1.075], [0.281, -0.918], [0.1, -0.831], [-0.1, -0.831], [-0.281, -0.918], [-0.405, -1.075], [-0.45, -1.27], [-0.405, -1.465],
+        [-0.281, -1.622], [-0.1, -1.709], [0.1, -1.709], [0.281, -1.622], [0.405, -1.465]
+       ]
+      ],
+      "h": 0.05,
+      "colour": "#cfd2d4",
+      "metal": true
+     },
+     {
+      "xy": [
+       [0.78, 1.27], [0.742, 1.511], [0.631, 1.728], [0.458, 1.901], [0.241, 2.012], [0.0, 2.05], [-0.241, 2.012], [-0.458, 1.901], [-0.631, 1.728], [-0.742, 1.511],
+       [-0.78, 1.27], [-0.742, 1.029], [-0.631, 0.812], [-0.458, 0.639], [-0.241, 0.528], [-0.0, 0.49], [0.241, 0.528], [0.458, 0.639], [0.631, 0.812], [0.742, 1.029]
+      ],
+      "holes": [
+       [
+        [0.45, 1.27], [0.405, 1.465], [0.281, 1.622], [0.1, 1.709], [-0.1, 1.709], [-0.281, 1.622], [-0.405, 1.465], [-0.45, 1.27], [-0.405, 1.075], [-0.281, 0.918],
+        [-0.1, 0.831], [0.1, 0.831], [0.281, 0.918], [0.405, 1.075]
+       ]
+      ],
+      "h": 0.05,
+      "colour": "#cfd2d4",
+      "metal": true
+     },
+     {
+      "xy": [
+       [3.32, -1.27], [3.282, -1.029], [3.171, -0.812], [2.998, -0.639], [2.781, -0.528], [2.54, -0.49], [2.299, -0.528], [2.082, -0.639], [1.909, -0.812], [1.798, -1.029],
+       [1.76, -1.27], [1.798, -1.511], [1.909, -1.728], [2.082, -1.901], [2.299, -2.012], [2.54, -2.05], [2.781, -2.012], [2.998, -1.901], [3.171, -1.728], [3.282, -1.511]
+      ],
+      "holes": [
+       [
+        [2.99, -1.27], [2.945, -1.075], [2.821, -0.918], [2.64, -0.831], [2.44, -0.831], [2.259, -0.918], [2.135, -1.075], [2.09, -1.27], [2.135, -1.465], [2.259, -1.622],
+        [2.44, -1.709], [2.64, -1.709], [2.821, -1.622], [2.945, -1.465]
+       ]
+      ],
+      "h": 0.05,
+      "colour": "#cfd2d4",
+      "metal": true
+     },
+     {
+      "xy": [
+       [3.32, 1.27], [3.282, 1.511], [3.171, 1.728], [2.998, 1.901], [2.781, 2.012], [2.54, 2.05], [2.299, 2.012], [2.082, 1.901], [1.909, 1.728], [1.798, 1.511],
+       [1.76, 1.27], [1.798, 1.029], [1.909, 0.812], [2.082, 0.639], [2.299, 0.528], [2.54, 0.49], [2.781, 0.528], [2.998, 0.639], [3.171, 0.812], [3.282, 1.029]
+      ],
+      "holes": [
+       [
+        [2.99, 1.27], [2.945, 1.465], [2.821, 1.622], [2.64, 1.709], [2.44, 1.709], [2.259, 1.622], [2.135, 1.465], [2.09, 1.27], [2.135, 1.075], [2.259, 0.918],
+        [2.44, 0.831], [2.64, 0.831], [2.821, 0.918], [2.945, 1.075]
+       ]
+      ],
+      "h": 0.05,
+      "colour": "#cfd2d4",
+      "metal": true
+     },
+     {
+      "xy": [
+       [5.86, -1.27], [5.822, -1.029], [5.711, -0.812], [5.538, -0.639], [5.321, -0.528], [5.08, -0.49], [4.839, -0.528], [4.622, -0.639], [4.449, -0.812], [4.338, -1.029],
+       [4.3, -1.27], [4.338, -1.511], [4.449, -1.728], [4.622, -1.901], [4.839, -2.012], [5.08, -2.05], [5.321, -2.012], [5.538, -1.901], [5.711, -1.728], [5.822, -1.511]
+      ],
+      "holes": [
+       [
+        [5.53, -1.27], [5.485, -1.075], [5.361, -0.918], [5.18, -0.831], [4.98, -0.831], [4.799, -0.918], [4.675, -1.075], [4.63, -1.27], [4.675, -1.465], [4.799, -1.622],
+        [4.98, -1.709], [5.18, -1.709], [5.361, -1.622], [5.485, -1.465]
+       ]
+      ],
+      "h": 0.05,
+      "colour": "#cfd2d4",
+      "metal": true
+     },
+     {
+      "xy": [
+       [5.86, 1.27], [5.822, 1.511], [5.711, 1.728], [5.538, 1.901], [5.321, 2.012], [5.08, 2.05], [4.839, 2.012], [4.622, 1.901], [4.449, 1.728], [4.338, 1.511],
+       [4.3, 1.27], [4.338, 1.029], [4.449, 0.812], [4.622, 0.639], [4.839, 0.528], [5.08, 0.49], [5.321, 0.528], [5.538, 0.639], [5.711, 0.812], [5.822, 1.029]
+      ],
+      "holes": [
+       [
+        [5.53, 1.27], [5.485, 1.465], [5.361, 1.622], [5.18, 1.709], [4.98, 1.709], [4.799, 1.622], [4.675, 1.465], [4.63, 1.27], [4.675, 1.075], [4.799, 0.918],
+        [4.98, 0.831], [5.18, 0.831], [5.361, 0.918], [5.485, 1.075]
+       ]
+      ],
+      "h": 0.05,
+      "colour": "#cfd2d4",
+      "metal": true
+     }
+    ]
+   },
+   "look": {"type": "pads"},
+   "material": "tinned copper",
+   "colour": "#cfd2d4",
+   "finish": "bright rings",
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "straight from below",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "INSIDE",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906",
+     "shows": "from close by",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    }
+   ],
+   "build": ["Turn it by 45 degrees beside the main chip; no plug is fitted."],
+   "used_for": ["header_pads"]
+  },
+  {
+   "id": "usb_solder",
+   "name": "Solder points of the USB socket",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 15.5, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.2, "how": "over the two big points"},
+    "d": {"v": 7.2, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.2, "how": "over all six points"},
+    "h": {"v": 0.9, "c": "est", "src": null, "tol": 0.4, "how": "solder hills"}
+   },
+   "dims": {
+    "shell_points_dia": {"v": 3.5, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.15, "how": "two big points, 12.03 apart"},
+    "pin_points_dia": {"v": 1.55, "c": "photo", "src": "UNDER+UNDERW", "tol": 0.1, "how": "four small points, 2.51 x 2.04 apart"}
+   },
+   "profile": {
+    "kind": "two big and four small solder hills",
+    "base": "lower side of the board; the middle lies between the two big points",
+    "c": "photo",
+    "src": "UNDERW",
+    "tol": 0.15,
+    "solids": [
+     {"rz": [[0, 0], [1.75, 0], [1.3, 0.35], [0.7, 0.9], [0, 1.1]], "at": [-6.0, 0, 0], "colour": "#c9cdd0", "metal": true},
+     {"rz": [[0, 0], [1.75, 0], [1.3, 0.35], [0.7, 0.9], [0, 1.1]], "at": [6.0, 0, 0], "colour": "#c9cdd0", "metal": true},
+     {"rz": [[0, 0], [0.78, 0], [0.55, 0.4], [0, 0.6]], "at": [-1.255, -2.7, 0], "colour": "#c9cdd0", "metal": true},
+     {"rz": [[0, 0], [0.78, 0], [0.55, 0.4], [0, 0.6]], "at": [-1.255, -4.74, 0], "colour": "#c9cdd0", "metal": true},
+     {"rz": [[0, 0], [0.78, 0], [0.55, 0.4], [0, 0.6]], "at": [1.255, -2.7, 0], "colour": "#c9cdd0", "metal": true},
+     {"rz": [[0, 0], [0.78, 0], [0.55, 0.4], [0, 0.6]], "at": [1.255, -4.74, 0], "colour": "#c9cdd0", "metal": true}
+    ]
+   },
+   "look": {"type": "solder"},
+   "material": "solder",
+   "colour": "#c9cdd0",
+   "finish": "bright cones",
+   "references": [
+    {
+     "source": "UNDERW",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg",
+     "shows": "straight from below",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_white.htm"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg",
+     "shows": "the same on the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    }
+   ],
+   "build": ["Two cones of 3.5 mm and four of 1.55 mm on the USB tab."],
+   "used_for": ["usb_solder"]
+  },
+  {
+   "id": "usb_cable",
+   "name": "USB cable that comes with the unit",
+   "kind": "cable",
+   "count": 1,
+   "size": {"dia": {"v": 4.5, "c": "est", "src": null, "tol": 1.0, "how": "usual cable of this kind; the picture was not measured"}},
+   "profile": {
+    "kind": "lead from a right-angle plug",
+    "base": "middle of the cable",
+    "c": "est",
+    "src": "CABLE",
+    "tol": 5,
+    "path": [[0, 0, 2.3], [0, -60, 2.3], [40, -140, 2.3], [140, -160, 2.3], [230, -120, 2.3], [250, -20, 2.3]],
+    "dia": 4.5
+   },
+   "look": {"type": "cable"},
+   "material": "black rubber",
+   "colour": "#17181b",
+   "finish": "matt",
+   "detail": ["Black, right-angle type B plug, two thick ferrite sleeves, straight type A plug."],
+   "references": [
+    {
+     "source": "CABLE",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064758.jpg",
+     "shows": "cable beside the black unit",
+     "found_on": "https://www.thomann.de/be/dj_techtools_midi_fighter_spectra_black.htm"
+    },
+    {
+     "source": "TRIO",
+     "url": "https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-gold-silver-black-side.jpg?v=1747151906",
+     "shows": "units with the socket free",
+     "found_on": "https://store.djtechtools.com/products/midi-fighter-spectra"
+    }
+   ],
+   "build": ["Loose piece in the box; leave it off in the normal view."],
+   "unknown": ["length and thickness"],
+   "used_for": ["usb_cable"]
+  }
+ ]
+}

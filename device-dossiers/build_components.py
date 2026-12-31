@@ -37,8 +37,8 @@ def editable(c):
         legend.append(P('sublabel', 'Second-function legend (printed below)', 'text', c['sublabel'] + (f" ({c['sublabel_tag']})" if c.get('sublabel_tag') else '')))
     if t in ('button', 'performance_pad') and 'w' in c:
         pad = t == 'performance_pad'
-        E += [P('w', 'Width', 'length', c['w'], 'mm', 6, 60, 0.1), P('d', 'Depth', 'length', c['d'], 'mm', 4, 60, 0.1),
-              P('h', 'Height above panel', 'length', c.get('h'), 'mm', 0.5, 8, 0.1),
+        E += [P('w', 'Width', 'length', c['w'], 'mm', 6, 60, 0.1), P('d', 'Depth', 'length', c.get('d', c.get('hgt')), 'mm', 4, 60, 0.1),  # a key on an end wall: width by height
+              P('h', 'Height above panel', 'length', c.get('h', None if 'd' in c else c.get('protrude')), 'mm', 0.5, 8, 0.1),
               P('corner_radius', 'Corner radius', 'length', c.get('corner_r', 1.1 if pad else 1.0), 'mm', 0, 6, 0.1, note=None if 'corner_r' in c else 'estimate'),
               P('lighting', 'Lighting', 'choice', 'RGB' if pad else ('single colour' if col else 'none'), options=['none', 'single colour', 'RGB']),
               P('color', 'Lit colour (as photographed)', 'color', col)]

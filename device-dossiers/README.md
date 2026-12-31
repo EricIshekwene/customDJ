@@ -33,6 +33,12 @@ controllers first, then the club booth, all-in-ones, more controllers, battle ge
 controllers, then the rest by family. Units that share a parent's chassis are marked "variant" and only need the
 differences measured. `METHOD.md` is the step-by-step method each device follows.
 
+## Packets: measured, waiting for a model
+
+`packets/` holds devices that are fully measured but not built yet: every different physical piece with sizes and side
+outline, the place of each piece, and an online picture for each. Start with `packets/README.md`; `packets/INDEX.md` lists
+them. `roadmap/FUTURE-DEVICES.md` lists 434 devices that are not on the roadmap yet, and the 15 to do first.
+
 ## One engine for every model
 
 `engine/` builds the 3D model of any device from its `dossier.json`: body, every top control, face I/O and printed

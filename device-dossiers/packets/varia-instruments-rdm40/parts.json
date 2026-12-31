@@ -1,0 +1,2301 @@
+{
+ "schema": "parts/2.0",
+ "id": "varia-instruments-rdm40",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "tray",
+   "name": "Tray: bottom and both end cheeks from one sheet",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 343.54, "c": "photo", "src": "B06+MF+B01+B02", "tol": 0.6, "how": "outer faces of the cheeks; published 345"},
+    "d": {
+     "v": 353.3,
+     "c": "photo",
+     "src": "B09+MS+B08",
+     "tol": 0.6,
+     "how": "sheet case without sockets; the published 360 includes the RCA sockets at the rear and the headphone socket in front"
+    },
+    "h": {"v": 183.67, "c": "photo", "src": "B09+MS", "tol": 0.5, "how": "without feet"}
+   },
+   "dims": {
+    "sheet_t": {"v": 1.75, "c": "photo", "src": "B06+B12", "tol": 0.2, "how": "edge of the cheeks seen from above, with paint"},
+    "lower_corner_r": {"v": 3.0, "c": "photo", "src": "B02+B07", "tol": 0.5, "how": "bend between bottom and cheeks, outside"},
+    "rear_height": {"v": 163.66, "c": "photo", "src": "B09+MS", "tol": 0.4},
+    "front_height": {"v": 62.09, "c": "photo", "src": "B09+MS", "tol": 0.4},
+    "roof_rise_deg": {"v": 15.35, "c": "photo", "src": "B09+MS", "tol": 0.3, "how": "upper edge of the cheeks above the roof"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-171.77, 200], [-171.77, 3.0], [-171.668, 2.224], [-171.368, 1.5], [-170.891, 0.879], [-170.27, 0.402], [-169.546, 0.102], [-168.77, 0.0], [168.77, 0.0],
+       [169.546, 0.102], [170.27, 0.402], [170.891, 0.879], [171.368, 1.5], [171.668, 2.224], [171.77, 3.0], [171.77, 200], [170.02, 200], [170.02, 3.0], [169.977, 2.676],
+       [169.853, 2.375], [169.654, 2.116], [169.395, 1.917], [169.094, 1.793], [168.77, 1.75], [-168.77, 1.75], [-169.094, 1.793], [-169.395, 1.917], [-169.654, 2.116],
+       [-169.853, 2.375], [-169.977, 2.676], [-170.02, 3.0], [-170.02, 200]
+      ],
+      "d": 353.3,
+      "within": {"side": [[-176.65, 0], [-176.65, 163.66], [-103.12, 183.67], [-64.33, 99.28], [176.65, 62.09], [176.65, 0]], "w": 343.54}
+     }
+    ],
+    "base": "underside of the tray",
+    "c": "photo",
+    "src": "B09+MS+B06",
+    "tol": 0.4
+   },
+   "look": {"type": "chassis"},
+   "material": "sheet metal",
+   "colour": "#17171a",
+   "finish": "satin black powder paint, finer than on the walls between the cheeks",
+   "detail": [
+    "U-shaped tray: the bottom and both cheeks are one sheet with a round bend at the two lower corners.",
+    "The cheeks stand 1.4 to 2.3 mm proud of the panels, the front wall and the roof, so a black rim frames every face.",
+    "Four countersunk screws in each cheek."
+   ],
+   "references": [
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/09_Varia-Instruments_RDM40.jpg",
+     "shows": "right cheek, straight",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MS",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Side.jpg",
+     "shows": "left cheek, straight",
+     "found_on": "https://www.varia-instruments.com/"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/07_Varia-Instruments_RDM40.jpg",
+     "shows": "rear edges of both cheeks and the round lower corners",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B28",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/28_Varia-Instruments_RDM40.jpg",
+     "shows": "cheek from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Extrude the U outline along y, keep the part inside the side outline."],
+   "unknown": ["underside: no picture shows it", "metal of the sheet"],
+   "used_for": ["tray"]
+  },
+  {
+   "id": "front_wall",
+   "name": "Front wall",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 339.04, "c": "photo", "src": "B02", "tol": 0.5, "how": "between the cheeks with a dark gap on both sides"},
+    "hgt": {"v": 57.0, "c": "photo", "src": "B02", "tol": 1.0, "how": "from the gap above the tray to the ribbed strip"},
+    "h": {"v": 1.75, "c": "est", "src": null, "tol": 0.4, "how": "same sheet as the tray"}
+   },
+   "dims": {
+    "set_back": {"v": 1.5, "c": "photo", "src": "MF+B02", "tol": 0.5, "how": "behind the front edges of the cheeks"},
+    "hole_dia": {"v": 9.5, "c": "est", "src": null, "tol": 0.5, "how": "hidden under the nut"}
+   },
+   "look": {"type": "panel"},
+   "material": "sheet metal",
+   "colour": "#1a1a1c",
+   "finish": "black powder paint with a coarse orange peel, grain about 1 mm",
+   "references": [
+    {
+     "source": "B02",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/02_Varia-Instruments_RDM40.jpg",
+     "shows": "straight view",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MF",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Front.jpg",
+     "shows": "straight view, maker",
+     "found_on": "https://www.varia-instruments.com/"
+    },
+    {
+     "source": "B27",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/27_Varia-Instruments_RDM40.jpg",
+     "shows": "surface from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Flat sheet between the cheeks, coarse bump."],
+   "unknown": ["how it is fixed"],
+   "used_for": ["front_wall"]
+  },
+  {
+   "id": "roof",
+   "name": "Roof and upper rear wall, one bent sheet",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 339.44, "c": "photo", "src": "B07+MR", "tol": 0.5, "how": "between the cheeks"},
+    "d": {"v": 73.53, "c": "photo", "src": "B09", "tol": 1.0},
+    "h": {"v": 118.17, "c": "photo", "src": "MR", "tol": 1.0, "how": "lower edge above the sockets to the front edge of the roof"}
+   },
+   "dims": {
+    "sheet_t": {"v": 1.75, "c": "est", "src": null, "tol": 0.4, "how": "same sheet as the tray"},
+    "lower_edge_above_bottom": {"v": 65.5, "c": "photo", "src": "MR+B07", "tol": 0.8, "how": "folded inward over the socket plate"},
+    "set_back": {"v": 1.5, "c": "photo", "src": "MIR", "tol": 0.5, "how": "below and in front of the edges of the cheeks"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"side": [[-35.265, 0], [-35.265, 96.56], [36.265, 116.57], [36.265, 114.77], [-33.465, 94.76], [-33.465, 0]], "w": 339.44}],
+    "base": "lower edge of the rear wall",
+    "c": "photo",
+    "src": "B09+MR",
+    "tol": 0.8
+   },
+   "look": {"type": "panel"},
+   "material": "sheet metal",
+   "colour": "#141416",
+   "finish": "black powder paint with a coarse orange peel",
+   "references": [
+    {
+     "source": "MIR",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_IsometricRear.jpg",
+     "shows": "roof and rear wall",
+     "found_on": "https://www.varia-instruments.com/"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/07_Varia-Instruments_RDM40.jpg",
+     "shows": "rear wall, straight",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MR",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg",
+     "shows": "rear wall, straight",
+     "found_on": "https://www.varia-instruments.com/"
+    }
+   ],
+   "build": ["Bent sheet, 1.5 mm inside the cheeks' edges."],
+   "unknown": ["fixing"],
+   "used_for": ["roof"]
+  },
+  {
+   "id": "lower_faceplate",
+   "name": "Lower faceplate with print (top cover of the sloping part)",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 339.44, "c": "photo", "src": "B06+B11", "tol": 0.5, "how": "between the cheeks"},
+    "d": {"v": 226.02, "c": "photo", "src": "B06+B11", "tol": 0.8, "how": "in plan, between the two ribbed strips"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "edge not seen"}
+   },
+   "dims": {"length_along_the_slope": {"v": 228.57, "c": "photo", "src": "B06+B11", "tol": 0.8}, "corner_r": 0.3},
+   "look": {"type": "plate"},
+   "material": "aluminium",
+   "colour": "#cfd0d1",
+   "finish": "light grey, matt, very fine grain; black print",
+   "printed": "see top.prints in dossier.json",
+   "references": [
+    {
+     "source": "B06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/06_Varia-Instruments_RDM40.jpg",
+     "shows": "straight from above",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/11_Varia-Instruments_RDM40.jpg",
+     "shows": "from above, close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {"source": "MF", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Front.jpg", "shows": "maker", "found_on": "https://www.varia-instruments.com/"}
+   ],
+   "build": ["Plate on the slope, holes for shafts, keys and lights."],
+   "used_for": ["lower_faceplate"]
+  },
+  {
+   "id": "upper_faceplate",
+   "name": "Upper faceplate with print",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 339.44, "c": "photo", "src": "B12+B06", "tol": 0.5, "how": "between the cheeks"},
+    "d": {"v": 75.52, "c": "photo", "src": "B12+B17", "tol": 0.8, "how": "measured along the face, between the two ribbed strips"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "edge not seen"}
+   },
+   "look": {"type": "plate"},
+   "material": "aluminium",
+   "colour": "#cfd0d1",
+   "finish": "same as the lower one",
+   "printed": "see top.prints (on: upper) in dossier.json",
+   "references": [
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/12_Varia-Instruments_RDM40.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B17",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/17_Varia-Instruments_RDM40.jpg",
+     "shows": "angled, lit",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MF",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Front.jpg",
+     "shows": "straight from the front",
+     "found_on": "https://www.varia-instruments.com/"
+    }
+   ],
+   "build": ["Plate on the steep face."],
+   "used_for": ["upper_faceplate"]
+  },
+  {
+   "id": "strip_top",
+   "name": "Ribbed strip above the upper panel",
+   "kind": "strip",
+   "count": 1,
+   "size": {
+    "w": {"v": 339.44, "c": "photo", "src": "B06+B12", "tol": 0.5, "how": "full width between the cheeks"},
+    "d": {"v": 8.3, "c": "photo", "src": "B06+B12", "tol": 0.6},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "its upper face lies level with the panels"}
+   },
+   "dims": {"ribs": 8, "rib_pitch": {"v": 1.04, "c": "photo", "src": "B12+B28", "tol": 0.2, "how": "fine ribs along the whole length"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "side": [
+       [-4.15, 0], [-4.046, 1.1], [-3.839, 1.6], [-3.424, 1.6], [-3.216, 1.1], [-3.009, 1.1], [-2.801, 1.6], [-2.386, 1.6], [-2.179, 1.1], [-1.971, 1.1], [-1.764, 1.6],
+       [-1.349, 1.6], [-1.141, 1.1], [-0.934, 1.1], [-0.726, 1.6], [-0.311, 1.6], [-0.104, 1.1], [0.104, 1.1], [0.311, 1.6], [0.726, 1.6], [0.934, 1.1], [1.141, 1.1],
+       [1.349, 1.6], [1.764, 1.6], [1.971, 1.1], [2.179, 1.1], [2.386, 1.6], [2.801, 1.6], [3.009, 1.1], [3.216, 1.1], [3.424, 1.6], [3.839, 1.6], [4.046, 1.1], [4.15, 0]
+      ],
+      "w": 339.44
+     }
+    ],
+    "base": "seat",
+    "c": "photo",
+    "src": "B12+B28",
+    "tol": 0.4
+   },
+   "look": {"type": "strip"},
+   "material": "aluminium extrusion",
+   "colour": "#c4c5c7",
+   "finish": "natural matt metal with fine ribs along x",
+   "references": [
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/12_Varia-Instruments_RDM40.jpg",
+     "shows": "upper edge",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B28",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/28_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MI",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_IsometricFront.jpg",
+     "shows": "left end",
+     "found_on": "https://www.varia-instruments.com/"
+    }
+   ],
+   "build": ["Pull the ribbed outline along x."],
+   "used_for": ["strip_top"]
+  },
+  {
+   "id": "strip_corner",
+   "name": "Ribbed strip in the corner between both panels",
+   "kind": "strip",
+   "count": 1,
+   "size": {
+    "w": {"v": 339.44, "c": "photo", "src": "B06+B12", "tol": 0.5, "how": "full width between the cheeks"},
+    "d": {"v": 7.5, "c": "photo", "src": "B06+B12", "tol": 0.6},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "its upper face lies level with the panels"}
+   },
+   "dims": {"ribs": 7, "rib_pitch": {"v": 1.07, "c": "photo", "src": "B12+B28", "tol": 0.2, "how": "fine ribs along the whole length"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "side": [
+       [-3.75, 0], [-3.643, 1.1], [-3.429, 1.6], [-3.0, 1.6], [-2.786, 1.1], [-2.571, 1.1], [-2.357, 1.6], [-1.929, 1.6], [-1.714, 1.1], [-1.5, 1.1], [-1.286, 1.6],
+       [-0.857, 1.6], [-0.643, 1.1], [-0.429, 1.1], [-0.214, 1.6], [0.214, 1.6], [0.429, 1.1], [0.643, 1.1], [0.857, 1.6], [1.286, 1.6], [1.5, 1.1], [1.714, 1.1],
+       [1.929, 1.6], [2.357, 1.6], [2.571, 1.1], [2.786, 1.1], [3.0, 1.6], [3.429, 1.6], [3.643, 1.1], [3.75, 0]
+      ],
+      "w": 339.44
+     }
+    ],
+    "base": "seat",
+    "c": "photo",
+    "src": "B12+B28",
+    "tol": 0.4
+   },
+   "look": {"type": "strip"},
+   "material": "aluminium extrusion",
+   "colour": "#c4c5c7",
+   "finish": "natural matt metal with fine ribs along x",
+   "references": [
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/12_Varia-Instruments_RDM40.jpg",
+     "shows": "corner",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B29",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/29_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MI",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_IsometricFront.jpg",
+     "shows": "corner",
+     "found_on": "https://www.varia-instruments.com/"
+    }
+   ],
+   "build": ["Pull the ribbed outline along x."],
+   "used_for": ["strip_corner"]
+  },
+  {
+   "id": "strip_front",
+   "name": "Ribbed strip at the front edge",
+   "kind": "strip",
+   "count": 1,
+   "size": {
+    "w": {"v": 339.44, "c": "photo", "src": "B06+B12", "tol": 0.5, "how": "full width between the cheeks"},
+    "d": {"v": 8.2, "c": "photo", "src": "B06+B12", "tol": 0.6},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "its upper face lies level with the panels"}
+   },
+   "dims": {"ribs": 8, "rib_pitch": {"v": 1.02, "c": "photo", "src": "B12+B28", "tol": 0.2, "how": "fine ribs along the whole length"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "side": [
+       [-4.1, 0], [-3.997, 1.1], [-3.792, 1.6], [-3.382, 1.6], [-3.177, 1.1], [-2.972, 1.1], [-2.767, 1.6], [-2.357, 1.6], [-2.152, 1.1], [-1.947, 1.1], [-1.742, 1.6],
+       [-1.333, 1.6], [-1.127, 1.1], [-0.922, 1.1], [-0.718, 1.6], [-0.307, 1.6], [-0.102, 1.1], [0.102, 1.1], [0.307, 1.6], [0.717, 1.6], [0.922, 1.1], [1.128, 1.1],
+       [1.333, 1.6], [1.743, 1.6], [1.948, 1.1], [2.152, 1.1], [2.357, 1.6], [2.767, 1.6], [2.972, 1.1], [3.177, 1.1], [3.382, 1.6], [3.792, 1.6], [3.997, 1.1], [4.1, 0]
+      ],
+      "w": 339.44
+     }
+    ],
+    "base": "seat",
+    "c": "photo",
+    "src": "B12+B28",
+    "tol": 0.4
+   },
+   "look": {"type": "strip"},
+   "material": "aluminium extrusion",
+   "colour": "#c4c5c7",
+   "finish": "natural matt metal with fine ribs along x",
+   "references": [
+    {
+     "source": "B06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/06_Varia-Instruments_RDM40.jpg",
+     "shows": "front edge",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B02",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/02_Varia-Instruments_RDM40.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MF",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Front.jpg",
+     "shows": "front edge",
+     "found_on": "https://www.varia-instruments.com/"
+    }
+   ],
+   "build": ["Pull the ribbed outline along x."],
+   "used_for": ["strip_front"]
+  },
+  {
+   "id": "socket_plate",
+   "name": "Rear socket plate",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 331.0, "c": "photo", "src": "MR+B07", "tol": 1.0, "how": "bright brushed field between the dark side walls of the recess"},
+    "hgt": {"v": 62.0, "c": "photo", "src": "MR+B07", "tol": 1.5},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "edge not seen"}
+   },
+   "dims": {"recess": {"v": 14.0, "c": "photo", "src": "MR+MIR", "tol": 0.8, "how": "behind the rear edges of the cheeks"}},
+   "look": {"type": "panel"},
+   "material": "sheet metal",
+   "colour": "#b9b8b5",
+   "finish": "brushed along x, no print",
+   "references": [
+    {"source": "MR", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg", "shows": "straight", "found_on": "https://www.varia-instruments.com/"},
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/07_Varia-Instruments_RDM40.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/13_Varia-Instruments_RDM40.jpg",
+     "shows": "right half",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/14_Varia-Instruments_RDM40.jpg",
+     "shows": "left half",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Flat sheet 14 mm inside the case with all socket holes.", "Brushing along x."],
+   "used_for": ["socket_plate"]
+  },
+  {
+   "id": "label_strip",
+   "name": "Printed strip below the sockets",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 336.04, "c": "photo", "src": "B07+MR", "tol": 1.5},
+    "d": {"v": 10.0, "c": "photo", "src": "B13+B14", "tol": 1.5, "how": "on the bottom, in front of the socket plate"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "thin strip"}
+   },
+   "look": {"type": "label"},
+   "material": "aluminium",
+   "colour": "#cfd0d1",
+   "finish": "same as the faceplates, black print",
+   "printed": "MAINS AC, REC OUT, L HOUSE R, BOOTH, RETURN, SEND, MIC, LN 4, LN 3, PH 3, LN 2, PH 2, LN 1, PH 1 with ground signs",
+   "references": [
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/13_Varia-Instruments_RDM40.jpg",
+     "shows": "right half",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/14_Varia-Instruments_RDM40.jpg",
+     "shows": "left half",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MR",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg",
+     "shows": "whole strip at a low angle",
+     "found_on": "https://www.varia-instruments.com/"
+    }
+   ],
+   "build": ["Flat strip lying on the bottom of the recess."],
+   "used_for": ["label_strip"]
+  },
+  {
+   "id": "type_plate",
+   "name": "Type plate",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 97.3, "c": "photo", "src": "MR+B15", "tol": 0.6},
+    "hgt": {"v": 79.0, "c": "photo", "src": "MR+B15", "tol": 0.6},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "plate with screws at its corners"}
+   },
+   "dims": {"corner_r": {"v": 4.0, "c": "photo", "src": "B15+MR", "tol": 0.6}},
+   "profile": {"kind": "inset", "inset": [[0, 0], [0, 1.5]], "w": 97.3, "d": 79.0, "r": 4.0, "base": "rear wall", "c": "photo", "src": "MR+B15", "tol": 0.5},
+   "look": {"type": "label"},
+   "material": "aluminium",
+   "colour": "#dcdddd",
+   "finish": "matt light grey, black print",
+   "printed": "name field (brand zone), MODEL RDM40, REVISION A, SERIAL Nº, VOLTAGE V, AMPS mA, CYCLE Hz, CE, bin sign, HANDCRAFTED IN SWITZERLAND",
+   "references": [
+    {
+     "source": "B15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/15_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {"source": "MR", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg", "shows": "straight", "found_on": "https://www.varia-instruments.com/"},
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/07_Varia-Instruments_RDM40.jpg",
+     "shows": "straight, other unit",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Rounded plate on the rear wall, four cap screws."],
+   "used_for": ["type_plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 15.0, "c": "est", "src": null, "tol": 5, "how": "only a dark gap and its lower edge are seen"},
+    "h": {"v": 3.9, "c": "photo", "src": "MS+B09", "tol": 0.6, "how": "gap between the desk and the underside of the case"}
+   },
+   "look": {"type": "foot"},
+   "material": "black rubber",
+   "colour": "#1c1c1e",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "MS",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Side.jpg",
+     "shows": "gap under the case",
+     "found_on": "https://www.varia-instruments.com/"
+    },
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/09_Varia-Instruments_RDM40.jpg",
+     "shows": "gap under the case",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Low disc."],
+   "unknown": ["form, size and place: no picture from below"],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "screw_side",
+   "name": "Countersunk screw of the cheeks, cross recess",
+   "kind": "screw",
+   "count": 8,
+   "size": {
+    "dia": {"v": 6.1, "c": "photo", "src": "B28+B09", "tol": 0.4, "how": "head"},
+    "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.2, "how": "std:screw_countersunk_phillips_iso7046"}
+   },
+   "dims": {"recess_w": {"v": 3.4, "c": "photo", "src": "B28+B09", "tol": 0.4}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[1.6, 0], [2.95, 1.5], [3.05, 1.6], [3.05, 1.8]]},
+     {"pts": [[-1.7, 1.82], [1.7, 1.82], [0.765, 0.4], [-0.765, 0.4]], "d": 0.8, "turn": 0, "cut": true},
+     {"pts": [[-1.7, 1.82], [1.7, 1.82], [0.765, 0.4], [-0.765, 0.4]], "d": 0.8, "turn": 90, "cut": true}
+    ],
+    "base": "lower end of the cone",
+    "c": "photo",
+    "src": "B28",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#2a2a2c",
+   "finish": "black, satin",
+   "references": [
+    {
+     "source": "B28",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/28_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B09",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/09_Varia-Instruments_RDM40.jpg",
+     "shows": "all four of the right cheek",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MS",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Side.jpg",
+     "shows": "all four of the left cheek",
+     "found_on": "https://www.varia-instruments.com/"
+    }
+   ],
+   "build": ["Cone with a cross recess, flush with the cheek."],
+   "standard_part": "screw_countersunk_phillips_iso7046",
+   "used_for": ["left_screw_1", "left_screw_2", "left_screw_3", "left_screw_4", "right_screw_1", "right_screw_2", "right_screw_3", "right_screw_4"]
+  },
+  {
+   "id": "screw_cap",
+   "name": "Socket head cap screw, hexagon recess, black",
+   "kind": "screw",
+   "count": 15,
+   "size": {
+    "dia": {"v": 5.5, "c": "photo", "src": "MR+B15", "tol": 0.3, "how": "type plate, socket plate and XLR sockets"},
+    "h": {"v": 3.0, "c": "photo", "src": "MR+B14", "tol": 0.4, "how": "std:screw_socket_cap_iso4762, M3"}
+   },
+   "dims": {"recess_af": {"v": 2.5, "c": "est", "src": null, "tol": 0.1, "how": "M3 cap screw"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.75, 0], [2.75, 2.7], [2.45, 3.0], [0, 3.0]]},
+     {"xy": [[0.722, -1.25], [1.443, -0.0], [0.722, 1.25], [-0.722, 1.25], [-1.443, 0.0], [-0.722, -1.25]], "h": 1.55, "at": [0, 0, 1.5], "cut": true}
+    ],
+    "base": "under the head",
+    "c": "photo",
+    "src": "MR+B15",
+    "tol": 0.3
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black oxide",
+   "colour": "#2b2b2d",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "B15",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/15_Varia-Instruments_RDM40.jpg",
+     "shows": "corners of the type plate",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/14_Varia-Instruments_RDM40.jpg",
+     "shows": "beside the mains inlet and the XLR sockets",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {"source": "MR", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg", "shows": "all", "found_on": "https://www.varia-instruments.com/"}
+   ],
+   "build": ["Cylinder with a small bevel and a hexagon recess."],
+   "standard_part": "screw_socket_cap_iso4762",
+   "used_for": [
+    "type_plate_screw_1",
+    "type_plate_screw_2",
+    "type_plate_screw_3",
+    "type_plate_screw_4",
+    "socket_plate_screw_1",
+    "socket_plate_screw_2",
+    "socket_plate_screw_3",
+    "mains_screw_1",
+    "mains_screw_2",
+    "rear.house_l.screw_1",
+    "rear.house_l.screw_2",
+    "rear.house_r.screw_1",
+    "rear.house_r.screw_2",
+    "rear.mic.screw_1",
+    "rear.mic.screw_2"
+   ]
+  },
+  {
+   "id": "knob_s_skirt",
+   "name": "Small knob: aluminium skirt with a black triangle",
+   "kind": "knob",
+   "count": 26,
+   "size": {
+    "dia": {"v": 24.02, "c": "photo", "src": "B11+B06+MF", "tol": 0.2, "how": "outer rim"},
+    "h": {"v": 4.87, "c": "photo", "src": "B30+B31", "tol": 0.3, "how": "rim to the foot of the cap"}
+   },
+   "dims": {
+    "rim_h": {"v": 1.31, "c": "photo", "src": "B30+B31", "tol": 0.3, "how": "upper edge of the rim above the panel"},
+    "rim_t": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "thin spun sheet"},
+    "opening_dia": {"v": 7.0, "c": "est", "src": null, "tol": 1.0, "how": "hole for the shaft, hidden"},
+    "triangle_len": {"v": 3.4, "c": "photo", "src": "B11", "tol": 0.4, "how": "black, point outward"},
+    "triangle_w": {"v": 4.0, "c": "photo", "src": "B11", "tol": 0.4}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[3.0, 0.3], [12.01, 0.3], [12.01, 1.31], [10.34, 2.38], [7.83, 4.87], [3.0, 4.87]],
+    "base": "face of the panel",
+    "c": "photo",
+    "src": "B30+B31+B11",
+    "tol": 0.4
+   },
+   "look": {"type": "knob", "style": "alu skirt", "body_color": "#d3d4d6", "cap_color": "#141416"},
+   "material": "aluminium, spun or turned",
+   "colour": "#d3d4d6",
+   "finish": "fine turned rings, a sunburst of light",
+   "detail": ["Used for GAIN, SEND, MID, BASS, TREBLE of the four channels, HOUSE, BOOTH, REC, RETURN, PFL MIX, PHONES.", "Flat outer band, then a slope up to the black cap."],
+   "printed": "black triangle, point outward, at the pointer place",
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "B11+B06", "tol": 3, "how": "first to last line of the printed scale"}},
+   "references": [
+    {
+     "source": "B24",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/24_Varia-Instruments_RDM40.jpg",
+     "shows": "HOUSE, REC and BOOTH from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B28",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/28_Varia-Instruments_RDM40.jpg",
+     "shows": "PHONES from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B30",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/30_Varia-Instruments_RDM40.jpg",
+     "shows": "low view",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B33",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/33_Varia-Instruments_RDM40.jpg",
+     "shows": "low view",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Triangle as print on the outer band."],
+   "used_for": [
+    "ch_a.bass",
+    "ch_a.treble",
+    "ch_a.mid",
+    "ch_a.gain",
+    "ch_a.send",
+    "ch_b.bass",
+    "ch_b.treble",
+    "ch_b.mid",
+    "ch_b.gain",
+    "ch_b.send",
+    "ch_c.bass",
+    "ch_c.treble",
+    "ch_c.mid",
+    "ch_c.gain",
+    "ch_c.send",
+    "ch_d.bass",
+    "ch_d.treble",
+    "ch_d.mid",
+    "ch_d.gain",
+    "ch_d.send",
+    "main.house",
+    "main.rec",
+    "main.booth",
+    "main.return",
+    "main.pfl_mix",
+    "main.phones"
+   ]
+  },
+  {
+   "id": "knob_s_cap",
+   "name": "Small knob: black fluted cap",
+   "kind": "knob",
+   "count": 26,
+   "size": {
+    "dia": {"v": 15.66, "c": "photo", "src": "B30+B31+MF", "tol": 0.2, "how": "foot of the cap"},
+    "h": {"v": 9.48, "c": "photo", "src": "B30+B31", "tol": 0.3, "how": "above the skirt"},
+    "top_dia": {"v": 13.92, "c": "photo", "src": "B11+MF", "tol": 0.2, "how": "upper edge"}
+   },
+   "dims": {
+    "flutes": {"v": 36.0, "c": "est", "src": null, "tol": 4, "how": "counted on a part of the rim"},
+    "flute_depth": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "from the shadow"},
+    "set_screw_hole_dia": {"v": 2.6, "c": "photo", "src": "B31+B33", "tol": 0.4, "how": "hole in the side"},
+    "skirt_foot_h": {"v": 4.87, "c": "photo", "src": "B30+B31", "tol": 0.3, "how": "above the panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [0.0, -7.83], [0.682, -7.8], [0.812, -7.411], [0.957, -7.267], [1.134, -7.368], [1.36, -7.711], [2.027, -7.563], [2.086, -7.157], [2.204, -6.991], [2.396, -7.059],
+       [2.678, -7.358], [3.309, -7.096], [3.297, -6.686], [3.385, -6.502], [3.586, -6.536], [3.915, -6.781], [4.491, -6.414], [4.408, -6.012], [4.462, -5.815],
+       [4.666, -5.814], [5.033, -5.998], [5.537, -5.537], [5.385, -5.155], [5.404, -4.952], [5.605, -4.915], [5.998, -5.033], [6.414, -4.491], [6.199, -4.142],
+       [6.182, -3.938], [6.373, -3.867], [6.781, -3.915], [7.096, -3.309], [6.824, -3.002], [6.772, -2.805], [6.948, -2.702], [7.358, -2.678], [7.563, -2.027],
+       [7.241, -1.772], [7.156, -1.587], [7.312, -1.454], [7.711, -1.36], [7.8, -0.682], [7.439, -0.488], [7.323, -0.32], [7.453, -0.163], [7.83, -0.0], [7.8, 0.682],
+       [7.411, 0.812], [7.267, 0.957], [7.368, 1.134], [7.711, 1.36], [7.563, 2.027], [7.157, 2.086], [6.991, 2.204], [7.059, 2.396], [7.358, 2.678], [7.096, 3.309],
+       [6.686, 3.297], [6.502, 3.385], [6.536, 3.586], [6.781, 3.915], [6.414, 4.491], [6.012, 4.408], [5.815, 4.462], [5.814, 4.666], [5.998, 5.033], [5.537, 5.537],
+       [5.155, 5.385], [4.952, 5.404], [4.915, 5.605], [5.033, 5.998], [4.491, 6.414], [4.142, 6.199], [3.938, 6.182], [3.867, 6.373], [3.915, 6.781], [3.309, 7.096],
+       [3.002, 6.824], [2.805, 6.772], [2.702, 6.948], [2.678, 7.358], [2.027, 7.563], [1.772, 7.241], [1.587, 7.156], [1.454, 7.312], [1.36, 7.711], [0.682, 7.8],
+       [0.488, 7.439], [0.32, 7.323], [0.163, 7.453], [0.0, 7.83], [-0.682, 7.8], [-0.812, 7.411], [-0.957, 7.267], [-1.134, 7.368], [-1.36, 7.711], [-2.027, 7.563],
+       [-2.086, 7.157], [-2.204, 6.991], [-2.396, 7.059], [-2.678, 7.358], [-3.309, 7.096], [-3.297, 6.686], [-3.385, 6.502], [-3.586, 6.536], [-3.915, 6.781],
+       [-4.491, 6.414], [-4.408, 6.012], [-4.462, 5.815], [-4.666, 5.814], [-5.033, 5.998], [-5.537, 5.537], [-5.385, 5.155], [-5.404, 4.952], [-5.605, 4.915],
+       [-5.998, 5.033], [-6.414, 4.491], [-6.199, 4.142], [-6.182, 3.938], [-6.373, 3.867], [-6.781, 3.915], [-7.096, 3.309], [-6.824, 3.002], [-6.772, 2.805],
+       [-6.948, 2.702], [-7.358, 2.678], [-7.563, 2.027], [-7.241, 1.772], [-7.156, 1.587], [-7.312, 1.454], [-7.711, 1.36], [-7.8, 0.682], [-7.439, 0.488], [-7.323, 0.32],
+       [-7.453, 0.163], [-7.83, 0.0], [-7.8, -0.682], [-7.411, -0.812], [-7.267, -0.957], [-7.368, -1.134], [-7.711, -1.36], [-7.563, -2.027], [-7.157, -2.086],
+       [-6.991, -2.204], [-7.059, -2.396], [-7.358, -2.678], [-7.096, -3.309], [-6.686, -3.297], [-6.502, -3.385], [-6.536, -3.586], [-6.781, -3.915], [-6.414, -4.491],
+       [-6.012, -4.408], [-5.815, -4.462], [-5.814, -4.666], [-5.998, -5.033], [-5.537, -5.537], [-5.155, -5.385], [-4.952, -5.404], [-4.915, -5.605], [-5.033, -5.998],
+       [-4.491, -6.414], [-4.142, -6.199], [-3.938, -6.182], [-3.867, -6.373], [-3.915, -6.781], [-3.309, -7.096], [-3.002, -6.824], [-2.805, -6.772], [-2.702, -6.948],
+       [-2.678, -7.358], [-2.027, -7.563], [-1.772, -7.241], [-1.587, -7.156], [-1.454, -7.312], [-1.36, -7.711], [-0.682, -7.8], [-0.488, -7.439], [-0.32, -7.323],
+       [-0.163, -7.453]
+      ],
+      "h": 9.48,
+      "at": [0, 0, 0],
+      "within": {"rz": [[0, 0], [7.83, 0], [7.01, 8.98], [6.56, 9.48], [0, 9.48]]}
+     },
+     {"cyl": [11.32, 1.0], "at": [0, 0, 9.29], "cut": true},
+     {"cyl": [2.6, 4.0], "at": [0, -8.33, 4.27], "axis": [0, 1, 0], "cut": true}
+    ],
+    "base": "foot of the cap, on the skirt",
+    "c": "photo",
+    "src": "B30+B31",
+    "tol": 0.4
+   },
+   "look": {"type": "knob", "style": "fluted", "cap_color": "#141416"},
+   "material": "black plastic",
+   "colour": "#141416",
+   "finish": "satin black",
+   "detail": ["Fine flutes all round, a round hole for the set screw in the side.", "The small one has a smooth ring above the flutes."],
+   "references": [
+    {
+     "source": "B24",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/24_Varia-Instruments_RDM40.jpg",
+     "shows": "HOUSE, REC and BOOTH from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B28",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/28_Varia-Instruments_RDM40.jpg",
+     "shows": "PHONES from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B30",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/30_Varia-Instruments_RDM40.jpg",
+     "shows": "low view",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B33",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/33_Varia-Instruments_RDM40.jpg",
+     "shows": "low view",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Fluted cylinder, slightly narrower at the top, inside the side outline.", "Cut the seat of the inlay and the hole for the set screw."],
+   "used_for": [
+    "ch_a.bass.cap",
+    "ch_a.treble.cap",
+    "ch_a.mid.cap",
+    "ch_a.gain.cap",
+    "ch_a.send.cap",
+    "ch_b.bass.cap",
+    "ch_b.treble.cap",
+    "ch_b.mid.cap",
+    "ch_b.gain.cap",
+    "ch_b.send.cap",
+    "ch_c.bass.cap",
+    "ch_c.treble.cap",
+    "ch_c.mid.cap",
+    "ch_c.gain.cap",
+    "ch_c.send.cap",
+    "ch_d.bass.cap",
+    "ch_d.treble.cap",
+    "ch_d.mid.cap",
+    "ch_d.gain.cap",
+    "ch_d.send.cap",
+    "main.house.cap",
+    "main.rec.cap",
+    "main.booth.cap",
+    "main.return.cap",
+    "main.pfl_mix.cap",
+    "main.phones.cap"
+   ]
+  },
+  {
+   "id": "knob_s_inlay",
+   "name": "Small knob: aluminium inlay",
+   "kind": "other",
+   "count": 26,
+   "size": {
+    "dia": {"v": 11.32, "c": "photo", "src": "B11+MF", "tol": 0.2, "how": "bright disc in the top face"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "thin disc"}
+   },
+   "dims": {"top_above_panel": {"v": 14.16, "c": "photo", "src": "B30+B11", "tol": 0.3}},
+   "profile": {"kind": "solids", "solids": [{"cyl": [11.32, 0.5]}], "base": "seat in the cap", "c": "photo", "src": "B11", "tol": 0.2},
+   "look": {"type": "disc"},
+   "material": "aluminium",
+   "colour": "#d8d9db",
+   "finish": "spun rings, sunburst of light",
+   "references": [
+    {
+     "source": "B24",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/24_Varia-Instruments_RDM40.jpg",
+     "shows": "HOUSE, REC and BOOTH from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B28",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/28_Varia-Instruments_RDM40.jpg",
+     "shows": "PHONES from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B30",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/30_Varia-Instruments_RDM40.jpg",
+     "shows": "low view",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B33",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/33_Varia-Instruments_RDM40.jpg",
+     "shows": "low view",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Flat disc, anisotropic metal along the circle."],
+   "used_for": [
+    "ch_a.bass.inlay",
+    "ch_a.treble.inlay",
+    "ch_a.mid.inlay",
+    "ch_a.gain.inlay",
+    "ch_a.send.inlay",
+    "ch_b.bass.inlay",
+    "ch_b.treble.inlay",
+    "ch_b.mid.inlay",
+    "ch_b.gain.inlay",
+    "ch_b.send.inlay",
+    "ch_c.bass.inlay",
+    "ch_c.treble.inlay",
+    "ch_c.mid.inlay",
+    "ch_c.gain.inlay",
+    "ch_c.send.inlay",
+    "ch_d.bass.inlay",
+    "ch_d.treble.inlay",
+    "ch_d.mid.inlay",
+    "ch_d.gain.inlay",
+    "ch_d.send.inlay",
+    "main.house.inlay",
+    "main.rec.inlay",
+    "main.booth.inlay",
+    "main.return.inlay",
+    "main.pfl_mix.inlay",
+    "main.phones.inlay"
+   ]
+  },
+  {
+   "id": "knob_l_skirt",
+   "name": "Large knob: aluminium skirt with a black triangle",
+   "kind": "knob",
+   "count": 7,
+   "size": {
+    "dia": {"v": 37.22, "c": "photo", "src": "B11+B06+MF", "tol": 0.2, "how": "outer rim"},
+    "h": {"v": 5.04, "c": "photo", "src": "B30+B31", "tol": 0.3, "how": "rim to the foot of the cap"}
+   },
+   "dims": {
+    "rim_h": {"v": 1.54, "c": "photo", "src": "B30+B31", "tol": 0.3, "how": "upper edge of the rim above the panel"},
+    "rim_t": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "thin spun sheet"},
+    "opening_dia": {"v": 7.0, "c": "est", "src": null, "tol": 1.0, "how": "hole for the shaft, hidden"},
+    "triangle_len": {"v": 3.4, "c": "photo", "src": "B11", "tol": 0.4, "how": "black, point outward"},
+    "triangle_w": {"v": 4.0, "c": "photo", "src": "B11", "tol": 0.4}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[3.0, 0.3], [18.61, 0.3], [18.61, 1.54], [16.05, 2.59], [12.21, 5.04], [3.0, 5.04]],
+    "base": "face of the panel",
+    "c": "photo",
+    "src": "B30+B31+B11",
+    "tol": 0.4
+   },
+   "look": {"type": "knob", "style": "alu skirt", "body_color": "#d3d4d6", "cap_color": "#141416"},
+   "material": "aluminium, spun or turned",
+   "colour": "#d3d4d6",
+   "finish": "fine turned rings, a sunburst of light",
+   "detail": ["Used for channel volume A to D, isolator BASS, MID, TREBLE.", "Flat outer band, then a slope up to the black cap."],
+   "printed": "black triangle, point outward, at the pointer place",
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "B11+B06", "tol": 3, "how": "first to last line of the printed scale"}},
+   "references": [
+    {
+     "source": "B18",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/18_Varia-Instruments_RDM40.jpg",
+     "shows": "taken off its shaft",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B31",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/31_Varia-Instruments_RDM40.jpg",
+     "shows": "low view with the set screw hole",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B30",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/30_Varia-Instruments_RDM40.jpg",
+     "shows": "low view",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/11_Varia-Instruments_RDM40.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Revolve the outline.", "Triangle as print on the outer band."],
+   "used_for": ["ch_a.volume", "ch_b.volume", "ch_c.volume", "ch_d.volume", "iso.bass", "iso.mid", "iso.treble"]
+  },
+  {
+   "id": "knob_l_cap",
+   "name": "Large knob: black fluted cap",
+   "kind": "knob",
+   "count": 7,
+   "size": {
+    "dia": {"v": 24.42, "c": "photo", "src": "B30+B31+MF", "tol": 0.2, "how": "foot of the cap"},
+    "h": {"v": 11.03, "c": "photo", "src": "B30+B31", "tol": 0.3, "how": "above the skirt"},
+    "top_dia": {"v": 23.2, "c": "photo", "src": "B11+MF", "tol": 0.2, "how": "upper edge"}
+   },
+   "dims": {
+    "flutes": {"v": 48.0, "c": "est", "src": null, "tol": 4, "how": "counted on a part of the rim"},
+    "flute_depth": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "from the shadow"},
+    "set_screw_hole_dia": {"v": 2.6, "c": "photo", "src": "B31+B33", "tol": 0.4, "how": "hole in the side"},
+    "skirt_foot_h": {"v": 5.04, "c": "photo", "src": "B30+B31", "tol": 0.3, "how": "above the panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [0.0, -12.21], [0.799, -12.184], [0.967, -11.795], [1.148, -11.654], [1.353, -11.757], [1.594, -12.106], [2.382, -11.975], [2.499, -11.568], [2.659, -11.404],
+       [2.876, -11.48], [3.16, -11.794], [3.925, -11.562], [3.987, -11.143], [4.125, -10.959], [4.35, -11.007], [4.673, -11.281], [5.4, -10.951], [5.407, -10.527],
+       [5.52, -10.327], [5.749, -10.345], [6.105, -10.574], [6.784, -10.152], [6.735, -9.732], [6.821, -9.518], [7.05, -9.506], [7.433, -9.687], [8.051, -9.18],
+       [7.948, -8.769], [8.005, -8.547], [8.231, -8.504], [8.634, -8.634], [9.18, -8.051], [9.025, -7.657], [9.052, -7.429], [9.27, -7.357], [9.687, -7.433],
+       [10.152, -6.784], [9.947, -6.413], [9.944, -6.184], [10.151, -6.084], [10.574, -6.105], [10.951, -5.4], [10.699, -5.06], [10.666, -4.833], [10.859, -4.707],
+       [11.281, -4.673], [11.562, -3.925], [11.268, -3.62], [11.206, -3.399], [11.38, -3.25], [11.794, -3.16], [11.975, -2.382], [11.644, -2.119], [11.554, -1.908],
+       [11.707, -1.737], [12.106, -1.594], [12.184, -0.799], [11.821, -0.581], [11.704, -0.383], [11.833, -0.194], [12.21, -0.0], [12.184, 0.799], [11.795, 0.967],
+       [11.654, 1.148], [11.757, 1.353], [12.106, 1.594], [11.975, 2.382], [11.568, 2.499], [11.404, 2.659], [11.48, 2.876], [11.794, 3.16], [11.562, 3.925], [11.143, 3.987],
+       [10.959, 4.125], [11.007, 4.35], [11.281, 4.673], [10.951, 5.4], [10.527, 5.407], [10.327, 5.52], [10.345, 5.749], [10.574, 6.105], [10.152, 6.784], [9.732, 6.735],
+       [9.518, 6.821], [9.506, 7.05], [9.687, 7.433], [9.18, 8.051], [8.769, 7.948], [8.547, 8.005], [8.504, 8.231], [8.634, 8.634], [8.051, 9.18], [7.657, 9.025],
+       [7.429, 9.052], [7.357, 9.27], [7.433, 9.687], [6.784, 10.152], [6.413, 9.947], [6.184, 9.944], [6.084, 10.151], [6.105, 10.574], [5.4, 10.951], [5.06, 10.699],
+       [4.833, 10.666], [4.707, 10.859], [4.673, 11.281], [3.925, 11.562], [3.62, 11.268], [3.399, 11.206], [3.25, 11.38], [3.16, 11.794], [2.382, 11.975], [2.119, 11.644],
+       [1.908, 11.554], [1.737, 11.707], [1.594, 12.106], [0.799, 12.184], [0.581, 11.821], [0.383, 11.704], [0.194, 11.833], [0.0, 12.21], [-0.799, 12.184],
+       [-0.967, 11.795], [-1.148, 11.654], [-1.353, 11.757], [-1.594, 12.106], [-2.382, 11.975], [-2.499, 11.568], [-2.659, 11.404], [-2.876, 11.48], [-3.16, 11.794],
+       [-3.925, 11.562], [-3.987, 11.143], [-4.125, 10.959], [-4.35, 11.007], [-4.673, 11.281], [-5.4, 10.951], [-5.407, 10.527], [-5.52, 10.327], [-5.749, 10.345],
+       [-6.105, 10.574], [-6.784, 10.152], [-6.735, 9.732], [-6.821, 9.518], [-7.05, 9.506], [-7.433, 9.687], [-8.051, 9.18], [-7.948, 8.769], [-8.005, 8.547],
+       [-8.231, 8.504], [-8.634, 8.634], [-9.18, 8.051], [-9.025, 7.657], [-9.052, 7.429], [-9.27, 7.357], [-9.687, 7.433], [-10.152, 6.784], [-9.947, 6.413],
+       [-9.944, 6.184], [-10.151, 6.084], [-10.574, 6.105], [-10.951, 5.4], [-10.699, 5.06], [-10.666, 4.833], [-10.859, 4.707], [-11.281, 4.673], [-11.562, 3.925],
+       [-11.268, 3.62], [-11.206, 3.399], [-11.38, 3.25], [-11.794, 3.16], [-11.975, 2.382], [-11.644, 2.119], [-11.554, 1.908], [-11.707, 1.737], [-12.106, 1.594],
+       [-12.184, 0.799], [-11.821, 0.581], [-11.704, 0.383], [-11.833, 0.194], [-12.21, 0.0], [-12.184, -0.799], [-11.795, -0.967], [-11.654, -1.148], [-11.757, -1.353],
+       [-12.106, -1.594], [-11.975, -2.382], [-11.568, -2.499], [-11.404, -2.659], [-11.48, -2.876], [-11.794, -3.16], [-11.562, -3.925], [-11.143, -3.987],
+       [-10.959, -4.125], [-11.007, -4.35], [-11.281, -4.673], [-10.951, -5.4], [-10.527, -5.407], [-10.327, -5.52], [-10.345, -5.749], [-10.574, -6.105], [-10.152, -6.784],
+       [-9.732, -6.735], [-9.518, -6.821], [-9.506, -7.05], [-9.687, -7.433], [-9.18, -8.051], [-8.769, -7.948], [-8.547, -8.005], [-8.504, -8.231], [-8.634, -8.634],
+       [-8.051, -9.18], [-7.657, -9.025], [-7.429, -9.052], [-7.357, -9.27], [-7.433, -9.687], [-6.784, -10.152], [-6.413, -9.947], [-6.184, -9.944], [-6.084, -10.151],
+       [-6.105, -10.574], [-5.4, -10.951], [-5.06, -10.699], [-4.833, -10.666], [-4.707, -10.859], [-4.673, -11.281], [-3.925, -11.562], [-3.62, -11.268], [-3.399, -11.206],
+       [-3.25, -11.38], [-3.16, -11.794], [-2.382, -11.975], [-2.119, -11.644], [-1.908, -11.554], [-1.737, -11.707], [-1.594, -12.106], [-0.799, -12.184], [-0.581, -11.821],
+       [-0.383, -11.704], [-0.194, -11.833]
+      ],
+      "h": 11.03,
+      "at": [0, 0, 0],
+      "within": {"rz": [[0, 0], [12.21, 0], [11.65, 10.53], [11.2, 11.03], [0, 11.03]]}
+     },
+     {"cyl": [19.42, 1.0], "at": [0, 0, 10.34], "cut": true},
+     {"cyl": [2.6, 4.0], "at": [0, -12.71, 4.96], "axis": [0, 1, 0], "cut": true}
+    ],
+    "base": "foot of the cap, on the skirt",
+    "c": "photo",
+    "src": "B30+B31",
+    "tol": 0.4
+   },
+   "look": {"type": "knob", "style": "fluted", "cap_color": "#141416"},
+   "material": "black plastic",
+   "colour": "#141416",
+   "finish": "satin black",
+   "detail": ["Fine flutes all round, a round hole for the set screw in the side.", "The flutes run up to the top edge."],
+   "references": [
+    {
+     "source": "B18",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/18_Varia-Instruments_RDM40.jpg",
+     "shows": "taken off its shaft",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B31",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/31_Varia-Instruments_RDM40.jpg",
+     "shows": "low view with the set screw hole",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B30",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/30_Varia-Instruments_RDM40.jpg",
+     "shows": "low view",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/11_Varia-Instruments_RDM40.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Fluted cylinder, slightly narrower at the top, inside the side outline.", "Cut the seat of the inlay and the hole for the set screw."],
+   "used_for": ["ch_a.volume.cap", "ch_b.volume.cap", "ch_c.volume.cap", "ch_d.volume.cap", "iso.bass.cap", "iso.mid.cap", "iso.treble.cap"]
+  },
+  {
+   "id": "knob_l_inlay",
+   "name": "Large knob: aluminium inlay",
+   "kind": "other",
+   "count": 7,
+   "size": {
+    "dia": {"v": 19.42, "c": "photo", "src": "B11+MF", "tol": 0.2, "how": "bright disc in the top face"},
+    "h": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "thin disc"}
+   },
+   "dims": {"top_above_panel": {"v": 15.38, "c": "photo", "src": "B30+B11", "tol": 0.3}},
+   "profile": {"kind": "solids", "solids": [{"cyl": [19.42, 0.5]}], "base": "seat in the cap", "c": "photo", "src": "B11", "tol": 0.2},
+   "look": {"type": "disc"},
+   "material": "aluminium",
+   "colour": "#d8d9db",
+   "finish": "spun rings, sunburst of light",
+   "references": [
+    {
+     "source": "B18",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/18_Varia-Instruments_RDM40.jpg",
+     "shows": "taken off its shaft",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B31",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/31_Varia-Instruments_RDM40.jpg",
+     "shows": "low view with the set screw hole",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B30",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/30_Varia-Instruments_RDM40.jpg",
+     "shows": "low view",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/11_Varia-Instruments_RDM40.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Flat disc, anisotropic metal along the circle."],
+   "used_for": ["ch_a.volume.inlay", "ch_b.volume.inlay", "ch_c.volume.inlay", "ch_d.volume.inlay", "iso.bass.inlay", "iso.mid.inlay", "iso.treble.inlay"]
+  },
+  {
+   "id": "pot_nut",
+   "name": "Nut and washer of the potentiometers",
+   "kind": "other",
+   "count": 33,
+   "size": {"dia": {"v": 12.0, "c": "photo", "src": "B18", "tol": 1.0, "how": "over the corners of the nut"}, "h": {"v": 2.5, "c": "photo", "src": "B18", "tol": 0.6}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [14.0, 0.8]},
+     {"xy": [[2.887, -5.0], [5.774, -0.0], [2.887, 5.0], [-2.887, 5.0], [-5.774, 0.0], [-2.887, -5.0]], "h": 2.0, "at": [0, 0, 0.8]},
+     {"cyl": [6.2, 5], "at": [0, 0, -1], "cut": true}
+    ],
+    "base": "face of the panel",
+    "c": "photo",
+    "src": "B18",
+    "tol": 1.0
+   },
+   "look": {"type": "ring"},
+   "material": "steel, nickel plated",
+   "colour": "#c5c7ca",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "B18",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/18_Varia-Instruments_RDM40.jpg",
+     "shows": "under the knob that was taken off",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/11_Varia-Instruments_RDM40.jpg",
+     "shows": "seen nowhere else",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Washer and hexagon nut; hidden while the knob is on."],
+   "used_for": [
+    "ch_a.volume.nut",
+    "ch_a.bass.nut",
+    "ch_a.treble.nut",
+    "ch_a.mid.nut",
+    "ch_a.gain.nut",
+    "ch_a.send.nut",
+    "ch_b.volume.nut",
+    "ch_b.bass.nut",
+    "ch_b.treble.nut",
+    "ch_b.mid.nut",
+    "ch_b.gain.nut",
+    "ch_b.send.nut",
+    "ch_c.volume.nut",
+    "ch_c.bass.nut",
+    "ch_c.treble.nut",
+    "ch_c.mid.nut",
+    "ch_c.gain.nut",
+    "ch_c.send.nut",
+    "ch_d.volume.nut",
+    "ch_d.bass.nut",
+    "ch_d.treble.nut",
+    "ch_d.mid.nut",
+    "ch_d.gain.nut",
+    "ch_d.send.nut",
+    "iso.bass.nut",
+    "iso.mid.nut",
+    "iso.treble.nut",
+    "main.house.nut",
+    "main.rec.nut",
+    "main.booth.nut",
+    "main.return.nut",
+    "main.pfl_mix.nut",
+    "main.phones.nut"
+   ]
+  },
+  {
+   "id": "pot_shaft",
+   "name": "Shaft of the potentiometers",
+   "kind": "other",
+   "count": 33,
+   "size": {
+    "dia": {"v": 6.0, "c": "est", "src": null, "tol": 0.3, "how": "std:pot_16mm_m7, 6 mm shaft; reads about 6 on the photo"},
+    "h": {"v": 13.0, "c": "photo", "src": "B18", "tol": 1.5, "how": "above the panel"}
+   },
+   "profile": {"kind": "revolve", "rz": [[3.0, 0], [3.0, 12.6], [2.6, 13.0], [0, 13.0]], "base": "face of the panel", "c": "photo", "src": "B18", "tol": 1.0},
+   "look": {"type": "pin"},
+   "material": "steel or brass, nickel plated",
+   "colour": "#bfc1c4",
+   "finish": "bright, dark ring at its end",
+   "references": [
+    {
+     "source": "B18",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/18_Varia-Instruments_RDM40.jpg",
+     "shows": "under the knob that was taken off",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Cylinder; hidden while the knob is on."],
+   "used_for": [
+    "ch_a.volume.shaft",
+    "ch_a.bass.shaft",
+    "ch_a.treble.shaft",
+    "ch_a.mid.shaft",
+    "ch_a.gain.shaft",
+    "ch_a.send.shaft",
+    "ch_b.volume.shaft",
+    "ch_b.bass.shaft",
+    "ch_b.treble.shaft",
+    "ch_b.mid.shaft",
+    "ch_b.gain.shaft",
+    "ch_b.send.shaft",
+    "ch_c.volume.shaft",
+    "ch_c.bass.shaft",
+    "ch_c.treble.shaft",
+    "ch_c.mid.shaft",
+    "ch_c.gain.shaft",
+    "ch_c.send.shaft",
+    "ch_d.volume.shaft",
+    "ch_d.bass.shaft",
+    "ch_d.treble.shaft",
+    "ch_d.mid.shaft",
+    "ch_d.gain.shaft",
+    "ch_d.send.shaft",
+    "iso.bass.shaft",
+    "iso.mid.shaft",
+    "iso.treble.shaft",
+    "main.house.shaft",
+    "main.rec.shaft",
+    "main.booth.shaft",
+    "main.return.shaft",
+    "main.pfl_mix.shaft",
+    "main.phones.shaft"
+   ]
+  },
+  {
+   "id": "pfl_bezel",
+   "name": "Bezel of the PFL key",
+   "kind": "bezel",
+   "count": 4,
+   "size": {
+    "dia": {"v": 12.4, "c": "photo", "src": "B11+B06", "tol": 0.3, "how": "black ring"},
+    "h": {"v": 2.0, "c": "photo", "src": "B30+B22", "tol": 0.5, "how": "above the panel"}
+   },
+   "dims": {"inner_dia": {"v": 9.0, "c": "photo", "src": "B11", "tol": 0.4}, "opening_dia": {"v": 10.0, "c": "est", "src": null, "tol": 1, "how": "hidden under the ring"}},
+   "profile": {"kind": "revolve", "rz": [[4.5, 0.0], [6.2, 0.0], [6.2, 2.0], [4.5, 2.0], [4.5, 0.0]], "base": "face of the panel", "c": "photo", "src": "B11+B30", "tol": 0.4},
+   "look": {"type": "ring"},
+   "material": "black plastic",
+   "colour": "#161617",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/11_Varia-Instruments_RDM40.jpg",
+     "shows": "from above, lit",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B22",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/22_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B29",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/29_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Ring."],
+   "used_for": ["ch_a.pfl.bezel", "ch_b.pfl.bezel", "ch_c.pfl.bezel", "ch_d.pfl.bezel"]
+  },
+  {
+   "id": "pfl_key",
+   "name": "PFL key, green translucent cap",
+   "kind": "button",
+   "count": 4,
+   "size": {"dia": {"v": 8.4, "c": "photo", "src": "B11+B06", "tol": 0.3}, "h": {"v": 4.0, "c": "photo", "src": "B22+B29", "tol": 0.6, "how": "released, above the panel"}},
+   "dims": {"h_latched": {"v": 2.5, "c": "est", "src": null, "tol": 1, "how": "pressed in; not measured"}},
+   "profile": {"kind": "solids", "solids": [{"cyl": [8.4, 6.0], "at": [0, 0, -2.0], "round": 0.5}], "base": "face of the panel", "c": "photo", "src": "B22", "tol": 0.5},
+   "look": {"type": "button", "style": "round", "cap_color": "#7fc98b", "light": "#4dff6a"},
+   "material": "green translucent plastic",
+   "colour": "#7fc98b",
+   "finish": "satin",
+   "light": {"colour": "#4dff6a", "where": "whole cap", "off": "pale green"},
+   "motion": {"kind": "press", "travel_mm": {"v": 1.5, "c": "est", "src": null, "tol": 0.8, "how": "not measured"}},
+   "references": [
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/11_Varia-Instruments_RDM40.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/06_Varia-Instruments_RDM40.jpg",
+     "shows": "off, from above",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B22",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/22_Varia-Instruments_RDM40.jpg",
+     "shows": "with a finger",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MS",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Side.jpg",
+     "shows": "from the side, lit",
+     "found_on": "https://www.varia-instruments.com/"
+    }
+   ],
+   "build": ["Short cylinder with a rounded edge."],
+   "used_for": ["ch_a.pfl", "ch_b.pfl", "ch_c.pfl", "ch_d.pfl"]
+  },
+  {
+   "id": "led_sig",
+   "name": "SIG / OL light",
+   "kind": "led",
+   "count": 4,
+   "size": {"dia": {"v": 3.0, "c": "photo", "src": "B11+B06", "tol": 0.2}, "h": {"v": 1.0, "c": "photo", "src": "B30", "tol": 0.4, "how": "dome above the panel"}},
+   "dims": {"opening_dia": {"v": 3.1, "c": "photo", "src": "B06", "tol": 0.2}},
+   "profile": {"kind": "revolve", "rz": [[1.5, -1], [1.5, 0.2], [1.3, 0.7], [0.8, 0.95], [0, 1.0]], "base": "face of the panel", "c": "photo", "src": "B06", "tol": 0.3},
+   "look": {"type": "led"},
+   "material": "milky plastic",
+   "colour": "#b9bcba",
+   "finish": "matt",
+   "light": {"colour": "#39ff5a green (SIG), #ff3a2a red (OL)", "where": "whole lens", "off": "milky grey #b9bcba"},
+   "references": [
+    {
+     "source": "B11",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/11_Varia-Instruments_RDM40.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/06_Varia-Instruments_RDM40.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {"source": "MF", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Front.jpg", "shows": "maker", "found_on": "https://www.varia-instruments.com/"}
+   ],
+   "build": ["Low dome."],
+   "used_for": ["ch_a.sig", "ch_b.sig", "ch_c.sig", "ch_d.sig"]
+  },
+  {
+   "id": "toggle_nut",
+   "name": "Nut and washer of the toggles",
+   "kind": "other",
+   "count": 5,
+   "size": {"dia": {"v": 9.0, "c": "photo", "src": "B24+B25", "tol": 0.5, "how": "over the corners"}, "h": {"v": 2.6, "c": "photo", "src": "B24", "tol": 0.5}},
+   "dims": {"opening_dia": {"v": 6.2, "c": "est", "src": null, "tol": 0.4, "how": "hidden"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [9.0, 0.6]},
+     {"xy": [[2.252, -3.9], [4.503, -0.0], [2.252, 3.9], [-2.252, 3.9], [-4.503, 0.0], [-2.252, -3.9]], "h": 1.8, "at": [0, 0, 0.6]},
+     {"cyl": [4.6, 6], "at": [0, 0, -1], "cut": true}
+    ],
+    "base": "face of the panel",
+    "c": "photo",
+    "src": "B24",
+    "tol": 0.5
+   },
+   "look": {"type": "ring"},
+   "material": "brass, nickel plated",
+   "colour": "#cfcfcb",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "B24",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/24_Varia-Instruments_RDM40.jpg",
+     "shows": "CH A and CH B",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B25",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/25_Varia-Instruments_RDM40.jpg",
+     "shows": "CH C and CH D",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B21",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/21_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Washer and hexagon nut."],
+   "used_for": ["switch.ch_a.nut", "switch.ch_b.nut", "switch.vu.nut", "switch.ch_c.nut", "switch.ch_d.nut"]
+  },
+  {
+   "id": "toggle",
+   "name": "Toggle switch: bushing and lever",
+   "kind": "lever",
+   "count": 5,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "B24", "tol": 0.4, "how": "thread"},
+    "h": {"v": 15.5, "c": "photo", "src": "B25+B17", "tol": 1.0, "how": "end of the lever above the panel"}
+   },
+   "dims": {
+    "lever_tip_dia": {"v": 2.9, "c": "photo", "src": "B24+B25", "tol": 0.3},
+    "lever_foot_dia": {"v": 2.2, "c": "photo", "src": "B24", "tol": 0.3},
+    "bushing_h": {"v": 5.5, "c": "photo", "src": "B24", "tol": 0.7, "how": "thread above the panel"},
+    "swing_deg": {"v": 25.0, "c": "est", "src": null, "tol": 5, "how": "between both ends"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [6.0, 5.5]}, {"rz": [[0, 0], [1.1, 0], [1.45, 9.0], [1.45, 9.9], [1.0, 10.4], [0, 10.5]], "at": [0, 0, 5.0], "axis": [0, -0.21, 0.978]}],
+    "base": "face of the panel; drawn with the lever up",
+    "c": "photo",
+    "src": "B24+B25",
+    "tol": 0.8
+   },
+   "look": {"type": "toggle", "style": "metal lever"},
+   "material": "brass, nickel plated",
+   "colour": "#d2d2ce",
+   "finish": "polished",
+   "motion": {
+    "kind": "toggle",
+    "axis": "x",
+    "positions": {"v": 2.0, "c": "est", "src": null, "tol": 0, "how": "two positions are printed at each toggle"},
+    "turn_deg": {"v": 25.0, "c": "est", "src": null, "tol": 5, "how": "between both ends"}
+   },
+   "references": [
+    {
+     "source": "B24",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/24_Varia-Instruments_RDM40.jpg",
+     "shows": "CH A and CH B",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B25",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/25_Varia-Instruments_RDM40.jpg",
+     "shows": "CH C and CH D",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B16",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/16_Varia-Instruments_RDM40.jpg",
+     "shows": "the one between the meters",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {"source": "MS", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Side.jpg", "shows": "side view", "found_on": "https://www.varia-instruments.com/"}
+   ],
+   "build": ["Threaded bushing with a tapered round lever."],
+   "used_for": ["switch.ch_a", "switch.ch_b", "switch.vu", "switch.ch_c", "switch.ch_d"]
+  },
+  {
+   "id": "vu_body",
+   "name": "VU meter: black frame",
+   "kind": "bezel",
+   "count": 2,
+   "size": {
+    "w": {"v": 56.47, "c": "photo", "src": "B12+B06", "tol": 0.4},
+    "d": {"v": 58.17, "c": "photo", "src": "B12+B16", "tol": 0.6, "how": "measured down the face"},
+    "h": {"v": 6.0, "c": "photo", "src": "B17+MS", "tol": 1.0, "how": "in front of the panel"}
+   },
+   "dims": {
+    "corner_r": {"v": 3.0, "c": "photo", "src": "B16", "tol": 1.0},
+    "opening_w": {"v": 52.0, "c": "est", "src": null, "tol": 2, "how": "hidden behind the frame"},
+    "opening_d": {"v": 54.0, "c": "est", "src": null, "tol": 2, "how": "same"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, 0], [0, 5.2], [0.8, 6.0]], "w": 56.47, "d": 58.17, "r": 3.0}, {"box": [49.0, 34.0, 4.0], "r": 2.0, "at": [0, -8.0, 3.0], "cut": true}],
+    "base": "face of the upper panel",
+    "c": "photo",
+    "src": "B16+B12",
+    "tol": 0.8
+   },
+   "look": {"type": "led_meter", "style": "analogue vu, black frame"},
+   "material": "black plastic",
+   "colour": "#151516",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "B16",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/16_Varia-Instruments_RDM40.jpg",
+     "shows": "both, lit",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/12_Varia-Instruments_RDM40.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B17",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/17_Varia-Instruments_RDM40.jpg",
+     "shows": "angled",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MF",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Front.jpg",
+     "shows": "straight from the front",
+     "found_on": "https://www.varia-instruments.com/"
+    }
+   ],
+   "build": ["Rounded box with a window."],
+   "used_for": ["meter.left.frame", "meter.right.frame"]
+  },
+  {
+   "id": "vu_dial",
+   "name": "VU meter: dial",
+   "kind": "display",
+   "count": 2,
+   "size": {
+    "w": {"v": 48.0, "c": "photo", "src": "B16", "tol": 1.0},
+    "d": {"v": 33.0, "c": "photo", "src": "B16", "tol": 1.0},
+    "h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "printed card"}
+   },
+   "look": {"type": "display", "style": "analogue vu", "accent": "#d2352a", "screen_color": "#f0ead8"},
+   "material": "printed card",
+   "colour": "#f0ead8",
+   "finish": "matt white with black scale and a red band",
+   "light": {"colour": "#ffb45a", "where": "whole dial, warm orange when the mixer is on", "off": "white"},
+   "printed": "VU scale -20 to +3 with a red band from 0 to +3; maker's name on the dial (brand zone)",
+   "references": [
+    {
+     "source": "B16",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/16_Varia-Instruments_RDM40.jpg",
+     "shows": "both lit",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MF",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Front.jpg",
+     "shows": "straight from the front",
+     "found_on": "https://www.varia-instruments.com/"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/12_Varia-Instruments_RDM40.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B06",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/06_Varia-Instruments_RDM40.jpg",
+     "shows": "off",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Card behind the window, lit from behind."],
+   "used_for": ["meter.left", "meter.right"]
+  },
+  {
+   "id": "vu_needle",
+   "name": "VU meter: needle",
+   "kind": "other",
+   "count": 2,
+   "size": {
+    "w": {"v": 0.6, "c": "est", "src": null, "tol": 0.2, "how": "thin strip"},
+    "d": {"v": 24.0, "c": "photo", "src": "B16", "tol": 2.0, "how": "seen part"},
+    "h": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "thin strip"}
+   },
+   "look": {"type": "needle"},
+   "material": "thin metal",
+   "colour": "#1a1a1a",
+   "finish": "matt black",
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 95.0, "c": "est", "src": null, "tol": 10, "how": "from rest to the end of the scale"}},
+   "references": [
+    {
+     "source": "B16",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/16_Varia-Instruments_RDM40.jpg",
+     "shows": "both",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {"source": "MF", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Front.jpg", "shows": "both", "found_on": "https://www.varia-instruments.com/"}
+   ],
+   "build": ["Thin strip turning round the pivot below the window."],
+   "used_for": ["meter.left.needle", "meter.right.needle"]
+  },
+  {
+   "id": "vu_window",
+   "name": "VU meter: clear window",
+   "kind": "lens",
+   "count": 2,
+   "size": {
+    "w": {"v": 49.0, "c": "photo", "src": "B16", "tol": 1.0},
+    "d": {"v": 34.0, "c": "photo", "src": "B16", "tol": 1.0},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.4, "how": "thin clear plastic"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [49.0, 34.0, 1.0], "r": 2.0, "alpha": 0.12}], "base": "1 mm below the face of the frame", "c": "est", "src": null, "tol": 0.5},
+   "look": {"type": "lens"},
+   "material": "clear plastic",
+   "colour": "#e8ecef",
+   "finish": "glossy",
+   "references": [
+    {
+     "source": "B16",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/16_Varia-Instruments_RDM40.jpg",
+     "shows": "reflections",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B17",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/17_Varia-Instruments_RDM40.jpg",
+     "shows": "reflections",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Thin clear sheet."],
+   "used_for": ["meter.left.window", "meter.right.window"]
+  },
+  {
+   "id": "vu_screw",
+   "name": "Screw of the VU meters",
+   "kind": "screw",
+   "count": 8,
+   "size": {"dia": {"v": 5.5, "c": "photo", "src": "B16+B12", "tol": 0.4}, "h": {"v": 3.0, "c": "photo", "src": "B16", "tol": 0.5, "how": "std:screw_socket_cap_iso4762, M3"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.75, 0], [2.75, 2.7], [2.45, 3.0], [0, 3.0]]},
+     {"xy": [[0.722, -1.25], [1.443, -0.0], [0.722, 1.25], [-0.722, 1.25], [-1.443, 0.0], [-0.722, -1.25]], "h": 1.55, "at": [0, 0, 1.5], "cut": true}
+    ],
+    "base": "face of the frame",
+    "c": "photo",
+    "src": "B16",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black oxide",
+   "colour": "#202022",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "B16",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/16_Varia-Instruments_RDM40.jpg",
+     "shows": "four in each frame",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B12",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/12_Varia-Instruments_RDM40.jpg",
+     "shows": "from above",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Cap screw."],
+   "standard_part": "screw_socket_cap_iso4762",
+   "used_for": [
+    "meter.left.screw_1",
+    "meter.left.screw_2",
+    "meter.left.screw_3",
+    "meter.left.screw_4",
+    "meter.right.screw_1",
+    "meter.right.screw_2",
+    "meter.right.screw_3",
+    "meter.right.screw_4"
+   ]
+  },
+  {
+   "id": "phones_jack",
+   "name": "Headphone socket 6.35 mm",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 9.0, "c": "photo", "src": "MF+B02", "tol": 0.4, "how": "thread and ring"},
+    "protrude": {"v": 5.5, "c": "photo", "src": "MF+B27", "tol": 1.0, "how": "end of the ring in front of the wall"}
+   },
+   "dims": {"bore_dia": {"v": 6.4, "c": "est", "src": null, "tol": 0.2, "how": "std:jack_6_35_enclosed_switchcraft_hidjax"}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[3.2, -8], [4.5, -8], [4.5, 5.0], [4.1, 5.5], [3.2, 5.2], [3.2, -8]],
+    "base": "face of the front wall",
+    "c": "photo",
+    "src": "MF+B27",
+    "tol": 0.6
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "brass, nickel plated",
+   "colour": "#cfcfcb",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "B27",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/27_Varia-Instruments_RDM40.jpg",
+     "shows": "from close with a plug",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B02",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/02_Varia-Instruments_RDM40.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MF",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Front.jpg",
+     "shows": "straight, maker",
+     "found_on": "https://www.varia-instruments.com/"
+    }
+   ],
+   "build": ["Threaded ring with an open bore."],
+   "used_for": ["front.phones"]
+  },
+  {
+   "id": "jack_nut",
+   "name": "Hexagon nut of the 6.35 mm sockets",
+   "kind": "other",
+   "count": 7,
+   "size": {
+    "dia": {"v": 14.7, "c": "photo", "src": "MR+B02", "tol": 0.4, "how": "over the corners; 12.7 across the flats"},
+    "h": {"v": 2.0, "c": "photo", "src": "MR+B14", "tol": 0.5}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [[3.666, -6.35], [7.332, -0.0], [3.666, 6.35], [-3.666, 6.35], [-7.332, 0.0], [-3.666, -6.35]],
+      "h": 2.0,
+      "within": {"rz": [[0, 0], [7.4, 0], [7.4, 1.6], [6.6, 2.0], [0, 2.0]]}
+     },
+     {"cyl": [9.0, 5], "at": [0, 0, -1], "cut": true}
+    ],
+    "base": "face of the wall",
+    "c": "photo",
+    "src": "MR",
+    "tol": 0.4
+   },
+   "look": {"type": "ring"},
+   "material": "brass, nickel plated",
+   "colour": "#cfcfcb",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "MR",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg",
+     "shows": "six at the rear",
+     "found_on": "https://www.varia-instruments.com/"
+    },
+    {
+     "source": "B02",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/02_Varia-Instruments_RDM40.jpg",
+     "shows": "one in front",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/14_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Hexagon with turned corners."],
+   "used_for": ["front.phones.nut", "rear.booth_l.nut", "rear.booth_r.nut", "rear.return_l.nut", "rear.return_r.nut", "rear.send_l.nut", "rear.send_r.nut"]
+  },
+  {
+   "id": "jack_rear",
+   "name": "6.35 mm socket at the rear",
+   "kind": "socket",
+   "count": 6,
+   "size": {
+    "dia": {"v": 9.0, "c": "photo", "src": "MR+B07", "tol": 0.4, "how": "thread and ring"},
+    "protrude": {"v": 7.0, "c": "photo", "src": "MR+MIR", "tol": 1.0, "how": "end of the ring in front of the socket plate"}
+   },
+   "dims": {"bore_dia": {"v": 6.9, "c": "photo", "src": "MR", "tol": 0.4}},
+   "profile": {
+    "kind": "revolve",
+    "rz": [[3.4, -8], [4.5, -8], [4.5, 6.5], [4.1, 7.0], [3.4, 6.7], [3.4, -8]],
+    "base": "face of the socket plate",
+    "c": "photo",
+    "src": "MR+MIR",
+    "tol": 0.6
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "brass, nickel plated",
+   "colour": "#cfcfcb",
+   "finish": "bright",
+   "references": [
+    {"source": "MR", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg", "shows": "all six", "found_on": "https://www.varia-instruments.com/"},
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/14_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/07_Varia-Instruments_RDM40.jpg",
+     "shows": "all six",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Threaded ring with an open bore."],
+   "used_for": ["rear.booth_l", "rear.booth_r", "rear.return_l", "rear.return_r", "rear.send_l", "rear.send_r"]
+  },
+  {
+   "id": "rca",
+   "name": "RCA socket, gold plated",
+   "kind": "socket",
+   "count": 16,
+   "size": {
+    "dia": {"v": 8.3, "c": "photo", "src": "MR+B13", "tol": 0.3, "how": "sleeve"},
+    "protrude": {"v": 15.5, "c": "photo", "src": "MR+MIR", "tol": 1.0, "how": "end of the insert in front of the socket plate"}
+   },
+   "dims": {"hex_af": {"v": 14.0, "c": "photo", "src": "MR+B13", "tol": 0.5, "how": "hexagon at its foot"}, "sleeve_len": {"v": 9.0, "c": "photo", "src": "B13", "tol": 1.0}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"xy": [[4.041, -7.0], [8.083, -0.0], [4.041, 7.0], [-4.041, 7.0], [-8.083, 0.0], [-4.041, -7.0]], "h": 2.5, "at": [0, 0, 0.8]},
+     {"rz": [[0, 3.3], [6.2, 3.3], [6.2, 4.5], [5.4, 5.0], [5.4, 6.2], [4.15, 6.4], [4.15, 14.8], [0, 14.8]]}
+    ],
+    "base": "face of the socket plate",
+    "c": "photo",
+    "src": "MR+B13",
+    "tol": 0.8
+   },
+   "look": {"type": "socket", "style": "rca"},
+   "material": "brass, gold plated",
+   "colour": "#d9a93a",
+   "finish": "polished",
+   "references": [
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/13_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MR",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg",
+     "shows": "all sixteen",
+     "found_on": "https://www.varia-instruments.com/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/14_Varia-Instruments_RDM40.jpg",
+     "shows": "REC pair from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Hexagon foot, stepped collar, sleeve."],
+   "unknown": ["make"],
+   "used_for": [
+    "rear.rec_l",
+    "rear.rec_r",
+    "rear.ln4_l",
+    "rear.ln4_r",
+    "rear.ln3_l",
+    "rear.ln3_r",
+    "rear.ph3_l",
+    "rear.ph3_r",
+    "rear.ln2_l",
+    "rear.ln2_r",
+    "rear.ph2_l",
+    "rear.ph2_r",
+    "rear.ln1_l",
+    "rear.ln1_r",
+    "rear.ph1_l",
+    "rear.ph1_r"
+   ]
+  },
+  {
+   "id": "rca_insert",
+   "name": "White insert of the RCA sockets",
+   "kind": "other",
+   "count": 16,
+   "size": {
+    "dia": {"v": 7.6, "c": "photo", "src": "MR+B13", "tol": 0.4},
+    "h": {"v": 3.0, "c": "photo", "src": "B13", "tol": 1.0, "how": "in front of the end of the sleeve and into it"}
+   },
+   "dims": {"hole_dia": {"v": 3.3, "c": "photo", "src": "MR+B13", "tol": 0.3}},
+   "profile": {"kind": "revolve", "rz": [[1.65, 0], [3.8, 0], [3.8, 2.6], [3.4, 3.0], [1.65, 3.0], [1.65, 0]], "base": "inside the sleeve", "c": "photo", "src": "B13", "tol": 0.6},
+   "look": {"type": "ring"},
+   "material": "white plastic",
+   "colour": "#f1efec",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/13_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "MR",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg",
+     "shows": "all sixteen",
+     "found_on": "https://www.varia-instruments.com/"
+    }
+   ],
+   "build": ["Ring with a hole for the plug pin."],
+   "used_for": [
+    "rear.rec_l.insert",
+    "rear.rec_r.insert",
+    "rear.ln4_l.insert",
+    "rear.ln4_r.insert",
+    "rear.ln3_l.insert",
+    "rear.ln3_r.insert",
+    "rear.ph3_l.insert",
+    "rear.ph3_r.insert",
+    "rear.ln2_l.insert",
+    "rear.ln2_r.insert",
+    "rear.ph2_l.insert",
+    "rear.ph2_r.insert",
+    "rear.ln1_l.insert",
+    "rear.ln1_r.insert",
+    "rear.ph1_l.insert",
+    "rear.ph1_r.insert"
+   ]
+  },
+  {
+   "id": "rca_ring_white",
+   "name": "White ring under the RCA socket",
+   "kind": "ring",
+   "count": 8,
+   "size": {"dia": {"v": 14.5, "c": "photo", "src": "MR+B13", "tol": 0.6}, "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "thin insulating washer"}},
+   "profile": {"kind": "solids", "solids": [{"cyl": [14.5, 0.8]}], "base": "face of the socket plate", "c": "photo", "src": "B13", "tol": 0.4},
+   "look": {"type": "ring"},
+   "material": "plastic",
+   "colour": "#e9e9e6",
+   "finish": "matt",
+   "detail": ["Upper row (L)."],
+   "references": [
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/13_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {"source": "MR", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg", "shows": "all", "found_on": "https://www.varia-instruments.com/"}
+   ],
+   "build": ["Disc under the hexagon."],
+   "unknown": ["colour of the upper rings: hardly seen"],
+   "used_for": ["rear.rec_l.ring", "rear.ln4_l.ring", "rear.ln3_l.ring", "rear.ph3_l.ring", "rear.ln2_l.ring", "rear.ph2_l.ring", "rear.ln1_l.ring", "rear.ph1_l.ring"]
+  },
+  {
+   "id": "rca_ring_red",
+   "name": "Red ring under the RCA socket",
+   "kind": "ring",
+   "count": 8,
+   "size": {"dia": {"v": 14.5, "c": "photo", "src": "MR+B13", "tol": 0.6}, "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "thin insulating washer"}},
+   "profile": {"kind": "solids", "solids": [{"cyl": [14.5, 0.8]}], "base": "face of the socket plate", "c": "photo", "src": "B13", "tol": 0.4},
+   "look": {"type": "ring"},
+   "material": "plastic",
+   "colour": "#d4362b",
+   "finish": "matt",
+   "detail": ["Lower row (R)."],
+   "references": [
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/13_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {"source": "MR", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg", "shows": "all", "found_on": "https://www.varia-instruments.com/"}
+   ],
+   "build": ["Disc under the hexagon."],
+   "used_for": ["rear.rec_r.ring", "rear.ln4_r.ring", "rear.ln3_r.ring", "rear.ph3_r.ring", "rear.ln2_r.ring", "rear.ph2_r.ring", "rear.ln1_r.ring", "rear.ph1_r.ring"]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR male socket, HOUSE",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 21.7, "c": "photo", "src": "MR+B07+S_XLR", "tol": 0.2, "how": "round metal collar"},
+    "protrude": {"v": 1.5, "c": "photo", "src": "MR+S_XLR", "tol": 0.6, "how": "in front of the socket plate"}
+   },
+   "dims": {
+    "cavity_dia": {"v": 16.6, "c": "photo", "src": "MR", "tol": 0.4},
+    "cavity_depth": {"v": 13.0, "c": "est", "src": null, "tol": 2, "how": "room for the plug"},
+    "screw_offset": {"v": 9.9, "c": "photo", "src": "MR+S_XLR", "tol": 0.2, "how": "upper left and lower right, 19.8 x 19.8 mm apart"},
+    "pin_circle_r": {"v": 4.0, "c": "photo", "src": "MR", "tol": 0.3}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[8.3, -13], [10.85, -13], [10.85, 1.1], [10.45, 1.5], [8.3, 1.5], [8.3, -13]]},
+     {"cyl": [16.6, 0.5], "at": [0, 0, -13], "colour": "#0c0c0d"},
+     {"cyl": [7.0, 5.0], "at": [-9.9, -9.9, -1.0], "cut": true},
+     {"cyl": [7.0, 5.0], "at": [9.9, 9.9, -1.0], "cut": true},
+     {"rz": [[0, 0], [1.2, 0], [1.2, 11.2], [0.6, 11.9], [0, 12]], "at": [-4, -0.2, -12.5], "colour": "#d8b060", "metal": true},
+     {"rz": [[0, 0], [1.2, 0], [1.2, 11.2], [0.6, 11.9], [0, 12]], "at": [4, -0.2, -12.5], "colour": "#d8b060", "metal": true},
+     {"rz": [[0, 0], [1.2, 0], [1.2, 11.2], [0.6, 11.9], [0, 12]], "at": [0, 3.9, -12.5], "colour": "#d8b060", "metal": true}
+    ],
+    "base": "face of the socket plate",
+    "c": "photo",
+    "src": "MR+S_XLR",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "nickel plated metal, black inside, gold pins",
+   "colour": "#c9c7c0",
+   "finish": "satin nickel",
+   "references": [
+    {"source": "MR", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg", "shows": "both", "found_on": "https://www.varia-instruments.com/"},
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/14_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {"source": "S_XLR", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/manual/114029_neurik_connectors_guide.pdf", "shows": "drawing", "pdf_page": 20}
+   ],
+   "build": ["Collar with an open cup and three pins."],
+   "standard_part": "xlr_male_pcb_neutrik_b",
+   "used_for": ["rear.house_l", "rear.house_r"]
+  },
+  {
+   "id": "xlr_female",
+   "name": "XLR female socket, MIC",
+   "kind": "socket",
+   "count": 1,
+   "size": {"dia": {"v": 21.7, "c": "photo", "src": "MR+B07+S_XLR", "tol": 0.2, "how": "round metal collar"}, "protrude": {"v": 1.5, "c": "photo", "src": "MR+S_XLR", "tol": 0.6}},
+   "dims": {
+    "insert_dia": {"v": 16.5, "c": "photo", "src": "MR+B13", "tol": 0.5, "how": "black, three holes"},
+    "screw_offset": {"v": 9.9, "c": "photo", "src": "MR+S_XLR", "tol": 0.2}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[9.9, -13], [10.85, -13], [10.85, 1.1], [10.45, 1.5], [9.9, 1.5], [9.9, -13]]},
+     {"cyl": [16.5, 13.0], "at": [0, 0, -13], "colour": "#1b1b1d"},
+     {"cyl": [2.6, 9.0], "at": [-4, 0.2, -8.0], "cut": true},
+     {"cyl": [2.6, 9.0], "at": [4, 0.2, -8.0], "cut": true},
+     {"cyl": [2.6, 9.0], "at": [0, 4.0, -8.0], "cut": true},
+     {"cyl": [7.0, 5.0], "at": [-9.9, -9.9, -1.0], "cut": true},
+     {"cyl": [7.0, 5.0], "at": [9.9, 9.9, -1.0], "cut": true}
+    ],
+    "base": "face of the socket plate",
+    "c": "photo",
+    "src": "MR+S_XLR",
+    "tol": 0.4
+   },
+   "look": {"type": "socket", "style": "xlr_female"},
+   "material": "nickel plated metal, black insert",
+   "colour": "#c9c7c0",
+   "finish": "satin nickel",
+   "references": [
+    {"source": "MR", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg", "shows": "straight", "found_on": "https://www.varia-instruments.com/"},
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/13_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {"source": "S_XLR", "url": "https://images.static-thomann.de/pics/atg/atgdata/document/manual/114029_neurik_connectors_guide.pdf", "shows": "drawing", "pdf_page": 20}
+   ],
+   "build": ["Collar with a black insert and three holes."],
+   "standard_part": "xlr_female_pcb_neutrik_b",
+   "used_for": ["rear.mic"]
+  },
+  {
+   "id": "xlr_latch",
+   "name": "PUSH latch of the MIC socket",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.0, "c": "photo", "src": "MR+B13", "tol": 0.5},
+    "hgt": {"v": 5.5, "c": "photo", "src": "MR+B13", "tol": 0.5},
+    "h": {"v": 1.5, "c": "photo", "src": "MR+S_XLR", "tol": 0.6}
+   },
+   "look": {"type": "button", "style": "latch"},
+   "material": "metal, nickel plated",
+   "colour": "#d5d3cc",
+   "finish": "polished, raised word PUSH",
+   "printed": "PUSH, raised",
+   "references": [
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/13_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {"source": "MR", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg", "shows": "straight", "found_on": "https://www.varia-instruments.com/"}
+   ],
+   "build": ["Small curved tab above the collar."],
+   "used_for": ["rear.mic.latch"]
+  },
+  {
+   "id": "ground_post",
+   "name": "Ground post with a knurled nut",
+   "kind": "terminal",
+   "count": 3,
+   "size": {"dia": {"v": 10.0, "c": "photo", "src": "MR+B13", "tol": 0.4, "how": "knurled nut"}, "protrude": {"v": 15.0, "c": "photo", "src": "MR+MIR", "tol": 1.5}},
+   "dims": {"bore_dia": {"v": 5.0, "c": "photo", "src": "B13", "tol": 0.5, "how": "dark hollow in the end"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [10.0, 14.6]}, {"cyl": [7.0, 0.4], "at": [0, 0, 14.6]}, {"cyl": [5.0, 6], "at": [0, 0, 9.5], "cut": true}],
+    "base": "face of the socket plate",
+    "c": "photo",
+    "src": "B13+MR",
+    "tol": 0.8
+   },
+   "look": {"type": "terminal", "style": "ground"},
+   "material": "brass, nickel plated",
+   "colour": "#c9c8c3",
+   "finish": "bright, knurled",
+   "references": [
+    {
+     "source": "B13",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/13_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {"source": "MR", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg", "shows": "all three", "found_on": "https://www.varia-instruments.com/"},
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/07_Varia-Instruments_RDM40.jpg",
+     "shows": "all three",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Knurled cylinder with a hollow end."],
+   "used_for": ["rear.ground_3", "rear.ground_2", "rear.ground_1"]
+  },
+  {
+   "id": "mains_module",
+   "name": "Mains module: frame with inlet",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 43.6, "c": "photo", "src": "MR+B07", "tol": 0.8},
+    "hgt": {"v": 28.6, "c": "photo", "src": "MR+B07", "tol": 0.8},
+    "protrude": {"v": 1.5, "c": "photo", "src": "MR+B14", "tol": 0.8, "how": "in front of the socket plate"}
+   },
+   "dims": {"corner_r": {"v": 2.0, "c": "photo", "src": "MR", "tol": 0.6}},
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [43.6, 28.6, 21.5], "r": 2.0, "at": [0, 0, -20.0]},
+     {"box": [12.6, 23.0, 14], "r": 1.0, "at": [-14.6, 0, -4.0], "cut": true},
+     {"box": [11.0, 22.0, 3], "r": 0.5, "at": [-1.2, 0, 0.0], "cut": true},
+     {"box": [15.6, 25.0, 20], "r": 1.0, "at": [13.2, 0, -16.0], "cut": true}
+    ],
+    "base": "face of the socket plate",
+    "c": "photo",
+    "src": "MR+B14",
+    "tol": 0.8
+   },
+   "look": {"type": "socket", "style": "iec"},
+   "material": "black plastic",
+   "colour": "#161618",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/14_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {"source": "MR", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg", "shows": "straight", "found_on": "https://www.varia-instruments.com/"},
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/07_Varia-Instruments_RDM40.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Frame with three wells: rocker, fuse drawer, inlet."],
+   "unknown": ["make"],
+   "used_for": ["rear.mains"]
+  },
+  {
+   "id": "mains_rocker",
+   "name": "Rocker of the mains switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 11.0, "c": "photo", "src": "MR+B07", "tol": 0.5},
+    "hgt": {"v": 20.0, "c": "photo", "src": "MR+B07", "tol": 0.6},
+    "h": {"v": 4.0, "c": "est", "src": null, "tol": 1.0, "how": "leaning face"}
+   },
+   "look": {"type": "switch", "style": "rocker"},
+   "material": "black plastic with a green window",
+   "colour": "#1d1d20",
+   "finish": "satin",
+   "light": {"colour": "#2fe05a", "where": "window in the lower half", "off": "dark green"},
+   "printed": "white ring (off), green window at the lower end",
+   "motion": {"kind": "toggle", "axis": "x", "positions": 2, "turn_deg": {"v": 12.0, "c": "est", "src": null, "tol": 4, "how": "usual rocker"}},
+   "references": [
+    {
+     "source": "MR",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg",
+     "shows": "straight, lit",
+     "found_on": "https://www.varia-instruments.com/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/14_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    },
+    {
+     "source": "B07",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/07_Varia-Instruments_RDM40.jpg",
+     "shows": "straight",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Rocker with a white ring above and a green window below."],
+   "used_for": ["rear.mains.switch"]
+  },
+  {
+   "id": "fuse_drawer",
+   "name": "Fuse drawer",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.4, "c": "photo", "src": "MR+B07", "tol": 0.5},
+    "hgt": {"v": 21.0, "c": "photo", "src": "MR+B07", "tol": 0.6},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.6, "how": "almost level with the frame"}
+   },
+   "look": {"type": "panel"},
+   "material": "black plastic",
+   "colour": "#1c1c1f",
+   "finish": "satin",
+   "references": [
+    {"source": "MR", "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg", "shows": "straight", "found_on": "https://www.varia-instruments.com/"},
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/14_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Flat drawer front with a tab at each end."],
+   "used_for": ["rear.mains.fuse"]
+  },
+  {
+   "id": "mains_blade",
+   "name": "Blade of the mains inlet",
+   "kind": "other",
+   "count": 3,
+   "size": {
+    "w": {"v": 4.0, "c": "est", "src": null, "tol": 0.3, "how": "std:iec_c14_switch_fuse_module; lies along x"},
+    "hgt": {"v": 2.0, "c": "est", "src": null, "tol": 0.3, "how": "std:iec_c14_switch_fuse_module"},
+    "h": {"v": 14.0, "c": "est", "src": null, "tol": 2, "how": "std:iec_c14_switch_fuse_module"}
+   },
+   "look": {"type": "pin"},
+   "material": "brass, nickel plated",
+   "colour": "#c8cacd",
+   "finish": "bright",
+   "references": [
+    {
+     "source": "MR",
+     "url": "https://www.varia-instruments.com/images/rdm40/RDM40_HiRes_Rear.jpg",
+     "shows": "three in the inlet",
+     "found_on": "https://www.varia-instruments.com/"
+    },
+    {
+     "source": "B14",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2021/03/14_Varia-Instruments_RDM40.jpg",
+     "shows": "from close",
+     "found_on": "https://www.bonedo.de/artikel/varia-instruments-rdm40-rotary-mixer-test/"
+    }
+   ],
+   "build": ["Flat blade."],
+   "used_for": ["rear.mains.blade_1", "rear.mains.blade_2", "rear.mains.blade_3"]
+  }
+ ]
+}

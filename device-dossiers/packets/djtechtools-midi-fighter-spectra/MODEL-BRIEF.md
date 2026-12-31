@@ -1,0 +1,96 @@
+# Midi Fighter Spectra: build brief
+
+A flat soft square, 151 mm wide: one black silicone case with a sloping rim, a plain matt plate with 16 round Sanwa arcade buttons in clear rings that light up in any colour, three soft domes on each end, and a clear bottom through which the white circuit board can be seen.
+
+Body 151 x 151 mm, top face 38.87 mm above the desk. Read `parts.json` for every piece, `assembly.json` for where each goes, `images.json` for reference pictures.
+
+## Start from
+
+The Midi Fighter 3D shares only the family of the arcade button (its ring is 27.2, here 27.5; its plunger has a groove, here none). The case is another one: no hard frame, no corner feet, no bank keys, USB at the rear.
+
+## New shapes
+
+- case: one soft moulding, sloping rim, walls that lean in downward by 0.5 mm, funnel round the USB socket.
+- base_plate: clear plate with eight slots; the ribs of the case stand through them and are the feet.
+- arcade_ring: clear ring with four rough fields and four bright arcs inside; it needs real refraction to look right.
+- pcb: white board in full view from below with chips, solder and yellow tabs.
+
+## Pieces
+
+| piece | count | size (mm) | height | colour and finish | look at |
+| --- | --- | --- | --- | --- | --- |
+| Case: one silicone moulding with walls, sloping rim, bottom flange, ribs and side buttons (`case`) | 1 | 151 photo ±0.15 x 151 photo ±0.15 | 37.95 photo ±0.2 | #2a2a30; matt and soft, a little dust and lint shows on it; white edition #e9eaec, slightly see-through | [FRONT](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064753.jpg), [FL](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064728.jpg), [REARHIGH](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064734.jpg) |
+| Rib of the case that stands through the base plate: one of eight feet (`foot_rib`) | 8 | 25 photo ±0.15 x 2.45 photo ±0.12 | 3.83 photo ±1 | #26262b; matt, dusty where it touches the desk | [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg), [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [REAR](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064723.jpg) |
+| Clear base plate (`base_plate`) | 1 | 144.4 photo ±0.2 x 144.5 photo ±0.2 | 3 est ±1 | #e9eef2; polished and fully clear; the cut edges of plate and slots shine as thin white lines; fine scratches and dust | [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg), [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906) |
+| Countersunk screw of the base plate (`screw_case`) | 4 | 5.2 photo ±0.15 dia | 1.65 pub ±0.1 | #c9c9c6; bright, small scratches round the cross | [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg), [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906) |
+| Corner post behind a case screw (`corner_post`) | 4 | 8 photo ±1 dia | 29.6 est ±3 | #d9dadd; hidden; only a round shadow shows | [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg), [CLEARTOP](https://cdm.link/files/2013/01/IMG_8722.jpg), [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg) |
+| Top plate with the button holes (`top_plate`) | 1 | 143.35 photo ±0.1 x 143.35 photo ±0.1 | 3 est ±0.9 | #1b1d24; matt with a very fine grain, single dust specks; its cut edge is glossy; white edition #eceef0 | [TOP](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064748.jpg), [FRONT](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064753.jpg), [USED3](https://store.djtechtools.com/cdn/shop/files/SpectraB-Stock3.jpg?v=1748270772) |
+| Arcade button housing with the clear ring (`arcade_ring`) | 16 | 27.5 drw ±0.1 dia | 2.8 drw ±0.1 | #e2e8ee; polished, fully see-through; light bends in its curved edge; fine upright scratches on the inner faces | [TOP](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064748.jpg), [FRONT](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064753.jpg), [USED5](https://store.djtechtools.com/cdn/shop/files/SpectraB-Stock5.jpg?v=1748270772) |
+| Arcade button plunger (`arcade_plunger`) | 16 | 19.3 photo ±0.1 dia | 6.28 photo ±0.1 | #101116; glossy black, sharp reflections; white (#f3f4f5) on the white edition, gold or silver mirror finish on the special editions | [REAR](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064723.jpg), [TOP](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064748.jpg), [OBSC](https://paradisearcadeshop.com/cdn/shop/products/OBSC-24_965824eb-df32-45b9-b5e8-532eecaa3bed.png?v=1774748961) |
+| Switch block under the arcade button (`arcade_switch`) | 16 | 12.2 drw ±0.6 x 8 est ±2 | 13.4 drw ±0.2 | #1b1b1c; matt block, hidden; the bright yellow tabs stand out of the board and are seen from below | [OBSC](https://paradisearcadeshop.com/cdn/shop/products/OBSC-24_965824eb-df32-45b9-b5e8-532eecaa3bed.png?v=1774748961), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [OBSCSIDE](https://paradisearcadeshop.com/cdn/shop/products/sanwa-obsc-24-snap-in-button-clear-white_4cdea80d-143c-401b-9f8e-7997bfe28336.jpg?v=1774748960) |
+| Side button: dome of the case wall (`side_key`) | 6 | 11.5 photo ±0.4 dia | 1.15 photo ±0.15 | #2a2a30; matt like the wall, no sign on it, no light | [RIGHT](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064764.jpg), [LEFT](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064763.jpg), [GOLDSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-gold-side.jpg?v=1747151906) |
+| Tact switch behind a side button (`side_switch`) | 6 | 7.5 3p ±0.3 x 6.8 est ±0.5 | 7.1 3p ±0.4 | #17181b; matt black, steel holder; its edge can be seen from below beside the board | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg) |
+| USB type B socket (`usb_b`) | 1 | 11.03 photo ±0.15 x 10.35 photo ±0.2 |  | #cfd0d2; bright metal front with thin slits, black inside, dark grey tongue with the moulded figures 1 to 4 | [REAR](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064723.jpg), [REARHIGH](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064734.jpg), [WREAR](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064043.jpg) |
+| Circuit board (`pcb`) | 1 | 129.05 photo ±0.1 x 129.92 photo ±0.1 | 1.6 est ±0.1 | #c6d4e8; satin, white with a cool blue touch; the copper tracks show as fine raised lines under the lacquer | [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg), [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906) |
+| Solder points of one arcade button on the board (`button_solder`) | 16 | 11.8 photo ±0.2 x 6 photo ±0.3 | 0.5 est ±0.3 | #c9cdd0; bright, uneven, wet look; a thin dark line round each oval | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906) |
+| Pan head screw of the circuit board (`screw_m3`) | 4 | 6.35 photo ±0.1 dia | 2.4 est ±0.3 | #b9b7b3; bright, in full view through the clear plate | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg) |
+| White LED for the light under the unit (`ground_led`) | 4 | 3.4 photo ±0.2 x 1.6 photo ±0.1 | 0.8 est ±0.3 | #e9e27a; pale lemon yellow when off | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [GUIDE](https://s3.amazonaws.com/MF_Support_Docs/Midi+Fighter+Spectra+User+Guide.pdf#page=13) |
+| RGB LED for the ring light (`rgb_led`) | 32 | 3.5 3p ±0.8 x 2.8 3p ±0.8 | 1.9 est ±0.5 | #e9e9e4; hidden; only its light is seen through the ring | [TOP](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064748.jpg), [USED5](https://store.djtechtools.com/cdn/shop/files/SpectraB-Stock5.jpg?v=1748270772), [GUIDE](https://s3.amazonaws.com/MF_Support_Docs/Midi+Fighter+Spectra+User+Guide.pdf#page=13) |
+| Main chip (`chip_main`) | 1 | 10 photo ±0.15 x 10 photo ±0.15 | 1.1 est ±0.2 | #1b1d22; matt, faint grey lettering | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg) |
+| LED driver chip (`chip_led_driver`) | 3 | 9.75 photo ±0.15 x 4.4 photo ±0.15 | 1.1 est ±0.2 | #1b1d22; matt, grey lettering | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg) |
+| Key reader chip (`chip_key_reader`) | 3 | 5.15 photo ±0.15 x 4.35 photo ±0.15 | 1.1 est ±0.2 | #1b1d22; matt, grey lettering | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg) |
+| Protection chip of the USB port (`chip_usb_guard`) | 1 | 3 photo ±0.15 x 1.65 photo ±0.15 | 1.1 est ±0.2 | #1b1d22; matt | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg) |
+| Crystal (`chip_crystal`) | 1 | 11.6 photo ±0.15 x 4.9 photo ±0.15 | 3.5 est ±0.2 | #a9a49c; satin metal with a bright round edge | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg) |
+| Small square switch on the board (`reset_switch`) | 1 | 5.55 photo ±0.15 x 5.55 photo ±0.15 | 1.5 est ±0.2 | #b9b2a4; satin steel | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg) |
+| Block of four resistors (`resistor_net`) | 3 | 3.2 photo ±0.15 x 1.6 photo ±0.15 | 0.5 est ±0.2 | #17181b; matt with white figures | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg) |
+| Small resistor (`smd_resistor`) | 8 | 2.5 photo ±0.15 x 0.95 photo ±0.15 | 0.45 est ±0.2 | #17181b; tiny, bright ends | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg) |
+| Small capacitor (`smd_capacitor`) | 15 | 2.5 photo ±0.15 x 0.95 photo ±0.15 | 0.8 est ±0.2 | #a08a72; tiny, bright ends | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg) |
+| Large capacitor beside the USB socket (`smd_capacitor_big`) | 1 | 4.1 photo ±0.15 x 1.7 photo ±0.15 | 1.6 est ±0.2 | #a5694a; tiny, bright ends | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg) |
+| Small filter beside the USB socket (`smd_filter`) | 1 | 2.8 photo ±0.15 x 1.35 photo ±0.15 | 0.9 est ±0.2 | #23262c; tiny, bright ends | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906), [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg) |
+| Ten open solder holes for a plug (`header_pads`) | 1 | 11.7 photo ±0.1 x 4.1 photo ±0.1 | 0.05 est ±0.03 | #cfd2d4; bright rings | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [INSIDE](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-rear-circuit-board.jpg?v=1747151906) |
+| Solder points of the USB socket (`usb_solder`) | 1 | 15.5 photo ±0.2 x 7.2 photo ±0.2 | 0.9 est ±0.4 | #c9cdd0; bright cones | [UNDERW](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064063.jpg), [UNDER](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064743.jpg) |
+| USB cable that comes with the unit (`usb_cable`) | 1 | 4.5 est ±1 dia |  | #17181b; matt | [CABLE](https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/19064758.jpg), [TRIO](https://store.djtechtools.com/cdn/shop/products/midi-fighter-spectra-gold-silver-black-side.jpg?v=1747151906) |
+
+## How each piece is built
+
+- **Case: one silicone moulding with walls, sloping rim, bottom flange, ribs and side buttons**: Rounded box after the outline: 151.0 wide at the seam, 149.8 at the foot of the wall, corner radius 11, underside 0.83 above the desk. Rim opening 144.9 x 144.8, corner radius 7.95, down to the plate; a ledge under it carries the plate (est). Open it from below: pocket 144.8 for the clear plate, then the window 132.2 with corner radius 29 in the flange. Rear wall: sink a four-sided funnel from 18.0 x 17.9 to 12.0 x 11.4, 1.3 deep, its middle 19.8 above the desk and x 75.3; go on straight through the wall. Add a thin dark line 0.1 mm deep at 36.85 above the desk. Give the faces a tiny bulge of 0.2 mm: rubber is never quite flat.
+- **Rib of the case that stands through the base plate: one of eight feet**: Bar 25.0 x 2.45 with round ends, from the desk up through the slot into the flange. Leave 0.28 mm of clear slot on every side.
+- **Clear base plate**: Plate 144.4 x 144.5 with corner radius 12.1, its underside level with the foot of the walls (about 0.85 above the desk). Use real glass with refraction 1.49; let the cut edges catch light. Cut the eight slots 25.55 x 3.0 with round ends and four 90 degree countersinks of 6.82 mm.
+- **Countersunk screw of the base plate**: Four in the corners, 63.6 mm from the middle both ways, cross recess turned at random. Sink the head 0.8 mm into the clear plate.
+- **Corner post behind a case screw**: Round post 8 mm from the flange up to the top plate, one behind each case screw. Hidden: only needed for a cut view.
+- **Top plate with the button holes**: Plate 143.35 x 143.35, corner radius 7.17; its top is the highest flat face, 38.87 above the desk. Sixteen round holes of 24 mm, pitch 30.0 both ways, the first at x 30.5, y 30.5. Keep the dark gap of 0.75 mm to the rim all round.
+- **Arcade button housing with the clear ring**: Turn the ring profile. Use glass with refraction 1.58, not a grey plastic. Put the four rough fields and the four arcs inside it, as listed. Add the body under the plate: four wall pieces, a ring at the lower end, two clips. Turn the finished button by 14.5 degrees counter-clockwise.
+- **Arcade button plunger**: Turn the profile; keep it smooth, no edge at the shoulder. Press travel 2 mm straight down.
+- **Switch block under the arcade button**: Hidden: a plain block with two tabs is enough. The tab tips stand about 4 mm out of the underside of the board and are seen through the clear plate.
+- **Side button: dome of the case wall**: Ball cap 11.5 mm wide and 1.15 mm high, joined to the wall. Three on each end: middles 20 mm apart, 18.7 above the desk.
+- **Tact switch behind a side button**: Plain body in a thin steel holder; the round button points to the outside. Its lower edge shows between board and case from below.
+- **USB type B socket**: Metal front 11.03 x 10.35 with the type B opening, cut corners up, 3.45 mm behind the wall. Black inside, tongue 5.6 x 3.18 with a bevelled front, in the middle of the opening. Two gold contacts over and two under the tongue.
+- **Circuit board**: Outline from the list, 1.6 thick. Put the parts on its lower side: they are in full view through the clear plate. Four black rings of 9.8 mm and tinned rings of 8.8 mm round the screws.
+- **Solder points of one arcade button on the board**: Two oval solder hills 3.3 x 5.0, turned 15 degrees with the button; the yellow tab of the switch stands out of each.
+- **Pan head screw of the circuit board**: Four in a 60 mm square, in line with the gaps between the buttons.
+- **White LED for the light under the unit**: One beside each board screw, turned 45 degrees.
+- **RGB LED for the ring light**: Two for each arcade button on the upper side of the board. In Blender let the ring itself glow, brighter at these two places.
+- **Main chip**: Turn it by 45 degrees.
+- **LED driver chip**: Three in a column on the right side as seen from below with the front edge up.
+- **Key reader chip**: Three in a column on the left side as seen from below with the front edge up.
+- **Protection chip of the USB port**: One, legs toward the front and the rear.
+- **Crystal**: Turn it by 45 degrees beside the main chip.
+- **Small square switch on the board**: Turn it by 45 degrees, in the middle line, 30.1 mm in front of the middle of the board.
+- **Block of four resistors**: One beside each key reader.
+- **Small resistor**: Places in the list; the long side is turned as given.
+- **Small capacitor**: Places in the list; the long side is turned as given.
+- **Large capacitor beside the USB socket**: Places in the list; the long side is turned as given.
+- **Small filter beside the USB socket**: Places in the list; the long side is turned as given.
+- **Ten open solder holes for a plug**: Turn it by 45 degrees beside the main chip; no plug is fitted.
+- **Solder points of the USB socket**: Two cones of 3.5 mm and four of 1.55 mm on the USB tab.
+- **USB cable that comes with the unit**: Loose piece in the box; leave it off in the normal view.
+
+## What each control does
+
+- Arcade button: press 2 mm down, its clear ring lights up; the plunger stays black.
+- Side button: press the soft dome toward the middle.
+- Four white LEDs light the desk under the unit.
+
+## Leave blank
+
+- Maker and partner logos (`brand_mark` zones).

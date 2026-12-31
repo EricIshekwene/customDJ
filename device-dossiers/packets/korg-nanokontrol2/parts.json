@@ -1,0 +1,1492 @@
+{
+ "schema": "parts/2.0",
+ "id": "korg-nanokontrol2",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "upper_case",
+   "name": "Upper case: walls, ledge and the rise to the top face",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 325.0, "c": "pub", "src": "SPEC", "how": "stated by the maker; the top drawing is 325.0 x 83.05 with one scale"},
+    "d": {"v": 83.0, "c": "pub", "src": "SPEC"},
+    "h": {"v": 12.86, "c": "drw", "src": "SIDE", "tol": 0.2, "how": "parting line to the flat top face"}
+   },
+   "dims": {
+    "ledge_w": {"v": 1.99, "c": "drw", "src": "SIDE", "tol": 0.2, "how": "flat ledge on top of the wall"},
+    "ledge_z": {"v": 14.14, "c": "drw", "src": "SIDE", "tol": 0.2},
+    "rise_foot_to_edge": {"v": 2.7, "c": "drw", "src": "SIDE", "tol": 0.2, "how": "width of the hollow curve"},
+    "flat_top_w": {"v": 315.62, "c": "drw", "src": "SIDE+TOP", "tol": 0.4},
+    "flat_top_d": {"v": 73.62, "c": "drw", "src": "SIDE+TOP", "tol": 0.4},
+    "flat_top_corner_r": {"v": 5.37, "c": "drw", "src": "TOP+SIDE", "tol": 0.4, "how": "corner radius 10.06 less 4.69"},
+    "wall_rear": {"v": 2.06, "c": "photo", "src": "IN_SHELL", "tol": 0.3, "how": "thickness of the rear wall"},
+    "wall_front": {"v": 1.9, "c": "photo", "src": "IN_SHELL", "tol": 0.3, "how": "thickness of the front wall"},
+    "wall_ends": {"v": 3.9, "c": "photo", "src": "IN_SHELL", "tol": 0.5, "how": "thickness of the end walls"},
+    "skin": {"v": 1.76, "c": "photo", "src": "IN_SHELL+OPEN", "tol": 0.3, "how": "thickness of the top"},
+    "usb_opening_w": {"v": 8.6, "c": "photo", "src": "WLEFT+ULEFT", "tol": 0.3},
+    "usb_opening_h": {"v": 4.35, "c": "photo", "src": "WLEFT+ULEFT", "tol": 0.3},
+    "strap_hole_w": {"v": 2.9, "c": "photo", "src": "UREAR", "tol": 0.4, "how": "each of the two holes"},
+    "strap_hole_h": {"v": 2.0, "c": "photo", "src": "UREAR", "tol": 0.3}
+   },
+   "profile": {
+    "what": "rounded box whose sides step in at the top [distance from the outer edge, height]; hollow inside; a pocket for the top face that is modelled as a plate of its own",
+    "base": "parting line, 4.8 mm above the desk",
+    "c": "drw",
+    "src": "SIDE",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0, 0], [0, 9.34], [1.99, 9.34], [2.84, 9.52], [3.58, 10.02], [4.17, 10.78], [4.55, 11.75], [4.69, 12.86]], "w": 325, "d": 83, "r": 10.06},
+     {"box": [315.62, 73.62, 6], "r": 10.06, "at": [0, 0, 11.1], "cut": true},
+     {"box": [317.2, 79.0, 8.6], "r": 7.5, "at": [0, 0.08, -1], "cut": true},
+     {"box": [312.0, 70.0, 6], "r": 4, "at": [0, 0, 6], "cut": true},
+     {"box": [8, 8.6, 4.35], "at": [-160.5, -12.1, 2.71], "cut": true},
+     {"box": [2.9, 8, 2.0], "at": [-121.2, -40.0, 3.4], "cut": true},
+     {"box": [2.9, 8, 2.0], "at": [-115.4, -40.0, 3.4], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#2b2b2c",
+   "finish": "fine even grain, satin",
+   "detail": [
+    "Upper case and top cover are ONE moulding in the real unit: join them, no line may show between them.",
+    "The same step runs round all four sides: wall, flat ledge 2 mm wide, hollow curve, sharp edge of the flat top face.",
+    "Left end: USB socket. Rear wall: two small square holes for a strap, a bridge behind them. Front wall and right end are plain, no printing on any wall."
+   ],
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://cdn.korg.com/us/support/download/files/b61f4da2e9b32e7825edc729e7d71a0d.pdf?response-content-disposition=inline%3Bfilename%2A%3DUTF-8%27%27nanoKONTROL2_OM_EFGSCJ2.pdf&response-content-type=application%2Fpdf%3B",
+     "shows": "outline of the left end",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/159/1912/",
+     "pdf_page": 3
+    },
+    {
+     "source": "WLEFT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/14291868.jpg",
+     "shows": "left end straight on",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_white.htm"
+    },
+    {
+     "source": "ULEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_171015.jpg",
+     "shows": "left end, black",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    },
+    {
+     "source": "URIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_171028.jpg",
+     "shows": "right end, black",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    },
+    {
+     "source": "UREAR",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_170943.jpg",
+     "shows": "rear wall",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    },
+    {
+     "source": "UFRONT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_170958.jpg",
+     "shows": "front wall",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    },
+    {
+     "source": "IN_SHELL",
+     "url": "https://guide-images.cdn.ifixit.com/igi/YGjci4bGIrkYy6y5.full",
+     "shows": "from inside",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    }
+   ],
+   "build": [
+    "Rounded box 325 x 83 with corner radius 10.06 from the parting line up.",
+    "Step the sides in at the top as the inset list says.",
+    "Hollow it, then cut the USB opening into the left end and the two strap holes into the rear wall."
+   ],
+   "unknown": ["draft of the walls", "radius of the small edge between wall and ledge"],
+   "used_for": ["upper"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover: the flat top face with its openings",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 315.6, "c": "drw", "src": "SIDE+TOP", "tol": 0.4},
+    "d": {"v": 73.6, "c": "drw", "src": "SIDE+TOP", "tol": 0.4},
+    "h": {"v": 1.76, "c": "photo", "src": "IN_SHELL+OPEN", "tol": 0.3},
+    "corner_r": {"v": 5.37, "c": "drw", "src": "TOP+SIDE", "tol": 0.4}
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est), same moulding as the upper case",
+   "colour": "#2b2b2c",
+   "finish": "fine even grain, satin; print is silver grey, flat, slightly more glossy than the plastic",
+   "detail": [
+    "The openings of the keys, the slots and the knob holes have a small rounded upper edge (about 0.3 mm).",
+    "The grey strip of each channel runs from under the knob to the front; its rear right corner is cut at 45 degrees; the slot takes the left half away."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/c8d0cd6808e12d3672845cadcdbbfe9b.pdf?response-content-disposition=inline%3Bfilename%2A%3DUTF-8%27%27nanoKONTROL2_PG_E1.pdf&response-content-type=application%2Fpdf%3B",
+     "shows": "openings and print",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/159/1913/",
+     "pdf_page": 5
+    },
+    {
+     "source": "OPEN",
+     "url": "https://guide-images.cdn.ifixit.com/igi/1yDNXnXlV665ET3L.full",
+     "shows": "openings, slots and scale lines without knobs and caps",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    },
+    {
+     "source": "A",
+     "url": "https://cdn.korg.com/us/products/upload/8e62a2423fbee297ee0a8513243a70f9.jpg",
+     "shows": "whole face, black",
+     "found_on": "https://www.korg.com/us/products/computergear/nanokontrol2/index.php"
+    },
+    {
+     "source": "WTOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/14291858.jpg",
+     "shows": "whole face, white",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_white.htm"
+    }
+   ],
+   "build": ["Flat plate with 8 round holes, 8 slots and 35 key openings from assembly.json.", "Join it to the upper case.", "Print strips, lines, words."],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "bottom_cover",
+   "name": "Bottom cover",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 323.98, "c": "drw", "src": "SIDE+TOP", "tol": 0.3},
+    "d": {"v": 81.98, "c": "drw", "src": "SIDE", "tol": 0.2},
+    "h": {"v": 4.0, "c": "drw", "src": "SIDE", "tol": 0.2, "how": "flat bottom to the parting line"},
+    "corner_r": {"v": 9.55, "c": "drw", "src": "SIDE+TOP", "tol": 0.4}
+   },
+   "dims": {
+    "bevel_in": {"v": 2.8, "c": "drw", "src": "SIDE", "tol": 0.3, "how": "the lower edge is cut off by so much all round"},
+    "set_back": {"v": 0.51, "c": "drw", "src": "SIDE", "tol": 0.2, "how": "narrower than the upper case on each side"},
+    "floor": {"v": 1.8, "c": "est", "src": null, "tol": 0.5, "how": "usual wall of a moulded cover"},
+    "screw_recess_dia": {"v": 6.4, "c": "photo", "src": "UNDER", "tol": 0.6},
+    "label_recess_w": {"v": 82.0, "c": "photo", "src": "UNDER", "tol": 0.5},
+    "label_recess_d": {"v": 21.4, "c": "photo", "src": "UNDER", "tol": 0.5}
+   },
+   "profile": {
+    "what": "flat tray with a bevelled lower edge [distance from the edge, height]",
+    "base": "flat bottom, 0.8 mm above the desk",
+    "c": "drw",
+    "src": "SIDE",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[2.8, 0], [0, 4.0]], "w": 323.98, "d": 81.98, "r": 9.55},
+     {"box": [314, 72, 4], "r": 6, "at": [0, 0, 1.8], "cut": true},
+     {"box": [82.0, 21.4, 1.0], "r": 1.0, "at": [0, -0.7, -0.8], "cut": true},
+     {"cyl": [6.4, 1.9], "at": [-153.5, -36.15, -1.0], "cut": true},
+     {"cyl": [6.4, 1.9], "at": [-153.5, 36.05, -1.0], "cut": true},
+     {"cyl": [6.4, 1.9], "at": [-51.75, -36.15, -1.0], "cut": true},
+     {"cyl": [6.4, 1.9], "at": [-51.75, 36.05, -1.0], "cut": true},
+     {"cyl": [6.4, 1.9], "at": [68.2, -36.15, -1.0], "cut": true},
+     {"cyl": [6.4, 1.9], "at": [68.2, 36.05, -1.0], "cut": true},
+     {"cyl": [6.4, 1.9], "at": [153.55, -36.15, -1.0], "cut": true},
+     {"cyl": [6.4, 1.9], "at": [153.55, 36.05, -1.0], "cut": true}
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#262627",
+   "finish": "fine even grain, satin",
+   "detail": ["Eight screws in flat round recesses near the long edges.", "Six feet.", "The label lies in a shallow recess in the middle."],
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://cdn.korg.com/us/support/download/files/b61f4da2e9b32e7825edc729e7d71a0d.pdf?response-content-disposition=inline%3Bfilename%2A%3DUTF-8%27%27nanoKONTROL2_OM_EFGSCJ2.pdf&response-content-type=application%2Fpdf%3B",
+     "shows": "outline",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/159/1912/",
+     "pdf_page": 3
+    },
+    {
+     "source": "UNDER",
+     "url": "https://guide-images.cdn.ifixit.com/igi/POV1gwajD5wAXVGv.full",
+     "shows": "whole underside, white",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    },
+    {
+     "source": "UUNDER",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_170927.jpg",
+     "shows": "whole underside, black",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    },
+    {
+     "source": "WUNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/14291863.jpg",
+     "shows": "whole underside, white",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_white.htm"
+    },
+    {
+     "source": "UNDER2",
+     "url": "https://guide-images.cdn.ifixit.com/igi/jJDSWLoBi2QPZmAh.full",
+     "shows": "without the screws",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    }
+   ],
+   "build": ["Rounded tray with a bevel of 2.8 x 4 mm round the lower edge.", "Sink the label field and the eight screw recesses."],
+   "unknown": ["depth of the recesses", "ribs inside"],
+   "used_for": ["bottom"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 6,
+   "size": {
+    "dia": {"v": 8.05, "c": "photo", "src": "UNDER", "tol": 0.2, "how": "mean of six"},
+    "h": {"v": 0.8, "c": "drw", "src": "SIDE", "tol": 0.3, "how": "sole of the feet below the bottom"}
+   },
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#141415",
+   "finish": "matt, flat sole",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://guide-images.cdn.ifixit.com/igi/POV1gwajD5wAXVGv.full",
+     "shows": "all six",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    },
+    {
+     "source": "WLEFT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/14291868.jpg",
+     "shows": "two feet from the side",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_white.htm"
+    },
+    {
+     "source": "UUNDER",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_170927.jpg",
+     "shows": "all six, black unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    }
+   ],
+   "build": ["Flat round disc."],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4", "foot_5", "foot_6"]
+  },
+  {
+   "id": "screw_bottom",
+   "name": "Case screw",
+   "kind": "screw",
+   "count": 8,
+   "size": {
+    "dia": {"v": 4.3, "c": "photo", "src": "UNDER", "tol": 0.2, "how": "mean of eight heads"},
+    "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.4, "how": "flat pan head"}
+   },
+   "dims": {"length": {"v": 8.0, "c": "photo", "src": "UNDER2", "tol": 2, "how": "not measured closely"}},
+   "profile": {
+    "what": "low pan head with a cross recess",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.4,
+    "solids": [
+     {"rz": [[0, 0], [2.15, 0], [2.15, 0.7], [1.75, 1.2], [0.9, 1.4], [0, 1.4]]},
+     {"box": [2.4, 0.6, 2], "at": [0, 0, 0.7], "cut": true},
+     {"box": [0.6, 2.4, 2], "at": [0, 0, 0.7], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#111112",
+   "finish": "black, cross recess",
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://guide-images.cdn.ifixit.com/igi/POV1gwajD5wAXVGv.full",
+     "shows": "all eight",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    },
+    {
+     "source": "WUNDER",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/14291863.jpg",
+     "shows": "white unit",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_white.htm"
+    },
+    {
+     "source": "UUNDER",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_170927.jpg",
+     "shows": "black unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    }
+   ],
+   "build": ["Low round head with a cross recess, flush with the bottom."],
+   "unknown": ["thread"],
+   "used_for": ["screw_1", "screw_2", "screw_3", "screw_4", "screw_5", "screw_6", "screw_7", "screw_8"]
+  },
+  {
+   "id": "knob",
+   "name": "Knob",
+   "kind": "knob",
+   "count": 8,
+   "size": {
+    "dia": {"v": 9.95, "c": "drw", "src": "SIDE", "tol": 0.2, "how": "ribbed body at its foot"},
+    "skirt_dia": {"v": 14.0, "c": "drw", "src": "TOP+SIDE", "tol": 0.2},
+    "h": {
+     "v": 11.77,
+     "c": "photo",
+     "src": "BFRONT+WFRONT+WREAR",
+     "tol": 0.25,
+     "how": "top above the flat top face: 11.63 on the black, 11.91 on the white unit; 12.05 in the drawing"
+    },
+    "top_dia": {"v": 7.0, "c": "photo", "src": "BREAR+WREAR", "tol": 0.3, "how": "flat inside the bevel"}
+   },
+   "dims": {
+    "opening_dia": {"v": 10.0, "c": "photo", "src": "OPEN", "tol": 0.15, "how": "hole in the top face, mean of eight"},
+    "gap_under_skirt": {"v": 0.54, "c": "drw", "src": "SIDE", "tol": 0.2},
+    "skirt_edge": {"v": 0.5, "c": "drw", "src": "SIDE", "tol": 0.2, "how": "upright edge of the skirt"},
+    "skirt_top_h": {"v": 2.54, "c": "drw", "src": "SIDE", "tol": 0.2},
+    "ribs": {"v": 60.0, "c": "photo", "src": "WREAR+MAC2", "tol": 2, "how": "counted from the pitch"},
+    "rib_depth": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "seen in the macro photo"},
+    "pointer_w": {"v": 1.1, "c": "photo", "src": "URIGHT", "tol": 0.2, "how": "groove"},
+    "pointer_depth": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "notch in the outline of the used unit"},
+    "body_dia_top": {"v": 8.7, "c": "photo", "src": "BREAR+WREAR", "tol": 0.2, "how": "below the bevel"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [
+     [0, 0.04], [3.0, 0.04], [3.0, 0.54], [7.0, 0.54], [7.0, 1.04], [5.0, 2.54], [4.86, 3.5], [4.78, 5.0], [4.62, 7.0], [4.49, 9.0], [4.35, 10.85], [3.5, 11.77], [0, 11.77]
+    ],
+    "what": "turned knob with fine upright ribs, a smooth skirt and a groove as pointer that runs from near the middle over the edge down to the skirt; the pointer looks to the rear at the middle position",
+    "base": "flat top face",
+    "c": "photo",
+    "src": "SIDE+WREAR+BREAR",
+    "tol": 0.2,
+    "solids": [
+     {
+      "rz": [
+       [0, 0.04], [3.0, 0.04], [3.0, 0.54], [7.0, 0.54], [7.0, 1.04], [5.0, 2.54], [4.86, 3.5], [4.78, 5.0], [4.62, 7.0], [4.49, 9.0], [4.35, 10.85], [3.5, 11.77],
+       [0, 11.77]
+      ]
+     },
+     {"cyl": [0.36, 7.9], "at": [1.031, -4.852, 2.75], "axis": [-0.015, 0.071, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [1.533, -4.717, 2.75], "axis": [-0.022, 0.069, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [2.017, -4.531, 2.75], "axis": [-0.03, 0.066, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [2.48, -4.295, 2.75], "axis": [-0.036, 0.063, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [2.915, -4.013, 2.75], "axis": [-0.043, 0.059, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [3.319, -3.686, 2.75], "axis": [-0.049, 0.054, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [3.686, -3.319, 2.75], "axis": [-0.054, 0.049, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [4.013, -2.915, 2.75], "axis": [-0.059, 0.043, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [4.295, -2.48, 2.75], "axis": [-0.063, 0.036, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [4.531, -2.017, 2.75], "axis": [-0.066, 0.03, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [4.717, -1.533, 2.75], "axis": [-0.069, 0.022, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [4.852, -1.031, 2.75], "axis": [-0.071, 0.015, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [4.933, -0.518, 2.75], "axis": [-0.072, 0.008, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [4.96, -0.0, 2.75], "axis": [-0.073, 0.0, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [4.933, 0.518, 2.75], "axis": [-0.072, -0.008, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [4.852, 1.031, 2.75], "axis": [-0.071, -0.015, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [4.717, 1.533, 2.75], "axis": [-0.069, -0.022, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [4.531, 2.017, 2.75], "axis": [-0.066, -0.03, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [4.295, 2.48, 2.75], "axis": [-0.063, -0.036, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [4.013, 2.915, 2.75], "axis": [-0.059, -0.043, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [3.686, 3.319, 2.75], "axis": [-0.054, -0.049, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [3.319, 3.686, 2.75], "axis": [-0.049, -0.054, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [2.915, 4.013, 2.75], "axis": [-0.043, -0.059, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [2.48, 4.295, 2.75], "axis": [-0.036, -0.063, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [2.017, 4.531, 2.75], "axis": [-0.03, -0.066, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [1.533, 4.717, 2.75], "axis": [-0.022, -0.069, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [1.031, 4.852, 2.75], "axis": [-0.015, -0.071, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [0.518, 4.933, 2.75], "axis": [-0.008, -0.072, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [0.0, 4.96, 2.75], "axis": [-0.0, -0.073, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-0.518, 4.933, 2.75], "axis": [0.008, -0.072, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-1.031, 4.852, 2.75], "axis": [0.015, -0.071, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-1.533, 4.717, 2.75], "axis": [0.022, -0.069, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-2.017, 4.531, 2.75], "axis": [0.03, -0.066, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-2.48, 4.295, 2.75], "axis": [0.036, -0.063, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-2.915, 4.013, 2.75], "axis": [0.043, -0.059, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-3.319, 3.686, 2.75], "axis": [0.049, -0.054, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-3.686, 3.319, 2.75], "axis": [0.054, -0.049, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-4.013, 2.915, 2.75], "axis": [0.059, -0.043, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-4.295, 2.48, 2.75], "axis": [0.063, -0.036, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-4.531, 2.017, 2.75], "axis": [0.066, -0.03, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-4.717, 1.533, 2.75], "axis": [0.069, -0.022, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-4.852, 1.031, 2.75], "axis": [0.071, -0.015, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-4.933, 0.518, 2.75], "axis": [0.072, -0.008, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-4.96, 0.0, 2.75], "axis": [0.073, -0.0, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-4.933, -0.518, 2.75], "axis": [0.072, 0.008, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-4.852, -1.031, 2.75], "axis": [0.071, 0.015, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-4.717, -1.533, 2.75], "axis": [0.069, 0.022, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-4.531, -2.017, 2.75], "axis": [0.066, 0.03, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-4.295, -2.48, 2.75], "axis": [0.063, 0.036, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-4.013, -2.915, 2.75], "axis": [0.059, 0.043, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-3.686, -3.319, 2.75], "axis": [0.054, 0.049, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-3.319, -3.686, 2.75], "axis": [0.049, 0.054, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-2.915, -4.013, 2.75], "axis": [0.043, 0.059, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-2.48, -4.295, 2.75], "axis": [0.036, 0.063, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-2.017, -4.531, 2.75], "axis": [0.03, 0.066, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-1.533, -4.717, 2.75], "axis": [0.022, 0.069, 1], "cut": true},
+     {"cyl": [0.36, 7.9], "at": [-1.031, -4.852, 2.75], "axis": [0.015, 0.071, 1], "cut": true},
+     {"box": [1.1, 4.6, 2], "at": [0, -2.75, 11.4], "cut": true},
+     {"box": [1.1, 2.0, 9.2], "at": [0, -5.25, 2.6], "cut": true}
+    ]
+   },
+   "look": {"type": "knob", "style": "pointer ribbed", "cap_color": "#262627", "body_color": "#262627", "ribs": 60},
+   "material": "ABS (est)",
+   "colour": "#262627",
+   "finish": "satin, fine grain; no colour in the pointer groove",
+   "detail": [
+    "About 60 fine upright ribs from the skirt to the bevel.",
+    "The skirt is a smooth cone 14 mm wide with an upright edge of 0.5 mm.",
+    "Pointer: a groove, same colour as the knob, seen only by its shadow."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual turn of a small rotary pot; no end marks are printed"}},
+   "mount": "push fit on the 6 mm slotted plastic shaft of the pot",
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://cdn.korg.com/us/support/download/files/b61f4da2e9b32e7825edc729e7d71a0d.pdf?response-content-disposition=inline%3Bfilename%2A%3DUTF-8%27%27nanoKONTROL2_OM_EFGSCJ2.pdf&response-content-type=application%2Fpdf%3B",
+     "shows": "side outline",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/159/1912/",
+     "pdf_page": 3
+    },
+    {
+     "source": "MAC2",
+     "url": "https://korgusshop.com/cdn/shop/files/kontrol_image2_0bf85823-5c95-4495-8aa7-f25bb4ecb86f.jpg?v=1695760185",
+     "shows": "row of knobs, macro",
+     "found_on": "https://korgusshop.com/products/nanokon2bk"
+    },
+    {
+     "source": "MAC1",
+     "url": "https://korgusshop.com/cdn/shop/files/kontrol_image1_a3f94a32-e791-459d-811c-ab0e9374e2f0.jpg?v=1695760184",
+     "shows": "ribs and skirt, macro",
+     "found_on": "https://korgusshop.com/products/nanokon2bk"
+    },
+    {
+     "source": "URIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_171028.jpg",
+     "shows": "black knob from the side",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    },
+    {
+     "source": "WREAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/14291833.jpg",
+     "shows": "from the rear",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_white.htm"
+    },
+    {
+     "source": "A",
+     "url": "https://cdn.korg.com/us/products/upload/8e62a2423fbee297ee0a8513243a70f9.jpg",
+     "shows": "from above",
+     "found_on": "https://www.korg.com/us/products/computergear/nanokontrol2/index.php"
+    }
+   ],
+   "build": ["Revolve the outline.", "Cut 60 fine grooves between skirt and bevel.", "Cut the pointer groove 1.1 mm wide across the top edge and down the side."],
+   "unknown": ["bore", "exact depth of the ribs"],
+   "used_for": ["knob_1", "knob_2", "knob_3", "knob_4", "knob_5", "knob_6", "knob_7", "knob_8"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap",
+   "kind": "fader_cap",
+   "count": 8,
+   "size": {
+    "cap": {
+     "w": {"v": 9.9, "c": "photo", "src": "WCAPS+BFRONT", "tol": 0.2, "how": "across the index bar; the body is 9.0 wide"},
+     "d": {"v": 20.66, "c": "drw", "src": "SIDE", "tol": 0.3},
+     "h": {"v": 4.75, "c": "drw", "src": "SIDE", "tol": 0.2, "how": "highest edges above the flat top face"},
+     "color": "#262627",
+     "line": false
+    }
+   },
+   "dims": {
+    "body_w": {"v": 9.0, "c": "photo", "src": "WCAPS+BFRONT", "tol": 0.2},
+    "bar_l": {"v": 1.0, "c": "drw", "src": "SIDE", "tol": 0.15},
+    "bar_proud": {"v": 0.5, "c": "drw", "src": "SIDE", "tol": 0.15, "how": "above the grip, 0.45 on both sides"},
+    "bar_from_middle": {"v": 0.67, "c": "drw", "src": "SIDE", "tol": 0.2, "how": "the bar sits so far to the front of the middle of the cap"},
+    "gap_under": {"v": 0.55, "c": "drw", "src": "SIDE", "tol": 0.2},
+    "grooves": {"v": 8.0, "c": "drw", "src": "SIDE", "tol": 0, "how": "four on each side of the bar"}
+   },
+   "profile": {
+    "what": "outline seen from the end [y from the middle of the cap toward the player, height], pulled across the width; the index bar stands out on top and on both sides",
+    "base": "flat top face",
+    "c": "drw",
+    "src": "SIDE",
+    "tol": 0.2,
+    "solids": [
+     {
+      "side": [
+       [-10.33, 0.55], [-10.33, 1.35], [-9.9, 1.77], [-9.42, 2.21], [-8.81, 2.71], [-8.13, 3.21], [-7.38, 3.68], [-6.63, 4.1], [-5.97, 4.44], [-5.33, 4.75], [-4.08, 4.37],
+       [-3.83, 4.0], [-3.58, 4.25], [-3.08, 4.14], [-2.83, 3.78], [-2.58, 4.04], [-2.08, 3.96], [-1.83, 3.62], [-1.58, 3.89], [-1.08, 3.83], [-0.83, 3.51], [-0.58, 3.79],
+       [1.94, 3.79], [2.17, 3.51], [2.42, 3.83], [2.92, 3.89], [3.17, 3.62], [3.42, 3.96], [3.92, 4.04], [4.17, 3.78], [4.42, 4.14], [4.92, 4.25], [5.17, 4.0], [5.42, 4.37],
+       [6.7, 4.74], [7.78, 4.22], [8.77, 3.18], [9.75, 2.15], [10.33, 1.24], [10.33, 0.55]
+      ],
+      "w": 9.0,
+      "round": 0.22
+     },
+     {"side": [[0.17, 0.55], [0.17, 4.26], [1.17, 4.26], [1.17, 0.55]], "w": 9.9, "round": 0.12},
+     {"box": [1.0, 3.6, 5.2], "at": [0, 0, -4.6], "colour": "#0c0c0d"}
+    ]
+   },
+   "look": {"type": "channel_fader", "style": "saddle with bar"},
+   "material": "ABS (est)",
+   "colour": "#262627",
+   "finish": "satin, fine grain; no print, no colour line",
+   "detail": [
+    "Saddle: high edges in front and at the rear, a hollow grip with four fine grooves on each side of a raised bar.",
+    "The rear end is rounded and longer, the front end is cut straight.",
+    "The bar runs over the top and down both sides."
+   ],
+   "motion": {"kind": "slide", "axis": "y", "travel_mm": {"v": 30.0, "c": "photo", "src": "BFRONT+A", "tol": 0.4, "how": "from the first to the last long scale line"}},
+   "mount": "push fit on the black plastic lever of the slide pot",
+   "references": [
+    {
+     "source": "SIDE",
+     "url": "https://cdn.korg.com/us/support/download/files/b61f4da2e9b32e7825edc729e7d71a0d.pdf?response-content-disposition=inline%3Bfilename%2A%3DUTF-8%27%27nanoKONTROL2_OM_EFGSCJ2.pdf&response-content-type=application%2Fpdf%3B",
+     "shows": "side outline",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/159/1912/",
+     "pdf_page": 3
+    },
+    {
+     "source": "MAC1",
+     "url": "https://korgusshop.com/cdn/shop/files/kontrol_image1_a3f94a32-e791-459d-811c-ab0e9374e2f0.jpg?v=1695760184",
+     "shows": "two caps, macro",
+     "found_on": "https://korgusshop.com/products/nanokon2bk"
+    },
+    {
+     "source": "MAC2",
+     "url": "https://korgusshop.com/cdn/shop/files/kontrol_image2_0bf85823-5c95-4495-8aa7-f25bb4ecb86f.jpg?v=1695760185",
+     "shows": "row of caps, macro",
+     "found_on": "https://korgusshop.com/products/nanokon2bk"
+    },
+    {
+     "source": "URIGHT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_171028.jpg",
+     "shows": "black cap from the side",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    },
+    {
+     "source": "WCAPS",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/14291853.jpg",
+     "shows": "from the right end",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_white.htm"
+    },
+    {
+     "source": "BFRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/7558186.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_black.htm"
+    }
+   ],
+   "build": ["Pull the side outline across 9 mm.", "Add the bar, 1 mm long, 9.9 mm wide.", "Round every edge by about 0.2 mm."],
+   "unknown": ["underside of the cap"],
+   "used_for": ["fader_1", "fader_2", "fader_3", "fader_4", "fader_5", "fader_6", "fader_7", "fader_8"]
+  },
+  {
+   "id": "key_smr",
+   "name": "Channel key (S, M or R)",
+   "kind": "button",
+   "count": 24,
+   "size": {
+    "w": {"v": 8.0, "c": "drw", "src": "TOP", "tol": 0.15, "how": "F269 foot"},
+    "d": {"v": 8.0, "c": "drw", "src": "TOP", "tol": 0.15, "how": "F269 foot"},
+    "h": {"v": 1.94, "c": "photo", "src": "BFRONT+BLEFT+BMID+WFRONT+WREAR+WPRINT+WCAPS+A+C", "tol": 0.1, "how": "printed top above the flat top face"},
+    "corner_r": {"v": 1.06, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F269"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.05, "c": "photo", "src": "OPEN+TOP", "tol": 0.12},
+    "opening_d": {"v": 9.05, "c": "photo", "src": "OPEN+TOP", "tol": 0.12},
+    "opening_corner_r": {"v": 1.56, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F229"},
+    "top_w": {"v": 7.83, "c": "photo", "src": "BFRONT+BLEFT+BMID+WFRONT+WREAR+WPRINT+WCAPS+A+C", "tol": 0.15, "how": "edge of the flat top"},
+    "print_w": {"v": 7.13, "c": "photo", "src": "BFRONT+BLEFT+BMID+WFRONT+WREAR+WPRINT+WCAPS+A+C", "tol": 0.15, "how": "printed square"},
+    "print_corner_r": {"v": 0.7, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F399"}
+   },
+   "profile": {
+    "what": "rounded block; the thin sheet on top is the print",
+    "base": "flat top face",
+    "c": "photo",
+    "src": "TOP+BFRONT",
+    "tol": 0.15,
+    "solids": [
+     {"inset": [[0, -4.5], [0, 1.45], [0.06, 1.72], [0.2, 1.87], [0.4, 1.92]], "w": 8.0, "d": 8.0, "r": 1.06},
+     {"box": [7.13, 7.12, 0.03], "r": 0.7, "at": [0, 0, 1.91], "colour": "#262527"}
+    ]
+   },
+   "look": {"type": "button", "style": "lit_ring", "light": "#e2606f", "photo_color": "#aeb2ba", "text_color": "#aeb2ba"},
+   "material": "silicone rubber",
+   "colour": "#aeb2ba",
+   "finish": "matt milky rubber, printed top",
+   "detail": [
+    "Off: light blue-grey milky rubber with a dark printed top; the letter is left open, so it has the colour of the rubber.",
+    "Lit: the sides and the letter glow red to pink."
+   ],
+   "light": {"colour": "#e2606f", "where": "the milky body: a glowing frame and sides, and the sign that is left open in the print"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "rubber key with a contact pill"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/c8d0cd6808e12d3672845cadcdbbfe9b.pdf?response-content-disposition=inline%3Bfilename%2A%3DUTF-8%27%27nanoKONTROL2_PG_E1.pdf&response-content-type=application%2Fpdf%3B",
+     "shows": "plan",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/159/1913/",
+     "pdf_page": 5
+    },
+    {
+     "source": "MAC2",
+     "url": "https://korgusshop.com/cdn/shop/files/kontrol_image2_0bf85823-5c95-4495-8aa7-f25bb4ecb86f.jpg?v=1695760185",
+     "shows": "S keys, macro, white",
+     "found_on": "https://korgusshop.com/products/nanokon2bk"
+    },
+    {
+     "source": "BMID",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/7558236.jpg",
+     "shows": "lit, black",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_black.htm"
+    },
+    {
+     "source": "UANGLE",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_170812.jpg",
+     "shows": "unlit, black",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    },
+    {
+     "source": "IN_MATS",
+     "url": "https://guide-images.cdn.ifixit.com/igi/Acb5edLGdYNSgl1T.full",
+     "shows": "loose mats",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    }
+   ],
+   "build": ["Rounded block with a soft upper edge.", "Dark print on top, the letter left open.", "Glow from below."],
+   "used_for": [
+    "s_1",
+    "m_1",
+    "r_1",
+    "s_2",
+    "m_2",
+    "r_2",
+    "s_3",
+    "m_3",
+    "r_3",
+    "s_4",
+    "m_4",
+    "r_4",
+    "s_5",
+    "m_5",
+    "r_5",
+    "s_6",
+    "m_6",
+    "r_6",
+    "s_7",
+    "m_7",
+    "r_7",
+    "s_8",
+    "m_8",
+    "r_8"
+   ]
+  },
+  {
+   "id": "key_transport",
+   "name": "Transport key",
+   "kind": "button",
+   "count": 5,
+   "size": {
+    "w": {"v": 10.5, "c": "drw", "src": "TOP", "tol": 0.15, "how": "F366 foot"},
+    "d": {"v": 10.5, "c": "drw", "src": "TOP", "tol": 0.15, "how": "F366 foot"},
+    "h": {"v": 1.93, "c": "photo", "src": "BFRONT+BLEFT+BMID+WFRONT+WREAR+WPRINT+WCAPS+A+C", "tol": 0.1, "how": "printed top above the flat top face"},
+    "corner_r": {"v": 2.31, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F366"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.4, "c": "photo", "src": "OPEN+TOP", "tol": 0.2, "how": "11.2 in the teardown photo, 11.5 in the drawing"},
+    "opening_d": {"v": 11.4, "c": "photo", "src": "OPEN+TOP", "tol": 0.2},
+    "opening_corner_r": {"v": 2.82, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F355"},
+    "print_w": {"v": 9.25, "c": "photo", "src": "BFRONT+BLEFT+BMID+WFRONT+WREAR+WPRINT+WCAPS+A+C", "tol": 0.15, "how": "printed square"},
+    "print_corner_r": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F371"}
+   },
+   "profile": {
+    "what": "rounded block; the thin sheet on top is the print",
+    "base": "flat top face",
+    "c": "photo",
+    "src": "TOP+BFRONT",
+    "tol": 0.15,
+    "solids": [
+     {"inset": [[0, -4.5], [0, 1.45], [0.06, 1.72], [0.2, 1.87], [0.4, 1.91]], "w": 10.5, "d": 10.5, "r": 2.31},
+     {"box": [9.25, 9.25, 0.03], "r": 2.0, "at": [0, 0, 1.9], "colour": "#262527"}
+    ]
+   },
+   "look": {"type": "button", "style": "lit_ring transport", "light": "#e2606f", "photo_color": "#aeb2ba", "text_color": "#aeb2ba"},
+   "material": "silicone rubber",
+   "colour": "#aeb2ba",
+   "finish": "matt milky rubber, printed top",
+   "light": {"colour": "#e2606f", "where": "the milky body: a glowing frame and sides, and the sign that is left open in the print"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "rubber key with a contact pill"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/c8d0cd6808e12d3672845cadcdbbfe9b.pdf?response-content-disposition=inline%3Bfilename%2A%3DUTF-8%27%27nanoKONTROL2_PG_E1.pdf&response-content-type=application%2Fpdf%3B",
+     "shows": "plan",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/159/1913/",
+     "pdf_page": 5
+    },
+    {
+     "source": "BMID",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/7558236.jpg",
+     "shows": "lit, black",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_black.htm"
+    },
+    {
+     "source": "WPRINT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/14291848.jpg",
+     "shows": "white, close up",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_white.htm"
+    },
+    {
+     "source": "UANGLE",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_170812.jpg",
+     "shows": "unlit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    },
+    {
+     "source": "IN_MATS",
+     "url": "https://guide-images.cdn.ifixit.com/igi/Acb5edLGdYNSgl1T.full",
+     "shows": "loose mat",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    }
+   ],
+   "build": ["Rounded block with a soft upper edge.", "Dark print on top, the sign left open."],
+   "used_for": ["rew", "ff", "stop", "play", "rec"]
+  },
+  {
+   "id": "key_oval",
+   "name": "Oval key (TRACK, CYCLE, SET, MARKER)",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "w": {"v": 10.5, "c": "drw", "src": "TOP", "tol": 0.15, "how": "F360 foot"},
+    "d": {"v": 4.6, "c": "drw", "src": "TOP", "tol": 0.15, "how": "F360 foot"},
+    "h": {"v": 1.93, "c": "photo", "src": "BFRONT+BLEFT+BMID+WFRONT+WREAR+WPRINT+WCAPS+A+C", "tol": 0.1, "how": "printed top above the flat top face"},
+    "corner_r": {"v": 2.3, "c": "drw", "src": "TOP", "tol": 0.1, "how": "F360"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.45, "c": "photo", "src": "OPEN+TOP", "tol": 0.12},
+    "opening_d": {"v": 5.7, "c": "photo", "src": "OPEN+TOP", "tol": 0.15},
+    "opening_corner_r": {"v": 2.8, "c": "drw", "src": "TOP", "tol": 0.1, "how": "F349"},
+    "print_w": {"v": 9.65, "c": "photo", "src": "BFRONT+BLEFT+BMID+WFRONT+WREAR+WPRINT+WCAPS+A+C", "tol": 0.15, "how": "printed field"},
+    "print_d": {"v": 3.8, "c": "photo", "src": "BFRONT+BLEFT+BMID+WFRONT+WREAR+WPRINT+WCAPS+A+C", "tol": 0.15, "how": "printed field"}
+   },
+   "profile": {
+    "what": "rounded block with round ends; the thin sheet on top is the print",
+    "base": "flat top face",
+    "c": "photo",
+    "src": "TOP+BFRONT",
+    "tol": 0.15,
+    "solids": [
+     {"inset": [[0, -4.5], [0, 1.45], [0.06, 1.72], [0.2, 1.87], [0.4, 1.91]], "w": 10.5, "d": 4.6, "r": 2.29},
+     {"box": [9.65, 3.8, 0.03], "r": 1.89, "at": [0, 0, 1.9], "colour": "#262527"}
+    ]
+   },
+   "look": {"type": "button", "style": "lit_ring oval", "light": "#e2606f", "photo_color": "#aeb2ba", "text_color": "#aeb2ba"},
+   "material": "silicone rubber",
+   "colour": "#aeb2ba",
+   "finish": "matt milky rubber, printed top",
+   "light": {"colour": "#e2606f", "where": "CYCLE only: the milky body and the open letters; the other five ovals have no lamp"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "rubber key with a contact pill"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/c8d0cd6808e12d3672845cadcdbbfe9b.pdf?response-content-disposition=inline%3Bfilename%2A%3DUTF-8%27%27nanoKONTROL2_PG_E1.pdf&response-content-type=application%2Fpdf%3B",
+     "shows": "plan",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/159/1913/",
+     "pdf_page": 5
+    },
+    {
+     "source": "BPRINT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/7558246.jpg",
+     "shows": "black, close up",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_black.htm"
+    },
+    {
+     "source": "WPRINT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/14291848.jpg",
+     "shows": "white, close up",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_white.htm"
+    },
+    {
+     "source": "MLEFT",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/ab831d4b-2284-4d06-978b-2e72695c0b06?rule=ecg_mp_eps$_87.jpg",
+     "shows": "unlit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2460947322-korg-nanokontrol2-midi-controller-zwart"
+    },
+    {
+     "source": "IN_MATS",
+     "url": "https://guide-images.cdn.ifixit.com/igi/Acb5edLGdYNSgl1T.full",
+     "shows": "loose mat",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    }
+   ],
+   "build": ["Rounded block with round ends.", "Dark print on top, the sign left open."],
+   "used_for": ["track_prev", "track_next", "cycle", "set", "marker_prev", "marker_next"]
+  },
+  {
+   "id": "led_window",
+   "name": "Window of the power LED",
+   "kind": "led",
+   "count": 1,
+   "size": {
+    "w": {"v": 6.0, "c": "drw", "src": "TOP", "tol": 0.15, "how": "F455"},
+    "d": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.15, "how": "F455"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.1, "how": "flush with the top face"},
+    "corner_r": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.1, "how": "F455"}
+   },
+   "dims": {
+    "opening_w": {"v": 6.0, "c": "drw", "src": "TOP", "tol": 0.15, "how": "F455"},
+    "opening_d": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.15, "how": "F455"},
+    "opening_corner_r": {"v": 0.99, "c": "drw", "src": "TOP", "tol": 0.1, "how": "F455"}
+   },
+   "profile": {
+    "what": "oblong slot, open to the lamp on the board 8 mm below",
+    "base": "flat top face",
+    "c": "drw",
+    "src": "TOP",
+    "tol": 0.2,
+    "solids": [{"box": [6.0, 2.0, 1.7], "r": 0.99, "at": [0, 0, -1.7]}]
+   },
+   "look": {"type": "led", "style": "oblong", "light": "#f4f7ff"},
+   "material": "open slot or clear window (not to be told from the photos)",
+   "colour": "#5a5c60",
+   "finish": "dark when off",
+   "light": {"colour": "#f4f7ff", "where": "the whole slot, white"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/c8d0cd6808e12d3672845cadcdbbfe9b.pdf?response-content-disposition=inline%3Bfilename%2A%3DUTF-8%27%27nanoKONTROL2_PG_E1.pdf&response-content-type=application%2Fpdf%3B",
+     "shows": "place and size",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/159/1913/",
+     "pdf_page": 5
+    },
+    {
+     "source": "UTOP",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_170904.jpg",
+     "shows": "lit white",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    },
+    {
+     "source": "BPRINT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/7558246.jpg",
+     "shows": "close up",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_black.htm"
+    },
+    {
+     "source": "IN_SHELL",
+     "url": "https://guide-images.cdn.ifixit.com/igi/YGjci4bGIrkYy6y5.full",
+     "shows": "its light box from inside",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    }
+   ],
+   "build": ["Oblong opening with round ends, a white glow below it."],
+   "used_for": ["power_led"]
+  },
+  {
+   "id": "usb_mini_b",
+   "name": "USB mini B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {"w": {"v": 7.7, "c": "drw", "src": "SIDE", "tol": 0.15, "how": "metal shell"}, "hgt": {"v": 3.9, "c": "drw", "src": "SIDE", "tol": 0.15, "how": "metal shell"}},
+   "dims": {
+    "opening_in_wall_w": {"v": 8.6, "c": "photo", "src": "WLEFT", "tol": 0.3},
+    "opening_in_wall_h": {"v": 4.35, "c": "photo", "src": "WLEFT", "tol": 0.3},
+    "behind_wall": {"v": 0.3, "c": "est", "src": null, "tol": 0.4, "how": "the shell ends a little behind the wall"},
+    "body_depth": {"v": 9.2, "c": "photo", "src": "IN_BOARD", "tol": 0.5}
+   },
+   "profile": {
+    "what": "metal shell with the wide side up and a black tongue; own x to the right and own y down as you look at the left end",
+    "c": "photo",
+    "src": "WLEFT",
+    "tol": 0.2,
+    "solids": [
+     {"xy": [[-3.85, -1.95], [3.85, -1.95], [3.85, 0.2], [3.05, 1.95], [-3.05, 1.95], [-3.85, 0.2]], "h": 9.2, "at": [0, 0, -9.5]},
+     {"xy": [[-3.45, -1.55], [3.45, -1.55], [3.45, 0.1], [2.75, 1.55], [-2.75, 1.55], [-3.45, 0.1]], "h": 8, "at": [0, 0, -8.0], "cut": true},
+     {"box": [5.0, 1.0, 6.5], "at": [0, 0.2, -8.0], "colour": "#0d0d0e"}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_mini_b"},
+   "material": "nickel plated steel shell, black plastic inside",
+   "colour": "#c3c1ba",
+   "finish": "bright metal rim round a black mouth",
+   "references": [
+    {
+     "source": "WLEFT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/14291868.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_white.htm"
+    },
+    {
+     "source": "ULEFT",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_171015.jpg",
+     "shows": "straight on, black unit",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    },
+    {
+     "source": "LUSB",
+     "url": "https://cdn.korg.com/us/products/upload/a5b975e47d878f2843ca81f3f25e854f.jpg",
+     "shows": "close up",
+     "found_on": "https://www.korg.com/us/products/computergear/nanokontrol2/index.php"
+    },
+    {
+     "source": "IN_BOARD",
+     "url": "https://guide-images.cdn.ifixit.com/igi/1GWAONyHJniC4KVT.full",
+     "shows": "on the board",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    },
+    {
+     "source": "IN_END",
+     "url": "https://guide-images.cdn.ifixit.com/igi/2xrfiQ2DDBl2EjpL.full",
+     "shows": "in its opening from inside",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    }
+   ],
+   "build": ["Shell with the two slanting lower corners.", "Black tongue with five contacts."],
+   "standard_part": "usb_mini_b_receptacle",
+   "used_for": ["usb"]
+  },
+  {
+   "id": "rating_label",
+   "name": "Label underneath",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 82.0, "c": "photo", "src": "UNDER", "tol": 0.5},
+    "d": {"v": 21.4, "c": "photo", "src": "UNDER", "tol": 0.5},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "film label"}
+   },
+   "look": {"type": "label"},
+   "material": "film label",
+   "colour": "#8f9194",
+   "finish": "silver grey, satin, black print",
+   "printed": {
+    "read": "upright with the front edge of the unit down",
+    "words": [
+     "MODEL: nanoKNTRL2",
+     "This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) this device may not cause harmful interference, and (2) this device must accept any interference received.",
+     "CAN ICES-3 B / NMB-3 B",
+     "MADE IN CHINA",
+     "DESIGNED AND ENGINEERED BY KORG INC., JAPAN"
+    ],
+    "signs": ["CE", "FCC", "crossed out bin", "10 in a circle of two arrows", "tick mark"],
+    "brand_zone": "maker's lettering at the upper left: leave blank"
+   },
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://guide-images.cdn.ifixit.com/igi/POV1gwajD5wAXVGv.full",
+     "shows": "whole label",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    },
+    {
+     "source": "MLABEL",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/d0ecad6f-80e1-4a10-9d58-750f3a5c0e3c?rule=ecg_mp_eps$_87.jpg",
+     "shows": "black unit",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/midi-apparatuur/m2460947322-korg-nanokontrol2-midi-controller-zwart"
+    },
+    {
+     "source": "UUNDER",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_170927.jpg",
+     "shows": "place",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    }
+   ],
+   "build": ["Flat label in its recess; leave the maker's lettering blank."],
+   "used_for": ["label"]
+  },
+  {
+   "id": "usb_cable",
+   "name": "USB cable, A to mini B",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "length": {"v": 1000.0, "c": "est", "src": null, "tol": 300, "how": "not measured; looks like about one metre"},
+    "dia": {"v": 4.0, "c": "est", "src": null, "tol": 0.6, "how": "usual cable"}
+   },
+   "profile": {"what": "straight piece for the check only", "c": "est", "src": "UCABLE", "tol": 1, "path": [[0, 0, 2], [60, 0, 2]], "dia": 4},
+   "look": {"type": "cable"},
+   "material": "PVC (est)",
+   "colour": "#141415",
+   "finish": "matt; white with the white unit",
+   "references": [
+    {
+     "source": "UCABLE",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_171157.jpg",
+     "shows": "black cable",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    },
+    {
+     "source": "WCABLE",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/14291873.jpg",
+     "shows": "white cable plugged in",
+     "found_on": "https://www.thomann.de/be/korg_nanokontrol_2_white.htm"
+    },
+    {
+     "source": "UTOP",
+     "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/101120/20261120_170904.jpg",
+     "shows": "plugged in",
+     "found_on": "https://netmall.hardoff.co.jp/product/6723435/"
+    }
+   ],
+   "build": ["Leave it off in the normal view."],
+   "unknown": ["length"],
+   "used_for": ["cable"]
+  },
+  {
+   "id": "main_board",
+   "name": "Main board",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 316.7, "c": "photo", "src": "IN_BOARD", "tol": 0.5},
+    "d": {"v": 75.8, "c": "photo", "src": "IN_BOARD", "tol": 0.4},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.1, "how": "usual board"}
+   },
+   "dims": {
+    "top_above_desk": {"v": 7.75, "c": "photo", "src": "IN_BOARD+IN_SHELL", "tol": 0.5, "how": "component side"},
+    "hole_dia": {"v": 2.9, "c": "photo", "src": "IN_BOARD", "tol": 0.4, "how": "six screw holes"}
+   },
+   "profile": {
+    "what": "outline with notches for the screw posts; gold key contacts, chips and lamps on the upper side",
+    "base": "solder side",
+    "c": "photo",
+    "src": "IN_BOARD",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [
+       [-157.0, -33.5], [-151.9, -33.5], [-150.8, -34.5], [-150.8, -37.8], [-130.0, -37.8], [-130.0, -35.6], [-129.87, -34.95], [-129.5, -34.4], [-128.95, -34.03],
+       [-128.3, -33.9], [-127.65, -34.03], [-127.1, -34.4], [-126.73, -34.95], [-126.6, -35.6], [-126.6, -37.8], [-98.6, -37.8], [-98.6, -36.7], [-95.7, -36.7],
+       [-95.7, -37.8], [-54.8, -37.8], [-54.8, -35.6], [-54.58, -34.49], [-53.95, -33.55], [-53.01, -32.92], [-51.9, -32.7], [-50.79, -32.92], [-49.85, -33.55],
+       [-49.22, -34.49], [-49.0, -35.6], [-49.0, -37.8], [-35.3, -37.8], [-35.3, -35.6], [-35.17, -34.95], [-34.8, -34.4], [-34.25, -34.03], [-33.6, -33.9], [-32.95, -34.03],
+       [-32.4, -34.4], [-32.03, -34.95], [-31.9, -35.6], [-31.9, -37.8], [19.5, -37.8], [19.5, -35.6], [19.63, -34.95], [20.0, -34.4], [20.55, -34.03], [21.2, -33.9],
+       [21.85, -34.03], [22.4, -34.4], [22.77, -34.95], [22.9, -35.6], [22.9, -37.8], [65.8, -37.8], [65.8, -35.6], [66.02, -34.49], [66.65, -33.55], [67.59, -32.92],
+       [68.7, -32.7], [69.81, -32.92], [70.75, -33.55], [71.38, -34.49], [71.6, -35.6], [71.6, -37.8], [79.5, -37.8], [79.5, -35.6], [79.63, -34.95], [80.0, -34.4],
+       [80.55, -34.03], [81.2, -33.9], [81.85, -34.03], [82.4, -34.4], [82.77, -34.95], [82.9, -35.6], [82.9, -37.8], [150.7, -37.8], [150.7, -34.5], [151.8, -33.3],
+       [156.4, -33.3], [156.4, 33.5], [151.8, 33.5], [150.7, 34.7], [150.7, 38.0], [82.8, 38.0], [82.8, 36.3], [82.67, 35.65], [82.3, 35.1], [81.75, 34.73], [81.1, 34.6],
+       [80.45, 34.73], [79.9, 35.1], [79.53, 35.65], [79.4, 36.3], [79.4, 38.0], [71.6, 38.0], [71.6, 36.3], [71.38, 35.19], [70.75, 34.25], [69.81, 33.62], [68.7, 33.4],
+       [67.59, 33.62], [66.65, 34.25], [66.02, 35.19], [65.8, 36.3], [65.8, 38.0], [22.9, 38.0], [22.9, 36.3], [22.77, 35.65], [22.4, 35.1], [21.85, 34.73], [21.2, 34.6],
+       [20.55, 34.73], [20.0, 35.1], [19.63, 35.65], [19.5, 36.3], [19.5, 38.0], [-31.9, 38.0], [-31.9, 36.3], [-32.03, 35.65], [-32.4, 35.1], [-32.95, 34.73], [-33.6, 34.6],
+       [-34.25, 34.73], [-34.8, 35.1], [-35.17, 35.65], [-35.3, 36.3], [-35.3, 38.0], [-49.0, 38.0], [-49.0, 36.3], [-49.22, 35.19], [-49.85, 34.25], [-50.79, 33.62],
+       [-51.9, 33.4], [-53.01, 33.62], [-53.95, 34.25], [-54.58, 35.19], [-54.8, 36.3], [-54.8, 38.0], [-95.2, 38.0], [-95.2, 36.3], [-95.33, 35.65], [-95.7, 35.1],
+       [-96.25, 34.73], [-96.9, 34.6], [-97.55, 34.73], [-98.1, 35.1], [-98.47, 35.65], [-98.6, 36.3], [-98.6, 38.0], [-150.8, 38.0], [-150.8, 34.7], [-151.9, 33.7],
+       [-157.0, 33.7], [-157.0, -4.9], [-160.3, -4.9], [-160.3, -18.7], [-157.0, -18.7]
+      ],
+      "holes": [
+       [
+        [-152.15, -24.3], [-152.22, -23.85], [-152.43, -23.45], [-152.75, -23.13], [-153.15, -22.92], [-153.6, -22.85], [-154.05, -22.92], [-154.45, -23.13],
+        [-154.77, -23.45], [-154.98, -23.85], [-155.05, -24.3], [-154.98, -24.75], [-154.77, -25.15], [-154.45, -25.47], [-154.05, -25.68], [-153.6, -25.75],
+        [-153.15, -25.68], [-152.75, -25.47], [-152.43, -25.15], [-152.22, -24.75]
+       ],
+       [
+        [-95.65, -17.0], [-95.72, -16.55], [-95.93, -16.15], [-96.25, -15.83], [-96.65, -15.62], [-97.1, -15.55], [-97.55, -15.62], [-97.95, -15.83], [-98.27, -16.15],
+        [-98.48, -16.55], [-98.55, -17.0], [-98.48, -17.45], [-98.27, -17.85], [-97.95, -18.17], [-97.55, -18.38], [-97.1, -18.45], [-96.65, -18.38], [-96.25, -18.17],
+        [-95.93, -17.85], [-95.72, -17.45]
+       ],
+       [
+        [105.05, -17.1], [104.98, -16.65], [104.77, -16.25], [104.45, -15.93], [104.05, -15.72], [103.6, -15.65], [103.15, -15.72], [102.75, -15.93], [102.43, -16.25],
+        [102.22, -16.65], [102.15, -17.1], [102.22, -17.55], [102.43, -17.95], [102.75, -18.27], [103.15, -18.48], [103.6, -18.55], [104.05, -18.48], [104.45, -18.27],
+        [104.77, -17.95], [104.98, -17.55]
+       ],
+       [
+        [154.95, -24.3], [154.88, -23.85], [154.67, -23.45], [154.35, -23.13], [153.95, -22.92], [153.5, -22.85], [153.05, -22.92], [152.65, -23.13], [152.33, -23.45],
+        [152.12, -23.85], [152.05, -24.3], [152.12, -24.75], [152.33, -25.15], [152.65, -25.47], [153.05, -25.68], [153.5, -25.75], [153.95, -25.68], [154.35, -25.47],
+        [154.67, -25.15], [154.88, -24.75]
+       ],
+       [
+        [154.95, 25.1], [154.88, 25.55], [154.67, 25.95], [154.35, 26.27], [153.95, 26.48], [153.5, 26.55], [153.05, 26.48], [152.65, 26.27], [152.33, 25.95],
+        [152.12, 25.55], [152.05, 25.1], [152.12, 24.65], [152.33, 24.25], [152.65, 23.93], [153.05, 23.72], [153.5, 23.65], [153.95, 23.72], [154.35, 23.93],
+        [154.67, 24.25], [154.88, 24.65]
+       ],
+       [
+        [153.55, 16.2], [153.48, 16.65], [153.27, 17.05], [152.95, 17.37], [152.55, 17.58], [152.1, 17.65], [151.65, 17.58], [151.25, 17.37], [150.93, 17.05],
+        [150.72, 16.65], [150.65, 16.2], [150.72, 15.75], [150.93, 15.35], [151.25, 15.03], [151.65, 14.82], [152.1, 14.75], [152.55, 14.82], [152.95, 15.03],
+        [153.27, 15.35], [153.48, 15.75]
+       ]
+      ],
+      "h": 1.6
+     },
+     {"box": [3.0, 8.6, 0.05], "at": [-64.35, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-58.41, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-64.35, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-58.41, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-64.35, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-58.41, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-36.85, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-30.91, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-36.85, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-30.91, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-36.85, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-30.91, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-9.34, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-3.4, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-9.34, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-3.4, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-9.34, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [-3.4, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [18.16, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [24.1, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [18.16, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [24.1, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [18.16, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [24.1, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [45.66, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [51.6, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [45.66, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [51.6, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [45.66, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [51.6, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [73.16, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [79.1, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [73.16, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [79.1, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [73.16, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [79.1, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [100.67, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [106.61, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [100.67, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [106.61, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [100.67, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [106.61, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [128.17, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [134.11, -5.09, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [128.17, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [134.11, 9.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [128.17, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.0, 8.6, 0.05], "at": [134.11, 24.92, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 10.2, 0.05], "at": [-147.5, 25.07, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 10.2, 0.05], "at": [-140.0, 25.07, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 10.2, 0.05], "at": [-132.0, 25.07, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 10.2, 0.05], "at": [-124.5, 25.07, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 10.2, 0.05], "at": [-116.5, 25.07, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 10.2, 0.05], "at": [-109.0, 25.07, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 10.2, 0.05], "at": [-101.0, 25.07, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 10.2, 0.05], "at": [-93.5, 25.07, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 10.2, 0.05], "at": [-85.5, 25.07, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 10.2, 0.05], "at": [-78.0, 25.07, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 4.1, 0.05], "at": [-147.32, -2.3, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 4.1, 0.05], "at": [-140.22, -2.3, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 4.1, 0.05], "at": [-131.84, -2.3, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 4.1, 0.05], "at": [-124.74, -2.3, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 4.1, 0.05], "at": [-147.32, 10.45, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 4.1, 0.05], "at": [-140.22, 10.45, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 4.1, 0.05], "at": [-116.35, 10.47, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 4.1, 0.05], "at": [-109.25, 10.47, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 4.1, 0.05], "at": [-100.85, 10.47, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 4.1, 0.05], "at": [-93.75, 10.47, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 4.1, 0.05], "at": [-85.35, 10.47, 1.6], "colour": "#c9b98f"},
+     {"box": [3.5, 4.1, 0.05], "at": [-78.25, 10.47, 1.6], "colour": "#c9b98f"},
+     {"box": [1.6, 0.8, 0.7], "at": [-143.75, 25.27, 1.6], "colour": "#f0efe2"},
+     {"box": [1.6, 0.8, 0.7], "at": [-128.25, 25.27, 1.6], "colour": "#f0efe2"},
+     {"box": [1.6, 0.8, 0.7], "at": [-112.75, 25.27, 1.6], "colour": "#f0efe2"},
+     {"box": [1.6, 0.8, 0.7], "at": [-97.25, 25.27, 1.6], "colour": "#f0efe2"},
+     {"box": [1.6, 0.8, 0.7], "at": [-81.75, 25.27, 1.6], "colour": "#f0efe2"},
+     {"box": [1.6, 0.8, 0.7], "at": [-143.77, 10.25, 1.6], "colour": "#f0efe2"},
+     {"box": [1.6, 0.8, 0.7], "at": [-150.1, -31.3, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [-61.28, -4.74, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [-61.28, 10.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [-61.28, 25.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [-33.78, -4.74, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [-33.78, 10.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [-33.78, 25.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [-6.27, -4.74, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [-6.27, 10.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [-6.27, 25.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [21.23, -4.74, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [21.23, 10.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [21.23, 25.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [48.73, -4.74, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [48.73, 10.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [48.73, 25.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [76.23, -4.74, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [76.23, 10.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [76.23, 25.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [103.74, -4.74, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [103.74, 10.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [103.74, 25.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [131.24, -4.74, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [131.24, 10.27, 1.6], "colour": "#f0efe2"},
+     {"box": [0.8, 1.6, 0.7], "at": [131.24, 25.27, 1.6], "colour": "#f0efe2"},
+     {"box": [10.0, 10.0, 1.4], "at": [-124.5, -24.3, 1.6], "colour": "#1d1d20"},
+     {"box": [4.0, 3.4, 1.4], "at": [-99.9, -27.1, 1.6], "colour": "#1d1d20"},
+     {"box": [4.2, 5.2, 1.2], "at": [-73.3, -24.1, 1.6], "colour": "#1d1d20"},
+     {"box": [10.8, 4.4, 3.4], "r": 2.1, "at": [-119.3, -13.2, 1.6], "colour": "#b9b6b0", "metal": true}
+    ]
+   },
+   "look": {"type": "other"},
+   "material": "green circuit board, white print, parts on the upper side",
+   "colour": "#1f7a3f",
+   "finish": "satin green lacquer",
+   "references": [
+    {
+     "source": "IN_BOARD",
+     "url": "https://guide-images.cdn.ifixit.com/igi/1GWAONyHJniC4KVT.full",
+     "shows": "component side",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    },
+    {
+     "source": "IN_BACK",
+     "url": "https://guide-images.cdn.ifixit.com/igi/25tDSC2tYQiSOSu1.full",
+     "shows": "solder side in the case",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    },
+    {
+     "source": "IN_BACK2",
+     "url": "https://guide-images.cdn.ifixit.com/igi/CCQAME1uaGIELgUP.full",
+     "shows": "without its screws",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    }
+   ],
+   "build": ["Outline with notches from the profile.", "Key contacts under every key, pots and slide pots as their own pieces."],
+   "unknown": ["small parts are not listed one by one"],
+   "used_for": ["board"]
+  },
+  {
+   "id": "pot",
+   "name": "Rotary pot",
+   "kind": "other",
+   "count": 8,
+   "size": {
+    "w": {"v": 9.7, "c": "photo", "src": "IN_BOARD", "tol": 0.3},
+    "d": {"v": 11.3, "c": "photo", "src": "IN_BOARD", "tol": 0.4, "how": "without the pins"},
+    "h": {"v": 11.5, "c": "est", "src": null, "tol": 1.0, "how": "from its shift in the photo of the board"}
+   },
+   "dims": {"shaft_dia": {"v": 6.0, "c": "photo", "src": "IN_BOARD", "tol": 0.2}, "collar_dia": {"v": 6.6, "c": "photo", "src": "IN_BOARD", "tol": 0.4}},
+   "profile": {
+    "what": "metal clad block, collar, slotted black shaft",
+    "base": "board",
+    "c": "photo",
+    "src": "IN_BOARD",
+    "tol": 0.6,
+    "solids": [
+     {"box": [9.7, 11.3, 5.6], "r": 0.6},
+     {"cyl": [6.8, 2.0], "at": [0, 0.6, 5.6], "colour": "#8d8d8f", "metal": true},
+     {"cyl": [6.0, 5.9], "at": [0, 0.6, 5.6], "colour": "#141416"},
+     {"box": [6.4, 1.0, 1.6], "turn": 45, "at": [0, 0.6, 10.2], "cut": true}
+    ]
+   },
+   "look": {"type": "other"},
+   "material": "steel cover, black plastic shaft",
+   "colour": "#b9b8b4",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "IN_BOARD",
+     "url": "https://guide-images.cdn.ifixit.com/igi/1GWAONyHJniC4KVT.full",
+     "shows": "all eight",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    },
+    {
+     "source": "NOKNOBS",
+     "url": "https://guide-images.cdn.ifixit.com/igi/QN2DODXwskFw2ll6.full",
+     "shows": "shafts in the knob holes",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    }
+   ],
+   "build": ["Block with a slotted shaft that comes 2 mm out of the top face; the knob hides it."],
+   "unknown": ["type of the pot"],
+   "used_for": ["pot_1", "pot_2", "pot_3", "pot_4", "pot_5", "pot_6", "pot_7", "pot_8"]
+  },
+  {
+   "id": "slide_pot",
+   "name": "Slide pot",
+   "kind": "other",
+   "count": 8,
+   "size": {
+    "w": {"v": 7.7, "c": "photo", "src": "IN_BOARD", "tol": 0.4},
+    "d": {"v": 46.0, "c": "photo", "src": "IN_BOARD", "tol": 0.4},
+    "h": {"v": 6.5, "c": "est", "src": null, "tol": 0.8, "how": "from its shift in the photo of the board"}
+   },
+   "dims": {
+    "slot_w": {"v": 2.4, "c": "photo", "src": "IN_BOARD", "tol": 0.2},
+    "slot_l": {"v": 37.4, "c": "photo", "src": "IN_BOARD", "tol": 0.4},
+    "travel": {"v": 30.0, "c": "photo", "src": "TOP", "tol": 0.4, "how": "scale"}
+   },
+   "profile": {
+    "what": "metal frame with a slot",
+    "base": "board",
+    "c": "photo",
+    "src": "IN_BOARD",
+    "tol": 0.5,
+    "solids": [{"box": [7.7, 46.0, 6.5], "r": 0.5}, {"box": [2.4, 37.4, 5.5], "at": [0, 0, 1.2], "cut": true}]
+   },
+   "look": {"type": "other"},
+   "material": "steel frame",
+   "colour": "#a9a8a6",
+   "finish": "dull metal; its inner edges are seen through the slot in the top face",
+   "references": [
+    {
+     "source": "IN_BOARD",
+     "url": "https://guide-images.cdn.ifixit.com/igi/1GWAONyHJniC4KVT.full",
+     "shows": "all eight",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    },
+    {
+     "source": "OPEN",
+     "url": "https://guide-images.cdn.ifixit.com/igi/1yDNXnXlV665ET3L.full",
+     "shows": "seen through the slots",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    }
+   ],
+   "build": ["Metal frame with a slot, right under the slot of the top face."],
+   "unknown": ["type of the pot"],
+   "used_for": ["slide_1", "slide_2", "slide_3", "slide_4", "slide_5", "slide_6", "slide_7", "slide_8"]
+  },
+  {
+   "id": "slide_lever",
+   "name": "Lever of the slide pot",
+   "kind": "other",
+   "count": 8,
+   "size": {
+    "w": {"v": 2.2, "c": "photo", "src": "IN_BOARD", "tol": 0.3},
+    "d": {"v": 5.0, "c": "photo", "src": "IN_BOARD", "tol": 0.4},
+    "h": {"v": 9.5, "c": "est", "src": null, "tol": 1.5, "how": "ends inside the cap"}
+   },
+   "look": {"type": "other"},
+   "material": "black plastic",
+   "colour": "#121214",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "OPEN",
+     "url": "https://guide-images.cdn.ifixit.com/igi/1yDNXnXlV665ET3L.full",
+     "shows": "in the slots",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    },
+    {
+     "source": "IN_BOARD",
+     "url": "https://guide-images.cdn.ifixit.com/igi/1GWAONyHJniC4KVT.full",
+     "shows": "on the board",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    }
+   ],
+   "build": ["Black tongue that carries the cap."],
+   "used_for": ["lever_1", "lever_2", "lever_3", "lever_4", "lever_5", "lever_6", "lever_7", "lever_8"]
+  },
+  {
+   "id": "mat_left",
+   "name": "Key mat of the left part",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 82.4, "c": "photo", "src": "IN_MATS", "tol": 0.5},
+    "d": {"v": 44.4, "c": "photo", "src": "IN_MATS", "tol": 0.5},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "web of a rubber key mat"}
+   },
+   "profile": {
+    "what": "flat web that carries the six oval and the five transport keys",
+    "base": "lower side",
+    "c": "photo",
+    "src": "IN_MATS",
+    "tol": 0.4,
+    "solids": [
+     {
+      "xy": [
+       [-38.73, -22.2], [-6.06, -22.18], [-5.67, -10.85], [40.78, -10.72], [41.23, 22.17], [19.1, 22.09], [18.48, 20.41], [13.13, 20.48], [12.59, 22.06], [-37.14, 22.19],
+       [-37.6, 19.87], [-40.89, 19.68], [-41.01, 14.68], [-39.29, 14.26], [-38.87, 12.39], [-39.38, 10.59], [-41.12, 9.92], [-41.13, 4.8], [-37.8, 4.36], [-37.91, 2.03],
+       [-41.09, 1.66], [-41.23, -18.27], [-38.82, -18.59]
+      ],
+      "h": 1.2
+     }
+    ]
+   },
+   "look": {"type": "other"},
+   "material": "milky silicone rubber",
+   "colour": "#b9bdc4",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "IN_MATS",
+     "url": "https://guide-images.cdn.ifixit.com/igi/Acb5edLGdYNSgl1T.full",
+     "shows": "loose",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    },
+    {
+     "source": "IN_SHELL",
+     "url": "https://guide-images.cdn.ifixit.com/igi/YGjci4bGIrkYy6y5.full",
+     "shows": "in the case",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    }
+   ],
+   "build": ["One piece with its eleven keys; seen only through the gaps round them."],
+   "unknown": ["thickness of the web"],
+   "used_for": ["mat_left"]
+  },
+  {
+   "id": "mat_channel",
+   "name": "Key mat of a channel",
+   "kind": "other",
+   "count": 8,
+   "size": {
+    "w": {"v": 16.4, "c": "photo", "src": "IN_SHELL", "tol": 0.5},
+    "d": {"v": 45.3, "c": "photo", "src": "IN_SHELL", "tol": 0.5},
+    "h": {"v": 1.2, "c": "est", "src": null, "tol": 0.5, "how": "web of a rubber key mat"}
+   },
+   "look": {"type": "other"},
+   "material": "milky silicone rubber",
+   "colour": "#b9bdc4",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "IN_MATS",
+     "url": "https://guide-images.cdn.ifixit.com/igi/Acb5edLGdYNSgl1T.full",
+     "shows": "eight loose mats",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    },
+    {
+     "source": "IN_SHELL",
+     "url": "https://guide-images.cdn.ifixit.com/igi/YGjci4bGIrkYy6y5.full",
+     "shows": "in the case",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    }
+   ],
+   "build": ["One piece with its S, M and R key; a small notch in the middle of the rear edge."],
+   "unknown": ["thickness of the web"],
+   "used_for": ["mat_1", "mat_2", "mat_3", "mat_4", "mat_5", "mat_6", "mat_7", "mat_8"]
+  },
+  {
+   "id": "board_screw",
+   "name": "Board screw",
+   "kind": "screw",
+   "count": 14,
+   "size": {"dia": {"v": 4.6, "c": "photo", "src": "IN_BACK", "tol": 0.4}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.4, "how": "round head"}},
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#111112",
+   "finish": "black, cross recess",
+   "references": [
+    {
+     "source": "IN_BACK",
+     "url": "https://guide-images.cdn.ifixit.com/igi/25tDSC2tYQiSOSu1.full",
+     "shows": "in the board",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    },
+    {
+     "source": "IN_BACK2",
+     "url": "https://guide-images.cdn.ifixit.com/igi/CCQAME1uaGIELgUP.full",
+     "shows": "holes",
+     "found_on": "https://www.ifixit.com/Guide/Korg+nanoKONTROL2+Disassembly/117910"
+    }
+   ],
+   "build": ["Round head on the solder side."],
+   "unknown": ["thread"],
+   "used_for": [
+    "board_screw_1",
+    "board_screw_2",
+    "board_screw_3",
+    "board_screw_4",
+    "board_screw_5",
+    "board_screw_6",
+    "board_screw_7",
+    "board_screw_8",
+    "board_screw_9",
+    "board_screw_10",
+    "board_screw_11",
+    "board_screw_12",
+    "board_screw_13",
+    "board_screw_14"
+   ]
+  }
+ ]
+}

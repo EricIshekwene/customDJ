@@ -1,0 +1,3354 @@
+{
+ "schema": "parts/2.0",
+ "id": "korg-kaoss-dj",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "bottom_case",
+   "name": "Lower case",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 307.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 158.0, "c": "pub", "src": "SPEC"},
+    "h": {"v": 20.1, "c": "photo", "src": "S_FRONT+S_REAR+S_RIGHT", "tol": 0.3, "how": "underside 1.9 to rim 22.0 above the desk"}
+   },
+   "dims": {
+    "wall_inset_top": {"v": 4.2, "c": "photo", "src": "S_FRONT+S_RIGHT", "tol": 0.3, "how": "front and end walls below the rim"},
+    "wall_inset_bottom": {"v": 4.75, "c": "photo", "src": "S_FRONT+S_RIGHT", "tol": 0.3, "how": "front and end walls at their lower edge: 3.6 degrees of draft"},
+    "wall_bottom_edge_z": {"v": 9.65, "c": "photo", "src": "S_FRONT+S_REAR+S_RIGHT", "tol": 0.25, "how": "where the wall turns into the curved underside, above the desk"},
+    "rear_wall_y_top": {"v": 0.8, "c": "photo", "src": "S_RIGHT+K_LEFT", "tol": 0.3, "how": "rear wall below the rim; the drawing has it upright at 0"},
+    "rear_wall_y_bottom": {"v": 1.5, "c": "photo", "src": "S_RIGHT+K_LEFT", "tol": 0.3, "how": "rear wall at its lower edge"},
+    "rim_z0": {"v": 20.5, "c": "photo", "src": "S_FRONT+S_RIGHT", "tol": 0.25, "how": "rim all round, above the desk"},
+    "rim_z1": {"v": 22.0, "c": "photo", "src": "S_FRONT+S_RIGHT", "tol": 0.25, "how": "rim all round, above the desk"},
+    "underside_flat_inset_front": {"v": 20.0, "c": "photo", "src": "S_RIGHT", "tol": 2, "how": "where the underside gets flat"},
+    "left_pod_y0": {"v": 9.22, "c": "drw", "src": "LEFT_D", "tol": 0.3, "how": "F9.x0"},
+    "left_pod_y1": {"v": 40.67, "c": "drw", "src": "LEFT_D", "tol": 0.3, "how": "F9.x1"},
+    "left_pod_bottom_z": {"v": 7.1, "c": "photo", "src": "K_LEFT+LEFT_D", "tol": 0.4, "how": "raised field round USB and switch"},
+    "left_pod_face_x": {"v": 2.95, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F9: 2.6 at the top, 3.2 at the bottom"},
+    "switch_recess_y0": {"v": 29.31, "c": "drw", "src": "LEFT_D", "tol": 0.3, "how": "F10.x0"},
+    "switch_recess_y1": {"v": 38.69, "c": "drw", "src": "LEFT_D", "tol": 0.3, "how": "F14.x1"},
+    "switch_recess_depth": {"v": 1.4, "c": "est", "src": null, "tol": 0.7, "how": "shading of the recess on the straight left picture"},
+    "right_pod_y0": {"v": 8.1, "c": "photo", "src": "S_RIGHT", "tol": 0.25, "how": "raised frame round the two output sockets, outer edge"},
+    "right_pod_y1": {"v": 38.2, "c": "photo", "src": "S_RIGHT", "tol": 0.25, "how": "raised frame, outer edge"},
+    "right_pod_bottom_z": {"v": 9.4, "c": "photo", "src": "S_RIGHT", "tol": 0.25, "how": "raised frame, outer edge"},
+    "right_pod_face_x": {"v": 306.2, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F8: 306.5 at the top, 306.1 at the bottom"},
+    "right_opening_w": {"v": 27.0, "c": "photo", "src": "S_RIGHT", "tol": 0.25, "how": "opening in the frame, y 9.6 to 36.6"},
+    "right_opening_bottom_z": {"v": 11.15, "c": "photo", "src": "S_RIGHT", "tol": 0.25, "how": "lower edge of the opening"},
+    "right_opening_corner_r": {"v": 5.5, "c": "photo", "src": "S_RIGHT", "tol": 0.5, "how": "lower corners of the opening"},
+    "rear_field_x0": {"v": 171.4, "c": "photo", "src": "S_REAR", "tol": 0.3, "how": "sunk field with the inputs"},
+    "rear_field_x1": {"v": 276.8, "c": "photo", "src": "S_REAR+REAR_D", "tol": 0.3, "how": "sunk field with the inputs"},
+    "rear_field_bottom_z": {"v": 6.95, "c": "photo", "src": "S_REAR", "tol": 0.25, "how": "front edge of its sloping floor"},
+    "rear_field_depth": {"v": 8.0, "c": "photo", "src": "S_REAR+K_RCA", "tol": 0.8, "how": "the printed panel lies this far in from the rear edge"},
+    "front_boss_r": {"v": 7.1, "c": "photo", "src": "S_FRONT", "tol": 0.25, "how": "round boss under each jack, its foot is 8.3"},
+    "front_boss_face_y": {"v": 157.35, "c": "drw", "src": "LEFT_D", "tol": 0.3, "how": "F15 at the height of the jack"},
+    "jack_hole_dia": {"v": 10.9, "c": "photo", "src": "S_FRONT", "tol": 0.3, "how": "dark ring round the gold bush"},
+    "screw_recess_dia": {"v": 7.45, "c": "photo", "src": "U_A+U_B+U_C", "tol": 0.2, "how": "nine round recesses in the underside; 7.5 on the straight front and rear pictures"},
+    "screw_head_depth_shallow": {
+     "v": 1.5,
+     "c": "photo",
+     "src": "U_A+U_B+U_C",
+     "tol": 0.8,
+     "how": "head behind the mouth of its recess: three at the rear, two at the front middle; from the shift between two pictures"
+    },
+    "screw_head_depth_deep": {"v": 5.0, "c": "photo", "src": "U_A+U_B+U_C", "tol": 1.5, "how": "head behind the mouth: the two front corners and both ends"},
+    "hollow_mouth_dia": {"v": 24.2, "c": "photo", "src": "U_A+U_B+U_C", "tol": 0.3, "how": "round hollow in the middle of the underside, its lip is rounded about 1 mm"},
+    "hollow_floor_dia": {"v": 15.3, "c": "photo", "src": "U_A+U_B+U_C", "tol": 0.4, "how": "flat floor of the hollow"},
+    "hollow_floor_z": {"v": 18.1, "c": "photo", "src": "U_A+U_B+U_C", "tol": 0.45, "how": "floor above the desk: 16.2 deep, solved with three pictures"},
+    "hollow_x": {"v": 153.45, "c": "photo", "src": "U_A+U_B+U_C", "tol": 0.2, "how": "centre"},
+    "hollow_y": {"v": 101.65, "c": "photo", "src": "U_A+U_B+U_C", "tol": 0.2, "how": "centre: it lies under the touchpad"},
+    "lock_slot_w": {"v": 3.15, "c": "photo", "src": "S_REAR", "tol": 0.25, "how": "slot; a 4.3 mm wide shallow groove runs from it up to the seam"},
+    "wall": {"v": 2.5, "c": "est", "src": null, "tol": 1, "how": "usual wall of a moulded case, not visible"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "inset": [
+       [20.0, 1.9], [15.1, 3.0], [12.8, 3.8], [11.1, 4.6], [9.7, 5.4], [8.6, 6.2], [7.6, 7.0], [6.8, 7.75], [6.0, 8.55], [5.2, 9.3], [4.75, 9.85], [4.2, 18.4], [3.4, 19.4],
+       [2.4, 19.95], [1.2, 20.3], [0.3, 20.5], [0, 20.7], [0, 21.8], [0.2, 22.0]
+      ],
+      "w": 307,
+      "d": 198,
+      "r": 8,
+      "at": [0, -20, 0],
+      "within": [
+       {
+        "pts": [
+         [-60.3, 1.9], [-67.4, 3.0], [-69.7, 3.8], [-71.4, 4.6], [-72.7, 5.4], [-73.8, 6.2], [-74.8, 7.0], [-75.7, 7.75], [-76.5, 8.55], [-77.1, 9.3], [-77.5, 10.0],
+         [-78.2, 20.3], [-78.7, 20.7], [-78.7, 22.0], [91.0, 22.0], [91.0, 1.9]
+        ],
+        "d": 311,
+        "turn": 90,
+        "at": [0.0, 0, 0]
+       },
+       {
+        "xy": [
+         [-145.5, 79.0], [-147.061, 78.846], [-148.561, 78.391], [-149.945, 77.652], [-151.157, 76.657], [-152.152, 75.445], [-152.891, 74.061], [-153.346, 72.561],
+         [-153.5, 71.0], [-153.5, -50.74], [-151.78, -52.38], [-151.0, -54.0], [-151.0, -68.0], [-151.78, -69.63], [-153.5, -71.24], [-153.5, -77.0], [-153.348, -77.765],
+         [-152.914, -78.414], [-152.265, -78.848], [-151.5, -79.0], [151.5, -79.0], [152.265, -78.848], [152.914, -78.414], [153.348, -77.765], [153.5, -77.0], [153.5, 71.0],
+         [153.346, 72.561], [152.891, 74.061], [152.152, 75.445], [151.157, 76.657], [149.945, 77.652], [148.561, 78.391], [147.061, 78.846], [145.5, 79.0]
+        ],
+        "h": 40
+       }
+      ]
+     },
+     {"inset": [[16, 4.8], [11, 6.8], [8, 9.6], [7.4, 23]], "w": 307, "d": 158, "r": 9, "cut": true, "colour": "#111112"},
+     {"box": [111.2, 3.5, 15.7], "at": [70.6, -70.25, 6.2]},
+     {"pts": [[-81.0, 6.9], [-74.7, 6.95], [-71.0, 8.0], [-71.0, 30], [-81.0, 30]], "d": 105.4, "turn": 90, "at": [70.6, 0, 0], "cut": true},
+     {
+      "pts": [
+       [-69.8, 21.5], [-69.4, 12.0], [-68.998, 9.324], [-68.698, 8.6], [-68.221, 7.979], [-67.6, 7.502], [-66.876, 7.202], [-66.1, 7.1], [-41.9, 7.1], [-41.124, 7.202],
+       [-40.4, 7.502], [-39.779, 7.979], [-39.302, 8.6], [-39.002, 9.324], [-38.9, 10.1], [-38.7, 12.0], [-38.3, 21.5]
+      ],
+      "d": 7.05,
+      "turn": 90,
+      "at": [-147.025, 0, 0]
+     },
+     {"box": [11, 12.3, 10.85], "at": [-147.0, -61.0, 10.2], "cut": true, "colour": "#111112"},
+     {"box": [3.4, 9.1, 11.1], "at": [-150.8, -44.85, 9.3], "cut": true},
+     {"box": [8, 7.1, 4.2], "at": [-148.5, -44.75, 10.9], "cut": true, "colour": "#111112"},
+     {
+      "pts": [
+       [-71.1, 21.9], [-70.9, 16.0], [-70.7, 15.4], [-70.585, 14.229], [-70.243, 13.104], [-69.689, 12.067], [-68.943, 11.157], [-68.033, 10.411], [-66.996, 9.857],
+       [-65.871, 9.515], [-64.7, 9.4], [-47.0, 9.4], [-45.829, 9.515], [-44.704, 9.857], [-43.667, 10.411], [-42.757, 11.157], [-42.011, 12.067], [-41.457, 13.104],
+       [-41.115, 14.229], [-41.0, 15.4], [-40.8, 16.0], [-40.6, 21.9]
+      ],
+      "d": 8.2,
+      "turn": 90,
+      "at": [148.6, 0, 0]
+     },
+     {
+      "pts": [
+       [-69.4, 30], [-69.4, 16.7], [-69.294, 15.627], [-68.981, 14.595], [-68.473, 13.644], [-67.789, 12.811], [-66.956, 12.127], [-66.005, 11.619], [-64.973, 11.306],
+       [-63.9, 11.2], [-47.9, 11.2], [-46.827, 11.306], [-45.795, 11.619], [-44.844, 12.127], [-44.011, 12.811], [-43.327, 13.644], [-42.819, 14.595], [-42.506, 15.627],
+       [-42.4, 16.7], [-42.4, 30]
+      ],
+      "d": 20,
+      "turn": 90,
+      "at": [146.5, 0, 0],
+      "cut": true,
+      "colour": "#111112"
+     },
+     {
+      "pts": [
+       [-61.1, 21.5], [-61.1, 15.4], [-60.922, 13.82], [-60.397, 12.319], [-59.551, 10.973], [-58.427, 9.849], [-57.081, 9.003], [-55.58, 8.478], [-54.0, 8.3],
+       [-52.42, 8.478], [-50.919, 9.003], [-49.573, 9.849], [-48.449, 10.973], [-47.603, 12.319], [-47.078, 13.82], [-46.9, 15.4], [-46.9, 21.5]
+      ],
+      "d": 9.35,
+      "at": [0, 73.675, 0]
+     },
+     {
+      "pts": [
+       [46.9, 21.5], [46.9, 15.4], [47.078, 13.82], [47.603, 12.319], [48.449, 10.973], [49.573, 9.849], [50.919, 9.003], [52.42, 8.478], [54.0, 8.3], [55.58, 8.478],
+       [57.081, 9.003], [58.427, 9.849], [59.551, 10.973], [60.397, 12.319], [60.922, 13.82], [61.1, 15.4], [61.1, 21.5]
+      ],
+      "d": 9.35,
+      "at": [0, 73.675, 0]
+     },
+     {"box": [12.9, 5.8, 7.2], "at": [-54.0, 78.1, 15.8], "cut": true},
+     {"box": [12.9, 5.8, 7.2], "at": [54.0, 78.1, 15.8], "cut": true},
+     {"cyl": [10.9, 14], "at": [-54.0, 67.0, 15.4], "axis": [0, 1, 0], "cut": true, "colour": "#111112"},
+     {"cyl": [10.9, 14], "at": [54.0, 67.0, 15.4], "axis": [0, 1, 0], "cut": true, "colour": "#111112"},
+     {
+      "cyl": [11, 20.0],
+      "at": [-125.25, 62.6, 1.9],
+      "within": [
+       {
+        "inset": [
+         [20.0, 1.9], [15.1, 3.0], [12.8, 3.8], [11.1, 4.6], [9.7, 5.4], [8.6, 6.2], [7.6, 7.0], [6.8, 7.75], [6.0, 8.55], [5.2, 9.3], [4.75, 9.85], [4.2, 18.4], [3.4, 19.4],
+         [2.4, 19.95], [1.2, 20.3], [0.3, 20.5], [0, 20.7], [0, 21.8], [0.2, 22.0]
+        ],
+        "w": 307,
+        "d": 198,
+        "r": 8,
+        "at": [0, -20, 0]
+       },
+       {
+        "pts": [
+         [-60.3, 1.9], [-67.4, 3.0], [-69.7, 3.8], [-71.4, 4.6], [-72.7, 5.4], [-73.8, 6.2], [-74.8, 7.0], [-75.7, 7.75], [-76.5, 8.55], [-77.1, 9.3], [-77.5, 10.0],
+         [-78.2, 20.3], [-78.7, 20.7], [-78.7, 22.0], [91.0, 22.0], [91.0, 1.9]
+        ],
+        "d": 311,
+        "turn": 90,
+        "at": [0.0, 0, 0]
+       }
+      ]
+     },
+     {
+      "cyl": [11, 20.0],
+      "at": [-41.9, 62.6, 1.9],
+      "within": [
+       {
+        "inset": [
+         [20.0, 1.9], [15.1, 3.0], [12.8, 3.8], [11.1, 4.6], [9.7, 5.4], [8.6, 6.2], [7.6, 7.0], [6.8, 7.75], [6.0, 8.55], [5.2, 9.3], [4.75, 9.85], [4.2, 18.4], [3.4, 19.4],
+         [2.4, 19.95], [1.2, 20.3], [0.3, 20.5], [0, 20.7], [0, 21.8], [0.2, 22.0]
+        ],
+        "w": 307,
+        "d": 198,
+        "r": 8,
+        "at": [0, -20, 0]
+       },
+       {
+        "pts": [
+         [-60.3, 1.9], [-67.4, 3.0], [-69.7, 3.8], [-71.4, 4.6], [-72.7, 5.4], [-73.8, 6.2], [-74.8, 7.0], [-75.7, 7.75], [-76.5, 8.55], [-77.1, 9.3], [-77.5, 10.0],
+         [-78.2, 20.3], [-78.7, 20.7], [-78.7, 22.0], [91.0, 22.0], [91.0, 1.9]
+        ],
+        "d": 311,
+        "turn": 90,
+        "at": [0.0, 0, 0]
+       }
+      ]
+     },
+     {
+      "cyl": [11, 20.0],
+      "at": [41.7, 62.6, 1.9],
+      "within": [
+       {
+        "inset": [
+         [20.0, 1.9], [15.1, 3.0], [12.8, 3.8], [11.1, 4.6], [9.7, 5.4], [8.6, 6.2], [7.6, 7.0], [6.8, 7.75], [6.0, 8.55], [5.2, 9.3], [4.75, 9.85], [4.2, 18.4], [3.4, 19.4],
+         [2.4, 19.95], [1.2, 20.3], [0.3, 20.5], [0, 20.7], [0, 21.8], [0.2, 22.0]
+        ],
+        "w": 307,
+        "d": 198,
+        "r": 8,
+        "at": [0, -20, 0]
+       },
+       {
+        "pts": [
+         [-60.3, 1.9], [-67.4, 3.0], [-69.7, 3.8], [-71.4, 4.6], [-72.7, 5.4], [-73.8, 6.2], [-74.8, 7.0], [-75.7, 7.75], [-76.5, 8.55], [-77.1, 9.3], [-77.5, 10.0],
+         [-78.2, 20.3], [-78.7, 20.7], [-78.7, 22.0], [91.0, 22.0], [91.0, 1.9]
+        ],
+        "d": 311,
+        "turn": 90,
+        "at": [0.0, 0, 0]
+       }
+      ]
+     },
+     {
+      "cyl": [11, 20.0],
+      "at": [125.25, 62.6, 1.9],
+      "within": [
+       {
+        "inset": [
+         [20.0, 1.9], [15.1, 3.0], [12.8, 3.8], [11.1, 4.6], [9.7, 5.4], [8.6, 6.2], [7.6, 7.0], [6.8, 7.75], [6.0, 8.55], [5.2, 9.3], [4.75, 9.85], [4.2, 18.4], [3.4, 19.4],
+         [2.4, 19.95], [1.2, 20.3], [0.3, 20.5], [0, 20.7], [0, 21.8], [0.2, 22.0]
+        ],
+        "w": 307,
+        "d": 198,
+        "r": 8,
+        "at": [0, -20, 0]
+       },
+       {
+        "pts": [
+         [-60.3, 1.9], [-67.4, 3.0], [-69.7, 3.8], [-71.4, 4.6], [-72.7, 5.4], [-73.8, 6.2], [-74.8, 7.0], [-75.7, 7.75], [-76.5, 8.55], [-77.1, 9.3], [-77.5, 10.0],
+         [-78.2, 20.3], [-78.7, 20.7], [-78.7, 22.0], [91.0, 22.0], [91.0, 1.9]
+        ],
+        "d": 311,
+        "turn": 90,
+        "at": [0.0, 0, 0]
+       }
+      ]
+     },
+     {
+      "cyl": [11, 20.0],
+      "at": [-128.4, -64.5, 1.9],
+      "within": [
+       {
+        "inset": [
+         [20.0, 1.9], [15.1, 3.0], [12.8, 3.8], [11.1, 4.6], [9.7, 5.4], [8.6, 6.2], [7.6, 7.0], [6.8, 7.75], [6.0, 8.55], [5.2, 9.3], [4.75, 9.85], [4.2, 18.4], [3.4, 19.4],
+         [2.4, 19.95], [1.2, 20.3], [0.3, 20.5], [0, 20.7], [0, 21.8], [0.2, 22.0]
+        ],
+        "w": 307,
+        "d": 198,
+        "r": 8,
+        "at": [0, -20, 0]
+       },
+       {
+        "pts": [
+         [-60.3, 1.9], [-67.4, 3.0], [-69.7, 3.8], [-71.4, 4.6], [-72.7, 5.4], [-73.8, 6.2], [-74.8, 7.0], [-75.7, 7.75], [-76.5, 8.55], [-77.1, 9.3], [-77.5, 10.0],
+         [-78.2, 20.3], [-78.7, 20.7], [-78.7, 22.0], [91.0, 22.0], [91.0, 1.9]
+        ],
+        "d": 311,
+        "turn": 90,
+        "at": [0.0, 0, 0]
+       }
+      ]
+     },
+     {
+      "cyl": [11, 20.0],
+      "at": [0.0, -64.6, 1.9],
+      "within": [
+       {
+        "inset": [
+         [20.0, 1.9], [15.1, 3.0], [12.8, 3.8], [11.1, 4.6], [9.7, 5.4], [8.6, 6.2], [7.6, 7.0], [6.8, 7.75], [6.0, 8.55], [5.2, 9.3], [4.75, 9.85], [4.2, 18.4], [3.4, 19.4],
+         [2.4, 19.95], [1.2, 20.3], [0.3, 20.5], [0, 20.7], [0, 21.8], [0.2, 22.0]
+        ],
+        "w": 307,
+        "d": 198,
+        "r": 8,
+        "at": [0, -20, 0]
+       },
+       {
+        "pts": [
+         [-60.3, 1.9], [-67.4, 3.0], [-69.7, 3.8], [-71.4, 4.6], [-72.7, 5.4], [-73.8, 6.2], [-74.8, 7.0], [-75.7, 7.75], [-76.5, 8.55], [-77.1, 9.3], [-77.5, 10.0],
+         [-78.2, 20.3], [-78.7, 20.7], [-78.7, 22.0], [91.0, 22.0], [91.0, 1.9]
+        ],
+        "d": 311,
+        "turn": 90,
+        "at": [0.0, 0, 0]
+       }
+      ]
+     },
+     {
+      "cyl": [11, 20.0],
+      "at": [125.95, -64.8, 1.9],
+      "within": [
+       {
+        "inset": [
+         [20.0, 1.9], [15.1, 3.0], [12.8, 3.8], [11.1, 4.6], [9.7, 5.4], [8.6, 6.2], [7.6, 7.0], [6.8, 7.75], [6.0, 8.55], [5.2, 9.3], [4.75, 9.85], [4.2, 18.4], [3.4, 19.4],
+         [2.4, 19.95], [1.2, 20.3], [0.3, 20.5], [0, 20.7], [0, 21.8], [0.2, 22.0]
+        ],
+        "w": 307,
+        "d": 198,
+        "r": 8,
+        "at": [0, -20, 0]
+       },
+       {
+        "pts": [
+         [-60.3, 1.9], [-67.4, 3.0], [-69.7, 3.8], [-71.4, 4.6], [-72.7, 5.4], [-73.8, 6.2], [-74.8, 7.0], [-75.7, 7.75], [-76.5, 8.55], [-77.1, 9.3], [-77.5, 10.0],
+         [-78.2, 20.3], [-78.7, 20.7], [-78.7, 22.0], [91.0, 22.0], [91.0, 1.9]
+        ],
+        "d": 311,
+        "turn": 90,
+        "at": [0.0, 0, 0]
+       }
+      ]
+     },
+     {
+      "cyl": [11, 20.0],
+      "at": [-133.6, 6.6, 1.9],
+      "within": [
+       {
+        "inset": [
+         [20.0, 1.9], [15.1, 3.0], [12.8, 3.8], [11.1, 4.6], [9.7, 5.4], [8.6, 6.2], [7.6, 7.0], [6.8, 7.75], [6.0, 8.55], [5.2, 9.3], [4.75, 9.85], [4.2, 18.4], [3.4, 19.4],
+         [2.4, 19.95], [1.2, 20.3], [0.3, 20.5], [0, 20.7], [0, 21.8], [0.2, 22.0]
+        ],
+        "w": 307,
+        "d": 198,
+        "r": 8,
+        "at": [0, -20, 0]
+       },
+       {
+        "pts": [
+         [-60.3, 1.9], [-67.4, 3.0], [-69.7, 3.8], [-71.4, 4.6], [-72.7, 5.4], [-73.8, 6.2], [-74.8, 7.0], [-75.7, 7.75], [-76.5, 8.55], [-77.1, 9.3], [-77.5, 10.0],
+         [-78.2, 20.3], [-78.7, 20.7], [-78.7, 22.0], [91.0, 22.0], [91.0, 1.9]
+        ],
+        "d": 311,
+        "turn": 90,
+        "at": [0.0, 0, 0]
+       }
+      ]
+     },
+     {
+      "cyl": [11, 20.0],
+      "at": [133.8, 6.4, 1.9],
+      "within": [
+       {
+        "inset": [
+         [20.0, 1.9], [15.1, 3.0], [12.8, 3.8], [11.1, 4.6], [9.7, 5.4], [8.6, 6.2], [7.6, 7.0], [6.8, 7.75], [6.0, 8.55], [5.2, 9.3], [4.75, 9.85], [4.2, 18.4], [3.4, 19.4],
+         [2.4, 19.95], [1.2, 20.3], [0.3, 20.5], [0, 20.7], [0, 21.8], [0.2, 22.0]
+        ],
+        "w": 307,
+        "d": 198,
+        "r": 8,
+        "at": [0, -20, 0]
+       },
+       {
+        "pts": [
+         [-60.3, 1.9], [-67.4, 3.0], [-69.7, 3.8], [-71.4, 4.6], [-72.7, 5.4], [-73.8, 6.2], [-74.8, 7.0], [-75.7, 7.75], [-76.5, 8.55], [-77.1, 9.3], [-77.5, 10.0],
+         [-78.2, 20.3], [-78.7, 20.7], [-78.7, 22.0], [91.0, 22.0], [91.0, 1.9]
+        ],
+        "d": 311,
+        "turn": 90,
+        "at": [0.0, 0, 0]
+       }
+      ]
+     },
+     {"cyl": [7.45, 9.4], "at": [-125.25, 62.6, 0], "cut": true, "colour": "#111112"},
+     {"cyl": [7.45, 5.9], "at": [-41.9, 62.6, 0], "cut": true, "colour": "#111112"},
+     {"cyl": [7.45, 5.9], "at": [41.7, 62.6, 0], "cut": true, "colour": "#111112"},
+     {"cyl": [7.45, 9.4], "at": [125.25, 62.6, 0], "cut": true, "colour": "#111112"},
+     {"cyl": [7.45, 5.9], "at": [-128.4, -64.5, 0], "cut": true, "colour": "#111112"},
+     {"cyl": [7.45, 5.9], "at": [0.0, -64.6, 0], "cut": true, "colour": "#111112"},
+     {"cyl": [7.45, 5.9], "at": [125.95, -64.8, 0], "cut": true, "colour": "#111112"},
+     {"cyl": [7.45, 8.7], "at": [-133.6, 6.6, 0], "cut": true, "colour": "#111112"},
+     {"cyl": [7.45, 8.7], "at": [133.8, 6.4, 0], "cut": true, "colour": "#111112"},
+     {"rz": [[0, 1.9], [14.4, 1.9], [10.0, 20.3], [0, 20.3]], "at": [-0.05, 22.65, 0]},
+     {"rz": [[0, -1], [13.1, -1], [13.1, 1.9], [12.45, 2.15], [12.1, 2.8], [7.65, 18.1], [0, 18.1]], "at": [-0.05, 22.65, 0], "cut": true, "colour": "#1d1d1e"},
+     {"box": [3.2, 7, 7.1], "at": [-115.0, -76.5, 11.75], "cut": true, "colour": "#111112"},
+     {"box": [4.3, 2.35, 4.15], "at": [-115.0, -78.825, 18.85], "cut": true}
+    ],
+    "base": "desk; x from the middle of the unit, y from its middle toward the player",
+    "c": "photo",
+    "src": "S_FRONT+S_REAR+S_RIGHT+K_LEFT",
+    "tol": 0.35
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#343436",
+   "finish": "matt, fine sand texture",
+   "detail": [
+    "A tub: walls lean in 3.6 degrees, the underside curves up to them like the bottom of a boat, a thin rim stands out all round at the top.",
+    "Left end: a raised field (1.3 mm proud, lower corners rounded 3 mm) holds the USB socket and the startup switch in a sunk bay.",
+    "Right end: a raised frame 1.4 mm wide with an open window for the two RCA outputs; the light bar crosses the window.",
+    "Rear: a sunk field 105.4 mm wide and 8 mm deep with the printed input panel; its floor slopes up to the panel. The lock slot stands alone at the left end of the unit.",
+    "Front: two U-shaped bosses round the 6.35 mm jacks.",
+    "The rim is missing over the USB socket (y 7.8 to 28.3), where the light bar is set back 2.5 mm.",
+    "Underside: plain and flat in the middle, no vents, no ribs. Four round feet, nine sunk screws, one round hollow 16 mm deep with a leaning wall in the middle, one rating label.",
+    "The curved front, rear and end parts of the underside meet in clean mitres at the four corners."
+   ],
+   "references": [
+    {
+     "source": "LEFT_D",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "end outline, USB field and switch bay",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 7
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "front-to-back outline, input field",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 6
+    },
+    {
+     "source": "S_FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/front/korg-kaoss-dj-front-xl.jpg",
+     "shows": "front wall and bosses",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "S_RIGHT",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/right/korg-kaoss-dj-right-xl.jpg",
+     "shows": "right end with its window",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_LEFT",
+     "url": "https://cdn.korg.com/us/products/upload/c0b2801b1273cd2adb1f9251d4e1b488_pc.png",
+     "shows": "left end",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/reverse/korg-kaoss-dj-reverse-xl.jpg",
+     "shows": "rear wall",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "U_A",
+     "url": "https://medias.audiofanzine.com/images/normal/korg-kaoss-dj-7020967.jpeg",
+     "shows": "underside straight on",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/korg/kaoss-dj/"
+    },
+    {
+     "source": "U_B",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/6345b58d2dc0d469b9f16eacb5f555d890d7c81594d89a2d8cc76451fd0df3b3/i-img1200x1200-17939209815270h3jev238.jpg",
+     "shows": "underside at an angle",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/1251149006"
+    },
+    {
+     "source": "U_C",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/2a9a73c52e1f82a78202c803f1fcf63706cca6626cda44281262f538af788ad7/i-img1200x900-17889188163060rchliy1162.jpg",
+     "shows": "underside of another unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/d1243886307"
+    },
+    {
+     "source": "B_FRONT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/05_Korg_Kaoss_DJ_Schuss_von_vorn-2048x1205.jpg",
+     "shows": "front wall of a real unit",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "B_IN",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/07_Korg_Kaoss_DJ_Details_Inputs-2048x1205.jpg",
+     "shows": "input field of a real unit",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    }
+   ],
+   "build": [
+    "Start from the rounded box in `profile.solids` (its sides move in by [inset, height]) and cut it with the rear wall outline and the plan outline.",
+    "Hollow it (wall 2.5 mm, estimate).",
+    "Add the raised field left, the raised frame right and the two jack bosses, then cut the openings.",
+    "Sink the input field 8 mm into the rear wall.",
+    "Cut nine 7.45 mm screw recesses into the underside and the round hollow: 24.2 mm at the mouth, 15.3 mm at its floor, 16.2 mm deep."
+   ],
+   "unknown": ["wall thickness", "what the hollow in the underside is for"],
+   "used_for": ["body"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 299.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F2.w"},
+    "d": {"v": 154.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F2.h"},
+    "h": {"v": 6.0, "c": "photo", "src": "S_FRONT+S_REAR+S_RIGHT", "tol": 0.3, "how": "3.0 at the front and the ends, 6.0 with the lip at the rear"}
+   },
+   "dims": {
+    "edge_h": {"v": 3.0, "c": "photo", "src": "S_FRONT+S_RIGHT", "tol": 0.2, "how": "visible height of the front and end edges"},
+    "front_corner_r": {"v": 4.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2"},
+    "rear_edge_r": {"v": 6.0, "c": "drw", "src": "LEFT_D", "tol": 0.3, "how": "F5: the rear edge is one round quarter down to the lower case; the right end picture agrees"},
+    "edge_r": {"v": 0.6, "c": "drw", "src": "LEFT_D", "tol": 0.3, "how": "F5: small rounding of the front and end edges"},
+    "slot_edge_r": {"v": 0.25, "c": "photo", "src": "S_TOP", "tol": 0.1, "how": "the slots are 3.0 mm wide and look 3.47 wide at the surface"},
+    "rca_arch_r": {"v": 6.5, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F3: four arches in the rear lip over the inputs, 2.1 mm high"},
+    "mic_arch_r": {"v": 7.9, "c": "photo", "src": "S_REAR", "tol": 0.5, "how": "fifth arch over the Mic Gain knob, 10.5 mm wide; the drawing leaves it out"},
+    "wall": {"v": 2.5, "c": "est", "src": null, "tol": 0.8, "how": "usual wall of a moulded cover, not visible"}
+   },
+   "profile": {
+    "kind": "section",
+    "side": [
+     [0, 0], [0.091, 1.042], [0.362, 2.052], [0.804, 3.0], [1.404, 3.857], [2.143, 4.596], [3.0, 5.196], [3.948, 5.638], [4.958, 5.909], [6.0, 6.0], [153.4, 6],
+     [153.85, 5.85], [154, 5.4], [154, 3], [2.6, 3], [2.6, 0]
+    ],
+    "cuts": [
+     {"cyl": [13.0, 6], "at": [71.86, -79, -4.26], "axis": [0, 1, 0]},
+     {"cyl": [13.0, 6], "at": [85.85, -79, -4.26], "axis": [0, 1, 0]},
+     {"cyl": [13.0, 6], "at": [101.84, -79, -4.26], "axis": [0, 1, 0]},
+     {"cyl": [13.0, 6], "at": [115.83, -79, -4.26], "axis": [0, 1, 0]},
+     {"cyl": [15.8, 6], "at": [30.3, -79, -5.6], "axis": [0, 1, 0]},
+     {"box": [7.1, 8, 3.0], "at": [-146.0, -77, 0]},
+     {"box": [7.1, 8, 3.0], "at": [146.0, -77, 0]}
+    ],
+    "base": "lower edge of its rear lip, 22.0 above the desk; y from its own rear edge",
+    "c": "drw",
+    "src": "LEFT_D+S_RIGHT",
+    "tol": 0.3
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#2c2c2e",
+   "finish": "fine matt texture",
+   "detail": [
+    "It lies between the light bars: 4 mm in from both ends, 4 mm in from the front, flush at the rear.",
+    "The rear edge is rolled down in a 6 mm radius to the seam at 22 mm; four arches over the RCA inputs and a wider one over the Mic Gain knob are cut into that lip, and its ends make room for the light bars.",
+    "The hollows of the two touch wheels, the two touch sliders and the touchpad are moulded into it (own pieces here: wheel_hollow, slider_hollow, pad_hollow).",
+    "Slightly crowned from left to right on the photographed unit: the middle is 0.4 to 1 mm higher than the ends. Build it flat."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "outline, corner radius and every opening",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    },
+    {
+     "source": "LEFT_D",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "rolled rear edge",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 7
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "surface",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_RCA",
+     "url": "https://cdn.korg.com/us/products/upload/c4711f3b62f4b852c5b8215b1b2e87af.jpg",
+     "shows": "rolled edge with the arches",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-angle/korg-kaoss-dj-top-down-angle-xl.jpg",
+     "shows": "front edge and hollows",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    }
+   ],
+   "build": [
+    "Plate 299 x 154 x 3 mm with 4 mm front corners.",
+    "Roll the rear edge down with a 6 mm radius.",
+    "Cut one opening for every control from assembly.json.",
+    "Cut the five arches and the two end notches into the rear lip."
+   ],
+   "unknown": ["wall thickness", "screw posts inside"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "light_bar_left",
+   "name": "Light bar, left end",
+   "kind": "strip",
+   "count": 1,
+   "size": {
+    "w": {"v": 19.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F0, F1: seam to the front strip"},
+    "d": {"v": 158.0, "c": "pub", "src": "SPEC"},
+    "h": {"v": 3.0, "c": "photo", "src": "S_RIGHT+S_FRONT", "tol": 0.15, "how": "22.0 to 25.0 above the desk"}
+   },
+   "dims": {
+    "width_at_the_end": {"v": 4.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "between the outer edge and the cover"},
+    "outer_corner_front_r": {"v": 8.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer outline"},
+    "outer_corner_rear_r": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer outline"},
+    "rear_end_w": {"v": 10.53, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F10.w"},
+    "frosted_h": {"v": 1.65, "c": "photo", "src": "S_RIGHT", "tol": 0.2, "how": "lower band"},
+    "notch_depth": {"v": 2.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "set back over the USB plug"},
+    "notch_y0": {"v": 7.76, "c": "drw", "src": "TOP", "tol": 0.3, "how": "notch, rear end"},
+    "notch_y1": {"v": 28.26, "c": "drw", "src": "TOP", "tol": 0.3, "how": "notch, front end"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [1.03, -79.0], [-7.5, -79.0], [-8.265, -78.848], [-8.914, -78.414], [-9.348, -77.765], [-9.5, -77.0], [-9.5, -71.24], [-9.31, -70.85], [-7.78, -69.63], [-7.2, -68.9],
+       [-7.0, -68.0], [-7.0, -54.0], [-7.2, -53.1], [-7.78, -52.38], [-9.31, -51.13], [-9.5, -50.74], [-9.5, 71.0], [-9.346, 72.561], [-8.891, 74.061], [-8.152, 75.445],
+       [-7.157, 76.657], [-5.945, 77.652], [-4.561, 78.391], [-3.061, 78.846], [-1.5, 79.0], [9.5, 79.0], [9.5, 75.0], [-1.5, 75.0], [-2.28, 74.923], [-3.031, 74.696],
+       [-3.722, 74.326], [-4.328, 73.828], [-4.826, 73.222], [-5.196, 72.531], [-5.423, 71.78], [-5.5, 71.0], [-5.5, -76.2], [1.03, -76.2]
+      ],
+      "h": 1.65,
+      "colour": "#c3c6bc",
+      "alpha": 0.85
+     },
+     {
+      "xy": [
+       [1.03, -79.0], [-7.5, -79.0], [-8.265, -78.848], [-8.914, -78.414], [-9.348, -77.765], [-9.5, -77.0], [-9.5, -71.24], [-9.31, -70.85], [-7.78, -69.63], [-7.2, -68.9],
+       [-7.0, -68.0], [-7.0, -54.0], [-7.2, -53.1], [-7.78, -52.38], [-9.31, -51.13], [-9.5, -50.74], [-9.5, 71.0], [-9.346, 72.561], [-8.891, 74.061], [-8.152, 75.445],
+       [-7.157, 76.657], [-5.945, 77.652], [-4.561, 78.391], [-3.061, 78.846], [-1.5, 79.0], [9.5, 79.0], [9.5, 75.0], [-1.5, 75.0], [-2.28, 74.923], [-3.031, 74.696],
+       [-3.722, 74.326], [-4.328, 73.828], [-4.826, 73.222], [-5.196, 72.531], [-5.423, 71.78], [-5.5, 71.0], [-5.5, -76.2], [1.03, -76.2]
+      ],
+      "h": 1.35,
+      "at": [0, 0, 1.65],
+      "colour": "#d6d8da",
+      "alpha": 0.32
+     }
+    ],
+    "base": "its underside, 22.0 above the desk",
+    "c": "drw",
+    "src": "TOP+S_RIGHT",
+    "tol": 0.25
+   },
+   "look": {"type": "led_meter", "style": "side light bar", "light": "#5a6bff", "leds": {"count": 8, "pitch": 11.9}},
+   "material": "clear acrylic (est)",
+   "colour": "#c9cbc4",
+   "finish": "polished clear upper half, frosted lower half; milky white when off",
+   "detail": [
+    "Runs along the whole end, round both corners: 19 mm along the front, 10.5 mm along the rear.",
+    "Off, it is clear with a greenish grey frosted band below; eight LEDs with white posts show through the clear half, 11.9 mm apart. The third from the rear looks yellow-green, the others amber.",
+    "Its ends lean a little; a 0.3 mm thin clear foot runs on for 3.5 mm at the front and 1.2 mm at the rear.",
+    "Over the USB socket it steps back 2.5 mm so that the plug fits."
+   ],
+   "light": {"colour": "#5a6bff", "where": "the whole bar glows: blue-white at the front, violet toward the rear; it is the level meter", "count": 8},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "outline from above",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    },
+    {
+     "source": "K_LEFT",
+     "url": "https://cdn.korg.com/us/products/upload/c0b2801b1273cd2adb1f9251d4e1b488_pc.png",
+     "shows": "straight on",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    },
+    {
+     "source": "K_USB",
+     "url": "https://cdn.korg.com/us/products/upload/bc26e9210cc625320cabb45959f78ef9.jpg",
+     "shows": "corner from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "K_HERO",
+     "url": "https://cdn.korg.com/us/products/upload/4ab73b131ed578a0a4c5f2c19c95af1c.jpg",
+     "shows": "lit",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-angle/korg-kaoss-dj-top-down-angle-xl.jpg",
+     "shows": "front corner",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    }
+   ],
+   "build": [
+    "Extrude the plan outline 3 mm.",
+    "Frost the lower 1.65 mm.",
+    "Polish the rest and put the LEDs behind it.",
+    "Light it from inside, blue-white at the front to violet at the rear."
+   ],
+   "unknown": ["how far it goes in under the cover"],
+   "used_for": ["body.light_left"]
+  },
+  {
+   "id": "light_bar_right",
+   "name": "Light bar, right end",
+   "kind": "strip",
+   "count": 1,
+   "size": {
+    "w": {"v": 19.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F1: seam to the front strip"},
+    "d": {"v": 158.0, "c": "pub", "src": "SPEC"},
+    "h": {"v": 3.0, "c": "photo", "src": "S_RIGHT+S_FRONT", "tol": 0.15, "how": "22.0 to 25.0 above the desk"}
+   },
+   "dims": {
+    "width_at_the_end": {"v": 4.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "between the outer edge and the cover"},
+    "outer_corner_front_r": {"v": 8.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer outline"},
+    "outer_corner_rear_r": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "outer outline"},
+    "rear_end_w": {"v": 10.53, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F10.w"},
+    "frosted_h": {"v": 1.65, "c": "photo", "src": "S_RIGHT", "tol": 0.2, "how": "lower band"},
+    "arch_w": {"v": 9.2, "c": "photo", "src": "S_RIGHT", "tol": 0.3, "how": "two arches over the RCA outputs, top 0.9 mm below its upper face"},
+    "flap_bottom_z": {"v": 17.6, "c": "photo", "src": "S_RIGHT", "tol": 0.3, "how": "a clear flap goes down between and beside the two sockets"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-1.03, -79.0], [7.5, -79.0], [8.265, -78.848], [8.914, -78.414], [9.348, -77.765], [9.5, -77.0], [9.5, 71.0], [9.346, 72.561], [8.891, 74.061], [8.152, 75.445],
+       [7.157, 76.657], [5.945, 77.652], [4.561, 78.391], [3.061, 78.846], [1.5, 79.0], [-9.5, 79.0], [-9.5, 75.0], [1.5, 75.0], [2.28, 74.923], [3.031, 74.696],
+       [3.722, 74.326], [4.328, 73.828], [4.826, 73.222], [5.196, 72.531], [5.423, 71.78], [5.5, 71.0], [5.5, -76.2], [-1.03, -76.2]
+      ],
+      "h": 1.65,
+      "colour": "#c3c6bc",
+      "alpha": 0.85
+     },
+     {
+      "xy": [
+       [-1.03, -79.0], [7.5, -79.0], [8.265, -78.848], [8.914, -78.414], [9.348, -77.765], [9.5, -77.0], [9.5, 71.0], [9.346, 72.561], [8.891, 74.061], [8.152, 75.445],
+       [7.157, 76.657], [5.945, 77.652], [4.561, 78.391], [3.061, 78.846], [1.5, 79.0], [-9.5, 79.0], [-9.5, 75.0], [1.5, 75.0], [2.28, 74.923], [3.031, 74.696],
+       [3.722, 74.326], [4.328, 73.828], [4.826, 73.222], [5.196, 72.531], [5.423, 71.78], [5.5, 71.0], [5.5, -76.2], [-1.03, -76.2]
+      ],
+      "h": 1.35,
+      "at": [0, 0, 1.65],
+      "colour": "#d6d8da",
+      "alpha": 0.32
+     }
+    ],
+    "base": "its underside, 22.0 above the desk",
+    "c": "drw",
+    "src": "TOP+S_RIGHT",
+    "tol": 0.25
+   },
+   "look": {"type": "led_meter", "style": "side light bar", "light": "#5a6bff", "leds": {"count": 8, "pitch": 11.9}},
+   "material": "clear acrylic (est)",
+   "colour": "#c9cbc4",
+   "finish": "polished clear upper half, frosted lower half; milky white when off",
+   "detail": [
+    "Runs along the whole end, round both corners: 19 mm along the front, 10.5 mm along the rear.",
+    "Off, it is clear with a greenish grey frosted band below; eight LEDs with white posts show through the clear half, 11.9 mm apart. The third from the rear looks yellow-green, the others amber.",
+    "Its ends lean a little; a 0.3 mm thin clear foot runs on for 3.5 mm at the front and 1.2 mm at the rear.",
+    "Over the outputs it has two arches and a clear flap between the sockets."
+   ],
+   "light": {"colour": "#5a6bff", "where": "the whole bar glows: blue-white at the front, violet toward the rear; it is the level meter", "count": 8},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "outline from above",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    },
+    {
+     "source": "S_RIGHT",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/right/korg-kaoss-dj-right-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_RCA",
+     "url": "https://cdn.korg.com/us/products/upload/c4711f3b62f4b852c5b8215b1b2e87af.jpg",
+     "shows": "corner from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "K_HERO",
+     "url": "https://cdn.korg.com/us/products/upload/4ab73b131ed578a0a4c5f2c19c95af1c.jpg",
+     "shows": "lit",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-angle/korg-kaoss-dj-top-down-angle-xl.jpg",
+     "shows": "front corner",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    }
+   ],
+   "build": [
+    "Extrude the plan outline 3 mm.",
+    "Frost the lower 1.65 mm.",
+    "Polish the rest and put the LEDs behind it.",
+    "Light it from inside, blue-white at the front to violet at the rear."
+   ],
+   "unknown": ["how far it goes in under the cover"],
+   "used_for": ["body.light_right"]
+  },
+  {
+   "id": "bar_led",
+   "name": "LED of a light bar with its two white posts",
+   "kind": "led",
+   "count": 16,
+   "size": {
+    "w": {"v": 3.9, "c": "photo", "src": "S_RIGHT", "tol": 0.3, "how": "from post to post"},
+    "d": {"v": 1.4, "c": "photo", "src": "S_RIGHT", "tol": 0.3, "how": "posts"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "small surface-mount LED, only its front can be seen"}
+   },
+   "dims": {
+    "led_w": {"v": 1.4, "c": "photo", "src": "S_RIGHT", "tol": 0.3, "how": "amber face"},
+    "pitch": {"v": 11.9, "c": "photo", "src": "S_RIGHT+K_LEFT", "tol": 0.1, "how": "mean of seven steps on both ends"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [1.4, 0.8, 0.5], "colour": "#d8a878"},
+     {"box": [0.8, 1.4, 0.6], "at": [-1.55, 0, 0], "colour": "#f0f0ee"},
+     {"box": [0.8, 1.4, 0.6], "at": [1.55, 0, 0], "colour": "#f0f0ee"}
+    ],
+    "base": "the board behind it",
+    "c": "photo",
+    "src": "S_RIGHT",
+    "tol": 0.3
+   },
+   "look": {"type": "led", "light": "#5a6bff"},
+   "material": "LED on a small board, white plastic posts",
+   "colour": "#d8a878",
+   "finish": "amber phosphor when off",
+   "light": {"colour": "#5a6bff", "where": "shines into the light bar"},
+   "references": [
+    {
+     "source": "S_RIGHT",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/right/korg-kaoss-dj-right-xl.jpg",
+     "shows": "eight LEDs behind the clear half",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_LEFT",
+     "url": "https://cdn.korg.com/us/products/upload/c0b2801b1273cd2adb1f9251d4e1b488_pc.png",
+     "shows": "eight LEDs at the left end",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    },
+    {
+     "source": "K_HERO",
+     "url": "https://cdn.korg.com/us/products/upload/4ab73b131ed578a0a4c5f2c19c95af1c.jpg",
+     "shows": "lit",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    }
+   ],
+   "build": ["Small amber chip between two white posts, behind the clear half of the bar."],
+   "unknown": ["size of the board"],
+   "used_for": [
+    "light_left.led1",
+    "light_right.led1",
+    "light_left.led2",
+    "light_right.led2",
+    "light_left.led3",
+    "light_right.led3",
+    "light_left.led4",
+    "light_right.led4",
+    "light_left.led5",
+    "light_right.led5",
+    "light_left.led6",
+    "light_right.led6",
+    "light_left.led7",
+    "light_right.led7",
+    "light_left.led8",
+    "light_right.led8"
+   ]
+  },
+  {
+   "id": "front_strip",
+   "name": "Front strip with two tabs",
+   "kind": "strip",
+   "count": 1,
+   "size": {
+    "w": {"v": 269.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F0 to F1"},
+    "d": {"v": 4.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F2 to the front edge"},
+    "h": {"v": 9.1, "c": "photo", "src": "S_FRONT", "tol": 0.3, "how": "3.0 high, 9.1 with the tabs over the jacks"}
+   },
+   "dims": {
+    "strip_h": {"v": 3.0, "c": "photo", "src": "S_FRONT", "tol": 0.15, "how": "22.0 to 25.0 above the desk"},
+    "tab_w": {"v": 12.6, "c": "photo", "src": "S_FRONT", "tol": 0.3, "how": "tab over each jack"},
+    "tab_h": {"v": 6.1, "c": "photo", "src": "S_FRONT", "tol": 0.3, "how": "below the strip"},
+    "tab_arch_r": {"v": 5.86, "c": "photo", "src": "S_FRONT", "tol": 0.2, "how": "round cut-out for the jack"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [269, 4, 3], "at": [0, 0, 6.1]},
+     {"box": [12.6, 2.4, 6.1], "at": [-54.0, 0.35, 0]},
+     {"box": [12.6, 2.4, 6.1], "at": [54.0, 0.35, 0]},
+     {"cyl": [11.72, 12], "at": [-54.0, -6, -0.5], "axis": [0, 1, 0], "cut": true},
+     {"cyl": [11.72, 12], "at": [54.0, -6, -0.5], "axis": [0, 1, 0], "cut": true}
+    ],
+    "base": "lower edge of the tabs, 15.9 above the desk",
+    "c": "photo",
+    "src": "S_FRONT+TOP",
+    "tol": 0.3
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#2f2f30",
+   "finish": "matt, like the cover",
+   "detail": [
+    "Black strip between the two light bars, in one line with them; a fine light gap separates it from the cover above.",
+    "Over each jack a tab goes down and closes the upper half of the round jack hole."
+   ],
+   "references": [
+    {
+     "source": "S_FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/front/korg-kaoss-dj-front-xl.jpg",
+     "shows": "straight on, with both tabs",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "seams at x 19 and 288",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-angle/korg-kaoss-dj-top-down-angle-xl.jpg",
+     "shows": "front edge",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    }
+   ],
+   "build": ["Bar 269 x 4 x 3 mm.", "Add two tabs and cut the half-round for each jack."],
+   "unknown": ["whether it is one piece with the cover"],
+   "used_for": ["body.front_strip"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 16.0, "c": "photo", "src": "U_A+U_B+U_C", "tol": 0.2, "how": "round; 15.95 to 16.0 wide on the drawings, 15.7 to 15.9 on the straight pictures"},
+    "h": {"v": 1.9, "c": "drw", "src": "LEFT_D", "tol": 0.3, "how": "F37.h"}
+   },
+   "dims": {"height_on_pictures": {"v": 1.65, "c": "photo", "src": "S_FRONT+S_REAR+S_RIGHT", "tol": 0.1, "how": "foot under the standing unit"}},
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#2c2b29",
+   "finish": "matt",
+   "detail": ["Round disc with a sharp edge, flat lower face, a little coarser than the case.", "The front pair stands 9 mm further out than the rear pair."],
+   "references": [
+    {
+     "source": "U_A",
+     "url": "https://medias.audiofanzine.com/images/normal/korg-kaoss-dj-7020967.jpeg",
+     "shows": "all four straight on",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/korg/kaoss-dj/"
+    },
+    {
+     "source": "U_B",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/6345b58d2dc0d469b9f16eacb5f555d890d7c81594d89a2d8cc76451fd0df3b3/i-img1200x1200-17939209815270h3jev238.jpg",
+     "shows": "at an angle",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/1251149006"
+    },
+    {
+     "source": "LEFT_D",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "two feet, F37 and F38",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 7
+    },
+    {
+     "source": "S_FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/front/korg-kaoss-dj-front-xl.jpg",
+     "shows": "front feet",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "S_RIGHT",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/right/korg-kaoss-dj-right-xl.jpg",
+     "shows": "both rows",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/reverse/korg-kaoss-dj-reverse-xl.jpg",
+     "shows": "rear feet",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    }
+   ],
+   "build": ["Flat disc with a 0.3 mm edge."],
+   "unknown": ["whether it is glued or let in"],
+   "used_for": ["body.foot_rear_left", "body.foot_rear_right", "body.foot_front_left", "body.foot_front_right"]
+  },
+  {
+   "id": "bottom_screw",
+   "name": "Case screw in the underside",
+   "kind": "screw",
+   "count": 9,
+   "size": {
+    "dia": {"v": 5.5, "c": "photo", "src": "U_A+U_B", "tol": 0.4, "how": "round head"},
+    "h": {"v": 1.8, "c": "est", "src": null, "tol": 0.4, "how": "usual height of a pan head of this width"}
+   },
+   "dims": {
+    "cross_w": {"v": 3.1, "c": "photo", "src": "U_A+U_B", "tol": 0.3, "how": "cross recess from tip to tip"},
+    "cross_arm_w": {"v": 0.65, "c": "photo", "src": "U_A+U_B", "tol": 0.15, "how": "arm of the cross"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.75, 0], [2.75, 0.9], [2.3, 1.55], [1.5, 1.8], [0, 1.8]], "metal": true, "colour": "#3a3a3c"},
+     {"box": [3.1, 0.65, 2], "at": [0, 0, 0.7], "cut": true, "colour": "#101011"},
+     {"box": [0.65, 3.1, 2], "at": [0, 0, 0.7], "cut": true, "colour": "#101011"}
+    ],
+    "base": "floor of its recess: the head points out of the underside",
+    "c": "photo",
+    "src": "U_A+U_B",
+    "tol": 0.4
+   },
+   "look": {"type": "screw"},
+   "material": "steel, dark plated (est)",
+   "colour": "#3a3a3c",
+   "finish": "dull dark metal",
+   "detail": ["Self-tapping screw with a round head and a cross recess (Phillips)."],
+   "references": [
+    {
+     "source": "U_A",
+     "url": "https://medias.audiofanzine.com/images/normal/korg-kaoss-dj-7020967.jpeg",
+     "shows": "rear three from close enough to see the cross",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/korg/kaoss-dj/"
+    },
+    {
+     "source": "U_B",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/6345b58d2dc0d469b9f16eacb5f555d890d7c81594d89a2d8cc76451fd0df3b3/i-img1200x1200-17939209815270h3jev238.jpg",
+     "shows": "at an angle",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/1251149006"
+    },
+    {
+     "source": "U_C",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/2a9a73c52e1f82a78202c803f1fcf63706cca6626cda44281262f538af788ad7/i-img1200x900-17889188163060rchliy1162.jpg",
+     "shows": "another unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/d1243886307"
+    }
+   ],
+   "build": ["Low round head 5.5 mm wide with a cross recess, deep in its hole."],
+   "unknown": ["thread and length"],
+   "used_for": [
+    "body.screw_front_left",
+    "body.screw_front_mid_left",
+    "body.screw_front_mid_right",
+    "body.screw_front_right",
+    "body.screw_rear_left",
+    "body.screw_rear_mid",
+    "body.screw_rear_right",
+    "body.screw_left",
+    "body.screw_right"
+   ]
+  },
+  {
+   "id": "rating_label",
+   "name": "Rating label on the underside",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 82.8, "c": "photo", "src": "U_A", "tol": 0.3, "how": "x 112.0 to 194.8"},
+    "d": {"v": 21.9, "c": "photo", "src": "U_A", "tol": 0.3, "how": "y 28.3 to 50.2"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "printed film"},
+    "corner_r": {"v": 1.5, "c": "photo", "src": "U_A", "tol": 0.3, "how": "corners"}
+   },
+   "dims": {
+    "field_x0": {"v": 110.4, "c": "photo", "src": "U_B+U_C", "tol": 0.5, "how": "faint sunk field round the label"},
+    "field_x1": {"v": 195.0, "c": "photo", "src": "U_B+U_C", "tol": 0.5, "how": "faint sunk field round the label"},
+    "field_y0": {"v": 28.0, "c": "photo", "src": "U_B+U_C", "tol": 0.5, "how": "faint sunk field round the label"},
+    "field_y1": {"v": 51.0, "c": "photo", "src": "U_B+U_C", "tol": 0.5, "how": "faint sunk field round the label"},
+    "capital_model_mm": {"v": 2.0, "c": "photo", "src": "U_A", "tol": 0.15, "how": "capitals of the model line"},
+    "capital_small_mm": {"v": 1.35, "c": "photo", "src": "U_A", "tol": 0.15, "how": "capitals of the FCC lines"},
+    "later_label_x0": {"v": 147.0, "c": "photo", "src": "U_B", "tol": 0.4, "how": "a later unit has a shorter label, x 147.0 to 194.9, y 28.1 to 49.5"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [82.8, 21.9, 0.1], "r": 1.5, "colour": "#1f1f21"}],
+    "base": "underside of the case, it points down",
+    "c": "photo",
+    "src": "U_A",
+    "tol": 0.3
+   },
+   "look": {"type": "label"},
+   "material": "printed plastic film",
+   "colour": "#1f1f21",
+   "finish": "matt black with white print",
+   "detail": [
+    "It reads right when you look from below with the rear edge up; x then runs from right to left. All its words and signs are in `bottom_panel` of dossier.json.",
+    "White field for the serial number at its low-x rear corner: leave it blank."
+   ],
+   "references": [
+    {
+     "source": "U_A",
+     "url": "https://medias.audiofanzine.com/images/normal/korg-kaoss-dj-7020967.jpeg",
+     "shows": "whole label straight on",
+     "found_on": "https://en.audiofanzine.com/usb-dj-controller/korg/kaoss-dj/"
+    },
+    {
+     "source": "U_B",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/6345b58d2dc0d469b9f16eacb5f555d890d7c81594d89a2d8cc76451fd0df3b3/i-img1200x1200-17939209815270h3jev238.jpg",
+     "shows": "label of another unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/1251149006"
+    },
+    {
+     "source": "U_C",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/2a9a73c52e1f82a78202c803f1fcf63706cca6626cda44281262f538af788ad7/i-img1200x900-17889188163060rchliy1162.jpg",
+     "shows": "label of a third unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/d1243886307"
+    }
+   ],
+   "build": ["Thin rounded sheet on the underside.", "Print from `bottom_panel`; leave the maker sign and the serial number out."],
+   "used_for": ["body.rating_label"]
+  },
+  {
+   "id": "wheel_hollow",
+   "name": "Hollow of a touch wheel (one piece with the cover)",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "dia": {"v": 77.2, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "outer edge with its 0.3 mm rounding; the drawing has 75.0"},
+    "h": {"v": 4.4, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "from the top face down to the touch surface"}
+   },
+   "dims": {
+    "opening_dia": {"v": 77.2, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "outer edge"},
+    "inner_dia": {"v": 71.5, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "end of the slope"},
+    "slope_depth": {"v": 2.1, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "the slope ends this deep, then the wall goes straight down"},
+    "edge_r": {"v": 0.3, "c": "photo", "src": "S_TOP", "tol": 0.1, "how": "rounding of the edge"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[38.55, 0], [38.55, 4.25], [38.3, 4.4], [35.75, 2.3], [35.75, 0], [38.55, 0]],
+    "base": "level of the touch surface, 4.4 below the top face",
+    "c": "photo",
+    "src": "S_TOP+S_ANGLE",
+    "tol": 0.3
+   },
+   "look": {"type": "label"},
+   "material": "part of the cover moulding",
+   "colour": "#2c2c2e",
+   "finish": "fine matt, the slope shines a little",
+   "detail": ["A sloping ring 2.85 mm wide leads 2.1 mm down, then a straight wall 2.3 mm down to the touch surface."],
+   "references": [
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-angle/korg-kaoss-dj-top-down-angle-xl.jpg",
+     "shows": "slope and wall",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "drawn as two circles, 75 and 67 mm",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    },
+    {
+     "source": "K_RCA",
+     "url": "https://cdn.korg.com/us/products/upload/c4711f3b62f4b852c5b8215b1b2e87af.jpg",
+     "shows": "edge of the right wheel",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    }
+   ],
+   "build": ["Turn the ring outline and join it to the cover."],
+   "used_for": ["deck_a.wheel_hollow", "deck_b.wheel_hollow"]
+  },
+  {
+   "id": "touch_wheel",
+   "name": "Touch wheel surface",
+   "kind": "jog",
+   "count": 2,
+   "size": {
+    "dia": {"v": 71.5, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "inside the hollow; the drawing has 67.0"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "thickness is not visible"}
+   },
+   "dims": {"depth_below_top": {"v": 4.4, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "the same marks in two solved pictures"}},
+   "look": {"type": "jog_wheel", "style": "flat touch surface, sunk, does not turn", "top_finish": "satin", "top_color": "#3c3c3e", "rim_color": "#2c2c2e", "recess_dia": 77.2},
+   "material": "textured film or moulding (est)",
+   "colour": "#3c3c3e",
+   "finish": "coarse matt grain with a fine silvery sparkle, lighter than the cover",
+   "detail": ["Flat and fixed: it is touched, nothing turns. No print, no dimple, no centre mark.", "The coarse grain catches the light, so it looks lighter than the cover."],
+   "motion": {"kind": "none", "note": "touch surface"},
+   "references": [
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-angle/korg-kaoss-dj-top-down-angle-xl.jpg",
+     "shows": "sunk surface",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_HERO",
+     "url": "https://cdn.korg.com/us/products/upload/4ab73b131ed578a0a4c5f2c19c95af1c.jpg",
+     "shows": "left wheel, dark",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    },
+    {
+     "source": "FUNC",
+     "url": "https://cdn.korg.com/us/support/download/files/3712d559e956c0edb50a9c9e8b1e1d4e.pdf",
+     "shows": "part 19, touch wheel",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2020/",
+     "pdf_page": 2
+    }
+   ],
+   "build": ["Flat disc 4.4 mm below the top face with a coarse bump texture."],
+   "unknown": ["whether it is a film or a separate disc"],
+   "used_for": ["deck_a.wheel", "deck_b.wheel"]
+  },
+  {
+   "id": "slider_hollow",
+   "name": "Hollow of a touch slider (one piece with the cover)",
+   "kind": "ring",
+   "count": 2,
+   "size": {
+    "w": {"v": 62.6, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "outer edge with its rounding; the drawing has 62.0"},
+    "d": {"v": 20.6, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "outer edge; the drawing has 20.0"},
+    "h": {"v": 4.4, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "down to the touch surface"},
+    "corner_r": {"v": 10.3, "c": "photo", "src": "S_TOP", "tol": 0.2, "how": "half round ends"}
+   },
+   "dims": {
+    "opening_w": {"v": 62.6, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "outer edge"},
+    "opening_d": {"v": 20.6, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "outer edge"},
+    "opening_corner_r": {"v": 10.3, "c": "photo", "src": "S_TOP", "tol": 0.2, "how": "half round ends"},
+    "inner_w": {"v": 55.0, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "end of the slope"},
+    "inner_d": {"v": 13.3, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "end of the slope"},
+    "slope_depth": {"v": 3.7, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "the slope ends this deep"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, 0], [0, 4.28], [0.15, 4.4]], "w": 62.5, "d": 20.5, "r": 10.3},
+     {"inset": [[3.8, 0.7], [0.25, 4.28], [0, 4.4], [0, 5.4]], "w": 62.6, "d": 20.9, "r": 10.3, "cut": true},
+     {"inset": [[0, -1], [0, 0.72]], "w": 55.0, "d": 13.3, "r": 6.65, "cut": true}
+    ],
+    "base": "level of the touch surface, 4.4 below the top face",
+    "c": "photo",
+    "src": "S_TOP+S_ANGLE",
+    "tol": 0.3
+   },
+   "look": {"type": "label"},
+   "material": "part of the cover moulding",
+   "colour": "#2c2c2e",
+   "finish": "fine matt, the slope shines a little",
+   "detail": ["Long hollow with half round ends; the sides slope down 3.7 mm over 3.7 mm, then a small step to the touch surface."],
+   "references": [
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-angle/korg-kaoss-dj-top-down-angle-xl.jpg",
+     "shows": "slope",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_RCA",
+     "url": "https://cdn.korg.com/us/products/upload/c4711f3b62f4b852c5b8215b1b2e87af.jpg",
+     "shows": "right slider from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F357 and F358",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Cut the stadium shape, slope the sides, join it to the cover."],
+   "used_for": ["deck_a.slider_hollow", "deck_b.slider_hollow"]
+  },
+  {
+   "id": "touch_slider",
+   "name": "Touch slider surface",
+   "kind": "other",
+   "count": 2,
+   "size": {
+    "w": {"v": 54.0, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "inside the hollow; the drawing has 54.0"},
+    "d": {"v": 12.4, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "inside the hollow; the drawing has 12.0"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "thickness is not visible"},
+    "corner_r": {"v": 6.2, "c": "photo", "src": "S_TOP", "tol": 0.2, "how": "half round ends"}
+   },
+   "dims": {
+    "depth_below_top": {"v": 4.4, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "the same marks in two solved pictures"},
+    "lamp_pitch": {"v": 16.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F25.x - F27.x"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, 0], [0, 0.6]], "w": 54.0, "d": 12.4, "r": 6.2, "colour": "#3c3c3e"}],
+    "base": "its own underside, 5.0 below the top face",
+    "c": "photo",
+    "src": "S_TOP+S_ANGLE",
+    "tol": 0.3
+   },
+   "look": {"type": "touch_strip", "style": "sunk touch slider", "light": "#ff2a3c", "leds": {"count": 3}},
+   "material": "textured film or moulding (est)",
+   "colour": "#3c3c3e",
+   "finish": "coarse matt grain with a fine silvery sparkle, lighter than the cover",
+   "detail": [
+    "Three red lamps shine through three small round windows on its middle line.",
+    "One close-up shows a hair-thin line along the middle from lamp to lamp; the straight top picture does not."
+   ],
+   "light": {"colour": "#ff2a3c", "where": "three round windows", "count": 3},
+   "motion": {"kind": "none", "note": "touch surface"},
+   "references": [
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above, lamps on",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "B_SL_A",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/10_Korg_Kaoss_DJ_RibbonController-links-2048x1205.jpg",
+     "shows": "left slider of a real unit, off",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "B_SL_B",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/11_Korg_Kaoss_DJ_RibbonController-rechts-2048x1205.jpg",
+     "shows": "right slider of a real unit, off",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "K_RCA",
+     "url": "https://cdn.korg.com/us/products/upload/c4711f3b62f4b852c5b8215b1b2e87af.jpg",
+     "shows": "right slider from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "K_USB",
+     "url": "https://cdn.korg.com/us/products/upload/bc26e9210cc625320cabb45959f78ef9.jpg",
+     "shows": "left slider from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "FUNC",
+     "url": "https://cdn.korg.com/us/support/download/files/3712d559e956c0edb50a9c9e8b1e1d4e.pdf",
+     "shows": "part 13, touch slider",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2020/",
+     "pdf_page": 2
+    }
+   ],
+   "build": ["Flat stadium shape 4.4 mm below the top face with the coarse grain of the wheels.", "Three red windows 2.0 mm wide."],
+   "used_for": ["deck_a.slider", "deck_b.slider"]
+  },
+  {
+   "id": "pad_hollow",
+   "name": "Hollow of the touchpad (one piece with the cover)",
+   "kind": "ring",
+   "count": 1,
+   "size": {
+    "w": {"v": 65.4, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.25, "how": "outer edge; the drawing has 61.0"},
+    "d": {"v": 55.25, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.25, "how": "outer edge; the drawing has 51.0"},
+    "h": {"v": 4.3, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "down to the touch surface"},
+    "corner_r": {"v": 2.0, "c": "photo", "src": "S_TOP", "tol": 0.4, "how": "outer corners"}
+   },
+   "dims": {
+    "opening_w": {"v": 65.4, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.25, "how": "outer edge, x 120.7 to 186.1"},
+    "opening_d": {"v": 55.25, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.25, "how": "outer edge, y 74.0 to 129.25"},
+    "opening_corner_r": {"v": 2.0, "c": "photo", "src": "S_TOP", "tol": 0.4, "how": "outer corners"},
+    "inner_w": {"v": 56.9, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.25, "how": "end of the slope, x 124.9 to 181.8"},
+    "inner_d": {"v": 47.25, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.25, "how": "end of the slope, y 77.4 to 124.65"},
+    "inner_corner_r": {"v": 1.75, "c": "photo", "src": "S_TOP", "tol": 0.3, "how": "corners of the lip"},
+    "slope_depth": {"v": 2.42, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.2, "how": "the slope ends this deep, then the wall goes straight down"},
+    "slope_w_rear": {"v": 3.4, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.25, "how": "width of the rear slope seen from above"},
+    "slope_w_ends": {"v": 4.25, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.25, "how": "width of the two end slopes"},
+    "slope_w_front": {"v": 4.6, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.25, "how": "width of the front slope"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, 0], [0, 4.18], [0.15, 4.3]], "w": 65.3, "d": 55.15, "r": 2.0},
+     {
+      "pts": [[-28.5, 1.88], [-32.7, 4.3], [-32.7, 9], [32.6, 9], [32.6, 4.3], [28.4, 1.88]],
+      "d": 80,
+      "within": {"side": [[-24.225, 1.88], [-27.625, 4.3], [-27.625, 9], [27.625, 9], [27.625, 4.3], [23.025, 1.88]], "w": 80},
+      "cut": true
+     },
+     {"inset": [[0, -1], [0, 1.9]], "w": 56.9, "d": 47.25, "r": 1.75, "at": [-0.05, -0.6, 0], "cut": true}
+    ],
+    "base": "level of the touch surface, 4.3 below the top face",
+    "c": "photo",
+    "src": "S_TOP+S_ANGLE",
+    "tol": 0.25
+   },
+   "look": {"type": "label"},
+   "material": "part of the cover moulding",
+   "colour": "#2c2c2e",
+   "finish": "fine matt, the slope shines a little",
+   "detail": [
+    "Like a picture frame: four slopes 2.4 mm deep meet in mitres that are slightly rounded, then a straight wall 1.9 mm down to the pad.",
+    "The slopes are not equal: 3.4 mm wide at the rear, 4.25 at the ends, 4.6 at the front."
+   ],
+   "references": [
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above, with the mitres",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-angle/korg-kaoss-dj-top-down-angle-xl.jpg",
+     "shows": "slope and wall",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_PAD",
+     "url": "https://cdn.korg.com/us/products/upload/269cc10000337f57e05c7320fceb0d80.jpg",
+     "shows": "corner from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "D_PAD",
+     "url": "https://djtechtools.com/wp-content/uploads/2015/01/kaoss-pad-dj-controller-namm2015.jpg",
+     "shows": "whole frame",
+     "found_on": "https://djtechtools.com/2015/01/21/namm-2015-korg-kaoss-dj-controller/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F355 and F356",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Cut the opening, slope the four sides 2.4 mm down to the lip, soften the mitres a little, join it to the cover."],
+   "used_for": ["fx.pad_hollow"]
+  },
+  {
+   "id": "touchpad",
+   "name": "KAOSS touchpad surface",
+   "kind": "pad",
+   "count": 1,
+   "size": {
+    "w": {"v": 56.9, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "inside the frame; the drawing has 53.0"},
+    "d": {"v": 47.25, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "inside the frame; the drawing has 43.0"},
+    "h": {"v": 0.6, "c": "est", "src": null, "tol": 0.4, "how": "thickness is not visible"},
+    "corner_r": {"v": 1.75, "c": "photo", "src": "S_TOP", "tol": 0.3, "how": "corners"}
+   },
+   "dims": {"depth_below_top": {"v": 4.3, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "the same marks in two solved pictures"}},
+   "look": {"type": "touch_strip", "style": "sunk xy touchpad"},
+   "material": "textured film or moulding (est)",
+   "colour": "#3c3c3e",
+   "finish": "coarse matt grain with a fine silvery sparkle, lighter than the cover",
+   "detail": ["Flat, no print, no lamps; coarse matt grain like the wheels."],
+   "motion": {"kind": "none", "note": "touch surface, x and y"},
+   "references": [
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_PAD",
+     "url": "https://cdn.korg.com/us/products/upload/269cc10000337f57e05c7320fceb0d80.jpg",
+     "shows": "from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "D_PAD",
+     "url": "https://djtechtools.com/wp-content/uploads/2015/01/kaoss-pad-dj-controller-namm2015.jpg",
+     "shows": "from close up, wider",
+     "found_on": "https://djtechtools.com/2015/01/21/namm-2015-korg-kaoss-dj-controller/"
+    },
+    {
+     "source": "FUNC",
+     "url": "https://cdn.korg.com/us/support/download/files/3712d559e956c0edb50a9c9e8b1e1d4e.pdf",
+     "shows": "part 10, touchpad",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2020/",
+     "pdf_page": 2
+    }
+   ],
+   "build": ["Flat plate 4.3 mm below the top face with a coarse bump texture."],
+   "used_for": ["fx.touchpad"]
+  },
+  {
+   "id": "slider_lamp",
+   "name": "Lamp window in a touch slider",
+   "kind": "led",
+   "count": 6,
+   "size": {"dia": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F25.w"}, "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.1, "how": "flush with the touch surface"}},
+   "dims": {"depth_below_top": {"v": 4.4, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "the same marks in two solved pictures"}},
+   "look": {"type": "led", "light": "#ff2a3c"},
+   "material": "clear window in the touch surface",
+   "colour": "#5a4346",
+   "finish": "dull reddish grey when off",
+   "light": {"colour": "#ff2a3c", "where": "whole window"},
+   "references": [
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "six lit lamps",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_USB",
+     "url": "https://cdn.korg.com/us/products/upload/bc26e9210cc625320cabb45959f78ef9.jpg",
+     "shows": "middle lamp lit, the others dim",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F25 to F30",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["Round red window 2.0 mm wide, flush."],
+   "used_for": ["deck_a.slider_lamp1", "deck_a.slider_lamp2", "deck_a.slider_lamp3", "deck_b.slider_lamp1", "deck_b.slider_lamp2", "deck_b.slider_lamp3"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob with lit pointer",
+   "kind": "knob",
+   "count": 11,
+   "size": {
+    "dia": {"v": 10.85, "c": "photo", "src": "S_FRONT+S_REAR+S_RIGHT", "tol": 0.15, "how": "at the skirt; the drawing has 11.0"},
+    "h": {"v": 13.0, "c": "photo", "src": "S_FRONT+S_REAR+S_RIGHT", "tol": 0.15, "how": "flat top of eleven knobs in three solved pictures"},
+    "top_dia": {"v": 9.7, "c": "photo", "src": "S_FRONT+S_REAR", "tol": 0.15, "how": "below the rounded edge"}
+   },
+   "dims": {
+    "gap_under_skirt": {"v": 1.0, "c": "photo", "src": "S_FRONT+S_REAR", "tol": 0.15, "how": "the skirt ends this far above the face"},
+    "body_h": {"v": 12.0, "c": "photo", "src": "S_FRONT+S_REAR+S_RIGHT", "tol": 0.15, "how": "skirt to flat top"},
+    "top_edge_r": {"v": 0.45, "c": "photo", "src": "S_FRONT+S_REAR", "tol": 0.15, "how": "rounding of the top edge"},
+    "pointer_w": {"v": 0.9, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F384.w"},
+    "pointer_rises_above_cap": {"v": 0.4, "c": "photo", "src": "S_FRONT+S_REAR", "tol": 0.1, "how": "pointer rib above the flat top"},
+    "pointer_reach_r": {"v": 5.95, "c": "photo", "src": "S_TOP+S_FRONT", "tol": 0.2, "how": "the rib goes over the edge and down the side"},
+    "pointer_bright_len": {"v": 2.9, "c": "photo", "src": "S_TOP", "tol": 0.3, "how": "bright part, from the middle of the cap outward"},
+    "clear_ring_h": {"v": 0.45, "c": "photo", "src": "S_FRONT+S_REAR+K_KNOBS", "tol": 0.15, "how": "clear ring at the skirt edge"},
+    "hub_dia": {"v": 8.45, "c": "photo", "src": "S_FRONT+S_REAR", "tol": 0.2, "how": "clear hub that shows under the skirt"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 1.45], [5.425, 1.45], [4.9, 12.45], [4.78, 12.8], [4.45, 13.0], [0, 13.0]]},
+     {"rz": [[0, 1.0], [5.47, 1.0], [5.47, 1.45], [0, 1.45]], "colour": "#4456d8", "glow": 0.25},
+     {"cyl": [8.45, 1.05], "colour": "#8d92a4", "alpha": 0.7},
+     {
+      "pts": [[0.25, 12.7], [0.25, 13.4], [4.85, 13.4], [5.2, 13.2], [5.32, 12.9], [5.92, 1.05], [5.3, 1.05], [4.6, 12.7]],
+      "d": 0.9,
+      "turn": -90,
+      "colour": "#4456d8",
+      "glow": 0.35
+     },
+     {"box": [0.92, 2.9, 0.42], "at": [0, -1.45, 13.0], "colour": "#bcd0ff", "glow": 1.0}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "S_FRONT+S_REAR+S_RIGHT",
+    "tol": 0.2
+   },
+   "look": {"type": "knob", "style": "smooth lit pointer", "cap_color": "#2a2a2c", "body_color": "#232325", "light": "#6f86ff"},
+   "material": "black plastic over a clear light guide",
+   "colour": "#252526",
+   "finish": "satin black, smooth, no flutes",
+   "detail": [
+    "The pointer is a clear rib 0.9 mm wide that stands 0.4 mm proud, from the middle of the top over the edge and down the side to the skirt; it is the end of a clear light guide.",
+    "The same clear piece shows as a 0.45 mm ring round the skirt edge and as a hub under the knob.",
+    "Lit, the rib is brightest (blue-white) on the inner 2.9 mm of the top; further out, down the side and in the ring it is a deeper blue. Off, rib and ring look black or clear grey with shining edges."
+   ],
+   "light": {
+    "colour": "#6f86ff",
+    "where": "pointer rib: blue-white on the inner 2.9 mm of the top, blue over the edge and down the side; the thin ring at the skirt edge glows a little"
+   },
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 20, "how": "usual potentiometer; no scale is printed"}},
+   "mount": "push fit on a shaft (est)",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "side view of eleven knobs, F71 to F120",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 6
+    },
+    {
+     "source": "S_FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/front/korg-kaoss-dj-front-xl.jpg",
+     "shows": "side view",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_KNOBS",
+     "url": "https://cdn.korg.com/us/products/upload/af11c0891a2640031ae88ee4aa8cd23e.jpg",
+     "shows": "lit, from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/12_Korg_Kaoss_DJ_Detail_EQ-2048x1205.jpg",
+     "shows": "off, from close up",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "B_LIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/16_Korg_Kaoss_DJ_alle_Lampen_an-2048x1205.jpg",
+     "shows": "lit, from above",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "D_MIX",
+     "url": "https://djtechtools.com/wp-content/uploads/2015/01/korg-mixer-section-kaoss-dj-controller.jpg",
+     "shows": "lit, wider",
+     "found_on": "https://djtechtools.com/2015/01/21/namm-2015-korg-kaoss-dj-controller/"
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    }
+   ],
+   "build": [
+    "Turn the body: 10.85 mm at the skirt, 9.7 mm at the top, 12 mm high, 0.45 mm edge.",
+    "Lay the clear rib over the top and the side.",
+    "Clear ring under the skirt, clear hub below."
+   ],
+   "unknown": ["shaft bore", "true range of turn"],
+   "used_for": ["mixer.phones", "mixer.balance", "mixer.master", "mixer.hi_a", "mixer.mid_a", "mixer.lo_a", "mixer.gain_a", "mixer.gain_b", "mixer.hi_b", "mixer.mid_b", "mixer.lo_b"]
+  },
+  {
+   "id": "encoder_knob",
+   "name": "Encoder knob (Browse, Program/value)",
+   "kind": "encoder",
+   "count": 2,
+   "size": {
+    "dia": {"v": 10.5, "c": "photo", "src": "S_FRONT+S_RIGHT+S_TOP", "tol": 0.2, "how": "at the level of the top face: the same moulding as the knobs, sunk 5 mm"},
+    "h": {"v": 8.05, "c": "photo", "src": "S_FRONT+S_REAR+S_RIGHT", "tol": 0.2, "how": "flat top above the face"},
+    "top_dia": {"v": 9.7, "c": "photo", "src": "S_FRONT", "tol": 0.15, "how": "below the rounded edge"}
+   },
+   "dims": {
+    "opening_dia": {"v": 15.0, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.2, "how": "round well at the surface; the drawing has 15.42"},
+    "sunk_by": {"v": 4.95, "c": "photo", "src": "S_FRONT+S_REAR+S_TOP", "tol": 0.3, "how": "against the other knobs"},
+    "skirt_dia_below": {"v": 10.85, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.3, "how": "skirt, 3.9 mm below the face"},
+    "pointer_w": {"v": 0.9, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F370, F374"},
+    "pointer_rises_above_cap": {"v": 0.4, "c": "photo", "src": "S_FRONT+S_REAR", "tol": 0.1, "how": "pointer rib above the flat top"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -3.5], [5.425, -3.5], [4.9, 7.5], [4.78, 7.85], [4.45, 8.05], [0, 8.05]]},
+     {"cyl": [8.45, 5.0], "at": [0, 0, -8.85], "colour": "#0d0d0e"},
+     {"pts": [[0.25, 7.75], [0.25, 8.45], [4.85, 8.45], [5.2, 8.25], [5.32, 7.95], [5.92, -3.9], [5.3, -3.9], [4.6, 7.75]], "d": 0.9, "turn": -90, "colour": "#1c1c1e"}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "S_FRONT+S_REAR+S_TOP",
+    "tol": 0.25
+   },
+   "look": {"type": "encoder", "style": "smooth pointer", "cap_color": "#2a2a2c", "body_color": "#232325", "ring_dia": 15.0},
+   "material": "black plastic",
+   "colour": "#252526",
+   "finish": "satin black; the pointer rib is black too, its two edges shine",
+   "detail": ["Same shape as the other knobs, but it stands 5 mm deeper in a black round well 15.0 mm wide, and its pointer does not light."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": null, "note": "endless, with steps"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F368 in its well F4",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "side view, F103",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 6
+    },
+    {
+     "source": "K_PAD",
+     "url": "https://cdn.korg.com/us/products/upload/269cc10000337f57e05c7320fceb0d80.jpg",
+     "shows": "Program knob from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_KNOBS",
+     "url": "https://cdn.korg.com/us/products/upload/af11c0891a2640031ae88ee4aa8cd23e.jpg",
+     "shows": "Browse knob behind the lit ones",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/12_Korg_Kaoss_DJ_Detail_EQ-2048x1205.jpg",
+     "shows": "both, off",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    }
+   ],
+   "build": ["Use the knob body without light.", "Sink it 5 mm into a 15.0 mm round hole with a dark straight wall."],
+   "unknown": ["steps per turn", "whether it can be pushed"],
+   "used_for": ["browse.encoder", "fx.program"]
+  },
+  {
+   "id": "key_round",
+   "name": "Round key, white-blue light",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "dia": {"v": 8.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F408.w"},
+    "h": {"v": 1.47, "c": "photo", "src": "S_REAR+S_RIGHT+S_ANGLE", "tol": 0.15, "how": "top above the face, eight square and nine round keys"}
+   },
+   "dims": {
+    "opening_dia": {"v": 9.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F407.w"},
+    "edge_r": {"v": 0.8, "c": "photo", "src": "S_ANGLE+K_HERO", "tol": 0.2, "how": "soft rounded edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -2.5], [4.0, -2.5], [4.0, 0.65], [3.88, 1.05], [3.58, 1.34], [3.2, 1.47], [0, 1.47]], "colour": "#c4d2ea", "glow": 0.55}],
+    "base": "top face",
+    "c": "photo",
+    "src": "S_REAR+S_ANGLE",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#a9bcff", "cap_color": "#8f9296", "hole_dia": 9.0},
+   "material": "translucent silicone or plastic (est)",
+   "colour": "#8f9296",
+   "finish": "satin, milky",
+   "detail": [
+    "Off, it is a milky translucent grey (#8f9296).",
+    "Letters and signs are opaque white: clearly white on the grey key when it is off, light grey against the glow when it is lit."
+   ],
+   "light": {"colour": "#a9bcff", "where": "the whole cap glows blue-white, its edge deep blue"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small rubber or tact key"}},
+   "mount": "on a tact switch (est)",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F407 to F412, F423 to F429",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above, lit",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_USB",
+     "url": "https://cdn.korg.com/us/products/upload/bc26e9210cc625320cabb45959f78ef9.jpg",
+     "shows": "Fx and headphone keys lit, mode key off",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "B_SL_A",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/10_Korg_Kaoss_DJ_RibbonController-links-2048x1205.jpg",
+     "shows": "left column, off",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "K_HERO",
+     "url": "https://cdn.korg.com/us/products/upload/4ab73b131ed578a0a4c5f2c19c95af1c.jpg",
+     "shows": "left column",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-angle/korg-kaoss-dj-top-down-angle-xl.jpg",
+     "shows": "right column",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    }
+   ],
+   "build": ["Low cylinder 8 mm wide in a 9 mm hole, edge rounded 0.8 mm.", "Sign printed white on top."],
+   "unknown": ["material"],
+   "used_for": ["deck_a.fx", "deck_a.phones_cue", "deck_b.fx", "deck_b.phones_cue"]
+  },
+  {
+   "id": "key_round_blank",
+   "name": "Round key without a sign (the three mode keys)",
+   "kind": "button",
+   "count": 3,
+   "size": {
+    "dia": {"v": 8.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F414.w"},
+    "h": {"v": 1.47, "c": "photo", "src": "S_REAR+S_RIGHT+S_ANGLE", "tol": 0.15, "how": "top above the face, eight square and nine round keys"}
+   },
+   "dims": {
+    "opening_dia": {"v": 9.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F407.w"},
+    "edge_r": {"v": 0.8, "c": "photo", "src": "S_ANGLE+K_HERO", "tol": 0.2, "how": "soft rounded edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -2.5], [4.0, -2.5], [4.0, 0.65], [3.88, 1.05], [3.58, 1.34], [3.2, 1.47], [0, 1.47]], "colour": "#8f9296"}],
+    "base": "top face",
+    "c": "photo",
+    "src": "S_REAR+S_ANGLE",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "round_icon", "cap_color": "#8f9296", "hole_dia": 9.0},
+   "material": "translucent silicone or plastic (est)",
+   "colour": "#8f9296",
+   "finish": "satin, milky",
+   "detail": ["Same moulding as the other round keys, but it never lights: it stays grey on the picture with all lamps on.", "No letters, no sign."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small rubber or tact key"}},
+   "mount": "on a tact switch (est)",
+   "references": [
+    {
+     "source": "B_LIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/16_Korg_Kaoss_DJ_alle_Lampen_an-2048x1205.jpg",
+     "shows": "grey although all lamps are on",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "B_SL_A",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/10_Korg_Kaoss_DJ_RibbonController-links-2048x1205.jpg",
+     "shows": "left one from close up",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/12_Korg_Kaoss_DJ_Detail_EQ-2048x1205.jpg",
+     "shows": "touchpad mode key from close up",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F409, F410, F413, F414, F426, F427",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    }
+   ],
+   "build": ["As key_round, grey, without light and without a sign."],
+   "unknown": ["material"],
+   "same_as": "key_round",
+   "used_for": ["fx.pad_mode", "deck_a.slider_mode", "deck_b.slider_mode"]
+  },
+  {
+   "id": "key_round_red",
+   "name": "Round key, red light (Tap, Hold)",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F418.w"},
+    "h": {"v": 1.47, "c": "photo", "src": "S_REAR+S_RIGHT+S_ANGLE", "tol": 0.15, "how": "top above the face, eight square and nine round keys"}
+   },
+   "dims": {
+    "opening_dia": {"v": 9.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F417.w"},
+    "edge_r": {"v": 0.8, "c": "photo", "src": "S_ANGLE+K_HERO", "tol": 0.2, "how": "soft rounded edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -2.5], [4.0, -2.5], [4.0, 0.65], [3.88, 1.05], [3.58, 1.34], [3.2, 1.47], [0, 1.47]], "colour": "#ff6f86", "glow": 0.6}],
+    "base": "top face",
+    "c": "photo",
+    "src": "S_REAR+S_ANGLE",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "round_icon", "light": "#ff2f4a", "cap_color": "#8f9296", "hole_dia": 9.0},
+   "material": "translucent silicone or plastic (est)",
+   "colour": "#8f9296",
+   "finish": "satin, milky",
+   "detail": [
+    "Off, it is a milky translucent grey (#8f9296).",
+    "Letters and signs are opaque white: clearly white on the grey key when it is off, light grey against the glow when it is lit.",
+    "Same moulding as the other round keys."
+   ],
+   "light": {"colour": "#ff2f4a", "where": "the whole cap glows pink-red, its edge deep red"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small rubber or tact key"}},
+   "mount": "on a tact switch (est)",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F415 to F418",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above, lit red",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_PAD",
+     "url": "https://cdn.korg.com/us/products/upload/269cc10000337f57e05c7320fceb0d80.jpg",
+     "shows": "Tap lit and Hold off, from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/12_Korg_Kaoss_DJ_Detail_EQ-2048x1205.jpg",
+     "shows": "both keys off, from close up",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "B_HOLD",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/15_Korg_Kaoss_DJ_Hold_leuchtet-2048x1205.jpg",
+     "shows": "Hold lit",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "D_PAD",
+     "url": "https://djtechtools.com/wp-content/uploads/2015/01/kaoss-pad-dj-controller-namm2015.jpg",
+     "shows": "both keys",
+     "found_on": "https://djtechtools.com/2015/01/21/namm-2015-korg-kaoss-dj-controller/"
+    }
+   ],
+   "build": ["As key_round, with red light."],
+   "unknown": ["material"],
+   "used_for": ["fx.tap", "fx.hold"]
+  },
+  {
+   "id": "key_square",
+   "name": "Square key (Shift, play/pause, Sync, Cue)",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 10.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F270.w"},
+    "d": {"v": 10.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F270.h"},
+    "h": {"v": 1.47, "c": "photo", "src": "S_REAR+S_RIGHT+S_ANGLE", "tol": 0.15, "how": "top above the face, eight square and nine round keys"},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F270.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F269.w"},
+    "opening_d": {"v": 11.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F269.h"},
+    "opening_corner_r": {"v": 2.5, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F269.r"},
+    "edge_r": {"v": 0.9, "c": "photo", "src": "S_ANGLE", "tol": 0.2, "how": "soft rounded edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, -2.5], [0, 0.6], [0.12, 1.0], [0.45, 1.32], [0.9, 1.47]], "w": 10.0, "d": 10.0, "r": 2.2, "colour": "#c4d2ea", "glow": 0.55}],
+    "base": "top face",
+    "c": "photo",
+    "src": "S_REAR+S_ANGLE",
+    "tol": 0.2
+   },
+   "look": {"type": "button", "style": "lit_full", "light": "#a9bcff", "cap_color": "#8f9296"},
+   "material": "translucent silicone or plastic (est)",
+   "colour": "#8f9296",
+   "finish": "satin, milky",
+   "detail": [
+    "Off, it is a milky translucent grey (#8f9296).",
+    "Letters and signs are opaque white: clearly white on the grey key when it is off, light grey against the glow when it is lit.",
+    "Four in a row at the front of each deck, 14 mm apart.",
+    "The play key shows two bars and then a triangle that points right."
+   ],
+   "light": {"colour": "#a9bcff", "where": "the whole cap glows blue-white, its edge deep blue"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small rubber or tact key"}},
+   "mount": "on a tact switch (est)",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F263 to F270, F305 to F312",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above, lit",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "B_KEYS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/13_Korg_Kaoss_DJ_Details_Transportbuttons-2048x1205.jpg",
+     "shows": "off, from close up",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "B_LIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/16_Korg_Kaoss_DJ_alle_Lampen_an-2048x1205.jpg",
+     "shows": "lit",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-angle/korg-kaoss-dj-top-down-angle-xl.jpg",
+     "shows": "at an angle",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_HERO",
+     "url": "https://cdn.korg.com/us/products/upload/4ab73b131ed578a0a4c5f2c19c95af1c.jpg",
+     "shows": "left row",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    }
+   ],
+   "build": ["Rounded box 10 x 10 mm in an 11 x 11 mm hole, edge rounded 0.9 mm.", "Word or sign printed white on top."],
+   "unknown": ["material"],
+   "used_for": ["deck_a.shift", "deck_a.play", "deck_a.sync", "deck_a.cue", "deck_b.shift", "deck_b.play", "deck_b.sync", "deck_b.cue"]
+  },
+  {
+   "id": "key_load",
+   "name": "Load key",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "dia": {"v": 6.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F262.w"},
+    "h": {"v": 0.6, "c": "photo", "src": "S_ANGLE", "tol": 0.3, "how": "swept on the solved angled picture"}
+   },
+   "dims": {
+    "opening_dia": {"v": 7.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F261.w"},
+    "edge_r": {"v": 0.3, "c": "photo", "src": "S_TOP+K_PAD", "tol": 0.15, "how": "small edge"}
+   },
+   "look": {"type": "button", "style": "unlit rubber", "cap_color": "#2f2f31", "hole_dia": 7.0},
+   "material": "black plastic (est)",
+   "colour": "#2f2f31",
+   "finish": "matt, like the cover; white letter",
+   "detail": ["Small, low, the same colour as the cover, in a black gap 0.5 mm wide. White A or B on it."],
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "small rubber or tact key"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F259 to F262",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "D_PAD",
+     "url": "https://djtechtools.com/wp-content/uploads/2015/01/kaoss-pad-dj-controller-namm2015.jpg",
+     "shows": "both keys beside the Browse knob",
+     "found_on": "https://djtechtools.com/2015/01/21/namm-2015-korg-kaoss-dj-controller/"
+    },
+    {
+     "source": "K_PAD",
+     "url": "https://cdn.korg.com/us/products/upload/269cc10000337f57e05c7320fceb0d80.jpg",
+     "shows": "B key",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    }
+   ],
+   "build": ["Low cylinder 6 mm wide in a 7 mm hole.", "White letter on top."],
+   "used_for": ["browse.load_a", "browse.load_b"]
+  },
+  {
+   "id": "led",
+   "name": "Mode lamp",
+   "kind": "led",
+   "count": 6,
+   "size": {"dia": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F33.w"}, "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.3, "how": "flush or slightly sunk"}},
+   "dims": {"opening_dia": {"v": 2.24, "c": "photo", "src": "S_TOP", "tol": 0.15, "how": "mouth of the hole; the drawing has 1.96"}},
+   "profile": {
+    "kind": "solids",
+    "solids": [{"cyl": [2.24, 2.0], "at": [0, 0, -2.35], "colour": "#ff4a5c", "glow": 1.0}],
+    "base": "top face",
+    "c": "photo",
+    "src": "K_RCA",
+    "tol": 0.3
+   },
+   "look": {"type": "led", "light": "#ff2a3c"},
+   "material": "clear LED behind a round hole",
+   "colour": "#1b1b1d",
+   "finish": "dark hole when off",
+   "detail": [
+    "The clear lens sits a little below the face: on the close-ups the hole looks black when it is off, with a fine light rim.",
+    "The Controller lamp is red on the maker's pictures and violet on the picture with all lamps on: it seems to hold a second, blue light (est)."
+   ],
+   "light": {"colour": "#ff2a3c", "where": "whole hole"},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F24, F31 to F35",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "six lit lamps",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "B_LIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/16_Korg_Kaoss_DJ_alle_Lampen_an-2048x1205.jpg",
+     "shows": "all lamps on",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "B_SL_A",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/10_Korg_Kaoss_DJ_RibbonController-links-2048x1205.jpg",
+     "shows": "off, from close up",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "K_USB",
+     "url": "https://cdn.korg.com/us/products/upload/bc26e9210cc625320cabb45959f78ef9.jpg",
+     "shows": "Loop and Hot Cue lamps off",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "K_RCA",
+     "url": "https://cdn.korg.com/us/products/upload/c4711f3b62f4b852c5b8215b1b2e87af.jpg",
+     "shows": "the same holes at the right deck",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    }
+   ],
+   "build": ["Round hole 2.2 mm wide with a red LED 0.3 mm below the face."],
+   "unknown": ["depth of the lens"],
+   "used_for": ["fx.led_controller", "fx.led_fx", "deck_a.led_loop", "deck_a.led_hotcue", "deck_b.led_loop", "deck_b.led_hotcue"]
+  },
+  {
+   "id": "display",
+   "name": "Three-digit LED display with its window",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 31.0, "c": "photo", "src": "S_TOP", "tol": 0.2, "how": "window; the drawing has 30.0"},
+    "d": {"v": 14.3, "c": "photo", "src": "S_TOP", "tol": 0.2, "how": "window; the drawing has 14.0"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.2, "how": "flush with the face"},
+    "corner_r": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F313.r"}
+   },
+   "dims": {
+    "opening_w": {"v": 31.0, "c": "photo", "src": "S_TOP", "tol": 0.2, "how": "opening of the cover; its edge is rounded about 0.4 mm"},
+    "opening_d": {"v": 14.3, "c": "photo", "src": "S_TOP", "tol": 0.2, "how": "opening of the cover"},
+    "opening_corner_r": {"v": 2.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F313.r"},
+    "digit_depth": {"v": 1.8, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.5, "how": "the segments lie this deep behind the face: shift of 13 segments between two solved pictures"},
+    "digit_h": {"v": 9.2, "c": "photo", "src": "S_TOP", "tol": 0.15, "how": "height of a digit; the drawing has 8.3"},
+    "digit_pitch": {"v": 7.45, "c": "photo", "src": "S_TOP", "tol": 0.1, "how": "from digit to digit"},
+    "digit_lean_deg": {"v": 7.0, "c": "drw", "src": "TOP", "tol": 1.5, "how": "F318 to F333 lean to the right"},
+    "segment_w": {"v": 0.85, "c": "drw", "src": "TOP", "tol": 0.2, "how": "F319.h"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [30.9, 14.2, 0.5], "at": [0, 0, -2.3], "r": 1.9, "colour": "#120c0e"},
+     {
+      "xy": [[-9.638, -0.888], [-9.278, -3.866], [-9.024, -4.152], [-8.525, -3.527], [-8.843, -0.909], [-9.214, -0.559], [-9.384, -0.559], [-9.638, -0.888]],
+      "h": 0.04,
+      "at": [0, 0, -1.78],
+      "colour": "#ff3a52",
+      "glow": 1.0
+     },
+     {
+      "xy": [[-5.194, -4.723], [-5.014, -4.5], [-5.682, -3.843], [-8.078, -3.843], [-8.586, -4.5], [-8.385, -4.723], [-5.194, -4.723]],
+      "h": 0.04,
+      "at": [0, 0, -1.78],
+      "colour": "#ff3a52",
+      "glow": 1.0
+     },
+     {
+      "xy": [[-5.305, -0.45], [-5.623, -0.874], [-5.316, -3.482], [-4.637, -4.139], [-4.468, -3.916], [-4.839, -0.906], [-5.305, -0.45]],
+      "h": 0.04,
+      "at": [0, 0, -1.8],
+      "colour": "#26161a"
+     },
+     {
+      "xy": [[-6.221, 0.345], [-5.754, -0.121], [-6.083, -0.535], [-8.478, -0.535], [-8.945, -0.089], [-8.606, 0.345], [-6.221, 0.345]],
+      "h": 0.04,
+      "at": [0, 0, -1.78],
+      "colour": "#ff3a52",
+      "glow": 1.0
+     },
+     {
+      "xy": [[-10.052, 3.942], [-9.384, 3.295], [-9.066, 0.666], [-9.31, 0.359], [-9.5, 0.359], [-9.861, 0.709], [-10.232, 3.73], [-10.052, 3.942]],
+      "h": 0.04,
+      "at": [0, 0, -1.78],
+      "colour": "#ff3a52",
+      "glow": 1.0
+     },
+     {
+      "xy": [[-5.676, 3.95], [-6.164, 3.325], [-5.846, 0.706], [-5.379, 0.251], [-5.051, 0.675], [-5.422, 3.674], [-5.676, 3.95]],
+      "h": 0.04,
+      "at": [0, 0, -1.8],
+      "colour": "#26161a"
+     },
+     {
+      "xy": [[-9.686, 4.301], [-9.018, 3.643], [-6.622, 3.643], [-6.114, 4.301], [-6.315, 4.523], [-9.506, 4.523], [-9.686, 4.301]],
+      "h": 0.04,
+      "at": [0, 0, -1.8],
+      "colour": "#26161a"
+     },
+     {
+      "xy": [
+       [-3.988, 4.037], [-3.988, 3.96], [-3.999, 3.895], [-4.02, 3.829], [-4.042, 3.775], [-4.075, 3.72], [-4.118, 3.677], [-4.162, 3.633], [-4.206, 3.59], [-4.26, 3.568],
+       [-4.315, 3.546], [-4.38, 3.524], [-4.445, 3.524], [-4.5, 3.524], [-4.565, 3.546], [-4.62, 3.568], [-4.674, 3.59], [-4.718, 3.633], [-4.762, 3.677], [-4.805, 3.72],
+       [-4.838, 3.775], [-4.86, 3.829], [-4.881, 3.895], [-4.892, 3.96], [-4.892, 4.037], [-4.892, 4.102], [-4.881, 4.167], [-4.86, 4.233], [-4.827, 4.287], [-4.794, 4.342],
+       [-4.762, 4.385], [-4.718, 4.429], [-4.663, 4.473], [-4.609, 4.494], [-4.554, 4.516], [-4.5, 4.527], [-4.435, 4.538], [-4.369, 4.527], [-4.315, 4.516], [-4.26, 4.494],
+       [-4.206, 4.473], [-4.162, 4.429], [-4.118, 4.385], [-4.075, 4.342], [-4.042, 4.287], [-4.02, 4.233], [-3.999, 4.167], [-3.988, 4.102], [-3.988, 4.037]
+      ],
+      "h": 0.04,
+      "at": [0, 0, -1.78],
+      "colour": "#ff3a52",
+      "glow": 1.0
+     },
+     {
+      "xy": [[-2.188, -0.888], [-1.828, -3.866], [-1.574, -4.152], [-1.075, -3.527], [-1.393, -0.909], [-1.764, -0.559], [-1.934, -0.559], [-2.188, -0.888]],
+      "h": 0.04,
+      "at": [0, 0, -1.78],
+      "colour": "#ff3a52",
+      "glow": 1.0
+     },
+     {
+      "xy": [[2.256, -4.723], [2.436, -4.5], [1.768, -3.843], [-0.628, -3.843], [-1.136, -4.5], [-0.935, -4.723], [2.256, -4.723]],
+      "h": 0.04,
+      "at": [0, 0, -1.78],
+      "colour": "#ff3a52",
+      "glow": 1.0
+     },
+     {
+      "xy": [[2.145, -0.45], [1.827, -0.874], [2.134, -3.482], [2.813, -4.139], [2.982, -3.916], [2.611, -0.906], [2.145, -0.45]],
+      "h": 0.04,
+      "at": [0, 0, -1.78],
+      "colour": "#ff3a52",
+      "glow": 1.0
+     },
+     {
+      "xy": [[1.229, 0.345], [1.696, -0.121], [1.367, -0.535], [-1.028, -0.535], [-1.495, -0.089], [-1.156, 0.345], [1.229, 0.345]],
+      "h": 0.04,
+      "at": [0, 0, -1.8],
+      "colour": "#26161a"
+     },
+     {
+      "xy": [[-2.602, 3.942], [-1.934, 3.295], [-1.616, 0.666], [-1.86, 0.359], [-2.05, 0.359], [-2.411, 0.709], [-2.782, 3.73], [-2.602, 3.942]],
+      "h": 0.04,
+      "at": [0, 0, -1.78],
+      "colour": "#ff3a52",
+      "glow": 1.0
+     },
+     {
+      "xy": [[1.774, 3.95], [1.286, 3.325], [1.604, 0.706], [2.071, 0.251], [2.399, 0.675], [2.028, 3.674], [1.774, 3.95]],
+      "h": 0.04,
+      "at": [0, 0, -1.78],
+      "colour": "#ff3a52",
+      "glow": 1.0
+     },
+     {
+      "xy": [[-2.236, 4.301], [-1.568, 3.643], [0.828, 3.643], [1.336, 4.301], [1.135, 4.523], [-2.056, 4.523], [-2.236, 4.301]],
+      "h": 0.04,
+      "at": [0, 0, -1.78],
+      "colour": "#ff3a52",
+      "glow": 1.0
+     },
+     {
+      "xy": [
+       [3.462, 4.037], [3.462, 3.96], [3.451, 3.895], [3.43, 3.829], [3.408, 3.775], [3.375, 3.72], [3.332, 3.677], [3.288, 3.633], [3.244, 3.59], [3.19, 3.568],
+       [3.135, 3.546], [3.07, 3.524], [3.005, 3.524], [2.95, 3.524], [2.885, 3.546], [2.83, 3.568], [2.776, 3.59], [2.732, 3.633], [2.688, 3.677], [2.645, 3.72],
+       [2.612, 3.775], [2.59, 3.829], [2.569, 3.895], [2.558, 3.96], [2.558, 4.037], [2.558, 4.102], [2.569, 4.167], [2.59, 4.233], [2.623, 4.287], [2.656, 4.342],
+       [2.688, 4.385], [2.732, 4.429], [2.787, 4.473], [2.841, 4.494], [2.896, 4.516], [2.95, 4.527], [3.015, 4.538], [3.081, 4.527], [3.135, 4.516], [3.19, 4.494],
+       [3.244, 4.473], [3.288, 4.429], [3.332, 4.385], [3.375, 4.342], [3.408, 4.287], [3.43, 4.233], [3.451, 4.167], [3.462, 4.102], [3.462, 4.037]
+      ],
+      "h": 0.04,
+      "at": [0, 0, -1.8],
+      "colour": "#26161a"
+     },
+     {
+      "xy": [[5.262, -0.888], [5.622, -3.866], [5.876, -4.152], [6.375, -3.527], [6.057, -0.909], [5.686, -0.559], [5.516, -0.559], [5.262, -0.888]],
+      "h": 0.04,
+      "at": [0, 0, -1.8],
+      "colour": "#26161a"
+     },
+     {
+      "xy": [[9.706, -4.723], [9.886, -4.5], [9.218, -3.843], [6.822, -3.843], [6.314, -4.5], [6.515, -4.723], [9.706, -4.723]],
+      "h": 0.04,
+      "at": [0, 0, -1.8],
+      "colour": "#26161a"
+     },
+     {
+      "xy": [[9.595, -0.45], [9.277, -0.874], [9.584, -3.482], [10.263, -4.139], [10.432, -3.916], [10.061, -0.906], [9.595, -0.45]],
+      "h": 0.04,
+      "at": [0, 0, -1.78],
+      "colour": "#ff3a52",
+      "glow": 1.0
+     },
+     {
+      "xy": [[8.679, 0.345], [9.146, -0.121], [8.817, -0.535], [6.422, -0.535], [5.955, -0.089], [6.294, 0.345], [8.679, 0.345]],
+      "h": 0.04,
+      "at": [0, 0, -1.8],
+      "colour": "#26161a"
+     },
+     {
+      "xy": [[4.848, 3.942], [5.516, 3.295], [5.834, 0.666], [5.59, 0.359], [5.4, 0.359], [5.039, 0.709], [4.668, 3.73], [4.848, 3.942]],
+      "h": 0.04,
+      "at": [0, 0, -1.8],
+      "colour": "#26161a"
+     },
+     {
+      "xy": [[9.224, 3.95], [8.736, 3.325], [9.054, 0.706], [9.521, 0.251], [9.849, 0.675], [9.478, 3.674], [9.224, 3.95]],
+      "h": 0.04,
+      "at": [0, 0, -1.78],
+      "colour": "#ff3a52",
+      "glow": 1.0
+     },
+     {
+      "xy": [[5.214, 4.301], [5.882, 3.643], [8.278, 3.643], [8.786, 4.301], [8.585, 4.523], [5.394, 4.523], [5.214, 4.301]],
+      "h": 0.04,
+      "at": [0, 0, -1.8],
+      "colour": "#26161a"
+     },
+     {
+      "xy": [
+       [10.912, 4.037], [10.912, 3.96], [10.901, 3.895], [10.88, 3.829], [10.858, 3.775], [10.825, 3.72], [10.782, 3.677], [10.738, 3.633], [10.694, 3.59], [10.64, 3.568],
+       [10.585, 3.546], [10.52, 3.524], [10.455, 3.524], [10.4, 3.524], [10.335, 3.546], [10.28, 3.568], [10.226, 3.59], [10.182, 3.633], [10.138, 3.677], [10.095, 3.72],
+       [10.062, 3.775], [10.04, 3.829], [10.019, 3.895], [10.008, 3.96], [10.008, 4.037], [10.008, 4.102], [10.019, 4.167], [10.04, 4.233], [10.073, 4.287], [10.106, 4.342],
+       [10.138, 4.385], [10.182, 4.429], [10.237, 4.473], [10.291, 4.494], [10.346, 4.516], [10.4, 4.527], [10.465, 4.538], [10.531, 4.527], [10.585, 4.516], [10.64, 4.494],
+       [10.694, 4.473], [10.738, 4.429], [10.782, 4.385], [10.825, 4.342], [10.858, 4.287], [10.88, 4.233], [10.901, 4.167], [10.912, 4.102], [10.912, 4.037]
+      ],
+      "h": 0.04,
+      "at": [0, 0, -1.8],
+      "colour": "#26161a"
+     },
+     {"box": [30.9, 14.2, 0.3], "at": [0, 0, -0.3], "r": 1.9, "colour": "#160c10", "alpha": 0.22}
+    ],
+    "base": "top face; the lowest solid is the front of the LED module",
+    "c": "photo",
+    "src": "S_TOP+TOP",
+    "tol": 0.25
+   },
+   "look": {"type": "display", "style": "segment", "accent": "#ff3a52"},
+   "material": "dark smoky window over a red 7-segment module",
+   "colour": "#120c0e",
+   "finish": "smooth, half gloss; under a flash the window looks as grey as the cover",
+   "detail": [
+    "Off, all segments show as slightly lighter shapes.",
+    "The edge of the opening is rounded and shines as a fine light line.",
+    "The picture shows a program number; show any number of your own."
+   ],
+   "light": {"colour": "#ff3a52", "where": "seven segments and a point for each digit", "count": 3},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "window F313 and all segments",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 3
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "lit",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "B_EQ",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/12_Korg_Kaoss_DJ_Detail_EQ-2048x1205.jpg",
+     "shows": "off, from close up",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "K_PAD",
+     "url": "https://cdn.korg.com/us/products/upload/269cc10000337f57e05c7320fceb0d80.jpg",
+     "shows": "from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "D_PAD",
+     "url": "https://djtechtools.com/wp-content/uploads/2015/01/kaoss-pad-dj-controller-namm2015.jpg",
+     "shows": "from close up, wider",
+     "found_on": "https://djtechtools.com/2015/01/21/namm-2015-korg-kaoss-dj-controller/"
+    }
+   ],
+   "build": ["Dark window flush with the face.", "Three slanted 7-segment digits 1.8 mm behind it, red, with a point after each."],
+   "unknown": ["thickness of the window"],
+   "used_for": ["fx.display"]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Level fader and crossfader cap",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 16.3, "c": "photo", "src": "S_FRONT+S_TOP+S_ANGLE", "tol": 0.3, "how": "at the base; the drawing has 20.0"},
+     "d": {"v": 7.8, "c": "photo", "src": "S_RIGHT+S_TOP", "tol": 0.2, "how": "at the base; the drawing has 8.0"},
+     "h": {"v": 12.05, "c": "photo", "src": "S_FRONT+S_REAR+S_RIGHT", "tol": 0.15, "how": "top above the face"},
+     "color": "#2a2a2c",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#eef0f2"
+    }
+   },
+   "dims": {
+    "top_w": {"v": 14.9, "c": "photo", "src": "S_FRONT+S_TOP", "tol": 0.3, "how": "flat top, long side"},
+    "top_d": {"v": 5.65, "c": "photo", "src": "S_RIGHT+S_TOP", "tol": 0.2, "how": "flat top, short side"},
+    "underside_above_face": {"v": 1.25, "c": "photo", "src": "S_FRONT+S_REAR", "tol": 0.15, "how": "gap under the cap"},
+    "body_h": {"v": 10.8, "c": "photo", "src": "S_FRONT+S_REAR", "tol": 0.15, "how": "height of the cap itself"},
+    "line_w": {"v": 0.6, "c": "photo", "src": "S_TOP+S_ANGLE", "tol": 0.15, "how": "white line in a shallow V-notch"},
+    "notch_depth": {"v": 0.2, "c": "photo", "src": "S_ANGLE+K_LEFT", "tol": 0.1, "how": "notch over the top and down both ends"},
+    "collar_w": {"v": 10.4, "c": "photo", "src": "S_FRONT", "tol": 0.3, "how": "collar under the cap, long side"},
+    "collar_d": {"v": 4.35, "c": "photo", "src": "S_RIGHT", "tol": 0.3, "how": "collar under the cap, short side"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[-8.15, 1.25], [-7.45, 11.75], [-7.15, 12.05], [7.15, 12.05], [7.45, 11.75], [8.15, 1.25]],
+      "d": 9,
+      "within": {"pts": [[-3.9, 1.25], [-2.95, 11.75], [-2.7, 12.05], [2.7, 12.05], [2.95, 11.75], [3.9, 1.25]], "d": 24, "turn": 90}
+     },
+     {"pts": [[-9, 0], [-9, 14], [9, 14], [9, 0], [8.0, 0], [7.2, 11.85], [-7.2, 11.85], [-8.0, 0]], "d": 0.75, "cut": true, "colour": "#1a1a1b"},
+     {"pts": [[-8.028, 1.25], [-7.269, 11.95], [7.269, 11.95], [8.028, 1.25]], "d": 0.6, "colour": "#eef0f2"},
+     {"box": [10.4, 4.35, 1.2], "at": [0, 0, 0.1], "colour": "#161617"},
+     {"box": [2.0, 2.4, 6.0], "at": [0, 0, -5.0], "colour": "#161617"}
+    ],
+    "base": "top face; x along the long side",
+    "c": "photo",
+    "src": "S_FRONT+S_REAR+S_RIGHT+K_LEFT",
+    "tol": 0.25
+   },
+   "look": {"type": "channel_fader"},
+   "material": "plastic (est)",
+   "colour": "#2a2a2c",
+   "finish": "satin black, white line",
+   "detail": [
+    "A plain wedge that gets smaller toward the top.",
+    "The white line lies in a shallow notch, runs along the long side over the top and down both ends.",
+    "The manual draws it 20 x 8 mm; every picture shows 16.3 x 7.8."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "est", "src": null, "tol": 3, "how": "slot 52 mm long minus the stem"}},
+   "references": [
+    {
+     "source": "S_FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/front/korg-kaoss-dj-front-xl.jpg",
+     "shows": "long side and short side",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_LEFT",
+     "url": "https://cdn.korg.com/us/products/upload/c0b2801b1273cd2adb1f9251d4e1b488_pc.png",
+     "shows": "end with the white line",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_PAD",
+     "url": "https://cdn.korg.com/us/products/upload/269cc10000337f57e05c7320fceb0d80.jpg",
+     "shows": "from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "K_RCA",
+     "url": "https://cdn.korg.com/us/products/upload/c4711f3b62f4b852c5b8215b1b2e87af.jpg",
+     "shows": "right level cap",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    }
+   ],
+   "build": ["Loft from 16.3 x 7.8 mm to 14.9 x 5.65 mm over 10.8 mm.", "Cut the notch over the top and the ends and fill it white.", "Black collar under it."],
+   "unknown": ["stem under the cap", "true travel"],
+   "used_for": ["mixer.level_a", "mixer.level_b", "mixer.crossfader"]
+  },
+  {
+   "id": "pitch_cap",
+   "name": "Pitch fader cap",
+   "kind": "fader_cap",
+   "count": 2,
+   "size": {
+    "cap": {
+     "w": {"v": 11.9, "c": "photo", "src": "S_FRONT+S_TOP", "tol": 0.2, "how": "at the base; the drawing has 12.0"},
+     "d": {"v": 12.8, "c": "photo", "src": "S_RIGHT+S_TOP", "tol": 0.2, "how": "at the base; the drawing has 13.0"},
+     "h": {"v": 11.6, "c": "photo", "src": "S_FRONT+S_REAR+S_RIGHT", "tol": 0.15, "how": "top above the face; the drawing has 12.0"},
+     "color": "#2a2a2c",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#eef0f2"
+    }
+   },
+   "dims": {
+    "base_h": {"v": 2.1, "c": "photo", "src": "S_RIGHT", "tol": 0.15, "how": "upright edge of the base"},
+    "neck_d": {"v": 5.8, "c": "photo", "src": "S_RIGHT", "tol": 0.2, "how": "narrowest part"},
+    "top_w": {"v": 10.7, "c": "photo", "src": "S_FRONT", "tol": 0.2, "how": "flat top"},
+    "top_d": {"v": 5.6, "c": "photo", "src": "S_RIGHT", "tol": 0.2, "how": "flat top"},
+    "underside_above_face": {"v": 0.8, "c": "photo", "src": "S_FRONT+S_RIGHT", "tol": 0.15, "how": "gap under the cap"},
+    "line_w": {"v": 0.6, "c": "photo", "src": "S_TOP", "tol": 0.15, "how": "white line, flush"},
+    "stem_d": {"v": 3.5, "c": "photo", "src": "S_RIGHT", "tol": 0.3, "how": "stem in the slot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[5.95, 0.8], [5.9, 2.95], [5.42, 11.35], [5.2, 11.6], [-5.2, 11.6], [-5.42, 11.35], [-5.9, 2.95], [-5.95, 0.8]],
+      "d": 14,
+      "within": {
+       "pts": [
+        [6.4, 0.8], [6.35, 2.85], [6.1, 2.95], [5.17, 3.4], [4.58, 4.0], [4.12, 4.6], [3.77, 5.2], [3.48, 5.8], [3.27, 6.4], [3.11, 7.0], [3.01, 7.6], [2.94, 8.2],
+        [2.83, 10.9], [2.7, 11.35], [2.45, 11.6], [-2.45, 11.6], [-2.7, 11.35], [-2.83, 10.9], [-2.94, 8.2], [-3.01, 7.6], [-3.11, 7.0], [-3.27, 6.4], [-3.48, 5.8],
+        [-3.77, 5.2], [-4.12, 4.6], [-4.58, 4.0], [-5.17, 3.4], [-6.1, 2.95], [-6.35, 2.85], [-6.4, 0.8]
+       ],
+       "d": 16,
+       "turn": 90
+      }
+     },
+     {"box": [10.2, 0.6, 0.25], "at": [0, 0, 11.38], "colour": "#eef0f2"},
+     {"box": [1.9, 3.5, 6.0], "at": [0, 0, -5.0], "colour": "#3a3a3c"}
+    ],
+    "base": "top face; the saddle is seen from the end of the unit",
+    "c": "photo",
+    "src": "S_RIGHT+S_FRONT+LEFT_D",
+    "tol": 0.2
+   },
+   "look": {"type": "pitch_fader"},
+   "material": "plastic (est)",
+   "colour": "#2a2a2c",
+   "finish": "satin black, white line",
+   "detail": ["Saddle: a square base, front and rear sweep up in a hollow curve to a narrow ridge.", "White line across the ridge, flush."],
+   "motion": {"kind": "slide", "travel_mm": {"v": 39.0, "c": "est", "src": null, "tol": 4, "how": "slot 52 mm long minus the base of the cap"}},
+   "references": [
+    {
+     "source": "LEFT_D",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "side outline, F30",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 7
+    },
+    {
+     "source": "S_RIGHT",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/right/korg-kaoss-dj-right-xl.jpg",
+     "shows": "side outline",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "from above",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_HERO",
+     "url": "https://cdn.korg.com/us/products/upload/4ab73b131ed578a0a4c5f2c19c95af1c.jpg",
+     "shows": "left cap from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    },
+    {
+     "source": "S_FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/front/korg-kaoss-dj-front-xl.jpg",
+     "shows": "front",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    }
+   ],
+   "build": ["Pull the saddle outline 11.9 mm wide.", "Taper both ends to 10.7 mm at the top.", "White line on the ridge."],
+   "unknown": ["stem under the cap", "true travel"],
+   "used_for": ["deck_a.pitch", "deck_b.pitch"]
+  },
+  {
+   "id": "crossfader_slide",
+   "name": "Slide in the crossfader slot",
+   "kind": "fader_slot",
+   "count": 1,
+   "size": {
+    "w": {"v": 20.0, "c": "photo", "src": "S_TOP", "tol": 1, "how": "dark cover strip left and right of the cap"},
+    "d": {"v": 3.0, "c": "drw", "src": "TOP", "tol": 0.3, "how": "F343.h"},
+    "h": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "only its top can be seen"}
+   },
+   "dims": {
+    "bright_dot_offset": {"v": 4.6, "c": "photo", "src": "S_TOP", "tol": 0.2, "how": "two bright dots left and right of the cap"},
+    "bright_dot_dia": {"v": 1.2, "c": "photo", "src": "S_TOP", "tol": 0.3, "how": "bright dot"},
+    "depth_below_top": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "it lies in the shadow of the slot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [20, 2.9, 0.8], "colour": "#232226"},
+     {"cyl": [1.2, 0.3], "at": [-4.6, 0, 0.7], "colour": "#d9d9d6", "metal": true},
+     {"cyl": [1.2, 0.3], "at": [4.6, 0, 0.7], "colour": "#d9d9d6", "metal": true}
+    ],
+    "base": "its own underside",
+    "c": "photo",
+    "src": "S_TOP",
+    "tol": 0.4
+   },
+   "look": {"type": "label"},
+   "material": "black plastic with two metal rivets (est)",
+   "colour": "#232226",
+   "finish": "dull",
+   "detail": ["Moves with the crossfader cap."],
+   "references": [
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "beside the crossfader cap",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "B_LIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/16_Korg_Kaoss_DJ_alle_Lampen_an-2048x1205.jpg",
+     "shows": "crossfader slot of a real unit with a flash",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "K_TOP",
+     "url": "https://cdn.korg.com/us/products/upload/cab5df0f3937eed9d9afc4f8db1db3cf.png",
+     "shows": "the same, smaller",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    }
+   ],
+   "build": ["Flat dark strip under the slot, two bright dots 4.6 mm from the middle of the cap."],
+   "unknown": ["depth"],
+   "used_for": ["mixer.crossfader_slide"]
+  },
+  {
+   "id": "slot_inside",
+   "name": "Fader frame seen through a level or pitch slot",
+   "kind": "fader_slot",
+   "count": 4,
+   "size": {
+    "w": {"v": 3.5, "c": "est", "src": null, "tol": 0.5, "how": "a little wider than the slot, so that no gap shows"},
+    "d": {"v": 54.0, "c": "est", "src": null, "tol": 2, "how": "a little longer than the slot"},
+    "h": {"v": 3.5, "c": "est", "src": null, "tol": 2, "how": "from the strip up to the frame, only guessed from the shadows"}
+   },
+   "dims": {
+    "gap_w": {"v": 1.1, "c": "photo", "src": "B_LIT", "tol": 0.3, "how": "strip between the two lips, against the 3 mm slot"},
+    "depth_below_top": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "it lies in the shadow of the slot"},
+    "slot_corner_r": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "ends of every slot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [3.5, 54, 0.3], "colour": "#7a4020"},
+     {"box": [1.2, 54, 0.5], "at": [-1.15, 0, 3.0], "colour": "#74787e", "metal": true},
+     {"box": [1.2, 54, 0.5], "at": [1.15, 0, 3.0], "colour": "#74787e", "metal": true}
+    ],
+    "base": "underside of its strip",
+    "c": "photo",
+    "src": "B_LIT",
+    "tol": 0.5
+   },
+   "look": {"type": "label"},
+   "material": "metal frame and brown board (est)",
+   "colour": "#74787e",
+   "finish": "plain grey metal, dull strip",
+   "detail": ["With a flash you see a reddish brown strip 1.1 mm wide in the middle and a grey metal lip on each side.", "On the maker's pictures the slots look simply black."],
+   "references": [
+    {
+     "source": "B_LIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/16_Korg_Kaoss_DJ_alle_Lampen_an-2048x1205.jpg",
+     "shows": "all five slots with a flash",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "B_KEYS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/13_Korg_Kaoss_DJ_Details_Transportbuttons-2048x1205.jpg",
+     "shows": "pitch slot",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "slots look black",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    }
+   ],
+   "build": ["Dark box under the slot: strip in the middle, one lip on each side about 4 mm below the face."],
+   "unknown": ["true depth", "type of the faders"],
+   "used_for": ["deck_a.pitch_slot", "deck_b.pitch_slot", "mixer.level_a_slot", "mixer.level_b_slot"]
+  },
+  {
+   "id": "slot_inside_cross",
+   "name": "Fader seen through the crossfader slot",
+   "kind": "fader_slot",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.5, "c": "est", "src": null, "tol": 0.5, "how": "a little wider than the slot, so that no gap shows"},
+    "d": {"v": 54.0, "c": "est", "src": null, "tol": 2, "how": "a little longer than the slot"},
+    "h": {"v": 3.5, "c": "est", "src": null, "tol": 2, "how": "from the strip up to the frame, only guessed from the shadows"}
+   },
+   "dims": {
+    "gap_w": {"v": 1.1, "c": "photo", "src": "B_LIT", "tol": 0.3, "how": "strip between the two lips, against the 3 mm slot"},
+    "depth_below_top": {"v": 4.0, "c": "est", "src": null, "tol": 2, "how": "it lies in the shadow of the slot"},
+    "slot_corner_r": {"v": 1.0, "c": "drw", "src": "TOP", "tol": 0.2, "how": "ends of every slot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [3.5, 54, 0.3], "colour": "#4e5a24"},
+     {"box": [1.2, 54, 0.5], "at": [-1.15, 0, 3.0], "colour": "#141415", "metal": false},
+     {"box": [1.2, 54, 0.5], "at": [1.15, 0, 3.0], "colour": "#141415", "metal": false}
+    ],
+    "base": "underside of its strip",
+    "c": "photo",
+    "src": "B_LIT",
+    "tol": 0.5
+   },
+   "look": {"type": "label"},
+   "material": "black plastic and a green board (est)",
+   "colour": "#141415",
+   "finish": "plain grey metal, dull strip",
+   "detail": ["With a flash you see a dull green strip 1.1 mm wide in the middle and black walls.", "On the maker's pictures the slots look simply black."],
+   "references": [
+    {
+     "source": "B_LIT",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/16_Korg_Kaoss_DJ_alle_Lampen_an-2048x1205.jpg",
+     "shows": "all five slots with a flash",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "B_KEYS",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/13_Korg_Kaoss_DJ_Details_Transportbuttons-2048x1205.jpg",
+     "shows": "pitch slot",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "S_TOP",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-flat/korg-kaoss-dj-top-down-xl.jpg",
+     "shows": "slots look black",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    }
+   ],
+   "build": ["Dark box under the slot: strip in the middle, one lip on each side about 4 mm below the face."],
+   "unknown": ["true depth", "type of the faders"],
+   "same_as": "slot_inside",
+   "used_for": ["mixer.crossfader_slot"]
+  },
+  {
+   "id": "rca_in",
+   "name": "RCA input socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.2, "c": "photo", "src": "S_REAR", "tol": 0.15, "how": "gold barrel; the drawing has 8.0"},
+    "protrude": {"v": 6.3, "c": "photo", "src": "S_REAR+K_RCA", "tol": 0.5, "how": "barrel out of the sunk panel, it ends 1.7 mm inside the rear edge"}
+   },
+   "dims": {
+    "insulator_dia": {"v": 6.5, "c": "photo", "src": "S_REAR+S_RIGHT", "tol": 0.2, "how": "coloured ring"},
+    "pin_hole_dia": {"v": 3.3, "c": "photo", "src": "S_REAR+S_RIGHT", "tol": 0.2, "how": "dark hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[3.27, 0], [3.27, 6.0], [3.45, 6.3], [3.85, 6.3], [4.1, 6.0], [4.1, 0], [3.27, 0]], "colour": "#c79a55", "metal": true},
+     {"rz": [[1.65, 0], [1.65, 5.6], [2.2, 6.0], [3.25, 6.0], [3.25, 0], [1.65, 0]], "colour": "#e2434f"},
+     {"cyl": [3.4, 0.4], "colour": "#0a0a0b"}
+    ],
+    "base": "sunk rear panel",
+    "c": "photo",
+    "src": "S_REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "gold-plated barrel, plastic insulator",
+   "colour": "#c79a55 barrel; red #e2434f for R, white #f1f1ef for L",
+   "finish": "bright gold, rounded rim",
+   "detail": ["No nut and no ring: the barrel comes straight through the printed panel.", "R is red, L is white."],
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "circles F74 to F89",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 6
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/reverse/korg-kaoss-dj-reverse-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_RCA",
+     "url": "https://cdn.korg.com/us/products/upload/c4711f3b62f4b852c5b8215b1b2e87af.jpg",
+     "shows": "from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    }
+   ],
+   "build": ["Gold tube 8.2 mm wide with a rounded rim, coloured ring in it, dark hole."],
+   "unknown": ["whether two sockets share one block"],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["rear.in_b_r", "rear.in_a_r"]
+  },
+  {
+   "id": "rca_in_white",
+   "name": "RCA input socket, white",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.2, "c": "photo", "src": "S_REAR", "tol": 0.15, "how": "gold barrel"},
+    "protrude": {"v": 6.3, "c": "photo", "src": "S_REAR+K_RCA", "tol": 0.5, "how": "barrel out of the sunk panel"}
+   },
+   "dims": {
+    "insulator_dia": {"v": 6.5, "c": "photo", "src": "S_REAR+S_RIGHT", "tol": 0.2, "how": "coloured ring"},
+    "pin_hole_dia": {"v": 3.3, "c": "photo", "src": "S_REAR+S_RIGHT", "tol": 0.2, "how": "dark hole"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[3.27, 0], [3.27, 6.0], [3.45, 6.3], [3.85, 6.3], [4.1, 6.0], [4.1, 0], [3.27, 0]], "colour": "#c79a55", "metal": true},
+     {"rz": [[1.65, 0], [1.65, 5.6], [2.2, 6.0], [3.25, 6.0], [3.25, 0], [1.65, 0]], "colour": "#f1f1ef"},
+     {"cyl": [3.4, 0.4], "colour": "#0a0a0b"}
+    ],
+    "base": "sunk rear panel",
+    "c": "photo",
+    "src": "S_REAR",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold-plated barrel, plastic insulator",
+   "colour": "#c79a55 barrel, white #f1f1ef ring",
+   "finish": "bright gold, rounded rim",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "circles F78 to F89",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 6
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/reverse/korg-kaoss-dj-reverse-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_RCA",
+     "url": "https://cdn.korg.com/us/products/upload/c4711f3b62f4b852c5b8215b1b2e87af.jpg",
+     "shows": "from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    }
+   ],
+   "build": ["As rca_in with a white ring."],
+   "standard_part": "rca-panel-jack",
+   "same_as": "rca_in",
+   "used_for": ["rear.in_b_l", "rear.in_a_l"]
+  },
+  {
+   "id": "rca_out",
+   "name": "RCA output socket, red",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.2, "c": "photo", "src": "S_RIGHT", "tol": 0.15, "how": "gold barrel"},
+    "protrude": {"v": 6.3, "c": "photo", "src": "S_TOP+S_REAR", "tol": 0.8, "how": "barrel; it ends about level with the raised frame"}
+   },
+   "dims": {
+    "insulator_dia": {"v": 6.5, "c": "photo", "src": "S_REAR+S_RIGHT", "tol": 0.2, "how": "coloured ring"},
+    "pin_hole_dia": {"v": 3.3, "c": "photo", "src": "S_REAR+S_RIGHT", "tol": 0.2, "how": "dark hole"},
+    "block_w": {"v": 10.05, "c": "photo", "src": "S_RIGHT", "tol": 0.2, "how": "coloured block behind the barrel"},
+    "clip_w": {"v": 10.3, "c": "photo", "src": "S_RIGHT", "tol": 0.3, "how": "thin gold bar above the barrel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[3.27, 0], [3.27, 6.0], [3.45, 6.3], [3.85, 6.3], [4.1, 6.0], [4.1, 0], [3.27, 0]], "colour": "#c79a55", "metal": true},
+     {"rz": [[1.65, 0], [1.65, 5.6], [2.2, 6.0], [3.25, 6.0], [3.25, 0], [1.65, 0]], "colour": "#e2434f"},
+     {"cyl": [3.4, 0.4], "colour": "#0a0a0b"},
+     {"box": [10.05, 12.6, 5.6], "at": [0, 1.3, -6.0], "colour": "#e2434f"},
+     {"cyl": [9.4, 1.2], "at": [0, 0, -0.5], "colour": "#c79a55", "metal": true},
+     {"box": [10.3, 0.5, 0.5], "at": [0, -5.35, 0.6], "colour": "#c79a55", "metal": true},
+     {"box": [4.2, 1.6, 0.6], "at": [0, -4.9, 0.7], "colour": "#c79a55", "metal": true}
+    ],
+    "base": "front of its coloured block",
+    "c": "photo",
+    "src": "S_RIGHT",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "gold-plated barrel, coloured plastic block",
+   "colour": "#c79a55 barrel, red #e2434f block and ring",
+   "finish": "bright gold, gloss plastic",
+   "detail": ["Its coloured block and the thin gold ground bar above the barrel can be seen through the window and through the clear light bar."],
+   "references": [
+    {
+     "source": "S_RIGHT",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/right/korg-kaoss-dj-right-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-angle/korg-kaoss-dj-top-down-angle-xl.jpg",
+     "shows": "at an angle",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_RCA",
+     "url": "https://cdn.korg.com/us/products/upload/c4711f3b62f4b852c5b8215b1b2e87af.jpg",
+     "shows": "white socket at the corner",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    }
+   ],
+   "build": ["Coloured block 10 mm wide, gold barrel in front of it, gold ground bar on top."],
+   "unknown": ["length of the block"],
+   "standard_part": "rca-panel-jack",
+   "used_for": ["right.out_r"]
+  },
+  {
+   "id": "rca_out_white",
+   "name": "RCA output socket, white",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.2, "c": "photo", "src": "S_RIGHT", "tol": 0.15, "how": "gold barrel"},
+    "protrude": {"v": 6.3, "c": "photo", "src": "S_TOP+S_REAR", "tol": 0.8, "how": "barrel; it ends about level with the raised frame"}
+   },
+   "dims": {
+    "insulator_dia": {"v": 6.5, "c": "photo", "src": "S_REAR+S_RIGHT", "tol": 0.2, "how": "coloured ring"},
+    "pin_hole_dia": {"v": 3.3, "c": "photo", "src": "S_REAR+S_RIGHT", "tol": 0.2, "how": "dark hole"},
+    "block_w": {"v": 10.05, "c": "photo", "src": "S_RIGHT", "tol": 0.2, "how": "coloured block behind the barrel"},
+    "clip_w": {"v": 10.3, "c": "photo", "src": "S_RIGHT", "tol": 0.3, "how": "thin gold bar above the barrel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[3.27, 0], [3.27, 6.0], [3.45, 6.3], [3.85, 6.3], [4.1, 6.0], [4.1, 0], [3.27, 0]], "colour": "#c79a55", "metal": true},
+     {"rz": [[1.65, 0], [1.65, 5.6], [2.2, 6.0], [3.25, 6.0], [3.25, 0], [1.65, 0]], "colour": "#f1f1ef"},
+     {"cyl": [3.4, 0.4], "colour": "#0a0a0b"},
+     {"box": [10.05, 12.6, 5.6], "at": [0, 1.3, -6.0], "colour": "#f1f1ef"},
+     {"cyl": [9.4, 1.2], "at": [0, 0, -0.5], "colour": "#c79a55", "metal": true},
+     {"box": [10.3, 0.5, 0.5], "at": [0, -5.35, 0.6], "colour": "#c79a55", "metal": true},
+     {"box": [4.2, 1.6, 0.6], "at": [0, -4.9, 0.7], "colour": "#c79a55", "metal": true}
+    ],
+    "base": "front of its coloured block",
+    "c": "photo",
+    "src": "S_RIGHT",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "gold-plated barrel, coloured plastic block",
+   "colour": "#c79a55 barrel, white #f1f1ef block and ring",
+   "finish": "bright gold, gloss plastic",
+   "detail": ["Its coloured block and the thin gold ground bar above the barrel can be seen through the window and through the clear light bar."],
+   "references": [
+    {
+     "source": "S_RIGHT",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/right/korg-kaoss-dj-right-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-angle/korg-kaoss-dj-top-down-angle-xl.jpg",
+     "shows": "at an angle",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_RCA",
+     "url": "https://cdn.korg.com/us/products/upload/c4711f3b62f4b852c5b8215b1b2e87af.jpg",
+     "shows": "white socket at the corner",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    }
+   ],
+   "build": ["Coloured block 10 mm wide, gold barrel in front of it, gold ground bar on top."],
+   "unknown": ["length of the block"],
+   "standard_part": "rca-panel-jack",
+   "same_as": "rca_out",
+   "used_for": ["right.out_l"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack (headphones, mic)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 9.15, "c": "photo", "src": "S_FRONT", "tol": 0.15, "how": "gold bush"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "about level with the boss on the angled picture"}
+   },
+   "dims": {
+    "hole_dia": {"v": 6.33, "c": "photo", "src": "S_FRONT", "tol": 0.15, "how": "plug hole"},
+    "ring_dia": {"v": 10.9, "c": "photo", "src": "S_FRONT", "tol": 0.3, "how": "dark ring between bush and case"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[3.165, -3], [3.165, 0.15], [3.4, 0.4], [3.75, 0.3], [3.95, 0.05], [4.3, 0.15], [4.575, -0.1], [4.575, -3], [3.165, -3]], "colour": "#c79a55", "metal": true},
+     {"rz": [[4.6, -4], [4.6, -0.9], [5.4, -0.9], [5.4, -4], [4.6, -4]], "colour": "#1c1c1d"},
+     {"rz": [[3.2, -9], [3.2, -3], [4.5, -3], [4.5, -9.5], [0, -9.5], [0, -9], [3.2, -9]], "colour": "#0b0b0c"},
+     {"box": [1.1, 3.0, 0.3], "at": [0.2, 0.2, -6], "colour": "#a98a58", "metal": true},
+     {"box": [1.1, 3.0, 0.3], "at": [-2.1, 0.2, -6], "colour": "#7a6440", "metal": true}
+    ],
+    "base": "face of the round boss",
+    "c": "photo",
+    "src": "S_FRONT",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "jack_6_35 gold"},
+   "material": "gold-plated bush, black plastic body",
+   "colour": "#c79a55 bush, #1c1c1d ring",
+   "finish": "bright gold, two rounded steps",
+   "detail": [
+    "Gold bush with two rounded steps in a dark ring; its spring contacts can be seen in the hole.",
+    "The upper half of the dark ring is covered by the tab of the front strip."
+   ],
+   "references": [
+    {
+     "source": "S_FRONT",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/front/korg-kaoss-dj-front-xl.jpg",
+     "shows": "both jacks straight on",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/top-down-angle/korg-kaoss-dj-top-down-angle-xl.jpg",
+     "shows": "at an angle",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "D_ANGLE",
+     "url": "https://djtechtools.com/wp-content/uploads/2015/01/korg-dj-controller-main.jpg",
+     "shows": "from the front left",
+     "found_on": "https://djtechtools.com/2015/01/21/namm-2015-korg-kaoss-dj-controller/"
+    }
+   ],
+   "build": ["Turned gold bush 9.15 mm wide with a 6.33 mm hole, in a dark ring 10.9 mm wide."],
+   "unknown": ["length inside"],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["front.phones", "front.mic"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB type B socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.1, "c": "photo", "src": "K_LEFT+LEFT_D", "tol": 0.2, "how": "metal shell; the drawing has 12.0"},
+    "hgt": {"v": 10.75, "c": "photo", "src": "K_LEFT+LEFT_D", "tol": 0.25, "how": "metal shell; the drawing has 10.6"},
+    "recess": {"v": 0.6, "c": "photo", "src": "K_LEFT", "tol": 0.4, "how": "the shell lies a little inside the raised field"}
+   },
+   "dims": {
+    "opening_shell_w": {"v": 8.55, "c": "drw", "src": "LEFT_D", "tol": 0.3, "how": "F27.w"},
+    "opening_shell_h": {"v": 7.8, "c": "drw", "src": "LEFT_D", "tol": 0.3, "how": "F27.h"},
+    "tongue_w": {"v": 5.6, "c": "drw", "src": "LEFT_D", "tol": 0.3, "how": "F28.w"},
+    "tongue_h": {"v": 3.2, "c": "drw", "src": "LEFT_D", "tol": 0.3, "how": "F28.h"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [12.1, 10.75, 9], "at": [0, 0, -9], "r": 0.4},
+     {"xy": [[-4.27, 3.9], [4.27, 3.9], [4.27, -1.85], [2.2, -3.9], [-2.2, -3.9], [-4.27, -1.85]], "h": 10, "at": [0, 0.1, -8.6], "cut": true, "colour": "#1a1a1b"},
+     {"box": [5.6, 3.2, 7.6], "at": [0, 0, -8.6], "colour": "#2c2c2e"}
+    ],
+    "base": "front of its shell",
+    "c": "drw",
+    "src": "LEFT_D+K_LEFT",
+    "tol": 0.3
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "steel shell, black tongue",
+   "colour": "#a7a7a8",
+   "finish": "plated, plain",
+   "detail": ["The bare square front of the shell shows in the opening, with a black gap round it."],
+   "references": [
+    {
+     "source": "LEFT_D",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F26 to F29",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 7
+    },
+    {
+     "source": "K_LEFT",
+     "url": "https://cdn.korg.com/us/products/upload/c0b2801b1273cd2adb1f9251d4e1b488_pc.png",
+     "shows": "straight on",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    },
+    {
+     "source": "K_USB",
+     "url": "https://cdn.korg.com/us/products/upload/bc26e9210cc625320cabb45959f78ef9.jpg",
+     "shows": "with the plug in it",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    }
+   ],
+   "build": ["Shared USB-B socket, square shell front 12.1 x 10.75 mm, set 0.6 mm back."],
+   "standard_part": "usb-b-receptacle",
+   "used_for": ["left.usb"]
+  },
+  {
+   "id": "slide_switch",
+   "name": "Slide switch (startup mode, Input A Select)",
+   "kind": "switch",
+   "count": 2,
+   "size": {
+    "w": {"v": 7.02, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F90 and F31 of the left end: opening"},
+    "hgt": {"v": 4.2, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F90 and F31: opening"},
+    "protrude": {"v": 3.5, "c": "photo", "src": "K_RCA", "tol": 1, "how": "lever out of the sunk panel, scaled by the RCA barrels beside it"}
+   },
+   "dims": {
+    "lever_w": {"v": 3.38, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F91.w"},
+    "lever_h": {"v": 2.98, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F91.h"},
+    "throw": {"v": 2.1, "c": "drw", "src": "REAR_D", "tol": 0.4, "how": "from the drawn stop to the other end of the opening"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [7.0, 4.2, 0.4], "at": [0, 0, -2.4], "colour": "#0c0c0d"},
+     {"box": [3.4, 3.0, 5.7], "at": [1.05, 0, -2.2], "colour": "#1b1b1c"},
+     {"box": [0.25, 3.05, 0.3], "at": [-0.21, 0, 3.25], "cut": true, "colour": "#070708"},
+     {"box": [0.25, 3.05, 0.3], "at": [0.63, 0, 3.25], "cut": true, "colour": "#070708"},
+     {"box": [0.25, 3.05, 0.3], "at": [1.47, 0, 3.25], "cut": true, "colour": "#070708"},
+     {"box": [0.25, 3.05, 0.3], "at": [2.31, 0, 3.25], "cut": true, "colour": "#070708"}
+    ],
+    "base": "wall round the opening",
+    "c": "drw",
+    "src": "REAR_D+S_REAR",
+    "tol": 0.4
+   },
+   "look": {"type": "switch", "style": "slide", "shape": "slide", "position": 0},
+   "material": "black plastic",
+   "colour": "#1b1b1c",
+   "finish": "dull black, four fine ribs on the lever",
+   "detail": ["Two positions. The lever is as wide as half the opening."],
+   "motion": {"kind": "slide", "axis": "along the wall", "travel_mm": {"v": 2.1, "c": "drw", "src": "REAR_D", "tol": 0.4, "how": "free way of the lever in its opening"}},
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F90 to F95",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 6
+    },
+    {
+     "source": "LEFT_D",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F31 to F36",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 7
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/reverse/korg-kaoss-dj-reverse-xl.jpg",
+     "shows": "Input A Select at Line",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_LEFT",
+     "url": "https://cdn.korg.com/us/products/upload/c0b2801b1273cd2adb1f9251d4e1b488_pc.png",
+     "shows": "startup switch at Controller",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    },
+    {
+     "source": "K_RCA",
+     "url": "https://cdn.korg.com/us/products/upload/c4711f3b62f4b852c5b8215b1b2e87af.jpg",
+     "shows": "lever at an angle",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    }
+   ],
+   "build": ["Opening 7.0 x 4.2 mm, black inside.", "Lever 3.4 x 3.0 mm with four ribs."],
+   "unknown": ["how far the lever of the startup switch stands out"],
+   "used_for": ["rear.input_a_select", "left.startup_mode"]
+  },
+  {
+   "id": "mic_gain_knob",
+   "name": "Mic Gain knob",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.2, "c": "photo", "src": "S_REAR+B_IN", "tol": 0.2, "how": "over the knurl; the drawing has 6.5"},
+    "protrude": {"v": 6.0, "c": "photo", "src": "S_REAR+K_RCA", "tol": 1, "how": "out of the sunk panel, about as long as the RCA barrels"}
+   },
+   "dims": {
+    "hole_dia": {"v": 7.5, "c": "photo", "src": "S_REAR", "tol": 0.2, "how": "round hole in the panel round it: a black gap 0.65 mm wide"},
+    "face_dia": {"v": 5.2, "c": "photo", "src": "S_REAR", "tol": 0.15, "how": "flat grey face inside the bevel; the drawing has 5.5"},
+    "pointer_w": {"v": 0.6, "c": "photo", "src": "S_REAR+B_IN", "tol": 0.15, "how": "notch"},
+    "pointer_len": {"v": 1.45, "c": "photo", "src": "S_REAR+REAR_D+B_IN", "tol": 0.2, "how": "notch, from the edge of the face inward"},
+    "knurl_pitch_deg": {"v": 9.0, "c": "photo", "src": "B_IN", "tol": 1.5, "how": "about 40 fine teeth, counted on a third of the edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [7.5, 0.05], "colour": "#060607"},
+     {
+      "xy": [
+       [2.86, 0.0], [3.09, 0.243], [2.825, 0.447], [3.014, 0.724], [2.72, 0.884], [2.864, 1.186], [2.548, 1.298], [2.643, 1.62], [2.314, 1.681], [2.357, 2.013],
+       [2.022, 2.022], [2.013, 2.357], [1.681, 2.314], [1.62, 2.643], [1.298, 2.548], [1.186, 2.864], [0.884, 2.72], [0.724, 3.014], [0.447, 2.825], [0.243, 3.09],
+       [0.0, 2.86], [-0.243, 3.09], [-0.447, 2.825], [-0.724, 3.014], [-0.884, 2.72], [-1.186, 2.864], [-1.298, 2.548], [-1.62, 2.643], [-1.681, 2.314], [-2.013, 2.357],
+       [-2.022, 2.022], [-2.357, 2.013], [-2.314, 1.681], [-2.643, 1.62], [-2.548, 1.298], [-2.864, 1.186], [-2.72, 0.884], [-3.014, 0.724], [-2.825, 0.447], [-3.09, 0.243],
+       [-2.86, 0.0], [-3.09, -0.243], [-2.825, -0.447], [-3.014, -0.724], [-2.72, -0.884], [-2.864, -1.186], [-2.548, -1.298], [-2.643, -1.62], [-2.314, -1.681],
+       [-2.357, -2.013], [-2.022, -2.022], [-2.013, -2.357], [-1.681, -2.314], [-1.62, -2.643], [-1.298, -2.548], [-1.186, -2.864], [-0.884, -2.72], [-0.724, -3.014],
+       [-0.447, -2.825], [-0.243, -3.09], [-0.0, -2.86], [0.243, -3.09], [0.447, -2.825], [0.724, -3.014], [0.884, -2.72], [1.186, -2.864], [1.298, -2.548], [1.62, -2.643],
+       [1.681, -2.314], [2.013, -2.357], [2.022, -2.022], [2.357, -2.013], [2.314, -1.681], [2.643, -1.62], [2.548, -1.298], [2.864, -1.186], [2.72, -0.884], [3.014, -0.724],
+       [2.825, -0.447], [3.09, -0.243]
+      ],
+      "h": 6.0,
+      "within": {"rz": [[0, 0], [3.2, 0], [3.2, 5.4], [2.6, 6.0], [0, 6.0]]}
+     },
+     {"cyl": [5.1, 0.04], "at": [0, 0, 5.98], "colour": "#4a4a4c"},
+     {"box": [0.6, 1.5, 0.5], "at": [0, -1.9, 5.7], "cut": true, "colour": "#1c1c1d"}
+    ],
+    "base": "sunk rear panel",
+    "c": "photo",
+    "src": "S_REAR+B_IN",
+    "tol": 0.4
+   },
+   "look": {"type": "knob", "style": "smooth", "body_color": "#141415", "cap_color": "#4a4a4c"},
+   "material": "black plastic",
+   "colour": "#141415",
+   "finish": "satin black, fine knurl; grey textured face",
+   "detail": [
+    "Small shaft knob with a fine knurl and a bevel round its flat face, in a round hole that leaves a black gap.",
+    "Its pointer is a straight notch in the face, open to the edge."
+   ],
+   "motion": {"kind": "rotate", "axis": "out of the rear wall", "range_deg": {"v": 270.0, "c": "est", "src": null, "tol": 30, "how": "usual small potentiometer"}},
+   "references": [
+    {
+     "source": "B_IN",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2015/05/07_Korg_Kaoss_DJ_Details_Inputs-2048x1205.jpg",
+     "shows": "knurl, bevel and notch from close up",
+     "found_on": "https://www.bonedo.de/artikel/korg-kaoss-dj-test/"
+    },
+    {
+     "source": "REAR_D",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F96 to F99",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 6
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/reverse/korg-kaoss-dj-reverse-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "K_RCA",
+     "url": "https://cdn.korg.com/us/products/upload/c4711f3b62f4b852c5b8215b1b2e87af.jpg",
+     "shows": "from the side",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    }
+   ],
+   "build": ["Cylinder 6.2 mm wide with 40 fine teeth, front edge bevelled to a 5.2 mm face.", "Cut the notch 0.6 x 1.45 mm.", "Black hole 7.5 mm wide round it."],
+   "used_for": ["rear.mic_gain"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security lock slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.15, "c": "photo", "src": "S_REAR", "tol": 0.15, "how": "the drawing has 3.0"},
+    "hgt": {"v": 7.1, "c": "photo", "src": "S_REAR", "tol": 0.15, "how": "the drawing has 7.0"},
+    "recess": {"v": 4.0, "c": "est", "src": null, "tol": 1.5, "how": "usual depth of the standard slot"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.0, "c": "drw", "src": "REAR_D", "tol": 0.3, "how": "F121.r"},
+    "groove_w": {"v": 4.3, "c": "photo", "src": "S_REAR", "tol": 0.3, "how": "shallow groove from the slot up to the seam"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [3.1, 7.05, 0.2], "at": [0, 0, -4], "r": 1.0, "colour": "#060607"}],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "S_REAR",
+    "tol": 0.2
+   },
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the case",
+   "colour": "#060607",
+   "finish": "dark",
+   "references": [
+    {
+     "source": "REAR_D",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "F121",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 6
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://m.cdn.sera.to/v3/hardware/korg/kaoss-dj/gallery/reverse/korg-kaoss-dj-reverse-xl.jpg",
+     "shows": "straight on",
+     "found_on": "https://serato.com/dj/hardware/korg-kaoss-dj"
+    },
+    {
+     "source": "FUNC",
+     "url": "https://cdn.korg.com/us/support/download/files/3712d559e956c0edb50a9c9e8b1e1d4e.pdf",
+     "shows": "not named there; the drawing on p.6 of the owner's manual shows it",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2020/",
+     "pdf_page": 2
+    }
+   ],
+   "build": ["Rounded slot through the rear wall, upright."],
+   "standard_part": "kensington-slot",
+   "used_for": ["rear.lock"]
+  },
+  {
+   "id": "usb_cable",
+   "name": "USB cable (supplied)",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.0, "c": "photo", "src": "K_HERO", "tol": 0.8, "how": "plug body"},
+    "hgt": {"v": 9.2, "c": "photo", "src": "K_HERO", "tol": 0.8, "how": "plug body"},
+    "protrude": {"v": 30.0, "c": "photo", "src": "K_HERO", "tol": 1.5, "how": "plug body outside the socket"}
+   },
+   "dims": {
+    "relief_dia": {"v": 7.0, "c": "photo", "src": "K_HERO", "tol": 0.8, "how": "ribbed strain relief"},
+    "relief_len": {"v": 10.0, "c": "photo", "src": "K_HERO", "tol": 1, "how": "ribbed strain relief"},
+    "cable_dia": {"v": 3.5, "c": "photo", "src": "K_HERO", "tol": 0.5, "how": "cable"},
+    "step_at": {"v": 22.0, "c": "photo", "src": "K_HERO", "tol": 1.5, "how": "the body gets 1.3 mm narrower here"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [12.0, 9.2, 23], "r": 1.0, "colour": "#1d1d1f"},
+     {"box": [10.7, 8.4, 7.2], "at": [0, 0, 22.8], "r": 1.0, "colour": "#1d1d1f"},
+     {"cyl": [7.0, 2.0], "at": [0, 0, 30], "colour": "#1d1d1f"},
+     {"cyl": [5.6, 9.5], "at": [0, 0, 30], "colour": "#1a1a1c"},
+     {"cyl": [7.0, 2.0], "at": [0, 0, 33.2], "colour": "#1d1d1f"},
+     {"cyl": [7.0, 2.6], "at": [0, 0, 37.2], "colour": "#1d1d1f"},
+     {"cyl": [3.5, 40], "at": [0, 0, 39], "colour": "#18181a"},
+     {"box": [8.4, 7.7, 9], "at": [0, 0, -9], "colour": "#a7a7a8", "metal": true}
+    ],
+    "base": "front of the socket",
+    "c": "photo",
+    "src": "K_HERO",
+    "tol": 1
+   },
+   "look": {"type": "label"},
+   "material": "black PVC",
+   "colour": "#1d1d1f",
+   "finish": "matt, raised USB sign in a sunk panel on top",
+   "detail": ["Type B plug at this end, type A at the other (est)."],
+   "references": [
+    {
+     "source": "K_HERO",
+     "url": "https://cdn.korg.com/us/products/upload/4ab73b131ed578a0a4c5f2c19c95af1c.jpg",
+     "shows": "plugged in",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/"
+    },
+    {
+     "source": "K_USB",
+     "url": "https://cdn.korg.com/us/products/upload/bc26e9210cc625320cabb45959f78ef9.jpg",
+     "shows": "plug from close up",
+     "found_on": "https://www.korg.com/us/products/dj/kaoss_dj/features.php"
+    },
+    {
+     "source": "SPEC_M",
+     "url": "https://cdn.korg.com/us/support/download/files/cae87b19e06b1b250fff42e3814de9aa.pdf",
+     "shows": "listed as included",
+     "found_on": "https://www.korg.com/us/support/download/manual/0/439/2019/",
+     "pdf_page": 11
+    }
+   ],
+   "build": ["Plug body with a step, three-ring strain relief, round cable."],
+   "unknown": ["length of the cable", "the other plug"],
+   "used_for": ["left.usb_cable"]
+  }
+ ]
+}

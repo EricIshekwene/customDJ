@@ -1,0 +1,897 @@
+{
+ "schema_version": "1.2",
+ "id": "mwm-phase",
+ "generated": "2026-12-31",
+ "identity": {
+  "brand": "MWM",
+  "model": "Phase (Phase Essential, Phase Ultimate)",
+  "maker": "MWM (Music World Media), Paris; assembled in China",
+  "category": "wireless DVS receiver with remotes (controller accessory)",
+  "decks": 2,
+  "mixer_channels": 0,
+  "year_released": {"v": 2019.0, "c": "3p", "src": "BON", "how": "sold since 2019"},
+  "status": "current",
+  "colours": ["dark blue-grey aluminium with black plastic"]
+ },
+ "coordinate_system": {
+  "units": "mm",
+  "top": "origin at the rear-left corner of the top face seen from above; x right, y toward the player",
+  "heights": "h is above the top face; z is above the desk",
+  "front": "x as on the top, z up from the desk",
+  "rear": "x as on the top (x_rear_view counts from the viewer's left)",
+  "ends": "y as on the top, z up from the desk"
+ },
+ "confidence_tags": {
+  "pub": "stated by the maker",
+  "drw": "measured on the maker's to-scale vector drawing",
+  "3p": "stated by a third party",
+  "photo": "measured on a photo or render scaled by a published size",
+  "est": "estimate",
+  "mem": "not checked"
+ },
+ "body": {
+  "published": {
+   "width_mm": {"v": 77.0, "c": "3p", "src": "BON", "how": "size in the test: 25 x 124 x 77 mm"},
+   "depth_mm": {"v": 124.0, "c": "pub", "src": "STORE", "how": "12.4 cm"},
+   "height_mm": {"v": 25.0, "c": "3p", "src": "BON", "how": "size in the test"},
+   "weight_kg": {"v": 0.22, "c": "pub", "src": "STORE", "how": "223 g"}
+  },
+  "measured": {
+   "top_face_width_mm": {"v": 77.06, "c": "photo", "src": "TOP", "tol": 0.3, "how": "widest place of the sleeve, joint solution of five photos"},
+   "top_face_depth_mm": {"v": 124.13, "c": "photo", "src": "TOP", "tol": 0.3, "how": "length of the sleeve, joint solution of five photos"},
+   "top_face_above_desk_mm": {"v": 25.4, "c": "photo", "src": "TOP", "tol": 0.25, "how": "top of the sleeve above the desk"}
+  },
+  "silhouette_top": {"shape": "rounded_rect", "corner_radius_mm": {"v": 0.3, "c": "photo", "src": "TOP", "tol": 0.2, "how": "cut ends of the sheet, seen from above"}},
+  "feet": {
+   "height_mm": {"v": 0.4, "c": "photo", "src": "SIDE", "tol": 0.2, "how": "rubber pads below the edge of the sleeve"},
+   "count": 2,
+   "dia_mm": null,
+   "centres_mm": null,
+   "note": "two rubber pads, one under each band of the sleeve"
+  },
+  "engine": {"body_color": "#1a1a1b", "face_color": "#1c1c1d", "top_color": "#1c1c1d", "legend_color": "#e9e9ec", "top_roughness": 0.55, "top_metalness": 0.0}
+ },
+ "materials": [
+  {"part": "sleeve", "material": "aluminium (est)", "finish": "bead-blasted, anodised", "color": "#4b4c54", "src": "USEDR"},
+  {"part": "body", "material": "plastic", "finish": "fine matt grain", "color": "#1a1a1b", "src": "BON"}
+ ],
+ "specs": {
+  "power": "USB type B, 5 V",
+  "weight_receiver_kg": {"v": 0.22, "c": "pub", "src": "STORE"},
+  "weight_remote_kg": {"v": 0.02, "c": "pub", "src": "STORE"},
+  "radio": "2.4 GHz",
+  "battery_life_h": {"v": 10.0, "c": "pub", "src": "STORE"},
+  "battery": "lithium-ion in each remote"
+ },
+ "io": [{"panel": "rear", "what": "USB type B", "count": 1}, {"panel": "rear", "what": "RCA line output, stereo pair", "count": 2}],
+ "top_panel": {
+  "size_mm": [77.06, 124.13],
+  "controls": [
+   {
+    "id": "receiver.key_a",
+    "part": "key",
+    "section": "receiver",
+    "surface": "top",
+    "type": "button",
+    "name": "Setup A",
+    "x": 17.48,
+    "y": 31.27,
+    "w": 19.1,
+    "d": 10.03,
+    "h": 3.37,
+    "style": "setup",
+    "light": "#5a7dff",
+    "z_base": 21.77,
+    "label": "A",
+    "manual_ref": "A & B setup buttons",
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.5},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.15, "size": 0.15, "h": 0.3}},
+    "src": "MS1"
+   },
+   {
+    "id": "dock_a.pin_1",
+    "part": "pin",
+    "section": "dock_a",
+    "surface": "top",
+    "type": "terminal",
+    "name": "Dock A pin 1",
+    "x": 9.36,
+    "y": 57.97,
+    "dia": 1.1,
+    "h": 1.3,
+    "style": "pogo_pin",
+    "z_base": 15.4,
+    "profile_rz": [[0, 0], [0.55, 0], [0.55, 0.45], [0.42, 0.55], [0.38, 1.05], [0.2, 1.25], [0, 1.3]],
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.9},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.12, "size": 0.2, "h": 0.3}},
+    "src": "B06"
+   },
+   {
+    "id": "dock_a.pin_2",
+    "part": "pin",
+    "section": "dock_a",
+    "surface": "top",
+    "type": "terminal",
+    "name": "Dock A pin 2",
+    "x": 11.68,
+    "y": 56.28,
+    "dia": 1.1,
+    "h": 1.3,
+    "style": "pogo_pin",
+    "z_base": 15.4,
+    "profile_rz": [[0, 0], [0.55, 0], [0.55, 0.45], [0.42, 0.55], [0.38, 1.05], [0.2, 1.25], [0, 1.3]],
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.9},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.12, "size": 0.2, "h": 0.3}},
+    "src": "B06"
+   },
+   {
+    "id": "dock_a.pin_3",
+    "part": "pin",
+    "section": "dock_a",
+    "surface": "top",
+    "type": "terminal",
+    "name": "Dock A pin 3",
+    "x": 14.44,
+    "y": 55.42,
+    "dia": 1.1,
+    "h": 1.3,
+    "style": "pogo_pin",
+    "z_base": 15.4,
+    "profile_rz": [[0, 0], [0.55, 0], [0.55, 0.45], [0.42, 0.55], [0.38, 1.05], [0.2, 1.25], [0, 1.3]],
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.9},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.12, "size": 0.2, "h": 0.3}},
+    "src": "B06"
+   },
+   {
+    "id": "dock_a.pin_4",
+    "part": "pin",
+    "section": "dock_a",
+    "surface": "top",
+    "type": "terminal",
+    "name": "Dock A pin 4",
+    "x": 17.3,
+    "y": 55.41,
+    "dia": 1.1,
+    "h": 1.3,
+    "style": "pogo_pin",
+    "z_base": 15.4,
+    "profile_rz": [[0, 0], [0.55, 0], [0.55, 0.45], [0.42, 0.55], [0.38, 1.05], [0.2, 1.25], [0, 1.3]],
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.9},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.12, "size": 0.2, "h": 0.3}},
+    "src": "B06"
+   },
+   {
+    "id": "dock_a.pin_5",
+    "part": "pin",
+    "section": "dock_a",
+    "surface": "top",
+    "type": "terminal",
+    "name": "Dock A pin 5",
+    "x": 20.03,
+    "y": 56.26,
+    "dia": 1.1,
+    "h": 1.3,
+    "style": "pogo_pin",
+    "z_base": 15.4,
+    "profile_rz": [[0, 0], [0.55, 0], [0.55, 0.45], [0.42, 0.55], [0.38, 1.05], [0.2, 1.25], [0, 1.3]],
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.9},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.12, "size": 0.2, "h": 0.3}},
+    "src": "B06"
+   },
+   {
+    "id": "dock_a.pin_6",
+    "part": "pin",
+    "section": "dock_a",
+    "surface": "top",
+    "type": "terminal",
+    "name": "Dock A pin 6",
+    "x": 22.34,
+    "y": 57.95,
+    "dia": 1.1,
+    "h": 1.3,
+    "style": "pogo_pin",
+    "z_base": 15.4,
+    "profile_rz": [[0, 0], [0.55, 0], [0.55, 0.45], [0.42, 0.55], [0.38, 1.05], [0.2, 1.25], [0, 1.3]],
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.9},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.12, "size": 0.2, "h": 0.3}},
+    "src": "B06"
+   },
+   {
+    "id": "dock_a.level_1",
+    "part": "level_dot",
+    "section": "dock_a",
+    "surface": "top",
+    "type": "led",
+    "name": "Battery level A 1",
+    "x": 11.9,
+    "y": 112.03,
+    "dia": 0.55,
+    "h": 0.05,
+    "style": "dot",
+    "z_base": 23.27,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.1, "size": 0.15, "h": 0.05}},
+    "src": "MS1"
+   },
+   {
+    "id": "dock_a.level_2",
+    "part": "level_dot",
+    "section": "dock_a",
+    "surface": "top",
+    "type": "led",
+    "name": "Battery level A 2",
+    "x": 13.9,
+    "y": 112.03,
+    "dia": 0.55,
+    "h": 0.05,
+    "style": "dot",
+    "z_base": 23.27,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.1, "size": 0.15, "h": 0.05}},
+    "src": "MS1"
+   },
+   {
+    "id": "dock_a.level_3",
+    "part": "level_dot",
+    "section": "dock_a",
+    "surface": "top",
+    "type": "led",
+    "name": "Battery level A 3",
+    "x": 15.91,
+    "y": 112.03,
+    "dia": 0.55,
+    "h": 0.05,
+    "style": "dot",
+    "z_base": 23.27,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.1, "size": 0.15, "h": 0.05}},
+    "src": "MS1"
+   },
+   {
+    "id": "dock_a.level_4",
+    "part": "level_dot",
+    "section": "dock_a",
+    "surface": "top",
+    "type": "led",
+    "name": "Battery level A 4",
+    "x": 17.92,
+    "y": 112.03,
+    "dia": 0.55,
+    "h": 0.05,
+    "style": "dot",
+    "z_base": 23.27,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.1, "size": 0.15, "h": 0.05}},
+    "src": "MS1"
+   },
+   {
+    "id": "dock_a.level_5",
+    "part": "level_dot",
+    "section": "dock_a",
+    "surface": "top",
+    "type": "led",
+    "name": "Battery level A 5",
+    "x": 19.92,
+    "y": 112.03,
+    "dia": 0.55,
+    "h": 0.05,
+    "style": "dot",
+    "z_base": 23.27,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.1, "size": 0.15, "h": 0.05}},
+    "src": "MS1"
+   },
+   {
+    "id": "receiver.key_b",
+    "part": "key",
+    "section": "receiver",
+    "surface": "top",
+    "type": "button",
+    "name": "Setup B",
+    "x": 59.58,
+    "y": 31.27,
+    "w": 19.1,
+    "d": 10.03,
+    "h": 3.37,
+    "style": "setup",
+    "light": "#5a7dff",
+    "z_base": 21.77,
+    "label": "B",
+    "manual_ref": "A & B setup buttons",
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.5},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.15, "size": 0.15, "h": 0.3}},
+    "src": "MS1"
+   },
+   {
+    "id": "dock_b.pin_1",
+    "part": "pin",
+    "section": "dock_b",
+    "surface": "top",
+    "type": "terminal",
+    "name": "Dock B pin 1",
+    "x": 54.72,
+    "y": 57.95,
+    "dia": 1.1,
+    "h": 1.3,
+    "style": "pogo_pin",
+    "z_base": 15.4,
+    "profile_rz": [[0, 0], [0.55, 0], [0.55, 0.45], [0.42, 0.55], [0.38, 1.05], [0.2, 1.25], [0, 1.3]],
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.9},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.12, "size": 0.2, "h": 0.3}},
+    "src": "B06"
+   },
+   {
+    "id": "dock_b.pin_2",
+    "part": "pin",
+    "section": "dock_b",
+    "surface": "top",
+    "type": "terminal",
+    "name": "Dock B pin 2",
+    "x": 57.03,
+    "y": 56.26,
+    "dia": 1.1,
+    "h": 1.3,
+    "style": "pogo_pin",
+    "z_base": 15.4,
+    "profile_rz": [[0, 0], [0.55, 0], [0.55, 0.45], [0.42, 0.55], [0.38, 1.05], [0.2, 1.25], [0, 1.3]],
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.9},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.12, "size": 0.2, "h": 0.3}},
+    "src": "B06"
+   },
+   {
+    "id": "dock_b.pin_3",
+    "part": "pin",
+    "section": "dock_b",
+    "surface": "top",
+    "type": "terminal",
+    "name": "Dock B pin 3",
+    "x": 59.76,
+    "y": 55.41,
+    "dia": 1.1,
+    "h": 1.3,
+    "style": "pogo_pin",
+    "z_base": 15.4,
+    "profile_rz": [[0, 0], [0.55, 0], [0.55, 0.45], [0.42, 0.55], [0.38, 1.05], [0.2, 1.25], [0, 1.3]],
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.9},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.12, "size": 0.2, "h": 0.3}},
+    "src": "B06"
+   },
+   {
+    "id": "dock_b.pin_4",
+    "part": "pin",
+    "section": "dock_b",
+    "surface": "top",
+    "type": "terminal",
+    "name": "Dock B pin 4",
+    "x": 62.62,
+    "y": 55.42,
+    "dia": 1.1,
+    "h": 1.3,
+    "style": "pogo_pin",
+    "z_base": 15.4,
+    "profile_rz": [[0, 0], [0.55, 0], [0.55, 0.45], [0.42, 0.55], [0.38, 1.05], [0.2, 1.25], [0, 1.3]],
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.9},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.12, "size": 0.2, "h": 0.3}},
+    "src": "B06"
+   },
+   {
+    "id": "dock_b.pin_5",
+    "part": "pin",
+    "section": "dock_b",
+    "surface": "top",
+    "type": "terminal",
+    "name": "Dock B pin 5",
+    "x": 65.38,
+    "y": 56.28,
+    "dia": 1.1,
+    "h": 1.3,
+    "style": "pogo_pin",
+    "z_base": 15.4,
+    "profile_rz": [[0, 0], [0.55, 0], [0.55, 0.45], [0.42, 0.55], [0.38, 1.05], [0.2, 1.25], [0, 1.3]],
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.9},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.12, "size": 0.2, "h": 0.3}},
+    "src": "B06"
+   },
+   {
+    "id": "dock_b.pin_6",
+    "part": "pin",
+    "section": "dock_b",
+    "surface": "top",
+    "type": "terminal",
+    "name": "Dock B pin 6",
+    "x": 67.7,
+    "y": 57.97,
+    "dia": 1.1,
+    "h": 1.3,
+    "style": "pogo_pin",
+    "z_base": 15.4,
+    "profile_rz": [[0, 0], [0.55, 0], [0.55, 0.45], [0.42, 0.55], [0.38, 1.05], [0.2, 1.25], [0, 1.3]],
+    "motion": {"kind": "press", "axis": "z", "travel_mm": 0.9},
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.12, "size": 0.2, "h": 0.3}},
+    "src": "B06"
+   },
+   {
+    "id": "dock_b.level_1",
+    "part": "level_dot",
+    "section": "dock_b",
+    "surface": "top",
+    "type": "led",
+    "name": "Battery level B 1",
+    "x": 57.14,
+    "y": 112.03,
+    "dia": 0.55,
+    "h": 0.05,
+    "style": "dot",
+    "z_base": 23.27,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.1, "size": 0.15, "h": 0.05}},
+    "src": "MS1"
+   },
+   {
+    "id": "dock_b.level_2",
+    "part": "level_dot",
+    "section": "dock_b",
+    "surface": "top",
+    "type": "led",
+    "name": "Battery level B 2",
+    "x": 59.14,
+    "y": 112.03,
+    "dia": 0.55,
+    "h": 0.05,
+    "style": "dot",
+    "z_base": 23.27,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.1, "size": 0.15, "h": 0.05}},
+    "src": "MS1"
+   },
+   {
+    "id": "dock_b.level_3",
+    "part": "level_dot",
+    "section": "dock_b",
+    "surface": "top",
+    "type": "led",
+    "name": "Battery level B 3",
+    "x": 61.15,
+    "y": 112.03,
+    "dia": 0.55,
+    "h": 0.05,
+    "style": "dot",
+    "z_base": 23.27,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.1, "size": 0.15, "h": 0.05}},
+    "src": "MS1"
+   },
+   {
+    "id": "dock_b.level_4",
+    "part": "level_dot",
+    "section": "dock_b",
+    "surface": "top",
+    "type": "led",
+    "name": "Battery level B 4",
+    "x": 63.16,
+    "y": 112.03,
+    "dia": 0.55,
+    "h": 0.05,
+    "style": "dot",
+    "z_base": 23.27,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.1, "size": 0.15, "h": 0.05}},
+    "src": "MS1"
+   },
+   {
+    "id": "dock_b.level_5",
+    "part": "level_dot",
+    "section": "dock_b",
+    "surface": "top",
+    "type": "led",
+    "name": "Battery level B 5",
+    "x": 65.16,
+    "y": 112.03,
+    "dia": 0.55,
+    "h": 0.05,
+    "style": "dot",
+    "z_base": 23.27,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.1, "size": 0.15, "h": 0.05}},
+    "src": "MS1"
+   },
+   {
+    "id": "remote_a.bar",
+    "part": "remote_bar",
+    "section": "dock_a",
+    "surface": "top",
+    "type": "led",
+    "name": "Light bar of the remote on dock A",
+    "x": 16.3,
+    "y": 88.95,
+    "w": 1.2,
+    "d": 25.5,
+    "h": 0.3,
+    "style": "bar",
+    "z_base": 23.14,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.15, "size": 0.1, "h": 0.2}},
+    "src": "TOP"
+   },
+   {
+    "id": "remote_b.bar",
+    "part": "remote_bar",
+    "section": "dock_b",
+    "surface": "top",
+    "type": "led",
+    "name": "Light bar of the remote on dock B",
+    "x": 60.76,
+    "y": 88.95,
+    "w": 1.2,
+    "d": 25.5,
+    "h": 0.3,
+    "style": "bar",
+    "z_base": 23.14,
+    "conf": {"pos": "photo", "size": "photo", "h": "est", "tol_mm": {"pos": 0.15, "size": 0.1, "h": 0.2}},
+    "src": "TOP"
+   }
+  ],
+  "panels_and_prints": [
+   {
+    "kind": "brand_mark",
+    "rect": [21.91, 3.5, 53.91, 12.5],
+    "what": "PHASE name on the left half of the rear band",
+    "note": "leave blank: never draw a maker logo",
+    "src": "B06",
+    "level": 0.01
+   }
+  ]
+ },
+ "rear_panel": {
+  "controls": [
+   {
+    "id": "rear.usb",
+    "part": "usb_b",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "USB port",
+    "x": 65.56,
+    "z": 11.51,
+    "x_rear_view": 11.5,
+    "w": 12.0,
+    "hgt": 10.9,
+    "protrude": 0.1,
+    "style": "usb_b",
+    "face_y": 2.92,
+    "manual_ref": "USB port",
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.15, "size": 0.15, "h": 0.3}},
+    "src": "REARR"
+   },
+   {
+    "id": "rear.out_a_r",
+    "part": "rca_red",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "Output A right",
+    "x": 10.19,
+    "z": 10.4,
+    "x_rear_view": 66.87,
+    "dia": 8.3,
+    "protrude": 0.2,
+    "style": "rca_red",
+    "face_y": 2.92,
+    "manual_ref": "A & B output channels",
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.1, "size": 0.15, "h": 0.4}},
+    "src": "REARR"
+   },
+   {
+    "id": "rear.out_a_l",
+    "part": "rca_white",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "Output A left",
+    "x": 23.56,
+    "z": 10.4,
+    "x_rear_view": 53.5,
+    "dia": 8.3,
+    "protrude": 0.2,
+    "style": "rca_white",
+    "face_y": 2.92,
+    "manual_ref": "A & B output channels",
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.1, "size": 0.15, "h": 0.4}},
+    "src": "REARR"
+   },
+   {
+    "id": "rear.out_b_r",
+    "part": "rca_red",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "Output B right",
+    "x": 36.92,
+    "z": 10.4,
+    "x_rear_view": 40.14,
+    "dia": 8.3,
+    "protrude": 0.2,
+    "style": "rca_red",
+    "face_y": 2.92,
+    "manual_ref": "A & B output channels",
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.1, "size": 0.15, "h": 0.4}},
+    "src": "REARR"
+   },
+   {
+    "id": "rear.out_b_l",
+    "part": "rca_white",
+    "section": "rear",
+    "surface": "rear",
+    "type": "socket",
+    "name": "Output B left",
+    "x": 50.29,
+    "z": 10.4,
+    "x_rear_view": 26.77,
+    "dia": 8.3,
+    "protrude": 0.2,
+    "style": "rca_white",
+    "face_y": 2.92,
+    "manual_ref": "A & B output channels",
+    "conf": {"pos": "photo", "size": "photo", "h": "photo", "tol_mm": {"pos": 0.1, "size": 0.15, "h": 0.4}},
+    "src": "REARR"
+   }
+  ],
+  "prints": [
+   {"kind": "printed_text", "text": "B", "rect": [42.54, 18.35, 44.57, 20.68], "size_mm": 2.33, "text_size": 3.25, "src": "REARR", "color": "#e9e9ec"},
+   {"kind": "printed_text", "text": "A", "rect": [15.91, 18.35, 18.08, 20.68], "size_mm": 2.33, "text_size": 3.25, "src": "REARR", "color": "#e9e9ec"},
+   {"kind": "printed_path", "rect": null, "src": "REARR", "points": [[50.3, 16.23], [50.3, 19.27], [47.98, 19.27]], "line_mm": 0.45, "color": "#e9e9ec"},
+   {"kind": "printed_path", "rect": null, "src": "REARR", "points": [[36.86, 16.23], [36.86, 19.27], [39.13, 19.27]], "line_mm": 0.45, "color": "#e9e9ec"},
+   {"kind": "printed_path", "rect": null, "src": "REARR", "points": [[23.67, 16.23], [23.67, 19.27], [21.39, 19.27]], "line_mm": 0.45, "color": "#e9e9ec"},
+   {"kind": "printed_path", "rect": null, "src": "REARR", "points": [[10.28, 16.23], [10.28, 19.27], [12.6, 19.27]], "line_mm": 0.45, "color": "#e9e9ec"},
+   {"kind": "printed_icon", "rect": [67.25, 18.7, 70.17, 20.33], "src": "REARR", "icon": "lightning bolt: power LED, lights up", "color": "#e9e9ec"},
+   {"kind": "printed_icon", "rect": [61.07, 18.4, 64.23, 20.78], "src": "REARR", "icon": "two linked rings: status LEDs, light up", "color": "#e9e9ec"}
+  ]
+ },
+ "checks": [
+  {"what": "receiver, depth", "measured": 124.13, "published": 124.0, "off_pct": 0.1, "ok": true, "src": "STORE"},
+  {"what": "receiver, width", "measured": 77.06, "published": 77.0, "off_pct": 0.08, "ok": true, "src": "BON"},
+  {"what": "receiver, height", "measured": 25.4, "published": 25.0, "off_pct": 1.6, "ok": true, "src": "BON"},
+  {"what": "remote, length", "measured": 66.72, "published": 66.0, "off_pct": 1.09, "ok": true, "src": "STORE"}
+ ],
+ "models_3d": {"exact": null, "note": "not used: every shape is built from the measurements"},
+ "reference_files": [
+  {
+   "key": "STORE",
+   "url": "https://store.phasedj.com/products/phase-essential",
+   "title": "Maker's store: Phase Essential, sizes, weights, what is in the box",
+   "kind": "page"
+  },
+  {
+   "key": "MAN",
+   "url": "https://cdn.prod.website-files.com/65ae353d22fc588c41e94b9c/66f2c8ed8e43d7c64911ae57_Phase%20User%20Manual%20EN%20-%20official%20version.pdf",
+   "title": "Phase User Manual (EN) p.4: names of the pieces, box content",
+   "kind": "manual",
+   "pdf_page": 4
+  },
+  {
+   "key": "BON",
+   "url": "https://www.bonedo.de/artikel/mwm-phase-essential-und-phase-ultimate-test/",
+   "title": "bonedo.de test of Phase Essential and Phase Ultimate: sizes, material, versions",
+   "kind": "page"
+  },
+  {
+   "key": "SUP_RATTLE",
+   "url": "https://support.phasedj.com/support/solutions/articles/201000076772-phase-essential-receiver-rattling-sound-what-it-i",
+   "title": "Maker's support: metal weight plate glued inside the receiver",
+   "kind": "page"
+  },
+  {
+   "key": "SUP_PINS",
+   "url": "https://support.phasedj.com/support/solutions/articles/201000077488-damaged-or-stuck-pins-on-phase-essential-remote-o",
+   "title": "Maker's support: 6 spring pins in each dock, 6 contacts on each remote",
+   "kind": "page"
+  },
+  {"key": "FCC", "url": "https://fccid.io/2ARK6-M0501", "title": "FCC filing 2ARK6-M0501 (receiver); the site turns our tool away", "kind": "page"},
+  {
+   "key": "TOP",
+   "url": "https://m.cdn.sera.to/v3/hardware/mwm/phase/gallery/essential-top-down-flat/phase-essential-top-down-flat-xl.jpg",
+   "title": "Receiver with docked remotes from straight above (real photo)",
+   "kind": "photo"
+  },
+  {
+   "key": "B06",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/06/06_MWM_Phase_DVS_Ultimate.jpg",
+   "title": "Receiver with empty docks from the front left (real photo)",
+   "kind": "photo"
+  },
+  {
+   "key": "B00",
+   "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/06/00_MWM_Phase-Ultimate_Essential_DVS_Test.jpg",
+   "title": "Receiver from the rear with four remotes, Phase Ultimate (real photo)",
+   "kind": "photo"
+  },
+  {
+   "key": "B09",
+   "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/06/MWM_Phase-Essential_09-2048x1205.jpg",
+   "title": "Receiver with docked remotes from the front (real photo)",
+   "kind": "photo"
+  },
+  {
+   "key": "B08",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/06/08_MWM_Phase_DVS_Ultimate.jpg",
+   "title": "Receiver standing on its side, remotes stacked beside it (real photo)",
+   "kind": "photo"
+  },
+  {"key": "SIDE", "url": "https://www.energyson.fr/203975/phase-dj-essential.jpg", "title": "Studio photo, left side straight on (under a clear lid)", "kind": "photo"},
+  {"key": "REAR", "url": "https://www.energyson.fr/203976/phase-dj-essential.jpg", "title": "Studio photo, rear straight on (under a clear lid)", "kind": "photo"},
+  {"key": "FRONT", "url": "https://www.energyson.fr/203974/phase-dj-essential.jpg", "title": "Studio photo, front straight on (under a clear lid)", "kind": "photo"},
+  {
+   "key": "UNDER",
+   "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201452/2026_12_03_15_59_55.jpg",
+   "title": "Used unit from straight below (Hard Off)",
+   "kind": "photo"
+  },
+  {
+   "key": "USEDL",
+   "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201452/2026_12_03_16_00_06.jpg",
+   "title": "Used unit: left side and front end (Hard Off)",
+   "kind": "photo"
+  },
+  {
+   "key": "USEDR",
+   "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201452/2026_12_03_16_00_18.jpg",
+   "title": "Used unit: right side and rear with the sockets (Hard Off)",
+   "kind": "photo"
+  },
+  {
+   "key": "USEDT",
+   "url": "https://p1-d9ebd2ee.imageflux.jp/c!/w=1280,h=1280,a=0,u=1,q=75/201452/2026_12_03_15_59_43.jpg",
+   "title": "Used unit from above (Hard Off)",
+   "kind": "photo"
+  },
+  {
+   "key": "MS1",
+   "url": "https://images.musicstore.de/images/1600/phase-essential_1_DJE0006899-000.jpg",
+   "title": "Maker render: receiver with empty docks and two remotes from straight above",
+   "kind": "photo"
+  },
+  {
+   "key": "MS6",
+   "url": "https://images.musicstore.de/images/1600/phase-essential_6_DJE0006899-000.jpg",
+   "title": "Maker render: receiver with docked remotes from straight above",
+   "kind": "photo"
+  },
+  {
+   "key": "HERO",
+   "url": "https://images.musicstore.de/images/1600/phase-essential_5_DJE0006899-000.jpg",
+   "title": "Maker render: receiver at an angle, remote B lifted out of its dock",
+   "kind": "photo"
+  },
+  {
+   "key": "REARR",
+   "url": "https://m.cdn.sera.to/v3/hardware/mwm/phase/gallery/reciever-reverse/phase-reciever-reverse-xl.jpg",
+   "title": "Maker render: rear straight on",
+   "kind": "photo"
+  },
+  {
+   "key": "DJK",
+   "url": "https://www.djkit.com/cdn/shop/files/phase-dvs-essential.jpg?v=1749495528",
+   "title": "Maker render, 2,018 px: receiver with empty docks and two remotes from straight above",
+   "kind": "photo"
+  },
+  {
+   "key": "RTOP",
+   "url": "https://m.cdn.sera.to/v3/hardware/mwm/phase/gallery/remote-top-down-flat/phase-remote-top-down-flat-xl.jpg",
+   "title": "Maker render: remote from straight above",
+   "kind": "photo"
+  },
+  {
+   "key": "RBOT",
+   "url": "https://m.cdn.sera.to/v3/hardware/mwm/phase/gallery/remote-reverse/phase-remote-reverse-xl.jpg",
+   "title": "Maker render: remote from straight below",
+   "kind": "photo"
+  },
+  {
+   "key": "B11",
+   "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/06/MWM_Phase-Essential_11-2048x1205.jpg",
+   "title": "Two remotes from above at an angle (real photo)",
+   "kind": "photo"
+  },
+  {
+   "key": "B12",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/06/MWM_Phase-Essential_12-2048x1204.jpg",
+   "title": "Two remotes, undersides with contacts and label (real photo)",
+   "kind": "photo"
+  },
+  {
+   "key": "B22",
+   "url": "https://storage.googleapis.com/th-bonedo-images/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/06/MWM_Phase-Essential_22-2048x1205.jpg",
+   "title": "Remote on a record over the spindle, light bar lit (real photo)",
+   "kind": "photo"
+  },
+  {
+   "key": "R5T",
+   "url": "https://cdn.shopify.com/s/files/1/0054/9466/9382/products/1643203859_IMG_1684822.jpg?v=1675449392",
+   "title": "Real remote from straight above (shop photo)",
+   "kind": "photo"
+  },
+  {
+   "key": "R5B",
+   "url": "https://cdn.shopify.com/s/files/1/0054/9466/9382/products/1643203859_IMG_1684823.jpg?v=1675449393",
+   "title": "Real remote from straight below (shop photo)",
+   "kind": "photo"
+  },
+  {
+   "key": "STK",
+   "url": "https://store.phasedj.com/cdn/shop/files/pack4_1cc5bd51-0e51-4e00-9dea-543c769e2bfc.png?v=1781618087",
+   "title": "Maker picture: the four magnetic stickers from above",
+   "kind": "photo"
+  },
+  {
+   "key": "STKREC",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/06/MWM_Phase-Essential_24.jpg",
+   "title": "Magnetic sticker on a record, backing half pulled off (real photo)",
+   "kind": "photo"
+  },
+  {
+   "key": "STKSLIP",
+   "url": "https://www.energyson.fr/173503/phase-stickers.jpg",
+   "title": "Magnetic sticker on a slipmat over the spindle, remote above it (real photo)",
+   "kind": "photo"
+  },
+  {
+   "key": "CAB",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/06/MWM_Phase-Essential_08-2048x1205.jpg",
+   "title": "RCA cables and USB cable out of the box (real photo)",
+   "kind": "photo"
+  },
+  {
+   "key": "CABM",
+   "url": "https://store.phasedj.com/cdn/shop/files/pack3_9ccf572a-bb2e-4b0c-a72b-4d8a4dcb0db6.png?v=1781618088",
+   "title": "Maker picture: USB cable and RCA cables",
+   "kind": "photo"
+  },
+  {
+   "key": "BOX4",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/06/05_MWM_Phase_DVS_Ultimate.jpg",
+   "title": "Everything in the box of Phase Ultimate: receiver, four remotes (real photo)",
+   "kind": "photo"
+  },
+  {
+   "key": "BOX2",
+   "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo//var/www/html/web/app/uploads/2019/06/MWM_Phase-Essential_19-2048x1205.jpg",
+   "title": "Everything in the box of Phase Essential: receiver, two remotes (real photo)",
+   "kind": "photo"
+  },
+  {
+   "key": "USBSTD",
+   "url": "https://raw.githubusercontent.com/seuscq/books/master/usb_20.pdf#page=124",
+   "title": "USB 2.0 standard p.124: size of the type B socket (from the shared list of standard parts)",
+   "kind": "page"
+  },
+  {
+   "key": "USBFOOT",
+   "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Connector_USB.pretty/USB_B_OST_USB-B1HSxx_Horizontal.kicad_mod",
+   "title": "USB type B socket OST USB-B1HS: 12.1 mm wide (from the shared list of standard parts)",
+   "kind": "page"
+  },
+  {
+   "key": "RCASTD",
+   "url": "https://cloud.kycon.com/Pub_Eng_Draw/KLPX-0848A-2-x.pdf",
+   "title": "RCA socket Kycon KLPX-0848A: barrel 8.3 mm (from the shared list of standard parts)",
+   "kind": "page"
+  }
+ ],
+ "gaps": ["First version, still being refined.", "Inside of the receiver: no picture; the maker writes that a metal weight plate is glued inside (hidden, not modelled)."],
+ "units": [
+  {
+   "id": "receiver",
+   "name": "Receiver",
+   "pieces": ["sleeve", "housing", "base_plate", "rear_plate", "key", "pin", "post", "level_dot", "usb_b", "rca_white", "rca_red", "pad_rear", "pad_front"],
+   "x0": 0,
+   "y0": 0,
+   "w": 77.06,
+   "d": 124.13,
+   "h": 25.4
+  },
+  {
+   "id": "remote",
+   "name": "Remote",
+   "pieces": ["remote_shell", "remote_base", "remote_pad", "remote_label", "remote_fan", "remote_contact", "remote_ring", "remote_collar", "remote_bar"],
+   "x0": 97.06,
+   "y0": 6.64,
+   "w": 25.36,
+   "d": 66.72,
+   "h": 8.06
+  },
+  {"id": "sticker", "name": "Magnetic sticker", "pieces": ["sticker"], "x0": 142.42, "y0": 14.1, "w": 11.6, "d": 51.8, "h": 0.6}
+ ],
+ "versions": [
+  {"name": "Phase Essential", "colours": "the same", "differs_in": "receiver and 2 remotes"},
+  {"name": "Phase Ultimate", "colours": "the same", "differs_in": "the same receiver with two docks, 4 remotes in the box; everything else in the box is the same"}
+ ]
+}

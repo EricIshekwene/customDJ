@@ -1,0 +1,3124 @@
+{
+ "schema": "parts/2.0",
+ "id": "alphatheta-rmx-ignite",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "upper_shell",
+   "name": "Upper shell: walls, rear edge and front bevel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 340.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 209.6, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "foot of the rear wall to the front wall"},
+    "h": {"v": 23.8, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "seam at the front to the rear edge"}
+   },
+   "dims": {
+    "corner_r_left": {"v": 5.0, "c": "photo", "src": "TOP", "tol": 0.05, "how": "both left corners, circle fit"},
+    "corner_r_right": {"v": 10.0, "c": "photo", "src": "TOP", "tol": 0.05, "how": "both right corners, circle fit"},
+    "edge_r": {"v": 0.8, "c": "drw", "src": "SIDED", "tol": 0.3, "how": "rounded upper edge all round"},
+    "front_wall_h": {"v": 8.1, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "seam to the bevel, z 31.1 to 39.2"},
+    "bevel_deg_right": {"v": 28.7, "c": "drw", "src": "SIDED", "tol": 0.5, "how": "right of x = 164"},
+    "bevel_deg_left": {"v": 20.1, "c": "photo", "src": "TOP", "tol": 1.5, "how": "left of x = 128; from where the bevel begins, both end at the same front edge"},
+    "bevel_begins_right_y": {"v": 197.1, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "bend, right of x = 164"},
+    "bevel_begins_left_y": {"v": 191.8, "c": "photo", "src": "TOP", "tol": 0.4, "how": "bend, left of x = 128"},
+    "bevel_shift": {"v": 5.3, "c": "photo", "src": "TOP", "tol": 0.4, "how": "S-curve between x = 128 and 164"},
+    "bend_soft": {"v": 3.6, "c": "photo", "src": "TOP", "tol": 0.6, "how": "length of the soft bend"},
+    "seam_h": {"v": 1.43, "c": "drw", "src": "SIDED", "tol": 0.1, "how": "groove between the shells"},
+    "seam_depth": {"v": 0.53, "c": "drw", "src": "SIDED", "tol": 0.1, "how": "groove between the shells"},
+    "rear_opening": {
+     "x0": {"v": 8.11, "c": "photo", "src": "REAR", "tol": 0.1, "how": "edge"},
+     "x1": {"v": 328.14, "c": "photo", "src": "REAR", "tol": 0.1, "how": "edge"},
+     "z1": {"v": 44.06, "c": "photo", "src": "REAR", "tol": 0.1, "how": "upper edge"},
+     "corner_cut": {"v": 1.95, "c": "photo", "src": "REAR", "tol": 0.2, "how": "45 degree cut in both upper corners"}
+    },
+    "wall": {"v": 2.5, "c": "est", "src": null, "tol": 0.8, "how": "usual wall of a moulded case"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "side": [
+       [104.82, 0.0], [-103.08, 10.317], [-102.42, 23.49], [-102.28, 23.69], [-102.0, 23.84], [-101.8, 24.81], [87.68, 15.377], [87.7, 14.377], [88.85, 14.26],
+       [89.95, 14.02], [91.0, 13.703], [104.23, 8.83], [104.59, 8.5], [104.78, 8.11]
+      ],
+      "w": 129.0,
+      "at": [-106.5, 0, 0],
+      "within": [
+       {
+        "pts": [
+         [-170, -70], [170, -70], [170.0, -0.8], [169.939, -0.494], [169.766, -0.234], [169.506, -0.061], [169.2, 0.0], [-169.2, 0.0], [-169.506, -0.061], [-169.766, -0.234],
+         [-169.939, -0.494], [-170.0, -0.8]
+        ],
+        "d": 600,
+        "at": [0, 0, 18.743],
+        "axis": [0, 0.05, 0.999]
+       },
+       {"box": [400, 500, 90], "r": 5.0, "at": [30.0, 145.913, -10], "axis": [0, 0.05, 0.999]},
+       {"box": [400, 500, 120], "r": 5.0, "at": [30.0, -145.19, -20]}
+      ]
+     },
+     {
+      "side": [
+       [104.82, 0.0], [-103.08, 10.317], [-102.42, 23.49], [-102.28, 23.69], [-102.0, 23.84], [-101.8, 24.81], [87.72, 15.375], [87.74, 14.375], [88.89, 14.258],
+       [89.99, 14.017], [91.04, 13.699], [104.23, 8.83], [104.59, 8.5], [104.78, 8.11]
+      ],
+      "w": 4,
+      "at": [-40.0, 0, 0],
+      "within": [
+       {
+        "pts": [
+         [-170, -70], [170, -70], [170.0, -0.8], [169.939, -0.494], [169.766, -0.234], [169.506, -0.061], [169.2, 0.0], [-169.2, 0.0], [-169.506, -0.061], [-169.766, -0.234],
+         [-169.939, -0.494], [-170.0, -0.8]
+        ],
+        "d": 600,
+        "at": [0, 0, 18.743],
+        "axis": [0, 0.05, 0.999]
+       }
+      ]
+     },
+     {
+      "side": [
+       [104.82, 0.0], [-103.08, 10.317], [-102.42, 23.49], [-102.28, 23.69], [-102.0, 23.84], [-101.8, 24.81], [88.035, 15.359], [88.055, 14.359], [89.205, 14.242],
+       [90.305, 13.998], [91.355, 13.673], [104.23, 8.83], [104.59, 8.5], [104.78, 8.11]
+      ],
+      "w": 4,
+      "at": [-36.0, 0, 0],
+      "within": [
+       {
+        "pts": [
+         [-170, -70], [170, -70], [170.0, -0.8], [169.939, -0.494], [169.766, -0.234], [169.506, -0.061], [169.2, 0.0], [-169.2, 0.0], [-169.506, -0.061], [-169.766, -0.234],
+         [-169.939, -0.494], [-170.0, -0.8]
+        ],
+        "d": 600,
+        "at": [0, 0, 18.743],
+        "axis": [0, 0.05, 0.999]
+       }
+      ]
+     },
+     {
+      "side": [
+       [104.82, 0.0], [-103.08, 10.317], [-102.42, 23.49], [-102.28, 23.69], [-102.0, 23.84], [-101.8, 24.81], [88.627, 15.33], [88.647, 14.33], [89.797, 14.212],
+       [90.897, 13.961], [91.947, 13.621], [104.23, 8.83], [104.59, 8.5], [104.78, 8.11]
+      ],
+      "w": 4,
+      "at": [-32.0, 0, 0],
+      "within": [
+       {
+        "pts": [
+         [-170, -70], [170, -70], [170.0, -0.8], [169.939, -0.494], [169.766, -0.234], [169.506, -0.061], [169.2, 0.0], [-169.2, 0.0], [-169.506, -0.061], [-169.766, -0.234],
+         [-169.939, -0.494], [-170.0, -0.8]
+        ],
+        "d": 600,
+        "at": [0, 0, 18.743],
+        "axis": [0, 0.05, 0.999]
+       }
+      ]
+     },
+     {
+      "side": [
+       [104.82, 0.0], [-103.08, 10.317], [-102.42, 23.49], [-102.28, 23.69], [-102.0, 23.84], [-101.8, 24.81], [89.424, 15.29], [89.444, 14.29], [90.594, 14.173],
+       [91.694, 13.909], [92.744, 13.548], [104.23, 8.83], [104.59, 8.5], [104.78, 8.11]
+      ],
+      "w": 4,
+      "at": [-28.0, 0, 0],
+      "within": [
+       {
+        "pts": [
+         [-170, -70], [170, -70], [170.0, -0.8], [169.939, -0.494], [169.766, -0.234], [169.506, -0.061], [169.2, 0.0], [-169.2, 0.0], [-169.506, -0.061], [-169.766, -0.234],
+         [-169.939, -0.494], [-170.0, -0.8]
+        ],
+        "d": 600,
+        "at": [0, 0, 18.743],
+        "axis": [0, 0.05, 0.999]
+       }
+      ]
+     },
+     {
+      "side": [
+       [104.82, 0.0], [-103.08, 10.317], [-102.42, 23.49], [-102.28, 23.69], [-102.0, 23.84], [-101.8, 24.81], [90.33, 15.245], [90.35, 14.245], [91.5, 14.128],
+       [92.6, 13.85], [93.65, 13.46], [104.23, 8.83], [104.59, 8.5], [104.78, 8.11]
+      ],
+      "w": 4,
+      "at": [-24.0, 0, 0],
+      "within": [
+       {
+        "pts": [
+         [-170, -70], [170, -70], [170.0, -0.8], [169.939, -0.494], [169.766, -0.234], [169.506, -0.061], [169.2, 0.0], [-169.2, 0.0], [-169.506, -0.061], [-169.766, -0.234],
+         [-169.939, -0.494], [-170.0, -0.8]
+        ],
+        "d": 600,
+        "at": [0, 0, 18.743],
+        "axis": [0, 0.05, 0.999]
+       }
+      ]
+     },
+     {
+      "side": [
+       [104.82, 0.0], [-103.08, 10.317], [-102.42, 23.49], [-102.28, 23.69], [-102.0, 23.84], [-101.8, 24.81], [91.236, 15.2], [91.256, 14.2], [92.406, 14.083],
+       [93.506, 13.787], [94.556, 13.365], [104.23, 8.83], [104.59, 8.5], [104.78, 8.11]
+      ],
+      "w": 4,
+      "at": [-20.0, 0, 0],
+      "within": [
+       {
+        "pts": [
+         [-170, -70], [170, -70], [170.0, -0.8], [169.939, -0.494], [169.766, -0.234], [169.506, -0.061], [169.2, 0.0], [-169.2, 0.0], [-169.506, -0.061], [-169.766, -0.234],
+         [-169.939, -0.494], [-170.0, -0.8]
+        ],
+        "d": 600,
+        "at": [0, 0, 18.743],
+        "axis": [0, 0.05, 0.999]
+       }
+      ]
+     },
+     {
+      "side": [
+       [104.82, 0.0], [-103.08, 10.317], [-102.42, 23.49], [-102.28, 23.69], [-102.0, 23.84], [-101.8, 24.81], [92.033, 15.16], [92.053, 14.16], [93.203, 14.043],
+       [94.303, 13.73], [95.353, 13.274], [104.23, 8.83], [104.59, 8.5], [104.78, 8.11]
+      ],
+      "w": 4,
+      "at": [-16.0, 0, 0],
+      "within": [
+       {
+        "pts": [
+         [-170, -70], [170, -70], [170.0, -0.8], [169.939, -0.494], [169.766, -0.234], [169.506, -0.061], [169.2, 0.0], [-169.2, 0.0], [-169.506, -0.061], [-169.766, -0.234],
+         [-169.939, -0.494], [-170.0, -0.8]
+        ],
+        "d": 600,
+        "at": [0, 0, 18.743],
+        "axis": [0, 0.05, 0.999]
+       }
+      ]
+     },
+     {
+      "side": [
+       [104.82, 0.0], [-103.08, 10.317], [-102.42, 23.49], [-102.28, 23.69], [-102.0, 23.84], [-101.8, 24.81], [92.625, 15.131], [92.645, 14.131], [93.795, 14.013],
+       [94.895, 13.686], [95.945, 13.202], [104.23, 8.83], [104.59, 8.5], [104.78, 8.11]
+      ],
+      "w": 4,
+      "at": [-12.0, 0, 0],
+      "within": [
+       {
+        "pts": [
+         [-170, -70], [170, -70], [170.0, -0.8], [169.939, -0.494], [169.766, -0.234], [169.506, -0.061], [169.2, 0.0], [-169.2, 0.0], [-169.506, -0.061], [-169.766, -0.234],
+         [-169.939, -0.494], [-170.0, -0.8]
+        ],
+        "d": 600,
+        "at": [0, 0, 18.743],
+        "axis": [0, 0.05, 0.999]
+       }
+      ]
+     },
+     {
+      "side": [
+       [104.82, 0.0], [-103.08, 10.317], [-102.42, 23.49], [-102.28, 23.69], [-102.0, 23.84], [-101.8, 24.81], [92.94, 15.115], [92.96, 14.115], [94.11, 13.998],
+       [95.21, 13.662], [96.26, 13.161], [104.23, 8.83], [104.59, 8.5], [104.78, 8.11]
+      ],
+      "w": 4,
+      "at": [-8.0, 0, 0],
+      "within": [
+       {
+        "pts": [
+         [-170, -70], [170, -70], [170.0, -0.8], [169.939, -0.494], [169.766, -0.234], [169.506, -0.061], [169.2, 0.0], [-169.2, 0.0], [-169.506, -0.061], [-169.766, -0.234],
+         [-169.939, -0.494], [-170.0, -0.8]
+        ],
+        "d": 600,
+        "at": [0, 0, 18.743],
+        "axis": [0, 0.05, 0.999]
+       }
+      ]
+     },
+     {
+      "side": [
+       [104.82, 0.0], [-78.02, 9.07], [-78.85, 9.03], [-79.67, 8.89], [-80.63, 8.59], [-81.3, 8.26], [-81.96, 7.83], [-87.99, 3.27], [-88.73, 2.88], [-89.27, 2.72],
+       [-90.16, 2.65], [-103.42, 3.31], [-102.42, 23.49], [-102.28, 23.69], [-102.0, 23.84], [-101.8, 24.81], [92.98, 15.113], [93.0, 14.113], [94.15, 13.996],
+       [95.25, 13.658], [96.3, 13.156], [104.23, 8.83], [104.59, 8.5], [104.78, 8.11]
+      ],
+      "w": 177.0,
+      "at": [82.5, 0, 0],
+      "within": [
+       {
+        "pts": [
+         [-170, -70], [170, -70], [170.0, -0.8], [169.939, -0.494], [169.766, -0.234], [169.506, -0.061], [169.2, 0.0], [-169.2, 0.0], [-169.506, -0.061], [-169.766, -0.234],
+         [-169.939, -0.494], [-170.0, -0.8]
+        ],
+        "d": 600,
+        "at": [0, 0, 18.743],
+        "axis": [0, 0.05, 0.999]
+       },
+       {"box": [400, 500, 90], "r": 10.0, "at": [-30.0, 145.913, -10], "axis": [0, 0.05, 0.999]},
+       {"box": [400, 500, 120], "r": 10.0, "at": [-30.0, -145.19, -20]}
+      ]
+     },
+     {"box": [334.0, 184.0, 90], "r": 5.0, "at": [0, -7.4, -20], "cut": true},
+     {"pts": [[-161.89, -71.13], [158.14, -71.13], [158.14, 10.97], [156.2, 12.93], [-159.95, 12.93], [-161.89, 10.97]], "d": 28.0, "at": [0, -104.4, 0], "cut": true}
+    ],
+    "c": "drw",
+    "src": "SIDED+TOP+REAR",
+    "tol": 0.15,
+    "base": "lower edge at the front wall, 31.13 mm above the desk",
+    "outline_yz_right": [
+     [207.22, 0.0], [24.38, 9.07], [23.55, 9.03], [22.73, 8.89], [21.77, 8.59], [21.1, 8.26], [20.44, 7.83], [14.41, 3.27], [13.67, 2.88], [13.13, 2.72], [12.24, 2.65],
+     [-1.02, 3.31], [-0.02, 23.49], [0.12, 23.69], [0.4, 23.84], [0.6, 23.81], [195.38, 14.11], [195.4, 14.11], [196.55, 14.0], [197.65, 13.66], [198.7, 13.16],
+     [206.63, 8.83], [206.99, 8.5], [207.18, 8.11]
+    ],
+    "outline_yz_left": [
+     [207.22, 0.0], [-0.68, 10.32], [-0.02, 23.49], [0.12, 23.69], [0.4, 23.84], [0.6, 23.81], [190.08, 14.38], [190.1, 14.38], [191.25, 14.26], [192.35, 14.02],
+     [193.4, 13.7], [206.63, 8.83], [206.99, 8.5], [207.18, 8.11]
+    ],
+    "note": "one moulding in reality together with the flat field (top cover) that is let in here; the outlines are cuts through the right and the left end: y in plan from the rear edge of the top, z from the lower edge, which is 31.13 above the desk"
+   },
+   "look": {"type": "panel"},
+   "material": "moulded plastic (est ABS)",
+   "colour": "#2e2e2f",
+   "finish": "fine matt grain (moulded texture)",
+   "detail": [
+    "The bevel along the front is wide and shallow on the sampler side and narrow and steep on the 3-Band FX side; the bend moves over in an S-curve between x = 128 and x = 164.",
+    "The seam runs parallel to the top along the front and both ends. On the right end it steps down by 6.4 mm between y = 24 and y = 12; on the left end it runs straight to the rear edge.",
+    "On the rear the seam meets the orange line of the rear panel on both sides: z 33.2 to 34.5 on the right, z 40.1 to 41.4 on the left.",
+    "The left corners are tighter (r 5) than the right ones (r 10), rear and front."
+   ],
+   "references": [
+    {
+     "source": "SIDED",
+     "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf",
+     "shows": "outline of the right end, seam and step",
+     "pdf_page": 11
+    },
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "corner radii and the S-curve of the bevel",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "bevel, right end",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "T7",
+     "url": "https://assets.alphatheta.com/page-assets/rmx-ignite/assets/ignite_rotate_image_07_pc_no_inchi.png",
+     "shows": "left end: the seam runs straight",
+     "found_on": "https://alphatheta.com/en/product/effector/rmx-ignite/black/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "opening of the rear panel",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "RFRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/21270099.jpg",
+     "shows": "front wall of a real unit",
+     "found_on": "https://www.thomann.de/be/decksaver_alphatheta_rmx_ignite.htm"
+    }
+   ],
+   "build": [
+    "Loft the outline of the left end into the outline of the right end between x = 128 and x = 164.",
+    "Round the four upright corners: left 5, right 10.",
+    "Round the upper edge 0.8.",
+    "Cut the rear opening.",
+    "In your own model make shell and top cover one mesh."
+   ],
+   "unknown": ["wall thickness", "ribs and screw posts inside"],
+   "used_for": ["upper_shell"]
+  },
+  {
+   "id": "lower_shell",
+   "name": "Lower shell",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 340.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 209.63, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "foot of the rear wall to the front wall"},
+    "h": {"v": 34.0, "c": "drw", "src": "SIDED", "tol": 0.3, "how": "underside to the highest place of the seam"}
+   },
+   "dims": {
+    "corner_r_left": {"v": 5.0, "c": "photo", "src": "TOP", "tol": 0.05, "how": "both left corners"},
+    "corner_r_right": {"v": 10.0, "c": "photo", "src": "TOP", "tol": 0.05, "how": "both right corners"},
+    "chamfer_w": {"v": 1.5, "c": "photo", "src": "REAR", "tol": 0.2, "how": "lower edge at both ends"},
+    "chamfer_h": {"v": 1.8, "c": "photo", "src": "REAR", "tol": 0.2, "how": "lower edge at both ends"},
+    "front_wall_h": {"v": 24.85, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "underside to the seam at the front, z 4.8 to 29.65"},
+    "underside_z": {"v": 4.8, "c": "drw", "src": "SIDED", "tol": 0.15, "how": "underside above the desk"},
+    "step_down": {"v": 6.4, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "step of the seam at the right end"},
+    "step_y0": {"v": 12.2, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "lower end of the step"},
+    "step_y1": {"v": 24.3, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "upper end of the step"},
+    "wall": {"v": 2.5, "c": "est", "src": null, "tol": 0.8, "how": "usual wall of a moulded case"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "side": [[-103.38, 0.1], [-104.82, 1.58], [-103.15, 35.208], [104.82, 24.85], [104.81, 1.84], [103.36, 0.0]],
+      "w": 171.0,
+      "at": [-85.5, 0, 0],
+      "within": [
+       {"box": [400, 500, 90], "r": 5.0, "at": [30.0, 144.603, -10], "axis": [0, 0.05, 0.999]},
+       {"box": [400, 500, 120], "r": 5.0, "at": [30.0, -145.19, -20]},
+       {"pts": [[-168.5, 0], [168.5, 0], [170, 1.8], [170, 60], [-170, 60], [-170, 1.8]], "d": 500}
+      ]
+     },
+     {
+      "side": [
+       [-103.38, 0.1], [-104.82, 1.58], [-103.49, 28.19], [-90.23, 27.53], [-88.95, 27.64], [-87.95, 27.97], [-87.12, 28.45], [-81.08, 33.01], [-80.58, 33.34],
+       [-79.81, 33.68], [-78.89, 33.9], [-78.08, 33.96], [104.82, 24.85], [104.81, 1.84], [103.36, 0.0]
+      ],
+      "w": 171.0,
+      "at": [85.5, 0, 0],
+      "within": [
+       {"box": [400, 500, 90], "r": 10.0, "at": [-30.0, 144.603, -10], "axis": [0, 0.05, 0.999]},
+       {"box": [400, 500, 120], "r": 10.0, "at": [-30.0, -145.19, -20]},
+       {"pts": [[-168.5, 0], [168.5, 0], [170, 1.8], [170, 60], [-170, 60], [-170, 1.8]], "d": 500}
+      ]
+     },
+     {"side": [[-97.9, 2.5], [-97.9, 55.2], [102.3, 55.2], [102.3, 2.5]], "w": 335.0, "cut": true},
+     {"pts": [[-161.89, -44.8], [158.14, -44.8], [158.14, 37.3], [156.2, 39.26], [-159.95, 39.26], [-161.89, 37.3]], "d": 28.0, "at": [0, -104.4, 0], "cut": true},
+     {
+      "side": [[-102.6, 33.171], [101.6, 23.012], [104.29, 22.877], [104.29, 28.326], [-102.6, 38.613]],
+      "w": 170.5,
+      "at": [-85.0, 0, 0],
+      "within": [{"box": [400, 500, 90], "r": 4.47, "at": [30.53, 145.133, -10], "axis": [0, 0.05, 0.999]}, {"box": [400, 500, 120], "r": 4.47, "at": [30.53, -145.72, -20]}],
+      "colour": "#101011"
+     },
+     {
+      "side": [[-102.6, 26.1], [101.6, 23.012], [104.29, 22.877], [104.29, 28.326], [-102.6, 38.613]],
+      "w": 170.5,
+      "at": [85.0, 0, 0],
+      "within": [{"box": [400, 500, 90], "r": 9.47, "at": [-30.53, 145.133, -10], "axis": [0, 0.05, 0.999]}, {"box": [400, 500, 120], "r": 9.47, "at": [-30.53, -145.72, -20]}],
+      "colour": "#101011"
+     },
+     {"side": [[-99.4, 2.5], [-99.4, 55.2], [101.6, 55.2], [101.6, 2.5]], "w": 334.0, "cut": true},
+     {"pts": [[-161.89, -44.8], [158.14, -44.8], [158.14, 37.3], [156.2, 39.26], [-159.95, 39.26], [-161.89, 37.3]], "d": 28.0, "at": [0, -104.4, 0], "cut": true}
+    ],
+    "c": "drw",
+    "src": "SIDED+REAR",
+    "tol": 0.15,
+    "base": "underside, 4.8 mm above the desk",
+    "outline_yz_right": [
+     [-0.98, 0.1], [-2.42, 1.58], [-1.09, 28.19], [12.17, 27.53], [13.45, 27.64], [14.45, 27.97], [15.28, 28.45], [21.32, 33.01], [21.82, 33.34], [22.59, 33.68],
+     [23.51, 33.9], [24.32, 33.96], [207.22, 24.85], [207.21, 1.84], [205.76, 0.0]
+    ],
+    "outline_yz_left": [[-0.98, 0.1], [-2.42, 1.58], [-0.75, 35.21], [207.22, 24.85], [207.21, 1.84], [205.76, 0.0]],
+    "note": "outlines: y in plan from the rear edge of the top, z from the underside, which is 4.8 above the desk"
+   },
+   "look": {"type": "chassis"},
+   "material": "moulded plastic (est ABS)",
+   "colour": "#262627",
+   "finish": "fine matt grain (moulded texture)",
+   "detail": ["Front, left and right wall and the floor in one piece; the rear is open for the rear panel.", "The right end carries the security lock slot and a lock sign."],
+   "references": [
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "outline, seam, chamfer", "pdf_page": 11},
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "both rear corners from behind",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "front wall and right end",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RLEFT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/21270109.jpg",
+     "shows": "left end of a real unit",
+     "found_on": "https://www.thomann.de/be/decksaver_alphatheta_rmx_ignite.htm"
+    },
+    {
+     "source": "RRIGHT",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_2.jpg",
+     "shows": "right end of a real unit",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": [
+    "Pull the outline of each end to the middle.",
+    "Round the corners as on the upper shell.",
+    "Chamfer the lower edge.",
+    "Add the lip that makes the floor of the seam 0.53 mm deep.",
+    "Cut the rear opening and the lock slot."
+   ],
+   "unknown": ["wall thickness", "ribs and screw posts inside", "vents: none are seen on any picture of the walls"],
+   "used_for": ["lower_shell"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover: the flat field of the upper shell",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 334.0, "c": "est", "src": null, "tol": 0.5, "how": "only a cut for this model: the flat field without the 3 mm edge that belongs to the upper shell"},
+    "d": {"v": 184.0, "c": "est", "src": null, "tol": 0.5, "how": "the same cut, y 3 to 187"},
+    "h": {"v": 2.5, "c": "est", "src": null, "tol": 0.8, "how": "usual wall of a moulded case"}
+   },
+   "dims": {
+    "lean_deg": {"v": 2.85, "c": "drw", "src": "SIDED", "tol": 0.05, "how": "main face against the desk"},
+    "divider": {
+     "x": {"v": 140.44, "c": "photo", "src": "TOP", "tol": 0.1, "how": "groove between sampler and 3-Band FX"},
+     "w": {"v": 0.68, "c": "photo", "src": "TOP", "tol": 0.1, "how": "groove"},
+     "y0": {"v": 89.29, "c": "photo", "src": "TOP", "tol": 0.1, "how": "rear end"},
+     "y1": {"v": 183.27, "c": "photo", "src": "TOP", "tol": 0.1, "how": "front end"},
+     "depth": {"v": 0.6, "c": "est", "src": null, "tol": 0.3, "how": "looks as deep as wide on the angled picture"}
+    }
+   },
+   "look": {"type": "plate"},
+   "material": "moulded plastic (est ABS), one piece with the upper shell in reality",
+   "colour": "#2e2e2f",
+   "finish": "fine matt grain (moulded texture), white and grey print",
+   "detail": ["Carries every opening and all the print on the matt field.", "A fine groove 0.68 mm wide divides the sampler (left) from the 3-Band FX section (right)."],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "openings, print, groove",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "TOPD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "openings as lines", "pdf_page": 1},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "finish and groove",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RTOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/02/07_Pioneer_RMX-Ignite_Test_Review.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.bonedo.de/artikel/alphatheta-rmx-ignite-dj-effektgeraet-test/"
+    }
+   ],
+   "build": ["In your own model: part of the upper shell, wall about 2.5 mm.", "Cut the openings; round their upper edges about 0.2.", "Cut the dividing groove."],
+   "unknown": ["wall thickness"],
+   "used_for": ["top_cover"]
+  },
+  {
+   "id": "glass_panel",
+   "name": "Glossy black panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 336.1, "c": "photo", "src": "TOP", "tol": 0.1, "how": "x 1.95 to 338.05"},
+    "d": {"v": 75.15, "c": "photo", "src": "TOP", "tol": 0.1, "how": "rear edge 1.8 to 76.95 on the sampler side"},
+    "h": {"v": 0.12, "c": "est", "src": null, "tol": 0.1, "how": "flush with the shell in reality; drawn 0.06 mm proud so that it shows"}
+   },
+   "dims": {
+    "corners_x_and_mm_from_rear_edge": [[1.95, 1.8], [338.05, 1.8], [338.05, 41.95], [158.5, 41.95], [130.35, 76.95], [1.95, 76.95]],
+    "d_right": {"v": 40.15, "c": "photo", "src": "TOP", "tol": 0.1, "how": "rear edge 1.8 to 41.95 on the effect side"},
+    "gap": {"v": 0.35, "c": "photo", "src": "TOP", "tol": 0.1, "how": "dark line all round"},
+    "corner_r": {
+     "rear_left": {"v": 3.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "corner"},
+     "rear_right": {"v": 8.1, "c": "photo", "src": "TOP", "tol": 0.3, "how": "corner"},
+     "front_right": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "corner"},
+     "front_left": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.3, "how": "corner"},
+     "bends": {"v": 8.2, "c": "photo", "src": "TOP", "tol": 0.5, "how": "both bends of the slanted edge"}
+    },
+    "slanted_edge": {
+     "x0": {"v": 134.0, "c": "photo", "src": "TOP", "tol": 0.1, "how": "straight part"},
+     "s0": {"v": 72.3, "c": "photo", "src": "TOP", "tol": 0.1, "how": "straight part"},
+     "x1": {"v": 156.0, "c": "photo", "src": "TOP", "tol": 0.1, "how": "straight part"},
+     "s1": {"v": 44.9, "c": "photo", "src": "TOP", "tol": 0.1, "how": "straight part"},
+     "deg": {"v": 51.2, "c": "photo", "src": "TOP", "tol": 0.4, "how": "against the width"}
+    },
+    "thickness": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "usual acrylic panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-168.05, -34.4], [-167.944, -35.202], [-167.635, -35.95], [-167.142, -36.592], [-166.5, -37.085], [-165.752, -37.394], [-164.95, -37.5], [159.95, -37.5],
+       [162.046, -37.224], [164.0, -36.415], [165.678, -35.128], [166.965, -33.45], [167.774, -31.496], [168.05, -29.4], [168.05, 1.65], [168.016, 1.909], [167.916, 2.15],
+       [167.757, 2.357], [167.55, 2.516], [167.309, 2.616], [167.05, 2.65], [-7.572, 2.65], [-8.789, 2.741], [-9.978, 3.011], [-11.115, 3.455], [-12.172, 4.062],
+       [-13.129, 4.82], [-13.962, 5.711], [-37.188, 34.589], [-38.021, 35.48], [-38.978, 36.238], [-40.035, 36.845], [-41.172, 37.289], [-42.361, 37.559], [-43.578, 37.65],
+       [-167.25, 37.65], [-167.457, 37.623], [-167.65, 37.543], [-167.816, 37.416], [-167.943, 37.25], [-168.023, 37.057], [-168.05, 36.85]
+      ],
+      "holes": [
+       [
+        [-163.475, -12.7], [-163.368, -13.236], [-163.065, -13.69], [-162.611, -13.993], [-162.075, -14.1], [-153.305, -14.1], [-152.769, -13.993], [-152.315, -13.69],
+        [-152.012, -13.236], [-151.905, -12.7], [-151.905, -6.0], [-152.012, -5.464], [-152.315, -5.01], [-152.769, -4.707], [-153.305, -4.6], [-162.075, -4.6],
+        [-162.611, -4.707], [-163.065, -5.01], [-163.368, -5.464], [-163.475, -6.0]
+       ],
+       [
+        [-163.475, 7.23], [-163.368, 6.694], [-163.065, 6.24], [-162.611, 5.937], [-162.075, 5.83], [-153.305, 5.83], [-152.769, 5.937], [-152.315, 6.24], [-152.012, 6.694],
+        [-151.905, 7.23], [-151.905, 13.93], [-152.012, 14.466], [-152.315, 14.92], [-152.769, 15.223], [-153.305, 15.33], [-162.075, 15.33], [-162.611, 15.223],
+        [-163.065, 14.92], [-163.368, 14.466], [-163.475, 13.93]
+       ],
+       [
+        [-65.265, -20.82], [-65.158, -21.356], [-64.855, -21.81], [-64.401, -22.113], [-63.865, -22.22], [-51.275, -22.22], [-50.739, -22.113], [-50.285, -21.81],
+        [-49.982, -21.356], [-49.875, -20.82], [-49.875, -14.12], [-49.982, -13.584], [-50.285, -13.13], [-50.739, -12.827], [-51.275, -12.72], [-63.865, -12.72],
+        [-64.401, -12.827], [-64.855, -13.13], [-65.158, -13.584], [-65.265, -14.12]
+       ],
+       [
+        [-46.195, -20.82], [-46.088, -21.356], [-45.785, -21.81], [-45.331, -22.113], [-44.795, -22.22], [-32.205, -22.22], [-31.669, -22.113], [-31.215, -21.81],
+        [-30.912, -21.356], [-30.805, -20.82], [-30.805, -14.12], [-30.912, -13.584], [-31.215, -13.13], [-31.669, -12.827], [-32.205, -12.72], [-44.795, -12.72],
+        [-45.331, -12.827], [-45.785, -13.13], [-46.088, -13.584], [-46.195, -14.12]
+       ],
+       [
+        [-8.645, -20.82], [-8.538, -21.356], [-8.235, -21.81], [-7.781, -22.113], [-7.245, -22.22], [5.345, -22.22], [5.881, -22.113], [6.335, -21.81], [6.638, -21.356],
+        [6.745, -20.82], [6.745, -14.12], [6.638, -13.584], [6.335, -13.13], [5.881, -12.827], [5.345, -12.72], [-7.245, -12.72], [-7.781, -12.827], [-8.235, -13.13],
+        [-8.538, -13.584], [-8.645, -14.12]
+       ],
+       [
+        [10.475, -20.82], [10.582, -21.356], [10.885, -21.81], [11.339, -22.113], [11.875, -22.22], [24.465, -22.22], [25.001, -22.113], [25.455, -21.81], [25.758, -21.356],
+        [25.865, -20.82], [25.865, -14.12], [25.758, -13.584], [25.455, -13.13], [25.001, -12.827], [24.465, -12.72], [11.875, -12.72], [11.339, -12.827], [10.885, -13.13],
+        [10.582, -13.584], [10.475, -14.12]
+       ],
+       [
+        [29.595, -20.82], [29.702, -21.356], [30.005, -21.81], [30.459, -22.113], [30.995, -22.22], [43.585, -22.22], [44.121, -22.113], [44.575, -21.81], [44.878, -21.356],
+        [44.985, -20.82], [44.985, -14.12], [44.878, -13.584], [44.575, -13.13], [44.121, -12.827], [43.585, -12.72], [30.995, -12.72], [30.459, -12.827], [30.005, -13.13],
+        [29.702, -13.584], [29.595, -14.12]
+       ],
+       [
+        [53.185, -20.59], [53.292, -21.126], [53.595, -21.58], [54.049, -21.883], [54.585, -21.99], [98.015, -21.99], [98.551, -21.883], [99.005, -21.58], [99.308, -21.126],
+        [99.415, -20.59], [99.415, -13.93], [99.308, -13.394], [99.005, -12.94], [98.551, -12.637], [98.015, -12.53], [54.585, -12.53], [54.049, -12.637], [53.595, -12.94],
+        [53.292, -13.394], [53.185, -13.93]
+       ]
+      ],
+      "h": 0.12
+     }
+    ],
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.1,
+    "base": "0.06 mm under the top face",
+    "note": "own middle = x 170, 39.3 mm in front of the rear edge measured square onto the panel"
+   },
+   "look": {"type": "panel"},
+   "material": "clear acrylic, printed black from behind (est)",
+   "colour": "#050506",
+   "finish": "high gloss: knobs mirror in it",
+   "detail": [
+    "Runs over the whole width behind, comes forward on the sampler side round the display; a slanted edge with two soft bends joins the two depths.",
+    "Window of the display is a shade lighter than the black print; a real unit under a lamp shows it as a dark grey field.",
+    "Eight openings: INPUT, SMPLR, BACK, BROWSE, SYNC, AUTO, TAP, and one for the three PHASE keys. The shafts of the multi encoder and of ECHO TIME come through round holes under the knobs."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "outline and openings",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "TOPD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "outline as a line", "pdf_page": 1},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "gloss, mirrored knobs, gap",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RDISP",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_11.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Cut the outline from a 2 mm sheet, let it in flush, gap 0.35.", "Mirror finish, black behind, clear over the display.", "Cut the openings."],
+   "unknown": ["thickness", "size of the shaft holes"],
+   "used_for": ["glass_panel"]
+  },
+  {
+   "id": "display",
+   "name": "Colour display behind the glossy panel",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 65.06, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "printed frame of the window"},
+    "d": {"v": 51.47, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "printed frame of the window"},
+    "h": {"v": 0.13, "c": "est", "src": null, "tol": 0.1, "how": "lies behind the panel; drawn on it"}
+   },
+   "dims": {
+    "active_w": {"v": 55.04, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "lit field"},
+    "active_d": {"v": 40.42, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "lit field"},
+    "active_dy": {"v": -0.84, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "middle of the lit field against the middle of the frame"},
+    "diagonal_mm": {"v": 68.3, "c": "drw", "src": "TOPD", "tol": 0.3, "how": "from width and depth, 2.7 inch"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [65.06, 51.47, 0.04], "at": [0, 0, 0.07], "colour": "#19191a"}, {"box": [55.04, 40.42, 0.02], "at": [0.04, -0.84, 0.11], "colour": "#0b0b0c", "glow": 0.05}],
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.15,
+    "base": "face of the glossy panel"
+   },
+   "look": {"type": "display", "style": "lcd", "screen_color": "#0b0b0c", "text_color": "#f0f3f0"},
+   "material": "LCD behind the clear part of the panel",
+   "colour": "#19191a",
+   "finish": "glossy",
+   "detail": [
+    "Main screen in the maker's picture: INPUT and OUTPUT level bars green, yellow, red at the upper left; a grey SYNC field and the BPM with one small decimal at the upper right; a yellow beat number and two beat lines (yellow and blue) with white ticks and a middle mark; bank name in small grey letters; four grey bars A to D with the sample names, A highlighted; a grey field with the name of the Sampler Color FX at the right."
+   ],
+   "light": {"colour": "#f0f3f0", "where": "full colour screen"},
+   "printed": {
+    "where": "screen, all places in mm on the panel (x, s)",
+    "zones": [
+     {"what": "level bars", "x": [42.6, 56.9], "y": [21.3, 25.2]},
+     {"what": "SYNC field", "x": [58.6, 67.1], "y": [21.3, 25.3]},
+     {"what": "BPM, figures 4.0 mm high", "x": [68.6, 84.4], "y": [21.3, 25.3]},
+     {"what": "beat number and beat lines", "x": [32.8, 81.3], "y": [27.1, 31.7]},
+     {"what": "bank name", "x": [33.0, 45.3], "y": [34.3, 36.2]},
+     {"what": "four sample names, letters 2.8 mm high, 5.8 mm apart", "x": [33.5, 70.5], "y": [37.2, 59.3]},
+     {"what": "Sampler Color FX", "x": [72.0, 84.4], "y": [37.1, 59.3]}
+    ]
+   },
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "frame, lit field, layout",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "DISPD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "frame and lit field as lines", "pdf_page": 12},
+    {
+     "source": "RDISP",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_11.jpg",
+     "shows": "a real unit, lit",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Dark window 65.06 x 51.47, lit field 55.04 x 40.42 in it, 0.84 mm toward the rear.", "Draw your own neutral screen in this layout."],
+   "unknown": ["pixel count", "depth of the screen behind the panel"],
+   "used_for": ["display.screen"]
+  },
+  {
+   "id": "rear_plate",
+   "name": "Rear panel",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 319.6, "c": "photo", "src": "REAR", "tol": 0.1, "how": "x 8.35 to 327.9"},
+    "hgt": {"v": 38.8, "c": "photo", "src": "REAR", "tol": 0.1, "how": "z 5.0 to 43.8"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "moulded or sheet panel"}
+   },
+   "dims": {
+    "sunk": {"v": 1.2, "c": "est", "src": null, "tol": 1.0, "how": "to be measured"},
+    "lean_deg": {"v": 2.85, "c": "drw", "src": "SIDED", "tol": 0.3, "how": "parallel to the rear edge of the shells"},
+    "border": {"v": 0.75, "c": "photo", "src": "REAR", "tol": 0.15, "how": "narrow bevelled edge all round"},
+    "corner_cut": {"v": 1.95, "c": "photo", "src": "REAR", "tol": 0.2, "how": "45 degree cut in both upper corners"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [159.77, 19.22], [159.682, 19.432], [159.47, 19.52], [-159.48, 19.52], [-159.692, 19.432], [-159.78, 19.22], [-159.78, -17.369], [-159.755, -17.489],
+       [-159.683, -17.589], [-157.916, -19.22], [-157.822, -19.279], [-157.713, -19.3], [157.703, -19.3], [157.812, -19.279], [157.906, -19.22], [159.673, -17.589],
+       [159.745, -17.489], [159.77, -17.369]
+      ],
+      "holes": [
+       [
+        [-131.61, 4.63], [-131.731, 5.859], [-132.09, 7.041], [-132.672, 8.13], [-133.455, 9.085], [-134.41, 9.868], [-135.499, 10.45], [-136.681, 10.809], [-137.91, 10.93],
+        [-139.139, 10.809], [-140.321, 10.45], [-141.41, 9.868], [-142.365, 9.085], [-143.148, 8.13], [-143.73, 7.041], [-144.089, 5.859], [-144.21, 4.63], [-144.089, 3.401],
+        [-143.73, 2.219], [-143.148, 1.13], [-142.365, 0.175], [-141.41, -0.608], [-140.321, -1.19], [-139.139, -1.549], [-137.91, -1.67], [-136.681, -1.549],
+        [-135.499, -1.19], [-134.41, -0.608], [-133.455, 0.175], [-132.672, 1.13], [-132.09, 2.219], [-131.731, 3.401]
+       ],
+       [
+        [-111.58, 4.63], [-111.701, 5.859], [-112.06, 7.041], [-112.642, 8.13], [-113.425, 9.085], [-114.38, 9.868], [-115.469, 10.45], [-116.651, 10.809], [-117.88, 10.93],
+        [-119.109, 10.809], [-120.291, 10.45], [-121.38, 9.868], [-122.335, 9.085], [-123.118, 8.13], [-123.7, 7.041], [-124.059, 5.859], [-124.18, 4.63], [-124.059, 3.401],
+        [-123.7, 2.219], [-123.118, 1.13], [-122.335, 0.175], [-121.38, -0.608], [-120.291, -1.19], [-119.109, -1.549], [-117.88, -1.67], [-116.651, -1.549],
+        [-115.469, -1.19], [-114.38, -0.608], [-113.425, 0.175], [-112.642, 1.13], [-112.06, 2.219], [-111.701, 3.401]
+       ],
+       [
+        [-87.68, 4.63], [-87.801, 5.859], [-88.16, 7.041], [-88.742, 8.13], [-89.525, 9.085], [-90.48, 9.868], [-91.569, 10.45], [-92.751, 10.809], [-93.98, 10.93],
+        [-95.209, 10.809], [-96.391, 10.45], [-97.48, 9.868], [-98.435, 9.085], [-99.218, 8.13], [-99.8, 7.041], [-100.159, 5.859], [-100.28, 4.63], [-100.159, 3.401],
+        [-99.8, 2.219], [-99.218, 1.13], [-98.435, 0.175], [-97.48, -0.608], [-96.391, -1.19], [-95.209, -1.549], [-93.98, -1.67], [-92.751, -1.549], [-91.569, -1.19],
+        [-90.48, -0.608], [-89.525, 0.175], [-88.742, 1.13], [-88.16, 2.219], [-87.801, 3.401]
+       ],
+       [
+        [-67.63, 4.63], [-67.751, 5.859], [-68.11, 7.041], [-68.692, 8.13], [-69.475, 9.085], [-70.43, 9.868], [-71.519, 10.45], [-72.701, 10.809], [-73.93, 10.93],
+        [-75.159, 10.809], [-76.341, 10.45], [-77.43, 9.868], [-78.385, 9.085], [-79.168, 8.13], [-79.75, 7.041], [-80.109, 5.859], [-80.23, 4.63], [-80.109, 3.401],
+        [-79.75, 2.219], [-79.168, 1.13], [-78.385, 0.175], [-77.43, -0.608], [-76.341, -1.19], [-75.159, -1.549], [-73.93, -1.67], [-72.701, -1.549], [-71.519, -1.19],
+        [-70.43, -0.608], [-69.475, 0.175], [-68.692, 1.13], [-68.11, 2.219], [-67.751, 3.401]
+       ],
+       [
+        [-45.63, 5.8], [-45.523, 5.264], [-45.22, 4.81], [-44.766, 4.507], [-44.23, 4.4], [-36.73, 4.4], [-36.194, 4.507], [-35.74, 4.81], [-35.437, 5.264], [-35.33, 5.8],
+        [-35.33, 8.6], [-35.437, 9.136], [-35.74, 9.59], [-36.194, 9.893], [-36.73, 10.0], [-44.23, 10.0], [-44.766, 9.893], [-45.22, 9.59], [-45.523, 9.136], [-45.63, 8.6]
+       ],
+       [
+        [15.17, -8.84], [15.216, -9.07], [15.346, -9.264], [15.54, -9.394], [15.77, -9.44], [36.27, -9.44], [36.5, -9.394], [36.694, -9.264], [36.824, -9.07], [36.87, -8.84],
+        [36.87, 13.36], [36.824, 13.59], [36.694, 13.784], [36.5, 13.914], [36.27, 13.96], [15.77, 13.96], [15.54, 13.914], [15.346, 13.784], [15.216, 13.59], [15.17, 13.36]
+       ],
+       [
+        [47.27, 4.5], [47.369, 4.003], [47.651, 3.581], [48.073, 3.299], [48.57, 3.2], [61.07, 3.2], [61.567, 3.299], [61.989, 3.581], [62.271, 4.003], [62.37, 4.5],
+        [62.37, 9.4], [62.271, 9.897], [61.989, 10.319], [61.567, 10.601], [61.07, 10.7], [48.57, 10.7], [48.073, 10.601], [47.651, 10.319], [47.369, 9.897], [47.27, 9.4]
+       ],
+       [
+        [75.72, 8.25], [75.979, 6.949], [76.716, 5.846], [77.819, 5.109], [79.12, 4.85], [87.12, 4.85], [88.421, 5.109], [89.524, 5.846], [90.261, 6.949], [90.52, 8.25],
+        [90.52, 10.95], [90.261, 12.251], [89.524, 13.354], [88.421, 14.091], [87.12, 14.35], [79.12, 14.35], [77.819, 14.091], [76.716, 13.354], [75.979, 12.251],
+        [75.72, 10.95]
+       ],
+       [
+        [107.87, 8.25], [108.129, 6.949], [108.866, 5.846], [109.969, 5.109], [111.27, 4.85], [119.27, 4.85], [120.571, 5.109], [121.674, 5.846], [122.411, 6.949],
+        [122.67, 8.25], [122.67, 10.95], [122.411, 12.251], [121.674, 13.354], [120.571, 14.091], [119.27, 14.35], [111.27, 14.35], [109.969, 14.091], [108.866, 13.354],
+        [108.129, 12.251], [107.87, 10.95]
+       ],
+       [
+        [120.97, -7.4], [120.86, -6.288], [120.536, -5.219], [120.009, -4.233], [119.301, -3.369], [118.437, -2.661], [117.451, -2.134], [116.382, -1.81], [115.27, -1.7],
+        [114.158, -1.81], [113.089, -2.134], [112.103, -2.661], [111.239, -3.369], [110.531, -4.233], [110.004, -5.219], [109.68, -6.288], [109.57, -7.4], [109.68, -8.512],
+        [110.004, -9.581], [110.531, -10.567], [111.239, -11.431], [112.103, -12.139], [113.089, -12.666], [114.158, -12.99], [115.27, -13.1], [116.382, -12.99],
+        [117.451, -12.666], [118.437, -12.139], [119.301, -11.431], [120.009, -10.567], [120.536, -9.581], [120.86, -8.512]
+       ]
+      ],
+      "h": 2.0
+     }
+    ],
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.12,
+    "base": "inner face of the panel"
+   },
+   "look": {"type": "panel"},
+   "material": "moulded plastic (est)",
+   "colour": "#38383a",
+   "finish": "fine matt grain, a shade lighter than the shells; orange and white print",
+   "detail": ["Fills the opening between both corner posts and stands back from them.", "Held by four black screws in round recesses."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "outline, openings, print",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "REARD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "the same as lines", "pdf_page": 9},
+    {
+     "source": "RREAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/21270100.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.thomann.de/be/decksaver_alphatheta_rmx_ignite.htm"
+    },
+    {
+     "source": "T1",
+     "url": "https://assets.alphatheta.com/page-assets/rmx-ignite/assets/ignite_rotate_image_01_pc_no_inchi.png",
+     "shows": "how far it stands back",
+     "found_on": "https://alphatheta.com/en/product/effector/rmx-ignite/black/"
+    }
+   ],
+   "build": ["Plate with bevelled edge, let in between the corner posts.", "Cut the openings for the sockets, the switch and the button.", "Round recesses for the four screws."],
+   "unknown": ["thickness"],
+   "used_for": ["rear_plate"]
+  },
+  {
+   "id": "bottom_plate",
+   "name": "Bottom plate",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 324.9, "c": "photo", "src": "REAR", "tol": 0.1, "how": "x 7.55 to 332.45 at its upper edge"},
+    "d": {"v": 193.0, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "y 6.95 to 199.97 at its upper edge"},
+    "h": {"v": 2.4, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "z 2.12 to 4.5"}
+   },
+   "dims": {
+    "flat_w": {"v": 320.8, "c": "photo", "src": "REAR", "tol": 0.1, "how": "x 9.6 to 330.4 below"},
+    "flat_d": {"v": 188.9, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "y 9.1 to 198.0 below"},
+    "corner_cut_w": {"v": 8.1, "c": "photo", "src": "REAR", "tol": 0.4, "how": "slanted corner, seen from behind"},
+    "corner_cut_d": {"v": 8.2, "c": "drw", "src": "SIDED", "tol": 0.4, "how": "slanted corner, seen from the end"},
+    "notch_rear": {
+     "x0": {"v": 154.3, "c": "photo", "src": "REAR", "tol": 0.1, "how": "round-ended notch in the rear edge"},
+     "x1": {"v": 162.6, "c": "photo", "src": "REAR", "tol": 0.1, "how": "round-ended notch in the rear edge"}
+    },
+    "notch_right": {
+     "y0": {"v": 87.15, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "notch in the right edge"},
+     "y1": {"v": 96.2, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "notch in the right edge"}
+    }
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [[-154.3, -96.55], [154.3, -96.55], [162.45, -88.3], [162.45, 89.6], [154.3, 96.47], [-154.3, 96.47], [-162.45, 89.6], [-162.45, -88.3]],
+      "h": 2.6,
+      "within": {"inset": [[2.1, 0], [1.6, 0.4], [0, 2.3], [0, 2.6]], "w": 324.9, "d": 193.02, "r": 1.0}
+     },
+     {"box": [8.3, 6, 3.4], "r": 1.0, "at": [-11.55, -95.5, 0.3], "cut": true},
+     {"box": [6, 9.05, 3.4], "r": 1.0, "at": [161.0, -11.8, 0.3], "cut": true}
+    ],
+    "c": "drw",
+    "src": "SIDED+REAR",
+    "tol": 0.3,
+    "base": "its underside, 2.12 mm above the desk"
+   },
+   "look": {"type": "panel"},
+   "material": "plastic or painted steel (not seen on any picture)",
+   "colour": "#1a1a1b",
+   "finish": "matt black",
+   "detail": ["Slanted lower edge all round and four slanted corners.", "One notch in the middle of the rear edge and one in the middle of the right edge."],
+   "references": [
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "side view, slanted ends, notch", "pdf_page": 11},
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "rear view, slanted corners, notch",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/21270100.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.thomann.de/be/decksaver_alphatheta_rmx_ignite.htm"
+    }
+   ],
+   "build": ["Plate with sloped edges and cut corners.", "Notch the rear and the right edge."],
+   "unknown": ["the whole underside: no picture of it was found, so screws, vents, labels and print are missing", "material"],
+   "used_for": ["bottom_plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot, long",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "w": {"v": 40.0, "c": "photo", "src": "REAR", "tol": 0.1, "how": "both rear feet, x 20 to 60 and 280 to 320"},
+    "d": {"v": 19.9, "c": "drw", "src": "SIDED", "tol": 0.15, "how": "y 17.8 to 37.7"},
+    "h": {"v": 2.21, "c": "photo", "src": "REAR", "tol": 0.1, "how": "outer feet, desk to the underside of the bottom plate"}
+   },
+   "dims": {"corner_r": {"v": 1.0, "c": "est", "src": null, "tol": 0.8, "how": "not seen from below"}},
+   "look": {"type": "foot"},
+   "material": "black rubber, stuck on (est)",
+   "colour": "#101011",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "width and height",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "depth and height", "pdf_page": 11},
+    {
+     "source": "RFRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/21270099.jpg",
+     "shows": "both front feet of a real unit",
+     "found_on": "https://www.thomann.de/be/decksaver_alphatheta_rmx_ignite.htm"
+    },
+    {
+     "source": "RLEFT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/21270109.jpg",
+     "shows": "both left feet of a real unit",
+     "found_on": "https://www.thomann.de/be/decksaver_alphatheta_rmx_ignite.htm"
+    }
+   ],
+   "build": ["Plain block 40 x 19.9 x 2.2.", "Five pieces: four near the corners, one thinner one in the middle."],
+   "unknown": ["corner radius and pattern of the underside"],
+   "used_for": ["foot_rear_left", "foot_rear_right", "foot_front_left", "foot_front_right"]
+  },
+  {
+   "id": "foot_mid",
+   "name": "Rubber foot in the middle, thinner",
+   "kind": "foot",
+   "count": 1,
+   "size": {
+    "w": {"v": 40.0, "c": "photo", "src": "REAR", "tol": 0.1, "how": "x 150 to 190"},
+    "d": {"v": 19.9, "c": "drw", "src": "SIDED", "tol": 0.15, "how": "y 77.8 to 97.7"},
+    "h": {"v": 1.41, "c": "photo", "src": "REAR", "tol": 0.1, "how": "z 0.80 to 2.21; it does not reach the desk"}
+   },
+   "dims": {"gap_to_desk": {"v": 0.8, "c": "photo", "src": "REAR", "tol": 0.35, "how": "the drawing of the end says 0.47"}},
+   "look": {"type": "foot"},
+   "material": "black rubber, stuck on (est)",
+   "colour": "#0c0c0d",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "width and height",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "depth and height", "pdf_page": 11},
+    {
+     "source": "RREAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/21270100.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.thomann.de/be/decksaver_alphatheta_rmx_ignite.htm"
+    }
+   ],
+   "build": ["As the other feet, 1.4 mm thick."],
+   "unknown": ["corner radius"],
+   "used_for": ["foot_middle"]
+  },
+  {
+   "id": "screw_rear",
+   "name": "Black screw of the rear panel",
+   "kind": "screw",
+   "count": 4,
+   "size": {"dia": {"v": 6.2, "c": "photo", "src": "REAR", "tol": 0.1, "how": "head"}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "rounded head of an M3 screw"}},
+   "dims": {
+    "recess_dia": {"v": 7.6, "c": "photo", "src": "REAR", "tol": 0.1, "how": "round recess in the panel"},
+    "recess_rim_dia": {"v": 8.0, "c": "photo", "src": "REAR", "tol": 0.2, "how": "fine bright rim round the recess"},
+    "cross_w": {"v": 0.82, "c": "photo", "src": "REAR", "tol": 0.1, "how": "cross slot"},
+    "cross_len": {"v": 3.8, "c": "photo", "src": "REAR", "tol": 0.2, "how": "cross slot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [7.6, 0.03], "colour": "#161617"},
+     {"rz": [[0, 0.03], [3.0, 0.03], [3.1, 0.2], [3.1, 0.75], [2.6, 1.25], [1.6, 1.5], [0, 1.6]]},
+     {"box": [3.8, 0.82, 3], "at": [0, 0, 0.8], "cut": true},
+     {"box": [0.82, 3.8, 3], "at": [0, 0, 0.8], "cut": true}
+    ],
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "base": "floor of its recess"
+   },
+   "look": {"type": "other"},
+   "material": "blackened steel",
+   "colour": "#1d1d1f",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "four of them",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "RSOCK",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_4.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/21270100.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.thomann.de/be/decksaver_alphatheta_rmx_ignite.htm"
+    }
+   ],
+   "build": ["Domed head with a cross slot, sunk in a round recess."],
+   "unknown": ["thread and length"],
+   "used_for": ["screw_rear_a", "screw_rear_b", "screw_rear_c", "screw_rear_d"]
+  },
+  {
+   "id": "lock_slot",
+   "name": "Security lock slot",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 7.37, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "y 31.45 to 38.82"},
+    "hgt": {"v": 3.09, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "z 23.67 to 26.76"},
+    "protrude": {"v": 0.02, "c": "est", "src": null, "tol": 0.02, "how": "an opening in the wall"}
+   },
+   "dims": {"corner_r": {"v": 0.6, "c": "drw", "src": "SIDED", "tol": 0.2, "how": "corners"}},
+   "profile": {"kind": "solids", "solids": [{"box": [7.37, 3.09, 0.03], "r": 0.6, "colour": "#030303"}], "c": "drw", "src": "SIDED", "tol": 0.12, "base": "the right wall"},
+   "look": {"type": "socket", "style": "kensington"},
+   "material": "opening in the lower shell",
+   "colour": "#030303",
+   "finish": "black hole",
+   "references": [
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "place and size", "pdf_page": 11},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RRIGHT",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_2.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Cut through the wall of the right end."],
+   "standard_part": "kensington-slot",
+   "used_for": ["right.lock"]
+  },
+  {
+   "id": "knob_small",
+   "name": "Small knob with white pointer",
+   "kind": "knob",
+   "count": 5,
+   "size": {
+    "dia": {"v": 13.95, "c": "photo", "src": "TOP", "tol": 0.1, "how": "foot ring"},
+    "h": {"v": 15.98, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "flat top above the panel"}
+   },
+   "dims": {
+    "foot_ring_h": {"v": 1.0, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "straight edge of the foot ring, h 1.26 to 2.27"},
+    "gap_below": {"v": 1.26, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "foot ring above the panel"},
+    "cone_foot_dia": {"v": 11.04, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "cone at h 2.96"},
+    "cone_top_dia": {"v": 9.4, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "cone at h 15.6"},
+    "top_dia": {"v": 8.84, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "flat top"},
+    "flutes": {"v": 11.0, "c": "photo", "src": "TOP", "tol": 0, "how": "count: one every 30 degrees, none under the pointer"},
+    "flute_w": {"v": 1.85, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "each flute"},
+    "flute_foot_h": {"v": 3.6, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "round lower end of the flutes"},
+    "flute_depth": {"v": 0.35, "c": "photo", "src": "TOP", "tol": 0.1, "how": "at the top edge"},
+    "pointer_w": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.1, "how": "white line; the drawing says 1.04"},
+    "pointer_top_h": {"v": 16.55, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "white line above the panel"},
+    "pointer_y0": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.1, "how": "starts this much in front of the middle"},
+    "pointer_foot_h": {"v": 2.66, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "lower end of the white line on the side"},
+    "pointer_foot_r": {"v": 6.23, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "lower end from the middle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 1.26], [6.97, 1.26], [6.97, 2.27], [5.52, 2.96], [4.7, 15.6], [4.42, 15.98], [0, 15.98]]},
+     {"cyl": [2.8, 30.0], "at": [3.257, -5.641, 3.7], "axis": [-0.032, 0.056, 0.998], "cut": true},
+     {"cyl": [2.8, 30.0], "at": [5.641, -3.257, 3.7], "axis": [-0.056, 0.032, 0.998], "cut": true},
+     {"cyl": [2.8, 30.0], "at": [6.514, -0.0, 3.7], "axis": [-0.065, 0.0, 0.998], "cut": true},
+     {"cyl": [2.8, 30.0], "at": [5.641, 3.257, 3.7], "axis": [-0.056, -0.032, 0.998], "cut": true},
+     {"cyl": [2.8, 30.0], "at": [3.257, 5.641, 3.7], "axis": [-0.032, -0.056, 0.998], "cut": true},
+     {"cyl": [2.8, 30.0], "at": [0.0, 6.514, 3.7], "axis": [-0.0, -0.065, 0.998], "cut": true},
+     {"cyl": [2.8, 30.0], "at": [-3.257, 5.641, 3.7], "axis": [0.032, -0.056, 0.998], "cut": true},
+     {"cyl": [2.8, 30.0], "at": [-5.641, 3.257, 3.7], "axis": [0.056, -0.032, 0.998], "cut": true},
+     {"cyl": [2.8, 30.0], "at": [-6.514, 0.0, 3.7], "axis": [0.065, -0.0, 0.998], "cut": true},
+     {"cyl": [2.8, 30.0], "at": [-5.641, -3.257, 3.7], "axis": [0.056, 0.032, 0.998], "cut": true},
+     {"cyl": [2.8, 30.0], "at": [-3.257, -5.641, 3.7], "axis": [0.032, 0.056, 0.998], "cut": true},
+     {
+      "pts": [[0.5, 15.7], [0.5, 16.3], [0.3, 16.55], [-4.1, 16.55], [-4.66, 16.45], [-5.2, 16.1], [-5.58, 15.35], [-6.23, 2.7], [-5.3, 2.7], [-4.6, 14.6], [-4.1, 15.7]],
+      "d": 1.0,
+      "turn": 90,
+      "colour": "#f1f1f1"
+     },
+     {"cyl": [6.0, 1.4], "at": [0, 0, 0], "colour": "#0c0c0d"}
+    ],
+    "rz": [[0, 1.26], [6.97, 1.26], [6.97, 2.27], [5.52, 2.96], [4.7, 15.6], [4.42, 15.98], [0, 15.98]],
+    "c": "drw",
+    "src": "SIDED+TOP",
+    "tol": 0.12,
+    "base": "the panel under the knob"
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#f1f1f1", "body_color": "#1d1d1f"},
+   "material": "moulded plastic with a soft satin skin (est)",
+   "colour": "#1d1d1f",
+   "finish": "satin black, glossy white pointer",
+   "detail": ["The white pointer is a raised bar: it lies 0.57 mm proud of the flat top, bends over the edge and runs down the side to the foot ring."],
+   "motion": {"kind": "rotate", "axis": "z", "range_deg": {"v": 300.0, "c": "photo", "src": "TOP", "tol": 4, "how": "end marks of the scales at 210 and 150 degrees"}},
+   "mount": "push fit on the shaft of the control below (est 6 mm)",
+   "references": [
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "side view of three of them", "pdf_page": 11},
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "flutes, pointer and foot ring",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "all five at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RLEVER",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_8.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    },
+    {
+     "source": "T1",
+     "url": "https://assets.alphatheta.com/page-assets/rmx-ignite/assets/ignite_rotate_image_01_pc_no_inchi.png",
+     "shows": "pointer from behind",
+     "found_on": "https://alphatheta.com/en/product/effector/rmx-ignite/black/"
+    }
+   ],
+   "build": ["Turn the outline.", "Cut 11 round flutes that lean with the cone and end round above the foot ring.", "Add the raised white bar over top and side."],
+   "unknown": ["shaft and inside"],
+   "used_for": ["global.echo_time", "lever_fx.sub_parameter", "isolate_fx.sub_parameter", "sampler.color_fx", "sampler.volume"]
+  },
+  {
+   "id": "encoder_knob",
+   "name": "Multi encoder knob, no pointer",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 16.03, "c": "photo", "src": "TOP", "tol": 0.08, "how": "foot ring"},
+    "h": {"v": 19.89, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "flat top above the panel"}
+   },
+   "dims": {
+    "foot_ring_h": {"v": 1.17, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "straight edge of the foot ring, h 1.22 to 2.39"},
+    "gap_below": {"v": 1.22, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "foot ring above the panel"},
+    "cone_foot_dia": {"v": 13.5, "c": "photo", "src": "TOP", "tol": 0.1, "how": "cone at h 3.1"},
+    "cone_top_dia": {"v": 11.36, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "cone at h 19.4"},
+    "top_dia": {"v": 10.4, "c": "drw", "src": "SIDED", "tol": 0.3, "how": "flat top"},
+    "flutes": {"v": 12.0, "c": "photo", "src": "TOP", "tol": 0, "how": "count: one every 30 degrees"},
+    "flute_w": {"v": 2.25, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "at the top; 1.95 at the foot"},
+    "flute_foot_h": {"v": 4.22, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "round lower end of the flutes"},
+    "flute_depth": {"v": 0.45, "c": "photo", "src": "TOP", "tol": 0.1, "how": "at the top edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [[0, 1.22], [8.02, 1.22], [8.02, 2.39], [6.75, 3.1], [6.62, 4.2], [6.33, 7.4], [6.16, 9.73], [5.98, 12.52], [5.82, 15.75], [5.67, 19.39], [5.2, 19.89], [0, 19.89]]
+     },
+     {"cyl": [3.4, 30.0], "at": [0.0, -7.864, 4.3], "axis": [-0.0, 0.062, 0.998], "cut": true},
+     {"cyl": [3.4, 30.0], "at": [3.932, -6.81, 4.3], "axis": [-0.031, 0.054, 0.998], "cut": true},
+     {"cyl": [3.4, 30.0], "at": [6.81, -3.932, 4.3], "axis": [-0.054, 0.031, 0.998], "cut": true},
+     {"cyl": [3.4, 30.0], "at": [7.864, -0.0, 4.3], "axis": [-0.062, 0.0, 0.998], "cut": true},
+     {"cyl": [3.4, 30.0], "at": [6.81, 3.932, 4.3], "axis": [-0.054, -0.031, 0.998], "cut": true},
+     {"cyl": [3.4, 30.0], "at": [3.932, 6.81, 4.3], "axis": [-0.031, -0.054, 0.998], "cut": true},
+     {"cyl": [3.4, 30.0], "at": [0.0, 7.864, 4.3], "axis": [-0.0, -0.062, 0.998], "cut": true},
+     {"cyl": [3.4, 30.0], "at": [-3.932, 6.81, 4.3], "axis": [0.031, -0.054, 0.998], "cut": true},
+     {"cyl": [3.4, 30.0], "at": [-6.81, 3.932, 4.3], "axis": [0.054, -0.031, 0.998], "cut": true},
+     {"cyl": [3.4, 30.0], "at": [-7.864, 0.0, 4.3], "axis": [0.062, -0.0, 0.998], "cut": true},
+     {"cyl": [3.4, 30.0], "at": [-6.81, -3.932, 4.3], "axis": [0.054, 0.031, 0.998], "cut": true},
+     {"cyl": [3.4, 30.0], "at": [-3.932, -6.81, 4.3], "axis": [0.031, 0.054, 0.998], "cut": true},
+     {"cyl": [7.0, 1.3], "colour": "#0c0c0d"}
+    ],
+    "rz": [[0, 1.22], [8.02, 1.22], [8.02, 2.39], [6.75, 3.1], [6.62, 4.2], [6.33, 7.4], [6.16, 9.73], [5.98, 12.52], [5.82, 15.75], [5.67, 19.39], [5.2, 19.89], [0, 19.89]],
+    "c": "drw",
+    "src": "SIDED+TOP",
+    "tol": 0.12,
+    "base": "the panel under the knob"
+   },
+   "look": {"type": "encoder", "cap_color": "#1d1d1f", "body_color": "#1d1d1f"},
+   "material": "moulded plastic with a soft satin skin (est)",
+   "colour": "#1d1d1f",
+   "finish": "satin black",
+   "detail": ["The side is slightly hollow (concave) from the foot to the top.", "The knob that stands highest: 72.7 mm above the desk."],
+   "motion": {"kind": "rotate", "axis": "z", "endless": true, "note": "turn to select, press to confirm (manual p.45)"},
+   "mount": "push fit on the shaft of the control below (est 6 mm)",
+   "references": [
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "side view", "pdf_page": 11},
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "flutes and foot ring",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RDISP",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_11.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Turn the slightly hollow outline.", "Cut 12 round flutes."],
+   "unknown": ["shaft and inside", "press travel"],
+   "used_for": ["global.encoder"]
+  },
+  {
+   "id": "knob_isolate",
+   "name": "Large ISOLATE FX knob with silver ring",
+   "kind": "knob",
+   "count": 3,
+   "size": {
+    "dia": {"v": 23.94, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "foot"},
+    "h": {"v": 23.18, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "upper edge above the panel"}
+   },
+   "dims": {
+    "gap_below": {"v": 1.26, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "foot above the panel"},
+    "top_edge_dia": {"v": 21.7, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "upper end of the side, h 22.27"},
+    "top_dia": {"v": 19.8, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "flat rim, h 23.18"},
+    "ring_outer_dia": {"v": 18.64, "c": "photo", "src": "TOP", "tol": 0.1, "how": "silver ring"},
+    "ring_inner_dia": {"v": 14.92, "c": "photo", "src": "TOP", "tol": 0.1, "how": "silver ring"},
+    "disc_dia": {"v": 14.92, "c": "photo", "src": "TOP", "tol": 0.1, "how": "black disc inside the ring"},
+    "disc_below_rim": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a shade deeper than the ring on the angled picture"},
+    "flutes": {"v": 27.0, "c": "photo", "src": "TOP", "tol": 0, "how": "count: one every 12.86 degrees, none under the pointer"},
+    "flute_w": {"v": 1.7, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "each flute"},
+    "flute_depth": {"v": 0.5, "c": "photo", "src": "TOP", "tol": 0.12, "how": "at the top edge"},
+    "pointer_w": {"v": 1.22, "c": "photo", "src": "TOP", "tol": 0.1, "how": "white bar"},
+    "pointer_top_h": {"v": 23.64, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "white bar above the panel"},
+    "pointer_r0": {"v": 5.8, "c": "photo", "src": "TOP", "tol": 0.1, "how": "inner end from the middle"},
+    "pointer_foot_r": {"v": 13.55, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "lower end from the middle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 1.26], [11.97, 1.26], [10.85, 22.27], [9.9, 23.18], [9.33, 23.18], [9.33, 22.4], [0, 22.4]]},
+     {"cyl": [1.9, 22.5], "at": [2.779, -12.174, 0.0], "axis": [-0.012, 0.052, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [5.418, -11.251, 0.0], "axis": [-0.023, 0.048, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [7.786, -9.763, 0.0], "axis": [-0.033, 0.042, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [9.763, -7.786, 0.0], "axis": [-0.042, 0.033, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [11.251, -5.418, 0.0], "axis": [-0.048, 0.023, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [12.174, -2.779, 0.0], "axis": [-0.052, 0.012, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [12.487, -0.0, 0.0], "axis": [-0.053, 0.0, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [12.174, 2.779, 0.0], "axis": [-0.052, -0.012, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [11.251, 5.418, 0.0], "axis": [-0.048, -0.023, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [9.763, 7.786, 0.0], "axis": [-0.042, -0.033, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [7.786, 9.763, 0.0], "axis": [-0.033, -0.042, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [5.418, 11.251, 0.0], "axis": [-0.023, -0.048, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [2.779, 12.174, 0.0], "axis": [-0.012, -0.052, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [0.0, 12.487, 0.0], "axis": [-0.0, -0.053, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [-2.779, 12.174, 0.0], "axis": [0.012, -0.052, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [-5.418, 11.251, 0.0], "axis": [0.023, -0.048, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [-7.786, 9.763, 0.0], "axis": [0.033, -0.042, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [-9.763, 7.786, 0.0], "axis": [0.042, -0.033, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [-11.251, 5.418, 0.0], "axis": [0.048, -0.023, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [-12.174, 2.779, 0.0], "axis": [0.052, -0.012, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [-12.487, 0.0, 0.0], "axis": [0.053, -0.0, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [-12.174, -2.779, 0.0], "axis": [0.052, 0.012, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [-11.251, -5.418, 0.0], "axis": [0.048, 0.023, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [-9.763, -7.786, 0.0], "axis": [0.042, 0.033, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [-7.786, -9.763, 0.0], "axis": [0.033, 0.042, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [-5.418, -11.251, 0.0], "axis": [0.023, 0.048, 0.999], "cut": true},
+     {"cyl": [1.9, 22.5], "at": [-2.779, -12.174, 0.0], "axis": [0.012, 0.052, 0.999], "cut": true},
+     {"xy": [[-2.0, -10.6], [-0.9, -12.0], [0.9, -12.0], [2.0, -10.6]], "h": 21.0, "at": [0, 0, 1.26]},
+     {"rz": [[7.46, 22.3], [9.31, 22.3], [9.31, 23.2], [8.6, 23.2], [7.46, 22.85], [7.46, 22.3]], "colour": "#cfcfd1", "metal": true},
+     {"cyl": [14.92, 0.35], "at": [0, 0, 22.4], "colour": "#151516"},
+     {
+      "pts": [
+       [-5.77, 22.6], [-5.77, 23.25], [-5.93, 23.52], [-6.29, 23.64], [-10.6, 23.64], [-11.17, 23.46], [-12.26, 22.39], [-12.56, 21.73], [-13.55, 1.3], [-11.8, 1.3],
+       [-10.8, 21.2], [-9.9, 22.6]
+      ],
+      "d": 1.22,
+      "turn": 90,
+      "colour": "#f1f1f1"
+     },
+     {"cyl": [9.0, 1.4], "colour": "#0c0c0d"}
+    ],
+    "rz": [[0, 1.26], [11.97, 1.26], [10.85, 22.27], [9.9, 23.18], [9.33, 23.18], [9.33, 22.4], [0, 22.4]],
+    "c": "drw",
+    "src": "SIDED+TOP",
+    "tol": 0.15,
+    "base": "the panel under the knob"
+   },
+   "look": {"type": "knob", "style": "pointer", "cap_color": "#151516", "body_color": "#1d1d1f"},
+   "material": "moulded plastic with a soft satin skin (est)",
+   "colour": "#1d1d1f",
+   "finish": "satin black side, brushed silver ring turned on a lathe, matt black disc, glossy white pointer",
+   "detail": [
+    "The ring shines in light and dark sectors like turned aluminium.",
+    "The white pointer is a raised bar: it starts on the black disc, crosses the ring, bends over the edge and runs down a low nose on the side to the foot."
+   ],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 290.0, "c": "photo", "src": "TOP", "tol": 4, "how": "ends of the printed arcs at 215 and 145 degrees"},
+    "detent": "centre position is no effect (manual p.27)"
+   },
+   "mount": "push fit on the shaft of the control below (est 6 mm)",
+   "references": [
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "side view with every flute", "pdf_page": 11},
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "ring, disc, pointer, flutes",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "ring and nose at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RKNOB",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_7.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    },
+    {
+     "source": "RLEVER",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_8.jpg",
+     "shows": "a real unit at an angle",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Turn the cone and cut 27 flutes over its full height.", "Let in the silver ring and the black disc.", "Add the raised white bar over ring, edge and side."],
+   "unknown": ["shaft and inside"],
+   "used_for": ["isolate_fx.low", "isolate_fx.mid", "isolate_fx.hi"]
+  },
+  {
+   "id": "selector_knob",
+   "name": "Selector knob with two flats and white pointer",
+   "kind": "knob",
+   "count": 1,
+   "size": {
+    "dia": {"v": 12.86, "c": "photo", "src": "TOP", "tol": 0.1, "how": "foot ring"},
+    "h": {"v": 15.92, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "ridge above the panel"}
+   },
+   "dims": {
+    "gap_below": {"v": 1.51, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "foot ring above the panel"},
+    "foot_ring_h": {"v": 0.94, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "straight edge of the foot ring"},
+    "body_foot_dia": {"v": 11.1, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "cone at h 3.07"},
+    "body_top_dia": {"v": 8.2, "c": "photo", "src": "TOP", "tol": 0.3, "how": "round ends of the ridge"},
+    "ridge_w": {"v": 3.93, "c": "photo", "src": "TOP", "tol": 0.1, "how": "flat ridge between the two cuts"},
+    "flat_foot_h": {"v": 5.55, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "lowest point of the two flats"},
+    "pointer_w": {"v": 1.0, "c": "photo", "src": "TOP", "tol": 0.1, "how": "white bar"},
+    "pointer_top_h": {"v": 16.29, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "white bar above the panel"},
+    "pointer_foot_r": {"v": 6.9, "c": "photo", "src": "TOP", "tol": 0.1, "how": "outer end from the middle"},
+    "collar_dia": {"v": 9.2, "c": "drw", "src": "SIDED", "tol": 0.4, "how": "round collar under the knob"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 1.51], [6.43, 1.51], [6.43, 2.45], [5.55, 3.07], [4.4, 15.7], [4.1, 15.92], [0, 15.92]]},
+     {"pts": [[-1.97, 15.98], [-5.42, 5.2], [-20, 5.2], [-20, 30], [-1.97, 30]], "d": 30, "cut": true},
+     {"pts": [[1.97, 15.98], [5.42, 5.2], [20, 5.2], [20, 30], [1.97, 30]], "d": 30, "cut": true},
+     {"pts": [[-3.5, 3.0], [-6.0, 3.0], [-5.6, 14.6], [-5.0, 15.6], [-3.5, 15.9]], "d": 2.3, "turn": 90},
+     {
+      "pts": [[0.35, 15.7], [0.35, 16.1], [0.15, 16.29], [-4.6, 16.29], [-5.5, 16.0], [-6.1, 15.5], [-6.3, 14.8], [-6.85, 2.7], [-6.0, 2.7], [-5.4, 14.0], [-4.6, 15.7]],
+      "d": 1.0,
+      "turn": 90,
+      "colour": "#f1f1f1"
+     },
+     {"cyl": [9.2, 1.55], "colour": "#0c0c0d"}
+    ],
+    "rz": [[0, 1.51], [6.43, 1.51], [6.43, 2.45], [5.55, 3.07], [4.4, 15.7], [4.1, 15.92], [0, 15.92]],
+    "c": "drw",
+    "src": "SIDED+TOP",
+    "tol": 0.25,
+    "base": "the panel under the knob"
+   },
+   "look": {"type": "rotary_switch", "style": "pointer", "cap_color": "#f1f1f1", "body_color": "#1d1d1f"},
+   "material": "moulded plastic with a soft satin skin (est)",
+   "colour": "#1d1d1f",
+   "finish": "satin black, glossy white pointer",
+   "detail": [
+    "A cone with two slanted flats; each flat ends below in a round U-shaped edge.",
+    "Drawn with the pointer to the rear; the unit's picture shows it at DECAY, turned 45 degrees clockwise."
+   ],
+   "motion": {"kind": "rotate", "axis": "z", "steps_deg": [-75, -45, -15, 15, 45, 75], "names": ["ECHO", "SPACE", "FILTER", "PITCH", "DECAY", "SWING"]},
+   "mount": "push fit on the shaft of the control below (est 6 mm)",
+   "references": [
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "side view, turned 45 degrees", "pdf_page": 11},
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "ridge, flats, pointer",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "flats at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RSAMP",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_5.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Turn the cone, cut both flats from the ridge outward.", "Add the raised white bar over the ridge and down the side."],
+   "unknown": ["shaft and inside"],
+   "used_for": ["sampler.color_fx_select"]
+  },
+  {
+   "id": "lever_frame",
+   "name": "Lever slot with slanted rim",
+   "kind": "bezel",
+   "count": 3,
+   "size": {
+    "w": {"v": 28.04, "c": "photo", "src": "TOP", "tol": 0.1, "how": "x 151.72 to 179.76"},
+    "d": {"v": 24.8, "c": "photo", "src": "TOP", "tol": 0.1, "how": "77.16 to 101.96"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.2, "how": "flush with the panel"}
+   },
+   "dims": {
+    "opening_w": {"v": 28.04, "c": "photo", "src": "TOP", "tol": 0.1, "how": "opening in the panel"},
+    "opening_d": {"v": 24.8, "c": "photo", "src": "TOP", "tol": 0.1, "how": "opening in the panel"},
+    "opening_corner_r": {"v": 2.77, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"},
+    "inner_w": {"v": 25.4, "c": "photo", "src": "TOP", "tol": 0.3, "how": "x 152.95 to 178.35"},
+    "inner_d": {"v": 19.71, "c": "photo", "src": "TOP", "tol": 0.1, "how": "79.63 to 99.34"},
+    "depth": {"v": 4.0, "c": "est", "src": null, "tol": 2.0, "how": "to be measured"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [28.0, 24.76, 4.0], "r": 2.75, "at": [0, 0, -4.02]},
+     {"inset": [[2.52, -5], [2.52, -4.0], [0.0, 0.0], [0, 1.0]], "w": 30.44, "d": 24.75, "r": 2.75, "cut": true}
+    ],
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3,
+    "base": "the panel"
+   },
+   "look": {"type": "label"},
+   "material": "part of the upper shell (est)",
+   "colour": "#1b1b1c",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "both outlines",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "TOPD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "the same as lines", "pdf_page": 1},
+    {
+     "source": "RLEVER",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_8.jpg",
+     "shows": "a real unit at an angle",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "all three",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    }
+   ],
+   "build": ["Cut the slot, slant its rear and front rim inward.", "Dark inside."],
+   "used_for": ["lever_fx.low_slot", "lever_fx.mid_slot", "lever_fx.hi_slot"]
+  },
+  {
+   "id": "lever",
+   "name": "FX lever: paddle on a round drum",
+   "kind": "lever",
+   "count": 3,
+   "size": {
+    "w": {"v": 23.5, "c": "photo", "src": "TOP", "tol": 0.1, "how": "x 153.95 to 177.45 at the panel"},
+    "d": {"v": 7.6, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "at the panel"},
+    "h": {"v": 14.68, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "top above the panel, middle position"}
+   },
+   "dims": {
+    "top_w": {"v": 19.4, "c": "photo", "src": "TOP", "tol": 0.3, "how": "flat top, x 156.05 to 175.4"},
+    "top_d": {"v": 4.94, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "flat top"},
+    "light_w": {"v": 2.07, "c": "photo", "src": "TOP", "tol": 0.1, "how": "light bar"},
+    "light_len": {"v": 21.96, "c": "photo", "src": "TOP", "tol": 0.1, "how": "light bar from above, x 154.7 to 176.66"},
+    "light_below_top": {"v": 0.33, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "light bar below the top edge"},
+    "corner_cut": {"v": 0.8, "c": "photo", "src": "TOP", "tol": 0.2, "how": "slanted corners of the paddle seen from above"},
+    "drum_w": {"v": 25.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "x 153.2 to 178.2"},
+    "drum_r": {"v": 13.0, "c": "est", "src": null, "tol": 3.0, "how": "to be measured"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [26.0, 25.0], "at": [-12.5, 0, -13.6], "axis": [1, 0, 0]},
+     {
+      "pts": [[-3.78, -1.0], [-3.02, 14.13], [-2.47, 14.68], [2.47, 14.68], [3.02, 14.13], [3.78, -1.0]],
+      "d": 30,
+      "turn": 90,
+      "within": [
+       {"pts": [[-11.75, -1], [-11.0, 11.6], [-10.6, 13.6], [-9.7, 14.7], [9.7, 14.7], [10.6, 13.6], [11.0, 11.6], [11.75, -1]], "d": 20},
+       {"xy": [[-11.75, -2.9], [-10.9, -3.9], [10.9, -3.9], [11.75, -2.9], [11.75, 2.9], [10.9, 3.9], [-10.9, 3.9], [-11.75, 2.9]], "h": 20, "at": [0, 0, -2]}
+      ]
+     },
+     {
+      "pts": [[-11.55, 0.65], [-10.95, 11.5], [-10.5, 13.5], [-9.6, 14.75], [9.6, 14.75], [10.5, 13.5], [10.95, 11.5], [11.55, 0.65]],
+      "d": 2.07,
+      "colour": "#ff5a14",
+      "glow": 1.0
+     }
+    ],
+    "c": "drw",
+    "src": "SIDED+TOP",
+    "tol": 0.3,
+    "base": "the panel"
+   },
+   "look": {"type": "paddle_lever", "light": "#ff5a14", "cap_color": "#1d1d1f"},
+   "material": "moulded plastic, clear light bar in a groove",
+   "colour": "#1d1d1f",
+   "finish": "satin black, orange light bar",
+   "detail": [
+    "The light bar lies in a groove 2.4 mm wide that runs over the top and down both ends to 0.6 mm above the panel.",
+    "The paddle stands on a round drum that fills the slot; drum and paddle tilt together."
+   ],
+   "light": {"colour": "#ff5a14", "where": "the bar over the top and down both ends; orange on the maker's picture, red-orange on real photos"},
+   "motion": {
+    "kind": "tilt",
+    "axis": "x",
+    "positions": ["HOLD (to the rear, stays)", "middle (off)", "ON (toward the player, springs back)"],
+    "tilt_deg": {"v": 25.0, "c": "est", "src": null, "tol": 10, "how": "not stated; photos show the paddle leaning far over"}
+   },
+   "references": [
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "side view of paddle and groove", "pdf_page": 11},
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "plan",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "paddle, drum and light bar",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RLEVER",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_8.jpg",
+     "shows": "a real unit, two levers pulled to ON",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    },
+    {
+     "source": "T1",
+     "url": "https://assets.alphatheta.com/page-assets/rmx-ignite/assets/ignite_rotate_image_01_pc_no_inchi.png",
+     "shows": "from behind",
+     "found_on": "https://alphatheta.com/en/product/effector/rmx-ignite/black/"
+    }
+   ],
+   "build": ["Paddle from side and front outline, corners cut slantwise.", "Groove with the clear bar over top and ends.", "Drum below, turning about an axis along the width."],
+   "unknown": ["tilt angle of both end positions"],
+   "used_for": ["lever_fx.low", "lever_fx.mid", "lever_fx.hi"]
+  },
+  {
+   "id": "key_source",
+   "name": "FX SOURCE key, white translucent with a black window",
+   "kind": "button",
+   "count": 2,
+   "size": {
+    "w": {"v": 10.03, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "d": {"v": 7.96, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "h": {"v": 1.47, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "above the panel"}
+   },
+   "dims": {
+    "edge_w": {"v": 0.33, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "edge_h": {"v": 0.48, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "window_w": {"v": 8.41, "c": "photo", "src": "TOP", "tol": 0.1, "how": "black window, x 8.12 to 16.53"},
+    "window_d": {"v": 6.82, "c": "photo", "src": "TOP", "tol": 0.1, "how": "black window"},
+    "opening_w": {"v": 11.57, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"},
+    "opening_d": {"v": 9.5, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[-0.03, -1.5], [0, 0], [0.07, 0.99], [0.4, 1.47]], "w": 10.03, "d": 7.96, "r": 1.0, "colour": "#e6e5ee", "glow": 0.7},
+     {"box": [8.41, 6.82, 0.04], "r": 0.3, "at": [0, 0, 1.45], "colour": "#141415"}
+    ],
+    "c": "drw",
+    "src": "SIDED+TOP",
+    "tol": 0.12,
+    "base": "the panel"
+   },
+   "look": {"type": "button", "style": "framed", "light": "#f3f1f6", "cap_color": "#141415"},
+   "material": "frosted translucent plastic, black film on top",
+   "colour": "#e6e5ee",
+   "finish": "unlit: light grey sides; lit: sides and letters glow white",
+   "detail": ["The lit white sides show all round the black window."],
+   "light": {"colour": "#f3f1f6", "where": "sides and letters, white when on"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a tact switch below (not stated)"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "plan, lit",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "height and edge", "pdf_page": 11},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "lit sides at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RDISP",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_11.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["White cap with a slanted edge.", "Black window on top with clear letters."],
+   "unknown": ["inside, switch and light guide"],
+   "used_for": ["global.source_input", "global.source_smplr"]
+  },
+  {
+   "id": "key_square",
+   "name": "Black key with lit letters",
+   "kind": "button",
+   "count": 5,
+   "size": {
+    "w": {"v": 13.85, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "d": {"v": 7.96, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "h": {"v": 1.47, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "above the panel"}
+   },
+   "dims": {
+    "edge_w": {"v": 0.33, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "edge_h": {"v": 0.48, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "opening_w": {"v": 15.39, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"},
+    "opening_d": {"v": 9.5, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[-0.03, -1.5], [0, 0], [0.07, 0.99], [0.4, 1.47]], "w": 13.85, "d": 7.96, "r": 0.6}],
+    "c": "drw",
+    "src": "SIDED+TOP",
+    "tol": 0.12,
+    "base": "the panel"
+   },
+   "look": {"type": "button", "style": "transport", "light": "#f4f0f3", "cap_color": "#1c1c1e"},
+   "material": "moulded plastic, letters lit from behind",
+   "colour": "#1c1c1e",
+   "finish": "satin black",
+   "detail": ["BACK, BROWSE, SYNC, AUTO and TAP: the same cap with another word."],
+   "light": {"colour": "#f4f0f3", "where": "letters: white; AUTO glows red when it is on"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a tact switch below (not stated)"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "plan",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "height and edge", "pdf_page": 11},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "slanted edges",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RDISP",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_11.jpg",
+     "shows": "BACK and BROWSE of a real unit",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Cap with slanted upper edge, letters as a clear film."],
+   "unknown": ["inside, switch and light guide"],
+   "used_for": ["display.back", "display.browse", "global.beat_sync", "global.auto", "global.tap"]
+  },
+  {
+   "id": "key_nudge_minus",
+   "name": "PHASE NUDGE minus key, rising outward",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.42, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "d": {"v": 6.95, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "h": {"v": 2.1, "c": "photo", "src": "REAR", "tol": 0.2, "how": "outer end; 1.45 at the inner end"}
+   },
+   "dims": {
+    "edge_w": {"v": 0.33, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "edge_h": {"v": 0.48, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "outer_h": {"v": 2.1, "c": "photo", "src": "REAR", "tol": 0.2, "how": "outer end above the panel"},
+    "inner_h": {"v": 1.45, "c": "photo", "src": "REAR", "tol": 0.2, "how": "inner end above the panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[5.21, -1.5], [5.21, 0.95], [4.75, 1.45], [-4.3, 2.1], [-5.21, 0.95], [-5.21, -1.5]],
+      "d": 6.95,
+      "within": {"inset": [[-0.03, -1.5], [0, 0], [0.07, 1.3], [0.42, 2.2]], "w": 10.42, "d": 6.95, "r": 0.6}
+     }
+    ],
+    "c": "photo",
+    "src": "REAR+TOP",
+    "tol": 0.25,
+    "base": "the panel",
+    "note": "the plus key is the mirror image of the minus key"
+   },
+   "look": {"type": "button", "style": "transport", "light": "#f4f0f3", "cap_color": "#1c1c1e"},
+   "material": "moulded plastic, sign lit from behind",
+   "colour": "#1c1c1e",
+   "finish": "satin black",
+   "detail": ["The top slants up toward the outer end, so a finger feels the difference to RESET."],
+   "light": {"colour": "#f4f0f3", "where": "sign, white"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a tact switch below (not stated)"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "slanted top behind the rear edge",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "plan",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "TOPD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "plan as lines", "pdf_page": 1},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "both keys at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    }
+   ],
+   "build": ["Cap with a slanting top, higher outside.", "Mirror it for the other key."],
+   "unknown": ["inside, switch and light guide"],
+   "used_for": ["global.phase_minus"]
+  },
+  {
+   "id": "key_nudge_plus",
+   "name": "PHASE NUDGE plus key, rising outward",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 10.42, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "d": {"v": 6.95, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "h": {"v": 2.1, "c": "photo", "src": "REAR", "tol": 0.2, "how": "outer end; 1.45 at the inner end"}
+   },
+   "dims": {
+    "edge_w": {"v": 0.33, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "edge_h": {"v": 0.48, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "outer_h": {"v": 2.1, "c": "photo", "src": "REAR", "tol": 0.2, "how": "outer end above the panel"},
+    "inner_h": {"v": 1.45, "c": "photo", "src": "REAR", "tol": 0.2, "how": "inner end above the panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[-5.21, -1.5], [-5.21, 0.95], [-4.75, 1.45], [4.3, 2.1], [5.21, 0.95], [5.21, -1.5]],
+      "d": 6.95,
+      "within": {"inset": [[-0.03, -1.5], [0, 0], [0.07, 1.3], [0.42, 2.2]], "w": 10.42, "d": 6.95, "r": 0.6}
+     }
+    ],
+    "c": "photo",
+    "src": "REAR+TOP",
+    "tol": 0.25,
+    "base": "the panel",
+    "note": "the plus key is the mirror image of the minus key"
+   },
+   "look": {"type": "button", "style": "transport", "light": "#f4f0f3", "cap_color": "#1c1c1e"},
+   "material": "moulded plastic, sign lit from behind",
+   "colour": "#1c1c1e",
+   "finish": "satin black",
+   "detail": ["The top slants up toward the outer end, so a finger feels the difference to RESET."],
+   "light": {"colour": "#f4f0f3", "where": "sign, white"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a tact switch below (not stated)"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "slanted top behind the rear edge",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "plan",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "TOPD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "plan as lines", "pdf_page": 1},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "both keys at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    }
+   ],
+   "build": ["Cap with a slanting top, higher outside.", "Mirror it for the other key."],
+   "unknown": ["inside, switch and light guide"],
+   "used_for": ["global.phase_plus"]
+  },
+  {
+   "id": "key_reset",
+   "name": "PHASE RESET key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 18.14, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "d": {"v": 6.95, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "h": {"v": 1.4, "c": "drw", "src": "SIDED", "tol": 0.2, "how": "above the panel"}
+   },
+   "dims": {
+    "edge_w": {"v": 0.33, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "edge_h": {"v": 0.48, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[-0.03, -1.5], [0, 0], [0.07, 0.92], [0.4, 1.4]], "w": 18.14, "d": 6.95, "r": 0.4}],
+    "c": "drw",
+    "src": "SIDED+TOP",
+    "tol": 0.15,
+    "base": "the panel"
+   },
+   "look": {"type": "button", "style": "transport", "light": "#f4f0f3", "cap_color": "#1c1c1e"},
+   "material": "moulded plastic, letters lit from behind",
+   "colour": "#1c1c1e",
+   "finish": "satin black",
+   "light": {"colour": "#f4f0f3", "where": "letters, white"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a tact switch below (not stated)"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "plan",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "height behind the rear edge",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    }
+   ],
+   "build": ["Cap between the two nudge keys, gaps 0.8 mm."],
+   "unknown": ["inside, switch and light guide"],
+   "used_for": ["global.phase_reset"]
+  },
+  {
+   "id": "key_leverfx",
+   "name": "LEVER FX key",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "w": {"v": 19.37, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "d": {"v": 8.06, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "h": {"v": 1.47, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "above the panel"}
+   },
+   "dims": {
+    "edge_w": {"v": 0.33, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "edge_h": {"v": 0.48, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "gap": {"v": 0.63, "c": "photo", "src": "TOP", "tol": 0.1, "how": "between two keys"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[-0.03, -1.5], [0, 0], [0.07, 0.99], [0.4, 1.47]], "w": 19.37, "d": 8.06, "r": 0.3}],
+    "c": "drw",
+    "src": "SIDED+TOP",
+    "tol": 0.12,
+    "base": "the panel"
+   },
+   "look": {"type": "button", "style": "transport", "light": "#ff5010", "cap_color": "#1c1c1e"},
+   "material": "moulded plastic, letters lit from behind",
+   "colour": "#1c1c1e",
+   "finish": "satin black",
+   "detail": ["Six in one slot: ECHO, REVERB, JUGGLE, REVERSE, SOLO, STRETCH."],
+   "light": {"colour": "#ff5010", "where": "letters, orange-red; the selected key blinks (manual p.25)"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a tact switch below (not stated)"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "plan",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "height and edge", "pdf_page": 11},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RTOP",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/02/07_Pioneer_RMX-Ignite_Test_Review.jpg",
+     "shows": "a real unit, lit",
+     "found_on": "https://www.bonedo.de/artikel/alphatheta-rmx-ignite-dj-effektgeraet-test/"
+    }
+   ],
+   "build": ["Cap with slanted upper edge.", "Six side by side, pitch 20.0 mm."],
+   "unknown": ["inside, switch and light guide"],
+   "used_for": ["lever_fx.echo", "lever_fx.reverb", "lever_fx.juggle", "lever_fx.reverse", "lever_fx.solo", "lever_fx.stretch"]
+  },
+  {
+   "id": "key_isolatefx",
+   "name": "ISOLATE FX key",
+   "kind": "button",
+   "count": 6,
+   "size": {
+    "w": {"v": 19.37, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "d": {"v": 8.06, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "h": {"v": 1.51, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "above the panel"}
+   },
+   "dims": {
+    "edge_w": {"v": 0.33, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "edge_h": {"v": 0.48, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "gap": {"v": 0.63, "c": "photo", "src": "TOP", "tol": 0.1, "how": "between two keys"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[-0.03, -1.5], [0, 0], [0.07, 1.03], [0.4, 1.51]], "w": 19.37, "d": 8.06, "r": 0.3}],
+    "c": "drw",
+    "src": "SIDED+TOP",
+    "tol": 0.12,
+    "base": "the panel"
+   },
+   "look": {"type": "button", "style": "transport", "light": "#ffa200", "cap_color": "#1c1c1e"},
+   "material": "moulded plastic, letters lit from behind",
+   "colour": "#1c1c1e",
+   "finish": "satin black",
+   "detail": ["Six in one slot: TAPE ECHO, REVERB, DRIVE, FILTER, DUCKER, RHYTHM."],
+   "light": {"colour": "#ffa200", "where": "letters, amber; the selected key blinks (manual p.26)"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a tact switch below (not stated)"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "plan",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "height and edge", "pdf_page": 11},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RKNOB",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_7.jpg",
+     "shows": "a real unit, lit",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Same cap as LEVER FX, other light."],
+   "unknown": ["inside, switch and light guide"],
+   "used_for": ["isolate_fx.tape_echo", "isolate_fx.reverb", "isolate_fx.drive", "isolate_fx.filter", "isolate_fx.ducker", "isolate_fx.rhythm"]
+  },
+  {
+   "id": "key_release",
+   "name": "RELEASE key, square",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 24.44, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "d": {"v": 24.44, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "h": {"v": 1.52, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "above the panel"}
+   },
+   "dims": {
+    "edge_w": {"v": 0.55, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "edge_h": {"v": 0.53, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted upper edge"},
+    "opening_w": {"v": 26.91, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"},
+    "opening_d": {"v": 26.91, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"},
+    "opening_corner_r": {"v": 2.24, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"},
+    "frame_outer": {"v": 22.46, "c": "photo", "src": "TOP", "tol": 0.1, "how": "printed white frame"},
+    "frame_line": {"v": 0.46, "c": "photo", "src": "TOP", "tol": 0.1, "how": "printed white frame"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[-0.03, -1.5], [0, 0], [0.07, 0.99], [0.62, 1.52]], "w": 24.44, "d": 24.44, "r": 1.4}],
+    "c": "drw",
+    "src": "SIDED+TOP",
+    "tol": 0.12,
+    "base": "the panel"
+   },
+   "look": {"type": "button", "style": "framed", "light": "#ff2606", "cap_color": "#1c1c1e"},
+   "material": "moulded plastic, letters lit from behind",
+   "colour": "#1c1c1e",
+   "finish": "satin black, thin white frame",
+   "light": {"colour": "#ff2606", "where": "letters, red"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "large key, not stated"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "plan, frame, letters",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "height and edge", "pdf_page": 11},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RLEVER",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_8.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Square cap with rounded corners and a slanted edge.", "Thin white frame 1 mm inside the edge."],
+   "unknown": ["inside, switch and light guide"],
+   "used_for": ["release_echo.release"]
+  },
+  {
+   "id": "roll_frame",
+   "name": "Sunk field of the SAMPLE ROLL keys",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 87.67, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "outer edge"},
+    "d": {"v": 34.41, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "outer edge"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.2, "how": "flush with the panel"}
+   },
+   "dims": {
+    "opening_w": {"v": 87.67, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"},
+    "opening_d": {"v": 34.41, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"},
+    "opening_corner_r": {"v": 2.49, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"},
+    "inner_w": {"v": 84.72, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "foot of the slanted rim"},
+    "inner_d": {"v": 31.46, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "foot of the slanted rim"},
+    "depth": {"v": 3.0, "c": "est", "src": null, "tol": 1.5, "how": "to be measured"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [87.63, 34.37, 3.4], "r": 2.47, "at": [0, 0, -3.4]},
+     {"inset": [[1.47, -2.9], [1.47, -2.6], [0, 0.0], [0, 1.0]], "w": 87.65, "d": 34.39, "r": 2.48, "cut": true}
+    ],
+    "c": "drw",
+    "src": "TOPD+TOP",
+    "tol": 0.3,
+    "base": "the panel"
+   },
+   "look": {"type": "label"},
+   "material": "part of the upper shell (est)",
+   "colour": "#1b1b1c",
+   "finish": "matt",
+   "references": [
+    {"source": "TOPD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "both outlines", "pdf_page": 1},
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "plan",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "slanted rim",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RSAMP",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_5.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Sunk field with a slanted rim 1.5 mm wide all round, corners 2.5."],
+   "used_for": ["sampler.roll_field"]
+  },
+  {
+   "id": "key_roll",
+   "name": "SAMPLE ROLL key",
+   "kind": "button",
+   "count": 10,
+   "size": {
+    "w": {"v": 16.2, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "d": {"v": 14.73, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "cap"},
+    "h": {"v": 1.9, "c": "est", "src": null, "tol": 0.8, "how": "stands on the floor of the sunk field; top about 1.2 mm under the panel"}
+   },
+   "dims": {
+    "edge_w": {"v": 0.48, "c": "photo", "src": "TOP", "tol": 0.1, "how": "slanted upper edge"},
+    "pitch_x": {"v": 16.8, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "from key to key"},
+    "pitch_y": {"v": 15.27, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "from key to key"},
+    "top_below_panel": {"v": 0.7, "c": "est", "src": null, "tol": 0.8, "how": "to be measured"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"inset": [[0, 0], [0, 1.4], [0.48, 1.9]], "w": 16.2, "d": 14.73, "r": 0.25}],
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3,
+    "base": "floor of the sunk field"
+   },
+   "look": {"type": "button", "style": "transport", "light": "#f3f1f6", "cap_color": "#212123"},
+   "material": "moulded plastic, figures lit from behind",
+   "colour": "#212123",
+   "finish": "satin black",
+   "detail": ["Ten keys in two rows: 1/8 1/4 1/2 1 2 and 1/6 1/3 2/3 3/4 4."],
+   "light": {"colour": "#f3f1f6", "where": "figures, white; goes out while the key is held (manual p.35)"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a tact switch below (not stated)"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "plan",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "TOPD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "plan as lines", "pdf_page": 1},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "slanted edges",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RSAMP",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_5.jpg",
+     "shows": "a real unit, lit",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Cap with a slanted edge, ten side by side."],
+   "unknown": ["inside, switch and light guide"],
+   "used_for": [
+    "sampler.roll_1_8",
+    "sampler.roll_1_4",
+    "sampler.roll_1_2",
+    "sampler.roll_1",
+    "sampler.roll_2",
+    "sampler.roll_1_6",
+    "sampler.roll_1_3",
+    "sampler.roll_2_3",
+    "sampler.roll_3_4",
+    "sampler.roll_4"
+   ]
+  },
+  {
+   "id": "key_overdub",
+   "name": "Round key OVERDUB / DELETE",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 12.1, "c": "photo", "src": "TOP", "tol": 0.1, "how": "cap, 27.14 to 39.24"},
+    "h": {"v": 1.0, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "above the panel"}
+   },
+   "dims": {
+    "opening_dia": {"v": 15.6, "c": "photo", "src": "TOP", "tol": 0.1, "how": "upper edge of the slanted opening, 25.44 to 41.0"},
+    "opening_foot_dia": {"v": 13.45, "c": "photo", "src": "TOP", "tol": 0.1, "how": "lower edge of the slanted opening, 26.47 to 39.93"},
+    "top_dia": {"v": 10.93, "c": "photo", "src": "TOP", "tol": 0.1, "how": "flat top"},
+    "edge_h": {"v": 0.46, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted edge"},
+    "light_dia": {"v": 4.04, "c": "photo", "src": "TOP", "tol": 0.1, "how": "round light in the middle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -1.5], [6.05, -1.5], [6.05, 0.54], [5.46, 1.0], [0, 1.0]]},
+     {"cyl": [4.04, 0.04], "at": [0, 0, 0.99], "colour": "#ff2606", "glow": 1.0},
+     {"rz": [[6.72, -1.3], [7.8, 0.0], [7.8, -1.6], [6.72, -1.6], [6.72, -1.3]], "colour": "#29292a"}
+    ],
+    "c": "photo",
+    "src": "TOP+SIDED",
+    "tol": 0.12,
+    "base": "the panel"
+   },
+   "look": {"type": "button", "style": "round", "light": "#ff2606", "cap_color": "#1c1c1e"},
+   "material": "moulded plastic, clear light in the middle",
+   "colour": "#1c1c1e",
+   "finish": "satin black",
+   "detail": ["The opening is a slanted ring 1.1 mm wide; a dark gap of 0.7 mm runs round the cap."],
+   "light": {"colour": "#ff2606", "where": "round light in the middle, red when on"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a tact switch below (not stated)"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "rings and light",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "height and edge", "pdf_page": 11},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RSAMP",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_5.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Turned cap with a slanted edge.", "Round red light, dia 4."],
+   "unknown": ["inside, switch and light guide"],
+   "used_for": ["sampler.overdub"]
+  },
+  {
+   "id": "key_hold",
+   "name": "Round key HOLD / MUTE",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 12.1, "c": "photo", "src": "TOP", "tol": 0.1, "how": "cap, 27.14 to 39.24"},
+    "h": {"v": 1.0, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "above the panel"}
+   },
+   "dims": {
+    "opening_dia": {"v": 15.6, "c": "photo", "src": "TOP", "tol": 0.1, "how": "upper edge of the slanted opening, 25.44 to 41.0"},
+    "opening_foot_dia": {"v": 13.45, "c": "photo", "src": "TOP", "tol": 0.1, "how": "lower edge of the slanted opening, 26.47 to 39.93"},
+    "top_dia": {"v": 10.93, "c": "photo", "src": "TOP", "tol": 0.1, "how": "flat top"},
+    "edge_h": {"v": 0.46, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "slanted edge"},
+    "light_dia": {"v": 4.04, "c": "photo", "src": "TOP", "tol": 0.1, "how": "round light in the middle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -1.5], [6.05, -1.5], [6.05, 0.54], [5.46, 1.0], [0, 1.0]]},
+     {"cyl": [4.04, 0.04], "at": [0, 0, 0.99], "colour": "#faf9fa", "glow": 1.0},
+     {"rz": [[6.72, -1.3], [7.8, 0.0], [7.8, -1.6], [6.72, -1.6], [6.72, -1.3]], "colour": "#29292a"}
+    ],
+    "c": "photo",
+    "src": "TOP+SIDED",
+    "tol": 0.12,
+    "base": "the panel"
+   },
+   "look": {"type": "button", "style": "round", "light": "#faf9fa", "cap_color": "#1c1c1e"},
+   "material": "moulded plastic, clear light in the middle",
+   "colour": "#1c1c1e",
+   "finish": "satin black",
+   "detail": ["The opening is a slanted ring 1.1 mm wide; a dark gap of 0.7 mm runs round the cap."],
+   "light": {"colour": "#faf9fa", "where": "round light in the middle, white when on"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "a tact switch below (not stated)"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "rings and light",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "height and edge", "pdf_page": 11},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RSAMP",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_5.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Turned cap with a slanted edge.", "Round white light, dia 4."],
+   "unknown": ["inside, switch and light guide"],
+   "used_for": ["sampler.hold"]
+  },
+  {
+   "id": "pad",
+   "name": "SAMPLE TRIGGER pad, white rim and black window",
+   "kind": "pad",
+   "count": 4,
+   "size": {
+    "w": {"v": 17.54, "c": "drw", "src": "SIDED", "tol": 0.25, "how": "side view at the panel"},
+    "d": {"v": 17.54, "c": "drw", "src": "SIDED", "tol": 0.25, "how": "side view at the panel"},
+    "h": {"v": 2.04, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "above the panel"}
+   },
+   "dims": {
+    "opening_w": {"v": 18.94, "c": "photo", "src": "TOP", "tol": 0.1, "how": "opening in the panel"},
+    "opening_d": {"v": 18.96, "c": "photo", "src": "TOP", "tol": 0.1, "how": "opening in the panel"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "TOPD", "tol": 0.4, "how": "opening in the panel"},
+    "window_w": {"v": 15.92, "c": "photo", "src": "TOP", "tol": 0.1, "how": "black window"},
+    "window_d": {"v": 15.89, "c": "photo", "src": "TOP", "tol": 0.1, "how": "black window"},
+    "edge_r": {"v": 0.5, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "rounded upper edge"},
+    "corner_r": {"v": 1.6, "c": "photo", "src": "TOP", "tol": 0.3, "how": "seen from above"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[-0.1, -1.6], [0, 0], [0.03, 1.55], [0.17, 1.9], [0.5, 2.04]], "w": 17.54, "d": 17.54, "r": 1.6, "colour": "#e6e5ee", "glow": 0.8},
+     {"box": [15.92, 15.89, 0.04], "r": 0.25, "at": [0, 0, 2.02], "colour": "#141415"}
+    ],
+    "c": "drw",
+    "src": "SIDED+TOP",
+    "tol": 0.2,
+    "base": "the panel"
+   },
+   "look": {"type": "performance_pad", "unlit": "#c9c8d0", "lit": "#f3f1f6", "cap_color": "#141415"},
+   "material": "translucent white rubber or plastic, black film on top",
+   "colour": "#e6e5ee",
+   "finish": "unlit: pale grey rim; lit: the rim glows white",
+   "detail": ["A small letter A to D in the upper left corner of the window."],
+   "light": {"colour": "#f3f1f6", "where": "the rim round the window and the letter, white; blinks when a slot is chosen (manual p.50)"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "not stated"}},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "plan, lit",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "height and rounded edge", "pdf_page": 11},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "lit rims at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RPAD",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/Screenshot-2026-01-14-at-1.10.12%E2%80%AFpm.png",
+     "shows": "a real unit from very close",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "RSAMP",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_5.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Translucent block with a rounded edge.", "Black window 15.9 square on top."],
+   "unknown": ["inside, switch and light guide"],
+   "used_for": ["sampler.trigger_a", "sampler.trigger_b", "sampler.trigger_c", "sampler.trigger_d"]
+  },
+  {
+   "id": "slide_bed",
+   "name": "Sunk bed of the DRY / MUTE switch",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.85, "c": "photo", "src": "TOP", "tol": 0.1, "how": "x 312.6 to 327.45"},
+    "d": {"v": 7.8, "c": "photo", "src": "TOP", "tol": 0.1, "how": "136.85 to 144.65"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.2, "how": "flush with the panel"}
+   },
+   "dims": {
+    "opening_w": {"v": 14.85, "c": "photo", "src": "TOP", "tol": 0.1, "how": "opening in the panel"},
+    "opening_d": {"v": 7.8, "c": "photo", "src": "TOP", "tol": 0.1, "how": "opening in the panel"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "TOP", "tol": 0.2, "how": "opening in the panel"},
+    "depth": {"v": 2.0, "c": "est", "src": null, "tol": 1.0, "how": "to be measured"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [14.8, 7.75, 3.0], "r": 1.33, "at": [0, 0, -3.0]}, {"inset": [[0.55, -2.0], [0.1, 0], [0.1, 1]], "w": 14.8, "d": 7.75, "r": 1.33, "cut": true}],
+    "c": "photo",
+    "src": "TOP",
+    "tol": 0.3,
+    "base": "the panel"
+   },
+   "look": {"type": "label"},
+   "material": "part of the upper shell (est)",
+   "colour": "#1a1a1b",
+   "finish": "matt",
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "plan",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "RELD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "drawing of the section", "pdf_page": 32},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "at an angle",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RLEVER",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_8.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Sunk bed with rounded corners; the cap slides in it."],
+   "used_for": ["release_echo.switch_bed"]
+  },
+  {
+   "id": "slide_cap",
+   "name": "Cap of the DRY / MUTE switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.05, "c": "photo", "src": "TOP", "tol": 0.1, "how": "x 317.0 to 326.05"},
+    "d": {"v": 5.6, "c": "photo", "src": "TOP", "tol": 0.1, "how": "137.9 to 143.5"},
+    "h": {"v": 4.06, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "above the panel"}
+   },
+   "dims": {
+    "top_w": {"v": 3.45, "c": "photo", "src": "TOP", "tol": 0.1, "how": "flat top, x 319.65 to 323.1"},
+    "top_d": {"v": 4.55, "c": "photo", "src": "TOP", "tol": 0.1, "how": "flat top, 138.42 to 142.97"},
+    "ribs": {"v": 2.0, "c": "photo", "src": "TOP", "tol": 0, "how": "count: two fine dark grooves across the top, 0.8 mm apart"},
+    "rib_len": {"v": 3.6, "c": "photo", "src": "TOP", "tol": 0.1, "how": "grooves"},
+    "positions": 2
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [[-4.5, -1.9], [-4.5, 0.4], [-1.75, 3.9], [-1.5, 4.06], [1.5, 4.06], [1.75, 3.9], [4.5, 0.4], [4.5, -1.9]],
+      "d": 12,
+      "within": {"pts": [[-2.8, -2.0], [-2.3, 3.7], [-2.05, 4.06], [2.05, 4.06], [2.3, 3.7], [2.8, -2.0]], "d": 20, "turn": 90}
+     },
+     {"box": [0.3, 3.6, 0.5], "at": [-0.35, 0, 3.75], "cut": true},
+     {"box": [0.3, 3.6, 0.5], "at": [0.42, 0, 3.75], "cut": true}
+    ],
+    "c": "drw",
+    "src": "SIDED+TOP",
+    "tol": 0.25,
+    "base": "the panel"
+   },
+   "look": {"type": "switch", "style": "slide", "cap_color": "#1c1c1e"},
+   "material": "moulded plastic",
+   "colour": "#1c1c1e",
+   "finish": "satin black",
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": {"v": 3.0, "c": "photo", "src": "TOP", "tol": 0.3, "how": "from dot to dot of the print"}, "positions": ["DRY", "MUTE"]},
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "plan, at MUTE",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "SIDED", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "side view", "pdf_page": 11},
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "slanted sides",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    },
+    {
+     "source": "RLEVER",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_8.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Roof-shaped cap: long slanted sides left and right, steep sides front and rear.", "Two fine grooves across the top."],
+   "unknown": ["how deep the grooves are"],
+   "used_for": ["release_echo.switch"]
+  },
+  {
+   "id": "row_floor",
+   "name": "Dark floor under a row of six keys",
+   "kind": "bezel",
+   "count": 2,
+   "size": {
+    "w": {"v": 120.9, "c": "drw", "src": "TOPD", "tol": 0.2, "how": "inside the slot"},
+    "d": {"v": 9.45, "c": "drw", "src": "TOPD", "tol": 0.2, "how": "inside the slot"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.2, "how": "lies deep in the slot"}
+   },
+   "dims": {
+    "opening_w": {"v": 120.98, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "slot in the panel"},
+    "opening_d": {"v": 9.52, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "slot in the panel"},
+    "opening_corner_r": {"v": 0.5, "c": "drw", "src": "TOPD", "tol": 0.3, "how": "slot in the panel"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [120.9, 9.45, 0.2], "at": [0, 0, -1.7]}], "c": "drw", "src": "TOPD", "tol": 0.2, "base": "the panel"},
+   "look": {"type": "label"},
+   "material": "inner frame, plastic (est)",
+   "colour": "#0b0b0c",
+   "finish": "matt",
+   "references": [
+    {"source": "TOPD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "slot as a line", "pdf_page": 1},
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "slot",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "dark gap at both ends",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    }
+   ],
+   "build": ["One long slot for six keys; dark inside."],
+   "unknown": ["real depth"],
+   "used_for": ["lever_fx.floor", "isolate_fx.floor"]
+  },
+  {
+   "id": "phase_floor",
+   "name": "Dark floor under the PHASE keys",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 46.15, "c": "drw", "src": "TOPD", "tol": 0.2, "how": "inside the opening"},
+    "d": {"v": 9.4, "c": "drw", "src": "TOPD", "tol": 0.2, "how": "inside the opening"},
+    "h": {"v": 0.05, "c": "est", "src": null, "tol": 0.2, "how": "lies deep in the opening"}
+   },
+   "dims": {
+    "opening_w": {"v": 46.23, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"},
+    "opening_d": {"v": 9.46, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"},
+    "opening_corner_r": {"v": 1.4, "c": "drw", "src": "TOPD", "tol": 0.12, "how": "opening in the panel"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [46.15, 9.4, 0.2], "r": 1.3, "at": [0, 0, -1.7]}], "c": "drw", "src": "TOPD", "tol": 0.2, "base": "the panel"},
+   "look": {"type": "label"},
+   "material": "inner frame, plastic (est)",
+   "colour": "#0b0b0c",
+   "finish": "matt",
+   "references": [
+    {"source": "TOPD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "opening as a line", "pdf_page": 1},
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "opening",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "ANGLE",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/RMX-IGNITE_prm_angle_251215.png",
+     "shows": "dark gap round the three keys",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    }
+   ],
+   "build": ["One opening for three keys; dark inside."],
+   "unknown": ["real depth"],
+   "used_for": ["global.phase_floor"]
+  },
+  {
+   "id": "jack",
+   "name": "6.3 mm jack socket",
+   "kind": "socket",
+   "count": 4,
+   "size": {
+    "dia": {"v": 11.0, "c": "photo", "src": "REAR", "tol": 0.15, "how": "black nose, z 14.35 to 25.36"},
+    "protrude": {"v": 1.0, "c": "est", "src": null, "tol": 0.8, "how": "to be measured; it does not reach beyond the corner posts"}
+   },
+   "dims": {
+    "ring_dia": {"v": 9.05, "c": "photo", "src": "REAR", "tol": 0.1, "how": "gold ring"},
+    "bore": {"v": 6.33, "c": "photo", "src": "REAR", "tol": 0.1, "how": "bore"},
+    "nose_w": {"v": 11.85, "c": "photo", "src": "REAR", "tol": 0.1, "how": "black nose at its widest, x 300.06 to 311.93"},
+    "flats": {"v": 2.0, "c": "photo", "src": "REAR", "tol": 0, "how": "count: the nose is cut flat above and below"},
+    "panel_hole": {"v": 12.7, "c": "photo", "src": "REAR", "tol": 0.2, "how": "round recess in the panel with a fine bright edge"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[4.5, -1.0], [5.92, -1.0], [5.92, 0.7], [5.6, 1.0], [4.5, 1.0], [4.5, -1.0]], "within": {"box": [14, 11.0, 20], "at": [0, 0, -10]}},
+     {"rz": [[3.17, -1.0], [4.52, -1.0], [4.52, 0.95], [4.2, 1.1], [3.6, 1.1], [3.17, 0.6], [3.17, -1.0]], "colour": "#d9b357", "metal": true},
+     {"cyl": [6.4, 0.2], "at": [0, 0, -1.0], "colour": "#0a0805"},
+     {"cyl": [12.6, 0.1], "at": [0, 0, -1.6], "colour": "#0b0b0c"}
+    ],
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.15,
+    "base": "outer face of the rear panel"
+   },
+   "look": {"type": "socket", "style": "jack_6_35"},
+   "material": "black moulded body, gold plated ring",
+   "colour": "#141415",
+   "finish": "satin black, polished gold ring",
+   "detail": ["OUTPUT and INPUT, right and left channel: unbalanced (TS), manual p.9."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "four sockets",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "REARD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "the same as lines", "pdf_page": 9},
+    {
+     "source": "XRAY",
+     "url": "https://assets.alphatheta.com/page-assets/rmx-ignite/assets/ignite_fidelity.png",
+     "shows": "jack bodies inside",
+     "found_on": "https://alphatheta.com/en/product/effector/rmx-ignite/black/"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/21270100.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.thomann.de/be/decksaver_alphatheta_rmx_ignite.htm"
+    },
+    {
+     "source": "T1",
+     "url": "https://assets.alphatheta.com/page-assets/rmx-ignite/assets/ignite_rotate_image_01_pc_no_inchi.png",
+     "shows": "how far they stand out",
+     "found_on": "https://alphatheta.com/en/product/effector/rmx-ignite/black/"
+    }
+   ],
+   "build": ["Black sleeve with a flat above and below.", "Gold ring at the mouth, bore 6.3, dark inside."],
+   "unknown": ["contacts inside"],
+   "standard_part": "jack-6.35-panel",
+   "used_for": ["rear.out_r", "rear.out_l", "rear.in_r", "rear.in_l"]
+  },
+  {
+   "id": "slide_rear",
+   "name": "CONNECTION slide switch, three positions",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "dia": {"v": 4.1, "c": "photo", "src": "REAR", "tol": 0.1, "how": "round stem"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.8, "how": "stands in a recess"},
+    "w": {"v": 4.1, "c": "photo", "src": "REAR", "tol": 0.1, "how": "round stem"},
+    "hgt": {"v": 4.1, "c": "photo", "src": "REAR", "tol": 0.1, "how": "round stem"},
+    "protrude": {"v": 0.4, "c": "est", "src": null, "tol": 0.8, "how": "about flush with the panel"}
+   },
+   "dims": {
+    "recess_w": {"v": 10.2, "c": "photo", "src": "REAR", "tol": 0.1, "how": "x 203.4 to 213.6"},
+    "recess_h": {"v": 5.5, "c": "photo", "src": "REAR", "tol": 0.1, "how": "z 14.6 to 20.06"},
+    "recess_r": {"v": 1.4, "c": "photo", "src": "REAR", "tol": 0.2, "how": "corners"},
+    "rim_dia": {"v": 4.1, "c": "photo", "src": "REAR", "tol": 0.1, "how": "stem"},
+    "top_dia": {"v": 3.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "flat of the stem"},
+    "positions": 3
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [10.4, 5.7, 0.2], "r": 1.4, "at": [0, 0, -1.8], "colour": "#131314"}, {"rz": [[0, -1.7], [2.05, -1.7], [2.05, 0.1], [1.6, 0.4], [0, 0.4]]}],
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "base": "outer face of the rear panel"
+   },
+   "look": {"type": "switch", "style": "slide", "cap_color": "#3a3a3c"},
+   "material": "moulded plastic",
+   "colour": "#3a3a3c",
+   "finish": "satin dark grey",
+   "motion": {
+    "kind": "slide",
+    "axis": "x",
+    "travel_mm": {"v": 5.0, "c": "est", "src": null, "tol": 1.0, "how": "stem 4.1 in a recess 10.2 wide"},
+    "positions": ["CDJ", "SEND/RETURN", "MST"]
+   },
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "stem in the middle position",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "REARD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "the same as lines", "pdf_page": 9},
+    {
+     "source": "RREAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/21270100.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.thomann.de/be/decksaver_alphatheta_rmx_ignite.htm"
+    }
+   ],
+   "build": ["Recess with round corners, a short round stem in it, middle position."],
+   "unknown": ["depth of the recess"],
+   "used_for": ["rear.connection"]
+  },
+  {
+   "id": "rj45",
+   "name": "LINK socket (RJ45) in a black frame",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 22.0, "c": "photo", "src": "REAR", "tol": 0.1, "how": "frame, x 131.4 to 153.4"},
+    "hgt": {"v": 23.8, "c": "photo", "src": "REAR", "tol": 0.1, "how": "frame, z 10.4 to 34.2"},
+    "protrude": {"v": 0.1, "c": "est", "src": null, "tol": 0.5, "how": "about flush with the panel"}
+   },
+   "dims": {
+    "frame_r": {"v": 1.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "corners of the frame"},
+    "inner_w": {"v": 19.0, "c": "photo", "src": "REAR", "tol": 0.3, "how": "inner opening of the frame"},
+    "inner_h": {"v": 21.2, "c": "photo", "src": "REAR", "tol": 0.3, "how": "inner opening, z 12.0 to 33.2"},
+    "socket_w": {"v": 16.64, "c": "photo", "src": "REAR", "tol": 0.1, "how": "white face, x 133.93 to 150.57"},
+    "socket_h": {"v": 13.35, "c": "photo", "src": "REAR", "tol": 0.1, "how": "white face, z 13.53 to 26.86"},
+    "contacts": {"v": 8.0, "c": "photo", "src": "REAR", "tol": 0, "how": "count"},
+    "contact_pitch": {"v": 1.2, "c": "photo", "src": "REAR", "tol": 0.1, "how": "gold contacts"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-11.0, -10.6], [-10.901, -11.097], [-10.619, -11.519], [-10.197, -11.801], [-9.7, -11.9], [9.7, -11.9], [10.197, -11.801], [10.619, -11.519], [10.901, -11.097],
+       [11.0, -10.6], [11.0, 10.6], [10.901, 11.097], [10.619, 11.519], [10.197, 11.801], [9.7, 11.9], [-9.7, 11.9], [-10.197, 11.801], [-10.619, 11.519], [-10.901, 11.097],
+       [-11.0, 10.6]
+      ],
+      "holes": [
+       [
+        [-9.5, -10.6], [-9.477, -10.715], [-9.412, -10.812], [-9.315, -10.877], [-9.2, -10.9], [9.2, -10.9], [9.315, -10.877], [9.412, -10.812], [9.477, -10.715],
+        [9.5, -10.6], [9.5, 10.0], [9.477, 10.115], [9.412, 10.212], [9.315, 10.277], [9.2, 10.3], [-9.2, 10.3], [-9.315, 10.277], [-9.412, 10.212], [-9.477, 10.115],
+        [-9.5, 10.0]
+       ]
+      ],
+      "h": 1.7,
+      "at": [0, 0, -1.6]
+     },
+     {"box": [19.6, 21.8, 0.2], "at": [0, -0.3, -5.0], "colour": "#0c0c0d"},
+     {"box": [19.0, 6.2, 0.3], "at": [0, -7.7, -2.4], "colour": "#202022"},
+     {
+      "xy": [
+       [-8.07, -4.375], [-8.055, -4.452], [-8.011, -4.516], [-7.947, -4.56], [-7.87, -4.575], [8.37, -4.575], [8.447, -4.56], [8.511, -4.516], [8.555, -4.452],
+       [8.57, -4.375], [8.57, 8.575], [8.555, 8.652], [8.511, 8.716], [8.447, 8.76], [8.37, 8.775], [-7.87, 8.775], [-7.947, 8.76], [-8.011, 8.716], [-8.055, 8.652],
+       [-8.07, 8.575]
+      ],
+      "holes": [
+       [
+        [-7.0, 4.55], [-7.0, 1.45], [-5.8, 1.45], [-5.8, -0.45], [-3.9, -0.45], [-3.9, -1.7], [-2.8, -1.7], [-2.8, -2.95], [3.3, -2.95], [3.3, -1.7], [4.4, -1.7],
+        [4.4, -0.45], [6.3, -0.45], [6.3, 1.45], [7.5, 1.45], [7.5, 4.55], [6.3, 4.55], [6.3, 6.95], [-5.8, 6.95], [-5.8, 4.55]
+       ]
+      ],
+      "h": 3.0,
+      "at": [0, 0, -4.8],
+      "colour": "#e8e8e6"
+     },
+     {"box": [13.5, 9.5, 0.1], "at": [0.25, 1.8, -4.8], "colour": "#3a3a3c"},
+     {"box": [0.45, 1.6, 0.1], "at": [-3.8, 5.0, -4.68], "colour": "#c9a233"},
+     {"box": [0.45, 1.6, 0.1], "at": [-2.6, 5.0, -4.68], "colour": "#c9a233"},
+     {"box": [0.45, 1.6, 0.1], "at": [-1.4, 5.0, -4.68], "colour": "#c9a233"},
+     {"box": [0.45, 1.6, 0.1], "at": [-0.2, 5.0, -4.68], "colour": "#c9a233"},
+     {"box": [0.45, 1.6, 0.1], "at": [1.0, 5.0, -4.68], "colour": "#c9a233"},
+     {"box": [0.45, 1.6, 0.1], "at": [2.2, 5.0, -4.68], "colour": "#c9a233"},
+     {"box": [0.45, 1.6, 0.1], "at": [3.4, 5.0, -4.68], "colour": "#c9a233"},
+     {"box": [0.45, 1.6, 0.1], "at": [4.6, 5.0, -4.68], "colour": "#c9a233"}
+    ],
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.25,
+    "base": "outer face of the rear panel"
+   },
+   "look": {"type": "socket", "style": "rj45"},
+   "material": "black plastic frame, light plastic or metal socket body",
+   "colour": "#1b1b1c",
+   "finish": "satin black frame; the socket looks white on the render and like bare metal on real photos",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "plan",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "REARD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "the same as lines", "pdf_page": 9},
+    {
+     "source": "RSOCK",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_4.jpg",
+     "shows": "a real unit with a plug in it",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    },
+    {
+     "source": "RREAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/21270100.jpg",
+     "shows": "a real unit",
+     "found_on": "https://www.thomann.de/be/decksaver_alphatheta_rmx_ignite.htm"
+    }
+   ],
+   "build": ["Frame let into the panel, the socket sits lower in it, latch side up.", "Eight gold contacts below."],
+   "unknown": ["how deep the socket sits in the frame"],
+   "standard_part": "rj45-jack",
+   "used_for": ["rear.link"]
+  },
+  {
+   "id": "usb_a",
+   "name": "USB type A socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 14.35, "c": "photo", "src": "REAR", "tol": 0.1, "how": "shell, x 106.03 to 120.38"},
+    "hgt": {"v": 7.0, "c": "photo", "src": "REAR", "tol": 0.1, "how": "shell, z 13.77 to 20.77"},
+    "protrude": {"v": 0.1, "c": "est", "src": null, "tol": 0.4, "how": "about flush with the panel"}
+   },
+   "dims": {
+    "opening_in_panel_w": {"v": 15.15, "c": "photo", "src": "REAR", "tol": 0.1, "how": "x 105.63 to 120.78"},
+    "opening_in_panel_h": {"v": 7.6, "c": "photo", "src": "REAR", "tol": 0.1, "how": "z 13.75 to 21.36"},
+    "tongue_w": {"v": 10.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "contact tongue"},
+    "tongue_h": {"v": 1.9, "c": "photo", "src": "REAR", "tol": 0.3, "how": "contact tongue, in the upper half"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [-7.175, -2.82], [-7.145, -2.973], [-7.058, -3.103], [-6.928, -3.19], [-6.775, -3.22], [6.775, -3.22], [6.928, -3.19], [7.058, -3.103], [7.145, -2.973],
+       [7.175, -2.82], [7.175, 3.38], [7.145, 3.533], [7.058, 3.663], [6.928, 3.75], [6.775, 3.78], [-6.775, 3.78], [-6.928, 3.75], [-7.058, 3.663], [-7.145, 3.533],
+       [-7.175, 3.38]
+      ],
+      "holes": [
+       [
+        [-6.45, -2.22], [-6.435, -2.297], [-6.391, -2.361], [-6.327, -2.405], [-6.25, -2.42], [6.25, -2.42], [6.327, -2.405], [6.391, -2.361], [6.435, -2.297], [6.45, -2.22],
+        [6.45, 2.78], [6.435, 2.857], [6.391, 2.921], [6.327, 2.965], [6.25, 2.98], [-6.25, 2.98], [-6.327, 2.965], [-6.391, 2.921], [-6.435, 2.857], [-6.45, 2.78]
+       ]
+      ],
+      "h": 1.6,
+      "at": [0, 0, -1.6],
+      "colour": "#d6d6d4",
+      "metal": true
+     },
+     {"box": [13.2, 5.8, 0.1], "at": [0, 0.28, -1.6], "colour": "#0a0a0b"},
+     {"box": [10.9, 1.9, 1.2], "at": [-0.4, -0.75, -1.5], "colour": "#2c2c2e"}
+    ],
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.15,
+    "base": "outer face of the rear panel"
+   },
+   "look": {"type": "socket", "style": "usb_a"},
+   "material": "tinned steel shell, black insert",
+   "colour": "#d6d6d4",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "plan",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "REARD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "the same as lines", "pdf_page": 9},
+    {
+     "source": "RSOCK",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_4.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    },
+    {"source": "HOOKD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "at an angle", "pdf_page": 20}
+   ],
+   "build": ["Metal shell in a rounded opening, dark tongue in its upper half."],
+   "unknown": ["depth"],
+   "standard_part": "usb-a-receptacle",
+   "used_for": ["rear.usb_sampler"]
+  },
+  {
+   "id": "usb_c",
+   "name": "USB type C socket in a sunk black field",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "w": {"v": 14.94, "c": "photo", "src": "REAR", "tol": 0.1, "how": "sunk field, x 77.55 to 92.49"},
+    "hgt": {"v": 10.24, "c": "photo", "src": "REAR", "tol": 0.1, "how": "sunk field, z 9.8 to 20.04"},
+    "protrude": {"v": 0.0, "c": "est", "src": null, "tol": 0.5, "how": "sunk"}
+   },
+   "dims": {
+    "field_r": {"v": 3.3, "c": "photo", "src": "REAR", "tol": 0.3, "how": "corners of the field"},
+    "shell_w": {"v": 9.02, "c": "photo", "src": "REAR", "tol": 0.1, "how": "metal shell"},
+    "shell_h": {"v": 3.23, "c": "photo", "src": "REAR", "tol": 0.1, "how": "metal shell"},
+    "shell_line": {"v": 0.35, "c": "photo", "src": "REAR", "tol": 0.08, "how": "metal edge"},
+    "hole_w": {"v": 10.1, "c": "photo", "src": "REAR", "tol": 0.1, "how": "black opening in the field"},
+    "hole_h": {"v": 4.2, "c": "photo", "src": "REAR", "tol": 0.1, "how": "black opening in the field"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [14.94, 10.24, 0.4], "r": 3.3, "at": [0, 0, -1.7]},
+     {"box": [10.1, 4.2, 0.03], "r": 1.4, "at": [0, 0, -1.3], "colour": "#040404"},
+     {
+      "xy": [
+       [-4.51, -0.065], [-4.392, -0.658], [-4.056, -1.161], [-3.553, -1.497], [-2.96, -1.615], [2.96, -1.615], [3.553, -1.497], [4.056, -1.161], [4.392, -0.658],
+       [4.51, -0.065], [4.51, 0.065], [4.392, 0.658], [4.056, 1.161], [3.553, 1.497], [2.96, 1.615], [-2.96, 1.615], [-3.553, 1.497], [-4.056, 1.161], [-4.392, 0.658],
+       [-4.51, 0.065]
+      ],
+      "holes": [
+       [
+        [-4.15, -0.05], [-4.059, -0.509], [-3.799, -0.899], [-3.409, -1.159], [-2.95, -1.25], [2.95, -1.25], [3.409, -1.159], [3.799, -0.899], [4.059, -0.509], [4.15, -0.05],
+        [4.15, 0.05], [4.059, 0.509], [3.799, 0.899], [3.409, 1.159], [2.95, 1.25], [-2.95, 1.25], [-3.409, 1.159], [-3.799, 0.899], [-4.059, 0.509], [-4.15, 0.05]
+       ]
+      ],
+      "h": 0.6,
+      "at": [0, 0, -1.3],
+      "colour": "#dcdcdc",
+      "metal": true
+     },
+     {"box": [6.4, 0.6, 0.1], "r": 0.2, "at": [0, 0, -1.27], "colour": "#4a5056"}
+    ],
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.15,
+    "base": "outer face of the rear panel"
+   },
+   "look": {"type": "socket", "style": "usb_c"},
+   "material": "steel shell, black plastic",
+   "colour": "#1b1b1c",
+   "finish": "satin black field, bright metal edge",
+   "detail": ["USB for MULTI I/O has a white ring round the field, USB for power an orange one (print)."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "both sockets",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "REARD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "the same as lines", "pdf_page": 9},
+    {
+     "source": "RSOCK",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_4.jpg",
+     "shows": "a real unit with plugs",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    },
+    {"source": "HOOKD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "at an angle", "pdf_page": 20}
+   ],
+   "build": ["Sunk field with round corners.", "Narrow opening with the metal shell in it."],
+   "unknown": ["depth of the field"],
+   "standard_part": "usb-c-receptacle",
+   "used_for": ["rear.usb_multi_io", "rear.usb_power"]
+  },
+  {
+   "id": "power",
+   "name": "Power button, round",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "dia": {"v": 8.35, "c": "photo", "src": "REAR", "tol": 0.1, "how": "x 48.71 to 56.95"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 1.0, "how": "to be measured"},
+    "w": {"v": 8.35, "c": "photo", "src": "REAR", "tol": 0.1, "how": "round button"},
+    "hgt": {"v": 8.5, "c": "photo", "src": "REAR", "tol": 0.1, "how": "z 27.45 to 35.97"},
+    "protrude": {"v": 1.4, "c": "photo", "src": "TOP", "tol": 0.8, "how": "its face ends 0.16 mm behind the foot line of the rear wall, seen square from above"}
+   },
+   "dims": {
+    "top_dia": {"v": 7.4, "c": "photo", "src": "REAR", "tol": 0.3, "how": "flat face"},
+    "gap_dia": {"v": 11.32, "c": "photo", "src": "REAR", "tol": 0.1, "how": "black gap round the button"},
+    "rim_dia": {"v": 13.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "slanted ring in the panel, x 45.92 to 59.71"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"cyl": [11.3, 0.1], "at": [0, 0, -1.6], "colour": "#060606"},
+     {"rz": [[0, -1.5], [4.17, -1.5], [4.17, 1.0], [3.7, 1.4], [0, 1.4]]},
+     {"rz": [[5.66, 0.0], [6.8, 0.0], [6.8, 0.06], [5.66, 0.06], [5.66, 0.0]], "colour": "#29292b"}
+    ],
+    "c": "photo",
+    "src": "REAR+TOP",
+    "tol": 0.4,
+    "base": "outer face of the rear panel"
+   },
+   "look": {"type": "switch", "style": "push", "cap_color": "#2c2c2e"},
+   "material": "moulded plastic",
+   "colour": "#2c2c2e",
+   "finish": "satin, a shade lighter than the panel",
+   "motion": {"kind": "press", "axis": "out of the panel", "travel_mm": {"v": 1.5, "c": "est", "src": null, "tol": 1.0, "how": "not stated"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "plan",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "TOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE-top.png",
+     "shows": "its face stands out behind the rear edge",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "HOOKD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "at an angle", "pdf_page": 20},
+    {
+     "source": "RSOCK",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_4.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    }
+   ],
+   "build": ["Round button with a rounded edge in a round opening with a slanted rim."],
+   "unknown": ["travel"],
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "hook",
+   "name": "Cord hook",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.6, "c": "photo", "src": "REAR", "tol": 0.1, "how": "x 16.7 to 34.3 at its foot"},
+    "hgt": {"v": 21.3, "c": "photo", "src": "REAR", "tol": 0.1, "how": "z 17.1 to 38.4"},
+    "h": {"v": 8.1, "c": "drw", "src": "SIDED", "tol": 0.4, "how": "outer face 6.9 behind the line of the rear wall, plus the depth of the panel behind that line"}
+   },
+   "dims": {
+    "top_w": {"v": 8.8, "c": "photo", "src": "REAR", "tol": 0.5, "how": "upper edge between the corner bends"},
+    "full_w": {"v": 16.94, "c": "photo", "src": "REAR", "tol": 0.1, "how": "x 16.97 to 33.95 below z 28.5"},
+    "behind_wall_line": {"v": 6.74, "c": "photo", "src": "TOP", "tol": 0.2, "how": "seen square from above; the drawing of the end says 6.9"},
+    "tunnel": {
+     "z0": {"v": 25.1, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "hole for the cords"},
+     "z1": {"v": 35.75, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "hole for the cords"},
+     "behind_wall_line": {"v": 3.65, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "farthest place of the hole"}
+    },
+    "outer_wall_t": {"v": 3.0, "c": "drw", "src": "SIDED", "tol": 0.12, "how": "wall outside the cords"},
+    "screw_pocket": {
+     "w": {"v": 8.85, "c": "photo", "src": "REAR", "tol": 0.1, "how": "x 21.1 to 29.95, open below"},
+     "top_z": {"v": 26.1, "c": "photo", "src": "REAR", "tol": 0.1, "how": "round upper end"}
+    },
+    "side_outline": [
+     [37.22, 0], [38.26, 3.7], [38.06, 6.43], [37.86, 6.77], [37.66, 6.88], [37.46, 6.9], [20.23, 6.0], [19.66, 5.89], [19.29, 5.69], [17.06, 3.18], [16.9, 2.92],
+     [16.82, 2.64], [16.79, 2.27], [16.95, 0.07]
+    ],
+    "cord_hole": [
+     [35.75, 0], [34.71, 2.46], [34.55, 2.75], [34.13, 3.19], [33.63, 3.48], [33.2, 3.61], [32.7, 3.65], [28.28, 3.42], [27.55, 3.27], [26.94, 3.03], [26.33, 2.64],
+     [25.77, 2.04], [25.53, 1.65], [25.33, 1.2], [25.19, 0.67], [25.1, 0.07]
+    ]
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-9.534, 0.0], [-9.534, 1.2], [-10.574, 4.9], [-10.374, 7.63], [-10.174, 7.97], [-9.974, 8.08], [-9.774, 8.1], [7.476, 7.2], [8.046, 7.09], [8.416, 6.89],
+       [10.656, 4.38], [10.816, 4.12], [10.896, 3.84], [10.926, 3.47], [10.766, 1.27], [10.766, 0.0]
+      ],
+      "d": 17.6,
+      "turn": 90,
+      "within": {
+       "xy": [
+        [-8.8, 11.7], [-8.8, 7.7], [-8.47, 7.7], [-8.47, -0.8], [-5.4, -10.2], [-4.4, -11.0], [4.4, -11.0], [5.4, -10.2], [8.47, -0.8], [8.47, 7.7], [8.8, 7.7], [8.8, 11.7]
+       ],
+       "h": 30,
+       "at": [0, 0, -5]
+      }
+     },
+     {
+      "pts": [
+       [-8.064, -1.0], [-8.064, 1.2], [-7.014, 3.66], [-6.854, 3.95], [-6.434, 4.39], [-5.934, 4.68], [-5.504, 4.81], [-5.004, 4.85], [-0.584, 4.62], [0.146, 4.47],
+       [0.756, 4.23], [1.376, 3.84], [1.936, 3.24], [2.176, 2.85], [2.376, 2.4], [2.516, 1.87], [2.606, 1.27], [2.606, -1.0]
+      ],
+      "d": 40,
+      "turn": 90,
+      "cut": true
+     },
+     {"cyl": [8.85, 12], "at": [0, 6.03, 1.6], "cut": true},
+     {"box": [8.85, 9, 12], "at": [0, 10.53, 1.6], "cut": true}
+    ],
+    "c": "drw",
+    "src": "SIDED+REAR",
+    "tol": 0.4,
+    "base": "outer face of the rear panel"
+   },
+   "look": {"type": "other"},
+   "material": "moulded plastic",
+   "colour": "#232325",
+   "finish": "fine matt grain",
+   "detail": ["Both cords of the USB-C sockets run through the hole behind its thick outer wall.", "Fixed with one screw in a round pocket that is open below."],
+   "references": [
+    {
+     "source": "SIDED",
+     "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf",
+     "shows": "side view with the hole for the cords",
+     "pdf_page": 11
+    },
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "front view",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {"source": "HOOKD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "with cords", "pdf_page": 20},
+    {
+     "source": "T6",
+     "url": "https://assets.alphatheta.com/page-assets/rmx-ignite/assets/ignite_rotate_image_06_pc_no_inchi.png",
+     "shows": "from above",
+     "found_on": "https://alphatheta.com/en/product/effector/rmx-ignite/black/"
+    },
+    {
+     "source": "RHOOK",
+     "url": "https://assets.alphatheta.com/wp-content/uploads/2026/01/09-DIGITAL-SEND-RETURN.jpg",
+     "shows": "a real unit in use",
+     "found_on": "https://alphatheta.com/en/information/meet-the-next-gen-rmx-ignite-effector/"
+    }
+   ],
+   "build": ["Pull the side outline over the width, cut it with the front outline.", "Cut the hole for the cords from side to side.", "Cut the screw pocket."],
+   "unknown": ["how it is keyed into the panel", "depth of the screw pocket"],
+   "used_for": ["rear.hook"]
+  },
+  {
+   "id": "screw_hook",
+   "name": "Screw of the cord hook",
+   "kind": "screw",
+   "count": 1,
+   "size": {"dia": {"v": 5.2, "c": "photo", "src": "REAR", "tol": 0.2, "how": "head"}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "pan head of an M3 screw"}},
+   "dims": {
+    "cross_w": {"v": 0.7, "c": "photo", "src": "REAR", "tol": 0.15, "how": "cross slot"},
+    "cross_len": {"v": 2.8, "c": "photo", "src": "REAR", "tol": 0.2, "how": "cross slot"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.55, 0], [2.6, 0.2], [2.6, 0.9], [2.1, 1.35], [1.2, 1.55], [0, 1.6]]},
+     {"box": [2.8, 0.7, 3], "at": [0, 0, 0.8], "cut": true},
+     {"box": [0.7, 2.8, 3], "at": [0, 0, 0.8], "cut": true}
+    ],
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.25,
+    "base": "floor of the pocket"
+   },
+   "look": {"type": "other"},
+   "material": "blackened steel",
+   "colour": "#2a2a2c",
+   "finish": "satin black",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2026/01/RMX-IGNITE_prm_rear_251215.png",
+     "shows": "in the pocket",
+     "found_on": "https://wearecrossfader.co.uk/blog/rmx-ignite-review/"
+    },
+    {
+     "source": "RSOCK",
+     "url": "https://assets.media-platform.com/gizmodo/original/images/2026/04/16/AlphaTheta_4.jpg",
+     "shows": "a real unit from close up",
+     "found_on": "https://www.gizmodo.jp/article/alphatheta-rmx-ignite/"
+    },
+    {"source": "HOOKD", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "at an angle", "pdf_page": 20}
+   ],
+   "build": ["Domed head with a cross slot."],
+   "unknown": ["thread and length"],
+   "used_for": ["screw_hook"]
+  },
+  {
+   "id": "adaptor",
+   "name": "Power adaptor with USB-C cable (loose, in the box)",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 75.0, "c": "est", "src": null, "tol": 20, "how": "only seen at an angle beside the carton"},
+    "d": {"v": 75.0, "c": "est", "src": null, "tol": 20, "how": "only seen at an angle beside the carton"},
+    "h": {"v": 30.0, "c": "est", "src": null, "tol": 8, "how": "only seen at an angle beside the carton"}
+   },
+   "look": {"type": "other"},
+   "material": "black plastic",
+   "colour": "#1a1a1b",
+   "finish": "matt black",
+   "detail": ["Model FSP045-A2CR3: 5 V 3 A, 9 V 3 A, 12 V 3 A, 15 V 3 A, 20 V 2.25 A over USB type C (manual p.58 and p.60).", "Comes with a mains cord for the country."],
+   "references": [
+    {
+     "source": "BOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedo/2026/02/02_Pioneer_RMX-Ignite_Test_Review.jpg",
+     "shows": "adaptor and mains cord in the carton",
+     "found_on": "https://www.bonedo.de/artikel/alphatheta-rmx-ignite-dj-effektgeraet-test/"
+    },
+    {"source": "SPEC2", "url": "https://www.djcenter.ee/images/kasutusjuhendid/AlphaTheta_RMX-IGNITE.pdf", "shows": "type and ratings", "pdf_page": 60}
+   ],
+   "build": ["Leave it off in the normal view."],
+   "unknown": ["size: no measured source was found"],
+   "used_for": ["adaptor"]
+  }
+ ]
+}

@@ -1,0 +1,2393 @@
+{
+ "schema": "parts/2.0",
+ "id": "soundswitch-control-one",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case_shell",
+   "name": "Case shell: four walls and the rounded top edge",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {
+     "v": 166.5,
+     "c": "photo",
+     "src": "TOP+FRONT+REARHIGH+LEFT+RIGHT+OFF+KNOBL",
+     "tol": 0.5,
+     "how": "foot of the walls, mean of seven solved pictures; the drawing has 167.0"
+    },
+    "d": {
+     "v": 269.0,
+     "c": "photo",
+     "src": "TOP+FRONT+REARHIGH+LEFT+RIGHT+OFF+KNOBL",
+     "tol": 0.5,
+     "how": "foot of the walls, mean of seven solved pictures; the drawing has 270.0"
+    },
+    "h": {"v": 38.0, "c": "drw", "src": "G3", "tol": 0.3, "how": "case.foot: top face above the desk - case.foot: lower edge of the walls above the desk"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.0, "c": "drw", "src": "G1", "tol": 0.3, "how": "case.foot corner"},
+    "top_edge_r": {"v": 2.0, "c": "drw", "src": "G3", "tol": 0.3, "how": "case.wall_top"},
+    "lean_side_walls": {"v": 0.64, "c": "drw", "src": "G3", "tol": 0.1, "how": "case.foot to case.wall_top over 36 mm"},
+    "lean_front": {"v": 0.65, "c": "drw", "src": "G1", "tol": 0.15, "how": "case.foot to case.wall_top"},
+    "lean_rear": {"v": 0.2, "c": "drw", "src": "G1", "tol": 0.15, "how": "case.foot to case.wall_top"},
+    "rim_below_w": {"v": 1.3, "c": "photo", "src": "BOTTOM", "tol": 0.3, "how": "from the outer edge to the joint of the base plate"},
+    "wall_thickness": {"v": 2.6, "c": "est", "src": null, "tol": 0.8, "how": "the rim is 1.3 wide beside the base plate; as thick again above its ledge"},
+    "xlr_hole_dia": {"v": 22.4, "c": "drw", "src": "G3", "tol": 0.3, "how": "xlr_2_in.hole.w"},
+    "usb_hole_w": {"v": 12.59, "c": "drw", "src": "G3", "tol": 0.3, "how": "usb_1.shell.w"},
+    "usb_hole_h": {"v": 11.29, "c": "drw", "src": "G3", "tol": 0.3, "how": "usb_1.shell.h"},
+    "usb_hole_corner_r": {"v": 0.49, "c": "drw", "src": "G3", "tol": 0.2, "how": "usb_1.shell corner"}
+   },
+   "profile": {
+    "what": "four walls that lean in by 1 degree, all outer edges round, open above for the top face and below for the base plate",
+    "base": "foot of the walls, 3.7 mm above the desk",
+    "c": "drw",
+    "src": "G3",
+    "tol": 0.3,
+    "solids": [
+     {
+      "pts": [[-83.356, -6.0], [83.356, -6.0], [82.58, 38.0], [-82.58, 38.0]],
+      "d": 300,
+      "within": {"side": [[-134.533, -6], [134.608, -6], [133.814, 38], [-134.289, 38]], "w": 200},
+      "round": 2.0
+     },
+     {"box": [200, 300, 6.2], "at": [0, 0, -6.2], "cut": true},
+     {"box": [164.2, 266.8, 3.1], "r": 1.6, "at": [0.05, 0.18, -0.1], "cut": true},
+     {"box": [161.3, 263.8, 35.7], "r": 1.0, "at": [0, 0, -0.05], "cut": true},
+     {"box": [161.2, 264.1, 6], "r": 2.0, "at": [0, -0.24, 35.6], "cut": true},
+     {"cyl": [22.4, 9], "at": [13.405, -130, 18.803], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [22.4, 9], "at": [-11.597, -130, 18.803], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [22.4, 9], "at": [-36.591, -130, 18.803], "axis": [0, -1, 0], "cut": true},
+     {"cyl": [22.4, 9], "at": [-61.593, -130, 18.803], "axis": [0, -1, 0], "cut": true},
+     {
+      "pts": [
+       [6.297, 5.154], [6.273, 5.305], [6.203, 5.442], [6.095, 5.55], [5.958, 5.62], [5.807, 5.644], [-5.807, 5.644], [-5.958, 5.62], [-6.095, 5.55], [-6.203, 5.442],
+       [-6.273, 5.305], [-6.297, 5.154], [-6.297, -5.154], [-6.273, -5.305], [-6.203, -5.442], [-6.095, -5.55], [-5.958, -5.62], [-5.807, -5.644], [5.807, -5.644],
+       [5.958, -5.62], [6.095, -5.55], [6.203, -5.442], [6.273, -5.305], [6.297, -5.154]
+      ],
+      "d": 9,
+      "at": [42.984, -134.5, 11.857],
+      "cut": true
+     },
+     {
+      "pts": [
+       [6.297, 5.154], [6.273, 5.305], [6.203, 5.442], [6.095, 5.55], [5.958, 5.62], [5.807, 5.644], [-5.807, 5.644], [-5.958, 5.62], [-6.095, 5.55], [-6.203, 5.442],
+       [-6.273, 5.305], [-6.297, 5.154], [-6.297, -5.154], [-6.273, -5.305], [-6.203, -5.442], [-6.095, -5.55], [-5.958, -5.62], [-5.807, -5.644], [5.807, -5.644],
+       [5.958, -5.62], [6.095, -5.55], [6.203, -5.442], [6.273, -5.305], [6.297, -5.154]
+      ],
+      "d": 9,
+      "at": [59.599, -134.5, 11.857],
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "chassis"},
+   "material": "ABS (est)",
+   "colour": "#1d1f21",
+   "finish": "fine matt, soft-touch look; dust and finger marks show",
+   "detail": [
+    "Plain box: four flat walls, no vents, no grip, no trim, no visible screw from above or from the sides.",
+    "Every wall leans in a little toward the top: 0.635 mm at the left and right, 0.65 at the front, 0.2 at the rear, over 36 mm. Then a round edge of 2 mm leads to the flat top.",
+    "On the unit the top face is one piece with these walls: there is no joint. The top is a piece of its own here only because openings and print are cut into it.",
+    "Rear wall: four round holes of 22.4 mm for the XLR sockets and two holes of 12.6 x 11.3 mm for USB. Front, left and right wall carry only print.",
+    "From below the walls show as a rim 1.3 mm wide round the base plate."
+   ],
+   "references": [
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "outline from above with three lines: foot, end of the wall, start of the flat top",
+     "pdf_page": 1,
+     "crop_pt": [108.8, 127.1, 322.3, 468.8]
+    },
+    {
+     "source": "G3",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "outline from the rear",
+     "pdf_page": 3,
+     "crop_pt": [317.1, 78.9, 518.5, 132.9]
+    },
+    {
+     "source": "RFRONT",
+     "url": "https://www.soundswitch.com/assets/Control_One_Front.png",
+     "shows": "front wall straight on",
+     "found_on": "https://www.soundswitch.com/controlone",
+     "crop_px": [307.0, 559.0, 3052.0, 1173.0]
+    },
+    {
+     "source": "RLEFT",
+     "url": "https://www.soundswitch.com/assets/Control_One_Left.png",
+     "shows": "left wall straight on",
+     "found_on": "https://www.soundswitch.com/controlone",
+     "crop_px": [160.0, 667.0, 3210.0, 1103.0]
+    },
+    {
+     "source": "RQR",
+     "url": "https://www.soundswitch.com/assets/Control_One_3-4_Right.png",
+     "shows": "walls and round edge",
+     "found_on": "https://www.soundswitch.com/controlone",
+     "crop_px": [791.0, 67.0, 2687.0, 1770.0]
+    },
+    {
+     "source": "LEFT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896661.jpg",
+     "shows": "real unit, front and left wall",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [21.0, 30.0, 3000.0, 3044.0]
+    },
+    {
+     "source": "REARHIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896656.jpg",
+     "shows": "real unit, rear wall and edge",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [64.0, 65.0, 2933.0, 3843.0]
+    },
+    {
+     "source": "BOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897381.jpg",
+     "shows": "rim round the base plate",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [79.0, 67.0, 2915.0, 4610.0]
+    }
+   ],
+   "build": [
+    "Extrude the front outline (a trapezoid 166.5 wide below, 165.23 wide 36 mm higher) and cut it with the side outline (269.0 below; the front moves in 0.65, the rear 0.2).",
+    "Round the four upright corners and the top edge with 2.0 mm.",
+    "Hollow it out, wall 2.6 mm (estimate), and leave a ledge for the base plate 2.5 mm above the foot.",
+    "Cut four holes of 22.4 mm and two of 12.594 x 11.288 mm with 0.5 mm corners into the rear wall.",
+    "Join it with top_cover without a visible seam."
+   ],
+   "unknown": ["Wall thickness and everything inside: no inside picture was found."],
+   "used_for": ["case_shell"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top face (cover) with all openings",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 161.2, "c": "photo", "src": "TOP+FRONT+REARHIGH+LEFT+RIGHT+OFF+KNOBL", "tol": 0.4, "how": "flat field inside the round edge"},
+    "d": {"v": 264.1, "c": "photo", "src": "TOP+FRONT+REARHIGH+LEFT+RIGHT+OFF+KNOBL", "tol": 0.4, "how": "flat field inside the round edge"},
+    "h": {"v": 2.4, "c": "est", "src": null, "tol": 0.6, "how": "usual wall thickness of such a moulding; the LED windows sit 0.4 and the strip 1.8 mm deep in it"}
+   },
+   "dims": {"opening_count": {"v": 77.0, "c": "photo", "src": "TOP", "tol": 0, "how": "61 keys, 10 lights, 3 knobs, display, switch, strip"}},
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#1d1f21",
+   "finish": "fine matt like the walls; white print; one flush translucent sign lit from behind",
+   "detail": [
+    "Flat and level; one moulding with the walls (see case_shell).",
+    "Openings are 0.25 mm wider than the keys all round on the drawing. On the unit the 60 oblong openings are on average 0.17 mm wider and 0.29 mm deeper than drawn (holes read on six photos), so the gap looks 0.3 to 0.4 mm wide.",
+    "The sides of the openings are square and sharp; the keys come up through them.",
+    "All words are one flat white print. The sign between the PAN and TILT knobs is different: a white translucent inlay, flush, that glows when the unit runs. It is a maker sign: leave the zone blank."
+   ],
+   "references": [
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "all openings and print",
+     "pdf_page": 1,
+     "crop_pt": [112.1, 129.8, 319.0, 465.5]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "real unit, straight down",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [101.0, 91.0, 2886.0, 4606.0]
+    },
+    {
+     "source": "OFF",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897371.jpg",
+     "shows": "real unit, switched off",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [61.0, 51.0, 2828.0, 2544.0]
+    },
+    {
+     "source": "RTOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2021/11/Control-One-Overhead-White-BKD-scaled-e1637676024724.jpg",
+     "shows": "maker render",
+     "found_on": "https://wearecrossfader.co.uk/blog/soundswitch-control-one/",
+     "crop_px": [113.0, 43.0, 1500.0, 2292.0]
+    }
+   ],
+   "build": [
+    "Plate 161.2 x 264.1 mm at the level of the top of the walls; merge it with the shell.",
+    "Cut every opening of assembly.json (each instance carries its opening).",
+    "Put the print on it from top_panel.panels_and_prints."
+   ],
+   "unknown": ["Thickness of the moulding."],
+   "used_for": ["top_cover"]
+  },
+  {
+   "id": "base_plate",
+   "name": "Base plate with a raised field",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 163.9, "c": "photo", "src": "BOTTOM", "tol": 0.3, "how": "joint line, left to right"},
+    "d": {"v": 266.5, "c": "photo", "src": "BOTTOM", "tol": 0.3, "how": "joint line, rear to front"},
+    "h": {"v": 5.0, "c": "est", "src": null, "tol": 0.6, "how": "2.5 raised field (drawing) and 2.5 plate"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.5, "c": "photo", "src": "BOTTOM", "tol": 0.4, "how": "corner of the joint line"},
+    "field_w": {"v": 152.47, "c": "photo", "src": "BOTTOM", "tol": 0.3, "how": "raised field"},
+    "field_d": {"v": 255.11, "c": "photo", "src": "BOTTOM", "tol": 0.3, "how": "raised field"},
+    "field_h": {"v": 2.5, "c": "drw", "src": "G3", "tol": 0.2, "how": "plate: from z 1.2 to the foot of the walls"},
+    "field_corner_r": {"v": 2.0, "c": "photo", "src": "BOTTOM", "tol": 0.4},
+    "notch_r": {"v": 4.45, "c": "photo", "src": "BOTTOM", "tol": 0.2, "how": "round notch at every screw hole"},
+    "notch_fillet_r": {"v": 1.0, "c": "photo", "src": "BOTTOM", "tol": 0.4, "how": "where the notch meets the straight edge"},
+    "screw_hole_dia": {"v": 6.66, "c": "photo", "src": "BOTTOM", "tol": 0.15, "how": "mean of six"},
+    "screw_hole_depth": {
+     "v": 9.5,
+     "c": "est",
+     "src": null,
+     "tol": 5,
+     "how": "the photo shows black holes without a screw head: deep; as far as a boss of a 38 mm high case would reach is not known"
+    },
+    "foot_recess_dia": {"v": 18.35, "c": "photo", "src": "BOTTOM", "tol": 0.15, "how": "mean of four"},
+    "foot_recess_depth": {"v": 2.4, "c": "est", "src": null, "tol": 0.6, "how": "the foot is 3.6 high and 1.2 of it stands out; rubber feet of this size are about as deep in"}
+   },
+   "profile": {
+    "what": "flat plate, let in flush with the foot of the walls; on it a raised field with six round notches in its long edges, six screw holes and four round recesses for the feet",
+    "base": "face of the raised field, 1.2 mm above the desk",
+    "c": "photo",
+    "src": "BOTTOM",
+    "tol": 0.3,
+    "solids": [
+     {"box": [163.9, 266.5, 2.5], "r": 1.5, "at": [0, 0, 2.5]},
+     {
+      "xy": [
+       [-76.275, -125.345], [-76.177, -125.963], [-75.893, -126.521], [-75.451, -126.963], [-74.893, -127.247], [-74.275, -127.345], [74.195, -127.345], [74.813, -127.247],
+       [75.371, -126.963], [75.813, -126.521], [76.097, -125.963], [76.195, -125.345], [76.195, -116.709], [76.121, -116.331], [75.91, -116.01], [75.594, -115.791],
+       [75.218, -115.709], [74.245, -115.578], [73.324, -115.237], [72.5, -114.702], [71.814, -114.0], [71.298, -113.164], [70.978, -112.236], [70.87, -111.26],
+       [70.978, -110.284], [71.298, -109.356], [71.814, -108.52], [72.5, -107.818], [73.324, -107.283], [74.245, -106.942], [75.218, -106.811], [75.594, -106.729],
+       [75.91, -106.51], [76.121, -106.189], [76.195, -105.811], [76.195, 3.127], [76.124, 3.498], [75.92, 3.816], [75.612, 4.036], [75.245, 4.126], [74.293, 4.278],
+       [73.396, 4.633], [72.596, 5.172], [71.932, 5.871], [71.433, 6.697], [71.125, 7.611], [71.02, 8.57], [71.125, 9.529], [71.433, 10.443], [71.932, 11.269],
+       [72.596, 11.968], [73.396, 12.507], [74.293, 12.862], [75.245, 13.014], [75.612, 13.104], [75.92, 13.324], [76.124, 13.642], [76.195, 14.013], [76.195, 105.53],
+       [76.12, 105.911], [75.906, 106.234], [75.585, 106.451], [75.205, 106.53], [74.222, 106.65], [73.29, 106.985], [72.455, 107.517], [71.759, 108.221], [71.235, 109.061],
+       [70.91, 109.996], [70.8, 110.98], [70.91, 111.964], [71.235, 112.899], [71.759, 113.739], [72.455, 114.443], [73.29, 114.975], [74.222, 115.31], [75.205, 115.43],
+       [75.585, 115.509], [75.906, 115.726], [76.12, 116.049], [76.195, 116.43], [76.195, 125.765], [76.097, 126.383], [75.813, 126.941], [75.371, 127.383],
+       [74.813, 127.667], [74.195, 127.765], [-74.275, 127.765], [-74.893, 127.667], [-75.451, 127.383], [-75.893, 126.941], [-76.177, 126.383], [-76.275, 125.765],
+       [-76.275, 116.13], [-76.199, 115.748], [-75.984, 115.424], [-75.661, 115.207], [-75.28, 115.13], [-74.293, 115.015], [-73.356, 114.683], [-72.516, 114.152],
+       [-71.815, 113.448], [-71.288, 112.606], [-70.961, 111.667], [-70.85, 110.68], [-70.961, 109.693], [-71.288, 108.754], [-71.815, 107.912], [-72.516, 107.208],
+       [-73.356, 106.677], [-74.293, 106.345], [-75.28, 106.23], [-75.661, 106.153], [-75.984, 105.936], [-76.199, 105.612], [-76.275, 105.23], [-76.275, 14.13],
+       [-76.204, 13.761], [-76.003, 13.445], [-75.699, 13.224], [-75.335, 13.132], [-74.389, 12.972], [-73.5, 12.613], [-72.708, 12.073], [-72.051, 11.375],
+       [-71.558, 10.552], [-71.253, 9.643], [-71.15, 8.69], [-71.253, 7.737], [-71.558, 6.828], [-72.051, 6.005], [-72.708, 5.307], [-73.5, 4.767], [-74.389, 4.408],
+       [-75.335, 4.248], [-75.699, 4.156], [-76.003, 3.935], [-76.204, 3.619], [-76.275, 3.25], [-76.275, -105.312], [-76.196, -105.701], [-75.972, -106.029],
+       [-75.638, -106.244], [-75.247, -106.312], [-74.236, -106.399], [-73.271, -106.712], [-72.402, -107.236], [-71.675, -107.943], [-71.127, -108.797], [-70.786, -109.752],
+       [-70.67, -110.76], [-70.786, -111.768], [-71.127, -112.723], [-71.675, -113.577], [-72.402, -114.284], [-73.271, -114.808], [-74.236, -115.121], [-75.247, -115.208],
+       [-75.638, -115.276], [-75.972, -115.491], [-76.196, -115.819], [-76.275, -116.208]
+      ],
+      "h": 2.5,
+      "at": [0, 0, 0]
+     },
+     {"cyl": [9.6, 9.2], "at": [-75.12, -110.76, 4.9]},
+     {"cyl": [9.6, 9.2], "at": [75.32, -111.26, 4.9]},
+     {"cyl": [9.6, 9.2], "at": [-75.6, 8.69, 4.9]},
+     {"cyl": [9.6, 9.2], "at": [75.47, 8.57, 4.9]},
+     {"cyl": [9.6, 9.2], "at": [-75.3, 110.68, 4.9]},
+     {"cyl": [9.6, 9.2], "at": [75.25, 110.98, 4.9]},
+     {"cyl": [6.66, 13], "at": [-75.12, -110.76, -1.0], "cut": true},
+     {"cyl": [6.66, 13], "at": [75.32, -111.26, -1.0], "cut": true},
+     {"cyl": [6.66, 13], "at": [-75.6, 8.69, -1.0], "cut": true},
+     {"cyl": [6.66, 13], "at": [75.47, 8.57, -1.0], "cut": true},
+     {"cyl": [6.66, 13], "at": [-75.3, 110.68, -1.0], "cut": true},
+     {"cyl": [6.66, 13], "at": [75.25, 110.98, -1.0], "cut": true},
+     {"cyl": [18.35, 3.4], "at": [-56.33, -112.54, -1.0], "cut": true},
+     {"cyl": [18.35, 3.4], "at": [56.32, -112.86, -1.0], "cut": true},
+     {"cyl": [18.35, 3.4], "at": [-56.5, 112.73, -1.0], "cut": true},
+     {"cyl": [18.35, 3.4], "at": [56.25, 112.9, -1.0], "cut": true}
+    ]
+   },
+   "look": {"type": "panel"},
+   "material": "ABS (est)",
+   "colour": "#1c1d1f",
+   "finish": "fine matt grain, no gloss",
+   "detail": [
+    "The field stands 2.5 mm proud of the rim. Its edge is upright and sharp.",
+    "Six screw holes (three on each long side) sit half in the edge of the field: there the edge swings inward in a circle of 4.45 mm radius round the hole, with small round corners.",
+    "The screws are so deep in that the photo shows only black holes.",
+    "Four round recesses hold the feet. Between the two rear feet and the middle: rating label and serial sticker.",
+    "No vents, no slots, no battery door, no threaded holes."
+   ],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897381.jpg",
+     "shows": "the whole underside",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [94.0, 78.0, 2899.0, 4597.0]
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/297ba53e-19ad-4d92-a01b-95e3cbb81944?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit, underside",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/licht-en-laser/m2467707432-soundswitch-control-one-dmx-controller"
+    },
+    {
+     "source": "RFRONT",
+     "url": "https://www.soundswitch.com/assets/Control_One_Front.png",
+     "shows": "the raised field seen under the front wall",
+     "found_on": "https://www.soundswitch.com/controlone",
+     "crop_px": [334.0, 1063.0, 3027.0, 1212.0]
+    },
+    {
+     "source": "RLEFT",
+     "url": "https://www.soundswitch.com/assets/Control_One_Left.png",
+     "shows": "the raised field seen under the left wall",
+     "found_on": "https://www.soundswitch.com/controlone",
+     "crop_px": [181.0, 1066.0, 3195.0, 1130.0]
+    },
+    {
+     "source": "G3",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "raised field under the rear wall",
+     "pdf_page": 3,
+     "crop_pt": [325.0, 123.8, 510.6, 131.5]
+    }
+   ],
+   "build": [
+    "Plate 163.9 x 266.5 x 2.5 mm, corner radius 1.5, flush with the foot of the walls; leave a joint of 0.15 mm all round.",
+    "Add the raised field from the outline in the profile, 2.5 mm high.",
+    "Sink six holes of 6.66 mm and four recesses of 18.35 mm."
+   ],
+   "unknown": ["Depth of the screw holes and of the foot recesses.", "Ribs and posts on the inner side."],
+   "used_for": ["base_plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 13.0, "c": "photo", "src": "BOTTOM", "tol": 0.15, "how": "base of the foot, mean of four"},
+    "h": {"v": 3.6, "c": "est", "src": null, "tol": 0.6, "how": "1.2 stands out below the base plate (drawing), the rest sits in the recess"}
+   },
+   "dims": {
+    "sole_dia": {"v": 9.76, "c": "photo", "src": "BOTTOM", "tol": 0.3, "how": "flat glossy sole; 9.31 on the drawing"},
+    "step_dia": {"v": 10.9, "c": "drw", "src": "G3", "tol": 0.2, "how": "foot_right"},
+    "stands_out": {"v": 1.2, "c": "drw", "src": "G3", "tol": 0.15, "how": "foot_right: below the raised field"},
+    "sole_edge_h": {"v": 0.32, "c": "drw", "src": "G3", "tol": 0.1, "how": "foot_right.flat"}
+   },
+   "profile": {
+    "what": "turned: round button on a wider flange",
+    "base": "desk",
+    "rz": [[0, 0], [4.66, 0], [4.9, 0.1], [5.45, 0.32], [5.45, 1.25], [5.6, 1.6], [6.3, 1.75], [6.5, 1.95], [6.5, 3.6], [0, 3.6]],
+    "c": "drw",
+    "src": "G3",
+    "tol": 0.3,
+    "note": "the part above 1.2 mm is inside the recess: its step is read from the photo of the underside, the heights there are estimates"
+   },
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#0c0d0e",
+   "finish": "glossy black, mirrors the light; soft round step",
+   "detail": [
+    "Stuck in by hand: each foot stands 0.3 to 0.7 mm off the middle of its recess.",
+    "Seen from below: glossy sole of 9.8 mm, a round step, a flange of 13 mm, then the empty ring of the recess."
+   ],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897381.jpg",
+     "shows": "four feet from below",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2278.0, 284.0, 2584.0, 602.0]
+    },
+    {
+     "source": "G3",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "two feet from the rear",
+     "pdf_page": 3,
+     "crop_pt": [473.6, 123.5, 494.9, 132.9]
+    },
+    {
+     "source": "RFRONT",
+     "url": "https://www.soundswitch.com/assets/Control_One_Front.png",
+     "shows": "two feet from the front",
+     "found_on": "https://www.soundswitch.com/controlone",
+     "crop_px": [1119.0, 1066.0, 1288.0, 1102.0]
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/297ba53e-19ad-4d92-a01b-95e3cbb81944?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit from below",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/licht-en-laser/m2467707432-soundswitch-control-one-dmx-controller"
+    }
+   ],
+   "build": ["Turn the outline; put it on the desk at z 0."],
+   "unknown": ["Height of the flange inside the recess."],
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw, deep in the base plate",
+   "kind": "screw",
+   "count": 6,
+   "size": {
+    "dia": {"v": 5.5, "c": "est", "src": null, "tol": 0.8, "how": "must pass the 6.66 mm hole; same head as the visible screws of the rear wall"},
+    "h": {"v": 2.2, "c": "est", "src": null, "tol": 0.4, "how": "as the screws of the rear wall"}
+   },
+   "profile": {
+    "what": "pan head with cross recess",
+    "c": "est",
+    "tol": 0.8,
+    "solids": [
+     {"rz": [[0, 0], [2.62, 0], [2.75, 0.25], [2.75, 0.8], [2.45, 1.5], [1.8, 2.0], [0.9, 2.17], [0, 2.2]]},
+     {"box": [3.14, 0.85, 1.5], "at": [0, 0, 1.0], "cut": true},
+     {"box": [0.85, 3.14, 1.5], "at": [0, 0, 1.0], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black (est)",
+   "colour": "#101113",
+   "finish": "black",
+   "detail": ["Not visible on any picture: the holes are black."],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897381.jpg",
+     "shows": "six black holes",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2645.0, 388.0, 2850.0, 600.0]
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/297ba53e-19ad-4d92-a01b-95e3cbb81944?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit: holes in the underside",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/licht-en-laser/m2467707432-soundswitch-control-one-dmx-controller"
+    }
+   ],
+   "build": ["Pan head with a cross, at the end of the hole."],
+   "unknown": ["Head shape, size and depth."],
+   "used_for": ["case_screw_1", "case_screw_2", "case_screw_3", "case_screw_4", "case_screw_5", "case_screw_6"]
+  },
+  {
+   "id": "rating_label",
+   "name": "Rating label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 53.9, "c": "photo", "src": "BOTTOM", "tol": 0.2},
+    "d": {"v": 31.0, "c": "photo", "src": "BOTTOM", "tol": 0.2},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "film label"}
+   },
+   "dims": {"corner_r": {"v": 1.5, "c": "photo", "src": "BOTTOM", "tol": 0.3}},
+   "profile": {"what": "thin film with round corners", "c": "photo", "src": "BOTTOM", "tol": 0.2, "solids": [{"box": [53.9, 31.0, 0.1], "r": 1.5}]},
+   "look": {"type": "label"},
+   "material": "printed film (est)",
+   "colour": "#2a2c2f",
+   "finish": "satin dark grey, white print",
+   "printed": [
+    "places are in plan (x, y of the case); seen from below left and right are swapped, the top of the words points to the rear",
+    "maker name and sign (blank zone) x 83.3 to 107.3, y 68.3 to 75.0",
+    "CONTROL ONE, capitals, x 57 to 77, y 73.0 to 75.2",
+    "thin line 0.3 mm, x 56.7 to 107.9, y 75.9",
+    "five lines of small capitals, 1.0 mm high, middle of the label, y 77.3 to 84.4: THIS DEVICE COMPLIES WITH PART 15 OF THE FCC RULES. OPERATION / IS SUBJECT TO THE FOLLOWING TWO CONDITIONS: (1)THIS DEVICE MAY / NOT CAUSE HARMFUL INTERFERENCE,AND (2) THIS DEVICE MUST / ACCEPT ANY INTERFERENCE RECEIVED, INCLUDING INTERFERENCE THAT / MAY CAUSE UNDESIRED OPERATION.",
+    "CE sign x 98.8 to 107, y 87 to 93",
+    "triangle with a tick (RCM sign) x 87 to 95.8, y 87 to 93.3",
+    "crossed-out bin x 78.6 to 84, y 85.5 to 91.2, bar under it y 92.5 to 93.5",
+    "CAN ICES-3 (B)/NMB-3(B), x 57.9 to 77, y 88.7 to 90.2",
+    "MADE IN CHINA, x 61.4 to 73.6, y 91.3 to 92.5",
+    "one line with the address of the importer in the EU, x 59.5 to 108.2, y 95.0 to 96.4 (use a made-up address)"
+   ],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897381.jpg",
+     "shows": "label between the rear feet",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1024.0, 1176.0, 1992.0, 1763.0]
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/297ba53e-19ad-4d92-a01b-95e3cbb81944?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit, label",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/licht-en-laser/m2467707432-soundswitch-control-one-dmx-controller"
+    }
+   ],
+   "build": ["Thin film 53.9 x 31.0 x 0.1 mm on the raised field, turned 0.7 degrees.", "Print the words of the list; leave the maker sign blank."],
+   "used_for": ["rating_label"]
+  },
+  {
+   "id": "serial_sticker",
+   "name": "Serial number sticker",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 40.3, "c": "photo", "src": "BOTTOM", "tol": 0.2},
+    "d": {"v": 10.2, "c": "photo", "src": "BOTTOM", "tol": 0.2},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "paper or film sticker"}
+   },
+   "dims": {"corner_r": {"v": 1.0, "c": "photo", "src": "BOTTOM", "tol": 0.3}},
+   "profile": {"what": "thin sticker", "c": "photo", "src": "BOTTOM", "tol": 0.2, "solids": [{"box": [40.3, 10.2, 0.1], "r": 1.0}]},
+   "look": {"type": "label"},
+   "material": "paper or film (est)",
+   "colour": "#e9eaea",
+   "finish": "matt white, black print",
+   "printed": ["one bar code over the whole width with one line of figures and letters under it: use a made-up number"],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897381.jpg",
+     "shows": "white sticker in front of the label",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1126.0, 1771.0, 1865.0, 2009.0]
+    },
+    {
+     "source": "USED",
+     "url": "https://images.marktplaats.com/api/v1/hz-mp-pro-listing/images/297ba53e-19ad-4d92-a01b-95e3cbb81944?rule=ecg_mp_eps$_87.jpg",
+     "shows": "used unit, sticker",
+     "found_on": "https://www.marktplaats.nl/v/muziek-en-instrumenten/licht-en-laser/m2467707432-soundswitch-control-one-dmx-controller"
+    }
+   ],
+   "build": ["Thin sticker in front of the rating label."],
+   "used_for": ["serial_sticker"]
+  },
+  {
+   "id": "display_lens",
+   "name": "Display window",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 32.47, "c": "photo", "src": "TOP+FRONT+REARHIGH+OFF+KNOBL", "tol": 0.2, "how": "outline on five photos; 32.49 on the drawing"},
+    "d": {"v": 23.85, "c": "photo", "src": "TOP+FRONT+REARHIGH+OFF+KNOBL", "tol": 0.2, "how": "outline on five photos; 24.02 on the drawing"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.76, "c": "drw", "src": "G1", "tol": 0.2, "how": "display.lens"},
+    "thickness": {"v": 0.75, "c": "photo", "src": "FRONT+REARHIGH", "tol": 0.25, "how": "the print on its back looks 0.46 mm deep; times 1.5 for acrylic"},
+    "clear_w": {"v": 23.72, "c": "photo", "src": "TOP+FRONT+REARHIGH+OFF+KNOBL", "tol": 0.2, "how": "clear field in the black print"},
+    "clear_d": {"v": 12.65, "c": "photo", "src": "TOP+FRONT+REARHIGH+OFF+KNOBL", "tol": 0.2, "how": "clear field in the black print"},
+    "above_face": {"v": 0.05, "c": "photo", "src": "FRONT+REARHIGH", "tol": 0.1, "how": "flush: 0 to 0.1 above the top face"},
+    "opening_w": {"v": 32.84, "c": "drw", "src": "G1", "tol": 0.3, "how": "display.opening.w"},
+    "opening_d": {"v": 24.38, "c": "drw", "src": "G1", "tol": 0.3, "how": "display.opening.h"},
+    "opening_corner_r": {"v": 1.88, "c": "drw", "src": "G1", "tol": 0.2, "how": "display.opening"}
+   },
+   "profile": {
+    "what": "flat clear plate, black print on its back with a clear field in the middle",
+    "base": "top face",
+    "c": "photo",
+    "src": "FRONT",
+    "tol": 0.2,
+    "solids": [
+     {
+      "xy": [
+       [16.235, 10.165], [16.149, 10.709], [15.899, 11.2], [15.51, 11.589], [15.019, 11.839], [14.475, 11.925], [-14.475, 11.925], [-15.019, 11.839], [-15.51, 11.589],
+       [-15.899, 11.2], [-16.149, 10.709], [-16.235, 10.165], [-16.235, -10.165], [-16.149, -10.709], [-15.899, -11.2], [-15.51, -11.589], [-15.019, -11.839],
+       [-14.475, -11.925], [14.475, -11.925], [15.019, -11.839], [15.51, -11.589], [15.899, -11.2], [16.149, -10.709], [16.235, -10.165]
+      ],
+      "holes": [[[-11.96, -6.345], [11.76, -6.345], [11.76, 6.305], [-11.96, 6.305]]],
+      "h": 0.75,
+      "at": [0, 0, -0.7]
+     },
+     {"box": [23.72, 12.65, 0.74], "at": [-0.1, -0.02, -0.695], "colour": "#0a0b0d", "alpha": 0.12}
+    ]
+   },
+   "look": {"type": "display", "style": "oled", "screen_w": 21.74, "screen_d": 11.18},
+   "material": "clear acrylic (est), printed black on the back",
+   "colour": "#050607",
+   "finish": "high gloss, mirrors the room; the case round it is matt",
+   "detail": [
+    "The plate lies flush in its opening; a gap of about 0.2 mm runs round it.",
+    "Black border: 4.3 mm left and right, 5.6 mm at the rear and at the front.",
+    "Through the clear field one sees the dark glass of the OLED about 3 mm down, so from a slanting view the border covers a part of the picture.",
+    "The drawing shows two small notches of 4.1 x 0.18 mm in the front edge (x 74.9 to 79.1 and 87.5 to 91.6): gate marks of the plate, not seen on the photos."
+   ],
+   "references": [
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "opening, plate and clear field",
+     "pdf_page": 1,
+     "crop_pt": [192.7, 139.8, 238.4, 175.0]
+    },
+    {
+     "source": "KNOBR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897401.jpg",
+     "shows": "gloss and depth, from the right rear",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1314.0, 397.0, 2254.0, 968.0]
+    },
+    {
+     "source": "KNOBL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897391.jpg",
+     "shows": "from the left",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [746.0, 186.0, 1577.0, 899.0]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "straight down, lit",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1186.0, 226.0, 1798.0, 698.0]
+    },
+    {
+     "source": "OFF",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897371.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1879.0, 332.0, 2292.0, 642.0]
+    },
+    {
+     "source": "MENU",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedoapp/uploads/2022/02/csm_08_SoundSwitch_Control_One_Lighting_DMX_Controller_Test_Review_5ab48535a2.jpg",
+     "shows": "menu on the display",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/soundswitch-control-one-lighting-dmx-controller-test.html"
+    }
+   ],
+   "build": [
+    "Rounded plate 32.47 x 23.85 x 0.75 mm, its face level with the top.",
+    "Black film on its back with a clear field of 23.72 x 12.65 mm.",
+    "Keep it clear and glossy: the display lies 3 mm deeper."
+   ],
+   "used_for": ["display"]
+  },
+  {
+   "id": "oled",
+   "name": "OLED display, 0.96 inch",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 24.7, "c": "3p", "src": "std:oled_0_96_128x64", "tol": 0.3, "how": "glass of the usual 0.96 inch module"},
+    "d": {"v": 16.6, "c": "3p", "src": "std:oled_0_96_128x64", "tol": 0.3, "how": "glass of the usual 0.96 inch module"},
+    "h": {"v": 1.3, "c": "3p", "src": "std:oled_0_96_128x64", "tol": 0.3, "how": "glass of the usual 0.96 inch module"}
+   },
+   "dims": {
+    "lit_w": {"v": 21.83, "c": "photo", "src": "FRONT+REARHIGH+LEFT+RIGHT+TOP", "tol": 0.1, "how": "white bar, five photos; 21.74 in the data sheet"},
+    "lit_d": {"v": 11.17, "c": "photo", "src": "FRONT+REARHIGH+LEFT+RIGHT+TOP", "tol": 0.15, "how": "twice the white bar"},
+    "dots_across": {"v": 128.0, "c": "3p", "src": "std:oled_0_96_128x64", "tol": 0},
+    "dots_down": {"v": 64.0, "c": "3p", "src": "std:oled_0_96_128x64", "tol": 0},
+    "dot_pitch_x": {"v": 0.17, "c": "photo", "src": "FRONT+REARHIGH+LEFT+RIGHT+TOP", "tol": 0.0, "how": "lit width by 128"},
+    "dot_pitch_y": {"v": 0.17, "c": "photo", "src": "REARHIGH+TOP", "tol": 0.0, "how": "white bar by 32"},
+    "looks_below_face": {"v": 2.9, "c": "photo", "src": "FRONT+REARHIGH", "tol": 0.2, "how": "the white bar moves 3.83 mm between the two views"},
+    "letter_w_dots": {"v": 8.0, "c": "photo", "src": "FRONT+REARHIGH", "tol": 0, "how": "T is 10 wide"},
+    "letter_h_dots": {"v": 22.0, "c": "photo", "src": "FRONT+REARHIGH", "tol": 1},
+    "letter_pitch_dots": {"v": 12.0, "c": "photo", "src": "FRONT+REARHIGH", "tol": 0}
+   },
+   "profile": {
+    "what": "dark glass with the lit dots of the start picture on it: CONTROL above, a white bar below with ONE left dark",
+    "base": "back of the glass",
+    "c": "photo",
+    "src": "REARHIGH",
+    "tol": 0.2,
+    "solids": [
+     {"box": [24.7, 16.6, 1.3]},
+     {
+      "xy": [
+       [-10.574, -4.362], [-10.403, -4.362], [-10.403, -4.537], [-10.233, -4.537], [-10.233, -4.712], [-9.551, -4.712], [-9.551, -4.537], [-9.38, -4.537], [-9.38, -4.362],
+       [-9.21, -4.362], [-9.21, -3.839], [-9.38, -3.839], [-9.38, -4.013], [-9.551, -4.013], [-9.551, -4.188], [-9.721, -4.188], [-9.721, -4.362], [-10.062, -4.362],
+       [-10.062, -4.188], [-10.233, -4.188], [-10.233, -1.396], [-10.062, -1.396], [-10.062, -1.221], [-9.721, -1.221], [-9.721, -1.396], [-9.551, -1.396], [-9.551, -1.571],
+       [-9.38, -1.571], [-9.38, -1.745], [-9.21, -1.745], [-9.21, -1.221], [-9.38, -1.221], [-9.38, -1.047], [-9.551, -1.047], [-9.551, -0.872], [-10.233, -0.872],
+       [-10.233, -1.047], [-10.403, -1.047], [-10.403, -1.221], [-10.574, -1.221]
+      ],
+      "holes": [],
+      "h": 0.03,
+      "at": [0, 0, 1.3],
+      "colour": "#eef4ff",
+      "glow": 1.6
+     },
+     {
+      "xy": [
+       [-8.527, -4.362], [-8.357, -4.362], [-8.357, -4.537], [-8.186, -4.537], [-8.186, -4.712], [-7.504, -4.712], [-7.504, -4.537], [-7.334, -4.537], [-7.334, -4.362],
+       [-7.163, -4.362], [-7.163, -1.221], [-7.334, -1.221], [-7.334, -1.047], [-7.504, -1.047], [-7.504, -0.872], [-8.186, -0.872], [-8.186, -1.047], [-8.357, -1.047],
+       [-8.357, -1.221], [-8.527, -1.221]
+      ],
+      "holes": [
+       [
+        [-8.186, -4.188], [-8.186, -1.396], [-8.016, -1.396], [-8.016, -1.221], [-7.675, -1.221], [-7.675, -1.396], [-7.504, -1.396], [-7.504, -4.188], [-7.675, -4.188],
+        [-7.675, -4.362], [-8.016, -4.362], [-8.016, -4.188]
+       ]
+      ],
+      "h": 0.03,
+      "at": [0, 0, 1.3],
+      "colour": "#eef4ff",
+      "glow": 1.6
+     },
+     {
+      "xy": [
+       [-6.481, -4.712], [-6.14, -4.712], [-6.14, -4.013], [-5.969, -4.013], [-5.969, -3.664], [-5.799, -3.664], [-5.799, -3.315], [-5.628, -3.315], [-5.628, -2.966],
+       [-5.457, -2.966], [-5.457, -4.712], [-5.116, -4.712], [-5.116, -0.872], [-5.457, -0.872], [-5.457, -2.268], [-5.628, -2.268], [-5.628, -2.617], [-5.799, -2.617],
+       [-5.799, -2.966], [-5.969, -2.966], [-5.969, -3.315], [-6.14, -3.315], [-6.14, -0.872], [-6.481, -0.872]
+      ],
+      "holes": [],
+      "h": 0.03,
+      "at": [0, 0, 1.3],
+      "colour": "#eef4ff",
+      "glow": 1.6
+     },
+     {
+      "xy": [[-4.434, -4.712], [-2.729, -4.712], [-2.729, -4.362], [-3.411, -4.362], [-3.411, -0.872], [-3.752, -0.872], [-3.752, -4.362], [-4.434, -4.362]],
+      "holes": [],
+      "h": 0.03,
+      "at": [0, 0, 1.3],
+      "colour": "#eef4ff",
+      "glow": 1.6
+     },
+     {
+      "xy": [
+       [-2.388, -4.712], [-1.364, -4.712], [-1.364, -4.537], [-1.194, -4.537], [-1.194, -4.362], [-1.023, -4.362], [-1.023, -2.966], [-1.194, -2.966], [-1.194, -2.792],
+       [-1.364, -2.792], [-1.364, -2.617], [-1.705, -2.617], [-1.705, -2.268], [-1.535, -2.268], [-1.535, -2.094], [-1.364, -2.094], [-1.364, -1.745], [-1.194, -1.745],
+       [-1.194, -1.396], [-1.023, -1.396], [-1.023, -0.872], [-1.364, -0.872], [-1.364, -1.221], [-1.535, -1.221], [-1.535, -1.571], [-1.705, -1.571], [-1.705, -1.919],
+       [-1.876, -1.919], [-1.876, -2.268], [-2.047, -2.268], [-2.047, -0.872], [-2.388, -0.872]
+      ],
+      "holes": [[[-2.047, -4.362], [-2.047, -2.966], [-1.535, -2.966], [-1.535, -3.141], [-1.364, -3.141], [-1.364, -4.188], [-1.535, -4.188], [-1.535, -4.362]]],
+      "h": 0.03,
+      "at": [0, 0, 1.3],
+      "colour": "#eef4ff",
+      "glow": 1.6
+     },
+     {
+      "xy": [
+       [-0.341, -4.362], [-0.171, -4.362], [-0.171, -4.537], [0.0, -4.537], [0.0, -4.712], [0.682, -4.712], [0.682, -4.537], [0.853, -4.537], [0.853, -4.362],
+       [1.023, -4.362], [1.023, -1.221], [0.853, -1.221], [0.853, -1.047], [0.682, -1.047], [0.682, -0.872], [0.0, -0.872], [0.0, -1.047], [-0.171, -1.047], [-0.171, -1.221],
+       [-0.341, -1.221]
+      ],
+      "holes": [
+       [
+        [0.0, -4.188], [0.0, -1.396], [0.171, -1.396], [0.171, -1.221], [0.512, -1.221], [0.512, -1.396], [0.682, -1.396], [0.682, -4.188], [0.512, -4.188], [0.512, -4.362],
+        [0.171, -4.362], [0.171, -4.188]
+       ]
+      ],
+      "h": 0.03,
+      "at": [0, 0, 1.3],
+      "colour": "#eef4ff",
+      "glow": 1.6
+     },
+     {
+      "xy": [[1.705, -4.712], [2.047, -4.712], [2.047, -1.221], [3.07, -1.221], [3.07, -0.872], [1.705, -0.872]],
+      "holes": [],
+      "h": 0.03,
+      "at": [0, 0, 1.3],
+      "colour": "#eef4ff",
+      "glow": 1.6
+     },
+     {
+      "xy": [[-10.915, 0.0], [10.915, 0.0], [10.915, 5.584], [-10.915, 5.584]],
+      "holes": [
+       [
+        [5.116, 1.047], [5.287, 1.047], [5.287, 0.872], [5.457, 0.872], [5.457, 0.698], [6.14, 0.698], [6.14, 0.872], [6.31, 0.872], [6.31, 1.047], [6.481, 1.047],
+        [6.481, 4.188], [6.31, 4.188], [6.31, 4.362], [6.14, 4.362], [6.14, 4.537], [5.457, 4.537], [5.457, 4.362], [5.287, 4.362], [5.287, 4.188], [5.116, 4.188]
+       ],
+       [
+        [7.163, 0.698], [7.504, 0.698], [7.504, 1.396], [7.675, 1.396], [7.675, 1.745], [7.845, 1.745], [7.845, 2.094], [8.016, 2.094], [8.016, 2.443], [8.186, 2.443],
+        [8.186, 0.698], [8.527, 0.698], [8.527, 4.537], [8.186, 4.537], [8.186, 3.141], [8.016, 3.141], [8.016, 2.792], [7.845, 2.792], [7.845, 2.443], [7.675, 2.443],
+        [7.675, 2.094], [7.504, 2.094], [7.504, 4.537], [7.163, 4.537]
+       ],
+       [
+        [9.21, 0.698], [10.574, 0.698], [10.574, 1.047], [9.551, 1.047], [9.551, 2.443], [10.233, 2.443], [10.233, 2.792], [9.551, 2.792], [9.551, 4.188], [10.574, 4.188],
+        [10.574, 4.537], [9.21, 4.537]
+       ]
+      ],
+      "h": 0.03,
+      "at": [0, 0, 1.3],
+      "colour": "#eef4ff",
+      "glow": 1.6
+     },
+     {
+      "xy": [
+       [5.457, 1.221], [5.457, 4.013], [5.628, 4.013], [5.628, 4.188], [5.969, 4.188], [5.969, 4.013], [6.14, 4.013], [6.14, 1.221], [5.969, 1.221], [5.969, 1.047],
+       [5.628, 1.047], [5.628, 1.221]
+      ],
+      "h": 0.03,
+      "at": [0, 0, 1.3],
+      "colour": "#eef4ff",
+      "glow": 1.6
+     }
+    ]
+   },
+   "look": {"type": "display", "style": "oled"},
+   "material": "glass, white OLED",
+   "colour": "#101318",
+   "finish": "glossy dark glass; unlit dots are a very dark grey",
+   "detail": [
+    "Start picture, in dots from the upper left: CONTROL starts at column 2, row 5; the bar fills rows 32 to 63 over the full width; ONE starts at column 94, row 36, dark on white.",
+    "Letters: 8 dots wide, 22 high, strokes 2 dots, 12 dots from one letter to the next; T is 10 wide.",
+    "The menu (review photo) uses white text lines on dark and an inverted line for the chosen entry.",
+    "If the window is modelled as real acrylic with refraction, put the dots at 3.15 mm below the top face; without refraction at 2.9 mm."
+   ],
+   "light": {"colour": "#eef4ff", "where": "the dots only; everything else stays dark"},
+   "references": [
+    {
+     "source": "REARHIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896656.jpg",
+     "shows": "start picture, sharpest",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1283.0, 3128.0, 1712.0, 3354.0]
+    },
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896618.jpg",
+     "shows": "start picture",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1326.0, 301.0, 1696.0, 470.0]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "start picture straight down",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1273.0, 342.0, 1705.0, 595.0]
+    },
+    {
+     "source": "MENU",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedoapp/uploads/2022/02/csm_08_SoundSwitch_Control_One_Lighting_DMX_Controller_Test_Review_5ab48535a2.jpg",
+     "shows": "menu",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/soundswitch-control-one-lighting-dmx-controller-test.html"
+    }
+   ],
+   "build": ["Dark glass 24.7 x 16.6 x 1.3 mm.", "Put the dot pattern on it as an emissive layer 21.83 x 11.17 mm (outlines are in the profile)."],
+   "unknown": ["Size of the glass and where the lit field sits on it: the window hides its edge."],
+   "used_for": ["oled"]
+  },
+  {
+   "id": "knob",
+   "name": "Knob (SELECT, PAN, TILT)",
+   "kind": "encoder",
+   "count": 3,
+   "size": {
+    "dia": {"v": 9.24, "c": "drw", "src": "G3", "tol": 0.15, "how": "knob_pan outline, 4 mm above the face"},
+    "h": {"v": 13.7, "c": "photo", "src": "FRONT+REARHIGH+LEFT+RIGHT", "tol": 0.3, "how": "three knobs: 13.88, 13.63 and 13.72; the drawing has 13.5"}
+   },
+   "dims": {
+    "top_dia": {"v": 9.1, "c": "drw", "src": "G3", "tol": 0.15, "how": "knob_pan outline at the upper end"},
+    "flat_top_dia": {"v": 8.51, "c": "drw", "src": "G1", "tol": 0.3, "how": "pan.disc.w"},
+    "foot_dia": {"v": 12.72, "c": "drw", "src": "G1", "tol": 0.3, "how": "pan.body.w"},
+    "foot_flare_h": {"v": 1.4, "c": "drw", "src": "G3", "tol": 0.2, "how": "knob_pan outline"},
+    "opening_dia": {"v": 14.72, "c": "drw", "src": "G1", "tol": 0.3, "how": "pan.skirt.w"},
+    "ribs": {"v": 45.0, "c": "drw", "src": "G1", "tol": 0, "how": "pan.body: lines round the knob every 8 degrees; counted again on the photos"},
+    "rib_pitch_deg": {"v": 8.0, "c": "drw", "src": "G1", "tol": 0},
+    "groove_w": {"v": 0.22, "c": "photo", "src": "KNOBL+KNOBR", "tol": 0.08, "how": "narrow dark line between two ribs"},
+    "groove_depth": {"v": 0.3, "c": "photo", "src": "TOP+KNOBL", "tol": 0.1, "how": "teeth round the top disc"},
+    "top_edge": {"v": 0.2, "c": "drw", "src": "G3", "tol": 0.1, "how": "small slope between top and side"}
+   },
+   "profile": {
+    "what": "turned body with a flared foot; 45 narrow grooves run up the side and fade out on the flare",
+    "base": "top face",
+    "c": "drw",
+    "src": "G3",
+    "tol": 0.2,
+    "solids": [
+     {
+      "rz": [
+       [0, -2.4], [6.36, -2.4], [6.36, -0.3], [6.18, -0.08], [5.845, 0.02], [5.59, 0.1], [5.36, 0.2], [5.205, 0.3], [5.08, 0.4], [4.905, 0.6], [4.79, 0.8], [4.705, 1.0],
+       [4.655, 1.4], [4.635, 2.0], [4.62, 4.0], [4.605, 6.0], [4.59, 8.0], [4.575, 10.0], [4.56, 12.2], [4.55, 13.5], [4.475, 13.65], [4.255, 13.7], [0, 13.7]
+      ]
+     },
+     {
+      "xy": [
+       [7.5, 0.0], [7.459, 0.784], [7.336, 1.559], [7.133, 2.318], [6.852, 3.051], [6.495, 3.75], [6.068, 4.408], [5.574, 5.018], [5.018, 5.574], [4.408, 6.068],
+       [3.75, 6.495], [3.051, 6.852], [2.318, 7.133], [1.559, 7.336], [0.784, 7.459], [0.0, 7.5], [-0.784, 7.459], [-1.559, 7.336], [-2.318, 7.133], [-3.051, 6.852],
+       [-3.75, 6.495], [-4.408, 6.068], [-5.018, 5.574], [-5.574, 5.018], [-6.068, 4.408], [-6.495, 3.75], [-6.852, 3.051], [-7.133, 2.318], [-7.336, 1.559], [-7.459, 0.784],
+       [-7.5, 0.0], [-7.459, -0.784], [-7.336, -1.559], [-7.133, -2.318], [-6.852, -3.051], [-6.495, -3.75], [-6.068, -4.408], [-5.574, -5.018], [-5.018, -5.574],
+       [-4.408, -6.068], [-3.75, -6.495], [-3.051, -6.852], [-2.318, -7.133], [-1.559, -7.336], [-0.784, -7.459], [-0.0, -7.5], [0.784, -7.459], [1.559, -7.336],
+       [2.318, -7.133], [3.051, -6.852], [3.75, -6.495], [4.408, -6.068], [5.018, -5.574], [5.574, -5.018], [6.068, -4.408], [6.495, -3.75], [6.852, -3.051], [7.133, -2.318],
+       [7.336, -1.559], [7.459, -0.784]
+      ],
+      "holes": [
+       [
+        [5.599, -0.11], [4.309, -0.068], [4.309, 0.068], [5.599, 0.11], [5.56, 0.67], [4.277, 0.533], [4.258, 0.667], [5.529, 0.889], [5.412, 1.437], [4.161, 1.123],
+        [4.124, 1.253], [5.352, 1.649], [5.16, 2.176], [3.964, 1.691], [3.909, 1.815], [5.07, 2.378], [4.807, 2.873], [3.691, 2.226], [3.619, 2.341], [4.69, 3.061],
+        [4.36, 3.514], [3.345, 2.718], [3.258, 2.822], [4.218, 3.684], [3.828, 4.087], [2.934, 3.157], [2.833, 3.248], [3.664, 4.235], [3.222, 4.58], [2.466, 3.535],
+        [2.354, 3.611], [3.039, 4.703], [2.554, 4.984], [1.95, 3.844], [1.828, 3.903], [2.355, 5.081], [1.835, 5.291], [1.396, 4.078], [1.267, 4.119], [1.625, 5.359],
+        [1.081, 5.495], [0.815, 4.232], [0.682, 4.256], [0.863, 5.533], [0.306, 5.592], [0.218, 4.304], [0.083, 4.309], [0.085, 5.599], [-0.475, 5.58], [-0.383, 4.293],
+        [-0.518, 4.279], [-0.695, 5.557], [-1.247, 5.459], [-0.977, 4.198], [-1.108, 4.165], [-1.462, 5.406], [-1.995, 5.233], [-1.552, 4.021], [-1.677, 3.97], [-2.2, 5.15],
+        [-2.704, 4.904], [-2.096, 3.766], [-2.213, 3.698], [-2.895, 4.794], [-3.36, 4.48], [-2.6, 3.438], [-2.707, 3.354], [-3.534, 4.344], [-3.951, 3.969], [-3.053, 3.042],
+        [-3.147, 2.945], [-4.104, 3.81], [-4.465, 3.38], [-3.447, 2.588], [-3.526, 2.478], [-4.595, 3.202], [-4.892, 2.726], [-3.773, 2.083], [-3.837, 1.963],
+        [-4.995, 2.531], [-5.223, 2.019], [-4.026, 1.538], [-4.073, 1.41], [-5.299, 1.811], [-5.454, 1.272], [-4.201, 0.962], [-4.229, 0.83], [-5.5, 1.056], [-5.578, 0.501],
+        [-4.294, 0.368], [-4.304, 0.233], [-5.593, 0.28], [-5.593, -0.28], [-4.304, -0.233], [-4.294, -0.368], [-5.578, -0.501], [-5.5, -1.056], [-4.229, -0.83],
+        [-4.201, -0.962], [-5.454, -1.272], [-5.299, -1.811], [-4.073, -1.41], [-4.026, -1.538], [-5.223, -2.019], [-4.995, -2.531], [-3.837, -1.963], [-3.773, -2.083],
+        [-4.892, -2.726], [-4.595, -3.202], [-3.526, -2.478], [-3.447, -2.588], [-4.465, -3.38], [-4.104, -3.81], [-3.147, -2.945], [-3.053, -3.042], [-3.951, -3.969],
+        [-3.534, -4.344], [-2.707, -3.354], [-2.6, -3.438], [-3.36, -4.48], [-2.895, -4.794], [-2.213, -3.698], [-2.096, -3.766], [-2.704, -4.904], [-2.2, -5.15],
+        [-1.677, -3.97], [-1.552, -4.021], [-1.995, -5.233], [-1.462, -5.406], [-1.108, -4.165], [-0.977, -4.198], [-1.247, -5.459], [-0.695, -5.557], [-0.518, -4.279],
+        [-0.383, -4.293], [-0.475, -5.58], [0.085, -5.599], [0.083, -4.309], [0.218, -4.304], [0.306, -5.592], [0.863, -5.533], [0.682, -4.256], [0.815, -4.232],
+        [1.081, -5.495], [1.625, -5.359], [1.267, -4.119], [1.396, -4.078], [1.835, -5.291], [2.355, -5.081], [1.828, -3.903], [1.95, -3.844], [2.554, -4.984],
+        [3.039, -4.703], [2.354, -3.611], [2.466, -3.535], [3.222, -4.58], [3.664, -4.235], [2.833, -3.248], [2.934, -3.157], [3.828, -4.087], [4.218, -3.684],
+        [3.258, -2.822], [3.345, -2.718], [4.36, -3.514], [4.69, -3.061], [3.619, -2.341], [3.691, -2.226], [4.807, -2.873], [5.07, -2.378], [3.909, -1.815], [3.964, -1.691],
+        [5.16, -2.176], [5.352, -1.649], [4.124, -1.253], [4.161, -1.123], [5.412, -1.437], [5.529, -0.889], [4.258, -0.667], [4.277, -0.533], [5.56, -0.67]
+       ]
+      ],
+      "h": 12.9,
+      "at": [0, 0, 0.55],
+      "cut": true
+     }
+    ]
+   },
+   "look": {"type": "encoder", "style": "no_pointer"},
+   "material": "plastic with a rubber-like coat (est)",
+   "colour": "#141517",
+   "finish": "satin black side; the flat top is sandy and looks lighter in the light; the foot is smoother and shines",
+   "detail": [
+    "Three knobs of the same shape. No line, no dot, no pointer: endless turning knobs.",
+    "Slim: 9.2 mm wide and 13.7 mm high; narrows by 0.2 mm toward the top.",
+    "At the foot the side swings out in a round flare to a flat disc of 12.7 mm. The disc sits in a hole of 14.7 mm, so a black ring 1 mm wide shows round it.",
+    "45 ribs with narrow grooves between them; the ribs fade out on the flare. From above the top disc looks toothed.",
+    "SELECT can be pressed as well."
+   ],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "endless": true,
+    "press_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual travel of a push encoder; only SELECT is named as a push knob"}
+   },
+   "references": [
+    {
+     "source": "KNOBL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897391.jpg",
+     "shows": "side, ribs and flare",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [974.0, 753.0, 1499.0, 1330.0]
+    },
+    {
+     "source": "KNOBR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897401.jpg",
+     "shows": "side and hole",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [741.0, 281.0, 1315.0, 841.0]
+    },
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "plan: hole, foot, ribs, top disc",
+     "pdf_page": 1,
+     "crop_pt": [180.8, 182.4, 204.4, 205.9]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "top disc and black ring",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1022.0, 772.0, 1345.0, 1111.0]
+    },
+    {
+     "source": "REARHIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896656.jpg",
+     "shows": "height",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1639.0, 2550.0, 1955.0, 2928.0]
+    },
+    {
+     "source": "G3",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "outline from the rear",
+     "pdf_page": 3,
+     "crop_pt": [430.6, 62.8, 448.2, 83.7]
+    }
+   ],
+   "build": [
+    "Turn the outline of the profile (radius, height).",
+    "Cut 45 grooves 0.22 mm wide and 0.3 mm deep, every 8 degrees, from just above the foot to the top; let them run out on the flare.",
+    "Fine noise bump on the flat top.",
+    "Cut a hole of 14.72 mm into the top face."
+   ],
+   "used_for": ["select", "pan", "tilt"]
+  },
+  {
+   "id": "key_transport",
+   "name": "Key, 22.7 mm wide (play, SHIFT, BPM TAP, AUTOLOOP OVERRIDE)",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 22.72, "c": "drw", "src": "G1", "tol": 0.3, "how": "play.w"},
+    "d": {"v": 10.51, "c": "drw", "src": "G1", "tol": 0.15, "how": "play: foot of the key at the level of the top face"},
+    "h": {"v": 2.05, "c": "drw", "src": "G3", "tol": 0.2, "how": "key_top 2.01 on the drawing, 1.85 to 2.25 on single keys of the unit"},
+    "corner_r": {"v": 1.01, "c": "drw", "src": "G1", "tol": 0.2, "how": "play corner"}
+   },
+   "dims": {
+    "top_w": {"v": 22.3, "c": "drw", "src": "G1", "tol": 0.3, "how": "play.top.w"},
+    "top_d": {"v": 10.09, "c": "drw", "src": "G1", "tol": 0.3, "how": "play.top.h"},
+    "top_corner_r": {"v": 0.8, "c": "drw", "src": "G1", "tol": 0.2, "how": "play.top corner"},
+    "opening_w": {"v": 23.21, "c": "drw", "src": "G1", "tol": 0.3, "how": "play.hole.w"},
+    "opening_d": {"v": 11.0, "c": "drw", "src": "G1", "tol": 0.3, "how": "opening on the drawing; the unit measures 0.17 more across and 0.29 more front to rear"},
+    "opening_corner_r": {"v": 1.25, "c": "drw", "src": "G1", "tol": 0.2, "how": "play.hole corner"},
+    "edge_r": {"v": 0.35, "c": "photo", "src": "PADS+FRONT", "tol": 0.15, "how": "soft round top edge"}
+   },
+   "profile": {
+    "what": "rounded block with nearly upright sides and a soft top edge; it goes on below the top face",
+    "base": "top face",
+    "c": "drw",
+    "src": "G1",
+    "tol": 0.2,
+    "solids": [{"inset": [[0, -2.4], [0, 0], [0.02, 1.72], [0.06, 1.87], [0.13, 1.98], [0.211, 2.05]], "w": 22.72, "d": 10.51, "r": 1.01}]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "silicone rubber or soft-coated plastic (est)",
+   "colour": "#191b1d",
+   "finish": "matt, a touch darker and smoother than the case; words, frames and bars are flush translucent windows",
+   "detail": [
+    "Four of these stand left and right of the PAN and TILT knobs.",
+    "The gap to the opening is 0.25 mm on the drawing and looks 0.3 to 0.4 mm wide on the unit; it is black."
+   ],
+   "light": {"colour": "#f4f6f7", "where": "the word only: a translucent window; white when on, blue-grey when off", "off_colour": "#6f7e8b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "not visible on any picture; usual for soft keys over a switch"}},
+   "references": [
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "opening, foot and flat top of the key",
+     "pdf_page": 1,
+     "crop_pt": [123.7, 174.7, 157.2, 192.9]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "real unit, lit",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [257.0, 689.0, 709.0, 936.0]
+    },
+    {
+     "source": "KNOBL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897391.jpg",
+     "shows": "from the left",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [196.0, 1191.0, 802.0, 1734.0]
+    },
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896618.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [445.0, 495.0, 842.0, 679.0]
+    },
+    {
+     "source": "OFF",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897371.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1402.0, 270.0, 1671.0, 466.0]
+    }
+   ],
+   "build": [
+    "Rounded block 22.72 x 10.51 mm, corner radius 1.0, 2.05 mm above the top face and at least 2.4 mm below it.",
+    "Round the upper edge with 0.35 mm.",
+    "Opening in the top face 23.21 x 11.01 mm, corner radius 1.25."
+   ],
+   "used_for": ["play", "shift", "bpm_tap", "autoloop_override"]
+  },
+  {
+   "id": "key_wide",
+   "name": "Key, 32.7 mm wide, with a word",
+   "kind": "button",
+   "count": 7,
+   "size": {
+    "w": {"v": 32.7, "c": "drw", "src": "G1", "tol": 0.3, "how": "smoke.w"},
+    "d": {"v": 10.51, "c": "drw", "src": "G1", "tol": 0.15, "how": "smoke: foot of the key at the level of the top face"},
+    "h": {"v": 2.05, "c": "drw", "src": "G3", "tol": 0.2, "how": "key_top 2.01 on the drawing, 1.85 to 2.25 on single keys of the unit"},
+    "corner_r": {"v": 1.01, "c": "drw", "src": "G1", "tol": 0.2, "how": "smoke corner"}
+   },
+   "dims": {
+    "top_w": {"v": 32.28, "c": "drw", "src": "G1", "tol": 0.3, "how": "smoke.top.w"},
+    "top_d": {"v": 10.12, "c": "drw", "src": "G1", "tol": 0.3, "how": "smoke.top.h"},
+    "top_corner_r": {"v": 0.8, "c": "drw", "src": "G1", "tol": 0.2, "how": "smoke.top corner"},
+    "opening_w": {"v": 33.2, "c": "drw", "src": "G1", "tol": 0.3, "how": "smoke.hole.w"},
+    "opening_d": {"v": 11.0, "c": "drw", "src": "G1", "tol": 0.3, "how": "opening on the drawing; the unit measures 0.17 more across and 0.29 more front to rear"},
+    "opening_corner_r": {"v": 1.25, "c": "drw", "src": "G1", "tol": 0.2, "how": "smoke.hole corner"},
+    "edge_r": {"v": 0.35, "c": "photo", "src": "PADS+FRONT", "tol": 0.15, "how": "soft round top edge"}
+   },
+   "profile": {
+    "what": "rounded block with nearly upright sides and a soft top edge; it goes on below the top face",
+    "base": "top face",
+    "c": "drw",
+    "src": "G1",
+    "tol": 0.2,
+    "solids": [{"inset": [[0, -2.4], [0, 0], [0.02, 1.72], [0.06, 1.87], [0.13, 1.98], [0.211, 2.05]], "w": 32.7, "d": 10.51, "r": 1.01}]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "silicone rubber or soft-coated plastic (est)",
+   "colour": "#191b1d",
+   "finish": "matt, a touch darker and smoother than the case; words, frames and bars are flush translucent windows",
+   "detail": [
+    "Seven of these: MOVEMENT, STROBE, HUE, SMOKE, BLACK, UV and AUTOLOOP INTENSITY.",
+    "The gap to the opening is 0.25 mm on the drawing and looks 0.3 to 0.4 mm wide on the unit; it is black."
+   ],
+   "light": {"colour": "#f4f6f7", "where": "the word only: a translucent window; white when on, blue-grey when off", "off_colour": "#6f7e8b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "not visible on any picture; usual for soft keys over a switch"}},
+   "references": [
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "opening, foot and flat top of the key",
+     "pdf_page": 1,
+     "crop_pt": [261.5, 213.6, 307.5, 231.7]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "real unit, lit",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2108.0, 1211.0, 2729.0, 1456.0]
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896666.jpg",
+     "shows": "from the front right",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2170.0, 935.0, 2575.0, 1208.0]
+    },
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896618.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2049.0, 854.0, 2598.0, 1044.0]
+    },
+    {
+     "source": "OFF",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897371.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2067.0, 890.0, 2432.0, 1151.0]
+    }
+   ],
+   "build": [
+    "Rounded block 32.7 x 10.51 mm, corner radius 1.0, 2.05 mm above the top face and at least 2.4 mm below it.",
+    "Round the upper edge with 0.35 mm.",
+    "Opening in the top face 33.20 x 11.01 mm, corner radius 1.25."
+   ],
+   "used_for": ["movement", "strobe", "hue", "smoke", "black", "uv", "autoloop_intensity"]
+  },
+  {
+   "id": "key_color",
+   "name": "Key, 32.7 mm wide, with a lit frame",
+   "kind": "button",
+   "count": 10,
+   "size": {
+    "w": {"v": 32.7, "c": "drw", "src": "G1", "tol": 0.3, "how": "color_1.w"},
+    "d": {"v": 10.51, "c": "drw", "src": "G1", "tol": 0.15, "how": "color_1: foot of the key at the level of the top face"},
+    "h": {"v": 2.05, "c": "drw", "src": "G3", "tol": 0.2, "how": "key_top 2.01 on the drawing, 1.85 to 2.25 on single keys of the unit"},
+    "corner_r": {"v": 1.01, "c": "drw", "src": "G1", "tol": 0.2, "how": "color_1 corner"}
+   },
+   "dims": {
+    "top_w": {"v": 32.28, "c": "drw", "src": "G1", "tol": 0.3, "how": "color_1.top.w"},
+    "top_d": {"v": 10.09, "c": "drw", "src": "G1", "tol": 0.3, "how": "color_1.top.h"},
+    "top_corner_r": {"v": 0.8, "c": "drw", "src": "G1", "tol": 0.2, "how": "color_1.top corner"},
+    "opening_w": {"v": 33.2, "c": "drw", "src": "G1", "tol": 0.3, "how": "color_1.hole.w"},
+    "opening_d": {"v": 11.0, "c": "drw", "src": "G1", "tol": 0.3, "how": "opening on the drawing; the unit measures 0.17 more across and 0.29 more front to rear"},
+    "opening_corner_r": {"v": 1.25, "c": "drw", "src": "G1", "tol": 0.2, "how": "color_1.hole corner"},
+    "edge_r": {"v": 0.35, "c": "photo", "src": "PADS+FRONT", "tol": 0.15, "how": "soft round top edge"},
+    "frame_w": {"v": 29.0, "c": "drw", "src": "G1", "tol": 0.3, "how": "frame_color_1.w"},
+    "frame_d": {"v": 6.89, "c": "drw", "src": "G1", "tol": 0.3, "how": "frame_color_1.h"},
+    "frame_line": {"v": 1.0, "c": "drw", "src": "G1", "tol": 0.1, "how": "frame_color_1: outer 29.0 x 6.9, inner 27.0 x 4.9"}
+   },
+   "profile": {
+    "what": "rounded block with nearly upright sides and a soft top edge; it goes on below the top face",
+    "base": "top face",
+    "c": "drw",
+    "src": "G1",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0, -2.4], [0, 0], [0.02, 1.72], [0.06, 1.87], [0.13, 1.98], [0.211, 2.05]], "w": 32.7, "d": 10.51, "r": 1.01},
+     {
+      "xy": [[-14.499, -3.447], [14.499, -3.447], [14.499, 3.447], [-14.499, 3.447]],
+      "holes": [[[-13.5, -2.447], [13.5, -2.447], [13.5, 2.447], [-13.5, 2.447]]],
+      "h": 0.1,
+      "at": [0, 0, 1.97],
+      "colour": "#6f7e8b"
+     }
+    ]
+   },
+   "look": {"type": "button", "style": "framed"},
+   "material": "silicone rubber or soft-coated plastic (est)",
+   "colour": "#191b1d",
+   "finish": "matt, a touch darker and smoother than the case; words, frames and bars are flush translucent windows",
+   "detail": [
+    "Ten of these: nine color keys and WHITE.",
+    "The gap to the opening is 0.25 mm on the drawing and looks 0.3 to 0.4 mm wide on the unit; it is black.",
+    "Frame 29.0 x 6.9 mm, line 1.0 mm, square corners, in the middle of the key.",
+    "Only WHITE has a word inside its frame.",
+    "Colours on the unit, left to right and rear to front: #e7612b, #e8c56c, #dce381, #76cfa0, #6ef0b8, #61e4d9, #4f82f5, #bb95ef, #e886f5; on the maker render: #e94a49, #f1b045, #f4f742, #57e983, #62eb50, #49e9c1, #44b6ee, #ac73e2, #e26edf."
+   ],
+   "light": {"colour": "own colour of each key", "where": "the frame only, a flush translucent line 1 mm wide", "off_colour": "#6f7e8b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "not visible on any picture; usual for soft keys over a switch"}},
+   "references": [
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "opening, foot and flat top of the key",
+     "pdf_page": 1,
+     "crop_pt": [123.7, 234.2, 169.7, 252.4]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "real unit, lit",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [256.0, 1488.0, 877.0, 1734.0]
+    },
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896618.jpg",
+     "shows": "lit frames from the front",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [411.0, 1050.0, 968.0, 1244.0]
+    },
+    {
+     "source": "LEFT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896661.jpg",
+     "shows": "lit frames from the left",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [509.0, 1069.0, 919.0, 1350.0]
+    },
+    {
+     "source": "OFF",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897371.jpg",
+     "shows": "switched off: frames blue-grey",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1148.0, 542.0, 1497.0, 788.0]
+    }
+   ],
+   "build": [
+    "Rounded block 32.7 x 10.51 mm, corner radius 1.0, 2.05 mm above the top face and at least 2.4 mm below it.",
+    "Round the upper edge with 0.35 mm.",
+    "Inlay the frame as a flush translucent line.",
+    "Opening in the top face 33.20 x 11.01 mm, corner radius 1.25."
+   ],
+   "used_for": ["color_1", "color_2", "color_3", "color_4", "color_5", "color_6", "color_7", "color_8", "color_9", "white"]
+  },
+  {
+   "id": "pad",
+   "name": "Pad with a lit bar",
+   "kind": "pad",
+   "count": 32,
+   "size": {
+    "w": {"v": 23.53, "c": "drw", "src": "G1", "tol": 0.3, "how": "pad_1_1.w"},
+    "d": {"v": 10.51, "c": "drw", "src": "G1", "tol": 0.15, "how": "pad_1_1: foot of the key at the level of the top face"},
+    "h": {"v": 2.05, "c": "drw", "src": "G3", "tol": 0.2, "how": "key_top 2.01 on the drawing, 1.85 to 2.25 on single keys of the unit"},
+    "corner_r": {"v": 1.01, "c": "drw", "src": "G1", "tol": 0.2, "how": "pad_1_1 corner"}
+   },
+   "dims": {
+    "top_w": {"v": 23.11, "c": "drw", "src": "G1", "tol": 0.3, "how": "pad_1_1.top.w"},
+    "top_d": {"v": 10.09, "c": "drw", "src": "G1", "tol": 0.3, "how": "pad_1_1.top.h"},
+    "top_corner_r": {"v": 0.8, "c": "drw", "src": "G1", "tol": 0.2, "how": "pad_1_1.top corner"},
+    "opening_w": {"v": 24.02, "c": "drw", "src": "G1", "tol": 0.3, "how": "pad_1_1.hole.w"},
+    "opening_d": {"v": 11.0, "c": "drw", "src": "G1", "tol": 0.3, "how": "opening on the drawing; the unit measures 0.17 more across and 0.29 more front to rear"},
+    "opening_corner_r": {"v": 1.25, "c": "drw", "src": "G1", "tol": 0.2, "how": "pad_1_1.hole corner"},
+    "edge_r": {"v": 0.35, "c": "photo", "src": "PADS+FRONT", "tol": 0.15, "how": "soft round top edge"},
+    "bar_w": {"v": 19.91, "c": "drw", "src": "G1", "tol": 0.3, "how": "bar_1_1.w"},
+    "bar_d": {"v": 1.0, "c": "drw", "src": "G1", "tol": 0.3, "how": "bar_1_1.h"},
+    "bar_behind_middle": {"v": 2.95, "c": "drw", "src": "G1", "tol": 0.1, "how": "pad_1_1.y - bar_1_1.y"}
+   },
+   "profile": {
+    "what": "rounded block with nearly upright sides and a soft top edge; it goes on below the top face",
+    "base": "top face",
+    "c": "drw",
+    "src": "G1",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0, -2.4], [0, 0], [0.02, 1.72], [0.06, 1.87], [0.13, 1.98], [0.211, 2.05]], "w": 23.53, "d": 10.51, "r": 1.01},
+     {"box": [19.915, 1.0, 0.1], "at": [0, -2.948, 1.97], "colour": "#6f7e8b"}
+    ]
+   },
+   "look": {"type": "performance_pad", "style": "pad_rgb"},
+   "material": "silicone rubber or soft-coated plastic (est)",
+   "colour": "#191b1d",
+   "finish": "matt, a touch darker and smoother than the case; words, frames and bars are flush translucent windows",
+   "detail": [
+    "32 pads, four across and eight down.",
+    "The gap to the opening is 0.25 mm on the drawing and looks 0.3 to 0.4 mm wide on the unit; it is black.",
+    "The bar lies 2.95 mm behind the middle of the pad. No word, no number.",
+    "Colours on the unit by row, rear to front: #e44887 (first pad #f0851e in the middle, #ef5b63 at the ends), #ea5bc7, #d078e7, #db9cf5, #5dccf1, #61e4d9, #69f5bb, #e2b54f. The maker render lights the pads by column: #57eb8a, #53e9c8, #3cc9f2, #e074e1."
+   ],
+   "light": {
+    "colour": "own colour of each pad",
+    "where": "the bar only, 19.9 x 1.0 mm, flush, near the rear edge; brightest in the middle (one lamp under it), a faint glow on the pad round it",
+    "off_colour": "#6f7e8b"
+   },
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "not visible on any picture; usual for soft keys over a switch"}},
+   "references": [
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "opening, foot and flat top of the key",
+     "pdf_page": 1,
+     "crop_pt": [123.7, 309.3, 158.2, 327.5]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "real unit, lit",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [256.0, 2499.0, 723.0, 2747.0]
+    },
+    {
+     "source": "PADS",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897396.jpg",
+     "shows": "close, lit",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [0.0, 462.0, 287.0, 979.0]
+    },
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896618.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [365.0, 1803.0, 804.0, 2011.0]
+    },
+    {
+     "source": "RTOP",
+     "url": "https://wearecrossfader.co.uk/wp-content/uploads/2021/11/Control-One-Overhead-White-BKD-scaled-e1637676024724.jpg",
+     "shows": "maker render",
+     "found_on": "https://wearecrossfader.co.uk/blog/soundswitch-control-one/",
+     "crop_px": [188.0, 1246.0, 422.0, 1369.0]
+    },
+    {
+     "source": "OFF",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897371.jpg",
+     "shows": "switched off: bars blue-grey",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [808.0, 905.0, 1099.0, 1126.0]
+    }
+   ],
+   "build": [
+    "Rounded block 23.53 x 10.51 mm, corner radius 1.0, 2.05 mm above the top face and at least 2.4 mm below it.",
+    "Round the upper edge with 0.35 mm.",
+    "Inlay the bar as a flush translucent strip.",
+    "Opening in the top face 24.02 x 11.01 mm, corner radius 1.25."
+   ],
+   "used_for": [
+    "pad_1_1",
+    "pad_2_1",
+    "pad_3_1",
+    "pad_4_1",
+    "pad_1_2",
+    "pad_2_2",
+    "pad_3_2",
+    "pad_4_2",
+    "pad_1_3",
+    "pad_2_3",
+    "pad_3_3",
+    "pad_4_3",
+    "pad_1_4",
+    "pad_2_4",
+    "pad_3_4",
+    "pad_4_4",
+    "pad_1_5",
+    "pad_2_5",
+    "pad_3_5",
+    "pad_4_5",
+    "pad_1_6",
+    "pad_2_6",
+    "pad_3_6",
+    "pad_4_6",
+    "pad_1_7",
+    "pad_2_7",
+    "pad_3_7",
+    "pad_4_7",
+    "pad_1_8",
+    "pad_2_8",
+    "pad_3_8",
+    "pad_4_8"
+   ]
+  },
+  {
+   "id": "key_bank",
+   "name": "Bank key",
+   "kind": "button",
+   "count": 4,
+   "size": {
+    "w": {"v": 23.53, "c": "drw", "src": "G1", "tol": 0.3, "how": "bank_1.w"},
+    "d": {"v": 10.51, "c": "drw", "src": "G1", "tol": 0.15, "how": "bank_1: foot of the key at the level of the top face"},
+    "h": {"v": 2.05, "c": "drw", "src": "G3", "tol": 0.2, "how": "key_top 2.01 on the drawing, 1.85 to 2.25 on single keys of the unit"},
+    "corner_r": {"v": 1.01, "c": "drw", "src": "G1", "tol": 0.2, "how": "bank_1 corner"}
+   },
+   "dims": {
+    "top_w": {"v": 23.11, "c": "drw", "src": "G1", "tol": 0.3, "how": "bank_1.top.w"},
+    "top_d": {"v": 10.09, "c": "drw", "src": "G1", "tol": 0.3, "how": "bank_1.top.h"},
+    "top_corner_r": {"v": 0.8, "c": "drw", "src": "G1", "tol": 0.2, "how": "bank_1.top corner"},
+    "opening_w": {"v": 24.02, "c": "drw", "src": "G1", "tol": 0.3, "how": "bank_1.hole.w"},
+    "opening_d": {"v": 11.0, "c": "drw", "src": "G1", "tol": 0.3, "how": "opening on the drawing; the unit measures 0.17 more across and 0.29 more front to rear"},
+    "opening_corner_r": {"v": 1.25, "c": "drw", "src": "G1", "tol": 0.2, "how": "bank_1.hole corner"},
+    "edge_r": {"v": 0.35, "c": "photo", "src": "PADS+FRONT", "tol": 0.15, "how": "soft round top edge"}
+   },
+   "profile": {
+    "what": "rounded block with nearly upright sides and a soft top edge; it goes on below the top face",
+    "base": "top face",
+    "c": "drw",
+    "src": "G1",
+    "tol": 0.2,
+    "solids": [{"inset": [[0, -2.4], [0, 0], [0.02, 1.72], [0.06, 1.87], [0.13, 1.98], [0.211, 2.05]], "w": 23.53, "d": 10.51, "r": 1.01}]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "silicone rubber or soft-coated plastic (est)",
+   "colour": "#191b1d",
+   "finish": "matt, a touch darker and smoother than the case; words, frames and bars are flush translucent windows",
+   "detail": [
+    "Four of these, the same block as the pads; the word stands near the rear edge.",
+    "The gap to the opening is 0.25 mm on the drawing and looks 0.3 to 0.4 mm wide on the unit; it is black."
+   ],
+   "light": {"colour": "#f4f6f7", "where": "the word only: a translucent window; white when on, blue-grey when off", "off_colour": "#6f7e8b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "not visible on any picture; usual for soft keys over a switch"}},
+   "references": [
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "opening, foot and flat top of the key",
+     "pdf_page": 1,
+     "crop_pt": [123.7, 291.2, 158.2, 309.3]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "real unit, lit",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [256.0, 2255.0, 723.0, 2502.0]
+    },
+    {
+     "source": "PADS",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897396.jpg",
+     "shows": "close, lit",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm"
+    },
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896618.jpg",
+     "shows": "from the front",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [376.0, 1615.0, 811.0, 1820.0]
+    },
+    {
+     "source": "OFF",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897371.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [892.0, 815.0, 1181.0, 1033.0]
+    }
+   ],
+   "build": [
+    "Rounded block 23.53 x 10.51 mm, corner radius 1.0, 2.05 mm above the top face and at least 2.4 mm below it.",
+    "Round the upper edge with 0.35 mm.",
+    "Opening in the top face 24.02 x 11.01 mm, corner radius 1.25."
+   ],
+   "used_for": ["bank_1", "bank_2", "bank_3", "bank_4"]
+  },
+  {
+   "id": "key_small",
+   "name": "Key, 14.4 mm wide",
+   "kind": "button",
+   "count": 3,
+   "size": {
+    "w": {"v": 14.36, "c": "drw", "src": "G1", "tol": 0.3, "how": "group_1.w"},
+    "d": {"v": 10.51, "c": "drw", "src": "G1", "tol": 0.15, "how": "group_1: foot of the key at the level of the top face"},
+    "h": {"v": 2.05, "c": "drw", "src": "G3", "tol": 0.2, "how": "key_top 2.01 on the drawing, 1.85 to 2.25 on single keys of the unit"},
+    "corner_r": {"v": 1.01, "c": "drw", "src": "G1", "tol": 0.2, "how": "group_1 corner"}
+   },
+   "dims": {
+    "top_w": {"v": 13.93, "c": "drw", "src": "G1", "tol": 0.3, "how": "group_1.top.w"},
+    "top_d": {"v": 10.09, "c": "drw", "src": "G1", "tol": 0.3, "how": "group_1.top.h"},
+    "top_corner_r": {"v": 0.8, "c": "drw", "src": "G1", "tol": 0.2, "how": "group_1.top corner"},
+    "opening_w": {"v": 14.85, "c": "drw", "src": "G1", "tol": 0.3, "how": "group_1.hole.w"},
+    "opening_d": {"v": 11.0, "c": "drw", "src": "G1", "tol": 0.3, "how": "opening on the drawing; the unit measures 0.17 more across and 0.29 more front to rear"},
+    "opening_corner_r": {"v": 1.25, "c": "drw", "src": "G1", "tol": 0.2, "how": "group_1.hole corner"},
+    "edge_r": {"v": 0.35, "c": "photo", "src": "PADS+FRONT", "tol": 0.15, "how": "soft round top edge"}
+   },
+   "profile": {
+    "what": "rounded block with nearly upright sides and a soft top edge; it goes on below the top face",
+    "base": "top face",
+    "c": "drw",
+    "src": "G1",
+    "tol": 0.2,
+    "solids": [{"inset": [[0, -2.4], [0, 0], [0.02, 1.72], [0.06, 1.87], [0.13, 1.98], [0.211, 2.05]], "w": 14.36, "d": 10.51, "r": 1.01}]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "silicone rubber or soft-coated plastic (est)",
+   "colour": "#191b1d",
+   "finish": "matt, a touch darker and smoother than the case; words, frames and bars are flush translucent windows",
+   "detail": ["Three of these: AUTO LOOP, GROUP 1 and GROUP 3.", "The gap to the opening is 0.25 mm on the drawing and looks 0.3 to 0.4 mm wide on the unit; it is black."],
+   "light": {"colour": "#f4f6f7", "where": "the word only: a translucent window; white when on, blue-grey when off", "off_colour": "#6f7e8b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "not visible on any picture; usual for soft keys over a switch"}},
+   "references": [
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "opening, foot and flat top of the key",
+     "pdf_page": 1,
+     "crop_pt": [261.5, 327.5, 284.5, 345.6]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "real unit, lit",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2111.0, 2741.0, 2423.0, 2989.0]
+    },
+    {
+     "source": "STRIP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897382.jpg",
+     "shows": "the two group keys",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2092.0, 268.0, 2580.0, 641.0]
+    },
+    {
+     "source": "RIGHT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896666.jpg",
+     "shows": "from the front right",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1712.0, 1628.0, 1962.0, 1842.0]
+    },
+    {
+     "source": "OFF",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897371.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1573.0, 1485.0, 1804.0, 1683.0]
+    }
+   ],
+   "build": [
+    "Rounded block 14.36 x 10.51 mm, corner radius 1.0, 2.05 mm above the top face and at least 2.4 mm below it.",
+    "Round the upper edge with 0.35 mm.",
+    "Opening in the top face 14.85 x 11.01 mm, corner radius 1.25."
+   ],
+   "used_for": ["auto_loop", "group_1", "group_3"]
+  },
+  {
+   "id": "key_back",
+   "name": "Round BACK key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "dia": {"v": 10.5, "c": "drw", "src": "G1", "tol": 0.3, "how": "back.w"},
+    "h": {"v": 2.05, "c": "drw", "src": "G3", "tol": 0.2, "how": "key_top 2.01 on the drawing, 1.85 to 2.25 on single keys of the unit"}
+   },
+   "dims": {
+    "opening_dia": {"v": 11.0, "c": "drw", "src": "G1", "tol": 0.3, "how": "back.hole.w"},
+    "top_dia": {"v": 10.1, "c": "drw", "src": "G1", "tol": 0.3, "how": "back.top.w"},
+    "edge_r": {"v": 0.35, "c": "photo", "src": "KNOBR+FRONT", "tol": 0.15, "how": "soft round top edge"}
+   },
+   "profile": {
+    "what": "turned: short round block with a soft top edge",
+    "base": "top face",
+    "c": "drw",
+    "src": "G1",
+    "tol": 0.2,
+    "solids": [{"rz": [[0, -2.4], [5.25, -2.4], [5.25, 0], [5.23, 1.72], [5.19, 1.87], [5.12, 1.98], [5.045, 2.05], [0, 2.05]]}]
+   },
+   "look": {"type": "button", "style": "rubber"},
+   "material": "silicone rubber or soft-coated plastic (est)",
+   "colour": "#191b1d",
+   "finish": "matt, a touch darker and smoother than the case; words, frames and bars are flush translucent windows",
+   "detail": ["The only round key; it stands in one line with the play key and BPM TAP."],
+   "light": {"colour": "#f4f6f7", "where": "the word only: a translucent window; white when on, blue-grey when off", "off_colour": "#6f7e8b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.8, "c": "est", "src": null, "tol": 0.5, "how": "not visible on any picture; usual for soft keys over a switch"}},
+   "references": [
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "opening, foot and flat top",
+     "pdf_page": 1,
+     "crop_pt": [252.7, 174.6, 271.0, 192.9]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "real unit, lit",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1989.0, 688.0, 2238.0, 937.0]
+    },
+    {
+     "source": "KNOBR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897401.jpg",
+     "shows": "close, from the right rear",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1650.0, 1051.0, 2155.0, 1415.0]
+    },
+    {
+     "source": "KNOBL",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897391.jpg",
+     "shows": "from the left",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1726.0, 238.0, 2096.0, 572.0]
+    }
+   ],
+   "build": ["Turn the outline.", "Opening 11.0 mm."],
+   "used_for": ["back"]
+  },
+  {
+   "id": "switch_well",
+   "name": "Well of the USB switch",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 13.2, "c": "est", "src": null, "tol": 1, "how": "must be wider than its opening of 11.2 mm; hidden under the top face"},
+    "d": {"v": 10.0, "c": "est", "src": null, "tol": 1, "how": "must be wider than its opening of 8.0 mm; hidden under the top face"},
+    "h": {"v": 1.7, "c": "est", "src": null, "tol": 0.7, "how": "from the under side of the top face to below the floor"}
+   },
+   "dims": {
+    "opening_w": {"v": 11.22, "c": "drw", "src": "G1", "tol": 0.3, "how": "switch.opening.w"},
+    "opening_d": {"v": 8.01, "c": "drw", "src": "G1", "tol": 0.3, "how": "switch.opening.h"},
+    "opening_corner_r": {"v": 0.5, "c": "drw", "src": "G1", "tol": 0.2, "how": "switch.opening"},
+    "floor_below_face": {"v": 3.1, "c": "photo", "src": "FRONT+REARHIGH", "tol": 0.6, "how": "2.6 in one view, 3.7 in the other"},
+    "slot_end_line_w": {"v": 0.45, "c": "photo", "src": "KNOBR+TOP", "tol": 0.15, "how": "dark line left of the cap"}
+   },
+   "profile": {
+    "what": "flat black floor under the opening, with the dark end of the slot left of the cap",
+    "base": "floor of the well, less 1 mm",
+    "c": "photo",
+    "src": "KNOBR",
+    "tol": 0.6,
+    "solids": [
+     {
+      "xy": [
+       [6.6, 4.5], [6.576, 4.655], [6.505, 4.794], [6.394, 4.905], [6.255, 4.976], [6.1, 5.0], [-6.1, 5.0], [-6.255, 4.976], [-6.394, 4.905], [-6.505, 4.794],
+       [-6.576, 4.655], [-6.6, 4.5], [-6.6, -4.5], [-6.576, -4.655], [-6.505, -4.794], [-6.394, -4.905], [-6.255, -4.976], [-6.1, -5.0], [6.1, -5.0], [6.255, -4.976],
+       [6.394, -4.905], [6.505, -4.794], [6.576, -4.655], [6.6, -4.5]
+      ],
+      "holes": [
+       [
+        [5.609, 3.504], [5.585, 3.659], [5.514, 3.798], [5.403, 3.909], [5.264, 3.98], [5.109, 4.004], [-5.109, 4.004], [-5.264, 3.98], [-5.403, 3.909], [-5.514, 3.798],
+        [-5.585, 3.659], [-5.609, 3.504], [-5.609, -3.504], [-5.585, -3.659], [-5.514, -3.798], [-5.403, -3.909], [-5.264, -3.98], [-5.109, -4.004], [5.109, -4.004],
+        [5.264, -3.98], [5.403, -3.909], [5.514, -3.798], [5.585, -3.659], [5.609, -3.504]
+       ]
+      ],
+      "h": 0.7,
+      "at": [0, 0, 1.0]
+     },
+     {"box": [13.2, 10.0, 1.0], "r": 0.5},
+     {"box": [0.45, 6.0, 0.03], "at": [-4.72, 0, 1.0], "colour": "#030303"},
+     {"box": [0.12, 6.0, 0.03], "at": [1.35, 0, 1.0], "colour": "#050506"}
+    ]
+   },
+   "look": {"type": "bezel"},
+   "material": "plastic (est)",
+   "colour": "#121315",
+   "finish": "matt black",
+   "detail": [
+    "Square, sharp opening of 11.2 x 8.0 mm in the top face with a black floor about 3 mm down.",
+    "Left of the cap the end of the slot shows as a dark line; right of the cap the floor is closed by the slide plate of the cap, with a fine seam beside the cap."
+   ],
+   "references": [
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "opening",
+     "pdf_page": 1,
+     "crop_pt": [281.4, 143.6, 300.4, 158.6]
+    },
+    {
+     "source": "KNOBR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897401.jpg",
+     "shows": "close, from the right rear",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2517.0, 1161.0, 3000.0, 1539.0]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "straight down",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2367.0, 277.0, 2627.0, 485.0]
+    },
+    {
+     "source": "REARHIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896656.jpg",
+     "shows": "from the rear",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [368.0, 3206.0, 631.0, 3408.0]
+    }
+   ],
+   "build": ["Cut the opening; close it with a floor 3.1 mm below the top face."],
+   "unknown": ["Exact depth of the floor (+-0.6)."],
+   "used_for": ["switch_well"]
+  },
+  {
+   "id": "usb_switch",
+   "name": "USB input switch, cap",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 5.4, "c": "drw", "src": "G1", "tol": 0.3, "how": "switch.foot.w"},
+    "d": {"v": 6.38, "c": "drw", "src": "G1", "tol": 0.3, "how": "switch.foot.h"},
+    "h": {"v": 2.9, "c": "drw", "src": "G3", "tol": 0.3, "how": "switch.cap.h"}
+   },
+   "dims": {
+    "shoulder_w": {"v": 5.01, "c": "drw", "src": "G1", "tol": 0.3, "how": "switch.cap.w"},
+    "shoulder_d": {"v": 6.0, "c": "drw", "src": "G1", "tol": 0.3, "how": "switch.cap.h"},
+    "top_w": {"v": 4.62, "c": "drw", "src": "G1", "tol": 0.3, "how": "switch.top.w"},
+    "top_d": {"v": 5.61, "c": "drw", "src": "G1", "tol": 0.3, "how": "switch.top.h"},
+    "line_w": {"v": 0.99, "c": "drw", "src": "G1", "tol": 0.3, "how": "switch.slot.w"},
+    "line_d": {"v": 4.51, "c": "drw", "src": "G1", "tol": 0.3, "how": "switch.slot.h"},
+    "corner_r": {"v": 0.7, "c": "drw", "src": "G1", "tol": 0.2, "how": "switch.foot"},
+    "travel_mm": {"v": 3.0, "c": "est", "src": null, "tol": 0.5, "how": "twice the distance from the cap to the middle of its opening"}
+   },
+   "profile": {
+    "what": "small block that narrows upward, sloped top edge, white line across the top",
+    "base": "top face",
+    "c": "drw",
+    "src": "G1",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0, -3.08], [0.113, 0], [0.194, 2.62], [0.27, 2.8], [0.388, 2.9]], "w": 5.397, "d": 6.385, "r": 0.7},
+     {"box": [0.988, 4.515, 0.05], "at": [0, 0, 2.87], "colour": "#e9ebec"}
+    ]
+   },
+   "look": {"type": "switch", "style": "slide"},
+   "material": "plastic",
+   "colour": "#17181a",
+   "finish": "fine grain, matt black; white line flush on top",
+   "detail": ["It slides left and right. All pictures show it on the left, at 1.", "The white line runs front to rear over the middle of the cap."],
+   "motion": {"kind": "slide", "axis": "x", "travel_mm": 3.0, "positions": ["1 (left)", "2 (right)"], "shown": "1"},
+   "references": [
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "cap from above",
+     "pdf_page": 1,
+     "crop_pt": [283.1, 144.5, 294.9, 157.6]
+    },
+    {
+     "source": "KNOBR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897401.jpg",
+     "shows": "close",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2563.0, 1130.0, 2924.0, 1409.0]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "straight down",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2396.0, 282.0, 2559.0, 465.0]
+    },
+    {
+     "source": "G3",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "height from the rear",
+     "pdf_page": 3,
+     "crop_pt": [341.2, 75.5, 352.0, 83.7]
+    }
+   ],
+   "build": ["Block 5.40 x 6.39 mm at the floor, 4.62 x 5.61 mm on top, 2.9 mm above the top face.", "White line 0.99 x 4.52 mm on top."],
+   "used_for": ["usb_switch"]
+  },
+  {
+   "id": "strip_tray",
+   "name": "Sunk tray of the touch strip: four slopes",
+   "kind": "bezel",
+   "count": 1,
+   "size": {
+    "w": {"v": 17.83, "c": "photo", "src": "TOP+FRONT+REARHIGH+LEFT+RIGHT+OFF+STRIP", "tol": 0.3, "how": "upper edge of the slopes; 18.27 on the drawing"},
+    "d": {"v": 85.54, "c": "photo", "src": "TOP+FRONT+REARHIGH+LEFT+RIGHT+OFF+STRIP", "tol": 0.3, "how": "upper edge of the slopes; 85.19 on the drawing"},
+    "h": {"v": 3.0, "c": "photo", "src": "STRIP", "tol": 0.3, "how": "slopes go 1.52 mm down; made 3 deep so that it closes the opening"}
+   },
+   "dims": {
+    "opening_w": {
+     "v": 17.83,
+     "c": "photo",
+     "src": "TOP+FRONT+REARHIGH+LEFT+RIGHT+OFF+KNOBL",
+     "tol": 0.5,
+     "how": "foot of the walls, mean of seven solved pictures; the drawing has 167.0 x 17.83 / foot of the walls, mean of seven solved pictures; the drawing has 167.0"
+    },
+    "opening_d": {
+     "v": 85.54,
+     "c": "photo",
+     "src": "TOP+FRONT+REARHIGH+LEFT+RIGHT+OFF+KNOBL",
+     "tol": 0.5,
+     "how": "foot of the walls, mean of seven solved pictures; the drawing has 167.0 x 85.54 / foot of the walls, mean of seven solved pictures; the drawing has 167.0"
+    },
+    "opening_corner_r": {"v": 2.1, "c": "photo", "src": "TOP+STRIP", "tol": 0.3},
+    "lip_w": {"v": 14.12, "c": "photo", "src": "TOP+STRIP", "tol": 0.2, "how": "lower edge of the slopes; 14.29 on the drawing"},
+    "lip_d": {"v": 72.75, "c": "photo", "src": "TOP+STRIP", "tol": 0.3, "how": "lower edge of the slopes; 73.59 on the drawing"},
+    "lip_corner_r": {"v": 1.1, "c": "photo", "src": "TOP+STRIP", "tol": 0.3},
+    "lip_below_face": {"v": 1.52, "c": "photo", "src": "FRONT+REARHIGH+STRIP", "tol": 0.2, "how": "lower edge of the slopes"}
+   },
+   "profile": {
+    "what": "four flat slopes that meet in mitred corners and run down to a small round lip; steep at the long sides (1.8 wide), long at the ends (6.1 and 6.7)",
+    "base": "top face; heights below it are negative",
+    "c": "photo",
+    "src": "STRIP",
+    "tol": 0.3,
+    "solids": [
+     {"pts": [[-8.915, -3], [-7.1, -3], [-7.1, -1.52], [-8.915, 0]], "d": 86, "within": {"box": [17.83, 85.54, 3.0], "r": 2.1, "at": [0, 0, -3.0]}},
+     {"pts": [[7.02, -3], [8.915, -3], [8.915, 0], [7.02, -1.52]], "d": 86, "within": {"box": [17.83, 85.54, 3.0], "r": 2.1, "at": [0, 0, -3.0]}},
+     {"side": [[-42.77, -3], [-36.095, -3], [-36.095, -1.52], [-42.77, 0]], "w": 18.5, "within": {"box": [17.83, 85.54, 3.0], "r": 2.1, "at": [0, 0, -3.0]}},
+     {"side": [[36.655, -3], [42.77, -3], [42.77, 0], [36.655, -1.52]], "w": 18.5, "within": {"box": [17.83, 85.54, 3.0], "r": 2.1, "at": [0, 0, -3.0]}}
+    ]
+   },
+   "look": {"type": "bezel"},
+   "material": "ABS (est), one piece with the top face",
+   "colour": "#1d1f21",
+   "finish": "as the top face",
+   "detail": [
+    "A finger slides in over the long slopes at the ends.",
+    "The upper edge is sharp, the lower edge ends in a small round lip that holds the pad down.",
+    "Corner radius 2.1 mm above, 1.1 mm at the lip."
+   ],
+   "references": [
+    {
+     "source": "STRIP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897382.jpg",
+     "shows": "close",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [676.0, 585.0, 2644.0, 1916.0]
+    },
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "three outlines",
+     "pdf_page": 1,
+     "crop_pt": [280.1, 343.9, 307.5, 456.1]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "straight down",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2358.0, 2959.0, 2731.0, 4472.0]
+    },
+    {
+     "source": "FRONT",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896618.jpg",
+     "shows": "front slope",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2317.0, 2185.0, 2736.0, 3488.0]
+    },
+    {
+     "source": "REARHIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896656.jpg",
+     "shows": "rear slope",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [392.0, 185.0, 760.0, 1234.0]
+    }
+   ],
+   "build": ["Cut 17.83 x 85.54 mm with 2.1 mm corners into the top face.", "Loft from that edge to 14.12 x 72.75 mm, 1.52 mm lower, with straight slopes."],
+   "used_for": ["strip_tray"]
+  },
+  {
+   "id": "strip_pad",
+   "name": "Touch strip pad",
+   "kind": "strip",
+   "count": 1,
+   "size": {"w": {"v": 14.0, "c": "drw", "src": "G1", "tol": 0.3, "how": "strip.pad.w"}, "d": {"v": 73.09, "c": "drw", "src": "G1", "tol": 0.3, "how": "strip.pad.h"}},
+   "dims": {
+    "corner_r": {"v": 1.0, "c": "drw", "src": "G1", "tol": 0.2, "how": "strip.pad"},
+    "below_face": {"v": 1.83, "c": "photo", "src": "STRIP+FRONT+REARHIGH", "tol": 0.2, "how": "grain of the pad"},
+    "visible_w": {"v": 14.12, "c": "photo", "src": "TOP+STRIP", "tol": 0.2, "how": "between the lips"},
+    "visible_d": {"v": 72.75, "c": "photo", "src": "TOP+STRIP", "tol": 0.3, "how": "between the lips"}
+   },
+   "profile": {
+    "what": "flat pad under the lip of the tray",
+    "base": "face of the pad",
+    "c": "drw",
+    "src": "G1",
+    "tol": 0.2,
+    "solids": [{"box": [14.15, 73.09, 0.8], "r": 1.0, "at": [0, 0, -0.8]}]
+   },
+   "look": {"type": "touch_strip"},
+   "material": "plastic film or coated plastic (est)",
+   "colour": "#101113",
+   "finish": "satin black with a coarse leather-like grain; it shines more than the case",
+   "detail": ["Flat, no mark and no groove on it.", "The lights are not in the strip but in a row left of it."],
+   "references": [
+    {
+     "source": "STRIP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897382.jpg",
+     "shows": "grain, close",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [832.0, 697.0, 2501.0, 1810.0]
+    },
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "pad",
+     "pdf_page": 1,
+     "crop_pt": [282.4, 352.3, 305.1, 448.4]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "straight down",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2388.0, 3071.0, 2695.0, 4362.0]
+    },
+    {
+     "source": "OFF",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897371.jpg",
+     "shows": "switched off",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1224.0, 1722.0, 1828.0, 2385.0]
+    }
+   ],
+   "build": ["Flat pad 14.0 x 73.1 mm, 1.83 mm below the top face.", "Leather-like bump, grain about 0.4 to 0.8 mm."],
+   "used_for": ["touch_strip"]
+  },
+  {
+   "id": "led_window",
+   "name": "Light beside the touch strip",
+   "kind": "led",
+   "count": 10,
+   "size": {"w": {"v": 2.79, "c": "drw", "src": "G1", "tol": 0.3, "how": "led_1.window.w"}, "d": {"v": 3.17, "c": "drw", "src": "G1", "tol": 0.3, "how": "led_1.window.h"}},
+   "dims": {
+    "opening_w": {"v": 3.0, "c": "drw", "src": "G1", "tol": 0.3, "how": "led_1.w"},
+    "opening_d": {"v": 3.39, "c": "drw", "src": "G1", "tol": 0.3, "how": "led_1.h"},
+    "opening_corner_r": {"v": 0.0, "c": "drw", "src": "G1", "tol": 0.15, "how": "led_1: square corners"},
+    "below_face": {"v": 0.4, "c": "photo", "src": "STRIP+LEFT+RIGHT", "tol": 0.15, "how": "the window lies a little sunk"},
+    "pitch": {"v": 7.29, "c": "photo", "src": "STRIP+TOP", "tol": 0.03, "how": "7.302 on the drawing"}
+   },
+   "profile": {
+    "what": "flat diffuser in a square opening",
+    "base": "face of the diffuser",
+    "c": "drw",
+    "src": "G1",
+    "tol": 0.2,
+    "solids": [{"box": [2.787, 3.175, 1.0], "at": [0, 0, -1.0], "colour": "#7cfffa", "glow": 1.5}]
+   },
+   "look": {"type": "led", "shape": "rect", "color": "#5ff0ff"},
+   "material": "milky plastic",
+   "colour": "#7cfffa lit, #c9cdd0 off",
+   "finish": "satin",
+   "detail": [
+    "Ten in a row left of the strip, 7.29 mm apart. They show how far the strip is turned up; all ten are lit on the pictures.",
+    "Switched off they are light grey, not black."
+   ],
+   "light": {"colour": "#7cfffa", "where": "whole window; blue glow (#324eea) at the rim and on the case beside it", "count": 10, "off_colour": "#c9cdd0"},
+   "references": [
+    {
+     "source": "STRIP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897382.jpg",
+     "shows": "ten lit windows, close",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1927.0, 549.0, 2148.0, 710.0]
+    },
+    {
+     "source": "G1",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "opening and window",
+     "pdf_page": 1,
+     "crop_pt": [268.2, 354.5, 277.0, 363.9]
+    },
+    {
+     "source": "TOP",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897376.jpg",
+     "shows": "straight down",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [2200.0, 3104.0, 2319.0, 3232.0]
+    },
+    {
+     "source": "OFF",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897371.jpg",
+     "shows": "switched off: light grey",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1533.0, 1671.0, 1633.0, 1760.0]
+    }
+   ],
+   "build": ["Opening 3.0 x 3.39 mm with square corners.", "Diffuser 2.79 x 3.18 mm, 0.4 mm below the top face.", "Emission cyan-white in the middle, blue toward the rim."],
+   "used_for": ["strip_led_1", "strip_led_2", "strip_led_3", "strip_led_4", "strip_led_5", "strip_led_6", "strip_led_7", "strip_led_8", "strip_led_9", "strip_led_10"]
+  },
+  {
+   "id": "xlr_male",
+   "name": "XLR socket with pins (DMX IN)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 22.0, "c": "drw", "src": "G3", "tol": 0.3, "how": "xlr_2_in.collar.w"},
+    "protrude": {"v": 0.05, "c": "photo", "src": "REARHIGH+OFF", "tol": 0.15, "how": "the face of the collar is level with the wall"}
+   },
+   "dims": {
+    "mouth_dia": {"v": 17.1, "c": "photo", "src": "REAR", "tol": 0.2, "how": "inner edge of the collar"},
+    "cup_dia": {"v": 16.0, "c": "drw", "src": "G3", "tol": 0.3, "how": "xlr_2_in.cup.w"},
+    "pin_dia": {"v": 2.38, "c": "drw", "src": "G3", "tol": 0.3, "how": "xlr_2_in.pin_a.w"},
+    "pin_from_middle": {"v": 4.05, "c": "drw", "src": "G3", "tol": 0.1, "how": "xlr_2_in.pin_a: left and right; the third 3.95 below"},
+    "pin_tip_behind_wall": {"v": 1.6, "c": "photo", "src": "REAR+REARHIGH", "tol": 0.6},
+    "cup_depth": {"v": 16.0, "c": "3p", "src": "std:xlr_male_pcb_neutrik_a", "tol": 2, "how": "body 19.5 deep less its floor"},
+    "body_depth": {"v": 19.5, "c": "3p", "src": "std:xlr_male_pcb_neutrik_a", "tol": 0.5},
+    "hole_dia": {"v": 22.4, "c": "drw", "src": "G3", "tol": 0.3, "how": "xlr_2_in.hole.w"}
+   },
+   "profile": {
+    "what": "black collar level with the wall, round cup, three gold pins",
+    "base": "outer face of the rear wall; heights into the case are negative; x to the right and y down as seen from behind",
+    "c": "drw",
+    "src": "G3",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[8.55, -0.45], [8.7, -0.1], [10.7, -0.1], [11.0, -0.4], [11.0, -19.5], [8.0, -19.5], [8.0, -2.4], [8.55, -1.7], [8.55, -0.45]]},
+     {"cyl": [2.0, 5.0], "at": [6.95, -5.45, -5.0], "cut": true},
+     {"cyl": [17.0, 3.0], "at": [0, 0, -19.5]},
+     {"box": [3.6, 2.3, 4.0], "at": [-0.35, 6.75, -19.0], "cut": true},
+     {"box": [5.6, 0.35, 2.4], "at": [0.2, -8.35, -2.6], "colour": "#c9a24a", "metal": true},
+     {"rz": [[0, -16.6], [1.19, -16.6], [1.19, -2.5], [0.95, -1.95], [0.5, -1.65], [0, -1.6]], "at": [-4.05, 0, 0], "colour": "#e3b65a", "metal": true},
+     {"rz": [[0, -16.6], [1.19, -16.6], [1.19, -2.5], [0.95, -1.95], [0.5, -1.65], [0, -1.6]], "at": [4.05, 0, 0], "colour": "#e3b65a", "metal": true},
+     {"rz": [[0, -16.6], [1.19, -16.6], [1.19, -2.5], [0.95, -1.95], [0.5, -1.65], [0, -1.6]], "at": [0, 3.95, 0], "colour": "#e3b65a", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_male"},
+   "material": "black plastic, gold-plated pins",
+   "colour": "#17181a",
+   "finish": "satin black, fine turning marks on the collar",
+   "detail": [
+    "The collar is a plain ring 22.0 mm wide in a hole of 22.4 mm: a black line 0.2 mm wide runs round it. It does not stand out of the wall.",
+    "Small round key notch in the inner edge at the upper right (seen from behind, about 38 degrees above the middle).",
+    "A bright spring strip about 5.6 mm wide at the top of the cup, a dark square slot at the bottom.",
+    "Low raised figures 1, 2, 3 beside the pins on the floor of the cup: 1 left, 2 right, 3 below, seen from behind."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897366.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1034.0, 422.0, 1484.0, 802.0]
+    },
+    {
+     "source": "RREAR",
+     "url": "https://www.soundswitch.com/assets/Control_One_Rear.png",
+     "shows": "maker render, straight on",
+     "found_on": "https://www.soundswitch.com/controlone",
+     "crop_px": [1241.0, 686.0, 1676.0, 1053.0]
+    },
+    {
+     "source": "G3",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "hole, collar, cup, pins, screws",
+     "pdf_page": 3,
+     "crop_pt": [386.5, 88.6, 417.4, 119.4]
+    },
+    {
+     "source": "STUDIO",
+     "url": "https://www.soundswitch.com/assets/SOU_0001_-_Studio_Selects-1167131.jpg",
+     "shows": "close, slanting",
+     "found_on": "https://www.soundswitch.com/controlone"
+    },
+    {
+     "source": "NEUM",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/manual/114029_neurik_connectors_guide.pdf#page=19",
+     "shows": "the same class of socket with sizes"
+    }
+   ],
+   "build": ["Turn collar and cup; floor 16.5 mm in.", "Three gold pins of 2.38 mm with round tips, 1.6 mm behind the wall.", "Hole of 22.4 mm in the rear wall."],
+   "unknown": ["Maker of the socket: it carries no name that can be read."],
+   "standard_part": "xlr_male_pcb_neutrik_a",
+   "used_for": ["dmx_1_in", "dmx_2_in"]
+  },
+  {
+   "id": "xlr_female",
+   "name": "XLR socket with holes (DMX OUT)",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 21.98, "c": "drw", "src": "G3", "tol": 0.3, "how": "xlr_2_out.collar.w"},
+    "protrude": {"v": 0.05, "c": "photo", "src": "REARHIGH+OFF", "tol": 0.15, "how": "the face of the collar is level with the wall"}
+   },
+   "dims": {
+    "bore_dia": {"v": 20.0, "c": "drw", "src": "G3", "tol": 0.3, "how": "xlr_2_out.bore.w"},
+    "insert_dia": {"v": 15.6, "c": "drw", "src": "G3", "tol": 0.3, "how": "xlr_2_out.insert.w"},
+    "insert_face_dia": {"v": 14.6, "c": "drw", "src": "G3", "tol": 0.3, "how": "xlr_2_out.insert_face.w"},
+    "contact_hole_dia": {"v": 2.61, "c": "drw", "src": "G3", "tol": 0.3, "how": "xlr_2_out.hole_1.w"},
+    "contact_rim_dia": {"v": 3.0, "c": "drw", "src": "G3", "tol": 0.3, "how": "xlr_2_out.hole_1_rim.w"},
+    "contact_from_middle": {"v": 4.1, "c": "drw", "src": "G3", "tol": 0.1, "how": "xlr_2_out.hole_1 and hole_2; the third 4.1 below"},
+    "insert_behind_wall": {"v": 0.15, "c": "photo", "src": "REAR+REARHIGH", "tol": 0.2},
+    "gap_w": {"v": 10.7, "c": "photo", "src": "REAR", "tol": 0.5, "how": "the ring is open at the top"},
+    "body_depth": {"v": 19.5, "c": "3p", "src": "std:xlr_female_pcb_neutrik_a", "tol": 0.5},
+    "hole_dia": {"v": 22.4, "c": "drw", "src": "G3", "tol": 0.3, "how": "xlr_2_out.hole.w"}
+   },
+   "profile": {
+    "what": "thin black ring, open at the top for the latch, round insert with three holes",
+    "base": "outer face of the rear wall; heights into the case are negative; x to the right and y down as seen from behind",
+    "c": "drw",
+    "src": "G3",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[10.0, -0.45], [10.25, -0.1], [10.75, -0.1], [11.0, -0.35], [11.0, -19.5], [10.0, -19.5], [10.0, -0.45]]},
+     {"box": [10.7, 4.2, 6.0], "at": [0.75, -9.9, -5.0], "cut": true},
+     {"box": [7.2, 4.2, 16.0], "at": [0.25, -9.9, -15.0], "cut": true},
+     {"cyl": [20.4, 1.5], "at": [0, 0, -19.5]},
+     {"rz": [[0, -18.5], [7.8, -18.5], [7.8, -1.0], [7.6, -0.5], [7.3, -0.2], [0, -0.2]]},
+     {"box": [2.8, 1.1, 3.0], "at": [0.35, -7.6, -2.7], "cut": true},
+     {"cyl": [2.6, 12], "at": [-4.1, 0, -11.8], "cut": true},
+     {"cyl": [2.6, 12], "at": [4.1, 0, -11.8], "cut": true},
+     {"cyl": [2.6, 12], "at": [0, 4.1, -11.8], "cut": true},
+     {"rz": [[0, -0.62], [1.28, -0.62], [1.5, -0.1], [0, -0.1]], "at": [-4.1, 0, 0], "cut": true},
+     {"rz": [[0, -0.62], [1.28, -0.62], [1.5, -0.1], [0, -0.1]], "at": [4.1, 0, 0], "cut": true},
+     {"rz": [[0, -0.62], [1.28, -0.62], [1.5, -0.1], [0, -0.1]], "at": [0, 4.1, 0], "cut": true},
+     {"cyl": [2.4, 3], "at": [-4.1, 0, -10.5], "colour": "#b08a3c", "metal": true},
+     {"cyl": [2.4, 3], "at": [4.1, 0, -10.5], "colour": "#b08a3c", "metal": true},
+     {"cyl": [2.4, 3], "at": [0, 4.1, -10.5], "colour": "#b08a3c", "metal": true},
+     {"cyl": [1.2, 6], "at": [-5.0, -5.5, -6.3]},
+     {"box": [2.7, 0.45, 3.0], "at": [0.35, -7.7, -3.4], "colour": "#2b2c2e", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "xlr_female"},
+   "material": "black plastic, latch and contacts of metal",
+   "colour": "#17181a",
+   "finish": "satin black, fine grain on the insert",
+   "detail": [
+    "Ring 22.0 mm outside, 20.0 inside, level with the wall, in a hole of 22.4 mm.",
+    "At the top the ring is open over 10.7 mm; the latch sits behind that gap. Its dark metal tongue, 2.8 mm wide, touches the insert.",
+    "Insert 15.6 mm with a round edge, face 14.6 mm. A round lug of 1.1 mm stands at its upper left edge (seen from behind).",
+    "Low raised figures beside the holes: 2 left, 1 right, 3 below. Above them a raised ring of 4.6 mm with the sign of the socket maker: leave it blank."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897366.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1465.0, 422.0, 1916.0, 802.0]
+    },
+    {
+     "source": "RREAR",
+     "url": "https://www.soundswitch.com/assets/Control_One_Rear.png",
+     "shows": "maker render, straight on",
+     "found_on": "https://www.soundswitch.com/controlone",
+     "crop_px": [1658.0, 686.0, 2093.0, 1053.0]
+    },
+    {
+     "source": "G3",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "hole, ring, insert, contact holes, screws",
+     "pdf_page": 3,
+     "crop_pt": [416.1, 88.6, 446.9, 119.4]
+    },
+    {
+     "source": "STUDIO",
+     "url": "https://www.soundswitch.com/assets/SOU_0001_-_Studio_Selects-1167131.jpg",
+     "shows": "close, slanting",
+     "found_on": "https://www.soundswitch.com/controlone"
+    },
+    {
+     "source": "NEUF",
+     "url": "https://images.static-thomann.de/pics/atg/atgdata/document/diagram/201740_zeichnung.pdf#page=1",
+     "shows": "the same class of socket with sizes"
+    }
+   ],
+   "build": [
+    "Turn the ring; cut the gap at the top.",
+    "Insert with three holes of 2.6 mm, small slopes at their rims.",
+    "Latch tongue at the top, lug at the upper left.",
+    "Hole of 22.4 mm in the rear wall."
+   ],
+   "unknown": ["Maker of the socket."],
+   "standard_part": "xlr_female_pcb_neutrik_a",
+   "used_for": ["dmx_1_out", "dmx_2_out"]
+  },
+  {
+   "id": "xlr_screw",
+   "name": "Screw of an XLR socket",
+   "kind": "screw",
+   "count": 8,
+   "size": {
+    "dia": {"v": 5.49, "c": "drw", "src": "G3", "tol": 0.3, "how": "xlr_2_in.screw_a.w"},
+    "h": {"v": 2.2, "c": "photo", "src": "REARHIGH+OFF", "tol": 0.25, "how": "stands out 2.0 to 2.4"}
+   },
+   "dims": {
+    "cross_w": {"v": 3.14, "c": "drw", "src": "G3", "tol": 0.3, "how": "xlr_2_in.cross_a.w"},
+    "cross_line": {"v": 0.85, "c": "photo", "src": "REAR", "tol": 0.2, "how": "arm of the cross"},
+    "shaft_dia": {"v": 3.0, "c": "3p", "src": "std:screw_pan_phillips_iso7045", "tol": 0.1, "how": "an M3 head is 5.3 to 5.6 wide and 2.3 to 2.4 high"}
+   },
+   "profile": {
+    "what": "low dome head with a cross recess",
+    "base": "rear wall",
+    "c": "drw",
+    "src": "G3",
+    "tol": 0.3,
+    "solids": [
+     {"rz": [[0, 0], [2.62, 0], [2.75, 0.25], [2.75, 0.8], [2.45, 1.5], [1.8, 2.0], [0.9, 2.17], [0, 2.2]]},
+     {"box": [3.14, 0.85, 1.5], "at": [0, 0, 1.0], "cut": true},
+     {"box": [0.85, 3.14, 1.5], "at": [0, 0, 1.0], "cut": true}
+    ]
+   },
+   "look": {"type": "screw"},
+   "material": "steel, black",
+   "colour": "#0f1012",
+   "finish": "glossy black; bright scratches in the cross",
+   "detail": [
+    "Two screws hold each socket: upper left and lower right as seen from behind, 9.9 mm beside and 9.9 mm above or below its middle.",
+    "The head sits on the outer face of the wall and nearly touches the collar."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897366.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1006.0, 393.0, 1174.0, 490.0]
+    },
+    {
+     "source": "RREAR",
+     "url": "https://www.soundswitch.com/assets/Control_One_Rear.png",
+     "shows": "maker render",
+     "found_on": "https://www.soundswitch.com/controlone",
+     "crop_px": [1215.0, 658.0, 1378.0, 754.0]
+    },
+    {
+     "source": "REARHIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896656.jpg",
+     "shows": "height of the heads",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [1028.0, 3570.0, 1189.0, 3670.0]
+    },
+    {
+     "source": "G3",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "head and cross",
+     "pdf_page": 3,
+     "crop_pt": [384.7, 86.6, 395.9, 98.0]
+    }
+   ],
+   "build": ["Turn the head, cut a cross recess 3.1 mm wide and about 1.3 deep."],
+   "standard_part": "screw_pan_phillips_iso7045",
+   "used_for": ["dmx_2_in_screw_a", "dmx_2_in_screw_b", "dmx_2_out_screw_a", "dmx_2_out_screw_b", "dmx_1_in_screw_a", "dmx_1_in_screw_b", "dmx_1_out_screw_a", "dmx_1_out_screw_b"]
+  },
+  {
+   "id": "usb_b",
+   "name": "USB socket, type B",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "w": {"v": 11.99, "c": "photo", "src": "REAR", "tol": 0.15, "how": "metal shell"},
+    "hgt": {"v": 10.75, "c": "photo", "src": "REAR", "tol": 0.15, "how": "metal shell"},
+    "protrude": {"v": 0.25, "c": "photo", "src": "REARHIGH+OFF", "tol": 0.15, "how": "its bright upper side shows a little"}
+   },
+   "dims": {
+    "wall_opening_w": {"v": 12.59, "c": "drw", "src": "G3", "tol": 0.3, "how": "usb_1.shell.w"},
+    "wall_opening_h": {"v": 11.29, "c": "drw", "src": "G3", "tol": 0.3, "how": "usb_1.shell.h"},
+    "wall_opening_corner_r": {"v": 0.49, "c": "drw", "src": "G3", "tol": 0.2, "how": "usb_1.shell"},
+    "mouth_w": {"v": 9.1, "c": "photo", "src": "REAR", "tol": 0.2, "how": "opening of the metal face"},
+    "mouth_h": {"v": 8.55, "c": "photo", "src": "REAR", "tol": 0.2, "how": "opening of the metal face"},
+    "mouth_corner_cut": {"v": 1.9, "c": "photo", "src": "REAR", "tol": 0.2, "how": "both upper corners at 45 degrees"},
+    "tongue_w": {"v": 5.5, "c": "drw", "src": "G3", "tol": 0.3, "how": "usb_1.tongue.w"},
+    "tongue_h": {"v": 3.0, "c": "drw", "src": "G3", "tol": 0.3, "how": "usb_1.tongue.h"},
+    "plug_opening_w": {"v": 8.45, "c": "3p", "src": "std:usb_b_receptacle", "tol": 0.1},
+    "plug_opening_h": {"v": 7.78, "c": "3p", "src": "std:usb_b_receptacle", "tol": 0.1},
+    "floor_depth": {"v": 8.88, "c": "3p", "src": "std:usb_b_receptacle", "tol": 0.2},
+    "body_depth": {"v": 16.4, "c": "3p", "src": "std:usb_b_receptacle", "tol": 0.5}
+   },
+   "profile": {
+    "what": "nickel box with a flat face, opening with two cut upper corners, black tongue inside",
+    "base": "outer face of the rear wall; heights into the case are negative; x to the right and y down as seen from behind",
+    "c": "photo",
+    "src": "REAR",
+    "tol": 0.2,
+    "solids": [
+     {"inset": [[0, -16.0], [0, 0], [0.12, 0.18], [0.3, 0.25]], "w": 11.99, "d": 10.75, "r": 0.5, "colour": "#cfc9bc", "metal": true},
+     {
+      "xy": [[-4.55, -2.52], [-2.65, -4.42], [2.65, -4.42], [4.55, -2.52], [4.55, 3.58], [4.385, 3.965], [4.0, 4.13], [-4.0, 4.13], [-4.385, 3.965], [-4.55, 3.58]],
+      "h": 9.5,
+      "at": [0, 0, -8.9],
+      "cut": true
+     },
+     {
+      "xy": [[-4.55, -2.52], [-2.65, -4.42], [2.65, -4.42], [4.55, -2.52], [4.55, 3.58], [4.385, 3.965], [4.0, 4.13], [-4.0, 4.13], [-4.385, 3.965], [-4.55, 3.58]],
+      "holes": [[[-4.225, -2.4], [-2.595, -4.03], [2.595, -4.03], [4.225, -2.4], [4.225, 3.35], [4.105, 3.63], [3.825, 3.75], [-3.825, 3.75], [-4.105, 3.63], [-4.225, 3.35]]],
+      "h": 8.2,
+      "at": [0, 0, -8.9],
+      "colour": "#0c0d0f"
+     },
+     {"box": [8.9, 8.2, 0.3], "at": [0, -0.1, -8.95], "colour": "#08090a"},
+     {"inset": [[0, -8.9], [0, -0.9], [0.38, -0.5]], "w": 5.5, "d": 3.1, "r": 0.1, "at": [-0.05, -0.35, 0], "colour": "#1b1e22"},
+     {"box": [0.35, 3.4, 7.5], "at": [-4.45, 0.5, -8.0], "colour": "#cfc9bc", "metal": true},
+     {"box": [0.35, 3.4, 7.5], "at": [4.45, 0.5, -8.0], "colour": "#cfc9bc", "metal": true},
+     {"box": [1.0, 0.12, 7.0], "at": [-1.3, -1.95, -8.5], "colour": "#d7b765", "metal": true},
+     {"box": [1.0, 0.12, 7.0], "at": [-1.3, 1.25, -8.5], "colour": "#d7b765", "metal": true},
+     {"box": [1.0, 0.12, 7.0], "at": [1.2, -1.95, -8.5], "colour": "#d7b765", "metal": true},
+     {"box": [1.0, 0.12, 7.0], "at": [1.2, 1.25, -8.5], "colour": "#d7b765", "metal": true}
+    ]
+   },
+   "look": {"type": "socket", "style": "usb_b"},
+   "material": "nickel-plated steel, black plastic inside",
+   "colour": "#cfc9bc",
+   "finish": "bright nickel, slightly brushed; raw cut edge on the upper side",
+   "detail": [
+    "The wall opening (12.6 x 11.3 mm) is larger than the metal box (12.0 x 10.75 mm): a black gap of 0.3 mm runs round it.",
+    "The box stands about 0.25 mm out of the wall; its upper side is a raw, rough bright edge.",
+    "Opening of the metal face 9.1 x 8.55 mm, both upper corners cut at 45 degrees; a spring finger at the left and right.",
+    "Black tongue 5.5 x 3.1 mm with sloped front edges, a little above the middle."
+   ],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897366.jpg",
+     "shows": "straight on",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [604.0, 632.0, 899.0, 830.0]
+    },
+    {
+     "source": "RREAR",
+     "url": "https://www.soundswitch.com/assets/Control_One_Rear.png",
+     "shows": "maker render",
+     "found_on": "https://www.soundswitch.com/controlone",
+     "crop_px": [826.0, 891.0, 1113.0, 1079.0]
+    },
+    {
+     "source": "REARHIGH",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16896656.jpg",
+     "shows": "upper side of the box",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm",
+     "crop_px": [654.0, 3667.0, 937.0, 3802.0]
+    },
+    {
+     "source": "G3",
+     "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf",
+     "shows": "opening, box and tongue",
+     "pdf_page": 3,
+     "crop_pt": [357.1, 103.2, 376.9, 121.2]
+    },
+    {
+     "source": "STUDIO",
+     "url": "https://www.soundswitch.com/assets/SOU_0001_-_Studio_Selects-1167131.jpg",
+     "shows": "close, slanting",
+     "found_on": "https://www.soundswitch.com/controlone"
+    },
+    {"source": "USBSTD", "url": "https://raw.githubusercontent.com/seuscq/books/master/usb_20.pdf#page=124", "shows": "standard sizes of the opening"}
+   ],
+   "build": [
+    "Opening 12.594 x 11.288 mm with 0.5 mm corners in the rear wall.",
+    "Metal box 12.0 x 10.75 mm, 0.25 mm proud; cut the mouth into its face.",
+    "Black insert 0.3 mm inside the mouth, tongue in the middle, floor 8.9 mm in."
+   ],
+   "standard_part": "usb_b_receptacle",
+   "used_for": ["usb_1", "usb_2"]
+  },
+  {
+   "id": "usb_cable",
+   "name": "USB cable, type A to type B",
+   "kind": "cable",
+   "count": 1,
+   "size": {
+    "w": {"v": 300.0, "c": "est", "src": null, "tol": 200, "how": "lies loose; the length is not named anywhere"},
+    "d": {"v": 60.0, "c": "est", "src": null, "tol": 50, "how": "loose coil"},
+    "h": {"v": 9.0, "c": "est", "src": null, "tol": 2, "how": "height of the plugs"}
+   },
+   "dims": {
+    "cable_dia": {"v": 4.5, "c": "est", "src": null, "tol": 0.7, "how": "usual for a USB 2.0 cable"},
+    "length": {"v": 1500.0, "c": "est", "src": null, "tol": 700, "how": "usual length"}
+   },
+   "profile": {
+    "what": "black round cable with a type A and a type B plug, drawn short and straight",
+    "c": "est",
+    "tol": 5,
+    "solids": [
+     {"path": [[-110, 0, 4.5], [-40, 14, 2.3], [40, -14, 2.3], [110, 0, 4.5]], "dia": 4.5},
+     {"box": [34, 16, 8], "r": 2, "bevel": 1, "at": [-127, 0, 0.5]},
+     {"box": [18, 12, 4.5], "at": [-153, 0, 2.2], "colour": "#c9c9c9", "metal": true},
+     {"box": [30, 13, 11], "r": 2, "bevel": 1, "at": [125, 0, 0]},
+     {"box": [11, 8.4, 7.7], "at": [145.5, 0, 1.5], "colour": "#c9c9c9", "metal": true}
+    ]
+   },
+   "look": {"type": "cable"},
+   "material": "PVC, nickel-plated plugs",
+   "colour": "#111214",
+   "finish": "satin black",
+   "detail": ["In the box with the unit, the guide and a software card. No power supply is supplied."],
+   "references": [
+    {
+     "source": "INBOX",
+     "url": "https://cdn-image.bonedo.de/wp-media-folder-bonedoapp/uploads/2022/02/csm_01_SoundSwitch_Control_One_Lighting_DMX_Controller_Test_Review_2ef07d51ac.jpg",
+     "shows": "everything in the box",
+     "found_on": "https://www.bonedo.de/artikel/einzelansicht/soundswitch-control-one-lighting-dmx-controller-test.html"
+    },
+    {
+     "source": "OFF",
+     "url": "https://bdbo1.thomann.de/thumb/bdb3000/pics/bdbo/16897371.jpg",
+     "shows": "unit with its cable",
+     "found_on": "https://www.thomann.de/be/soundswitch_control_one.htm"
+    },
+    {"source": "G2", "url": "https://cdn.inmusicbrands.com/soundswitch/files/User%20Guide%20Control%20One.pdf", "shows": "how it is connected", "pdf_page": 2}
+   ],
+   "build": ["Loose part; leave it out of the normal view."],
+   "unknown": ["Length."],
+   "used_for": ["usb_cable"]
+  }
+ ]
+}

@@ -1,0 +1,2018 @@
+{
+ "schema": "parts/2.0",
+ "id": "reloop-rmx-10-bt",
+ "units": "mm",
+ "generated": "2026-12-31",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "parts": [
+  {
+   "id": "case",
+   "name": "Case, folded from sheet metal: floor, four walls",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 171.94, "c": "photo", "src": "M5F", "tol": 0.05, "how": "case side - case side"},
+    "d": {
+     "v": 245.08,
+     "c": "photo",
+     "src": "AB2+PP+FR+AB1+BA",
+     "tol": 0.05,
+     "how": "front wall, fitted together with the cameras - rear wall, fitted together with the cameras"
+    },
+    "h": {"v": 64.98, "c": "photo", "src": "M5F+M5R", "tol": 0.1, "how": "under side of the plate - half brightness of the edge between foot and case"}
+   },
+   "dims": {
+    "sheet": {"v": 1.0, "c": "photo", "src": "AB2+PP", "tol": 0.2, "how": "edge of the sheet at the side gaps"},
+    "corner_bend_r": {"v": 1.2, "c": "photo", "src": "AB2+PP", "tol": 0.3, "how": "vertical corners"},
+    "floor_bend_r": {"v": 0.95, "c": "photo", "src": "M5F", "tol": 0.15, "how": "lower corners seen from the front"},
+    "rear_flange_y1": {"v": 19.4, "c": "photo", "src": "AB1", "tol": 0.15, "how": "end of the rear wall round the corner"},
+    "rear_gap_y1": {"v": 24.9, "c": "photo", "src": "AB1", "tol": 0.15, "how": "start of the side panel"},
+    "front_gap_y0": {"v": 234.6, "c": "photo", "src": "AB2+PP", "tol": 0.15, "how": "end of the side panel"},
+    "front_flange_y0": {"v": 240.3, "c": "photo", "src": "AB2+PP", "tol": 0.15, "how": "end of the front wall round the corner"},
+    "side_panel_fold_depth": {"v": 2.4, "c": "photo", "src": "AB2+PP+AB1", "tol": 0.8, "how": "the panel ends turn inward at least this far: seen from the end they close the gap"},
+    "floor_cut_back": {"v": 1.7, "c": "photo", "src": "AB2+PP", "tol": 0.5, "how": "slant of the lower edge under the gap"},
+    "vent_w": {"v": 2.0, "c": "photo", "src": "AB1+AB2+PP", "tol": 0.2, "how": "width of a slot"},
+    "vent_pitch": {"v": 8.0, "c": "photo", "src": "AB1+AB2+PP", "tol": 0.03, "how": "15 slots"},
+    "vent_first_y": {"v": 108.0, "c": "photo", "src": "AB1+AB2+PP", "tol": 0.15, "how": "middle of the first slot"},
+    "vent_z0": {"v": 26.4, "c": "photo", "src": "AB1+AB2+PP", "tol": 0.2, "how": "lower end"},
+    "vent_z1": {"v": 50.0, "c": "photo", "src": "AB1+AB2+PP", "tol": 0.2, "how": "upper end"},
+    "corner_notch_w": {"v": 1.0, "c": "photo", "src": "M5F", "tol": 0.1, "how": "lower corners of the front and rear wall"},
+    "corner_notch_h": {"v": 1.3, "c": "photo", "src": "M5F", "tol": 0.1, "how": "lower corners of the front and rear wall"},
+    "inlet_cutout_w": {"v": 20.86, "c": "photo", "src": "M5R", "tol": 0.1, "how": "dark gap round the mains inlet"},
+    "inlet_cutout_h": {"v": 13.41, "c": "photo", "src": "M5R", "tol": 0.1, "how": "dark gap round the mains inlet"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0.95, 0], [0.28, 0.28], [0, 0.95], [0, 64.98]], "w": 171.94, "d": 245.08, "r": 1.2, "colour": "#1e1e1e"},
+     {"box": [169.94, 243.08, 80], "r": 0.3, "at": [0, 0, 1.0], "cut": true},
+     {"box": [181.94, 5.5, 80], "at": [0, -107.78, 1.4], "cut": true},
+     {"box": [181.94, 5.7, 80], "at": [0, 107.52, 1.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, -21.93, 23.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, -13.93, 23.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, -5.93, 23.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, 2.07, 23.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, 10.07, 23.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, 18.07, 23.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, 26.07, 23.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, 34.07, 23.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, 42.07, 23.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, 50.07, 23.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, 58.07, 23.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, 66.07, 23.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, 74.07, 23.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, 82.07, 23.4], "cut": true},
+     {"box": [181.94, 2.0, 23.6], "r": 0.15, "at": [0, 90.07, 23.4], "cut": true},
+     {"xy": [[-86.97, -105.03], [-85.97, -105.03], [-84.27, -110.53], [-86.97, -110.53]], "h": 3, "at": [0, 0, -1], "cut": true},
+     {"xy": [[86.97, -110.53], [84.27, -110.53], [85.97, -105.03], [86.97, -105.03]], "h": 3, "at": [0, 0, -1], "cut": true},
+     {"xy": [[-86.97, 110.37], [-84.27, 110.37], [-85.97, 104.67], [-86.97, 104.67]], "h": 3, "at": [0, 0, -1], "cut": true},
+     {"xy": [[86.97, 104.67], [85.97, 104.67], [84.27, 110.37], [86.97, 110.37]], "h": 3, "at": [0, 0, -1], "cut": true},
+     {"box": [2.0, 2.2, 1.3], "at": [-85.97, -122.54, 0], "cut": true},
+     {"box": [2.0, 2.2, 1.3], "at": [-85.97, 122.54, 0], "cut": true},
+     {"box": [2.0, 2.2, 1.3], "at": [85.97, -122.54, 0], "cut": true},
+     {"box": [2.0, 2.2, 1.3], "at": [85.97, 122.54, 0], "cut": true},
+     {"box": [20.86, 13.41, 6], "r": 6.7, "axis": [0, -1, 0], "at": [65.0, -119.53, 20.02], "cut": true},
+     {"box": [19.2, 13.0, 6], "axis": [0, -1, 0], "at": [64.96, -119.53, 39.9], "cut": true},
+     {"cyl": [9.0, 6], "axis": [0, -1, 0], "at": [36.98, -119.53, 31.46], "cut": true},
+     {"cyl": [9.0, 6], "axis": [0, -1, 0], "at": [36.98, -119.53, 17.47], "cut": true},
+     {"cyl": [9.0, 6], "axis": [0, -1, 0], "at": [22.98, -119.53, 31.46], "cut": true},
+     {"cyl": [9.0, 6], "axis": [0, -1, 0], "at": [22.98, -119.53, 17.47], "cut": true},
+     {"cyl": [9.0, 6], "axis": [0, -1, 0], "at": [1.98, -119.53, 31.46], "cut": true},
+     {"cyl": [9.0, 6], "axis": [0, -1, 0], "at": [1.98, -119.53, 17.47], "cut": true},
+     {"cyl": [9.0, 6], "axis": [0, -1, 0], "at": [-12.02, -119.53, 31.46], "cut": true},
+     {"cyl": [9.0, 6], "axis": [0, -1, 0], "at": [-12.02, -119.53, 17.47], "cut": true},
+     {"cyl": [9.0, 6], "axis": [0, -1, 0], "at": [-43.02, -119.53, 31.46], "cut": true},
+     {"cyl": [9.0, 6], "axis": [0, -1, 0], "at": [-43.02, -119.53, 17.47], "cut": true},
+     {"cyl": [9.0, 6], "axis": [0, -1, 0], "at": [-57.02, -119.53, 31.46], "cut": true},
+     {"cyl": [9.0, 6], "axis": [0, -1, 0], "at": [-57.02, -119.53, 17.47], "cut": true},
+     {"cyl": [11, 6], "axis": [0, 1, 0], "at": [-59.97, 119.47, 25.06], "cut": true},
+     {"cyl": [11, 6], "axis": [0, 1, 0], "at": [60.03, 119.47, 25.06], "cut": true},
+     {"box": [3.2, 1.0, 62], "at": [-84.27, -104.48, 1.0], "colour": "#1a1a1a"},
+     {"box": [3.2, 1.0, 62], "at": [-84.27, 104.12, 1.0], "colour": "#1a1a1a"},
+     {"box": [3.2, 1.0, 62], "at": [84.27, -104.48, 1.0], "colour": "#1a1a1a"},
+     {"box": [3.2, 1.0, 62], "at": [84.27, 104.12, 1.0], "colour": "#1a1a1a"}
+    ],
+    "c": "photo",
+    "src": "M5F+M5R+AB1+AB2+PP",
+    "tol": 0.2,
+    "base": "under side of the case, 3.0 mm above the desk; x and y from the middle of the case"
+   },
+   "look": {"type": "chassis"},
+   "material": "sheet metal, about 1 mm",
+   "colour": "#1e1e1e",
+   "finish": "satin black powder coat",
+   "detail": [
+    "The front and rear wall turn round the corner and end 12 mm along the side; then an open gap of 5.5 to 5.7 mm, then the side panel. Looking into the gap past the front or rear wall you see the turned-in end of the side panel, a grey face hardly darker than the panel; looking the other way it is dark.",
+    "15 upright vent slots in the rear two thirds of each side, both sides the same.",
+    "The front and rear wall stand 7.5 and 7.4 mm back from the edge of the plate, the sides 4.0 mm.",
+    "Lower corners of the front and rear wall are cut out 1.0 x 1.3 mm for the fold."
+   ],
+   "references": [
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "right side: slots, gaps and screws",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_PP.jpg",
+     "shows": "left side and front wall",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB1.jpg",
+     "shows": "rear wall and left side",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "M5F",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "front elevation",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "M5R",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "rear elevation",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    }
+   ],
+   "build": [
+    "Folded sheet box, open at the top, wall 1 mm, folds with the radii given.",
+    "Cut the two side gaps over the whole height above the floor fold; turn the ends of the side panel inward.",
+    "Cut 15 slots 2.0 x 23.6 mm in each side.",
+    "Cut the holes for sockets, switch and inlet; only the inlet hole can be seen (0.4 mm dark gap)."
+   ],
+   "unknown": ["under side: screws, label, vents (no picture)", "whether the walls are welded or folded from one sheet", "how the plate is held apart from the ten side screws"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top cover plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 180.0, "c": "pub", "src": "M12", "how": "the top plate; the case below it is narrower"},
+    "d": {"v": 260.0, "c": "pub", "src": "M12", "how": "the top plate; the case below it is shorter"},
+    "h": {"v": 1.47, "c": "photo", "src": "M5F+M5R", "tol": 0.05, "how": "the plate edge, z 67.98 to 69.45; probably 1.5 mm sheet"}
+   },
+   "dims": {
+    "overhang_side": {"v": 4.0, "c": "photo", "src": "M5F", "tol": 0.05, "how": "case side"},
+    "overhang_rear": {"v": 7.39, "c": "photo", "src": "AB1+BA", "tol": 0.05, "how": "rear wall, fitted together with the cameras"},
+    "overhang_front": {"v": 7.53, "c": "photo", "src": "M12+AB2+PP+FR", "tol": 0.05, "how": "the top plate; the case below it is shorter - front wall, fitted together with the cameras"},
+    "opening_edge_break": {
+     "v": 0.17,
+     "c": "photo",
+     "src": "M4",
+     "tol": 0.05,
+     "how": "fine line round every opening, 1.5 to 2 px wide: bright where the edge faces right, rear or front, dark where it faces left"
+    },
+    "outer_edge_break": {"v": 0.1, "c": "photo", "src": "M5F", "tol": 0.06, "how": "one brighter row along the upper edge"}
+   },
+   "look": {"type": "plate"},
+   "material": "sheet metal, 1.5 mm",
+   "colour": "#1c1c1c",
+   "finish": "fine matt black powder coat with white, grey and blue print",
+   "detail": [
+    "Flat sheet, corner radius 3.7, all edges broken by 0.1 to 0.2 mm: every opening is drawn by a fine bright or dark line.",
+    "every hole is listed with the piece that stands in it (opening_* in dims) or as the slot of a fader",
+    "Six flush cross-head screws, two of them on the lines beside the EQ."
+   ],
+   "references": [
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "straight from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_TP.jpg",
+     "shows": "straight from above, 1800 px",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "plate edge at the front right",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "VIDEO",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/news/previews/rmx-10_bt_introduction_video.jpg",
+     "shows": "real plate with print",
+     "found_on": "https://www.reloop.com/news/new-video-rmx-10-bt-introduction-435-article"
+    }
+   ],
+   "build": [
+    "Flat plate 180 x 260 x 1.5, corners 3.7.",
+    "Cut the openings and slots; the sizes are between the walls. Break every edge by 0.17.",
+    "Print the artwork (P.print entries of the dossier)."
+   ],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "crossfader_plate",
+   "name": "Crossfader plate",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 118.2, "c": "photo", "src": "M4", "tol": 0.8, "how": "outer side of its broken edge, x 30.92 to 149.12"},
+    "d": {"v": 30.08, "c": "photo", "src": "M4", "tol": 0.8, "how": "outer side of its broken edge, y 214.94 to 245.02"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "same sheet as the cover; only the flush top face is visible"}
+   },
+   "dims": {
+    "corner_r": {"v": 1.7, "c": "photo", "src": "AB2+PP", "tol": 0.4, "how": "corner of the dark gap"},
+    "gap": {
+     "v": 0.42,
+     "c": "photo",
+     "src": "M4",
+     "tol": 0.12,
+     "how": "left and right .35, front and rear .46; from above the floor of the gap is almost as light as the plate, at an angle it is a dark line"
+    },
+    "edge_break": {"v": 0.17, "c": "photo", "src": "M4", "tol": 0.05, "how": "thin line along the edge: bright where the edge faces right, rear or front, dark where it faces left"},
+    "opening_w": {"v": 118.89, "c": "photo", "src": "M4", "tol": 0.1, "how": "between the walls, x 30.53 to 149.42"},
+    "opening_d": {"v": 31.0, "c": "photo", "src": "M4", "tol": 0.1, "how": "between the walls, y 214.50 to 245.50"},
+    "opening_corner_r": {"v": 2.1, "c": "photo", "src": "AB2+PP", "tol": 0.4, "how": "corner of the dark gap"},
+    "slot_w": {"v": 3.06, "c": "photo", "src": "M4", "tol": 0.1, "how": "between the walls, y 228.47 to 231.53; the broken edge makes it 3.4 at the surface"},
+    "slot_len": {"v": 51.97, "c": "photo", "src": "M4", "tol": 0.1, "how": "between the walls, x 64.02 to 115.99"},
+    "slot_y": {"v": 230.0, "c": "photo", "src": "M4", "tol": 0.1, "how": "middle of the slot"},
+    "screw_hole_dia": {"v": 6.45, "c": "photo", "src": "M4", "tol": 0.1, "how": "ring round the screw"},
+    "screw_spacing": {"v": 105.0, "c": "photo", "src": "M4", "tol": 0.1, "how": "x 37.5 and 142.5"},
+    "below_top_face": {"v": 0.0, "c": "photo", "src": "AB2+PP+AB1", "tol": 0.1, "how": "flush with the cover on all three pictures"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [57.4, -15.04], [57.732, -15.007], [58.051, -14.911], [58.344, -14.753], [58.602, -14.542], [58.813, -14.284], [58.971, -13.991], [59.067, -13.672], [59.1, -13.34],
+       [59.1, 13.34], [59.067, 13.672], [58.971, 13.991], [58.813, 14.284], [58.602, 14.542], [58.344, 14.753], [58.051, 14.911], [57.732, 15.007], [57.4, 15.04],
+       [-57.4, 15.04], [-57.732, 15.007], [-58.051, 14.911], [-58.344, 14.753], [-58.602, 14.542], [-58.813, 14.284], [-58.971, 13.991], [-59.067, 13.672], [-59.1, 13.34],
+       [-59.1, -13.34], [-59.067, -13.672], [-58.971, -13.991], [-58.813, -14.284], [-58.602, -14.542], [-58.344, -14.753], [-58.051, -14.911], [-57.732, -15.007],
+       [-57.4, -15.04]
+      ],
+      "h": 1.5,
+      "round": 0.17,
+      "colour": "#1e1e1e",
+      "holes": [
+       [
+        [24.445, -1.55], [24.742, -1.521], [25.027, -1.434], [25.289, -1.294], [25.52, -1.105], [25.709, -0.874], [25.849, -0.612], [25.936, -0.327], [25.965, -0.03],
+        [25.965, -0.01], [25.936, 0.287], [25.849, 0.572], [25.709, 0.834], [25.52, 1.065], [25.289, 1.254], [25.027, 1.394], [24.742, 1.481], [24.445, 1.51],
+        [-24.485, 1.51], [-24.782, 1.481], [-25.067, 1.394], [-25.329, 1.254], [-25.56, 1.065], [-25.749, 0.834], [-25.889, 0.572], [-25.976, 0.287], [-26.005, -0.01],
+        [-26.005, -0.03], [-25.976, -0.327], [-25.889, -0.612], [-25.749, -0.874], [-25.56, -1.105], [-25.329, -1.294], [-25.067, -1.434], [-24.782, -1.521],
+        [-24.485, -1.55]
+       ],
+       [
+        [-49.295, -0.02], [-49.335, 0.485], [-49.453, 0.977], [-49.647, 1.444], [-49.911, 1.876], [-50.24, 2.26], [-50.624, 2.589], [-51.056, 2.853], [-51.523, 3.047],
+        [-52.015, 3.165], [-52.52, 3.205], [-53.025, 3.165], [-53.517, 3.047], [-53.984, 2.853], [-54.416, 2.589], [-54.8, 2.26], [-55.129, 1.876], [-55.393, 1.444],
+        [-55.587, 0.977], [-55.705, 0.485], [-55.745, -0.02], [-55.705, -0.525], [-55.587, -1.017], [-55.393, -1.484], [-55.129, -1.916], [-54.8, -2.3], [-54.416, -2.629],
+        [-53.984, -2.893], [-53.517, -3.087], [-53.025, -3.205], [-52.52, -3.245], [-52.015, -3.205], [-51.523, -3.087], [-51.056, -2.893], [-50.624, -2.629], [-50.24, -2.3],
+        [-49.911, -1.916], [-49.647, -1.484], [-49.453, -1.017], [-49.335, -0.525]
+       ],
+       [
+        [55.705, -0.02], [55.665, 0.485], [55.547, 0.977], [55.353, 1.444], [55.089, 1.876], [54.76, 2.26], [54.376, 2.589], [53.944, 2.853], [53.477, 3.047],
+        [52.985, 3.165], [52.48, 3.205], [51.975, 3.165], [51.483, 3.047], [51.016, 2.853], [50.584, 2.589], [50.2, 2.26], [49.871, 1.876], [49.607, 1.444], [49.413, 0.977],
+        [49.295, 0.485], [49.255, -0.02], [49.295, -0.525], [49.413, -1.017], [49.607, -1.484], [49.871, -1.916], [50.2, -2.3], [50.584, -2.629], [51.016, -2.893],
+        [51.483, -3.087], [51.975, -3.205], [52.48, -3.245], [52.985, -3.205], [53.477, -3.087], [53.944, -2.893], [54.376, -2.629], [54.76, -2.3], [55.089, -1.916],
+        [55.353, -1.484], [55.547, -1.017], [55.665, -0.525]
+       ]
+      ]
+     }
+    ],
+    "c": "photo",
+    "src": "M4",
+    "tol": 0.1,
+    "base": "under side of the plate"
+   },
+   "look": {"type": "plate"},
+   "material": "sheet metal",
+   "colour": "#1e1e1e",
+   "finish": "as the cover, a trace lighter",
+   "detail": [
+    "Lies flush in its opening with a narrow gap all round, 0.35 mm at the ends and 0.46 mm at the long sides; both edges of the gap are broken, which draws two fine lines.",
+    "Slot with round ends for the crossfader stem.",
+    "At the left and right gap two short darker slits (y 218.1 to 219.8 and 241.1 to 242.9): probably the lugs that hold it."
+   ],
+   "mount": "two flush screws; take them out to change the crossfader (page: replaceable)",
+   "references": [
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "straight from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "corners and gap",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_PP.jpg",
+     "shows": "gap and screws",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_TP.jpg",
+     "shows": "straight from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Plate with rounded corners, slot and two countersunk holes, all edges broken by 0.17.", "Set it flush in the opening of the cover."],
+   "unknown": ["what lies under it"],
+   "used_for": ["crossfader_plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 15.0, "c": "photo", "src": "M5F", "tol": 0.1, "how": "front elevation"},
+    "h": {"v": 3.0, "c": "photo", "src": "M5F+M5R", "tol": 0.1, "how": "half brightness of the edge between foot and case"}
+   },
+   "profile": {"kind": "revolve", "rz": [[0, 0], [7.3, 0], [7.5, 0.2], [7.5, 3.0], [0, 3.0]], "base": "desk", "c": "photo", "src": "M5F", "tol": 0.1},
+   "look": {"type": "foot"},
+   "material": "rubber",
+   "colour": "#111111",
+   "finish": "matt",
+   "detail": ["Plain straight disc in both elevations."],
+   "references": [
+    {
+     "source": "M5F",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "two front feet",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "M5R",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "two rear feet",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_FR.jpg",
+     "shows": "front feet at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_BA.jpg",
+     "shows": "foot shadow at the rear",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Disc 15.0 x 3.0 with a small edge radius."],
+   "unknown": ["screwed or glued", "exact place along the depth"],
+   "used_for": ["foot_rear_left", "foot_front_left", "foot_rear_right", "foot_front_right"]
+  },
+  {
+   "id": "screw_top",
+   "name": "Flush screw of the cover",
+   "kind": "screw",
+   "count": 6,
+   "size": {"dia": {"v": 5.45, "c": "photo", "src": "M4", "tol": 0.06, "how": "head"}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.3, "how": "usual M3 countersunk head"}},
+   "dims": {
+    "opening_dia": {"v": 5.9, "c": "photo", "src": "M4", "tol": 0.06, "how": "dark ring round the head"},
+    "cross_w": {"v": 3.96, "c": "photo", "src": "M4", "tol": 0.1, "how": "tip to tip"},
+    "cross_arm": {"v": 1.1, "c": "photo", "src": "M4", "tol": 0.1, "how": "width of an arm"},
+    "cross_depth": {"v": 1.3, "c": "est", "src": null, "tol": 0.4, "how": "usual depth in an M3 head"},
+    "below_top_face": {"v": 0.0, "c": "photo", "src": "AB2+PP", "tol": 0.15, "how": "flush"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -1.6], [1.5, -1.6], [2.6, -0.25], [2.725, -0.1], [2.725, 0], [0, 0]], "colour": "#232323", "metal": true},
+     {
+      "xy": [
+       [1.98, -0.43], [1.98, 0.43], [1.86, 0.55], [0.87, 0.55], [0.646, 0.646], [0.43, 1.98], [-0.43, 1.98], [-0.55, 1.86], [-0.55, 0.87], [-0.646, 0.646], [-1.98, 0.43],
+       [-1.98, -0.43], [-1.86, -0.55], [-0.87, -0.55], [-0.646, -0.646], [-0.43, -1.98], [0.43, -1.98], [0.55, -1.86], [0.55, -0.87], [0.646, -0.646]
+      ],
+      "h": 9,
+      "at": [0, 0, -1.3],
+      "cut": true
+     }
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "M4",
+    "tol": 0.1
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#232323",
+   "finish": "black, satin",
+   "references": [
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "six screws",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_PP.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Countersunk head, flush, cross recess."],
+   "standard_part": "screw_countersunk_phillips_iso7046",
+   "used_for": ["cover_screw_1", "cover_screw_2", "cover_screw_3", "cover_screw_4", "cover_screw_5", "cover_screw_6"]
+  },
+  {
+   "id": "screw_crossfader",
+   "name": "Flush screw of the crossfader plate",
+   "kind": "screw",
+   "count": 2,
+   "size": {"dia": {"v": 5.48, "c": "photo", "src": "M4", "tol": 0.06, "how": "head"}, "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.3, "how": "usual M3 countersunk head"}},
+   "dims": {
+    "ring_dia": {"v": 6.45, "c": "photo", "src": "M4", "tol": 0.06, "how": "hole round the head"},
+    "cross_w": {"v": 3.96, "c": "photo", "src": "M4", "tol": 0.1, "how": "tip to tip"},
+    "cross_arm": {"v": 1.1, "c": "photo", "src": "M4", "tol": 0.1, "how": "width of an arm"},
+    "below_plate": {"v": 0.2, "c": "photo", "src": "AB2+PP+AB1", "tol": 0.15, "how": "head a trace below the plate"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -1.6], [1.5, -1.6], [2.6, -0.25], [2.74, -0.1], [2.74, 0], [0, 0]], "colour": "#232323", "metal": true},
+     {
+      "xy": [
+       [1.98, -0.43], [1.98, 0.43], [1.86, 0.55], [0.87, 0.55], [0.646, 0.646], [0.43, 1.98], [-0.43, 1.98], [-0.55, 1.86], [-0.55, 0.87], [-0.646, 0.646], [-1.98, 0.43],
+       [-1.98, -0.43], [-1.86, -0.55], [-0.87, -0.55], [-0.646, -0.646], [-0.43, -1.98], [0.43, -1.98], [0.55, -1.86], [0.55, -0.87], [0.646, -0.646]
+      ],
+      "h": 9,
+      "at": [0, 0, -1.3],
+      "cut": true
+     }
+    ],
+    "base": "face of the head",
+    "c": "photo",
+    "src": "M4",
+    "tol": 0.1
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#232323",
+   "finish": "black, satin",
+   "references": [
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "two screws",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB1.jpg",
+     "shows": "at a flat angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Countersunk head in a 6.45 mm hole: a dark ring 0.5 mm wide shows round it."],
+   "standard_part": "screw_countersunk_phillips_iso7046",
+   "used_for": ["crossfader_screw_1", "crossfader_screw_2"]
+  },
+  {
+   "id": "screw_side",
+   "name": "Raised screw of the case sides",
+   "kind": "screw",
+   "count": 10,
+   "size": {
+    "dia": {"v": 5.5, "c": "photo", "src": "AB2+PP+AB1", "tol": 0.15, "how": "outer rim"},
+    "protrude": {"v": 1.05, "c": "photo", "src": "M5F", "tol": 0.06, "how": "silhouette beside the case, x 2.96 to 4.0"}
+   },
+   "dims": {
+    "foot_dia": {"v": 4.1, "c": "photo", "src": "AB2+PP", "tol": 0.3, "how": "where it meets the wall"},
+    "cross_w": {"v": 3.9, "c": "photo", "src": "AB2+PP", "tol": 0.2, "how": "tip to tip"},
+    "cross_arm": {"v": 1.1, "c": "est", "src": null, "tol": 0.2, "how": "as on the top screws"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, -1.5], [1.4, -1.5], [2.05, 0], [2.72, 0.85], [2.75, 1.05], [0, 1.05]], "colour": "#232323", "metal": true},
+     {
+      "xy": [
+       [1.95, -0.43], [1.95, 0.43], [1.83, 0.55], [0.87, 0.55], [0.646, 0.646], [0.43, 1.95], [-0.43, 1.95], [-0.55, 1.83], [-0.55, 0.87], [-0.646, 0.646], [-1.95, 0.43],
+       [-1.95, -0.43], [-1.83, -0.55], [-0.87, -0.55], [-0.646, -0.646], [-0.43, -1.95], [0.43, -1.95], [0.55, -1.83], [0.55, -0.87], [0.646, -0.646]
+      ],
+      "h": 9,
+      "at": [0, 0, -0.25],
+      "cut": true
+     }
+    ],
+    "base": "side wall",
+    "c": "photo",
+    "src": "AB2",
+    "tol": 0.15
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#232323",
+   "finish": "black, satin",
+   "detail": ["A countersunk head that stands in front of the sheet: flat outside, narrower at the wall."],
+   "references": [
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "five screws, right side",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_PP.jpg",
+     "shows": "left side",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "M5F",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "silhouette at both sides",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    }
+   ],
+   "build": ["Countersunk head standing 1.05 mm proud."],
+   "used_for": ["left_screw_1", "left_screw_2", "left_screw_3", "left_screw_4", "left_screw_5", "right_screw_1", "right_screw_2", "right_screw_3", "right_screw_4", "right_screw_5"]
+  },
+  {
+   "id": "screw_rear",
+   "name": "Pan-head screw of the rear wall",
+   "kind": "screw",
+   "count": 5,
+   "size": {
+    "dia": {"v": 6.03, "c": "photo", "src": "M5R", "tol": 0.06, "how": "head"},
+    "protrude": {"v": 1.6, "c": "photo", "src": "AB1+BA", "tol": 0.3, "how": "front of the dome; the widest ring lies 0.97 above the wall"}
+   },
+   "dims": {
+    "rim_h": {"v": 0.97, "c": "photo", "src": "AB1+BA", "tol": 0.15, "how": "widest ring"},
+    "cross_w": {"v": 3.45, "c": "photo", "src": "M5R", "tol": 0.1, "how": "tip to tip"},
+    "cross_arm": {"v": 1.04, "c": "photo", "src": "M5R", "tol": 0.1, "how": "width of an arm"},
+    "recess_floor_dia": {"v": 2.47, "c": "photo", "src": "M5R", "tol": 0.1, "how": "flat middle of the recess"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [2.95, 0], [3.015, 0.5], [3.015, 0.97], [2.8, 1.25], [2.2, 1.48], [1.3, 1.58], [0, 1.6]], "colour": "#2a2a2a", "metal": true},
+     {
+      "xy": [
+       [1.725, -0.52], [1.725, 0.52], [1.35, 0.62], [1.1, 0.75], [0.93, 0.93], [0.75, 1.1], [0.62, 1.35], [0.52, 1.725], [-0.52, 1.725], [-0.62, 1.35], [-0.75, 1.1],
+       [-0.93, 0.93], [-1.1, 0.75], [-1.35, 0.62], [-1.725, 0.52], [-1.725, -0.52], [-1.35, -0.62], [-1.1, -0.75], [-0.93, -0.93], [-0.75, -1.1], [-0.62, -1.35],
+       [-0.52, -1.725], [0.52, -1.725], [0.62, -1.35], [0.75, -1.1], [0.93, -0.93], [1.1, -0.75], [1.35, -0.62]
+      ],
+      "h": 9,
+      "at": [0, 0, 1.3],
+      "cut": true
+     },
+     {
+      "xy": [
+       [1.565, -0.362], [1.565, 0.362], [1.202, 0.468], [0.955, 0.601], [0.782, 0.782], [0.601, 0.955], [0.468, 1.202], [0.362, 1.565], [-0.362, 1.565], [-0.468, 1.202],
+       [-0.601, 0.955], [-0.782, 0.782], [-0.955, 0.601], [-1.202, 0.468], [-1.565, 0.362], [-1.565, -0.362], [-1.202, -0.468], [-0.955, -0.601], [-0.782, -0.782],
+       [-0.601, -0.955], [-0.468, -1.202], [-0.362, -1.565], [0.362, -1.565], [0.468, -1.202], [0.601, -0.955], [0.782, -0.782], [0.955, -0.601], [1.202, -0.468]
+      ],
+      "h": 9,
+      "at": [0, 0, 1.003],
+      "cut": true
+     },
+     {
+      "xy": [
+       [1.4, -0.198], [1.4, 0.198], [1.048, 0.312], [0.805, 0.448], [0.629, 0.629], [0.448, 0.805], [0.312, 1.048], [0.198, 1.4], [-0.198, 1.4], [-0.312, 1.048],
+       [-0.448, 0.805], [-0.629, 0.629], [-0.805, 0.448], [-1.048, 0.312], [-1.4, 0.198], [-1.4, -0.198], [-1.048, -0.312], [-0.805, -0.448], [-0.629, -0.629],
+       [-0.448, -0.805], [-0.312, -1.048], [-0.198, -1.4], [0.198, -1.4], [0.312, -1.048], [0.448, -0.805], [0.629, -0.629], [0.805, -0.448], [1.048, -0.312]
+      ],
+      "h": 9,
+      "at": [0, 0, 0.697],
+      "cut": true
+     },
+     {
+      "xy": [
+       [1.24, -0.04], [1.24, 0.04], [0.9, 0.16], [0.66, 0.3], [0.48, 0.48], [0.3, 0.66], [0.16, 0.9], [0.04, 1.24], [-0.04, 1.24], [-0.16, 0.9], [-0.3, 0.66], [-0.48, 0.48],
+       [-0.66, 0.3], [-0.9, 0.16], [-1.24, 0.04], [-1.24, -0.04], [-0.9, -0.16], [-0.66, -0.3], [-0.48, -0.48], [-0.3, -0.66], [-0.16, -0.9], [-0.04, -1.24], [0.04, -1.24],
+       [0.16, -0.9], [0.3, -0.66], [0.48, -0.48], [0.66, -0.3], [0.9, -0.16]
+      ],
+      "h": 9,
+      "at": [0, 0, 0.4],
+      "cut": true
+     }
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "M5R+AB1",
+    "tol": 0.2
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#2a2a2a",
+   "finish": "black, satin",
+   "detail": ["One in the middle of each block of four RCA sockets, one on each side of the mains inlet."],
+   "references": [
+    {
+     "source": "M5R",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "five screws straight on",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_BA.jpg",
+     "shows": "close from slightly above",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB1.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Pan head with a Phillips recess: hollow flanks between the arms, sloping walls, floor 2.47 tip to tip."],
+   "standard_part": "screw_pan_phillips_iso7045",
+   "used_for": ["rear_screw_1", "rear_screw_2", "rear_screw_3", "rear_screw_4", "rear_screw_5"]
+  },
+  {
+   "id": "knob",
+   "name": "Rotary knob",
+   "kind": "knob",
+   "count": 12,
+   "size": {
+    "dia": {"v": 11.8, "c": "photo", "src": "M5F", "tol": 0.1, "how": "grip over the ribs, straight from 12 to 19.8 mm"},
+    "skirt_dia": {"v": 13.98, "c": "photo", "src": "M5F", "tol": 0.1, "how": "lower edge"},
+    "h": {"v": 21.14, "c": "photo", "src": "M5F", "tol": 0.1, "how": "crown of the top"},
+    "top_dia": {"v": 9.72, "c": "photo", "src": "M4", "tol": 0.15, "how": "domed end face"}
+   },
+   "dims": {
+    "underside_above_panel": {"v": 0.74, "c": "photo", "src": "M5F", "tol": 0.05, "how": "gap over the nut"},
+    "step_h": {"v": 5.45, "c": "photo", "src": "M5F", "tol": 0.05, "how": "edge between skirt and cone"},
+    "step_dia_below": {"v": 13.49, "c": "photo", "src": "M5F", "tol": 0.1, "how": "above the skirt edge"},
+    "step_dia_above": {"v": 12.93, "c": "photo", "src": "M5F", "tol": 0.1, "how": "start of the cone"},
+    "rib_count": {"v": 7.0, "c": "photo", "src": "M4", "tol": 0, "how": "seen from above, 45 degree steps; the pointer takes the eighth place"},
+    "rib_w": {"v": 0.95, "c": "photo", "src": "M4", "tol": 0.1, "how": "from above"},
+    "rib_h0": {"v": 12.0, "c": "photo", "src": "M5F", "tol": 0.3, "how": "ribs start here"},
+    "pointer_w": {"v": 1.05, "c": "photo", "src": "M4", "tol": 0.05, "how": "white line"},
+    "pointer_from_centre": {"v": 0.8, "c": "photo", "src": "M4", "tol": 0.15, "how": "inner end"},
+    "pointer_down_to": {"v": 5.43, "c": "photo", "src": "M5F", "tol": 0.1, "how": "ends on the step"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [
+       [0, 0.745], [6.99, 0.745], [6.97, 1.04], [6.93, 1.84], [6.89, 2.44], [6.86, 3.04], [6.84, 3.64], [6.81, 4.24], [6.77, 4.84], [6.743, 5.345], [6.719, 5.445],
+       [6.627, 5.545], [6.518, 5.645], [6.465, 5.745], [6.45, 6.05], [6.39, 6.65], [6.32, 7.25], [6.27, 7.85], [6.21, 8.45], [6.15, 9.05], [6.08, 9.65], [6.02, 10.26],
+       [5.97, 10.86], [5.9, 11.46], [5.0, 20.2], [4.86, 20.68], [4.36, 20.78], [3.76, 20.88], [3.03, 20.98], [2.17, 21.08], [0, 21.14]
+      ],
+      "colour": "#161616"
+     },
+     {
+      "pts": [[4.6, 11.2], [5.9, 11.46], [5.885, 12.06], [5.885, 19.78], [5.84, 19.98], [5.76, 20.18], [5.61, 20.38], [5.36, 20.58], [5.05, 20.68], [4.4, 20.5]],
+      "d": 0.95,
+      "turn": 0,
+      "round": 0.3,
+      "colour": "#161616"
+     },
+     {
+      "pts": [[4.6, 11.2], [5.9, 11.46], [5.885, 12.06], [5.885, 19.78], [5.84, 19.98], [5.76, 20.18], [5.61, 20.38], [5.36, 20.58], [5.05, 20.68], [4.4, 20.5]],
+      "d": 0.95,
+      "turn": 45,
+      "round": 0.3,
+      "colour": "#161616"
+     },
+     {
+      "pts": [[4.6, 11.2], [5.9, 11.46], [5.885, 12.06], [5.885, 19.78], [5.84, 19.98], [5.76, 20.18], [5.61, 20.38], [5.36, 20.58], [5.05, 20.68], [4.4, 20.5]],
+      "d": 0.95,
+      "turn": 90,
+      "round": 0.3,
+      "colour": "#161616"
+     },
+     {
+      "pts": [[4.6, 11.2], [5.9, 11.46], [5.885, 12.06], [5.885, 19.78], [5.84, 19.98], [5.76, 20.18], [5.61, 20.38], [5.36, 20.58], [5.05, 20.68], [4.4, 20.5]],
+      "d": 0.95,
+      "turn": 135,
+      "round": 0.3,
+      "colour": "#161616"
+     },
+     {
+      "pts": [[4.6, 11.2], [5.9, 11.46], [5.885, 12.06], [5.885, 19.78], [5.84, 19.98], [5.76, 20.18], [5.61, 20.38], [5.36, 20.58], [5.05, 20.68], [4.4, 20.5]],
+      "d": 0.95,
+      "turn": 180,
+      "round": 0.3,
+      "colour": "#161616"
+     },
+     {
+      "pts": [[4.6, 11.2], [5.9, 11.46], [5.885, 12.06], [5.885, 19.78], [5.84, 19.98], [5.76, 20.18], [5.61, 20.38], [5.36, 20.58], [5.05, 20.68], [4.4, 20.5]],
+      "d": 0.95,
+      "turn": 225,
+      "round": 0.3,
+      "colour": "#161616"
+     },
+     {
+      "pts": [[4.6, 11.2], [5.9, 11.46], [5.885, 12.06], [5.885, 19.78], [5.84, 19.98], [5.76, 20.18], [5.61, 20.38], [5.36, 20.58], [5.05, 20.68], [4.4, 20.5]],
+      "d": 0.95,
+      "turn": 315,
+      "round": 0.3,
+      "colour": "#161616"
+     },
+     {
+      "pts": [
+       [5.6, 5.5], [6.687, 5.545], [6.578, 5.645], [6.525, 5.745], [6.51, 6.05], [6.45, 6.65], [6.38, 7.25], [6.33, 7.85], [6.27, 8.45], [6.21, 9.05], [6.14, 9.65],
+       [6.08, 10.26], [6.03, 10.86], [5.96, 11.46], [5.945, 12.06], [5.945, 19.78], [5.88, 20.03], [5.8, 20.23], [5.65, 20.43], [5.4, 20.63], [5.09, 20.73], [4.36, 20.84],
+       [3.76, 20.94], [3.03, 21.04], [2.17, 21.14], [0.8, 21.19], [0.8, 20.9], [4.0, 20.6], [5.0, 19.8], [5.4, 12]
+      ],
+      "d": 1.05,
+      "turn": -90,
+      "colour": "#f2f2f2"
+     }
+    ],
+    "rz_note": "turned outline of the body; the ribs stand 0 mm out at 11.5 and 0.9 mm at the top",
+    "c": "photo",
+    "src": "M5F",
+    "tol": 0.1,
+    "base": "top face"
+   },
+   "look": {"type": "knob", "style": "knob_pointer ribbed", "cap_color": "#161616", "body_color": "#141414", "ribs": 8},
+   "material": "black plastic",
+   "colour": "#161616",
+   "finish": "satin, a little soft; end face slightly domed",
+   "detail": [
+    "Wide plain skirt up to 5.45 mm, a step, then a slim cone; seven soft ribs run along the upper half.",
+    "White pointer line over the end face, down the side to the step."
+   ],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "range_deg": {"v": 300.0, "c": "est", "src": null, "tol": 10, "how": "the end marks stand at about 145 degrees on both sides, the usual potentiometer turns 300"}
+   },
+   "mount": "push fit on the potentiometer shaft",
+   "references": [
+    {
+     "source": "M5F",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "side view, four knobs across",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "from above: ribs and pointer",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_PP.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "VIDEO",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/news/previews/rmx-10_bt_introduction_video.jpg",
+     "shows": "real knobs",
+     "found_on": "https://www.reloop.com/news/new-video-rmx-10-bt-introduction-435-article"
+    }
+   ],
+   "build": ["Turn the outline.", "Add seven soft ribs 0.95 mm wide at 45 degree steps.", "Add the white pointer as an inlaid line.", "Set it 0.75 mm above the panel."],
+   "used_for": [
+    "mixer.mic_volume",
+    "mixer.cue_volume",
+    "mixer.cue_mix",
+    "mixer.master_volume",
+    "mixer.gain_1",
+    "mixer.eq_high_1",
+    "mixer.eq_mid_1",
+    "mixer.eq_low_1",
+    "mixer.gain_2",
+    "mixer.eq_high_2",
+    "mixer.eq_mid_2",
+    "mixer.eq_low_2"
+   ]
+  },
+  {
+   "id": "pot_nut",
+   "name": "Nut under a knob",
+   "kind": "other",
+   "count": 12,
+   "size": {
+    "dia": {"v": 9.0, "c": "photo", "src": "M5F", "tol": 0.15, "how": "bright strip between knob and panel"},
+    "h": {"v": 0.74, "c": "photo", "src": "M5F", "tol": 0.05, "how": "fills the gap"}
+   },
+   "dims": {"opening_dia": {"v": 7.2, "c": "est", "src": null, "tol": 0.5, "how": "hole for the usual M7 bushing; hidden"}},
+   "profile": {"kind": "solids", "solids": [{"cyl": [9.0, 0.73], "bevel": 0.1, "colour": "#c4c4c2", "metal": true}], "base": "top face", "c": "photo", "src": "M5F", "tol": 0.1},
+   "look": {"type": "nut"},
+   "material": "nickel-plated steel",
+   "colour": "#c4c4c2",
+   "finish": "bright metal",
+   "references": [
+    {
+     "source": "M5F",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "bright strip under each knob",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "M5R",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "the same from behind",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_FR.jpg",
+     "shows": "bright rim under the front knobs",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_BA.jpg",
+     "shows": "bright rim under the rear knobs",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Flat ring or nut; only its edge shows."],
+   "unknown": ["round washer or hexagon nut"],
+   "used_for": [
+    "nut_mic_volume",
+    "nut_cue_volume",
+    "nut_cue_mix",
+    "nut_master_volume",
+    "nut_gain_1",
+    "nut_eq_high_1",
+    "nut_eq_mid_1",
+    "nut_eq_low_1",
+    "nut_gain_2",
+    "nut_eq_high_2",
+    "nut_eq_mid_2",
+    "nut_eq_low_2"
+   ]
+  },
+  {
+   "id": "fader_cap",
+   "name": "Fader cap",
+   "kind": "fader_cap",
+   "count": 3,
+   "size": {
+    "cap": {
+     "w": {"v": 19.96, "c": "photo", "src": "M5F", "tol": 0.1, "how": "lower edge, long side"},
+     "d": {"v": 9.82, "c": "photo", "src": "M5F", "tol": 0.1, "how": "lower edge, narrow side, read on the crossfader"},
+     "h": {"v": 17.07, "c": "photo", "src": "M5F", "tol": 0.1, "how": "top of a channel cap over the panel; the crossfader cap ends at 16.38"},
+     "color": "#141414",
+     "finish": "satin",
+     "line": true,
+     "line_color": "#f2f2f2"
+    }
+   },
+   "dims": {
+    "cap_height": {"v": 15.35, "c": "photo", "src": "M5F", "tol": 0.08, "how": "the cap alone"},
+    "channel_underside_above_panel": {"v": 1.73, "c": "photo", "src": "M5F", "tol": 0.06, "how": "gap below the cap"},
+    "crossfader_underside_above_panel": {"v": 1.03, "c": "photo", "src": "M5F", "tol": 0.06, "how": "gap below the cap"},
+    "waist_d": {"v": 6.2, "c": "photo", "src": "M5F", "tol": 0.1, "how": "narrow side near the top"},
+    "top_dish": {"v": 0.39, "c": "photo", "src": "M5F", "tol": 0.05, "how": "the top is hollow along its length"},
+    "top_corner_r": {"v": 1.0, "c": "photo", "src": "M5F", "tol": 0.2, "how": "ends of the top, from the side"},
+    "line_w": {"v": 0.99, "c": "photo", "src": "M5F", "tol": 0.05, "how": "white line"},
+    "edge_r": {"v": 0.9, "c": "photo", "src": "M4+AB2+PP", "tol": 0.25, "how": "upright edges and top edges, seen from above and at an angle"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "pts": [
+       [-9.98, 0], [-9.92, 2.106], [-9.86, 3.306], [-9.79, 5.716], [-9.69, 8.116], [-9.62, 10.526], [-9.53, 12.926], [-9.49, 14.136], [-9.4, 14.65], [-9.15, 15.02],
+       [-8.9, 15.22], [-8.62, 15.336], [-8.3, 15.336], [-5.9, 15.151], [-3.5, 15.016], [0, 14.951], [0, 14.951], [3.5, 15.016], [5.9, 15.151], [8.3, 15.336], [8.62, 15.336],
+       [8.9, 15.22], [9.15, 15.02], [9.4, 14.65], [9.49, 14.136], [9.53, 12.926], [9.62, 10.526], [9.69, 8.116], [9.79, 5.716], [9.86, 3.306], [9.92, 2.106], [9.98, 0]
+      ],
+      "d": 12,
+      "within": {
+       "pts": [
+        [-4.91, 0], [-4.7, 0.905], [-4.49, 1.705], [-4.32, 2.505], [-4.15, 3.305], [-3.97, 4.105], [-3.85, 4.915], [-3.71, 5.715], [-3.6, 6.515], [-3.5, 7.315],
+        [-3.38, 8.115], [-3.33, 8.915], [-3.25, 9.725], [-3.21, 10.525], [-3.17, 11.325], [-3.13, 12.125], [-3.12, 13.725], [-3.1, 14.535], [-2.9, 14.95], [-2.6, 15.2],
+        [-2.26, 15.345], [2.26, 15.345], [2.6, 15.2], [2.9, 14.95], [3.1, 14.535], [3.12, 13.725], [3.13, 12.125], [3.17, 11.325], [3.21, 10.525], [3.25, 9.725],
+        [3.33, 8.915], [3.38, 8.115], [3.5, 7.315], [3.6, 6.515], [3.71, 5.715], [3.85, 4.915], [3.97, 4.105], [4.15, 3.305], [4.32, 2.505], [4.49, 1.705], [4.7, 0.905],
+        [4.91, 0]
+       ],
+       "d": 30,
+       "turn": 90
+      },
+      "round": 0.8,
+      "colour": "#141414"
+     },
+     {
+      "pts": [
+       [-10.03, 0], [-9.97, 2.156], [-9.91, 3.356], [-9.84, 5.766], [-9.74, 8.166], [-9.67, 10.576], [-9.58, 12.976], [-9.54, 14.186], [-9.45, 14.7], [-9.2, 15.07],
+       [-8.95, 15.27], [-8.67, 15.386], [-8.35, 15.386], [-5.95, 15.201], [-3.55, 15.066], [-0.05, 15.001], [0.05, 15.001], [3.55, 15.066], [5.95, 15.201], [8.35, 15.386],
+       [8.67, 15.386], [8.95, 15.27], [9.2, 15.07], [9.45, 14.7], [9.54, 14.186], [9.58, 12.976], [9.67, 10.576], [9.74, 8.166], [9.84, 5.766], [9.91, 3.356], [9.97, 2.156],
+       [10.03, 0]
+      ],
+      "d": 0.99,
+      "colour": "#f2f2f2"
+     }
+    ],
+    "base": "lower edge of the cap",
+    "c": "photo",
+    "src": "M5F",
+    "tol": 0.1
+   },
+   "look": {"type": "channel_fader"},
+   "material": "black plastic",
+   "colour": "#141414",
+   "finish": "satin",
+   "detail": [
+    "The two long sides sweep in from 9.8 to 6.3 mm, so a finger finds the hollow; the short ends lean in only 0.5 mm.",
+    "White line 1 mm wide along the top and down both short ends.",
+    "The same cap on both channel faders and, turned 90 degrees, on the crossfader."
+   ],
+   "motion": {"kind": "slide", "travel_mm": {"v": 45.0, "c": "pub", "src": "M12", "how": "published for the crossfader; the channel scales are 44.0 mm long"}},
+   "references": [
+    {
+     "source": "M5F",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "long side (channels) and narrow side (crossfader)",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "three caps at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_PP.jpg",
+     "shows": "three caps at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Body that both outlines share (long side and narrow side).", "White line as a 0.99 mm inlay.", "Stem below it."],
+   "used_for": ["fader_cap_1", "fader_cap_2", "crossfader_cap"]
+  },
+  {
+   "id": "fader_stem",
+   "name": "Fader stem",
+   "kind": "lever",
+   "count": 3,
+   "size": {
+    "w": {"v": 1.19, "c": "photo", "src": "M5F", "tol": 0.08, "how": "blade seen from its edge"},
+    "d": {"v": 3.97, "c": "photo", "src": "M5F", "tol": 0.08, "how": "blade seen flat, under the crossfader cap"},
+    "h": {"v": 5.6, "c": "est", "src": null, "tol": 2, "how": "only the part between panel and cap shows"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"box": [1.19, 3.97, 5.6], "colour": "#8d8d8b", "metal": true}],
+    "base": "4 mm below the cap edge",
+    "c": "photo",
+    "src": "M5F",
+    "tol": 0.1
+   },
+   "look": {"type": "lever"},
+   "material": "steel",
+   "colour": "#8d8d8b",
+   "finish": "bare metal",
+   "references": [
+    {
+     "source": "M5F",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "blade under the three caps",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "M5R",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "the same from behind",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB1.jpg",
+     "shows": "blade between the panel and the cap of channel 1",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "light patch in the slot under the cap of channel 1",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Flat blade through the slot into the cap."],
+   "used_for": ["fader_stem_1", "fader_stem_2", "crossfader_stem"]
+  },
+  {
+   "id": "fader_body",
+   "name": "Channel fader under its slot",
+   "kind": "fader_slot",
+   "count": 2,
+   "size": {
+    "w": {"v": 12.0, "c": "est", "src": null, "tol": 4, "how": "hidden under the plate"},
+    "d": {"v": 62.0, "c": "est", "src": null, "tol": 6, "how": "hidden under the plate"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "hidden thickness"}
+   },
+   "dims": {
+    "floor_below_top_face": {"v": 2.0, "c": "photo", "src": "AB2", "tol": 0.4, "how": "far end wall of the slot"},
+    "opening_w": {"v": 2.97, "c": "photo", "src": "M4", "tol": 0.08, "how": "slot in the cover between the walls, x 49.50 to 52.47; the broken edge makes it 3.27 at the surface"},
+    "opening_d": {"v": 52.0, "c": "photo", "src": "M4", "tol": 0.06, "how": "slot in the cover between the walls, y 150.00 to 202.00"},
+    "opening_corner_r": {"v": 1.48, "c": "photo", "src": "M4", "tol": 0.1, "how": "round ends"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [12, 62, 1], "at": [0, 0, -3.0], "colour": "#1b1b1b"}], "base": "top face", "c": "photo", "src": "AB2", "tol": 0.4},
+   "look": {"type": "fader"},
+   "material": "black plastic or felt strip (est)",
+   "colour": "#1b1b1b",
+   "finish": "matt; a dark grey floor shows through the slot",
+   "references": [
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "slot with round ends",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_PP.jpg",
+     "shows": "slot at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "floor and end wall of the slot",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Cut the slot 2.97 x 52.0 with round ends and break its edge by 0.15.", "Close it with a dark grey floor 2.0 mm below the top face."],
+   "unknown": ["maker and size of the fader"],
+   "used_for": ["fader_body_1", "fader_body_2"]
+  },
+  {
+   "id": "key_pairing",
+   "name": "Lit Bluetooth pairing key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.49, "c": "photo", "src": "M5F", "tol": 0.08, "how": "side view"},
+    "d": {"v": 8.5, "c": "photo", "src": "AB2+PP+AB1", "tol": 0.15, "how": "outline laid over three pictures"},
+    "h": {"v": 2.02, "c": "photo", "src": "M5F+AB2+PP+AB1", "tol": 0.06, "how": "side view, checked on three pictures"},
+    "corner_r": {"v": 1.5, "c": "photo", "src": "M4+AB2", "tol": 0.15, "how": "corner of the upper edge"}
+   },
+   "dims": {
+    "opening_w": {"v": 9.19, "c": "photo", "src": "M4", "tol": 0.1, "how": "x 26.40 to 35.59"},
+    "opening_d": {"v": 9.28, "c": "photo", "src": "M4", "tol": 0.1, "how": "y 36.80 to 46.08"},
+    "opening_corner_r": {"v": 1.9, "c": "photo", "src": "M4", "tol": 0.2, "how": "outer edge of the light"},
+    "top_edge_r": {"v": 0.5, "c": "photo", "src": "M5F", "tol": 0.1, "how": "side view"},
+    "label_w": {"v": 7.57, "c": "photo", "src": "M4", "tol": 0.06, "how": "dark print on the key"},
+    "label_d": {"v": 7.63, "c": "photo", "src": "M4", "tol": 0.06, "how": "dark print on the key"},
+    "label_corner_r": {"v": 1.4, "c": "photo", "src": "M4", "tol": 0.1, "how": "dark print on the key"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, -1.5], [0, 1.55], [0.07, 1.78], [0.2, 1.94], [0.44, 2.02]], "w": 8.49, "d": 8.5, "r": 1.5, "colour": "#9ad6ec", "glow": 0.55},
+     {"box": [7.57, 7.58, 0.012], "r": 1.4, "at": [0, 0, 2.02], "colour": "#2a2a2a"}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "M5F+M4",
+    "tol": 0.1
+   },
+   "look": {"type": "button", "style": "framed", "cap_color": "#2a2a2a", "hole": {"w": 9.19, "d": 9.28}},
+   "material": "clear plastic with a dark printed top",
+   "colour": "#9ad6ec sides, #2a2a2a top",
+   "finish": "satin sides, matt print",
+   "detail": [
+    "Steady light when a player is connected, blinks while it looks for one, off after 30 minutes without (manual).",
+    "On the maker renders the light is pale blue; on the real photo it is a deeper blue."
+   ],
+   "light": {"colour": "#8fd0ea", "where": "the clear body glows at its edge and sides; the letters PAIRING are clear in the dark print"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "tact switch under the key"}},
+   "references": [
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "lit side of the key",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_PP.jpg",
+     "shows": "lit side of the key",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "VIDEO",
+     "url": "https://www.reloop.com/media/wysiwyg/reloop/news/previews/rmx-10_bt_introduction_video.jpg",
+     "shows": "real light",
+     "found_on": "https://www.reloop.com/news/new-video-rmx-10-bt-introduction-435-article"
+    }
+   ],
+   "build": ["Rounded box, light material, edge radius 0.5.", "Dark print 7.6 x 7.6 mm on the top with the word left open."],
+   "used_for": ["mixer.pairing"]
+  },
+  {
+   "id": "selector_lever",
+   "name": "Input selector lever",
+   "kind": "lever",
+   "count": 2,
+   "size": {"dia": {"v": 6.95, "c": "photo", "src": "M5F", "tol": 0.1, "how": "round foot"}, "h": {"v": 18.03, "c": "photo", "src": "M5F", "tol": 0.1, "how": "tip"}},
+   "dims": {
+    "blade_w": {"v": 1.91, "c": "photo", "src": "M4", "tol": 0.06, "how": "thickness of the flat end"},
+    "blade_d": {"v": 5.78, "c": "photo", "src": "M4", "tol": 0.15, "how": "width of the flat end, y 17.74 to 23.52"},
+    "round_up_to": {"v": 7.43, "c": "photo", "src": "M5F", "tol": 0.1, "how": "end of the round part"},
+    "round_dia_top": {"v": 6.77, "c": "photo", "src": "M5F", "tol": 0.1, "how": "at 7.43 mm"},
+    "blade_from": {"v": 11.84, "c": "photo", "src": "M5F", "tol": 0.1, "how": "the hollows end here"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [[0, -1.3], [3.5, -1.3], [3.475, 0], [3.385, 7.43], [3.12, 12.5], [2.96, 15.8], [2.88, 16.7], [2.6, 17.35], [1.9, 17.8], [1.0, 18.0], [0, 18.03]],
+      "within": {
+       "pts": [
+        [-3.6, -2], [-3.6, 7.2], [-3.38, 7.43], [-3.07, 7.83], [-2.61, 8.24], [-2.1, 8.84], [-1.73, 9.44], [-1.34, 10.04], [-1.15, 10.64], [-1.02, 11.24], [-0.955, 11.84],
+        [-0.955, 18.2], [0.955, 18.2], [0.955, 11.84], [1.02, 11.24], [1.15, 10.64], [1.34, 10.04], [1.73, 9.44], [2.1, 8.84], [2.61, 8.24], [3.07, 7.83], [3.38, 7.43],
+        [3.6, 7.2], [3.6, -2]
+       ],
+       "d": 10
+      },
+      "round": 0.12,
+      "colour": "#a3a3a5",
+      "metal": true
+     }
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "M5F+M4",
+    "tol": 0.12
+   },
+   "look": {"type": "switch", "style": "lever_3way", "positions": 3, "body_color": "#a3a3a5"},
+   "material": "metal, nickel or chrome plated",
+   "colour": "#a3a3a5",
+   "finish": "polished; mirrors the dark room (reads #101010 to #444444 from above) and shines white in the hollows",
+   "detail": ["Round stub that is hollowed on the left and right into a flat paddle.", "The tip is slightly round from the side."],
+   "motion": {
+    "kind": "tilt left and right",
+    "positions": ["PHONO", "CD", "BT"],
+    "throw_deg": {"v": 15.0, "c": "est", "src": null, "tol": 6, "how": "the pictures only show the middle position"}
+   },
+   "references": [
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "M5F",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "front view: hollows and blade",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB1.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Turn the stub.", "Keep only what the front outline also covers.", "Round the edges 0.1."],
+   "unknown": ["tilt angle", "whether the curved floor moves with the lever"],
+   "used_for": ["mixer.input_1", "mixer.input_2"]
+  },
+  {
+   "id": "selector_bed",
+   "name": "Curved floor round the selector lever",
+   "kind": "panel",
+   "count": 2,
+   "size": {
+    "w": {"v": 18.6, "c": "est", "src": null, "tol": 0.6, "how": "a little larger than its opening"},
+    "d": {"v": 9.4, "c": "est", "src": null, "tol": 0.6, "how": "a little larger than its opening"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.6, "how": "hidden thickness"}
+   },
+   "dims": {
+    "opening_w": {"v": 17.43, "c": "photo", "src": "M4", "tol": 0.06, "how": "between the walls, x 62.25 to 79.67"},
+    "opening_d": {"v": 7.95, "c": "photo", "src": "M4", "tol": 0.08, "how": "between the walls, y 16.70 to 24.65; 8.3 at the surface over the broken edge"},
+    "opening_corner_r": {"v": 3.97, "c": "photo", "src": "M4", "tol": 0.06, "how": "full round ends"},
+    "below_top_face": {"v": 1.3, "c": "photo", "src": "AB1+AB2", "tol": 0.3, "how": "far wall of the opening beside the lever"},
+    "crescent_w": {"v": 0.9, "c": "photo", "src": "M4", "tol": 0.1, "how": "dark gap at both ends"},
+    "crescent_len": {"v": 2.1, "c": "photo", "src": "M4", "tol": 0.15, "how": "dark gap at both ends"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "xy": [
+       [4.61, -4.7], [5.525, -4.61], [6.405, -4.343], [7.216, -3.91], [7.926, -3.326], [8.51, -2.616], [8.943, -1.805], [9.21, -0.925], [9.3, -0.01], [9.3, 0.01],
+       [9.21, 0.925], [8.943, 1.805], [8.51, 2.616], [7.926, 3.326], [7.216, 3.91], [6.405, 4.343], [5.525, 4.61], [4.61, 4.7], [-4.61, 4.7], [-5.525, 4.61], [-6.405, 4.343],
+       [-7.216, 3.91], [-7.926, 3.326], [-8.51, 2.616], [-8.943, 1.805], [-9.21, 0.925], [-9.3, 0.01], [-9.3, -0.01], [-9.21, -0.925], [-8.943, -1.805], [-8.51, -2.616],
+       [-7.926, -3.326], [-7.216, -3.91], [-6.405, -4.343], [-5.525, -4.61], [-4.61, -4.7]
+      ],
+      "h": 1.6,
+      "at": [0, 0, -2.9],
+      "colour": "#262626"
+     },
+     {"cyl": [2.1, 6], "at": [-8.87, 0, -5], "cut": true},
+     {"cyl": [2.1, 6], "at": [8.87, 0, -5], "cut": true}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "AB1+M4",
+    "tol": 0.3
+   },
+   "look": {"type": "plate"},
+   "material": "black plastic (est)",
+   "colour": "#282828",
+   "finish": "satin; the shading shows a shallow curve",
+   "detail": ["A small dark half moon shows at both ends of the opening."],
+   "references": [
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "from above, with the two half moons",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB1.jpg",
+     "shows": "far wall and floor of the opening",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Shallow dished plate 1.3 mm below the top face.", "Cut a half moon at both ends."],
+   "unknown": ["exact curve"],
+   "used_for": ["selector_bed_1", "selector_bed_2"]
+  },
+  {
+   "id": "cue_slider",
+   "name": "Cue select slide switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 3.6, "c": "photo", "src": "M4", "tol": 0.08, "how": "grip, x 28.08 to 31.68"},
+    "d": {"v": 3.95, "c": "photo", "src": "M4", "tol": 0.08, "how": "y 143.00 to 146.95"},
+    "h": {"v": 2.22, "c": "photo", "src": "M5F+AB2+PP", "tol": 0.1, "how": "side view, checked on two pictures"}
+   },
+   "dims": {
+    "stripe_w": {"v": 0.76, "c": "photo", "src": "M4", "tol": 0.06, "how": "white line, x 29.52 to 30.28"},
+    "stripe_groove": {"v": 0.2, "c": "photo", "src": "M5F", "tol": 0.08, "how": "notch in the side view"},
+    "foot_w": {"v": 1.3, "c": "photo", "src": "M4", "tol": 0.1, "how": "lower step beside the grip, to x 32.98"},
+    "foot_h": {"v": -0.3, "c": "est", "src": null, "tol": 0.5, "how": "reads level with or just below the panel"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [3.6, 3.95, 3.52], "r": 0.15, "bevel": 0.12, "at": [0, 0, -1.3], "colour": "#1f1f1f"},
+     {"box": [0.76, 6, 2], "at": [0.02, 0, 2.02], "cut": true},
+     {"box": [0.76, 3.93, 0.06], "at": [0.02, 0, 2.02], "colour": "#e2e2e2"},
+     {"box": [1.3, 3.95, 1.0], "at": [2.45, 0, -1.3], "colour": "#1c1c1c"}
+    ],
+    "base": "top face",
+    "c": "photo",
+    "src": "M4+M5F",
+    "tol": 0.1
+   },
+   "look": {"type": "switch", "style": "slide_2way", "positions": 2, "body_color": "#1f1f1f"},
+   "material": "black plastic",
+   "colour": "#1f1f1f",
+   "finish": "satin, white line across the grip",
+   "motion": {
+    "kind": "slide left and right",
+    "positions": ["CH1", "CH2"],
+    "travel_mm": {"v": 3.0, "c": "est", "src": null, "tol": 1, "how": "the grip has 3.2 mm of room to the right"}
+   },
+   "references": [
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "from above, stands at CH1",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_PP.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB1.jpg",
+     "shows": "from behind",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Block with a white line in a 0.2 mm groove.", "Lower step to its right."],
+   "used_for": ["mixer.cue_select"]
+  },
+  {
+   "id": "cue_bed",
+   "name": "Floor under the cue switch",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 9.4, "c": "est", "src": null, "tol": 1, "how": "hidden edge"},
+    "d": {"v": 6.2, "c": "est", "src": null, "tol": 1, "how": "hidden edge"},
+    "h": {"v": 1.0, "c": "est", "src": null, "tol": 0.5, "how": "hidden thickness"}
+   },
+   "dims": {
+    "opening_w": {"v": 7.52, "c": "photo", "src": "M4", "tol": 0.08, "how": "between the walls, x 27.25 to 34.77; 7.9 at the surface over the broken edge"},
+    "opening_d": {"v": 4.66, "c": "photo", "src": "M4", "tol": 0.08, "how": "between the walls, y 142.65 to 147.31"},
+    "opening_corner_r": {"v": 0.2, "c": "photo", "src": "M4", "tol": 0.1, "how": "nearly square"},
+    "below_top_face": {"v": 1.3, "c": "photo", "src": "AB2", "tol": 0.4, "how": "far wall of the opening"}
+   },
+   "profile": {"kind": "solids", "solids": [{"box": [9.4, 6.2, 1.0], "at": [0, 0, -2.3], "colour": "#161616"}], "base": "top face", "c": "photo", "src": "AB2", "tol": 0.4},
+   "look": {"type": "plate"},
+   "material": "black plastic",
+   "colour": "#161616",
+   "finish": "satin",
+   "references": [
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "opening from above",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "floor and far wall",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_PP.jpg",
+     "shows": "far wall",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Flat dark floor 1.3 mm below the top face."],
+   "used_for": ["cue_bed"]
+  },
+  {
+   "id": "led_red",
+   "name": "Level LED, red",
+   "kind": "led",
+   "count": 4,
+   "size": {
+    "dia": {"v": 2.9, "c": "photo", "src": "M4+AB2+PP+AB1", "tol": 0.1, "how": "lens"},
+    "h": {"v": 0.75, "c": "photo", "src": "M5F+AB2+PP+AB1", "tol": 0.1, "how": "crown over the panel"}
+   },
+   "dims": {
+    "opening_dia": {"v": 3.5, "c": "photo", "src": "M4", "tol": 0.08, "how": "lit hole round the lens"},
+    "lens_curve_r": {"v": 1.78, "c": "photo", "src": "AB2+PP", "tol": 0.2, "how": "from width and height"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -1.5], [1.45, -1.5], [1.45, 0], [1.4, 0.2], [1.27, 0.38], [1.05, 0.53], [0.75, 0.65], [0.4, 0.73], [0, 0.75]], "colour": "#ef3f57", "glow": 0.7}],
+    "base": "top face",
+    "c": "photo",
+    "src": "M4+M5F",
+    "tol": 0.1
+   },
+   "look": {"type": "led", "cap_color": "#ef3f57"},
+   "material": "clear coloured plastic",
+   "colour": "#ef3f57",
+   "finish": "glossy dome",
+   "light": {"colour": "#ff4a60", "where": "whole lens; the rim of the hole takes the colour"},
+   "references": [
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "twelve LEDs in two columns",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_TP.jpg",
+     "shows": "colours",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "domes at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_PP.jpg",
+     "shows": "domes at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Round 3 mm LED, only its crown stands out of a 3.5 mm hole."],
+   "standard_part": "led_3mm",
+   "used_for": ["led_l_1", "led_l_2", "led_r_1", "led_r_2"]
+  },
+  {
+   "id": "led_yellow",
+   "name": "Level LED, yellow",
+   "kind": "led",
+   "count": 2,
+   "size": {
+    "dia": {"v": 2.9, "c": "photo", "src": "M4+AB2+PP+AB1", "tol": 0.1, "how": "lens"},
+    "h": {"v": 0.75, "c": "photo", "src": "M5F+AB2+PP+AB1", "tol": 0.1, "how": "crown over the panel"}
+   },
+   "dims": {
+    "opening_dia": {"v": 3.5, "c": "photo", "src": "M4", "tol": 0.08, "how": "lit hole round the lens"},
+    "lens_curve_r": {"v": 1.78, "c": "photo", "src": "AB2+PP", "tol": 0.2, "how": "from width and height"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -1.5], [1.45, -1.5], [1.45, 0], [1.4, 0.2], [1.27, 0.38], [1.05, 0.53], [0.75, 0.65], [0.4, 0.73], [0, 0.75]], "colour": "#f7ee55", "glow": 0.7}],
+    "base": "top face",
+    "c": "photo",
+    "src": "M4+M5F",
+    "tol": 0.1
+   },
+   "look": {"type": "led", "cap_color": "#f7ee55"},
+   "material": "clear coloured plastic",
+   "colour": "#f7ee55",
+   "finish": "glossy dome",
+   "light": {"colour": "#fff25a", "where": "whole lens; the rim of the hole takes the colour"},
+   "references": [
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "twelve LEDs in two columns",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_TP.jpg",
+     "shows": "colours",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "domes at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_PP.jpg",
+     "shows": "domes at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Round 3 mm LED, only its crown stands out of a 3.5 mm hole."],
+   "standard_part": "led_3mm",
+   "used_for": ["led_l_3", "led_r_3"]
+  },
+  {
+   "id": "led_green",
+   "name": "Level LED, green",
+   "kind": "led",
+   "count": 6,
+   "size": {
+    "dia": {"v": 2.9, "c": "photo", "src": "M4+AB2+PP+AB1", "tol": 0.1, "how": "lens"},
+    "h": {"v": 0.75, "c": "photo", "src": "M5F+AB2+PP+AB1", "tol": 0.1, "how": "crown over the panel"}
+   },
+   "dims": {
+    "opening_dia": {"v": 3.5, "c": "photo", "src": "M4", "tol": 0.08, "how": "lit hole round the lens"},
+    "lens_curve_r": {"v": 1.78, "c": "photo", "src": "AB2+PP", "tol": 0.2, "how": "from width and height"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [{"rz": [[0, -1.5], [1.45, -1.5], [1.45, 0], [1.4, 0.2], [1.27, 0.38], [1.05, 0.53], [0.75, 0.65], [0.4, 0.73], [0, 0.75]], "colour": "#77bf4e", "glow": 0.7}],
+    "base": "top face",
+    "c": "photo",
+    "src": "M4+M5F",
+    "tol": 0.1
+   },
+   "look": {"type": "led", "cap_color": "#77bf4e"},
+   "material": "clear coloured plastic",
+   "colour": "#77bf4e",
+   "finish": "glossy dome",
+   "light": {"colour": "#7fdc4e", "where": "whole lens; the rim of the hole takes the colour"},
+   "references": [
+    {
+     "source": "M4",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "twelve LEDs in two columns",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 4
+    },
+    {
+     "source": "TP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_TP.jpg",
+     "shows": "colours",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "domes at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_PP.jpg",
+     "shows": "domes at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Round 3 mm LED, only its crown stands out of a 3.5 mm hole."],
+   "standard_part": "led_3mm",
+   "used_for": ["led_l_4", "led_l_5", "led_l_6", "led_r_4", "led_r_5", "led_r_6"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack socket, front",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 17.85, "c": "photo", "src": "M5F", "tol": 0.06, "how": "round flange"},
+    "protrude": {"v": 7.0, "c": "photo", "src": "AB2+PP+FR", "tol": 0.1, "how": "front end of the bush"}
+   },
+   "dims": {
+    "flange_h": {"v": 1.0, "c": "photo", "src": "AB2+PP+FR", "tol": 0.1, "how": "round flange"},
+    "nut_across_flats": {"v": 15.25, "c": "photo", "src": "M5F", "tol": 0.06, "how": "flats lie at the top and bottom"},
+    "nut_front": {"v": 3.4, "c": "photo", "src": "AB2+PP+FR", "tol": 0.1, "how": "front face of the nut"},
+    "bush_dia": {"v": 10.7, "c": "photo", "src": "M5F", "tol": 0.1, "how": "round nose"},
+    "nose_edge_dia": {"v": 9.9, "c": "photo", "src": "M5F", "tol": 0.1, "how": "front face inside the edge radius"},
+    "hole_dia": {"v": 6.2, "c": "photo", "src": "M5F", "tol": 0.1, "how": "opening"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"rz": [[0, 0], [8.925, 0], [8.925, 0.9], [8.8, 1.0], [0, 1.0]], "colour": "#1d1d1d"},
+     {
+      "xy": [[8.805, 0.0], [4.402, 7.625], [-4.402, 7.625], [-8.805, 0.0], [-4.402, -7.625], [4.402, -7.625]],
+      "h": 2.4,
+      "at": [0, 0, 1.0],
+      "round": 0.18,
+      "colour": "#1d1d1d"
+     },
+     {
+      "rz": [[0, 3.4], [5.35, 3.4], [5.35, 3.6], [5.2, 3.65], [5.2, 3.8], [5.35, 3.9], [5.35, 6.5], [5.2, 6.75], [4.95, 7.0], [3.45, 7.0], [3.1, 6.7], [3.1, 6.0], [0, 6.0]],
+      "colour": "#212121"
+     },
+     {"cyl": [6.2, 30], "at": [0, 0, -18], "cut": true}
+    ],
+    "base": "front wall",
+    "c": "photo",
+    "src": "M5F+AB2+PP",
+    "tol": 0.1
+   },
+   "look": {"type": "socket", "style": "jack_6_35 black"},
+   "material": "black plastic",
+   "colour": "#1d1d1d",
+   "finish": "glossy: it mirrors the icon above it",
+   "detail": ["Round flange, hexagon nut with flats at the top and bottom, round nose with a soft edge.", "All black: no metal ring shows in the pictures."],
+   "references": [
+    {
+     "source": "M5F",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "straight on",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "FR",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_FR.jpg",
+     "shows": "from slightly above",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB2",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB2.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "PP",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_PP.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Flange 17.85 x 1.0, hexagon 15.25 across flats up to 3.4, nose 10.7 dia up to 7.0.", "Hole 6.2 mm, dark inside."],
+   "unknown": ["contacts inside the hole"],
+   "standard_part": "jack_6_35_thread_rean_nrj6hf",
+   "used_for": ["front.phones", "front.mic"]
+  },
+  {
+   "id": "rca_white",
+   "name": "RCA socket, white, left",
+   "kind": "socket",
+   "count": 6,
+   "size": {
+    "dia": {"v": 10.95, "c": "photo", "src": "M5R", "tol": 0.06, "how": "flange"},
+    "protrude": {"v": 6.63, "c": "photo", "src": "AB1+BA", "tol": 0.1, "how": "front rim; twelve sockets fitted together"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.3, "c": "photo", "src": "M5R+AB1", "tol": 0.1, "how": "barrel"},
+    "flange_h": {"v": 0.95, "c": "photo", "src": "AB1+BA", "tol": 0.15, "how": "flange with a bevelled edge"},
+    "insert_dia": {"v": 5.44, "c": "photo", "src": "M5R", "tol": 0.1, "how": "coloured ring"},
+    "insert_dish": {"v": 1.0, "c": "photo", "src": "AB1+BA", "tol": 0.4, "how": "the ring falls toward the hole"},
+    "hole_dia": {"v": 3.5, "c": "photo", "src": "AB1+BA+M5R", "tol": 0.2, "how": "pin hole, lined with a bright contact sleeve"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [[0, 0], [5.475, 0], [5.475, 0.6], [5.3, 0.95], [4.15, 0.95], [4.15, 5.5], [4.05, 6.0], [3.83, 6.28], [3.3, 6.55], [2.72, 6.63], [2.72, 2.0], [0, 2.0]],
+      "colour": "#c9c9c7",
+      "metal": true
+     },
+     {"rz": [[1.75, 1.0], [2.72, 1.0], [2.72, 6.63], [1.75, 5.6], [1.75, 1.0]], "colour": "#ececea"},
+     {"rz": [[1.5, 1.2], [1.75, 1.2], [1.75, 5.2], [1.5, 5.1], [1.5, 1.2]], "colour": "#d4d4d2", "metal": true},
+     {"cyl": [3.4, 0.6], "at": [0, 0, 1.0], "colour": "#0c0c0c"}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "M5R+AB1+BA",
+    "tol": 0.12
+   },
+   "look": {"type": "socket", "style": "rca_white"},
+   "material": "nickel-plated brass with a plastic insert",
+   "colour": "#ececea insert, #c9c9c7 metal",
+   "finish": "bright metal, satin plastic",
+   "references": [
+    {
+     "source": "M5R",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "straight on",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_BA.jpg",
+     "shows": "from slightly above",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB1.jpg",
+     "shows": "at an angle: length of the barrel",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Turn flange and barrel, round the front rim.", "Coloured insert, dished, with a pin hole.", "Bright contact sleeve inside the hole, dark at its bottom."],
+   "standard_part": "rca_jack_pcb_2x2_switchcraft_pjras2x2s01",
+   "used_for": ["rear.master_l", "rear.rec_l", "rear.ch2_cd_l", "rear.ch2_phono_l", "rear.ch1_cd_l", "rear.ch1_phono_l"]
+  },
+  {
+   "id": "rca_red",
+   "name": "RCA socket, red, right",
+   "kind": "socket",
+   "count": 6,
+   "size": {
+    "dia": {"v": 10.95, "c": "photo", "src": "M5R", "tol": 0.06, "how": "flange"},
+    "protrude": {"v": 6.63, "c": "photo", "src": "AB1+BA", "tol": 0.1, "how": "front rim; twelve sockets fitted together"}
+   },
+   "dims": {
+    "barrel_dia": {"v": 8.3, "c": "photo", "src": "M5R+AB1", "tol": 0.1, "how": "barrel"},
+    "flange_h": {"v": 0.95, "c": "photo", "src": "AB1+BA", "tol": 0.15, "how": "flange with a bevelled edge"},
+    "insert_dia": {"v": 5.44, "c": "photo", "src": "M5R", "tol": 0.1, "how": "coloured ring"},
+    "insert_dish": {"v": 1.0, "c": "photo", "src": "AB1+BA", "tol": 0.4, "how": "the ring falls toward the hole"},
+    "hole_dia": {"v": 3.5, "c": "photo", "src": "AB1+BA+M5R", "tol": 0.2, "how": "pin hole, lined with a bright contact sleeve"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [[0, 0], [5.475, 0], [5.475, 0.6], [5.3, 0.95], [4.15, 0.95], [4.15, 5.5], [4.05, 6.0], [3.83, 6.28], [3.3, 6.55], [2.72, 6.63], [2.72, 2.0], [0, 2.0]],
+      "colour": "#c9c9c7",
+      "metal": true
+     },
+     {"rz": [[1.75, 1.0], [2.72, 1.0], [2.72, 6.63], [1.75, 5.6], [1.75, 1.0]], "colour": "#c8202c"},
+     {"rz": [[1.5, 1.2], [1.75, 1.2], [1.75, 5.2], [1.5, 5.1], [1.5, 1.2]], "colour": "#d4d4d2", "metal": true},
+     {"cyl": [3.4, 0.6], "at": [0, 0, 1.0], "colour": "#0c0c0c"}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "M5R+AB1+BA",
+    "tol": 0.12
+   },
+   "look": {"type": "socket", "style": "rca_red"},
+   "material": "nickel-plated brass with a plastic insert",
+   "colour": "#c8202c insert, #c9c9c7 metal",
+   "finish": "bright metal, satin plastic",
+   "references": [
+    {
+     "source": "M5R",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "straight on",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_BA.jpg",
+     "shows": "from slightly above",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB1.jpg",
+     "shows": "at an angle: length of the barrel",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Turn flange and barrel, round the front rim.", "Coloured insert, dished, with a pin hole.", "Bright contact sleeve inside the hole, dark at its bottom."],
+   "standard_part": "rca_jack_pcb_2x2_switchcraft_pjras2x2s01",
+   "used_for": ["rear.master_r", "rear.rec_r", "rear.ch2_cd_r", "rear.ch2_phono_r", "rear.ch1_cd_r", "rear.ch1_phono_r"]
+  },
+  {
+   "id": "gnd_post",
+   "name": "Earth post with knurled nut",
+   "kind": "terminal",
+   "count": 2,
+   "size": {
+    "dia": {"v": 8.3, "c": "photo", "src": "M5R", "tol": 0.15, "how": "smooth collar"},
+    "protrude": {"v": 11.1, "c": "photo", "src": "BA+AB1", "tol": 0.15, "how": "front face of the nut"}
+   },
+   "dims": {
+    "knurl_dia": {"v": 7.95, "c": "photo", "src": "M5R", "tol": 0.1, "how": "over the teeth"},
+    "teeth": {"v": 24.0, "c": "photo", "src": "M5R+BA", "tol": 0, "how": "counted on both posts in both pictures"},
+    "knurl_from": {"v": 6.6, "c": "photo", "src": "AB1+BA", "tol": 0.15, "how": "start of the teeth"},
+    "collar_from": {"v": 5.3, "c": "photo", "src": "AB1+BA", "tol": 0.15, "how": "start of the collar"},
+    "washer_from": {"v": 4.3, "c": "photo", "src": "AB1+BA", "tol": 0.15, "how": "thin washer"},
+    "washer_dia": {"v": 8.2, "c": "photo", "src": "AB1+BA", "tol": 0.2, "how": "thin washer"},
+    "neck_dia": {"v": 4.4, "c": "photo", "src": "AB1", "tol": 0.5, "how": "thread between wall and washer"},
+    "front_hole_dia": {"v": 3.1, "c": "photo", "src": "BA+AB1", "tol": 0.2, "how": "dark ring round the stud"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {
+      "rz": [
+       [0, 0], [3.4, 0], [3.4, 0.5], [2.2, 0.6], [2.2, 0.95], [2.0, 1.3], [2.2, 1.65], [2.0, 2.0], [2.2, 2.35], [2.0, 2.7], [2.2, 3.05], [2.0, 3.4], [2.2, 3.75], [2.0, 4.1],
+       [2.2, 4.3], [4.1, 4.3], [4.1, 4.6], [3.9, 4.7], [3.9, 5.2], [4.15, 5.3], [4.15, 6.45], [4.0, 6.6], [0, 6.6]
+      ],
+      "colour": "#c9c9c7",
+      "metal": true
+     },
+     {
+      "xy": [
+       [3.725, 0.0], [3.966, 0.26], [3.941, 0.519], [3.653, 0.727], [3.598, 0.964], [3.764, 1.278], [3.672, 1.521], [3.341, 1.648], [3.226, 1.862], [3.305, 2.208],
+       [3.154, 2.42], [2.801, 2.456], [2.634, 2.634], [2.621, 2.989], [2.42, 3.154], [2.069, 3.097], [1.863, 3.226], [1.758, 3.565], [1.521, 3.672], [1.197, 3.527],
+       [0.964, 3.598], [0.775, 3.899], [0.519, 3.941], [0.244, 3.717], [0.0, 3.725], [-0.26, 3.966], [-0.519, 3.941], [-0.727, 3.653], [-0.964, 3.598], [-1.278, 3.764],
+       [-1.521, 3.672], [-1.648, 3.341], [-1.862, 3.226], [-2.208, 3.305], [-2.42, 3.154], [-2.456, 2.801], [-2.634, 2.634], [-2.989, 2.621], [-3.154, 2.42], [-3.097, 2.069],
+       [-3.226, 1.862], [-3.565, 1.758], [-3.672, 1.521], [-3.527, 1.197], [-3.598, 0.964], [-3.899, 0.775], [-3.941, 0.519], [-3.717, 0.244], [-3.725, 0.0], [-3.966, -0.26],
+       [-3.941, -0.519], [-3.653, -0.727], [-3.598, -0.964], [-3.764, -1.278], [-3.672, -1.521], [-3.341, -1.648], [-3.226, -1.863], [-3.305, -2.208], [-3.154, -2.42],
+       [-2.801, -2.456], [-2.634, -2.634], [-2.621, -2.989], [-2.42, -3.154], [-2.069, -3.097], [-1.863, -3.226], [-1.758, -3.565], [-1.521, -3.672], [-1.197, -3.527],
+       [-0.964, -3.598], [-0.775, -3.899], [-0.519, -3.941], [-0.244, -3.717], [-0.0, -3.725], [0.26, -3.966], [0.519, -3.941], [0.727, -3.653], [0.964, -3.598],
+       [1.278, -3.764], [1.521, -3.672], [1.648, -3.341], [1.863, -3.226], [2.208, -3.305], [2.42, -3.154], [2.456, -2.801], [2.634, -2.634], [2.989, -2.621], [3.154, -2.42],
+       [3.097, -2.069], [3.226, -1.863], [3.565, -1.758], [3.672, -1.521], [3.527, -1.197], [3.598, -0.964], [3.899, -0.775], [3.941, -0.519], [3.717, -0.244]
+      ],
+      "h": 4.5,
+      "at": [0, 0, 6.6],
+      "colour": "#c9c9c7",
+      "metal": true,
+      "holes": [
+       [
+        [1.55, 0.0], [1.497, 0.401], [1.342, 0.775], [1.096, 1.096], [0.775, 1.342], [0.401, 1.497], [0.0, 1.55], [-0.401, 1.497], [-0.775, 1.342], [-1.096, 1.096],
+        [-1.342, 0.775], [-1.497, 0.401], [-1.55, 0.0], [-1.497, -0.401], [-1.342, -0.775], [-1.096, -1.096], [-0.775, -1.342], [-0.401, -1.497], [-0.0, -1.55],
+        [0.401, -1.497], [0.775, -1.342], [1.096, -1.096], [1.342, -0.775], [1.497, -0.401]
+       ]
+      ]
+     },
+     {"rz": [[0, 6.5], [1.3, 6.5], [1.3, 9.9], [1.0, 10.4], [0, 10.6]], "colour": "#b9b9b7", "metal": true}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "BA+AB1+M5R",
+    "tol": 0.2
+   },
+   "look": {"type": "terminal", "style": "ground_post"},
+   "material": "nickel-plated brass",
+   "colour": "#c9c9c7",
+   "finish": "bright metal",
+   "detail": ["From the wall: thread, thin washer, smooth collar, nut with 24 teeth.", "The rounded end of the stud shows in the hole of the nut."],
+   "motion": {"kind": "screw", "axis": "out of the wall", "range_deg": null},
+   "references": [
+    {
+     "source": "M5R",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "straight on",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_BA.jpg",
+     "shows": "from slightly above",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB1.jpg",
+     "shows": "at an angle: washer, collar and teeth",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Turn the post, washer and collar.", "Pull up the outline with 24 teeth for the nut."],
+   "unknown": ["foot of the post at the wall (hidden behind the washer)"],
+   "standard_part": "ground_terminal_knurled_din464_m4",
+   "used_for": ["rear.gnd_2", "rear.gnd_1"]
+  },
+  {
+   "id": "power_switch",
+   "name": "POWER rocker switch",
+   "kind": "switch",
+   "count": 1,
+   "size": {
+    "w": {"v": 21.2, "c": "photo", "src": "M5R", "tol": 0.08, "how": "frame"},
+    "hgt": {"v": 15.09, "c": "photo", "src": "M5R", "tol": 0.08, "how": "frame"},
+    "protrude": {"v": 2.0, "c": "photo", "src": "AB1+BA", "tol": 0.15, "how": "front of the frame"}
+   },
+   "dims": {
+    "frame_corner_r": {"v": 1.0, "c": "photo", "src": "M5R", "tol": 0.2, "how": "frame"},
+    "window_w": {"v": 16.25, "c": "photo", "src": "M5R", "tol": 0.1, "how": "opening of the frame"},
+    "window_h": {"v": 10.7, "c": "photo", "src": "M5R", "tol": 0.1, "how": "opening of the frame"},
+    "rocker_split_x": {"v": 154.96, "c": "photo", "src": "M5R", "tol": 0.1, "how": "line between ON and OFF half"},
+    "rocker_high_end": {"v": 3.7, "c": "photo", "src": "BA+AB1", "tol": 0.4, "how": "the ON end stands out of the wall by this much"},
+    "rocker_low_end": {"v": 1.9, "c": "photo", "src": "BA+AB1", "tol": 0.3, "how": "the OFF half lies level with the frame"},
+    "frame_bevel": {"v": 0.6, "c": "photo", "src": "AB1", "tol": 0.2, "how": "edge of the frame"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"inset": [[0, 0], [0, 1.3], [0.25, 1.8], [0.6, 2.0]], "w": 21.2, "d": 15.09, "r": 1.0, "colour": "#202020"},
+     {"box": [16.25, 10.7, 9], "at": [-0.045, -0.145, -4], "cut": true},
+     {
+      "pts": [[-7.95, -3], [8.03, -3], [8.03, 1.7], [7.8, 1.88], [0, 1.9], [-7.45, 3.7], [-7.8, 3.55], [-7.9, 0]],
+      "d": 10.56,
+      "at": [-0.045, -0.145, 0],
+      "round": 0.2,
+      "colour": "#1b1b1b"
+     }
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "M5R+BA+AB1",
+    "tol": 0.2
+   },
+   "look": {"type": "switch", "style": "rocker", "positions": 2, "body_color": "#1b1b1b"},
+   "material": "black plastic",
+   "colour": "#202020",
+   "finish": "matt",
+   "detail": ["ON is the left half seen from behind. In the pictures the OFF half is pressed in.", "No sign on the rocker; ON, OFF and POWER are printed on the wall."],
+   "motion": {"kind": "rock", "positions": ["ON", "OFF"]},
+   "references": [
+    {
+     "source": "M5R",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "straight on",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_BA.jpg",
+     "shows": "from slightly above",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB1.jpg",
+     "shows": "at an angle: thickness of the frame",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Frame with bevelled edge and window.", "Rocker as a wedge: level on the OFF side, rising to 3.7 mm at the ON end."],
+   "standard_part": "rocker_13x19",
+   "used_for": ["rear.power"]
+  },
+  {
+   "id": "mains_inlet",
+   "name": "Mains inlet, figure-8 (C8)",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 19.98, "c": "photo", "src": "M5R", "tol": 0.08, "how": "face ring"},
+    "hgt": {"v": 12.61, "c": "photo", "src": "M5R", "tol": 0.08, "how": "face ring"},
+    "recess": {"v": 10.0, "c": "3p", "src": "std:iec_c8_snap_in", "tol": 1, "how": "usual depth of the mouth; the render does not show the floor"}
+   },
+   "dims": {
+    "mouth_w": {"v": 17.96, "c": "photo", "src": "M5R", "tol": 0.08, "how": "opening"},
+    "mouth_h": {"v": 10.6, "c": "photo", "src": "M5R", "tol": 0.08, "how": "opening"},
+    "face_level": {"v": 0.0, "c": "photo", "src": "AB1+BA", "tol": 0.1, "how": "the ring lies flush with the wall"},
+    "cutout_gap": {"v": 0.42, "c": "photo", "src": "M5R", "tol": 0.05, "how": "dark line between ring and wall"},
+    "pin_spacing": {"v": 8.0, "c": "photo", "src": "M5R", "tol": 0.1, "how": "the two pins; the standard says 8.6"},
+    "pin_dia": {"v": 1.96, "c": "photo", "src": "M5R", "tol": 0.15, "how": "the standard says 2.36"},
+    "pin_tip_below_face": {"v": 0.9, "c": "photo", "src": "AB1+BA", "tol": 0.3, "how": "bright tips"}
+   },
+   "profile": {
+    "kind": "solids",
+    "solids": [
+     {"box": [19.98, 12.61, 12], "r": 6.3, "at": [0, 0, -12], "colour": "#212121"},
+     {"box": [17.96, 10.6, 11], "r": 5.295, "at": [0, 0, -10], "cut": true},
+     {"rz": [[0, -10], [0.98, -10], [0.98, -1.6], [0.7, -1.1], [0, -0.9]], "at": [-3.96, 0, 0], "colour": "#d6d6d4", "metal": true},
+     {"rz": [[0, -10], [0.98, -10], [0.98, -1.6], [0.7, -1.1], [0, -0.9]], "at": [4.03, 0, 0], "colour": "#d6d6d4", "metal": true}
+    ],
+    "base": "rear wall",
+    "c": "photo",
+    "src": "M5R+AB1+BA",
+    "tol": 0.12
+   },
+   "look": {"type": "socket", "style": "c8"},
+   "material": "black plastic, nickel-plated pins",
+   "colour": "#212121",
+   "finish": "satin",
+   "detail": ["Plain oval in the maker renders; many real C8 inlets have a waist in the middle."],
+   "references": [
+    {
+     "source": "M5R",
+     "url": "https://www.reloop.com/media/custom/upload/Reloop-rmx-10_bt_instruction_manual_20191219.pdf",
+     "shows": "straight on",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt",
+     "pdf_page": 5
+    },
+    {
+     "source": "BA",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_BA.jpg",
+     "shows": "from slightly above",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    },
+    {
+     "source": "AB1",
+     "url": "https://www.reloop.com/media/catalog/product/2/4/3/243160_Reloop_AB1.jpg",
+     "shows": "at an angle",
+     "found_on": "https://www.reloop.com/reloop-rmx-10-bt"
+    }
+   ],
+   "build": ["Oval block flush in its cut-out, oval mouth, two round pins."],
+   "unknown": ["depth of the mouth on this unit"],
+   "standard_part": "iec_c8_snap_in",
+   "used_for": ["rear.mains"]
+  }
+ ]
+}
