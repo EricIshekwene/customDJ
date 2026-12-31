@@ -3,11 +3,11 @@
  "id": "pioneer-dj-ddj-sb3",
  "units": "mm",
  "generated": "2026-12-24",
- "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; solids = several of these put together, cut = taken away; dots = rows of raised dots",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; the profile says how the shape is made, all in the piece's own mm, x right, y toward the player, z up from its own base: rz = turned outline [radius, height]; inset = a rounded box w x d whose sides move in by [inset, height]; xy = outline seen from above, pulled up by h, holes cut through; pts = outline [x, height] pulled along the depth; wide + narrow = seen from the front and from the side; path + dia = a round tube along [x, y, z]; side = a case seen from its end [y, height], pulled along the width, with pts the body both outlines share; solids = several of these put together, cut = taken away; dots = rows of raised dots",
  "parts": [
   {
    "id": "bottom_case",
-   "name": "Bottom case",
+   "name": "Case shell: four walls with the rim",
    "kind": "chassis",
    "count": 1,
    "size": {
@@ -16,6 +16,8 @@
     "h": {"v": 37.73, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F144.z1 - F145.h"}
    },
    "dims": {
+    "bottom_opening_w": {"v": 476.88, "c": "photo", "src": "Q10+UNDER", "tol": 0.4},
+    "bottom_opening_d": {"v": 262.15, "c": "photo", "src": "M6+UNDER", "tol": 0.4, "how": "F7.h - joint line of the bottom plate, from the outer edge, front and rear x 2"},
     "pocket_w": {"v": 478.55, "c": "drw", "src": "Q10+M6", "tol": 0.4},
     "pocket_d": {"v": 263.28, "c": "drw", "src": "M6", "tol": 0.4, "how": "F7.h - F8.x0 x 2"},
     "pocket_depth": {"v": 2.0, "c": "est", "src": null, "tol": 0.7, "how": "as deep as the cover is thick"},
@@ -46,7 +48,8 @@
    "finish": "fine matt texture on the walls, smooth panel sunk into the front and rear wall",
    "detail": [
     "Front and rear walls carry a flat panel that follows the body outline 4.2 to 4.3 mm in from the edge; a 1.36 mm wide step runs round it.",
-    "Both lower ends are cut away at 30 degrees, so the body seems to float at the sides."
+    "Both lower ends are cut away at 30 degrees, so the body seems to float at the sides.",
+    "It is open below: the bottom plate is a piece of its own, let in between the walls; a dark joint runs round it 2.6 to 2.9 mm inside the outer edge."
    ],
    "references": [
     {
@@ -67,15 +70,28 @@
      "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
      "shows": "front wall and right end",
      "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    },
+    {
+     "source": "UNDER",
+     "url": "https://i.ebayimg.com/images/g/rAkAAeSwjHRrIza~/s-l1600.jpg",
+     "shows": "joint line between the walls and the bottom plate",
+     "found_on": "https://www.ebay.com/itm/127504358574"
+    },
+    {
+     "source": "ENDL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17905895685115ycwasx16802.jpg",
+     "shows": "left end wall",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/s1246250590"
     }
    ],
    "build": [
     "Extrude the front outline along the full depth.",
     "Cut the pocket for the top cover (pocket_w, pocket_d, pocket_depth) and round the rim edge.",
     "Bevel the vertical edges 1 mm.",
-    "Cut the panel step into the front and rear walls."
+    "Cut the panel step into the front and rear walls.",
+    "Open it from below (bottom_opening_w, bottom_opening_d) for the bottom plate."
    ],
-   "unknown": ["wall thickness", "draft of the front and rear walls", "underside ribs, vents and label"],
+   "unknown": ["how thick the walls are behind their lower edge", "draft of the front and rear walls"],
    "used_for": ["body"]
   },
   {
@@ -129,17 +145,148 @@
    "used_for": ["cover"]
   },
   {
+   "id": "bottom_plate",
+   "name": "Bottom plate with the sloping ends and two hand grips",
+   "kind": "panel",
+   "count": 1,
+   "size": {
+    "w": {"v": 476.88, "c": "photo", "src": "Q10+UNDER", "tol": 0.4},
+    "d": {"v": 262.15, "c": "photo", "src": "M6+UNDER", "tol": 0.4, "how": "F7.h - joint line of the bottom plate, from the outer edge, front and rear x 2"},
+    "h": {"v": 18.1, "c": "est", "src": "M9f", "tol": 0.5, "how": "F144 slope + thickness"}
+   },
+   "dims": {
+    "flat_w": {"v": 423.6, "c": "drw", "src": "Q10+M9f", "tol": 0.3},
+    "thickness": {"v": 2.5, "c": "est", "src": null, "tol": 0.7, "how": "usual wall of a moulded chassis"},
+    "screw_well_dia": {"v": 7.8, "c": "photo", "src": "UNDER", "tol": 0.2, "how": "mean of 15"},
+    "screw_well_depth": {"v": 9.5, "c": "est", "src": null, "tol": 4, "how": "black in every photo"},
+    "foot_frame_w": {"v": 10.6, "c": "photo", "src": "REAR", "tol": 0.3, "how": "raised frame round each foot"},
+    "grip_y0": {"v": 85.7, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "rear edge, the same at both ends"},
+    "grip_y1": {"v": 182.8, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "front edge, the same at both ends"},
+    "grip_reach": {"v": 26.2, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "inner edge, from the end of the unit"},
+    "grip_corner_r": {"v": 3.8, "c": "photo", "src": "UNDER", "tol": 0.6, "how": "inner corners"},
+    "grip_depth": {"v": 3.2, "c": "photo", "src": "UNDER", "tol": 0.6, "how": "the joint line runs 3.18 and 3.21 mm higher inside the grips"},
+    "groove_from_end": [
+     {"v": 8.1, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "mean of both ends"},
+     {"v": 14.1, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "mean of both ends"},
+     {"v": 19.9, "c": "photo", "src": "UNDER", "tol": 0.5, "how": "mean of both ends"}
+    ],
+    "groove_y0": {"v": 99.7, "c": "photo", "src": "UNDER", "tol": 0.4, "how": "rear end of the grooves"},
+    "groove_y1": {"v": 168.4, "c": "photo", "src": "UNDER", "tol": 0.4, "how": "front end of the grooves"},
+    "groove_w": {"v": 1.5, "c": "photo", "src": "UNDER", "tol": 0.4, "how": "width of the dark lines"},
+    "groove_depth": {"v": 1.5, "c": "est", "src": null, "tol": 0.7, "how": "dark, depth not visible"}
+   },
+   "profile": {
+    "what": "flat plate whose ends rise at 30 degrees, screw wells, grips; heights from the flat underside",
+    "c": "photo",
+    "src": "UNDER",
+    "tol": 0.4,
+    "solids": [
+     {"pts": [[-238.44, 15.234], [-211.8, 0], [211.8, 0], [238.44, 15.234], [238.44, 18.114], [211.14, 2.5], [-211.14, 2.5], [-238.44, 18.114]], "d": 262.147},
+     {"cyl": [9.6, 10.5], "at": [205.1, -117.864, 0.5]},
+     {"cyl": [9.6, 10.5], "at": [57.0, -117.864, 0.5]},
+     {"cyl": [9.6, 10.5], "at": [-208.3, -117.463, 0.5]},
+     {"cyl": [9.6, 10.5], "at": [-20.9, -50.864, 0.5]},
+     {"cyl": [9.6, 10.5], "at": [-133.8, -49.864, 0.5]},
+     {"cyl": [9.6, 10.5], "at": [63.0, -1.464, 0.5]},
+     {"cyl": [9.6, 10.5], "at": [-59.9, -1.464, 0.5]},
+     {"cyl": [9.6, 10.5], "at": [206.4, 4.637, 0.5]},
+     {"cyl": [9.6, 10.5], "at": [-206.0, -1.363, 0.5]},
+     {"cyl": [9.6, 10.5], "at": [206.7, 115.536, 0.5]},
+     {"cyl": [9.6, 10.5], "at": [134.3, 125.337, 0.5]},
+     {"cyl": [9.6, 10.5], "at": [52.6, 114.737, 0.5]},
+     {"cyl": [9.6, 10.5], "at": [-64.9, 121.737, 0.5]},
+     {"cyl": [9.6, 10.5], "at": [-133.9, 125.236, 0.5]},
+     {"cyl": [9.6, 10.5], "at": [-208.1, 116.737, 0.5]},
+     {"cyl": [7.8, 10.5], "at": [205.1, -117.864, -1], "cut": true},
+     {"cyl": [7.8, 10.5], "at": [57.0, -117.864, -1], "cut": true},
+     {"cyl": [7.8, 10.5], "at": [-208.3, -117.463, -1], "cut": true},
+     {"cyl": [7.8, 10.5], "at": [-20.9, -50.864, -1], "cut": true},
+     {"cyl": [7.8, 10.5], "at": [-133.8, -49.864, -1], "cut": true},
+     {"cyl": [7.8, 10.5], "at": [63.0, -1.464, -1], "cut": true},
+     {"cyl": [7.8, 10.5], "at": [-59.9, -1.464, -1], "cut": true},
+     {"cyl": [7.8, 10.5], "at": [206.4, 4.637, -1], "cut": true},
+     {"cyl": [7.8, 10.5], "at": [-206.0, -1.363, -1], "cut": true},
+     {"cyl": [7.8, 10.5], "at": [206.7, 115.536, -1], "cut": true},
+     {"cyl": [7.8, 10.5], "at": [134.3, 125.337, -1], "cut": true},
+     {"cyl": [7.8, 10.5], "at": [52.6, 114.737, -1], "cut": true},
+     {"cyl": [7.8, 10.5], "at": [-64.9, 121.737, -1], "cut": true},
+     {"cyl": [7.8, 10.5], "at": [-133.9, 125.236, -1], "cut": true},
+     {"cyl": [7.8, 10.5], "at": [-208.1, 116.737, -1], "cut": true},
+     {"box": [97.1, 30.1, 12], "r": 3.8, "at": [229.243, 0.4, 7.671], "axis": [-0.496, 0, 0.868], "cut": true},
+     {"box": [97.1, 30.1, 12], "r": 3.8, "at": [-229.243, 0.4, 7.671], "axis": [0.496, 0, 0.868], "cut": true},
+     {"pts": [[238.44, 18.434], [214.7, 4.858], [214.7, 6.858], [238.44, 20.434]], "d": 100, "at": [0, 0.4, 0]},
+     {"pts": [[-238.44, 18.434], [-214.7, 4.858], [-214.7, 6.858], [-238.44, 20.434]], "d": 100, "at": [0, 0.4, 0]},
+     {"box": [68.7, 1.5, 6], "at": [235.434, 0.2, 11.531], "axis": [-0.496, 0, 0.868], "cut": true},
+     {"box": [68.7, 1.5, 6], "at": [229.434, 0.2, 8.1], "axis": [-0.496, 0, 0.868], "cut": true},
+     {"box": [68.7, 1.5, 6], "at": [223.634, 0.2, 4.783], "axis": [-0.496, 0, 0.868], "cut": true},
+     {"box": [68.7, 1.5, 6], "at": [-235.434, 0.2, 11.531], "axis": [0.496, 0, 0.868], "cut": true},
+     {"box": [68.7, 1.5, 6], "at": [-229.434, 0.2, 8.1], "axis": [0.496, 0, 0.868], "cut": true},
+     {"box": [68.7, 1.5, 6], "at": [-223.634, 0.2, 4.783], "axis": [0.496, 0, 0.868], "cut": true}
+    ]
+   },
+   "look": {"type": "plate"},
+   "material": "ABS (est)",
+   "colour": "#161617",
+   "finish": "fine matt texture",
+   "detail": [
+    "15 round screw wells, 7.8 mm wide and so deep that no screw head is seen.",
+    "Each sloping end has a hand grip: a field 97 mm long and 3.2 mm deep with three grooves along the depth of the unit.",
+    "White print behind the middle line, right of the centre as seen from below: rating plate with the maker lettering at x 210 to 272, y 30 to 105; address, approval marks and serial label at x 68 to 200, y 30 to 105. Leave the maker lettering blank.",
+    "Vents: none."
+   ],
+   "references": [
+    {
+     "source": "UNDER",
+     "url": "https://i.ebayimg.com/images/g/rAkAAeSwjHRrIza~/s-l1600.jpg",
+     "shows": "whole underside",
+     "found_on": "https://www.ebay.com/itm/127504358574"
+    },
+    {
+     "source": "SB2X",
+     "url": "https://instrumentalparts.com/content/pdf/DDJ-SB2.pdf",
+     "shows": "piece 36, chassis DNK6471 of the predecessor: the same kind of plate with sloping ends, feet and screws",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/",
+     "pdf_page": 2
+    }
+   ],
+   "build": [
+    "Prism from the outline, along the depth.",
+    "Cut the 15 wells and close them with a black floor.",
+    "Cut the two grips, set their floor 3.2 mm deeper and cut the three grooves.",
+    "Set the feet in their frames."
+   ],
+   "unknown": ["ribs on the inside", "depth of the wells"],
+   "used_for": ["bottom"]
+  },
+  {
    "id": "foot",
-   "name": "Rubber foot",
+   "name": "Rubber foot, square",
    "kind": "foot",
-   "count": 6,
-   "size": {"dia": {"v": 9.8, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F145.w"}, "h": {"v": 1.29, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F145.h"}},
+   "count": 5,
+   "size": {
+    "w": {"v": 9.8, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F145.w"},
+    "d": {"v": 9.8, "c": "photo", "src": "UNDER", "tol": 0.4, "how": "as deep as it is wide"},
+    "h": {"v": 1.29, "c": "drw", "src": "M9f", "tol": 0.2, "how": "F145.h"}
+   },
+   "dims": {
+    "hollow_dia": {"v": 3.9, "c": "photo", "src": "FOOTSHOP", "tol": 0.5, "how": "round hollow in the middle of the sole, 0.4 of the width"},
+    "corner_r": {"v": 0.4, "c": "est", "src": null, "tol": 0.2, "how": "sharp corners"},
+    "top_bevel": {"v": 0.5, "c": "est", "src": null, "tol": 0.2, "how": "edge of the sole"}
+   },
+   "profile": {
+    "what": "square block, heights from the desk up; the sole has a round hollow",
+    "c": "photo",
+    "src": "FOOTSHOP",
+    "tol": 0.4,
+    "solids": [{"inset": [[0.5, 0], [0, 0.5], [0, 1.292]], "w": 9.8, "d": 9.8, "r": 0.4}, {"cyl": [3.9, 1.0], "at": [0, 0, -0.5], "cut": true}]
+   },
    "look": {"type": "foot"},
    "material": "rubber",
    "colour": "#0d0d0d",
    "finish": "matt",
    "detail": [
-    "Seen from behind it is 10.6 mm wide at the case, steps in to 9.25 mm, and ends in a dome with a 5 mm radius.",
+    "Square, with a round hollow in the middle of the sole.",
+    "It stands in a raised frame 10.6 mm wide.",
     "The middle foot ends 0.4 mm higher than the outer ones on the rear render."
    ],
    "references": [
@@ -156,11 +303,91 @@
      "shows": "feet from behind",
      "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
     },
-    {"source": "SB2SM", "url": "https://pliki.elektroda.pl/1015002,pioneer_ddj-sb2_rrv4626_dj_controller.html", "shows": "predecessor uses rubber foot VEB1349"}
+    {
+     "source": "UNDER",
+     "url": "https://i.ebayimg.com/images/g/rAkAAeSwjHRrIza~/s-l1600.jpg",
+     "shows": "five square feet",
+     "found_on": "https://www.ebay.com/itm/127504358574"
+    },
+    {
+     "source": "FOOTSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/374247/114748/foot-rubber-11__68547.1556868808.jpg",
+     "shows": "the foot on its own",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/374247/114748/foot-rubber-11__68547.1556868808.jpg",
+     "found_on": "https://instrumentalparts.com/shop-by-brand/pioneer-dj-spare-parts-cdj-djm-ddj/",
+     "shows": "spare part VEB1349 of the DDJ-SB2: square rubber foot with a round hollow"
+    }
    ],
-   "build": ["Short cylinder, 0.4 mm edge radius."],
-   "unknown": ["positions along the depth: no underside picture was found"],
-   "used_for": ["foot_lrear", "foot_lfront", "foot_crear", "foot_cfront", "foot_rrear", "foot_rfront"]
+   "build": ["Square block with a small bevel round the sole.", "Round hollow in the sole."],
+   "unknown": ["depth of the hollow"],
+   "used_for": ["foot_lrear", "foot_rrear", "foot_middle", "foot_lfront", "foot_rfront"]
+  },
+  {
+   "id": "case_screw",
+   "name": "Case screw, 3 x 10 mm, tapping",
+   "kind": "screw",
+   "count": 15,
+   "size": {
+    "dia": {"v": 6.4, "c": "photo", "src": "SCREWSHOP", "tol": 0.4, "how": "head 2.1 to 2.3 times as wide as the 3 mm thread"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.4, "how": "low round head"}
+   },
+   "dims": {
+    "thread_dia": {"v": 3.0, "c": "drw", "src": "SB2X", "tol": 0.1, "how": "BPZ30P100: 3 mm"},
+    "length": {"v": 10.0, "c": "drw", "src": "SB2X", "tol": 0.3, "how": "BPZ30P100: 10 mm"}
+   },
+   "look": {"type": "screw"},
+   "material": "steel",
+   "colour": "#121213",
+   "finish": "black",
+   "references": [
+    {
+     "source": "SCREWSHOP",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371032/113842/screw-48__34059.1556868456.jpg",
+     "shows": "the screw on its own"
+    },
+    {
+     "source": "SB2X",
+     "url": "https://instrumentalparts.com/content/pdf/DDJ-SB2.pdf",
+     "shows": "piece 45, screw BPZ30P100FTB, from below",
+     "found_on": "https://instrumentalparts.com/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-sb2-spare-parts-ddj-sb-2/",
+     "pdf_page": 2
+    },
+    {
+     "source": "UNDER",
+     "url": "https://i.ebayimg.com/images/g/rAkAAeSwjHRrIza~/s-l1600.jpg",
+     "shows": "15 screw wells",
+     "found_on": "https://www.ebay.com/itm/127504358574"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371032/113842/screw-48__34059.1556868456.jpg",
+     "found_on": "https://instrumentalparts.com/shop-by-brand/pioneer-dj-spare-parts-cdj-djm-ddj/",
+     "shows": "spare part BPZ30P100FTB of the DDJ-SB2: tapping screw 3 x 10 mm with a low round head"
+    }
+   ],
+   "build": ["Pan head with a cross recess, deep in its well."],
+   "unknown": ["how deep the head sits"],
+   "used_for": [
+    "case_screw_1",
+    "case_screw_2",
+    "case_screw_3",
+    "case_screw_4",
+    "case_screw_5",
+    "case_screw_6",
+    "case_screw_7",
+    "case_screw_8",
+    "case_screw_9",
+    "case_screw_10",
+    "case_screw_11",
+    "case_screw_12",
+    "case_screw_13",
+    "case_screw_14",
+    "case_screw_15"
+   ]
   },
   {
    "id": "side_badge",
@@ -185,14 +412,19 @@
      "pdf_page": 9
     },
     {
-     "source": "ANGLE",
-     "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/5d9c03e264d04b84a8cadb80fe244e01/A99535FE-E8F3-44A7-86F4-363066D5A6D8.jpg",
+     "source": "ENDR",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-179058956849685b9ce616802.jpg",
      "shows": "right end",
-     "found_on": "https://www.pioneerdj.com/en/product/dj-controllers/ddj-sb3/"
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/s1246250590"
+    },
+    {
+     "source": "ENDL",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17905895685115ycwasx16802.jpg",
+     "shows": "left end, the same lettering",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/s1246250590"
     }
    ],
    "build": ["Leave as a blank zone: it is maker lettering."],
-   "unknown": ["left end lettering"],
    "used_for": ["left.badge", "right.badge"]
   },
   {
@@ -1168,6 +1400,12 @@
      "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/4b3228121ba343a88abd77a075f6d54d/BD509848-E891-41DB-ADE4-FBA6B29BAD76.png",
      "shows": "plate at an angle",
      "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371827/115510/DAH3038__75879.1576693821.jpg",
+     "found_on": "https://instrumentalparts.com/shop-by-brand/pioneer-dj-spare-parts-cdj-djm-ddj/",
+     "shows": "spare part DAH3038 of the DDJ-SB2: the jog plate as a loose disc; the print differs from the SB3"
     }
    ],
    "build": ["Flat disc with a radial anisotropic finish.", "Black disc 59.1 mm with a fine silver ring, 36 split bars, 120 ticks and two rings of 12 arcs."],
@@ -1336,6 +1574,12 @@
      "url": "https://www.audiolights.gr/eshop/images/pioneer-dac2684-2685-dnk6009-2-1019s.jpg",
      "found_on": "https://www.audiolights.gr/eshop/proionta.php?products_id=9504",
      "shows": "spare part DAC2684 + DAC2685 + DNK6009: the same cap from another side"
+    },
+    {
+     "source": "spare part",
+     "url": "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/371946/114104/cross-fader-vr3801-1__82813.1556868555.jpg",
+     "found_on": "https://instrumentalparts.com/shop-by-brand/pioneer-dj-spare-parts-cdj-djm-ddj/",
+     "shows": "spare part DCV1023 of the DDJ-SB2: the slider under the crossfader cap: lever and slot"
     }
    ],
    "build": ["Loft from the base rectangle to the top rectangle.", "Bevel the long top edges.", "Cut the 1.6 mm groove and fill it white."],
@@ -1716,6 +1960,12 @@
      "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/d34316ebd9bc4fe5a8e276677674e43d/0DB14DA0-5BA8-426B-9953-C54EDA835CDF.png",
      "shows": "black cross-head screw between the two sockets",
      "found_on": "https://www.pioneerdj.com/en/news/2018/meet-the-ddj-sb3-improved-dj-controller-designed-for-serato-dj-lite/"
+    },
+    {
+     "source": "REARU",
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0209/user/d15ee00369c1d71dde97d6b455a8769a7584d011ebc9f3328d9f28d6f28440f0/i-img1200x801-17905895289624uivne5269.jpg",
+     "shows": "the same screw on a used unit",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/s1246250590"
     }
    ],
    "build": ["Pan head with a cross recess, standing in a round clearance hole 0.2 mm wider."],

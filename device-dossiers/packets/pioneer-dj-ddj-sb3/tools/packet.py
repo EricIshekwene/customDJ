@@ -2,11 +2,15 @@
 
 import os, sys
 
-KIT = os.environ.get("MEASURE_KIT", "/home/user/measure-kit")
+KIT = os.environ.get("MEASURE_KIT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../tools/kit")
 sys.path.insert(0, KIT)
 from kit import *
 
-P = Packet("pioneer-dj-ddj-sb3", raw=os.environ.get("RAW", "/home/user/raw/pioneer-dj-ddj-sb3"), kit=KIT)
+P = Packet(
+    "pioneer-dj-ddj-sb3",
+    raw=os.environ.get("RAW") or os.path.join(os.environ.get("RAW_ROOT", "raw"), "pioneer-dj-ddj-sb3"),
+    kit=KIT,
+)
 M, Q = "manual/DDJ-SB3_DRI1533A_manual.pdf", "manual/DDJ-SB3_DRH1498A_quickstart_manual.pdf"
 P.source("M6", M, page=6, title="Operating instructions p.6: top view drawing", tag="drw", tol=0.4)
 P.source("M9f", M, page=9, title="Operating instructions p.9: front view drawing", tag="drw", tol=0.2)
@@ -30,6 +34,20 @@ P.source(
     title="Spare part DAA1324 rotary knob: fits DDJ-SB3",
     kind="page",
 )
+P.source("UNDER", "ebayimg_s-l1600_e55bf8.jpg", title="Used unit, the whole underside straight on, 1600 px")
+P.source("ENDL", "yimg_i-img1200x801-17905895685115ycwasx16802.jpg", title="Used unit, left end at desk level")
+P.source("ENDR", "yimg_i-img1200x801-179058956849685b9ce616802.jpg", title="Used unit, right end at desk level")
+P.source(
+    "SB2X",
+    "service/DDJ-SB2.pdf",
+    page=2,
+    title="DDJ-SB2 service manual pages 27 to 29: exploded view and parts list (predecessor, built the same way)",
+    tag="drw",
+    tol=5,
+)
+P.source("FOOTSHOP", "bigcommerce_foot-rubber-11__68547.1556868808.jpg", title="Spare part VEB1349, rubber foot of the DDJ-SB2")
+P.source("SCREWSHOP", "bigcommerce_screw-48__34059.1556868456.jpg", title="Spare part BPZ30P100FTB, case screw of the DDJ-SB2")
+P.source("REARU", "yimg_i-img1200x801-17905895289624uivne5269.jpg", title="Used unit, rear, 1200 px")
 P.source(
     "SB2SM",
     url="https://pliki.elektroda.pl/1015002,pioneer_ddj-sb2_rrv4626_dj_controller.html",
@@ -76,7 +94,13 @@ P.body(
             note="both ends are cut away below: straight from (29.5, 1.28) to (0, 18.15), corner radii about 3 mm",
         ),
     ),
-    feet=dict(count=6, dia_mm=10, centres_mm=None, note="the drawings show three across the width; how many rows is not visible"),
+    feet=dict(
+        count=5,
+        dia_mm=10,
+        square_mm=9.8,
+        centres_mm=[[47.1, 17.2], [435.6, 17.2], [241.3, 133.8], [47.1, 250.5], [435.6, 250.5]],
+        note="square rubber feet, one in each corner and one in the middle; read off a straight photo of the underside",
+    ),
     engine=dict(
         body_color="#141415",
         face_color="#161617",
@@ -135,12 +159,17 @@ P.check("body depth on the Serato straight-on picture", 267.61, 267.33, "FLAT", 
 # ---- chassis pieces ------------------------------------------------------------------------------------------------------
 UP = drw(4.3, "M9f", "F149 top edge to the top face")
 PL = lambda i: [[p[0], round(p[1], 2)] for p in F[i].pts]
+UX, UY = photo(2.86, "UNDER", "joint line of the bottom plate, from the outer edge, both ends", 0.4), photo(
+    2.59, "UNDER", "joint line of the bottom plate, from the outer edge, front and rear", 0.4
+)
 P.part(
     "bottom_case",
-    "Bottom case",
+    "Case shell: four walls with the rim",
     "chassis",
     dict(w=W, d=D, h=H - FOOT),
     dims=dict(
+        bottom_opening_w=W - UX * 2,
+        bottom_opening_d=D - UY * 2,
         pocket_w=W - T["F8"].x0 * 2,
         pocket_d=D - T["F8"].x0 * 2,
         pocket_depth=est(2.0, "as deep as the cover is thick", 0.7),
@@ -173,15 +202,23 @@ P.part(
     detail=[
         "Front and rear walls carry a flat panel that follows the body outline 4.2 to 4.3 mm in from the edge; a 1.36 mm wide step runs round it.",
         "Both lower ends are cut away at 30 degrees, so the body seems to float at the sides.",
+        "It is open below: the bottom plate is a piece of its own, let in between the walls; a dark joint runs round it 2.6 to 2.9 mm inside the outer edge.",
     ],
-    refs=[("M9f", "front outline"), ("REAR", "wall panel, step and cut-away ends"), ("HERO", "front wall and right end")],
+    refs=[
+        ("M9f", "front outline"),
+        ("REAR", "wall panel, step and cut-away ends"),
+        ("HERO", "front wall and right end"),
+        ("UNDER", "joint line between the walls and the bottom plate"),
+        ("ENDL", "left end wall"),
+    ],
     build=[
         "Extrude the front outline along the full depth.",
         "Cut the pocket for the top cover (pocket_w, pocket_d, pocket_depth) and round the rim edge.",
         "Bevel the vertical edges 1 mm.",
         "Cut the panel step into the front and rear walls.",
+        "Open it from below (bottom_opening_w, bottom_opening_d) for the bottom plate.",
     ],
-    unknown=["wall thickness", "draft of the front and rear walls", "underside ribs, vents and label"],
+    unknown=["how thick the walls are behind their lower edge", "draft of the front and rear walls"],
 )
 PLX, PLY = photo(3.0, "FLAT", "from the case edge to the plate, the same on all four sides", 0.25), photo(
     3.0, "FLAT", "from the case edge to the plate, the same on all four sides", 0.25
@@ -218,27 +255,181 @@ P.part(
     ],
     unknown=["true thickness"],
 )
+# underside, read off the straight photo: camera solved on the joint line all round and the drawn feet (work/cam-below.json, 0.3 mm)
+WELLS = [
+    (446.4, 15.8),
+    (298.3, 15.8),
+    (33.0, 16.2),
+    (220.4, 82.8),
+    (107.5, 83.8),
+    (304.3, 132.2),
+    (181.4, 132.2),
+    (447.7, 138.3),
+    (35.3, 132.3),
+    (448.0, 249.2),
+    (375.6, 259.0),
+    (293.9, 248.4),
+    (176.4, 255.4),
+    (107.4, 258.9),
+    (33.2, 250.4),
+]
+RUN, RISE, LEAN = 29.5, 16.87, (0.4964, 0.8681)  # the cut-away end: run and rise, and which way it faces
+up = lambda e: RISE * (RUN - e) / RUN  # height of the sloping end above the flat underside, e mm in from the end
+PA, PB, TH = float(W) / 2 - 2.86, float(W) / 2 - RUN, 2.5
+plate = [
+    [-PA, up(2.86)],
+    [-PB, 0],
+    [PB, 0],
+    [PA, up(2.86)],
+    [PA, up(2.86) + 2.88],
+    [PB - 0.66, TH],
+    [-PB + 0.66, TH],
+    [-PA, up(2.86) + 2.88],
+]
+grip = lambda q: [
+    dict(
+        box=[97.1, 30.1, 12],
+        r=3.8,
+        at=[q * (float(W) / 2 - 13.05) - q * -LEAN[0] * 2, 0.4, up(13.05) - LEAN[1] * 2],
+        axis=[-q * LEAN[0], 0, LEAN[1]],
+        cut=True,
+    )
+]
+floor = lambda q: [
+    dict(
+        pts=[
+            [q * PA, up(2.86) + 3.2],
+            [q * (float(W) / 2 - 26.6), up(26.6) + 3.2],
+            [q * (float(W) / 2 - 26.6), up(26.6) + 5.2],
+            [q * PA, up(2.86) + 5.2],
+        ],
+        d=100,
+        at=[0, 0.4, 0],
+    )
+]
+groove = lambda q: [
+    dict(
+        box=[68.7, 1.5, 6],
+        at=[q * (float(W) / 2 - e) + q * LEAN[0] * 4.5, 0.2, up(e) + 3.2 - LEAN[1] * 4.5],
+        axis=[-q * LEAN[0], 0, LEAN[1]],
+        cut=True,
+    )
+    for e in (8.1, 14.1, 19.9)
+]
+P.part(
+    "bottom_plate",
+    "Bottom plate with the sloping ends and two hand grips",
+    "panel",
+    dict(w=W - UX * 2, d=D - UY * 2, h=drw(16.9, "M9f", "F144 slope") + est(1.2, "thickness", 0.5)),
+    dims=dict(
+        flat_w=W - drw(29.5, "M9f", "F144") * 2,
+        thickness=est(2.5, "usual wall of a moulded chassis", 0.7),
+        screw_well_dia=photo(7.8, "UNDER", "mean of 15", 0.2),
+        screw_well_depth=est(9.5, "black in every photo", 4),
+        foot_frame_w=photo(10.6, "REAR", "raised frame round each foot", 0.3),
+        grip_y0=photo(85.7, "UNDER", "rear edge, the same at both ends", 0.5),
+        grip_y1=photo(182.8, "UNDER", "front edge, the same at both ends", 0.5),
+        grip_reach=photo(26.2, "UNDER", "inner edge, from the end of the unit", 0.5),
+        grip_corner_r=photo(3.8, "UNDER", "inner corners", 0.6),
+        grip_depth=photo(3.2, "UNDER", "the joint line runs 3.18 and 3.21 mm higher inside the grips", 0.6),
+        groove_from_end=[photo(e, "UNDER", "mean of both ends", 0.5) for e in (8.1, 14.1, 19.9)],
+        groove_y0=photo(99.7, "UNDER", "rear end of the grooves", 0.4),
+        groove_y1=photo(168.4, "UNDER", "front end of the grooves", 0.4),
+        groove_w=photo(1.5, "UNDER", "width of the dark lines", 0.4),
+        groove_depth=est(1.5, "dark, depth not visible", 0.7),
+    ),
+    profile=dict(
+        what="flat plate whose ends rise at 30 degrees, screw wells, grips; heights from the flat underside",
+        c="photo",
+        src="UNDER",
+        tol=0.4,
+        solids=[dict(pts=plate, d=float(D) - 2 * 2.59)]
+        + [dict(cyl=[9.6, 10.5], at=[x - float(W) / 2, y - float(D) / 2, 0.5]) for x, y in WELLS]
+        + [dict(cyl=[7.8, 10.5], at=[x - float(W) / 2, y - float(D) / 2, -1], cut=True) for x, y in WELLS]
+        + grip(1)
+        + grip(-1)
+        + floor(1)
+        + floor(-1)
+        + groove(1)
+        + groove(-1),
+    ),
+    look=dict(type="plate"),
+    material="ABS (est)",
+    colour="#161617",
+    finish="fine matt texture",
+    detail=[
+        "15 round screw wells, 7.8 mm wide and so deep that no screw head is seen.",
+        "Each sloping end has a hand grip: a field 97 mm long and 3.2 mm deep with three grooves along the depth of the unit.",
+        "White print behind the middle line, right of the centre as seen from below: rating plate with the maker lettering at x 210 to 272, y 30 to 105; address, approval marks and serial label at x 68 to 200, y 30 to 105. Leave the maker lettering blank.",
+        "Vents: none.",
+    ],
+    refs=[
+        ("UNDER", "whole underside"),
+        ("SB2X", "piece 36, chassis DNK6471 of the predecessor: the same kind of plate with sloping ends, feet and screws"),
+    ],
+    build=[
+        "Prism from the outline, along the depth.",
+        "Cut the 15 wells and close them with a black floor.",
+        "Cut the two grips, set their floor 3.2 mm deeper and cut the three grooves.",
+        "Set the feet in their frames.",
+    ],
+    unknown=["ribs on the inside", "depth of the wells"],
+)
 P.part(
     "foot",
-    "Rubber foot",
+    "Rubber foot, square",
     "foot",
-    dict(dia=drw(9.8, "M9f", "F145.w", 0.2), h=FOOT),
+    dict(w=drw(9.8, "M9f", "F145.w", 0.2), d=photo(9.8, "UNDER", "as deep as it is wide", 0.4), h=FOOT),
+    dims=dict(
+        hollow_dia=photo(3.9, "FOOTSHOP", "round hollow in the middle of the sole, 0.4 of the width", 0.5),
+        corner_r=est(0.4, "sharp corners", 0.2),
+        top_bevel=est(0.5, "edge of the sole", 0.2),
+    ),
+    profile=dict(
+        what="square block, heights from the desk up; the sole has a round hollow",
+        c="photo",
+        src="FOOTSHOP",
+        tol=0.4,
+        solids=[
+            dict(inset=[[0.5, 0], [0, 0.5], [0, float(FOOT)]], w=9.8, d=9.8, r=0.4),
+            dict(cyl=[3.9, 1.0], at=[0, 0, -0.5], cut=True),
+        ],
+    ),
     look=dict(type="foot"),
     material="rubber",
     colour="#0d0d0d",
     finish="matt",
-    maker_part=None,
     detail=[
-        "Seen from behind it is 10.6 mm wide at the case, steps in to 9.25 mm, and ends in a dome with a 5 mm radius.",
+        "Square, with a round hollow in the middle of the sole.",
+        "It stands in a raised frame 10.6 mm wide.",
         "The middle foot ends 0.4 mm higher than the outer ones on the rear render.",
     ],
     refs=[
         ("M9f", "three feet across, 9.8 mm wide"),
         ("REAR", "feet from behind"),
-        ("SB2SM", "predecessor uses rubber foot VEB1349"),
+        ("UNDER", "five square feet"),
+        ("FOOTSHOP", "the foot on its own"),
     ],
-    build=["Short cylinder, 0.4 mm edge radius."],
-    unknown=["positions along the depth: no underside picture was found"],
+    build=["Square block with a small bevel round the sole.", "Round hollow in the sole."],
+    unknown=["depth of the hollow"],
+)
+P.part(
+    "case_screw",
+    "Case screw, 3 x 10 mm, tapping",
+    "screw",
+    dict(dia=photo(6.4, "SCREWSHOP", "head 2.1 to 2.3 times as wide as the 3 mm thread", 0.4), h=est(2.0, "low round head", 0.4)),
+    look=dict(type="screw"),
+    dims=dict(thread_dia=drw(3.0, "SB2X", "BPZ30P100: 3 mm", 0.1), length=drw(10.0, "SB2X", "BPZ30P100: 10 mm", 0.3)),
+    material="steel",
+    colour="#121213",
+    finish="black",
+    refs=[
+        ("SCREWSHOP", "the screw on its own"),
+        ("SB2X", "piece 45, screw BPZ30P100FTB, from below"),
+        ("UNDER", "15 screw wells"),
+    ],
+    build=["Pan head with a cross recess, deep in its well."],
+    unknown=["how deep the head sits"],
 )
 P.part(
     "side_badge",
@@ -249,9 +440,8 @@ P.part(
     material="moulded into the case",
     colour="#161617",
     finish="as the case",
-    refs=[("M9f", "stands 0.8 mm proud, z 21.0 to 33.0"), ("ANGLE", "right end")],
+    refs=[("M9f", "stands 0.8 mm proud, z 21.0 to 33.0"), ("ENDR", "right end"), ("ENDL", "left end, the same lettering")],
     build=["Leave as a blank zone: it is maker lettering."],
-    unknown=["left end lettering"],
 )
 
 # ---- control pieces ------------------------------------------------------------------------------------------------------
@@ -940,28 +1130,36 @@ P.part(
     material="steel",
     colour="#1a1a1b",
     finish="black, slightly glossy",
-    refs=[("REAR", "black cross-head screw between the two sockets")],
+    refs=[("REAR", "black cross-head screw between the two sockets"), ("REARU", "the same screw on a used unit")],
     build=["Pan head with a cross recess, standing in a round clearance hole 0.2 mm wider."],
     unknown=["thread length"],
 )
 # ---- placement: chassis --------------------------------------------------------------------------------------------------
 P.place("bottom_case", "body", float(W) / 2, float(D) / 2, 0)
 P.place("top_cover", "cover", float(W) / 2, float(D) / 2, H - 2.0)
-for i, a in enumerate(("F145", "F146", "F147")):
-    for j, y in enumerate((22.0, 245.0)):
-        P.place(
-            "foot",
-            f'foot_{"lcr"[i]}{"rear front".split()[j]}',
-            F[a].x,
-            est(y, "row position not visible in any picture", 15),
-            0,
-            parent="body",
-            note="rows are a guess: no picture of the bottom",
-        )
+P.place("bottom_plate", "bottom", float(W) / 2, float(D) / 2, FOOT, parent="body")
+for n, f, y in (
+    ("lrear", "F145", 17.2),
+    ("rrear", "F147", 17.2),
+    ("middle", "F146", 133.8),
+    ("lfront", "F145", 250.5),
+    ("rfront", "F147", 250.5),
+):
+    P.place("foot", f"foot_{n}", F[f].x, photo(y, "UNDER", "centre of the foot", 0.3), 0, parent="bottom")
+for i, (x, y) in enumerate(WELLS):
+    P.place(
+        "case_screw",
+        f"case_screw_{i + 1}",
+        photo(x, "UNDER", "centre of the well", 0.4),
+        photo(y, "UNDER", "centre of the well", 0.4),
+        est(10.8, "on the floor of the well", 4),
+        parent="bottom",
+        face="bottom",
+    )
 P.put(
     "side_badge",
     "left.badge",
-    (est(130.6, "as on the right end", 3), F["F148"].z),
+    (photo(137.0, "ENDL", "as far from the left edge of the view as on the right end", 1.0), F["F148"].z),
     "case",
     "Raised lettering, left end",
     face="left",
@@ -1597,11 +1795,46 @@ P.spare("mic_jack", "DKN1669", AL + "pioneer-dkn1669-1121s.jpg", PAGE + "12322",
 P.spare(
     "tempo_cap", "DCV1034", AL + "pioneer-dcv1034-1-0424s.jpg", PAGE + "8864", "the slider under the tempo cap: lever and travel"
 )
+BC, SHOP = (
+    "https://cdn11.bigcommerce.com/s-pdowf1mync/images/stencil/1280x1280/products/",
+    "https://instrumentalparts.com/shop-by-brand/pioneer-dj-spare-parts-cdj-djm-ddj/",
+)
+P.spare(
+    "foot",
+    "VEB1349",
+    BC + "374247/114748/foot-rubber-11__68547.1556868808.jpg",
+    SHOP,
+    "square rubber foot with a round hollow",
+    of="DDJ-SB2",
+)
+P.spare(
+    "case_screw",
+    "BPZ30P100FTB",
+    BC + "371032/113842/screw-48__34059.1556868456.jpg",
+    SHOP,
+    "tapping screw 3 x 10 mm with a low round head",
+    of="DDJ-SB2",
+)
+P.spare(
+    "fader_cap",
+    "DCV1023",
+    BC + "371946/114104/cross-fader-vr3801-1__82813.1556868555.jpg",
+    SHOP,
+    "the slider under the crossfader cap: lever and slot",
+    of="DDJ-SB2",
+)
+P.spare(
+    "jog_plate",
+    "DAH3038",
+    BC + "371827/115510/DAH3038__75879.1576693821.jpg",
+    SHOP,
+    "the jog plate as a loose disc; the print differs from the SB3",
+    of="DDJ-SB2",
+)
 P.gaps = [
-    "No picture of the bottom could be opened, so foot rows, screws and vents are not known. Three auctions with eight to ten photos each and three used listings are linked in images.json; their hosts are closed from here.",
-    "No inside picture or service manual of this unit was found; the predecessor DDJ-SB2 manual (RRV4626) lists the same kind of pieces.",
-    "No straight left or right end picture was found; the three-quarter renders show the right end.",
-    "The pictures opened so far are maker renders; the real photos in images.json are links on shop and review sites that this network does not reach.",
+    "No inside picture of this unit was found; the exploded view of the predecessor DDJ-SB2 (SB2X) shows how such a unit goes together: one moulded control panel, key frames, pad rubber, boards, bottom chassis.",
+    "Whether the brushed cover is a plate of its own or one piece with the walls cannot be told from outside. On the DDJ-SB2 panel and walls are one piece.",
+    "The depth of the 15 screw wells is not visible.",
 ]
 P.brief = dict(
     summary="Two-deck, two-channel controller in black with red lit keys and silver jog wheels.",
@@ -1629,7 +1862,7 @@ P.flat_file(
     "work/flat.json",
     note="The others have several close edges (knob rings, sloped keys), which confuses the search; seen by eye at 3x on the overlay all 77 outlines sit on the right edge, within about 0.3 mm.",
 )
-for k, f in (("HERO", "hero"), ("FRONT", "front"), ("TOPANGLE", "topangle"), ("MIX", "mix")):
+for k, f in (("HERO", "hero"), ("FRONT", "front"), ("TOPANGLE", "topangle"), ("MIX", "mix"), ("UNDER", "below")):
     P.camera_file(k, f"work/cam-{f}.json")
 if __name__ == "__main__":
     sys.exit(

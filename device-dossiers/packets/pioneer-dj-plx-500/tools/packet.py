@@ -2,11 +2,15 @@
 
 import os, sys, math
 
-KIT = os.environ.get("MEASURE_KIT", "/home/user/measure-kit")
+KIT = os.environ.get("MEASURE_KIT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../tools/kit")
 sys.path.insert(0, KIT)
 from kit import *
 
-P = Packet("pioneer-dj-plx-500", raw=os.environ.get("RAW", "/home/user/raw/pioneer-dj-plx-500"), kit=KIT)
+P = Packet(
+    "pioneer-dj-plx-500",
+    raw=os.environ.get("RAW") or os.path.join(os.environ.get("RAW_ROOT", "raw"), "pioneer-dj-plx-500"),
+    kit=KIT,
+)
 M = "manual/PLX-500_DRH1378E_manual.pdf"
 P.source(
     "M7", M, page=7, title="Operating instructions p.7: accessories, cartridge, weight and hinge drawings", tag="drw", tol=0.4

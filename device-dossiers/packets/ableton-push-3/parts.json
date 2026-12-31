@@ -1,0 +1,2284 @@
+{
+ "schema": "parts/2.0",
+ "id": "ableton-push-3",
+ "units": "mm",
+ "generated": "2026-12-24",
+ "how_to_read": "one entry per distinct physical piece; size and dims carry value, tag, source key (sources.json), tolerance and the drawing shape it was read from; profile rz = [radius, height above the piece's own base]",
+ "parts": [
+  {
+   "id": "case_shell",
+   "name": "Case, walls",
+   "kind": "chassis",
+   "count": 1,
+   "size": {
+    "w": {"v": 380.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 316.55, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.3, "how": "case outline in the joint fit; the four sharp tops give the same shape within 0.1 mm"},
+    "h": {
+     "v": 22.0,
+     "c": "photo",
+     "src": "SPEC+REAR+FR+FL",
+     "tol": 0.3,
+     "how": "\"Height (body)\", feet included: measured 28.5 +- 0.3 from the top edge to the foot - lower edge of the case"
+    }
+   },
+   "dims": {
+    "edge_corner_r": {"v": 2.0, "c": "photo", "src": "JOINT", "tol": 0.7, "how": "vertical edges"},
+    "top_edge_r": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "looks sharp in every picture, less than 0.5"},
+    "lower_edge_r": {"v": 2.4, "c": "photo", "src": "REAR+FR+FL", "tol": 0.4, "how": "rounding below the wall"},
+    "wall_h": {
+     "v": 19.6,
+     "c": "photo",
+     "src": "SPEC+REAR+FR+FL+RL",
+     "tol": 0.3,
+     "how": "\"Height (body)\", feet included: measured 28.5 +- 0.3 from the top edge to the foot - where the straight wall starts to round in"
+    },
+    "wall_thickness": {"v": 2.5, "c": "est", "src": null, "tol": 1, "how": "usual moulded wall, hidden"},
+    "lower_edge_z": {"v": 7.0, "c": "photo", "src": "REAR+FR+FL", "tol": 0.3, "how": "lower edge of the case"}
+   },
+   "profile": {
+    "kind": "outline_xz",
+    "what": "outline of the case seen from the front, pulled along the depth; the front and rear wall have the same rounding below; heights from the desk",
+    "pts": [
+     [0, 27.0], [0.0, 9.4], [0.08, 8.78], [0.32, 8.2], [0.7, 7.7], [1.2, 7.32], [1.78, 7.08], [2.4, 7.0], [377.6, 7.0], [378.22, 7.08], [378.8, 7.32], [379.3, 7.7],
+     [379.68, 8.2], [379.92, 8.78], [380.0, 9.4], [380, 27.0]
+    ],
+    "c": "photo",
+    "src": "REAR+FR+FL",
+    "tol": 0.3
+   },
+   "look": {"type": "chassis"},
+   "material": "plastic (REC: plastic faceplate; the walls are the same piece)",
+   "colour": "#2a2e30",
+   "finish": "fine matt grain, soft to the touch, no gloss",
+   "detail": [
+    "Straight upright walls 19.6 mm high; below them the edge rounds in with a 2.4 mm radius and ends 7.0 mm above the desk.",
+    "The top edge is sharp all round, the four upright edges have about 2 mm radius.",
+    "Front, left and right wall carry nothing: no print, no screw, no socket.",
+    "Walls and top face are one moulding without a seam. The packet splits them only so that the openings can be cut into a flat plate."
+   ],
+   "references": [
+    {
+     "source": "FR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454632_800.jpg",
+     "shows": "front and right wall, lower rounding",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [8.7, 11.1, 791.4, 569.5]
+    },
+    {
+     "source": "FL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454631_800.jpg",
+     "shows": "front and left wall",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [9.9, 10.0, 788.9, 567.6]
+    },
+    {
+     "source": "RL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454666_800.jpg",
+     "shows": "rear and left wall",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [2.8, 10.8, 797.0, 596.8]
+    },
+    {"source": "REC", "url": "https://www.recordingmag.com/january-2024-ableton-push-3/", "shows": "says the faceplate is plastic"}
+   ],
+   "build": [
+    "Extrude the outline 316.55 mm along the depth and round the lower front and rear edges with the same 2.4 mm radius.",
+    "Round the four upright edges 2 mm.",
+    "Join it with the top face: no seam may show."
+   ],
+   "unknown": ["wall thickness", "kind of plastic", "ribs inside"],
+   "used_for": ["case"]
+  },
+  {
+   "id": "top_cover",
+   "name": "Top face of the case",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 380.0, "c": "pub", "src": "SPEC"},
+    "d": {"v": 316.55, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.3, "how": "case outline in the joint fit; the four sharp tops give the same shape within 0.1 mm"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.8, "how": "usual moulded wall, hidden"}
+   },
+   "look": {"type": "plate"},
+   "material": "plastic (REC)",
+   "colour": "#303437",
+   "finish": "fine matt grain, soft to the touch",
+   "detail": [
+    "No printing on the face itself: every word and icon sits on a key and shines through it.",
+    "The openings follow the keys with a gap of 0.35 mm all round.",
+    "The colour of the keys is the same as the face."
+   ],
+   "references": [
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "whole face, straight from above",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer"
+    },
+    {
+     "source": "SHOP4",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row4-live_17613524-2481-4540-8238-1b0c834f459b.jpg?v=1796806728",
+     "shows": "whole face at 2.67 px per mm",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [285.0, 257.0, 1315.0, 1118.0]
+    },
+    {
+     "source": "OFF",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454671_800.jpg",
+     "shows": "face with the lights off",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer"
+    }
+   ],
+   "build": ["Flat plate, cut every opening (assembly.json gives them), 0.2 to 0.3 mm edge radius.", "Merge with the walls."],
+   "unknown": ["thickness"],
+   "used_for": ["cover"]
+  },
+  {
+   "id": "bottom_plate",
+   "name": "Back plate",
+   "kind": "plate",
+   "count": 1,
+   "size": {
+    "w": {"v": 376.2, "c": "photo", "src": "BOTTOM", "tol": 0.4, "how": "seam line on both sides"},
+    "d": {"v": 312.75, "c": "photo", "src": "BOTTOM", "tol": 0.4, "how": "seam line front and rear"},
+    "h": {"v": 1.5, "c": "est", "src": null, "tol": 0.5, "how": "sheet metal, edge not visible"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.0, "c": "est", "src": null, "tol": 1, "how": "follows the case"},
+    "seam_from_side": {"v": 1.9, "c": "photo", "src": "BOTTOM", "tol": 0.4, "how": "dark line"}
+   },
+   "look": {"type": "plate"},
+   "material": "metal (IFIXIT, MSLINN: metal back plate)",
+   "colour": "#1e2424",
+   "finish": "matt black, fine grain",
+   "detail": [
+    "Flat plate let into the case from below, dark seam line about 1.9 mm in from the walls.",
+    "11 outer screws, 3 smaller middle screws, 5 round plugs in the holes for the heat sink.",
+    "A lifting hole lies under the foot at the far left (UPG).",
+    "White safety print along the front edge, a white sticker and a black label; a sunk maker mark in the middle (left blank here)."
+   ],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454661_800.jpg",
+     "shows": "whole plate, straight from below",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer"
+    },
+    {"source": "UPG", "url": "https://www.ableton.com/en/push/push-upgrade-guide/", "shows": "clips: screws out, plugs, lifter, plate off"},
+    {"source": "IFIXIT", "url": "https://www.ifixit.com/News/94064/all-upgrades-should-work-like-abletons-push-3-", "shows": "plate off, step photos"},
+    {"source": "MSLINN", "url": "https://www.mslinn.com/av_studio/ableton-push-nvme.html", "shows": "plate and screws of a standalone unit"}
+   ],
+   "build": ["Flat plate with 2 mm corners, 0.2 mm edge radius, set 0.75 mm below the lower case edge.", "Counterbore the 14 screw holes and the 5 plug holes."],
+   "unknown": ["metal and thickness", "shape of its inner side"],
+   "used_for": ["back_plate"]
+  },
+  {
+   "id": "foot",
+   "name": "Rubber foot",
+   "kind": "foot",
+   "count": 4,
+   "size": {
+    "dia": {"v": 40.0, "c": "photo", "src": "BOTTOM", "tol": 0.5, "how": "outer edge, four feet"},
+    "h": {"v": 6.25, "c": "photo", "src": "REAR+REARHI+FR+FL", "tol": 0.25, "how": "gap between the desk and the bottom plate"}
+   },
+   "dims": {"edge_r": {"v": 1.4, "c": "photo", "src": "BOTTOM", "tol": 0.5, "how": "dark ring at the edge"}},
+   "profile": {"kind": "revolve", "rz": [[0, 0], [18.6, 0], [19.6, 0.4], [20, 1.4], [20, 6.25], [0, 6.25]], "base": "desk", "c": "photo", "src": "BOTTOM+REAR", "tol": 0.5},
+   "look": {"type": "foot"},
+   "material": "rubber (est)",
+   "colour": "#202526",
+   "finish": "matt",
+   "detail": ["Large flat disc with a small round edge."],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454661_800.jpg",
+     "shows": "four feet from below",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [596.4, 33.0, 682.5, 118.8]
+    },
+    {
+     "source": "REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454652_800.jpg",
+     "shows": "feet under the rear wall",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [60.0, 40.0, 780.0, 108.0]
+    },
+    {"source": "UPG", "url": "https://www.ableton.com/en/push/push-upgrade-guide/", "shows": "foot at the far left covers the lifting hole"}
+   ],
+   "build": ["Revolve the outline."],
+   "unknown": ["how it is fixed (glued or in a recess)"],
+   "used_for": ["foot_rear_left", "foot_rear_right", "foot_front_left", "foot_front_right"]
+  },
+  {
+   "id": "screw_outer",
+   "name": "Screw of the back plate, outer",
+   "kind": "screw",
+   "count": 11,
+   "size": {
+    "dia": {"v": 6.7, "c": "photo", "src": "BOTTOM", "tol": 0.3, "how": "head, 11 of them"},
+    "h": {"v": 1.6, "c": "est", "src": null, "tol": 0.5, "how": "usual flat head"}
+   },
+   "dims": {
+    "cross_w": {"v": 3.3, "c": "photo", "src": "BOTTOM", "tol": 0.4, "how": "arms of the cross"},
+    "gap_ring_w": {"v": 0.5, "c": "photo", "src": "BOTTOM", "tol": 0.2, "how": "dark ring round the head"}
+   },
+   "look": {"type": "screw"},
+   "material": "steel (est)",
+   "colour": "#272a2c",
+   "finish": "black, flat head, cross recess",
+   "detail": ["The head sits level with the plate in a round recess; a dark ring shows round it."],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454661_800.jpg",
+     "shows": "eleven screws along the edge",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [337.9, 7.8, 382.4, 41.4]
+    },
+    {"source": "UPG", "url": "https://www.ableton.com/en/push/push-upgrade-guide/", "shows": "clip: outer screws"},
+    {"source": "FORUMS", "url": "https://forum.ableton.com/viewtopic.php?p=1837523", "shows": "thread sizes, not settled"}
+   ],
+   "build": ["Flat disc with a cross recess about 1 mm deep, level with the plate."],
+   "unknown": ["thread: FORUMS gives M2.5 x 6 (first post) and later M3 x 20 for the outer screws, M2 x 4 for the middle ones: not settled", "depth of the recess"],
+   "used_for": [
+    "screw_outer_1",
+    "screw_outer_2",
+    "screw_outer_3",
+    "screw_outer_4",
+    "screw_outer_5",
+    "screw_outer_6",
+    "screw_outer_7",
+    "screw_outer_8",
+    "screw_outer_9",
+    "screw_outer_10",
+    "screw_outer_11"
+   ]
+  },
+  {
+   "id": "screw_middle",
+   "name": "Screw of the back plate, middle",
+   "kind": "screw",
+   "count": 3,
+   "size": {
+    "dia": {"v": 6.1, "c": "photo", "src": "BOTTOM", "tol": 0.3, "how": "head, 3 of them"},
+    "h": {"v": 1.4, "c": "est", "src": null, "tol": 0.5, "how": "usual flat head"}
+   },
+   "dims": {"cross_w": {"v": 3.0, "c": "photo", "src": "BOTTOM", "tol": 0.5, "how": "arms of the cross"}},
+   "look": {"type": "screw"},
+   "material": "steel (est)",
+   "colour": "#0e0f11",
+   "finish": "deep black, shiny recess",
+   "detail": ["Smaller and blacker than the outer screws."],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454661_800.jpg",
+     "shows": "three screws across the middle",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [236.6, 389.4, 481.8, 424.8]
+    },
+    {"source": "UPG", "url": "https://www.ableton.com/en/push/push-upgrade-guide/", "shows": "clip: \"three smaller screws\" in the middle"},
+    {"source": "FORUMS", "url": "https://forum.ableton.com/viewtopic.php?p=1837523", "shows": "M2 x 4"}
+   ],
+   "build": ["Flat disc with a cross recess."],
+   "unknown": ["thread: FORUMS gives M2.5 x 6 (first post) and later M3 x 20 for the outer screws, M2 x 4 for the middle ones: not settled"],
+   "used_for": ["screw_middle_1", "screw_middle_2", "screw_middle_3"]
+  },
+  {
+   "id": "hole_plug",
+   "name": "Plug in a heat sink hole",
+   "kind": "other",
+   "count": 5,
+   "size": {
+    "dia": {"v": 6.0, "c": "photo", "src": "BOTTOM", "tol": 0.4, "how": "outer edge, 5 of them"},
+    "h": {"v": 0.9, "c": "photo", "src": "REAR+BOTTOM", "tol": 0.3, "how": "one plug shows under the rear wall as a small bump; shadow at the rim"}
+   },
+   "dims": {"top_bevel": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "soft edge"}},
+   "look": {"type": "plug"},
+   "material": "rubber or plastic (est)",
+   "colour": "#212526",
+   "finish": "matt, colour of the plate",
+   "detail": ["Controller version only: the heat sink of the standalone version uses these holes."],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454661_800.jpg",
+     "shows": "five plain discs",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [166.1, 29.4, 201.6, 64.8]
+    },
+    {"source": "UPG", "url": "https://www.ableton.com/en/push/push-upgrade-guide/", "shows": "clip: the five hole covers come out"},
+    {
+     "source": "KIT2",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624351/20423241_800.jpg",
+     "shows": "the heat sink has its holes at the same five places",
+     "found_on": "https://www.thomannmusic.com/ableton_push_3_upgrade_kit.htm"
+    }
+   ],
+   "build": ["Flat disc with a soft edge."],
+   "used_for": ["plug_1", "plug_2", "plug_3", "plug_4", "plug_5"]
+  },
+  {
+   "id": "serial_sticker",
+   "name": "White sticker with serial number",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 48.4, "c": "photo", "src": "BOTTOM", "tol": 0.4},
+    "d": {"v": 13.1, "c": "photo", "src": "BOTTOM", "tol": 0.4},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "paper sticker"}
+   },
+   "look": {"type": "label"},
+   "material": "paper or film (est)",
+   "colour": "#dfe4e7",
+   "finish": "matt white, black print",
+   "printed": ["bar code x 171 to 205, y 293.4 to 297.2", "two lines of small text (serial number, code): use made-up characters"],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454661_800.jpg",
+     "shows": "white sticker near the front edge",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [305.3, 528.0, 413.1, 570.6]
+    },
+    {"source": "FAQ", "url": "https://help.ableton.com/hc/en-us/articles/8483166334748-Push-3-Technical-FAQ", "shows": "the serial number is on the bottom"}
+   ],
+   "build": ["Thin rectangle with a bar code and two text lines."],
+   "used_for": ["serial_sticker"]
+  },
+  {
+   "id": "origin_label",
+   "name": "Black label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 35.0, "c": "photo", "src": "BOTTOM", "tol": 0.4},
+    "d": {"v": 6.5, "c": "photo", "src": "BOTTOM", "tol": 0.4},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "film label"}
+   },
+   "look": {"type": "label"},
+   "material": "film (est)",
+   "colour": "#2a2d2f",
+   "finish": "satin black, white print",
+   "printed": ["\"Assembled in China\", x 185.5 to 198.7, y 308.0 to 309.6"],
+   "references": [
+    {
+     "source": "BOTTOM",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454661_800.jpg",
+     "shows": "black label under the white sticker",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [312.5, 555.0, 396.9, 585.0]
+    },
+    {"url": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer", "shows": "product page of the photo"}
+   ],
+   "build": ["Thin rectangle with one line of white text."],
+   "used_for": ["origin_label"]
+  },
+  {
+   "id": "pad_sheet",
+   "name": "Pad sheet, floor of the grooves",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 230.9, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "outer edge of the 64 pads"},
+    "d": {"v": 173.18, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "outer edge of the 64 pads"},
+    "h": {"v": 2.0, "c": "est", "src": null, "tol": 1, "how": "as thick as the face; only its top shows"}
+   },
+   "dims": {
+    "opening_w": {"v": 231.6, "c": "est", "src": null, "tol": 0.4, "how": "0.35 gap on each side, as at the keys"},
+    "opening_d": {"v": 173.9, "c": "est", "src": null, "tol": 0.4, "how": "0.35 gap on each side, as at the keys"},
+    "opening_corner_r": {"v": 0.8, "c": "est", "src": null, "tol": 0.4, "how": "corner of the field looks almost square"},
+    "pitch_x": {"v": 29.03, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.02, "how": "mean of 7"},
+    "pitch_y": {"v": 21.81, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.02, "how": "mean of 7"},
+    "groove_w_x": {"v": 1.35, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.15, "how": "between two columns"},
+    "groove_w_y": {"v": 1.29, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.15, "how": "between two rows"}
+   },
+   "look": {"type": "label", "style": "white sheet under the pads"},
+   "material": "white translucent silicone (est)",
+   "colour": "#dfe3e6",
+   "finish": "matt",
+   "detail": [
+    "All 64 pads look like one white sheet: the floor of the grooves is the same material, a little greyer.",
+    "The groove floor lies about level with the case face.",
+    "Tiny dark dots show where the grooves meet the case edge."
+   ],
+   "light": {"legend_colour": "#f6f8fa", "where": "the grooves pick up a little light of the pads"},
+   "references": [
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "grooves between the pads",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [600.2, 668.2, 764.9, 792.9]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "grooves between the pads",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [223.0, 284.7, 336.7, 371.4]
+    },
+    {
+     "source": "CLOSEL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454641_800.jpg",
+     "shows": "grooves between the pads",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [277.4, 197.8, 449.1, 308.0]
+    },
+    {
+     "source": "OFF",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454671_800.jpg",
+     "shows": "white sheet with the lights off",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [330.0, 260.0, 700.0, 520.0]
+    }
+   ],
+   "build": ["One sheet, top level with the case face; the pads grow out of it."],
+   "unknown": ["whether the sheet is glued or held by the case", "thickness"],
+   "used_for": ["pads.sheet"]
+  },
+  {
+   "id": "pad",
+   "name": "Pad",
+   "kind": "pad",
+   "count": 64,
+   "size": {
+    "w": {"v": 27.68, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "pitch minus groove"},
+    "d": {"v": 20.52, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "pitch minus groove"},
+    "h": {"v": 0.75, "c": "photo", "src": "JOINT", "tol": 0.25, "how": "height sweep in five angled pictures"},
+    "corner_r": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "corners look almost square in the sharp tops"}
+   },
+   "dims": {"top_bevel": {"v": 0.4, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "soft top rim"}},
+   "look": {"type": "performance_pad", "style": "pad_rgb", "photo_color": "#f2f6f9"},
+   "material": "white translucent silicone (est)",
+   "colour": "#f2f6f9",
+   "finish": "matt, very fine grain",
+   "detail": [
+    "Off: plain white (#f2f6f9), no print, no frame.",
+    "On: the whole pad glows in its colour, brightest in the middle, about 25 % darker toward the rim; a little light spills into the grooves.",
+    "Firm: it does not visibly sink in."
+   ],
+   "light": {"colour": "#f6f8fa", "where": "whole pad from below, brightest in the middle, RGB", "off": "#f2f6f9"},
+   "motion": {
+    "kind": "press",
+    "axis": "z",
+    "travel_mm": {"v": 0.3, "c": "est", "src": null, "tol": 0.3, "how": "pressure pad, no travel to be seen"},
+    "senses": "velocity, pressure and finger place in x and y (SPEC)"
+   },
+   "references": [
+    {
+     "source": "CLOSEL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454641_800.jpg",
+     "shows": "pads with soft rims",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [277.4, 197.8, 449.1, 308.0]
+    },
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "pads with soft rims",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [600.2, 668.2, 764.9, 792.9]
+    },
+    {
+     "source": "FRONTHI",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454676_800.jpg",
+     "shows": "pads with soft rims",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [261.3, 198.1, 380.9, 264.3]
+    },
+    {
+     "source": "OFF",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454671_800.jpg",
+     "shows": "white pads with the lights off",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [330.0, 260.0, 700.0, 520.0]
+    },
+    {
+     "source": "S_PADS",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-with-processor-live-suite-row1-pads_c7032c0f-0f57-4ca9-833c-11819a00f858.jpg?v=1796806757",
+     "shows": "pads lit in pink and white",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3-with-processor",
+     "crop_px": [560.0, 400.0, 1430.0, 910.0]
+    }
+   ],
+   "build": ["Rounded box 27.68 x 20.52 x 0.75 with a 0.4 mm soft top rim.", "Emission texture: soft round glow, full in the middle."],
+   "unknown": ["feel and hardness", "sensor under the pad"],
+   "used_for": [
+    "pad.11",
+    "pad.12",
+    "pad.13",
+    "pad.14",
+    "pad.15",
+    "pad.16",
+    "pad.17",
+    "pad.18",
+    "pad.21",
+    "pad.22",
+    "pad.23",
+    "pad.24",
+    "pad.25",
+    "pad.26",
+    "pad.27",
+    "pad.28",
+    "pad.31",
+    "pad.32",
+    "pad.33",
+    "pad.34",
+    "pad.35",
+    "pad.36",
+    "pad.37",
+    "pad.38",
+    "pad.41",
+    "pad.42",
+    "pad.43",
+    "pad.44",
+    "pad.45",
+    "pad.46",
+    "pad.47",
+    "pad.48",
+    "pad.51",
+    "pad.52",
+    "pad.53",
+    "pad.54",
+    "pad.55",
+    "pad.56",
+    "pad.57",
+    "pad.58",
+    "pad.61",
+    "pad.62",
+    "pad.63",
+    "pad.64",
+    "pad.65",
+    "pad.66",
+    "pad.67",
+    "pad.68",
+    "pad.71",
+    "pad.72",
+    "pad.73",
+    "pad.74",
+    "pad.75",
+    "pad.76",
+    "pad.77",
+    "pad.78",
+    "pad.81",
+    "pad.82",
+    "pad.83",
+    "pad.84",
+    "pad.85",
+    "pad.86",
+    "pad.87",
+    "pad.88"
+   ]
+  },
+  {
+   "id": "display_window",
+   "name": "Display window",
+   "kind": "display",
+   "count": 1,
+   "size": {
+    "w": {"v": 231.4, "c": "photo", "src": "JOINT", "tol": 0.3, "how": "edge of the window"},
+    "d": {"v": 40.8, "c": "photo", "src": "JOINT", "tol": 0.3, "how": "edge of the window"},
+    "h": {"v": 0.45, "c": "photo", "src": "JOINT", "tol": 0.25, "how": "stands above the face in the low views"},
+    "corner_r": {"v": 0.65, "c": "photo", "src": "JOINT", "tol": 0.3, "how": "window corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 232.1, "c": "photo", "src": "JOINT", "tol": 0.3, "how": "dark gap 0.35 on each side"},
+    "opening_d": {"v": 41.5, "c": "photo", "src": "JOINT", "tol": 0.3, "how": "dark gap 0.35 on each side"},
+    "opening_corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "case opening"},
+    "picture_w": {"v": 231.5, "c": "photo", "src": "JOINT", "tol": 0.5, "how": "lit area, 960 pixels"},
+    "picture_d": {"v": 38.6, "c": "photo", "src": "JOINT", "tol": 0.3, "how": "lit area, 160 pixels"},
+    "pixel": {"v": 0.24, "c": "photo", "src": "JOINT", "tol": 0.0, "how": "231.5 / 960"},
+    "picture_plane_below_window": {"v": 5.3, "c": "photo", "src": "JOINT", "tol": 1.0, "how": "the picture slides 2.9 mm against the face in the angled views; corrected for glass"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "sharp edge"}
+   },
+   "look": {"type": "display", "style": "lcd"},
+   "material": "clear window with a black border (glass or plastic not found)",
+   "colour": "#0b0d11",
+   "finish": "gloss black, mirrors the room; #51575a in the flash with the panel off",
+   "detail": [
+    "The window reaches as far as the picture: on the long sides the picture ends 1.1 mm inside the window, at the short ends it fills it.",
+    "The picture lies clearly deeper than the window top: seen at an angle it slides under the edge."
+   ],
+   "light": {"legend_colour": "#ffffff", "where": "LCD behind the window; draw our own generic screen, never the maker's"},
+   "references": [
+    {
+     "source": "SHOP4",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row4-live_17613524-2481-4540-8238-1b0c834f459b.jpg?v=1796806728",
+     "shows": "display window and its edge",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [480.1, 414.7, 1114.4, 542.1]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "display window and its edge",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [142.1, 114.9, 570.0, 204.3]
+    },
+    {
+     "source": "CLOSEL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454641_800.jpg",
+     "shows": "display window and its edge",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [27.2, 17.0, 419.4, 293.1]
+    },
+    {
+     "source": "FRONTHI",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454676_800.jpg",
+     "shows": "display window and its edge",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [190.1, 83.8, 614.9, 146.4]
+    },
+    {
+     "source": "OFF",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454671_800.jpg",
+     "shows": "window with the panel off",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [330.0, 130.0, 700.0, 215.0]
+    },
+    {"source": "SWEELEE", "url": "https://www.sweelee.com.sg/products/ableton-push-3-with-live-12-intro", "shows": "screen size 230.4 x 38.4 mm"}
+   ],
+   "build": ["Window plate 0.45 mm proud in the opening.", "Dark box below it, screen plane 5.3 mm under the window top."],
+   "unknown": ["window material", "exact depth of the panel"],
+   "used_for": ["display"]
+  },
+  {
+   "id": "encoder",
+   "name": "Display encoder knob",
+   "kind": "encoder",
+   "count": 8,
+   "size": {
+    "dia": {"v": 12.26, "c": "photo", "src": "S_REAR+VF", "tol": 0.2, "how": "foot of the knob"},
+    "h": {
+     "v": 15.5,
+     "c": "photo",
+     "src": "JOINT+S_REAR+S_ANGLE",
+     "tol": 0.2,
+     "how": "nine solved pictures: side edge under the bright rim at 15.25 +- 0.15, rim 0.3; rear pictures 15.1 to 15.65; published 44.5 - 29 = 15.5"
+    },
+    "top_dia": {"v": 11.86, "c": "photo", "src": "JOINT+S_REAR", "tol": 0.15, "how": "just under the top rim"}
+   },
+   "dims": {
+    "top_face_dia": {"v": 11.45, "c": "photo", "src": "SHOPS", "tol": 0.2, "how": "edge of the flat top, seen from above"},
+    "top_bevel": {"v": 0.3, "c": "photo", "src": "SHOPS+S_ANGLE", "tol": 0.15, "how": "bright ring round the top"},
+    "gap_under": {"v": 0.5, "c": "photo", "src": "VF+S_REAR", "tol": 0.3, "how": "dark line between knob and face"},
+    "shaft_dia": {"v": 6.0, "c": "est", "src": null, "tol": 1, "how": "hidden under the knob; usual shaft"},
+    "opening_dia": {"v": 8.0, "c": "est", "src": null, "tol": 2, "how": "hole for the shaft, hidden under the knob"}
+   },
+   "profile": {
+    "kind": "revolve",
+    "rz": [[3, 0], [3, 0.5], [6.13, 0.5], [5.93, 15.2], [5.7, 15.5], [0, 15.5]],
+    "base": "top face",
+    "c": "photo",
+    "src": "JOINT+S_REAR+VF",
+    "tol": 0.25
+   },
+   "look": {"type": "encoder", "style": "smooth no_pointer", "cap_color": "#24282a", "body_color": "#101214"},
+   "material": "plastic (est)",
+   "colour": "#1c1f21",
+   "finish": "satin black, smooth side, very fine matt flat top (#393e41 to #505457 in the flash), thin bright rim",
+   "detail": ["Plain round knob, no ribs, no pointer, no print.", "The side leans in by 0.2 mm from foot to top.", "It floats 0.5 mm above the face."],
+   "motion": {
+    "kind": "rotate",
+    "axis": "z",
+    "endless": true,
+    "steps_per_turn": {"v": 210.0, "c": "3p", "src": "ENCDOC", "tol": 5, "how": "about 210 steps a turn, no clicks"},
+    "touch": "senses the finger"
+   },
+   "mount": "pushed on a shaft (not visible)",
+   "references": [
+    {
+     "source": "REARHI",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454681_800.jpg",
+     "shows": "row of eight knobs",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [168.2, 352.7, 635.1, 420.1]
+    },
+    {
+     "source": "CLOSER",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454651_800.jpg",
+     "shows": "row of eight knobs",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [435.4, 0.0, 793.2, 171.1]
+    },
+    {
+     "source": "FRONTHI",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454676_800.jpg",
+     "shows": "row of eight knobs",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [201.5, 10.2, 605.5, 68.0]
+    },
+    {
+     "source": "VF",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/videoframe_3285.png?v=1717690745",
+     "shows": "knobs from behind at 4.9 px per mm",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [580.0, 395.0, 1240.0, 490.0]
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-with-processor-live-suite-row4-sampler_a10218d6-461d-4d37-a201-bbd5ff65f8c9.jpg?v=1796806777",
+     "shows": "knob tops, rims and sides, very sharp",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3-with-processor",
+     "crop_px": [205.0, 135.0, 575.0, 545.0]
+    }
+   ],
+   "build": ["Revolve the outline.", "Fine matt normal on the flat top, satin side."],
+   "unknown": ["shaft", "material"],
+   "used_for": ["encoder.1", "encoder.2", "encoder.3", "encoder.4", "encoder.5", "encoder.6", "encoder.7", "encoder.8"]
+  },
+  {
+   "id": "volume_knob",
+   "name": "Volume knob",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 23.9, "c": "photo", "src": "JOINT", "tol": 0.25, "how": "foot"},
+    "h": {"v": 10.9, "c": "photo", "src": "JOINT", "tol": 0.25, "how": "solved pictures: side edge under the bright rim at 10.58 +- 0.1 (five), rim 0.3"},
+    "top_dia": {"v": 23.55, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "under the top rim"}
+   },
+   "dims": {
+    "top_face_dia": {"v": 23.25, "c": "photo", "src": "SHOPS", "tol": 0.2, "how": "edge of the flat top"},
+    "top_bevel": {"v": 0.3, "c": "photo", "src": "SHOPS", "tol": 0.15, "how": "bright ring round the top"},
+    "gap_under": {"v": 0.5, "c": "photo", "src": "JOINT", "tol": 0.3, "how": "dark line"},
+    "shaft_dia": {"v": 6.0, "c": "est", "src": null, "tol": 1, "how": "hidden under the knob; usual shaft"},
+    "opening_dia": {"v": 8.0, "c": "est", "src": null, "tol": 2, "how": "hole for the shaft, hidden"}
+   },
+   "profile": {"kind": "revolve", "rz": [[4, 0], [4, 0.5], [11.95, 0.5], [11.78, 10.6], [11.5, 10.9], [0, 10.9]], "base": "top face", "c": "photo", "src": "JOINT", "tol": 0.25},
+   "look": {"type": "encoder", "style": "large smooth no_pointer", "cap_color": "#24282a", "body_color": "#101214"},
+   "material": "plastic (est)",
+   "colour": "#1c1f21",
+   "finish": "satin black, smooth, thin bright rim",
+   "detail": ["Same plain shape as the display encoders, twice as wide.", "No print next to it."],
+   "motion": {
+    "kind": "rotate and press",
+    "axis": "z",
+    "endless": true,
+    "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual push switch"},
+    "touch": "senses the finger",
+    "note": "turns in steps (FORUMQ); MAG says it presses in"
+   },
+   "references": [
+    {
+     "source": "CLOSEL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454641_800.jpg",
+     "shows": "volume knob at the left",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [0.0, 282.0, 45.7, 370.3]
+    },
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "volume knob at the left",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [309.3, 438.8, 388.7, 520.8]
+    },
+    {
+     "source": "RL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454666_800.jpg",
+     "shows": "volume knob at the left",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [408.6, 467.2, 498.2, 535.5]
+    },
+    {
+     "source": "S_PADS",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-with-processor-live-suite-row1-pads_c7032c0f-0f57-4ca9-833c-11819a00f858.jpg?v=1796806757",
+     "shows": "knob at the rear left",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3-with-processor",
+     "crop_px": [345.0, 370.0, 445.0, 480.0]
+    }
+   ],
+   "build": ["Revolve the outline."],
+   "unknown": ["shaft", "push travel"],
+   "used_for": ["volume"]
+  },
+  {
+   "id": "tempo_knob",
+   "name": "Tempo and swing knob",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 15.7, "c": "photo", "src": "JOINT", "tol": 0.25, "how": "foot"},
+    "h": {"v": 10.8, "c": "photo", "src": "JOINT", "tol": 0.25, "how": "solved pictures: side edge under the bright rim at 10.55 +- 0.15 (eight), rim 0.3"},
+    "top_dia": {"v": 15.5, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "under the top rim"}
+   },
+   "dims": {
+    "top_face_dia": {"v": 15.35, "c": "photo", "src": "SHOPS", "tol": 0.2, "how": "edge of the flat top"},
+    "top_bevel": {"v": 0.3, "c": "photo", "src": "SHOPS", "tol": 0.15, "how": "bright ring round the top"},
+    "gap_under": {"v": 0.5, "c": "photo", "src": "JOINT", "tol": 0.3, "how": "dark line"},
+    "shaft_dia": {"v": 6.0, "c": "est", "src": null, "tol": 1, "how": "hidden under the knob; usual shaft"},
+    "opening_dia": {"v": 8.0, "c": "est", "src": null, "tol": 2, "how": "hole for the shaft, hidden"}
+   },
+   "profile": {"kind": "revolve", "rz": [[3.5, 0], [3.5, 0.5], [7.85, 0.5], [7.75, 10.5], [7.45, 10.8], [0, 10.8]], "base": "top face", "c": "photo", "src": "JOINT", "tol": 0.25},
+   "look": {"type": "encoder", "style": "smooth no_pointer", "cap_color": "#24282a", "body_color": "#101214"},
+   "material": "plastic (est)",
+   "colour": "#1c1f21",
+   "finish": "satin black, smooth, thin bright rim",
+   "detail": ["Plain round knob between the other two sizes."],
+   "motion": {
+    "kind": "rotate and press",
+    "axis": "z",
+    "endless": true,
+    "clicks_per_turn": {"v": 18.0, "c": "3p", "src": "ENCDOC", "tol": 0, "how": "detented, 18 steps a turn"},
+    "push_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual push switch"},
+    "touch": "senses the finger"
+   },
+   "references": [
+    {
+     "source": "CLOSEL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454641_800.jpg",
+     "shows": "tempo knob above the Tap Tempo key",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [70.9, 336.9, 154.5, 412.4]
+    },
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "tempo knob above the Tap Tempo key",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [320.0, 609.5, 380.7, 670.2]
+    },
+    {
+     "source": "FL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454631_800.jpg",
+     "shows": "tempo knob above the Tap Tempo key",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [107.3, 286.9, 160.7, 340.1]
+    },
+    {
+     "source": "S_PADS",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-with-processor-live-suite-row1-pads_c7032c0f-0f57-4ca9-833c-11819a00f858.jpg?v=1796806757",
+     "shows": "knob over the left keys",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3-with-processor",
+     "crop_px": [368.0, 480.0, 432.0, 565.0]
+    }
+   ],
+   "build": ["Revolve the outline."],
+   "unknown": ["shaft", "push travel"],
+   "used_for": ["tempo"]
+  },
+  {
+   "id": "jog_wheel",
+   "name": "Jog wheel",
+   "kind": "encoder",
+   "count": 1,
+   "size": {
+    "dia": {"v": 40.4, "c": "photo", "src": "JOINT", "tol": 0.3, "how": "foot"},
+    "h": {"v": 11.35, "c": "photo", "src": "JOINT", "tol": 0.25, "how": "solved pictures: side edge under the bright rim at 11.07 +- 0.2 (six), rim 0.3"},
+    "top_dia": {"v": 40.2, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "under the top rim"}
+   },
+   "dims": {
+    "top_face_dia": {"v": 39.9, "c": "photo", "src": "SHOPS", "tol": 0.2, "how": "edge of the flat top"},
+    "top_bevel": {"v": 0.3, "c": "photo", "src": "SHOPS+S_ANGLE", "tol": 0.15, "how": "thin bright ring round the top"},
+    "gap_under": {"v": 0.5, "c": "photo", "src": "JOINT", "tol": 0.3, "how": "dark line"},
+    "shaft_dia": {"v": 12.0, "c": "est", "src": null, "tol": 5, "how": "hidden; needs a stiff centre because it also tips left and right"},
+    "opening_dia": {"v": 16.0, "c": "est", "src": null, "tol": 6, "how": "hole for the centre, hidden under the wheel"}
+   },
+   "profile": {"kind": "revolve", "rz": [[6, 0], [6, 0.5], [20.2, 0.5], [20.1, 11.05], [19.8, 11.35], [0, 11.35]], "base": "top face", "c": "photo", "src": "JOINT", "tol": 0.25},
+   "look": {"type": "encoder", "style": "large smooth no_pointer", "cap_color": "#24282a", "body_color": "#101214"},
+   "material": "plastic cap (est)",
+   "colour": "#1c1f21",
+   "finish": "satin black, flat top with a very fine grain, thin bright rim",
+   "detail": ["Large plain disc, no finger dent, no print.", "The cap is pushed on, very tight (FORUMJ)."],
+   "motion": {
+    "kind": "rotate, press, tip left and right",
+    "axis": "z",
+    "endless": true,
+    "push_mm": {"v": 0.7, "c": "est", "src": null, "tol": 0.4, "how": "usual push switch"},
+    "tip_deg": {"v": 1.5, "c": "est", "src": null, "tol": 1, "how": "it clicks when pushed to the left or right; angle not found"},
+    "touch": "senses the finger",
+    "note": "turns in steps"
+   },
+   "references": [
+    {
+     "source": "CLOSER",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454651_800.jpg",
+     "shows": "jog wheel at the right",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [667.7, 171.4, 800.0, 275.9]
+    },
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "jog wheel at the right",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [1171.1, 414.7, 1298.5, 544.8]
+    },
+    {
+     "source": "FR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454632_800.jpg",
+     "shows": "jog wheel at the right",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [642.2, 206.4, 748.8, 298.2]
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-with-processor-live-suite-row4-sampler_a10218d6-461d-4d37-a201-bbd5ff65f8c9.jpg?v=1796806777",
+     "shows": "wheel from the rear right, very sharp",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3-with-processor",
+     "crop_px": [450.0, 655.0, 595.0, 785.0]
+    },
+    {"source": "FORUMJ", "url": "https://forum.ableton.com/viewtopic.php?p=1818333", "shows": "cap is pushed on"},
+    {"source": "JOGPRINT", "url": "https://www.printables.com/model/1198753-ableton-push-3-jog-wheel-grip-cover", "shows": "wheel under a printed cover"}
+   ],
+   "build": ["Revolve the outline."],
+   "unknown": ["shaft and tip angle", "number of clicks a turn"],
+   "used_for": ["jog"]
+  },
+  {
+   "id": "touch_strip",
+   "name": "Touch strip",
+   "kind": "strip",
+   "count": 1,
+   "size": {
+    "w": {"v": 19.3, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus the gap"},
+    "d": {"v": 172.4, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus the gap"},
+    "h": {"v": 0.45, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "as the keys beside it"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner"}
+   },
+   "dims": {
+    "opening_w": {"v": 20.0, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2},
+    "opening_d": {"v": 173.1, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "case opening"},
+    "top_bevel": {"v": 0.25, "c": "est", "src": null, "tol": 0.15, "how": "soft rim"},
+    "rib_w": {"v": 1.4, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.3, "how": "raised line between touch area and light band"},
+    "rib_h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "throws a thin shadow, as the ribs on the keys"},
+    "rib_len": {"v": 163.1, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.6, "how": "y 136.3 to 299.4"},
+    "touch_area_w": {"v": 14.5, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.4, "how": "left of the rib"}
+   },
+   "look": {"type": "touch_strip", "cap_color": "#26292b"},
+   "material": "rubber-like slab (est)",
+   "colour": "#26292b",
+   "finish": "matt, a little darker and smoother than the keys",
+   "detail": [
+    "One long slab. The finger slides on the wide left part; a raised line runs along its right side.",
+    "Right of the line is a narrow band with 31 lights behind it; one or a few shine as white dots about 1.4 mm wide.",
+    "On the maker's four straight-down pictures (an earlier unit) the lit dot sits on the raised line instead, at x 58.9."
+   ],
+   "light": {"legend_colour": "#ffffff", "where": "31 dots in the band right of the rib; nothing to see when off"},
+   "motion": {"kind": "touch"},
+   "references": [
+    {
+     "source": "SHOP4",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row4-live_17613524-2481-4540-8238-1b0c834f459b.jpg?v=1796806728",
+     "shows": "strip with rib and lit dot",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [402.7, 606.8, 468.8, 1086.4]
+    },
+    {
+     "source": "CLOSEL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454641_800.jpg",
+     "shows": "strip with rib and lit dot",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [122.1, 313.7, 555.2, 510.0]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "strip with rib and lit dot",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [90.7, 243.5, 139.6, 566.6]
+    },
+    {
+     "source": "FL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454631_800.jpg",
+     "shows": "strip with rib and lit dot",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [154.8, 279.0, 328.5, 493.8]
+    },
+    {
+     "source": "S_PADS",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-with-processor-live-suite-row1-pads_c7032c0f-0f57-4ca9-833c-11819a00f858.jpg?v=1796806757",
+     "shows": "whole strip, rib and lit dot",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3-with-processor",
+     "crop_px": [445.0, 470.0, 735.0, 920.0]
+    },
+    {"source": "STRIPDOC", "url": "https://github.com/danielknng/push3-protocol-docs/blob/HEAD/docs/sysex.md", "shows": "31 lights, light 0 at the player's end"}
+   ],
+   "build": ["Rounded slab, add the rib, 31 small emissive dots."],
+   "unknown": ["whether the dots shine through the slab or a slot"],
+   "used_for": ["touch_strip"]
+  },
+  {
+   "id": "key_display",
+   "name": "Display key",
+   "kind": "button",
+   "count": 16,
+   "size": {
+    "w": {"v": 25.35, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "d": {"v": 11.83, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "h": {"v": 0.45, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "height sweep on the angled pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the slab"}
+   },
+   "dims": {
+    "opening_w": {"v": 26.05, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_d": {"v": 12.53, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the opening"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "bright rim line in the angled light"}
+   },
+   "look": {"type": "button", "style": "rubber slab", "cap_color": "#303437"},
+   "material": "rubber-like (est)",
+   "colour": "#303437",
+   "finish": "matt, same grain as the case",
+   "detail": [
+    "One light bar on each key: at the rear row it lies 2.8 mm to the player's side of the middle, at the front row 2.9 mm to the rear, so it always points at the display.",
+    "Off: the words are almost invisible (#44484b on #34383a); they shine white when the key is ready.",
+    "Same colour and grain as the case, so only the thin gap and the rim light show the key."
+   ],
+   "light": {"legend_colour": "#ffffff", "where": "the bar, in any colour, fading to its ends", "off": "#717475"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short, firm click (SOS: keys firmer than before)"}},
+   "references": [
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "keys above and below the display",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [485.4, 353.4, 644.8, 403.4]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "keys above and below the display",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [145.5, 73.7, 255.9, 110.8]
+    },
+    {
+     "source": "CLOSEL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454641_800.jpg",
+     "shows": "keys above and below the display",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [0.0, 169.2, 109.2, 252.7]
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-with-processor-live-suite-row4-sampler_a10218d6-461d-4d37-a201-bbd5ff65f8c9.jpg?v=1796806777",
+     "shows": "keys with lit and dark bars",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3-with-processor",
+     "crop_px": [190.0, 190.0, 560.0, 600.0]
+    }
+   ],
+   "build": ["Rounded slab with a 0.2 mm soft rim, standing in its opening with a 0.35 mm gap.", "Emissive bar 20.3 x 1.15 mm with round ends."],
+   "unknown": ["hardness and travel"],
+   "used_for": [
+    "display_key.upper.1",
+    "display_key.lower.1",
+    "display_key.upper.2",
+    "display_key.lower.2",
+    "display_key.upper.3",
+    "display_key.lower.3",
+    "display_key.upper.4",
+    "display_key.lower.4",
+    "display_key.upper.5",
+    "display_key.lower.5",
+    "display_key.upper.6",
+    "display_key.lower.6",
+    "display_key.upper.7",
+    "display_key.lower.7",
+    "display_key.upper.8",
+    "display_key.lower.8"
+   ]
+  },
+  {
+   "id": "key_square",
+   "name": "Square key",
+   "kind": "button",
+   "count": 5,
+   "size": {
+    "w": {"v": 11.95, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "d": {"v": 12.0, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "h": {"v": 0.35, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "height sweep on the angled pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the slab"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.65, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_d": {"v": 12.7, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the opening"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "bright rim line in the angled light"}
+   },
+   "look": {"type": "button", "style": "rubber slab", "cap_color": "#303437"},
+   "material": "rubber-like (est)",
+   "colour": "#303437",
+   "finish": "matt, same grain as the case",
+   "detail": [
+    "Off: the words are almost invisible (#44484b on #34383a); they shine white when the key is ready.",
+    "Same colour and grain as the case, so only the thin gap and the rim light show the key."
+   ],
+   "light": {"legend_colour": "#f2f0f3", "where": "only the words and icons shine, from below", "off": "#44484b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short, firm click (SOS: keys firmer than before)"}},
+   "references": [
+    {
+     "source": "CLOSER",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454651_800.jpg",
+     "shows": "small square keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [601.7, 182.6, 748.1, 243.5]
+    },
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "small square keys",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [1125.8, 417.4, 1170.4, 600.8]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "small square keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [574.1, 117.5, 607.5, 243.5]
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-with-processor-live-suite-row4-sampler_a10218d6-461d-4d37-a201-bbd5ff65f8c9.jpg?v=1796806777",
+     "shows": "plus, swap and dash key",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3-with-processor",
+     "crop_px": [345.0, 580.0, 530.0, 760.0]
+    }
+   ],
+   "build": ["Rounded slab with a 0.2 mm soft rim, standing in its opening with a 0.35 mm gap."],
+   "unknown": ["hardness and travel"],
+   "used_for": ["undo", "save", "add", "swap", "main"]
+  },
+  {
+   "id": "key_scene",
+   "name": "Scene key",
+   "kind": "button",
+   "count": 8,
+   "size": {
+    "w": {"v": 11.92, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "d": {"v": 18.33, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "h": {"v": 0.5, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "height sweep on the angled pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the slab"}
+   },
+   "dims": {
+    "opening_w": {"v": 12.62, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_d": {"v": 19.03, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the opening"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "bright rim line in the angled light"}
+   },
+   "look": {"type": "button", "style": "rubber slab", "cap_color": "#303437"},
+   "material": "rubber-like (est)",
+   "colour": "#303437",
+   "finish": "matt, same grain as the case",
+   "detail": [
+    "Words and triangle glow only dimly when the key has nothing to do; white, green or another colour when it has.",
+    "Off: the words are almost invisible (#44484b on #34383a); they shine white when the key is ready.",
+    "Same colour and grain as the case, so only the thin gap and the rim light show the key."
+   ],
+   "light": {"legend_colour": "#4c5052", "where": "fraction and triangle, dim white; bright white, green or red in use", "off": "#44484b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short, firm click (SOS: keys firmer than before)"}},
+   "references": [
+    {
+     "source": "CLOSER",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454651_800.jpg",
+     "shows": "column of eight keys right of the pads",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [221.9, 224.8, 619.8, 373.0]
+    },
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "column of eight keys right of the pads",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [1125.8, 609.5, 1170.4, 1083.7]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "column of eight keys right of the pads",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [573.6, 245.9, 607.2, 564.7]
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-with-processor-live-suite-row4-sampler_a10218d6-461d-4d37-a201-bbd5ff65f8c9.jpg?v=1796806777",
+     "shows": "fractions and triangles",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3-with-processor",
+     "crop_px": [0.0, 740.0, 360.0, 1000.0]
+    }
+   ],
+   "build": ["Rounded slab with a 0.2 mm soft rim, standing in its opening with a 0.35 mm gap."],
+   "unknown": ["hardness and travel"],
+   "used_for": ["scene.1", "scene.2", "scene.3", "scene.4", "scene.5", "scene.6", "scene.7", "scene.8"]
+  },
+  {
+   "id": "key_strip",
+   "name": "Strip of four keys",
+   "kind": "button",
+   "count": 3,
+   "size": {
+    "w": {"v": 55.93, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "d": {"v": 11.95, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "h": {"v": 0.4, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "height sweep on the angled pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the slab"}
+   },
+   "dims": {
+    "opening_w": {"v": 56.63, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_d": {"v": 12.65, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the opening"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "bright rim line in the angled light"},
+    "rib_len": {"v": 7.9, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.4, "how": "y 38.5 to 46.4"},
+    "rib_w": {"v": 1.25, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.25, "how": "raised line, 1.1 to 1.4"},
+    "rib_h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "throws a thin shadow in low light; not measurable at this picture size"}
+   },
+   "look": {"type": "button", "style": "rubber slab", "cap_color": "#303437"},
+   "material": "rubber-like (est)",
+   "colour": "#303437",
+   "finish": "matt, same grain as the case",
+   "detail": [
+    "One slab with four switches: raised lines at 14, 27.9 and 41.8 mm part them.",
+    "Off: the words are almost invisible (#44484b on #34383a); they shine white when the key is ready.",
+    "Same colour and grain as the case, so only the thin gap and the rim light show the key."
+   ],
+   "light": {"legend_colour": "#f2f0f3", "where": "only the words and icons shine, from below", "off": "#44484b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short, firm click (SOS: keys firmer than before)"}},
+   "references": [
+    {
+     "source": "CLOSEL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454641_800.jpg",
+     "shows": "strip of four keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [0.0, 243.5, 8.0, 335.0]
+    },
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "strip of four keys",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [306.7, 356.0, 468.8, 400.7]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "strip of four keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [25.4, 75.2, 137.8, 108.8]
+    },
+    {
+     "source": "CLOSER",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454651_800.jpg",
+     "shows": "strip at the rear right",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [731.5, 169.1, 800.0, 237.3]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "says that raised ridges part the keys"},
+    {
+     "source": "S_ANGLE",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-with-processor-live-suite-row4-sampler_a10218d6-461d-4d37-a201-bbd5ff65f8c9.jpg?v=1796806777",
+     "shows": "strip with three ribs, very sharp",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3-with-processor",
+     "crop_px": [530.0, 590.0, 720.0, 725.0]
+    }
+   ],
+   "build": ["Rounded slab with a 0.2 mm soft rim, standing in its opening with a 0.35 mm gap.", "Three raised ribs across, 7.9 mm long."],
+   "unknown": ["hardness and travel"],
+   "used_for": ["strip.setup", "strip.track", "strip.view"]
+  },
+  {
+   "id": "key_tap",
+   "name": "Key block: Tap Tempo, Metronome, Quantize",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 27.07, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "d": {"v": 40.42, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "h": {"v": 0.45, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "height sweep on the angled pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the slab"}
+   },
+   "dims": {
+    "opening_w": {"v": 27.77, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_d": {"v": 41.12, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the opening"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "bright rim line in the angled light"},
+    "rib_len": {"v": 22.4, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.5, "how": "x 9.6 to 32"},
+    "rib_w": {"v": 1.25, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.25, "how": "raised line, 1.1 to 1.4"},
+    "rib_h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "throws a thin shadow in low light; not measurable at this picture size"}
+   },
+   "look": {"type": "button", "style": "rubber slab", "cap_color": "#303437"},
+   "material": "rubber-like (est)",
+   "colour": "#303437",
+   "finish": "matt, same grain as the case",
+   "detail": [
+    "One slab with three switches.",
+    "Off: the words are almost invisible (#44484b on #34383a); they shine white when the key is ready.",
+    "Same colour and grain as the case, so only the thin gap and the rim light show the key."
+   ],
+   "light": {"legend_colour": "#f2f0f3", "where": "only the words and icons shine, from below", "off": "#44484b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short, firm click (SOS: keys firmer than before)"}},
+   "references": [
+    {
+     "source": "CLOSEL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454641_800.jpg",
+     "shows": "block of three keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [111.7, 371.3, 257.1, 460.6]
+    },
+    {
+     "source": "SHOP4",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row4-live_17613524-2481-4540-8238-1b0c834f459b.jpg?v=1796806728",
+     "shows": "block of three keys",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [306.7, 668.2, 391.4, 790.3]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "block of three keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [26.5, 284.5, 87.1, 369.4]
+    },
+    {
+     "source": "FL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454631_800.jpg",
+     "shows": "block of three keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [116.4, 319.0, 198.4, 391.0]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "says that raised ridges part the keys"}
+   ],
+   "build": ["Rounded slab with a 0.2 mm soft rim, standing in its opening with a 0.35 mm gap.", "Two ribs across, 22.4 mm long."],
+   "unknown": ["hardness and travel"],
+   "used_for": ["block.tap"]
+  },
+  {
+   "id": "key_fixed",
+   "name": "Key block: Fixed Length, Automate",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 27.07, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "d": {"v": 21.53, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "h": {"v": 0.45, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "height sweep on the angled pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the slab"}
+   },
+   "dims": {
+    "opening_w": {"v": 27.77, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_d": {"v": 22.23, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the opening"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "bright rim line in the angled light"},
+    "rib_len": {"v": 22.4, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.5, "how": "x 9.6 to 32"},
+    "rib_w": {"v": 1.25, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.25, "how": "raised line, 1.1 to 1.4"},
+    "rib_h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "throws a thin shadow in low light; not measurable at this picture size"}
+   },
+   "look": {"type": "button", "style": "rubber slab", "cap_color": "#303437"},
+   "material": "rubber-like (est)",
+   "colour": "#303437",
+   "finish": "matt, same grain as the case",
+   "detail": [
+    "One slab with two switches.",
+    "Off: the words are almost invisible (#44484b on #34383a); they shine white when the key is ready.",
+    "Same colour and grain as the case, so only the thin gap and the rim light show the key."
+   ],
+   "light": {"legend_colour": "#f2f0f3", "where": "only the words and icons shine, from below", "off": "#44484b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short, firm click (SOS: keys firmer than before)"}},
+   "references": [
+    {
+     "source": "CLOSEL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454641_800.jpg",
+     "shows": "block of two keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [227.7, 417.4, 335.3, 493.8]
+    },
+    {
+     "source": "SHOP4",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row4-live_17613524-2481-4540-8238-1b0c834f459b.jpg?v=1796806728",
+     "shows": "block of two keys",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [306.7, 809.6, 391.4, 883.6]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "block of two keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [27.0, 378.9, 87.4, 431.7]
+    },
+    {
+     "source": "FL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454631_800.jpg",
+     "shows": "block of two keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [153.3, 374.9, 224.1, 429.7]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "says that raised ridges part the keys"}
+   ],
+   "build": ["Rounded slab with a 0.2 mm soft rim, standing in its opening with a 0.35 mm gap.", "One rib across."],
+   "unknown": ["hardness and travel"],
+   "used_for": ["block.fixed"]
+  },
+  {
+   "id": "key_new",
+   "name": "Key block: New, Capture, Record",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 27.07, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "d": {"v": 40.36, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "h": {"v": 0.45, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "height sweep on the angled pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the slab"}
+   },
+   "dims": {
+    "opening_w": {"v": 27.77, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_d": {"v": 41.06, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the opening"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "bright rim line in the angled light"},
+    "rib_len": {"v": 22.4, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.5, "how": "x 9.6 to 32"},
+    "rib_w": {"v": 1.25, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.25, "how": "raised line, 1.1 to 1.4"},
+    "rib_h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "throws a thin shadow in low light; not measurable at this picture size"}
+   },
+   "look": {"type": "button", "style": "rubber slab", "cap_color": "#303437"},
+   "material": "rubber-like (est)",
+   "colour": "#303437",
+   "finish": "matt, same grain as the case",
+   "detail": [
+    "One slab with three switches.",
+    "Off: the words are almost invisible (#44484b on #34383a); they shine white when the key is ready.",
+    "Same colour and grain as the case, so only the thin gap and the rim light show the key."
+   ],
+   "light": {"legend_colour": "#f2f0f3", "where": "only the words and icons shine, from below", "off": "#44484b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short, firm click (SOS: keys firmer than before)"}},
+   "references": [
+    {
+     "source": "CLOSEL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454641_800.jpg",
+     "shows": "block of three keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [308.1, 449.3, 459.8, 546.8]
+    },
+    {
+     "source": "SHOP4",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row4-live_17613524-2481-4540-8238-1b0c834f459b.jpg?v=1796806728",
+     "shows": "block of three keys",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [306.7, 903.0, 391.4, 1025.0]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "block of three keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [27.3, 441.2, 87.8, 525.9]
+    },
+    {
+     "source": "FL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454631_800.jpg",
+     "shows": "block of three keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [178.7, 413.4, 264.7, 490.9]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "says that raised ridges part the keys"}
+   ],
+   "build": ["Rounded slab with a 0.2 mm soft rim, standing in its opening with a 0.35 mm gap.", "Two ribs across."],
+   "unknown": ["hardness and travel"],
+   "used_for": ["block.new"]
+  },
+  {
+   "id": "key_play",
+   "name": "Play key",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 27.07, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "d": {"v": 18.7, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "h": {"v": 0.45, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "height sweep on the angled pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the slab"}
+   },
+   "dims": {
+    "opening_w": {"v": 27.77, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_d": {"v": 19.4, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the opening"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "bright rim line in the angled light"}
+   },
+   "look": {"type": "button", "style": "rubber slab", "cap_color": "#303437"},
+   "material": "rubber-like (est)",
+   "colour": "#303437",
+   "finish": "matt, same grain as the case",
+   "detail": [
+    "Off: the words are almost invisible (#44484b on #34383a); they shine white when the key is ready.",
+    "Same colour and grain as the case, so only the thin gap and the rim light show the key."
+   ],
+   "light": {"legend_colour": "#3cc8a0", "where": "triangle: green while it plays, white when stopped", "off": "#696d6e"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short, firm click (SOS: keys firmer than before)"}},
+   "references": [
+    {
+     "source": "CLOSEL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454641_800.jpg",
+     "shows": "Play key",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [411.6, 490.3, 513.8, 569.8]
+    },
+    {
+     "source": "SHOP4",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row4-live_17613524-2481-4540-8238-1b0c834f459b.jpg?v=1796806728",
+     "shows": "Play key",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [306.7, 1017.7, 391.4, 1083.7]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "Play key",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [27.7, 517.5, 88.0, 564.9]
+    },
+    {
+     "source": "FL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454631_800.jpg",
+     "shows": "Play key",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [211.2, 462.6, 282.2, 517.4]
+    }
+   ],
+   "build": ["Rounded slab with a 0.2 mm soft rim, standing in its opening with a 0.35 mm gap."],
+   "unknown": ["hardness and travel"],
+   "used_for": ["play"]
+  },
+  {
+   "id": "key_dpad",
+   "name": "Direction pad",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 38.8, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "d": {"v": 38.8, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "h": {"v": 0.5, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "height sweep on the angled pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the slab"}
+   },
+   "dims": {
+    "opening_w": {"v": 39.5, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_d": {"v": 39.5, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the opening"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "bright rim line in the angled light"},
+    "ring_outer": {"v": 14.2, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.3, "how": "x 346.0 to 360.2, y 124.4 to 138.6"},
+    "ring_inner": {"v": 11.5, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.3, "how": "x 347.4 to 358.9"},
+    "ring_h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "as the ribs"}
+   },
+   "look": {"type": "button", "style": "rubber slab", "cap_color": "#303437"},
+   "material": "rubber-like (est)",
+   "colour": "#303437",
+   "finish": "matt, same grain as the case",
+   "detail": [
+    "One slab with five switches: four sides and the middle.",
+    "The middle field lies level with the slab; only the ring stands up.",
+    "Off: the words are almost invisible (#44484b on #34383a); they shine white when the key is ready.",
+    "Same colour and grain as the case, so only the thin gap and the rim light show the key."
+   ],
+   "light": {"legend_colour": "#f2f0f3", "where": "only the words and icons shine, from below", "off": "#44484b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short, firm click (SOS: keys firmer than before)"}},
+   "references": [
+    {
+     "source": "CLOSER",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454651_800.jpg",
+     "shows": "direction pad",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [579.7, 229.8, 736.5, 307.9]
+    },
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "direction pad",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [1176.4, 556.1, 1293.2, 675.5]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "direction pad",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [607.8, 210.4, 689.1, 293.5]
+    },
+    {
+     "source": "S_ANGLE",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-with-processor-live-suite-row4-sampler_a10218d6-461d-4d37-a201-bbd5ff65f8c9.jpg?v=1796806777",
+     "shows": "square ring and four arrows",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3-with-processor",
+     "crop_px": [318.0, 745.0, 486.0, 895.0]
+    }
+   ],
+   "build": [
+    "Rounded slab with a 0.2 mm soft rim, standing in its opening with a 0.35 mm gap.",
+    "Raised square ring in the middle, 14.2 x 14.2 mm outside, 1.3 mm wide.",
+    "White dot 0.85 mm in its centre."
+   ],
+   "unknown": ["hardness and travel"],
+   "used_for": ["dpad"]
+  },
+  {
+   "id": "key_note",
+   "name": "Key block: Note, Session, Scale, Layout",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 38.87, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "d": {"v": 30.81, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "h": {"v": 0.45, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "height sweep on the angled pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the slab"}
+   },
+   "dims": {
+    "opening_w": {"v": 39.57, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_d": {"v": 31.51, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the opening"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "bright rim line in the angled light"},
+    "rib_w": {"v": 1.25, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.25, "how": "raised line, 1.1 to 1.4"},
+    "rib_h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "throws a thin shadow in low light; not measurable at this picture size"}
+   },
+   "look": {"type": "button", "style": "rubber slab", "cap_color": "#303437"},
+   "material": "rubber-like (est)",
+   "colour": "#303437",
+   "finish": "matt, same grain as the case",
+   "detail": [
+    "One slab with four switches.",
+    "Off: the words are almost invisible (#44484b on #34383a); they shine white when the key is ready.",
+    "Same colour and grain as the case, so only the thin gap and the rim light show the key."
+   ],
+   "light": {"legend_colour": "#f2f0f3", "where": "only the words and icons shine, from below", "off": "#44484b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short, firm click (SOS: keys firmer than before)"}},
+   "references": [
+    {
+     "source": "CLOSER",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454651_800.jpg",
+     "shows": "block of four keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [512.5, 256.8, 656.3, 333.0]
+    },
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "block of four keys",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [1176.4, 668.2, 1293.2, 766.2]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "block of four keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [607.7, 285.2, 688.9, 353.9]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "says that raised ridges part the keys"},
+    {
+     "source": "S_ANGLE",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-with-processor-live-suite-row4-sampler_a10218d6-461d-4d37-a201-bbd5ff65f8c9.jpg?v=1796806777",
+     "shows": "block with its cross of ribs",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3-with-processor",
+     "crop_px": [235.0, 825.0, 380.0, 955.0]
+    }
+   ],
+   "build": ["Rounded slab with a 0.2 mm soft rim, standing in its opening with a 0.35 mm gap.", "Cross of four ribs that do not meet in the middle."],
+   "unknown": ["hardness and travel"],
+   "used_for": ["block.mode"]
+  },
+  {
+   "id": "key_repeat",
+   "name": "Key block: Repeat, Accent",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 38.87, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "d": {"v": 18.45, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "h": {"v": 0.45, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "height sweep on the angled pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the slab"}
+   },
+   "dims": {
+    "opening_w": {"v": 39.57, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_d": {"v": 19.15, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the opening"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "bright rim line in the angled light"},
+    "rib_len": {"v": 14.1, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.4, "how": "y 200.2 to 214.3"},
+    "rib_w": {"v": 1.25, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.25, "how": "raised line, 1.1 to 1.4"},
+    "rib_h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "throws a thin shadow in low light; not measurable at this picture size"}
+   },
+   "look": {"type": "button", "style": "rubber slab", "cap_color": "#303437"},
+   "material": "rubber-like (est)",
+   "colour": "#303437",
+   "finish": "matt, same grain as the case",
+   "detail": [
+    "One slab with two switches.",
+    "Off: the words are almost invisible (#44484b on #34383a); they shine white when the key is ready.",
+    "Same colour and grain as the case, so only the thin gap and the rim light show the key."
+   ],
+   "light": {"legend_colour": "#f2f0f3", "where": "only the words and icons shine, from below", "off": "#44484b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short, firm click (SOS: keys firmer than before)"}},
+   "references": [
+    {
+     "source": "CLOSER",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454651_800.jpg",
+     "shows": "block of two keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [448.3, 286.7, 566.8, 357.0]
+    },
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "block of two keys",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [1176.4, 785.6, 1293.2, 849.0]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "block of two keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [607.6, 363.3, 688.7, 408.9]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "says that raised ridges part the keys"},
+    {
+     "source": "S_ANGLE",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-with-processor-live-suite-row4-sampler_a10218d6-461d-4d37-a201-bbd5ff65f8c9.jpg?v=1796806777",
+     "shows": "block with one rib",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3-with-processor",
+     "crop_px": [155.0, 890.0, 275.0, 1010.0]
+    }
+   ],
+   "build": ["Rounded slab with a 0.2 mm soft rim, standing in its opening with a 0.35 mm gap.", "One upright rib, 14.1 mm long."],
+   "unknown": ["hardness and travel"],
+   "used_for": ["block.repeat"]
+  },
+  {
+   "id": "key_loop",
+   "name": "Key block: Double Loop, Duplicate, Convert, Delete",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 38.87, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "d": {"v": 29.39, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "h": {"v": 0.45, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "height sweep on the angled pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the slab"}
+   },
+   "dims": {
+    "opening_w": {"v": 39.57, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_d": {"v": 30.09, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the opening"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "bright rim line in the angled light"},
+    "rib_w": {"v": 1.25, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.25, "how": "raised line, 1.1 to 1.4"},
+    "rib_h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "throws a thin shadow in low light; not measurable at this picture size"}
+   },
+   "look": {"type": "button", "style": "rubber slab", "cap_color": "#303437"},
+   "material": "rubber-like (est)",
+   "colour": "#303437",
+   "finish": "matt, same grain as the case",
+   "detail": [
+    "One slab with four switches.",
+    "Off: the words are almost invisible (#44484b on #34383a); they shine white when the key is ready.",
+    "Same colour and grain as the case, so only the thin gap and the rim light show the key."
+   ],
+   "light": {"legend_colour": "#f2f0f3", "where": "only the words and icons shine, from below", "off": "#44484b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short, firm click (SOS: keys firmer than before)"}},
+   "references": [
+    {
+     "source": "CLOSER",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454651_800.jpg",
+     "shows": "block of four keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [376.6, 302.4, 519.8, 383.8]
+    },
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "block of four keys",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [1176.4, 844.3, 1293.2, 937.0]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "block of four keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [607.5, 402.4, 688.6, 467.4]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "says that raised ridges part the keys"},
+    {
+     "source": "S_ANGLE",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-with-processor-live-suite-row4-sampler_a10218d6-461d-4d37-a201-bbd5ff65f8c9.jpg?v=1796806777",
+     "shows": "block with its cross of ribs",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3-with-processor",
+     "crop_px": [70.0, 930.0, 220.0, 1065.0]
+    }
+   ],
+   "build": ["Rounded slab with a 0.2 mm soft rim, standing in its opening with a 0.35 mm gap.", "Cross of four ribs."],
+   "unknown": ["hardness and travel"],
+   "used_for": ["block.edit"]
+  },
+  {
+   "id": "key_octave",
+   "name": "Key block: Octave and Page",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 38.9, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "d": {"v": 38.8, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "h": {"v": 0.45, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "height sweep on the angled pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the slab"}
+   },
+   "dims": {
+    "opening_w": {"v": 39.6, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_d": {"v": 39.5, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the opening"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "bright rim line in the angled light"},
+    "rib_len": {"v": 21.2, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.8, "how": "corner to corner of the rib"},
+    "rib_w": {"v": 1.25, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.25, "how": "raised line, 1.1 to 1.4"},
+    "rib_h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "throws a thin shadow in low light; not measurable at this picture size"}
+   },
+   "look": {"type": "button", "style": "rubber slab", "cap_color": "#303437"},
+   "material": "rubber-like (est)",
+   "colour": "#303437",
+   "finish": "matt, same grain as the case",
+   "detail": [
+    "One slab with four switches in triangles: rear, left, right, front.",
+    "Off: the words are almost invisible (#44484b on #34383a); they shine white when the key is ready.",
+    "Same colour and grain as the case, so only the thin gap and the rim light show the key."
+   ],
+   "light": {"legend_colour": "#f2f0f3", "where": "only the words and icons shine, from below", "off": "#44484b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short, firm click (SOS: keys firmer than before)"}},
+   "references": [
+    {
+     "source": "CLOSER",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454651_800.jpg",
+     "shows": "block of four keys with diagonal ribs",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [280.0, 326.2, 448.5, 420.0]
+    },
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "block of four keys with diagonal ribs",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [1176.4, 929.7, 1293.2, 1049.1]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "block of four keys with diagonal ribs",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [607.3, 459.1, 688.5, 541.7]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "says that raised ridges part the keys"}
+   ],
+   "build": ["Rounded slab with a 0.2 mm soft rim, standing in its opening with a 0.35 mm gap.", "Four diagonal ribs from the corners toward the middle, 21 mm long."],
+   "unknown": ["hardness and travel"],
+   "used_for": ["block.octave"]
+  },
+  {
+   "id": "key_shift",
+   "name": "Key block: Shift, Select",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 38.87, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "d": {"v": 9.12, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line minus half the gap on each side"},
+    "h": {"v": 0.45, "c": "photo", "src": "JOINT", "tol": 0.2, "how": "height sweep on the angled pictures"},
+    "corner_r": {"v": 1.0, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the slab"}
+   },
+   "dims": {
+    "opening_w": {"v": 39.57, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_d": {"v": 9.82, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.2, "how": "gap line plus half the gap on each side"},
+    "opening_corner_r": {"v": 1.35, "c": "photo", "src": "JOINT", "tol": 0.4, "how": "corner of the opening"},
+    "top_bevel": {"v": 0.2, "c": "est", "src": null, "tol": 0.1, "how": "bright rim line in the angled light"},
+    "rib_len": {"v": 4.6, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.4, "how": "y 296.7 to 301.3"},
+    "rib_w": {"v": 1.25, "c": "photo", "src": "JOINT+SHOPS", "tol": 0.25, "how": "raised line, 1.1 to 1.4"},
+    "rib_h": {"v": 0.3, "c": "est", "src": null, "tol": 0.2, "how": "throws a thin shadow in low light; not measurable at this picture size"}
+   },
+   "look": {"type": "button", "style": "rubber slab", "cap_color": "#303437"},
+   "material": "rubber-like (est)",
+   "colour": "#303437",
+   "finish": "matt, same grain as the case",
+   "detail": [
+    "One slab with two switches.",
+    "Off: the words are almost invisible (#44484b on #34383a); they shine white when the key is ready.",
+    "Same colour and grain as the case, so only the thin gap and the rim light show the key."
+   ],
+   "light": {"legend_colour": "#f2f0f3", "where": "only the words and icons shine, from below", "off": "#44484b"},
+   "motion": {"kind": "press", "axis": "z", "travel_mm": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "short, firm click (SOS: keys firmer than before)"}},
+   "references": [
+    {
+     "source": "CLOSER",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454651_800.jpg",
+     "shows": "block of two keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [248.8, 359.3, 349.3, 426.0]
+    },
+    {
+     "source": "SHOP2",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/ableton-push-3-without-processor-live-suite-row2-pads_f7eeb204-e759-4e5f-85c5-b028391a7544.jpg?v=1796806718",
+     "shows": "block of two keys",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [1176.4, 1041.7, 1293.2, 1083.7]
+    },
+    {
+     "source": "TOP",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454646_800.jpg",
+     "shows": "block of two keys",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [607.3, 533.4, 688.3, 564.7]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "says that raised ridges part the keys"}
+   ],
+   "build": ["Rounded slab with a 0.2 mm soft rim, standing in its opening with a 0.35 mm gap.", "One short upright rib, 4.6 mm long."],
+   "unknown": ["hardness and travel"],
+   "used_for": ["block.shift"]
+  },
+  {
+   "id": "jack_635",
+   "name": "6.35 mm jack",
+   "kind": "socket",
+   "count": 7,
+   "size": {
+    "dia": {"v": 8.9, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.25, "how": "face of the bush"},
+    "recess_dia": {"v": 9.3, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.25, "how": "opening in the wall"},
+    "hole_dia": {"v": 6.8, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.25, "how": "hole; a 6.35 mm plug fits"},
+    "recess": {"v": 0.3, "c": "est", "src": null, "tol": 0.4, "how": "the face looks level with the wall in the angled pictures"}
+   },
+   "look": {"type": "socket", "style": "jack_6_35 black"},
+   "material": "black plastic bush",
+   "colour": "#292f2f",
+   "finish": "satin; hole #0e1314",
+   "detail": ["Plain black ring level with the wall, no nut and no metal ring.", "The standard part is only the same family; its maker is not known."],
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454652_800.jpg",
+     "shows": "four jacks at the player's right",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [37.4, 43.0, 129.9, 79.2]
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624350/20422966_800.jpg",
+     "shows": "four jacks at the player's right, standalone version",
+     "found_on": "https://www.thomann.co.uk/ableton_push_3_standalone.htm",
+     "crop_px": [24.2, 35.8, 119.2, 72.7]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "picture of the back panel"},
+    {
+     "source": "VF",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/videoframe_3285.png?v=1717690745",
+     "shows": "plug in the In 1 jack",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [330.0, 500.0, 440.0, 580.0]
+    }
+   ],
+   "build": ["Ring 8.9 mm outside, 6.8 mm inside, level with the wall, in a 9.3 mm opening; dark hole 20 mm deep."],
+   "unknown": ["maker of the socket"],
+   "standard_part": "jack_6_35_thread_rean_nrj6hf",
+   "used_for": ["out2", "out1", "in2", "in1", "pedal2", "pedal1", "phones"]
+  },
+  {
+   "id": "optical_socket",
+   "name": "Optical ADAT socket",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "w": {"v": 9.1, "c": "photo", "src": "VF", "tol": 0.2, "how": "face of the socket"},
+    "hgt": {"v": 8.6, "c": "photo", "src": "VF", "tol": 0.2, "how": "face of the socket"},
+    "recess": {"v": 0.4, "c": "est", "src": null, "tol": 0.3, "how": "bright side walls of the opening show"}
+   },
+   "dims": {
+    "opening_in_wall_w": {"v": 10.3, "c": "photo", "src": "VF", "tol": 0.25, "how": "opening"},
+    "opening_in_wall_h": {"v": 9.3, "c": "photo", "src": "VF", "tol": 0.25, "how": "opening"},
+    "door_w": {"v": 7.35, "c": "photo", "src": "VF", "tol": 0.2, "how": "flap, straight sides"},
+    "door_h": {"v": 7.7, "c": "photo", "src": "VF", "tol": 0.2, "how": "flap"},
+    "door_bottom_w": {"v": 4.1, "c": "photo", "src": "VF", "tol": 0.3, "how": "flap, lower edge between the two slants"},
+    "door_slant_starts": {"v": 5.0, "c": "photo", "src": "VF", "tol": 0.3, "how": "below its top edge"},
+    "slot_w": {"v": 3.0, "c": "photo", "src": "VF", "tol": 0.3, "how": "step in the middle of the flap"}
+   },
+   "look": {"type": "socket", "style": "toslink"},
+   "material": "black plastic",
+   "colour": "#3a3f41",
+   "finish": "satin; the opening edges catch light",
+   "detail": ["Square socket with a spring flap: straight sides, two slanted lower corners.", "It sits in a slightly larger square opening."],
+   "light": {"legend_colour": "#ff3030", "where": "red light leaks round the flap of the Out socket when it is on"},
+   "references": [
+    {
+     "source": "VF",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/videoframe_3285.png?v=1717690745",
+     "shows": "both sockets at 4.9 px per mm",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [650.0, 495.0, 860.0, 555.0]
+    },
+    {
+     "source": "REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454652_800.jpg",
+     "shows": "two optical sockets",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [209.3, 42.6, 305.8, 78.8]
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624350/20422966_800.jpg",
+     "shows": "two optical sockets, standalone version",
+     "found_on": "https://www.thomann.co.uk/ableton_push_3_standalone.htm",
+     "crop_px": [201.5, 35.3, 300.7, 72.2]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "picture of the back panel"}
+   ],
+   "build": ["Square socket face in a square opening.", "Flap as an outline: 7.35 wide, 7.7 high, both lower corners cut.", "Step 3.0 mm wide in the middle of the flap."],
+   "unknown": ["maker of the socket"],
+   "used_for": ["adat_out", "adat_in"]
+  },
+  {
+   "id": "jack_35",
+   "name": "3.5 mm MIDI jack",
+   "kind": "socket",
+   "count": 2,
+   "size": {
+    "dia": {"v": 5.5, "c": "photo", "src": "VF+REAR", "tol": 0.2, "how": "metal ring"},
+    "recess_dia": {"v": 6.3, "c": "photo", "src": "VF", "tol": 0.2, "how": "dark gap round the ring"},
+    "hole_dia": {"v": 3.86, "c": "photo", "src": "VF", "tol": 0.2, "how": "hole"},
+    "recess": {"v": 0.1, "c": "est", "src": null, "tol": 0.3, "how": "level with the wall"}
+   },
+   "look": {"type": "socket", "style": "jack_3_5"},
+   "material": "nickel ring",
+   "colour": "#848889",
+   "finish": "bright metal ring",
+   "detail": ["Bright ring level with the wall in a slightly larger hole."],
+   "references": [
+    {
+     "source": "VF",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/videoframe_3285.png?v=1717690745",
+     "shows": "MIDI Out ring at 4.9 px per mm",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [945.0, 500.0, 990.0, 548.0]
+    },
+    {
+     "source": "REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454652_800.jpg",
+     "shows": "MIDI jack",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [326.6, 42.1, 362.8, 78.3]
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624350/20422966_800.jpg",
+     "shows": "MIDI jack, standalone version",
+     "found_on": "https://www.thomann.co.uk/ableton_push_3_standalone.htm",
+     "crop_px": [322.6, 34.8, 359.5, 71.7]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "picture of the back panel"}
+   ],
+   "build": ["Metal ring 5.5 / 3.86 mm in a 6.3 mm hole."],
+   "unknown": ["maker of the socket"],
+   "standard_part": "jack_3_5_plain_samesky_sj1_353",
+   "used_for": ["midi_out", "midi_in"]
+  },
+  {
+   "id": "usb_a",
+   "name": "USB-A socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 12.1, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.4, "how": "opening"},
+    "hgt": {"v": 5.2, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.3, "how": "opening"},
+    "recess": {"v": 0.5, "c": "est", "src": null, "tol": 0.4, "how": "shell edge just inside the wall"}
+   },
+   "look": {"type": "socket", "style": "usb_a"},
+   "material": "steel shell, black tongue",
+   "colour": "#1a1d1e",
+   "finish": "dark opening, thin metal edge",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454652_800.jpg",
+     "shows": "USB-A socket",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [497.4, 49.4, 541.6, 79.5]
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624350/20422966_800.jpg",
+     "shows": "USB-A socket, standalone version",
+     "found_on": "https://www.thomann.co.uk/ableton_push_3_standalone.htm",
+     "crop_px": [498.7, 42.3, 543.9, 73.0]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "picture of the back panel"}
+   ],
+   "build": ["Use the standard opening 12.5 x 5.12 mm with its tongue."],
+   "unknown": ["colour of the tongue"],
+   "standard_part": "usb_a_receptacle",
+   "used_for": ["usb_a"]
+  },
+  {
+   "id": "usb_c",
+   "name": "USB-C socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "w": {"v": 8.15, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.3, "how": "opening"},
+    "hgt": {"v": 2.4, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.25, "how": "opening"},
+    "recess": {"v": 0.4, "c": "est", "src": null, "tol": 0.4, "how": "shell edge just inside the wall"}
+   },
+   "look": {"type": "socket", "style": "usb_c"},
+   "material": "steel shell",
+   "colour": "#1a1d1e",
+   "finish": "dark opening, thin metal edge",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454652_800.jpg",
+     "shows": "USB-C socket",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [625.3, 51.5, 661.5, 77.6]
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624350/20422966_800.jpg",
+     "shows": "USB-C socket, standalone version",
+     "found_on": "https://www.thomann.co.uk/ableton_push_3_standalone.htm",
+     "crop_px": [630.7, 44.5, 667.6, 71.0]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "picture of the back panel"}
+   ],
+   "build": ["Use the standard opening 8.34 x 2.56 mm with full round ends."],
+   "standard_part": "usb_c_receptacle",
+   "used_for": ["usb_c"]
+  },
+  {
+   "id": "dc_in",
+   "name": "Power socket",
+   "kind": "socket",
+   "count": 1,
+   "size": {
+    "dia": {"v": 6.5, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.3, "how": "ring"},
+    "hole_dia": {"v": 5.6, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.3, "how": "dark opening"},
+    "pin_dia": {"v": 2.0, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.3, "how": "bright centre pin"},
+    "recess": {"v": 0.3, "c": "est", "src": null, "tol": 0.4, "how": "level with the wall"}
+   },
+   "look": {"type": "socket", "style": "dc"},
+   "material": "plastic with a steel pin",
+   "colour": "#1a1d1e",
+   "finish": "black, bright pin #e6e7e9",
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454652_800.jpg",
+     "shows": "power socket",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [560.3, 47.6, 592.5, 79.7]
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624350/20422966_800.jpg",
+     "shows": "power socket, standalone version",
+     "found_on": "https://www.thomann.co.uk/ableton_push_3_standalone.htm",
+     "crop_px": [563.6, 40.4, 596.4, 73.2]
+    },
+    {"source": "SOS", "url": "https://www.soundonsound.com/reviews/ableton-push-3", "shows": "picture of the back panel"},
+    {"source": "MANUAL", "url": "https://www.ableton.com/en/push/manual/", "shows": "DC input, 20 V 3 A"}
+   ],
+   "build": ["Ring, dark hole and a 2 mm pin."],
+   "unknown": ["2.0 / 2.1 or 2.5 mm pin type: measured 2.0 +- 0.3"],
+   "standard_part": "dc_jack_pcb_5_5x2_1",
+   "used_for": ["dc_in"]
+  },
+  {
+   "id": "power_button",
+   "name": "Power button",
+   "kind": "button",
+   "count": 1,
+   "size": {
+    "w": {"v": 5.5, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.25, "how": "button"},
+    "hgt": {"v": 11.0, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.25, "how": "button"},
+    "d": {"v": 11.0, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.25, "how": "the same height again: the factory reads d for every key"},
+    "protrude": {"v": 0.35, "c": "photo", "src": "RL+REARHI", "tol": 0.3, "how": "stands out of the wall a little"}
+   },
+   "dims": {
+    "corner_r": {"v": 2.7, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.2, "how": "full round ends"},
+    "opening_in_wall_w": {"v": 6.5, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.3, "how": "dark gap 0.5 all round"},
+    "opening_in_wall_h": {"v": 12.0, "c": "photo", "src": "REAR+RL+REARHI+S_REAR", "tol": 0.3, "how": "dark gap 0.5 all round"}
+   },
+   "look": {"type": "button", "style": "pill lit_full"},
+   "material": "translucent plastic (est)",
+   "colour": "#fca527",
+   "finish": "matt; glows orange on the switched-on controller",
+   "light": {"colour": "#fca527", "where": "the whole button", "off": "not seen in any picture"},
+   "motion": {"kind": "press", "travel_mm": {"v": 0.5, "c": "est", "src": null, "tol": 0.3, "how": "usual push switch"}},
+   "references": [
+    {
+     "source": "REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454652_800.jpg",
+     "shows": "upright pill at the player's left end",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [754.5, 46.4, 782.6, 86.6]
+    },
+    {
+     "source": "S_REAR",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624350/20422966_800.jpg",
+     "shows": "upright pill at the player's left end, standalone version",
+     "found_on": "https://www.thomann.co.uk/ableton_push_3_standalone.htm",
+     "crop_px": [764.0, 39.3, 792.6, 80.3]
+    },
+    {
+     "source": "RL",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624349/20454666_800.jpg",
+     "shows": "button at an angle",
+     "found_on": "https://www.thomann.de/be/ableton_push_3.htm?type=manufacturer",
+     "crop_px": [298.9, 530.2, 333.2, 576.0]
+    },
+    {"source": "MANUAL", "url": "https://www.ableton.com/en/push/manual/", "shows": "power button"}
+   ],
+   "build": ["Upright pill 5.5 x 11 mm, 0.35 mm proud, dark gap round it, orange emission."],
+   "unknown": ["colour when off"],
+   "used_for": ["power"]
+  },
+  {
+   "id": "heat_sink",
+   "name": "Heat sink (standalone version only)",
+   "kind": "other",
+   "count": 1,
+   "size": {
+    "w": {"v": 129.5, "c": "photo", "src": "KIT2", "tol": 0.6, "how": "laid to scale on its five holes"},
+    "d": {"v": 289.4, "c": "photo", "src": "KIT2", "tol": 0.8, "how": "laid to scale on its five holes"},
+    "h": {"v": 3.3, "c": "photo", "src": "KIT1+VF", "tol": 0.8, "how": "fin tips end about 3 mm above the desk in VF; 4 +- 1 in KIT1"}
+   },
+   "dims": {
+    "fin_count": {"v": 42.0, "c": "photo", "src": "KIT2", "tol": 1, "how": "counted"},
+    "fin_pitch": {"v": 3.07, "c": "photo", "src": "KIT2", "tol": 0.05, "how": "mean; VF gives 3.05"},
+    "hole_dia": {"v": 4.3, "c": "photo", "src": "KIT2", "tol": 0.4, "how": "five holes"},
+    "counterbore_dia": {"v": 6.5, "c": "photo", "src": "KIT2", "tol": 0.5, "how": "dark ring"},
+    "foot_notch_r": {"v": 20.7, "c": "photo", "src": "KIT2", "tol": 0.5, "how": "two round notches clear the feet at the player's right"},
+    "inner_corner_r": {"v": 24.8, "c": "photo", "src": "KIT2", "tol": 1, "how": "corners beside the short sides"},
+    "straight_edge_y0": {"v": 48.7, "c": "photo", "src": "KIT2", "tol": 0.8, "how": "long side at x 366.4 starts"},
+    "straight_edge_y1": {"v": 269.1, "c": "photo", "src": "KIT2", "tol": 0.8, "how": "and ends"},
+    "short_side_x1": {"v": 331.6, "c": "photo", "src": "KIT2", "tol": 1, "how": "short sides reach from x 236.9 to here"}
+   },
+   "look": {"type": "heat_sink"},
+   "material": "metal (UPG, SOS: large metal heat sink)",
+   "colour": "#17191b",
+   "finish": "matt black, straight fins from front to rear",
+   "detail": [
+    "Flat plate with 42 thin fins that run from front to rear.",
+    "Both corners at the player's right are cut out round the feet.",
+    "Held by five screws in the holes that carry plugs on the controller.",
+    "It may get hot (FAQ)."
+   ],
+   "references": [
+    {
+     "source": "KIT2",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624351/20423241_800.jpg",
+     "shows": "heat sink straight from above",
+     "found_on": "https://www.thomannmusic.com/ableton_push_3_upgrade_kit.htm"
+    },
+    {
+     "source": "KIT1",
+     "url": "https://images.static-thomann.de/pics/bdb/_62/624351/20423236_800.jpg",
+     "shows": "heat sink at an angle",
+     "found_on": "https://www.thomannmusic.com/ableton_push_3_upgrade_kit.htm"
+    },
+    {"source": "UPG", "url": "https://www.ableton.com/en/push/push-upgrade-guide/", "shows": "clips: heat sink film and its five screws"},
+    {
+     "source": "VF",
+     "url": "https://cdn.shopify.com/s/files/1/0540/8299/4336/files/videoframe_3285.png?v=1717690745",
+     "shows": "fins under the rear wall",
+     "found_on": "https://www.djcornerksa.com/products/ableton-push-3",
+     "crop_px": [420.0, 590.0, 860.0, 612.0]
+    }
+   ],
+   "build": [
+    "Extrude the outline 3.3 mm down from the back plate; cut 42 fins, 3.07 mm pitch, front to rear.",
+    "Cut two notches with 20.7 mm radius round the feet at x 346.",
+    "Five counterbored holes at the plug places."
+   ],
+   "unknown": ["fin height and width", "thickness of its base"],
+   "used_for": ["standalone.heat_sink"]
+  }
+ ]
+}
