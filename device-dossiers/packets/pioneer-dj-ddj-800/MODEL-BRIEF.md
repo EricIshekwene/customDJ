@@ -111,7 +111,7 @@ The DDJ-1000 packet made at the same time (same knobs DAA1360 / DAA1361 / DAA136
 - **Screw from below, 3 x 12 mm**: Pan head with a cross recess at the bottom of a well 8 mm wide.
 - **Jog wheel, body with 20 finger scoops**: Revolve the profile. Cut 20 ball-shaped scoops. Add 60 domes. Drop the metal plate and the window into the top.
 - **Jog wheel, spun metal plate**: Flat ring with a radial anisotropic finish and a fine bright edge.
-- **Jog wheel, display window**: Gloss disc 66.6 mm. Emissive display behind the opening. Words as thin print, lit one by one.
+- **Jog wheel, display window**: Clear gloss disc level with the plate. Printed mask under it with the opening for the display. Words of the mask from the printing list.
 - **Jog wheel, colour display**: Emissive image cut to the opening of the window.
 - **Sloping ring round the jog**: Cone ring that falls 2 mm from the deck field to the gap round the wheel. Leave the gap between it and the wheel black.
 - **Framed key, red (QUANTIZE, SLIP)**: Rounded box with a 0.5 mm chamfer. Black print field a little smaller than the top. Letters and edge emissive. Opening in the panel 0.45 mm larger all round.
@@ -161,7 +161,7 @@ The DDJ-1000 packet made at the same time (same knobs DAA1360 / DAA1361 / DAA136
 - **Slide switch cap**: Pull the front outline along the depth. Dark groove 1.0 x 3.6 mm on top.
 - **Well of the MIC switch**: Sink the outline into the panel, slope the edges, black floor.
 - **Well of the channel input switch**: Sink the outline into the panel, slope the edges, black floor.
-- **BEAT FX display**: Rectangle level with the sheet, emissive text.
+- **BEAT FX display**: Clear window in the sheet, display 2.9 mm below, own generic text.
 - **Level meter, one column of nine lamps**: 36 emissive bars from the list, level with the gloss sheet; no window edge is visible.
 - **Channel fader cap**: Two halves with leaning faces, 9.0 mm deep below and 5 mm above. White insert 1.5 mm between them. Round the top corners 1.1 mm.
 - **Crossfader cap**: As the channel fader cap, turned by 90 degrees.

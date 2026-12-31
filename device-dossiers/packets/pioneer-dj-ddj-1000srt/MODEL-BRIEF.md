@@ -116,7 +116,7 @@ Case, jog, knobs, sockets and bottom are those of the DDJ-1000 packet (same fram
 - **Jog wheel, rim with finger dents**: Revolve the side outline. Cut 24 round-bottomed oval dents. Add the three slanting rows of dots.
 - **Jog wheel, clear edge ring**: Revolve the outline. Clear glossy material with strong edge light.
 - **Jog wheel, top plate**: Flat ring. Fine concentric grooves about 0.5 mm apart (est).
-- **Jog display window**: Flat gloss disc. Dark grey fields with the two straight edges. Print from the printing list.
+- **Jog display window**: Clear gloss disc level with the plate. Printed mask under it with the opening for the display. Words of the mask from the printing list.
 - **Jog display**: Emissive picture in the round middle and the two side wings. Draw an own generic screen (needle, ring, time, tempo), never a copy.
 - **Knob, 16 mm high (TRIM, MIC, MASTER, BOOTH, SAMPLER, HEADPHONES)**: Revolve the side outline. Cut 12 shallow round flutes, the first one under the pointer. Add the white pointer rib over the top and down the side to the flange.
 - **Knob, 20 mm high (HI, MID, LOW)**: Revolve the side outline. Cut 12 shallow round flutes, the first one under the pointer. Add the white pointer rib over the top and down the side to the flange.
@@ -164,7 +164,7 @@ Case, jog, knobs, sockets and bottom are those of the DDJ-1000 packet (same fram
 - **Crossfader assign switch cap**: Small cap with a white line.
 - **Level meter column**: 18 small windows, flush, lit from below.
 - **Microphone lamp**: Flush window.
-- **BEAT FX display**: Window in the sheet, dark display below, own generic text.
+- **BEAT FX display**: Clear window in the sheet, display 2.9 mm below, own generic text.
 - **6.35 mm headphone jack**: Black round nut with two flats, gold ring, dark hole.
 - **3.5 mm headphone jack**: Eight-sided bush in a round hole, dark plug hole.
 - **XLR output (MASTER 1)**: Use the shared male XLR socket. Flange 22 mm with a raised tab on top.

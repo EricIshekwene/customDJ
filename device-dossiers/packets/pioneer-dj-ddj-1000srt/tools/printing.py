@@ -1,6 +1,11 @@
 # ---- 5. printing ------------------------------------------------------------------------------------------------------------
 # words.json: text and box in mm of every printed word on the maker's straight top picture ("deck" = left deck, mean of both decks)
-L_KEY, L_FLAT, L_JOG = 1.52, 0.32, 18.05  # height of the letters on framed keys, on the almost level keys, on the jog window
+L_KEY, L_FLAT, L_JOG, L_PIC = (
+    1.52,
+    0.32,
+    15.0,
+    13.85,
+)  # height of the letters on framed keys, almost level keys, the mask of the jog, the jog display
 TOPLINE = "TOP"
 DW, FIELD = WD["deck"], "field for the second use of the key with SHIFT"
 
@@ -288,14 +293,14 @@ for s, dx in (("deck_left", 0.0), ("deck_right", DX)):
         (113.9, 126.9, 131.6, 134.6),
         "#f4f4f4",
         dx,
-        level=L_JOG + 0.02,
+        level=L_PIC,
         note="own generic figures at the place and size of the tempo display",
-    ), word("BPM", (120.3, 135.7, 126.4, 137.8), "#f4f4f4", dx, level=L_JOG + 0.02)
-    word("+0.0%", (105.9, 138.6, 119.1, 142.1), "#f4f4f4", dx, level=L_JOG + 0.02), word(
-        "±8", (132.0, 138.6, 137.6, 142.1), "#f4f4f4", dx, level=L_JOG + 0.02
+    ), word("BPM", (120.3, 135.7, 126.4, 137.8), "#f4f4f4", dx, level=L_PIC)
+    word("+0.0%", (105.9, 138.6, 119.1, 142.1), "#f4f4f4", dx, level=L_PIC), word(
+        "±8", (132.0, 138.6, 137.6, 142.1), "#f4f4f4", dx, level=L_PIC
     )
-    word("01:23.4", (111.6, 149.2, 135.4, 154.4), "#f4f4f4", dx, level=L_JOG + 0.02), word(
-        "02:34.5", (111.6, 156.6, 135.4, 161.7), "#f4f4f4", dx, level=L_JOG + 0.02
+    word("01:23.4", (111.6, 149.2, 135.4, 154.4), "#f4f4f4", dx, level=L_PIC), word(
+        "02:34.5", (111.6, 156.6, 135.4, 161.7), "#f4f4f4", dx, level=L_PIC
     )
 P.print("printed_frame", [154.76, 27.37, 169.16, 30.77], TOPLINE, line_mm=0.4, corner_r=0.6, color=LIGHT), dword(
     "wake", 0.0, LIGHT
@@ -540,5 +545,5 @@ for t, r in (
     ("120.0", [430.6, 183.4, 441.6, 186.6]),
     ("1/2", [446.4, 179.9, 457.6, 186.6]),
 ):
-    word(t, r, "#eef4ff", src="COLCU", level=0.05, note="own generic picture on the display")
+    word(t, r, "#eef4ff", src="COLCU", level=-2.9, note="own generic picture on the display")
 exec(open(f"{HERE}/walls.py").read())

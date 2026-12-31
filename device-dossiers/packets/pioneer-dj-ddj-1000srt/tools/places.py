@@ -63,7 +63,7 @@ for s, dx, a, b in (("deck_left", 0.0, "3", "1"), ("deck_right", DX, "2", "4")):
     J = pt(*JOG, dx)
     P.place("jog_ring", f"{s}.jog_ring", *J, HF - 3.0, parent="cover")
     P.put("jog_rim", f"{s}.jog", J, s, "Jog wheel, touch top", display_dia=80.09)
-    for part, z in (("jog_body", 15.0), ("jog_plate", 17.5), ("jog_window", 17.5), ("jog_display", 18.0)):
+    for part, z in (("jog_body", 15.0), ("jog_plate", 17.5), ("jog_window", 14.85), ("jog_display", 13.75)):
         P.place(part, f"{s}.{part}", *J, round(HF + z, 2), parent=f"{s}.jog")
     for i, x, n, lb, sub in (("loop_in", 18.52, "Loop in", "IN", "1/2X"), ("loop_out", 44.03, "Loop out", "OUT", "2X")):
         P.put("key_loop", f"{s}.{i}", pt(x, 20.95, dx), s, n, label=lb, sublabel=sub)
@@ -305,7 +305,15 @@ P.put(
     scale=dict(KS),
 )
 P.put("knob_small", "mixer.booth", mp(XR, 135.0), "mixer", "Booth level", label="BOOTH LEVEL", scale=dict(KS))
-P.put("fx_display", "mixer.fx_display", mp(444.02, 180.97), "mixer", "Beat FX display", group_label="BEAT FX")
+P.put(
+    "fx_display",
+    "mixer.fx_display",
+    mp(444.02, 180.97),
+    "mixer",
+    "Beat FX display",
+    group_label="BEAT FX",
+    z_base=round(HF - 3.4, 2),
+)
 for i, x, t, sub in (("beat_left", 436.77, "◄", "AUTO"), ("beat_right", 451.26, "►", "TAP")):
     P.put(
         "key_beat",
