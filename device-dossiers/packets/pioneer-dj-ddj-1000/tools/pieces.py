@@ -11,8 +11,12 @@ OUT = [[round(x - W2, 2), z] for x, z in LEFTHALF] + [
     [round(W2 - x, 2), z] for x, z in LEFTHALF[::-1]
 ]  # whole front outline of the case, closed by its flat bottom
 UPPER = [q for q in OUT if q[1] >= 21.8]
-LOWER = [[round(s * (W2 - x), 2), z] for s, L in ((-1, END[::-1] + [[0.0, 21.8]]), (1, [[0.0, 21.8]] + END)) for x, z in L]
-GRIP = dict(y0=126.0, y1=227.0)
+LOWER = [
+    [round(s * (W2 - x), 2), z]
+    for s, L in ((-1, END[::-1] + [[0.0, 21.8]]), (1, [[0.0, 21.8]] + END))
+    for x, z in L
+    if z != 21.86
+]  # without the turning point just above the seam: it would fold the outline back on itself
 
 P.part(
     "upper_case",
@@ -73,6 +77,43 @@ P.part(
     ],
     unknown=["wall thickness", "ribs inside"],
 )
+# The underside is the one of the DDJ-1000SRT: the same bottom case (DNK6747), feet (DEC3534) and screws, read there on a straight photo.
+SAME = "read on the DDJ-1000SRT, which has the same bottom case (maker part DNK6747)"
+SCREWS = (
+    (667.3, 343.2),
+    (667.0, 233.5),
+    (668.3, 119.9),
+    (659.9, 9.5),
+    (584.6, 341.8),
+    (584.6, 277.7),
+    (467.2, 321.1),
+    (464.3, 274.6),
+    (467.1, 115.2),
+    (456.6, 17.4),
+    (242.0, 321.1),
+    (250.3, 247.3),
+    (242.1, 115.4),
+    (244.4, 16.5),
+    (124.4, 341.6),
+    (124.4, 277.5),
+    (59.0, 255.8),
+    (52.0, 342.8),
+    (41.1, 119.9),
+    (59.5, 9.6),
+)
+FEET = ((64.9, 42.9, 0.0), (644.0, 42.9, 0.0), (64.9, 309.7, 0.0), (644.0, 309.7, 0.0), (354.1, 176.4, 1.0))
+GRIPXY = [
+    (-354.5, -52.45),
+    (-320.0, -44.5),
+    (-317.5, -43.6),
+    (-316.2, -41.8),
+    (-316.0, -39.5),
+    (-316.0, 39.5),
+    (-316.2, 41.8),
+    (-317.5, 43.6),
+    (-320.0, 44.5),
+    (-354.5, 52.45),
+]
 P.part(
     "bottom_case",
     "Bottom case",
@@ -80,11 +121,36 @@ P.part(
     dict(w=W - 0.0, d=D - 7.0, h=fr(19.6, "from the case edge to the seam")),
     dims=dict(
         seam_above_desk=fr(21.8, "seam on both ends"),
-        grip_y0=est(126.0, "read by eye on the straight right end photo", 2),
-        grip_y1=est(227.0, "read by eye on the straight right end photo", 2),
-        grip_top_above_desk=est(19.0, "read by eye on the straight right end photo", 1),
+        grip_w_outside=photo(104.9, "SRTBOTTOM", "opening of the finger grip in the slope, front to rear; " + SAME, 1.5),
+        grip_w_inside=photo(88.0, "SRTBOTTOM", "grip at its inner end; " + SAME, 3.0),
+        grip_inner_end_x=photo(38.0, "SRTBOTTOM", "inner end of the grip from the end of the unit; " + SAME, 1.5),
+        grip_ceiling_above_desk=est(14.7, "upper edge of the grip on the straight end photos; " + SAME, 0.8),
+        grip_rib_pitch=photo(4.5, "SRTBOTTOM", "three thin ribs in the grip; " + SAME, 0.6),
+        screw_hole_dia=photo(8.6, "SRTBOTTOM", "20 round holes; " + SAME, 0.7),
+        screw_hole_depth=est(10.0, "the screws sit deep in the holes; " + SAME, 4.0),
+        foot_pocket_w=photo(40.8, "SRTBOTTOM", "pocket round each foot; " + SAME, 0.7),
+        foot_pocket_d=photo(20.8, "SRTBOTTOM", "pocket round each foot; " + SAME, 0.7),
     ),
-    profile=dict(kind="solids", base="desk level", c="drw", src="M11", tol=0.3, solids=[dict(pts=LOWER, d=346.28)]),
+    profile=dict(
+        kind="solids",
+        base="desk level",
+        c="drw",
+        src="M11",
+        tol=0.3,
+        solids=[
+            dict(pts=LOWER, d=346.28),
+            *[
+                dict(xy=[[s * x, y] for x, y in (GRIPXY if s > 0 else GRIPXY[::-1])], h=15.7, at=[0, 0, -1.0], cut=True)
+                for s in (1, -1)
+            ],
+            *[dict(cyl=[8.6, 11.0], at=[round(x - W2, 2), round(y - D2, 2), 1.0], cut=True) for x, y in SCREWS],
+            *[
+                dict(box=[40.8, 20.8, round(1.4 + z, 2)], r=1.9, at=[round(x - W2, 2), round(y - D2, 2), 1.0], cut=True)
+                for x, y, z in FEET
+            ],
+            *[dict(box=[0.8, 76.0, 0.8], r=0.3, at=[s * (W2 - x), 0, 13.95]) for s in (1, -1) for x in (17.0, 21.5, 26.0)],
+        ],
+    ),
     look=dict(type="chassis"),
     material="ABS (est)",
     colour="#161617",
@@ -92,15 +158,21 @@ P.part(
     maker_part="DNK6747",
     detail=[
         "It is seen from both ends as the sloped lower part, let in between the front and the rear wall of the upper case.",
-        "Each sloped end has a finger grip in the middle.",
+        "Each slope has a finger grip in the middle with a flat ceiling and three thin ribs.",
+        "Underside: flat, 20 round screw holes, five pockets with oblong feet, the rating label at the rear near the right-hand side of the player. No vents.",
     ],
     refs=[
         ("OWRIGHT", "right end: sloped part and grip"),
         ("SM3", "No.9, the bottom case from below with 20 screws and 5 feet"),
         ("OWANGLE", "right end at an angle"),
+        ("SRTBOTTOM", "whole underside of the sister unit with the same bottom case: holes, feet, grips, label"),
     ],
-    build=["Extrude the lower outline between the two walls.", "Cut the grips.", "Add the five feet and the screws."],
-    unknown=["vents, label and ribs of the underside: only the exploded view shows it"],
+    build=[
+        "Extrude the lower outline between the two walls.",
+        "Cut the grips, the 20 screw holes and the five foot pockets.",
+        "Add the five feet, the screws and the label.",
+    ],
+    unknown=["depth of the screw holes"],
 )
 P.part(
     "deck_plate_left",
@@ -328,22 +400,24 @@ P.part(
     "foot",
     dict(
         w=fr(40.0, "width of the outer feet"),
-        d=est(40.0, "drawn square in the exploded view", 3),
-        h=fr(1.93, "desk to the bottom plate", 0.3),
+        d=photo(20.0, "SRTBOTTOM", "short side, front to rear; same foot as on the DDJ-1000SRT (maker part DEC3534)", 0.5),
+        h=est(3.0, "1.9 stand out of the case, the rest sits in its pocket", 0.6),
+        corner_r=photo(1.5, "SRTBOTTOM", "corners; same foot as on the DDJ-1000SRT", 0.5),
     ),
+    dims=dict(stands_out=fr(1.93, "corner feet, desk to the bottom plate", 0.3)),
     look=dict(type="foot"),
     material="rubber or felt sheet (est)",
     colour="#0d0d0d",
     finish="matt",
     maker_part="DEC3534",
-    detail=["Five flat square pads: four near the corners, one in the middle that ends 1 mm above the desk."],
+    detail=["Five: one near each corner and one in the middle, which ends 1 mm above the desk."],
     refs=[
         ("M11", "outer feet 40 mm wide"),
         ("REAR", "feet from behind"),
-        ("SM3", "No.11, five square sheets under the bottom case"),
+        ("SM3", "No.11, five flat sheets under the bottom case"),
+        ("SRTBOTTOM", "five oblong feet of the same part number"),
     ],
-    build=["Flat rounded square, 1.9 mm high."],
-    unknown=["exact corner radius"],
+    build=["Flat oblong pad with small round corners in its pocket."],
 )
 P.part(
     "bottom_screw",
@@ -354,10 +428,36 @@ P.part(
     material="steel, black",
     colour="#151516",
     finish="black",
-    maker_part="BPZ30P120FTB",
-    refs=[("SM3", "No.35, 18 screws, and No.33, 2 screws, into the bottom case"), ("M11", "case above it")],
-    build=["Pan head with a cross recess, sunk in a round well."],
+    maker_part="BPZ30P120FTB (18), BBZ30P080FTB (2)",
+    refs=[
+        ("SM3", "No.35, 18 screws, and No.33, 2 screws, into the bottom case"),
+        ("M11", "case above it"),
+        ("SRTBOTTOM", "screws deep in their holes"),
+    ],
+    build=["Pan head with a cross recess at the ground of its hole."],
     unknown=["real head size"],
+)
+LABEL = "outer edge on the DDJ-1000SRT; the photos of this unit show a label of the same kind"
+P.part(
+    "rating_label",
+    "Rating label",
+    "label",
+    dict(w=est(134.0, LABEL, 5.0), d=est(68.6, LABEL, 5.0), h=est(0.1, "sticker", 0.05)),
+    profile=dict(
+        kind="solids",
+        base="underside of the bottom case",
+        c="est",
+        src="SRTBOTTOM",
+        tol=5.0,
+        solids=[dict(box=[134.0, 68.6, 0.1], r=1.0)],
+    ),
+    look=dict(type="label"),
+    material="printed foil",
+    colour="#0b0b0c",
+    finish="satin black with small white print",
+    refs=[("SRTBOTTOM", "place and size of the label on the sister unit")],
+    detail=["Model name, DC 12 V, maker's address and approval signs in small white letters; leave them as a blank zone."],
+    build=["Thin black sticker, blank."],
 )
 
 # -- jog ------------------------------------------------------------------------------------------------------------------

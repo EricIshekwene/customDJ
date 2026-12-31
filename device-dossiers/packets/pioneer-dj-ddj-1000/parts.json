@@ -121,9 +121,63 @@
    },
    "dims": {
     "seam_above_desk": {"v": 21.8, "c": "drw", "src": "M11", "tol": 0.2, "how": "seam on both ends"},
-    "grip_y0": {"v": 126.0, "c": "est", "src": null, "tol": 2, "how": "read by eye on the straight right end photo"},
-    "grip_y1": {"v": 227.0, "c": "est", "src": null, "tol": 2, "how": "read by eye on the straight right end photo"},
-    "grip_top_above_desk": {"v": 19.0, "c": "est", "src": null, "tol": 1, "how": "read by eye on the straight right end photo"}
+    "grip_w_outside": {
+     "v": 104.9,
+     "c": "photo",
+     "src": "SRTBOTTOM",
+     "tol": 1.5,
+     "how": "opening of the finger grip in the slope, front to rear; read on the DDJ-1000SRT, which has the same bottom case (maker part DNK6747)"
+    },
+    "grip_w_inside": {
+     "v": 88.0,
+     "c": "photo",
+     "src": "SRTBOTTOM",
+     "tol": 3.0,
+     "how": "grip at its inner end; read on the DDJ-1000SRT, which has the same bottom case (maker part DNK6747)"
+    },
+    "grip_inner_end_x": {
+     "v": 38.0,
+     "c": "photo",
+     "src": "SRTBOTTOM",
+     "tol": 1.5,
+     "how": "inner end of the grip from the end of the unit; read on the DDJ-1000SRT, which has the same bottom case (maker part DNK6747)"
+    },
+    "grip_ceiling_above_desk": {
+     "v": 14.7,
+     "c": "est",
+     "src": null,
+     "tol": 0.8,
+     "how": "upper edge of the grip on the straight end photos; read on the DDJ-1000SRT, which has the same bottom case (maker part DNK6747)"
+    },
+    "grip_rib_pitch": {
+     "v": 4.5,
+     "c": "photo",
+     "src": "SRTBOTTOM",
+     "tol": 0.6,
+     "how": "three thin ribs in the grip; read on the DDJ-1000SRT, which has the same bottom case (maker part DNK6747)"
+    },
+    "screw_hole_dia": {"v": 8.6, "c": "photo", "src": "SRTBOTTOM", "tol": 0.7, "how": "20 round holes; read on the DDJ-1000SRT, which has the same bottom case (maker part DNK6747)"},
+    "screw_hole_depth": {
+     "v": 10.0,
+     "c": "est",
+     "src": null,
+     "tol": 4.0,
+     "how": "the screws sit deep in the holes; read on the DDJ-1000SRT, which has the same bottom case (maker part DNK6747)"
+    },
+    "foot_pocket_w": {
+     "v": 40.8,
+     "c": "photo",
+     "src": "SRTBOTTOM",
+     "tol": 0.7,
+     "how": "pocket round each foot; read on the DDJ-1000SRT, which has the same bottom case (maker part DNK6747)"
+    },
+    "foot_pocket_d": {
+     "v": 20.8,
+     "c": "photo",
+     "src": "SRTBOTTOM",
+     "tol": 0.7,
+     "how": "pocket round each foot; read on the DDJ-1000SRT, which has the same bottom case (maker part DNK6747)"
+    }
    },
    "profile": {
     "kind": "solids",
@@ -134,11 +188,55 @@
     "solids": [
      {
       "pts": [
-       [-325.19, 2.23], [-328.83, 2.76], [-331.32, 3.72], [-352.86, 19.79], [-354.0, 21.86], [-354.0, 21.8], [354.0, 21.8], [354.0, 21.86], [352.86, 19.79], [331.32, 3.72],
-       [328.83, 2.76], [325.19, 2.23]
+       [-325.19, 2.23], [-328.83, 2.76], [-331.32, 3.72], [-352.86, 19.79], [-354.0, 21.8], [354.0, 21.8], [352.86, 19.79], [331.32, 3.72], [328.83, 2.76], [325.19, 2.23]
       ],
       "d": 346.28
-     }
+     },
+     {
+      "xy": [
+       [-354.5, -52.45], [-320.0, -44.5], [-317.5, -43.6], [-316.2, -41.8], [-316.0, -39.5], [-316.0, 39.5], [-316.2, 41.8], [-317.5, 43.6], [-320.0, 44.5], [-354.5, 52.45]
+      ],
+      "h": 15.7,
+      "at": [0, 0, -1.0],
+      "cut": true
+     },
+     {
+      "xy": [[354.5, 52.45], [320.0, 44.5], [317.5, 43.6], [316.2, 41.8], [316.0, 39.5], [316.0, -39.5], [316.2, -41.8], [317.5, -43.6], [320.0, -44.5], [354.5, -52.45]],
+      "h": 15.7,
+      "at": [0, 0, -1.0],
+      "cut": true
+     },
+     {"cyl": [8.6, 11.0], "at": [313.3, 166.55, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [313.0, 56.85, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [314.3, -56.75, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [305.9, -167.15, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [230.6, 165.15, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [230.6, 101.05, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [113.2, 144.45, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [110.3, 97.95, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [113.1, -61.45, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [102.6, -159.25, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [-112.0, 144.45, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [-103.7, 70.65, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [-111.9, -61.25, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [-109.6, -160.15, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [-229.6, 164.95, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [-229.6, 100.85, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [-295.0, 79.15, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [-302.0, 166.15, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [-312.9, -56.75, 1.0], "cut": true},
+     {"cyl": [8.6, 11.0], "at": [-294.5, -167.05, 1.0], "cut": true},
+     {"box": [40.8, 20.8, 1.4], "r": 1.9, "at": [-289.1, -133.75, 1.0], "cut": true},
+     {"box": [40.8, 20.8, 1.4], "r": 1.9, "at": [290.0, -133.75, 1.0], "cut": true},
+     {"box": [40.8, 20.8, 1.4], "r": 1.9, "at": [-289.1, 133.05, 1.0], "cut": true},
+     {"box": [40.8, 20.8, 1.4], "r": 1.9, "at": [290.0, 133.05, 1.0], "cut": true},
+     {"box": [40.8, 20.8, 2.4], "r": 1.9, "at": [0.1, -0.25, 1.0], "cut": true},
+     {"box": [0.8, 76.0, 0.8], "r": 0.3, "at": [337.0, 0, 13.95]},
+     {"box": [0.8, 76.0, 0.8], "r": 0.3, "at": [332.5, 0, 13.95]},
+     {"box": [0.8, 76.0, 0.8], "r": 0.3, "at": [328.0, 0, 13.95]},
+     {"box": [0.8, 76.0, 0.8], "r": 0.3, "at": [-337.0, 0, 13.95]},
+     {"box": [0.8, 76.0, 0.8], "r": 0.3, "at": [-332.5, 0, 13.95]},
+     {"box": [0.8, 76.0, 0.8], "r": 0.3, "at": [-328.0, 0, 13.95]}
     ]
    },
    "look": {"type": "chassis"},
@@ -147,7 +245,8 @@
    "finish": "fine matt texture",
    "detail": [
     "It is seen from both ends as the sloped lower part, let in between the front and the rear wall of the upper case.",
-    "Each sloped end has a finger grip in the middle."
+    "Each slope has a finger grip in the middle with a flat ceiling and three thin ribs.",
+    "Underside: flat, 20 round screw holes, five pockets with oblong feet, the rating label at the rear near the right-hand side of the player. No vents."
    ],
    "references": [
     {
@@ -168,10 +267,16 @@
      "url": "https://images.microcms-assets.io/assets/3b9e29ce734e49babfedb3f8d1e728e3/6b677a61b11f482ca363ea6a11e03991/2386F6A0-B4BC-48F9-964A-CF3F73B58259.png",
      "shows": "right end at an angle",
      "found_on": "https://www.pioneerdj.com/en/news/2021/ddj-1000-ow-collaborative-dj-controller-with-off-white/"
+    },
+    {
+     "source": "SRTBOTTOM",
+     "url": "https://i.ebayimg.com/images/g/M88AAeSwwwtpeJvN/s-l1600.jpg",
+     "shows": "whole underside of the sister unit with the same bottom case: holes, feet, grips, label",
+     "found_on": "https://www.ebay.com/itm/317808573338"
     }
    ],
-   "build": ["Extrude the lower outline between the two walls.", "Cut the grips.", "Add the five feet and the screws."],
-   "unknown": ["vents, label and ribs of the underside: only the exploded view shows it"],
+   "build": ["Extrude the lower outline between the two walls.", "Cut the grips, the 20 screw holes and the five foot pockets.", "Add the five feet, the screws and the label."],
+   "unknown": ["depth of the screw holes"],
    "maker_part_no": "DNK6747",
    "used_for": ["case_bottom"]
   },
@@ -516,14 +621,15 @@
    "count": 5,
    "size": {
     "w": {"v": 40.0, "c": "drw", "src": "M11", "tol": 0.2, "how": "width of the outer feet"},
-    "d": {"v": 40.0, "c": "est", "src": null, "tol": 3, "how": "drawn square in the exploded view"},
-    "h": {"v": 1.93, "c": "drw", "src": "M11", "tol": 0.3, "how": "desk to the bottom plate"}
+    "d": {"v": 20.0, "c": "photo", "src": "SRTBOTTOM", "tol": 0.5, "how": "short side, front to rear; same foot as on the DDJ-1000SRT (maker part DEC3534)"},
+    "h": {"v": 3.0, "c": "est", "src": null, "tol": 0.6, "how": "1.9 stand out of the case, the rest sits in its pocket"},
+    "corner_r": {"v": 1.5, "c": "photo", "src": "SRTBOTTOM", "tol": 0.5, "how": "corners; same foot as on the DDJ-1000SRT"}
    },
    "look": {"type": "foot"},
    "material": "rubber or felt sheet (est)",
    "colour": "#0d0d0d",
    "finish": "matt",
-   "detail": ["Five flat square pads: four near the corners, one in the middle that ends 1 mm above the desk."],
+   "detail": ["Five: one near each corner and one in the middle, which ends 1 mm above the desk."],
    "references": [
     {
      "source": "M11",
@@ -540,21 +646,27 @@
     {
      "source": "SM3",
      "url": "https://instrumentalparts.com/content/pdf/DDJ1000.pdf",
-     "shows": "No.11, five square sheets under the bottom case",
+     "shows": "No.11, five flat sheets under the bottom case",
      "found_on": "https://instrumentalparts.com/shop-by-brand/pioneer-dj-spare-parts-cdj-djm-ddj/pioneer-dj-ddj-xdj-controller-spare-parts/pioneer-ddj-1000-spare-parts/",
      "pdf_page": 3
+    },
+    {
+     "source": "SRTBOTTOM",
+     "url": "https://i.ebayimg.com/images/g/M88AAeSwwwtpeJvN/s-l1600.jpg",
+     "shows": "five oblong feet of the same part number",
+     "found_on": "https://www.ebay.com/itm/317808573338"
     }
    ],
-   "build": ["Flat rounded square, 1.9 mm high."],
-   "unknown": ["exact corner radius"],
+   "build": ["Flat oblong pad with small round corners in its pocket."],
    "maker_part_no": "DEC3534",
-   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4", "foot_5"]
+   "used_for": ["foot_1", "foot_2", "foot_3", "foot_4", "foot_5"],
+   "dims": {"stands_out": {"v": 1.93, "c": "drw", "src": "M11", "tol": 0.3, "how": "corner feet, desk to the bottom plate"}}
   },
   {
    "id": "bottom_screw",
    "name": "Screw of the bottom case",
    "kind": "screw",
-   "count": 4,
+   "count": 20,
    "size": {
     "dia": {"v": 5.5, "c": "est", "src": null, "tol": 0.6, "how": "usual head of a 3 mm tapping screw (BPZ30P120FTB)"},
     "h": {"v": 2.0, "c": "est", "src": null, "tol": 0.5, "how": "usual pan head"}
@@ -576,12 +688,71 @@
      "url": "https://downloads.support.alphatheta.com/manuals/dj-controllers/DDJ-1000/DDJ-1000_DRI1516A_manual.pdf",
      "shows": "case above it",
      "pdf_page": 11
+    },
+    {
+     "source": "SRTBOTTOM",
+     "url": "https://i.ebayimg.com/images/g/M88AAeSwwwtpeJvN/s-l1600.jpg",
+     "shows": "screws deep in their holes",
+     "found_on": "https://www.ebay.com/itm/317808573338"
     }
    ],
-   "build": ["Pan head with a cross recess, sunk in a round well."],
+   "build": ["Pan head with a cross recess at the ground of its hole."],
    "unknown": ["real head size"],
-   "maker_part_no": "BPZ30P120FTB",
-   "used_for": ["bottom_screw_1", "bottom_screw_2", "bottom_screw_3", "bottom_screw_4"]
+   "maker_part_no": "BPZ30P120FTB (18), BBZ30P080FTB (2)",
+   "used_for": [
+    "bottom_screw_1",
+    "bottom_screw_2",
+    "bottom_screw_3",
+    "bottom_screw_4",
+    "bottom_screw_5",
+    "bottom_screw_6",
+    "bottom_screw_7",
+    "bottom_screw_8",
+    "bottom_screw_9",
+    "bottom_screw_10",
+    "bottom_screw_11",
+    "bottom_screw_12",
+    "bottom_screw_13",
+    "bottom_screw_14",
+    "bottom_screw_15",
+    "bottom_screw_16",
+    "bottom_screw_17",
+    "bottom_screw_18",
+    "bottom_screw_19",
+    "bottom_screw_20"
+   ]
+  },
+  {
+   "id": "rating_label",
+   "name": "Rating label",
+   "kind": "label",
+   "count": 1,
+   "size": {
+    "w": {"v": 134.0, "c": "est", "src": null, "tol": 5.0, "how": "outer edge on the DDJ-1000SRT; the photos of this unit show a label of the same kind"},
+    "d": {"v": 68.6, "c": "est", "src": null, "tol": 5.0, "how": "outer edge on the DDJ-1000SRT; the photos of this unit show a label of the same kind"},
+    "h": {"v": 0.1, "c": "est", "src": null, "tol": 0.05, "how": "sticker"}
+   },
+   "profile": {"kind": "solids", "base": "underside of the bottom case", "c": "est", "src": "SRTBOTTOM", "tol": 5.0, "solids": [{"box": [134.0, 68.6, 0.1], "r": 1.0}]},
+   "look": {"type": "label"},
+   "material": "printed foil",
+   "colour": "#0b0b0c",
+   "finish": "satin black with small white print",
+   "detail": ["Model name, DC 12 V, maker's address and approval signs in small white letters; leave them as a blank zone."],
+   "references": [
+    {
+     "source": "SRTBOTTOM",
+     "url": "https://i.ebayimg.com/images/g/M88AAeSwwwtpeJvN/s-l1600.jpg",
+     "shows": "place and size of the label on the sister unit",
+     "found_on": "https://www.ebay.com/itm/317808573338"
+    },
+    {
+     "url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/34d8e2b2484dc352c38cc5926de6bfed14a7d94c91c44aaafe61901742bf3188/i-img1200x1200-17966883290133dkxdxa35.jpg",
+     "shows": "used unit, whole BOTTOM: 5 oblong feet (4 corners + middle), 20 screw holes, ribbed hand grips at both ends, rating label",
+     "found_on": "https://auctions.yahoo.co.jp/jp/auction/v1255339724"
+    }
+   ],
+   "build": ["Thin black sticker, blank."],
+   "used_for": ["rating_label"]
   },
   {
    "id": "jog_ring",

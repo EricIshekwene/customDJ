@@ -41,6 +41,13 @@ OW = "edition DDJ-1000-OW (same unit in white and orange), real studio photo: "
 P.source("OWTOP", "microcms-assets_C6C4026E-DA32-4EB8-80A5-E79BDD223EEE.png", title=OW + "from above, 3455 px")
 P.source("OWFRONT", "microcms-assets_A152E2E1-52D3-4A46-B50C-DFCE61547C0B.png", title=OW + "front straight on, 4120 px")
 P.source("OWREAR", "microcms-assets_F9DA94D3-1531-4901-BC67-EB18E84901CF.png", title=OW + "rear straight on, 4410 px")
+P.source(
+    "SRTBOTTOM",
+    url="https://i.ebayimg.com/images/g/M88AAeSwwwtpeJvN/s-l1600.jpg",
+    title="Real photo of a used DDJ-1000SRT, whole underside: the same bottom case (DNK6747) and feet (DEC3534) as the DDJ-1000",
+    tag="photo",
+    tol=1.0,
+)
 P.source("OWRIGHT", "microcms-assets_18D61DC2-0553-4EC6-BBE0-289502DBF3E1.png", title=OW + "right end straight on, 2745 px")
 P.source("OWANGLE", "microcms-assets_2386F6A0-B4BC-48F9-964A-CF3F73B58259.png", title=OW + "three-quarter view, 3516 px")
 P.source("OWHIGH", "microcms-assets_7680C666-46BC-405E-88CF-5541CC8C372F.png", title=OW + "from the front, high, 3232 px")
